@@ -167,7 +167,12 @@
     var countLine = U.h('p', { class: 'lib-count', role: 'status', hidden: true });
     var results = U.h('section', { class: 'lib-results', 'aria-label': 'Look-up results', hidden: true });
     var openBox = U.h('div', { class: 'lib-row-open' }), boxBox = U.h('div', { class: 'lib-row-box' });
-    var rows = U.h('div', { class: 'lib-rows', hidden: true }, openBox, boxBox);
+    // The Problem generator (57-generator.js) is always there: practice needs no course open.
+    var genBox = U.h('div', { class: 'lib-row-gen' }, U.h('a', { class: 'today-row lib-gen', href: '#/generator' },
+      U.h('span', { class: 'today-ico', 'aria-hidden': 'true' }, U.icon('dice')),
+      U.h('span', { class: 'today-text' }, U.h('strong', null, 'Problem generator'), U.h('span', { class: 'muted small' }, 'One skill, a fresh problem every tap')),
+      U.icon('arrow', 'today-go')));
+    var rows = U.h('div', { class: 'lib-rows' }, openBox, boxBox, genBox);
     var liveBox = U.h('div', { class: 'lib-live' });
     var shelvesBox = U.h('div', { class: 'shelf-grid' }, U.h('div', { class: 'skeleton', style: 'height:96px;border-radius:18px' }));
     var laterBox = U.h('div', { class: 'lib-later' });
@@ -203,7 +208,6 @@
       if (os !== openSig) { openSig = os; U.clear(openBox); if (best) openBox.appendChild(openRow(best)); }
       var bs = box && box.size > 0 && topics ? JSON.stringify(box) + '|' + box.courses.map(function (c) { return titleOf(c.tid); }).join('|') : '';
       if (bs !== boxSig) { boxSig = bs; U.clear(boxBox); if (bs) boxBox.appendChild(boxRow(box, titleOf)); }
-      rows.hidden = !openBox.firstChild && !boxBox.firstChild;
     }
     function loadProgress() {
       U.store.progress.all().then(function (r) { if (ctx.alive()) { progress = r || {}; paintRows(); } }, function (e) { console.warn('progress', e); });

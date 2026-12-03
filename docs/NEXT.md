@@ -1,6 +1,6 @@
 # Next version: what is left
 
-Release 46 (published 13 Nov 2026, build 2026-11-13-497b580) is the live app: the Library home, the
+Release 47 (published 3 Dec 2026) is the live app: the Problem generator (below), the Library home, the
 puzzle box hidden (U.flags.puzzleBox, since 25 Oct), the read-through fixes of release 46 (a part's
 tag kept in one piece, a unit not said twice, long answers inside their border), and the quick wins
 of release 45 from the audit of 13 Nov
@@ -8,6 +8,13 @@ of release 45 from the audit of 13 Nov
 step, a list of courses in progress, the laptop layouts, whether spaced review stays off, and the
 content decisions). The notes below this line are older; where they say "not yet published",
 it has been.
+
+The Problem generator (release 47, 3 Dec 2026; docs/ARCHITECTURE.md section 9) has its first batch of
+45 skills: maths and electrical principles. Still to add in later batches, each as generators in
+56-drill.js with a second sum in tests/drill.test.mjs: engineering science (mechanics, energy, heat,
+fluids, materials), logarithms and exponentials, areas and volumes, statistics, and the remaining
+electrical courses (capacitors and time constants, batteries, machines). Only skills whose answer is
+a figure. Not built, and Dan has not asked: keeping a record of each skill across sittings.
 
 Reading drawings and schematics (Engineering science shelf, nine lessons, live 13 Nov 2026,
 docs/courses/engineering/reading-drawings) has two points left open in lesson 7, both waiting on web
