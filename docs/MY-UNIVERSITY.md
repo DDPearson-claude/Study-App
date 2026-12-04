@@ -124,17 +124,19 @@ For working problems out properly, on paper, with a pen and calculator.
 
 Endless practice on the topics you tick, with problems written by the app's own code rather than by Claude. Every answer is worked out by the app, so every answer is right.
 
+- **Two sets of topics.** *All topics* holds every skill. *Ready for calculus* holds five topics that calculus is built on, with every skill ticked to start. Each set keeps its own ticks.
 - **Tick one topic or several.** Each problem comes from one of the ticked topics, picked at random. Every ticked topic comes up about as often as the others.
 - **Skills inside a topic.** Ticking a topic takes all its skills. Its **Skills** button opens them, to tick only some.
 - **Tick all** or **Clear all** in one tap.
-- **45 skills in 8 topics.** Fractions, Negative numbers, Percentages, Powers and roots, Equations and graphs, Trigonometry, Circuits, and AC and three-phase.
+- **53 skills in 9 topics.** Fractions, Negative numbers, Percentages, Powers and roots, Algebra, Equations and graphs, Trigonometry, Circuits, and AC and three-phase.
+- **Algebra typed as algebra.** Answers such as 2x² − 3x or (x + 3)(x − 4) are typed with keys for x, ², brackets and minus. The app reads them itself. The same amount in an unfinished form, such as brackets not yet multiplied out, gets a nudge and doesn't cost a try.
 - The top of each problem names its skill, so you know which rule to reach for.
 - **Three levels** for each skill.
 - **The rule is one tap away**, folded under the question until you want it.
 - **One more try** after a wrong answer, then the full working.
 - **Next problem** on one tap, or the Enter key.
 - A quiet count for this sitting only, such as "7 of 9 right this sitting". Nothing is saved or scored beyond that.
-- It remembers what you ticked and the level you chose.
+- It remembers the set, what you ticked in each and the level you chose.
 
 The skills:
 
@@ -143,11 +145,22 @@ The skills:
 | Fractions | Simplifying fractions; adding; subtracting; multiplying; dividing; a fraction of an amount; fractions to decimals |
 | Negative numbers | Adding negatives; subtracting negatives; multiplying negatives; dividing negatives; negatives in a longer sum |
 | Percentages | A percentage of an amount; percentage increase and decrease; one amount as a percentage of another; finding the amount before a change |
-| Powers and roots | Working out powers; roots and fraction powers; the laws of indices; standard form; engineering prefixes |
-| Equations and graphs | One-step equations; two-step equations; x on both sides; rearranging a formula to find a value; simultaneous equations; quadratic equations; the gradient between two points |
-| Trigonometry | Pythagoras; finding a side with sin, cos and tan; finding an angle; degrees and radians |
+| Powers and roots | Working out powers; roots and fraction powers; the laws of indices; writing as a power of x; standard form; engineering prefixes |
+| Algebra | Expanding brackets, including (x + h)² and (x + h)³ − x³; taking out a common factor; factorising quadratics |
+| Equations and graphs | One-step equations; two-step equations; x on both sides; rearranging a formula to find a value; simultaneous equations; quadratic equations; the gradient between two points; working out f(a); the slope between two close points |
+| Trigonometry | Pythagoras; finding a side with sin, cos and tan; finding an angle; degrees and radians; sine and cosine of any angle; reading a wave |
 | Circuits | Ohm's law; power; resistors in series; resistors in parallel; energy and battery capacity |
 | AC and three-phase | Inductive reactance; capacitive reactance; impedance; power factor and the power triangle; peak and RMS values; three-phase line and phase values; three-phase power; transformer ratios |
+
+*Ready for calculus* draws its five topics from the same skills:
+
+| Topic | Skills |
+|---|---|
+| Fractions and negative numbers | Simplifying, adding, subtracting, multiplying and dividing fractions; subtracting, multiplying and dividing negatives; negatives in a longer sum |
+| Powers | The laws of indices; working out powers; roots and fraction powers; writing as a power of x |
+| Algebra | Expanding brackets; taking out a common factor; factorising quadratics; quadratic equations; rearranging a formula |
+| Gradient and functions | Working out f(a); the gradient between two points; the slope between two close points |
+| Trigonometry | Pythagoras; finding a side; finding an angle; degrees and radians; sine and cosine of any angle; reading a wave |
 
 ### The calculator
 
@@ -200,7 +213,7 @@ Opened with **Aa**. Every change applies at once and is remembered on both devic
 
 ## What it covers
 
-**35 courses and 261 lessons** across four shelves, plus the Problem generator's 45 skills.
+**35 courses and 261 lessons** across four shelves, plus the Problem generator's 53 skills.
 
 ### Maths (22 courses, 154 lessons)
 

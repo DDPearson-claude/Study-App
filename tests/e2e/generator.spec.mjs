@@ -4,8 +4,10 @@
 // a level, and Generate makes a problem from one of them at random (Dan, 4 Dec); the working screen holds only the problem, the answer box and the formula behind a
 // tap, with the calculator where the skill wants one; a right answer counts and Next makes a new
 // problem; a wrong one gets one more go, then the answer and the working; fractions are typed as
-// fractions; the ticked skills are remembered on this device; and the model is never called. The
-// answers typed here are worked out in this file from the question as it reads on the screen.
+// fractions; the ticked skills are remembered on this device; and the model is never called. Ready
+// for calculus (Dan, 4 Dec) is a second set of five topics with its own ticks, and its algebra is
+// typed with x, ² and brackets. The answers typed here are worked out in this file from the question
+// as it reads on the screen.
 // Screenshots in tests/out/generator/.
 // Usage: node tests/e2e/generator.spec.mjs [filter]
 import { spawnSync } from 'node:child_process';
@@ -114,8 +116,9 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
     calc: document.querySelector('.dr .calc-btn').hidden, count: !!document.querySelector('.dr-count'),
     h: Math.min(...[...document.querySelectorAll('.dr-tl, .dr-tog')].map((e) => Math.round(e.getBoundingClientRect().height))),
   }));
-  eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase'], 'the topics, grouped as the courses are');
-  eq(menu.ticked, [true, false, false, false, false, false, false, false], 'the first topic ticked to start');
+  eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Algebra', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase'], 'the topics, grouped as the courses are');
+  eq(menu.ticked, [true, false, false, false, false, false, false, false, false], 'the first topic ticked to start');
+  eq(await page.evaluate(() => [...document.querySelectorAll('.dr-sets .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')])), [['All topics', 'true'], ['Ready for calculus', 'false']], 'All topics open to start');
   eq(menu.counts, ['All 7 skills', '5 skills'], 'each topic says how many skills it holds');
   eq([menu.open, menu.all], [0, 'Tick all'], 'the skills folded away');
   assert(menu.skills >= 40, 'about forty skills: ' + menu.skills);
@@ -141,7 +144,7 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
   eq(await page.locator('.dr-topic[data-group="percentages"] .dr-skill input:checked').count(), 0, 'and cleared whole');
   // Tick all, then Clear all, then Generate with nothing ticked.
   await tap(app, '.dr-all');
-  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [8, 'Clear all'], 'Tick all ticks every topic');
+  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [9, 'Clear all'], 'Tick all ticks every topic');
   await tap(app, '.dr-all');
   eq(await page.locator('.dr-box:checked').count(), 0, 'Clear all clears them');
   await tap(app, '.dr-go');
@@ -163,7 +166,7 @@ await test('several topics: each problem comes from one of them at random, never
   assert(names.some((n) => neg.includes(n)) && names.includes('Degrees and radians'), 'both topics come up: ' + names.join(', '));
   for (let i = 1; i < names.length; i++) assert(names[i] !== names[i - 1], 'never the same skill twice running: ' + names.join(', '));
   eq(await text(app, '.dr-count'), '0 of 13 right this sitting', 'one count for the whole mix');
-  eq(await page.evaluate(() => JSON.parse(localStorage.getItem('mu.drill'))), { skills: ['neg-add', 'neg-sub', 'neg-mul', 'neg-div', 'neg-order', 'trig-rad'], level: 1 }, 'kept on this device');
+  eq(await page.evaluate(() => { const o = JSON.parse(localStorage.getItem('mu.drill')); return [o.set, o.sets.all, o.level]; }), ['all', ['neg-add', 'neg-sub', 'neg-mul', 'neg-div', 'neg-order', 'trig-rad'], 1], 'kept on this device');
   await noSideways(app, 'mixed');
   await shot(app, 'mixed-360-light');
   // Change goes back to the ticks as they were: Trigonometry part-ticked and open.
@@ -346,7 +349,7 @@ await test('this device remembers the ticks and level, an older single skill too
   const app = await open();
   const page = app.page;
   await pick(app, 'pow-eval', 'Hard');
-  eq(await page.evaluate(() => JSON.parse(localStorage.getItem('mu.drill'))), { skills: ['pow-eval'], level: 3 }, 'kept on this device');
+  eq(await page.evaluate(() => { const o = JSON.parse(localStorage.getItem('mu.drill')); return [o.set, o.sets.all, o.level]; }), ['all', ['pow-eval'], 3], 'kept on this device');
   assert((await page.locator('.dr-q sup').count()) === 1, 'the power is raised');
   await shot(app, 'power-360-light');
   await page.goto(app.url('#/'));
@@ -364,7 +367,7 @@ await test('this device remembers the ticks and level, an older single skill too
   // Every skill at every level draws without an error and without a sideways scroll.
   const wide = await page.evaluate(() => {
     const out = [];
-    for (const g of U.drill.groups) for (const s of g.skills) for (let L = 1; L <= 3; L++) for (let i = 0; i < 4; i++) {
+    for (const g of U.drill.groups) for (const s of g.skills) for (let L = 1; L <= 3; L++) for (let i = 0; i < 8; i++) {
       const p = U.drill.make(s.id, L), box = document.createElement('div');
       box.className = 'dr-problem'; box.style.cssText = 'position:absolute;left:0;top:0;width:328px;visibility:hidden';
       const h = document.createElement('h1'); h.className = 'dr-q'; U.generator.draw(h, p.q); box.appendChild(h);
@@ -372,12 +375,88 @@ await test('this device remembers the ticks and level, an older single skill too
       p.steps.forEach((line) => { const li = document.createElement('li'); U.generator.draw(li, line); ol.appendChild(li); });
       box.appendChild(ol); document.body.appendChild(box);
       if (box.scrollWidth > 329) out.push(s.id + ' L' + L + ': ' + box.scrollWidth + ' px: ' + p.q);
-      if (/\^\{|_\w/.test(box.textContent)) out.push(s.id + ' L' + L + ': a mark left undrawn in "' + box.textContent.slice(0, 120) + '"');
+      if (/\^\{|\{\{|_\w/.test(box.textContent)) out.push(s.id + ' L' + L + ': a mark left undrawn in "' + box.textContent.slice(0, 120) + '"');
       box.remove();
     }
     return out;
   });
   eq(wide, [], 'every problem and its working fit a phone and leave no marks');
+});
+
+await test('Ready for calculus: five topics with their own ticks, and algebra typed with x, ² and brackets', async () => {
+  const app = await open();
+  const page = app.page;
+  await page.locator('.dr-topics').waitFor({ timeout: 20000 });
+  await tap(app, '.dr-topic[data-group="circuits"] .dr-tl');   // All topics: Fractions and Circuits
+  await tap(app, '.dr-sets .chip[data-set="calculus"]');
+  await page.locator('.dr-topic[data-group="c-algebra"]').waitFor({ timeout: 4000 });
+  const menu = await page.evaluate(() => ({
+    sets: [...document.querySelectorAll('.dr-sets .chip')].map((c) => c.getAttribute('aria-pressed')),
+    focused: document.activeElement && document.activeElement.dataset.set,
+    lede: document.querySelector('.lsn-one').textContent,
+    topics: [...document.querySelectorAll('.dr-tt')].map((t) => t.textContent),
+    counts: [...document.querySelectorAll('.dr-n')].map((n) => n.textContent),
+    all: document.querySelector('.dr-all').textContent,
+  }));
+  eq([menu.sets, menu.focused], [['false', 'true'], 'calculus'], 'the switch shows the set, and keeps the focus');
+  assert(/five topics calculus is built on/.test(menu.lede), 'the set says what it is: ' + menu.lede);
+  eq(menu.topics, ['Fractions and negative numbers', 'Powers', 'Algebra', 'Gradient and functions', 'Trigonometry'], 'the five topics');
+  eq(menu.counts, ['All 9 skills', 'All 4 skills', 'All 5 skills', 'All 3 skills', 'All 6 skills'], 'every skill ticked to start');
+  eq(menu.all, 'Clear all', 'all ticked');
+  await noSideways(app, 'calculus menu');
+  await shot(app, 'calculus-menu-360-light');
+
+  // Factorising a quadratic: the keys, the unfinished form said without a go, then brackets typed.
+  await choose(app, ['alg-quad'], 'Easy');
+  const keys = await page.evaluate(() => [...document.querySelectorAll('.dr-key')].map((k) => [k.textContent, k.getAttribute('aria-label')]));
+  eq(keys, [['x', 'x'], ['²', 'Squared'], ['(', 'Open bracket'], [')', 'Close bracket'], ['−', 'Minus']], 'the keys algebra needs');
+  eq(await page.locator('.dr-input').getAttribute('inputmode'), 'text', 'a full keyboard for letters');
+  const q = await question(app);
+  const m = /^Factorise x2 \+ (\d+)x \+ (\d+)\.$/.exec(q);
+  assert(m, 'a quadratic: ' + q);
+  const b = Number(m[1]), c = Number(m[2]);
+  let r = 1; while (r * (b - r) !== c) r++;
+  await shot(app, 'algebra-360-light');
+  await type(app, 'y + 2');
+  eq(await text(app, '.dr-msg'), 'Type it with x, numbers, brackets and powers, like 2x² − 3x.', 'a letter it does not know is said');
+  // x² typed with the keys, then the rest.
+  await page.locator('.dr-input').fill('');
+  await tap(app, '.dr-key[aria-label="x"]');
+  await tap(app, '.dr-key[aria-label="Squared"]');
+  await page.locator('.dr-input').pressSequentially(`+${b}x+${c}`);
+  eq(await page.locator('.dr-input').inputValue(), `x²+${b}x+${c}`, 'the keys type at the caret');
+  await tap(app, '.dr-check');
+  eq(await text(app, '.dr-msg'), 'That is the same amount. Now write it as two brackets.', 'the question typed back is the same amount, not finished');
+  eq(await page.locator('.dr-verdict').count(), 0, 'and not a go');
+  await page.locator('.dr-input').fill('');
+  for (const part of ['(', 'x', `+${r}`, ')', '(', 'x', `+${b - r}`, ')']) {
+    const key = { '(': 'Open bracket', ')': 'Close bracket', x: 'x' }[part];
+    if (key) await tap(app, `.dr-key[aria-label="${key}"]`); else await page.locator('.dr-input').pressSequentially(part);
+  }
+  eq(await page.locator('.dr-input').inputValue(), `(x+${r})(x+${b - r})`, 'brackets typed with the keys');
+  await tap(app, '.dr-check');
+  eq(await text(app, '.dr-verdict'), 'Right.', 'factorised, first go');
+  eq(await text(app, '.dr-count'), '1 of 1 right this sitting', 'neither message cost a go');
+  await tap(app, 'details.dr-work summary');
+  await noSideways(app, 'algebra right');
+  await shot(app, 'algebra-right-360-light');
+
+  // Each set keeps its own ticks; the set itself is remembered.
+  const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('mu.drill')));
+  eq([kept.set, kept.sets.calculus, kept.sets.all.includes('el-ohm'), kept.level], ['calculus', ['alg-quad'], true, 1], 'kept on this device, set by set');
+  await tap(app, '.dr-change');
+  await page.locator('.dr-topics').waitFor({ timeout: 4000 });
+  eq(await page.locator('.dr-skill input:checked').evaluateAll((x) => x.map((b) => b.dataset.skill)), ['alg-quad'], 'the calculus ticks as left');
+  await tap(app, '.dr-sets .chip[data-set="all"]');
+  eq(await page.locator('.dr-tl .dr-box:checked').evaluateAll((x) => x.map((b) => b.dataset.group)), ['fractions', 'circuits'], 'All topics keeps its own');
+  // A link can open the set.
+  const link = await page.evaluate(() => U.generator.href(['alg-expand'], 3, 'calculus'));
+  eq(link, '#/generator?set=calculus&skills=alg-expand&level=3', 'a link names the set');
+  await page.goto(app.url(link));
+  await page.locator('.dr-q').waitFor({ timeout: 20000 });
+  eq(await page.evaluate(() => document.querySelector('.dr-eb').textContent), 'Expanding bracketsHard', 'straight to the problem');
+  await noSideways(app, 'expand hard');
+  eq(asked, 0, 'the model is never called');
 });
 
 console.log('\n' + results.map((r) => `${r.ok ? 'PASS' : 'FAIL'}  ${r.name}`).join('\n'));

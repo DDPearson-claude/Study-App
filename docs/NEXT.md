@@ -1,6 +1,6 @@
 # Next version: what is left
 
-Release 48 (published 4 Dec 2026) is the live app: the Problem generator with tick boxes (below), the Library home, the
+Release 49 (published 4 Dec 2026) is the live app: the Problem generator with its Ready for calculus set (below), the Library home, the
 puzzle box hidden (U.flags.puzzleBox, since 25 Oct), the read-through fixes of release 46 (a part's
 tag kept in one piece, a unit not said twice, long answers inside their border), and the quick wins
 of release 45 from the audit of 13 Nov
@@ -8,6 +8,13 @@ of release 45 from the audit of 13 Nov
 step, a list of courses in progress, the laptop layouts, whether spaced review stays off, and the
 content decisions). The notes below this line are older; where they say "not yet published",
 it has been.
+
+Release 49 (published 4 Dec 2026, version 49): the Problem generator's second set, Ready for calculus, five
+topics drawn from its skills (Dan, 4 Dec: "build it with five topics"), and eight new skills: writing as
+a power of x, expanding brackets (with (x + h)² and (x + h)³ − x³), taking out a common factor,
+factorising quadratics, working out f(a), the slope between two close points, sine and cosine of
+any angle, and reading a wave. Algebra answers are typed as algebra and read by the app's own code.
+Not built: factorising quadratics whose x² has a number in front (2x² + 7x + 3), left for a later batch.
 
 Release 48 (published 4 Dec 2026, version 48): the Problem generator takes tick boxes, topics and their skills, and mixes
 problems from everything ticked (Dan, 4 Dec).

@@ -4,21 +4,23 @@
 // categories, and then the generator will generate random examples based on the categories that
 // have been chosen"). A topic's tick takes all its skills; its Skills button opens them, to tick
 // only some. The problems are made by 56-drill.js (code, never Claude), so each one is there the
-// moment he taps.
+// moment he taps. Two sets of topics (U.drill.sets), switched at the top of the menu: All topics, and
+// Ready for calculus (Dan, 4 Dec: "build it with five topics"), each with its own ticks.
 //
 // What he sees while working is only the problem, the calculator button where the skill wants
 // one, the answer box, and the skill's formula or rule behind one tap. A wrong answer gets one
 // more go, then the answer and the working. A right one offers the working and puts "Next
 // problem" under his thumb. Nothing here goes to spaced review and nothing is saved to the db:
-// the count of right answers is for this sitting only. This device remembers the skills and level
-// he last chose (localStorage 'mu.drill' {skills: [id], level}, always inside try; an older
-// {skill} reads as that one skill).
+// the count of right answers is for this sitting only. This device remembers the set, each set's
+// ticks and the level (localStorage 'mu.drill' {set, sets: {all: [id], calculus: [id]}, level},
+// always inside try; release 48's {skills} and release 47's {skill} read as All topics' ticks).
+// An algebra answer (kind 'expr') is typed with x, ² and brackets on keys under the box.
 //
-//   U.generator.href(skills?, level?) -> '#/generator[?skills=a+b&level=]'   skills: an id or a
-//       list of ids, joined by + (a query value passes U.validId, which has no comma); a link that
-//       names skills goes straight to a problem
-//   U.generator.draw(el, text) -> el    a problem's text: digits/digits as a stacked fraction,
-//       ^{…} as a power, the rest through U.inline (so X_L is a subscript)
+//   U.generator.href(skills?, level?, set?) -> '#/generator[?set=&skills=a+b&level=]'   skills: an
+//       id or a list of ids, joined by + (a query value passes U.validId, which has no comma); a
+//       link that names skills goes straight to a problem
+//   U.generator.draw(el, text) -> el    a problem's text: {{top|bottom}} and digits/digits as a
+//       stacked fraction, ^{…} as a power, the rest through U.inline (so X_L is a subscript)
 (function () {
   'use strict';
   var KEY = 'mu.drill';
@@ -26,8 +28,9 @@
   function fine() { return !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches); }
   var MINUS = '−';
 
-  function href(skills, level) {
+  function href(skills, level, set) {
     var q = [], list = Array.isArray(skills) ? skills : skills ? [skills] : [];
+    if (set) q.push('set=' + encodeURIComponent(set));
     if (list.length) q.push('skills=' + list.map(encodeURIComponent).join('+'));
     if (level) q.push('level=' + encodeURIComponent(level));
     return '#/generator' + (q.length ? '?' + q.join('&') : '');
@@ -35,8 +38,8 @@
   function recall() {
     try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
   }
-  function remember(skills, level) {
-    try { localStorage.setItem(KEY, JSON.stringify({ skills: skills, level: level })); } catch (e) { /* kept for this visit only */ }
+  function remember(o) {
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* kept for this visit only */ }
   }
   // Skill ids that exist, from a list, one id, or "a+b" in a link.
   function known(v) {
@@ -48,16 +51,17 @@
   function stacked(top, bottom) {
     return U.h('span', { class: 'dr-frac' }, U.h('span', { class: 'dr-frac-t' }, top), U.h('span', { class: 'visually-hidden' }, '/'), U.h('span', { class: 'dr-frac-b' }, bottom));
   }
-  var MARK = /\^\{([^}]{1,12})\}|\(([^()]{1,24})\)\/(\d{1,4})|(\d{1,4}|x)\/(\d{1,4}|x)/g;
+  // {{top|bottom}} (each may hold a power), ^{…}, (top)/bottom and digits/digits.
+  var MARK = /\{\{((?:[^{}|]|\{[^{}]*\})+)\|((?:[^{}|]|\{[^{}]*\})+)\}\}|\^\{([^}]{1,12})\}|\(([^()]{1,24})\)\/(\d{1,4})|(\d{1,4}|x)\/(\d{1,4}|x)/;
   function draw(el, text) {
     text = String(text == null ? '' : text);
-    var last = 0, m;
-    MARK.lastIndex = 0;
-    while ((m = MARK.exec(text))) {
+    var re = new RegExp(MARK.source, 'g'), last = 0, m;   // its own: a stacked part draws itself
+    while ((m = re.exec(text))) {
       if (m.index > last) U.inline(el, text.slice(last, m.index));
-      if (m[1] != null) el.appendChild(U.h('sup', null, m[1]));
-      else if (m[2] != null) el.appendChild(stacked(m[2], m[3]));
-      else el.appendChild(stacked(m[4], m[5]));
+      if (m[1] != null) el.appendChild(stacked(draw(U.h('span'), m[1]), draw(U.h('span'), m[2])));
+      else if (m[3] != null) el.appendChild(U.h('sup', null, m[3]));
+      else if (m[4] != null) el.appendChild(stacked(m[4], m[5]));
+      else el.appendChild(stacked(m[6], m[7]));
       last = m.index + m[0].length;
     }
     if (last < text.length) U.inline(el, text.slice(last));
@@ -67,17 +71,27 @@
   function screen(params, ctx) {
     var D = U.drill, was = recall();
     var q = ctx.query || {};
-    // The ticked skills: a link's, else what he chose last, else the first topic whole.
+    function setOf(id) { return D.sets.filter(function (x) { return x.id === id; })[0] || null; }
+    function idsOf(set) { var out = []; set.groups.forEach(function (g) { g.skills.forEach(function (s) { out.push(s.id); }); }); return out; }
     var linked = known(q.skills).concat(known(q.skill));
-    var start = linked.length ? linked : known(was.skills).length ? known(was.skills) : known(was.skill);
-    if (!start.length) start = D.groups[0].skills.map(function (s) { return s.id; });
+    var setId = setOf(q.set) ? q.set : linked.length ? 'all' : setOf(was.set) ? was.set : 'all';
+    // Each set's ticks: a link's, else what he chose last, else All topics' first topic whole and
+    // Ready for calculus whole.
+    var saved = was.sets && typeof was.sets === 'object' ? was.sets : {};
+    var all = known(saved.all).length ? known(saved.all) : known(was.skills).length ? known(was.skills) : known(was.skill);
+    var ticks = {
+      all: all.length ? all : D.sets[0].groups[0].skills.map(function (s) { return s.id; }),
+      calculus: saved.calculus ? known(saved.calculus) : idsOf(setOf('calculus')),
+    };
+    if (linked.length) ticks[setId] = linked.filter(function (id) { return idsOf(setOf(setId)).indexOf(id) >= 0; });
     var on = {};
-    start.forEach(function (id) { on[id] = true; });
-    function ticked() {
-      var out = [];
-      D.groups.forEach(function (g) { g.skills.forEach(function (s) { if (on[s.id]) out.push(s.id); }); });
-      return out;
+    D.sets.forEach(function (set) { on[set.id] = {}; (ticks[set.id] || []).forEach(function (id) { on[set.id][id] = true; }); });
+    // The ticked skills of a set (the open one by default), in the menu's order.
+    function ticked(id) {
+      var o = on[id || setId];
+      return idsOf(setOf(id || setId)).filter(function (sid) { return o[sid]; });
     }
+    function keep() { remember({ set: setId, sets: { all: ticked('all'), calculus: ticked('calculus') }, level: level }); }
     var skillId = null;   // the skill of the problem on screen
     var level = Math.min(3, Math.max(1, Math.round(Number(q.level || was.level)) || 1));
     var tally = { done: 0, right: 0 }, recent = [];
@@ -105,19 +119,29 @@
       U.setTitle('Problem generator');
       showCalc(false);
       U.clear(body);
-      var rows = D.groups.map(topic);
+      var set = setOf(setId), o = on[setId], total = idsOf(set).length;
+      var rows = set.groups.map(topic);
       var all = U.h('button', { class: 'linkish dr-all', type: 'button', on: { click: function () {
-        var every = ticked().length === D.groups.reduce(function (n, g) { return n + g.skills.length; }, 0);
-        D.groups.forEach(function (g) { g.skills.forEach(function (s) { if (every) delete on[s.id]; else on[s.id] = true; }); });
+        var every = ticked().length === total;
+        idsOf(set).forEach(function (id) { if (every) delete o[id]; else o[id] = true; });
         sync();
       } } });
       var warn = U.h('p', { class: 'dr-warn small', role: 'status' });
       function sync() {
         rows.forEach(function (r) { r.sync(); });
-        var n = ticked().length, total = D.groups.reduce(function (t, g) { return t + g.skills.length; }, 0);
+        var n = ticked().length;
         all.textContent = n === total ? 'Clear all' : 'Tick all';
         if (n) warn.textContent = '';
       }
+      // Which set of topics: its own ticks come with it.
+      var sets = U.h('div', { class: 'dr-sets', role: 'group', 'aria-label': 'Which topics' }, D.sets.map(function (x) {
+        return U.h('button', { class: 'chip', type: 'button', 'data-set': x.id, 'aria-pressed': String(x.id === setId), on: { click: function () {
+          if (x.id === setId) return;
+          setId = x.id; keep(); menu();
+          var b = body.querySelector('[data-set="' + x.id + '"]');
+          try { if (b) b.focus({ preventScroll: true }); } catch (e) { /* not focusable */ }
+        } } }, x.title);
+      }));
       var chips = U.h('div', { class: 'dr-levels', role: 'group', 'aria-labelledby': 'dr-level-l' }, D.LEVELS.map(function (name, i) {
         var b = U.h('button', { class: 'chip', type: 'button', 'aria-pressed': String(level === i + 1), on: { click: function () {
           level = i + 1;
@@ -128,12 +152,14 @@
       var go = U.h('button', { class: 'btn lsn-main dr-go', type: 'button', on: { click: function () {
         var ids = ticked();
         if (!ids.length) { warn.textContent = 'Tick at least one topic.'; return; }
-        remember(ids, level); recent = []; skillId = null; problem();
+        keep(); recent = []; skillId = null; problem();
       } } }, 'Generate');
       body.appendChild(U.h('header', { class: 'lsn-head rd-head' },
         U.h('h1', { class: 'lsn-title', tabindex: '-1' }, 'Problem generator'),
-        U.h('p', { class: 'lsn-one' }, 'Tick one topic or several. Each tap makes a new problem from one of them, picked at random.')));
-      body.appendChild(U.h('section', { class: 'dr-menu' },
+        U.h('p', { class: 'lsn-one' }, setId === 'calculus'
+          ? 'The five topics calculus is built on. Tick one or several. Each tap makes a new problem from one of them, picked at random.'
+          : 'Tick one topic or several. Each tap makes a new problem from one of them, picked at random.')));
+      body.appendChild(U.h('section', { class: 'dr-menu' }, sets,
         U.h('div', { class: 'dr-topics-head' }, U.h('p', { class: 'qc-label', id: 'dr-topics-l' }, 'Topics'), all),
         U.h('div', { class: 'dr-topics', role: 'group', 'aria-labelledby': 'dr-topics-l' }, rows.map(function (r) { return r.el; })),
         U.h('p', { class: 'qc-label', id: 'dr-level-l' }, 'Level'), chips, warn, go, countLine()));
@@ -144,19 +170,19 @@
       function topic(g) {
         var listId = 'dr-sk-' + g.id;
         var box = U.h('input', { class: 'dr-box', type: 'checkbox', 'data-group': g.id, on: { change: function () {
-          g.skills.forEach(function (s) { if (box.checked) on[s.id] = true; else delete on[s.id]; });
+          g.skills.forEach(function (s) { if (box.checked) o[s.id] = true; else delete o[s.id]; });
           sync();
         } } });
         var count = U.h('span', { class: 'dr-n muted small' });
         var skills = g.skills.map(function (s) {
           var b = U.h('input', { class: 'dr-box', type: 'checkbox', 'data-skill': s.id, on: { change: function () {
-            if (b.checked) on[s.id] = true; else delete on[s.id];
+            if (b.checked) o[s.id] = true; else delete o[s.id];
             sync();
           } } });
           return { id: s.id, box: b, el: U.h('label', { class: 'dr-skill' }, b, U.h('span', null, s.name)) };
         });
         var list = U.h('div', { class: 'dr-skills', id: listId, role: 'group', 'aria-label': g.title + ' skills' }, skills.map(function (x) { return x.el; }));
-        var n0 = g.skills.filter(function (s) { return on[s.id]; }).length;
+        var n0 = g.skills.filter(function (s) { return o[s.id]; }).length;
         list.hidden = !(n0 && n0 < g.skills.length);
         var tog = U.h('button', { class: 'dr-tog', type: 'button', 'aria-controls': listId, 'aria-expanded': String(!list.hidden), 'aria-label': 'Skills in ' + g.title, on: { click: function () {
           list.hidden = !list.hidden;
@@ -166,7 +192,7 @@
           U.h('div', { class: 'dr-row' }, U.h('label', { class: 'dr-tl' }, box, U.h('span', { class: 'dr-tt' }, g.title), count), tog), list);
         return { el: el, sync: function () {
           var n = 0;
-          skills.forEach(function (x) { x.box.checked = !!on[x.id]; if (on[x.id]) n++; });
+          skills.forEach(function (x) { x.box.checked = !!o[x.id]; if (o[x.id]) n++; });
           var len = g.skills.length;
           box.checked = n === len;
           box.indeterminate = n > 0 && n < len;
@@ -178,7 +204,7 @@
 
     // ---------- one problem ----------
     function fresh() {
-      skillId = D.pick(ticked(), skillId);
+      skillId = D.pick(ticked(), skillId, null, setId);
       var p = null;
       for (var i = 0; i < 12; i++) { p = D.make(skillId, level); if (recent.indexOf(p.q) < 0) break; }
       recent.push(p.q);
@@ -192,15 +218,17 @@
       U.clear(body);
 
       var msg = U.h('p', { class: 'qc-typed-msg dr-msg small', id: U.id('drmsg'), role: 'status' });
-      var input = U.h('input', { class: 'input qc-typed-input dr-input', type: 'text', inputmode: p.kind === 'fraction' ? 'text' : 'decimal', enterkeyhint: 'done', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: '40',
-        'aria-label': 'Your answer' + (p.unit ? ', in ' + p.unit : p.kind === 'fraction' ? ', as a fraction' : ''), 'aria-describedby': msg.id });
+      var algebra = p.kind === 'expr', withH = algebra && p.vars.indexOf('h') >= 0;
+      var input = U.h('input', { class: 'input qc-typed-input dr-input', type: 'text', inputmode: p.kind === 'fraction' || algebra ? 'text' : 'decimal', enterkeyhint: 'done', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: algebra ? '60' : '40',
+        'aria-label': 'Your answer' + (p.unit ? ', in ' + p.unit : p.kind === 'fraction' ? ', as a fraction' : algebra ? ', as algebra in ' + (withH ? 'x and h' : 'x') : ''), 'aria-describedby': msg.id });
       var check = U.h('button', { class: 'btn lsn-main dr-check', type: 'button', disabled: 'disabled', on: { click: submit } }, 'Check');
       input.addEventListener('input', function () { check.disabled = !input.value.trim(); if (!locked) { msg.textContent = ''; box.classList.remove('is-retry'); } });
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
       // Keys the phone's number pad leaves out: typed in at the caret, the box keeps the focus.
-      var keys = s.keys.concat(p.kind === 'fraction' ? [' '] : []);
+      var keys = (p.keys || s.keys).concat(p.kind === 'fraction' ? [' '] : []);
+      var NAME = { '−': 'Minus', '/': 'Fraction bar', ' ': 'Space', '²': 'Squared', '³': 'Cubed', '(': 'Open bracket', ')': 'Close bracket' };
       var pad = keys.length ? U.h('div', { class: 'dr-keys' }, keys.map(function (k) {
-        return U.h('button', { class: 'dr-key', type: 'button', 'aria-label': k === MINUS ? 'Minus' : k === '/' ? 'Fraction bar' : 'Space', on: { click: function () { type(k === MINUS ? '-' : k); } } }, k === ' ' ? 'space' : k);
+        return U.h('button', { class: 'dr-key', type: 'button', 'aria-label': NAME[k] || k, on: { click: function () { type(k === MINUS ? '-' : k); } } }, k === ' ' ? 'space' : k);
       })) : null;
       var box = U.h('div', { class: 'qc-typed dr-answer' },
         U.h('div', { class: 'qc-typed-row' }, input, p.unit ? U.h('span', { class: 'qc-typed-unit', 'aria-hidden': 'true' }, p.unit) : null), pad, msg);
@@ -237,12 +265,14 @@
         if (r.state === 'empty') { msg.textContent = 'Type your answer first.'; return; }
         if (r.state === 'decimal') { say('Give it as a fraction, like 3/4.'); return; }
         if (r.state === 'unreadable') {
-          say(p.kind === 'fraction' ? 'Type a fraction like 3/4, or a mixed number like 1 3/4.'
+          say(algebra ? (withH ? 'Type it with x, h, numbers, brackets and powers, like 2xh + h².' : 'Type it with x, numbers, brackets and powers, like 2x² ' + MINUS + ' 3x.')
+            : p.kind === 'fraction' ? 'Type a fraction like 3/4, or a mixed number like 1 3/4.'
             : r.unit ? (p.unit ? 'Type the number in ' + p.unit + '.' : 'Type just the number.') : 'Type a number, like ' + (p.value < 0 ? MINUS : '') + '12.5.');
           return;
         }
         // Right in value but not finished, or right in another prefix: said, and not counted as a go.
         if (r.state === 'lowest') { say('That is the right amount. Now give it in its lowest terms.'); return; }
+        if (r.state === 'form') { say(r.say); return; }
         if (r.prefix) { say('Check the prefix: this answer is in ' + p.unit + '.'); return; }
         tries++;
         if (r.state === 'wrong' && tries < 2) {
@@ -283,7 +313,7 @@
     }
 
     // A link that names skills goes straight to a problem.
-    if (linked.length) problem(); else menu();
+    if (linked.length && ticked().length) problem(); else menu();
   }
 
   U.generator = { href: href, draw: draw };

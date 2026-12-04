@@ -1465,6 +1465,9 @@ details[open] > summary .lsn-chev svg { transform: rotate(90deg); }
 /* The Problem generator (57-generator.js): a menu, then one problem at a time. The working screen
    holds only the problem, the answer box and the formula behind a tap. */
 .dr-menu { display: flex; flex-direction: column; gap: 12px; }
+/* Which set of topics: All topics, or Ready for calculus. */
+.dr-sets { display: flex; gap: 8px; margin-bottom: 4px; }
+.dr-sets .chip { flex: 1 1 0; min-height: 48px; justify-content: center; text-align: center; line-height: 1.25; }
 /* The topics: a tick box each, and a Skills button that opens the topic's own skills to tick. */
 .dr-topics-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .dr-topics-head .qc-label { margin: 0; }
@@ -1506,7 +1509,7 @@ details[open] > summary .lsn-chev svg { transform: rotate(90deg); }
 .dr-frac-b { padding: .06em .28em 0; }
 
 .dr-answer { gap: 10px; }
-.dr-keys { display: flex; gap: 8px; }
+.dr-keys { display: flex; flex-wrap: wrap; gap: 8px; }
 .dr-key { min-width: 56px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--heading); font: 700 1.1875rem/1 var(--sans); cursor: pointer; }
 .dr-key:active { background: var(--sunk); }
 .dr-foot { display: flex; }
@@ -3068,7 +3071,7 @@ h1 { font-weight: 700; }
 // ---- src/js/00-core.js ----
 // Core helpers shared by every module. See docs/ARCHITECTURE.md section 3.
 var U = (window.U = window.U || {});
-U.BUILD = "2026-12-04-2e7eb1d";
+U.BUILD = "2026-12-04-2912ec1";
 // ---------- switches ----------
 // U.flags.puzzleBox: the puzzle box (60-today.js): Today's box, review sessions (#/review), the
 // Library's and a course page's puzzle rows, the finish screen's puzzle line, the daily review
@@ -15916,22 +15919,30 @@ U.interactive = (function () {
 // Pure: no DOM, so Node runs every skill (tests/drill.test.mjs).
 //   U.drill.groups  -> [{id, title, skills: [skill]}]   in the menu's order, grouped as the courses are
 //   U.drill.skill(id) -> {id, name, group, calc, keys, hint: {label, text} | null} | null
-//       calc: the calculator button is offered; keys: extra keys under the box ('−', '/')
+//       calc: the calculator button is offered; keys: extra keys under the box ('−', '/', 'x', '²',
+//       '(', ')'); an expr problem's own keys, when it has them, take their place
 //   U.drill.LEVELS  -> ['Easy', 'Medium', 'Hard']
 //   U.drill.make(id, level 1..3, rand?) -> problem | null
-//       {skill, level, q, kind: 'number' | 'fraction', answer (as it reads), steps: [line],
+//       {skill, level, q, kind: 'number' | 'fraction' | 'expr', answer (as it reads), steps: [line],
 //        value, dp, unit (a number);  frac: {n, d} (a fraction);  v (which form), g (the givens)}
-//   U.drill.grade(text, problem) -> {state: 'right' | 'wrong' | 'empty' | 'unreadable' | 'lowest' | 'decimal', unit?, prefix?}
+//   U.drill.grade(text, problem) -> {state: 'right' | 'wrong' | 'empty' | 'unreadable' | 'lowest' | 'decimal' | 'form', unit?, prefix?, say?}
 //       a number is right to the places the question asks for (U.cards.gradeTyped); a fraction is
 //       right in its lowest terms, proper, improper or mixed ('lowest': the right value, not yet
-//       in lowest terms; 'decimal': a decimal typed where a fraction is asked for)
+//       in lowest terms; 'decimal': a decimal typed where a fraction is asked for). An expression
+//       (kind 'expr': {answer, key, poly, form: 'expanded' | 'factorised', linear, vars, keys}) is
+//       right when it is the same polynomial in the form asked for; the same in another form is
+//       'form', with what to do next in `say`
+//   U.drill.readExpr(text, vars?) -> {tree, poly} | {bad} | {empty}   typed algebra read, never run
 //   U.drill.rng(seed) -> rand   a seeded generator, for tests
-//   U.drill.pick(ids, last?, rand?) -> skill id | null   the next problem's skill from the ones he
+//   U.drill.sets -> [{id: 'all' | 'calculus', title, groups}]   the topics as the menu shows them:
+//       every skill by topic, and Ready for calculus, five topics of the same skills
+//   U.drill.pick(ids, last?, rand?, setId?) -> skill id | null   the next problem's skill from the ones he
 //       ticked (Dan, 4 Dec: "tick multiple categories… random examples based on the categories that
-//       have been chosen"): each ticked topic as likely as any other, then each of its ticked skills;
+//       have been chosen"): each ticked topic of the set (default 'all') as likely as any other, then
+//       each of its ticked skills;
 //       never `last` twice running while another skill is ticked. null when none is a skill.
-// Text marks the screen draws (57-generator.js): digits/digits is a fraction, ^{…} is a power,
-// X_L a subscript (U.inline).
+// Text marks the screen draws (57-generator.js): digits/digits and {{top|bottom}} are a fraction,
+// ^{…} is a power, X_L a subscript (U.inline). An expression in a question has no-break spaces.
 (function () {
   'use strict';
   var MINUS = '−', TIMES = '×', DIV = '÷', PI = 'π', ROOT = '√', DEG = '°', OHM = 'Ω', MU = 'µ', PHI = 'φ', THETA = 'θ';
@@ -16028,6 +16039,173 @@ U.interactive = (function () {
     var d, n;
     do { d = R.int(lo, hi); n = R.int(1, d - 1); } while (gcd(n, d) !== 1);
     return { n: n, d: d };
+  }
+
+  // ---------- expressions: algebra typed as an answer ----------
+  // A typed answer in x (and h) is read into a polynomial: {"i,j": coefficient} for x^i h^j. It is read
+  // by this tokenizer and parser, never run as code. Two answers are the same when their polynomials
+  // are; the form a skill asks for (multiplied out, or factorised) is read from how it was written.
+  var SUPS = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
+  function lex(text, vars) {
+    var s = String(text == null ? '' : text).replace(/[−‒–—]/g, '-').replace(/[×·∙*]/g, '*').replace(/÷/g, '/').replace(/[  ]/g, ' ');
+    var out = [], i = 0, m;
+    while (i < s.length) {
+      var ch = s[i], low = ch.toLowerCase();
+      if (ch === ' ') { i++; continue; }
+      if ((m = /^(?:\d+(?:\.\d+)?|\.\d+)/.exec(s.slice(i)))) { out.push({ t: 'n', v: Number(m[0]) }); i += m[0].length; continue; }
+      if (SUPS[ch] != null) { var d = ''; while (i < s.length && SUPS[s[i]] != null) d += SUPS[s[i++]]; out.push({ t: '^' }, { t: 'n', v: Number(d) }); continue; }
+      if (/[a-z]/i.test(ch)) { if (vars.indexOf(low) < 0) return null; out.push({ t: 'v', v: low }); i++; continue; }
+      if ('+-*/^()'.indexOf(ch) >= 0) { out.push({ t: ch }); i++; continue; }
+      if (ch === '{' || ch === '[') { out.push({ t: '(' }); i++; continue; }
+      if (ch === '}' || ch === ']') { out.push({ t: ')' }); i++; continue; }
+      return null;
+    }
+    return out;
+  }
+  // Nodes: num, var, br (a bracket), neg, pow {b, n}, inv (÷ a number), mul {f}, sum {terms: [{neg, e}]}.
+  function parse(tokens) {
+    var i = 0;
+    function peek(t) { return tokens[i] && tokens[i].t === t; }
+    function sum() {
+      var terms = [], neg = false;
+      if (peek('+') || peek('-')) { neg = tokens[i].t === '-'; i++; }
+      terms.push({ neg: neg, e: product() });
+      while (peek('+') || peek('-')) { neg = tokens[i].t === '-'; i++; terms.push({ neg: neg, e: product() }); }
+      return terms.length === 1 && !terms[0].neg ? terms[0].e : { k: 'sum', terms: terms };
+    }
+    // 3x, x(x + 1), (x + 1)(x + 2) and (x + 1)2 multiply without a sign; a number after x needs one.
+    function product() {
+      var f = [power()];
+      for (;;) {
+        if (peek('*')) { i++; f.push(power()); }
+        else if (peek('/')) { i++; f.push({ k: 'inv', e: power() }); }
+        else if (peek('v') || peek('(') || (peek('n') && tokens[i - 1].t === ')')) f.push(power());
+        else break;
+      }
+      return f.length === 1 ? f[0] : { k: 'mul', f: f };
+    }
+    function power() {
+      var b = atom();
+      while (peek('^')) {
+        i++;
+        var e = atom(), n = e.k === 'num' ? e.v : e.k === 'br' && e.e.k === 'num' ? e.e.v : -1;
+        if (!(n >= 0 && n <= 9 && n === Math.round(n))) throw new Error('power');
+        b = { k: 'pow', b: b, n: n };
+      }
+      return b;
+    }
+    function atom() {
+      var t = tokens[i];
+      if (!t) throw new Error('end');
+      i++;
+      if (t.t === 'n') return { k: 'num', v: t.v };
+      if (t.t === 'v') return { k: 'var', v: t.v };
+      if (t.t === '-') return { k: 'neg', e: power() };
+      if (t.t === '(') { var e = sum(); if (!peek(')')) throw new Error('bracket'); i++; return { k: 'br', e: e }; }
+      throw new Error('token');
+    }
+    var tree = sum();
+    if (i !== tokens.length) throw new Error('left over');
+    return tree;
+  }
+  function tidy(o) { for (var k in o) if (Math.abs(o[k]) < 1e-9) delete o[k]; return o; }
+  function pc(c) { var o = {}; o['0,0'] = c; return tidy(o); }
+  function padd(a, b, s) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = (o[k] || 0) + (s == null ? 1 : s) * b[k]; return tidy(o); }
+  function pmul(a, b) {
+    var o = {};
+    for (var k in a) for (var j in b) {
+      var x = k.split(','), y = j.split(','), key = (+x[0] + +y[0]) + ',' + (+x[1] + +y[1]);
+      o[key] = (o[key] || 0) + a[k] * b[j];
+    }
+    return tidy(o);
+  }
+  function poly(n) {
+    if (n.k === 'num') return pc(n.v);
+    if (n.k === 'var') { var o = {}; o[n.v === 'x' ? '1,0' : '0,1'] = 1; return o; }
+    if (n.k === 'br') return poly(n.e);
+    if (n.k === 'neg') return pmul(pc(-1), poly(n.e));
+    if (n.k === 'pow') { var r = pc(1), b = poly(n.b); for (var j = 0; j < n.n; j++) r = pmul(r, b); return r; }
+    if (n.k === 'inv') { var c = poly(n.e), keys = Object.keys(c); if (keys.length !== 1 || keys[0] !== '0,0') throw new Error('divide'); return pc(1 / c['0,0']); }
+    if (n.k === 'mul') return n.f.reduce(function (acc, f) { return pmul(acc, poly(f)); }, pc(1));
+    return n.terms.reduce(function (acc, t) { return padd(acc, poly(t.e), t.neg ? -1 : 1); }, {});
+  }
+  function psame(a, b) {
+    var k;
+    for (k in a) if (Math.abs(a[k] - (b[k] || 0)) > 1e-9) return false;
+    for (k in b) if (!(k in a)) return false;
+    return true;
+  }
+  function readExpr(text, vars) {
+    var toks = lex(text, vars || ['x']);
+    if (!toks) return { bad: true };
+    if (!toks.length) return { empty: true };
+    try { var tree = parse(toks); return { tree: tree, poly: poly(tree) }; } catch (e) { return { bad: true }; }
+  }
+  function bracketed(n) {
+    return !!n && (n.k === 'br' || (n.e && bracketed(n.e)) || (n.b && bracketed(n.b)) || (n.f && n.f.some(bracketed)) || (n.terms && n.terms.some(function (t) { return bracketed(t.e); })));
+  }
+  // Multiplied out: no brackets, and no two terms the same power (the like terms collected).
+  function expandedForm(tree) {
+    if (bracketed(tree)) return 'brackets';
+    var seen = {}, terms = tree.k === 'sum' ? tree.terms.map(function (t) { return t.e; }) : [tree];
+    for (var j = 0; j < terms.length; j++) {
+      var keys = Object.keys(poly(terms[j]));
+      if (keys.length !== 1 || seen[keys[0]]) return 'collect';
+      seen[keys[0]] = true;
+    }
+    return '';
+  }
+  // A bracket that still holds a common factor: a number above 1, or an x or h in every term.
+  function hasCommon(p) {
+    var g = 0, minX = Infinity, minH = Infinity, whole = true;
+    Object.keys(p).forEach(function (k) {
+      var c = p[k], e = k.split(',');
+      if (Math.abs(c - Math.round(c)) > 1e-9) whole = false; else g = gcd(g, Math.round(c));
+      minX = Math.min(minX, +e[0]); minH = Math.min(minH, +e[1]);
+    });
+    return (whole && g > 1) || minX > 0 || minH > 0;
+  }
+  // Factorised: one product (a minus in front allowed) with a bracket of two or more terms, and no
+  // bracket still holding a common factor; `linear`: every such bracket no higher than x itself.
+  function factorisedForm(tree, linear) {
+    var n = tree;
+    if (n.k === 'sum') { if (n.terms.length !== 1) return 'sum'; n = n.terms[0].e; }
+    while (n.k === 'neg') n = n.e;
+    var parts = (n.k === 'mul' ? n.f : [n]).map(function (f) {
+      var b = f.k === 'pow' ? f.b : f;
+      while (b.k === 'neg') b = b.e;
+      return b.k === 'br' ? poly(b.e) : null;
+    }).filter(function (p) { return p && Object.keys(p).length >= 2; });
+    if (!parts.length) return 'sum';
+    for (var j = 0; j < parts.length; j++) {
+      if (hasCommon(parts[j])) return 'common';
+      if (linear && Object.keys(parts[j]).some(function (k) { return +k.split(',')[0] > 1; })) return 'linear';
+    }
+    return '';
+  }
+  // A polynomial as it is written: highest power first, x before h, true minus signs, ^{n} for powers.
+  function mono(ex, eh) { return (ex ? 'x' + (ex > 1 ? '^{' + ex + '}' : '') : '') + (eh ? 'h' + (eh > 1 ? '^{' + eh + '}' : '') : ''); }
+  function pstr(p) {
+    var keys = Object.keys(p).sort(function (a, b) {
+      var x = a.split(',').map(Number), y = b.split(',').map(Number);
+      return (y[0] + y[1]) - (x[0] + x[1]) || y[0] - x[0];
+    });
+    if (!keys.length) return '0';
+    return keys.map(function (k, j) {
+      var c = p[k], e = k.split(',').map(Number), lit = mono(e[0], e[1]), a = Math.abs(c), body = (a === 1 && lit ? '' : num(a)) + lit;
+      return j === 0 ? (c < 0 ? MINUS : '') + body : (c < 0 ? ' ' + MINUS + ' ' : ' + ') + body;
+    }).join('');
+  }
+  // What a keyboard types for an answer as written: x^2, plain minus signs, no spaces.
+  function keyOf(s) { return s.replace(/\^\{(\d+)\}/g, '^$1').replace(/−/g, '-').replace(/\s+/g, ''); }
+  // ax + b as a polynomial (plin); a term list [[coefficient, power of x, power of h]] as one.
+  function plin(a, b) { return padd(pmul(pc(a), { '1,0': 1 }), pc(b)); }
+  function pterms(list) { var o = {}; list.forEach(function (t) { var k = t[1] + ',' + (t[2] || 0); o[k] = (o[k] || 0) + t[0]; }); return tidy(o); }
+  // An answer to type as algebra. form: 'expanded' | 'factorised'; linear: factorised into first-power brackets.
+  function expr(q, answer, steps, o) {
+    o = o || {};
+    var key = keyOf(answer), r = readExpr(key, o.vars || ['x']);
+    return { kind: 'expr', q: q, answer: answer, key: key, poly: r.poly, form: o.form, linear: !!o.linear, vars: o.vars || ['x'], keys: o.keys || null, steps: steps, v: o.v || '', g: o.g || null };
   }
 
   var SK = [];
@@ -16272,6 +16450,40 @@ U.interactive = (function () {
     }
     return number(q + ' = ' + x + '^{n}. What is n?', n, { v: v, g: { a: a, b: b, c: c } }, steps.concat(['So n = ' + num(n) + '.']));
   });
+  // Every calculus rule works on x to a power, so each of these is rewritten as one: the powers
+  // on top added, the powers underneath taken away (g.top and g.bot list them as [n, d]).
+  skill('powers-and-roots', 'pow-x', 'Writing as a power of x', { keys: [MINUS, '/'], hint: rule('1 ' + DIV + ' x^{n} = x^{' + MINUS + 'n}.  ' + ROOT + 'x = x^{1/2}.  The cube root of x is x^{1/3}.  Multiplying adds the powers. Dividing takes them away.') }, function (L, R) {
+    var HALF = [1, 2], THIRD = [1, 3];
+    function P(f) { return f[1] === 1 ? num(f[0]) : (f[0] < 0 ? MINUS : '') + Math.abs(f[0]) + '/' + f[1]; }   // a power as written
+    function xp(f) { return 'x^{' + P(f) + '}'; }
+    var a = R.int(2, 5), b, c = R.pick([
+      // [the problem as written, the powers on top, the powers underneath, the first line of working]
+      L === 1 && function () { return ['{{1|' + mono(b = R.int(1, 6), 0) + '}}', [], [[b, 1]], 'One over a power is the same power made negative.']; },
+      L === 1 && function () { return [ROOT + 'x', [HALF], [], 'A square root is the power 1/2.']; },
+      L === 1 && function () { return ['∛x', [THIRD], [], 'A cube root is the power 1/3.']; },
+      L === 1 && function () { do { b = R.int(1, 7); } while (b === a + 2); return ['{{' + mono(a + 2, 0) + '|' + mono(b, 0) + '}}', [[a + 2, 1]], [[b, 1]], 'Dividing takes the powers away.']; },
+      L === 2 && function () { return ['{{1|' + ROOT + 'x}}', [], [HALF], 'A square root is the power 1/2, and one over it makes the power negative.']; },
+      L === 2 && function () { return ['{{1|∛x}}', [], [THIRD], 'A cube root is the power 1/3, and one over it makes the power negative.']; },
+      L === 2 && function () { return ['x' + ROOT + 'x', [[1, 1], HALF], [], 'x is x^{1}, and ' + ROOT + 'x is x^{1/2}. Multiplying adds the powers.']; },
+      L === 2 && function () { b = R.pick([2, 4, 5]); return ['∛(' + mono(b, 0) + ')', [[b, 3]], [], 'The cube root of a power divides the power by 3.']; },
+      L === 2 && function () { b = R.pick([3, 5, 7]); return [ROOT + '(' + mono(b, 0) + ')', [[b, 2]], [], 'The square root of a power halves the power.']; },
+      L === 2 && function () { return ['{{' + mono(a - 1, 0) + '|' + ROOT + 'x}}', [[a - 1, 1]], [HALF], ROOT + 'x is x^{1/2}. Dividing takes the powers away.']; },
+      L === 3 && function () { return [mono(a, 0) + ROOT + 'x', [[a, 1], HALF], [], ROOT + 'x is x^{1/2}. Multiplying adds the powers.']; },
+      L === 3 && function () { return ['{{1|' + mono(a, 0) + ROOT + 'x}}', [], [[a, 1], HALF], ROOT + 'x is x^{1/2}, so the bottom is x^{' + a + '} ' + TIMES + ' x^{1/2}. One over it makes the power negative.']; },
+      L === 3 && function () { return ['{{' + ROOT + 'x|' + mono(a, 0) + '}}', [HALF], [[a, 1]], ROOT + 'x is x^{1/2}. Dividing takes the powers away.']; },
+      L === 3 && function () { return ['{{' + mono(a, 0) + '|∛x}}', [[a, 1]], [THIRD], 'The cube root of x is x^{1/3}. Dividing takes the powers away.']; },
+      L === 3 && function () { b = R.pick([3, 5, 7]); return ['(' + ROOT + 'x)^{' + b + '}', [[b, 2]], [], ROOT + 'x is x^{1/2}. A power of a power multiplies them.']; },
+      L === 3 && function () { return ['{{1|∛(x^{2})}}', [], [[2, 3]], 'The cube root of x^{2} is x^{2/3}, and one over it makes the power negative.']; },
+    ].filter(Boolean))();
+    var sum = function (list) { return list.reduce(function (s, f) { return { n: s.n * f[1] + f[0] * s.d, d: s.d * f[1] }; }, { n: 0, d: 1 }); };
+    var top = F(sum(c[1]).n, sum(c[1]).d), bot = F(sum(c[2]).n, sum(c[2]).d), n = F(top.n * bot.d - bot.n * top.d, top.d * bot.d);
+    var steps = [c[3]];
+    if (c[1].length > 1) steps.push('On top: ' + c[1].map(P).join(' + ') + ' = ' + frs(top) + '.');
+    if (c[2].length > 1) steps.push('Underneath: ' + c[2].map(P).join(' + ') + ' = ' + frs(bot) + '.');
+    if (c[1].length && c[2].length) steps.push(frs(top) + ' ' + MINUS + ' ' + frs(bot) + ' = ' + frs(n) + '.');
+    steps.push('So ' + c[0] + ' = ' + xp([n.n, n.d]) + ', and the power is ' + frs(n) + '.');
+    return fraction('Write ' + c[0] + ' as one power of x. What is the power?', n, steps, { v: 'x', g: { top: c[1], bot: c[2] } });
+  });
   skill('powers-and-roots', 'pow-sci', 'Standard form', { calc: true, hint: rule('' + TIMES + ' 10^{n} moves the digits n places to the left. ' + TIMES + ' 10^{' + MINUS + 'n} moves them n places to the right.') }, function (L, R) {
     var a = R.int(11, 99) / 10, n, value;
     if (a === Math.round(a)) a += 0.1;
@@ -16313,6 +16525,94 @@ U.interactive = (function () {
       : from ? from + ' (' + PNAME[from] + ') means ' + (PRE[from] > 0 ? TIMES : DIV) + ' ' + num(by) + '.' : to + ' (' + PNAME[to] + ') is ' + (PRE[to] > 0 ? num(by) + ' times bigger' : num(by) + ' times smaller') + ' than the plain unit.';
     return number('Write ' + num(x) + ' ' + from + unit + ' in ' + to + unit + '.', value, { dp: dp, unit: to + unit, g: { x: x, from: from, to: to } },
       [why, 'So ' + (shift > 0 ? 'multiply' : 'divide') + ' by ' + num(by) + ': ' + num(x) + ' ' + (shift > 0 ? TIMES : DIV) + ' ' + num(by) + ' = ' + num(value, dp) + ' ' + to + unit + '.']);
+  });
+
+  // ======================================================================= Algebra
+  // Answers typed as algebra (expr above). g.expr is the expression in the question as written.
+  var ALG_KEYS = ['x', '²', '(', ')', MINUS];
+  // An expression in a question, kept on one line: "(x − 2)(x − 5)" never breaks inside.
+  function nb(s) { return String(s).replace(/ /g, '\u00a0'); }
+  function keysOf(p) { return Object.keys(p).sort(function (a, b) { var x = a.split(',').map(Number), y = b.split(',').map(Number); return (y[0] + y[1]) - (x[0] + x[1]) || y[0] - x[0]; }); }
+  function one(p, k) { var o = {}; o[k] = p[k]; return o; }
+  // A term inside a sum, bracketed when it is negative: (−4).
+  function tb(t) { var s = pstr(t); return s.charAt(0) === MINUS ? '(' + s + ')' : s; }
+  // "2x × x = 2x^{2}" for every pair of terms, one from each.
+  function products(A, B) {
+    var out = [];
+    keysOf(A).forEach(function (i) { keysOf(B).forEach(function (j) { out.push(tb(one(A, i)) + ' ' + TIMES + ' ' + tb(one(B, j)) + ' = ' + pstr(pmul(one(A, i), one(B, j)))); }); });
+    return out;
+  }
+  skill('algebra', 'alg-expand', 'Expanding brackets', { keys: ['x', '²', MINUS], hint: rule('Multiply every term in one bracket by every term in the other. Then collect the like terms.') }, function (L, R) {
+    var A, B, shown, steps, v, o = {};
+    var bk = function (p) { return '(' + pstr(p) + ')'; };
+    if (L === 1) {
+      var k = R.nz(-9, 9, [1, -1]), a, c;
+      do { a = R.int(1, 6); c = R.nz(-9, 9); } while (gcd(a, c) > 1 && R.bool());
+      B = plin(a, c);
+      if (R.bool()) { A = pc(k); v = 'num'; } else { A = pterms([[R.nz(-5, 5), 1]]); v = 'x'; }
+      shown = pstr(A) + bk(B);
+      steps = ['Multiply each term inside the bracket by ' + pstr(A) + ': ' + andList(products(A, B)) + '.'];
+    } else if (L === 2) {
+      var p = R.nz(-9, 9), q = R.int(1, 3) === 1 ? p : R.nz(-9, 9);
+      A = plin(1, p); B = plin(1, q); v = p === q ? 'square' : 'two';
+      shown = p === q ? bk(A) + '^{2}' : bk(A) + bk(B);
+      steps = (p === q ? [shown + ' = ' + bk(A) + bk(B) + '.'] : []).concat(['Multiply each term of the first bracket by each term of the second: ' + andList(products(A, B)) + '.']);
+    } else if (R.int(1, 3) === 1) {
+      // The step at the heart of calculus: how much x^{2} or x^{3} grows when x grows by h.
+      var X = pterms([[1, 1, 0], [1, 0, 1]]), sq = pmul(X, X), cube = pmul(sq, X);
+      o.vars = ['x', 'h']; v = R.pick(['h2', 'h2-diff', 'h3-diff']);
+      if (v === 'h2') { A = X; B = X; shown = '(x + h)^{2}'; steps = [shown + ' = (x + h)(x + h).', 'Multiply each term of the first bracket by each term of the second: ' + andList(products(X, X)) + '.']; o.keys = ['x', 'h', '²', MINUS]; }
+      else if (v === 'h2-diff') { A = X; B = X; shown = '(x + h)^{2} ' + MINUS + ' x^{2}'; steps = ['(x + h)^{2} = ' + pstr(sq) + '.', 'Take away x^{2}.']; o.keys = ['x', 'h', '²', MINUS]; }
+      else { A = sq; B = X; shown = '(x + h)^{3} ' + MINUS + ' x^{3}'; steps = ['(x + h)^{2} = ' + pstr(sq) + '.', 'Multiply by (x + h) again: ' + pstr(cube) + '.', 'Take away x^{3}.']; o.keys = ['x', 'h', '²', '³', MINUS]; }
+    } else {
+      var a2, b2, c2, d2;
+      do { a2 = R.int(1, 5); b2 = R.nz(-9, 9); c2 = R.int(2, 5); d2 = R.nz(-9, 9); } while (gcd(a2, b2) > 1 || gcd(c2, d2) > 1);
+      A = plin(c2, d2); v = R.int(1, 3) === 1 ? 'square3' : 'two3';
+      B = v === 'square3' ? A : plin(a2, b2);
+      shown = v === 'square3' ? bk(A) + '^{2}' : bk(A) + bk(B);
+      steps = (v === 'square3' ? [shown + ' = ' + bk(A) + bk(A) + '.'] : []).concat(['Multiply each term of the first bracket by each term of the second: ' + andList(products(A, B)) + '.']);
+    }
+    var whole = pmul(A, B);
+    if (v === 'h2-diff') whole = padd(whole, pterms([[1, 2]]), -1);
+    if (v === 'h3-diff') whole = padd(whole, pterms([[1, 3]]), -1);
+    var answer = pstr(whole);
+    if (Object.keys(pmul(A, B)).length < keysOf(A).length * keysOf(B).length && !/diff/.test(v)) steps.push('Collect the like terms.');
+    steps.push('So ' + shown + ' = ' + answer + '.');
+    return expr((L === 1 ? 'Expand ' : 'Expand and simplify ') + nb(shown) + '.', answer, steps, { form: 'expanded', vars: o.vars, keys: o.keys, v: v, g: { expr: shown } });
+  });
+  skill('algebra', 'alg-factor', 'Taking out a common factor', { keys: ALG_KEYS, hint: rule('Find the highest number and the highest power of x that go into every term. Write them outside a bracket, and what is left of each term inside it.') }, function (L, R) {
+    var k, pw = 0, a, b, c, inner;
+    var linear = function () { do { a = R.int(1, 6); b = R.nz(-9, 9); } while (gcd(a, b) !== 1); return plin(a, b); };
+    if (L === 1) { k = R.int(2, 9); inner = linear(); }
+    else if (L === 2) { k = R.int(1, 6); pw = 1; inner = linear(); }
+    else if (R.bool()) { k = R.int(1, 5); pw = 2; inner = linear(); }
+    else {
+      k = R.int(2, 5); pw = R.int(0, 1);
+      do { a = R.int(1, 4); b = R.nz(-9, 9); c = R.nz(-9, 9); } while (gcd(gcd(a, b), c) !== 1);
+      inner = pterms([[a, 2], [b, 1], [c, 0]]);
+    }
+    var outer = pterms([[k, pw]]), whole = pmul(outer, inner), answer = pstr(outer) + '(' + pstr(inner) + ')';
+    var co = keysOf(whole).map(function (key) { return String(Math.abs(whole[key])); });
+    var steps = [k > 1 ? 'The highest number that goes into ' + andList(co) + ' is ' + k + '.' : 'No number bigger than 1 goes into ' + andList(co) + '.'];
+    if (pw) steps.push('Every term has ' + (pw === 1 ? 'an x' : 'at least x^{2}') + ', so ' + mono(pw, 0) + ' goes outside too.');
+    steps.push('Divide each term by ' + pstr(outer) + ': ' + andList(keysOf(whole).map(function (key) { return pstr(one(whole, key)) + ' ' + DIV + ' ' + pstr(outer) + ' = ' + pstr(one(inner, keysOf(inner)[keysOf(whole).indexOf(key)])); })) + '.');
+    steps.push('So ' + pstr(whole) + ' = ' + answer + '.');
+    return expr('Factorise ' + nb(pstr(whole)) + ' by taking out the highest common factor.', answer, steps, { form: 'factorised', v: pw ? 'x' : 'num', g: { expr: pstr(whole) } });
+  });
+  skill('algebra', 'alg-quad', 'Factorising quadratics', { keys: ALG_KEYS, hint: rule('Find two numbers that multiply to the number on its own and add to the number of x. Each goes in a bracket with x.') }, function (L, R) {
+    var b, d, k = 1;
+    if (L === 1) { b = R.int(1, 9); d = R.int(1, 9); }
+    else if (L === 2) {
+      if (R.int(1, 4) === 1) { b = R.int(1, 9); d = -b; }
+      else do { b = R.nz(-9, 9); d = R.nz(-9, 9); } while (b > 0 && d > 0);
+    } else if (R.bool()) { k = R.int(2, 5); b = R.nz(-6, 6); d = R.nz(-6, 6); }
+    else { b = R.sign() * R.int(10, 15); d = R.nz(-9, 9); if (R.int(1, 4) === 1) d = -b; }
+    var F1 = plin(1, b), F2 = plin(1, d), monic = pmul(F1, F2), whole = pmul(pc(k), monic);
+    var answer = (k > 1 ? k : '') + '(' + pstr(F1) + ')(' + pstr(F2) + ')', steps = [];
+    if (k > 1) steps.push('Every term divides by ' + k + ': ' + pstr(whole) + ' = ' + k + '(' + pstr(monic) + ').');
+    steps.push('Two numbers that multiply to ' + num(b * d) + ' and add to ' + num(b + d) + ': ' + num(b) + ' and ' + num(d) + '.');
+    steps.push('So ' + pstr(whole) + ' = ' + answer + '.');
+    return expr('Factorise ' + nb(pstr(whole)) + '.', answer, steps, { form: 'factorised', linear: true, v: k > 1 ? 'common' : 'pair', g: { expr: pstr(whole) } });
   });
 
   // ======================================================================= Equations
@@ -16487,6 +16787,44 @@ U.interactive = (function () {
       ['The change in y: ' + num(y2) + ' ' + MINUS + ' ' + br(y1) + ' = ' + num(dy) + '.', 'The change in x: ' + num(x2) + ' ' + MINUS + ' ' + br(x1) + ' = ' + num(dx) + '.', 'Gradient = ' + num(dy) + ' ' + DIV + ' ' + br(dx) + ' = ' + num(m) + '.']);
   });
 
+  // A rule's terms as [coefficient, power of x], put to work on a number.
+  function fval(co, x) { return co.reduce(function (s, c) { return s + c[0] * Math.pow(x, c[1]); }, 0); }
+  function fterm(c, x, first) {   // one term with the number in brackets: "2(−2)^{2}"
+    var a = Math.abs(c[0]), body = c[1] === 0 ? num(a) : (a === 1 ? '' : num(a)) + '(' + num(x) + ')' + (c[1] > 1 ? '^{' + c[1] + '}' : '');
+    return first ? (c[0] < 0 ? MINUS : '') + body : (c[0] < 0 ? ' ' + MINUS + ' ' : ' + ') + body;
+  }
+  function signed(list) { return list.map(function (v, j) { return j === 0 ? num(v) : v < 0 ? ' ' + MINUS + ' ' + num(-v) : ' + ' + num(v); }).join(''); }
+  function evalSteps(co, x) {
+    var vals = co.map(function (c) { return c[0] * Math.pow(x, c[1]); });
+    return ['f(' + num(x) + ') = ' + co.map(function (c, j) { return fterm(c, x, j === 0); }).join('') + '.',
+      // The number on its own is already worked out, so only the x terms are listed.
+      'Term by term: ' + andList(co.filter(function (c) { return c[1] > 0; }).map(function (c) { return fterm(c, x, true) + ' = ' + num(c[0] * Math.pow(x, c[1])); })) + '.',
+      'So f(' + num(x) + ') = ' + signed(vals) + ' = ' + num(fval(co, x)) + '.'];
+  }
+  skill('equations', 'fn-eval', 'Working out f(a)', { keys: [MINUS], hint: rule('Put the number in place of x, in brackets. Then powers, then multiplying, then adding and subtracting.') }, function (L, R) {
+    var co, x, x2 = null;
+    if (L === 1) { co = [[R.nz(-9, 9), 1], [R.nz(-20, 20), 0]]; x = R.nz(-10, 10); }
+    else if (L === 2) { co = [[R.nz(-5, 5), 2], [R.nz(-9, 9), 1], [R.nz(-12, 12), 0]]; x = R.int(1, 3) === 1 ? R.int(1, 6) : -R.int(1, 6); }
+    else if (R.bool()) { co = [[R.nz(-3, 3), 3], [R.nz(-6, 6), 1], [R.nz(-12, 12), 0]]; x = R.nz(-4, 4); }
+    else { co = [[R.nz(-4, 4), 2], [R.nz(-9, 9), 1], [R.nz(-9, 9), 0]]; x = R.int(1, 5); x2 = -R.int(1, 5); }
+    var rule = nb('f(x) = ' + pstr(pterms(co))) + '.';
+    if (x2 == null) return number(rule + ' Work out f(' + num(x) + ').', fval(co, x), { v: 'one', g: { co: co, x: x } }, evalSteps(co, x));
+    var A = fval(co, x), B = fval(co, x2);
+    return number(rule + ' Work out f(' + num(x) + ') ' + MINUS + ' f(' + num(x2) + ').', A - B, { v: 'diff', g: { co: co, x: x, x2: x2 } },
+      evalSteps(co, x).concat(evalSteps(co, x2), ['f(' + num(x) + ') ' + MINUS + ' f(' + num(x2) + ') = ' + num(A) + ' ' + MINUS + ' ' + br(B) + ' = ' + num(A - B) + '.']));
+  });
+  // Calculus lesson 2 by hand: the slope between two points of a curve, as close as you like.
+  skill('equations', 'fn-slope', 'The slope between two close points', { calc: true, keys: [MINUS], hint: formula('slope = (f(a + h) ' + MINUS + ' f(a)) ' + DIV + ' h') }, function (L, R) {
+    var co, a, h = R.pick([0.1, 0.01]);
+    if (L === 1) { co = [[1, 2]]; a = R.int(1, 9); }
+    else if (L === 2) { co = R.bool() ? [[1, 2]] : [[R.int(2, 3), 2], [R.nz(-5, 5), 1]]; a = R.nz(-5, 6); }
+    else { co = R.bool() ? [[1, 3]] : [[1, 3], [-R.int(1, 6), 1]]; a = R.nz(-4, 4); }
+    var b = round(a + h, 4), fa = round(fval(co, a), 8), fb = round(fval(co, b), 8), df = round(fb - fa, 8), value = round(df / h, 8);
+    var rate = co.reduce(function (s, c) { return s + c[0] * c[1] * Math.pow(a, c[1] - 1); }, 0);
+    return number(nb('f(x) = ' + pstr(pterms(co))) + '. Find the slope of the straight line joining the points of its graph at x = ' + num(a) + ' and x = ' + num(b) + '.', value, { v: 'slope', g: { co: co, a: a, h: h } },
+      ['f(' + num(b) + ') = ' + num(fb) + ' and f(' + num(a) + ') = ' + num(fa) + '.', 'The change in f: ' + num(fb) + ' ' + MINUS + ' ' + br(fa) + ' = ' + num(df) + '.',
+        'Divide by the change in x, ' + num(h) + ': ' + num(df) + ' ' + DIV + ' ' + num(h) + ' = ' + num(value) + '.', 'As the two points close in, the slope settles on ' + num(rate) + ': the rate at x = ' + num(a) + '.']);
+  });
   // ======================================================================= Trigonometry
   var rad = function (deg) { return deg * Math.PI / 180; };
   skill('trigonometry', 'trig-pyth', 'Pythagoras', { calc: true, hint: formula('c² = a² + b², where c is the longest side') }, function (L, R) {
@@ -16554,6 +16892,54 @@ U.interactive = (function () {
       ['Arc length is the radius times the angle in radians.', d + DEG + ' = ' + d + ' ' + TIMES + ' ' + PI + ' ' + DIV + ' 180 = ' + num(rad(d), 4) + ' rad.', radius + ' ' + TIMES + ' ' + num(rad(d), 4) + ' = ' + num(value, 2) + ' cm.']);
   });
 
+  skill('trigonometry', 'trig-unit', 'Sine and cosine of any angle', { calc: true, keys: [MINUS], hint: rule('Set the calculator to DEG for degrees or RAD for radians. Sine is negative past 180' + DEG + '. Cosine is negative between 90' + DEG + ' and 270' + DEG + '.') }, function (L, R) {
+    var fn = R.pick(['sin', 'cos']), value;
+    if (L === 1) {
+      var d; do { d = R.int(91, 359); } while (d % 90 === 0);
+      value = Math[fn](rad(d));
+      var quarter = d < 180 ? 'second' : d < 270 ? 'third' : 'fourth';
+      return number('Work out ' + fn + ' ' + d + DEG + '.' + dpNote(3), value, { dp: 3, v: 'deg', g: { fn: fn, deg: d } },
+        ['Set the calculator to DEG.', d + DEG + ' is in the ' + quarter + ' quarter of the circle, where ' + fn + ' is ' + (value < 0 ? 'negative' : 'positive') + '.', fn + ' ' + d + DEG + ' = ' + num(value, 3) + '.']);
+    }
+    if (L === 2) {
+      var r = R.int(1, 62) / 10;
+      value = Math[fn](r);
+      return number('Work out ' + fn + ' ' + num(r) + ', with the angle in radians.' + dpNote(3), value, { dp: 3, v: 'rad', g: { fn: fn, rad: r } },
+        ['Set the calculator to RAD.', fn + ' ' + num(r) + ' = ' + num(value, 3) + '.']);
+    }
+    var k = R.pick([[1, 6], [1, 4], [1, 3], [2, 3], [3, 4], [5, 6], [7, 6], [5, 4], [4, 3], [5, 3], [7, 4], [11, 6]]), ang = k[0] * Math.PI / k[1];
+    var shown = '(' + (k[0] === 1 ? '' : k[0]) + PI + ')/' + k[1];
+    value = Math[fn](ang);
+    return number('Work out ' + fn + ' ' + shown + ', with the angle in radians.' + dpNote(3), value, { dp: 3, v: 'pi', g: { fn: fn, k: k } },
+      ['Set the calculator to RAD.', shown + ' = ' + num(ang, 4) + ' rad, which is ' + (k[0] * 180 / k[1]) + DEG + '.', fn + ' ' + shown + ' = ' + num(value, 3) + '.']);
+  });
+  skill('trigonometry', 'trig-wave', 'Reading a wave', { calc: true, hint: formula('v = V_peak sin(2' + PI + 'ft).  T = 1 ' + DIV + ' f') }, function (L, R) {
+    var Vp = R.pick([12, 24, 50, 110, 170, 230, 325, 340, 400, 565]), f = R.pick([50, 60, 400]), T = 1000 / f;
+    var wave = 'v = ' + Vp + ' sin(2' + PI + ' ' + TIMES + ' ' + f + 't)', said = 'An AC voltage follows ' + nb(wave) + ', with t in seconds.';
+    var g = { Vp: Vp, f: f };
+    if (L === 1) {
+      if (R.bool()) return number(said + ' What is its peak voltage?', Vp, { unit: 'V', v: 'peak', g: g }, ['The number in front of sin is the peak: ' + Vp + ' V.']);
+      return number(said + ' What is its frequency?', f, { unit: 'Hz', v: 'freq', g: g }, ['The number multiplying 2' + PI + 't is the frequency: ' + f + ' Hz.']);
+    }
+    if (L === 2) {
+      if (R.bool()) return number(said + ' Find its period in milliseconds.' + dpNote(2), T, { dp: 2, unit: 'ms', v: 'period', g: g },
+        ['T = 1 ' + DIV + ' f = 1 ' + DIV + ' ' + f + ' = ' + num(1 / f, 5) + ' s.', 'That is ' + num(T, 2) + ' ms.']);
+      return number('An AC voltage follows ' + nb('v = ' + Vp + ' sin(' + (2 * f) + PI + 't)') + ', with t in seconds. Find its frequency.', f, { unit: 'Hz', v: 'omega', g: g },
+        ['Inside the brackets is 2' + PI + 'ft, so 2f = ' + (2 * f) + '.', 'f = ' + (2 * f) + ' ' + DIV + ' 2 = ' + f + ' Hz.']);
+    }
+    if (R.bool()) {
+      var t = f === 400 ? R.int(1, 12) / 10 : R.int(1, f === 50 ? 9 : 7), ang = 2 * Math.PI * f * t / 1000, s = Math.sin(ang), value = Vp * s;
+      g.t = t;
+      return number(said + ' Find v when t = ' + num(t) + ' ms.' + dpNote(1), value, { dp: 1, unit: 'V', v: 'value', g: g },
+        ['Set the calculator to RAD.', num(t) + ' ms = ' + num(t / 1000) + ' s.', '2' + PI + ' ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(t / 1000) + ' = ' + num(ang, 4) + ' rad.',
+          'sin ' + num(ang, 4) + ' = ' + num(s, 4) + '.', Vp + ' ' + TIMES + ' ' + num(s, 4) + ' = ' + num(value, 1) + ' V.']);
+    }
+    var target = Math.round(Vp * R.int(2, 9) / 10), ratio = target / Vp, a = Math.asin(ratio), time = a / (2 * Math.PI * f) * 1000;
+    g.target = target;
+    return number(said + ' When does v first reach ' + target + ' V? Give the time in milliseconds.' + dpNote(2), time, { dp: 2, unit: 'ms', v: 'time', g: g },
+      ['Set the calculator to RAD.', 'sin(2' + PI + ' ' + TIMES + ' ' + f + 't) = ' + target + ' ' + DIV + ' ' + Vp + ' = ' + num(ratio, 4) + '.',
+        '2' + PI + ' ' + TIMES + ' ' + f + 't = sin^{' + MINUS + '1} ' + num(ratio, 4) + ' = ' + num(a, 4) + ' rad.', 't = ' + num(a, 4) + ' ' + DIV + ' (2' + PI + ' ' + TIMES + ' ' + f + ') = ' + num(time / 1000, 6) + ' s.', 'That is ' + num(time, 2) + ' ms.']);
+  });
   // ======================================================================= Circuits
   skill('circuits', 'el-ohm', 'Ohm\'s law', { calc: true, hint: formula('V = IR') }, function (L, R) {
     var V, I, r;
@@ -16778,11 +17164,25 @@ U.interactive = (function () {
 
   // ---------- the menu ----------
   var GROUPS = [['fractions', 'Fractions'], ['negative-numbers', 'Negative numbers'], ['percentages', 'Percentages'], ['powers-and-roots', 'Powers and roots'],
-    ['equations', 'Equations and graphs'], ['trigonometry', 'Trigonometry'], ['circuits', 'Circuits'], ['ac', 'AC and three-phase']];
+    ['algebra', 'Algebra'], ['equations', 'Equations and graphs'], ['trigonometry', 'Trigonometry'], ['circuits', 'Circuits'], ['ac', 'AC and three-phase']];
   var SKILL = {};
   SK.forEach(function (s) { SKILL[s.id] = s; });
   function pub(s) { return { id: s.id, name: s.name, group: s.group, calc: s.calc, keys: s.keys.slice(), hint: s.hint ? { label: s.hint.label, text: s.hint.text } : null }; }
   var groups = GROUPS.map(function (g) { return { id: g[0], title: g[1], skills: SK.filter(function (s) { return s.group === g[0]; }).map(pub) }; });
+  // Sets of topics: every skill by its topic, and Ready for calculus (Dan, 4 Dec: "build it with five
+  // topics"), the groundwork calculus is built on, drawn from the same skills.
+  var CALCULUS = [
+    ['c-number', 'Fractions and negative numbers', ['frac-simplify', 'frac-add', 'frac-sub', 'frac-mul', 'frac-div', 'neg-sub', 'neg-mul', 'neg-div', 'neg-order']],
+    ['c-powers', 'Powers', ['pow-laws', 'pow-eval', 'pow-roots', 'pow-x']],
+    ['c-algebra', 'Algebra', ['alg-expand', 'alg-factor', 'alg-quad', 'eq-quad', 'eq-rearr']],
+    ['c-gradient', 'Gradient and functions', ['fn-eval', 'line-grad', 'fn-slope']],
+    ['c-trig', 'Trigonometry', ['trig-pyth', 'trig-side', 'trig-angle', 'trig-rad', 'trig-unit', 'trig-wave']],
+  ];
+  var sets = [
+    { id: 'all', title: 'All topics', groups: groups },
+    { id: 'calculus', title: 'Ready for calculus', groups: CALCULUS.map(function (g) { return { id: g[0], title: g[1], skills: g[2].map(function (id) { return pub(SKILL[id]); }) }; }) },
+  ];
+  function setOf(id) { return sets.filter(function (x) { return x.id === id; })[0] || null; }
 
   function make(id, level, rand) {
     var s = SKILL[id];
@@ -16795,19 +17195,20 @@ U.interactive = (function () {
 
   // A topic with seven skills ticked comes up no more often than one with two: the topic is drawn
   // first, then one of its ticked skills.
-  function pick(ids, last, rand) {
+  function pick(ids, last, rand, setId) {
     rand = rand || Math.random;
-    var seen = {}, by = {}, order = [], n = 0;
+    var home = {}, seen = {}, by = {}, order = [], n = 0;
+    (setOf(setId) || sets[0]).groups.forEach(function (g) { g.skills.forEach(function (s) { home[s.id] = g.id; }); });
     (Array.isArray(ids) ? ids : []).forEach(function (id) {
-      var s = SKILL[id];
-      if (!s || seen[id]) return;
+      var grp = home[id];
+      if (!grp || seen[id]) return;
       seen[id] = true; n++;
-      if (!by[s.group]) { by[s.group] = []; order.push(s.group); }
-      by[s.group].push(id);
+      if (!by[grp]) { by[grp] = []; order.push(grp); }
+      by[grp].push(id);
     });
     if (!n) return null;
     if (n > 1 && seen[last]) {
-      var g = SKILL[last].group;
+      var g = home[last];
       by[g] = by[g].filter(function (id) { return id !== last; });
       if (!by[g].length) order = order.filter(function (x) { return x !== g; });
     }
@@ -16831,6 +17232,25 @@ U.interactive = (function () {
   }
   function grade(text, p) {
     if (!p) return { state: 'unreadable' };
+    if (p.kind === 'expr') {
+      if (!String(text == null ? '' : text).trim()) return { state: 'empty' };
+      var e = readExpr(text, p.vars);
+      if (e.bad || e.empty) return { state: 'unreadable' };
+      if (!psame(e.poly, p.poly)) return { state: 'wrong' };
+      // The right amount in another form: said, and not counted as a go.
+      if (p.form === 'expanded') {
+        var x = expandedForm(e.tree);
+        if (x === 'brackets') return { state: 'form', say: 'That is the same amount. Now multiply out the brackets.' };
+        if (x === 'collect') return { state: 'form', say: 'Right so far. Now collect the like terms.' };
+      }
+      if (p.form === 'factorised') {
+        var f = factorisedForm(e.tree, p.linear);
+        if (f === 'sum') return { state: 'form', say: p.linear ? 'That is the same amount. Now write it as two brackets.' : 'That is the same amount. Now take the common factor outside a bracket.' };
+        if (f === 'common') return { state: 'form', say: 'Right so far. A bracket still has a common factor to take out.' };
+        if (f === 'linear') return { state: 'form', say: 'Right so far. Now split the bracket into two.' };
+      }
+      return { state: 'right' };
+    }
     if (p.kind === 'fraction') {
       var r = readFraction(text);
       if (r.empty) return { state: 'empty' };
@@ -16843,7 +17263,7 @@ U.interactive = (function () {
     return g.state === 'unreadable' ? { state: 'unreadable', unit: !!g.unit } : g.prefix ? { state: 'wrong', prefix: true } : { state: g.state };
   }
 
-  U.drill = { groups: groups, LEVELS: LEVELS, skill: function (id) { return SKILL[id] ? pub(SKILL[id]) : null; }, make: make, pick: pick, grade: grade, rng: rng, readFraction: readFraction };
+  U.drill = { groups: groups, LEVELS: LEVELS, skill: function (id) { return SKILL[id] ? pub(SKILL[id]) : null; }, make: make, pick: pick, grade: grade, rng: rng, readFraction: readFraction, readExpr: readExpr, sets: sets };
 })();
 
 // ---- src/js/57-generator.js ----
@@ -16853,21 +17273,23 @@ U.interactive = (function () {
 // categories, and then the generator will generate random examples based on the categories that
 // have been chosen"). A topic's tick takes all its skills; its Skills button opens them, to tick
 // only some. The problems are made by 56-drill.js (code, never Claude), so each one is there the
-// moment he taps.
+// moment he taps. Two sets of topics (U.drill.sets), switched at the top of the menu: All topics, and
+// Ready for calculus (Dan, 4 Dec: "build it with five topics"), each with its own ticks.
 //
 // What he sees while working is only the problem, the calculator button where the skill wants
 // one, the answer box, and the skill's formula or rule behind one tap. A wrong answer gets one
 // more go, then the answer and the working. A right one offers the working and puts "Next
 // problem" under his thumb. Nothing here goes to spaced review and nothing is saved to the db:
-// the count of right answers is for this sitting only. This device remembers the skills and level
-// he last chose (localStorage 'mu.drill' {skills: [id], level}, always inside try; an older
-// {skill} reads as that one skill).
+// the count of right answers is for this sitting only. This device remembers the set, each set's
+// ticks and the level (localStorage 'mu.drill' {set, sets: {all: [id], calculus: [id]}, level},
+// always inside try; release 48's {skills} and release 47's {skill} read as All topics' ticks).
+// An algebra answer (kind 'expr') is typed with x, ² and brackets on keys under the box.
 //
-//   U.generator.href(skills?, level?) -> '#/generator[?skills=a+b&level=]'   skills: an id or a
-//       list of ids, joined by + (a query value passes U.validId, which has no comma); a link that
-//       names skills goes straight to a problem
-//   U.generator.draw(el, text) -> el    a problem's text: digits/digits as a stacked fraction,
-//       ^{…} as a power, the rest through U.inline (so X_L is a subscript)
+//   U.generator.href(skills?, level?, set?) -> '#/generator[?set=&skills=a+b&level=]'   skills: an
+//       id or a list of ids, joined by + (a query value passes U.validId, which has no comma); a
+//       link that names skills goes straight to a problem
+//   U.generator.draw(el, text) -> el    a problem's text: {{top|bottom}} and digits/digits as a
+//       stacked fraction, ^{…} as a power, the rest through U.inline (so X_L is a subscript)
 (function () {
   'use strict';
   var KEY = 'mu.drill';
@@ -16875,8 +17297,9 @@ U.interactive = (function () {
   function fine() { return !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches); }
   var MINUS = '−';
 
-  function href(skills, level) {
+  function href(skills, level, set) {
     var q = [], list = Array.isArray(skills) ? skills : skills ? [skills] : [];
+    if (set) q.push('set=' + encodeURIComponent(set));
     if (list.length) q.push('skills=' + list.map(encodeURIComponent).join('+'));
     if (level) q.push('level=' + encodeURIComponent(level));
     return '#/generator' + (q.length ? '?' + q.join('&') : '');
@@ -16884,8 +17307,8 @@ U.interactive = (function () {
   function recall() {
     try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
   }
-  function remember(skills, level) {
-    try { localStorage.setItem(KEY, JSON.stringify({ skills: skills, level: level })); } catch (e) { /* kept for this visit only */ }
+  function remember(o) {
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* kept for this visit only */ }
   }
   // Skill ids that exist, from a list, one id, or "a+b" in a link.
   function known(v) {
@@ -16897,16 +17320,17 @@ U.interactive = (function () {
   function stacked(top, bottom) {
     return U.h('span', { class: 'dr-frac' }, U.h('span', { class: 'dr-frac-t' }, top), U.h('span', { class: 'visually-hidden' }, '/'), U.h('span', { class: 'dr-frac-b' }, bottom));
   }
-  var MARK = /\^\{([^}]{1,12})\}|\(([^()]{1,24})\)\/(\d{1,4})|(\d{1,4}|x)\/(\d{1,4}|x)/g;
+  // {{top|bottom}} (each may hold a power), ^{…}, (top)/bottom and digits/digits.
+  var MARK = /\{\{((?:[^{}|]|\{[^{}]*\})+)\|((?:[^{}|]|\{[^{}]*\})+)\}\}|\^\{([^}]{1,12})\}|\(([^()]{1,24})\)\/(\d{1,4})|(\d{1,4}|x)\/(\d{1,4}|x)/;
   function draw(el, text) {
     text = String(text == null ? '' : text);
-    var last = 0, m;
-    MARK.lastIndex = 0;
-    while ((m = MARK.exec(text))) {
+    var re = new RegExp(MARK.source, 'g'), last = 0, m;   // its own: a stacked part draws itself
+    while ((m = re.exec(text))) {
       if (m.index > last) U.inline(el, text.slice(last, m.index));
-      if (m[1] != null) el.appendChild(U.h('sup', null, m[1]));
-      else if (m[2] != null) el.appendChild(stacked(m[2], m[3]));
-      else el.appendChild(stacked(m[4], m[5]));
+      if (m[1] != null) el.appendChild(stacked(draw(U.h('span'), m[1]), draw(U.h('span'), m[2])));
+      else if (m[3] != null) el.appendChild(U.h('sup', null, m[3]));
+      else if (m[4] != null) el.appendChild(stacked(m[4], m[5]));
+      else el.appendChild(stacked(m[6], m[7]));
       last = m.index + m[0].length;
     }
     if (last < text.length) U.inline(el, text.slice(last));
@@ -16916,17 +17340,27 @@ U.interactive = (function () {
   function screen(params, ctx) {
     var D = U.drill, was = recall();
     var q = ctx.query || {};
-    // The ticked skills: a link's, else what he chose last, else the first topic whole.
+    function setOf(id) { return D.sets.filter(function (x) { return x.id === id; })[0] || null; }
+    function idsOf(set) { var out = []; set.groups.forEach(function (g) { g.skills.forEach(function (s) { out.push(s.id); }); }); return out; }
     var linked = known(q.skills).concat(known(q.skill));
-    var start = linked.length ? linked : known(was.skills).length ? known(was.skills) : known(was.skill);
-    if (!start.length) start = D.groups[0].skills.map(function (s) { return s.id; });
+    var setId = setOf(q.set) ? q.set : linked.length ? 'all' : setOf(was.set) ? was.set : 'all';
+    // Each set's ticks: a link's, else what he chose last, else All topics' first topic whole and
+    // Ready for calculus whole.
+    var saved = was.sets && typeof was.sets === 'object' ? was.sets : {};
+    var all = known(saved.all).length ? known(saved.all) : known(was.skills).length ? known(was.skills) : known(was.skill);
+    var ticks = {
+      all: all.length ? all : D.sets[0].groups[0].skills.map(function (s) { return s.id; }),
+      calculus: saved.calculus ? known(saved.calculus) : idsOf(setOf('calculus')),
+    };
+    if (linked.length) ticks[setId] = linked.filter(function (id) { return idsOf(setOf(setId)).indexOf(id) >= 0; });
     var on = {};
-    start.forEach(function (id) { on[id] = true; });
-    function ticked() {
-      var out = [];
-      D.groups.forEach(function (g) { g.skills.forEach(function (s) { if (on[s.id]) out.push(s.id); }); });
-      return out;
+    D.sets.forEach(function (set) { on[set.id] = {}; (ticks[set.id] || []).forEach(function (id) { on[set.id][id] = true; }); });
+    // The ticked skills of a set (the open one by default), in the menu's order.
+    function ticked(id) {
+      var o = on[id || setId];
+      return idsOf(setOf(id || setId)).filter(function (sid) { return o[sid]; });
     }
+    function keep() { remember({ set: setId, sets: { all: ticked('all'), calculus: ticked('calculus') }, level: level }); }
     var skillId = null;   // the skill of the problem on screen
     var level = Math.min(3, Math.max(1, Math.round(Number(q.level || was.level)) || 1));
     var tally = { done: 0, right: 0 }, recent = [];
@@ -16954,19 +17388,29 @@ U.interactive = (function () {
       U.setTitle('Problem generator');
       showCalc(false);
       U.clear(body);
-      var rows = D.groups.map(topic);
+      var set = setOf(setId), o = on[setId], total = idsOf(set).length;
+      var rows = set.groups.map(topic);
       var all = U.h('button', { class: 'linkish dr-all', type: 'button', on: { click: function () {
-        var every = ticked().length === D.groups.reduce(function (n, g) { return n + g.skills.length; }, 0);
-        D.groups.forEach(function (g) { g.skills.forEach(function (s) { if (every) delete on[s.id]; else on[s.id] = true; }); });
+        var every = ticked().length === total;
+        idsOf(set).forEach(function (id) { if (every) delete o[id]; else o[id] = true; });
         sync();
       } } });
       var warn = U.h('p', { class: 'dr-warn small', role: 'status' });
       function sync() {
         rows.forEach(function (r) { r.sync(); });
-        var n = ticked().length, total = D.groups.reduce(function (t, g) { return t + g.skills.length; }, 0);
+        var n = ticked().length;
         all.textContent = n === total ? 'Clear all' : 'Tick all';
         if (n) warn.textContent = '';
       }
+      // Which set of topics: its own ticks come with it.
+      var sets = U.h('div', { class: 'dr-sets', role: 'group', 'aria-label': 'Which topics' }, D.sets.map(function (x) {
+        return U.h('button', { class: 'chip', type: 'button', 'data-set': x.id, 'aria-pressed': String(x.id === setId), on: { click: function () {
+          if (x.id === setId) return;
+          setId = x.id; keep(); menu();
+          var b = body.querySelector('[data-set="' + x.id + '"]');
+          try { if (b) b.focus({ preventScroll: true }); } catch (e) { /* not focusable */ }
+        } } }, x.title);
+      }));
       var chips = U.h('div', { class: 'dr-levels', role: 'group', 'aria-labelledby': 'dr-level-l' }, D.LEVELS.map(function (name, i) {
         var b = U.h('button', { class: 'chip', type: 'button', 'aria-pressed': String(level === i + 1), on: { click: function () {
           level = i + 1;
@@ -16977,12 +17421,14 @@ U.interactive = (function () {
       var go = U.h('button', { class: 'btn lsn-main dr-go', type: 'button', on: { click: function () {
         var ids = ticked();
         if (!ids.length) { warn.textContent = 'Tick at least one topic.'; return; }
-        remember(ids, level); recent = []; skillId = null; problem();
+        keep(); recent = []; skillId = null; problem();
       } } }, 'Generate');
       body.appendChild(U.h('header', { class: 'lsn-head rd-head' },
         U.h('h1', { class: 'lsn-title', tabindex: '-1' }, 'Problem generator'),
-        U.h('p', { class: 'lsn-one' }, 'Tick one topic or several. Each tap makes a new problem from one of them, picked at random.')));
-      body.appendChild(U.h('section', { class: 'dr-menu' },
+        U.h('p', { class: 'lsn-one' }, setId === 'calculus'
+          ? 'The five topics calculus is built on. Tick one or several. Each tap makes a new problem from one of them, picked at random.'
+          : 'Tick one topic or several. Each tap makes a new problem from one of them, picked at random.')));
+      body.appendChild(U.h('section', { class: 'dr-menu' }, sets,
         U.h('div', { class: 'dr-topics-head' }, U.h('p', { class: 'qc-label', id: 'dr-topics-l' }, 'Topics'), all),
         U.h('div', { class: 'dr-topics', role: 'group', 'aria-labelledby': 'dr-topics-l' }, rows.map(function (r) { return r.el; })),
         U.h('p', { class: 'qc-label', id: 'dr-level-l' }, 'Level'), chips, warn, go, countLine()));
@@ -16993,19 +17439,19 @@ U.interactive = (function () {
       function topic(g) {
         var listId = 'dr-sk-' + g.id;
         var box = U.h('input', { class: 'dr-box', type: 'checkbox', 'data-group': g.id, on: { change: function () {
-          g.skills.forEach(function (s) { if (box.checked) on[s.id] = true; else delete on[s.id]; });
+          g.skills.forEach(function (s) { if (box.checked) o[s.id] = true; else delete o[s.id]; });
           sync();
         } } });
         var count = U.h('span', { class: 'dr-n muted small' });
         var skills = g.skills.map(function (s) {
           var b = U.h('input', { class: 'dr-box', type: 'checkbox', 'data-skill': s.id, on: { change: function () {
-            if (b.checked) on[s.id] = true; else delete on[s.id];
+            if (b.checked) o[s.id] = true; else delete o[s.id];
             sync();
           } } });
           return { id: s.id, box: b, el: U.h('label', { class: 'dr-skill' }, b, U.h('span', null, s.name)) };
         });
         var list = U.h('div', { class: 'dr-skills', id: listId, role: 'group', 'aria-label': g.title + ' skills' }, skills.map(function (x) { return x.el; }));
-        var n0 = g.skills.filter(function (s) { return on[s.id]; }).length;
+        var n0 = g.skills.filter(function (s) { return o[s.id]; }).length;
         list.hidden = !(n0 && n0 < g.skills.length);
         var tog = U.h('button', { class: 'dr-tog', type: 'button', 'aria-controls': listId, 'aria-expanded': String(!list.hidden), 'aria-label': 'Skills in ' + g.title, on: { click: function () {
           list.hidden = !list.hidden;
@@ -17015,7 +17461,7 @@ U.interactive = (function () {
           U.h('div', { class: 'dr-row' }, U.h('label', { class: 'dr-tl' }, box, U.h('span', { class: 'dr-tt' }, g.title), count), tog), list);
         return { el: el, sync: function () {
           var n = 0;
-          skills.forEach(function (x) { x.box.checked = !!on[x.id]; if (on[x.id]) n++; });
+          skills.forEach(function (x) { x.box.checked = !!o[x.id]; if (o[x.id]) n++; });
           var len = g.skills.length;
           box.checked = n === len;
           box.indeterminate = n > 0 && n < len;
@@ -17027,7 +17473,7 @@ U.interactive = (function () {
 
     // ---------- one problem ----------
     function fresh() {
-      skillId = D.pick(ticked(), skillId);
+      skillId = D.pick(ticked(), skillId, null, setId);
       var p = null;
       for (var i = 0; i < 12; i++) { p = D.make(skillId, level); if (recent.indexOf(p.q) < 0) break; }
       recent.push(p.q);
@@ -17041,15 +17487,17 @@ U.interactive = (function () {
       U.clear(body);
 
       var msg = U.h('p', { class: 'qc-typed-msg dr-msg small', id: U.id('drmsg'), role: 'status' });
-      var input = U.h('input', { class: 'input qc-typed-input dr-input', type: 'text', inputmode: p.kind === 'fraction' ? 'text' : 'decimal', enterkeyhint: 'done', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: '40',
-        'aria-label': 'Your answer' + (p.unit ? ', in ' + p.unit : p.kind === 'fraction' ? ', as a fraction' : ''), 'aria-describedby': msg.id });
+      var algebra = p.kind === 'expr', withH = algebra && p.vars.indexOf('h') >= 0;
+      var input = U.h('input', { class: 'input qc-typed-input dr-input', type: 'text', inputmode: p.kind === 'fraction' || algebra ? 'text' : 'decimal', enterkeyhint: 'done', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', maxlength: algebra ? '60' : '40',
+        'aria-label': 'Your answer' + (p.unit ? ', in ' + p.unit : p.kind === 'fraction' ? ', as a fraction' : algebra ? ', as algebra in ' + (withH ? 'x and h' : 'x') : ''), 'aria-describedby': msg.id });
       var check = U.h('button', { class: 'btn lsn-main dr-check', type: 'button', disabled: 'disabled', on: { click: submit } }, 'Check');
       input.addEventListener('input', function () { check.disabled = !input.value.trim(); if (!locked) { msg.textContent = ''; box.classList.remove('is-retry'); } });
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
       // Keys the phone's number pad leaves out: typed in at the caret, the box keeps the focus.
-      var keys = s.keys.concat(p.kind === 'fraction' ? [' '] : []);
+      var keys = (p.keys || s.keys).concat(p.kind === 'fraction' ? [' '] : []);
+      var NAME = { '−': 'Minus', '/': 'Fraction bar', ' ': 'Space', '²': 'Squared', '³': 'Cubed', '(': 'Open bracket', ')': 'Close bracket' };
       var pad = keys.length ? U.h('div', { class: 'dr-keys' }, keys.map(function (k) {
-        return U.h('button', { class: 'dr-key', type: 'button', 'aria-label': k === MINUS ? 'Minus' : k === '/' ? 'Fraction bar' : 'Space', on: { click: function () { type(k === MINUS ? '-' : k); } } }, k === ' ' ? 'space' : k);
+        return U.h('button', { class: 'dr-key', type: 'button', 'aria-label': NAME[k] || k, on: { click: function () { type(k === MINUS ? '-' : k); } } }, k === ' ' ? 'space' : k);
       })) : null;
       var box = U.h('div', { class: 'qc-typed dr-answer' },
         U.h('div', { class: 'qc-typed-row' }, input, p.unit ? U.h('span', { class: 'qc-typed-unit', 'aria-hidden': 'true' }, p.unit) : null), pad, msg);
@@ -17086,12 +17534,14 @@ U.interactive = (function () {
         if (r.state === 'empty') { msg.textContent = 'Type your answer first.'; return; }
         if (r.state === 'decimal') { say('Give it as a fraction, like 3/4.'); return; }
         if (r.state === 'unreadable') {
-          say(p.kind === 'fraction' ? 'Type a fraction like 3/4, or a mixed number like 1 3/4.'
+          say(algebra ? (withH ? 'Type it with x, h, numbers, brackets and powers, like 2xh + h².' : 'Type it with x, numbers, brackets and powers, like 2x² ' + MINUS + ' 3x.')
+            : p.kind === 'fraction' ? 'Type a fraction like 3/4, or a mixed number like 1 3/4.'
             : r.unit ? (p.unit ? 'Type the number in ' + p.unit + '.' : 'Type just the number.') : 'Type a number, like ' + (p.value < 0 ? MINUS : '') + '12.5.');
           return;
         }
         // Right in value but not finished, or right in another prefix: said, and not counted as a go.
         if (r.state === 'lowest') { say('That is the right amount. Now give it in its lowest terms.'); return; }
+        if (r.state === 'form') { say(r.say); return; }
         if (r.prefix) { say('Check the prefix: this answer is in ' + p.unit + '.'); return; }
         tries++;
         if (r.state === 'wrong' && tries < 2) {
@@ -17132,7 +17582,7 @@ U.interactive = (function () {
     }
 
     // A link that names skills goes straight to a problem.
-    if (linked.length) problem(); else menu();
+    if (linked.length && ticked().length) problem(); else menu();
   }
 
   U.generator = { href: href, draw: draw };

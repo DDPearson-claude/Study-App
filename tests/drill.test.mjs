@@ -24,16 +24,18 @@ const skills = D.groups.flatMap((g) => g.skills);
 const SEEDS = 150;
 const each = (fn) => { for (const s of skills) for (let L = 1; L <= 3; L++) for (let seed = 1; seed <= SEEDS; seed++) fn(s, L, D.make(s.id, L, D.rng(seed * 7919 + L * 31)), seed); };
 const typed = (p) => (p.kind === 'fraction' ? p.answer.replace('−', '-') : p.key);
+// An expression as the problems write it, typed the way he would: x^2, a plain minus, no spaces.
+const asTyped = (t) => t.replace(/\^\{(\d)\}/g, '^$1').replace(/−/g, '-').replace(/\s+/g, '');
 
-test('the menu: eight groups, every skill named once, with a rule or formula to show', () => {
-  assert.equal(D.groups.length, 8);
+test('the menu: nine groups, every skill named once, with a rule or formula to show', () => {
+  assert.equal(D.groups.length, 9);
   assert.ok(skills.length >= 40, 'about forty skills in the first batch');
   assert.equal(new Set(skills.map((s) => s.id)).size, skills.length);
   assert.equal(new Set(skills.map((s) => s.name)).size, skills.length);
   for (const s of skills) {
     assert.ok(s.hint && /^(Formula|Rule)$/.test(s.hint.label) && s.hint.text.length > 4, s.id);
     assert.deepEqual(JSON.parse(JSON.stringify(D.skill(s.id))), JSON.parse(JSON.stringify(s)));
-    assert.ok(s.keys.every((k) => k === '−' || k === '/'), s.id);
+    assert.ok(s.keys.every((k) => ['−', '/', 'x', '²', '(', ')'].includes(k)), s.id);
   }
   assert.equal(D.skill('nope'), null);
   assert.equal(D.make('nope', 1), null);
@@ -63,6 +65,15 @@ test('every skill, every level: a question, working, and an answer its own check
       assert.equal(D.grade(String(off), p).state, 'wrong', at + ' off ' + off);
       // The last line of the working ends on the answer.
       assert.ok(p.steps.join(' ').includes(p.answer.split(' ')[0]) || /^(eq-simul|pow-laws)$/.test(s.id), at + ' working reaches ' + p.answer);
+    } else if (p.kind === 'expr') {
+      // Algebra: the answer as written reads back right, another amount is wrong, and the
+      // question's own expression typed back is the same amount, not yet finished.
+      assert.equal(D.grade(asTyped(p.answer), p).state, 'right', at + ' as written');
+      assert.equal(D.grade(p.key + '+1', p).state, 'wrong', at);
+      assert.equal(D.grade('y', p).state, 'unreadable', at);
+      assert.equal(D.grade(asTyped(p.g.expr), p).state, 'form', at + ' typed back');
+      assert.ok(p.steps[p.steps.length - 1].endsWith(' = ' + p.answer + '.'), at + ' working reaches ' + p.answer);
+      for (const k of p.keys || []) assert.ok(['x', 'h', '²', '³', '−'].includes(k), at + ' key ' + k);
     } else {
       assert.ok(Number.isInteger(p.frac.n) && Number.isInteger(p.frac.d) && p.frac.d > 0, at);
       assert.equal(D.grade(p.frac.n * 3 + '/' + p.frac.d * 3, p).state, 'lowest', at);
@@ -85,6 +96,25 @@ test('levels differ, and a skill does not repeat itself', () => {
 const near = (p, want, at) => assert.ok(Math.abs(p.value - want) <= 0.5 * Math.pow(10, -p.dp) + 1e-7, `${at}: ${p.value} against ${want}`);
 const fracIs = (p, n, d, at) => assert.ok(p.frac.n * d === n * p.frac.d, `${at}: ${p.answer} against ${n}/${d}`);
 const R3 = Math.sqrt(3), TAU = 2 * Math.PI;
+// A list of fractions [n, d] added up; a rule's terms [coefficient, power of x] at a number.
+const sumOf = (list) => list.reduce((a, [n, d]) => ({ n: a.n * d + n * a.d, d: a.d * d }), { n: 0, d: 1 });
+const f = (co, x) => co.reduce((s, [c, k]) => s + c * Math.pow(x, k), 0);
+// Two expressions, as written in a question and as typed, turned into JavaScript here (powers as
+// Math.pow, a number or bracket next to a letter or bracket multiplied) and compared at several x and h.
+function js(t) {
+  let s = asTyped(t);
+  for (let i = 0; i < 3; i++) s = s.replace(/\(([^()]*)\)\^(\d)/g, 'Math.pow(($1),$2)');
+  s = s.replace(/([xh])\^(\d)/g, 'Math.pow($1,$2)');
+  for (let i = 0; i < 3; i++) s = s.replace(/(\d|[xh]|\))(\(|M|[xh])/g, '$1*$2').replace(/\)(\d)/g, ')*$1');
+  return Function('x', 'h', 'return ' + s);
+}
+function sameAt(a, b, at) {
+  const A = js(a), B = js(b);
+  for (const x of [-2.5, -1, 0.5, 1.7, 3]) for (const h of [0.3, -1.1]) {
+    const u = A(x, h), v = B(x, h);
+    assert.ok(Number.isFinite(u) && Math.abs(u - v) < 1e-9 * Math.max(1, Math.abs(u)), `${at}: ${a} is ${u} and ${b} is ${v} at x = ${x}, h = ${h}`);
+  }
+}
 const again = {
   'frac-simplify': (p, g, at) => fracIs(p, g.n, g.d, at),
   'frac-add': (p, g, at) => fracIs(p, g.a.n * g.b.d + g.b.n * g.a.d, g.a.d * g.b.d, at),
@@ -113,6 +143,14 @@ const again = {
     near(p, g.larger ? Math.max(hi, lo) : Math.min(hi, lo), at);
   },
   'line-grad': (p, g, at) => near(p, (g.y2 - g.y1) / (g.x2 - g.x1), at),
+  'pow-x': (p, g, at) => { const t = sumOf(g.top), b = sumOf(g.bot); fracIs(p, t.n * b.d - b.n * t.d, t.d * b.d, at); },
+  'alg-expand': (p, g, at) => sameAt(g.expr, p.key, at),
+  'alg-factor': (p, g, at) => sameAt(g.expr, p.key, at),
+  'alg-quad': (p, g, at) => sameAt(g.expr, p.key, at),
+  'fn-eval': (p, g, at) => near(p, f(g.co, g.x) - (g.x2 == null ? 0 : f(g.co, g.x2)), at),
+  'fn-slope': (p, g, at) => near(p, (f(g.co, g.a + g.h) - f(g.co, g.a)) / g.h, at),
+  'trig-unit': (p, g, at) => near(p, Math[g.fn](p.v === 'deg' ? g.deg * Math.PI / 180 : p.v === 'rad' ? g.rad : g.k[0] * Math.PI / g.k[1]), at),
+  'trig-wave': (p, g, at) => near(p, { peak: g.Vp, freq: g.f, omega: g.f, period: 1000 / g.f, value: g.Vp * Math.sin(TAU * g.f * g.t / 1000), time: Math.asin(g.target / g.Vp) / (TAU * g.f) * 1000 }[p.v], at),
   'trig-pyth': (p, g, at) => near(p, p.v === 'hyp' ? Math.hypot(g.a, g.b) : Math.sqrt(g.c * g.c - g.a * g.a), at),
   'trig-side': (p, g, at) => {
     const t = g.ang * Math.PI / 180, o = Math.sin(t), a = Math.cos(t), len = { o, a, h: 1 };
@@ -246,4 +284,66 @@ test('the mix: each ticked topic as likely as another, only ticked skills, never
   // Duplicates and unknown ids are ignored; the order of the ticks does not matter.
   assert.ok(['neg-add', 'neg-sub'].includes(D.pick(['neg-add', 'neg-add', 'nope', 'neg-sub'], null, D.rng(1))));
   assert.equal(D.pick(['neg-add', 'neg-add', 'nope', 'neg-sub'], 'neg-add', D.rng(1)), 'neg-sub');
+});
+
+test('reading typed algebra: the ways he might write it, and what is not algebra in x', () => {
+  const two = { '2,0': 2, '1,0': -3 };
+  for (const t of ['2x²−3x', '2x^2-3x', '2*x^2 - 3*x', 'x(2x-3)', '(2x−3)x', '2x·x − 3x', '2x×x-3x', '-3x+2x^2']) assert.deepEqual({ ...D.readExpr(t).poly }, two, t);
+  assert.deepEqual({ ...D.readExpr('(x+1)/2').poly }, { '1,0': 0.5, '0,0': 0.5 }, 'dividing by a number');
+  assert.deepEqual({ ...D.readExpr('(x+h)^3-x^3', ['x', 'h']).poly }, { '2,1': 3, '1,2': 3, '0,3': 1 });
+  for (const bad of ['y', '2x+', 'x^', '((x)', 'x^10', '1/x', 'x²²', 'print(x)']) assert.ok(D.readExpr(bad).bad, bad);
+  assert.ok(D.readExpr('xh').bad, 'h is a letter only where the problem uses it');
+  assert.ok(D.readExpr('   ').empty);
+});
+
+test('algebra answers: the same amount in an unfinished form is said, not marked wrong', () => {
+  const find = (id, L, ok) => { for (let seed = 1; seed < 500; seed++) { const p = D.make(id, L, D.rng(seed)); if (ok(p)) return p; } assert.fail('no ' + id); };
+  const say = (t, p) => { const r = D.grade(t, p); return r.state === 'form' ? r.say : r.state; };
+  // Expanding (x + 9)²: brackets left, like terms left, then right in any order.
+  const sq = find('alg-expand', 2, (p) => p.key === 'x^2+18x+81');
+  assert.match(say('(x+9)^2', sq), /multiply out the brackets/);
+  assert.match(say('(x+9)(x+9)', sq), /multiply out the brackets/);
+  assert.match(say('x^2+9x+9x+81', sq), /collect the like terms/);
+  assert.equal(say('81+18x+x²', sq), 'right');
+  assert.equal(say('x^2+81', sq), 'wrong');
+  // The step calculus is built on: (x + h)² − x² with h a letter too.
+  const h = find('alg-expand', 3, (p) => p.v === 'h2-diff');
+  assert.equal(say('h^2+2xh', h), 'right');
+  assert.match(say('x^2+2xh+h^2-x^2', h), /collect the like terms/);
+  assert.match(say('h(2x+h)', h), /multiply out the brackets/);
+  // A common factor: not taken out, only partly taken out, and done.
+  const cf = find('alg-factor', 2, (p) => p.key === '4x(5x-6)');
+  assert.match(say('20x^2-24x', cf), /take the common factor outside a bracket/);
+  for (const part of ['2x(10x-12)', '4(5x^2-6x)', 'x(20x-24)']) assert.match(say(part, cf), /still has a common factor/, part);
+  assert.equal(say('4x(5x-6)', cf), 'right');
+  assert.equal(say('(5x-6)4x', cf), 'right');
+  // A quadratic: two brackets in either order; a number taken out first, then split.
+  const q = find('alg-quad', 3, (p) => p.key === '4(x-2)(x-2)');
+  assert.match(say('4x^2-16x+16', q), /write it as two brackets/);
+  assert.match(say('4(x^2-4x+4)', q), /split the bracket into two/);
+  assert.match(say('(2x-4)(2x-4)', q), /still has a common factor/);
+  for (const ok of ['4(x-2)(x-2)', '4(x-2)^2', '4(x−2)²']) assert.equal(say(ok, q), 'right', ok);
+  const d = find('alg-quad', 2, (p) => p.key === '(x+9)(x-9)');
+  assert.equal(say('(x-9)(x+9)', d), 'right');
+  assert.match(say('x^2-81', d), /write it as two brackets/);
+});
+
+test('the sets: All topics is every group; Ready for calculus is five topics, each mixed evenly', () => {
+  assert.deepEqual([...D.sets.map((x) => x.id)], ['all', 'calculus']);
+  assert.equal(D.sets[0].groups, D.groups);
+  const calc = D.sets[1];
+  assert.equal(calc.title, 'Ready for calculus');
+  assert.deepEqual([...calc.groups.map((g) => g.title)], ['Fractions and negative numbers', 'Powers', 'Algebra', 'Gradient and functions', 'Trigonometry']);
+  const ids = calc.groups.flatMap((g) => g.skills.map((s) => s.id));
+  assert.equal(new Set(ids).size, ids.length, 'a skill in one topic only');
+  for (const id of ids) assert.ok(D.skill(id), id);
+  for (const id of ['pow-x', 'alg-expand', 'alg-factor', 'alg-quad', 'fn-eval', 'fn-slope', 'trig-unit', 'trig-wave']) assert.ok(ids.includes(id), id);
+  // Nine fraction and negative skills with the three gradient ones: by this set's topics about half
+  // each; by All topics' groups (fractions, negatives, equations) about a third each.
+  const num = calc.groups[0].skills.map((s) => s.id), grad = calc.groups[3].skills.map((s) => s.id), both = [...num, ...grad];
+  const share = (setId) => { const R = D.rng(7); let last = null, n = 0; for (let i = 0; i < 12000; i++) { last = D.pick(both, last, R, setId); if (grad.includes(last)) n++; } return n / 12000; };
+  const c = share('calculus'), a = share('all');
+  assert.ok(c > 0.45 && c < 0.55, 'calculus: gradient about half, ' + c);
+  assert.ok(a > 0.28 && a < 0.39, 'all: gradient about a third, ' + a);
+  assert.equal(D.pick(both, null, D.rng(3), 'no-such-set') !== null, true, 'an unknown set mixes as All topics');
 });
