@@ -1,6 +1,6 @@
 # Next version: what is left
 
-Release 47 (published 3 Dec 2026) is the live app: the Problem generator (below), the Library home, the
+Release 48 (published 4 Dec 2026) is the live app: the Problem generator with tick boxes (below), the Library home, the
 puzzle box hidden (U.flags.puzzleBox, since 25 Oct), the read-through fixes of release 46 (a part's
 tag kept in one piece, a unit not said twice, long answers inside their border), and the quick wins
 of release 45 from the audit of 13 Nov
@@ -9,7 +9,7 @@ step, a list of courses in progress, the laptop layouts, whether spaced review s
 content decisions). The notes below this line are older; where they say "not yet published",
 it has been.
 
-Release 48 (4 Dec 2026): the Problem generator takes tick boxes, topics and their skills, and mixes
+Release 48 (published 4 Dec 2026, version 48): the Problem generator takes tick boxes, topics and their skills, and mixes
 problems from everything ticked (Dan, 4 Dec).
 
 The Problem generator (release 47, 3 Dec 2026; docs/ARCHITECTURE.md section 9) has its first batch of
