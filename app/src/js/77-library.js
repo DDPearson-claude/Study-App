@@ -170,7 +170,7 @@
     // The Problem generator (57-generator.js) is always there: practice needs no course open.
     var genBox = U.h('div', { class: 'lib-row-gen' }, U.h('a', { class: 'today-row lib-gen', href: '#/generator' },
       U.h('span', { class: 'today-ico', 'aria-hidden': 'true' }, U.icon('dice')),
-      U.h('span', { class: 'today-text' }, U.h('strong', null, 'Problem generator'), U.h('span', { class: 'muted small' }, 'One skill, a fresh problem every tap')),
+      U.h('span', { class: 'today-text' }, U.h('strong', null, 'Problem generator'), U.h('span', { class: 'muted small' }, 'Tick your topics, a fresh problem every tap')),
       U.icon('arrow', 'today-go')));
     var rows = U.h('div', { class: 'lib-rows' }, openBox, boxBox, genBox);
     var liveBox = U.h('div', { class: 'lib-live' });

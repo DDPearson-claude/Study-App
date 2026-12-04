@@ -1,9 +1,28 @@
 /* The Problem generator (57-generator.js): a menu, then one problem at a time. The working screen
    holds only the problem, the answer box and the formula behind a tap. */
 .dr-menu { display: flex; flex-direction: column; gap: 12px; }
-.dr-select-wrap { position: relative; }
-.dr-select.input { width: 100%; min-height: 52px; padding-right: 46px; font-weight: 600; color: var(--heading); -webkit-appearance: none; appearance: none; cursor: pointer; }
-.dr-select-wrap::after { content: ''; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px; border-right: 2px solid var(--heading); border-bottom: 2px solid var(--heading); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+/* The topics: a tick box each, and a Skills button that opens the topic's own skills to tick. */
+.dr-topics-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dr-topics-head .qc-label { margin: 0; }
+.dr-all { flex: none; min-height: 44px; padding: 0; }
+.dr-topics { display: flex; flex-direction: column; gap: 8px; }
+.dr-topic { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.dr-topic.is-on { border-color: var(--line-strong); }
+.dr-row { display: flex; align-items: stretch; }
+.dr-tl { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; min-height: 56px; padding: 8px 8px 8px 12px; cursor: pointer; }
+.dr-box { width: 22px; height: 22px; margin: 0; accent-color: var(--heading); cursor: pointer; }
+.dr-tl .dr-box { grid-row: span 2; }
+.dr-tt { font-weight: 700; color: var(--heading); }
+.dr-n { grid-column: 2; }
+.dr-tog { flex: none; display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; border-left: 1px solid var(--line); border-radius: 0 var(--r-sm) var(--r-sm) 0; background: none; color: var(--heading); font: 700 .875rem/1 var(--sans); cursor: pointer; }
+.dr-tog::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.dr-tog[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.dr-skills { display: flex; flex-direction: column; padding: 2px 12px 6px; border-top: 1px solid var(--line); }
+.dr-skills[hidden] { display: none; }
+.dr-skill { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; min-height: 44px; padding: 5px 0 5px 34px; cursor: pointer; color: var(--ink); line-height: 1.35; }
+.dr-skill .dr-box { width: 20px; height: 20px; }
+.dr-warn { margin: 0; color: var(--red); font-weight: 600; }
+.dr-warn:empty { display: none; }
 .dr-levels { display: flex; gap: 8px; }
 .dr-levels .chip { flex: 1 1 0; min-height: 48px; justify-content: center; }
 .dr-go { width: 100%; min-height: 52px; margin-top: 10px; }

@@ -57,7 +57,7 @@ and `"@@BUILD@@"` (date + short git sha) are required; `"@@KIT_MD@@"` and `"@@KI
   `mu-layout`, `mu.device` (device id), `mu.minutes` (today's study minutes on this device, shared
   by its tabs), `mu.outbox.<uid>.<page>` (held writes to private docs), `mu.puzzleBox` ('1' shows the
   puzzle box: `U.flags.puzzleBox`, below), `mu.calc` (the calculator's DEG/RAD, ENG and last 10 sums,
-  section 9), `mu.drill` (the Problem generator's last skill and level, section 9); sessionStorage `mu.tab` (tab id)
+  section 9), `mu.drill` (the Problem generator's ticked skills and level, section 9); sessionStorage `mu.tab` (tab id)
   and `mu.tab.open` (the page of this tab that is open now).
 
 ### Core API (`00-core.js`)
@@ -1658,7 +1658,7 @@ U.problems.href(tid, iid) -> '#/t/<tid>/<iid>/problems'   U.problems.mixHref(tid
 U.problems.pick(pools, n, rand?) -> [item]   pure: n items, one from each pool in turn
 ```
 **Problem generator** (56-drill.js, pure; 57-generator.js, the screen; Dan, 3 Dec: "The only way to
-get better at something is to do it over and over again"). One skill at a time, a fresh problem on
+get better at something is to do it over and over again"). The skills he ticks, a fresh problem on
 every tap, without end. Every problem is made by code: a skill's generator picks the numbers, works
 the answer out itself and writes the working from the same numbers. Claude is never called, so a
 problem is instant and its answer is never a guess. 45 skills in eight groups (fractions, negative
@@ -1668,19 +1668,28 @@ fraction. A number is right to the places the question asks for (`U.cards.gradeT
 that comes out exactly is never asked to be rounded. A fraction is right in its lowest terms,
 top-heavy or mixed; the right value not yet simplified, a decimal, and an answer a thousand times
 out are said and do not cost a go. The screen (`#/generator`, a row on the Library home): a
-drop-down of skills grouped by course, three level chips, Generate. Then only the problem, the
+tick box for each of the eight topics (its tick takes all its skills; its Skills button opens them
+to tick only some; a topic part-ticked shows as mixed and opens with its skills showing), Tick all
+or Clear all, three level chips, Generate (with nothing ticked it says "Tick at least one topic.").
+Each problem's skill is drawn by `U.drill.pick` (Dan, 4 Dec: "I can tick multiple categories, and
+then the generator will generate random examples based on the categories that have been chosen"):
+a ticked topic first, each as likely as another however many skills it holds, then one of its
+ticked skills, never the same skill twice running while another is ticked; the eyebrow names the
+skill of the problem on screen. Then only the problem, the
 answer box (`qc-typed-input`, so the calculator's Insert fills it), the calculator button where the
 skill wants one, and the skill's rule or formula behind a tap. A wrong answer gets one more go,
 then the answer and the working; a right one keeps the working behind a tap; "Next problem" has
 the focus. The count of right answers is for the sitting only: nothing is written to the db and
-nothing goes to spaced review. localStorage `mu.drill` keeps the last skill and level. A new skill
+nothing goes to spaced review. localStorage `mu.drill` keeps the ticked skills and level
+(`{skills: [id], level}`; release 47's `{skill}` reads as that one skill ticked). A new skill
 is one `skill(group, id, name, {calc, keys, hint}, make(level, R))` in 56-drill.js, and
 tests/drill.test.mjs wants a second sum for it (`again`).
 ```
 U.drill.groups -> [{id, title, skills: [{id, name, group, calc, keys, hint: {label, text}}]}]   U.drill.LEVELS
 U.drill.make(skillId, level 1..3, rand?) -> {skill, level, q, kind: 'number' | 'fraction', answer, steps, value, dp, unit, frac, v, g} | null
 U.drill.grade(text, problem) -> {state: 'right' | 'wrong' | 'empty' | 'unreadable' | 'lowest' | 'decimal', unit?, prefix?}
-U.drill.rng(seed) -> rand   (tests)     U.generator.href(skillId?, level?)     U.generator.draw(el, text) -> el
+U.drill.pick(skillIds, lastId?, rand?) -> skillId | null   the next problem's skill from the ticked ones
+U.drill.rng(seed) -> rand   (tests)     U.generator.href(skills?, level?)     U.generator.draw(el, text) -> el
 ```
 Text marks in a problem (drawn by `U.generator.draw`): `3/4` a stacked fraction, `^{…}` a power,
 `X_L` a subscript (U.inline).
@@ -1858,7 +1867,7 @@ topics started here are not source-checked); "Not connected." with the steps to 
 #/t/:tid/:iid/problems lesson   focus        54-problems.js   its worked examples with a figure, worked on paper and typed in
 #/problems/mix         lesson   focus        54-problems.js   mixed problems from finished lessons across chosen courses (?topic=: one course)
 #/sheet/:tid           lesson   focus        55-practice.js   a course's formula sheet (not #/t/:tid/sheet: that is a lesson's address)
-#/generator            lesson   focus        57-generator.js  the Problem generator: a skill, a level, one problem after another (?skill=&level=: straight to a problem)
+#/generator            lesson   focus        57-generator.js  the Problem generator: ticked topics, a level, one problem after another (?skills=a+b&level=, or an older ?skill=: straight to a problem)
 #/today                today    tab today    60-today.js   the puzzle box; while it is hidden, today's study (section 4, Puzzles)
 #/review               review   focus        60-today.js   while the box is hidden it (and /more, ?topic=) opens #/ in its place
 #/review/more          review   focus        one batch beyond the daily cap

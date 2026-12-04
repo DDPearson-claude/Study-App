@@ -122,15 +122,19 @@ For working problems out properly, on paper, with a pen and calculator.
 
 ### Problem generator
 
-Endless practice on one skill, with problems written by the app's own code rather than by Claude. Every answer is worked out by the app, so every answer is right.
+Endless practice on the topics you tick, with problems written by the app's own code rather than by Claude. Every answer is worked out by the app, so every answer is right.
 
-- **45 skills in 8 groups.** Fractions, Negative numbers, Percentages, Powers and roots, Equations and graphs, Trigonometry, Circuits, and AC and three-phase.
+- **Tick one topic or several.** Each problem comes from one of the ticked topics, picked at random. Every ticked topic comes up about as often as the others.
+- **Skills inside a topic.** Ticking a topic takes all its skills. Its **Skills** button opens them, to tick only some.
+- **Tick all** or **Clear all** in one tap.
+- **45 skills in 8 topics.** Fractions, Negative numbers, Percentages, Powers and roots, Equations and graphs, Trigonometry, Circuits, and AC and three-phase.
+- The top of each problem names its skill, so you know which rule to reach for.
 - **Three levels** for each skill.
 - **The rule is one tap away**, folded under the question until you want it.
 - **One more try** after a wrong answer, then the full working.
 - **Next problem** on one tap, or the Enter key.
 - A quiet count for this sitting only, such as "7 of 9 right this sitting". Nothing is saved or scored beyond that.
-- It remembers the last skill and level you chose.
+- It remembers what you ticked and the level you chose.
 
 The skills:
 

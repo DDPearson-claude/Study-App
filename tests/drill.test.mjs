@@ -222,3 +222,28 @@ test('how the text is written: true minus signs, numbers in threes, exact answer
     if (p.kind === 'number' && !/ Give your answer to /.test(p.q)) assert.doesNotMatch(p.answer, /\.\d*0( |$|%|°)/, `${s.id}: a padded exact answer ${p.answer}`);
   });
 });
+
+test('the mix: each ticked topic as likely as another, only ticked skills, never the same skill twice running', () => {
+  assert.equal(D.pick([]), null);
+  assert.equal(D.pick(['no-such-skill']), null);
+  assert.equal(D.pick(['frac-add']), 'frac-add', 'one skill ticked');
+  assert.equal(D.pick(['frac-add'], 'frac-add'), 'frac-add', 'one skill ticked repeats, as it must');
+  // Fractions whole (seven skills) and Percentages whole (four): about half each, skill by skill even within a topic.
+  const frac = D.groups.find((g) => g.id === 'fractions').skills.map((s) => s.id);
+  const pct = D.groups.find((g) => g.id === 'percentages').skills.map((s) => s.id);
+  const ids = [...frac, ...pct], R = D.rng(42), seen = {};
+  let last = null, f = 0;
+  for (let i = 0; i < 20000; i++) {
+    const id = D.pick(ids, last, R);
+    assert.ok(ids.includes(id), 'only a ticked skill: ' + id);
+    assert.notEqual(id, last, 'never the same skill twice running');
+    seen[id] = (seen[id] || 0) + 1;
+    if (frac.includes(id)) f++;
+    last = id;
+  }
+  assert.equal(Object.keys(seen).length, ids.length, 'every ticked skill comes up');
+  assert.ok(f > 9000 && f < 11000, `each topic about half the time: fractions ${f} of 20000`);
+  // Duplicates and unknown ids are ignored; the order of the ticks does not matter.
+  assert.ok(['neg-add', 'neg-sub'].includes(D.pick(['neg-add', 'neg-add', 'nope', 'neg-sub'], null, D.rng(1))));
+  assert.equal(D.pick(['neg-add', 'neg-add', 'nope', 'neg-sub'], 'neg-add', D.rng(1)), 'neg-sub');
+});

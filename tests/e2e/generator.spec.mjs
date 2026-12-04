@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Browser tests for the Problem generator (57-generator.js over 56-drill.js; Dan, 3 Dec): the
-// Library's row opens it; a skill and a level are picked from a drop-down and Generate makes a
-// problem; the working screen holds only the problem, the answer box and the formula behind a
+// Library's row opens it; topics are ticked (a topic whole, or some of its skills under Skills) with
+// a level, and Generate makes a problem from one of them at random (Dan, 4 Dec); the working screen holds only the problem, the answer box and the formula behind a
 // tap, with the calculator where the skill wants one; a right answer counts and Next makes a new
 // problem; a wrong one gets one more go, then the answer and the working; fractions are typed as
-// fractions; the last skill is remembered on this device; and the model is never called. The
+// fractions; the ticked skills are remembered on this device; and the model is never called. The
 // answers typed here are worked out in this file from the question as it reads on the screen.
 // Screenshots in tests/out/generator/.
 // Usage: node tests/e2e/generator.spec.mjs [filter]
@@ -54,12 +54,34 @@ const noSideways = async (app, tag) => { const w = await app.page.evaluate(() =>
 const shot = (app, name) => app.page.waitForTimeout(300).then(() => app.page.screenshot({ path: join(SHOTS, name + '.png'), fullPage: true }));
 const text = (app, sel) => app.page.locator(sel).first().innerText();
 const tap = (app, sel) => (app.page.viewportSize().width < 700 ? app.page.locator(sel).first().tap() : app.page.locator(sel).first().click());
-async function pick(app, skill, level) {
-  await app.page.locator('.dr-select').waitFor({ timeout: 20000 });
-  await app.page.selectOption('.dr-select', skill);
-  await app.page.locator('.dr-levels .chip', { hasText: level }).click();
+// Ticks exactly these: a topic id ticks it whole; a skill id ticks that skill (opening its topic's Skills).
+async function choose(app, ids, level) {
+  const page = app.page;
+  await page.locator('.dr-topics').waitFor({ timeout: 20000 });
+  if ((await text(app, '.dr-all')) === 'Tick all') await tap(app, '.dr-all');
+  await tap(app, '.dr-all');
+  eq(await page.locator('.dr-box:checked').count(), 0, 'Clear all clears every tick');
+  for (const id of ids) {
+    const topic = page.locator(`.dr-topic[data-group="${id}"]`);
+    if (await topic.count()) { await tap(app, `.dr-topic[data-group="${id}"] .dr-tl`); continue; }
+    const box = page.locator(`.dr-skill input[data-skill="${id}"]`);
+    if (!(await box.isVisible())) await tap(app, `.dr-topic:has(input[data-skill="${id}"]) .dr-tog`);
+    await tap(app, `.dr-skill:has(input[data-skill="${id}"])`);
+  }
+  await page.locator('.dr-levels .chip', { hasText: level }).click();
   await tap(app, '.dr-go');
-  await app.page.locator('.dr-q').waitFor({ timeout: 5000 });
+  await page.locator('.dr-q').waitFor({ timeout: 5000 });
+}
+const pick = (app, skill, level) => choose(app, [skill], level);
+// The eyebrow's skill name, without its level.
+const skillName = (app) => app.page.evaluate(() => document.querySelector('.dr-eb span').textContent);
+// Wrong twice ends a problem; then Next.
+async function giveUp(app) {
+  await type(app, '987654321');
+  await type(app, '987654321');
+  await app.page.locator('.dr-verdict.is-wrong').waitFor({ timeout: 4000 });
+  await tap(app, '.dr-next');
+  await app.page.waitForFunction(() => !document.querySelector('.dr-verdict'), null, { timeout: 4000 });
 }
 // The question as it reads, with fractions as a/b and the true minus as "-".
 const question = (app) => app.page.evaluate(() => document.querySelector('.dr-q').textContent.replace(/−/g, '-').replace(/\s+/g, ' ').trim());
@@ -71,32 +93,98 @@ async function type(app, value) {
 const sumOf = (q) => { const m = /^Work out (-?\d+) \+ \(?(-?\d+)\)?\.$/.exec(q); assert(m, 'an adding problem: ' + q); return Number(m[1]) + Number(m[2]); };
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
 
-await test('the Library row opens the menu: a drop-down of skills by course, three levels, Generate', async () => {
+await test('the Library row opens the menu: a tick box for each topic, its skills behind Skills, three levels, Generate', async () => {
   const app = await open({ hash: '#/' });
-  const row = app.page.locator('a.lib-gen');
+  const page = app.page;
+  const row = page.locator('a.lib-gen');
   await row.waitFor({ timeout: 20000 });
   eq(await row.getAttribute('href'), '#/generator', 'the row links to the generator');
   assert(/Problem generator/.test(await row.innerText()), 'the row is named');
   await noSideways(app, 'library');
   await shot(app, 'library-360-light');
   await row.tap();
-  await app.page.locator('.dr-select').waitFor({ timeout: 10000 });
-  const menu = await app.page.evaluate(() => ({
-    groups: [...document.querySelectorAll('.dr-select optgroup')].map((g) => g.label),
-    options: document.querySelectorAll('.dr-select option').length,
-    names: [...document.querySelectorAll('.dr-select option')].slice(0, 3).map((o) => o.textContent),
+  await page.locator('.dr-topics').waitFor({ timeout: 10000 });
+  const menu = await page.evaluate(() => ({
+    topics: [...document.querySelectorAll('.dr-tt')].map((t) => t.textContent),
+    ticked: [...document.querySelectorAll('.dr-tl .dr-box')].map((b) => b.checked),
+    counts: [...document.querySelectorAll('.dr-n')].slice(0, 2).map((n) => n.textContent),
+    open: [...document.querySelectorAll('.dr-skills')].filter((l) => !l.hidden).length,
+    skills: document.querySelectorAll('.dr-skill').length, all: document.querySelector('.dr-all').textContent,
     levels: [...document.querySelectorAll('.dr-levels .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')]),
     calc: document.querySelector('.dr .calc-btn').hidden, count: !!document.querySelector('.dr-count'),
-    h: Math.round(document.querySelector('.dr-select').getBoundingClientRect().height),
+    h: Math.min(...[...document.querySelectorAll('.dr-tl, .dr-tog')].map((e) => Math.round(e.getBoundingClientRect().height))),
   }));
-  eq(menu.groups, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase'], 'the skills grouped as the courses are');
-  assert(menu.options >= 40, 'about forty skills: ' + menu.options);
-  eq(menu.names, ['Simplifying fractions', 'Adding fractions', 'Subtracting fractions'], 'named as Dan would say them');
+  eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase'], 'the topics, grouped as the courses are');
+  eq(menu.ticked, [true, false, false, false, false, false, false, false], 'the first topic ticked to start');
+  eq(menu.counts, ['All 7 skills', '5 skills'], 'each topic says how many skills it holds');
+  eq([menu.open, menu.all], [0, 'Tick all'], 'the skills folded away');
+  assert(menu.skills >= 40, 'about forty skills: ' + menu.skills);
   eq(menu.levels, [['Easy', 'true'], ['Medium', 'false'], ['Hard', 'false']], 'three levels, Easy first');
   eq([menu.calc, menu.count], [true, false], 'no calculator and no count on the menu before a problem');
-  assert(menu.h >= 44, 'a drop-down a thumb can hit');
+  assert(menu.h >= 44, 'ticks and buttons a thumb can hit: ' + menu.h);
   await noSideways(app, 'menu');
   await shot(app, 'menu-360-light');
+
+  // Skills opens a topic; ticking one skill leaves the topic part-ticked.
+  await tap(app, '.dr-topic[data-group="percentages"] .dr-tog');
+  eq(await page.locator('.dr-topic[data-group="percentages"] .dr-tog').getAttribute('aria-expanded'), 'true', 'Skills says it is open');
+  eq(await page.locator('.dr-topic[data-group="percentages"] .dr-skill').allInnerTexts(), ['A percentage of an amount', 'Percentage increase and decrease', 'One amount as a percentage of another', 'Finding the amount before a change'], 'named as Dan would say them');
+  await tap(app, '.dr-skill:has(input[data-skill="pct-change"])');
+  const part = await page.evaluate(() => { const t = document.querySelector('.dr-topic[data-group="percentages"]'); const b = t.querySelector('.dr-tl .dr-box'); return [b.checked, b.indeterminate, t.querySelector('.dr-n').textContent]; });
+  eq(part, [false, true, '1 of 4 skills'], 'a topic with some skills ticked shows it');
+  await noSideways(app, 'skills open');
+  await shot(app, 'menu-skills-360-light');
+  // The topic's own tick takes all its skills, and takes them away again.
+  await tap(app, '.dr-topic[data-group="percentages"] .dr-tl');
+  eq(await page.locator('.dr-topic[data-group="percentages"] .dr-skill input:checked').count(), 4, 'the topic ticked whole');
+  await tap(app, '.dr-topic[data-group="percentages"] .dr-tl');
+  eq(await page.locator('.dr-topic[data-group="percentages"] .dr-skill input:checked').count(), 0, 'and cleared whole');
+  // Tick all, then Clear all, then Generate with nothing ticked.
+  await tap(app, '.dr-all');
+  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [8, 'Clear all'], 'Tick all ticks every topic');
+  await tap(app, '.dr-all');
+  eq(await page.locator('.dr-box:checked').count(), 0, 'Clear all clears them');
+  await tap(app, '.dr-go');
+  eq(await text(app, '.dr-warn'), 'Tick at least one topic.', 'nothing ticked is said');
+  eq(await page.locator('.dr-q').count(), 0, 'and no problem is made');
+  await tap(app, '.dr-topic[data-group="circuits"] .dr-tl');
+  eq(await page.locator('.dr-warn').isVisible(), false, 'a tick clears the note');
+  eq(asked, 0, 'the model is never called');
+});
+
+await test('several topics: each problem comes from one of them at random, never the same skill twice running', async () => {
+  const app = await open();
+  const page = app.page;
+  await choose(app, ['negative-numbers', 'trig-rad'], 'Easy');
+  const neg = ['Adding negatives', 'Subtracting negatives', 'Multiplying negatives', 'Dividing negatives', 'Negatives in a longer sum'];
+  const names = [await skillName(app)];
+  for (let i = 0; i < 13; i++) { await giveUp(app); names.push(await skillName(app)); }
+  for (const n of names) assert(neg.includes(n) || n === 'Degrees and radians', 'only the ticked skills: ' + n);
+  assert(names.some((n) => neg.includes(n)) && names.includes('Degrees and radians'), 'both topics come up: ' + names.join(', '));
+  for (let i = 1; i < names.length; i++) assert(names[i] !== names[i - 1], 'never the same skill twice running: ' + names.join(', '));
+  eq(await text(app, '.dr-count'), '0 of 13 right this sitting', 'one count for the whole mix');
+  eq(await page.evaluate(() => JSON.parse(localStorage.getItem('mu.drill'))), { skills: ['neg-add', 'neg-sub', 'neg-mul', 'neg-div', 'neg-order', 'trig-rad'], level: 1 }, 'kept on this device');
+  await noSideways(app, 'mixed');
+  await shot(app, 'mixed-360-light');
+  // Change goes back to the ticks as they were: Trigonometry part-ticked and open.
+  await tap(app, '.dr-change');
+  await page.locator('.dr-topics').waitFor({ timeout: 4000 });
+  const back = await page.evaluate(() => ({
+    neg: document.querySelector('.dr-topic[data-group="negative-numbers"] .dr-tl .dr-box').checked,
+    trig: document.querySelector('.dr-topic[data-group="trigonometry"] .dr-tl .dr-box').indeterminate,
+    open: [...document.querySelectorAll('.dr-skills')].filter((l) => !l.hidden).map((l) => l.id),
+    rad: document.querySelector('input[data-skill="trig-rad"]').checked,
+  }));
+  eq(back, { neg: true, trig: true, open: ['dr-sk-trigonometry'], rad: true }, 'the menu keeps the ticks');
+  // A link can name several skills, and goes straight to a problem from one of them.
+  const link = await page.evaluate(() => U.generator.href(['frac-add', 'el-ohm'], 2));
+  eq(link, '#/generator?skills=frac-add+el-ohm&level=2', 'a link for a mix');
+  await page.goto(app.url(link));
+  await page.locator('.dr-q').waitFor({ timeout: 20000 });
+  const linked = await page.evaluate(() => document.querySelector('.dr-eb').textContent);
+  assert(['Adding fractionsMedium', "Ohm's lawMedium"].includes(linked), 'a problem from the link\'s skills: ' + linked);
+  await tap(app, '.dr-change');
+  eq(await page.locator('.dr-skill input:checked').evaluateAll((b) => b.map((x) => x.dataset.skill)), ['frac-add', 'el-ohm'], 'the link\'s skills ticked');
   eq(asked, 0, 'the model is never called');
 });
 
@@ -107,12 +195,12 @@ for (const [width, dark] of [[360, false], [360, true], [1280, false]]) {
     await pick(app, 'neg-add', 'Easy');
     // Only the problem, the box and the formula behind a tap.
     const seen = await page.evaluate(() => ({
-      select: !!document.querySelector('.dr-select'), eb: document.querySelector('.dr-eb').textContent, calc: document.querySelector('.dr .calc-btn').hidden,
+      menu: !!document.querySelector('.dr-topics'), eb: document.querySelector('.dr-eb').textContent, calc: document.querySelector('.dr .calc-btn').hidden,
       check: document.querySelector('.dr-check').disabled, hint: document.querySelector('.dr-hint').open, summary: document.querySelector('.dr-hint summary').textContent,
       keys: [...document.querySelectorAll('.dr-key')].map((k) => k.textContent), after: document.querySelector('.dr-after').children.length,
       focused: document.activeElement === document.querySelector('.dr-input'), title: document.title,
     }));
-    eq([seen.select, seen.eb, seen.calc, seen.check, seen.hint, seen.summary, seen.keys, seen.after],
+    eq([seen.menu, seen.eb, seen.calc, seen.check, seen.hint, seen.summary, seen.keys, seen.after],
       [false, 'Adding negativesEasy', true, true, false, 'Show the rule', ['−'], 0], 'the working screen');
     assert(seen.focused, 'the box is ready to type in: a sum done in the head');
     assert(/Adding negatives/.test(seen.title), 'the tab names the skill: ' + seen.title);
@@ -171,12 +259,12 @@ for (const [width, dark] of [[360, false], [360, true], [1280, false]]) {
     eq(await text(app, '.dr-verdict'), 'Right on the second go.', 'right second time');
     eq(await text(app, '.dr-count'), '2 of 3 right this sitting', 'the count');
 
-    // Enter on Next (it has the focus) goes on. Change goes back to the menu with the skill and the count kept.
+    // Enter on Next (it has the focus) goes on. Change goes back to the menu with the tick and the count kept.
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => !document.querySelector('.dr-verdict'), null, { timeout: 4000 });
     await tap(app, '.dr-change');
-    await page.locator('.dr-select').waitFor({ timeout: 4000 });
-    eq([await page.locator('.dr-select').inputValue(), await text(app, '.dr-count')], ['neg-add', '2 of 3 right this sitting'], 'the menu keeps the skill and the count');
+    await page.locator('.dr-topics').waitFor({ timeout: 4000 });
+    eq([await page.locator('.dr-box:checked').evaluateAll((b) => b.map((x) => x.dataset.skill || x.dataset.group)), await text(app, '.dr-count')], [['neg-add'], '2 of 3 right this sitting'], 'the menu keeps the tick and the count');
     eq(asked, 0, 'the model is never called');
   });
 }
@@ -254,18 +342,25 @@ await test('a skill with a formula: the calculator shows, Insert fills the box, 
   eq(asked, 0, 'the model is never called');
 });
 
-await test('this device remembers the last skill and level; a hard problem with powers reads right', async () => {
+await test('this device remembers the ticks and level, an older single skill too; a hard problem with powers reads right', async () => {
   const app = await open();
   const page = app.page;
   await pick(app, 'pow-eval', 'Hard');
-  eq(await page.evaluate(() => JSON.parse(localStorage.getItem('mu.drill'))), { skill: 'pow-eval', level: 3 }, 'kept on this device');
+  eq(await page.evaluate(() => JSON.parse(localStorage.getItem('mu.drill'))), { skills: ['pow-eval'], level: 3 }, 'kept on this device');
   assert((await page.locator('.dr-q sup').count()) === 1, 'the power is raised');
   await shot(app, 'power-360-light');
   await page.goto(app.url('#/'));
   await page.locator('a.lib-gen').waitFor({ timeout: 20000 });
+  // What release 47 kept ({skill}) reads as that one skill ticked, its topic open.
+  await page.evaluate(() => localStorage.setItem('mu.drill', JSON.stringify({ skill: 'pow-sci', level: 3 })));
   await page.goto(app.url('#/generator'));
-  await page.locator('.dr-select').waitFor({ timeout: 20000 });
-  eq([await page.locator('.dr-select').inputValue(), await page.locator('.dr-levels .chip[aria-pressed="true"]').innerText()], ['pow-eval', 'Hard'], 'the menu opens on what he chose last');
+  await page.locator('.dr-topics').waitFor({ timeout: 20000 });
+  const kept = await page.evaluate(() => ({
+    ticked: [...document.querySelectorAll('.dr-skill input:checked')].map((b) => b.dataset.skill),
+    open: [...document.querySelectorAll('.dr-skills')].filter((l) => !l.hidden).map((l) => l.id),
+    level: document.querySelector('.dr-levels .chip[aria-pressed="true"]').textContent,
+  }));
+  eq(kept, { ticked: ['pow-sci'], open: ['dr-sk-powers-and-roots'], level: 'Hard' }, 'the menu opens on what he chose last');
   // Every skill at every level draws without an error and without a sideways scroll.
   const wide = await page.evaluate(() => {
     const out = [];

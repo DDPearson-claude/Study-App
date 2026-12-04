@@ -9,6 +9,9 @@ step, a list of courses in progress, the laptop layouts, whether spaced review s
 content decisions). The notes below this line are older; where they say "not yet published",
 it has been.
 
+Release 48 (4 Dec 2026): the Problem generator takes tick boxes, topics and their skills, and mixes
+problems from everything ticked (Dan, 4 Dec).
+
 The Problem generator (release 47, 3 Dec 2026; docs/ARCHITECTURE.md section 9) has its first batch of
 45 skills: maths and electrical principles. Still to add in later batches, each as generators in
 56-drill.js with a second sum in tests/drill.test.mjs: engineering science (mechanics, energy, heat,

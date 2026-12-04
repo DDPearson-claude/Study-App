@@ -1,5 +1,5 @@
 // Problem generator (Dan, 3 Dec: "The only way to get better at something is to do it over and over
-// again"): one skill at a time, a fresh problem on every tap, for as long as he likes. Every
+// again"): the skills he ticks, a fresh problem on every tap, for as long as he likes. Every
 // problem is made here by code: the numbers are picked, the answer is this file's own sum, and the
 // working is written from the same numbers. Claude is never asked, so a problem is instant, the
 // supply never runs out, and an answer is never a guess. The screen is 57-generator.js.
@@ -17,6 +17,10 @@
 //       right in its lowest terms, proper, improper or mixed ('lowest': the right value, not yet
 //       in lowest terms; 'decimal': a decimal typed where a fraction is asked for)
 //   U.drill.rng(seed) -> rand   a seeded generator, for tests
+//   U.drill.pick(ids, last?, rand?) -> skill id | null   the next problem's skill from the ones he
+//       ticked (Dan, 4 Dec: "tick multiple categories… random examples based on the categories that
+//       have been chosen"): each ticked topic as likely as any other, then each of its ticked skills;
+//       never `last` twice running while another skill is ticked. null when none is a skill.
 // Text marks the screen draws (57-generator.js): digits/digits is a fraction, ^{…} is a power,
 // X_L a subscript (U.inline).
 (function () {
@@ -880,6 +884,28 @@
     return p;
   }
 
+  // A topic with seven skills ticked comes up no more often than one with two: the topic is drawn
+  // first, then one of its ticked skills.
+  function pick(ids, last, rand) {
+    rand = rand || Math.random;
+    var seen = {}, by = {}, order = [], n = 0;
+    (Array.isArray(ids) ? ids : []).forEach(function (id) {
+      var s = SKILL[id];
+      if (!s || seen[id]) return;
+      seen[id] = true; n++;
+      if (!by[s.group]) { by[s.group] = []; order.push(s.group); }
+      by[s.group].push(id);
+    });
+    if (!n) return null;
+    if (n > 1 && seen[last]) {
+      var g = SKILL[last].group;
+      by[g] = by[g].filter(function (id) { return id !== last; });
+      if (!by[g].length) order = order.filter(function (x) { return x !== g; });
+    }
+    var list = by[order[Math.floor(rand() * order.length)]];
+    return list[Math.floor(rand() * list.length)];
+  }
+
   // ---------- checking an answer ----------
   function readFraction(text) {
     var s = String(text == null ? '' : text).replace(/[−\u2012\u2013\u2014]/g, '-').replace(/[\u00a0\u202f]/g, ' ').replace(/[\u2044\u2215]/g, '/').trim();
@@ -908,5 +934,5 @@
     return g.state === 'unreadable' ? { state: 'unreadable', unit: !!g.unit } : g.prefix ? { state: 'wrong', prefix: true } : { state: g.state };
   }
 
-  U.drill = { groups: groups, LEVELS: LEVELS, skill: function (id) { return SKILL[id] ? pub(SKILL[id]) : null; }, make: make, grade: grade, rng: rng, readFraction: readFraction };
+  U.drill = { groups: groups, LEVELS: LEVELS, skill: function (id) { return SKILL[id] ? pub(SKILL[id]) : null; }, make: make, pick: pick, grade: grade, rng: rng, readFraction: readFraction };
 })();
