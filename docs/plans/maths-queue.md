@@ -91,3 +91,22 @@ the web directly). For each course:
   args.fixedByHand: ["iN"].
 - After assembling, look at the DO screens whose picture is not their own subject (another board,
   another voltage) and at any readout that shows a wrong option's value before the answer.
+
+## Electrical gaps (Dan, 5 Dec 2026: "Create courses that fill in all electrical gaps we have in our curriculum")
+
+Measured against STCW Table A-III/6 (electro-technical officer), MSN 1860 and the Pearson BTEC HN electrical
+units, the live electrical courses cover machines, transformers, generators, electronics, earth faults,
+batteries and drawings. The gaps, now on the Electrical shelf (settings in tools/course/args/<slug>.json):
+
+| Pair | Course | Folder | Lessons | Why |
+|---|---|---|---|---|
+| 1 | Switchboards, distribution and protection | Supply systems | 8 | STCW "distribution boards", "coupling and breaking connection between switchboards"; 440 V distribution (CLAUDE.md) |
+| 1 | Motor starting, control and protection | Power and machines | 8 | MSN 1860 "various starting methods" and motor protection; Motors covers DOL and VSD only |
+| 2 | Circuit analysis | Electrical principles | 8 | HN Unit 4019 network theorems, mesh and nodal, unbalanced three-phase, transients |
+| 2 | Digital circuits | Electrical principles (moved from the hidden maths Logic folder) | 8 | Approved next on 3 Nov; gates to flip-flops, trip voting |
+| 3 | Measurement and test instruments | Testing and maintenance (new) | 7 | STCW "construction and operation of electrical testing and measuring equipment" |
+| 3 | Maintenance and condition monitoring | Testing and maintenance (new) | 7 | STCW maintenance and repair; replaces the hidden planned entry |
+| 4 | Electrical materials | Electrical principles | 6 | STCW "technology of electrical materials" |
+
+Left out on purpose: Instrumentation and control (Dan, 3 Nov: not wanted), Fault-finding (parked by Dan, 24 Oct),
+and power systems above 1000 V (the submarine plant is 440 V; HV Subsea Cable Testing covers HV testing).
