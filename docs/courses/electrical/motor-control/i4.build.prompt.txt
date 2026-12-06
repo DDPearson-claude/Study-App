@@ -1,0 +1,507 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Motor starting, control and protection
+Idea: Star-delta and autotransformer: less voltage, a third of the current (Starting in star gives each winding 58% of the voltage, so the line current and the torque both fall to about a third of a direct start.)
+Kind: quantity
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the line current run at a third of the direct-start level in star, then jump nearly to the full direct-start level at delta, when you drag the changeover speed below 75% and press Start.
+Title (the app shows it above the frame, so do not repeat it): The changeover
+The rule (the app shows it just above the frame, under "What you're looking at"): Sixteen small screens on one picture. The top graph is torque against speed, as in lesson 3, from standstill to 1800 rev/min, the synchronous speed of a four-pole motor on 60 Hz. The solid curve is the motor in delta, a direct start: 324 N m at standstill, a peak of about 405 N m near 1650 rev/min, 162 N m at 1770 rev/min, its rated point, and zero at 1800. The dashed curve is the motor in star, the solid one scaled down. The pump’s curve starts near zero and rises as the square of the speed to 162 N m at 1770 rev/min. Each curve is named at its end. All three are a sketch of one example 30 kW motor and its pump.
+
+Below is line current against time, in amps, for a 50 A full-load current, with the direct-start level, 300 A, dashed. A small diagram shows the three windings in star or delta as the starter switches, labelling one winding’s voltage, its current and its line’s current.
+
+The rules it draws. In star each winding gets the line voltage divided by √3, 58% of it. At standstill a winding is a fixed impedance, so its current falls in step. In delta each line feeds two windings, with currents 120° apart. So each line carries √3 times one winding’s current. In star it carries one. So star’s line current is a third of the direct-start current at the same speed. The direct-start current is six times full-load, 300 A, nearly level up to 1350 rev/min, 75% of speed, then falling in a straight line to 50 A at 1770 rev/min. By the square rule the dashed curve is a third of the solid one. A toggle, by the rule or in practice, makes it a quarter and leaves the current at a third.
+
+The picture has its own Start button, two sliders and two switches. Changeover at runs from 50% to 95% of synchronous speed in steps of 5%, opening at 90%. Dwell runs from 20 to 500 ms in steps of 10 ms, opening at 50 ms. Press Start. A dot climbs the speed axis in star, fast where the gap between the dashed curve and the pump’s is wide, and the trace runs at the star level from 100 A. When the dot reaches the changeover speed the timer opens star. If the curves meet below it, the dot settles there and the timer changes over at that speed: near 1600 rev/min by the rule, near 1350 in practice. In the dwell the trace drops to zero, and the pump slows the motor at its torque divided by the inertia, 2 kg m². Then delta closes and the trace jumps to the direct-start current at the speed reached, falling as the motor runs up. Readouts show star’s standstill torque, the speed when delta closes and the jump in amps.
+
+A switch, phase at reclose, picks in step or out of step. Out of step draws the worst case: the motor’s own fading voltage sits opposite the supply, so the winding sees nearly twice the supply voltage. The jump goes to twice the direct-start current, 600 A, in red, with a note of the torque kick, up to four times 324 N m, 1296 N m.
+
+A second switch, starter, swaps in an autotransformer with taps of 80, 65 and 50% on a stepper, opening at 65%. The dashed curve becomes the solid one times the tap squared. Readouts show motor current, the tap times 300 A; line current, the tap times that again; and standstill torque, the tap squared times 324 N m: 195 A, 127 A and 137 N m on 65%. The jump to full voltage is drawn the same way, always in step. On a phone the readouts and buttons wrap onto two rows, so no word splits.
+
+Screen 1, show. The words: “A star-delta starter starts a motor with its windings in star. Then it switches them to delta to run. The small diagram shows the three windings. In delta each winding sits across two lines, so it gets the whole line voltage. In star each sits between one line and the star point. So it gets only the phase voltage. Press Start and the diagram switches as the starter does.” Read: “In delta each winding gets the line voltage. In star it gets only the phase voltage.” Still: the diagram in star.
+
+Screen 2, do, a typed answer. “On a 440 V supply, what voltage does each winding get in star? Give it to the nearest volt.” Answer: 254 V. Also accepted: 255 V. Slips: 762 V, hint “That multiplies by √3. In star a winding gets less than the line voltage, so divide.”; 147 V, hint “That divides by 3. The phase voltage is the line voltage divided by √3.”; 220 V, hint “That halves it. Divide by √3, which is 1.732.”. Why: “In star each winding gets the phase voltage. 440 ÷ 1.732 = 254 V. That is 58% of the line voltage.”
+
+Screen 3, show. The words: “So each winding gets 58% of its voltage. At standstill a winding acts as a fixed impedance. So its current falls to 58% too. Then the connection cuts the line current again. In delta each line feeds two windings, with currents 120° apart. So each line carries √3 times one winding’s current. In star each line feeds one winding. Say a direct start draws 300 A. Each winding carries 173 A in delta and 100 A in star. The line falls from 300 A to 100 A, a third.” Read: “Each winding draws 58% of its current. The line also loses the delta’s √3. So 300 A becomes 100 A, a third.” Still: the diagram in star, labelled 100 A, with 173 A and 300 A for delta dashed beside.
+
+Screen 4, do, a typed answer. “A fan motor has a 40 A full-load current. Direct on line it draws six times that, 240 A. What does the line draw at standstill in star, in amps?” Answer: 80 A. Also accepted: 81 A. Slips: 139 A, hint “That counts the lower voltage only. In star the line also loses the delta’s √3.”; 120 A, hint “That halves it. Two cuts of 1 ÷ √3 make a third.”; 720 A, hint “Star lowers the current. Divide by three.”. Why: “Each winding gets 1 ÷ √3 of its voltage. The line also loses the delta’s √3. Two cuts of 1 ÷ √3 make a third. 240 ÷ 3 = 80 A.”
+
+Screen 5, show. The words: “Now the top graph. The solid curve is the motor in delta, which is a direct start. It gives 324 N m at standstill, as in lesson 3. The dashed curve is the motor in star. Torque falls as the square of the voltage. So star gets 0.58 × 0.58, which is a third. That is 108 N m. Flip the toggle to in practice. Real motors give nearer a quarter, so the dashed curve drops to 81 N m.” Read: “By the square rule star torque is a third, 108 N m. In practice it is nearer a quarter, 81 N m.” Still: in practice, the dashed curve at 81 N m.
+
+Screen 6, do, a typed answer. “A motor gives 450 N m at standstill direct on line. By the square rule, what does it give at standstill in star, in N m?” Answer: 150 N m. Also accepted: 151 N m. Slips: 260 N m, hint “That scales the torque with the voltage. Torque goes as the voltage squared.”; 261 N m, hint “That scales the torque with the voltage. Torque goes as the voltage squared.”; 1350 N m, hint “Star lowers the torque. Divide by three.”. Why: “Each winding gets 1 ÷ √3 of its voltage. Torque goes as the square, 1 ÷ 3. 450 ÷ 3 = 150 N m. In practice it would come out nearer a quarter.”
+
+Screen 7, show. The words: “Press Start, with the pump as the load. The line current starts at the star level, 100 A. It falls as the motor speeds up. The dot settles near 1600 rev/min, where the dashed curve meets the pump’s. The timer then opens star, and the current drops to zero. Delta closes at full voltage. The current jumps to what a direct start draws at that speed, about 170 A.” Read: “The current runs at the star level and drops to zero at the changeover. Then it jumps to the direct-start current at that speed, about 170 A.” Still: the run finished, the jump at about 170 A.
+
+Screen 8, do, a typed answer. “The timer is set too short. The starter changes over at 50% of speed, 900 rev/min. A direct start draws 300 A. What does the line draw just after delta closes, in amps?” Answer: 300 A. Slips: 100 A, hint “That is the star level. Delta puts the full voltage back.”; 150 A, hint “Half the speed does not halve the current. It stays near its standstill level until about 75% of speed.”. Why: “Below about 75% of speed the current is still near its standstill level. So delta draws the full 300 A. This early, the star start saved nothing at the changeover.”
+
+Screen 9, show. The words: “The interlock from lesson 2 holds delta off until star has opened. That gap is the dwell. Nothing drives the motor during it. The pump’s torque slows it. So a longer dwell leaves the motor slower when delta closes, and the jump is bigger. Drag the dwell from 50 ms to 300 ms. The motor sags from near 1600 to near 1430 rev/min. The jump grows from about 170 A to about 250 A.” Read: “In the dwell the load slows the motor. So a longer dwell gives a bigger jump.” Still: dwell 300 ms, the jump at about 250 A.
+
+Screen 10, do. “The toggle is on in practice. In star the pump now settles near 1350 rev/min, 75% of speed. What does the jump at delta look like?” Choices: “Close to the full direct-start current” (right); “A third of the direct-start current”; “Smaller than before, as less torque means less current”. Hint for the second: “That is the star level. Delta puts the full voltage back.” Hint for the third: “Less torque leaves the motor slower at the changeover, so the jump is bigger.” Why: “With less torque in star, the pump settles lower, near 75% of speed. There the current is still near its standstill level. So delta draws close to the full 300 A.”
+
+Screen 11, show. The words: “In the dwell the motor is still turning, and its rotor is still magnetised. So it makes a fading voltage of its own. As it slows, that voltage slips round against the supply. Flip phase at reclose to out of step. Picture the worst case. Delta closes when the two voltages sit opposite. The winding then sees nearly twice the supply voltage. Current follows the voltage, so the jump reaches up to 600 A, in red. Torque goes as the square, so its kick is up to four times.” Read: “Delta may close with the motor’s own voltage opposite the supply. Then the current can reach twice the direct-start level, and the torque kick four times.” Still: out of step, the jump red at 600 A.
+
+Screen 12, do, a typed answer. “An out-of-step reclose puts nearly twice the supply voltage across the windings. The motor draws 300 A direct on line. What is the worst-case current, in amps?” Answer: 600 A. Slips: 1200 A, hint “That squares it. Current follows the voltage. Only torque goes as its square.”; 300 A, hint “That is the in-step direct-start level. Twice the voltage drives twice the current.”. Why: “Current follows the voltage, so twice the voltage drives twice the current. 2 × 300 = 600 A. Torque goes as the square, so its kick is up to four times.”
+
+Screen 13, show. The words: “Flip the starter switch to autotransformer. A single winding with a tap feeds the motor. Taps give 80, 65 or 50% of the line voltage. On 65% the motor draws 65% of its 300 A, which is 195 A. On the line side the transformer steps the current down by the same ratio. So the line carries 0.65 × 195 = 127 A. Line current and torque both fall as the tap squared, to 42%.” Read: “On an autotransformer, line current and torque both fall as the tap squared.” Still: autotransformer on 65%, reading 195 A, 127 A and 137 N m.
+
+Screen 14, do, a typed answer. “On the 80% tap, the same motor draws 300 A direct on line. What does the line draw at standstill, in amps?” Answer: 192 A. Slips: 240 A, hint “That is the motor’s side. The line carries the tap times that again.”; 375 A, hint “That divides by the tap. On the line side the transformer steps the current down.”. Why: “The motor gets 80% of the voltage and draws 0.8 × 300 = 240 A. The line carries 0.8 × 240 = 192 A, 64% of a direct start. The torque is 64% too.”
+
+Screen 15, do. “A loaded conveyor needs 162 N m from standstill. Its motor gives 324 N m direct on line. Which starter still gets it moving?” Choices: “An autotransformer on its 80% tap” (right); “Star-delta”; “An autotransformer on its 65% tap”. Hint for the second: “Star gives a third by the rule, 108 N m, and less in practice.” Hint for the third: “0.65 × 0.65 = 0.42. And 0.42 × 324 is only 137 N m.” Why: “The 80% tap gives 0.64 × 324 = 207 N m, above the 162 N m the conveyor needs. Star-delta gives at most 108 N m. Choosing the tap is what the autotransformer adds.”
+
+Screen 16, do. “A star-delta pump starter now dips the board hard at every changeover. The jump is nearly as big as a direct start. What is the likeliest cause?” Choices: “The timer changes over too early” (right); “The dwell is too short”; “The pump is lightly loaded”. Hint for the second: “A short dwell lets the motor slow less, so the jump would be smaller.” Hint for the third: “A lighter load lets the motor get further up in star, so the jump would be smaller.” Why: “If the changeover comes below about 75% of speed, delta draws close to the full direct-start current. Set the timer so star runs until the motor nears the top of its star run-up.”
+
+Some screens show an idea and the rest ask you to try it. The 30 kW motor, its 50 A full-load current, the 40 A fan, the 450 N m motor, the pump, the conveyor and the inertia are example values.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The curves are a sketch of one example motor and pump, scaled from lesson 3. The in-practice toggle scales the whole star curve to a quarter. Real losses vary along the curve. The dwell is drawn far wider than its true share of the start, so you can see it. The jump is drawn as the direct-start current at the speed when delta closes. A real reclose adds a brief transient on top, even in step. Out of step is drawn as a switch. In a real starter it depends on where the motor’s fading voltage happens to sit when delta closes. The current curve shows size only, not power factor. The autotransformer’s own magnetising current is left out. Many autotransformer starters keep the motor connected through the changeover.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 15 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 16 (the stepper): 0 (control)
+- Changeover at, % of synchronous speed (opening): 90 (control)
+- Dwell, ms (opening): 50 (control)
+- Dwell, ms (longest): 500 (control)
+- Dwell, ms (shortest): 20 (control)
+- Dwell in the demonstration, ms: 300 (control)
+- Autotransformer tap, % (opening): 65 (control)
+- Changeover in the early-timer puzzle, % of speed: 50 (control)
+- Changeover at, % of speed (highest): 95 (control)
+- Synchronous speed, four-pole motor on 60 Hz, rev/min: 1800 (computed)
+- Supply frequency, Hz (example): 60 (assumed)
+- Line voltage, V (example): 440 (assumed)
+- Winding voltage in star, share of line voltage, 1 ÷ √3: 0.58 (constant, source [1])
+- Winding voltage in star, % of line voltage: 58 (constant, source [1])
+- Square root of 3: 1.732 (constant)
+- Angle between winding currents in delta, degrees: 120 (constant)
+- Phase voltage of a 440 V star, 440 ÷ 1.732, V: 254 (computed)
+- Phase voltage worked with 0.58, 440 × 0.58, V: 255 (computed)
+- Slip, 440 × 1.732, V: 762 (computed)
+- Slip, 440 ÷ 3, V: 147 (computed)
+- Slip, 440 ÷ 2, V: 220 (computed)
+- Motor rating, kW (example): 30 (assumed)
+- Full-load current, A (example): 50 (assumed)
+- Starting current, times full-load: 6 (constant, source [2])
+- Speed where current starts to fall, % of speed: 75 (constant, source [2])
+- Speed where current starts to fall, rev/min (sketch): 1350 (computed)
+- Direct-start current, 6 × 50, A: 300 (computed)
+- Winding current in delta at standstill, 300 ÷ 1.732, A: 173 (computed)
+- Winding and line current in star at standstill, 0.58 × 173, A: 100 (computed)
+- Star line current, share of direct start: 0.33 (constant, source [3])
+- Fan motor full-load current, A (example): 40 (assumed)
+- Fan direct-start current, 6 × 40, A: 240 (computed)
+- Fan line current in star, 240 ÷ 3, A: 80 (computed)
+- Fan line current worked with 0.58 twice, A: 81 (computed)
+- Slip, 0.58 × 240, A: 139 (computed)
+- Slip, 240 ÷ 2, A: 120 (computed)
+- Slip, 240 × 3, A: 720 (computed)
+- Standstill torque in delta, N m (from lesson 3): 324 (computed)
+- Rated torque, N m (from lesson 3): 162 (computed)
+- Rated speed, rev/min (example): 1770 (assumed)
+- Motor curve peak, N m (sketch): 405 (assumed)
+- Speed at the motor curve peak, rev/min (sketch): 1650 (assumed)
+- Pump torque at 1770 rev/min, N m (sketch): 162 (assumed)
+- Standstill torque in star by the rule, 324 ÷ 3, N m: 108 (computed)
+- Star torque in practice, share of direct start: 25 (constant, source [3])
+- Standstill torque in star in practice, 0.25 × 324, N m: 81 (computed)
+- Puzzle motor standstill torque, N m (example): 450 (assumed)
+- Puzzle motor in star, 450 ÷ 3, N m: 150 (computed)
+- Puzzle motor in star worked with 0.58 twice, N m: 151 (computed)
+- Slip, 0.577 × 450, N m: 260 (computed)
+- Slip, 0.58 × 450, N m: 261 (computed)
+- Slip, 450 × 3, N m: 1350 (computed)
+- Where star run-up settles by the rule, rev/min (sketch): 1600 (computed)
+- Line current just after delta closes, opening run, A: 170 (computed)
+- Speed after a 300 ms dwell, rev/min: 1430 (computed)
+- Line current just after delta closes after 300 ms, A: 250 (computed)
+- Where star run-up settles in practice, rev/min (sketch): 1350 (computed)
+- Inertia, kg m² (example): 2 (assumed)
+- Early changeover speed, 0.5 × 1800, rev/min: 900 (computed)
+- Slip, 300 ÷ 2, A: 150 (computed)
+- Voltage on an out-of-step reclose, times supply: 2 (computed)
+- Worst-case current on an out-of-step reclose, 2 × 300, A: 600 (computed)
+- Slip, 300 × 4, A: 1200 (computed)
+- Torque kick on an out-of-step reclose, times, 2 × 2: 4 (computed)
+- Torque kick on an out-of-step reclose, 4 × 324, N m: 1296 (computed)
+- Autotransformer tap, high, %: 80 (constant, source [4])
+- Autotransformer tap, middle, %: 65 (constant, source [4])
+- Autotransformer tap, low, %: 50 (constant, source [4])
+- Motor current on 65%, 0.65 × 300, A: 195 (computed)
+- Line current on 65%, 0.65 × 195, A: 127 (computed)
+- Line current and torque on 65%, 0.65², %: 42 (computed)
+- Standstill torque on 65%, 0.42 × 324, N m: 137 (computed)
+- Motor current on 80%, 0.8 × 300, A: 240 (computed)
+- Line current on 80%, 0.8 × 240, A: 192 (computed)
+- Line current and torque on 80%, 0.8², %: 64 (computed)
+- Slip, 300 ÷ 0.8, A: 375 (computed)
+- Standstill torque on 80%, 0.64 × 324, N m: 207 (computed)
+- Line current and torque on 50%, 0.5², %: 25 (computed)
+- Loaded conveyor torque, N m (example): 162 (assumed)
+- Winding current at full load in delta, 50 ÷ 1.732, A: 29 (computed)
+- Winding current share in delta, 1 ÷ 1.732: 0.58 (computed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+A star-delta starter starts a motor with its windings in star. Then it switches them to delta to run. In star each winding gets about 58% of the line voltage. So the line current falls to a third of a direct start. By the square rule the torque falls to a third as well. An autotransformer makes the same trade at a tap you choose.
+
+The third comes from two cuts, each of 1 ÷ √3. Take a 440 V star. Its phase voltage is 440 ÷ 1.732 = 254 V. That is the 58%. At standstill each winding acts as a fixed impedance. So its current falls to 58% too. Then the connection cuts the line current again. In delta each line feeds two windings, with currents 120° apart. So each line carries √3 times one winding’s current. In star each line feeds one winding and carries only that winding’s current. Say a pump motor has a 50 A full-load current. A direct start draws about six times that. It stays that high until about 75% of speed. So it starts at 300 A. In delta each winding carries 300 ÷ 1.732 = 173 A. In star it carries 58% of that, which is 100 A. The line carries the same 100 A.
+
+Torque falls as the square of the voltage. By that rule star gives 0.58 × 0.58 of the direct-on-line torque, which is a third. Take lesson 3’s motor, with 324 N m at standstill. In star it gets 108 N m. Real motors do not quite follow the rule. In practice the current comes out at about a third. The torque comes out n…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] ABB Novolink brochure (https://library.e.abb.com/public/86d98d43ec394d63841658bf28be428c/1SFC100125C0346_en_A_Solution%20Guide_%20Motor%20Starting%20Solutions.pdf): "the motor windings are connected in a star configuration, reducing the voltage to 1/√3 (~ 58%) of the full line voltage."
+[2] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Perf… (https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf): "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+[3] — Softstarters PSR, PSRC, PSE and PSTX (https://library.e.abb.com/public/79b4636491024f61a7945a3dbb28e256/SoftstarterCatalog_1SFC132012C0201_revJ.pdf?x-sign=HP7OJyVL69DIXVuensdlBMs%2bJA4dbypV0AhbrqAfkPthgplSDDdlRiEOohfUMPtG): "The starting current is about one third compared to direct-on-line starting, although it also reduces the starting torque to about 25 percent."
+[4] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Perf… (https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf): "Taps on the transformer provide selection of 80, 65, or 50 percent of initial line voltage to the motor terminals."
+[5] Softstarter Handbook (https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf): "The torque of the motor will drop with the square of the voltage"
+[6] Star-Delta Starter Explained, With Wiring (Video) (https://edwartens.com/blog/star-delta-starter-explained-video): "The rotor is still spinning and magnetised, so the reconnection causes a current and torque spike."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

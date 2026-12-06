@@ -1,0 +1,210 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Motor starting, control and protection
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i1 "The control circuit: stations, two-wire and three-wire" — Choose three-wire control, which stays off after a supply dip until Start is pressed again, or two-wire, which restarts by itself, to suit each motor. [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i2 Interlocks and reversing: two contactors that must never close together — A normally closed contact of each contactor in the other's coil circuit, backed by a mechanical lever, stops forward and reverse ever closing together.
+- i3 Why starting current matters: the torque gap and the dip — A motor speeds up only while its torque exceeds the load's, and its starting current dips the supply, cutting that torque as the voltage squared.
+- i4 Star-delta and autotransformer: less voltage, a third of the current — Starting in star gives each winding 58% of the voltage, so the line current and the torque both fall to about a third of a direct start.
+- i5 Soft starters, and when a drive is the better answer — A soft starter ramps the voltage and loses torque as its square; a drive lowers the frequency, starting on far less current with full torque.
+- i6 Overload: heat, not current — Set an overload relay, which estimates winding heat from current, to the motor's rated current, choosing a trip class, its trip time, longer than the start.
+- i7 Motor protection relays: a lost phase, unbalance, a stall and an earth fault — A motor protection relay tells a lost phase, unbalance, a stall and an earth fault apart by the pattern of the three line currents.
+- i8 Stopping and braking: where the energy goes — Choose each way to stop a motor by where the load's stored energy goes: into friction, the rotor, a resistor or back to the supply.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] How do I operate a star delta starter with 2 wire control? | Schneider Electric UK — https://www.se.com/uk/en/faqs/FA147367/
+    "The pulse will bring in a contactor or relay which will electrically latch through one of it's own normally open contacts to hold itself in once the start button is released and the pulse removed."
+[R2] How do I operate a star delta starter with 2 wire control? | Schneider Electric UK — https://www.se.com/uk/en/faqs/FA147367/
+    "3 Wire control achieves this automatically as the latching contactor will drop out after a supply or control interruption and will not restart until another start signal is given."
+[R3] How do I operate a star delta starter with 2 wire control? | Schneider Electric UK — https://www.se.com/uk/en/faqs/FA147367/
+    "With two wire control the machine will restart immediately when power is restored unless the control signal has first been removed."
+[R4] Marine Electrical, Practice [PDF] [3vmjghkekobg] — https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg
+    "the initial starting current when switched direct-on-line (d.o.l. starting) is between six and seven times full load current, but it can be as high as eight times."
+Notes (claims, and the sources that support them):
+- In three-wire control a momentary Start brings in a contactor that latches itself through its own normally open contact. [R1]
+- With three-wire control the latching contactor drops out after a supply or control interruption and stays off until another start signal is given. [R2]
+- With two-wire control the machine restarts when power is restored, unless the control signal has been removed first. [R3]
+- A motor started direct on line draws six to seven times its full-load current at first, and up to eight times in some cases. [R4]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i1",
+ "title": "The control circuit: stations, two-wire and three-wire",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the lit path to the coil staying broken on three-wire control but coming straight back on two-wire control, when you tap Supply dips.",
+  "title": "The live ladder",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in thirteen small screens on one live control rung. It is the DOL rung you know, drawn as a ladder. Two upright rails carry the control supply. One rung between them holds the emergency stop, Stop, Start, the overload's contact and the contactor's coil, in series. The latching contact is wired across Start. The emergency stop is a red mushroom button that stays pressed in until it is reset by hand. The power circuit is drawn faint beside the rung: three lines through the contactor's main contacts to the motor. A dashed line joins the coil, the main contacts and the latching contact, because they move together. Every part carrying current lights up, round the whole loop, so you can see at a glance whether the coil's path is whole.\n\nThe buttons on the picture: press and release Start or Stop, press or reset the emergency stop, and Supply dips, which takes the supply away for one second and puts it back. A switch turns three-wire control into two-wire control. Then Start, Stop and the latching contact give way to one switch that stays where it is put, marked On and Off. A + station button adds a second and a third station at a far panel, each a Start and a Stop, and the rung redraws with the Starts in parallel and the Stops in series. In cut-wire mode you tap any wire to break it, and tap it again to mend it.\n\nScreen 1, show. The words: \"This is the DOL rung, drawn as a ladder. Press Start and the coil pulls in. The main contacts close, and so does the latching contact across Start. Let go, and the lit path moves from Start to the latching contact. Press Stop and the path breaks. The coil lets go and everything opens.\" Read: \"Start feeds the coil. The coil closes the main contacts and the latching contact together. Once Start springs back, the coil stays fed through the latching contact. Stop breaks the path.\" Still: running, Start let go.\n\nScreen 2, do. \"The motor is running. The supply dips for a second, then comes back. Nobody touches anything. What does the motor do?\" Choices: \"It stays off until Start is pressed\" (right); \"It starts again by itself\"; \"It keeps running through the dip\". Hint for the second: \"What feeds the coil when the voltage returns? Start is sprung open, and the latching contact opened with the coil.\" Hint for the third: \"The coil needs voltage to hold in. With none, it lets go.\" Why: \"With no voltage, the coil cannot hold the contactor in against its spring. It lets go, and the latching contact opens with it. Nothing makes the path again but Start.\"\n\nScreen 3, show. The words: \"Tap Supply dips and watch the coil drop out and stay out. That is three-wire control. Now flip the switch to two-wire control. Start, Stop and the latching contact give way to one switch that stays where it is put, like a float switch. Turn it On and the motor runs. Turn it Off and it stops.\" Read: \"On three-wire control a dip drops the coil out, and it stays out. Two-wire control replaces Start, Stop and the latching contact with one switch that stays where it is put.\" Still: two-wire, switch On, running.\n\nScreen 4, do. \"Two-wire control, switch On, motor running. The supply dips for a second and comes back. What does the motor do?\" Choices: \"It starts again by itself\" (right); \"It stays off until the switch is turned off and on\"; \"It stays off until Start is pressed\". Hint for the second: \"Nothing moved the switch. It is still made when the voltage returns.\" Hint for the third: \"This two-wire circuit has no Start button. The switch alone feeds the coil.\" Why: \"The dip drops the coil out. But the switch is still On, so the coil's path is whole the moment the voltage returns.\"\n\nScreen 5, show. Both circuits side by side, each with its own Supply dips. The words: \"Both circuits drop out when the supply dips. The difference is what is still made when it comes back. Three-wire control has nothing left made, so it waits for Start. That is the no-volt protection of the DOL starter. Two-wire control still has its switch made, so it restarts. Had the switch been turned Off first, it would have stayed off.\" Read: the same words. Still: both after a dip, three-wire stopped and two-wire running.\n\nScreen 6, do. \"Which of these motors suits two-wire control?\" Choices: \"A bilge pump run by a float switch, which must run whenever the water is high\" (right); \"A lathe someone was using when the power went\"; \"A conveyor someone was clearing by hand\". Hint for the second and third: \"If it restarts with someone at it, it could catch them. That wants three-wire control.\" Why: \"The pump should run whenever the level is high and there is power. Restarting by itself is its job.\"\n\nScreen 7, show. Four motors on one board, each on two-wire control, with a bar for each one's current. Supply dips makes all four restart at once. The words: \"There are two reasons to prefer three-wire control. A machine that restarts by itself can catch someone who thought it had stopped. And every two-wire motor whose switch is still made restarts at the same moment. Each one started direct on line draws six to seven times its full-load current at first. On a generator, that whole surge lands at once.\" Read: the same words. Still: just after the restart, all four bars high.\n\nScreen 8, do, a typed answer. \"Four pumps on one board each have a full-load current of 25 A. All are on two-wire control. The supply dips and returns, and all four restart together. Each draws six times its full-load current at first. What current do they draw together, in amps?\" Answer: 600 A. Slips: 100 A, hint \"That is their running current. Each starts at six times that.\"; 150 A, hint \"That is one pump. All four restart at once.\" Why: \"4 × 25 = 100 A running, and six times that is 600 A.\"\n\nScreen 9, show. The words: \"Press + station to add a second and a third station at a far panel. Any one Start must make the coil's path on its own, so the Starts go in parallel with the latching contact. Any one Stop must break the path on its own, so the Stops go in series. Try any Start, then any Stop.\" Read: \"With three stations, the three Starts are in parallel with the latching contact, so any one makes the path. The three Stops are in series, so any one breaks it.\" Still: three stations, running.\n\nScreen 10, do. \"Someone has wired the far Stop in parallel with the local Stop. The motor is running. You press the far Stop. What happens?\" Choices: \"The motor keeps running\" (right); \"The motor stops\"; \"The motor stops, then restarts\". Hint for the second: \"Follow the current. With the far Stop open, it still flows through the local Stop.\" Hint for the third: \"Nothing broke the path, so nothing has to restart.\" Why: \"Two Stops in parallel give the current two ways round. Opening one leaves the other. In series, any one breaks the only path.\"\n\nScreen 11, show. Cut-wire mode. The words: \"Tap a wire to cut it. Cut the wire to a far Stop and the motor stops. A Stop is normally closed, so a broken wire opens the path just as a press does. Cut the wire to a far Start and the motor runs on. Only that Start is lost. Either way, one broken wire leaves the motor stopped or still stoppable.\" Read: \"A broken wire to a far Stop opens the path, so the motor stops. A broken wire to a far Start loses only that Start.\" Still: the wire to the far Stop cut, the motor stopped.\n\nScreen 12, do. The rung redrawn with the far Stop between the coil and the right-hand rail. \"Here the far Stop sits after the coil. The motor is running. You press that Stop. What happens?\" Choices: \"The motor stops\" (right); \"Nothing, because the coil is already fed\"; \"Only the far Start stops working\". Hint for the second and third: \"Current must go all the way round the loop. A break after the coil stops it as surely as one before.\" Why: \"The coil needs a whole loop from rail to rail. For stopping, a break anywhere in the loop works.\"\n\nScreen 13, do. \"The motor runs on two-wire control with its switch On. Someone presses the emergency stop, then later resets it. The switch is still On. What does the motor do?\" Choices: \"It starts again at once\" (right); \"It stays off until Start is pressed\"; \"It stays off until the switch is turned off and on\". Hint for the second: \"This two-wire circuit has no Start button. What is still made when the emergency stop resets?\" Hint for the third: \"Nothing moved the switch, so the path is whole again.\" Why: \"Resetting the emergency stop remakes the path, and the switch is still made. On three-wire control the latching contact would have opened, so it would wait for Start. Where a restart after a reset could hurt someone, three-wire control is the safe choice.\"\n\nSome screens show an idea and the rest ask you to try it. The four pumps, their 25 A and the one-second dip are example values.",
+  "ignores": "The dip is drawn as one second, an example time long enough for the coil to let go. A very short dip may be ridden through, depending on the contactor. The control supply is drawn as two rails, without its voltage or where it comes from. The ladder shows no current figures and no short circuit. Screen 12 moves a Stop after the coil only to show that the loop is what matters. Real rungs keep the buttons on the supply side of the coil. On a control supply earthed on one side, an earth fault between the coil and a Stop placed after it would bypass that Stop. Many plants now do this logic in a PLC, but the choice between waiting and restarting is the same. Books name the two behaviours differently. American texts call the restarting kind low-voltage release and the waiting kind low-voltage protection. A UK workshop machine's no-volt release switch is the waiting kind.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 13 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Stations on the rung, 1 to 3",
+    "value": 1,
+    "kind": "control"
+   },
+   {
+    "label": "Length of the supply dip, seconds (example)",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Pumps on one board (example)",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Each pump's full-load current, A (example)",
+    "value": 25,
+    "kind": "assumed"
+   },
+   {
+    "label": "Starting current, times full-load, low end",
+    "value": 6,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Starting current, times full-load, high end",
+    "value": 7,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Starting current, times full-load, at most",
+    "value": 8,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Four pumps running, 4 × 25, A",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Four pumps restarting at six times, 4 × 25 × 6, A",
+    "value": 600,
+    "kind": "computed"
+   },
+   {
+    "label": "One pump restarting at six times, 25 × 6, A (a slip)",
+    "value": 150,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A motor's control circuit decides who may start it, and what it does when the supply comes back after a dip. [[Three-wire control]] waits for someone to press Start again. [[Two-wire control]] starts the motor again by itself. You choose one or the other for each motor, by asking whether a restart nobody asked for is safe.\n\nThree-wire control is the DOL rung you already know. A press of Start feeds the coil, and the coil closes a latching contact wired across Start. So the coil holds itself in once Start springs back.[^2] When the supply dips, the coil can no longer hold the contactor in against its spring. It lets go, and the latching contact opens with the main contacts. When the voltage returns, Start is sprung open and the latching contact is open too. The coil has no path, so the motor stays off until someone presses Start.[^3] Two-wire control has no latching contact. A single switch that stays where it is put, such as a float switch, feeds the coil directly. The dip still drops the coil out. But the switch is still made, so the coil's path is whole the moment the voltage returns, and the motor restarts.[^4] Turned off before the voltage returns, it stays off. Textbooks add that the names count the wires run out to the switch or buttons: two for a switch, three for a Start and Stop pair.\n\nThere are two reasons to prefer three-wire control. A machine that restarts by itself can catch someone who thought it had stopped. And every two-wire motor whose switch is still made restarts at the same moment when the supply returns. Each one started direct on line draws six to seven times its full-load current at first.[^1] At six times, four 25 A pumps restarting together draw 600 A, against 100 A running. A generator must carry that whole surge at once. Two-wire control suits a motor that should run whenever there is power and harms no one by restarting, such as a pump on a float switch.\n\nMore than one [[control station]], a Start and a Stop mounted together, follows from the same path. Any one Start must be able to make the coil's path on its own. So the Starts go in parallel with each other and with the latching contact. Any one Stop must be able to break the path on its own. So the Stops go in series. Each Stop is normally closed, so a broken wire to a far Stop opens the path just as a press does, and the motor stops. A broken wire to a far Start only loses that Start. So a single broken wire leaves the motor either stopped or still stoppable. The overload relay works through this same circuit. It has no main contacts of its own, so it stops the motor only by opening the coil's path.\n\n**After a supply dip, three-wire control waits for a fresh Start, while two-wire control restarts by itself if its switch is still made.**"
+ },
+ "analogy": {
+  "text": "A light on an ordinary switch is two-wire control. After a power cut it comes back on, because the switch was left on. The push-button no-volt release switch on a workshop bench grinder is three-wire control in a box. After a power cut it stays off until you press its green button again.",
+  "breaks": "The grinder's switch carries the motor current through its own contacts, and it has only one station. A starter's control circuit only feeds the coil, which switches the motor current, so its Starts and Stops can be wired to stations anywhere."
+ },
+ "practice": {
+  "text": "**Safety first:** isolate and lock off before working on a motor or its starter. A motor stopped on two-wire control can start the moment its switch makes or its supply returns.\n\n- Ask what should happen when the voltage returns after a dip, with nobody there.\n- If a restart nobody asked for could hurt someone or damage the work, use three-wire control.\n- If the motor must run whenever there is power, and restarting is harmless, two-wire control can do.\n- Count the motors that would restart together, and check the supply can carry their starting current at once.\n- For each extra station, wire its Start in parallel with the latching contact and its Stop in series with the coil.\n- After any change, test every Start and every Stop, one at a time.\n\n**Rule of thumb:** Starts in parallel, Stops in series, and every Stop normally closed.\n\n**Worked example:** Say a board feeds four pumps, each with a full-load current of 25 A, all on two-wire control. Running, they draw 4 × 25 = 100 A. The supply drops out for a second and returns. All four restart together. At six times full-load current each, they draw 4 × 25 × 6 = 600 A at first.[^1] On three-wire control they would stay off, and could be started one at a time.\n\n**Common mistakes**\n- Wiring an extra Stop in parallel with the first. Pressing it does nothing, because current still flows through the other Stop.\n- Wiring an extra Start in series. Then the motor starts only if every Start is pressed at once.\n- Treating a stopped two-wire motor as safe. It restarts when its switch makes or the voltage returns.\n- Forgetting that an overload reset is like the voltage returning. On two-wire control, an overload that resets by itself restarts the motor if the switch is still made.\n- Thinking a Stop drawn after the coil cannot stop it. The coil needs a whole loop, so a break anywhere stops it. Wiring rules still keep the buttons on the supply side of the coil, so that an earth fault cannot bypass a Stop."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Marine Electrical, Practice [PDF] [3vmjghkekobg]",
+   "url": "https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg",
+   "quote": "the initial starting current when switched direct-on-line (d.o.l. starting) is between six and seven times full load current, but it can be as high as eight times."
+  },
+  {
+   "n": 2,
+   "title": "How do I operate a star delta starter with 2 wire control? | Schneider Electric UK",
+   "url": "https://www.se.com/uk/en/faqs/FA147367/",
+   "quote": "The pulse will bring in a contactor or relay which will electrically latch through one of it's own normally open contacts to hold itself in once the start button is released and the pulse removed."
+  },
+  {
+   "n": 3,
+   "title": "How do I operate a star delta starter with 2 wire control? | Schneider Electric UK",
+   "url": "https://www.se.com/uk/en/faqs/FA147367/",
+   "quote": "3 Wire control achieves this automatically as the latching contactor will drop out after a supply or control interruption and will not restart until another start signal is given."
+  },
+  {
+   "n": 4,
+   "title": "How do I operate a star delta starter with 2 wire control? | Schneider Electric UK",
+   "url": "https://www.se.com/uk/en/faqs/FA147367/",
+   "quote": "With two wire control the machine will restart immediately when power is restored unless the control signal has first been removed."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

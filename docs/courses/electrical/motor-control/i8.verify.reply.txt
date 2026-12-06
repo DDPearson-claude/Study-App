@@ -1,0 +1,37 @@
+{
+ "issues": [
+  {
+   "path": "explain.text",
+   "problem": "\"That costs little\" contradicts the model, where dynamic braking crawls 50 s from a tenth of speed to rest; and fading is told as true of drive braking, though a drive can hold its braking lower by lowering its frequency.",
+   "severity": "fix",
+   "now": "A spinning load stores energy, ½Iω², and stopping it means sending that energy somewhere. Each way to stop picks the place. Coasting leaves it to the load and the bearings. DC injection turns it into heat in the rotor. Dynamic braking burns it in a resistor. Regenerative braking sends it back to the supply. Plugging dumps it in the rotor, with extra energy from the supply on top. Where it goes decides how fast the motor stops, what gets hot, and what still works when the power fails.\n\nStart with coasting. Only the load's own drag slows it, and a fan's drag falls with the speed squared. So the end of the stop is slow, and a big fan turns on for minutes.[^3] For [[DC injection]], the AC is switched off and DC is fed into the stator.[^4] That makes a field that stands still. The spinning rotor cuts it, so currents are induced in its bars, and they push against the motion, as any induced current does. The energy ends as heat in the rotor. With the rotor still, nothing is induced. So DC injection can stop a load but cannot hold one.\n\nDynamic braking works the motor as a generator into a resistor.[^5] A drive does it with a braking resistor on its DC link, which saves it from tripping on a quick stop. Regenerative braking goes one step further and puts the energy back on the supply for other loads.[^6] Into a fixed load both weaken as the motor slows. A generator's voltage falls with its speed, so near standstill it barely brakes. A drive can hold the braking lower by lowering its frequency. Little energy is left by then, as a tenth of the speed leaves only a hundredth of it. So a short burst of DC injection often finishes the stop.\n\n[[Plugging]] reverses the supply while the motor still turns. The field now turns against the rotor, so it brakes hardest of all, and the current is about a start's. The supply keeps driving the field, so it keeps feeding the rotor as it slows. The rotor's heat each second is the torque times the speed at which the field slips past it. Plugging begins with that slip near twice a start's. So in the example the rotor takes 882 kJ, against 398 kJ for a start. At zero the reversed field is still turning, so the motor runs up backwards unless a [[zero-speed switch]] opens the contactor. Each of these electrical brakes needs the supply or a working drive. A brake that sets when the power goes, such as a spring-applied one held off by power, still stops the load. Plugging's rotor heat is also load the protection of lessons 6 and 7 must allow for, since one plugging stop heats this rotor like 2.2 starts. The picture is a simplified model of one example fan. **Choose each way to stop by where the energy goes, and hold the load with a brake that sets when the power goes.**"
+  },
+  {
+   "path": "practice.text",
+   "problem": "\"In their simple form\" leaves a drive's braking looking as if it must fade near zero; a drive can hold the braking torque further down by lowering its frequency, so name the condition.",
+   "severity": "fix",
+   "now": "**Safety first:** a coasting shaft is running machinery. Isolate, and see it stopped, before you open a guard. A power cut removes every electrical brake, so a load that could run away or fall needs a spring-applied brake.\n\n- Work out the energy: ½Iω², with ω in rad/s (rev/min × 2π ÷ 60).\n- Ask how fast it must stop. If a long coast is safe, coasting needs nothing fitted.\n- Ask where the heat can go. DC injection and plugging put it in the rotor, a resistor takes it outside the motor, and regeneration returns it.\n- Ask how often it stops. Frequent stops waste the most energy in a resistor, so regeneration pays there.\n- Ask how the stop ends. Unless a drive lowers its frequency as the speed falls, dynamic and regenerative braking fade near zero, so finish with DC injection or a brake.\n- With plugging, fit a zero-speed switch, or the motor runs up backwards.\n- Ask what happens if the power fails. A brake that sets without power, such as a spring-applied one, still works.\n\n**Rule of thumb:** half the speed leaves a quarter of the energy, and a tenth leaves a hundredth.\n\n**Worked example:** a pump set of 3 kg m² runs at 2950 rev/min. That is 2950 × 2π ÷ 60 = 308.9 rad/s. It stores ½ × 3 × 308.9² = 143 kJ. At half speed 36 kJ is left, and at a tenth only 1.4 kJ.\n\n**At sea:** a windlass motor can carry a spring-applied disc brake, released by an electromagnet, and be fed through reversing contactors.[^7] So if the supply fails while it is running, the spring sets the brake.\n\n**Common mistakes**\n- Expecting DC injection to hold a load. It only pushes back while the rotor turns.\n- Expecting simple dynamic braking to bring a load to rest. It fades near zero.\n- Plugging without a zero-speed switch. The motor stops, then runs up backwards.\n- Treating a plugging stop as gentle on the motor. It heats the rotor more than a start.\n- Trusting a drive's braking through a power cut. It needs the supply or the drive, so keep a spring brake for that."
+  },
+  {
+   "path": "analogy.breaks",
+   "problem": "A cable does have a discharge path of its own: it leaks slowly through its insulation resistance, the very thing just measured, so \"no drag of its own\" is false; the true difference is that the leak is weak.",
+   "severity": "fix",
+   "now": "Nothing in a cable discharge matches plugging, where the supply pours in more energy, or regenerative braking, where the energy goes back to be used. And a cable's own slow leak through its insulation is weak, unlike a fan's air drag, which helps most at full speed."
+  },
+  {
+   "path": "interactive.whatAmILookingAt",
+   "problem": "Screen 9's why says the braking fades because a generator's voltage falls with its speed, but the centrifuge is braked by a drive, which can hold its braking lower by lowering frequency; the why should say this fade is a generator into a fixed load.",
+   "severity": "note"
+  },
+  {
+   "path": "interactive.whatAmILookingAt",
+   "problem": "Screen 14's \"A windlass motor carries one for the same reason\" is more absolute than the source, which describes one windlass motor; \"can carry one\" would match the practice's wording.",
+   "severity": "note"
+  },
+  {
+   "path": "interactive.whatAmILookingAt",
+   "problem": "Plugging run backwards: the motor's 162 N m at 1770 rev/min reverse is said to balance the drag, but the drag there is 162 + 2 = 164 N m, so it settles just below 1770 rev/min; \"near\" would be exact.",
+   "severity": "note"
+  }
+ ]
+}

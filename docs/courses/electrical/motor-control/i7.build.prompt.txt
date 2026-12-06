@@ -1,0 +1,545 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Motor starting, control and protection
+Idea: Motor protection relays: a lost phase, unbalance, a stall and an earth fault (A motor protection relay tells a lost phase, unbalance, a stall and an earth fault apart by the pattern of the three line currents.)
+Kind: mechanism
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the triangle of three current arrows bending into a different shape for each fault, with the matching relay timer filling first, when you pick a fault and drag the time cursor.
+Title (the app shows it above the frame, so do not repeat it): The three currents
+The rule (the app shows it just above the frame, under "What you're looking at"): Fifteen small screens share one picture. It shows lesson 3's example motor: 30 kW, 50 A at full load, on a 440 V supply. On the left, three bars show the line currents A, B and C in amps. Beside them the same currents are three arrows, head to tail. The motor has no neutral. So its line currents add to zero, except for any current that leaves by earth. So the arrows close a triangle, with equal sides when the currents are equal. On the right is the relay panel. Its elements are thermal, phase loss, unbalance, stall or jam, starts and earth fault. Each has a timer that fills towards its trip. A heat bar shows the hottest winding as a share of its limit, with a red line at 100%. A dial shows the speed.
+
+A fault picker offers Healthy, Lost phase running, Lost phase at start, Voltage unbalance, Jammed load and Earth fault, opening on Healthy. A time cursor runs from 0 to 40 minutes. Its first half covers the first 30 seconds. The fault starts at 0. Before that, the motor has run a long time at full load, with the heat settled at 80%, as in lesson 6.
+
+Lost phase running: line A opens and falls to 0 A. B and C rise 2.5 times, to 125 A. That is an example inside the 2 to 3 times measured. Their arrows point opposite ways, so the triangle goes flat. The motor keeps turning.
+
+Lost phase at start: line A is open when Start is pressed, from cold. The motor cannot turn. Two windings in series take the 440 V between B and C. That is √3 times one winding's voltage, across twice its impedance. So each line carries √3 ÷ 2 = 0.866 of the 300 A locked-rotor current, 260 A.
+
+Voltage unbalance: a slider runs from 0 to 5% in steps of 0.5%, opening at 0%. Three small voltage bars spread around 440 V. Voltage unbalance is the largest deviation from the average, as a share of the average. The current unbalance is measured the same way. It is drawn at 6 times the voltage unbalance, the low end of the 6 to 10 times found. Call the current unbalance d. Line A carries 50 × (1 + d) A, and B and C carry 50 × (1 − d ÷ 2) A each. So the average stays 50 A. At 3%, d is 18%: 59 A and 45.5 A. At 5%, d is 30%: 65 A and 42.5 A. The unbalance element first trips near 4.2%.
+
+Jammed load: the load locks at 0. All three lines jump to 6 times full load, 300 A. The triangle stays even, and the speed falls to zero.
+
+Earth fault: a switch picks an earthed or insulated supply, opening on earthed. Winding A fails to the frame. On earthed, 20 A flows to earth. That is an example, as the real figure depends on where the winding fails. Line A carries 70 A, with the fault current drawn in step with the load current. The 20 A gap in the triangle is drawn in red. On insulated, no fault current flows and the triangle closes. A monitor lamp turns from Healthy to Fault. Lines B and C now sit at 440 V to earth instead of 254 V.
+
+The heat bar uses lesson 6's model. The hottest winding settles at 0.8 × (I ÷ 50)² of its limit, where I is its line current in amps. The time constant is 30 minutes.
+
+The elements, with example settings. Thermal: lesson 6's class 10 copy, set to 50 A. It watches the highest line, with a time constant of 410 s. Phase loss: one line under a tenth of the highest, for 2 s. Unbalance: current unbalance over 25%, for 5 s. Stall or jam: once running, over 3 times full load, 150 A, for 1 s. On a start, it trips if the current is not below 150 A within 10 s. Starts: counts each Start and blocks a fourth within an hour. Earth fault: the three currents add to more than 5 A, for 0.1 s. A core-balance CT would measure that sum. A timer fills while its condition holds. The first to fill trips the relay. Its row turns red, the currents fall to zero and the heat drains. A Protection choice offers full relay, overload only or none, opening on full relay. Overload only keeps just the thermal element. None lets the heat climb. Readouts show the hottest winding's heat, the current unbalance and the time. On a phone the readouts and fault buttons wrap onto two rows, so no word splits.
+
+Screen 1, do, a typed answer. “Think back to three balanced currents in AC circuits. Each is 50 A, and they sit 120° apart. What do they add to, in A?” Answer: 0 A. Slips: 150 A, hint “That adds their sizes. Drawn head to tail at 120°, the arrows close a triangle.”; 50 A, hint “Any two add to an arrow as big as the third, pointing the opposite way. So all three cancel.”. Why: “Head to tail, three equal arrows 120° apart close a triangle and end where they began. So they add to 0 A.”
+
+Screen 2, show. The words: “A motor has no neutral. So whatever flows in on one line must flow out on the other two. Its three line currents add to zero, except for any current that leaves by earth. So their arrows close a triangle, with equal sides when the motor is healthy. Each fault bends that triangle its own way. The relay has an element for each shape. Each fills a timer, and the first to fill trips the motor.” Read: “Healthy, the three 50 A currents close a triangle with equal sides, and every timer is empty.” Still: healthy, full relay, time 0.
+
+Screen 3, do. “A motor runs at full load. One of its supply fuses blows. What does the motor do?” Choices: “Runs on, with two lines carrying far more current” (right); “Stops, as it has lost a third of its supply”; “Runs on as before, on two-thirds of the current”. Hint for the second: “Two lines still feed it. A turning motor usually keeps turning on them.” Hint for the third: “The load still needs its power, and now only two lines carry it.” Why: “A turning motor usually keeps turning on two lines. The load still needs driving. So those two lines carry far more current. The winding heats up, while the motor seems to run as normal.”
+
+Screen 4, show. The words: “Pick Lost phase running and drag the time cursor. Line A falls to zero. Lines B and C rise 2.5 times, to 125 A. Measured rises run from 2 to 3 times. The two arrows point opposite ways, so the triangle goes flat. The phase loss element sees a dead line and trips at 2 s. With Protection set to overload only, the thermal element trips at 20 s. With none, the winding reaches its line at 88 s.” Read: “With line A lost, lines B and C carry 125 A. The triangle goes flat. Phase loss trips at 2 s, and the thermal element alone would trip at 20 s.” Still: lost phase running, full relay, tripped at 2 s.
+
+Screen 5, do, a typed answer. “A motor draws 20 A a line on a light load, and its overload is set to 50 A. It loses a phase. Take the healthy lines' rise as 2.5 times. What does each carry, in A?” Answer: 50 A. Slips: 20 A, hint “That is before the fault. The two healthy lines now carry the load between them.”; 22.5 A, hint “The rise multiplies the current: 2.5 × 20.”; 0 A, hint “That is the lost line. The other two still carry current.”. Why: “2.5 × 20 = 50 A. That is the overload's setting, so a plain overload relay does not trip. A phase loss element sees the dead line and trips in 2 s.”
+
+Screen 6, show. The words: “Now pick Lost phase at start. Line A is open before you press Start. With one line dead, the field pulses but does not turn, so the motor cannot start. Two windings in series take the 440 V between lines B and C. So each line carries √3 ÷ 2 of the 300 A locked-rotor current: 0.866 × 300 = 260 A. The speed stays at zero. Phase loss trips at 2 s, before the stall timer fills at 10 s.” Read: “Started on two lines, the motor stays at zero speed. Lines B and C carry 260 A, and phase loss trips at 2 s.” Still: lost phase at start, full relay, tripped at 2 s.
+
+Screen 7, do, a typed answer. “A motor's full-load current is 40 A, and it draws 6 times that locked. A phase is lost before it starts. What does each healthy line carry, in A?” Answer: 208 A. Also accepted: 209 A. Slips: 240 A, hint “That is the locked current on three lines. Two windings in series take less: √3 ÷ 2 of it.”; 600 A, hint “2.5 times is for a running motor. At standstill, start from the locked current.”; 120 A, hint “Half is too little. The line voltage is √3 times a winding's, across twice its impedance.”. Why: “Locked, it draws 6 × 40 = 240 A. On two lines, each carries 0.866 × 240 = 208 A. That is close to the full locked current, and the motor never turns.”
+
+Screen 8, show. The words: “Pick Voltage unbalance and drag it to 3%. The current spread opens to 18%, six times wider. The unbalanced part of the supply makes a weak field that turns the wrong way. The motor meets it as it meets a start, with low impedance. So a little voltage drives a lot of current. Line A carries 59 A, though the average is still 50 A. The thermal element trips at 6.9 minutes. At 5% the spread passes the unbalance element's 25%. That element trips at 5 s.” Read: “At 3% voltage unbalance, line A carries 59 A against a 50 A average. The thermal element trips at 6.9 minutes. At 5% the unbalance element trips at 5 s.” Still: voltage unbalance 3%, full relay, tripped at 6.9 minutes.
+
+Screen 9, do, a typed answer. “Voltage unbalance is the largest deviation from the average, as a share of the average. A motor's terminals read 440 V, 436 V and 450 V between lines. What is the voltage unbalance, in %?” Answer: 1.8 %. Slips: 3.2 %, hint “That uses the whole spread, 450 − 436. Use the largest deviation from the average.”; 8 %, hint “8 V is the deviation. Divide it by the 442 V average.”. Why: “The average is (440 + 436 + 450) ÷ 3 = 442 V. The largest deviation is 450 − 442 = 8 V. 8 ÷ 442 = 1.8%.”
+
+Screen 10, show. The words: “Pick Jammed load. The load locks and the speed falls to zero. All three lines jump to the locked-rotor current, 300 A. The triangle keeps equal sides, just six times bigger. So phase loss and unbalance see nothing wrong. The jam element sees all three over 150 A and trips at 1 s. The thermal element alone would trip at 2.9 s. With no protection, the winding reaches its line at 12.9 s.” Read: “With the load jammed, all three lines carry 300 A and the triangle stays even. The jam element trips at 1 s, against the winding's 12.9 s.” Still: jammed load, full relay, tripped at 1 s.
+
+Screen 11, do. “Say a heavy load on this motor needs a class 30 relay to start. On a locked rotor, class 30 trips at 8.8 s. The winding reaches its line at 12.9 s. What does a jam element add?” Choices: “A 1 s trip once the load is running, leaving the start alone” (right); “Nothing, because the thermal element already trips a stall”; “A faster start”. Hint for the second: “Class 30 lets the winding heat for 8.8 s of its 12.9 s. The jam element trips at 1 s.” Hint for the third: “It does not change the start. It acts only once the start is over.” Why: “The jam element acts only once the start is over. So the trip class can stay slow enough for the start, while a jam still trips in 1 s.”
+
+Screen 12, show. The words: “Pick Earth fault, on an earthed supply. Winding A fails to the frame, and 20 A flows to earth. Now the currents no longer add to zero, so the triangle has a gap, drawn in red. A core-balance CT around all three lines measures that gap. The earth fault element trips at 0.1 s. Now switch to insulated. No fault current flows, so the triangle closes and nothing trips. Only the insulation monitor shows the fault.” Read: “On an earthed supply, a 20 A gap opens in the triangle. The earth fault element trips at 0.1 s. On an insulated supply, the triangle closes and only the monitor shows the fault.” Still: earth fault, earthed supply, full relay, tripped at 0.1 s.
+
+Screen 13, do. “A pump on an insulated 440 V supply has a winding fail to its frame. The pump keeps running and its relay shows no trip. Is the relay faulty?” Choices: “No, a first fault there draws almost no current” (right); “Yes, its earth fault element should have tripped”; “Yes, its thermal element should have tripped”. Hint for the second: “On an insulated supply a first fault has no path back. Is any current leaving by earth?” Hint for the third: “No fault current flows, so nothing extra heats the winding.” Why: “With no earthed point, a first fault has no return path. So almost no fault current flows. The currents still add to zero, near enough. The motor runs on. The fault still matters, because the healthy lines now sit at 440 V to earth.”
+
+Screen 14, do, a typed answer. “That 1.8% voltage unbalance can drive 6 to 10 times as much current unbalance. Take the low end. What current unbalance is that, in %?” Answer: 10.8 %. Slips: 1.8 %, hint “That is the voltage unbalance. The current spread is wider.”; 7.8 %, hint “The current spread is six times the voltage spread, not six more.”. Why: “6 × 1.8 = 10.8%. At the high end it is 18%. Either way it is under this relay's 25%. So the unbalance element does not trip. Yet the hottest line runs 10.8% over, and that makes 23% more heat.”
+
+Screen 15, do. “A motor's relay trips on its thermal element after a few minutes. Your clamp reads 50 A, 50 A and 50 A, its full-load current. What do you check first?” Choices: “The dial setting” (right); “For a lost phase”; “For a jammed load”. Hint for the second: “A lost phase would leave one line reading zero.” Hint for the third: “A jam would put all three near 300 A.” Why: “Equal currents at full load rule out a lost phase and a jam. A relay set to 50 A should not trip at 50 A. So check that the dial matches the rated current on the plate. If it does, look for a loose connection that drops a phase now and then.”
+
+The 30 kW motor, its 50 A full-load current, the 2.5 times rise, the 20 A earth fault, the relay's settings, the 80% level at full load and the 30 minute time constant are example values.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): Each fault is drawn with steady currents. Real currents swing as the speed and load change. A lost phase is drawn at a fixed 2.5 times rise. The current unbalance is drawn at 6 times the voltage unbalance, always highest on line A. In a real motor, which line carries most depends on how the voltages are spread. The heat bar draws the winding's copper heat only. Unbalance and a lost phase also heat the rotor. That extra heat is not drawn, so a real motor runs hotter than shown. The earth fault current is drawn in step with the load current. Its real angle and size depend on where the winding fails. An insulated system's small charging current to earth is left out. The settings are examples, and the clock runs fast on long runs. A lost phase at start is described for a star-connected winding. A delta winding shares the current differently. Each healthy line still carries about 0.866 of the locked-rotor current.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 14 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 15 (the stepper): 0 (control)
+- Voltage unbalance, % (opening): 0 (control)
+- Voltage unbalance, % (highest): 5 (control)
+- Voltage unbalance slider step, %: 0.5 (control)
+- Time cursor, minutes (longest): 40 (control)
+- Time cursor, first half covers, s: 30 (control)
+- Motor rating, kW (example, from lesson 3): 30 (assumed)
+- Full-load current, A (example): 50 (assumed)
+- Supply voltage between lines, V: 440 (assumed)
+- Phase voltage to earth, 440 ÷ √3, V: 254 (computed)
+- Phase spacing, degrees: 120 (constant)
+- Balanced currents' sum, A: 0 (computed)
+- Slip, sizes added, 3 × 50, A: 150 (computed)
+- Lost-phase current rise, times (example): 2.5 (assumed)
+- Lost-phase current rise, times, low end: 2 (constant, source [1])
+- Lost-phase current rise, times, high end: 3 (constant, source [1])
+- Shaft power drop on a lost phase, %: 70 (constant, source [1])
+- Healthy lines on a lost phase, 2.5 × 50, A: 125 (computed)
+- Phase loss element: line under this share of the highest (example): 0.1 (assumed)
+- Phase loss delay, s (example): 2 (assumed)
+- Thermal trip, lost phase running, s: 20 (computed)
+- Winding reaches its line, lost phase running, s: 88 (computed)
+- Light-load current, A a line (example): 20 (assumed)
+- Light load after a lost phase, 2.5 × 20, A: 50 (computed)
+- Slip, 20 + 2.5, A: 22.5 (computed)
+- Locked-rotor current, times full load: 6 (constant, source [2])
+- Locked-rotor current, 6 × 50, A: 300 (computed)
+- Two-line share of locked current, √3 ÷ 2: 0.866 (computed)
+- Lost phase at start, 0.866 × 300, A: 260 (computed)
+- Stall time allowed on a start, s (example): 10 (assumed)
+- Puzzle full-load current, A (example): 40 (assumed)
+- Puzzle locked current, 6 × 40, A: 240 (computed)
+- Puzzle lost phase at start, 0.866 × 240, A: 208 (computed)
+- Puzzle lost phase at start, 0.87 × 240, A: 209 (computed)
+- Two-line share, rounded: 0.87 (computed)
+- Slip, 2.5 × 240, A: 600 (computed)
+- Slip, half of 240, A: 120 (computed)
+- Current unbalance per voltage unbalance, times, low end: 6 (constant, source [3])
+- Current unbalance per voltage unbalance, times, high end: 10 (constant, source [3])
+- Voltage unbalance in the demonstration, %: 3 (control)
+- Current unbalance at 3%, %: 18 (computed)
+- Line A at 3%, A: 59 (computed)
+- Lines B and C at 3%, A: 45.5 (computed)
+- Winding heads for at 3%, % of limit: 111 (computed)
+- Thermal trip at 3%, minutes: 6.9 (computed)
+- Winding reaches its line at 3%, minutes: 30 (computed)
+- Current unbalance at 5%, %: 30 (computed)
+- Line A at 5%, A: 65 (computed)
+- Lines B and C at 5%, A: 42.5 (computed)
+- Unbalance element setting, % (example): 25 (assumed)
+- Unbalance delay, s (example): 5 (assumed)
+- Unbalance element first trips, voltage unbalance, %: 4.2 (computed)
+- Puzzle terminal voltage, V: 436 (assumed)
+- Puzzle terminal voltage, V (highest): 450 (assumed)
+- Puzzle average, V: 442 (computed)
+- Puzzle largest deviation, V: 8 (computed)
+- Puzzle voltage unbalance, %: 1.8 (computed)
+- Slip, whole spread over the average, %: 3.2 (computed)
+- Puzzle current unbalance, 6 × 1.8, %: 10.8 (computed)
+- Puzzle current unbalance, 10 × 1.8, %: 18 (computed)
+- Slip, 6 + 1.8, %: 7.8 (computed)
+- Extra heat at 10.8% over, %: 23 (computed)
+- Jam element pickup, times full load (example): 3 (assumed)
+- Jam element pickup, 3 × 50, A: 150 (computed)
+- Jam delay, s (example): 1 (assumed)
+- Heat at 6 times, 6 × 6: 36 (computed)
+- Thermal trip, class 10, on a jam, s: 2.9 (computed)
+- Winding reaches its line on a jam, s: 12.9 (computed)
+- Thermal trip, class 30, on a stall, s (lesson 6): 8.8 (computed)
+- Trip class in the panel: 10 (control)
+- Trip class for the heavy fan: 30 (control)
+- Earth fault current, A (example): 20 (assumed)
+- Line A with the earth fault, 50 + 20, A: 70 (computed)
+- Earth fault element setting, A (example): 5 (assumed)
+- Earth fault delay, s (example): 0.1 (assumed)
+- Starts allowed in an hour (example): 3 (assumed)
+- Winding level at full load, % of limit (example, lesson 6): 80 (assumed)
+- Heat bar factor, share of limit at full load: 0.8 (assumed)
+- Winding limit, % of limit: 100 (constant)
+- Winding time constant, minutes (example, lesson 6): 30 (assumed)
+- Relay time constant, class 10, s (lesson 6): 410 (computed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+A motor protection relay watches the three line currents. Each fault bends them into its own pattern. A lost phase leaves one line dead and two high. Unbalance makes them unequal. A jam makes all three equal but huge. An earth fault stops them adding to zero. So the relay has one element for each pattern. Each element has its own timer.
+
+Start from what three currents must do. A motor has no neutral. So whatever flows in on one line must flow out on the other two. Its line currents add to zero, except for any current that leaves by earth. Draw them as arrows, head to tail, and they close a triangle. Its sides are equal when the motor is healthy. If a phase is lost while the motor runs, it usually keeps turning. The other two lines carry the load between them. Their current rises 2 to 3 times. Their two arrows point opposite ways, so the triangle goes flat. If it is lost at standstill, the motor cannot start. With one line dead, the field pulses instead of turning. So it gives no starting torque. A plain overload relay sees only current. On a light load the two lines can stay under its setting. Then it never trips. That is why the relay has a phase loss element. It looks for a dead line.
+
+Voltage unbalance is quieter. It is the largest deviation from the average voltage, as a share of the average. A small one can open a current spread 6 to 10 times as wide. Here is one way to p…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Protection System Design of Induction Motor for Industries - Shaikh - 2022 - Modelling and Simulation in Engineering - … (https://onlinelibrary.wiley.com/doi/10.1155/2022/7423018): "When the phase is opened at the motor terminal, the current increases by two to three times, and the shaft power output drops by roughly 70%."
+[2] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Perf… (https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf): "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+[3] Eliminate Voltage Unbalance - Department of Energy (https://www.energy.gov/sites/prod/files/2014/04/f15/eliminate_voltage_unbalanced_motor_systemts7.pdf): "Voltage unbalance causes extremely high current unbalance. The magnitude of current unbalance may be 6 to 10 times as large as the voltage unbalance."
+[4] SEL-710 Motor Protection Relay (https://selinc.com/api/download/106868): "Unbalanced motor terminal voltages cause unbalanced stator currents to flow into the motor. The negative- sequence current component of the unbalanced current causes significant rotor heating."
+[5] EE-06-929 AC Motor Protection (https://pdh-pro.com/wp-content/uploads/2018/11/EE-06-929.pdf): "Ground fault detection causes problems on insulated ground systems since no ground fault current flows in the case of single ground fault. Nevertheless, detection is still important since over-voltages appear on healthy phases"
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: mechanism). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: mechanism -->
+<style>
+  .push .floor { stroke: var(--k-strong); stroke-width: 2; }
+  .push .tick { stroke: var(--k-line); stroke-width: 2; }
+  .push .box { fill: var(--k-panel); stroke: var(--k-muted); stroke-width: 2; }
+  .push .mass { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .push .yours { stroke: var(--k-accent2); fill: var(--k-accent2); stroke-width: 4; }
+  .push .grip { stroke: var(--k-accent); fill: var(--k-accent); stroke-width: 4; }
+  .push .most { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .push .hand { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  .push .lab { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .push .lab.limit { fill: var(--k-muted); }
+</style>
+
+<p class="lead">Drag the round handle (or the slider) to push the box harder, and watch how hard the floor pushes back.</p>
+
+<svg class="push" id="scene" viewBox="0 0 340 170" role="img" aria-label="">
+  <g id="ticks"></g>
+  <line class="floor" x1="0" y1="100" x2="340" y2="100"/>
+  <rect class="box" id="box" x="150" y="40" width="80" height="60" rx="6"/>
+  <text class="mass" x="190" y="75" text-anchor="middle">20 kg</text>
+  <g id="yours"></g>
+  <line class="most" id="most" y1="122" y2="122" x2="232"/>
+  <g class="k-after-move" id="grip"></g>
+  <circle class="hand" id="hand" cy="70" r="10"/>
+  <g id="labels"></g>
+</svg>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<p class="caption">Example numbers: the floor grips with up to half the box's weight, kept while sliding (simplified: usually a little less).</p>
+
+<script>
+  // Source [1] of the lesson: static friction matches the push, up to a limit.
+  const SOURCE = 'https://en.wikipedia.org/wiki/Friction';
+  const M = 20, G = 9.81, GRIP = 0.5;          // the example box and floor (assumed values)
+  const MOST = GRIP * M * G;                   // the most the floor can grip with: 98.1 N
+  // A simplification, said in the caption: the grip stays at MOST while the box slides (real
+  // sliding friction is usually a little lower than the most a floor grips a box at rest).
+  const S = 0.75;                              // drawing units per newton, the same for both arrows
+  const N = (f) => K.fmt(f, { decimals: Number.isInteger(f) ? 0 : 1 }) + ' N';
+  // Sliding, what is left of the push after the grip speeds the box up (a negative one slows it).
+  const accel = (push) => (push - MOST) / M;
+
+  // The cause Dan controls: his push, by dragging the handle or the slider (they move together).
+  // A drag near the limit lands on it exactly (snap).
+  const push = K.control({ id: 'push', label: 'Your push', min: 0, max: 160, step: 1, value: 40, unit: 'N', snap: [MOST], into: '#controls' });
+  K.stage('#scene', '#controls');
+  const handX = (f) => 136 - f * S;
+  K.drag('#hand', { control: 'push', toValue: (x) => (136 - x) / S });   // its first touch reveals, like a slider move
+
+  // The pure model, for a box that starts at rest: the floor pushes back as hard as the push, up to its limit.
+  K.model((p) => ({ grip: Math.min(p.push, MOST), slides: p.push > MOST ? 'yes' : 'no' }));
+
+  // The box's own state while it slides. The motion runs whenever the push beats the grip, and
+  // stops when the box stands still again: no Play button, the push is what starts it.
+  let speed = 0, slid = 0;
+  const slide = K.anim({ button: false, step: (dt) => {
+    speed = Math.max(0, speed + accel(push.get()) * dt);
+    slid += speed * dt;
+    draw(K.params(), K.outputs());
+    return speed > 0 || push.get() > MOST;
+  } });
+
+  const svg = document.getElementById('scene');
+  // A straight arrow from x1 to x2 at height y: a line and a filled head.
+  function arrow(g, x1, x2, y, cls) {
+    g.textContent = '';
+    const dir = x2 > x1 ? 1 : -1;
+    if (Math.abs(x2 - x1) < 12) return null;
+    const line = K.svg('line', { class: cls, x1, y1: y, x2: x2 - dir * 9, y2: y });
+    g.append(line, K.svg('path', { class: cls, d: `M${x2} ${y}l${-dir * 11} -7v14z` }));
+    return line;
+  }
+  document.getElementById('most').setAttribute('x1', 232 - MOST * S);
+
+  function draw(p, o) {
+    // The floor's marks drift back while the box slides (the view follows the box).
+    const off = (slid * 40) % 20, ticks = document.getElementById('ticks');
+    ticks.textContent = '';
+    for (let x = 10 - off; x < 350; x += 20) ticks.appendChild(K.svg('line', { class: 'tick', x1: x, y1: 101, x2: x - 8, y2: 111 }));
+    const hx = handX(p.push), grip = speed > 0 ? MOST : o.grip;
+    document.getElementById('hand').setAttribute('cx', hx);
+    const yours = arrow(document.getElementById('yours'), hx + 10, 148, 70, 'yours');
+    const gripLine = arrow(document.getElementById('grip'), 232, 232 - grip * S, 122, 'grip');
+    // Labels move with their arrows; K.labels keeps them off the arrows, the box and the limit line.
+    K.labels('#labels', [
+      { x: (hx + 148) / 2, y: 56, text: p.push ? 'push ' + N(p.push) : 'no push', class: 'lab' },
+      { x: 152, y: 126, text: 'grip limit ' + N(MOST), anchor: 'end', class: 'lab limit' },
+    ].concat(K.moved && grip ? [{ x: 232 - grip * S / 2, y: 148, text: 'floor\'s grip ' + N(grip), class: 'lab' }] : []),
+      { avoid: [yours, gripLine, '#most', '#box', '#hand'].filter(Boolean) });
+    svg.setAttribute('aria-label', 'A 20 kg box on a floor, pushed with ' + N(p.push) + (K.moved ? '; the floor grips back with ' + N(grip) + (speed > 0 ? ', and the box is sliding.' : ', and the box stays put.') : '.'));
+
+    let text;
+    if (!K.moved) text = 'The hand pushes with ' + N(p.push) + ' and the box stays put. How hard is the floor pushing back? Make your guess, then drag the handle.';
+    else if (p.push > MOST) text = 'The push (' + N(p.push) + ') is more than the floor can grip with (' + N(MOST) + '), so the box slides and keeps speeding up: ' + K.fmt(speed, { decimals: 1 }) + ' m/s now.';
+    else if (speed > 0) text = 'The push is less than the grip again, so the grip slows the sliding box down: ' + K.fmt(speed, { decimals: 1 }) + ' m/s now.';
+    else if (p.push === 0) text = 'No push, so the floor pushes back with nothing: its grip only ever answers a push.';
+    else text = 'The floor pushes back with exactly ' + N(o.grip) + ', as hard as the hand pushes, so the box stays put. It can grip with up to ' + N(MOST) + '.';
+    document.getElementById('say').textContent = text;
+  }
+  K.update((p, o) => {
+    if (p.push > MOST && !slide.playing()) slide.play();
+    draw(p, o);
+  });
+
+  // Known answers, worked by hand, and the rule as the source states it.
+  K.check('A 40 N push: the floor pushes back with exactly 40 N, and the box stays put', () => K.at({ push: 40 }).grip === 40 && K.at({ push: 40 }).slides === 'no');
+  K.check('The most grip is half the weight: 0.5 × 20 kg × 9.81 m/s² = 98.1 N', () => K.near(MOST, 98.1, 1e-9));
+  K.check('Just past it (100 N) the box slides; in this simplified model the grip stays at 98.1 N', () => { const o = K.at({ push: 100 }); return o.slides === 'yes' && K.near(o.grip, 98.1, 1e-9); });
+  K.check('Pushing 20 N more than the grip speeds the 20 kg box up by 1 m/s every second', () => K.near(accel(MOST + 20), 1, 1e-9));
+  K.check('Static friction matches the push, up to a most of μ × the weight pressing down', () =>
+    [0, 30, 60, 98, 98.1, 120, 160].every((f) => K.near(K.at({ push: f }).grip, Math.min(f, GRIP * M * G), 1e-9)), { source: SOURCE });
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

@@ -1,0 +1,166 @@
+{
+  "title": "Motor starting, control and protection",
+  "hook": "A motor started direct on line draws several times its rated current, yet its overload relay does not trip on a normal start. What is the relay really watching, and what can it miss?",
+  "oneBreath": "A motor needs gear around it to start it, stop it and keep it alive. The control circuit decides who may start it, whether it comes back by itself after a supply dip, and which contactors must never close together. Star-delta, an autotransformer and a soft starter cut the starting current at the cost of torque, while a drive can start on far less current with full torque; protection watches the winding's heat and the pattern of its three currents; and every stop sends the spinning load's energy somewhere.",
+  "ideas": [
+    {
+      "id": "i1",
+      "title": "The control circuit: stations, two-wire and three-wire",
+      "oneLine": "Choose three-wire control, which stays off after a supply dip until Start is pressed again, or two-wire, which restarts by itself, to suit each motor.",
+      "deps": [],
+      "kind": "mechanism"
+    },
+    {
+      "id": "i2",
+      "title": "Interlocks and reversing: two contactors that must never close together",
+      "oneLine": "A normally closed contact of each contactor in the other's coil circuit, backed by a mechanical lever, stops forward and reverse ever closing together.",
+      "deps": [
+        "i1"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "i3",
+      "title": "Why starting current matters: the torque gap and the dip",
+      "oneLine": "A motor speeds up only while its torque exceeds the load's, and its starting current dips the supply, cutting that torque as the voltage squared.",
+      "deps": [],
+      "kind": "quantity"
+    },
+    {
+      "id": "i4",
+      "title": "Star-delta and autotransformer: less voltage, a third of the current",
+      "oneLine": "Starting in star gives each winding 58% of the voltage, so the line current and the torque both fall to about a third of a direct start.",
+      "deps": [
+        "i2",
+        "i3"
+      ],
+      "kind": "quantity"
+    },
+    {
+      "id": "i5",
+      "title": "Soft starters, and when a drive is the better answer",
+      "oneLine": "A soft starter ramps the voltage and loses torque as its square; a drive lowers the frequency, starting on far less current with full torque.",
+      "deps": [
+        "i3",
+        "i4"
+      ],
+      "kind": "process"
+    },
+    {
+      "id": "i6",
+      "title": "Overload: heat, not current",
+      "oneLine": "Set an overload relay, which estimates winding heat from current, to the motor's rated current, choosing a trip class, its trip time, longer than the start.",
+      "deps": [
+        "i3"
+      ],
+      "kind": "quantity"
+    },
+    {
+      "id": "i7",
+      "title": "Motor protection relays: a lost phase, unbalance, a stall and an earth fault",
+      "oneLine": "A motor protection relay tells a lost phase, unbalance, a stall and an earth fault apart by the pattern of the three line currents.",
+      "deps": [
+        "i3",
+        "i6"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "i8",
+      "title": "Stopping and braking: where the energy goes",
+      "oneLine": "Choose each way to stop a motor by where the load's stored energy goes: into friction, the rotor, a resistor or back to the supply.",
+      "deps": [
+        "i2",
+        "i3",
+        "i5"
+      ],
+      "kind": "process"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "c1",
+      "iid": "i1",
+      "q": "A wire to a remote stop button breaks while the motor is running. With the usual wiring, what happens?",
+      "options": [
+        "The motor stops at once and will not start until the wire is mended",
+        "The motor runs on, but that remote stop button no longer works",
+        "The motor runs on until it is next stopped, then will not start"
+      ],
+      "answer": 0,
+      "why": "Stop buttons are wired normally closed, in series with the coil, so a broken wire opens the circuit just as pressing Stop does, and the contactor drops out. Running on with a dead stop button is what a normally open stop would do."
+    },
+    {
+      "id": "c2",
+      "iid": "i3",
+      "q": "A conveyor is loaded so heavily that it needs nearly all the torque its motor can give. Compared with starting it empty, what happens?",
+      "options": [
+        "The start takes as long, but draws more current because the load is heavier",
+        "The start draws less current, because the motor turns more slowly",
+        "The start takes much longer, and the high starting current lasts all that time"
+      ],
+      "answer": 2,
+      "why": "Starting current depends on speed, not load: near standstill a motor draws its full starting current whatever it drives. A heavy load leaves little spare torque to accelerate, so the run-up slows and that big current flows for longer. Turning slowly keeps it high, not low."
+    }
+  ],
+  "query": "Motor starting, control and protection",
+  "level": "some",
+  "mode": "read",
+  "intake": {
+    "questions": [
+      {
+        "id": "q1",
+        "q": "What do you want from this course?",
+        "options": [
+          "To understand motor starting, control and protection and how to work with them",
+          "A quick refresher of the methods",
+          "Exam practice"
+        ],
+        "multi": false,
+        "other": false
+      },
+      {
+        "id": "q2",
+        "q": "Where will you use it?",
+        "options": [
+          "On the job and in everyday life",
+          "For further study",
+          "Just curiosity"
+        ],
+        "multi": false,
+        "other": false
+      },
+      {
+        "id": "q3",
+        "q": "How do you like to learn?",
+        "options": [
+          "Hands-on, with the why explained in full",
+          "Rules and worked examples only",
+          "Lots of practice questions"
+        ],
+        "multi": false,
+        "other": false
+      }
+    ],
+    "answers": {
+      "q1": {
+        "picked": [
+          "To understand motor starting, control and protection and how to work with them"
+        ],
+        "other": null
+      },
+      "q2": {
+        "picked": [
+          "On the job and in everyday life"
+        ],
+        "other": null
+      },
+      "q3": {
+        "picked": [
+          "Hands-on, with the why explained in full"
+        ],
+        "other": null
+      }
+    }
+  }
+}

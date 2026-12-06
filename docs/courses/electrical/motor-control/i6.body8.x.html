@@ -1,0 +1,957 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption, .lead { max-width: 32rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  .scene text { font-family: var(--k-font); font-size: 13px; }
+  .scene .tl { fill: var(--k-ink); font-weight: 600; }
+  .scene .tm { fill: var(--k-muted); }
+  .scene .tn { fill: var(--k-accent2); font-weight: 700; }
+  .scene .tc { fill: var(--k-accent); font-weight: 700; }
+  .scene .tw { fill: var(--k-warn); font-weight: 700; }
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }
+  .scene .tank { stroke: var(--k-strong); stroke-width: 2; fill: none; stroke-linejoin: round; }
+  .scene .heat { fill: var(--k-fill2); stroke: none; }
+  .scene .wire { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .flow { stroke: var(--k-amber-line); stroke-dasharray: 6 4; fill: none; }
+  .scene .lim { stroke: var(--k-warn); stroke-width: 2; }
+  .scene .rst { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 1 4; stroke-linecap: round; }
+  .scene .sw { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; stroke-linejoin: round; }
+  .scene .sr { stroke: var(--k-accent); stroke-width: 2.5; fill: none; stroke-dasharray: 7 4; stroke-linejoin: round; }
+  .scene .srs { stroke: var(--k-accent); stroke-width: 2.5; }
+  .scene .ss { stroke: var(--k-ink); stroke-width: 2.2; fill: none; stroke-dasharray: 1.5 3.5; stroke-linecap: round; }
+  .scene .gw { stroke: var(--k-muted); stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+  .scene .gr { stroke: var(--k-muted); stroke-width: 1.6; fill: none; stroke-dasharray: 7 4; }
+  .scene .up { stroke: var(--k-accent); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .scene .fan { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .blade { fill: var(--k-ink); }
+  .scene .block { stroke: var(--k-warn); stroke-width: 3; stroke-linecap: round; }
+  .scene .dot { fill: var(--k-warn); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .ring { fill: var(--k-bg); stroke: var(--k-warn); stroke-width: 2; }
+  .scene .gdot { fill: var(--k-muted); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .pen { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2.2; }
+  .scene .pen.r { stroke: var(--k-accent); }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools .k-btn { flex: 1 1 9rem; min-height: 48px; height: auto; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; justify-content: flex-start; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .banner { font-weight: 600; line-height: 1.5; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">An example 30 kW motor, 50 A at full load: its winding and its overload relay drawn as heat stores, with their levels against time.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 382" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <p class="warn-note banner" id="banner" aria-live="polite" hidden></p>
+    <div class="row tools" id="tools"></div>
+    <div class="k-controls" id="switches"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of one example motor and its relay, not measured data.</p>
+
+<script>
+  // ================= the rule: two heat stores, filled by the current squared =================
+  const NB = ' ';
+  const IFL = 50, ISTART = 6;          // full-load current (example), A; starting and locked-rotor current, times full-load
+  const K8 = 0.8;                      // a store's level at rated current, share of its limit (example)
+  const TAUW = 1800, LAG = 20;         // winding time constant (example), s; thermistor lag (example), s
+  const RUNUP = 20, RESET = 0.8;       // heavy fan run-up (example), s; reset allowed below this share of the trip point (example)
+  const YMAX = 1.6, PLAY = 3;          // the drawing's top, share of the limit; seconds of real time per run drawn
+  const CLASSN = { '10A': 10, '10': 10, '20': 20, '30': 30 };
+  // Share of a time constant to reach the trip point from cold at 7.2 times: 1 = 0.8 × 7.2² × (1 − e^(−t/τ)).
+  const GROW = -Math.log(1 - 1 / (K8 * 7.2 * 7.2));
+  const tauR = (c) => CLASSN[c] / GROW;  // 410, 819, 1229 s
+  const LADDER = [30, 60, 120, 300, 600, 1200, 2400, 3600, 5400, 7200, 9000];
+  const TICK = { 30: 10, 60: 20, 120: 30, 300: 60, 600: 120, 1200: 300, 2400: 600, 3600: 900, 5400: 1800, 7200: 1800, 9000: 1800 };
+  const SRC_CLASS = 'https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf?x-sign=9g6m1sqNbjIXmg2T3WyjIPZvizwAHsZTGn7ykPcYKBsKdf7IluORZLlElTP7YFlY';
+  const SRC_KOHLER = 'https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf';
+  const SRC_SET = 'https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf';
+  const SRC_SIEM = 'https://support.industry.siemens.com/cs/document/30587022/differences-between-trip-classes?dti=0&lc=en-WW';
+  const SRC_BIM = 'https://library.e.abb.com/public/bb5eba9f124140bfb381a571281416a2/1SXU000023C0202_RevA_02%20Motor%20overload%20protection.pdf?x-sign=f%2BzwRqesvs6aT71yoWFaXrTEv%2FizVH7%2FjKB76jSFuXJB6iVG52nsLe7tdNPDpsKX';
+  const el = (id) => document.getElementById(id);
+  const relayOn = (p) => p === 'relay' || p === 'both';
+  const thermOn = (p) => p === 'therm' || p === 'both';
+
+  // One run from a starting state. Each step: copper heat in goes as the current squared; each store moves
+  // toward 0.8 × load² (the winding's divided by its cooling) along Newton's curve; the thermistor follows the
+  // winding with a 20 s lag. A trip stops the current, and both stores drain.
+  function core(base, inp, tEnd, hMax) {
+    const n = Math.max(1, Math.ceil(tEnd / hMax - 1e-9)), h = tEnd / n;
+    const c = inp.fan ? 0.5 : 1, ew = Math.exp(-h * c / TAUW), er = Math.exp(-h / tauR(inp.cls)), es = Math.exp(-h / LAG);
+    const rOn = relayOn(inp.prot), sOn = thermOn(inp.prot);
+    let th = base.th, r = base.r, s = base.s, cross = null, back = null;
+    let trip = base.trip ? { who: base.trip, t: 0, carried: true } : rOn && r >= 1 ? { who: 'relay', t: 0 } : sOn && s >= 1 ? { who: 'therm', t: 0 } : null;
+    if (trip && (trip.who === 'relay' ? r : s) < RESET) back = 0;
+    const every = Math.max(1, Math.round(n / 600)), pts = [{ t: 0, th, r, s }];
+    for (let k = 1; k <= n; k++) {
+      const t0 = (k - 1) * h;
+      const I = (trip && !inp.welded) || inp.stopped ? 0 : inp.lock ? ISTART : inp.start && t0 + h / 2 < RUNUP ? ISTART : inp.load;
+      const thss = K8 * I * I / c, rss = K8 * I * I;
+      const th1 = thss + (th - thss) * ew, r1 = rss + (r - rss) * er, mid = (th + th1) / 2, s1 = mid + (s - mid) * es;
+      if (cross == null && th < 1 && th1 >= 1) cross = t0 + h * (1 - th) / (th1 - th);
+      if (!trip) {
+        let tt = Infinity, who = null;
+        if (rOn && r1 >= 1) { tt = t0 + h * (1 - r) / (r1 - r); who = 'relay'; }
+        if (sOn && s1 >= 1) { const t2 = t0 + h * (1 - s) / (s1 - s); if (t2 < tt) { tt = t2; who = 'therm'; } }
+        if (who) trip = { who, t: tt };
+      } else if (back == null) {
+        const v0 = trip.who === 'relay' ? r : s, v1 = trip.who === 'relay' ? r1 : s1;
+        if (v1 < RESET) back = t0 + h * (v0 - RESET) / (v0 - v1);
+      }
+      th = th1; r = r1; s = s1;
+      if (k % every === 0 || k === n) pts.push({ t: k * h, th, r, s });
+    }
+    return { pts, trip, cross, back, span: tEnd, base, inp };
+  }
+  const keyOf = (base, inp) => [base.th, base.r, base.s, base.trip, inp.load, inp.fan, inp.lock, inp.start, inp.stopped, inp.prot, inp.cls, inp.welded].join('|');
+  const SPANS = new Map(), RUNS = new Map();
+  // The time axis fits the run's story: 1.5 times its last event (a trip, the line, the end of a start), or,
+  // with no event, the time to settle within 1% (about 4.6 time constants).
+  function spanOf(base, inp) {
+    const key = keyOf(base, inp);
+    if (SPANS.has(key)) return SPANS.get(key);
+    const pr = core(base, inp, 9000, 0.25), ev = [];
+    const tr = pr.trip && !pr.trip.carried ? pr.trip.t : null;
+    if (tr != null) ev.push(tr);
+    if (pr.cross != null && (tr == null || pr.cross <= tr)) ev.push(pr.cross);
+    if (inp.start && !inp.stopped && !(tr != null && tr < RUNUP)) ev.push(RUNUP);
+    let H = 0;
+    if (ev.length) H = Math.max.apply(null, ev) * 1.5;
+    else {
+      const I = pr.trip || inp.stopped ? 0 : inp.lock ? ISTART : inp.load, c = inp.fan ? 0.5 : 1;
+      if (Math.abs(K8 * I * I / c - base.th) > 0.005) H = Math.log(100) * TAUW / c;
+      else if (relayOn(inp.prot) && Math.abs(K8 * I * I - base.r) > 0.005) H = Math.log(100) * tauR(inp.cls);
+    }
+    const span = LADDER.find((v) => v >= H - 1e-9) || 9000;
+    if (SPANS.size > 400) SPANS.clear();
+    SPANS.set(key, span);
+    return span;
+  }
+  function runOf(base, inp, span) {
+    const key = keyOf(base, inp) + '|' + span;
+    let r = RUNS.get(key);
+    if (!r) { if (RUNS.size > 200) RUNS.clear(); r = core(base, inp, span, K.clamp(span / 6000, 0.005, 0.5)); RUNS.set(key, r); }
+    return r;
+  }
+  function stateAt(run, p) {
+    const P = run.pts;
+    let lo = 0, hi = P.length - 1;
+    if (p <= 0) return P[0];
+    if (p >= P[hi].t) return P[hi];
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P[m].t <= p) lo = m; else hi = m; }
+    const a = P[lo], b = P[hi], f = (p - a.t) / (b.t - a.t);
+    return { t: p, th: a.th + (b.th - a.th) * f, r: a.r + (b.r - a.r) * f, s: a.s + (b.s - a.s) * f };
+  }
+
+  // ================= the picture's state =================
+  function world(d) {
+    const a = (d && d.a) || {};
+    const w = { load: a.load || 1, cls: a.cls || '10', prot: a.prot || 'none', fan: false, lock: false, start: false, stopped: false, welded: false,
+      bth: 0, br: 0, bs: 0, btrip: null, ghost: null, run: null, grun: null, urun: null,
+      gop: 1, thop: 1, fbop: 0, lkop: 1, fang: 0, p: 0, phase: 'idle', holdAt: null, rest: 0, time: 0, Q: [], tw: [], msg: '' };
+    // The motor has long run at its opening load, so both stores have settled.
+    w.bth = w.bs = w.br = K8 * w.load * w.load;
+    if (a.pre) a.pre(w); else { go(w); end(w); }
+    return w;
+  }
+  const inpOf = (w) => ({ load: w.load, fan: w.fan, lock: w.lock, start: w.start, stopped: w.stopped, prot: w.prot, cls: w.cls, welded: w.welded });
+  const baseOf = (w) => ({ th: w.bth, r: w.br, s: w.bs, trip: w.btrip });
+  function go(w) {
+    const base = baseOf(w), inp = inpOf(w);
+    let span = spanOf(base, inp), ginp = null;
+    if (w.ghost) { ginp = Object.assign({}, inp, { cls: w.ghost.cls }); span = Math.max(span, spanOf(base, ginp)); }
+    w.run = runOf(base, inp, span);
+    w.grun = ginp ? runOf(base, ginp, span) : null;
+    const t = w.run.trip;
+    // On a locked rotor, the winding's path if nothing trips stays faint behind.
+    w.urun = inp.lock && t && !t.carried && (w.run.cross == null || w.run.cross > t.t) ? runOf(base, Object.assign({}, inp, { prot: 'none' }), span) : null;
+    w.p = 0; w.phase = 'run'; w.holdAt = null; w.rest = 0;
+  }
+  const end = (w) => { w.p = w.run.span; w.phase = 'done'; w.rest = 1; };
+  const tripOn = (w) => !!w.run && !!w.run.trip && (w.run.trip.carried || w.p >= w.run.trip.t - 1e-9);
+  const isTripped = (w) => (w.run ? tripOn(w) : !!w.btrip);
+  const weldedOn = (w) => !!w.run && !!w.run.inp.welded;
+  const tripWho = (w) => (w.run && tripOn(w) ? w.run.trip.who : w.btrip);
+  const now = (w) => (w.run ? stateAt(w.run, w.p) : { th: w.bth, r: w.br, s: w.bs });
+  function curAt(w) {
+    if (isTripped(w) && !weldedOn(w)) return 0;
+    const s = w.run ? w.run.inp : w;
+    if (s.stopped) return 0;
+    if (s.lock) return ISTART;
+    if (w.run && s.start && w.p < RUNUP) return ISTART;
+    return s.load;
+  }
+  // Freeze the state shown now as the start of the next run.
+  function capture(w) {
+    if (w.run) { const q = stateAt(w.run, w.p); w.bth = q.th; w.br = q.r; w.bs = q.s; w.btrip = tripOn(w) ? w.run.trip.who : null; }
+    w.run = w.grun = w.urun = null; w.phase = 'idle'; w.p = 0; w.holdAt = null; w.rest = 0; w.start = false;
+  }
+  const activity = (run) => !!run && ((!!run.trip && !run.trip.carried) || run.pts.some((q) => Math.abs(q.r - run.base.r) > 0.02));
+  function tween(w, key, to, dur) {
+    w.tw = w.tw.filter((x) => x.key !== key);
+    if (w[key] !== to) w.tw.push({ key, from: w[key], to, dur, p: 0 });
+  }
+  // Script steps.
+  const goS = (w) => go(w);
+  const goRun = (w) => { w.stopped = false; go(w); };
+  const coldT = (dur) => (w) => { capture(w); w.btrip = null; w.ghost = null; w.stopped = true; ['bth', 'br', 'bs'].forEach((k) => tween(w, k, 0, dur)); };
+  const toLoad = (v, dur) => (w) => { capture(w); w.ghost = null; w.stopped = false; tween(w, 'load', v, dur); };
+  const lockOn = (w) => { capture(w); w.lock = true; w.stopped = false; w.lkop = 0; tween(w, 'lkop', 1, 0.5); };
+  const fanOn = (w) => { capture(w); w.fan = true; w.fbop = 0; tween(w, 'fbop', 1, 0.5); };
+  const toProt = (v) => (w) => { capture(w); const had = thermOn(w.prot); w.prot = v; if (thermOn(v) && !had) { w.thop = 0; tween(w, 'thop', 1, 0.5); } };
+  const ghostOf = (g, c) => (w) => { w.ghost = { cls: g }; w.cls = c; w.gop = 0; tween(w, 'gop', 1, 0.6); };
+  const startGo = (w) => { w.start = true; w.stopped = false; go(w); };
+  const replayAs = (c) => (w) => {
+    const old = w.run;
+    w.ghost = { cls: w.cls }; w.cls = c; w.gop = 0; tween(w, 'gop', 1, 0.6);
+    if (old) { w.bth = old.base.th; w.br = old.base.r; w.bs = old.base.s; w.btrip = old.base.trip; w.start = !!old.inp.start; w.stopped = !!old.inp.stopped; }
+    go(w);
+  };
+  const unhold = (w) => { w.holdAt = null; w.rest = 0; };
+  const cold = (w) => { w.bth = w.br = w.bs = 0; w.btrip = null; };
+  const preStart = (w) => { cold(w); w.start = true; go(w); end(w); };
+  const preWeld = (w) => { w.load = 1.2; w.welded = true; go(w); end(w); };
+  const preTrip = (hold) => (w) => { w.load = 1.2; go(w); if (hold == null) end(w); else { w.p = hold; w.holdAt = hold; w.phase = 'run'; w.rest = 1; } };
+
+  function queueScript(w, list) { w.Q = (list || []).map((e) => ({ at: e[0], fn: e[1] })).sort((a, b) => a.at - b.at); }
+  const stopAt = (w) => (w.holdAt != null ? Math.min(w.holdAt, w.run.span) : w.run.span);
+  const moving = (w) => w.phase === 'run' && w.p < stopAt(w) - 1e-9;
+  function stepW(w, dt) {
+    w.time += dt;
+    while (w.Q.length && w.Q[0].at <= w.time + 1e-9) w.Q.shift().fn(w);
+    w.tw = w.tw.filter((x) => {
+      x.p = Math.min(1, x.p + dt / x.dur);
+      w[x.key] = x.p >= 1 ? x.to : K.lerp(x.from, x.to, K.ease(x.p));
+      return x.p < 1;
+    });
+    if (w.phase === 'run') {
+      const lim = stopAt(w);
+      if (w.p < lim) {
+        w.p = Math.min(lim, w.p + dt * w.run.span / PLAY);
+        if (curAt(w) > 0 && !w.fan) w.fang = (w.fang + dt * 300) % 360;
+      } else w.rest += dt;
+      if (w.p >= w.run.span - 1e-9) { w.p = w.run.span; w.phase = 'done'; }
+    } else if (w.phase === 'done') w.rest += dt;
+  }
+  const settledW = (w) => !w.Q.length && !w.tw.length && !moving(w) && (w.phase === 'idle' || w.rest >= 0.4);
+  function finish(w) { let k = 0; while (!settledW(w) && k++ < 6000) stepW(w, 0.02); return w; }
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const P8 = ['Turn the dial up to 1.5 times rated', 'Fit a class 20 relay', 'Fit a class 10A relay'];
+  const P10 = ['Class 10', 'Class 20', 'Class 30'];
+  const P11 = ['It trips, because the winding heats', 'Nothing, because the current has not changed', 'It trips slowly, as on an overload'];
+  const P13 = ['It trips at 2.9 s, as class 10 did', 'It never trips', 'It trips late, with the winding past its line'];
+  const P14 = ['The relay is faulty', 'Reset only works with the motor running', "The relay's store has not cooled yet"];
+  const P15 = ['The relay is set too high', "The contactor's tips have welded, or the trip contact is bridged", "The overload is beyond the relay's range"];
+  const STEPS = [
+    { kind: 'typed', name: 'Recall: the heat store', a: {}, after: [[0.3, coldT(0.5)], [0.9, goRun]],
+      ans: 'settle', answer: 150, decimals: 0, unit: 'min', want: '150' + NB + 'min',
+      slips: [{ value: 30, hint: 'That is one time constant. It is only 63% of the way there.' },
+        { value: 90, hint: 'Three time constants get it 95% of the way. Settling takes about five.' }],
+      task: 'Remember the winding as a heat store. Say its time constant is 30 minutes. You start it on a steady load. After how many minutes has it nearly settled?',
+      hint: 'Settling takes about five time constants.',
+      why: 'It takes about five time constants to settle within 1%. 5 × 30 = 150 min. A start that lasts seconds barely touches a store this slow.' },
+    { show: true, name: 'Past the line', a: {}, ctl: ['load'], dur: 4.7,
+      script: [[0.5, toLoad(1.2, 0.6)], [1.2, goS]],
+      text: 'The tap fills the winding with *copper heat*. That heat goes as the current squared. The fan drains heat faster the hotter the winding gets. So the winding settles where the two balance. At rated current, it settles at 80% of its line. Drag the load to 1.2 times. The heat in becomes 1.2 × 1.2 = 1.44 times. So the winding heads for 115%, past the line. Past it, the insulation's life roughly halves for each 10 °C hotter.',
+      read: 'At 1.2 times rated current, the heat in is 1.44 times. So the winding creeps past its line in 25 minutes.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'At 1.1 times', a: {}, after: [[0.3, toLoad(1.1, 0.5)], [0.9, goS]],
+      ans: 'lvl', answer: 97, decimals: 0, accept: [96.8], unit: '%', want: '97%',
+      slips: [{ value: 88, hint: 'That scales the heat with the current. But heat goes as the current squared, and 1.1 × 1.1 = 1.21.' },
+        { value: 121, hint: 'That is the heat in. At rated current, the winding settles at 80%. So take 1.21 times that.' }],
+      task: 'The load is 1.1 times rated. Where does the winding settle, as a % of its limit?',
+      hint: 'Square the load, then take that many times 80%.',
+      why: '1.1 × 1.1 = 1.21 times the heat. 0.8 × 1.21 = 0.968, so 97%. In this example, it sits just under the line even though the current is 10% over.' },
+    { show: true, name: 'The relay', a: { prot: 'relay' }, ctl: ['load', 'prot'], btn: ['reset', 'cold'], dur: 4.7,
+      script: [[0.5, toLoad(1.2, 0.6)], [1.2, goS]],
+      text: "A *thermal overload relay* passes the motor current through bimetal strips. The current heats them, so they bend and trip a contact. So the relay is a small heat store of its own. The same current squared fills it. Its dashed trace is that store. Set it to the motor's rated current. At 1.05 times, its trace settles at 88%, so it does not trip. At 1.2 times, it trips in 5.7 minutes, with the winding at 86%.",
+      read: 'At 1.2 times rated, the relay reaches its trip point in 5.7 minutes, before the winding reaches its line.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Setting the relay', a: { prot: 'relay' }, hide: ['amps'], after: [[0.3, toLoad(1.05, 0.5)], [0.9, goS]],
+      ans: 'set', answer: 50, decimals: 0, unit: 'A', want: '50' + NB + 'A',
+      slips: [{ value: 29, hint: 'That is the star current, for a 760 V supply. On a 440 V board, this motor runs in delta.' },
+        { value: 60, hint: 'That adds 20%. Set the rated current. The relay already trips a little above it.' }],
+      task: 'An example plate reads 440 V delta, 50 A, and 760 V star, 29 A. Your board is 440 V. What current do you set the relay to, in A?',
+      hint: 'First find which connection suits a 440 V board.',
+      why: 'The plate gives 440 V for delta. So on a 440 V board the motor runs in delta, and you set 50 A. It must not trip at 1.05 × 50 = 52.5 A. It must trip within 2 hours at 1.2 × 50 = 60 A.' },
+    { show: true, name: 'Trip class', a: { prot: 'relay' }, ctl: ['load', 'cls'], btn: ['reset', 'cold'], dur: 4.6,
+      script: [[0.4, coldT(0.5)], [0.4, toLoad(7.2, 0.6)], [1.1, ghostOf('10', '30')], [1.1, goS]],
+      text: "The *trip class* says how fast the relay's store fills. Its number is the most seconds it may take to trip from cold at 7.2 times its setting. For the 50 A motor, that test current is 360 A. Press Cold and drag the load to 7.2. Class 10 trips by 10 s. Switch to class 30, and it takes 30 s. A higher class is a slower store.",
+      read: 'From cold at 7.2 times, or 360 A, class 10 trips at 10 s. Class 30 trips at 30 s.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'The class test', a: { prot: 'relay', cls: '20' }, after: [[0.3, coldT(0.5)], [0.3, toLoad(7.2, 0.6)], [1.0, goS]],
+      ans: 'test', answer: 230.4, decimals: 1, unit: 'A', want: '230.4' + NB + 'A',
+      slips: [{ value: 640, hint: 'The 20 is seconds. The test current is 7.2 times the setting.' },
+        { value: 192, hint: 'That is six times, a typical starting current. The class test is at 7.2 times.' }],
+      note: 'The picture shows the same test on the 50 A example motor.',
+      task: "A motor's full-load current is 32 A. Its relay is class 20. At what current must it trip within 20 s from cold, in A?",
+      hint: 'The class test is at 7.2 times the setting.',
+      why: 'The class test is at 7.2 times the setting. 7.2 × 32 = 230.4 A. Class 20 must trip within 20 s at that current, from cold.' },
+    { show: true, name: 'A heavy start', a: { prot: 'relay' }, ctl: ['cls'], btn: ['start', 'reset', 'cold'], dur: 4.5,
+      script: [[0.4, coldT(0.5)], [1.0, ghostOf('10', '20')], [1.0, startGo]],
+      text: "Press Cold, then Start heavy fan on class 10. The fan draws 6 times rated for 20 s while it runs up. At 6 times, the heat in is 36 times. The relay's small store fills fast. It trips at 14.5 s, before the fan is up to speed. Yet the winding has reached only 23%. Switch to class 20 and start again. This time the start passes. From hot, the same start would take the winding past its line.",
+      read: 'Class 10 trips the 20 s fan start at 14.5 s with the winding at 23%. Class 20 lets it through. From hot, the start would take the winding past its line.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Trips on every start', a: { prot: 'relay', pre: preStart }, after: [[0.3, replayAs('20')]],
+      opts: P8, want: P8[1],
+      task: 'A fan takes 20 s to run up. Its class 10 relay trips on every start. What do you change?',
+      hint: 'Compare the start with what the class allows.',
+      hints: { [P8[0]]: 'The dial is set to the rated current. Turn it up, and the relay no longer trips on a running overload of 1.4 times.', [P8[2]]: 'Class 10A has the same 10 s limit as class 10.' },
+      why: 'The start lasts longer than class 10 allows. Class 20 trips at 29 s here, so the 20 s start passes. The dial stays at the rated current, so a running overload still trips it.' },
+    { show: true, name: 'A locked rotor', a: { prot: 'relay' }, ctl: ['lock', 'cls', 'prot'], btn: ['reset', 'cold'], dur: 4.0,
+      script: [[0.5, lockOn], [0.5, ghostOf('10', '30')], [0.5, goS]],
+      text: 'Lock the rotor while the motor runs at rated current. It draws 6 times rated, or 300 A. The winding reaches its line in 12.9 s. Class 10 trips at 2.9 s. Class 30 trips at 8.8 s, much closer to the line. So a higher class is not safer. It only buys time for a start. Choose the lowest class that lets your start through.',
+      read: 'On a locked rotor, the winding reaches its line in 12.9 s. Class 10 trips at 2.9 s, and class 30 at 8.8 s.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A quick pump', a: { prot: 'relay', cls: '30' }, after: [[0.3, lockOn], [0.3, ghostOf('30', '10')], [0.3, goS]],
+      opts: P10, want: P10[0],
+      task: 'A pump reaches speed in 3 s. Which trip class do you choose?',
+      hint: 'Choose the lowest class that lets the start through.',
+      hints: { [P10[1]]: 'Any class lets a 3 s start through. Class 10 trips sooner on a stall.', [P10[2]]: 'Class 30 lets a stall heat the winding three times as long as class 10 here.' },
+      why: 'A 3 s start passes any class. Class 10 trips soonest on a stall. So it leaves the winding the most margin.' },
+    { kind: 'pick', name: 'A blocked fan', a: { prot: 'relay' }, after: [[0.3, fanOn], [0.8, goS]],
+      opts: P11, want: P11[1],
+      task: 'A motor runs at rated current, with only the relay to protect it. Something blocks its cooling fan. What does the relay do?',
+      hint: 'Ask what the relay measures.',
+      hints: { [P11[0]]: 'The relay knows only the current. Is the current any higher?', [P11[2]]: 'Its store fills from the current. The current is still at rated.' },
+      why: "The relay's copy fills from current alone. A blocked fan changes the winding's cooling, not its current. So the dashed trace stays at 80%." },
+    { show: true, name: 'The thermistor', a: { prot: 'relay' }, ctl: ['fan', 'prot'], btn: ['reset', 'cold'], dur: 4.7,
+      script: [[0.4, fanOn], [0.9, toProt('both')], [1.2, goS]],
+      text: "Switch Fan blocked on. The winding's drain shrinks to half. The winding now heads for 160%. It crosses its line in 17 minutes. The dashed trace sits at 80% the whole time. The relay cannot see the extra heat. Set Protection to both. The *thermistor* sits in the winding and reads its temperature. A thermistor relay watches it. Just past the line, it opens the contactor's coil circuit.",
+      read: 'With the fan blocked at rated current, the winding crosses its line in 17 minutes. The relay stays at 80%, but the thermistor trips.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Thermistor alone', a: { prot: 'therm' }, after: [[0.3, lockOn], [0.3, goS]],
+      opts: P13, want: P13[2],
+      task: 'Only a thermistor protects the motor, and its rotor locks. What happens?',
+      hint: 'Ask what the thermistor reads.',
+      hints: { [P13[0]]: 'The thermistor reads temperature, not current. It waits for the heat to reach it.', [P13[1]]: 'The winding does pass the line. The sensor follows it there.' },
+      why: 'The winding passes its line at 12.9 s. The sensor lags behind and catches up slowly. It trips at 28 s, with the winding at 123%. That is why the two are fitted together. The relay acts fast on current. The thermistor sees heat the relay cannot.' },
+    { kind: 'pick', name: 'Reset refused', a: { prot: 'relay', pre: preTrip(404) }, hide: ['reset'], after: [[0.3, unhold]],
+      opts: P14, want: P14[2],
+      task: 'The relay tripped a minute ago. You press Reset and nothing happens. Why?',
+      read: 'The relay tripped a minute ago. Reset does nothing. Why?',
+      hint: 'Look at the dashed trace and the relay level.',
+      hints: { [P14[0]]: 'Look at the dashed trace. It must fall first.', [P14[1]]: 'The motor stopped when the relay tripped. Reset needs a cool store, not a running motor.' },
+      why: 'The bimetal stays bent until it cools. Here, class 10 needs 91 s to fall back below 80%. That stops anyone restarting a hot motor on a full store.' },
+    { kind: 'pick', name: 'Tripped, yet running', a: { prot: 'relay', pre: preWeld }, after: [],
+      opts: P15, want: P15[1],
+      task: 'An overload relay shows tripped, yet the motor runs on. What is the likeliest cause?',
+      hint: 'Ask what the relay actually opens.',
+      hints: { [P15[0]]: 'A relay set too high would not have tripped at all.', [P15[2]]: 'It has tripped. Its job ends once it opens its contact.' },
+      why: "An overload relay does not break the motor current itself. It opens a contact in the contactor's coil circuit. If the motor runs on, that circuit did not open, or the contactor did not drop out." },
+  ];
+  const FINISH = "An overload relay copies the winding's heat from the current. So set it to the rated current. Choose the lowest trip class that lets the start through. The relay is blind to cooling, so a blocked fan goes unseen. Fit a thermistor in the winding alongside it. Next: motor protection relays.";
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false;
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const hid = (d, st, key) => !d.show && !solved(st) && (d.hide || []).indexOf(key) >= 0;
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  const UNIT_GAP = /(\d) (?=(?:kW|A\b|V\b|s\b|min\b))/g;
+  function write(node, s) {
+    s = String(s || '').replace(UNIT_GAP, '$1' + NB);
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  const trim1 = (v) => K.fmt(v, { decimals: 1 }).replace(/\.0$/, '');
+  const fmtL = (v) => String(Math.round(v * 100) / 100);
+  const fmtH = (v) => String(Math.round(v * 100) / 100);
+  const fmtA = (a) => String(Math.round(a * 10) / 10);
+  function fmtT(t) {
+    if (t < 59.95) return trim1(t) + NB + 's';
+    if (t < 119.5) return Math.round(t) + NB + 's';
+    const m = t / 60;
+    return (m < 99.95 ? trim1(m) : String(Math.round(m))) + NB + 'min';
+  }
+  const fmtCross = (t) => (t < 119.5 ? trim1(t) + NB + 's' : Math.round(t / 60) + NB + 'min');
+  const pct = (v) => Math.round(v * 100);
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const CTL = {
+    load: K.control({ id: 'load', label: 'Load', min: 1, max: 7.2, step: 0.05, value: 1, fmt: (v) => fmtL(v) + ' × rated', snap: [1.05, 1.1, 1.2, 6, 7.2], into: '#switches' }),
+    cls: K.choice({ id: 'cls', label: 'Trip class', options: ['10A', '10', '20', '30'], value: '10', into: '#switches' }),
+    prot: K.choice({ id: 'prot', label: 'Protection', options: [{ value: 'none', label: 'None' }, { value: 'relay', label: 'Relay' }, { value: 'therm', label: 'Thermistor' }, { value: 'both', label: 'Both' }], value: 'none', into: '#switches' }),
+    fan: K.toggle({ id: 'fan', label: 'Fan blocked', value: false, into: '#switches' }),
+    lock: K.toggle({ id: 'lock', label: 'Rotor locked', value: false, into: '#switches' }),
+  };
+  const IDS = ['load', 'cls', 'prot', 'fan', 'lock'];
+  const pushed = { load: 1, cls: '10', prot: 'none', fan: false, lock: false };
+  const same = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 1e-6 : a === b);
+  function worldVal(id) { return id === 'load' ? Math.round(W.load * 20) / 20 : W[id]; }
+  function syncCtl() {
+    IDS.forEach((id) => { const v = worldVal(id); if (!same(pushed[id], v)) { CTL[id].set(v, true); pushed[id] = CTL[id].get(); } });
+  }
+  const ctlOn = (d, id) => !finished && !held && !!d.show && (d.ctl || []).indexOf(id) >= 0;
+  const btnOn = (key) => { const d = STEPS[at()]; return !finished && !held && !!d.show && (d.btn || []).indexOf(key) >= 0; };
+  function restart(w) { capture(w); w.ghost = null; go(w); }
+  // While the Load slider is held, the clock waits: the run starts from where it stood when he lets go.
+  let sliding = false, slid = false;
+  CTL.load.el.addEventListener('pointerdown', () => { sliding = true; slid = false; });
+  ['pointerup', 'pointercancel'].forEach((e) => document.addEventListener(e, () => {
+    if (!sliding) return;
+    sliding = false;
+    if (slid && !W.run) { slid = false; go(W); render(at()); kick(); }
+  }, true));
+  function applyCtl(id, v) {
+    const w = W;
+    w.msg = '';
+    if (id === 'cls') {
+      if (relayOn(w.prot) && activity(w.run)) { replayAs(v)(w); return; }
+      capture(w); w.cls = v; w.ghost = null; go(w); return;
+    }
+    if (id === 'load' && sliding) { capture(w); w.ghost = null; w.load = Math.round(v * 100) / 100; w.stopped = false; slid = true; return; }
+    if (id === 'load') { w.load = Math.round(v * 100) / 100; w.stopped = false; }
+    else if (id === 'prot') { w.prot = v; w.thop = 1; }
+    else if (id === 'fan') { w.fan = !!v; w.fbop = v ? 1 : 0; }
+    else if (id === 'lock') { w.lock = !!v; w.lkop = 1; w.stopped = false; }
+    restart(w);
+  }
+  const startBtn = K.button({ label: 'Start heavy fan', into: '#tools', press: () => {
+    if (!btnOn('start')) return;
+    userAct(); const w = W;
+    if (isTripped(w)) { w.msg = 'The ' + (tripWho(w) === 'relay' ? 'relay' : 'thermistor') + ' has tripped. Reset it before a start.'; return; }
+    capture(w); w.ghost = null; w.start = true; w.stopped = false; go(w); kick();
+  } });
+  const resetBtn = K.button({ label: 'Reset', secondary: true, into: '#tools', press: () => {
+    if (!btnOn('reset')) return;
+    userAct(); const w = W;
+    if (!isTripped(w)) return;
+    const who = tripWho(w), q = now(w), v = who === 'relay' ? q.r : q.s;
+    if (v >= RESET) { w.msg = who === 'relay' ? "Reset refused. The relay's store is still above 80%." : 'Reset refused. The thermistor is still above 80%.'; return; }
+    capture(w); w.btrip = null; w.ghost = null; w.stopped = false; go(w); kick();
+  } });
+  const coldBtn = K.button({ label: 'Cold', secondary: true, into: '#tools', press: () => {
+    if (!btnOn('cold')) return;
+    userAct(); const w = W;
+    capture(w); cold(w); w.ghost = null; w.stopped = true; go(w); kick();
+  } });
+  const BTN = [['start', startBtn], ['reset', resetBtn], ['cold', coldBtn]];
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'right') playAfter(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()];
+    if (d.show || finished || !solved(S[at()])) return;
+    S[at()].why = !S[at()].why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  const RW = K.readout({ id: 'wlev', label: 'Winding level', unit: '%', decimals: 0, into: '#outs' });
+  const RR = K.readout({ id: 'rlev', label: 'Relay level', unit: '%', decimals: 0, into: '#outs' });
+  const RT = K.readout({ id: 'time', label: 'Time', fmt: (v) => fmtT(v), into: '#outs' });
+
+  // ================= motion: one animation runs every demonstration and every move =================
+  const anim = K.anim({ button: false, label: 'The run', step: (dt) => {
+    if (finished || held) return false;
+    stepW(W, Math.min(dt, 0.1));
+    render(at());
+    return !settledW(W);
+  } });
+  function kick() {
+    if (held) return;
+    if (quiet()) { finish(W); return; }
+    if (!settledW(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move ends a demonstration where it stands.
+  function userAct() {
+    held = false; W.Q = [];
+    W.tw.forEach((x) => { W[x.key] = x.to; });
+    W.tw = []; W.holdAt = null; W.msg = '';
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (d.after && d.after.length && solved(S[i])) { queueScript(W, d.after); finish(W); }
+  }
+  function playAfter(i) {
+    const d = STEPS[i];
+    if (!d.after || !d.after.length || i !== at()) return;
+    anim.pause();
+    W = world(d); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration at the moment its words end on.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.script); finish(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ================= drawing =================
+  const TY0 = 38, TY1 = 128, TP = (TY1 - TY0) / YMAX;         // tanks: 0 to 160% of the limit
+  const WX0 = 40, WX1 = 130, RX0 = 222, RX1 = 258, TAPW = 70, TAPR = 240, FX = 160, FY = 120;
+  const GX0 = 40, GX1 = 280, GY0 = 188, GY1 = 328, PY = (GY1 - GY0) / YMAX;   // the graph
+  const ty = (v) => TY1 - TP * K.clamp(v, 0, YMAX);
+  const gy = (v) => GY1 - PY * K.clamp(v, 0, YMAX);
+  const svg = el('scene'), art = el('art');
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  function S_(tag, attrs, text, into) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; (into || art).appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const tx = (x, y, s, cls, anchor, extra) => S_('text', Object.assign({ class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, extra || {}), s);
+  function flow(x1, y1, x2, y2, wd, off) {
+    if (wd < 0.4 || Math.abs(x2 - x1) + Math.abs(y2 - y1) < 1) return;
+    const n = ln('flow', x1, y1, x2, y2);
+    n.setAttribute('stroke-width', r1(wd)); n.setAttribute('stroke-dashoffset', off);
+  }
+  function fanIcon(ang, bop) {
+    S_('circle', { class: 'fan', cx: FX, cy: FY, r: 10 });
+    const g = S_('g', { transform: 'rotate(' + r1(ang) + ' ' + FX + ' ' + FY + ')' });
+    [0, 120, 240].forEach((a) => S_('ellipse', { class: 'blade', cx: FX, cy: FY - 5, rx: 2.6, ry: 4.6, transform: 'rotate(' + a + ' ' + FX + ' ' + FY + ')' }, null, g));
+    if (bop > 0.01) ln('block', FX - 9, FY + 9, FX + 9, FY - 9).setAttribute('opacity', r2(bop));
+  }
+  // A trace up to time tmax (from tmin), cut where it leaves the top of the graph.
+  function trace(run, gx, key, cls, tmax, tmin, op) {
+    const out = [], P = run.pts;
+    let exit = null;
+    const push = (q) => { out.push(r1(gx(q.t)) + ',' + r1(gy(q[key]))); };
+    const from = tmin || 0;
+    for (let k = 0; k < P.length; k++) {
+      let q = P[k];
+      if (q.t < from - 1e-9) continue;
+      if (q.t > tmax + 1e-9) { const a = P[k - 1]; if (a && a.t < tmax) q = stateAt(run, tmax); else break; }
+      if (q[key] > YMAX) {
+        const a = out.length ? P[k - 1] : null;
+        if (a && a[key] < YMAX) { const f = (YMAX - a[key]) / (q[key] - a[key]), t = a.t + (q.t - a.t) * f; exit = [gx(t), gy(YMAX)]; out.push(r1(exit[0]) + ',' + r1(exit[1])); }
+        break;
+      }
+      push(q);
+      if (q.t >= tmax - 1e-9) break;
+    }
+    if (out.length > 1) { const n = S_('polyline', { class: cls, points: out.join(' ') }); if (op != null && op < 1) n.setAttribute('opacity', r2(op)); }
+    return exit;
+  }
+
+  function paint() {
+    const w = W, i = at(), d = STEPS[i], st = S[i];
+    art.textContent = '';
+    const run = w.run, q = now(w), I = curAt(w), rOn = relayOn(w.prot), sOn = thermOn(w.prot), c = w.fan ? 0.5 : 1;
+    const off = r1(-(w.time * 26) % 20);
+    // ---- the current, and the taps it feeds ----
+    ln('wire', 10, 20, rOn ? TAPR : TAPW, 20);
+    ln('wire', TAPW, 20, TAPW, 27);
+    if (rOn) ln('wire', TAPR, 20, TAPR, 27);
+    tx(10, 13, 'current ' + (hid(d, st, 'amps') ? '?' : fmtA(I * IFL) + NB + 'A'), 'tl', 'start');
+    if (I > 0) tx(TAPW + 13, 33, 'heat in × ' + fmtH(I * I), 'tm', 'start');
+    // ---- the winding's store ----
+    const yw = ty(q.th);
+    if (I > 0) flow(TAPW, 27, TAPW, yw, Math.min(16, 3 * I * I), off);
+    S_('rect', { class: 'heat', x: WX0 + 1, y: r1(yw), width: WX1 - WX0 - 2, height: r1(Math.max(0, TY1 - 1 - yw)) });
+    ln('sw', WX0 + 1, yw, WX1 - 1, yw);
+    if (sOn) ln('ss', WX0 + 5, ty(q.s), WX1 - 5, ty(q.s)).setAttribute('opacity', r2(w.thop));
+    S_('path', { class: 'tank', d: 'M' + WX0 + ' ' + TY0 + 'V' + TY1 + 'H' + WX1 + 'V' + TY0 });
+    ln('lim', WX0 - 6, ty(1), WX1 + 6, ty(1));
+    tx(WX0 - 8, ty(1) + 4.5, 'limit', 'tw', 'end');
+    flow(WX1, FY, FX - 11, FY, Math.min(14, 3 * q.th * c / K8), off);
+    fanIcon(w.fang, w.fan ? w.fbop : 0);
+    tx(85, 144, 'winding', 'tl');
+    if (w.lock) tx(85, 158, 'rotor locked', 'tw', 'middle', w.lkop < 1 ? { opacity: r2(w.lkop) } : null);
+    if (!w.fan || w.fbop < 0.99) tx(FX, 144, 'fan', 'tm', 'middle', w.fan ? { opacity: r2(1 - w.fbop) } : null);
+    if (w.fan && w.fbop > 0.01) tx(FX, 144, 'fan blocked', 'tw', 'middle', w.fbop < 1 ? { opacity: r2(w.fbop) } : null);
+    // ---- the relay's store ----
+    if (rOn) {
+      const yr = ty(q.r);
+      if (I > 0) flow(TAPR, 27, TAPR, yr, Math.min(10, 2 * I * I), off);
+      S_('rect', { class: 'heat', x: RX0 + 1, y: r1(yr), width: RX1 - RX0 - 2, height: r1(Math.max(0, TY1 - 1 - yr)) });
+      ln('srs', RX0 + 1, yr, RX1 - 1, yr);
+      S_('path', { class: 'tank', d: 'M' + RX0 + ' ' + TY0 + 'V' + TY1 + 'H' + RX1 + 'V' + TY0 });
+      ln('lim', RX0 - 6, ty(1), RX1 + 6, ty(1));
+      tx(RX1 + 8, ty(1) + 4.5, 'trip', 'tw', 'start');
+      flow(RX1, FY, 282, FY, Math.min(10, 2 * q.r / K8), off);
+      tx(240, 144, 'relay', 'tl');
+      tx(240, 158, 'class ' + w.cls, 'tm');
+    } else tx(240, 90, 'no relay fitted', 'tm');
+
+    // ---- the graph: both levels against time ----
+    const span = run ? run.span : 30, gx = (t) => GX0 + (GX1 - GX0) * t / span;
+    ln('ax', GX0, GY0 - 4, GX0, GY1); ln('ax', GX0, GY1, GX1, GY1);
+    [0, 0.5, 1, 1.5].forEach((v) => { ln('ax', GX0 - 4, gy(v), GX0, gy(v)); tx(GX0 - 7, gy(v) + 4.5, String(pct(v)), 'tm', 'end'); });
+    tx(4, 178, '% of limit', 'tm', 'start');
+    const stp = TICK[span] || span / 3, secsAxis = span <= 120;
+    for (let t = 0; t <= span + 1e-9; t += stp) {
+      ln('ax', gx(t), GY1, gx(t), GY1 + 4);
+      const v = secsAxis ? t : t / 60, last = t > span - stp / 2;
+      tx(gx(t), GY1 + 16, String(Math.round(v)) + (last ? NB + (secsAxis ? 's' : 'min') : ''), 'tm');
+    }
+    ln('lim', GX0, gy(1), GX1, gy(1));
+    tx(GX1 + 4, gy(1) + 4.5, 'limit', 'tw', 'start');
+    const T = run && run.trip && !run.trip.carried && w.p >= run.trip.t - 1e-9 ? run.trip : null;
+    const showReset = rOn && isTripped(w) && tripWho(w) === 'relay' && !weldedOn(w) && !hid(d, st, 'reset');
+    if (showReset) { ln('rst', run && run.trip && !run.trip.carried ? gx(run.trip.t) : GX0, gy(RESET), GX1, gy(RESET)); tx(GX1 + 4, gy(RESET) + 4.5, 'reset', 'tm', 'start'); }
+    const items = [];
+    const add = (op, it) => { if (op > 0.01) items.push(Object.assign({ op: r2(op) }, it)); };
+    // The faint run: the same start on another class.
+    if (w.grun && w.gop > 0.01) {
+      trace(w.grun, gx, 'th', 'gw', span, 0, w.gop);
+      trace(w.grun, gx, 'r', 'gr', span, 0, w.gop);
+      const G = w.grun.trip && !w.grun.trip.carried ? w.grun.trip : null;
+      if (G) {
+        S_('circle', { class: 'gdot', cx: r1(gx(G.t)), cy: r1(gy(1)), r: 4, opacity: r2(w.gop) });
+        add(w.gop, { x: gx(G.t), y: gy(1) - 14, text: 'class ' + w.ghost.cls + ' trips ' + fmtT(G.t), class: 'tm' });
+        if (w.grun.inp.start) {
+          const gth = stateAt(w.grun, G.t).th;
+          S_('circle', { class: 'gdot', cx: r1(gx(G.t)), cy: r1(gy(gth)), r: 3.5, opacity: r2(w.gop) });
+          add(w.gop, { x: gx(G.t) + 6, y: gy(gth) + 16, text: 'winding ' + pct(gth) + '%', class: 'tm' });
+        }
+      }
+    }
+    let exit = null;
+    if (run) {
+      if (w.urun && T && w.p > T.t) {
+        trace(w.urun, gx, 'th', 'gw', w.p, T.t, 1);
+        const uc = w.urun.cross;
+        if (uc != null && w.p >= uc) { S_('circle', { class: 'gdot', cx: r1(gx(uc)), cy: r1(gy(1)), r: 4 }); add(1, { x: gx(uc), y: gy(1) + 16, text: 'unprotected, line ' + fmtCross(uc), class: 'tm' }); }
+      }
+      exit = trace(run, gx, 'th', 'sw', w.p);
+      if (rOn) trace(run, gx, 'r', 'sr', w.p);
+      if (sOn) trace(run, gx, 's', 'ss', w.p, 0, w.thop);
+      if (moving(w)) {
+        S_('circle', { class: 'pen', cx: r1(gx(w.p)), cy: r1(gy(q.th)), r: 3.5 });
+        if (rOn) S_('circle', { class: 'pen r', cx: r1(gx(w.p)), cy: r1(gy(q.r)), r: 3.5 });
+      }
+      // The winding meets its line (when nothing trips first).
+      if (run.cross != null && w.p >= run.cross && (!run.trip || run.trip.carried || run.cross <= run.trip.t)) {
+        S_('circle', { class: 'ring', cx: r1(gx(run.cross)), cy: r1(gy(1)), r: 4.5 });
+        add(1, { x: gx(run.cross), y: gy(1) - 14, text: 'reaches line ' + fmtCross(run.cross), class: 'tw' });
+      }
+      if (T) {
+        S_('circle', { class: 'dot', cx: r1(gx(T.t)), cy: r1(gy(1)), r: 4.5 });
+        add(1, { x: gx(T.t), y: gy(1) - 14, text: (w.grun ? 'class ' + w.cls : T.who === 'relay' ? 'relay' : 'thermistor') + ' trips ' + fmtT(T.t), class: 'tw' });
+        if (!w.grun && (!run.inp.lock || T.who === 'therm')) {
+          const th = stateAt(run, T.t).th;
+          S_('circle', { class: 'pen', cx: r1(gx(T.t)), cy: r1(gy(th)), r: 3.5 });
+          add(1, { x: gx(T.t) + 6, y: gy(th) + 16, text: 'winding ' + pct(th) + '%', class: 'tn' });
+        }
+        if (T.who === 'relay' && run.back != null && w.p >= run.back && showReset) {
+          S_('circle', { class: 'gdot', cx: r1(gx(run.back)), cy: r1(gy(RESET)), r: 3.5 });
+          add(1, { x: gx(run.back), y: gy(RESET) + 16, text: 'below 80% after ' + fmtT(run.back - T.t), class: 'tm' });
+        }
+      }
+      // A heavy start: the end of the run-up, and where the relay's store stands then.
+      if (run.inp.start && !run.inp.stopped && w.p >= RUNUP && !(T && T.t < RUNUP)) {
+        ln('up', gx(RUNUP), GY1, gx(RUNUP), GY0);
+        add(1, { x: gx(RUNUP), y: GY0 + 6, text: 'up to speed', class: 'tc' });
+        if (rOn) {
+          const rv = stateAt(run, RUNUP).r;
+          S_('circle', { class: 'pen r', cx: r1(gx(RUNUP)), cy: r1(gy(rv)), r: 3.5 });
+          add(1, { x: gx(RUNUP) + 6, y: gy(rv) + 16, text: 'relay ' + pct(rv) + '%', class: 'tc' });
+        }
+      }
+      if (exit) add(1, { x: exit[0], y: exit[1] + 14, text: 'off the scale', class: 'tw' });
+    } else {
+      S_('circle', { class: 'pen', cx: GX0, cy: r1(gy(q.th)), r: 3.5 });
+      if (rOn) S_('circle', { class: 'pen r', cx: GX0, cy: r1(gy(q.r)), r: 3.5 });
+    }
+    // ---- the key ----
+    const key = (x, cls, s, op) => { const a = ln(cls, x, 367.5, x + 22, 367.5), b = tx(x + 27, 372, s, 'tm', 'start'); if (op != null && op < 1) { a.setAttribute('opacity', r2(op)); b.setAttribute('opacity', r2(op)); } };
+    key(10, 'sw', 'winding');
+    let kx = 104;
+    if (rOn) { key(kx, 'sr', 'relay'); kx += 82; }
+    if (sOn) key(kx, 'ss', 'thermistor', w.thop);
+    const lg = S_('g', {});
+    const made = K.labels(lg, items.map((it) => { const o = Object.assign({}, it); delete o.op; return o; }), { avoid: art });
+    items.forEach((it, k) => { if (made[k] && it.op < 1) made[k].setAttribute('opacity', it.op); });
+    svg.setAttribute('aria-label', describe(w));
+  }
+  function describe(w) {
+    const q = now(w), rOn = relayOn(w.prot);
+    let s = 'Top: the winding drawn as a tank of heat, filled by the current and drained by its ' + (w.fan ? 'blocked fan' : 'fan') + ', with its red limit line. ';
+    s += rOn ? 'Beside it, the relay’s small tank with its trip line. ' : 'No relay is fitted. ';
+    s += 'Below: their levels against time, with the red line at 100%. ';
+    s += q.th > 1 ? 'The winding is past its limit.' : 'The winding is below its limit.';
+    if (isTripped(w)) s += ' The ' + (tripWho(w) === 'relay' ? 'relay' : 'thermistor') + ' has tripped.';
+    return s;
+  }
+
+  // The line under the picture: one short line on what is happening now (the banner speaks for a trip).
+  function sayNow() {
+    const w = W, I = curAt(w), c = w.fan ? 0.5 : 1, q = now(w);
+    if (isTripped(w)) return '';
+    if (I === 0) return q.th < 0.005 ? 'Stopped, and both stores are cold.' : 'Stopped, so both stores drain.';
+    if (w.lock) return 'Locked rotor: 300 A, so 36 times the heat.';
+    if (w.run && w.run.inp.start && w.p < RUNUP) return 'Running up: 300 A, so 36 times the heat.';
+    const ws = pct(K8 * I * I / c);
+    const to = ws > 160 ? 'far past its line.' : ws + '% of its limit.';
+    return (w.fan ? 'Fan blocked: the winding heads for ' : 'At ' + fmtA(I * IFL) + ' A, the winding heads for ') + to;
+  }
+  function bannerText(w) {
+    if (w.msg) return w.msg;
+    if (!isTripped(w)) return '';
+    const name = tripWho(w) === 'relay' ? 'relay' : 'thermistor';
+    if (weldedOn(w)) return 'The relay tripped at ' + fmtT(w.run.trip.t) + ', yet the current still flows.';
+    return w.run && !w.run.trip.carried ? 'The ' + name + ' tripped at ' + fmtT(w.run.trip.t) + ', so the current stopped.' : 'The ' + name + ' has tripped, so the motor is stopped.';
+  }
+  // ================= layout =================
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st), w = W;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    const showOn = !finished && !held && !!d.show;
+    let anyB = false;
+    BTN.forEach((b) => { const on = showOn && (d.btn || []).indexOf(b[0]) >= 0; b[1].el.hidden = !on; anyB = anyB || on; });
+    el('tools').hidden = !anyB;
+    let any = false;
+    IDS.forEach((id) => { const on = ctlOn(d, id); CTL[id].el.hidden = !on; any = any || on; });
+    el('switches').hidden = !any;
+    replayBtn.el.hidden = !showOn || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const ban = el('banner'), bt = bannerText(w);
+    write(ban, bt); ban.hidden = !bt;
+    const say = el('say'), sayText = showOn ? sayNow() : '';
+    write(say, sayText); say.hidden = !sayText;
+    const q = now(w);
+    RW.set(Math.round(q.th * 100));
+    RR.el.hidden = !relayOn(w.prot);
+    RR.set(Math.round(q.r * 100));
+    RT.set(w.run ? w.p : 0);
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.' + (d.note ? ' ' + d.note : '');
+      else if (st.res === 'shown') said = 'Here is the working.' + (d.note ? ' ' + d.note : '');
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sol;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { syncCtl(); layout(i); paint(); }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = at(), d = STEPS[i];
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    IDS.forEach((id) => {
+      if (same(p[id], pushed[id])) return;
+      if (ctlOn(d, id)) { userAct(); applyCtl(id, p[id]); pushed[id] = p[id]; }
+      else CTL[id].set(pushed[id], true);
+    });
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet() && !held) finish(W);
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const B = (th, r, s, trip) => ({ th, r, s: s == null ? th : s, trip: trip || null });
+  const RATED = B(0.8, 0.8), COLD = B(0, 0, 0);
+  const R = (base, o) => { const inp = Object.assign({ load: 1, fan: false, lock: false, start: false, stopped: false, prot: 'none', cls: '10' }, o); return runOf(base, inp, spanOf(base, inp)); };
+  const endShow = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.script); return finish(w); };
+  const endAfter = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.after); return finish(w); };
+  const r1d = (v) => Math.round(v * 10) / 10;
+
+  K.check('The trip class is the maximum tripping time in seconds from a cold state at 7.2 times the setting current: from cold at 7.2 times, classes 10A and 10 trip at 10 s, class 20 at 20 s and class 30 at 30 s', () =>
+    ['10A', '10', '20', '30'].every((c) => { const r = R(COLD, { load: 7.2, prot: 'relay', cls: c }); return !!r.trip && Math.abs(r.trip.t - CLASSN[c]) < 0.01; }),
+  { source: SRC_CLASS });
+  K.check('The setting current is the rated current of the motor, with no tripping at 1.05 times and tripping at 1.2 times in less than 2 hours: at 1.05 times the relay’s store settles at 88% and never trips; at 1.2 times class 10 trips at 5.7 min and class 30 at 17.2 min', () => {
+    const a = R(RATED, { load: 1.05, prot: 'relay' }), b = R(RATED, { load: 1.2, prot: 'relay' }), c = R(RATED, { load: 1.2, prot: 'relay', cls: '30' });
+    return !a.trip && pct(K8 * 1.05 * 1.05) === 88 && Math.abs(stateAt(a, a.span).r - 0.882) < 0.002 && r1d(b.trip.t / 60) === 5.7 && c.trip.t < 7200 && r1d(c.trip.t / 60) === 17.2;
+  }, { source: SRC_SET });
+  K.check('Starting current is typically six times a motor’s rated full-load current: the heavy fan’s run-up and the locked rotor are drawn at 6 × 50 = 300 A, and the fan falls back to 50 A once up to speed', () => {
+    const w = world({}); w.start = true; go(w); w.p = 10; const a = curAt(w) * IFL; w.p = 25; const b = curAt(w) * IFL;
+    const v = world({}); v.lock = true; go(v); v.p = 1;
+    return a === 300 && b === 50 && curAt(v) * IFL === 300 && ISTART * IFL === 300;
+  }, { source: SRC_KOHLER });
+  K.check('The motor current flows through the bimetal tripping elements and heats them: the relay’s store fills from the current alone, so with the fan blocked at rated current it stays at 80% while the winding heads for 160% and reaches its line at 17 min', () => {
+    const a = R(RATED, { fan: true, prot: 'relay' });
+    return !a.trip && a.pts.every((q) => Math.abs(q.r - 0.8) < 1e-9) && pct(K8 / 0.5) === 160 && Math.round(a.cross / 60) === 17;
+  }, { source: SRC_BIM });
+  K.check('An overload relay protects against a running over current that would cause overheating: at 1.2 times rated, classes 10, 20 and 30 each trip before the winding reaches its line', () =>
+    ['10', '20', '30'].every((c) => { const r = R(RATED, { load: 1.2, prot: 'relay', cls: c }); return !!r.trip && r.trip.who === 'relay' && stateAt(r, r.trip.t).th < 1 && r.cross == null; }),
+  { source: SRC_SIEM });
+  K.check('The winding: from cold at rated current it is within 1% of 80% after 5 × 30 = 150 min; at 1.2 times it heads for 115% and reaches its line at 25 min; at 1.1 times it settles at 97%; the relay’s time constants are 410, 819 and 1229 s', () => {
+    const a = R(COLD, {}), b = R(RATED, { load: 1.2 }), c = R(RATED, { load: 1.1 });
+    return a.span === 9000 && stateAt(a, 9000).th >= 0.99 * K8 && stateAt(a, 8000).th < 0.99 * K8 && pct(K8 * 1.44) === 115 && Math.round(b.cross / 60) === 25 &&
+      pct(stateAt(c, c.span).th) === 97 && ['10', '20', '30'].map((x) => Math.round(tauR(x))).join(',') === '410,819,1229';
+  });
+  K.check('Starts and stalls: class 10 trips the 20 s fan start at 14.5 s with the winding at 23%; class 20 lets it through with its store at 69%, and trips at 29 s at 6 times from cold; the whole start takes the winding from 0 to 32% cold and from 80% to 111% hot, where class 20 trips at 5.9 s; on a locked rotor the winding reaches its line at 12.9 s, class 10 trips at 2.9 s and class 30 at 8.8 s, three times as long', () => {
+    const s10 = R(COLD, { start: true, prot: 'relay' }), s20 = R(COLD, { start: true, prot: 'relay', cls: '20' }), six = R(COLD, { load: 6, prot: 'relay', cls: '20' });
+    const c0 = R(COLD, { start: true }), h0 = R(RATED, { start: true }), h20 = R(RATED, { start: true, prot: 'relay', cls: '20' });
+    const l10 = R(RATED, { lock: true, prot: 'relay' }), l30 = R(RATED, { lock: true, prot: 'relay', cls: '30' }), ln0 = R(RATED, { lock: true });
+    return r1d(s10.trip.t) === 14.5 && pct(stateAt(s10, s10.trip.t).th) === 23 && !s20.trip && pct(stateAt(s20, RUNUP).r) === 69 && Math.round(six.trip.t) === 29 &&
+      pct(stateAt(c0, RUNUP).th) === 32 && pct(stateAt(h0, RUNUP).th) === 111 && r1d(h20.trip.t) === 5.9 &&
+      r1d(ln0.cross) === 12.9 && r1d(l10.trip.t) === 2.9 && r1d(l30.trip.t) === 8.8 && Math.round(l30.trip.t / l10.trip.t) === 3;
+  });
+  K.check('Heat the current cannot see: with the fan blocked and both fitted, the thermistor trips at 17.6 min; the thermistor alone on a locked rotor trips at 28 s with the winding at 123%; class 10 falls below 80% 91 s after a trip; at 1.2 times class 10 trips with the winding at 86%', () => {
+    const f = R(RATED, { fan: true, prot: 'both' }), t = R(RATED, { lock: true, prot: 'therm' }), b = R(RATED, { load: 1.2, prot: 'relay' });
+    return f.trip.who === 'therm' && r1d(f.trip.t / 60) === 17.6 && t.trip.who === 'therm' && Math.round(t.trip.t) === 28 && pct(stateAt(t, t.trip.t).th) === 123 &&
+      Math.round(b.back - b.trip.t) === 91 && pct(stateAt(b, b.trip.t).th) === 86;
+  });
+  K.check('Welded tips: the relay shows tripped at 5.7 min at 1.2 times rated, yet 60 A still flows and the winding keeps heating', () => {
+    const w = world(STEPS[idx('Tripped, yet running')]);
+    return isTripped(w) && r1d(w.run.trip.t / 60) === 5.7 && curAt(w) * IFL === 60 && stateAt(w.run, w.run.span).th > stateAt(w.run, w.run.trip.t).th;
+  });
+  K.check('A higher class always trips later, at every overload from 1.2 to 7.2 times, and class 10A is drawn as class 10', () =>
+    [1.2, 2, 4, 6, 7.2].every((x) => {
+      const t = ['10A', '10', '20', '30'].map((c) => R(RATED, { load: x, prot: 'relay', cls: c }).trip.t);
+      return t[0] === t[1] && t[1] < t[2] && t[2] < t[3];
+    }));
+  K.check('The typed answers come from the lesson’s figures: 5 × 30 = 150 min; 0.8 × 1.21 = 97%; 50 A in delta; 7.2 × 32 = 230.4 A; and each slip is the mistake its hint names', () => {
+    const T = (name) => STEPS[idx(name)], sv = (name) => T(name).slips.map((s) => s.value).join(',');
+    return T('Recall: the heat store').answer === 5 * 30 && sv('Recall: the heat store') === [30, 3 * 30].join(',') &&
+      T('At 1.1 times').answer === pct(K8 * 1.21) && T('At 1.1 times').accept[0] === r1d(K8 * 1.21 * 100) && sv('At 1.1 times') === [pct(K8 * 1.1), pct(1.21)].join(',') &&
+      T('Setting the relay').answer === IFL && sv('Setting the relay') === [Math.round(IFL / Math.sqrt(3)), 1.2 * IFL].join(',') &&
+      T('The class test').answer === r1d(7.2 * 32) && sv('The class test') === [20 * 32, 6 * 32].join(',');
+  });
+  K.check('Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle moves before Check, and each after-play ends on its answer', () => {
+    const timed = STEPS.every((d) => { if (!d.show) return true; const w = world(d); queueScript(w, d.script); finish(w); return d.dur <= 5 && w.time <= d.dur + 0.05; });
+    const afterTimed = STEPS.every((d) => { if (d.show || !d.after || !d.after.length) return true; const w = world(d); queueScript(w, d.after); finish(w); return w.time <= 5; });
+    const before = STEPS.every((d) => d.show || settledW(world(d)));
+    const e1 = endShow('Past the line'), e3 = endShow('The relay'), e5 = endShow('Trip class'), e7 = endShow('A heavy start'), e9 = endShow('A locked rotor'), e12 = endShow('The thermistor');
+    const ends = e1.load === 1.2 && e1.run.span === 2400 && Math.round(e1.run.cross / 60) === 25 && e1.p === 2400 &&
+      !!e3.run.trip && r1d(e3.run.trip.t / 60) === 5.7 &&
+      e5.cls === '30' && Math.abs(e5.run.trip.t - 30) < 0.02 && Math.abs(e5.grun.trip.t - 10) < 0.02 &&
+      e7.cls === '20' && !e7.run.trip && r1d(e7.grun.trip.t) === 14.5 && pct(stateAt(e7.run, RUNUP).r) === 69 &&
+      e9.lock && r1d(e9.run.trip.t) === 8.8 && r1d(e9.grun.trip.t) === 2.9 && !!e9.urun && r1d(e9.urun.cross) === 12.9 &&
+      e12.fan && e12.prot === 'both' && e12.run.trip.who === 'therm' && r1d(e12.run.trip.t / 60) === 17.6 && e12.run.pts.every((q) => Math.abs(q.r - 0.8) < 1e-9 || q.t > e12.run.trip.t);
+    const a0 = endAfter('Recall: the heat store'), a8 = endAfter('Trips on every start'), a10 = endAfter('A quick pump'), a13 = endAfter('Thermistor alone'), a14 = endAfter('Reset refused');
+    const after = a0.run.span === 9000 && a8.cls === '20' && !a8.run.trip && r1d(a8.grun.trip.t) === 14.5 && a10.cls === '10' && r1d(a10.run.trip.t) === 2.9 &&
+      a13.run.trip.who === 'therm' && Math.round(a13.run.trip.t) === 28 && a14.p === a14.run.span && Math.round(a14.run.back - a14.run.trip.t) === 91;
+    return timed && afterTimed && before && ends && after;
+  });
+
+  K.ready();
+</script>

@@ -1,0 +1,584 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Motor starting, control and protection
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i6 "Overload: heat, not current" — Set an overload relay, which estimates winding heat from current, to the motor's rated current, choosing a trip class, its trip time, longer than the start. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i7 Motor protection relays: a lost phase, unbalance, a stall and an earth fault — A motor protection relay tells a lost phase, unbalance, a stall and an earth fault apart by the pattern of the three line currents.
+- i8 Stopping and braking: where the energy goes — Choose each way to stop a motor by where the load's stored energy goes: into friction, the rotor, a resistor or back to the supply.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Differences between trip classes - ID: 30587022 - Industry Support Siemens — https://support.industry.siemens.com/cs/document/30587022/differences-between-trip-classes?dti=0&lc=en-WW
+    "an overload relay protects against a running over current that would cause overheating of the protected equipment eventually leading to damage."
+[R2] Motor overload protection Index — https://library.e.abb.com/public/bb5eba9f124140bfb381a571281416a2/1SXU000023C0202_RevA_02%20Motor%20overload%20protection.pdf?x-sign=f%2BzwRqesvs6aT71yoWFaXrTEv%2FizVH7%2FjKB76jSFuXJB6iVG52nsLe7tdNPDpsKX
+    "The motor current flows through the bimetal tripping elements and heats them directly and indirectly. In case of an overload (over current), the bimetal elements bend as a result of the heating."
+[R3] CONTACTORS AND OVERLOAD RELAYS — https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf
+    "the setting current is the rated current of the motor and not the tripping current (no tripping at 1.05 × In, tripping at 1.2 × In shall occur in less than 2 hours; In = setting current)."
+[R4] CONTACTORS AND OVERLOAD RELAYS - ABB — https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf?x-sign=9g6m1sqNbjIXmg2T3WyjIPZvizwAHsZTGn7ykPcYKBsKdf7IluORZLlElTP7YFlY
+    "The trip class indicates the maximum tripping time from a cold state. The tripping class according to IEC 60947-4-1 indicates the maximum tripping time in seconds under specified test conditions at 7.2 times the setting current"
+[R5] Starting Combinations — https://library.e.abb.com/public/15e87a4a627c26d2c1256f0800219d52/1SBC009500R1002.pdf
+    "On starting, the motor has to overcome the resistive torque and inertia of the driven machine."
+[R6] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance — https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf
+    "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+[R7] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance — https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf
+    "When the voltage drops, inrush current is also proportionally reduced so that starting kVA is reduced as the square of the voltage dip. A 30 percent voltage dip reduces starting kVA by about 50 percent"
+[R8] Softstarter Handbook — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "The torque of the motor will drop with the square of the voltage"
+[R9] CONTACTORS AND OVERLOAD RELAYS — https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf
+    "Usually between six to eight times the rated current (for IE2 motors), but it can be more than 10 times the rated current."
+[R10] Softstarter Handbook — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "A small motor, e.g. ≤ 30 kW, normally has a value of between 1.5 and 2.5 times the rated torque"
+[R11] Softstarter Handbook — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "Re- ally big motors have a tendency to have a very low starting torque, sometimes even lower than the rated torque. It is not pos- sible to start such a motor fully loaded, not even at DOL start."
+[R12] SOFTSTARTER HANDBOOK - ABB — https://library.e.abb.com/public/2985284834bcff7fc1256f3a00274038/1SFC132002M0201.pdf
+    "When starting up pumps and fans for example, the load torque is low at the beginning of the start and increases with the square of the speed."
+[R13] Technical guide No. 7 Dimensioning of a drive system - ABB — https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf
+    "A constant torque load type is typical when fixed volumes are being handled. For example screw compressors, feeders and conveyors are typical constant torque applications. Torque is constant and the power is linearly proportional to the speed."
+[R14] Marine Electrical, Practice [PDF] [3vmjghkekobg] — https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg
+    "the initial starting current when switched direct-on-line (d.o.l. starting) is between six and seven times full load current, but it can be as high as eight times."
+Notes (claims, and the sources that support them):
+- An overload relay protects against a running over-current that would overheat the motor and conductors, while a breaker or fuse handles short circuits. [R1]
+- In a thermal overload relay the motor current heats bimetal elements, which bend and change the contacts' switching position. [R2]
+- The relay's setting current is the motor's rated current, not its trip current. [R3]
+- The trip class gives the maximum tripping time in seconds at 7.2 times the setting current, from a cold start. [R4]
+- On starting, the motor must overcome the load's resistive torque and the inertia of the driven machine. [R5]  (from an idea this one builds on)
+- Starting current is typically about six times full-load current and stays high until the motor reaches roughly 75 percent of rated speed. [R6]  (from an idea this one builds on)
+- A voltage dip cuts starting kVA as the square of the dip; a 30 percent dip cuts it by about 50 percent. [R7]  (from an idea this one builds on)
+- A motor's torque falls with the square of the voltage applied to it. [R8]  (from an idea this one builds on)
+- Starting current is usually six to eight times rated current, but it can be more than ten times. [R9]  (from an idea this one builds on)
+- A small motor, up to about 30 kW, normally gives 1.5 to 2.5 times its rated torque at standstill. [R10]  (from an idea this one builds on)
+- Very big motors can give less than their rated torque at standstill, so they cannot start fully loaded, even direct on line. [R11]  (from an idea this one builds on)
+- A pump or fan needs little torque at the start, and its torque rises with the square of the speed. [R12]  (from an idea this one builds on)
+- Conveyors are constant-torque loads: the torque they need is the same at every speed. [R13]  (from an idea this one builds on)
+- A motor started direct on line draws six to seven times its full-load current at first, and up to eight times in some cases. [R14]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i6",
+ "title": "Overload: heat, not current",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the winding's trace climb past the red insulation line while the relay's dashed trace stays level, because the current has not changed, when you block the cooling fan at rated current.",
+  "title": "The heat store",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Sixteen small screens on one picture. On the left is the winding as a tank of heat, as in Heat and fluids lesson 2. A tap fills it with copper heat. A drain empties it through the motor's cooling, drawn as a fan. Beside it is the relay's own small tank, filled by the same current. On the right is a graph of both against time. The winding's level is a solid trace, as a share of its limit, with the limit drawn as a red insulation line at 100%. The relay's level is a dashed trace, as a share of its trip point. So the relay trips when its dashed trace reaches the same line. A dotted trace shows the thermistor when one is fitted. All of it sketches lesson 3's example 30 kW motor, 50 A at full load.\n\nThe rules it draws. The load is the current as a multiple of the rated current. Copper heat goes as the current squared, so the heat in is the load squared. Heat out grows with how hot the winding is. So the winding settles where the two balance, at 0.8 × load² of its limit. At rated current that is 80%, an example value. So the line is the steady level of 1.12 times rated current. It gets there along Newton's curve, with a time constant of 30 minutes, also an example. Blocking the fan halves the cooling. That doubles the steady rise, and the time constant too, since that is the heat capacity times the thermal resistance.\n\nThe relay's tank follows the same rule, 0.8 × load², with no fan to block, since it knows only the current. Its time constant is set by the trip class, so that from cold at 7.2 times the setting it reaches its trip point at the class's number of seconds. That gives 410 s for class 10, 819 s for class 20 and 1229 s for class 30. Class 10A has the same 10 s limit as class 10, so it is drawn the same. The smaller tank fills faster, so on an overload the dashed trace reaches the line first. When it does, the relay trips, the current stops, and both tanks drain, each with its own time constant. Reset works only once the dashed trace is back below 80%. The thermistor reads the winding's level 20 s behind it, an example lag for the heat to reach the sensor. It trips when its reading reaches the line.\n\nThe picture has a Load slider, from 1.0 to 7.2 times rated in steps of 0.05, opening at 1.0. A Trip class choice of 10A, 10, 20 or 30 opens on 10. A Protection choice of none, relay, thermistor or both opens on none. Two switches, Fan blocked and Rotor locked, open off. A locked rotor draws 6 times rated, 300 A. Three buttons: Start heavy fan draws 6 times rated for a 20 s run-up, then rated current. Reset resets the relay, and Cold empties both tanks. Otherwise each screen opens with the motor long run at rated current, both tanks settled. The clock runs fast on long runs, and the time axis rescales from seconds to hours. Readouts show the winding's level, the relay's level and the time. A red banner names what tripped. On a phone the readouts and buttons wrap onto two rows, so no word splits.\n\nScreen 1, do, a typed answer. “Remember the winding as a heat store. Say its time constant is 30 minutes. You start it on a steady load. After how many minutes has it all but settled?” Answer: 150 min. Slips: 30 min, hint “That is one time constant. It is only 63% of the way there.”; 90 min, hint “Three time constants get it 95% of the way. Settling takes about five.”. Why: “It takes about five time constants to settle within 1%. 5 × 30 = 150 min. A start that lasts seconds barely touches a store this slow.”\n\nScreen 2, show. The words: “The tap fills the winding with copper heat, which goes as the current squared. The fan drains heat faster the hotter the winding gets. So the winding settles where the two balance. At rated current it settles at 80% of its line. Drag the load to 1.2 times. The heat in becomes 1.2 × 1.2 = 1.44 times. So the winding heads for 115%, past the line. It reaches the line in 25 minutes.” Read: “At 1.2 times rated current the heat in is 1.44 times, so the winding creeps past its line in 25 minutes.” Still: load 1.2, no protection, 40 minutes on, the solid trace past the line.\n\nScreen 3, do, a typed answer. “The load is 1.1 times rated. Where does the winding settle, as a % of its limit?” Answer: 97 %. Also accepted: 96.8 %. Slips: 88 %, hint “That scales the heat with the current. Heat goes as its square: 1.1 × 1.1 = 1.21.”; 121 %, hint “That is the heat in. At rated current the winding settles at 80%, so take 1.21 times that.”. Why: “1.1 × 1.1 = 1.21 times the heat. 0.8 × 1.21 = 0.968, so 97%. In this example it sits just under the line, though the current is 10% over.”\n\nScreen 4, show. The words: “A thermal overload relay passes the motor current through bimetal strips. The current heats them, so they bend and trip a contact. So the relay is a small heat store of its own, filled by the same current squared. Its dashed trace is that store. Set it to the motor's rated current. At 1.05 times its trace settles at 88%, so it does not trip here. At 1.2 times it trips in 5.7 minutes, with the winding at 86%.” Read: “At 1.2 times rated the relay reaches its trip point in 5.7 minutes, before the winding reaches its line.” Still: relay, class 10, load 1.2, tripped at 5.7 minutes.\n\nScreen 5, do, a typed answer. “An example plate reads 440 V star, 50 A, and 254 V delta, 87 A. The motor is connected in star on a 440 V board. Where do you set the relay, in A?” Answer: 50 A. Slips: 87 A, hint “That is the delta current, for a 254 V supply. Your board is 440 V.”; 60 A, hint “That adds 20%. Set the rated current. The relay already trips a little above it.”. Why: “The relay is set to the rated current for the connection in use. In star on 440 V that is 50 A. It must not trip at 1.05 × 50 = 52.5 A. It must trip within 2 hours at 1.2 × 50 = 60 A.”\n\nScreen 6, show. The words: “The trip class says how fast the relay's store fills. Its number is the most seconds it may take to trip from cold at 7.2 times its setting. For the 50 A motor that is 360 A. Press Cold and drag the load to 7.2. Class 10 trips by 10 s. Switch to class 30 and it takes 30 s. A higher class is a slower store.” Read: “From cold at 7.2 times, 360 A, class 10 trips at 10 s and class 30 at 30 s.” Still: class 30 at 7.2 from cold, tripped at 30 s, the class 10 run faint behind it.\n\nScreen 7, do, a typed answer. “A motor's full-load current is 32 A, and its relay is class 20. At what current must it trip within 20 s from cold, in A?” Answer: 230.4 A. Slips: 640 A, hint “The 20 is seconds. The test current is 7.2 times the setting.”; 192 A, hint “That is six times, a typical start. The class test is at 7.2 times.”. Why: “The class test is at 7.2 times the setting. 7.2 × 32 = 230.4 A. Class 20 must trip within 20 s at that current, from cold.”\n\nScreen 8, show. The words: “Press Cold, then Start heavy fan on class 10. The fan draws 6 times rated for 20 s while it runs up. At 6 times the heat in is 36 times. The relay's small store fills fast and trips at 14.5 s, before the fan is up to speed. Yet the winding has reached only 32%. Switch to class 20 and start again. The start passes, with the dashed trace near 69% at its end.” Read: “Class 10 trips the 20 s fan start at 14.5 s with the winding at 32%. Class 20 lets it through.” Still: the class 20 start finished from cold, the class 10 run faint, tripped at 14.5 s.\n\nScreen 9, do. “A fan takes 20 s to run up, and its class 10 relay trips on every start. What do you change?” Choices: “Fit a class 20 relay” (right); “Turn the dial up to 1.5 times rated”; “Fit a class 10A relay”. Hint for the second: “The dial is the rated current. Turned up, the relay no longer trips on a running overload of 1.4 times.” Hint for the third: “Class 10A has the same 10 s limit as class 10.” Why: “The start lasts longer than class 10 allows. Class 20 trips at 29 s here, so the 20 s start passes. The dial stays at the rated current, so a running overload still trips it.”\n\nScreen 10, show. The words: “Lock the rotor while the motor runs at rated current. It draws 6 times rated, 300 A. The winding reaches its line in 12.9 s. Class 10 trips at 2.9 s. Class 30 trips at 8.8 s, much closer to the line. So a higher class is not safer. It only buys time for a start. Choose the lowest class that lets your start through.” Read: “On a locked rotor, class 10 trips at 2.9 s and class 30 at 8.8 s, against the winding's 12.9 s.” Still: class 30, rotor locked, tripped at 8.8 s, the class 10 run faint.\n\nScreen 11, do. “A pump reaches speed in 3 s. Which trip class do you choose?” Choices: “Class 10” (right); “Class 20”; “Class 30”. Hint for the second: “Any class lets a 3 s start through. Class 10 trips sooner on a stall.” Hint for the third: “Class 30 lets a stall heat the winding three times as long as class 10 here.” Why: “A 3 s start passes any class. Class 10 trips soonest on a stall, so it leaves the winding the most margin.”\n\nScreen 12, do. “The relay alone protects the motor at rated current. Something blocks its cooling fan. What does the relay do?” Choices: “Nothing, as its current has not changed” (right); “It trips, because the winding heats”; “It trips slowly, as on an overload”. Hint for the second: “The relay knows only the current. Is the current any higher?” Hint for the third: “Its store fills from the current, and the current is still rated.” Why: “The relay's copy fills from current alone. A blocked fan changes the winding's cooling, not its current. So the dashed trace stays at 80%.”\n\nScreen 13, show. The words: “Switch Fan blocked on. The winding's drain shrinks to half. It now heads for 160% and crosses its line in 17 minutes. The dashed trace sits at 80% the whole time. The relay cannot see the extra heat. Set Protection to both. The thermistor sits in the winding and reads its temperature. It trips just past the line.” Read: “With the fan blocked at rated current, the winding crosses its line in 17 minutes. The relay stays at 80%, but the thermistor trips.” Still: fan blocked, protection both, the thermistor trip near 17.6 minutes.\n\nScreen 14, do. “Set Protection to the thermistor alone, and lock the rotor. What happens?” Choices: “It trips late, with the winding past its line” (right); “It trips at 2.9 s, as class 10 did”; “It never trips”. Hint for the second: “The thermistor reads temperature, not current. It waits for the heat to reach it.” Hint for the third: “The winding does pass the line, and the sensor follows it.” Why: “The winding passes its line at 12.9 s. The sensor follows 20 s behind and trips at 28 s, with the winding at 123%. So the two are fitted together. The relay acts fast on current, and the thermistor sees heat the relay cannot.”\n\nScreen 15, do. “The relay tripped a minute ago. You press Reset and nothing happens. Why?” Choices: “The relay's store has not cooled yet” (right); “The relay is faulty”; “Reset only works with the motor running”. Hint for the second: “Watch the dashed trace. It must fall first.” Hint for the third: “The motor stopped when it tripped. Reset needs the store cool, not the motor running.” Why: “The bimetal stays bent until it cools. Class 10 needs 91 s here to fall back below 80%. That stops a hot motor being restarted on a full store.”\n\nScreen 16, do. “An overload relay shows tripped, yet the motor runs on. What is the likeliest cause?” Choices: “The contactor's tips have welded, or the trip contact is bridged” (right); “The relay is set too high”; “The overload is beyond the relay's range”. Hint for the second: “A relay set too high would not have tripped at all.” Hint for the third: “It has tripped. Its job ends at opening its contact.” Why: “An overload relay does not break the motor current itself. It opens a contact in the contactor's coil circuit. If the motor runs on, that circuit did not open, or the contactor did not drop out.”\n\nThe 30 kW motor, its 50 A full-load current, the 80% level at rated current, the 30 minute time constant, the 20 s fan start, the 20 s sensor lag and the dual-voltage plate are example values.",
+  "ignores": "Each tank is one heat store with one time constant. A real winding heats unevenly, with hot spots, and a real relay follows its maker's curves. Each class is drawn at its slowest allowed trip, so 10A and 10 look the same, though 10A may trip sooner. A start is drawn at 6 times rated for its whole run-up, though the current falls as the motor nears speed. A stopped motor is drawn cooling as fast as a running one, though with its fan still it cools more slowly. The clock runs fast on long runs. A real thermal relay also allows for the temperature around itself, which this one ignores.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 16 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Load, times rated (opening)",
+    "value": 1,
+    "kind": "control"
+   },
+   {
+    "label": "Load slider step, times rated",
+    "value": 0.05,
+    "kind": "control"
+   },
+   {
+    "label": "Load, times rated (highest)",
+    "value": 7.2,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Trip class (opening)",
+    "value": 10,
+    "kind": "control"
+   },
+   {
+    "label": "Trip class, other choices",
+    "value": 20,
+    "kind": "control"
+   },
+   {
+    "label": "Trip class, slowest choice",
+    "value": 30,
+    "kind": "control"
+   },
+   {
+    "label": "Motor rating, kW (example, from lesson 3)",
+    "value": 30,
+    "kind": "assumed"
+   },
+   {
+    "label": "Full-load current, A (example)",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Starting current, times full-load",
+    "value": 6,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Locked-rotor current, 6 × 50, A",
+    "value": 300,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding level at rated current, % of limit (example)",
+    "value": 80,
+    "kind": "assumed"
+   },
+   {
+    "label": "Steady level at the line, times rated current",
+    "value": 1.12,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding time constant, minutes (example)",
+    "value": 30,
+    "kind": "assumed"
+   },
+   {
+    "label": "Cooling with the fan blocked, share of normal (example)",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay time constant, class 10, s",
+    "value": 410,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay time constant, class 20, s",
+    "value": 819,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay time constant, class 30, s",
+    "value": 1229,
+    "kind": "computed"
+   },
+   {
+    "label": "Reset allowed below, % of trip point (example)",
+    "value": 80,
+    "kind": "assumed"
+   },
+   {
+    "label": "Thermistor lag, s (example)",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Fan run-up at 6 times rated, s (example)",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Settling, time constants",
+    "value": 5,
+    "kind": "constant"
+   },
+   {
+    "label": "Settled within, %",
+    "value": 1,
+    "kind": "constant"
+   },
+   {
+    "label": "Settling time, 5 × 30, minutes",
+    "value": 150,
+    "kind": "computed"
+   },
+   {
+    "label": "Share of the way after one time constant, %",
+    "value": 63,
+    "kind": "constant"
+   },
+   {
+    "label": "Slip, three time constants, minutes",
+    "value": 90,
+    "kind": "computed"
+   },
+   {
+    "label": "Share of the way after three time constants, %",
+    "value": 95,
+    "kind": "computed"
+   },
+   {
+    "label": "Load in the overload demonstration, times rated",
+    "value": 1.2,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Heat at 1.2 times, 1.2 × 1.2",
+    "value": 1.44,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding steady level at 1.2 times, %",
+    "value": 115,
+    "kind": "computed"
+   },
+   {
+    "label": "Time for the winding to reach its line at 1.2 times, minutes",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "Still, minutes on at 1.2 times",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load in the typed puzzle, times rated",
+    "value": 1.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Heat at 1.1 times, 1.1 × 1.1",
+    "value": 1.21,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding steady level at 1.1 times, %",
+    "value": 97,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding steady level at 1.1 times, unrounded, %",
+    "value": 96.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 0.8 × 1.1, %",
+    "value": 88,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, heat in at 1.1 times, %",
+    "value": 121,
+    "kind": "computed"
+   },
+   {
+    "label": "No-trip current, times the setting",
+    "value": 1.05,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Must trip within, hours, at 1.2 times",
+    "value": 2,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Relay steady level at 1.05 times, %",
+    "value": 88,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay trip at 1.2 times, class 10, minutes",
+    "value": 5.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay trip at 1.2 times, class 10, rounded, minutes",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding level at the class 10 trip at 1.2 times, %",
+    "value": 86,
+    "kind": "computed"
+   },
+   {
+    "label": "Example plate, star voltage, V",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example plate, star current, A",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example plate, delta voltage, 440 ÷ √3, V",
+    "value": 254,
+    "kind": "computed"
+   },
+   {
+    "label": "Example plate, delta current, 50 × √3, A",
+    "value": 87,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 1.2 × 50, A",
+    "value": 60,
+    "kind": "computed"
+   },
+   {
+    "label": "No-trip current, 1.05 × 50, A",
+    "value": 52.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Class test current, times the setting",
+    "value": 7.2,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Class test current, 7.2 × 50, A",
+    "value": 360,
+    "kind": "computed"
+   },
+   {
+    "label": "Class 10 trip from cold at 7.2 times, s",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Class 30 trip from cold at 7.2 times, s",
+    "value": 30,
+    "kind": "computed"
+   },
+   {
+    "label": "Puzzle full-load current, A (example)",
+    "value": 32,
+    "kind": "assumed"
+   },
+   {
+    "label": "Class test current, 7.2 × 32, A",
+    "value": 230.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 20 × 32, A",
+    "value": 640,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 6 × 32, A",
+    "value": 192,
+    "kind": "computed"
+   },
+   {
+    "label": "Heat at 6 times, 6 × 6",
+    "value": 36,
+    "kind": "computed"
+   },
+   {
+    "label": "Class 10 trip on the fan start, s",
+    "value": 14.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding level at 14.5 s, %",
+    "value": 32,
+    "kind": "computed"
+   },
+   {
+    "label": "Class 20 relay level at the end of the start, %",
+    "value": 69,
+    "kind": "computed"
+   },
+   {
+    "label": "Class 20 trip at 6 times from cold, s",
+    "value": 29,
+    "kind": "computed"
+   },
+   {
+    "label": "Dial turned up, times rated (a slip)",
+    "value": 1.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Running overload missed, times rated",
+    "value": 1.4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Winding reaches its line on a locked rotor, s",
+    "value": 12.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Class 10 trip on a locked rotor, s",
+    "value": 2.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Class 30 trip on a locked rotor, s",
+    "value": 8.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Pump run-up, s (example)",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Class 30 against class 10 on a stall, times as long",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding steady level with the fan blocked, %",
+    "value": 160,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan blocked, winding reaches its line, minutes",
+    "value": 17,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan blocked, thermistor trips, minutes",
+    "value": 17.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Thermistor alone on a locked rotor, trip, s",
+    "value": 28,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding level at the thermistor's locked-rotor trip, %",
+    "value": 123,
+    "kind": "computed"
+   },
+   {
+    "label": "Class 10 relay cools below 80%, s",
+    "value": 91,
+    "kind": "computed"
+   },
+   {
+    "label": "Copper heat at 1.2 times, % more",
+    "value": 44,
+    "kind": "computed"
+   },
+   {
+    "label": "Copper heat at 1.1 times, % more",
+    "value": 21,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan start, class 20 margin, s",
+    "value": 9,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A plain overload relay does not measure the winding's heat. It works it out from the current, with a small heat store of its own that the current fills. So you set it to the motor's rated current, and choose a trip class whose trip time is longer than the start. A start then passes, a running overload trips it, and heat that comes without extra current goes unseen.\n\nRemember the winding as a heat store behind its cooling, from Heat and fluids. It warms until heat out equals heat in, along a curve with a time constant of many minutes. Copper heat goes as the current squared. So 1.2 times the current makes 1.44 times the heat, and its rise above the surrounding air settles 44% higher. A big store fills slowly. A start draws about six times full-load current until the motor is near speed.[^2] But it is over in seconds or tens of seconds, far too soon to fill a store that takes many minutes. A running overload of 20% lasts until someone stops it, so the winding creeps past its limit. That is the danger the relay is for, a running over-current that would overheat the motor.[^4] A short circuit is a different job, for the breaker or fuse, which acts at once.\n\nIn a thermal overload relay the motor current heats bimetal strips, and they bend as they heat.[^5] Bent far enough, they trip a contact. So the strips are a small heat store, filled by the same current squared, copying the winding. The copy is made to fill faster than the winding. Chosen well, it trips before the winding reaches its limit. That same speed is why a long start can trip it while the winding is still cool. Set the relay to the motor's rated current, not to the current you want it to trip at.[^3] It must not trip at 1.05 times the setting, and must trip within 2 hours at 1.2 times.[^3] The [[trip class]] sets how fast its store fills. It is the most seconds the relay may take to trip, from cold, at 7.2 times the setting.[^1] On the 50 A motor that test current is 360 A. A higher class rides through a longer start. But it also lets a stalled rotor heat for longer. So choose the lowest class that lets your start through.\n\nThe relay assumes the motor cools as normal. Block the motor's fan, or run it in a hot space, and the winding heats more at the same current. The relay's copy cannot know. A [[thermistor]] sits in the winding and responds to its temperature itself, so it sees that. One way to picture its weakness: heat takes time to reach it, so on a stalled rotor it trips late. That is why the two are fitted together. After a trip, the bimetal stays bent until it cools, so it will not reset at once. That is its [[thermal memory]]. The picture is a simplified model of one example motor, and real relays follow their makers' curves. **An overload relay copies the winding's heat from its current, so set it to the rated current and choose a trip class longer than the start.[^3]**"
+ },
+ "analogy": {
+  "text": "Think of dead reckoning. You work out where you are from speed, heading and time, without looking outside. The relay works out the winding's heat from current and time, without looking inside. Both are good while nothing unmeasured acts. A tidal stream sets you off track, and the plot never shows it. A blocked fan heats the winding, and the relay never shows it. A fix measures where you really are. The thermistor is the fix.",
+  "breaks": "A fix is taken now and then, while a thermistor reads all the time, a little behind the winding. And dead reckoning drifts further the longer you run, while the relay makes the same allowance every time and goes wrong only when the cooling changes."
+ },
+ "practice": {
+  "text": "**Safety first:** isolate and lock off before you open the starter or touch the relay. Find why it tripped before you reset it. On two-wire control a reset can restart the motor at once.\n\n- Read the plate for the connection on your board, and set the dial to that rated current.\n- Time a start with a clamp meter, from Start until the current falls to its running value.\n- Read each class's trip time at your starting current off the maker's curve, from hot as well as cold.\n- Choose the lowest class whose trip time is well above your start.\n- Check the relay's trip contact is in the contactor's coil circuit, and that a trip drops the contactor.\n- After a trip, measure all three currents and look at the fan, the air path and the load before you reset.\n- Where the cooling can fail or the space runs hot, fit a thermistor as well, and wire both to trip.\n\n**Rule of thumb:** heat goes as the current squared. 10% over makes 21% more heat, and 20% over makes 44% more.\n\n**Worked example:** lesson 3's 30 kW motor has a 50 A full-load current, so set the dial to 50 A. The class test is 7.2 × 50 = 360 A. Say it drives a heavy fan that runs up for 20 s at about 300 A. In the picture, class 10 trips at 14.5 s, before the fan is up to speed. Class 20 trips at 29 s, so the start passes with 9 s to spare. Class 30 passes too, but lets a stalled rotor heat three times as long as class 10. So choose class 20. On a real job, read those times off the maker's curve.\n\n**At sea:** in a hot machinery space the winding runs closer to its limit at the same current. The relay does not know the space is hot. A clogged air path does the same.\n\n**Common mistakes**\n- Setting the dial to the current you want it to trip at. Set the rated current, and the relay trips a little above it.\n- Adding a margin on top of the rated current. It stacks a second margin on the relay's own.\n- Turning the dial up to stop the trips. Find what is heating the winding instead.\n- Taking a higher class as safer. It lets a stall run longer.\n- Using the other voltage's current from a dual-voltage plate.\n- Expecting the overload relay to clear a short circuit. That is the breaker's or fuse's job, which Switchboards, distribution and protection takes up.\n- Resetting at once. The bimetal must cool first.\n- Ignoring a relay that shows tripped while the motor runs on. Its contact is out of the coil circuit or bridged, or the contactor's tips have welded."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "CONTACTORS AND OVERLOAD RELAYS - ABB",
+   "url": "https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf?x-sign=9g6m1sqNbjIXmg2T3WyjIPZvizwAHsZTGn7ykPcYKBsKdf7IluORZLlElTP7YFlY",
+   "quote": "The trip class indicates the maximum tripping time from a cold state. The tripping class according to IEC 60947-4-1 indicates the maximum tripping time in seconds under specified test conditions at 7.2 times the setting current"
+  },
+  {
+   "n": 2,
+   "title": "Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance",
+   "url": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf",
+   "quote": "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+  },
+  {
+   "n": 3,
+   "title": "CONTACTORS AND OVERLOAD RELAYS",
+   "url": "https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf",
+   "quote": "the setting current is the rated current of the motor and not the tripping current (no tripping at 1.05 × In, tripping at 1.2 × In shall occur in less than 2 hours; In = setting current)."
+  },
+  {
+   "n": 4,
+   "title": "Differences between trip classes - ID: 30587022 - Industry Support Siemens",
+   "url": "https://support.industry.siemens.com/cs/document/30587022/differences-between-trip-classes?dti=0&lc=en-WW",
+   "quote": "an overload relay protects against a running over current that would cause overheating of the protected equipment eventually leading to damage."
+  },
+  {
+   "n": 5,
+   "title": "Motor overload protection Index",
+   "url": "https://library.e.abb.com/public/bb5eba9f124140bfb381a571281416a2/1SXU000023C0202_RevA_02%20Motor%20overload%20protection.pdf?x-sign=f%2BzwRqesvs6aT71yoWFaXrTEv%2FizVH7%2FjKB76jSFuXJB6iVG52nsLe7tdNPDpsKX",
+   "quote": "The motor current flows through the bimetal tripping elements and heats them directly and indirectly. In case of an overload (over current), the bimetal elements bend as a result of the heating."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

@@ -1,0 +1,471 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Motor starting, control and protection
+Idea: Why starting current matters: the torque gap and the dip (A motor speeds up only while its torque exceeds the load's, and its starting current dips the supply, cutting that torque as the voltage squared.)
+Kind: quantity
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the motor's torque curve shrink as the square of the supply voltage, drop below a loaded conveyor's line and stall the dot in red, when you drag the supply voltage down.
+Title (the app shows it above the frame, so do not repeat it): The torque gap
+The rule (the app shows it just above the frame, under "What you're looking at"): Fifteen short screens share one graph. The top graph is torque against speed. The speed axis runs from standstill to 1800 rev/min. That is the synchronous speed of a four-pole motor on a 60 Hz supply. The torque axis runs from 0 to about 420 N m. The motor's curve starts at 324 N m at standstill. It rises to a peak of about 405 N m near 1650 rev/min. Then it falls steeply to zero at 1800. On the way down it passes 162 N m at 1770 rev/min, its rated point. The load's curve sits under it. A switch picks the load. Pump: its torque starts near zero and rises as the square of the speed. It reaches 162 N m at 1770 rev/min. Loaded conveyor: a level line at 162 N m from standstill. The gap between the two curves is shaded. That gap is the net torque. Each curve carries its name at its end: motor, pump or conveyor. The gap is labelled net torque. Both curves are a sketch of one example motor and load.
+
+Below it is a second graph on the same speed axis. It shows the current, in multiples of full-load current. It starts at six times full-load. It stays high and nearly level until about 1350 rev/min, which is 75% of speed. Then it falls to full-load at 1770 rev/min.
+
+The picture has its own Start button and two sliders. Supply voltage runs from 50% to 100% in steps of 1%. It opens at 100%. It scales the motor's curve by the voltage squared. It scales the current curve by the voltage. Inertia runs from 1 to 10 kg m² in steps of 0.5. It opens at 2. Press Start and a dot climbs the speed axis on both graphs. At each moment it speeds up by the gap divided by the inertia. So it climbs fast where the gap is wide and slowly where it is narrow. A run-up clock counts until the dot is within 1% of the crossing. The clock is scaled so the opening case reads 1.5 s. That case is the pump at full voltage with 2 kg m². Inertia changes only the clock. If the gap is zero or less at standstill, the dot never moves. It turns red to show a stall. If the curves cross below about 1350 rev/min, the dot settles there. It turns red too, because the current is still high. Readouts show the supply voltage, the torque left, the clock, and the current in multiples of full-load. The torque-left readout shows its working, such as 0.70 × 0.70 = 0.49. The first 0.70 is the field's share. The second is the rotor current's share. Each follows the voltage. On a phone the readouts and the buttons wrap onto two rows.
+
+Screen 1, show. The words: “This graph is torque against speed. The tall curve is what the motor gives at each speed. The rising curve is what a pump needs. The shaded gap between them is the net torque. Press Start. The dot climbs fast where the gap is wide and slows where it narrows.” Read: “The tall curve is the motor's torque at each speed. The rising curve is the pump's. The gap between them is the net torque. The dot climbs fastest where the gap is widest.” Still: started, the dot near 900 rev/min.
+
+Screen 2, do, a typed answer, a recall. “Still there? At one moment the gap is 50 N m. The motor and pump together have an inertia of 2 kg m². How fast is the speed rising, in rad/s²?” Answer: 25 rad/s². Slips: 100 rad/s², hint “That is torque times inertia. Divide the net torque by the inertia.”; 0.04 rad/s², hint “That is inertia over torque. Turn it the other way up.” Why: “Angular acceleration is net torque divided by inertia. 50 ÷ 2 = 25 rad/s². Only the gap counts, not the motor's whole torque.” A right answer says “Still there.”
+
+Screen 3, show. The words: “Where the curves cross, the gap closes. No net torque is left, so the speed stops rising. That crossing is where the motor runs, just below synchronous speed. The clock stops at 1.5 s. Now the inertia slider goes from 2 to 4 kg m². The curves do not move. The dot climbs the same path at half the pace. The clock reads 3.0 s.” Read: “The motor settles where the curves cross. Doubling the inertia leaves both curves alone. So it ends at the same speed, but the run-up takes twice as long.” Still: inertia 4 kg m², the run finished, the clock at 3.0 s.
+
+Screen 4, do, a typed answer. “At 2 kg m² this start takes 1.5 s. Now the inertia rises to 5 kg m². Neither curve changes. How long does the run-up take now, in seconds, to two decimal places?” Answer: 3.75 s. Slips: 1.5 s, hint “The curves did not move, but the same gap now has more inertia to push.”; 0.6 s, hint “More inertia picks up speed more slowly, not faster. Multiply by 5 ÷ 2.” Why: “Each stretch of speed takes time in proportion to the inertia. 1.5 × 5 ÷ 2 = 3.75 s. The crossing has not moved, so it ends at the same speed.”
+
+Screen 5, show. The words: “The lower graph is the current. At standstill it is six to seven times full-load current, sometimes eight. It stays high until about 75% of speed, then falls. So run-up time is time at high current. A long run-up heats the winding. The current also flows through the cables and the generator. Their impedance drops volts, so the board's voltage dips. It is the same dip you saw on a generator set.” Read: “The current starts at six to seven times full-load and stays high until about 75% of speed. A long run-up is a long time at high current. That current drops volts in the cables and the generator, so the board's voltage dips.” Still: the dot at 1350 rev/min, where the current starts to fall.
+
+Screen 6, do. “A big pump motor starts on a board. Other motors on that board are already running. What happens to their torque while it runs up?” Choices: “It falls as the square of the board's voltage” (right); “Nothing, because the dip stays with the starting motor”; “It falls in step with the board's voltage”. Hint for the second: “They share the board. The board's voltage is what every motor on it gets.” Hint for the third: “That is how the current falls. Torque falls faster.” Why: “The dip is at the board, so every motor on it gets the lower voltage. Each one's torque falls as the square of that voltage. Each slows a little until its torque meets its load again.”
+
+Screen 7, show. The words: “Now the supply slider drops to 70%. That is a 30% dip. The current curve shrinks in step, to 70%. The torque curve shrinks much more, to 49%. Torque is the field pushing on the rotor's current. The lower voltage weakens the field. The weaker field induces less current in the rotor. Both fall to 70%, and 0.7 × 0.7 = 0.49. So torque falls as the square of the voltage.” Read: “At 70% voltage the current falls to 70%, but the torque falls to 49%. The field and the rotor's current each fall with the voltage. So their product falls as its square.” Still: supply voltage 70%, the pump selected.
+
+Screen 8, do, a typed answer. “A big start dips the board by 20%. What share of its full-voltage torque does the motor have left, in per cent?” Answer: 64%. Slips: 80%, hint “That is how the current falls. Torque falls as the square of the voltage.”; 20%, hint “That is the dip itself. Square what is left: 0.8 × 0.8.”; 36%, hint “That is the torque lost. The question asks what is left.” Why: “80% of the voltage gives 0.8 × 0.8 = 0.64 of the torque. A 20% dip costs over a third of the torque.”
+
+Screen 9, show. The words: “The load switch now picks a loaded conveyor. It needs the same torque at every speed. So its line is level. It needs 162 N m, this motor's rated torque. Say the motor gives twice that at standstill, 324 N m. At full voltage the dot climbs. Now the supply drops to 70%. The motor's 324 N m shrinks to 159 N m. That is below the conveyor's 162. There is no gap at standstill. The dot never moves and turns red.” Read: “A loaded conveyor needs 162 N m at every speed. At 70% voltage the motor gives only 159 N m at standstill. There is no gap, so it stalls.” Still: conveyor, supply 70%, Start pressed, the dot red at standstill.
+
+Screen 10, do, a typed answer. “The conveyor needs 162 N m. At full voltage the motor gives 324 N m at standstill. What is the lowest supply voltage that still gets the conveyor moving? Give it to the nearest whole per cent.” Answer: 71%. Also accepted: 70.7%. Slips: 50%, hint “Torque goes as the square. Half the torque needs the square root of a half.”; 25%, hint “That squares a half. You want the voltage whose square is a half.”; 70%, hint “At 70% the motor gives 159 N m, just short. Take the square root of 162 ÷ 324.” Why: “The motor needs 162 ÷ 324 = 0.5 of its torque. Torque goes as the voltage squared. So the voltage must be at least √0.5 = 0.707. That is 71%. Any dip deeper than about 29% stalls it.”
+
+Screen 11, show. The words: “A stalled motor still draws current. At 70% voltage it draws 70% of its standstill current. That is still over four times full-load, with nothing turning. The winding heats fast. Its protection has to take it off. Now the switch goes back to the pump. Its torque starts near zero, so even the shrunken curve clears it. The dot still climbs, but more slowly. The clock runs longer. At 50% the pump's dot creeps up. It settles near 75% of speed, still at high current.” Read: “At 70% voltage the stalled motor still draws over four times full-load current. The pump's torque starts near zero, so it still starts at 70%, only more slowly. At 50% the curves cross part-way up. The motor hangs there at high current.” Still: pump, supply 70%, the run finished, the clock longer than 1.5 s.
+
+Screen 12, do. “Say a motor gives 0.9 times its rated torque at standstill. It drives a conveyor loaded to its full rating. It is started direct on line, at full voltage. What happens?” Choices: “It never moves” (right); “It starts, because direct on line gives the most torque”; “It starts slowly, then speeds up”. Hint for the second: “Full voltage gives its most torque. Is 0.9 times rated enough for this load?” Hint for the third: “Nothing moves while the load needs more torque than the motor gives at standstill.” Why: “At standstill the motor gives 0.9 of its rated torque. The load needs all of it. The gap is below zero, so the shaft stays put. A starter that lowers the voltage would only make it worse.”
+
+Screen 13, show. The words: “So a start can go wrong two ways. Too little gap, and the motor stalls or crawls up at high current. Too much current, and the whole board dips. There are three ways to ease it. Start big motors in turn, so the board recovers between them. Lower the voltage on purpose. That cuts the current, but costs torque as its square. Or lower the frequency with a drive.” Read: “A start fails when the gap is too small or the current dips the board. Three things ease it: starting in turn, lowering the voltage on purpose, or changing the frequency.” Still: false.
+
+Screen 14, do. “A loaded conveyor stalls whenever a big pump starts on the same board. Which change helps the conveyor start?” Choices: “Start the pump and the conveyor at different times” (right); “Add a flywheel to the conveyor”; “Fit a bigger overload relay to the conveyor”. Hint for the second: “Inertia only changes how long the run-up takes. It cannot open a gap where there is none.”; hint for the third: “The overload watches heat. It adds no torque.” Why: “Started apart, the conveyor no longer shares the pump's dip. Its motor keeps far more of its 324 N m, well above the conveyor's 162 N m.”
+
+Screen 15, do, a typed answer. “The same motor gives 324 N m at standstill at full voltage. During its start the board dips by 15%. What torque does it give at standstill now, to the nearest N m?” Answer: 234 N m. Slips: 275 N m, hint “That scales the torque with the voltage. Torque goes as its square.”; 49 N m, hint “That is 15% of the torque. Square what is left: 0.85 × 0.85.” Why: “0.85 × 0.85 = 0.7225. Then 0.7225 × 324 = 234 N m. That is well above the conveyor's 162 N m, so it starts.”
+
+Some screens show an idea and the rest ask you to try it. The 30 kW motor, its starting torque of 2 times rated, the loads and the inertias are all example values.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The curves are a sketch of one example motor and two example loads. The clock's scale is chosen. The motor curve is drawn rising smoothly from standstill to its peak. Many real curves sag a little first, and a start can stick in that sag. The supply voltage is held steady through each start. A real dip is deepest at the first instant and recovers as the current falls. The square rule is drawn exactly. In a real motor, iron saturation makes it close but not exact. Friction is counted in the load's curve. The current curve shows only its size, not its power factor.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 14 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 15 (the stepper): 0 (control)
+- Supply voltage, % (the picture's slider, opening): 100 (control)
+- Supply voltage, deep-dip demonstration, %: 50 (control)
+- Inertia, kg m² (the picture's slider, opening): 2 (control)
+- Synchronous speed, four-pole motor on 60 Hz, rev/min: 1800 (computed)
+- Motor rating, kW (example): 30 (assumed)
+- Rated speed, rev/min (example): 1770 (assumed)
+- Rated speed in rad/s, 1770 × 2π ÷ 60: 185.4 (computed)
+- Rated torque, 30 000 ÷ 185.4, N m: 162 (computed)
+- Standstill torque, times rated (example): 2 (assumed)
+- Standstill torque at full voltage, 2 × 162, N m: 324 (computed)
+- Motor curve peak, N m (sketch): 405 (assumed)
+- Speed at the motor curve's peak, rev/min (sketch): 1650 (assumed)
+- Pump torque at 1770 rev/min, N m (sketch): 162 (assumed)
+- Loaded conveyor torque, N m (example): 162 (assumed)
+- Starting current, times full-load, low end: 6 (constant, source [1])
+- Starting current, times full-load, high end: 7 (constant, source [1])
+- Starting current, times full-load, at most: 8 (constant, source [1])
+- Speed where current starts to fall, % of rated: 75 (constant, source [2])
+- Speed where current starts to fall, rev/min (sketch): 1350 (computed)
+- Recall net torque, N m (example): 50 (assumed)
+- Recall angular acceleration, 50 ÷ 2, rad/s²: 25 (computed)
+- Recall slip, 50 × 2, rad/s²: 100 (computed)
+- Recall slip, 2 ÷ 50, rad/s²: 0.04 (computed)
+- Run-up time, opening case, s (clock scale): 1.5 (assumed)
+- Inertia in the demonstration, kg m²: 4 (control)
+- Run-up time at 4 kg m², s: 3 (computed)
+- Inertia in the puzzle, kg m² (example): 5 (assumed)
+- Run-up time at 5 kg m², 1.5 × 5 ÷ 2, s: 3.75 (computed)
+- Slip, inertia ratio turned over, 1.5 × 2 ÷ 5, s: 0.6 (computed)
+- Voltage dip, % (example): 30 (assumed)
+- Supply voltage in the dip, %: 70 (computed)
+- Torque left in a 30% dip, 0.7², %: 49 (computed)
+- Standstill torque in a 30% dip, 0.49 × 324, N m: 159 (computed)
+- Smaller dip, % (example): 20 (assumed)
+- Torque left in a 20% dip, 0.8², %: 64 (computed)
+- Slip, voltage share for a 20% dip, %: 80 (computed)
+- Slip, torque lost in a 20% dip, %: 36 (computed)
+- Lowest voltage that starts the conveyor, √0.5, %: 71 (computed)
+- Lowest voltage, unrounded, %: 70.7 (computed)
+- Slip, a half not square-rooted, %: 50 (computed)
+- Slip, a half squared, %: 25 (computed)
+- Deepest dip the conveyor survives, %: 29 (computed)
+- Stalled current at 70% voltage, 0.7 × 6, times full-load: 4.2 (computed)
+- Weak motor's standstill torque, times rated (example): 0.9 (assumed)
+- Dip in the last puzzle, % (example): 15 (assumed)
+- Standstill torque in a 15% dip, 0.85² × 324, N m: 234 (computed)
+- Slip, 0.85 × 324, N m: 275 (computed)
+- Slip, 0.15 × 324, N m: 49 (computed)
+- Torque left in a 10% dip, 0.9², % (rule of thumb): 81 (computed)
+- Standstill torque in a 20% dip, 0.64 × 324, N m: 207 (computed)
+- Margin over the conveyor, 207 − 162, N m: 45 (computed)
+- Heater rating, kW (example): 3 (assumed)
+- Heater output at 70% voltage, 0.49 × 3, kW: 1.47 (computed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+A motor speeds up only while it gives more torque than its load needs. To start, it has to overcome both the load's torque and the inertia of the machine on its shaft. Its starting current also dips the supply. That dip cuts its torque as the square of the voltage. So a dip can turn a slow start into no start at all.
+
+Put both torques on one graph against speed. At standstill the motor gives its locked-rotor torque, the torque with the rotor not yet turning. The gap between its curve and the load's is the net torque. Net torque divided by inertia is the angular acceleration, as with any flywheel. So the speed climbs fast where the gap is wide and slowly where it is narrow. Where the curves cross, the gap is zero, and the motor runs at that speed. Inertia sets how long the climb takes, which is the run-up time. It does not change where the climb ends. For most of the climb the motor draws close to its locked-rotor current, the current it draws at standstill. That is six to seven times its full-load current, sometimes eight. It stays high until the motor reaches about 75% of its rated speed. Until then the rotor still slips far behind the field, so the current it induces stays high. So a long run-up means a long time at high current. The winding heats up.
+
+That current flows through the cables and the generator. Each has some impedance. The current drops volts across it, just as…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Marine Electrical, Practice [PDF] [3vmjghkekobg] (https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg): "the initial starting current when switched direct-on-line (d.o.l. starting) is between six and seven times full load current, but it can be as high as eight times."
+[2] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Perf… (https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf): "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+[3] Starting Combinations (https://library.e.abb.com/public/15e87a4a627c26d2c1256f0800219d52/1SBC009500R1002.pdf): "On starting, the motor has to overcome the resistive torque and inertia of the driven machine."
+[4] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Perf… (https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf): "When the voltage drops, inrush current is also proportionally reduced so that starting kVA is reduced as the square of the voltage dip. A 30 percent voltage dip reduces starting kVA by about 50 percent"
+[5] Softstarter Handbook (https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf): "The torque of the motor will drop with the square of the voltage"
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

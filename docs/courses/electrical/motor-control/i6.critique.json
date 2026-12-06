@@ -1,0 +1,36 @@
+{
+  "lesson": "i6",
+  "draft": 1,
+  "checkedAgainst": [
+    "the seven faults (RUNBOOK section 3)",
+    "the recommended shape (docs/research/how-to-teach-pre-built-courses.md)",
+    "brief.md: lesson 6 row, the heat store picture (load 1.0 to 7.2, class 10A/10/20/30, a heavy fan start, a blocked fan, a thermistor, a locked rotor, reset refused) and the lesson 6 misconceptions",
+    "the plain-writing and short-screen rules (Dan, 20 and 21 Oct)",
+    "typed answers (Dan, 28 Oct)"
+  ],
+  "validator": "draft 1 is not valid JSON (a trailing comma after the numbers array). With that comma removed it passes with no hard or soft problems. whatAmILookingAt is 12101 characters, just over the 12000 the app allows elsewhere. SHOW screens run 57 to 78 words.",
+  "faults": [
+    {"fault": "format", "where": "interactive", "finding": "A trailing comma after the numbers array makes the reply unparseable, so the app would reject it outright.", "fix": "Remove the comma."},
+    {"fault": "skipped causal step", "where": "explain para 3", "finding": "It says the strips copy the winding but never says why the copy trips first on an overload, nor why it can trip a long start while the winding is still cool (screen 8). The reader cannot get from 'a copy' to 'choose the class longer than the start'.", "fix": "Add that the relay's store is made to fill faster than the winding's, so chosen well it trips before the winding reaches its limit, and that this is why a long start can trip it while the winding is still cool."},
+    {"fault": "false absolute", "where": "screen 4", "finding": "'At 1.05 times its trace settles at 88%, so it never trips' reads as the real rule, which is only 'no trip within 2 hours'.", "fix": "'so it does not trip here'."},
+    {"fault": "false absolute", "where": "explain para 2", "finding": "'A start ... lasts seconds' is false for a heavy start of 20 s or more, which screen 8 itself shows.", "fix": "'it is over in seconds or tens of seconds, far too soon to fill a store that takes many minutes'."},
+    {"fault": "false absolute", "where": "analogy.breaks", "finding": "'the relay's copy stays close as long as the cooling is normal' is untrue of the picture, where the relay reaches 69% on a start while the winding sits at 32%.", "fix": "Say the relay makes the same allowance every time and goes wrong only when the cooling changes."},
+    {"fault": "unclear wording", "where": "explain para 2; screens 2, 4, 13", "finding": "'settles 44% hotter above the air' muddles temperature with rise. 'about 6 minutes', 'about 25 minutes', 'about 17 minutes' round what the readout shows (5.7, 25, 17). 'The relay cannot see it' has no clear 'it'.", "fix": "'its rise above the surrounding air settles 44% higher'; give 5.7, 25 and 17 minutes as the readout shows them; 'The relay cannot see the extra heat.'"},
+    {"fault": "interactive brief shows only the effect", "where": "interactive.brief", "finding": "None: the brief names the cause (the current has not changed) beside the effect (the winding past its line, the dashed trace level).", "fix": "Keep."},
+    {"fault": "thin research", "where": "screens 9 to 16, explain para 4", "finding": "Only four kept sources cover this idea, plus the starting current from lesson 3. The class choice against a long start (Cballast), the blocked fan and locked-rotor rows (ATEK, Focusens), the thermistor's lag, thermal memory and reset (ABB), the marine 105 to 125% band and the fire pump alarm (Polish Register) are in research-notes.md with checked quotes but not in research.json, so this lesson cannot cite them. Draft 1 already teaches them from the model's own rules, with no source named in the text.", "fix": "Keep teaching them from the model ('one way to picture it' for the thermistor's lag). Flag for the fact-check: add the ATEK table and locked-rotor quote, the Cballast class pair, ABB's thermal memory and blocked-rotor class quotes, and the Focusens inference quote from research-notes.md 4.6 to research.json, and footnote screens 9, 13, 14 and 15 and explain para 4 from them."},
+    {"fault": "misconception not on screen", "where": "explain, screens", "finding": "The brief lists 'the overload covers a short circuit' as a DO screen. Draft 1 has it only as a practice mistake.", "fix": "Add one plain sentence to explain para 2 that a short circuit is the breaker's or fuse's job. A 17th screen would push the lesson further past about 12, so the practice mistake stays as the worked case."},
+    {"fault": "duplicate labels", "where": "numbers", "finding": "Two entries are both labelled 'Winding level at that trip, %' (86 and 123).", "fix": "Name each trip."},
+    {"fault": "length", "where": "whatAmILookingAt", "finding": "12101 characters.", "fix": "Trim the control paragraph and the rules by a few sentences."}
+  ],
+  "shape": {
+    "idea up front": "yes, explain para 1: the relay works out heat from current, so set rated current and a class longer than the start",
+    "rule in words": "yes: heat in goes as the current squared; the winding settles at 0.8 × load² of its limit; the class is the most seconds to trip at 7.2 times from cold",
+    "worked example with real numbers": "yes: 1.2 times gives 1.44 times the heat; the 50 A motor's 360 A class test; the 20 s fan start, class 10 at 14.5 s against class 20 at 29 s",
+    "misconception shown failing": "yes: the dial as the trip current (screen 5's 60 A slip), turning the dial up (screen 9), a higher class as safer (screens 10, 11), the relay seeing every overheating (screens 12, 13), reset at once (screen 15), the relay tripped with the motor running (screen 16), the dual-voltage plate (screen 5)",
+    "analogy with where it breaks": "yes: dead reckoning against a fix",
+    "put it into practice": "yes: safety first, steps, a rule of thumb, a worked example, at sea, the mistakes",
+    "recap he could say back": "yes, the bold takeaway"
+  },
+  "notStaged": "Quotes in research-notes.md 4.6 that this lesson teaches from the model instead of citing: ATEK (PTC sees a failed fan; too slow alone on a locked rotor), Focusens (the relay infers temperature and fails on blocked ventilation), Cballast (class 20 protects less well on a normal start; class 10 trips a heavy start), ABB (thermal memory and recovery time; choose the class so a blocked rotor is protected), PDH (insulation life halves per 10 °C; heat storage lets short overloads pass), Polish Register (105 to 125%; fire pumps on an alarm). The 80% level at rated current, the 30 minute time constant, the halved cooling, the 20 s sensor lag and the reset level are example values, labelled as such.",
+  "verdict": "Rewrite as draft 2 with these fixes."
+}

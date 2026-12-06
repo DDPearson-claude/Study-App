@@ -1,0 +1,876 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption, .lead { max-width: 32rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  .scene text { font-family: var(--k-font); font-size: 13px; }
+  .scene .tl { fill: var(--k-ink); font-weight: 600; }
+  .scene .tm { fill: var(--k-muted); }
+  .scene .tn { fill: var(--k-accent2); font-weight: 700; }
+  .scene .tc { fill: var(--k-accent); font-weight: 700; }
+  .scene .tw { fill: var(--k-warn); font-weight: 700; }
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }
+  .scene .fl { stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 1.5 3.5; stroke-linecap: round; }
+  .scene .vref { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .ref { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .scene .bar.ca { fill: var(--k-cat1); }
+  .scene .bar.cb { fill: var(--k-cat2); }
+  .scene .bar.cc { fill: var(--k-cat3); }
+  .scene .arr { stroke-width: 3; stroke-linecap: round; fill: none; }
+  .scene .arr.ca { stroke: var(--k-cat1); }
+  .scene .arr.cb { stroke: var(--k-cat2); }
+  .scene .arr.cc { stroke: var(--k-cat3); }
+  .scene .head.ca { fill: var(--k-cat1); }
+  .scene .head.cb { fill: var(--k-cat2); }
+  .scene .head.cc { fill: var(--k-cat3); }
+  .scene .gap { stroke: var(--k-warn); stroke-width: 3.5; stroke-linecap: round; }
+  .scene .vbar { fill: var(--k-fill3); stroke: var(--k-muted); stroke-width: 1; }
+  .scene .lamp { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .lamp.ok { fill: var(--k-panel); }
+  .scene .lamp.bad { fill: var(--k-warn); }
+  .scene .dial { fill: none; stroke: var(--k-line); stroke-width: 6; stroke-linecap: round; }
+  .scene .needle { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+  .scene .hub { fill: var(--k-accent2); }
+  .scene .track { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  .scene .tfill { fill: var(--k-accent2); }
+  .scene .hfill { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1; }
+  .scene .xfill { fill: var(--k-warn); }
+  .scene .lim { stroke: var(--k-warn); stroke-width: 2; }
+  .scene .chev { fill: var(--k-warn); }
+  .scene .pip { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }
+  .scene .pip.on { fill: var(--k-accent2); stroke: var(--k-accent2); }
+  #switches .k-seg, #switches .k-seg.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
+  #switches .k-seg button, #switches .k-seg.stack button { white-space: normal; text-align: center; padding-inline: 6px; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; justify-content: flex-start; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .banner { font-weight: 600; line-height: 1.5; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">An example 30 kW motor, 50 A at full load on a 440 V supply: its three line currents as bars and as arrows head to tail, beside its protection relay.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 466" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="k-controls" id="switches"></div>
+    <div class="replay" id="replay"></div>
+    <p class="warn-note banner" id="banner" aria-live="polite" hidden></p>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of one example motor and relay, with steady currents for each fault, not measured data.</p>
+
+<script>
+  // ================= the rule: three line currents, a heat store and six relay elements =================
+  const NB = ' ';
+  const IFL = 50, LRX = 6, ILR = LRX * IFL;        // full-load current (example), A; locked-rotor current, times full load and A
+  const RISE = 2.5, SH = Math.sqrt(3) / 2, LIGHT = 18;   // lost-phase rise (example); two-line share at standstill; light load (puzzle), A
+  const K8 = 0.8, TAUW = 1800;                     // heat at full load, share of the limit; winding time constant, s (examples, lesson 6)
+  const GROW = -Math.log(1 - 1 / (K8 * 7.2 * 7.2)), TAUR = 10 / GROW;   // lesson 6's class 10 copy: 410 s
+  const CUX = 6, EFA = 20, VL = 440, VPH = VL / Math.sqrt(3);          // current unbalance per voltage unbalance (low end); earth fault, A (example)
+  const PL_SHARE = 0.1, PL_T = 2, UB_SET = 25, UB_T = 5, JAM_I = 3 * IFL, JAM_T = 1, STALL_T = 10, STARTS = 3, EF_SET = 5, EF_T = 0.1;   // settings (examples)
+  // Voltage unbalance raises the temperature rise: total = balanced × (1 + 2 × VU² ÷ 100) (DOE).
+  const TRISE = (vu) => 1 + 2 * vu * vu / 100;
+  const TMAX = 2400, THALF = 30, PLAY = 2.8;       // time cursor: 40 min, its first half covers 30 s; seconds of real time per run
+  const SRC1 = 'https://onlinelibrary.wiley.com/doi/10.1155/2022/7423018';
+  const SRC2 = 'https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf';
+  const SRC3 = 'https://www.energy.gov/sites/prod/files/2014/04/f15/eliminate_voltage_unbalanced_motor_systemts7.pdf';
+  const SRC5 = 'https://pdh-pro.com/wp-content/uploads/2018/11/EE-06-929.pdf';
+  const el = (id) => document.getElementById(id);
+  const tOf = (p) => (p <= 500 ? THALF * p / 500 : THALF * Math.pow(TMAX / THALF, (p - 500) / 500));
+  const posOf = (t) => (t <= THALF ? 500 * t / THALF : 500 + 500 * Math.log(t / THALF) / Math.log(TMAX / THALF));
+
+  // The load's currents close a triangle: line A of size a, B and C of size b, at the angles that make them add to zero.
+  // An earth fault current e rides on line A, in step with its load current.
+  function loadVecs(a, b, e) {
+    if (b <= 1e-9) return [[a + e, 0], [0, 0], [0, 0]];
+    const phi = Math.acos(K.clamp(a / (2 * b), -1, 1));
+    return [[a + e, 0], [b * Math.cos(Math.PI - phi), b * Math.sin(Math.PI - phi)], [b * Math.cos(Math.PI + phi), b * Math.sin(Math.PI + phi)]];
+  }
+  function mk(v, start, speed) {
+    const mags = v.map((p) => Math.hypot(p[0], p[1]));
+    const sx = v[0][0] + v[1][0] + v[2][0], sy = v[0][1] + v[1][1] + v[2][1];
+    const max = Math.max(mags[0], mags[1], mags[2]), min = Math.min(mags[0], mags[1], mags[2]), avg = (mags[0] + mags[1] + mags[2]) / 3;
+    // Unbalance: the largest deviation from the average, as a share of the average.
+    const unb = avg > 1e-9 ? 100 * Math.max.apply(null, mags.map((m) => Math.abs(m - avg))) / avg : -1;
+    return { v, mags, sum: Math.hypot(sx, sy), max, min, avg, unb, start, speed };
+  }
+  const ZERO = mk([[0, 0], [0, 0], [0, 0]], false, 0);
+  function faultState(inp) {
+    const L = inp.light ? LIGHT : IFL;
+    let a = L, b = L, e = 0, start = false, speed = 1;
+    if (inp.fault === 'lostRun') { a = 0; b = RISE * L; }
+    else if (inp.fault === 'lostStart') { a = 0; b = SH * ILR; start = true; speed = 0; }
+    else if (inp.fault === 'unb') { const d = CUX * inp.vu / 100; a = L * (1 + d); b = L * (1 - d / 2); }
+    else if (inp.fault === 'jam') { a = b = LRX * L; speed = 0; }
+    else if (inp.fault === 'earth' && inp.sup === 'earthed') e = EFA;
+    return mk(loadVecs(a, b, e), start, speed);
+  }
+  function preState(inp) {
+    const L = inp.light ? LIGHT : IFL;
+    return inp.fault === 'lostStart' ? ZERO : mk(loadVecs(L, L, 0), false, 1);
+  }
+  const ELS = [
+    { key: 'th', name: 'thermal', who: 'The thermal element' },
+    { key: 'pl', name: 'phase loss', who: 'The phase loss element' },
+    { key: 'ub', name: 'unbalance', who: 'The unbalance element' },
+    { key: 'jam', name: 'stall or jam', who: 'The stall or jam element' },
+    { key: 'st', name: 'starts', who: 'The starts element' },
+    { key: 'ef', name: 'earth fault', who: 'The earth fault element' },
+  ];
+  const enabled = (prot, key) => prot === 'full' || (prot === 'overload' && key === 'th');
+  // Each timer element: its delay when its condition holds, or null.
+  function timerDelay(F, key) {
+    if (key === 'pl') return F.max > 0 && F.min < PL_SHARE * F.max ? PL_T : null;
+    if (key === 'ub') return F.unb > UB_SET ? UB_T : null;
+    if (key === 'jam') return F.start ? (F.max >= JAM_I ? STALL_T : null) : (F.max > JAM_I ? JAM_T : null);
+    if (key === 'ef') return F.sum > EF_SET ? EF_T : null;
+    return null;
+  }
+  const RUNS = new Map();
+  // One run: the fault starts at 0. The thermal copy moves toward 0.8 × (I ÷ 50)² of the highest line along Newton's curve;
+  // so does the winding's heat, except on voltage unbalance, where it heads for 0.8 × (1 + 2 × VU² ÷ 100).
+  // The first element to fill trips; then the currents stop and both stores drain.
+  function runOf(inp) {
+    const key = [inp.fault, inp.prot, inp.sup, inp.vu, inp.light].join('|');
+    if (RUNS.has(key)) return RUNS.get(key);
+    const P = preState(inp), F = faultState(inp), L = inp.light ? LIGHT : IFL;
+    const h0 = inp.fault === 'lostStart' ? 0 : K8 * (L / IFL) * (L / IFL);
+    const hss = K8 * (F.max / IFL) * (F.max / IFL);
+    const hw = inp.fault === 'unb' ? K8 * (L / IFL) * (L / IFL) * TRISE(inp.vu) : hss;
+    let trip = null;
+    const consider = (who, t) => { if (t != null && t <= TMAX && (!trip || t < trip.t)) trip = { who, t }; };
+    if (enabled(inp.prot, 'th') && hss > 1 && h0 < 1) consider('th', TAUR * Math.log((hss - h0) / (hss - 1)));
+    ['pl', 'ub', 'jam', 'ef'].forEach((k) => { if (enabled(inp.prot, k)) consider(k, timerDelay(F, k)); });
+    const c0 = hw > 1 && h0 < 1 ? TAUW * Math.log((hw - h0) / (hw - 1)) : null;
+    const run = { inp, P, F, h0, hss, hw, trip, cross: c0 != null && c0 <= TMAX && (!trip || c0 <= trip.t) ? c0 : null };
+    if (RUNS.size > 300) RUNS.clear();
+    RUNS.set(key, run);
+    return run;
+  }
+  function stateAt(run, t) {
+    if (t <= 0) return { cur: run.P, h: run.h0, r: run.h0, fills: {}, starts: 0, tripped: false, on: true, speed: run.P.speed };
+    const tt = run.trip ? run.trip.t : Infinity, on = t <= tt + 1e-9, te = Math.min(t, tt);
+    const relax = (tau, hs) => (t <= tt ? hs + (run.h0 - hs) * Math.exp(-t / tau)
+      : (hs + (run.h0 - hs) * Math.exp(-tt / tau)) * Math.exp(-(t - tt) / tau));
+    const h = relax(TAUW, run.hw), r = relax(TAUR, run.hss), fills = {}, prot = run.inp.prot;
+    fills.th = enabled(prot, 'th') ? Math.min(1, r) : 0;
+    ['pl', 'ub', 'jam', 'ef'].forEach((k) => { const d = timerDelay(run.F, k); fills[k] = enabled(prot, k) && d ? Math.min(1, te / d) : 0; });
+    return { cur: on ? run.F : ZERO, h, r, fills, starts: run.F.start ? 1 : 0, tripped: !!run.trip && t >= tt - 1e-9, on, speed: on ? run.F.speed : 0 };
+  }
+  const zoomOf = (run) => { const m = Math.max(run.F.max, run.P.max); return m <= 75 ? 80 : m <= 130 ? 140 : 320; };
+  function firstEvent(run) { return run.trip ? run.trip.t : run.cross != null ? run.cross : TMAX; }
+
+  // ================= the picture's state =================
+  function world(d) {
+    const a = (d && d.a) || {};
+    const w = { fault: a.fault || 'healthy', prot: a.prot || 'full', sup: a.sup || 'earthed', vu: a.vu || 0, light: !!a.light,
+      ht: a.ht == null ? 1 : a.ht, t: 0, goal: null, rate: 0, Q: [], tw: [], time: 0, rest: 1, dv: null, dz: 80, dsp: 0 };
+    const T = tgt(w);
+    w.dv = T.v.map((p) => p.slice()); w.dz = T.z; w.dsp = T.sp;
+    return w;
+  }
+  const inpOf = (w) => ({ fault: w.fault, prot: w.prot, sup: w.sup, vu: w.vu, light: w.light });
+  const runW = (w) => runOf(inpOf(w));
+  function tgt(w) { const run = runW(w), q = stateAt(run, w.t); return { v: q.cur.v, z: zoomOf(run), sp: q.speed }; }
+  function startPlay(w, T) { const end = T != null ? T : firstEvent(runW(w)); w.t = 0; w.goal = end; w.rate = end / PLAY; w.rest = 0; }
+  function tween(w, key, to, dur) { w.tw = w.tw.filter((x) => x.key !== key); if (w[key] !== to) w.tw.push({ key, from: w[key], to, dur, p: 0 }); }
+  // Script steps.
+  const setF = (f, extra) => (w) => { w.fault = f; Object.assign(w, extra || {}); w.t = 0; w.goal = null; w.ht = 1; };
+  const play = (w) => startPlay(w, null);
+  const playTo = (T) => (w) => startPlay(w, T);
+  const assemble = (dur) => (w) => tween(w, 'ht', 1, dur);
+
+  function queueScript(w, list) { w.Q = (list || []).map((e) => ({ at: e[0], fn: e[1] })).sort((a, b) => a.at - b.at); }
+  // The drawing follows the rule smoothly: the arrows, the scale and the speed needle ease toward it.
+  function smooth(w, dt) {
+    const T = tgt(w), a = 1 - Math.exp(-dt * 9), b = 1 - Math.exp(-dt * 14), c = 1 - Math.exp(-dt * 4);
+    w.dv = w.dv.map((p, k) => {
+      const x = p[0] + (T.v[k][0] - p[0]) * a, y = p[1] + (T.v[k][1] - p[1]) * a;
+      return Math.abs(x - T.v[k][0]) < 0.05 && Math.abs(y - T.v[k][1]) < 0.05 ? T.v[k].slice() : [x, y];
+    });
+    w.dz = Math.exp(Math.log(w.dz) + (Math.log(T.z) - Math.log(w.dz)) * b);
+    if (Math.abs(w.dz / T.z - 1) < 0.002) w.dz = T.z;
+    w.dsp += (T.sp - w.dsp) * c;
+    if (Math.abs(w.dsp - T.sp) < 0.005) w.dsp = T.sp;
+  }
+  function conv(w) { const T = tgt(w); return w.dz === T.z && w.dsp === T.sp && w.dv.every((p, k) => p[0] === T.v[k][0] && p[1] === T.v[k][1]); }
+  function stepW(w, dt) {
+    w.time += dt;
+    while (w.Q.length && w.Q[0].at <= w.time + 1e-9) w.Q.shift().fn(w);
+    w.tw = w.tw.filter((x) => {
+      x.p = Math.min(1, x.p + dt / x.dur);
+      w[x.key] = x.p >= 1 ? x.to : K.lerp(x.from, x.to, K.ease(x.p));
+      return x.p < 1;
+    });
+    if (w.goal != null) {
+      w.t = Math.min(w.goal, w.t + w.rate * dt);
+      if (w.t >= w.goal - 1e-12) { w.t = w.goal; w.goal = null; w.rest = 0; }
+    } else w.rest += dt;
+    smooth(w, dt);
+  }
+  const settledW = (w) => !w.Q.length && !w.tw.length && w.goal == null && w.rest >= 0.4 && conv(w);
+  function finish(w) { let k = 0; while (!settledW(w) && k++ < 6000) stepW(w, 0.02); return w; }
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const P3 = ['Stops, as it has lost a third of its supply', 'Runs on, with two lines carrying far more current', 'Runs on as before, on two-thirds of the current'];
+  const P11 = ['Nothing, because the thermal element already trips a stall', 'A faster start', 'A 1 s trip once the load is running, leaving the start alone'];
+  const P13 = ['Yes, its earth fault element should have tripped', 'No, a first fault there draws almost no current', 'Yes, its thermal element should have tripped'];
+  const P15 = ['For a lost phase', 'For a jammed load', 'The dial setting'];
+  const STEPS = [
+    { kind: 'typed', name: 'Recall: three currents', a: { ht: 0 }, after: [[0.3, assemble(1.8)]],
+      ans: 'sum', answer: 0, decimals: 0, unit: 'A', want: '0' + NB + 'A',
+      slips: [{ value: 150, hint: 'That adds their sizes. Drawn head to tail at 120°, the arrows close a triangle.' },
+        { value: 50, hint: 'Any two add to an arrow as big as the third, pointing the opposite way. So all three cancel.' }],
+      task: 'Think back to three balanced currents in AC circuits. Each is 50 A, and they sit 120° apart. What do they add to, in A?',
+      hint: 'Draw the three arrows head to tail, and see where the last one ends.',
+      why: 'Head to tail, three equal arrows 120° apart close a triangle and end where they began. So they add to 0 A.' },
+    { show: true, name: 'The triangle', a: { ht: 0 }, ctl: ['fault', 'tcur'], dur: 3.0,
+      script: [[0.4, assemble(2.0)]],
+      text: 'A motor has no neutral. So whatever flows in on one line must flow out on the other two. Its three line currents add to zero, except for any current that leaves by earth. So their arrows close a triangle, with equal sides when the motor is healthy. Each fault bends that triangle its own way. The relay has an *element* for each shape. Each fills a timer, and the first to fill trips the motor.',
+      read: 'Healthy, the three 50 A currents close a triangle with equal sides, and every timer is empty.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A blown fuse', a: { prot: 'none' }, after: [[0.3, setF('lostRun')], [0.3, playTo(30)]],
+      opts: P3, want: P3[1],
+      task: 'A motor runs at full load. One of its supply fuses blows. What does the motor do?',
+      hint: 'Ask whether two lines can still drive a motor that is already turning.',
+      hints: { [P3[0]]: 'Two lines still feed it. A turning motor usually keeps turning on them.', [P3[2]]: 'The load still needs its power, and now only two lines carry it.' },
+      why: 'A turning motor usually keeps turning on two lines. The load still needs driving. So those two lines carry far more current. The winding heats up, while the motor seems to run as normal.' },
+    { show: true, name: 'Lost phase running', a: {}, ctl: ['fault', 'prot', 'tcur'], dur: 4.2,
+      script: [[0.4, setF('lostRun')], [0.9, play]],
+      text: 'Pick Lost phase running and drag the time cursor. Line A falls to zero. Lines B and C rise 2.5 times, to 125 A. Measured rises run from 2 to 3 times. The two arrows point opposite ways, so the triangle goes flat. The *phase loss element* sees a dead line and trips at 2 s. The unbalance timer starts too, but phase loss is faster. With Protection set to overload only, the thermal element trips at 20 s. With none, the winding reaches its limit at 88 s.',
+      read: 'With line A lost, lines B and C carry 125 A. The triangle goes flat. Phase loss trips at 2 s, and the thermal element alone would trip at 20 s.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A light load', a: { light: true }, after: [[0.3, setF('lostRun')], [0.3, play]],
+      ans: 'light', answer: 45, decimals: 0, unit: 'A', want: '45' + NB + 'A',
+      slips: [{ value: 18, hint: 'That is before the fault. The two healthy lines now carry the load between them.' },
+        { value: 20.5, hint: 'The rise multiplies the current: 2.5 × 18.' },
+        { value: 0, hint: 'That is the lost line. The other two still carry current.' }],
+      task: "A motor draws 18 A a line on a light load, and its overload is set to 50 A. It loses a phase. Take the healthy lines' rise as 2.5 times. What does each carry, in A?",
+      hint: 'Each healthy line now carries 2.5 times what it carried before.',
+      why: "2.5 × 18 = 45 A. That is under the overload's 50 A setting, so a plain overload relay does not trip. Yet a dead line leaves part of the field turning the wrong way. That heats the rotor, and current alone does not show it. Once stopped, the motor cannot restart on two lines. So a phase loss element trips in 2 s." },
+    { show: true, name: 'Lost phase at start', a: {}, ctl: ['fault', 'tcur'], dur: 4.2,
+      script: [[0.4, setF('lostStart')], [0.9, play]],
+      text: 'Now pick Lost phase at start. Line A is open before you press Start. With one line dead, the field pulses but does not turn, so the motor cannot start. Two windings in series share the 440 V between B and C. Each gets 220 V instead of its usual 254 V. As 220 ÷ 254 = 0.866, each line carries 0.866 of the 300 A locked-rotor current: 260 A. Phase loss trips at 2 s. The stall timer trips if the current has not fallen below 150 A within 10 s.',
+      read: 'Started on two lines, the motor stays at zero speed. Lines B and C carry 260 A, and phase loss trips at 2 s.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Locked on two lines', a: { fault: 'lostStart' }, after: [[0.3, play]],
+      ans: 'two', answer: 208, decimals: 0, accept: [209], unit: 'A', want: '208' + NB + 'A',
+      slips: [{ value: 240, hint: 'That is the locked current on three lines. Two windings in series take less: √3 ÷ 2 of it.' },
+        { value: 600, hint: '2.5 times is for a running motor. At standstill, start from the locked current.' },
+        { value: 120, hint: "Half is too little. The line voltage is √3 times a winding's, across twice its impedance." }],
+      note: 'The picture shows the same fault on the 50 A example motor.',
+      task: "A motor's full-load current is 40 A, and it draws 6 times that locked. A phase is lost before it starts. What does each healthy line carry, in A?",
+      hint: 'Find the locked current first, then take √3 ÷ 2 of it.',
+      why: 'Locked, it draws 6 × 40 = 240 A. On two lines, each carries 0.866 × 240 = 208 A. That is close to the full locked current, and the motor never turns.' },
+    { show: true, name: 'Voltage unbalance', a: {}, ctl: ['fault', 'vu', 'tcur'], dur: 4.2,
+      script: [[0.4, setF('unb', { vu: 3 })], [0.9, play]],
+      text: "Pick Voltage unbalance and drag it to 3%. The current spread opens to 18%, six times wider. Why? The unbalanced part of the supply makes a weak field that turns the wrong way. The motor meets it as it meets a start, with low impedance. So a little voltage drives a lot of current. Line A carries 59 A, though the average is still 50 A. The thermal element works from the highest line, so it trips at 6.9 minutes.",
+      read: "At 3% voltage unbalance, line A carries 59 A against a 50 A average. The thermal element trips at 6.9 minutes. At 5% the spread passes the unbalance element's 25%, so that element trips at 5 s.",
+      still: () => setStill() },
+    { kind: 'typed', name: 'Measuring unbalance', a: { fault: 'unb' }, after: [],
+      ans: 'vu', answer: 1.8, decimals: 1, unit: '%', want: '1.8%',
+      slips: [{ value: 3.2, hint: 'That uses the whole spread, 450 − 436. Use the largest deviation from the average.' },
+        { value: 8, hint: '8 V is the deviation. Divide it by the 442 V average.' }],
+      task: "Voltage unbalance is the largest deviation from the average, as a share of the average. A motor's terminals read 440 V, 436 V and 450 V between lines. What is the voltage unbalance, in %?",
+      hint: 'Find the average first, then the largest deviation from it.',
+      why: 'The average is (440 + 436 + 450) ÷ 3 = 442 V. The largest deviation is 450 − 442 = 8 V. 8 ÷ 442 = 1.8%.' },
+    { show: true, name: 'Jammed load', a: {}, ctl: ['fault', 'prot', 'tcur'], dur: 4.2,
+      script: [[0.4, setF('jam')], [0.9, play]],
+      text: 'Pick Jammed load. The load locks and the speed falls to zero. All three lines jump to the locked-rotor current, 300 A. The triangle keeps equal sides, just six times bigger. So phase loss and unbalance see nothing wrong. The *jam element* sees all three over 150 A and trips at 1 s. The thermal element alone would trip at 2.9 s. With no protection, the winding reaches its limit at 12.9 s.',
+      read: "With the load jammed, all three lines carry 300 A and the triangle stays even. The jam element trips at 1 s, against the winding's 12.9 s.",
+      still: () => setStill() },
+    { kind: 'pick', name: 'What a jam element adds', a: { fault: 'jam' }, after: [[0.3, play]],
+      opts: P11, want: P11[2],
+      task: 'Say a heavy load on this motor needs a class 30 relay to start. On a locked rotor, class 30 trips at 8.8 s. The winding reaches its limit at 12.9 s. What does a jam element add?',
+      hint: 'Compare when each one acts: during the start, or after it.',
+      hints: { [P11[0]]: 'Class 30 lets the winding heat for 8.8 s of its 12.9 s. The jam element trips at 1 s.', [P11[1]]: 'It does not change the start. It acts only once the start is over.' },
+      why: 'The jam element acts only once the start is over. So the trip class can stay slow enough for the start, while a jam still trips in 1 s.' },
+    { show: true, name: 'Earth fault', a: {}, ctl: ['fault', 'sup', 'tcur'], dur: 4.2,
+      script: [[0.4, setF('earth', { sup: 'earthed' })], [0.9, play]],
+      text: 'Pick Earth fault, on an earthed supply. Winding A fails to the frame, and 20 A flows to earth. Now the currents no longer add to zero, so the triangle has a gap, drawn in red. A *core-balance CT* around all three lines measures that gap. Like an RCD, it measures what does not come back. The earth fault element trips at 0.1 s. Now switch to insulated. Almost no fault current flows, so the triangle closes and nothing trips. Only the *insulation monitor* shows the fault.',
+      read: 'On an earthed supply, a 20 A gap opens in the triangle. The earth fault element trips at 0.1 s. On an insulated supply, the triangle closes and only the monitor shows the fault.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'An insulated supply', a: { fault: 'earth', sup: 'insulated' }, after: [[0.3, play]],
+      opts: P13, want: P13[1],
+      task: 'A pump on an insulated 440 V supply has a winding fail to its frame. The pump keeps running and its relay shows no trip. Is the relay faulty?',
+      hint: 'Ask whether a first fault on an insulated supply has a path back.',
+      hints: { [P13[0]]: 'On an insulated supply a first fault has no path back. Is any current leaving by earth?', [P13[2]]: 'Almost no fault current flows, so nothing extra heats the winding.' },
+      why: 'With no earthed point, a first fault has no return path. So almost no fault current flows. The currents still add to zero, near enough. The motor runs on. The fault still matters, because the healthy lines now sit at 440 V to earth.' },
+    { kind: 'typed', name: 'Unbalance in the currents', a: { fault: 'unb' }, after: [[0.3, setF('unb', { vu: 1.8 })], [0.3, play]],
+      ans: 'cu', answer: 10.8, decimals: 1, unit: '%', want: '10.8%',
+      slips: [{ value: 1.8, hint: 'That is the voltage unbalance. The current spread is wider.' },
+        { value: 7.8, hint: 'The current spread is six times the voltage spread, not six more.' }],
+      task: 'That 1.8% voltage unbalance can drive 6 to 10 times as much current unbalance. Take the low end. What current unbalance is that, in %?',
+      hint: 'Multiply the voltage unbalance by six.',
+      why: "6 × 1.8 = 10.8%. At the high end it is 18%. Either way it is under this relay's 25%, so the unbalance element does not trip. Yet the motor still runs warmer. Its temperature rise grows by 2 × 1.8² = 6.5%." },
+    { kind: 'pick', name: 'Equal currents, yet a trip', a: {}, after: [],
+      opts: P15, want: P15[2],
+      task: "A motor's relay trips on its thermal element after a few minutes. Your clamp reads 50 A, 50 A and 50 A, its full-load current. What do you check first?",
+      hint: 'Compare the three readings with what each fault would show.',
+      hints: { [P15[0]]: 'A lost phase would leave one line reading zero.', [P15[1]]: 'A jam would put all three near 300 A.' },
+      why: 'Equal currents at full load rule out a lost phase and a jam. A relay set to 50 A should not trip at 50 A. So check that the dial matches the rated current on the plate. If it does, look for a loose connection that drops a phase now and then.' },
+  ];
+  const FINISH = 'A motor protection relay watches the three line currents. A lost phase leaves one line dead and two high. Unbalance makes them unequal. A jam makes all three equal but huge. An earth fault stops them adding to zero, unless the supply is insulated. Each pattern has its own element and timer, and the first to fill trips the motor. Next: stopping and braking, and where the energy goes.';
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false;
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  const UNIT_GAP = /(\d) (?=(?:kW|A\b|V\b|s\b|min\b|minutes\b))/g;
+  function write(node, s) {
+    s = String(s || '').replace(UNIT_GAP, '$1' + NB);
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  const trim1 = (v) => K.fmt(v, { decimals: 1 }).replace(/\.0$/, '');
+  const fmtA = (v) => (v >= 99.95 ? String(Math.round(v)) : trim1(v));
+  function fmtT(t) {
+    if (t < 59.95) return trim1(t) + NB + 's';
+    if (t < 119.5) return Math.round(t) + NB + 's';
+    return trim1(t / 60) + NB + 'min';
+  }
+
+  // ================= controls =================
+  const FAULTS = [{ value: 'healthy', label: 'Healthy' }, { value: 'lostRun', label: 'Lost phase running' }, { value: 'lostStart', label: 'Lost phase at start' },
+    { value: 'unb', label: 'Voltage unbalance' }, { value: 'jam', label: 'Jammed load' }, { value: 'earth', label: 'Earth fault' }];
+  const PROT = [{ value: 'full', label: 'Full relay' }, { value: 'overload', label: 'Overload only' }, { value: 'none', label: 'None' }];
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const CTL = {
+    fault: K.choice({ id: 'fault', label: 'Fault', options: FAULTS, value: 'healthy', into: '#switches' }),
+    prot: K.choice({ id: 'prot', label: 'Protection', options: PROT, value: 'full', into: '#switches' }),
+    sup: K.choice({ id: 'sup', label: 'Supply', options: [{ value: 'earthed', label: 'Earthed' }, { value: 'insulated', label: 'Insulated' }], value: 'earthed', into: '#switches' }),
+    vu: K.control({ id: 'vu', label: 'Voltage unbalance', min: 0, max: 5, step: 0.5, value: 0, unit: '%', snap: [3], into: '#switches' }),
+    tcur: K.control({ id: 'tcur', label: 'Time cursor', min: 0, max: 1000, step: 1, value: 0, fmt: (v) => fmtT(tOf(v)), into: '#switches' }),
+  };
+  const IDS = ['fault', 'prot', 'sup', 'vu', 'tcur'];
+  const pushed = { fault: 'healthy', prot: 'full', sup: 'earthed', vu: 0, tcur: 0 };
+  const synced = {};
+  const same = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 1e-6 : a === b);
+  const wval = (id) => (id === 'tcur' ? Math.round(posOf(W.t)) : W[id]);
+  function syncCtl() {
+    IDS.forEach((id) => { const v = wval(id); if (synced[id] !== v) { CTL[id].set(v, true); pushed[id] = CTL[id].get(); synced[id] = v; } });
+  }
+  const ctlOn = (d, id) => !finished && !held && !!d.show && (d.ctl || []).indexOf(id) >= 0;
+  function applyCtl(id, v) {
+    const w = W;
+    if (id === 'tcur') { w.t = tOf(v); w.goal = null; w.rest = 0; return; }
+    if (id === 'fault') w.fault = v;
+    else if (id === 'prot') w.prot = v;
+    else if (id === 'sup') w.sup = v;
+    else if (id === 'vu') { w.vu = v; w.fault = 'unb'; }
+    w.ht = 1;
+    startPlay(w, null);
+  }
+  const startBtn = K.button({ label: 'Start', into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished || held || W.fault !== 'lostStart') return;
+    userAct(); W.ht = 1; startPlay(W, null); kick();
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'right') playAfter(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()];
+    if (d.show || finished || !solved(S[at()])) return;
+    S[at()].why = !S[at()].why;
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  const RH = K.readout({ id: 'rheat', label: 'Hottest winding', unit: '%', decimals: 0, into: '#outs' });
+  const RU = K.readout({ id: 'runb', label: 'Current unbalance', fmt: (v) => (v < 0 ? '–' : trim1(v) + '%'), into: '#outs' });
+  const RT = K.readout({ id: 'rtime', label: 'Time', fmt: (v) => fmtT(v), into: '#outs' });
+
+  // ================= motion: one animation runs every demonstration and every move =================
+  const anim = K.anim({ button: false, label: 'The run', step: (dt) => {
+    if (finished || held) return false;
+    stepW(W, Math.min(dt, 0.1));
+    render(at());
+    return !settledW(W);
+  } });
+  function kick() {
+    if (held) return;
+    if (quiet()) { finish(W); return; }
+    if (!settledW(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move ends a demonstration where it stands.
+  function userAct() {
+    held = false; W.Q = [];
+    W.tw.forEach((x) => { W[x.key] = x.to; });
+    W.tw = []; W.goal = null;
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (d.after && d.after.length && solved(S[i])) { queueScript(W, d.after); finish(W); }
+  }
+  function playAfter(i) {
+    const d = STEPS[i];
+    if (!d.after || !d.after.length || i !== at()) return;
+    anim.pause();
+    W = world(d); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration at the moment its words end on.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.script); finish(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ================= drawing =================
+  const BX = [66, 100, 134], BY0 = 152, BH = 118, CX = 252, CY = 96, RWD = 172, RHT = 136;
+  const COLS = ['ca', 'cb', 'cc'], NAMES = ['A', 'B', 'C'];
+  const TICKS = { 80: [0, 25, 50, 75], 140: [0, 50, 100], 320: [0, 100, 200, 300] };
+  const levelOf = (z) => [80, 140, 320].reduce((b, v) => (Math.abs(Math.log(v / z)) < Math.abs(Math.log(b / z)) ? v : b), 80);
+  const svg = el('scene'), art = el('art');
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function S_(tag, attrs, text, into) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; (into || art).appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2, into) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }, null, into);
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  function arrowTo(x1, y1, x2, y2, c, into) {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+    if (len < 3) return null;
+    const ux = dx / len, uy = dy / len, hl = Math.min(10, len * 0.5), hw = hl * 0.55, bx = x2 - ux * hl, by = y2 - uy * hl;
+    const line = ln('arr ' + c, x1, y1, bx, by, into);
+    S_('path', { class: 'head ' + c, d: 'M' + r1(x2) + ' ' + r1(y2) + 'L' + r1(bx - uy * hw) + ' ' + r1(by + ux * hw) + 'L' + r1(bx + uy * hw) + ' ' + r1(by - ux * hw) + 'Z' }, null, into);
+    return line;
+  }
+  // Head to tail in the order B, A, C. While ht < 1 the tails glide in from one shared point.
+  function geom(V, ht) {
+    const P0 = [0, 0], P1 = [V[1][0], V[1][1]], P2 = [P1[0] + V[0][0], P1[1] + V[0][1]];
+    const O = [(P0[0] + P1[0] + P2[0]) / 3, (P0[1] + P1[1] + P2[1]) / 3], e = K.ease(K.clamp(ht, 0, 1));
+    const tails = [P1, P0, P2];
+    const segs = [0, 1, 2].map((k) => { const a = [K.lerp(O[0], tails[k][0], e), K.lerp(O[1], tails[k][1], e)]; return [a, [a[0] + V[k][0], a[1] + V[k][1]]]; });
+    return { segs, P0 };
+  }
+  function bbox(pts) {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    pts.forEach((p) => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
+  }
+  function settingOf(key, run) {
+    if (key === 'th') return 'class 10, 50' + NB + 'A';
+    if (key === 'pl') return '2' + NB + 's';
+    if (key === 'ub') return 'over 25%, 5' + NB + 's';
+    if (key === 'jam') return run.F.start ? 'start: 10' + NB + 's' : 'over 150' + NB + 'A, 1' + NB + 's';
+    if (key === 'st') return '3 an hour';
+    return '5' + NB + 'A, 0.1' + NB + 's';
+  }
+
+  function paint() {
+    const w = W, i = at(), st = S[i];
+    art.textContent = '';
+    const run = runW(w), q = stateAt(run, w.t), z = w.dz, L = w.light ? LIGHT : IFL, lab = [];
+    // ---- the line currents as bars ----
+    tx(10, 14, 'line currents, A', 'tc', 'start');
+    tx(CX, 14, w.ht < 0.999 ? 'from one point' : 'head to tail', 'tc');
+    ln('ax', 44, 26, 44, BY0); ln('ax', 44, BY0, 156, BY0);
+    TICKS[levelOf(z)].forEach((v) => { const y = BY0 - BH * v / z; if (y < 30) return; if (v) ln('ax', 40, y, 44, y); tx(38, y + 4.5, String(v), 'tm', 'end'); });
+    const yf = BY0 - BH * IFL / z;
+    if (yf > 30) ln('fl', 47, yf, 156, yf);
+    w.dv.forEach((p, k) => {
+      const h = Math.min(BH + 4, BH * Math.hypot(p[0], p[1]) / z);
+      if (h > 0.4) S_('rect', { class: 'bar ' + COLS[k], x: BX[k] - 12, y: r1(BY0 - h), width: 24, height: r1(h) });
+      tx(BX[k], 168, NAMES[k], 'tl');
+      tx(BX[k], 185, fmtA(q.cur.mags[k]), 'tn');
+    });
+    // ---- the same currents as arrows, head to tail ----
+    const G = geom(w.dv, w.ht), pts = [G.P0];
+    G.segs.forEach((sg) => { pts.push(sg[0], sg[1]); });
+    const bb = bbox(pts);
+    const s = Math.min(130 / z, bb.w > 1e-6 ? RWD / bb.w : Infinity, bb.h > 1e-6 ? RHT / bb.h : Infinity);
+    const X = (p) => CX + s * (p[0] - bb.cx), Y = (p) => CY - s * (p[1] - bb.cy);
+    const HV = loadVecs(L, L, 0);
+    const refOn = w.ht > 0.99 && q.cur.max > 0.5 && w.dv.some((p, k) => Math.hypot(p[0] - HV[k][0], p[1] - HV[k][1]) > 1);
+    if (refOn) {
+      const R0 = [0, 0], R1 = HV[1], R2 = [R1[0] + HV[0][0], R1[1] + HV[0][1]], rb = bbox([R0, R1, R2]);
+      S_('polygon', { class: 'ref', points: [R0, R1, R2].map((p) => r1(CX + s * (p[0] - rb.cx)) + ',' + r1(CY - s * (p[1] - rb.cy))).join(' ') });
+    }
+    const sc = G.segs.map((sg) => [[X(sg[0]), Y(sg[0])], [X(sg[1]), Y(sg[1])]]);
+    // When line A carries next to nothing, B and C lie on one line: draw them side by side.
+    const lenA = Math.hypot(sc[0][1][0] - sc[0][0][0], sc[0][1][1] - sc[0][0][1]);
+    if (w.ht > 0.99 && lenA < 20) {
+      const f = 1 - lenA / 20, b = sc[1], dx = b[1][0] - b[0][0], dy = b[1][1] - b[0][1], ll = Math.hypot(dx, dy);
+      if (ll > 1) { const nx = -dy / ll * 4 * f, ny = dx / ll * 4 * f; [1, -1].forEach((sgn, j) => { sc[j + 1].forEach((pt) => { pt[0] += sgn * nx; pt[1] += sgn * ny; }); }); }
+    }
+    const ag = S_('g', {});
+    sc.forEach((sg, k) => arrowTo(sg[0][0], sg[0][1], sg[1][0], sg[1][1], COLS[k], ag));
+    if (w.ht > 0.99) {
+      const e0 = [X(G.P0), Y(G.P0)], e1 = sc[2][1];
+      if (Math.hypot(e1[0] - e0[0], e1[1] - e0[1]) > 2 && q.cur.sum > 0.5) {
+        ln('gap', e1[0], e1[1], e0[0], e0[1]);
+        lab.push({ x: (e0[0] + e1[0]) / 2, y: (e0[1] + e1[1]) / 2 + 20, text: fmtA(q.cur.sum) + NB + 'A to earth', class: 'tw' });
+      }
+      if (i <= 1 && (i === 1 || solved(st)) && q.cur.max > 0.5 && q.cur.sum < 0.5) lab.push({ x: e0[0], y: e0[1] + 20, text: 'adds to 0' + NB + 'A', class: 'tc' });
+      if (q.cur.max < 0.5) lab.push({ x: CX, y: CY + 4, text: 'no current', class: 'tm' });
+    }
+    sc.forEach((sg, k) => {
+      const dx = sg[1][0] - sg[0][0], dy = sg[1][1] - sg[0][1], ll = Math.hypot(dx, dy);
+      if (ll < 8) return;
+      const mx = (sg[0][0] + sg[1][0]) / 2, my = (sg[0][1] + sg[1][1]) / 2;
+      let nx = -dy / ll, ny = dx / ll;
+      if (nx * (mx - CX) + ny * (my - CY) < 0) { nx = -nx; ny = -ny; }
+      lab.push({ x: mx + nx * 13, y: my + ny * 13 + 4.5, text: NAMES[k], class: 'tl' });
+    });
+    // ---- key ----
+    ln('fl', 10, 198, 32, 198); tx(37, 202.5, 'full load', 'tm', 'start');
+    if (refOn) { ln('ref', 160, 198, 182, 198); tx(187, 202.5, 'healthy shape', 'tm', 'start'); }
+
+    // ---- the supply ----
+    const fon = w.t > 0;
+    tx(10, 224, w.fault === 'earth' ? 'supply, ' + w.sup : 'supply', 'tc', 'start');
+    if (w.fault === 'unb') {
+      const v = fon ? w.vu / 100 : 0, vs = [VL * (1 + v), VL * (1 - v / 2), VL * (1 - v / 2)], vy = (V) => 270 - 0.8 * (V - 420);
+      vs.forEach((V, k) => S_('rect', { class: 'vbar', x: 16 + 22 * k, y: r1(vy(V)), width: 16, height: r1(270 - vy(V)) }));
+      ln('ax', 10, 270, 82, 270);
+      ln('vref', 10, vy(VL), 82, vy(VL));
+      tx(88, vy(VL) + 4.5, '440' + NB + 'V', 'tm', 'start');
+      tx(88, 274.5, '420' + NB + 'V', 'tm', 'start');
+    } else if (w.fault === 'earth') {
+      if (w.sup === 'earthed') tx(10, 248, 'a fault returns by earth', 'tl', 'start');
+      else {
+        S_('circle', { class: 'lamp ' + (fon ? 'bad' : 'ok'), cx: 17, cy: 243, r: 6 });
+        tx(29, 247.5, 'monitor: ' + (fon ? 'Fault' : 'Healthy'), fon ? 'tw' : 'tl', 'start');
+        tx(10, 268, 'B and C to earth: ' + Math.round(fon ? VL : VPH) + NB + 'V', fon ? 'tw' : 'tm', 'start');
+      }
+    } else {
+      tx(10, 248, '440' + NB + 'V between lines', 'tm', 'start');
+      if ((w.fault === 'lostRun' && fon) || w.fault === 'lostStart') tx(10, 268, 'line A open', 'tw', 'start');
+    }
+    // ---- the speed dial ----
+    const DX = 282, DY = 270, DR = 28;
+    tx(DX, 224, 'speed', 'tc');
+    S_('path', { class: 'dial', d: 'M' + (DX - DR) + ' ' + DY + 'A' + DR + ' ' + DR + ' 0 0 1 ' + (DX + DR) + ' ' + DY });
+    const ang = Math.PI * (1 - K.clamp(w.dsp, 0, 1));
+    ln('needle', DX, DY, DX + (DR - 5) * Math.cos(ang), DY - (DR - 5) * Math.sin(ang));
+    S_('circle', { class: 'hub', cx: DX, cy: DY, r: 4 });
+    tx(DX - DR, DY + 16, '0', 'tm'); tx(DX + DR, DY + 16, 'full', 'tm');
+    // ---- the hottest winding's heat ----
+    tx(10, 308.5, 'winding heat', 'tl', 'start');
+    S_('rect', { class: 'track', x: 104, y: 298, width: 160, height: 12, rx: 3 });
+    const hwid = 160 * K.clamp(q.h, 0, 1.5) / 1.5, xl = 104 + 160 / 1.5;
+    if (hwid > 0.4) S_('rect', { class: 'hfill', x: 104, y: 298, width: r1(hwid), height: 12, rx: 3 });
+    ln('lim', xl, 294, xl, 314);
+    tx(xl, 289, 'limit', 'tw');
+    if (q.h > 1.5) S_('path', { class: 'chev', d: 'M268 298l8 6l-8 6z' });
+    // ---- the relay panel ----
+    tx(10, 334, 'relay', 'tc', 'start');
+    tx(334, 334, { full: 'full relay', overload: 'overload only', none: 'no protection' }[w.prot], 'tm', 'end');
+    const T = q.tripped ? run.trip : null;
+    ELS.forEach((e, k) => {
+      const y = 352 + 20 * k, on = e.key === 'st' ? w.prot === 'full' : enabled(w.prot, e.key), hit = !!T && T.who === e.key;
+      tx(10, y + 4.5, e.name, hit ? 'tw' : on ? 'tl' : 'tm', 'start');
+      if (e.key === 'st') {
+        for (let j = 0; j < STARTS; j++) S_('rect', { class: 'pip' + (on && j < q.starts ? ' on' : ''), x: 104 + 16 * j, y: y - 5, width: 12, height: 10, rx: 2 });
+      } else {
+        S_('rect', { class: 'track', x: 104, y: y - 5, width: 120, height: 10, rx: 3 });
+        const f = !on ? 0 : hit ? 1 : K.clamp(q.fills[e.key] || 0, 0, 1);
+        if (f * 120 > 0.4) S_('rect', { class: hit ? 'xfill' : e.key === 'th' ? 'hfill' : 'tfill', x: 104, y: y - 5, width: r1(120 * f), height: 10, rx: 3 });
+      }
+      tx(232, y + 4.5, !on ? 'off' : hit ? 'tripped ' + fmtT(T.t) : settingOf(e.key, run), hit ? 'tw' : 'tm', 'start');
+    });
+    const lg = S_('g', {});
+    K.labels(lg, lab, { avoid: art });
+    svg.setAttribute('aria-label', describe(w, q, run));
+  }
+  function describe(w, q, run) {
+    let s = 'Bars for the line currents A, B and C: ' + q.cur.mags.map(fmtA).join(', ') + ' A. Beside them the same currents as arrows head to tail, ';
+    s += q.cur.max < 0.5 ? 'with no current. ' : q.cur.sum > 0.5 ? 'leaving a gap of ' + fmtA(q.cur.sum) + ' A that flows to earth. ' : 'closing a triangle. ';
+    s += 'Below: the supply, the speed dial, the hottest winding at ' + Math.round(q.h * 100) + '% of its limit, and the relay elements with their timers.';
+    if (q.tripped) s += ' ' + ELS.find((e) => e.key === run.trip.who).who + ' has tripped.';
+    return s;
+  }
+
+  // The line under the picture: what is happening now (the banner speaks for a trip).
+  function sayNow() {
+    const w = W, run = runW(w), q = stateAt(run, w.t), F = run.F;
+    if (w.ht < 0.999) return 'The three 50 A currents start as arrows from one point, 120° apart. Placed head to tail, they meet up.';
+    if (!q.on) return 'No current flows now, so the winding cools.';
+    if (w.t <= 0) return w.fault === 'lostStart' ? 'The motor is stopped and cold, with line A open. Start is pressed at 0 s.' : 'The motor runs at full load, 50 A a line, with the winding steady at 80%.';
+    let s;
+    if (w.fault === 'lostRun') s = 'Line A is dead, and B and C carry ' + fmtA(F.mags[1]) + ' A each. Their arrows point opposite ways, so the triangle is flat.';
+    else if (w.fault === 'lostStart') s = 'The motor cannot turn. B and C carry ' + fmtA(F.mags[1]) + ' A each, and the triangle is flat.';
+    else if (w.fault === 'unb') s = w.vu > 0 ? 'A ' + trim1(w.vu) + '% voltage unbalance opens a ' + trim1(F.unb) + '% current spread. Line A carries ' + fmtA(F.mags[0]) + ' A against a 50 A average.' : 'The supply is balanced, so all three lines carry 50 A.';
+    else if (w.fault === 'jam') s = 'The load is locked. All three lines carry ' + fmtA(F.mags[0]) + ' A, so the triangle keeps equal sides, six times bigger.';
+    else if (w.fault === 'earth') s = w.sup === 'earthed' ? fmtA(EFA) + ' A leaves winding A by earth, so line A carries ' + fmtA(F.mags[0]) + ' A. The currents no longer add to zero.' : 'Almost no fault current flows, so the triangle still closes. Only the monitor shows the fault.';
+    else s = 'All three lines carry 50 A, so the triangle closes with equal sides. No timer fills.';
+    if (run.cross != null && w.t >= run.cross - 1e-9) s += ' The winding passed its limit at ' + fmtT(run.cross) + '.';
+    return s;
+  }
+  function bannerText(w) {
+    const run = runW(w), q = stateAt(run, w.t);
+    if (!q.tripped) return '';
+    return ELS.find((e) => e.key === run.trip.who).who + ' trips at ' + fmtT(run.trip.t) + (w.t > run.trip.t + 1e-9 ? '. The currents stop, and the heat drains.' : '.');
+  }
+  // ================= layout =================
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st), w = W;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    const showOn = !finished && !held && !!d.show;
+    let any = false;
+    IDS.forEach((id) => { const on = ctlOn(d, id); CTL[id].el.hidden = !on; any = any || on; });
+    el('switches').hidden = !any;
+    replayBtn.el.hidden = !showOn || REDUCE;
+    startBtn.el.hidden = !showOn || w.fault !== 'lostStart';
+    el('replay').hidden = replayBtn.el.hidden && startBtn.el.hidden;
+    const ban = el('banner'), bt = bannerText(w);
+    write(ban, bt); ban.hidden = !bt;
+    const say = el('say'), sayText = showOn ? sayNow() : '';
+    write(say, sayText); say.hidden = !sayText;
+    const q = stateAt(runW(w), w.t);
+    RH.set(Math.round(q.h * 100));
+    RU.set(q.cur.unb < 0 ? -1 : Math.round(q.cur.unb * 10) / 10);
+    RT.set(w.t);
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.' + (d.note ? ' ' + d.note : '');
+      else if (st.res === 'shown') said = 'Here is the working.' + (d.note ? ' ' + d.note : '');
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sol;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { syncCtl(); layout(i); paint(); }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = at(), d = STEPS[i];
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    IDS.forEach((id) => {
+      if (same(p[id], pushed[id])) return;
+      if (ctlOn(d, id)) { userAct(); applyCtl(id, p[id]); pushed[id] = p[id]; }
+      else CTL[id].set(pushed[id], true);
+    });
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet() && !held) finish(W);
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const R = (o) => runOf(Object.assign({ fault: 'healthy', prot: 'full', sup: 'earthed', vu: 0, light: false }, o));
+  const r1d = (v) => Math.round(v * 10) / 10;
+  const endShow = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.script); return finish(w); };
+  const endAfter = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.after); return finish(w); };
+  const tripOf = (w) => runW(w).trip;
+  const VUS = K.linspace(0, 5, 11);
+
+  K.check('When a phase opens at the motor terminal, the current rises two to three times: here the two healthy lines carry 2.5 × 50 = 125 A, inside 100 to 150 A, and line A carries none', () => {
+    const F = R({ fault: 'lostRun' }).F;
+    return F.mags[0] < 1e-9 && K.near(F.mags[1], 125, 1e-6) && K.near(F.mags[2], 125, 1e-6) && F.mags[1] >= 2 * IFL && F.mags[1] <= 3 * IFL;
+  }, { source: SRC1 });
+  K.check('Starting current is typically six times the rated full-load current: a jam draws 6 × 50 = 300 A on all three lines, and a start on two lines draws 0.866 × 300 = 260 A on each', () => {
+    const J = R({ fault: 'jam' }).F, T2 = R({ fault: 'lostStart' }).F;
+    return J.mags.every((m) => K.near(m, 300, 1e-6)) && T2.mags[0] < 1e-9 && Math.round(T2.mags[1]) === 260 && Math.round(T2.mags[2]) === 260 && T2.speed === 0 && J.speed === 0;
+  }, { source: SRC2 });
+  K.check('Current unbalance may be 6 to 10 times the voltage unbalance: measured the same way, the drawn current unbalance is 6 times it at every setting from 0 to 5%, so 18% at 3% and 30% at 5%', () =>
+    VUS.every((v) => K.near(R({ fault: 'unb', vu: v }).F.unb, CUX * v, 1e-6)) && K.near(R({ fault: 'unb', vu: 3 }).F.unb, 18, 1e-6) && K.near(R({ fault: 'unb', vu: 5 }).F.unb, 30, 1e-6),
+  { source: SRC3 });
+  K.check('On an insulated supply no earth fault current flows for a single earth fault, and the healthy phases rise in voltage: the currents still add to zero, nothing trips, and B and C rise from 254 V to 440 V to earth', () => {
+    const r = R({ fault: 'earth', sup: 'insulated' });
+    return r.F.sum < 1e-9 && !r.trip && Math.round(VPH) === 254 && VL === 440;
+  }, { source: SRC5 });
+  K.check('With no neutral the three currents close a triangle: they add to zero healthy, on a lost phase running or at start, at every unbalance and on a jam; an earthed fault leaves a 20 A gap with 70 A on line A, and the earth fault element trips at 0.1 s', () => {
+    const closed = ['healthy', 'lostRun', 'lostStart', 'jam'].every((f) => R({ fault: f }).F.sum < 1e-9) && VUS.every((v) => R({ fault: 'unb', vu: v }).F.sum < 1e-9);
+    const e = R({ fault: 'earth' });
+    return closed && K.near(e.F.sum, 20, 1e-6) && K.near(e.F.mags[0], 70, 1e-6) && e.trip.who === 'ef' && e.trip.t === 0.1;
+  });
+  K.check('A lost phase while running: phase loss trips at 2 s; with overload only the thermal element trips at 20 s; with none the winding reaches its limit at 88 s; on an 18 A light load the lines rise to 45 A, under the 50 A setting, the thermal copy heads for only 65% and never trips, and phase loss still trips at 2 s', () => {
+    const a = R({ fault: 'lostRun' }), b = R({ fault: 'lostRun', prot: 'overload' }), c = R({ fault: 'lostRun', prot: 'none' });
+    const l = R({ fault: 'lostRun', light: true }), lo = R({ fault: 'lostRun', light: true, prot: 'overload' });
+    return a.trip.who === 'pl' && a.trip.t === 2 && b.trip.who === 'th' && Math.round(b.trip.t) === 20 && !c.trip && Math.round(c.cross) === 88 &&
+      K.near(l.F.mags[1], 45, 1e-6) && l.trip.who === 'pl' && !lo.trip && Math.round(l.hss * 100) === 65;
+  });
+  K.check('A lost phase at start, from cold: the speed stays at zero, phase loss trips at 2 s with the stall timer a fifth of the way to 10 s, and the starts element counts one start', () => {
+    const r = R({ fault: 'lostStart' }), q = stateAt(r, 2), o = R({ fault: 'lostStart', prot: 'overload' });
+    return r.trip.who === 'pl' && r.trip.t === 2 && K.near(q.fills.jam, 0.2, 1e-9) && q.speed === 0 && q.starts === 1 && stateAt(r, 0).h === 0 && timerDelay(r.F, 'jam') === STALL_T && o.trip.who === 'th';
+  });
+  K.check('Voltage unbalance: at 3% line A carries 59 A and B and C 45.5 A; the thermal copy works from the highest line, heads for 111% and trips at 6.9 min, while the winding heads for 0.8 × 1.18 = 94% and never reaches its limit; at 5% they carry 65 A and 42.5 A and the unbalance element trips at 5 s; on the slider it first trips at 4.5%, the first step past 25 ÷ 6 = 4.2%', () => {
+    const a = R({ fault: 'unb', vu: 3 }), n = R({ fault: 'unb', vu: 3, prot: 'none' }), b = R({ fault: 'unb', vu: 5 });
+    const first = VUS.find((v) => { const t = R({ fault: 'unb', vu: v }).trip; return !!t && t.who === 'ub'; });
+    return K.near(a.F.mags[0], 59, 1e-6) && K.near(a.F.mags[1], 45.5, 1e-6) && Math.round(a.hss * 100) === 111 && Math.round(a.hw * 100) === 94 && a.trip.who === 'th' && r1d(a.trip.t / 60) === 6.9 && n.cross == null &&
+      K.near(b.F.mags[0], 65, 1e-6) && K.near(b.F.mags[2], 42.5, 1e-6) && b.trip.who === 'ub' && b.trip.t === 5 && first === 4.5 && r1d(UB_SET / CUX) === 4.2;
+  });
+  K.check('Total temperature rise = balanced rise × (1 + 2 × (% voltage unbalance)² ÷ 100): the winding heads for 80% balanced, 0.8 × 1.065 = 85% at 1.8% and 0.8 × 1.18 = 94% at 3%, and nothing trips at 1.8%', () => {
+    const a = R({ fault: 'unb', vu: 1.8 }), b = R({ fault: 'unb', vu: 3 }), c = R({ fault: 'unb', vu: 0 });
+    return K.near(c.hw, 0.8, 1e-9) && Math.round(a.hw * 100) === 85 && Math.round(b.hw * 100) === 94 && !a.trip && r1d(2 * 1.8 * 1.8) === 6.5;
+  }, { source: SRC3 });
+  K.check('A jam: all three lines at 300 A keep the triangle even, so phase loss and unbalance see nothing; the jam element trips at 1 s, the thermal element alone at 2.9 s, and with none the winding reaches its limit at 12.9 s', () => {
+    const a = R({ fault: 'jam' }), b = R({ fault: 'jam', prot: 'overload' }), c = R({ fault: 'jam', prot: 'none' });
+    return a.trip.who === 'jam' && a.trip.t === 1 && timerDelay(a.F, 'pl') === null && timerDelay(a.F, 'ub') === null && r1d(b.trip.t) === 2.9 && r1d(c.cross) === 12.9;
+  });
+  K.check('The thermal copy is lesson 6’s class 10, with a 410 s time constant; healthy at full load nothing trips in 40 minutes and the winding stays at 80%', () => {
+    const r = R({});
+    return Math.round(TAUR) === 410 && !r.trip && r.cross == null && K.near(stateAt(r, TMAX).h, 0.8, 1e-9);
+  });
+  K.check('The typed answers come from the lesson’s figures: 0 A; 2.5 × 18 = 45 A; 0.866 × 6 × 40 = 208 A, or 209 A with 0.87; 8 ÷ 442 = 1.8%; 6 × 1.8 = 10.8%, with 2 × 1.8² = 6.5% more temperature rise; and each slip is the mistake its hint names', () => {
+    const T = (n) => STEPS[idx(n)], sv = (n) => T(n).slips.map((x) => x.value).join(',');
+    const avg = (440 + 436 + 450) / 3, dev = Math.max.apply(null, [440, 436, 450].map((v) => Math.abs(v - avg)));
+    return T('Recall: three currents').answer === Math.round(R({}).F.sum) && sv('Recall: three currents') === [3 * IFL, IFL].join(',') &&
+      T('A light load').answer === RISE * LIGHT && sv('A light load') === [LIGHT, LIGHT + RISE, 0].join(',') &&
+      T('Locked on two lines').answer === Math.round(SH * LRX * 40) && T('Locked on two lines').accept[0] === Math.round(0.87 * LRX * 40) && sv('Locked on two lines') === [LRX * 40, RISE * LRX * 40, LRX * 40 / 2].join(',') &&
+      avg === 442 && dev === 8 && T('Measuring unbalance').answer === r1d(100 * dev / avg) && sv('Measuring unbalance') === [r1d(100 * 14 / avg), dev].join(',') &&
+      T('Unbalance in the currents').answer === r1d(CUX * 1.8) && sv('Unbalance in the currents') === [1.8, CUX + 1.8].join(',') && r1d(2 * 1.8 * 1.8) === 6.5;
+  });
+  K.check('Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle moves before Check, and each after-play ends on its answer', () => {
+    const timed = STEPS.every((d) => { if (!d.show) return true; const w = world(d); queueScript(w, d.script); finish(w); return d.dur <= 5 && w.time <= d.dur + 0.05; });
+    const afterTimed = STEPS.every((d) => { if (d.show || !d.after.length) return true; const w = world(d); queueScript(w, d.after); finish(w); return w.time <= 5; });
+    const before = STEPS.every((d) => d.show || settledW(world(d)));
+    const e1 = endShow('The triangle'), e3 = endShow('Lost phase running'), e5 = endShow('Lost phase at start'), e7 = endShow('Voltage unbalance'), e9 = endShow('Jammed load'), e11 = endShow('Earth fault');
+    const ends = e1.ht === 1 && e1.t === 0 && e1.fault === 'healthy' &&
+      e3.fault === 'lostRun' && e3.t === 2 && tripOf(e3).who === 'pl' &&
+      e5.fault === 'lostStart' && e5.t === 2 && tripOf(e5).who === 'pl' &&
+      e7.fault === 'unb' && e7.vu === 3 && tripOf(e7).who === 'th' && e7.t === tripOf(e7).t &&
+      e9.fault === 'jam' && e9.t === 1 && tripOf(e9).who === 'jam' &&
+      e11.fault === 'earth' && e11.sup === 'earthed' && e11.t === 0.1 && tripOf(e11).who === 'ef';
+    const a0 = endAfter('Recall: three currents'), a2 = endAfter('A blown fuse'), a4 = endAfter('A light load'), a6 = endAfter('Locked on two lines');
+    const a10 = endAfter('What a jam element adds'), a12 = endAfter('An insulated supply'), a13 = endAfter('Unbalance in the currents');
+    const after = a0.ht === 1 && a2.t === 30 && !tripOf(a2) && a4.t === 2 && K.near(stateAt(runW(a4), 2).cur.mags[1], 45, 1e-6) && a6.t === 2 &&
+      a10.t === 1 && a12.t === TMAX && !tripOf(a12) && a13.t === TMAX && K.near(stateAt(runW(a13), TMAX).cur.unb, 10.8, 1e-6);
+    return timed && afterTimed && before && ends && after;
+  });
+
+  K.ready();
+</script>

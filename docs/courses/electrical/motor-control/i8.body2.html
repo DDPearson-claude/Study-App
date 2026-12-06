@@ -1,0 +1,900 @@
+<!-- kind: process -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption, .lead { max-width: 32rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  .scene text { font-family: var(--k-font); font-size: 13px; }
+  .scene .tl { fill: var(--k-ink); font-weight: 600; }
+  .scene .tm { fill: var(--k-muted); }
+  .scene .tn { fill: var(--k-accent2); font-weight: 700; }
+  .scene .tc { fill: var(--k-accent); font-weight: 700; }
+  .scene .tw { fill: var(--k-warn); font-weight: 700; }
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }
+  .scene .zero { stroke: var(--k-strong); stroke-width: 1; }
+  .scene .tick { stroke: var(--k-strong); stroke-width: 1; }
+  .scene .wire { stroke: var(--k-strong); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .wire.off { stroke: var(--k-muted); }
+  .scene .flow { fill: var(--k-accent2); }
+  .scene .flow.w { fill: var(--k-warn); }
+  .scene .motor { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .shaft { stroke: var(--k-strong); stroke-width: 6; stroke-linecap: round; }
+  .scene .disc { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .pad { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .pad.set { fill: var(--k-fill2); stroke: var(--k-amber-line); }
+  .scene .blur { fill: var(--k-accent2); }
+  .scene .blade { fill: var(--k-accent2); }
+  .scene .blur.rev, .scene .blade.rev { fill: var(--k-warn); }
+  .scene .hub { fill: var(--k-strong); }
+  .scene .spin { fill: none; stroke: var(--k-accent2); stroke-width: 2; stroke-linecap: round; }
+  .scene .spin.rev { stroke: var(--k-warn); }
+  .scene .head { fill: var(--k-accent2); }
+  .scene .head.rev { fill: var(--k-warn); }
+  .scene .track { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  .scene .f-store { fill: var(--k-accent2); }
+  .scene .f-store.rev { fill: var(--k-warn); }
+  .scene .f-air { fill: var(--k-fill3); stroke: var(--k-muted); stroke-width: 1; }
+  .scene .f-heat { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1; }
+  .scene .f-back { fill: var(--k-accent2); }
+  .scene .f-in { fill: var(--k-warn); }
+  .scene .chev { fill: var(--k-bg); }
+  .scene .trace { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .trace.rev { stroke: var(--k-warn); }
+  .scene .base { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .scene .dot { fill: var(--k-accent2); }
+  .scene .dot.w { fill: var(--k-warn); }
+  #switches .k-seg, #switches .k-seg.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+  #switches .k-seg button, #switches .k-seg.stack button { white-space: normal; text-align: center; padding-inline: 6px; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  .replay .k-btn { min-height: 44px; height: auto; padding-inline: 10px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; justify-content: flex-start; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">An example fan of 20 kg m² turning at 1770 rev/min, driven by a 30 kW motor: the energy it stores, where that energy goes as it stops, and its speed against time.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 494" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="k-controls" id="switches"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of one example fan and motor, with each braking torque drawn simply, not measured data.</p>
+
+<script>
+  // ================= the rule: ½Iω², and each torque on the shaft sends its share somewhere =================
+  const NB = ' ';
+  const I = 20, N0 = 1770, NS = 1800, PR = 30000, IFL = 50, LRX = 6, TB = 2;   // examples; sync speed of a four-pole motor on 60 Hz
+  const W0 = N0 * Math.PI / 30, WS = NS * Math.PI / 30;    // 185.4 and 188.5 rad/s
+  const TR = PR / W0, TP = 2 * TR, E0 = 0.5 * I * W0 * W0;  // rated torque 162 N m; plugging torque 324 N m; 344 kJ
+  const DT = 0.01, TMAX = 400, PLAY = 3.2, YTOP = 1900, LEVELS = [20, 50, 100, 320];
+  const SRC1 = 'https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf';
+  const SRC2 = 'https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf';
+  const SRC3 = 'https://www.digikey.com/en/articles/regenerative-braking-on-motor-driven-axes';
+  const SRC4 = 'https://control.com/textbook/variable-speed-motor-controls/ac-motor-braking';
+  const SRC6 = 'https://instrumentationtools.com/ac-motor-braking/';
+  const SRC7 = 'https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg';
+  const el = (id) => document.getElementById(id);
+  const rpm = (w) => w * 30 / Math.PI;
+  // The motor's pull against the speed its field slips past the rotor: 162 N m at full load's slip,
+  // nothing at no slip, and never more than twice rated.
+  const motorT = (slip) => Math.min(TP, TR * slip / (WS - W0));
+
+  // Rates of change for [speed, air and bearings, rotor heat, resistor, supply back, brake, supply in].
+  // reg: 0 coast, 1 DC injection, 2 generating, 3 spring brake, 4 plugging. dir: the way the shaft turns.
+  function rates(w, reg, dir, gen, out) {
+    for (let i = 0; i < 7; i++) out[i] = 0;
+    const Td = dir * (TR * (w / W0) * (w / W0) + TB);
+    let Tb = 0, Tm = 0;
+    out[1] = Math.abs(Td * w);
+    if (reg === 1) { Tb = dir * TR; out[2] = TR * Math.abs(w); }
+    else if (reg === 2) { Tb = TR * w / W0; out[gen] = TR * w * w / W0; }
+    else if (reg === 3) { Tb = dir * TR; out[5] = TR * Math.abs(w); }
+    else if (reg === 4) { const sl = WS + w; Tm = motorT(sl); out[2] = Tm * sl; out[6] = Tm * WS; }
+    out[0] = (-Td - Tb - Tm) / I;
+  }
+  function regimeOf(m, fin, w, live) {
+    if (!live) return 3;
+    if (m === 'coast') return 0;
+    if (m === 'dc') return 1;
+    if (m === 'plug') return 4;
+    return fin && Math.abs(w) < W0 / 10 ? 1 : 2;
+  }
+  // One stop, worked out once in steps of 0.01 s: from Stop at full speed until the shaft stops
+  // (or, plugging with no zero-speed switch, until it runs backwards at full speed).
+  const RUNS = new Map();
+  function runOf(m, fin, zs, lost) {
+    fin = (m === 'dyn' || m === 'regen') && !!fin;
+    zs = m !== 'plug' || !!zs;
+    const key = [m, fin ? 1 : 0, zs ? 1 : 0, lost == null ? '' : lost].join('|');
+    if (RUNS.has(key)) return RUNS.get(key);
+    const gen = m === 'regen' ? 4 : 3, kLost = lost == null ? Infinity : Math.round(lost / DT);
+    const k1 = new Array(7), k2 = new Array(7), k3 = new Array(7), k4 = new Array(7);
+    let s = [W0, 0, 0, 0, 0, 0, 0];
+    const run = { m, fin, zs, lost, S: s.slice(), end: null, endS: null, stop: null, half: null, tenth: null, hand: null, lostW: null, rev: false };
+    for (let k = 0; k < TMAX / DT; k++) {
+      const t = k * DT, live = k < kLost, w = s[0];
+      if (!live && run.lostW == null) run.lostW = w;
+      const dir = w > 1e-12 ? 1 : w < -1e-12 ? -1 : (m === 'plug' && live ? -1 : 1);
+      const reg = regimeOf(m, fin, w, live);
+      if (reg === 1 && m !== 'dc' && run.hand == null) run.hand = t;
+      rates(w, reg, dir, gen, k1);
+      rates(w + DT / 2 * k1[0], reg, dir, gen, k2);
+      rates(w + DT / 2 * k2[0], reg, dir, gen, k3);
+      rates(w + DT * k3[0], reg, dir, gen, k4);
+      const n = s.map((v, i) => v + DT / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+      const part = (f) => s.map((v, i) => v + f * (n[i] - v));
+      if (run.half == null && w > W0 / 2 && n[0] <= W0 / 2) run.half = t + DT * (w - W0 / 2) / (w - n[0]);
+      if (run.tenth == null && w > W0 / 10 && n[0] <= W0 / 10) run.tenth = t + DT * (w - W0 / 10) / (w - n[0]);
+      if ((w > 0 && n[0] <= 0) || (w < 0 && n[0] >= 0)) {
+        const f = w / (w - n[0]);
+        if (reg === 4 && !zs) { if (run.stop == null) { run.stop = t + f * DT; run.rev = true; } }
+        else { const z = part(f); z[0] = 0; run.end = t + f * DT; run.endS = z; if (run.stop == null) run.stop = run.end; break; }
+      }
+      if (run.rev && reg === 4 && n[0] <= -0.999 * W0) {
+        const f = (w + 0.999 * W0) / (w - n[0]);
+        run.end = t + f * DT; run.endS = part(f); break;
+      }
+      s = n;
+      for (let i = 0; i < 7; i++) run.S.push(s[i]);
+    }
+    if (run.end == null) { run.end = (run.S.length / 7 - 1) * DT; run.endS = s.slice(); }
+    if (RUNS.size > 40) RUNS.clear();
+    RUNS.set(key, run);
+    return run;
+  }
+  function stateAt(run, t) {
+    const n = run.S.length / 7 - 1, out = [];
+    if (t <= 0) return run.S.slice(0, 7);
+    if (t >= run.end) return run.endS.slice();
+    const x = t / DT, k = Math.floor(x);
+    if (k >= n) { const t0 = n * DT, f = (t - t0) / (run.end - t0); for (let i = 0; i < 7; i++) out.push(run.S[7 * n + i] + f * (run.endS[i] - run.S[7 * n + i])); return out; }
+    const f = x - k;
+    for (let i = 0; i < 7; i++) out.push(run.S[7 * k + i] + f * (run.S[7 * (k + 1) + i] - run.S[7 * k + i]));
+    return out;
+  }
+  // One direct start of this fan in the same model: the heat meter's unit.
+  const START = (() => {
+    let w = 0, h = 0, t = 0;
+    const acc = (v) => (motorT(WS - v) - TR * (v / W0) * (v / W0) - TB) / I, heat = (v) => motorT(WS - v) * (WS - v);
+    for (let k = 0; k < 6000; k++) {
+      const a1 = acc(w), a2 = acc(w + DT / 2 * a1), a3 = acc(w + DT / 2 * a2), a4 = acc(w + DT * a3);
+      const nw = w + DT / 6 * (a1 + 2 * a2 + 2 * a3 + a4);
+      const nh = h + DT / 6 * (heat(w) + 2 * heat(w + DT / 2 * a1) + 2 * heat(w + DT / 2 * a2) + heat(w + DT * a3));
+      if (nw >= 0.999 * W0) { const f = (0.999 * W0 - w) / (nw - w); return { t: t + f * DT, heat: h + f * (nh - h) }; }
+      w = nw; h = nh; t += DT;
+    }
+    return { t, heat: h };
+  })();
+  const levelFor = (end) => LEVELS.find((L) => end <= 0.97 * L) || LEVELS[LEVELS.length - 1];
+  const stored = (q) => 0.5 * I * q[0] * q[0];
+
+  // ================= the picture's state =================
+  function world(d) {
+    const a = (d && d.a) || {};
+    const w = { method: a.method || 'coast', fin: !!a.fin, zs: a.zs == null ? true : !!a.zs, lost: null, started: false,
+      t: 0, goal: null, rate: 0, Q: [], time: 0, rest: 1, ang: 0.4, dX: 320, dY: 0 };
+    if (a.end) { w.started = true; w.t = runW(w).end; }
+    const T = tgt(w);
+    w.dX = T.x; w.dY = T.y;
+    return w;
+  }
+  const runW = (w) => runOf(w.method, w.fin, w.zs, w.lost);
+  const tNow = (w) => (w.started ? w.t : 0);
+  function tgt(w) {
+    const run = runW(w);
+    return { x: levelFor(run.end), y: w.started && run.rev && w.t >= 0.7 * run.stop ? -YTOP : 0 };
+  }
+  function reset(w) { w.started = false; w.lost = null; w.t = 0; w.goal = null; }
+  function begin(w, T, dur) {
+    w.started = true; w.lost = null; w.t = 0;
+    const end = T != null ? T : runW(w).end;
+    w.goal = end; w.rate = end / dur; w.rest = 0;
+  }
+  // The power is lost now. With the fan at rest or before Stop, it is lost with the fan at full speed.
+  function cut(w, dur) {
+    if (!w.started || w.t >= runW(w).end - 1e-9) {
+      w.started = true; w.t = 0; w.lost = 0;
+      const e = runW(w).end; w.goal = e; w.rate = e / (dur || PLAY); w.rest = 0;
+      return;
+    }
+    if (w.lost != null) return;
+    w.lost = Math.round(w.t / DT) / 100;
+    const e = runW(w).end;
+    w.goal = e; w.rate = Math.max(1e-6, (e - w.t) / (dur || 2.4)); w.rest = 0;
+  }
+  // Script steps.
+  const pick = (m, extra) => (w) => { w.method = m; w.fin = !!(extra && extra.fin); w.zs = !(extra && extra.zs === false); reset(w); };
+  const stopNow = (w) => begin(w, null, PLAY);
+  const stopTo = (T, dur) => (w) => begin(w, typeof T === 'function' ? T(w) : T, dur);
+  const lostNow = (dur) => (w) => cut(w, dur);
+  const halfOf = (w) => runW(w).half;
+
+  function queueScript(w, list) { w.Q = (list || []).map((e) => ({ at: e[0], fn: e[1] })).sort((a, b) => a.at - b.at); }
+  function smooth(w, dt) {
+    const T = tgt(w), a = 1 - Math.exp(-dt * 10);
+    w.dX = Math.exp(Math.log(w.dX) + (Math.log(T.x) - Math.log(w.dX)) * a);
+    if (Math.abs(w.dX / T.x - 1) < 0.003) w.dX = T.x;
+    w.dY += (T.y - w.dY) * a;
+    if (Math.abs(w.dY - T.y) < 5) w.dY = T.y;
+  }
+  const conv = (w) => { const T = tgt(w); return w.dX === T.x && w.dY === T.y; };
+  function stepW(w, dt) {
+    w.time += dt;
+    while (w.Q.length && w.Q[0].at <= w.time + 1e-9) w.Q.shift().fn(w);
+    if (w.goal != null) {
+      w.t = Math.min(w.goal, w.t + w.rate * dt);
+      if (w.t >= w.goal - 1e-12) { w.t = w.goal; w.goal = null; w.rest = 0; }
+    } else w.rest += dt;
+    const q = stateAt(runW(w), tNow(w));
+    w.ang += dt * 2 * Math.PI * 1.1 * q[0] / W0;
+    smooth(w, dt);
+  }
+  const settledW = (w) => !w.Q.length && w.goal == null && w.rest >= 0.4 && conv(w);
+  function finish(w) { let k = 0; while (!settledW(w) && k++ < 6000) stepW(w, 0.02); return w; }
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const P7 = ['Yes, the DC field locks the rotor in place', 'No, a still rotor has no induced current to push back', 'Yes, as long as the DC stays switched on'];
+  const P9 = ['Fit a resistor that can take more heat', 'Brake harder at full speed', 'Finish the stop with DC injection'];
+  const P11 = ['It runs up backwards', 'It stops and stays stopped', 'The interlock opens R at zero'];
+  const P13 = ['The regenerative braking, which needs no supply', 'The spring-applied brake', 'DC injection, as a back-up'];
+  const P15 = ['DC injection to slow it and to hold it', 'Coast to a stop, then hold on DC injection', 'Brake electrically, then hold on a spring brake'];
+  const STEPS = [
+    { kind: 'typed', name: 'Recall: the disc', a: {}, after: [],
+      ans: 'disc', answer: 92.4, decimals: 1, accept: [92.2], unit: 'kJ', want: '92.4' + NB + 'kJ',
+      slips: [{ value: 46.2, hint: 'Energy goes as the speed squared. Twice the speed is four times the energy.' }],
+      task: 'Remember the disc from Mechanics lesson 6. At 2 kg m² and 151.8 rad/s it held 23.1 kJ. Spin it twice as fast. What does it hold, in kJ?',
+      hint: 'Ask what doubling ω does to ω².',
+      why: 'Stored energy is ½Iω². Double ω and ω² is four times as big. 4 × 23.1 = 92.4 kJ.' },
+    { show: true, name: 'Where the energy goes', a: {}, ctl: [], dur: 0, script: [],
+      text: 'Every spinning load stores energy, ½Iω². This fan has 20 kg m² of inertia. It turns at 1770 rev/min, which is 185.4 rad/s. So it holds 344 kJ. Pressing Stop cannot destroy that energy. It has to go somewhere. Each way to stop a motor sends it to a different place. It can go to the air and bearings, the rotor, a resistor or the supply. That choice decides how fast it stops, what gets hot, and what still works if the power fails.',
+      read: 'The fan at 1770 rev/min holds 344 kJ, drawn as a full energy bar.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A smaller fan', a: {}, after: [],
+      ans: 'small', answer: 59.2, decimals: 1, unit: 'kJ', want: '59.2' + NB + 'kJ',
+      slips: [{ value: 118.4, hint: 'Halve it. The energy is ½Iω².' }, { value: 0.38, hint: 'Square the speed before you multiply.' }, { value: 5402, hint: 'Use the speed in rad/s, not rev/min.' }],
+      task: 'A smaller fan has 5 kg m² of inertia and turns at 1470 rev/min, which is 153.9 rad/s. What energy does it store, in kJ?',
+      hint: 'Square the speed in rad/s, multiply by 5, then halve it.',
+      why: '½ × 5 × 153.9² = 59,200 J, which is 59.2 kJ.' },
+    { show: true, name: 'Coasting', a: {}, ctl: ['method'], dur: 4.6,
+      script: [[0.4, pick('coast')], [0.9, stopNow]],
+      text: 'Pick Coast and press Stop. The supply simply opens. Only drag from the air and the bearings slows the fan. That drag goes as the speed squared. So it is strong at first and weak near the end. The fan is at half speed by 22 s. It only reaches a tenth at 150 s. It stops at 301 s, five minutes on. Coasting costs nothing. It puts no heat in the windings or rotor. But the shaft keeps turning long after the button is pressed.',
+      read: 'Coasting, the fan reaches half speed at 22 s and stops at 301 s. All 344 kJ goes to the air and bearings.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Half speed', a: {}, after: [[0.3, stopTo(halfOf, 2.2)]],
+      ans: 'half', answer: 86, decimals: 0, accept: [85.9], unit: 'kJ', want: '86' + NB + 'kJ',
+      slips: [{ value: 172, hint: 'Energy goes as the speed squared. Half the speed leaves a quarter.' }],
+      task: "At half speed, how much of the fan's 344 kJ is left, in kJ?",
+      hint: 'Square the half, then take that share of 344 kJ.',
+      why: '(½)² = ¼, and 344 ÷ 4 = 86 kJ. Three-quarters of the energy has gone in the first 22 s. The last quarter takes the other 279 s.' },
+    { show: true, name: 'DC injection', a: {}, ctl: ['method'], dur: 4.6,
+      script: [[0.4, pick('dc')], [0.9, stopNow]],
+      text: 'Pick *DC injection*. The AC is switched off. Then DC is fed into the stator. That makes a field that stands still. The spinning rotor cuts through it. That induces currents in its bars. Like any induced current, they push against the motion that makes them. The fan stops in 18 s. Of its 344 kJ, 236 kJ ends as heat in the rotor. The other 108 kJ goes to the air.',
+      read: 'With DC injection the fan stops in 18 s, with 236 kJ as rotor heat and 108 kJ to the air.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Holding a hoist', a: { method: 'dc', end: true }, after: [],
+      opts: P7, want: P7[1],
+      task: 'A hoist motor is stopped by DC injection, with its load hanging. Will the DC hold the load still?',
+      hint: 'Ask what makes the rotor currents flow.',
+      hints: { [P7[0]]: 'The rotor bars carry current only while they cut the field. What cuts it when nothing moves?', [P7[2]]: 'Even with the DC on, a still rotor induces nothing. And a power cut takes the DC away.' },
+      why: 'The braking force comes from currents that motion induces. With the rotor still, there are none. So the load can creep down. Holding it takes a mechanical brake.' },
+    { show: true, name: 'Dynamic braking', a: {}, ctl: ['method', 'fin'], dur: 4.6,
+      script: [[0.4, pick('dyn')], [0.9, stopNow]],
+      text: "Pick Dynamic. The motor now runs as a generator, feeding a resistor. Remember the drive in Motors lesson 3? It tripped when its big fan was stopped quickly. The energy had nowhere to go but the DC link. A *braking resistor* gives it somewhere. Here 207 kJ ends as heat in the resistor. But a generator's voltage falls with its speed. So the braking fades as the fan slows. The fan reaches a tenth of full speed at 37 s. Then it crawls on until 87 s.",
+      read: 'With dynamic braking the fan reaches a tenth of full speed at 37 s, then crawls on to stop at 87 s.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A centrifuge', a: { method: 'dyn', end: true }, after: [[0.3, pick('dyn', { fin: true })], [0.8, stopNow]],
+      opts: P9, want: P9[2],
+      task: 'A drive brakes a centrifuge into its braking resistor. The lid unlocks only at rest. But the last few turns take most of a minute. What fixes that?',
+      hint: 'Ask why the end of the stop is slow.',
+      hints: { [P9[0]]: 'Near zero there is little current for any resistor to take.', [P9[1]]: 'That shortens the start of the stop. But the braking still fades as the speed falls.' },
+      why: "The braking fades because a generator's voltage falls with its speed. DC injection does not fade that way. And little energy is left near zero. So a short burst of it ends the stop." },
+    { show: true, name: 'Regenerative braking', a: {}, ctl: ['method', 'fin'], dur: 4.6,
+      script: [[0.4, pick('regen', { fin: true })], [0.9, stopNow]],
+      text: 'Now pick Regenerative. The motor generates just as before. This time the drive turns the energy into AC. It sends it back onto the supply, where other loads use it. So the 207 kJ that dynamic braking burnt is reused instead. The braking fades near zero in the same way. At a tenth of full speed, only a hundredth of the energy is left: 3.4 kJ. So switch on Finish with DC. DC injection takes over there. The fan stops at 40 s.',
+      read: 'With regenerative braking and Finish with DC on, the fan stops at 40 s, with 204 kJ back on the supply and 3.4 kJ in the rotor.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Reversed on the run', a: { method: 'plug', zs: false }, after: [[0.3, stopNow]],
+      opts: P11, want: P11[0],
+      task: "Plugging means reversing the supply while the motor still turns forward. Lesson 2's reversing contactors can do it. F opens and R closes at once. The fan slows to zero speed with R still closed. What happens next?",
+      hint: 'Ask which way the field is turning at zero speed.',
+      hints: { [P11[1]]: 'At zero the field is still turning backwards. What does a motor do in a turning field?', [P11[2]]: 'The interlock only keeps F and R from closing together. It knows nothing of speed.' },
+      why: 'At zero speed the reversed field is still turning. So the motor simply starts in reverse, as it would from standstill. Something must open R at zero.' },
+    { show: true, name: 'Plugging', a: {}, ctl: ['method', 'zs'], dur: 4.6,
+      script: [[0.4, pick('plug')], [0.9, stopNow]],
+      text: "Pick Plugging and press Stop. The field turns against the rotor. It pulls twice rated torque. The fan stops fastest, in 10 s. But the current is about a start's, around 300 A. And the supply pours energy in too. The rotor takes 277 kJ from the fan plus 605 kJ from the supply. That is 882 kJ in all, 2.2 times a direct start's 398 kJ. A *zero-speed switch* on the shaft opens R as the fan stops. With that switch off, the fan runs up backwards.",
+      read: "Plugging stops the fan in 10 s but puts 882 kJ into the rotor, 2.2 starts' worth. Without the zero-speed switch it runs on into reverse.",
+      still: () => setStill() },
+    { kind: 'pick', name: 'The supply fails', a: { method: 'regen' }, after: [[0.3, stopTo(5, 1.0)], [1.5, lostNow(2.2)]],
+      opts: P13, want: P13[1],
+      task: 'A drive is braking the fan regeneratively when the supply fails. Which brake still works?',
+      hint: 'Ask which brake needs no supply at all.',
+      hints: { [P13[0]]: 'Regenerative braking sends the energy back onto the supply. With the supply dead, where can it go?', [P13[2]]: 'DC injection feeds the stator from the supply. That has gone too.' },
+      why: 'Each of these electrical brakes needs the supply or a working drive. A spring-applied brake is held off by power. So losing the power sets it.' },
+    { show: true, name: 'Power lost', a: {}, ctl: ['method', 'fin', 'zs', 'lost'], dur: 4.6,
+      script: [[0.4, pick('regen')], [0.8, stopTo(5, 1.1)], [2.0, lostNow(2.0)]],
+      text: "Pick Regenerative, press Stop, then press Power lost at 5 s. The drive trips. Its braking ends at 1186 rev/min. This fan's motor carries a *spring-applied brake*. An electromagnet holds it off. With the power gone, the spring sets it. The fan stops at 18 s. The brake takes 126 kJ as heat. Without that brake, the fan would coast on for minutes. A windlass motor carries one for the same reason.",
+      read: 'With the power lost at 5 s, the spring brake sets and stops the fan at 18 s, taking 126 kJ as heat.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A windlass', a: {}, after: [],
+      opts: P15, want: P15[2],
+      task: 'An anchor windlass lowers its chain, stops it, then must hold it. Which pairing fits?',
+      hint: 'Ask what each brake can do with the shaft still, and with the power gone.',
+      hints: { [P15[0]]: 'DC injection gives no force with the rotor still. And it dies with the power.', [P15[1]]: 'A chain running out does not coast to a stop. Something must take its energy.' },
+      why: 'Electrical braking takes the energy while the chain moves. A spring brake holds it at rest. It also sets by itself if the power fails.' },
+    { kind: 'typed', name: 'Plugging current', a: { method: 'plug' }, after: [],
+      ans: 'plug', answer: 240, decimals: 0, unit: 'A', want: '240' + NB + 'A',
+      slips: [{ value: 40, hint: "That is its running current. Plugging draws about a start's." }, { value: 46, hint: 'Six times means multiply: 6 × 40.' }],
+      task: "A pump motor's full-load current is 40 A. It starts at 6 times that. You plug it to stop it. Take the plugging current as its starting current. What does it draw, in A?",
+      hint: 'Plugging draws about the starting current, 6 times full load.',
+      why: "It draws 6 × 40 = 240 A for the whole stop. Lesson 2's fan, reversed on the run, drew the same. That was plugging by accident." },
+    { kind: 'typed', name: 'Starting in star', a: {}, after: [],
+      ans: 'star', answer: 80, decimals: 0, unit: 'A', want: '80' + NB + 'A',
+      slips: [{ value: 139, hint: 'Each winding gets 58% of the voltage. But the line current falls to a third.' }, { value: 240, hint: "Star cuts the line current. Use lesson 4's third." }],
+      task: 'That pump motor starts at 240 A direct on line. Started in star, what line current does it draw, in A?',
+      hint: 'Star changes the line current by a fixed share.',
+      why: 'In star the line current falls to a third: 240 ÷ 3 = 80 A.' },
+  ];
+  const FINISH = "A spinning load stores ½Iω², and every stop sends it somewhere. Coasting gives it to the air, slowly. DC injection heats the rotor. Plugging heats it most, with the supply's energy on top, and needs a zero-speed switch. Dynamic braking burns the energy in a resistor, and regenerative braking returns it to the supply, but both fade near zero. When the power fails, only a brake that sets without power still works.";
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false;
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  const UNIT_GAP = /(\d) (?=(?:kJ\b|kW\b|kg\b|rev\/min|rad\/s|N m\b|A\b|V\b|s\b|minutes?\b))/g;
+  function write(node, s) {
+    s = String(s || '').replace(UNIT_GAP, '$1' + NB).replace(/N m\b/g, 'N' + NB + 'm');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  const trim1 = (v) => K.fmt(v, { decimals: 1 }).replace(/\.0$/, '');
+  function kj(J) { const v = J / 1000; return (v < 9.95 ? trim1(v) : K.fmt(v, { decimals: 0 })) + NB + 'kJ'; }
+  const secs = (t) => Math.round(t) + NB + 's';
+  function startsText(J) { const v = trim1(J / START.heat); return v === '1' ? '1 start' : v + ' starts'; }
+
+  // ================= controls =================
+  const METHODS = [{ value: 'coast', label: 'Coast' }, { value: 'dc', label: 'DC injection' }, { value: 'dyn', label: 'Dynamic' }, { value: 'regen', label: 'Regenerative' }, { value: 'plug', label: 'Plugging' }];
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const CTL = {
+    method: K.choice({ id: 'method', label: 'Way to stop', options: METHODS, value: 'coast', into: '#switches' }),
+    fin: K.toggle({ id: 'fin', label: 'Finish with DC', value: false, into: '#switches' }),
+    zs: K.toggle({ id: 'zs', label: 'Zero-speed switch', value: true, into: '#switches' }),
+  };
+  const IDS = ['method', 'fin', 'zs'];
+  const pushed = { method: 'coast', fin: false, zs: true };
+  const synced = {};
+  const same = (a, b) => a === b;
+  function syncCtl() {
+    IDS.forEach((id) => { const v = W[id]; if (synced[id] !== v) { CTL[id].set(v, true); pushed[id] = CTL[id].get(); synced[id] = v; } });
+  }
+  const isGen = (m) => m === 'dyn' || m === 'regen';
+  const ctlOn = (d, id) => !finished && !held && !!d.show && (d.ctl || []).indexOf(id) >= 0 &&
+    (id === 'fin' ? isGen(W.method) : id === 'zs' ? W.method === 'plug' : true);
+  const btnOn = (d, key) => !finished && !held && !!d.show && (d.ctl || []).indexOf(key) >= 0;
+  function applyCtl(id, v) {
+    if (id === 'method') W.method = v;
+    else if (id === 'fin') W.fin = !!v;
+    else W.zs = !!v;
+    reset(W);
+    W.Q = [{ at: W.time + 0.5, fn: stopNow }];
+  }
+  const stopBtn = K.button({ label: 'Stop', into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!btnOn(d, 'method')) return;
+    userAct(); begin(W, null, PLAY); kick();
+  } });
+  const lostBtn = K.button({ label: 'Power lost', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!btnOn(d, 'lost')) return;
+    userAct(); cut(W); kick();
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished || !(d.script && d.script.length)) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'right') playAfter(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()];
+    if (d.show || finished || !solved(S[at()])) return;
+    S[at()].why = !S[at()].why;
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  const RE = K.readout({ id: 'rstore', label: 'Energy stored', fmt: (v) => kj(v), into: '#outs' });
+  const RT = K.readout({ id: 'rtime', label: 'Time since Stop', fmt: (v) => secs(v), into: '#outs' });
+  const RR = K.readout({ id: 'rrotor', label: 'Rotor heat', fmt: (v) => kj(v), into: '#outs' });
+
+  // ================= motion: one animation runs every demonstration and every move =================
+  const anim = K.anim({ button: false, label: 'The stop', step: (dt) => {
+    if (finished || held) return false;
+    stepW(W, Math.min(dt, 0.1));
+    render(at());
+    return !settledW(W);
+  } });
+  function kick() {
+    if (held) return;
+    if (quiet()) { finish(W); return; }
+    if (!settledW(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move ends a demonstration's script where it stands.
+  function userAct() { held = false; W.Q = []; }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (d.after && d.after.length && solved(S[i])) { queueScript(W, d.after); finish(W); }
+  }
+  function playAfter(i) {
+    const d = STEPS[i];
+    if (!d.after || !d.after.length || i !== at()) return;
+    anim.pause();
+    W = world(d); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration at the moment its words end on.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.script); finish(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ================= drawing =================
+  const svg = el('scene'), art = el('art');
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function S_(tag, attrs, text, into) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; (into || art).appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2, into) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }, null, into);
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const TAGS = { ac: 'AC supply', open: 'supply open', dc: 'DC into stator', res: 'into resistor', back: 'back to supply', rev: 'supply reversed', lost: 'power lost' };
+  function supplyOf(w, run, t, om) {
+    if (!w.started) return 'ac';
+    if (w.lost != null && t >= w.lost - 1e-9) return 'lost';
+    if (t >= run.end - 1e-9 && Math.abs(om) < 1e-6) return 'open';
+    if (w.method === 'coast') return 'open';
+    if (w.method === 'plug') return 'rev';
+    if (w.method === 'dc' || (w.fin && Math.abs(om) < W0 / 10)) return 'dc';
+    return w.method === 'dyn' ? 'res' : 'back';
+  }
+  const SX = 50, MTOP = 50, SHY = 71, BKX = 140, FX = 222, FY = 71, FR = 38;
+  const BARX = 128, BARW = 122, VALX = 256, ROW0 = 154, ROWH = 20;
+  const MX0 = 10, MW = 240, X0 = 46, X1 = 322, Y0 = 328, Y1 = 432;
+  const XTICKS = { 20: [0, 5, 10, 15, 20], 50: [0, 10, 20, 30, 40, 50], 100: [0, 25, 50, 75, 100], 320: [0, 100, 200, 300] };
+
+  function paint() {
+    const w = W, run = runW(w), t = tNow(w), q = stateAt(run, t), om = q[0], sp = Math.abs(om) / W0, rev = om < -1e-6;
+    art.textContent = '';
+    // ---- the supply and the motor ----
+    const mode = supplyOf(w, run, t, om);
+    tx(14, 14, TAGS[mode], mode === 'rev' || mode === 'lost' ? 'tw' : 'tl', 'start');
+    if (mode === 'res') S_('path', { class: 'wire', d: 'M50 19l-5 2l10 2l-10 2l10 2l-10 2l5 2' });
+    else ln('wire' + (mode === 'lost' ? ' off' : ''), SX - 14, 24, SX + 14, 24);
+    const top = mode === 'res' ? 31 : 24, gap = mode === 'open' || mode === 'lost';
+    if (gap) {
+      ln('wire' + (mode === 'lost' ? ' off' : ''), SX, top, SX, 31);
+      ln('wire' + (mode === 'lost' ? ' off' : ''), SX, 41, SX, MTOP);
+      ln('wire' + (mode === 'lost' ? ' off' : ''), SX, 41, SX + 8, 32);
+    } else {
+      ln('wire', SX, top, SX, MTOP);
+      const up = mode === 'res' || mode === 'back';
+      S_('path', { class: 'flow' + (mode === 'rev' ? ' w' : ''), d: up ? 'M45 45L55 45L50 36Z' : 'M45 35L55 35L50 44Z' });
+    }
+    S_('rect', { class: 'motor', x: 18, y: MTOP, width: 64, height: 42, rx: 6 });
+    tx(SX, 75.5, 'motor', 'tm');
+    ln('shaft', 82, SHY, FX, SHY);
+    // ---- the spring brake on the shaft ----
+    const set = w.lost != null && t >= w.lost - 1e-9;
+    S_('rect', { class: 'disc', x: BKX - 3, y: SHY - 20, width: 6, height: 40, rx: 2 });
+    S_('rect', { class: 'pad' + (set ? ' set' : ''), x: BKX - 6, y: set ? SHY - 26 : SHY - 30, width: 12, height: 6, rx: 1.5 });
+    S_('rect', { class: 'pad' + (set ? ' set' : ''), x: BKX - 6, y: set ? SHY + 20 : SHY + 24, width: 12, height: 6, rx: 1.5 });
+    tx(BKX, 116, set ? 'brake set' : 'brake off', set ? 'tl' : 'tm');
+    // ---- the fan: a blur at speed, blades when slow ----
+    const rc = rev ? ' rev' : '';
+    S_('circle', { class: 'blur' + rc, cx: FX, cy: FY, r: FR, 'fill-opacity': r1((0.1 + 0.28 * sp) * 100) / 100 });
+    const bo = Math.round((1 - 0.72 * sp) * 100) / 100;
+    for (let k = 0; k < 4; k++) {
+      const a = w.ang + k * Math.PI / 2, cx = FX + 19 * Math.cos(a), cy = FY + 19 * Math.sin(a);
+      S_('ellipse', { class: 'blade' + rc, cx: r1(cx), cy: r1(cy), rx: 16, ry: 7, 'fill-opacity': bo, transform: 'rotate(' + r1(a * 180 / Math.PI) + ' ' + r1(cx) + ' ' + r1(cy) + ')' });
+    }
+    S_('circle', { class: 'hub', cx: FX, cy: FY, r: 6 });
+    if (sp > 0.01) {
+      const RA = 46, a0 = -150 * Math.PI / 180, a1 = -35 * Math.PI / 180;
+      const P = (a) => [FX + RA * Math.cos(a), FY + RA * Math.sin(a)];
+      const p0 = P(a0), p1 = P(a1);
+      S_('path', { class: 'spin' + rc, d: 'M' + r1(p0[0]) + ' ' + r1(p0[1]) + 'A' + RA + ' ' + RA + ' 0 0 1 ' + r1(p1[0]) + ' ' + r1(p1[1]) });
+      const ah = rev ? a0 : a1, pt = P(ah), sg = rev ? -1 : 1;
+      const ux = -Math.sin(ah) * sg, uy = Math.cos(ah) * sg, nx = Math.cos(ah), ny = Math.sin(ah);
+      const tip = [pt[0] + ux * 6, pt[1] + uy * 6], b = [pt[0] - ux * 3, pt[1] - uy * 3];
+      S_('path', { class: 'head' + rc, d: 'M' + r1(tip[0]) + ' ' + r1(tip[1]) + 'L' + r1(b[0] + nx * 5) + ' ' + r1(b[1] + ny * 5) + 'L' + r1(b[0] - nx * 5) + ' ' + r1(b[1] - ny * 5) + 'Z' });
+    }
+    // ---- the energy still stored ----
+    tx(308, 14, 'energy', 'tc'); tx(308, 28, 'stored', 'tc');
+    S_('rect', { class: 'track', x: 296, y: 34, width: 24, height: 74, rx: 3 });
+    const fs = 74 * Math.min(1, stored(q) / E0);
+    if (fs > 0.4) S_('rect', { class: 'f-store' + rc, x: 296, y: r1(108 - fs), width: 24, height: r1(fs), rx: 3 });
+    // ---- where it has gone ----
+    tx(10, 136, 'where the ' + kj(E0) + ' has gone', 'tc', 'start');
+    const plugIn = q[6] > 1;
+    const rows = [
+      { name: 'air and bearings', v: q[1], cls: 'f-air', text: kj(q[1]) },
+      { name: 'rotor heat', v: q[2], cls: 'f-heat', text: '' },
+      { name: 'resistor', v: q[3], cls: 'f-heat', text: kj(q[3]) },
+      plugIn ? { name: 'supply', v: q[6], cls: 'f-in', text: kj(q[6]) + ' in', warn: true } : { name: 'supply', v: q[4], cls: 'f-back', text: kj(q[4]) + ' back' },
+      { name: 'brake', v: q[5], cls: 'f-heat', text: kj(q[5]) },
+    ];
+    rows.forEach((r, k) => {
+      const c = ROW0 + ROWH * k, on = r.v > 50;
+      tx(10, c + 4.5, r.name, 'tl', 'start');
+      S_('rect', { class: 'track', x: BARX, y: c - 6, width: BARW, height: 12, rx: 3 });
+      const fw = BARW * Math.min(1, r.v / E0);
+      if (fw > 0.4) S_('rect', { class: r.cls, x: BARX, y: c - 6, width: r1(fw), height: 12, rx: 3 });
+      if (r.v > E0 * 1.001) S_('path', { class: 'chev', d: 'M' + (BARX + BARW - 9) + ' ' + (c - 4) + 'l6 4l-6 4z' });
+      if (on && r.text) tx(VALX, c + 4.5, r.text, r.warn ? 'tw' : 'tm', 'start');
+    });
+    // ---- the heat meter ----
+    tx(10, 258, 'rotor heat, in direct starts', 'tc', 'start');
+    S_('rect', { class: 'track', x: MX0, y: 266, width: MW, height: 12, rx: 3 });
+    const st = q[2] / START.heat, mw = MW * Math.min(st, 4) / 4;
+    if (mw > 0.4) S_('rect', { class: 'f-heat', x: MX0, y: 266, width: r1(mw), height: 12, rx: 3 });
+    for (let k = 1; k <= 4; k++) { const x = MX0 + MW * k / 4; ln('tick', x, 263, x, 281); tx(x, 294, String(k), 'tm'); }
+    tx(VALX, 276.5, startsText(q[2]), 'tl', 'start');
+    // ---- speed against time ----
+    tx(10, 316, 'speed, rev/min', 'tc', 'start');
+    const Xp = (tt) => X0 + (X1 - X0) * Math.min(tt, w.dX) / w.dX;
+    const Yp = (n) => K.clamp(Y1 - (Y1 - Y0) * (n - w.dY) / (YTOP - w.dY), Y0, Y1);
+    ln('ax', X0, Y0, X0, Y1); ln('ax', X0, Y1, X1, Y1);
+    const yt = w.dY < -950 ? [-1500, 0, 1500] : [0, 500, 1000, 1500];
+    yt.forEach((v) => { if (v < w.dY - 1) return; const y = Yp(v); ln('tick', X0 - 4, y, X0, y); tx(X0 - 7, y + 4.5, v < 0 ? '−' + (-v) : String(v), 'tm', 'end'); });
+    if (w.dY < -100) ln('zero', X0, Yp(0), X1, Yp(0));
+    const lv = LEVELS.reduce((b, v) => (Math.abs(Math.log(v / w.dX)) < Math.abs(Math.log(b / w.dX)) ? v : b), 20);
+    XTICKS[lv].forEach((v) => { if (v > w.dX * 1.001) return; const x = Xp(v); ln('tick', x, Y1, x, Y1 + 4); tx(x, 448, String(v), 'tm'); });
+    tx((X0 + X1) / 2, 466, 'time since Stop, s', 'tm');
+    const path = (pts) => 'M' + pts.map((p) => r1(Xp(p[0])) + ' ' + r1(Yp(p[1]))).join('L');
+    const key = [];
+    if (w.method !== 'coast') {
+      const c = runOf('coast', false, true, null), te = Math.min(w.dX, c.end), pts = [];
+      for (let k = 0; k <= 80; k++) { const tt = te * k / 80; pts.push([tt, rpm(stateAt(c, tt)[0])]); }
+      S_('path', { class: 'base', d: path(pts) });
+      key.push({ kind: 'dash', text: 'coast' });
+    }
+    if (!w.started) S_('circle', { class: 'dot', cx: X0, cy: r1(Yp(N0)), r: 4 });
+    else {
+      const tt = Math.min(t, run.end), times = [];
+      for (let k = 0; k <= 160; k++) times.push(tt * k / 160);
+      [run.stop, run.lost, run.hand].forEach((v) => { if (v != null && v > 0 && v < tt) times.push(v); });
+      times.sort((a, b) => a - b);
+      const pts = times.map((x) => [x, rpm(stateAt(run, x)[0])]);
+      const fwd = run.rev ? pts.filter((p) => p[0] <= run.stop + 1e-9) : pts;
+      const back = run.rev ? pts.filter((p) => p[0] >= run.stop - 1e-9) : [];
+      if (fwd.length > 1) S_('path', { class: 'trace', d: path(fwd) });
+      if (back.length > 1) { S_('path', { class: 'trace rev', d: path(back) }); key.push({ kind: 'red', text: 'backwards' }); }
+      if (run.hand != null && t >= run.hand) {
+        S_('circle', { class: 'dot', cx: r1(Xp(run.hand)), cy: r1(Yp(rpm(stateAt(run, run.hand)[0]))), r: 4 });
+        key.push({ kind: 'dot', text: 'DC takes over' });
+      }
+      if (w.lost != null && t >= w.lost) {
+        S_('circle', { class: 'dot w', cx: r1(Xp(w.lost)), cy: r1(Yp(rpm(run.lostW))), r: 4 });
+        key.push({ kind: 'dotw', text: 'power lost' });
+      }
+    }
+    // The graph's key, in one row under it: only what is drawn now.
+    let kx = 10;
+    key.forEach((k) => {
+      const line = k.kind === 'dash' || k.kind === 'red', warn = k.kind === 'red' || k.kind === 'dotw', gap = line ? 24 : 14;
+      if (k.kind === 'dash') S_('line', { class: 'base', x1: kx, y1: 482, x2: kx + 18, y2: 482 });
+      else if (line) ln('trace rev', kx, 482, kx + 18, 482);
+      else S_('circle', { class: 'dot' + (k.kind === 'dotw' ? ' w' : ''), cx: kx + 5, cy: 482, r: 4 });
+      const n = tx(kx + gap, 486.5, k.text, warn ? 'tw' : 'tm', 'start');
+      let wd = 0;
+      try { wd = n.getComputedTextLength(); } catch (e) { wd = 0; }
+      kx += gap + (wd > 0 ? wd : 7.6 * k.text.length) + 16;
+    });
+    svg.setAttribute('aria-label', describe(w, run, t, q));
+  }
+  function describe(w, run, t, q) {
+    const n = Math.round(Math.abs(rpm(q[0])));
+    let s = 'A motor drives a fan on a shaft, with a spring brake on the shaft that is ' + (w.lost != null && t >= w.lost ? 'set' : 'off') + '. ';
+    s += n < 1 ? 'The fan is at rest. ' : 'The fan turns ' + (q[0] < 0 ? 'backwards ' : '') + 'at ' + n + ' rev/min. ';
+    s += 'Its energy bar is ' + Math.round(100 * Math.min(1, stored(q) / E0)) + '% full. Bars show where the energy has gone: air and bearings ' + kj(q[1]) + ', rotor heat ' + kj(q[2]) + ', resistor ' + kj(q[3]) + ', supply ' + (q[6] > 1 ? kj(q[6]) + ' fed in' : kj(q[4]) + ' back') + ', brake ' + kj(q[5]) + '. ';
+    s += 'The heat meter reads ' + startsText(q[2]) + '. Below, a graph of speed against time since Stop.';
+    return s;
+  }
+
+  // The line under the picture: what is happening now.
+  function sayNow() {
+    const w = W, run = runW(w), t = tNow(w), q = stateAt(run, t), om = q[0], E = kj(E0);
+    if (!w.started) return 'The fan turns at ' + N0 + ' rev/min on its AC supply, holding all ' + E + '.';
+    const done = t >= run.end - 1e-9, still = done && Math.abs(om) < 1e-6;
+    if (w.lost != null && t >= w.lost - 1e-9) {
+      const first = w.lost < 1e-9 ? 'The power was lost with the fan at full speed, so the spring brake set at once.'
+        : 'The power was lost at ' + secs(w.lost) + ', at ' + Math.round(Math.abs(rpm(run.lostW))) + ' rev/min, so ' + (w.method === 'coast' ? '' : 'any electrical braking ended and ') + 'the spring brake set.';
+      return first + (still ? ' It stopped the fan at ' + secs(run.end) + ', taking ' + kj(q[5]) + ' as heat.' : ' It has taken ' + kj(q[5]) + ' as heat so far.');
+    }
+    const m = w.method;
+    if (m === 'coast') return still ? 'The fan stopped at ' + secs(run.end) + '. All ' + E + ' went into the air and the bearings, and none into the motor.'
+      : 'The supply is open, so only the air and the bearings slow the fan. ' + kj(q[1]) + ' of its ' + E + ' has gone into the air so far.';
+    if (m === 'dc') return still ? 'The fan stopped at ' + secs(run.end) + '. ' + kj(q[2]) + ' of its ' + E + ' became rotor heat, and ' + kj(q[1]) + ' went into the air.'
+      : 'DC in the stator makes a field that stands still. The turning rotor cuts it, and the currents this induces push back.';
+    if (isGen(m)) {
+      const to = m === 'dyn' ? q[3] : q[4];
+      if (still && run.hand != null) return 'DC injection took over at ' + Math.round(N0 / 10) + ' rev/min, and the fan stopped at ' + secs(run.end) + '. ' + (m === 'dyn' ? 'The resistor took ' : 'The supply took back ') + kj(to) + ', and the rotor only ' + kj(q[2]) + '.';
+      if (still) return 'The fan stopped at ' + secs(run.end) + '. ' + (m === 'dyn' ? 'The resistor took ' : 'The supply took back ') + kj(to) + ' of its ' + E + '. Near zero the braking was weak, so the fan crawled.';
+      if (run.hand != null && t >= run.hand) return 'Below a tenth of full speed, DC injection has taken over to finish the stop.';
+      return m === 'dyn' ? 'The motor generates into the resistor. Its voltage falls with its speed, so the braking weakens as the fan slows.'
+        : 'The motor generates, and the drive sends the energy back to the supply. The braking weakens as the fan slows.';
+    }
+    if (still) return 'The fan stopped at ' + secs(run.end) + ', the fastest stop. The rotor took ' + kj(q[2]) + ': ' + kj(q[2] - q[6]) + ' from the fan and ' + kj(q[6]) + ' from the supply.';
+    if (run.rev && t >= run.stop) return done ? "Nothing opened the reverse contactor at zero speed, so the fan ran up backwards. It now turns near " + N0 + " rev/min the wrong way, and the rotor has taken " + startsText(q[2]) + "' worth of heat."
+      : 'Nothing opened the reverse contactor at zero speed. So the fan is running up backwards, and the rotor heat has reached ' + startsText(q[2]) + '.';
+    return 'The reversed field turns against the rotor with ' + Math.round(TP) + ' N m. The supply feeds the rotor too, so its heat climbs fast.';
+  }
+
+  // ================= layout =================
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st), w = W;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    const showOn = !finished && !held && !!d.show;
+    let any = false;
+    IDS.forEach((id) => { const on = ctlOn(d, id); CTL[id].el.hidden = !on; any = any || on; });
+    el('switches').hidden = !any;
+    stopBtn.el.hidden = !btnOn(d, 'method');
+    lostBtn.el.hidden = !btnOn(d, 'lost');
+    replayBtn.el.hidden = !showOn || REDUCE || !(d.script && d.script.length);
+    el('replay').hidden = stopBtn.el.hidden && lostBtn.el.hidden && replayBtn.el.hidden;
+    const say = el('say'), sayText = showOn ? sayNow() : '';
+    write(say, sayText); say.hidden = !sayText;
+    const q = stateAt(runW(w), tNow(w));
+    RE.set(stored(q));
+    RT.set(tNow(w));
+    RR.set(q[2]);
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sol;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { syncCtl(); layout(i); paint(); }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = at(), d = STEPS[i];
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    IDS.forEach((id) => {
+      if (same(p[id], pushed[id])) return;
+      if (ctlOn(d, id)) { userAct(); applyCtl(id, p[id]); pushed[id] = p[id]; }
+      else CTL[id].set(pushed[id], true);
+    });
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet() && !held) finish(W);
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const R = (m, o) => runOf(m, !!(o && o.fin), !(o && o.zs === false), o && o.lost != null ? o.lost : null);
+  const kJ = (J) => J / 1000, r0 = Math.round, r1d = (v) => Math.round(v * 10) / 10;
+  const endShow = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.script); return finish(w); };
+  const endAfter = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.after); return finish(w); };
+  const total = (s) => stored(s) + s[1] + s[2] + s[3] + s[4] + s[5];
+
+  K.check('A small motor of 30 kW or less normally has a starting torque of 1.5 to 2.5 times rated: the plugging torque drawn, 324 N m, is twice the rated 30 kW ÷ 185.4 rad/s = 162 N m', () =>
+    r0(TR) === 162 && r0(TP) === 324 && TP / TR >= 1.5 && TP / TR <= 2.5 && PR <= 30000 && r1d(W0) === 185.4, { source: SRC1 });
+  K.check("Starting current is typically six times the rated full-load current: the plugging current here is taken as a start's, six times full load", () =>
+    LRX === 6 && LRX * IFL === 300 && STEPS[idx('Plugging current')].answer === LRX * 40, { source: SRC2 });
+  K.check('Coasting continues until the kinetic energy is expended, which can take quite a long time: the coasting fan turns until all its stored energy has gone to the air and bearings, over three times as long as any brake', () => {
+    const c = R('coast');
+    return K.near(c.endS[1], E0, E0 * 1e-6) && ['dc', 'dyn', 'regen', 'plug'].every((m) => R(m).end * 3 < c.end);
+  }, { source: SRC3 });
+  K.check('DC injection energises the stator windings with DC instead of AC: here all of its braking energy becomes rotor heat, and none goes to a resistor or the supply', () => {
+    const r = R('dc');
+    return r.endS[2] > 0 && r.endS[3] === 0 && r.endS[4] === 0 && r.endS[6] === 0;
+  }, { source: SRC4 });
+  K.check('Dynamic braking works the motor as a generator, dissipating energy through a resistive load: here its braking energy all goes to the resistor, none to the rotor or the supply', () => {
+    const r = R('dyn');
+    return r.endS[3] > 0 && r.endS[2] === 0 && r.endS[4] === 0;
+  }, { source: SRC4 });
+  K.check('Regenerative braking converts the energy into usable AC placed back on the AC line for other devices: here the same braking energy all goes back to the supply, none to a resistor', () => {
+    const a = R('dyn'), b = R('regen');
+    return b.endS[3] === 0 && b.endS[2] === 0 && K.near(b.endS[4], a.endS[3], 1e-6);
+  }, { source: SRC6 });
+  K.check('The motor has a fail-safe disc brake, spring applied and released by an electromagnet: the drawn brake takes nothing while the power is on, and sets once the power is lost', () =>
+    R('regen').endS[5] === 0 && R('coast').endS[5] === 0 && R('regen', { lost: 5 }).endS[5] > 0, { source: SRC7 });
+  K.check('Coasting: the fan turns for 301 s, until all 344 kJ has gone to the air and bearings', () => {
+    const c = R('coast');
+    return r0(c.end) === 301 && r0(kJ(c.endS[1])) === 344 && r0(kJ(E0)) === 344;
+  });
+  K.check('DC injection: its steady 162 N m turns 236 kJ into rotor heat, 108 kJ goes to the air, and the fan stops in 18 s', () => {
+    const r = R('dc');
+    return r0(r.end) === 18 && r0(kJ(r.endS[2])) === 236 && r0(kJ(r.endS[1])) === 108 && K.near(total(r.endS), E0, E0 * 1e-6);
+  });
+  K.check('Dynamic braking: 207 kJ goes to the resistor and 137 kJ to the air; as the braking fades, a tenth of full speed comes at 37 s and the stop at 87 s', () => {
+    const r = R('dyn');
+    return r0(kJ(r.endS[3])) === 207 && r0(kJ(r.endS[1])) === 137 && r0(r.tenth) === 37 && r0(r.end) === 87 && K.near(total(r.endS), E0, E0 * 1e-6);
+  });
+  K.check('Regenerative braking sends the same 207 kJ back; finished with DC below 177 rev/min, it stops at 40 s with 204 kJ back on the supply and 3.4 kJ in the rotor', () => {
+    const r = R('regen'), f = R('regen', { fin: true });
+    return r0(kJ(r.endS[4])) === 207 && r0(N0 / 10) === 177 && r0(f.end) === 40 && r0(kJ(f.endS[4])) === 204 && r1d(kJ(f.endS[2])) === 3.4 && K.near(total(f.endS), E0, E0 * 1e-6);
+  });
+  K.check('Power lost at 5 s in a regenerative stop: the braking ends at 1186 rev/min, and the spring brake stops the fan at 18 s, taking 126 kJ', () => {
+    const r = R('regen', { lost: 5 });
+    return r0(rpm(r.lostW)) === 1186 && r0(r.end) === 18 && r0(kJ(r.endS[5])) === 126 && K.near(total(r.endS), E0, E0 * 1e-6);
+  });
+  K.check('The fan stores ½ × 20 × 185.4² = 344 kJ; at half speed a quarter is left, 86 kJ, at 22 s; a tenth leaves a hundredth, 3.4 kJ, at 150 s', () => {
+    const c = R('coast'), h = stateAt(c, c.half), te = stateAt(c, c.tenth);
+    return r0(kJ(E0)) === 344 && r0(c.half) === 22 && r0(kJ(stored(h))) === 86 && r0(c.tenth) === 150 && r1d(kJ(stored(te))) === 3.4 && r0(c.end - c.half) === 279;
+  });
+  K.check("Plugging: the fan stops in 10 s and the rotor takes 882 kJ, 277 kJ from the fan and 605 kJ from the supply, 2.2 times a direct start's 398 kJ over its 15 s run-up; with no zero-speed switch it runs up backwards near 1770 rev/min and the rotor heat passes three starts", () => {
+    const p = R('plug'), b = R('plug', { zs: false }), e = p.endS;
+    return r0(p.end) === 10 && r0(kJ(e[2])) === 882 && r0(kJ(e[6])) === 605 && r0(kJ(e[2] - e[6])) === 277 && r0(START.heat / 1000) === 398 && r0(START.t) === 15 &&
+      r1d(e[2] / START.heat) === 2.2 && b.rev && b.endS[0] < -0.99 * W0 && b.endS[2] / START.heat > 3 && b.endS[2] / START.heat < 3.5 && K.near(total(e), E0 + e[6], E0 * 1e-6);
+  });
+  K.check("The typed answers come from the lesson's figures: 4 × 23.1 = 92.4 kJ; ½ × 5 × 153.9² = 59.2 kJ; 344 ÷ 4 = 86 kJ; 6 × 40 = 240 A; 240 ÷ 3 = 80 A; and each slip is the mistake its hint names", () => {
+    const T = (n) => STEPS[idx(n)], sv = (n) => T(n).slips.map((x) => x.value).join(',');
+    const small = 0.5 * 5 * 153.9 * 153.9 / 1000;
+    return T('Recall: the disc').answer === r1d(4 * 23.1) && T('Recall: the disc').accept[0] === r1d(4 * 0.5 * 2 * 151.8 * 151.8 / 1000) && sv('Recall: the disc') === String(r1d(2 * 23.1)) &&
+      T('A smaller fan').answer === r1d(small) && sv('A smaller fan') === [r1d(2 * small), Math.round(0.5 * 5 * 153.9 / 10) / 100, r0(0.5 * 5 * 1470 * 1470 / 1000)].join(',') &&
+      T('Half speed').answer === r0(kJ(E0) / 4) && T('Half speed').accept[0] === r1d(kJ(E0) / 4) && sv('Half speed') === String(r0(kJ(E0) / 2)) &&
+      T('Plugging current').answer === LRX * 40 && sv('Plugging current') === [40, 40 + LRX].join(',') &&
+      T('Starting in star').answer === 240 / 3 && sv('Starting in star') === [r0(240 * 0.58), 240].join(',');
+  });
+  K.check('Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle moves before Check, and each after-play ends on its answer', () => {
+    const timed = STEPS.every((d) => { if (!d.show) return true; const w = world(d); queueScript(w, d.script); finish(w); return d.dur <= 5 && w.time <= d.dur + 0.05; });
+    const afterTimed = STEPS.every((d) => { if (d.show || !d.after.length) return true; const w = world(d); queueScript(w, d.after); finish(w); return w.time <= 5; });
+    const before = STEPS.every((d) => d.show || settledW(world(d)));
+    const e1 = endShow('Where the energy goes'), e3 = endShow('Coasting'), e5 = endShow('DC injection'), e7 = endShow('Dynamic braking');
+    const e9 = endShow('Regenerative braking'), e11 = endShow('Plugging'), e13 = endShow('Power lost');
+    const done = (w) => w.started && w.t === runW(w).end;
+    const ends = !e1.started && e1.method === 'coast' &&
+      done(e3) && e3.method === 'coast' && r0(e3.t) === 301 &&
+      done(e5) && e5.method === 'dc' && r0(e5.t) === 18 &&
+      done(e7) && e7.method === 'dyn' && !e7.fin && r0(e7.t) === 87 &&
+      done(e9) && e9.method === 'regen' && e9.fin && r0(e9.t) === 40 &&
+      done(e11) && e11.method === 'plug' && e11.zs && r0(e11.t) === 10 &&
+      done(e13) && e13.method === 'regen' && e13.lost === 5 && r0(e13.t) === 18;
+    const a4 = endAfter('Half speed'), a8 = endAfter('A centrifuge'), a10 = endAfter('Reversed on the run'), a12 = endAfter('The supply fails');
+    const after = a4.t === runW(a4).half && r0(kJ(stored(stateAt(runW(a4), a4.t)))) === 86 &&
+      done(a8) && a8.fin && r0(a8.t) === 40 && done(a10) && runW(a10).endS[0] < 0 && done(a12) && a12.lost === 5 && r0(a12.t) === 18;
+    return timed && afterTimed && before && ends && after;
+  });
+
+  K.ready();
+</script>

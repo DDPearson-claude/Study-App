@@ -1,0 +1,908 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T04:25:06.470Z",
+ "startedAt": "2026-12-06T04:25:06.470Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i4",
+  "title": "Star-delta and autotransformer: a third of the current",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the line current run at a third of the direct-start level in star, then jump nearly to the full direct-start level at delta, when you drag the changeover speed below 75% and press Start.",
+   "title": "The changeover",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 16,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "Seventeen small screens on one picture. The top graph is torque against speed, as in lesson 3, from standstill to 1800 rev/min, the synchronous speed of a four-pole motor on 60 Hz. The solid curve is the motor in delta, a direct start: 324 N m at standstill, a peak of about 405 N m near 1650 rev/min, 162 N m at 1770 rev/min, its rated point, and zero at 1800. The dashed curve is the motor in star, the solid one scaled down. The pump’s curve starts near zero and rises as the square of the speed to 162 N m at 1770 rev/min. Each curve is named at its end. All three are a sketch of one example 30 kW motor and its pump.\n\nBelow is line current against time, in amps, for a 50 A full-load current, with the direct-start level, 300 A, dashed. A small diagram shows the three windings in star or delta as the starter switches, labelling one winding’s voltage, its current and its line’s current, all at standstill. The star winding’s voltage shows as a question mark until screen 2 is answered.\n\nThe rules it draws. In star each winding gets the line voltage divided by √3, 58% of it. At standstill a winding is a fixed impedance, so its current falls in step. In delta each line feeds two windings, with currents 120° apart. So each line carries √3 times one winding’s current. In star it carries one. So star’s line current is a third of the direct-start current at the same speed. The direct-start current is six times full-load, 300 A, nearly level up to 1350 rev/min, 75% of speed, then falling in a straight line to 50 A at 1770 rev/min. By the square rule the dashed curve is a third of the solid one. A toggle, by the rule or in practice, makes it a quarter and leaves the current at a third.\n\nThe picture has its own Start button, two sliders and two switches. Changeover at runs from 50% to 95% of synchronous speed in steps of 5%, opening at 90%. Dwell runs from 20 to 500 ms in steps of 10 ms, opening at 50 ms. Press Start. A dot climbs the speed axis in star, fast where the gap between the dashed curve and the pump’s is wide, and the trace runs at the star level from 100 A. When the dot reaches the changeover speed the timer opens star. If the curves meet below it, the dot settles there and the timer changes over at that speed: near 1600 rev/min by the rule, near 1380 in practice. In the dwell the trace drops to zero, and the pump slows the motor at its torque divided by the inertia, 2 kg m². Then delta closes and the trace jumps to the direct-start current at the speed reached, falling as the motor runs up. Readouts show star’s standstill torque, the speed when delta closes and the jump in amps.\n\nA switch, phase at reclose, picks in step or out of step. Out of step draws the worst case: the motor’s own fading voltage sits opposite the supply, so the winding sees nearly twice the supply voltage. The jump goes to twice the direct-start current, 600 A, in red, with a note of the torque kick, up to four times 324 N m, 1296 N m.\n\nA second switch, starter, swaps in an autotransformer with taps of 80, 65 and 50% on a stepper, opening at 65%. The dashed curve becomes the solid one times the tap squared. Readouts show motor current, the tap times 300 A; line current, the tap times that again; and standstill torque, the tap squared times 324 N m: 195 A, 127 A and 137 N m on 65%. The jump to full voltage is drawn the same way, always in step. On a phone the readouts and buttons wrap onto two rows, so no word splits. When the starter changes, the readout block eases to its new height.\n\nScreen 1, show. The words: “A star-delta starter starts a motor with its windings in star. Then it switches them to delta to run. The small diagram shows the three windings. In delta each winding sits across two lines, so it gets the whole line voltage. In star each sits between one line and the star point. So it gets only the phase voltage. Press Start and the diagram switches as the starter does.”\n\nScreen 2, do, a typed answer. “On a 440 V supply, what voltage does each winding get in star? Give it to the nearest volt.” Answer: 254 V. Also accepted: 255 V. Slips: 762 V, hint “That multiplies by √3. In star a winding gets less than the line voltage, so divide.”; 147 V, hint “That divides by 3. The phase voltage is the line voltage divided by √3.”; 220 V, hint “That halves it. Divide by √3, which is 1.732.”. Why: “In star each winding gets the phase voltage. 440 ÷ 1.732 = 254 V. That is 58% of the line voltage.”\n\nScreen 3, show. The words: “So each winding gets 58% of its voltage. At standstill a winding acts as a fixed impedance. So its current falls to 58% too. Then the connection cuts the line current again. In delta each line feeds two windings, with currents 120° apart. So each line carries √3 times one winding’s current. In star each line feeds one winding. Say a direct start draws 300 A. Each winding carries 173 A in delta and 100 A in star. The line falls from 300 A to 100 A, a third.”\n\nScreen 4, do, a typed answer. “A fan motor has a 40 A full-load current. Direct on line it draws six times that, 240 A. What does the line draw at standstill in star, in amps?” Answer: 80 A. Also accepted: 81 A. Slips: 139 A, hint “That counts the lower voltage only. In star the line also loses the delta’s √3.”; 120 A, hint “That halves it. Two cuts of 1 ÷ √3 make a third.”; 720 A, hint “Star lowers the current. Divide by three.”. Why: “Each winding gets 1 ÷ √3 of its voltage. The line also loses the delta’s √3. Two cuts of 1 ÷ √3 make a third. 240 ÷ 3 = 80 A.”\n\nScreen 5, show. The words: “Now the top graph. The solid curve is the motor in delta, which is a direct start. It gives 324 N m at standstill, as in lesson 3. The dashed curve is the motor in star. Torque falls as the square of the voltage. So star gets 0.58 × 0.58, which is a third. That is 108 N m. Set Star torque to In practice. Extra losses in star bring real motors nearer a quarter. The dashed curve drops to 81 N m.”\n\nScreen 6, do, a typed answer. “A motor gives 450 N m at standstill direct on line. By the square rule, what does it give at standstill in star, in N m?” Answer: 150 N m. Also accepted: 151 N m. Slips: 260 N m, hint “That scales the torque with the voltage. Torque goes as the voltage squared.”; 261 N m, hint “That scales the torque with the voltage. Torque goes as the voltage squared.”; 1350 N m, hint “Star lowers the torque. Divide by three.”. Why: “Each winding gets 1 ÷ √3 of its voltage. Torque goes as the square, 1 ÷ 3. 450 ÷ 3 = 150 N m. In practice it would come out nearer a quarter.”\n\nScreen 7, show. The words: “Press Start, with the pump as the load. The line current starts at the star level, 100 A. It falls as the motor speeds up. The dot settles near 1600 rev/min, where the dashed curve meets the pump’s. The timer then opens star, and the current drops to zero. Delta closes at full voltage. The current jumps to what a direct start draws at that speed, about 170 A.”\n\nScreen 8, do, a typed answer. “The timer is set too short. The starter changes over at 50% of speed, 900 rev/min. A direct start draws 300 A. What does the line draw just after delta closes, in amps?” Answer: 300 A. Slips: 100 A, hint “That is the star level. Delta puts the full voltage back.”; 150 A, hint “Half the speed does not halve the current. It stays near its standstill level until about 75% of speed.”. Why: “Below about 75% of speed the current is still near its standstill level. So delta draws the full 300 A. This early, the star start saved nothing at the changeover.”\n\nScreen 9, show. The words: “The interlock from lesson 2 holds delta off until star has opened. That gap is the dwell. Nothing drives the motor during it. The pump’s torque slows it. So a longer dwell leaves the motor slower when delta closes, and the jump is bigger. Drag the dwell from 50 ms to 300 ms. The motor sags from near 1600 to near 1430 rev/min. The jump grows from about 170 A to about 250 A.”\n\nScreen 10, do. “The toggle is on in practice. In star the motor now settles just above 75% of speed, near 1380 rev/min. What does the jump at delta look like?” Choices: “Close to the full direct-start current” (right); “A third of the direct-start current”; “Smaller than before, as less torque means less current”. Hint for the second: “That is the star level. Delta puts the full voltage back.” Hint for the third: “Less torque leaves the motor slower at the changeover, so the jump is bigger.” Why: “With less torque in star, the motor settles lower, just above 75% of speed. There the current has barely started to fall. So delta draws close to the full 300 A.”\n\nScreen 11, show. The words: “In the dwell the motor still turns, and its rotor is still magnetised. So it makes its own fading voltage. As it slows, that voltage slips round against the supply. Set Phase at reclose to Out of step. At worst, delta closes with the two voltages opposite. The winding then sees nearly twice the supply voltage. In that first instant only its standstill impedance limits the current. So the jump reaches 2 × 300 = 600 A, in red. Torque goes as the square, so its kick is up to four times.”\n\nScreen 12, do, a typed answer. “An out-of-step reclose puts nearly twice the supply voltage across the windings. The motor draws 300 A direct on line. What is the worst-case current, in amps?” Answer: 600 A. Slips: 1200 A, hint “That squares it. Current follows the voltage. Only torque goes as its square.”; 300 A, hint “That is the in-step direct-start level. Twice the voltage drives twice the current.”. Why: “In the first instant only the standstill impedance limits the current. So twice the voltage drives twice the standstill current. 2 × 300 = 600 A. Torque goes as the square, so its kick is up to four times.”\n\nScreen 13, show. The words: “Set Starter to Autotransformer. A single winding with a tap feeds the motor. Common taps give 80, 65 or 50% of the line voltage. On 65% the motor draws 65% of its 300 A, which is 195 A. On the line side the transformer steps the current down by the same ratio. So the line carries 0.65 × 195 = 127 A. Line current and torque both fall as the tap squared, to 42%.”\n\nScreen 14, do, a typed answer. “On the 80% tap, the same motor draws 300 A direct on line. What does the line draw at standstill, in amps?” Answer: 192 A. Slips: 240 A, hint “That is the motor’s side. The line carries the tap times that again.”; 375 A, hint “That divides by the tap. On the line side the transformer steps the current down.”. Why: “The motor gets 80% of the voltage and draws 0.8 × 300 = 240 A. The line carries 0.8 × 240 = 192 A, 64% of a direct start. The torque is 64% too.”\n\nScreen 15, do. “A loaded conveyor needs 162 N m from standstill. Its motor gives 324 N m direct on line. Which starter still gets it moving?” Choices: “An autotransformer on its 80% tap” (right); “Star-delta”; “An autotransformer on its 65% tap”. Hint for the second: “Star gives a third by the rule, 108 N m, and less in practice.” Hint for the third: “0.65 × 0.65 × 324 is only 137 N m.” Why: “The 80% tap gives 0.64 × 324 = 207 N m, above the 162 N m the conveyor needs. Star-delta gives at most 108 N m. Choosing the tap is what the autotransformer adds. It also runs a plain three-lead motor. Many keep the motor connected through the changeover, so there is no out-of-step kick. Against that it is bulky and costly.”\n\nScreen 16, do, a typed answer. “In a star-delta starter the overload relay sits in the winding circuit. The motor’s full-load current is 50 A. What current should the relay be set to, in amps?” Answer: 29 A. Slips: 50 A, hint “That is the line current. The relay carries one winding’s current, which is less.”; 87 A, hint “That multiplies by √3. A winding carries less than its line, so divide.”. Why: “In delta each line feeds two windings, so a winding carries the line current ÷ 1.732. 50 ÷ 1.732 = 29 A. That is 0.58 of the plate figure. Set to 50 A, the relay would leave the motor unprotected.”\n\nScreen 17, do. “A star-delta pump starter now dips the board hard at every changeover. The jump is nearly as big as a direct start. What is the likeliest cause?” Choices: “The timer changes over too early” (right); “The dwell is too short”; “The pump is lightly loaded”. Hint for the second: “A short dwell lets the motor slow less, so the jump would be smaller.” Hint for the third: “A lighter load lets the motor get further up in star, so the jump would be smaller.” Why: “Below about 75% of speed, and a little above it, delta draws close to the full direct-start current. So set the timer to change over only once the motor reaches at least 85% of its rated speed.”\n\nSome screens show an idea and the rest ask you to try it. The 30 kW motor, its 50 A full-load current, the 40 A fan, the 450 N m motor, the pump, the conveyor and the inertia are example values.",
+   "ignores": "The curves are a sketch of one example motor and pump, scaled from lesson 3. The in-practice toggle scales the whole star curve to a quarter. Real losses vary along the curve. The dwell is drawn far wider than its true share of the start, so you can see it. The jump is drawn as the direct-start current at the speed when delta closes. A real reclose adds a brief transient on top, even in step. Out of step is drawn as a switch. In a real starter it depends on where the motor’s fading voltage happens to sit when delta closes. The current curve shows size only, not power factor. The autotransformer’s own magnetising current is left out. Many autotransformer starters keep the motor connected through the changeover.",
+   "numbers": [
+    {
+     "label": "Screen, 1 to 17 (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Changeover at, % of synchronous speed (opening)",
+     "value": 90,
+     "kind": "control"
+    },
+    {
+     "label": "Dwell, ms (opening)",
+     "value": 50,
+     "kind": "control"
+    },
+    {
+     "label": "Dwell, ms (longest)",
+     "value": 500,
+     "kind": "control"
+    },
+    {
+     "label": "Dwell, ms (shortest)",
+     "value": 20,
+     "kind": "control"
+    },
+    {
+     "label": "Dwell in the demonstration, ms",
+     "value": 300,
+     "kind": "control"
+    },
+    {
+     "label": "Autotransformer tap, % (opening)",
+     "value": 65,
+     "kind": "control"
+    },
+    {
+     "label": "Changeover in the early-timer puzzle, % of speed",
+     "value": 50,
+     "kind": "control"
+    },
+    {
+     "label": "Changeover at, % of speed (highest)",
+     "value": 95,
+     "kind": "control"
+    },
+    {
+     "label": "Synchronous speed, four-pole motor on 60 Hz, rev/min",
+     "value": 1800,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply frequency, Hz (example)",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Line voltage, V (example)",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Winding voltage in star, share of line voltage, 1 ÷ √3",
+     "value": 0.58,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Winding voltage in star, % of line voltage",
+     "value": 58,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Square root of 3",
+     "value": 1.732,
+     "kind": "constant"
+    },
+    {
+     "label": "Angle between winding currents in delta, degrees",
+     "value": 120,
+     "kind": "constant"
+    },
+    {
+     "label": "Phase voltage of a 440 V star, 440 ÷ 1.732, V",
+     "value": 254,
+     "kind": "computed"
+    },
+    {
+     "label": "Phase voltage worked with 0.58, 440 × 0.58, V",
+     "value": 255,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 440 × 1.732, V",
+     "value": 762,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 440 ÷ 3, V",
+     "value": 147,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 440 ÷ 2, V",
+     "value": 220,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor rating, kW (example)",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Full-load current, A (example)",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Starting current, times full-load",
+     "value": 6,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Speed where current starts to fall, % of speed",
+     "value": 75,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Speed where current starts to fall, rev/min (sketch)",
+     "value": 1350,
+     "kind": "computed"
+    },
+    {
+     "label": "Direct-start current, 6 × 50, A",
+     "value": 300,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding current in delta at standstill, 300 ÷ 1.732, A",
+     "value": 173,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding and line current in star at standstill, 0.58 × 173, A",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Star line current, share of direct start",
+     "value": 0.33,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Fan motor full-load current, A (example)",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fan direct-start current, 6 × 40, A",
+     "value": 240,
+     "kind": "computed"
+    },
+    {
+     "label": "Fan line current in star, 240 ÷ 3, A",
+     "value": 80,
+     "kind": "computed"
+    },
+    {
+     "label": "Fan line current worked with 0.58 twice, A",
+     "value": 81,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 0.58 × 240, A",
+     "value": 139,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 240 ÷ 2, A",
+     "value": 120,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 240 × 3, A",
+     "value": 720,
+     "kind": "computed"
+    },
+    {
+     "label": "Standstill torque in delta, N m (from lesson 3)",
+     "value": 324,
+     "kind": "computed"
+    },
+    {
+     "label": "Rated torque, N m (from lesson 3)",
+     "value": 162,
+     "kind": "computed"
+    },
+    {
+     "label": "Rated speed, rev/min (example)",
+     "value": 1770,
+     "kind": "assumed"
+    },
+    {
+     "label": "Motor curve peak, N m (sketch)",
+     "value": 405,
+     "kind": "assumed"
+    },
+    {
+     "label": "Speed at the motor curve peak, rev/min (sketch)",
+     "value": 1650,
+     "kind": "assumed"
+    },
+    {
+     "label": "Pump torque at 1770 rev/min, N m (sketch)",
+     "value": 162,
+     "kind": "assumed"
+    },
+    {
+     "label": "Standstill torque in star by the rule, 324 ÷ 3, N m",
+     "value": 108,
+     "kind": "computed"
+    },
+    {
+     "label": "Star torque in practice, share of direct start",
+     "value": 25,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Standstill torque in star in practice, 0.25 × 324, N m",
+     "value": 81,
+     "kind": "computed"
+    },
+    {
+     "label": "Puzzle motor standstill torque, N m (example)",
+     "value": 450,
+     "kind": "assumed"
+    },
+    {
+     "label": "Puzzle motor in star, 450 ÷ 3, N m",
+     "value": 150,
+     "kind": "computed"
+    },
+    {
+     "label": "Puzzle motor in star worked with 0.58 twice, N m",
+     "value": 151,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 0.577 × 450, N m",
+     "value": 260,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 0.58 × 450, N m",
+     "value": 261,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 450 × 3, N m",
+     "value": 1350,
+     "kind": "computed"
+    },
+    {
+     "label": "Where star run-up settles by the rule, rev/min (sketch)",
+     "value": 1600,
+     "kind": "computed"
+    },
+    {
+     "label": "Line current just after delta closes, opening run, A",
+     "value": 170,
+     "kind": "computed"
+    },
+    {
+     "label": "Speed after a 300 ms dwell, rev/min",
+     "value": 1430,
+     "kind": "computed"
+    },
+    {
+     "label": "Line current just after delta closes after 300 ms, A",
+     "value": 250,
+     "kind": "computed"
+    },
+    {
+     "label": "Where star run-up settles in practice, rev/min (sketch)",
+     "value": 1380,
+     "kind": "computed"
+    },
+    {
+     "label": "Inertia, kg m² (example)",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Early changeover speed, 0.5 × 1800, rev/min",
+     "value": 900,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 300 ÷ 2, A",
+     "value": 150,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage on an out-of-step reclose, times supply",
+     "value": 2,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Worst-case current on an out-of-step reclose, 2 × 300, A",
+     "value": 600,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 300 × 4, A",
+     "value": 1200,
+     "kind": "computed"
+    },
+    {
+     "label": "Torque kick on an out-of-step reclose, times, 2 × 2",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Torque kick on an out-of-step reclose, 4 × 324, N m",
+     "value": 1296,
+     "kind": "computed"
+    },
+    {
+     "label": "Autotransformer tap, high, %",
+     "value": 80,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Autotransformer tap, middle, %",
+     "value": 65,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Autotransformer tap, low, %",
+     "value": 50,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Motor current on 65%, 0.65 × 300, A",
+     "value": 195,
+     "kind": "computed"
+    },
+    {
+     "label": "Line current on 65%, 0.65 × 195, A",
+     "value": 127,
+     "kind": "computed"
+    },
+    {
+     "label": "Line current and torque on 65%, 0.65², %",
+     "value": 42,
+     "kind": "computed"
+    },
+    {
+     "label": "Standstill torque on 65%, 0.42 × 324, N m",
+     "value": 137,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor current on 80%, 0.8 × 300, A",
+     "value": 240,
+     "kind": "computed"
+    },
+    {
+     "label": "Line current on 80%, 0.8 × 240, A",
+     "value": 192,
+     "kind": "computed"
+    },
+    {
+     "label": "Line current and torque on 80%, 0.8², %",
+     "value": 64,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 300 ÷ 0.8, A",
+     "value": 375,
+     "kind": "computed"
+    },
+    {
+     "label": "Standstill torque on 80%, 0.64 × 324, N m",
+     "value": 207,
+     "kind": "computed"
+    },
+    {
+     "label": "Line current and torque on 50%, 0.5², %",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Loaded conveyor torque, N m (example)",
+     "value": 162,
+     "kind": "assumed"
+    },
+    {
+     "label": "Winding current at full load in delta, 50 ÷ 1.732, A",
+     "value": 29,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding current share in delta, 1 ÷ 1.732",
+     "value": 0.58,
+     "kind": "computed"
+    },
+    {
+     "label": "Changeover speed, at least, % of rated speed",
+     "value": 85,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Torque kick on an out-of-step reclose, times locked-rotor torque",
+     "value": 4,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Overload setting in the winding circuit, share of rated current",
+     "value": 0.58,
+     "kind": "constant",
+     "source": 7
+    },
+    {
+     "label": "Overload setting, 50 ÷ 1.732, A",
+     "value": 29,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 50 × 1.732, A",
+     "value": 87,
+     "kind": "computed"
+    },
+    {
+     "label": "Changeover at 85% of synchronous speed, % of rated speed, 1530 ÷ 1770",
+     "value": 86,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A star-delta starter starts a motor with its windings in star. Then it switches them to delta to run. In star each winding gets about 58% of the line voltage.[^1] So the line current falls to a third of a direct start. By the square rule the torque falls to a third as well. An autotransformer makes the same trade at a tap you choose.\n\nThe third comes from two cuts, each of 1 ÷ √3. Take a 440 V star. Its phase voltage is 440 ÷ 1.732 = 254 V. That is the 58%. At standstill each winding acts as a fixed impedance. So its current falls to 58% too. Then the connection cuts the line current again. In delta each line feeds two windings, with currents 120° apart. So each line carries √3 times one winding’s current. In star each line feeds one winding and carries only that winding’s current. Say a pump motor has a 50 A full-load current. A direct start draws about six times that. It stays that high until about 75% of speed.[^2] So it starts at 300 A. In delta each winding carries 300 ÷ 1.732 = 173 A. In star it carries 58% of that, which is 100 A. The line carries the same 100 A.\n\nTorque falls as the square of the voltage. By that rule star gives 0.58 × 0.58 of the direct-on-line torque, which is a third. Take lesson 3’s motor, with 324 N m at standstill. In star it gets 108 N m. Real motors have extra losses in star. So the current comes out at about a third, but the torque nearer a quarter, about 81 N m.[^3] So star suits a centrifugal pump or fan, whose torque starts low. It usually fails a heavy load. The risky moment is the changeover. In the usual starter, the interlock holds delta off until star has opened. That gap is the [[dwell]]. Nothing drives the motor during it, and the load slows it down. Delta then closes at full voltage. The line current jumps to what a direct start draws at that speed. If the changeover comes below about 75% of speed, that is nearly the full 300 A. So the timer should wait until the motor reaches at least 85% of its rated speed.[^4] The motor is still turning, with a field in its rotor. So reconnecting it also brings a kick of current and torque. Picture the worst case. The motor’s own fading voltage sits opposite the supply. The winding then sees nearly twice the voltage. In that first instant only its standstill impedance limits the current. So it draws up to twice its direct-start current, with up to four times the torque.[^5] That is an [[out-of-step reclose]].\n\nAn [[autotransformer starter]] feeds the motor from a tap on one winding. Common taps give the motor 80, 65 or 50% of the line voltage.[^6] The motor draws the tap’s share of its direct-start current. On 65% that is 0.65 × 300 = 195 A. Volts times amps in roughly equal volts times amps out. So on the line side the transformer steps the current down by the same ratio. The line carries 0.65 × 195 = 127 A. Line current and torque both fall as the tap squared, to 42%. Star-delta is the same trade at a fixed 58%. What the autotransformer adds is a choice of tap. It also runs a plain three-lead motor. Many keep the motor connected through the changeover, so it never closes out of step. Against that it is bulky and costly. These figures are a simplified picture of one example motor. Real motors vary. **Starting in star gives each winding 58% of the voltage. The line current falls to about a third of a direct start, and the torque to between a third and a quarter.**"
+  },
+  "analogy": {
+   "text": "Think of two equal heater elements on one supply. In parallel each gets the full voltage. Switch them to series and each gets half the voltage. So each draws half its current. The supply now feeds one path instead of two. The two cuts multiply, so the supply current falls to a quarter. Star-delta does the same with √3. Each winding gets 1 ÷ √3 of the voltage. Each line feeds one winding, instead of carrying √3 times its current.",
+   "breaks": "With heaters both cuts are a half, so the current falls to a quarter. With star-delta both are 1 ÷ √3, so it falls to a third. A heater’s current stays put while it runs. A motor’s current falls as it speeds up. Switching heaters brings no kick. A spinning, magnetised motor can kick hard at the changeover."
+  },
+  "practice": {
+   "text": "**Safety first:** isolate the whole starter before you work on it. A star-delta starter has three contactors. Any of the motor’s six leads can be live.\n\n- Check the motor can run in delta on your supply. Its plate must give your line voltage for delta. It also needs six leads brought out.\n- Check the load can start on a quarter of the direct-on-line torque. A centrifugal pump or fan usually can. A loaded conveyor usually cannot.\n- Expect a third of the direct-start current in star.\n- Set the timer so delta closes once the motor reaches at least 85% of its rated speed. Watch a start with a clamp meter on one line. In star the current should fall clearly below where it started. The jump at delta should stay clearly under a direct start.\n- Keep the dwell short. A long dwell lets the motor slow, so the jump grows. A closed-transition starter keeps the motor connected through the changeover. It needs an extra contactor and resistors, and costs more.\n- Find where the overload relay sits. In the winding circuit it carries the full-load current ÷ 1.732. So set it to 0.58 times the motor’s rated current, never the full plate figure.[^7]\n- On an autotransformer, pick the lowest tap that still starts the load with margin. Its torque is the tap squared times the direct-on-line torque.\n\n**Rule of thumb:** star gives a third of the current and a third to a quarter of the torque. An autotransformer cuts both line current and torque as the tap squared. On the common taps, 80% gives 64%, 65% gives 42% and 50% gives 25%.\n\n**Worked example:** a 30 kW pump motor has a 50 A full-load current and draws 300 A direct on line. In star the line draws 300 ÷ 3 = 100 A. Its 324 N m standstill torque falls to 108 N m by the rule. In practice it is nearer 81 N m. A centrifugal pump needs little torque at first, so it starts. On a 65% autotransformer tap instead, the motor draws 195 A and the line 127 A. The torque is 0.65 × 0.65 × 324 = 137 N m. An overload in the star-delta winding circuit carries 50 ÷ 1.732 = 29 A at full load.\n\n**At sea:** on a board fed by one diesel generator, a star or autotransformer start cuts the dip from lesson 3. Change over too early and that dip comes straight back, at the changeover.\n\n**Common mistakes**\n- Cutting the current by 58% only. The line also loses the delta’s √3, so it falls to a third.\n- Changing over too early. Below about 75% of speed, delta draws nearly the full direct-start current.\n- Letting the dwell run long. The motor slows, so the jump grows.\n- Expecting star to start a heavy load. Its torque is a third at best.\n- Setting an overload in the winding circuit to the plate’s full-load current. The relay carries only 0.58 of it, so it trips far too late.\n- Reading an autotransformer’s motor current as its line current. The line carries the tap times the motor current."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "contested",
+  "contested": {
+   "views": [
+    {
+     "label": "The square rule",
+     "text": "Each winding gets 1 ÷ √3 of its voltage. Torque goes as the voltage squared. So star gives a third of the direct-on-line torque."
+    },
+    {
+     "label": "Measured in practice",
+     "text": "In star the starting torque comes out nearer a quarter of the direct-on-line torque, about 25%. The current is about a third."
+    }
+   ]
+  },
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "ABB Novolink brochure",
+    "url": "https://library.e.abb.com/public/86d98d43ec394d63841658bf28be428c/1SFC100125C0346_en_A_Solution%20Guide_%20Motor%20Starting%20Solutions.pdf",
+    "quote": "the motor windings are connected in a star configuration, reducing the voltage to 1/√3 (~ 58%) of the full line voltage."
+   },
+   {
+    "n": 2,
+    "title": "Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance",
+    "url": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf",
+    "quote": "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+   },
+   {
+    "n": 3,
+    "title": "— Softstarters PSR, PSRC, PSE and PSTX",
+    "url": "https://library.e.abb.com/public/79b4636491024f61a7945a3dbb28e256/SoftstarterCatalog_1SFC132012C0201_revJ.pdf?x-sign=HP7OJyVL69DIXVuensdlBMs%2bJA4dbypV0AhbrqAfkPthgplSDDdlRiEOohfUMPtG",
+    "quote": "The starting current is about one third compared to direct-on-line starting, although it also reduces the starting torque to about 25 percent."
+   },
+   {
+    "n": 4,
+    "title": "Motor protection and control Manual motor starters, A9 ... A300 contactors and overload relays",
+    "url": "https://library.e.abb.com/public/1fdbe69d541a4dfaafbf24245dc1e9da/1SBC100179C0201_Main_Catalog_Motor_protection_and_control.pdf",
+    "quote": "In order to prevent a high current peak, at least 85 % of nominal speed must be reached before switching from star to delta."
+   },
+   {
+    "n": 5,
+    "title": "Starting Motors on Generator Sets",
+    "url": "https://www.esrcommerce.com/customer/docs/resources/Benshaw-White-Paper-Starting-Motors-on-GenSets_EN.pdf",
+    "quote": "This equates to reclosing with twice the supply voltage on the motor. The result is a current of twice locked rotor current and a torque transient of four times locked rotor torque."
+   },
+   {
+    "n": 6,
+    "title": "Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance",
+    "url": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf",
+    "quote": "Taps on the transformer provide selection of 80, 65, or 50 percent of initial line voltage to the motor terminals."
+   },
+   {
+    "n": 7,
+    "title": "Star-Delta Starter Explained, With Wiring (Video)",
+    "url": "https://edwartens.com/blog/star-delta-starter-explained-video",
+    "quote": "Siemens' operating instructions for its star-delta starters say to set it to 0.58 times the rated motor current , and under no circumstances higher than the phase current."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: quantity -->\n<style>\n  [hidden] { display: none !important; }\n  .pz, .caption, .lead { max-width: 32rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }\n  /* Torque against speed above, line current against time below. */\n  .scene .ax, .scene .tk { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }\n  .scene .mot { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linejoin: round; }\n  .scene .low { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-dasharray: 7 5; stroke-linejoin: round; }\n  .scene .load { fill: none; stroke: var(--k-accent); stroke-width: 2.5; stroke-linejoin: round; }\n  .scene .cur { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linejoin: round; }\n  .scene .spk { fill: none; stroke: var(--k-warn); stroke-width: 2.8; stroke-linejoin: round; }\n  .scene .ref { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }\n  .scene .chgl { stroke: var(--k-ink); stroke-width: 1.5; stroke-dasharray: 3 3; }\n  .scene .lead-in { stroke: var(--k-muted); stroke-width: 1.2; }\n  .scene .brk { stroke: var(--k-accent); stroke-width: 2; fill: none; }\n  .scene .t0 { fill: var(--k-accent2); }\n  .scene .dot { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n  .scene .pen { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2.5; }\n  .scene .pen.bad { stroke: var(--k-warn); }\n  .scene text, .wind text { font-family: var(--k-font); font-size: 13px; }\n  .scene .tl, .wind .tl { fill: var(--k-ink); font-weight: 600; }\n  .scene .tm, .wind .tm { fill: var(--k-muted); }\n  .scene .tn, .wind .tn { fill: var(--k-accent2); font-weight: 700; }\n  .scene .tc { fill: var(--k-accent); font-weight: 700; }\n  .scene .tw { fill: var(--k-warn); font-weight: 700; }\n  /* The three windings: the connection in use is drawn in navy, one not in use in grey and labelled \"off\". */\n  .wind { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }\n  .wind .wd, .wind .stub, .wind .wire { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }\n  .wind .wd.lab, .wind .stub.lab { stroke-width: 3.2; }\n  .wind .won { stroke: var(--k-accent2); }\n  .wind .woff { stroke: var(--k-muted); }\n  .wind .widle { stroke: var(--k-ink); }\n  .wind circle.won, .wind polygon.won { fill: var(--k-accent2); stroke: none; }\n  .wind circle.woff, .wind polygon.woff { fill: var(--k-muted); stroke: none; }\n  .wind circle.widle, .wind polygon.widle { fill: var(--k-ink); stroke: none; }\n  .wind .box { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.5; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .tools .k-btn { flex: 0 1 12rem; min-height: 48px; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }\n  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; justify-content: flex-start; }\n  .picks .k-btn[aria-pressed=\"true\"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter, #kick.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing #kick.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, #kick.enter { animation: none; } }\n</style>\n\n<p class=\"lead\">An example 30 kW motor, 50 A at full load, and its pump: torque against speed, line current against time, and the motor's three windings.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <svg class=\"scene\" id=\"scene\" viewBox=\"0 0 340 394\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"art\"></g></svg>\n    <svg class=\"wind\" id=\"wind\" viewBox=\"0 0 340 140\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"wart\"></g></svg>\n    <div class=\"row tools\" id=\"tools\"></div>\n    <div class=\"k-controls\" id=\"switches\"></div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <p class=\"say\" id=\"say\"></p>\n    <div class=\"k-readouts\" id=\"outs\"></div>\n    <p class=\"warn-note\" id=\"kick\" hidden></p>\n    <div class=\"picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p id=\"finish\"></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">A sketch of one example motor and its pump, not measured data.</p>\n\n<script>\n  // ================= the rule: an example motor started in star, or on a tap, then switched to full voltage =================\n  const NB = ' ';\n  const NS = 1800;                            // synchronous speed of a four-pole motor on 60 Hz, rev/min\n  const NR = 1770;                            // rated speed (example), rev/min\n  const PRATED = 30000;                       // rating (example), W\n  const WR = NR * 2 * Math.PI / 60;           // rated speed in rad/s\n  const TR = Math.round(PRATED / WR);         // rated torque, 162 N m\n  const T0 = 2 * TR;                          // standstill torque in delta, a direct start: 324 N m\n  const NPK = 1650, TPK = 405;                // the sketch's peak\n  const PEXP = Math.log(TR / TPK) / Math.log(0.4 / 1.04);   // so the falling side passes 162 N m at 1770\n  const VL = 440;                             // line voltage (example), V\n  const SQ3 = Math.sqrt(3);\n  const VPH = Math.round(VL / SQ3);           // a star winding's voltage, 254 V\n  const IFL = 50, ISTART = 6;                 // full-load current (example), A; starting current, times full-load\n  const IDOL = ISTART * IFL;                  // the direct-start current, 300 A\n  const NKNEE = 0.75 * NS;                    // 1350 rev/min: the current stays at its standstill level until here\n  const J = 2;                                // inertia of motor and pump (example), kg m²\n  const RULE = (1 / SQ3) * (1 / SQ3);         // star's share of torque by the square rule, a third\n  const PRACT = 0.25;                         // star's share of torque in practice\n  const TAPS = ['80', '65', '50'];            // autotransformer taps, % of line voltage\n  const KICK = 2 * 2;                         // out of step: twice the voltage, so up to four times the torque\n  const KS = 19;                              // drawn units per second of the run on the time axis\n  const DW = (s) => 4 + 100 * s;              // the dwell is drawn far wider than it lasts: 4 units and 0.1 per ms\n  const VPLAY = 75;                           // the trace draws at this many units a second\n  const SRC_NOVO = 'https://library.e.abb.com/public/86d98d43ec394d63841658bf28be428c/1SFC100125C0346_en_A_Solution%20Guide_%20Motor%20Starting%20Solutions.pdf';\n  const SRC_KOHLER = 'https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf';\n  const SRC_CAT = 'https://library.e.abb.com/public/79b4636491024f61a7945a3dbb28e256/SoftstarterCatalog_1SFC132012C0201_revJ.pdf?x-sign=HP7OJyVL69DIXVuensdlBMs%2bJA4dbypV0AhbrqAfkPthgplSDDdlRiEOohfUMPtG';\n  const SRC_EDW = 'https://edwartens.com/blog/star-delta-starter-explained-video';\n  const SRC_BEN = 'https://www.esrcommerce.com/customer/docs/resources/Benshaw-White-Paper-Starting-Motors-on-GenSets_EN.pdf';\n  const SRC_ABB = 'https://library.e.abb.com/public/1fdbe69d541a4dfaafbf24245dc1e9da/1SBC100179C0201_Main_Catalog_Motor_protection_and_control.pdf';\n  const el = (id) => document.getElementById(id);\n\n  // The drawing's frame: torque from 0 to 450 N m between y 162 and 26; current from 0 to 620 A between y 350 and 240.\n  const X0 = 40, X1 = 268, TY0 = 162, TK = 136 / 450;\n  const CX0 = 40, CX1 = 270, CY0 = 350, CK = 110 / 620;\n  const WT = CX1 - CX0;                       // the time axis, in drawn units\n\n  // The motor's torque in delta at full voltage: 324 N m at standstill, 405 N m at 1650, 162 N m at 1770, zero at 1800.\n  function motorT(n) {\n    if (n <= NPK) { const x = 1 - n / NPK; return TPK - (TPK - T0) * x * x; }\n    const u = (NS - n) / (NS - NPK);\n    return u <= 0 ? 0 : TPK * Math.pow(2 * u / (1 + u * u), PEXP);\n  }\n  // The pump rises as the square of the speed to 162 N m at 1770.\n  const pumpT = (n) => TR * (n / NR) * (n / NR);\n  // The direct-start current: 300 A, level up to 75% of speed, then a straight fall to 50 A at 1770.\n  function Idol(n) {\n    if (n <= NKNEE) return IDOL;\n    if (n >= NR) return IFL;\n    return IDOL - (IDOL - IFL) * (n - NKNEE) / (NR - NKNEE);\n  }\n  const RPM = 60 / (2 * Math.PI);\n  // Where a curve k times the delta curve first meets the pump's, climbing from standstill.\n  function crossing(k) {\n    const g = (n) => k * motorT(n) - pumpT(n);\n    if (!(g(0) > 0)) return 0;\n    for (let n = 2; n <= NS; n += 2) {\n      if (g(n) > 0) continue;\n      let lo = n - 2, hi = n;\n      for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (g(m) > 0) lo = m; else hi = m; }\n      return (lo + hi) / 2;\n    }\n    return NS;\n  }\n  // The climb: speed rises at the gap between the motor's curve and the pump's, divided by the inertia.\n  function climb(k, n0, n1, steps) {\n    const ns = [n0], ts = [0], dn = (n1 - n0) / steps;\n    let t = 0;\n    for (let i = 0; i < steps; i++) {\n      const m = n0 + (i + 0.5) * dn;\n      t += J * (dn / RPM) / (k * motorT(m) - pumpT(m));\n      ns.push(n0 + (i + 1) * dn); ts.push(t);\n    }\n    return { ns, ts, T: t };\n  }\n  function speedAt(tr, t) {\n    if (t >= tr.T) return tr.ns[tr.ns.length - 1];\n    let lo = 0, hi = tr.ts.length - 1;\n    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tr.ts[m] <= t) lo = m; else hi = m; }\n    const f = (t - tr.ts[lo]) / ((tr.ts[hi] - tr.ts[lo]) || 1);\n    return tr.ns[lo] + f * (tr.ns[hi] - tr.ns[lo]);\n  }\n  // One start: the climb on the lower voltage, the dwell (no supply, the pump slows the motor), then full voltage.\n  // k: the lower curve's share of the delta curve; iF: the line current's share of a direct start's; chg: the timer's\n  // changeover, a share of 1800; dwell in seconds; out: delta closes out of step.\n  const RUNS = {};\n  function computeRun(c) {\n    const key = [c.k.toFixed(6), c.iF.toFixed(6), c.chg.toFixed(4), c.dwell.toFixed(4), c.out ? 1 : 0].join('|');\n    if (RUNS[key]) return RUNS[key];\n    const nc = crossing(c.k), settleN = 0.99 * nc, nt = Math.min(c.chg * NS, settleN);\n    const st = climb(c.k, 0, nt, 600);\n    const SG = 60, dt = c.dwell / SG, sagN = [nt];\n    let n = nt;\n    for (let i = 0; i < SG; i++) { n -= pumpT(n) / J * RPM * dt; sagN.push(n); }\n    const nclose = n, nEnd = 0.99 * NR;\n    const dl = climb(1, nclose, nEnd, 400);\n    const ws = st.T * KS, wd = DW(c.dwell), xc = ws + wd, wl = dl.T * KS;\n    const jump = c.out ? 2 * IDOL : Idol(nclose);\n    const extra = c.out ? 2 * IDOL - Idol(nclose) : 0;\n    const pts = [];\n    for (let i = 0; i <= 600; i += 4) pts.push({ x: st.ts[i] * KS, n: st.ns[i], I: c.iF * Idol(st.ns[i]) });\n    pts.push({ x: ws, n: nt, I: 0 });\n    for (let j = 1; j < SG; j += 3) pts.push({ x: ws + wd * j / SG, n: sagN[j], I: 0 });\n    pts.push({ x: xc, n: nclose, I: 0 });\n    const qs = [];\n    for (let q = 0; q < 16; q += 0.5) qs.push(q);\n    for (let q = 16; q < WT - xc - 0.5; q += 2) qs.push(q);\n    qs.push(WT - xc);\n    qs.forEach((q) => {\n      const sp = q <= wl ? speedAt(dl, q / KS) : NR - (NR - nEnd) * Math.exp(-(q - wl) / 8);\n      const ex = extra * Math.exp(-q / 3);\n      pts.push({ x: xc + q, n: sp, I: Idol(sp) + ex, red: ex > 4 });\n    });\n    const run = { k: c.k, iF: c.iF, chg: c.chg, dwell: c.dwell, out: !!c.out, nc, nt, settled: c.chg * NS >= settleN,\n      Ts: st.T, Td: dl.T, ws, wd, xc, wl, nclose, jump, pts };\n    RUNS[key] = run;\n    return run;\n  }\n  // The trace up to a progress p along the time axis (drawn units).\n  function traceTo(run, p) {\n    const out = [];\n    for (let i = 0; i < run.pts.length; i++) {\n      const b = run.pts[i];\n      if (b.x <= p + 1e-9) { out.push(b); continue; }\n      const a = run.pts[i - 1];\n      if (a) { const f = (p - a.x) / ((b.x - a.x) || 1); out.push({ x: p, n: K.lerp(a.n, b.n, f), I: K.lerp(a.I, b.I, f), red: !!(a.red && b.red) }); }\n      break;\n    }\n    return out;\n  }\n  const r10 = (v) => Math.round(v / 10) * 10;\n  // The autotransformer's figures at standstill: motor current, line current, torque, and the share.\n  const autoFig = (tap) => ({ im: Math.round(tap * IDOL), il: Math.round(tap * tap * IDOL), tq: Math.round(tap * tap * T0), pct: Math.round(tap * tap * 100) });\n  // The diagram's figures at standstill.\n  const FIG = { dI: Math.round(IDOL / SQ3), dL: IDOL, sI: Math.round(IDOL / SQ3 / SQ3), sL: Math.round(IDOL / SQ3 / SQ3) };\n  const vLabel = (hide) => (hide ? '?' : String(VPH)) + NB + 'V';\n\n  // ================= the picture's state =================\n  // mode: 'sd' (star-delta) or 'auto'; prac: star torque in practice; tap; chg: changeover share; dwell (s); out: out of step.\n  // k: the lower curve as drawn (it eases to its target). phase: idle, run, done. p: progress along the time axis.\n  function kTarget(w) { return w.mode === 'auto' ? w.tap * w.tap : (w.prac ? PRACT : RULE); }\n  function lineF(w) { return w.mode === 'auto' ? w.tap * w.tap : RULE; }\n  function world(d) {\n    const a = (d && d.a) || {};\n    const w = { mode: a.mode || 'sd', prac: !!a.prac, tap: a.tap || 0.65, chg: a.chg || 0.9, dwell: a.dwell || 0.05, out: !!a.out,\n      k: 0, phase: 'idle', run: null, p: 0, holdAt: null, time: 0, Q: [], tw: [], lastSet: null };\n    w.k = kTarget(w);\n    return w;\n  }\n  function start(w) {\n    w.run = computeRun({ k: kTarget(w), iF: lineF(w), chg: w.chg, dwell: w.dwell, out: w.out && w.mode === 'sd' });\n    w.p = 0; w.phase = 'run'; w.holdAt = null;\n  }\n  function resetRun(w) { w.run = null; w.p = 0; w.phase = 'idle'; w.holdAt = null; }\n  function setVal(w, key, v) { if (w[key] === v) return; w[key] = v; w.lastSet = key; resetRun(w); }\n  function tween(w, key, to, dur) {\n    w.tw = w.tw.filter((x) => x.key !== key);\n    w.tw.push({ key, from: w[key], to, dur, p: 0 });\n    w.lastSet = key;\n    resetRun(w);\n  }\n  // The lower curve eases to its new share when a setting changes it.\n  function retarget(w, dur) {\n    const to = kTarget(w);\n    w.tw = w.tw.filter((x) => x.key !== 'k');\n    if (Math.abs(w.k - to) < 1e-12) { w.k = to; return; }\n    if (quiet() || !dur) w.k = to; else w.tw.push({ key: 'k', from: w.k, to, dur, p: 0 });\n  }\n  const segOf = (w) => (!w.run || w.phase === 'idle') ? 'idle' : w.p < w.run.ws - 1e-9 ? 'low' : w.p < w.run.xc - 1e-9 ? 'dwell' : 'full';\n  const reclosed = (w) => !!w.run && w.phase !== 'idle' && w.p >= w.run.xc - 1e-9;\n  // Script steps.\n  const go = (w) => start(w);\n  const goHold = (p) => (w) => { start(w); w.holdAt = p; };\n  const toPrac = (w) => { w.prac = true; resetRun(w); retarget(w, 0.8); w.lastSet = 'prac'; };\n  const toOut = (w) => { w.out = true; resetRun(w); w.lastSet = 'out'; };\n  const toAuto = (tap) => (w) => { w.mode = 'auto'; w.tap = tap; resetRun(w); retarget(w, 0.8); w.lastSet = 'mode'; };\n  const toTap = (tap) => (w) => { w.tap = tap; resetRun(w); retarget(w, 0.6); w.lastSet = 'tap'; };\n  const toDwell = (v, dur) => (w) => tween(w, 'dwell', v, dur);\n  const toChg = (v, dur) => (w) => tween(w, 'chg', v, dur);\n  function queueScript(w, list) { w.Q = (list || []).map((e) => ({ at: e[0], fn: e[1] })).sort((a, b) => a.at - b.at); }\n  const stopAt = (w) => (w.holdAt != null ? Math.min(w.holdAt, WT) : WT);\n  const moving = (w) => w.phase === 'run' && w.p < stopAt(w) - 1e-9;\n  function stepW(w, dt) {\n    w.time += dt;\n    while (w.Q.length && w.Q[0].at <= w.time + 1e-9) w.Q.shift().fn(w);\n    w.tw = w.tw.filter((x) => {\n      x.p = Math.min(1, x.p + dt / x.dur);\n      w[x.key] = x.p >= 1 ? x.to : K.lerp(x.from, x.to, K.ease(x.p));\n      return x.p < 1;\n    });\n    if (w.phase === 'run') {\n      if (w.p < stopAt(w)) w.p = Math.min(stopAt(w), w.p + dt * VPLAY);\n      if (w.p >= WT - 1e-9) { w.p = WT; w.phase = 'done'; }\n    }\n  }\n  const settledW = (w) => !w.Q.length && !w.tw.length && !moving(w);\n  function finish(w) { let k = 0; while (!settledW(w) && k++ < 6000) stepW(w, 0.02); return w; }\n  function simUntil(w, pred) { let k = 0; while (!pred(w) && !settledW(w) && k++ < 6000) stepW(w, 0.02); return w; }\n  const inStar = (w) => w.phase === 'run' && w.p >= 40;\n\n  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================\n  const A10 = [\"A third of the direct-start current\", \"Close to the full direct-start current\", \"Smaller than before, as less torque means less current\"];\n  const A15 = [\"Star-delta\", \"An autotransformer on its 65% tap\", \"An autotransformer on its 80% tap\"];\n  const A16 = [\"The timer changes over too early\", \"The dwell is too short\", \"The pump is lightly loaded\"];\n  const STEPS = [\n    { show: true, name: 'Two connections', a: {}, ctl: [], dur: 3.8,\n      script: [[0.6, go]],\n      text: \"A *star-delta starter* starts a motor with its windings in star. Then it switches them to delta to run. The small diagram shows the three windings. In delta each winding sits across two lines, so it gets the whole line voltage. In star each sits between one line and the star point. So it gets only the *phase voltage*. Press Start and the diagram switches as the starter does.\",\n      read: \"In delta each winding gets the line voltage. In star it gets only the phase voltage.\",\n      still: () => setStill(inStar) },\n    { kind: 'typed', name: 'The phase voltage', a: {}, after: [],\n      ans: 'vph', answer: 254, decimals: 0, accept: [255], unit: 'V', want: '254' + NB + 'V',\n      slips: [{ value: 762, hint: \"That multiplies by √3. In star a winding gets less than the line voltage, so divide.\" },\n        { value: 147, hint: \"That divides by 3. The phase voltage is the line voltage divided by √3.\" },\n        { value: 220, hint: \"That halves it. Divide by √3, which is 1.732.\" }],\n      task: \"On a 440 V supply, what voltage does each winding get in star? Give it to the nearest volt.\",\n      hint: \"Divide the line voltage by √3.\",\n      why: \"In star each winding gets the phase voltage. 440 ÷ 1.732 = 254 V. That is 58% of the line voltage.\" },\n    { show: true, name: 'Two cuts', a: {}, ctl: [], dur: 1.4,\n      script: [[0.6, goHold(40)]],\n      text: \"So each winding gets 58% of its voltage. At standstill a winding acts as a fixed impedance. So its current falls to 58% too. Then the connection cuts the line current again. In delta each line feeds two windings, with currents 120° apart. So each line carries √3 times one winding’s current. In star each line feeds one winding. Say a direct start draws 300 A. Each winding carries 173 A in delta and 100 A in star. The line falls from 300 A to 100 A, a third.\",\n      read: \"Each winding draws 58% of its current. The line also loses the delta’s √3. So 300 A becomes 100 A, a third.\",\n      still: () => setStill() },\n    { kind: 'typed', name: 'A fan motor', a: {}, after: [],\n      ans: 'fan', answer: 80, decimals: 0, accept: [81], unit: 'A', want: '80' + NB + 'A',\n      slips: [{ value: 139, hint: \"That counts the lower voltage only. In star the line also loses the delta’s √3.\" },\n        { value: 120, hint: \"That halves it. Two cuts of 1 ÷ √3 make a third.\" },\n        { value: 720, hint: \"Star lowers the current. Divide by three.\" }],\n      task: \"A fan motor has a 40 A full-load current. Direct on line it draws six times that, 240 A. What does the line draw at standstill in star, in amps?\",\n      hint: \"Divide the direct-start current by three.\",\n      why: \"Each winding gets 1 ÷ √3 of its voltage. The line also loses the delta’s √3. Two cuts of 1 ÷ √3 make a third. 240 ÷ 3 = 80 A.\" },\n    { show: true, name: 'Torque as the square', a: {}, ctl: ['curve'], dur: 1.8,\n      script: [[0.8, toPrac]],\n      text: \"Now the top graph. The solid curve is the motor in delta, which is a direct start. It gives 324 N m at standstill, as in lesson 3. The dashed curve is the motor in star. Torque falls as the square of the voltage. So star gets 0.58 × 0.58, which is a third. That is 108 N m. Set Star torque to In practice. Extra losses in star bring real motors nearer a quarter. The dashed curve drops to 81 N m.\",\n      read: \"By the square rule star torque is a third, 108 N m. In practice it is nearer a quarter, 81 N m.\",\n      still: () => setStill() },\n    { kind: 'typed', name: 'A bigger motor', a: {}, after: [],\n      ans: 'tq', answer: 150, decimals: 0, accept: [151], unit: 'N m', want: '150' + NB + 'N' + NB + 'm',\n      slips: [{ value: 260, hint: \"That scales the torque with the voltage. Torque goes as the voltage squared.\" },\n        { value: 261, hint: \"That scales the torque with the voltage. Torque goes as the voltage squared.\" },\n        { value: 1350, hint: \"Star lowers the torque. Divide by three.\" }],\n      task: \"A motor gives 450 N m at standstill direct on line. By the square rule, what does it give at standstill in star, in N m?\",\n      hint: \"Torque goes as the voltage squared, so divide by three.\",\n      why: \"Each winding gets 1 ÷ √3 of its voltage. Torque goes as the square, 1 ÷ 3. 450 ÷ 3 = 150 N m. In practice it would come out nearer a quarter.\" },\n    { show: true, name: 'The changeover', a: {}, ctl: ['chg', 'dwell'], dur: 3.8,\n      script: [[0.6, go]],\n      text: \"Press Start, with the pump as the load. The line current starts at the star level, 100 A. It falls as the motor speeds up. The dot settles near 1600 rev/min, where the dashed curve meets the pump’s. The timer then opens star, and the current drops to zero. Delta closes at full voltage. The current jumps to what a direct start draws at that speed, about 170 A.\",\n      read: \"The current runs at the star level and drops to zero at the changeover. Then it jumps to the direct-start current at that speed, about 170 A.\",\n      still: () => setStill() },\n    { kind: 'typed', name: 'Too early', a: { chg: 0.5 }, after: [[0.3, go]],\n      ans: 'early', answer: 300, decimals: 0, unit: 'A', want: '300' + NB + 'A',\n      slips: [{ value: 100, hint: \"That is the star level. Delta puts the full voltage back.\" },\n        { value: 150, hint: \"Half the speed does not halve the current. It stays near its standstill level until about 75% of speed.\" }],\n      task: \"The timer is set too short. The starter changes over at 50% of speed, 900 rev/min. A direct start draws 300 A. What does the line draw just after delta closes, in amps?\",\n      hint: \"Below 75% of speed the current is still near its standstill level.\",\n      why: \"Below about 75% of speed the current is still near its standstill level. So delta draws the full 300 A. This early, the star start saved nothing at the changeover.\" },\n    { show: true, name: 'The dwell', a: {}, ctl: ['chg', 'dwell'], dur: 4.7,\n      script: [[0.5, toDwell(0.3, 0.8)], [1.5, go]],\n      text: \"The interlock from lesson 2 holds delta off until star has opened. That gap is the *dwell*. Nothing drives the motor during it. The pump’s torque slows it. So a longer dwell leaves the motor slower when delta closes, and the jump is bigger. Drag the dwell from 50 ms to 300 ms. The motor sags from near 1600 to near 1430 rev/min. The jump grows from about 170 A to about 250 A.\",\n      read: \"In the dwell the load slows the motor. So a longer dwell gives a bigger jump.\",\n      still: () => setStill() },\n    { kind: 'pick', name: 'In practice', a: { prac: true }, after: [[0.3, go]],\n      opts: A10, want: A10[1],\n      task: \"The toggle is on in practice. In star the motor now settles just above 75% of speed, near 1380 rev/min. What does the jump at delta look like?\",\n      hint: \"Think about what a direct start draws just above 75% of speed.\",\n      hints: { [A10[0]]: \"That is the star level. Delta puts the full voltage back.\", [A10[2]]: \"Less torque leaves the motor slower at the changeover, so the jump is bigger.\" },\n      why: \"With less torque in star, the motor settles lower, just above 75% of speed. There the current has barely started to fall. So delta draws close to the full 300 A.\" },\n    { show: true, name: 'Out of step', a: {}, ctl: ['phase', 'chg', 'dwell'], dur: 4.3,\n      script: [[0.5, toOut], [1.1, go]],\n      text: \"In the dwell the motor still turns, and its rotor is still magnetised. So it makes its own fading voltage. As it slows, that voltage slips round against the supply. Set Phase at reclose to Out of step. At worst, delta closes with the two voltages opposite. The winding then sees nearly twice the supply voltage. In that first instant only its standstill impedance limits the current. So the jump reaches 2 × 300 = 600 A, in red. Torque goes as the square, so its kick is up to four times.\",\n      read: \"Delta may close with the motor’s own voltage opposite the supply. Then the current can reach twice the direct-start level, and the torque kick four times.\",\n      still: () => setStill() },\n    { kind: 'typed', name: 'The worst case', a: { out: true }, after: [[0.3, go]],\n      ans: 'worst', answer: 600, decimals: 0, unit: 'A', want: '600' + NB + 'A',\n      slips: [{ value: 1200, hint: \"That squares it. Current follows the voltage. Only torque goes as its square.\" },\n        { value: 300, hint: \"That is the in-step direct-start level. Twice the voltage drives twice the current.\" }],\n      task: \"An out-of-step reclose puts nearly twice the supply voltage across the windings. The motor draws 300 A direct on line. What is the worst-case current, in amps?\",\n      hint: \"Twice the voltage drives twice the current.\",\n      why: \"In the first instant only the standstill impedance limits the current. So twice the voltage drives twice the standstill current. 2 × 300 = 600 A. Torque goes as the square, so its kick is up to four times.\" },\n    { show: true, name: 'The autotransformer', a: {}, ctl: ['starter', 'tap'], dur: 4.6,\n      script: [[0.5, toAuto(0.65)], [1.4, go]],\n      text: \"Set Starter to Autotransformer. A single winding with a tap feeds the motor. Common taps give 80, 65 or 50% of the line voltage. On 65% the motor draws 65% of its 300 A, which is 195 A. On the line side the transformer steps the current down by the same ratio. So the line carries 0.65 × 195 = 127 A. Line current and torque both fall as the tap squared, to 42%.\",\n      read: \"On an autotransformer, line current and torque both fall as the tap squared.\",\n      still: () => setStill() },\n    { kind: 'typed', name: 'The 80% tap', a: { mode: 'auto', tap: 0.65 }, after: [[0.3, toTap(0.8)]],\n      ans: 'tap80', answer: 192, decimals: 0, unit: 'A', want: '192' + NB + 'A',\n      slips: [{ value: 240, hint: \"That is the motor’s side. The line carries the tap times that again.\" },\n        { value: 375, hint: \"That divides by the tap. On the line side the transformer steps the current down.\" }],\n      task: \"On the 80% tap, the same motor draws 300 A direct on line. What does the line draw at standstill, in amps?\",\n      hint: \"The line carries the tap times the motor’s current.\",\n      why: \"The motor gets 80% of the voltage and draws 0.8 × 300 = 240 A. The line carries 0.8 × 240 = 192 A, 64% of a direct start. The torque is 64% too.\" },\n    { kind: 'pick', name: 'A loaded conveyor', a: {}, after: [[0.3, toAuto(0.8)]],\n      opts: A15, want: A15[2],\n      task: \"A loaded conveyor needs 162 N m from standstill. Its motor gives 324 N m direct on line. Which starter still gets it moving?\",\n      hint: \"Work out each starter’s share of 324 N m.\",\n      hints: { [A15[0]]: \"Star gives a third by the rule, 108 N m, and less in practice.\", [A15[1]]: \"0.65 × 0.65 × 324 is only 137 N m.\" },\n      why: \"The 80% tap gives 0.64 × 324 = 207 N m, above the 162 N m the conveyor needs. Star-delta gives at most 108 N m. Choosing the tap is what the autotransformer adds. It also runs a plain three-lead motor. Many keep the motor connected through the changeover, so there is no out-of-step kick. Against that it is bulky and costly.\" },\n    { kind: 'typed', name: 'The overload', a: {}, after: [],\n      ans: 'olr', answer: 29, decimals: 0, unit: 'A', want: '29' + NB + 'A',\n      slips: [{ value: 50, hint: \"That is the line current. The relay carries one winding’s current, which is less.\" },\n        { value: 87, hint: \"That multiplies by √3. A winding carries less than its line, so divide.\" }],\n      task: \"In a star-delta starter the overload relay sits in the winding circuit. The motor’s full-load current is 50 A. What current should the relay be set to, in amps?\",\n      hint: \"The relay carries one winding’s current, the full-load current ÷ 1.732.\",\n      why: \"In delta each line feeds two windings, so a winding carries the line current ÷ 1.732. 50 ÷ 1.732 = 29 A. That is 0.58 of the plate figure. Set to 50 A, the relay would leave the motor unprotected.\" },\n    { kind: 'pick', name: 'A hard dip', a: {}, after: [[0.3, toChg(0.6, 0.6)], [1.1, go]],\n      opts: A16, want: A16[0],\n      task: \"A star-delta pump starter now dips the board hard at every changeover. The jump is nearly as big as a direct start. What is the likeliest cause?\",\n      hint: \"Think about the speed where the current starts to fall.\",\n      hints: { [A16[1]]: \"A short dwell lets the motor slow less, so the jump would be smaller.\", [A16[2]]: \"A lighter load lets the motor get further up in star, so the jump would be smaller.\" },\n      why: \"Below about 75% of speed, and a little above it, delta draws close to the full direct-start current. So set the timer to change over only once the motor reaches at least 85% of its rated speed.\" },\n  ];\n  const FINISH = \"Star gives each winding 58% of the line voltage. Two cuts of 1 ÷ √3 bring the line current to a third of a direct start. By the rule the torque falls to a third too, and in practice nearer a quarter. The changeover is where it can go wrong. Change over too early, or after a long dwell, and delta draws nearly a full direct start. Out of step it can draw twice that. An autotransformer makes the same trade at a tap you choose. Next: soft starters, and when a drive is the better answer.\";\n  const idx = (name) => STEPS.findIndex((d) => d.name === name);\n\n  // ================= state =================\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  let S = STEPS.map(blank);\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let W = world(STEPS[0]);\n  let held = false, finished = false, lastStep = -1, lastDone = false, kickShown = false;\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const quiet = () => REDUCE || testing();\n\n  // ================= text with amber key terms (built with K.el, never innerHTML) =================\n  const UNIT_GAP = /(\\d) (?=(?:N m|kg m²|rev\\/min|kW|ms\\b|A\\b|V\\b|Hz\\b))/g;\n  function write(node, s) {\n    s = String(s || '').replace(UNIT_GAP, '$1' + NB).replace(/N m\\b/g, 'N' + NB + 'm').replace(/kg m²/g, 'kg' + NB + 'm²');\n    if (node.__s === s) return;\n    node.__s = s;\n    node.textContent = '';\n    s.split(/\\*([^*]+)\\*/).forEach((seg, k) => {\n      if (!seg) return;\n      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));\n    });\n  }\n  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };\n\n  // ================= controls =================\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);\n  const startBtn = K.button({ label: 'Start', into: '#tools', press: () => {\n    const d = STEPS[at()];\n    if (finished || held || !d.show) return;\n    userAct(); start(W); kick();\n  } });\n  const CTL = {\n    chg: K.control({ id: 'chg', label: 'Changeover at', hint: 'A share of synchronous speed, 1800 rev/min', min: 50, max: 95, step: 5, value: 90, unit: '%', snap: [50, 90], into: '#switches' }),\n    dwell: K.control({ id: 'dwell', label: 'Dwell', min: 20, max: 500, step: 10, value: 50, unit: 'ms', snap: [50, 300], into: '#switches' }),\n    curve: K.choice({ id: 'curve', label: 'Star torque', options: [{ value: 'rule', label: 'By the rule' }, { value: 'practice', label: 'In practice' }], value: 'rule', into: '#switches' }),\n    phase: K.choice({ id: 'phase', label: 'Phase at reclose', options: [{ value: 'in', label: 'In step' }, { value: 'out', label: 'Out of step' }], value: 'in', into: '#switches' }),\n    starter: K.choice({ id: 'starter', label: 'Starter', options: [{ value: 'sd', label: 'Star-delta' }, { value: 'auto', label: 'Autotransformer' }], value: 'sd', into: '#switches' }),\n    tap: K.choice({ id: 'tap', label: 'Tap', options: TAPS.map((t) => ({ value: t, label: t + '%' })), value: '65', into: '#switches' }),\n  };\n  const IDS = ['chg', 'dwell', 'curve', 'phase', 'starter', 'tap'];\n  const pushed = { chg: 90, dwell: 50, curve: 'rule', phase: 'in', starter: 'sd', tap: '65' };\n  function worldVal(id) {\n    if (id === 'chg') return Math.round(W.chg * 20) * 5;\n    if (id === 'dwell') return Math.round(W.dwell * 100) * 10;\n    if (id === 'curve') return W.prac ? 'practice' : 'rule';\n    if (id === 'phase') return W.out ? 'out' : 'in';\n    if (id === 'starter') return W.mode;\n    return String(Math.round(W.tap * 100));\n  }\n  function syncCtl() {\n    IDS.forEach((id) => { const v = worldVal(id); if (pushed[id] !== v) { CTL[id].set(v, true); pushed[id] = v; } });\n  }\n  const ctlOn = (d, id) => !finished && !held && !!d.show && (d.ctl || []).indexOf(id) >= 0;\n  function applyCtl(id, v) {\n    if (id === 'chg') setVal(W, 'chg', v / 100);\n    else if (id === 'dwell') setVal(W, 'dwell', v / 1000);\n    else if (id === 'curve') { W.prac = v === 'practice'; resetRun(W); retarget(W, 0.6); W.lastSet = 'prac'; }\n    else if (id === 'phase') { W.out = v === 'out'; resetRun(W); W.lastSet = 'out'; }\n    else if (id === 'starter') { W.mode = v === 'auto' ? 'auto' : 'sd'; resetRun(W); retarget(W, 0.6); W.lastSet = 'mode'; }\n    else if (id === 'tap') { W.tap = Number(v) / 100; resetRun(W); retarget(W, 0.6); W.lastSet = 'tap'; }\n  }\n\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; playAfter(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); playAfter(i); }\n          else st.res = 'wrong';\n        } else { st.res = r.state; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res === 'right') playAfter(i);\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()];\n    if (d.show || finished || !solved(S[at()])) return;\n    S[at()].why = !S[at()].why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const d = STEPS[at()];\n    if (!d.show || finished) return;\n    held = false; anim.pause();\n    W = world(d); queueScript(W, d.script);\n    kick();\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; anim.pause();\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n  // Star-delta readouts, then the autotransformer's: each set shows only with its starter.\n  const RTS = K.readout({ id: 'tstar', label: 'Star torque at standstill', unit: 'N m', decimals: 0, into: '#outs' });\n  const RNS = K.readout({ id: 'nds', label: 'Delta closes at', unit: 'rev/min', decimals: 0, into: '#outs' });\n  const RJS = K.readout({ id: 'jds', label: 'Jump at delta', unit: 'A', decimals: 0, into: '#outs' });\n  const RIM = K.readout({ id: 'imot', label: 'Motor current', unit: 'A', decimals: 0, into: '#outs' });\n  const RIL = K.readout({ id: 'iline', label: 'Line current', unit: 'A', decimals: 0, into: '#outs' });\n  const RTA = K.readout({ id: 'tauto', label: 'Torque at standstill', unit: 'N m', decimals: 0, into: '#outs' });\n  const RNA = K.readout({ id: 'nau', label: 'Full voltage at', unit: 'rev/min', decimals: 0, into: '#outs' });\n  const RJA = K.readout({ id: 'jau', label: 'Jump at full voltage', unit: 'A', decimals: 0, into: '#outs' });\n\n  // ================= motion: one animation runs the trace, the dot and the settings on the move =================\n  const anim = K.anim({ button: false, label: 'The start', step: (dt) => {\n    if (finished || held) return false;\n    stepW(W, Math.min(dt, 0.1));\n    render(at());\n    return !settledW(W);\n  } });\n  function kick() {\n    if (held) return;\n    if (quiet()) { finish(W); return; }\n    if (!settledW(W) && !anim.playing()) anim.play();\n  }\n  // Dan's own move ends a demonstration where it stands.\n  function userAct() {\n    held = false; W.Q = [];\n    W.tw.forEach((x) => { W[x.key] = x.to; });\n    W.tw = []; W.holdAt = null;\n  }\n  function enterStep(i) {\n    const d = STEPS[i];\n    held = false; anim.pause();\n    enter('stepbox');\n    W = world(d);\n    if (d.show) queueScript(W, d.script);\n    else if (d.after && solved(S[i])) { queueScript(W, d.after); finish(W); }\n  }\n  function playAfter(i) {\n    const d = STEPS[i];\n    if (!d.after || !d.after.length || i !== at()) return;\n    anim.pause();\n    W = world(d); queueScript(W, d.after);\n    kick();\n  }\n  // The finished picture a still shows (the read-through): the demonstration at the moment its words end on.\n  function setStill(pred) {\n    const d = STEPS[at()];\n    anim.pause(); held = true;\n    W = world(d); queueScript(W, d.script);\n    if (pred) {\n      simUntil(W, pred);\n      W.Q = []; W.tw.forEach((x) => { W[x.key] = x.to; }); W.tw = [];\n      if (W.phase === 'run') W.holdAt = W.p;\n    } else finish(W);\n    K.refresh();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.offsetWidth;\n    box.classList.add('enter');\n  }\n\n  // ================= drawing =================\n  const sx = (n) => X0 + (X1 - X0) * n / NS;\n  const nOf = (x) => (x - X0) / (X1 - X0) * NS;\n  const ty = (T) => TY0 - T * TK;\n  const cy = (I) => CY0 - I * CK;\n  const SAMP = [];\n  for (let n = 0; n < NPK; n += 30) SAMP.push(n);\n  for (let n = NPK; n <= NS; n += 3) SAMP.push(n);\n  const svg = el('scene'), art = el('art'), wsvg = el('wind'), wart = el('wart');\n  const r1 = (v) => Math.round(v * 10) / 10;\n  function S_(tag, attrs, text, into) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; (into || art).appendChild(n); return n; }\n  const ln = (cls, x1, y1, x2, y2, into) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }, null, into);\n  const pts = (list) => list.map((q) => r1(q[0]) + ',' + r1(q[1])).join(' ');\n  const tx = (x, y, s, cls, anchor, into, extra) => S_('text', Object.assign({ class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, extra || {}), s, into);\n  const twd = (s) => s.length * 7.2;          // a label's width at 13 units, near enough to keep it clear of the curves\n  // The highest and lowest point (in y) of a torque curve over a stretch of the speed axis.\n  function topY(fn, xa, xb) { let m = Infinity; for (let x = xa; x <= xb + 0.01; x += 3) m = Math.min(m, ty(fn(nOf(x)))); return m; }\n  function botY(fn, xa, xb) { let m = -Infinity; for (let x = xa; x <= xb + 0.01; x += 3) m = Math.max(m, ty(fn(nOf(x)))); return m; }\n  const fadeIn = (from, p) => r1(K.clamp((p - from) / 14, 0, 1));\n\n  function paint() {\n    const w = W, sd = w.mode === 'sd', run = w.run, seg = segOf(w);\n    art.textContent = '';\n    // ---- torque against speed ----\n    ln('ax', X0, ty(450), X0, TY0); ln('ax', X0, TY0, X1, TY0);\n    [0, 100, 200, 300, 400].forEach((T) => { ln('tk', X0 - 4, ty(T), X0, ty(T)); tx(X0 - 7, ty(T) + 4.5, String(T), 'tm', 'end'); });\n    [0, 900, 1350, 1800].forEach((n) => { ln('tk', sx(n), TY0, sx(n), TY0 + 4); tx(sx(n), TY0 + 17, String(n), 'tm'); });\n    tx(6, 13, 'Torque (N' + NB + 'm)', 'tm', 'start');\n    tx((X0 + X1) / 2, TY0 + 33, 'Speed (rev/min)', 'tm');\n    // The timer's changeover speed.\n    const xg = sx(w.chg * NS);\n    ln('chgl', xg, TY0, xg, ty(440));\n    tx(xg, 20, 'changeover', 'tl');\n    // The motor in delta (solid), the lower voltage (dashed), the pump.\n    const lowFn = (n) => w.k * motorT(n);\n    S_('polyline', { class: 'load', points: pts(SAMP.map((n) => [sx(n), ty(pumpT(n))])) });\n    S_('polyline', { class: 'mot', points: pts(SAMP.map((n) => [sx(n), ty(motorT(n))])) });\n    S_('polyline', { class: 'low', points: pts(SAMP.map((n) => [sx(n), ty(lowFn(n))])) });\n    S_('circle', { class: 't0', cx: X0, cy: r1(ty(T0)), r: 3.5 });\n    S_('circle', { class: 't0', cx: X0, cy: r1(ty(lowFn(0))), r: 3.5 });\n    const XL = 148;\n    const nm1 = sd ? 'delta' : 'full voltage', nm2 = sd ? 'star' : 'on the tap';\n    tx(XL, botY(motorT, XL - twd(nm1), XL) + 14, nm1, 'tn', 'end');\n    const y2 = kTarget(w) <= 0.5 ? topY(lowFn, XL - twd(nm2), XL) - 5 : botY(lowFn, XL - twd(nm2), XL) + 14;\n    tx(XL, y2, nm2, 'tn', 'end');\n    tx(X1 + 4, ty(pumpT(NS)) + 4.5, 'pump', 'tc', 'start');\n    // The dot on the speed axis.\n    const head = run && seg !== 'idle' ? traceTo(run, w.p) : null;\n    const n = head && head.length ? head[head.length - 1].n : 0;\n    S_('circle', { class: 'dot', cx: r1(sx(n)), cy: TY0, r: 5.5 });\n\n    // ---- line current against time ----\n    tx(6, 214, 'Line current (A) over time', 'tm', 'start');\n    ln('ax', CX0, cy(620), CX0, CY0); ln('ax', CX0, CY0, CX1, CY0);\n    [0, 200, 400, 600].forEach((I) => { ln('tk', CX0 - 4, cy(I), CX0, cy(I)); tx(CX0 - 7, cy(I) + 4.5, String(I), 'tm', 'end'); });\n    ln('ref', CX0, cy(IDOL), CX1, cy(IDOL));\n    tx(CX1 + 5, cy(IDOL) - 2, 'direct', 'tm', 'start');\n    tx(CX1 + 5, cy(IDOL) + 12, 'start', 'tm', 'start');\n    if (head && head.length) {\n      S_('polyline', { class: 'cur', points: pts(head.map((q) => [CX0 + q.x, cy(q.I)])) });\n      if (run.out) {\n        const first = head.findIndex((q) => q.red);\n        if (first > 0) {\n          const red = [head[first - 1]];\n          for (let i = first; i < head.length && head[i].red; i++) red.push(head[i]);\n          S_('polyline', { class: 'spk', points: pts(red.map((q) => [CX0 + q.x, cy(q.I)])) });\n        }\n      }\n      const last = head[head.length - 1];\n      if (moving(w)) S_('circle', { class: 'pen' + (last.red ? ' bad' : ''), cx: r1(CX0 + last.x), cy: r1(cy(last.I)), r: 4 });\n      // Brackets along the time axis: the climb on the lower voltage, the dwell, full voltage.\n      const by = CY0 + 8, p = w.p;\n      const brk = (a, b) => { if (b - a < 0.5) return; ln('brk', CX0 + a, by, CX0 + b, by); ln('brk', CX0 + a, by - 4, CX0 + a, by + 4); };\n      brk(0, Math.min(p, run.ws));\n      if (p > run.ws) brk(run.ws, Math.min(p, run.xc));\n      if (p > run.xc) brk(run.xc, p);\n      const lowName = sd ? 'in star' : 'on the tap', fullName = sd ? 'in delta' : 'full voltage';\n      tx(CX0 + Math.max(run.ws / 2, twd(lowName) / 2 + 2), by + 14, lowName, 'tc', 'middle', null, { opacity: fadeIn(0, p) });\n      if (p > run.ws) {\n        const dname = 'dwell ' + Math.round(run.dwell * 1000) + NB + 'ms';\n        tx(K.clamp(CX0 + run.ws + run.wd / 2, CX0 + twd(dname) / 2, 336 - twd(dname) / 2), by + 28, dname, 'tc', 'middle', null, { opacity: fadeIn(run.ws, p) });\n      }\n      if (p > run.xc) {\n        tx(CX0 + (run.xc + WT) / 2, by + 14, fullName, 'tc', 'middle', null, { opacity: fadeIn(run.xc, p) });\n        // The jump, marked at its peak; its size is in the readout.\n        const yp = cy(run.jump), xj = CX0 + run.xc;\n        let yl = yp - 7;\n        if (!run.out && yl - 10 <= cy(IDOL) + 2 && yl + 3 >= cy(IDOL) - 2) {\n          yl = cy(IDOL) - 6;\n          ln('lead-in', xj, yl + 4, xj, yp - 3);\n        }\n        tx(xj, yl, 'jump', run.out ? 'tw' : 'tn', 'middle', null, { opacity: fadeIn(run.xc, p) });\n      }\n    }\n    svg.setAttribute('aria-label', describe(w, seg));\n    paintWind(w, seg);\n  }\n  function describe(w, seg) {\n    const sd = w.mode === 'sd';\n    const top = \"Torque against speed: the motor's solid curve in delta, the dashed curve \" + (sd ? 'in star' : 'on the tap') + ', and the pump\\'s rising curve, with the changeover speed marked. ';\n    const now = { idle: 'The motor is off.', low: sd ? 'It is climbing in star.' : 'It is climbing on the tap.', dwell: 'It is in the dwell, with no supply.',\n      full: w.run && w.run.out ? 'Full voltage has closed out of step, and the current jumped to twice a direct start.' : 'Full voltage has closed, and the current jumped.' }[seg];\n    return top + 'Below, the line current against time. ' + now;\n  }\n\n  // ---- the windings ----\n  function zz(x1, y1, x2, y2, t0, t1, N) {\n    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, P = [[x1, y1], [x1 + dx * t0, y1 + dy * t0]];\n    for (let k = 0; k < N; k++) { const t = t0 + (t1 - t0) * (k + 0.5) / N, s = k % 2 ? -4 : 4; P.push([x1 + dx * t + nx * s, y1 + dy * t + ny * s]); }\n    P.push([x1 + dx * t1, y1 + dy * t1], [x2, y2]);\n    return pts(P);\n  }\n  const WS = (tag, attrs, text) => S_(tag, attrs, text, wart);\n  const tcls = (st) => (st === 'on' ? 'tn' : st === 'off' ? 'tm' : 'tl');\n  function figure(cx, kind, st, title, labs) {\n    const A = [cx, 28], B = [cx - 44, 92], C = [cx + 44, 92], O = [cx, (28 + 92 + 92) / 3];\n    const c = st === 'on' ? 'won' : st === 'off' ? 'woff' : 'widle';\n    WS('line', { class: 'stub lab ' + c, x1: A[0], y1: A[1], x2: A[0], y2: 8 });\n    WS('line', { class: 'stub ' + c, x1: B[0], y1: B[1], x2: B[0] - 14, y2: 104 });\n    WS('line', { class: 'stub ' + c, x1: C[0], y1: C[1], x2: C[0] + 14, y2: 104 });\n    const sides = kind === 'star' ? [[A, O], [B, O], [C, O]] : [[A, B], [B, C], [C, A]];\n    sides.forEach((s, j) => WS('polyline', { class: 'wd ' + c + (j === 0 ? ' lab' : ''), points: zz(s[0][0], s[0][1], s[1][0], s[1][1], 0.25, 0.75, 6) }));\n    [A, B, C].concat(kind === 'star' ? [O] : []).forEach((q) => WS('circle', { class: c, cx: r1(q[0]), cy: r1(q[1]), r: 3 }));\n    const tc = tcls(st);\n    if (kind === 'star') { tx(cx - 9, 53, labs.v, tc, 'end', wart); tx(cx + 9, 53, labs.i, tc, 'start', wart); }\n    else { tx(cx - 30, 56, labs.v, tc, 'end', wart); tx(cx - 20, 80, labs.i, tc, 'start', wart); }\n    tx(cx + 8, 17, 'line ' + labs.l, tc, 'start', wart);\n    tx(cx, 121, title, tc === 'tm' ? 'tm' : 'tl', 'middle', wart);\n    tx(cx, 136, 'at standstill', 'tm', 'middle', wart);\n  }\n  function paintWind(w, seg) {\n    wart.textContent = '';\n    if (w.mode === 'sd') {\n      const run = seg !== 'idle';\n      const sSt = !run ? 'idle' : seg === 'low' ? 'on' : 'off', dSt = !run ? 'idle' : seg === 'full' ? 'on' : 'off';\n      const hide = at() <= 1 && !solved(S[1]);\n      figure(90, 'star', sSt, !run ? 'Star' : sSt === 'on' ? 'Star: connected' : 'Star: off',\n        { v: vLabel(hide), i: FIG.sI + NB + 'A', l: FIG.sL + NB + 'A' });\n      figure(250, 'delta', dSt, !run ? 'Delta' : dSt === 'on' ? 'Delta: connected' : 'Delta: off',\n        { v: VL + NB + 'V', i: FIG.dI + NB + 'A', l: FIG.dL + NB + 'A' });\n      wsvg.setAttribute('aria-label', 'The three windings drawn both ways. In star each winding sits between one line and the star point. In delta each sits across two lines. ' +\n        (!run ? 'The motor is off.' : seg === 'low' ? 'Star is connected now.' : seg === 'full' ? 'Delta is connected now.' : 'Both are open, in the dwell.'));\n      return;\n    }\n    // The autotransformer, one phase: a single winding from the line to the star point, with a tap feeding the motor.\n    const yt = 104 - w.tap * 84, onTap = seg === 'low', full = seg === 'full', idle = seg === 'idle';\n    const cT = idle ? 'widle' : onTap ? 'won' : 'woff', cB = idle ? 'widle' : full ? 'won' : 'woff';\n    WS('line', { class: 'wire ' + (idle ? 'widle' : 'won'), x1: 70, y1: 20, x2: 150, y2: 20 });\n    WS('polyline', { class: 'wire ' + cB, points: pts([[150, 20], [252, 20], [252, yt - 15]]) });\n    WS('polyline', { class: 'wd lab ' + cT, points: zz(150, 20, 150, 104, 0.07, 0.95, 10) });\n    WS('line', { class: 'wire ' + cT, x1: 150, y1: 104, x2: 70, y2: 104 });\n    WS('line', { class: 'wire ' + cT, x1: 222, y1: yt, x2: 162, y2: yt });\n    WS('polygon', { class: cT, points: pts([[156, yt], [164, yt - 4.5], [164, yt + 4.5]]) });\n    WS('circle', { class: idle ? 'widle' : 'won', cx: 150, cy: 20, r: 3 });\n    WS('rect', { class: 'box', x: 222, y: r1(yt - 15), width: 60, height: 30, rx: 6 });\n    tx(252, yt + 4.5, 'motor', 'tl', 'middle', wart);\n    tx(74, 14, 'line', 'tl', 'start', wart);\n    tx(74, 118, 'star point', 'tm', 'start', wart);\n    tx(140, yt + 4.5, Math.round(w.tap * 100) + '% tap', onTap || idle ? 'tl' : 'tm', 'end', wart);\n    tx(330, 121, idle ? 'Autotransformer, one phase' : onTap ? 'On the ' + Math.round(w.tap * 100) + '% tap' : full ? 'Full voltage' : 'Both open: the dwell', 'tl', 'end', wart);\n    wsvg.setAttribute('aria-label', 'One phase of the autotransformer: a single winding from the line to the star point, with a tap feeding the motor, and a path that later puts the full line voltage on the motor. ' +\n      (idle ? 'The motor is off.' : onTap ? 'The motor is on the tap.' : full ? 'The motor is on full voltage.' : 'Both are open, in the dwell.'));\n  }\n\n  // The sentence under the picture: what is happening now, and why.\n  function sayNow() {\n    const w = W, sd = w.mode === 'sd', run = w.run, seg = segOf(w);\n    if (seg === 'idle') {\n      if (!sd) return 'The motor is off. On the ' + Math.round(w.tap * 100) + '% tap the line current and the torque are both ' + autoFig(w.tap).pct + '% of a direct start.';\n      if (w.out) return 'The motor is off. Out of step, delta will close with the motor\\'s own voltage opposite the supply.';\n      return w.prac ? 'The motor is off. In practice star gives nearer a quarter of the torque, while the line current is still a third.'\n        : 'The motor is off. In star the line current is a third of a direct start, and by the rule the torque is a third too.';\n    }\n    if (seg === 'low') {\n      const k = run.k, n = traceTo(run, w.p).pop().n, g = k * motorT(n) - pumpT(n);\n      let gmax = 0;\n      for (let m = 0; m <= run.nt; m += run.nt / 20) gmax = Math.max(gmax, k * motorT(m) - pumpT(m));\n      const share = sd ? 'In star the line draws a third of a direct start.' : 'On the tap the line draws ' + autoFig(Math.sqrt(k)).pct + '% of a direct start.';\n      return share + (g >= 0.5 * gmax ? ' The gap between the dashed curve and the pump\\'s is wide, so the speed climbs fast.' : ' The dashed curve is closing on the pump\\'s, so the climb slows.');\n    }\n    if (seg === 'dwell') return (sd ? 'Star has opened and delta has not closed.' : 'The tap has opened and full voltage has not closed.') + ' No current flows, and the pump slows the motor.';\n    if (run.out) return 'Delta closed with the motor\\'s own voltage opposite the supply. The winding saw nearly twice the supply voltage, so the current jumped to twice a direct start.';\n    const full = sd ? 'Delta' : 'Full voltage', early = run.nclose < NKNEE;\n    let s = early ? full + ' closed below 75% of speed, where the current is still at its standstill level. So the jump is a full direct start.'\n      : run.jump >= 0.85 * IDOL ? full + ' closed while the current was still near its standstill level, so the jump is close to a direct start.'\n        : full + ' closed near the top of the run-up, so the jump is well under a direct start.';\n    if (!early && run.dwell >= 0.2) s += ' The long dwell let the pump slow the motor first.';\n    return s;\n  }\n\n  // Swapping starters changes how many readouts show: the block eases to its new height instead of jumping.\n  let outsMode = null, outsTimer = 0;\n  function easeOuts(box, h0) {\n    clearTimeout(outsTimer);\n    box.style.transition = 'none'; box.style.height = '';\n    const h1 = box.offsetHeight;\n    if (Math.abs(h1 - h0) < 1) { box.style.transition = ''; return; }\n    box.style.overflow = 'hidden'; box.style.height = h0 + 'px';\n    void box.offsetHeight;\n    box.style.transition = 'height .35s ease-out'; box.style.height = h1 + 'px';\n    outsTimer = setTimeout(() => { box.style.height = ''; box.style.transition = ''; box.style.overflow = ''; }, 400);\n  }\n\n  // ================= layout =================\n  function layout(i) {\n    const d = STEPS[i], st = S[i], sol = solved(st), w = W, sd = w.mode === 'sd';\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    const showOn = !finished && !held && !!d.show;\n    startBtn.el.hidden = !showOn;\n    el('tools').hidden = !showOn;\n    let any = false;\n    IDS.forEach((id) => { const on = ctlOn(d, id); CTL[id].el.hidden = !on; any = any || on; });\n    el('switches').hidden = !any;\n    replayBtn.el.hidden = !showOn || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const say = el('say'), sayText = showOn ? sayNow() : '';\n    write(say, sayText); say.hidden = !sayText;\n    // The readouts: star-delta's or the autotransformer's.\n    const recl = reclosed(w), run = w.run;\n    const outs = el('outs'), om = sd ? 'sd' : 'auto', easeIt = outsMode !== null && outsMode !== om && !quiet();\n    const h0 = easeIt ? outs.offsetHeight : 0;\n    outsMode = om;\n    [RTS, RNS, RJS].forEach((r) => { r.el.hidden = !sd; });\n    [RIM, RIL, RTA, RNA, RJA].forEach((r) => { r.el.hidden = sd; });\n    if (easeIt) easeOuts(outs, h0);\n    const nRead = recl ? r10(run.nclose) : '–', jRead = recl ? (run.out ? 2 * IDOL : r10(run.jump)) : '–';\n    if (sd) { RTS.set(Math.round(kTarget(w) * T0)); RNS.set(nRead); RJS.set(jRead); }\n    else { const f = autoFig(w.tap); RIM.set(f.im); RIL.set(f.il); RTA.set(f.tq); RNA.set(nRead); RJA.set(jRead); }\n    const kick = el('kick'), kickOn = !finished && !!run && run.out && recl;\n    if (kickOn && !kickShown) { write(kick, 'Out of step, the torque kick can reach ' + KICK + ' times 324 N m, ' + KICK * T0 + ' N m.'); enter('kick'); }\n    kickShown = kickOn; kick.hidden = !kickOn;\n    // The puzzle.\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      setL(b, opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    el('answers').hidden = d.kind !== 'typed';\n    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sol;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    let said = '';\n    if (!d.show) {\n      if (st.res === 'right') said = 'That\\'s it.';\n      else if (st.res === 'shown') said = 'Here is the working.';\n      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;\n      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';\n    }\n    write(fb, said);\n    const why = el('why');\n    why.hidden = d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    setL(whyBtn, st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sol;\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sol);\n    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  }\n  function render(i) { syncCtl(); layout(i); paint(); }\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = at(), d = STEPS[i];\n    if (i !== lastStep) { lastStep = i; enterStep(i); }\n    IDS.forEach((id) => {\n      if (p[id] === pushed[id]) return;\n      if (ctlOn(d, id)) { userAct(); applyCtl(id, p[id]); pushed[id] = p[id]; }\n      else CTL[id].set(pushed[id], true);\n    });\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    if (quiet() && !held) finish(W);\n    render(i);\n    kick();\n  });\n\n  // ================= known answers, worked out by hand =================\n  const close = (a, b, tol) => Math.abs(a - b) <= (tol != null ? tol : 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)));\n  const runOf = (a) => { const w = world({ a }); start(w); return w.run; };\n  const endShow = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.script); return finish(w); };\n  const endAfter = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.after); return finish(w); };\n\n  K.check('The motor windings are connected in star, reducing the voltage to 1/√3 (about 58%) of the full line voltage: the star winding is labelled 254 V on a 440 V line, 58% of it, and the delta winding 440 V', () =>\n    VPH === 254 && Math.round(100 / SQ3) === 58 && vLabel(false) === '254' + NB + 'V' && vLabel(true) === '?' + NB + 'V' && close(VPH / VL, 0.577, 0.001),\n  { source: SRC_NOVO });\n  K.check('Starting current is typically six times full-load and stays high until about 75 percent of rated speed: the direct-start current is drawn at 300 A, six times 50 A, up to 1350 rev/min, then falling to 50 A at 1770', () =>\n    Idol(0) === 300 && Idol(NKNEE) === 300 && NKNEE === 1350 && Idol(1500) < 300 && Idol(1600) < Idol(1500) && Idol(NR) === 50 && IDOL === ISTART * IFL,\n  { source: SRC_KOHLER });\n  K.check('The starting current is about one third of direct-on-line starting, although it also reduces the starting torque to about 25 percent: in practice the dashed curve is a quarter of the solid one, 81 N m at standstill, while the line current still starts at 100 A', () => {\n    const q = runOf({ prac: true });\n    return q.k === 0.25 && Math.round(q.k * T0) === 81 && close(q.iF, 1 / 3, 1e-12) && close(q.pts[0].I, 100, 1e-9) && close(runOf({}).pts[0].I, 100, 1e-9);\n  }, { source: SRC_CAT });\n  K.check('Taps on the transformer provide selection of 80, 65, or 50 percent of initial line voltage: the tap switch offers exactly those three', () =>\n    TAPS.join(',') === '80,65,50' && TAPS.every((t) => CTL.tap.el.textContent.indexOf(t + '%') >= 0),\n  { source: SRC_KOHLER });\n  K.check('The torque of the motor will drop with the square of the voltage: the dashed curve is the solid one times (1/√3)² = 1/3 in star by the rule, and times the tap squared on each tap, giving 108, 207, 137 and 81 N m at standstill', () => {\n    const kw = (a) => kTarget(world({ a }));\n    return close(RULE, 1 / 3, 1e-12) && close(kw({}), 1 / 3, 1e-12) && close(kw({ mode: 'auto', tap: 0.8 }), 0.64, 1e-12) && close(kw({ mode: 'auto', tap: 0.65 }), 0.4225, 1e-12) &&\n      close(kw({ mode: 'auto', tap: 0.5 }), 0.25, 1e-12) && Math.round(RULE * T0) === 108 && autoFig(0.8).tq === 207 && autoFig(0.65).tq === 137 && autoFig(0.5).tq === 81;\n  });\n  K.check('The rotor is still spinning and magnetised, so the reconnection causes a current and torque spike: at every changeover and dwell, the current is zero in the dwell, then jumps when delta closes to above the star current it had before', () => {\n    for (let c = 50; c <= 95; c += 5) for (const dw of [0.02, 0.05, 0.3, 0.5]) {\n      const r = runOf({ chg: c / 100, dwell: dw });\n      const inDwell = r.pts.filter((q) => q.x > r.ws + 1e-9 && q.x < r.xc - 1e-9);\n      if (!inDwell.length || !inDwell.every((q) => q.I === 0)) return false;\n      if (!(r.jump > r.iF * Idol(r.nt))) return false;\n    }\n    return true;\n  }, { source: SRC_EDW });\n  K.check('The opening start, by the rule: star settles near 1600 rev/min, below the 90% changeover, so the timer changes over there; delta closes near 1570 rev/min and the jump is about 170 A. A 300 ms dwell leaves it near 1430 rev/min and the jump about 250 A', () => {\n    const a = runOf({}), b = runOf({ dwell: 0.3 });\n    return a.settled && Math.abs(a.nt - 1600) < 5 && r10(a.nclose) === 1570 && r10(a.jump) === 170 && r10(b.nclose) === 1430 && r10(b.jump) === 250 && b.jump > a.jump;\n  });\n  K.check('Too early, or too little torque: at a 50% changeover delta closes near 890 rev/min, below 75% of speed, so the jump is the full 300 A; in practice star settles near 1380 rev/min and the jump is close to 300 A', () => {\n    const e = runOf({ chg: 0.5 }), q = runOf({ prac: true });\n    return !e.settled && e.nt === 900 && e.nclose < NKNEE && e.jump === IDOL && q.settled && q.nt > 1360 && q.nt < 1400 && q.jump >= 0.95 * IDOL && r10(q.jump) >= 290;\n  });\n  K.check('Out of step the jump is twice the direct-start current, 600 A, drawn in red, with a torque kick of up to 4 × 324 = 1296 N m; in step nothing is red, and the autotransformer always closes in step', () => {\n    const o = runOf({ out: true }), s = runOf({}), au = runOf({ mode: 'auto', out: true });\n    return o.jump === 600 && o.pts.some((q) => q.red) && Math.max.apply(null, o.pts.map((q) => q.I)) === 600 && KICK * T0 === 1296 &&\n      s.pts.every((q) => !q.red) && !au.out && au.pts.every((q) => !q.red);\n  }, { source: SRC_BEN });\n  K.check('At least 85 % of nominal speed must be reached before switching from star to delta: changing over at 85% of synchronous speed, 86% of rated, the jump stays well under a direct start, while just above 75% it is still close to one', () => {\n    const a = runOf({ chg: 0.85 }), q = runOf({ prac: true });\n    return a.nt === 0.85 * NS && a.nt / NR >= 0.85 && a.jump < 0.8 * IDOL && q.nt / NS > 0.75 && q.jump >= 0.95 * IDOL;\n  }, { source: SRC_ABB });\n  K.check('Set the overload relay in the winding circuit to 0.58 times the rated motor current: 50 ÷ 1.732 = 29 A, and 0.58 × 50 = 29 A', () =>\n    Math.round(IFL / SQ3) === 29 && Math.round(0.58 * IFL) === 29 && STEPS[idx('The overload')].answer === 29,\n  { source: SRC_EDW });\n  K.check('The autotransformer at standstill: 65% gives motor 195 A, line 127 A and 137 N m, all 42%; 80% gives 240 A, 192 A and 207 N m, 64%; 50% gives 150 A, 75 A and 81 N m, 25%', () => {\n    const a = autoFig(0.65), b = autoFig(0.8), c = autoFig(0.5);\n    return a.im === 195 && a.il === 127 && a.tq === 137 && a.pct === 42 && b.im === 240 && b.il === 192 && b.tq === 207 && b.pct === 64 &&\n      c.im === 150 && c.il === 75 && c.tq === 81 && c.pct === 25 && Math.round(0.65 * 195) === 127 && close(runOf({ mode: 'auto', tap: 0.65 }).pts[0].I, 126.75, 1e-9);\n  });\n  K.check('The diagram at standstill: a delta winding carries 300 ÷ 1.732 = 173 A and its line 300 A; a star winding and its line carry 100 A, a third of 300 A', () =>\n    FIG.dI === 173 && FIG.dL === 300 && FIG.sI === 100 && FIG.sL === 100 && Math.round(0.58 * 173) === 100);\n  K.check('The typed answers come from the lesson\\'s figures: 440 ÷ 1.732 = 254 V; 240 ÷ 3 = 80 A; 450 ÷ 3 = 150 N m; 300 A; 2 × 300 = 600 A; 0.8 × 240 = 192 A; and each slip is the mistake its hint names', () => {\n    const T = (name) => STEPS[idx(name)], sv = (name) => T(name).slips.map((s) => s.value).join(',');\n    return T('The phase voltage').answer === Math.round(440 / 1.732) && T('The phase voltage').accept[0] === Math.round(440 * 0.58) &&\n      sv('The phase voltage') === [Math.round(440 * 1.732), Math.round(440 / 3), 440 / 2].join(',') &&\n      T('A fan motor').answer === 240 / 3 && T('A fan motor').accept[0] === Math.round(240 * 0.58 * 0.58) && sv('A fan motor') === [Math.round(0.58 * 240), 240 / 2, 240 * 3].join(',') &&\n      T('A bigger motor').answer === 450 / 3 && T('A bigger motor').accept[0] === Math.round(450 * 0.58 * 0.58) && sv('A bigger motor') === [Math.round(0.577 * 450), Math.round(0.58 * 450), 450 * 3].join(',') &&\n      T('Too early').answer === IDOL && sv('Too early') === '100,150' && T('The worst case').answer === 2 * IDOL && sv('The worst case') === [4 * IDOL, IDOL].join(',') &&\n      T('The 80% tap').answer === Math.round(0.8 * 240) && sv('The 80% tap') === [0.8 * IDOL, IDOL / 0.8].join(',') &&\n      T('The overload').answer === Math.round(50 / 1.732) && sv('The overload') === [50, Math.round(50 * 1.732)].join(',') &&\n      T('The 80% tap').want === '192' + NB + 'A' && T('A bigger motor').want === '150' + NB + 'N' + NB + 'm';\n  });\n  K.check('Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle\\'s picture shows its answer before Check, and each ends on it after', () => {\n    const timed = STEPS.every((d) => { if (!d.show) return true; const w = world(d); queueScript(w, d.script); finish(w); return d.dur <= 5 && w.time <= d.dur + 0.05; });\n    const s1 = endShow('Two connections'), s3 = endShow('Two cuts'), s5 = endShow('Torque as the square'), s7 = endShow('The changeover');\n    const s9 = endShow('The dwell'), s11 = endShow('Out of step'), s13 = endShow('The autotransformer');\n    const ends = s1.phase === 'done' && s3.phase === 'run' && s3.p === 40 && segOf(s3) === 'low' && s5.prac && s5.k === 0.25 && s5.phase === 'idle' &&\n      s7.phase === 'done' && r10(s7.run.jump) === 170 && close(s9.dwell, 0.3) && r10(s9.run.jump) === 250 && r10(s9.run.nclose) === 1430 &&\n      s11.run.out && s11.run.jump === 600 && s13.mode === 'auto' && s13.tap === 0.65 && s13.phase === 'done' && close(s13.k, 0.4225, 1e-12);\n    const before = ['Too early', 'In practice', 'The worst case', 'A hard dip'].every((nm) => { const w = world(STEPS[idx(nm)]); return w.phase === 'idle' && !reclosed(w); }) &&\n      world(STEPS[idx('The 80% tap')]).tap === 0.65 && world(STEPS[idx('A loaded conveyor')]).mode === 'sd';\n    const a8 = endAfter('Too early'), a10 = endAfter('In practice'), a12 = endAfter('The worst case'), a14 = endAfter('The 80% tap'), a15 = endAfter('A loaded conveyor'), a16 = endAfter('A hard dip');\n    const after = a8.phase === 'done' && a8.run.jump === 300 && a10.run.jump >= 0.95 * IDOL && a12.run.out && a12.run.jump === 600 &&\n      a14.tap === 0.8 && autoFig(a14.tap).il === 192 && close(a14.k, 0.64, 1e-12) && a15.mode === 'auto' && autoFig(a15.tap).tq === 207 && autoFig(a15.tap).tq > 162 &&\n      close(a16.chg, 0.6) && a16.run.jump === 300 && a16.phase === 'done';\n    return timed && ends && before && after;\n  });\n\n  K.ready();\n</script>",
+  "title": "The changeover",
+  "brief": "The one thing you should see is the line current run at a third of the direct-start level in star, then jump nearly to the full direct-start level at delta, when you drag the changeover speed below 75% and press Start.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "The motor windings are connected in star, reducing the voltage to 1/√3 (about 58%) of the full line voltage: the star winding is labelled 254 V on a 440 V line, 58% of it, and the delta winding 440 V",
+     "ok": true,
+     "source": "https://library.e.abb.com/public/86d98d43ec394d63841658bf28be428c/1SFC100125C0346_en_A_Solution%20Guide_%20Motor%20Starting%20Solutions.pdf"
+    },
+    {
+     "label": "Starting current is typically six times full-load and stays high until about 75 percent of rated speed: the direct-start current is drawn at 300 A, six times 50 A, up to 1350 rev/min, then falling to 50 A at 1770",
+     "ok": true,
+     "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+    },
+    {
+     "label": "The starting current is about one third of direct-on-line starting, although it also reduces the starting torque to about 25 percent: in practice the dashed curve is a quarter of the solid one, 81 N m at standstill, while the line current still starts at 100 A",
+     "ok": true,
+     "source": "https://library.e.abb.com/public/79b4636491024f61a7945a3dbb28e256/SoftstarterCatalog_1SFC132012C0201_revJ.pdf?x-sign=HP7OJyVL69DIXVuensdlBMs%2bJA4dbypV0AhbrqAfkPthgplSDDdlRiEOohfUMPtG"
+    },
+    {
+     "label": "Taps on the transformer provide selection of 80, 65, or 50 percent of initial line voltage: the tap switch offers exactly those three",
+     "ok": true,
+     "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+    },
+    {
+     "label": "The torque of the motor will drop with the square of the voltage: the dashed curve is the solid one times (1/√3)² = 1/3 in star by the rule, and times the tap squared on each tap, giving 108, 207, 137 and 81 N m at standstill",
+     "ok": true
+    },
+    {
+     "label": "The rotor is still spinning and magnetised, so the reconnection causes a current and torque spike: at every changeover and dwell, the current is zero in the dwell, then jumps when delta closes to above the star current it had before",
+     "ok": true,
+     "source": "https://edwartens.com/blog/star-delta-starter-explained-video"
+    },
+    {
+     "label": "The opening start, by the rule: star settles near 1600 rev/min, below the 90% changeover, so the timer changes over there; delta closes near 1570 rev/min and the jump is about 170 A. A 300 ms dwell leaves it near 1430 rev/min and the jump about 250 A",
+     "ok": true
+    },
+    {
+     "label": "Too early, or too little torque: at a 50% changeover delta closes near 890 rev/min, below 75% of speed, so the jump is the full 300 A; in practice star settles near 1380 rev/min and the jump is close to 300 A",
+     "ok": true
+    },
+    {
+     "label": "Out of step the jump is twice the direct-start current, 600 A, drawn in red, with a torque kick of up to 4 × 324 = 1296 N m; in step nothing is red, and the autotransformer always closes in step",
+     "ok": true,
+     "source": "https://www.esrcommerce.com/customer/docs/resources/Benshaw-White-Paper-Starting-Motors-on-GenSets_EN.pdf"
+    },
+    {
+     "label": "At least 85 % of nominal speed must be reached before switching from star to delta: changing over at 85% of synchronous speed, 86% of rated, the jump stays well under a direct start, while just above 75% it is still close to one",
+     "ok": true,
+     "source": "https://library.e.abb.com/public/1fdbe69d541a4dfaafbf24245dc1e9da/1SBC100179C0201_Main_Catalog_Motor_protection_and_control.pdf"
+    },
+    {
+     "label": "Set the overload relay in the winding circuit to 0.58 times the rated motor current: 50 ÷ 1.732 = 29 A, and 0.58 × 50 = 29 A",
+     "ok": true,
+     "source": "https://edwartens.com/blog/star-delta-starter-explained-video"
+    },
+    {
+     "label": "The autotransformer at standstill: 65% gives motor 195 A, line 127 A and 137 N m, all 42%; 80% gives 240 A, 192 A and 207 N m, 64%; 50% gives 150 A, 75 A and 81 N m, 25%",
+     "ok": true
+    },
+    {
+     "label": "The diagram at standstill: a delta winding carries 300 ÷ 1.732 = 173 A and its line 300 A; a star winding and its line carry 100 A, a third of 300 A",
+     "ok": true
+    },
+    {
+     "label": "The typed answers come from the lesson's figures: 440 ÷ 1.732 = 254 V; 240 ÷ 3 = 80 A; 450 ÷ 3 = 150 N m; 300 A; 2 × 300 = 600 A; 0.8 × 240 = 192 A; and each slip is the mistake its hint names",
+     "ok": true
+    },
+    {
+     "label": "Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle's picture shows its answer before Check, and each ends on it after",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "chg",
+    "dwell",
+    "curve",
+    "phase",
+    "starter",
+    "tap"
+   ],
+   "readouts": [
+    "tstar",
+    "nds",
+    "jds",
+    "imot",
+    "iline",
+    "tauto",
+    "nau",
+    "jau"
+   ],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 16,
+     "step": 1,
+     "steps": [
+      "Two connections",
+      "The phase voltage",
+      "Two cuts",
+      "A fan motor",
+      "Torque as the square",
+      "A bigger motor",
+      "The changeover",
+      "Too early",
+      "The dwell",
+      "In practice",
+      "Out of step",
+      "The worst case",
+      "The autotransformer",
+      "The 80% tap",
+      "A loaded conveyor",
+      "The overload",
+      "A hard dip"
+     ],
+     "value": 0
+    },
+    {
+     "id": "chg",
+     "kind": "control",
+     "label": "Changeover at",
+     "min": 50,
+     "max": 95,
+     "step": 5,
+     "log": false,
+     "value": 90,
+     "shown": false,
+     "snap": [
+      50,
+      90
+     ]
+    },
+    {
+     "id": "dwell",
+     "kind": "control",
+     "label": "Dwell",
+     "min": 20,
+     "max": 500,
+     "step": 10,
+     "log": false,
+     "value": 50,
+     "shown": false,
+     "snap": [
+      50,
+      300
+     ]
+    },
+    {
+     "id": "curve",
+     "kind": "choice",
+     "label": "Star torque",
+     "options": [
+      "rule",
+      "practice"
+     ],
+     "labels": [
+      "By the rule",
+      "In practice"
+     ],
+     "value": "rule",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "phase",
+     "kind": "choice",
+     "label": "Phase at reclose",
+     "options": [
+      "in",
+      "out"
+     ],
+     "labels": [
+      "In step",
+      "Out of step"
+     ],
+     "value": "in",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "starter",
+     "kind": "choice",
+     "label": "Starter",
+     "options": [
+      "sd",
+      "auto"
+     ],
+     "labels": [
+      "Star-delta",
+      "Autotransformer"
+     ],
+     "value": "sd",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "tap",
+     "kind": "choice",
+     "label": "Tap",
+     "options": [
+      "80",
+      "65",
+      "50"
+     ],
+     "labels": [
+      "80%",
+      "65%",
+      "50%"
+     ],
+     "value": "65",
+     "index": 1,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Start",
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "The start"
+   ],
+   "answers": [
+    {
+     "id": "a-vph",
+     "answer": 254,
+     "accept": [
+      255
+     ],
+     "ok": true
+    },
+    {
+     "id": "a-fan",
+     "answer": 80,
+     "accept": [
+      81
+     ],
+     "ok": true
+    },
+    {
+     "id": "a-tq",
+     "answer": 150,
+     "accept": [
+      151
+     ],
+     "ok": true
+    },
+    {
+     "id": "a-early",
+     "answer": 300,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-worst",
+     "answer": 600,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-tap80",
+     "answer": 192,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-olr",
+     "answer": 29,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 1
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T04:25:06.470Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Only a centrifugal pump or fan starts with low torque; a positive-displacement pump can need near-full torque from standstill. And closed-transition star-delta starters keep the motor fed through the changeover, so the gap is true of the usual open kind, not every starter."
+   },
+   {
+    "path": "practice.text",
+    "problem": "Only centrifugal pumps and fans need little starting torque. An overload set 1.73 times too high still trips on a heavy overload, only far too late, so \"left unprotected\" overstates it."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "The quote says star reduces starting torque to about 25 percent; it does not say this was measured. \"Measured\" claims more than the source supports."
+   }
+  ],
+  "notes": [
+   {
+    "path": "contested.views[1]",
+    "problem": "The frozen label \"Measured in practice\" claims a measurement; the quote only says star reduces the starting torque to about 25 percent. \"In practice\" alone would match it."
+   },
+   {
+    "path": "interactive.numbers",
+    "problem": "The 75% point is cited as 75% of rated speed, but 1350 rev/min is 75% of the 1800 rev/min synchronous speed; 75% of 1770 is about 1330. \"About\" covers it. Also \"Star torque in practice, share of direct start\" holds 25, a percentage, not a share."
+   },
+   {
+    "path": "explain.text",
+    "problem": "The out-of-step picture of up to four times the torque scales transient torque by the steady-state square rule. It is hedged as a picture, and the quote backs only \"a current and torque spike\", so it stays a picture, not a figure."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

@@ -1,0 +1,251 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "A small motor of 30 kW or less normally has a starting torque of 1.5 to 2.5 times rated: the plugging torque drawn, 324 N m, is twice the rated 30 kW ÷ 185.4 rad/s = 162 N m",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf"
+      },
+      {
+        "label": "Starting current is typically six times the rated full-load current: the plugging current here is taken as a start's, six times full load",
+        "ok": true,
+        "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+      },
+      {
+        "label": "Coasting continues until the kinetic energy is expended, which can take quite a long time: the coasting fan turns until all its stored energy has gone to the air and bearings, over three times as long as any brake",
+        "ok": true
+      },
+      {
+        "label": "DC injection energises the stator windings with DC instead of AC: here all of its braking energy becomes rotor heat, and none goes to a resistor or the supply",
+        "ok": true
+      },
+      {
+        "label": "Dynamic braking works the motor as a generator, dissipating energy through a resistive load: here its braking energy all goes to the resistor, none to the rotor or the supply",
+        "ok": true
+      },
+      {
+        "label": "Regenerative braking converts the energy into usable AC placed back on the AC line for other devices: here the same braking energy all goes back to the supply, none to a resistor",
+        "ok": true
+      },
+      {
+        "label": "The motor has a fail-safe disc brake, spring applied and released by an electromagnet: the drawn brake takes nothing while the power is on, and sets once the power is lost",
+        "ok": true
+      },
+      {
+        "label": "Coasting: the fan turns for 301 s, until all 344 kJ has gone to the air and bearings",
+        "ok": true
+      },
+      {
+        "label": "DC injection: its steady 162 N m turns 236 kJ into rotor heat, 108 kJ goes to the air, and the fan stops in 18 s",
+        "ok": true
+      },
+      {
+        "label": "Dynamic braking: 207 kJ goes to the resistor and 137 kJ to the air; as the braking fades, a tenth of full speed comes at 37 s and the stop at 87 s",
+        "ok": true
+      },
+      {
+        "label": "Regenerative braking sends the same 207 kJ back; finished with DC below 177 rev/min, it stops at 40 s with 204 kJ back on the supply and 3.4 kJ in the rotor",
+        "ok": true
+      },
+      {
+        "label": "Power lost at 5 s in a regenerative stop: the braking ends at 1186 rev/min, and the spring brake stops the fan at 18 s, taking 126 kJ",
+        "ok": true
+      },
+      {
+        "label": "The fan stores ½ × 20 × 185.4² = 344 kJ; at half speed a quarter is left, 86 kJ, at 22 s; a tenth leaves a hundredth, 3.4 kJ, at 150 s",
+        "ok": true
+      },
+      {
+        "label": "Plugging: the fan stops in 10 s and the rotor takes 882 kJ, 277 kJ from the fan and 605 kJ from the supply, 2.2 times a direct start's 398 kJ over its 15 s run-up; with no zero-speed switch it runs up backwards near 1770 rev/min and the rotor heat passes three starts",
+        "ok": true
+      },
+      {
+        "label": "The typed answers come from the lesson's figures: 4 × 23.1 = 92.4 kJ; ½ × 5 × 153.9² = 59.2 kJ; 344 ÷ 4 = 86 kJ; 6 × 40 = 240 A; 240 ÷ 3 = 80 A; 0.58 × 40 = 23.2 A; and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "A longer stop plays back for longer, so a slow stop looks slow: plugging plays in 1.2 s, dynamic braking in more, coasting in 3.2 s",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle moves before Check, and each after-play ends on its answer",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "method",
+      "fin",
+      "zs"
+    ],
+    "readouts": [
+      "rstore",
+      "rtime",
+      "rrotor"
+    ],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 17,
+        "step": 1,
+        "steps": [
+          "Recall: the disc",
+          "Where the energy goes",
+          "A smaller fan",
+          "Coasting",
+          "Half speed",
+          "DC injection",
+          "Holding a hoist",
+          "Dynamic braking",
+          "A centrifuge",
+          "Regenerative braking",
+          "Reversed on the run",
+          "Plugging",
+          "The supply fails",
+          "Power lost",
+          "A windlass",
+          "Plugging current",
+          "Starting in star",
+          "Setting the overload"
+        ],
+        "value": 0
+      },
+      {
+        "id": "method",
+        "kind": "choice",
+        "label": "Way to stop",
+        "options": [
+          "coast",
+          "dc",
+          "dyn",
+          "regen",
+          "plug"
+        ],
+        "labels": [
+          "Coast",
+          "DC injection",
+          "Dynamic",
+          "Regenerative",
+          "Plugging"
+        ],
+        "value": "coast",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "fin",
+        "kind": "toggle",
+        "label": "Finish with DC",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "zs",
+        "kind": "toggle",
+        "label": "Zero-speed switch",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Stop",
+      "Power lost",
+      "Play again",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Back",
+      "Continue",
+      "Start again",
+      "The stop"
+    ],
+    "answers": [
+      {
+        "id": "a-disc",
+        "answer": 92.4,
+        "accept": [
+          92.2
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-small",
+        "answer": 59.2,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-half",
+        "answer": 86,
+        "accept": [
+          85.9
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-plug",
+        "answer": 240,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-star",
+        "answer": 80,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-ol",
+        "answer": 23.2,
+        "accept": [
+          23.1
+        ],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

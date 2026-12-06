@@ -1,0 +1,331 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The motor windings are connected in star, reducing the voltage to 1/√3 (about 58%) of the full line voltage: the star winding is labelled 254 V on a 440 V line, 58% of it, and the delta winding 440 V",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/86d98d43ec394d63841658bf28be428c/1SFC100125C0346_en_A_Solution%20Guide_%20Motor%20Starting%20Solutions.pdf"
+      },
+      {
+        "label": "Starting current is typically six times full-load and stays high until about 75 percent of rated speed: the direct-start current is drawn at 300 A, six times 50 A, up to 1350 rev/min, then falling to 50 A at 1770",
+        "ok": true,
+        "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+      },
+      {
+        "label": "The starting current is about one third of direct-on-line starting, although it also reduces the starting torque to about 25 percent: in practice the dashed curve is a quarter of the solid one, 81 N m at standstill, while the line current still starts at 100 A",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/79b4636491024f61a7945a3dbb28e256/SoftstarterCatalog_1SFC132012C0201_revJ.pdf?x-sign=HP7OJyVL69DIXVuensdlBMs%2bJA4dbypV0AhbrqAfkPthgplSDDdlRiEOohfUMPtG"
+      },
+      {
+        "label": "Taps on the transformer provide selection of 80, 65, or 50 percent of initial line voltage: the tap switch offers exactly those three",
+        "ok": true,
+        "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+      },
+      {
+        "label": "The torque of the motor will drop with the square of the voltage: the dashed curve is the solid one times (1/√3)² = 1/3 in star by the rule, and times the tap squared on each tap, giving 108, 207, 137 and 81 N m at standstill",
+        "ok": true
+      },
+      {
+        "label": "The rotor is still spinning and magnetised, so the reconnection causes a current and torque spike: at every changeover and dwell, the current is zero in the dwell, then jumps when delta closes to above the star current it had before",
+        "ok": true,
+        "source": "https://edwartens.com/blog/star-delta-starter-explained-video"
+      },
+      {
+        "label": "The opening start, by the rule: star settles near 1600 rev/min, below the 90% changeover, so the timer changes over there; delta closes near 1570 rev/min and the jump is about 170 A. A 300 ms dwell leaves it near 1430 rev/min and the jump about 250 A",
+        "ok": true
+      },
+      {
+        "label": "Too early, or too little torque: at a 50% changeover delta closes near 890 rev/min, below 75% of speed, so the jump is the full 300 A; in practice star settles near 1380 rev/min and the jump is close to 300 A",
+        "ok": true
+      },
+      {
+        "label": "Out of step the jump is twice the direct-start current, 600 A, drawn in red, with a torque kick of up to 4 × 324 = 1296 N m; in step nothing is red, and the autotransformer always closes in step",
+        "ok": true,
+        "source": "https://www.esrcommerce.com/customer/docs/resources/Benshaw-White-Paper-Starting-Motors-on-GenSets_EN.pdf"
+      },
+      {
+        "label": "At least 85 % of nominal speed must be reached before switching from star to delta: changing over at 85% of synchronous speed, 86% of rated, the jump stays well under a direct start, while just above 75% it is still close to one",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/1fdbe69d541a4dfaafbf24245dc1e9da/1SBC100179C0201_Main_Catalog_Motor_protection_and_control.pdf"
+      },
+      {
+        "label": "Set the overload relay in the winding circuit to 0.58 times the rated motor current: 50 ÷ 1.732 = 29 A, and 0.58 × 50 = 29 A",
+        "ok": true,
+        "source": "https://edwartens.com/blog/star-delta-starter-explained-video"
+      },
+      {
+        "label": "The autotransformer at standstill: 65% gives motor 195 A, line 127 A and 137 N m, all 42%; 80% gives 240 A, 192 A and 207 N m, 64%; 50% gives 150 A, 75 A and 81 N m, 25%",
+        "ok": true
+      },
+      {
+        "label": "The diagram at standstill: a delta winding carries 300 ÷ 1.732 = 173 A and its line 300 A; a star winding and its line carry 100 A, a third of 300 A",
+        "ok": true
+      },
+      {
+        "label": "The typed answers come from the lesson's figures: 440 ÷ 1.732 = 254 V; 240 ÷ 3 = 80 A; 450 ÷ 3 = 150 N m; 300 A; 2 × 300 = 600 A; 0.8 × 240 = 192 A; and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle's picture shows its answer before Check, and each ends on it after",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "chg",
+      "dwell",
+      "curve",
+      "phase",
+      "starter",
+      "tap"
+    ],
+    "readouts": [
+      "tstar",
+      "nds",
+      "jds",
+      "imot",
+      "iline",
+      "tauto",
+      "nau",
+      "jau"
+    ],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 16,
+        "step": 1,
+        "steps": [
+          "Two connections",
+          "The phase voltage",
+          "Two cuts",
+          "A fan motor",
+          "Torque as the square",
+          "A bigger motor",
+          "The changeover",
+          "Too early",
+          "The dwell",
+          "In practice",
+          "Out of step",
+          "The worst case",
+          "The autotransformer",
+          "The 80% tap",
+          "A loaded conveyor",
+          "The overload",
+          "A hard dip"
+        ],
+        "value": 0
+      },
+      {
+        "id": "chg",
+        "kind": "control",
+        "label": "Changeover at",
+        "min": 50,
+        "max": 95,
+        "step": 5,
+        "log": false,
+        "value": 90,
+        "shown": false,
+        "snap": [
+          50,
+          90
+        ]
+      },
+      {
+        "id": "dwell",
+        "kind": "control",
+        "label": "Dwell",
+        "min": 20,
+        "max": 500,
+        "step": 10,
+        "log": false,
+        "value": 50,
+        "shown": false,
+        "snap": [
+          50,
+          300
+        ]
+      },
+      {
+        "id": "curve",
+        "kind": "choice",
+        "label": "Star torque",
+        "options": [
+          "rule",
+          "practice"
+        ],
+        "labels": [
+          "By the rule",
+          "In practice"
+        ],
+        "value": "rule",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "phase",
+        "kind": "choice",
+        "label": "Phase at reclose",
+        "options": [
+          "in",
+          "out"
+        ],
+        "labels": [
+          "In step",
+          "Out of step"
+        ],
+        "value": "in",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "starter",
+        "kind": "choice",
+        "label": "Starter",
+        "options": [
+          "sd",
+          "auto"
+        ],
+        "labels": [
+          "Star-delta",
+          "Autotransformer"
+        ],
+        "value": "sd",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "tap",
+        "kind": "choice",
+        "label": "Tap",
+        "options": [
+          "80",
+          "65",
+          "50"
+        ],
+        "labels": [
+          "80%",
+          "65%",
+          "50%"
+        ],
+        "value": "65",
+        "index": 1,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Start",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The start"
+    ],
+    "answers": [
+      {
+        "id": "a-vph",
+        "answer": 254,
+        "accept": [
+          255
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-fan",
+        "answer": 80,
+        "accept": [
+          81
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-tq",
+        "answer": 150,
+        "accept": [
+          151
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-early",
+        "answer": 300,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-worst",
+        "answer": 600,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-tap80",
+        "answer": 192,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-olr",
+        "answer": 29,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 4 (the first step that shows a control)",
+    "chg = 83.75",
+    "dwell = 380",
+    "curve = \"practice\"",
+    "phase = \"out\"",
+    "starter = \"auto\"",
+    "tap = \"50\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-360-light.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-360-light-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-360-dark.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-1280-light.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-1280-dark.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i4.a9-1280-dark-end.png"
+  ]
+}

@@ -1,0 +1,529 @@
+{
+  "iid": "i7",
+  "title": "Motor protection relays: reading the three currents",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the triangle of three current arrows bending into a different shape for each fault, with the matching relay timer filling first, when you pick a fault and drag the time cursor.",
+    "title": "The three currents",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Screen",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Fifteen small screens share one picture. It shows lesson 3's example motor: 30 kW, 50 A at full load, on a 440 V supply. On the left, three bars show the line currents A, B and C in amps. Beside them the same currents are three arrows, head to tail. On screen 1 they start from one point and slide head to tail. The motor has no neutral. So its line currents add to zero, except for any current that leaves by earth. So the arrows close a triangle, with equal sides when the currents are equal. On the right is the relay panel. Its elements are thermal, phase loss, unbalance, stall or jam, starts and earth fault. Each has a timer that fills towards its trip. A heat bar shows the hottest winding as a share of its limit, with a red line at 100%. A dial shows the speed.\n\nA fault picker offers Healthy, Lost phase running, Lost phase at start, Voltage unbalance, Jammed load and Earth fault, opening on Healthy. A time cursor runs from 0 to 40 minutes. Its first half covers the first 30 seconds. The fault starts at 0. Before that, the motor has run a long time at full load, with the heat settled at 80%, as in lesson 6.\n\nLost phase running: line A opens and falls to 0 A. B and C rise 2.5 times, to 125 A. That is an example inside the 2 to 3 times measured. Their arrows point opposite ways, so the triangle goes flat. The motor keeps turning.\n\nLost phase at start: line A is open when Start is pressed, from cold. The motor cannot turn. Two windings in series take the 440 V between B and C. That is √3 times one winding's voltage, across twice its impedance. So each line carries √3 ÷ 2 = 0.866 of the 300 A locked-rotor current, 260 A.\n\nVoltage unbalance: a slider runs from 0 to 5% in steps of 0.5%, opening at 0%. Three small voltage bars spread around 440 V. Voltage unbalance is the largest deviation from the average, as a share of the average. The current unbalance is measured the same way. It is drawn at 6 times the voltage unbalance, the low end of the 6 to 10 times found. Call the current unbalance d. Line A carries 50 × (1 + d) A, and B and C carry 50 × (1 − d ÷ 2) A each. So the average stays 50 A. At 3%, d is 18%: 59 A and 45.5 A. At 5%, d is 30%: 65 A and 42.5 A. On the slider the unbalance element first trips at 4.5%, the first step past 25 ÷ 6 = 4.2%.\n\nJammed load: the load locks at 0. All three lines jump to 6 times full load, 300 A. The triangle stays even, and the speed falls to zero.\n\nEarth fault: a switch picks an earthed or insulated supply, opening on earthed. Winding A fails to the frame. On earthed, 20 A flows to earth. That is an example, as the real figure depends on where the winding fails. Line A carries 70 A, with the fault current drawn in step with the load current. The 20 A gap in the triangle is drawn in red. On insulated, almost no fault current flows and the triangle closes. A monitor lamp turns from Healthy to Fault. Lines B and C now sit at 440 V to earth instead of 254 V.\n\nThe heat bar uses lesson 6's model. The hottest winding settles at 0.8 × (I ÷ 50)² of its limit, where I is its line current in amps. The time constant is 30 minutes. For voltage unbalance it settles instead at 0.8 × (1 + 2 × VU² ÷ 100), where VU is the voltage unbalance in %. That is the measured rule for the extra temperature rise, so at 3% it heads for 94%. The thermal element still works from the highest line current, so at 3% it heads for 111% and trips.\n\nThe elements, with example settings. Thermal: lesson 6's class 10 copy, set to 50 A. It watches the highest line, with a time constant of 410 s. Phase loss: one line under a tenth of the highest, for 2 s. Unbalance: current unbalance over 25%, for 5 s. Stall or jam: once running, over 3 times full load, 150 A, for 1 s. On a start, it trips if the current is not below 150 A within 10 s. Starts: counts each Start and blocks a fourth within an hour. Earth fault: the three currents add to more than 5 A, for 0.1 s. A core-balance CT would measure that sum. A timer fills while its condition holds. The first to fill trips the relay, and a banner under the controls names it. Its row turns red, the currents fall to zero and the heat drains. A Protection choice offers full relay, overload only or none, opening on full relay. Overload only keeps just the thermal element. None lets the heat climb. Readouts show the hottest winding's heat, the current unbalance and the time. On a phone the readouts and fault buttons wrap onto two rows, so no word splits.\n\nScreen 1, do, a typed answer. “Think back to three balanced currents in AC circuits. Each is 50 A, and they sit 120° apart. What do they add to, in A?” Answer: 0 A. Slips, each with a hint: 150 A; 50 A. Why: “Head to tail, three equal arrows 120° apart close a triangle and end where they began. So they add to 0 A.”\n\nScreen 2, show. The words: “A motor has no neutral. So whatever flows in on one line must flow out on the other two. Its three line currents add to zero, except for any current that leaves by earth. So their arrows close a triangle, with equal sides when the motor is healthy. Each fault bends that triangle its own way. The relay has an element for each shape. Each fills a timer, and the first to fill trips the motor.”\n\nScreen 3, do. “A motor runs at full load. One of its supply fuses blows. What does the motor do?” Choices: “Runs on, with two lines carrying far more current” (right); “Stops, as it has lost a third of its supply”; “Runs on as before, on two-thirds of the current”. Why: “A turning motor usually keeps turning on two lines. The load still needs driving. So those two lines carry far more current. The winding heats up, while the motor seems to run as normal.”\n\nScreen 4, show. The words: “Pick Lost phase running and drag the time cursor. Line A falls to zero. Lines B and C rise 2.5 times, to 125 A. Measured rises run from 2 to 3 times. The two arrows point opposite ways, so the triangle goes flat. The phase loss element sees a dead line and trips at 2 s. The unbalance timer starts too, but phase loss is faster. With Protection set to overload only, the thermal element trips at 20 s. With none, the winding reaches its limit at 88 s.”\n\nScreen 5, do, a typed answer. “A motor draws 18 A a line on a light load, and its overload is set to 50 A. It loses a phase. Take the healthy lines' rise as 2.5 times. What does each carry, in A?” Answer: 45 A. Slips, each with a hint: 18 A; 20.5 A; 0 A. Why: “2.5 × 18 = 45 A. That is under the overload's 50 A setting, so a plain overload relay does not trip. Yet a dead line leaves part of the field turning the wrong way. That heats the rotor, and current alone does not show it. Once stopped, the motor cannot restart on two lines. So a phase loss element trips in 2 s.”\n\nScreen 6, show. The words: “Now pick Lost phase at start. Line A is open before you press Start. With one line dead, the field pulses but does not turn, so the motor cannot start. Two windings in series share the 440 V between B and C. Each gets 220 V instead of its usual 254 V. As 220 ÷ 254 = 0.866, each line carries 0.866 of the 300 A locked-rotor current: 260 A. Phase loss trips at 2 s. The stall timer trips if the current has not fallen below 150 A within 10 s.”\n\nScreen 7, do, a typed answer. “A motor's full-load current is 40 A, and it draws 6 times that locked. A phase is lost before it starts. What does each healthy line carry, in A?” Answer: 208 A. Also accepted: 209 A. Slips, each with a hint: 240 A; 600 A; 120 A. Why: “Locked, it draws 6 × 40 = 240 A. On two lines, each carries 0.866 × 240 = 208 A. That is close to the full locked current, and the motor never turns.”\n\nScreen 8, show. The words: “Pick Voltage unbalance and drag it to 3%. The current spread opens to 18%, six times wider. Why? The unbalanced part of the supply makes a weak field that turns the wrong way. The motor meets it as it meets a start, with low impedance. So a little voltage drives a lot of current. Line A carries 59 A, though the average is still 50 A. The thermal element works from the highest line, so it trips at 6.9 minutes.”\n\nScreen 9, do, a typed answer. “Voltage unbalance is the largest deviation from the average, as a share of the average. A motor's terminals read 440 V, 436 V and 450 V between lines. What is the voltage unbalance, in %?” Answer: 1.8 %. Slips, each with a hint: 3.2 %; 8 %. Why: “The average is (440 + 436 + 450) ÷ 3 = 442 V. The largest deviation is 450 − 442 = 8 V. 8 ÷ 442 = 1.8%.”\n\nScreen 10, show. The words: “Pick Jammed load. The load locks and the speed falls to zero. All three lines jump to the locked-rotor current, 300 A. The triangle keeps equal sides, just six times bigger. So phase loss and unbalance see nothing wrong. The jam element sees all three over 150 A and trips at 1 s. The thermal element alone would trip at 2.9 s. With no protection, the winding reaches its limit at 12.9 s.”\n\nScreen 11, do. “Say a heavy load on this motor needs a class 30 relay to start. On a locked rotor, class 30 trips at 8.8 s. The winding reaches its limit at 12.9 s. What does a jam element add?” Choices: “A 1 s trip once the load is running, leaving the start alone” (right); “Nothing, because the thermal element already trips a stall”; “A faster start”. Why: “The jam element acts only once the start is over. So the trip class can stay slow enough for the start, while a jam still trips in 1 s.”\n\nScreen 12, show. The words: “Pick Earth fault, on an earthed supply. Winding A fails to the frame, and 20 A flows to earth. Now the currents no longer add to zero, so the triangle has a gap, drawn in red. A core-balance CT around all three lines measures that gap. Like an RCD, it measures what does not come back. The earth fault element trips at 0.1 s. Now switch to insulated. Almost no fault current flows, so the triangle closes and nothing trips. Only the insulation monitor shows the fault.”\n\nScreen 13, do. “A pump on an insulated 440 V supply has a winding fail to its frame. The pump keeps running and its relay shows no trip. Is the relay faulty?” Choices: “No, a first fault there draws almost no current” (right); “Yes, its earth fault element should have tripped”; “Yes, its thermal element should have tripped”. Why: “With no earthed point, a first fault has no return path. So almost no fault current flows. The currents still add to zero, near enough. The motor runs on. The fault still matters, because the healthy lines now sit at 440 V to earth.”\n\nScreen 14, do, a typed answer. “That 1.8% voltage unbalance can drive 6 to 10 times as much current unbalance. Take the low end. What current unbalance is that, in %?” Answer: 10.8 %. Slips, each with a hint: 1.8 %; 7.8 %. Why: “6 × 1.8 = 10.8%. At the high end it is 18%. Either way it is under this relay's 25%, so the unbalance element does not trip. Yet the motor still runs warmer. Its temperature rise grows by 2 × 1.8² = 6.5%.”\n\nScreen 15, do. “A motor's relay trips on its thermal element after a few minutes. Your clamp reads 50 A, 50 A and 50 A, its full-load current. What do you check first?” Choices: “The dial setting” (right); “For a lost phase”; “For a jammed load”. Why: “Equal currents at full load rule out a lost phase and a jam. A relay set to 50 A should not trip at 50 A. So check that the dial matches the rated current on the plate. If it does, look for a loose connection that drops a phase now and then.”\n\nThe 30 kW motor, its 50 A full-load current, the 2.5 times rise, the 20 A earth fault, the relay's settings, the 80% level at full load and the 30 minute time constant are example values.",
+    "ignores": "Each fault is drawn with steady currents. Real currents swing as the speed and load change. A lost phase is drawn at a fixed 2.5 times rise. The current unbalance is drawn at 6 times the voltage unbalance, always highest on line A. In a real motor, which line carries most depends on how the voltages are spread. For voltage unbalance the heat bar follows the measured rule for the extra temperature rise. For the other faults it draws the hottest winding's copper heat only. A lost phase also heats the rotor, and that heat is not drawn. The earth fault current is drawn in step with the load current. Its real angle and size depend on where the winding fails. An insulated system's small charging current to earth is left out. The settings are examples, and the clock runs fast on long runs. A lost phase at start is described for a star-connected winding. A delta winding shares the current differently. Each healthy line still carries about 0.866 of the locked-rotor current.",
+    "numbers": [
+      {
+        "label": "Screen, 1 to 15 (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Voltage unbalance, % (opening)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Voltage unbalance, % (highest)",
+        "value": 5,
+        "kind": "control"
+      },
+      {
+        "label": "Voltage unbalance slider step, %",
+        "value": 0.5,
+        "kind": "control"
+      },
+      {
+        "label": "Time cursor, minutes (longest)",
+        "value": 40,
+        "kind": "control"
+      },
+      {
+        "label": "Time cursor, first half covers, s",
+        "value": 30,
+        "kind": "control"
+      },
+      {
+        "label": "Motor rating, kW (example, from lesson 3)",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Full-load current, A (example)",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Supply voltage between lines, V",
+        "value": 440,
+        "kind": "assumed"
+      },
+      {
+        "label": "Phase voltage to earth, 440 ÷ √3, V",
+        "value": 254,
+        "kind": "computed"
+      },
+      {
+        "label": "Phase spacing, degrees",
+        "value": 120,
+        "kind": "constant"
+      },
+      {
+        "label": "Balanced currents' sum, A",
+        "value": 0,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, sizes added, 3 × 50, A",
+        "value": 150,
+        "kind": "computed"
+      },
+      {
+        "label": "Lost-phase current rise, times (example)",
+        "value": 2.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Lost-phase current rise, times, low end",
+        "value": 2,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Lost-phase current rise, times, high end",
+        "value": 3,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Shaft power drop on a lost phase, %",
+        "value": 70,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Healthy lines on a lost phase, 2.5 × 50, A",
+        "value": 125,
+        "kind": "computed"
+      },
+      {
+        "label": "Phase loss element: line under this share of the highest (example)",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Phase loss delay, s (example)",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Electronic relay's phase loss trip, s, under",
+        "value": 3,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Thermal trip, lost phase running, s",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Winding reaches its line, lost phase running, s",
+        "value": 88,
+        "kind": "computed"
+      },
+      {
+        "label": "Light-load current, A a line (example)",
+        "value": 18,
+        "kind": "assumed"
+      },
+      {
+        "label": "Light load after a lost phase, 2.5 × 18, A",
+        "value": 45,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, 18 + 2.5, A",
+        "value": 20.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Locked-rotor current, times full load",
+        "value": 6,
+        "kind": "constant",
+        "source": 2
+      },
+      {
+        "label": "Locked-rotor current, 6 × 50, A",
+        "value": 300,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-line share of locked current, √3 ÷ 2",
+        "value": 0.866,
+        "kind": "computed"
+      },
+      {
+        "label": "Each winding's voltage on two lines, 440 ÷ 2, V",
+        "value": 220,
+        "kind": "computed"
+      },
+      {
+        "label": "Lost phase at start, 0.866 × 300, A",
+        "value": 260,
+        "kind": "computed"
+      },
+      {
+        "label": "Stall time allowed on a start, s (example)",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Puzzle full-load current, A (example)",
+        "value": 40,
+        "kind": "assumed"
+      },
+      {
+        "label": "Puzzle locked current, 6 × 40, A",
+        "value": 240,
+        "kind": "computed"
+      },
+      {
+        "label": "Puzzle lost phase at start, 0.866 × 240, A",
+        "value": 208,
+        "kind": "computed"
+      },
+      {
+        "label": "Puzzle lost phase at start, 0.87 × 240, A",
+        "value": 209,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-line share, rounded",
+        "value": 0.87,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, 2.5 × 240, A",
+        "value": 600,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, half of 240, A",
+        "value": 120,
+        "kind": "computed"
+      },
+      {
+        "label": "Current unbalance per voltage unbalance, times, low end",
+        "value": 6,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Current unbalance per voltage unbalance, times, high end",
+        "value": 10,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "Voltage unbalance in the demonstration, %",
+        "value": 3,
+        "kind": "control"
+      },
+      {
+        "label": "Current unbalance at 3%, %",
+        "value": 18,
+        "kind": "computed"
+      },
+      {
+        "label": "Line A at 3%, A",
+        "value": 59,
+        "kind": "computed"
+      },
+      {
+        "label": "Lines B and C at 3%, A",
+        "value": 45.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Thermal element's copy heads for at 3%, % (highest line)",
+        "value": 111,
+        "kind": "computed"
+      },
+      {
+        "label": "Temperature rise factor, 2 × VU² ÷ 100",
+        "value": 2,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Extra temperature rise at 3%, 2 × 3², %",
+        "value": 18,
+        "kind": "computed"
+      },
+      {
+        "label": "Winding heads for at 3%, 0.8 × 1.18, % of limit",
+        "value": 94,
+        "kind": "computed"
+      },
+      {
+        "label": "Thermal trip at 3%, minutes",
+        "value": 6.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Current unbalance at 5%, %",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "Line A at 5%, A",
+        "value": 65,
+        "kind": "computed"
+      },
+      {
+        "label": "Lines B and C at 5%, A",
+        "value": 42.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Unbalance element setting, % (example)",
+        "value": 25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Unbalance delay, s (example)",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Unbalance element first trips, voltage unbalance, %",
+        "value": 4.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Unbalance element first trips on the slider, voltage unbalance, %",
+        "value": 4.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Puzzle terminal voltage, V",
+        "value": 436,
+        "kind": "assumed"
+      },
+      {
+        "label": "Puzzle terminal voltage, V (highest)",
+        "value": 450,
+        "kind": "assumed"
+      },
+      {
+        "label": "Puzzle average, V",
+        "value": 442,
+        "kind": "computed"
+      },
+      {
+        "label": "Puzzle largest deviation, V",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Puzzle voltage unbalance, %",
+        "value": 1.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, whole spread over the average, %",
+        "value": 3.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Puzzle current unbalance, 6 × 1.8, %",
+        "value": 10.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Puzzle current unbalance, 10 × 1.8, %",
+        "value": 18,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, 6 + 1.8, %",
+        "value": 7.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Extra temperature rise at 1.8%, 2 × 1.8², %",
+        "value": 6.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Jam element pickup, times full load (example)",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Jam element pickup, 3 × 50, A",
+        "value": 150,
+        "kind": "computed"
+      },
+      {
+        "label": "Jam delay, s (example)",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Heat at 6 times, 6 × 6",
+        "value": 36,
+        "kind": "computed"
+      },
+      {
+        "label": "Thermal trip, class 10, on a jam, s",
+        "value": 2.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Winding reaches its line on a jam, s",
+        "value": 12.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Thermal trip, class 30, on a stall, s (lesson 6)",
+        "value": 8.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Trip class in the panel",
+        "value": 10,
+        "kind": "control"
+      },
+      {
+        "label": "Trip class for the heavy fan",
+        "value": 30,
+        "kind": "control"
+      },
+      {
+        "label": "Earth fault current, A (example)",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "Line A with the earth fault, 50 + 20, A",
+        "value": 70,
+        "kind": "computed"
+      },
+      {
+        "label": "Earth fault element setting, A (example)",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Earth fault delay, s (example)",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Fault current on an insulated first fault, A (drawn)",
+        "value": 0,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Starts allowed in an hour (example)",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Winding level at full load, % of limit (example, lesson 6)",
+        "value": 80,
+        "kind": "assumed"
+      },
+      {
+        "label": "Heat bar factor, share of limit at full load",
+        "value": 0.8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Winding limit, % of limit",
+        "value": 100,
+        "kind": "constant"
+      },
+      {
+        "label": "Winding time constant, minutes (example, lesson 6)",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Relay time constant, class 10, s (lesson 6)",
+        "value": 410,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A motor protection relay watches the three line currents. Each fault bends them into its own pattern. A lost phase leaves one line dead and two high. Unbalance makes them unequal. A jam makes all three equal but huge. An earth fault stops them adding to zero. So the relay has one element for each pattern. Each element has its own timer.\n\nStart from what three currents must do. A motor has no neutral. So whatever flows in on one line must flow out on the other two. Its line currents add to zero, except for any current that leaves by earth. Draw them as arrows, head to tail, and they close a triangle. Its sides are equal when the motor is healthy. If a phase is lost while the motor runs, it usually keeps turning. The other two lines carry the load between them. Their current rises 2 to 3 times.[^1] Their two arrows point opposite ways, so the triangle goes flat. If it is lost at standstill, the motor cannot start. With one line dead, the field pulses instead of turning. So it gives no starting torque. A plain overload relay sees only current. On a light load the two lines can stay under its setting. Then it never trips. Yet a dead line leaves part of the field turning the wrong way. That heats the rotor, and current alone does not show it. A stopped motor also cannot restart on two lines. Many thermal overloads trip only slightly faster when two phases carry the overload. That is why the relay has a [[phase loss]] element. It looks for a dead line, and an electronic one trips in under 3 s.\n\n[[Voltage unbalance]] is quieter. It is the largest deviation from the average voltage, as a share of the average. A small one can open a current spread 6 to 10 times as wide.[^3] Here is one way to picture why. The unbalanced part of the supply makes a weak field that turns the wrong way. The motor meets that field as it meets a start, with low impedance. So a little voltage drives a lot of current. That current also heats the rotor. A jam is the opposite. All three currents leap to the locked-rotor level together, about 6 times full load.[^2] The triangle keeps equal sides, so the unbalance and phase loss elements see nothing. Heat goes as the current squared. So it pours in 36 times as fast, and the winding reaches its limit in seconds. A jam element therefore trips quickly. It acts only once the start is over. A starts element allows only a few starts an hour, because each start shortens the motor's life.[^7]\n\nAn earth fault is the one case where current leaves by earth. On an earthed supply the arrows no longer close. The gap is the fault current. A [[core-balance CT]] around all three lines measures that gap, as an RCD does. Then the earth fault element trips. On an insulated supply a first fault draws almost no current. So the triangle still closes, and the earth fault element sees too little to trip. The insulation monitor finds it instead. The picture is a simplified model of one example motor, with example settings. **A motor protection relay tells faults apart by the pattern of the three line currents: one dead, unequal, all huge, or not adding to zero.**"
+  },
+  "analogy": {
+    "text": "Think of cable fault location. On a time-domain reflectometer, the shape of the trace tells an open from a short. You know which it is before you know where it is. An open throws back an upward step, and a short throws back a downward one. The relay reads three currents the same way. One dead line is a lost phase. Unequal lines are unbalance. All three huge is a jam. A sum that is not zero is an earth fault.",
+    "breaks": "The trace also tells you where the fault is, from the time its echo takes. The relay tells you only what kind it is. And it sees current alone. A blocked fan changes no current, so it stays hidden, as in lesson 6."
+  },
+  "practice": {
+    "text": "**Safety first:** isolate and lock off before you open the starter. A trip is a symptom, so find the cause before you reset. A motor with a first earth fault on an insulated supply runs on. But its healthy lines now sit at the full line voltage to earth.\n\n- Check the relay's record to see which element tripped first.\n- If it is safe to run, clamp all three line currents. One near zero points to a lost phase.\n- Take live-test precautions, then measure the three voltages between lines at the motor's terminals. Work out the voltage unbalance from them.\n- For a lost phase, look for a blown fuse, a loose terminal or a worn contactor tip.\n- For a jam or a stall, check that the driven machine turns freely by hand before you restart.\n- For an earth fault, test the insulation resistance of the motor and its cable, as on any circuit.\n- On an insulated supply, an insulation alarm with no trip still has to be found, as in Insulated systems and earth faults.\n\n**Rule of thumb:** each 1% of voltage unbalance can make 6 to 10% of current unbalance.[^3] The temperature rise grows by 2 × VU² percent, where VU is the voltage unbalance in %.[^5]\n\n**Worked example:** the terminals read 440 V, 436 V and 450 V. The average is 442 V. The largest deviation is 8 V, and 8 ÷ 442 = 1.8% voltage unbalance. That can make 10.8% to 18% current unbalance. Under a 25% unbalance setting nothing trips. Yet its temperature rise grows by 2 × 1.8² = 6.5%. So trace the supply, not the motor.\n\n**At sea:** on an insulated 440 V system, a first fault from a motor winding to its frame does not trip the motor. The insulation monitor alarms, and the motor runs on until the fault is found.\n\n**Common mistakes**\n- Thinking a lost phase stops a running motor. It usually runs on, with two lines drawing more current.\n- Trusting a plain overload relay to catch a lost phase on a light load.\n- Taking a small voltage unbalance as harmless. The current spread is several times wider.\n- Expecting an earth fault on an insulated supply to trip the motor.\n- Turning the dial up when a motor trips with normal currents. Check the setting, then look for a phase that drops out now and then.\n- Expecting the relay to clear a short circuit. That is the job of the breaker or fuse. Switchboards, distribution and protection takes it up."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Protection System Design of Induction Motor for Industries - Shaikh - 2022 - Modelling and Simulation in Engineering - Wiley Online Library",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1155/2022/7423018",
+      "quote": "When the phase is opened at the motor terminal, the current increases by two to three times, and the shaft power output drops by roughly 70%."
+    },
+    {
+      "n": 2,
+      "title": "Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance",
+      "url": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf",
+      "quote": "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+    },
+    {
+      "n": 3,
+      "title": "Eliminate Voltage Unbalance - Department of Energy",
+      "url": "https://www.energy.gov/sites/prod/files/2014/04/f15/eliminate_voltage_unbalanced_motor_systemts7.pdf",
+      "quote": "Voltage unbalance causes extremely high current unbalance. The magnitude of current unbalance may be 6 to 10 times as large as the voltage unbalance."
+    },
+    {
+      "n": 4,
+      "title": "EE-06-929 AC Motor Protection",
+      "url": "https://pdh-pro.com/wp-content/uploads/2018/11/EE-06-929.pdf",
+      "quote": "Ground fault detection causes problems on insulated ground systems since no ground fault current flows in the case of single ground fault. Nevertheless, detection is still important since over-voltages appear on healthy phases"
+    },
+    {
+      "n": 5,
+      "title": "Eliminate Voltage Unbalance - Department of Energy",
+      "url": "https://www.energy.gov/sites/prod/files/2014/04/f15/eliminate_voltage_unbalanced_motor_systemts7.pdf",
+      "quote": "Total Temperature Rise = Balanced Temperature Rise x (1 + 2 x (% Voltage Unbalance) 2 /100)"
+    },
+    {
+      "n": 6,
+      "title": "Phase Loss and Phase Unbalance - 9065CT9701 Overload Relays and Thermal Units Catalog",
+      "url": "https://productinfo.se.com/9065ct9701_catalog/9065ct9701-overload-relays-and-thermal-units-catalog/English/9065CT9701%20Overload%20Relays%20and%20Thermal%20Units_0000354340.xml/$/PhaseLoss-46AEF2E1",
+      "quote": "where the device trips slightly faster when an overload is detected on only two of the phases. This device contrasts with an SSOLR with phase loss protection, which trips in less than 3 seconds"
+    },
+    {
+      "n": 7,
+      "title": "Motor Protection Application Guide",
+      "url": "https://www.basler.com/resource-hub/applications/Application-Guide-Motor-Protection?_nonce=b9c127bc97",
+      "quote": "The best rule, by far, is to minimize the number of starts because each start reduces the life of the motor."
+    }
+  ]
+}

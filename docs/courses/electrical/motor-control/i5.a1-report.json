@@ -1,0 +1,272 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "If the voltage is decreased to 50%, the current falls to about 50% and the torque to about 25%: at half voltage the starter draws 150 A of a direct start’s 300 A at standstill, its curve gives 81 N m of 324 N m, and the same shares hold at every speed",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf"
+      },
+      {
+        "label": "Starting current is typically six times full-load and stays high until about 75 percent of rated speed: a direct start is drawn at 300 A, six times 50 A, up to 1350 rev/min, then falling to 50 A at 1770",
+        "ok": true,
+        "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+      },
+      {
+        "label": "The thyristors let part of the voltage through at the beginning and then increase it, according to the set ramp time: with no limit acting, the voltage starts at the initial voltage and reaches full at the ramp time, for ramps of 2, 5, 10 and 20 s, never falling on the way",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf"
+      },
+      {
+        "label": "A VFD draws around rated current during acceleration, with full torque from zero speed: the drive brings the pump to 1770 rev/min in a straight line over the 10 s ramp, peaking near 61 A on a 50 A motor, while the soft starter on a 3 times limit holds 150 A",
+        "ok": true,
+        "source": "https://edwartens.com/blog/soft-starter-vs-vfd"
+      },
+      {
+        "label": "A variable frequency drive is ideal for applications that require continuous speed adjustments: the fan whose speed must follow demand all day is answered by a drive",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/86d98d43ec394d63841658bf28be428c/1SFC100125C0346_en_A_Solution%20Guide_%20Motor%20Starting%20Solutions.pdf?x-sign=8SIXiOql6KxHn2qO0yKzOqYZRE1MWVAffwdI2r53iwORMhU7Edf87B06zVo5EgKw"
+      },
+      {
+        "label": "The lesson’s starts: the pump on a 3 times limit runs flat at 150 A near 50% and reaches full voltage and the end near 15 s; the conveyor from 50% reaches full voltage at 10 s and speed near 16 s; on a 20 s ramp near 23 s, with more heat; from 75% on a 5 times limit, which allows 83%, near 23 s",
+        "ok": true
+      },
+      {
+        "label": "Standing still: at 20% the motor gives 0.04 × 324 = 13 N m; the conveyor needs √0.5 = 71% of the voltage, 213 A or 4.3 times full-load; from 20% on a 10 s ramp it begins to turn at 6.3 s; on a 3 or 4 times limit the dot never moves and the run ends as stalled, on 4.5 times it moves but ends too slow, and a limit of 6 never acts",
+        "ok": true
+      },
+      {
+        "label": "The drive: the torque is the load’s plus the inertia times the steady acceleration, and the current is 50 A times that torque over 162 N m; on the conveyor over 10 s that is 347 N m and 107 A from standstill",
+        "ok": true
+      },
+      {
+        "label": "The typed answers come from the lesson’s figures: 0.25 × 324 = 81 N m; 0.04 × 324 = 13 N m; 51 ÷ 8 = 6.4 s; 200 ÷ 300 = 67%; (140 ÷ 240)² = 34%; and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle runs before Check, and each after-play ends on its answer",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "v0",
+      "tr",
+      "lim",
+      "load",
+      "starter"
+    ],
+    "readouts": [
+      "volt",
+      "freq",
+      "amps",
+      "tq",
+      "tqd"
+    ],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "steps": [
+          "The ramp",
+          "At 50%",
+          "Torque as the square",
+          "At 20%",
+          "Too low to start",
+          "When it turns",
+          "The current limit",
+          "Held at 4 times",
+          "A limit too low",
+          "Ramp time is not start time",
+          "A longer ramp",
+          "A drive",
+          "A ventilation fan",
+          "Another motor",
+          "A humming conveyor"
+        ],
+        "value": 0
+      },
+      {
+        "id": "v0",
+        "kind": "control",
+        "label": "Initial voltage",
+        "min": 20,
+        "max": 80,
+        "step": 5,
+        "log": false,
+        "value": 40,
+        "shown": true,
+        "snap": [
+          20,
+          50
+        ]
+      },
+      {
+        "id": "tr",
+        "kind": "control",
+        "label": "Ramp time",
+        "min": 2,
+        "max": 20,
+        "step": 1,
+        "log": false,
+        "value": 10,
+        "shown": true,
+        "snap": [
+          10,
+          20
+        ]
+      },
+      {
+        "id": "lim",
+        "kind": "control",
+        "label": "Current limit",
+        "min": 2,
+        "max": 6,
+        "step": 0.5,
+        "log": false,
+        "value": 6,
+        "shown": false,
+        "snap": [
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "id": "load",
+        "kind": "choice",
+        "label": "Load",
+        "options": [
+          "pump",
+          "conv"
+        ],
+        "labels": [
+          "Pump",
+          "Loaded conveyor"
+        ],
+        "value": "pump",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "starter",
+        "kind": "choice",
+        "label": "Starter",
+        "options": [
+          "soft",
+          "drive"
+        ],
+        "labels": [
+          "Soft starter",
+          "Drive"
+        ],
+        "value": "soft",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Start",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The start"
+    ],
+    "answers": [
+      {
+        "id": "a-t50",
+        "answer": 81,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-t20",
+        "answer": 13,
+        "accept": [
+          12.96
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-turn",
+        "answer": 6.4,
+        "accept": [
+          6.3
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-hold",
+        "answer": 67,
+        "accept": [
+          66.7
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-other",
+        "answer": 34,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "v0 = 65",
+    "tr = 15.5",
+    "lim = 5",
+    "load = \"conv\"",
+    "starter = \"drive\"",
+    "pressed \"Start\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-360-light.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-360-light-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-360-dark.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i5.a1-1280-dark-end.png"
+  ]
+}

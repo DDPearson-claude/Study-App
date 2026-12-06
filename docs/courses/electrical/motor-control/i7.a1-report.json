@@ -1,0 +1,277 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "When a phase opens at the motor terminal, the current rises two to three times: here the two healthy lines carry 2.5 × 50 = 125 A, inside 100 to 150 A, and line A carries none",
+        "ok": true,
+        "source": "https://onlinelibrary.wiley.com/doi/10.1155/2022/7423018"
+      },
+      {
+        "label": "Starting current is typically six times the rated full-load current: a jam draws 6 × 50 = 300 A on all three lines, and a start on two lines draws 0.866 × 300 = 260 A on each",
+        "ok": true,
+        "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+      },
+      {
+        "label": "Current unbalance may be 6 to 10 times the voltage unbalance: measured the same way, the drawn current unbalance is 6 times it at every setting from 0 to 5%, so 18% at 3% and 30% at 5%",
+        "ok": true,
+        "source": "https://www.energy.gov/sites/prod/files/2014/04/f15/eliminate_voltage_unbalanced_motor_systemts7.pdf"
+      },
+      {
+        "label": "On an insulated supply no earth fault current flows for a single earth fault, and the healthy phases rise in voltage: the currents still add to zero, nothing trips, and B and C rise from 254 V to 440 V to earth",
+        "ok": true,
+        "source": "https://pdh-pro.com/wp-content/uploads/2018/11/EE-06-929.pdf"
+      },
+      {
+        "label": "With no neutral the three currents close a triangle: they add to zero healthy, on a lost phase running or at start, at every unbalance and on a jam; an earthed fault leaves a 20 A gap with 70 A on line A, and the earth fault element trips at 0.1 s",
+        "ok": true
+      },
+      {
+        "label": "A lost phase while running: phase loss trips at 2 s; with overload only the thermal element trips at 20 s; with none the winding reaches its line at 88 s; on a 20 A light load the lines rise to 50 A, the thermal copy heads for only 80%, and phase loss still trips at 2 s",
+        "ok": true
+      },
+      {
+        "label": "A lost phase at start, from cold: the speed stays at zero, phase loss trips at 2 s with the stall timer a fifth of the way to 10 s, and the starts element counts one start",
+        "ok": true
+      },
+      {
+        "label": "Voltage unbalance: at 3% line A carries 59 A and B and C 45.5 A, the winding heads for 111%, the thermal element trips at 6.9 min and the winding would reach its line at 30 min; at 5% they carry 65 A and 42.5 A and the unbalance element trips at 5 s; on the slider it first trips at 4.5%, the first step past 25 ÷ 6 = 4.2%",
+        "ok": true
+      },
+      {
+        "label": "A jam: all three lines at 300 A keep the triangle even, so phase loss and unbalance see nothing; the jam element trips at 1 s, the thermal element alone at 2.9 s, and with none the winding reaches its line at 12.9 s",
+        "ok": true
+      },
+      {
+        "label": "The thermal copy is lesson 6’s class 10, with a 410 s time constant; healthy at full load nothing trips in 40 minutes and the winding stays at 80%",
+        "ok": true
+      },
+      {
+        "label": "The typed answers come from the lesson’s figures: 0 A; 2.5 × 20 = 50 A; 0.866 × 6 × 40 = 208 A, or 209 A with 0.87; 8 ÷ 442 = 1.8%; 6 × 1.8 = 10.8%; and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle moves before Check, and each after-play ends on its answer",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "fault",
+      "prot",
+      "sup",
+      "vu",
+      "tcur"
+    ],
+    "readouts": [
+      "rheat",
+      "runb",
+      "rtime"
+    ],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "steps": [
+          "Recall: three currents",
+          "The triangle",
+          "A blown fuse",
+          "Lost phase running",
+          "A light load",
+          "Lost phase at start",
+          "Locked on two lines",
+          "Voltage unbalance",
+          "Measuring unbalance",
+          "Jammed load",
+          "What a jam element adds",
+          "Earth fault",
+          "An insulated supply",
+          "Unbalance in the currents",
+          "Equal currents, yet a trip"
+        ],
+        "value": 0
+      },
+      {
+        "id": "fault",
+        "kind": "choice",
+        "label": "Fault",
+        "options": [
+          "healthy",
+          "lostRun",
+          "lostStart",
+          "unb",
+          "jam",
+          "earth"
+        ],
+        "labels": [
+          "Healthy",
+          "Lost phase running",
+          "Lost phase at start",
+          "Voltage unbalance",
+          "Jammed load",
+          "Earth fault"
+        ],
+        "value": "healthy",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "prot",
+        "kind": "choice",
+        "label": "Protection",
+        "options": [
+          "full",
+          "overload",
+          "none"
+        ],
+        "labels": [
+          "Full relay",
+          "Overload only",
+          "None"
+        ],
+        "value": "full",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "sup",
+        "kind": "choice",
+        "label": "Supply",
+        "options": [
+          "earthed",
+          "insulated"
+        ],
+        "labels": [
+          "Earthed",
+          "Insulated"
+        ],
+        "value": "earthed",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "vu",
+        "kind": "control",
+        "label": "Voltage unbalance",
+        "min": 0,
+        "max": 5,
+        "step": 0.5,
+        "log": false,
+        "value": 0,
+        "shown": false,
+        "snap": [
+          3
+        ]
+      },
+      {
+        "id": "tcur",
+        "kind": "control",
+        "label": "Time cursor",
+        "min": 0,
+        "max": 1000,
+        "step": 1,
+        "log": false,
+        "value": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Start",
+      "Play again",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Back",
+      "Continue",
+      "Start again",
+      "The run"
+    ],
+    "answers": [
+      {
+        "id": "a-sum",
+        "answer": 0,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-light",
+        "answer": 50,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-two",
+        "answer": 208,
+        "accept": [
+          209
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-vu",
+        "answer": 1.8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-cu",
+        "answer": 10.8,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1 (the first step that shows a control)",
+    "fault = \"lostRun\"",
+    "prot = \"overload\"",
+    "sup = \"insulated\"",
+    "vu = 3.75",
+    "tcur = 750"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-360-light.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-360-light-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-360-dark.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i7.a1-1280-dark-end.png"
+  ]
+}

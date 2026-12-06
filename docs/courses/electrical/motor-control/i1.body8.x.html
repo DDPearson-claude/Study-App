@@ -1,0 +1,1017 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption { max-width: 32rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 26rem; margin-inline: auto; touch-action: manipulation; }
+  /* The ladder: rails, wires, parts. Lit parts carry current. */
+  .scene .rail { stroke: var(--k-strong); stroke-width: 3; }
+  .scene .rail.off { stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 5 4; }
+  .scene .w { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .term.lit { stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .dot { fill: var(--k-strong); }
+  .scene .dot.lit { fill: var(--k-accent2); }
+  .scene .bar { stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }
+  .scene .bar.lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .stem { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .head { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .scene .mush { fill: var(--k-warn); }
+  .scene .blade { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }
+  .scene .blade.lit { stroke: var(--k-accent2); stroke-width: 3.4; }
+  /* A closed contact or switch keeps an ink outline, so it never reads as plain wire. */
+  .scene .bladeo { stroke: var(--k-ink); stroke-width: 7.5; stroke-linecap: round; }
+  .scene .nc { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .knob { fill: var(--k-ink); }
+  .scene .coil { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .coil.lit { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 3.5; }
+  .scene .link { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .cutx { stroke: var(--k-warn); stroke-width: 2.4; stroke-linecap: round; }
+  /* The power circuit, faint. */
+  .scene .pw { stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .pw.off { stroke-dasharray: 4 4; }
+  .scene .pterm { fill: var(--k-bg); stroke: var(--k-muted); stroke-width: 1.2; }
+  .scene .pblade { stroke: var(--k-muted); stroke-width: 2; stroke-linecap: round; }
+  .scene .motor { fill: var(--k-panel); stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .spin { fill: none; stroke: var(--k-accent2); stroke-width: 2.4; stroke-linecap: round; }
+  .scene .spinh { fill: var(--k-accent2); }
+  /* The board of four pumps. */
+  .scene .gen, .scene .pump { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .bus { stroke: var(--k-strong); stroke-width: 3; }
+  .scene .bus.off { stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 5 4; }
+  .scene .drop { stroke: var(--k-strong); stroke-width: 1.6; }
+  .scene .band { fill: var(--k-fill3); }
+  .scene .limit { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .bbar { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  .scene .bfill { fill: var(--k-accent2); }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .pl { font: 500 13px var(--k-font); fill: var(--k-muted); }
+  .scene .tg { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .mut { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  /* Tap targets: invisible, over the parts they press. */
+  .scene .hit { fill: var(--k-bg); fill-opacity: 0; cursor: pointer; }
+  .scene .hitw { fill: none; stroke: var(--k-bg); stroke-opacity: 0; stroke-width: 16; stroke-linecap: round; cursor: pointer; pointer-events: stroke; }
+  .tip { font-size: .95rem; color: var(--k-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools .k-btn { flex: 1 1 8.5rem; min-height: 48px; height: auto; white-space: normal; line-height: 1.25; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 200" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g></svg>
+    <p class="tip" id="tip"></p>
+    <div class="k-controls" id="modebox"></div>
+    <div class="row tools" id="tools"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of the logic, not a wiring diagram. Lit parts carry current. The one-second loss of supply and the four 25&#160;A pumps are examples.</p>
+
+<script>
+  // ================= the rule: one control rung, drawn as a ladder =================
+  const NB = ' ';
+  const H = 11;              // a part's half-width: its two terminals sit H either side of its centre
+  const BH = 34;             // the gap between the branches of a parallel group
+  const X0 = 14, X1 = 326;   // the two rails
+  const RY = 64;             // the rung's height on the ladder
+  const DIP = 1;             // the example loss of supply, in seconds
+  const HOLD = 0.6;          // how long a press from a button below the drawing lasts
+  const START_X = 6, BAND = [6, 7], MAX_X = 8;   // direct-on-line starting current, as times full-load
+  const SRC1 = 'https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg';
+  const SRC2 = 'https://www.se.com/uk/en/faqs/FA147367/';
+  const el = (id) => document.getElementById(id);
+
+  // A circuit: its wiring, and what is pressed, made or cut. coil: the contactor is pulled in.
+  // off counts supply dips in progress; start/stop count presses in progress, per station.
+  function make(d) {
+    d = d || {};
+    const c = { wire: d.wire || 3, n: d.n || 1, layout: d.layout || 'normal', off: d.off ? 1 : 0, estop: !!d.estop, sw: !!d.sw,
+      coil: !!d.run, start: [0, 0, 0], stop: [0, 0, 0], cut: {}, pos: 0 };
+    settle(c);
+    c.pos = c.coil ? 1 : 0;
+    return c;
+  }
+  function clone(c) { return Object.assign({}, c, { start: c.start.slice(), stop: c.stop.slice(), cut: Object.assign({}, c.cut) }); }
+  // The rung's parts in order from the left rail. Three-wire: the Starts sit in parallel with the
+  // latching contact. Normal wiring puts the Stops in series. 'par' wires two Stops in parallel by
+  // mistake; 'after' moves the far Stop beyond the coil.
+  function specOf(c) {
+    if (c.wire === 2) return [{ k: 'estop' }, { k: 'sw' }, { k: 'ol' }, { k: 'coil' }];
+    const stops = [], starts = [];
+    for (let s = 0; s < c.n; s++) { stops.push({ k: 'stop', s }); starts.push({ k: 'start', s }); }
+    starts.push({ k: 'latch' });
+    const SG = { par: stops, g: 'stops' }, TG = { par: starts, g: 'starts' };
+    if (c.layout === 'par') return [{ k: 'estop' }, SG, TG, { k: 'ol' }, { k: 'coil' }];
+    if (c.layout === 'after') return [{ k: 'estop' }, stops[0], TG, { k: 'ol' }, { k: 'coil' }, stops[1]];
+    return [{ k: 'estop' }].concat(stops, [TG, { k: 'ol' }, { k: 'coil' }]);
+  }
+  const idOf = (it) => it.k + (it.s != null ? it.s : '');
+  const widthOf = (it) => (it.par ? 2 * H + 32 : it.k === 'ol' ? 42 : it.k === 'coil' ? 34 : 26);
+  // The rung as a network: every wire and part is an edge between two nodes, placed for drawing.
+  function netOf(c, y) {
+    y = y || 0;
+    const spec = specOf(c), E = [], comps = [], groups = [], runs = [];
+    let tot = 0;
+    spec.forEach((it) => { tot += widthOf(it); });
+    const g = (X1 - X0 - tot) / (spec.length + 1);
+    let node = 'L', px = X0, x = X0 + g, rows = 1, prevStop = false;
+    const wire = (id, a, b, pts) => { E.push({ id, a, b, k: 'wire', pts }); };
+    const part = (it, cx, cy) => { const id = idOf(it), e = { id, a: id + ':a', b: id + ':b', k: it.k, s: it.s, x: cx, y: cy }; E.push(e); comps.push(e); return e; };
+    spec.forEach((it) => {
+      const w = widthOf(it);
+      if (!it.par) {
+        const cx = x + w / 2, id = idOf(it);
+        wire('in:' + id, node, id + ':a', [[px, y], [cx - H, y]]);
+        const e = part(it, cx, y);
+        if (it.k === 'stop') { if (prevStop) runs[runs.length - 1].push(e); else runs.push([e]); }
+        prevStop = it.k === 'stop';
+        node = id + ':b'; px = cx + H;
+      } else {
+        prevStop = false;
+        const xa = x, xb = x + w, cx = x + w / 2, gn = it.g, gp = { g: gn, xa, xb, cx, parts: [] };
+        wire('in:' + gn, node, gn + ':A0', [[px, y], [xa, y]]);
+        it.par.forEach((b, k) => {
+          const yk = y + k * BH, id = idOf(b);
+          if (k) {
+            wire('busA:' + gn + k, gn + ':A' + (k - 1), gn + ':A' + k, [[xa, yk - BH], [xa, yk]]);
+            wire('busB:' + gn + k, gn + ':B' + (k - 1), gn + ':B' + k, [[xb, yk - BH], [xb, yk]]);
+          }
+          wire('in:' + id, gn + ':A' + k, id + ':a', [[xa, yk], [cx - H, yk]]);
+          gp.parts.push(part(b, cx, yk));
+          wire('out:' + id, id + ':b', gn + ':B' + k, [[cx + H, yk], [xb, yk]]);
+        });
+        rows = Math.max(rows, it.par.length);
+        groups.push(gp);
+        node = gn + ':B0'; px = xb;
+      }
+      x += w + g;
+    });
+    wire('in:N', node, 'N', [[px, y], [X1, y]]);
+    return { E, comps, groups, runs, rows, yLast: y + (rows - 1) * BH, by: (id) => comps.find((e) => e.id === id) };
+  }
+  function closed(e, c) {
+    if (e.k === 'wire') return !c.cut[e.id];
+    if (e.k === 'estop') return !c.estop;
+    if (e.k === 'stop') return !(c.stop[e.s] > 0);
+    if (e.k === 'start') return c.start[e.s] > 0;
+    if (e.k === 'latch') return !!c.coil;      // the latching contact moves with the coil
+    if (e.k === 'sw') return !!c.sw;           // the two-wire switch stays where it is put
+    return true;                               // the overload's contact (never tripped here) and the coil
+  }
+  // Every whole path from rail to rail through closed parts (each a list of edge ids).
+  function paths(c, net) {
+    net = net || netOf(c);
+    const adj = {};
+    net.E.forEach((e) => {
+      if (!closed(e, c)) return;
+      (adj[e.a] = adj[e.a] || []).push([e.b, e.id]);
+      (adj[e.b] = adj[e.b] || []).push([e.a, e.id]);
+    });
+    const out = [], seen = { L: true }, stack = [];
+    (function go(n) {
+      if (n === 'N') { out.push(stack.slice()); return; }
+      (adj[n] || []).forEach((p) => {
+        if (seen[p[0]]) return;
+        seen[p[0]] = true; stack.push(p[1]);
+        go(p[0]);
+        stack.pop(); seen[p[0]] = false;
+      });
+    })('L');
+    return out;
+  }
+  // The coil holds in while it has voltage and a whole path. With its latching contact as it was,
+  // one pass settles it: the contact only ever adds a path while the coil is already in.
+  function settle(c) { c.coil = c.off === 0 && paths(c).length > 0; return c; }
+  function litOf(c, net) {
+    const s = {};
+    if (c.coil) paths(c, net).forEach((p) => p.forEach((id) => { s[id] = 1; }));
+    return s;
+  }
+
+  // ================= worlds: the circuits on a screen, and what happens to them over time =================
+  function makeBoard() { return { off: 0, level: 1, target: 1 }; }
+  function world(d) { return { A: make(d && d.a), B: d && d.b ? make(d.b) : null, P: makeBoard(), Q: [], t: 0, cutMode: false }; }
+  function later(w, dt, fn, demo) { w.Q.push({ t: w.t + dt, fn, demo: !!demo }); w.Q.sort((p, q) => p.t - q.t); }
+  function advance(w, dt) { w.t += dt; let k = 0; while (w.Q.length && w.Q[0].t <= w.t + 1e-9 && k++ < 200) w.Q.shift().fn(); }
+  function drain(w) { let k = 0; while (w.Q.length && k++ < 500) { const e = w.Q.shift(); w.t = Math.max(w.t, e.t); e.fn(); } }
+  function queueScript(w, list) { (list || []).forEach((ev) => later(w, ev[0], () => ev[1](w), true)); }
+  function press(w, c, kind, s, hold) {
+    c[kind][s]++; settle(c);
+    later(w, hold, () => { c[kind][s] = Math.max(0, c[kind][s] - 1); settle(c); });
+  }
+  function dip(w, c) {
+    c.off++; settle(c);
+    later(w, DIP, () => { c.off = Math.max(0, c.off - 1); settle(c); });
+  }
+  function boardDip(w, keep) {
+    const p = w.P;
+    p.off++; p.target = 0;
+    later(w, DIP, () => {
+      p.off = Math.max(0, p.off - 1);
+      if (p.off) return;
+      p.target = START_X;
+      if (!keep) later(w, 1.6, () => { if (!p.off) p.target = 1; });
+    });
+  }
+  function setMode(c, wire) { c.wire = wire; c.sw = false; c.cut = {}; c.start = [0, 0, 0]; c.stop = [0, 0, 0]; c.coil = false; settle(c); }
+  function setN(c, n) { c.n = n; c.cut = {}; c.start = [0, 0, 0]; c.stop = [0, 0, 0]; settle(c); }
+  const setE = (c, v) => { c.estop = v; settle(c); };
+  const setSw = (c, v) => { c.sw = v; settle(c); };
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const A2 = ['It starts again by itself', 'It stays off until Start is pressed', 'It keeps running, as a second is too short to stop it'];
+  const A4 = ['It stays off until Start is pressed', 'It stays off until the switch is turned off and on', 'It starts again by itself'];
+  const A6 = ['A workshop lathe', 'A bilge pump on a float switch', 'A hoist for lifting stores'];
+  const A8 = ['Low-voltage protection, so it waits for Start', 'Low-voltage release, so it restarts by itself', 'A no-volt release switch, like a bench grinder\'s'];
+  const A10 = ['The motor stops', 'The motor keeps running', 'The motor stops, then restarts'];
+  const A12 = ['Nothing, because the coil is already fed', 'Only the far Start stops working', 'The motor stops'];
+  const A13 = ['It stays off until Start is pressed', 'It starts again at once', 'It stays off until the switch is turned off and on'];
+  const LATHE = 'A lathe that restarts by itself can catch a hand at the chuck. That needs three-wire control.';
+  const HOIST = 'A hoist that restarts by itself can move a load nobody is watching. That needs three-wire control.';
+  const LOOP = 'Current must go all the way round the loop. A break after the coil stops it as surely as one before.';
+  const STEPS = [
+    { show: true, name: 'The rung', pic: 'ladder', a: { wire: 3, n: 1 }, tools: ['start', 'stop', 'estop'], tap: true, dur: 3.2,
+      script: [[0.6, (w) => press(w, w.A, 'start', 0, 1.4)]],
+      text: 'This is the DOL rung, drawn as a ladder. Press Start and the coil pulls in. The main contacts close, and so does the *latching contact* across Start. Let go, and the lit path moves from Start to the latching contact. Press Stop and the path breaks. The coil lets go and everything opens.',
+      read: 'Start feeds the coil. The coil closes the main contacts and the latching contact together. Once Start springs back, the coil stays fed through the latching contact. Stop breaks the path.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'After a loss', pic: 'ladder', a: { wire: 3, n: 1, run: true }, after: [[0.4, (w) => dip(w, w.A)]],
+      task: 'The motor is running. The supply fails for a second, then comes back. Nobody touches anything. What does the motor do?',
+      opts: A2, want: A2[1],
+      hint: 'What feeds the coil when the voltage returns? Start is sprung open. The latching contact opened with the coil.',
+      hints: { [A2[0]]: 'What feeds the coil when the voltage returns? Start is sprung open. The latching contact opened with the coil.',
+        [A2[2]]: 'The coil needs voltage to hold in. With none, it lets go.' },
+      why: 'With no voltage, the coil cannot hold the contactor in against its spring. It lets go, and the latching contact opens with it. Only Start can make the path again.' },
+    { show: true, name: 'Two-wire control', pic: 'ladder', a: { wire: 3, n: 1, run: true }, tools: ['start', 'stop', 'sw', 'dip'], mode: true, tap: true, dur: 4.0,
+      script: [[0.6, (w) => dip(w, w.A)], [2.4, (w) => setMode(w.A, 2)], [3.2, (w) => setSw(w.A, true)]],
+      text: 'Tap Supply lost and watch the coil drop out and stay out. That is *three-wire control*. Now flip the switch to *two-wire control*. Start, Stop and the latching contact give way to one switch. Like a float switch, it stays where it is put. Turn it On and the motor runs. The names count the wires run out to the station. A switch needs two. A Start and Stop pair needs three.',
+      read: 'On three-wire control a loss of supply drops the coil out, and it stays out. Two-wire control replaces Start, Stop and the latching contact with one switch that stays where it is put. The names count the wires run out to the station. A switch needs two. A Start and Stop pair needs three.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Two-wire, after a loss', pic: 'ladder', a: { wire: 2, sw: true, run: true, off: true }, after: [[0.4, (w) => { w.A.off = 0; settle(w.A); }]],
+      task: 'Two-wire control, switch On, motor running. The supply fails for a second, as drawn, and comes back. What does the motor do?',
+      opts: A4, want: A4[2],
+      hint: 'Nothing moved the switch. It is still made when the voltage returns.',
+      hints: { [A4[1]]: 'Nothing moved the switch. It is still made when the voltage returns.',
+        [A4[0]]: 'This two-wire circuit has no Start button. The switch alone feeds the coil.' },
+      why: 'The loss drops the coil out. But the switch is still On. So the coil\'s path is whole the moment the voltage returns.' },
+    { show: true, name: 'Side by side', pic: 'pair', a: { wire: 3, n: 1, run: true }, b: { wire: 2, sw: true, run: true }, tools: ['start', 'sw', 'dipA', 'dipB'], tap: true, dur: 3.0,
+      script: [[0.6, (w) => { dip(w, w.A); dip(w, w.B); }]],
+      text: 'Both circuits drop out when the supply fails. The difference is what is still made when it comes back. Three-wire control has nothing left made, so it waits for Start. That is the *no-volt protection* of the DOL starter. Two-wire control still has its switch made, so it restarts. If its switch had been turned Off first, it would have stayed off.',
+      read: 'Both circuits drop out when the supply fails. The difference is what is still made when it comes back. Three-wire control has nothing left made, so it waits for Start. That is the no-volt protection of the DOL starter. Two-wire control still has its switch made, so it restarts. If its switch had been turned Off first, it would have stayed off.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Which suits two-wire?', pic: 'none',
+      task: 'Which of these motors suits two-wire control?',
+      opts: A6, want: A6[1], hint: LATHE, hints: { [A6[0]]: LATHE, [A6[2]]: HOIST },
+      why: 'The pump should run whenever the water is high and there is power. Restarting by itself is its job. The lathe and the hoist could hurt someone by moving unasked.' },
+    { show: true, name: 'Release or protection', pic: 'pair', names: true, a: { wire: 3, n: 1, run: true }, b: { wire: 2, sw: true, run: true }, tools: ['start', 'dipA', 'dipB'], tap: true, dur: 3.0,
+      script: [[0.6, (w) => { dip(w, w.A); dip(w, w.B); }]],
+      text: 'Ships choose by the job. Steering gear, fire pumps and vital propulsion auxiliaries get *low-voltage release*, where a restart is not hazardous. That is the two-wire behaviour. The motor restarts when the voltage returns. Other motors get *low-voltage protection*. That is the three-wire behaviour, which waits for Start. Waiting has a cost. A vital pump left off after a blackout is a danger too. Mind the names. Here release means it restarts. A workshop\'s no-volt release switch is the waiting kind.',
+      read: 'Ships choose by the job. Steering gear, fire pumps and vital propulsion auxiliaries get low-voltage release, where a restart is not hazardous. That is the two-wire behaviour. The motor restarts when the voltage returns. Other motors get low-voltage protection. That is the three-wire behaviour, which waits for Start. Waiting has a cost. A vital pump left off after a blackout is a danger too. Mind the names. Here release means it restarts. A workshop\'s no-volt release switch is the waiting kind.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A steering pump', pic: 'none',
+      task: 'A ship\'s steering gear pump is running when the main supply fails. A restart is not hazardous. Which should its starter give it?',
+      opts: A8, want: A8[1],
+      hint: 'Waiting would leave the ship without steering until someone pressed Start. A restart here is safe.',
+      hints: { [A8[0]]: 'Waiting would leave the ship without steering until someone pressed Start. A restart here is safe.',
+        [A8[2]]: 'A grinder\'s no-volt release switch waits for its button. Despite the name, that is the protection kind.' },
+      why: 'Steering must come back as soon as the voltage does. A restart harms no one, so the rule gives it low-voltage release. A no-volt release switch waits, despite its name.' },
+    { show: true, name: 'All at once', pic: 'board', tools: ['dip'], dur: 3.6,
+      script: [[0.6, (w) => boardDip(w, false)]], stillScript: [[0.6, (w) => boardDip(w, true)]],
+      text: 'There are two reasons to prefer three-wire control. A machine that restarts by itself can catch someone who thought it had stopped. And every two-wire motor whose switch is still made restarts at the same moment. Each one started direct on line typically draws six to seven times its full-load current at first. Sometimes it is up to eight. That whole surge lands on the generators at once. They can trip on overcurrent and black out the board.',
+      read: 'There are two reasons to prefer three-wire control. A machine that restarts by itself can catch someone who thought it had stopped. And every two-wire motor whose switch is still made restarts at the same moment. Each one started direct on line typically draws six to seven times its full-load current at first. Sometimes it is up to eight. That whole surge lands on the generators at once. They can trip on overcurrent and black out the board.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Four pumps restart', pic: 'board', ans: 'pumps', answer: 600, decimals: 0, unit: 'A', want: '600' + NB + 'A',
+      after: [[0.4, (w) => boardDip(w, true)]],
+      slips: [{ value: 100, hint: 'That is their running current. Each starts at six times that.' },
+        { value: 150, hint: 'That is one pump. All four restart at once.' }],
+      task: 'Four pumps on one board each have a full-load current of 25 A. All are on two-wire control. The supply fails for a second and returns. All four restart together. Each draws six times its full-load current at first. What current do they draw together, in amps?',
+      hint: 'Find one pump\'s starting current first. Then add all four.',
+      why: 'Running, they draw 4 × 25 = 100 A. Six times that is 600 A.' },
+    { show: true, name: 'More stations', pic: 'ladder', a: { wire: 3, n: 1 }, tools: ['station', 'start', 'stop', 'start2', 'stop2', 'start3', 'stop3'], tap: true, dur: 3.8,
+      script: [[0.6, (w) => setN(w.A, 2)], [1.4, (w) => setN(w.A, 3)], [2.2, (w) => press(w, w.A, 'start', 1, 0.8)]],
+      text: 'Press + station to add a second and a third *station* at a far panel. Any one Start must make the coil\'s path on its own. So the Starts go in parallel with the latching contact. Any one Stop must break the path on its own. So the Stops go in series. Try any Start, then any Stop.',
+      read: 'With three stations, the three Starts sit in parallel with the latching contact. Any one makes the path. The three Stops are in series, so any one breaks it.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Stops in parallel', pic: 'ladder', a: { wire: 3, n: 2, layout: 'par', run: true },
+      after: [[0.4, (w) => { w.A.stop[1] = 1; settle(w.A); }]],
+      task: 'Someone has wired the far Stop in parallel with the local Stop. The motor is running. You press the far Stop. What happens?',
+      opts: A10, want: A10[1],
+      hint: 'Follow the current. With the far Stop open, it still flows through the local Stop.',
+      hints: { [A10[0]]: 'Follow the current. With the far Stop open, it still flows through the local Stop.',
+        [A10[2]]: 'Nothing broke the path, so nothing has to restart.' },
+      why: 'Two Stops in parallel give the current two ways round. Opening one leaves the other. In series, any one breaks the only path.' },
+    { show: true, name: 'A broken wire', pic: 'ladder', a: { wire: 3, n: 3, run: true }, tools: ['cut', 'mend', 'start'], tap: true, dur: 3.0,
+      script: [[0.6, (w) => { w.cutMode = true; }], [1.4, (w) => { w.A.cut['in:stop1'] = 1; settle(w.A); }]],
+      text: 'Tap a wire to cut it. Cut the wire to a far Stop and the motor stops. A Stop is normally closed. So a broken wire opens the path just as a press does. Cut the wire to a far Start and the motor runs on. Only that Start is lost. Either way, one broken wire leaves the motor stopped or still stoppable.',
+      read: 'A broken wire to a far Stop opens the path, so the motor stops. A broken wire to a far Start loses only that Start.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A Stop after the coil', pic: 'ladder', a: { wire: 3, n: 2, layout: 'after', run: true },
+      after: [[0.4, (w) => { w.A.stop[1] = 1; settle(w.A); }]],
+      task: 'Here the far Stop sits after the coil. The motor is running. You press that Stop. What happens?',
+      opts: A12, want: A12[2], hint: LOOP, hints: { [A12[0]]: LOOP, [A12[1]]: LOOP },
+      why: 'The coil needs a whole loop from rail to rail. For stopping, a break anywhere in the loop works. Real rungs still keep every Stop on the supply side of the coil. Then an earth fault cannot bypass a Stop.' },
+    { kind: 'pick', name: 'Emergency stop, reset', pic: 'ladder', a: { wire: 2, sw: true, estop: true },
+      after: [[0.4, (w) => setE(w.A, false)]],
+      task: 'The motor runs on two-wire control with its switch On. Someone presses the emergency stop, as drawn. Later they reset it. The switch is still On. What does the motor do?',
+      opts: A13, want: A13[1],
+      hint: 'Nothing moved the switch, so the path is whole again.',
+      hints: { [A13[0]]: 'This two-wire circuit has no Start button. What is still made when the emergency stop resets?',
+        [A13[2]]: 'Nothing moved the switch, so the path is whole again.' },
+      why: 'Resetting the emergency stop remakes the path. The switch is still made, so the motor starts at once. On three-wire control the latching contact would have opened. The motor would wait for Start. That unasked restart is what three-wire control is there to prevent. Where a restart after a reset could hurt someone, use three-wire control.' },
+  ];
+  const FINISH = 'After a loss of supply drops the coil out, three-wire control waits for a fresh Start. Two-wire control restarts by itself if its switch is still made. Extra Starts go in parallel and extra Stops in series. So one broken wire leaves the motor stopped or still stoppable. Next: interlocks, for two contactors that must never close together.';
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+  const iPumps = idx('Four pumps restart');
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false, holding = null, sig = '';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const now = () => (window.performance && performance.now ? performance.now() : Date.now());
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  const UNIT_GAP = /(\d) (?=A\b)/g;
+  function write(node, s) {
+    s = String(s || '').replace(UNIT_GAP, '$1' + NB);
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  // Up to three answer buttons; each puzzle fills in its own.
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answer: a field; Check grades it, two misses show the working.
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'right') playAfter(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()];
+    if (d.show || finished || (d.kind === 'typed' && !solved(S[at()]))) return;
+    S[at()].why = !S[at()].why;
+  } });
+
+  // The picture's own buttons. A press from here lasts HOLD seconds, then springs back.
+  const twoWire = () => (STEPS[at()].pic === 'pair' ? W.B : W.A);
+  function toolOn(key) {
+    const d = STEPS[at()];
+    if (finished || held || !d.show || !d.tools || d.tools.indexOf(key) < 0) return false;
+    if (d.pic === 'ladder' && /^(start|stop)/.test(key) && W.A.wire === 2) return false;
+    if (/^(start|stop)[23]$/.test(key) && W.A.n < Number(key.slice(-1))) return false;
+    if (d.pic === 'ladder' && key === 'sw' && W.A.wire === 3) return false;
+    return true;
+  }
+  const TOOL = {};
+  const tool = (key, label, fn) => {
+    TOOL[key] = K.button({ label, secondary: true, into: '#tools', press: () => { if (!toolOn(key)) return; userAct(); fn(); kick(); } });
+  };
+  tool('start', 'Start', () => press(W, W.A, 'start', 0, HOLD));
+  tool('stop', 'Stop', () => press(W, W.A, 'stop', 0, HOLD));
+  [1, 2].forEach((s) => {
+    tool('start' + (s + 1), 'Start ' + (s + 1), () => press(W, W.A, 'start', s, HOLD));
+    tool('stop' + (s + 1), 'Stop ' + (s + 1), () => press(W, W.A, 'stop', s, HOLD));
+  });
+  tool('estop', 'Emergency stop', () => setE(W.A, !W.A.estop));
+  tool('sw', 'Turn the switch On', () => { const c = twoWire(); if (c) setSw(c, !c.sw); });
+  tool('dip', 'Supply lost', () => { if (STEPS[at()].pic === 'board') boardDip(W, quiet()); else dip(W, W.A); });
+  tool('dipA', 'Supply lost: three-wire', () => dip(W, W.A));
+  tool('dipB', 'Supply lost: two-wire', () => { if (W.B) dip(W, W.B); });
+  tool('station', '+ station', () => setN(W.A, W.A.n < 3 ? W.A.n + 1 : 1));
+  tool('cut', 'Cut a wire', () => { W.cutMode = !W.cutMode; });
+  tool('mend', 'Mend every wire', () => { W.A.cut = {}; settle(W.A); });
+  // The switch that turns three-wire control into two-wire control (screen 3).
+  const modeT = K.toggle({ id: 'twowire', label: 'Two-wire control', value: false, into: '#modebox' });
+  let modePushed = false;
+  function syncMode() { const v = W.A.wire === 2; if (modePushed !== v) { modeT.set(v, true); modePushed = v; } }
+
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs the clock, the contacts and the bars =================
+  function tween(dt) {
+    [W.A, W.B].forEach((c) => {
+      if (!c) return;
+      const t = c.coil ? 1 : 0, e = t - c.pos;
+      c.pos = Math.abs(e) < 2e-3 ? t : c.pos + e * (1 - Math.exp(-dt / 0.05));
+    });
+    const p = W.P, e = p.target - p.level, tau = e > 0 ? 0.12 : p.target === 0 ? 0.15 : 0.45;
+    p.level = Math.abs(e) < 2e-3 ? p.target : p.level + e * (1 - Math.exp(-dt / tau));
+  }
+  function snapAll() { [W.A, W.B].forEach((c) => { if (c) c.pos = c.coil ? 1 : 0; }); W.P.level = W.P.target; }
+  const settledAll = () => [W.A, W.B].every((c) => !c || c.pos === (c.coil ? 1 : 0)) && W.P.level === W.P.target;
+  const busy = () => W.Q.length > 0 || !settledAll();
+  const anim = K.anim({ button: false, label: 'The circuit', step: (dt) => {
+    if (finished) return false;
+    advance(W, Math.min(dt, 0.1));
+    tween(Math.min(dt, 0.1));
+    render(at());
+    return busy();
+  } });
+  function kick() {
+    if (quiet()) { drain(W); snapAll(); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  // Dan's own move ends a demonstration where it stands (a dip already under way still comes back).
+  function userAct() { held = false; W.Q = W.Q.filter((e) => !e.demo); }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; holding = null; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (d.after && solved(S[i])) { queueScript(W, d.after); drain(W); snapAll(); }
+  }
+  // A solved puzzle plays what happens.
+  function playAfter(i) {
+    const d = STEPS[i];
+    if (!d.after) return;
+    anim.pause();
+    W = world(d); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.stillScript || d.script); drain(W); snapAll();
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ================= drawing helpers =================
+  const svg = el('scene'), art = el('art'), ui = el('ui');
+  let G = art;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function S_(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; G.appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const ptsOf = (pts) => pts.map((q) => r1(q[0]) + ',' + r1(q[1])).join(' ');
+  const pl = (cls, pts) => S_('polyline', { class: cls, points: ptsOf(pts) });
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls || 'lb', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const dot = (cls, x, y, r) => S_('circle', { class: cls, cx: r1(x), cy: r1(y), r });
+
+  // One part of the rung, drawn as it physically works.
+  function part(e, c, L) {
+    const x = e.x, y = e.y, lc = L ? ' lit' : '';
+    if (e.k === 'coil') { dot('coil' + lc, x, y, H); return; }
+    dot('term' + lc, x - H, y, 2.2); dot('term' + lc, x + H, y, 2.2);
+    if (e.k === 'latch' || e.k === 'ol' || e.k === 'sw') {
+      // A contact blade: closed lies flat across its terminals, open lifts away.
+      const pos = e.k === 'latch' ? c.pos : e.k === 'sw' ? (c.sw ? 1 : 0) : 1, a = (1 - pos) * 0.5;
+      const ex = x - H + 2 * H * Math.cos(a), ey = y - 2 * H * Math.sin(a);
+      if (pos > 0.98) ln('bladeo', x - H, y, ex, ey);
+      ln('blade' + lc, x - H, y, ex, ey);
+      if (e.k === 'ol') ln('nc', x + H, y, x + H, y - 7);
+      if (e.k === 'sw') { const mx = (x - H + ex) / 2, my = (y + ey) / 2; ln('stem', mx, my, mx, my - 9); dot('knob', mx, my - 9, 3.2); }
+      dot('term' + lc, x - H, y, 2.2); dot('term' + lc, x + H, y, 2.2);
+      return;
+    }
+    // A push button. A Stop's bar sits under its terminals and a press pushes it off them
+    // (normally closed). A Start's bar sits above and a press pushes it onto them (normally open).
+    const nc = e.k !== 'start';
+    const pressed = (e.k === 'estop' ? (c.estop ? 1 : 0) : c[e.k][e.s]) > 0;
+    const by = nc ? (pressed ? y + 10 : y + 3.2) : (pressed ? y - 3.2 : y - 9);
+    ln('bar' + lc, x - H - 2, by, x + H + 2, by);
+    const top = by - (e.k === 'estop' ? 17 : nc ? 20 : 12);
+    ln('stem', x, by, x, top);
+    if (e.k === 'estop') S_('path', { class: 'mush', d: 'M' + r1(x - 8) + ' ' + r1(top) + 'A8 8 0 0 1 ' + r1(x + 8) + ' ' + r1(top) + 'Z' });
+    else ln('head', x - 6, top, x + 6, top);
+  }
+  // A cut wire: its two ends pulled apart at the middle, each end marked in red.
+  function cutWire(pts) {
+    const segs = [];
+    let L = 0;
+    for (let k = 1; k < pts.length; k++) { const d = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); segs.push(d); L += d; }
+    const atLen = (s) => {
+      let acc = 0;
+      for (let k = 0; k < segs.length; k++) {
+        if (acc + segs[k] >= s - 1e-9) { const t = segs[k] ? (s - acc) / segs[k] : 0; return [k, [K.lerp(pts[k][0], pts[k + 1][0], t), K.lerp(pts[k][1], pts[k + 1][1], t)]]; }
+        acc += segs[k];
+      }
+      return [segs.length - 1, pts[pts.length - 1]];
+    };
+    const gap = Math.min(5, L / 4), a = atLen(L / 2 - gap), b = atLen(L / 2 + gap);
+    pl('w', pts.slice(0, a[0] + 1).concat([a[1]]));
+    pl('w', [b[1]].concat(pts.slice(b[0] + 1)));
+    [a[1], b[1]].forEach((q) => ln('cutx', q[0] - 2.5, q[1] - 4, q[0] + 2.5, q[1] + 4));
+  }
+  function spinArrow(cx, cy, r) {
+    const P = (deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)];
+    const a = P(-50), b = P(40), t = 40 * Math.PI / 180;
+    S_('path', { class: 'spin', d: 'M' + r1(a[0]) + ' ' + r1(a[1]) + 'A' + r + ' ' + r + ' 0 0 1 ' + r1(b[0]) + ' ' + r1(b[1]) });
+    const tip = [b[0] - Math.sin(t) * 6, b[1] + Math.cos(t) * 6], nx = Math.cos(t) * 4, ny = Math.sin(t) * 4;
+    S_('path', { class: 'spinh', d: 'M' + r1(tip[0]) + ' ' + r1(tip[1]) + 'L' + r1(b[0] + nx) + ' ' + r1(b[1] + ny) + 'L' + r1(b[0] - nx) + ' ' + r1(b[1] - ny) + 'Z' });
+  }
+
+  // A whole circuit: rails, wires, parts, the dashed link, the labels and (on the ladder) the
+  // power circuit faint below. Returns the height it reached.
+  function drawCirc(c, o) {
+    const y = o.y, net = netOf(c, y), lit = litOf(c, net), on = c.off === 0;
+    const litNode = {};
+    net.E.forEach((e) => { if (lit[e.id]) { litNode[e.a] = 1; litNode[e.b] = 1; } });
+    const latch = net.by('latch'), coil = net.by('coil'), yEnd = net.yLast + 6, yl = net.yLast + 24;
+    if (o.title) tx(X0, o.titleY, o.title, 'lb', 'start');
+    [X0, X1].forEach((x) => {
+      ln(on ? 'rail' : 'rail off', x, o.top, x, yEnd);
+      if (on && c.coil) ln('rail lit', x, o.top, x, y);
+      dot('term', x, o.top, 3);
+    });
+    net.E.forEach((e) => {
+      if (e.k !== 'wire') return;
+      if (c.cut[e.id]) cutWire(e.pts);
+      else pl('w' + (lit[e.id] ? ' lit' : ''), e.pts);
+    });
+    net.groups.forEach((g) => {
+      for (let k = 0; k < g.parts.length - 1; k++) {
+        dot('dot' + (litNode[g.g + ':A' + k] ? ' lit' : ''), g.xa, y + k * BH, 2.8);
+        dot('dot' + (litNode[g.g + ':B' + k] ? ' lit' : ''), g.xb, y + k * BH, 2.8);
+      }
+    });
+    net.comps.forEach((e) => part(e, c, !!lit[e.id]));
+    // The dashed line: the coil works the latching contact and the main contacts together.
+    const P = [yl + 18, yl + 34, yl + 50], px = latch ? latch.x : 170;
+    if (latch) {
+      pl('link', [[coil.x, coil.y + H], [coil.x, yl], [latch.x, yl]]);
+      pl('link', [[latch.x, latch.y + 3], [latch.x, o.power ? P[2] + 8 : yl]]);
+    } else if (o.power) pl('link', [[coil.x, coil.y + H], [coil.x, yl], [px, yl], [px, P[2] + 8]]);
+    let bottom = latch ? yl + 6 : yEnd;
+    if (o.power) {
+      const MX = 298, MR = 15, a = (1 - c.pos) * 0.42;
+      ['L1', 'L2', 'L3'].forEach((nm, k) => {
+        const yy = P[k], dx = Math.sqrt(Math.max(0, MR * MR - Math.pow(yy - P[1], 2)));
+        tx(X0, yy + 4.5, nm, 'pl', 'start');
+        ln('pw' + (on ? '' : ' off'), 38, yy, px - H, yy);
+        ln('pw' + (on ? '' : ' off'), px + H, yy, MX - dx, yy);
+        dot('pterm', px - H, yy, 2); dot('pterm', px + H, yy, 2);
+        ln('pblade', px - H, yy, px - H + 2 * H * Math.cos(a), yy - 2 * H * Math.sin(a));
+      });
+      dot('motor', MX, P[1], MR);
+      tx(MX, P[1] + 4.5, 'M', 'lb');
+      if (on && c.coil) spinArrow(MX, P[1], MR + 6);
+      tx(MX, P[2] + 24, on && c.coil ? 'Running' : 'Stopped', 'lb');
+      bottom = P[2] + 30;
+    }
+    // Labels: names above the rung, station numbers beside their buttons.
+    net.comps.forEach((e) => {
+      if (e.k === 'estop') tx(e.x, y - 30, 'E-stop');
+      else if (e.k === 'ol') tx(e.x, y - 30, 'Overload');
+      else if (e.k === 'coil') tx(e.x, y - 16, 'Coil');
+      else if (e.k === 'sw') tx(e.x, y - 30, 'Switch: ' + (c.sw ? 'On' : 'Off'));
+      else if (e.k === 'latch') tx(e.x - 8, e.y + 20, 'Latching contact', 'lb', 'end');
+    });
+    net.runs.forEach((r) => tx(r.reduce((s, e) => s + e.x, 0) / r.length, y - 30, r.length > 1 ? 'Stops' : 'Stop'));
+    net.groups.forEach((g) => tx(g.cx, y - 30, g.g === 'stops' ? 'Stops' : c.n > 1 ? 'Starts' : 'Start'));
+    if (c.wire === 3 && c.n > 1) net.comps.forEach((e) => {
+      if (e.s == null) return;
+      const inGroup = net.groups.some((g) => g.parts.indexOf(e) >= 0);
+      if (inGroup) tx(e.x + H + 4, e.y - 5, String(e.s + 1), 'tg', 'start');
+      else tx(e.x, y + 24, String(e.s + 1), 'tg');
+    });
+    return bottom;
+  }
+
+  // The board: a generator, four pumps on two-wire control, and a bar of each one's current.
+  function drawBoard(p, total) {
+    const on = p.off === 0, XS = [110, 162, 214, 266], Y0 = 226, SC = 14, yv = (v) => Y0 - v * SC;
+    tx(X0, 16, total ? 'At the restart: 4 × 25 A × 6 = 600 A' : on && p.target === START_X ? 'The first moment after the supply returns' : 'Four pumps on one board, each switch On', total ? 'lb' : 'mut', 'start');
+    dot('gen', 36, 50, 14);
+    tx(36, 54.5, 'G', 'lb');
+    tx(36, 82, 'Generator', 'lb');
+    ln(on ? 'bus' : 'bus off', 50, 50, 316, 50);
+    tx(316, 42, on ? 'Board' : 'Board: supply off', 'lb', 'end');
+    tx(88, 100, 'Pumps', 'lb', 'end');
+    S_('rect', { class: 'band', x: 92, y: yv(BAND[1]), width: 194, height: (BAND[1] - BAND[0]) * SC });
+    XS.forEach((x, k) => {
+      ln('drop', x, 50, x, 60); ln('drop', x, 74, x, 83);
+      dot('term', x, 60, 2); dot('term', x, 74, 2);
+      ln('blade', x, 60, x, 74);
+      dot('pump', x, 96, 13);
+      tx(x, 100.5, String(k + 1), 'lb');
+      S_('rect', { class: 'bbar', x: x - 9, y: yv(MAX_X), width: 18, height: MAX_X * SC });
+      const h = K.clamp(p.level, 0, MAX_X) * SC;
+      if (h > 0.3) S_('rect', { class: 'bfill', x: x - 9, y: r1(Y0 - h), width: 18, height: r1(h) });
+    });
+    ln('limit', 92, yv(MAX_X), 286, yv(MAX_X));
+    tx(290, yv(MAX_X) + 4.5, '8×', 'lb', 'start');
+    tx(290, yv(BAND[0]) - 3, '6–7×', 'lb', 'start');
+    ln('axis', 92, Y0, 286, Y0);
+    ln('axis', 92, Y0, 92, yv(MAX_X) - 4);
+    tx(86, Y0 + 4.5, '0', 'mut', 'end');
+    tx(86, yv(1) + 4.5, '1×', 'mut', 'end');
+    tx(X0, 246, 'Bar height: current, in times full-load current', 'mut', 'start');
+  }
+
+  // ================= what is on screen, in words =================
+  function sayLadder(c) {
+    const cut = Object.keys(c.cut).some((k) => c.cut[k]);
+    if (c.off) return 'The supply is off for a moment. With no voltage, the coil cannot hold the contactor in, so it lets go.';
+    if (c.wire === 2) {
+      if (c.coil) return 'The switch is On and stays there, so the coil is fed straight through it and the motor runs.';
+      if (c.estop) return 'The emergency stop is pressed in, so the path is broken. It stays in until it is reset by hand.';
+      if (!c.sw) return 'The switch is Off, so the coil has no path and the motor is stopped.';
+      return 'A broken wire leaves the coil with no path, so the motor is stopped.';
+    }
+    if (c.coil) {
+      if (c.start.some((v) => v > 0)) return 'Start is held, so the coil is fed through Start. The latching contact has closed beside it.';
+      if (cut) return 'One wire is broken, but the coil still has a path. The motor runs on, and every Stop can still stop it.';
+      return 'The motor runs. Start has sprung back, so the coil is fed through the latching contact.';
+    }
+    if (c.estop) return 'The emergency stop is pressed in, so the path is broken. Once it is reset, the motor still waits for Start.';
+    if (c.stop.some((v) => v > 0)) return 'A Stop is held open, so the coil has no path and the motor stops.';
+    if (cut) return 'A broken wire has opened the path, just as a press of Stop would. The motor is stopped.';
+    return 'The motor is stopped. Start is sprung open and the latching contact is open, so the coil has no path.';
+  }
+  function sayPair() {
+    const a = W.A, b = W.B;
+    if (a.off && b.off) return 'The supply is off for a moment, so both coils let go.';
+    const sa = a.off ? 'The three-wire circuit has no supply, so its coil has let go.' : a.coil ? 'The three-wire motor runs.'
+      : 'The three-wire motor waits for Start, because nothing on its rung is still made.';
+    const sb = b.off ? 'The two-wire circuit has no supply, so its coil has let go.' : b.coil ? 'The two-wire switch is still On, so that motor runs.'
+      : !b.sw ? 'The two-wire switch is Off, so that motor stays off.' : 'The two-wire motor is stopped.';
+    return sa + ' ' + sb;
+  }
+  function sayBoard(p) {
+    if (p.off) return 'The supply is off for a moment. Every pump has stopped.';
+    if (p.target === START_X) return 'The supply is back. All four switches are still made, so all four pumps start together. Each draws six times its full-load current at first.';
+    if (p.level > 1.05) return 'The pumps are up to speed, so each one\'s current falls back to full load.';
+    return 'All four pumps run, each at its full-load current.';
+  }
+  function ariaLadder(c) {
+    let s = c.wire === 2 ? 'Two-wire control drawn as a ladder. On the rung, in series, sit the emergency stop, one switch, the overload\'s contact and the coil. '
+      : 'Three-wire control drawn as a ladder. On the rung sit the emergency stop, ' + (c.n > 1 ? c.n + ' Stops' : 'Stop') + ', ' +
+        (c.n > 1 ? c.n + ' Starts' : 'Start') + ' in parallel with the latching contact, the overload\'s contact and the coil. ';
+    if (c.layout === 'par') s += 'Here the two Stops are wired in parallel. ';
+    if (c.layout === 'after') s += 'Here the far Stop sits after the coil, next to the right-hand rail. ';
+    s += 'Below, faint, the power circuit runs through the main contacts to the motor, which is ' + (c.coil ? 'running' : 'stopped') + '. ';
+    return s + sayLadder(c);
+  }
+  function sayFor(d) { return d.pic === 'pair' ? sayPair() : d.pic === 'board' ? sayBoard(W.P) : sayLadder(W.A); }
+
+  // ================= tap targets on the drawing =================
+  function letGo() {
+    if (!holding) return;
+    const h = holding;
+    holding = null;
+    const rel = () => { h.c[h.kind][h.s] = Math.max(0, h.c[h.kind][h.s] - 1); settle(h.c); };
+    const left = 0.3 - (now() - h.t0) / 1000;
+    if (left > 0 && !quiet()) later(h.w, left, rel); else rel();
+    K.refresh(); kick();
+  }
+  document.addEventListener('pointerup', letGo);
+  document.addEventListener('pointercancel', letGo);
+  function tapPart(ev, key, e) {
+    ev.preventDefault();
+    const c = W[key];
+    if (!c || held || finished) return;
+    userAct();
+    if (e.k === 'estop') setE(c, !c.estop);
+    else if (e.k === 'sw') setSw(c, !c.sw);
+    else { c[e.k][e.s]++; settle(c); holding = { c, kind: e.k, s: e.s, t0: now(), w: W }; }
+    K.refresh(); kick();
+  }
+  function tapWire(ev, id) {
+    ev.preventDefault();
+    if (held || finished || !W.cutMode) return;
+    userAct();
+    if (W.A.cut[id]) delete W.A.cut[id]; else W.A.cut[id] = 1;
+    settle(W.A);
+    K.refresh(); kick();
+  }
+  function hits(i) {
+    const d = STEPS[i];
+    const on = d.show && d.tap && !held && !finished;
+    const key = [i, on, W.A.wire, W.A.n, W.A.layout, W.cutMode].join('|');
+    if (key === sig) return;
+    sig = key;
+    ui.textContent = '';
+    if (!on) return;
+    const list = d.pic === 'pair' ? [['A', 66], ['B', 200]] : [['A', RY]];
+    list.forEach((it) => {
+      const c = W[it[0]];
+      if (!c) return;
+      const net = netOf(c, it[1]);
+      if (W.cutMode && it[0] === 'A') {
+        net.E.forEach((e) => {
+          if (e.k !== 'wire') return;
+          const n = K.svg('polyline', { class: 'hitw', points: ptsOf(e.pts) });
+          n.addEventListener('pointerdown', (ev) => tapWire(ev, e.id));
+          ui.appendChild(n);
+        });
+        return;
+      }
+      net.comps.forEach((e) => {
+        if (['estop', 'stop', 'start', 'sw'].indexOf(e.k) < 0) return;
+        const n = K.svg('rect', { class: 'hit', x: r1(e.x - 17), y: r1(e.y - 24), width: 34, height: 34 });
+        n.addEventListener('pointerdown', (ev) => tapPart(ev, it[0], e));
+        ui.appendChild(n);
+      });
+    });
+  }
+
+  // ================= one paint =================
+  function paint(i) {
+    const d = STEPS[i];
+    art.textContent = ''; G = art;
+    let h = 200, aria = '';
+    if (d.pic === 'ladder') {
+      const c = W.A;
+      h = drawCirc(c, { y: RY, top: 22, power: true });
+      tx(X0, 14, c.off ? 'Supply off' : 'Supply on', 'lb', 'start');
+      if (c.wire === 3 && c.n > 1) tx(X1, 14, c.n === 2 ? 'Station 1 local, 2 far' : 'Station 1 local, 2 and 3 far', 'mut', 'end');
+      aria = ariaLadder(c);
+    } else if (d.pic === 'pair') {
+      const a = W.A, b = W.B, st = (c) => (c.off ? 'supply off' : c.coil ? 'motor running' : 'motor stopped');
+      drawCirc(a, { y: 66, top: 24, title: (d.names ? 'Low-voltage protection: ' : 'Three-wire control: ') + st(a), titleY: 16 });
+      h = drawCirc(b, { y: 200, top: 160, title: (d.names ? 'Low-voltage release: ' : 'Two-wire control: ') + st(b), titleY: 152 }) + 8;
+      aria = 'Two rungs, one above the other. Above, three-wire control with Stop, Start and the latching contact' + (d.names ? ', which gives low-voltage protection' : '') + '. Below, two-wire control with one switch' + (d.names ? ', which gives low-voltage release' : '') + '. ' + sayPair();
+    } else if (d.pic === 'board') {
+      drawBoard(W.P, i === iPumps && solved(S[i]) && !finished);
+      h = 254;
+      aria = 'A generator feeds one board. Four pumps hang off it, each on two-wire control with its switch On. Under each, a bar shows its current as times its full-load current, against a band at six to seven times and a dashed line at eight. ' + sayBoard(W.P);
+    }
+    svg.setAttribute('viewBox', '0 0 340 ' + Math.round(h));
+    svg.setAttribute('aria-label', aria);
+    hits(i);
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const cap = document.querySelector('.caption');
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    el('scene').toggleAttribute('hidden', d.pic === 'none');
+    cap.hidden = !finished && d.pic === 'none';
+    // The picture's own buttons.
+    el('modebox').hidden = finished || held || !d.mode;
+    let any = false;
+    Object.keys(TOOL).forEach((k) => { const on = toolOn(k); TOOL[k].el.hidden = !on; any = any || on; });
+    el('tools').hidden = !any;
+    setL(TOOL.estop, W.A.estop ? 'Reset the E-stop' : 'Emergency stop');
+    const tw = twoWire();
+    if (tw) setL(TOOL.sw, tw.sw ? 'Turn the switch Off' : 'Turn the switch On');
+    setL(TOOL.station, W.A.n < 3 ? '+ station' : 'One station');
+    setL(TOOL.start, W.A.n > 1 ? 'Start 1' : 'Start');
+    setL(TOOL.stop, W.A.n > 1 ? 'Stop 1' : 'Stop');
+    setL(TOOL.cut, W.cutMode ? 'Stop cutting' : 'Cut a wire');
+    replayBtn.el.hidden = !d.show || held || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const tip = el('tip'), tipText = !d.show || held || finished || !d.tap ? '' : W.cutMode ? 'Tap a wire to cut it. Tap it again to mend it.' : 'You can also tap a button in the drawing.';
+    tip.textContent = tipText; tip.hidden = !tipText;
+    const say = el('say'), sayText = d.show && !held && !finished ? sayFor(d) : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = d.kind === 'typed' && !sol;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { syncMode(); layout(i); paint(i); }
+
+  K.update((p) => {
+    const i = at(), d = STEPS[i];
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    if (!!p.twowire !== modePushed) {
+      if (d.mode && !finished && !held) { userAct(); setMode(W.A, p.twowire ? 2 : 3); modePushed = !!p.twowire; }
+      else modeT.set(modePushed, true);
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet()) { drain(W); snapAll(); }
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const tapBtn = (c, kind, s) => { c[kind][s]++; settle(c); c[kind][s]--; settle(c); return c; };
+  const endOf = (name, which) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, which === 'after' ? d.after : which === 'still' ? d.stillScript || d.script : d.script); drain(w); return w; };
+
+  K.check('A pulse on Start brings in the contactor, which latches through its own normally open contact and holds itself in once Start is released', () => {
+    const c = make({ wire: 3 }), before = c.coil;
+    c.start[0]++; settle(c);
+    const during = litOf(c);
+    c.start[0]--; settle(c);
+    const after = litOf(c);
+    return !before && c.coil === true && !!during.start0 && !!during.latch && !!after.latch && !after.start0;
+  }, { source: SRC2 });
+  K.check('Three-wire control drops out after a supply interruption and will not restart until another start signal is given', () => {
+    const c = make({ wire: 3, run: true });
+    c.off++; settle(c);
+    const during = c.coil;
+    c.off--; settle(c);
+    const back = c.coil;
+    tapBtn(c, 'start', 0);
+    return during === false && back === false && c.coil === true;
+  }, { source: SRC2 });
+  K.check('With two-wire control the motor restarts immediately when power is restored, unless the control signal has first been removed', () => {
+    const c = make({ wire: 2, sw: true, run: true });
+    c.off++; settle(c);
+    const during = c.coil;
+    c.off--; settle(c);
+    const d = make({ wire: 2, sw: true, run: true });
+    d.off++; settle(d); setSw(d, false); d.off--; settle(d);
+    return during === false && c.coil === true && d.coil === false;
+  }, { source: SRC2 });
+  K.check('Started direct on line, a motor draws between six and seven times its full-load current at first, and can draw as much as eight times: the bars rise to six times and fall back to one, the band spans six to seven and the dashed line sits at eight', () => {
+    const w = endOf('All at once'), still = endOf('All at once', 'still');
+    return START_X === 6 && BAND[0] === 6 && BAND[1] === 7 && MAX_X === 8 && w.P.target === 1 && still.P.target === START_X;
+  }, { source: SRC1 });
+  K.check('With one, two or three stations, any one Start makes the coil\'s path and any one Stop breaks it', () => {
+    for (let n = 1; n <= 3; n++) for (let s = 0; s < n; s++) {
+      const c = make({ wire: 3, n });
+      tapBtn(c, 'start', s);
+      if (!c.coil) return false;
+      for (let t = 0; t < n; t++) { const k = clone(c); k.stop[t]++; settle(k); if (k.coil) return false; }
+    }
+    return true;
+  });
+  K.check('On the running three-station rung, a cut wire to a far Stop stops the motor, a cut wire to a far Start does not, and after any single cut the motor is stopped or every Stop still stops it', () => {
+    const cutOne = (id) => { const c = make({ wire: 3, n: 3, run: true }); c.cut[id] = 1; settle(c); return c; };
+    if (cutOne('in:stop1').coil || cutOne('in:stop2').coil || !cutOne('in:start1').coil || !cutOne('in:start2').coil) return false;
+    return netOf(make({ wire: 3, n: 3 })).E.filter((e) => e.k === 'wire').every((e) => {
+      const c = cutOne(e.id);
+      if (!c.coil) return true;
+      const stops = [0, 1, 2].every((t) => { const k = clone(c); k.stop[t]++; settle(k); return !k.coil; });
+      const k = clone(c); setE(k, true);
+      return stops && !k.coil;
+    });
+  });
+  K.check('Two Stops wired in parallel: pressing the far one leaves the motor running through the local one. A Stop after the coil still stops it', () => {
+    const p = make({ wire: 3, n: 2, layout: 'par', run: true });
+    p.stop[1]++; settle(p);
+    const q = make({ wire: 3, n: 2, layout: 'after', run: true });
+    q.stop[1]++; settle(q);
+    const r = make({ wire: 3, n: 2, layout: 'par', run: true });
+    r.stop[0]++; r.stop[1]++; settle(r);
+    const lp = litOf(p);
+    return p.coil && !!lp.stop0 && !lp.stop1 && !q.coil && !r.coil;
+  });
+  K.check('Puzzles that open part-way through: two-wire with the supply off, or with the E-stop pressed in, is stopped until the supply returns or the E-stop is reset', () => {
+    const a = make({ wire: 2, sw: true, run: true, off: true }), b = make({ wire: 2, sw: true, estop: true });
+    return !a.coil && !b.coil && a.sw && b.sw;
+  });
+  K.check('After the emergency stop is reset, two-wire control restarts at once and three-wire control waits for Start', () => {
+    const two = make({ wire: 2, sw: true, run: true }), three = make({ wire: 3, run: true });
+    setE(two, true); setE(three, true);
+    const off = !two.coil && !three.coil;
+    setE(two, false); setE(three, false);
+    return off && two.coil && !three.coil;
+  });
+  K.check('The typed answer is worked from the example: 4 × 25 × 6 = 600 A, with slips of 4 × 25 = 100 A running and 25 × 6 = 150 A for one pump', () => {
+    const d = STEPS[iPumps];
+    return d.answer === 4 * 25 * 6 && d.answer === 600 && d.slips.length === 2 && d.slips[0].value === 4 * 25 && d.slips[1].value === 25 * 6 && d.want === '600' + NB + 'A';
+  });
+  K.check('Every demonstration ends 3 to 5 s after its screen opens, on the state its words end on, and each puzzle\'s picture ends on its answer', () => {
+    const timed = STEPS.every((d) => {
+      if (!d.show) return true;
+      const w = world(d); queueScript(w, d.script); drain(w);
+      return d.dur >= 3 && d.dur <= 5 && w.t <= d.dur;
+    });
+    const s1 = endOf('The rung').A, s3 = endOf('Two-wire control').A, s5 = endOf('Side by side'), s7 = endOf('Release or protection'), s9 = endOf('More stations').A, s11 = endOf('A broken wire');
+    const ends = s1.coil && s1.start[0] === 0 && s3.wire === 2 && s3.sw && s3.coil && !s5.A.coil && s5.B.coil && !s7.A.coil && s7.B.coil &&
+      s9.n === 3 && s9.coil && s9.start.every((v) => v === 0) && s11.cutMode && !!s11.A.cut['in:stop1'] && !s11.A.coil;
+    const a2 = endOf('After a loss', 'after').A, a4 = endOf('Two-wire, after a loss', 'after').A, a8 = endOf('Four pumps restart', 'after').P;
+    const a10 = endOf('Stops in parallel', 'after').A, a12 = endOf('A Stop after the coil', 'after').A, a13 = endOf('Emergency stop, reset', 'after').A;
+    const outs = !a2.coil && a4.coil && a8.target === START_X && a10.coil && !a12.coil && a13.coil &&
+      STEPS[idx('After a loss')].want === A2[1] && STEPS[idx('Two-wire, after a loss')].want === A4[2] && STEPS[idx('A steering pump')].want === A8[1] && STEPS[idx('Which suits two-wire?')].want === A6[1] && STEPS[idx('Stops in parallel')].want === A10[1] &&
+      STEPS[idx('A Stop after the coil')].want === A12[2] && STEPS[idx('Emergency stop, reset')].want === A13[1];
+    return timed && ends && outs;
+  });
+
+  K.ready();
+</script>

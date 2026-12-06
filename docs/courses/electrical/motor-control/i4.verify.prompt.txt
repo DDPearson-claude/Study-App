@@ -1,0 +1,631 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Motor starting, control and protection
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i4 "Star-delta and autotransformer: less voltage, a third of the current" — Starting in star gives each winding 58% of the voltage, so the line current and the torque both fall to about a third of a direct start. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i5 Soft starters, and when a drive is the better answer — A soft starter ramps the voltage and loses torque as its square; a drive lowers the frequency, starting on far less current with full torque.
+- i6 Overload: heat, not current — Set an overload relay, which estimates winding heat from current, to the motor's rated current, choosing a trip class, its trip time, longer than the start.
+- i7 Motor protection relays: a lost phase, unbalance, a stall and an earth fault — A motor protection relay tells a lost phase, unbalance, a stall and an earth fault apart by the pattern of the three line currents.
+- i8 Stopping and braking: where the energy goes — Choose each way to stop a motor by where the load's stored energy goes: into friction, the rotor, a resistor or back to the supply.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] ABB Novolink brochure — https://library.e.abb.com/public/86d98d43ec394d63841658bf28be428c/1SFC100125C0346_en_A_Solution%20Guide_%20Motor%20Starting%20Solutions.pdf
+    "the motor windings are connected in a star configuration, reducing the voltage to 1/√3 (~ 58%) of the full line voltage."
+[R2] Softstarter Handbook — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "The torque of the motor will drop with the square of the voltage"
+[R3] — Softstarters PSR, PSRC, PSE and PSTX — https://library.e.abb.com/public/79b4636491024f61a7945a3dbb28e256/SoftstarterCatalog_1SFC132012C0201_revJ.pdf?x-sign=HP7OJyVL69DIXVuensdlBMs%2bJA4dbypV0AhbrqAfkPthgplSDDdlRiEOohfUMPtG
+    "The starting current is about one third compared to direct-on-line starting, although it also reduces the starting torque to about 25 percent."
+[R4] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance — https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf
+    "Taps on the transformer provide selection of 80, 65, or 50 percent of initial line voltage to the motor terminals."
+[R5] Star-Delta Starter Explained, With Wiring (Video) — https://edwartens.com/blog/star-delta-starter-explained-video
+    "The rotor is still spinning and magnetised, so the reconnection causes a current and torque spike."
+[R6] Star-Delta Starter Explained, With Wiring (Video) — https://edwartens.com/blog/star-delta-starter-explained-video
+    "A normally closed auxiliary contact of each contactor goes in series with the other's coil, so star and delta can never be on together."
+[R7] Permissive and Interlock Circuits | Ladder Logic | Electronics Textbook — https://www.allaboutcircuits.com/textbook/digital/chpt-6/permissive-interlock-circuits
+    "a lever joining the armatures of two contactors together so that they are physically prevented from simultaneous closure."
+[R8] Marine Electrical, Practice [PDF] [3vmjghkekobg] — https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg
+    "The motor has an integral fitted fall-safe disc brake, spring applied and electro-magnetically released. Power is supplied via reversing contactors."
+[R9] Part VII – Electrical Equipment and Automation – October 2025 (SRL) — https://prs.pl/wp-content/uploads/srl_p7.pdf
+    "5.1.11 The machine control gear employed is to enable starting an electric motor only from the stop position."
+[R10] Part VII – Electrical Equipment and Automation – October 2025 (SRL) — https://prs.pl/wp-content/uploads/srl_p7.pdf
+    "16.2.3.7 Each automatic or remote control system is to prevent the automatic restart of controlled machinery after its stopping by the safety system. Restart should be possible after manual reset"
+[R11] Starting Combinations — https://library.e.abb.com/public/15e87a4a627c26d2c1256f0800219d52/1SBC009500R1002.pdf
+    "On starting, the motor has to overcome the resistive torque and inertia of the driven machine."
+[R12] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance — https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf
+    "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+[R13] Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance — https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf
+    "When the voltage drops, inrush current is also proportionally reduced so that starting kVA is reduced as the square of the voltage dip. A 30 percent voltage dip reduces starting kVA by about 50 percent"
+[R14] CONTACTORS AND OVERLOAD RELAYS — https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf
+    "Usually between six to eight times the rated current (for IE2 motors), but it can be more than 10 times the rated current."
+[R15] Softstarter Handbook — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "A small motor, e.g. ≤ 30 kW, normally has a value of between 1.5 and 2.5 times the rated torque"
+[R16] Softstarter Handbook — https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf
+    "Re- ally big motors have a tendency to have a very low starting torque, sometimes even lower than the rated torque. It is not pos- sible to start such a motor fully loaded, not even at DOL start."
+[R17] SOFTSTARTER HANDBOOK - ABB — https://library.e.abb.com/public/2985284834bcff7fc1256f3a00274038/1SFC132002M0201.pdf
+    "When starting up pumps and fans for example, the load torque is low at the beginning of the start and increases with the square of the speed."
+[R18] Technical guide No. 7 Dimensioning of a drive system - ABB — https://library.e.abb.com/public/e555e5106a3c44e882f48b75a44f6807/Technical_guide_No_7_3AFE64362569_RevD_EN_lowres.pdf
+    "A constant torque load type is typical when fixed volumes are being handled. For example screw compressors, feeders and conveyors are typical constant torque applications. Torque is constant and the power is linearly proportional to the speed."
+[R19] Marine Electrical, Practice [PDF] [3vmjghkekobg] — https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg
+    "the initial starting current when switched direct-on-line (d.o.l. starting) is between six and seven times full load current, but it can be as high as eight times."
+Notes (claims, and the sources that support them):
+- In star the windings see about 58 percent (1/√3) of the line voltage, which lowers the inrush and starting currents. [R1]
+- Because torque falls with the square of the voltage, star gives about one third of the starting current and about 25 percent of the starting torque. [R1][R2][R3]
+- An autotransformer starter offers taps of 80, 65 or 50 percent of line voltage at the motor terminals, and torque falls with the square of that voltage. [R4][R2]
+- In an open-transition changeover the motor is briefly disconnected while still spinning and magnetised, so reconnecting causes a current and torque spike. [R5]
+- Forward and reverse contactors, like star and delta, each put a normally closed contact in series with the other's coil, so both can never be on together. [R6]  (from an idea this one builds on)
+- Some contactors can also be fitted with a mechanical interlock, a lever that physically prevents both from closing at once. [R7]  (from an idea this one builds on)
+- An anchor windlass motor can be fed through reversing contactors. [R8]  (from an idea this one builds on)
+- Marine rules require motor control gear to allow starting only from the stop position. [R9]  (from an idea this one builds on)
+- Marine rules require automatic or remote control systems not to restart machinery stopped by the safety system; restart only after a manual reset. [R10]  (from an idea this one builds on)
+- On starting, the motor must overcome the load's resistive torque and the inertia of the driven machine. [R11]  (from an idea this one builds on)
+- Starting current is typically about six times full-load current and stays high until the motor reaches roughly 75 percent of rated speed. [R12]  (from an idea this one builds on)
+- A voltage dip cuts starting kVA as the square of the dip; a 30 percent dip cuts it by about 50 percent. [R13]  (from an idea this one builds on)
+- A motor's torque falls with the square of the voltage applied to it. [R2]  (from an idea this one builds on)
+- Starting current is usually six to eight times rated current, but it can be more than ten times. [R14]  (from an idea this one builds on)
+- A small motor, up to about 30 kW, normally gives 1.5 to 2.5 times its rated torque at standstill. [R15]  (from an idea this one builds on)
+- Very big motors can give less than their rated torque at standstill, so they cannot start fully loaded, even direct on line. [R16]  (from an idea this one builds on)
+- A pump or fan needs little torque at the start, and its torque rises with the square of the speed. [R17]  (from an idea this one builds on)
+- Conveyors are constant-torque loads: the torque they need is the same at every speed. [R18]  (from an idea this one builds on)
+- A motor started direct on line draws six to seven times its full-load current at first, and up to eight times in some cases. [R19]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i4",
+ "title": "Star-delta and autotransformer: a third of the current",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the line current run at a third of the direct-start level in star, then jump at delta nearly to that level, when you drag the changeover speed below 75% and press Start.",
+  "title": "The changeover",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Sixteen small screens on one picture. The top graph is torque against speed, as in lesson 3, from standstill to 1800 rev/min, the synchronous speed of a four-pole motor on 60 Hz. The solid curve is the motor in delta, a direct start: 324 N m at standstill, a peak of about 405 N m near 1650 rev/min, 162 N m at 1770 rev/min, its rated point, and zero at 1800. The dashed curve is the motor in star, the solid one scaled down. The pump’s curve starts near zero and rises as the square of the speed to 162 N m at 1770 rev/min. Each curve is named at its end. All three are a sketch of one example 30 kW motor and its pump.\n\nBelow is line current against time, in amps, for a 50 A full-load current, with the direct-start level, 300 A, dashed. A small diagram shows the three windings in star or delta as the starter switches, labelling one winding’s voltage, its current and its line’s current.\n\nThe rules it draws. In star each winding gets the line voltage divided by √3, 58% of it. At standstill a winding is a fixed impedance, so its current falls in step. In delta each line feeds two windings whose currents are 120° apart, so it carries √3 times one winding’s current. In star it carries one. So star’s line current is a third of the direct-start current at the same speed. The direct-start current is six times full-load, 300 A, nearly level up to 1350 rev/min, 75% of speed, then falling in a straight line to 50 A at 1770 rev/min. By the square rule the dashed curve is a third of the solid one. A toggle, by the rule or in practice, makes it a quarter and leaves the current at a third.\n\nThe picture has its own Start button, two sliders and two switches. Changeover at runs from 50% to 95% of synchronous speed in steps of 5%, opening at 90%. Dwell runs from 20 to 500 ms in steps of 10 ms, opening at 50 ms. Press Start. A dot climbs the speed axis in star, fast where the gap between the dashed curve and the pump’s is wide, and the trace runs at the star level from 100 A. When the dot reaches the changeover speed the timer opens star. If the curves meet below it, the dot settles there and the timer changes over at that speed: near 1600 rev/min by the rule, near 1350 in practice. In the dwell the trace drops to zero, and the pump slows the motor at its torque divided by the inertia, 2 kg m². Then delta closes and the trace jumps to the direct-start current at the speed reached, falling as the motor runs up. Readouts show star’s standstill torque, the speed when delta closes and the jump in amps.\n\nA switch, phase at reclose, picks in step or out of step. Out of step draws the worst case: the motor’s own fading voltage sits opposite the supply, so the winding sees nearly twice the supply voltage. The jump goes to twice the direct-start current, 600 A, in red, with a note of the torque kick, up to four times 324 N m, 1296 N m.\n\nA second switch, starter, swaps in an autotransformer with taps of 80, 65 and 50% on a stepper, opening at 65%. The dashed curve becomes the solid one times the tap squared. Readouts show motor current, the tap times 300 A; line current, the tap times that again; and standstill torque, the tap squared times 324 N m: 195 A, 127 A and 137 N m on 65%. The jump to full voltage is drawn the same way, always in step. On a phone the readouts and buttons wrap onto two rows, so no word splits.\n\nScreen 1, show. The words: “A star-delta starter starts a motor with its windings in star, then switches them to delta to run. The small diagram shows the three windings. In delta each winding sits across two lines, so it gets the whole line voltage. In star each sits between one line and the star point. So it gets only the phase voltage. Press Start and the diagram switches as the starter does.” Read: “In delta each winding gets the line voltage. In star it gets only the phase voltage.” Still: the diagram in star.\n\nScreen 2, do, a typed answer. “Still there? On a 440 V supply, what voltage does each winding get in star, to the nearest volt?” Answer: 254 V. Also accepted: 255 V. Slips: 762 V, hint “That multiplies by √3. In star a winding gets less than the line voltage, so divide.”; 147 V, hint “That divides by 3. The phase voltage is the line voltage divided by √3.”; 220 V, hint “That halves it. Divide by √3, which is 1.732.”. Why: “In star each winding gets the phase voltage. 440 ÷ 1.732 = 254 V. That is 58% of the line voltage.”\n\nScreen 3, show. The words: “So each winding gets 58% of its voltage. At standstill a winding acts as a fixed impedance, so its current falls to 58% too. The connection then cuts the line current again. In delta each line feeds two windings whose currents are 120° apart, so it carries √3 times one winding’s current. In star each line feeds one winding. Say a direct start draws 300 A. Each winding carries 173 A in delta and 100 A in star. The line falls from 300 A to 100 A, a third.” Read: “Each winding draws 58% of its current, and the line loses the delta’s √3. So 300 A becomes 100 A, a third.” Still: the diagram in star, labelled 100 A, with 173 A and 300 A for delta dashed beside.\n\nScreen 4, do, a typed answer. “A fan motor has a 40 A full-load current. Direct on line it draws six times that, 240 A. What does the line draw at standstill in star, in amps?” Answer: 80 A. Also accepted: 81 A. Slips: 139 A, hint “That counts the lower voltage only. In star the line also loses the delta’s √3.”; 120 A, hint “That halves it. Two cuts of 1 ÷ √3 make a third.”; 720 A, hint “Star lowers the current. Divide by three.”. Why: “Each winding gets 1 ÷ √3 of its voltage, and the line loses the delta’s √3. Two cuts of 1 ÷ √3 make a third. 240 ÷ 3 = 80 A.”\n\nScreen 5, show. The words: “Now the top graph. The solid curve is the motor in delta, which is a direct start. It gives 324 N m at standstill, as in lesson 3. The dashed curve is the motor in star. Torque falls as the square of the voltage, so star gets 0.58 × 0.58, a third. That is 108 N m. Flip the toggle to in practice. Measured, star’s torque comes out nearer a quarter, so the dashed curve drops to 81 N m.” Read: “Star torque is a third by the square rule, 108 N m, and nearer a quarter in practice, 81 N m.” Still: in practice, the dashed curve at 81 N m.\n\nScreen 6, do, a typed answer. “A motor gives 450 N m at standstill direct on line. By the square rule, what does it give at standstill in star, in N m?” Answer: 150 N m. Also accepted: 151 N m. Slips: 260 N m, hint “That scales the torque with the voltage. Torque goes as the voltage squared.”; 261 N m, hint “That scales the torque with the voltage. Torque goes as the voltage squared.”; 1350 N m, hint “Star lowers the torque. Divide by three.”. Why: “Each winding gets 1 ÷ √3 of its voltage. Torque goes as the square, 1 ÷ 3. 450 ÷ 3 = 150 N m. Measured, it would come out nearer a quarter.”\n\nScreen 7, show. The words: “Press Start, with the pump as the load. The line current runs at the star level, 100 A at first, and falls as the motor speeds up. The dot settles near 1600 rev/min, where the dashed curve meets the pump’s. The timer then opens star, and the current drops to zero. Delta closes at full voltage. The current jumps to what a direct start draws at that speed, about 170 A.” Read: “The current runs at the star level, drops to zero at the changeover, then jumps to the direct-start current at that speed, about 170 A.” Still: the run finished, the jump at about 170 A.\n\nScreen 8, do, a typed answer. “The timer is set too short. The starter changes over at 50% of speed, 900 rev/min. A direct start draws 300 A. What does the line draw just after delta closes, in amps?” Answer: 300 A. Slips: 100 A, hint “That is the star level. Delta puts the full voltage back.”; 150 A, hint “Half the speed does not halve the current. It stays near its standstill level until about 75% of speed.”. Why: “Below about 75% of speed the current is still near its standstill level. So delta draws the full 300 A. Changed over this early, the star start saved nothing at the changeover.”\n\nScreen 9, show. The words: “The interlock from lesson 2 holds delta off until star has opened. For that gap, the dwell, nothing drives the motor. The pump’s torque slows it. So a longer dwell means a lower speed when delta closes, and a bigger jump. Drag the dwell from 50 ms to 300 ms. The motor sags from near 1600 to near 1430 rev/min. The jump grows from about 170 A to about 250 A.” Read: “In the dwell the load slows the motor, so a longer dwell gives a bigger jump.” Still: dwell 300 ms, the jump at about 250 A.\n\nScreen 10, do. “The toggle is on in practice. In star the pump now settles near 1350 rev/min, 75% of speed. What does the jump at delta look like?” Choices: “Close to the full direct-start current” (right); “A third of the direct-start current”; “Smaller than before, as less torque means less current”. Hint for the second: “That is the star level. Delta puts the full voltage back.” Hint for the third: “Less torque leaves the motor slower at the changeover, so the jump is bigger.” Why: “With less torque in star, the pump settles lower, near 75% of speed. There the current is still near its standstill level. So delta draws close to the full 300 A.”\n\nScreen 11, show. The words: “In the dwell the motor is still turning, and its rotor is still magnetised. So it makes a fading voltage of its own. As it slows, that voltage slips round against the supply. Flip phase at reclose to out of step. Picture the worst case. Delta closes when the two voltages sit opposite. The winding then sees nearly twice the supply voltage. Current follows the voltage, so the jump reaches up to 600 A, in red. Torque goes as the square, so its kick is up to four times.” Read: “If delta closes with the motor’s own voltage opposite the supply, the current can reach twice the direct-start level and the torque kick four times.” Still: out of step, the jump red at 600 A.\n\nScreen 12, do, a typed answer. “An out-of-step reclose puts nearly twice the supply voltage across the windings. The motor draws 300 A direct on line. What is the worst-case current, in amps?” Answer: 600 A. Slips: 1200 A, hint “That squares it. Current follows the voltage. Only torque goes as its square.”; 300 A, hint “That is the in-step direct-start level. Twice the voltage drives twice the current.”. Why: “Current follows the voltage, so twice the voltage drives twice the current. 2 × 300 = 600 A. Torque goes as the square, so its kick is up to four times.”\n\nScreen 13, show. The words: “Flip the starter switch to autotransformer. One winding with a tap feeds the motor, as in Transformers lesson 8. Taps give 80, 65 or 50% of the line voltage. On 65% the motor draws 65% of its 300 A, which is 195 A. The transformer steps current down towards the line by the same ratio. So the line carries 0.65 × 195 = 127 A. Line current and torque both fall as the tap squared, to 42%.” Read: “On an autotransformer, line current and torque both fall as the tap squared.” Still: autotransformer on 65%, reading 195 A, 127 A and 137 N m.\n\nScreen 14, do, a typed answer. “On the 80% tap, the same motor draws 300 A direct on line. What does the line draw at standstill, in amps?” Answer: 192 A. Slips: 240 A, hint “That is the motor’s side. The line carries the tap times that again.”; 375 A, hint “That divides by the tap. The transformer steps current down towards the line.”. Why: “The motor gets 80% of the voltage and draws 0.8 × 300 = 240 A. The line carries 0.8 × 240 = 192 A, 64% of a direct start. The torque is 64% too.”\n\nScreen 15, do. “A loaded conveyor needs 162 N m from standstill. Its motor gives 324 N m direct on line. Which starter still gets it moving?” Choices: “An autotransformer on its 80% tap” (right); “Star-delta”; “An autotransformer on its 65% tap”. Hint for the second: “Star gives a third by the rule, 108 N m, and less in practice.” Hint for the third: “0.65 × 0.65 = 0.42, and 0.42 × 324 is only 137 N m.” Why: “The 80% tap gives 0.64 × 324 = 207 N m, above the 162 N m the conveyor needs. Star-delta gives at most 108 N m. Choosing the tap is what the autotransformer adds.”\n\nScreen 16, do. “A star-delta pump starter now dips the board hard at every changeover. The jump is nearly as big as a direct start. What is the likeliest cause?” Choices: “The timer changes over too early” (right); “The dwell is too short”; “The pump is lightly loaded”. Hint for the second: “A short dwell lets the motor slow less, so the jump would be smaller.” Hint for the third: “A lighter load lets the motor get further up in star, so the jump would be smaller.” Why: “Changed over below about 75% of speed, delta draws close to the full direct-start current. Set the timer so star runs until the motor nears the top of its star run-up.”\n\nSome screens show an idea and the rest ask you to try it. The 30 kW motor, its 50 A full-load current, the 40 A fan, the 450 N m motor, the pump, the conveyor and the inertia are example values.",
+  "ignores": "The curves are a sketch of one example motor and pump, scaled from lesson 3. The in-practice toggle scales the whole star curve to a quarter, though real losses vary along it. The dwell is drawn far wider than its true share of the start, so you can see it. The jump is drawn as the direct-start current at the speed when delta closes. A real reclose adds a brief transient on top, even in step. Out of step is drawn as a switch. In a real starter it depends on where the motor’s fading voltage happens to sit when delta closes. The current curve shows size only, not power factor. The autotransformer’s own magnetising current is left out, and many autotransformer starters keep the motor connected through the changeover.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 16 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Changeover at, % of synchronous speed (opening)",
+    "value": 90,
+    "kind": "control"
+   },
+   {
+    "label": "Dwell, ms (opening)",
+    "value": 50,
+    "kind": "control"
+   },
+   {
+    "label": "Dwell, ms (longest)",
+    "value": 500,
+    "kind": "control"
+   },
+   {
+    "label": "Dwell, ms (shortest)",
+    "value": 20,
+    "kind": "control"
+   },
+   {
+    "label": "Dwell in the demonstration, ms",
+    "value": 300,
+    "kind": "control"
+   },
+   {
+    "label": "Autotransformer tap, % (opening)",
+    "value": 65,
+    "kind": "control"
+   },
+   {
+    "label": "Changeover in the early-timer puzzle, % of speed",
+    "value": 50,
+    "kind": "control"
+   },
+   {
+    "label": "Changeover at, % of speed (highest)",
+    "value": 95,
+    "kind": "control"
+   },
+   {
+    "label": "Synchronous speed, four-pole motor on 60 Hz, rev/min",
+    "value": 1800,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply frequency, Hz (example)",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Line voltage, V (example)",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Winding voltage in star, share of line voltage, 1 ÷ √3",
+    "value": 0.58,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Winding voltage in star, % of line voltage",
+    "value": 58,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Square root of 3",
+    "value": 1.732,
+    "kind": "constant"
+   },
+   {
+    "label": "Angle between winding currents in delta, degrees",
+    "value": 120,
+    "kind": "constant"
+   },
+   {
+    "label": "Phase voltage of a 440 V star, 440 ÷ 1.732, V",
+    "value": 254,
+    "kind": "computed"
+   },
+   {
+    "label": "Phase voltage worked with 0.58, 440 × 0.58, V",
+    "value": 255,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 440 × 1.732, V",
+    "value": 762,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 440 ÷ 3, V",
+    "value": 147,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 440 ÷ 2, V",
+    "value": 220,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor rating, kW (example)",
+    "value": 30,
+    "kind": "assumed"
+   },
+   {
+    "label": "Full-load current, A (example)",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Starting current, times full-load",
+    "value": 6,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Speed where current starts to fall, % of speed",
+    "value": 75,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Speed where current starts to fall, rev/min (sketch)",
+    "value": 1350,
+    "kind": "computed"
+   },
+   {
+    "label": "Direct-start current, 6 × 50, A",
+    "value": 300,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding current in delta at standstill, 300 ÷ 1.732, A",
+    "value": 173,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding and line current in star at standstill, 0.58 × 173, A",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Star line current, share of direct start",
+    "value": 0.33,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Fan motor full-load current, A (example)",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Fan direct-start current, 6 × 40, A",
+    "value": 240,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan line current in star, 240 ÷ 3, A",
+    "value": 80,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan line current worked with 0.58 twice, A",
+    "value": 81,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 0.58 × 240, A",
+    "value": 139,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 240 ÷ 2, A",
+    "value": 120,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 240 × 3, A",
+    "value": 720,
+    "kind": "computed"
+   },
+   {
+    "label": "Standstill torque in delta, N m (from lesson 3)",
+    "value": 324,
+    "kind": "computed"
+   },
+   {
+    "label": "Rated torque, N m (from lesson 3)",
+    "value": 162,
+    "kind": "computed"
+   },
+   {
+    "label": "Rated speed, rev/min (example)",
+    "value": 1770,
+    "kind": "assumed"
+   },
+   {
+    "label": "Motor curve peak, N m (sketch)",
+    "value": 405,
+    "kind": "assumed"
+   },
+   {
+    "label": "Speed at the motor curve peak, rev/min (sketch)",
+    "value": 1650,
+    "kind": "assumed"
+   },
+   {
+    "label": "Pump torque at 1770 rev/min, N m (sketch)",
+    "value": 162,
+    "kind": "assumed"
+   },
+   {
+    "label": "Standstill torque in star by the rule, 324 ÷ 3, N m",
+    "value": 108,
+    "kind": "computed"
+   },
+   {
+    "label": "Star torque in practice, share of direct start",
+    "value": 25,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Standstill torque in star in practice, 0.25 × 324, N m",
+    "value": 81,
+    "kind": "computed"
+   },
+   {
+    "label": "Puzzle motor standstill torque, N m (example)",
+    "value": 450,
+    "kind": "assumed"
+   },
+   {
+    "label": "Puzzle motor in star, 450 ÷ 3, N m",
+    "value": 150,
+    "kind": "computed"
+   },
+   {
+    "label": "Puzzle motor in star worked with 0.58 twice, N m",
+    "value": 151,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 0.577 × 450, N m",
+    "value": 260,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 0.58 × 450, N m",
+    "value": 261,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 450 × 3, N m",
+    "value": 1350,
+    "kind": "computed"
+   },
+   {
+    "label": "Where star run-up settles by the rule, rev/min (sketch)",
+    "value": 1600,
+    "kind": "computed"
+   },
+   {
+    "label": "Line current just after delta closes, opening run, A",
+    "value": 170,
+    "kind": "computed"
+   },
+   {
+    "label": "Speed after a 300 ms dwell, rev/min",
+    "value": 1430,
+    "kind": "computed"
+   },
+   {
+    "label": "Line current just after delta closes after 300 ms, A",
+    "value": 250,
+    "kind": "computed"
+   },
+   {
+    "label": "Where star run-up settles in practice, rev/min (sketch)",
+    "value": 1350,
+    "kind": "computed"
+   },
+   {
+    "label": "Inertia, kg m² (example)",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Early changeover speed, 0.5 × 1800, rev/min",
+    "value": 900,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 300 ÷ 2, A",
+    "value": 150,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage on an out-of-step reclose, times supply",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Worst-case current on an out-of-step reclose, 2 × 300, A",
+    "value": 600,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 300 × 4, A",
+    "value": 1200,
+    "kind": "computed"
+   },
+   {
+    "label": "Torque kick on an out-of-step reclose, times, 2 × 2",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Torque kick on an out-of-step reclose, 4 × 324, N m",
+    "value": 1296,
+    "kind": "computed"
+   },
+   {
+    "label": "Autotransformer tap, high, %",
+    "value": 80,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Autotransformer tap, middle, %",
+    "value": 65,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Autotransformer tap, low, %",
+    "value": 50,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Motor current on 65%, 0.65 × 300, A",
+    "value": 195,
+    "kind": "computed"
+   },
+   {
+    "label": "Line current on 65%, 0.65 × 195, A",
+    "value": 127,
+    "kind": "computed"
+   },
+   {
+    "label": "Line current and torque on 65%, 0.65², %",
+    "value": 42,
+    "kind": "computed"
+   },
+   {
+    "label": "Standstill torque on 65%, 0.42 × 324, N m",
+    "value": 137,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor current on 80%, 0.8 × 300, A",
+    "value": 240,
+    "kind": "computed"
+   },
+   {
+    "label": "Line current on 80%, 0.8 × 240, A",
+    "value": 192,
+    "kind": "computed"
+   },
+   {
+    "label": "Line current and torque on 80%, 0.8², %",
+    "value": 64,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip, 300 ÷ 0.8, A",
+    "value": 375,
+    "kind": "computed"
+   },
+   {
+    "label": "Standstill torque on 80%, 0.64 × 324, N m",
+    "value": 207,
+    "kind": "computed"
+   },
+   {
+    "label": "Line current and torque on 50%, 0.5², %",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "Loaded conveyor torque, N m (example)",
+    "value": 162,
+    "kind": "assumed"
+   },
+   {
+    "label": "Winding current at full load in delta, 50 ÷ 1.732, A",
+    "value": 29,
+    "kind": "computed"
+   },
+   {
+    "label": "Winding current share in delta, 1 ÷ 1.732",
+    "value": 0.58,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A star-delta starter starts a motor with its windings in star, then switches them to delta to run. In star each winding gets about 58% of the line voltage.[^1] So the line current falls to a third of a direct start. By the square rule the torque falls to a third as well. An autotransformer makes the same trade at a tap you choose.\n\nThe third comes from two cuts of 1 ÷ √3. Remember the phase voltage of a 440 V star, 440 ÷ 1.732 = 254 V. That is the 58%. At standstill each winding acts as a fixed impedance, so its current falls to 58% too. The connection then cuts the line current again. In delta each line feeds two windings whose currents are 120° apart, so it carries √3 times one winding’s current. In star each line feeds one winding and carries just its current. Say a pump motor has a 50 A full-load current. A direct start draws about six times that, and stays that high until about 75% of speed.[^2] So it starts at 300 A. Each winding then carries 300 ÷ 1.732 = 173 A. In star it carries 58% of that, 100 A, and so does the line.\n\nTorque falls as the square of the voltage.[^5] By that rule, star gives 0.58 × 0.58, a third of the direct-on-line torque. Lesson 3’s motor, with 324 N m at standstill, gets 108 N m. Here the figures differ. In practice the current comes out at about a third, but the torque nearer a quarter, about 81 N m.[^3] So star suits a pump or fan, whose torque starts low, and usually fails a heavy load. The risky moment is the changeover. The interlock holds delta off until star has opened. In that gap, the [[dwell]], nothing drives the motor, and the load slows it. Delta then closes at full voltage. The line current jumps to what a direct start draws at that speed. Change over below about 75% of speed and that is nearly the full 300 A. The motor is still turning with a field in its rotor, so reconnecting it also brings a kick of current and torque.[^6] One way to picture the worst case: the motor’s own fading voltage sits opposite the supply. The winding then sees nearly twice the voltage. So it draws up to twice its direct-start current, with up to four times the torque. That is an [[out-of-step reclose]].\n\nAn [[autotransformer starter]] feeds the motor from a tap on one winding. Taps give a choice of 80, 65 or 50% of the line voltage at the motor.[^4] The motor draws the tap’s share of its direct-start current. On 65% that is 0.65 × 300 = 195 A. Volts times amps in roughly equal volts times amps out, so the transformer steps current down towards the line by the same ratio. The line carries 0.65 × 195 = 127 A. Line current and torque both fall as the tap squared, to 42%. Star-delta is the same trade at a fixed 58%. The autotransformer’s gain is that you choose the tap. These figures are a simplified picture of one example motor, and real motors vary. **Starting in star gives each winding 58% of the voltage, so the line current falls to about a third of a direct start, and the torque to between a third and a quarter.[^3]**"
+ },
+ "analogy": {
+  "text": "Think of two equal heater elements on one supply. In parallel each gets the full voltage. Switch them to series and each gets half, so each draws half its current. The supply now feeds one path instead of two. So the supply current falls to a quarter, two cuts multiplied. Star-delta does the same with √3. Each winding gets 1 ÷ √3 of the voltage, and each line feeds one winding instead of √3 times its current.",
+  "breaks": "With heaters both cuts are a half, so the current falls to a quarter. With star-delta both are 1 ÷ √3, so it falls to a third. A heater’s current stays put while it runs, but a motor’s falls as it speeds up. And switching heaters brings no kick, while a spinning, magnetised motor can kick hard at the changeover."
+ },
+ "practice": {
+  "text": "**Safety first:** isolate the whole starter before you work on it. A star-delta starter has three contactors, and any of the motor’s six leads can be live.\n\n- Check the motor can run in delta on your supply. Its plate must give your line voltage for delta, and it needs six leads brought out.\n- Check the load can start on a quarter of the direct-on-line torque. A pump or fan usually can. A loaded conveyor usually cannot.\n- Expect a third of the direct-start current in star.\n- Set the timer so delta closes near the top of the star run-up, once the current has started to fall. Watch a start with a clamp meter on one line.\n- Keep the dwell short. A long dwell lets the motor slow, and the jump grows.\n- Find where the overload relay sits. In the winding circuit it carries full-load current ÷ 1.732, which is 0.58 of it. Set it as its maker says for that place.\n- On an autotransformer, pick the lowest tap that still starts the load with margin. Its torque is the tap squared times the direct-on-line torque.\n\n**Rule of thumb:** star gives a third of the current and a third to a quarter of the torque. An autotransformer cuts line current and torque both as the tap squared. 80% gives 64%, 65% gives 42% and 50% gives 25%.\n\n**Worked example:** a 30 kW pump motor has a 50 A full-load current and draws 300 A direct on line. In star the line draws 300 ÷ 3 = 100 A. Its 324 N m standstill torque falls to 108 N m by the rule, nearer 81 N m in practice. The pump needs little torque at first, so it starts. On a 65% autotransformer tap instead, the motor draws 195 A and the line 127 A, with 0.42 × 324 = 137 N m. An overload in the star-delta winding circuit carries 50 ÷ 1.732 = 29 A at full load.\n\n**At sea:** on a board fed by one diesel generator, a star or autotransformer start cuts the dip from lesson 3. A changeover made too early brings that dip straight back, at the changeover.\n\n**Common mistakes**\n- Cutting the current by the 58% only. The line also loses the delta’s √3, so it falls to a third.\n- Changing over too early. Below about 75% of speed, delta draws nearly the full direct-start current.\n- Letting the dwell run long. The motor slows, and the jump grows.\n- Expecting star to start a heavy load. Its torque is a third at best.\n- Setting an overload in the winding circuit to the plate’s full-load current. It carries only 0.58 of it, so the motor is left unprotected.\n- Reading an autotransformer’s motor current as its line current. The line carries the tap times the motor current."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "contested",
+ "contested": {
+  "views": [
+   {
+    "label": "The square rule",
+    "text": "Each winding gets 1 ÷ √3 of its voltage, and torque goes as the voltage squared. So star gives a third of the direct-on-line torque."
+   },
+   {
+    "label": "Measured in practice",
+    "text": "Starting torque in star comes out nearer a quarter of the direct-on-line torque, about 25%, while the current is about a third."
+   }
+  ]
+ },
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "ABB Novolink brochure",
+   "url": "https://library.e.abb.com/public/86d98d43ec394d63841658bf28be428c/1SFC100125C0346_en_A_Solution%20Guide_%20Motor%20Starting%20Solutions.pdf",
+   "quote": "the motor windings are connected in a star configuration, reducing the voltage to 1/√3 (~ 58%) of the full line voltage."
+  },
+  {
+   "n": 2,
+   "title": "Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance",
+   "url": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf",
+   "quote": "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+  },
+  {
+   "n": 3,
+   "title": "— Softstarters PSR, PSRC, PSE and PSTX",
+   "url": "https://library.e.abb.com/public/79b4636491024f61a7945a3dbb28e256/SoftstarterCatalog_1SFC132012C0201_revJ.pdf?x-sign=HP7OJyVL69DIXVuensdlBMs%2bJA4dbypV0AhbrqAfkPthgplSDDdlRiEOohfUMPtG",
+   "quote": "The starting current is about one third compared to direct-on-line starting, although it also reduces the starting torque to about 25 percent."
+  },
+  {
+   "n": 4,
+   "title": "Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance",
+   "url": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf",
+   "quote": "Taps on the transformer provide selection of 80, 65, or 50 percent of initial line voltage to the motor terminals."
+  },
+  {
+   "n": 5,
+   "title": "Softstarter Handbook",
+   "url": "https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf",
+   "quote": "The torque of the motor will drop with the square of the voltage"
+  },
+  {
+   "n": 6,
+   "title": "Star-Delta Starter Explained, With Wiring (Video)",
+   "url": "https://edwartens.com/blog/star-delta-starter-explained-video",
+   "quote": "The rotor is still spinning and magnetised, so the reconnection causes a current and torque spike."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

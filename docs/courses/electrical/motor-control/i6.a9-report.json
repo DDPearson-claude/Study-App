@@ -1,0 +1,270 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The trip class is the maximum tripping time in seconds from a cold state at 7.2 times the setting current: from cold at 7.2 times, classes 10A and 10 trip at 10 s, class 20 at 20 s and class 30 at 30 s",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf?x-sign=9g6m1sqNbjIXmg2T3WyjIPZvizwAHsZTGn7ykPcYKBsKdf7IluORZLlElTP7YFlY"
+      },
+      {
+        "label": "The setting current is the rated current of the motor, with no tripping at 1.05 times and tripping at 1.2 times in less than 2 hours: at 1.05 times the relay’s store settles at 88% and never trips; at 1.2 times class 10 trips at 5.7 min and class 30 at 17.2 min",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf"
+      },
+      {
+        "label": "Starting current is typically six times a motor’s rated full-load current: the heavy fan’s run-up and the locked rotor are drawn at 6 × 50 = 300 A, and the fan falls back to 50 A once up to speed",
+        "ok": true,
+        "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+      },
+      {
+        "label": "The motor current flows through the bimetal tripping elements and heats them: the relay’s store fills from the current alone, so with the fan blocked at rated current it stays at 80% while the winding heads for 160% and reaches its line at 17 min",
+        "ok": true
+      },
+      {
+        "label": "An overload relay protects against a running over current that would cause overheating: at 1.2 times rated, classes 10, 20 and 30 each trip before the winding reaches its line",
+        "ok": true
+      },
+      {
+        "label": "The winding: from cold at rated current it is within 1% of 80% after 5 × 30 = 150 min; at 1.2 times it heads for 115% and reaches its line at 25 min; at 1.1 times it settles at 97%; the relay’s time constants are 410, 819 and 1229 s",
+        "ok": true
+      },
+      {
+        "label": "Starts and stalls: class 10 trips the 20 s fan start at 14.5 s with the winding at 23%; class 20 lets it through with its store at 69%, and trips at 29 s at 6 times from cold; the whole start takes the winding from 0 to 32% cold and from 80% to 111% hot, where class 20 trips at 5.9 s; on a locked rotor the winding reaches its line at 12.9 s, class 10 trips at 2.9 s and class 30 at 8.8 s, three times as long",
+        "ok": true
+      },
+      {
+        "label": "Heat the current cannot see: with the fan blocked and both fitted, the thermistor trips at 17.6 min; the thermistor alone on a locked rotor trips at 28 s with the winding at 123%; class 10 falls below 80% 91 s after a trip; at 1.2 times class 10 trips with the winding at 86%",
+        "ok": true
+      },
+      {
+        "label": "Welded tips: the relay shows tripped at 5.7 min at 1.2 times rated, yet 60 A still flows and the winding keeps heating",
+        "ok": true
+      },
+      {
+        "label": "A higher class always trips later, at every overload from 1.2 to 7.2 times, and class 10A is drawn as class 10",
+        "ok": true
+      },
+      {
+        "label": "The typed answers come from the lesson’s figures: 5 × 30 = 150 min; 0.8 × 1.21 = 97%; 50 A in delta; 7.2 × 32 = 230.4 A; and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle moves before Check, and each after-play ends on its answer",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "load",
+      "cls",
+      "prot",
+      "fan",
+      "lock"
+    ],
+    "readouts": [
+      "wlev",
+      "rlev",
+      "time"
+    ],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 15,
+        "step": 1,
+        "steps": [
+          "Recall: the heat store",
+          "Past the line",
+          "At 1.1 times",
+          "The relay",
+          "Setting the relay",
+          "Trip class",
+          "The class test",
+          "A heavy start",
+          "Trips on every start",
+          "A locked rotor",
+          "A quick pump",
+          "A blocked fan",
+          "The thermistor",
+          "Thermistor alone",
+          "Reset refused",
+          "Tripped, yet running"
+        ],
+        "value": 0
+      },
+      {
+        "id": "load",
+        "kind": "control",
+        "label": "Load",
+        "min": 1,
+        "max": 7.2,
+        "step": 0.05,
+        "log": false,
+        "value": 1,
+        "shown": false,
+        "snap": [
+          1.05,
+          1.1,
+          1.2,
+          6,
+          7.2
+        ]
+      },
+      {
+        "id": "cls",
+        "kind": "choice",
+        "label": "Trip class",
+        "options": [
+          "10A",
+          "10",
+          "20",
+          "30"
+        ],
+        "labels": [
+          "10A",
+          "10",
+          "20",
+          "30"
+        ],
+        "value": "10",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "prot",
+        "kind": "choice",
+        "label": "Protection",
+        "options": [
+          "none",
+          "relay",
+          "therm",
+          "both"
+        ],
+        "labels": [
+          "None",
+          "Relay",
+          "Thermistor",
+          "Both"
+        ],
+        "value": "none",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "fan",
+        "kind": "toggle",
+        "label": "Fan blocked",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "lock",
+        "kind": "toggle",
+        "label": "Rotor locked",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Start heavy fan",
+      "Reset",
+      "Cold",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The run"
+    ],
+    "answers": [
+      {
+        "id": "a-settle",
+        "answer": 150,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-lvl",
+        "answer": 97,
+        "accept": [
+          96.8
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-set",
+        "answer": 50,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-test",
+        "answer": 230.4,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1 (the first step that shows a control)",
+    "load = 5.65",
+    "cls = \"20\"",
+    "prot = \"relay\"",
+    "fan = true",
+    "lock = true"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-360-light.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-360-light-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-360-dark.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-1280-light.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-1280-dark.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/motor-control/i6.a9-1280-dark-end.png"
+  ]
+}

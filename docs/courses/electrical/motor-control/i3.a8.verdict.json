@@ -1,0 +1,225 @@
+{
+  "ok": false,
+  "reachChecked": true,
+  "problems": [
+    "Check failed: \"Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle's picture shows its answer before Check, and each ends on it after\" (returned false)"
+  ],
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The torque of the motor will drop with the square of the voltage: at every speed and every supply voltage, the drawn motor curve is its full-voltage curve times the voltage squared",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf"
+      },
+      {
+        "label": "Starting current is typically six times full-load and stays high until the motor reaches about 75 percent of speed: the drawn current starts at 6, is still above 5.6 at 1350 rev/min, then falls to full-load at 1770",
+        "ok": true,
+        "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+      },
+      {
+        "label": "When the voltage drops, inrush current is proportionally reduced: a 30 percent dip leaves 70% of the current, 4.2 times full-load at standstill, and 0.49 of the starting kVA, about 50 percent",
+        "ok": true,
+        "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+      },
+      {
+        "label": "On starting, the motor has to overcome the resistive torque and inertia of the driven machine: the speed rises at the gap divided by the inertia, a load that needs more than the motor gives at standstill never moves, and doubling the inertia doubles the time to every speed",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/15e87a4a627c26d2c1256f0800219d52/1SBC009500R1002.pdf"
+      },
+      {
+        "label": "Started direct on line, the initial current is between six and seven times full load: the drawn current at standstill is six times full-load, the low end",
+        "ok": true,
+        "source": "https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg"
+      },
+      {
+        "label": "The example motor: 30 kW at 1770 rev/min is 162 N m (30 000 ÷ 185.4), with 324 N m at standstill, a peak of 405 N m at 1650 rev/min and none at 1800; the pump needs 162 N m at 1770, so both loads cross the motor at 1770 at full voltage",
+        "ok": true
+      },
+      {
+        "label": "The clock: the opening case (the pump, 100%, 2 kg m²) reads 1.5 s, 4 kg m² reads 3.0 s and 5 kg m² reads 3.75 s, each ending at the same crossing",
+        "ok": true
+      },
+      {
+        "label": "A 30% dip stalls the conveyor: at 70% its standstill torque is 159 N m against 162 N m, so the dot stays red at standstill; at 71% it starts, since √0.5 = 70.7%",
+        "ok": true
+      },
+      {
+        "label": "At 70% the pump still starts, taking longer than 1.5 s and running near 1730 rev/min; at 50% the curves cross near 75% of speed, and the dot turns red with the current still more than twice full-load",
+        "ok": true
+      },
+      {
+        "label": "The typed answers come from the lesson's figures: 50 ÷ 2 = 25 rad/s²; 1.5 × 5 ÷ 2 = 3.75 s; 0.8 × 0.8 = 64%; √0.5 rounds to 71%; 0.85 × 0.85 × 324 = 234 N m; and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle's picture shows its answer before Check, and each ends on it after",
+        "ok": false,
+        "error": "returned false"
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "volt",
+      "inertia",
+      "load"
+    ],
+    "readouts": [
+      "vsup",
+      "tleft",
+      "clock",
+      "amps"
+    ],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "steps": [
+          "Two curves, one gap",
+          "Still there?",
+          "Where the curves cross",
+          "More inertia",
+          "Time at high current",
+          "The other motors",
+          "A 30% dip",
+          "A 20% dip",
+          "A loaded conveyor",
+          "The lowest voltage",
+          "Stalled, still drawing current",
+          "A weak motor",
+          "Two ways to go wrong",
+          "The conveyor stalls",
+          "A 15% dip"
+        ],
+        "value": 0
+      },
+      {
+        "id": "volt",
+        "kind": "control",
+        "label": "Supply voltage",
+        "min": 50,
+        "max": 100,
+        "step": 1,
+        "log": false,
+        "value": 100,
+        "shown": false,
+        "snap": [
+          70,
+          71,
+          80,
+          85
+        ]
+      },
+      {
+        "id": "inertia",
+        "kind": "control",
+        "label": "Inertia",
+        "min": 1,
+        "max": 10,
+        "step": 0.5,
+        "log": false,
+        "value": 2,
+        "shown": false,
+        "snap": [
+          2,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "load",
+        "kind": "choice",
+        "label": "Load",
+        "options": [
+          "pump",
+          "conveyor"
+        ],
+        "labels": [
+          "Pump",
+          "Loaded conveyor"
+        ],
+        "value": "pump",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Start",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The run-up"
+    ],
+    "answers": [
+      {
+        "id": "a-accel",
+        "answer": 25,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-inert",
+        "answer": 3.75,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-dip20",
+        "answer": 64,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-vmin",
+        "answer": 71,
+        "accept": [
+          70.7
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-dip15",
+        "answer": 234,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": false
+      },
+      {
+        "width": 720,
+        "ok": false
+      },
+      {
+        "width": 1040,
+        "ok": false
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

@@ -1,0 +1,1010 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption { max-width: 32rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 26rem; margin-inline: auto; touch-action: manipulation; }
+  /* The ladder: rails, wires, parts. Lit parts carry current. */
+  .scene .rail { stroke: var(--k-strong); stroke-width: 3; }
+  .scene .w { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .term.lit { stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .dot { fill: var(--k-strong); }
+  .scene .dot.lit { fill: var(--k-accent2); }
+  .scene .bar { stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }
+  .scene .bar.lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .stem { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .head { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .scene .blade { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }
+  .scene .blade.lit { stroke: var(--k-accent2); stroke-width: 3.4; }
+  .scene .bladeo { stroke: var(--k-ink); stroke-width: 7.5; stroke-linecap: round; }
+  .scene .nc { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .knob { fill: var(--k-ink); }
+  .scene .coil { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .coil.lit { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 3.5; }
+  .scene .link { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .jump { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
+  .scene .jump.lit { stroke: var(--k-accent2); stroke-width: 3.4; }
+  .scene .cutx { stroke: var(--k-warn); stroke-width: 2.4; stroke-linecap: round; }
+  .scene .tbar { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  .scene .tfill { fill: var(--k-accent); }
+  /* The power circuit. */
+  .scene .pw { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-linejoin: round; }
+  .scene .pw.lit { stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .halo { fill: none; stroke: var(--k-bg); stroke-width: 7; }
+  .scene .flash { fill: var(--k-warn); }
+  .scene .weldm { fill: var(--k-warn); }
+  .scene .lever { stroke: var(--k-ink); stroke-width: 3.2; stroke-linecap: round; }
+  .scene .pivot { fill: var(--k-ink); }
+  .scene .motor { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .scene .shaft { stroke: var(--k-ink); stroke-width: 3; }
+  .scene .fanb { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.4; stroke-linejoin: round; }
+  .scene .hub { fill: var(--k-ink); }
+  .scene .spin { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linecap: round; }
+  .scene .spinh { fill: var(--k-accent2); }
+  .scene .bbar { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  .scene .bfill { fill: var(--k-accent2); }
+  .scene .mark { stroke: var(--k-muted); stroke-width: 1.6; }
+  .scene .mark.dash { stroke-dasharray: 4 3; }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .nm { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .cl { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .pl { font: 500 13px var(--k-font); fill: var(--k-muted); }
+  .scene .mut { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .wl { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools .k-btn { flex: 1 1 6.5rem; min-height: 48px; height: auto; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; line-height: 1.25; }
+  #switches { padding-block: 6px; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 346" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="k-controls" id="switches"></div>
+    <div class="row tools" id="tools"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of the logic, not a wiring diagram, with time sped up. Lit parts carry current.</p>
+
+<script>
+  // ================= the rule: two contactors on one motor, and the ladder that drives them =================
+  const NB = ' ';
+  const HOLD = 0.6;            // how long a press from a button below the drawing lasts, in seconds
+  const DELAY = 2.2;           // the reverse timer, in sketch seconds (the fan has all but stopped by then)
+  const START = 6;             // starting current, as times full-load: the low end of six to seven
+  const S0 = 0.3;              // below this slip the current falls back towards running current
+  const ACC = 1.1;             // how fast the motor speeds the fan up or slows it, full speeds a second
+  const SRC1 = 'https://vdoc.pub/documents/marine-electrical-practice-3vmjghkekobg';
+  const SRC2 = 'https://edwartens.com/blog/star-delta-starter-explained-video';
+  const SRC3 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-6/permissive-interlock-circuits';
+  const el = (id) => document.getElementById(id);
+
+  // The starter's state. inF / inR: the armature is closed (its main tips and auxiliary contacts with it).
+  // fwd, rev, stop count presses in progress. The electrical interlock puts F's normally closed contact
+  // in rung R and R's in rung F. rewire swaps F's contact in rung R for a blocking relay driven by F's
+  // normally open contact. seq adds the lube-oil pump, whose normally open contact sits in the shared stretch.
+  function make(a) {
+    a = a || {};
+    return { elec: !!a.elec, mech: !!a.mech, weld: !!a.weld, link: !!a.link, cutNC: !!a.cutNC, cutBR: !!a.cutBR,
+      rewire: !!a.rewire, seq: !!a.seq, pumpSw: !!a.pump, delay: !!a.delay, inF: !!a.F, inR: !!a.R,
+      fwd: 0, rev: 0, stop: 0, race: 0, tmrUntil: -1e9, pumpIn: false, brIn: false, fF: false, fR: false };
+  }
+  function derive(c) {
+    c.pumpIn = c.seq && c.pumpSw;                              // the pump's own rung: its switch and its coil
+    c.brIn = c.elec && c.rewire && c.inF && !c.cutBR;          // the blocking relay: F's normally open contact feeds it
+  }
+  const shared = (c) => !(c.stop > 0) && (!c.seq || c.pumpIn); // Stop, the overload's contact, the pump's contact
+  const tmrOK = (c, t) => !c.delay || (!c.inF && t >= c.tmrUntil - 1e-9);
+  const interR = (c) => !c.elec || (c.rewire ? !c.brIn : (!c.cutNC && (!c.inF || c.link)));
+  const feedF = (c) => shared(c) && (c.fwd > 0 || c.inF) && (!c.elec || !c.inR);
+  const feedR = (c, t) => shared(c) && (c.rev > 0 || c.inR) && interR(c) && tmrOK(c, t);
+  const drive = (c) => (c.inF && !c.inR ? 1 : c.inR && !c.inF ? -1 : 0);
+  const short = (c) => c.inF && c.inR;
+  // Settle the coils. A coil that loses its path drops out at once (both together if both lose it). A coil
+  // that gains a path pulls in, one at a time: whichever is a hair faster (race) closes first, and its
+  // contacts then decide the other. The lever stops an armature closing while the other is closed.
+  // Welded tips hold F's armature closed whatever its coil does. Once both are closed, only Stop
+  // (or the pump stopping) drops them out.
+  function settle(w, loose) {
+    const c = w.c, t = w.t, wasF = c.inF;
+    for (let k = 0; k < 12; k++) {
+      derive(c);
+      // Both closed with the shared stretch whole: two lines meet. R's tips close before F has time to
+      // drop out, so the drawing holds that moment (the protection that would clear it is not drawn).
+      // A switch or fault changed (loose): any coil that has lost its path drops out, short or not.
+      if (c.inF && c.inR && shared(c) && !loose) break;
+      const fF = feedF(c), fR = feedR(c, t);
+      const dF = c.inF && !fF && !c.weld, dR = c.inR && !fR;
+      if (dF || dR) { if (dF) c.inF = false; if (dR) c.inR = false; continue; }
+      let picked = false;
+      for (const s of (c.race ? ['R', 'F'] : ['F', 'R'])) {
+        const f = s === 'F' ? fF : fR, me = s === 'F' ? c.inF : c.inR, other = s === 'F' ? c.inR : c.inF;
+        if (!me && f && !(c.mech && other)) { if (s === 'F') c.inF = true; else c.inR = true; picked = true; break; }
+      }
+      if (!picked) break;
+    }
+    derive(c);
+    c.fF = feedF(c); c.fR = feedR(c, t);
+    if (wasF && !c.inF) {
+      c.tmrUntil = t + DELAY;
+      if (c.delay) later(w, DELAY + 1e-6, () => settle(w));
+    }
+    return w;
+  }
+  // The motor's current, as times full-load, from the slip between the field and the rotor
+  // (0: running at speed; 1: standstill; 2: spinning the other way).
+  function current(slip) { return slip <= 1 ? 1 + (START - 1) * Math.min(1, slip / S0) : START + 0.4 * (slip - 1); }
+  const amps = (w) => (drive(w.c) ? current(Math.abs(drive(w.c) - w.spd)) : 0);
+
+  // ================= worlds: the starter on a screen, and what happens to it over time =================
+  function world(d) {
+    const a = (d && d.a) || {};
+    const w = { c: make(a), Q: [], t: 0, spd: a.spd || 0, fl: 0, posF: 0, posR: 0, brPos: 0, pumpPos: 0, raceNext: 0 };
+    settle(w); snapW(w);
+    return w;
+  }
+  function later(w, dt, fn, demo) { w.Q.push({ t: w.t + dt, fn, demo: !!demo }); w.Q.sort((p, q) => p.t - q.t); }
+  function queueScript(w, list) { (list || []).forEach((ev) => later(w, ev[0], () => ev[1](w), true)); }
+  function press(w, kind, hold) {
+    w.c[kind]++; settle(w);
+    later(w, hold, () => { w.c[kind] = Math.max(0, w.c[kind] - 1); settle(w); });
+  }
+  function keep(w, kind) { w.c[kind]++; settle(w); }     // pressed and held, for a still
+  function both(w, hold) {
+    w.c.race = w.raceNext; w.raceNext = 1 - w.raceNext;
+    w.c.fwd++; w.c.rev++; settle(w);
+    later(w, hold, () => { w.c.fwd = Math.max(0, w.c.fwd - 1); w.c.rev = Math.max(0, w.c.rev - 1); settle(w); });
+  }
+  function setK(w, key, v) {
+    const c = w.c;
+    c[key] = v;
+    if (key === 'rewire') { c.cutNC = false; c.cutBR = false; c.link = false; }
+    if (key === 'seq' && v) c.pumpSw = false;
+    if (key === 'weld' && v && !c.inF) c.weld = false;      // tips weld only while closed
+    settle(w, true);
+    // The timer runs from the moment F dropped out, whenever the delay is switched on.
+    if (key === 'delay' && v && !c.inF && w.t < c.tmrUntil) later(w, c.tmrUntil - w.t + 1e-6, () => settle(w));
+  }
+  const ease = (v, tgt, dt, tau) => { const e = tgt - v; return Math.abs(e) < 2e-3 ? tgt : v + e * (1 - Math.exp(-dt / tau)); };
+  function physics(w, dt) {
+    const c = w.c, d = drive(c);
+    w.posF = ease(w.posF, c.inF ? 1 : 0, dt, 0.05);
+    w.posR = ease(w.posR, c.inR ? 1 : 0, dt, 0.05);
+    w.brPos = ease(w.brPos, c.brIn ? 1 : 0, dt, 0.05);
+    w.pumpPos = ease(w.pumpPos, c.pumpIn ? 1 : 0, dt, 0.05);
+    w.fl = ease(w.fl, short(c) ? 1 : 0, dt, 0.08);
+    if (d) {
+      const e = d - w.spd;
+      if (Math.abs(e) > 0.08) w.spd += Math.sign(e) * Math.min(Math.abs(e) - 0.08, ACC * dt);
+      else w.spd = Math.abs(e) < 2e-3 ? d : w.spd + e * (1 - Math.exp(-dt / 0.12));
+    } else if (w.spd !== 0) {
+      // Nothing drives it: the fan coasts down, slowing as it goes.
+      const r = (0.15 + Math.abs(w.spd) / 1.2) * dt;
+      w.spd = Math.abs(w.spd) <= r ? 0 : w.spd - Math.sign(w.spd) * r;
+    }
+  }
+  function stepW(w, dt) {
+    w.t += dt;
+    let k = 0;
+    while (w.Q.length && w.Q[0].t <= w.t + 1e-9 && k++ < 200) w.Q.shift().fn();
+    physics(w, dt);
+  }
+  function snapW(w) {
+    const c = w.c;
+    w.posF = c.inF ? 1 : 0; w.posR = c.inR ? 1 : 0; w.brPos = c.brIn ? 1 : 0; w.pumpPos = c.pumpIn ? 1 : 0; w.fl = short(c) ? 1 : 0;
+  }
+  function settledW(w) {
+    const c = w.c;
+    return w.posF === (c.inF ? 1 : 0) && w.posR === (c.inR ? 1 : 0) && w.brPos === (c.brIn ? 1 : 0) &&
+      w.pumpPos === (c.pumpIn ? 1 : 0) && w.fl === (short(c) ? 1 : 0) && w.spd === drive(c);
+  }
+  function simTo(w, T) { let n = 0; while (w.t < T - 1e-9 && n++ < 5000) stepW(w, Math.min(0.02, T - w.t)); }
+  function finish(w) { let n = 0; while ((w.Q.length || !settledW(w)) && n++ < 3000) stepW(w, 0.02); }
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const A2 = ['The current in every winding is reversed', 'The windings peak in the opposite order, so the field turns the other way', 'The motor is fed on only two lines'];
+  const A3 = ['The motor reverses', 'The motor stops, as forward and reverse cancel out', 'L1 and L3 are joined through the contacts: a short circuit'];
+  const A5 = ['Nothing, as F\'s contact holds R out', 'F drops out and R takes over', 'R closes on top of F, and L1 meets L3'];
+  const A7 = ['It runs on forward', 'It stops', 'It reverses'];
+  const A9 = ['F\'s normally open contact, driving a blocking relay in rung R', 'F\'s normally closed contact, wired straight into rung R', 'Both, as a broken wire stops the motor either way'];
+  const A11 = ['F pulls in and starts the pump', 'F pulls in, then drops out', 'Nothing, as F\'s coil has no path until the pump runs'];
+  const A14 = ['A broken wire through F\'s contact in rung R', 'F\'s main tips have welded', 'A test link left across F\'s contact'];
+  const A15 = ['It runs on until Stop is pressed', 'The main motor stops', 'It changes to forward'];
+  const STEPS = [
+    { show: true, name: 'One motor, two contactors', a: {}, tools: ['fwd', 'rev', 'stop'], dur: 3.0,
+      script: [[0.6, (w) => press(w, 'fwd', 0.8)]],
+      text: 'One motor, two contactors. F feeds the motor straight through. R feeds it with L1 and L3 crossed over. Press Forward and F pulls in, and the fan turns forward. Press Stop, then Reverse, and R pulls in instead. Each rung latches the way you know, through its own contact.',
+      read: 'Forward pulls in F, which feeds the motor straight through. Reverse pulls in R, which crosses L1 and L3. Each rung latches through its own contact.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Still there?', a: { R: true, spd: -1 },
+      rightFb: 'Still there.',
+      task: 'Still there? R crosses L1 and L3 over. Why does the motor now turn the other way?',
+      opts: A2, want: A2[1],
+      hint: 'Every winding\'s current reverses each half-cycle anyway. What changes is the order in which they peak.',
+      hints: { [A2[0]]: 'Every winding\'s current reverses each half-cycle anyway. What changes is the order in which they peak.',
+        [A2[2]]: 'R still joins all three lines. Two of them are crossed over.' },
+      why: 'Swapping any two lines reverses the order in which the windings peak. The rotating field follows that order, so it turns the other way. The rotor follows the field.' },
+    { kind: 'pick', name: 'Reverse on top of Forward', a: { F: true, spd: 1 }, after: [[0.4, (w) => press(w, 'rev', HOLD)]],
+      task: 'F is in and the motor runs forward. Someone presses Reverse, and R pulls in too. What happens?',
+      opts: A3, want: A3[2],
+      hint: 'F is still closed. Follow L1 and L3 down to terminal U.',
+      hints: { [A3[0]]: 'F is still closed. Follow L1 and L3 down to terminal U.',
+        [A3[1]]: 'Look at the lines before the motor. What meets at terminal U?' },
+      why: 'F joins L1 to U. R joins L3 to U. With both closed, two lines meet at U with only contacts and cable between them. That is a short circuit between lines. Only the supply and the cables limit the current, so the feeder\'s protection has to clear it.' },
+    { show: true, name: 'The electrical interlock', a: { F: true, R: true, spd: 1 }, tools: ['fwd', 'rev', 'stop', 'both'], sw: ['elec'], dur: 3.4,
+      script: [[0.6, (w) => press(w, 'stop', 0.3)], [1.1, (w) => setK(w, 'elec', true)], [1.7, (w) => both(w, HOLD)]],
+      text: 'That is what the red flash marks. Stop drops both out. Then the *electrical interlock* goes on. A normally closed contact of F now sits in rung R, and one of R sits in rung F. When F pulls in, its contact in rung R opens. R\'s coil has no path while F is in. Then both buttons are pressed together. Whichever contactor closes first holds the other out. Star and delta contactors are kept apart the same way.',
+      read: 'With no interlock, R closed on top of F and L1 met L3 at U. The electrical interlock puts a normally closed contact of each contactor in the other\'s rung. So whichever closes first holds the other out.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A test link left in', a: { elec: true, link: true, F: true, spd: 1 }, after: [[0.4, (w) => press(w, 'rev', HOLD)]],
+      task: 'During a test, someone left a link across F\'s contact in rung R. The motor runs forward. Someone presses Reverse. What happens?',
+      opts: A5, want: A5[2],
+      hint: 'The link carries current round the open contact. Is R\'s coil fed?',
+      hints: { [A5[0]]: 'The link carries current round the open contact. Is R\'s coil fed?',
+        [A5[1]]: 'Nothing in rung F has opened. F stays in.' },
+      why: 'The link bypasses F\'s open contact, so R\'s coil is fed. Nothing else stops R\'s armature, so it closes on top of F.' },
+    { show: true, name: 'The mechanical interlock', a: { elec: true, link: true, F: true, spd: 1 }, tools: ['fwd', 'rev', 'stop', 'weld', 'link'], sw: ['mech', 'elec'], dur: 4.0,
+      script: [[0.5, (w) => setK(w, 'mech', true)], [1.0, (w) => press(w, 'rev', 0.7)], [2.0, (w) => setK(w, 'weld', true)], [2.5, (w) => press(w, 'stop', 0.4)],
+        [3.2, (w) => press(w, 'rev', HOLD)]],
+      stillScript: [[0.6, (w) => setK(w, 'mech', true)], [1.2, (w) => keep(w, 'rev')]],
+      text: 'The *mechanical interlock* now goes on. A lever joins the two armatures. While one is closed, the other cannot move. The link stays in, and Reverse feeds R\'s coil. But the lever holds its armature back. Next F\'s tips weld. After Stop, Reverse feeds R\'s coil again. F\'s armature stays closed, and the lever still holds R out. The contact stops the other coil being fed. The lever stops the other armature moving.',
+      read: 'The lever joins the armatures, so one cannot close while the other is closed. It holds R out even when R\'s coil is fed, or when F is stuck closed. So one failure alone does not close both.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Welded tips', a: { elec: true, mech: true, weld: true, F: true, spd: 1 }, after: [[0.4, (w) => press(w, 'stop', HOLD)]],
+      task: 'F\'s main tips have welded shut. The motor runs forward. You press Stop. What does the motor do?',
+      opts: A7, want: A7[0],
+      hint: 'Stop drops out F\'s coil. Can the coil open tips that are welded?',
+      hints: { [A7[1]]: 'Stop drops out F\'s coil. Can the coil open tips that are welded?',
+        [A7[2]]: 'Nothing has fed R\'s coil, and the lever holds R out anyway.' },
+      why: 'Stop drops out the coil, but welded tips stay closed. The motor keeps running until the supply to the starter is isolated.' },
+    { show: true, name: 'A broken wire', a: { elec: true, F: true, spd: 1 }, tools: ['fwd', 'rev', 'stop', 'cut'], sw: ['rewire'], dur: 4.6,
+      script: [[0.4, (w) => setK(w, 'cutNC', true)], [0.8, (w) => press(w, 'rev', 0.4)], [1.3, (w) => setK(w, 'rewire', true)],
+        [1.7, (w) => setK(w, 'cutBR', true)], [2.1, (w) => press(w, 'rev', 0.4)]],
+      text: 'First the wire through F\'s contact in rung R breaks. Rung R is now open for good, so Reverse does nothing. That is safe, and the next press of Reverse shows it. Then the rewire switch goes on, and the wire to the blocking relay breaks. That relay can never open rung R, so R closes on top of F. Think back to the far Stop. A broken wire should leave the safe state.',
+      read: 'A broken wire through F\'s normally closed contact leaves rung R open, so Reverse stops working. A broken wire to a blocking relay leaves rung R free, so both can close.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Which fails safe?', a: { elec: true, rewire: true, F: true, spd: 1 },
+      after: [[0.4, (w) => setK(w, 'cutBR', true)], [0.9, (w) => press(w, 'rev', HOLD)]],
+      task: 'Two ways to keep R out while F is in. In which does a broken wire leave the starter safe?',
+      opts: A9, want: A9[1],
+      hint: 'Break the wire to the relay\'s coil. Can the relay ever open rung R now?',
+      hints: { [A9[0]]: 'Break the wire to the relay\'s coil. Can the relay ever open rung R now?',
+        [A9[2]]: 'A broken wire to the blocking relay leaves R free to close on top of F.' },
+      why: 'With F\'s normally closed contact in series, a break opens rung R. That is the same as F being in. With a blocking relay, a break means the relay never blocks.' },
+    { show: true, name: 'A permissive', a: { elec: true }, tools: ['fwd', 'rev', 'stop', 'pump'], sw: ['seq'], dur: 4.0,
+      script: [[0.5, (w) => setK(w, 'seq', true)], [1.0, (w) => press(w, 'fwd', 0.5)], [1.6, (w) => setK(w, 'pumpSw', true)], [2.3, (w) => press(w, 'fwd', HOLD)]],
+      text: 'The sequence switch now goes on. A lube-oil pump gets its own rung. A normally open contact of the pump\'s contactor now sits in the shared stretch, before the two rungs split. That is a *permissive*. It is a condition that must be met first. Neither direction starts until the pump runs. If the pump stops, the main motor stops too. An interlock is the other kind. It keeps two things from happening at once.',
+      read: 'The pump\'s normally open contact sits in the shared stretch. So the main motor can start only while the pump runs, and it stops if the pump stops. A permissive makes one thing wait for another. An interlock keeps two things apart.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'The pump is off', a: { elec: true, seq: true }, after: [[0.4, (w) => press(w, 'fwd', HOLD)]],
+      task: 'The lube-oil pump is off. You press Forward. What happens?',
+      opts: A11, want: A11[2],
+      hint: 'The pump has its own rung. Rung F cannot start it.',
+      hints: { [A11[0]]: 'The pump has its own rung. Rung F cannot start it.',
+        [A11[1]]: 'With the pump\'s contact open, F\'s coil never gets a path at all.' },
+      why: 'The pump\'s normally open contact is open while the pump is off. It sits in the shared stretch, so neither coil can be fed.' },
+    { show: true, name: 'Reversing on the run', a: { elec: true, F: true, spd: 1 }, tools: ['fwd', 'rev', 'stop'], sw: ['delay'], dur: 4.0,
+      script: [[0.6, (w) => press(w, 'stop', 0.25)], [0.9, (w) => press(w, 'rev', 0.5)]],
+      stillScript: [[0, (w) => press(w, 'stop', 0.05)], [0.1, (w) => press(w, 'rev', 0.5)]], stillT: 0.3,
+      text: 'Stop, then Reverse straight away, while the fan still coasts forward. The field now turns backwards against a rotor still spinning forwards. The rotor slips past the field faster than at standstill. So the current bar jumps to starting current or more. It stays there while the motor stops the fan and runs it back up. Switch the delay on. Reverse now does nothing until the delay has run out, and by then the fan has slowed. The timer guards Reverse only.',
+      read: 'Reverse while the fan still coasts forward, and the rotor slips past the field faster than at standstill. So the motor draws starting current or more, for longer than a start. A time delay in rung R holds Reverse off until the fan has slowed.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Reversed on the run', a: { elec: true, F: true, spd: 1 }, ans: 'fan', answer: 240, decimals: 0, unit: 'A', want: '240' + NB + 'A',
+      after: [[0.4, (w) => press(w, 'stop', 0.25)], [0.7, (w) => press(w, 'rev', 0.5)]],
+      slips: [{ value: 40, hint: 'That is its running current. Starting current is six times that.' },
+        { value: 46, hint: 'Six times means multiply, not add.' }],
+      task: 'The fan\'s motor has a full-load current of 40 A. If it is reversed while the fan still coasts forward, it draws its starting current or more. Take its starting current as six times full-load. What does it draw, in amps?',
+      hint: 'Multiply the full-load current by six.',
+      why: 'Six times 40 A is 240 A. That is at least as much as a normal start. It also lasts longer, because the motor must first stop the fan.' },
+    { kind: 'pick', name: 'Reverse never works', a: { elec: true }, after: [[0.4, (w) => setK(w, 'cutNC', true)], [0.9, (w) => press(w, 'rev', HOLD)]],
+      task: 'A reversing starter\'s Forward works and Stop works. Reverse never pulls R in, even from rest. The interlock is F\'s normally closed contact in rung R. Which of these is the likeliest cause?',
+      opts: A14, want: A14[0],
+      hint: 'Welded tips would keep the motor running after Stop. Stop works here.',
+      hints: { [A14[1]]: 'Welded tips would keep the motor running after Stop. Stop works here.',
+        [A14[2]]: 'A link makes R easier to feed, not harder.' },
+      why: 'A break in rung R leaves R\'s coil with no path, so Reverse never works. That is the safe failure of a normally closed interlock.' },
+    { kind: 'pick', name: 'The pump drops out', a: { elec: true, seq: true, pump: true, R: true, spd: -1 }, after: [[0.4, (w) => setK(w, 'pumpSw', false)]],
+      task: 'The main motor has a lube-oil pump permissive and an interlocked reversing starter. It runs in reverse. The pump\'s contactor drops out. What happens?',
+      opts: A15, want: A15[1],
+      hint: 'The pump\'s contact sits in the shared stretch. When the pump stops, that contact opens.',
+      hints: { [A15[0]]: 'The pump\'s contact sits in the shared stretch. When the pump stops, that contact opens.',
+        [A15[2]]: 'Forward still needs Forward pressed, and the shared stretch is open anyway.' },
+      why: 'The pump\'s contact opens. That breaks the path to both coils. R drops out and the motor stops.' },
+  ];
+  const FINISH = 'A normally closed contact of each contactor in the other\'s rung stops the second coil being fed. The lever stops the second armature moving. So one failure alone does not close both. A normally open contact in the shared stretch is a permissive, and a time delay stops a reversal on the run. Next: why starting current matters.';
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+  const iFan = idx('Reversed on the run');
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false;
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  const UNIT_GAP = /(\d) (?=A\b)/g;
+  function write(node, s) {
+    s = String(s || '').replace(UNIT_GAP, '$1' + NB);
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'right') playAfter(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()];
+    if (d.show || finished || (d.kind === 'typed' && !solved(S[at()]))) return;
+    S[at()].why = !S[at()].why;
+  } });
+
+  // The picture's own buttons. A press from here lasts HOLD seconds, then springs back.
+  function toolShown(key) {
+    const d = STEPS[at()];
+    return !finished && !held && !!d.show && !!d.tools && d.tools.indexOf(key) >= 0;
+  }
+  function toolOn(key) {
+    const c = W.c;
+    if (!toolShown(key)) return false;
+    if (key === 'weld') return c.inF || c.weld;
+    if (key === 'cut') return c.elec;
+    if (key === 'link') return c.elec && !c.rewire;
+    if (key === 'pump') return c.seq;
+    return true;
+  }
+  const TOOL = {};
+  const tool = (key, label, fn) => {
+    TOOL[key] = K.button({ label, secondary: true, into: '#tools', press: () => { if (!toolOn(key)) return; userAct(); fn(); kick(); } });
+  };
+  tool('fwd', 'Forward', () => press(W, 'fwd', HOLD));
+  tool('rev', 'Reverse', () => press(W, 'rev', HOLD));
+  tool('stop', 'Stop', () => press(W, 'stop', HOLD));
+  tool('both', 'Press both', () => both(W, HOLD));
+  tool('weld', 'Weld F\'s tips', () => setK(W, 'weld', !W.c.weld));
+  tool('link', 'Leave a test link', () => setK(W, 'link', !W.c.link));
+  tool('cut', 'Cut the wire in rung R', () => { const k = W.c.rewire ? 'cutBR' : 'cutNC'; setK(W, k, !W.c[k]); });
+  tool('pump', 'Pump on', () => setK(W, 'pumpSw', !W.c.pumpSw));
+  // The switches: the two interlocks, the rewire, the lube-oil pump and the reverse delay.
+  const SW = {}, pushed = {};
+  [['elec', 'Electrical interlock'], ['mech', 'Mechanical interlock (lever)'], ['rewire', 'Rewire with a blocking relay'],
+    ['seq', 'Sequence: lube-oil pump first'], ['delay', 'Time delay in rung R']].forEach((s) => {
+    SW[s[0]] = K.toggle({ id: s[0], label: s[1], value: false, into: '#switches' });
+    pushed[s[0]] = false;
+  });
+  function syncSw() {
+    Object.keys(SW).forEach((id) => { const v = !!W.c[id]; if (pushed[id] !== v) { SW[id].set(v, true); pushed[id] = v; } });
+  }
+
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs the clock, the armatures, the fan and the flash =================
+  const busy = () => W.Q.length > 0 || !settledW(W);
+  const anim = K.anim({ button: false, label: 'The starter', step: (dt) => {
+    if (finished || held) return false;
+    stepW(W, Math.min(dt, 0.25));
+    render(at());
+    return busy();
+  } });
+  function kick() {
+    if (held) return;
+    if (quiet()) { finish(W); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  // Dan's own move ends a demonstration where it stands (a press already under way still springs back).
+  function userAct() { held = false; W.Q = W.Q.filter((e) => !e.demo); }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (d.after && solved(S[i])) { queueScript(W, d.after); finish(W); }
+  }
+  function playAfter(i) {
+    const d = STEPS[i];
+    if (!d.after) return;
+    anim.pause();
+    W = world(d); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration at the moment its words end on.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.stillScript || d.script);
+    if (d.stillT != null) simTo(W, d.stillT); else finish(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ================= drawing helpers =================
+  const svg = el('scene'), art = el('art');
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function S_(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; art.appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const ptsOf = (pts) => pts.map((q) => r1(q[0]) + ',' + r1(q[1])).join(' ');
+  const pl = (cls, pts) => S_('polyline', { class: cls, points: ptsOf(pts) });
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls || 'lb', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const dot = (cls, x, y, r) => S_('circle', { class: cls, cx: r1(x), cy: r1(y), r });
+  const L_ = (on) => (on ? ' lit' : '');
+
+  // ---------- the power circuit ----------
+  const LY = [12, 27, 42];                 // L1, L2, L3
+  const FX = [70, 92, 114], RX = [206, 228, 250];
+  const CT = 54, CB = 72, AY = 63;         // a main contact's two terminals, and the armature's line
+  const BY = [96, 106, 116];               // U, V, W
+  const MXc = 160, MYc = 148, MR = 14, FANX = 214;
+  const BAR0 = 174, BARK = 6, BARX = 18;   // the current bar: its zero, its scale per times full-load, its left edge
+
+  function vblade(x, pos, lit, weld) {
+    const a = (1 - pos) * 0.5, len = CB - CT, ex = x + len * Math.sin(a), ey = CB - len * Math.cos(a);
+    if (pos > 0.98) ln('bladeo', x, CB, ex, ey);
+    ln('blade' + L_(lit), x, CB, ex, ey);
+    dot('term' + L_(lit), x, CT, 2.2); dot('term' + L_(lit), x, CB, 2.2);
+    if (weld) dot('weldm', x, CT + 2, 3.4);
+  }
+  function burst(x, y, r) {
+    let d = '';
+    for (let k = 0; k < 16; k++) {
+      const a = k * Math.PI / 8, rr = k % 2 ? r * 0.45 : r;
+      d += (k ? 'L' : 'M') + r1(x + rr * Math.cos(a)) + ' ' + r1(y + rr * Math.sin(a));
+    }
+    S_('path', { class: 'flash', d: d + 'Z' });
+  }
+  function fanWord(w) {
+    const d = drive(w.c), s = w.spd;
+    if (Math.abs(s) <= 0.02) return d ? 'Fan: starting' : 'Fan: stopped';
+    if (!d) return s > 0 ? 'Fan: coasting forward' : 'Fan: coasting in reverse';
+    if (Math.sign(s) !== d) return s > 0 ? 'Fan: still turning forward' : 'Fan: still turning in reverse';
+    return s > 0 ? 'Fan: forward' : 'Fan: reverse';
+  }
+  function drawPower(w) {
+    const c = w.c, onF = w.posF > 0.98, onR = w.posR > 0.98, any = onF || onR;
+    ['L1', 'L2', 'L3'].forEach((nm, k) => { tx(14, LY[k] + 4.5, nm, 'pl', 'start'); ln('pw', 32, LY[k], 262, LY[k]); });
+    FX.concat(RX).forEach((x, k) => { ln('pw', x, LY[k % 3], x, CT); dot('dot', x, LY[k % 3], 2.6); });
+    // F: straight through to U, V and W.
+    FX.forEach((x, k) => pl('pw' + L_(onF), [[x, CB], [x, BY[k]]]));
+    // R: the middle line straight down; L1 and L3 cross over it.
+    pl('pw' + L_(onR), [[228, CB], [228, BY[1]]]);
+    const l1 = [[206, CB], [206, CB + 4], [250, CB + 16], [250, BY[2]]];
+    const l3 = [[250, CB], [250, CB + 4], [206, CB + 16], [206, BY[0]]];
+    pl('halo', l1.slice(1, 3)); pl('halo', l3.slice(1, 3));
+    pl('pw' + L_(onR), l1); pl('pw' + L_(onR), l3);
+    // The motor's three lines, U, V and W, each labelled at its end.
+    BY.forEach((y, k) => { const xe = 252 + 12 * k; ln('pw' + L_(any), 70, y, xe, y); tx(xe + 4, y + 4.5, 'UVW'[k], 'pl', 'start'); });
+    [[70, 0], [92, 1], [114, 2], [206, 0], [228, 1], [250, 2]].forEach((q) => dot('dot' + L_(any), q[0], BY[q[1]], 2.6));
+    [150, 160, 170].forEach((x, k) => {
+      const dy = Math.sqrt(MR * MR - (x - MXc) * (x - MXc));
+      ln('pw' + L_(any), x, BY[k], x, MYc - dy);
+      dot('dot' + L_(any), x, BY[k], 2.6);
+    });
+    // The two contactors: three main tips each, ganged on one armature.
+    FX.forEach((x) => vblade(x, w.posF, onF, c.weld));
+    RX.forEach((x) => vblade(x, w.posR, onR, false));
+    ln('link', 62, AY, 124, AY); ln('link', 196, AY, 258, AY);
+    const heldF = c.fF && !c.inF && c.mech && c.inR, heldR = c.fR && !c.inR && c.mech && c.inF;
+    tx(56, AY + 4.5, 'F', 'nm', 'end');
+    if (c.weld) tx(58, AY + 21, 'welded', 'wl', 'end');
+    else if (heldF) tx(58, AY + 21, 'held out', 'lb', 'end');
+    tx(264, AY + 4.5, heldR ? 'R held out' : 'R', heldR ? 'lb' : 'nm', 'start');
+    if (c.mech) {
+      const th = (w.posF - w.posR) * 0.12, L = 36;
+      ln('lever', MXc - L * Math.cos(th), AY + L * Math.sin(th), MXc + L * Math.cos(th), AY - L * Math.sin(th));
+      S_('path', { class: 'pivot', d: 'M160 ' + AY + 'l-6 9h12z' });
+      tx(MXc, AY + 23, 'Lever', 'mut');
+    }
+    // Where two lines meet through closed contacts.
+    if (w.fl > 0.02) {
+      [BY[0], BY[2]].forEach((y) => burst(132, y, 3 + 5 * w.fl));
+      const g1 = tx(119, 138, 'Short', 'wl'), g2 = tx(119, 154, 'circuit', 'wl');
+      g1.setAttribute('opacity', r1(w.fl)); g2.setAttribute('opacity', r1(w.fl));
+    }
+    // The motor, the fan on its shaft, and the arrow for the way it turns.
+    ln('shaft', MXc + MR, MYc, FANX - 3, MYc);
+    dot('motor', MXc, MYc, MR);
+    tx(MXc, MYc + 4.5, 'M', 'lb');
+    [-90, 30, 150].forEach((deg) => {
+      const a = deg * Math.PI / 180, u = [Math.cos(a), Math.sin(a)], v = [-u[1], u[0]];
+      const P = (s, t) => r1(FANX + u[0] * s + v[0] * t) + ' ' + r1(MYc + u[1] * s + v[1] * t);
+      S_('path', { class: 'fanb', d: 'M' + P(3, 0) + 'L' + P(9, 5) + 'L' + P(17, 2) + 'L' + P(17, -2) + 'L' + P(9, -5) + 'Z' });
+    });
+    dot('hub', FANX, MYc, 3.5);
+    if (Math.abs(w.spd) > 0.02) {
+      const sweep = 30 + 110 * Math.min(1, Math.abs(w.spd)), R = 22, dir = w.spd > 0 ? 1 : -1;
+      const a0 = (-90 - dir * sweep / 2) * Math.PI / 180, a1 = (-90 + dir * sweep / 2) * Math.PI / 180;
+      const p0 = [FANX + R * Math.cos(a0), MYc + R * Math.sin(a0)], p1 = [FANX + R * Math.cos(a1), MYc + R * Math.sin(a1)];
+      S_('path', { class: 'spin', d: 'M' + r1(p0[0]) + ' ' + r1(p0[1]) + 'A' + R + ' ' + R + ' 0 0 ' + (dir > 0 ? 1 : 0) + ' ' + r1(p1[0]) + ' ' + r1(p1[1]) });
+      const tg = [-Math.sin(a1) * dir, Math.cos(a1) * dir], nr = [Math.cos(a1), Math.sin(a1)];
+      const tip = [p1[0] + tg[0] * 6, p1[1] + tg[1] * 6];
+      S_('path', { class: 'spinh', d: 'M' + r1(tip[0]) + ' ' + r1(tip[1]) + 'L' + r1(p1[0] + nr[0] * 4) + ' ' + r1(p1[1] + nr[1] * 4) + 'L' + r1(p1[0] - nr[0] * 4) + ' ' + r1(p1[1] - nr[1] * 4) + 'Z' });
+    }
+    tx(FANX, 186, fanWord(w), 'lb');
+    // The current bar: a running mark and a starting mark, no figures.
+    tx(14, 126, 'Current', 'lb', 'start');
+    S_('rect', { class: 'bbar', x: BARX, y: BAR0 - 7 * BARK, width: 10, height: 7 * BARK });
+    const h = Math.min(amps(w), 7) * BARK;
+    if (h > 0.3) S_('rect', { class: 'bfill', x: BARX, y: r1(BAR0 - h), width: 10, height: r1(h) });
+    ln('mark', BARX - 3, BAR0 - BARK, BARX + 13, BAR0 - BARK);
+    ln('mark dash', BARX - 3, BAR0 - START * BARK, BARX + 13, BAR0 - START * BARK);
+    tx(BARX + 16, BAR0 - BARK + 4.5, 'running', 'mut', 'start');
+    tx(BARX + 16, BAR0 - START * BARK + 4.5, 'starting', 'mut', 'start');
+  }
+
+  // ---------- the ladder ----------
+  const X0 = 14, X1 = 326, H = 9, BH = 22;
+  const YF = 230, YR = 304, YX = 370;
+  const XST = 32, XOL = 62, XPU = 98, XSP = 118, GA = 136, GB = 178, GC = 157, XI = 206, XT = 246, XC = 290;
+  function hcontact(x, y, pos, lit, nc) {
+    const a = (1 - pos) * 0.5, ex = x - H + 2 * H * Math.cos(a), ey = y - 2 * H * Math.sin(a);
+    if (pos > 0.98) ln('bladeo', x - H, y, ex, ey);
+    ln('blade' + L_(lit), x - H, y, ex, ey);
+    if (nc) ln('nc', x + H, y, x + H, y - 7);
+    dot('term' + L_(lit), x - H, y, 2.2); dot('term' + L_(lit), x + H, y, 2.2);
+  }
+  function pbutton(x, y, pressed, nc, lit) {
+    dot('term' + L_(lit), x - H, y, 2.2); dot('term' + L_(lit), x + H, y, 2.2);
+    const by = nc ? (pressed ? y + 10 : y + 3.2) : (pressed ? y - 3.2 : y - 9);
+    ln('bar' + L_(lit), x - H - 2, by, x + H + 2, by);
+    const top = by - (nc ? 20 : 12);
+    ln('stem', x, by, x, top); ln('head', x - 6, top, x + 6, top);
+  }
+  function coil(x, y, lit, letter) { dot('coil' + L_(lit), x, y, 11); if (letter) tx(x, y + 4.5, letter, 'cl'); }
+  function cutWire(x1, x2, y, lit) {
+    const m = (x1 + x2) / 2;
+    ln('w' + L_(lit), x1, y, m - 5, y); ln('w', m + 5, y, x2, y);
+    [m - 5, m + 5].forEach((x) => ln('cutx', x - 2.5, y - 4, x + 2.5, y + 4));
+  }
+  // A coil and its two branches: a push button with the coil's own latching contact across it.
+  function group(y, pressed, latchPos, litBtn, litLatch) {
+    const y2 = y + BH;
+    ln('w' + L_(litLatch), GA, y, GA, y2); ln('w' + L_(litLatch), GB, y, GB, y2);
+    ln('w' + L_(litBtn), GA, y, GC - H, y); ln('w' + L_(litBtn), GC + H, y, GB, y);
+    ln('w' + L_(litLatch), GA, y2, GC - H, y2); ln('w' + L_(litLatch), GC + H, y2, GB, y2);
+    pbutton(GC, y, pressed, false, litBtn);
+    hcontact(GC, y2, latchPos, litLatch, false);
+    dot('dot' + L_(litBtn || litLatch), GA, y, 2.8); dot('dot' + L_(litBtn || litLatch), GB, y, 2.8);
+  }
+  function litOf(c) {
+    const closedR = c.rewire ? !c.brIn : !c.inF;
+    return { F: c.fF, R: c.fR, shared: c.fF || c.fR, fBtn: c.fF && c.fwd > 0, fLatch: c.fF && c.inF,
+      rBtn: c.fR && c.rev > 0, rLatch: c.fR && c.inR, rContact: c.fR && c.elec && closedR,
+      rLink: c.fR && c.elec && !c.rewire && c.link, br: c.brIn, pump: c.pumpIn };
+  }
+  function drawLadder(w) {
+    const c = w.c, L = litOf(c), extra = c.elec && c.rewire ? 'relay' : c.seq ? 'pump' : null;
+    const yEnd = (extra ? YX : YR + BH) + 8;
+    const lowLit = L.br || L.pump ? YX : L.R ? YR : L.shared ? YF : 0;
+    [X0, X1].forEach((x) => {
+      ln('rail', x, YF - 16, x, yEnd);
+      if (lowLit) ln('rail lit', x, YF - 16, x, lowLit);
+    });
+    // The shared stretch: Stop, the overload's contact and, with the sequence switch, the pump's contact.
+    ln('w' + L_(L.shared), X0, YF, XST - H, YF);
+    pbutton(XST, YF, c.stop > 0, true, L.shared);
+    ln('w' + L_(L.shared), XST + H, YF, XOL - H, YF);
+    hcontact(XOL, YF, 1, L.shared, true);
+    if (c.seq) {
+      ln('w' + L_(L.shared), XOL + H, YF, XPU - H, YF);
+      hcontact(XPU, YF, w.pumpPos, L.shared, false);
+      ln('w' + L_(L.shared), XPU + H, YF, XSP, YF);
+    } else ln('w' + L_(L.shared), XOL + H, YF, XSP, YF);
+    dot('dot' + L_(L.shared), XSP, YF, 2.8);
+    // Rung F.
+    ln('w' + L_(L.F), XSP, YF, GA, YF);
+    group(YF, c.fwd > 0, w.posF, L.fBtn, L.fLatch);
+    if (c.elec) {
+      ln('w' + L_(L.F), GB, YF, XI - H, YF);
+      hcontact(XI, YF, 1 - w.posR, L.F, true);
+      ln('w' + L_(L.F), XI + H, YF, XC - 11, YF);
+    } else ln('w' + L_(L.F), GB, YF, XC - 11, YF);
+    coil(XC, YF, c.fF, 'F');
+    ln('w' + L_(L.F), XC + 11, YF, X1, YF);
+    pl('link', [[XC, YF + 11], [XC, YF + 34], [GC, YF + 34], [GC, YF + BH + 4]]);
+    // Rung R.
+    pl('w' + L_(L.R), [[XSP, YF], [XSP, YR], [GA, YR]]);
+    group(YR, c.rev > 0, w.posR, L.rBtn, L.rLatch);
+    let x = GB;
+    if (c.elec) {
+      ln('w' + L_(L.R), GB, YR, XI - H, YR);
+      hcontact(XI, YR, c.rewire ? 1 - w.brPos : 1 - w.posF, L.rContact, true);
+      if (c.link && !c.rewire) S_('path', { class: 'jump' + L_(L.rLink), d: 'M' + (XI - H) + ' ' + YR + 'C' + (XI - H) + ' ' + (YR + 14) + ' ' + (XI + H) + ' ' + (YR + 14) + ' ' + (XI + H) + ' ' + YR });
+      x = XI + H;
+    }
+    const xNext = c.delay ? XT - H : XC - 11;
+    if (c.elec && !c.rewire && c.cutNC) cutWire(x, xNext, YR, L.R); else ln('w' + L_(L.R), x, YR, xNext, YR);
+    if (c.delay) {
+      hcontact(XT, YR, tmrOK(c, w.t) ? 1 : 0, L.R, false);
+      ln('w' + L_(L.R), XT + H, YR, XC - 11, YR);
+      const frac = c.inF ? 0 : K.clamp(1 - (c.tmrUntil - w.t) / DELAY, 0, 1);
+      S_('rect', { class: 'tbar', x: XT - H, y: YR + 8, width: 2 * H, height: 4 });
+      if (frac > 0.02) S_('rect', { class: 'tfill', x: XT - H, y: YR + 8, width: r1(2 * H * frac), height: 4 });
+    }
+    coil(XC, YR, c.fR, 'R');
+    ln('w' + L_(L.R), XC + 11, YR, X1, YR);
+    pl('link', [[XC, YR + 11], [XC, YR + 34], [GC, YR + 34], [GC, YR + BH + 4]]);
+    // The extra rung: the blocking relay, or the lube-oil pump.
+    if (extra === 'relay') {
+      ln('w' + L_(L.br), X0, YX, 60 - H, YX);
+      hcontact(60, YX, w.posF, L.br, false);
+      if (c.cutBR) cutWire(60 + H, XC - 11, YX, false); else ln('w' + L_(L.br), 60 + H, YX, XC - 11, YX);
+      coil(XC, YX, L.br, '');
+      ln('w' + L_(L.br), XC + 11, YX, X1, YX);
+      tx(60, YX + 24, 'F');
+      tx(XC, YX + 26, 'Relay', 'lb');
+    } else if (extra === 'pump') {
+      ln('w' + L_(L.pump), X0, YX, 60 - H, YX);
+      const pos = c.pumpSw ? 1 : 0, a = (1 - pos) * 0.5, ex = 60 - H + 2 * H * Math.cos(a), ey = YX - 2 * H * Math.sin(a);
+      if (pos > 0.98) ln('bladeo', 60 - H, YX, ex, ey);
+      ln('blade' + L_(L.pump), 60 - H, YX, ex, ey);
+      const mx = (60 - H + ex) / 2, my = (YX + ey) / 2;
+      ln('stem', mx, my, mx, my - 9); dot('knob', mx, my - 9, 3.2);
+      dot('term' + L_(L.pump), 60 - H, YX, 2.2); dot('term' + L_(L.pump), 60 + H, YX, 2.2);
+      ln('w' + L_(L.pump), 60 + H, YX, XC - 11, YX);
+      coil(XC, YX, L.pump, 'P');
+      ln('w' + L_(L.pump), XC + 11, YX, X1, YX);
+      tx(62, YX + 26, 'Pump switch: ' + (c.pumpSw ? 'On' : 'Off'), 'lb');
+      tx(XC, YX + 26, 'Pump', 'lb');
+    }
+    // Labels: names above the rungs, the overload's below its contact.
+    tx(XST, YF - 25, 'Stop');
+    if (c.seq) tx(XPU, YF - 25, 'Pump');
+    tx(GC, YF - 25, 'Forward');
+    if (c.elec) tx(XI, YF - 25, 'R');
+    tx(XOL, YF + 22, 'Overload');
+    tx(GC, YR - 25, 'Reverse');
+    if (c.elec) tx(XI, YR - 25, c.rewire ? 'Relay' : 'F');
+    if (c.delay) tx(XT, YR - 25, 'Timer');
+    if (c.elec && c.link && !c.rewire) tx(188, YR + 28, 'Test link', 'lb', 'start');
+    return extra ? YX + 32 : YR + BH + 20;
+  }
+
+  // ================= what is on screen, in words =================
+  function sayNow() {
+    const c = W.c, d = drive(c), s = W.spd;
+    const tm = c.delay && !c.inF && W.t < c.tmrUntil;
+    if (short(c)) return 'F and R are both closed. L1 reaches U through F and L3 reaches U through R, so two lines meet through the contacts: a short circuit. Stop drops both out.';
+    if (c.stop > 0) return c.weld ? 'Stop is held open, so F\'s coil has no path. But F\'s tips are welded, so they stay closed and the motor runs on.' : 'Stop is held open, so neither coil has a path.';
+    if (c.fwd > 0 && c.rev > 0 && (c.inF || c.inR)) {
+      const f = c.inF ? 'F' : 'R', o = c.inF ? 'R' : 'F';
+      return 'Both buttons are pressed. ' + f + ' closed a moment first, so ' + (c.elec ? 'its contact in rung ' + o + ' opened, and ' + o + '\'s coil has no path.' : 'the lever holds ' + o + '\'s armature back.');
+    }
+    if (c.fR && !c.inR && c.mech && c.inF) return 'R\'s coil is fed, but the lever holds its armature back while F is closed. The motor runs on forward.';
+    if (c.fF && !c.inF && c.mech && c.inR) return 'F\'s coil is fed, but the lever holds its armature back while R is closed.';
+    if (c.rev > 0 && !c.fR) {
+      if (c.seq && !c.pumpIn) return 'Reverse is pressed, but the pump\'s contact is open, so neither coil has a path.';
+      if (c.elec && !c.rewire && c.cutNC) return 'Reverse is pressed, but the cut wire leaves rung R open, so R\'s coil has no path.';
+      if (c.elec && c.rewire && c.brIn) return 'Reverse is pressed, but the relay\'s contact holds rung R open while F is in.';
+      if (c.elec && c.inF) return 'Reverse is pressed, but F\'s contact in rung R is open, so R\'s coil has no path.';
+      if (tm) return 'Reverse is pressed, but the timer\'s contact is still open. It closes once the delay has run out.';
+    }
+    if (c.fwd > 0 && !c.fF) {
+      if (c.seq && !c.pumpIn) return 'Forward is pressed, but the pump\'s contact is open, so neither coil has a path.';
+      if (c.elec && c.inR) return 'Forward is pressed, but R\'s contact in rung F is open, so F\'s coil has no path.';
+    }
+    if (d && Math.abs(s) > 0.03 && Math.sign(s) === -d) return (d < 0 ? 'R is in while the fan still turns forward.' : 'F is in while the fan still turns in reverse.') + ' The rotor slips past the field faster than at standstill, so the current is at its starting level or more.';
+    if (d && Math.abs(d - s) > 0.05) return 'The motor is running the fan up to speed, so it draws far more than its running current until it nears full speed.';
+    if (d) {
+      if (c.weld) return 'F\'s tips are welded shut, so the motor runs on forward. Stop can drop out the coil, but it cannot open the tips.';
+      let t = d > 0 ? 'F is in, so the motor runs forward.' : 'R is in, so the motor runs in reverse.';
+      if (c.elec && c.rewire && d > 0) t += c.cutBR ? ' The relay\'s wire is cut, so the relay never opens rung R. R is free to close on top of F.' : ' F\'s normally open contact feeds the relay, and the relay\'s contact holds rung R open.';
+      else if (c.elec && c.link && !c.rewire && d > 0) t += ' The test link carries current round F\'s open contact, so nothing holds rung R open.';
+      else if (c.elec && c.cutNC && !c.rewire) t += ' The cut wire leaves rung R open for good.';
+      else if (c.elec) t += d > 0 ? ' F\'s contact in rung R is open, so R\'s coil has no path.' : ' R\'s contact in rung F is open, so F\'s coil has no path.';
+      else t += ' Its own latching contact keeps its coil fed.';
+      if (c.seq) t += ' The pump runs, so its contact keeps the shared stretch whole.';
+      return t;
+    }
+    if (Math.abs(s) > 0.02) return 'Nothing feeds the motor, so the fan coasts ' + (s > 0 ? 'forward' : 'in reverse') + ', slowing as it goes.' + (tm ? ' The timer is running, so rung R stays open until the delay has run out.' : '');
+    if (c.seq && !c.pumpIn) return 'The pump is off, so its contact holds the shared stretch open. Neither coil can be fed.';
+    if (c.elec && c.cutNC && !c.rewire) return 'The cut wire leaves rung R open. Reverse can never pull R in now.';
+    if (tm) return 'The fan has stopped. The timer is still running, so rung R stays open until the delay has run out.';
+    return 'Both contactors are out and the fan is still.' + (c.seq ? ' The pump runs, so Forward or Reverse can start the motor.' : '');
+  }
+  function ariaNow() {
+    const c = W.c;
+    let s = 'A reversing starter. Above, the power circuit: L1, L2 and L3 feed contactor F straight through and contactor R with L1 and L3 crossed, both on to the motor and its fan. ';
+    s += 'F is ' + (c.inF ? 'closed' : 'open') + ' and R is ' + (c.inR ? 'closed' : 'open') + '. ';
+    if (c.mech) s += 'A lever joins the two armatures. ';
+    s += 'Below, the ladder: Stop and the overload\'s contact' + (c.seq ? ' and the pump\'s contact' : '') + ' in a shared stretch, then rung F with Forward and rung R with Reverse';
+    s += c.elec ? ', each with the other contactor\'s normally closed contact. ' : '. ';
+    return s + fanWord(W) + '. ' + sayNow();
+  }
+
+  // ================= one paint =================
+  function paint(i) {
+    art.textContent = '';
+    drawPower(W);
+    const h = drawLadder(W);
+    svg.setAttribute('viewBox', '0 0 340 ' + Math.round(h));
+    svg.setAttribute('aria-label', ariaNow());
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st), c = W.c;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    // The switches and the picture's own buttons.
+    const swOn = !finished && !held && !!d.show && !!d.sw && d.sw.length > 0;
+    el('switches').hidden = !swOn;
+    Object.keys(SW).forEach((id) => { SW[id].el.hidden = !(d.sw && d.sw.indexOf(id) >= 0); });
+    let any = false;
+    Object.keys(TOOL).forEach((k) => { const vis = toolShown(k); TOOL[k].el.hidden = !vis; TOOL[k].el.disabled = !(vis && toolOn(k)); any = any || vis; });
+    el('tools').hidden = !any;
+    setL(TOOL.weld, c.weld ? 'Free F\'s tips' : 'Weld F\'s tips');
+    setL(TOOL.link, c.link ? 'Remove the link' : 'Leave a test link');
+    setL(TOOL.cut, c.rewire ? (c.cutBR ? 'Mend the relay\'s wire' : 'Cut the relay\'s wire') : (c.cutNC ? 'Mend the wire in rung R' : 'Cut the wire in rung R'));
+    setL(TOOL.pump, c.pumpSw ? 'Pump off' : 'Pump on');
+    replayBtn.el.hidden = !d.show || held || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const say = el('say'), sayText = d.show && !held && !finished ? sayNow() : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = d.rightFb || 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = d.kind === 'typed' && !sol;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { syncSw(); layout(i); paint(i); }
+
+  K.update((p) => {
+    const i = at(), d = STEPS[i];
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    Object.keys(SW).forEach((id) => {
+      if (!!p[id] === pushed[id]) return;
+      if (d.show && d.sw && d.sw.indexOf(id) >= 0 && !finished && !held) { userAct(); setK(W, id, !!p[id]); pushed[id] = !!p[id]; }
+      else SW[id].set(pushed[id], true);
+    });
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet() && !held) finish(W);
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  // Run a world from a starting state through a list of events to rest; report whether F and R were ever in together.
+  function run(a, list) {
+    const w = world({ a });
+    queueScript(w, list);
+    let together = false, n = 0;
+    while ((w.Q.length || !settledW(w)) && n++ < 3000) { stepW(w, 0.02); if (w.c.inF && w.c.inR) together = true; }
+    w.together = together;
+    return w;
+  }
+  const endOf = (name, which) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, which === 'after' ? d.after : d.script); finish(w); return w; };
+
+  K.check('A normally closed contact of each contactor in series with the other\'s coil means the two can never be in together: from rest, from either direction, one after the other or both pressed at once', () => {
+    const a = run({ elec: true }, [[0, (w) => both(w, 0.5)], [1, (w) => press(w, 'stop', 0.2)], [1.5, (w) => both(w, 0.5)]]);
+    const b = run({ elec: true, F: true, spd: 1 }, [[0.2, (w) => press(w, 'rev', 0.5)]]);
+    const c = run({ elec: true, R: true, spd: -1 }, [[0.2, (w) => press(w, 'fwd', 0.5)]]);
+    const d = run({ elec: true }, [[0, (w) => press(w, 'fwd', 0.3)], [0.5, (w) => press(w, 'rev', 0.3)]]);
+    return !a.together && a.c.inR && !a.c.inF && !b.together && b.c.inF && !c.together && c.c.inR && !d.together && d.c.inF;
+  }, { source: SRC2 });
+  K.check('A lever joining the two armatures physically prevents both closing at once: with the lever alone, both buttons, Reverse while F runs, or welded tips and Stop, R is never in with F', () => {
+    const w = world({ a: { mech: true, F: true, spd: 1 } });
+    press(w, 'rev', 0.5);
+    const heldNow = w.c.fR && !w.c.inR && w.c.inF;
+    const a = run({ mech: true }, [[0, (x) => both(x, 0.5)]]);
+    const b = run({ mech: true, F: true, spd: 1 }, [[0.2, (x) => press(x, 'rev', 0.5)]]);
+    const c = run({ mech: true, weld: true, F: true, spd: 1 }, [[0.2, (x) => press(x, 'stop', 0.3)], [0.8, (x) => press(x, 'rev', 0.5)]]);
+    return heldNow && !a.together && a.c.inF && !b.together && b.c.inF && !c.together && c.c.inF;
+  }, { source: SRC3 });
+  K.check('With no interlock, Reverse while F is in closes R on top of F: L1 and L3 meet at U, and the motor is driven neither way', () => {
+    const w = run({ F: true, spd: 1 }, [[0.2, (x) => press(x, 'rev', 0.5)]]);
+    return w.c.inF && w.c.inR && short(w.c) && drive(w.c) === 0;
+  });
+  K.check('A test link across F\'s contact in rung R lets R close on top of F. Add the lever and R\'s coil is fed but its armature stays out', () => {
+    const a = run({ elec: true, link: true, F: true, spd: 1 }, [[0.2, (x) => press(x, 'rev', 0.5)]]);
+    const w = world({ a: { elec: true, mech: true, link: true, F: true, spd: 1 } });
+    press(w, 'rev', 0.5);
+    return a.together && w.c.fR && !w.c.inR && w.c.inF;
+  });
+  K.check('Welded tips: Stop drops out F\'s coil, but the armature stays closed and the motor runs on forward', () => {
+    const w = world({ a: { elec: true, mech: true, weld: true, F: true, spd: 1 } });
+    press(w, 'stop', 0.5);
+    const during = !w.c.fF && w.c.inF && drive(w.c) === 1;
+    finish(w);
+    return during && w.c.inF && w.spd === 1;
+  });
+  K.check('A broken wire through F\'s normally closed contact: Reverse never pulls R in, even from rest, while Forward and Stop still work. A broken wire to the blocking relay lets R close on top of F', () => {
+    const a = run({ elec: true, cutNC: true }, [[0, (x) => press(x, 'rev', 0.3)]]);
+    const b = run({ elec: true, cutNC: true }, [[0, (x) => press(x, 'fwd', 0.3)]]);
+    const c = run({ elec: true, cutNC: true, F: true, spd: 1 }, [[0, (x) => press(x, 'stop', 0.3)]]);
+    const d = run({ elec: true, rewire: true, F: true, spd: 1 }, [[0, (x) => press(x, 'rev', 0.3)]]);
+    const e = run({ elec: true, rewire: true, cutBR: true, F: true, spd: 1 }, [[0, (x) => press(x, 'rev', 0.3)]]);
+    return !a.c.inR && b.c.inF && !c.c.inF && !d.together && e.together;
+  });
+  K.check('With the pump\'s normally open contact in the shared stretch, Forward does nothing while the pump is off, works once it runs, and the motor stops when the pump drops out', () => {
+    const a = run({ elec: true, seq: true }, [[0, (x) => press(x, 'fwd', 0.3)]]);
+    const b = run({ elec: true, seq: true, pump: true }, [[0, (x) => press(x, 'fwd', 0.3)]]);
+    const c = run({ elec: true, seq: true, pump: true, R: true, spd: -1 }, [[0.2, (x) => setK(x, 'pumpSw', false)]]);
+    return !a.c.inF && b.c.inF && !c.c.inR && c.spd === 0;
+  });
+  K.check('With the delay, Reverse straight after Stop does nothing. Once the delay has run out, Reverse pulls R in, and by then the fan has all but stopped', () => {
+    const w = world({ a: { elec: true, delay: true, F: true, spd: 1 } });
+    press(w, 'stop', 0.1); simTo(w, 0.2);
+    press(w, 'rev', 0.3); const early = w.c.inR;
+    simTo(w, DELAY + 0.3);
+    const slow = Math.abs(w.spd) < 0.05;
+    press(w, 'rev', 0.3);
+    return !early && w.c.inR && slow;
+  });
+  K.check('Reversed while the fan still coasts forward, the motor draws its starting current or more, and for longer than a start from rest', () => {
+    const time6 = (a, list) => {
+      const w = world({ a }); queueScript(w, list);
+      let t6 = 0, peak = 0, n = 0;
+      while ((w.Q.length || !settledW(w)) && n++ < 3000) { stepW(w, 0.02); const I = amps(w); peak = Math.max(peak, I); if (I >= START - 1e-9) t6 += 0.02; }
+      return { t6, peak };
+    };
+    const st = time6({ elec: true }, [[0, (x) => press(x, 'fwd', 0.3)]]);
+    const pg = time6({ elec: true, F: true, spd: 1 }, [[0, (x) => press(x, 'stop', 0.05)], [0.1, (x) => press(x, 'rev', 0.3)]]);
+    return K.near(st.peak, START, 1e-9) && pg.peak > START && pg.t6 > st.t6 + 0.2 && K.near(current(1), START, 1e-9) && K.near(current(0), 1, 1e-9);
+  });
+  K.check('Started direct on line, a motor draws between six and seven times its full-load current at first: the starting mark sits at six times the running mark, the low end', () =>
+    START === 6 && K.near(current(1) / current(0), 6, 1e-9) && START >= 6 && START <= 7, { source: SRC1 });
+  K.check('The typed answer is worked from the example: 6 × 40 = 240 A, with slips of 40 A, the running current, and 40 + 6 = 46 A', () => {
+    const d = STEPS[iFan];
+    return d.answer === 6 * 40 && d.answer === 240 && d.slips.length === 2 && d.slips[0].value === 40 && d.slips[1].value === 40 + 6 && d.want === '240' + NB + 'A';
+  });
+  K.check('Every demonstration ends 3 to 5 s after its screen opens, on the state its words end on, and each puzzle\'s picture ends on its answer', () => {
+    const timed = STEPS.every((d) => {
+      if (!d.show) return true;
+      const w = world(d); queueScript(w, d.script); finish(w);
+      return d.dur >= 3 && d.dur <= 5 && w.t <= d.dur + 1e-9;
+    });
+    const s1 = endOf('One motor, two contactors').c, s4 = endOf('The electrical interlock').c, s6 = endOf('The mechanical interlock').c;
+    const s8 = endOf('A broken wire').c, s10 = endOf('A permissive').c, s12 = endOf('Reversing on the run');
+    const ends = s1.inF && !s1.inR && s4.elec && s4.inF && !s4.inR && s6.mech && s6.weld && s6.inF && !s6.inR &&
+      s8.rewire && s8.cutBR && short(s8) && s10.seq && s10.pumpIn && s10.inF && s12.c.inR && s12.spd === -1;
+    const a3 = endOf('Reverse on top of Forward', 'after').c, a5 = endOf('A test link left in', 'after').c, a7 = endOf('Welded tips', 'after');
+    const a9 = endOf('Which fails safe?', 'after').c, a11 = endOf('The pump is off', 'after').c, a13 = endOf('Reversed on the run', 'after');
+    const a14 = endOf('Reverse never works', 'after').c, a15 = endOf('The pump drops out', 'after');
+    const outs = short(a3) && short(a5) && a7.c.inF && a7.spd === 1 && short(a9) && !a11.inF && a13.c.inR && a13.spd === -1 &&
+      !a14.inR && !a15.c.inR && a15.spd === 0 &&
+      STEPS[idx('Still there?')].want === A2[1] && STEPS[idx('Reverse on top of Forward')].want === A3[2] &&
+      STEPS[idx('A test link left in')].want === A5[2] && STEPS[idx('Welded tips')].want === A7[0] && STEPS[idx('Which fails safe?')].want === A9[1] &&
+      STEPS[idx('The pump is off')].want === A11[2] && STEPS[idx('Reverse never works')].want === A14[0] && STEPS[idx('The pump drops out')].want === A15[1];
+    return timed && ends && outs;
+  });
+
+  K.ready();
+</script>

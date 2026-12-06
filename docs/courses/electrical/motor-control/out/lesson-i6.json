@@ -1,0 +1,828 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T04:25:06.470Z",
+ "startedAt": "2026-12-06T04:25:06.470Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i6",
+  "title": "Overload: heat, not current",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the winding's trace climb past the red insulation line while the relay's dashed trace stays level, because the current has not changed, when you block the cooling fan at rated current.",
+   "title": "The heat store",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 15,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "There are sixteen small screens, all on one picture. On the left is the winding as a tank of heat, as in Heat and fluids lesson 2. A tap fills it with copper heat. A drain empties it through the motor's cooling, drawn as a fan. Beside it is the relay's own small tank. The same current fills it. On the right is a graph of both against time. The winding's level is a solid trace, shown as a share of its limit. The limit is a red insulation line at 100%. The relay's level is a dashed trace, shown as a share of its trip point. So the relay trips when its dashed trace reaches the same line. A dotted trace shows the thermistor when one is fitted. It all sketches the example 30 kW motor from lesson 3. That motor draws 50 A at full load.\n\nThe rules behind it are these. The load is the current as a multiple of the rated current. Copper heat goes as the current squared, so the heat in is the load squared. Heat out grows with how hot the winding is. So the winding settles where the two balance, at 0.8 × load² of its limit. At rated current that is 80%, an example value. So the line is the steady level at 1.12 times rated current. The winding gets there along Newton's curve. Its time constant is 30 minutes, also an example value. Blocking the fan halves the cooling. That doubles the steady rise. It doubles the time constant too, since that is the heat capacity times the thermal resistance.\n\nThe relay's tank follows the same rule, 0.8 × load². It has no fan to block, since it knows only the current. The trip class sets its time constant. From cold at 7.2 times the setting, the tank reaches its trip point in the class's number of seconds. That gives a time constant of 410 s for class 10, 819 s for class 20 and 1229 s for class 30. Class 10A has the same 10 s limit as class 10, so it is drawn the same. The smaller tank fills faster. So on an overload, the dashed trace reaches the line first. When it does, the relay trips and the current stops. Both tanks then drain, each with its own time constant. Reset works only once the dashed trace is back below 80%. A dotted reset line at 80% runs from the trip onward. The thermistor follows the winding's level with a 20 s lag. That is an example time constant for the heat to reach the sensor. It trips when its reading reaches the line.\n\nThe picture has a Load slider. It runs from 1.0 to 7.2 times rated in steps of 0.05, and opens at 1.0. A Trip class choice of 10A, 10, 20 or 30 opens on 10. A Protection choice of none, relay, thermistor or both opens on none. Two switches, Fan blocked and Rotor locked, both open off. A locked rotor draws 6 times rated, 300 A. There are three buttons. Start heavy fan draws 6 times rated for a 20 s run-up, then rated current. Reset resets the relay. Cold empties both tanks. While you hold the Load slider, the clock waits. The run starts when you let go. Otherwise, each screen opens with the motor long run at rated current and both tanks settled. The clock runs fast on long runs. The time axis rescales from seconds to hours. Readouts show the winding's level, the relay's level and the time. A short line under the picture says what is happening. A red banner names what tripped. On a phone, the readouts and buttons wrap onto two rows. No word ever splits.\n\nScreen 1, do, a typed answer. “Remember the winding as a heat store. Say its time constant is 30 minutes. You start it on a steady load. After how many minutes has it nearly settled?” Answer: 150 min. Slips: 30 min, hint “That is one time constant. It is only 63% of the way there.”; 90 min, hint “Three time constants get it 95% of the way. Settling takes about five.”. Why: “It takes about five time constants to settle within 1%. 5 × 30 = 150 min. A start that lasts seconds barely touches a store this slow.”\n\nScreen 2, show. The words: “The tap fills the winding with copper heat. That heat goes as the current squared. The fan drains heat faster the hotter the winding gets. So the winding settles where the two balance. At rated current, it settles at 80% of its line. Drag the load to 1.2 times. The heat in becomes 1.2 × 1.2 = 1.44 times. So the winding heads for 115%, past the line. Past it, the insulation's life roughly halves for each 10 °C hotter.” Read: “At 1.2 times rated current, the heat in is 1.44 times. So the winding creeps past its line in 25 minutes.” Still: load 1.2, no protection, 40 minutes on, the solid trace past the line.\n\nScreen 3, do, a typed answer. “The load is 1.1 times rated. Where does the winding settle, as a % of its limit?” Answer: 97 %. Also accepted: 96.8 %. Slips: 88 %, hint “That scales the heat with the current. But heat goes as the current squared, and 1.1 × 1.1 = 1.21.”; 121 %, hint “That is the heat in. At rated current, the winding settles at 80%. So take 1.21 times that.”. Why: “1.1 × 1.1 = 1.21 times the heat. 0.8 × 1.21 = 0.968, so 97%. In this example, it sits just under the line even though the current is 10% over.”\n\nScreen 4, show. The words: “A thermal overload relay passes the motor current through bimetal strips. The current heats them, so they bend and trip a contact. So the relay is a small heat store of its own. The same current squared fills it. Its dashed trace is that store. Set it to the motor's rated current. At 1.05 times, its trace settles at 88%, so it does not trip. At 1.2 times, it trips in 5.7 minutes, with the winding at 86%.” Read: “At 1.2 times rated, the relay reaches its trip point in 5.7 minutes, before the winding reaches its line.” Still: relay, class 10, load 1.2, tripped at 5.7 minutes.\n\nScreen 5, do, a typed answer. “An example plate reads 440 V delta, 50 A, and 760 V star, 29 A. Your board is 440 V. What current do you set the relay to, in A?” Answer: 50 A. Slips: 29 A, hint “That is the star current, for a 760 V supply. On a 440 V board, this motor runs in delta.”; 60 A, hint “That adds 20%. Set the rated current. The relay already trips a little above it.”. Why: “The plate gives 440 V for delta. So on a 440 V board the motor runs in delta, and you set 50 A. It must not trip at 1.05 × 50 = 52.5 A. It must trip within 2 hours at 1.2 × 50 = 60 A.”\n\nScreen 6, show. The words: “The trip class says how fast the relay's store fills. Its number is the most seconds it may take to trip from cold at 7.2 times its setting. For the 50 A motor, that test current is 360 A. Press Cold and drag the load to 7.2. Class 10 trips by 10 s. Switch to class 30, and it takes 30 s. A higher class is a slower store.” Read: “From cold at 7.2 times, or 360 A, class 10 trips at 10 s. Class 30 trips at 30 s.” Still: class 30 at 7.2 from cold, tripped at 30 s, the class 10 run faint behind it.\n\nScreen 7, do, a typed answer. “A motor's full-load current is 32 A. Its relay is class 20. At what current must it trip within 20 s from cold, in A?” Answer: 230.4 A. Slips: 640 A, hint “The 20 is seconds. The test current is 7.2 times the setting.”; 192 A, hint “That is six times, a typical starting current. The class test is at 7.2 times.”. Why: “The class test is at 7.2 times the setting. 7.2 × 32 = 230.4 A. Class 20 must trip within 20 s at that current, from cold.” After Check, a line says the picture shows the same test on the 50 A example motor.\n\nScreen 8, show. The words: “Press Cold, then Start heavy fan on class 10. The fan draws 6 times rated for 20 s while it runs up. At 6 times, the heat in is 36 times. The relay's small store fills fast. It trips at 14.5 s, before the fan is up to speed. Yet the winding has reached only 23%. Switch to class 20 and start again. This time the start passes. From hot, the same start would take the winding past its line.” Read: “Class 10 trips the 20 s fan start at 14.5 s with the winding at 23%. Class 20 lets it through. From hot, the start would take the winding past its line.” The dashed trace ends near 69%. Still: the class 20 start finished from cold, the class 10 run faint, tripped at 14.5 s.\n\nScreen 9, do. “A fan takes 20 s to run up. Its class 10 relay trips on every start. What do you change?” Choices: “Fit a class 20 relay” (right); “Turn the dial up to 1.5 times rated”; “Fit a class 10A relay”. Hint for the second: “The dial is set to the rated current. Turn it up, and the relay no longer trips on a running overload of 1.4 times.” Hint for the third: “Class 10A has the same 10 s limit as class 10.” Why: “The start lasts longer than class 10 allows. Class 20 trips at 29 s here, so the 20 s start passes. The dial stays at the rated current, so a running overload still trips it.”\n\nScreen 10, show. The words: “Lock the rotor while the motor runs at rated current. It draws 6 times rated, or 300 A. The winding reaches its line in 12.9 s. Class 10 trips at 2.9 s. Class 30 trips at 8.8 s, much closer to the line. So a higher class is not safer. It only buys time for a start. Choose the lowest class that lets your start through.” Read: “On a locked rotor, the winding reaches its line in 12.9 s. Class 10 trips at 2.9 s, and class 30 at 8.8 s.” Still: class 30, rotor locked, tripped at 8.8 s, the class 10 run faint.\n\nScreen 11, do. “A pump reaches speed in 3 s. Which trip class do you choose?” Choices: “Class 10” (right); “Class 20”; “Class 30”. Hint for the second: “Any class lets a 3 s start through. Class 10 trips sooner on a stall.” Hint for the third: “Class 30 lets a stall heat the winding three times as long as class 10 here.” Why: “A 3 s start passes any class. Class 10 trips soonest on a stall. So it leaves the winding the most margin.”\n\nScreen 12, do. “A motor runs at rated current, with only the relay to protect it. Something blocks its cooling fan. What does the relay do?” Choices: “Nothing, because the current has not changed” (right); “It trips, because the winding heats”; “It trips slowly, as on an overload”. Hint for the second: “The relay knows only the current. Is the current any higher?” Hint for the third: “Its store fills from the current. The current is still at rated.” Why: “The relay's copy fills from current alone. A blocked fan changes the winding's cooling, not its current. So the dashed trace stays at 80%.”\n\nScreen 13, show. The words: “Switch Fan blocked on. The winding's drain shrinks to half. The winding now heads for 160%. It crosses its line in 17 minutes. The dashed trace sits at 80% the whole time. The relay cannot see the extra heat. Set Protection to both. The thermistor sits in the winding and reads its temperature. A thermistor relay watches it. Just past the line, it opens the contactor's coil circuit.” Read: “With the fan blocked at rated current, the winding crosses its line in 17 minutes. The relay stays at 80%, but the thermistor trips.” Still: fan blocked, protection both, the thermistor trip near 17.6 minutes.\n\nScreen 14, do. “Only a thermistor protects the motor, and its rotor locks. What happens?” Choices: “It trips late, with the winding past its line” (right); “It trips at 2.9 s, as class 10 did”; “It never trips”. Hint for the second: “The thermistor reads temperature, not current. It waits for the heat to reach it.” Hint for the third: “The winding does pass the line. The sensor follows it there.” Why: “The winding passes its line at 12.9 s. The sensor lags behind and catches up slowly. It trips at 28 s, with the winding at 123%. That is why the two are fitted together. The relay acts fast on current. The thermistor sees heat the relay cannot.”\n\nScreen 15, do. “The relay tripped a minute ago. You press Reset and nothing happens. Why?” Choices: “The relay's store has not cooled yet” (right); “The relay is faulty”; “Reset only works with the motor running”. Hint for the second: “Look at the dashed trace. It must fall first.” Hint for the third: “The motor stopped when the relay tripped. Reset needs a cool store, not a running motor.” Why: “The bimetal stays bent until it cools. Here, class 10 needs 91 s to fall back below 80%. That stops anyone restarting a hot motor on a full store.”\n\nScreen 16, do. The picture shows the relay tripped at 5.7 minutes at 1.2 times rated, with 60 A still flowing and both traces still climbing. “An overload relay shows tripped, yet the motor runs on. What is the likeliest cause?” Choices: “The contactor's tips have welded, or the trip contact is bridged” (right); “The relay is set too high”; “The overload is beyond the relay's range”. Hint for the second: “A relay set too high would not have tripped at all.” Hint for the third: “It has tripped. Its job ends once it opens its contact.” Why: “An overload relay does not break the motor current itself. It opens a contact in the contactor's coil circuit. If the motor runs on, that circuit did not open, or the contactor did not drop out.”\n\nSeveral values are examples. They are the 30 kW motor, its 50 A full-load current, the 80% level at rated current, the 30 minute time constant, the 20 s fan start, the 20 s sensor lag and the dual-voltage plate.",
+   "ignores": "Each tank is one heat store with one time constant. A real winding heats unevenly, with hot spots. A real relay follows its maker's curves. Each class is drawn at its slowest allowed trip. So 10A and 10 look the same, though 10A may trip sooner. A start is drawn at 6 times rated for its whole run-up. In fact the current falls as the motor nears speed. A stopped motor is drawn cooling as fast as a running one. In fact, with its fan still, it cools more slowly. The clock runs fast on long runs. A real thermal relay also allows for the temperature around itself. This one ignores it. All of the motor's heat is drawn as copper heat. In fact, iron and friction losses do not grow with the current, so a real winding's rise grows less.",
+   "numbers": [
+    {
+     "label": "Screen, 1 to 16 (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Load, times rated (opening)",
+     "value": 1,
+     "kind": "control"
+    },
+    {
+     "label": "Load slider step, times rated",
+     "value": 0.05,
+     "kind": "control"
+    },
+    {
+     "label": "Load, times rated (highest)",
+     "value": 7.2,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Trip class (opening)",
+     "value": 10,
+     "kind": "control"
+    },
+    {
+     "label": "Trip class, other choices",
+     "value": 20,
+     "kind": "control"
+    },
+    {
+     "label": "Trip class, slowest choice",
+     "value": 30,
+     "kind": "control"
+    },
+    {
+     "label": "Motor rating, kW (example, from lesson 3)",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Full-load current, A (example)",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Starting current, times full-load",
+     "value": 6,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Locked-rotor current, 6 × 50, A",
+     "value": 300,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding level at rated current, % of limit (example)",
+     "value": 80,
+     "kind": "assumed"
+    },
+    {
+     "label": "Steady level at the line, times rated current",
+     "value": 1.12,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding time constant, minutes (example)",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Cooling with the fan blocked, share of normal (example)",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Relay time constant, class 10, s",
+     "value": 410,
+     "kind": "computed"
+    },
+    {
+     "label": "Relay time constant, class 20, s",
+     "value": 819,
+     "kind": "computed"
+    },
+    {
+     "label": "Relay time constant, class 30, s",
+     "value": 1229,
+     "kind": "computed"
+    },
+    {
+     "label": "Reset allowed below, % of trip point (example)",
+     "value": 80,
+     "kind": "assumed"
+    },
+    {
+     "label": "Thermistor lag, s (example)",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fan run-up at 6 times rated, s (example)",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Settling, time constants",
+     "value": 5,
+     "kind": "constant"
+    },
+    {
+     "label": "Settled within, %",
+     "value": 1,
+     "kind": "constant"
+    },
+    {
+     "label": "Settling time, 5 × 30, minutes",
+     "value": 150,
+     "kind": "computed"
+    },
+    {
+     "label": "Share of the way after one time constant, %",
+     "value": 63,
+     "kind": "constant"
+    },
+    {
+     "label": "Slip, three time constants, minutes",
+     "value": 90,
+     "kind": "computed"
+    },
+    {
+     "label": "Share of the way after three time constants, %",
+     "value": 95,
+     "kind": "computed"
+    },
+    {
+     "label": "Load in the overload demonstration, times rated",
+     "value": 1.2,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Heat at 1.2 times, 1.2 × 1.2",
+     "value": 1.44,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding steady level at 1.2 times, %",
+     "value": 115,
+     "kind": "computed"
+    },
+    {
+     "label": "Time for the winding to reach its line at 1.2 times, minutes",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Still, minutes on at 1.2 times",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load in the typed puzzle, times rated",
+     "value": 1.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Heat at 1.1 times, 1.1 × 1.1",
+     "value": 1.21,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding steady level at 1.1 times, %",
+     "value": 97,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding steady level at 1.1 times, unrounded, %",
+     "value": 96.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 0.8 × 1.1, %",
+     "value": 88,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, heat in at 1.1 times, %",
+     "value": 121,
+     "kind": "computed"
+    },
+    {
+     "label": "No-trip current, times the setting",
+     "value": 1.05,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Must trip within, hours, at 1.2 times",
+     "value": 2,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Relay steady level at 1.05 times, %",
+     "value": 88,
+     "kind": "computed"
+    },
+    {
+     "label": "Relay trip at 1.2 times, class 10, minutes",
+     "value": 5.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Relay trip at 1.2 times, class 10, rounded, minutes",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding level at the class 10 trip at 1.2 times, %",
+     "value": 86,
+     "kind": "computed"
+    },
+    {
+     "label": "Example plate, delta voltage, V",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example plate, delta current, A",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example plate, star voltage, 440 × √3, V",
+     "value": 760,
+     "kind": "computed"
+    },
+    {
+     "label": "Example plate, star current, 50 ÷ √3, A",
+     "value": 29,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 1.2 × 50, A",
+     "value": 60,
+     "kind": "computed"
+    },
+    {
+     "label": "No-trip current, 1.05 × 50, A",
+     "value": 52.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Class test current, times the setting",
+     "value": 7.2,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Class test current, 7.2 × 50, A",
+     "value": 360,
+     "kind": "computed"
+    },
+    {
+     "label": "Class 10 trip from cold at 7.2 times, s",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Class 30 trip from cold at 7.2 times, s",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Puzzle full-load current, A (example)",
+     "value": 32,
+     "kind": "assumed"
+    },
+    {
+     "label": "Class test current, 7.2 × 32, A",
+     "value": 230.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 20 × 32, A",
+     "value": 640,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, 6 × 32, A",
+     "value": 192,
+     "kind": "computed"
+    },
+    {
+     "label": "Heat at 6 times, 6 × 6",
+     "value": 36,
+     "kind": "computed"
+    },
+    {
+     "label": "Class 10 trip on the fan start, s",
+     "value": 14.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding level at 14.5 s, %",
+     "value": 23,
+     "kind": "computed"
+    },
+    {
+     "label": "Class 20 relay level at the end of the start, %",
+     "value": 69,
+     "kind": "computed"
+    },
+    {
+     "label": "Class 20 trip at 6 times from cold, s",
+     "value": 29,
+     "kind": "computed"
+    },
+    {
+     "label": "Dial turned up, times rated (a slip)",
+     "value": 1.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Running overload missed, times rated",
+     "value": 1.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Winding reaches its line on a locked rotor, s",
+     "value": 12.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Class 10 trip on a locked rotor, s",
+     "value": 2.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Class 30 trip on a locked rotor, s",
+     "value": 8.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Pump run-up, s (example)",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Class 30 against class 10 on a stall, times as long",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding steady level with the fan blocked, %",
+     "value": 160,
+     "kind": "computed"
+    },
+    {
+     "label": "Fan blocked, winding reaches its line, minutes",
+     "value": 17,
+     "kind": "computed"
+    },
+    {
+     "label": "Fan blocked, thermistor trips, minutes",
+     "value": 17.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Thermistor alone on a locked rotor, trip, s",
+     "value": 28,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding level at the thermistor's locked-rotor trip, %",
+     "value": 123,
+     "kind": "computed"
+    },
+    {
+     "label": "Class 10 relay cools below 80%, s",
+     "value": 91,
+     "kind": "computed"
+    },
+    {
+     "label": "Copper heat at 1.2 times, % more (the winding runs hotter by less)",
+     "value": 44,
+     "kind": "computed"
+    },
+    {
+     "label": "Copper heat at 1.1 times, % more",
+     "value": 21,
+     "kind": "computed"
+    },
+    {
+     "label": "Fan start, class 20 margin, s",
+     "value": 9,
+     "kind": "computed"
+    },
+    {
+     "label": "Insulation life halves for each rise above its rating, °C",
+     "value": 10,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Electronic trip class, fastest (10E), s",
+     "value": 10,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Winding level at the end of the 20 s start from cold, %",
+     "value": 32,
+     "kind": "computed"
+    },
+    {
+     "label": "Winding level at the end of the 20 s start from hot, %",
+     "value": 111,
+     "kind": "computed"
+    },
+    {
+     "label": "Class 20 trip on the fan start from hot, s",
+     "value": 5.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Welded tips: current still flowing at 1.2 times, A",
+     "value": 60,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A plain overload relay does not measure the winding's heat. It works the heat out from the current. Inside it is a small heat store of its own, and the current fills it. So you set it to the motor's rated current. Then you choose a trip class whose trip time is longer than the start. A start then passes, and a running overload trips it. But heat that comes without extra current goes unseen.\n\nYou met the winding in Heat and fluids, as a heat store behind its cooling. It warms until heat out equals heat in. It gets there along a curve, with a time constant of many minutes. Heat is what does the harm. The insulation's life roughly halves for each 10 °C the winding runs above its rating. So a small overload that runs on ages it fast, while a short one does little. Copper heat goes as the current squared. So 1.2 times the current makes 1.44 times the copper heat. The winding runs hotter, but by less than 44%. Its iron and friction heat do not grow with the current. A start draws about six times full-load current until the motor is most of the way to speed. That is 36 times the copper heat, for seconds or tens of seconds. So a start adds a big slug of heat, about a third of the limit from cold in the picture. From cold, the winding takes it. From hot, it may not. That is why hot restarts are limited. A running overload of 20% lasts until someone stops it. So the winding can creep past its limit. The relay is there for that danger. It guards against a running over-current that would overheat the motor. A short circuit is a different job. The breaker or fuse handles it, and acts at once.\n\nIn a thermal overload relay, the motor current heats bimetal strips. The strips bend as they heat. When they bend far enough, they trip a contact. So the strips are a small heat store. The same current squared fills them, so they copy the winding. The copy is made to fill faster than the winding. If you choose the relay well, it trips before the winding reaches its limit. That same speed is why a long start can trip it while the winding is still cool. Set the relay to the motor's rated current, not to the current you want it to trip at. It must not trip at 1.05 times the setting. It must trip within 2 hours at 1.2 times.[^3] The [[trip class]] sets how fast its store fills. Its number is the most seconds the relay may take to trip from cold at 7.2 times the setting.[^1] On the 50 A motor, that test current is 360 A. A higher class rides through a longer start. But it also lets a stalled rotor heat for longer. So choose the lowest class that lets your start through.\n\nThe relay assumes the motor cools as normal. Block the motor's fan, or run it in a hot space. Then the winding heats more at the same current. The relay's copy cannot know that. A [[thermistor]] sits in the winding and responds to the winding's temperature directly. So it sees the extra heat. A thermistor relay watches the sensor's resistance. When the winding gets too hot, it opens the contactor's coil circuit, as the overload contact does. The thermistor's weakness is lag. Heat takes time to reach it, so on a stalled rotor it trips late. That is why the two are fitted together. After a trip, the bimetal stays bent until it cools. So the relay will not reset at once. That is its [[thermal memory]].\n\nAn electronic overload relay does the same job with a chip. It works out the winding's heat with a heat-store model like the one in the picture. So it follows the motor's heating more closely than a simple curve of trip time against current.[^6] Its trip classes are marked 10E, 20E and 30E. The picture is a simplified model of one example motor. Real relays follow their makers' curves. **An overload relay copies the winding's heat from its current. So set it to the rated current, and choose a trip class longer than the start.**"
+  },
+  "analogy": {
+   "text": "Think of dead reckoning. You work out where you are from speed, heading and time, without looking outside. The relay works out the winding's heat from current and time, without looking inside. Both work well until something they do not measure acts. A tidal stream sets you off track, and the plot never shows it. A blocked fan heats the winding, and the relay never shows it. A fix measures where you really are. The thermistor is the fix.",
+   "breaks": "A fix is taken now and then. A thermistor reads all the time, a little behind the winding. And dead reckoning drifts further the longer you run. The relay makes the same allowance every time, and goes wrong mainly when the cooling changes."
+  },
+  "practice": {
+   "text": "**Safety first:** isolate and lock off before you open the starter or touch the relay. Find why it tripped before you reset it. On two-wire control, a reset can restart the motor at once.\n\n- Read the plate for the connection on your board. Set the dial to that rated current. In a star-delta starter with the relay in the winding circuit, set 0.58 times it.\n- Time a start with a clamp meter. Clamp a cable you can reach without exposing live parts. Time from Start until the current falls to its running value.\n- Read each class's trip time at your starting current off the maker's curve. Read it from hot as well as from cold.\n- Choose the lowest class whose trip time is well above your start.\n- Check that the relay's trip contact is in the contactor's coil circuit. Check that a trip drops the contactor.\n- After a trip, measure all three currents. Look at the fan, the air path and the load before you reset.\n- Where the cooling can fail or the space runs hot, choose a motor with thermistors in its winding. They go to a thermistor relay, which watches their resistance. Wire its contact into the contactor's coil circuit, with the overload contact.\n\n**Rule of thumb:** copper heat goes as the current squared. 10% over makes 21% more copper heat. 20% over makes 44% more.\n\n**Worked example:** take the 30 kW motor from lesson 3. Its full-load current is 50 A, so set the dial to 50 A. The class test is 7.2 × 50 = 360 A. Say it drives a heavy fan that runs up for 20 s at about 300 A. In the picture, class 10 trips at 14.5 s, before the fan is up to speed. From cold, class 20 trips at 29 s, so the start passes with 9 s to spare. Class 30 passes too. But it lets a stalled rotor heat three times as long as class 10. So choose class 20. From hot, the same start takes the winding to 111%. Class 20 trips it at 5.9 s, and rightly. So limit hot restarts, and let the motor cool between starts. On a real job, read those times off the maker's hot and cold curves.\n\n**At sea:** in a hot machinery space, the winding runs closer to its limit at the same current. The relay does not know the space is hot. A clogged air path has the same effect. A few motors reverse the usual rule. A fire pump's feeder must not trip on a thermal overload. An alarm warns instead.[^7] Steering gear gets short-circuit protection only, with an overload alarm.[^8] There, a stopped motor costs more than a burnt one.\n\n**Common mistakes**\n- Setting the dial to the current you want it to trip at. Set the rated current. The relay trips a little above it.\n- Adding a margin on top of the rated current. It stacks a second margin on the relay's own.\n- Turning the dial up to stop the trips. Find what is heating the winding instead.\n- Taking a higher class as safer. It lets a stall run longer.\n- Using the other voltage's current from a dual-voltage plate.\n- Expecting the overload relay to clear a short circuit. That is the job of the breaker or fuse. Switchboards, distribution and protection takes that up.\n- Resetting at once. The bimetal must cool first.\n- Ignoring a relay that shows tripped while the motor runs on. Either its contact is out of the coil circuit or bridged, or the contactor's tips have welded."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "CONTACTORS AND OVERLOAD RELAYS - ABB",
+    "url": "https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf?x-sign=9g6m1sqNbjIXmg2T3WyjIPZvizwAHsZTGn7ykPcYKBsKdf7IluORZLlElTP7YFlY",
+    "quote": "The trip class indicates the maximum tripping time from a cold state. The tripping class according to IEC 60947-4-1 indicates the maximum tripping time in seconds under specified test conditions at 7.2 times the setting current"
+   },
+   {
+    "n": 2,
+    "title": "Sizing Generators for Motor Starting: A Practical Guide to Understanding How Motor-Starting Loads Affect Generator Performance",
+    "url": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf",
+    "quote": "Starting current is typically six times a motor’s rated full-load current, and this inrush current stays high until the motor reaches about 75 percent of rated speed."
+   },
+   {
+    "n": 3,
+    "title": "CONTACTORS AND OVERLOAD RELAYS",
+    "url": "https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf",
+    "quote": "the setting current is the rated current of the motor and not the tripping current (no tripping at 1.05 × In, tripping at 1.2 × In shall occur in less than 2 hours; In = setting current)."
+   },
+   {
+    "n": 4,
+    "title": "EE-06-929 AC Motor Protection",
+    "url": "https://pdh-pro.com/wp-content/uploads/2018/11/EE-06-929.pdf",
+    "quote": "Universally adopted rule is that insulation life is halved for each 10ºC rise in temperature above the rated value."
+   },
+   {
+    "n": 5,
+    "title": "CONTACTORS AND OVERLOAD RELAYS",
+    "url": "https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf",
+    "quote": "the electronic overload relay is convincing, above all, due to its wide setting range, high accuracy, high operational temperature range and the possibility to select a trip class (10E, 20E, 30E)."
+   },
+   {
+    "n": 6,
+    "title": "Part 6 – Motor Protection Devices – PEG-3722 Electrotechnology",
+    "url": "https://ecampusontario.pressbooks.pub/electrotechnology/chapter/part-6-motor-protection-devices",
+    "quote": "the replica type overload element provides the best protection as its time-current characteristic nearly matches the heating characteristic of a motor over the full range of overcurrent"
+   },
+   {
+    "n": 7,
+    "title": "Part VIII – Electrical Installations and Control Systems – July 2026 (MOR)",
+    "url": "https://prs.pl/wp-content/uploads/mor_p8.pdf",
+    "quote": "The feeders of the electric drives of fire pumps shall not be fitted with overload protection operating on the thermal relay basis. Visual and audible signals may be substituted for overload protection."
+   },
+   {
+    "n": 8,
+    "title": "Part VII – Electrical Equipment and Automation – October 2025 (SRL)",
+    "url": "https://prs.pl/wp-content/uploads/srl_p7.pdf",
+    "quote": "Only short-circuit current protection is to be provided for electric motors and control systems of electric and electro-hydraulic steering gear. Visual and audible alarms warning of motor overload"
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: quantity -->\n<style>\n  [hidden] { display: none !important; }\n  .pz, .caption, .lead { max-width: 32rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }\n  .scene text { font-family: var(--k-font); font-size: 13px; }\n  .scene .tl { fill: var(--k-ink); font-weight: 600; }\n  .scene .tm { fill: var(--k-muted); }\n  .scene .tn { fill: var(--k-accent2); font-weight: 700; }\n  .scene .tc { fill: var(--k-accent); font-weight: 700; }\n  .scene .tw { fill: var(--k-warn); font-weight: 700; }\n  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }\n  .scene .tank { stroke: var(--k-strong); stroke-width: 2; fill: none; stroke-linejoin: round; }\n  .scene .heat { fill: var(--k-fill2); stroke: none; }\n  .scene .wire { stroke: var(--k-ink); stroke-width: 2; }\n  .scene .flow { stroke: var(--k-amber-line); stroke-dasharray: 6 4; fill: none; }\n  .scene .lim { stroke: var(--k-warn); stroke-width: 2; }\n  .scene .rst { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 1 4; stroke-linecap: round; }\n  .scene .sw { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; stroke-linejoin: round; }\n  .scene .sr { stroke: var(--k-accent); stroke-width: 2.5; fill: none; stroke-dasharray: 7 4; stroke-linejoin: round; }\n  .scene .srs { stroke: var(--k-accent); stroke-width: 2.5; }\n  .scene .ss { stroke: var(--k-ink); stroke-width: 2.2; fill: none; stroke-dasharray: 1.5 3.5; stroke-linecap: round; }\n  .scene .gw { stroke: var(--k-muted); stroke-width: 1.6; fill: none; stroke-linejoin: round; }\n  .scene .gr { stroke: var(--k-muted); stroke-width: 1.6; fill: none; stroke-dasharray: 7 4; }\n  .scene .up { stroke: var(--k-accent); stroke-width: 1.5; stroke-dasharray: 4 4; }\n  .scene .fan { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.5; }\n  .scene .blade { fill: var(--k-ink); }\n  .scene .block { stroke: var(--k-warn); stroke-width: 3; stroke-linecap: round; }\n  .scene .dot { fill: var(--k-warn); stroke: var(--k-bg); stroke-width: 2; }\n  .scene .ring { fill: var(--k-bg); stroke: var(--k-warn); stroke-width: 2; }\n  .scene .gdot { fill: var(--k-muted); stroke: var(--k-bg); stroke-width: 2; }\n  .scene .pen { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2.2; }\n  .scene .pen.r { stroke: var(--k-accent); }\n  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .tools .k-btn { flex: 1 1 9rem; min-height: 48px; height: auto; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }\n  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; justify-content: flex-start; }\n  .picks .k-btn[aria-pressed=\"true\"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }\n  .answers .k-answer { max-width: 20rem; }\n  .banner { font-weight: 600; line-height: 1.5; }\n  .fb { font-weight: 700; min-height: 1.5em; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<p class=\"lead\">An example 30 kW motor, 50 A at full load: its winding and its overload relay drawn as heat stores, with their levels against time.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <svg class=\"scene\" id=\"scene\" viewBox=\"0 0 340 382\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"art\"></g></svg>\n    <p class=\"warn-note banner\" id=\"banner\" aria-live=\"polite\" hidden></p>\n    <div class=\"row tools\" id=\"tools\"></div>\n    <div class=\"k-controls\" id=\"switches\"></div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <p class=\"say\" id=\"say\"></p>\n    <div class=\"k-readouts\" id=\"outs\"></div>\n    <div class=\"picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p id=\"finish\"></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">A sketch of one example motor and its relay, not measured data.</p>\n\n<script>\n  // ================= the rule: two heat stores, filled by the current squared =================\n  const NB = ' ';\n  const IFL = 50, ISTART = 6;          // full-load current (example), A; starting and locked-rotor current, times full-load\n  const K8 = 0.8;                      // a store's level at rated current, share of its limit (example)\n  const TAUW = 1800, LAG = 20;         // winding time constant (example), s; thermistor lag (example), s\n  const RUNUP = 20, RESET = 0.8;       // heavy fan run-up (example), s; reset allowed below this share of the trip point (example)\n  const YMAX = 1.6, PLAY = 3;          // the drawing's top, share of the limit; seconds of real time per run drawn\n  const CLASSN = { '10A': 10, '10': 10, '20': 20, '30': 30 };\n  // Share of a time constant to reach the trip point from cold at 7.2 times: 1 = 0.8 × 7.2² × (1 − e^(−t/τ)).\n  const GROW = -Math.log(1 - 1 / (K8 * 7.2 * 7.2));\n  const tauR = (c) => CLASSN[c] / GROW;  // 410, 819, 1229 s\n  const LADDER = [30, 60, 120, 300, 600, 1200, 2400, 3600, 5400, 7200, 9000];\n  const TICK = { 30: 10, 60: 20, 120: 30, 300: 60, 600: 120, 1200: 300, 2400: 600, 3600: 900, 5400: 1800, 7200: 1800, 9000: 1800 };\n  const SRC_CLASS = 'https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf?x-sign=9g6m1sqNbjIXmg2T3WyjIPZvizwAHsZTGn7ykPcYKBsKdf7IluORZLlElTP7YFlY';\n  const SRC_KOHLER = 'https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf';\n  const SRC_SET = 'https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf';\n  const el = (id) => document.getElementById(id);\n  const relayOn = (p) => p === 'relay' || p === 'both';\n  const thermOn = (p) => p === 'therm' || p === 'both';\n\n  // One run from a starting state. Each step: copper heat in goes as the current squared; each store moves\n  // toward 0.8 × load² (the winding's divided by its cooling) along Newton's curve; the thermistor follows the\n  // winding with a 20 s lag. A trip stops the current, and both stores drain.\n  function core(base, inp, tEnd, hMax) {\n    const n = Math.max(1, Math.ceil(tEnd / hMax - 1e-9)), h = tEnd / n;\n    const c = inp.fan ? 0.5 : 1, ew = Math.exp(-h * c / TAUW), er = Math.exp(-h / tauR(inp.cls)), es = Math.exp(-h / LAG);\n    const rOn = relayOn(inp.prot), sOn = thermOn(inp.prot);\n    let th = base.th, r = base.r, s = base.s, cross = null, back = null;\n    let trip = base.trip ? { who: base.trip, t: 0, carried: true } : rOn && r >= 1 ? { who: 'relay', t: 0 } : sOn && s >= 1 ? { who: 'therm', t: 0 } : null;\n    if (trip && (trip.who === 'relay' ? r : s) < RESET) back = 0;\n    const every = Math.max(1, Math.round(n / 600)), pts = [{ t: 0, th, r, s }];\n    for (let k = 1; k <= n; k++) {\n      const t0 = (k - 1) * h;\n      const I = (trip && !inp.welded) || inp.stopped ? 0 : inp.lock ? ISTART : inp.start && t0 + h / 2 < RUNUP ? ISTART : inp.load;\n      const thss = K8 * I * I / c, rss = K8 * I * I;\n      const th1 = thss + (th - thss) * ew, r1 = rss + (r - rss) * er, mid = (th + th1) / 2, s1 = mid + (s - mid) * es;\n      if (cross == null && th < 1 && th1 >= 1) cross = t0 + h * (1 - th) / (th1 - th);\n      if (!trip) {\n        let tt = Infinity, who = null;\n        if (rOn && r1 >= 1) { tt = t0 + h * (1 - r) / (r1 - r); who = 'relay'; }\n        if (sOn && s1 >= 1) { const t2 = t0 + h * (1 - s) / (s1 - s); if (t2 < tt) { tt = t2; who = 'therm'; } }\n        if (who) trip = { who, t: tt };\n      } else if (back == null) {\n        const v0 = trip.who === 'relay' ? r : s, v1 = trip.who === 'relay' ? r1 : s1;\n        if (v1 < RESET) back = t0 + h * (v0 - RESET) / (v0 - v1);\n      }\n      th = th1; r = r1; s = s1;\n      if (k % every === 0 || k === n) pts.push({ t: k * h, th, r, s });\n    }\n    return { pts, trip, cross, back, span: tEnd, base, inp };\n  }\n  const keyOf = (base, inp) => [base.th, base.r, base.s, base.trip, inp.load, inp.fan, inp.lock, inp.start, inp.stopped, inp.prot, inp.cls, inp.welded].join('|');\n  const SPANS = new Map(), RUNS = new Map();\n  // The time axis fits the run's story: 1.5 times its last event (a trip, the line, the end of a start), or,\n  // with no event, the time to settle within 1% (about 4.6 time constants).\n  function spanOf(base, inp) {\n    const key = keyOf(base, inp);\n    if (SPANS.has(key)) return SPANS.get(key);\n    const pr = core(base, inp, 9000, 0.25), ev = [];\n    const tr = pr.trip && !pr.trip.carried ? pr.trip.t : null;\n    if (tr != null) ev.push(tr);\n    if (pr.cross != null && (tr == null || pr.cross <= tr)) ev.push(pr.cross);\n    if (inp.start && !inp.stopped && !(tr != null && tr < RUNUP)) ev.push(RUNUP);\n    let H = 0;\n    if (ev.length) H = Math.max.apply(null, ev) * 1.5;\n    else {\n      const I = pr.trip || inp.stopped ? 0 : inp.lock ? ISTART : inp.load, c = inp.fan ? 0.5 : 1;\n      if (Math.abs(K8 * I * I / c - base.th) > 0.005) H = Math.log(100) * TAUW / c;\n      else if (relayOn(inp.prot) && Math.abs(K8 * I * I - base.r) > 0.005) H = Math.log(100) * tauR(inp.cls);\n    }\n    const span = LADDER.find((v) => v >= H - 1e-9) || 9000;\n    if (SPANS.size > 400) SPANS.clear();\n    SPANS.set(key, span);\n    return span;\n  }\n  function runOf(base, inp, span) {\n    const key = keyOf(base, inp) + '|' + span;\n    let r = RUNS.get(key);\n    if (!r) { if (RUNS.size > 200) RUNS.clear(); r = core(base, inp, span, K.clamp(span / 6000, 0.005, 0.5)); RUNS.set(key, r); }\n    return r;\n  }\n  function stateAt(run, p) {\n    const P = run.pts;\n    let lo = 0, hi = P.length - 1;\n    if (p <= 0) return P[0];\n    if (p >= P[hi].t) return P[hi];\n    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P[m].t <= p) lo = m; else hi = m; }\n    const a = P[lo], b = P[hi], f = (p - a.t) / (b.t - a.t);\n    return { t: p, th: a.th + (b.th - a.th) * f, r: a.r + (b.r - a.r) * f, s: a.s + (b.s - a.s) * f };\n  }\n\n  // ================= the picture's state =================\n  function world(d) {\n    const a = (d && d.a) || {};\n    const w = { load: a.load || 1, cls: a.cls || '10', prot: a.prot || 'none', fan: false, lock: false, start: false, stopped: false, welded: false,\n      bth: 0, br: 0, bs: 0, btrip: null, ghost: null, run: null, grun: null, urun: null,\n      gop: 1, thop: 1, fbop: 0, lkop: 1, fang: 0, p: 0, phase: 'idle', holdAt: null, rest: 0, time: 0, Q: [], tw: [], msg: '' };\n    // The motor has long run at its opening load, so both stores have settled.\n    w.bth = w.bs = w.br = K8 * w.load * w.load;\n    if (a.pre) a.pre(w); else { go(w); end(w); }\n    return w;\n  }\n  const inpOf = (w) => ({ load: w.load, fan: w.fan, lock: w.lock, start: w.start, stopped: w.stopped, prot: w.prot, cls: w.cls, welded: w.welded });\n  const baseOf = (w) => ({ th: w.bth, r: w.br, s: w.bs, trip: w.btrip });\n  function go(w) {\n    const base = baseOf(w), inp = inpOf(w);\n    let span = spanOf(base, inp), ginp = null;\n    if (w.ghost) { ginp = Object.assign({}, inp, { cls: w.ghost.cls }); span = Math.max(span, spanOf(base, ginp)); }\n    w.run = runOf(base, inp, span);\n    w.grun = ginp ? runOf(base, ginp, span) : null;\n    const t = w.run.trip;\n    // On a locked rotor, the winding's path if nothing trips stays faint behind.\n    w.urun = inp.lock && t && !t.carried && (w.run.cross == null || w.run.cross > t.t) ? runOf(base, Object.assign({}, inp, { prot: 'none' }), span) : null;\n    w.p = 0; w.phase = 'run'; w.holdAt = null; w.rest = 0;\n  }\n  const end = (w) => { w.p = w.run.span; w.phase = 'done'; w.rest = 1; };\n  const tripOn = (w) => !!w.run && !!w.run.trip && (w.run.trip.carried || w.p >= w.run.trip.t - 1e-9);\n  const isTripped = (w) => (w.run ? tripOn(w) : !!w.btrip);\n  const weldedOn = (w) => !!w.run && !!w.run.inp.welded;\n  const tripWho = (w) => (w.run && tripOn(w) ? w.run.trip.who : w.btrip);\n  const now = (w) => (w.run ? stateAt(w.run, w.p) : { th: w.bth, r: w.br, s: w.bs });\n  function curAt(w) {\n    if (isTripped(w) && !weldedOn(w)) return 0;\n    const s = w.run ? w.run.inp : w;\n    if (s.stopped) return 0;\n    if (s.lock) return ISTART;\n    if (w.run && s.start && w.p < RUNUP) return ISTART;\n    return s.load;\n  }\n  // Freeze the state shown now as the start of the next run.\n  function capture(w) {\n    if (w.run) { const q = stateAt(w.run, w.p); w.bth = q.th; w.br = q.r; w.bs = q.s; w.btrip = tripOn(w) ? w.run.trip.who : null; }\n    w.run = w.grun = w.urun = null; w.phase = 'idle'; w.p = 0; w.holdAt = null; w.rest = 0; w.start = false;\n  }\n  const activity = (run) => !!run && ((!!run.trip && !run.trip.carried) || run.pts.some((q) => Math.abs(q.r - run.base.r) > 0.02));\n  function tween(w, key, to, dur) {\n    w.tw = w.tw.filter((x) => x.key !== key);\n    if (w[key] !== to) w.tw.push({ key, from: w[key], to, dur, p: 0 });\n  }\n  // Script steps.\n  const goS = (w) => go(w);\n  const goRun = (w) => { w.stopped = false; go(w); };\n  const coldT = (dur) => (w) => { capture(w); w.btrip = null; w.ghost = null; w.stopped = true; ['bth', 'br', 'bs'].forEach((k) => tween(w, k, 0, dur)); };\n  const toLoad = (v, dur) => (w) => { capture(w); w.ghost = null; w.stopped = false; tween(w, 'load', v, dur); };\n  const lockOn = (w) => { capture(w); w.lock = true; w.stopped = false; w.lkop = 0; tween(w, 'lkop', 1, 0.5); };\n  const fanOn = (w) => { capture(w); w.fan = true; w.fbop = 0; tween(w, 'fbop', 1, 0.5); };\n  const toProt = (v) => (w) => { capture(w); const had = thermOn(w.prot); w.prot = v; if (thermOn(v) && !had) { w.thop = 0; tween(w, 'thop', 1, 0.5); } };\n  const ghostOf = (g, c) => (w) => { w.ghost = { cls: g }; w.cls = c; w.gop = 0; tween(w, 'gop', 1, 0.6); };\n  const startGo = (w) => { w.start = true; w.stopped = false; go(w); };\n  const replayAs = (c) => (w) => {\n    const old = w.run;\n    w.ghost = { cls: w.cls }; w.cls = c; w.gop = 0; tween(w, 'gop', 1, 0.6);\n    if (old) { w.bth = old.base.th; w.br = old.base.r; w.bs = old.base.s; w.btrip = old.base.trip; w.start = !!old.inp.start; w.stopped = !!old.inp.stopped; }\n    go(w);\n  };\n  const unhold = (w) => { w.holdAt = null; w.rest = 0; };\n  const cold = (w) => { w.bth = w.br = w.bs = 0; w.btrip = null; };\n  const preStart = (w) => { cold(w); w.start = true; go(w); end(w); };\n  const preWeld = (w) => { w.load = 1.2; w.welded = true; go(w); end(w); };\n  const preTrip = (hold) => (w) => { w.load = 1.2; go(w); if (hold == null) end(w); else { w.p = hold; w.holdAt = hold; w.phase = 'run'; w.rest = 1; } };\n\n  function queueScript(w, list) { w.Q = (list || []).map((e) => ({ at: e[0], fn: e[1] })).sort((a, b) => a.at - b.at); }\n  const stopAt = (w) => (w.holdAt != null ? Math.min(w.holdAt, w.run.span) : w.run.span);\n  const moving = (w) => w.phase === 'run' && w.p < stopAt(w) - 1e-9;\n  function stepW(w, dt) {\n    w.time += dt;\n    while (w.Q.length && w.Q[0].at <= w.time + 1e-9) w.Q.shift().fn(w);\n    w.tw = w.tw.filter((x) => {\n      x.p = Math.min(1, x.p + dt / x.dur);\n      w[x.key] = x.p >= 1 ? x.to : K.lerp(x.from, x.to, K.ease(x.p));\n      return x.p < 1;\n    });\n    if (w.phase === 'run') {\n      const lim = stopAt(w);\n      if (w.p < lim) {\n        w.p = Math.min(lim, w.p + dt * w.run.span / PLAY);\n        if (curAt(w) > 0 && !w.fan) w.fang = (w.fang + dt * 300) % 360;\n      } else w.rest += dt;\n      if (w.p >= w.run.span - 1e-9) { w.p = w.run.span; w.phase = 'done'; }\n    } else if (w.phase === 'done') w.rest += dt;\n  }\n  const settledW = (w) => !w.Q.length && !w.tw.length && !moving(w) && (w.phase === 'idle' || w.rest >= 0.4);\n  function finish(w) { let k = 0; while (!settledW(w) && k++ < 6000) stepW(w, 0.02); return w; }\n\n  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================\n  const P8 = ['Turn the dial up to 1.5 times rated', 'Fit a class 20 relay', 'Fit a class 10A relay'];\n  const P10 = ['Class 10', 'Class 20', 'Class 30'];\n  const P11 = ['It trips, because the winding heats', 'Nothing, because the current has not changed', 'It trips slowly, as on an overload'];\n  const P13 = ['It trips at 2.9 s, as class 10 did', 'It never trips', 'It trips late, with the winding past its line'];\n  const P14 = ['The relay is faulty', 'Reset only works with the motor running', \"The relay's store has not cooled yet\"];\n  const P15 = ['The relay is set too high', \"The contactor's tips have welded, or the trip contact is bridged\", \"The overload is beyond the relay's range\"];\n  const STEPS = [\n    { kind: 'typed', name: 'Recall: the heat store', a: {}, after: [[0.3, coldT(0.5)], [0.9, goRun]],\n      ans: 'settle', answer: 150, decimals: 0, unit: 'min', want: '150' + NB + 'min',\n      slips: [{ value: 30, hint: 'That is one time constant. It is only 63% of the way there.' },\n        { value: 90, hint: 'Three time constants get it 95% of the way. Settling takes about five.' }],\n      task: 'Remember the winding as a heat store. Say its time constant is 30 minutes. You start it on a steady load. After how many minutes has it nearly settled?',\n      hint: 'Settling takes about five time constants.',\n      why: 'It takes about five time constants to settle within 1%. 5 × 30 = 150 min. A start that lasts seconds barely touches a store this slow.' },\n    { show: true, name: 'Past the line', a: {}, ctl: ['load'], dur: 4.7,\n      script: [[0.5, toLoad(1.2, 0.6)], [1.2, goS]],\n      text: 'The tap fills the winding with *copper heat*. That heat goes as the current squared. The fan drains heat faster the hotter the winding gets. So the winding settles where the two balance. At rated current, it settles at 80% of its line. Drag the load to 1.2 times. The heat in becomes 1.2 × 1.2 = 1.44 times. So the winding heads for 115%, past the line. Past it, the insulation\\u2019s life roughly halves for each 10 °C hotter.',\n      read: 'At 1.2 times rated current, the heat in is 1.44 times. So the winding creeps past its line in 25 minutes.',\n      still: () => setStill() },\n    { kind: 'typed', name: 'At 1.1 times', a: {}, after: [[0.3, toLoad(1.1, 0.5)], [0.9, goS]],\n      ans: 'lvl', answer: 97, decimals: 0, accept: [96.8], unit: '%', want: '97%',\n      slips: [{ value: 88, hint: 'That scales the heat with the current. But heat goes as the current squared, and 1.1 × 1.1 = 1.21.' },\n        { value: 121, hint: 'That is the heat in. At rated current, the winding settles at 80%. So take 1.21 times that.' }],\n      task: 'The load is 1.1 times rated. Where does the winding settle, as a % of its limit?',\n      hint: 'Square the load, then take that many times 80%.',\n      why: '1.1 × 1.1 = 1.21 times the heat. 0.8 × 1.21 = 0.968, so 97%. In this example, it sits just under the line even though the current is 10% over.' },\n    { show: true, name: 'The relay', a: { prot: 'relay' }, ctl: ['load', 'prot'], btn: ['reset', 'cold'], dur: 4.7,\n      script: [[0.5, toLoad(1.2, 0.6)], [1.2, goS]],\n      text: \"A *thermal overload relay* passes the motor current through bimetal strips. The current heats them, so they bend and trip a contact. So the relay is a small heat store of its own. The same current squared fills it. Its dashed trace is that store. Set it to the motor's rated current. At 1.05 times, its trace settles at 88%, so it does not trip. At 1.2 times, it trips in 5.7 minutes, with the winding at 86%.\",\n      read: 'At 1.2 times rated, the relay reaches its trip point in 5.7 minutes, before the winding reaches its line.',\n      still: () => setStill() },\n    { kind: 'typed', name: 'Setting the relay', a: { prot: 'relay' }, hide: ['amps'], after: [[0.3, toLoad(1.05, 0.5)], [0.9, goS]],\n      ans: 'set', answer: 50, decimals: 0, unit: 'A', want: '50' + NB + 'A',\n      slips: [{ value: 29, hint: 'That is the star current, for a 760 V supply. On a 440 V board, this motor runs in delta.' },\n        { value: 60, hint: 'That adds 20%. Set the rated current. The relay already trips a little above it.' }],\n      task: 'An example plate reads 440 V delta, 50 A, and 760 V star, 29 A. Your board is 440 V. What current do you set the relay to, in A?',\n      hint: 'First find which connection suits a 440 V board.',\n      why: 'The plate gives 440 V for delta. So on a 440 V board the motor runs in delta, and you set 50 A. It must not trip at 1.05 × 50 = 52.5 A. It must trip within 2 hours at 1.2 × 50 = 60 A.' },\n    { show: true, name: 'Trip class', a: { prot: 'relay' }, ctl: ['load', 'cls'], btn: ['reset', 'cold'], dur: 4.6,\n      script: [[0.4, coldT(0.5)], [0.4, toLoad(7.2, 0.6)], [1.1, ghostOf('10', '30')], [1.1, goS]],\n      text: \"The *trip class* says how fast the relay's store fills. Its number is the most seconds it may take to trip from cold at 7.2 times its setting. For the 50 A motor, that test current is 360 A. Press Cold and drag the load to 7.2. Class 10 trips by 10 s. Switch to class 30, and it takes 30 s. A higher class is a slower store.\",\n      read: 'From cold at 7.2 times, or 360 A, class 10 trips at 10 s. Class 30 trips at 30 s.',\n      still: () => setStill() },\n    { kind: 'typed', name: 'The class test', a: { prot: 'relay', cls: '20' }, after: [[0.3, coldT(0.5)], [0.3, toLoad(7.2, 0.6)], [1.0, goS]],\n      ans: 'test', answer: 230.4, decimals: 1, unit: 'A', want: '230.4' + NB + 'A',\n      slips: [{ value: 640, hint: 'The 20 is seconds. The test current is 7.2 times the setting.' },\n        { value: 192, hint: 'That is six times, a typical starting current. The class test is at 7.2 times.' }],\n      note: 'The picture shows the same test on the 50 A example motor.',\n      task: \"A motor's full-load current is 32 A. Its relay is class 20. At what current must it trip within 20 s from cold, in A?\",\n      hint: 'The class test is at 7.2 times the setting.',\n      why: 'The class test is at 7.2 times the setting. 7.2 × 32 = 230.4 A. Class 20 must trip within 20 s at that current, from cold.' },\n    { show: true, name: 'A heavy start', a: { prot: 'relay' }, ctl: ['cls'], btn: ['start', 'reset', 'cold'], dur: 4.5,\n      script: [[0.4, coldT(0.5)], [1.0, ghostOf('10', '20')], [1.0, startGo]],\n      text: \"Press Cold, then Start heavy fan on class 10. The fan draws 6 times rated for 20 s while it runs up. At 6 times, the heat in is 36 times. The relay's small store fills fast. It trips at 14.5 s, before the fan is up to speed. Yet the winding has reached only 23%. Switch to class 20 and start again. This time the start passes. From hot, the same start would take the winding past its line.\",\n      read: 'Class 10 trips the 20 s fan start at 14.5 s with the winding at 23%. Class 20 lets it through. From hot, the start would take the winding past its line.',\n      still: () => setStill() },\n    { kind: 'pick', name: 'Trips on every start', a: { prot: 'relay', pre: preStart }, after: [[0.3, replayAs('20')]],\n      opts: P8, want: P8[1],\n      task: 'A fan takes 20 s to run up. Its class 10 relay trips on every start. What do you change?',\n      hint: 'Compare the start with what the class allows.',\n      hints: { [P8[0]]: 'The dial is set to the rated current. Turn it up, and the relay no longer trips on a running overload of 1.4 times.', [P8[2]]: 'Class 10A has the same 10 s limit as class 10.' },\n      why: 'The start lasts longer than class 10 allows. Class 20 trips at 29 s here, so the 20 s start passes. The dial stays at the rated current, so a running overload still trips it.' },\n    { show: true, name: 'A locked rotor', a: { prot: 'relay' }, ctl: ['lock', 'cls', 'prot'], btn: ['reset', 'cold'], dur: 4.0,\n      script: [[0.5, lockOn], [0.5, ghostOf('10', '30')], [0.5, goS]],\n      text: 'Lock the rotor while the motor runs at rated current. It draws 6 times rated, or 300 A. The winding reaches its line in 12.9 s. Class 10 trips at 2.9 s. Class 30 trips at 8.8 s, much closer to the line. So a higher class is not safer. It only buys time for a start. Choose the lowest class that lets your start through.',\n      read: 'On a locked rotor, the winding reaches its line in 12.9 s. Class 10 trips at 2.9 s, and class 30 at 8.8 s.',\n      still: () => setStill() },\n    { kind: 'pick', name: 'A quick pump', a: { prot: 'relay', cls: '30' }, after: [[0.3, lockOn], [0.3, ghostOf('30', '10')], [0.3, goS]],\n      opts: P10, want: P10[0],\n      task: 'A pump reaches speed in 3 s. Which trip class do you choose?',\n      hint: 'Choose the lowest class that lets the start through.',\n      hints: { [P10[1]]: 'Any class lets a 3 s start through. Class 10 trips sooner on a stall.', [P10[2]]: 'Class 30 lets a stall heat the winding three times as long as class 10 here.' },\n      why: 'A 3 s start passes any class. Class 10 trips soonest on a stall. So it leaves the winding the most margin.' },\n    { kind: 'pick', name: 'A blocked fan', a: { prot: 'relay' }, after: [[0.3, fanOn], [0.8, goS]],\n      opts: P11, want: P11[1],\n      task: 'A motor runs at rated current, with only the relay to protect it. Something blocks its cooling fan. What does the relay do?',\n      hint: 'Ask what the relay measures.',\n      hints: { [P11[0]]: 'The relay knows only the current. Is the current any higher?', [P11[2]]: 'Its store fills from the current. The current is still at rated.' },\n      why: \"The relay's copy fills from current alone. A blocked fan changes the winding's cooling, not its current. So the dashed trace stays at 80%.\" },\n    { show: true, name: 'The thermistor', a: { prot: 'relay' }, ctl: ['fan', 'prot'], btn: ['reset', 'cold'], dur: 4.7,\n      script: [[0.4, fanOn], [0.9, toProt('both')], [1.2, goS]],\n      text: \"Switch Fan blocked on. The winding's drain shrinks to half. The winding now heads for 160%. It crosses its line in 17 minutes. The dashed trace sits at 80% the whole time. The relay cannot see the extra heat. Set Protection to both. The *thermistor* sits in the winding and reads its temperature. A thermistor relay watches it. Just past the line, it opens the contactor's coil circuit.\",\n      read: 'With the fan blocked at rated current, the winding crosses its line in 17 minutes. The relay stays at 80%, but the thermistor trips.',\n      still: () => setStill() },\n    { kind: 'pick', name: 'Thermistor alone', a: { prot: 'therm' }, after: [[0.3, lockOn], [0.3, goS]],\n      opts: P13, want: P13[2],\n      task: 'Only a thermistor protects the motor, and its rotor locks. What happens?',\n      hint: 'Ask what the thermistor reads.',\n      hints: { [P13[0]]: 'The thermistor reads temperature, not current. It waits for the heat to reach it.', [P13[1]]: 'The winding does pass the line. The sensor follows it there.' },\n      why: 'The winding passes its line at 12.9 s. The sensor lags behind and catches up slowly. It trips at 28 s, with the winding at 123%. That is why the two are fitted together. The relay acts fast on current. The thermistor sees heat the relay cannot.' },\n    { kind: 'pick', name: 'Reset refused', a: { prot: 'relay', pre: preTrip(404) }, hide: ['reset'], after: [[0.3, unhold]],\n      opts: P14, want: P14[2],\n      task: 'The relay tripped a minute ago. You press Reset and nothing happens. Why?',\n      read: 'The relay tripped a minute ago. Reset does nothing. Why?',\n      hint: 'Look at the dashed trace and the relay level.',\n      hints: { [P14[0]]: 'Look at the dashed trace. It must fall first.', [P14[1]]: 'The motor stopped when the relay tripped. Reset needs a cool store, not a running motor.' },\n      why: 'The bimetal stays bent until it cools. Here, class 10 needs 91 s to fall back below 80%. That stops anyone restarting a hot motor on a full store.' },\n    { kind: 'pick', name: 'Tripped, yet running', a: { prot: 'relay', pre: preWeld }, after: [],\n      opts: P15, want: P15[1],\n      task: 'An overload relay shows tripped, yet the motor runs on. What is the likeliest cause?',\n      hint: 'Ask what the relay actually opens.',\n      hints: { [P15[0]]: 'A relay set too high would not have tripped at all.', [P15[2]]: 'It has tripped. Its job ends once it opens its contact.' },\n      why: \"An overload relay does not break the motor current itself. It opens a contact in the contactor's coil circuit. If the motor runs on, that circuit did not open, or the contactor did not drop out.\" },\n  ];\n  const FINISH = \"An overload relay copies the winding's heat from the current. So set it to the rated current. Choose the lowest trip class that lets the start through. The relay is blind to cooling, so a blocked fan goes unseen. Fit a thermistor in the winding alongside it. Next: motor protection relays.\";\n  const idx = (name) => STEPS.findIndex((d) => d.name === name);\n\n  // ================= state =================\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  let S = STEPS.map(blank);\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let W = world(STEPS[0]);\n  let held = false, finished = false, lastStep = -1, lastDone = false;\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const quiet = () => REDUCE || testing();\n  const hid = (d, st, key) => !d.show && !solved(st) && (d.hide || []).indexOf(key) >= 0;\n\n  // ================= text with amber key terms (built with K.el, never innerHTML) =================\n  const UNIT_GAP = /(\\d) (?=(?:kW|A\\b|V\\b|s\\b|min\\b))/g;\n  function write(node, s) {\n    s = String(s || '').replace(UNIT_GAP, '$1' + NB);\n    if (node.__s === s) return;\n    node.__s = s;\n    node.textContent = '';\n    s.split(/\\*([^*]+)\\*/).forEach((seg, k) => {\n      if (!seg) return;\n      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));\n    });\n  }\n  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };\n  const trim1 = (v) => K.fmt(v, { decimals: 1 }).replace(/\\.0$/, '');\n  const fmtL = (v) => String(Math.round(v * 100) / 100);\n  const fmtH = (v) => String(Math.round(v * 100) / 100);\n  const fmtA = (a) => String(Math.round(a * 10) / 10);\n  function fmtT(t) {\n    if (t < 59.95) return trim1(t) + NB + 's';\n    if (t < 119.5) return Math.round(t) + NB + 's';\n    const m = t / 60;\n    return (m < 99.95 ? trim1(m) : String(Math.round(m))) + NB + 'min';\n  }\n  const fmtCross = (t) => (t < 119.5 ? trim1(t) + NB + 's' : Math.round(t / 60) + NB + 'min');\n  const pct = (v) => Math.round(v * 100);\n\n  // ================= controls =================\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);\n  const CTL = {\n    load: K.control({ id: 'load', label: 'Load', min: 1, max: 7.2, step: 0.05, value: 1, fmt: (v) => fmtL(v) + ' × rated', snap: [1.05, 1.1, 1.2, 6, 7.2], into: '#switches' }),\n    cls: K.choice({ id: 'cls', label: 'Trip class', options: ['10A', '10', '20', '30'], value: '10', into: '#switches' }),\n    prot: K.choice({ id: 'prot', label: 'Protection', options: [{ value: 'none', label: 'None' }, { value: 'relay', label: 'Relay' }, { value: 'therm', label: 'Thermistor' }, { value: 'both', label: 'Both' }], value: 'none', into: '#switches' }),\n    fan: K.toggle({ id: 'fan', label: 'Fan blocked', value: false, into: '#switches' }),\n    lock: K.toggle({ id: 'lock', label: 'Rotor locked', value: false, into: '#switches' }),\n  };\n  const IDS = ['load', 'cls', 'prot', 'fan', 'lock'];\n  const pushed = { load: 1, cls: '10', prot: 'none', fan: false, lock: false };\n  const same = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 1e-6 : a === b);\n  function worldVal(id) { return id === 'load' ? Math.round(W.load * 20) / 20 : W[id]; }\n  function syncCtl() {\n    IDS.forEach((id) => { const v = worldVal(id); if (!same(pushed[id], v)) { CTL[id].set(v, true); pushed[id] = CTL[id].get(); } });\n  }\n  const ctlOn = (d, id) => !finished && !held && !!d.show && (d.ctl || []).indexOf(id) >= 0;\n  const btnOn = (key) => { const d = STEPS[at()]; return !finished && !held && !!d.show && (d.btn || []).indexOf(key) >= 0; };\n  function restart(w) { capture(w); w.ghost = null; go(w); }\n  // While the Load slider is held, the clock waits: the run starts from where it stood when he lets go.\n  let sliding = false, slid = false;\n  CTL.load.el.addEventListener('pointerdown', () => { sliding = true; slid = false; });\n  ['pointerup', 'pointercancel'].forEach((e) => document.addEventListener(e, () => {\n    if (!sliding) return;\n    sliding = false;\n    if (slid && !W.run) { slid = false; go(W); render(at()); kick(); }\n  }, true));\n  function applyCtl(id, v) {\n    const w = W;\n    w.msg = '';\n    if (id === 'cls') {\n      if (relayOn(w.prot) && activity(w.run)) { replayAs(v)(w); return; }\n      capture(w); w.cls = v; w.ghost = null; go(w); return;\n    }\n    if (id === 'load' && sliding) { capture(w); w.ghost = null; w.load = Math.round(v * 100) / 100; w.stopped = false; slid = true; return; }\n    if (id === 'load') { w.load = Math.round(v * 100) / 100; w.stopped = false; }\n    else if (id === 'prot') { w.prot = v; w.thop = 1; }\n    else if (id === 'fan') { w.fan = !!v; w.fbop = v ? 1 : 0; }\n    else if (id === 'lock') { w.lock = !!v; w.lkop = 1; w.stopped = false; }\n    restart(w);\n  }\n  const startBtn = K.button({ label: 'Start heavy fan', into: '#tools', press: () => {\n    if (!btnOn('start')) return;\n    userAct(); const w = W;\n    if (isTripped(w)) { w.msg = 'The ' + (tripWho(w) === 'relay' ? 'relay' : 'thermistor') + ' has tripped. Reset it before a start.'; return; }\n    capture(w); w.ghost = null; w.start = true; w.stopped = false; go(w); kick();\n  } });\n  const resetBtn = K.button({ label: 'Reset', secondary: true, into: '#tools', press: () => {\n    if (!btnOn('reset')) return;\n    userAct(); const w = W;\n    if (!isTripped(w)) return;\n    const who = tripWho(w), q = now(w), v = who === 'relay' ? q.r : q.s;\n    if (v >= RESET) { w.msg = who === 'relay' ? \"Reset refused. The relay's store is still above 80%.\" : 'Reset refused. The thermistor is still above 80%.'; return; }\n    capture(w); w.btrip = null; w.ghost = null; w.stopped = false; go(w); kick();\n  } });\n  const coldBtn = K.button({ label: 'Cold', secondary: true, into: '#tools', press: () => {\n    if (!btnOn('cold')) return;\n    userAct(); const w = W;\n    capture(w); cold(w); w.ghost = null; w.stopped = true; go(w); kick();\n  } });\n  const BTN = [['start', startBtn], ['reset', resetBtn], ['cold', coldBtn]];\n\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; playAfter(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); playAfter(i); }\n          else st.res = 'wrong';\n        } else { st.res = r.state; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res === 'right') playAfter(i);\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()];\n    if (d.show || finished || !solved(S[at()])) return;\n    S[at()].why = !S[at()].why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const d = STEPS[at()];\n    if (!d.show || finished) return;\n    held = false; anim.pause();\n    W = world(d); queueScript(W, d.script);\n    kick();\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; anim.pause();\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n  const RW = K.readout({ id: 'wlev', label: 'Winding level', unit: '%', decimals: 0, into: '#outs' });\n  const RR = K.readout({ id: 'rlev', label: 'Relay level', unit: '%', decimals: 0, into: '#outs' });\n  const RT = K.readout({ id: 'time', label: 'Time', fmt: (v) => fmtT(v), into: '#outs' });\n\n  // ================= motion: one animation runs every demonstration and every move =================\n  const anim = K.anim({ button: false, label: 'The run', step: (dt) => {\n    if (finished || held) return false;\n    stepW(W, Math.min(dt, 0.1));\n    render(at());\n    return !settledW(W);\n  } });\n  function kick() {\n    if (held) return;\n    if (quiet()) { finish(W); return; }\n    if (!settledW(W) && !anim.playing()) anim.play();\n  }\n  // Dan's own move ends a demonstration where it stands.\n  function userAct() {\n    held = false; W.Q = [];\n    W.tw.forEach((x) => { W[x.key] = x.to; });\n    W.tw = []; W.holdAt = null; W.msg = '';\n  }\n  function enterStep(i) {\n    const d = STEPS[i];\n    held = false; anim.pause();\n    enter('stepbox');\n    W = world(d);\n    if (d.show) queueScript(W, d.script);\n    else if (d.after && d.after.length && solved(S[i])) { queueScript(W, d.after); finish(W); }\n  }\n  function playAfter(i) {\n    const d = STEPS[i];\n    if (!d.after || !d.after.length || i !== at()) return;\n    anim.pause();\n    W = world(d); queueScript(W, d.after);\n    kick();\n  }\n  // The finished picture a still shows (the read-through): the demonstration at the moment its words end on.\n  function setStill() {\n    const d = STEPS[at()];\n    anim.pause(); held = true;\n    W = world(d); queueScript(W, d.script); finish(W);\n    K.refresh();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.offsetWidth;\n    box.classList.add('enter');\n  }\n\n  // ================= drawing =================\n  const TY0 = 38, TY1 = 128, TP = (TY1 - TY0) / YMAX;         // tanks: 0 to 160% of the limit\n  const WX0 = 40, WX1 = 130, RX0 = 222, RX1 = 258, TAPW = 70, TAPR = 240, FX = 160, FY = 120;\n  const GX0 = 40, GX1 = 280, GY0 = 188, GY1 = 328, PY = (GY1 - GY0) / YMAX;   // the graph\n  const ty = (v) => TY1 - TP * K.clamp(v, 0, YMAX);\n  const gy = (v) => GY1 - PY * K.clamp(v, 0, YMAX);\n  const svg = el('scene'), art = el('art');\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const r2 = (v) => Math.round(v * 100) / 100;\n  function S_(tag, attrs, text, into) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; (into || art).appendChild(n); return n; }\n  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });\n  const tx = (x, y, s, cls, anchor, extra) => S_('text', Object.assign({ class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, extra || {}), s);\n  function flow(x1, y1, x2, y2, wd, off) {\n    if (wd < 0.4 || Math.abs(x2 - x1) + Math.abs(y2 - y1) < 1) return;\n    const n = ln('flow', x1, y1, x2, y2);\n    n.setAttribute('stroke-width', r1(wd)); n.setAttribute('stroke-dashoffset', off);\n  }\n  function fanIcon(ang, bop) {\n    S_('circle', { class: 'fan', cx: FX, cy: FY, r: 10 });\n    const g = S_('g', { transform: 'rotate(' + r1(ang) + ' ' + FX + ' ' + FY + ')' });\n    [0, 120, 240].forEach((a) => S_('ellipse', { class: 'blade', cx: FX, cy: FY - 5, rx: 2.6, ry: 4.6, transform: 'rotate(' + a + ' ' + FX + ' ' + FY + ')' }, null, g));\n    if (bop > 0.01) ln('block', FX - 9, FY + 9, FX + 9, FY - 9).setAttribute('opacity', r2(bop));\n  }\n  // A trace up to time tmax (from tmin), cut where it leaves the top of the graph.\n  function trace(run, gx, key, cls, tmax, tmin, op) {\n    const out = [], P = run.pts;\n    let exit = null;\n    const push = (q) => { out.push(r1(gx(q.t)) + ',' + r1(gy(q[key]))); };\n    const from = tmin || 0;\n    for (let k = 0; k < P.length; k++) {\n      let q = P[k];\n      if (q.t < from - 1e-9) continue;\n      if (q.t > tmax + 1e-9) { const a = P[k - 1]; if (a && a.t < tmax) q = stateAt(run, tmax); else break; }\n      if (q[key] > YMAX) {\n        const a = out.length ? P[k - 1] : null;\n        if (a && a[key] < YMAX) { const f = (YMAX - a[key]) / (q[key] - a[key]), t = a.t + (q.t - a.t) * f; exit = [gx(t), gy(YMAX)]; out.push(r1(exit[0]) + ',' + r1(exit[1])); }\n        break;\n      }\n      push(q);\n      if (q.t >= tmax - 1e-9) break;\n    }\n    if (out.length > 1) { const n = S_('polyline', { class: cls, points: out.join(' ') }); if (op != null && op < 1) n.setAttribute('opacity', r2(op)); }\n    return exit;\n  }\n\n  function paint() {\n    const w = W, i = at(), d = STEPS[i], st = S[i];\n    art.textContent = '';\n    const run = w.run, q = now(w), I = curAt(w), rOn = relayOn(w.prot), sOn = thermOn(w.prot), c = w.fan ? 0.5 : 1;\n    const off = r1(-(w.time * 26) % 20);\n    // ---- the current, and the taps it feeds ----\n    ln('wire', 10, 20, rOn ? TAPR : TAPW, 20);\n    ln('wire', TAPW, 20, TAPW, 27);\n    if (rOn) ln('wire', TAPR, 20, TAPR, 27);\n    tx(10, 13, 'current ' + (hid(d, st, 'amps') ? '?' : fmtA(I * IFL) + NB + 'A'), 'tl', 'start');\n    if (I > 0) tx(TAPW + 13, 33, 'heat in × ' + fmtH(I * I), 'tm', 'start');\n    // ---- the winding's store ----\n    const yw = ty(q.th);\n    if (I > 0) flow(TAPW, 27, TAPW, yw, Math.min(16, 3 * I * I), off);\n    S_('rect', { class: 'heat', x: WX0 + 1, y: r1(yw), width: WX1 - WX0 - 2, height: r1(Math.max(0, TY1 - 1 - yw)) });\n    ln('sw', WX0 + 1, yw, WX1 - 1, yw);\n    if (sOn) ln('ss', WX0 + 5, ty(q.s), WX1 - 5, ty(q.s)).setAttribute('opacity', r2(w.thop));\n    S_('path', { class: 'tank', d: 'M' + WX0 + ' ' + TY0 + 'V' + TY1 + 'H' + WX1 + 'V' + TY0 });\n    ln('lim', WX0 - 6, ty(1), WX1 + 6, ty(1));\n    tx(WX0 - 8, ty(1) + 4.5, 'limit', 'tw', 'end');\n    flow(WX1, FY, FX - 11, FY, Math.min(14, 3 * q.th * c / K8), off);\n    fanIcon(w.fang, w.fan ? w.fbop : 0);\n    tx(85, 144, 'winding', 'tl');\n    if (w.lock) tx(85, 158, 'rotor locked', 'tw', 'middle', w.lkop < 1 ? { opacity: r2(w.lkop) } : null);\n    if (!w.fan || w.fbop < 0.99) tx(FX, 144, 'fan', 'tm', 'middle', w.fan ? { opacity: r2(1 - w.fbop) } : null);\n    if (w.fan && w.fbop > 0.01) tx(FX, 144, 'fan blocked', 'tw', 'middle', w.fbop < 1 ? { opacity: r2(w.fbop) } : null);\n    // ---- the relay's store ----\n    if (rOn) {\n      const yr = ty(q.r);\n      if (I > 0) flow(TAPR, 27, TAPR, yr, Math.min(10, 2 * I * I), off);\n      S_('rect', { class: 'heat', x: RX0 + 1, y: r1(yr), width: RX1 - RX0 - 2, height: r1(Math.max(0, TY1 - 1 - yr)) });\n      ln('srs', RX0 + 1, yr, RX1 - 1, yr);\n      S_('path', { class: 'tank', d: 'M' + RX0 + ' ' + TY0 + 'V' + TY1 + 'H' + RX1 + 'V' + TY0 });\n      ln('lim', RX0 - 6, ty(1), RX1 + 6, ty(1));\n      tx(RX1 + 8, ty(1) + 4.5, 'trip', 'tw', 'start');\n      flow(RX1, FY, 282, FY, Math.min(10, 2 * q.r / K8), off);\n      tx(240, 144, 'relay', 'tl');\n      tx(240, 158, 'class ' + w.cls, 'tm');\n    } else tx(240, 90, 'no relay fitted', 'tm');\n\n    // ---- the graph: both levels against time ----\n    const span = run ? run.span : 30, gx = (t) => GX0 + (GX1 - GX0) * t / span;\n    ln('ax', GX0, GY0 - 4, GX0, GY1); ln('ax', GX0, GY1, GX1, GY1);\n    [0, 0.5, 1, 1.5].forEach((v) => { ln('ax', GX0 - 4, gy(v), GX0, gy(v)); tx(GX0 - 7, gy(v) + 4.5, String(pct(v)), 'tm', 'end'); });\n    tx(4, 178, '% of limit', 'tm', 'start');\n    const stp = TICK[span] || span / 3, secsAxis = span <= 120;\n    for (let t = 0; t <= span + 1e-9; t += stp) {\n      ln('ax', gx(t), GY1, gx(t), GY1 + 4);\n      const v = secsAxis ? t : t / 60, last = t > span - stp / 2;\n      tx(gx(t), GY1 + 16, String(Math.round(v)) + (last ? NB + (secsAxis ? 's' : 'min') : ''), 'tm');\n    }\n    ln('lim', GX0, gy(1), GX1, gy(1));\n    tx(GX1 + 4, gy(1) + 4.5, 'limit', 'tw', 'start');\n    const T = run && run.trip && !run.trip.carried && w.p >= run.trip.t - 1e-9 ? run.trip : null;\n    const showReset = rOn && isTripped(w) && tripWho(w) === 'relay' && !weldedOn(w) && !hid(d, st, 'reset');\n    if (showReset) { ln('rst', run && run.trip && !run.trip.carried ? gx(run.trip.t) : GX0, gy(RESET), GX1, gy(RESET)); tx(GX1 + 4, gy(RESET) + 4.5, 'reset', 'tm', 'start'); }\n    const items = [];\n    const add = (op, it) => { if (op > 0.01) items.push(Object.assign({ op: r2(op) }, it)); };\n    // The faint run: the same start on another class.\n    if (w.grun && w.gop > 0.01) {\n      trace(w.grun, gx, 'th', 'gw', span, 0, w.gop);\n      trace(w.grun, gx, 'r', 'gr', span, 0, w.gop);\n      const G = w.grun.trip && !w.grun.trip.carried ? w.grun.trip : null;\n      if (G) {\n        S_('circle', { class: 'gdot', cx: r1(gx(G.t)), cy: r1(gy(1)), r: 4, opacity: r2(w.gop) });\n        add(w.gop, { x: gx(G.t), y: gy(1) - 14, text: 'class ' + w.ghost.cls + ' trips ' + fmtT(G.t), class: 'tm' });\n        if (w.grun.inp.start) {\n          const gth = stateAt(w.grun, G.t).th;\n          S_('circle', { class: 'gdot', cx: r1(gx(G.t)), cy: r1(gy(gth)), r: 3.5, opacity: r2(w.gop) });\n          add(w.gop, { x: gx(G.t) + 6, y: gy(gth) + 16, text: 'winding ' + pct(gth) + '%', class: 'tm' });\n        }\n      }\n    }\n    let exit = null;\n    if (run) {\n      if (w.urun && T && w.p > T.t) {\n        trace(w.urun, gx, 'th', 'gw', w.p, T.t, 1);\n        const uc = w.urun.cross;\n        if (uc != null && w.p >= uc) { S_('circle', { class: 'gdot', cx: r1(gx(uc)), cy: r1(gy(1)), r: 4 }); add(1, { x: gx(uc), y: gy(1) + 16, text: 'unprotected, line ' + fmtCross(uc), class: 'tm' }); }\n      }\n      exit = trace(run, gx, 'th', 'sw', w.p);\n      if (rOn) trace(run, gx, 'r', 'sr', w.p);\n      if (sOn) trace(run, gx, 's', 'ss', w.p, 0, w.thop);\n      if (moving(w)) {\n        S_('circle', { class: 'pen', cx: r1(gx(w.p)), cy: r1(gy(q.th)), r: 3.5 });\n        if (rOn) S_('circle', { class: 'pen r', cx: r1(gx(w.p)), cy: r1(gy(q.r)), r: 3.5 });\n      }\n      // The winding meets its line (when nothing trips first).\n      if (run.cross != null && w.p >= run.cross && (!run.trip || run.trip.carried || run.cross <= run.trip.t)) {\n        S_('circle', { class: 'ring', cx: r1(gx(run.cross)), cy: r1(gy(1)), r: 4.5 });\n        add(1, { x: gx(run.cross), y: gy(1) - 14, text: 'reaches line ' + fmtCross(run.cross), class: 'tw' });\n      }\n      if (T) {\n        S_('circle', { class: 'dot', cx: r1(gx(T.t)), cy: r1(gy(1)), r: 4.5 });\n        add(1, { x: gx(T.t), y: gy(1) - 14, text: (w.grun ? 'class ' + w.cls : T.who === 'relay' ? 'relay' : 'thermistor') + ' trips ' + fmtT(T.t), class: 'tw' });\n        if (!w.grun && (!run.inp.lock || T.who === 'therm')) {\n          const th = stateAt(run, T.t).th;\n          S_('circle', { class: 'pen', cx: r1(gx(T.t)), cy: r1(gy(th)), r: 3.5 });\n          add(1, { x: gx(T.t) + 6, y: gy(th) + 16, text: 'winding ' + pct(th) + '%', class: 'tn' });\n        }\n        if (T.who === 'relay' && run.back != null && w.p >= run.back && showReset) {\n          S_('circle', { class: 'gdot', cx: r1(gx(run.back)), cy: r1(gy(RESET)), r: 3.5 });\n          add(1, { x: gx(run.back), y: gy(RESET) + 16, text: 'below 80% after ' + fmtT(run.back - T.t), class: 'tm' });\n        }\n      }\n      // A heavy start: the end of the run-up, and where the relay's store stands then.\n      if (run.inp.start && !run.inp.stopped && w.p >= RUNUP && !(T && T.t < RUNUP)) {\n        ln('up', gx(RUNUP), GY1, gx(RUNUP), GY0);\n        add(1, { x: gx(RUNUP), y: GY0 + 6, text: 'up to speed', class: 'tc' });\n        if (rOn) {\n          const rv = stateAt(run, RUNUP).r;\n          S_('circle', { class: 'pen r', cx: r1(gx(RUNUP)), cy: r1(gy(rv)), r: 3.5 });\n          add(1, { x: gx(RUNUP) + 6, y: gy(rv) + 16, text: 'relay ' + pct(rv) + '%', class: 'tc' });\n        }\n      }\n      if (exit) add(1, { x: exit[0], y: exit[1] + 14, text: 'off the scale', class: 'tw' });\n    } else {\n      S_('circle', { class: 'pen', cx: GX0, cy: r1(gy(q.th)), r: 3.5 });\n      if (rOn) S_('circle', { class: 'pen r', cx: GX0, cy: r1(gy(q.r)), r: 3.5 });\n    }\n    // ---- the key ----\n    const key = (x, cls, s, op) => { const a = ln(cls, x, 367.5, x + 22, 367.5), b = tx(x + 27, 372, s, 'tm', 'start'); if (op != null && op < 1) { a.setAttribute('opacity', r2(op)); b.setAttribute('opacity', r2(op)); } };\n    key(10, 'sw', 'winding');\n    let kx = 104;\n    if (rOn) { key(kx, 'sr', 'relay'); kx += 82; }\n    if (sOn) key(kx, 'ss', 'thermistor', w.thop);\n    const lg = S_('g', {});\n    const made = K.labels(lg, items.map((it) => { const o = Object.assign({}, it); delete o.op; return o; }), { avoid: art });\n    items.forEach((it, k) => { if (made[k] && it.op < 1) made[k].setAttribute('opacity', it.op); });\n    svg.setAttribute('aria-label', describe(w));\n  }\n  function describe(w) {\n    const q = now(w), rOn = relayOn(w.prot);\n    let s = 'Top: the winding drawn as a tank of heat, filled by the current and drained by its ' + (w.fan ? 'blocked fan' : 'fan') + ', with its red limit line. ';\n    s += rOn ? 'Beside it, the relay’s small tank with its trip line. ' : 'No relay is fitted. ';\n    s += 'Below: their levels against time, with the red line at 100%. ';\n    s += q.th > 1 ? 'The winding is past its limit.' : 'The winding is below its limit.';\n    if (isTripped(w)) s += ' The ' + (tripWho(w) === 'relay' ? 'relay' : 'thermistor') + ' has tripped.';\n    return s;\n  }\n\n  // The line under the picture: one short line on what is happening now (the banner speaks for a trip).\n  function sayNow() {\n    const w = W, I = curAt(w), c = w.fan ? 0.5 : 1, q = now(w);\n    if (isTripped(w)) return '';\n    if (I === 0) return q.th < 0.005 ? 'Stopped, and both stores are cold.' : 'Stopped, so both stores drain.';\n    if (w.lock) return 'Locked rotor: 300 A, so 36 times the heat.';\n    if (w.run && w.run.inp.start && w.p < RUNUP) return 'Running up: 300 A, so 36 times the heat.';\n    const ws = pct(K8 * I * I / c);\n    const to = ws > 160 ? 'far past its line.' : ws + '% of its limit.';\n    return (w.fan ? 'Fan blocked: the winding heads for ' : 'At ' + fmtA(I * IFL) + ' A, the winding heads for ') + to;\n  }\n  function bannerText(w) {\n    if (w.msg) return w.msg;\n    if (!isTripped(w)) return '';\n    const name = tripWho(w) === 'relay' ? 'relay' : 'thermistor';\n    if (weldedOn(w)) return 'The relay tripped at ' + fmtT(w.run.trip.t) + ', yet the current still flows.';\n    return w.run && !w.run.trip.carried ? 'The ' + name + ' tripped at ' + fmtT(w.run.trip.t) + ', so the current stopped.' : 'The ' + name + ' has tripped, so the motor is stopped.';\n  }\n  // ================= layout =================\n  function layout(i) {\n    const d = STEPS[i], st = S[i], sol = solved(st), w = W;\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    const showOn = !finished && !held && !!d.show;\n    let anyB = false;\n    BTN.forEach((b) => { const on = showOn && (d.btn || []).indexOf(b[0]) >= 0; b[1].el.hidden = !on; anyB = anyB || on; });\n    el('tools').hidden = !anyB;\n    let any = false;\n    IDS.forEach((id) => { const on = ctlOn(d, id); CTL[id].el.hidden = !on; any = any || on; });\n    el('switches').hidden = !any;\n    replayBtn.el.hidden = !showOn || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const ban = el('banner'), bt = bannerText(w);\n    write(ban, bt); ban.hidden = !bt;\n    const say = el('say'), sayText = showOn ? sayNow() : '';\n    write(say, sayText); say.hidden = !sayText;\n    const q = now(w);\n    RW.set(Math.round(q.th * 100));\n    RR.el.hidden = !relayOn(w.prot);\n    RR.set(Math.round(q.r * 100));\n    RT.set(w.run ? w.p : 0);\n    // The puzzle.\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      setL(b, opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    el('answers').hidden = d.kind !== 'typed';\n    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sol;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    let said = '';\n    if (!d.show) {\n      if (st.res === 'right') said = 'That\\'s it.' + (d.note ? ' ' + d.note : '');\n      else if (st.res === 'shown') said = 'Here is the working.' + (d.note ? ' ' + d.note : '');\n      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;\n      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';\n    }\n    write(fb, said);\n    const why = el('why');\n    why.hidden = d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    setL(whyBtn, st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sol;\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sol);\n    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  }\n  function render(i) { syncCtl(); layout(i); paint(); }\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = at(), d = STEPS[i];\n    if (i !== lastStep) { lastStep = i; enterStep(i); }\n    IDS.forEach((id) => {\n      if (same(p[id], pushed[id])) return;\n      if (ctlOn(d, id)) { userAct(); applyCtl(id, p[id]); pushed[id] = p[id]; }\n      else CTL[id].set(pushed[id], true);\n    });\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    if (quiet() && !held) finish(W);\n    render(i);\n    kick();\n  });\n\n  // ================= known answers, worked out by hand =================\n  const B = (th, r, s, trip) => ({ th, r, s: s == null ? th : s, trip: trip || null });\n  const RATED = B(0.8, 0.8), COLD = B(0, 0, 0);\n  const R = (base, o) => { const inp = Object.assign({ load: 1, fan: false, lock: false, start: false, stopped: false, prot: 'none', cls: '10' }, o); return runOf(base, inp, spanOf(base, inp)); };\n  const endShow = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.script); return finish(w); };\n  const endAfter = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.after); return finish(w); };\n  const r1d = (v) => Math.round(v * 10) / 10;\n\n  K.check('The trip class is the maximum tripping time in seconds from a cold state at 7.2 times the setting current: from cold at 7.2 times, classes 10A and 10 trip at 10 s, class 20 at 20 s and class 30 at 30 s', () =>\n    ['10A', '10', '20', '30'].every((c) => { const r = R(COLD, { load: 7.2, prot: 'relay', cls: c }); return !!r.trip && Math.abs(r.trip.t - CLASSN[c]) < 0.01; }),\n  { source: SRC_CLASS });\n  K.check('The setting current is the rated current of the motor, with no tripping at 1.05 times and tripping at 1.2 times in less than 2 hours: at 1.05 times the relay’s store settles at 88% and never trips; at 1.2 times class 10 trips at 5.7 min and class 30 at 17.2 min', () => {\n    const a = R(RATED, { load: 1.05, prot: 'relay' }), b = R(RATED, { load: 1.2, prot: 'relay' }), c = R(RATED, { load: 1.2, prot: 'relay', cls: '30' });\n    return !a.trip && pct(K8 * 1.05 * 1.05) === 88 && Math.abs(stateAt(a, a.span).r - 0.882) < 0.002 && r1d(b.trip.t / 60) === 5.7 && c.trip.t < 7200 && r1d(c.trip.t / 60) === 17.2;\n  }, { source: SRC_SET });\n  K.check('Starting current is typically six times a motor’s rated full-load current: the heavy fan’s run-up and the locked rotor are drawn at 6 × 50 = 300 A, and the fan falls back to 50 A once up to speed', () => {\n    const w = world({}); w.start = true; go(w); w.p = 10; const a = curAt(w) * IFL; w.p = 25; const b = curAt(w) * IFL;\n    const v = world({}); v.lock = true; go(v); v.p = 1;\n    return a === 300 && b === 50 && curAt(v) * IFL === 300 && ISTART * IFL === 300;\n  }, { source: SRC_KOHLER });\n  K.check('The motor current flows through the bimetal tripping elements and heats them: the relay’s store fills from the current alone, so with the fan blocked at rated current it stays at 80% while the winding heads for 160% and reaches its line at 17 min', () => {\n    const a = R(RATED, { fan: true, prot: 'relay' });\n    return !a.trip && a.pts.every((q) => Math.abs(q.r - 0.8) < 1e-9) && pct(K8 / 0.5) === 160 && Math.round(a.cross / 60) === 17;\n  });\n  K.check('An overload relay protects against a running over current that would cause overheating: at 1.2 times rated, classes 10, 20 and 30 each trip before the winding reaches its line', () =>\n    ['10', '20', '30'].every((c) => { const r = R(RATED, { load: 1.2, prot: 'relay', cls: c }); return !!r.trip && r.trip.who === 'relay' && stateAt(r, r.trip.t).th < 1 && r.cross == null; }),\n  );\n  K.check('The winding: from cold at rated current it is within 1% of 80% after 5 × 30 = 150 min; at 1.2 times it heads for 115% and reaches its line at 25 min; at 1.1 times it settles at 97%; the relay’s time constants are 410, 819 and 1229 s', () => {\n    const a = R(COLD, {}), b = R(RATED, { load: 1.2 }), c = R(RATED, { load: 1.1 });\n    return a.span === 9000 && stateAt(a, 9000).th >= 0.99 * K8 && stateAt(a, 8000).th < 0.99 * K8 && pct(K8 * 1.44) === 115 && Math.round(b.cross / 60) === 25 &&\n      pct(stateAt(c, c.span).th) === 97 && ['10', '20', '30'].map((x) => Math.round(tauR(x))).join(',') === '410,819,1229';\n  });\n  K.check('Starts and stalls: class 10 trips the 20 s fan start at 14.5 s with the winding at 23%; class 20 lets it through with its store at 69%, and trips at 29 s at 6 times from cold; the whole start takes the winding from 0 to 32% cold and from 80% to 111% hot, where class 20 trips at 5.9 s; on a locked rotor the winding reaches its line at 12.9 s, class 10 trips at 2.9 s and class 30 at 8.8 s, three times as long', () => {\n    const s10 = R(COLD, { start: true, prot: 'relay' }), s20 = R(COLD, { start: true, prot: 'relay', cls: '20' }), six = R(COLD, { load: 6, prot: 'relay', cls: '20' });\n    const c0 = R(COLD, { start: true }), h0 = R(RATED, { start: true }), h20 = R(RATED, { start: true, prot: 'relay', cls: '20' });\n    const l10 = R(RATED, { lock: true, prot: 'relay' }), l30 = R(RATED, { lock: true, prot: 'relay', cls: '30' }), ln0 = R(RATED, { lock: true });\n    return r1d(s10.trip.t) === 14.5 && pct(stateAt(s10, s10.trip.t).th) === 23 && !s20.trip && pct(stateAt(s20, RUNUP).r) === 69 && Math.round(six.trip.t) === 29 &&\n      pct(stateAt(c0, RUNUP).th) === 32 && pct(stateAt(h0, RUNUP).th) === 111 && r1d(h20.trip.t) === 5.9 &&\n      r1d(ln0.cross) === 12.9 && r1d(l10.trip.t) === 2.9 && r1d(l30.trip.t) === 8.8 && Math.round(l30.trip.t / l10.trip.t) === 3;\n  });\n  K.check('Heat the current cannot see: with the fan blocked and both fitted, the thermistor trips at 17.6 min; the thermistor alone on a locked rotor trips at 28 s with the winding at 123%; class 10 falls below 80% 91 s after a trip; at 1.2 times class 10 trips with the winding at 86%', () => {\n    const f = R(RATED, { fan: true, prot: 'both' }), t = R(RATED, { lock: true, prot: 'therm' }), b = R(RATED, { load: 1.2, prot: 'relay' });\n    return f.trip.who === 'therm' && r1d(f.trip.t / 60) === 17.6 && t.trip.who === 'therm' && Math.round(t.trip.t) === 28 && pct(stateAt(t, t.trip.t).th) === 123 &&\n      Math.round(b.back - b.trip.t) === 91 && pct(stateAt(b, b.trip.t).th) === 86;\n  });\n  K.check('Welded tips: the relay shows tripped at 5.7 min at 1.2 times rated, yet 60 A still flows and the winding keeps heating', () => {\n    const w = world(STEPS[idx('Tripped, yet running')]);\n    return isTripped(w) && r1d(w.run.trip.t / 60) === 5.7 && curAt(w) * IFL === 60 && stateAt(w.run, w.run.span).th > stateAt(w.run, w.run.trip.t).th;\n  });\n  K.check('A higher class always trips later, at every overload from 1.2 to 7.2 times, and class 10A is drawn as class 10', () =>\n    [1.2, 2, 4, 6, 7.2].every((x) => {\n      const t = ['10A', '10', '20', '30'].map((c) => R(RATED, { load: x, prot: 'relay', cls: c }).trip.t);\n      return t[0] === t[1] && t[1] < t[2] && t[2] < t[3];\n    }));\n  K.check('The typed answers come from the lesson’s figures: 5 × 30 = 150 min; 0.8 × 1.21 = 97%; 50 A in delta; 7.2 × 32 = 230.4 A; and each slip is the mistake its hint names', () => {\n    const T = (name) => STEPS[idx(name)], sv = (name) => T(name).slips.map((s) => s.value).join(',');\n    return T('Recall: the heat store').answer === 5 * 30 && sv('Recall: the heat store') === [30, 3 * 30].join(',') &&\n      T('At 1.1 times').answer === pct(K8 * 1.21) && T('At 1.1 times').accept[0] === r1d(K8 * 1.21 * 100) && sv('At 1.1 times') === [pct(K8 * 1.1), pct(1.21)].join(',') &&\n      T('Setting the relay').answer === IFL && sv('Setting the relay') === [Math.round(IFL / Math.sqrt(3)), 1.2 * IFL].join(',') &&\n      T('The class test').answer === r1d(7.2 * 32) && sv('The class test') === [20 * 32, 6 * 32].join(',');\n  });\n  K.check('Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle moves before Check, and each after-play ends on its answer', () => {\n    const timed = STEPS.every((d) => { if (!d.show) return true; const w = world(d); queueScript(w, d.script); finish(w); return d.dur <= 5 && w.time <= d.dur + 0.05; });\n    const afterTimed = STEPS.every((d) => { if (d.show || !d.after || !d.after.length) return true; const w = world(d); queueScript(w, d.after); finish(w); return w.time <= 5; });\n    const before = STEPS.every((d) => d.show || settledW(world(d)));\n    const e1 = endShow('Past the line'), e3 = endShow('The relay'), e5 = endShow('Trip class'), e7 = endShow('A heavy start'), e9 = endShow('A locked rotor'), e12 = endShow('The thermistor');\n    const ends = e1.load === 1.2 && e1.run.span === 2400 && Math.round(e1.run.cross / 60) === 25 && e1.p === 2400 &&\n      !!e3.run.trip && r1d(e3.run.trip.t / 60) === 5.7 &&\n      e5.cls === '30' && Math.abs(e5.run.trip.t - 30) < 0.02 && Math.abs(e5.grun.trip.t - 10) < 0.02 &&\n      e7.cls === '20' && !e7.run.trip && r1d(e7.grun.trip.t) === 14.5 && pct(stateAt(e7.run, RUNUP).r) === 69 &&\n      e9.lock && r1d(e9.run.trip.t) === 8.8 && r1d(e9.grun.trip.t) === 2.9 && !!e9.urun && r1d(e9.urun.cross) === 12.9 &&\n      e12.fan && e12.prot === 'both' && e12.run.trip.who === 'therm' && r1d(e12.run.trip.t / 60) === 17.6 && e12.run.pts.every((q) => Math.abs(q.r - 0.8) < 1e-9 || q.t > e12.run.trip.t);\n    const a0 = endAfter('Recall: the heat store'), a8 = endAfter('Trips on every start'), a10 = endAfter('A quick pump'), a13 = endAfter('Thermistor alone'), a14 = endAfter('Reset refused');\n    const after = a0.run.span === 9000 && a8.cls === '20' && !a8.run.trip && r1d(a8.grun.trip.t) === 14.5 && a10.cls === '10' && r1d(a10.run.trip.t) === 2.9 &&\n      a13.run.trip.who === 'therm' && Math.round(a13.run.trip.t) === 28 && a14.p === a14.run.span && Math.round(a14.run.back - a14.run.trip.t) === 91;\n    return timed && afterTimed && before && ends && after;\n  });\n\n  K.ready();\n</script>",
+  "title": "The heat store",
+  "brief": "The one thing you should see is the winding's trace climb past the red insulation line while the relay's dashed trace stays level, because the current has not changed, when you block the cooling fan at rated current.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "The trip class is the maximum tripping time in seconds from a cold state at 7.2 times the setting current: from cold at 7.2 times, classes 10A and 10 trip at 10 s, class 20 at 20 s and class 30 at 30 s",
+     "ok": true,
+     "source": "https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf?x-sign=9g6m1sqNbjIXmg2T3WyjIPZvizwAHsZTGn7ykPcYKBsKdf7IluORZLlElTP7YFlY"
+    },
+    {
+     "label": "The setting current is the rated current of the motor, with no tripping at 1.05 times and tripping at 1.2 times in less than 2 hours: at 1.05 times the relay’s store settles at 88% and never trips; at 1.2 times class 10 trips at 5.7 min and class 30 at 17.2 min",
+     "ok": true,
+     "source": "https://library.e.abb.com/public/4a999685b2974b06bc67c0b51845510c/1SAC200017M0002_en_D_Contactors%20and%20Overload%20relays%20guide.pdf"
+    },
+    {
+     "label": "Starting current is typically six times a motor’s rated full-load current: the heavy fan’s run-up and the locked rotor are drawn at 6 × 50 = 300 A, and the fan falls back to 50 A once up to speed",
+     "ok": true,
+     "source": "https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf"
+    },
+    {
+     "label": "The motor current flows through the bimetal tripping elements and heats them: the relay’s store fills from the current alone, so with the fan blocked at rated current it stays at 80% while the winding heads for 160% and reaches its line at 17 min",
+     "ok": true
+    },
+    {
+     "label": "An overload relay protects against a running over current that would cause overheating: at 1.2 times rated, classes 10, 20 and 30 each trip before the winding reaches its line",
+     "ok": true
+    },
+    {
+     "label": "The winding: from cold at rated current it is within 1% of 80% after 5 × 30 = 150 min; at 1.2 times it heads for 115% and reaches its line at 25 min; at 1.1 times it settles at 97%; the relay’s time constants are 410, 819 and 1229 s",
+     "ok": true
+    },
+    {
+     "label": "Starts and stalls: class 10 trips the 20 s fan start at 14.5 s with the winding at 23%; class 20 lets it through with its store at 69%, and trips at 29 s at 6 times from cold; the whole start takes the winding from 0 to 32% cold and from 80% to 111% hot, where class 20 trips at 5.9 s; on a locked rotor the winding reaches its line at 12.9 s, class 10 trips at 2.9 s and class 30 at 8.8 s, three times as long",
+     "ok": true
+    },
+    {
+     "label": "Heat the current cannot see: with the fan blocked and both fitted, the thermistor trips at 17.6 min; the thermistor alone on a locked rotor trips at 28 s with the winding at 123%; class 10 falls below 80% 91 s after a trip; at 1.2 times class 10 trips with the winding at 86%",
+     "ok": true
+    },
+    {
+     "label": "Welded tips: the relay shows tripped at 5.7 min at 1.2 times rated, yet 60 A still flows and the winding keeps heating",
+     "ok": true
+    },
+    {
+     "label": "A higher class always trips later, at every overload from 1.2 to 7.2 times, and class 10A is drawn as class 10",
+     "ok": true
+    },
+    {
+     "label": "The typed answers come from the lesson’s figures: 5 × 30 = 150 min; 0.8 × 1.21 = 97%; 50 A in delta; 7.2 × 32 = 230.4 A; and each slip is the mistake its hint names",
+     "ok": true
+    },
+    {
+     "label": "Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle moves before Check, and each after-play ends on its answer",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "load",
+    "cls",
+    "prot",
+    "fan",
+    "lock"
+   ],
+   "readouts": [
+    "wlev",
+    "rlev",
+    "time"
+   ],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 15,
+     "step": 1,
+     "steps": [
+      "Recall: the heat store",
+      "Past the line",
+      "At 1.1 times",
+      "The relay",
+      "Setting the relay",
+      "Trip class",
+      "The class test",
+      "A heavy start",
+      "Trips on every start",
+      "A locked rotor",
+      "A quick pump",
+      "A blocked fan",
+      "The thermistor",
+      "Thermistor alone",
+      "Reset refused",
+      "Tripped, yet running"
+     ],
+     "value": 0
+    },
+    {
+     "id": "load",
+     "kind": "control",
+     "label": "Load",
+     "min": 1,
+     "max": 7.2,
+     "step": 0.05,
+     "log": false,
+     "value": 1,
+     "shown": false,
+     "snap": [
+      1.05,
+      1.1,
+      1.2,
+      6,
+      7.2
+     ]
+    },
+    {
+     "id": "cls",
+     "kind": "choice",
+     "label": "Trip class",
+     "options": [
+      "10A",
+      "10",
+      "20",
+      "30"
+     ],
+     "labels": [
+      "10A",
+      "10",
+      "20",
+      "30"
+     ],
+     "value": "10",
+     "index": 1,
+     "shown": false
+    },
+    {
+     "id": "prot",
+     "kind": "choice",
+     "label": "Protection",
+     "options": [
+      "none",
+      "relay",
+      "therm",
+      "both"
+     ],
+     "labels": [
+      "None",
+      "Relay",
+      "Thermistor",
+      "Both"
+     ],
+     "value": "none",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "fan",
+     "kind": "toggle",
+     "label": "Fan blocked",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "lock",
+     "kind": "toggle",
+     "label": "Rotor locked",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Start heavy fan",
+    "Reset",
+    "Cold",
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "The run"
+   ],
+   "answers": [
+    {
+     "id": "a-settle",
+     "answer": 150,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-lvl",
+     "answer": 97,
+     "accept": [
+      96.8
+     ],
+     "ok": true
+    },
+    {
+     "id": "a-set",
+     "answer": 50,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-test",
+     "answer": 230.4,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T04:25:06.470Z",
+  "applied": [
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "From cold, the winding at 14.5 s is 28.8 × (1 − e^(−14.5/1800)) = 23%, not 32% (digits swapped); and the thermistor is a 20 s lag, not a fixed 20 s delay, so 12.9 s + 20 s would give 33 s, not the 28 s the model gives."
+   },
+   {
+    "path": "explain.text",
+    "problem": "The source says starting current stays high until about 75% of rated speed, not 'near speed'; and a 20% running overload does not push every real winding past its limit, so 'creeps past' is too absolute."
+   },
+   {
+    "path": "practice.text",
+    "problem": "Setting to rated current is wrong for a star-delta relay in the winding circuit (0.58 times, taught in lesson 4); timing a start means working near live parts, against the isolate-first line; thermistors are built into windings, not fitted later."
+   },
+   {
+    "path": "analogy.breaks",
+    "problem": "'Goes wrong only when the cooling changes' is too absolute: a relay also misjudges hot spots, ambient differences and a setting or curve that does not match the motor."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.numbers",
+    "problem": "The frozen numbers entry 'Winding level at 14.5 s, %' is 32; from cold the stated rule gives 28.8 × (1 − e^(−14.5/1800)) = 23%. The interactive should be built with 23."
+   },
+   {
+    "path": "interactive.numbers",
+    "problem": "'Thermistor lag, s (example)' 20 must be built as a first-order lag (time constant 20 s), not a pure delay: only the lag gives the stated 28 s locked-rotor trip and 123% winding level."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

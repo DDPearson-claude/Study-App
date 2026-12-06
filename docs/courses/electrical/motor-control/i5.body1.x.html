@@ -1,0 +1,832 @@
+<!-- kind: process -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption, .lead { max-width: 32rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Torque against speed on top; voltage, current and speed against time below, with a heat bar. */
+  .scene .ax, .scene .tk { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }
+  .scene .full { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-linejoin: round; }
+  .scene .mot { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linejoin: round; }
+  .scene .load { fill: none; stroke: var(--k-accent); stroke-width: 2.5; stroke-linejoin: round; }
+  .scene .tr { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; }
+  .scene .ghost { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-linejoin: round; }
+  .scene .ref { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .scene .mfv { stroke: var(--k-ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .scene .msp { stroke: var(--k-accent); stroke-width: 1.8; stroke-dasharray: 6 3; }
+  .scene .dot { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .dot.bad { fill: var(--k-warn); }
+  .scene .pen { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2.2; }
+  .scene .hbox { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .hfill { fill: var(--k-fill2); stroke: none; }
+  .scene .hfill.bad { fill: var(--k-warn); }
+  .scene text { font-family: var(--k-font); font-size: 13px; }
+  .scene .tl { fill: var(--k-ink); font-weight: 600; }
+  .scene .tm { fill: var(--k-muted); }
+  .scene .tn { fill: var(--k-accent2); font-weight: 700; }
+  .scene .tc { fill: var(--k-accent); font-weight: 700; }
+  .scene .tw { fill: var(--k-warn); font-weight: 700; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools .k-btn { flex: 0 1 12rem; min-height: 48px; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; justify-content: flex-start; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">An example 30 kW motor, 50 A at full load, on a pump or a loaded conveyor: torque against speed above, and voltage, current and speed against time below.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 452" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="row tools" id="tools"></div>
+    <div class="k-controls" id="switches"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of one example motor and its loads, not measured data.</p>
+
+<script>
+  // ================= the rule: a soft starter ramps the voltage; a drive ramps the frequency =================
+  const NB = ' ';
+  const NS = 1800;                            // synchronous speed of a four-pole motor on 60 Hz, rev/min
+  const NR = 1770;                            // rated speed (example), rev/min
+  const PRATED = 30000;                       // rating (example), W
+  const TR = Math.round(PRATED / (NR * 2 * Math.PI / 60));   // rated torque, 162 N m
+  const T0 = 2 * TR;                          // standstill torque direct on line, 324 N m
+  const NPK = 1650, TPK = 405;                // the sketch's peak
+  const PEXP = Math.log(TR / TPK) / Math.log(0.4 / 1.04);   // so the falling side passes 162 N m at 1770
+  const IFL = 50, ISTART = 6;                 // full-load current (example), A; starting current, times full-load
+  const IDOL = ISTART * IFL;                  // the direct-start current, 300 A
+  const NKNEE = 0.75 * NS;                    // 1350 rev/min: the current stays at its standstill level until here
+  const RPM = 60 / (2 * Math.PI);             // rad/s to rev/min
+  const TMAX = 40;                            // the time axis, s
+  const UP = 0.99;                            // up to speed: within 1% of where the curves cross at full voltage
+  const HMAX = 2e6;                           // the heat bar's full height, in A² s
+  const VPLAY = 10;                           // seconds of the start drawn per second
+  const SRC_KOHLER = 'https://resources.kohler.com/power/kohler/industrial/pdf/Sizing_Generators_for_Motor_Starting_WP.pdf';
+  const SRC_HB = 'https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf';
+  const SRC_EDW = 'https://edwartens.com/blog/soft-starter-vs-vfd';
+  const SRC_SOL = 'https://library.e.abb.com/public/86d98d43ec394d63841658bf28be428c/1SFC100125C0346_en_A_Solution%20Guide_%20Motor%20Starting%20Solutions.pdf?x-sign=8SIXiOql6KxHn2qO0yKzOqYZRE1MWVAffwdI2r53iwORMhU7Edf87B06zVo5EgKw';
+  const el = (id) => document.getElementById(id);
+
+  // The motor at full voltage: 324 N m at standstill, 405 N m at 1650, 162 N m at 1770, zero at 1800.
+  function motorT(n) {
+    if (n <= NPK) { const x = 1 - n / NPK; return TPK - (TPK - T0) * x * x; }
+    const u = (NS - n) / (NS - NPK);
+    return u <= 0 ? 0 : TPK * Math.pow(2 * u / (1 + u * u), PEXP);
+  }
+  const pumpT = (n) => TR * (n / NR) * (n / NR);
+  const LOADS = { pump: { name: 'pump', T: pumpT, J: 2 }, conv: { name: 'conveyor', T: () => TR, J: 10 } };
+  // The direct-start current: 300 A, level up to 75% of speed, then a straight fall to 50 A at 1770.
+  function Idol(n) {
+    if (n <= NKNEE) return IDOL;
+    if (n >= NR) return IFL;
+    return IDOL - (IDOL - IFL) * (n - NKNEE) / (NR - NKNEE);
+  }
+  const curOf = (V, n) => V * Idol(n);            // the current is the voltage share times a direct start's
+  const liveT = (V, n) => V * V * motorT(n);      // the torque is the voltage share squared times full voltage's
+  // Where the motor's full-voltage curve meets the load's, climbing from standstill.
+  const CROSS = {};
+  function crossing(load) {
+    if (CROSS[load] != null) return CROSS[load];
+    const T = LOADS[load].T, g = (m) => motorT(m) - T(m);
+    let res = NS;
+    for (let m = 2; m <= NS; m += 2) {
+      if (g(m) > 0) continue;
+      let lo = m - 2, hi = m;
+      for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (g(mid) > 0) lo = mid; else hi = mid; }
+      res = (lo + hi) / 2; break;
+    }
+    CROSS[load] = res;
+    return res;
+  }
+  const RUNS = {};
+  // One soft start. The voltage climbs from the initial voltage at a steady rate, never faster, and never
+  // above what keeps the current at the limit. The speed rises at the torque gap over the inertia.
+  function runSoft(c) {
+    const key = ['s', c.load, c.v0.toFixed(4), c.tr.toFixed(3), c.lim.toFixed(3)].join('|');
+    if (RUNS[key]) return RUNS[key];
+    const L = LOADS[c.load], rate = (1 - c.v0) / c.tr, ilim = c.lim * IFL, nUp = UP * crossing(c.load);
+    const DT = 0.002, NSTEP = Math.round(TMAX / DT), EVERY = 25;
+    let n = 0, V = Math.min(c.v0, ilim / Idol(0)), H = 0, tTurn = null, tFull = null, tSpeed = null, end = null, peak = curOf(V, 0);
+    const pts = [{ t: 0, V, I: curOf(V, 0), n: 0, H: 0 }];
+    for (let k = 1; k <= NSTEP; k++) {
+      const t0 = (k - 1) * DT, t = k * DT, I = curOf(V, n);
+      H += I * I * DT;
+      const net = liveT(V, n) - L.T(n);
+      if (n > 0 || net > 0) { n = Math.max(0, n + net / L.J * RPM * DT); if (tTurn == null && n > 0) tTurn = t0; }
+      V = Math.min(1, V + rate * DT, ilim / Idol(n));
+      peak = Math.max(peak, curOf(V, n));
+      if (tFull == null && V >= 1 - 1e-9) tFull = t;
+      if (tSpeed == null && n >= nUp) tSpeed = t;
+      const done = tFull != null && tSpeed != null;
+      if (k % EVERY === 0 || done) pts.push({ t, V, I: curOf(V, n), n, H });
+      if (done) { end = t; break; }
+    }
+    const run = { pts, tTurn, tFull, tSpeed, tEnd: end, status: end != null ? 'ok' : tTurn == null ? 'stalled' : 'slow', peak, H };
+    RUNS[key] = run;
+    return run;
+  }
+  // One drive start: the speed climbs in a straight line to 1770 over the ramp time. The torque is the load's
+  // plus the inertia times that acceleration; the current is 50 A times that torque over 162 N m.
+  function runDrive(c) {
+    const key = ['d', c.load, c.tr.toFixed(3)].join('|');
+    if (RUNS[key]) return RUNS[key];
+    const L = LOADS[c.load], acc = NR / c.tr / RPM, DT = 0.002, NSTEP = Math.round(c.tr / DT);
+    const pts = [];
+    let H = 0, peak = 0;
+    for (let k = 0; k <= NSTEP; k++) {
+      const t = k * DT, n = NR * t / c.tr, T = L.T(n) + L.J * acc, I = IFL * T / TR;
+      if (k > 0) H += I * I * DT;
+      peak = Math.max(peak, I);
+      if (k % 25 === 0 || k === NSTEP) pts.push({ t, V: t / c.tr, I, n, H, T });
+    }
+    const run = { pts, tTurn: 0, tFull: c.tr, tSpeed: c.tr, tEnd: c.tr, status: 'ok', peak, H, drive: true };
+    RUNS[key] = run;
+    return run;
+  }
+  const lerpPt = (a, b, f) => ({ t: K.lerp(a.t, b.t, f), V: K.lerp(a.V, b.V, f), I: K.lerp(a.I, b.I, f), n: K.lerp(a.n, b.n, f), H: K.lerp(a.H, b.H, f), T: a.T != null ? K.lerp(a.T, b.T, f) : undefined });
+  function upTo(run, p) {
+    const out = [], P = run.pts;
+    for (let i = 0; i < P.length; i++) {
+      const b = P[i];
+      if (b.t <= p + 1e-9) { out.push(b); continue; }
+      const a = P[i - 1];
+      if (a) out.push(lerpPt(a, b, (p - a.t) / ((b.t - a.t) || 1)));
+      break;
+    }
+    return out;
+  }
+  const pointAt = (run, p) => { const u = upTo(run, p); return u[u.length - 1]; };
+  const stopT = (run) => (run.status === 'ok' ? run.tEnd : TMAX);
+
+  // ================= the picture's state =================
+  // starter: 'soft' or 'drive'; load: 'pump' or 'conv'; v0 (share), tr (s), lim (times full-load).
+  // mix and dmix ease the drawing between loads and starters. phase: idle, run, done; p: seconds drawn.
+  function world(d) {
+    const a = (d && d.a) || {};
+    const w = { starter: a.starter || 'soft', load: a.load || 'pump', v0: a.v0 != null ? a.v0 : 0.4, tr: a.tr || 10, lim: a.lim || 6,
+      mix: 0, dmix: 0, phase: 'idle', run: null, p: 0, holdAt: null, rest: 0, time: 0, Q: [], tw: [] };
+    w.mix = w.load === 'conv' ? 1 : 0;
+    w.dmix = w.starter === 'drive' ? 1 : 0;
+    return w;
+  }
+  const cfg = (w) => ({ load: w.load, v0: w.v0, tr: w.tr, lim: w.lim });
+  const v0eff = (w) => Math.min(w.v0, w.lim * IFL / IDOL);
+  const driveT0 = (w) => LOADS[w.load].T(0) + LOADS[w.load].J * NR / w.tr / RPM;
+  const ghostOf = (w) => runSoft(cfg(w));
+  function start(w) { w.run = w.starter === 'drive' ? runDrive(cfg(w)) : runSoft(cfg(w)); w.p = 0; w.phase = 'run'; w.holdAt = null; w.rest = 0; }
+  function resetRun(w) { w.run = null; w.p = 0; w.phase = 'idle'; w.holdAt = null; w.rest = 0; }
+  function setVal(w, key, v) { if (w[key] === v) return; w[key] = v; resetRun(w); }
+  function tween(w, key, to, dur) {
+    w.tw = w.tw.filter((x) => x.key !== key);
+    if (w[key] !== to) w.tw.push({ key, from: w[key], to, dur, p: 0 });
+  }
+  const segOf = (w) => (!w.run || w.phase === 'idle') ? 'idle' : w.phase;
+  // Script steps.
+  const go = (w) => start(w);
+  const goHold = (t) => (w) => { start(w); w.holdAt = t; };
+  const toLoad = (l) => (w) => { w.load = l; resetRun(w); tween(w, 'mix', l === 'conv' ? 1 : 0, 0.6); };
+  const toDrive = (w) => { w.starter = 'drive'; resetRun(w); tween(w, 'dmix', 1, 0.6); };
+  const toV0 = (v, dur) => (w) => { resetRun(w); tween(w, 'v0', v, dur); };
+  const toLim = (v, dur) => (w) => { resetRun(w); tween(w, 'lim', v, dur); };
+  function queueScript(w, list) { w.Q = (list || []).map((e) => ({ at: e[0], fn: e[1] })).sort((a, b) => a.at - b.at); }
+  const stopAt = (w) => (w.holdAt != null ? Math.min(w.holdAt, stopT(w.run)) : stopT(w.run));
+  const moving = (w) => w.phase === 'run' && w.p < stopAt(w) - 1e-9;
+  function stepW(w, dt) {
+    w.time += dt;
+    while (w.Q.length && w.Q[0].at <= w.time + 1e-9) w.Q.shift().fn(w);
+    w.tw = w.tw.filter((x) => {
+      x.p = Math.min(1, x.p + dt / x.dur);
+      w[x.key] = x.p >= 1 ? x.to : K.lerp(x.from, x.to, K.ease(x.p));
+      return x.p < 1;
+    });
+    if (w.phase === 'run') {
+      const lim = stopAt(w);
+      if (w.p < lim) w.p = Math.min(lim, w.p + dt * VPLAY);
+      else w.rest += dt;
+      if (w.p >= stopT(w.run) - 1e-9) { w.p = stopT(w.run); w.phase = 'done'; }
+    } else if (w.phase === 'done') w.rest += dt;
+  }
+  const settledW = (w) => !w.Q.length && !w.tw.length && !moving(w) && (w.phase === 'idle' || w.rest >= 0.4);
+  function finish(w) { let k = 0; while (!settledW(w) && k++ < 6000) stepW(w, 0.02); return w; }
+  function simUntil(w, pred) { let k = 0; while (!pred(w) && !settledW(w) && k++ < 6000) stepW(w, 0.02); return w; }
+  const leaving = (w) => w.phase !== 'idle' && !!w.run && pointAt(w.run, w.p).n > 25;
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const P9 = ["It starts slowly and gets there in the end", "It sits still while the winding heats", "It waits, then starts when the ramp time runs out"];
+  const P11 = ["The motor reaches speed in exactly 20 s", "The current falls, so the winding stays cooler", "The motor reaches speed later, with more heat in the winding"];
+  const P13 = ["A soft starter set to a low voltage", "A drive", "A star-delta starter"];
+  const P15 = ["Raise the current limit", "Make the ramp longer", "Lower the initial voltage"];
+  const STEPS = [
+    { show: true, name: 'The ramp', a: {}, ctl: ['v0', 'tr'], dur: 2.1,
+      script: [[0.6, go]],
+      text: "A *soft starter* puts two thyristors back to back in each line it controls. Remember the firing angle. Fire later and less of each half-cycle gets through. The motor sees less voltage. The starter fires late at first, then a little earlier each half-cycle. So the voltage climbs over the *ramp time*. Press Start. The voltage climbs from 40% to 100% in 10 s. The pump follows it up.",
+      read: "The voltage climbs from 40% to 100% over the 10 s ramp.",
+      still: () => setStill() },
+    { kind: 'typed', name: 'At 50%', a: { v0: 0.5 }, hide: ['tq'], after: [],
+      ans: 't50', answer: 81, decimals: 0, unit: 'N m', want: '81' + NB + 'N' + NB + 'm',
+      slips: [{ value: 162, hint: "That scales the torque with the voltage. Torque goes as the voltage squared." },
+        { value: 1296, hint: "That divides by the quarter. Less voltage gives less torque. So multiply by 0.25." }],
+      task: "The starter opens at 50%. Direct on line, the motor gives 324 N m at standstill. What does it give at standstill now, in N m?",
+      hint: "Square the voltage share, then multiply by 324 N m.",
+      why: "Torque goes as the voltage squared. 0.5 × 0.5 = 0.25, and 0.25 × 324 = 81 N m. The current only halves, to 150 A." },
+    { show: true, name: 'Torque as the square', a: {}, ctl: ['v0'], dur: 1.5,
+      script: [[0.6, toV0(0.5, 0.8)]],
+      text: "Watch the top graph as the voltage climbs. The motor’s curve is its full-voltage curve times the voltage squared. So it starts small and grows. The current follows the voltage itself. At 50% the motor draws 150 A, half of 300 A. But it gives only a quarter of its torque. That is lesson 3’s square rule, now on a dial. The pump’s torque starts near zero. So even a small curve gets it turning.",
+      read: "At 50% the motor draws half the current but gives a quarter of the torque.",
+      still: () => setStill() },
+    { kind: 'typed', name: 'At 20%', a: { v0: 0.2 }, hide: ['tq'], after: [[0.3, toLoad('conv')]],
+      ans: 't20', answer: 13, decimals: 0, accept: [12.96], unit: 'N m', want: '13' + NB + 'N' + NB + 'm',
+      slips: [{ value: 65, hint: "That scales with the voltage. Square it: 0.2 × 0.2 = 0.04." },
+        { value: 259, hint: "That is 80% of the torque. The voltage is 20%, so its square is 0.04." }],
+      task: "Say the initial voltage is set to 20%. What torque does the motor give at standstill, to the nearest N m?",
+      hint: "Square 0.2, then multiply by 324 N m.",
+      why: "0.2 × 0.2 = 0.04, and 0.04 × 324 = 13 N m. A loaded conveyor needs 162 N m to move. So it cannot start yet." },
+    { show: true, name: 'Too low to start', a: {}, ctl: ['load', 'v0'], dur: 4.1,
+      script: [[0.5, toLoad('conv')], [1.1, toV0(0.2, 0.6)], [1.9, go]],
+      text: "Now switch the load to the conveyor and start from 20%. The conveyor needs 162 N m from standstill, half the motor’s full torque. The curve reaches half size only at 71% of the voltage. That is because 0.71 × 0.71 = 0.5. Until then the dot sits still. Current flows all the while. The heat bar fills. So set the *initial voltage* just high enough for the motor to move at once.",
+      read: "From 20% the conveyor stands still until the voltage reaches 71%, while current heats the winding.",
+      still: () => setStill(leaving) },
+    { kind: 'typed', name: 'When it turns', a: { load: 'conv', v0: 0.2 }, after: [[0.3, go]],
+      ans: 'turn', answer: 6.4, decimals: 1, accept: [6.3], unit: 's', want: '6.4' + NB + 's',
+      slips: [{ value: 7.1, hint: "That ramps from zero. The ramp starts at 20% and climbs 80% in 10 s." },
+        { value: 5.1, hint: "The voltage climbs 80% in 10 s, which is 8% a second, not 10%." }],
+      task: "On the conveyor, the initial voltage is 20% and the ramp time is 10 s. The conveyor needs 71% to move. How many seconds after Start does it begin to turn?",
+      hint: "Work out how much the voltage climbs each second first.",
+      why: "The voltage climbs 80% in 10 s, from 20% to 100%. That is 8% a second. It must climb 51% to reach 71%. 51 ÷ 8 = 6.4 s." },
+    { show: true, name: 'The current limit', a: {}, ctl: ['lim', 'load', 'v0'], dur: 3.5,
+      script: [[0.5, toLim(3, 0.8)], [1.5, go]],
+      text: "The *current limit* caps the current. Go back to the pump, starting from 40%. Set the limit to 3 times full-load, 150 A. Press Start. The voltage climbs until the current reaches 150 A, near 50%. There it stops climbing. It rises again only as the current falls, once the motor passes 75% of speed. So the ramp stretches. Full voltage and the end of the start both come near 15 s, not 10 s.",
+      read: "A 150 A limit holds the voltage near 50%, so the start ends near 15 s instead of 10 s.",
+      still: () => setStill() },
+    { kind: 'typed', name: 'Held at 4 times', a: { load: 'conv', lim: 4 }, hide: ['volt'], after: [[0.3, goHold(8)]],
+      ans: 'hold', answer: 67, decimals: 0, accept: [66.7], unit: '%', want: '67%',
+      slips: [{ value: 44, hint: "That is the torque share, the voltage squared. The voltage is the current share, 200 ÷ 300." },
+        { value: 150, hint: "That divides the wrong way. 200 A is two thirds of 300 A." }],
+      task: "The limit is set to 4 times full-load on the same 50 A motor. Direct on line it draws 300 A at standstill. What voltage does the starter hold at standstill, in %?",
+      hint: "The current follows the voltage. Divide the limit current by 300 A.",
+      why: "4 × 50 = 200 A. The current follows the voltage. So the voltage is 200 ÷ 300 = 0.67, which is 67%. The torque is two thirds squared, 0.44 of full." },
+    { kind: 'pick', name: 'A limit too low', a: { load: 'conv', lim: 3 }, after: [[0.3, go]],
+      opts: P9, want: P9[1],
+      task: "The loaded conveyor needs 162 N m from standstill. The limit is set to 3 times full-load. What happens at Start?",
+      hint: "Work out the torque at the voltage the limit allows.",
+      hints: { [P9[0]]: "The limit holds the voltage near 50%. That gives only 81 N m.", [P9[2]]: "The ramp waits on the current. The current falls only once the motor turns." },
+      why: "150 A holds the voltage at 50%. That gives 81 N m. The conveyor needs 162 N m. So it never turns, and the current never falls. It needs 71% of the voltage. That draws about 213 A, about 4.3 times full-load. So the limit must be set above that, with margin." },
+    { show: true, name: 'Ramp time is not start time', a: {}, ctl: ['load', 'v0', 'tr', 'lim'], dur: 4.0,
+      script: [[0.5, toLoad('conv')], [1.1, toV0(0.5, 0.6)], [1.9, go]],
+      text: "The ramp time is not the start time. It only sets when full voltage arrives. Load the conveyor, set the limit to 6 and start from 50%. The voltage reaches full at 10 s. The conveyor reaches speed near 16 s. Even at full voltage the torque gap needs time to speed up the inertia. Then a *bypass contactor* closes across the thyristors. They stop carrying the current, so they stop heating.",
+      read: "The voltage reaches full at 10 s, but the heavy conveyor reaches speed near 16 s.",
+      still: () => setStill() },
+    { kind: 'pick', name: 'A longer ramp', a: { load: 'conv', v0: 0.5, tr: 20 }, after: [[0.3, go]],
+      opts: P11, want: P11[2],
+      task: "Someone sets the conveyor’s ramp time to 20 s to be gentle. What does the longer ramp do?",
+      hint: "Think about how long the motor spends slow.",
+      hints: { [P11[0]]: "The ramp sets when full voltage arrives. The load decides when the motor is at speed.", [P11[1]]: "The motor draws a high current while it is slow, and now it is slow for longer." },
+      why: "On 20 s the conveyor reaches speed near 23 s, not 16 s. It spends longer slow and drawing a high current. So the heat bar fills further. Too long a ramp only heats the motor." },
+    { show: true, name: 'A drive', a: { lim: 3 }, ctl: ['starter', 'load', 'tr'], dur: 2.8,
+      script: [[0.5, toDrive], [1.3, go]],
+      text: "Flip the starter to drive. A *drive* changes the frequency, and that changes the field’s speed. It starts the field slowly and lets the rotor follow just behind. Press Start with the pump. The speed climbs to 1770 rev/min in 10 s. The current peaks near 61 A, against the soft starter’s 150 A. Picture it this way. At a small slip each amp makes plenty of torque. At standstill on 60 Hz much of the current makes little torque.",
+      read: "On a drive the pump starts on at most about 61 A, against the soft starter’s 150 A.",
+      still: () => setStill() },
+    { kind: 'pick', name: 'A ventilation fan', a: {}, after: [[0.3, toDrive], [1.1, go]],
+      opts: P13, want: P13[1],
+      task: "A ventilation fan must run at whatever speed the air demand needs, all day. What should start and run it?",
+      hint: "Which of them can change the field’s speed?",
+      hints: { [P13[0]]: "A soft starter keeps 60 Hz. So the field still turns at 1800 rev/min. It starts and stops the motor, then passes full voltage.", [P13[2]]: "Star-delta only starts the motor. It then runs at its normal speed." },
+      why: "A drive changes the frequency, and with it the field’s speed. That is what a fan needs when its speed must follow demand." },
+    { kind: 'typed', name: 'Another motor', a: {}, after: [],
+      ans: 'other', answer: 34, decimals: 0, unit: '%', want: '34%',
+      slips: [{ value: 58, hint: "That is the voltage share. Torque goes as its square." },
+        { value: 140, hint: "That is the current in amps. Divide by 240 A for the voltage share, then square it." }],
+      task: "A 40 A motor draws 240 A direct on line. Its soft starter’s limit is 3.5 times full-load. What share of its direct-on-line torque does it give at standstill, in %?",
+      hint: "Find the voltage share from the two currents, then square it.",
+      why: "3.5 × 40 = 140 A. The voltage share is 140 ÷ 240 = 0.58. Torque goes as its square, 0.58 × 0.58 = 0.34, so 34%." },
+    { kind: 'pick', name: 'A humming conveyor', a: { load: 'conv', lim: 3 }, after: [[0.3, toLim(5, 0.6)], [1.1, go]],
+      opts: P15, want: P15[0],
+      task: "A soft-started conveyor hums at Start, never turns, and trips its overload. The ramp time is 10 s. What do you change first?",
+      hint: "Ask what is holding the voltage down.",
+      hints: { [P15[1]]: "A longer ramp leaves it standing for longer. The voltage is stuck, not slow.", [P15[2]]: "Less voltage gives less torque. It needs more." },
+      why: "Humming without turning means the torque never beats the load’s. A 10 s ramp would reach full voltage in seconds, so the limit is holding the voltage down. A loaded conveyor needs 71% of the voltage. On this motor that is 213 A. So the limit must be above about 4.3 times, with margin." },
+  ];
+  const FINISH = "A soft starter ramps the voltage from the initial voltage to full over the ramp time. The current follows the voltage, but the torque follows its square. Too low a start, or too low a current limit, leaves a heavy load standing while the winding heats. The ramp time only sets when full voltage arrives. The load decides when the motor reaches speed. A drive raises the frequency instead. It starts on far less current, with full torque, and it is the answer when the speed must keep changing. Next: overload, and why heat matters more than current.";
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false;
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  const UNIT_GAP = /(\d) (?=(?:N m|kg m²|rev\/min|kW|A\b|V\b|Hz\b|s\b))/g;
+  function write(node, s) {
+    s = String(s || '').replace(UNIT_GAP, '$1' + NB).replace(/N m\b/g, 'N' + NB + 'm').replace(/kg m²/g, 'kg' + NB + 'm²');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  K.button({ label: 'Start', into: '#tools', press: () => {
+    const d = STEPS[at()];
+    if (finished || held || !d.show) return;
+    userAct(); start(W); kick();
+  } });
+  const limFmt = (v) => (Number.isInteger(v) ? String(v) : K.fmt(v, { decimals: 1 })) + ' × full-load';
+  const CTL = {
+    v0: K.control({ id: 'v0', label: 'Initial voltage', min: 20, max: 80, step: 5, value: 40, unit: '%', snap: [20, 50], into: '#switches' }),
+    tr: K.control({ id: 'tr', label: 'Ramp time', hint: 'How long the voltage takes to reach full', min: 2, max: 20, step: 1, value: 10, unit: 's', snap: [10, 20], into: '#switches' }),
+    lim: K.control({ id: 'lim', label: 'Current limit', hint: '6 × 50 A is 300 A, a direct start, so 6 never acts', min: 2, max: 6, step: 0.5, value: 6, fmt: limFmt, snap: [3, 4, 6], into: '#switches' }),
+    load: K.choice({ id: 'load', label: 'Load', options: [{ value: 'pump', label: 'Pump' }, { value: 'conv', label: 'Loaded conveyor' }], value: 'pump', into: '#switches' }),
+    starter: K.choice({ id: 'starter', label: 'Starter', options: [{ value: 'soft', label: 'Soft starter' }, { value: 'drive', label: 'Drive' }], value: 'soft', into: '#switches' }),
+  };
+  const IDS = ['v0', 'tr', 'lim', 'load', 'starter'];
+  const pushed = { v0: 40, tr: 10, lim: 6, load: 'pump', starter: 'soft' };
+  function worldVal(id) {
+    if (id === 'v0') return Math.round(W.v0 * 20) * 5;
+    if (id === 'tr') return Math.round(W.tr);
+    if (id === 'lim') return Math.round(W.lim * 2) / 2;
+    return W[id];
+  }
+  function syncCtl() {
+    IDS.forEach((id) => { const v = worldVal(id); if (pushed[id] !== v) { CTL[id].set(v, true); pushed[id] = v; } });
+  }
+  const ctlOn = (d, id) => !finished && !held && !!d.show && (d.ctl || []).indexOf(id) >= 0;
+  function applyCtl(id, v) {
+    if (id === 'v0') setVal(W, 'v0', v / 100);
+    else if (id === 'tr') setVal(W, 'tr', v);
+    else if (id === 'lim') setVal(W, 'lim', v);
+    else if (id === 'load') { W.load = v === 'conv' ? 'conv' : 'pump'; resetRun(W); tween(W, 'mix', W.load === 'conv' ? 1 : 0, 0.5); }
+    else if (id === 'starter') { W.starter = v === 'drive' ? 'drive' : 'soft'; resetRun(W); tween(W, 'dmix', W.starter === 'drive' ? 1 : 0, 0.5); }
+  }
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'right') playAfter(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()];
+    if (d.show || finished || !solved(S[at()])) return;
+    S[at()].why = !S[at()].why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  // The soft starter's readouts, then the drive's: each set shows only with its starter.
+  const RV = K.readout({ id: 'volt', label: 'Voltage', unit: '%', decimals: 0, into: '#outs' });
+  const RF = K.readout({ id: 'freq', label: 'Frequency', unit: 'Hz', decimals: 0, into: '#outs' });
+  const RI = K.readout({ id: 'amps', label: 'Current', unit: 'A', decimals: 0, into: '#outs' });
+  const RT = K.readout({ id: 'tq', label: 'Torque at standstill', unit: 'N m', decimals: 0, into: '#outs' });
+  const RM = K.readout({ id: 'tqd', label: 'Motor torque', unit: 'N m', decimals: 0, into: '#outs' });
+
+  // ================= motion: one animation runs the start and the settings on the move =================
+  const anim = K.anim({ button: false, label: 'The start', step: (dt) => {
+    if (finished || held) return false;
+    stepW(W, Math.min(dt, 0.1));
+    render(at());
+    return !settledW(W);
+  } });
+  function kick() {
+    if (held) return;
+    if (quiet()) { finish(W); return; }
+    if (!settledW(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move ends a demonstration where it stands.
+  function userAct() {
+    held = false; W.Q = [];
+    W.tw.forEach((x) => { W[x.key] = x.to; });
+    W.tw = []; W.holdAt = null;
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (d.after && solved(S[i])) { queueScript(W, d.after); finish(W); }
+  }
+  function playAfter(i) {
+    const d = STEPS[i];
+    if (!d.after || !d.after.length || i !== at()) return;
+    anim.pause();
+    W = world(d); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration at the moment its words end on.
+  function setStill(pred) {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.script);
+    if (pred) {
+      simUntil(W, pred);
+      W.Q = []; W.tw.forEach((x) => { W[x.key] = x.to; }); W.tw = [];
+      if (W.phase === 'run') { W.holdAt = W.p; W.rest = 1; }
+    } else finish(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ================= drawing =================
+  const X0 = 40, X1 = 262, TY0 = 150, TK = 120 / 450;          // torque against speed
+  const TX0 = 40, TX1 = 262, TS = (TX1 - TX0) / TMAX;            // the shared time axis
+  const VT = 212, VB = 252, CT = 278, CB = 328, CMAX = 320, ST = 354, SB = 398;
+  const HX = 316, HW = 16, R1 = 429, R2 = 444;
+  const sx = (n) => X0 + (X1 - X0) * n / NS;
+  const ty = (T) => TY0 - T * TK;
+  const tX = (t) => TX0 + t * TS;
+  const vY = (v) => VB - v * (VB - VT);
+  const cY = (I) => CB - I * (CB - CT) / CMAX;
+  const nY = (m) => SB - m * (SB - ST) / NS;
+  const SAMP = [];
+  for (let n = 0; n < NPK; n += 30) SAMP.push(n);
+  for (let n = NPK; n <= NS; n += 3) SAMP.push(n);
+  const svg = el('scene'), art = el('art');
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  function S_(tag, attrs, text, into) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; (into || art).appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const P = (list) => list.map((q) => r1(q[0]) + ',' + r1(q[1])).join(' ');
+  const tx = (x, y, s, cls, anchor, extra) => S_('text', Object.assign({ class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, extra || {}), s);
+  const secs = (t) => Math.round(t) + NB + 's';
+
+  function paint() {
+    const w = W, run = w.run, seg = segOf(w), drv = w.starter === 'drive';
+    art.textContent = '';
+    const head = run && seg !== 'idle' ? upTo(run, w.p) : null;
+    const h = head ? head[head.length - 1] : null;
+    const so = r2(1 - w.dmix), dop = r2(w.dmix);
+    const Vs = !drv && h ? h.V : v0eff(w);
+    const n = h ? h.n : 0;
+    const Lt = (m) => (1 - w.mix) * pumpT(m) + w.mix * TR;
+    const ended = !!run && seg !== 'idle' && !moving(w) && w.p >= stopT(run) - 1e-9;
+    const bad = ended && run.status !== 'ok';
+    const opAt = (tm) => r2(K.clamp(((w.p - tm) / VPLAY + w.rest) / 0.4, 0, 1));
+
+    // ---- torque against speed ----
+    ln('ax', X0, ty(450), X0, TY0); ln('ax', X0, TY0, X1, TY0);
+    [0, 100, 200, 300, 400].forEach((T) => { ln('tk', X0 - 4, ty(T), X0, ty(T)); tx(X0 - 7, ty(T) + 4.5, String(T), 'tm', 'end'); });
+    [0, 900, 1800].forEach((m) => { ln('tk', sx(m), TY0, sx(m), TY0 + 4); tx(sx(m), TY0 + 16, String(m), 'tm'); });
+    tx(6, 13, 'Torque (N' + NB + 'm)', 'tm', 'start');
+    tx((X0 + X1) / 2, TY0 + 31, 'Speed (rev/min)', 'tm');
+    S_('polyline', { class: 'full', points: P(SAMP.map((m) => [sx(m), ty(motorT(m))])) });
+    S_('polyline', { class: 'load', points: P(SAMP.map((m) => [sx(m), ty(Lt(m))])) });
+    if (so > 0.01) S_('polyline', { class: 'mot', opacity: so, points: P(SAMP.map((m) => [sx(m), ty(liveT(Vs, m))])) });
+    tx(X1 + 4, ty(Lt(NS)) + 4.5, w.mix < 0.5 ? 'pump' : 'conveyor', 'tc', 'start');
+    // The dot: where the motor is.
+    const dT = drv ? (h ? h.T : driveT0(w)) : liveT(Vs, n);
+    S_('circle', { class: 'dot', cx: r1(sx(n)), cy: r1(ty(dT)), r: 5.5 });
+    if (bad) S_('circle', { class: 'dot bad', cx: r1(sx(n)), cy: r1(ty(dT)), r: 5.5, opacity: opAt(TMAX) });
+
+    // ---- voltage (or frequency), line current and speed against time ----
+    tx(6, VT - 8, w.dmix < 0.5 ? 'Voltage (%)' : 'Frequency (% of 60' + NB + 'Hz)', 'tm', 'start');
+    tx(6, CT - 8, 'Line current (A)', 'tm', 'start');
+    tx(6, ST - 8, 'Speed (rev/min)', 'tm', 'start');
+    [[VT, VB], [CT, CB], [ST, SB]].forEach((q) => { ln('ax', TX0, q[0] - 2, TX0, q[1]); ln('ax', TX0, q[1], TX1, q[1]); });
+    [[vY(1), '100'], [vY(0), '0'], [cY(IDOL), '300'], [cY(0), '0'], [nY(NS), '1800'], [nY(0), '0']].forEach((q) => {
+      ln('tk', TX0 - 4, q[0], TX0, q[0]); tx(TX0 - 7, q[0] + 4.5, q[1], 'tm', 'end');
+    });
+    ln('ref', TX0, cY(IDOL), TX1, cY(IDOL));
+    tx(TX1 + 4, cY(IDOL) - 3, 'direct', 'tm', 'start');
+    tx(TX1 + 4, cY(IDOL) + 10, 'start', 'tm', 'start');
+    [0, 10, 20, 30, 40].forEach((t) => { ln('tk', tX(t), SB, tX(t), SB + 4); tx(tX(t), SB + 15, t === 40 ? '40' + NB + 's' : String(t), 'tm'); });
+    // The soft starter's run at these settings stays faint behind a drive's.
+    if (dop > 0.01) {
+      const g = ghostOf(w), gp = upTo(g, stopT(g));
+      S_('polyline', { class: 'ghost', opacity: dop, points: P(gp.map((q) => [tX(q.t), cY(q.I)])) });
+      S_('polyline', { class: 'ghost', opacity: dop, points: P(gp.map((q) => [tX(q.t), nY(q.n)])) });
+      S_('line', { class: 'ghost', opacity: dop, x1: 40, y1: R1 - 4.5, x2: 60, y2: R1 - 4.5 });
+      tx(65, R1, 'soft starter', 'tm', 'start', { opacity: dop });
+      S_('line', { class: 'tr', opacity: dop, x1: 165, y1: R1 - 4.5, x2: 185, y2: R1 - 4.5 });
+      tx(190, R1, 'drive', 'tn', 'start', { opacity: dop });
+    }
+    if (head && head.length > 1) {
+      S_('polyline', { class: 'tr', points: P(head.map((q) => [tX(q.t), vY(q.V)])) });
+      S_('polyline', { class: 'tr', points: P(head.map((q) => [tX(q.t), cY(q.I)])) });
+      S_('polyline', { class: 'tr', points: P(head.map((q) => [tX(q.t), nY(q.n)])) });
+      if (moving(w)) [vY(h.V), cY(h.I), nY(h.n)].forEach((y) => S_('circle', { class: 'pen', cx: r1(tX(h.t)), cy: r1(y), r: 3.5 }));
+    }
+    // Markers on the time axis: when the voltage reaches full, and when the motor reaches speed.
+    const mark = (t, cls) => [[VT, VB], [CT, CB], [ST, SB]].forEach((q) => ln(cls, tX(t), q[0], tX(t), q[1]).setAttribute('opacity', opAt(t)));
+    const rowLab = (t, y, s, cls) => { const wd = s.length * 7.4; tx(K.clamp(tX(t), 2 + wd / 2, 338 - wd / 2), y, s, cls, 'middle', { opacity: opAt(t) }); };
+    if (run && seg !== 'idle') {
+      if (!drv && run.tFull != null && w.p >= run.tFull - 1e-9) { mark(run.tFull, 'mfv'); rowLab(run.tFull, R1, 'full voltage ' + secs(run.tFull), 'tl'); }
+      if (run.tSpeed != null && w.p >= run.tSpeed - 1e-9) { mark(run.tSpeed, 'msp'); rowLab(run.tSpeed, R2, 'at speed ' + secs(run.tSpeed), 'tc'); }
+      if (bad) tx(TX1, R2, run.status === 'stalled' ? 'stalled' : 'too slow', 'tw', 'end', { opacity: opAt(TMAX) });
+    }
+    // The heat bar: the current squared times the time.
+    S_('rect', { class: 'hbox', x: HX, y: VT, width: HW, height: SB - VT, rx: 3 });
+    const fh = (SB - VT - 4) * Math.min(1, (h ? h.H : 0) / HMAX);
+    if (fh > 0.2) {
+      S_('rect', { class: 'hfill', x: HX + 2, y: r1(SB - 2 - fh), width: HW - 4, height: r1(fh), rx: 2 });
+      if (bad) S_('rect', { class: 'hfill bad', x: HX + 2, y: r1(SB - 2 - fh), width: HW - 4, height: r1(fh), rx: 2, opacity: opAt(TMAX) });
+    }
+    tx(HX + HW / 2, VT - 8, 'heat', 'tm');
+    // Names that move: placed clear of every line.
+    const lg = S_('g', {});
+    const items = [];
+    const liveTop = so > 0.5 && Vs > 0.97;
+    if (!liveTop) items.push({ x: sx(1200), y: ty(motorT(1200)) - 8, text: 'full voltage', class: 'tm' });
+    if (so > 0.5) items.push(liveTop ? { x: sx(1300), y: ty(motorT(1300)) - 8, text: 'motor', class: 'tn' } : { x: sx(1000), y: ty(liveT(Vs, 1000)) - 8, text: 'motor', class: 'tn' });
+    let bp = -1;
+    if (!drv && ended && run.status === 'ok') { bp = items.length; items.push({ x: tX(run.tEnd) + 6, y: cY(h.I) + 4.5, text: 'bypass closes', class: 'tn', anchor: 'start' }); }
+    const made = K.labels(lg, items, { avoid: art });
+    if (bp >= 0 && made[bp]) made[bp].setAttribute('opacity', opAt(run.tEnd));
+    svg.setAttribute('aria-label', describe(w, seg));
+  }
+  function describe(w, seg) {
+    const drv = w.starter === 'drive';
+    let s = 'Top: torque against speed, with the motor’s faint full-voltage curve, ' + (drv ? '' : 'its live curve, ') + 'and the ' + LOADS[w.load].name + '’s curve. Below: ' +
+      (drv ? 'frequency' : 'voltage') + ', line current and speed against time, with a heat bar. ';
+    if (seg === 'idle') return s + 'The motor is off.';
+    if (seg === 'run') return s + 'The start is under way.';
+    return s + (w.run.status === 'ok' ? 'The start is over.' : w.run.status === 'stalled' ? 'The motor stalled.' : 'The motor was too slow.');
+  }
+
+  // The sentence under the picture: what is happening now, and why.
+  function sayNow() {
+    const w = W, run = w.run, seg = segOf(w);
+    if (w.starter === 'drive') {
+      if (seg === 'idle') return 'The motor is off. The drive will raise the frequency from zero, so the field starts slowly and the rotor follows just behind.';
+      if (seg === 'run') return 'The frequency climbs in a straight line and the speed follows it. The motor makes only the torque the load needs, plus a little to speed it up, so the current stays low.';
+      return 'The drive brought the motor up to speed in the ramp time. Its current stayed far below the soft starter’s faint trace.';
+    }
+    const L = LOADS[w.load];
+    if (seg === 'idle') {
+      const v = v0eff(w), lim = v < w.v0 - 1e-9;
+      return 'The motor is off. ' + (lim ? 'The current limit will hold the voltage below the initial voltage at Start. ' : '') +
+        (liveT(v, 0) > L.T(0) ? 'At Start the motor’s curve already sits above the load’s at standstill, so it will turn at once.'
+          : 'At Start the motor’s curve sits below the load’s at standstill, so nothing will turn until the voltage climbs.');
+    }
+    const h = pointAt(run, w.p), atLim = h.V < 1 - 1e-6 && h.I >= w.lim * IFL - 0.5;
+    if (seg === 'done') {
+      if (run.status === 'stalled') return 'After 40 s nothing has turned. The motor’s curve never rose above the load’s at standstill, so all that current only heated the winding.';
+      if (run.status === 'slow') return 'After 40 s the motor is still not up to speed. The limit holds the voltage too low, and the winding keeps heating.';
+      const gap = run.tSpeed - run.tFull;
+      return (gap >= 1.5 ? 'The voltage reached full well before the motor reached speed. ' : gap <= -1.5 ? 'The motor reached speed before the voltage was full. ' : '') +
+        'The start is over, and the bypass has closed across the thyristors, so they stop heating.';
+    }
+    if (h.n <= 0) return (atLim ? 'The current is at the limit, so the voltage waits.' : 'The voltage climbs.') + ' But the motor’s curve is still below the load’s at standstill. Current flows and the winding heats, while nothing turns.';
+    if (h.V >= 1 - 1e-9) return 'The voltage is full, but the motor is not up to speed yet. The torque gap still has to speed up the inertia.';
+    if (atLim) return 'The current is at the limit, so the voltage waits. It climbs again only as the current falls.';
+    if (h.n >= UP * NR) return 'The motor is close to its speed already. The start ends when the voltage reaches full.';
+    return 'The voltage climbs, and the motor’s curve grows with its square. The gap above the load’s curve speeds the motor up.';
+  }
+
+  // ================= layout =================
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st), w = W, drv = w.starter === 'drive';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    const showOn = !finished && !held && !!d.show;
+    el('tools').hidden = !showOn;
+    let any = false;
+    IDS.forEach((id) => { const on = ctlOn(d, id); CTL[id].el.hidden = !on; any = any || on; });
+    el('switches').hidden = !any;
+    replayBtn.el.hidden = !showOn || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const say = el('say'), sayText = showOn ? sayNow() : '';
+    write(say, sayText); say.hidden = !sayText;
+    // The readouts: now, or at Start while the motor is off. A puzzle's answer shows "?" until it is checked.
+    const run = w.run, hp = run && segOf(w) !== 'idle' ? pointAt(run, w.p) : null;
+    const hide = (k) => !d.show && !sol && (d.hide || []).indexOf(k) >= 0;
+    RV.el.hidden = drv; RT.el.hidden = drv; RF.el.hidden = !drv; RM.el.hidden = !drv;
+    if (!drv) {
+      const V = hp ? hp.V : v0eff(w), n = hp ? hp.n : 0;
+      RV.set(hide('volt') ? '?' : Math.round(V * 100));
+      RI.set(Math.round(curOf(V, n)));
+      RT.set(hide('tq') ? '?' : Math.round(liveT(V, 0)));
+    } else {
+      const T = hp ? hp.T : driveT0(w);
+      RF.set(hp ? Math.round(60 * hp.V) : 0);
+      RI.set(Math.round(IFL * T / TR));
+      RM.set(Math.round(T));
+    }
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sol;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { syncCtl(); layout(i); paint(); }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = at(), d = STEPS[i];
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    IDS.forEach((id) => {
+      if (p[id] === pushed[id]) return;
+      if (ctlOn(d, id)) { userAct(); applyCtl(id, p[id]); pushed[id] = p[id]; }
+      else CTL[id].set(pushed[id], true);
+    });
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet() && !held) finish(W);
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const close = (a, b, tol) => Math.abs(a - b) <= (tol != null ? tol : 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)));
+  const soft = (o) => runSoft(Object.assign({ load: 'pump', v0: 0.4, tr: 10, lim: 6 }, o));
+  const drive = (o) => runDrive(Object.assign({ load: 'pump', v0: 0.4, tr: 10, lim: 6 }, o));
+  const endShow = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.script); return finish(w); };
+  const endAfter = (name) => { const d = STEPS[idx(name)], w = world(d); queueScript(w, d.after); return finish(w); };
+
+  K.check('If the voltage is decreased to 50%, the current falls to about 50% and the torque to about 25%: at half voltage the starter draws 150 A of a direct start’s 300 A at standstill, its curve gives 81 N m of 324 N m, and the same shares hold at every speed', () => {
+    const r = soft({ load: 'conv', v0: 0.5 });
+    return r.pts[0].V === 0.5 && close(r.pts[0].I, 150) && Math.round(liveT(0.5, 0)) === 81 &&
+      [0, 900, 1350, 1600, 1760].every((m) => close(liveT(0.5, m) / motorT(m), 0.25, 1e-12) && close(curOf(0.5, m) / Idol(m), 0.5, 1e-12));
+  }, { source: SRC_HB });
+  K.check('Starting current is typically six times full-load and stays high until about 75 percent of rated speed: a direct start is drawn at 300 A, six times 50 A, up to 1350 rev/min, then falling to 50 A at 1770', () =>
+    IDOL === ISTART * IFL && Idol(0) === 300 && Idol(NKNEE) === 300 && NKNEE === 1350 && Idol(1500) < 300 && Idol(1600) < Idol(1500) && Idol(NR) === 50,
+  { source: SRC_KOHLER });
+  K.check('The thyristors let part of the voltage through at the beginning and then increase it, according to the set ramp time: with no limit acting, the voltage starts at the initial voltage and reaches full at the ramp time, for ramps of 2, 5, 10 and 20 s, never falling on the way', () =>
+    [2, 5, 10, 20].every((tr) => {
+      const r = soft({ tr });
+      return close(r.pts[0].V, 0.4) && Math.abs(r.tFull - tr) < 0.01 && r.pts.every((q, i) => i === 0 || q.V >= r.pts[i - 1].V - 1e-12);
+    }), { source: SRC_HB });
+  K.check('A VFD draws around rated current during acceleration, with full torque from zero speed: the drive brings the pump to 1770 rev/min in a straight line over the 10 s ramp, peaking near 61 A on a 50 A motor, while the soft starter on a 3 times limit holds 150 A', () => {
+    const dr = drive({}), sl = soft({ lim: 3 });
+    return Math.round(dr.peak) === 61 && dr.peak < 1.25 * IFL && close(sl.peak, 150, 1e-6) && dr.tEnd === 10 &&
+      dr.pts.every((q) => close(q.n, NR * q.t / 10, 1e-9)) && close(dr.pts[dr.pts.length - 1].n, NR, 1e-9);
+  }, { source: SRC_EDW });
+  K.check('A variable frequency drive is ideal for applications that require continuous speed adjustments: the fan whose speed must follow demand all day is answered by a drive', () =>
+    STEPS[idx('A ventilation fan')].want === 'A drive', { source: SRC_SOL });
+  K.check('The lesson’s starts: the pump on a 3 times limit runs flat at 150 A near 50% and reaches full voltage and the end near 15 s; the conveyor from 50% reaches full voltage at 10 s and speed near 16 s; on a 20 s ramp near 23 s, with more heat; from 75% on a 5 times limit, which allows 83%, near 23 s', () => {
+    const a = soft({ lim: 3 }), b = soft({ load: 'conv', v0: 0.5 }), c = soft({ load: 'conv', v0: 0.5, tr: 20 }), e = soft({ load: 'conv', v0: 0.75, lim: 5 });
+    return a.status === 'ok' && Math.round(a.tFull) === 15 && Math.round(a.tEnd) === 15 && a.pts.some((q) => close(q.I, 150, 1e-6) && Math.abs(q.V - 0.5) < 0.01) &&
+      b.status === 'ok' && Math.round(b.tFull) === 10 && Math.round(b.tSpeed) === 16 && Math.round(c.tEnd) === 23 && c.H > b.H &&
+      Math.round(250 / 300 * 100) === 83 && e.pts.filter((q) => q.n < NKNEE).every((q) => q.V <= 250 / 300 + 1e-9) && Math.round(e.tEnd) === 23;
+  });
+  K.check('Standing still: at 20% the motor gives 0.04 × 324 = 13 N m; the conveyor needs √0.5 = 71% of the voltage, 213 A or 4.3 times full-load; from 20% on a 10 s ramp it begins to turn at 6.3 s; on a 3 or 4 times limit the dot never moves and the run ends as stalled, on 4.5 times it moves but ends too slow, and a limit of 6 never acts', () => {
+    const six = ['pump', 'conv'].every((load) => [0.2, 0.5, 0.8].every((v0) => [2, 10, 20].every((tr) => {
+      const r = soft({ load, v0, tr });
+      return r.peak <= IDOL + 1e-9 && Math.abs(r.tFull - tr) < 0.01;
+    })));
+    return Math.round(liveT(0.2, 0)) === 13 && close(liveT(0.2, 0), 12.96, 1e-9) && Math.round(Math.sqrt(0.5) * 100) === 71 && Math.round(0.71 * IDOL) === 213 &&
+      Math.round(213 / IFL * 10) / 10 === 4.3 && Math.abs(soft({ load: 'conv', v0: 0.2 }).tTurn - 6.34) < 0.02 &&
+      [3, 4].every((L) => { const r = soft({ load: 'conv', lim: L }); return r.status === 'stalled' && r.pts.every((q) => q.n === 0); }) &&
+      soft({ load: 'conv', lim: 4.5 }).status === 'slow' && six;
+  });
+  K.check('The drive: the torque is the load’s plus the inertia times the steady acceleration, and the current is 50 A times that torque over 162 N m; on the conveyor over 10 s that is 347 N m and 107 A from standstill', () => {
+    const d = drive({ load: 'conv' }), acc = NR / 10 / RPM;
+    return d.pts.every((q) => close(q.T, TR + 10 * acc, 1e-9) && close(q.I, IFL * q.T / TR, 1e-9)) && Math.round(TR + 10 * acc) === 347 && Math.round(d.peak) === 107;
+  });
+  K.check('The typed answers come from the lesson’s figures: 0.25 × 324 = 81 N m; 0.04 × 324 = 13 N m; 51 ÷ 8 = 6.4 s; 200 ÷ 300 = 67%; (140 ÷ 240)² = 34%; and each slip is the mistake its hint names', () => {
+    const T = (name) => STEPS[idx(name)], sv = (name) => T(name).slips.map((s) => s.value).join(',');
+    return T('At 50%').answer === 0.25 * T0 && sv('At 50%') === [0.5 * T0, T0 / 0.25].join(',') &&
+      T('At 20%').answer === Math.round(0.04 * T0) && close(T('At 20%').accept[0], 0.04 * T0, 1e-9) && sv('At 20%') === [Math.round(0.2 * T0), Math.round(0.8 * T0)].join(',') &&
+      T('When it turns').answer === Math.round((71 - 20) / 8 * 10) / 10 && T('When it turns').accept[0] === Math.round((Math.sqrt(0.5) * 100 - 20) / 8 * 10) / 10 &&
+      sv('When it turns') === [Math.round(0.71 * 10 * 10) / 10, 51 / 10].join(',') &&
+      T('Held at 4 times').answer === Math.round(200 / 300 * 100) && T('Held at 4 times').accept[0] === Math.round(2000 / 3) / 10 &&
+      sv('Held at 4 times') === [Math.round(0.667 * 0.667 * 100), 300 / 200 * 100].join(',') &&
+      T('Another motor').answer === Math.round(Math.pow(140 / 240, 2) * 100) && T('Another motor').answer === Math.round(0.58 * 0.58 * 100) &&
+      sv('Another motor') === [Math.round(140 / 240 * 100), 3.5 * 40].join(',');
+  });
+  K.check('Every demonstration settles within 5 s of its screen opening, on the state its words end on; no puzzle runs before Check, and each after-play ends on its answer', () => {
+    const timed = STEPS.every((d) => { if (!d.show) return true; const w = world(d); queueScript(w, d.script); finish(w); return d.dur <= 5 && w.time <= d.dur + 0.05; });
+    const afterTimed = STEPS.every((d) => { if (d.show || !d.after || !d.after.length) return true; const w = world(d); queueScript(w, d.after); finish(w); return w.time <= 5; });
+    const e0 = endShow('The ramp'), e2 = endShow('Torque as the square'), e4 = endShow('Too low to start'), e6 = endShow('The current limit');
+    const e9 = endShow('Ramp time is not start time'), e11 = endShow('A drive');
+    const ends = e0.phase === 'done' && Math.round(e0.run.tEnd) === 10 && e2.phase === 'idle' && e2.v0 === 0.5 && Math.round(curOf(v0eff(e2), 0)) === 150 &&
+      e4.load === 'conv' && e4.v0 === 0.2 && e4.run.status === 'ok' && e6.lim === 3 && Math.round(e6.run.tEnd) === 15 &&
+      e9.load === 'conv' && e9.v0 === 0.5 && Math.round(e9.run.tFull) === 10 && Math.round(e9.run.tSpeed) === 16 &&
+      e11.starter === 'drive' && e11.phase === 'done' && Math.round(e11.run.peak) === 61 && close(ghostOf(e11).peak, 150, 1e-6);
+    const before = STEPS.every((d) => d.show || world(d).phase === 'idle');
+    const a5 = endAfter('When it turns'), a7 = endAfter('Held at 4 times'), a8 = endAfter('A limit too low'), a10 = endAfter('A longer ramp'), a12 = endAfter('A ventilation fan'), a14 = endAfter('A humming conveyor');
+    const after = a5.phase === 'done' && Math.abs(a5.run.tTurn - 6.34) < 0.02 && a7.phase === 'run' && a7.p === 8 && close(pointAt(a7.run, a7.p).V, 2 / 3, 1e-3) &&
+      a8.run.status === 'stalled' && Math.round(a10.run.tEnd) === 23 && a12.starter === 'drive' && a12.phase === 'done' && a14.lim === 5 && a14.run.status === 'ok';
+    return timed && afterTimed && ends && before && after;
+  });
+
+  K.ready();
+</script>

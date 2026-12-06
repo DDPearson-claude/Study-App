@@ -60,10 +60,34 @@ function compactPath(d) {
   }
   return out;
 }
+// A plotted curve sampled every fraction of a pixel (a polyline of hundreds of points): each point
+// that lies within 0.2 px of the straight line through the points kept either side of it is left
+// out (Ramer-Douglas-Peucker), and the rest are written to a tenth. Nothing visible changes.
+function compactPoints(pts) {
+  const nums = (pts.match(/-?\d*\.?\d+(?:e-?\d+)?/g) || []).map(Number);
+  if (nums.length < 8 || nums.length % 2 || nums.some((v) => !isFinite(v))) return pts;
+  const P = [];
+  for (let i = 0; i < nums.length; i += 2) P.push([nums[i], nums[i + 1]]);
+  const keep = new Uint8Array(P.length); keep[0] = keep[P.length - 1] = 1;
+  const stack = [[0, P.length - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    const [ax, ay] = P[a], [bx, by] = P[b], dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
+    let far = -1, fd = 0.2;
+    for (let i = a + 1; i < b; i++) {
+      const d = len ? Math.abs(dy * (P[i][0] - ax) - dx * (P[i][1] - ay)) / len : Math.hypot(P[i][0] - ax, P[i][1] - ay);
+      if (d > fd) { fd = d; far = i; }
+    }
+    if (far > 0) { keep[far] = 1; stack.push([a, far], [far, b]); }
+  }
+  const num = (v) => { let s = (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, ''); return s === '-0' ? '0' : s; };
+  return P.filter((p, i) => keep[i]).map((p) => num(p[0]) + ',' + num(p[1])).join(' ');
+}
 function compactSvg(svg) {
   const hex = (n) => Number(n).toString(16).padStart(2, '0');
   return svg
     .replace(/ d="([^"]*)"/g, (m, d) => ' d="' + compactPath(d) + '"')
+    .replace(/(<polyline\b[^>]*?) points="([^"]*)"/g, (m, tag, pts) => tag + ' points="' + compactPoints(pts) + '"')
     .replace(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/g, (m, r, g, b) => {
       const h = hex(r) + hex(g) + hex(b);
       return '#' + (h[0] === h[1] && h[2] === h[3] && h[4] === h[5] ? h[0] + h[2] + h[4] : h);
