@@ -2379,12 +2379,12 @@
       return number(bat + ' and drives ' + an(load, true) + ' ' + OHM + ' load. Find the current.' + dpNote(2), I, { dp: 2, unit: 'A', v: 'I', g: g },
         [loop, 'I = E ' + DIV + ' (R + r) = ' + E + ' ' + DIV + ' ' + num(load + r) + ' = ' + num(I, 2) + ' A.']);
     }
-    var cur = 'I = E ' + DIV + ' (R + r) = ' + E + ' ' + DIV + ' ' + num(load + r) + ' = ' + num(I, 5) + ' A.';
+    var cur = 'I = E ' + DIV + ' (R + r) = ' + E + ' ' + DIV + ' ' + num(load + r) + ' = ' + num(I, 6) + ' A.';
     if (L === 2) {
       if (R.bool()) {
         V = E - I * r;
         return number(bat + ' and drives ' + an(load, true) + ' ' + OHM + ' load. Find its terminal voltage.' + dpNote(2), V, { dp: 2, unit: 'V', v: 'Vt', g: g },
-          [loop, cur, 'V = E ' + MINUS + ' Ir = ' + E + ' ' + MINUS + ' ' + num(I, 5) + ' ' + TIMES + ' ' + num(r) + ' = ' + num(V, 2) + ' V.']);
+          [loop, cur, 'V = E ' + MINUS + ' Ir = ' + E + ' ' + MINUS + ' ' + num(I, 6) + ' ' + TIMES + ' ' + num(r) + ' = ' + num(V, 2) + ' V.']);
       }
       P = I * I * r;
       var pd = P < 1 ? 3 : 2;
@@ -2532,22 +2532,22 @@
     var ms = ts < 1, tu = ms ? ts * 1000 : ts, unit = ms ? 'ms' : 's', t = Number((tu * R.pick([0.2, 0.5, 0.7, 1, 1.5, 2, 2.5, 3, 4])).toPrecision(2));
     var x = t / tu, e = Math.exp(-x), V = R.pick([5, 9, 10, 12, 24, 50, 100]);
     g.t = t; g.ms = ms; g.V = V;
-    var lines = [conv, tauLine + (ms ? ' That is ' + num(tu) + ' ms.' : ''), 't ' + DIV + ' τ = ' + num(t) + ' ' + DIV + ' ' + num(tu) + ' = ' + num(x, 6) + '.', 'e^{' + MINUS + num(x, 6) + '} = ' + sig(e, 5) + '.'];
+    var lines = [conv, tauLine + (ms ? ' That is ' + num(tu) + ' ms.' : ''), 't ' + DIV + ' τ = ' + num(t) + ' ' + DIV + ' ' + num(tu) + ' = ' + num(x, 7) + '.', 'e^{' + MINUS + num(x, 7) + '} = ' + sig(e, 6) + '.'];
     var setup = 'A ' + cShow + ' capacitor and a ' + rShow + ' resistor are in series. ';
     if (L === 2) {
       var vc = V * (1 - e);
       return number(setup + 'The capacitor starts empty and is switched onto ' + V + ' V. Find its voltage after ' + num(t) + ' ' + unit + '.' + dpNote(2), vc, { dp: 2, unit: 'V', v: 'v-chg', g: g },
-        lines.concat(['Charging: v = V(1 ' + MINUS + ' e^{' + MINUS + 't/τ}) = ' + V + ' ' + TIMES + ' (1 ' + MINUS + ' ' + sig(e, 5) + ') = ' + num(vc, 2) + ' V.']));
+        lines.concat(['Charging: v = V(1 ' + MINUS + ' e^{' + MINUS + 't/τ}) = ' + V + ' ' + TIMES + ' (1 ' + MINUS + ' ' + sig(e, 6) + ') = ' + num(vc, 2) + ' V.']));
     }
     if (R.bool()) {
       var vd = V * e;
       return number(setup + 'The capacitor is charged to ' + V + ' V, then discharged through the resistor. Find its voltage after ' + num(t) + ' ' + unit + '.' + dpNote(2), vd, { dp: 2, unit: 'V', v: 'v-dis', g: g },
-        lines.concat(['Discharging: v = Ve^{' + MINUS + 't/τ} = ' + V + ' ' + TIMES + ' ' + sig(e, 5) + ' = ' + num(vd, 2) + ' V.']));
+        lines.concat(['Discharging: v = Ve^{' + MINUS + 't/τ} = ' + V + ' ' + TIMES + ' ' + sig(e, 6) + ' = ' + num(vd, 2) + ' V.']));
     }
     var i0 = V / Rk, im = i0 * e, micro = im < 1, ival = micro ? im * 1000 : im;
     return number(setup + 'The capacitor starts empty and is switched onto ' + V + ' V. Find the charging current after ' + num(t) + ' ' + unit + ', in ' + (micro ? MU + 'A' : 'mA') + '.' + dpNote(2), ival, { dp: 2, unit: micro ? MU + 'A' : 'mA', v: 'i-chg', g: g },
       lines.concat(['At the start all the voltage is across R: I_0 = V ' + DIV + ' R = ' + V + ' ' + DIV + ' ' + num(Rk) + ' k' + OHM + ' = ' + num(i0, 6) + ' mA. Volts over kilohms give milliamps.'].concat(micro ? ['That is ' + trim(i0 * 1000, 4) + ' ' + MU + 'A.'] : []).concat([
-        'i = I_0 e^{' + MINUS + 't/τ} = ' + (micro ? trim(i0 * 1000, 4) : num(i0, 6)) + ' ' + TIMES + ' ' + sig(e, 5) + ' = ' + num(ival, 2) + ' ' + (micro ? MU + 'A' : 'mA') + '.'])));
+        'i = I_0 e^{' + MINUS + 't/τ} = ' + (micro ? trim(i0 * 1000, 4) : num(i0, 6)) + ' ' + TIMES + ' ' + sig(e, 6) + ' = ' + num(ival, 2) + ' ' + (micro ? MU + 'A' : 'mA') + '.'])));
   });
   // Lesson 11: magnetism, induction and machines.
   skill('me-elec', 'me-flux', 'Flux density', { calc: true, hint: formula('B = Φ ' + DIV + ' A, with A in m².  1 cm² = 10^{' + MINUS + '4} m².  1 mm² = 10^{' + MINUS + '6} m²') }, function (L, R) {
