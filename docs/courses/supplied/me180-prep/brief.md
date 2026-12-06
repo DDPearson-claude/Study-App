@@ -15,6 +15,12 @@ Engineering Systems (2024-25): 1 Static systems, 2 Power and energy transfer, 3 
 4 Energy transfer in thermodynamic systems. Sixteen tasks, criteria P1 to P9, M1 to M5, D1 and D2.
 Briefs only: no answers, no feedback. The files stay in `build/` (not committed).
 
+**On hold (Dan, 6 Dec): "assignment 8 is just one of many assignments I have so I have more to supply
+just not yet."** Unit 8 is one unit of several. This draft covers Unit 8 alone. When the other units
+arrive, the whole plan is redone across all of them: which units, how many lessons, what to leave to
+the courses he already has. Nothing is built until then. The Unit 8 work below (the worked answers,
+the gaps in section 5, the mistakes in section 7) carries over.
+
 ## The short version
 
 - **Seven lessons, one or two per assignment,** in the assignments' order: statics, then dynamics,
