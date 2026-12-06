@@ -1,0 +1,588 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Measurement and test instruments
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i1 "What a meter really reads: average or true rms" — Judge when you need true rms: an average-responding meter multiplies a wave's average by 1.11, which gives the right answer only for a sine. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i2 The meter is part of the circuit — Treat a meter as a resistor in the circuit: large and across it on volts, small and in series on amps, so it changes what it measures.
+- i3 Clamp meters: reading current through the jaw — Pick the right clamp: a transformer jaw senses only changing magnetic flux, so it reads AC alone, while a Hall sensor jaw reads DC too.
+- i4 Safe instruments: the category, not just the volts — Choose a meter and leads by measurement category as well as voltage, because the category rates the transient energy they can survive at that point.
+- i5 Insulation testers: volts, microamps and the guard — Use an insulation tester's guard terminal: the tester drives its own DC voltage and reads microamps, and a dirty surface's current otherwise makes insulation look worse.
+- i6 Oscilloscopes: seeing the wave, safely — Read a wave on an oscilloscope from its volts per division, time per division, trigger and probe ratio, knowing its probe's ground clip is earthed.
+- i7 How far to trust the number — State a reading with the window its maker promises, a percentage of reading plus some digits, and know when that promise stops holding.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] APP NOTE: 1260729 Find hidden ac problems with true-rms — https://media.fluke.com/45a4d887-4cdf-4563-886f-b10600664c53_original%20file.pdf
+    "In electrical terms, the ac rms value is equivalent to the dc heating value of a particular waveform—voltage or current."
+[R2] AC Voltmeters and Ammeters - Textbook | CircuitBread — https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-ii-ac/ac-metering-circuits/ac-voltmeters-and-ammeters
+    "In other words, the meter movement will be calibrated to indicate approximately 1.11 times higher than it would ordinarily (naturally) indicate with no special accommodations."
+[R3] AC Voltmeters and Ammeters - Textbook | CircuitBread — https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-ii-ac/ac-metering-circuits/ac-voltmeters-and-ammeters
+    "With square waves, the RMS and Average values are identical!"
+[R4] Troubleshooting Power Harmonics: Basic Troubleshooting Using Multimeters and Current Clamps | Fluke — https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics
+    "The vast majority of low-cost, portable meters are average responding. These instruments give correct readings for pure sine waves only and will typically read low by as much as 50 percent when confronted with a distorted current waveform."
+[R5] Troubleshooting Power Harmonics: Basic Troubleshooting Using Multimeters and Current Clamps | Fluke — https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics
+    "True-rms meters give correct readings for any wave shape within the instrument's crest factor and bandwidth specifications."
+[R6] Electrical performance tests for hand-held digital multimeters — https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf
+    "The uncertainty results because insertion of the multimeter in the circuit changes the total circuit impedance and, therefore, the current to be measured."
+Notes (claims, and the sources that support them):
+- The rms value of an ac wave is its dc heating equivalent, so true rms is what matters when checking heating in conductors and breakers. [R1]
+- An average-responding meter's scale is calibrated to read about 1.11 times its average, which suits a sine. On a square wave the rms and average are identical, so the 1.11 makes it read 11 percent high. [R2][R3]
+- Average-responding meters are correct for pure sine waves only and can read low by as much as 50 percent on a distorted current wave. [R4]
+- A true-rms meter is correct for any wave shape only within its crest factor and bandwidth specifications. [R5]
+- Putting a multimeter in a circuit changes its impedance, so what is measured is the circuit with the instrument in it. [R6]  (whole topic)
+- A meter's stated accuracy holds only within its stated limits, such as crest factor and bandwidth for a true-rms meter. [R5]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i1",
+ "title": "What a meter really reads: average or true rms",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the average-responding meter falling further behind the true-rms meter, while the crest factor climbs, when you narrow the rectifier's gulps: its average shrinks with the width, the rms only with its square root.",
+  "title": "Two meters, one wave",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 11,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [
+   {
+    "id": "trueRms",
+    "label": "True-rms meter",
+    "unit": "A",
+    "decimals": 1
+   },
+   {
+    "id": "avgMeter",
+    "label": "Average-responding meter",
+    "unit": "A",
+    "decimals": 1
+   },
+   {
+    "id": "crest",
+    "label": "Crest factor",
+    "unit": "",
+    "decimals": 2
+   }
+  ],
+  "whatAmILookingAt": "Twelve small screens share one picture, with Back and Continue. Six show an idea and six ask you to try it. No marks and no timers.\n\nThe picture. One current wave runs across the top, drawn against time over two cycles. Its peak is 40 A, an example value. A shape picker chooses it: Sine, Triangle, Square, Gulps or Drive. Under the wave sit two meters side by side, each with its rule drawn as a little pipeline of three boxes. On a phone the two meters stack, one above the other. The left meter is the average-responding one, the kind most low-cost meters are. Its boxes are Flip up, Average, × 1.11. The first box shows the wave folded all one way. The second shows a dashed line at that folded wave's average. The third multiplies it by 1.11, and the meter's display shows the result. The right meter is the true-rms one. Its boxes are Square, Average, Root. The first box shows the wave squared, all humps above the line. The second shows the dashed average of the squares. The third takes the square root, and its display shows the result. Below the meters sit three readouts: true-rms meter, average-responding meter and crest factor. They wrap onto two rows at 360 px, with no word split. Under them a gap line reads the cheap meter's error, (average-responding − true rms) ÷ true rms, as a percentage. It is red when it is more than 1% either way.\n\nThe rules it draws. The true-rms reading is the wave's heating value: square it moment by moment, average the squares over a cycle, take the root. The average-responding reading is 1.11 × the average of the wave folded all one way. 1.11 is the sine's rms ÷ its half-cycle average, 0.707 ÷ 0.637, its form factor. So on a sine the two agree. Every shape has its own form factor, and the cheap meter's error is 1.11 ÷ that form factor: a bigger one reads low, a smaller one reads high. A small tag under each wave gives its form factor: sine 1.11, square 1.00, triangle 1.15, quarter-width gulps 2.00. Sine: average 25.5 A, both meters 28.3 A, crest factor 1.41. Square: the wave sits at 40 A one way or the other the whole time, so its average and rms are both 40.0 A, and the cheap meter shows 44.4 A, 11.0% high, crest factor 1.00. Triangle: average 20.0 A, cheap meter 22.2 A, rms 23.1 A, 3.9% low, crest factor 1.73. Gulps is a sketch of the current a rectifier with a reservoir capacitor draws, as in Electronics lesson 3. It is drawn as flat-topped blocks 40 A tall, one forward at each positive peak and one back at each negative peak, nothing in between. A width slider sets each block's width as a share of the half cycle, from 0.10 to 1.00 in steps of 0.05, opening at 0.25. For a block of height A and width share d, the folded average is A × d. Squaring keeps the width and squares the height, so the mean square is A² × d and the rms is A × √d. The crest factor is the peak ÷ the rms, 1 ÷ √d. At width 0.25: average 10.0 A, cheap meter 11.1 A, rms 20.0 A, 44.5% low, crest factor 2.00. At width 0.10: cheap meter 4.4 A, rms 12.6 A, 64.9% low, crest factor 3.16. At width 1.00 the gulps join into a square wave. Near width 0.81 the two meters agree, by chance. From screen 6 a dashed line on the true-rms meter marks an example crest factor limit of 3, and past it the true-rms display turns red and reads Outside its promise.\n\nDrive mode is a simplified picture of one motor winding fed by Electronics lesson 7's H-bridge. It switches between +594 V and −594 V. 594 V is the DC link a 440 V three-phase bridge gives, 1.35 × 440. The readouts change to volts and to three: heating value, fundamental and cheap meter. A depth slider runs from 0% to 100% in steps of 5%, opening at 80%. Under the pulses a smooth sine is drawn, the fundamental, depth × 594 V tall. The winding's inductance smooths its current so it follows the fundamental, which is what turns the motor. The heating value is the pulses' rms, the heat they would put into a plain resistor, 594 V at every depth, because the wave always sits at 594 V one way or the other. The fundamental's rms is 0.707 × depth × 594: 336 V at 80%. The cheap meter shows 1.11 × 594 = 659 V at every depth, because the folded pulses always average 594 V.\n\nThe screens. Screen 1, a recall from AC circuits lesson 2: a sine current peaks at 20 A; what steady DC current heats a cable just as much? Typed, in amps: 14.1. Slips: 12.7 (the half-cycle average), 20 (the peak), 28.3 (multiplied by 1.41, the wrong way). Right says Still there. Screen 2 shows the sine on both meters, each box lighting in turn, both reading 28.3 A. Screen 3: an example square wave swings ±24 V; what does the average-responding meter show? Typed, in volts: 26.6. Slips: 24 (the true rms, which the cheap meter does not show), 17.0 (the sine's 0.707 used on a square), 21.6 (divided by 1.11). Screen 4 frees the shape picker and the width slider, opening on Gulps at 0.25; its read sentence says that at width 0.25 the cheap meter shows 11.1 A against a true 20.0 A. Screen 5: a battery charger draws gulps 50 A tall, each a quarter of the half cycle wide; what does the average-responding meter show? Typed, in amps: 13.9. Slips: 25 (the true rms), 12.5 (the average, without the 1.11), 35.4 (the sine's 0.707). Screen 6 shows the crest factor and the example limit of 3, the slider ending at width 0.10. Screen 7: a true-rms meter whose sheet allows a crest factor of 3 reads 12 A on a current that peaks at 45 A; what do you make of 12 A? Options: it is outside the meter's promise, as the crest factor is 3.75; trust it, as true rms is right on any wave; it is the peak. Screen 8 switches to Drive at 80% depth, showing 594 V, 336 V and 659 V; its read sentence gives the three. Screen 9: a true-rms meter on the winding shows 594 V and the drive's display shows 336 V; which is faulty? Options: neither, they answer different questions; the meter; the drive. Screen 10 shows a row of bars, one for each wave, each the cheap meter's reading ÷ the true rms: sine 1.00, square 1.11, triangle 0.96, quarter gulps 0.555, drive 1.11. Screens 11 and 12 are mixed. Screen 11: on the same drive at 50% depth, what is the fundamental's rms? Typed, in volts: 210. Slips: 594 (the heating value, which does not change with depth), 297 (without the 0.707), 659 (the cheap meter). Screen 12: gulps 30 A tall, each a ninth of the half cycle wide, on a true-rms meter; what does it show? Typed, in amps: 10.0. Slips: 3.7 (the cheap meter), 3.3 (the average), 21.2 (the sine's 0.707). Each wrong answer gets a one-line hint naming its slip. Why? gives the working. A right Check draws the answer on the picture. Each show screen's words make sense without touching anything, at most about 90 words a screen.",
+  "ignores": "The waves are ideal shapes. Real rectifier gulps are rounded humps, not flat blocks, and the block widths are a sketch. The meters are ideal: 1.11 is rounded from 1.1107, and the true-rms meter has no limit but the example crest factor of 3. Real meters list bandwidth limits too. The drive is one winding switched by ideal switches, read with unlimited bandwidth. A real meter's own filtering changes both drive readings, and a real true-rms reading leaves out the fastest parts of the pulses, so it comes out lower than 594 V. The 40 A, ±24 V, 50 A, 45 A, 30 A, 594 V link and the depths are example values.",
+  "numbers": [
+   {
+    "label": "Number of screens",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Picture's wave peak, in amps",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Average-responding meter's scale factor",
+    "value": 1.11,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Sine's half-cycle average as a share of its peak",
+    "value": 0.637,
+    "kind": "constant"
+   },
+   {
+    "label": "Sine's rms as a share of its peak",
+    "value": 0.707,
+    "kind": "constant"
+   },
+   {
+    "label": "Sine's form factor, 0.707 ÷ 0.637",
+    "value": 1.11,
+    "kind": "computed"
+   },
+   {
+    "label": "Sine of 40 A peak: half-cycle average, in amps",
+    "value": 25.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Sine of 40 A peak: both meters, in amps",
+    "value": 28.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Sine's crest factor, peak ÷ rms",
+    "value": 1.41,
+    "kind": "computed"
+   },
+   {
+    "label": "Square of 40 A: average and rms, in amps",
+    "value": 40,
+    "kind": "computed"
+   },
+   {
+    "label": "Square of 40 A: average-responding meter, in amps",
+    "value": 44.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Square: cheap meter's error, in percent high",
+    "value": 11,
+    "kind": "computed"
+   },
+   {
+    "label": "Square's crest factor",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Square's form factor, rms ÷ average",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Triangle of 40 A: folded average, in amps",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Triangle of 40 A: average-responding meter, in amps",
+    "value": 22.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Triangle of 40 A: rms, 40 ÷ √3, in amps",
+    "value": 23.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Triangle: cheap meter's error, in percent low",
+    "value": 3.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Triangle's crest factor, √3",
+    "value": 1.73,
+    "kind": "computed"
+   },
+   {
+    "label": "Triangle's form factor, rms ÷ average, 23.1 ÷ 20.0",
+    "value": 1.15,
+    "kind": "computed"
+   },
+   {
+    "label": "Gulp width slider, lowest share of half cycle",
+    "value": 0.1,
+    "kind": "control"
+   },
+   {
+    "label": "Gulp width slider, highest share of half cycle",
+    "value": 1,
+    "kind": "control"
+   },
+   {
+    "label": "Gulp width slider, step",
+    "value": 0.05,
+    "kind": "control"
+   },
+   {
+    "label": "Gulp width slider, opening share of half cycle",
+    "value": 0.25,
+    "kind": "control"
+   },
+   {
+    "label": "Quarter-width gulps of 40 A: average, in amps",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Quarter-width gulps of 40 A: average-responding meter, in amps",
+    "value": 11.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Quarter-width gulps of 40 A: rms, 40 × √0.25, in amps",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Quarter-width gulps: cheap meter's error, in percent low",
+    "value": 44.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Quarter-width gulps' form factor, 20.0 ÷ 10.0",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Quarter-width gulps' crest factor, 1 ÷ √0.25",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Width 0.10 gulps of 40 A: average-responding meter, in amps",
+    "value": 4.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Width 0.10 gulps of 40 A: rms, in amps",
+    "value": 12.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Width 0.10 gulps: cheap meter's error, in percent low",
+    "value": 64.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Width 0.10 gulps' crest factor",
+    "value": 3.16,
+    "kind": "computed"
+   },
+   {
+    "label": "Width share where the two meters agree, 1 ÷ 1.11²",
+    "value": 0.81,
+    "kind": "computed"
+   },
+   {
+    "label": "Example crest factor limit on a meter's sheet",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Gap line turns red past this error, in percent",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example supply for the drive, in volts",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Three-phase bridge's DC link ÷ supply voltage",
+    "value": 1.35,
+    "kind": "constant"
+   },
+   {
+    "label": "Drive's DC link, 1.35 × 440, in volts",
+    "value": 594,
+    "kind": "computed"
+   },
+   {
+    "label": "Depth slider, lowest, in percent",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Depth slider, highest, in percent",
+    "value": 100,
+    "kind": "control"
+   },
+   {
+    "label": "Depth slider, step, in percent",
+    "value": 5,
+    "kind": "control"
+   },
+   {
+    "label": "Depth slider, opening, in percent",
+    "value": 80,
+    "kind": "control"
+   },
+   {
+    "label": "Drive: heating value at any depth, in volts",
+    "value": 594,
+    "kind": "computed"
+   },
+   {
+    "label": "Drive at 80%: fundamental's rms, 0.707 × 0.8 × 594, in volts",
+    "value": 336,
+    "kind": "computed"
+   },
+   {
+    "label": "Drive: average-responding meter, 1.11 × 594, in volts",
+    "value": 659,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 1: sine peak, in amps",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 1: its rms, 0.707 × 20, in amps",
+    "value": 14.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 1 slip: half-cycle average, 0.637 × 20, in amps",
+    "value": 12.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 1 slip: 20 × 1.41, in amps",
+    "value": 28.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3: square wave's swing either way, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 3: average-responding meter, 1.11 × 24, in volts",
+    "value": 26.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3 slip: 0.707 × 24, in volts",
+    "value": 17,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3 slip: 24 ÷ 1.11, in volts",
+    "value": 21.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5: charger gulps' height, in amps",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 5: gulps' width share of half cycle",
+    "value": 0.25,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 5: average-responding meter, 1.11 × 12.5, in amps",
+    "value": 13.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 slip: true rms, 50 × √0.25, in amps",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 slip: average, 50 × 0.25, in amps",
+    "value": 12.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 slip: 0.707 × 50, in amps",
+    "value": 35.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7: current's peak, in amps",
+    "value": 45,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 7: true-rms reading, in amps",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 7: crest factor, 45 ÷ 12",
+    "value": 3.75,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 10: cheap reading ÷ true rms, quarter gulps",
+    "value": 0.555,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 10: cheap reading ÷ true rms, triangle",
+    "value": 0.96,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11: depth, in percent",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 11: fundamental's rms, 0.707 × 0.5 × 594, in volts",
+    "value": 210,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 slip: 0.5 × 594, in volts",
+    "value": 297,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 12: gulps' height, in amps",
+    "value": 30,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 12: gulps' width share, a ninth",
+    "value": 0.111,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 12: true rms, 30 × √(1/9), in amps",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 12 slip: average-responding meter, 1.11 × 3.33, in amps",
+    "value": 3.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 12 slip: average, 30 ÷ 9, in amps",
+    "value": 3.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 12 slip: 0.707 × 30, in amps",
+    "value": 21.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Sources' example: low-cost meter low on distorted current, up to, in percent",
+    "value": 50,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Worked example: gulps' height, in amps",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: gulps' width share, a fifth",
+    "value": 0.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example: average-responding meter, 1.11 × 12, in amps",
+    "value": 13.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: true rms, 60 × √0.2, in amps",
+    "value": 26.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: crest factor, 60 ÷ 26.8",
+    "value": 2.24,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example: cable's example rating, in amps",
+    "value": 25,
+    "kind": "assumed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "An [[average-responding meter]] does not measure heat. It flips the wave up, takes the average and multiplies by 1.11. That 1.11 belongs to a sine, so the answer is right on a sine and wrong on other shapes, by an amount the shape sets. A true-rms meter squares the wave, averages the squares and takes the root. That is the heating value, so it is right on any shape, within its limits.\n\nStart from what you have. The rms value is the steady DC that heats a resistance just as much.[^3] For a sine it is 0.707 of the peak. The flipped-up sine averages 0.637 of the peak. Its form factor, rms ÷ average, is 0.707 ÷ 0.637 = 1.11. So a meter that averages the flipped-up wave can have its scale set to show 1.11 times that average.[^1] On a sine that lands on the rms value. Most low-cost portable meters work this way, and they read correctly on a pure sine only.[^2] The reason is that every shape has its own form factor, and the meter assumes the sine's. A square wave sits at its full height the whole time, so its average and rms are equal, a form factor of 1.00. The 1.11 is too big, and the meter reads 11% high. A triangle's form factor is 1.15, so 1.11 falls short, and the meter reads 3.9% low.\n\nThe big errors come from peaky waves. A rectifier with a reservoir capacitor draws its current in short gulps near each peak. Picture each gulp as a block 40 A tall and a quarter of the half cycle wide. Its flipped-up average is 40 × 0.25 = 10 A, so the cheap meter shows 11.1 A. Squaring keeps the width but squares the height, so the mean square is 40² × 0.25 = 400. The rms is √400 = 20 A, a form factor of 2.0. The cheap meter reads 44.5% low. Narrow the gulps and it gets worse. The average shrinks with the width, but the rms shrinks only with its square root. Heat goes with the square of the current, so tall, narrow gulps heat far more than their average suggests. That is how a low-cost meter can read low by as much as 50% on a distorted current.[^2] The peak over the rms is the [[crest factor]]: 1.41 for a sine, 2.0 for those gulps. A true-rms meter is right on any shape only within its crest factor and bandwidth limits.[^4] Past them, its number is outside what its maker promises.\n\nA drive's output adds a third number. In this simplified picture its pulses swing between +594 V and −594 V. The heat they would put into a plain resistor is 594 V's worth, whatever the depth. The winding's inductance smooths its current to follow the smooth sine inside the pulses, the fundamental, and that is what turns the motor. At 80% depth the fundamental's rms is 0.707 × 0.8 × 594 = 336 V. The cheap meter shows 1.11 × 594 = 659 V. Textbooks add that a drive's own display shows the fundamental's rms. So three healthy instruments on one output can show three numbers, each by its own rule. This model has ideal shapes and ideal meters. Real gulps are rounded, and real meters have limited bandwidth. **An average-responding meter shows 1.11 times the wave's average, which is right only for a sine.[^1] On any other shape use a true-rms meter, and trust it within its crest factor and bandwidth.[^4]**"
+ },
+ "analogy": {
+  "text": "The 1.11 is like a cable rating worked out for one reference installation method. Install the cable that way and the rating is right. Install it another way and the rating is wrong, by an amount that depends on how different the installation is. The average-responding meter's 1.11 is worked out for a sine, so it is right on a sine and wrong, by an amount the shape sets, on everything else.",
+  "breaks": "A wrong installation method at least shows on the drawing. The meter gives no warning: it shows a confident number whatever the shape. And the cable tables come from measured cases, while 1.11 is one exact ratio from the sine's shape."
+ },
+ "practice": {
+  "text": "The safe way first: on a drive's output, a charger or any rectifier circuit, use a meter and leads rated for that point's voltage and measurement category, and prove the meter on a known source before and after.\n\n- Ask what shape the wave is likely to be. A plain resistive load on the mains is close to a sine. Rectifiers, battery chargers, drives, UPS and other electronic loads are not.\n- Check the meter. If it does not say true rms, treat it as average-responding. It is right only on a sine.[^2]\n- For heating, cable loading and breaker checks, use the true-rms reading.[^3]\n- If you have both meters, compare them. The same reading means a wave close to a sine. A cheap reading below the true-rms one points to a wave more peaky than a sine. A cheap reading above it points to a flatter one.\n- If the meter shows peak as well as rms, work out the crest factor, peak ÷ rms. Check it against the limit on the meter's sheet.[^4]\n- On a drive's output, choose the number that answers your question. The true-rms figure gives the heating value. The fundamental, which the drive displays, is what turns the motor.\n\n**Rule of thumb:** Electronics in the load means true rms on the meter.\n\n**Worked example:** A charger draws gulps 60 A tall, each a fifth of the half cycle wide, through a cable rated at 25 A for its installation, an example rating. The folded average is 60 × 0.2 = 12 A, so a cheap meter shows 1.11 × 12 = 13.3 A, which looks comfortable. The true rms is 60 × √0.2 = 26.8 A, which is over the rating. The crest factor is 60 ÷ 26.8 = 2.24, so check it is inside the true-rms meter's limit.\n\n**Common mistakes**\n- Trusting any meter on any AC. An average-responding meter is right on a sine only.\n- Expecting the error always to go one way. Peaky waves such as rectifier gulps read low. Flat ones such as a square read high.\n- Taking rms as the average or the peak. It is the heating value.\n- Treating true rms as always right. It holds within the meter's crest factor and bandwidth.\n- Deciding that the meter or the drive is broken because they disagree. They measure different things."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "AC Voltmeters and Ammeters - Textbook | CircuitBread",
+   "url": "https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-ii-ac/ac-metering-circuits/ac-voltmeters-and-ammeters",
+   "quote": "In other words, the meter movement will be calibrated to indicate approximately 1.11 times higher than it would ordinarily (naturally) indicate with no special accommodations."
+  },
+  {
+   "n": 2,
+   "title": "Troubleshooting Power Harmonics: Basic Troubleshooting Using Multimeters and Current Clamps | Fluke",
+   "url": "https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics",
+   "quote": "The vast majority of low-cost, portable meters are average responding. These instruments give correct readings for pure sine waves only and will typically read low by as much as 50 percent when confronted with a distorted current waveform."
+  },
+  {
+   "n": 3,
+   "title": "APP NOTE: 1260729 Find hidden ac problems with true-rms",
+   "url": "https://media.fluke.com/45a4d887-4cdf-4563-886f-b10600664c53_original%20file.pdf",
+   "quote": "In electrical terms, the ac rms value is equivalent to the dc heating value of a particular waveform—voltage or current."
+  },
+  {
+   "n": 4,
+   "title": "Troubleshooting Power Harmonics: Basic Troubleshooting Using Multimeters and Current Clamps | Fluke",
+   "url": "https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics",
+   "quote": "True-rms meters give correct readings for any wave shape within the instrument's crest factor and bandwidth specifications."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

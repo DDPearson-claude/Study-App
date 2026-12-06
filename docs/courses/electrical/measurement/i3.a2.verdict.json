@@ -1,0 +1,285 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Winding on AC: 400 A in the cable drives 0.40 A round 1,000 turns and the clamp reads 400.0 A; 250 A drives 0.25 A",
+        "ok": true
+      },
+      {
+        "label": "Winding on steady DC: 0.00 A round it and 0.0 A on a 200 A cable; with 20 A of ripple it carries 0.020 A and reads 20.0 A; 150 A with 12 A of ripple reads 12 A",
+        "ok": true
+      },
+      {
+        "label": "Hall chip in a 1.5 mm gap: 200 A of DC makes 168 mT and reads 200 A, still 200 A with the ripple; 400 A of AC makes 335 mT rms and reads 400 A",
+        "ok": true
+      },
+      {
+        "label": "The drive's gulps, 40 A tall and a quarter of each half cycle wide, are 20.0 A rms and 10.0 A average: both sensors read 20.0 A, the winding carries 0.020 A, the chip sees 16.8 mT, and 1.11 × 10.0 = 11.1 A",
+        "ok": true
+      },
+      {
+        "label": "Zero: with the jaw empty the Hall clamp shows 3.0 A at 0 mT, and 203.0 A on 200 A; zeroed it shows 0.0 A, then 200.0 A; showing 25.0 A unzeroed, the cable really carries 22.0 A",
+        "ok": true
+      },
+      {
+        "label": "A jaw held 0.5 mm open: the flux crosses 2.0 mm instead of 1.5 mm, so 200 A makes 126 mT instead of 168 mT and reads 150 A; 80 A reads 60 A",
+        "ok": true
+      },
+      {
+        "label": "Line alone reads 10.0 A, line and neutral together 0.0 A; a 100 nF filter at 230 V, 50 Hz is 31.8 kΩ and passes 7.2 mA to earth, which the leakage clamp reads; a 2 mA leak reads 2.0 mA",
+        "ok": true
+      },
+      {
+        "label": "The flux follows the cable: it reverses when an alternating current reverses, stays the same on steady DC, and grows with the current",
+        "ok": true
+      },
+      {
+        "label": "Clamp meters measure large AC currents by simple transformer action: the winding carries the cable's current divided by its turns",
+        "ok": true,
+        "source": "https://media.fluke.com/258d9551-a68c-4af8-9e5e-b10600670163_original%20file.pdf"
+      },
+      {
+        "label": "Direct current makes only a static, constant field, which a transformer clamp cannot measure: on steady DC of any size its winding carries nothing",
+        "ok": true,
+        "source": "https://www.dewetron.com/news/current-clamp"
+      },
+      {
+        "label": "The Hall-effect sensor works when the flux is static, not changing: on steady DC it reads the current itself",
+        "ok": true,
+        "source": "https://media.fluke.com/258d9551-a68c-4af8-9e5e-b10600670163_original%20file.pdf"
+      },
+      {
+        "label": "Zero-adjust before a DC reading: zeroing takes the chip's drift off every reading",
+        "ok": true,
+        "source": "https://www.hioki.com/in-en/learning/how-to/u-clamp-meters.html"
+      },
+      {
+        "label": "Average-responding meters can read a distorted current low by as much as 50 percent: on the drive's gulps one shows 11.1 A against a true 20.0 A",
+        "ok": true,
+        "source": "https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics"
+      },
+      {
+        "label": "The typed answers: 0.25 A, 12 A, 22.0 A and 60 A come from the rule, and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Thirteen screens, six that show and seven to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options",
+        "ok": true
+      },
+      {
+        "label": "On screens without controls, the sensor, current, jaw and clamp switches change nothing",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "sensor",
+      "current",
+      "load",
+      "zero",
+      "gap",
+      "ln",
+      "leak"
+    ],
+    "readouts": [
+      "clampReads",
+      "inConductor",
+      "sensorSignal"
+    ],
+    "outputs": [
+      "clampReads",
+      "inConductor",
+      "sensorSignal"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "A transformer clamp on AC",
+          "The winding's current",
+          "Steady DC, then ripple",
+          "A charger's ripple",
+          "The Hall chip",
+          "Which clamp reads DC?",
+          "Zero the Hall clamp",
+          "An unzeroed reading",
+          "A jaw held open",
+          "Open jaw on 80 A",
+          "Line and neutral together",
+          "Find a 2 mA leak",
+          "Clamp or tester?"
+        ],
+        "value": 0
+      },
+      {
+        "id": "sensor",
+        "kind": "choice",
+        "label": "Sensor",
+        "options": [
+          "winding",
+          "hall"
+        ],
+        "labels": [
+          "Winding",
+          "Hall chip"
+        ],
+        "value": "winding",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "current",
+        "kind": "choice",
+        "label": "Current",
+        "options": [
+          "ac",
+          "dc",
+          "ripple",
+          "drive"
+        ],
+        "labels": [
+          "AC",
+          "DC",
+          "DC with ripple",
+          "Drive"
+        ],
+        "value": "ac",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "load",
+        "kind": "choice",
+        "label": "In the jaw",
+        "options": [
+          "none",
+          "cable"
+        ],
+        "labels": [
+          "Nothing",
+          "The cable"
+        ],
+        "value": "cable",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "zero",
+        "kind": "toggle",
+        "label": "Zeroed",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "gap",
+        "kind": "toggle",
+        "label": "Jaw held open",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "ln",
+        "kind": "toggle",
+        "label": "Line and neutral",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "leak",
+        "kind": "toggle",
+        "label": "Leakage clamp",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The current"
+    ],
+    "answers": [
+      {
+        "id": "a-win",
+        "answer": 0.25,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-rip",
+        "answer": 12,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-zro",
+        "answer": 22,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-gap",
+        "answer": 60,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

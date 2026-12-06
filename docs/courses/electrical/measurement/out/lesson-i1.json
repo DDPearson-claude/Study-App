@@ -1,0 +1,819 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T15:43:44.422Z",
+ "startedAt": "2026-12-06T15:43:44.422Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i1",
+  "title": "What a meter really reads: average or true rms",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the average-responding meter falling further behind the true-rms meter, and the crest factor climbing, when you narrow the rectifier's gulps. Their average shrinks with the width. Their rms shrinks only with its square root.",
+   "title": "Two meters, one wave",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "trueRms",
+     "label": "True-rms meter",
+     "unit": "A",
+     "decimals": 1
+    },
+    {
+     "id": "avgMeter",
+     "label": "Average-responding meter",
+     "unit": "A",
+     "decimals": 1
+    },
+    {
+     "id": "crest",
+     "label": "Crest factor",
+     "unit": "",
+     "decimals": 2
+    }
+   ],
+   "whatAmILookingAt": "Twelve small screens share one picture, with Back and Continue. Six show an idea and six ask you to try it. There are no marks and no timers.\n\nThe picture. One current wave runs across the top, drawn against time over two cycles. Its peak is 40 A, an example value. A shape picker chooses the wave: Sine, Triangle, Square or Gulps, and Drive from screen 8. Under the wave sit two meters side by side. Each has its rule drawn as a little pipeline of three boxes. On a phone the two meters stack, one above the other. The left meter is the average-responding one, the kind many low-cost meters are. Its boxes are Flip up, Average, × 1.11. The first box shows the wave folded all one way. The second shows a dashed line at that folded wave's average. The third multiplies it by 1.11, and the meter's display shows the result. The right meter is the true-rms one. Its boxes are Square, Average, Root. The first box shows the wave squared, all humps above the line. The second shows the dashed average of the squares. The third takes the square root, and its display shows the result. Below the meters sit the readouts: true-rms meter, average-responding meter and, from screen 6, crest factor. Screen 1 shows only the true-rms one. At 360 px they wrap, with no word split. Under them, a gap line gives the cheap meter's error as a percentage. The error is (average-responding − true rms) ÷ true rms. The line turns red when the error is more than 1% either way.\n\nThe rules it draws. The true-rms reading is the wave's heating value. Square the wave moment by moment, average the squares over a cycle, then take the root. The average-responding reading is 1.11 × the average of the wave folded all one way. 1.11 is the sine's form factor: its rms ÷ its half-cycle average, 0.707 ÷ 0.637. So on a sine the two meters agree. Every shape has its own form factor. The cheap meter's reading ÷ the true rms is 1.11 ÷ that form factor. A bigger form factor reads low, and a smaller one reads high. A small tag under each wave gives its form factor: sine 1.11, square 1.00, triangle 1.15, quarter-width gulps 2.00. Sine: average 25.5 A, both meters 28.3 A, crest factor 1.41. Square: the wave sits at 40 A one way or the other the whole time. So its average and rms are both 40.0 A. The cheap meter shows 44.4 A, 11.0% high, and the crest factor is 1.00. Triangle: average 20.0 A, cheap meter 22.2 A, rms 23.1 A, 3.9% low, crest factor 1.73. Gulps sketches the current a rectifier with a reservoir capacitor draws, as in Electronics lesson 3. It is drawn as flat-topped blocks 40 A tall. One points forward at each positive peak and one back at each negative peak, with nothing in between. A width slider sets each block's width as a share of the half cycle. It runs from 0.05 to 1.00 in steps of 0.05, opening at 0.25. Take a block of height A and width share d. Its folded average is A × d. Squaring keeps the width and squares the height. So the mean square is A² × d, and the rms is A × √d. The crest factor is the peak ÷ the rms, 1 ÷ √d. At width 0.25: average 10.0 A, cheap meter 11.1 A, rms 20.0 A, 44.5% low, crest factor 2.00. At width 0.10: cheap meter 4.4 A, rms 12.6 A, 64.9% low, crest factor 3.16. At width 0.05: cheap meter 2.2 A, rms 8.9 A, 75.2% low, crest factor 4.47. At width 1.00 the gulps join into a square wave. Near width 0.81 the two meters agree, by chance. From screen 6, a dashed line on the true-rms meter marks an example crest factor limit of 3. Past it, the true-rms display turns red and reads Outside its promise.\n\nDrive mode is a simplified picture of one motor winding fed by Electronics lesson 7's H-bridge. It switches between +594 V and −594 V. 594 V is the DC link a 440 V three-phase bridge gives under load, 1.35 × 440. At light load it sits nearer 622 V, √2 × 440. Eight pulses a cycle are drawn, so their changing widths show at phone width. The readouts change to volts, and to three: heating value, fundamental and cheap meter. A depth slider runs from 0% to 100% in steps of 5%, opening at 80%. Under the pulses a smooth sine is drawn, depth × 594 V tall. That sine is the fundamental. The winding's inductance smooths its current so it follows the fundamental, and the fundamental is what turns the motor. The heating value is the pulses' rms, the heat they would put into a plain resistor. It is 594 V at every depth, because the wave always sits at 594 V one way or the other. The fundamental's rms is 0.707 × depth × 594, so 336 V at 80%. The cheap meter shows 1.11 × 594 = 659 V at every depth, because the folded pulses always average 594 V.\n\nThe screens. Screen 1 recalls AC circuits lesson 2. A sine current peaks at 20 A. What steady DC current heats a cable just as much? Typed, in amps: 14.1. Slips: 12.7 is the half-cycle average. 20 is the peak. 28.3 multiplies by 1.41, the wrong way. A right answer says Still there. Screen 2 shows the sine on both meters, each box lighting in turn. The readouts appear with the last box: both read 28.3 A. Screen 3: an example square wave swings ±24 V. What does the average-responding meter show? Typed, in volts: 26.6. Slips: 24 is the true rms, which the cheap meter does not show. 17.0 uses the sine's 0.707 on a square. 21.6 divides by 1.11. Screen 4 frees the shape picker and the width slider, opening on Gulps at 0.25. Its read sentence says that at width 0.25 the cheap meter shows 11.1 A against a true 20.0 A. Screen 5: a battery charger draws gulps 50 A tall, each a quarter of the half cycle wide. What does the average-responding meter show? Typed, in amps: 13.9. Slips: 25 is the true rms. 12.5 is the average, without the 1.11. 35.4 uses the sine's 0.707. Screen 6 shows the crest factor and the example limit of 3, with the slider ending at width 0.05, where the rms sits well below the limit line. Screen 7: a true-rms meter whose sheet allows a crest factor of 3 reads 12 A. The current peaks at 45 A. What do you make of 12 A? Options: \"It is outside the meter's promise\", \"Trust it, as true rms is right on any wave\", \"It is right but reads a little low\". Screen 8 switches to Drive at 80% depth, showing 594 V, 336 V and 659 V. Its read sentence gives the three. Screen 9: a true-rms meter on the winding shows 594 V, and the drive's display shows 336 V. Which is faulty? Options: \"Neither: they answer different questions\", \"The meter\", \"The drive\". Screen 10 shows a row of bars, one for each wave. Each bar is the cheap meter's reading ÷ the true rms: sine 1.00, square 1.11, triangle 0.96, quarter gulps 0.555, drive 1.11. Screens 11 and 12 mix the ideas. Screen 11: on the same drive at 50% depth, what is the fundamental's rms? Typed, in volts: 210. Slips: 594 is the heating value, which does not change with depth. 297 leaves out the 0.707. 659 is the cheap meter. Screen 12: gulps 30 A tall, each a ninth of the half cycle wide, go through a true-rms meter. What does it show? Typed, in amps: 10.0. Slips: 3.7 is the cheap meter. 3.3 is the average. 21.2 uses the sine's 0.707. Each wrong answer gets a one-line hint naming its slip. Why? gives the working. A right Check draws the answer on the picture. Each show screen's words make sense without touching anything, at most about 90 words a screen.",
+   "ignores": "The waves are ideal shapes. Real rectifier gulps are rounded humps, not flat blocks, and the block widths are a sketch. The meters are ideal: 1.11 is rounded from 1.1107, and the true-rms meter has no limit but the example crest factor of 3. Real meters list bandwidth limits too. The drive is one winding switched by ideal switches, read with unlimited bandwidth. A real meter's own filtering changes both drive readings, and a real true-rms reading leaves out the fastest parts of the pulses, so it comes out lower than 594 V. The 40 A, ±24 V, 50 A, 45 A, 30 A, 594 V link and the depths are example values.",
+   "numbers": [
+    {
+     "label": "Number of screens",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Picture's wave peak, in amps",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Average-responding meter's scale factor",
+     "value": 1.11,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Sine's half-cycle average as a share of its peak",
+     "value": 0.637,
+     "kind": "constant"
+    },
+    {
+     "label": "Sine's rms as a share of its peak",
+     "value": 0.707,
+     "kind": "constant"
+    },
+    {
+     "label": "Sine's form factor, 0.707 ÷ 0.637",
+     "value": 1.11,
+     "kind": "computed"
+    },
+    {
+     "label": "Sine of 40 A peak: half-cycle average, in amps",
+     "value": 25.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Sine of 40 A peak: both meters, in amps",
+     "value": 28.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Sine's crest factor, peak ÷ rms",
+     "value": 1.41,
+     "kind": "computed"
+    },
+    {
+     "label": "Square of 40 A: average and rms, in amps",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Square of 40 A: average-responding meter, in amps",
+     "value": 44.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Square: cheap meter's error, in percent high",
+     "value": 11,
+     "kind": "computed"
+    },
+    {
+     "label": "Square's crest factor",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Square's form factor, rms ÷ average",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Triangle of 40 A: folded average, in amps",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Triangle of 40 A: average-responding meter, in amps",
+     "value": 22.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Triangle of 40 A: rms, 40 ÷ √3, in amps",
+     "value": 23.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Triangle: cheap meter's error, in percent low",
+     "value": 3.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Triangle's crest factor, √3",
+     "value": 1.73,
+     "kind": "computed"
+    },
+    {
+     "label": "Triangle's form factor, rms ÷ average, 23.1 ÷ 20.0",
+     "value": 1.15,
+     "kind": "computed"
+    },
+    {
+     "label": "Gulp width slider, lowest share of half cycle",
+     "value": 0.05,
+     "kind": "control"
+    },
+    {
+     "label": "Gulp width slider, highest share of half cycle",
+     "value": 1,
+     "kind": "control"
+    },
+    {
+     "label": "Gulp width slider, step",
+     "value": 0.05,
+     "kind": "control"
+    },
+    {
+     "label": "Gulp width slider, opening share of half cycle",
+     "value": 0.25,
+     "kind": "control"
+    },
+    {
+     "label": "Quarter-width gulps of 40 A: average, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Quarter-width gulps of 40 A: average-responding meter, in amps",
+     "value": 11.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Quarter-width gulps of 40 A: rms, 40 × √0.25, in amps",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Quarter-width gulps: cheap meter's error, in percent low",
+     "value": 44.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Quarter-width gulps' form factor, 20.0 ÷ 10.0",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Quarter-width gulps' crest factor, 1 ÷ √0.25",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Width 0.10 gulps of 40 A: average-responding meter, in amps",
+     "value": 4.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Width 0.10 gulps of 40 A: rms, in amps",
+     "value": 12.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Width 0.10 gulps: cheap meter's error, in percent low",
+     "value": 64.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Width 0.10 gulps' crest factor",
+     "value": 3.16,
+     "kind": "computed"
+    },
+    {
+     "label": "Width 0.05 gulps of 40 A: average-responding meter, in amps",
+     "value": 2.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Width 0.05 gulps of 40 A: rms, 40 × √0.05, in amps",
+     "value": 8.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Width 0.05 gulps: cheap meter's error, in percent low",
+     "value": 75.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Width 0.05 gulps' crest factor, 1 ÷ √0.05",
+     "value": 4.47,
+     "kind": "computed"
+    },
+    {
+     "label": "Width share where the two meters agree, 1 ÷ 1.11²",
+     "value": 0.81,
+     "kind": "computed"
+    },
+    {
+     "label": "Example crest factor limit on a meter's sheet",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Gap line turns red past this error, in percent",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example supply for the drive, in volts",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Three-phase bridge's DC link ÷ supply voltage",
+     "value": 1.35,
+     "kind": "constant"
+    },
+    {
+     "label": "Drive's DC link, 1.35 × 440, in volts",
+     "value": 594,
+     "kind": "computed"
+    },
+    {
+     "label": "Drive's DC link at light load, √2 × 440, in volts",
+     "value": 622,
+     "kind": "computed"
+    },
+    {
+     "label": "Drive pulses per cycle in the sketch",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Depth slider, lowest, in percent",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Depth slider, highest, in percent",
+     "value": 100,
+     "kind": "control"
+    },
+    {
+     "label": "Depth slider, step, in percent",
+     "value": 5,
+     "kind": "control"
+    },
+    {
+     "label": "Depth slider, opening, in percent",
+     "value": 80,
+     "kind": "control"
+    },
+    {
+     "label": "Drive: heating value at any depth, in volts",
+     "value": 594,
+     "kind": "computed"
+    },
+    {
+     "label": "Drive at 80%: fundamental's rms, 0.707 × 0.8 × 594, in volts",
+     "value": 336,
+     "kind": "computed"
+    },
+    {
+     "label": "Drive: average-responding meter, 1.11 × 594, in volts",
+     "value": 659,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 1: sine peak, in amps",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 1: its rms, 0.707 × 20, in amps",
+     "value": 14.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 1 slip: half-cycle average, 0.637 × 20, in amps",
+     "value": 12.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 1 slip: 20 × 1.41, in amps",
+     "value": 28.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 3: square wave's swing either way, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 3: average-responding meter, 1.11 × 24, in volts",
+     "value": 26.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 3 slip: 0.707 × 24, in volts",
+     "value": 17,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 3 slip: 24 ÷ 1.11, in volts",
+     "value": 21.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 5: charger gulps' height, in amps",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 5: gulps' width share of half cycle",
+     "value": 0.25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 5: average-responding meter, 1.11 × 12.5, in amps",
+     "value": 13.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 5 slip: true rms, 50 × √0.25, in amps",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 5 slip: average, 50 × 0.25, in amps",
+     "value": 12.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 5 slip: 0.707 × 50, in amps",
+     "value": 35.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7: current's peak, in amps",
+     "value": 45,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 7: true-rms reading, in amps",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 7: crest factor, 45 ÷ 12",
+     "value": 3.75,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 10: cheap reading ÷ true rms, quarter gulps",
+     "value": 0.555,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 10: cheap reading ÷ true rms, triangle",
+     "value": 0.96,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 11: depth, in percent",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 11: fundamental's rms, 0.707 × 0.5 × 594, in volts",
+     "value": 210,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 11 slip: 0.5 × 594, in volts",
+     "value": 297,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 12: gulps' height, in amps",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 12: gulps' width share, a ninth",
+     "value": 0.111,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 12: true rms, 30 × √(1/9), in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 12 slip: average-responding meter, 1.11 × 3.33, in amps",
+     "value": 3.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 12 slip: average, 30 ÷ 9, in amps",
+     "value": 3.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 12 slip: 0.707 × 30, in amps",
+     "value": 21.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Sources' example: low-cost meter low on distorted current, up to, in percent",
+     "value": 50,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Worked example: gulps' height, in amps",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: gulps' width share, a fifth",
+     "value": 0.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example: average-responding meter, 1.11 × 12, in amps",
+     "value": 13.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: true rms, 60 × √0.2, in amps",
+     "value": 26.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: crest factor, 60 ÷ 26.8",
+     "value": 2.24,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example: cable's example rating, in amps",
+     "value": 25,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "An [[average-responding meter]] does not measure heat. It flips the wave up, takes the average and multiplies by 1.11. That 1.11 belongs to a sine. So the answer is right on a sine. On other shapes it is wrong by an amount the shape sets. Only a chance match makes it right. A true-rms meter squares the wave, averages the squares and takes the root. That is the heating value. So it is right on any shape, within its limits.\n\nStart from what you have. The rms value is the steady DC that heats a resistance just as much. For a sine it is 0.707 of the peak. The flipped-up sine averages 0.637 of the peak. Its form factor is rms ÷ average, which is 0.707 ÷ 0.637 = 1.11. So a meter that averages the flipped-up wave can have its scale set to show 1.11 times that average.[^1] On a sine, that lands on the rms value. Many low-cost portable meters work this way. You can trust them on a pure sine only. Every shape has its own form factor, and the meter assumes the sine's. A square wave sits at its full height the whole time. So its average and rms are equal, a form factor of 1.00. The 1.11 is too big, and the meter reads 11% high. A triangle's form factor is 1.15. Now 1.11 falls short, and the meter reads 3.9% low.\n\nThe big errors come from peaky waves. A rectifier with a reservoir capacitor draws its current in short gulps near each peak. Picture each gulp as a block 40 A tall and a quarter of the half cycle wide. Its flipped-up average is 40 × 0.25 = 10 A. So the cheap meter shows 11.1 A. Squaring keeps the width but squares the height. So the mean square is 40² × 0.25 = 400. The rms is √400 = 20 A, a form factor of 2.0. The cheap meter reads 44.5% low. Narrow the gulps and it gets worse. The average shrinks with the width. The rms shrinks only with its square root. Heat goes with the square of the current. So tall, narrow gulps heat far more than their average suggests. That is why a low-cost meter typically reads low by as much as 50% on a distorted current.[^2] Unusually narrow gulps can push it further. The peak over the rms is the [[crest factor]]. It is 1.41 for a sine and 2.0 for those gulps. A true-rms meter is right on any shape only within its crest factor and bandwidth limits.[^3] Past them, its number is outside what its maker promises.\n\nA drive's output adds a third number. In this simplified picture, its pulses swing between +594 V and −594 V. The heat they would put into a plain resistor is 594 V's worth, whatever the depth. Inside the pulses sits a smooth sine, the fundamental. The winding's inductance smooths its current to follow it, and that is what turns the motor. At 80% depth the fundamental's rms is 0.707 × 0.8 × 594 = 336 V. The cheap meter shows 1.11 × 594 = 659 V. A drive's own display usually shows the fundamental's rms. So three healthy instruments on one output can show three numbers, each by its own rule. This model has ideal shapes and ideal meters. Real gulps are rounded, and real meters have limited bandwidth. **An average-responding meter shows 1.11 times the wave's average. You can rely on it only for a sine. On any other shape, use a true-rms meter. Trust it within its crest factor and bandwidth.**"
+  },
+  "analogy": {
+   "text": "The 1.11 is like a cable rating worked out for one reference installation method. Install the cable that way and the rating is right. Install it another way and the rating is wrong. How wrong depends on how different the installation is. The average-responding meter's 1.11 is worked out for a sine. So it is right on a sine, and wrong on almost everything else, by an amount the shape sets.",
+   "breaks": "A wrong installation method at least shows on the drawing. The meter gives no warning. It shows a confident number whatever the shape. And the cable tables cover many installation cases, while 1.11 is one ratio fixed by the sine's shape."
+  },
+  "practice": {
+   "text": "The safe way first. On a drive's output, a charger or any rectifier circuit, use a meter and leads rated for that point's voltage and measurement category. Prove the meter on a known source before and after.\n\n- Ask what shape the wave is likely to be. A plain resistive load on the mains is close to a sine. Rectifiers, battery chargers, drives, UPS and other electronic loads are not.\n- Check the meter. If it does not say true rms, treat it as average-responding. You can rely on it only on a sine.\n- For heating, cable loading and breaker checks, use the true-rms reading.\n- If you have both meters, compare them. The same reading usually means a wave close to a sine. A cheap reading below the true-rms one points to a wave more peaky than a sine. A cheap reading above it points to a flatter one.\n- If the meter shows peak as well as rms, work out the crest factor, peak ÷ rms. Check it against the limit on the meter's sheet.\n- On a drive's output, pick the number that answers your question. The true-rms figure gives the heating value. The fundamental is what turns the motor, and it is what a drive's display usually shows.\n\n**Rule of thumb:** Electronics in the load means true rms on the meter.\n\n**Worked example:** A charger draws gulps 60 A tall, each a fifth of the half cycle wide. Its cable is rated at 25 A for its installation, an example rating. The folded average is 60 × 0.2 = 12 A. So a cheap meter shows 1.11 × 12 = 13.3 A, which looks comfortable. The true rms is 60 × √0.2 = 26.8 A, which is over the rating. The crest factor is 60 ÷ 26.8 = 2.24. Check that it is inside the true-rms meter's limit.\n\n**Common mistakes**\n- Trusting any meter on any AC. An average-responding meter is reliable on a sine only.\n- Expecting the error always to go one way. Peaky waves such as rectifier gulps read low. Flat ones such as a square read high.\n- Taking rms as the average or the peak. It is the heating value.\n- Treating true rms as always right. It holds only within the meter's crest factor and bandwidth.\n- Deciding that the meter or the drive is broken because they disagree. They measure different things."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "AC Voltmeters and Ammeters - Textbook | CircuitBread",
+    "url": "https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-ii-ac/ac-metering-circuits/ac-voltmeters-and-ammeters",
+    "quote": "In other words, the meter movement will be calibrated to indicate approximately 1.11 times higher than it would ordinarily (naturally) indicate with no special accommodations."
+   },
+   {
+    "n": 2,
+    "title": "Troubleshooting Power Harmonics: Basic Troubleshooting Using Multimeters and Current Clamps | Fluke",
+    "url": "https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics",
+    "quote": "The vast majority of low-cost, portable meters are average responding. These instruments give correct readings for pure sine waves only and will typically read low by as much as 50 percent when confronted with a distorted current waveform."
+   },
+   {
+    "n": 3,
+    "title": "Troubleshooting Power Harmonics: Basic Troubleshooting Using Multimeters and Current Clamps | Fluke",
+    "url": "https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics",
+    "quote": "True-rms meters give correct readings for any wave shape within the instrument's crest factor and bandwidth specifications."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: quantity -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 46rem; }\n  .caption { max-width: 36rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; max-width: 36rem; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .fig svg { display: block; width: 100%; height: auto; }\n  #waveBox svg, #barBox svg { max-width: 30rem; margin-inline: auto; }\n  .meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 10px 18px; }\n  #meterBox .key { margin-top: 8px; }\n  .fig text { font-family: var(--k-font); }\n  .fig .mt { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .fig .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .fig .ttl { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  .fig .bad { font: 700 13px var(--k-font); fill: var(--k-warn); }\n  .fig .q { font: 700 20px var(--k-font); fill: var(--k-muted); }\n  .fig .ax { stroke: var(--k-muted); stroke-width: 1.2; }\n  .fig .zero { stroke: var(--k-strong); stroke-width: 1; }\n  .fig .area { fill: var(--k-fill1); }\n  .fig .wv { fill: none; stroke: var(--k-accent2); stroke-width: 2.4; stroke-linejoin: round; }\n  .fig .wv.thin { stroke-width: 1.3; }\n  .fig .fund { fill: none; stroke: var(--k-amber-line); stroke-width: 3; stroke-linecap: round; }\n  .fig .box { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.4; }\n  .fig .box.lit { stroke: var(--k-accent2); stroke-width: 2; }\n  .fig .mfill { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.3; stroke-linejoin: round; }\n  .fig .avgl { stroke: var(--k-ink); stroke-width: 1.8; stroke-dasharray: 3 3; }\n  .fig .disp { stroke: var(--k-accent2); stroke-width: 3.4; stroke-linecap: round; }\n  .fig .disp.warn { stroke: var(--k-warn); }\n  .fig .lim { stroke: var(--k-amber-line); stroke-width: 2.2; stroke-dasharray: 8 4; }\n  .fig .arw { stroke: var(--k-muted); stroke-width: 1.6; }\n  .fig .arwh { fill: var(--k-muted); }\n  .fig .bar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.4; }\n  .fig .refl { stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 3 3; }\n  .k-readout.bad .k-readout-value { color: var(--k-warn); }\n  .gap { font-weight: 600; margin: 0; }\n  .gap.warn { color: var(--k-warn); }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }\n  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }\n  .picks .k-btn[aria-pressed=\"true\"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <div class=\"fig\" id=\"waveBox\"><svg id=\"wave\" viewBox=\"0 0 340 150\" width=\"100%\" role=\"img\" aria-label=\"\"></svg></div>\n    <div class=\"k-controls\" id=\"controls\"></div>\n    <div class=\"fig\" id=\"meterBox\">\n      <div class=\"meters\">\n        <svg id=\"mAvg\" viewBox=\"0 0 340 122\" width=\"100%\" role=\"img\" aria-label=\"\"></svg>\n        <svg id=\"mRms\" viewBox=\"0 0 340 122\" width=\"100%\" role=\"img\" aria-label=\"\"></svg>\n      </div>\n      <div class=\"key\">\n        <span><i class=\"swatch line\" style=\"color:var(--k-accent2)\"></i>The meter's display</span>\n        <span><i class=\"swatch line dash\" style=\"color:var(--k-ink)\"></i>An average</span>\n        <span id=\"keyLim\"><i class=\"swatch line dash\" style=\"color:var(--k-amber-line)\"></i>Crest factor limit of 3</span>\n      </div>\n    </div>\n    <div class=\"fig\" id=\"barBox\"><svg id=\"bars\" viewBox=\"0 0 340 200\" width=\"100%\" role=\"img\" aria-label=\"\"></svg></div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <p class=\"say\" id=\"say\"></p>\n    <div class=\"k-readouts\" id=\"outs\"></div>\n    <div class=\"k-readouts\" id=\"vouts\"></div>\n    <p class=\"gap\" id=\"gap\"></p>\n    <div class=\"picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p id=\"finish\"></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">Ideal waves and ideal meters, a sketch. The peaks, the 594 V pulses and the limit of 3 are examples.</p>\n\n<script>\n  // ================= the rules =================\n  // An average-responding meter flips the wave up, averages it and multiplies by 1.11, the sine's\n  // form factor (0.707 ÷ 0.637). A true-rms meter squares the wave, averages the squares and takes\n  // the root: the heating value. Every wave here is drawn with a peak of 1 and scaled by its peak.\n  const SCALE = 1.11;           // the average-responding meter's scale factor\n  const SUPPLY = 440, BRIDGE = 1.35;\n  const LINK = 594;             // the drive's DC link, 1.35 × 440 V\n  const LIMIT = 3;              // an example crest factor limit from a meter's sheet\n  const RED = 1;                // the gap line turns red past this error, in percent\n  const NC = 8;                 // drive pulses per cycle in the sketch\n  const SRC1 = 'https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-ii-ac/ac-metering-circuits/ac-voltmeters-and-ammeters';\n  const SRC2 = 'https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics';\n  const SHAPES = ['sine', 'triangle', 'square', 'gulps', 'drive'];\n  const EARLY = ['sine', 'triangle', 'square', 'gulps'];   // Drive waits for screen 8, which explains it\n  const el = (id) => document.getElementById(id);\n\n  // A wave with a peak of 1: the average of the wave flipped up, and the average of its square.\n  // Gulps are blocks of height 1 and width share d: squaring keeps the width, so both are d.\n  function shapeRule(shape, width) {\n    if (shape === 'sine') return { avg: 2 / Math.PI, ms: 0.5 };\n    if (shape === 'triangle') return { avg: 0.5, ms: 1 / 3 };\n    if (shape === 'gulps') return { avg: width, ms: width };\n    return { avg: 1, ms: 1 };   // the square, and the drive's pulses: at full height the whole time\n  }\n  function meters(shape, width, peak) {\n    const r = shapeRule(shape, width), rms = peak * Math.sqrt(r.ms), cheap = SCALE * peak * r.avg;\n    return { avg: peak * r.avg, rms, cheap, crest: 1 / Math.sqrt(r.ms), form: Math.sqrt(r.ms) / r.avg, err: 100 * (cheap - rms) / rms };\n  }\n  const errOf = (o) => 100 * (o.avgMeter - o.trueRms) / o.trueRms;\n\n  // The wave over two cycles, peak 1, with exact edges where it jumps.\n  function wavePts(shape, width, depth) {\n    const P = [];\n    if (shape === 'sine' || shape === 'triangle') {\n      for (let k = 0; k <= 160; k++) {\n        const t = k / 80, s = Math.sin(2 * Math.PI * t);\n        P.push([t, shape === 'sine' ? s : (2 / Math.PI) * Math.asin(K.clamp(s, -1, 1))]);\n      }\n      return P;\n    }\n    if (shape === 'drive') {\n      // Each carrier period spends the share (1 + depth × sin) ÷ 2 at +1 and the rest at −1.\n      const m = depth / 100;\n      P.push([0, -1]);\n      for (let k = 0; k < 2 * NC; k++) {\n        const c = (k + 0.5) / NC, w = (1 + m * Math.sin(2 * Math.PI * c)) / 2 / NC;\n        P.push([c - w / 2, -1], [c - w / 2, 1], [c + w / 2, 1], [c + w / 2, -1]);\n      }\n      P.push([2, -1]);\n      return P;\n    }\n    const h = (shape === 'square' ? 1 : width) / 4;   // a block's half-width, in cycles\n    P.push([0, 0]);\n    [0.25, 0.75, 1.25, 1.75].forEach((c, k) => {\n      const v = k % 2 ? -1 : 1;\n      P.push([c - h, 0], [c - h, v], [c + h, v], [c + h, 0]);\n    });\n    P.push([2, 0]);\n    return P;\n  }\n  // The wave flipped up (or squared), for the meters' first boxes.\n  function foldPts(s, squared) {\n    if (s.shape === 'square' || s.shape === 'drive' || (s.shape === 'gulps' && s.width >= 0.999)) return [[0, 1], [2, 1]];\n    if (s.shape === 'gulps') {\n      const h = s.width / 4, P = [];\n      [0.25, 0.75, 1.25, 1.75].forEach((c) => P.push([c - h, 0], [c - h, 1], [c + h, 1], [c + h, 0]));\n      return P;\n    }\n    return wavePts(s.shape).map((q) => [q[0], squared ? q[1] * q[1] : Math.abs(q[1])]);\n  }\n  // The mean of f(wave) over the two drawn cycles, segment by segment.\n  function meanOf(P, f) {\n    let s = 0;\n    for (let k = 1; k < P.length; k++) { const dt = P[k][0] - P[k - 1][0]; if (dt > 0) s += dt * (f(P[k][1]) + f(P[k - 1][1])) / 2; }\n    return s / 2;\n  }\n  // The fundamental's peak, from the drawn pulses (each piece is flat): 2 ÷ 2 cycles × ∫ v sin.\n  function fundOf(P) {\n    let s = 0;\n    for (let k = 1; k < P.length; k++) { const a = P[k - 1][0], b = P[k][0]; if (b > a) s += P[k][1] * (Math.cos(2 * Math.PI * a) - Math.cos(2 * Math.PI * b)) / (2 * Math.PI); }\n    return s;\n  }\n\n  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================\n  const OPT7 = ['Trust it, as true rms is right on any wave', 'It is outside the meter\\'s promise', 'It is right but reads a little low'];\n  const OPT9 = ['The meter', 'The drive', 'Neither: they answer different questions'];\n  const STEPS = [\n    { kind: 'typed', name: 'Heat from a sine', wave: { shape: 'sine', peak: 20, unit: 'A' }, hide: ['trueRms', 'avgMeter', 'crest'], tiles: ['trueRms'],\n      ans: 's1', answer: 14.1, decimals: 1, unit: 'A', want: '14.1 A', right: 'Still there.',\n      task: 'A sine current peaks at 20 A. What steady DC current heats a cable just as much?',\n      hint: 'The steady DC that heats just as much is the rms. For a sine it is 0.707 of the peak.',\n      slips: [{ value: 12.7, hint: 'That is the half-cycle average, 0.637 of the peak. Heat needs the rms.' },\n        { value: 20, hint: 'That is the peak. The current spends most of each cycle below it.' },\n        { value: 28.3, hint: 'That multiplies by 1.41, the wrong way. The rms is the peak ÷ 1.41.' },\n        { value: 28.2, hint: 'That multiplies by 1.41, the wrong way. The rms is the peak ÷ 1.41.' }],\n      why: 'The steady DC that heats a resistance just as much is the rms value. For a sine it is 0.707 of the peak. So 0.707 × 20 = 14.1 A.' },\n    { show: true, name: 'Two meters, one sine', wave: { shape: 'sine', peak: 40, unit: 'A' }, demo: 'light', dur: 3.2,\n      text: 'One example current, a sine peaking at 40 A, feeds two meters. The *average-responding meter*, like many low-cost meters, flips the wave up, averages it and multiplies by 1.11. The *true-rms meter* squares the wave, averages the squares and takes the root. That root is the heating value. On a sine both land on 28.3 A. That is because 1.11 is the sine\\'s own *form factor*, its rms ÷ its flipped-up average.',\n      read: 'One example current, a sine peaking at 40 A, feeds two meters. The average-responding meter, like many low-cost meters, flips the wave up, averages it and multiplies by 1.11. The true-rms meter squares the wave, averages the squares and takes the root. That root is the heating value. On a sine both land on 28.3 A. That is because 1.11 is the sine\\'s own form factor, its rms ÷ its flipped-up average.',\n      still: () => setStill() },\n    { kind: 'typed', name: 'A square wave', wave: { shape: 'square', peak: 24, unit: 'V' }, hide: ['avgMeter'],\n      ans: 's3', answer: 26.6, decimals: 1, unit: 'V', want: '26.6 V',\n      task: 'An example square wave swings ±24 V. What does the average-responding meter show?',\n      hint: 'Flipped up, the square sits at 24 V. Then the meter multiplies by 1.11.',\n      slips: [{ value: 24, hint: '24 V is the true rms. The cheap meter multiplies the average by 1.11.' },\n        { value: 17, hint: 'That uses the sine\\'s 0.707. A square sits at its full height the whole time.' },\n        { value: 21.6, hint: 'That divides by 1.11. The meter multiplies by it.' }],\n      why: 'Flipped up, the square sits at 24 V the whole time, so its average is 24 V. The meter shows 1.11 × 24 = 26.6 V. The true rms is 24 V, so it reads 11% high.' },\n    { show: true, free: true, shapes: EARLY, name: 'Narrow gulps', wave: { shape: 'gulps', peak: 40, unit: 'A', width: 0.25, depth: 80 }, demo: 'light', dur: 3.2,\n      text: 'A rectifier with a reservoir capacitor draws current in short gulps near each peak. Here each gulp is a block 40 A tall and a quarter of the half cycle wide. The cheap meter shows 11.1 A against a true 20.0 A. Slide the width and watch the gap. The average shrinks with the width. Squaring keeps the width and squares the height. So the rms shrinks only with the square root of the width.',\n      read: 'A rectifier with a reservoir capacitor draws current in short gulps near each peak. Here each gulp is a block 40 A tall and a quarter of the half cycle wide. The cheap meter shows 11.1 A against a true 20.0 A. The average shrinks with the width. Squaring keeps the width and squares the height. So the rms shrinks only with the square root of the width. A square wave reads 11% high, and a triangle 3.9% low.',\n      still: () => setStill() },\n    { kind: 'typed', name: 'A battery charger', wave: { shape: 'gulps', peak: 50, unit: 'A', width: 0.25 }, hide: ['avgMeter'],\n      ans: 's5', answer: 13.9, decimals: 1, unit: 'A', want: '13.9 A',\n      task: 'A battery charger draws gulps 50 A tall, each a quarter of the half cycle wide. What does the average-responding meter show?',\n      hint: 'Find the flipped-up average first. It is the height × the width share.',\n      slips: [{ value: 25, hint: '25 A is the true rms. The cheap meter averages instead.' },\n        { value: 12.5, hint: '12.5 A is the average. The meter multiplies it by 1.11.' },\n        { value: 35.4, hint: 'That uses the sine\\'s 0.707. These gulps are not a sine.' }],\n      why: 'The flipped-up average is 50 × 0.25 = 12.5 A. The meter shows 1.11 × 12.5 = 13.9 A. The true rms is 50 × √0.25 = 25 A. So the cheap meter reads 44.5% low.' },\n    { show: true, free: true, shapes: EARLY, name: 'Crest factor', wave: { shape: 'gulps', peak: 40, unit: 'A', width: 0.25, depth: 80 }, demo: 'width', dur: 3.6,\n      script: [[1.2, 0.15], [2.0, 0.1], [2.8, 0.05]],\n      text: 'The *crest factor* is the peak ÷ the rms. It is 1.41 for a sine and 2.00 for quarter-width gulps. Narrow the gulps and it climbs. A true-rms meter is right on any shape only within its crest factor and bandwidth limits. The line across its Root box sits at a third of the peak. An rms below it means a crest factor over 3, an example limit. At width 0.05 the crest factor is 4.47. The rms falls well below the line, and the display reads Outside its promise.',\n      read: 'The crest factor is the peak ÷ the rms. It is 1.41 for a sine and 2.00 for quarter-width gulps. Narrow the gulps and it climbs. A true-rms meter is right on any shape only within its crest factor and bandwidth limits. The line across its Root box sits at a third of the peak. An rms below it means a crest factor over 3, an example limit. At width 0.05 the crest factor is 4.47. The rms falls well below the line, and the display reads Outside its promise.',\n      still: () => setStill() },\n    { kind: 'pick', name: 'Trust 12 A?', wave: { shape: 'gulps', peak: 45, unit: 'A', width: Math.pow(12 / 45, 2) }, hide: ['crest', 'limit', 'form'], noGap: true,\n      task: 'A true-rms meter whose sheet allows a crest factor of 3 reads 12 A. The current peaks at 45 A. What do you make of 12 A?',\n      opts: OPT7, want: OPT7[1], hint: 'True rms holds only within the crest factor the sheet allows. Work out 45 ÷ 12.',\n      hints: { [OPT7[0]]: 'True rms holds only within the crest factor the sheet allows. Work out 45 ÷ 12.', [OPT7[2]]: 'Past its limit the maker promises nothing, low or high. Work out 45 ÷ 12.' },\n      sayDone: 'The crest factor is 45 ÷ 12 = 3.75, past the limit of 3. So the 12 A is outside what the meter promises.',\n      why: 'The crest factor is the peak ÷ the rms, 45 ÷ 12 = 3.75. The sheet allows 3. So the 12 A is outside what its maker promises, and you cannot tell how far off it is.' },\n    { show: true, free: true, name: 'A drive output', wave: { shape: 'drive', peak: LINK, unit: 'V', width: 0.25, depth: 80 }, demo: 'drive', dur: 3.2,\n      text: 'A drive feeds a motor winding with pulses. Here they switch between +594 V and −594 V. That is the DC link from a 440 V supply under load, 1.35 × 440 V. At light load it sits nearer 622 V. Inside the pulses sits a smooth sine, the *fundamental*. The winding smooths its current to follow it, and that turns the motor. At any depth the pulses heat like 594 V. At 80% the fundamental is 336 V. The cheap meter shows 659 V.',\n      read: 'A drive feeds a motor winding with pulses. Here they switch between +594 V and −594 V. That is the DC link from a 440 V supply under load, 1.35 × 440 V. At light load it sits nearer 622 V. Inside the pulses sits a smooth sine, the fundamental. The winding smooths its current to follow it, and that turns the motor. At any depth the pulses heat like 594 V. At 80% the fundamental is 336 V. The cheap meter shows 659 V.',\n      still: () => setStill() },\n    { kind: 'pick', name: 'Which is faulty?', wave: { shape: 'drive', peak: LINK, unit: 'V', depth: 80 },\n      task: 'A true-rms meter on the winding shows 594 V. The drive\\'s display shows 336 V. Which is faulty?',\n      opts: OPT9, want: OPT9[2], hint: 'Ask what each one measures.',\n      hints: { [OPT9[0]]: 'A true-rms meter shows the heating value. On these pulses that is 594 V.', [OPT9[1]]: 'The drive shows the fundamental, the part that turns the motor. At 80% that is 336 V.' },\n      why: 'The true-rms meter gives the pulses\\' heating value, 594 V. The drive shows the fundamental\\'s rms, 0.707 × 0.8 × 594 = 336 V. Both are right. They answer different questions.' },\n    { show: true, bars: true, name: 'One rule, five waves', wave: { shape: 'gulps', peak: 40, unit: 'A', width: 0.25 }, demo: 'bars', dur: 3.6,\n      text: 'Each bar is the cheap meter\\'s reading ÷ the true rms. A bar ending on the line at 1.00 is a right reading. The 1.11 suits only the sine. A flat wave like the square has a smaller form factor, so it reads high. A peaky wave like the gulps has a bigger one, so it reads low. The meter\\'s rule causes the error, and the wave sets its size.',\n      read: 'Each bar is the cheap meter\\'s reading ÷ the true rms. A bar ending on the line at 1.00 is a right reading. The 1.11 suits only the sine. A flat wave like the square has a smaller form factor, so it reads high. A peaky wave like the gulps has a bigger one, so it reads low. The meter\\'s rule causes the error, and the wave sets its size.',\n      still: () => setStill() },\n    { kind: 'typed', name: 'Half depth', wave: { shape: 'drive', peak: LINK, unit: 'V', depth: 50 }, hide: ['fund'],\n      ans: 's11', answer: 210, decimals: 0, unit: 'V', want: '210 V',\n      task: 'On the same drive at 50% depth, what is the fundamental\\'s rms?',\n      hint: 'The fundamental peaks at the depth × 594 V. Its rms is 0.707 of that.',\n      slips: [{ value: 594, hint: '594 V is the heating value. It does not change with depth.' },\n        { value: 297, hint: '297 V is the fundamental\\'s peak. Its rms is 0.707 of that.' },\n        { value: 659, hint: '659 V is the cheap meter\\'s reading.' }],\n      why: 'The fundamental peaks at 0.5 × 594 = 297 V. Its rms is 0.707 × 297 = 210 V. The heating value stays at 594 V, and the cheap meter at 659 V.' },\n    { kind: 'typed', name: 'Narrow gulps, true rms', wave: { shape: 'gulps', peak: 30, unit: 'A', width: 1 / 9 }, hide: ['trueRms', 'crest', 'limit', 'form'],\n      ans: 's12', answer: 10, decimals: 1, unit: 'A', want: '10.0 A',\n      task: 'Gulps 30 A tall, each a ninth of the half cycle wide, go through a true-rms meter. What does it show?',\n      hint: 'A gulp\\'s rms is its height × the square root of its width share.',\n      slips: [{ value: 3.7, hint: '3.7 A is the cheap meter, 1.11 × the average.' },\n        { value: 3.3, hint: '3.3 A is the average. The rms keeps the square root of the width.' },\n        { value: 21.2, hint: 'That uses the sine\\'s 0.707. These gulps are not a sine.' }],\n      why: 'Squaring keeps the width and squares the height. So the mean square is 30² ÷ 9 = 100, and the rms is √100 = 10.0 A. The cheap meter shows only 3.7 A. The crest factor is 30 ÷ 10 = 3.00, right at the example limit.' },\n  ];\n  const FINISH = 'An average-responding meter shows 1.11 times the flipped-up average. That is right on a sine only. Peaky waves read low and flat ones read high. A true-rms meter squares, averages and takes the root, so it shows the heating value on any shape, within its crest factor and bandwidth limits. Next: the meter is part of the circuit.';\n  const idx = (name) => STEPS.findIndex((d) => d.name === name);\n\n  // What the picture shows for a screen and the controls: the screen's own wave, or on a screen\n  // that offers the controls, the wave picked there.\n  function stateOf(p) {\n    const i = K.clamp(Math.round(+p.step) || 0, 0, STEPS.length - 1), d = STEPS[i], w = d.wave;\n    let shape = w.shape, width = w.width != null ? w.width : 0.25, depth = w.depth != null ? w.depth : 80;\n    if (d.free) {\n      if ((d.shapes || SHAPES).indexOf(p.shape) >= 0) shape = p.shape;\n      if (shape === 'gulps' && isFinite(+p.width)) width = K.clamp(+p.width, 0.05, 1);\n      if (shape === 'drive' && isFinite(+p.depth)) depth = K.clamp(+p.depth, 0, 100);\n    }\n    const drive = shape === 'drive', peak = drive ? LINK : w.peak, s = meters(shape, width, peak);\n    s.i = i; s.shape = shape; s.width = width; s.depth = depth; s.drive = drive; s.peak = peak;\n    s.unit = drive ? 'V' : w.unit;\n    s.fund = drive ? (depth / 100) * LINK / Math.SQRT2 : 0;\n    s.outside = s.crest > LIMIT + 1e-9;\n    return s;\n  }\n  const sigOf = (p) => [p.shape, p.width, p.depth].join('|');\n\n  // ================= state =================\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  let S = STEPS.map(blank);\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let finished = false, lastStep = -1, lastDone = false, lastSig = '';\n  let T = 0, R = 1, nextEv = 0, demoLive = false;   // T: time on this screen's demonstration; R: time since a puzzle was solved\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const quiet = () => REDUCE || testing();\n  // A puzzle's figure stays hidden until it is checked.\n  function hid(i, key) { const d = STEPS[i]; return !d.show && !!d.hide && d.hide.indexOf(key) >= 0 && !solved(S[i]); }\n  const limitOn = (i) => i >= 5 && !hid(i, 'limit');\n\n  // ================= text with amber key terms (built with K.el, never innerHTML) =================\n  function write(node, s) {\n    s = String(s || '');\n    if (node.__s === s) return;\n    node.__s = s;\n    node.textContent = '';\n    s.split(/\\*([^*]+)\\*/).forEach((seg, k) => {\n      if (!seg) return;\n      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));\n    });\n  }\n  const f0 = (v) => K.fmt(v, { decimals: 0 }), f1 = (v) => K.fmt(v, { decimals: 1 }), f2 = (v) => K.fmt(v, { decimals: 2 });\n\n  // ================= controls =================\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);\n  const shapeCtl = K.choice({ id: 'shape', label: 'Wave', options: [{ value: 'sine', label: 'Sine' }, { value: 'triangle', label: 'Triangle' }, { value: 'square', label: 'Square' }, { value: 'gulps', label: 'Gulps' }, { value: 'drive', label: 'Drive' }], value: 'gulps', into: '#controls' });\n  const SHAPES_ORDER = ['sine', 'triangle', 'square', 'gulps', 'drive'];\n  const shapeBtns = Array.prototype.slice.call(shapeCtl.el.querySelectorAll('.k-seg button'));\n  const widthCtl = K.control({ id: 'width', label: 'Gulp width', min: 0.05, max: 1, step: 0.05, value: 0.25, snap: [0.05, 0.1, 0.25, 1], fmt: (v) => K.fmt(v, { decimals: 2 }) + ' of a half cycle', into: '#controls' });\n  const depthCtl = K.control({ id: 'depth', label: 'Depth', min: 0, max: 100, step: 5, value: 80, unit: '%', snap: [50, 80], into: '#controls' });\n\n  const unitNow = () => stateOf(K.params()).unit;\n  const rTrue = K.readout({ id: 'trueRms', label: 'True-rms meter', decimals: 1, fmt: (v) => f1(v) + ' ' + unitNow(), into: '#outs' });\n  const rAvg = K.readout({ id: 'avgMeter', label: 'Average-responding meter', decimals: 1, fmt: (v) => f1(v) + ' ' + unitNow(), into: '#outs' });\n  const rCrest = K.readout({ id: 'crest', label: 'Crest factor', decimals: 2, into: '#outs' });\n  const rHeat = K.readout({ id: 'heatV', label: 'Heating value', unit: 'V', decimals: 0, into: '#vouts' });\n  const rFund = K.readout({ id: 'fundV', label: 'Fundamental', unit: 'V', decimals: 0, into: '#vouts' });\n  const rCheap = K.readout({ id: 'cheapV', label: 'Cheap meter', unit: 'V', decimals: 0, into: '#vouts' });\n\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  // The typed answers: a field each; Check grades it, two misses show the working.\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; R = 0; }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); R = 0; }\n          else st.res = 'wrong';\n        } else { st.res = r.state; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res === 'wrong') st.tries += 1;\n    else R = 0;\n  } });\n  // Why? opens only once Check has been pressed: after the answer, or after a missed pick.\n  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || !whyOK(d, st)) return;\n    st.why = !st.why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const d = STEPS[at()];\n    if (!d.show || finished) return;\n    anim.pause(); T = 0; nextEv = 0; demoLive = true;\n    if (d.free) resetControls(d);\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; anim.pause();\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    if (!finished) return;\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n\n  // ================= motion: one animation runs every demonstration and every reveal =================\n  const anim = K.anim({ button: false, label: 'The meters', step: (dt) => {\n    if (finished) return false;\n    dt = Math.min(dt, 0.1);\n    T += dt; R += dt;\n    runScript();\n    render(at());\n    return busy();\n  } });\n  const busy = () => { const d = STEPS[at()]; return T < (d.show ? d.dur : 0) || R < 0.7; };\n  function kick() {\n    if (quiet()) { finishDemo(); return; }\n    if (busy() && !anim.playing()) anim.play();\n  }\n  function resetControls(d) {\n    shapeCtl.set(d.wave.shape, true); widthCtl.set(d.wave.width, true); depthCtl.set(d.wave.depth, true);\n    lastSig = sigOf(K.params());\n  }\n  function scriptWidth(v) { widthCtl.set(v, true); lastSig = sigOf(K.params()); K.refresh(); }\n  function runScript() {\n    const d = STEPS[at()];\n    if (!demoLive || !d.script) return;\n    while (nextEv < d.script.length && T >= d.script[nextEv][0]) { const v = d.script[nextEv][1]; nextEv++; scriptWidth(v); }\n  }\n  // Jump to the end of the demonstration (reduced motion, the self-test, the read-through's still).\n  function finishDemo() {\n    const d = STEPS[at()];\n    T = Math.max(T, d.dur || 0); R = Math.max(R, 1);\n    const live = demoLive;\n    demoLive = false;\n    if (live && d.script && nextEv < d.script.length) { nextEv = d.script.length; scriptWidth(d.script[d.script.length - 1][1]); }\n  }\n  // Dan's own move on a screen with controls ends its demonstration where it stands.\n  function noticeUser(p) {\n    const sg = sigOf(p);\n    if (sg === lastSig) return;\n    lastSig = sg;\n    const d = STEPS[at()];\n    if (d.free && demoLive) { demoLive = false; T = Math.max(T, d.dur); }\n  }\n  function enterStep(i) {\n    const d = STEPS[i];\n    anim.pause(); T = 0; R = 1; nextEv = 0; demoLive = !!d.show;\n    enter('stepbox');\n    if (d.free) resetControls(d);\n    K.refresh();\n  }\n  // The finished picture a still shows (the read-through): the demonstration run to its end.\n  function setStill() {\n    const d = STEPS[at()];\n    anim.pause();\n    if (d.free) resetControls(d);\n    nextEv = 0; demoLive = true;\n    finishDemo();\n    K.refresh();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const b = el(id);\n    b.classList.remove('enter');\n    void b.offsetWidth;\n    b.classList.add('enter');\n  }\n  // When each part arrives on this screen.\n  function boxAlpha(k) {\n    const d = STEPS[at()];\n    if (!d.show) return 1;\n    if (d.demo === 'light') return K.arrive(T, 0.5 + 0.7 * k);\n    if (d.demo === 'drive') return K.arrive(T, 1.0 + 0.6 * k);\n    return 1;\n  }\n  const fundAlpha = () => (STEPS[at()].demo === 'drive' ? K.arrive(T, 0.4) : 1);\n  const limitAlpha = (i) => (STEPS[i].demo === 'width' ? K.arrive(T, 0.3) : revealA(i, 'limit'));\n  const statusAlpha = (i) => (STEPS[i].demo === 'width' && demoLive ? K.arrive(T, 2.8, 0.4) : revealA(i, 'limit'));\n  function revealA(i, key) { const d = STEPS[i]; return d.hide && d.hide.indexOf(key) >= 0 ? K.arrive(R, 0, 0.6) : 1; }\n\n  // ================= drawing =================\n  const r1 = (v) => Math.round(v * 10) / 10;\n  function add(parent, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n\n  // The wave across the top: two cycles against time.\n  const WX0 = 56, WX1 = 330, WY = 70, WH = 46;\n  const wx = (t) => WX0 + t * (WX1 - WX0) / 2, wy = (v) => WY - v * WH;\n  function waveWords(s) {\n    const pk = f0(s.peak) + ' ' + s.unit;\n    if (s.drive) return 'Pulses switching between +594 V and −594 V over two cycles, with the fundamental, a smooth sine at ' + s.depth + '% depth, drawn over them.';\n    if (s.shape === 'sine') return 'A sine peaking at ' + pk + ', over two cycles.';\n    if (s.shape === 'triangle') return 'A triangle wave peaking at ' + pk + ', over two cycles.';\n    if (s.shape === 'square') return 'A square wave sitting at ' + pk + ' one way or the other, over two cycles.';\n    return 'Gulps of current over two cycles: blocks ' + pk + ' tall and ' + f2(s.width) + ' of each half cycle wide, one forward at each positive peak and one back at each negative peak, with nothing between.';\n  }\n  function drawWave(s, i) {\n    const svg = el('wave');\n    svg.textContent = '';\n    const P = wavePts(s.shape, s.width, s.depth), u = s.unit;\n    add(svg, 'text', { class: 'mt', x: WX0 + 4, y: 14 }, (u === 'V' ? 'Voltage' : 'Current') + ', two cycles');\n    add(svg, 'line', { class: 'ax', x1: WX0, y1: wy(1) - 4, x2: WX0, y2: wy(-1) + 4 });\n    add(svg, 'line', { class: 'zero', x1: WX0, y1: WY, x2: WX1, y2: WY });\n    [1, -1].forEach((v) => {\n      add(svg, 'line', { class: 'ax', x1: WX0 - 4, y1: wy(v), x2: WX0, y2: wy(v) });\n      add(svg, 'text', { class: 'lb', x: WX0 - 7, y: wy(v) + 4.5, 'text-anchor': 'end' }, (v < 0 ? '−' : '') + f0(s.peak) + ' ' + u);\n    });\n    const line = P.map((q, k) => (k ? 'L' : 'M') + r1(wx(q[0])) + ' ' + r1(wy(q[1]))).join('');\n    if (!s.drive) add(svg, 'path', { class: 'area', d: 'M' + wx(0) + ' ' + WY + 'L' + line.slice(1) + 'L' + wx(2) + ' ' + WY + 'Z' });\n    add(svg, 'path', { class: s.drive ? 'wv thin' : 'wv', d: line });\n    if (s.drive) {\n      const g = add(svg, 'g', {}), m = s.depth / 100;\n      let f = '';\n      for (let k = 0; k <= 160; k++) { const t = k / 80; f += (k ? 'L' : 'M') + r1(wx(t)) + ' ' + r1(wy(m * Math.sin(2 * Math.PI * t))); }\n      add(g, 'path', { class: 'fund', d: f });\n      K.fade(g, fundAlpha(), 0);\n      add(svg, 'line', { class: 'wv thin', x1: WX0, y1: 138, x2: WX0 + 18, y2: 138 });\n      add(svg, 'text', { class: 'mt', x: WX0 + 24, y: 142.5 }, 'pulses');\n      add(svg, 'line', { class: 'fund', x1: WX0 + 96, y1: 138, x2: WX0 + 114, y2: 138 });\n      add(svg, 'text', { class: 'mt', x: WX0 + 120, y: 142.5 }, 'fundamental');\n    } else if (!hid(i, 'form')) {\n      const t = add(svg, 'text', { class: 'mt', x: WX0, y: 142.5 }, 'Form factor ' + f2(s.form));\n      K.fade(t, revealA(i, 'form'), 0);\n    }\n    svg.setAttribute('aria-label', waveWords(s) + (s.drive || hid(i, 'form') ? '' : ' Its form factor is ' + f2(s.form) + '.'));\n  }\n\n  // Each meter: its rule as three boxes. The first two show the wave as the meter treats it; the\n  // last shows the display, on the same scale as the wave's peak.\n  const BX = [10, 122, 234], BW = 96, BT = 26, BB = 96, BASE = 90, PX = 50;\n  const by = (v) => BASE - v * PX;\n  function miniArea(g, bx, pts) {\n    const x = (t) => bx + 6 + t * 42;\n    let d = 'M' + r1(x(0)) + ' ' + BASE;\n    pts.forEach((q) => { d += 'L' + r1(x(q[0])) + ' ' + r1(by(q[1])); });\n    d += 'L' + r1(x(2)) + ' ' + BASE + 'Z';\n    add(g, 'path', { class: 'mfill', d });\n  }\n  function hline(g, bx, v, cls) { return add(g, 'line', { class: cls, x1: bx + 6, y1: r1(by(v)), x2: bx + 90, y2: r1(by(v)) }); }\n  function drawMeter(cheap, s, i) {\n    const svg = el(cheap ? 'mAvg' : 'mRms');\n    svg.textContent = '';\n    const r = shapeRule(s.shape, s.width), hide = hid(i, cheap ? 'avgMeter' : 'trueRms');\n    const lim = !cheap && limitOn(i), out = lim && s.outside && !hide;\n    add(svg, 'text', { class: 'ttl', x: 10, y: 16 }, cheap ? 'Average-responding meter' : 'True-rms meter');\n    const names = cheap ? ['Flip up', 'Average', '× 1.11'] : ['Square', 'Average', 'Root'];\n    BX.forEach((bx, k) => {\n      const a = boxAlpha(k);\n      add(svg, 'rect', { class: 'box' + (a > 0.02 ? ' lit' : ''), x: bx, y: BT, width: BW, height: BB - BT, rx: 6 });\n      add(svg, 'text', { class: 'lb', x: bx + BW / 2, y: 114, 'text-anchor': 'middle' }, names[k]);\n      if (k < 2) {\n        add(svg, 'line', { class: 'arw', x1: bx + BW + 2, y1: 61, x2: bx + BW + 9, y2: 61 });\n        add(svg, 'path', { class: 'arwh', d: 'M' + (bx + BW + 9) + ' 57L' + (bx + BW + 14) + ' 61L' + (bx + BW + 9) + ' 65Z' });\n      }\n      const g = add(svg, 'g', {});\n      K.fade(g, a, 0);\n      if (k < 2) miniArea(g, bx, foldPts(s, !cheap));\n      if (k === 1) hline(g, bx, cheap ? r.avg : r.ms, 'avgl');\n      if (k === 2) {\n        if (hide) { add(g, 'text', { class: 'q', x: bx + BW / 2, y: 68, 'text-anchor': 'middle' }, '?'); return; }\n        if (cheap) hline(g, bx, r.avg, 'avgl');\n        if (lim) { const l = hline(g, bx, 1 / LIMIT, 'lim'); K.fade(l, limitAlpha(i), 0); }\n        const gg = add(g, 'g', {});\n        hline(gg, bx, cheap ? SCALE * r.avg : Math.sqrt(r.ms), 'disp' + (out && statusAlpha(i) > 0.5 ? ' warn' : ''));\n        K.fade(gg, revealA(i, cheap ? 'avgMeter' : 'trueRms'), 0);\n      }\n    });\n    if (out) { const t = add(svg, 'text', { class: 'bad', x: 330, y: 16, 'text-anchor': 'end' }, 'Outside its promise'); K.fade(t, statusAlpha(i), 0); }\n    const words = cheap ? 'The average-responding meter: flip the wave up, take the average, multiply by 1.11.' : 'The true-rms meter: square the wave, take the average of the squares, then the root.';\n    const end = hide ? ' Its display is hidden until you check.'\n      : cheap ? ' Its display line sits ' + (Math.abs(s.err) <= RED ? 'level with' : s.err < 0 ? 'below' : 'above') + ' the true-rms display.'\n      : lim ? ' A line marks a crest factor limit of 3.' + (out ? ' The rms falls below it, so the display is outside its promise.' : '') : '';\n    svg.setAttribute('aria-label', words + end);\n  }\n\n  // The bars: the cheap meter's reading ÷ the true rms, for each wave.\n  const BARS = [['Sine', 'sine'], ['Square', 'square'], ['Triangle', 'triangle'], ['Quarter gulps', 'gulps'], ['Drive', 'drive']];\n  const ratioOf = (shape) => { const m = meters(shape, 0.25, 1); return m.cheap / m.rms; };\n  const ratioText = (shape) => K.fmt(ratioOf(shape), { decimals: shape === 'gulps' ? 3 : 2 });\n  const RB0 = 108, RPX = 146, RX1 = RB0 + RPX;\n  function drawBars() {\n    const svg = el('bars');\n    svg.textContent = '';\n    add(svg, 'text', { class: 'lb', x: 10, y: 16 }, 'Cheap meter\\'s reading ÷ true rms');\n    add(svg, 'text', { class: 'mt', x: RX1, y: 36, 'text-anchor': 'middle' }, '1.00 is right');\n    let d = 'M' + RX1 + ' 40V46';\n    for (let k = 0; k < BARS.length; k++) { const y = 46 + 28 * k + 18; d += 'M' + RX1 + ' ' + y + 'V' + (y + (k < BARS.length - 1 ? 10 : 6)); }\n    add(svg, 'path', { class: 'refl', d });\n    BARS.forEach((b, k) => {\n      const y = 46 + 28 * k, g = K.ease(K.clamp((T - (0.3 + 0.55 * k)) / 0.6, 0, 1)), full = ratioOf(b[1]) * RPX;\n      add(svg, 'text', { class: 'lb', x: 102, y: y + 13.5, 'text-anchor': 'end' }, b[0]);\n      if (g > 0.001) add(svg, 'rect', { class: 'bar', x: RB0, y, width: r1(Math.max(1, full * g)), height: 18, rx: 3 });\n      const t = add(svg, 'text', { class: 'lb', x: r1(RB0 + full + 6), y: y + 13.5 }, ratioText(b[1]));\n      K.fade(t, g, 0);\n    });\n    add(svg, 'text', { class: 'mt', x: RX1 - 8, y: 196, 'text-anchor': 'end' }, 'reads low');\n    add(svg, 'text', { class: 'mt', x: RX1 + 8, y: 196 }, 'reads high');\n    svg.setAttribute('aria-label', 'Bars of the cheap meter\\'s reading ÷ the true rms: ' + BARS.map((b) => b[0].toLowerCase() + ' ' + ratioText(b[1])).join(', ') + '. A line at 1.00 marks a right reading. Bars past it read high, and bars short of it read low.');\n  }\n\n  // ================= what is on screen, in words =================\n  function sayNow(s, i) {\n    const d = STEPS[i];\n    if (!d.show && d.sayDone) return d.sayDone;\n    if (s.drive) {\n      if (s.depth === 0) return 'At 0% depth the fundamental is 0 V, so nothing turns the motor. The pulses still heat like 594 V, and the cheap meter still shows 659 V.';\n      return 'The pulses heat like ' + f0(s.rms) + ' V at any depth. At ' + s.depth + '% the fundamental that turns the motor is ' + f0(s.fund) + ' V, and the cheap meter shows ' + f0(s.cheap) + ' V.';\n    }\n    const u = ' ' + s.unit, A = f1(s.cheap) + u, B = f1(s.rms) + u;\n    if (limitOn(i) && s.outside) return 'The crest factor is ' + f2(s.crest) + ', past the limit of 3. So even the true-rms reading, ' + B + ', is outside its promise, and the cheap meter shows just ' + A + '.';\n    if (s.shape === 'sine') return 'On a sine both meters show ' + B + '. The 1.11 was made for a sine, so the cheap meter lands on the heating value.';\n    if (Math.abs(s.err) <= RED) return 'Here the cheap meter shows ' + A + ' and the wave heats like ' + B + '. They agree only by chance, because this form factor, ' + f2(s.form) + ', sits close to the sine\\'s 1.11.';\n    return 'The cheap meter shows ' + A + ', but the wave heats like ' + B + '. This form factor is ' + f2(s.form) + ', not the sine\\'s 1.11, so it reads ' + f1(Math.abs(s.err)) + '% ' + (s.err < 0 ? 'low' : 'high') + '.';\n  }\n  function gapNow(s) {\n    if (s.drive) return 'Gap: the cheap meter reads ' + f1(Math.abs(s.err)) + '% above the heating value.';\n    if (Math.abs(s.err) <= RED) return 'Gap: the two meters agree to within 1%.';\n    return 'Gap: the average-responding meter reads ' + f1(Math.abs(s.err)) + '% ' + (s.err < 0 ? 'low' : 'high') + '.';\n  }\n\n  // ================= the page around the picture =================\n  write(el('finish'), FINISH);\n  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };\n  function layout(i, s) {\n    const d = STEPS[i], st = S[i], sol = solved(st), bars = !!d.bars;\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    el('waveBox').hidden = bars;\n    el('meterBox').hidden = bars;\n    el('barBox').hidden = !bars;\n    el('keyLim').hidden = !limitOn(i);\n    el('controls').hidden = finished || !d.free;\n    widthCtl.el.hidden = s.shape !== 'gulps';\n    depthCtl.el.hidden = s.shape !== 'drive';\n    replayBtn.el.hidden = !d.show || finished || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const say = el('say'), sayText = !bars && (d.show || sol) ? sayNow(s, i) : '';\n    say.textContent = sayText; say.hidden = !sayText;\n    el('outs').hidden = bars || s.drive;\n    // Tiles: only the one a puzzle needs; the crest factor waits for screen 6, which explains it.\n    [[rTrue, 'trueRms'], [rAvg, 'avgMeter'], [rCrest, 'crest']].forEach((t) => { t[0].el.hidden = (!!d.tiles && d.tiles.indexOf(t[1]) < 0) || (t[1] === 'crest' && i < 5); });\n    shapeBtns.forEach((b, k) => { b.hidden = (d.shapes || SHAPES).indexOf(SHAPES_ORDER[k]) < 0; });\n    // While the pipeline lights box by box, its result waits for the last box.\n    const held = !!d.show && d.demo === 'light' && demoLive && boxAlpha(2) < 0.98;\n    ['outs', 'say', 'gap'].forEach((id) => { el(id).style.visibility = held ? 'hidden' : ''; });\n    el('vouts').hidden = bars || !s.drive;\n    const gap = el('gap'), gapOn = !bars && !d.noGap && (d.show || sol);\n    gap.hidden = !gapOn;\n    if (gapOn) { gap.textContent = gapNow(s); gap.className = 'gap' + (Math.abs(s.err) > RED ? ' warn' : ''); }\n    // The puzzle.\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      setL(b, opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    el('answers').hidden = d.kind !== 'typed';\n    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sol;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    let said = '';\n    if (!d.show) {\n      if (st.res === 'right') said = d.right || 'That\\'s it.';\n      else if (st.res === 'shown') said = 'Here is the working.';\n      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;\n      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';\n    }\n    write(fb, said);\n    const why = el('why');\n    why.hidden = d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    setL(whyBtn, st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !whyOK(d, st);\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sol);\n    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  }\n  function render(i) {\n    const s = stateOf(K.params());\n    layout(i, s);\n    if (STEPS[i].bars) drawBars();\n    else { drawWave(s, i); drawMeter(true, s, i); drawMeter(false, s, i); }\n  }\n\n  // The pure model: the screen and its controls -> the two meters' readings, the crest factor and the\n  // form factor (rms ÷ average, the tag under the wave; for blocks it equals the crest factor).\n  K.model((p) => { const s = stateOf(p); return { trueRms: s.rms, avgMeter: s.cheap, crest: s.crest, form: s.form }; });\n\n  K.update((p) => {\n    const i = at();\n    if (i !== lastStep) { lastStep = i; enterStep(i); return; }\n    noticeUser(p);\n    const s = stateOf(p);\n    if (hid(i, 'trueRms')) rTrue.set('?');\n    if (hid(i, 'avgMeter')) rAvg.set('?');\n    if (hid(i, 'crest')) rCrest.set('?');\n    rHeat.set(s.rms); rCheap.set(s.cheap); rFund.set(hid(i, 'fund') ? '?' : s.fund);\n    rTrue.el.classList.toggle('bad', !hid(i, 'trueRms') && limitOn(i) && s.outside);\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    render(i);\n    kick();\n  });\n\n  // ================= known answers, worked out by hand =================\n  const atS = (i, o) => K.at(Object.assign({ step: i }, o || {}));\n  K.check('A sine of 40 A peak: its flipped-up average is 25.5 A, both meters show 28.3 A and its crest factor is 1.41', () => {\n    const o = atS(1);\n    return K.near(40 * shapeRule('sine').avg, 25.465, 0.001) && f1(o.trueRms) === '28.3' && f1(o.avgMeter) === '28.3' && K.near(o.crest, 1.4142, 0.0001) && Math.abs(errOf(o)) < RED;\n  });\n  K.check('The average-responding meter is calibrated to indicate 1.11 times the average it measures', () =>\n    SCALE === 1.11 && K.near(atS(3, { shape: 'square' }).avgMeter, 1.11 * 40, 1e-9), { source: SRC1 });\n  K.check('The rms value is the DC heating value: the root of the mean square of each drawn wave matches the true-rms meter', () => {\n    const cases = [['sine', 0.25, 80], ['triangle', 0.25, 80], ['square', 0.25, 80], ['gulps', 0.25, 80], ['gulps', 0.1, 80], ['drive', 0.25, 80]];\n    return cases.every((c) => {\n      const o = atS(c[0] === 'drive' ? 7 : 3, { shape: c[0], width: c[1], depth: c[2] }), pk = c[0] === 'drive' ? LINK : 40;\n      return K.near(pk * Math.sqrt(meanOf(wavePts(c[0], c[1], c[2]), (v) => v * v)), o.trueRms, 0.003 * o.trueRms);\n    });\n  });\n  K.check('Square of 40 A: 44.4 A against 40.0 A, 11.0% high. Triangle: 22.2 A against 23.1 A, 3.9% low, crest factor 1.73', () => {\n    const q = atS(3, { shape: 'square' }), t = atS(3, { shape: 'triangle' });\n    return K.near(q.avgMeter, 44.4, 1e-6) && K.near(q.trueRms, 40, 1e-9) && K.near(errOf(q), 11, 1e-6) && K.near(q.crest, 1, 1e-9) &&\n      K.near(t.avgMeter, 22.2, 1e-6) && K.near(t.trueRms, 23.094, 0.001) && K.near(errOf(t), -3.871, 0.001) && K.near(t.crest, 1.732, 0.001);\n  });\n  K.check('Gulps 40 A tall: width 0.25 shows 11.1 A against 20.0 A, 44.5% low, crest factor 2.00; width 0.10 shows 4.4 A against 12.6 A, 64.9% low, crest factor 3.16; width 1.00 is the square', () => {\n    const a = atS(3, { width: 0.25 }), b = atS(3, { width: 0.1 }), c = atS(3, { width: 1 }), q = atS(3, { shape: 'square' });\n    return K.near(a.avgMeter, 11.1, 1e-6) && K.near(a.trueRms, 20, 1e-9) && K.near(errOf(a), -44.5, 1e-6) && K.near(a.crest, 2, 1e-9) &&\n      K.near(b.avgMeter, 4.44, 1e-6) && K.near(b.trueRms, 12.649, 0.001) && K.near(errOf(b), -64.899, 0.001) && K.near(b.crest, 3.162, 0.001) &&\n      K.near(c.avgMeter, q.avgMeter, 1e-9) && K.near(c.trueRms, q.trueRms, 1e-9);\n  });\n  K.check('Low-cost average-responding meters are correct for pure sine waves only and read low on distorted current by as much as 50 percent: gulps from width 0.25 to 0.80 read low, by 50% at most', () => {\n    let ok = Math.abs(errOf(atS(3, { shape: 'sine' }))) < 0.1;\n    for (let w = 0.25; w <= 0.8001; w += 0.05) { const e = errOf(atS(3, { width: w })); ok = ok && e < 0 && e > -50; }\n    return ok;\n  }, { source: SRC2 });\n  K.check('The meters agree only by chance, near width 0.81: within 1% at 0.80, more than 1% apart at 0.75 and 0.85', () =>\n    Math.abs(errOf(atS(3, { width: 0.8 }))) < 1 && errOf(atS(3, { width: 0.75 })) < -1 && errOf(atS(3, { width: 0.85 })) > 1 && K.near(1 / (SCALE * SCALE), 0.8116, 0.0001));\n  K.check('True-rms meters give correct readings for any wave shape within the crest factor specification, so past the example limit the display reads Outside its promise', () => {\n    const g = (w) => stateOf({ step: 5, shape: 'gulps', width: w, depth: 80 });\n    const s7 = stateOf({ step: 6 }), s12 = stateOf({ step: 11 });\n    return g(0.1).outside && !g(0.15).outside && !stateOf({ step: 5, shape: 'sine' }).outside && !limitOn(4) && limitOn(5) &&\n      K.near(s7.rms, 12, 1e-9) && K.near(s7.crest, 3.75, 1e-9) && s7.outside && K.near(s12.crest, 3, 1e-9) && !s12.outside;\n  }, { source: SRC2 });\n  K.check('Drive: 1.35 × 440 = 594 V of link; the pulses heat like 594 V at every depth; the fundamental is 336 V at 80% and 210 V at 50%; the cheap meter shows 659 V', () => {\n    const dv = (m) => stateOf({ step: 7, shape: 'drive', width: 0.25, depth: m });\n    let flat = true;\n    for (let m = 0; m <= 100; m += 5) { const s = dv(m); flat = flat && K.near(s.rms, 594, 1e-9) && K.near(s.cheap, 659.34, 1e-6); }\n    return K.near(BRIDGE * SUPPLY, LINK, 1e-9) && flat && f0(dv(80).fund) === '336' && f0(dv(50).fund) === '210' && f0(dv(80).cheap) === '659' &&\n      K.near(atS(7, { shape: 'drive' }).trueRms, 594, 1e-9) && K.near(atS(8).avgMeter, 659.34, 1e-6);\n  });\n  K.check('From the drawn pulses themselves: flipped up they average 594 V, their rms is 594 V, and their fundamental is within 2.5% of the depth × 594 V', () =>\n    [20, 50, 80, 100].every((m) => {\n      const P = wavePts('drive', 0.25, m), f = fundOf(P);\n      return K.near(meanOf(P, Math.abs), 1, 1e-9) && K.near(meanOf(P, (v) => v * v), 1, 1e-9) && Math.abs(f - m / 100) <= 0.025 * m / 100;\n    }));\n  K.check('The typed answers: 0.707 × 20 = 14.1 A; 1.11 × 24 = 26.6 V; 1.11 × 50 × 0.25 = 13.9 A; 0.707 × 0.5 × 594 = 210 V; 30 × √(1/9) = 10.0 A; each slip is the mistake its hint names', () => {\n    const A = (n) => STEPS[idx(n)], sv = (d) => d.slips.map((x) => x.value).join(','), r1x = (v) => Math.round(v * 10 + 1e-9) / 10, h = Math.SQRT1_2;\n    const s1 = A('Heat from a sine'), s3 = A('A square wave'), s5 = A('A battery charger'), s11 = A('Half depth'), s12 = A('Narrow gulps, true rms');\n    return s1.answer === r1x(20 * h) && r1x(atS(0).trueRms) === 14.1 && sv(s1) === [r1x(0.637 * 20), 20, r1x(20 * Math.SQRT2), r1x(20 * 1.41)].join(',') &&\n      s3.answer === r1x(1.11 * 24) && r1x(atS(2).avgMeter) === 26.6 && sv(s3) === [24, r1x(24 * h), r1x(24 / 1.11)].join(',') &&\n      s5.answer === r1x(1.11 * 50 * 0.25) && r1x(atS(4).avgMeter) === 13.9 && sv(s5) === [50 * Math.sqrt(0.25), 50 * 0.25, r1x(50 * h)].join(',') &&\n      s11.answer === Math.round(0.5 * 594 * h) && f0(stateOf({ step: 10 }).fund) === '210' && sv(s11) === [594, 0.5 * 594, Math.round(1.11 * 594)].join(',') &&\n      s12.answer === r1x(30 * Math.sqrt(1 / 9)) && r1x(atS(11).trueRms) === 10 && sv(s12) === [r1x(1.11 * 30 / 9), r1x(30 / 9), r1x(30 * h)].join(',');\n  });\n  K.check('The bars: the cheap reading ÷ the true rms is 1.00 for the sine, 1.11 for the square, 0.96 for the triangle, 0.555 for quarter gulps and 1.11 for the drive', () =>\n    BARS.map((b) => ratioText(b[1])).join(' ') === '1.00 1.11 0.96 0.555 1.11' && ratioOf('triangle') < 1 && ratioOf('square') > 1);\n  K.check('Each demonstration ends 3 to 5 s after its screen opens; screen 6 ends at width 0.05, past the example limit, with the rms at least a twentieth of the peak below the limit line; each pick has its answer among its options', () => {\n    const timed = STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && (d.script || []).every((e) => e[0] <= d.dur - 0.4)));\n    const s6 = STEPS[5], last = s6.script[s6.script.length - 1][1];\n    const end6 = stateOf({ step: 5, shape: 'gulps', width: last, depth: 80 });\n    return timed && last === 0.05 && end6.outside && 1 / LIMIT - end6.rms / 40 >= 0.05 && STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0);\n  });\n  K.check('Width 0.05 gulps of 40 A: 2.2 A against 8.9 A, 75.2% low, crest factor 4.47; Drive is not offered before screen 8', () => {\n    const a = atS(3, { width: 0.05 });\n    return f1(a.avgMeter) === '2.2' && f1(a.trueRms) === '8.9' && f1(-errOf(a)) === '75.2' && f2(a.crest) === '4.47' &&\n      stateOf({ step: 3, shape: 'drive' }).shape === 'gulps' && stateOf({ step: 5, shape: 'drive' }).shape === 'gulps' && stateOf({ step: 7, shape: 'drive' }).drive;\n  });\n  K.check('On screens without controls, the wave picker and the sliders change nothing', () => [0, 1, 2, 4, 6, 8, 9, 10, 11].every((i) => {\n    const a = atS(i), b = atS(i, { shape: 'square', width: 0.6, depth: 30 });\n    return a.trueRms === b.trueRms && a.avgMeter === b.avgMeter && a.crest === b.crest;\n  }));\n\n  K.ready();\n</script>",
+  "title": "Two meters, one wave",
+  "brief": "The one thing you should see is the average-responding meter falling further behind the true-rms meter, and the crest factor climbing, when you narrow the rectifier's gulps. Their average shrinks with the width. Their rms shrinks only with its square root.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "A sine of 40 A peak: its flipped-up average is 25.5 A, both meters show 28.3 A and its crest factor is 1.41",
+     "ok": true
+    },
+    {
+     "label": "The average-responding meter is calibrated to indicate 1.11 times the average it measures",
+     "ok": true,
+     "source": "https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-ii-ac/ac-metering-circuits/ac-voltmeters-and-ammeters"
+    },
+    {
+     "label": "The rms value is the DC heating value: the root of the mean square of each drawn wave matches the true-rms meter",
+     "ok": true
+    },
+    {
+     "label": "Square of 40 A: 44.4 A against 40.0 A, 11.0% high. Triangle: 22.2 A against 23.1 A, 3.9% low, crest factor 1.73",
+     "ok": true
+    },
+    {
+     "label": "Gulps 40 A tall: width 0.25 shows 11.1 A against 20.0 A, 44.5% low, crest factor 2.00; width 0.10 shows 4.4 A against 12.6 A, 64.9% low, crest factor 3.16; width 1.00 is the square",
+     "ok": true
+    },
+    {
+     "label": "Low-cost average-responding meters are correct for pure sine waves only and read low on distorted current by as much as 50 percent: gulps from width 0.25 to 0.80 read low, by 50% at most",
+     "ok": true,
+     "source": "https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics"
+    },
+    {
+     "label": "The meters agree only by chance, near width 0.81: within 1% at 0.80, more than 1% apart at 0.75 and 0.85",
+     "ok": true
+    },
+    {
+     "label": "True-rms meters give correct readings for any wave shape within the crest factor specification, so past the example limit the display reads Outside its promise",
+     "ok": true,
+     "source": "https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics"
+    },
+    {
+     "label": "Drive: 1.35 × 440 = 594 V of link; the pulses heat like 594 V at every depth; the fundamental is 336 V at 80% and 210 V at 50%; the cheap meter shows 659 V",
+     "ok": true
+    },
+    {
+     "label": "From the drawn pulses themselves: flipped up they average 594 V, their rms is 594 V, and their fundamental is within 2.5% of the depth × 594 V",
+     "ok": true
+    },
+    {
+     "label": "The typed answers: 0.707 × 20 = 14.1 A; 1.11 × 24 = 26.6 V; 1.11 × 50 × 0.25 = 13.9 A; 0.707 × 0.5 × 594 = 210 V; 30 × √(1/9) = 10.0 A; each slip is the mistake its hint names",
+     "ok": true
+    },
+    {
+     "label": "The bars: the cheap reading ÷ the true rms is 1.00 for the sine, 1.11 for the square, 0.96 for the triangle, 0.555 for quarter gulps and 1.11 for the drive",
+     "ok": true
+    },
+    {
+     "label": "Each demonstration ends 3 to 5 s after its screen opens; screen 6 ends at width 0.05, past the example limit, with the rms at least a twentieth of the peak below the limit line; each pick has its answer among its options",
+     "ok": true
+    },
+    {
+     "label": "Width 0.05 gulps of 40 A: 2.2 A against 8.9 A, 75.2% low, crest factor 4.47; Drive is not offered before screen 8",
+     "ok": true
+    },
+    {
+     "label": "On screens without controls, the wave picker and the sliders change nothing",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "shape",
+    "width",
+    "depth"
+   ],
+   "readouts": [
+    "trueRms",
+    "avgMeter",
+    "crest",
+    "heatV",
+    "fundV",
+    "cheapV"
+   ],
+   "outputs": [
+    "trueRms",
+    "avgMeter",
+    "crest",
+    "form"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 11,
+     "step": 1,
+     "steps": [
+      "Heat from a sine",
+      "Two meters, one sine",
+      "A square wave",
+      "Narrow gulps",
+      "A battery charger",
+      "Crest factor",
+      "Trust 12 A?",
+      "A drive output",
+      "Which is faulty?",
+      "One rule, five waves",
+      "Half depth",
+      "Narrow gulps, true rms"
+     ],
+     "value": 0
+    },
+    {
+     "id": "shape",
+     "kind": "choice",
+     "label": "Wave",
+     "options": [
+      "sine",
+      "triangle",
+      "square",
+      "gulps",
+      "drive"
+     ],
+     "labels": [
+      "Sine",
+      "Triangle",
+      "Square",
+      "Gulps",
+      "Drive"
+     ],
+     "value": "gulps",
+     "index": 3,
+     "shown": false
+    },
+    {
+     "id": "width",
+     "kind": "control",
+     "label": "Gulp width",
+     "min": 0.05,
+     "max": 1,
+     "step": 0.05,
+     "log": false,
+     "value": 0.25,
+     "shown": false,
+     "snap": [
+      0.05,
+      0.1,
+      0.25,
+      1
+     ]
+    },
+    {
+     "id": "depth",
+     "kind": "control",
+     "label": "Depth",
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "log": false,
+     "value": 80,
+     "shown": false,
+     "snap": [
+      50,
+      80
+     ]
+    }
+   ],
+   "actions": [
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "The meters"
+   ],
+   "answers": [
+    {
+     "id": "a-s1",
+     "answer": 14.1,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-s3",
+     "answer": 26.6,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-s5",
+     "answer": 13.9,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-s11",
+     "answer": 210,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-s12",
+     "answer": 10,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T15:43:44.422Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "'Right only on a sine' is contradicted by the interactive, where the meters agree near width 0.81; 'most' rests on a 2018 page and may be dated; the model reads 64.9% low, beyond the cited 'as much as 50%', which drops the source's 'typically'."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "1.11 ÷ form factor is the cheap reading as a share of the true rms, not its error (a square's error is 11%, not 1.11); 'most low-cost meters' rests on a 2018 page and may be dated."
+   },
+   {
+    "path": "practice.text",
+    "problem": "'Right only on a sine' is contradicted by the interactive's chance match near width 0.81; 'which the drive displays' is stated flatly while the explanation hedges it and no source backs it."
+   },
+   {
+    "path": "analogy.breaks",
+    "problem": "Cable rating tables are largely calculated, not simply measured, and 1.11 is rounded from 1.1107, so 'one exact ratio' overstates it."
+   },
+   {
+    "path": "analogy.text",
+    "problem": "'Wrong on everything else' is contradicted by the interactive, where gulps near width 0.81 read right by chance."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.numbers",
+    "problem": "1.35 × line voltage is the mean output of an uncontrolled six-pulse bridge; with a reservoir capacitor a real link sits nearer the peak, about 1.41 × 440 V at light load. Fine as an example value, but the readouts' 594 V is a textbook idealisation."
+   },
+   {
+    "path": "explain.text",
+    "problem": "No research source says a drive's display shows the fundamental's rms; it is hedged as 'Textbooks add that', which is acceptable, but a source would make it firmer."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

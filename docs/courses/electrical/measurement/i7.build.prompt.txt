@@ -1,0 +1,551 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Measurement and test instruments
+Idea: How far to trust the number (State a reading with the window its maker promises, a percentage of reading plus some digits, and know when that promise stops holding.)
+Kind: skill
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the fixed digits part take over the reading's window, until the window is over a tenth of the reading, when you drag the reading down the 600.0 V range.
+Title (the app shows it above the frame, so do not repeat it): The window round the reading
+The rule (the app shows it just above the frame, under "What you're looking at"): Sixteen small screens share one picture, with Back and Continue. Seven show an idea and nine ask you to try it. There are no marks and no timers.
+
+At the top, a digital meter's display shows the reading. It shows OL when the reading is above the range. Beside it sit three range buttons: 6.000 V, 60.00 V and 600.0 V. It opens at 600.0 V. Each range's name shows its display step: 0.001 V, 0.01 V and 0.1 V. Under them sits an example spec card: ±(0.5% + 2) for one year after calibration, at 18 to 28 °C. Two switches sit on the card, Within calibration and Within temperature. Both start on. A More digits switch adds a decimal place to the display. It starts off. At 360 px the range buttons and the switches wrap onto a second row.
+
+Under the display, a number line shows the reading as a dot. Its window is drawn round the dot in two parts on each side. The percentage part, in heavy ink, sits next to the dot. The digits part, in lighter ink, sits outside it. The window's two edges carry their values. When the window is narrow, they stack above and below the line so they never overlap. Dragging the dot along the line changes the reading. It runs from a three-hundredth of the range's top to its top: 2.0 to 600.0 V, 0.20 to 60.00 V, or 0.020 to 6.000 V. The line is drawn to scale with the reading. It always spans 12% either side of it. So the window's width shows its size beside the reading.
+
+The rule. Percentage part = 0.5% of the reading. Digits part = 2 × one display step. The step belongs to the range, not the reading. Window = percentage part + digits part, either side of the reading. At the bottom of every range the window is the same 10.5% of the reading. As the reading falls, the percentage part shrinks with it. The digits part stays put, so it takes over. With More digits on, the step is ten times finer. The card changes to ±(0.5% + 20), so the window does not move. Switch off either condition and the window turns dashed. The readouts show a dash, and a note reads: not promised by the maker.
+
+On screens 11 and 12, a tester mode makes the display an insulation tester. It has steps of 0.01 MΩ and an example card of ±(5% + 3). A limit line sits on the number line at BS 7671's 1 MΩ minimum. When it is off the line's span, an arrow at the left edge points to it. When the whole window sits above the limit, the label reads pass shown, in ink. When the window crosses the limit line, the window and the label turn red: neither pass nor fail shown.
+
+On screens 13 and 14, a Repeat button drops one reading at a time as a bead under the dot, up to ten. The ten are a fixed example set on the 60.00 V range: 23.92, 23.95, 23.96, 23.97, 23.99, 24.01, 24.03, 24.04, 24.05 and 24.08 V. Their mean is 24.00 V and their standard deviation 0.05 V. There the line zooms to 1% either side of the reading and is labelled zoomed. Under the line sits one row of working. The scatter's part = 2 × 0.05 ÷ √10, about 0.03 V. Add the window, ±0.14 V, to get a cautious bracket of ±0.17 V. A thin bar above the window draws it.
+
+Three readouts sit under the line: Percentage part, Digits part and Window, % of reading. The first two show their unit, V or MΩ. At 360 px they wrap, so no word ever splits.
+
+The screens.
+
+Screen 1 opens the card: 600.0 V range, reading 440.0 V. Its words: "A meter's reading comes with a window its maker promises. The spec card says ±(0.5% + 2). The first part is 0.5% of the reading. At 440.0 V that is 2.2 V. The second part is 2 digits. One digit is one step of the display. On this range that is 0.1 V. So it adds 0.2 V. The window is ±2.4 V. The maker promises the true voltage lies from 437.6 V to 442.4 V." Read sentence: "The 440.0 V reading has a window from 437.6 V to 442.4 V. Nearly all of it is the percentage part."
+
+Screen 2: the same meter reads 230.0 V on its 600.0 V range. How wide is its window, either side of the reading? Typed, in V: 1.35. Slips: 1.15, hint: that is the percentage part alone. Add the 2 digits. 3.15, hint: a digit is a display step, not a volt. 1.17, hint: one step on this range is 0.1 V, so 2 digits are 0.2 V. Why: 0.5% of 230.0 V is 1.15 V. Two steps of 0.1 V add 0.2 V. So the window is ±1.35 V, from 228.65 V to 231.35 V. The dot sits at 230.0 V with its edges at "?" until checked.
+
+Screen 3, down the range. Its words: "Drag the reading down the range and watch the two parts. The percentage part shrinks with the reading. The digits part stays at 0.2 V, because the display step does not change. At 24.0 V the window is ±0.32 V. That is 1.3% of the reading. At 2.0 V it is ±0.21 V. That is 10.5% of the reading, and nearly all of it is digits." It ends at 2.0 V. Read sentence: "At 440.0 V the window is 0.55% of the reading. At 2.0 V it is 10.5%, and nearly all of that is the digits part."
+
+Screen 4: on the 600.0 V range the meter reads 5.0 V. How big is the window, as a percentage of the reading? Typed, in %, to one decimal place: 4.5. Slips: 0.5, hint: that is the percentage part alone. The 2 digits add 0.2 V, which is a big share of 5.0 V. 0.23, hint: that is the window in volts. Divide by 5.0 V and multiply by 100. 4.0, hint: add the percentage part too, 0.025 V. Why: 0.5% of 5.0 V is 0.025 V. The digits add 0.2 V. 0.225 ÷ 5.0 = 0.045, which is 4.5%. The percentage alone would claim 0.5%. That is nine times too good. Window, % of reading shows "?" until checked.
+
+Screen 5, the range. Its words: "The cure is a lower range. On the 6.000 V range one step is 0.001 V. So the 2 digits add only 0.002 V. Read 2.000 V there and the window is ±0.012 V. That is 0.6% of the reading. On the 600.0 V range, the same 2.0 V carried ±0.21 V. So pick the lowest range that holds the reading. Above a range's top, the display shows OL." It ends on the 6.000 V range at 2.000 V. Read sentence: "On the 6.000 V range, 2.000 V has a window of ±0.012 V. On the 600.0 V range, 2.0 V had ±0.21 V."
+
+Screen 6: a 24 V battery reads 24.00 V on the 60.00 V range, with the same ±(0.5% + 2). How wide is the window, either side? Typed, in V: 0.14. Slips: 0.32, hint: that uses the 600.0 V range's step. On the 60.00 V range one step is 0.01 V. 0.12, hint: add the 2 digits. 0.122, hint: 2 digits on the 60.00 V range are 2 × 0.01 = 0.02 V. Why: 0.5% of 24.00 V is 0.12 V. Two steps of 0.01 V add 0.02 V. So the window is ±0.14 V. On the 600.0 V range it was ±0.32 V. The edges show "?" until checked.
+
+Screen 7, more digits. Its words: "Now switch on More digits. The display shows 24.003 V instead of 24.00 V. Its step is now 0.001 V. This example meter rates that mode ±(0.5% + 20). Twenty steps of 0.001 V are still 0.02 V. So the window stays ±0.14 V. The extra digit shows small changes. It does not make the reading truer. When the window is wider than a step, a finer step adds nothing to the accuracy." Read sentence: "With More digits on, the display shows 24.003 V and the window stays ±0.14 V."
+
+Screen 8: two meters measure the same battery. Meter A shows 24.00 V and is rated ±(0.5% + 2). Meter B shows 24.003 V and is rated ±(0.5% + 20). Which reading can you trust more? Options: "Neither: their windows are the same", "Meter B, because it shows more digits", "Meter A, because its card has fewer digits". Hint for B: work out B's window. Twenty steps of 0.001 V make 0.02 V. Hint for A: each of A's steps is ten times bigger. Work out both windows. Why: A: 0.12 V + 2 × 0.01 V = ±0.14 V. B: 0.12 V + 20 × 0.001 V = ±0.14 V. B's extra digit shows finer changes inside the same window. A right Check draws both windows, one above the other.
+
+Screen 9, the conditions. Its words: "The window is a promise with conditions. The card says how long it holds after calibration, and over what temperatures. A true-rms meter's AC figure holds only within its crest factor and bandwidth. Switch off Within calibration and the window goes dashed. The maker no longer promises it. The reading may still be close. But nobody can say how close. Outside its temperatures, the window is wider than the card's figure. Some cards give a rule for how much." It ends with Within calibration off. Read sentence: "With Within calibration switched off, the window is dashed. The readouts show a dash. The maker no longer promises it."
+
+Screen 10: a meter is two years past its calibration date. It sits in a hot machinery space, above its card's temperatures. It reads 440.0 V. What window can you state? Options: "None the maker promises", "±2.4 V, as the card says", "±4.8 V, doubled to be safe". Hint for ±2.4 V: the card's figure holds only within its calibration period and temperatures. Hint for ±4.8 V: doubling is a guess. Nothing tells you how far it has drifted. Why: its calibration has run out, so the card promises nothing. Use a meter that is in date, within its temperatures. Both switches show off and the window dashed.
+
+Screen 11 opens tester mode at 2.00 MΩ. Its words: "The window matters most against a limit. This insulation tester reads 2.00 MΩ. Its example card says ±(5% + 3), in steps of 0.01 MΩ. That gives 0.10 + 0.03 = ±0.13 MΩ. The window runs from 1.87 to 2.13 MΩ. The whole window sits above the 1 MΩ minimum, so a pass is shown. When the window crosses the limit line, the reading shows neither a pass nor a fail." Read sentence: "At 2.00 MΩ the window runs from 1.87 to 2.13 MΩ. All of it is above the 1 MΩ minimum. A pass is shown."
+
+Screen 12: the tester reads 1.05 MΩ, on the same ±(5% + 3) in steps of 0.01 MΩ. The minimum is 1 MΩ. What does this one reading show? Options: "Neither a pass nor a fail", "A pass, because 1.05 MΩ is above 1 MΩ", "A fail, because it is too close". Hint for a pass: work out the window's bottom edge. Hint for a fail: the window reaches well above the limit too. Why: 5% of 1.05 MΩ is 0.0525 MΩ. Three steps add 0.03 MΩ. The window runs from 0.97 to 1.13 MΩ. It crosses the 1 MΩ line, so the true value could be on either side. A right Check moves the dot to 1.05 MΩ and the window turns red.
+
+Screen 13, repeats, on the 60.00 V range at 24.00 V. Its words: "Press Repeat and each new reading drops as a bead under the dot. These ten scatter with a standard deviation of 0.05 V. Averaging shrinks the scatter's part to 2 × 0.05 ÷ √10, about 0.03 V. It never shrinks the window. The window mainly covers errors that push every reading the same way. A cautious statement adds the two straight. That gives ±0.17 V, from 23.83 V to 24.17 V." Read sentence: "Ten repeat readings sit as beads under the dot. Their mean is 24.00 V. The cautious bracket runs from 23.83 V to 24.17 V."
+
+Screen 14: twenty-five readings of a cell on the 6.000 V range, ±(0.5% + 2), have a mean of 2.000 V. Their standard deviation is 0.010 V. Taking the cautious way, how wide is the bracket either side? Typed, in V, to three decimal places: 0.016. Slips: 0.012, hint: that is the window alone. Add the scatter's part. 0.004, hint: that is the scatter's part alone. The window applies to the mean too. 0.032, hint: divide 2 × 0.010 by √25, which is 5. 0.0128, hint: divide by the square root of 25, not by 25. Why: the window is 0.010 + 0.002 = 0.012 V. The scatter's part is 2 × 0.010 ÷ 5 = 0.004 V. Added straight, that is ±0.016 V, from 1.984 V to 2.016 V. The bracket shows "?" until checked.
+
+Screen 15, mixed: an average-responding meter reads a battery charger's gulpy current as 30.0 A. Its card says ±(1% + 3), in steps of 0.1 A. Is the true rms current between 29.4 A and 30.6 A? Options: "Not known: that figure holds for a sine", "Yes, the window says so", "Yes, but only on a lower range". Hint for yes: this meter multiplies the average by 1.11. That is right for a sine only. Hint for a lower range: the range is not the problem here. The wave is. Why: the window is 0.3 + 0.3 = ±0.6 A. But that holds only for a sine. On gulpy current this kind of meter usually reads low, often by a lot. A true-rms meter's window holds within its crest factor and bandwidth.
+
+Screen 16, mixed: take a divider of two 1 MΩ resistors on 24 V. A 10 MΩ meter on its 60.00 V range, ±(0.5% + 2), reads 11.43 V across the lower one. Its window runs from 11.35 V to 11.51 V. Without the meter the middle sits at 12.0 V. Why is 12.0 V outside the window? Options: "The meter loads the divider", "The meter is out of calibration", "The window is too narrow low on a range". Hint for calibration: look at what the meter does to the circuit. Hint for too narrow: 11.43 V is too big for the 6.000 V range. So 60.00 V is the lowest range, and the sum is right. Why: the window covers the meter's own error at its terminals. The meter's 10 MΩ beside the lower 1 MΩ makes 0.909 MΩ. So the middle really falls to 11.43 V. That is loading, not error.
+
+A right Check draws the answer on the picture.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The window is drawn with hard edges. A maker's limit is a promise, not a sharp physical edge. Most readings sit well inside it. The number line is drawn to scale with the reading, 12% either side, and zoomed to 1% on the repeats screens. The ten repeats are a fixed example set, not live noise. The spec cards are examples. A real card gives different figures for each function and range, and for AC at each band of frequencies. Outside the card's temperatures, many makers give a rule for widening the window. This picture only dashes it. Warm-up time, flicker in the last digit and the leads' own resistance are not shown. Adding the window and the scatter straight is the cautious way. A full uncertainty budget combines them more tightly. It is left out here.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Step, from 0 to 15 in steps of 1, opening at 0
+Outputs (return each from K.model under exactly this key, and show it once: as a K.readout with the same id and the decimals given, which is how the explanation rounds it, or as a label on the drawing when the drawing already shows it, never both. Target checks read K.model, not the tile):
+- id "pctPart": Percentage part
+- id "digitsPart": Digits part
+- id "windowShare": Window, % of reading (%), decimals: 2
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Number of screens: 16 (assumed)
+- Step, opening setting: 0 (control)
+- Example spec percentage of reading, in %: 0.5 (assumed)
+- Example spec digits: 2 (assumed)
+- Range, lowest, in volts: 6 (assumed)
+- Range, middle, in volts: 60 (assumed)
+- Range, opening and highest, in volts: 600 (assumed)
+- Display step on 6.000 V range, in volts: 0.001 (assumed)
+- Display step on 60.00 V range, in volts: 0.01 (assumed)
+- Display step on 600.0 V range, in volts: 0.1 (assumed)
+- Example card calibration period, in years: 1 (assumed)
+- Example card temperature range, low end, in °C: 18 (assumed)
+- Example card temperature range, high end, in °C: 28 (assumed)
+- Number line span either side of reading, in %: 12 (assumed)
+- Number line span on repeats screens, in %: 1 (assumed)
+- Opening reading, in volts: 440 (control)
+- Percentage part at 440.0 V, in volts: 2.2 (computed)
+- Digits part on 600.0 V range, in volts: 0.2 (computed)
+- Window at 440.0 V, in volts: 2.4 (computed)
+- Window bottom at 440.0 V, in volts: 437.6 (computed)
+- Window top at 440.0 V, in volts: 442.4 (computed)
+- Window at 440.0 V, % of reading: 0.55 (computed)
+- Reading low on range, in volts: 24 (assumed)
+- Percentage part at 24.0 V, in volts: 0.12 (computed)
+- Window at 24.0 V on 600.0 V range, in volts: 0.32 (computed)
+- Window at 24.0 V, % of reading: 1.3 (computed)
+- Reading at bottom of range, in volts: 2 (assumed)
+- Percentage part at 2.0 V, in volts: 0.01 (computed)
+- Window at 2.0 V on 600.0 V range, in volts: 0.21 (computed)
+- Window at 2.0 V, % of reading: 10.5 (computed)
+- Window over percentage part at 2.0 V, about: 21 (computed)
+- Drag bottom as a fraction of range top, one in: 300 (assumed)
+- Drag bottom on 60.00 V range, in volts: 0.2 (computed)
+- Drag bottom on 6.000 V range, in volts: 0.02 (computed)
+- Digits part on 6.000 V range, in volts: 0.002 (computed)
+- Window at 2.000 V on 6.000 V range, in volts: 0.012 (computed)
+- Window at 2.000 V on 6.000 V range, % of reading: 0.6 (computed)
+- Digits part on 60.00 V range, in volts: 0.02 (computed)
+- Window at 24.00 V on 60.00 V range, in volts: 0.14 (computed)
+- More digits mode, example spec digits: 20 (assumed)
+- Reading with more digits, in volts: 24.003 (assumed)
+- Insulation tester example spec percentage, in %: 5 (assumed)
+- Insulation tester example spec digits: 3 (assumed)
+- Insulation tester display step, in MΩ: 0.01 (assumed)
+- BS 7671 insulation resistance minimum, in MΩ: 1 (constant)
+- Tester reading, screen 11, in MΩ: 2 (assumed)
+- Percentage part at 2.00 MΩ, in MΩ: 0.1 (computed)
+- Digits part on the tester, in MΩ: 0.03 (computed)
+- Window at 2.00 MΩ, in MΩ: 0.13 (computed)
+- Window bottom at 2.00 MΩ, in MΩ: 1.87 (computed)
+- Window top at 2.00 MΩ, in MΩ: 2.13 (computed)
+- Tester reading, screen 12, in MΩ: 1.05 (assumed)
+- Percentage part at 1.05 MΩ, in MΩ: 0.0525 (computed)
+- Window at 1.05 MΩ, in MΩ: 0.0825 (computed)
+- Window bottom at 1.05 MΩ, in MΩ: 0.97 (computed)
+- Window top at 1.05 MΩ, in MΩ: 1.13 (computed)
+- Number of repeat readings: 10 (assumed)
+- Repeat readings, lowest, in volts: 23.92 (assumed)
+- Repeat readings, highest, in volts: 24.08 (assumed)
+- Mean of repeat readings, in volts: 24 (computed)
+- Standard deviation of repeat readings, in volts: 0.05 (computed)
+- Square root of 10: 3.16 (computed)
+- Scatter's part for ten repeats, in volts: 0.03 (computed)
+- Cautious bracket for ten repeats, in volts: 0.17 (computed)
+- Cautious bracket bottom, in volts: 23.83 (computed)
+- Cautious bracket top, in volts: 24.17 (computed)
+- Earlier lesson's reading, in volts: 100 (assumed)
+- Earlier lesson's spec percentage, in %: 2 (assumed)
+- Earlier lesson's spec digits: 2 (assumed)
+- Earlier lesson's window bottom, in volts: 97.8 (computed)
+- Earlier lesson's window top, in volts: 102.2 (computed)
+- Screen 2 reading, in volts: 230 (assumed)
+- Screen 2 percentage part, in volts: 1.15 (computed)
+- Screen 2 answer, window in volts: 1.35 (computed)
+- Screen 2 window bottom, in volts: 228.65 (computed)
+- Screen 2 window top, in volts: 231.35 (computed)
+- Screen 2 slip: 2 volts added, in volts: 3.15 (computed)
+- Screen 2 slip: wrong step, in volts: 1.17 (computed)
+- Screen 4 reading, in volts: 5 (assumed)
+- Screen 4 percentage part, in volts: 0.025 (computed)
+- Screen 4 window, in volts: 0.225 (computed)
+- Screen 4 answer, window as % of reading: 4.5 (computed)
+- Screen 4 slip: window in volts, rounded: 0.23 (computed)
+- Screen 4 slip: digits only, in %: 4 (computed)
+- Screen 4: times too good, percentage alone: 9 (computed)
+- Screen 6 slip: wrong step, in volts: 0.122 (computed)
+- Screen 14 number of readings: 25 (assumed)
+- Screen 14 mean, in volts: 2 (assumed)
+- Screen 14 standard deviation, in volts: 0.01 (assumed)
+- Screen 14 square root of 25: 5 (computed)
+- Screen 14 percentage part, in volts: 0.01 (computed)
+- Screen 14 scatter's part, in volts: 0.004 (computed)
+- Screen 14 answer, cautious bracket in volts: 0.016 (computed)
+- Screen 14 bracket bottom, in volts: 1.984 (computed)
+- Screen 14 bracket top, in volts: 2.016 (computed)
+- Screen 14 slip: square root left out, in volts: 0.032 (computed)
+- Screen 14 slip: divided by 25, in volts: 0.0128 (computed)
+- Screen 15 reading, in amps: 30 (assumed)
+- Screen 15 spec percentage, in %: 1 (assumed)
+- Screen 15 spec digits: 3 (assumed)
+- Screen 15 display step, in amps: 0.1 (assumed)
+- Screen 15 window, in amps: 0.6 (computed)
+- Screen 15 window bottom, in amps: 29.4 (computed)
+- Screen 15 window top, in amps: 30.6 (computed)
+- Average-responding meter's scale factor: 1.11 (constant)
+- Divider supply, in volts: 24 (assumed)
+- Each divider resistor, in MΩ: 1 (assumed)
+- Meter on volts, input resistance, in MΩ: 10 (assumed)
+- Lower resistor beside the meter, in MΩ: 0.909 (computed)
+- Divider middle with the meter, in volts: 11.43 (computed)
+- Divider middle without the meter, in volts: 12 (computed)
+- Screen 16 window bottom, in volts: 11.35 (computed)
+- Screen 16 window top, in volts: 11.51 (computed)
+- Practice supply, in volts: 115 (assumed)
+- Practice spec percentage, in %: 1 (assumed)
+- Practice spec digits: 3 (assumed)
+- Practice percentage part, in volts: 1.15 (computed)
+- Practice digits part, in volts: 0.3 (computed)
+- Practice window, in volts: 1.45 (computed)
+- Practice window rounded up, in volts: 1.5 (computed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+A meter's reading comes with a window its maker promises. The true value at its terminals should lie inside it. That holds only while the meter is used as its spec card says. The window is a percentage of the reading plus a number of digits. Each digit is one step of the display. You have used this sum before. A 100.0 V reading at ±(2% + 2) allowed 97.8 V to 102.2 V.
+
+The percentage part grows and shrinks with the reading. The digits part stays fixed, because the display step belongs to the range, not the reading. Take an example meter rated ±(0.5% + 2) on its 600.0 V range. There, one step is 0.1 V. At 440.0 V the window is 2.2 V + 0.2 V = ±2.4 V. That is only 0.55% of the reading. At 2.0 V it is 0.01 V + 0.2 V = ±0.21 V. That is 10.5% of the reading, nearly all of it digits. The percentage alone would claim ±0.01 V. That is about a twentieth of the real window. On the 6.000 V range, one step is 0.001 V. The same 2 V then carries only ±0.012 V. So read on the lowest range that holds the reading. Always add both parts.
+
+An extra digit does not make a reading truer by itself. A finer step lets you see small changes. But the meter's own error can be far bigger than one step. Then the extra digit sits inside that error. It adds nothing to the accuracy. The promise also has conditions. It holds for a stated time after calibration, called its calibration period. It also holds only …
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Electrical performance tests for hand-held digital multimeters (https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf): "A common method used to specify the accuracy of hand-held digital multimeter is as follows: ±(percent of reading + number of digits)."
+[2] How do I calculate the accuracy of a multimeter? - Technical Support Knowledge Center Open (https://docs.keysight.com/kkbopen/how-do-i-calculate-the-accuracy-of-a-multimeter-577940567.html): "If the accuracy is worse than the measurement resolution, the resolution has no effect on the accuracy."
+[3] Troubleshooting Power Harmonics: Basic Troubleshooting Using Multimeters and Current Clamps | Fluke (https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics): "True-rms meters give correct readings for any wave shape within the instrument's crest factor and bandwidth specifications."
+[4] Troubleshooting Power Harmonics: Basic Troubleshooting Using Multimeters and Current Clamps | Fluke (https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics): "The vast majority of low-cost, portable meters are average responding. These instruments give correct readings for pure sine waves only and will typically read low by as much as 50 percent when confronted with a distorted current waveform."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

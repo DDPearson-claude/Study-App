@@ -1,0 +1,785 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 46rem; }
+  .caption { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; max-width: 36rem; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .fig svg { display: block; width: 100%; height: auto; max-width: 30rem; margin-inline: auto; }
+  .fig text { font-family: var(--k-font); }
+  .fig .mt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .fig .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .fig .lbm { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .fig .warnT { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .fig .box { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .mbox { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2; }
+  .fig .w { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .fig .lead { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }
+  .fig .clip { fill: var(--k-ink); }
+  .fig .track { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  .fig .tick { stroke: var(--k-muted); stroke-width: 1.2; }
+  .fig .rfill, .fig .ptr, .fig .vfill { fill: var(--k-accent2); }
+  .fig .ins { fill: var(--k-panel); stroke: var(--k-muted); stroke-width: 1.4; }
+  .fig .core { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .sheath { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 2.6; }
+  .fig .film { fill: var(--k-muted); }
+  .fig .band { fill: var(--k-strong); stroke: var(--k-ink); stroke-width: 1; }
+  .fig .board { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1.2; }
+  .fig .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .plate { stroke: var(--k-ink); stroke-width: 2.4; }
+  .fig .plate2 { stroke: var(--k-ink); stroke-width: 5; }
+  .fig .drv { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.8; }
+  .fig .drv.risk { stroke: var(--k-warn); stroke-width: 2.4; }
+  .fig .st { fill: none; stroke-linejoin: round; stroke-dasharray: 11 5; }
+  .fig .sw { stroke-width: 5; }
+  .fig .s-ins { stroke: var(--k-cat1); } .fig .h-ins { fill: var(--k-cat1); }
+  .fig .s-sur { stroke: var(--k-cat2); } .fig .h-sur { fill: var(--k-cat2); }
+  .fig .s-chg { stroke: var(--k-cat4); } .fig .h-chg { fill: var(--k-cat4); }
+  .fig .s-drv { stroke: var(--k-cat3); } .fig .h-drv { fill: var(--k-cat3); }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .firerow { display: flex; flex-wrap: wrap; gap: 10px; }
+  .firerow .k-btn { flex: 1 1 8rem; min-height: 48px; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="tasks"></div>
+    <div class="fig" id="fig"><svg id="sv" viewBox="0 0 340 318" width="100%" role="img" aria-label=""></svg></div>
+    <div class="k-readouts" id="outs"></div>
+    <div class="k-controls" id="controls"></div>
+    <div class="firerow" id="fire"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A picture, not to scale. The resistances, the drive and the cable's capacitance are example values.</p>
+
+<script>
+  // ================= the rule =================
+  // The tester shows its test voltage divided by every current that passes its meter, in the line
+  // lead. In MΩ and µA: volts ÷ MΩ gives µA, and volts ÷ µA gives MΩ. Unguarded, the surface
+  // current passes the meter; guarded, it lands on the band and goes back round the meter.
+  const SRC1 = 'https://www.megger.com/en/blog/Oct-2024/IRTblog2';
+  const SRC2 = 'https://www.megger.com/en-us/et-online/April-2019/The-importance-of-the-guard-terminal-in-insulation-testing';
+  const SRC3 = 'https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/faqs/inspection-and-testing-faqs';
+  const C_UF = 0.5;            // the cable's capacitance, µF (an example)
+  const R_DRIVE = 10;          // the drive's path, MΩ (an example)
+  const SURF = { clean: Infinity, light: 500, dirty: 50, vdirty: 5 };
+  const DIRTS = ['clean', 'light', 'dirty', 'vdirty'];
+  const VOLTS = [250, 500, 1000];
+  const surfR = (s) => (s.surf != null ? s.surf : SURF[s.dirt]);
+  const throughMeter = (s) => s.V / s.ins + (s.guard ? 0 : s.V / surfR(s)) + (s.drive ? s.V / R_DRIVE : 0);
+  // The charging current, a sketch timed for the eye: the cable's voltage closes on the test
+  // voltage as (1 − t/T)³, so its current, C × the rate of change, dies away smoothly. 500 V takes 3 s.
+  const TC = (e0) => 3 * Math.cbrt(Math.abs(e0) / 500);
+  const chgV = (c) => c.Vt - c.e0 * Math.pow(1 - c.t / c.T, 3);
+  const chgI = (c) => C_UF * 3 * c.e0 / c.T * Math.pow(1 - c.t / c.T, 2);   // µF × V/s = µA
+  // Left alone, the charge leaks away through every path across the cable: time constant C × R (µF × MΩ = s).
+  const tauOf = (s) => C_UF / (1 / s.ins + 1 / surfR(s) + (s.drive ? 1 / R_DRIVE : 0));
+  // After release the leak creeps on for five minutes while Dan watches; a still jumps 3 s of it.
+  const REL_RUN = 300, REL_Q = 3, DIS_T = 0.8;
+  const f3 = (v) => (v >= 99.95 ? String(Math.round(v)) : v >= 9.995 ? v.toFixed(1) : v.toFixed(2));
+  const whole = (v) => K.fmt(v, { decimals: Number.isInteger(v) ? 0 : 1 });
+  const el = (id) => document.getElementById(id);
+  const nb = (t) => String(t).replace(/(\d) (?=(?:V|A|µA|mA|MΩ|Ω|µF|µC|s)(?![A-Za-z]))/g, '$1 ');
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const OPT3 = ['The insulation is getting better', 'The cable is still charging', 'The dirt is drying out'];
+  const OPT7 = ['It falls', 'It stays at 500 MΩ', 'It rises'];
+  const OPT9 = ['Record 9.80 MΩ: the guard caught it', 'Test again at 1000 V', 'Disconnect the drive and test again'];
+  const OPTD = ['Unclip the leads: the test is over', 'Discharge the cable and check it reads zero', 'Wait a few seconds for it to leak away'];
+  const OPT12 = ['Across the dirty surface', 'In the cable\'s charging', 'In the insulation itself'];
+  const STEPS = [
+    { show: true, name: 'A source and a meter in one box', free: ['volts', 'ins'], cfg: { test: 'on' }, instant: true, dur: 4.6, script: [[1.2, 'volts', 1000]],
+      text: 'An *insulation tester* is a DC source and a very sensitive current meter in one box. It drives its test voltage between its line and earth terminals. It measures the current that flows and divides the voltage by it. Here 500 V sits across 500 MΩ of insulation. The current is 500 ÷ 500 MΩ = 1.0 µA, so it reads 500 MΩ. Move to 1000 V and the current doubles to 2.0 µA. The reading stays at 500 MΩ.',
+      read: 'At 500 V across 500 MΩ, the meter carries 1.0 µA and reads 500 MΩ. At 1000 V it carries 2.0 µA and still reads 500 MΩ.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A reading from a current', cfg: { test: 'on', ins: 100 }, pre: { insQ: true }, hide: ['reading'],
+      ans: 'r100', label: 'Reading', answer: 100, decimals: 0, unit: 'MΩ', want: '100 MΩ',
+      task: 'The tester drives 500 V. Once the reading settles, its meter carries 5 µA. What does it read?',
+      hint: 'Divide the voltage by the current, in amps.',
+      slips: [{ value: 2500, hint: 'That multiplies. Resistance is the voltage divided by the current.' },
+        { value: 0.1, hint: 'That reads 5 µA as 5 mA. Micro is a millionth, milli a thousandth.' }],
+      why: '500 ÷ 0.000005 A = 100,000,000 Ω, which is 100 MΩ.' },
+    { kind: 'typed', name: 'A capacitor at rest', cfg: { test: 'off' }, hide: ['meterCurrent', 'reading'],
+      ans: 'c0', label: 'Current', answer: 0, decimals: 0, unit: 'µA', want: '0 µA', right: 'Still there.',
+      task: 'A 0.5 µF cable charges up to 500 V. Then its voltage stops changing. What current flows into it now?',
+      hint: 'A capacitor\'s current is its capacitance times how fast its voltage changes.',
+      slips: [{ value: 250, hint: 'That is its charge in µC. Current depends on how fast the voltage changes.' }],
+      why: 'A capacitor\'s current is its capacitance times how fast its voltage changes. The voltage has stopped changing. So the current is 0.5 µF × 0 = 0 µA.' },
+    { show: true, name: 'The cable charges first', free: ['test'], cfg: { test: 'off' }, dur: 3.8, script: [[0.4, 'test']],
+      text: 'A cable is also a capacitor. The core and the sheath are its two plates. Press test and a *charging current* flows first. It dies away as the cable\'s voltage settles, because a capacitor passes no current once its voltage stops changing. While it flows, the meter carries extra current. So the reading starts low and climbs. Note the reading once it has settled. The slower climb over minutes is the one behind DAR and PI. Trending it belongs with maintenance and condition monitoring.',
+      read: 'Just after Test is pressed, the charging arrow is thick and the reading is low. As the arrow thins away, the reading climbs and settles at 500 MΩ.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Still climbing', cfg: { test: 'off' }, freeze: 2, hide: ['meterCurrent', 'reading'],
+      task: 'Two seconds after you press test on a long cable, the reading is still climbing. Why?',
+      opts: OPT3, want: OPT3[1], hint: 'Which current dies away just after Test?',
+      hints: { [OPT3[0]]: 'The insulation has not changed. So which current is still dying away?', [OPT3[2]]: 'Nothing on the surface changes in two seconds. So which current shrinks as the cable fills?' },
+      why: 'The charging current is still passing the meter. As it dies away, the meter carries less current. So the reading climbs.' },
+    { show: true, name: 'Dirt on the terminal board', free: ['dirt'], cfg: { test: 'on' }, dur: 3.2, script: [[0.6, 'dirt', 'dirty']],
+      text: 'Now dirty the terminal board. Damp and dust make a path across the insulation\'s surface, from the core to earth. Its current is *surface leakage*. It leaves the core by the same line lead. So it passes the meter too. Here the insulation is 500 MΩ and the dirty surface 50 MΩ. At 500 V they pass 1 µA and 10 µA. The meter carries 11 µA and reads 500 ÷ 11 = 45.5 MΩ. The insulation is sound. The reading is falsely low.',
+      read: 'Unguarded, the surface arrow runs through the meter. The meter carries 11.0 µA and reads 45.5 MΩ.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Two paths, one meter', cfg: { test: 'on', ins: 400, surf: 100, dirt: 'dirty' }, hide: ['meterCurrent', 'reading'],
+      ans: 'r80', label: 'Reading', answer: 80, decimals: 0, unit: 'MΩ', want: '80 MΩ',
+      task: 'At 500 V, unguarded, the insulation is 400 MΩ and a dirty surface is 100 MΩ. What does the tester read?',
+      hint: 'Find each path\'s current, add them, then divide the 500 V by the total.',
+      slips: [{ value: 500, hint: 'That adds the resistances. The two paths sit side by side. Their currents add, not their resistances.' },
+        { value: 400, hint: 'That is the insulation alone. The surface current passes the meter too.' },
+        { value: 100, hint: 'That is the surface alone. The current through the insulation passes the meter as well.' }],
+      why: '500 ÷ 400 MΩ = 1.25 µA and 500 ÷ 100 MΩ = 5 µA. The meter carries 6.25 µA. So it reads 500 ÷ 6.25 µA = 80 MΩ.' },
+    { show: true, name: 'The guard', free: ['guard', 'dirt'], cfg: { test: 'on', dirt: 'dirty' }, dur: 3.2, script: [[0.6, 'guard', true]],
+      text: 'Wind a bare wire band round the insulation, between the core and earth. Connect it to the *guard* terminal. The guard lead runs back to the source without passing the meter. Remember burden voltage? The meter drops almost nothing. So the band sits at almost the line terminal\'s voltage. Almost nothing crosses the strip between band and core. The surface current lands on the band and goes round the meter. The meter carries 1 µA again. It reads 500 MΩ, the insulation\'s own value.',
+      read: 'Guarded, the surface arrow lands on the band and runs round the meter. The meter carries 1.0 µA and reads 500 MΩ.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Dirtier, but guarded', cfg: { test: 'on', dirt: 'dirty', guard: true }, post: { dirt: 'vdirty' },
+      task: 'The guard is on. The dirt gets worse, and the surface path falls from 50 MΩ to 5 MΩ. What does the reading do?',
+      opts: OPT7, want: OPT7[1], hint: 'Follow the extra surface current. Does it reach the meter?',
+      hints: { [OPT7[0]]: 'The extra surface current lands on the band. Does it reach the meter?', [OPT7[2]]: 'The insulation has not changed, and the meter carries only its current.' },
+      why: 'All the surface current goes round the meter. So the meter still carries 1 µA and reads 500 MΩ. The Very dirty setting shows it.' },
+    { show: true, name: 'A drive left connected', free: ['drive', 'guard'], cfg: { test: 'on', dirt: 'dirty', guard: true, area: true }, dur: 3.2, script: [[0.6, 'drive', true]],
+      text: 'The guard only catches current that reaches its band. Leave a drive connected and its circuits make a path from line to earth. That current never crosses the surface. So it passes the meter, guard or not. Here the drive\'s path is 10 MΩ. It adds 50 µA. The meter carries 51 µA and reads 9.80 MΩ. The test voltage can also damage the drive. So surge protective devices and electronics come off before the test.',
+      read: 'With the drive connected and the guard on, the drive\'s 50 µA passes the meter. The reading falls to 9.80 MΩ and the drive is marked at risk.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'What next?', cfg: { test: 'on', dirt: 'dirty', guard: true, drive: true, area: true }, post: { drive: false },
+      task: 'A drive is still wired to the cable. The guard is on and the tester reads 9.80 MΩ. What do you do next?',
+      opts: OPT9, want: OPT9[2], hint: 'Where does the drive\'s current go?',
+      hints: { [OPT9[0]]: 'The drive\'s current never reaches the band. So where does it go?', [OPT9[1]]: 'A higher voltage puts the drive at more risk. Its path is still there.' },
+      why: 'The drive\'s path passes the meter. The test can also damage it. Take it off, then test the cable alone.' },
+    { show: true, name: 'The charge left behind', free: ['test'], cfg: { test: 'on' }, dur: 3.6, script: [[0.6, 'release']],
+      text: 'Release test and the source stops. The cable stays charged, because a capacitor keeps its voltage. Its charge is its capacitance times its voltage. Here a 0.5 µF cable tested at 500 V holds 0.5 µF × 500 V = 250 µC. On its own, that charge can only leak away through 500 MΩ of insulation. That takes minutes. So drain it before you touch the cable. Discharge does that here, and the bar falls to zero.',
+      read: 'After Test is released, the voltage bar stays near 500 V and falls slowly. Discharge drains it to zero.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'The test is done', cfg: { test: 'held' }, drain: true,
+      task: 'The test is done and the reading is noted. The cable is still charged to 500 V. What do you do before you touch it?',
+      opts: OPTD, want: OPTD[1], hint: 'Where is the cable\'s charge now?',
+      hints: { [OPTD[0]]: 'The source has stopped, but the cable still holds its charge. Where would it go?', [OPTD[2]]: 'Through 500 MΩ of insulation it takes minutes, not seconds.' },
+      why: 'The cable keeps its charge after the source stops. It leaks away only slowly through the insulation. So drain it, and check it reads zero before anyone touches it.' },
+    { kind: 'typed', name: 'Find the surface path', cfg: { test: 'on', V: 1000, ins: 1000, dirt: 'dirty' }, pre: { insQ: true, surfQ: true }, hide: ['reading'],
+      ans: 's50', label: 'Surface path', answer: 50, decimals: 0, unit: 'MΩ', want: '50 MΩ',
+      task: 'At 1000 V on a dirty terminal board, settled, the meter carries 21 µA unguarded and 1 µA guarded. What is the surface path\'s resistance?',
+      hint: 'The surface carries the difference between the two currents.',
+      slips: [{ value: 47.6, hint: 'That is the unguarded reading. Take the guarded current away first, then divide.' },
+        { value: 1000, hint: 'That is the insulation. It comes from the guarded current, which never crosses the surface.' }],
+      why: 'The surface carries 21 − 1 = 20 µA. So it is 1000 ÷ 20 µA = 50 MΩ.' },
+    { kind: 'pick', name: 'Where is the low resistance?', cfg: { test: 'on', ins: 2, guard: true, dirt: 'light' }, pre: { insQ: true, surfQ: true },
+      task: 'The drive is off and the far end is clean. The readings have settled. Guarded and unguarded, the tester reads 2.0 MΩ. Where is the low resistance?',
+      opts: OPT12, want: OPT12[2], hint: 'What did the guard take away?',
+      hints: { [OPT12[0]]: 'Once guarded, a surface path would have gone round the meter. That would lift the reading.', [OPT12[1]]: 'The readings have settled, so the charging current has died away.' },
+      why: 'The guard took almost nothing away, so the surface here is not the path. The far end is clean too. So the current is through the insulation itself. Cleaning the board will not fix it.' },
+  ];
+  const FINISH = 'An insulation tester drives its own DC voltage and shows that voltage divided by the current through its meter. Every path through the meter counts. Let the *charging current* die away before you read. A dirty surface makes sound insulation read falsely low. The *guard* takes that surface current round the meter. It cannot catch a drive left connected, so take equipment off first. Then discharge the cable. Next: oscilloscopes, and seeing the wave safely.';
+
+  // ================= the settings a screen shows =================
+  const CTLK = ['volts', 'ins', 'dirt', 'guard', 'drive'];
+  function stateOf(p) {
+    const i = K.clamp(Math.round(+p.step) || 0, 0, STEPS.length - 1), d = STEPS[i], fr = d.free || [], c = d.cfg;
+    const has = (k) => fr.indexOf(k) >= 0;
+    const s = { i: i, V: c.V || 500, ins: c.ins || 500, dirt: c.dirt || 'clean', surf: c.surf != null ? c.surf : null, guard: !!c.guard, drive: !!c.drive, area: !!c.area, insQ: false, surfQ: false };
+    if (has('volts') && VOLTS.indexOf(+p.volts) >= 0) s.V = +p.volts;
+    if (has('ins') && +p.ins >= 1 && +p.ins <= 1000) s.ins = +p.ins;
+    if (has('dirt') && DIRTS.indexOf(p.dirt) >= 0) { s.dirt = p.dirt; s.surf = null; }
+    if (has('guard')) s.guard = !!p.guard;
+    if (has('drive')) s.drive = !!p.drive;
+    return s;
+  }
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '';
+  // T: time on this screen. R: since a puzzle was solved. flowT: the arrows' dashes.
+  let T = 0, tEnd = 0, R = 1, flowT = 0, nextEv = 0, demoLive = false, touched = false;
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const nowS = () => {
+    const s = stateOf(K.params()), d = STEPS[s.i], sol = solved(S[s.i]);
+    if (d.pre && !sol) Object.assign(s, d.pre);
+    if (d.post && sol) Object.assign(s, d.post);
+    return s;
+  };
+  function hid(i, key) { const d = STEPS[i]; return !d.show && !!d.hide && d.hide.indexOf(key) >= 0 && !solved(S[i]); }
+
+  // The tester: source on or off, the cable's voltage, a charge in progress, the slow leak after
+  // release (run for a few seconds), and a discharge.
+  // freeze: a puzzle that holds a charge partway (the source on, its charging current still flowing)
+  // until it is solved. held: the source off with the cable still charged, drained once solved.
+  let TS = { on: false, Vc: 0, Vt: 500, chg: null, relT: REL_RUN, dis: null, hold: false };
+  function initTS(i) {
+    const d = STEPS[i], s = nowS(), sol = solved(S[i]), on = d.cfg.test === 'on' || (!!d.freeze && sol);
+    TS = { on: on, Vc: on ? s.V : 0, Vt: s.V, chg: null, relT: REL_RUN, dis: null, hold: false };
+    if (d.freeze && !sol) { TS.on = true; TS.chg = { t: d.freeze, e0: s.V, Vt: s.V, T: TC(s.V) }; TS.Vc = chgV(TS.chg); TS.hold = true; }
+    if (d.cfg.test === 'held') TS.Vc = sol ? 0 : s.V;
+  }
+  function startCharge(Vt) {
+    const e0 = Vt - TS.Vc;
+    TS.Vt = Vt;
+    if (Math.abs(e0) < 0.5) { TS.Vc = Vt; TS.chg = null; return; }
+    TS.chg = { t: 0, e0: e0, Vt: Vt, T: TC(e0) };
+    if (quiet()) { TS.Vc = Vt; TS.chg = null; }
+  }
+  function pressTest() {
+    if (TS.on) { TS.on = false; TS.chg = null; TS.dis = null; TS.relT = 0; if (quiet()) finishDyn(); }
+    else { TS.on = true; TS.dis = null; TS.relT = REL_RUN; startCharge(nowS().V); }
+  }
+  function discharge() {
+    if (TS.on || TS.Vc < 0.5) return;
+    TS.dis = { t: 0, v0: TS.Vc }; TS.relT = REL_RUN;
+    if (quiet()) { TS.Vc = 0; TS.dis = null; }
+  }
+  function advance(dt) {
+    if (TS.on && TS.chg) {
+      if (TS.hold) return;
+      TS.chg.t += dt;
+      if (TS.chg.t >= TS.chg.T) { TS.Vc = TS.chg.Vt; TS.chg = null; } else TS.Vc = chgV(TS.chg);
+    } else if (!TS.on && TS.dis) {
+      TS.dis.t += dt;
+      const u = Math.min(1, TS.dis.t / DIS_T);
+      TS.Vc = TS.dis.v0 * (1 - K.ease(u));
+      if (u >= 1) { TS.Vc = 0; TS.dis = null; }
+    } else if (!TS.on && TS.relT < REL_RUN) {
+      const h = Math.min(dt, REL_RUN - TS.relT);
+      TS.relT += h;
+      TS.Vc *= Math.exp(-h / tauOf(nowS()));
+    }
+  }
+  function finishDyn() {
+    if (TS.chg && !TS.hold) { TS.Vc = TS.chg.Vt; TS.chg = null; }
+    if (TS.dis) { TS.Vc = 0; TS.dis = null; }
+    if (!TS.on && TS.relT < REL_RUN) { TS.Vc *= Math.exp(-Math.min(REL_Q, REL_RUN - TS.relT) / tauOf(nowS())); TS.relT = REL_RUN; }
+  }
+  // What is drawn eases toward the settings: the surface and drive paths, the guard, the dirt film.
+  const D = { gs: 0, gd: 0, guard: 0, film: 0 };
+  const EPS = { gs: 1e-6, gd: 1e-6, guard: 0.002, film: 0.002 };
+  const filmA = (r) => (isFinite(r) ? K.clamp(0.3 + 0.3 * Math.log10(500 / r), 0.2, 0.9) : 0);
+  function targets() { const s = nowS(), r = surfR(s); return { gs: isFinite(r) ? 1 / r : 0, gd: s.drive ? 1 / R_DRIVE : 0, guard: s.guard ? 1 : 0, film: filmA(r) }; }
+  function approach(dt) {
+    const t = targets(), a = 1 - Math.exp(-dt * 8);
+    Object.keys(D).forEach((k) => { D[k] += (t[k] - D[k]) * a; if (Math.abs(t[k] - D[k]) < EPS[k]) D[k] = t[k]; });
+  }
+  function settled() { const t = targets(); return Object.keys(D).every((k) => D[k] === t[k]); }
+  function snapDisp() { Object.assign(D, targets()); }
+  // The currents now, in µA, from the cable's voltage.
+  function flows(s) {
+    const on = TS.on, Vc = TS.Vc;
+    const ins = on ? Vc / s.ins : 0, sur = on ? Vc * D.gs : 0, drv = on ? Vc * D.gd : 0;
+    const chg = on && TS.chg ? Math.max(0, chgI(TS.chg)) : 0;
+    const surU = sur * (1 - D.guard), surG = sur * D.guard, meter = ins + surU + drv + chg;
+    return { on: on, Vc: Vc, ins: ins, sur: sur, surU: surU, surG: surG, drv: drv, chg: chg, meter: meter, rd: on && meter > 1e-9 ? s.V / meter : null };
+  }
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = nb(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const TASKS = STEPS.map((d) => { const p = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(p, d.show ? d.text : d.task); el('tasks').appendChild(p); return p; });
+  const WHYS = STEPS.map((d) => { const w = K.el('div', { class: 'note why' }); write(w, d.show ? '' : d.why); w.hidden = true; el('whys').appendChild(w); return w; });
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const voltsCtl = K.choice({ id: 'volts', label: 'Test voltage', options: VOLTS.map((v) => ({ value: v, label: nb(v + ' V') })), value: 500, into: '#controls' });
+  const insCtl = K.control({ id: 'ins', label: 'Insulation', min: 1, max: 1000, log: true, value: 500, unit: 'MΩ', snap: [1, 2, 100, 400, 500, 1000], into: '#controls' });
+  const dirtCtl = K.choice({ id: 'dirt', label: 'Dirt', options: [{ value: 'clean', label: 'Clean' }, { value: 'light', label: 'Light' }, { value: 'dirty', label: 'Dirty' }, { value: 'vdirty', label: 'Very dirty' }], value: 'clean', into: '#controls' });
+  const guardCtl = K.toggle({ id: 'guard', label: 'Guard', value: false, into: '#controls' });
+  const driveCtl = K.toggle({ id: 'drive', label: 'Drive connected', value: false, into: '#controls' });
+  const CTL = { volts: voltsCtl, ins: insCtl, dirt: dirtCtl, guard: guardCtl, drive: driveCtl };
+
+  const rI = K.readout({ id: 'meterCurrent', label: 'Current through the meter', unit: 'µA', decimals: 1, into: '#outs' });
+  const rR = K.readout({ id: 'reading', label: 'Reading', unit: 'MΩ', fmt: (v) => f3(v) + ' MΩ', into: '#outs' });
+  const RO_ = { meterCurrent: rI, reading: rR };
+
+  const freeHas = (k) => (STEPS[at()].free || []).indexOf(k) >= 0;
+  const testBtn = K.button({ label: 'Test', into: '#fire', press: () => {
+    if (finished || !freeHas('test')) return;
+    demoLive = false; tEnd = Math.min(tEnd, T); touched = true;
+    pressTest();
+  } });
+  K.button({ label: 'Discharge', secondary: true, into: '#fire', press: () => {
+    if (finished || !freeHas('test')) return;
+    demoLive = false; tEnd = Math.min(tEnd, T); touched = true;
+    discharge();
+  } });
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.label, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; R = 0; }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); R = 0; }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1;
+    else { R = 0; if (d.freeze) TS.hold = false; if (d.drain) discharge(); }
+  } });
+  const checkBtnEl = () => el('acts').firstElementChild;
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    anim.pause(); T = 0; tEnd = d.dur; nextEv = 0; demoLive = true; flowT = 0; touched = false;
+    resetControls(d); initTS(at()); snapDisp();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    if (!finished) return;
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs every demonstration, charge and change =================
+  const anim = K.anim({ button: false, label: 'The currents', step: (dt) => {
+    if (finished) return false;
+    dt = Math.min(dt, 0.1);
+    T += dt; R += dt; flowT += dt;
+    runScript();
+    advance(dt);
+    approach(dt);
+    render(at());
+    return busy();
+  } });
+  const busy = () => T < tEnd || R < 0.7 || (!!TS.chg && !TS.hold) || !!TS.dis || (!TS.on && TS.relT < REL_RUN) || !settled();
+  function kick() {
+    if (quiet()) { finishDemo(); finishDyn(); snapDisp(); R = Math.max(R, 1); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  function resetControls(d) {
+    const c = d.cfg;
+    voltsCtl.set(c.V || 500, true); insCtl.set(c.ins || 500, true); dirtCtl.set(c.dirt || 'clean', true);
+    guardCtl.set(!!c.guard, true); driveCtl.set(!!c.drive, true);
+    lastSig = sigOf(K.params());
+  }
+  const sigOf = (p) => { const fr = STEPS[at()].free || []; return CTLK.filter((k) => fr.indexOf(k) >= 0).map((k) => k + '=' + p[k]).join('|'); };
+  function applyEv(e) {
+    if (e[1] === 'test') { if (!TS.on) pressTest(); }
+    else if (e[1] === 'release') { if (TS.on) pressTest(); }
+    else CTL[e[1]].set(e[2], true);
+  }
+  function runScript() {
+    const d = STEPS[at()];
+    if (!demoLive || !d.script) return;
+    let moved = false;
+    while (nextEv < d.script.length && T >= d.script[nextEv][0]) { applyEv(d.script[nextEv++]); moved = true; }
+    if (moved) { lastSig = sigOf(K.params()); K.refresh(); }
+  }
+  // Jump to the end of the demonstration (reduced motion, the self-test, the read-through's still).
+  function finishDemo() {
+    const d = STEPS[at()];
+    T = Math.max(T, tEnd); R = Math.max(R, 1);
+    const live = demoLive;
+    demoLive = false;
+    if (live && d.script && nextEv < d.script.length) {
+      while (nextEv < d.script.length) applyEv(d.script[nextEv++]);
+      lastSig = sigOf(K.params());
+      K.refresh();
+    }
+  }
+  // Dan's own move on a screen with controls ends its demonstration.
+  function noticeUser(p) {
+    const sg = sigOf(p);
+    if (sg === lastSig) return;
+    lastSig = sg;
+    const d = STEPS[at()];
+    if (!d.show || !d.free) return;
+    demoLive = false; tEnd = Math.min(tEnd, T); touched = true;
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    anim.pause(); T = 0; R = 1; flowT = 0; nextEv = 0; demoLive = !!d.show; touched = false; tEnd = d.show ? d.dur : 0;
+    enter('stepbox');
+    resetControls(d);
+    initTS(i);
+    snapDisp();
+    K.refresh();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const i = at(), d = STEPS[i];
+    anim.pause();
+    resetControls(d); initTS(i);
+    nextEv = 0; demoLive = true; T = 0; tEnd = d.dur || 0;
+    finishDemo(); finishDyn(); snapDisp(); R = Math.max(R, 1);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing =================
+  const svg = el('sv');
+  const gBack = K.svg('g', {}), gMid = K.svg('g', {}), gTop = K.svg('g', {});
+  svg.appendChild(gBack); svg.appendChild(gMid); svg.appendChild(gTop);
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function add(parent, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }
+  let vbH = 0;
+  function setVB(h) { if (h !== vbH) { vbH = h; svg.setAttribute('viewBox', '0 0 340 ' + h); } }
+  const LOGX = (r) => 86 + 36.667 * Math.log10(K.clamp(r, 1, 1000));   // the meter's scale, 1 to 1000 MΩ
+  const wOf = (I) => (I > 0.02 ? Math.min(7.5, 1.5 + 1.6 * Math.cbrt(I)) : 0);   // thicker for more current
+  // The lanes each current keeps: along the top of the tester, up the line lead and through the
+  // meter, down the earth lead, and along the cable.
+  const LY = { drv: 13, chg: 22, ins: 31, sur: 40 }, LX = { drv: 24, chg: 33, ins: 42, sur: 51 };
+  const EX = { sur: 299, ins: 308, chg: 317, drv: 326 }, CY = { sur: 182, ins: 196, chg: 226 };
+  const GX = 220, DY = 296, SX = 262;
+  const loop = (k, cy) => [[SX, LY[k]], [EX[k], LY[k]], [EX[k], cy], [LX[k], cy], [LX[k], LY[k]], [SX, LY[k]]];
+  const SUR_ALL = [[GX, LY.sur], [SX, LY.sur], [EX.sur, LY.sur], [EX.sur, CY.sur], [GX, CY.sur]];
+  const SUR_U = [[GX, CY.sur], [LX.sur, CY.sur], [LX.sur, LY.sur], [GX, LY.sur]];
+  const SUR_G = [[GX, CY.sur], [GX, LY.sur]];
+  function strand(pts, kind, I) {
+    const w = wOf(I);
+    if (!w) return;
+    add(gMid, 'path', { class: 'st s-' + kind, d: 'M' + pts.map((q) => q[0] + ' ' + q[1]).join('L'), 'stroke-width': r1(w), 'stroke-dashoffset': r1(-(flowT * 22) % 16) });
+  }
+  function head(x, y, dir, kind, I) {
+    const w = wOf(I);
+    if (!w) return;
+    const L = r1((w + 5) / 2), h = r1(w / 2 + 1.8);
+    const d = dir === 'u' ? 'M' + x + ' ' + (y - L) + 'L' + (x + h) + ' ' + (y + L) + 'L' + (x - h) + ' ' + (y + L)
+      : dir === 'd' ? 'M' + x + ' ' + (y + L) + 'L' + (x + h) + ' ' + (y - L) + 'L' + (x - h) + ' ' + (y - L)
+      : dir === 'l' ? 'M' + (x - L) + ' ' + y + 'L' + (x + L) + ' ' + (y - h) + 'L' + (x + L) + ' ' + (y + h)
+      : 'M' + (x + L) + ' ' + y + 'L' + (x - L) + ' ' + (y - h) + 'L' + (x - L) + ' ' + (y + h);
+    add(gMid, 'path', { class: 'h-' + kind, d: r1d(d) + 'Z' });
+  }
+  const r1d = (d) => d.replace(/-?\d+\.\d+/g, (m) => String(r1(+m)));
+
+  function draw(s, y, i) {
+    const VY = s.area ? 348 : 284, KY = VY + 24;
+    setVB(KY + 10);
+    const hideR = hid(i, 'reading'), r = surfR(s);
+    // The tester, with its meter in the line lead and its DC source.
+    add(gBack, 'rect', { class: 'box', x: 6, y: 2, width: 328, height: 120, rx: 10 });
+    add(gBack, 'rect', { class: 'mbox', x: 16, y: 54, width: 44, height: 44, rx: 6 });
+    add(gBack, 'text', { class: 'lb', x: 66, y: 66 }, 'meter');
+    add(gBack, 'text', { class: 'mt', x: 200, y: 66, 'text-anchor': 'end' }, hideR ? 'reading ?' : 'reading, MΩ');
+    add(gBack, 'rect', { class: 'track', x: 86, y: 77, width: 110, height: 6, rx: 2 });
+    [1, 10, 100, 1000].forEach((v) => {
+      const x = r1(LOGX(v));
+      add(gBack, 'line', { class: 'tick', x1: x, y1: 83, x2: x, y2: 87 });
+      add(gBack, 'text', { class: 'mt', x: x, y: 100, 'text-anchor': 'middle' }, String(v));
+    });
+    if (y.rd != null && !hideR) {
+      const x = r1(LOGX(y.rd));
+      add(gBack, 'rect', { class: 'rfill', x: 86, y: 77, width: r1(Math.max(0, x - 86)), height: 6, rx: 2 });
+      add(gBack, 'path', { class: 'ptr', d: 'M' + x + ' 77L' + r1(x - 5) + ' 70L' + r1(x + 5) + ' 70Z' });
+    }
+    add(gBack, 'path', { class: 'w', d: 'M38 122V26H312V122M' + GX + ' 122V26' });
+    [38, GX, 312].forEach((x) => add(gBack, 'rect', { class: 'clip', x: x - 5, y: 119, width: 10, height: 6, rx: 1 }));
+    add(gBack, 'text', { class: 'lb', x: 60, y: 117 }, 'line');
+    add(gBack, 'text', { class: 'lb', x: 212, y: 117, 'text-anchor': 'end' }, 'guard');
+    add(gBack, 'text', { class: 'lb', x: 290, y: 117, 'text-anchor': 'end' }, 'earth');
+    // The cable end on its terminal board: core, insulation, earthed sheath, and any dirt.
+    add(gBack, 'rect', { class: 'board', x: 6, y: 242, width: 328, height: 18, rx: 3 });
+    add(gBack, 'text', { class: 'lb', x: 175, y: 255, 'text-anchor': 'middle' }, 'terminal board');
+    add(gBack, 'rect', { class: 'ins', x: 72, y: 184, width: 262, height: 52 });
+    add(gBack, 'rect', { class: 'core', x: 8, y: 186, width: 64, height: 46, rx: 3 });
+    add(gBack, 'rect', { class: 'sheath', x: 262, y: 180, width: 72, height: 60, rx: 3 });
+    if (D.film > 0.01) add(gBack, 'rect', { class: 'film', x: 72, y: 177, width: 190, height: 10, rx: 3, 'fill-opacity': r1(D.film * 100) / 100 });
+    add(gBack, 'line', { class: 'lead', x1: 38, y1: 125, x2: 38, y2: 184 });
+    add(gBack, 'line', { class: 'lead', x1: 312, y1: 125, x2: 312, y2: 178 });
+    add(gBack, 'rect', { class: 'clip', x: 32, y: 181, width: 12, height: 7, rx: 2 });
+    add(gBack, 'rect', { class: 'clip', x: 306, y: 175, width: 12, height: 7, rx: 2 });
+    if (D.guard > 0.01) {
+      const g = add(gBack, 'g', {});
+      add(g, 'line', { class: 'lead', x1: GX, y1: 125, x2: GX, y2: 174 });
+      add(g, 'rect', { class: 'band', x: GX - 4, y: 174, width: 8, height: 66, rx: 2 });
+      add(g, 'text', { class: 'lb', x: 230, y: 170 }, 'band');
+      K.fade(g, D.guard, 0);
+    }
+    // A drive, wired across the core and earth.
+    if (s.area) {
+      const live = D.gd > 0.05;
+      add(gBack, 'path', { class: 'w', d: 'M232 ' + DY + 'H' + EX.drv + 'V240' });
+      add(gBack, 'path', { class: 'w', d: live ? 'M118 ' + DY + 'H' + LX.drv + 'V232' : 'M118 ' + DY + 'H62' });
+      add(gTop, 'rect', { class: 'drv' + (live ? ' risk' : ''), x: 118, y: 270, width: 114, height: 56, rx: 6 });
+      add(gTop, 'text', { class: 'lb', x: 175, y: 287, 'text-anchor': 'middle' }, 'drive');
+      add(gTop, 'text', { class: 'mt', x: 175, y: 303, 'text-anchor': 'middle' }, nb('10 MΩ'));
+      add(gTop, 'text', { class: live ? 'warnT' : 'mt', x: 175, y: 319, 'text-anchor': 'middle' }, live ? 'at risk' : 'disconnected');
+    }
+    // The currents, each as thick as its current, each with its arrows.
+    if (y.on) {
+      strand(loop('drv', DY), 'drv', y.drv); strand(loop('chg', CY.chg), 'chg', y.chg); strand(loop('ins', CY.ins), 'ins', y.ins);
+      strand(SUR_ALL, 'sur', y.sur); strand(SUR_U, 'sur', y.surU); strand(SUR_G, 'sur', y.surG);
+      head(LX.drv, 132, 'u', 'drv', y.drv); head(EX.drv, 132, 'd', 'drv', y.drv); head(76, DY, 'l', 'drv', y.drv); head(280, DY, 'l', 'drv', y.drv); head(110, LY.drv, 'r', 'drv', y.drv);
+      head(LX.chg, 142, 'u', 'chg', y.chg); head(EX.chg, 142, 'd', 'chg', y.chg); head(150, CY.chg, 'l', 'chg', y.chg); head(122, LY.chg, 'r', 'chg', y.chg);
+      head(LX.ins, 152, 'u', 'ins', y.ins); head(EX.ins, 152, 'd', 'ins', y.ins); head(150, CY.ins, 'l', 'ins', y.ins); head(134, LY.ins, 'r', 'ins', y.ins);
+      head(EX.sur, 162, 'd', 'sur', y.sur); head(248, CY.sur, 'l', 'sur', y.sur); head(234, LY.sur, 'r', 'sur', y.sur);
+      head(LX.sur, 162, 'u', 'sur', y.surU); head(140, CY.sur, 'l', 'sur', y.surU); head(146, LY.sur, 'r', 'sur', y.surU);
+      head(GX, 152, 'u', 'sur', y.surG);
+    }
+    // The source sits over its lanes: they pass through it.
+    add(gTop, 'rect', { class: 'src', x: 244, y: 4, width: 36, height: 44, rx: 4 });
+    add(gTop, 'line', { class: 'plate2', x1: 257, y1: 19, x2: 257, y2: 33 });
+    add(gTop, 'line', { class: 'plate', x1: 267, y1: 13, x2: 267, y2: 39 });
+    add(gTop, 'text', { class: 'lb', x: 262, y: 64, 'text-anchor': 'middle' }, 'DC source');
+    add(gTop, 'text', { class: 'lbm', x: 262, y: 80, 'text-anchor': 'middle' }, nb(s.V + ' V'));
+    // Labels on the cable.
+    add(gTop, 'text', { class: 'lb', x: 40, y: 215 }, 'core');
+    add(gTop, 'text', { class: 'lb', x: 265, y: 215 }, 'sheath');
+    add(gTop, 'text', { class: 'lb', x: 80, y: 215 }, s.insQ ? 'insulation ?' : nb('insulation ' + f3(s.ins) + ' MΩ'));
+    let st, sa;
+    if (s.surfQ) { st = 'surface ?'; sa = 1; }
+    else if (!isFinite(r)) { st = 'clean surface'; sa = 1 - K.clamp(D.film / 0.3, 0, 1); }
+    else { st = nb('surface ' + f3(r) + ' MΩ'); sa = K.clamp(D.film / filmA(r), 0, 1); }
+    K.fade(add(gTop, 'text', { class: 'lb', x: 150, y: 170, 'text-anchor': 'middle' }, st), sa, 0);
+    // The cable's voltage, and the key.
+    add(gTop, 'text', { class: 'lb', x: 8, y: VY }, 'cable voltage');
+    add(gTop, 'rect', { class: 'track', x: 108, y: VY - 10, width: 156, height: 9, rx: 2 });
+    if (TS.Vc > 0.5) add(gTop, 'rect', { class: 'vfill', x: 108, y: VY - 10, width: r1(156 * Math.min(1, TS.Vc / 1000)), height: 9, rx: 2 });
+    add(gTop, 'text', { class: 'lb', x: 272, y: VY }, nb(Math.round(TS.Vc) + ' V'));
+    [['ins', 'insulation', 8], ['sur', 'surface', 104], ['chg', 'charging', 186]].concat(s.area ? [['drv', 'drive', 272]] : []).forEach((k) => {
+      add(gTop, 'line', { class: 'sw s-' + k[0], x1: k[2], y1: KY - 4, x2: k[2] + 16, y2: KY - 4 });
+      add(gTop, 'text', { class: 'lb', x: k[2] + 21, y: KY }, k[1]);
+    });
+    svg.setAttribute('aria-label', ariaNow(s, y));
+  }
+
+  function ariaNow(s, y) {
+    const r = surfR(s);
+    let t = 'An insulation tester sits above a cable end on a terminal board. Its line lead clips to the core and its earth lead to the sheath. ';
+    t += s.guard ? 'Its guard lead clips to a bare band wound round the insulation. ' : 'Its guard terminal is not connected. ';
+    t += isFinite(r) ? 'A film of dirt lies across the insulation\'s surface. ' : 'The insulation\'s surface is clean. ';
+    if (s.area) t += s.drive ? 'A drive is connected across the core and earth, marked at risk. ' : 'A drive sits below, disconnected. ';
+    if (y.on) {
+      const parts = ['through the insulation'];
+      if (y.chg > 0.05) parts.push('into the charging cable');
+      if (isFinite(r)) parts.push(s.guard ? 'across the dirt onto the band and back along the guard lead, round the meter' : 'across the dirt and up the line lead, through the meter');
+      if (s.drive) parts.push('through the drive and the meter');
+      t += 'Current arrows flow ' + parts.join(', ') + '. ';
+    } else t += y.Vc > 0.5 ? 'The source is off and the cable is still charged. ' : 'The source is off. ';
+    return t + 'A bar shows the cable\'s voltage, and the meter\'s scale shows the reading.';
+  }
+
+  // ================= what is on screen, in words =================
+  function sayNow(s, y) {
+    if (!y.on) {
+      if (TS.dis) return 'Discharge drains the cable\'s charge away through the tester.';
+      if (y.Vc < 0.5) return 'The tester is off, and the cable holds no charge.';
+      return 'The source has stopped, but the cable is still charged to ' + Math.round(y.Vc) + ' V. That charge can only leak away slowly, through the insulation.';
+    }
+    if (y.chg > 0.05) return 'The cable is still charging. Its charging current passes the meter too, so the reading is low. It climbs as that current dies away.';
+    const tail = ' The meter carries ' + K.fmt(y.meter, { decimals: 1 }) + ' µA and reads ' + f3(y.rd) + ' MΩ.', r = surfR(s);
+    if (s.drive) return 'The drive\'s ' + whole(s.V / R_DRIVE) + ' µA passes the meter, guard or not.' + tail;
+    if (isFinite(r) && !s.guard) return 'Unguarded, the surface current runs through the meter too.' + tail + ' The insulation alone is ' + f3(s.ins) + ' MΩ.';
+    if (isFinite(r)) return 'Guarded, the surface current lands on the band and goes round the meter.' + tail + ' That is the insulation\'s own value.';
+    return 'Only the current through the insulation passes the meter.' + tail;
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i, s, y) {
+    const d = STEPS[i], st = S[i], sol = solved(st), fr = d.free || [];
+    const has = (k) => fr.indexOf(k) >= 0;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((t, k) => { t.hidden = k !== i; });
+    CTLK.forEach((k) => { CTL[k].el.hidden = !has(k); });
+    el('controls').hidden = finished || !CTLK.some(has);
+    el('fire').hidden = finished || !has('test');
+    setL(testBtn, TS.on ? 'Release' : 'Test');
+    replayBtn.el.hidden = !d.show || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const say = el('say'), sayText = (d.show ? touched : sol) ? sayNow(s, y) : '';
+    say.textContent = nb(sayText); say.hidden = !sayText;
+    // The two readouts: "?" while a puzzle asks for them.
+    rI.set(hid(i, 'meterCurrent') ? '?' : y.meter);
+    rR.set(hid(i, 'reading') ? '?' : y.rd == null ? '—' : y.rd);
+    Object.keys(RO_).forEach((k) => {
+      const a = !d.show && sol && d.hide && d.hide.indexOf(k) >= 0 && !quiet() ? K.arrive(R, 0, 0.6) : 1;
+      K.fade(RO_[k].el, a, 0);
+    });
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, nb(opts[k]));
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtnEl().hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = d.right || 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    WHYS.forEach((w, k) => { w.hidden = k !== i || !!STEPS[k].show || !S[k].why; });
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) {
+    const s = nowS(), y = flows(s);
+    layout(i, s, y);
+    if (finished) return;
+    gBack.textContent = ''; gMid.textContent = ''; gTop.textContent = '';
+    draw(s, y, i);
+  }
+
+  // The pure model: the screen and its settings -> the settled current through the meter, the
+  // reading (test voltage ÷ that current), and the current through the insulation alone.
+  K.model((p) => { const s = stateOf(p), I = throughMeter(s); return { meterCurrent: I, reading: s.V / I, insCurrent: s.V / s.ins }; });
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); return; }
+    noticeUser(p);
+    const s = nowS();
+    if (TS.on && s.V !== TS.Vt) { if (STEPS[i].instant) { TS.Vt = TS.Vc = s.V; TS.chg = null; } else startCharge(s.V); }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    kick();
+    render(i);
+  });
+
+  // ================= known answers, worked out by hand =================
+  const atS = (i, o) => K.at(Object.assign({ step: i }, o || {}));
+  const readingAt = (t) => { const c = { t: Math.min(t, 3), e0: 500, Vt: 500, T: TC(500) }; return t >= 3 ? 500 : 500 / (chgV(c) / 500 + chgI(c)); };
+  K.check('At 500 V across 500 MΩ the meter carries 1 µA and reads 500 MΩ; at 1000 V it carries 2 µA and still reads 500 MΩ', () => {
+    const a = atS(0, { volts: 500 }), b = atS(0, { volts: 1000 });
+    return K.near(a.meterCurrent, 1, 1e-9) && K.near(a.reading, 500, 1e-6) && K.near(b.meterCurrent, 2, 1e-9) && K.near(b.reading, 500, 1e-6);
+  });
+  K.check('Dirty and unguarded the meter carries 1 + 10 = 11 µA and reads 500 ÷ 11 = 45.5 MΩ; guarded it carries 1 µA and reads 500 MΩ', () => {
+    const u = atS(7, { guard: false, dirt: 'dirty' }), g = atS(7, { guard: true, dirt: 'dirty' });
+    return K.near(u.meterCurrent, 11, 1e-9) && f3(u.reading) === '45.5' && K.near(g.meterCurrent, 1, 1e-9) && K.near(g.reading, 500, 1e-6);
+  });
+  K.check('Guarded, the dirt changes nothing: Clean, Light, Dirty and Very dirty all read 500 MΩ', () =>
+    DIRTS.every((d) => K.near(atS(7, { guard: true, dirt: d }).reading, 500, 1e-6)));
+  K.check('A 10 MΩ drive adds 50 µA, guard or not: guarded, the meter carries 51 µA and reads 9.80 MΩ', () => {
+    const g = atS(9, { drive: true, guard: true }), u = atS(9, { drive: true, guard: false });
+    return K.near(g.meterCurrent, 51, 1e-9) && f3(g.reading) === '9.80' && K.near(u.meterCurrent - g.meterCurrent, 10, 1e-9) && K.near(g.meterCurrent - atS(9, { drive: false, guard: true }).meterCurrent, 50, 1e-9);
+  });
+  K.check('The charging current makes the reading start low and climb: at 500 V it starts at 2 MΩ, is still under 20 MΩ after 2 s, and settles at 500 MΩ by 3 s', () => {
+    const ts = K.linspace(0, 2.99, 60), rs = ts.map(readingAt);
+    return K.near(readingAt(0), 2, 1e-9) && readingAt(2) < 20 && rs.every((v, k) => k === 0 || v > rs[k - 1]) && readingAt(3) === 500 && K.near(TC(500), 3, 1e-12);
+  });
+  K.check('A 0.5 µF cable charged to 500 V holds 250 µC; through 500 MΩ alone its time constant is 250 s, so it takes minutes to leak away', () =>
+    K.near(C_UF * 500, 250, 1e-9) && K.near(tauOf({ ins: 500, surf: null, dirt: 'clean', drive: false }), 250, 1e-9));
+  K.check('An insulation tester is essentially a high-range resistance meter with a built-in DC generator', () =>
+    VOLTS.every((v) => [1, 100, 500, 1000].every((ins) => { const o = atS(0, { volts: v, ins: ins }); return K.near(o.reading * o.meterCurrent, v, 1e-6) && K.near(o.reading, ins, 1e-6); })), { source: SRC1 });
+  K.check('Unguarded, the instrument measures the combined current, so it gives a falsely low insulation resistance value', () =>
+    ['light', 'dirty', 'vdirty'].every((d) => { const o = atS(5, { dirt: d }); return o.reading < 500 && K.near(o.meterCurrent, 1 + 500 / SURF[d], 1e-9); }), { source: SRC2 });
+  K.check('The reading includes surface leakage, which the guard terminal can reduce or eliminate', () =>
+    ['light', 'dirty', 'vdirty'].every((d) => atS(7, { dirt: d, guard: false }).reading < atS(7, { dirt: d, guard: true }).reading && K.near(atS(7, { dirt: d, guard: true }).reading, 500, 1e-6)), { source: SRC1 });
+  K.check('Equipment likely to influence the test or be damaged is disconnected before the insulation resistance test', () =>
+    atS(9, { drive: true }).reading < atS(9, { drive: false }).reading && STEPS[10].want === 'Disconnect the drive and test again' && STEPS[10].post.drive === false, { source: SRC3 });
+  K.check('The typed answers come from the rule (100, 80 and 50 MΩ), and each slip is the mistake its hint names', () => {
+    const sv = (d) => d.slips.map((x) => x.value).join(','), d1 = STEPS[1], d5 = STEPS[6], d11 = STEPS[13];
+    const o1 = atS(1), o5 = atS(6), o11 = atS(13), guarded11 = 1000 / 1000;
+    return K.near(o1.meterCurrent, 5, 1e-9) && K.near(o1.reading, d1.answer, 1e-9) && sv(d1) === [500 * 5, 500 / 5000].join(',') &&
+      K.near(o5.reading, d5.answer, 1e-9) && sv(d5) === [400 + 100, 400, 100].join(',') &&
+      K.near(o11.meterCurrent, 21, 1e-9) && K.near(1000 / (o11.meterCurrent - guarded11), d11.answer, 1e-9) && sv(d11) === [+f3(o11.reading), 1000].join(',');
+  });
+  K.check('Once a capacitor\'s voltage stops changing its current, C × the rate of change, is 0 µA: the charging current has died away by the end of the charge', () =>
+    STEPS[2].answer === 0 && K.near(chgI({ t: TC(500), e0: 500, Vt: 500, T: TC(500) }), 0, 1e-12) && K.near(chgV({ t: TC(500), e0: 500, Vt: 500, T: TC(500) }), 500, 1e-9));
+  K.check('Guarded, a 2 MΩ insulation reads 2.00 MΩ under a light film; unguarded it reads 1.99 MΩ, so both show 2.0 MΩ', () => {
+    const s = { V: 500, ins: 2, surf: null, dirt: 'light', drive: false };
+    return f3(500 / throughMeter(Object.assign({ guard: true }, s))) === '2.00' && f3(500 / throughMeter(Object.assign({ guard: false }, s))) === '1.99';
+  });
+  K.check('Fifteen screens, six that show and nine to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options', () =>
+    STEPS.length === 15 && STEPS.filter((d) => d.show).length === 6 &&
+    STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && (d.script || []).every((e) => e[0] <= d.dur - 0.4))) &&
+    STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0));
+  K.check('The guard\'s change shows within 3 s: the reading settles within 3 s of a move from 500 V to 1000 V, and the drawn paths ease 95% of the way in under 0.4 s', () =>
+    TC(500) <= 3 && Math.exp(-8 * 0.4) < 0.05);
+  K.check('On screens without controls, the voltage, insulation, dirt, guard and drive settings change nothing', () =>
+    STEPS.map((d, i) => i).filter((i) => !(STEPS[i].free || []).some((k) => CTLK.indexOf(k) >= 0)).every((i) => {
+      const a = atS(i), b = atS(i, { volts: 250, ins: 7, dirt: 'vdirty', guard: !STEPS[i].cfg.guard, drive: !STEPS[i].cfg.drive });
+      return a.meterCurrent === b.meterCurrent && a.reading === b.reading;
+    }));
+
+  K.ready();
+</script>

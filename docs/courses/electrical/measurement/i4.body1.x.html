@@ -1,0 +1,821 @@
+<!-- kind: concept -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 46rem; }
+  .caption { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; max-width: 36rem; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .fig svg { display: block; width: 100%; height: auto; max-width: 30rem; margin-inline: auto; }
+  .fig text { font-family: var(--k-font); }
+  .fig .mt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .fig .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .fig .lbm { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .fig .warnT { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .fig .tint { fill: var(--k-accent2); }
+  .fig .sup { fill: none; stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .fig .box { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .mbox { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2; }
+  .fig .mbox.bad { stroke: var(--k-warn); }
+  .fig .w { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .fig .dot, .fig .tip { fill: var(--k-ink); }
+  .fig .axis { stroke: var(--k-muted); stroke-width: 1; }
+  .fig .ln { stroke: var(--k-ink); stroke-width: 1.3; }
+  .fig .ln3 { stroke-dasharray: 7 4; }
+  .fig .ln2 { stroke-dasharray: 2 3; }
+  .fig .ln.mine { stroke: var(--k-accent2); stroke-width: 2.6; }
+  .fig .ln.bad { stroke: var(--k-warn); }
+  .fig .pbar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.2; }
+  .fig .rbar, .fig .spk { fill: var(--k-accent2); }
+  .fig .arcH { fill: none; stroke: var(--k-fill2); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+  .fig .arc { fill: none; stroke: var(--k-warn); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .fig .lead { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }
+  .fig .lead.bad { stroke: var(--k-warn); }
+  .fig .bus { fill: var(--k-strong); }
+  .fig .flowP { fill: none; stroke: var(--k-accent2); stroke-width: 6; stroke-dasharray: 9 6; }
+  .fig .fuseB { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.4; }
+  .fig .fuseG { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1; }
+  .fig .fw { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .dialC { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .ptr { stroke: var(--k-accent2); stroke-width: 3.5; stroke-linecap: round; }
+  .fig .meterG { cursor: grab; }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 10px; }
+  .tests { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 10px; }
+  .test { padding: 8px 12px; border-radius: var(--k-r); background: var(--k-panel); }
+  .test .k-label { display: block; }
+  .test b { display: block; font-size: 1.05rem; line-height: 1.35; }
+  .test b.bad { color: var(--k-warn); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .firerow { display: flex; flex-wrap: wrap; gap: 10px; }
+  .firerow .k-btn { flex: 1 1 10rem; min-height: 48px; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="tasks"></div>
+    <div class="fig" id="fig"><svg id="sv" viewBox="0 0 340 304" width="100%" role="img" aria-label=""></svg></div>
+    <div class="k-controls" id="controls"></div>
+    <div class="firerow" id="fire"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="tests" id="tests">
+      <div class="test"><span class="k-label">Steady test</span><b id="tSteady"></b></div>
+      <div class="test"><span class="k-label">Transient test</span><b id="tSpike"></b></div>
+    </div>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A picture, not to scale. The 400 V, 230 V, 10 MΩ and 0.1 Ω are example values.</p>
+
+<script>
+  // ================= the rules =================
+  // A meter set passes two tests at a point. Steady: the meter's volts cover the steady voltage.
+  // Transient: the spike's energy there is within what the set's category survives. The set takes
+  // the lower category of meter and leads. Each stretch of cable shrinks the spike's energy, so
+  // the tints (CAT IV, III, II) change where the energy crosses each set's limit.
+  const SRC1 = 'https://media.fluke.com/26017a07-f3af-49c9-9a95-b1060068a09d_original%20file.pdf';
+  const SRC2 = 'https://content.fluke.com/pdf/catalog/catalog-eng/files/assets/basic-html/page-12.html';
+  const SRC4 = 'https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf';
+  const VB = 400, VS = 230;            // steady volts: line to line at the boards, and at the socket (examples)
+  const RV = 10e6, RA = 0.1;           // the meter inside: on volts and on amps (lesson 2's examples)
+  const SX = 20, LY = 92, PB = 276, EH = 110;   // the source, the supply line, the energy panel's floor and scale
+  const PTS = {
+    main: { x: 112, cat: 4, name: 'main board', v: VB },
+    dist: { x: 214, cat: 3, name: 'distribution board', v: VB },
+    socket: { x: 302, cat: 2, name: 'socket', v: VS },
+  };
+  const PTK = ['main', 'dist', 'socket'];
+  const B1 = 163, B2 = 262;            // where the tint changes
+  // The spike's energy along the cable: a picture, falling smoothly from the source.
+  const Ex = (x) => 0.95 * Math.exp(-(x - SX) / 220);
+  // What each category of set survives: the tints change where the energy crosses these lines.
+  const LIM = { 2: Ex(B2), 3: Ex(B1), 4: 1 };
+  const METERS = {
+    m2k: { cat: 2, volts: 1000, name: 'CAT II 1000 V' },
+    m3: { cat: 3, volts: 600, name: 'CAT III 600 V' },
+    m4: { cat: 4, volts: 600, name: 'CAT IV 600 V' },
+    m3k: { cat: 3, volts: 1000, name: 'CAT III 1000 V' },
+  };
+  const MKEYS = ['m2k', 'm3', 'm4'];
+  const LEADS = { l2: { cat: 2 }, l3: { cat: 3 } };
+  const CATN = { 2: 'CAT II', 3: 'CAT III', 4: 'CAT IV' };
+  const SPEED = 140;                   // drawing units a second: the spike in slow motion
+  const trav = (at) => (PTS[at].x - SX) / SPEED;
+  const el = (id) => document.getElementById(id);
+
+  const leadCat = (s) => (s.leads === 'match' ? METERS[s.meter].cat : LEADS[s.leads].cat);
+  const setCat = (s) => Math.min(METERS[s.meter].cat, leadCat(s));
+  const weakOf = (s) => (leadCat(s) < METERS[s.meter].cat ? 'leads' : 'meter');
+  const vOf = (s) => s.volts || (s.card === 2 ? VS : PTS[s.at].v);
+  const steadyOK = (s) => METERS[s.meter].volts >= vOf(s);
+  const survives = (s) => Ex(PTS[s.at].x) <= LIM[setCat(s)];
+
+  // A number never splits from its unit, nor CAT from its numeral.
+  const nb = (t) => String(t).replace(/(\d) (?=(?:V|A|µA|MΩ|Ω)(?![A-Za-z]))/g, '$1 ').replace(/CAT (?=[IV])/g, 'CAT ');
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const OPT3 = ['At the main board', 'At the distribution board', 'At the socket'];
+  const OPT5 = ['CAT II 1000 V', 'CAT III 600 V', 'Either: both cover 400 V'];
+  const OPT9 = ['Yes: the meter is CAT IV', 'No: the leads make it a CAT II set', 'Yes: the leads cover 1000 V'];
+  const OPT12 = ['CAT II 1000 V meter, CAT III leads', 'CAT III 600 V meter, CAT II leads', 'CAT III 600 V meter, CAT III leads'];
+  const STEPS = [
+    { show: true, free: ['at'], name: 'The supply and its categories', cfg: { at: 'socket', meter: 'm3' }, dur: 3,
+      text: 'A supply runs from its source to the main board, then a distribution board, then a socket. Each stretch\'s tint shows its *category*. CAT IV covers the origin, where the supply comes in. CAT III covers the fixed wiring and distribution boards. CAT II covers the socket. A meter set must pass two tests. Its volts must cover the steady voltage. Its category must cover the spikes at that point.',
+      still: () => setStill() },
+    { show: true, free: ['at', 'fire'], name: 'A spike from the source', cfg: { at: 'socket', meter: 'm3' }, dur: 3.6, script: [[0.4, 'fire']],
+      text: 'Remember the spike when a coil\'s switch opens? Supplies carry spikes like that, from switching and from lightning. Here one comes in from the source. Each stretch of cable shrinks its energy bar. The cable\'s *impedance* limits the current the spike can push. So the same spike is fiercest at the main board and mildest at the socket.',
+      read: 'The spike is fired from the source. Its energy bar is largest at the main board and shrinks after each stretch of cable.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Where is the spike fiercest?', cfg: { at: 'socket', meter: 'm3', fired: true }, pre: { bars: false, fired: false },
+      task: 'A spike comes in from the supply. Where does it carry the most energy?',
+      opts: OPT3, want: OPT3[0], hint: 'Count the cable between each point and the source.',
+      hints: { [OPT3[1]]: 'There is still a stretch of cable between it and the source. Look nearer.', [OPT3[2]]: 'The socket has the most cable between it and the source.' },
+      why: 'The main board has the least cable between it and the source. So it has the least impedance to tame the spike.' },
+    { show: true, free: ['meter', 'fire'], name: 'CAT II 1000 V at the distribution board', cfg: { at: 'dist', meter: 'm2k' }, dur: 3.4, script: [[0.4, 'fire']],
+      text: 'Here a CAT II 1000 V meter reads the distribution board\'s 400 V. The steady test passes, because 1000 V covers 400 V. Then the spike arrives. Its energy here is more than a CAT II set is built for. So the meter *flashes over*. Its extra volts did not make it fit for the spikes here.',
+      read: 'At the distribution board, the CAT II 1000 V meter reads 400 V within its rating. Then the spike arrives and it flashes over.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Which meter for 400 V?', cfg: { at: 'dist', meter: 'm3', fired: true }, pre: { unrated: true, fired: false },
+      task: 'You need to read 400 V at a distribution board. Which meter is fit for it?',
+      opts: OPT5, want: OPT5[1], hint: 'Check the volts and the category.',
+      hints: { [OPT5[0]]: 'Its volts cover the steady 400 V, but what did the spike do to it here?', [OPT5[2]]: 'Both pass the steady test. Only one is built for the spikes at a distribution board.' },
+      why: 'The distribution board is tinted CAT III. The CAT III 600 V meter covers both its 400 V and its spikes. The CAT II meter\'s extra volts do not make up for its lower category.' },
+    { show: true, free: ['at', 'meter', 'fire'], name: 'Each meter at each point', cfg: { at: 'main', meter: 'm4', grid: true }, dur: 4.4, script: [[0.3, 'fire']],
+      text: 'A meter survives where its category matches or beats the tint. So the CAT IV 600 V meter survives at every point here. Within one category, more volts is better, so CAT III 1000 V beats CAT III 600 V. Across categories, the category comes first.',
+      read: 'The CAT IV 600 V meter survives at all three points. The CAT III 600 V meter survives at the distribution board and the socket. The CAT II 1000 V meter survives only at the socket.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Meters for the main board', cfg: { at: 'main', meter: 'm4', fired: true }, pre: { unrated: true, fired: false },
+      ans: 'cnt', label: 'Meters that pass', answer: 1, decimals: 0, unit: '', want: '1',
+      task: 'At the main board, on 400 V, how many of the three meters pass both tests?',
+      hint: 'Check each meter\'s category against the main board\'s tint.',
+      slips: [{ value: 3, hint: 'That goes by the volts alone. All three cover 400 V. Now check each category against the tint.' },
+        { value: 2, hint: 'That counts the CAT III meter. It suits the distribution board. The main board is tinted CAT IV.' }],
+      why: 'Only the CAT IV 600 V meter passes. All three cover the steady 400 V, but the main board is CAT IV.' },
+    { show: true, free: ['leads', 'fire'], name: 'The leads count too', cfg: { at: 'dist', meter: 'm4', leads: 'l2' }, dur: 3.4, script: [[0.4, 'fire']],
+      text: 'The leads are part of the set. Here a CAT IV 600 V meter has CAT II leads at the distribution board. The spike arrives and the leads flash over. The meter would have survived. A set is only as good as its weakest part. So the leads need an equal or higher category than the meter.',
+      read: 'A CAT IV meter with CAT II leads sits at the distribution board. The spike flashes over at the leads.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A CAT IV meter on CAT II leads', cfg: { at: 'dist', meter: 'm4', leads: 'l2', fired: true }, pre: { fired: false },
+      task: 'A CAT IV 600 V meter with CAT II 1000 V leads, at a distribution board. Is the set fit?',
+      opts: OPT9, want: OPT9[1], hint: 'Find the weakest part of the set.',
+      hints: { [OPT9[0]]: 'The spike reaches the leads first. Which part is weakest?', [OPT9[2]]: '1000 V covers the steady voltage, but the leads\' category is CAT II.' },
+      why: 'The set takes the lower category, which is CAT II. The board is CAT III, so the leads flash over.' },
+    { show: true, free: ['dial', 'fuse'], name: 'A meter left on amps', cfg: { card: 2, dial: 'volts', fuse: 'hb' }, dur: 4.6,
+      script: [[1.0, 'dial', 'amps'], [2.8, 'fuse', 'glass']],
+      text: 'Now the meter sits across a live bar at 230 V. On volts its 10 MΩ lets through 23 µA. Now say it was left on amps from the last job. On amps it has about 0.1 Ω inside. Its probes are a near short. The meter alone would let 2300 A flow. Its own fuse is there to stop it. The fitted high-breaking fuse clears it. A cheap glass fuse arcs, and the arc carries on.',
+      read: 'On amps across 230 V, the meter allows 2300 A. The high-breaking fuse clears it. A glass fuse arcs, and the arc carries on.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'On amps across two lines', cfg: { card: 2, dial: 'amps', fuse: 'hb', volts: VB, two: true }, pre: { idle: true }, hide: ['meterCurrent'],
+      ans: 'a400', answer: 4000, decimals: 0, unit: 'A', want: '4000 A',
+      task: 'A meter is left on amps, with 0.1 Ω inside. It goes across two lines at 400 V. What current would the meter alone let flow?',
+      hint: 'Current is volts divided by resistance.',
+      slips: [{ value: 2300, hint: 'That uses the 230 V. These probes are across two lines, so use 400 V.' },
+        { value: 40, hint: 'That multiplies. Current is volts divided by resistance.' }],
+      why: '400 ÷ 0.1 = 4000 A.' },
+    { kind: 'pick', name: 'An insulated supply', cfg: { at: 'dist', meter: 'm3', leads: 'l3', volts: 440, fired: true }, pre: { unrated: true, fired: false },
+      task: 'A 440 V insulated supply has an earth fault on one line. You check a healthy line to earth at a distribution board. Which set do you take?',
+      opts: OPT12, want: OPT12[2], hint: 'Check the volts, then the category of meter and leads.',
+      hints: { [OPT12[0]]: 'Its volts are plenty, but the board is tinted CAT III.', [OPT12[1]]: 'The set takes the lower category of meter and leads.' },
+      why: 'After a solid first fault, the healthy line can sit at the full 440 V to earth. That is inside 600 V. The board is CAT III, and the leads match it.' },
+    { kind: 'typed', name: 'Still on amps', cfg: { card: 2, dial: 'amps', fuse: 'hb', tag1: 'CAT III 1000 V', tag2: 'CAT III leads', board: true }, pre: { idle: true }, hide: ['meterCurrent'],
+      ans: 'a230', answer: 2300, decimals: 0, unit: 'A', want: '2300 A',
+      task: 'A CAT III 1000 V meter with CAT III leads is at a distribution board. It is still on amps, with 0.1 Ω inside. The probes touch line and neutral at 230 V. What current would the meter alone let flow?',
+      hint: 'Current is volts divided by resistance.',
+      slips: [{ value: 0, hint: 'That trusts the category. The category rates the spikes on a volts reading, not the setting.' },
+        { value: 23, hint: 'That multiplies. Current is volts divided by resistance.' }],
+      why: '230 ÷ 0.1 = 2300 A. The category says what spike the set survives. The dial and the fuse decide this.' },
+  ];
+  const FINISH = 'A meter set is safe only where both its marks suit the point. Its volts must cover the steady voltage. Its *category* must cover the spikes there. CAT IV sits at the origin, CAT III through the fixed wiring and boards, and CAT II at the sockets. The set takes the lower category of meter and leads. And check the dial before the probes go on. Next: insulation testers, with their volts, microamps and guard.';
+
+  // ================= the state a screen shows =================
+  const CTLK = ['at', 'meter', 'leads', 'dial', 'fuse'];
+  function stateOf(p) {
+    const i = K.clamp(Math.round(+p.step) || 0, 0, STEPS.length - 1), d = STEPS[i], fr = d.free || [], c = d.cfg;
+    const has = (k) => fr.indexOf(k) >= 0;
+    const s = { i: i, card: c.card || 1, at: c.at || 'socket', meter: c.meter || 'm3', leads: c.leads || 'match', dial: c.dial || 'volts', fuse: c.fuse || 'hb',
+      volts: c.volts || 0, two: !!c.two, board: !!c.board, tag1: c.tag1 || '', tag2: c.tag2 || '', grid: !!c.grid, fired: !!c.fired, unrated: false, idle: false, bars: true };
+    if (has('at') && PTS[p.at]) s.at = p.at;
+    if (has('meter') && MKEYS.indexOf(p.meter) >= 0) s.meter = p.meter;
+    if (has('leads') && LEADS[p.leads]) s.leads = p.leads;
+    if (has('dial') && (p.dial === 'volts' || p.dial === 'amps')) s.dial = p.dial;
+    if (has('fuse') && (p.fuse === 'hb' || p.fuse === 'glass')) s.fuse = p.fuse;
+    return s;
+  }
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '';
+  // T: time on this screen. R: since a puzzle was solved. shot: a spike in flight. ev: the card-2 event clock.
+  let T = 0, tEnd = 0, R = 1, nextEv = 0, demoLive = false, shot = null, ev = { key: '', t: 99 };
+  const D = { mx: PTS.socket.x, dial: -135 };   // the meter's drawn place, and the dial's drawn angle
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const nowS = () => { const s = stateOf(K.params()), d = STEPS[s.i]; return d.pre && !solved(S[s.i]) ? Object.assign(s, d.pre) : s; };
+  function hid(i, key) { const d = STEPS[i]; return !d.show && !!d.hide && d.hide.indexOf(key) >= 0 && !solved(S[i]); }
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = nb(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const TASKS = STEPS.map((d) => { const p = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(p, d.show ? d.text : d.task); el('tasks').appendChild(p); return p; });
+  const WHYS = STEPS.map((d) => { const w = K.el('div', { class: 'note why' }); write(w, d.show ? '' : d.why); w.hidden = true; el('whys').appendChild(w); return w; });
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const atCtl = K.choice({ id: 'at', label: 'Meter at', options: [{ value: 'main', label: 'Main board' }, { value: 'dist', label: 'Distribution board' }, { value: 'socket', label: 'Socket' }], value: 'socket', into: '#controls' });
+  const meterCtl = K.choice({ id: 'meter', label: 'Meter', options: MKEYS.map((k) => ({ value: k, label: nb(METERS[k].name) })), value: 'm3', into: '#controls' });
+  const leadsCtl = K.choice({ id: 'leads', label: 'Leads', options: [{ value: 'l2', label: nb('CAT II') }, { value: 'l3', label: nb('CAT III') }], value: 'l3', into: '#controls' });
+  const dialCtl = K.choice({ id: 'dial', label: 'Dial', options: [{ value: 'volts', label: 'Volts' }, { value: 'amps', label: 'Amps' }], value: 'volts', into: '#controls' });
+  const fuseCtl = K.choice({ id: 'fuse', label: 'Fuse', options: [{ value: 'hb', label: 'High-breaking fuse' }, { value: 'glass', label: 'Glass fuse' }], value: 'hb', into: '#controls' });
+  const CTL = { at: atCtl, meter: meterCtl, leads: leadsCtl, dial: dialCtl, fuse: fuseCtl };
+
+  const rV = K.readout({ id: 'steadyVolts', label: 'Steady voltage at the probes', unit: 'V', decimals: 0, into: '#outs' });
+  const rI = K.readout({ id: 'meterCurrent', label: 'Current the meter allows', unit: 'A', decimals: 0, into: '#outs' });
+  const RO_ = { steadyVolts: rV, meterCurrent: rI };
+
+  const fireBtn = K.button({ label: 'Fire a spike', into: '#fire', press: () => {
+    const d = STEPS[at()];
+    if (finished || (d.free || []).indexOf('fire') < 0) return;
+    demoLive = false; tEnd = Math.min(tEnd, T);
+    fire();
+  } });
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.label, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; R = 0; }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); R = 0; }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1;
+    else R = 0;
+  } });
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    anim.pause(); T = 0; tEnd = d.dur; nextEv = 0; demoLive = true; shot = null; ev = { key: '', t: 99 };
+    resetControls(d); snapDisp();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    if (!finished) return;
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs every demonstration, spike and glide =================
+  const anim = K.anim({ button: false, label: 'The spike', step: (dt) => {
+    if (finished) return false;
+    dt = Math.min(dt, 0.1);
+    T += dt; R += dt; ev.t += dt;
+    if (shot) shot.t += dt;
+    runScript();
+    approach(dt);
+    render(at());
+    return busy();
+  } });
+  const shotKey = (s) => [s.i, s.at, s.meter, s.leads, s.volts].join('|');
+  function fire() {
+    const s = nowS();
+    if (s.card !== 1) return;
+    shot = { t: quiet() ? 99 : 0, key: shotKey(s) };
+  }
+  // A spike in flight: where it is, whether it has arrived, and how far its result has come in.
+  function spikeOf(s) {
+    if (!shot || s.card !== 1) return null;
+    const tr = trav(s.at), u = Math.min(1, shot.t / tr);
+    return { x: SX + (PTS[s.at].x - SX) * u, arrived: shot.t >= tr, a: quiet() ? 1 : K.arrive(shot.t, tr, 0.5) };
+  }
+  // Card 2: the current surges, then the fuse clears it or arcs.
+  function c2(s) {
+    if (s.idle || s.dial !== 'amps') return { flow: 0, gap: 0, arc: 0 };
+    const A = (t0, dur) => K.arrive(ev.t, t0, dur), up = A(0.1, 0.4), brk = A(0.9, 0.3);
+    if (s.fuse === 'hb') return { flow: up * (1 - A(1.0, 0.5)), gap: brk, arc: 0 };
+    return { flow: up, gap: brk, arc: A(0.9, 0.4) };
+  }
+  function targets() { const s = nowS(); return { mx: PTS[s.at].x, dial: s.dial === 'amps' ? -45 : -135 }; }
+  function approach(dt) {
+    const t = targets(), a = 1 - Math.exp(-dt * 7);
+    D.mx += (t.mx - D.mx) * a; if (Math.abs(t.mx - D.mx) < 0.4) D.mx = t.mx;
+    D.dial += (t.dial - D.dial) * a; if (Math.abs(t.dial - D.dial) < 0.4) D.dial = t.dial;
+  }
+  function settled() { const t = targets(); return D.mx === t.mx && D.dial === t.dial; }
+  function snapDisp() { const t = targets(); D.mx = t.mx; D.dial = t.dial; }
+  const shotBusy = () => !!shot && shot.t < trav(nowS().at) + 0.7;
+  const busy = () => T < tEnd || R < 0.7 || shotBusy() || (ev.key !== '' && ev.t < 1.7) || !settled();
+  function kick() {
+    if (quiet()) { finishDemo(); if (shot) shot.t = 99; ev.t = 99; snapDisp(); R = Math.max(R, 1); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  function resetControls(d) {
+    const c = d.cfg;
+    atCtl.set(c.at || 'socket', true);
+    meterCtl.set(MKEYS.indexOf(c.meter) >= 0 ? c.meter : 'm3', true);
+    leadsCtl.set(LEADS[c.leads] ? c.leads : 'l3', true);
+    dialCtl.set(c.dial || 'volts', true);
+    fuseCtl.set(c.fuse || 'hb', true);
+    lastSig = sigOf(K.params());
+  }
+  const sigOf = (p) => { const fr = STEPS[at()].free || []; return CTLK.filter((k) => fr.indexOf(k) >= 0).map((k) => k + '=' + p[k]).join('|'); };
+  function applyEv(e) { if (e[1] === 'fire') fire(); else CTL[e[1]].set(e[2], true); }
+  function runScript() {
+    const d = STEPS[at()];
+    if (!demoLive || !d.script) return;
+    let moved = false;
+    while (nextEv < d.script.length && T >= d.script[nextEv][0]) { applyEv(d.script[nextEv++]); moved = true; }
+    if (moved) { lastSig = sigOf(K.params()); K.refresh(); }
+  }
+  // Jump to the end of the demonstration (reduced motion, the self-test, the read-through's still).
+  function finishDemo() {
+    const d = STEPS[at()];
+    T = Math.max(T, tEnd); R = Math.max(R, 1);
+    const live = demoLive;
+    demoLive = false;
+    if (live && d.script && nextEv < d.script.length) {
+      while (nextEv < d.script.length) applyEv(d.script[nextEv++]);
+      lastSig = sigOf(K.params());
+      if (shot) shot.t = 99;
+      ev.t = 99;
+      snapDisp();
+      K.refresh();
+    }
+  }
+  // Dan's own move on a screen with controls ends its demonstration; on a screen with Fire, it fires again.
+  function noticeUser(p) {
+    const sg = sigOf(p);
+    if (sg === lastSig) return;
+    lastSig = sg;
+    const d = STEPS[at()];
+    if (!d.show || !d.free) return;
+    demoLive = false; tEnd = Math.min(tEnd, T);
+    if (d.free.indexOf('fire') >= 0) fire(); else shot = null;
+  }
+  // The spike belongs to one setting: a puzzle fires once it is solved; a new setting clears an old spike.
+  function syncShot(s) {
+    if (s.card !== 1) { shot = null; return; }
+    const key = shotKey(s);
+    if (!STEPS[s.i].show) {
+      if (!s.fired) shot = null;
+      else if (!shot || shot.key !== key) shot = { t: quiet() ? 99 : 0, key: key };
+      return;
+    }
+    if (shot && shot.key !== key) shot = null;
+  }
+  function syncEv(s) {
+    const k = s.card === 2 ? [s.i, s.dial, s.fuse, s.volts, s.idle].join('|') : '';
+    if (k !== ev.key) ev = { key: k, t: quiet() ? 99 : 0 };
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    anim.pause(); T = 0; R = 1; nextEv = 0; demoLive = !!d.show; tEnd = d.show ? d.dur : 0; shot = null; ev = { key: '', t: 99 };
+    enter('stepbox');
+    resetControls(d);
+    snapDisp();
+    K.refresh();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause();
+    resetControls(d);
+    nextEv = 0; demoLive = true; T = 0; tEnd = d.dur || 0; shot = null;
+    finishDemo();
+    if (shot) shot.t = 99;
+    ev.t = 99;
+    snapDisp();
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing =================
+  const svg = el('sv');
+  const gBack = K.svg('g', {}), gMeter = K.svg('g', { class: 'meterG' }), gTop = K.svg('g', {});
+  svg.appendChild(gBack); svg.appendChild(gMeter); svg.appendChild(gTop);
+  // Drag the meter along the supply: it lands on the nearest of the three points.
+  K.drag(gMeter, { control: 'at', toValue: (x) => {
+    const fr = STEPS[at()].free || [];
+    if (fr.indexOf('at') < 0) return atCtl.get();
+    let best = 'main';
+    PTK.forEach((k) => { if (Math.abs(PTS[k].x - x) < Math.abs(PTS[best].x - x)) best = k; });
+    return best;
+  } });
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function add(parent, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }
+  let vbH = 0;
+  function setVB(h) { if (h !== vbH) { vbH = h; svg.setAttribute('viewBox', '0 0 340 ' + h); } }
+  const gridA = (i, k) => (i === 5 && !quiet() ? K.arrive(T, 1.2 + 0.3 * k, 0.6) : 1);
+
+  function draw1(s, i, sp) {
+    const H = s.grid ? 424 : 304;
+    setVB(H);
+    gMeter.removeAttribute('display');
+    const intro = i === 0 && !quiet(), fin = (t0) => (intro ? K.arrive(T, t0, 0.6) : 1);
+    const sc = setCat(s), surv = survives(s), arrived = !!sp && sp.arrived;
+    // The tints, one per category.
+    [[0, B1, 4, 0.17], [B1, B2, 3, 0.09], [B2, 340, 2, 0.035]].forEach((b, k) => {
+      const g = add(gBack, 'g', {});
+      add(g, 'rect', { class: 'tint', x: b[0], y: 0, width: b[1] - b[0], height: H, 'fill-opacity': b[3] });
+      add(g, 'text', { class: 'lbm', x: (b[0] + b[1]) / 2, y: 296, 'text-anchor': 'middle' }, CATN[b[2]]);
+      K.fade(g, fin(0.6 * k), 0);
+    });
+    // The supply: source, main board, distribution board, socket.
+    add(gBack, 'path', { class: 'sup', d: 'M' + (SX + 12) + ' ' + LY + 'H' + PTS.socket.x });
+    add(gBack, 'circle', { class: 'box', cx: SX, cy: LY, r: 12 });
+    add(gBack, 'path', { class: 'w', d: 'M' + (SX - 7) + ' ' + LY + 'c2-6 5-6 7 0s5 6 7 0' });
+    add(gBack, 'text', { class: 'lb', x: 2, y: 122 }, 'source');
+    ['main', 'dist'].forEach((k) => add(gBack, 'rect', { class: 'box', x: PTS[k].x - 17, y: LY - 14, width: 34, height: 28, rx: 3 }));
+    add(gBack, 'text', { class: 'lb', x: PTS.main.x, y: 122, 'text-anchor': 'middle' }, 'main board');
+    add(gBack, 'text', { class: 'lb', x: PTS.dist.x, y: 122, 'text-anchor': 'middle' }, 'distribution');
+    add(gBack, 'text', { class: 'lb', x: PTS.dist.x, y: 136, 'text-anchor': 'middle' }, 'board');
+    add(gBack, 'rect', { class: 'box', x: PTS.socket.x - 12, y: LY - 12, width: 24, height: 24, rx: 5 });
+    add(gBack, 'circle', { class: 'dot', cx: PTS.socket.x - 5, cy: LY - 1, r: 2 });
+    add(gBack, 'circle', { class: 'dot', cx: PTS.socket.x + 5, cy: LY - 1, r: 2 });
+    add(gBack, 'text', { class: 'lb', x: PTS.socket.x, y: 122, 'text-anchor': 'middle' }, 'socket');
+    add(gBack, 'text', { class: 'mt', x: 163, y: 110, 'text-anchor': 'middle' }, 'cable');
+    // The energy panel: the spike's energy at each point, and what each set survives.
+    add(gBack, 'text', { class: 'mt', x: 4, y: 156 }, 'spike energy · picture, not to scale');
+    add(gBack, 'line', { class: 'axis', x1: 4, y1: PB, x2: 336, y2: PB });
+    if (s.bars) PTK.forEach((k) => { const e = Ex(PTS[k].x); add(gBack, 'rect', { class: 'pbar', x: PTS[k].x - 8, y: r1(PB - e * EH), width: 16, height: r1(e * EH) }); });
+    if (sp) { const e = Ex(sp.x); add(gBack, 'rect', { class: 'rbar', x: r1(sp.x - 8), y: r1(PB - e * EH), width: 16, height: r1(e * EH) }); }
+    [4, 3, 2].forEach((c) => {
+      const y = r1(PB - LIM[c] * EH), mine = !s.unrated && sc === c, bad = mine && arrived && !surv;
+      add(gBack, 'line', { class: 'ln ln' + c + (mine ? ' mine' : '') + (bad ? ' bad' : ''), x1: 4, y1: y, x2: 336, y2: y });
+      add(gBack, 'text', { class: bad ? 'warnT' : mine ? 'lbm' : 'mt', x: 336, y: r1(y - 5), 'text-anchor': 'end' }, CATN[c] + ' set\'s limit');
+    });
+    // Each meter at each point, with leads to match.
+    if (s.grid) {
+      add(gBack, 'text', { class: 'lb', x: 4, y: 322 }, 'Which meters survive, with leads to match');
+      MKEYS.forEach((mk, r) => {
+        const cy = 346 + 32 * r, m = METERS[mk];
+        add(gBack, 'text', { class: 'lb', x: 4, y: cy }, CATN[m.cat]);
+        add(gBack, 'text', { class: 'mt', x: 4, y: cy + 15 }, m.volts + ' V');
+        PTK.forEach((pk, c) => {
+          const ok = Ex(PTS[pk].x) <= LIM[m.cat];
+          const t = add(gBack, 'text', { class: ok ? 'lb' : 'warnT', x: PTS[pk].x, y: cy + 7, 'text-anchor': 'middle' }, ok ? 'survives' : 'flash-over');
+          K.fade(t, gridA(i, r * 3 + c), 0);
+        });
+      });
+    }
+    // The spike on the line: it rides in, then sinks into the probes if the set absorbs it.
+    if (sp && (!sp.arrived || surv)) {
+      const k = sp.arrived ? 1 - sp.a : 1;
+      if (k > 0.02) { const g = add(gTop, 'g', {}); add(g, 'path', { class: 'spk', d: 'M' + r1(sp.x - 8) + ' ' + LY + 'L' + r1(sp.x) + ' ' + r1(LY - 18 * k) + 'L' + r1(sp.x + 8) + ' ' + LY + 'Z' }); K.fade(g, k, 0); }
+    }
+    // The meter and its leads (one group, moved by its transform, so it can be dragged).
+    const mx = D.mx, bx = r1(K.clamp(mx, 60, 278) - mx), tipY = s.at === 'socket' ? LY - 12 : LY - 14;
+    const leadBad = arrived && !surv && weakOf(s) === 'leads', meterBad = arrived && !surv && weakOf(s) === 'meter';
+    gMeter.setAttribute('transform', 'translate(' + r1(mx) + ' 0)');
+    add(gMeter, 'line', { class: 'lead' + (leadBad ? ' bad' : ''), x1: bx - 10, y1: 58, x2: -6, y2: tipY });
+    add(gMeter, 'line', { class: 'lead' + (leadBad ? ' bad' : ''), x1: bx + 10, y1: 58, x2: 6, y2: tipY });
+    add(gMeter, 'circle', { class: 'tip', cx: -6, cy: tipY, r: 2.5 });
+    add(gMeter, 'circle', { class: 'tip', cx: 6, cy: tipY, r: 2.5 });
+    add(gMeter, 'rect', { class: 'mbox' + (meterBad ? ' bad' : ''), x: bx - 58, y: 4, width: 116, height: 54, rx: 8 });
+    if (s.unrated) add(gMeter, 'text', { class: 'mt', x: bx, y: 35, 'text-anchor': 'middle' }, 'which set?');
+    else {
+      add(gMeter, 'text', { class: 'lbm', x: bx, y: 21, 'text-anchor': 'middle' }, nb(METERS[s.meter].name));
+      add(gMeter, 'text', { class: 'mt', x: bx, y: 37, 'text-anchor': 'middle' }, nb('leads ' + CATN[leadCat(s)]));
+      if (arrived) {
+        const t = add(gMeter, 'text', { class: surv ? 'lb' : 'warnT', x: bx, y: 52, 'text-anchor': 'middle' }, surv ? 'absorbed' : leadBad ? 'leads flash over' : 'flash-over');
+        K.fade(t, sp.a, 0);
+      }
+    }
+    K.fade(gMeter, fin(1.8), 0);
+    // The flash-over: a bright arc at the weakest part.
+    if (arrived && !surv) {
+      const ax = mx + bx, g = add(gTop, 'g', {});
+      let d;
+      if (meterBad) d = 'M' + r1(ax - 14) + ' 62L' + r1(ax - 6) + ' 57L' + r1(ax - 1) + ' 66L' + r1(ax + 5) + ' 58L' + r1(ax + 14) + ' 63';
+      else {
+        const L = (ax - 10 + mx - 6) / 2, Rr = (ax + 10 + mx + 6) / 2, M = (L + Rr) / 2;
+        d = 'M' + r1(L - 5) + ' 64L' + r1(L + 3) + ' 71L' + r1(M) + ' 63L' + r1(Rr - 3) + ' 72L' + r1(Rr + 5) + ' 66';
+      }
+      add(g, 'path', { class: 'arcH', d: d });
+      add(g, 'path', { class: 'arc', d: d });
+      K.fade(g, sp.a, 0);
+    }
+    svg.setAttribute('aria-label', aria1(s, sp));
+  }
+
+  function draw2(s) {
+    setVB(278);
+    gMeter.setAttribute('display', 'none');
+    const X = 250, c = c2(s), amps = s.dial === 'amps';
+    add(gBack, 'rect', { class: 'bus', x: 16, y: 26, width: 308, height: 12, rx: 3 });
+    add(gBack, 'rect', { class: 'bus', x: 16, y: 238, width: 308, height: 12, rx: 3 });
+    add(gBack, 'text', { class: 'lb', x: 16, y: 18 }, s.two ? 'line 1' : 'line');
+    add(gBack, 'text', { class: 'lb', x: 16, y: 270 }, s.two ? 'line 2' : 'neutral');
+    if (s.board) add(gBack, 'text', { class: 'mt', x: 324, y: 18, 'text-anchor': 'end' }, 'in a distribution board');
+    add(gBack, 'rect', { class: 'mbox', x: 24, y: 64, width: 292, height: 148, rx: 10 });
+    add(gBack, 'text', { class: 'lbm', x: 38, y: 86 }, s.tag1 ? nb(s.tag1) : 'meter');
+    if (s.tag2) add(gBack, 'text', { class: 'mt', x: 38, y: 102 }, nb(s.tag2));
+    // The probes and the path inside: fuse, then the meter's own resistance.
+    add(gBack, 'line', { class: 'lead', x1: X, y1: 38, x2: X, y2: 64 });
+    add(gBack, 'line', { class: 'lead', x1: X, y1: 212, x2: X, y2: 238 });
+    add(gBack, 'circle', { class: 'tip', cx: X, cy: 39, r: 3 });
+    add(gBack, 'circle', { class: 'tip', cx: X, cy: 237, r: 3 });
+    add(gBack, 'path', { class: 'w', d: 'M' + X + ' 64V92M' + X + ' 122V142M' + X + ' 178V212' });
+    if (c.flow > 0.01) { const g = add(gBack, 'g', {}); add(g, 'path', { class: 'flowP', d: 'M' + X + ' 38V238', 'stroke-dashoffset': r1(-Math.min(ev.t, 1.7) * 30) }); K.fade(g, c.flow, 0); }
+    add(gBack, 'rect', { class: s.fuse === 'glass' ? 'fuseG' : 'fuseB', x: X - 8, y: 92, width: 16, height: 30, rx: 3 });
+    const gp = 11 * c.gap;
+    if (gp < 0.5) add(gBack, 'line', { class: 'fw', x1: X, y1: 92, x2: X, y2: 122 });
+    else add(gBack, 'path', { class: 'fw', d: 'M' + X + ' 92V' + r1(107 - gp / 2) + 'M' + X + ' ' + r1(107 + gp / 2) + 'V122' });
+    add(gBack, 'rect', { class: 'box', x: X - 7, y: 142, width: 14, height: 36, rx: 2 });
+    add(gBack, 'text', { class: 'lb', x: X + 16, y: 111 }, 'fuse');
+    add(gBack, 'text', { class: 'lb', x: X + 16, y: 158 }, amps ? '0.1 Ω' : '10 MΩ');
+    add(gBack, 'text', { class: 'mt', x: X + 16, y: 174 }, 'inside');
+    // The dial.
+    add(gBack, 'circle', { class: 'dialC', cx: 84, cy: 150, r: 26 });
+    add(gBack, 'text', { class: 'lb', x: 60, y: 118, 'text-anchor': 'middle' }, 'V');
+    add(gBack, 'text', { class: 'lb', x: 108, y: 118, 'text-anchor': 'middle' }, 'A');
+    const a = D.dial * Math.PI / 180;
+    add(gBack, 'line', { class: 'ptr', x1: 84, y1: 150, x2: r1(84 + 19 * Math.cos(a)), y2: r1(150 + 19 * Math.sin(a)) });
+    add(gBack, 'circle', { class: 'dot', cx: 84, cy: 150, r: 4 });
+    add(gBack, 'text', { class: 'mt', x: 84, y: 196, 'text-anchor': 'middle' }, 'dial');
+    // The current in the top lead.
+    if (!amps) add(gBack, 'text', { class: 'lbm', x: X + 10, y: 56 }, K.fmt(vOf(s) / RV * 1e6, { decimals: 0 }) + ' µA');
+    else if (c.flow > 0.01) { const t = add(gBack, 'text', { class: 'lbm', x: X + 10, y: 56 }, 'current'); K.fade(t, c.flow, 0); }
+    // What the fuse did.
+    if (amps && !s.idle && c.gap > 0.5) {
+      const t = add(gBack, 'text', { class: s.fuse === 'glass' ? 'warnT' : 'lb', x: X - 14, y: 111, 'text-anchor': 'end' }, s.fuse === 'glass' ? 'arcing' : 'cleared');
+      K.fade(t, quiet() ? 1 : K.arrive(ev.t, 1.0, 0.4), 0);
+    }
+    if (c.arc > 0.01) {
+      const g = add(gTop, 'g', {}), d = 'M' + X + ' 99L' + (X - 6) + ' 103L' + (X + 5) + ' 107L' + (X - 5) + ' 111L' + X + ' 115';
+      add(g, 'path', { class: 'arcH', d: d });
+      add(g, 'path', { class: 'arc', d: d });
+      K.fade(g, c.arc, 0);
+    }
+    svg.setAttribute('aria-label', aria2(s, c));
+  }
+
+  function aria1(s, sp) {
+    const m = METERS[s.meter];
+    let t = 'A supply runs from the source through the main board and a distribution board to a socket. Its stretches are tinted CAT IV, CAT III and CAT II, from the source outwards. ';
+    t += s.unrated ? 'A meter set, not yet chosen, has its probes at the ' + PTS[s.at].name + '. ' : 'A ' + m.name + ' meter with ' + CATN[leadCat(s)] + ' leads has its probes at the ' + PTS[s.at].name + '. ';
+    if (sp && !sp.arrived) t += 'A spike is travelling in from the source, and its energy bar shrinks as it goes. ';
+    else if (sp) t += survives(s) ? 'The spike has arrived below the set\'s limit, and the set absorbed it. ' : 'The spike has arrived above the set\'s limit, and the ' + weakOf(s) + ' flashed over. ';
+    t += 'Below, bars show the spike energy at each point, against lines for what CAT II, CAT III and CAT IV sets survive.';
+    if (s.grid) t += ' A table shows the CAT II 1000 V meter surviving only at the socket, the CAT III 600 V meter at the distribution board and the socket, and the CAT IV 600 V meter at all three.';
+    return t;
+  }
+  function aria2(s, c) {
+    let t = 'A meter\'s probes sit across ' + (s.two ? 'two line bars' : 'a line bar and a neutral bar') + '. Its dial is on ' + (s.dial === 'amps' ? 'amps' : 'volts') + '. Inside, its current passes a fuse and the meter\'s own resistance. ';
+    if (s.dial === 'amps' && !s.idle) t += c.gap > 0.5 ? (s.fuse === 'glass' ? 'An arc burns across the glass fuse and the current carries on.' : 'The fuse has cleared and the current has stopped.') : 'A large current surges through it.';
+    return t;
+  }
+
+  // ================= what is on screen, in words =================
+  function sayNow(s, sp) {
+    const V = vOf(s);
+    if (s.card === 2) {
+      if (s.dial !== 'amps') return 'On volts the meter is 10 MΩ, so across ' + V + ' V it lets through only ' + K.fmt(V / RV * 1e6, { decimals: 0 }) + ' µA.';
+      const lead = 'On amps the meter is 0.1 Ω across ' + V + ' V, so on its own it would let ' + K.fmt(V / RA, { decimals: 0 }) + ' A flow.';
+      if (c2(s).gap < 0.5) return lead;
+      return lead + (s.fuse === 'glass' ? ' The glass fuse arcs, and the arc carries on.' : ' The high-breaking fuse clears it, and the current stops.');
+    }
+    const P = PTS[s.at], m = METERS[s.meter], sc = setCat(s);
+    if (sp && !sp.arrived) return 'A spike is on its way in from the source. Its energy bar shrinks along each stretch of cable.';
+    if (sp) {
+      if (survives(s)) return 'The spike reaching the ' + P.name + ' stays under the ' + CATN[sc] + ' set\'s limit. The set absorbs it, with no arc.';
+      if (weakOf(s) === 'leads') return 'The spike reaching the ' + P.name + ' stands above the ' + CATN[sc] + ' set\'s limit. The ' + CATN[sc] + ' leads flash over, though the ' + m.name + ' meter would have survived.';
+      return 'The spike reaching the ' + P.name + ' stands above the ' + CATN[sc] + ' set\'s limit. The meter flashes over, though its ' + m.volts + ' V covered the steady ' + V + ' V.';
+    }
+    return 'The probes sit at the ' + P.name + ', in the ' + CATN[P.cat] + ' stretch, on a steady ' + V + ' V. The ' + m.name + ' meter\'s volts cover it.';
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function setTxt(node, t, cls) { if (node.textContent !== t) node.textContent = t; node.className = cls || ''; }
+  function layout(i, s, sp) {
+    const d = STEPS[i], st = S[i], sol = solved(st), fr = d.free || [];
+    const has = (k) => fr.indexOf(k) >= 0;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((t, k) => { t.hidden = k !== i; });
+    CTLK.forEach((k) => { CTL[k].el.hidden = !has(k); });
+    el('controls').hidden = finished || !CTLK.some(has);
+    fireBtn.el.hidden = !has('fire') || finished;
+    el('fire').hidden = fireBtn.el.hidden;
+    replayBtn.el.hidden = !d.show || has('fire') || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    gMeter.style.pointerEvents = has('at') ? '' : 'none';
+    const say = el('say'), sayText = d.show || sol ? sayNow(s, sp) : '';
+    say.textContent = nb(sayText); say.hidden = !sayText;
+    // The two tests, on the first card.
+    const showTests = s.card === 1 && (d.show || sol) && !s.unrated;
+    el('tests').hidden = !showTests;
+    if (showTests) {
+      setTxt(el('tSteady'), steadyOK(s) ? 'passes' : 'fails', steadyOK(s) ? '' : 'bad');
+      const spk = !sp ? 'not fired yet' : !sp.arrived ? 'spike on its way' : survives(s) ? 'passes' : 'flashes over';
+      setTxt(el('tSpike'), spk, spk === 'flashes over' ? 'bad' : '');
+    }
+    // The meter's current: only on the second card, and only once it is on amps.
+    rI.el.hidden = s.card !== 2;
+    rI.el.style.visibility = s.card === 2 && s.dial !== 'amps' ? 'hidden' : '';
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, nb(opts[k]));
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    WHYS.forEach((w, k) => { w.hidden = k !== i || !!STEPS[k].show || !S[k].why; });
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    // A solved puzzle's hidden figure arrives softly.
+    Object.keys(RO_).forEach((k) => {
+      const a = !d.show && sol && d.hide && d.hide.indexOf(k) >= 0 && !quiet() ? K.arrive(R, 0, 0.6) : 1;
+      K.fade(RO_[k].el, a, 0);
+    });
+  }
+  function render(i) {
+    const s = nowS(), sp = spikeOf(s);
+    layout(i, s, sp);
+    if (finished) return;
+    gBack.textContent = ''; gMeter.textContent = ''; gTop.textContent = '';
+    if (s.card === 2) draw2(s); else draw1(s, i, sp);
+  }
+
+  // The pure model: the screen and its controls -> the steady voltage at the probes, and the
+  // current the meter alone would let flow (volts ÷ its resistance inside).
+  K.model((p) => {
+    const s = stateOf(p), V = vOf(s);
+    return { steadyVolts: V, meterCurrent: s.card === 2 && s.dial === 'amps' ? V / RA : V / RV };
+  });
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); return; }
+    noticeUser(p);
+    const s = nowS();
+    syncShot(s);
+    syncEv(s);
+    if (hid(i, 'meterCurrent')) rI.set('?');
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    kick();
+    render(i);
+  });
+
+  // ================= known answers, worked out by hand =================
+  const atS = (i, o) => K.at(Object.assign({ step: i }, o || {}));
+  const mk = (o) => Object.assign({ i: 0, card: 1, at: 'socket', meter: 'm3', leads: 'match', volts: 0 }, o);
+  K.check('Steady voltage at the probes: 400 V at the main board and the distribution board, 230 V at the socket and across the live bar, 440 V on the insulated supply', () =>
+    atS(5, { at: 'main' }).steadyVolts === 400 && atS(5, { at: 'dist' }).steadyVolts === 400 && atS(5, { at: 'socket' }).steadyVolts === 230 &&
+    atS(9).steadyVolts === 230 && atS(10).steadyVolts === 400 && atS(11).steadyVolts === 440);
+  K.check('On volts the 10 MΩ lets 230 V push 23 µA; on amps the 0.1 Ω lets it push 2300 A, and 400 V push 4000 A', () =>
+    K.near(atS(9, { dial: 'volts' }).meterCurrent * 1e6, 23, 1e-9) && K.near(atS(9, { dial: 'amps' }).meterCurrent, 2300, 1e-6) &&
+    K.near(atS(10).meterCurrent, 4000, 1e-6) && K.near(atS(12).meterCurrent, 2300, 1e-6));
+  K.check('The spike energy falls along the cable, and the tints change where it crosses a line: the main board falls in the CAT IV band, the distribution board in CAT III, the socket in CAT II', () => {
+    const e = (k) => Ex(PTS[k].x), band = (k) => (e(k) > LIM[3] ? 4 : e(k) > LIM[2] ? 3 : 2);
+    return e('main') > e('dist') && e('dist') > e('socket') && e('main') <= LIM[4] && K.near(Ex(B1), LIM[3], 1e-12) && K.near(Ex(B2), LIM[2], 1e-12) &&
+      PTK.every((k) => band(k) === PTS[k].cat) && PTS.main.x < B1 && PTS.dist.x > B1 && PTS.dist.x < B2 && PTS.socket.x > B2;
+  });
+  K.check('A set survives where its category, the lower of meter and leads, matches or beats the tint; every meter here passes the steady test everywhere', () =>
+    PTK.every((pk) => MKEYS.every((m) => ['match', 'l2', 'l3'].every((l) => {
+      const s = mk({ at: pk, meter: m, leads: l }), c = Math.min(METERS[m].cat, l === 'match' ? METERS[m].cat : LEADS[l].cat);
+      return survives(s) === (c >= PTS[pk].cat) && steadyOK(s);
+    }))));
+  K.check('A CAT III 1000 V meter offers better protection than a CAT III 600 V meter, but a CAT II 1000 V meter is not better than a CAT III 600 V meter', () => {
+    const sv = (m, pk) => survives(mk({ at: pk, meter: m }));
+    return PTK.every((pk) => sv('m3k', pk) === sv('m3', pk)) && METERS.m3k.volts > METERS.m3.volts && sv('m3', 'dist') && !sv('m2k', 'dist') &&
+      PTK.every((pk) => !sv('m2k', pk) || sv('m3', pk));
+  }, { source: SRC1 });
+  K.check('Higher categories are closer to the power source and need more protection', () =>
+    PTS.main.x < PTS.dist.x && PTS.dist.x < PTS.socket.x && PTS.main.cat > PTS.dist.cat && PTS.dist.cat > PTS.socket.cat &&
+    PTK.every((pk) => MKEYS.filter((m) => survives(mk({ at: pk, meter: m }))).every((m) => METERS[m].cat >= PTS[pk].cat)), { source: SRC2 });
+  K.check('The test leads must have an equal or greater CAT rating as well: a CAT IV meter on CAT II leads is a CAT II set, and its leads flash over at the distribution board', () => {
+    const s = mk({ at: 'dist', meter: 'm4', leads: 'l2' }), t = mk({ at: 'dist', meter: 'm4', leads: 'l3' });
+    return setCat(s) === 2 && !survives(s) && weakOf(s) === 'leads' && survives(t);
+  }, { source: SRC1 });
+  K.check('Ideally a meter is an open circuit for voltage measurements and a short circuit for current measurements: 10 MΩ on volts, 0.1 Ω on amps', () =>
+    K.near(RV / RA, 1e8, 1) && atS(9, { dial: 'volts' }).meterCurrent < 1e-3 && atS(9, { dial: 'amps' }).meterCurrent > 1000, { source: SRC4 });
+  K.check('The typed answers: 1 meter, 4000 A and 2300 A come from the rule, and each slip is the mistake its hint names', () => {
+    const at6 = (m) => mk({ at: 'main', meter: m }), count = (f) => MKEYS.filter(f).length;
+    const both = count((m) => steadyOK(at6(m)) && survives(at6(m))), byV = count((m) => steadyOK(at6(m))), withIII = count((m) => METERS[m].cat >= 3);
+    const sv = (d) => d.slips.map((x) => x.value).join(','), d6 = STEPS[6], d10 = STEPS[10], d12 = STEPS[12];
+    return d6.answer === both && both === 1 && sv(d6) === [byV, withIII].join(',') &&
+      K.near(d10.answer, atS(10).meterCurrent, 1e-6) && sv(d10) === [Math.round(VS / RA), Math.round(VB * RA)].join(',') &&
+      K.near(d12.answer, atS(12).meterCurrent, 1e-6) && sv(d12) === [0, Math.round(VS * RA)].join(',');
+  });
+  K.check('Thirteen screens, six that show and seven to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options', () =>
+    STEPS.length === 13 && STEPS.filter((d) => d.show).length === 6 &&
+    STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && (d.script || []).every((e) => e[0] <= d.dur - 0.4))) &&
+    STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0));
+  K.check('A fired spike shows its result within 3 s, even at the socket, the farthest point', () => PTK.every((k) => trav(k) + 0.5 <= 3));
+  K.check('On screens without controls, the point, meter, leads, dial and fuse switches change nothing', () =>
+    STEPS.map((d, i) => i).filter((i) => !(STEPS[i].free || []).length).every((i) => {
+      const a = atS(i), b = atS(i, { at: 'main', meter: 'm2k', leads: 'l2', dial: 'amps', fuse: 'glass' });
+      return a.steadyVolts === b.steadyVolts && a.meterCurrent === b.meterCurrent;
+    }));
+
+  K.ready();
+</script>

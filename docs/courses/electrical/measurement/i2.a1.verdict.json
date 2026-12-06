@@ -1,0 +1,245 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Divider of two 1 MΩ on 24 V: no meter gives 12.0 V each; 10 MΩ reads 11.4 V (4.8% low, top 12.6 V); 1 MΩ reads 8.00 V (33.3% low); 100 kΩ 2.00 V; 10 kΩ 0.235 V; 3 kΩ 0.0716 V (99.4% low)",
+        "ok": true
+      },
+      {
+        "label": "The higher the meter's resistance, the less it loads the circuit: the reading rises with every larger setting toward the ideal",
+        "ok": true,
+        "source": "https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-i-dc/dc-metering-circuits/voltmeter-impact-on-measured-circuit"
+      },
+      {
+        "label": "Ideally the input is an open circuit on volts and a short circuit on amps: an endless meter reads the full share, and a meter with no resistance passes the full current",
+        "ok": true,
+        "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf"
+      },
+      {
+        "label": "Putting the meter in the circuit changes the total resistance, and so the current it measures: every supply reads below its no-meter current",
+        "ok": true,
+        "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf"
+      },
+      {
+        "label": "On amps through 0.1 Ω: the 2 V cell into 1 Ω reads 1.82 A against 2.00 A (9.1% low, burden 0.18 V); 24 V into 12 Ω reads 1.98 A (0.8% low, burden 0.20 V); 12 V into 4 Ω reads 2.93 A against 3.00 A (burden 0.29 V)",
+        "ok": true
+      },
+      {
+        "label": "Ghost: 1 nF at 50 Hz is 3.18 MΩ; the 10 MΩ meter reads 219 V (4.7% low), 1 MΩ 68.9 V, 100 kΩ 7.22 V, 10 kΩ 0.723 V, 3 kΩ 0.217 V (99.9% low); added like resistors the 1 MΩ would read 55.0 V",
+        "ok": true
+      },
+      {
+        "label": "Shorter run: 0.5 nF is 6.37 MΩ at 50 Hz; a 10 MΩ meter reads 194 V on it, and the 3 kΩ setting 0.108 V",
+        "ok": true
+      },
+      {
+        "label": "A low-impedance input is not fooled by a ghost: the low setting collapses the ghost, while a supply with almost no resistance behind it holds its voltage",
+        "ok": true,
+        "source": "https://media.fluke.com/0238c8d1-3347-4558-8405-b106006866be_original%20file.pdf"
+      },
+      {
+        "label": "The triangle closes: at every setting the meter's and the capacitor's voltages, squared and added, make 230 V squared",
+        "ok": true
+      },
+      {
+        "label": "Screen 5: 10 MΩ across two 10 kΩ reads 6 mV low, as the meter sees only 5 kΩ; on the 1 MΩ divider it sags 571 mV",
+        "ok": true
+      },
+      {
+        "label": "The worked example: 10 MΩ across two 2.2 MΩ reads 10.8 V, 9.9% low; a meter a hundred times the circuit's 0.5 MΩ reads within 1%",
+        "ok": true
+      },
+      {
+        "label": "The typed answers: 3.18 MΩ, 8.00 V, 6 mV, 2.93 A, 68.9 V and 0.07 V come from the rule, and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options",
+        "ok": true
+      },
+      {
+        "label": "On screens without controls, the hook-up, meter and supply pickers change nothing",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "hook",
+      "meter",
+      "supply"
+    ],
+    "readouts": [
+      "meterReads",
+      "idealReads",
+      "changePct"
+    ],
+    "outputs": [
+      "meterReads",
+      "idealReads",
+      "changePct"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Recall: a capacitor at 50 Hz",
+          "A meter across a divider",
+          "A 1 MΩ meter",
+          "Shrink the meter",
+          "A stiff divider",
+          "The meter on amps",
+          "Burden on 12 V",
+          "A ghost voltage",
+          "A 1 MΩ meter on the ghost",
+          "Low impedance",
+          "A spare core",
+          "Low impedance on the divider"
+        ],
+        "value": 0
+      },
+      {
+        "id": "hook",
+        "kind": "choice",
+        "label": "Hook-up",
+        "options": [
+          "across",
+          "series",
+          "ghost"
+        ],
+        "labels": [
+          "Across",
+          "In series",
+          "Ghost"
+        ],
+        "value": "ghost",
+        "index": 2,
+        "shown": false
+      },
+      {
+        "id": "meter",
+        "kind": "choice",
+        "label": "Meter on volts",
+        "options": [
+          "3k",
+          "10k",
+          "100k",
+          "1M",
+          "10M"
+        ],
+        "labels": [
+          "3 kΩ",
+          "10 kΩ",
+          "100 kΩ",
+          "1 MΩ",
+          "10 MΩ"
+        ],
+        "value": "10M",
+        "index": 4,
+        "shown": false
+      },
+      {
+        "id": "supply",
+        "kind": "choice",
+        "label": "Supply",
+        "options": [
+          "cell",
+          "dc24"
+        ],
+        "labels": [
+          "2 V cell",
+          "24 V supply"
+        ],
+        "value": "cell",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The meter"
+    ],
+    "answers": [
+      {
+        "id": "a-xc",
+        "answer": 3.18,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-v1m",
+        "answer": 8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-mv",
+        "answer": 6,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-amp",
+        "answer": 2.93,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-g1m",
+        "answer": 68.9,
+        "accept": [
+          69
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-lo",
+        "answer": 0.07,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

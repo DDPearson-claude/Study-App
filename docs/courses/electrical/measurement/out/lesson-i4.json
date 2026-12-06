@@ -1,0 +1,465 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T15:43:44.422Z",
+ "startedAt": "2026-12-06T15:43:44.422Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i4",
+  "title": "Safe instruments: the category, not just the volts",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is a CAT II 1000 V meter flash over and a CAT III 600 V meter survive when you fire at the distribution board, with the spike standing above the CAT II line.",
+   "title": "The transient and the rating",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Step",
+     "min": 0,
+     "max": 12,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "steadyVolts",
+     "label": "Steady voltage at the probes",
+     "unit": "V",
+     "decimals": 0
+    },
+    {
+     "id": "meterCurrent",
+     "label": "Current the meter allows",
+     "unit": "A",
+     "decimals": 0
+    }
+   ],
+   "whatAmILookingAt": "Thirteen small screens share one picture on two cards, with Back and Continue. Six show an idea and seven ask you to try it. There are no marks and no timers.\n\nThe first card. A supply runs left to right: the source, the main board at the origin where the supply comes in, a distribution board, and a socket. Each stretch is tinted by its measurement category. CAT IV covers the source and the main board. CAT III covers the fixed wiring and the distribution board. CAT II covers the socket and what plugs into it. A meter with its two leads can be dragged to any of the three points. Steady voltage at the probes shows 400 V, line to line, at the main board and the distribution board, and 230 V at the socket. Current the meter allows is hidden on this card.\n\nThe transient. A Fire button sends a spike in from the source. An energy bar rides along with it and shrinks after each stretch of cable, because the cable's impedance limits the current the spike can push and soaks up some of its energy. The bar is labelled \"picture, not to scale\": it shows which point gets more, not how much. Three lines across the bar mark what a CAT II, a CAT III and a CAT IV set is built to survive. The tints change where the bar crosses a line, so a point's category is the band its spike falls in.\n\nThe rating panel. Three meter buttons: CAT II 1000 V, CAT III 600 V and CAT IV 600 V. Two lead buttons: CAT II and CAT III. The buttons wrap at 360 px, with no word split. The set's category is the lower of the meter's and the leads'. Two tests are run at the meter's point. The steady test passes when the meter's volts cover the steady voltage there. Every meter here passes it everywhere. The transient test passes when the set's category matches or beats the point's tint. When it fails, the weakest part flashes over: a bright arc drawn at the meter or at the leads, whichever has the lower category. When it passes, the spike is drawn absorbed with no arc. The CAT IV limit line has its own dash pattern, with space between it and the panel's title. After a right Check, any part the answer brings in, such as the energy bars, the meter's name or the two tests, fades in.\n\nThe second card. The meter's probes sit across a live bar, line to neutral, and Steady voltage at the probes shows 230 V. A dial picks Volts or Amps. On Volts the meter is the 10 MΩ from lesson 2, so it lets through 230 ÷ 10 MΩ = 23 µA, labelled on the picture, and Current the meter allows is hidden. On Amps it is 0.1 Ω inside, lesson 2's example for shunt, fuse and leads. Its probes are then a near short, and Current the meter allows shows 230 ÷ 0.1 = 2,300 A, before the supply's own impedance takes its share. A fuse picker offers the High-breaking fuse, as fitted, and a Low-breaking fuse. With the high-breaking fuse the fuse clears and the current stops. With the low-breaking fuse an arc is drawn across the fuse, labelled \"may not clear\", and the current is drawn still flowing. A short live line under the picture says what happened, without repeating the numbers.\n\nThe screens. Screen 1 shows the first card with the meter at the socket. Its words: \"A supply runs from its source to the main board, then a distribution board, then a socket. Each stretch's tint shows its category. CAT IV covers the origin, where the supply comes in. CAT III covers the fixed wiring and distribution boards. CAT II covers the socket. A meter set must pass two tests. Its volts must cover the steady voltage. Its category must cover the spikes at that point.\"\n\nScreen 2 fires the spike. Its words: \"Remember the spike when a coil's switch opens? Supplies carry spikes like that, from switching and from lightning. Here one comes in from the source. Each stretch of cable shrinks its energy bar. The cable's impedance limits the current the spike can push. So the same spike is fiercest at the main board and mildest at the socket.\" Read sentence: \"The spike is fired from the source. Its energy bar is largest at the main board and shrinks after each stretch of cable.\"\n\nScreen 3: a spike comes in from the supply. Where does it carry the most energy? Options: \"At the main board\", \"At the distribution board\", \"At the socket\". Hint for the distribution board: there is still a stretch of cable between it and the source. Look nearer. Hint for the socket: the socket has the most cable between it and the source. Why: the main board has the least cable between it and the source. So it has the least impedance to tame the spike.\n\nScreen 4 puts the CAT II 1000 V meter at the distribution board and fires. Its words: \"Here a CAT II 1000 V meter reads the distribution board's 400 V. The steady test passes, because 1000 V covers 400 V. Then the spike arrives. Its energy here is more than a CAT II set is built for. So the meter flashes over: the spike strikes an arc inside it. The supply then feeds that arc, right at your hands. Its extra volts did not make it fit for the spikes here.\" Read sentence: \"At the distribution board, the CAT II 1000 V meter reads 400 V within its rating. Then the spike arrives and it flashes over.\"\n\nScreen 5: you need to read 400 V at a distribution board. Which meter is fit for it? Options: \"CAT III 600 V\", \"CAT II 1000 V\", \"Either: both cover 400 V\". Hint for CAT II 1000 V: its volts cover the steady 400 V, but what did the spike do to it here? Hint for either: both pass the steady test. Only one is built for the spikes at a distribution board. Why: the distribution board is tinted CAT III. The CAT III 600 V meter covers both its 400 V and its spikes. The CAT II meter's extra volts do not make up for its lower category.\n\nScreen 6 tries each meter at each point. Its words: \"A meter survives where its category matches or beats the tint. So the CAT IV 600 V meter survives at every point here. For a given place, check the category first, then the volts. Within one category, more volts means a taller test spike. So CAT III 1000 V beats CAT III 600 V.\" Read sentence: \"The CAT IV 600 V meter survives at all three points. The CAT III 600 V meter survives at the distribution board and the socket. The CAT II 1000 V meter survives only at the socket.\"\n\nScreen 7: at the main board, on 400 V, how many of the three meters pass both tests? Typed, a whole number: 1. Slips: 3 goes by the volts alone, hint: all three cover 400 V. Now check each category against the tint. 2 counts the CAT III meter, hint: the CAT III meter suits the distribution board. The main board is tinted CAT IV. Why: only the CAT IV 600 V meter passes. All three cover the steady 400 V, but the main board is CAT IV.\n\nScreen 8 fits CAT II leads to the CAT IV 600 V meter at the distribution board and fires. Its words: \"The leads are part of the set. Here a CAT IV 600 V meter has CAT II leads at the distribution board. The spike arrives and the leads flash over. The meter would have survived. A set is only as good as its weakest part. So the leads need an equal or higher category than the meter.\" Read sentence: \"A CAT IV meter with CAT II leads sits at the distribution board. The spike flashes over at the leads.\"\n\nScreen 9: a CAT IV 600 V meter with CAT II 1000 V leads, at a distribution board. Is the set fit? Options: \"No: the leads make it a CAT II set\", \"Yes: the meter is CAT IV\", \"Yes: the leads cover 1000 V\". Hint for the meter: the set takes the lower category. Which part is lower? Hint for the leads' volts: 1000 V covers the steady voltage, but the leads' category is CAT II. Why: the set takes the lower category, which is CAT II. The board is CAT III, so the leads flash over.\n\nScreen 10 shows the second card. Its words: \"One ship's crew member tried to read a live system's voltage with his meter set to resistance. Here the meter sits across a live bar at 230 V. On volts its 10 MΩ lets through 23 µA. Say it was left on amps from the last job. On amps it has about 0.1 Ω inside, so its probes are a near short. The meter alone would let 2,300 A flow. Its fitted high-breaking fuse clears it. A low-breaking fuse may not break this current.\" Read sentence: \"On amps across 230 V, the meter allows 2,300 A. The high-breaking fuse clears it. A low-breaking fuse may not break it.\"\n\nScreen 11: a meter is left on amps, with 0.1 Ω inside. It goes across two lines at 400 V. What current would the meter alone let flow? Typed, in amps: 4000. Slips: 2300 uses the 230 V, hint: these probes are across two lines, so use 400 V. 40 multiplies, hint: current is volts divided by resistance. Why: 400 ÷ 0.1 = 4,000 A.\n\nScreens 12 and 13 mix the ideas. Screen 12: a 440 V insulated supply has an earth fault on one line. You check a healthy line to earth at a distribution board. Which set do you take? Options: \"CAT III 600 V meter, CAT III leads\", \"CAT II 1000 V meter, CAT III leads\", \"CAT III 600 V meter, CAT II leads\". Hint for the CAT II meter: its volts are plenty, but the board is tinted CAT III. Hint for the CAT II leads: the set takes the lower category of meter and leads. Why: after a solid first fault, the healthy line can sit at the full 440 V to earth. That is inside 600 V. Here the board is taken as CAT III, and the leads match it. Afloat, a board's category is a judgement, made by how near it is to the generators or battery. When unsure, take the higher category.\n\nScreen 13: a CAT III 1000 V meter with CAT III leads is at a distribution board. It is still on amps, with 0.1 Ω inside. The probes touch line and neutral at 230 V. What current would the meter alone let flow? Typed, in amps: 2300. Slips: 0 trusts the category, hint: the category is about spikes. It does nothing about a wrong setting. 23 multiplies, hint: current is volts divided by resistance. Why: 230 ÷ 0.1 = 2,300 A. The category says what spike the set survives. The dial and the fuse decide this.\n\nEach wrong answer gets a one-line hint naming its slip. Why? gives the working. A right Check draws the answer on the picture. Each show screen's words make sense without touching anything, at most about 90 words a screen.",
+   "ignores": "The energy bar is a picture, not to scale. It falls smoothly along the cable. Real spikes vary from one event to the next, and nobody measures their energy on site. The standard describes the categories as bands for places in an installation. The picture draws their edges at the boards. The flash-over is drawn as all or nothing at one line. Real sets are tested with a margin. The test spike also grows with the volts mark. The picture's volts check only the steady voltage. A higher category fires a bigger spike, or one from a stiffer source. The 0.1 Ω and 10 MΩ are lesson 2's example values. The supply's own impedance makes the amps-setting current less than the meter alone allows. It can be several times less, set by the loop impedance at that point. Circuits not connected to the mains fall outside the three categories drawn. Electronics on an isolated low-voltage supply is one example.",
+   "numbers": [
+    {
+     "label": "Number of screens",
+     "value": 13,
+     "kind": "assumed"
+    },
+    {
+     "label": "Steady voltage at the boards, line to line, in volts",
+     "value": 400,
+     "kind": "assumed"
+    },
+    {
+     "label": "Steady voltage at the socket, in volts",
+     "value": 230,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example meter volts rating, higher, in volts",
+     "value": 1000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example meter volts rating, lower, in volts",
+     "value": 600,
+     "kind": "assumed"
+    },
+    {
+     "label": "Meter on volts, input resistance, in MΩ",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Current through the meter on volts at 230 V, in µA",
+     "value": 23,
+     "kind": "computed"
+    },
+    {
+     "label": "Meter on amps, shunt, fuse and leads, in Ω",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Current the meter allows on amps at 230 V, in amps",
+     "value": 2300,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 answer, meters passing at the main board",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 slip: counted by volts alone",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 slip: counted the CAT III meter",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 11 current on amps at 400 V, in amps",
+     "value": 4000,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 11 slip: volts times resistance, in amps",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Insulated supply line voltage, in volts",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 13 slip: trusting the category, in amps",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 13 slip: volts times resistance, in amps",
+     "value": 23,
+     "kind": "computed"
+    },
+    {
+     "label": "Analogy MCB current rating, in amps",
+     "value": 32,
+     "kind": "assumed"
+    },
+    {
+     "label": "Analogy MCB breaking capacity, in kA",
+     "value": 6,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A meter carries two marks, and each does a different job. The category says what kind of point in the supply the meter is built for. That sets how much energy is behind the spikes it can survive. The volts mark says what steady voltage it can stand. Within a category, it also sets how tall a test spike it must survive.\n\nRemember the spike when a coil's switch opens? Supplies carry spikes like that too, from switching and from lightning. A spike lasts only a moment. But its peak can reach many thousands of volts. A big enough spike strikes an arc inside a meter. A supply that can deliver a large current then feeds that arc. A higher-category meter has wider gaps inside, so it takes a bigger spike without arcing. How big a spike reaches you depends on where you stand. Every stretch of cable has impedance. It limits the current a spike can push and soaks up some of its energy. So the same spike is fiercest near the source and mildest far out. That gives the bands. CAT IV sits at the origin, where the supply comes in. CAT III runs through the fixed wiring and distribution boards. CAT II covers sockets and what plugs into them. Higher categories sit closer to the source and need more protection.\n\nThis is why more volts does not by itself mean safer. Take a 400 V distribution board. A CAT II 1000 V meter and a CAT III 600 V meter both cover the steady 400 V. Only the CAT III meter is built for the spikes at that point. So a CAT II 1000 V meter is no better than a CAT III 600 V meter.[^1] Within one category, more volts means a taller test spike. So CAT III 1000 V beats CAT III 600 V. The leads are part of the set, and the weakest part decides it. So the leads need an equal or higher category than the meter.[^2]\n\nThe category is about spikes. It does nothing about a wrong setting. On amps, a meter is meant to be as close to a short circuit as it can be. Its shunt, fuse and leads come to about 0.1 Ω, as in lesson 2. Across 230 V that lets up to 2,300 A flow. The meter's own fuse is what should stop it, so it must be rated to break that current. The category mark does not limit this current. **Choose a meter set for the place as well as the voltage. Its category must match or beat the point's. Its volts must cover the highest voltage there. Its leads' category must match or beat the meter's.**"
+  },
+  "analogy": {
+   "text": "You know this split from protective devices. A 32 A MCB's current rating says what it carries all day. Its breaking capacity says what fault it can clear, say 6 kA. Prospective fault current is highest at the origin and falls with every stretch of cable. So a device that suits a far sub-board can be wrong at the origin, whatever its amps. The meter's volts are like the MCB's 32 A. Its category is like the breaking capacity.",
+   "breaks": "You check a breaking capacity against a fault current you can measure or calculate. A category is a band set by where you stand. Nobody works out the spike's energy on site. And the MCB must interrupt the fault. The meter only has to survive the spike without arcing. A meter's volts mark also raises the test spike it must survive. An MCB's 32 A says nothing about its breaking capacity."
+  },
+  "practice": {
+   "text": "Start with the safe way. Test dead wherever you can, using your safe isolation. Prove the tester on a known source, test, then prove it again. Take a live reading only when the job needs one.\n\n- Find the category of the point. The origin is CAT IV. The fixed wiring and distribution boards are CAT III. Sockets and plug-in equipment are CAT II. The nearer the source, the higher the category.\n- Find the highest voltage the probes can see. On an insulated supply with one earth fault, a healthy line can sit at up to the full line voltage to earth.\n- Read the meter's mark for that category. Many meters carry two marks, such as CAT III 1000 V and CAT IV 600 V. The mark for your category must cover your voltage. The marks come from BS EN 61010, the UK's version of IEC 61010.[^3]\n- Check that the leads, probes and clips carry an equal or higher category. Use GS38 leads: fused, shrouded, with short tips.\n- Set the dial to volts before the probes go on. Check that the display shows volts.\n- Replace a blown meter fuse only with the type the maker names.\n\n**Rules of thumb:** category first, then volts. A meter that is not CAT rated has no place in high-energy three-phase work. A meter on amps across a supply is a short circuit with a fuse in it.\n\n**Worked example:** you need to read 400 V at a distribution board. In your bag are a CAT II 1000 V meter, a CAT III 600 V meter and CAT III leads. The board is CAT III. Both meters cover 400 V. Only the CAT III 600 V meter is built for the spikes there. With CAT III leads, the set is CAT III 600 V, so it is fit. Check the dial before the probes go on. Left on amps, it has 0.1 Ω inside. Line to neutral, it would let 230 ÷ 0.1 = 2,300 A flow.\n\nAfloat, the same rule holds: the nearer the point is to the generators or battery, the higher the category. Placing a boat's board in a category is a judgement. When unsure, take the higher category. A scope's probe and its ground clip come in lesson 6.\n\n**Common mistakes**\n- Choosing by the volts alone, as if a CAT II 1000 V meter beats a CAT III 600 V one.\n- Fitting low-category leads to a high-category meter.\n- Probing a supply with the dial still on amps.\n- Fitting a cheaper fuse in place of the maker's high-breaking fuse.\n- Skipping the proving step before and after a test."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "APP NOTE: 6004961 Test Tool Selection Safety Checklist",
+    "url": "https://media.fluke.com/26017a07-f3af-49c9-9a95-b1060068a09d_original%20file.pdf",
+    "quote": "For example, a CAT III 1000 V meter offers superior protection to a CAT III 600 V rated meter, but a CAT II 1000 V rated meter is not superior to a CAT III 600 V rated meter"
+   },
+   {
+    "n": 2,
+    "title": "APP NOTE: 6004961 Test Tool Selection Safety Checklist",
+    "url": "https://media.fluke.com/26017a07-f3af-49c9-9a95-b1060068a09d_original%20file.pdf",
+    "quote": "Multimeters that are not CAT rated should never be used in high energy, three-phase electrical work environments. Be sure that the test leads you use with the meter have an equal or greater CAT rating as well."
+   },
+   {
+    "n": 3,
+    "title": "TEST INSTRUMENTS FOR ELECTRICAL INSTALLATIONS",
+    "url": "https://www.electricalsafetyfirst.org.uk/media/1ctagxqn/best_practice-guide-7_issue-22.pdf",
+    "quote": "BS EN 61557 requires compliance with the safety requirements of BS EN 61010 . Test instruments must be of a category appropriate to the overvoltages likely to be encountered."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: concept -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 46rem; }\n  .caption { max-width: 36rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; max-width: 36rem; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .fig svg { display: block; width: 100%; height: auto; max-width: 30rem; margin-inline: auto; }\n  .fig text { font-family: var(--k-font); }\n  .fig .mt { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .fig .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .fig .lbm { font: 700 13px var(--k-font); fill: var(--k-accent2); }\n  .fig .warnT { font: 700 13px var(--k-font); fill: var(--k-warn); }\n  .fig .tint { fill: var(--k-accent2); }\n  .fig .sup { fill: none; stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }\n  .fig .box { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }\n  .fig .mbox { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2; }\n  .fig .mbox.bad { stroke: var(--k-warn); }\n  .fig .w { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }\n  .fig .dot, .fig .tip { fill: var(--k-ink); }\n  .fig .axis { stroke: var(--k-muted); stroke-width: 1; }\n  .fig .ln { stroke: var(--k-ink); stroke-width: 1.3; }\n  .fig .ln3 { stroke-dasharray: 7 4; }\n  .fig .ln2 { stroke-dasharray: 2 3; }\n  .fig .ln4 { stroke-dasharray: 12 3 2 3; }\n  .fig .ln.mine { stroke: var(--k-accent2); stroke-width: 2.6; }\n  .fig .ln.bad { stroke: var(--k-warn); }\n  .fig .pbar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.2; }\n  .fig .rbar, .fig .spk { fill: var(--k-accent2); }\n  .fig .arcH { fill: none; stroke: var(--k-fill2); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }\n  .fig .arc { fill: none; stroke: var(--k-warn); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n  .fig .lead { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }\n  .fig .lead.bad { stroke: var(--k-warn); }\n  .fig .bus { fill: var(--k-strong); }\n  .fig .flowP { fill: none; stroke: var(--k-accent2); stroke-width: 6; stroke-dasharray: 9 6; }\n  .fig .fuseB { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.4; }\n  .fig .fuseG { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1; }\n  .fig .fw { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }\n  .fig .dialC { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }\n  .fig .ptr { stroke: var(--k-accent2); stroke-width: 3.5; stroke-linecap: round; }\n  .fig .meterG { cursor: grab; }\n  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 10px; }\n  .tests { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 10px; }\n  .test { padding: 8px 12px; border-radius: var(--k-r); background: var(--k-panel); }\n  .test .k-label { display: block; }\n  .test b { display: block; font-size: 1.05rem; line-height: 1.35; }\n  .test b.bad { color: var(--k-warn); }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  .firerow { display: flex; flex-wrap: wrap; gap: 10px; }\n  .firerow .k-btn { flex: 1 1 10rem; min-height: 48px; }\n  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }\n  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }\n  .picks .k-btn[aria-pressed=\"true\"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <div id=\"tasks\"></div>\n    <div class=\"fig\" id=\"fig\"><svg id=\"sv\" viewBox=\"0 0 340 304\" width=\"100%\" role=\"img\" aria-label=\"\"></svg></div>\n    <div class=\"k-controls\" id=\"controls\"></div>\n    <div class=\"firerow\" id=\"fire\"></div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <p class=\"say\" id=\"say\"></p>\n    <div class=\"k-readouts\" id=\"outs\"></div>\n    <div class=\"tests\" id=\"tests\">\n      <div class=\"test\"><span class=\"k-label\">Steady test</span><b id=\"tSteady\"></b></div>\n      <div class=\"test\"><span class=\"k-label\">Transient test</span><b id=\"tSpike\"></b></div>\n    </div>\n    <div class=\"picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div id=\"whys\"></div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p id=\"finish\"></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">A picture, not to scale. The voltages, the 10 MΩ and the 0.1 Ω are example values.</p>\n\n<script>\n  // ================= the rules =================\n  // A meter set passes two tests at a point. Steady: the meter's volts cover the steady voltage.\n  // Transient: the spike's energy there is within what the set's category survives. The set takes\n  // the lower category of meter and leads. Each stretch of cable shrinks the spike's energy, so\n  // the tints (CAT IV, III, II) change where the energy crosses each set's limit.\n  const SRC1 = 'https://media.fluke.com/26017a07-f3af-49c9-9a95-b1060068a09d_original%20file.pdf';\n  const VB = 400, VS = 230;            // steady volts: line to line at the boards, and at the socket (examples)\n  const RV = 10e6, RA = 0.1;           // the meter inside: on volts and on amps (lesson 2's examples)\n  const SX = 20, LY = 92, PB = 276, EH = 100;   // the source, the supply line, the energy panel's floor and scale\n  const PTS = {\n    main: { x: 112, cat: 4, name: 'main board', v: VB },\n    dist: { x: 214, cat: 3, name: 'distribution board', v: VB },\n    socket: { x: 302, cat: 2, name: 'socket', v: VS },\n  };\n  const PTK = ['main', 'dist', 'socket'];\n  const B1 = 163, B2 = 262;            // where the tint changes\n  // The spike's energy along the cable: a picture, falling smoothly from the source.\n  const Ex = (x) => 0.95 * Math.exp(-(x - SX) / 220);\n  // What each category of set survives: the tints change where the energy crosses these lines.\n  const LIM = { 2: Ex(B2), 3: Ex(B1), 4: 1 };\n  const METERS = {\n    m2k: { cat: 2, volts: 1000, name: 'CAT II 1000 V' },\n    m3: { cat: 3, volts: 600, name: 'CAT III 600 V' },\n    m4: { cat: 4, volts: 600, name: 'CAT IV 600 V' },\n    m3k: { cat: 3, volts: 1000, name: 'CAT III 1000 V' },\n  };\n  const MKEYS = ['m2k', 'm3', 'm4'];\n  const LEADS = { l2: { cat: 2 }, l3: { cat: 3 } };\n  const CATN = { 2: 'CAT II', 3: 'CAT III', 4: 'CAT IV' };\n  const SPEED = 140;                   // drawing units a second: the spike in slow motion\n  const trav = (at) => (PTS[at].x - SX) / SPEED;\n  const el = (id) => document.getElementById(id);\n\n  const leadCat = (s) => (s.leads === 'match' ? METERS[s.meter].cat : LEADS[s.leads].cat);\n  const setCat = (s) => Math.min(METERS[s.meter].cat, leadCat(s));\n  const weakOf = (s) => (leadCat(s) < METERS[s.meter].cat ? 'leads' : 'meter');\n  const vOf = (s) => s.volts || (s.card === 2 ? VS : PTS[s.at].v);\n  const steadyOK = (s) => METERS[s.meter].volts >= vOf(s);\n  const survives = (s) => Ex(PTS[s.at].x) <= LIM[setCat(s)];\n\n  // A number never splits from its unit, nor CAT from its numeral.\n  const nb = (t) => String(t).replace(/(\\d) (?=(?:V|A|µA|MΩ|Ω)(?![A-Za-z]))/g, '$1 ').replace(/CAT (?=[IV])/g, 'CAT ');\n\n  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================\n  const OPT3 = ['At the main board', 'At the distribution board', 'At the socket'];\n  const OPT5 = ['CAT II 1000 V', 'CAT III 600 V', 'Either: both cover 400 V'];\n  const OPT9 = ['Yes: the meter is CAT IV', 'No: the leads make it a CAT II set', 'Yes: the leads cover 1000 V'];\n  const OPT12 = ['CAT II 1000 V meter, CAT III leads', 'CAT III 600 V meter, CAT II leads', 'CAT III 600 V meter, CAT III leads'];\n  const STEPS = [\n    { show: true, free: ['at'], name: 'The supply and its categories', cfg: { at: 'main', meter: 'm3' }, dur: 3, script: [[0.6, 'at', 'socket']],\n      text: 'A supply runs from its source to the main board, then a distribution board, then a socket. Each stretch\\'s tint shows its *category*. CAT IV covers the origin, where the supply comes in. CAT III covers the fixed wiring and distribution boards. CAT II covers the socket. A meter set must pass two tests. Its volts must cover the steady voltage. Its category must cover the spikes at that point.',\n      still: () => setStill() },\n    { show: true, free: ['at', 'fire'], name: 'A spike from the source', cfg: { at: 'socket', meter: 'm3' }, dur: 3.6, script: [[0.4, 'fire']],\n      text: 'Remember the spike when a coil\\'s switch opens? Supplies carry spikes like that, from switching and from lightning. Here one comes in from the source. Each stretch of cable shrinks its energy bar. The cable\\'s *impedance* limits the current the spike can push. So the same spike is fiercest at the main board and mildest at the socket.',\n      read: 'The spike is fired from the source. Its energy bar is largest at the main board and shrinks after each stretch of cable.',\n      still: () => setStill() },\n    { kind: 'pick', name: 'Where is the spike fiercest?', cfg: { at: 'socket', meter: 'm3', fired: true }, pre: { bars: false, fired: false },\n      task: 'A spike comes in from the supply. Where does it carry the most energy?',\n      opts: OPT3, want: OPT3[0], hint: 'Count the cable between each point and the source.',\n      hints: { [OPT3[1]]: 'There is still a stretch of cable between it and the source. Look nearer.', [OPT3[2]]: 'The socket has the most cable between it and the source.' },\n      why: 'The main board has the least cable between it and the source. So it has the least impedance to tame the spike.' },\n    { show: true, free: ['meter', 'fire'], name: 'CAT II 1000 V at the distribution board', cfg: { at: 'dist', meter: 'm2k' }, dur: 3.4, script: [[0.4, 'fire']],\n      text: 'Here a CAT II 1000 V meter reads the distribution board\\'s 400 V. The steady test passes, because 1000 V covers 400 V. Then the spike arrives. Its energy here is more than a CAT II set is built for. So the meter *flashes over*: the spike strikes an arc inside it. The supply then feeds that arc, right at your hands. Its extra volts did not make it fit for the spikes here.',\n      read: 'At the distribution board, the CAT II 1000 V meter reads 400 V within its rating. Then the spike arrives and it flashes over.',\n      still: () => setStill() },\n    { kind: 'pick', name: 'Which meter for 400 V?', cfg: { at: 'dist', meter: 'm3', fired: true }, pre: { unrated: true, fired: false },\n      task: 'You need to read 400 V at a distribution board. Which meter is fit for it?',\n      opts: OPT5, want: OPT5[1], hint: 'Check the volts and the category.',\n      hints: { [OPT5[0]]: 'Its volts cover the steady 400 V, but what did the spike do to it here?', [OPT5[2]]: 'Both pass the steady test. Only one is built for the spikes at a distribution board.' },\n      why: 'The distribution board is tinted CAT III. The CAT III 600 V meter covers both its 400 V and its spikes. The CAT II meter\\'s extra volts do not make up for its lower category.' },\n    { show: true, free: ['at', 'meter', 'fire'], name: 'Each meter at each point', cfg: { at: 'main', meter: 'm4', grid: true }, dur: 4.4, script: [[0.3, 'fire']],\n      text: 'A meter survives where its category matches or beats the tint. So the CAT IV 600 V meter survives at every point here. For a given place, check the category first, then the volts. Within one category, more volts means a taller test spike. So CAT III 1000 V beats CAT III 600 V.',\n      read: 'The CAT IV 600 V meter survives at all three points. The CAT III 600 V meter survives at the distribution board and the socket. The CAT II 1000 V meter survives only at the socket.',\n      still: () => setStill() },\n    { kind: 'typed', name: 'Meters for the main board', cfg: { at: 'main', meter: 'm4', fired: true }, pre: { unrated: true, fired: false },\n      ans: 'cnt', label: 'Meters that pass', answer: 1, decimals: 0, unit: '', want: '1',\n      task: 'At the main board, on 400 V, how many of the three meters pass both tests?',\n      hint: 'Check each meter\\'s category against the main board\\'s tint.',\n      slips: [{ value: 3, hint: 'That goes by the volts alone. All three cover 400 V. Now check each category against the tint.' },\n        { value: 2, hint: 'That counts the CAT III meter. It suits the distribution board. The main board is tinted CAT IV.' }],\n      why: 'Only the CAT IV 600 V meter passes. All three cover the steady 400 V, but the main board is CAT IV.' },\n    { show: true, free: ['leads', 'fire'], name: 'The leads count too', cfg: { at: 'dist', meter: 'm4', leads: 'l2' }, dur: 3.4, script: [[0.4, 'fire']],\n      text: 'The leads are part of the set. Here a CAT IV 600 V meter has CAT II leads at the distribution board. The spike arrives and the leads flash over. The meter would have survived. A set is only as good as its weakest part. So the leads need an equal or higher category than the meter.',\n      read: 'A CAT IV meter with CAT II leads sits at the distribution board. The spike flashes over at the leads.',\n      still: () => setStill() },\n    { kind: 'pick', name: 'A CAT IV meter on CAT II leads', cfg: { at: 'dist', meter: 'm4', leads: 'l2', fired: true }, pre: { fired: false },\n      task: 'A CAT IV 600 V meter with CAT II 1000 V leads, at a distribution board. Is the set fit?',\n      opts: OPT9, want: OPT9[1], hint: 'Find the weakest part of the set.',\n      hints: { [OPT9[0]]: 'The set takes the lower category. Which part is lower?', [OPT9[2]]: '1000 V covers the steady voltage, but the leads\\' category is CAT II.' },\n      why: 'The set takes the lower category, which is CAT II. The board is CAT III, so the leads flash over.' },\n    { show: true, free: ['dial', 'fuse'], name: 'A meter left on amps', cfg: { card: 2, dial: 'volts', fuse: 'hb' }, dur: 4.6,\n      script: [[1.0, 'dial', 'amps'], [2.8, 'fuse', 'glass']],\n      text: 'One ship\\'s crew member tried to read a live system\\'s voltage with his meter set to resistance. Here the meter sits across a live bar at 230 V. On volts its 10 MΩ lets through 23 µA. Say it was left on amps from the last job. On amps it has about 0.1 Ω inside, so its probes are a near short. The meter alone would let 2,300 A flow. Its fitted high-breaking fuse clears it. A low-breaking fuse may not break this current.',\n      read: 'On amps across 230 V, the meter allows 2,300 A. The high-breaking fuse clears it. A low-breaking fuse may not break it.',\n      still: () => setStill() },\n    { kind: 'typed', name: 'On amps across two lines', cfg: { card: 2, dial: 'amps', fuse: 'hb', volts: VB, two: true }, pre: { idle: true }, hide: ['meterCurrent'],\n      ans: 'a400', answer: 4000, decimals: 0, unit: 'A', want: '4000 A',\n      task: 'A meter is left on amps, with 0.1 Ω inside. It goes across two lines at 400 V. What current would the meter alone let flow?',\n      hint: 'Current is volts divided by resistance.',\n      slips: [{ value: 2300, hint: 'That uses the 230 V. These probes are across two lines, so use 400 V.' },\n        { value: 40, hint: 'That multiplies. Current is volts divided by resistance.' }],\n      why: '400 ÷ 0.1 = 4,000 A.' },\n    { kind: 'pick', name: 'An insulated supply', cfg: { at: 'dist', meter: 'm3', leads: 'l3', volts: 440, fired: true }, pre: { unrated: true, fired: false },\n      task: 'A 440 V insulated supply has an earth fault on one line. You check a healthy line to earth at a distribution board. Which set do you take?',\n      opts: OPT12, want: OPT12[2], hint: 'Check the volts, then the category of meter and leads.',\n      hints: { [OPT12[0]]: 'Its volts are plenty, but the board is tinted CAT III.', [OPT12[1]]: 'The set takes the lower category of meter and leads.' },\n      why: 'After a solid first fault, the healthy line can sit at the full 440 V to earth. That is inside 600 V. Here the board is taken as CAT III, and the leads match it. Afloat, a board\\'s category is a judgement, made by how near it is to the generators or battery. When unsure, take the higher category.' },\n    { kind: 'typed', name: 'Still on amps', cfg: { card: 2, dial: 'amps', fuse: 'hb', tag1: 'CAT III 1000 V', tag2: 'CAT III leads', board: true }, pre: { idle: true }, hide: ['meterCurrent'],\n      ans: 'a230', answer: 2300, decimals: 0, unit: 'A', want: '2300 A',\n      task: 'A CAT III 1000 V meter with CAT III leads is at a distribution board. It is still on amps, with 0.1 Ω inside. The probes touch line and neutral at 230 V. What current would the meter alone let flow?',\n      hint: 'Current is volts divided by resistance.',\n      slips: [{ value: 0, hint: 'That trusts the category. The category is about spikes. It does nothing about a wrong setting.' },\n        { value: 23, hint: 'That multiplies. Current is volts divided by resistance.' }],\n      why: '230 ÷ 0.1 = 2,300 A. The category says what spike the set survives. The dial and the fuse decide this.' },\n  ];\n  const FINISH = 'A meter set is safe only where both its marks suit the point. Its volts must cover the steady voltage. Its *category* must cover the spikes there. CAT IV sits at the origin, CAT III through the fixed wiring and boards, and CAT II at the sockets. The set takes the lower category of meter and leads. And check the dial before the probes go on. Next: insulation testers, with their volts, microamps and guard.';\n\n  // ================= the state a screen shows =================\n  const CTLK = ['at', 'meter', 'leads', 'dial', 'fuse'];\n  function stateOf(p) {\n    const i = K.clamp(Math.round(+p.step) || 0, 0, STEPS.length - 1), d = STEPS[i], fr = d.free || [], c = d.cfg;\n    const has = (k) => fr.indexOf(k) >= 0;\n    const s = { i: i, card: c.card || 1, at: c.at || 'socket', meter: c.meter || 'm3', leads: c.leads || 'match', dial: c.dial || 'volts', fuse: c.fuse || 'hb',\n      volts: c.volts || 0, two: !!c.two, board: !!c.board, tag1: c.tag1 || '', tag2: c.tag2 || '', grid: !!c.grid, fired: !!c.fired, unrated: false, idle: false, bars: true };\n    if (has('at') && PTS[p.at]) s.at = p.at;\n    if (has('meter') && MKEYS.indexOf(p.meter) >= 0) s.meter = p.meter;\n    if (has('leads') && LEADS[p.leads]) s.leads = p.leads;\n    if (has('dial') && (p.dial === 'volts' || p.dial === 'amps')) s.dial = p.dial;\n    if (has('fuse') && (p.fuse === 'hb' || p.fuse === 'glass')) s.fuse = p.fuse;\n    return s;\n  }\n\n  // ================= state =================\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  let S = STEPS.map(blank);\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let finished = false, lastStep = -1, lastDone = false, lastSig = '';\n  // T: time on this screen. R: since a puzzle was solved. shot: a spike in flight. ev: the card-2 event clock.\n  let T = 0, tEnd = 0, R = 1, nextEv = 0, demoLive = false, shot = null, ev = { key: '', t: 99 };\n  const D = { mx: PTS.socket.x, dial: -135 };   // the meter's drawn place, and the dial's drawn angle\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const quiet = () => REDUCE || testing();\n  const nowS = () => { const s = stateOf(K.params()), d = STEPS[s.i]; return d.pre && !solved(S[s.i]) ? Object.assign(s, d.pre) : s; };\n  function hid(i, key) { const d = STEPS[i]; return !d.show && !!d.hide && d.hide.indexOf(key) >= 0 && !solved(S[i]); }\n\n  // ================= text with amber key terms (built with K.el, never innerHTML) =================\n  function write(node, s) {\n    s = nb(s || '');\n    if (node.__s === s) return;\n    node.__s = s;\n    node.textContent = '';\n    s.split(/\\*([^*]+)\\*/).forEach((seg, k) => {\n      if (!seg) return;\n      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));\n    });\n  }\n  const TASKS = STEPS.map((d) => { const p = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(p, d.show ? d.text : d.task); el('tasks').appendChild(p); return p; });\n  const WHYS = STEPS.map((d) => { const w = K.el('div', { class: 'note why' }); write(w, d.show ? '' : d.why); w.hidden = true; el('whys').appendChild(w); return w; });\n\n  // ================= controls =================\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);\n  const atCtl = K.choice({ id: 'at', label: 'Meter at', options: [{ value: 'main', label: 'Main board' }, { value: 'dist', label: 'Distribution board' }, { value: 'socket', label: 'Socket' }], value: 'socket', into: '#controls' });\n  const meterCtl = K.choice({ id: 'meter', label: 'Meter', options: MKEYS.map((k) => ({ value: k, label: nb(METERS[k].name) })), value: 'm3', into: '#controls' });\n  const leadsCtl = K.choice({ id: 'leads', label: 'Leads', options: [{ value: 'l2', label: nb('CAT II') }, { value: 'l3', label: nb('CAT III') }], value: 'l3', into: '#controls' });\n  const dialCtl = K.choice({ id: 'dial', label: 'Dial', options: [{ value: 'volts', label: 'Volts' }, { value: 'amps', label: 'Amps' }], value: 'volts', into: '#controls' });\n  const fuseCtl = K.choice({ id: 'fuse', label: 'Fuse', options: [{ value: 'hb', label: 'High-breaking fuse' }, { value: 'glass', label: 'Low-breaking fuse' }], value: 'hb', into: '#controls' });\n  const CTL = { at: atCtl, meter: meterCtl, leads: leadsCtl, dial: dialCtl, fuse: fuseCtl };\n\n  const rV = K.readout({ id: 'steadyVolts', label: 'Steady voltage at the probes', unit: 'V', decimals: 0, into: '#outs' });\n  const rI = K.readout({ id: 'meterCurrent', label: 'Current the meter allows', unit: 'A', decimals: 0, into: '#outs' });\n  const RO_ = { steadyVolts: rV, meterCurrent: rI };\n\n  const fireBtn = K.button({ label: 'Fire a spike', into: '#fire', press: () => {\n    const d = STEPS[at()];\n    if (finished || (d.free || []).indexOf('fire') < 0) return;\n    demoLive = false; tEnd = Math.min(tEnd, T);\n    fire();\n  } });\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, label: d.label, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; R = 0; }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); R = 0; }\n          else st.res = 'wrong';\n        } else { st.res = r.state; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res === 'wrong') st.tries += 1;\n    else R = 0;\n  } });\n  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || !whyOK(d, st)) return;\n    st.why = !st.why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const d = STEPS[at()];\n    if (!d.show || finished) return;\n    anim.pause(); T = 0; tEnd = d.dur; nextEv = 0; demoLive = true; shot = null; ev = { key: '', t: 99 };\n    resetControls(d); snapDisp();\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; anim.pause();\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    if (!finished) return;\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n\n  // ================= motion: one animation runs every demonstration, spike and glide =================\n  const anim = K.anim({ button: false, label: 'The spike', step: (dt) => {\n    if (finished) return false;\n    dt = Math.min(dt, 0.1);\n    T += dt; R += dt; ev.t += dt;\n    if (shot) shot.t += dt;\n    runScript();\n    approach(dt);\n    render(at());\n    return busy();\n  } });\n  const shotKey = (s) => [s.i, s.at, s.meter, s.leads, s.volts].join('|');\n  function fire() {\n    const s = nowS();\n    if (s.card !== 1) return;\n    shot = { t: quiet() ? 99 : 0, key: shotKey(s) };\n  }\n  // A spike in flight: where it is, whether it has arrived, and how far its result has come in.\n  function spikeOf(s) {\n    if (!shot || s.card !== 1) return null;\n    const tr = trav(s.at), u = Math.min(1, shot.t / tr);\n    return { x: SX + (PTS[s.at].x - SX) * u, arrived: shot.t >= tr, a: quiet() ? 1 : K.arrive(shot.t, tr, 0.5) };\n  }\n  // Card 2: the current surges, then the fuse clears it or arcs.\n  function c2(s) {\n    if (s.idle || s.dial !== 'amps') return { flow: 0, gap: 0, arc: 0 };\n    const A = (t0, dur) => K.arrive(ev.t, t0, dur), up = A(0.1, 0.4), brk = A(0.9, 0.3);\n    if (s.fuse === 'hb') return { flow: up * (1 - A(1.0, 0.5)), gap: brk, arc: 0 };\n    return { flow: up, gap: brk, arc: A(0.9, 0.4) };\n  }\n  function targets() { const s = nowS(); return { mx: PTS[s.at].x, dial: s.dial === 'amps' ? -45 : -135 }; }\n  function approach(dt) {\n    const t = targets(), a = 1 - Math.exp(-dt * 7);\n    D.mx += (t.mx - D.mx) * a; if (Math.abs(t.mx - D.mx) < 0.4) D.mx = t.mx;\n    D.dial += (t.dial - D.dial) * a; if (Math.abs(t.dial - D.dial) < 0.4) D.dial = t.dial;\n  }\n  function settled() { const t = targets(); return D.mx === t.mx && D.dial === t.dial; }\n  function snapDisp() { const t = targets(); D.mx = t.mx; D.dial = t.dial; }\n  const shotBusy = () => !!shot && shot.t < trav(nowS().at) + 0.7;\n  const busy = () => T < tEnd || R < 0.7 || shotBusy() || (ev.key !== '' && ev.t < 1.7) || !settled();\n  function kick() {\n    if (quiet()) { finishDemo(); if (shot) shot.t = 99; ev.t = 99; snapDisp(); R = Math.max(R, 1); return; }\n    if (busy() && !anim.playing()) anim.play();\n  }\n  function resetControls(d) {\n    const c = d.cfg;\n    atCtl.set(c.at || 'socket', true);\n    meterCtl.set(MKEYS.indexOf(c.meter) >= 0 ? c.meter : 'm3', true);\n    leadsCtl.set(LEADS[c.leads] ? c.leads : 'l3', true);\n    dialCtl.set(c.dial || 'volts', true);\n    fuseCtl.set(c.fuse || 'hb', true);\n    lastSig = sigOf(K.params());\n  }\n  const sigOf = (p) => { const fr = STEPS[at()].free || []; return CTLK.filter((k) => fr.indexOf(k) >= 0).map((k) => k + '=' + p[k]).join('|'); };\n  function applyEv(e) { if (e[1] === 'fire') fire(); else CTL[e[1]].set(e[2], true); }\n  function runScript() {\n    const d = STEPS[at()];\n    if (!demoLive || !d.script) return;\n    let moved = false;\n    while (nextEv < d.script.length && T >= d.script[nextEv][0]) { applyEv(d.script[nextEv++]); moved = true; }\n    if (moved) { lastSig = sigOf(K.params()); K.refresh(); }\n  }\n  // Jump to the end of the demonstration (reduced motion, the self-test, the read-through's still).\n  function finishDemo() {\n    const d = STEPS[at()];\n    T = Math.max(T, tEnd); R = Math.max(R, 1);\n    const live = demoLive;\n    demoLive = false;\n    if (live && d.script && nextEv < d.script.length) {\n      while (nextEv < d.script.length) applyEv(d.script[nextEv++]);\n      lastSig = sigOf(K.params());\n      if (shot) shot.t = 99;\n      ev.t = 99;\n      snapDisp();\n      K.refresh();\n    }\n  }\n  // Dan's own move on a screen with controls ends its demonstration; on a screen with Fire, it fires again.\n  function noticeUser(p) {\n    const sg = sigOf(p);\n    if (sg === lastSig) return;\n    lastSig = sg;\n    const d = STEPS[at()];\n    if (!d.show || !d.free) return;\n    demoLive = false; tEnd = Math.min(tEnd, T);\n    if (d.free.indexOf('fire') >= 0) fire(); else shot = null;\n  }\n  // The spike belongs to one setting: a puzzle fires once it is solved; a new setting clears an old spike.\n  function syncShot(s) {\n    if (s.card !== 1) { shot = null; return; }\n    const key = shotKey(s);\n    if (!STEPS[s.i].show) {\n      if (!s.fired) shot = null;\n      else if (!shot || shot.key !== key) shot = { t: quiet() ? 99 : 0, key: key };\n      return;\n    }\n    if (shot && shot.key !== key) shot = null;\n  }\n  function syncEv(s) {\n    const k = s.card === 2 ? [s.i, s.dial, s.fuse, s.volts, s.idle].join('|') : '';\n    if (k !== ev.key) ev = { key: k, t: quiet() ? 99 : 0 };\n  }\n  function enterStep(i) {\n    const d = STEPS[i];\n    anim.pause(); T = 0; R = 1; nextEv = 0; demoLive = !!d.show; tEnd = d.show ? d.dur : 0; shot = null; ev = { key: '', t: 99 };\n    enter('stepbox');\n    resetControls(d);\n    snapDisp();\n    K.refresh();\n  }\n  // The finished picture a still shows (the read-through): the demonstration run to its end.\n  function setStill() {\n    const d = STEPS[at()];\n    anim.pause();\n    resetControls(d);\n    nextEv = 0; demoLive = true; T = 0; tEnd = d.dur || 0; shot = null;\n    finishDemo();\n    if (shot) shot.t = 99;\n    ev.t = 99;\n    snapDisp();\n    K.refresh();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const b = el(id);\n    b.classList.remove('enter');\n    void b.offsetWidth;\n    b.classList.add('enter');\n  }\n\n  // ================= drawing =================\n  const svg = el('sv');\n  const gBack = K.svg('g', {}), gMeter = K.svg('g', { class: 'meterG' }), gTop = K.svg('g', {});\n  svg.appendChild(gBack); svg.appendChild(gMeter); svg.appendChild(gTop);\n  // Drag the meter along the supply: it lands on the nearest of the three points.\n  K.drag(gMeter, { control: 'at', toValue: (x) => {\n    const fr = STEPS[at()].free || [];\n    if (fr.indexOf('at') < 0) return atCtl.get();\n    let best = 'main';\n    PTK.forEach((k) => { if (Math.abs(PTS[k].x - x) < Math.abs(PTS[best].x - x)) best = k; });\n    return best;\n  } });\n  const r1 = (v) => Math.round(v * 10) / 10;\n  function add(parent, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }\n  let vbH = 0;\n  function setVB(h) { if (h !== vbH) { vbH = h; svg.setAttribute('viewBox', '0 0 340 ' + h); } }\n  const gridA = (i, k) => (i === 5 && !quiet() ? K.arrive(T, 1.2 + 0.3 * k, 0.6) : 1);\n\n  function draw1(s, i, sp) {\n    const H = s.grid ? 438 : 304;\n    setVB(H);\n    gMeter.removeAttribute('display');\n    const fin = () => 1;\n    const sc = setCat(s), surv = survives(s), arrived = !!sp && sp.arrived;\n    // A solved puzzle's newly shown parts arrive softly.\n    const dI = STEPS[i], aS = !dI.show && solved(S[i]) && !quiet() ? K.arrive(R, 0, 0.6) : 1;\n    // The tints, one per category.\n    [[0, B1, 4, 0.17], [B1, B2, 3, 0.09], [B2, 340, 2, 0.035]].forEach((b, k) => {\n      const g = add(gBack, 'g', {});\n      add(g, 'rect', { class: 'tint', x: b[0], y: 0, width: b[1] - b[0], height: H, 'fill-opacity': b[3] });\n      add(g, 'text', { class: 'lbm', x: (b[0] + b[1]) / 2, y: 296, 'text-anchor': 'middle' }, CATN[b[2]]);\n      K.fade(g, fin(0.6 * k), 0);\n    });\n    // The supply: source, main board, distribution board, socket.\n    add(gBack, 'path', { class: 'sup', d: 'M' + (SX + 12) + ' ' + LY + 'H' + PTS.socket.x });\n    add(gBack, 'circle', { class: 'box', cx: SX, cy: LY, r: 12 });\n    add(gBack, 'path', { class: 'w', d: 'M' + (SX - 7) + ' ' + LY + 'c2-6 5-6 7 0s5 6 7 0' });\n    add(gBack, 'text', { class: 'lb', x: 2, y: 122 }, 'source');\n    ['main', 'dist'].forEach((k) => add(gBack, 'rect', { class: 'box', x: PTS[k].x - 17, y: LY - 14, width: 34, height: 28, rx: 3 }));\n    add(gBack, 'text', { class: 'lb', x: PTS.main.x, y: 122, 'text-anchor': 'middle' }, 'main board');\n    add(gBack, 'text', { class: 'lb', x: PTS.dist.x, y: 122, 'text-anchor': 'middle' }, 'distribution');\n    add(gBack, 'text', { class: 'lb', x: PTS.dist.x, y: 136, 'text-anchor': 'middle' }, 'board');\n    add(gBack, 'rect', { class: 'box', x: PTS.socket.x - 12, y: LY - 12, width: 24, height: 24, rx: 5 });\n    add(gBack, 'circle', { class: 'dot', cx: PTS.socket.x - 5, cy: LY - 1, r: 2 });\n    add(gBack, 'circle', { class: 'dot', cx: PTS.socket.x + 5, cy: LY - 1, r: 2 });\n    add(gBack, 'text', { class: 'lb', x: PTS.socket.x, y: 122, 'text-anchor': 'middle' }, 'socket');\n    add(gBack, 'text', { class: 'mt', x: 163, y: 110, 'text-anchor': 'middle' }, 'cable');\n    // The energy panel: the spike's energy at each point, and what each set survives.\n    add(gBack, 'text', { class: 'mt', x: 4, y: 150 }, 'spike energy · picture, not to scale');\n    add(gBack, 'line', { class: 'axis', x1: 4, y1: PB, x2: 336, y2: PB });\n    if (s.bars) {\n      const g = add(gBack, 'g', {});\n      PTK.forEach((k) => { const e = Ex(PTS[k].x); add(g, 'rect', { class: 'pbar', x: PTS[k].x - 8, y: r1(PB - e * EH), width: 16, height: r1(e * EH) }); });\n      if (dI.pre && dI.pre.bars === false) K.fade(g, aS, 0);\n    }\n    if (sp) { const e = Ex(sp.x); add(gBack, 'rect', { class: 'rbar', x: r1(sp.x - 8), y: r1(PB - e * EH), width: 16, height: r1(e * EH) }); }\n    [4, 3, 2].forEach((c) => {\n      const y = r1(PB - LIM[c] * EH), mine = !s.unrated && sc === c, bad = mine && arrived && !surv;\n      add(gBack, 'line', { class: 'ln ln' + c + (mine ? ' mine' : '') + (bad ? ' bad' : ''), x1: 4, y1: y, x2: 336, y2: y });\n      add(gBack, 'text', { class: bad ? 'warnT' : mine ? 'lbm' : 'mt', x: 336, y: r1(y - 5), 'text-anchor': 'end' }, CATN[c] + ' set\\'s limit');\n    });\n    // Each meter at each point, with leads to match.\n    if (s.grid) {\n      add(gBack, 'text', { class: 'lb', x: 4, y: 322 }, 'Which meters survive, with leads to match');\n      MKEYS.forEach((mk, r) => {\n        const cy = 346 + 32 * r, m = METERS[mk];\n        add(gBack, 'text', { class: 'lb', x: 4, y: cy }, CATN[m.cat]);\n        add(gBack, 'text', { class: 'mt', x: 4, y: cy + 15 }, m.volts + ' V');\n        PTK.forEach((pk, c) => {\n          const ok = Ex(PTS[pk].x) <= LIM[m.cat];\n          const t = add(gBack, 'text', { class: ok ? 'lb' : 'warnT', x: PTS[pk].x, y: cy + 7, 'text-anchor': 'middle' }, ok ? 'survives' : 'flash-over');\n          K.fade(t, gridA(i, r * 3 + c), 0);\n        });\n      });\n    }\n    // The spike on the line: it rides in, then sinks into the probes if the set absorbs it.\n    if (sp && (!sp.arrived || surv)) {\n      const k = sp.arrived ? 1 - sp.a : 1;\n      if (k > 0.02) { const g = add(gTop, 'g', {}); add(g, 'path', { class: 'spk', d: 'M' + r1(sp.x - 8) + ' ' + LY + 'L' + r1(sp.x) + ' ' + r1(LY - 18 * k) + 'L' + r1(sp.x + 8) + ' ' + LY + 'Z' }); K.fade(g, k, 0); }\n    }\n    // The meter and its leads (one group, moved by its transform, so it can be dragged).\n    const mx = D.mx, bx = r1(K.clamp(mx, 60, 278) - mx), tipY = s.at === 'socket' ? LY - 12 : LY - 14;\n    const leadBad = arrived && !surv && weakOf(s) === 'leads', meterBad = arrived && !surv && weakOf(s) === 'meter';\n    gMeter.setAttribute('transform', 'translate(' + r1(mx) + ' 0)');\n    add(gMeter, 'line', { class: 'lead' + (leadBad ? ' bad' : ''), x1: bx - 10, y1: 58, x2: -6, y2: tipY });\n    add(gMeter, 'line', { class: 'lead' + (leadBad ? ' bad' : ''), x1: bx + 10, y1: 58, x2: 6, y2: tipY });\n    add(gMeter, 'circle', { class: 'tip', cx: -6, cy: tipY, r: 2.5 });\n    add(gMeter, 'circle', { class: 'tip', cx: 6, cy: tipY, r: 2.5 });\n    add(gMeter, 'rect', { class: 'mbox' + (meterBad ? ' bad' : ''), x: bx - 58, y: 4, width: 116, height: 54, rx: 8 });\n    if (s.unrated) add(gMeter, 'text', { class: 'mt', x: bx, y: 35, 'text-anchor': 'middle' }, 'which set?');\n    else {\n      const gN = add(gMeter, 'g', {});\n      add(gN, 'text', { class: 'lbm', x: bx, y: 21, 'text-anchor': 'middle' }, nb(METERS[s.meter].name));\n      add(gN, 'text', { class: 'mt', x: bx, y: 37, 'text-anchor': 'middle' }, nb('leads ' + CATN[leadCat(s)]));\n      if (dI.pre && dI.pre.unrated) K.fade(gN, aS, 0);\n      if (arrived) {\n        const t = add(gMeter, 'text', { class: surv ? 'lb' : 'warnT', x: bx, y: 52, 'text-anchor': 'middle' }, surv ? 'absorbed' : leadBad ? 'leads flash over' : 'flash-over');\n        K.fade(t, sp.a, 0);\n      }\n    }\n    K.fade(gMeter, fin(1.8), 0);\n    // The flash-over: a bright arc at the weakest part.\n    if (arrived && !surv) {\n      const ax = mx + bx, g = add(gTop, 'g', {});\n      let d;\n      if (meterBad) d = 'M' + r1(ax - 14) + ' 62L' + r1(ax - 6) + ' 57L' + r1(ax - 1) + ' 66L' + r1(ax + 5) + ' 58L' + r1(ax + 14) + ' 63';\n      else {\n        const L = (ax - 10 + mx - 6) / 2, Rr = (ax + 10 + mx + 6) / 2, M = (L + Rr) / 2;\n        d = 'M' + r1(L - 5) + ' 64L' + r1(L + 3) + ' 71L' + r1(M) + ' 63L' + r1(Rr - 3) + ' 72L' + r1(Rr + 5) + ' 66';\n      }\n      add(g, 'path', { class: 'arcH', d: d });\n      add(g, 'path', { class: 'arc', d: d });\n      K.fade(g, sp.a, 0);\n    }\n    svg.setAttribute('aria-label', aria1(s, sp));\n  }\n\n  function draw2(s) {\n    setVB(278);\n    gMeter.setAttribute('display', 'none');\n    const X = 250, c = c2(s), amps = s.dial === 'amps';\n    add(gBack, 'rect', { class: 'bus', x: 16, y: 26, width: 308, height: 12, rx: 3 });\n    add(gBack, 'rect', { class: 'bus', x: 16, y: 238, width: 308, height: 12, rx: 3 });\n    add(gBack, 'text', { class: 'lb', x: 16, y: 18 }, s.two ? 'line 1' : 'line');\n    add(gBack, 'text', { class: 'lb', x: 16, y: 270 }, s.two ? 'line 2' : 'neutral');\n    if (s.board) add(gBack, 'text', { class: 'mt', x: 324, y: 18, 'text-anchor': 'end' }, 'in a distribution board');\n    add(gBack, 'rect', { class: 'mbox', x: 24, y: 64, width: 292, height: 148, rx: 10 });\n    add(gBack, 'text', { class: 'lbm', x: 38, y: 86 }, s.tag1 ? nb(s.tag1) : 'meter');\n    if (s.tag2) add(gBack, 'text', { class: 'mt', x: 38, y: 102 }, nb(s.tag2));\n    // The probes and the path inside: fuse, then the meter's own resistance.\n    add(gBack, 'line', { class: 'lead', x1: X, y1: 38, x2: X, y2: 64 });\n    add(gBack, 'line', { class: 'lead', x1: X, y1: 212, x2: X, y2: 238 });\n    add(gBack, 'circle', { class: 'tip', cx: X, cy: 39, r: 3 });\n    add(gBack, 'circle', { class: 'tip', cx: X, cy: 237, r: 3 });\n    add(gBack, 'path', { class: 'w', d: 'M' + X + ' 64V92M' + X + ' 122V142M' + X + ' 178V212' });\n    if (c.flow > 0.01) { const g = add(gBack, 'g', {}); add(g, 'path', { class: 'flowP', d: 'M' + X + ' 38V238', 'stroke-dashoffset': r1(-Math.min(ev.t, 1.7) * 30) }); K.fade(g, c.flow, 0); }\n    add(gBack, 'rect', { class: s.fuse === 'glass' ? 'fuseG' : 'fuseB', x: X - 8, y: 92, width: 16, height: 30, rx: 3 });\n    const gp = 11 * c.gap;\n    if (gp < 0.5) add(gBack, 'line', { class: 'fw', x1: X, y1: 92, x2: X, y2: 122 });\n    else add(gBack, 'path', { class: 'fw', d: 'M' + X + ' 92V' + r1(107 - gp / 2) + 'M' + X + ' ' + r1(107 + gp / 2) + 'V122' });\n    add(gBack, 'rect', { class: 'box', x: X - 7, y: 142, width: 14, height: 36, rx: 2 });\n    add(gBack, 'text', { class: 'lb', x: X + 16, y: 111 }, 'fuse');\n    add(gBack, 'text', { class: 'lb', x: X + 16, y: 158 }, amps ? '0.1 Ω' : '10 MΩ');\n    add(gBack, 'text', { class: 'mt', x: X + 16, y: 174 }, 'inside');\n    // The dial.\n    add(gBack, 'circle', { class: 'dialC', cx: 84, cy: 150, r: 26 });\n    add(gBack, 'text', { class: 'lb', x: 60, y: 118, 'text-anchor': 'middle' }, 'V');\n    add(gBack, 'text', { class: 'lb', x: 108, y: 118, 'text-anchor': 'middle' }, 'A');\n    const a = D.dial * Math.PI / 180;\n    add(gBack, 'line', { class: 'ptr', x1: 84, y1: 150, x2: r1(84 + 19 * Math.cos(a)), y2: r1(150 + 19 * Math.sin(a)) });\n    add(gBack, 'circle', { class: 'dot', cx: 84, cy: 150, r: 4 });\n    add(gBack, 'text', { class: 'mt', x: 84, y: 196, 'text-anchor': 'middle' }, 'dial');\n    // The current in the top lead.\n    if (!amps) add(gBack, 'text', { class: 'lbm', x: X + 10, y: 56 }, K.fmt(vOf(s) / RV * 1e6, { decimals: 0 }) + ' µA');\n    else if (c.flow > 0.01) { const t = add(gBack, 'text', { class: 'lbm', x: X + 10, y: 56 }, 'current'); K.fade(t, c.flow, 0); }\n    // What the fuse did.\n    if (amps && !s.idle && c.gap > 0.5) {\n      const t = add(gBack, 'text', { class: s.fuse === 'glass' ? 'warnT' : 'lb', x: X - 14, y: 111, 'text-anchor': 'end' }, s.fuse === 'glass' ? 'may not clear' : 'cleared');\n      K.fade(t, quiet() ? 1 : K.arrive(ev.t, 1.0, 0.4), 0);\n    }\n    if (c.arc > 0.01) {\n      const g = add(gTop, 'g', {}), d = 'M' + X + ' 99L' + (X - 6) + ' 103L' + (X + 5) + ' 107L' + (X - 5) + ' 111L' + X + ' 115';\n      add(g, 'path', { class: 'arcH', d: d });\n      add(g, 'path', { class: 'arc', d: d });\n      K.fade(g, c.arc, 0);\n    }\n    svg.setAttribute('aria-label', aria2(s, c));\n  }\n\n  function aria1(s, sp) {\n    const m = METERS[s.meter];\n    let t = 'A supply runs from the source through the main board and a distribution board to a socket. Its stretches are tinted CAT IV, CAT III and CAT II, from the source outwards. ';\n    t += s.unrated ? 'A meter set, not yet chosen, has its probes at the ' + PTS[s.at].name + '. ' : 'A ' + m.name + ' meter with ' + CATN[leadCat(s)] + ' leads has its probes at the ' + PTS[s.at].name + '. ';\n    if (sp && !sp.arrived) t += 'A spike is travelling in from the source, and its energy bar shrinks as it goes. ';\n    else if (sp) t += survives(s) ? 'The spike has arrived below the set\\'s limit, and the set absorbed it. ' : 'The spike has arrived above the set\\'s limit, and the ' + weakOf(s) + ' flashed over. ';\n    t += 'Below, bars show the spike energy at each point, against lines for what CAT II, CAT III and CAT IV sets survive.';\n    if (s.grid) t += ' A table shows the CAT II 1000 V meter surviving only at the socket, the CAT III 600 V meter at the distribution board and the socket, and the CAT IV 600 V meter at all three.';\n    return t;\n  }\n  function aria2(s, c) {\n    let t = 'A meter\\'s probes sit across ' + (s.two ? 'two line bars' : 'a line bar and a neutral bar') + '. Its dial is on ' + (s.dial === 'amps' ? 'amps' : 'volts') + '. Inside, its current passes a fuse and the meter\\'s own resistance. ';\n    if (s.dial === 'amps' && !s.idle) t += c.gap > 0.5 ? (s.fuse === 'glass' ? 'An arc forms across the low-breaking fuse, which may not break the current.' : 'The fuse has cleared and the current has stopped.') : 'A large current surges through it.';\n    return t;\n  }\n\n  // ================= what is on screen, in words =================\n  function sayNow(s, sp) {\n    const V = vOf(s);\n    if (s.card === 2) {\n      if (s.dial !== 'amps') return 'On volts only a tiny current flows.';\n      const lead = 'On amps the probes are a near short.';\n      if (c2(s).gap < 0.5) return lead;\n      return lead + (s.fuse === 'glass' ? ' This fuse may not break the current.' : ' The fuse has cleared.');\n    }\n    const P = PTS[s.at], m = METERS[s.meter], sc = setCat(s);\n    if (sp && !sp.arrived) return 'A spike is on its way in from the source. Its energy bar shrinks along each stretch of cable.';\n    if (sp) {\n      if (survives(s)) return 'The spike reaching the ' + P.name + ' stays under the ' + CATN[sc] + ' set\\'s limit. The set absorbs it, with no arc.';\n      if (weakOf(s) === 'leads') return 'The spike reaching the ' + P.name + ' stands above the ' + CATN[sc] + ' set\\'s limit. The ' + CATN[sc] + ' leads flash over, though the ' + m.name + ' meter would have survived.';\n      return 'The spike reaching the ' + P.name + ' stands above the ' + CATN[sc] + ' set\\'s limit. The meter flashes over, though its ' + m.volts + ' V covered the steady ' + V + ' V.';\n    }\n    return 'The probes sit at the ' + P.name + ', in the ' + CATN[P.cat] + ' stretch, on a steady ' + V + ' V. The ' + m.name + ' meter\\'s volts cover it.';\n  }\n\n  // ================= the page around the picture =================\n  write(el('finish'), FINISH);\n  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };\n  function setTxt(node, t, cls) { if (node.textContent !== t) node.textContent = t; node.className = cls || ''; }\n  function layout(i, s, sp) {\n    const d = STEPS[i], st = S[i], sol = solved(st), fr = d.free || [];\n    const has = (k) => fr.indexOf(k) >= 0;\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;\n    TASKS.forEach((t, k) => { t.hidden = k !== i; });\n    CTLK.forEach((k) => { CTL[k].el.hidden = !has(k); });\n    el('controls').hidden = finished || !CTLK.some(has);\n    fireBtn.el.hidden = !has('fire') || finished;\n    el('fire').hidden = fireBtn.el.hidden;\n    replayBtn.el.hidden = !d.show || has('fire') || finished || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    gMeter.style.pointerEvents = has('at') ? '' : 'none';\n    const say = el('say'), sayText = d.show || sol ? sayNow(s, sp) : '';\n    say.textContent = nb(sayText); say.hidden = !sayText;\n    // The two tests, on the first card.\n    const showTests = s.card === 1 && (d.show || sol) && !s.unrated;\n    el('tests').hidden = !showTests;\n    if (showTests) {\n      setTxt(el('tSteady'), steadyOK(s) ? 'passes' : 'fails', steadyOK(s) ? '' : 'bad');\n      const spk = !sp ? 'not fired yet' : !sp.arrived ? 'spike on its way' : survives(s) ? 'passes' : 'flashes over';\n      setTxt(el('tSpike'), spk, spk === 'flashes over' ? 'bad' : '');\n      K.fade(el('tests'), !d.show && sol && !quiet() ? K.arrive(R, 0, 0.6) : 1, 0);\n    }\n    // The meter's current: only on the second card, and only once it is on amps.\n    rI.el.hidden = s.card !== 2;\n    rI.el.style.visibility = s.card === 2 && s.dial !== 'amps' ? 'hidden' : '';\n    // The puzzle.\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      setL(b, nb(opts[k]));\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    el('answers').hidden = d.kind !== 'typed';\n    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sol;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    let said = '';\n    if (!d.show) {\n      if (st.res === 'right') said = 'That\\'s it.';\n      else if (st.res === 'shown') said = 'Here is the working.';\n      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;\n      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';\n    }\n    write(fb, said);\n    WHYS.forEach((w, k) => { w.hidden = k !== i || !!STEPS[k].show || !S[k].why; });\n    setL(whyBtn, st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !whyOK(d, st);\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sol);\n    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n    // A solved puzzle's hidden figure arrives softly.\n    Object.keys(RO_).forEach((k) => {\n      const a = !d.show && sol && d.hide && d.hide.indexOf(k) >= 0 && !quiet() ? K.arrive(R, 0, 0.6) : 1;\n      K.fade(RO_[k].el, a, 0);\n    });\n  }\n  function render(i) {\n    const s = nowS(), sp = spikeOf(s);\n    layout(i, s, sp);\n    if (finished) return;\n    gBack.textContent = ''; gMeter.textContent = ''; gTop.textContent = '';\n    if (s.card === 2) draw2(s); else draw1(s, i, sp);\n  }\n\n  // The pure model: the screen and its controls -> the steady voltage at the probes, and the\n  // current the meter alone would let flow (volts ÷ its resistance inside).\n  K.model((p) => {\n    const s = stateOf(p), V = vOf(s);\n    return { steadyVolts: V, meterCurrent: s.card === 2 && s.dial === 'amps' ? V / RA : V / RV };\n  });\n\n  K.update((p) => {\n    const i = at();\n    if (i !== lastStep) { lastStep = i; enterStep(i); return; }\n    noticeUser(p);\n    const s = nowS();\n    syncShot(s);\n    syncEv(s);\n    if (hid(i, 'meterCurrent')) rI.set('?');\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    kick();\n    render(i);\n  });\n\n  // ================= known answers, worked out by hand =================\n  const atS = (i, o) => K.at(Object.assign({ step: i }, o || {}));\n  const mk = (o) => Object.assign({ i: 0, card: 1, at: 'socket', meter: 'm3', leads: 'match', volts: 0 }, o);\n  K.check('Steady voltage at the probes: 400 V at the main board and the distribution board, 230 V at the socket and across the live bar, 440 V on the insulated supply', () =>\n    atS(5, { at: 'main' }).steadyVolts === 400 && atS(5, { at: 'dist' }).steadyVolts === 400 && atS(5, { at: 'socket' }).steadyVolts === 230 &&\n    atS(9).steadyVolts === 230 && atS(10).steadyVolts === 400 && atS(11).steadyVolts === 440);\n  K.check('On volts the 10 MΩ lets 230 V push 23 µA; on amps the 0.1 Ω lets it push 2300 A, and 400 V push 4000 A', () =>\n    K.near(atS(9, { dial: 'volts' }).meterCurrent * 1e6, 23, 1e-9) && K.near(atS(9, { dial: 'amps' }).meterCurrent, 2300, 1e-6) &&\n    K.near(atS(10).meterCurrent, 4000, 1e-6) && K.near(atS(12).meterCurrent, 2300, 1e-6));\n  K.check('The spike energy falls along the cable, and the tints change where it crosses a line: the main board falls in the CAT IV band, the distribution board in CAT III, the socket in CAT II', () => {\n    const e = (k) => Ex(PTS[k].x), band = (k) => (e(k) > LIM[3] ? 4 : e(k) > LIM[2] ? 3 : 2);\n    return e('main') > e('dist') && e('dist') > e('socket') && e('main') <= LIM[4] && K.near(Ex(B1), LIM[3], 1e-12) && K.near(Ex(B2), LIM[2], 1e-12) &&\n      PTK.every((k) => band(k) === PTS[k].cat) && PTS.main.x < B1 && PTS.dist.x > B1 && PTS.dist.x < B2 && PTS.socket.x > B2;\n  });\n  K.check('A set survives where its category, the lower of meter and leads, matches or beats the tint; every meter here passes the steady test everywhere', () =>\n    PTK.every((pk) => MKEYS.every((m) => ['match', 'l2', 'l3'].every((l) => {\n      const s = mk({ at: pk, meter: m, leads: l }), c = Math.min(METERS[m].cat, l === 'match' ? METERS[m].cat : LEADS[l].cat);\n      return survives(s) === (c >= PTS[pk].cat) && steadyOK(s);\n    }))));\n  K.check('A CAT III 1000 V meter offers better protection than a CAT III 600 V meter, but a CAT II 1000 V meter is not better than a CAT III 600 V meter', () => {\n    const sv = (m, pk) => survives(mk({ at: pk, meter: m }));\n    return PTK.every((pk) => sv('m3k', pk) === sv('m3', pk)) && METERS.m3k.volts > METERS.m3.volts && sv('m3', 'dist') && !sv('m2k', 'dist') &&\n      PTK.every((pk) => !sv('m2k', pk) || sv('m3', pk));\n  }, { source: SRC1 });\n  K.check('Higher categories are closer to the power source and need more protection', () =>\n    PTS.main.x < PTS.dist.x && PTS.dist.x < PTS.socket.x && PTS.main.cat > PTS.dist.cat && PTS.dist.cat > PTS.socket.cat &&\n    PTK.every((pk) => MKEYS.filter((m) => survives(mk({ at: pk, meter: m }))).every((m) => METERS[m].cat >= PTS[pk].cat)));\n  K.check('The test leads must have an equal or greater CAT rating as well: a CAT IV meter on CAT II leads is a CAT II set, and its leads flash over at the distribution board', () => {\n    const s = mk({ at: 'dist', meter: 'm4', leads: 'l2' }), t = mk({ at: 'dist', meter: 'm4', leads: 'l3' });\n    return setCat(s) === 2 && !survives(s) && weakOf(s) === 'leads' && survives(t);\n  }, { source: SRC1 });\n  K.check('Ideally a meter is an open circuit for voltage measurements and a short circuit for current measurements', () =>\n    K.near(RV / RA, 1e8, 1) && atS(9, { dial: 'volts' }).meterCurrent < 1e-3 && atS(9, { dial: 'amps' }).meterCurrent > 1000);\n  K.check('The typed answers: 1 meter, 4000 A and 2300 A come from the rule, and each slip is the mistake its hint names', () => {\n    const at6 = (m) => mk({ at: 'main', meter: m }), count = (f) => MKEYS.filter(f).length;\n    const both = count((m) => steadyOK(at6(m)) && survives(at6(m))), byV = count((m) => steadyOK(at6(m))), withIII = count((m) => METERS[m].cat >= 3);\n    const sv = (d) => d.slips.map((x) => x.value).join(','), d6 = STEPS[6], d10 = STEPS[10], d12 = STEPS[12];\n    return d6.answer === both && both === 1 && sv(d6) === [byV, withIII].join(',') &&\n      K.near(d10.answer, atS(10).meterCurrent, 1e-6) && sv(d10) === [Math.round(VS / RA), Math.round(VB * RA)].join(',') &&\n      K.near(d12.answer, atS(12).meterCurrent, 1e-6) && sv(d12) === [0, Math.round(VS * RA)].join(',');\n  });\n  K.check('Thirteen screens, six that show and seven to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options', () =>\n    STEPS.length === 13 && STEPS.filter((d) => d.show).length === 6 &&\n    STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && (d.script || []).every((e) => e[0] <= d.dur - 0.4))) &&\n    STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0));\n  K.check('A fired spike shows its result within 3 s, even at the socket, the farthest point', () => PTK.every((k) => trav(k) + 0.5 <= 3));\n  K.check('On screens without controls, the point, meter, leads, dial and fuse switches change nothing', () =>\n    STEPS.map((d, i) => i).filter((i) => !(STEPS[i].free || []).length).every((i) => {\n      const a = atS(i), b = atS(i, { at: 'main', meter: 'm2k', leads: 'l2', dial: 'amps', fuse: 'glass' });\n      return a.steadyVolts === b.steadyVolts && a.meterCurrent === b.meterCurrent;\n    }));\n\n  K.ready();\n</script>",
+  "title": "The transient and the rating",
+  "brief": "The one thing you should see is a CAT II 1000 V meter flash over and a CAT III 600 V meter survive when you fire at the distribution board, with the spike standing above the CAT II line.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Steady voltage at the probes: 400 V at the main board and the distribution board, 230 V at the socket and across the live bar, 440 V on the insulated supply",
+     "ok": true
+    },
+    {
+     "label": "On volts the 10 MΩ lets 230 V push 23 µA; on amps the 0.1 Ω lets it push 2300 A, and 400 V push 4000 A",
+     "ok": true
+    },
+    {
+     "label": "The spike energy falls along the cable, and the tints change where it crosses a line: the main board falls in the CAT IV band, the distribution board in CAT III, the socket in CAT II",
+     "ok": true
+    },
+    {
+     "label": "A set survives where its category, the lower of meter and leads, matches or beats the tint; every meter here passes the steady test everywhere",
+     "ok": true
+    },
+    {
+     "label": "A CAT III 1000 V meter offers better protection than a CAT III 600 V meter, but a CAT II 1000 V meter is not better than a CAT III 600 V meter",
+     "ok": true,
+     "source": "https://media.fluke.com/26017a07-f3af-49c9-9a95-b1060068a09d_original%20file.pdf"
+    },
+    {
+     "label": "Higher categories are closer to the power source and need more protection",
+     "ok": true
+    },
+    {
+     "label": "The test leads must have an equal or greater CAT rating as well: a CAT IV meter on CAT II leads is a CAT II set, and its leads flash over at the distribution board",
+     "ok": true,
+     "source": "https://media.fluke.com/26017a07-f3af-49c9-9a95-b1060068a09d_original%20file.pdf"
+    },
+    {
+     "label": "Ideally a meter is an open circuit for voltage measurements and a short circuit for current measurements",
+     "ok": true
+    },
+    {
+     "label": "The typed answers: 1 meter, 4000 A and 2300 A come from the rule, and each slip is the mistake its hint names",
+     "ok": true
+    },
+    {
+     "label": "Thirteen screens, six that show and seven to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options",
+     "ok": true
+    },
+    {
+     "label": "A fired spike shows its result within 3 s, even at the socket, the farthest point",
+     "ok": true
+    },
+    {
+     "label": "On screens without controls, the point, meter, leads, dial and fuse switches change nothing",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "at",
+    "meter",
+    "leads",
+    "dial",
+    "fuse"
+   ],
+   "readouts": [
+    "steadyVolts",
+    "meterCurrent"
+   ],
+   "outputs": [
+    "steadyVolts",
+    "meterCurrent"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 12,
+     "step": 1,
+     "steps": [
+      "The supply and its categories",
+      "A spike from the source",
+      "Where is the spike fiercest?",
+      "CAT II 1000 V at the distribution board",
+      "Which meter for 400 V?",
+      "Each meter at each point",
+      "Meters for the main board",
+      "The leads count too",
+      "A CAT IV meter on CAT II leads",
+      "A meter left on amps",
+      "On amps across two lines",
+      "An insulated supply",
+      "Still on amps"
+     ],
+     "value": 0
+    },
+    {
+     "id": "at",
+     "kind": "choice",
+     "label": "Meter at",
+     "options": [
+      "main",
+      "dist",
+      "socket"
+     ],
+     "labels": [
+      "Main board",
+      "Distribution board",
+      "Socket"
+     ],
+     "value": "main",
+     "index": 0,
+     "shown": true
+    },
+    {
+     "id": "meter",
+     "kind": "choice",
+     "label": "Meter",
+     "options": [
+      "m2k",
+      "m3",
+      "m4"
+     ],
+     "labels": [
+      "CAT II 1000 V",
+      "CAT III 600 V",
+      "CAT IV 600 V"
+     ],
+     "value": "m3",
+     "index": 1,
+     "shown": false
+    },
+    {
+     "id": "leads",
+     "kind": "choice",
+     "label": "Leads",
+     "options": [
+      "l2",
+      "l3"
+     ],
+     "labels": [
+      "CAT II",
+      "CAT III"
+     ],
+     "value": "l3",
+     "index": 1,
+     "shown": false
+    },
+    {
+     "id": "dial",
+     "kind": "choice",
+     "label": "Dial",
+     "options": [
+      "volts",
+      "amps"
+     ],
+     "labels": [
+      "Volts",
+      "Amps"
+     ],
+     "value": "volts",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "fuse",
+     "kind": "choice",
+     "label": "Fuse",
+     "options": [
+      "hb",
+      "glass"
+     ],
+     "labels": [
+      "High-breaking fuse",
+      "Low-breaking fuse"
+     ],
+     "value": "hb",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Fire a spike",
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "The spike"
+   ],
+   "answers": [
+    {
+     "id": "a-cnt",
+     "answer": 1,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-a400",
+     "answer": 4000,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-a230",
+     "answer": 2300,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T15:43:44.422Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "It says the volts mark is tested with a steady voltage and the category with a spike; the research's IEC test table shows the volts figure also sets the test spike (CAT III 600 V 6 kV, CAT III 1000 V 8 kV). Also narrows 'more volts does not mean safer' and the fuse line."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "Screens 4 and 5 say the volts rating never looks at the spike and extra volts do nothing for it, false per the IEC test table (CAT II 1000 V is tested at 6 kV, CAT II 600 V at 4 kV); screen 12's 'sits at the full 440 V' holds only for a solid fault."
+   },
+   {
+    "path": "practice.text",
+    "problem": "A healthy line reaches the full line voltage to earth only with a solid fault, so 'can sit at up to'; and 'any supply' contradicts the ignores, since circuits not fed from the mains fall outside CAT II to IV."
+   },
+   {
+    "path": "interactive.ignores",
+    "problem": "The picture lets volts decide only the steady test, but in the real test a higher volts mark also means a taller spike; the ignores should say what the picture leaves out."
+   },
+   {
+    "path": "analogy.breaks",
+    "problem": "The analogy maps the meter's volts to an MCB's current rating, which says nothing about faults, but a meter's volts mark does raise the transient it is tested with; the breaks should say so."
+   }
+  ],
+  "notes": [
+   {
+    "path": "explain.text",
+    "problem": "The volts in a CAT mark are the working voltage to earth (line to neutral), so a 400 V board's 230 V to earth is what the standard rates; the lesson's rule of covering the highest voltage the probes see is conservative and safe, so left as is."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

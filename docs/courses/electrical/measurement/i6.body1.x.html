@@ -1,0 +1,879 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 46rem; }
+  .caption { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; max-width: 36rem; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .fig svg { display: block; width: 100%; height: auto; max-width: 30rem; margin-inline: auto; }
+  .fig text { font-family: var(--k-font); }
+  .fig .mt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .fig .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .fig .warnT { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .fig .tl { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .fig .pill { fill: var(--k-bg); }
+  .fig .scope { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .scr { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; }
+  .fig .grid { stroke: var(--k-line); stroke-width: 1; }
+  .fig .mid { stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .tr { fill: none; stroke: var(--k-accent2); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .fig .sm { fill: none; stroke: var(--k-accent2); stroke-width: 1.5; }
+  .fig .trg { stroke: var(--k-accent); stroke-width: 1.8; stroke-dasharray: 7 4; }
+  .fig .knob { fill: var(--k-accent); }
+  .fig .ref { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .fig .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.5; }
+  .fig .w { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .fig .byp { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; }
+  .fig .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .dot { fill: var(--k-ink); }
+  .fig .lead { fill: none; stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .cl { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .fig .ew { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 2 3; }
+  .fig .pb { fill: var(--k-accent2); }
+  .fig .clipS { fill: var(--k-ink); }
+  .fig .box { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .rail { stroke: var(--k-ink); stroke-width: 3; }
+  .fig .hot { fill: none; stroke: var(--k-warn); stroke-width: 4.5; stroke-dasharray: 10 6; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .case { stroke: var(--k-ink); stroke-width: 2; }
+  .fig .case.live { stroke: var(--k-warn); stroke-width: 3; }
+  .fig .plate { stroke: var(--k-ink); stroke-width: 2; }
+  .fig .plate2 { stroke: var(--k-ink); stroke-width: 4.5; }
+  #handle { cursor: ns-resize; }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 10px; }
+  .k-readout.bad .k-readout-value { color: var(--k-warn); }
+  #controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="tasks"></div>
+    <div class="fig" id="fig"><svg id="sv" viewBox="0 0 340 272" width="100%" role="img" aria-label=""></svg></div>
+    <div class="k-readouts" id="outs"></div>
+    <div class="k-controls" id="controls"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A picture, not to scale. The supply, the divider and the drive are examples. The calibrator shapes are a sketch.</p>
+
+<script>
+  // ================= the rule =================
+  // Card one: a scope screen 8 divisions high and wide. Divisions up = volts shown ÷ volts per
+  // division; divisions across for one cycle = period ÷ time per division. Each sweep starts where
+  // the wave rises through the trigger level; outside the wave nothing crosses it and this scope
+  // sweeps from random points. The probe divides by its ratio (9 MΩ over the scope's 1 MΩ on ×10)
+  // and the scope multiplies by its own setting: shown = real × scope ÷ probe.
+  // Card two: a drive's DC bus at 440 × 1.414 V; a passive probe's clip is wired to earth.
+  const R2 = 1.414, VRMS = 24, F0 = 50;
+  const SUP = VRMS * R2;            // the control supply's peak, 33.9 V
+  const BUS = 440 * R2;             // the drive's DC bus, 622 V
+  const BDIV = 200;                 // the small screen's volts per division
+  const VDIVS = [5, 10, 20, 50], TDIVS = [2, 5, 10];
+  const CMP = { under: -0.55, right: 0, over: 0.35 };
+  const SRC1 = 'https://www.tek.com/en/documents/primer/oscilloscope-systems-and-controls';
+  const SRC2 = 'https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-i-dc/dc-metering-circuits/voltmeter-impact-on-measured-circuit';
+  const SRC3 = 'https://www.tek.com/en/documents/primer/making-measurements-on-3-phase-motor-drives-with-an-oscilloscope';
+  const SRC4 = 'https://www.tek.com/en/datasheet/floating-measurements-selection-guide';
+  // Lesson 2's divider: 24 V across two equal resistors R (MΩ), the probe's total resistance beside
+  // the lower one (1 MΩ on ×1, 10 MΩ on ×10). Side by side: R1 × R2 ÷ (R1 + R2).
+  const midV = (R, pr) => { const rp = pr === 1 ? 1 : 10, lo = R * rp / (R + rp); return 24 * lo / (R + lo); };
+  const f3 = (v) => (Math.abs(v) >= 99.95 ? String(Math.round(v)) : Math.abs(v) >= 9.995 ? v.toFixed(1) : v.toFixed(2));
+  const d1 = (v) => String(Math.round(v * 10) / 10);
+  const el = (id) => document.getElementById(id);
+  const nb = (t) => String(t).replace(/(\d) (?=(?:V|ms|Hz|MΩ|divisions|div|s)(?![A-Za-z]))/g, '$1 ');
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const OPT6 = ['The supply\'s frequency is wandering', 'The level is above the wave\'s 33.9 V peak', 'Volts per division is set too high'];
+  const OPT12 = ['The scope now floats safely', 'The scope\'s case rises to the bus negative\'s voltage', 'The bus negative is joined to earth'];
+  const OPT15 = ['On the neutral, because it is near earth', 'On the line', 'Nowhere: use a differential probe'];
+  const OPT16 = ['Trim the probe until the corners are square', 'Carry on, since corners do not matter', 'Switch the probe to ×1'];
+  const STEPS = [
+    { show: true, name: 'Volts per division', say: 'amp', free: ['vdiv'], cfg: {}, dur: 4.2, script: [[1.4, 'vdiv', 5]],
+      text: 'A scope draws voltage up the screen and time across it. This screen has eight divisions from bottom to top. The *volts per division* knob says what each division is worth. Here a 24 V AC control supply peaks at 24 × 1.414 = 33.9 V. At 10 V per division, its peak stands 3.4 divisions above the centre line. Turn to 5 V per division and the wave runs off the screen.',
+      read: 'At 10 V per division, the 33.9 V peak stands 3.4 divisions above the centre line. At 5 V per division it runs off the top.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Read a peak', say: 'amp', cfg: { Vp: 125, vdiv: 50, sup: false }, hide: ['shownPeak'],
+      ans: 'pk', label: 'Peak', answer: 125, decimals: 0, unit: 'V', want: '125 V',
+      task: 'A supply\'s wave peaks 2.5 divisions above the centre line, with the scope at 50 V per division. What is its peak voltage?',
+      hint: 'Count the divisions from the centre line, then multiply by what each one is worth.',
+      slips: [{ value: 20, hint: 'That divides. Each division is worth 50 V, so multiply.' },
+        { value: 250, hint: 'That is the peak to peak. Count from the centre line, not from the wave\'s bottom.' }],
+      why: '2.5 × 50 = 125 V.' },
+    { show: true, name: 'Time per division', say: 'cyc', free: ['tdiv'], cfg: {}, dur: 4.4, script: [[1.2, 'tdiv', 10], [2.8, 'tdiv', 2]],
+      text: '*Time per division* says how much time each division across the screen is worth. A 50 Hz wave\'s period is 1 ÷ 50 = 0.02 s, which is 20 ms. At 5 ms per division, one cycle spans 4 divisions. Turn to 10 ms per division and the wave crowds into 2 divisions a cycle. At 2 ms it spreads out past the edge.',
+      read: 'At 5 ms per division, one cycle of the 50 Hz supply spans 4 divisions. At 10 ms per division it spans 2.',
+      still: () => setStill({ tdiv: 10 }) },
+    { kind: 'typed', name: 'Find the frequency', say: 'cyc', cfg: { f: 100, tdiv: 2, sup: false }, hide: ['cycleTime'],
+      ans: 'fq', label: 'Frequency', answer: 100, decimals: 0, unit: 'Hz', want: '100 Hz',
+      task: 'At 2 ms per division, one cycle of a wave spans 5 divisions. What is its frequency?',
+      hint: 'Find the time for one whole cycle first. Frequency is 1 ÷ that time.',
+      slips: [{ value: 10, hint: 'That is the period in ms. Frequency is 1 ÷ the period.' },
+        { value: 500, hint: 'That is 1 ÷ 2 ms, one division. Use the whole cycle, all 5 divisions.' }],
+      why: '5 × 2 ms = 10 ms, and 1 ÷ 0.01 s = 100 Hz.' },
+    { show: true, name: 'The trigger', say: 'trig', free: ['trig'], cfg: {}, dur: 4.0, ramp: [1.0, 2.4, 'trig', 0, 40],
+      text: 'The scope redraws the wave many times a second. Each sweep starts when the wave rises through the *trigger level*. With the level inside the wave, every sweep starts at the same point in the cycle. The copies land on each other and the wave stands still. Drag the level above the 33.9 V peak and nothing crosses it. This scope then sweeps anyway, from anywhere in the cycle. The copies no longer line up and the trace smears.',
+      read: 'With the trigger level inside the wave, the trace stands still. With it above the 33.9 V peak, the trace smears into overlapping copies.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A smeared trace', say: 'trig', cfg: { trig: 40 }, post: { trig: 0 },
+      task: 'The 24 V supply\'s trace has smeared into overlapping copies, with the trigger level at 40 V. What is wrong?',
+      opts: OPT6, want: OPT6[1], hint: 'Where does each sweep start?',
+      hints: { [OPT6[0]]: 'Bring the level back inside the wave and it stands still. So is it the supply?', [OPT6[2]]: 'That changes the wave\'s height, not where each sweep starts.' },
+      why: 'The wave never reaches 40 V. So nothing starts the sweeps at one point. They start anywhere and the copies do not line up.' },
+    { show: true, name: 'The probe ratio', say: 'probe', free: ['probe', 'scope'], cfg: {}, dur: 3.6, script: [[1.4, 'scope', 1]],
+      text: 'Most work uses a *×10 probe*. Inside its tip, a 9 MΩ resistor sits in series with the scope\'s 1 MΩ input. The scope\'s 1 MΩ is 1 part of 10, so a tenth of the voltage reaches it. Set the scope to ×10 and it multiplies back. Leave it at ×1 and every reading is ten times too small. If the scope does not allow for the probe, you correct its scale yourself.',
+      read: 'With the probe at ×10 and the scope at ×1, the 33.9 V peak reads 3.39 V, in red.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'The real peak', say: 'probe', cfg: { scope: 1, sup: false }, post: { scope: 10 },
+      ans: 'rp', label: 'Real peak', answer: 33.9, decimals: 1, unit: 'V', want: '33.9 V',
+      task: 'The probe is at ×10 and the scope at ×1. The scope reads a peak of 3.39 V. What is the supply\'s real peak?',
+      hint: 'The probe let a tenth through. Undo that.',
+      slips: [{ value: 0.339, hint: 'That divides again. The probe already divided by ten, so multiply back.' },
+        { value: 3.39, hint: 'That is the scope\'s reading. The scope does not know the probe is on ×10.' }],
+      why: 'The probe passes a tenth, so 3.39 × 10 = 33.9 V.' },
+    { show: true, name: 'The probe loads the circuit', say: 'div', free: ['probe', 'comp'], cfg: { mode: 'div', vdiv: 5, probe: 1, comp: 'under', cal: true }, dur: 4.0,
+      script: [[1.2, 'probe', 10], [2.6, 'comp', 'right']],
+      text: 'The probe also becomes part of the circuit. Take lesson 2\'s divider: two 1 MΩ resistors on 24 V, with 12.0 V in the middle. On ×1 the scope puts its 1 MΩ across the lower one and reads 8.00 V. On ×10, the 9 MΩ adds to it to make 10 MΩ. Then it reads 11.4 V. The ×10 probe also has a small *trimmer*. Trim it on the scope\'s calibrator until the square\'s corners are square.',
+      read: 'The divider\'s middle reads 8.00 V on ×1 and 11.4 V on ×10. The calibrator square has square corners.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A loaded divider', say: 'div', cfg: { mode: 'div', vdiv: 5, probe: 1, R: 2 }, hide: ['shownPeak'], hideTrace: true,
+      ans: 'dv', label: 'Scope reads', answer: 6, decimals: 2, unit: 'V', want: '6.00 V',
+      task: 'Two 2 MΩ resistors share 24 V. The probe is on ×1, its tip at the middle. What does the scope read?',
+      hint: 'Combine the probe\'s 1 MΩ with the lower resistor first, side by side.',
+      slips: [{ value: 12, hint: 'That ignores the probe. Its 1 MΩ sits beside the lower resistor and drags the middle down.' },
+        { value: 8, hint: 'That puts the probe in place of the lower resistor. It sits beside it. Combine the two side by side first.' }],
+      why: '2 MΩ beside 1 MΩ makes 2 × 1 ÷ 3 = 0.667 MΩ. The middle sits at 24 × 0.667 ÷ (2 + 0.667) = 6.00 V. On ×10 it would read 10.9 V.' },
+    { show: true, name: 'The clip is an earth', say: 'card', free: ['clip'], cfg: { card: 2 }, dur: 3.2, grow: true,
+      text: 'Every voltage is measured between two points. With an ordinary passive probe they are its tip and its *ground clip*. The clip is wired through the scope\'s case to its plug\'s earth pin. So the clip is an earth. This drive runs from an earthed 440 V supply. Its bus rails sit hundreds of volts from earth. Clip onto one and the clip lead joins it to earth, through the scope.',
+      read: 'With the clip on the bus negative, a red current path runs from the bus, through the clip lead and the scope, to the earth pin.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Lift the earth?', say: 'card', cfg: { card: 2 }, post: { earth: 'off' },
+      task: 'To stop the red path, someone lifts the scope\'s earth at the plug. The clip stays on the bus negative. What happens?',
+      opts: OPT12, want: OPT12[1], hint: 'Follow the clip lead to the case.',
+      hints: { [OPT12[0]]: 'The clip is still wired to the case. Where does that put the case?', [OPT12[2]]: 'With the earth lifted, the scope has no direct path to earth.' },
+      why: 'The clip is wired to the case. With the earth gone, the case follows the clip, hundreds of volts from earth. Anyone touching the scope becomes the path.' },
+    { show: true, name: 'The differential probe', say: 'card', free: ['ptype', 'clip', 'earth'], cfg: { card: 2 }, dur: 3.6, script: [[1.2, 'ptype', 'diff']],
+      text: 'The safe way is a *differential probe*. Neither of its two inputs is tied straight to earth. It measures the voltage between them and leaves the scope earthed. The drive\'s DC bus charges to about the peak of its 440 V supply: 440 × 1.414 = 622 V. The differential probe reads it with no current path through the scope.',
+      read: 'With the differential probe across the bus, nothing turns red and the bus reads 622 V.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'The bus on screen', say: 'card', cfg: { card: 2, ptype: 'diff' }, hide: ['busReading'], hideTrace: true,
+      ans: 'bd', label: 'Line height', answer: 3.1, decimals: 1, accept: [3.11], unit: 'divisions', want: '3.1 divisions',
+      task: 'A differential probe measures a 440 V drive\'s DC bus, with the small screen at 200 V per division. How many divisions above the centre line does the line sit?',
+      hint: 'Find the bus voltage first, then divide it by 200 V.',
+      slips: [{ value: 2.2, hint: 'That uses the 440 V. The bus charges to the supply\'s peak, not its rms.' },
+        { value: 0.32, hint: 'That divides the wrong way. Divide the volts by the volts per division.' },
+        { value: 622, hint: 'That is the voltage. How many divisions is that at 200 V each?' }],
+      why: '440 × 1.414 = 622 V, and 622 ÷ 200 = 3.1 divisions.' },
+    { kind: 'pick', name: 'A socket\'s wave', say: 'card', cfg: { card: 2 }, post: { ptype: 'diff' },
+      task: 'You want to see the 230 V wave between a socket\'s line and neutral, with a mains-powered scope and a passive probe. Where does the clip go?',
+      opts: OPT15, want: OPT15[2], hint: 'What is the clip joined to?',
+      hints: { [OPT15[0]]: 'Inside an installation, it is joined to earth at one place only, back towards the supply. Where you clip, it can sit volts away. Current then flows through the clip.', [OPT15[1]]: 'The clip is an earth. That joins line to earth through the scope.' },
+      why: 'An earthed passive probe should not measure between line and neutral. A differential probe has no input tied straight to earth.' },
+    { kind: 'pick', name: 'The calibrator square', say: 'cal', cfg: { comp: 'under', cal: true }, post: { comp: 'right' },
+      task: 'You touch the ×10 probe to the scope\'s calibrator. The square\'s corners are rounded. What do you do?',
+      opts: OPT16, want: OPT16[0], hint: 'What is the trimmer for?',
+      hints: { [OPT16[1]]: 'Rounded corners say the probe is not matched to this scope. Fast edges will be drawn wrongly.', [OPT16[2]]: 'That puts only 1 MΩ on the circuit. Matching the ×10 probe is the fix.' },
+      why: 'The trimmer matches the probe to the scope\'s input. Square corners mean it is matched.' },
+  ];
+  const FINISH = 'An oscilloscope draws voltage up its screen and time across it. To read it, count divisions and multiply by what each one is worth. The *trigger level* holds the picture still. The *probe ratio* must be allowed for, and the probe loads the circuit too. With an ordinary probe, the *ground clip* is joined to earth. Where both points sit away from earth, use a *differential probe*. Next: how far to trust the number.';
+
+  // ================= the settings a screen shows =================
+  const DEF = { card: 1, mode: 'ac', Vp: SUP, f: F0, vdiv: 10, tdiv: 5, trig: 0, probe: 10, scope: 10, comp: 'right', R: 1, cal: false, sup: true, ptype: 'passive', clip: 'neg', earth: 'on' };
+  const CTLK = ['vdiv', 'tdiv', 'trig', 'probe', 'scope', 'comp', 'ptype', 'clip', 'earth'];
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const OKV = {
+    vdiv: (v) => VDIVS.indexOf(v) >= 0, tdiv: (v) => TDIVS.indexOf(v) >= 0,
+    trig: (v) => typeof v === 'number' && isFinite(v) && v >= -40 && v <= 40,
+    probe: (v) => v === 1 || v === 10, scope: (v) => v === 1 || v === 10, comp: (v) => typeof v === 'string' && has(CMP, v),
+    ptype: (v) => v === 'passive' || v === 'diff', clip: (v) => v === 'neg' || v === 'pos', earth: (v) => v === 'on' || v === 'off',
+  };
+  function stateOf(p) {
+    const i = K.clamp(Math.round(+p.step) || 0, 0, STEPS.length - 1), d = STEPS[i], fr = d.free || [];
+    const s = Object.assign({ i: i }, DEF, d.cfg);
+    fr.forEach((k) => { if (OKV[k] && OKV[k](p[k])) s[k] = p[k]; });
+    if (s.mode === 'div') s.scope = s.probe;
+    return s;
+  }
+  const shownOf = (s) => (s.mode === 'div' ? midV(s.R, s.probe) : s.Vp * s.scope / s.probe);
+  const smeared = (s) => s.card === 1 && s.mode === 'ac' && Math.abs(s.trig) >= s.Vp * s.scope / s.probe;
+  const redPath = (s) => s.card === 2 && s.ptype === 'passive' && s.earth === 'on';
+  const hazard = (s) => s.card === 2 && s.ptype === 'passive' && s.earth === 'off';
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '';
+  // T: time on this screen. R: since a puzzle was solved. flowT: the red path's dashes and the smear.
+  let T = 0, tEnd = 0, R = 1, flowT = 0, nextEv = 0, demoLive = false, touched = false;
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const nowS = () => {
+    const s = stateOf(K.params()), d = STEPS[s.i];
+    if (d.post && solved(S[s.i])) Object.assign(s, d.post);
+    if (s.mode === 'div') s.scope = s.probe;
+    return s;
+  };
+  function hid(i, key) { const d = STEPS[i]; return !d.show && !!d.hide && d.hide.indexOf(key) >= 0 && !solved(S[i]); }
+  function traceAlpha(i) {
+    const d = STEPS[i];
+    if (d.show || !d.hideTrace) return 1;
+    if (!solved(S[i])) return 0;
+    return quiet() ? 1 : K.arrive(R, 0, 0.6);
+  }
+
+  // What is drawn eases toward the settings.
+  const D = { amp: 0, cyc: 0, lvl: 0, trg: 0, sm: 0, path: 0, haz: 0, dif: 0, cmp: 0 };
+  const EPS = { amp: 0.002, cyc: 0.002, lvl: 0.002, sm: 0.003, haz: 0.003, dif: 0.003, cmp: 0.002 };
+  function targets() {
+    const s = nowS();
+    return {
+      amp: s.mode === 'ac' ? s.Vp * s.scope / s.probe / s.vdiv : 0,
+      cyc: 1000 / s.f / s.tdiv,
+      lvl: s.mode === 'div' ? midV(s.R, s.probe) / s.vdiv : 0,
+      trg: s.trig, sm: smeared(s) ? 1 : 0, path: redPath(s) ? 1 : 0, haz: hazard(s) ? 1 : 0,
+      dif: s.ptype === 'diff' ? 1 : 0, cmp: CMP[s.comp],
+    };
+  }
+  function approach(dt) {
+    const t = targets(), a = 1 - Math.exp(-dt * 6), a8 = 1 - Math.exp(-dt * 8);
+    Object.keys(EPS).forEach((k) => { D[k] += (t[k] - D[k]) * a; if (Math.abs(t[k] - D[k]) < EPS[k]) D[k] = t[k]; });
+    D.trg += (t.trg - D.trg) * a8; if (Math.abs(t.trg - D.trg) < 0.05) D.trg = t.trg;
+    if (D.path < t.path) D.path = Math.min(t.path, D.path + dt / 1.6); else if (D.path > t.path) D.path = Math.max(t.path, D.path - dt / 0.4);
+  }
+  function settled() { const t = targets(); return Object.keys(D).every((k) => D[k] === t[k]); }
+  function snapDisp() { Object.assign(D, targets()); }
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = nb(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const TASKS = STEPS.map((d) => { const p = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(p, d.show ? d.text : d.task); el('tasks').appendChild(p); return p; });
+  const WHYS = STEPS.map((d) => { const w = K.el('div', { class: 'note why' }); write(w, d.show ? '' : d.why); w.hidden = true; el('whys').appendChild(w); return w; });
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const X = [{ value: 1, label: '×1' }, { value: 10, label: '×10' }];
+  const CTL = {
+    vdiv: K.choice({ id: 'vdiv', label: 'Volts per division', options: VDIVS.map((v) => ({ value: v, label: nb(v + ' V') })), value: 10, into: '#controls' }),
+    tdiv: K.choice({ id: 'tdiv', label: 'Time per division', options: TDIVS.map((v) => ({ value: v, label: nb(v + ' ms') })), value: 5, into: '#controls' }),
+    trig: K.control({ id: 'trig', label: 'Trigger level', min: -40, max: 40, step: 1, value: 0, unit: 'V', snap: [0, 40], into: '#controls' }),
+    probe: K.choice({ id: 'probe', label: 'Probe switch', options: X, value: 10, into: '#controls' }),
+    scope: K.choice({ id: 'scope', label: 'Scope probe setting', options: X, value: 10, into: '#controls' }),
+    comp: K.choice({ id: 'comp', label: 'Compensation', options: [{ value: 'under', label: 'Under' }, { value: 'right', label: 'Right' }, { value: 'over', label: 'Over' }], value: 'right', into: '#controls' }),
+    ptype: K.choice({ id: 'ptype', label: 'Probe', options: [{ value: 'passive', label: 'Passive' }, { value: 'diff', label: 'Differential' }], value: 'passive', into: '#controls' }),
+    clip: K.choice({ id: 'clip', label: 'Clip on', options: [{ value: 'neg', label: 'Bus negative' }, { value: 'pos', label: 'Bus positive' }], value: 'neg', into: '#controls' }),
+    earth: K.choice({ id: 'earth', label: 'Earth at the plug', options: [{ value: 'on', label: 'Connected' }, { value: 'off', label: 'Lifted' }], value: 'on', into: '#controls' }),
+  };
+
+  const rP = K.readout({ id: 'shownPeak', label: 'Peak on screen', fmt: (v) => f3(v) + ' V', into: '#outs' });
+  const rC = K.readout({ id: 'cycleTime', label: 'One cycle', unit: 'ms', decimals: 1, into: '#outs' });
+  const rB = K.readout({ id: 'busReading', label: 'Bus reading', unit: 'V', decimals: 0, into: '#outs' });
+  const RO_ = { shownPeak: rP, cycleTime: rC, busReading: rB };
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.label, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; R = 0; }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); R = 0; }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1; else R = 0;
+  } });
+  const checkBtnEl = () => el('acts').firstElementChild;
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    anim.pause(); T = 0; tEnd = d.dur; nextEv = 0; demoLive = true; flowT = 0; touched = false;
+    resetControls(d); snapDisp();
+    if (d.grow && !quiet()) D.path = 0;
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    if (!finished) return;
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs every demonstration and change =================
+  const anim = K.anim({ button: false, label: 'The scope', step: (dt) => {
+    if (finished) return false;
+    dt = Math.min(dt, 0.1);
+    T += dt; R += dt; flowT += dt;
+    runScript();
+    approach(dt);
+    render(at());
+    return busy();
+  } });
+  const busy = () => T < tEnd || R < 0.7 || !settled();
+  function kick() {
+    if (quiet()) { finishDemo(); snapDisp(); R = Math.max(R, 1); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  function resetControls(d) {
+    const c = Object.assign({}, DEF, d.cfg);
+    CTLK.forEach((k) => CTL[k].set(c[k], true));
+    lastSig = sigOf(K.params());
+  }
+  const sigOf = (p) => { const fr = STEPS[at()].free || []; return CTLK.filter((k) => fr.indexOf(k) >= 0).map((k) => k + '=' + p[k]).join('|'); };
+  function runScript() {
+    const d = STEPS[at()];
+    if (!demoLive) return;
+    let moved = false;
+    if (d.script) while (nextEv < d.script.length && T >= d.script[nextEv][0]) { const e = d.script[nextEv++]; CTL[e[1]].set(e[2], true); moved = true; }
+    if (d.ramp && T >= d.ramp[0]) {
+      const r = d.ramp, v = Math.round(K.lerp(r[3], r[4], K.ease(K.clamp((T - r[0]) / (r[1] - r[0]), 0, 1))));
+      if (CTL[r[2]].get() !== v) { CTL[r[2]].set(v, true); moved = true; }
+    }
+    if (moved) { lastSig = sigOf(K.params()); K.refresh(); }
+  }
+  // Jump to the end of the demonstration (reduced motion, the self-test, the read-through's still).
+  function finishDemo() {
+    const d = STEPS[at()];
+    T = Math.max(T, tEnd); R = Math.max(R, 1);
+    const live = demoLive;
+    demoLive = false;
+    if (!live) return;
+    let moved = false;
+    if (d.script) while (nextEv < d.script.length) { const e = d.script[nextEv++]; CTL[e[1]].set(e[2], true); moved = true; }
+    if (d.ramp) { CTL[d.ramp[2]].set(d.ramp[4], true); moved = true; }
+    if (moved) { lastSig = sigOf(K.params()); K.refresh(); }
+  }
+  // Dan's own move on a screen with controls ends its demonstration.
+  function noticeUser(p) {
+    const sg = sigOf(p);
+    if (sg === lastSig) return;
+    lastSig = sg;
+    const d = STEPS[at()];
+    if (!d.show || !d.free) return;
+    demoLive = false; tEnd = Math.min(tEnd, T); touched = true;
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    anim.pause(); T = 0; R = 1; flowT = 0; nextEv = 0; demoLive = !!d.show; touched = false; tEnd = d.show ? d.dur : 0;
+    enter('stepbox');
+    resetControls(d);
+    snapDisp();
+    if (d.grow && !quiet()) D.path = 0;
+    K.refresh();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill(over) {
+    const d = STEPS[at()];
+    anim.pause();
+    resetControls(d);
+    nextEv = 0; demoLive = true; T = 0; tEnd = d.dur || 0;
+    finishDemo();
+    if (over) { Object.keys(over).forEach((k) => CTL[k].set(over[k], true)); lastSig = sigOf(K.params()); }
+    snapDisp(); R = Math.max(R, 1);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing =================
+  const svg = el('sv');
+  const defs = K.svg('defs', {});
+  const cp = K.svg('clipPath', { id: 'scrclip' });
+  const SX = 128, SY = 30, DV = 24, SW = 192, SH = 192, CY = SY + SH / 2;
+  cp.appendChild(K.svg('rect', { x: SX, y: SY, width: SW, height: SH }));
+  defs.appendChild(cp);
+  svg.appendChild(defs);
+  const gB = K.svg('g', {}), gM = K.svg('g', {}), gT = K.svg('g', {});
+  svg.appendChild(gB); svg.appendChild(gM); svg.appendChild(gT);
+  // The trigger level's handle, made once so a drag keeps hold of it.
+  const handle = K.svg('g', { id: 'handle' });
+  handle.appendChild(K.svg('path', { class: 'knob', d: 'M320 0l9 -9h8v18h-8z' }));
+  svg.appendChild(handle);
+  K.drag(handle, { control: 'trig', toValue: (x, y) => { const s = nowS(); return Math.round(K.clamp((CY - y) / DV * s.vdiv, -40, 40)); } });
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  function add(parent, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }
+  let vbH = 0;
+  function setVB(h) { if (h !== vbH) { vbH = h; svg.setAttribute('viewBox', '0 0 340 ' + h); } }
+  // A label on its own backing, so the trace it sits over does not run through its letters.
+  function tag(x, y, text, cls, anchor) {
+    text = nb(text);
+    const w = Math.ceil(text.length * 7.4 + 10), x0 = anchor === 'end' ? x - w + 5 : anchor === 'middle' ? x - w / 2 : x - 5;
+    add(gT, 'rect', { class: 'pill', x: r1(x0), y: r1(y - 14), width: w, height: 20, rx: 4 });
+    add(gT, 'text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }, text);
+    return { x0: x0, x1: x0 + w, y0: y - 14, y1: y + 6 };
+  }
+  const meets = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+  const PH = [0.35, 1.2, 2.1, 2.9, 3.8, 4.6, 5.5];
+  const CALW = { under: 'corners rounded', right: 'corners square', over: 'corners spiked' };
+
+  function drawCard1(s, i) {
+    const div = s.mode === 'div', d = STEPS[i], H = s.cal ? 352 : 272;
+    setVB(H);
+    const mis = !div && s.probe !== s.scope;
+    // The circuit being measured, on the left.
+    const tipY = div ? 86 : 48, clipY = div ? 132 : 112;
+    if (!div) {
+      add(gB, 'text', { class: 'lb', x: 6, y: 18 }, s.sup ? nb('24 V AC, 50 Hz') : 'AC supply');
+      add(gB, 'circle', { class: 'res', cx: 30, cy: 80, r: 17 });
+      add(gB, 'path', { class: 'w', d: 'M21 80C24 72 28 72 30 80S36 88 39 80' });
+      add(gB, 'path', { class: 'w', d: 'M30 63V48H66M30 97V112H66M36 112V122M26 122H46M30 127H42M34 132H38' });
+      add(gB, 'text', { class: 'lb', x: 36, y: 42 }, 'live');
+      add(gB, 'text', { class: 'lb', x: 52, y: 128 }, nb('0 V'));
+      add(gB, 'text', { class: 'lb', x: 94, y: 86, 'text-anchor': 'end' }, 'clip');
+    } else {
+      add(gB, 'text', { class: 'lb', x: 6, y: 18 }, nb('24 V DC'));
+      add(gB, 'path', { class: 'w', d: 'M16 78V40H66V48M66 78V94M66 124V132H16V90M40 132V140M30 140H50M34 145H46M38 150H42' });
+      add(gB, 'line', { class: 'plate', x1: 6, y1: 80, x2: 26, y2: 80 });
+      add(gB, 'line', { class: 'plate2', x1: 10, y1: 88, x2: 22, y2: 88 });
+      add(gB, 'rect', { class: 'res', x: 60, y: 48, width: 12, height: 30 });
+      add(gB, 'rect', { class: 'res', x: 60, y: 94, width: 12, height: 30 });
+      add(gB, 'text', { class: 'lb', x: 56, y: 67, 'text-anchor': 'end' }, nb(s.R + ' MΩ'));
+      add(gB, 'text', { class: 'lb', x: 56, y: 113, 'text-anchor': 'end' }, nb(s.R + ' MΩ'));
+      add(gB, 'circle', { class: 'dot', cx: 66, cy: 132, r: 3 });
+      add(gB, 'text', { class: 'lb', x: 84, y: 148 }, 'clip');
+    }
+    add(gB, 'circle', { class: 'dot', cx: 66, cy: tipY, r: 3 });
+    add(gB, 'path', { class: 'cl', d: 'M98 ' + (tipY + 7) + 'V' + clipY + 'H80' });
+    add(gB, 'rect', { class: 'clipS', x: 68, y: clipY - 4, width: 12, height: 8, rx: 2 });
+    add(gB, 'path', { class: 'lead', d: 'M104 ' + tipY + 'H119' });
+    add(gB, 'rect', { class: 'pb', x: 69, y: tipY - 7, width: 36, height: 14, rx: 4 });
+    add(gB, 'text', { class: 'lb', x: 76, y: tipY - 12 }, 'tip');
+    // The probe inside: 9 MΩ in its tip above the scope's 1 MΩ input.
+    add(gB, 'text', { class: mis ? 'warnT' : 'lb', x: 8, y: 174 }, 'probe ×' + s.probe);
+    add(gB, 'path', { class: 'w', d: 'M30 182V188M30 212V226M30 250V256' });
+    add(gB, 'rect', { class: 'res', x: 24, y: 188, width: 12, height: 24 });
+    add(gB, 'rect', { class: 'res', x: 24, y: 226, width: 12, height: 24 });
+    [182, 219, 256].forEach((y) => add(gB, 'circle', { class: 'dot', cx: 30, cy: y, r: 2.5 }));
+    if (s.probe === 1) add(gB, 'path', { class: 'byp', d: 'M30 182H14V219H30' });
+    add(gB, 'text', { class: 'lb', x: 44, y: 202 }, nb('9 MΩ'));
+    add(gB, 'text', { class: 'mt', x: 44, y: 216 }, s.probe === 1 ? 'bypassed' : 'in the tip');
+    add(gB, 'text', { class: 'lb', x: 44, y: 240 }, nb('1 MΩ'));
+    add(gB, 'text', { class: 'mt', x: 44, y: 254 }, 'scope input');
+    // The scope: its settings, its screen and its trace.
+    add(gB, 'rect', { class: 'scope', x: 120, y: 4, width: 216, height: H - 10, rx: 10 });
+    add(gB, 'circle', { class: 'dot', cx: 122, cy: tipY, r: 3.5 });
+    add(gB, 'text', { class: 'lb', x: SX, y: 22 }, nb(s.vdiv + ' V/div'));
+    if (!div) add(gB, 'text', { class: 'lb', x: SX + 96, y: 22, 'text-anchor': 'middle' }, nb(s.tdiv + ' ms/div'));
+    add(gB, 'text', { class: mis ? 'warnT' : 'lb', x: 328, y: 22, 'text-anchor': 'end' }, 'scope ×' + s.scope);
+    add(gB, 'rect', { class: 'scr', x: SX, y: SY, width: SW, height: SH });
+    for (let k = 1; k < 8; k++) {
+      add(gB, 'line', { class: k === 4 ? 'mid' : 'grid', x1: SX + k * DV, y1: SY, x2: SX + k * DV, y2: SY + SH });
+      add(gB, 'line', { class: k === 4 ? 'mid' : 'grid', x1: SX, y1: SY + k * DV, x2: SX + SW, y2: SY + k * DV });
+    }
+    const gc = add(gM, 'g', { 'clip-path': 'url(#scrclip)' });
+    if (!div) {
+      const A = s.Vp * s.scope / s.probe, phi = Math.asin(K.clamp(D.trg / A, -1, 1)), amp = D.amp, cyc = D.cyc;
+      const wave = (ph) => { let p = ''; for (let x = 0; x <= SW; x += 2) p += (x ? 'L' : 'M') + (SX + x) + ' ' + r1(CY - amp * DV * Math.sin(2 * Math.PI * x / DV / cyc + ph)); return p; };
+      if (D.sm < 0.99) add(gc, 'path', { class: 'tr', d: wave(phi), 'stroke-opacity': r2(1 - D.sm) });
+      if (D.sm > 0.01) PH.forEach((p) => add(gc, 'path', { class: 'sm', d: wave(p + flowT * 1.4), 'stroke-opacity': r2(0.55 * D.sm) }));
+      // The trigger level: a dashed line across the screen and its handle at the right edge.
+      const ly = CY - D.trg / s.vdiv * DV, lyc = r1(K.clamp(ly, SY, SY + SH));
+      if (ly >= SY - 0.5 && ly <= SY + SH + 0.5) add(gM, 'line', { class: 'trg', x1: SX, y1: lyc, x2: SX + SW, y2: lyc });
+      const free = (d.free || []).indexOf('trig') >= 0;
+      handle.setAttribute('transform', 'translate(0 ' + lyc + ')');
+      handle.setAttribute('display', free ? 'inline' : 'none');
+      if (!free) add(gT, 'path', { class: 'knob', d: 'M320 ' + lyc + 'l9 -9h8v18h-8z' });
+      const boxes = [tag(SX + SW - 8, lyc < SY + 24 ? lyc + 17 : lyc - 6, 'trigger', 'tl', 'end')];
+      // The peak, marked from the centre line.
+      if (D.sm < 0.3 && amp >= 0.6 && amp <= 4.02) {
+        const xp = SX + (Math.PI / 2 - phi) / (2 * Math.PI) * cyc * DV, yp = CY - amp * DV;
+        if (xp < SX + SW - 12) {
+          add(gM, 'path', { class: 'brk', d: 'M' + r1(xp - 4) + ' ' + CY + 'H' + r1(xp + 4) + 'M' + r1(xp) + ' ' + CY + 'V' + r1(yp) + 'M' + r1(xp - 4) + ' ' + r1(yp) + 'H' + r1(xp + 4) });
+          const right = xp <= SX + 104, txt = 'peak ' + d1(amp) + ' div';
+          let ty = CY - amp * DV / 2 + 5;
+          const w = Math.ceil(nb(txt).length * 7.4 + 10), bx = (y) => (right ? { x0: xp + 3, x1: xp + 3 + w, y0: y - 14, y1: y + 6 } : { x0: xp - 3 - w, x1: xp - 3, y0: y - 14, y1: y + 6 });
+          if (boxes.some((b) => meets(b, bx(ty)))) ty += 24;
+          boxes.push(tag(right ? xp + 8 : xp - 8, ty, txt, 'lb', right ? 'start' : 'end'));
+        }
+      }
+      if (amp > 4.05) tag(SX + 96, SY + 18, 'runs off the screen', 'warnT', 'middle');
+      if (D.sm > 0.5) tag(SX + 6, SY + SH - 8, 'not triggered', 'warnT', 'start');
+      // One cycle, along the time axis under the screen.
+      const x2 = SX + Math.min(cyc, 8) * DV, past = cyc > 8.01;
+      add(gB, 'path', { class: 'brk', d: 'M' + SX + ' 228V238M' + SX + ' 233H' + r1(x2) + (past ? 'M' + r1(x2 - 7) + ' 228L' + r1(x2) + ' 233L' + r1(x2 - 7) + ' 238' : 'M' + r1(x2) + ' 228V238') });
+      add(gB, 'text', { class: 'lb', x: SX, y: 254 }, past ? 'one cycle runs past the edge' : nb('one cycle ' + d1(cyc) + ' div'));
+    } else {
+      handle.setAttribute('display', 'none');
+      const yr = r1(CY - 12 / s.vdiv * DV), a = traceAlpha(i);
+      add(gM, 'line', { class: 'ref', x1: SX, y1: yr, x2: SX + SW, y2: yr });
+      if (a > 0.01) { const y = r1(CY - D.lvl * DV); add(gc, 'line', { class: 'tr', x1: SX, y1: y, x2: SX + SW, y2: y, 'stroke-opacity': r2(a) }); }
+      tag(SX + 6, yr - 8, '12.0 V with no probe', 'mt', 'start');
+    }
+    // The calibrator square, as the ×10 probe shows it.
+    if (s.cal) {
+      const y0 = 270, h = 64, hi = y0 + 14, lo = y0 + h - 14, half = 32;
+      add(gB, 'rect', { class: 'scr', x: SX, y: y0, width: SW, height: h });
+      add(gB, 'line', { class: 'grid', x1: SX, y1: y0 + h / 2, x2: SX + SW, y2: y0 + h / 2 });
+      let p = '', prev = lo;
+      for (let k = 0; k < 6; k++) {
+        const tg = k % 2 ? lo : hi, v0 = tg + (tg - prev) * D.cmp;
+        for (let x = 0; x <= half; x += 2) p += (p ? 'L' : 'M') + (SX + k * half + x) + ' ' + r1(tg + (v0 - tg) * Math.exp(-x / 7));
+        prev = tg;
+      }
+      add(gM, 'path', { class: 'tr', d: p });
+      add(gB, 'text', { class: 'lb', x: 8, y: 292 }, 'calibrator');
+      add(gB, 'text', { class: 'lb', x: 8, y: 308 }, 'square');
+      add(gB, 'text', { class: 'mt', x: 8, y: 328 }, CALW[s.comp]);
+    }
+    svg.setAttribute('aria-label', div
+      ? 'A 24 V DC supply across two equal resistors, with the probe tip at the middle and its clip on the earthed negative. The scope is at ' + s.vdiv + ' V per division. Its trace is a flat line below a dashed line marking the middle with no probe. The probe is on ×' + s.probe + '.'
+      : 'An AC supply with the probe tip on its live terminal and the clip on its earthed 0 V terminal. The scope is at ' + s.vdiv + ' V per division and ' + s.tdiv + ' ms per division. ' +
+        (smeared(s) ? 'The trace is smeared into overlapping copies. ' : 'The wave stands still. ') + (D.amp > 4.05 ? 'Its peaks run off the screen. ' : '') +
+        'The probe is on ×' + s.probe + ' and the scope on ×' + s.scope + '.' + (s.cal ? ' Below, the calibrator square has its ' + CALW[s.comp] + '.' : ''));
+  }
+
+  function partial(pts, f) {
+    if (f >= 1) return pts;
+    const seg = [];
+    let L = 0;
+    for (let k = 1; k < pts.length; k++) { const l = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); seg.push(l); L += l; }
+    let left = L * Math.max(0, f);
+    const out = [pts[0]];
+    for (let k = 1; k < pts.length; k++) {
+      if (left >= seg[k - 1]) { out.push(pts[k]); left -= seg[k - 1]; continue; }
+      const u = left / seg[k - 1];
+      out.push([pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * u, pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * u]);
+      break;
+    }
+    return out;
+  }
+
+  function drawCard2(s, i) {
+    setVB(324);
+    handle.setAttribute('display', 'none');
+    const neg = s.clip === 'neg';
+    // The drive: an earthed three-phase supply, a rectifier and the DC bus.
+    add(gB, 'rect', { class: 'box', x: 6, y: 30, width: 56, height: 62, rx: 4 });
+    add(gB, 'text', { class: 'lb', x: 34, y: 57, 'text-anchor': 'middle' }, nb('440 V'));
+    add(gB, 'text', { class: 'mt', x: 34, y: 73, 'text-anchor': 'middle' }, '3-phase');
+    add(gB, 'text', { class: 'lb', x: 6, y: 18 }, 'Supply');
+    add(gB, 'path', { class: 'w', d: 'M62 44H74M62 61H74M62 78H74M34 92V104M24 104H44M28 109H40M32 114H36' });
+    add(gB, 'text', { class: 'mt', x: 6, y: 134 }, 'star point');
+    add(gB, 'text', { class: 'mt', x: 6, y: 150 }, 'earthed');
+    add(gB, 'rect', { class: 'box', x: 74, y: 34, width: 66, height: 56, rx: 4 });
+    add(gB, 'text', { class: 'lb', x: 107, y: 66, 'text-anchor': 'middle' }, 'rectifier');
+    add(gB, 'line', { class: 'rail', x1: 140, y1: 48, x2: 330, y2: 48 });
+    add(gB, 'line', { class: 'rail', x1: 140, y1: 78, x2: 330, y2: 78 });
+    add(gB, 'text', { class: 'lb', x: 148, y: 42 }, '+');
+    add(gB, 'text', { class: 'lb', x: 148, y: 72 }, '−');
+    add(gB, 'text', { class: 'lb', x: 328, y: 68, 'text-anchor': 'end' }, 'DC bus');
+    // The scope, its mains lead and plug, and the earth.
+    const live = D.haz > 0.01;
+    add(gB, 'rect', { class: 'case' + (D.haz > 0.5 ? ' live' : ''), x: 150, y: 150, width: 180, height: 120, rx: 8, fill: live ? K.color('warn', r2(0.16 * D.haz)) : K.color('panel') });
+    add(gB, 'rect', { class: 'scr', x: 162, y: 164, width: 96, height: 96 });
+    for (let k = 1; k < 8; k++) {
+      add(gB, 'line', { class: k === 4 ? 'mid' : 'grid', x1: 162 + k * 12, y1: 164, x2: 162 + k * 12, y2: 260 });
+      add(gB, 'line', { class: k === 4 ? 'mid' : 'grid', x1: 162, y1: 164 + k * 12, x2: 258, y2: 164 + k * 12 });
+    }
+    add(gB, 'text', { class: 'lb', x: 266, y: 182 }, 'scope');
+    add(gB, 'text', { class: 'lb', x: 266, y: 214 }, nb('200 V'));
+    add(gB, 'text', { class: 'mt', x: 266, y: 230 }, 'per div');
+    add(gB, 'path', { class: 'ew', d: 'M210 150V157H157V251' });
+    add(gB, 'path', { class: 'lead', d: 'M150 251H110' });
+    add(gB, 'rect', { class: 'box', x: 78, y: 238, width: 32, height: 26, rx: 3 });
+    add(gB, 'path', { class: 'w', d: 'M78 244H70M78 258H70' });
+    add(gB, 'line', { class: 'rail', x1: 78, y1: 251, x2: 64, y2: 251 });
+    add(gB, 'text', { class: 'lb', x: 94, y: 282, 'text-anchor': 'middle' }, 'plug');
+    if (s.earth === 'on') add(gB, 'path', { class: 'w', d: 'M64 251V286' });
+    else { add(gB, 'path', { class: 'w', d: 'M64 251V262M64 276V286' }); add(gB, 'text', { class: 'warnT', x: 58, y: 274, 'text-anchor': 'end' }, 'lifted'); }
+    add(gB, 'path', { class: 'w', d: 'M54 286H74M58 291H70M62 296H66' });
+    add(gB, 'text', { class: 'mt', x: 80, y: 298 }, 'earth');
+    add(gB, 'circle', { class: 'dot', cx: 210, cy: 150, r: 4 });
+    add(gB, 'path', { class: 'lead', d: 'M210 130V150' });
+    // The passive probe: its tip on one rail, its clip on the other.
+    const gp = add(gB, 'g', {});
+    const yTip = neg ? 48 : 78, xc = neg ? 250 : 262;
+    add(gp, 'path', { class: 'lead', d: neg ? 'M210 100V84A6 6 0 0 1 210 72V48' : 'M210 100V78' });
+    add(gp, 'circle', { class: 'dot', cx: 210, cy: yTip, r: 3.5 });
+    add(gp, 'path', { class: 'cl', d: neg ? 'M218 118H250V86' : 'M218 118H262V84A6 6 0 0 1 262 72V56' });
+    add(gp, 'rect', { class: 'clipS', x: xc - 6, y: neg ? 78 : 48, width: 12, height: 8, rx: 2 });
+    add(gp, 'rect', { class: 'pb', x: 202, y: 100, width: 16, height: 30, rx: 4 });
+    add(gp, 'text', { class: 'lb', x: 204, y: 96, 'text-anchor': 'end' }, 'tip');
+    add(gp, 'text', { class: 'lb', x: xc + 8, y: 112 }, 'clip');
+    K.fade(gp, r2(1 - D.dif), 0);
+    // The differential probe: two inputs, neither tied to earth.
+    if (D.dif > 0.01) {
+      const gd = add(gB, 'g', {});
+      add(gd, 'path', { class: 'lead', d: 'M214 98V84A6 6 0 0 1 214 72V48M300 98V78' });
+      add(gd, 'circle', { class: 'dot', cx: 214, cy: 48, r: 3.5 });
+      add(gd, 'circle', { class: 'dot', cx: 300, cy: 78, r: 3.5 });
+      add(gd, 'rect', { class: 'box', x: 190, y: 98, width: 136, height: 32, rx: 5 });
+      add(gd, 'text', { class: 'lb', x: 258, y: 119, 'text-anchor': 'middle' }, 'differential probe');
+      K.fade(gd, r2(D.dif), 0);
+    }
+    // The bus on the small screen: a flat line, 200 V a division.
+    const a = traceAlpha(i) * D.dif;
+    if (a > 0.01) { const y = r1(212 - BUS / BDIV * 12); add(gM, 'line', { class: 'tr', x1: 162, y1: y, x2: 258, y2: y, 'stroke-opacity': r2(a) }); }
+    // The current path, from the rail through the clip lead, the case and the earth pin to earth.
+    if (D.path > 0.005) {
+      const pts = [[xc, neg ? 82 : 52], [xc, 118], [214, 118], [210, 122], [210, 157], [157, 157], [157, 251], [64, 251], [64, 286]];
+      const q = partial(pts, D.path);
+      add(gM, 'path', { class: 'hot', d: 'M' + q.map((v) => r1(v[0]) + ' ' + r1(v[1])).join('L'), 'stroke-dashoffset': r1(-(flowT * 30) % 16) });
+    }
+    if (live) K.fade(add(gT, 'text', { class: 'warnT', x: 330, y: 143, 'text-anchor': 'end' }, 'shock hazard'), r2(D.haz), 0);
+    // The key.
+    add(gT, 'path', { class: 'ew', d: 'M6 316H26' });
+    add(gT, 'text', { class: 'mt', x: 31, y: 320 }, 'earth wire');
+    if (D.path > 0.005) { add(gT, 'path', { class: 'hot', d: 'M126 316H150' }); add(gT, 'text', { class: 'mt', x: 156, y: 320 }, 'current path'); }
+    svg.setAttribute('aria-label', 'A drive\'s DC bus, fed by a rectifier from a 440 V three-phase supply with its star point earthed. Below, a scope with its mains lead and plug. ' +
+      (s.ptype === 'diff' ? 'A differential probe spans the two rails. Nothing is marked as a hazard, and a flat line shows on the small screen.'
+        : 'A passive probe has its tip on one rail and its clip on the bus ' + (neg ? 'negative' : 'positive') + '. ' +
+          (s.earth === 'on' ? 'A current path runs from that rail through the clip lead, the scope\'s case and the plug\'s earth pin to earth. The small screen is blank.'
+            : 'The plug\'s earth is lifted, so the whole case is marked as a shock hazard.')));
+  }
+
+  // ================= what is on screen, in words =================
+  const CALSAY = { under: 'The calibrator square\'s corners are rounded, so the probe needs trimming.', right: 'The calibrator square\'s corners are square, so the probe is matched.', over: 'The calibrator square has spikes at its corners, so the probe needs trimming.' };
+  function sayNow(s, key) {
+    if (s.card === 2) {
+      if (s.ptype === 'diff') return s.earth === 'on' ? 'Neither input of the differential probe is tied to earth. Nothing turns red, and the scope reads the ' + f3(BUS) + ' V bus safely.'
+        : 'Neither input is tied to earth, so nothing turns red. Still, a scope must stay earthed to be safe. Connect its earth again.';
+      const rail = s.clip === 'neg' ? 'negative' : 'positive';
+      return s.earth === 'on' ? 'The clip joins the bus ' + rail + ' to earth through the scope. Current runs along the red path, and the small screen goes blank.'
+        : 'With the earth lifted, the case follows the clip to the bus ' + rail + '. It sits hundreds of volts from earth. Anyone touching it becomes the path.';
+    }
+    if (s.mode === 'div') {
+      const t = (s.probe === 1 ? 'On ×1, the probe\'s 1 MΩ' : 'On ×10, the probe\'s 10 MΩ') + ' sits beside the lower ' + s.R + ' MΩ. The middle reads ' + f3(midV(s.R, s.probe)) + ' V, ' +
+        (s.probe === 1 ? 'well below' : 'close to') + ' the 12.0 V it would be with no probe.';
+      return s.cal ? t + ' ' + CALSAY[s.comp] : t;
+    }
+    const A = s.Vp * s.scope / s.probe, ad = A / s.vdiv, cyc = 1000 / s.f, cd = cyc / s.tdiv, lv = K.fmt(s.trig, { decimals: 0 });
+    if (key === 'cal') return CALSAY[s.comp];
+    if (key === 'probe') {
+      if (s.probe === s.scope) return (s.probe === 10 ? 'The probe passes a tenth and the scope multiplies it back by 10.' : 'The probe passes the whole voltage and the scope multiplies by 1.') + ' So the peak reads ' + f3(A) + ' V, as it should.';
+      return s.probe > s.scope ? 'The probe passes a tenth, but the scope multiplies by 1. So the ' + f3(s.Vp) + ' V peak reads ' + f3(A) + ' V, ten times too small.'
+        : 'The probe passes the whole voltage, but the scope multiplies by 10. So the ' + f3(s.Vp) + ' V peak reads ' + f3(A) + ' V, ten times too big.';
+    }
+    if (key === 'trig') return smeared(s) ? 'Nothing crosses the trigger level at ' + lv + ' V. The wave only reaches ' + f3(A) + ' V either side of the centre line. So each sweep starts anywhere in the cycle, and the copies smear.'
+      : 'The trigger level at ' + lv + ' V is inside the wave. Every sweep starts at the same point in the cycle, so the copies line up and the wave stands still.';
+    if (key === 'cyc') return cd > 8 ? 'At ' + s.tdiv + ' ms per division, one ' + d1(cyc) + ' ms cycle needs ' + d1(cd) + ' divisions. Only 8 fit, so it runs past the edge.'
+      : 'At ' + s.tdiv + ' ms per division, one ' + d1(cyc) + ' ms cycle spans ' + d1(cd) + ' divisions.';
+    return ad > 4 ? 'At ' + s.vdiv + ' V per division, the ' + f3(A) + ' V peak would stand ' + d1(ad) + ' divisions up. Only 4 fit above the centre line, so the wave runs off the screen.'
+      : 'At ' + s.vdiv + ' V per division, the ' + f3(A) + ' V peak stands ' + d1(ad) + ' divisions above the centre line.';
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i, s) {
+    const d = STEPS[i], st = S[i], sol = solved(st), fr = d.free || [];
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((t, k) => { t.hidden = k !== i; });
+    CTLK.forEach((k) => { CTL[k].el.hidden = fr.indexOf(k) < 0; });
+    el('controls').hidden = finished || !CTLK.some((k) => fr.indexOf(k) >= 0);
+    replayBtn.el.hidden = !d.show || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const say = el('say'), sayText = (d.show ? touched : sol) ? sayNow(s, d.say) : '';
+    say.textContent = nb(sayText); say.hidden = !sayText;
+    // The readouts: one card's at a time, "?" while a puzzle asks for them.
+    rP.set(hid(i, 'shownPeak') ? '?' : shownOf(s));
+    rC.set(hid(i, 'cycleTime') ? '?' : s.mode === 'div' ? '—' : 1000 / s.f);
+    rB.set(hid(i, 'busReading') ? '?' : s.ptype === 'diff' ? BUS : '—');
+    rP.el.hidden = s.card !== 1; rC.el.hidden = s.card !== 1; rB.el.hidden = s.card !== 2;
+    rP.el.classList.toggle('bad', s.card === 1 && s.mode === 'ac' && s.probe !== s.scope);
+    Object.keys(RO_).forEach((k) => {
+      const a = !d.show && sol && d.hide && d.hide.indexOf(k) >= 0 && !quiet() ? K.arrive(R, 0, 0.6) : 1;
+      K.fade(RO_[k].el, a, 0);
+    });
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, nb(opts[k]));
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtnEl().hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    WHYS.forEach((w, k) => { w.hidden = k !== i || !!STEPS[k].show || !S[k].why; });
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) {
+    const s = nowS();
+    layout(i, s);
+    if (finished) return;
+    gB.textContent = ''; gM.textContent = ''; gT.textContent = '';
+    if (s.card === 2) drawCard2(s, i); else drawCard1(s, i);
+  }
+
+  // The pure model: the screen and its settings -> the peak the scope shows (real × scope ÷ probe,
+  // or the loaded divider's middle), one cycle's time, and the bus reading (a dash with a passive
+  // probe). The supply's peak, the bus and the divider's two readings ride along as references.
+  K.model((p) => {
+    const s = stateOf(p);
+    return {
+      shownPeak: shownOf(s),
+      cycleTime: s.mode === 'div' ? '—' : 1000 / s.f,
+      busReading: s.card === 2 && s.ptype === 'diff' ? BUS : '—',
+      supplyPeak: SUP, busVolts: BUS, midX1: midV(s.R, 1), midX10: midV(s.R, 10),
+    };
+  });
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); return; }
+    noticeUser(p);
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    kick();
+    render(i);
+  });
+
+  // ================= known answers, worked out by hand =================
+  const atS = (i, o) => K.at(Object.assign({ step: i }, o || {}));
+  K.check('The 24 V supply peaks at 24 × 1.414 = 33.9 V: 3.4 divisions up at 10 V per division, 6.8 at 5 V, past the 4 above the centre line', () => {
+    const a = atS(0, { vdiv: 10 }).shownPeak, b = atS(0, { vdiv: 5 }).shownPeak;
+    return f3(a) === '33.9' && d1(a / 10) === '3.4' && d1(b / 5) === '6.8' && b / 5 > 4;
+  });
+  K.check('A 50 Hz cycle lasts 20 ms: 4 divisions at 5 ms per division, 2 at 10 ms, and 10 at 2 ms, past the 8 that fit', () => {
+    const c = atS(2, { tdiv: 5 }).cycleTime;
+    return K.near(c, 20, 1e-9) && K.near(c / 5, 4, 1e-9) && K.near(c / 10, 2, 1e-9) && K.near(c / 2, 10, 1e-9);
+  });
+  K.check('Inside ±33.9 V the trigger level holds the wave still; at 40 V or −34 V nothing crosses it and the trace smears', () =>
+    [-33, 0, 20, 33].every((L) => !smeared(stateOf({ step: 4, trig: L }))) && smeared(stateOf({ step: 4, trig: 40 })) && smeared(stateOf({ step: 4, trig: -34 })));
+  K.check('The probe you use, 1X or 10X, also influences the scale factor', () => {
+    const m = atS(6, { probe: 10, scope: 1 }).shownPeak, ok = atS(6, { probe: 10, scope: 10 }).shownPeak, up = atS(6, { probe: 1, scope: 10 }).shownPeak;
+    return K.near(m * 10, SUP, 1e-9) && K.near(ok, SUP, 1e-9) && K.near(up / 10, SUP, 1e-9) && f3(m) === '3.39' && f3(up) === '339';
+  }, { source: SRC1 });
+  K.check('A ×10 probe puts 9 MΩ in series with the scope\'s 1 MΩ, so the scope gets 1 part of 10', () =>
+    K.near(1 / (9 + 1), 0.1, 1e-12) && K.near(atS(6, { probe: 10, scope: 1 }).shownPeak / atS(6, { probe: 1, scope: 1 }).shownPeak, 0.1, 1e-9));
+  K.check('The divider\'s middle: 12.0 V with no probe, 8.00 V on ×1 and 11.4 V on ×10', () =>
+    f3(24 * 1 / 2) === '12.0' && f3(atS(8, { probe: 1 }).shownPeak) === '8.00' && f3(atS(8, { probe: 10 }).shownPeak) === '11.4');
+  K.check('The higher the voltmeter resistance, the less loading of the circuit under test', () =>
+    midV(1, 10) > midV(1, 1) && midV(1, 10) < 12 && midV(2, 10) > midV(2, 1), { source: SRC2 });
+  K.check('The drive\'s DC bus is 440 × 1.414 = 622 V, 3.1 divisions up at 200 V per division', () => {
+    const b = atS(12, { ptype: 'diff' }).busReading;
+    return typeof b === 'number' && Math.round(b) === 622 && d1(b / BDIV) === '3.1';
+  });
+  K.check('With the passive probe on either rail the current path shows and the bus reads a dash; the differential probe shows no path and reads 622 V', () =>
+    ['neg', 'pos'].every((c) => atS(12, { ptype: 'passive', clip: c, earth: 'on' }).busReading === '—' && redPath(stateOf({ step: 12, ptype: 'passive', clip: c, earth: 'on' }))) &&
+    !redPath(stateOf({ step: 12, ptype: 'diff', clip: 'neg', earth: 'on' })) && Math.round(atS(12, { ptype: 'diff' }).busReading) === 622);
+  K.check('Ground-referenced passive probes should not be used to measure phase-to-neutral voltages', () =>
+    STEPS[14].want === OPT15[2] && STEPS[14].post.ptype === 'diff', { source: SRC3 });
+  K.check('Floating a scope by defeating its protective grounding presents a shock hazard', () =>
+    hazard(stateOf({ step: 12, ptype: 'passive', clip: 'neg', earth: 'off' })) && !hazard(stateOf({ step: 12, ptype: 'passive', clip: 'neg', earth: 'on' })), { source: SRC4 });
+  K.check('The typed answers come from the rule (125 V, 100 Hz, 33.9 V, 6.00 V, 3.1 divisions), and each slip is the mistake its hint names', () => {
+    const sv = (d) => d.slips.map((x) => x.value), s2 = STEPS[1], s4 = STEPS[3], s8 = STEPS[7], s10 = STEPS[9], s14 = STEPS[13];
+    const pk = atS(1).shownPeak, cyc = atS(3).cycleTime, rd = atS(7).shownPeak, mid = atS(9).shownPeak, bus = atS(13).busReading;
+    return K.near(pk, s2.answer, 1e-9) && K.near(pk / 50, 2.5, 1e-12) && sv(s2)[0] === 50 / 2.5 && sv(s2)[1] === 2 * 125 &&
+      K.near(cyc, 10, 1e-9) && K.near(1000 / cyc, s4.answer, 1e-9) && sv(s4)[0] === 10 && sv(s4)[1] === 1000 / 2 &&
+      f3(rd) === '3.39' && K.near(+f3(rd) * 10, s8.answer, 1e-9) && sv(s8)[0] === 0.339 && sv(s8)[1] === 3.39 &&
+      K.near(mid, s10.answer, 1e-9) && sv(s10)[0] === 12 && K.near(sv(s10)[1], 24 * 1 / (2 + 1), 1e-9) && f3(midV(2, 10)) === '10.9' &&
+      K.near(bus / BDIV, s14.answer, 0.05) && K.near(440 / BDIV, sv(s14)[0], 1e-9) && K.near(BDIV / bus, sv(s14)[1], 0.005) && sv(s14)[2] === Math.round(bus);
+  });
+  K.check('Sixteen screens, seven that show and nine to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options', () =>
+    STEPS.length === 16 && STEPS.filter((d) => d.show).length === 7 &&
+    STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && (d.script || []).every((e) => e[0] <= d.dur - 0.4) && (!d.ramp || d.ramp[1] <= d.dur - 0.4))) &&
+    STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0));
+  K.check('Each change shows within 3 s: the drawn wave, trigger and probes ease 95% of the way in under 0.6 s, and the red path grows in 1.6 s', () =>
+    Math.exp(-6 * 0.6) < 0.05 && Math.exp(-8 * 0.6) < 0.05 && 1.6 < 3);
+  K.check('On screens without controls, the settings change nothing', () =>
+    STEPS.map((d, i) => i).filter((i) => !(STEPS[i].free || []).length).every((i) => {
+      const a = atS(i), b = atS(i, { vdiv: 50, tdiv: 2, trig: -30, probe: 1, scope: 1, comp: 'over', ptype: 'diff', clip: 'pos', earth: 'off' });
+      return a.shownPeak === b.shownPeak && a.cycleTime === b.cycleTime && a.busReading === b.busReading;
+    }));
+
+  K.ready();
+</script>

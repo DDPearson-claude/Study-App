@@ -1,0 +1,270 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "At 500 V across 500 MΩ the meter carries 1 µA and reads 500 MΩ; at 1000 V it carries 2 µA and still reads 500 MΩ",
+        "ok": true
+      },
+      {
+        "label": "Dirty and unguarded the meter carries 1 + 10 = 11 µA and reads 500 ÷ 11 = 45.5 MΩ; guarded it carries 1 µA and reads 500 MΩ",
+        "ok": true
+      },
+      {
+        "label": "Guarded, the dirt changes nothing: Clean, Light, Dirty and Very dirty all read 500 MΩ",
+        "ok": true
+      },
+      {
+        "label": "A 10 MΩ drive adds 50 µA, guard or not: guarded, the meter carries 51 µA and reads 9.80 MΩ",
+        "ok": true
+      },
+      {
+        "label": "The charging current makes the reading start low and climb: at 500 V it starts at 2 MΩ, is still under 20 MΩ after 2 s, and settles at 500 MΩ by 3 s",
+        "ok": true
+      },
+      {
+        "label": "A 0.5 µF cable charged to 500 V holds 250 µC; through 500 MΩ alone its time constant is 250 s, so it takes minutes to leak away",
+        "ok": true
+      },
+      {
+        "label": "An insulation tester is essentially a high-range resistance meter with a built-in DC generator",
+        "ok": true,
+        "source": "https://www.megger.com/en/blog/Oct-2024/IRTblog2"
+      },
+      {
+        "label": "Unguarded, the instrument measures the combined current, so it gives a falsely low insulation resistance value",
+        "ok": true,
+        "source": "https://www.megger.com/en-us/et-online/April-2019/The-importance-of-the-guard-terminal-in-insulation-testing"
+      },
+      {
+        "label": "The reading includes surface leakage, which the guard terminal can reduce or eliminate",
+        "ok": true,
+        "source": "https://www.megger.com/en/blog/Oct-2024/IRTblog2"
+      },
+      {
+        "label": "Equipment likely to influence the test or be damaged is disconnected before the insulation resistance test",
+        "ok": true,
+        "source": "https://electrical.theiet.org/bs-7671-18th-edition-wiring-regulations/faqs/inspection-and-testing-faqs"
+      },
+      {
+        "label": "The typed answers come from the rule (100, 80 and 50 MΩ), and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Thirteen screens, six that show and seven to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options",
+        "ok": true
+      },
+      {
+        "label": "The guard's change shows within 3 s: the reading settles within 3 s of a move from 500 V to 1000 V, and the drawn paths ease 95% of the way in under 0.4 s",
+        "ok": true
+      },
+      {
+        "label": "On screens without controls, the voltage, insulation, dirt, guard and drive settings change nothing",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "volts",
+      "ins",
+      "dirt",
+      "guard",
+      "drive"
+    ],
+    "readouts": [
+      "meterCurrent",
+      "reading"
+    ],
+    "outputs": [
+      "meterCurrent",
+      "reading",
+      "insCurrent"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "A source and a meter in one box",
+          "A reading from a current",
+          "The cable charges first",
+          "Still climbing",
+          "Dirt on the terminal board",
+          "Two paths, one meter",
+          "The guard",
+          "Dirtier, but guarded",
+          "A drive left connected",
+          "What next?",
+          "The charge left behind",
+          "Find the surface path",
+          "Where is the low resistance?"
+        ],
+        "value": 0
+      },
+      {
+        "id": "volts",
+        "kind": "choice",
+        "label": "Test voltage",
+        "options": [
+          250,
+          500,
+          1000
+        ],
+        "labels": [
+          "250 V",
+          "500 V",
+          "1000 V"
+        ],
+        "value": 500,
+        "index": 1,
+        "shown": true
+      },
+      {
+        "id": "ins",
+        "kind": "control",
+        "label": "Insulation",
+        "min": 1,
+        "max": 1000,
+        "step": null,
+        "log": true,
+        "value": 500,
+        "shown": true,
+        "snap": [
+          1,
+          2,
+          100,
+          400,
+          500,
+          1000
+        ]
+      },
+      {
+        "id": "dirt",
+        "kind": "choice",
+        "label": "Dirt",
+        "options": [
+          "clean",
+          "light",
+          "dirty",
+          "vdirty"
+        ],
+        "labels": [
+          "Clean",
+          "Light",
+          "Dirty",
+          "Very dirty"
+        ],
+        "value": "clean",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "guard",
+        "kind": "toggle",
+        "label": "Guard",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "drive",
+        "kind": "toggle",
+        "label": "Drive connected",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Test",
+      "Discharge",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The currents"
+    ],
+    "answers": [
+      {
+        "id": "a-r100",
+        "answer": 100,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-r80",
+        "answer": 80,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-s50",
+        "answer": 50,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "volts = 1000",
+    "ins = 177.82794100389228",
+    "dirt = \"light\"",
+    "guard = true",
+    "drive = true",
+    "pressed \"Test\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-360-light.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-360-light-end.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-360-dark.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-1280-light.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-1280-dark.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/measurement/i5.a2-1280-dark-end.png"
+  ]
+}

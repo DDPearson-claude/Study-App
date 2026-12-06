@@ -1,0 +1,823 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 46rem; }
+  .caption { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; max-width: 36rem; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .fig svg { display: block; width: 100%; height: auto; max-width: 30rem; margin-inline: auto; }
+  .fig text { font-family: var(--k-font); }
+  .fig .mt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .fig .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .fig .lbm { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .fig .ironE { fill: none; stroke: var(--k-strong); }
+  .fig .ironF { fill: none; stroke: var(--k-sunk); }
+  .fig .cut { fill: var(--k-bg); }
+  .fig .seam { stroke: var(--k-strong); stroke-width: 1.4; }
+  .fig .fx { fill: none; stroke: var(--k-accent2); }
+  .fig .fxh { fill: var(--k-accent2); }
+  .fig .fxL { fill: none; stroke: var(--k-cat1); }
+  .fig .fxLh { fill: var(--k-cat1); }
+  .fig .fxN { fill: none; stroke: var(--k-ink); stroke-dasharray: 7 5; opacity: .5; }
+  .fig .fxNh { fill: var(--k-ink); opacity: .5; }
+  .fig .coil { stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }
+  .fig .w { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .fig .cab { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .fig .dot { fill: var(--k-ink); }
+  .fig .xx { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
+  .fig .chip { fill: var(--k-accent); }
+  .fig .mbox { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2; }
+  .fig .box { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .arr { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }
+  .fig .arrh { fill: var(--k-ink); }
+  .fig .axis { stroke: var(--k-muted); stroke-width: 1; }
+  .fig .trace { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; }
+  .fig .now { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .fig .nowd { fill: var(--k-accent2); }
+  .fig .fringe { fill: none; stroke: var(--k-accent2); stroke-width: 1.6; stroke-dasharray: 3 3; }
+  .fig .leakp { fill: none; stroke: var(--k-ink); stroke-width: 2.2; stroke-dasharray: 5 4; }
+  .fig .leakh { fill: var(--k-ink); }
+  .fig .plate { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .fig .jawside { fill: none; stroke: var(--k-strong); stroke-width: 5; }
+  .fig .lead { stroke: var(--k-muted); stroke-width: 1.2; }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="tasks"></div>
+    <div class="fig" id="fig"><svg id="sv" viewBox="0 0 340 320" width="100%" role="img" aria-label=""></svg></div>
+    <div class="k-controls" id="controls"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <p class="note" id="avgNote"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch, not measured data. The 1,000 turns, 1.5 mm gap, 3.0 A drift and 100 nF are examples.</p>
+
+<script>
+  // ================= the rules =================
+  // The cable's current makes a ring of flux in the iron jaw. A winding round the iron is a
+  // transformer's secondary: only changing flux induces its voltage, so it carries the AC part of
+  // the cable's current ÷ its turns. A Hall chip in a gap reads the flux itself, B = µ0 × I ÷ g.
+  const N = 1000;                          // the winding's turns (example)
+  const MU0 = 4 * Math.PI * 1e-7;          // the magnetic constant, H/m
+  const G0 = 1.5e-3, OPEN = 0.5e-3;        // the chip's gap and the jaw held open, in m (examples)
+  const IAC = 400, IDC = 200, RIP = 20;    // AC rms, steady DC, ripple rms, in A (examples)
+  const DPK = 40, DW = 0.25;               // the drive's gulps: height in A, share of a half cycle
+  const DRMS = DPK * Math.sqrt(DW), DAVG = DPK * DW;     // 20.0 A rms, 10.0 A average
+  const AVGF = Math.PI / (2 * Math.SQRT2);               // an average-responding meter's scale, 1.11
+  const DRIFT = 3;                         // the Hall chip's drift with the jaw empty, A (example)
+  const ILN = 10, VS = 230, HZ = 50, CF = 100e-9;        // the circuit, the drive's supply and filter
+  const XC = 1 / (2 * Math.PI * HZ * CF);  // the filter's reactance at 50 Hz, 31.8 kΩ
+  const ILEAK = VS / XC;                   // the filter's current to earth, 7.2 mA
+  const SRC1 = 'https://media.fluke.com/258d9551-a68c-4af8-9e5e-b10600670163_original%20file.pdf';
+  const SRC2 = 'https://www.dewetron.com/news/current-clamp';
+  const SRC4 = 'https://www.hioki.com/in-en/learning/how-to/u-clamp-meters.html';
+  const SRC5 = 'https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics';
+  const SENS = ['winding', 'hall'], CURS = ['ac', 'dc', 'ripple', 'drive'];
+  const el = (id) => document.getElementById(id);
+
+  // Numbers as the page writes them.
+  const f1 = (v) => K.fmt(v, { decimals: 1 });
+  const wA = (v) => (Math.abs(v) < 0.0005 ? '0.00' : Math.abs(v) < 0.1 ? v.toFixed(3) : v.toFixed(2));
+  const mT = (v) => (Math.abs(v) < 0.05 ? '0' : Math.abs(v) >= 99.5 ? String(Math.round(v)) : v.toPrecision(3));
+  const mA = (v) => f1(v * 1000) + ' mA';
+  const mm = (g) => (g * 1000).toFixed(1) + ' mm';
+  const turns = K.fmt(N, { decimals: 0 });
+  // A number never splits from its unit at the end of a line.
+  const nb = (t) => String(t).replace(/(\d) (?=(?:A|mA|mT|mm|nF|V|Hz|kΩ|turns)(?![A-Za-z]))/g, '$1\u00a0');
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const OPT6 = ['The transformer clamp', 'The Hall-effect clamp', 'Either clamp'];
+  const OPT12 = ['A transformer clamp round the line', 'A transformer clamp round line and neutral', 'A leakage clamp round line and neutral'];
+  const OPT13 = ['The clamp: the insulation is failing', 'Both: the filter passes AC, not DC', 'The tester: the clamp is faulty'];
+  const STEPS = [
+    { show: true, name: 'A transformer clamp on AC', cfg: { sensor: 'winding', cur: 'ac' }, dur: 3.6,
+      text: 'A cable runs through the clamp\'s iron jaw. Its current makes a ring of *flux* in the iron, which grows, shrinks and reverses with it. The everyday *transformer clamp* is the CT you know from Transformers. Your cable is its one-turn primary. An example winding of 1,000 turns round the iron is its secondary. The changing flux drives the cable\'s current ÷ 1,000 round it. So 400 A in the cable drives 0.40 A. The meter multiplies that by 1,000 and shows 400 A.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'The winding on DC', cfg: { sensor: 'winding', cur: 'dc' }, pre: { cur: 'ac' }, hide: ['clampReads', 'sensorSignal'],
+      ans: 'win', answer: 0, decimals: 2, unit: 'A', want: '0 A', right: 'Still there.',
+      task: 'The cable switches to a steady 200 A of DC. What current flows in the winding?',
+      hint: 'Only changing flux induces a voltage in the winding.',
+      slips: [{ value: 200, hint: 'That passes the DC straight through. Steady current makes still flux, and still flux induces nothing.' },
+        { value: 0.2, hint: 'That divides by the turns as if it were AC. Still flux induces nothing.' }],
+      why: 'Steady DC makes a flux that sits still. A transformer needs changing flux to induce a voltage. So the winding carries 0 A, and the clamp reads 0.0 A on 200 A of DC.' },
+    { show: true, free: ['current'], name: 'Steady DC, then ripple', cfg: { sensor: 'winding', cur: 'ac' }, dur: 4.4,
+      script: [[1.2, 'current', 'dc'], [3.2, 'current', 'ripple']],
+      text: 'Here is that steady 200 A of DC. The flux ring stays thick, but it sits still. Still flux induces nothing. So the winding\'s current dies away to 0.00 A, and the clamp reads 0.0 A. Then 20 A of ripple rides on the DC, as from a battery charger. The ring wobbles about its still middle. Only the wobble changes, so the clamp reads 20.0 A, the ripple alone. That holds while the DC has not magnetised the iron to its limit.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A charger\'s ripple', cfg: { sensor: 'winding', cur: 'ripple', amps: 150, rip: 12 }, hide: ['clampReads', 'sensorSignal'],
+      ans: 'rip', answer: 12, decimals: 0, unit: 'A', want: '12 A',
+      task: 'A charger gives 150 A of DC with 12 A rms of ripple. What does the transformer clamp read?',
+      hint: 'Only changing flux drives the winding.',
+      slips: [{ value: 150, hint: 'That takes the DC as read. Steady current makes still flux, and still flux induces nothing.' },
+        { value: 162, hint: 'That adds the two. Only the ripple changes, so only the ripple is seen.' },
+        { value: 0, hint: 'That forgets the ripple. The ripple changes, so the winding carries it.' }],
+      why: 'The 150 A of DC makes flux that sits still, and still flux induces nothing. The 12 A of ripple makes the flux wobble. So the winding carries 12 ÷ 1,000 = 0.012 A, and the clamp reads 12 A. That holds while the DC has not magnetised the iron to its limit.' },
+    { show: true, free: ['sensor', 'current'], name: 'The Hall-effect clamp', cfg: { sensor: 'hall', cur: 'dc' }, dur: 4.0,
+      script: [[1.4, 'current', 'ripple'], [2.8, 'current', 'dc']],
+      text: 'Now a *Hall-effect clamp*. A thin Hall chip replaces the winding, in an example 1.5 mm gap in the iron. A small current runs through the chip. The flux pushes its moving charges to one edge, the force on moving charge from Vectors. So a voltage appears across the chip, even when the flux is still. On 200 A of DC the chip sees 168 mT, and the clamp reads 200 A. With ripple added it reads 200 A, the average.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Which clamp reads DC?', cfg: { sensor: 'hall', cur: 'dc' }, pre: { sensor: 'winding' }, hide: ['clampReads', 'sensorSignal'],
+      task: 'A battery charger gives 200 A DC. Which clamp reads it?',
+      opts: OPT6, want: OPT6[1], hint: 'Ask which sensor responds to flux that does not change.',
+      hints: { [OPT6[0]]: 'Its flux sits still on DC, so what drives its winding?', [OPT6[2]]: 'Only one sensor responds to flux that does not change.' },
+      why: 'The Hall chip reads the flux itself, 168 mT at 200 A. The winding carries 0.00 A, because still flux induces nothing.' },
+    { show: true, free: ['load', 'zero'], name: 'Zero the Hall-effect clamp', cfg: { sensor: 'hall', cur: 'dc', drift: true, load: 'none' }, dur: 4.2,
+      script: [[1.0, 'load', 'cable'], [2.2, 'load', 'none'], [2.8, 'zero', true], [3.4, 'load', 'cable']],
+      text: 'A Hall chip\'s output drifts a little. With nothing in the jaw, this clamp shows 3.0 A, an example drift. The flux is 0 mT, so that 3.0 A is the chip\'s own error. On a cable carrying 200 A of DC it shows 203.0 A. Zeroed with the jaw empty, the display drops to 0.0 A. Back on the cable, it reads 200.0 A. So zero a Hall-effect clamp before every DC reading.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'An unzeroed reading', cfg: { sensor: 'hall', cur: 'dc', amps: 22, drift: true }, hide: ['inConductor', 'sensorSignal'],
+      ans: 'zro', answer: 22, decimals: 1, unit: 'A', want: '22.0 A',
+      task: 'A Hall-effect clamp shows 3.0 A with the jaw empty, and nobody zeroes it. On a DC cable it then shows 25.0 A. What is the current really?',
+      hint: 'The display carries the chip\'s 3.0 A drift on top of the real current.',
+      slips: [{ value: 25, hint: 'That takes the display as read. It still holds the chip\'s 3.0 A drift.' },
+        { value: 28, hint: 'That adds the offset. The 3.0 A is already in the display, so take it off.' }],
+      why: 'The 3.0 A with the jaw empty is the chip\'s own error. It sits on top of every reading. So the real current is 25.0 − 3.0 = 22.0 A. Zeroing with the jaw empty would have taken it off.' },
+    { show: true, free: ['gap'], name: 'A jaw held open', cfg: { sensor: 'hall', cur: 'dc' }, dur: 3.4,
+      script: [[1.6, 'gap', true]],
+      text: 'This Hall-effect clamp is set for its own 1.5 mm gap. The iron passes flux easily, so the air gap sets the flux: B = µ0 × I ÷ g. Now the jaw\'s tips part by 0.5 mm. The flux must cross 2.0 mm of air instead of 1.5 mm. So the same 200 A makes 126 mT instead of 168 mT. The clamp still works as if the gap were 1.5 mm. So it reads 200 × 1.5 ÷ 2.0 = 150 A, a quarter low.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Open jaw on 80 A', cfg: { sensor: 'hall', cur: 'dc', amps: 80, gap: true }, hide: ['clampReads', 'sensorSignal'],
+      ans: 'gap', answer: 60, decimals: 0, unit: 'A', want: '60 A',
+      task: 'The same clamp sits round 80 A of DC, its jaw held 0.5 mm open. What does it read?',
+      hint: 'The gap grows from 1.5 mm to 2.0 mm, so the flux falls by 1.5 ÷ 2.0.',
+      slips: [{ value: 80, hint: 'That ignores the gap. The flux must now cross 2.0 mm instead of 1.5 mm.' },
+        { value: 107, hint: 'That turns the ratio upside down. A wider gap means less flux, so the reading falls.' },
+        { value: 20, hint: 'That is the loss, not the reading. Take it off the 80 A.' }],
+      why: 'The flux must cross 2.0 mm of air instead of 1.5 mm. So the same 80 A makes three quarters of the flux. The clamp reads 80 × 1.5 ÷ 2.0 = 60 A.' },
+    { show: true, free: ['ln', 'leak'], name: 'Line and neutral together', cfg: { sensor: 'winding', cur: 'line' }, dur: 3.8,
+      script: [[1.0, 'ln', true], [2.6, 'leak', true]],
+      text: 'Every clamp reads the total current through its jaw. Here a 10 A circuit\'s line and neutral pass through together. Their fluxes are equal and opposite, so the clamp reads 0.0 A. A *leakage clamp* reads the milliamps left over. Round a 230 V drive, a 100 nF filter joins line to earth. At 50 Hz it is 31.8 kΩ, as in Electronics, so it passes 230 ÷ 31.8 kΩ = 7.2 mA. It returns by earth, not the neutral. So the leakage clamp reads 7.2 mA.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Find a 2 mA leak', cfg: { sensor: 'winding', cur: 'line', ln: true, leak: true, leakA: 0.002 }, hide: ['clampReads'],
+      task: 'Line and neutral carry 10 A, and 2 mA of it leaks to earth. A transformer clamp\'s display reads to 0.1 A, say. Which reads the leak?',
+      opts: OPT12, want: OPT12[2], hint: 'Ask which clamp can show milliamps.',
+      hints: { [OPT12[0]]: 'It reads 10.0 A, and 2 mA cannot show in tenths of an amp.', [OPT12[1]]: 'The fluxes cancel down to the 2 mA, but its display shows 0.0 A.' },
+      why: 'The leak returns by earth, so line and neutral differ by 2 mA. Only a clamp that reads milliamps shows it, 2.0 mA.' },
+    { kind: 'pick', name: 'Clamp or tester?', cfg: { sensor: 'winding', cur: 'line', ln: true, leak: true },
+      task: 'A leakage clamp round line and neutral of a drive reads 7.2 mA. An insulation tester shows the insulation as sound. Which is right?',
+      opts: OPT13, want: OPT13[1], hint: 'Ask what each one drives through the filter\'s capacitor.',
+      hints: { [OPT13[0]]: 'The 7.2 mA flows through the filter\'s capacitor by design. A capacitor blocks steady DC, so the tester never sees that path.', [OPT13[2]]: 'The clamp senses the AC through the filter\'s capacitor, and that current is real.' },
+      why: 'The clamp sees the filter\'s 7.2 mA of AC, which is real and by design. A capacitor blocks steady DC. So the tester\'s DC cannot pass the filter capacitor, and it sees only the insulation.' },
+  ];
+  const FINISH = 'Pick the clamp by what it senses. A transformer clamp needs changing flux and reads AC alone. A *Hall-effect clamp* reads the flux itself, steady or changing. Zero it before a DC reading, and close the jaw fully. Line and neutral together read only what leaks away. Next: safe instruments, and why the category matters as much as the volts.';
+
+  // ================= the state a screen shows, and what each sensor reads =================
+  function raw(c) {
+    return { sensor: c.sensor || 'winding', cur: c.cur || 'ac', amps: c.amps, rip: c.rip == null ? RIP : c.rip, drift: !!c.drift, zeroed: !!c.zeroed,
+      load: c.load || 'cable', gap: !!c.gap, ln: !!c.ln, leak: !!c.leak, leakA: c.leakA || 0, fault: !!c.leakA };
+  }
+  function finish(s) {
+    if (s.leak) { s.ln = true; if (!s.fault) s.leakA = ILEAK; }
+    if (s.amps == null) s.amps = { ac: IAC, dc: IDC, ripple: IDC, drive: DRMS, line: ILN }[s.cur];
+    if (s.load === 'none') s.amps = 0;
+    s.g = s.gap ? G0 + OPEN : G0;
+    return s;
+  }
+  const fill = (c) => finish(raw(c));
+  // A screen and the controls -> the state: the screen's own setting, or on a screen that offers a
+  // control, the value picked there.
+  function stateOf(p) {
+    const i = K.clamp(Math.round(+p.step) || 0, 0, STEPS.length - 1), d = STEPS[i], fr = d.free || [], s = raw(d.cfg);
+    const has = (k) => fr.indexOf(k) >= 0;
+    if (has('sensor') && SENS.indexOf(p.sensor) >= 0) s.sensor = p.sensor;
+    if (has('current') && CURS.indexOf(p.current) >= 0) { if (p.current !== s.cur) s.amps = null; s.cur = p.current; }
+    if (has('load') && (p.load === 'none' || p.load === 'cable')) s.load = p.load;
+    if (has('zero')) s.zeroed = !!p.zero;
+    if (has('gap')) s.gap = !!p.gap;
+    if (has('ln')) s.ln = !!p.ln;
+    if (has('leak')) s.leak = !!p.leak;
+    s.i = i;
+    return finish(s);
+  }
+  // What the clamp reads (A), the current in the conductor (A), and the sensor's own signal:
+  // the winding's current in A, or the flux at the chip in mT.
+  function readOf(s) {
+    const A = s.amps;
+    if (s.cur === 'line') {
+      const reads = s.leak ? s.leakA : s.ln ? 0 : A;
+      return { reads: reads, cond: A, sig: s.ln ? 0 : reads / N };
+    }
+    if (s.sensor === 'winding') {
+      const reads = s.cur === 'dc' ? 0 : s.cur === 'ripple' ? (A > 0 ? s.rip : 0) : A;
+      return { reads: reads, cond: A, sig: reads / N };
+    }
+    return { reads: A * G0 / s.g + (s.drift && !s.zeroed ? DRIFT : 0), cond: A, sig: 1000 * MU0 * A / s.g };
+  }
+  // The cable's current at a moment, ph in cycles (a quarter cycle is a peak).
+  function inst(s, ph) {
+    const A = s.amps, w = 2 * Math.PI * ph;
+    if (s.cur === 'ac' || s.cur === 'line') return A * Math.SQRT2 * Math.sin(w);
+    if (s.cur === 'dc') return A;
+    if (s.cur === 'ripple') return A + (A > 0 ? s.rip : 0) * Math.SQRT2 * Math.sin(2 * w);
+    // The drive's gulps: blocks a quarter of each half cycle wide, centred on each peak.
+    const x = ph - Math.floor(ph), hw = DW / 4, pk = A / Math.sqrt(DW);
+    return Math.abs(x - 0.25) < hw ? pk : Math.abs(x - 0.75) < hw ? -pk : 0;
+  }
+  const dcOf = (s) => (s.cur === 'dc' || s.cur === 'ripple' ? s.amps : 0);
+  const kOf = (s) => (s.sensor === 'hall' && s.cur !== 'line' ? G0 / s.g : 1);
+  function peakOf(s) {
+    if (s.cur === 'dc') return s.amps;
+    if (s.cur === 'ripple') return s.amps + (s.amps > 0 ? s.rip : 0) * Math.SQRT2;
+    if (s.cur === 'drive') return s.amps / Math.sqrt(DW);
+    return s.amps * Math.SQRT2;
+  }
+  const sigOf = (p) => [p.sensor, p.current, p.load, p.zero, p.gap, p.ln, p.leak].join('|');
+  const keyTr = (s) => [s.cur, s.load, s.ln, s.leak].join('|');
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '';
+  // T: time on this screen; the current runs until tEnd and stops on a peak. R: since a puzzle was solved.
+  let T = 0, tEnd = 0, R = 1, nextEv = 0, demoLive = false, trT = 9, snT = 9, trKey = '', snKey = '';
+  const PER = 1.6;                 // seconds per cycle on screen: the current runs in slow motion
+  const D = { f: 0, dc: 0, note: 0, sig: 1 };  // the flux drawn (in amps of cable current), the DC the winding has settled to, and how far the drive's note and the third tile are shown
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const phaseAt = () => (T < tEnd ? 0.25 + (T - tEnd) / PER : 0.25);
+  // A puzzle's figure stays hidden until it is checked.
+  function hid(i, key) { const d = STEPS[i]; return !d.show && !!d.hide && d.hide.indexOf(key) >= 0 && !solved(S[i]); }
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = nb(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const TASKS = STEPS.map((d) => { const p = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(p, d.show ? d.text : d.task); el('tasks').appendChild(p); return p; });
+  const WHYS = STEPS.map((d) => { const w = K.el('div', { class: 'note why' }); write(w, d.show ? '' : d.why); w.hidden = true; el('whys').appendChild(w); return w; });
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const sensorCtl = K.choice({ id: 'sensor', label: 'Sensor', options: [{ value: 'winding', label: 'Winding' }, { value: 'hall', label: 'Hall chip' }], value: 'winding', into: '#controls' });
+  const curCtl = K.choice({ id: 'current', label: 'Current', options: [{ value: 'ac', label: 'AC' }, { value: 'dc', label: 'DC' }, { value: 'ripple', label: 'DC with ripple' }, { value: 'drive', label: 'Drive' }], value: 'ac', into: '#controls' });
+  const loadCtl = K.choice({ id: 'load', label: 'In the jaw', options: [{ value: 'none', label: 'Nothing' }, { value: 'cable', label: 'The cable' }], value: 'cable', into: '#controls' });
+  const zeroCtl = K.toggle({ id: 'zero', label: 'Zeroed', value: false, into: '#controls' });
+  const gapCtl = K.toggle({ id: 'gap', label: 'Jaw held open', value: false, into: '#controls' });
+  const lnCtl = K.toggle({ id: 'ln', label: 'Line and neutral', value: false, into: '#controls' });
+  const leakCtl = K.toggle({ id: 'leak', label: 'Leakage clamp', value: false, into: '#controls' });
+  const CTL = { sensor: sensorCtl, current: curCtl, load: loadCtl, zero: zeroCtl, gap: gapCtl, ln: lnCtl, leak: leakCtl };
+
+  // A puzzle's picture before Check (pre), so the answer is drawn only once it is checked.
+  const nowS = () => { const s = stateOf(K.params()), d = STEPS[s.i]; return d.pre && !solved(S[s.i]) ? finish(Object.assign(s, d.pre)) : s; };
+  const rClamp = K.readout({ id: 'clampReads', label: 'Clamp reads', decimals: 1, fmt: (v) => (nowS().leak ? mA(v) : f1(v) + ' A'), into: '#outs' });
+  const rCond = K.readout({ id: 'inConductor', label: 'In the conductor', unit: 'A', decimals: 1, into: '#outs' });
+  const rSig = K.readout({ id: 'sensorSignal', label: 'Winding current', decimals: 2, fmt: (v) => (nowS().sensor === 'hall' && nowS().cur !== 'line' ? mT(v) + ' mT' : wA(v) + ' A'), into: '#outs' });
+  const RO_ = { clampReads: rClamp, inConductor: rCond, sensorSignal: rSig };
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; R = 0; }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); R = 0; }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1;
+    else R = 0;
+  } });
+  // Why? opens only once Check has been pressed: after the answer, or after a missed pick.
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    anim.pause(); T = 0; tEnd = d.dur; nextEv = 0; demoLive = true;
+    resetControls(d); snapDisp();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    if (!finished) return;
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs every demonstration and every glide =================
+  const anim = K.anim({ button: false, label: 'The current', step: (dt) => {
+    if (finished) return false;
+    dt = Math.min(dt, 0.1);
+    T += dt; R += dt; trT += dt; snT += dt;
+    runScript();
+    approach(dt);
+    render(at());
+    return busy();
+  } });
+  function targets() { const s = nowS(); return { f: inst(s, phaseAt()) * kOf(s), dc: dcOf(s), note: s.cur === 'drive' ? 1 : 0, sig: s.cur === 'line' && s.ln ? 0 : 1 }; }
+  // The flux follows the current closely; the winding lets go of a new steady current over a moment.
+  function approach(dt) {
+    const t = targets(), a = 1 - Math.exp(-dt * 14), b = 1 - Math.exp(-dt / 0.35);
+    D.f += (t.f - D.f) * a; if (Math.abs(t.f - D.f) < 0.05) D.f = t.f;
+    D.dc += (t.dc - D.dc) * b; if (Math.abs(t.dc - D.dc) < 0.5) D.dc = t.dc;
+    const c = 1 - Math.exp(-dt / 0.12);
+    ['note', 'sig'].forEach((k) => { D[k] += (t[k] - D[k]) * c; if (Math.abs(t[k] - D[k]) < 0.02) D[k] = t[k]; });
+  }
+  function settled() { const t = targets(); return D.f === t.f && D.dc === t.dc && D.note === t.note && D.sig === t.sig; }
+  function snapDisp() { const t = targets(); D.f = t.f; D.dc = t.dc; D.note = t.note; D.sig = t.sig; }
+  const busy = () => T < tEnd || R < 0.7 || trT < 0.6 || snT < 0.6 || !settled();
+  function kick() {
+    if (quiet()) { finishDemo(); snapDisp(); trT = 9; snT = 9; R = Math.max(R, 1); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  function resetControls(d) {
+    const c = d.cfg;
+    sensorCtl.set(c.sensor || 'winding', true); curCtl.set(CURS.indexOf(c.cur) >= 0 ? c.cur : 'ac', true);
+    loadCtl.set(c.load || 'cable', true); zeroCtl.set(!!c.zeroed, true); gapCtl.set(!!c.gap, true);
+    lnCtl.set(!!c.ln, true); leakCtl.set(!!c.leak, true);
+    lastSig = sigOf(K.params());
+  }
+  function runScript() {
+    const d = STEPS[at()];
+    if (!demoLive || !d.script) return;
+    let moved = false;
+    while (nextEv < d.script.length && T >= d.script[nextEv][0]) { const e = d.script[nextEv++]; CTL[e[1]].set(e[2], true); moved = true; }
+    if (moved) { lastSig = sigOf(K.params()); K.refresh(); }
+  }
+  // Jump to the end of the demonstration (reduced motion, the self-test, the read-through's still).
+  function finishDemo() {
+    const d = STEPS[at()];
+    T = Math.max(T, tEnd); R = Math.max(R, 1);
+    const live = demoLive;
+    demoLive = false;
+    if (live && d.script && nextEv < d.script.length) {
+      while (nextEv < d.script.length) { const e = d.script[nextEv++]; CTL[e[1]].set(e[2], true); }
+      lastSig = sigOf(K.params());
+      snapDisp();
+      K.refresh();
+    }
+  }
+  // Dan's own move on a screen with controls ends its demonstration and runs the current for two cycles.
+  function noticeUser(p) {
+    const sg = sigOf(p);
+    if (sg === lastSig) return;
+    lastSig = sg;
+    const d = STEPS[at()];
+    if (d.show && d.free) { demoLive = false; tEnd = T + 2 * PER; }
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    anim.pause(); T = 0; R = 1; nextEv = 0; demoLive = !!d.show; tEnd = d.show ? d.dur : 0; trT = 9; snT = 9;
+    enter('stepbox');
+    resetControls(d);
+    const s = nowS(); trKey = keyTr(s); snKey = s.sensor;
+    snapDisp();
+    K.refresh();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause();
+    resetControls(d);
+    nextEv = 0; demoLive = true; T = 0; tEnd = d.dur || 0;
+    finishDemo();
+    const s = nowS(); trKey = keyTr(s); snKey = s.sensor;
+    snapDisp(); trT = 9; snT = 9;
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing =================
+  const CX = 100, CY = 120, RO = 80, RI = 52, RM = 66, FMAX = IAC * Math.SQRT2;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function add(parent, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }
+  function pt(r, deg) { const a = deg * Math.PI / 180; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; }
+  // An arrowhead at (x, y) pointing along (tx, ty).
+  function head(g, x, y, tx, ty, s, cls) {
+    const nx = -ty, ny = tx, bx = x - tx * s * 0.7, by = y - ty * s * 0.7;
+    add(g, 'path', { class: cls, d: 'M' + r1(x + tx * s * 0.6) + ' ' + r1(y + ty * s * 0.6) + 'L' + r1(bx + nx * s * 0.6) + ' ' + r1(by + ny * s * 0.6) + 'L' + r1(bx - nx * s * 0.6) + ' ' + r1(by - ny * s * 0.6) + 'Z' });
+  }
+  // A ring of flux: thicker for stronger flux, its arrows anticlockwise for current out of the page.
+  function ring(g, r, f, cls, angles) {
+    const m = Math.abs(f);
+    if (m < 0.5) return;
+    const w = 2 + 14 * Math.sqrt(Math.min(1, m / FMAX)), dir = f > 0 ? 1 : -1, s = 8 + w * 0.9;
+    add(g, 'circle', { class: cls, cx: CX, cy: CY, r: r, 'stroke-width': r1(w) });
+    angles.forEach((deg) => { const p = pt(r, deg), a = deg * Math.PI / 180; head(g, p[0], p[1], Math.sin(a) * dir, -Math.cos(a) * dir, s, cls + 'h'); });
+  }
+  // A conductor seen end on: a dot for current coming out of the page, a cross for going in.
+  function cable(g, x, y, r, sign, name, lx, ly) {
+    add(g, 'circle', { class: 'cab', cx: x, cy: y, r: r });
+    if (sign > 0) add(g, 'circle', { class: 'dot', cx: x, cy: y, r: r1(r * 0.3) });
+    else if (sign < 0) { const q = r1(r * 0.42); add(g, 'path', { class: 'xx', d: 'M' + (x - q) + ' ' + (y - q) + 'L' + (x + q) + ' ' + (y + q) + 'M' + (x + q) + ' ' + (y - q) + 'L' + (x - q) + ' ' + (y + q) }); }
+    add(g, 'text', { class: 'lb', x: lx, y: ly, 'text-anchor': 'middle' }, name);
+  }
+
+  function draw(s, i) {
+    const svg = el('sv');
+    svg.textContent = '';
+    const line = s.cur === 'line', hall = s.sensor === 'hall' && !line, ph = phaseAt();
+    // The iron jaw, its tips at the top.
+    add(svg, 'circle', { class: 'ironE', cx: CX, cy: CY, r: (RO + RI) / 2, 'stroke-width': RO - RI + 2.8 });
+    add(svg, 'circle', { class: 'ironF', cx: CX, cy: CY, r: (RO + RI) / 2, 'stroke-width': RO - RI });
+    add(svg, 'text', { class: 'mt', x: 4, y: 28 }, 'iron jaw');
+    add(svg, 'line', { class: 'lead', x1: 30, y1: 33, x2: 45, y2: 54 });
+    if (s.gap) add(svg, 'rect', { class: 'cut', x: CX - 4, y: CY - RO - 3, width: 8, height: RO - RI + 6 });
+    else add(svg, 'line', { class: 'seam', x1: CX, y1: CY - RO, x2: CX, y2: CY - RI });
+    const gc = add(svg, 'g', {});
+    if (hall) add(gc, 'rect', { class: 'cut', x: CX + RI - 3, y: CY - 4, width: RO - RI + 6, height: 8 });
+    // The flux in the iron.
+    const gf = add(svg, 'g', {});
+    if (!line) ring(gf, RM, D.f, 'fx', [45, 135, 225, 315]);
+    else if (s.ln) { ring(gf, RM - 7, D.f, 'fxL', [45, 135, 225, 315]); ring(gf, RM + 7, -D.f * (1 - s.leakA / s.amps), 'fxN', [90, 180, 270]); }
+    else ring(gf, RM, D.f, 'fxL', [45, 135, 225, 315]);
+    if (s.gap) {
+      add(svg, 'path', { class: 'fringe', d: 'M96 44C88 22 112 22 104 44' });
+      add(svg, 'path', { class: 'fringe', d: 'M96 64C88 86 112 86 104 64' });
+      add(svg, 'text', { class: 'mt', x: 118, y: 22 }, 'jaw open ' + mm(OPEN));
+    }
+    // The sensor, its leads and the meter.
+    const gs = add(svg, 'g', {});
+    if (hall) {
+      add(gs, 'rect', { class: 'chip', x: CX + RI + 3, y: CY - 2.4, width: 22, height: 4.8 });
+      add(gs, 'path', { class: 'w', d: 'M177 118.4H250V110H262M177 121.6H250V130H262' });
+      add(gs, 'text', { class: 'lb', x: 186, y: 106 }, 'Hall chip');
+      add(gs, 'text', { class: 'mt', x: 186, y: 148 }, mm(G0) + ' gap');
+    } else {
+      for (let k = 0; k < 9; k++) { const deg = -26 + k * 6.5, a = pt(RI - 4, deg), b = pt(RO + 4, deg); add(gs, 'line', { class: 'coil', x1: r1(a[0]), y1: r1(a[1]), x2: r1(b[0]), y2: r1(b[1]) }); }
+      add(gs, 'path', { class: 'w', d: 'M175.5 83.2H248V108H262M175.5 156.8H248V132H262' });
+      add(gs, 'text', { class: 'mt', x: 186, y: 70 }, 'winding current');
+      add(gs, 'text', { class: 'lb', x: 184, y: 180 }, 'winding');
+      add(gs, 'text', { class: 'mt', x: 184, y: 196 }, turns + ' turns');
+      // The winding's current at this moment: only what changes in the cable gets through.
+      if (!(line && s.ln)) {
+        const wi = line ? D.f / N : (D.f - D.dc) / N, L = 34 * Math.sqrt(Math.min(1, Math.abs(wi) / (FMAX / N)));
+        if (L >= 4) {
+          const dir = wi > 0 ? 1 : -1, x0 = 212 - dir * L / 2, x1 = 212 + dir * L / 2;
+          add(gs, 'line', { class: 'arr', x1: r1(x0), y1: 83.2, x2: r1(x1 - dir * 6), y2: 83.2 });
+          add(gs, 'path', { class: 'arrh', d: 'M' + r1(x1) + ' 83.2l' + (-dir * 9) + ' -5.5v11z' });
+        }
+      }
+    }
+    add(gs, 'rect', { class: 'mbox', x: 262, y: 94, width: 72, height: 52, rx: 8 });
+    add(gs, 'text', { class: 'lbm', x: 298, y: 115, 'text-anchor': 'middle' }, 'Meter');
+    add(gs, 'text', { class: 'lb', x: 298, y: 135, 'text-anchor': 'middle' }, s.leak ? (!STEPS[i].show && !solved(S[i]) ? '' : 'reads mA') : hall ? 'reads flux' : '× ' + turns);
+    const sa = quiet() ? 1 : K.arrive(snT, 0, 0.6);
+    K.fade(gs, sa, 0); K.fade(gc, sa, 0);
+    // What is in the jaw.
+    const sign = Math.abs(D.f) < 0.5 ? 0 : D.f > 0 ? 1 : -1;
+    if (line && s.ln) { cable(svg, 84, CY, 12, sign, 'line', 84, 98); cable(svg, 116, CY, 12, -sign, 'neutral', 116, 150); }
+    else if (line) cable(svg, CX, CY, 15, sign, 'line', CX, 154);
+    else if (s.load === 'none') { add(svg, 'text', { class: 'mt', x: CX, y: 117, 'text-anchor': 'middle' }, 'nothing'); add(svg, 'text', { class: 'mt', x: CX, y: 133, 'text-anchor': 'middle' }, 'in the jaw'); }
+    else cable(svg, CX, CY, 15, sign, 'cable', CX, 154);
+    // The key.
+    if (line && s.ln) {
+      add(svg, 'line', { class: 'fxL', x1: 4, y1: 212, x2: 20, y2: 212, 'stroke-width': 4 }); head(svg, 24, 212, 1, 0, 9, 'fxLh');
+      add(svg, 'text', { class: 'mt', x: 34, y: 216 }, 'line\'s flux');
+      add(svg, 'line', { class: 'fxN', x1: 144, y1: 212, x2: 160, y2: 212, 'stroke-width': 4 }); head(svg, 140, 212, -1, 0, 9, 'fxNh');
+      add(svg, 'text', { class: 'mt', x: 168, y: 216 }, 'neutral\'s flux, opposite');
+    } else {
+      add(svg, 'line', { class: line ? 'fxL' : 'fx', x1: 4, y1: 212, x2: 20, y2: 212, 'stroke-width': 6 }); head(svg, 24, 212, 1, 0, 10, line ? 'fxLh' : 'fxh');
+      add(svg, 'text', { class: 'mt', x: 36, y: 216 }, 'flux in the iron, thicker is stronger');
+    }
+    // Below: the current against time, or the circuit the line and neutral run to.
+    const gb = add(svg, 'g', {});
+    if (line) drawCircuit(gb, s); else drawTrace(gb, s, ph);
+    K.fade(gb, quiet() ? 1 : K.arrive(trT, 0, 0.6), 0);
+    svg.setAttribute('aria-label', aria(s));
+  }
+
+  function drawTrace(g, s, ph) {
+    const X0 = 20, X1 = 334, Y0 = 272, AMP = 24, SPAN = 2;
+    add(g, 'text', { class: 'mt', x: 4, y: 238 }, 'current in the cable, against time');
+    add(g, 'line', { class: 'axis', x1: X0, y1: Y0, x2: X1, y2: Y0 });
+    add(g, 'text', { class: 'mt', x: 4, y: Y0 + 4 }, '0');
+    const top = peakOf(s), ys = top > 0 ? AMP / top : 0;
+    let d = '';
+    for (let k = 0; k <= 314; k++) { const x = X0 + (X1 - X0) * k / 314; d += (k ? 'L' : 'M') + r1(x) + ' ' + r1(Y0 - inst(s, SPAN * k / 314) * ys); }
+    add(g, 'path', { class: 'trace', d: d });
+    const u = ((ph % SPAN) + SPAN) % SPAN, xn = X0 + (X1 - X0) * u / SPAN;
+    add(g, 'line', { class: 'now', x1: r1(xn), y1: Y0 - AMP - 6, x2: r1(xn), y2: Y0 + AMP + 4 });
+    add(g, 'circle', { class: 'nowd', cx: r1(xn), cy: r1(Y0 - inst(s, ph) * ys), r: 3.6 });
+    add(g, 'text', { class: 'mt', x: r1(K.clamp(xn, 16, 322)), y: 314, 'text-anchor': 'middle' }, 'now');
+  }
+
+  // The circuit from the side: line and neutral run from the supply on the left, through the jaw,
+  // to the load or drive; a dashed path shows current that leaves by earth.
+  function drawCircuit(g, s) {
+    const yL = 250, yN = 280, JX = 120, filt = s.leak && !s.fault;
+    add(g, 'path', { class: 'w', d: 'M4 ' + yL + 'H' + (filt ? 228 : 206) });
+    add(g, 'path', { class: 'w', d: 'M4 ' + yN + 'H206' });
+    add(g, 'text', { class: 'lb', x: 24, y: yL - 6 }, 'line');
+    add(g, 'text', { class: 'lb', x: 24, y: yN - 6 }, 'neutral');
+    add(g, 'path', { class: 'arrh', d: 'M182 ' + yL + 'l-9 -5v10z' });
+    add(g, 'path', { class: 'arrh', d: 'M173 ' + yN + 'l9 -5v10z' });
+    const cy = s.ln ? (yL + yN) / 2 : yL, ry = s.ln ? 24 : 11;
+    add(g, 'ellipse', { class: 'jawside', cx: JX, cy: cy, rx: 7, ry: ry });
+    add(g, 'text', { class: 'mt', x: JX, y: cy - ry - 6, 'text-anchor': 'middle' }, 'jaw');
+    add(g, 'rect', { class: 'box', x: 206, y: 234, width: 130, height: 64, rx: 6 });
+    add(g, 'text', { class: 'lb', x: 330, y: 290, 'text-anchor': 'end' }, s.leak && !s.fault ? K.fmt(VS, { decimals: 0 }) + ' V drive' : 'load');
+    if (s.leak) {
+      const ex = filt ? 228 : 244;
+      if (filt) {
+        add(g, 'circle', { class: 'dot', cx: 228, cy: yL, r: 3 });
+        add(g, 'path', { class: 'w', d: 'M228 ' + yL + 'V260M228 266V306' });
+        add(g, 'line', { class: 'plate', x1: 219, y1: 260, x2: 237, y2: 260 });
+        add(g, 'line', { class: 'plate', x1: 219, y1: 266, x2: 237, y2: 266 });
+        add(g, 'text', { class: 'lb', x: 250, y: 267 }, K.fmt(CF * 1e9, { decimals: 0 }) + ' nF');
+      } else {
+        add(g, 'text', { class: 'lb', x: 250, y: 267 }, 'leak');
+      }
+      add(g, 'path', { class: 'leakp', d: 'M214 242H244V' + (filt ? 300 : 298) });
+      add(g, 'path', { class: 'leakh', d: 'M244 306l-5 -9h10z' });
+      add(g, 'path', { class: 'w', d: 'M' + (ex - 10) + ' 308H' + (ex + 10) + 'M' + (ex - 6) + ' 312H' + (ex + 6) + 'M' + (ex - 2) + ' 316H' + (ex + 2) });
+      add(g, 'text', { class: 'mt', x: 260, y: 316 }, 'to earth');
+    }
+  }
+
+  function aria(s) {
+    if (s.cur === 'line') {
+      let t = s.ln ? 'The line and the neutral of a circuit both pass through the iron jaw, carrying the current out and back. Their two rings of flux run opposite ways and cancel. '
+        : 'The line of a circuit passes through the iron jaw, and its neutral runs outside it. ';
+      if (s.leak) t += s.fault ? 'A little current leaks from the line to earth, so the neutral brings back slightly less. ' : 'Inside the drive a 100 nF filter capacitor joins the line to earth, and a dashed path shows current flowing through it to earth. ';
+      return t + 'A side view below shows the jaw round the wires.';
+    }
+    let t = s.load === 'none' ? 'The iron jaw is empty, so there is no flux. ' : 'A cable passes through the middle of the iron jaw. ' + {
+      ac: 'Its alternating current makes a ring of flux in the iron that grows, shrinks and reverses. ',
+      dc: 'Its steady current makes a strong ring of flux that stays still. ',
+      ripple: 'Its current makes a strong ring of flux that wobbles a little about a still middle. ',
+      drive: 'Its current comes in short gulps, so the ring of flux pulses and reverses. ' }[s.cur];
+    t += s.sensor === 'hall' ? 'A Hall chip sits in a 1.5 mm gap cut in the iron and feeds the meter. ' : 'A winding of 1,000 turns round the iron feeds the meter, and an arrow on its lead shows its current, which flows only while the flux changes. ';
+    if (s.gap) t += 'The jaw is held 0.5 mm open at its tips, and some flux leaks out there. ';
+    return t + 'A trace below shows the cable\'s current against time.';
+  }
+
+  // ================= what is on screen, in words =================
+  function sayNow(s) {
+    const r = readOf(s), A = (v) => f1(v) + ' A';
+    if (s.cur === 'line') {
+      if (s.leak) return s.fault ? 'A ' + mA(s.leakA) + ' leak returns by earth, so line and neutral differ by ' + mA(s.leakA) + '. A clamp that reads milliamps shows it.'
+        : 'The filter passes ' + mA(s.leakA) + ' from line to earth, so the neutral brings back ' + mA(s.leakA) + ' less than the line sends. The leakage clamp reads that difference.';
+      if (s.ln) return 'The line\'s flux and the neutral\'s flux are equal and opposite. They cancel, so the clamp reads ' + A(0) + '.';
+      return 'Only the line passes through the jaw, so the clamp reads its full ' + A(s.amps) + '.';
+    }
+    if (s.load === 'none') return s.zeroed ? 'Zeroed with nothing in the jaw, the display shows ' + A(r.reads) + '.'
+      : 'Nothing is in the jaw and the flux is 0 mT. The ' + A(DRIFT) + ' on the display is the chip\'s own drift.';
+    if (s.sensor === 'winding') {
+      if (s.cur === 'ac') return 'The cable\'s ' + A(s.amps) + ' makes the flux rise, fall and reverse. That drives ' + wA(r.sig) + ' A round the winding, and the meter shows ' + A(r.reads) + '.';
+      if (s.cur === 'dc') return 'The flux is strong, but it sits still. Still flux induces nothing, so the winding carries ' + wA(0) + ' A. The clamp reads ' + A(0) + ' on a cable carrying ' + A(s.amps) + '.';
+      if (s.cur === 'ripple') return 'Only the ripple makes the flux change. So the winding carries ' + wA(r.sig) + ' A, and the clamp reads ' + A(r.reads) + ', the ripple alone, on ' + A(s.amps) + ' of DC.';
+      return 'The gulps make the flux change, so the winding follows them. It carries ' + wA(r.sig) + ' A, and the clamp reads ' + A(r.reads) + ' rms.';
+    }
+    if (s.drift) return s.zeroed ? 'With the drift taken off, the clamp reads the cable\'s ' + A(r.reads) + '.'
+      : 'The chip\'s ' + A(DRIFT) + ' drift sits on top of the cable\'s ' + A(s.amps) + ', so the clamp shows ' + A(r.reads) + '.';
+    if (s.gap) return 'The flux must cross ' + mm(s.g) + ' of air, so the cable\'s ' + A(s.amps) + ' makes only ' + mT(r.sig) + ' mT. The clamp still assumes ' + mm(G0) + ' and reads ' + A(r.reads) + '.';
+    if (s.cur === 'ac') return 'The chip sees ' + mT(r.sig) + ' mT rms, in step with the flux. On its AC setting the clamp reads ' + A(r.reads) + ' rms.';
+    if (s.cur === 'dc') return 'The chip sees ' + mT(r.sig) + ' mT of still flux, and the clamp reads ' + A(r.reads) + '. Nothing has to change.';
+    if (s.cur === 'ripple') return 'The chip sees the whole flux, ' + mT(r.sig) + ' mT on average. On its DC setting the clamp shows the average, ' + A(r.reads) + '.';
+    return 'The chip follows the gulps, ' + mT(r.sig) + ' mT rms. On its AC setting the clamp shows the true rms, ' + A(r.reads) + '.';
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  el('avgNote').textContent = nb('An average-responding clamp would show ' + AVGF.toFixed(2) + ' × ' + f1(DAVG) + ' = ' + f1(AVGF * DAVG) + ' A here. That is the trap from lesson 1.');
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i, s) {
+    const d = STEPS[i], st = S[i], sol = solved(st), fr = d.free || [];
+    const has = (k) => fr.indexOf(k) >= 0;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((t, k) => { t.hidden = k !== i; });
+    Object.keys(CTL).forEach((k) => { CTL[k].el.hidden = !has(k); });
+    el('controls').hidden = finished || !fr.length;
+    replayBtn.el.hidden = !d.show || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const say = el('say'), sayText = d.show || sol ? sayNow(s) : '';
+    say.textContent = nb(sayText); say.hidden = !sayText;
+    // The third tile names what the sensor gives; it goes when line and neutral share the jaw,
+    // fading and keeping its space on the screen where that happens.
+    const sigGone = s.cur === 'line' && s.ln, keepSig = has('ln');
+    rSig.el.hidden = sigGone && !keepSig;
+    const lab = rSig.el.querySelector('.k-readout-label'), want = s.sensor === 'hall' && s.cur !== 'line' ? 'Flux at the chip' : 'Winding current';
+    if (lab && lab.textContent !== want) lab.textContent = want;
+    el('avgNote').hidden = !has('current');
+    K.fade(el('avgNote'), D.note, 0); el('avgNote').style.visibility = D.note > 0 ? '' : 'hidden';
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = d.right || 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    WHYS.forEach((w, k) => { w.hidden = k !== i || !!STEPS[k].show || !S[k].why; });
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    // A solved puzzle's hidden figures arrive softly.
+    Object.keys(RO_).forEach((k) => {
+      let a = !d.show && sol && d.hide && d.hide.indexOf(k) >= 0 && !quiet() ? K.arrive(R, 0, 0.6) : 1;
+      if (k === 'sensorSignal' && keepSig) a = Math.min(a, D.sig);
+      K.fade(RO_[k].el, a, 0);
+    });
+    rSig.el.style.visibility = keepSig && D.sig <= 0 ? 'hidden' : '';
+  }
+  function render(i) {
+    const s = nowS();
+    layout(i, s);
+    if (finished) return;
+    draw(s, i);
+  }
+
+  // The pure model: the screen and its controls -> what the clamp reads, the current in the
+  // conductor, and the sensor's own signal (the winding's current in A, or the flux at the chip in mT).
+  K.model((p) => { const r = readOf(stateOf(p)); return { clampReads: r.reads, inConductor: r.cond, sensorSignal: r.sig }; });
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); return; }
+    noticeUser(p);
+    const s = nowS();
+    const tk = keyTr(s);
+    if (tk !== trKey) { trKey = tk; trT = 0; }
+    if (s.sensor !== snKey) { snKey = s.sensor; snT = 0; }
+    ['clampReads', 'inConductor', 'sensorSignal'].forEach((k) => { if (hid(i, k)) RO_[k].set('?'); });
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    kick();
+    render(i);
+  });
+
+  // ================= known answers, worked out by hand =================
+  const atS = (i, o) => K.at(Object.assign({ step: i }, o || {}));
+  const meanOf = (fn) => { let t = 0; for (let k = 0; k < 4000; k++) t += fn((k + 0.5) / 4000); return t / 4000; };
+  const drv = fill({ cur: 'drive' });
+  K.check('Winding on AC: 400 A in the cable drives 0.40 A round 1,000 turns and the clamp reads 400.0 A; on a steady 200 A of DC it carries 0 A', () => {
+    const a = atS(0), b = atS(1);
+    return K.near(a.sensorSignal, 0.4, 1e-12) && K.near(a.clampReads, 400, 1e-9) && K.near(a.inConductor, 400, 1e-9) && b.sensorSignal === 0 && b.clampReads === 0 && b.inConductor === 200;
+  });
+  K.check('Winding on steady DC: 0.00 A round it and 0.0 A on a 200 A cable; with 20 A of ripple it carries 0.020 A and reads 20.0 A; 150 A with 12 A of ripple reads 12 A', () => {
+    const dc = atS(2, { current: 'dc' }), rp = atS(2, { current: 'ripple' }), q = atS(3), w5 = atS(5);
+    return dc.clampReads === 0 && dc.sensorSignal === 0 && dc.inConductor === 200 && K.near(rp.sensorSignal, 0.02, 1e-12) && K.near(rp.clampReads, 20, 1e-9) &&
+      K.near(q.clampReads, 12, 1e-9) && K.near(w5.clampReads, 200, 1e-9) && mT(w5.sensorSignal) === '168';
+  });
+  K.check('Hall chip in a 1.5 mm gap: 200 A of DC makes 168 mT and reads 200 A, still 200 A with the ripple; 400 A of AC makes 335 mT rms and reads 400 A', () => {
+    const o = (c) => atS(4, { sensor: 'hall', current: c });
+    return mT(o('dc').sensorSignal) === '168' && K.near(o('dc').clampReads, 200, 1e-9) && K.near(o('ripple').clampReads, 200, 1e-9) && mT(o('ripple').sensorSignal) === '168' &&
+      mT(o('ac').sensorSignal) === '335' && K.near(o('ac').clampReads, 400, 1e-9);
+  });
+  K.check('The drive\'s gulps, 40 A tall and a quarter of each half cycle wide, are 20.0 A rms and 10.0 A average: both sensors read 20.0 A, the winding carries 0.020 A, the chip sees 16.8 mT, and 1.11 × 10.0 = 11.1 A', () => {
+    const h = atS(4, { sensor: 'hall', current: 'drive' }), w = atS(4, { sensor: 'winding', current: 'drive' });
+    const rms = Math.sqrt(meanOf((t) => inst(drv, t) * inst(drv, t))), avg = meanOf((t) => Math.abs(inst(drv, t)));
+    return K.near(rms, 20, 1e-9) && K.near(avg, 10, 1e-9) && f1(h.clampReads) === '20.0' && f1(w.clampReads) === '20.0' && K.near(w.sensorSignal, 0.02, 1e-12) &&
+      mT(h.sensorSignal) === '16.8' && AVGF.toFixed(2) === '1.11' && f1(AVGF * avg) === '11.1';
+  });
+  K.check('Zero: with the jaw empty the Hall clamp shows 3.0 A at 0 mT, and 203.0 A on 200 A; zeroed it shows 0.0 A, then 200.0 A; showing 25.0 A unzeroed, the cable really carries 22.0 A', () => {
+    const o = (load, zero) => atS(6, { load: load, zero: zero });
+    const a = o('none', false), b = o('cable', false), c = o('none', true), e = o('cable', true), q = atS(7);
+    return f1(a.clampReads) === '3.0' && a.sensorSignal === 0 && f1(b.clampReads) === '203.0' && f1(c.clampReads) === '0.0' && f1(e.clampReads) === '200.0' &&
+      f1(q.clampReads) === '25.0' && f1(q.inConductor) === '22.0';
+  });
+  K.check('A jaw held 0.5 mm open: the flux crosses 2.0 mm instead of 1.5 mm, so 200 A makes 126 mT instead of 168 mT and reads 150 A; 80 A reads 60 A', () => {
+    const a = atS(8, { gap: false }), b = atS(8, { gap: true }), q = atS(9);
+    return mT(a.sensorSignal) === '168' && mT(b.sensorSignal) === '126' && K.near(b.clampReads, 150, 1e-9) && K.near(a.clampReads, 200, 1e-9) &&
+      K.near(q.clampReads, 60, 1e-9) && K.near((G0 + OPEN) * 1000, 2, 1e-12);
+  });
+  K.check('Line alone reads 10.0 A, line and neutral together 0.0 A; a 100 nF filter at 230 V, 50 Hz is 31.8 kΩ and passes 7.2 mA to earth, which the leakage clamp reads; a 2 mA leak reads 2.0 mA', () => {
+    const one = atS(10, { ln: false, leak: false }), both = atS(10, { ln: true, leak: false }), lk = atS(10, { leak: true }), q = atS(11), r = atS(12);
+    return K.near(one.clampReads, 10, 1e-9) && both.clampReads === 0 && f1(XC / 1000) === '31.8' && f1(lk.clampReads * 1000) === '7.2' && f1(q.clampReads * 1000) === '2.0' &&
+      f1(r.clampReads * 1000) === '7.2' && lk.inConductor === 10;
+  });
+  K.check('The flux follows the cable: it reverses when an alternating current reverses, stays the same on steady DC, and grows with the current', () => {
+    const ac = fill({ cur: 'ac' }), dc = fill({ cur: 'dc' });
+    return inst(ac, 0.25) > 0 && inst(ac, 0.75) < 0 && inst(dc, 0.1) === inst(dc, 0.6) && inst(ac, 0.25) > inst(fill({ cur: 'ac', amps: 250 }), 0.25);
+  });
+  K.check('Clamp meters measure large AC currents by simple transformer action: the winding carries the cable\'s current divided by its turns', () =>
+    [1, 50, 400, 2000].every((A) => { const r = readOf(fill({ cur: 'ac', amps: A })); return K.near(r.sig, A / N, 1e-12) && K.near(r.reads, A, 1e-9); }), { source: SRC1 });
+  K.check('Direct current makes only a static, constant field, which a transformer clamp cannot measure: on steady DC of any size its winding carries nothing', () =>
+    [1, 50, 200, 2000].every((A) => readOf(fill({ cur: 'dc', amps: A })).reads === 0), { source: SRC2 });
+  K.check('The Hall-effect sensor works when the flux is static, not changing: on steady DC it reads the current itself', () =>
+    [1, 50, 200, 2000].every((A) => K.near(readOf(fill({ sensor: 'hall', cur: 'dc', amps: A })).reads, A, 1e-9)), { source: SRC1 });
+  K.check('Zero-adjust before a DC reading: zeroing takes the chip\'s drift off every reading', () =>
+    [0, 22, 200].every((A) => K.near(readOf(fill({ sensor: 'hall', cur: 'dc', amps: A, drift: true, zeroed: true })).reads, A, 1e-9) &&
+      K.near(readOf(fill({ sensor: 'hall', cur: 'dc', amps: A, drift: true })).reads, A + DRIFT, 1e-9)), { source: SRC4 });
+  K.check('Average-responding meters can read a distorted current low by as much as 50 percent: on the drive\'s gulps one shows 11.1 A against a true 20.0 A', () => {
+    const rd = AVGF * meanOf((t) => Math.abs(inst(drv, t)));
+    return rd < DRMS && rd >= 0.5 * DRMS;
+  }, { source: SRC5 });
+  K.check('The typed answers: 0 A, 12 A, 22.0 A and 60 A come from the rule, and each slip is the mistake its hint names', () => {
+    const sv = (d) => d.slips.map((x) => x.value).join(','), r1x = (v) => Math.round(v * 10 + 1e-9) / 10;
+    const o1 = atS(1), o3 = atS(3), o7 = atS(7), o9 = atS(9), a1 = STEPS[1], a3 = STEPS[3], a7 = STEPS[7], a9 = STEPS[9];
+    return a1.answer === o1.sensorSignal && sv(a1) === [o1.inConductor, o1.inConductor / N].join(',') &&
+      a3.answer === o3.clampReads && sv(a3) === [o3.inConductor, o3.inConductor + o3.clampReads, 0].join(',') &&
+      a7.answer === r1x(o7.inConductor) && sv(a7) === [r1x(o7.clampReads), r1x(o7.clampReads + DRIFT)].join(',') &&
+      a9.answer === Math.round(o9.clampReads) && sv(a9) === [o9.inConductor, Math.round(o9.inConductor * (G0 + OPEN) / G0), Math.round(o9.inConductor - o9.clampReads)].join(',');
+  });
+  K.check('Thirteen screens, six that show and seven to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options', () =>
+    STEPS.length === 13 && STEPS.filter((d) => d.show).length === 6 &&
+    STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && (d.script || []).every((e) => e[0] <= d.dur - 0.4))) &&
+    STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0));
+  K.check('On screens without controls, the sensor, current, jaw and clamp switches change nothing', () =>
+    STEPS.map((d, i) => i).filter((i) => !(STEPS[i].free || []).length).every((i) => {
+      const a = atS(i), b = atS(i, { sensor: 'hall', current: 'drive', load: 'none', zero: true, gap: true, ln: true, leak: true });
+      return a.clampReads === b.clampReads && a.inConductor === b.inConductor && a.sensorSignal === b.sensorSignal;
+    }));
+
+  K.ready();
+</script>

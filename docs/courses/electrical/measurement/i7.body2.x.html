@@ -1,0 +1,907 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 46rem; }
+  .caption { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; max-width: 36rem; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .fig svg { display: block; width: 100%; height: auto; max-width: 30rem; margin-inline: auto; }
+  .fig text { font-family: var(--k-font); }
+  .fig .mt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .fig .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .fig .wt { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .fig .tl { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .04em; }
+  .fig .spec { font: 700 16px var(--k-font); fill: var(--k-ink); }
+  .fig .lcd { font: 700 30px var(--k-font); fill: var(--k-ink); font-variant-numeric: tabular-nums; }
+  .fig .lcdu { font: 600 18px var(--k-font); fill: var(--k-ink); }
+  .fig .body { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .scr { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; }
+  .fig .card { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .axis { stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .tick { stroke: var(--k-ink); stroke-width: 1.4; }
+  .fig .pp { fill: var(--k-ink); }
+  .fig .dp { fill: var(--k-muted); }
+  .fig .ppR { fill: var(--k-warn); }
+  .fig .dpR { fill: var(--k-warn); fill-opacity: .45; }
+  .fig .dash { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .fig .dot { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 1.8; }
+  .fig .bead { fill: var(--k-accent2); }
+  .fig .brk { fill: none; stroke: var(--k-ink); stroke-width: 2; }
+  .fig .lim { stroke: var(--k-ink); stroke-width: 2.2; stroke-dasharray: 6 3; }
+  .fig .limH { fill: var(--k-ink); }
+  .fig .ref { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 3 3; }
+  .fig .refD { fill: var(--k-bg); stroke: var(--k-muted); stroke-width: 2; }
+  .fig .arw { fill: none; stroke: var(--k-accent2); stroke-width: 3.5; stroke-linecap: round; }
+  .fig .arwH { fill: var(--k-accent2); }
+  .fig .grab { fill: var(--k-bg); fill-opacity: 0; cursor: ew-resize; }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 10px; }
+  #controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; justify-content: flex-start; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .say { transition: opacity .35s ease-out; }
+  .say.veil { opacity: 0; }
+  html.k-testing .say { transition: none; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="tasks"></div>
+    <div class="fig" id="fig"><svg id="sv" viewBox="0 0 340 274" width="100%" role="img" aria-label=""></svg></div>
+    <div class="k-readouts" id="outs"></div>
+    <div class="k-controls" id="controls"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch with example spec cards. The line spans 12% either side of the reading, or 1% when zoomed.</p>
+
+<script>
+  // ================= the rule =================
+  // A reading's window = a percentage of the reading + a number of digits, either side of it.
+  // One digit is one step of the display, and the step belongs to the range, not the reading.
+  // Outside its calibration period or temperatures (or, for an average-responding meter, off a
+  // sine) the maker promises no window. Against a limit, a window wholly above it shows a pass;
+  // one across it shows neither. Repeats: the scatter's part is 2 × s ÷ √n, added straight.
+  const SRC1 = 'https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf';
+  const SRC2 = 'https://docs.keysight.com/kkbopen/how-do-i-calculate-the-accuracy-of-a-multimeter-577940567.html';
+  const SRC3 = 'https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics';
+  const PCT = 0.5, DIG = 2, DIGM = 20;
+  const RANGES = { 6: { top: 6, step: 0.001, dec: 3, name: '6.000 V' }, 60: { top: 60, step: 0.01, dec: 2, name: '60.00 V' }, 600: { top: 600, step: 0.1, dec: 1, name: '600.0 V' } };
+  const IR = { pct: 5, dig: 3, step: 0.01, dec: 2, limit: 1 };
+  const AMP = { pct: 1, dig: 3, step: 0.1, dec: 1, reading: 30 };
+  const SPAN = 0.12, ZOOM = 0.01, LOW = 300;
+  // The ten repeats, in the order they drop (a fixed example set).
+  const REPS = [24.01, 23.96, 24.04, 23.92, 24.05, 23.99, 24.03, 23.95, 24.08, 23.97];
+  const CELL = { n: 25, sd: 0.010 };
+  // Lesson 2's divider: two 1 MΩ resistors on 24 V, a 10 MΩ meter beside the lower one.
+  const VS = 24, RD = 1, RM = 10;
+  const par = (a, b) => a * b / (a + b);
+  const MID0 = VS * RD / (RD + RD), RLO = par(RD, RM), MID = VS * RLO / (RD + RLO);
+  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  const sdev = (a) => { const mu = mean(a); return Math.sqrt(a.reduce((x, y) => x + (y - mu) * (y - mu), 0) / (a.length - 1)); };
+  const rnd = (v, d) => +(Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d);
+  function trimD(v, lo, hi) {
+    let t = (Math.round(v * Math.pow(10, hi)) / Math.pow(10, hi)).toFixed(hi);
+    while (hi > lo && /0$/.test(t)) { t = t.slice(0, -1); hi--; }
+    return t.replace(/\.$/, '');
+  }
+  function mk(R, step, dec, bdec, pct, dig, unit, top, s) {
+    const pp = pct / 100 * R, dp = dig * step, win = pp + dp, ol = R > top + 1e-9;
+    return { R: R, step: step, dec: dec, bdec: bdec, pct: pct, dig: dig, unit: unit, top: top, pp: pp, dp: dp, win: win,
+      lo: R - win, hi: R + win, share: 100 * win / R, ol: ol, promised: !ol && !!s.cal && !!s.temp && !!s.wave };
+  }
+  function meterOf(s) {
+    if (s.mode === 'ir') return mk(rnd(s.mr, IR.dec), IR.step, IR.dec, IR.dec, IR.pct, IR.dig, 'MΩ', Infinity, s);
+    if (s.mode === 'a') return mk(AMP.reading, AMP.step, AMP.dec, AMP.dec, AMP.pct, AMP.dig, 'A', Infinity, s);
+    const r = RANGES[s.range], step = s.more ? r.step / 10 : r.step, dec = r.dec + (s.more ? 1 : 0);
+    return mk(rnd(s.rdg, dec), step, dec, r.dec, PCT, s.more ? DIGM : DIG, 'V', r.top, s);
+  }
+  const edgeT = (v, m) => trimD(v, m.bdec, Math.max(m.bdec, 2)) + ' ' + m.unit;
+  const partT = (v, m) => trimD(v, m.bdec, m.bdec + 2) + ' ' + m.unit;
+  const sig = (v) => String(+(+v).toPrecision(3));
+  const dispText = (m) => (m.ol ? 'OL' : m.R.toFixed(m.dec));
+  const stepT = (m) => trimD(m.step, m.dec, m.dec) + ' ' + m.unit;
+  const crossing = (s, m) => s.mode === 'ir' && m.lo < IR.limit - 1e-9 && m.hi > IR.limit + 1e-9;
+  const el = (id) => document.getElementById(id);
+  const nb = (t) => String(t).replace(/(\d) (?=(?:V|MΩ|A|%|°C|digits?|years?)(?![A-Za-z]))/g, '$1 ');
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const OPT8 = ['Meter B, because it shows more digits', 'Neither: their windows are the same', 'Meter A, because its card has fewer digits'];
+  const OPT10 = ['±2.4 V, as the card says', '±4.8 V, doubled to be safe', 'None the maker promises'];
+  const OPT12 = ['Neither a pass nor a fail', 'A pass, because 1.05 MΩ is above 1 MΩ', 'A fail, because it is too close'];
+  const OPT15 = ['Yes, the window says so', 'Not known: that figure holds for a sine', 'Yes, but only on a lower range'];
+  const OPT16 = ['The meter is out of calibration', 'The window is too narrow low on a range', 'The meter loads the divider'];
+  const ALLHIDE = ['pctPart', 'digitsPart', 'windowShare', 'edges'];
+  const STEPS = [
+    { show: true, name: 'The window', say: 'v', cfg: {}, dur: 3.6,
+      text: 'A meter\'s reading comes with a *window* its maker promises. The spec card says ±(0.5% + 2). The first part is 0.5% of the reading. At 440.0 V that is 2.2 V. The second part is 2 digits. One digit is one step of the display. On this range that is 0.1 V. So it adds 0.2 V. The window is ±2.4 V. The maker promises the true voltage lies from 437.6 V to 442.4 V.',
+      read: 'The 440.0 V reading has a window from 437.6 V to 442.4 V. Nearly all of it is the percentage part.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A 230 V reading', say: 'sum', cfg: { rdg: 230 }, hide: ALLHIDE,
+      ans: 'w230', label: 'Window, either side', answer: 1.35, decimals: 2, unit: 'V', want: '1.35 V',
+      task: 'The same meter reads 230.0 V on its 600.0 V range. How wide is its window, either side of the reading?',
+      hint: 'Work out each part, then add them.',
+      slips: [{ value: 1.15, hint: 'That is the percentage part alone. Add the 2 digits.' },
+        { value: 3.15, hint: 'A digit is a display step, not a volt.' },
+        { value: 1.17, hint: 'One step on this range is 0.1 V, so 2 digits are 0.2 V.' }],
+      why: '0.5% of 230.0 V is 1.15 V. Two steps of 0.1 V add 0.2 V. So the window is ±1.35 V, from 228.65 V to 231.35 V.' },
+    { show: true, name: 'Down the range', say: 'v', free: ['rdg'], cfg: {}, dur: 4.2, ramp: [1.0, 3.4, 'rdg', 440, 2, true],
+      text: 'Drag the reading down the range and watch the two parts. The *percentage part* shrinks with the reading. The *digits part* stays at 0.2 V, because the display step does not change. At 24.0 V the window is ±0.32 V. That is 1.3% of the reading. At 2.0 V it is ±0.21 V. That is 10.5% of the reading, and nearly all of it is digits.',
+      read: 'At 440.0 V the window is 0.55% of the reading. At 2.0 V it is 10.5%, and nearly all of that is the digits part.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Low on the range', say: 'sumpc', cfg: { rdg: 5 }, hide: ['windowShare'],
+      ans: 'p5', label: 'Window', answer: 4.5, decimals: 1, unit: '%', want: '4.5%',
+      task: 'On the 600.0 V range the meter reads 5.0 V. How big is the window, as a percentage of the reading? Give it to one decimal place.',
+      hint: 'Find the window in volts first, then divide by the reading.',
+      slips: [{ value: 0.5, hint: 'That is the percentage part alone. The 2 digits add 0.2 V, which is a big share of 5.0 V.' },
+        { value: 0.23, hint: 'That is the window in volts. Divide by 5.0 V and multiply by 100.' },
+        { value: 4.0, hint: 'Add the percentage part too, 0.025 V.' }],
+      why: '0.5% of 5.0 V is 0.025 V. The digits add 0.2 V. 0.225 ÷ 5.0 = 0.045, which is 4.5%. The percentage alone would claim 0.5%. That is nine times too good.' },
+    { show: true, name: 'A lower range', say: 'v', free: ['range', 'rdg'], cfg: { rdg: 2 }, dur: 3.8, script: [[1.6, 'range', 6]],
+      text: 'The cure is a lower range. On the 6.000 V range one step is 0.001 V. So the 2 digits add only 0.002 V. Read 2.000 V there and the window is ±0.012 V. That is 0.6% of the reading. On the 600.0 V range, the same 2.0 V carried ±0.21 V. So pick the lowest range that holds the reading. Above a range\'s top, the display shows OL.',
+      read: 'On the 6.000 V range, 2.000 V has a window of ±0.012 V. On the 600.0 V range, 2.0 V had ±0.21 V.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A 24 V battery', say: 'sum60', cfg: { range: 60, rdg: 24.003 }, hide: ALLHIDE,
+      ans: 'w24', label: 'Window, either side', answer: 0.14, decimals: 2, tolerance: 0.001, unit: 'V', want: '0.14 V',
+      task: 'A 24 V battery reads 24.00 V on the 60.00 V range, with the same ±(0.5% + 2). How wide is the window, either side?',
+      hint: 'Use this range\'s step for the 2 digits.',
+      slips: [{ value: 0.32, hint: 'That uses the 600.0 V range\'s step. On the 60.00 V range one step is 0.01 V.' },
+        { value: 0.12, hint: 'Add the 2 digits.' },
+        { value: 0.122, hint: '2 digits on the 60.00 V range are 2 × 0.01 = 0.02 V.' }],
+      why: '0.5% of 24.00 V is 0.12 V. Two steps of 0.01 V add 0.02 V. So the window is ±0.14 V. On the 600.0 V range it was ±0.32 V.' },
+    { show: true, name: 'More digits', say: 'more', free: ['more'], cfg: { range: 60, rdg: 24.003 }, dur: 3.4, script: [[1.4, 'more', true]],
+      text: 'Now switch on More digits. The display shows 24.003 V instead of 24.00 V. Its step is now 0.001 V. This example meter rates that mode ±(0.5% + 20). Twenty steps of 0.001 V are still 0.02 V. So the window stays ±0.14 V. The extra digit shows small changes. It does not make the reading truer. When the window is wider than a step, a finer step adds nothing to the accuracy.',
+      read: 'With More digits on, the display shows 24.003 V and the window stays ±0.14 V.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Two meters', say: 'two', cfg: { range: 60, rdg: 24.003, two: true }, post: { twoOn: true },
+      task: 'Two meters measure the same battery. Meter A shows 24.00 V and is rated ±(0.5% + 2). Meter B shows 24.003 V and is rated ±(0.5% + 20). Which reading can you trust more?',
+      opts: OPT8, want: OPT8[1], hint: 'Work out both windows.',
+      hints: { [OPT8[0]]: 'Work out B\'s window. Twenty steps of 0.001 V make 0.02 V.', [OPT8[2]]: 'Each of A\'s steps is ten times bigger. Work out both windows.' },
+      why: 'A: 0.12 V + 2 × 0.01 V = ±0.14 V. B: 0.12 V + 20 × 0.001 V = ±0.14 V. B\'s extra digit shows finer changes inside the same window.' },
+    { show: true, name: 'The conditions', say: 'cond', free: ['cal', 'temp'], cfg: {}, dur: 3.4, script: [[1.4, 'cal', false]],
+      text: 'The window is a promise with conditions. The card says how long it holds after calibration, and over what temperatures. A true-rms meter\'s AC figure holds only within its crest factor and bandwidth. Switch off Within calibration and the window goes dashed. The maker no longer promises it. The reading may still be close. But nobody can say how close. Outside its temperatures, the window is wider than the card\'s figure. Some cards give a rule for how much.',
+      read: 'With Within calibration switched off, the window is dashed. The readouts show a dash. The maker no longer promises it.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Out of date and hot', say: 'cond', cfg: { cal: false, temp: false },
+      task: 'A meter is two years past its calibration date. It sits in a hot machinery space, above its card\'s temperatures. It reads 440.0 V. What window can you state?',
+      opts: OPT10, want: OPT10[2], hint: 'What does the card promise, and when?',
+      hints: { [OPT10[0]]: 'The card\'s figure holds only within its calibration period and temperatures.', [OPT10[1]]: 'Doubling is a guess. Nothing tells you how far it has drifted.' },
+      why: 'Its calibration has run out, so the card promises nothing. Use a meter that is in date, within its temperatures.' },
+    { show: true, name: 'Against a limit', say: 'ir', free: ['mr'], cfg: { mode: 'ir' }, dur: 3.8, build: true,
+      text: 'The window matters most against a limit. This insulation tester reads 2.00 MΩ. Its example card says ±(5% + 3), in steps of 0.01 MΩ. That gives 0.10 + 0.03 = ±0.13 MΩ. The window runs from 1.87 to 2.13 MΩ. The whole window sits above the 1 MΩ minimum, so a pass is shown. When the window crosses the limit line, the reading shows neither a pass nor a fail.',
+      read: 'At 2.00 MΩ the window runs from 1.87 to 2.13 MΩ. All of it is above the 1 MΩ minimum. A pass is shown.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Close to the limit', say: 'ir', cfg: { mode: 'ir' }, post: { mr: 1.05 },
+      task: 'The tester reads 1.05 MΩ, on the same ±(5% + 3) in steps of 0.01 MΩ. The minimum is 1 MΩ. What does this one reading show?',
+      opts: OPT12, want: OPT12[0], hint: 'Work out where the window starts and ends.',
+      hints: { [OPT12[1]]: 'Work out the window\'s bottom edge.', [OPT12[2]]: 'The window reaches well above the limit too.' },
+      why: '5% of 1.05 MΩ is 0.0525 MΩ. Three steps add 0.03 MΩ. The window runs from 0.97 to 1.13 MΩ. It crosses the 1 MΩ line, so the true value could be on either side.' },
+    { show: true, name: 'Repeats', say: 'rep', cfg: { range: 60, rdg: 24, rep: true }, dur: 4.2, beads: true,
+      script: REPS.map((v, k) => [0.6 + 0.3 * k, 'bead']),
+      text: 'Press Repeat and each new reading drops as a bead under the dot. These ten scatter with a standard deviation of 0.05 V. Averaging shrinks the scatter\'s part to 2 × 0.05 ÷ √10, about 0.03 V. It never shrinks the window. The window mainly covers errors that push every reading the same way. A cautious statement adds the two straight. That gives ±0.17 V, from 23.83 V to 24.17 V.',
+      read: 'Ten repeat readings sit as beads under the dot. Their mean is 24.00 V. The cautious bracket runs from 23.83 V to 24.17 V.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Twenty-five readings', say: 'cell', cfg: { range: 6, rdg: 2, cell: true }, post: { brk: true }, hide: ['bracket'],
+      ans: 'b25', label: 'Bracket, either side', answer: 0.016, decimals: 3, unit: 'V', want: '0.016 V',
+      task: 'Twenty-five readings of a cell on the 6.000 V range, ±(0.5% + 2), have a mean of 2.000 V. Their standard deviation is 0.010 V. Taking the cautious way, how wide is the bracket either side? Give it to three decimal places.',
+      hint: 'Add the window and the scatter\'s part.',
+      slips: [{ value: 0.012, hint: 'That is the window alone. Add the scatter\'s part.' },
+        { value: 0.004, hint: 'That is the scatter\'s part alone. The window applies to the mean too.' },
+        { value: 0.032, hint: 'Divide 2 × 0.010 by √25, which is 5.' },
+        { value: 0.0128, hint: 'Divide by the square root of 25, not by 25.' }],
+      why: 'The window is 0.010 + 0.002 = 0.012 V. The scatter\'s part is 2 × 0.010 ÷ 5 = 0.004 V. Added straight, that is ±0.016 V, from 1.984 V to 2.016 V.' },
+    { kind: 'pick', name: 'A gulpy current', say: 'amp', cfg: { mode: 'a' }, post: { wave: false },
+      task: 'An average-responding meter reads a battery charger\'s gulpy current as 30.0 A. Its card says ±(1% + 3), in steps of 0.1 A. Is the true rms current between 29.4 A and 30.6 A?',
+      opts: OPT15, want: OPT15[1], hint: 'What wave is that figure for?',
+      hints: { [OPT15[0]]: 'This meter multiplies the average by 1.11. That is right for a sine only.', [OPT15[2]]: 'The range is not the problem here. The wave is.' },
+      why: 'The window is 0.3 + 0.3 = ±0.6 A. But that holds only for a sine. On gulpy current this kind of meter usually reads low, often by a lot. A true-rms meter\'s window holds within its crest factor and bandwidth.' },
+    { kind: 'pick', name: 'A loaded divider', say: 'div', cfg: { range: 60, rdg: MID, div: true }, post: { load: true },
+      task: 'Take a divider of two 1 MΩ resistors on 24 V. A 10 MΩ meter on its 60.00 V range, ±(0.5% + 2), reads 11.43 V across the lower one. Its window runs from 11.35 V to 11.51 V. Without the meter the middle sits at 12.0 V. Why is 12.0 V outside the window?',
+      opts: OPT16, want: OPT16[2], hint: 'What does the meter add to the circuit?',
+      hints: { [OPT16[0]]: 'Look at what the meter does to the circuit.', [OPT16[1]]: '11.43 V is too big for the 6.000 V range. So 60.00 V is the lowest range, and the sum is right.' },
+      why: 'The window covers the meter\'s own error at its terminals. The meter\'s 10 MΩ beside the lower 1 MΩ makes 0.909 MΩ. So the middle really falls to 11.43 V. That is loading, not error.' },
+  ];
+  const REP_I = 12;
+  const FINISH = 'A reading is a *window*, not a point. It is a percentage of the reading plus a fixed number of display steps. Low on a range the digits take over, so read on the lowest range that holds the reading. An extra digit adds no accuracy by itself. The maker promises the window only within its *calibration period* and temperatures. Set the whole window against any limit, and remember that repeats shrink only the scatter.';
+
+  // ================= the settings a screen shows =================
+  const DEF = { mode: 'v', range: 600, rdg: 440, more: false, cal: true, temp: true, wave: true, mr: 2, rep: false, cell: false, two: false, twoOn: false, div: false, load: false, brk: false };
+  const CTLK = ['range', 'rdg', 'more', 'cal', 'temp', 'mr'];
+  const isB = (v) => v === true || v === false;
+  const OKV = {
+    range: (v) => v === 6 || v === 60 || v === 600,
+    rdg: (v) => typeof v === 'number' && isFinite(v) && v >= 2 && v <= 600,
+    mr: (v) => typeof v === 'number' && isFinite(v) && v >= 1 && v <= 3,
+    more: isB, cal: isB, temp: isB,
+  };
+  function stateOf(p) {
+    const i = K.clamp(Math.round(+p.step) || 0, 0, STEPS.length - 1), d = STEPS[i], fr = d.free || [];
+    const s = Object.assign({ i: i }, DEF, d.cfg);
+    fr.forEach((k) => { if (OKV[k] && OKV[k](p[k])) s[k] = p[k]; });
+    return s;
+  }
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', noFade = false;
+  // T: time on this screen. Rs: since a puzzle was solved.
+  let T = 0, tEnd = 0, Rs = 1, nextEv = 0, demoLive = false, touched = false;
+  let nB = 0, bT = [];
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const nowS = () => {
+    const s = stateOf(K.params()), d = STEPS[s.i];
+    if (d.post && solved(S[s.i])) Object.assign(s, d.post);
+    return s;
+  };
+  function hid(i, key) { const d = STEPS[i]; return !d.show && !!d.hide && d.hide.indexOf(key) >= 0 && !solved(S[i]); }
+
+  // ================= drawing geometry =================
+  const CX = 170, HW = 128, L0 = 42, L1 = 298, LY = 214;
+  const zoomOf = (s) => !!(s.rep || s.cell);
+  const scaleK = (s, m) => HW / (m.R * (zoomOf(s) ? ZOOM : SPAN));
+  const REPX = REPS.map((v) => CX + (v - 24) / (24 * ZOOM) * HW);
+  const REPROW = [];
+  REPS.forEach((v, k) => { let r = 0; while (REPROW.some((rr, j) => rr === r && Math.abs(REPX[j] - REPX[k]) < 8)) r++; REPROW.push(r); });
+  const heightOf = (s) => (zoomOf(s) ? 334 : 274);
+
+  // What is drawn eases toward the settings.
+  const D = { pp: 0, dp: 0, dash: 0, red: 0, lim: 0, two: 0, load: 0, brk: 0, H: 274 };
+  const EPS = { pp: 0.05, dp: 0.05, dash: 0.003, red: 0.003, lim: 0.05, two: 0.003, load: 0.003, brk: 0.003, H: 0.2 };
+  function targets() {
+    const s = nowS(), m = meterOf(s), k = scaleK(s, m);
+    return {
+      pp: m.ol ? 0 : m.pp * k, dp: m.ol ? 0 : m.dp * k,
+      dash: !m.ol && !m.promised ? 1 : 0, red: crossing(s, m) ? 1 : 0,
+      lim: s.mode === 'ir' ? K.clamp((IR.limit - m.R) * k, -HW - 30, HW + 30) : -HW - 30,
+      two: s.twoOn ? 1 : 0, load: s.load ? 1 : 0, brk: s.brk ? 1 : 0,
+      H: heightOf(s) + (s.two ? 54 * (s.twoOn ? 1 : 0) : 0),
+    };
+  }
+  function approach(dt) {
+    const t = targets(), a = 1 - Math.exp(-dt * 6);
+    Object.keys(EPS).forEach((k) => { D[k] += (t[k] - D[k]) * a; if (Math.abs(t[k] - D[k]) < EPS[k]) D[k] = t[k]; });
+  }
+  function settled() { const t = targets(); return Object.keys(EPS).every((k) => D[k] === t[k]); }
+  function snapDisp() { Object.assign(D, targets()); }
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = nb(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const TASKS = STEPS.map((d) => { const p = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(p, d.show ? d.text : d.task); el('tasks').appendChild(p); return p; });
+  const WHYS = STEPS.map((d) => { const w = K.el('div', { class: 'note why' }); write(w, d.show ? '' : d.why); w.hidden = true; el('whys').appendChild(w); return w; });
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const CTL = {
+    range: K.choice({ id: 'range', label: 'Range', options: [6, 60, 600].map((v) => ({ value: v, label: RANGES[v].name })), value: 600, into: '#controls' }),
+    rdg: K.control({ id: 'rdg', label: 'Reading', min: 2, max: 600, log: true, value: 440, unit: 'V', into: '#controls' }),
+    more: K.toggle({ id: 'more', label: 'More digits', value: false, into: '#controls' }),
+    cal: K.toggle({ id: 'cal', label: 'Within calibration', value: true, into: '#controls' }),
+    temp: K.toggle({ id: 'temp', label: 'Within temperature', value: true, into: '#controls' }),
+    mr: K.control({ id: 'mr', label: 'Tester reading', min: 1, max: 3, step: 0.01, value: 2, unit: 'MΩ', into: '#controls' }),
+  };
+
+  const fmtPart = (v) => { if (typeof v !== 'number') return String(v); const m = meterOf(nowS()); return partT(v, m); };
+  const rP = K.readout({ id: 'pctPart', label: 'Percentage part', fmt: fmtPart, into: '#outs' });
+  const rD = K.readout({ id: 'digitsPart', label: 'Digits part', fmt: fmtPart, into: '#outs' });
+  const rW = K.readout({ id: 'windowShare', label: 'Window, % of reading', unit: '%', decimals: 2, into: '#outs' });
+  const RO_ = { pctPart: rP, digitsPart: rD, windowShare: rW };
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.label, unit: d.unit, answer: d.answer, decimals: d.decimals, tolerance: d.tolerance, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; Rs = 0; }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); Rs = 0; }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1; else Rs = 0;
+  } });
+  const checkBtnEl = () => el('acts').firstElementChild;
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    anim.pause(); T = 0; tEnd = d.dur; nextEv = 0; demoLive = true; touched = false; nB = 0; bT = [];
+    resetControls(d); snapDisp();
+  } });
+  const repBtn = K.button({ label: 'Repeat', secondary: true, into: '#replay', press: () => {
+    if (finished || at() !== REP_I) return;
+    if (nB >= REPS.length) { nB = 0; bT = []; }
+    demoLive = false; tEnd = Math.min(tEnd, T); touched = true;
+    addBead(quiet());
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    if (!finished) return;
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs every demonstration and change =================
+  const anim = K.anim({ button: false, label: 'The window', step: (dt) => {
+    if (finished) return false;
+    dt = Math.min(dt, 0.1);
+    T += dt; Rs += dt;
+    Object.keys(FADE).forEach((k) => { FADE[k].t += dt; });
+    runScript();
+    approach(dt);
+    render(at());
+    return busy();
+  } });
+  const FADE = {};
+  const fading = () => Object.keys(FADE).some((k) => FADE[k].from != null && FADE[k].t < 0.45);
+  const beadsMoving = () => nB > 0 && T - bT[nB - 1] < 0.5;
+  const workA = () => (nB < REPS.length ? 0 : quiet() ? 1 : K.arrive(T, bT[REPS.length - 1] + 0.25, 0.6));
+  const busy = () => T < tEnd || Rs < 0.7 || !settled() || fading() || beadsMoving() || (STEPS[at()].beads && nB === REPS.length && workA() < 1);
+  function kick() {
+    if (quiet()) { finishDemo(); snapDisp(); Rs = Math.max(Rs, 1); Object.keys(FADE).forEach((k) => { FADE[k].t = 9; }); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  function addBead(now) {
+    if (nB >= REPS.length) return;
+    bT[nB] = now ? -99 : T;
+    nB += 1;
+    K.refresh();
+  }
+  function resetControls(d) {
+    const c = Object.assign({}, DEF, d.cfg);
+    CTLK.forEach((k) => CTL[k].set(c[k], true));
+    lastSig = sigOf(K.params());
+  }
+  const sigOf = (p) => { const fr = STEPS[at()].free || []; return CTLK.filter((k) => fr.indexOf(k) >= 0).map((k) => k + '=' + p[k]).join('|'); };
+  function rampAt(r, t) {
+    const e = K.ease(K.clamp((t - r[0]) / (r[1] - r[0]), 0, 1));
+    return r[5] ? r[3] * Math.pow(r[4] / r[3], e) : K.lerp(r[3], r[4], e);
+  }
+  function runScript() {
+    const d = STEPS[at()];
+    if (!demoLive) return;
+    let moved = false;
+    if (d.script) while (nextEv < d.script.length && T >= d.script[nextEv][0]) {
+      const e = d.script[nextEv++];
+      if (e[1] === 'bead') { if (nB < REPS.length) { bT[nB] = T; nB += 1; moved = true; } }
+      else { CTL[e[1]].set(e[2], true); moved = true; }
+    }
+    if (d.ramp && T >= d.ramp[0]) {
+      const r = d.ramp, before = CTL[r[2]].get();
+      CTL[r[2]].set(rampAt(r, T), true);
+      if (CTL[r[2]].get() !== before) moved = true;
+    }
+    if (moved) { lastSig = sigOf(K.params()); K.refresh(); }
+  }
+  // Jump to the end of the demonstration (reduced motion, the self-test, the read-through's still).
+  function finishDemo() {
+    const d = STEPS[at()];
+    T = Math.max(T, tEnd); Rs = Math.max(Rs, 1);
+    const live = demoLive;
+    demoLive = false;
+    if (!live) return;
+    let moved = false;
+    if (d.script) while (nextEv < d.script.length) {
+      const e = d.script[nextEv++];
+      if (e[1] === 'bead') { if (nB < REPS.length) { bT[nB] = -99; nB += 1; } }
+      else CTL[e[1]].set(e[2], true);
+      moved = true;
+    }
+    if (d.ramp) { CTL[d.ramp[2]].set(d.ramp[4], true); moved = true; }
+    if (d.beads) bT = bT.map(() => -99);
+    if (moved) { lastSig = sigOf(K.params()); K.refresh(); }
+  }
+  // Dan's own move on a screen with controls ends its demonstration.
+  function noticeUser(p) {
+    const sg = sigOf(p);
+    if (sg === lastSig) return;
+    lastSig = sg;
+    const d = STEPS[at()];
+    if (!d.show || !d.free) return;
+    demoLive = false; tEnd = Math.min(tEnd, T); touched = true;
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    anim.pause(); T = 0; Rs = 1; nextEv = 0; demoLive = !!d.show; touched = false; tEnd = d.show ? d.dur : 0;
+    nB = 0; bT = [];
+    enter('stepbox');
+    resetControls(d);
+    snapDisp();
+    noFade = true;
+    K.refresh();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill(over) {
+    const d = STEPS[at()];
+    anim.pause();
+    resetControls(d);
+    nextEv = 0; demoLive = true; T = 0; tEnd = d.dur || 0; nB = 0; bT = [];
+    finishDemo();
+    if (over) { Object.keys(over).forEach((k) => CTL[k].set(over[k], true)); lastSig = sigOf(K.params()); }
+    snapDisp(); Rs = Math.max(Rs, 1); noFade = true;
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+  // A build-up on screens that open the picture: the percentage part, then the digits, then labels.
+  function growth(d) {
+    if (!d.build || !demoLive || quiet()) return { p: 1, dd: 1, l: 1 };
+    return { p: K.ease(K.clamp((T - 0.5) / 0.8, 0, 1)), dd: K.ease(K.clamp((T - 1.4) / 0.8, 0, 1)), l: K.arrive(T, 2.3, 0.6) };
+  }
+
+  // ================= drawing =================
+  const svg = el('sv');
+  const gB = K.svg('g', {}), gM = K.svg('g', {}), gT = K.svg('g', {}), gG = K.svg('g', {});
+  svg.appendChild(gB); svg.appendChild(gM); svg.appendChild(gT); svg.appendChild(gG);
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function add(parent, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }
+  let vbH = 0;
+  function setVB(h) { if (h !== vbH) { vbH = h; svg.setAttribute('viewBox', '0 0 340 ' + h); } }
+  const TW = {};
+  function textW(text, cls) {
+    const k = cls + '|' + text;
+    if (TW[k]) return TW[k];
+    let w = 0;
+    try { const n = add(gT, 'text', { class: cls, x: 0, y: -40 }, text); w = n.getComputedTextLength(); n.remove(); } catch (e) { w = 0; }
+    if (w > 0) TW[k] = Math.ceil(w);
+    return w > 0 ? TW[k] : Math.ceil(text.length * 7.2);
+  }
+  function txt(g, x, y, text, cls, anchor, op) {
+    const a = { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' };
+    if (op != null && op < 1) a.opacity = Math.max(0, op).toFixed(3);
+    return add(g, 'text', a, text);
+  }
+  // A text that crossfades when it changes (the display, the card, the labels).
+  function xt(g, key, x, y, text, cls, anchor, op) {
+    let f = FADE[key];
+    if (!f) f = FADE[key] = { to: text, cls: cls, from: null, fcls: null, t: 9 };
+    if (f.to !== text || f.cls !== cls) { f.from = f.to; f.fcls = f.cls; f.to = text; f.cls = cls; f.t = quiet() || noFade ? 9 : 0; }
+    const o = op == null ? 1 : op, e = f.from == null ? 1 : K.ease(K.clamp(f.t / 0.45, 0, 1));
+    if (e < 1) txt(g, x, y, f.from, f.fcls, anchor, o * (1 - e));
+    txt(g, x, y, text, cls, anchor, o * e);
+  }
+
+  // The reading is moved by dragging along the line: a drag slides it up or down its range.
+  let dragAt = null;
+  function vbX(ev) { try { const m = svg.getScreenCTM(); return new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()).x; } catch (e) { return CX; } }
+  const grabV = add(gG, 'rect', { class: 'grab', x: L0, y: LY - 24, width: L1 - L0, height: 46 });
+  const grabM = add(gG, 'rect', { class: 'grab', x: L0, y: LY - 24, width: L1 - L0, height: 46 });
+  grabV.addEventListener('pointerdown', (ev) => { dragAt = { x: vbX(ev), v: CTL.rdg.get() }; });
+  grabM.addEventListener('pointerdown', (ev) => { dragAt = { x: vbX(ev), v: CTL.mr.get() }; });
+  K.drag(grabV, { control: 'rdg', toValue: (x) => { const s0 = dragAt || { x: CX, v: CTL.rdg.get() }; return K.clamp(s0.v * Math.pow(LOW, (x - s0.x) / (L1 - L0)), 2, 600); } });
+  K.drag(grabM, { control: 'mr', toValue: (x) => { const s0 = dragAt || { x: CX, v: CTL.mr.get() }; return K.clamp(s0.v + 2 * (x - s0.x) / (L1 - L0), 1, 3); } });
+
+  function drawMeter(s, m) {
+    add(gB, 'rect', { class: 'body', x: 8, y: 6, width: 324, height: 68, rx: 10 });
+    add(gB, 'rect', { class: 'scr', x: 18, y: 14, width: 196, height: 52, rx: 6 });
+    xt(gT, 'lcd', 166, 52, dispText(m), 'lcd', 'end');
+    xt(gT, 'lcdu', 172, 52, m.unit, 'lcdu');
+    const rng = s.mode === 'ir' ? 'Tester' : s.mode === 'a' ? 'Current' : RANGES[s.range].name + ' range';
+    xt(gT, 'rng', 226, 34, rng, 'lb');
+    xt(gT, 'stp', 226, 56, 'step ' + stepT(m), 'mt');
+  }
+  function drawCard(s, m) {
+    add(gB, 'rect', { class: 'card', x: 8, y: 82, width: 324, height: 72, rx: 8 });
+    txt(gT, 20, 104, 'SPEC CARD', 'tl');
+    const spec = '±(' + m.pct + '% + ' + m.dig + ')';
+    xt(gT, 'spec', 112, 104, spec, 'spec');
+    let cond = 'for 1 year after calibration, at 18 to 28 °C', cc = 'mt';
+    if (s.mode === 'ir') cond = 'an insulation tester';
+    if (s.mode === 'a') { cond = s.wave ? 'an average-responding meter' : 'holds for a sine wave only'; cc = s.wave ? 'mt' : 'wt'; }
+    xt(gT, 'cond', 20, 124, cond, cc);
+    xt(gT, 'chip1', 20, 145, s.cal ? 'Within calibration' : 'Outside calibration', s.cal ? 'lb' : 'wt');
+    xt(gT, 'chip2', 176, 145, s.temp ? 'Within temperature' : 'Outside temperature', s.temp ? 'lb' : 'wt');
+  }
+  // One number line: the dot, the window round it in two parts, and the window's edges.
+  function row(s, m, Y, o) {
+    const a = o.alpha == null ? 1 : o.alpha;
+    const G = add(gM, 'g', a < 1 ? { opacity: a.toFixed(3) } : {}), Tg = add(gT, 'g', a < 1 ? { opacity: a.toFixed(3) } : {});
+    const sp = zoomOf(s) ? '1%' : '12%';
+    add(G, 'line', { class: 'axis', x1: L0, y1: Y, x2: L1, y2: Y });
+    [L0, L1].forEach((x) => add(G, 'line', { class: 'tick', x1: x, y1: Y - 6, x2: x, y2: Y + 6 }));
+    txt(Tg, L0 - 5, Y + 4.5, '−' + sp, 'mt', 'end');
+    txt(Tg, L1 + 5, Y + 4.5, '+' + sp, 'mt');
+    if (o.name) txt(Tg, 4, Y - 14, o.name, 'lb');
+    if (m.ol) { txt(Tg, CX, Y - 14, 'OL, above the top of this range', 'lb', 'middle'); return; }
+    const pp = Math.max(0, o.pp), dp = Math.max(0, o.dp), dash = o.dash || 0, red = o.red || 0;
+    const xL = CX - pp - dp, xR = CX + pp + dp;
+    if (1 - dash > 0.01) {
+      [[0, 1 - red], [1, red]].forEach((q) => {
+        if (q[1] <= 0.01) return;
+        const g = add(G, 'g', { opacity: ((1 - dash) * q[1]).toFixed(3) });
+        add(g, 'rect', { class: q[0] ? 'dpR' : 'dp', x: r1(xL), y: Y - 7, width: r1(dp), height: 14 });
+        add(g, 'rect', { class: q[0] ? 'dpR' : 'dp', x: r1(CX + pp), y: Y - 7, width: r1(dp), height: 14 });
+        add(g, 'rect', { class: q[0] ? 'ppR' : 'pp', x: r1(CX - pp), y: Y - 7, width: r1(2 * pp), height: 14 });
+      });
+    }
+    if (dash > 0.01) {
+      const g = add(G, 'g', { opacity: dash.toFixed(3) });
+      add(g, 'rect', { class: 'dash', x: r1(xL), y: Y - 7, width: r1(xR - xL), height: 14 });
+      add(g, 'line', { class: 'dash', x1: r1(CX - pp), y1: Y - 7, x2: r1(CX - pp), y2: Y + 7 });
+      add(g, 'line', { class: 'dash', x1: r1(CX + pp), y1: Y - 7, x2: r1(CX + pp), y2: Y + 7 });
+    }
+    add(G, 'circle', { class: 'dot', cx: CX, cy: Y, r: 2.8 });
+    const ea = (1 - dash) * (o.la == null ? 1 : o.la);
+    if (ea <= 0.02) return;
+    const lt = o.hide ? '?' : edgeT(m.lo, m), rt = o.hide ? '?' : edgeT(m.hi, m);
+    const wl = textW(lt, 'lb'), wr = textW(rt, 'lb'), narrow = xR - xL < 70;
+    let lx = xL - 3, la = 'end', rx = xR + 3, ra = 'start';
+    if (lx - wl < 4) { lx = xL + 3; la = 'start'; }
+    if (rx + wr > 336) { rx = xR - 3; ra = 'end'; }
+    const g = add(Tg, 'g', ea < 1 ? { opacity: ea.toFixed(3) } : {});
+    txt(g, lx, Y - 14, lt, 'lb', la);
+    txt(g, rx, narrow ? Y + 24 : Y - 14, rt, 'lb', ra);
+  }
+  function drawLimit(s, m, la) {
+    const lx = CX + D.lim, g = add(gT, 'g', la < 1 ? { opacity: la.toFixed(3) } : {});
+    const lab = '1 MΩ minimum', w = textW(lab, 'lb');
+    if (lx >= L0 && lx <= L1) {
+      add(g, 'line', { class: 'lim', x1: r1(lx), y1: LY - 11, x2: r1(lx), y2: LY + 13 });
+      txt(g, K.clamp(lx, 6 + w / 2, 334 - w / 2), LY + 28, lab, 'lb', 'middle');
+    } else {
+      add(g, 'path', { class: 'limH', d: 'M44 ' + (LY + 24) + 'l10 -6v12z' });
+      txt(g, 58, LY + 28, lab, 'lb');
+    }
+    const cr = crossing(s, m);
+    xt(g, 'pass', CX, LY - 32, cr ? 'neither pass nor fail shown' : 'pass shown', cr ? 'wt' : 'lb', 'middle');
+  }
+  function drawDivider(s, m) {
+    const k = scaleK(s, m), x = CX + (MID0 - m.R) * k, xR = CX + D.pp + D.dp;
+    add(gM, 'line', { class: 'ref', x1: r1(x), y1: LY - 6, x2: r1(x), y2: LY - 27 });
+    add(gM, 'circle', { class: 'refD', cx: r1(x), cy: LY, r: 4 });
+    if (D.load > 0.01) {
+      const tip = xR + 3, e = K.ease(D.load), x0 = x - 6, x1 = K.lerp(x0, tip + 8, e);
+      const g = add(gM, 'g', D.load < 1 ? { opacity: D.load.toFixed(3) } : {});
+      add(g, 'line', { class: 'arw', x1: r1(x0), y1: LY, x2: r1(x1), y2: LY });
+      if (e > 0.98) add(g, 'path', { class: 'arwH', d: 'M' + r1(tip) + ' ' + LY + 'l10 -6v12z' });
+    }
+    // The label sits centred over its own marker, clear of the window's edge labels.
+    const refA = '12.0 V with no meter', refB = 'loading pulls 12.0 V down', rw = Math.max(textW(refA, 'lb'), textW(refB, 'lb'));
+    xt(gT, 'ref', K.clamp(x, 6 + rw / 2, 334 - rw / 2), LY - 32, s.load ? refB : refA, 'lb', 'middle');
+  }
+  function drawBeads(s, m) {
+    for (let k = 0; k < nB; k++) {
+      const p = quiet() || bT[k] < -50 ? 1 : K.ease(K.clamp((T - bT[k]) / 0.45, 0, 1));
+      const y = K.lerp(LY, LY + 14 + 9 * REPROW[k], p), op = quiet() || bT[k] < -50 ? 1 : K.arrive(T, bT[k], 0.3);
+      const c = add(gM, 'circle', { class: 'bead', cx: r1(REPX[k]), cy: r1(y), r: 3.5 });
+      if (op < 1) c.setAttribute('opacity', op.toFixed(3));
+    }
+    if (nB) txt(gT, Math.min.apply(null, REPX) - 8, LY + 24, 'repeats', 'mt', 'end');
+  }
+  function bracket(Bv, m, s, a) {
+    if (a <= 0.01) return;
+    const k = scaleK(s, m), w = Bv * k * K.ease(a), y = LY - 32;
+    const g = add(gM, 'g', a < 1 ? { opacity: a.toFixed(3) } : {});
+    add(g, 'path', { class: 'brk', d: 'M' + r1(CX - w) + ' ' + (y + 4) + 'v-8M' + r1(CX - w) + ' ' + y + 'H' + r1(CX + w) + 'M' + r1(CX + w) + ' ' + (y + 4) + 'v-8' });
+    txt(gT, CX, y - 10, 'cautious bracket', 'lb', 'middle', a);
+  }
+  function drawWorking(s, m, i) {
+    if (s.rep) {
+      const a = workA();
+      if (a <= 0.01) return;
+      const sd = sdev(REPS), sc = 2 * sd / Math.sqrt(REPS.length), W2 = +m.win.toFixed(2), S2 = +sc.toFixed(2);
+      bracket(m.win + sc, m, s, a);
+      txt(gT, CX, 282, 'Scatter\'s part = 2 × ' + sd.toFixed(2) + ' ÷ √' + REPS.length + ' = ' + S2.toFixed(2) + ' V', 'lb', 'middle', a);
+      txt(gT, CX, 300, 'Bracket = ' + W2.toFixed(2) + ' + ' + S2.toFixed(2) + ' = ±' + (W2 + S2).toFixed(2) + ' V', 'lb', 'middle', a);
+      return;
+    }
+    const sc = 2 * CELL.sd / Math.sqrt(CELL.n), W3 = +m.win.toFixed(3), S3 = +sc.toFixed(3), shown = s.brk;
+    bracket(m.win + sc, m, s, D.brk);
+    xt(gT, 'w1', CX, 282, shown ? 'Scatter\'s part = 2 × ' + CELL.sd.toFixed(3) + ' ÷ √' + CELL.n + ' = ' + S3.toFixed(3) + ' V' : CELL.n + ' readings, standard deviation ' + CELL.sd.toFixed(3) + ' V', 'lb', 'middle');
+    xt(gT, 'w2', CX, 300, shown ? 'Bracket = ' + W3.toFixed(3) + ' + ' + S3.toFixed(3) + ' = ±' + (W3 + S3).toFixed(3) + ' V' : 'Cautious bracket = ?', 'lb', 'middle');
+  }
+  function drawKey(y) {
+    add(gM, 'rect', { class: 'pp', x: 20, y: y - 10, width: 14, height: 10 });
+    txt(gT, 40, y, 'Percentage part', 'mt');
+    add(gM, 'rect', { class: 'dp', x: 152, y: y - 10, width: 14, height: 10 });
+    txt(gT, 172, y, 'Digits part', 'mt');
+    add(gM, 'circle', { class: 'dot', cx: 262, cy: y - 5, r: 3.6 });
+    txt(gT, 272, y, 'Reading', 'mt');
+  }
+  function draw(s, i) {
+    const d = STEPS[i], m = meterOf(s), g = growth(d);
+    setVB(Math.round(D.H));
+    drawMeter(s, m);
+    drawCard(s, m);
+    row(s, m, LY, { pp: D.pp * g.p, dp: D.dp * g.dd, dash: D.dash, red: D.red, la: g.l, hide: hid(i, 'edges'), name: s.two ? 'Meter A' : '' });
+    if (s.mode === 'ir') drawLimit(s, m, g.l);
+    if (s.div) drawDivider(s, m);
+    if (s.two && D.two > 0.01) {
+      const mb = meterOf(Object.assign({}, s, { more: true })), kb = scaleK(s, mb);
+      row(s, mb, LY + 56, { pp: mb.pp * kb, dp: mb.dp * kb, alpha: D.two, name: 'Meter B' });
+    }
+    if (s.rep) drawBeads(s, m);
+    if (zoomOf(s)) { txt(gT, CX, 258, 'zoomed to 1% either side', 'mt', 'middle'); drawWorking(s, m, i); }
+    if (!m.ol && D.dash > 0.01) txt(gT, CX, LY - 32, 'not promised by the maker', 'wt', 'middle', D.dash);
+    drawKey(zoomOf(s) ? 324 : 264 + 54 * D.two);
+    const hide = hid(i, 'edges');
+    svg.setAttribute('aria-label', 'A meter showing ' + dispText(m) + ' ' + m.unit + (m.ol ? ', above its range' : '') + '. ' +
+      (m.ol ? '' : !m.promised ? 'Its window is dashed, because the maker promises none here.' : hide ? 'Its window is drawn round the dot.' : 'Its window runs from ' + edgeT(m.lo, m) + ' to ' + edgeT(m.hi, m) + '.') +
+      (s.mode === 'ir' && !hide ? (crossing(s, m) ? ' It crosses the 1 MΩ minimum.' : ' It sits above the 1 MΩ minimum.') : ''));
+  }
+
+  // ================= the sentence under the picture =================
+  function sayNow(s, key) {
+    const m = meterOf(s), R = dispText(m) + ' ' + m.unit, W = '±' + sig(m.win) + ' ' + m.unit, Sh = m.share.toFixed(2) + '%';
+    const P = partT(m.pp, m), Dg = partT(m.dp, m), lo = edgeT(m.lo, m), hi = edgeT(m.hi, m);
+    if (m.ol) return 'The reading is above the top of the ' + RANGES[s.range].name + ' range, so the display shows OL. A higher range holds it.';
+    if (key === 'rep') {
+      if (!nB) return 'No repeats yet. Each press of Repeat drops one reading under the dot.';
+      if (nB === 1) return 'One reading shows no scatter yet. It takes two or more.';
+      if (nB < REPS.length) return 'These ' + nB + ' readings scatter round the 24.00 V reading. Ten make the example set.';
+      const sd = sdev(REPS), sc = 2 * sd / Math.sqrt(REPS.length);
+      return 'The ten readings scatter with a standard deviation of ' + sd.toFixed(2) + ' V. Their scatter adds ' + sc.toFixed(2) + ' V to the ' + m.win.toFixed(2) + ' V window, so the cautious bracket is ±' + (+m.win.toFixed(2) + +sc.toFixed(2)).toFixed(2) + ' V.';
+    }
+    if (key === 'cell') {
+      const sc = 2 * CELL.sd / Math.sqrt(CELL.n);
+      return 'The window is ' + P + ' + ' + Dg + ' = ±' + m.win.toFixed(3) + ' V. The scatter\'s part, 2 × ' + CELL.sd.toFixed(3) + ' ÷ ' + Math.sqrt(CELL.n) + ' = ' + sc.toFixed(3) + ' V, takes the cautious bracket to ±' + (m.win + sc).toFixed(3) + ' V.';
+    }
+    if (key === 'ir') return crossing(s, m)
+      ? 'The window runs from ' + lo + ' to ' + hi + ' and crosses the 1 MΩ line. The true value could be on either side, so neither a pass nor a fail is shown.'
+      : 'The whole window, ' + lo + ' to ' + hi + ', sits above the 1 MΩ minimum. So a pass is shown.';
+    if (key === 'cond' || !m.promised) {
+      if (s.mode === 'a') return 'This meter\'s ' + W + ' holds for a sine only. The charger\'s current is not a sine, so the maker promises nothing here.';
+      if (s.cal && s.temp) return 'Within its calibration period and temperatures, the maker promises ' + W + ' round the ' + R + ' reading.';
+      if (!s.cal && !s.temp) return 'Past its calibration period and outside its temperatures, the maker promises no window at all.';
+      if (!s.cal) return 'Past its calibration period, the maker promises no window. The reading may still be close, but nobody can say how close.';
+      return 'Outside its temperatures, the window is wider than the card says. So the card\'s figure no longer holds.';
+    }
+    if (key === 'more') return 'The display shows ' + R + ' in steps of ' + stepT(m) + '. The card says ±(0.5% + ' + m.dig + '), so the window is ' + W + '.';
+    if (key === 'two') {
+      const mb = meterOf(Object.assign({}, s, { more: true }));
+      return 'Meter A\'s window and meter B\'s window are both ±' + sig(m.win) + ' V. B\'s extra digit shows changes far smaller than that.';
+    }
+    if (key === 'amp') return 'This meter\'s ' + W + ' holds for a sine only.';
+    if (key === 'div') return 'With no meter the middle sits at ' + MID0.toFixed(1) + ' V. The meter\'s 10 MΩ beside the lower 1 MΩ makes ' + RLO.toFixed(3) + ' MΩ, and pulls the middle down to ' + R + '.';
+    if (key === 'sum') return 'At ' + R + ' the window is ' + P + ' + ' + Dg + ' = ' + W + '. It runs from ' + lo + ' to ' + hi + '.';
+    if (key === 'sumpc') return 'At ' + R + ' the window is ' + P + ' + ' + Dg + ' = ' + W + '. That is ' + Sh + ' of the reading, almost all of it digits.';
+    if (key === 'sum60') return 'At ' + R + ' the window is ' + P + ' + ' + Dg + ' = ' + W + '. On the 600.0 V range it was ±' + sig(meterOf(Object.assign({}, s, { range: 600 })).win) + ' V.';
+    const lead = 'At ' + R + ' the window is ' + W + ', ' + Sh + ' of the reading. ';
+    if (m.share >= 9) return lead + 'Of that, ' + Dg + ' is the fixed digits part, so nearly all of it is digits.';
+    if (m.pp >= 5 * m.dp) return lead + 'The percentage part, ' + P + ', is most of it.';
+    if (m.pp >= 1.5 * m.dp) return lead + 'The percentage part, ' + P + ', is the bigger share.';
+    if (m.dp >= 1.5 * m.pp) return lead + 'The fixed digits part, ' + Dg + ', is now the bigger share.';
+    return lead + 'The two parts are close in size, ' + P + ' and ' + Dg + '.';
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i, s) {
+    const d = STEPS[i], st = S[i], sol = solved(st), fr = d.free || [], m = meterOf(s);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((t, k) => { t.hidden = k !== i; });
+    CTLK.forEach((k) => { CTL[k].el.hidden = fr.indexOf(k) < 0; });
+    el('controls').hidden = finished || !CTLK.some((k) => fr.indexOf(k) >= 0);
+    grabV.setAttribute('display', !finished && fr.indexOf('rdg') >= 0 ? 'inline' : 'none');
+    grabM.setAttribute('display', !finished && fr.indexOf('mr') >= 0 ? 'inline' : 'none');
+    replayBtn.el.hidden = !d.show || finished || REDUCE || !(d.script || d.ramp || d.build || d.beads);
+    repBtn.el.hidden = finished || i !== REP_I;
+    el('replay').hidden = replayBtn.el.hidden && repBtn.el.hidden;
+    // On a show screen the line keeps its place from the start and fades in at Dan's first touch.
+    const say = el('say'), sayOn = d.show ? touched : sol, sayText = nb(d.show || sayOn ? sayNow(s, d.say) : '');
+    if (say.textContent !== sayText) say.textContent = sayText;
+    say.hidden = !sayText; say.classList.toggle('veil', !sayOn);
+    if (sayOn) say.removeAttribute('aria-hidden'); else say.setAttribute('aria-hidden', 'true');
+    // The readouts: "?" while a puzzle asks for them, a dash where the maker promises nothing.
+    const ok = m.promised;
+    rP.set(hid(i, 'pctPart') ? '?' : ok ? m.pp : '—');
+    rD.set(hid(i, 'digitsPart') ? '?' : ok ? m.dp : '—');
+    rW.set(hid(i, 'windowShare') ? '?' : ok ? m.share : '—');
+    Object.keys(RO_).forEach((k) => {
+      const a = !d.show && sol && d.hide && d.hide.indexOf(k) >= 0 && !quiet() ? K.arrive(Rs, 0, 0.6) : 1;
+      K.fade(RO_[k].el, a, 0);
+    });
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, nb(opts[k]));
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtnEl().hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    WHYS.forEach((w, k) => { w.hidden = k !== i || !!STEPS[k].show || !S[k].why; });
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) {
+    const s = nowS();
+    layout(i, s);
+    if (finished) return;
+    gB.textContent = ''; gM.textContent = ''; gT.textContent = '';
+    draw(s, i);
+  }
+
+  // The pure model: the screen and its settings -> the window's two parts and its share of the
+  // reading, or a dash where the reading is over the range or the maker promises nothing.
+  K.model((p) => {
+    const m = meterOf(stateOf(p)), ok = m.promised;
+    return { pctPart: ok ? m.pp : '—', digitsPart: ok ? m.dp : '—', windowShare: ok ? m.share : '—' };
+  });
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); return; }
+    noticeUser(p);
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    kick();
+    render(i);
+    noFade = false;
+  });
+
+  // ================= known answers, worked out by hand =================
+  const atS = (i, o) => K.at(Object.assign({ step: i }, o || {}));
+  const mv = (o) => meterOf(Object.assign({}, DEF, o));
+  K.check('On the 600.0 V range at 440.0 V the window is 2.2 V + 0.2 V = ±2.4 V, from 437.6 V to 442.4 V, 0.55% of the reading', () => {
+    const o = atS(0), m = mv({});
+    return K.near(o.pctPart, 2.2, 1e-9) && K.near(o.digitsPart, 0.2, 1e-9) && K.near(m.win, 2.4, 1e-9) &&
+      edgeT(m.lo, m) === '437.6 V' && edgeT(m.hi, m) === '442.4 V' && o.windowShare.toFixed(2) === '0.55';
+  });
+  K.check('Accuracy is specified as ±(percent of reading + number of digits)', () =>
+    [[600, 440], [600, 2], [60, 24], [6, 2]].every((c) => { const m = mv({ range: c[0], rdg: c[1] }); return K.near(m.win, PCT / 100 * m.R + DIG * RANGES[c[0]].step, 1e-12); }), { source: SRC1 });
+  K.check('Down the 600.0 V range the window\'s share rises at every reading while the digits part stays 0.2 V', () => {
+    const v = [600, 440, 230, 100, 24, 5, 2].map((r) => atS(2, { rdg: r }));
+    return v.every((o, k) => K.near(o.digitsPart, 0.2, 1e-12) && (k === 0 || o.windowShare > v[k - 1].windowShare));
+  });
+  K.check('At 24.0 V the window is ±0.32 V, 1.3% of the reading; at 2.0 V it is ±0.21 V, 10.5%, 21 times the percentage part alone', () => {
+    const a = mv({ rdg: 24 }), b = mv({ rdg: 2 });
+    return K.near(a.win, 0.32, 1e-9) && a.share.toFixed(1) === '1.3' && K.near(b.win, 0.21, 1e-9) && K.near(b.share, 10.5, 1e-9) && Math.round(b.win / b.pp) === 21;
+  });
+  K.check('At the bottom of every range, a three-hundredth of its top, the window is the same 10.5% of the reading', () =>
+    [600, 60, 6].every((r) => K.near(mv({ range: r, rdg: r / LOW }).share, 10.5, 1e-9)));
+  K.check('On the 6.000 V range 2.000 V has a window of ±0.012 V, 0.6% of the reading; above 6 V the display shows OL', () => {
+    const o = atS(4, { range: 6, rdg: 2 }), m = mv({ range: 6, rdg: 2 }), ol = mv({ range: 6, rdg: 24 });
+    return K.near(m.win, 0.012, 1e-9) && K.near(o.windowShare, 0.6, 1e-9) && ol.ol && atS(4, { range: 6, rdg: 24 }).pctPart === '—' && dispText(ol) === 'OL';
+  });
+  K.check('If the accuracy is worse than the resolution, a finer resolution has no effect on the accuracy', () => {
+    const a = mv({ range: 60, rdg: 24.003 }), b = mv({ range: 60, rdg: 24.003, more: true });
+    return dispText(a) === '24.00' && dispText(b) === '24.003' && K.near(a.win, 0.14, 1e-9) && K.near(b.win, a.win, 1e-4) && b.dig === 20 && K.near(b.dp, a.dp, 1e-12);
+  }, { source: SRC2 });
+  K.check('With either condition off the readouts show a dash; with both on the window is promised', () =>
+    atS(8, { cal: false }).pctPart === '—' && atS(8, { temp: false }).windowShare === '—' && typeof atS(8, { cal: true, temp: true }).windowShare === 'number' && atS(9).digitsPart === '—');
+  K.check('The tester: 2.00 MΩ gives 1.87 to 2.13 MΩ, all above 1 MΩ; 1.05 MΩ gives 0.97 to 1.13 MΩ, across it', () => {
+    const a = mv({ mode: 'ir', mr: 2 }), b = mv({ mode: 'ir', mr: 1.05 });
+    return K.near(a.win, 0.13, 1e-9) && edgeT(a.lo, a) === '1.87 MΩ' && edgeT(a.hi, a) === '2.13 MΩ' && !crossing({ mode: 'ir' }, a) &&
+      K.near(b.win, 0.0825, 1e-9) && edgeT(b.lo, b) === '0.97 MΩ' && edgeT(b.hi, b) === '1.13 MΩ' && crossing({ mode: 'ir' }, b);
+  });
+  K.check('The ten repeats: mean 24.00 V, standard deviation 0.05 V; 2 × 0.05 ÷ √10 = 0.03 V, and with the ±0.14 V window the bracket is ±0.17 V, 23.83 V to 24.17 V', () => {
+    const sd = sdev(REPS), sc = 2 * sd / Math.sqrt(10), w = mv({ range: 60, rdg: 24 }).win, B = +w.toFixed(2) + +sc.toFixed(2);
+    return REPS.length === 10 && K.near(mean(REPS), 24, 1e-9) && sd.toFixed(2) === '0.05' && sc.toFixed(2) === '0.03' && B.toFixed(2) === '0.17' &&
+      (24 - B).toFixed(2) === '23.83' && (24 + B).toFixed(2) === '24.17' && Math.min.apply(null, REPS) === 23.92 && Math.max.apply(null, REPS) === 24.08;
+  });
+  K.check('The meter\'s 10 MΩ beside the lower 1 MΩ makes 0.909 MΩ, so the middle reads 11.43 V; its window, 11.35 V to 11.51 V, leaves out the 12.0 V', () => {
+    const m = mv({ range: 60, rdg: MID });
+    return RLO.toFixed(3) === '0.909' && dispText(m) === '11.43' && edgeT(m.lo, m) === '11.35 V' && edgeT(m.hi, m) === '11.51 V' && MID0 > m.hi && MID0.toFixed(1) === '12.0';
+  });
+  K.check('Average-responding meters give correct readings for pure sine waves only', () => {
+    const m = mv({ mode: 'a' }), off = mv({ mode: 'a', wave: false });
+    return K.near(m.win, 0.6, 1e-9) && edgeT(m.lo, m) === '29.4 A' && edgeT(m.hi, m) === '30.6 A' && !off.promised && STEPS[14].post.wave === false && STEPS[14].want === OPT15[1];
+  }, { source: SRC3 });
+  K.check('The typed answers come from the rule (1.35 V, 4.5%, 0.14 V, 0.016 V), and each slip is the mistake its hint names', () => {
+    const sv = (d) => d.slips.map((x) => x.value), s1 = STEPS[1], s3 = STEPS[3], s5 = STEPS[5], s13 = STEPS[13];
+    const a = mv({ rdg: 230 }), b = mv({ rdg: 5 }), c = mv({ range: 60, rdg: 24.003 }), c6 = mv({ rdg: 24 }), e = mv({ range: 6, rdg: 2 });
+    const sc = 2 * CELL.sd / Math.sqrt(CELL.n);
+    return K.near(a.win, s1.answer, 1e-9) && K.near(sv(s1)[0], a.pp, 1e-9) && K.near(sv(s1)[1], a.pp + 2, 1e-9) && K.near(sv(s1)[2], a.pp + 2 * 0.01, 1e-9) &&
+      K.near(b.share, s3.answer, 1e-9) && sv(s3)[0] === PCT && K.near(sv(s3)[1], b.win, 0.006) && K.near(sv(s3)[2], 100 * b.dp / b.R, 1e-9) &&
+      K.near(rnd(c.win, 2), s5.answer, 1e-9) && K.near(sv(s5)[0], c6.win, 1e-9) && K.near(sv(s5)[1], rnd(c.pp, 2), 1e-9) && K.near(sv(s5)[2], rnd(c.pp, 2) + 2 * 0.001, 1e-9) &&
+      K.near(e.win + sc, s13.answer, 1e-9) && K.near(sv(s13)[0], e.win, 1e-9) && K.near(sv(s13)[1], sc, 1e-9) && K.near(sv(s13)[2], e.win + 2 * CELL.sd, 1e-9) && K.near(sv(s13)[3], e.win + 2 * CELL.sd / CELL.n, 1e-9);
+  });
+  K.check('Sixteen screens, seven that show and nine to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options', () =>
+    STEPS.length === 16 && STEPS.filter((d) => d.show).length === 7 &&
+    STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && (d.script || []).every((e) => e[0] <= d.dur - 0.4) && (!d.ramp || d.ramp[1] <= d.dur - 0.4))) &&
+    STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0));
+  K.check('Each change shows within 3 s: the window eases 95% of the way in under 0.6 s, and the ten beads drop within 3.4 s', () =>
+    Math.exp(-6 * 0.6) < 0.05 && STEPS[REP_I].script[REPS.length - 1][0] + 0.45 < 4);
+  K.check('On screens without controls, the settings change nothing', () =>
+    STEPS.map((d, i) => i).filter((i) => !(STEPS[i].free || []).length).every((i) => {
+      const a = atS(i), b = atS(i, { range: 6, rdg: 3, more: true, cal: false, temp: false, mr: 1.5 });
+      return a.pctPart === b.pctPart && a.digitsPart === b.digitsPart && a.windowShare === b.windowShare;
+    }));
+
+  K.ready();
+</script>

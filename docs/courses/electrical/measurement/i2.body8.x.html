@@ -1,0 +1,750 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 46rem; }
+  .caption { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; max-width: 36rem; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .fig svg { display: block; width: 100%; height: auto; max-width: 30rem; margin-inline: auto; }
+  .fig text { font-family: var(--k-font); }
+  .fig .mt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .fig .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .fig .lbm { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .fig .lbc { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .fig .q { font: 700 15px var(--k-font); fill: var(--k-muted); }
+  .fig .w { fill: none; stroke: var(--k-ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+  .fig .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .fig .rm { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2; }
+  .fig .mbox { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2; }
+  .fig .node { fill: var(--k-ink); }
+  .fig .plate { stroke: var(--k-ink); stroke-width: 3.2; stroke-linecap: round; }
+  .fig .colo { fill: none; stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .segT { fill: var(--k-fill3); }
+  .fig .segB { fill: var(--k-fill1); }
+  .fig .bnd { stroke: var(--k-accent2); stroke-width: 2.4; }
+  .fig .refl { stroke: var(--k-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .fig .cable { fill: none; stroke: var(--k-line); stroke-width: 1.4; }
+  .fig .live { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .fig .dead { stroke: var(--k-muted); stroke-width: 3; stroke-linecap: round; }
+  .fig .legM { stroke: var(--k-accent2); stroke-width: 3.4; stroke-linecap: round; }
+  .fig .legC { stroke: var(--k-accent); stroke-width: 3.4; stroke-linecap: round; }
+  .fig .hyp { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
+  .fig .sq { fill: none; stroke: var(--k-muted); stroke-width: 1.2; }
+  .fig .arwh { fill: var(--k-muted); }
+  .fig .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.5; }
+  .k-readout.bad .k-readout-value { color: var(--k-warn); }
+  .tag { margin: 0; font-weight: 700; color: var(--k-warn); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="tasks"></div>
+    <div class="fig" id="figA"><svg id="svA" viewBox="0 0 340 222" width="100%" role="img" aria-label=""></svg></div>
+    <div class="fig" id="figS"><svg id="svS" viewBox="0 0 340 222" width="100%" role="img" aria-label=""></svg></div>
+    <div class="fig" id="figG"><svg id="svG" viewBox="0 0 340 240" width="100%" role="img" aria-label=""></svg></div>
+    <div class="k-controls" id="controls"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <p class="tag" id="tag">Not proof of live, not proof of dead</p>
+    <div id="plotBox"></div>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Each meter is one plain resistor on an ideal supply. The 10 MΩ, 3 kΩ and 0.1 Ω are examples.</p>
+
+<script>
+  // ================= the rules =================
+  // A meter is a resistor in the circuit. Across a divider it is a second path beside the lower
+  // resistor; in series it adds its resistance to the loop; on a dead core it sits in series with
+  // the coupling capacitor, whose voltage runs a quarter cycle behind, so the two add like the sides
+  // of a right-angled triangle.
+  const SUP = 24, RD = 1e6, RLO = 1e4;      // the divider's supply and resistors (example values)
+  const RA = 0.1;                           // the meter on amps: shunt, fuse and leads together
+  const VL = 230, HZ = 50, C1 = 1e-9, C2 = 0.5e-9;   // the live core, its frequency, the coupling
+  const RED = 1;                            // a reading turns red past this error, in percent
+  const SRC1 = 'https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf';
+  const SRC3 = 'https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-i-dc/dc-metering-circuits/voltmeter-impact-on-measured-circuit';
+  const SRC4 = 'https://media.fluke.com/0238c8d1-3347-4558-8405-b106006866be_original%20file.pdf';
+  const RMS = { '3k': 3e3, '10k': 1e4, '100k': 1e5, '1M': 1e6, '10M': 1e7 };
+  const SUPS = { cell: { v: 2, rl: 1, name: '2 V cell' }, dc24: { v: 24, rl: 12, name: '24 V supply' }, s7: { v: 12, rl: 4, name: '12 V supply' } };
+  const HOOKS = ['across', 'series', 'ghost'];
+  const el = (id) => document.getElementById(id);
+
+  const par = (a, b) => a * b / (a + b);                 // two resistances side by side
+  const xcOf = (c) => 1 / (2 * Math.PI * HZ * c);        // a capacitor's reactance at 50 Hz
+  const acrossV = (rm, r) => { const b = par(rm, r); return SUP * b / (r + b); };
+  const ghostV = (rm, c) => VL * rm / Math.hypot(rm, xcOf(c));
+  const capV = (rm, c) => VL * xcOf(c) / Math.hypot(rm, xcOf(c));
+  const seriesI = (sp) => sp.v / (sp.rl + RA);
+  const keyOf = (rm) => Object.keys(RMS).find((k) => RMS[k] === rm) || '10M';
+
+  // Numbers as the page writes them.
+  const t3 = (x) => String(+x.toPrecision(3));
+  function sig3(v) { return Math.abs(v) >= 999.5 ? K.fmt(v, { decimals: 0 }) : v.toPrecision(3); }
+  function ohmsSet(v) { return v >= 1e6 ? t3(v / 1e6) + ' MΩ' : v >= 1e3 ? t3(v / 1e3) + ' kΩ' : t3(v) + ' Ω'; }
+  function halfName(b) { return b >= 1e5 ? t3(b / 1e6) + ' MΩ' : t3(b / 1e3) + ' kΩ'; }
+  const meterName = (rm) => (rm === 3e3 ? '3 kΩ setting' : ohmsSet(rm) + ' meter');
+  const nf = (c) => t3(c * 1e9) + ' nF';
+  const f1 = (v) => K.fmt(v, { decimals: 1 }), f2 = (v) => K.fmt(v, { decimals: 2 });
+  function pctText(v) { return Math.abs(v) < 0.05 ? '0.0%' : f1(Math.abs(v)) + '% ' + (v < 0 ? 'low' : 'high'); }
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const OPT10 = ['A ghost: coupled, not supplied', 'A live supply the low setting hides', 'One of the meters is faulty'];
+  const STEPS = [
+    { kind: 'typed', name: 'Recall: a capacitor at 50 Hz', mode: 'ghost', rm: 1e7, c: C1, noMeter: true, tiles: [], hide: ['xc'],
+      ans: 'xc', answer: 3.18, decimals: 2, unit: 'MΩ', want: '3.18 MΩ',
+      task: 'What is the reactance of a 1 nF capacitor at 50 Hz?',
+      hint: 'Reactance is 1 ÷ (2π × f × C), with C in farads. 1 nF is 10⁻⁹ F.',
+      slips: [{ value: 20, hint: 'That leaves out the 2π. Reactance is 1 ÷ (2π × f × C).' },
+        { value: 6.37, hint: 'That uses π. Reactance needs 2π.' },
+        { value: 0.00318, hint: 'That takes nF as µF. A nanofarad is a thousandth of a microfarad.' }],
+      why: 'Reactance = 1 ÷ (2π × 50 × 10⁻⁹) = 3,183,000 Ω. That is 3.18 MΩ. So a capacitor this small lets very little current through at 50 Hz.' },
+    { show: true, name: 'A meter across a divider', mode: 'across', rm: 1e7, r: RD, demo: 'connect', dur: 3.2,
+      text: 'Two example 1 MΩ resistors share a 24 V supply. Equal resistors share equally, so each takes 12.0 V. Now a 10 MΩ meter goes across the lower one. It is a second path beside that resistor. Two resistances side by side make a smaller one, here 0.909 MΩ. The smaller bottom half takes a smaller share. The top now takes 12.6 V and the bottom 11.4 V. The meter reads 11.4 V. Nothing is faulty. This is called *loading*.',
+      read: 'Two example 1 MΩ resistors share a 24 V supply. Equal resistors share equally, so each takes 12.0 V. Now a 10 MΩ meter goes across the lower one. It is a second path beside that resistor. Two resistances side by side make a smaller one, here 0.909 MΩ. The smaller bottom half takes a smaller share. The top now takes 12.6 V and the bottom 11.4 V. The meter reads 11.4 V. Nothing is faulty. This is called loading.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A 1 MΩ meter', mode: 'across', rm: 1e6, r: RD, hide: ['meterReads', 'changePct', 'share'],
+      ans: 'v1m', answer: 8, decimals: 2, unit: 'V', want: '8.00 V',
+      task: 'The same divider, with a meter whose input is 1 MΩ. What does it read?',
+      hint: 'The meter and the lower 1 MΩ side by side make 0.5 MΩ. Then share the 24 V.',
+      slips: [{ value: 12, hint: 'That leaves the meter out. It is a second 1 MΩ path beside the lower resistor.' },
+        { value: 11.4, hint: 'That is the 10 MΩ meter. This one is only 1 MΩ.' },
+        { value: 16, hint: 'That is the top resistor\'s share. The meter reads the bottom.' }],
+      why: 'The meter and the lower 1 MΩ side by side make 1 × 1 ÷ 2 = 0.5 MΩ. The 24 V is shared between 1 MΩ on top and 0.5 MΩ below. So the meter reads 24 × 0.5 ÷ 1.5 = 8.00 V. That is a third low.' },
+    { show: true, free: ['meter'], plot: true, name: 'Shrink the meter', mode: 'across', rm: 1e7, r: RD, demo: 'walk', dur: 3.8,
+      script: [[1.0, 'meter', '1M'], [1.7, 'meter', '100k'], [2.4, 'meter', '10k'], [3.1, 'meter', '3k']],
+      text: 'A smaller resistor inside the meter makes a smaller bottom half, so the reading sags further. The 3 kΩ setting is an example of a *low-impedance* setting. What counts is the meter against the circuit. The supply has almost no resistance, so the top resistor\'s far end joins the bottom rail. From its leads, the meter sees the two resistors side by side, 0.5 MΩ. This is the divider\'s *Thevenin resistance*. 10 MΩ is 20 times that, so it reads 4.8% low. A hundredfold gap gives under 1%.',
+      read: 'A smaller resistor inside the meter makes a smaller bottom half. The reading falls from 11.4 V at 10 MΩ to 0.0716 V at 3 kΩ. The 3 kΩ setting is an example of a low-impedance setting. The supply has almost no resistance, so the top resistor\'s far end joins the bottom rail. So from its leads, the meter sees the two resistors side by side, 0.5 MΩ. This is the divider\'s Thevenin resistance. 10 MΩ is 20 times that, so it reads 4.8% low. A hundredfold gap gives under 1%.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A stiff divider', mode: 'across', rm: 1e7, r: RLO, plot: true, hide: ['meterReads', 'changePct', 'plot'],
+      ans: 'mv', answer: 6, decimals: 0, unit: 'mV', want: '6 mV',
+      task: 'A 24 V supply feeds two 10 kΩ resistors. The 10 MΩ meter goes across the lower one. How many millivolts low does it read?',
+      hint: 'Find the bottom half first, 10 kΩ and 10 MΩ side by side. Then share the 24 V.',
+      slips: [{ value: 0, hint: 'It still reads a little low. 10 MΩ beside 10 kΩ makes a bottom half just under 10 kΩ.' },
+        { value: 571, hint: 'That is the sag on the 1 MΩ divider. These resistors are a hundred times smaller.' }],
+      why: 'The bottom half is 10 × 10,000 ÷ 10,010 = 9.990 kΩ. The meter reads 24 × 9.990 ÷ 19.990 = 11.994 V. That is 6 mV under 12.000 V. From its leads the meter sees just 5 kΩ. 10 MΩ is 2,000 times that, so the sag is tiny.' },
+    { show: true, free: ['supply'], name: 'The meter on amps', mode: 'series', sup: 'cell', demo: 'supply', dur: 3.2,
+      script: [[2.0, 'supply', 'dc24']],
+      text: 'On amps the meter goes in series, so all the current flows through it. Inside is a small resistor called the shunt. The shunt, fuse and leads add up to, say, 0.1 Ω. A 2 V cell through a 1 Ω load should give 2.00 A. The meter makes the loop 1.1 Ω, so less flows. The meter\'s drop is its *burden voltage*. On 24 V through 12 Ω, the same 0.1 Ω costs under 1%. It is a tenth of 1 Ω, but only a hundred-and-twentieth of 12 Ω.',
+      read: 'On amps the meter goes in series, so all the current flows through it. Inside is a small resistor called the shunt. The shunt, fuse and leads add up to, say, 0.1 Ω. A 2 V cell through a 1 Ω load should give 2.00 A. The meter makes the loop 1.1 Ω, so 1.82 A flows. It drops 0.18 V, its burden voltage. On 24 V through 12 Ω, it reads 1.98 A against 2.00 A. 0.1 Ω is a tenth of 1 Ω, but only a hundred-and-twentieth of 12 Ω.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Burden on 12 V', mode: 'series', sup: 's7', hide: ['meterReads', 'changePct', 'burden', 'share'],
+      ans: 'amp', answer: 2.93, decimals: 2, unit: 'A', want: '2.93 A',
+      task: 'A 12 V supply feeds a 4 Ω load through the same 0.1 Ω meter. What does the meter read?',
+      hint: 'The meter\'s 0.1 Ω adds to the load. Divide 12 V by the total.',
+      slips: [{ value: 3, hint: 'That leaves the meter out. Add its 0.1 Ω to the 4 Ω.' },
+        { value: 0.29, hint: 'That is the burden voltage, in volts. The meter reads amps.' }],
+      why: 'The loop now has 4 + 0.1 = 4.1 Ω. So 12 ÷ 4.1 = 2.93 A flows, against 3.00 A with no meter. The meter drops 2.93 × 0.1 = 0.29 V.' },
+    { show: true, plot: true, name: 'A ghost voltage', mode: 'ghost', rm: 1e7, c: C1, demo: 'ghost', dur: 3.2,
+      text: 'Two cores run side by side. One is live at 230 V, the other dead. Along their length they form a small capacitor, say 1 nF. Its reactance at 50 Hz is 3.18 MΩ. A meter from the dead core to earth sits in series with it across the 230 V. The capacitor\'s voltage runs a quarter cycle behind the meter\'s. So the two add like the sides of a right-angled triangle. A 10 MΩ meter takes most of it and reads 219 V. That is a *ghost voltage*.',
+      read: 'Two cores run side by side. One is live at 230 V, the other dead. Along their length they form a small capacitor, say 1 nF. Its reactance at 50 Hz is 3.18 MΩ. A meter from the dead core to earth sits in series with it across the 230 V. The capacitor\'s voltage runs a quarter cycle behind the meter\'s. So the two add like the sides of a right-angled triangle. A 10 MΩ meter takes most of it and reads 219 V. That is a ghost voltage.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A 1 MΩ meter on the ghost', mode: 'ghost', rm: 1e6, c: C1, plot: true, hide: ['meterReads', 'changePct', 'plot', 'tri'],
+      ans: 'g1m', answer: 68.9, decimals: 1, accept: [69.0], unit: 'V', want: '68.9 V',
+      task: 'The same ghost, now read with a 1 MΩ meter. What does it read?',
+      hint: 'The meter and the 3.18 MΩ add like the sides of a right-angled triangle. Find the long side first.',
+      slips: [{ value: 55, hint: 'That adds the 3.18 MΩ like a resistor. Use the triangle: √(1² + 3.18²).' },
+        { value: 219, hint: 'That is the 10 MΩ meter. This one is 1 MΩ.' },
+        { value: 230, hint: 'That leaves the meter out. Here the capacitor takes most of the supply.' }],
+      why: 'Together they make √(1² + 3.183²) = 3.337 MΩ. The meter\'s share is 1 ÷ 3.337 of the 230 V. So it reads 230 × 1 ÷ 3.337 = 68.9 V.' },
+    { show: true, free: ['hook', 'meter', 'supply'], plot: true, name: 'Low impedance', mode: 'ghost', rm: 1e7, c: C1, demo: 'walk2', dur: 4.4,
+      script: [[0.8, 'meter', '1M'], [1.4, 'meter', '100k'], [2.0, 'meter', '10k'], [2.6, 'meter', '3k'], [3.5, 'hook', 'across']],
+      text: 'A 3 kΩ setting is tiny next to the capacitor\'s 3.18 MΩ, so the ghost collapses. An earthed supply has almost no resistance behind it. It would hold its voltage even under 3 kΩ. On an insulated system, 3 kΩ from a line to the hull pulls that line down and is itself an earth fault. And the low setting loads everything it touches. Back across the 1 MΩ divider it pulls the middle down to almost nothing. The meter\'s resistance takes its share of the voltage.',
+      read: 'At 3 kΩ the ghost reads just 0.217 V, because 3 kΩ is tiny next to the capacitor\'s 3.18 MΩ. An earthed supply has almost no resistance behind it, so it would hold its 230 V even under 3 kΩ. On an insulated system, 3 kΩ from a line to the hull pulls that line down and is itself an earth fault. And the low setting loads everything it touches. Back across the 1 MΩ divider it reads 0.0716 V, where 12.0 V is really there. The meter\'s resistance takes its share of the voltage.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A spare core', mode: 'ghost', rm: 1e7, c: C2, plot: true,
+      task: 'A spare core runs beside a live one on a shorter run. A 10 MΩ meter reads 194 V on it. The 3 kΩ setting reads 0.108 V. What is it?',
+      opts: OPT10, want: OPT10[0], hint: 'Ask what would hold its voltage under 3 kΩ.',
+      hints: { [OPT10[1]]: 'A live core on an earthed supply has almost no resistance behind it. It would hold its voltage under 3 kΩ.', [OPT10[2]]: 'Both readings fit one capacitor and two meter resistances. Nothing is faulty.' },
+      why: 'A shorter run couples less, here half as much. Half the coupling has twice the reactance, 6.37 MΩ. The 10 MΩ meter is still the bigger, so it reads 194 V. The 3 kΩ setting is tiny next to 6.37 MΩ, so the ghost collapses to 0.108 V. A live core on an earthed supply would hold its voltage. Neither reading proves the core dead.' },
+    { kind: 'typed', name: 'Low impedance on the divider', mode: 'across', rm: 3e3, r: RLO, plot: true, hide: ['meterReads', 'changePct', 'share', 'plot'],
+      ans: 'lo', answer: 4.5, decimals: 2, unit: 'V', want: '4.50 V',
+      task: 'The 3 kΩ setting goes across the lower resistor of the stiff divider, two 10 kΩ on 24 V. What does it read?',
+      hint: '3 kΩ beside 10 kΩ makes the bottom half. Then share the 24 V.',
+      slips: [{ value: 12, hint: 'That leaves the meter out. 3 kΩ beside 10 kΩ changes a lot.' },
+        { value: 5.54, hint: 'That puts the meter in place of the lower resistor. It goes beside it.' },
+        { value: 0.07, hint: 'That is the 3 kΩ setting on the 1 MΩ divider. These resistors are 10 kΩ.' }],
+      why: 'The bottom half is 3 × 10 ÷ 13 = 2.31 kΩ. The meter reads 24 × 2.31 ÷ 12.31 = 4.50 V, against 12.0 V. The divider looks like 5 kΩ to the meter, and 3 kΩ is smaller still. So a divider the 10 MΩ meter barely touched sags by more than half.' },
+  ];
+  const FINISH = 'A meter connected by its leads is a resistor in the circuit. Trust its reading only when its resistance is far higher than the circuit\'s on volts, and far lower on amps. The same sharing makes a *ghost voltage*, and a low-impedance setting collapses it. Next: clamp meters, reading current through the jaw.';
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+
+  // What the picture shows for a screen and the controls: the screen's own hook-up and meter, or on
+  // a screen that offers the controls, the ones picked there.
+  function stateOf(p) {
+    const i = K.clamp(Math.round(+p.step) || 0, 0, STEPS.length - 1), d = STEPS[i], fr = d.free || [];
+    let mode = d.mode, rm = d.rm || 1e7, sup = d.sup || 'cell';
+    const r = d.r || RD, c = d.c || C1;
+    if (fr.indexOf('hook') >= 0 && HOOKS.indexOf(p.hook) >= 0) mode = p.hook;
+    if (fr.indexOf('meter') >= 0 && RMS[p.meter]) rm = RMS[p.meter];
+    if (fr.indexOf('supply') >= 0 && (p.supply === 'cell' || p.supply === 'dc24')) sup = p.supply;
+    const s = { i: i, mode: mode, rm: rm, r: r, c: c, sup: sup, xc: xcOf(c) };
+    if (mode === 'across') { s.unit = 'V'; s.ideal = SUP / 2; s.read = acrossV(rm, r); s.bot = par(rm, r); s.top = SUP - s.read; }
+    else if (mode === 'ghost') { s.unit = 'V'; s.ideal = VL; s.read = ghostV(rm, c); s.vc = capV(rm, c); }
+    else { const sp = SUPS[sup]; s.sp = sp; s.unit = 'A'; s.ideal = sp.v / sp.rl; s.read = seriesI(sp); s.burden = s.read * RA; }
+    s.change = 100 * (s.read - s.ideal) / s.ideal;
+    s.bad = Math.abs(s.change) > RED;
+    return s;
+  }
+  const sigOf = (p) => [p.hook, p.meter, p.supply].join('|');
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', modeShown = '';
+  let T = 0, R = 1, nextEv = 0, demoLive = false, modeT = 9;   // T: time on this screen's demonstration; R: since a puzzle was solved
+  const D = { lm: 7, bf: 0 };   // what the drawing shows: log10 of the meter's resistance, the meter's share in series
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  // A puzzle's figure stays hidden until it is checked.
+  function hid(i, key) { const d = STEPS[i]; return !d.show && !!d.hide && d.hide.indexOf(key) >= 0 && !solved(S[i]); }
+  function revealA(i, key) { const d = STEPS[i]; return d.hide && d.hide.indexOf(key) >= 0 ? K.arrive(R, 0, 0.6) : 1; }
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = String(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  // Each screen has its own words and its own working.
+  const TASKS = STEPS.map((d) => { const p = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(p, d.show ? d.text : d.task); el('tasks').appendChild(p); return p; });
+  const WHYS = STEPS.map((d) => { const w = K.el('div', { class: 'note why' }); write(w, d.show ? '' : d.why); w.hidden = true; el('whys').appendChild(w); return w; });
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const hookCtl = K.choice({ id: 'hook', label: 'Hook-up', options: [{ value: 'across', label: 'Across' }, { value: 'series', label: 'In series' }, { value: 'ghost', label: 'Ghost' }], value: 'ghost', into: '#controls' });
+  const meterCtl = K.choice({ id: 'meter', label: 'Meter on volts', options: [{ value: '3k', label: '3 kΩ' }, { value: '10k', label: '10 kΩ' }, { value: '100k', label: '100 kΩ' }, { value: '1M', label: '1 MΩ' }, { value: '10M', label: '10 MΩ' }], value: '10M', into: '#controls' });
+  const supCtl = K.choice({ id: 'supply', label: 'Supply', options: [{ value: 'cell', label: '2 V cell' }, { value: 'dc24', label: '24 V supply' }], value: 'cell', into: '#controls' });
+  const CTL = { hook: hookCtl, meter: meterCtl, supply: supCtl };
+
+  const unitNow = () => stateOf(K.params()).unit;
+  const rMeter = K.readout({ id: 'meterReads', label: 'Meter reads', fmt: (v) => sig3(v) + ' ' + unitNow(), into: '#outs' });
+  const rIdeal = K.readout({ id: 'idealReads', label: 'Ideal meter reads', fmt: (v) => sig3(v) + ' ' + unitNow(), into: '#outs' });
+  const rChange = K.readout({ id: 'changePct', label: 'Change from ideal', decimals: 1, fmt: pctText, into: '#outs' });
+
+  const plot = K.plot('#plotBox', {
+    x: { min: 1e3, max: 1e7, log: true, label: 'Meter\'s resistance', ticks: [1e3, 1e4, 1e5, 1e6, 1e7], fmt: ohmsSet },
+    y: { min: 0, max: 15, label: 'Meter reads (V)', ticks: [0, 6, 12] },
+    height: 170,
+    label: 'The meter\'s reading against its resistance.',
+  });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; R = 0; }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); R = 0; }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1;
+    else R = 0;
+  } });
+  // Why? opens only once Check has been pressed: after the answer, or after a missed pick.
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    anim.pause(); T = 0; nextEv = 0; demoLive = true; modeT = 9;
+    resetControls(d); snapDisp();
+    modeShown = stateOf(K.params()).mode;
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    if (!finished) return;
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs every demonstration, every reveal and every glide =================
+  const anim = K.anim({ button: false, label: 'The meter', step: (dt) => {
+    if (finished) return false;
+    dt = Math.min(dt, 0.1);
+    T += dt; R += dt; modeT += dt;
+    runScript();
+    approach(dt);
+    render(at());
+    return busy();
+  } });
+  // The drawing glides to a new meter or supply instead of jumping.
+  function targets() {
+    const s = stateOf(K.params());
+    return { lm: Math.log10(s.rm), bf: s.mode === 'series' ? RA / (s.sp.rl + RA) : D.bf };
+  }
+  function approach(dt) {
+    const t = targets(), k = 1 - Math.exp(-dt * 7);
+    D.lm += (t.lm - D.lm) * k; if (Math.abs(t.lm - D.lm) < 0.003) D.lm = t.lm;
+    D.bf += (t.bf - D.bf) * k; if (Math.abs(t.bf - D.bf) < 0.0005) D.bf = t.bf;
+  }
+  function settled() { const t = targets(); return D.lm === t.lm && D.bf === t.bf; }
+  function snapDisp() { const t = targets(); D.lm = t.lm; D.bf = t.bf; }
+  const busy = () => { const d = STEPS[at()]; return T < (d.show ? d.dur : 0) || R < 0.7 || modeT < 0.6 || !settled(); };
+  function kick() {
+    if (quiet()) { finishDemo(); snapDisp(); modeT = 9; R = Math.max(R, 1); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  function resetControls(d) {
+    hookCtl.set(d.mode, true); meterCtl.set(keyOf(d.rm || 1e7), true); supCtl.set(d.sup === 'dc24' ? 'dc24' : 'cell', true);
+    lastSig = sigOf(K.params());
+  }
+  function runScript() {
+    const d = STEPS[at()];
+    if (!demoLive || !d.script) return;
+    let moved = false;
+    while (nextEv < d.script.length && T >= d.script[nextEv][0]) { const e = d.script[nextEv++]; CTL[e[1]].set(e[2], true); moved = true; }
+    if (moved) { lastSig = sigOf(K.params()); K.refresh(); }
+  }
+  // Jump to the end of the demonstration (reduced motion, the self-test, the read-through's still).
+  function finishDemo() {
+    const d = STEPS[at()];
+    T = Math.max(T, d.dur || 0); R = Math.max(R, 1);
+    const live = demoLive;
+    demoLive = false;
+    if (live && d.script && nextEv < d.script.length) {
+      while (nextEv < d.script.length) { const e = d.script[nextEv++]; CTL[e[1]].set(e[2], true); }
+      lastSig = sigOf(K.params());
+      snapDisp();
+      K.refresh();
+    }
+  }
+  // Dan's own move on a screen with controls ends its demonstration where it stands.
+  function noticeUser(p) {
+    const sg = sigOf(p);
+    if (sg === lastSig) return;
+    lastSig = sg;
+    const d = STEPS[at()];
+    if (d.free && demoLive) { demoLive = false; T = Math.max(T, d.dur); }
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    anim.pause(); T = 0; R = 1; nextEv = 0; demoLive = !!d.show; modeT = 9;
+    enter('stepbox');
+    resetControls(d);
+    snapDisp();
+    modeShown = stateOf(K.params()).mode;
+    K.refresh();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause();
+    resetControls(d);
+    nextEv = 0; demoLive = true; T = 0;
+    finishDemo();
+    snapDisp(); modeT = 9;
+    modeShown = stateOf(K.params()).mode;
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+  // When each part arrives: the meter connects, then the voltage shares move, then the tag.
+  function phase(i) {
+    const d = STEPS[i], live = !!d.show && (d.demo === 'connect' || d.demo === 'ghost');
+    return { conn: live ? K.arrive(T, 0.4, 0.8) : 1, load: live ? K.arrive(T, 1.4, 1.1) : 1, tag: live && d.demo === 'ghost' ? K.arrive(T, 2.4, 0.6) : 1, outs: live ? K.arrive(T, 2.4, 0.6) : 1 };
+  }
+
+  // ================= drawing =================
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function add(parent, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }
+  // The resistor inside the meter: longer for a bigger resistance (3 kΩ short, 10 MΩ long).
+  const lenOf = (rm) => 12 + 32 * K.clamp((Math.log10(rm) - Math.log10(3e3)) / (7 - Math.log10(3e3)), 0, 1);
+
+  // Across: a 24 V supply, two resistors in series, the meter beside the lower one, and a column
+  // showing how the 24 V is shared between top and bottom.
+  function drawAcross(s, i, ph) {
+    const svg = el('svA');
+    svg.textContent = '';
+    const rmD = Math.pow(10, D.lm), hide = hid(i, 'share');
+    const vB = K.lerp(SUP / 2, acrossV(rmD, s.r), ph.load), vT = SUP - vB;
+    add(svg, 'path', { class: 'w', d: 'M30 108V24H110V40M110 95V135M30 120V206H110V190' });
+    add(svg, 'line', { class: 'plate', x1: 16, y1: 108, x2: 44, y2: 108 });
+    add(svg, 'line', { class: 'plate', x1: 23, y1: 120, x2: 37, y2: 120 });
+    add(svg, 'rect', { class: 'res', x: 101, y: 40, width: 18, height: 55 });
+    add(svg, 'rect', { class: 'res', x: 101, y: 135, width: 18, height: 55 });
+    add(svg, 'circle', { class: 'node', cx: 110, cy: 115, r: 3.2 });
+    add(svg, 'text', { class: 'lb', x: 48, y: 119 }, SUP + ' V');
+    add(svg, 'text', { class: 'lb', x: 95, y: 72, 'text-anchor': 'end' }, ohmsSet(s.r));
+    add(svg, 'text', { class: 'lb', x: 95, y: 167, 'text-anchor': 'end' }, ohmsSet(s.r));
+    // The column: its full height is the 24 V; the line across it is where the share sits.
+    const CX = 244, CW = 22, CY = 40, CH = 150, yB = CY + vT * CH / SUP;
+    add(svg, 'text', { class: 'mt', x: CX + CW / 2, y: 30, 'text-anchor': 'middle' }, 'Share of ' + SUP + ' V');
+    const sg = add(svg, 'g', {});
+    if (!hide) {
+      add(sg, 'rect', { class: 'segT', x: CX, y: CY, width: CW, height: r1(yB - CY) });
+      add(sg, 'rect', { class: 'segB', x: CX, y: r1(yB), width: CW, height: r1(CY + CH - yB) });
+      add(sg, 'line', { class: 'bnd', x1: CX - 4, y1: r1(yB), x2: CX + CW + 4, y2: r1(yB) });
+      K.fade(sg, revealA(i, 'share'), 0);
+    }
+    add(svg, 'rect', { class: 'colo', x: CX, y: CY, width: CW, height: CH });
+    add(svg, 'line', { class: 'refl', x1: CX - 6, y1: 115, x2: CX + CW + 6, y2: 115 });
+    add(svg, 'text', { class: 'mt', x: 276, y: 119 }, 'no meter');
+    add(svg, 'text', { class: 'mt', x: 276, y: 56 }, 'Top');
+    add(svg, 'text', { class: hide ? 'q' : 'lb', x: 276, y: 74 }, hide ? '?' : sig3(vT) + ' V');
+    add(svg, 'text', { class: 'mt', x: 276, y: 186 }, 'Bottom');
+    add(svg, 'text', { class: hide ? 'q' : 'lb', x: 276, y: 204 }, hide ? '?' : sig3(vB) + ' V');
+    // The meter: a box with a resistor inside, its leads to the node and the bottom rail.
+    const g = add(svg, 'g', {});
+    const L = lenOf(rmD);
+    add(g, 'path', { class: 'w', d: 'M110 115H156V124M156 198V206H110' });
+    add(g, 'rect', { class: 'mbox', x: 140, y: 124, width: 82, height: 74, rx: 8 });
+    add(g, 'path', { class: 'w', d: 'M156 124V' + r1(170 - L / 2) + 'M156 ' + r1(170 + L / 2) + 'V198' });
+    add(g, 'rect', { class: 'rm', x: 150, y: r1(170 - L / 2), width: 12, height: r1(L) });
+    add(g, 'text', { class: 'lbm', x: 197, y: 141, 'text-anchor': 'middle' }, 'Meter');
+    add(g, 'text', { class: 'lb', x: 168, y: 175 }, ohmsSet(s.rm));
+    K.fade(g, ph.conn, 8);
+    svg.setAttribute('aria-label', 'A 24 V supply feeds two ' + ohmsSet(s.r) + ' resistors in series. ' +
+      (ph.conn < 0.5 ? 'No meter is connected yet. ' : 'A meter with ' + ohmsSet(s.rm) + ' inside sits across the lower one. ') +
+      (hide ? 'How the 24 V is shared is hidden until you check.' : 'A column shows how the 24 V is shared: the top takes ' + sig3(vT) + ' V, and the bottom ' + sig3(vB) + ' V.'));
+  }
+
+  // In series: a supply drives current through a load and the meter; a bracket marks the voltage the
+  // meter drops, and a column shows how the supply is shared between the load and the meter.
+  function drawSeries(s, i) {
+    const svg = el('svS');
+    svg.textContent = '';
+    const sp = s.sp, hide = hid(i, 'burden'), hideS = hid(i, 'share');
+    add(svg, 'path', { class: 'w', d: 'M30 104V34H100M160 34H216V180H180M92 180H30V116' });
+    add(svg, 'line', { class: 'plate', x1: 16, y1: 104, x2: 44, y2: 104 });
+    add(svg, 'line', { class: 'plate', x1: 23, y1: 116, x2: 37, y2: 116 });
+    add(svg, 'rect', { class: 'res', x: 100, y: 25, width: 60, height: 18 });
+    add(svg, 'text', { class: 'lb', x: 130, y: 16, 'text-anchor': 'middle' }, 'Load ' + sp.rl + ' Ω');
+    add(svg, 'text', { class: 'lb', x: 48, y: 115 }, sp.v + ' V');
+    add(svg, 'path', { class: 'arwh', d: 'M210 96L216 108L222 96Z' });
+    add(svg, 'text', { class: 'mt', x: 204, y: 106, 'text-anchor': 'end' }, 'current');
+    const L = 8;
+    add(svg, 'rect', { class: 'mbox', x: 92, y: 152, width: 88, height: 56, rx: 8 });
+    add(svg, 'path', { class: 'w', d: 'M92 180H' + (136 - L / 2) + 'M' + (136 + L / 2) + ' 180H180' });
+    add(svg, 'rect', { class: 'rm', x: 136 - L / 2, y: 174, width: L, height: 12 });
+    add(svg, 'text', { class: 'lbm', x: 136, y: 168, 'text-anchor': 'middle' }, 'Meter');
+    add(svg, 'text', { class: 'lb', x: 136, y: 202, 'text-anchor': 'middle' }, '0.1 Ω');
+    add(svg, 'path', { class: 'brk', d: 'M92 146V140H180V146' });
+    add(svg, 'text', { class: 'lb', x: 136, y: 133, 'text-anchor': 'middle' }, 'burden voltage ' + (hide ? '?' : f2(s.burden) + ' V'));
+    const CX = 262, CW = 22, CY = 40, CH = 150, yB = CY + CH * (1 - D.bf);
+    add(svg, 'text', { class: 'mt', x: CX + CW / 2, y: 28, 'text-anchor': 'middle' }, 'Share of ' + sp.v + ' V');
+    const sg = add(svg, 'g', {});
+    if (!hideS) {
+      add(sg, 'rect', { class: 'segT', x: CX, y: CY, width: CW, height: r1(yB - CY) });
+      add(sg, 'rect', { class: 'segB', x: CX, y: r1(yB), width: CW, height: r1(CY + CH - yB) });
+      add(sg, 'line', { class: 'bnd', x1: CX - 4, y1: r1(yB), x2: CX + CW + 4, y2: r1(yB) });
+      K.fade(sg, revealA(i, 'share'), 0);
+    }
+    add(svg, 'rect', { class: 'colo', x: CX, y: CY, width: CW, height: CH });
+    add(svg, 'text', { class: 'mt', x: 290, y: 60 }, 'Load');
+    add(svg, 'text', { class: 'mt', x: 290, y: 188 }, 'Meter');
+    svg.setAttribute('aria-label', 'A ' + sp.name + ' drives current through a ' + sp.rl + ' Ω load and the meter, in series. The meter has 0.1 Ω inside. ' +
+      (hide ? 'The voltage it drops is hidden until you check.' : 'It drops a burden voltage of ' + f2(s.burden) + ' V, a small share of the ' + sp.v + ' V.'));
+  }
+
+  // Ghost: a live core and a dead core in one cable, coupled by a capacitor; the meter goes from the
+  // dead core to earth; a right-angled triangle shows how the 230 V is shared.
+  function drawGhost(s, i, ph) {
+    const svg = el('svG');
+    svg.textContent = '';
+    const d = STEPS[i], noMeter = !!d.noMeter, hideX = hid(i, 'xc'), hideT = hid(i, 'tri');
+    svg.setAttribute('viewBox', '0 0 340 240');
+    add(svg, 'rect', { class: 'cable', x: 6, y: 10, width: 328, height: 98, rx: 14 });
+    add(svg, 'line', { class: 'live', x1: 14, y1: 30, x2: 326, y2: 30 });
+    add(svg, 'line', { class: 'dead', x1: 14, y1: 94, x2: 326, y2: 94 });
+    add(svg, 'text', { class: 'lb', x: 16, y: 50 }, 'Live core: 230 V, 50 Hz');
+    add(svg, 'text', { class: 'lb', x: 16, y: 86 }, 'Dead core: no supply');
+    add(svg, 'path', { class: 'w', d: 'M236 30V56M236 66V94' });
+    add(svg, 'line', { class: 'plate', x1: 222, y1: 56, x2: 250, y2: 56 });
+    add(svg, 'line', { class: 'plate', x1: 222, y1: 66, x2: 250, y2: 66 });
+    add(svg, 'text', { class: 'lb', x: 258, y: 50 }, nf(s.c));
+    add(svg, 'text', { class: 'mt', x: 258, y: 68 }, 'reactance');
+    add(svg, 'text', { class: hideX ? 'q' : 'lb', x: 258, y: 85 }, hideX ? '?' : f2(s.xc / 1e6) + ' MΩ');
+    let words = 'Two cores run side by side in one cable. The live core is at 230 V, 50 Hz, and the dead core has no supply. A ' + nf(s.c) +
+      ' capacitor between them stands for their coupling. ' + (hideX ? 'Its reactance is hidden until you check. ' : 'Its reactance is ' + f2(s.xc / 1e6) + ' MΩ. ');
+    {
+      const rmD = Math.pow(10, D.lm), L = lenOf(rmD);
+      const g = add(svg, 'g', {});
+      add(g, 'path', { class: 'w', d: 'M262 94V128M262 198V212M250 212H274M254 217H270M258 222H266' });
+      add(g, 'circle', { class: 'node', cx: 262, cy: 94, r: 3.2 });
+      add(g, 'rect', { class: 'mbox', x: 244, y: 128, width: 90, height: 70, rx: 8 });
+      add(g, 'path', { class: 'w', d: 'M262 128V' + r1(163 - L / 2) + 'M262 ' + r1(163 + L / 2) + 'V198' });
+      add(g, 'rect', { class: 'rm', x: 256, y: r1(163 - L / 2), width: 12, height: r1(L) });
+      add(g, 'text', { class: 'lbm', x: 304, y: 146, 'text-anchor': 'middle' }, 'Meter');
+      add(g, 'text', { class: 'lb', x: 274, y: 168 }, ohmsSet(s.rm));
+      add(g, 'text', { class: 'mt', x: 282, y: 221 }, 'earth');
+      K.fade(g, noMeter ? 0.3 : ph.conn, noMeter ? 0 : 8);
+      words += noMeter ? 'A meter, drawn faint, waits at the dead core. ' : 'A meter with ' + ohmsSet(s.rm) + ' inside goes from the dead core to earth. ';
+      if (!noMeter && !hideT) {
+        // The triangle: the meter's voltage across, the capacitor's down from its end, the 230 V
+        // joining them. Its long side is always the 230 V.
+        const O = [56, 128], RT = 86, a = RT * ghostV(rmD, s.c) / VL, b = RT * capV(rmD, s.c) / VL;
+        const C = [O[0] + a, O[1]], P = [O[0] + a, O[1] + b];
+        const tg = add(svg, 'g', {});
+        add(tg, 'line', { class: 'hyp', x1: O[0], y1: O[1], x2: r1(P[0]), y2: r1(P[1]) });
+        add(tg, 'line', { class: 'legM', x1: O[0], y1: O[1], x2: r1(C[0]), y2: C[1] });
+        add(tg, 'line', { class: 'legC', x1: r1(C[0]), y1: C[1], x2: r1(P[0]), y2: r1(P[1]) });
+        if (a > 10 && b > 10) add(tg, 'path', { class: 'sq', d: 'M' + r1(C[0] - 7) + ' ' + C[1] + 'V' + (C[1] + 7) + 'H' + r1(C[0]) });
+        add(tg, 'text', { class: 'lbm', x: O[0], y: 120 }, 'meter');
+        add(tg, 'text', { class: 'lbc', x: r1(C[0] + 7), y: r1(C[1] + Math.max(14, b / 2 + 5)) }, 'capacitor');
+        const len = Math.hypot(a, b) || 1, nx = -b / len, ny = a / len, M = [O[0] + a / 2, O[1] + b / 2];
+        const lx = M[0] + 15 * nx, ly = M[1] + 15 * ny + 4;
+        add(tg, 'text', { class: 'lb', x: r1(nx < -0.6 ? lx + 4 : lx), y: r1(ly), 'text-anchor': nx < -0.6 ? 'end' : 'middle' }, '230 V');
+        add(tg, 'text', { class: 'mt', x: 12, y: 234 }, 'How the 230 V is shared');
+        K.fade(tg, Math.min(ph.load, revealA(i, 'tri')), 0);
+        words += 'A right-angled triangle shows how the 230 V is shared: ' + (a > b ? 'the meter takes the bigger share.' : 'the capacitor takes the bigger share.');
+      }
+    }
+    svg.setAttribute('aria-label', words);
+  }
+
+  function drawPlot(s) {
+    const A = s.mode === 'across', f = A ? (x) => acrossV(x, s.r) : (x) => ghostV(x, s.c), x0 = Math.pow(10, D.lm);
+    plot.draw({
+      y: { min: 0, max: A ? 15 : 280, label: 'Meter reads (V)', ticks: A ? [0, 6, 12] : [0, 115, 230] },
+      series: [{ fn: f, label: 'Meter reads' }],
+      lines: [{ y: s.ideal, label: 'Ideal meter' }],
+      marks: [{ x: x0, y: f(x0) }],
+      label: 'The meter\'s reading against its resistance, on a scale where each step is ten times the last. ' + (A ? 'On the divider' : 'On the ghost') +
+        ' the reading climbs toward the ideal line as the meter\'s resistance grows. A dot marks the meter in use.',
+    });
+  }
+
+  // ================= what is on screen, in words =================
+  function sayNow(s) {
+    const u = ' ' + s.unit, M = sig3(s.read) + u, I0 = sig3(s.ideal) + u;
+    if (s.mode === 'across') {
+      if (s.r === RLO && s.rm === 1e7) return 'The divider looks like only 5 kΩ to the meter, and 10 MΩ dwarfs that. So it reads ' + K.fmt(s.read, { decimals: 3 }) + ' V, just ' + K.fmt(1000 * (s.ideal - s.read), { decimals: 0 }) + ' mV under 12.000 V.';
+      return 'The ' + meterName(s.rm) + ' beside the lower resistor makes a bottom half of ' + halfName(s.bot) + '. So it reads ' + M + ', where ' + I0 + ' is really there.';
+    }
+    if (s.mode === 'series') return 'The meter\'s 0.1 Ω adds to the ' + s.sp.rl + ' Ω load. So ' + M + ' flows instead of ' + I0 + ', and the meter drops ' + f2(s.burden) + ' V of the ' + s.sp.v + ' V.';
+    const X = f2(s.xc / 1e6) + ' MΩ';
+    if (s.rm > s.xc) return 'The ' + meterName(s.rm) + ' is bigger than the capacitor\'s ' + X + '. So it takes most of the 230 V and reads ' + M + ' on a core with no supply.';
+    if (s.rm * 100 <= s.xc) return 'The ' + meterName(s.rm) + ' is tiny next to the capacitor\'s ' + X + '. So the ghost collapses to ' + M + '.';
+    return 'The ' + meterName(s.rm) + ' is smaller than the capacitor\'s ' + X + '. So the capacitor takes most of the 230 V, and the meter reads ' + M + '.';
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i, s, ph) {
+    const d = STEPS[i], st = S[i], sol = solved(st), fr = d.free || [];
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((t, k) => { t.hidden = k !== i; });
+    el('figA').hidden = s.mode !== 'across';
+    el('figS').hidden = s.mode !== 'series';
+    el('figG').hidden = s.mode !== 'ghost';
+    const hk = fr.indexOf('hook') >= 0, mt = fr.indexOf('meter') >= 0 && s.mode !== 'series', sp = fr.indexOf('supply') >= 0 && s.mode === 'series';
+    hookCtl.el.hidden = !hk; meterCtl.el.hidden = !mt; supCtl.el.hidden = !sp;
+    el('controls').hidden = finished || !(hk || mt || sp);
+    replayBtn.el.hidden = !d.show || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const say = el('say'), sayText = d.show || sol ? sayNow(s) : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    el('outs').hidden = !!d.tiles && !d.tiles.length;
+    const tagOn = s.mode === 'ghost' && !d.noMeter;
+    el('tag').hidden = !tagOn;
+    if (tagOn) K.fade(el('tag'), ph.tag, 0);
+    ['outs', 'say'].forEach((id) => { K.fade(el(id), ph.outs, 0); });
+    el('plotBox').hidden = !d.plot || s.mode === 'series' || hid(i, 'plot');
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = d.right || 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    WHYS.forEach((w, k) => { w.hidden = k !== i || !!STEPS[k].show || !S[k].why; });
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) {
+    const s = stateOf(K.params()), ph = phase(i);
+    layout(i, s, ph);
+    if (finished) return;
+    const a = modeT < 0.6 && !quiet() ? K.arrive(modeT, 0, 0.6) : 1;
+    if (s.mode === 'across') drawAcross(s, i, ph); else if (s.mode === 'series') drawSeries(s, i); else drawGhost(s, i, ph);
+    K.fade(el(s.mode === 'across' ? 'figA' : s.mode === 'series' ? 'figS' : 'figG'), a, 0);
+    if (!el('plotBox').hidden) { drawPlot(s); K.fade(el('plotBox'), Math.min(a, revealA(i, 'plot'), ph.load), 0); }
+  }
+
+  // The pure model: the screen and its controls -> what the meter reads, what an ideal meter would
+  // read, and the change from ideal in percent.
+  K.model((p) => { const s = stateOf(p); return { meterReads: s.read, idealReads: s.ideal, changePct: s.change }; });
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); return; }
+    noticeUser(p);
+    const s = stateOf(p);
+    if (s.mode !== modeShown) { if (modeShown) modeT = 0; modeShown = s.mode; }
+    if (hid(i, 'meterReads')) rMeter.set('?');
+    if (hid(i, 'changePct')) rChange.set('?');
+    rMeter.el.classList.toggle('bad', !hid(i, 'meterReads') && s.bad);
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    kick();
+    render(i);
+  });
+
+  // ================= known answers, worked out by hand =================
+  const atS = (i, o) => K.at(Object.assign({ step: i }, o || {}));
+  const r2 = (v) => Math.round(v * 100 + 1e-9) / 100, r1x = (v) => Math.round(v * 10 + 1e-9) / 10;
+  K.check('Divider of two 1 MΩ on 24 V: no meter gives 12.0 V each; 10 MΩ reads 11.4 V (4.8% low, top 12.6 V); 1 MΩ reads 8.00 V (33.3% low); 100 kΩ 2.00 V; 10 kΩ 0.235 V; 3 kΩ 0.0716 V (99.4% low)', () => {
+    const o = (k) => atS(3, { meter: k });
+    return K.near(acrossV(1e18, RD), 12, 1e-6) && sig3(o('10M').meterReads) === '11.4' && f1(-o('10M').changePct) === '4.8' && sig3(SUP - o('10M').meterReads) === '12.6' &&
+      K.near(par(1e7, RD), 909090.9, 0.1) && sig3(o('1M').meterReads) === '8.00' && f1(-o('1M').changePct) === '33.3' && sig3(o('100k').meterReads) === '2.00' &&
+      sig3(o('10k').meterReads) === '0.235' && sig3(o('3k').meterReads) === '0.0716' && f1(-o('3k').changePct) === '99.4' && o('3k').idealReads === 12;
+  });
+  K.check('The higher the meter\'s resistance, the less it loads the circuit: the reading rises with every larger setting toward the ideal', () => {
+    const v = ['3k', '10k', '100k', '1M', '10M'].map((k) => atS(3, { meter: k }).meterReads);
+    return v.every((x, k) => k === 0 || x > v[k - 1]) && v[4] < 12 && acrossV(1e12, RD) < 12 && acrossV(1e12, RD) > v[4];
+  }, { source: SRC3 });
+  K.check('Ideally the input is an open circuit on volts and a short circuit on amps: an endless meter reads the full share, and a meter with no resistance passes the full current', () =>
+    K.near(acrossV(1e20, RD), SUP / 2, 1e-9) && K.near(ghostV(1e20, C1), VL, 1e-9) && K.near(SUPS.cell.v / (SUPS.cell.rl + 0), 2, 1e-12), { source: SRC1 });
+  K.check('Putting the meter in the circuit changes the total resistance, and so the current it measures: every supply reads below its no-meter current', () =>
+    ['cell', 'dc24'].every((k) => { const o = atS(5, { supply: k }); return o.meterReads < o.idealReads; }) && atS(6).meterReads < atS(6).idealReads, { source: SRC1 });
+  K.check('On amps through 0.1 Ω: the 2 V cell into 1 Ω reads 1.82 A against 2.00 A (9.1% low, burden 0.18 V); 24 V into 12 Ω reads 1.98 A (0.8% low, burden 0.20 V); 12 V into 4 Ω reads 2.93 A against 3.00 A (burden 0.29 V)', () => {
+    const a = atS(5, { supply: 'cell' }), b = atS(5, { supply: 'dc24' }), c = atS(6);
+    return sig3(a.meterReads) === '1.82' && sig3(a.idealReads) === '2.00' && f1(-a.changePct) === '9.1' && f2(a.meterReads * RA) === '0.18' &&
+      sig3(b.meterReads) === '1.98' && sig3(b.idealReads) === '2.00' && f1(-b.changePct) === '0.8' && f2(b.meterReads * RA) === '0.20' &&
+      sig3(c.meterReads) === '2.93' && sig3(c.idealReads) === '3.00' && f2(c.meterReads * RA) === '0.29';
+  });
+  K.check('Ghost: 1 nF at 50 Hz is 3.18 MΩ; the 10 MΩ meter reads 219 V (4.7% low), 1 MΩ 68.9 V, 100 kΩ 7.22 V, 10 kΩ 0.723 V, 3 kΩ 0.217 V (99.9% low); added like resistors the 1 MΩ would read 55.0 V', () => {
+    const o = (k) => atS(9, { hook: 'ghost', meter: k });
+    return f2(xcOf(C1) / 1e6) === '3.18' && sig3(o('10M').meterReads) === '219' && f1(-o('10M').changePct) === '4.7' && sig3(o('1M').meterReads) === '68.9' &&
+      sig3(o('100k').meterReads) === '7.22' && sig3(o('10k').meterReads) === '0.723' && sig3(o('3k').meterReads) === '0.217' && f1(-o('3k').changePct) === '99.9' &&
+      o('3k').idealReads === 230 && f1(VL * 1e6 / (1e6 + xcOf(C1))) === '55.0' && sig3(atS(7).meterReads) === '219';
+  });
+  K.check('Shorter run: 0.5 nF is 6.37 MΩ at 50 Hz; a 10 MΩ meter reads 194 V on it, and the 3 kΩ setting 0.108 V', () =>
+    f2(xcOf(C2) / 1e6) === '6.37' && sig3(atS(10).meterReads) === '194' && sig3(ghostV(3e3, C2)) === '0.108');
+  K.check('A low-impedance input is not fooled by a ghost: the low setting collapses the ghost, while a supply with almost no resistance behind it holds its voltage', () =>
+    ghostV(3e3, C1) / VL < 0.001 && VL * 3e3 / (3e3 + 1) > 0.999 * VL, { source: SRC4 });
+  K.check('The triangle closes: at every setting the meter\'s and the capacitor\'s voltages, squared and added, make 230 V squared', () =>
+    Object.keys(RMS).every((k) => [C1, C2].every((c) => K.near(Math.hypot(ghostV(RMS[k], c), capV(RMS[k], c)), VL, 1e-9))));
+  K.check('Screen 5: 10 MΩ across two 10 kΩ reads 6 mV low, as the meter sees only 5 kΩ; on the 1 MΩ divider it sags 571 mV; the 3 kΩ setting across two 10 kΩ reads 4.50 V', () =>
+    K.near(par(RLO, RLO), 5000, 1e-9) && Math.round(1000 * (12 - atS(4).meterReads)) === 6 && Math.round(1000 * (12 - acrossV(1e7, RD))) === 571 && K.near(par(RD, RD), 5e5, 1e-6) && sig3(atS(11).meterReads) === '4.50' && K.near(par(3e3, RLO), 2307.7, 0.1));
+  K.check('The worked example: 10 MΩ across two 2.2 MΩ reads 10.8 V, 9.9% low; a meter a hundred times the circuit\'s 0.5 MΩ reads within 1%', () => {
+    const v = acrossV(1e7, 2.2e6), w = acrossV(100 * par(RD, RD), RD);
+    return f1(v) === '10.8' && f1(100 * (12 - v) / 12) === '9.9' && (12 - w) / 12 < 0.01 && (12 - w) / 12 > 0.009;
+  });
+  K.check('The typed answers: 3.18 MΩ, 8.00 V, 6 mV, 2.93 A, 68.9 V and 4.50 V come from the rule, and each slip is the mistake its hint names', () => {
+    const A = (n) => STEPS[idx(n)], sv = (d) => d.slips.map((x) => x.value).join(',');
+    const s0 = A('Recall: a capacitor at 50 Hz'), s2 = A('A 1 MΩ meter'), s4 = A('A stiff divider'), s6 = A('Burden on 12 V'), s8 = A('A 1 MΩ meter on the ghost'), s11 = A('Low impedance on the divider');
+    return s0.answer === r2(xcOf(C1) / 1e6) && sv(s0) === [r2(1 / (HZ * C1) / 1e6), r2(1 / (Math.PI * HZ * C1) / 1e6), +(xcOf(1e-6) / 1e6).toPrecision(3)].join(',') &&
+      s2.answer === r2(atS(2).meterReads) && sv(s2) === [SUP / 2, r1x(acrossV(1e7, RD)), r1x(SUP - acrossV(1e6, RD))].join(',') &&
+      s4.answer === Math.round(1000 * (12 - atS(4).meterReads)) && sv(s4) === [0, Math.round(1000 * (12 - acrossV(1e7, RD)))].join(',') &&
+      s6.answer === r2(atS(6).meterReads) && sv(s6) === [12 / 4, r2(atS(6).meterReads * RA)].join(',') &&
+      s8.answer === r1x(atS(8).meterReads) && s8.accept[0] === r1x(VL / Math.hypot(1, 3.18)) && sv(s8) === [r1x(VL / (1 + xcOf(C1) / 1e6)), Math.round(ghostV(1e7, C1)), VL].join(',') &&
+      s11.answer === r2(atS(11).meterReads) && sv(s11) === [12, r2(SUP * 3e3 / (3e3 + RLO)), r2(acrossV(3e3, RD))].join(',');
+  });
+  K.check('Each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options', () =>
+    STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && (d.script || []).every((e) => e[0] <= d.dur - 0.4))) &&
+    STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0) && STEPS.filter((d) => d.show).length === 5 && STEPS.length === 12);
+  K.check('On screens without controls, the hook-up, meter and supply pickers change nothing', () => [0, 1, 2, 4, 6, 7, 8, 10, 11].every((i) => {
+    const a = atS(i), b = atS(i, { hook: 'series', meter: '3k', supply: 'dc24' });
+    return a.meterReads === b.meterReads && a.idealReads === b.idealReads && a.changePct === b.changePct;
+  }));
+
+  K.ready();
+</script>

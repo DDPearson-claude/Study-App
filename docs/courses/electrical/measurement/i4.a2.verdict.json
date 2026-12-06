@@ -1,0 +1,247 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Steady voltage at the probes: 400 V at the main board and the distribution board, 230 V at the socket and across the live bar, 440 V on the insulated supply",
+        "ok": true
+      },
+      {
+        "label": "On volts the 10 MΩ lets 230 V push 23 µA; on amps the 0.1 Ω lets it push 2300 A, and 400 V push 4000 A",
+        "ok": true
+      },
+      {
+        "label": "The spike energy falls along the cable, and the tints change where it crosses a line: the main board falls in the CAT IV band, the distribution board in CAT III, the socket in CAT II",
+        "ok": true
+      },
+      {
+        "label": "A set survives where its category, the lower of meter and leads, matches or beats the tint; every meter here passes the steady test everywhere",
+        "ok": true
+      },
+      {
+        "label": "A CAT III 1000 V meter offers better protection than a CAT III 600 V meter, but a CAT II 1000 V meter is not better than a CAT III 600 V meter",
+        "ok": true,
+        "source": "https://media.fluke.com/26017a07-f3af-49c9-9a95-b1060068a09d_original%20file.pdf"
+      },
+      {
+        "label": "Higher categories are closer to the power source and need more protection",
+        "ok": true,
+        "source": "https://content.fluke.com/pdf/catalog/catalog-eng/files/assets/basic-html/page-12.html"
+      },
+      {
+        "label": "The test leads must have an equal or greater CAT rating as well: a CAT IV meter on CAT II leads is a CAT II set, and its leads flash over at the distribution board",
+        "ok": true,
+        "source": "https://media.fluke.com/26017a07-f3af-49c9-9a95-b1060068a09d_original%20file.pdf"
+      },
+      {
+        "label": "Ideally a meter is an open circuit for voltage measurements and a short circuit for current measurements",
+        "ok": true,
+        "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf"
+      },
+      {
+        "label": "The typed answers: 1 meter, 4000 A and 2300 A come from the rule, and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Thirteen screens, six that show and seven to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options",
+        "ok": true
+      },
+      {
+        "label": "A fired spike shows its result within 3 s, even at the socket, the farthest point",
+        "ok": true
+      },
+      {
+        "label": "On screens without controls, the point, meter, leads, dial and fuse switches change nothing",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "at",
+      "meter",
+      "leads",
+      "dial",
+      "fuse"
+    ],
+    "readouts": [
+      "steadyVolts",
+      "meterCurrent"
+    ],
+    "outputs": [
+      "steadyVolts",
+      "meterCurrent"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "The supply and its categories",
+          "A spike from the source",
+          "Where is the spike fiercest?",
+          "CAT II 1000 V at the distribution board",
+          "Which meter for 400 V?",
+          "Each meter at each point",
+          "Meters for the main board",
+          "The leads count too",
+          "A CAT IV meter on CAT II leads",
+          "A meter left on amps",
+          "On amps across two lines",
+          "An insulated supply",
+          "Still on amps"
+        ],
+        "value": 0
+      },
+      {
+        "id": "at",
+        "kind": "choice",
+        "label": "Meter at",
+        "options": [
+          "main",
+          "dist",
+          "socket"
+        ],
+        "labels": [
+          "Main board",
+          "Distribution board",
+          "Socket"
+        ],
+        "value": "main",
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "meter",
+        "kind": "choice",
+        "label": "Meter",
+        "options": [
+          "m2k",
+          "m3",
+          "m4"
+        ],
+        "labels": [
+          "CAT II 1000 V",
+          "CAT III 600 V",
+          "CAT IV 600 V"
+        ],
+        "value": "m3",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "leads",
+        "kind": "choice",
+        "label": "Leads",
+        "options": [
+          "l2",
+          "l3"
+        ],
+        "labels": [
+          "CAT II",
+          "CAT III"
+        ],
+        "value": "l3",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "dial",
+        "kind": "choice",
+        "label": "Dial",
+        "options": [
+          "volts",
+          "amps"
+        ],
+        "labels": [
+          "Volts",
+          "Amps"
+        ],
+        "value": "volts",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "fuse",
+        "kind": "choice",
+        "label": "Fuse",
+        "options": [
+          "hb",
+          "glass"
+        ],
+        "labels": [
+          "High-breaking fuse",
+          "Glass fuse"
+        ],
+        "value": "hb",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Fire a spike",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The spike"
+    ],
+    "answers": [
+      {
+        "id": "a-cnt",
+        "answer": 1,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-a400",
+        "answer": 4000,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-a230",
+        "answer": 2300,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

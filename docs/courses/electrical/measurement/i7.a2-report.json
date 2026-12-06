@@ -1,0 +1,281 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "On the 600.0 V range at 440.0 V the window is 2.2 V + 0.2 V = ±2.4 V, from 437.6 V to 442.4 V, 0.55% of the reading",
+        "ok": true
+      },
+      {
+        "label": "Accuracy is specified as ±(percent of reading + number of digits)",
+        "ok": true,
+        "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf"
+      },
+      {
+        "label": "Down the 600.0 V range the window's share rises at every reading while the digits part stays 0.2 V",
+        "ok": true
+      },
+      {
+        "label": "At 24.0 V the window is ±0.32 V, 1.3% of the reading; at 2.0 V it is ±0.21 V, 10.5%, 21 times the percentage part alone",
+        "ok": true
+      },
+      {
+        "label": "At the bottom of every range, a three-hundredth of its top, the window is the same 10.5% of the reading",
+        "ok": true
+      },
+      {
+        "label": "On the 6.000 V range 2.000 V has a window of ±0.012 V, 0.6% of the reading; above 6 V the display shows OL",
+        "ok": true
+      },
+      {
+        "label": "If the accuracy is worse than the resolution, a finer resolution has no effect on the accuracy",
+        "ok": true,
+        "source": "https://docs.keysight.com/kkbopen/how-do-i-calculate-the-accuracy-of-a-multimeter-577940567.html"
+      },
+      {
+        "label": "With either condition off the readouts show a dash; with both on the window is promised",
+        "ok": true
+      },
+      {
+        "label": "The tester: 2.00 MΩ gives 1.87 to 2.13 MΩ, all above 1 MΩ; 1.05 MΩ gives 0.97 to 1.13 MΩ, across it",
+        "ok": true
+      },
+      {
+        "label": "The ten repeats: mean 24.00 V, standard deviation 0.05 V; 2 × 0.05 ÷ √10 = 0.03 V, and with the ±0.14 V window the bracket is ±0.17 V, 23.83 V to 24.17 V",
+        "ok": true
+      },
+      {
+        "label": "The meter's 10 MΩ beside the lower 1 MΩ makes 0.909 MΩ, so the middle reads 11.43 V; its window, 11.35 V to 11.51 V, leaves out the 12.0 V",
+        "ok": true
+      },
+      {
+        "label": "Average-responding meters give correct readings for pure sine waves only",
+        "ok": true,
+        "source": "https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics"
+      },
+      {
+        "label": "The typed answers come from the rule (1.35 V, 4.5%, 0.14 V, 0.016 V), and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Sixteen screens, seven that show and nine to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options",
+        "ok": true
+      },
+      {
+        "label": "Each change shows within 3 s: the window eases 95% of the way in under 0.6 s, and the ten beads drop within 3.4 s",
+        "ok": true
+      },
+      {
+        "label": "On screens without controls, the settings change nothing",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "range",
+      "rdg",
+      "more",
+      "cal",
+      "temp",
+      "mr"
+    ],
+    "readouts": [
+      "pctPart",
+      "digitsPart",
+      "windowShare"
+    ],
+    "outputs": [
+      "pctPart",
+      "digitsPart",
+      "windowShare"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 15,
+        "step": 1,
+        "steps": [
+          "The window",
+          "A 230 V reading",
+          "Down the range",
+          "Low on the range",
+          "A lower range",
+          "A 24 V battery",
+          "More digits",
+          "Two meters",
+          "The conditions",
+          "Out of date and hot",
+          "Against a limit",
+          "Close to the limit",
+          "Repeats",
+          "Twenty-five readings",
+          "A gulpy current",
+          "A loaded divider"
+        ],
+        "value": 0
+      },
+      {
+        "id": "range",
+        "kind": "choice",
+        "label": "Range",
+        "options": [
+          6,
+          60,
+          600
+        ],
+        "labels": [
+          "6.000 V",
+          "60.00 V",
+          "600.0 V"
+        ],
+        "value": 600,
+        "index": 2,
+        "shown": false
+      },
+      {
+        "id": "rdg",
+        "kind": "control",
+        "label": "Reading",
+        "min": 2,
+        "max": 600,
+        "step": null,
+        "log": true,
+        "value": 440,
+        "shown": false
+      },
+      {
+        "id": "more",
+        "kind": "toggle",
+        "label": "More digits",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "cal",
+        "kind": "toggle",
+        "label": "Within calibration",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "temp",
+        "kind": "toggle",
+        "label": "Within temperature",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "mr",
+        "kind": "control",
+        "label": "Tester reading",
+        "min": 1,
+        "max": 3,
+        "step": 0.01,
+        "log": false,
+        "value": 2,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Repeat",
+      "Back",
+      "Continue",
+      "Start again",
+      "The window"
+    ],
+    "answers": [
+      {
+        "id": "a-w230",
+        "answer": 1.35,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-p5",
+        "answer": 4.5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-w24",
+        "answer": 0.14,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-b25",
+        "answer": 0.016,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 2 (the first step that shows a control)",
+    "range = 6",
+    "rdg = 144.16868484808526",
+    "more = true",
+    "cal = false",
+    "temp = false",
+    "mr = 2.5"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-360-light.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-360-light-end.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-360-dark.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-1280-light.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-1280-dark.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/measurement/i7.a2-1280-dark-end.png"
+  ]
+}

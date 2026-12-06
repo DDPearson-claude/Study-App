@@ -1,0 +1,764 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 46rem; }
+  .caption { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; max-width: 36rem; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  #waveBox svg, #barBox svg { max-width: 30rem; margin-inline: auto; }
+  .meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 10px 18px; }
+  #meterBox .key { margin-top: 8px; }
+  .fig text { font-family: var(--k-font); }
+  .fig .mt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .fig .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .fig .ttl { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .fig .bad { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .fig .q { font: 700 20px var(--k-font); fill: var(--k-muted); }
+  .fig .ax { stroke: var(--k-muted); stroke-width: 1.2; }
+  .fig .zero { stroke: var(--k-strong); stroke-width: 1; }
+  .fig .area { fill: var(--k-fill1); }
+  .fig .wv { fill: none; stroke: var(--k-accent2); stroke-width: 2.4; stroke-linejoin: round; }
+  .fig .wv.thin { stroke-width: 1.3; }
+  .fig .fund { fill: none; stroke: var(--k-amber-line); stroke-width: 3; stroke-linecap: round; }
+  .fig .box { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.4; }
+  .fig .box.lit { stroke: var(--k-accent2); stroke-width: 2; }
+  .fig .mfill { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.3; stroke-linejoin: round; }
+  .fig .avgl { stroke: var(--k-ink); stroke-width: 1.8; stroke-dasharray: 3 3; }
+  .fig .disp { stroke: var(--k-accent2); stroke-width: 3.4; stroke-linecap: round; }
+  .fig .disp.warn { stroke: var(--k-warn); }
+  .fig .lim { stroke: var(--k-amber-line); stroke-width: 2.2; stroke-dasharray: 8 4; }
+  .fig .arw { stroke: var(--k-muted); stroke-width: 1.6; }
+  .fig .arwh { fill: var(--k-muted); }
+  .fig .bar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.4; }
+  .fig .refl { stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 3 3; }
+  .k-readout.bad .k-readout-value { color: var(--k-warn); }
+  .gap { font-weight: 600; margin: 0; }
+  .gap.warn { color: var(--k-warn); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="fig" id="waveBox"><svg id="wave" viewBox="0 0 340 150" width="100%" role="img" aria-label=""></svg></div>
+    <div class="k-controls" id="controls"></div>
+    <div class="fig" id="meterBox">
+      <div class="meters">
+        <svg id="mAvg" viewBox="0 0 340 122" width="100%" role="img" aria-label=""></svg>
+        <svg id="mRms" viewBox="0 0 340 122" width="100%" role="img" aria-label=""></svg>
+      </div>
+      <div class="key">
+        <span><i class="swatch line" style="color:var(--k-accent2)"></i>The meter's display</span>
+        <span><i class="swatch line dash" style="color:var(--k-ink)"></i>An average</span>
+        <span id="keyLim"><i class="swatch line dash" style="color:var(--k-amber-line)"></i>Crest factor limit of 3</span>
+      </div>
+    </div>
+    <div class="fig" id="barBox"><svg id="bars" viewBox="0 0 340 200" width="100%" role="img" aria-label=""></svg></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="k-readouts" id="vouts"></div>
+    <p class="gap" id="gap"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Ideal waves and ideal meters, a sketch. The peaks, the 594 V pulses and the limit of 3 are examples.</p>
+
+<script>
+  // ================= the rules =================
+  // An average-responding meter flips the wave up, averages it and multiplies by 1.11, the sine's
+  // form factor (0.707 ÷ 0.637). A true-rms meter squares the wave, averages the squares and takes
+  // the root: the heating value. Every wave here is drawn with a peak of 1 and scaled by its peak.
+  const SCALE = 1.11;           // the average-responding meter's scale factor
+  const SUPPLY = 440, BRIDGE = 1.35;
+  const LINK = 594;             // the drive's DC link, 1.35 × 440 V
+  const LIMIT = 3;              // an example crest factor limit from a meter's sheet
+  const RED = 1;                // the gap line turns red past this error, in percent
+  const NC = 12;                // drive pulses per cycle in the sketch
+  const SRC1 = 'https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-ii-ac/ac-metering-circuits/ac-voltmeters-and-ammeters';
+  const SRC2 = 'https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics';
+  const SRC3 = 'https://media.fluke.com/45a4d887-4cdf-4563-886f-b10600664c53_original%20file.pdf';
+  const SHAPES = ['sine', 'triangle', 'square', 'gulps', 'drive'];
+  const el = (id) => document.getElementById(id);
+
+  // A wave with a peak of 1: the average of the wave flipped up, and the average of its square.
+  // Gulps are blocks of height 1 and width share d: squaring keeps the width, so both are d.
+  function shapeRule(shape, width) {
+    if (shape === 'sine') return { avg: 2 / Math.PI, ms: 0.5 };
+    if (shape === 'triangle') return { avg: 0.5, ms: 1 / 3 };
+    if (shape === 'gulps') return { avg: width, ms: width };
+    return { avg: 1, ms: 1 };   // the square, and the drive's pulses: at full height the whole time
+  }
+  function meters(shape, width, peak) {
+    const r = shapeRule(shape, width), rms = peak * Math.sqrt(r.ms), cheap = SCALE * peak * r.avg;
+    return { avg: peak * r.avg, rms, cheap, crest: 1 / Math.sqrt(r.ms), form: Math.sqrt(r.ms) / r.avg, err: 100 * (cheap - rms) / rms };
+  }
+  const errOf = (o) => 100 * (o.avgMeter - o.trueRms) / o.trueRms;
+
+  // The wave over two cycles, peak 1, with exact edges where it jumps.
+  function wavePts(shape, width, depth) {
+    const P = [];
+    if (shape === 'sine' || shape === 'triangle') {
+      for (let k = 0; k <= 160; k++) {
+        const t = k / 80, s = Math.sin(2 * Math.PI * t);
+        P.push([t, shape === 'sine' ? s : (2 / Math.PI) * Math.asin(K.clamp(s, -1, 1))]);
+      }
+      return P;
+    }
+    if (shape === 'drive') {
+      // Each carrier period spends the share (1 + depth × sin) ÷ 2 at +1 and the rest at −1.
+      const m = depth / 100;
+      P.push([0, -1]);
+      for (let k = 0; k < 2 * NC; k++) {
+        const c = (k + 0.5) / NC, w = (1 + m * Math.sin(2 * Math.PI * c)) / 2 / NC;
+        P.push([c - w / 2, -1], [c - w / 2, 1], [c + w / 2, 1], [c + w / 2, -1]);
+      }
+      P.push([2, -1]);
+      return P;
+    }
+    const h = (shape === 'square' ? 1 : width) / 4;   // a block's half-width, in cycles
+    P.push([0, 0]);
+    [0.25, 0.75, 1.25, 1.75].forEach((c, k) => {
+      const v = k % 2 ? -1 : 1;
+      P.push([c - h, 0], [c - h, v], [c + h, v], [c + h, 0]);
+    });
+    P.push([2, 0]);
+    return P;
+  }
+  // The wave flipped up (or squared), for the meters' first boxes.
+  function foldPts(s, squared) {
+    if (s.shape === 'square' || s.shape === 'drive' || (s.shape === 'gulps' && s.width >= 0.999)) return [[0, 1], [2, 1]];
+    if (s.shape === 'gulps') {
+      const h = s.width / 4, P = [];
+      [0.25, 0.75, 1.25, 1.75].forEach((c) => P.push([c - h, 0], [c - h, 1], [c + h, 1], [c + h, 0]));
+      return P;
+    }
+    return wavePts(s.shape).map((q) => [q[0], squared ? q[1] * q[1] : Math.abs(q[1])]);
+  }
+  // The mean of f(wave) over the two drawn cycles, segment by segment.
+  function meanOf(P, f) {
+    let s = 0;
+    for (let k = 1; k < P.length; k++) { const dt = P[k][0] - P[k - 1][0]; if (dt > 0) s += dt * (f(P[k][1]) + f(P[k - 1][1])) / 2; }
+    return s / 2;
+  }
+  // The fundamental's peak, from the drawn pulses (each piece is flat): 2 ÷ 2 cycles × ∫ v sin.
+  function fundOf(P) {
+    let s = 0;
+    for (let k = 1; k < P.length; k++) { const a = P[k - 1][0], b = P[k][0]; if (b > a) s += P[k][1] * (Math.cos(2 * Math.PI * a) - Math.cos(2 * Math.PI * b)) / (2 * Math.PI); }
+    return s;
+  }
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const OPT7 = ['Trust it, as true rms is right on any wave', 'It is outside the meter\'s promise, as the crest factor is 3.75', 'It is the peak'];
+  const OPT9 = ['The meter', 'The drive', 'Neither: they answer different questions'];
+  const STEPS = [
+    { kind: 'typed', name: 'Heat from a sine', wave: { shape: 'sine', peak: 20, unit: 'A' }, hide: ['trueRms', 'avgMeter', 'crest'],
+      ans: 's1', answer: 14.1, decimals: 1, unit: 'A', want: '14.1 A', right: 'Still there.',
+      task: 'A sine current peaks at 20 A. What steady DC current heats a cable just as much?',
+      hint: 'The steady DC that heats just as much is the rms. For a sine it is 0.707 of the peak.',
+      slips: [{ value: 12.7, hint: 'That is the half-cycle average, 0.637 of the peak. Heat needs the rms.' },
+        { value: 20, hint: 'That is the peak. The current spends most of each cycle below it.' },
+        { value: 28.3, hint: 'That multiplies by 1.41, the wrong way. The rms is the peak ÷ 1.41.' },
+        { value: 28.2, hint: 'That multiplies by 1.41, the wrong way. The rms is the peak ÷ 1.41.' }],
+      why: 'The steady DC that heats a resistance just as much is the rms value. For a sine it is 0.707 of the peak. So 0.707 × 20 = 14.1 A.' },
+    { show: true, name: 'Two meters, one sine', wave: { shape: 'sine', peak: 40, unit: 'A' }, demo: 'light', dur: 3.2,
+      text: 'One example current, a sine peaking at 40 A, feeds two meters. The *average-responding meter*, like many low-cost meters, flips the wave up, averages it and multiplies by 1.11. The *true-rms meter* squares the wave, averages the squares and takes the root. That root is the heating value. On a sine both land on 28.3 A. That is because 1.11 is the sine\'s own *form factor*, its rms ÷ its average.',
+      read: 'One example current, a sine peaking at 40 A, feeds two meters. The average-responding meter, like many low-cost meters, flips the wave up, averages it and multiplies by 1.11. The true-rms meter squares the wave, averages the squares and takes the root. That root is the heating value. On a sine both land on 28.3 A. That is because 1.11 is the sine\'s own form factor, its rms ÷ its average.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A square wave', wave: { shape: 'square', peak: 24, unit: 'V' }, hide: ['avgMeter'],
+      ans: 's3', answer: 26.6, decimals: 1, unit: 'V', want: '26.6 V',
+      task: 'An example square wave swings ±24 V. What does the average-responding meter show?',
+      hint: 'Flipped up, the square sits at 24 V. Then the meter multiplies by 1.11.',
+      slips: [{ value: 24, hint: '24 V is the true rms. The cheap meter multiplies the average by 1.11.' },
+        { value: 17, hint: 'That uses the sine\'s 0.707. A square sits at its full height the whole time.' },
+        { value: 21.6, hint: 'That divides by 1.11. The meter multiplies by it.' }],
+      why: 'Flipped up, the square sits at 24 V the whole time, so its average is 24 V. The meter shows 1.11 × 24 = 26.6 V. The true rms is 24 V, so it reads 11% high.' },
+    { show: true, free: true, name: 'Narrow gulps', wave: { shape: 'gulps', peak: 40, unit: 'A', width: 0.25, depth: 80 }, demo: 'light', dur: 3.2,
+      text: 'A rectifier with a reservoir capacitor draws current in short gulps near each peak. Here each gulp is a block 40 A tall and a quarter of the half cycle wide. The cheap meter shows 11.1 A against a true 20.0 A. Slide the width and watch the gap. The average shrinks with the width. The rms shrinks only with its square root. Try the other waves too.',
+      read: 'A rectifier with a reservoir capacitor draws current in short gulps near each peak. Here each gulp is a block 40 A tall and a quarter of the half cycle wide. The cheap meter shows 11.1 A against a true 20.0 A. The average shrinks with the width. The rms shrinks only with its square root. A square wave reads 11% high, and a triangle 3.9% low.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A battery charger', wave: { shape: 'gulps', peak: 50, unit: 'A', width: 0.25 }, hide: ['avgMeter'],
+      ans: 's5', answer: 13.9, decimals: 1, unit: 'A', want: '13.9 A',
+      task: 'A battery charger draws gulps 50 A tall, each a quarter of the half cycle wide. What does the average-responding meter show?',
+      hint: 'Find the flipped-up average first. It is the height × the width share.',
+      slips: [{ value: 25, hint: '25 A is the true rms. The cheap meter averages instead.' },
+        { value: 12.5, hint: '12.5 A is the average. The meter multiplies it by 1.11.' },
+        { value: 35.4, hint: 'That uses the sine\'s 0.707. These gulps are not a sine.' }],
+      why: 'The flipped-up average is 50 × 0.25 = 12.5 A. The meter shows 1.11 × 12.5 = 13.9 A. The true rms is 50 × √0.25 = 25 A. So the cheap meter reads 44.5% low.' },
+    { show: true, free: true, name: 'Crest factor', wave: { shape: 'gulps', peak: 40, unit: 'A', width: 0.25, depth: 80 }, demo: 'width', dur: 3.6,
+      script: [[1.2, 0.2], [2.0, 0.15], [2.8, 0.1]],
+      text: 'The *crest factor* is the peak ÷ the rms. It is 1.41 for a sine and 2.00 for quarter-width gulps. Narrow the gulps and it climbs. A true-rms meter is right on any shape only within its crest factor limit. The line across its Root box marks an example limit of 3. At width 0.10 the crest factor is 3.16. The rms falls below the line, and the display reads Outside its promise.',
+      read: 'The crest factor is the peak ÷ the rms. It is 1.41 for a sine and 2.00 for quarter-width gulps. Narrow the gulps and it climbs. A true-rms meter is right on any shape only within its crest factor limit. The line across its Root box marks an example limit of 3. At width 0.10 the crest factor is 3.16. The rms falls below the line, and the display reads Outside its promise.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Trust 12 A?', wave: { shape: 'gulps', peak: 45, unit: 'A', width: Math.pow(12 / 45, 2) }, hide: ['crest', 'limit', 'form'], noGap: true,
+      task: 'A true-rms meter whose sheet allows a crest factor of 3 reads 12 A. The current peaks at 45 A. What do you make of 12 A?',
+      opts: OPT7, want: OPT7[1], hint: 'True rms holds only within the crest factor the sheet allows. Work out 45 ÷ 12.',
+      hints: { [OPT7[0]]: 'True rms holds only within the crest factor the sheet allows. Work out 45 ÷ 12.', [OPT7[2]]: 'The peak is 45 A. A true-rms meter shows the heating value, not the peak.' },
+      sayDone: 'The crest factor is 45 ÷ 12 = 3.75, past the limit of 3. So the 12 A is outside what the meter promises.',
+      why: 'The crest factor is the peak ÷ the rms, 45 ÷ 12 = 3.75. The sheet allows 3. So the 12 A is outside what its maker promises, and you cannot tell how far off it is.' },
+    { show: true, free: true, name: 'A drive output', wave: { shape: 'drive', peak: LINK, unit: 'V', width: 0.25, depth: 80 }, demo: 'drive', dur: 3.2,
+      text: 'A drive feeds a motor winding with pulses. Here they switch between +594 V and −594 V, the DC link a 440 V supply gives. Inside them sits a smooth sine, the *fundamental*. The winding smooths its current to follow it, and that turns the motor. At any depth the pulses heat like 594 V. At 80% the fundamental is 336 V. The cheap meter shows 659 V.',
+      read: 'A drive feeds a motor winding with pulses. Here they switch between +594 V and −594 V, the DC link a 440 V supply gives. Inside them sits a smooth sine, the fundamental. The winding smooths its current to follow it, and that turns the motor. At any depth the pulses heat like 594 V. At 80% the fundamental is 336 V. The cheap meter shows 659 V.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Which is faulty?', wave: { shape: 'drive', peak: LINK, unit: 'V', depth: 80 },
+      task: 'A true-rms meter on the winding shows 594 V. The drive\'s display shows 336 V. Which is faulty?',
+      opts: OPT9, want: OPT9[2], hint: 'Ask what each one measures.',
+      hints: { [OPT9[0]]: 'A true-rms meter shows the heating value. On these pulses that is 594 V.', [OPT9[1]]: 'The drive shows the fundamental, the part that turns the motor. At 80% that is 336 V.' },
+      why: 'The true-rms meter gives the pulses\' heating value, 594 V. The drive shows the fundamental\'s rms, 0.707 × 0.8 × 594 = 336 V. Both are right. They answer different questions.' },
+    { show: true, bars: true, name: 'One rule, five waves', wave: { shape: 'gulps', peak: 40, unit: 'A', width: 0.25 }, demo: 'bars', dur: 3.6,
+      text: 'Each bar is the cheap meter\'s reading ÷ the true rms. A bar ending on the line at 1.00 is a right reading. The 1.11 suits only the sine. A flat wave like the square has a smaller form factor, so it reads high. A peaky wave like the gulps has a bigger one, so it reads low. The meter\'s rule causes the error, and the wave sets its size.',
+      read: 'Each bar is the cheap meter\'s reading ÷ the true rms. A bar ending on the line at 1.00 is a right reading. The 1.11 suits only the sine. A flat wave like the square has a smaller form factor, so it reads high. A peaky wave like the gulps has a bigger one, so it reads low. The meter\'s rule causes the error, and the wave sets its size.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Half depth', wave: { shape: 'drive', peak: LINK, unit: 'V', depth: 50 }, hide: ['fund'],
+      ans: 's11', answer: 210, decimals: 0, unit: 'V', want: '210 V',
+      task: 'On the same drive at 50% depth, what is the fundamental\'s rms?',
+      hint: 'The fundamental peaks at the depth × 594 V. Its rms is 0.707 of that.',
+      slips: [{ value: 594, hint: '594 V is the heating value. It does not change with depth.' },
+        { value: 297, hint: '297 V is the fundamental\'s peak. Its rms is 0.707 of that.' },
+        { value: 659, hint: '659 V is the cheap meter\'s reading.' }],
+      why: 'The fundamental peaks at 0.5 × 594 = 297 V. Its rms is 0.707 × 297 = 210 V. The heating value stays at 594 V, and the cheap meter at 659 V.' },
+    { kind: 'typed', name: 'Narrow gulps, true rms', wave: { shape: 'gulps', peak: 30, unit: 'A', width: 1 / 9 }, hide: ['trueRms', 'crest', 'limit', 'form'],
+      ans: 's12', answer: 10, decimals: 1, unit: 'A', want: '10.0 A',
+      task: 'Gulps 30 A tall, each a ninth of the half cycle wide, go through a true-rms meter. What does it show?',
+      hint: 'A gulp\'s rms is its height × the square root of its width share.',
+      slips: [{ value: 3.7, hint: '3.7 A is the cheap meter, 1.11 × the average.' },
+        { value: 3.3, hint: '3.3 A is the average. The rms keeps the square root of the width.' },
+        { value: 21.2, hint: 'That uses the sine\'s 0.707. These gulps are not a sine.' }],
+      why: 'Squaring keeps the width and squares the height. So the mean square is 30² ÷ 9 = 100, and the rms is √100 = 10.0 A. The cheap meter shows only 3.7 A. The crest factor is 30 ÷ 10 = 3.00, right at the example limit.' },
+  ];
+  const FINISH = 'An average-responding meter shows 1.11 times the flipped-up average. That is right on a sine only. Peaky waves read low and flat ones read high. A true-rms meter squares, averages and takes the root, so it shows the heating value on any shape, within its crest factor limit. Next: the meter is part of the circuit.';
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+
+  // What the picture shows for a screen and the controls: the screen's own wave, or on a screen
+  // that offers the controls, the wave picked there.
+  function stateOf(p) {
+    const i = K.clamp(Math.round(+p.step) || 0, 0, STEPS.length - 1), d = STEPS[i], w = d.wave;
+    let shape = w.shape, width = w.width != null ? w.width : 0.25, depth = w.depth != null ? w.depth : 80;
+    if (d.free) {
+      if (SHAPES.indexOf(p.shape) >= 0) shape = p.shape;
+      if (shape === 'gulps' && isFinite(+p.width)) width = K.clamp(+p.width, 0.1, 1);
+      if (shape === 'drive' && isFinite(+p.depth)) depth = K.clamp(+p.depth, 0, 100);
+    }
+    const drive = shape === 'drive', peak = drive ? LINK : w.peak, s = meters(shape, width, peak);
+    s.i = i; s.shape = shape; s.width = width; s.depth = depth; s.drive = drive; s.peak = peak;
+    s.unit = drive ? 'V' : w.unit;
+    s.fund = drive ? (depth / 100) * LINK / Math.SQRT2 : 0;
+    s.outside = s.crest > LIMIT + 1e-9;
+    return s;
+  }
+  const sigOf = (p) => [p.shape, p.width, p.depth].join('|');
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '';
+  let T = 0, R = 1, nextEv = 0, demoLive = false;   // T: time on this screen's demonstration; R: time since a puzzle was solved
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  // A puzzle's figure stays hidden until it is checked.
+  function hid(i, key) { const d = STEPS[i]; return !d.show && !!d.hide && d.hide.indexOf(key) >= 0 && !solved(S[i]); }
+  const limitOn = (i) => i >= 5 && !hid(i, 'limit');
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = String(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+  const f0 = (v) => K.fmt(v, { decimals: 0 }), f1 = (v) => K.fmt(v, { decimals: 1 }), f2 = (v) => K.fmt(v, { decimals: 2 });
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const shapeCtl = K.choice({ id: 'shape', label: 'Wave', options: [{ value: 'sine', label: 'Sine' }, { value: 'triangle', label: 'Triangle' }, { value: 'square', label: 'Square' }, { value: 'gulps', label: 'Gulps' }, { value: 'drive', label: 'Drive' }], value: 'gulps', into: '#controls' });
+  const widthCtl = K.control({ id: 'width', label: 'Gulp width', min: 0.1, max: 1, step: 0.05, value: 0.25, snap: [0.1, 0.25, 1], fmt: (v) => K.fmt(v, { decimals: 2 }) + ' of a half cycle', into: '#controls' });
+  const depthCtl = K.control({ id: 'depth', label: 'Depth', min: 0, max: 100, step: 5, value: 80, unit: '%', snap: [50, 80], into: '#controls' });
+
+  const unitNow = () => stateOf(K.params()).unit;
+  const rTrue = K.readout({ id: 'trueRms', label: 'True-rms meter', decimals: 1, fmt: (v) => f1(v) + ' ' + unitNow(), into: '#outs' });
+  const rAvg = K.readout({ id: 'avgMeter', label: 'Average-responding meter', decimals: 1, fmt: (v) => f1(v) + ' ' + unitNow(), into: '#outs' });
+  const rCrest = K.readout({ id: 'crest', label: 'Crest factor', decimals: 2, into: '#outs' });
+  const rHeat = K.readout({ id: 'heatV', label: 'Heating value', unit: 'V', decimals: 0, into: '#vouts' });
+  const rFund = K.readout({ id: 'fundV', label: 'Fundamental', unit: 'V', decimals: 0, into: '#vouts' });
+  const rCheap = K.readout({ id: 'cheapV', label: 'Cheap meter', unit: 'V', decimals: 0, into: '#vouts' });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; R = 0; }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); R = 0; }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1;
+    else R = 0;
+  } });
+  // Why? opens only once Check has been pressed: after the answer, or after a missed pick.
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    anim.pause(); T = 0; nextEv = 0; demoLive = true;
+    if (d.free) resetControls(d);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    if (!finished) return;
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs every demonstration and every reveal =================
+  const anim = K.anim({ button: false, label: 'The meters', step: (dt) => {
+    if (finished) return false;
+    dt = Math.min(dt, 0.1);
+    T += dt; R += dt;
+    runScript();
+    render(at());
+    return busy();
+  } });
+  const busy = () => { const d = STEPS[at()]; return T < (d.show ? d.dur : 0) || R < 0.7; };
+  function kick() {
+    if (quiet()) { finishDemo(); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  function resetControls(d) {
+    shapeCtl.set(d.wave.shape, true); widthCtl.set(d.wave.width, true); depthCtl.set(d.wave.depth, true);
+    lastSig = sigOf(K.params());
+  }
+  function scriptWidth(v) { widthCtl.set(v, true); lastSig = sigOf(K.params()); K.refresh(); }
+  function runScript() {
+    const d = STEPS[at()];
+    if (!demoLive || !d.script) return;
+    while (nextEv < d.script.length && T >= d.script[nextEv][0]) { const v = d.script[nextEv][1]; nextEv++; scriptWidth(v); }
+  }
+  // Jump to the end of the demonstration (reduced motion, the self-test, the read-through's still).
+  function finishDemo() {
+    const d = STEPS[at()];
+    T = Math.max(T, d.dur || 0); R = Math.max(R, 1);
+    const live = demoLive;
+    demoLive = false;
+    if (live && d.script && nextEv < d.script.length) { nextEv = d.script.length; scriptWidth(d.script[d.script.length - 1][1]); }
+  }
+  // Dan's own move on a screen with controls ends its demonstration where it stands.
+  function noticeUser(p) {
+    const sg = sigOf(p);
+    if (sg === lastSig) return;
+    lastSig = sg;
+    const d = STEPS[at()];
+    if (d.free && demoLive) { demoLive = false; T = Math.max(T, d.dur); }
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    anim.pause(); T = 0; R = 1; nextEv = 0; demoLive = !!d.show;
+    enter('stepbox');
+    if (d.free) resetControls(d);
+    K.refresh();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause();
+    if (d.free) resetControls(d);
+    nextEv = 0; demoLive = true;
+    finishDemo();
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+  // When each part arrives on this screen.
+  function boxAlpha(k) {
+    const d = STEPS[at()];
+    if (!d.show) return 1;
+    if (d.demo === 'light') return K.arrive(T, 0.5 + 0.7 * k);
+    if (d.demo === 'drive') return K.arrive(T, 1.0 + 0.6 * k);
+    return 1;
+  }
+  const fundAlpha = () => (STEPS[at()].demo === 'drive' ? K.arrive(T, 0.4) : 1);
+  const limitAlpha = (i) => (STEPS[i].demo === 'width' ? K.arrive(T, 0.3) : revealA(i, 'limit'));
+  const statusAlpha = (i) => (STEPS[i].demo === 'width' && demoLive ? K.arrive(T, 2.8, 0.4) : revealA(i, 'limit'));
+  function revealA(i, key) { const d = STEPS[i]; return d.hide && d.hide.indexOf(key) >= 0 ? K.arrive(R, 0, 0.6) : 1; }
+
+  // ================= drawing =================
+  const r1 = (v) => Math.round(v * 10) / 10;
+  function add(parent, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; parent.appendChild(n); return n; }
+
+  // The wave across the top: two cycles against time.
+  const WX0 = 56, WX1 = 330, WY = 70, WH = 46;
+  const wx = (t) => WX0 + t * (WX1 - WX0) / 2, wy = (v) => WY - v * WH;
+  function waveWords(s) {
+    const pk = f0(s.peak) + ' ' + s.unit;
+    if (s.drive) return 'Pulses switching between +594 V and −594 V over two cycles, with the fundamental, a smooth sine at ' + s.depth + '% depth, drawn over them.';
+    if (s.shape === 'sine') return 'A sine peaking at ' + pk + ', over two cycles.';
+    if (s.shape === 'triangle') return 'A triangle wave peaking at ' + pk + ', over two cycles.';
+    if (s.shape === 'square') return 'A square wave sitting at ' + pk + ' one way or the other, over two cycles.';
+    return 'Gulps of current over two cycles: blocks ' + pk + ' tall and ' + f2(s.width) + ' of each half cycle wide, one forward at each positive peak and one back at each negative peak, with nothing between.';
+  }
+  function drawWave(s, i) {
+    const svg = el('wave');
+    svg.textContent = '';
+    const P = wavePts(s.shape, s.width, s.depth), u = s.unit;
+    add(svg, 'text', { class: 'mt', x: WX0 + 4, y: 14 }, (u === 'V' ? 'Voltage' : 'Current') + ', two cycles');
+    add(svg, 'line', { class: 'ax', x1: WX0, y1: wy(1) - 4, x2: WX0, y2: wy(-1) + 4 });
+    add(svg, 'line', { class: 'zero', x1: WX0, y1: WY, x2: WX1, y2: WY });
+    [1, -1].forEach((v) => {
+      add(svg, 'line', { class: 'ax', x1: WX0 - 4, y1: wy(v), x2: WX0, y2: wy(v) });
+      add(svg, 'text', { class: 'lb', x: WX0 - 7, y: wy(v) + 4.5, 'text-anchor': 'end' }, (v < 0 ? '−' : '') + f0(s.peak) + ' ' + u);
+    });
+    const line = P.map((q, k) => (k ? 'L' : 'M') + r1(wx(q[0])) + ' ' + r1(wy(q[1]))).join('');
+    if (!s.drive) add(svg, 'path', { class: 'area', d: 'M' + wx(0) + ' ' + WY + 'L' + line.slice(1) + 'L' + wx(2) + ' ' + WY + 'Z' });
+    add(svg, 'path', { class: s.drive ? 'wv thin' : 'wv', d: line });
+    if (s.drive) {
+      const g = add(svg, 'g', {}), m = s.depth / 100;
+      let f = '';
+      for (let k = 0; k <= 160; k++) { const t = k / 80; f += (k ? 'L' : 'M') + r1(wx(t)) + ' ' + r1(wy(m * Math.sin(2 * Math.PI * t))); }
+      add(g, 'path', { class: 'fund', d: f });
+      K.fade(g, fundAlpha(), 0);
+      add(svg, 'line', { class: 'wv thin', x1: WX0, y1: 138, x2: WX0 + 18, y2: 138 });
+      add(svg, 'text', { class: 'mt', x: WX0 + 24, y: 142.5 }, 'pulses');
+      add(svg, 'line', { class: 'fund', x1: WX0 + 96, y1: 138, x2: WX0 + 114, y2: 138 });
+      add(svg, 'text', { class: 'mt', x: WX0 + 120, y: 142.5 }, 'fundamental');
+    } else if (!hid(i, 'form')) {
+      const t = add(svg, 'text', { class: 'mt', x: WX0, y: 142.5 }, 'Form factor ' + f2(s.form));
+      K.fade(t, revealA(i, 'form'), 0);
+    }
+    svg.setAttribute('aria-label', waveWords(s) + (s.drive || hid(i, 'form') ? '' : ' Its form factor is ' + f2(s.form) + '.'));
+  }
+
+  // Each meter: its rule as three boxes. The first two show the wave as the meter treats it; the
+  // last shows the display, on the same scale as the wave's peak.
+  const BX = [10, 122, 234], BW = 96, BT = 26, BB = 96, BASE = 90, PX = 50;
+  const by = (v) => BASE - v * PX;
+  function miniArea(g, bx, pts) {
+    const x = (t) => bx + 6 + t * 42;
+    let d = 'M' + r1(x(0)) + ' ' + BASE;
+    pts.forEach((q) => { d += 'L' + r1(x(q[0])) + ' ' + r1(by(q[1])); });
+    d += 'L' + r1(x(2)) + ' ' + BASE + 'Z';
+    add(g, 'path', { class: 'mfill', d });
+  }
+  function hline(g, bx, v, cls) { return add(g, 'line', { class: cls, x1: bx + 6, y1: r1(by(v)), x2: bx + 90, y2: r1(by(v)) }); }
+  function drawMeter(cheap, s, i) {
+    const svg = el(cheap ? 'mAvg' : 'mRms');
+    svg.textContent = '';
+    const r = shapeRule(s.shape, s.width), hide = hid(i, cheap ? 'avgMeter' : 'trueRms');
+    const lim = !cheap && limitOn(i), out = lim && s.outside && !hide;
+    add(svg, 'text', { class: 'ttl', x: 10, y: 16 }, cheap ? 'Average-responding meter' : 'True-rms meter');
+    const names = cheap ? ['Flip up', 'Average', '× 1.11'] : ['Square', 'Average', 'Root'];
+    BX.forEach((bx, k) => {
+      const a = boxAlpha(k);
+      add(svg, 'rect', { class: 'box' + (a > 0.02 ? ' lit' : ''), x: bx, y: BT, width: BW, height: BB - BT, rx: 6 });
+      add(svg, 'text', { class: 'lb', x: bx + BW / 2, y: 114, 'text-anchor': 'middle' }, names[k]);
+      if (k < 2) {
+        add(svg, 'line', { class: 'arw', x1: bx + BW + 2, y1: 61, x2: bx + BW + 9, y2: 61 });
+        add(svg, 'path', { class: 'arwh', d: 'M' + (bx + BW + 9) + ' 57L' + (bx + BW + 14) + ' 61L' + (bx + BW + 9) + ' 65Z' });
+      }
+      const g = add(svg, 'g', {});
+      K.fade(g, a, 0);
+      if (k < 2) miniArea(g, bx, foldPts(s, !cheap));
+      if (k === 1) hline(g, bx, cheap ? r.avg : r.ms, 'avgl');
+      if (k === 2) {
+        if (hide) { add(g, 'text', { class: 'q', x: bx + BW / 2, y: 68, 'text-anchor': 'middle' }, '?'); return; }
+        if (cheap) hline(g, bx, r.avg, 'avgl');
+        if (lim) { const l = hline(g, bx, 1 / LIMIT, 'lim'); K.fade(l, limitAlpha(i), 0); }
+        const gg = add(g, 'g', {});
+        hline(gg, bx, cheap ? SCALE * r.avg : Math.sqrt(r.ms), 'disp' + (out && statusAlpha(i) > 0.5 ? ' warn' : ''));
+        K.fade(gg, revealA(i, cheap ? 'avgMeter' : 'trueRms'), 0);
+      }
+    });
+    if (out) { const t = add(svg, 'text', { class: 'bad', x: 330, y: 16, 'text-anchor': 'end' }, 'Outside its promise'); K.fade(t, statusAlpha(i), 0); }
+    const words = cheap ? 'The average-responding meter: flip the wave up, take the average, multiply by 1.11.' : 'The true-rms meter: square the wave, take the average of the squares, then the root.';
+    const end = hide ? ' Its display is hidden until you check.'
+      : cheap ? ' Its display line sits ' + (Math.abs(s.err) <= RED ? 'level with' : s.err < 0 ? 'below' : 'above') + ' the true-rms display.'
+      : lim ? ' A line marks a crest factor limit of 3.' + (out ? ' The rms falls below it, so the display is outside its promise.' : '') : '';
+    svg.setAttribute('aria-label', words + end);
+  }
+
+  // The bars: the cheap meter's reading ÷ the true rms, for each wave.
+  const BARS = [['Sine', 'sine'], ['Square', 'square'], ['Triangle', 'triangle'], ['Quarter gulps', 'gulps'], ['Drive', 'drive']];
+  const ratioOf = (shape) => { const m = meters(shape, 0.25, 1); return m.cheap / m.rms; };
+  const ratioText = (shape) => K.fmt(ratioOf(shape), { decimals: shape === 'gulps' ? 3 : 2 });
+  const RB0 = 108, RPX = 146, RX1 = RB0 + RPX;
+  function drawBars() {
+    const svg = el('bars');
+    svg.textContent = '';
+    add(svg, 'text', { class: 'lb', x: 10, y: 16 }, 'Cheap meter\'s reading ÷ true rms');
+    add(svg, 'text', { class: 'mt', x: RX1, y: 36, 'text-anchor': 'middle' }, '1.00 is right');
+    let d = 'M' + RX1 + ' 40V46';
+    for (let k = 0; k < BARS.length; k++) { const y = 46 + 28 * k + 18; d += 'M' + RX1 + ' ' + y + 'V' + (y + (k < BARS.length - 1 ? 10 : 6)); }
+    add(svg, 'path', { class: 'refl', d });
+    BARS.forEach((b, k) => {
+      const y = 46 + 28 * k, g = K.ease(K.clamp((T - (0.3 + 0.55 * k)) / 0.6, 0, 1)), full = ratioOf(b[1]) * RPX;
+      add(svg, 'text', { class: 'lb', x: 102, y: y + 13.5, 'text-anchor': 'end' }, b[0]);
+      if (g > 0.001) add(svg, 'rect', { class: 'bar', x: RB0, y, width: r1(Math.max(1, full * g)), height: 18, rx: 3 });
+      const t = add(svg, 'text', { class: 'lb', x: r1(RB0 + full + 6), y: y + 13.5 }, ratioText(b[1]));
+      K.fade(t, g, 0);
+    });
+    add(svg, 'text', { class: 'mt', x: RX1 - 8, y: 196, 'text-anchor': 'end' }, 'reads low');
+    add(svg, 'text', { class: 'mt', x: RX1 + 8, y: 196 }, 'reads high');
+    svg.setAttribute('aria-label', 'Bars of the cheap meter\'s reading ÷ the true rms: ' + BARS.map((b) => b[0].toLowerCase() + ' ' + ratioText(b[1])).join(', ') + '. A line at 1.00 marks a right reading. Bars past it read high, and bars short of it read low.');
+  }
+
+  // ================= what is on screen, in words =================
+  function sayNow(s, i) {
+    const d = STEPS[i];
+    if (!d.show && d.sayDone) return d.sayDone;
+    if (s.drive) {
+      if (s.depth === 0) return 'At 0% depth the fundamental is 0 V, so nothing turns the motor. The pulses still heat like 594 V, and the cheap meter still shows 659 V.';
+      return 'The pulses heat like ' + f0(s.rms) + ' V at any depth. At ' + s.depth + '% the fundamental that turns the motor is ' + f0(s.fund) + ' V, and the cheap meter shows ' + f0(s.cheap) + ' V.';
+    }
+    const u = ' ' + s.unit, A = f1(s.cheap) + u, B = f1(s.rms) + u;
+    if (limitOn(i) && s.outside) return 'The crest factor is ' + f2(s.crest) + ', past the limit of 3. So even the true-rms reading, ' + B + ', is outside its promise, and the cheap meter shows just ' + A + '.';
+    if (s.shape === 'sine') return 'On a sine both meters show ' + B + '. The 1.11 was made for a sine, so the cheap meter lands on the heating value.';
+    if (Math.abs(s.err) <= RED) return 'Here the cheap meter shows ' + A + ' and the wave heats like ' + B + '. They agree only by chance, because this form factor, ' + f2(s.form) + ', sits close to the sine\'s 1.11.';
+    return 'The cheap meter shows ' + A + ', but the wave heats like ' + B + '. This form factor is ' + f2(s.form) + ', not the sine\'s 1.11, so it reads ' + f1(Math.abs(s.err)) + '% ' + (s.err < 0 ? 'low' : 'high') + '.';
+  }
+  function gapNow(s) {
+    if (s.drive) return 'Gap: the cheap meter reads ' + f1(Math.abs(s.err)) + '% above the heating value.';
+    if (Math.abs(s.err) <= RED) return 'Gap: the two meters agree to within 1%.';
+    return 'Gap: the average-responding meter reads ' + f1(Math.abs(s.err)) + '% ' + (s.err < 0 ? 'low' : 'high') + '.';
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i, s) {
+    const d = STEPS[i], st = S[i], sol = solved(st), bars = !!d.bars;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    el('waveBox').hidden = bars;
+    el('meterBox').hidden = bars;
+    el('barBox').hidden = !bars;
+    el('keyLim').hidden = !limitOn(i);
+    el('controls').hidden = finished || !d.free;
+    widthCtl.el.hidden = s.shape !== 'gulps';
+    depthCtl.el.hidden = s.shape !== 'drive';
+    replayBtn.el.hidden = !d.show || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const say = el('say'), sayText = !bars && (d.show || sol) ? sayNow(s, i) : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    el('outs').hidden = bars || s.drive;
+    el('vouts').hidden = bars || !s.drive;
+    const gap = el('gap'), gapOn = !bars && !d.noGap && (d.show || sol);
+    gap.hidden = !gapOn;
+    if (gapOn) { gap.textContent = gapNow(s); gap.className = 'gap' + (Math.abs(s.err) > RED ? ' warn' : ''); }
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = d.right || 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) {
+    const s = stateOf(K.params());
+    layout(i, s);
+    if (STEPS[i].bars) drawBars();
+    else { drawWave(s, i); drawMeter(true, s, i); drawMeter(false, s, i); }
+  }
+
+  // The pure model: the screen and its controls -> the two meters' readings, the crest factor and the
+  // form factor (rms ÷ average, the tag under the wave; for blocks it equals the crest factor).
+  K.model((p) => { const s = stateOf(p); return { trueRms: s.rms, avgMeter: s.cheap, crest: s.crest, form: s.form }; });
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); return; }
+    noticeUser(p);
+    const s = stateOf(p);
+    if (hid(i, 'trueRms')) rTrue.set('?');
+    if (hid(i, 'avgMeter')) rAvg.set('?');
+    if (hid(i, 'crest')) rCrest.set('?');
+    rHeat.set(s.rms); rCheap.set(s.cheap); rFund.set(hid(i, 'fund') ? '?' : s.fund);
+    rTrue.el.classList.toggle('bad', !hid(i, 'trueRms') && limitOn(i) && s.outside);
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const atS = (i, o) => K.at(Object.assign({ step: i }, o || {}));
+  K.check('A sine of 40 A peak: its flipped-up average is 25.5 A, both meters show 28.3 A and its crest factor is 1.41', () => {
+    const o = atS(1);
+    return K.near(40 * shapeRule('sine').avg, 25.465, 0.001) && f1(o.trueRms) === '28.3' && f1(o.avgMeter) === '28.3' && K.near(o.crest, 1.4142, 0.0001) && Math.abs(errOf(o)) < RED;
+  });
+  K.check('The average-responding meter is calibrated to indicate 1.11 times the average it measures', () =>
+    SCALE === 1.11 && K.near(atS(3, { shape: 'square' }).avgMeter, 1.11 * 40, 1e-9), { source: SRC1 });
+  K.check('The rms value is the DC heating value: the root of the mean square of each drawn wave matches the true-rms meter', () => {
+    const cases = [['sine', 0.25, 80], ['triangle', 0.25, 80], ['square', 0.25, 80], ['gulps', 0.25, 80], ['gulps', 0.1, 80], ['drive', 0.25, 80]];
+    return cases.every((c) => {
+      const o = atS(3, { shape: c[0], width: c[1], depth: c[2] }), pk = c[0] === 'drive' ? LINK : 40;
+      return K.near(pk * Math.sqrt(meanOf(wavePts(c[0], c[1], c[2]), (v) => v * v)), o.trueRms, 0.003 * o.trueRms);
+    });
+  }, { source: SRC3 });
+  K.check('Square of 40 A: 44.4 A against 40.0 A, 11.0% high. Triangle: 22.2 A against 23.1 A, 3.9% low, crest factor 1.73', () => {
+    const q = atS(3, { shape: 'square' }), t = atS(3, { shape: 'triangle' });
+    return K.near(q.avgMeter, 44.4, 1e-6) && K.near(q.trueRms, 40, 1e-9) && K.near(errOf(q), 11, 1e-6) && K.near(q.crest, 1, 1e-9) &&
+      K.near(t.avgMeter, 22.2, 1e-6) && K.near(t.trueRms, 23.094, 0.001) && K.near(errOf(t), -3.871, 0.001) && K.near(t.crest, 1.732, 0.001);
+  });
+  K.check('Gulps 40 A tall: width 0.25 shows 11.1 A against 20.0 A, 44.5% low, crest factor 2.00; width 0.10 shows 4.4 A against 12.6 A, 64.9% low, crest factor 3.16; width 1.00 is the square', () => {
+    const a = atS(3, { width: 0.25 }), b = atS(3, { width: 0.1 }), c = atS(3, { width: 1 }), q = atS(3, { shape: 'square' });
+    return K.near(a.avgMeter, 11.1, 1e-6) && K.near(a.trueRms, 20, 1e-9) && K.near(errOf(a), -44.5, 1e-6) && K.near(a.crest, 2, 1e-9) &&
+      K.near(b.avgMeter, 4.44, 1e-6) && K.near(b.trueRms, 12.649, 0.001) && K.near(errOf(b), -64.899, 0.001) && K.near(b.crest, 3.162, 0.001) &&
+      K.near(c.avgMeter, q.avgMeter, 1e-9) && K.near(c.trueRms, q.trueRms, 1e-9);
+  });
+  K.check('Low-cost average-responding meters are correct for pure sine waves only and read low on distorted current by as much as 50 percent: gulps from width 0.25 to 0.80 read low, by 50% at most', () => {
+    let ok = Math.abs(errOf(atS(3, { shape: 'sine' }))) < 0.1;
+    for (let w = 0.25; w <= 0.8001; w += 0.05) { const e = errOf(atS(3, { width: w })); ok = ok && e < 0 && e > -50; }
+    return ok;
+  }, { source: SRC2 });
+  K.check('The meters agree only by chance, near width 0.81: within 1% at 0.80, more than 1% apart at 0.75 and 0.85', () =>
+    Math.abs(errOf(atS(3, { width: 0.8 }))) < 1 && errOf(atS(3, { width: 0.75 })) < -1 && errOf(atS(3, { width: 0.85 })) > 1 && K.near(1 / (SCALE * SCALE), 0.8116, 0.0001));
+  K.check('True-rms meters give correct readings for any wave shape within the crest factor specification, so past the example limit the display reads Outside its promise', () => {
+    const g = (w) => stateOf({ step: 5, shape: 'gulps', width: w, depth: 80 });
+    const s7 = stateOf({ step: 6 }), s12 = stateOf({ step: 11 });
+    return g(0.1).outside && !g(0.15).outside && !stateOf({ step: 5, shape: 'sine' }).outside && !limitOn(4) && limitOn(5) &&
+      K.near(s7.rms, 12, 1e-9) && K.near(s7.crest, 3.75, 1e-9) && s7.outside && K.near(s12.crest, 3, 1e-9) && !s12.outside;
+  }, { source: SRC2 });
+  K.check('Drive: 1.35 × 440 = 594 V of link; the pulses heat like 594 V at every depth; the fundamental is 336 V at 80% and 210 V at 50%; the cheap meter shows 659 V', () => {
+    const dv = (m) => stateOf({ step: 7, shape: 'drive', width: 0.25, depth: m });
+    let flat = true;
+    for (let m = 0; m <= 100; m += 5) { const s = dv(m); flat = flat && K.near(s.rms, 594, 1e-9) && K.near(s.cheap, 659.34, 1e-6); }
+    return K.near(BRIDGE * SUPPLY, LINK, 1e-9) && flat && f0(dv(80).fund) === '336' && f0(dv(50).fund) === '210' && f0(dv(80).cheap) === '659' &&
+      K.near(atS(7, { shape: 'drive' }).trueRms, 594, 1e-9) && K.near(atS(8).avgMeter, 659.34, 1e-6);
+  });
+  K.check('From the drawn pulses themselves: flipped up they average 594 V, their rms is 594 V, and their fundamental is within 1.5% of the depth × 594 V', () =>
+    [20, 50, 80, 100].every((m) => {
+      const P = wavePts('drive', 0.25, m), f = fundOf(P);
+      return K.near(meanOf(P, Math.abs), 1, 1e-9) && K.near(meanOf(P, (v) => v * v), 1, 1e-9) && Math.abs(f - m / 100) <= 0.015 * m / 100;
+    }));
+  K.check('The typed answers: 0.707 × 20 = 14.1 A; 1.11 × 24 = 26.6 V; 1.11 × 50 × 0.25 = 13.9 A; 0.707 × 0.5 × 594 = 210 V; 30 × √(1/9) = 10.0 A; each slip is the mistake its hint names', () => {
+    const A = (n) => STEPS[idx(n)], sv = (d) => d.slips.map((x) => x.value).join(','), r1x = (v) => Math.round(v * 10 + 1e-9) / 10, h = Math.SQRT1_2;
+    const s1 = A('Heat from a sine'), s3 = A('A square wave'), s5 = A('A battery charger'), s11 = A('Half depth'), s12 = A('Narrow gulps, true rms');
+    return s1.answer === r1x(20 * h) && r1x(atS(0).trueRms) === 14.1 && sv(s1) === [r1x(0.637 * 20), 20, r1x(20 * Math.SQRT2), r1x(20 * 1.41)].join(',') &&
+      s3.answer === r1x(1.11 * 24) && r1x(atS(2).avgMeter) === 26.6 && sv(s3) === [24, r1x(24 * h), r1x(24 / 1.11)].join(',') &&
+      s5.answer === r1x(1.11 * 50 * 0.25) && r1x(atS(4).avgMeter) === 13.9 && sv(s5) === [50 * Math.sqrt(0.25), 50 * 0.25, r1x(50 * h)].join(',') &&
+      s11.answer === Math.round(0.5 * 594 * h) && f0(stateOf({ step: 10 }).fund) === '210' && sv(s11) === [594, 0.5 * 594, Math.round(1.11 * 594)].join(',') &&
+      s12.answer === r1x(30 * Math.sqrt(1 / 9)) && r1x(atS(11).trueRms) === 10 && sv(s12) === [r1x(1.11 * 30 / 9), r1x(30 / 9), r1x(30 * h)].join(',');
+  });
+  K.check('The bars: the cheap reading ÷ the true rms is 1.00 for the sine, 1.11 for the square, 0.96 for the triangle, 0.555 for quarter gulps and 1.11 for the drive', () =>
+    BARS.map((b) => ratioText(b[1])).join(' ') === '1.00 1.11 0.96 0.555 1.11' && ratioOf('triangle') < 1 && ratioOf('square') > 1);
+  K.check('Each demonstration ends 3 to 5 s after its screen opens; screen 6 ends at width 0.10, past the example limit; each pick has its answer among its options', () => {
+    const timed = STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && (d.script || []).every((e) => e[0] <= d.dur - 0.4)));
+    const s6 = STEPS[5], last = s6.script[s6.script.length - 1][1];
+    return timed && last === 0.1 && stateOf({ step: 5, shape: 'gulps', width: last, depth: 80 }).outside && STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0);
+  });
+  K.check('On screens without controls, the wave picker and the sliders change nothing', () => [0, 1, 2, 4, 6, 8, 9, 10, 11].every((i) => {
+    const a = atS(i), b = atS(i, { shape: 'square', width: 0.6, depth: 30 });
+    return a.trueRms === b.trueRms && a.avgMeter === b.avgMeter && a.crest === b.crest;
+  }));
+
+  K.ready();
+</script>

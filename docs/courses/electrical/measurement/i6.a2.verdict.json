@@ -1,0 +1,352 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The 24 V supply peaks at 24 × 1.414 = 33.9 V: 3.4 divisions up at 10 V per division, 6.8 at 5 V, past the 4 above the centre line",
+        "ok": true
+      },
+      {
+        "label": "A 50 Hz cycle lasts 20 ms: 4 divisions at 5 ms per division, 2 at 10 ms, and 10 at 2 ms, past the 8 that fit",
+        "ok": true
+      },
+      {
+        "label": "Inside ±33.9 V the trigger level holds the wave still; at 40 V or −34 V nothing crosses it and the trace smears",
+        "ok": true
+      },
+      {
+        "label": "The probe you use, 1X or 10X, also influences the scale factor",
+        "ok": true,
+        "source": "https://www.tek.com/en/documents/primer/oscilloscope-systems-and-controls"
+      },
+      {
+        "label": "A ×10 probe puts 9 MΩ in series with the scope's 1 MΩ, so the scope gets 1 part of 10",
+        "ok": true
+      },
+      {
+        "label": "The divider's middle: 12.0 V with no probe, 8.00 V on ×1 and 11.4 V on ×10",
+        "ok": true
+      },
+      {
+        "label": "The higher the voltmeter resistance, the less loading of the circuit under test",
+        "ok": true,
+        "source": "https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-i-dc/dc-metering-circuits/voltmeter-impact-on-measured-circuit"
+      },
+      {
+        "label": "The drive's DC bus is 440 × 1.414 = 622 V, 3.1 divisions up at 200 V per division",
+        "ok": true
+      },
+      {
+        "label": "With the passive probe on either rail the current path shows and the bus reads a dash; the differential probe shows no path and reads 622 V",
+        "ok": true
+      },
+      {
+        "label": "Ground-referenced passive probes should not be used to measure phase-to-neutral voltages",
+        "ok": true,
+        "source": "https://www.tek.com/en/documents/primer/making-measurements-on-3-phase-motor-drives-with-an-oscilloscope"
+      },
+      {
+        "label": "Floating a scope by defeating its protective grounding presents a shock hazard",
+        "ok": true,
+        "source": "https://www.tek.com/en/datasheet/floating-measurements-selection-guide"
+      },
+      {
+        "label": "The typed answers come from the rule (125 V, 100 Hz, 33.9 V, 6.00 V, 3.1 divisions), and each slip is the mistake its hint names",
+        "ok": true
+      },
+      {
+        "label": "Sixteen screens, seven that show and nine to try; each demonstration ends 3 to 5 s after its screen opens, its last move at least 0.4 s before; each pick has its answer among its options",
+        "ok": true
+      },
+      {
+        "label": "Each change shows within 3 s: the drawn wave, trigger and probes ease 95% of the way in under 0.6 s, and the red path grows in 1.6 s",
+        "ok": true
+      },
+      {
+        "label": "On screens without controls, the settings change nothing",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "vdiv",
+      "tdiv",
+      "trig",
+      "probe",
+      "scope",
+      "comp",
+      "ptype",
+      "clip",
+      "earth"
+    ],
+    "readouts": [
+      "shownPeak",
+      "cycleTime",
+      "busReading"
+    ],
+    "outputs": [
+      "shownPeak",
+      "cycleTime",
+      "busReading",
+      "supplyPeak",
+      "busVolts",
+      "midX1",
+      "midX10"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 15,
+        "step": 1,
+        "steps": [
+          "Volts per division",
+          "Read a peak",
+          "Time per division",
+          "Find the frequency",
+          "The trigger",
+          "A smeared trace",
+          "The probe ratio",
+          "The real peak",
+          "The probe loads the circuit",
+          "A loaded divider",
+          "The clip is an earth",
+          "Lift the earth?",
+          "The differential probe",
+          "The bus on screen",
+          "A socket's wave",
+          "The calibrator square"
+        ],
+        "value": 0
+      },
+      {
+        "id": "vdiv",
+        "kind": "choice",
+        "label": "Volts per division",
+        "options": [
+          5,
+          10,
+          20,
+          50
+        ],
+        "labels": [
+          "5 V",
+          "10 V",
+          "20 V",
+          "50 V"
+        ],
+        "value": 10,
+        "index": 1,
+        "shown": true
+      },
+      {
+        "id": "tdiv",
+        "kind": "choice",
+        "label": "Time per division",
+        "options": [
+          2,
+          5,
+          10
+        ],
+        "labels": [
+          "2 ms",
+          "5 ms",
+          "10 ms"
+        ],
+        "value": 5,
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "trig",
+        "kind": "control",
+        "label": "Trigger level",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "log": false,
+        "value": 0,
+        "shown": false,
+        "snap": [
+          0,
+          40
+        ]
+      },
+      {
+        "id": "probe",
+        "kind": "choice",
+        "label": "Probe switch",
+        "options": [
+          1,
+          10
+        ],
+        "labels": [
+          "×1",
+          "×10"
+        ],
+        "value": 10,
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "scope",
+        "kind": "choice",
+        "label": "Scope probe setting",
+        "options": [
+          1,
+          10
+        ],
+        "labels": [
+          "×1",
+          "×10"
+        ],
+        "value": 10,
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "comp",
+        "kind": "choice",
+        "label": "Compensation",
+        "options": [
+          "under",
+          "right",
+          "over"
+        ],
+        "labels": [
+          "Under",
+          "Right",
+          "Over"
+        ],
+        "value": "right",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "ptype",
+        "kind": "choice",
+        "label": "Probe",
+        "options": [
+          "passive",
+          "diff"
+        ],
+        "labels": [
+          "Passive",
+          "Differential"
+        ],
+        "value": "passive",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "clip",
+        "kind": "choice",
+        "label": "Clip on",
+        "options": [
+          "neg",
+          "pos"
+        ],
+        "labels": [
+          "Bus negative",
+          "Bus positive"
+        ],
+        "value": "neg",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "earth",
+        "kind": "choice",
+        "label": "Earth at the plug",
+        "options": [
+          "on",
+          "off"
+        ],
+        "labels": [
+          "Connected",
+          "Lifted"
+        ],
+        "value": "on",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The scope"
+    ],
+    "answers": [
+      {
+        "id": "a-pk",
+        "answer": 125,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-fq",
+        "answer": 100,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-rp",
+        "answer": 33.9,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-dv",
+        "answer": 6,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-bd",
+        "answer": 3.1,
+        "accept": [
+          3.11
+        ],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

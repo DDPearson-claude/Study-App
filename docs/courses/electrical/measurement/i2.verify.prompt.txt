@@ -1,0 +1,536 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Measurement and test instruments
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i2 "The meter is part of the circuit" — Treat a meter as a resistor in the circuit: large and across it on volts, small and in series on amps, so it changes what it measures. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i3 Clamp meters: reading current through the jaw — Pick the right clamp: a transformer jaw senses only changing magnetic flux, so it reads AC alone, while a Hall sensor jaw reads DC too.
+- i4 Safe instruments: the category, not just the volts — Choose a meter and leads by measurement category as well as voltage, because the category rates the transient energy they can survive at that point.
+- i5 Insulation testers: volts, microamps and the guard — Use an insulation tester's guard terminal: the tester drives its own DC voltage and reads microamps, and a dirty surface's current otherwise makes insulation look worse.
+- i6 Oscilloscopes: seeing the wave, safely — Read a wave on an oscilloscope from its volts per division, time per division, trigger and probe ratio, knowing its probe's ground clip is earthed.
+- i7 How far to trust the number — State a reading with the window its maker promises, a percentage of reading plus some digits, and know when that promise stops holding.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Electrical performance tests for hand-held digital multimeters — https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf
+    "Ideally, the input impedance should be an open circuit for ac and dc voltage measurements, and a short circuit for ac and dc current measurements."
+[R2] Electrical performance tests for hand-held digital multimeters — https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf
+    "The uncertainty results because insertion of the multimeter in the circuit changes the total circuit impedance and, therefore, the current to be measured."
+[R3] Voltmeter Impact on Measured Circuit | CircuitBread — https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-i-dc/dc-metering-circuits/voltmeter-impact-on-measured-circuit
+    "Obviously, the higher the voltmeter resistance, the less loading of the circuit under test, and that is why an ideal voltmeter has infinite internal resistance."
+[R4] APP NOTE: 6002580 What you need to know about input impedance — https://media.fluke.com/0238c8d1-3347-4558-8405-b106006866be_original%20file.pdf
+    "Ghost voltage can con- fuse a technician as to whether a circuit is energized or not. The main advantage of low impedance input test tools is that they are not susceptible to ghost voltage."
+[R5] Troubleshooting Power Harmonics: Basic Troubleshooting Using Multimeters and Current Clamps | Fluke — https://www.fluke.com/en/learn/blog/power-quality/troubleshooting-power-harmonics
+    "True-rms meters give correct readings for any wave shape within the instrument's crest factor and bandwidth specifications."
+Notes (claims, and the sources that support them):
+- Ideally a meter is an open circuit on voltage and a short circuit on current. Real digital multimeters have input impedance typically of tens of megohms on volts. [R1]
+- Putting a multimeter into a circuit changes the total circuit impedance and so the current being measured. [R2]
+- The higher a voltmeter's resistance, the less it loads the circuit under test, which is why an ideal voltmeter has infinite internal resistance. [R3]
+- A low-impedance voltage input is not susceptible to ghost voltage, which can confuse a technician about whether a circuit is energised. [R4]
+- Putting a multimeter in a circuit changes its impedance, so what is measured is the circuit with the instrument in it. [R2]  (whole topic)
+- A meter's stated accuracy holds only within its stated limits, such as crest factor and bandwidth for a true-rms meter. [R5]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i2",
+ "title": "The meter is part of the circuit",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the reading sag on the divider and the ghost collapse, when you shrink the resistor inside the meter. Both happen because the meter's resistance takes its share of the voltage.",
+  "title": "The meter as a resistor",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Step",
+    "min": 0,
+    "max": 11,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [
+   {
+    "id": "meterReads",
+    "label": "Meter reads",
+    "unit": "V"
+   },
+   {
+    "id": "idealReads",
+    "label": "Ideal meter reads",
+    "unit": "V"
+   },
+   {
+    "id": "changePct",
+    "label": "Change from ideal",
+    "unit": "%",
+    "decimals": 1
+   }
+  ],
+  "whatAmILookingAt": "Twelve small screens share one picture, with Back and Continue. Five show an idea and seven ask you to try it. There are no marks and no timers.\n\nThe picture. A meter is drawn as a box with a resistor inside it, its value printed beside it. A hook-up switch connects the box three ways: Across, In series and Ghost. A meter picker sets the resistor inside on volts: 3 kΩ, an example low-impedance setting, then 10 kΩ, 100 kΩ, 1 MΩ and 10 MΩ. 10 MΩ is an example of a digital meter on volts. Below the picture sit three readouts: Meter reads, Ideal meter reads, and Change from ideal, in percent. The first two show three figures. At 360 px they wrap, with no word split. In Across and Ghost a small plot shows the meter's reading against the meter's resistance. Each step along its scale is ten times the last. A dot marks the setting you are on, and a dashed line marks the ideal reading.\n\nAcross. A 24 V DC supply feeds two 1 MΩ resistors in series, example values. The meter sits across the lower one. A pair of bars beside the resistors shows how the 24 V is shared between top and bottom. Equal resistors share equally, so with no meter each takes 12.0 V. The meter is a second path beside the lower resistor. Two resistances side by side make a smaller one: bottom = (Rm × 1 MΩ) ÷ (Rm + 1 MΩ), where Rm is the meter's resistance. The smaller bottom takes a smaller share of the 24 V: reading = 24 × bottom ÷ (1 MΩ + bottom). At 10 MΩ the bottom is 0.909 MΩ and the meter reads 11.4 V, 4.8% low. At 1 MΩ the bottom is 0.5 MΩ and it reads 8.00 V, 33.3% low. At 100 kΩ it reads 2.00 V, 83.3% low. At 10 kΩ it reads 0.235 V. At 3 kΩ it reads 0.0716 V, 99.4% low. The bars and the reading move together. The reading turns red when it is more than 1% from ideal.\n\nIn series. The meter moves into the line, as an ammeter. Its resistor is now small: an example 0.1 Ω for the shunt, fuse and leads together. The meter picker hides, and a supply switch picks a 2 V cell feeding a 1 Ω load, or a 24 V supply feeding a 12 Ω load. A bar across the meter shows the voltage it drops, labelled burden voltage. The first two readouts change to amps. The current is the supply ÷ (load + 0.1 Ω), and the burden voltage is that current × 0.1 Ω. On the 2 V cell the ideal is 2.00 A, the meter reads 1.82 A, 9.1% low, and the burden is 0.18 V. On 24 V the ideal is 2.00 A, the meter reads 1.98 A, 0.8% low, and the burden is 0.20 V. The 0.1 Ω is the same in both. It matters on the cell because it is a tenth of that 1 Ω load. It is only a hundred-and-twentieth of the 12 Ω.\n\nGhost. Two cores run side by side in one cable. One is live at 230 V, 50 Hz. The other is isolated and dead. Between them sits a capacitor, drawn as two plates. It stands for the coupling of the two cores along their length, an example 1 nF. The meter goes from the dead core to earth. So the capacitor and the meter are in series across the 230 V. At 50 Hz the capacitor's reactance is X_C = 1 ÷ (2π × 50 × 1 nF) = 3.18 MΩ. The capacitor and the meter share the 230 V. They do not add like two resistors, because the capacitor's voltage is a quarter cycle behind the meter's. They add like the sides of a right-angled triangle, as in the impedance triangle from AC circuits. So reading = 230 × Rm ÷ √(Rm² + X_C²). At 10 MΩ the meter reads 219 V, 4.7% below ideal, drawn in red with the tag Not proof of live, not proof of dead. At 1 MΩ it reads 68.9 V. At 100 kΩ it reads 7.22 V. At 10 kΩ it reads 0.723 V. At 3 kΩ it reads 0.217 V, 99.9% below ideal. An ideal meter takes no current. Then no current flows through the capacitor, so it drops nothing, and the ideal reading is the full 230 V. A shorter run is offered on screen 11 only: half the coupling, 0.5 nF, whose reactance is 6.37 MΩ. There a 10 MΩ meter reads 194 V and 3 kΩ reads 0.108 V.\n\nThe screens. Screen 1 recalls AC circuits lesson 5. What is the reactance of a 1 nF capacitor at 50 Hz? Typed, in MΩ: 3.18. Slips: 20 leaves out the 2π. 6.37 uses π, not 2π. 0.00318 takes nF as µF. Screen 2 shows Across with no meter, the bars at 12.0 V and 12.0 V. Then the 10 MΩ meter connects, and they move to 12.6 V and 11.4 V. Its read sentence gives both. Screen 3: the same divider, with a meter whose input is 1 MΩ. What does it read? Typed, in volts: 8.00. Slips: 12 leaves the meter out. 11.4 is the 10 MΩ meter. 16.0 is the top resistor's share. Screen 4 frees the meter picker, opening at 10 MΩ, and adds the plot. Its read sentence says the reading falls from 11.4 V at 10 MΩ to 0.0716 V at 3 kΩ. Screen 5: a 24 V supply feeds two 10 kΩ resistors, and the 10 MΩ meter goes across the lower one. How many millivolts low does it read? Typed, in mV, a whole number: 6. Slips: 0 leaves the meter out. 571 is the sag on the 1 MΩ divider. Screen 6 switches to In series on the 2 V cell, then the 24 V supply. Its read sentence gives 1.82 A against 2.00 A, then 1.98 A against 2.00 A. Screen 7: a 12 V supply feeds a 4 Ω load through the same 0.1 Ω meter. What does it read? Typed, in amps: 2.93. Slips: 3.00 leaves the meter out. 0.29 is the burden voltage, in volts. Screen 8 switches to Ghost with the 10 MΩ meter, showing 219 V in red. Screen 9: the same ghost, with a 1 MΩ meter. What does it read? Typed, in volts: 68.9. Slips: 55.0 adds the reactance like a resistor. 219 is the 10 MΩ meter. 230 leaves the meter out. Screen 10 frees the meter picker in Ghost, opening at 10 MΩ, then switches back to Across at 3 kΩ. Its read sentence gives 0.217 V on the ghost and 0.0716 V on the divider. Screens 11 and 12 mix the ideas. Screen 11: on a spare core with half the coupling, a 10 MΩ meter reads 194 V and the 3 kΩ setting reads 0.108 V. What is it? Options: \"A ghost: coupled, not supplied\", \"A live supply the low setting hides\", \"One of the meters is faulty\". Screen 12: the 3 kΩ setting goes across the lower resistor of screen 2's divider. What does it read? Typed, in volts: 0.07. Slips: 12 leaves the meter out. 0.22 is the ghost reading at 3 kΩ. 8.00 is the 1 MΩ meter. Each wrong answer gets a one-line hint naming its slip. Why? gives the working. A right Check draws the answer on the picture. Each show screen's words make sense without touching anything, at most about 90 words a screen.",
+  "ignores": "Each meter is drawn as one plain resistor. A real digital meter's input also has a little capacitance, and its resistance can change with the range and setting. The 3 kΩ, 10 MΩ and 0.1 Ω are example values, and a meter's sheet gives its own. The supplies are ideal, with no resistance of their own, and the resistors are exact. In the ghost hook-up the dead core couples only to the live core. A real core also has capacitance to earth and to the other cores, so with no meter it would sit at a share of the supply, not the full 230 V. The coupling grows with the length the cores run together, so a longer run gives a bigger ghost.",
+  "numbers": [
+   {
+    "label": "Number of screens",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Divider supply, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Each divider resistor, in MΩ",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Divider middle with no meter, in volts",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Example digital meter on volts, in MΩ",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example low-impedance setting, in kΩ",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Other meter settings, in kΩ",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Other meter settings, in kΩ",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Bottom half with 10 MΩ meter, in MΩ",
+    "value": 0.909,
+    "kind": "computed"
+   },
+   {
+    "label": "Reading with 10 MΩ meter on divider, in volts",
+    "value": 11.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Top resistor's share with 10 MΩ meter, in volts",
+    "value": 12.6,
+    "kind": "computed"
+   },
+   {
+    "label": "10 MΩ meter on divider, percent low",
+    "value": 4.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Bottom half with 1 MΩ meter, in MΩ",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Reading with 1 MΩ meter on divider, in volts",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Top resistor's share with 1 MΩ meter, in volts",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "1 MΩ meter on divider, percent low",
+    "value": 33.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Reading with 100 kΩ meter on divider, in volts",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "100 kΩ meter on divider, percent low",
+    "value": 83.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Reading with 10 kΩ meter on divider, in volts",
+    "value": 0.235,
+    "kind": "computed"
+   },
+   {
+    "label": "Reading with 3 kΩ setting on divider, in volts",
+    "value": 0.0716,
+    "kind": "computed"
+   },
+   {
+    "label": "3 kΩ setting on divider, percent low",
+    "value": 99.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Divider's resistance as the meter sees it, in MΩ",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Low-value divider resistors, in kΩ",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Low-value divider's resistance as the meter sees it, in kΩ",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "10 MΩ meter on 10 kΩ divider, millivolts low",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Sag on the 1 MΩ divider with 10 MΩ meter, in mV",
+    "value": 571,
+    "kind": "computed"
+   },
+   {
+    "label": "Example meter resistance on amps, in ohms",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Cell voltage, in volts",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Cell's load, in ohms",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Cell circuit current with no meter, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Cell circuit current with meter, in amps",
+    "value": 1.82,
+    "kind": "computed"
+   },
+   {
+    "label": "Cell circuit, percent low",
+    "value": 9.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Burden voltage on the cell circuit, in volts",
+    "value": 0.18,
+    "kind": "computed"
+   },
+   {
+    "label": "Second supply, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second supply's load, in ohms",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "24 V circuit current with meter, in amps",
+    "value": 1.98,
+    "kind": "computed"
+   },
+   {
+    "label": "24 V circuit, percent low",
+    "value": 0.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Burden voltage on the 24 V circuit, in volts",
+    "value": 0.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 supply, in volts",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 7 load, in ohms",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 7 current with no meter, in amps",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 current with meter, in amps",
+    "value": 2.93,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 burden voltage, in volts",
+    "value": 0.29,
+    "kind": "computed"
+   },
+   {
+    "label": "Live core voltage, in volts",
+    "value": 230,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply frequency, in hertz",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example coupling between cores, in nF",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Coupling reactance at 50 Hz, in MΩ",
+    "value": 3.18,
+    "kind": "computed"
+   },
+   {
+    "label": "Ghost reading on 10 MΩ meter, in volts",
+    "value": 219,
+    "kind": "computed"
+   },
+   {
+    "label": "Ghost on 10 MΩ meter, percent below ideal",
+    "value": 4.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Ghost reading on 1 MΩ meter, in volts",
+    "value": 68.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Ghost on 1 MΩ meter added like resistors, in volts",
+    "value": 55,
+    "kind": "computed"
+   },
+   {
+    "label": "Ghost reading on 100 kΩ meter, in volts",
+    "value": 7.22,
+    "kind": "computed"
+   },
+   {
+    "label": "Ghost reading on 10 kΩ meter, in volts",
+    "value": 0.723,
+    "kind": "computed"
+   },
+   {
+    "label": "Ghost reading on 3 kΩ setting, in volts",
+    "value": 0.217,
+    "kind": "computed"
+   },
+   {
+    "label": "Ghost on 3 kΩ setting, percent below ideal",
+    "value": 99.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Ideal meter's ghost reading, in volts",
+    "value": 230,
+    "kind": "computed"
+   },
+   {
+    "label": "Shorter run's coupling, in nF",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shorter run's reactance at 50 Hz, in MΩ",
+    "value": 6.37,
+    "kind": "computed"
+   },
+   {
+    "label": "Shorter run's ghost on 10 MΩ meter, in volts",
+    "value": 194,
+    "kind": "computed"
+   },
+   {
+    "label": "Shorter run's ghost on 3 kΩ setting, in volts",
+    "value": 0.108,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall slip: reactance without 2π, in MΩ",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall slip: reactance with π not 2π, in MΩ",
+    "value": 6.37,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall slip: nF taken as µF, in MΩ",
+    "value": 0.00318,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 12: 3 kΩ setting on divider, in volts, two places",
+    "value": 0.07,
+    "kind": "computed"
+   },
+   {
+    "label": "Ghost on 3 kΩ setting, two places, in volts",
+    "value": 0.22,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example divider resistors, in MΩ",
+    "value": 2.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worked example's resistance as the meter sees it, in MΩ",
+    "value": 1.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example bottom half with meter, in MΩ",
+    "value": 1.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example reading, in volts",
+    "value": 10.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example, percent low",
+    "value": 9.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Rule of thumb ratio of resistances",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Rule of thumb error, in percent",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Reading turns red past this error, in percent",
+    "value": 1,
+    "kind": "assumed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A meter is not a window onto a circuit. It is one more resistor in it. On a voltage range it is a large resistor connected across the circuit. On a current range it is a small resistor put in series. Either way, putting the meter in changes the circuit it is measuring.[^1] An ideal voltmeter would be an open circuit, and an ideal ammeter a short circuit.[^2] Real meters fall short of both. How far the reading moves depends on the meter's resistance next to the circuit's own.\n\nStart with volts. Two 1 MΩ resistors share a 24 V supply, so the middle sits at 12.0 V. Put a 10 MΩ meter across the lower one. The meter is now a second path beside that resistor. Two resistances side by side make a smaller one, here 0.909 MΩ. A smaller bottom half takes a smaller share of the 24 V, so the meter reads 11.4 V. A meter with a 1 MΩ input makes the bottom 0.5 MΩ and reads 8.00 V. Nothing is faulty. The meter pulled down the voltage it was measuring. This is called [[loading]]. The higher the meter's resistance, the less it loads the circuit.[^3] What counts is the comparison. Look back into the circuit from the meter's leads. The top resistor leads to the supply and the bottom one to the other lead, so the meter sees the two side by side, 0.5 MΩ. Circuit analysis calls this the Thevenin resistance. Across two 10 kΩ resistors, the same 10 MΩ meter reads only 6 mV low, because it dwarfs the 5 kΩ it sees there.\n\nOn amps the meter goes in series, so all the current flows through it. Inside is a small resistor, the shunt, plus a fuse and the leads. Say they add up to 0.1 Ω. A 2 V cell through a 1 Ω load should give 2.00 A. With the meter in the line the total is 1.1 Ω, so 1.82 A flows. The meter drops 0.18 V across itself. That drop is its [[burden voltage]]. On a 24 V supply through 12 Ω, the same 0.1 Ω costs under 1%, 1.98 A against 2.00 A. So burden matters most where the volts are low and the load is small.\n\nThe same sharing makes a [[ghost voltage]]. A dead core run beside a live 230 V core forms a small capacitor with it along their length. Say 1 nF, whose reactance at 50 Hz is 3.18 MΩ. A meter from the dead core to earth sits in series with that capacitor across the 230 V. A 10 MΩ meter is the bigger of the two, so it takes most of the voltage. It reads 219 V on a core with no supply. The capacitor's voltage runs a quarter cycle behind the meter's, so the two add like the sides of a right-angled triangle. A low-impedance setting of 3 kΩ is tiny next to 3.18 MΩ, so it reads 0.217 V. A ghost can leave you unsure whether a circuit is live, and a low-impedance input is not fooled by one.[^4] A real supply has almost no resistance behind it, so it would hold its 230 V even under 3 kΩ. The ghost has 3.18 MΩ behind it, so it collapses. But the low setting loads everything it touches. Across the 1 MΩ divider it reads 0.0716 V where 12.0 V is really there. This is a simplified picture, with each meter as one plain resistor and ideal supplies. Real meters add a little capacitance, and real cores couple to more than one neighbour. **A meter is a resistor in the circuit, so trust its reading only when its resistance is far higher than the circuit's on volts and far lower on amps.**"
+ },
+ "analogy": {
+  "text": "On amps, the meter is like an extra run of cable in the circuit. It adds resistance and drops some volts. You know from voltage drop that a few tenths of a volt hardly matter on 230 V and matter a lot on a 12 V circuit. On volts, the meter is like one more load plugged onto a supply. A stiff supply does not notice it. A supply fed through a long, thin cable sags.",
+  "breaks": "Cable and loads are parts you design in, and they stay. The meter comes and goes, and its effect goes with it. And the ghost has no cable version: it appears only because the meter's resistance is high enough for a small coupling capacitance to drive it."
+ },
+ "practice": {
+  "text": "The safe way first. Use a meter and leads rated for the voltage and category at the point you test. Never take a ghost, or a reading that collapses, as proof of dead. Prove dead by your usual isolation procedure, with a proved voltage indicator.\n\n- Ask how much resistance the circuit has at the point you test. Supplies, power circuits and battery terminals have very little. Dividers, sensor outputs and high-value resistors can have a lot.\n- On volts, find the meter's input resistance on its sheet. Compare it with the circuit's resistance as the meter sees it.\n- If the meter is not far bigger, expect the reading to sag. Use a higher-resistance instrument, or allow for the sag.\n- On amps, the meter adds its own resistance to the loop. Compare it with the load's. On a low-voltage circuit with a small load, expect the current to drop.\n- If a dead core shows a voltage, try a low-impedance setting if your meter has one. A ghost collapses. A real supply has almost no resistance of its own, so it holds its voltage.\n- Use low impedance only where the circuit has little resistance of its own. On a high-resistance circuit the low setting pulls the voltage down itself.\n\n**Rule of thumb:** on volts, the meter should be at least a hundred times the circuit's resistance. On amps, it should be at least a hundred times smaller than the load. Either way, the meter's own effect is then under 1%.\n\n**Worked example:** two 2.2 MΩ resistors share 24 V, so the middle should sit at 12.0 V. The meter sees the two halves side by side, 1.1 MΩ. A 10 MΩ meter is only about nine times that. Beside the lower resistor it makes a bottom half of 2.2 × 10 ÷ 12.2 = 1.80 MΩ. The reading is 24 × 1.80 ÷ 4.00 = 10.8 V, 9.9% low. The circuit is fine. The meter did it.\n\n**Common mistakes**\n- Treating the meter as invisible. On volts and on amps it is a resistor in the circuit.\n- Calling a low reading on a high-resistance circuit a fault before checking the meter's loading.\n- Taking a ghost voltage as live, or its collapse as proof of dead.\n- Using low impedance everywhere. On a high-resistance circuit it reads far too low.\n- Measuring current on a low-voltage circuit and forgetting the burden voltage."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Electrical performance tests for hand-held digital multimeters",
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf",
+   "quote": "The uncertainty results because insertion of the multimeter in the circuit changes the total circuit impedance and, therefore, the current to be measured."
+  },
+  {
+   "n": 2,
+   "title": "Electrical performance tests for hand-held digital multimeters",
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir88-4021.pdf",
+   "quote": "Ideally, the input impedance should be an open circuit for ac and dc voltage measurements, and a short circuit for ac and dc current measurements."
+  },
+  {
+   "n": 3,
+   "title": "Voltmeter Impact on Measured Circuit | CircuitBread",
+   "url": "https://www.circuitbread.com/textbooks/lessons-in-electric-circuits-volume-i-dc/dc-metering-circuits/voltmeter-impact-on-measured-circuit",
+   "quote": "Obviously, the higher the voltmeter resistance, the less loading of the circuit under test, and that is why an ideal voltmeter has infinite internal resistance."
+  },
+  {
+   "n": 4,
+   "title": "APP NOTE: 6002580 What you need to know about input impedance",
+   "url": "https://media.fluke.com/0238c8d1-3347-4558-8405-b106006866be_original%20file.pdf",
+   "quote": "Ghost voltage can con- fuse a technician as to whether a circuit is energized or not. The main advantage of low impedance input test tools is that they are not susceptible to ghost voltage."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

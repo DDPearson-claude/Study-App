@@ -1,0 +1,159 @@
+{
+  "title": "Measurement and test instruments",
+  "hook": "On a 440 V drive's output, a cheap meter, a true-rms meter and the drive's own display can give three different voltages. Which of them is wrong?",
+  "oneBreath": "Every instrument turns what it touches into one number by a rule of its own, and while it measures it becomes part of the circuit. Knowing each rule tells you why two good meters can disagree, why a clamp can go blank, why a dirty terminal can fail an insulation test and how a scope lead can be dangerous. Then a reading becomes what it really is: a window the maker promises, and only under stated conditions.",
+  "ideas": [
+    {
+      "id": "i1",
+      "title": "What a meter really reads: average or true rms",
+      "oneLine": "Judge when you need true rms: an average-responding meter multiplies a wave's average by 1.11, which gives the right answer only for a sine.",
+      "deps": [],
+      "kind": "quantity"
+    },
+    {
+      "id": "i2",
+      "title": "The meter is part of the circuit",
+      "oneLine": "Treat a meter as a resistor in the circuit: large and across it on volts, small and in series on amps, so it changes what it measures.",
+      "deps": [],
+      "kind": "quantity"
+    },
+    {
+      "id": "i3",
+      "title": "Clamp meters: reading current through the jaw",
+      "oneLine": "Pick the right clamp: a transformer jaw senses only changing magnetic flux, so it reads AC alone, while a Hall sensor jaw reads DC too.",
+      "deps": [
+        "i1",
+        "i2"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "i4",
+      "title": "Safe instruments: the category, not just the volts",
+      "oneLine": "Choose a meter and leads by measurement category as well as voltage, because the category rates the transient energy they can survive at that point.",
+      "deps": [
+        "i2"
+      ],
+      "kind": "concept"
+    },
+    {
+      "id": "i5",
+      "title": "Insulation testers: volts, microamps and the guard",
+      "oneLine": "Use an insulation tester's guard terminal: the tester drives its own DC voltage and reads microamps, and a dirty surface's current otherwise makes insulation look worse.",
+      "deps": [
+        "i2"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "i6",
+      "title": "Oscilloscopes: seeing the wave, safely",
+      "oneLine": "Read a wave on an oscilloscope from its volts per division, time per division, trigger and probe ratio, knowing its probe's ground clip is earthed.",
+      "deps": [
+        "i2",
+        "i4"
+      ],
+      "kind": "skill"
+    },
+    {
+      "id": "i7",
+      "title": "How far to trust the number",
+      "oneLine": "State a reading with the window its maker promises, a percentage of reading plus some digits, and know when that promise stops holding.",
+      "deps": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6"
+      ],
+      "kind": "skill"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "c1",
+      "iid": "i1",
+      "q": "An inverter puts out a clean square wave. A cheap average-responding meter and a true-rms meter both measure it. What does the cheap one show?",
+      "options": [
+        "The same as the true-rms meter",
+        "About 11% lower than the true-rms meter",
+        "About 11% higher than the true-rms meter"
+      ],
+      "answer": 2,
+      "why": "On a square wave the average of the flipped-up wave equals its rms, so multiplying by 1.11 adds 11%. Many expect any non-sine wave to make a cheap meter read low; that happens on peaky waves, like a rectifier's current, not on a square."
+    },
+    {
+      "id": "c2",
+      "iid": "i2",
+      "q": "A spare core is disconnected at both ends but runs beside a live 230 V cable for 30 m. You put a digital meter between that core and earth. What might it show?",
+      "options": [
+        "Nearly 0 V, because the core is not connected to anything",
+        "Close to 230 V, even though nothing is connected",
+        "Exactly half of 230 V"
+      ],
+      "answer": 1,
+      "why": "The live cable couples to the core through a little capacitance. A digital meter's very high resistance draws almost no current, so the core's voltage hardly drops across that coupling and the meter shows a ghost near the full supply. Disconnected does not mean it reads zero."
+    }
+  ],
+  "query": "Measurement and test instruments",
+  "level": "some",
+  "mode": "read",
+  "intake": {
+    "questions": [
+      {
+        "id": "q1",
+        "q": "What do you want from this course?",
+        "options": [
+          "To understand measurement and test instruments and how to work with them",
+          "A quick refresher of the methods",
+          "Exam practice"
+        ],
+        "multi": false,
+        "other": false
+      },
+      {
+        "id": "q2",
+        "q": "Where will you use it?",
+        "options": [
+          "On the job and in everyday life",
+          "For further study",
+          "Just curiosity"
+        ],
+        "multi": false,
+        "other": false
+      },
+      {
+        "id": "q3",
+        "q": "How do you like to learn?",
+        "options": [
+          "Hands-on, with the why explained in full",
+          "Rules and worked examples only",
+          "Lots of practice questions"
+        ],
+        "multi": false,
+        "other": false
+      }
+    ],
+    "answers": {
+      "q1": {
+        "picked": [
+          "To understand measurement and test instruments and how to work with them"
+        ],
+        "other": null
+      },
+      "q2": {
+        "picked": [
+          "On the job and in everyday life"
+        ],
+        "other": null
+      },
+      "q3": {
+        "picked": [
+          "Hands-on, with the why explained in full"
+        ],
+        "other": null
+      }
+    }
+  }
+}
