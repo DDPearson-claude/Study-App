@@ -1,0 +1,31 @@
+{
+ "issues": [
+  {
+   "path": "explain.text",
+   "problem": "\"Any gas rule with a temperature in it works only in kelvin\" is too broad: rules that use a temperature change, such as cv and cp per kelvin or mcΔT, work equally in °C, since a 1 °C change equals a 1 K change. Only rules using the temperature itself need kelvin.",
+   "severity": "fix",
+   "now": "Heat does three jobs in these problems. It changes the length of a solid. It warms or melts a substance. And it changes a gas's pressure, volume and temperature together. Each job has a short rule, and any gas rule that uses a temperature itself, not a change in it, works only in kelvin. Start with the solid. It grows by the same small fraction of its length for each degree it warms. That fraction per degree is its [[linear expansivity]], α. So the growth is ΔL = αLΔT. Take copper's α as 17 × 10⁻⁶ per °C. A 2 m busbar warmed from 20 °C to 70 °C then grows 1.7 mm. Now fix a 2 m copper bar tight between rigid walls at 70 °C and let it cool. It cannot shrink, so it stays stretched by the strain it was denied, αΔT. For small enough stresses, stress is Young's modulus E times strain.[^1] So the locked-in stress is σ = EαΔT, and the pull on the walls is σ times the bar's area. The bar's length cancels out. Its free shrink of 1.7 mm is a length, but the walls feel a force.\n\nWarming a substance takes Q = mcΔT, where c is its specific heat capacity. At its melting point, though, the temperature stops rising until it has all melted. The heat goes into pulling the solid apart instead. That takes Q = mL, where L is its [[specific latent heat]], taken here as 335 kJ/kg for ice. So 2 kg of ice at 0 °C needs 670,000 J to melt. Only then can 167,600 J warm the water to 20 °C, with water's c as 4190 J/kg K. That is 0.838 MJ in all. Skip the melting and you get 0.168 MJ, about a fifth. Cooling and freezing take the same heat out again. Divide a heat by the time it takes for a power. Divide the useful power by the power put in for an efficiency.\n\nA gas can change its volume as well as its temperature and pressure. At a fixed temperature, a fixed mass of gas keeps pV the same.[^2] So squeezing it into half the space doubles its pressure. At a fixed pressure, its volume grows in proportion to its absolute temperature. With its volume fixed, its pressure does the same. The gas laws take temperature on the kelvin scale.[^3] Kelvin counts from absolute zero, −273 °C, while Celsius counts from the freezing point of water. So a ratio of Celsius temperatures gives the wrong answer. Heat 0.04 m³ of gas at a fixed pressure from 17 °C until it fills 0.05 m³. In kelvin, 290 K × 1.25 = 362.5 K, which is 89.5 °C. Celsius would give 17 × 1.25 = 21.25 °C, far too cool.\n\nPut the three rules together and pV ÷ T stays fixed for a fixed mass of gas. That fixed value is the mass times a constant for the gas, its [[characteristic gas constant]] R. So pV = mRT. R has its own value for every gas,[^4] and air's is 287 J/kg K. Call the heat to warm 1 kg of gas by 1 K cv at a fixed volume, and cp at a fixed pressure. At a fixed pressure the gas also pushes its piston out as it warms. For each kilogram and each kelvin, that push costs R joules more. So cp = cv + R.[^5] The ideal gas behind these rules is a teaching model, reasonable only at relatively low pressure and high temperature.[^6] **Turn every temperature into kelvin before a gas law: then pV ÷ T stays fixed for a fixed mass of gas.**"
+  },
+  {
+   "path": "interactive.ignores",
+   "problem": "It warns that 324 MPa exceeds some steels' yield stress but not that the copper bar's 102 MPa is above the yield stress of soft, annealed copper, so the elastic assumption fails for that bar too unless the copper is hard-drawn.",
+   "severity": "fix",
+   "now": "The gas is ideal, and the piston slides without friction or leaks. The pictures are not to scale, and the growth and shrinking of the busbar and the bar are drawn many times larger than real. Each gas, bar or batch of ice is taken at one temperature throughout. The values of c, L, α and E are taken as fixed over each range, though each changes a little with temperature. The figure 273 stands in for 273.15. The clamped bar and rod are taken to stay elastic. Yet 102 MPa is above the yield stress of soft, annealed copper, and 324 MPa is above that of some common structural steels. Either would yield and grip with less force. The ice maker's efficiency is the useful heat removed per second over the power put in. A real refrigerator pumps heat out, so a good one can remove heat faster than the power it draws. Engineers call that ratio its coefficient of performance."
+  },
+  {
+   "path": "interactive.whatAmILookingAt",
+   "problem": "Screen 14's slip \"92.8, given in °C\" does not match the working: 350,000 × 1.5 ÷ (5 × 287) = 365.85 K, less 273 is 92.85 °C, which shows as 92.9 (or 92.5 from 365.5 K). The frozen slip value 92.8 should be checked against the built tolerance.",
+   "severity": "note"
+  },
+  {
+   "path": "interactive.whatAmILookingAt",
+   "problem": "Screen 3 gives water's c as 4190 J/kg K but screen 5 says \"not water's 4187 J/kg K\"; both are fair textbook values, but the frozen numbers use two figures for the same constant, which may puzzle Dan.",
+   "severity": "note"
+  },
+  {
+   "path": "interactive.whatAmILookingAt",
+   "problem": "Screen 11 says the gas from screen 9 is \"still at 27 °C\", but screen 9 never states a temperature; the built screen 9 or 11 should state 27 °C before relying on it.",
+   "severity": "note"
+  }
+ ]
+}

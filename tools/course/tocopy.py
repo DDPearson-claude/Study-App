@@ -7,7 +7,7 @@ src = f'/home/user/Study-App/build/{SHELF}/{slug}'; dst = f'/home/user/Study-App
 n = 0
 for root, dirs, files in os.walk(src):
     rel = os.path.relpath(root, src)
-    if rel.split(os.sep)[0] in ('tools', 'source', 'pptx-pdf'): continue   # his own course files stay out of the repo
+    if rel.split(os.sep)[0] in ('tools', 'source', 'pptx-pdf', 'text', 'guides', 'media'): continue   # his own course files and their text stay out of the repo
     for f in files:
         m = re.match(r'(i\d+)\.', f)
         if f.endswith('.png') or (m and m.group(1) not in done): continue

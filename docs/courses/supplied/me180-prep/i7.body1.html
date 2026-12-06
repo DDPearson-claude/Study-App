@@ -1,0 +1,1144 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Labels carry a halo of the page colour, so a line passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .ttl { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }
+  .scene .nv { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  /* Liquids, each named by its label: water and sea water (cat1), petrol and aviation fuel (cat2), oil (cat3). */
+  .scene .liq-w { fill: var(--k-cat1); fill-opacity: .16; }
+  .scene .liq-p { fill: var(--k-cat2); fill-opacity: .16; }
+  .scene .liq-o { fill: var(--k-cat3); fill-opacity: .16; }
+  .scene .full-w { fill: var(--k-cat1); fill-opacity: .42; }
+  .scene .full-p { fill: var(--k-cat2); fill-opacity: .42; }
+  .scene .full-o { fill: var(--k-cat3); fill-opacity: .42; }
+  .scene .surf-w { stroke: var(--k-cat1); stroke-width: 2; }
+  .scene .surf-p { stroke: var(--k-cat2); stroke-width: 2; }
+  .scene .surf-o { stroke: var(--k-cat3); stroke-width: 2; }
+  /* A pressure triangle: the pressure on the wall at each depth, in the liquid's own colour. */
+  .scene .tri-w { fill: var(--k-cat1); fill-opacity: .3; stroke: var(--k-cat1); stroke-width: 1.5; stroke-linejoin: round; }
+  .scene .tri-p { fill: var(--k-cat2); fill-opacity: .3; stroke: var(--k-cat2); stroke-width: 1.5; stroke-linejoin: round; }
+  .scene .tri-o { fill: var(--k-cat3); fill-opacity: .3; stroke: var(--k-cat3); stroke-width: 1.5; stroke-linejoin: round; }
+  .scene .dot-w { fill: var(--k-cat1); } .scene .dot-p { fill: var(--k-cat2); } .scene .dot-o { fill: var(--k-cat3); }
+  .scene .end-w { fill: var(--k-cat1); fill-opacity: .3; stroke: var(--k-ink); stroke-width: 1.2; }
+  /* Walls, the plate, the floor, the sea bed and the bodies in the liquid. */
+  .scene .wall { fill: none; stroke: var(--k-strong); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .pw { fill: none; stroke: var(--k-strong); stroke-width: 2.4; stroke-linejoin: round; }
+  .scene .plate { fill: var(--k-strong); }
+  .scene .floor { stroke: var(--k-strong); stroke-width: 3; stroke-linecap: round; }
+  .scene .gnd { fill: var(--k-sunk); }
+  .scene .tick { stroke: var(--k-strong); stroke-width: 1.2; }
+  .scene .tk { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .brk { fill: none; stroke: var(--k-accent2); stroke-width: 1.4; }
+  .scene .dim { fill: none; stroke: var(--k-accent); stroke-width: 1.4; }
+  .scene .body { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .scene .tank-in { fill: none; stroke: var(--k-ink); stroke-width: 1.2; }
+  .scene .probe { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .cable { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 3 3; }
+  .scene .bar { fill: var(--k-accent2); }
+  .scene .slug { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1.5; }
+  .scene .cdot { fill: var(--k-ink); }
+  .scene .xw { stroke: var(--k-warn); stroke-width: 2.4; stroke-linecap: round; }
+  .scene .arc { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; }
+  /* Arrows: pressure (navy, thin), the pressure at half depth (amber), a thrust or a weight (ink),
+     the net thrust and the up-thrust (navy, bold), the sides that cancel (muted), a place it is not (dashed). */
+  .scene .a-nv { stroke: var(--k-accent2); stroke-width: 2.2; } .scene .h-nv { fill: var(--k-accent2); }
+  .scene .a-am { stroke: var(--k-amber-line); stroke-width: 3; } .scene .h-am { fill: var(--k-amber-line); }
+  .scene .a-th { stroke: var(--k-ink); stroke-width: 3; } .scene .h-th { fill: var(--k-ink); }
+  .scene .a-net { stroke: var(--k-accent2); stroke-width: 3.6; } .scene .h-net { fill: var(--k-accent2); }
+  .scene .a-mut { stroke: var(--k-muted); stroke-width: 2; } .scene .h-mut { fill: var(--k-muted); }
+  .scene .a-dm { stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 5 4; } .scene .h-dm { fill: var(--k-muted); }
+  /* The working under a picture, row by row; a crossed-out line is a slip. */
+  .ro { border-left: 3px solid var(--k-accent2); padding: 4px 0 4px 12px; }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .strike { text-decoration: line-through; color: var(--k-warn); }
+  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  #c-plate { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 6px 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.05rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">Water against a wall, petrol at 720 kg/m³ and oil at 880 kg/m³ on either side of a fuel tank's plate, a buoy and a structure under sea water, and pipes running full.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 262" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div id="c-plate"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">All sizes are examples, with g = 9.81 m/s². A push or turn towards the oil counts as positive.</p>
+
+<script>
+  // ---------- helpers ----------
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const calm = () => REDUCE || testing();
+  const FADE = 0.35, D2R = Math.PI / 180;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  // Figures as the lesson writes them: thousands with commas ("29,430"), a fixed number of places.
+  const f = (v, dp) => K.fmt(v, { decimals: dp || 0 });
+  const sl = (vals, hint) => vals.map((value) => ({ value, hint }));
+  // Sources the checks restate (the lesson's own).
+  const SRC = {
+    depth: 'https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid',
+    arch: 'https://openstax.org/books/university-physics-volume-1/pages/14-summary',
+    flow: 'https://openstax.org/books/college-physics-ap-courses/pages/12-1-flow-rate-and-its-relation-to-velocity',
+  };
+
+  // ---------- the rules (pure) ----------
+  const G = 9.81, RW = 1000, RP = 720, ROIL = 880, RS = 1020, WP = 7.7, TALL = 8;
+  // The pressure a liquid adds at depth h (Pa), and its thrust on a vertical wall w wide, wet from the surface down (N).
+  const pa = (rho, h) => rho * G * h;
+  const thrust = (rho, h, w) => 0.5 * rho * G * h * h * w;
+  const q5 = (v) => Math.round(v * 5) / 5;   // the sliders' 0.2 m steps
+  // The separator plate: petrol hp deep on the left, oil ho deep on the right. Each thrust acts one third
+  // up its own depth; towards the oil counts as positive. The net line is the moment over the net thrust.
+  function plate(hp, ho) {
+    const Fp = thrust(RP, hp, WP), Fo = thrust(ROIL, ho, WP), net = Fp - Fo, M = Fp * hp / 3 - Fo * ho / 3;
+    let line = Math.abs(net) > 1 ? M / net : null;
+    if (line != null && (line < 0 || line > TALL)) line = null;
+    return { hp, ho, Fp, Fo, net, M, line };
+  }
+  const P0 = plate(6.4, 1.8), PL = plate(6.4, 6.4);
+  // Water against a wall 2 m wide: 3 m deep, then 1.5 m on the far side too.
+  const WH = 3, WW = 2, WH2 = 1.5;
+  const W3 = pa(RW, WH), WAVG = pa(RW, WH / 2), WF = thrust(RW, WH, WW), WF2 = thrust(RW, WH2, WW), WNET = WF - WF2;
+  const WM = WF * WH / 3 - WF2 * WH2 / 3, WLINE = WM / WNET;
+  // Petrol 6.4 m deep in the 8 m tank.
+  const PBOT = pa(RP, 6.4);
+  // The buoy and the structure under sea water: up-thrust = ρgV; floating fully under, whole mass = ρV.
+  const BV = 50, BALL = 12, BUP = RS * G * BV, BMASS = RS * BV, BOWN = BMASS / 1000 - BALL;
+  const SVOL = 1760, SBALL = 965, SUP = RS * G * SVOL, SMASS = RS * SVOL, SOWN = SMASS / 1000 - SBALL;
+  // Pipes running full: Q = Av at every section, area = πd² ÷ 4; mass flow = ρQ.
+  const area = (dmm) => Math.PI * Math.pow(dmm / 1000, 2) / 4;
+  const XD1 = 200, XD2 = 100, XV1 = 1.5, XV2 = XV1 * Math.pow(XD1 / XD2, 2), XA1 = area(XD1), XQ = XA1 * XV1;
+  const FD1 = 150, FD2 = 100, FV1 = 3.2, FV2 = FV1 * Math.pow(FD1 / FD2, 2), FA1 = area(FD1), FQ = FA1 * FV1, FRHO = 0.72 * 1000, FM = FRHO * FQ;
+  const ORHO = 0.85 * 1000, OD = 80, OSPD = 2, OA = area(OD), OQ = OA * OSPD, OM = ORHO * OQ;
+  const N = {
+    w3: f(W3), w3k: f(W3 / 1000, 1), wavg: f(WAVG), wavgk: f(WAVG / 1000, 1), wf: f(WF), wfk: f(WF / 1000, 1),
+    wbadN: f(W3 * WH * WW), wbad: f(W3 * WH * WW / 1000, 1), wf2: f(WF2, 1), wf2k: f(WF2 / 1000, 1), wnet: f(WNET / 1000, 1), wnetN: f(WNET),
+    wm: f(WM), wmk: f(WM / 1000, 1), wline: f(WLINE, 2),
+    pb: f(PBOT), pbk: f(PBOT / 1000, 1),
+    fp: f(P0.Fp), fpM: f(P0.Fp / 1e6, 2), fpM3: f(P0.Fp / 1e6, 3), hp3: f(6.4 / 3, 2), fo: f(P0.Fo), foM3: f(P0.Fo / 1e6, 3),
+    net: f(P0.net / 1e6, 2), netN: f(P0.net), mom: f(P0.M), momM: f(P0.M / 1e6, 2), line: f(P0.line, 2),
+    lnet: f(-PL.net / 1e6, 2), lmom: f(-PL.M / 1e6, 2), lfo: f(PL.Fo / 1e6, 3),
+    bup: f(BUP), bupk: f(BUP / 1000), bmass: f(BMASS), bt: f(BMASS / 1000), bown: f(BOWN),
+    sup: f(SUP), supM: f(SUP / 1e6, 1), smass: f(SMASS), st: num(SMASS / 1000, 1), sown: f(SOWN),
+    xv2: f(XV2), xa1: f(XA1, 4), xq: f(XQ, 4), xq2: f(area(XD2) * XV2, 4),
+    fv2: f(FV2, 1), fa1: f(FA1, 5), fq: f(FQ, 4), fm: f(FM, 1),
+    oa: f(OA, 6), oq: f(OQ, 6), om: f(OM, 2),
+  };
+  const mn3 = (F) => f(F / 1e6, 3) + ' MN';
+  const up = (h) => String(Math.round(h / 3 * 100) / 100) + ' m up';
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const HF5 = 'More in Heat and fluids, in the lesson Pressure in liquids, and floating.';
+  const HF6 = 'More in Heat and fluids, in the lesson Fluids in motion.';
+  const MM2 = 'More in Mechanics and materials, in the lesson Moments and beams.';
+  const STEPS = [
+    { show: true, id: 'p', pic: 'water', name: 'Pressure and depth', vb: 250, dur: 3.6,
+      text: `A still liquid presses harder the deeper you go. The reason is weight. Each metre down puts another metre of liquid on top of every square metre below it. So the pressure the liquid adds is \`*p = ρgh*\`. That is the density ρ in kg/m³, times g at 9.81 m/s², times the depth h below the surface. Only the liquid above a point counts. The empty space above the surface adds nothing. This tank holds water, 1000 kg/m³, 3 m deep.`,
+      work: [`p = ρgh = 1000 × 9.81 × 3 = ${N.w3} Pa`, `${N.w3} Pa ÷ 1000 = ${N.w3k} kPa`] },
+    { kind: 'typed', id: 'pb', pic: 'petrol', name: 'Pressure at the bottom', vb: 250, rdur: 1.6,
+      ans: 'pb', alabel: 'Pressure at the bottom', unit: 'kPa', answer: +N.pbk, decimals: 1, want: N.pbk + ' kPa', mark: N.pbk,
+      slips: [].concat(
+        sl([56.5], 'The petrol is 6.4 m deep. The empty space above it adds no pressure.'),
+        sl([4.6], 'Multiply by g, 9.81 m/s², to turn the mass above into a weight.'),
+        sl([45204], 'That is in pascals. Divide by 1,000 for kPa.')),
+      task: 'A fuel tank is 8 m tall. Petrol at 720 kg/m³ stands 6.4 m deep in it. What pressure does the petrol add at the bottom, in kPa?',
+      hint: 'Pressure is ρgh, with h the petrol\'s depth below its surface. ' + HF5,
+      why: `p = ρgh = 720 × 9.81 × 6.4 = ${N.pb} Pa. Divide by 1000 for ${N.pbk} kPa. Only the 6.4 m of petrol counts. The empty tank above it adds nothing.` },
+    { show: true, id: 'thr', pic: 'wall', name: 'Thrust on a wall', vb: 250, dur: 3.6,
+      text: `The whole push of a liquid on a wall is its *thrust*. Each arrow here is the pressure at its depth. It grows evenly, from nothing at the surface to ${N.w3k} kPa at the bottom. So the arrow tips trace a triangle. Thrust is the average pressure times the wetted area. The pressure grows evenly, so its average is the pressure at half the depth. So \`F = ρg(h ÷ 2) × hw\`, which is \`½ρgh²w\`. This wall is 2 m wide and holds water 3 m deep.`,
+      work: [`Average pressure = 1000 × 9.81 × 1.5 = ${N.wavg} Pa`, 'Wetted area = 3 × 2 = 6 m²', `F = ${N.wavg} × 6 = ${N.wf} N = ${N.wfk} kN`,
+        { x: `${N.w3} × 6 = ${N.wbadN} N = ${N.wbad} kN`, s: 'uses the bottom pressure, so it is twice too big.' }] },
+    { kind: 'typed', id: 'F1', pic: 'plate', name: 'Thrust on the plate', vb: 262, rdur: 1.4,
+      ans: 'F1', alabel: 'Thrust', unit: 'MN', answer: +N.fpM, decimals: 2, want: N.fpM + ' MN', mark: N.fpM,
+      slips: [].concat(
+        sl([2.23], 'That is the bottom pressure times the area. The average pressure is at half the depth.'),
+        sl([1.74], 'Use the petrol\'s depth, 6.4 m.'),
+        sl([0.11], 'Multiply by g, 9.81 m/s².'),
+        sl([0.14], 'Thrust is pressure times area. Multiply by the 7.7 m width too.')),
+      task: 'A separator plate 7.7 m wide stands across the fuel tank. The petrol stands 6.4 m deep on its left. What is the petrol\'s thrust on the plate, in MN?',
+      hint: 'Thrust is the pressure at half the depth times the wetted area. ' + HF5,
+      why: `F = ½ρgh²w = 0.5 × 720 × 9.81 × 6.4² × 7.7 = ${N.fp} N, which is ${N.fpM} MN. That is the pressure at half depth, 3.2 m, times the wetted area.` },
+    { show: true, id: 'cop', pic: 'cop', name: 'Where the thrust acts', vb: 250, dur: 3.6,
+      text: 'The triangle is widest at the bottom, so most of the push is low down. One arrow can stand in for the whole thrust. It must sit where it would balance the spread push. That is the triangle\'s centroid, one third of the depth up from the bottom. It is called the *centre of pressure*. For 3 m of water it sits 1 m above the base. Mid-depth, 1.5 m up, is where the average pressure is. It is not where the push balances.' },
+    { kind: 'typed', id: 'h1', pic: 'plate', name: 'Where the petrol pushes', vb: 262, rdur: 1.6,
+      ans: 'h1', alabel: 'Height above the base', unit: 'm', answer: +N.hp3, decimals: 2, want: N.hp3 + ' m', mark: N.hp3,
+      slips: [].concat(
+        sl([3.2], 'Mid-depth is where the average pressure is. The thrust acts lower, because more of the push is low down.'),
+        sl([4.27], 'That is two thirds up. It acts one third up from the base.'),
+        sl([2.67], 'Use the petrol\'s depth, 6.4 m.')),
+      task: 'The petrol stands 6.4 m deep against the plate. How far above the base does its thrust act, in m?',
+      hint: 'The thrust acts at the centre of pressure, one third of the depth up from the base. ' + HF5,
+      why: `The pressure triangle is widest at the bottom. Its centroid, the centre of pressure, is one third of the depth up from the base. So the thrust acts 6.4 ÷ 3 = ${N.hp3} m above the base.` },
+    { show: true, id: 'two', pic: 'two', name: 'Liquid on both sides', vb: 240, dur: 4.0,
+      text: 'Now water stands 1.5 m deep on the right of the same wall. Each side draws its own triangle and its own thrust. They push the wall from opposite sides. The right-hand thrust acts one third of the way up its own depth, 0.5 m above the base. Opposite pushes subtract. So the *net thrust* is the larger thrust minus the smaller. It pushes from the deep side towards the shallow side.',
+      work: [`Left: 0.5 × 1000 × 9.81 × 3² × 2 = ${N.wf} N = ${N.wfk} kN, 1 m up`, `Right: 0.5 × 1000 × 9.81 × 1.5² × 2 = ${N.wf2} N = ${N.wf2k} kN, 0.5 m up`,
+        `Net thrust = ${N.wfk} − ${N.wf2k} = ${N.wnet} kN, towards the shallow side`] },
+    { kind: 'typed', id: 'net', pic: 'plate', name: 'The net thrust', vb: 262, rdur: 1.2,
+      ans: 'net', alabel: 'Net thrust', unit: 'MN', answer: +N.net, accept: [1.00], decimals: 2, want: N.net + ' MN', mark: N.net,
+      slips: [].concat(
+        sl([1.22], 'They push from opposite sides. Take the smaller from the larger.'),
+        sl([1.03], 'The oil is 880 kg/m³.'),
+        sl([2.01], 'Each thrust uses the average pressure, at half its own depth.')),
+      task: 'Oil at 880 kg/m³ now stands 1.8 m deep on the right of the plate. The petrol is still 6.4 m deep on the left. What is the net thrust on the plate, in MN?',
+      hint: 'Find each liquid\'s thrust, ½ρgh²w, then take the smaller from the larger. ' + HF5,
+      why: `The oil's thrust is 0.5 × 880 × 9.81 × 1.8² × 7.7 = ${N.fo} N, or ${N.foM3} MN. The petrol's is ${N.fpM3} MN. They push from opposite sides, so the net thrust is ${N.fpM3} − ${N.foM3} = ${N.net} MN, from the petrol towards the oil. Worked from the rounded 1.11 MN, it comes to 1.00 MN, which also counts.` },
+    { show: true, id: 'main', pic: 'plate', live: true, say: true, name: 'Raise either liquid', vb: 262, dur: 3.6, outs: ['netThrust', 'moment', 'lineHeight'],
+      text: 'The plate is 8 m tall and 7.7 m wide. As the petrol rises, its triangle grows wider and taller. So its thrust grows with the depth squared, and its arrow climbs, always one third up. As the oil rises, the opposing thrust grows and the net thrust falls. The *overturning moment* is the turning effect about the plate\'s base. Each thrust times its height gives its moment. They turn the plate opposite ways, so they subtract. The net line\'s height is that moment divided by the net thrust.',
+      work: [`The water wall: ${N.wf} N acts 1 m up, and ${N.wf2} N acts 0.5 m up the other way`,
+        `Moment = ${N.wf} × 1 − ${N.wf2} × 0.5 = ${N.wm} N m = ${N.wmk} kN m`,
+        `Net line = ${N.wm} ÷ ${N.wnetN} = ${N.wline} m above the base`] },
+    { kind: 'typed', id: 'mom', pic: 'plate', name: 'The overturning moment', vb: 262, rdur: 1.2, outs: ['netThrust', 'moment', 'lineHeight'],
+      ans: 'mom', alabel: 'Overturning moment', unit: 'MN m', answer: +N.momM, accept: [2.30], decimals: 2, want: N.momM + ' MN m', mark: N.momM,
+      slips: [].concat(
+        sl([2.44], 'The two thrusts turn the plate opposite ways. Subtract the oil\'s moment.'),
+        sl([3.47], 'Each thrust acts one third up its own depth, not halfway.'),
+        sl([4.62], 'One third up from the base, not two thirds.')),
+      task: 'Back to the plate, with 6.4 m of petrol and 1.8 m of oil. What is the overturning moment about the plate\'s base, in MN m?',
+      hint: 'Each thrust times its height above the base gives its moment. Take the oil\'s from the petrol\'s. ' + MM2,
+      why: `The petrol's thrust, ${N.fp} N, acts 6.4 ÷ 3 m up. The oil's, ${N.fo} N, acts 1.8 ÷ 3 = 0.6 m up. They turn the plate opposite ways. So the moment is ${N.fp} × 6.4 ÷ 3 − ${N.fo} × 0.6 = ${N.mom} N m, which is ${N.momM} MN m. Worked from rounded thrusts, 2.30 MN m also counts.` },
+    { show: true, id: 'up', pic: 'buoy', name: 'Up-thrust', vb: 250, dur: 4.0,
+      text: 'A body under a liquid is pressed on every face. The side pushes cancel. The lower face is deeper, so it is pressed harder. So the push up beats the push down. That difference is the *up-thrust*. It equals the weight of the liquid the body pushes aside. That is \`ρgV\`, where V is the body\'s whole volume when it is fully under. This buoy is 50 m³, held under sea water at 1020 kg/m³.',
+      work: [`Up-thrust = ρgV = 1020 × 9.81 × 50 = ${N.bup} N = ${N.bupk} kN`] },
+    { kind: 'typed', id: 'ut', pic: 'struct', name: 'The structure\'s up-thrust', vb: 250, rdur: 1.2,
+      ans: 'ut', alabel: 'Up-thrust', unit: 'MN', answer: +N.supM, decimals: 1, want: N.supM + ' MN', mark: N.supM,
+      slips: [].concat(
+        sl([17.3], 'Sea water is 1020 kg/m³.'),
+        sl([1.8], 'Multiply the mass of water displaced by g to get its weight.'),
+        sl([9.5], 'Up-thrust comes from the whole volume displaced, not the water inside.')),
+      task: 'A subsea structure of 1760 m³ is fully under sea water at 1020 kg/m³. What is the up-thrust on it, in MN?',
+      hint: 'Up-thrust is the weight of the water pushed aside, ρgV. ' + HF5,
+      why: `Up-thrust = ρgV = 1020 × 9.81 × 1760 = ${N.sup} N, which is ${N.supM} MN. That is the weight of the sea water the structure pushes aside.` },
+    { show: true, id: 'bal', pic: 'ballast', name: 'Floating fully under', vb: 250, dur: 3.8,
+      text: 'Now the buoy takes 12 t of water into a ballast tank. It floats fully under, neither rising nor sinking. Balance means its whole weight equals the up-thrust. Divide both by g. Then its whole mass equals the mass of water it pushes aside. That whole mass includes the ballast. Take the ballast off to find the buoy itself. Keep masses with masses. A tonne is a mass and a newton is a force.',
+      work: [`Whole mass = ρV = 1020 × 50 = ${N.bmass} kg = ${N.bt} t`, `The buoy itself = ${N.bt} − 12 = ${N.bown} t`,
+        { x: `${N.bupk} kN − 12 t`, s: 'takes a mass from a force, which cannot be done.' }] },
+    { kind: 'typed', id: 'own', pic: 'struct2', name: 'The structure\'s own mass', vb: 250, rdur: 1.2,
+      ans: 'own', alabel: 'Own mass', unit: 't', answer: +N.sown, decimals: 0, want: N.sown + ' t', mark: N.sown,
+      slips: [].concat(
+        sl([1795], 'That is the structure plus its ballast. Take off the 965 t.'),
+        sl([2760], 'The 965 t is inside the total. Take it off.'),
+        sl([16646], '17,611 kN is a force and 965 t is a mass. Divide the force by g first.'),
+        sl([795], 'Sea water is 1020 kg/m³.')),
+      task: 'The structure floats fully under after taking 965 t of water into its ballast tanks. What is the structure\'s own mass, in tonnes?',
+      hint: 'Floating fully under, its whole mass equals the mass of water it pushes aside, ρV. Then take off the ballast. ' + HF5,
+      why: `Its whole mass equals the mass of water pushed aside: 1020 × 1760 = ${N.smass} kg, which is ${N.st} t. That includes the 965 t of ballast. So the structure itself is ${N.st} − 965 = ${N.sown} t.` },
+    { show: true, id: 'flow', pic: 'pipe', name: 'Flow in a pipe', vb: 200, dur: 3.8,
+      text: 'In a pipe running full, every drop that goes in must come out. So the same volume passes every section each second. That is the *volume flow*, \`Q = Av\`, in m³/s. Here A is the area across the pipe and v the speed. Where the pipe narrows, the water must speed up. Area is \`πd² ÷ 4\`, so it goes with the diameter squared. This pipe narrows from 200 mm to 100 mm, and the water enters at 1.5 m/s.',
+      work: [`(200 ÷ 100)² = 4, so v₂ = 1.5 × 4 = ${N.xv2} m/s`, `A₁ = π × 0.2² ÷ 4 = ${N.xa1} m², so Q = ${N.xa1} × 1.5 = ${N.xq} m³/s`,
+        `Narrow part: π × 0.1² ÷ 4 × ${N.xv2} = ${N.xq2} m³/s, the same`] },
+    { kind: 'typed', id: 'v2', pic: 'fuelpipe', name: 'Speed at the exit', vb: 200, rdur: 2.0,
+      ans: 'v2', alabel: 'Speed at the exit', unit: 'm/s', answer: +N.fv2, decimals: 1, want: N.fv2 + ' m/s', mark: N.fv2,
+      slips: [].concat(
+        sl([4.8], 'Area goes with the diameter squared. Square 150 ÷ 100.'),
+        sl([1.4], 'The pipe narrows, so the fuel must speed up.'),
+        sl([2.1], 'The pipe narrows, so the fuel speeds up, by the diameter ratio squared.')),
+      task: 'A tapered pipe runs full of aviation fuel. Its diameters are example values: 150 mm at entry and 100 mm at exit. The fuel enters at 3.2 m/s. What is its speed at the exit, in m/s?',
+      hint: 'The volume flow is the same at both ends, so the speed rises by the diameter ratio squared. ' + HF6,
+      why: `The same volume passes both ends each second, so A₁v₁ = A₂v₂. Area goes with the diameter squared. So v₂ = 3.2 × (150 ÷ 100)² = 3.2 × 2.25 = ${N.fv2} m/s.` },
+    { show: true, id: 'mf', pic: 'massEx', name: 'Mass flow', vb: 250, dur: 3.8,
+      text: 'The *mass flow* is the mass passing each second. It is the density times the volume flow, \`ṁ = ρQ\`, in kg/s. A *relative density* compares a liquid with water at 1000 kg/m³. Multiply it by 1000 to get the density. Here oil of relative density 0.85 flows at 2 m/s in an 80 mm pipe. The oil that pours out in one second is caught and weighed.',
+      work: ['ρ = 0.85 × 1000 = 850 kg/m³', `A = π × 0.08² ÷ 4 = ${N.oa} m²`, `Q = ${N.oa} × 2 = ${N.oq} m³/s`, `ṁ = 850 × ${N.oq} = ${N.om} kg/s`] },
+    { kind: 'typed', id: 'mfu', pic: 'massFuel', name: 'The fuel\'s mass flow', vb: 250, rdur: 2.0,
+      ans: 'mfu', alabel: 'Mass flow', unit: 'kg/s', answer: +N.fm, accept: [40.8], decimals: 1, want: N.fm + ' kg/s', mark: N.fm,
+      slips: [].concat(
+        sl([56.5], 'The fuel\'s relative density is 0.72, so its density is 720 kg/m³.'),
+        sl([0.0565, 0.0407], 'That is far too small. Multiply the volume flow by the density in kg/m³. The fuel\'s density is 0.72 × 1000 = 720 kg/m³.'),
+        sl([162.9], 'Area is πd² ÷ 4. You used the diameter as the radius.'),
+        sl([91.6], 'Use each section\'s own area with its own speed.')),
+      task: 'The aviation fuel has a relative density of 0.72. It enters the 150 mm end of the pipe at 3.2 m/s. What is its mass flow, in kg/s?',
+      hint: 'Mass flow is density times volume flow. Find the area at entry, then Q = Av, then ρQ. ' + HF6,
+      why: `ρ = 0.72 × 1000 = 720 kg/m³. A₁ = π × 0.15² ÷ 4 = ${N.fa1} m². Q = ${N.fa1} × 3.2 = ${N.fq} m³/s. So ṁ = 720 × ${N.fq} = ${N.fm} kg/s. Rounding the area to 0.0177 m² gives 40.8 kg/s, which also counts.` },
+    { kind: 'typed', mixed: true, id: 'ln', pic: 'plate', name: 'The net line', vb: 262, rdur: 1.2, outs: ['netThrust', 'moment', 'lineHeight'],
+      ans: 'ln', alabel: 'Height above the base', unit: 'm', answer: +N.line, accept: [2.29], decimals: 2, want: N.line + ' m', mark: N.line,
+      slips: [].concat(
+        sl([2.13], 'That is where the petrol\'s thrust acts. The net line is the overturning moment divided by the net thrust.'),
+        sl([0.44], 'Divide the moment by the net thrust.'),
+        sl([3.45], 'Each thrust acts one third up its own depth.'),
+        sl([2.43], 'Subtract the oil\'s moment.')),
+      task: 'Back to the plate, with 6.4 m of petrol and 1.8 m of oil. How high above the base does the net thrust\'s line act, in m?',
+      hint: 'The net line\'s height is the overturning moment divided by the net thrust. ' + MM2,
+      why: `The overturning moment is ${N.mom} N m and the net thrust is ${N.netN} N. So the net line acts ${N.mom} ÷ ${N.netN} = ${N.line} m above the base. From the rounded 2.31 ÷ 1.01, it comes to 2.29 m, which also counts.` },
+    { kind: 'pick', mixed: true, id: 'lvl', pic: 'plate', name: 'Level liquids', vb: 262, rdur: 2.0, outs: ['netThrust', 'moment', 'lineHeight'],
+      opts: [{ t: 'From the petrol towards the oil, as before', hint: 'Both liquids are now 6.4 m deep. Compare their densities.' },
+        { t: 'From the oil towards the petrol', right: true },
+        { t: 'Neither: equal depths balance', hint: 'Pressure is ρgh, so density counts as well as depth.' }],
+      task: 'The oil is pumped up to 6.4 m, level with the petrol. Which way does the net thrust push the plate now?',
+      hint: 'Pressure is ρgh. Compare the two liquids at the same depth. ' + HF5,
+      why: `At the same depth, the denser oil presses harder at every level. So its triangle is wider, and its thrust is bigger: ${N.lfo} MN against ${N.fpM3} MN. Both act ${N.hp3} m up. So the net thrust is ${N.lnet} MN from the oil towards the petrol, with a moment of ${N.lmom} MN m the other way.` },
+  ];
+  const FINISH = 'Pressure grows with depth, p = ρgh. The thrust on a wall is the pressure at half depth times the wetted area, and it acts one third up. With liquid on both sides, subtract the thrusts and their moments. Up-thrust is the weight of liquid pushed aside. In a full pipe, Q = Av at every section, and the mass flow is ρQ.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries), 'empty' or null; worked: Work it pressed.
+  const blank = () => ({ res: null, why: false, tries: 0, hint: '', pick: null, worked: false });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, WT = Infinity, motionEnd = 0, workEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity;
+  // The plate as drawn: PV and OV follow the sliders, or the demonstration that raises the petrol.
+  let PV = 6.4, OV = 1.8, DEMO = null;
+  const DEMO_T0 = 0.6, DEMO_T1 = 3.0, DEMO_FROM = 3.2;
+  const IX = (id) => STEPS.findIndex((d) => d.id === id);
+  const WROW = (k) => 0.2 + 0.6 * k;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const petrolCtl = K.control({ id: 'petrol', label: 'Petrol\'s depth', min: 2, max: 8, step: 0.2, value: 6.4, unit: 'm', fmt: (v) => num(v, 1) + ' m', snap: [6.4], into: '#c-plate' });
+  const oilCtl = K.control({ id: 'oil', label: 'Oil\'s depth', min: 0.2, max: 8, step: 0.2, value: 1.8, unit: 'm', fmt: (v) => num(v, 1) + ' m', snap: [1.8, 5.8, 6.4], into: '#c-plate' });
+  const TILE = {
+    netThrust: K.readout({ id: 'netThrust', label: 'Net thrust', unit: 'MN', decimals: 2, into: '#outs' }),
+    moment: K.readout({ id: 'moment', label: 'Overturning moment', unit: 'MN m', decimals: 2, into: '#outs' }),
+    lineHeight: K.readout({ id: 'lineHeight', label: 'Net line above base', unit: 'm', decimals: 2, into: '#outs' }),
+  };
+  const tileLast = {};
+  // The pure model: the two depths -> the net thrust (MN), the overturning moment about the base (MN m)
+  // and the net line's height (m), a dash when it runs off the plate.
+  K.model((p) => {
+    const r = plate(q5(p.petrol), q5(p.oil));
+    return { netThrust: r.net / 1e6, moment: r.M / 1e6, lineHeight: r.line == null ? '—' : r.line };
+  });
+
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = k; st.res = null;
+  } }));
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    const o = d.opts[st.pick];
+    if (o.right) { st.res = 'right'; startRun(i); return; }
+    st.tries += 1; st.hint = o.hint || d.hint;
+    if (st.tries >= 2) { st.res = 'shown'; st.why = true; st.pick = d.opts.findIndex((x) => x.right); startRun(i); } else st.res = 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  function resetPlate(demo) {
+    PV = demo ? DEMO_FROM : 6.4; OV = 1.8;
+    petrolCtl.set(PV, true); oilCtl.set(1.8, true);
+    DEMO = demo ? { set: DEMO_FROM } : null;
+  }
+  function workNow(i) { S[i].worked = true; WT = Infinity; K.refresh(); }
+  const workBtn = K.button({ label: 'Work it', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (finished || !d.show || !d.work || S[i].worked) return;
+    S[i].worked = true;
+    if (calm()) { WT = Infinity; return; }
+    WT = 0; workEnd = WROW(d.work.length - 1) + 0.5;
+    if (!anim.playing()) anim.play();
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    phase = 'open';
+    if (d.live) resetPlate(true);
+    play(d.dur);
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity; WT = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  // The finished picture the Book keeps for a demonstration: its working written out.
+  STEPS.forEach((d) => { if (d.show && d.work) d.still = () => { const i = IX(d.id); if (d.live) resetPlate(false); workNow(i); }; });
+
+  // One animation plays each demonstration (the petrol rising on the main screen), the working as
+  // Work it writes it, and the motion after an answer; with reduced motion (and while the self-test
+  // looks) everything opens finished.
+  function settleAll() {
+    if (DEMO) { PV = 6.4; petrolCtl.set(6.4, true); DEMO = null; }
+    T = Infinity; WT = Infinity;
+  }
+  function demoStep() {
+    const g = K.ease(K.clamp((T - DEMO_T0) / (DEMO_T1 - DEMO_T0), 0, 1));
+    PV = K.lerp(DEMO_FROM, 6.4, g);
+    const s = q5(PV);
+    if (s !== DEMO.set) { DEMO.set = s; petrolCtl.set(s, true); }
+    if (g >= 1) { PV = 6.4; DEMO = null; }
+  }
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt; WT += dt;
+    let busy = T < motionEnd || WT < workEnd;
+    if (DEMO) { demoStep(); busy = true; }
+    paint();
+    return busy;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && (T !== Infinity || WT !== Infinity || DEMO)) K.refresh(); });
+  function play(dur) {
+    if (calm()) { anim.pause(); settleAll(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const bx = el(id);
+    bx.classList.remove('enter');
+    void bx.getBoundingClientRect();
+    bx.classList.add('enter');
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    lastStep = i; enter('stepbox'); phase = 'open'; anim.pause(); T = Infinity; WT = Infinity; DEMO = null;
+    if (d.live) resetPlate(true);
+    if (d.show && d.dur) play(d.dur);
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? 0.5 : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  // Eased travel from a to b seconds.
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function part(a, rise, draw) {
+    if (!(a > 0.001)) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const poly = (pts, cls) => pth('M' + pts.map((p) => r1(p[0]) + ' ' + r1(p[1])).join('L') + 'Z', cls);
+  function tx(x, y, s, cls, anchor) { return add(K.svg('text', { class: cls || 't', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s))); }
+  // An arrow: a shaft and a filled head with its tip at (x2, y2); c names its colour role.
+  function arrow(x1, y1, x2, y2, c) {
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 2) return 0;
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hl = Math.min(10, L * 0.8), hw = hl * 0.5, bx = x2 - ux * hl, by = y2 - uy * hl;
+    if (L > hl + 0.5) ln(x1, y1, x2 - ux * hl * 0.6, y2 - uy * hl * 0.6, 'a-' + c);
+    pth('M' + r1(x2) + ' ' + r1(y2) + 'L' + r1(bx - uy * hw) + ' ' + r1(by + ux * hw) + 'L' + r1(bx + uy * hw) + ' ' + r1(by - ux * hw) + 'Z', 'h-' + c);
+    return L;
+  }
+
+  // ---------- screen 1: water 3 m deep, a dot sinking, its pressure bar growing ----------
+  function drawWater() {
+    const X0 = 80, X1 = 220, TOP = 40, SU = 72, BO = 222;
+    tx(14, 16, 'water, ρ = 1000 kg/m³ · g = 9.81 m/s²', 'mu', 'start');
+    box(X0, SU, X1 - X0, BO - SU, 'liq-w'); ln(X0, SU, X1, SU, 'surf-w');
+    pth(`M${X0} ${TOP}V${BO}H${X1}V${TOP}`, 'wall');
+    tx((X0 + X1) / 2, 61, 'empty: adds nothing', 'mu');
+    tx(X0 - 11, 58, 'depth', 'mu', 'end');
+    [0, 1, 2, 3].forEach((m) => { const y = SU + m * 50; ln(X0 - 8, y, X0 - 3, y, 'tick'); tx(X0 - 11, y + 4.5, m + ' m', 'mu', 'end'); });
+    const g = trav(0.6, 2.8), dy = SU + 145 * g;
+    if (dy - SU > 6) pth(`M104 ${SU}H110V${r1(dy)}H104`, 'brk');
+    if (dy - SU > 24) tx(116, (SU + dy) / 2 + 4.5, 'h', 'nv', 'start');
+    circ(150, dy, 5, 'probe');
+    const L = 100 * g;
+    if (L > 0.5) box(X1 + 6, dy - 5, L, 10, 'bar');
+    tx(X1 + 6, dy - 11, 'pressure p', 'nv', 'start');
+    part(arr(2.9), 0, () => tx(X1 + 106, BO + 20, N.w3k + ' kPa', 'tb', 'end'));
+    REC.bar = L; REC.dot = dy;
+    REC.said = `A tank of water 3 m deep, at 1000 kg/m³, with a depth scale down its side and the empty space above the water marked. A dot sinks from the surface to the bottom, and a pressure bar beside it grows in step to ${N.w3k} kPa.`;
+  }
+
+  // ---------- screen 2: petrol 6.4 m deep in an 8 m tank ----------
+  function drawPetrolTank(d, st, c) {
+    const X0 = 90, X1 = 210, TOP = 40, BO = 216, M = 22, SU = BO - 6.4 * M;
+    tx(14, 16, 'petrol, ρ = 720 kg/m³ · g = 9.81 m/s²', 'mu', 'start');
+    box(X0, SU, X1 - X0, BO - SU, 'liq-p'); ln(X0, SU, X1, SU, 'surf-p');
+    pth(`M${X0} ${TOP}V${BO}H${X1}V${TOP}`, 'wall');
+    tx((X0 + X1) / 2, 62, 'empty', 'mu');
+    pth(`M${X0 - 3} ${TOP}H${X0 - 8}V${BO}H${X0 - 3}`, 'brk'); tx(X0 - 12, (TOP + BO) / 2 + 4.5, 'tank 8 m', 'nv', 'end');
+    pth(`M${X0 + 5} ${r1(SU)}H${X0 + 10}V${BO}H${X0 + 5}`, 'brk'); tx(X0 + 16, (SU + BO) / 2 + 4.5, '6.4 m', 'nv', 'start');
+    const sv = c.sv, g = sv && c.run ? trav(0.2, 1.2) : 1, dy = sv ? SU + (BO - 5 - SU) * g : BO - 5;
+    circ(150, dy, 5, 'probe');
+    if (sv) {
+      const L = 2.2 * PBOT / 1000 * g;
+      if (L > 0.5) box(X1 + 6, dy - 5, L, 10, 'bar');
+      tx(X1 + 6, dy - 11, 'pressure p', 'nv', 'start');
+      part(c.run ? arr(1.1) : 1, 0, () => tx(X1 + 6, BO + 20, N.pbk + ' kPa', 'tb', 'start'));
+      REC.bar = L;
+    } else tx(X1 + 6, BO + 2, 'p = ? kPa', 'tb', 'start');
+    REC.said = 'A fuel tank 8 m tall with petrol at 720 kg/m³ standing 6.4 m deep and empty space above it. A dot ' +
+      (sv ? `has sunk to the bottom, where the petrol adds ${N.pbk} kPa.` : 'sits at the bottom, where the pressure is the question.');
+  }
+
+  // ---------- screens 3 and 5: water 3 m deep against a wall 2 m wide ----------
+  const WX = 200, WSU = 72, WBO = 222, WKW = 110 / (W3 / 1000);
+  function waterWall() {
+    box(20, WSU, WX - 20, WBO - WSU, 'liq-w'); ln(20, WSU, WX, WSU, 'surf-w');
+    pth(`M20 50V${WBO}`, 'wall'); ln(20, WBO, 326, WBO, 'floor');
+    box(WX, 50, 6, WBO - 50, 'plate');
+    tx(214, 90, 'wall', 't', 'start'); tx(214, 106, 'w = 2 m wide,', 'mu', 'start'); tx(214, 122, 'into the page', 'mu', 'start');
+  }
+  const wTri = () => poly([[WX, WSU], [WX, WBO], [WX - 110, WBO]], 'tri-w');
+  function drawWall() {
+    tx(14, 16, 'water, ρ = 1000 kg/m³ · g = 9.81 m/s²', 'mu', 'start');
+    tx(14, 34, 'thrust F: the whole push on the wall', 'mu', 'start');
+    waterWall();
+    pth(`M31 ${WSU}H26V${WBO}H31`, 'brk'); tx(34, 116, 'h = 3 m', 'nv', 'start');
+    part(arr(2.4), 0, wTri);
+    REC.arrows = [];
+    [0.5, 1, 1.5, 2, 2.5].forEach((dd, k) => {
+      const g = trav(0.5 + 0.35 * k, 0.9 + 0.35 * k), L = WKW * pa(RW, dd) / 1000 * g, y = WSU + 50 * dd;
+      if (L > 2) arrow(WX - L, y, WX, y, dd === 1.5 ? 'am' : 'nv');
+      REC.arrows.push(L);
+    });
+    part(arr(2.4), 0, () => tx(WX - 110, WBO + 18, N.w3k + ' kPa', 'tb'));
+    part(arr(2.8), 0, () => { tx(141, 141, 'average', 'tb', 'end'); tx(141, 159, N.wavgk + ' kPa', 'tb', 'end'); });
+    REC.said = `Water 3 m deep against a wall 2 m wide. Pressure arrows on the wall grow from nothing at the surface to ${N.w3k} kPa at the bottom, and their tips trace a triangle. The arrow at half depth, ${N.wavgk} kPa, is the average pressure.`;
+  }
+  function drawCop() {
+    tx(14, 16, 'water 3 m deep against the wall', 'mu', 'start');
+    waterWall();
+    wTri();
+    const g = trav(0.8, 2.2), y = K.lerp(WSU + 75, WBO - 50, g);
+    arrow(WX - 100, y, WX, y, 'th'); ln(WX - 3, y, WX + 9, y, 'tk');
+    tx(WX - 104, y + 4.5, 'thrust F', 'tb', 'end');
+    part(arr(2.0), 0, () => circ((WX + WX + WX - 110) / 3, WBO - 50, 3.5, 'cdot'));
+    part(arr(2.4), 0, () => {
+      pth(`M212 ${WBO - 50}H217V${WBO}H212`, 'dim');
+      tx(226, 180, 'centre of', 't', 'start'); tx(226, 196, 'pressure, 1 m up', 't', 'start');
+    });
+    part(arr(2.8), 0, () => {
+      arrow(WX - 100, WSU + 75, WX, WSU + 75, 'dm');
+      ln(144, WSU + 69, 156, WSU + 81, 'xw'); ln(144, WSU + 81, 156, WSU + 69, 'xw');
+      tx(226, 139, 'mid-depth,', 'mu', 'start'); tx(226, 155, '1.5 m up', 'mu', 'start');
+    });
+    REC.arY = y;
+    REC.said = 'Water 3 m deep against the wall, with its pressure triangle. One arrow the size of the whole thrust slides down to the triangle\'s centroid, the centre of pressure, 1 m above the base. A dashed arrow at mid-depth, 1.5 m up, is crossed out.';
+  }
+
+  // ---------- screen 7: water on both sides of the wall, and the wall alone ----------
+  const PX0 = 32, PL0 = 118, PL1 = 124, PX1 = 210, CX = 277;
+  function panelBase(name, top, base) {
+    tx(CX, 16, name, 'ttl'); tx(CX, 32, 'alone', 'ttl');
+    box(CX - 3, top, 6, base - top, 'plate'); ln(CX - 30, base, CX + 30, base, 'floor');
+  }
+  function drawTwo() {
+    const BO = 222, SL = 72, SR = BO - 75, KW = 2.7, TW = 0.9;
+    tx(14, 16, 'water on both sides, 1000 kg/m³', 'mu', 'start');
+    tx(14, 34, 'wall 2 m wide · g = 9.81 m/s²', 'mu', 'start');
+    box(PX0, SL, PL0 - PX0, BO - SL, 'liq-w'); ln(PX0, SL, PL0, SL, 'surf-w');
+    box(PL1, SR, PX1 - PL1, BO - SR, 'liq-w'); ln(PL1, SR, PX1, SR, 'surf-w');
+    pth(`M${PX0} 48V${BO}H${PX1}V48`, 'wall');
+    box(PL0, 50, PL1 - PL0, BO - 50, 'plate');
+    part(arr(0.5), 0, () => poly([[PL0, SL], [PL0, BO], [PL0 - KW * W3 / 1000, BO]], 'tri-w'));
+    part(arr(1.2), 0, () => poly([[PL1, SR], [PL1, BO], [PL1 + KW * pa(RW, WH2) / 1000, BO]], 'tri-w'));
+    const gL = trav(1.6, 2.2), gR = trav(2.2, 2.8), yL = BO - 50, yR = BO - 25;
+    if (gL > 0.02) { arrow(PL0 - TW * WF / 1000 * gL, yL, PL0, yL, 'th'); ln(PL0 - 3, yL, PL1 + 3, yL, 'tk'); }
+    if (gR > 0.02) { arrow(PL1 + TW * WF2 / 1000 * gR, yR, PL1, yR, 'th'); ln(PL0 - 3, yR, PL1 + 3, yR, 'tk'); }
+    part(arr(2.2), 0, () => { tx(PL0 - 4, yL - 10, N.wfk + ' kN', 'tb', 'end'); tx(PL0 - 4, yL - 24, '1 m up', 't', 'end'); });
+    part(arr(2.8), 0, () => { tx(PL1 + 4, yR - 10, N.wf2k + ' kN', 'tb', 'start'); tx(PL1 + 4, yR - 24, '0.5 m up', 't', 'start'); });
+    panelBase('the wall', 50, BO);
+    part(arr(3.2), 0, () => {
+      const y = BO - WLINE * 50;
+      arrow(CX + 3, y, CX + 3 + 0.45 * WNET / 1000, y, 'net');
+      tx(CX + 7, y - 24, 'net', 'nv', 'start'); tx(CX + 7, y - 10, N.wnet + ' kN', 'nv', 'start');
+    });
+    REC.said = `A wall 2 m wide with water 3 m deep on its left and 1.5 m deep on its right. Each side has its own pressure triangle and thrust arrow: ${N.wfk} kN acting 1 m up from the left, and ${N.wf2k} kN acting 0.5 m up from the right. Beside it, the wall alone carries the net thrust, ${N.wnet} kN, towards the shallow side.`;
+  }
+
+  // ---------- the separator plate: petrol on the left, oil on the right, and the plate alone ----------
+  const PBO = 236, PM = 24, PTOP = PBO - TALL * PM, KPX = 1.15, TS = 38;
+  const pY = (h) => PBO - h * PM;
+  function plateBase(hp, ho, hpq, hoq) {
+    [0, 2, 4, 6, 8].forEach((m) => { const y = pY(m); ln(PX0 - 8, y, PX0 - 3, y, 'tick'); tx(PX0 - 10, y + 4.5, m === 8 ? '8 m' : String(m), 'mu', 'end'); });
+    if (hp > 0) { box(PX0, pY(hp), PL0 - PX0, hp * PM, 'liq-p'); ln(PX0, pY(hp), PL0, pY(hp), 'surf-p'); }
+    if (ho > 0) { box(PL1, pY(ho), PX1 - PL1, ho * PM, 'liq-o'); ln(PL1, pY(ho), PX1, pY(ho), 'surf-o'); }
+    pth(`M${PX0} ${PTOP - 4}V${PBO}H${PX1}V${PTOP - 4}`, 'wall');
+    box(PL0, PTOP, PL1 - PL0, PBO - PTOP, 'plate');
+    tx(PX0 + 4, Math.min(pY(hp) - 6, pY(hp / 3) - 38), 'petrol ' + num(hpq, 1) + ' m', 't', 'start');
+    if (ho > 0) tx(PX1 - 4, Math.min(pY(ho) - 6, pY(ho / 3) - 38), 'oil ' + num(hoq, 1) + ' m', 't', 'end');
+  }
+  // A pressure triangle against the plate: as wide as the pressure at the bottom, growing with g.
+  function triangle(side, rho, h, g) {
+    const w = KPX * pa(rho, h) / 1000 * g, ys = pY(h), xf = side < 0 ? PL0 : PL1;
+    if (h > 0 && w > 0.3) poly([[xf, ys], [xf, PBO], [xf + side * w, PBO]], side < 0 ? 'tri-p' : 'tri-o');
+    return w;
+  }
+  // A thrust arrow pushing on the plate at height y, with the tick across the plate that marks it.
+  function thrustAt(side, F, y, g) {
+    const L = Math.max(10, F / 1e6 * TS) * g;
+    if (side < 0) arrow(PL0 - L, y, PL0, y, 'th'); else arrow(PL1 + L, y, PL1, y, 'th');
+    ln(PL0 - 3, y, PL1 + 3, y, 'tk');
+    return { L, y };
+  }
+  function momentArc(s, g) {
+    const R = 18, a0 = s > 0 ? 200 : 340, a1 = a0 + s * 140 * g;
+    const P = (a) => [CX + R * Math.cos(a * D2R), PBO + R * Math.sin(a * D2R)], p0 = P(a0), p1 = P(a1);
+    pth(`M${r1(p0[0])} ${r1(p0[1])}A${R} ${R} 0 0 ${s > 0 ? 1 : 0} ${r1(p1[0])} ${r1(p1[1])}`, 'arc');
+    const t = [-Math.sin(a1 * D2R) * s, Math.cos(a1 * D2R) * s], n = [-t[1], t[0]], tip = [p1[0] + t[0] * 5, p1[1] + t[1] * 5];
+    pth(`M${r1(tip[0])} ${r1(tip[1])}L${r1(tip[0] - t[0] * 9 + n[0] * 5)} ${r1(tip[1] - t[1] * 9 + n[1] * 5)}L${r1(tip[0] - t[0] * 9 - n[0] * 5)} ${r1(tip[1] - t[1] * 9 - n[1] * 5)}Z`, 'h-net');
+    tx(CX, PBO + 20, 'moment', 'nv');
+  }
+  function netArrow(rr, a, value) {
+    let out = null;
+    part(a, 0, () => {
+      if (rr.line == null) { tx(CX - 7, 110, 'line', 'mu', 'end'); tx(CX - 7, 126, 'off the', 'mu', 'end'); tx(CX - 7, 142, 'plate', 'mu', 'end'); return; }
+      const y = pY(rr.line), s = rr.net > 0 ? 1 : -1, L = K.clamp(Math.abs(rr.net) / 1e6 * 24, 10, 48), x0 = CX + 3 * s;
+      arrow(x0, y, x0 + s * L, y, 'net');
+      const lx = x0 + 4 * s, an = s > 0 ? 'start' : 'end', low = y < 80;
+      if (value) { tx(lx, low ? y + 34 : y - 24, 'net', 'nv', an); tx(lx, low ? y + 20 : y - 10, value, 'nv', an); }
+      else tx(lx, low ? y + 20 : y - 10, 'net', 'nv', an);
+      out = { y, L, s };
+    });
+    return out;
+  }
+  function plateSay(q) {
+    if (Math.abs(q.hp - q.ho) < 1e-9) return `Both liquids stand ${num(q.hp, 1)} m deep. Compare their two triangles to see which presses harder.`;
+    if (q.line == null) return 'The two thrusts almost cancel, so the net line runs off the plate. What is left is mostly a turning effect.';
+    if (q.net > 0) return `The petrol's ${mn3(q.Fp)} beats the oil's ${mn3(q.Fo)}, so the net thrust pushes the plate towards the oil.`;
+    return `The oil's ${mn3(q.Fo)} now beats the petrol's ${mn3(q.Fp)}. So the net thrust has turned round, and it pushes and turns the plate towards the petrol.`;
+  }
+  function drawPlate(d, st, c) {
+    const id = d.id, live = !!d.live, sv = c.sv, run = c.run && sv;
+    const solo = id === 'F1' || id === 'h1', lv = id === 'lvl';
+    const hp = live ? PV : 6.4, ho = live ? OV : solo ? 0 : lv ? 6.4 : 1.8;
+    const r = plate(hp, ho), rq = live ? plate(q5(hp), q5(ho)) : r;
+    if (live) reg(DEMO_T0, DEMO_T1);
+    plateBase(hp, ho, rq.hp, rq.ho);
+    const gT = lv ? (sv ? (run ? trav(0.2, 1.0) : 1) : 0) : 1;
+    const aA = lv ? (sv ? (run ? arr(1.0) : 1) : 0) : 1;
+    const aP = lv ? (sv ? (run ? arr(1.4) : 1) : 0) : 1;
+    REC.triP = triangle(-1, RP, hp, gT);
+    REC.triO = ho > 0 ? triangle(1, ROIL, ho, gT) : 0;
+    const yP = pY(hp / 3), yO = pY(ho / 3);
+    REC.arP = null; REC.arO = null;
+    if (id === 'F1') {
+      if (sv) {
+        REC.arP = thrustAt(-1, r.Fp, yP, run ? trav(0.2, 1.0) : 1);
+        part(run ? arr(0.9) : 1, 0, () => tx(PL0 - 4, yP - 10, N.fpM + ' MN', 'tb', 'end'));
+      } else tx(PL0 - 4, yP - 10, 'thrust: ?', 'tb', 'end');
+    } else if (id === 'h1') {
+      if (sv) {
+        const y = K.lerp(pY(hp / 2), yP, run ? trav(0.2, 1.2) : 1);
+        REC.arP = thrustAt(-1, r.Fp, y, 1);
+        part(run ? arr(1.1) : 1, 0, () => { tx(PL0 - 4, yP - 10, mn3(r.Fp), 'tb', 'end'); tx(PL0 - 4, yP - 24, up(hp), 't', 'end'); });
+      } else { tx(PL0 - 4, 150, 'thrust acts', 'tb', 'end'); tx(PL0 - 4, 166, '? m up', 'tb', 'end'); }
+    } else part(aA, 0, () => {
+      REC.arP = thrustAt(-1, r.Fp, yP, 1);
+      tx(PL0 - 4, yP - 10, mn3(rq.Fp), 'tb', 'end'); tx(PL0 - 4, yP - 24, up(rq.hp), 't', 'end');
+    });
+    if (ho > 0) part(aA, 0, () => {
+      REC.arO = thrustAt(1, r.Fo, yO, 1);
+      if (id === 'net' && !sv) tx(PL1 + 4, yO - 10, '?', 'tb', 'start');
+      else part(id === 'net' && run ? arr(0.3) : 1, 0, () => tx(PL1 + 4, yO - 10, mn3(rq.Fo), 'tb', 'start'));
+      tx(PL1 + 4, yO - 24, up(rq.ho), 't', 'start');
+    });
+    REC.net = null;
+    if (!solo) {
+      panelBase('the plate', PTOP, PBO);
+      if (id === 'net') {
+        if (sv) REC.net = netArrow(rq, run ? arr(0.3) : 1, N.net + ' MN');
+        else { tx(CX + 7, 120, 'net', 'nv', 'start'); tx(CX + 7, 136, '?', 'nv', 'start'); }
+      } else {
+        const aNet = id === 'ln' ? (sv ? (run ? arr(0.2) : 1) : 0) : aP;
+        if (aNet > 0) REC.net = netArrow(rq, aNet, null);
+        const gArc = id === 'mom' && run ? trav(0.2, 1.0) : 1;
+        if (aP > 0 && Math.abs(rq.M) > 2000) part(aP, 0, () => momentArc(rq.M > 0 ? 1 : -1, gArc));
+      }
+    }
+    if (live) REC.outs = { netThrust: rq.net / 1e6, moment: solved(S[IX('mom')]) ? rq.M / 1e6 : '?', lineHeight: solved(S[IX('ln')]) ? (rq.line == null ? '—' : rq.line) : '?' };
+    else if (id === 'mom') REC.outs = { netThrust: P0.net / 1e6, moment: sv ? P0.M / 1e6 : '?', lineHeight: solved(S[IX('ln')]) ? P0.line : '?' };
+    else if (id === 'ln') REC.outs = { netThrust: P0.net / 1e6, moment: solved(S[IX('mom')]) ? P0.M / 1e6 : '?', lineHeight: sv ? P0.line : '?' };
+    else if (lv) REC.outs = sv ? { netThrust: PL.net / 1e6, moment: PL.M / 1e6, lineHeight: PL.line } : { netThrust: '?', moment: '?', lineHeight: '?' };
+    if (live) REC.say = plateSay(rq);
+    REC.said = solo
+      ? `A fuel tank's separator plate, 8 m tall and 7.7 m wide, with petrol 6.4 m deep on its left and its pressure triangle against the plate. ` +
+        (sv ? `Its thrust arrow, ${id === 'F1' ? N.fpM : N.fpM3} MN, pushes on the plate ${N.hp3} m above the base.` : (id === 'F1' ? 'The thrust is the question.' : 'Where the thrust acts is the question.'))
+      : `The separator plate with petrol ${num(rq.hp, 1)} m deep on its left and oil ${num(rq.ho, 1)} m deep on its right. ` +
+        (lv && !sv ? 'Which way the net thrust pushes is the question.' :
+          `Each liquid has its pressure triangle and a thrust arrow one third up its depth: ${mn3(rq.Fp)} from the petrol and ${mn3(rq.Fo)} from the oil. Beside it, the plate alone shows the net thrust on its line and a curved arrow at its base for the overturning moment.`);
+  }
+
+  // ---------- screens 11 to 14: a buoy and a structure under sea water ----------
+  const SEA0 = 44, SEA1 = 226;
+  function sea(key) {
+    tx(14, 16, key, 'mu', 'start');
+    box(14, SEA0, 312, SEA1 - SEA0, 'liq-w'); ln(14, SEA0, 326, SEA0, 'surf-w');
+    box(14, SEA1, 312, 10, 'gnd');
+  }
+  const PK = 0.25;   // a pressure arrow's length grows with depth below the surface
+  function drawBuoy() {
+    sea('sea water, ρ = 1020 kg/m³ · g = 9.81 m/s²');
+    box(100, 110, 120, 60, 'body', 6);
+    tx(140, 145, 'V = 50 m³', 'tb');
+    ln(160, 170, 160, 220, 'cable'); box(150, 220, 20, 6, 'body');
+    tx(168, 206, 'chain holds it under', 'mu', 'start');
+    part(arr(0.6), 0, () => {
+      [125, 155].forEach((y) => { const L = PK * (y - SEA0); arrow(100 - L, y, 99, y, 'mut'); arrow(220 + L, y, 221, y, 'mut'); });
+      tx(254, 145, 'sides cancel', 'mu', 'start');
+    });
+    const lt = PK * (110 - SEA0), lb = PK * (170 - SEA0);
+    part(arr(1.1), 0, () => { [115, 145].forEach((x) => arrow(x, 109 - lt, x, 109, 'nv')); tx(107, 100, 'push down', 'mu', 'end'); });
+    const gb = trav(1.6, 2.3);
+    if (gb > 0.05) [115, 145].forEach((x) => arrow(x, 171 + lb * gb, x, 171, 'nv'));
+    part(arr(2.0), 0, () => tx(107, 196, 'bigger push up', 'mu', 'end'));
+    const gu = trav(2.6, 3.3);
+    if (gu > 0.02) arrow(195, 140, 195, 140 - 78 * gu, 'net');
+    part(arr(3.1), 0, () => { tx(203, 70, 'up-thrust', 'nv', 'start'); tx(203, 86, N.bupk + ' kN', 'nv', 'start'); });
+    REC.said = `A closed buoy of 50 m³ held under sea water by a chain. Pressure arrows press on its faces. The side arrows cancel, and the arrows on its lower face are longer than those on its top. The difference is the up-thrust, ${N.bupk} kN, pointing up.`;
+  }
+  function drawStruct(d, st, c) {
+    sea('sea water, ρ = 1020 kg/m³ · g = 9.81 m/s²');
+    box(70, 112, 180, 60, 'body', 4);
+    tx(160, 137, 'subsea structure', 't'); tx(160, 156, '1760 m³', 'tb');
+    const g = c.sv && c.run ? trav(0.2, 0.9) : 1;
+    if (g > 0.02) arrow(232, 112, 232, 112 - 56 * g, 'net');
+    tx(240, 62, 'up-thrust', 'nv', 'start');
+    if (c.sv) part(c.run ? arr(0.6) : 1, 0, () => tx(240, 78, N.supM + ' MN', 'nv', 'start'));
+    else tx(240, 78, '?', 'nv', 'start');
+    REC.said = 'A subsea structure of 1760 m³ fully under sea water, with its up-thrust arrow pointing up, ' + (c.sv ? N.supM + ' MN.' : 'its size the question.');
+  }
+  function drawBallast() {
+    sea('sea water, ρ = 1020 kg/m³');
+    box(100, 110, 120, 60, 'body', 6);
+    tx(160, 131, 'V = 50 m³', 'tb');
+    const g = trav(0.5, 1.8), hW = 22 * g;
+    if (hW > 0.3) box(113, 166 - hW, 94, hW, 'full-w');
+    box(112, 140, 96, 26, 'tank-in');
+    tx(160, 190, 'ballast tank, 12 t', 't');
+    const gu = trav(2.0, 2.5), gw = trav(2.4, 2.9);
+    if (gu > 0.02) arrow(205, 110, 205, 110 - 50 * gu, 'net');
+    if (gw > 0.02) arrow(205, 170, 205, 170 + 50 * gw, 'th');
+    part(arr(2.4), 0, () => tx(213, 72, 'up-thrust ' + N.bupk + ' kN', 'nv', 'start'));
+    part(arr(2.8), 0, () => tx(213, 214, 'weight ' + N.bupk + ' kN', 't', 'start'));
+    part(arr(3.1), 0, () => tx(254, 145, 'hangs still', 'mu', 'start'));
+    REC.said = `The buoy, 50 m³, with 12 t of water in its ballast tank, floating fully under. Two equal arrows show its weight down and the up-thrust up, ${N.bupk} kN each.`;
+  }
+  function drawStruct2(d, st, c) {
+    sea('sea water, ρ = 1020 kg/m³');
+    box(70, 108, 180, 66, 'body', 4);
+    box(82, 140, 70, 24, 'full-w'); box(168, 140, 70, 24, 'full-w');
+    box(82, 140, 70, 24, 'tank-in'); box(168, 140, 70, 24, 'tank-in');
+    if (c.sv) part(c.run ? arr(0.2) : 1, 0, () => tx(160, 128, 'own mass: ' + N.sown + ' t', 'tb'));
+    else tx(160, 128, 'own mass: ?', 'tb');
+    tx(160, 194, '965 t of ballast', 't');
+    const g = c.sv && c.run ? trav(0.3, 1.0) : 1;
+    if (g > 0.02) { arrow(236, 108, 236, 108 - 46 * g, 'net'); arrow(236, 174, 236, 174 + 46 * g, 'th'); }
+    tx(244, 70, 'up-thrust', 'nv', 'start'); tx(244, 214, 'weight', 't', 'start');
+    REC.said = 'The 1760 m³ structure floating fully under with 965 t of water in its ballast tanks. Equal arrows show its weight down and the up-thrust up. ' + (c.sv ? `Its own mass is ${N.sown} t.` : 'Its own mass is the question.');
+  }
+
+  // ---------- screens 15 to 18: pipes running full ----------
+  // Drawn radius goes with the diameter. Volume along the pipe (radius² × drawing units) places the
+  // dots: each gap between dots holds the same volume, so where the pipe narrows they spread out and
+  // travel faster. 20 drawing units stand for 1 m, so one second's flow is as long as the speed.
+  const PIPES = {};
+  function pipeGeo(k, x0, xb, xc, x1, ra, rb) {
+    if (PIPES[k]) return PIPES[k];
+    const R = (x) => (x <= xb ? ra : x < xc ? K.lerp(ra, rb, (x - xb) / (xc - xb)) : rb);
+    const cv = [0];
+    for (let x = x0 + 1; x <= x1; x++) cv.push(cv[cv.length - 1] + (R(x - 1) * R(x - 1) + R(x) * R(x)) / 2);
+    const Vt = cv[cv.length - 1];
+    const X = (V) => {
+      if (V <= 0) return x0;
+      if (V >= Vt) return x1;
+      let lo = 0, hi = cv.length - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cv[m] <= V) lo = m; else hi = m; }
+      return x0 + lo + (V - cv[lo]) / Math.max(1e-9, cv[hi] - cv[lo]);
+    };
+    return (PIPES[k] = { x0, xb, xc, x1, ra, rb, R, X, Vt });
+  }
+  function pipeDraw(g, cy, liq) {
+    const xs = [g.x0, g.xb, g.xc, g.x1];
+    poly(xs.map((x) => [x, cy - g.R(x)]).concat(xs.slice().reverse().map((x) => [x, cy + g.R(x)])), 'liq-' + liq);
+    pth('M' + xs.map((x) => r1(x) + ' ' + r1(cy - g.R(x))).join('L'), 'pw');
+    pth('M' + xs.map((x) => r1(x) + ' ' + r1(cy + g.R(x))).join('L'), 'pw');
+  }
+  function pipeDots(g, cy, W, liq) {
+    const dv = g.ra * g.ra * 12, ph = ((W % dv) + dv) % dv;
+    for (let V = ph; V < g.Vt; V += dv) { const x = g.X(V), r = g.R(x) - 4; [-0.6, 0, 0.6].forEach((q) => circ(x, cy + q * r, 2.2, 'dot-' + liq)); }
+  }
+  const flowRate = (g, v) => g.ra * g.ra * v * 20;
+  function drawPipe() {
+    const g = pipeGeo('x', 34, 140, 176, 306, 30, 15), cy = 112, rate = flowRate(g, XV1);
+    part(arr(0.4), 0, () => { box(14, 8, 14, 11, 'slug'); tx(34, 18, 'one second of flow, Q: the same volume', 'mu', 'start'); });
+    pipeDraw(g, cy, 'w');
+    part(arr(1.2), 0, () => box(60, cy - 28.5, XV1 * 20, 57, 'slug'));
+    part(arr(2.0), 0, () => box(182, cy - 13.5, XV2 * 20, 27, 'slug'));
+    const tf = T === Infinity ? 3.6 : K.clamp(T, 0.4, 3.6);
+    reg(0.4, 3.6);
+    pipeDots(g, cy, rate * tf, 'w');
+    add(K.svg('ellipse', { class: 'end-w', cx: 34, cy, rx: 6, ry: 30 })); tx(22, cy + 4.5, 'A₁', 'nv', 'end');
+    add(K.svg('ellipse', { class: 'end-w', cx: 306, cy, rx: 4, ry: 15 })); tx(316, cy + 4.5, 'A₂', 'nv', 'start');
+    part(arr(0.6), 0, () => { tx(87, cy - 40, 'd₁ = 200 mm', 't'); tx(241, cy - 25, 'd₂ = 100 mm', 't'); });
+    part(arr(1.4), 0, () => tx(87, cy + 50, 'v₁ = 1.5 m/s', 'tb'));
+    part(arr(2.2), 0, () => tx(241, cy + 35, 'v₂ = ' + N.xv2 + ' m/s', 'tb'));
+    REC.slugs = [XV1 * 20 * 57 * 57, XV2 * 20 * 27 * 27];
+    REC.said = `A pipe running full of water, narrowing from 200 mm to 100 mm. Dots in the water speed up through the taper, from 1.5 m/s to ${N.xv2} m/s. One second's worth of water is drawn in each part: short and fat in the wide part, long and thin in the narrow part, the same volume.`;
+  }
+  function drawFuelPipe(d, st, c) {
+    const g = pipeGeo('f', 34, 140, 176, 306, 22.5, 15), cy = 104, rate = flowRate(g, FV1);
+    tx(14, 18, 'aviation fuel, pipe running full', 'mu', 'start');
+    pipeDraw(g, cy, 'p');
+    let tf = 1;
+    if (c.sv) { if (c.run && T !== Infinity) { reg(0.2, 2.0); tf = 1 + K.clamp(T - 0.2, 0, 1.8); } else { if (c.run) reg(0.2, 2.0); tf = 2.8; } }
+    pipeDots(g, cy, rate * tf, 'p');
+    tx(87, cy - 32, 'd₁ = 150 mm', 't'); tx(241, cy - 25, 'd₂ = 100 mm', 't');
+    tx(87, cy + 42, 'v₁ = 3.2 m/s', 'tb');
+    if (c.sv) part(c.run ? arr(0.3) : 1, 0, () => tx(241, cy + 35, 'v₂ = ' + N.fv2 + ' m/s', 'tb'));
+    else tx(241, cy + 35, 'v₂ = ? m/s', 'tb');
+    REC.said = 'A tapered pipe running full of aviation fuel, 150 mm at entry and 100 mm at exit. The fuel enters at 3.2 m/s. ' + (c.sv ? `It leaves at ${N.fv2} m/s.` : 'Its speed at the exit is the question.');
+  }
+  // The pipe pours into a bucket on a scale; the bucket's level and the scale show one second's catch.
+  function bucket(liq, fill, reading) {
+    const top = 128, bot = 198, h = 52 * fill;
+    if (h > 0.3) {
+      const yl = bot - h, xl = 246 + 6 * (yl - top) / (bot - top), xr = 318 - 6 * (yl - top) / (bot - top);
+      poly([[xl, yl], [xr, yl], [312, bot], [252, bot]], 'full-' + liq);
+    }
+    pth(`M246 ${top}L252 ${bot}H312L318 ${top}`, 'wall');
+    box(240, 200, 84, 6, 'body'); box(254, 206, 56, 22, 'body');
+    tx(282, 222, reading, 'tb');
+    tx(282, 244, 'each second: ṁ', 'mu');
+  }
+  function stream(liq, a) {
+    part(a, 0, () => pth('M222 66Q252 66 258 112L260 196H252L250 114Q246 86 222 86Z', 'full-' + liq));
+  }
+  function drawMassEx() {
+    const g = pipeGeo('o', 34, 220, 221, 222, 12, 12), cy = 76, rate = flowRate(g, OSPD);
+    tx(14, 18, 'oil, relative density 0.85, so ρ = 850 kg/m³', 'mu', 'start');
+    part(arr(0.4), 0, () => { box(14, 28, 14, 11, 'slug'); tx(34, 38, 'Q: one second of flow', 'mu', 'start'); });
+    pipeDraw(g, cy, 'o');
+    part(arr(1.0), 0, () => box(120, cy - 10.5, OSPD * 20, 21, 'slug'));
+    const tf = T === Infinity ? 3.6 : K.clamp(T, 0.4, 3.6);
+    reg(0.4, 3.6);
+    pipeDots(g, cy, rate * tf, 'o');
+    part(arr(0.5), 0, () => { tx(78, cy + 30, '80 mm', 't'); tx(78, cy + 46, '2 m/s', 'tb'); });
+    stream('o', arr(0.6));
+    const gf = trav(0.8, 3.0);
+    bucket('o', gf, '');
+    part(arr(3.0), 0, () => tx(282, 222, N.om + ' kg', 'tb'));
+    REC.said = `An 80 mm pipe carrying oil of relative density 0.85 at 2 m/s pours into a bucket on a scale. One second's flow is marked in the pipe, and the scale reads ${N.om} kg for each second.`;
+  }
+  function drawMassFuel(d, st, c) {
+    const g = pipeGeo('m', 34, 110, 140, 222, 22.5, 15), cy = 76, rate = flowRate(g, FV1);
+    tx(14, 18, 'aviation fuel, relative density 0.72', 'mu', 'start');
+    box(14, 28, 14, 11, 'slug'); tx(34, 38, 'Q: one second of flow', 'mu', 'start');
+    pipeDraw(g, cy, 'p');
+    box(40, cy - 21, FV1 * 20, 42, 'slug');
+    let tf = 1;
+    if (c.sv) { if (c.run && T !== Infinity) { reg(0.2, 1.8); tf = 1 + K.clamp(T - 0.2, 0, 1.6); } else { if (c.run) reg(0.2, 1.8); tf = 2.6; } }
+    pipeDots(g, cy, rate * tf, 'p');
+    tx(72, cy + 40, '150 mm', 't'); tx(72, cy + 56, '3.2 m/s', 'tb'); tx(181, cy + 32, '100 mm', 't');
+    if (c.sv) {
+      stream('p', c.run ? arr(0.2) : 1);
+      bucket('p', c.run ? trav(0.3, 1.6) : 1, '');
+      part(c.run ? arr(1.5) : 1, 0, () => tx(282, 222, N.fm + ' kg', 'tb'));
+    } else bucket('p', 0, '? kg');
+    REC.said = 'The tapered pipe of aviation fuel, relative density 0.72, entering at 3.2 m/s through its 150 mm end and pouring into a bucket on a scale. ' + (c.sv ? `The scale reads ${N.fm} kg for each second.` : 'The mass caught each second is the question.');
+  }
+
+  const PIC = { water: drawWater, petrol: drawPetrolTank, wall: drawWall, cop: drawCop, two: drawTwo, plate: drawPlate,
+    buoy: drawBuoy, struct: drawStruct, ballast: drawBallast, struct2: drawStruct2, pipe: drawPipe, fuelpipe: drawFuelPipe, massEx: drawMassEx, massFuel: drawMassFuel };
+  const strip = (s) => String(typeof s === 'string' ? s : s.x + ' ' + s.s).replace(/[`*]/g, '');
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], said: '', outs: {}, say: '' };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    svg.setAttribute('viewBox', '0 0 340 ' + d.vb);
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent)
+      .concat((d.outs || []).map((id) => (typeof REC.outs[id] === 'number' ? TILE[id].format(REC.outs[id]) : String(REC.outs[id]))));
+    return REC;
+  }
+  const workA = (k) => (WT === Infinity ? 1 : K.arrive(WT, WROW(k), 0.5));
+  function paint() {
+    const i = at(), d = STEPS[i], st = S[i];
+    scene(i, st);
+    const rows = el('rows');
+    rows.textContent = '';
+    const W = d.show && d.work && st.worked && !finished ? d.work : [];
+    const al = W.map((r, k) => workA(k)), maxA = al.reduce((m, a) => Math.max(m, a), 0);
+    // The box fades in with its first row, so its border never stands empty.
+    K.fade(el('ro'), maxA, 0);
+    W.forEach((r, k) => {
+      const p = K.el('p', {});
+      if (typeof r === 'string') write(p, r);
+      else {
+        const x = K.el('span', { class: 'strike' }); write(x, r.x); p.appendChild(x);
+        p.appendChild(document.createTextNode(' '));
+        const s = K.el('span', {}); write(s, r.s); p.appendChild(s);
+      }
+      rows.appendChild(p); K.fade(p, maxA > 0 ? K.clamp(al[k] / maxA, 0, 1) : 0, 4);
+    });
+    el('ro').hidden = !W.length;
+    const outs = finished ? [] : d.outs || [];
+    el('outs').hidden = !outs.length;
+    Object.keys(TILE).forEach((id) => {
+      const show = outs.indexOf(id) >= 0;
+      TILE[id].el.hidden = !show;
+      if (!show) { tileLast[id] = undefined; return; }
+      if (tileLast[id] !== REC.outs[id]) { tileLast[id] = REC.outs[id]; TILE[id].set(REC.outs[id]); }
+    });
+    const say = el('say');
+    say.hidden = !d.say || finished;
+    say.textContent = d.say ? REC.say : '';
+  }
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const NB = ' ';
+  const UNIT_GAP = /(\d) (MN m|kN m|N m|kg\/m³|m³\/s|kg\/s|m\/s²|m\/s|MN|kN|kPa|Pa|m²|m³|mm|kg|N|t|m|s)(?![A-Za-z0-9²³\/])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(/(\d) (MN|kN|N) m(?![A-Za-z])/g, '$1' + NB + '$2' + NB + 'm').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) inline(node.appendChild(K.el('span', { class: 'nw' })), seg);
+      else inline(node, seg);
+    });
+  }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing() && (DEMO || T !== Infinity || WT !== Infinity)) { settleAll(); K.refresh(); return; }
+    if (i !== lastStep) { enterStep(i); K.refresh(); return; }
+    // On the main screen the plate follows the sliders; a slider moved during the demonstration ends it.
+    if (d.live) {
+      const hp = q5(p.petrol), ho = q5(p.oil);
+      if (DEMO && (hp !== DEMO.set || ho !== OV)) DEMO = null;
+      if (!DEMO) { PV = hp; OV = ho; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    // The kit has just set the model's readouts from the model: paint sets each one as this screen shows it.
+    Object.keys(TILE).forEach((k) => { tileLast[k] = undefined; });
+    paint();
+    el('c-plate').hidden = finished || !d.live;
+    workBtn.el.hidden = !d.show || !d.work || st.worked;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = finished || (workBtn.el.hidden && replayBtn.el.hidden);
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length || finished;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k].t);
+      b.el.setAttribute('aria-pressed', st.pick === k ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' : st.res === 'wrong' ? st.hint : st.res === 'empty' ? 'Choose an answer first.' : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows (on the main screen, at the depths given).
+  function drawn(i, st, pv, ov) {
+    const keep = { s: S[i], t: T, w: WT, p: phase, pv: PV, ov: OV, d: DEMO };
+    S[i] = st; T = Infinity; WT = Infinity; phase = 'free'; DEMO = null;
+    if (pv != null) { PV = pv; OV = ov; }
+    try { return scene(i, st); } finally { S[i] = keep.s; T = keep.t; WT = keep.w; phase = keep.p; PV = keep.pv; OV = keep.ov; DEMO = keep.d; paint(); }
+  }
+  const DEPTHS = (a, b) => { const out = []; for (let v = a; v <= b + 1e-9; v += 0.2) out.push(q5(v)); return out; };
+
+  K.check('Under water, the pressure increases with increasing depth: ρgh grows at every half metre down the water wall, and the petrol presses harder at 6.4 m than at 3.2 m', () =>
+    [0.5, 1, 1.5, 2, 2.5, 3].every((h, k, a) => k === 0 || pa(RW, h) > pa(RW, a[k - 1])) && pa(RP, 6.4) > pa(RP, 3.2), { source: SRC.depth });
+  K.check('The buoyant force on an object equals the weight of the fluid it displaces: the up-thrust on the buoy and on the structure is the weight of the sea water they push aside, ρgV', () =>
+    near(BUP, RS * BV * G, 1e-6) && near(SUP, RS * SVOL * G, 1e-6) && near(BMASS * G, BUP, 1e-6), { source: SRC.arch });
+  K.check('The flow rate must be the same at all points along the pipe: area times speed is the same in the wide and narrow parts of both pipes', () =>
+    near(area(XD1) * XV1, area(XD2) * XV2, 1e-12) && near(FA1 * FV1, area(FD2) * FV2, 1e-12), { source: SRC.flow });
+  K.check('For an incompressible fluid the mass flowing past any point in a given time is conserved: the fuel\'s ρAv is the same at the pipe\'s entry and exit', () =>
+    near(FRHO * FA1 * FV1, FRHO * area(FD2) * FV2, 1e-9) && near(FM, FRHO * FQ, 1e-12), { source: SRC.flow });
+  K.check('The lesson\'s figures: 29,430 Pa and 29.4 kPa; 45.2 kPa; 14,715 Pa, 88.3 kN and 176.6 kN; 1.11 MN; 2.13 m; 22.1 and 66.2 kN; 0.108 and 1.01 MN; 2,311,577 N m, 2.31 MN m and 2.30 m; 17.6 MN; 830 t; 7.2 m/s; 40.7 kg/s', () =>
+    N.w3 === '29,430' && N.w3k === '29.4' && N.pbk === '45.2' && N.wavg === '14,715' && N.wfk === '88.3' && N.wbad === '176.6' && N.fp === '1,113,838' && N.fpM === '1.11' &&
+    N.hp3 === '2.13' && N.wf2 === '22,072.5' && N.wf2k === '22.1' && N.wnet === '66.2' && N.fo === '107,686' && N.foM3 === '0.108' && N.net === '1.01' && N.netN === '1,006,153' &&
+    N.mom === '2,311,577' && N.momM === '2.31' && N.line === '2.30' && N.supM === '17.6' && N.sown === '830' && N.fv2 === '7.2' && N.fm === '40.7');
+  K.check('The worked examples follow their rules: 77,254 N m and 1.17 m for the water wall; 500 kN, 51 t and 39 t for the buoy; 6 m/s, 0.0314 m² and 0.0471 m³/s at both ends of the water pipe; 850 kg/m³, 0.005027 m², 0.010053 m³/s and 8.55 kg/s for the oil', () =>
+    N.wm === '77,254' && N.wline === '1.17' && N.wnetN === '66,218' && N.bup === '500,310' && N.bupk === '500' && N.bt === '51' && N.bown === '39' &&
+    N.xv2 === '6' && N.xa1 === '0.0314' && N.xq === '0.0471' && N.xq2 === '0.0471' && N.oa === '0.005027' && N.oq === '0.010053' && N.om === '8.55' && ORHO === 850);
+  K.check('Thrust is the pressure at half depth times the wetted area, ½ρgh²w; doubling the depth makes it four times as big; and with both depths at 6.4 m the net thrust is 0.25 MN towards the petrol, 2.13 m up, with 0.53 MN m the other way', () =>
+    near(WF, WAVG * WH * WW, 1e-9) && near(P0.Fp, pa(RP, 3.2) * 6.4 * WP, 1e-6) && near(thrust(RP, 4, WP), 4 * thrust(RP, 2, WP), 1e-6) &&
+    N.lnet === '0.25' && N.lmom === '0.53' && PL.net < 0 && PL.M < 0 && near(PL.line, 6.4 / 3, 1e-9));
+  K.check('Near 5.8 m of oil the two thrusts nearly cancel and the net line runs off the plate (a dash); the net thrust turns round between 5.6 and 5.8 m, the moment between 5.8 and 6.0 m', () => {
+    const a = K.at({ petrol: 6.4, oil: 5.6 }), b = K.at({ petrol: 6.4, oil: 5.8 }), c = K.at({ petrol: 6.4, oil: 6.0 });
+    return b.lineHeight === '—' && typeof a.lineHeight === 'number' && typeof c.lineHeight === 'number' && a.netThrust > 0 && b.netThrust < 0 && b.moment > 0 && c.moment < 0;
+  });
+  K.check('At the opening setting the plate reads a net thrust of 1.01 MN, a moment of 2.31 MN m and a net line 2.30 m up; raising the oil from 0.2 m to 5.6 m lowers the net thrust at every step', () => {
+    const o = K.at({ petrol: 6.4, oil: 1.8 }), oils = DEPTHS(0.2, 5.6);
+    return near(o.netThrust, P0.net / 1e6, 1e-12) && near(o.moment, P0.M / 1e6, 1e-12) && near(o.lineHeight, P0.line, 1e-12) &&
+      oils.every((h, k) => k === 0 || K.at({ petrol: 6.4, oil: h }).netThrust < K.at({ petrol: 6.4, oil: oils[k - 1] }).netThrust);
+  });
+  K.check('The main picture follows the petrol: from 2 m to 8 m its triangle is as wide as its bottom pressure, its thrust arrow grows with the depth squared, and the arrow always pushes one third up the depth', () => {
+    const i = IX('main');
+    const r = DEPTHS(2, 8).map((h) => { const q = drawn(i, blank(), h, 1.8); return { h, w: q.triP, L: q.arP.L, y: q.arP.y }; });
+    return r.every((q, k) => near(q.w, KPX * pa(RP, q.h) / 1000, 1e-9) && near(q.y, pY(q.h / 3), 1e-9) && near(q.L, Math.max(10, thrust(RP, q.h, WP) / 1e6 * TS), 1e-9) &&
+      (k === 0 || (q.w > r[k - 1].w && q.L > r[k - 1].L && q.y < r[k - 1].y)));
+  });
+  K.check('On the plate the net arrow sits on its line, the moment over the net thrust, and flips to push towards the petrol once the oil wins', () => {
+    const i = IX('main'), a = drawn(i, blank(), 6.4, 1.8), b = drawn(i, blank(), 6.4, 6.4), c = drawn(i, blank(), 6.4, 5.8);
+    return !!a.net && near(a.net.y, pY(P0.line), 1e-9) && a.net.s === 1 && !!b.net && b.net.s === -1 && near(b.net.y, pY(6.4 / 3), 1e-9) && c.net === null;
+  });
+  K.check('In the water pipe, one second\'s flow holds the same volume in both parts: the narrow block is four times as long, the dots there four times as fast', () => {
+    const r = drawn(IX('flow'), blank()), g = pipeGeo('x', 34, 140, 176, 306, 30, 15);
+    return near(r.slugs[0], r.slugs[1], 1e-9) && near(Math.pow(g.R(60) / g.R(250), 2), 4, 1e-12) && near(XV2 / XV1, 4, 1e-12);
+  });
+  K.check('Every typed answer is worked from its rule (45.2 kPa, 1.11 MN, 2.13 m, 1.01 MN, 2.31 MN m, 17.6 MN, 830 t, 7.2 m/s, 40.7 kg/s, 2.30 m); each is accepted with or without its unit, and each slip is refused with a hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && !!g.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '45.2,1.11,2.13,1.01,2.31,17.6,830,7.2,40.7,2.3');
+  K.check('Before a typed answer is checked, nothing drawn or read out names it; once checked, the picture or a readout shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('Every puzzle but the last two mixed ones comes straight after a demonstration, and no demonstration, its picture or its working names the answer of the puzzle after it', () =>
+    STEPS.every((d, i) => {
+      if (d.show || d.mixed) return true;
+      const p = STEPS[i - 1];
+      if (!p || !p.show) return false;
+      const r = drawn(i - 1, blank()), words = strip(p.text) + ' ' + (p.work || []).map(strip).join(' ');
+      return words.indexOf(d.mark) < 0 && !r.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('The choice puzzle has three answers, one right, and a hint for each of the other two; once checked the plate shows the net thrust from the oil side', () => {
+    const d = STEPS[IX('lvl')], b = drawn(IX('lvl'), solvedSt());
+    return d.opts.length === 3 && d.opts.filter((o) => o.right).length === 1 && d.opts.every((o) => o.right || !!o.hint) && !!b.net && b.net.s === -1 && b.outs.netThrust < 0;
+  });
+  K.check('Every demonstration screen says its piece in at most 90 words', () =>
+    STEPS.every((d) => !d.show || strip(d.text).split(/\s+/).filter(Boolean).length <= 90));
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion and every Work it within 2.5 s', () => {
+    const keepT = T, keepP = phase, keepW = WT;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; WT = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE && (!d.work || WROW(d.work.length - 1) + 0.5 <= 2.5); }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; WT = keepW; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

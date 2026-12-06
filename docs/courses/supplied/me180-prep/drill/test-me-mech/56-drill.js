@@ -1,0 +1,1891 @@
+// Problem generator (Dan, 3 Dec: "The only way to get better at something is to do it over and over
+// again"): the skills he ticks, a fresh problem on every tap, for as long as he likes. Every
+// problem is made here by code: the numbers are picked, the answer is this file's own sum, and the
+// working is written from the same numbers. Claude is never asked, so a problem is instant, the
+// supply never runs out, and an answer is never a guess. The screen is 57-generator.js.
+//
+// Pure: no DOM, so Node runs every skill (tests/drill.test.mjs).
+//   U.drill.groups  -> [{id, title, skills: [skill]}]   in the menu's order, grouped as the courses are
+//   U.drill.skill(id) -> {id, name, group, calc, keys, hint: {label, text} | null} | null
+//       calc: the calculator button is offered; keys: extra keys under the box ('−', '/', 'x', '²',
+//       '(', ')'); an expr problem's own keys, when it has them, take their place
+//   U.drill.LEVELS  -> ['Easy', 'Medium', 'Hard']
+//   U.drill.make(id, level 1..3, rand?) -> problem | null
+//       {skill, level, q, kind: 'number' | 'fraction' | 'expr', answer (as it reads), steps: [line],
+//        value, dp, unit (a number);  frac: {n, d} (a fraction);  v (which form), g (the givens)}
+//   U.drill.grade(text, problem) -> {state: 'right' | 'wrong' | 'empty' | 'unreadable' | 'lowest' | 'decimal' | 'form', unit?, prefix?, say?}
+//       a number is right to the places the question asks for (U.cards.gradeTyped); a fraction is
+//       right in its lowest terms, proper, improper or mixed ('lowest': the right value, not yet
+//       in lowest terms; 'decimal': a decimal typed where a fraction is asked for). An expression
+//       (kind 'expr': {answer, key, poly, form: 'expanded' | 'factorised', linear, vars, keys}) is
+//       right when it is the same polynomial in the form asked for; the same in another form is
+//       'form', with what to do next in `say`
+//   U.drill.readExpr(text, vars?) -> {tree, poly} | {bad} | {empty}   typed algebra read, never run
+//   U.drill.rng(seed) -> rand   a seeded generator, for tests
+//   U.drill.sets -> [{id: 'all' | 'calculus', title, groups}]   the topics as the menu shows them:
+//       every skill by topic, and Ready for calculus, five topics of the same skills
+//   U.drill.pick(ids, last?, rand?, setId?) -> skill id | null   the next problem's skill from the ones he
+//       ticked (Dan, 4 Dec: "tick multiple categories… random examples based on the categories that
+//       have been chosen"): each ticked topic of the set (default 'all') as likely as any other, then
+//       each of its ticked skills;
+//       never `last` twice running while another skill is ticked. null when none is a skill.
+// Text marks the screen draws (57-generator.js): digits/digits and {{top|bottom}} are a fraction,
+// ^{…} is a power, X_L a subscript (U.inline). An expression in a question has no-break spaces.
+(function () {
+  'use strict';
+  var MINUS = '−', TIMES = '×', DIV = '÷', PI = 'π', ROOT = '√', DEG = '°', OHM = 'Ω', MU = 'µ', PHI = 'φ', THETA = 'θ';
+  var LEVELS = ['Easy', 'Medium', 'Hard'];
+
+  // ---------- numbers ----------
+  function rng(seed) {
+    var a = (seed >>> 0) || 1;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function dice(rand) {
+    var R = {
+      int: function (lo, hi) { return lo + Math.floor(rand() * (hi - lo + 1)); },
+      pick: function (list) { return list[Math.floor(rand() * list.length)]; },
+      bool: function () { return rand() < 0.5; },
+      // a whole number in [lo, hi] that is not 0 (nor any of the others given)
+      nz: function (lo, hi, not) { var x; do { x = R.int(lo, hi); } while (x === 0 || (not && not.indexOf(x) >= 0)); return x; },
+      sign: function () { return rand() < 0.5 ? -1 : 1; },
+    };
+    return R;
+  }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function lcm(a, b) { return Math.abs(a * b) / gcd(a, b); }
+  // Rounded to dp places, a half going away from zero, as a calculator shows it.
+  function round(x, dp) {
+    var k = Math.pow(10, dp), s = x < 0 ? -1 : 1;
+    return s * Math.round(Math.abs(x) * k + 1e-7) / k;
+  }
+  // The fewest places (up to max) that show x exactly.
+  function places(x, max) {
+    for (var d = 0; d <= (max == null ? 6 : max); d++) if (Math.abs(round(x, d) - x) < 1e-9) return d;
+    return max == null ? 6 : max;
+  }
+  // A number as it reads: a true minus sign, the places given (or as few as show it exactly).
+  function num(x, dp) {
+    var d = dp == null ? places(x, 6) : dp >= 4 ? places(round(x, dp), dp) : dp, v = round(x, d);
+    if (Object.is(v, -0) || Math.abs(v) < 1e-12) v = 0;
+    var s = Math.abs(v).toFixed(d);
+    return (v < 0 ? MINUS : '') + s;
+  }
+  // The same in plain keyboard characters, for the checker.
+  function plain(x, dp) { return num(x, dp).replace(MINUS, '-'); }
+  // A negative number in brackets inside a sum: 5 − (−3).
+  function br(x, dp) { return x < 0 ? '(' + num(x, dp) + ')' : num(x, dp); }
+  function plural(n, one, many) { return n === 1 ? one : many; }
+  function dpNote(dp) { return ' Give your answer to ' + dp + ' decimal ' + plural(dp, 'place', 'places') + '.'; }
+
+  // ---------- fractions ----------
+  function F(n, d) { if (d < 0) { n = -n; d = -d; } var g = gcd(n, d); return { n: n / g, d: d / g }; }
+  // As written, not reduced: "6/8", "−3/4", "5" for a whole one.
+  function fr(n, d) { if (d < 0) { n = -n; d = -d; } return d === 1 ? num(n) : (n < 0 ? MINUS : '') + Math.abs(n) + '/' + d; }
+  function frs(f) { return fr(f.n, f.d); }
+  // A mixed number as written: "1 3/4".
+  function mixed(w, n, d) { return w + ' ' + n + '/' + d; }
+  // The lines that take n/d to its lowest terms (none when it is there already).
+  function reduceSteps(n, d) {
+    var g = gcd(n, d);
+    if (d === 1 || g === 1) return [];
+    return ['Divide the top and the bottom by ' + g + ': ' + fr(n, d) + ' = ' + fr(n / g, d / g) + '.'];
+  }
+
+  // ---------- problems ----------
+  // Long whole numbers in threes, as they are written: 250 000. (The checker reads either.)
+  function grouped(s) {
+    return String(s).replace(/(^|[^\d.])(\d{5,})/g, function (all, pre, digits) { return pre + digits.replace(/\B(?=(\d{3})+$)/g, '\u202f'); });
+  }
+  var NOTE = / Give your answer to (?:\d decimal places?|the nearest whole turn)\./;
+  function number(q, value, o, steps) {
+    o = o || {};
+    var dp = o.dp == null ? places(value, 6) : o.dp, v = round(value, dp), unit = o.unit || '';
+    // An answer that comes out exactly is asked for exactly: no rounding note, no padding zeros.
+    if (o.dp != null && Math.abs(v - value) < 1e-9) {
+      var exact = places(v, dp), padded = num(v, dp), bare = num(v, exact);
+      q = q.replace(NOTE, '');
+      if (exact < dp) steps = steps.map(function (s) { return s.split(padded).join(bare); });
+      dp = exact;
+    }
+    return { kind: 'number', q: grouped(q), value: v, dp: dp, unit: unit, answer: grouped(num(v, dp)) + (unit ? (unit === '%' || unit === DEG ? '' : ' ') + unit : ''),
+      key: plain(v, dp) + (unit ? ' ' + unit : ''), steps: steps.map(grouped), v: o.v || '', g: o.g || null };
+  }
+  function fraction(q, f, steps, o) {
+    o = o || {};
+    f = F(f.n, f.d);
+    return { kind: 'fraction', q: q, frac: f, answer: frs(f), steps: steps, v: o.v || '', g: o.g || null };
+  }
+  // A proper fraction in its lowest terms with a bottom in [lo, hi].
+  function proper(R, lo, hi) {
+    var d, n;
+    do { d = R.int(lo, hi); n = R.int(1, d - 1); } while (gcd(n, d) !== 1);
+    return { n: n, d: d };
+  }
+
+  // ---------- expressions: algebra typed as an answer ----------
+  // A typed answer in x (and h) is read into a polynomial: {"i,j": coefficient} for x^i h^j. It is read
+  // by this tokenizer and parser, never run as code. Two answers are the same when their polynomials
+  // are; the form a skill asks for (multiplied out, or factorised) is read from how it was written.
+  var SUPS = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
+  function lex(text, vars) {
+    var s = String(text == null ? '' : text).replace(/[−‒–—]/g, '-').replace(/[×·∙*]/g, '*').replace(/÷/g, '/').replace(/[  ]/g, ' ');
+    var out = [], i = 0, m;
+    while (i < s.length) {
+      var ch = s[i], low = ch.toLowerCase();
+      if (ch === ' ') { i++; continue; }
+      if ((m = /^(?:\d+(?:\.\d+)?|\.\d+)/.exec(s.slice(i)))) { out.push({ t: 'n', v: Number(m[0]) }); i += m[0].length; continue; }
+      if (SUPS[ch] != null) { var d = ''; while (i < s.length && SUPS[s[i]] != null) d += SUPS[s[i++]]; out.push({ t: '^' }, { t: 'n', v: Number(d) }); continue; }
+      if (/[a-z]/i.test(ch)) { if (vars.indexOf(low) < 0) return null; out.push({ t: 'v', v: low }); i++; continue; }
+      if ('+-*/^()'.indexOf(ch) >= 0) { out.push({ t: ch }); i++; continue; }
+      if (ch === '{' || ch === '[') { out.push({ t: '(' }); i++; continue; }
+      if (ch === '}' || ch === ']') { out.push({ t: ')' }); i++; continue; }
+      return null;
+    }
+    return out;
+  }
+  // Nodes: num, var, br (a bracket), neg, pow {b, n}, inv (÷ a number), mul {f}, sum {terms: [{neg, e}]}.
+  function parse(tokens) {
+    var i = 0;
+    function peek(t) { return tokens[i] && tokens[i].t === t; }
+    function sum() {
+      var terms = [], neg = false;
+      if (peek('+') || peek('-')) { neg = tokens[i].t === '-'; i++; }
+      terms.push({ neg: neg, e: product() });
+      while (peek('+') || peek('-')) { neg = tokens[i].t === '-'; i++; terms.push({ neg: neg, e: product() }); }
+      return terms.length === 1 && !terms[0].neg ? terms[0].e : { k: 'sum', terms: terms };
+    }
+    // 3x, x(x + 1), (x + 1)(x + 2) and (x + 1)2 multiply without a sign; a number after x needs one.
+    function product() {
+      var f = [power()];
+      for (;;) {
+        if (peek('*')) { i++; f.push(power()); }
+        else if (peek('/')) { i++; f.push({ k: 'inv', e: power() }); }
+        else if (peek('v') || peek('(') || (peek('n') && tokens[i - 1].t === ')')) f.push(power());
+        else break;
+      }
+      return f.length === 1 ? f[0] : { k: 'mul', f: f };
+    }
+    function power() {
+      var b = atom();
+      while (peek('^')) {
+        i++;
+        var e = atom(), n = e.k === 'num' ? e.v : e.k === 'br' && e.e.k === 'num' ? e.e.v : -1;
+        if (!(n >= 0 && n <= 9 && n === Math.round(n))) throw new Error('power');
+        b = { k: 'pow', b: b, n: n };
+      }
+      return b;
+    }
+    function atom() {
+      var t = tokens[i];
+      if (!t) throw new Error('end');
+      i++;
+      if (t.t === 'n') return { k: 'num', v: t.v };
+      if (t.t === 'v') return { k: 'var', v: t.v };
+      if (t.t === '-') return { k: 'neg', e: power() };
+      if (t.t === '(') { var e = sum(); if (!peek(')')) throw new Error('bracket'); i++; return { k: 'br', e: e }; }
+      throw new Error('token');
+    }
+    var tree = sum();
+    if (i !== tokens.length) throw new Error('left over');
+    return tree;
+  }
+  function tidy(o) { for (var k in o) if (Math.abs(o[k]) < 1e-9) delete o[k]; return o; }
+  function pc(c) { var o = {}; o['0,0'] = c; return tidy(o); }
+  function padd(a, b, s) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = (o[k] || 0) + (s == null ? 1 : s) * b[k]; return tidy(o); }
+  function pmul(a, b) {
+    var o = {};
+    for (var k in a) for (var j in b) {
+      var x = k.split(','), y = j.split(','), key = (+x[0] + +y[0]) + ',' + (+x[1] + +y[1]);
+      o[key] = (o[key] || 0) + a[k] * b[j];
+    }
+    return tidy(o);
+  }
+  function poly(n) {
+    if (n.k === 'num') return pc(n.v);
+    if (n.k === 'var') { var o = {}; o[n.v === 'x' ? '1,0' : '0,1'] = 1; return o; }
+    if (n.k === 'br') return poly(n.e);
+    if (n.k === 'neg') return pmul(pc(-1), poly(n.e));
+    if (n.k === 'pow') { var r = pc(1), b = poly(n.b); for (var j = 0; j < n.n; j++) r = pmul(r, b); return r; }
+    if (n.k === 'inv') { var c = poly(n.e), keys = Object.keys(c); if (keys.length !== 1 || keys[0] !== '0,0') throw new Error('divide'); return pc(1 / c['0,0']); }
+    if (n.k === 'mul') return n.f.reduce(function (acc, f) { return pmul(acc, poly(f)); }, pc(1));
+    return n.terms.reduce(function (acc, t) { return padd(acc, poly(t.e), t.neg ? -1 : 1); }, {});
+  }
+  function psame(a, b) {
+    var k;
+    for (k in a) if (Math.abs(a[k] - (b[k] || 0)) > 1e-9) return false;
+    for (k in b) if (!(k in a)) return false;
+    return true;
+  }
+  function readExpr(text, vars) {
+    var toks = lex(text, vars || ['x']);
+    if (!toks) return { bad: true };
+    if (!toks.length) return { empty: true };
+    try { var tree = parse(toks); return { tree: tree, poly: poly(tree) }; } catch (e) { return { bad: true }; }
+  }
+  function bracketed(n) {
+    return !!n && (n.k === 'br' || (n.e && bracketed(n.e)) || (n.b && bracketed(n.b)) || (n.f && n.f.some(bracketed)) || (n.terms && n.terms.some(function (t) { return bracketed(t.e); })));
+  }
+  // Multiplied out: no brackets, and no two terms the same power (the like terms collected).
+  function expandedForm(tree) {
+    if (bracketed(tree)) return 'brackets';
+    var seen = {}, terms = tree.k === 'sum' ? tree.terms.map(function (t) { return t.e; }) : [tree];
+    for (var j = 0; j < terms.length; j++) {
+      var keys = Object.keys(poly(terms[j]));
+      if (keys.length !== 1 || seen[keys[0]]) return 'collect';
+      seen[keys[0]] = true;
+    }
+    return '';
+  }
+  // A bracket that still holds a common factor: a number above 1, or an x or h in every term.
+  function hasCommon(p) {
+    var g = 0, minX = Infinity, minH = Infinity, whole = true;
+    Object.keys(p).forEach(function (k) {
+      var c = p[k], e = k.split(',');
+      if (Math.abs(c - Math.round(c)) > 1e-9) whole = false; else g = gcd(g, Math.round(c));
+      minX = Math.min(minX, +e[0]); minH = Math.min(minH, +e[1]);
+    });
+    return (whole && g > 1) || minX > 0 || minH > 0;
+  }
+  // Factorised: one product (a minus in front allowed) with a bracket of two or more terms, and no
+  // bracket still holding a common factor; `linear`: every such bracket no higher than x itself.
+  function factorisedForm(tree, linear) {
+    var n = tree;
+    if (n.k === 'sum') { if (n.terms.length !== 1) return 'sum'; n = n.terms[0].e; }
+    while (n.k === 'neg') n = n.e;
+    var parts = (n.k === 'mul' ? n.f : [n]).map(function (f) {
+      var b = f.k === 'pow' ? f.b : f;
+      while (b.k === 'neg') b = b.e;
+      return b.k === 'br' ? poly(b.e) : null;
+    }).filter(function (p) { return p && Object.keys(p).length >= 2; });
+    if (!parts.length) return 'sum';
+    for (var j = 0; j < parts.length; j++) {
+      if (hasCommon(parts[j])) return 'common';
+      if (linear && Object.keys(parts[j]).some(function (k) { return +k.split(',')[0] > 1; })) return 'linear';
+    }
+    return '';
+  }
+  // A polynomial as it is written: highest power first, x before h, true minus signs, ^{n} for powers.
+  function mono(ex, eh) { return (ex ? 'x' + (ex > 1 ? '^{' + ex + '}' : '') : '') + (eh ? 'h' + (eh > 1 ? '^{' + eh + '}' : '') : ''); }
+  function pstr(p) {
+    var keys = Object.keys(p).sort(function (a, b) {
+      var x = a.split(',').map(Number), y = b.split(',').map(Number);
+      return (y[0] + y[1]) - (x[0] + x[1]) || y[0] - x[0];
+    });
+    if (!keys.length) return '0';
+    return keys.map(function (k, j) {
+      var c = p[k], e = k.split(',').map(Number), lit = mono(e[0], e[1]), a = Math.abs(c), body = (a === 1 && lit ? '' : num(a)) + lit;
+      return j === 0 ? (c < 0 ? MINUS : '') + body : (c < 0 ? ' ' + MINUS + ' ' : ' + ') + body;
+    }).join('');
+  }
+  // What a keyboard types for an answer as written: x^2, plain minus signs, no spaces.
+  function keyOf(s) { return s.replace(/\^\{(\d+)\}/g, '^$1').replace(/−/g, '-').replace(/\s+/g, ''); }
+  // ax + b as a polynomial (plin); a term list [[coefficient, power of x, power of h]] as one.
+  function plin(a, b) { return padd(pmul(pc(a), { '1,0': 1 }), pc(b)); }
+  function pterms(list) { var o = {}; list.forEach(function (t) { var k = t[1] + ',' + (t[2] || 0); o[k] = (o[k] || 0) + t[0]; }); return tidy(o); }
+  // An answer to type as algebra. form: 'expanded' | 'factorised'; linear: factorised into first-power brackets.
+  function expr(q, answer, steps, o) {
+    o = o || {};
+    var key = keyOf(answer), r = readExpr(key, o.vars || ['x']);
+    return { kind: 'expr', q: q, answer: answer, key: key, poly: r.poly, form: o.form, linear: !!o.linear, vars: o.vars || ['x'], keys: o.keys || null, steps: steps, v: o.v || '', g: o.g || null };
+  }
+
+  var SK = [];
+  function skill(group, id, name, o, make) { SK.push({ group: group, id: id, name: name, calc: !!o.calc, keys: o.keys || [], hint: o.hint || null, make: make }); }
+  function formula(text) { return { label: 'Formula', text: text }; }
+  function rule(text) { return { label: 'Rule', text: text }; }
+
+  // ======================================================================= Fractions
+  skill('fractions', 'frac-simplify', 'Simplifying fractions', { keys: ['/'], hint: rule('Divide the top and the bottom by the highest number that goes into both.') }, function (L, R) {
+    var f = L === 3 ? (function () { var x; do { x = { d: R.int(3, 12), n: R.int(2, 30) }; } while (gcd(x.n, x.d) !== 1 || x.n === x.d || x.n < x.d && R.bool()); return x; })() : proper(R, 2, L === 1 ? 9 : 12);
+    var k = L === 1 ? R.int(2, 5) : L === 2 ? R.int(4, 12) : R.int(6, 15), n = f.n * k, d = f.d * k;
+    return fraction('Simplify ' + fr(n, d) + '. Give it in its lowest terms.', f,
+      ['The highest number that goes into both ' + n + ' and ' + d + ' is ' + k + '.', n + ' ' + DIV + ' ' + k + ' = ' + f.n + ' and ' + d + ' ' + DIV + ' ' + k + ' = ' + f.d + '.', 'So ' + fr(n, d) + ' = ' + frs(f) + '.'], { g: { n: n, d: d } });
+  });
+
+  // a/b (+ or −) c/d, with the working.
+  function addSub(R, L, sign) {
+    var a, b, out, op = sign > 0 ? '+' : MINUS;
+    for (;;) {
+      if (L === 1) { a = proper(R, 3, 12); b = { n: R.int(1, a.d - 1), d: a.d }; if (gcd(b.n, b.d) !== 1) continue; }
+      else if (L === 2) { a = proper(R, 2, 8); b = proper(R, 2, 8); }
+      else { a = proper(R, 4, 15); b = proper(R, 4, 15); }
+      if (L > 1 && a.d === b.d) continue;
+      if (L === 3 && gcd(a.d, b.d) === 1) continue;                 // a common bottom smaller than the product
+      out = a.n * b.d + sign * b.n * a.d;
+      if (out === 0) continue;
+      if (sign < 0 && L < 3 && out < 0) continue;                   // a negative answer only at Hard
+      break;
+    }
+    var q = 'Work out ' + fr(a.n, a.d) + ' ' + op + ' ' + fr(b.n, b.d) + '. Give your answer in its lowest terms.', steps = [], top, bottom;
+    if (a.d === b.d) {
+      top = a.n + sign * b.n; bottom = a.d;
+      steps.push('The bottoms are the same, so ' + (sign > 0 ? 'add' : 'subtract') + ' the tops: ' + a.n + ' ' + op + ' ' + b.n + ' = ' + num(top) + '.');
+      steps.push('That gives ' + fr(top, bottom) + '.');
+    } else {
+      bottom = lcm(a.d, b.d);
+      var A = a.n * (bottom / a.d), B = b.n * (bottom / b.d);
+      top = A + sign * B;
+      steps.push('The lowest number both ' + a.d + ' and ' + b.d + ' go into is ' + bottom + '.');
+      var same = function (f, T) { return f.d === bottom ? fr(f.n, f.d) + ' already has that bottom' : fr(f.n, f.d) + ' = ' + fr(T, bottom); };
+      steps.push(a.d === bottom ? fr(b.n, b.d) + ' = ' + fr(B, bottom) + ', and ' + same(a, A) + '.' : same(a, A) + ', and ' + same(b, B) + '.');
+      steps.push(A + ' ' + op + ' ' + B + ' = ' + num(top) + ', so the answer is ' + fr(top, bottom) + '.');
+    }
+    steps = steps.concat(reduceSteps(top, bottom));
+    return fraction(q, { n: top, d: bottom }, steps, { g: { a: a, b: b, sign: sign } });
+  }
+  skill('fractions', 'frac-add', 'Adding fractions', { keys: ['/'], hint: rule('Give both fractions the same bottom. Then add the tops and keep the bottom.') }, function (L, R) { return addSub(R, L, 1); });
+  skill('fractions', 'frac-sub', 'Subtracting fractions', { keys: ['/', MINUS], hint: rule('Give both fractions the same bottom. Then subtract the tops and keep the bottom.') }, function (L, R) { return addSub(R, L, -1); });
+
+  // A fraction to multiply or divide by: at Hard, sometimes a mixed number.
+  function operand(R, L) {
+    if (L === 3 && R.bool()) {
+      var p = proper(R, 2, 6), w = R.int(1, 3);
+      return { n: w * p.d + p.n, d: p.d, text: mixed(w, p.n, p.d), was: true };
+    }
+    var f = proper(R, 2, L === 1 ? 6 : 10);
+    return { n: f.n, d: f.d, text: fr(f.n, f.d), was: false };
+  }
+  function improperSteps(list) {
+    return list.filter(function (x) { return x.was; }).map(function (x) { return 'Write ' + x.text + ' as a top-heavy fraction: ' + fr(x.n, x.d) + '.'; });
+  }
+  skill('fractions', 'frac-mul', 'Multiplying fractions', { keys: ['/'], hint: rule('Multiply the tops. Multiply the bottoms. Then simplify.') }, function (L, R) {
+    var a = operand(R, L), b = operand(R, L), n = a.n * b.n, d = a.d * b.d;
+    var steps = improperSteps([a, b]);
+    steps.push('Multiply the tops: ' + a.n + ' ' + TIMES + ' ' + b.n + ' = ' + n + '.');
+    steps.push('Multiply the bottoms: ' + a.d + ' ' + TIMES + ' ' + b.d + ' = ' + d + '.');
+    steps.push('That gives ' + fr(n, d) + '.');
+    return fraction('Work out ' + a.text + ' ' + TIMES + ' ' + b.text + '. Give your answer in its lowest terms.', { n: n, d: d }, steps.concat(reduceSteps(n, d)), { g: { a: a, b: b } });
+  });
+  skill('fractions', 'frac-div', 'Dividing fractions', { keys: ['/'], hint: rule('Turn the second fraction upside down. Then multiply.') }, function (L, R) {
+    var a = operand(R, L), b = operand(R, L), n = a.n * b.d, d = a.d * b.n;
+    var steps = improperSteps([a, b]);
+    steps.push('Turn ' + fr(b.n, b.d) + ' upside down and multiply: ' + fr(a.n, a.d) + ' ' + TIMES + ' ' + fr(b.d, b.n) + '.');
+    steps.push('Tops: ' + a.n + ' ' + TIMES + ' ' + b.d + ' = ' + n + '. Bottoms: ' + a.d + ' ' + TIMES + ' ' + b.n + ' = ' + d + '.');
+    steps.push('That gives ' + fr(n, d) + '.');
+    return fraction('Work out ' + a.text + ' ' + DIV + ' ' + b.text + '. Give your answer in its lowest terms.', { n: n, d: d }, steps.concat(reduceSteps(n, d)), { g: { a: a, b: b } });
+  });
+  skill('fractions', 'frac-of', 'A fraction of an amount', { hint: rule('Divide by the bottom. Then multiply by the top.') }, function (L, R) {
+    var f, amount;
+    if (L === 1) { f = { n: 1, d: R.int(2, 10) }; amount = f.d * R.int(2, 12); }
+    else if (L === 2) { do { f = proper(R, 3, 12); } while (f.n === 1); amount = f.d * R.int(2, 15); }
+    else { do { f = proper(R, 3, 8); amount = R.int(10, 90); } while (f.n === 1 || f.d === 3 || f.d === 6 || f.d === 7 || amount % f.d === 0); }
+    var part = amount / f.d, value = part * f.n;
+    return number('Find ' + fr(f.n, f.d) + ' of ' + amount + '.', value, { g: { f: f, amount: amount } },
+      [amount + ' ' + DIV + ' ' + f.d + ' = ' + num(part) + '.'].concat(f.n === 1 ? [] : [num(part) + ' ' + TIMES + ' ' + f.n + ' = ' + num(value) + '.']));
+  });
+  skill('fractions', 'frac-dec', 'Fractions to decimals', { calc: true, hint: rule('Divide the top by the bottom.') }, function (L, R) {
+    var d = R.pick(L === 1 ? [2, 4, 5, 10, 20] : L === 2 ? [8, 16, 25, 40, 50] : [3, 6, 7, 9, 11, 12]), n;
+    do { n = R.int(1, d - 1); } while (gcd(n, d) !== 1);
+    var exact = L < 3, value = n / d;
+    return number('Write ' + fr(n, d) + ' as a decimal.' + (exact ? '' : dpNote(3)), value, { dp: exact ? places(value, 4) : 3, g: { n: n, d: d } },
+      [n + ' ' + DIV + ' ' + d + ' = ' + (exact ? num(value) : num(value, 5) + '…, which is ' + num(value, 3) + ' to 3 decimal places') + '.']);
+  });
+
+  // ======================================================================= Negative numbers
+  function negTerms(R, L) {
+    var hi = L === 1 ? 10 : L === 2 ? 20 : 50, a, b;
+    do { a = R.nz(-hi, hi); b = R.nz(-hi, hi); } while (a > 0 && b > 0 || L === 1 && a < 0 && b < 0);
+    return [a, b];
+  }
+  skill('negative-numbers', 'neg-add', 'Adding negatives', { keys: [MINUS], hint: rule('Adding a negative number is the same as subtracting it.') }, function (L, R) {
+    var t = negTerms(R, L), a = t[0], b = t[1], c = L === 3 ? R.nz(-50, 50) : null, value = a + b + (c || 0);
+    var steps = [];
+    if (b < 0) steps.push('Adding ' + num(b) + ' is the same as subtracting ' + num(-b) + ': ' + num(a) + ' ' + MINUS + ' ' + num(-b) + ' = ' + num(a + b) + '.');
+    else steps.push('Start at ' + num(a) + ' and go up ' + b + ': ' + num(a) + ' + ' + b + ' = ' + num(a + b) + '.');
+    if (c != null) steps.push(c < 0 ? 'Then adding ' + num(c) + ' subtracts ' + num(-c) + ': ' + num(a + b) + ' ' + MINUS + ' ' + num(-c) + ' = ' + num(value) + '.' : 'Then go up ' + c + ': ' + num(a + b) + ' + ' + c + ' = ' + num(value) + '.');
+    return number('Work out ' + num(a) + ' + ' + br(b) + (c != null ? ' + ' + br(c) : '') + '.', value, { g: { terms: [a, b].concat(c != null ? [c] : []) } }, steps);
+  });
+  skill('negative-numbers', 'neg-sub', 'Subtracting negatives', { keys: [MINUS], hint: rule('Subtracting a negative number is the same as adding it.') }, function (L, R) {
+    var t = negTerms(R, L), a = t[0], b = t[1], c = L === 3 ? R.nz(-50, 50) : null, value = a - b - (c || 0);
+    var steps = [];
+    if (b < 0) steps.push('Subtracting ' + num(b) + ' is the same as adding ' + num(-b) + ': ' + num(a) + ' + ' + num(-b) + ' = ' + num(a - b) + '.');
+    else steps.push('Start at ' + num(a) + ' and go down ' + b + ': ' + num(a) + ' ' + MINUS + ' ' + b + ' = ' + num(a - b) + '.');
+    if (c != null) steps.push(c < 0 ? 'Then subtracting ' + num(c) + ' adds ' + num(-c) + ': ' + num(a - b) + ' + ' + num(-c) + ' = ' + num(value) + '.' : 'Then go down ' + c + ': ' + num(a - b) + ' ' + MINUS + ' ' + c + ' = ' + num(value) + '.');
+    return number('Work out ' + num(a) + ' ' + MINUS + ' ' + br(b) + (c != null ? ' ' + MINUS + ' ' + br(c) : '') + '.', value, { g: { terms: [a, b].concat(c != null ? [c] : []) } }, steps);
+  });
+  function signLine(negs) {
+    return negs === 0 ? 'No number is negative, so the answer is positive.' : negs === 1 ? 'One number is negative, so the answer is negative.'
+      : negs === 2 ? 'Two negatives make a positive.' : 'Three negatives make a negative.';
+  }
+  skill('negative-numbers', 'neg-mul', 'Multiplying negatives', { keys: [MINUS], hint: rule('Two signs the same give a positive. Two different signs give a negative.') }, function (L, R) {
+    var hi = L === 1 ? 10 : 12, list;
+    do {
+      list = [R.nz(-hi, hi, [1, -1]), R.nz(-hi, hi, [1, -1])];
+      if (L === 3) list.push(R.nz(-6, 6, [1, -1]));
+    } while (list.every(function (x) { return x > 0; }) || L === 1 && list.every(function (x) { return x < 0; }));
+    var value = list.reduce(function (p, x) { return p * x; }, 1), negs = list.filter(function (x) { return x < 0; }).length;
+    var sizes = list.map(function (x) { return Math.abs(x); });
+    return number('Work out ' + list.map(function (x, i) { return i ? br(x) : num(x); }).join(' ' + TIMES + ' ') + '.', value, { g: { list: list } },
+      ['Multiply the sizes: ' + sizes.join(' ' + TIMES + ' ') + ' = ' + Math.abs(value) + '.', signLine(negs), 'So the answer is ' + num(value) + '.']);
+  });
+  skill('negative-numbers', 'neg-div', 'Dividing negatives', { keys: [MINUS], hint: rule('Two signs the same give a positive. Two different signs give a negative.') }, function (L, R) {
+    var hi = L === 1 ? 10 : L === 2 ? 12 : 20, b, qn;
+    do { b = R.nz(-hi, hi, [1, -1]); qn = R.nz(-hi, hi, [1, -1]); } while (b > 0 && qn > 0 && b * qn > 0);
+    var a = b * qn, negs = (a < 0 ? 1 : 0) + (b < 0 ? 1 : 0);
+    if (negs === 0) { a = -a; qn = -qn; negs = 1; }
+    return number('Work out ' + num(a) + ' ' + DIV + ' ' + br(b) + '.', qn, { g: { a: a, b: b } },
+      ['Divide the sizes: ' + Math.abs(a) + ' ' + DIV + ' ' + Math.abs(b) + ' = ' + Math.abs(qn) + '.', signLine(negs), 'So the answer is ' + num(qn) + '.']);
+  });
+  skill('negative-numbers', 'neg-order', 'Negatives in a longer sum', { keys: [MINUS], hint: rule('Brackets first. Then powers. Then multiply and divide. Then add and subtract.') }, function (L, R) {
+    var a = R.nz(-9, 9), b = R.nz(-9, 9, [1, -1]), c = R.nz(-9, 9, [1, -1]), d = R.nz(-9, 9), value, q, steps;
+    if (L === 1) {
+      if (b > 0 && c > 0) c = -c;
+      value = a + b * c;
+      q = num(a) + ' + ' + br(b) + ' ' + TIMES + ' ' + br(c);
+      steps = ['Multiply first: ' + num(b) + ' ' + TIMES + ' ' + br(c) + ' = ' + num(b * c) + '.', 'Then add: ' + num(a) + ' + ' + br(b * c) + ' = ' + num(value) + '.'];
+    } else if (L === 2) {
+      if (a > 0 && d > 0) d = -d;
+      value = (a - d) * c;
+      q = '(' + num(a) + ' ' + MINUS + ' ' + br(d) + ') ' + TIMES + ' ' + br(c);
+      steps = ['Brackets first: ' + num(a) + ' ' + MINUS + ' ' + br(d) + ' = ' + num(a - d) + '.', 'Then multiply: ' + num(a - d) + ' ' + TIMES + ' ' + br(c) + ' = ' + num(value) + '.'];
+    } else {
+      if (a > 0) a = -a;
+      value = a * a - b * c;
+      q = '(' + num(a) + ')² ' + MINUS + ' ' + br(b) + ' ' + TIMES + ' ' + br(c);
+      steps = ['The power first: (' + num(a) + ')² = ' + num(a * a) + '.', 'Then multiply: ' + num(b) + ' ' + TIMES + ' ' + br(c) + ' = ' + num(b * c) + '.',
+        'Then subtract: ' + num(a * a) + ' ' + MINUS + ' ' + br(b * c) + ' = ' + num(value) + '.'];
+    }
+    return number('Work out ' + q + '.', value, { v: 'L' + L, g: { a: a, b: b, c: c, d: d } }, steps);
+  });
+
+  // ======================================================================= Percentages
+  skill('percentages', 'pct-of', 'A percentage of an amount', { calc: true, hint: formula('part = percentage ' + DIV + ' 100 ' + TIMES + ' amount') }, function (L, R) {
+    var p = L === 1 ? R.pick([10, 20, 25, 50, 75]) : L === 2 ? R.int(1, 99) : R.int(1, 99) + 0.5;
+    var amount = L === 1 ? R.int(1, 20) * 20 : R.int(2, 60) * 10, value = p * amount / 100;
+    return number('Find ' + num(p) + '% of ' + amount + '.', value, { g: { p: p, amount: amount } },
+      [num(p) + '% means ' + num(p) + ' ' + DIV + ' 100 = ' + num(p / 100) + '.', num(p / 100) + ' ' + TIMES + ' ' + amount + ' = ' + num(value) + '.']);
+  });
+  skill('percentages', 'pct-change', 'Percentage increase and decrease', { calc: true, hint: formula('new amount = old amount ' + TIMES + ' (1 ± percentage ' + DIV + ' 100)') }, function (L, R) {
+    var up = R.bool(), p = L === 1 ? R.pick([10, 20, 25, 50]) : R.int(2, 45), amount = R.int(2, 40) * (L === 1 ? 20 : 10);
+    var m = 1 + (up ? 1 : -1) * p / 100;
+    if (L < 3) {
+      return number((up ? 'Increase ' : 'Decrease ') + amount + ' by ' + p + '%.', amount * m, { v: 'one', g: { amount: amount, p: p, up: up } },
+        [(up ? 'An increase of ' + p + '% makes ' + (100 + p) : 'A decrease of ' + p + '% leaves ' + (100 - p)) + '% of the start, a multiplier of ' + num(m) + '.', amount + ' ' + TIMES + ' ' + num(m) + ' = ' + num(amount * m) + '.']);
+    }
+    var p2 = R.int(2, 30), m2 = 1 + (up ? -1 : 1) * p2 / 100, value = amount * m * m2;
+    return number('A value of ' + amount + ' ' + (up ? 'rises' : 'falls') + ' by ' + p + '% and then ' + (up ? 'falls' : 'rises') + ' by ' + p2 + '%. What is it now?' + dpNote(2), value,
+      { dp: 2, v: 'two', g: { amount: amount, p: p, p2: p2, up: up } },
+      ['The first change multiplies by ' + num(m) + '.', 'The second multiplies by ' + num(m2) + '.', amount + ' ' + TIMES + ' ' + num(m) + ' ' + TIMES + ' ' + num(m2) + ' = ' + num(value, 2) + '.']);
+  });
+  skill('percentages', 'pct-what', 'One amount as a percentage of another', { calc: true, hint: formula('percentage = part ' + DIV + ' whole ' + TIMES + ' 100') }, function (L, R) {
+    var whole, part, dp = 0;
+    if (L === 1) { whole = R.int(1, 10) * 20; part = whole * R.pick([5, 10, 20, 25, 40, 50, 60, 75]) / 100; }
+    else if (L === 2) { whole = R.pick([50, 200, 250, 400, 500]); part = whole * R.int(1, 99) / 100; }
+    else { do { whole = R.int(12, 95); part = R.int(3, whole - 1); } while (places(part / whole * 100, 3) < 2); dp = 1; }
+    var value = part / whole * 100;
+    return number('What is ' + num(part) + ' as a percentage of ' + whole + '?' + (dp ? dpNote(dp) : ''), value, { dp: dp, unit: '%', g: { part: part, whole: whole } },
+      [num(part) + ' ' + DIV + ' ' + whole + ' = ' + num(part / whole, dp ? 4 : undefined) + (dp ? '…' : '') + '.', 'Times 100 gives ' + num(value, dp) + '%.']);
+  });
+  skill('percentages', 'pct-reverse', 'Finding the amount before a change', { calc: true, hint: formula('old amount = new amount ' + DIV + ' (1 ± percentage ' + DIV + ' 100)') }, function (L, R) {
+    var up = L === 1 ? true : R.bool(), p = L === 1 ? R.pick([10, 20, 25, 50]) : L === 2 ? R.int(1, 9) * 5 : R.int(2, 38);
+    var old = R.int(2, 40) * (L === 3 ? 50 : 20), m = 1 + (up ? 1 : -1) * p / 100, now = old * m;
+    return number('After ' + (up ? 'an increase' : 'a decrease') + ' of ' + p + '%, a value is ' + num(now) + '. What was it before?', old, { g: { now: now, p: p, up: up } },
+      [(up ? 'An increase' : 'A decrease') + ' of ' + p + '% multiplies by ' + num(m) + '.', 'So divide by ' + num(m) + ' to go back: ' + num(now) + ' ' + DIV + ' ' + num(m) + ' = ' + num(old) + '.']);
+  });
+
+  // ======================================================================= Powers and roots
+  function pw(base, e) { return (base < 0 ? '(' + num(base) + ')' : num(base)) + '^{' + (typeof e === 'number' ? num(e) : e) + '}'; }
+  function times(base, n) { var a = []; for (var i = 0; i < n; i++) a.push(br(base)); return a.join(' ' + TIMES + ' '); }
+  skill('powers-and-roots', 'pow-eval', 'Working out powers', { keys: [MINUS], hint: rule('a^{n} is a multiplied by itself n times. a^{0} is 1. a^{' + MINUS + 'n} is 1 ' + DIV + ' a^{n}.') }, function (L, R) {
+    var base, e;
+    if (L === 1) {
+      base = R.int(2, 10); e = base <= 3 ? R.int(2, 5) : base <= 5 ? R.int(2, 3) : 2;
+      return number('Work out ' + pw(base, e) + '.', Math.pow(base, e), { v: 'pos', g: { base: base, e: e } }, [pw(base, e) + ' = ' + times(base, e) + ' = ' + num(Math.pow(base, e)) + '.']);
+    }
+    if (L === 2) {
+      if (R.int(1, 4) === 1) { base = R.int(2, 99); return number('Work out ' + pw(base, 0) + '.', 1, { v: 'zero', g: { base: base, e: 0 } }, ['Any number to the power 0 is 1, so ' + pw(base, 0) + ' = 1.']); }
+      base = -R.int(2, 6); e = base >= -3 ? R.int(2, 5) : R.int(2, 3);
+      return number('Work out ' + pw(base, e) + '.', Math.pow(base, e), { v: 'neg', g: { base: base, e: e } },
+        [pw(base, e) + ' = ' + times(base, e) + '.', (e % 2 ? 'An odd' : 'An even') + ' number of negatives gives a ' + (e % 2 ? 'negative' : 'positive') + ' answer: ' + num(Math.pow(base, e)) + '.']);
+    }
+    base = R.pick([2, 4, 5, 10]); e = base === 2 ? R.int(1, 4) : base === 10 ? R.int(1, 4) : R.int(1, 2);
+    var bottom = Math.pow(base, e), value = 1 / bottom;
+    return number('Work out ' + pw(base, -e) + ' as a decimal.', value, { v: 'recip', g: { base: base, e: -e } },
+      ['A negative power means 1 over the positive power: ' + pw(base, -e) + ' = 1 ' + DIV + ' ' + pw(base, e) + '.', pw(base, e) + ' = ' + bottom + ', and 1 ' + DIV + ' ' + bottom + ' = ' + num(value) + '.']);
+  });
+  skill('powers-and-roots', 'pow-roots', 'Roots and fraction powers', { hint: rule('The square root of a number is what you square to get it. a^{1/n} is the nth root of a.') }, function (L, R) {
+    var k;
+    if (L === 1) { k = R.int(2, 12); return number('Work out ' + ROOT + (k * k) + '.', k, { v: 'sq', g: { x: k * k } }, [k + ' ' + TIMES + ' ' + k + ' = ' + (k * k) + ', so ' + ROOT + (k * k) + ' = ' + k + '.']); }
+    if (L === 2) {
+      if (R.bool()) { k = R.int(13, 20); return number('Work out ' + ROOT + (k * k) + '.', k, { v: 'sq', g: { x: k * k } }, [k + ' ' + TIMES + ' ' + k + ' = ' + (k * k) + ', so ' + ROOT + (k * k) + ' = ' + k + '.']); }
+      k = R.int(2, 10);
+      return number('Work out the cube root of ' + (k * k * k) + '.', k, { v: 'cube', g: { x: k * k * k } }, [k + ' ' + TIMES + ' ' + k + ' ' + TIMES + ' ' + k + ' = ' + (k * k * k) + ', so the cube root of ' + (k * k * k) + ' is ' + k + '.']);
+    }
+    var c = R.pick([[2, 3, 2], [3, 3, 2], [4, 3, 2], [2, 4, 3], [3, 4, 3], [2, 5, 2], [2, 5, 3], [4, 2, 3], [9, 2, 3], [5, 3, 2], [10, 3, 2]]);
+    var root = c[0], n = c[1], m = c[2], x = Math.pow(root, n), name = n === 2 ? 'square root' : n === 3 ? 'cube root' : n === 4 ? 'fourth root' : 'fifth root';
+    return number('Work out ' + x + '^{' + m + '/' + n + '}.', Math.pow(root, m), { v: 'frac', g: { x: x, m: m, n: n } },
+      ['The bottom of the power is the root: the ' + name + ' of ' + x + ' is ' + root + '.', 'The top is the power: ' + pw(root, m) + ' = ' + num(Math.pow(root, m)) + '.']);
+  });
+  skill('powers-and-roots', 'pow-laws', 'The laws of indices', { keys: [MINUS], hint: rule('Multiplying: add the powers. Dividing: subtract them. A power of a power: multiply them.') }, function (L, R) {
+    var a = R.int(2, 9), b = R.int(2, 9), c = R.int(2, 6), x = R.pick(['x', 'a', 'y', 'p']), X = function (e) { return x + '^{' + num(e) + '}'; }, n, q, steps, v;
+    if (L === 1) { v = 'mul'; n = a + b; q = X(a) + ' ' + TIMES + ' ' + X(b); steps = ['Multiplying, so add the powers: ' + a + ' + ' + b + ' = ' + n + '.']; }
+    else if (L === 2) {
+      if (R.bool()) { v = 'div'; n = a - b; q = X(a) + ' ' + DIV + ' ' + X(b); steps = ['Dividing, so subtract the powers: ' + a + ' ' + MINUS + ' ' + b + ' = ' + num(n) + '.']; }
+      else { v = 'pow'; n = a * c; q = '(' + X(a) + ')^{' + c + '}'; steps = ['A power of a power, so multiply them: ' + a + ' ' + TIMES + ' ' + c + ' = ' + n + '.']; }
+    } else if (R.bool()) {
+      v = 'muldiv'; n = a + b - c; q = X(a) + ' ' + TIMES + ' ' + X(b) + ' ' + DIV + ' ' + X(c);
+      steps = ['Multiplying adds the powers: ' + a + ' + ' + b + ' = ' + (a + b) + '.', 'Dividing subtracts: ' + (a + b) + ' ' + MINUS + ' ' + c + ' = ' + num(n) + '.'];
+    } else {
+      v = 'powdiv'; n = a * c - b; q = '(' + X(a) + ')^{' + c + '} ' + DIV + ' ' + X(b);
+      steps = ['The power of a power multiplies: ' + a + ' ' + TIMES + ' ' + c + ' = ' + (a * c) + '.', 'Dividing subtracts: ' + (a * c) + ' ' + MINUS + ' ' + b + ' = ' + num(n) + '.'];
+    }
+    return number(q + ' = ' + x + '^{n}. What is n?', n, { v: v, g: { a: a, b: b, c: c } }, steps.concat(['So n = ' + num(n) + '.']));
+  });
+  // Every calculus rule works on x to a power, so each of these is rewritten as one: the powers
+  // on top added, the powers underneath taken away (g.top and g.bot list them as [n, d]).
+  skill('powers-and-roots', 'pow-x', 'Writing as a power of x', { keys: [MINUS, '/'], hint: rule('1 ' + DIV + ' x^{n} = x^{' + MINUS + 'n}.  ' + ROOT + 'x = x^{1/2}.  The cube root of x is x^{1/3}.  Multiplying adds the powers. Dividing takes them away.') }, function (L, R) {
+    var HALF = [1, 2], THIRD = [1, 3];
+    function P(f) { return f[1] === 1 ? num(f[0]) : (f[0] < 0 ? MINUS : '') + Math.abs(f[0]) + '/' + f[1]; }   // a power as written
+    function xp(f) { return 'x^{' + P(f) + '}'; }
+    var a = R.int(2, 5), b, c = R.pick([
+      // [the problem as written, the powers on top, the powers underneath, the first line of working]
+      L === 1 && function () { return ['{{1|' + mono(b = R.int(1, 6), 0) + '}}', [], [[b, 1]], 'One over a power is the same power made negative.']; },
+      L === 1 && function () { return [ROOT + 'x', [HALF], [], 'A square root is the power 1/2.']; },
+      L === 1 && function () { return ['∛x', [THIRD], [], 'A cube root is the power 1/3.']; },
+      L === 1 && function () { do { b = R.int(1, 7); } while (b === a + 2); return ['{{' + mono(a + 2, 0) + '|' + mono(b, 0) + '}}', [[a + 2, 1]], [[b, 1]], 'Dividing takes the powers away.']; },
+      L === 2 && function () { return ['{{1|' + ROOT + 'x}}', [], [HALF], 'A square root is the power 1/2, and one over it makes the power negative.']; },
+      L === 2 && function () { return ['{{1|∛x}}', [], [THIRD], 'A cube root is the power 1/3, and one over it makes the power negative.']; },
+      L === 2 && function () { return ['x' + ROOT + 'x', [[1, 1], HALF], [], 'x is x^{1}, and ' + ROOT + 'x is x^{1/2}. Multiplying adds the powers.']; },
+      L === 2 && function () { b = R.pick([2, 4, 5]); return ['∛(' + mono(b, 0) + ')', [[b, 3]], [], 'The cube root of a power divides the power by 3.']; },
+      L === 2 && function () { b = R.pick([3, 5, 7]); return [ROOT + '(' + mono(b, 0) + ')', [[b, 2]], [], 'The square root of a power halves the power.']; },
+      L === 2 && function () { return ['{{' + mono(a - 1, 0) + '|' + ROOT + 'x}}', [[a - 1, 1]], [HALF], ROOT + 'x is x^{1/2}. Dividing takes the powers away.']; },
+      L === 3 && function () { return [mono(a, 0) + ROOT + 'x', [[a, 1], HALF], [], ROOT + 'x is x^{1/2}. Multiplying adds the powers.']; },
+      L === 3 && function () { return ['{{1|' + mono(a, 0) + ROOT + 'x}}', [], [[a, 1], HALF], ROOT + 'x is x^{1/2}, so the bottom is x^{' + a + '} ' + TIMES + ' x^{1/2}. One over it makes the power negative.']; },
+      L === 3 && function () { return ['{{' + ROOT + 'x|' + mono(a, 0) + '}}', [HALF], [[a, 1]], ROOT + 'x is x^{1/2}. Dividing takes the powers away.']; },
+      L === 3 && function () { return ['{{' + mono(a, 0) + '|∛x}}', [[a, 1]], [THIRD], 'The cube root of x is x^{1/3}. Dividing takes the powers away.']; },
+      L === 3 && function () { b = R.pick([3, 5, 7]); return ['(' + ROOT + 'x)^{' + b + '}', [[b, 2]], [], ROOT + 'x is x^{1/2}. A power of a power multiplies them.']; },
+      L === 3 && function () { return ['{{1|∛(x^{2})}}', [], [[2, 3]], 'The cube root of x^{2} is x^{2/3}, and one over it makes the power negative.']; },
+    ].filter(Boolean))();
+    var sum = function (list) { return list.reduce(function (s, f) { return { n: s.n * f[1] + f[0] * s.d, d: s.d * f[1] }; }, { n: 0, d: 1 }); };
+    var top = F(sum(c[1]).n, sum(c[1]).d), bot = F(sum(c[2]).n, sum(c[2]).d), n = F(top.n * bot.d - bot.n * top.d, top.d * bot.d);
+    var steps = [c[3]];
+    if (c[1].length > 1) steps.push('On top: ' + c[1].map(P).join(' + ') + ' = ' + frs(top) + '.');
+    if (c[2].length > 1) steps.push('Underneath: ' + c[2].map(P).join(' + ') + ' = ' + frs(bot) + '.');
+    if (c[1].length && c[2].length) steps.push(frs(top) + ' ' + MINUS + ' ' + frs(bot) + ' = ' + frs(n) + '.');
+    steps.push('So ' + c[0] + ' = ' + xp([n.n, n.d]) + ', and the power is ' + frs(n) + '.');
+    return fraction('Write ' + c[0] + ' as one power of x. What is the power?', n, steps, { v: 'x', g: { top: c[1], bot: c[2] } });
+  });
+  skill('powers-and-roots', 'pow-sci', 'Standard form', { calc: true, hint: rule('' + TIMES + ' 10^{n} moves the digits n places to the left. ' + TIMES + ' 10^{' + MINUS + 'n} moves them n places to the right.') }, function (L, R) {
+    var a = R.int(11, 99) / 10, n, value;
+    if (a === Math.round(a)) a += 0.1;
+    if (L === 1) {
+      n = R.int(2, 5); value = a * Math.pow(10, n);
+      return number('Write ' + num(a) + ' ' + TIMES + ' ' + pw(10, n) + ' as an ordinary number.', value, { v: 'pos', dp: 0, g: { a: a, n: n } },
+        [pw(10, n) + ' = ' + num(Math.pow(10, n)) + '.', num(a) + ' ' + TIMES + ' ' + num(Math.pow(10, n)) + ' = ' + num(value, 0) + '.']);
+    }
+    if (L === 2) {
+      n = R.int(1, 4); value = a / Math.pow(10, n);
+      return number('Write ' + num(a) + ' ' + TIMES + ' ' + pw(10, -n) + ' as an ordinary number.', value, { v: 'neg', dp: n + 1, g: { a: a, n: -n } },
+        ['A power of ' + num(-n) + ' moves the digits ' + n + ' ' + plural(n, 'place', 'places') + ' to the right.', num(a) + ' ' + DIV + ' ' + num(Math.pow(10, n)) + ' = ' + num(value, n + 1) + '.']);
+    }
+    var p = R.int(2, 9), q = R.int(2, 9), m = R.int(2, 6), k = R.nz(-4, 3), mul = R.bool();
+    if (!mul) p = p * q;                       // so the division comes out whole
+    var front = mul ? p * q : p / q, e = mul ? m + k : m - k;
+    if (e > 5 || e < -3) { k = mul ? 1 - m : m - 1; e = 1; }
+    value = front * Math.pow(10, e);
+    var dp = Math.max(0, -e);
+    return number('Work out (' + p + ' ' + TIMES + ' ' + pw(10, m) + ') ' + (mul ? TIMES : DIV) + ' (' + q + ' ' + TIMES + ' ' + pw(10, k) + '). Give an ordinary number.', value,
+      { v: mul ? 'mul' : 'div', dp: dp, g: { p: p, q: q, m: m, k: k } },
+      [(mul ? 'Multiply' : 'Divide') + ' the front numbers: ' + p + ' ' + (mul ? TIMES : DIV) + ' ' + q + ' = ' + front + '.',
+        (mul ? 'Add' : 'Subtract') + ' the powers: ' + m + ' ' + (mul ? '+' : MINUS) + ' ' + br(k) + ' = ' + num(e) + '.', front + ' ' + TIMES + ' ' + pw(10, e) + ' = ' + num(value, dp) + '.']);
+  });
+  // Prefixes by their power of ten.
+  var PRE = { M: 6, k: 3, '': 0, m: -3 }; PRE[MU] = -6; PRE.n = -9; PRE.p = -12;
+  var PNAME = { M: 'mega', k: 'kilo', m: 'milli', n: 'nano', p: 'pico' }; PNAME[MU] = 'micro';
+  skill('powers-and-roots', 'pow-prefix', 'Engineering prefixes', { calc: true, hint: rule('M is ' + TIMES + ' 1 000 000. k is ' + TIMES + ' 1000. m is ' + DIV + ' 1000. ' + MU + ' is ' + DIV + ' 1 000 000. n is a thousand times smaller again, then p.') }, function (L, R) {
+    var pairs = L === 1 ? [['k', '', 'V'], ['', 'k', 'V'], ['k', '', OHM], ['', 'k', OHM], ['k', '', 'W'], ['', 'k', 'W'], ['M', 'k', OHM]]
+      : L === 2 ? [['m', '', 'A'], ['', 'm', 'A'], ['m', '', 'V'], ['', 'm', 'H'], ['m', '', 'H'], [MU, 'm', 'A'], ['M', '', OHM], ['', 'M', OHM]]
+        : [[MU, '', 'F'], [MU, 'n', 'F'], ['n', MU, 'F'], ['p', 'n', 'F'], ['n', 'p', 'F'], [MU, '', 'A'], ['M', '', 'W'], ['k', 'M', OHM], ['', MU, 'F']];
+    var c = R.pick(pairs), from = c[0], to = c[1], unit = c[2], shift = PRE[from] - PRE[to];
+    var mant = R.pick([1, 1.2, 1.5, 2.2, 3.3, 4.7, 5.6, 6.8, 8.2]), value, x, tries = 0;
+    // A starting figure that keeps both numbers readable: between a thousandth and a hundred thousand.
+    do { x = round(mant * Math.pow(10, R.int(-1, 2) + (shift < 0 && tries < 20 ? 1 : 0)), 6); value = x * Math.pow(10, shift); tries++; } while ((value < 0.0001 || value > 1e6) && tries < 60);
+    if (value < 0.0001 || value > 1e6) { x = mant; value = x * Math.pow(10, shift); }
+    var dp = places(round(value, 9), 9), by = Math.pow(10, Math.abs(shift));
+    var why = from && to ? 'From ' + PNAME[from] + ' to ' + PNAME[to] + ' is ' + (shift > 0 ? 'a step down' : 'a step up') + ' of ' + num(by) + ' times.'
+      : from ? from + ' (' + PNAME[from] + ') means ' + (PRE[from] > 0 ? TIMES : DIV) + ' ' + num(by) + '.' : to + ' (' + PNAME[to] + ') is ' + (PRE[to] > 0 ? num(by) + ' times bigger' : num(by) + ' times smaller') + ' than the plain unit.';
+    return number('Write ' + num(x) + ' ' + from + unit + ' in ' + to + unit + '.', value, { dp: dp, unit: to + unit, g: { x: x, from: from, to: to } },
+      [why, 'So ' + (shift > 0 ? 'multiply' : 'divide') + ' by ' + num(by) + ': ' + num(x) + ' ' + (shift > 0 ? TIMES : DIV) + ' ' + num(by) + ' = ' + num(value, dp) + ' ' + to + unit + '.']);
+  });
+
+  // ======================================================================= Algebra
+  // Answers typed as algebra (expr above). g.expr is the expression in the question as written.
+  var ALG_KEYS = ['x', '²', '(', ')', MINUS];
+  // An expression in a question, kept on one line: "(x − 2)(x − 5)" never breaks inside.
+  function nb(s) { return String(s).replace(/ /g, '\u00a0'); }
+  function keysOf(p) { return Object.keys(p).sort(function (a, b) { var x = a.split(',').map(Number), y = b.split(',').map(Number); return (y[0] + y[1]) - (x[0] + x[1]) || y[0] - x[0]; }); }
+  function one(p, k) { var o = {}; o[k] = p[k]; return o; }
+  // A term inside a sum, bracketed when it is negative: (−4).
+  function tb(t) { var s = pstr(t); return s.charAt(0) === MINUS ? '(' + s + ')' : s; }
+  // "2x × x = 2x^{2}" for every pair of terms, one from each.
+  function products(A, B) {
+    var out = [];
+    keysOf(A).forEach(function (i) { keysOf(B).forEach(function (j) { out.push(tb(one(A, i)) + ' ' + TIMES + ' ' + tb(one(B, j)) + ' = ' + pstr(pmul(one(A, i), one(B, j)))); }); });
+    return out;
+  }
+  skill('algebra', 'alg-expand', 'Expanding brackets', { keys: ['x', '²', MINUS], hint: rule('Multiply every term in one bracket by every term in the other. Then collect the like terms.') }, function (L, R) {
+    var A, B, shown, steps, v, o = {};
+    var bk = function (p) { return '(' + pstr(p) + ')'; };
+    if (L === 1) {
+      var k = R.nz(-9, 9, [1, -1]), a, c;
+      do { a = R.int(1, 6); c = R.nz(-9, 9); } while (gcd(a, c) > 1 && R.bool());
+      B = plin(a, c);
+      if (R.bool()) { A = pc(k); v = 'num'; } else { A = pterms([[R.nz(-5, 5), 1]]); v = 'x'; }
+      shown = pstr(A) + bk(B);
+      steps = ['Multiply each term inside the bracket by ' + pstr(A) + ': ' + andList(products(A, B)) + '.'];
+    } else if (L === 2) {
+      var p = R.nz(-9, 9), q = R.int(1, 3) === 1 ? p : R.nz(-9, 9);
+      A = plin(1, p); B = plin(1, q); v = p === q ? 'square' : 'two';
+      shown = p === q ? bk(A) + '^{2}' : bk(A) + bk(B);
+      steps = (p === q ? [shown + ' = ' + bk(A) + bk(B) + '.'] : []).concat(['Multiply each term of the first bracket by each term of the second: ' + andList(products(A, B)) + '.']);
+    } else if (R.int(1, 3) === 1) {
+      // The step at the heart of calculus: how much x^{2} or x^{3} grows when x grows by h.
+      var X = pterms([[1, 1, 0], [1, 0, 1]]), sq = pmul(X, X), cube = pmul(sq, X);
+      o.vars = ['x', 'h']; v = R.pick(['h2', 'h2-diff', 'h3-diff']);
+      if (v === 'h2') { A = X; B = X; shown = '(x + h)^{2}'; steps = [shown + ' = (x + h)(x + h).', 'Multiply each term of the first bracket by each term of the second: ' + andList(products(X, X)) + '.']; o.keys = ['x', 'h', '²', MINUS]; }
+      else if (v === 'h2-diff') { A = X; B = X; shown = '(x + h)^{2} ' + MINUS + ' x^{2}'; steps = ['(x + h)^{2} = ' + pstr(sq) + '.', 'Take away x^{2}.']; o.keys = ['x', 'h', '²', MINUS]; }
+      else { A = sq; B = X; shown = '(x + h)^{3} ' + MINUS + ' x^{3}'; steps = ['(x + h)^{2} = ' + pstr(sq) + '.', 'Multiply by (x + h) again: ' + pstr(cube) + '.', 'Take away x^{3}.']; o.keys = ['x', 'h', '²', '³', MINUS]; }
+    } else {
+      var a2, b2, c2, d2;
+      do { a2 = R.int(1, 5); b2 = R.nz(-9, 9); c2 = R.int(2, 5); d2 = R.nz(-9, 9); } while (gcd(a2, b2) > 1 || gcd(c2, d2) > 1);
+      A = plin(c2, d2); v = R.int(1, 3) === 1 ? 'square3' : 'two3';
+      B = v === 'square3' ? A : plin(a2, b2);
+      shown = v === 'square3' ? bk(A) + '^{2}' : bk(A) + bk(B);
+      steps = (v === 'square3' ? [shown + ' = ' + bk(A) + bk(A) + '.'] : []).concat(['Multiply each term of the first bracket by each term of the second: ' + andList(products(A, B)) + '.']);
+    }
+    var whole = pmul(A, B);
+    if (v === 'h2-diff') whole = padd(whole, pterms([[1, 2]]), -1);
+    if (v === 'h3-diff') whole = padd(whole, pterms([[1, 3]]), -1);
+    var answer = pstr(whole);
+    if (Object.keys(pmul(A, B)).length < keysOf(A).length * keysOf(B).length && !/diff/.test(v)) steps.push('Collect the like terms.');
+    steps.push('So ' + shown + ' = ' + answer + '.');
+    return expr((L === 1 ? 'Expand ' : 'Expand and simplify ') + nb(shown) + '.', answer, steps, { form: 'expanded', vars: o.vars, keys: o.keys, v: v, g: { expr: shown } });
+  });
+  skill('algebra', 'alg-factor', 'Taking out a common factor', { keys: ALG_KEYS, hint: rule('Find the highest number and the highest power of x that go into every term. Write them outside a bracket, and what is left of each term inside it.') }, function (L, R) {
+    var k, pw = 0, a, b, c, inner;
+    var linear = function () { do { a = R.int(1, 6); b = R.nz(-9, 9); } while (gcd(a, b) !== 1); return plin(a, b); };
+    if (L === 1) { k = R.int(2, 9); inner = linear(); }
+    else if (L === 2) { k = R.int(1, 6); pw = 1; inner = linear(); }
+    else if (R.bool()) { k = R.int(1, 5); pw = 2; inner = linear(); }
+    else {
+      k = R.int(2, 5); pw = R.int(0, 1);
+      do { a = R.int(1, 4); b = R.nz(-9, 9); c = R.nz(-9, 9); } while (gcd(gcd(a, b), c) !== 1);
+      inner = pterms([[a, 2], [b, 1], [c, 0]]);
+    }
+    var outer = pterms([[k, pw]]), whole = pmul(outer, inner), answer = pstr(outer) + '(' + pstr(inner) + ')';
+    var co = keysOf(whole).map(function (key) { return String(Math.abs(whole[key])); });
+    var steps = [k > 1 ? 'The highest number that goes into ' + andList(co) + ' is ' + k + '.' : 'No number bigger than 1 goes into ' + andList(co) + '.'];
+    if (pw) steps.push('Every term has ' + (pw === 1 ? 'an x' : 'at least x^{2}') + ', so ' + mono(pw, 0) + ' goes outside too.');
+    steps.push('Divide each term by ' + pstr(outer) + ': ' + andList(keysOf(whole).map(function (key) { return pstr(one(whole, key)) + ' ' + DIV + ' ' + pstr(outer) + ' = ' + pstr(one(inner, keysOf(inner)[keysOf(whole).indexOf(key)])); })) + '.');
+    steps.push('So ' + pstr(whole) + ' = ' + answer + '.');
+    return expr('Factorise ' + nb(pstr(whole)) + ' by taking out the highest common factor.', answer, steps, { form: 'factorised', v: pw ? 'x' : 'num', g: { expr: pstr(whole) } });
+  });
+  skill('algebra', 'alg-quad', 'Factorising quadratics', { keys: ALG_KEYS, hint: rule('Find two numbers that multiply to the number on its own and add to the number of x. Each goes in a bracket with x.') }, function (L, R) {
+    var b, d, k = 1;
+    if (L === 1) { b = R.int(1, 9); d = R.int(1, 9); }
+    else if (L === 2) {
+      if (R.int(1, 4) === 1) { b = R.int(1, 9); d = -b; }
+      else do { b = R.nz(-9, 9); d = R.nz(-9, 9); } while (b > 0 && d > 0);
+    } else if (R.bool()) { k = R.int(2, 5); b = R.nz(-6, 6); d = R.nz(-6, 6); }
+    else { b = R.sign() * R.int(10, 15); d = R.nz(-9, 9); if (R.int(1, 4) === 1) d = -b; }
+    var F1 = plin(1, b), F2 = plin(1, d), monic = pmul(F1, F2), whole = pmul(pc(k), monic);
+    var answer = (k > 1 ? k : '') + '(' + pstr(F1) + ')(' + pstr(F2) + ')', steps = [];
+    if (k > 1) steps.push('Every term divides by ' + k + ': ' + pstr(whole) + ' = ' + k + '(' + pstr(monic) + ').');
+    steps.push('Two numbers that multiply to ' + num(b * d) + ' and add to ' + num(b + d) + ': ' + num(b) + ' and ' + num(d) + '.');
+    steps.push('So ' + pstr(whole) + ' = ' + answer + '.');
+    return expr('Factorise ' + nb(pstr(whole)) + '.', answer, steps, { form: 'factorised', linear: true, v: k > 1 ? 'common' : 'pair', g: { expr: pstr(whole) } });
+  });
+
+  // ======================================================================= Equations
+  // "3x + 4", "−x − 5", "2x": a x plus b.
+  function lin(a, b, x) {
+    x = x || 'x';
+    var s = (a === 1 ? '' : a === -1 ? MINUS : num(a)) + x;
+    return b ? s + (b < 0 ? ' ' + MINUS + ' ' : ' + ') + num(Math.abs(b)) : s;
+  }
+  skill('equations', 'eq-one', 'One-step equations', { keys: [MINUS], hint: rule('Do the opposite to both sides to leave x alone.') }, function (L, R) {
+    var x, a, b, q, steps, v;
+    if (L === 1) {
+      x = R.int(1, 20); a = R.int(2, 15);
+      if (R.bool()) { v = 'add'; b = x + a; q = 'x + ' + a + ' = ' + b; steps = ['Subtract ' + a + ' from both sides: x = ' + b + ' ' + MINUS + ' ' + a + ' = ' + x + '.']; }
+      else { v = 'sub'; b = x - a; q = 'x ' + MINUS + ' ' + a + ' = ' + num(b); steps = ['Add ' + a + ' to both sides: x = ' + num(b) + ' + ' + a + ' = ' + x + '.']; }
+    } else if (L === 2) {
+      x = R.nz(-12, 12); a = R.nz(-9, 9, [1, -1]);
+      if (R.bool()) { v = 'mul'; b = a * x; q = lin(a, 0) + ' = ' + num(b); steps = ['Divide both sides by ' + num(a) + ': x = ' + num(b) + ' ' + DIV + ' ' + br(a) + ' = ' + num(x) + '.']; }
+      else { v = 'div'; a = Math.abs(a); b = x; x = a * b; q = 'x/' + a + ' = ' + num(b); steps = ['Multiply both sides by ' + a + ': x = ' + num(b) + ' ' + TIMES + ' ' + a + ' = ' + num(x) + '.']; }
+    } else if (R.bool()) {
+      v = 'from'; x = R.nz(-15, 15); a = R.int(2, 20); b = a - x; q = a + ' ' + MINUS + ' x = ' + num(b);
+      steps = ['Add x to both sides: ' + a + ' = ' + num(b) + ' + x.', 'Subtract ' + num(b) + ' from both sides: x = ' + a + ' ' + MINUS + ' ' + br(b) + ' = ' + num(x) + '.'];
+    } else {
+      v = 'under'; x = R.nz(-9, 9, [1, -1]); b = R.nz(-9, 9, [1, -1]); a = x * b; q = num(a) + '/x = ' + num(b);
+      steps = ['Multiply both sides by x: ' + num(a) + ' = ' + lin(b, 0) + '.', 'Divide both sides by ' + num(b) + ': x = ' + num(a) + ' ' + DIV + ' ' + br(b) + ' = ' + num(x) + '.'];
+    }
+    return number('Solve ' + q + '. What is x?', x, { v: v, g: { a: a, b: b } }, steps);
+  });
+  skill('equations', 'eq-two', 'Two-step equations', { keys: [MINUS], hint: rule('Undo the adding or subtracting first. Then undo the multiplying or dividing.') }, function (L, R) {
+    var x, a, b, c, q, steps, v;
+    if (L === 1) {
+      v = 'axb'; x = R.int(1, 12); a = R.int(2, 9); b = R.int(1, 20); c = a * x + b; q = lin(a, b) + ' = ' + c;
+      steps = ['Subtract ' + b + ' from both sides: ' + lin(a, 0) + ' = ' + (c - b) + '.', 'Divide both sides by ' + a + ': x = ' + x + '.'];
+    } else if (L === 2) {
+      x = R.nz(-10, 10); a = R.nz(-9, 9, [1, -1]); b = R.nz(-15, 15);
+      if (R.bool()) {
+        v = 'axb'; c = a * x + b; q = lin(a, b) + ' = ' + num(c);
+        steps = [(b > 0 ? 'Subtract ' + b + ' from' : 'Add ' + (-b) + ' to') + ' both sides: ' + lin(a, 0) + ' = ' + num(c - b) + '.', 'Divide both sides by ' + num(a) + ': x = ' + num(x) + '.'];
+      } else {
+        v = 'bracket'; a = Math.abs(a); c = a * (x + b); q = a + '(' + lin(1, b) + ') = ' + num(c);
+        steps = ['Divide both sides by ' + a + ': ' + lin(1, b) + ' = ' + num(c / a) + '.', (b > 0 ? 'Subtract ' + b + ' from' : 'Add ' + (-b) + ' to') + ' both sides: x = ' + num(x) + '.'];
+      }
+    } else if (R.bool()) {
+      v = 'over'; a = R.int(2, 9); b = R.nz(-12, 12); c = R.nz(-9, 9); x = a * (c - b); q = 'x/' + a + (b < 0 ? ' ' + MINUS + ' ' : ' + ') + Math.abs(b) + ' = ' + num(c);
+      steps = [(b > 0 ? 'Subtract ' + b + ' from' : 'Add ' + (-b) + ' to') + ' both sides: x/' + a + ' = ' + num(c - b) + '.', 'Multiply both sides by ' + a + ': x = ' + num(x) + '.'];
+    } else {
+      v = 'allover'; x = R.nz(-10, 10); a = R.int(2, 6); c = R.int(2, 6); b = R.nz(-9, 9);
+      // (a x + b) / c = d with d whole: nudge b until a x + b divides by c
+      while ((a * x + b) % c !== 0 || b === 0) b++;
+      var d = (a * x + b) / c;
+      q = '(' + lin(a, b) + ')/' + c + ' = ' + num(d);
+      steps = ['Multiply both sides by ' + c + ': ' + lin(a, b) + ' = ' + num(d * c) + '.', (b > 0 ? 'Subtract ' + b + ' from' : 'Add ' + (-b) + ' to') + ' both sides: ' + lin(a, 0) + ' = ' + num(d * c - b) + '.',
+        'Divide both sides by ' + a + ': x = ' + num(x) + '.'];
+      c = { c: c, d: d };
+    }
+    return number('Solve ' + q + '. What is x?', x, { v: v, g: { a: a, b: b, c: c } }, steps);
+  });
+  skill('equations', 'eq-both', 'x on both sides', { keys: [MINUS], hint: rule('Collect the x terms on one side and the plain numbers on the other.') }, function (L, R) {
+    var x, a, b, c, d, q, steps, v;
+    if (L < 3) {
+      v = 'plain';
+      x = L === 1 ? R.int(1, 10) : R.nz(-10, 10);
+      c = L === 1 ? R.int(1, 5) : R.nz(-6, 6); a = c + R.int(1, 6); if (a === 0) a = c + 7;
+      b = L === 1 ? R.int(1, 15) : R.nz(-15, 15); d = (a - c) * x + b;
+      if (d === 0) { b += 1; d += 1; }
+      q = lin(a, b) + ' = ' + lin(c, d);
+      steps = [(c > 0 ? 'Subtract ' + lin(c, 0) + ' from' : 'Add ' + lin(-c, 0) + ' to') + ' both sides: ' + lin(a - c, b) + ' = ' + num(d) + '.',
+        (b > 0 ? 'Subtract ' + b + ' from' : 'Add ' + (-b) + ' to') + ' both sides: ' + lin(a - c, 0) + ' = ' + num(d - b) + '.'];
+      if (a - c !== 1) steps.push('Divide both sides by ' + (a - c) + ': x = ' + num(x) + '.'); else steps[1] = steps[1].replace(/\.$/, ', so x = ' + num(x) + '.');
+    } else {
+      v = 'brackets';
+      x = R.nz(-9, 9); c = R.int(2, 5); a = c + R.int(1, 4); b = R.nz(-9, 9);
+      // a(x + b) = c(x + d): d whole needs a(x + b) − c x to divide by c
+      while (((a * (x + b)) - c * x) % c !== 0 || b === 0) b++;
+      d = (a * (x + b) - c * x) / c;
+      if (d === 0) { return SKILL['eq-both'].make(3, R); }
+      q = a + '(' + lin(1, b) + ') = ' + c + '(' + lin(1, d) + ')';
+      steps = ['Multiply out the brackets: ' + lin(a, a * b) + ' = ' + lin(c, c * d) + '.', 'Subtract ' + lin(c, 0) + ' from both sides: ' + lin(a - c, a * b) + ' = ' + num(c * d) + '.',
+        (a * b > 0 ? 'Subtract ' + (a * b) + ' from' : 'Add ' + (-a * b) + ' to') + ' both sides: ' + lin(a - c, 0) + ' = ' + num(c * d - a * b) + '.'];
+      if (a - c !== 1) steps.push('Divide both sides by ' + (a - c) + ': x = ' + num(x) + '.'); else steps[2] = steps[2].replace(/\.$/, ', so x = ' + num(x) + '.');
+    }
+    return number('Solve ' + q + '. What is x?', x, { v: v, g: { a: a, b: b, c: c, d: d } }, steps);
+  });
+  // Formulas to rearrange for a value. Each: the formula, what is given, what to find, the working.
+  skill('equations', 'eq-rearr', 'Rearranging a formula to find a value', { calc: true, hint: rule('Do the same to both sides until the letter you want stands alone. Then put the numbers in.') }, function (L, R) {
+    var pick = R.pick(L === 1 ? ['F-a', 'F-m', 'd-t', 'y-c'] : L === 2 ? ['v-a', 'v-t', 'y-x', 'y-m', 'C-r', 'v2-s'] : ['A-r', 'E-v', 's-a', 'P-I']);
+    var a, t, u, v, m, x, c, y, r, s, F0, value;
+    switch (pick) {
+      case 'F-a': m = R.int(2, 20); a = R.int(2, 12); F0 = m * a;
+        return number('F = ma. F = ' + F0 + ' and m = ' + m + '. Find a.', a, { v: pick, g: { F: F0, m: m } }, ['Divide both sides by m: a = F ' + DIV + ' m.', 'a = ' + F0 + ' ' + DIV + ' ' + m + ' = ' + a + '.']);
+      case 'F-m': m = R.int(2, 20); a = R.int(2, 12); F0 = m * a;
+        return number('F = ma. F = ' + F0 + ' and a = ' + a + '. Find m.', m, { v: pick, g: { F: F0, a: a } }, ['Divide both sides by a: m = F ' + DIV + ' a.', 'm = ' + F0 + ' ' + DIV + ' ' + a + ' = ' + m + '.']);
+      case 'd-t': s = R.int(2, 25); t = R.int(2, 12);
+        return number('d = st. d = ' + (s * t) + ' and s = ' + s + '. Find t.', t, { v: pick, g: { d: s * t, s: s } }, ['Divide both sides by s: t = d ' + DIV + ' s.', 't = ' + (s * t) + ' ' + DIV + ' ' + s + ' = ' + t + '.']);
+      case 'y-c': m = R.int(2, 9); x = R.int(1, 10); c = R.nz(-12, 12); y = m * x + c;
+        return number('y = mx + c. y = ' + num(y) + ', m = ' + m + ' and x = ' + x + '. Find c.', c, { v: pick, g: { y: y, m: m, x: x } }, ['Subtract mx from both sides: c = y ' + MINUS + ' mx.', 'c = ' + num(y) + ' ' + MINUS + ' ' + m + ' ' + TIMES + ' ' + x + ' = ' + num(c) + '.']);
+      case 'v-a': u = R.int(0, 12); a = R.int(2, 9); t = R.int(2, 10); v = u + a * t;
+        return number('v = u + at. v = ' + v + ', u = ' + u + ' and t = ' + t + '. Find a.', a, { v: pick, g: { v: v, u: u, t: t } }, ['Subtract u, then divide by t: a = (v ' + MINUS + ' u) ' + DIV + ' t.', 'a = (' + v + ' ' + MINUS + ' ' + u + ') ' + DIV + ' ' + t + ' = ' + a + '.']);
+      case 'v-t': u = R.int(0, 12); a = R.int(2, 9); t = R.int(2, 10); v = u + a * t;
+        return number('v = u + at. v = ' + v + ', u = ' + u + ' and a = ' + a + '. Find t.', t, { v: pick, g: { v: v, u: u, a: a } }, ['Subtract u, then divide by a: t = (v ' + MINUS + ' u) ' + DIV + ' a.', 't = (' + v + ' ' + MINUS + ' ' + u + ') ' + DIV + ' ' + a + ' = ' + t + '.']);
+      case 'y-x': m = R.nz(-9, 9, [1, -1]); x = R.nz(-10, 10); c = R.nz(-12, 12); y = m * x + c;
+        return number('y = mx + c. y = ' + num(y) + ', m = ' + num(m) + ' and c = ' + num(c) + '. Find x.', x, { v: pick, g: { y: y, m: m, c: c } }, ['Subtract c, then divide by m: x = (y ' + MINUS + ' c) ' + DIV + ' m.', 'x = (' + num(y) + ' ' + MINUS + ' ' + br(c) + ') ' + DIV + ' ' + br(m) + ' = ' + num(x) + '.']);
+      case 'y-m': m = R.nz(-9, 9, [1, -1]); x = R.nz(-10, 10); c = R.nz(-12, 12); y = m * x + c;
+        return number('y = mx + c. y = ' + num(y) + ', x = ' + num(x) + ' and c = ' + num(c) + '. Find m.', m, { v: pick, g: { y: y, x: x, c: c } }, ['Subtract c, then divide by x: m = (y ' + MINUS + ' c) ' + DIV + ' x.', 'm = (' + num(y) + ' ' + MINUS + ' ' + br(c) + ') ' + DIV + ' ' + br(x) + ' = ' + num(m) + '.']);
+      case 'C-r': c = R.int(10, 200); value = c / (2 * Math.PI);
+        return number('C = 2' + PI + 'r. C = ' + c + '. Find r.' + dpNote(2), value, { dp: 2, v: pick, g: { C: c } }, ['Divide both sides by 2' + PI + ': r = C ' + DIV + ' (2' + PI + ').', 'r = ' + c + ' ' + DIV + ' ' + num(2 * Math.PI, 4) + ' = ' + num(value, 2) + '.']);
+      case 'v2-s': u = R.int(0, 10); a = R.int(1, 6); s = R.int(2, 20); v = u * u + 2 * a * s;   // v here is v squared
+        return number('v² = u² + 2as. v² = ' + v + ', u = ' + u + ' and a = ' + a + '. Find s.', s, { v: pick, g: { v2: v, u: u, a: a } }, ['Subtract u², then divide by 2a: s = (v² ' + MINUS + ' u²) ' + DIV + ' (2a).', 's = (' + v + ' ' + MINUS + ' ' + (u * u) + ') ' + DIV + ' ' + (2 * a) + ' = ' + s + '.']);
+      case 'A-r': a = R.int(10, 400); value = Math.sqrt(a / Math.PI);
+        return number('A = ' + PI + 'r². A = ' + a + '. Find r.' + dpNote(2), value, { dp: 2, v: pick, g: { A: a } }, ['Divide by ' + PI + ', then take the square root: r = ' + ROOT + '(A ' + DIV + ' ' + PI + ').', 'A ' + DIV + ' ' + PI + ' = ' + num(a / Math.PI, 4) + '.', 'r = ' + ROOT + num(a / Math.PI, 4) + ' = ' + num(value, 2) + '.']);
+      case 'E-v': m = R.int(2, 20); v = R.int(2, 15); y = 0.5 * m * v * v;
+        return number('E = ½mv². E = ' + num(y) + ' and m = ' + m + '. Find v.', v, { v: pick, g: { E: y, m: m } }, ['Multiply by 2, divide by m, then take the square root: v = ' + ROOT + '(2E ' + DIV + ' m).', '2E ' + DIV + ' m = ' + num(2 * y) + ' ' + DIV + ' ' + m + ' = ' + (v * v) + '.', 'v = ' + ROOT + (v * v) + ' = ' + v + '.']);
+      case 's-a': u = R.int(0, 10); t = R.int(2, 8); a = R.int(1, 9); s = u * t + 0.5 * a * t * t;
+        return number('s = ut + ½at². s = ' + num(s) + ', u = ' + u + ' and t = ' + t + '. Find a.', a, { v: pick, g: { s: s, u: u, t: t } }, ['Subtract ut, multiply by 2, then divide by t²: a = 2(s ' + MINUS + ' ut) ' + DIV + ' t².', 's ' + MINUS + ' ut = ' + num(s) + ' ' + MINUS + ' ' + (u * t) + ' = ' + num(s - u * t) + '.', 'a = 2 ' + TIMES + ' ' + num(s - u * t) + ' ' + DIV + ' ' + (t * t) + ' = ' + a + '.']);
+      default: r = R.int(2, 50); x = R.int(2, 12); y = x * x * r;   // P = I²R
+        return number('P = I²R. P = ' + y + ' and R = ' + r + '. Find I.', x, { v: 'P-I', g: { P: y, R: r } }, ['Divide by R, then take the square root: I = ' + ROOT + '(P ' + DIV + ' R).', 'P ' + DIV + ' R = ' + y + ' ' + DIV + ' ' + r + ' = ' + (x * x) + '.', 'I = ' + ROOT + (x * x) + ' = ' + x + '.']);
+    }
+  });
+  skill('equations', 'eq-simul', 'Simultaneous equations', { keys: [MINUS], hint: rule('Make one letter match in both equations. Then add or subtract the equations to remove it.') }, function (L, R) {
+    var x, y, a1, b1, a2, b2;
+    for (;;) {
+      x = L === 3 ? R.nz(-8, 8) : R.int(1, 9); y = L === 3 ? R.nz(-8, 8) : R.int(1, 9);
+      if (L === 1) { a1 = R.int(1, 4); b1 = 1; a2 = R.int(1, 4); b2 = -1; }
+      else if (L === 2) { a1 = R.int(2, 5); b1 = R.pick([1, 2, 3]); a2 = R.int(1, 4); b2 = b1 * R.pick([2, 3]) * R.sign(); }
+      else { a1 = R.int(2, 6); b1 = R.pick([2, 3, 4, 5]) * R.sign(); a2 = R.int(2, 6); b2 = R.pick([2, 3, 4, 5]) * R.sign(); }
+      if (a1 * b2 - a2 * b1 === 0) continue;
+      if (L === 3 && (Math.abs(b1) === Math.abs(b2) || b1 % b2 === 0 || b2 % b1 === 0)) continue;
+      break;
+    }
+    var c1 = a1 * x + b1 * y, c2 = a2 * x + b2 * y, eq = function (a, b, c) { return lin(a, 0) + (b < 0 ? ' ' + MINUS + ' ' : ' + ') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'y = ' + num(c); };
+    var steps = [], A1 = a1, B1 = b1, C1 = c1, A2 = a2, B2 = b2, C2 = c2;
+    if (Math.abs(b1) !== Math.abs(b2)) {
+      var l = lcm(b1, b2), k1 = l / Math.abs(b1), k2 = l / Math.abs(b2);
+      A1 *= k1; B1 *= k1; C1 *= k1; A2 *= k2; B2 *= k2; C2 *= k2;
+      steps.push('Make the y terms match. ' + (k1 > 1 ? 'Multiply the first equation by ' + k1 + ': ' + eq(A1, B1, C1) + '.' : '') + (k1 > 1 && k2 > 1 ? ' ' : '') + (k2 > 1 ? 'Multiply the second equation by ' + k2 + ': ' + eq(A2, B2, C2) + '.' : ''));
+    }
+    var add = B1 === -B2, AX = add ? A1 + A2 : A1 - A2, CX = add ? C1 + C2 : C1 - C2;
+    steps.push((add ? 'Add the two equations' : 'Subtract the second equation from the first') + ' to remove y: ' + lin(AX, 0) + ' = ' + num(CX) + '.');
+    steps.push('Divide by ' + num(AX) + ': x = ' + num(x) + '.');
+    steps.push('Put x into the first equation to check: y = ' + num(y) + '.');
+    return number('Solve these two equations together. ' + eq(a1, b1, c1) + ' and ' + eq(a2, b2, c2) + '. What is x?', x, { g: { a1: a1, b1: b1, c1: c1, a2: a2, b2: b2, c2: c2 } }, steps);
+  });
+  skill('equations', 'eq-quad', 'Quadratic equations', { calc: true, keys: [MINUS], hint: formula('x = (' + MINUS + 'b ± ' + ROOT + '(b² ' + MINUS + ' 4ac)) ' + DIV + ' 2a') }, function (L, R) {
+    var larger = R.bool(), which = larger ? 'larger' : 'smaller';
+    function quad(a, b, c) {
+      var s = (a === 1 ? '' : a === -1 ? MINUS : num(a)) + 'x²';
+      if (b) s += (b < 0 ? ' ' + MINUS + ' ' : ' + ') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + 'x';
+      if (c) s += (c < 0 ? ' ' + MINUS + ' ' : ' + ') + Math.abs(c);
+      return s + ' = 0';
+    }
+    if (L < 3) {
+      var r1, r2;
+      do { r1 = L === 1 ? R.int(1, 9) : R.nz(-9, 9); r2 = L === 1 ? R.int(1, 9) : R.nz(-9, 9); } while (r1 === r2 || L === 2 && r1 > 0 && r2 > 0);
+      var b = -(r1 + r2), c = r1 * r2, value = larger ? Math.max(r1, r2) : Math.min(r1, r2);
+      var bk = function (r) { return '(x ' + (r > 0 ? MINUS + ' ' + r : '+ ' + (-r)) + ')'; };
+      return number('Solve ' + quad(1, b, c) + '. Give the ' + which + ' answer.', value, { v: 'factor', g: { a: 1, b: b, c: c, larger: larger } },
+        ['Find two numbers that multiply to ' + num(c) + ' and add to ' + num(b) + ': ' + num(-r1) + ' and ' + num(-r2) + '.', 'So ' + bk(r1) + bk(r2) + ' = 0.', 'x = ' + num(r1) + ' or x = ' + num(r2) + '. The ' + which + ' is ' + num(value) + '.']);
+    }
+    var a, bb, cc, disc;
+    do { a = R.int(1, 4); bb = R.nz(-12, 12); cc = R.nz(-12, 12); disc = bb * bb - 4 * a * cc; } while (disc <= 0 || Math.sqrt(disc) === Math.round(Math.sqrt(disc)));
+    var rt = Math.sqrt(disc), hi = (-bb + rt) / (2 * a), lo = (-bb - rt) / (2 * a), val = larger ? hi : lo;
+    return number('Solve ' + quad(a, bb, cc) + ' with the formula. Give the ' + which + ' answer.' + dpNote(2), val, { dp: 2, v: 'formula', g: { a: a, b: bb, c: cc, larger: larger } },
+      ['Here a = ' + a + ', b = ' + num(bb) + ' and c = ' + num(cc) + '.', 'b² ' + MINUS + ' 4ac = ' + (bb * bb) + ' ' + MINUS + ' ' + br(4 * a * cc) + ' = ' + disc + ', and ' + ROOT + disc + ' = ' + num(rt, 4) + '.',
+        'x = (' + num(-bb) + ' ± ' + num(rt, 4) + ') ' + DIV + ' ' + (2 * a) + ', which gives ' + num(hi, 2) + ' and ' + num(lo, 2) + '.', 'The ' + which + ' is ' + num(val, 2) + '.']);
+  });
+  skill('equations', 'line-grad', 'The gradient between two points', { keys: [MINUS], hint: formula('m = (y_2 ' + MINUS + ' y_1) ' + DIV + ' (x_2 ' + MINUS + ' x_1)') }, function (L, R) {
+    var x1 = L === 1 ? R.int(0, 6) : R.int(-8, 8), y1 = L === 1 ? R.int(0, 8) : R.int(-9, 9);
+    var dx = L === 3 ? R.pick([2, 4, 5, 8]) * R.sign() : R.int(1, 5), m = L === 1 ? R.int(1, 5) : L === 2 ? R.nz(-6, 6) : null, dy;
+    if (L === 3) { do { dy = R.nz(-9, 9); } while (dy % dx === 0); m = dy / dx; } else dy = m * dx;
+    var x2 = x1 + dx, y2 = y1 + dy;
+    return number('Find the gradient of the straight line through (' + num(x1) + ', ' + num(y1) + ') and (' + num(x2) + ', ' + num(y2) + ').', m, { g: { x1: x1, y1: y1, x2: x2, y2: y2 } },
+      ['The change in y: ' + num(y2) + ' ' + MINUS + ' ' + br(y1) + ' = ' + num(dy) + '.', 'The change in x: ' + num(x2) + ' ' + MINUS + ' ' + br(x1) + ' = ' + num(dx) + '.', 'Gradient = ' + num(dy) + ' ' + DIV + ' ' + br(dx) + ' = ' + num(m) + '.']);
+  });
+
+  // A rule's terms as [coefficient, power of x], put to work on a number.
+  function fval(co, x) { return co.reduce(function (s, c) { return s + c[0] * Math.pow(x, c[1]); }, 0); }
+  function fterm(c, x, first) {   // one term with the number in brackets: "2(−2)^{2}"
+    var a = Math.abs(c[0]), body = c[1] === 0 ? num(a) : (a === 1 ? '' : num(a)) + '(' + num(x) + ')' + (c[1] > 1 ? '^{' + c[1] + '}' : '');
+    return first ? (c[0] < 0 ? MINUS : '') + body : (c[0] < 0 ? ' ' + MINUS + ' ' : ' + ') + body;
+  }
+  function signed(list) { return list.map(function (v, j) { return j === 0 ? num(v) : v < 0 ? ' ' + MINUS + ' ' + num(-v) : ' + ' + num(v); }).join(''); }
+  function evalSteps(co, x) {
+    var vals = co.map(function (c) { return c[0] * Math.pow(x, c[1]); });
+    return ['f(' + num(x) + ') = ' + co.map(function (c, j) { return fterm(c, x, j === 0); }).join('') + '.',
+      // The number on its own is already worked out, so only the x terms are listed.
+      'Term by term: ' + andList(co.filter(function (c) { return c[1] > 0; }).map(function (c) { return fterm(c, x, true) + ' = ' + num(c[0] * Math.pow(x, c[1])); })) + '.',
+      'So f(' + num(x) + ') = ' + signed(vals) + ' = ' + num(fval(co, x)) + '.'];
+  }
+  skill('equations', 'fn-eval', 'Working out f(a)', { keys: [MINUS], hint: rule('Put the number in place of x, in brackets. Then powers, then multiplying, then adding and subtracting.') }, function (L, R) {
+    var co, x, x2 = null;
+    if (L === 1) { co = [[R.nz(-9, 9), 1], [R.nz(-20, 20), 0]]; x = R.nz(-10, 10); }
+    else if (L === 2) { co = [[R.nz(-5, 5), 2], [R.nz(-9, 9), 1], [R.nz(-12, 12), 0]]; x = R.int(1, 3) === 1 ? R.int(1, 6) : -R.int(1, 6); }
+    else if (R.bool()) { co = [[R.nz(-3, 3), 3], [R.nz(-6, 6), 1], [R.nz(-12, 12), 0]]; x = R.nz(-4, 4); }
+    else { co = [[R.nz(-4, 4), 2], [R.nz(-9, 9), 1], [R.nz(-9, 9), 0]]; x = R.int(1, 5); x2 = -R.int(1, 5); }
+    var rule = nb('f(x) = ' + pstr(pterms(co))) + '.';
+    if (x2 == null) return number(rule + ' Work out f(' + num(x) + ').', fval(co, x), { v: 'one', g: { co: co, x: x } }, evalSteps(co, x));
+    var A = fval(co, x), B = fval(co, x2);
+    return number(rule + ' Work out f(' + num(x) + ') ' + MINUS + ' f(' + num(x2) + ').', A - B, { v: 'diff', g: { co: co, x: x, x2: x2 } },
+      evalSteps(co, x).concat(evalSteps(co, x2), ['f(' + num(x) + ') ' + MINUS + ' f(' + num(x2) + ') = ' + num(A) + ' ' + MINUS + ' ' + br(B) + ' = ' + num(A - B) + '.']));
+  });
+  // Calculus lesson 2 by hand: the slope between two points of a curve, as close as you like.
+  skill('equations', 'fn-slope', 'The slope between two close points', { calc: true, keys: [MINUS], hint: formula('slope = (f(a + h) ' + MINUS + ' f(a)) ' + DIV + ' h') }, function (L, R) {
+    var co, a, h = R.pick([0.1, 0.01]);
+    if (L === 1) { co = [[1, 2]]; a = R.int(1, 9); }
+    else if (L === 2) { co = R.bool() ? [[1, 2]] : [[R.int(2, 3), 2], [R.nz(-5, 5), 1]]; a = R.nz(-5, 6); }
+    else { co = R.bool() ? [[1, 3]] : [[1, 3], [-R.int(1, 6), 1]]; a = R.nz(-4, 4); }
+    var b = round(a + h, 4), fa = round(fval(co, a), 8), fb = round(fval(co, b), 8), df = round(fb - fa, 8), value = round(df / h, 8);
+    var rate = co.reduce(function (s, c) { return s + c[0] * c[1] * Math.pow(a, c[1] - 1); }, 0);
+    return number(nb('f(x) = ' + pstr(pterms(co))) + '. Find the slope of the straight line joining the points of its graph at x = ' + num(a) + ' and x = ' + num(b) + '.', value, { v: 'slope', g: { co: co, a: a, h: h } },
+      ['f(' + num(b) + ') = ' + num(fb) + ' and f(' + num(a) + ') = ' + num(fa) + '.', 'The change in f: ' + num(fb) + ' ' + MINUS + ' ' + br(fa) + ' = ' + num(df) + '.',
+        'Divide by the change in x, ' + num(h) + ': ' + num(df) + ' ' + DIV + ' ' + num(h) + ' = ' + num(value) + '.', 'As the two points close in, the slope settles on ' + num(rate) + ': the rate at x = ' + num(a) + '.']);
+  });
+  // ======================================================================= Trigonometry
+  var rad = function (deg) { return deg * Math.PI / 180; };
+  skill('trigonometry', 'trig-pyth', 'Pythagoras', { calc: true, hint: formula('c² = a² + b², where c is the longest side') }, function (L, R) {
+    var a, b, c, u = R.pick(['cm', 'm', 'mm']);
+    if (L === 1) {
+      var t = R.pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10]]), k = R.int(1, 4); a = t[0] * k; b = t[1] * k; c = t[2] * k;
+      return number('A right-angled triangle has shorter sides of ' + a + ' ' + u + ' and ' + b + ' ' + u + '. Find the longest side.', c, { unit: u, v: 'hyp', g: { a: a, b: b } },
+        [a + '² + ' + b + '² = ' + (a * a) + ' + ' + (b * b) + ' = ' + (a * a + b * b) + '.', ROOT + (a * a + b * b) + ' = ' + c + ' ' + u + '.']);
+    }
+    if (L === 2) {
+      do { a = R.int(2, 20); b = R.int(2, 20); c = Math.sqrt(a * a + b * b); } while (c === Math.round(c));
+      return number('A right-angled triangle has shorter sides of ' + a + ' ' + u + ' and ' + b + ' ' + u + '. Find the longest side.' + dpNote(2), c, { dp: 2, unit: u, v: 'hyp', g: { a: a, b: b } },
+        [a + '² + ' + b + '² = ' + (a * a) + ' + ' + (b * b) + ' = ' + (a * a + b * b) + '.', ROOT + (a * a + b * b) + ' = ' + num(c, 2) + ' ' + u + '.']);
+    }
+    do { c = R.int(6, 30); a = R.int(2, c - 2); b = Math.sqrt(c * c - a * a); } while (b === Math.round(b));
+    return number('A right-angled triangle has a longest side of ' + c + ' ' + u + ' and one shorter side of ' + a + ' ' + u + '. Find the other shorter side.' + dpNote(2), b, { dp: 2, unit: u, v: 'short', g: { c: c, a: a } },
+      [c + '² ' + MINUS + ' ' + a + '² = ' + (c * c) + ' ' + MINUS + ' ' + (a * a) + ' = ' + (c * c - a * a) + '.', ROOT + (c * c - a * a) + ' = ' + num(b, 2) + ' ' + u + '.']);
+  });
+  var SIDE = { o: 'the side opposite the angle', a: 'the side next to the angle', h: 'the longest side' };
+  var SHORT = { o: 'opposite', a: 'adjacent', h: 'hypotenuse' };
+  // The ratio that joins two sides: [name, top, bottom].
+  function ratio(p, q) { var s = [p, q].sort().join(''); return s === 'ho' ? ['sin', 'o', 'h'] : s === 'ah' ? ['cos', 'a', 'h'] : ['tan', 'o', 'a']; }
+  skill('trigonometry', 'trig-side', 'Finding a side with sin, cos and tan', { calc: true, hint: formula('sin ' + THETA + ' = opposite ' + DIV + ' hypotenuse.  cos ' + THETA + ' = adjacent ' + DIV + ' hypotenuse.  tan ' + THETA + ' = opposite ' + DIV + ' adjacent') }, function (L, R) {
+    var ang = R.int(15, 75), u = R.pick(['cm', 'm', 'mm']), len = R.int(4, 40);
+    var c = L === 1 ? R.pick([['h', 'o'], ['h', 'a']]) : L === 2 ? R.pick([['h', 'o'], ['h', 'a'], ['a', 'o']]) : R.pick([['o', 'h'], ['a', 'h'], ['o', 'a']]);
+    var known = c[0], want = c[1], rt = ratio(known, want), fn = Math[rt[0]](rad(ang)), top = want === rt[1], value = top ? len * fn : len / fn;
+    return number('In a right-angled triangle, one angle is ' + ang + DEG + ' and ' + SIDE[known] + ' is ' + len + ' ' + u + '. Find ' + SIDE[want] + '.' + dpNote(2), value,
+      { dp: 2, unit: u, v: known + want, g: { ang: ang, len: len, known: known, want: want } },
+      ['The two sides are the ' + SHORT[known] + ' and the ' + SHORT[want] + ', so use ' + rt[0] + ': ' + rt[0] + ' ' + THETA + ' = ' + SHORT[rt[1]] + ' ' + DIV + ' ' + SHORT[rt[2]] + '.',
+        top ? SHORT[want] + ' = ' + len + ' ' + TIMES + ' ' + rt[0] + ' ' + ang + DEG + ' = ' + len + ' ' + TIMES + ' ' + num(fn, 4) + '.' : SHORT[want] + ' = ' + len + ' ' + DIV + ' ' + rt[0] + ' ' + ang + DEG + ' = ' + len + ' ' + DIV + ' ' + num(fn, 4) + '.',
+        'That is ' + num(value, 2) + ' ' + u + '.']);
+  });
+  skill('trigonometry', 'trig-angle', 'Finding an angle', { calc: true, hint: formula('sin ' + THETA + ' = opposite ' + DIV + ' hypotenuse.  cos ' + THETA + ' = adjacent ' + DIV + ' hypotenuse.  tan ' + THETA + ' = opposite ' + DIV + ' adjacent') }, function (L, R) {
+    var deg = function (x) { return x * 180 / Math.PI; }, value, p, q;
+    if (L === 3) {
+      if (R.bool()) {
+        p = R.int(2, 40); q = R.int(1, 30); value = deg(Math.atan(q / p));
+        return number('A load takes ' + p + ' kW of true power and ' + q + ' kVAr of reactive power. Find its phase angle.' + dpNote(1), value, { dp: 1, unit: DEG, v: 'power', g: { P: p, Q: q } },
+          ['On the power triangle the true power is next to the angle and the reactive power is opposite it, so use tan.', 'tan ' + PHI + ' = ' + q + ' ' + DIV + ' ' + p + ' = ' + num(q / p, 4) + '.', PHI + ' = tan^{' + MINUS + '1} ' + num(q / p, 4) + ' = ' + num(value, 1) + DEG + '.']);
+      }
+      p = R.int(5, 60); q = R.int(5, 60); value = deg(Math.atan(q / p));
+      return number('A coil has a resistance of ' + p + ' ' + OHM + ' and an inductive reactance of ' + q + ' ' + OHM + '. Find its phase angle.' + dpNote(1), value, { dp: 1, unit: DEG, v: 'coil', g: { R: p, X: q } },
+        ['On the impedance triangle the resistance is next to the angle and the reactance is opposite it, so use tan.', 'tan ' + PHI + ' = ' + q + ' ' + DIV + ' ' + p + ' = ' + num(q / p, 4) + '.', PHI + ' = tan^{' + MINUS + '1} ' + num(q / p, 4) + ' = ' + num(value, 1) + DEG + '.']);
+    }
+    var c = L === 1 ? ['o', 'h'] : R.pick([['o', 'h'], ['a', 'h'], ['o', 'a']]), rt = ratio(c[0], c[1]), u = R.pick(['cm', 'm', 'mm']);
+    var bot = R.int(5, 30), top = rt[0] === 'tan' ? R.int(2, 40) : R.int(1, bot - 1), v = top / bot;
+    value = deg(rt[0] === 'sin' ? Math.asin(v) : rt[0] === 'cos' ? Math.acos(v) : Math.atan(v));
+    return number('In a right-angled triangle, ' + SIDE[rt[1]] + ' is ' + top + ' ' + u + ' and ' + SIDE[rt[2]] + ' is ' + bot + ' ' + u + '. Find the angle.' + dpNote(1), value,
+      { dp: 1, unit: DEG, v: rt[0], g: { top: top, bot: bot } },
+      ['The two sides are the ' + SHORT[rt[1]] + ' and the ' + SHORT[rt[2]] + ', so use ' + rt[0] + '.', rt[0] + ' ' + THETA + ' = ' + top + ' ' + DIV + ' ' + bot + ' = ' + num(v, 4) + '.',
+        THETA + ' = ' + rt[0] + '^{' + MINUS + '1} ' + num(v, 4) + ' = ' + num(value, 1) + DEG + '.']);
+  });
+  skill('trigonometry', 'trig-rad', 'Degrees and radians', { calc: true, hint: formula('radians = degrees ' + TIMES + ' ' + PI + ' ' + DIV + ' 180.  degrees = radians ' + TIMES + ' 180 ' + DIV + ' ' + PI) }, function (L, R) {
+    var d, value;
+    if (L === 1 || L === 2 && R.bool()) {
+      d = L === 1 ? R.pick([30, 45, 60, 90, 120, 135, 150, 180, 270, 360]) : R.int(5, 355); value = rad(d);
+      return number('Write ' + d + DEG + ' in radians.' + dpNote(3), value, { dp: 3, unit: 'rad', v: 'to-rad', g: { deg: d } }, [d + ' ' + TIMES + ' ' + PI + ' ' + DIV + ' 180 = ' + num(value, 3) + ' rad.']);
+    }
+    if (L === 2) {
+      var r = R.int(2, 60) / 10; value = r * 180 / Math.PI;
+      return number('Write ' + num(r) + ' rad in degrees.' + dpNote(1), value, { dp: 1, unit: DEG, v: 'to-deg', g: { rad: r } }, [num(r) + ' ' + TIMES + ' 180 ' + DIV + ' ' + PI + ' = ' + num(value, 1) + DEG + '.']);
+    }
+    var radius = R.int(2, 30); d = R.int(20, 300); value = radius * rad(d);
+    return number('An arc of a circle of radius ' + radius + ' cm turns through ' + d + DEG + '. Find the length of the arc.' + dpNote(2), value, { dp: 2, unit: 'cm', v: 'arc', g: { r: radius, deg: d } },
+      ['Arc length is the radius times the angle in radians.', d + DEG + ' = ' + d + ' ' + TIMES + ' ' + PI + ' ' + DIV + ' 180 = ' + num(rad(d), 4) + ' rad.', radius + ' ' + TIMES + ' ' + num(rad(d), 4) + ' = ' + num(value, 2) + ' cm.']);
+  });
+
+  skill('trigonometry', 'trig-unit', 'Sine and cosine of any angle', { calc: true, keys: [MINUS], hint: rule('Set the calculator to DEG for degrees or RAD for radians. Sine is negative past 180' + DEG + '. Cosine is negative between 90' + DEG + ' and 270' + DEG + '.') }, function (L, R) {
+    var fn = R.pick(['sin', 'cos']), value;
+    if (L === 1) {
+      var d; do { d = R.int(91, 359); } while (d % 90 === 0);
+      value = Math[fn](rad(d));
+      var quarter = d < 180 ? 'second' : d < 270 ? 'third' : 'fourth';
+      return number('Work out ' + fn + ' ' + d + DEG + '.' + dpNote(3), value, { dp: 3, v: 'deg', g: { fn: fn, deg: d } },
+        ['Set the calculator to DEG.', d + DEG + ' is in the ' + quarter + ' quarter of the circle, where ' + fn + ' is ' + (value < 0 ? 'negative' : 'positive') + '.', fn + ' ' + d + DEG + ' = ' + num(value, 3) + '.']);
+    }
+    if (L === 2) {
+      var r = R.int(1, 62) / 10;
+      value = Math[fn](r);
+      return number('Work out ' + fn + ' ' + num(r) + ', with the angle in radians.' + dpNote(3), value, { dp: 3, v: 'rad', g: { fn: fn, rad: r } },
+        ['Set the calculator to RAD.', fn + ' ' + num(r) + ' = ' + num(value, 3) + '.']);
+    }
+    var k = R.pick([[1, 6], [1, 4], [1, 3], [2, 3], [3, 4], [5, 6], [7, 6], [5, 4], [4, 3], [5, 3], [7, 4], [11, 6]]), ang = k[0] * Math.PI / k[1];
+    var shown = '(' + (k[0] === 1 ? '' : k[0]) + PI + ')/' + k[1];
+    value = Math[fn](ang);
+    return number('Work out ' + fn + ' ' + shown + ', with the angle in radians.' + dpNote(3), value, { dp: 3, v: 'pi', g: { fn: fn, k: k } },
+      ['Set the calculator to RAD.', shown + ' = ' + num(ang, 4) + ' rad, which is ' + (k[0] * 180 / k[1]) + DEG + '.', fn + ' ' + shown + ' = ' + num(value, 3) + '.']);
+  });
+  skill('trigonometry', 'trig-wave', 'Reading a wave', { calc: true, hint: formula('v = V_peak sin(2' + PI + 'ft).  T = 1 ' + DIV + ' f') }, function (L, R) {
+    var Vp = R.pick([12, 24, 50, 110, 170, 230, 325, 340, 400, 565]), f = R.pick([50, 60, 400]), T = 1000 / f;
+    var wave = 'v = ' + Vp + ' sin(2' + PI + ' ' + TIMES + ' ' + f + 't)', said = 'An AC voltage follows ' + nb(wave) + ', with t in seconds.';
+    var g = { Vp: Vp, f: f };
+    if (L === 1) {
+      if (R.bool()) return number(said + ' What is its peak voltage?', Vp, { unit: 'V', v: 'peak', g: g }, ['The number in front of sin is the peak: ' + Vp + ' V.']);
+      return number(said + ' What is its frequency?', f, { unit: 'Hz', v: 'freq', g: g }, ['The number multiplying 2' + PI + 't is the frequency: ' + f + ' Hz.']);
+    }
+    if (L === 2) {
+      if (R.bool()) return number(said + ' Find its period in milliseconds.' + dpNote(2), T, { dp: 2, unit: 'ms', v: 'period', g: g },
+        ['T = 1 ' + DIV + ' f = 1 ' + DIV + ' ' + f + ' = ' + num(1 / f, 5) + ' s.', 'That is ' + num(T, 2) + ' ms.']);
+      return number('An AC voltage follows ' + nb('v = ' + Vp + ' sin(' + (2 * f) + PI + 't)') + ', with t in seconds. Find its frequency.', f, { unit: 'Hz', v: 'omega', g: g },
+        ['Inside the brackets is 2' + PI + 'ft, so 2f = ' + (2 * f) + '.', 'f = ' + (2 * f) + ' ' + DIV + ' 2 = ' + f + ' Hz.']);
+    }
+    if (R.bool()) {
+      var t = f === 400 ? R.int(1, 12) / 10 : R.int(1, f === 50 ? 9 : 7), ang = 2 * Math.PI * f * t / 1000, s = Math.sin(ang), value = Vp * s;
+      g.t = t;
+      return number(said + ' Find v when t = ' + num(t) + ' ms.' + dpNote(1), value, { dp: 1, unit: 'V', v: 'value', g: g },
+        ['Set the calculator to RAD.', num(t) + ' ms = ' + num(t / 1000) + ' s.', '2' + PI + ' ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(t / 1000) + ' = ' + num(ang, 4) + ' rad.',
+          'sin ' + num(ang, 4) + ' = ' + num(s, 4) + '.', Vp + ' ' + TIMES + ' ' + num(s, 4) + ' = ' + num(value, 1) + ' V.']);
+    }
+    var target = Math.round(Vp * R.int(2, 9) / 10), ratio = target / Vp, a = Math.asin(ratio), time = a / (2 * Math.PI * f) * 1000;
+    g.target = target;
+    return number(said + ' When does v first reach ' + target + ' V? Give the time in milliseconds.' + dpNote(2), time, { dp: 2, unit: 'ms', v: 'time', g: g },
+      ['Set the calculator to RAD.', 'sin(2' + PI + ' ' + TIMES + ' ' + f + 't) = ' + target + ' ' + DIV + ' ' + Vp + ' = ' + num(ratio, 4) + '.',
+        '2' + PI + ' ' + TIMES + ' ' + f + 't = sin^{' + MINUS + '1} ' + num(ratio, 4) + ' = ' + num(a, 4) + ' rad.', 't = ' + num(a, 4) + ' ' + DIV + ' (2' + PI + ' ' + TIMES + ' ' + f + ') = ' + num(time / 1000, 6) + ' s.', 'That is ' + num(time, 2) + ' ms.']);
+  });
+  // ======================================================================= Circuits
+  skill('circuits', 'el-ohm', 'Ohm\'s law', { calc: true, hint: formula('V = IR') }, function (L, R) {
+    var V, I, r;
+    if (L === 1) {
+      I = R.int(2, 15); r = R.int(2, 30);
+      return number('A current of ' + I + ' A flows through ' + r + ' ' + OHM + '. Find the voltage across it.', I * r, { unit: 'V', v: 'V', g: { I: I, R: r } }, ['V = IR = ' + I + ' ' + TIMES + ' ' + r + ' = ' + (I * r) + ' V.']);
+    }
+    if (L === 2) {
+      V = R.pick([12, 24, 48, 110, 115, 230, 400, 440]); r = R.int(3, 120);
+      if (R.bool()) return number('A resistance of ' + r + ' ' + OHM + ' is connected across ' + V + ' V. Find the current.' + dpNote(2), V / r, { dp: 2, unit: 'A', v: 'I', g: { V: V, R: r } }, ['I = V ' + DIV + ' R = ' + V + ' ' + DIV + ' ' + r + ' = ' + num(V / r, 2) + ' A.']);
+      I = R.int(2, 60) / 2;
+      return number('A load takes ' + num(I) + ' A from a ' + V + ' V supply. Find its resistance.' + dpNote(2), V / I, { dp: 2, unit: OHM, v: 'R', g: { V: V, I: I } }, ['R = V ' + DIV + ' I = ' + V + ' ' + DIV + ' ' + num(I) + ' = ' + num(V / I, 2) + ' ' + OHM + '.']);
+    }
+    r = R.pick([1, 1.5, 2.2, 3.3, 4.7, 6.8, 10, 22, 47]);
+    if (R.bool()) {
+      I = R.int(2, 40);
+      return number('A ' + num(r) + ' k' + OHM + ' resistor carries ' + I + ' mA. Find the voltage across it.', r * I, { dp: places(r * I, 2), unit: 'V', v: 'V-k', g: { I: I, R: r } },
+        [num(r) + ' k' + OHM + ' = ' + num(r * 1000) + ' ' + OHM + ', and ' + I + ' mA = ' + num(I / 1000) + ' A.', 'V = IR = ' + num(I / 1000) + ' ' + TIMES + ' ' + num(r * 1000) + ' = ' + num(r * I) + ' V.']);
+    }
+    V = R.pick([5, 9, 12, 24, 48]);
+    return number('A ' + num(r) + ' k' + OHM + ' resistor is connected across ' + V + ' V. Find the current in mA.' + dpNote(2), V / r, { dp: 2, unit: 'mA', v: 'I-k', g: { V: V, R: r } },
+      [num(r) + ' k' + OHM + ' = ' + num(r * 1000) + ' ' + OHM + '.', 'I = V ' + DIV + ' R = ' + V + ' ' + DIV + ' ' + num(r * 1000) + ' = ' + num(V / r / 1000, 5) + ' A.', 'Times 1000 gives ' + num(V / r, 2) + ' mA.']);
+  });
+  skill('circuits', 'el-power', 'Power', { calc: true, hint: formula('P = VI.  P = I²R.  P = V² ' + DIV + ' R') }, function (L, R) {
+    var V = R.pick([12, 24, 110, 115, 230, 400, 440]), I, r, P;
+    if (L === 1) {
+      I = R.int(2, 30);
+      return number('A load takes ' + I + ' A from a ' + V + ' V supply. Find its power.', V * I, { unit: 'W', v: 'VI', g: { V: V, I: I } }, ['P = VI = ' + V + ' ' + TIMES + ' ' + I + ' = ' + (V * I) + ' W.']);
+    }
+    if (L === 2) {
+      r = R.int(2, 60);
+      if (R.bool()) { I = R.int(2, 25); return number('A current of ' + I + ' A flows through ' + r + ' ' + OHM + '. Find the power turned to heat.', I * I * r, { unit: 'W', v: 'I2R', g: { I: I, R: r } }, ['P = I²R = ' + I + '² ' + TIMES + ' ' + r + ' = ' + (I * I) + ' ' + TIMES + ' ' + r + ' = ' + (I * I * r) + ' W.']); }
+      return number('A resistance of ' + r + ' ' + OHM + ' is connected across ' + V + ' V. Find its power.' + dpNote(1), V * V / r, { dp: 1, unit: 'W', v: 'V2R', g: { V: V, R: r } }, ['P = V² ' + DIV + ' R = ' + V + '² ' + DIV + ' ' + r + ' = ' + (V * V) + ' ' + DIV + ' ' + r + ' = ' + num(V * V / r, 1) + ' W.']);
+    }
+    P = R.pick([0.5, 0.75, 1, 1.5, 2, 3, 4.5, 6, 7.5, 9]); V = R.pick([110, 115, 230, 440]);
+    if (R.bool()) return number('A ' + num(P) + ' kW heater runs on ' + V + ' V. Find its current.' + dpNote(2), P * 1000 / V, { dp: 2, unit: 'A', v: 'I', g: { P: P, V: V } },
+      [num(P) + ' kW = ' + num(P * 1000) + ' W.', 'I = P ' + DIV + ' V = ' + num(P * 1000) + ' ' + DIV + ' ' + V + ' = ' + num(P * 1000 / V, 2) + ' A.']);
+    return number('A ' + num(P) + ' kW heater runs on ' + V + ' V. Find its resistance.' + dpNote(2), V * V / (P * 1000), { dp: 2, unit: OHM, v: 'R', g: { P: P, V: V } },
+      [num(P) + ' kW = ' + num(P * 1000) + ' W.', 'R = V² ' + DIV + ' P = ' + (V * V) + ' ' + DIV + ' ' + num(P * 1000) + ' = ' + num(V * V / (P * 1000), 2) + ' ' + OHM + '.']);
+  });
+  function andList(list) { return list.length <= 1 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+  skill('circuits', 'el-series', 'Resistors in series', { calc: true, hint: formula('R_T = R_1 + R_2 + R_3') }, function (L, R) {
+    var n = L === 1 ? R.int(2, 3) : 3, rs = [], i, V = R.pick([12, 24, 48, 110, 230]);
+    for (i = 0; i < n; i++) rs.push(R.int(2, 60));
+    var total = rs.reduce(function (s, x) { return s + x; }, 0), names = andList(rs.map(function (x) { return x + ' ' + OHM; })), sum = rs.join(' + ') + ' = ' + total + ' ' + OHM;
+    if (L === 1) return number('Resistors of ' + names + ' are connected in series. Find the total resistance.', total, { unit: OHM, v: 'total', g: { rs: rs } }, ['In series the resistances add: ' + sum + '.']);
+    if (L === 2) return number('Resistors of ' + names + ' are connected in series across ' + V + ' V. Find the current.' + dpNote(2), V / total, { dp: 2, unit: 'A', v: 'I', g: { rs: rs, V: V } },
+      ['In series the resistances add: ' + sum + '.', 'I = V ' + DIV + ' R = ' + V + ' ' + DIV + ' ' + total + ' = ' + num(V / total, 2) + ' A.']);
+    return number('Resistors of ' + names + ' are connected in series across ' + V + ' V. Find the voltage across the ' + rs[0] + ' ' + OHM + ' resistor.' + dpNote(2), V * rs[0] / total, { dp: 2, unit: 'V', v: 'share', g: { rs: rs, V: V } },
+      ['In series the resistances add: ' + sum + '.', 'Each resistor takes its share of the voltage: ' + rs[0] + ' ' + DIV + ' ' + total + ' of ' + V + ' V.', V + ' ' + TIMES + ' ' + rs[0] + ' ' + DIV + ' ' + total + ' = ' + num(V * rs[0] / total, 2) + ' V.']);
+  });
+  skill('circuits', 'el-parallel', 'Resistors in parallel', { calc: true, hint: formula('1 ' + DIV + ' R_T = 1 ' + DIV + ' R_1 + 1 ' + DIV + ' R_2 + 1 ' + DIV + ' R_3.  For two: R_T = R_1 R_2 ' + DIV + ' (R_1 + R_2)') }, function (L, R) {
+    var a, b, c, total;
+    if (L === 1) {
+      var p = R.pick([[6, 3, 2], [12, 4, 3], [12, 6, 4], [20, 5, 4], [30, 6, 5], [10, 10, 5], [30, 20, 12], [24, 8, 6], [40, 10, 8], [60, 30, 20], [15, 10, 6], [20, 20, 10]]);
+      a = p[0]; b = p[1];
+      return number('Resistors of ' + a + ' ' + OHM + ' and ' + b + ' ' + OHM + ' are connected in parallel. Find the total resistance.', p[2], { unit: OHM, v: 'two', g: { rs: [a, b] } },
+        ['For two in parallel: product over sum.', a + ' ' + TIMES + ' ' + b + ' = ' + (a * b) + ', and ' + a + ' + ' + b + ' = ' + (a + b) + '.', (a * b) + ' ' + DIV + ' ' + (a + b) + ' = ' + p[2] + ' ' + OHM + '.']);
+    }
+    a = R.int(3, 90); b = R.int(3, 90);
+    if (L === 2) {
+      total = a * b / (a + b);
+      return number('Resistors of ' + a + ' ' + OHM + ' and ' + b + ' ' + OHM + ' are connected in parallel. Find the total resistance.' + dpNote(2), total, { dp: 2, unit: OHM, v: 'two', g: { rs: [a, b] } },
+        ['For two in parallel: product over sum.', a + ' ' + TIMES + ' ' + b + ' = ' + (a * b) + ', and ' + a + ' + ' + b + ' = ' + (a + b) + '.', (a * b) + ' ' + DIV + ' ' + (a + b) + ' = ' + num(total, 2) + ' ' + OHM + '.']);
+    }
+    c = R.int(3, 90); total = 1 / (1 / a + 1 / b + 1 / c);
+    return number('Resistors of ' + a + ' ' + OHM + ', ' + b + ' ' + OHM + ' and ' + c + ' ' + OHM + ' are connected in parallel. Find the total resistance.' + dpNote(2), total, { dp: 2, unit: OHM, v: 'three', g: { rs: [a, b, c] } },
+      ['Add the reciprocals: 1 ' + DIV + ' ' + a + ' + 1 ' + DIV + ' ' + b + ' + 1 ' + DIV + ' ' + c + ' = ' + num(1 / a + 1 / b + 1 / c, 5) + '.', 'Turn that upside down: 1 ' + DIV + ' ' + num(1 / a + 1 / b + 1 / c, 5) + ' = ' + num(total, 2) + ' ' + OHM + '.']);
+  });
+  skill('circuits', 'el-energy', 'Energy and battery capacity', { calc: true, hint: formula('energy (kWh) = power (kW) ' + TIMES + ' time (h).  capacity (Ah) = current (A) ' + TIMES + ' time (h)') }, function (L, R) {
+    var P, t, value;
+    if (L === 1) {
+      P = R.int(1, 12) / 2; t = R.int(2, 12);
+      return number('A ' + num(P) + ' kW heater runs for ' + t + ' hours. Find the energy it uses in kWh.', P * t, { unit: 'kWh', v: 'kWh', g: { P: P, t: t } }, ['Energy = power ' + TIMES + ' time = ' + num(P) + ' ' + TIMES + ' ' + t + ' = ' + num(P * t) + ' kWh.']);
+    }
+    if (L === 2) {
+      P = R.int(2, 30) * 50; t = R.pick([15, 30, 45, 90, 150]); value = P / 1000 * t / 60;
+      return number('A ' + P + ' W load runs for ' + t + ' minutes. Find the energy it uses in kWh.' + dpNote(3), value, { dp: 3, unit: 'kWh', v: 'W-min', g: { P: P, t: t } },
+        [P + ' W = ' + num(P / 1000) + ' kW, and ' + t + ' minutes = ' + num(t / 60, 4) + ' hours.', num(P / 1000) + ' ' + TIMES + ' ' + num(t / 60, 4) + ' = ' + num(value, 3) + ' kWh.']);
+    }
+    var I = R.int(2, 40), cap;
+    if (R.bool()) {
+      cap = R.int(4, 40) * 10; value = cap / I;
+      return number('A battery holds ' + cap + ' Ah. How many hours can it supply ' + I + ' A?' + dpNote(1), value, { dp: 1, unit: 'h', v: 'hours', g: { cap: cap, I: I } },
+        ['Time = capacity ' + DIV + ' current = ' + cap + ' ' + DIV + ' ' + I + ' = ' + num(value, 1) + ' h.']);
+    }
+    var V = R.pick([12, 24, 48, 110, 220]); t = R.int(1, 16) / 2; value = V * I * t / 1000;
+    return number('A ' + V + ' V battery supplies ' + I + ' A for ' + num(t) + ' hours. Find the energy it gives out in kWh.' + dpNote(2), value, { dp: 2, unit: 'kWh', v: 'batt', g: { V: V, I: I, t: t } },
+      ['Power = VI = ' + V + ' ' + TIMES + ' ' + I + ' = ' + (V * I) + ' W, which is ' + num(V * I / 1000) + ' kW.', num(V * I / 1000) + ' ' + TIMES + ' ' + num(t) + ' = ' + num(value, 2) + ' kWh.']);
+  });
+
+  // ======================================================================= AC circuits
+  var FREQ = [50, 60, 400], TWO_PI = '2' + PI;
+  skill('ac', 'ac-xl', 'Inductive reactance', { calc: true, hint: formula('X_L = ' + TWO_PI + 'fL') }, function (L, R) {
+    var f = L === 1 ? R.pick([50, 60]) : R.pick(FREQ), mH, value;
+    if (L === 1) {
+      var H = R.int(1, 20) / 20; value = 2 * Math.PI * f * H;
+      return number('Find the reactance of a ' + num(H) + ' H inductor at ' + f + ' Hz.' + dpNote(2), value, { dp: 2, unit: OHM, v: 'H', g: { f: f, L: H } }, ['X_L = ' + TWO_PI + 'fL = 2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(H) + ' = ' + num(value, 2) + ' ' + OHM + '.']);
+    }
+    if (L === 2) {
+      mH = R.int(2, 120) * 5; value = 2 * Math.PI * f * mH / 1000;
+      return number('Find the reactance of a ' + mH + ' mH inductor at ' + f + ' Hz.' + dpNote(2), value, { dp: 2, unit: OHM, v: 'mH', g: { f: f, L: mH / 1000 } },
+        [mH + ' mH = ' + num(mH / 1000) + ' H.', 'X_L = ' + TWO_PI + 'fL = 2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(mH / 1000) + ' = ' + num(value, 2) + ' ' + OHM + '.']);
+    }
+    var X = R.int(5, 200); value = X / (2 * Math.PI * f) * 1000;
+    return number('An inductor has a reactance of ' + X + ' ' + OHM + ' at ' + f + ' Hz. Find its inductance in mH.' + dpNote(1), value, { dp: 1, unit: 'mH', v: 'find-L', g: { f: f, X: X } },
+      ['Rearrange X_L = ' + TWO_PI + 'fL: L = X_L ' + DIV + ' (' + TWO_PI + 'f).', 'L = ' + X + ' ' + DIV + ' (2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + f + ') = ' + num(value / 1000, 5) + ' H.', 'Times 1000 gives ' + num(value, 1) + ' mH.']);
+  });
+  skill('ac', 'ac-xc', 'Capacitive reactance', { calc: true, hint: formula('X_C = 1 ' + DIV + ' (' + TWO_PI + 'fC)') }, function (L, R) {
+    var f = L === 1 ? 50 : R.pick(FREQ), uF = R.pick([1, 2.2, 4.7, 10, 22, 33, 47, 68, 100, 220, 470]), value = 1 / (2 * Math.PI * f * uF * 1e-6);
+    if (L < 3) return number('Find the reactance of a ' + num(uF) + ' ' + MU + 'F capacitor at ' + f + ' Hz.' + dpNote(2), value, { dp: 2, unit: OHM, v: 'X', g: { f: f, C: uF * 1e-6 } },
+      [num(uF) + ' ' + MU + 'F = ' + num(uF) + ' ' + TIMES + ' 10^{' + MINUS + '6} F.', TWO_PI + 'fC = 2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(uF) + ' ' + TIMES + ' 10^{' + MINUS + '6} = ' + num(2 * Math.PI * f * uF * 1e-6, 6) + '.',
+        'X_C = 1 ' + DIV + ' ' + num(2 * Math.PI * f * uF * 1e-6, 6) + ' = ' + num(value, 2) + ' ' + OHM + '.']);
+    var X = R.int(5, 400), C = 1 / (2 * Math.PI * f * X) * 1e6;
+    return number('A capacitor has a reactance of ' + X + ' ' + OHM + ' at ' + f + ' Hz. Find its capacitance in ' + MU + 'F.' + dpNote(2), C, { dp: 2, unit: MU + 'F', v: 'find-C', g: { f: f, X: X } },
+      ['Rearrange X_C = 1 ' + DIV + ' (' + TWO_PI + 'fC): C = 1 ' + DIV + ' (' + TWO_PI + 'f X_C).', 'C = 1 ' + DIV + ' (2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + X + ') = ' + num(C / 1e6, 8) + ' F.', 'Times 1 000 000 gives ' + num(C, 2) + ' ' + MU + 'F.']);
+  });
+  skill('ac', 'ac-z', 'Impedance', { calc: true, hint: formula('Z = ' + ROOT + '(R² + X²), where X = X_L ' + MINUS + ' X_C') }, function (L, R) {
+    var r, x, z;
+    if (L === 1) {
+      var t = R.pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [9, 12, 15]]), k = R.int(1, 5), flip = R.bool(); r = t[flip ? 1 : 0] * k; x = t[flip ? 0 : 1] * k; z = t[2] * k;
+      return number('A coil has a resistance of ' + r + ' ' + OHM + ' and a reactance of ' + x + ' ' + OHM + '. Find its impedance.', z, { unit: OHM, v: 'RX', g: { R: r, X: x } },
+        ['R² + X² = ' + (r * r) + ' + ' + (x * x) + ' = ' + (r * r + x * x) + '.', 'Z = ' + ROOT + (r * r + x * x) + ' = ' + z + ' ' + OHM + '.']);
+    }
+    if (L === 2) {
+      do { r = R.int(3, 80); x = R.int(3, 80); z = Math.sqrt(r * r + x * x); } while (z === Math.round(z));
+      return number('A coil has a resistance of ' + r + ' ' + OHM + ' and a reactance of ' + x + ' ' + OHM + '. Find its impedance.' + dpNote(2), z, { dp: 2, unit: OHM, v: 'RX', g: { R: r, X: x } },
+        ['R² + X² = ' + (r * r) + ' + ' + (x * x) + ' = ' + (r * r + x * x) + '.', 'Z = ' + ROOT + (r * r + x * x) + ' = ' + num(z, 2) + ' ' + OHM + '.']);
+    }
+    var xl, xc, V = R.pick([110, 115, 230, 440]);
+    do { r = R.int(5, 60); xl = R.int(10, 120); xc = R.int(10, 120); } while (xl === xc);
+    x = xl - xc; z = Math.sqrt(r * r + x * x);
+    var lines = ['The net reactance is X_L ' + MINUS + ' X_C = ' + xl + ' ' + MINUS + ' ' + xc + ' = ' + num(x) + ' ' + OHM + '.', 'R² + X² = ' + (r * r) + ' + ' + (x * x) + ' = ' + (r * r + x * x) + ', so Z = ' + ROOT + (r * r + x * x) + ' = ' + num(z, 2) + ' ' + OHM + '.'];
+    var given = 'A series circuit has R = ' + r + ' ' + OHM + ', X_L = ' + xl + ' ' + OHM + ' and X_C = ' + xc + ' ' + OHM;
+    if (R.bool()) return number(given + '. Find its impedance.' + dpNote(2), z, { dp: 2, unit: OHM, v: 'RLC', g: { R: r, XL: xl, XC: xc } }, lines);
+    return number(given + ', across ' + V + ' V. Find the current.' + dpNote(2), V / z, { dp: 2, unit: 'A', v: 'RLC-I', g: { R: r, XL: xl, XC: xc, V: V } },
+      lines.concat(['I = V ' + DIV + ' Z = ' + V + ' ' + DIV + ' ' + num(z, 2) + ' = ' + num(V / z, 2) + ' A.']));
+  });
+  skill('ac', 'ac-pf', 'Power factor and the power triangle', { calc: true, hint: formula('P = S ' + TIMES + ' power factor.  S² = P² + Q².  P = VI cos ' + PHI) }, function (L, R) {
+    var S = R.int(4, 120), pf = R.int(60, 98) / 100, P, V, I;
+    if (L === 1) return number('A load takes ' + S + ' kVA at a power factor of ' + num(pf) + '. Find its true power.' + dpNote(2), S * pf, { dp: 2, unit: 'kW', v: 'P', g: { S: S, pf: pf } },
+      ['True power = apparent power ' + TIMES + ' power factor.', S + ' ' + TIMES + ' ' + num(pf) + ' = ' + num(S * pf, 2) + ' kW.']);
+    if (L === 2) {
+      if (R.bool()) {
+        P = R.int(2, S - 1);
+        return number('A load takes ' + P + ' kW of true power and ' + S + ' kVA of apparent power. Find its power factor.' + dpNote(2), P / S, { dp: 2, v: 'pf', g: { P: P, S: S } },
+          ['Power factor = true power ' + DIV + ' apparent power.', P + ' ' + DIV + ' ' + S + ' = ' + num(P / S, 2) + '.']);
+      }
+      V = R.pick([110, 115, 230]); I = R.int(2, 40);
+      return number('A single-phase load takes ' + I + ' A from ' + V + ' V at a power factor of ' + num(pf) + '. Find its true power.' + dpNote(1), V * I * pf, { dp: 1, unit: 'W', v: 'VIpf', g: { V: V, I: I, pf: pf } },
+        ['P = VI cos ' + PHI + ', and cos ' + PHI + ' is the power factor.', V + ' ' + TIMES + ' ' + I + ' ' + TIMES + ' ' + num(pf) + ' = ' + num(V * I * pf, 1) + ' W.']);
+    }
+    if (R.bool()) {
+      P = R.int(2, S - 1); var Q = Math.sqrt(S * S - P * P);
+      return number('A load takes ' + S + ' kVA of apparent power and ' + P + ' kW of true power. Find its reactive power.' + dpNote(2), Q, { dp: 2, unit: 'kVAr', v: 'Q', g: { S: S, P: P } },
+        ['On the power triangle S² = P² + Q², so Q = ' + ROOT + '(S² ' + MINUS + ' P²).', 'S² ' + MINUS + ' P² = ' + (S * S) + ' ' + MINUS + ' ' + (P * P) + ' = ' + (S * S - P * P) + '.', 'Q = ' + ROOT + (S * S - P * P) + ' = ' + num(Q, 2) + ' kVAr.']);
+    }
+    V = R.pick([110, 115, 230]); P = R.int(2, 60) * 100;
+    return number('A single-phase motor gives a load of ' + P + ' W on ' + V + ' V at a power factor of ' + num(pf) + '. Find its current.' + dpNote(2), P / (V * pf), { dp: 2, unit: 'A', v: 'I', g: { P: P, V: V, pf: pf } },
+      ['Rearrange P = VI cos ' + PHI + ': I = P ' + DIV + ' (V cos ' + PHI + ').', 'I = ' + P + ' ' + DIV + ' (' + V + ' ' + TIMES + ' ' + num(pf) + ') = ' + num(P / (V * pf), 2) + ' A.']);
+  });
+  skill('ac', 'ac-rms', 'Peak and RMS values', { calc: true, hint: formula('V_rms = V_peak ' + DIV + ' ' + ROOT + '2.  V_peak = V_rms ' + TIMES + ' ' + ROOT + '2') }, function (L, R) {
+    var V = R.pick([6, 9, 12, 24, 48, 50, 100, 110, 115, 120, 230, 240, 400, 415, 440]), root2 = Math.SQRT2, pk;
+    if (L === 1) return number('A sine wave supply is ' + V + ' V RMS. Find its peak voltage.' + dpNote(2), V * root2, { dp: 2, unit: 'V', v: 'peak', g: { rms: V } }, ['V_peak = V_rms ' + TIMES + ' ' + ROOT + '2 = ' + V + ' ' + TIMES + ' ' + num(root2, 4) + ' = ' + num(V * root2, 2) + ' V.']);
+    if (L === 2) { pk = R.int(10, 700); return number('A sine wave has a peak voltage of ' + pk + ' V. Find its RMS voltage.' + dpNote(2), pk / root2, { dp: 2, unit: 'V', v: 'rms', g: { peak: pk } }, ['V_rms = V_peak ' + DIV + ' ' + ROOT + '2 = ' + pk + ' ' + DIV + ' ' + num(root2, 4) + ' = ' + num(pk / root2, 2) + ' V.']); }
+    if (R.bool()) return number('A sine wave supply is ' + V + ' V RMS. Find its peak-to-peak voltage.' + dpNote(2), 2 * V * root2, { dp: 2, unit: 'V', v: 'p2p', g: { rms: V } },
+      ['V_peak = ' + V + ' ' + TIMES + ' ' + ROOT + '2 = ' + num(V * root2, 4) + ' V.', 'Peak to peak is twice the peak: 2 ' + TIMES + ' ' + num(V * root2, 4) + ' = ' + num(2 * V * root2, 2) + ' V.']);
+    pk = R.int(20, 1300);
+    return number('A sine wave measures ' + pk + ' V from peak to peak. Find its RMS voltage.' + dpNote(2), pk / 2 / root2, { dp: 2, unit: 'V', v: 'from-p2p', g: { p2p: pk } },
+      ['The peak is half of peak to peak: ' + pk + ' ' + DIV + ' 2 = ' + num(pk / 2) + ' V.', 'V_rms = ' + num(pk / 2) + ' ' + DIV + ' ' + ROOT + '2 = ' + num(pk / 2 / root2, 2) + ' V.']);
+  });
+  skill('ac', 'ac-3ph-line', 'Three-phase line and phase values', { calc: true, hint: formula('Star: V_L = ' + ROOT + '3 ' + TIMES + ' V_ph and I_L = I_ph.  Delta: I_L = ' + ROOT + '3 ' + TIMES + ' I_ph and V_L = V_ph') }, function (L, R) {
+    var r3 = Math.sqrt(3), V, I;
+    if (L === 1) {
+      if (R.bool()) { V = R.pick([63.5, 110, 127, 230, 240, 254]); return number('A star-connected supply has a phase voltage of ' + num(V) + ' V. Find its line voltage.' + dpNote(2), V * r3, { dp: 2, unit: 'V', v: 'star-VL', g: { Vph: V } }, ['In star, V_L = ' + ROOT + '3 ' + TIMES + ' V_ph = ' + num(r3, 4) + ' ' + TIMES + ' ' + num(V) + ' = ' + num(V * r3, 2) + ' V.']); }
+      I = R.int(2, 60); return number('A delta-connected load has a phase current of ' + I + ' A. Find its line current.' + dpNote(2), I * r3, { dp: 2, unit: 'A', v: 'delta-IL', g: { Iph: I } }, ['In delta, I_L = ' + ROOT + '3 ' + TIMES + ' I_ph = ' + num(r3, 4) + ' ' + TIMES + ' ' + I + ' = ' + num(I * r3, 2) + ' A.']);
+    }
+    if (L === 2) {
+      if (R.bool()) { V = R.pick([110, 115, 208, 400, 415, 440]); return number('A star-connected supply has a line voltage of ' + V + ' V. Find its phase voltage.' + dpNote(2), V / r3, { dp: 2, unit: 'V', v: 'star-Vph', g: { VL: V } }, ['In star, V_ph = V_L ' + DIV + ' ' + ROOT + '3 = ' + V + ' ' + DIV + ' ' + num(r3, 4) + ' = ' + num(V / r3, 2) + ' V.']); }
+      I = R.int(5, 120); return number('A delta-connected load takes a line current of ' + I + ' A. Find its phase current.' + dpNote(2), I / r3, { dp: 2, unit: 'A', v: 'delta-Iph', g: { IL: I } }, ['In delta, I_ph = I_L ' + DIV + ' ' + ROOT + '3 = ' + I + ' ' + DIV + ' ' + num(r3, 4) + ' = ' + num(I / r3, 2) + ' A.']);
+    }
+    V = R.pick([400, 415, 440]); var Z = R.int(5, 60);
+    if (R.bool()) return number('Three ' + Z + ' ' + OHM + ' impedances are connected in delta across a ' + V + ' V three-phase supply. Find the line current.' + dpNote(2), V / Z * r3, { dp: 2, unit: 'A', v: 'delta-Z', g: { VL: V, Z: Z } },
+      ['In delta each impedance has the full line voltage: I_ph = ' + V + ' ' + DIV + ' ' + Z + ' = ' + num(V / Z, 4) + ' A.', 'I_L = ' + ROOT + '3 ' + TIMES + ' I_ph = ' + num(r3, 4) + ' ' + TIMES + ' ' + num(V / Z, 4) + ' = ' + num(V / Z * r3, 2) + ' A.']);
+    return number('Three ' + Z + ' ' + OHM + ' impedances are connected in star across a ' + V + ' V three-phase supply. Find the line current.' + dpNote(2), V / r3 / Z, { dp: 2, unit: 'A', v: 'star-Z', g: { VL: V, Z: Z } },
+      ['In star each impedance has the phase voltage: V_ph = ' + V + ' ' + DIV + ' ' + ROOT + '3 = ' + num(V / r3, 4) + ' V.', 'In star the line current is the phase current: ' + num(V / r3, 4) + ' ' + DIV + ' ' + Z + ' = ' + num(V / r3 / Z, 2) + ' A.']);
+  });
+  skill('ac', 'ac-3ph-power', 'Three-phase power', { calc: true, hint: formula('P = ' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' I_L ' + TIMES + ' cos ' + PHI) }, function (L, R) {
+    var r3 = Math.sqrt(3), V = R.pick([400, 415, 440]), I = R.int(5, 150), pf = R.int(70, 98) / 100;
+    if (L === 1) return number('A three-phase load takes ' + I + ' A at ' + V + ' V line voltage. Find its apparent power in kVA.' + dpNote(2), r3 * V * I / 1000, { dp: 2, unit: 'kVA', v: 'S', g: { V: V, I: I } },
+      ['S = ' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' I_L = ' + num(r3, 4) + ' ' + TIMES + ' ' + V + ' ' + TIMES + ' ' + I + ' = ' + num(r3 * V * I, 0) + ' VA.', 'Divide by 1000: ' + num(r3 * V * I / 1000, 2) + ' kVA.']);
+    if (L === 2) return number('A three-phase motor takes ' + I + ' A at ' + V + ' V line voltage and a power factor of ' + num(pf) + '. Find its true power in kW.' + dpNote(2), r3 * V * I * pf / 1000, { dp: 2, unit: 'kW', v: 'P', g: { V: V, I: I, pf: pf } },
+      ['P = ' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' I_L ' + TIMES + ' cos ' + PHI + ' = ' + num(r3, 4) + ' ' + TIMES + ' ' + V + ' ' + TIMES + ' ' + I + ' ' + TIMES + ' ' + num(pf) + ' = ' + num(r3 * V * I * pf, 0) + ' W.', 'Divide by 1000: ' + num(r3 * V * I * pf / 1000, 2) + ' kW.']);
+    var P = R.pick([2.2, 4, 5.5, 7.5, 11, 15, 22, 30, 45, 75]);
+    return number('A three-phase motor takes ' + num(P) + ' kW at ' + V + ' V line voltage and a power factor of ' + num(pf) + '. Find its line current.' + dpNote(2), P * 1000 / (r3 * V * pf), { dp: 2, unit: 'A', v: 'I', g: { P: P, V: V, pf: pf } },
+      ['Rearrange P = ' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' I_L ' + TIMES + ' cos ' + PHI + ': I_L = P ' + DIV + ' (' + ROOT + '3 ' + TIMES + ' V_L ' + TIMES + ' cos ' + PHI + ').',
+        num(P) + ' kW = ' + num(P * 1000) + ' W.', 'I_L = ' + num(P * 1000) + ' ' + DIV + ' (' + num(r3, 4) + ' ' + TIMES + ' ' + V + ' ' + TIMES + ' ' + num(pf) + ') = ' + num(P * 1000 / (r3 * V * pf), 2) + ' A.']);
+  });
+  skill('ac', 'tx-ratio', 'Transformer ratios', { calc: true, hint: formula('V_p ' + DIV + ' V_s = N_p ' + DIV + ' N_s = I_s ' + DIV + ' I_p') }, function (L, R) {
+    var c = R.pick([[440, 115], [440, 110], [230, 24], [230, 12], [400, 230], [11000, 440], [230, 110], [440, 24], [115, 24]]), Vp = c[0], Vs = c[1], Ns, Np, I, S;
+    if (L === 1) {
+      Ns = R.int(2, 12) * 10; var k = R.pick([2, 4, 5, 10, 20]), up = R.bool(); Np = up ? Ns : Ns * k; if (up) Ns = Np * k; Vp = R.pick([110, 230, 440]);
+      return number('A transformer has ' + Np + ' turns on its primary and ' + Ns + ' on its secondary. The primary is fed with ' + Vp + ' V. Find the secondary voltage.', Vp * Ns / Np, { dp: places(Vp * Ns / Np, 2), unit: 'V', v: 'Vs', g: { Np: Np, Ns: Ns, Vp: Vp } },
+        ['V_s = V_p ' + TIMES + ' N_s ' + DIV + ' N_p.', Vp + ' ' + TIMES + ' ' + Ns + ' ' + DIV + ' ' + Np + ' = ' + num(Vp * Ns / Np) + ' V.']);
+    }
+    if (L === 2) {
+      if (R.bool()) {
+        Np = R.int(4, 40) * 50;
+        return number('A ' + Vp + ' V to ' + Vs + ' V transformer has ' + Np + ' turns on its primary. Find the turns on its secondary.' + dpNote(0).replace('0 decimal places', 'the nearest whole turn'), Np * Vs / Vp, { dp: 0, unit: 'turns', v: 'Ns', g: { Vp: Vp, Vs: Vs, Np: Np } },
+          ['N_s = N_p ' + TIMES + ' V_s ' + DIV + ' V_p.', Np + ' ' + TIMES + ' ' + Vs + ' ' + DIV + ' ' + Vp + ' = ' + num(Np * Vs / Vp, 2) + ', which is ' + num(Np * Vs / Vp, 0) + ' turns.']);
+      }
+      I = R.int(2, 40);
+      return number('A ' + Vp + ' V to ' + Vs + ' V transformer takes ' + I + ' A in its primary. Taking it as ideal, find the secondary current.' + dpNote(2), I * Vp / Vs, { dp: 2, unit: 'A', v: 'Is', g: { Vp: Vp, Vs: Vs, Ip: I } },
+        ['An ideal transformer passes on all its power, so V_p I_p = V_s I_s.', 'I_s = I_p ' + TIMES + ' V_p ' + DIV + ' V_s = ' + I + ' ' + TIMES + ' ' + Vp + ' ' + DIV + ' ' + Vs + ' = ' + num(I * Vp / Vs, 2) + ' A.']);
+    }
+    S = R.pick([0.5, 1, 2, 3, 5, 10, 15, 25, 50]);
+    var side = R.bool();
+    return number('A single-phase ' + num(S) + ' kVA transformer steps ' + Vp + ' V down to ' + Vs + ' V. Find its full-load ' + (side ? 'primary' : 'secondary') + ' current.' + dpNote(2), S * 1000 / (side ? Vp : Vs),
+      { dp: 2, unit: 'A', v: side ? 'Ip' : 'Is-kVA', g: { S: S, Vp: Vp, Vs: Vs } },
+      [num(S) + ' kVA = ' + num(S * 1000) + ' VA.', 'I = S ' + DIV + ' V = ' + num(S * 1000) + ' ' + DIV + ' ' + (side ? Vp : Vs) + ' = ' + num(S * 1000 / (side ? Vp : Vs), 2) + ' A.']);
+  });
+
+  // ======================================================================= Mechanical principles (Ready for ME180, lessons 5 to 8)
+  // Forces, motion, liquids and heat, each a method from his Unit 8 assignments. Numbers are picked
+  // here; every constant a question needs (g, a density, c, L, alpha, E, R) is given in the question.
+  // Lesson 5: forces, moments and stress.
+  skill('me-mech', 'me-resolve', 'Resolving a force into parts', { calc: true, keys: [MINUS], hint: formula('F_x = F cos ' + THETA + '.  F_y = F sin ' + THETA + ', with ' + THETA + ' measured anticlockwise from the positive x direction') }, function (L, R) {
+    var F, th, part = R.bool() ? 'x' : 'y', fn = part === 'x' ? 'cos' : 'sin', c, val;
+    var trig = function (a) { return part === 'x' ? Math.cos(rad(a)) : Math.sin(rad(a)); };
+    if (L === 1) {
+      F = R.int(20, 150) / 10; th = R.int(1, 17) * 5; c = trig(th); val = F * c;
+      return number('A force of ' + num(F) + ' kN acts at ' + th + DEG + ' above the horizontal. Find its ' + (part === 'x' ? 'horizontal' : 'vertical') + ' part.' + dpNote(2), val, { dp: 2, unit: 'kN', v: part, g: { forces: [[F, th]] } },
+        [part === 'x' ? 'The horizontal part lies next to the angle, so use cos.' : 'The vertical part lies opposite the angle, so use sin.',
+          'F_' + part + ' = ' + num(F) + ' ' + TIMES + ' ' + fn + ' ' + th + DEG + ' = ' + num(F) + ' ' + TIMES + ' ' + num(c, 4) + ' = ' + num(val, 2) + ' kN.']);
+    }
+    if (L === 2) {
+      do { th = R.int(19, 71) * 5; } while (th % 90 === 0);
+      F = R.int(20, 150) / 10; c = trig(th); val = F * c;
+      var way = part === 'x' ? (val < 0 ? 'to the left' : 'to the right') : (val < 0 ? 'downwards' : 'upwards');
+      return number('A force of ' + num(F) + ' kN acts at ' + th + DEG + ', measured anticlockwise from the positive x direction. Find its ' + part + ' part, with its sign.' + dpNote(2), val, { dp: 2, unit: 'kN', v: part, g: { forces: [[F, th]] } },
+        ['F_' + part + ' = F ' + fn + ' ' + THETA + ' = ' + num(F) + ' ' + TIMES + ' ' + fn + ' ' + th + DEG + ' = ' + num(F) + ' ' + TIMES + ' ' + br(c, 4) + ' = ' + num(val, 2) + ' kN.',
+          'The force leans ' + way + ', so its ' + part + ' part is ' + (val < 0 ? 'negative' : 'positive') + '.']);
+    }
+    var list, parts, sum;
+    for (;;) {
+      list = []; var used = {};
+      while (list.length < 3) { var a = R.int(0, 71) * 5; if (used[a]) continue; used[a] = 1; list.push([R.int(20, 120) / 10, a]); }
+      parts = list.map(function (f) { return f[0] * trig(f[1]); });
+      sum = parts.reduce(function (s, x) { return s + x; }, 0);
+      if (Math.abs(sum) >= 0.1) break;
+    }
+    return number('Three forces act at a point: ' + andList(list.map(function (f) { return num(f[0]) + ' kN at ' + f[1] + DEG; })) + ', each angle measured anticlockwise from the positive x direction. Find the sum of their ' + part + ' parts, with its sign.' + dpNote(2),
+      sum, { dp: 2, unit: 'kN', v: part, g: { forces: list } },
+      ['Resolve each force: ' + String.fromCharCode(931) + 'F_' + part + ' = ' + list.map(function (f) { return num(f[0]) + ' ' + fn + ' ' + f[1] + DEG; }).join(' + ') + '.',
+        'That is ' + parts.map(function (x) { return br(x, 4); }).join(' + ') + '.',
+        'Add them: ' + String.fromCharCode(931) + 'F_' + part + ' = ' + num(sum, 2) + ' kN.']);
+  });
+  skill('me-mech', 'me-resultant', 'The resultant of several forces', { calc: true, hint: formula('R = ' + ROOT + '(' + String.fromCharCode(931) + 'F_x² + ' + String.fromCharCode(931) + 'F_y²).  tan ' + String.fromCharCode(945) + ' = |' + String.fromCharCode(931) + 'F_y| ' + DIV + ' |' + String.fromCharCode(931) + 'F_x|, then place the angle in its quarter') }, function (L, R) {
+    var SIG = String.fromCharCode(931), AL = String.fromCharCode(945), x, y, list = null, lines = [];
+    var deg = function (r) { return r * 180 / Math.PI; };
+    // The angle anticlockwise from +x, and the line that says which quarter it is in.
+    var place = function (x, y) {
+      var a = deg(Math.atan(Math.abs(y) / Math.abs(x))), A = num(a, 2) + DEG;
+      if (x > 0 && y > 0) return [a, a, 'Both sums are positive, so it points up and to the right: ' + THETA + ' = ' + AL];
+      if (x < 0 && y > 0) return [a, 180 - a, SIG + 'F_x is negative and ' + SIG + 'F_y positive, so it points up and to the left: ' + THETA + ' = 180' + DEG + ' ' + MINUS + ' ' + A];
+      if (x < 0 && y < 0) return [a, 180 + a, 'Both sums are negative, so it points down and to the left: ' + THETA + ' = 180' + DEG + ' + ' + A];
+      return [a, 360 - a, SIG + 'F_x is positive and ' + SIG + 'F_y negative, so it points down and to the right: ' + THETA + ' = 360' + DEG + ' ' + MINUS + ' ' + A];
+    };
+    var size = function () {
+      var r = Math.hypot(x, y);
+      return [r, 'R = ' + ROOT + '(' + br(x, 4) + '² + ' + br(y, 4) + '²) = ' + ROOT + '(' + num(x * x, 4) + ' + ' + num(y * y, 4) + ') = ' + num(r, 2) + ' kN.'];
+    };
+    var angle = function () {
+      var p = place(x, y);
+      return [p[1], [AL + ' = tan^{' + MINUS + '1}(' + num(Math.abs(y), 4) + ' ' + DIV + ' ' + num(Math.abs(x), 4) + ') = ' + num(p[0], 2) + DEG + '.', p[2] + ' = ' + num(p[1], 1) + DEG + '.']];
+    };
+    var dirAsk = ' Find the direction of the resultant, as an angle measured anticlockwise from the positive x direction, between 0' + DEG + ' and 360' + DEG + '.' + dpNote(1);
+    if (L === 1) {
+      x = R.int(5, 150) / 10; y = R.int(5, 150) / 10;
+      var s1 = size();
+      return number('The x parts of a set of forces add up to ' + num(x) + ' kN, and their y parts to ' + num(y) + ' kN. Find the size of the resultant.' + dpNote(2), s1[0], { dp: 2, unit: 'kN', v: 'size', g: { x: x, y: y } }, [s1[1]]);
+    }
+    if (L === 2) {
+      x = R.sign() * R.int(5, 150) / 10; y = R.sign() * R.int(5, 150) / 10;
+      var a2 = angle();
+      return number('The x parts of a set of forces add up to ' + num(x) + ' kN, and their y parts to ' + num(y) + ' kN.' + dirAsk, a2[0], { dp: 1, unit: DEG, v: 'dir', g: { x: x, y: y } }, a2[1]);
+    }
+    for (;;) {
+      list = []; var used = {};
+      while (list.length < 3) { var a = R.int(0, 71) * 5; if (used[a]) continue; used[a] = 1; list.push([R.int(20, 120) / 10, a]); }
+      x = list.reduce(function (s, f) { return s + f[0] * Math.cos(rad(f[1])); }, 0);
+      y = list.reduce(function (s, f) { return s + f[0] * Math.sin(rad(f[1])); }, 0);
+      if (Math.abs(x) >= 0.3 && Math.abs(y) >= 0.3) break;
+    }
+    var said = 'Three forces act at a point: ' + andList(list.map(function (f) { return num(f[0]) + ' kN at ' + f[1] + DEG; })) + ', each angle measured anticlockwise from the positive x direction.';
+    lines = [SIG + 'F_x = ' + list.map(function (f) { return num(f[0]) + ' cos ' + f[1] + DEG; }).join(' + ') + ' = ' + num(x, 4) + ' kN.',
+      SIG + 'F_y = ' + list.map(function (f) { return num(f[0]) + ' sin ' + f[1] + DEG; }).join(' + ') + ' = ' + num(y, 4) + ' kN.'];
+    if (R.bool()) {
+      var s3 = size();
+      return number(said + ' Find the size of their resultant.' + dpNote(2), s3[0], { dp: 2, unit: 'kN', v: 'size', g: { forces: list } }, lines.concat([s3[1]]));
+    }
+    var a3 = angle();
+    return number(said + dirAsk, a3[0], { dp: 1, unit: DEG, v: 'dir', g: { forces: list } }, lines.concat(a3[1]));
+  });
+  skill('me-mech', 'me-beam', 'Beam reactions', { calc: true, hint: rule('Take moments about one support: clockwise moments equal anticlockwise moments. A UDL acts as one load, w ' + TIMES + ' its length, at its middle. The two reactions add up to the total load.') }, function (L, R) {
+    var span = R.int(8, 20) / 2, loads = [], used = {}, udl = null;
+    while (loads.length < (L === 1 ? 1 : 2)) { var at = R.int(1, span * 2 - 1) / 2; if (used[at]) continue; used[at] = 1; loads.push([R.int(4, 40) / 2, at]); }
+    loads.sort(function (a, b) { return a[1] - b[1]; });
+    if (L === 3) {
+      var w = R.int(2, 12) / 2, u1 = 0, u2 = span;
+      if (R.bool()) { u1 = R.int(0, span * 2 - 2) / 2; u2 = R.int(u1 * 2 + 2, span * 2) / 2; }
+      udl = { w: w, from: u1, to: u2, W: w * (u2 - u1), mid: (u1 + u2) / 2 };
+    }
+    var want = R.bool() ? 'A' : 'B';
+    var total = loads.reduce(function (s, l) { return s + l[0]; }, 0) + (udl ? udl.W : 0);
+    var mA = loads.reduce(function (s, l) { return s + l[0] * l[1]; }, 0) + (udl ? udl.W * udl.mid : 0);
+    var RB = mA / span, RA = total - RB;
+    var g = { span: span, loads: loads, udl: udl, want: want };
+    var said = 'A simply supported beam spans ' + num(span) + ' m between support A at its left end and support B at its right end. It carries ' +
+      andList(loads.map(function (l) { return num(l[0]) + ' kN at ' + num(l[1]) + ' m from A'; }));
+    if (udl) said += (udl.from === 0 && udl.to === span ? ', and a uniformly distributed load of ' + num(udl.w) + ' kN/m along its whole length' :
+      ', and a uniformly distributed load of ' + num(udl.w) + ' kN/m from ' + (udl.from === 0 ? 'A' : num(udl.from) + ' m from A') + ' to ' + (udl.to === span ? 'B' : num(udl.to) + ' m from A'));
+    said += '. Find the reaction at ' + want + '.' + dpNote(2);
+    if (L === 1) {
+      var W = loads[0][0], a = loads[0][1], arm = want === 'B' ? a : span - a, val = W * arm / span;
+      return number(said, val, { dp: 2, unit: 'kN', v: want, g: g },
+        ['Take moments about ' + (want === 'B' ? 'A' : 'B') + ': R_' + want + ' ' + TIMES + ' ' + num(span) + ' = ' + num(W) + ' ' + TIMES + ' ' + num(arm) + ' = ' + num(W * arm) + ' kN m.',
+          'R_' + want + ' = ' + num(W * arm) + ' ' + DIV + ' ' + num(span) + ' = ' + num(val, 2) + ' kN.']);
+    }
+    var steps = [];
+    if (udl) steps.push('The UDL is ' + num(udl.w) + ' ' + TIMES + ' ' + num(udl.to - udl.from) + ' = ' + num(udl.W) + ' kN, acting at its middle, ' + num(udl.mid) + ' m from A.');
+    var terms = loads.map(function (l) { return num(l[0]) + ' ' + TIMES + ' ' + num(l[1]); });
+    if (udl) terms.push(num(udl.W) + ' ' + TIMES + ' ' + num(udl.mid));
+    steps.push('Take moments about A: R_B ' + TIMES + ' ' + num(span) + ' = ' + terms.join(' + ') + ' = ' + num(mA) + ' kN m.');
+    if (want === 'B') steps.push('R_B = ' + num(mA) + ' ' + DIV + ' ' + num(span) + ' = ' + num(RB, 2) + ' kN.');
+    else steps.push('R_B = ' + num(mA) + ' ' + DIV + ' ' + num(span) + ' = ' + num(RB, 3) + ' kN.', 'The reactions add up to the total load of ' + num(total) + ' kN, so R_A = ' + num(total) + ' ' + MINUS + ' ' + num(RB, 3) + ' = ' + num(RA, 2) + ' kN.');
+    return number(said, want === 'B' ? RB : RA, { dp: 2, unit: 'kN', v: want, g: g }, steps);
+  });
+  skill('me-mech', 'me-stress', 'Stress, strain and extension', { calc: true, hint: formula('stress ' + String.fromCharCode(963) + ' = F ' + DIV + ' A.  strain ' + String.fromCharCode(949) + ' = ' + String.fromCharCode(963) + ' ' + DIV + ' E.  extension = ' + String.fromCharCode(949) + ' ' + TIMES + ' original length') }, function (L, R) {
+    var SG = String.fromCharCode(963), EP = String.fromCharCode(949);
+    var sci = function (x) { var e = Math.floor(Math.log10(x) + 1e-12), m = x / Math.pow(10, e); return num(m, 3) + ' ' + TIMES + ' 10^{' + (e < 0 ? MINUS : '') + Math.abs(e) + '}'; };
+    var MAT = [['steel', 200], ['steel', 210], ['aluminium alloy', 70], ['brass', 100], ['copper', 120]];
+    var F, A, d, s;
+    if (L === 1) {
+      F = R.int(5, 120); A = R.int(4, 80) * 25; s = F * 1000 / A;
+      return number('A tie carries a pull of ' + F + ' kN. Its cross-section is ' + A + ' mm². Find the stress in it, in MPa.' + dpNote(1), s, { dp: 1, unit: 'MPa', v: 'area', g: { F: F, A: A } },
+        [F + ' kN = ' + (F * 1000) + ' N.', SG + ' = F ' + DIV + ' A = ' + (F * 1000) + ' ' + DIV + ' ' + A + ' = ' + num(s, 1) + ' N/mm², which is ' + num(s, 1) + ' MPa.']);
+    }
+    if (L === 2 && R.bool()) {
+      do { F = R.int(5, 150); d = R.int(8, 40); A = Math.PI * d * d / 4; s = F * 1000 / A; } while (s < 15 || s > 250);
+      return number('A round bar ' + d + ' mm across carries a pull of ' + F + ' kN. Find the stress in it, in MPa.' + dpNote(1), s, { dp: 1, unit: 'MPa', v: 'dia', g: { F: F, d: d } },
+        ['A = ' + PI + 'd² ' + DIV + ' 4 = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(A, 2) + ' mm².', SG + ' = F ' + DIV + ' A = ' + (F * 1000) + ' ' + DIV + ' ' + num(A, 2) + ' = ' + num(s, 1) + ' MPa.']);
+    }
+    var m = R.pick(MAT), E = m[1], len = R.int(2, 30) / 10, eps, dl;
+    if (L === 2) {
+      s = R.int(m[1] < 150 ? 4 : 8, m[1] < 150 ? 20 : 40) * 5; eps = s / (E * 1000); dl = eps * len * 1000;
+      return number('A ' + m[0] + ' rod ' + num(len) + ' m long is stressed to ' + s + ' MPa. Take E = ' + E + ' GPa. Find how much it stretches, in mm.' + dpNote(3), dl, { dp: 3, unit: 'mm', v: 'ext', g: { s: s, E: E, len: len } },
+        [EP + ' = ' + SG + ' ' + DIV + ' E = ' + s + ' ' + DIV + ' ' + grouped(String(E * 1000)) + ' = ' + sci(eps) + ', with E in MPa.', 'Extension = ' + EP + ' ' + TIMES + ' length = ' + sci(eps) + ' ' + TIMES + ' ' + num(len * 1000) + ' = ' + num(dl, 3) + ' mm.']);
+    }
+    var cap = E < 150 ? 120 : 220;
+    do { F = R.int(5, 150); d = R.int(8, 40); A = Math.PI * d * d / 4; s = F * 1000 / A; } while (s < 15 || s > cap);
+    eps = s / (E * 1000); dl = eps * len * 1000;
+    return number('A ' + m[0] + ' bar ' + d + ' mm across and ' + num(len) + ' m long carries a pull of ' + F + ' kN. Take E = ' + E + ' GPa. Find how much it stretches, in mm.' + dpNote(3), dl, { dp: 3, unit: 'mm', v: 'full', g: { F: F, d: d, E: E, len: len } },
+      ['A = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(A, 2) + ' mm².', SG + ' = ' + (F * 1000) + ' ' + DIV + ' ' + num(A, 2) + ' = ' + num(s, 2) + ' MPa.',
+        EP + ' = ' + num(s, 2) + ' ' + DIV + ' ' + grouped(String(E * 1000)) + ' = ' + sci(eps) + '.', 'Extension = ' + sci(eps) + ' ' + TIMES + ' ' + num(len * 1000) + ' mm = ' + num(dl, 3) + ' mm.']);
+  });
+  skill('me-mech', 'me-rivet', 'Shear in rivets and the factor of safety', { calc: true, hint: formula(String.fromCharCode(964) + ' = F ' + DIV + ' (n ' + TIMES + ' ' + PI + 'd² ' + DIV + ' 4) for n rivets in single shear.  factor of safety = ultimate shear strength ' + DIV + ' working stress') }, function (L, R) {
+    var TAU = String.fromCharCode(964), F, A, n, d, t;
+    if (L === 1) {
+      F = R.int(4, 80); A = R.int(4, 60) * 10; t = F * 1000 / A;
+      return number('A pin carries a shear load of ' + F + ' kN across a shear area of ' + A + ' mm². Find the shear stress, in MPa.' + dpNote(1), t, { dp: 1, unit: 'MPa', v: 'area', g: { F: F, A: A } },
+        [TAU + ' = F ' + DIV + ' A = ' + (F * 1000) + ' ' + DIV + ' ' + A + ' = ' + num(t, 1) + ' MPa.']);
+    }
+    do { n = R.int(2, 8); d = R.pick([6, 8, 10, 12, 16, 20, 22, 24]); F = R.int(4, 120); A = Math.PI * d * d / 4; t = F * 1000 / (n * A); } while (t < 15 || t > 120);
+    var said = 'A lap joint is held by ' + n + ' rivets, each ' + d + ' mm across, in single shear. It carries a load of ' + F + ' kN.';
+    var lines = ['One rivet: A = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(A, 2) + ' mm². All ' + n + ': ' + num(n * A, 2) + ' mm².',
+      TAU + ' = ' + (F * 1000) + ' ' + DIV + ' ' + num(n * A, 2) + ' = ' + num(t, 2) + ' MPa.'];
+    var g = { n: n, d: d, F: F };
+    if (L === 2) return number(said + ' Find the shear stress in the rivets, in MPa.' + dpNote(1), t, { dp: 1, unit: 'MPa', v: 'tau', g: g }, lines.slice(0, 1).concat([TAU + ' = ' + (F * 1000) + ' ' + DIV + ' ' + num(n * A, 2) + ' = ' + num(t, 1) + ' MPa.']));
+    var ult = R.pick([240, 280, 300, 320, 350, 375, 400]);
+    g.ult = ult;
+    if (R.bool()) {
+      var fos = ult / t;
+      return number(said + ' The rivet metal fails in shear at ' + ult + ' MPa. Find the factor of safety.' + dpNote(1), fos, { dp: 1, v: 'fos', g: g },
+        lines.concat(['Factor of safety = ' + ult + ' ' + DIV + ' ' + num(t, 2) + ' = ' + num(fos, 1) + '.']));
+    }
+    var k = R.pick([3, 4, 5, 6, 8]), allow = ult / k, Fmax = allow * n * A / 1000;
+    g.k = k;
+    return number('A lap joint is held by ' + n + ' rivets, each ' + d + ' mm across, in single shear. The rivet metal fails in shear at ' + ult + ' MPa. With a factor of safety of ' + k + ', find the largest load the joint may carry, in kN.' + dpNote(1),
+      Fmax, { dp: 1, unit: 'kN', v: 'Fmax', g: g },
+      [lines[0], 'Working stress = ' + ult + ' ' + DIV + ' ' + k + ' = ' + num(allow, 2) + ' MPa.', 'F = ' + TAU + ' ' + TIMES + ' A = ' + num(allow, 2) + ' ' + TIMES + ' ' + num(n * A, 2) + ' = ' + num(Fmax * 1000, 0) + ' N = ' + num(Fmax, 1) + ' kN.']);
+  });
+  // Lesson 6: motion, energy and power.
+  skill('me-mech', 'me-motion', 'Equations of motion', { calc: true, hint: formula('v = u + at.  s = (u + v)t ' + DIV + ' 2.  v² = u² + 2as.  m/s = km/h ' + DIV + ' 3.6') }, function (L, R) {
+    var u, v, t, s, a;
+    if (L === 1) {
+      v = R.int(10, 130);
+      return number('A vehicle travels at ' + v + ' km/h. What is that in m/s?' + dpNote(2), v / 3.6, { dp: 2, unit: 'm/s', v: 'kmh', g: { v: v } },
+        ['1 km/h is 1000 m in 3600 s, so divide by 3.6: ' + v + ' ' + DIV + ' 3.6 = ' + num(v / 3.6, 2) + ' m/s.']);
+    }
+    var ms = function (k) { return k + ' km/h = ' + num(k / 3.6, 3) + ' m/s'; }, sp = function (k) { return k ? num(k / 3.6, 3) : '0'; };
+    if (L === 2) {
+      u = R.int(0, 6) * 10; v = u + R.int(2, 9) * 10; t = R.int(4, 30); a = (v - u) / 3.6 / t;
+      return number('A vehicle speeds up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h in ' + t + ' s. Find its acceleration.' + dpNote(2), a, { dp: 2, unit: 'm/s²', v: 'a', g: { u: u, v: v, t: t } },
+        [(u ? ms(u) + ' and ' : '') + ms(v) + '.', 'a = (v ' + MINUS + ' u) ' + DIV + ' t = ' + (u ? '(' + num(v / 3.6, 3) + ' ' + MINUS + ' ' + num(u / 3.6, 3) + ')' : num(v / 3.6, 3)) + ' ' + DIV + ' ' + t + ' = ' + num(a, 2) + ' m/s².']);
+    }
+    if (R.bool()) {
+      u = R.int(0, 6) * 10; v = u + R.int(2, 9) * 10; t = R.int(5, 60); s = (u + v) / 3.6 / 2 * t;
+      return number('A train speeds up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h in ' + t + ' s. How far does it travel in that time?' + dpNote(1), s, { dp: 1, unit: 'm', v: 's', g: { u: u, v: v, t: t } },
+        [(u ? ms(u) + ' and ' : '') + ms(v) + '.', 's = (u + v)t ' + DIV + ' 2 = (' + sp(u) + ' + ' + num(v / 3.6, 3) + ') ' + TIMES + ' ' + t + ' ' + DIV + ' 2 = ' + num(s, 1) + ' m.']);
+    }
+    do { u = R.int(0, 6) * 10; v = u + R.int(2, 9) * 10; s = R.int(3, 60) * 10; a = (Math.pow(v / 3.6, 2) - Math.pow(u / 3.6, 2)) / (2 * s); } while (a < 0.2 || a > 4);
+    return number('A vehicle speeds up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h over ' + s + ' m. Find its acceleration.' + dpNote(2), a, { dp: 2, unit: 'm/s²', v: 'vsq', g: { u: u, v: v, s: s } },
+      [(u ? ms(u) + ' and ' : '') + ms(v) + '.', 'v² = u² + 2as, so a = (v² ' + MINUS + ' u²) ' + DIV + ' 2s.',
+        'a = (' + num(v / 3.6, 3) + '² ' + MINUS + ' ' + sp(u) + '²) ' + DIV + ' (2 ' + TIMES + ' ' + s + ') = ' + num(a, 2) + ' m/s².']);
+  });
+  skill('me-mech', 'me-fma', 'Force and the inertia force', { calc: true, hint: formula('F = ma.  The inertia force, ma, acts against the acceleration') }, function (L, R) {
+    var m, a, u, v, t, s, F;
+    if (L === 1) {
+      m = R.int(8, 50) * 50; a = R.int(2, 30) / 10; F = m * a / 1000;
+      return number('A ' + m + ' kg vehicle accelerates at ' + num(a) + ' m/s². Find the force needed, in newtons.', m * a, { unit: 'N', v: 'ma', g: { m: m, a: a } },
+        ['F = ma = ' + m + ' ' + TIMES + ' ' + num(a) + ' = ' + num(m * a) + ' N.']);
+    }
+    if (L === 2) {
+      m = R.int(8, 30) / 10 * 1000; u = R.int(0, 5) * 10; v = u + R.int(2, 7) * 10; t = R.int(5, 20); a = (v - u) / 3.6 / t; F = m * a / 1000;
+      return number('A ' + num(m / 1000) + ' t car speeds up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h in ' + t + ' s. Find its inertia force, in kN.' + dpNote(2), F, { dp: 2, unit: 'kN', v: 'speeds', g: { m: m, u: u, v: v, t: t } },
+        ['a = ' + (u ? '(' + num(v / 3.6, 3) + ' ' + MINUS + ' ' + num(u / 3.6, 3) + ')' : num(v / 3.6, 3)) + ' ' + DIV + ' ' + t + ' = ' + num(a, 4) + ' m/s², with the speeds in m/s.', 'F = ma = ' + m + ' ' + TIMES + ' ' + num(a, 4) + ' = ' + num(m * a, 0) + ' N = ' + num(F, 2) + ' kN.']);
+    }
+    var stop = R.bool();
+    do {
+      m = R.pick([R.int(10, 25) / 10, R.int(8, 40)]) * 1000;
+      if (stop) { u = R.int(3, 11) * 10; v = 0; } else { u = R.int(0, 5) * 10; v = u + R.int(2, 6) * 10; }
+      s = R.int(2, 30) * 10; a = Math.abs(Math.pow(v / 3.6, 2) - Math.pow(u / 3.6, 2)) / (2 * s); F = m * a / 1000;
+    } while (a < 0.3 || a > 6);
+    return number('A ' + num(m / 1000) + ' t vehicle ' + (stop ? 'brakes steadily from ' + u + ' km/h to a stop in ' + s + ' m. Find the braking force' : 'speeds up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h over ' + s + ' m. Find the force that accelerates it') + ', in kN.' + dpNote(2),
+      F, { dp: 2, unit: 'kN', v: stop ? 'brake' : 'push', g: { m: m, u: u, v: v, s: s } },
+      [(u ? u + ' km/h = ' + num(u / 3.6, 3) + ' m/s' : 'u = 0') + (v ? ' and ' + v + ' km/h = ' + num(v / 3.6, 3) + ' m/s' : ' and v = 0') + '.',
+        'v² = u² + 2as, so ' + (stop ? 'the deceleration is u² ' + DIV + ' 2s' : 'a = (v² ' + MINUS + ' u²) ' + DIV + ' 2s') + ' = ' + num(a, 4) + ' m/s².',
+        'F = ma = ' + m + ' ' + TIMES + ' ' + num(a, 4) + ' = ' + num(m * a, 0) + ' N = ' + num(F, 2) + ' kN.']);
+  });
+  skill('me-mech', 'me-momentum', 'Momentum when two masses join', { calc: true, keys: [MINUS], hint: rule('Momentum before equals momentum after: m_1u_1 + m_2u_2 = (m_1 + m_2)v. Give each velocity a sign for its direction.') }, function (L, R) {
+    var m1, m2, u1, u2, v;
+    if (L === 1) {
+      m1 = R.int(2, 80) * 25; u1 = R.int(5, 150) / 10;
+      return number('A ' + m1 + ' kg trolley moves at ' + num(u1) + ' m/s. Find its momentum.', m1 * u1, { unit: 'kg m/s', v: 'p', g: { m1: m1, u1: u1 } },
+        ['Momentum = mv = ' + m1 + ' ' + TIMES + ' ' + num(u1) + ' = ' + num(m1 * u1) + ' kg m/s.']);
+    }
+    if (L === 2) {
+      m1 = R.int(5, 40); m2 = R.int(5, 40); u1 = R.int(5, 40) / 10; v = m1 * u1 / (m1 + m2);
+      return number('A ' + m1 + ' t wagon rolling at ' + num(u1) + ' m/s runs into a stationary ' + m2 + ' t wagon, and they couple together. Find their speed just after.' + dpNote(2), v, { dp: 2, unit: 'm/s', v: 'join', g: { m1: m1, u1: u1, m2: m2, u2: 0 } },
+        ['Momentum before: ' + m1 + ' ' + TIMES + ' ' + num(u1) + ' = ' + num(m1 * u1) + ' t m/s. The second wagon has none.', 'v = ' + num(m1 * u1) + ' ' + DIV + ' (' + m1 + ' + ' + m2 + ') = ' + num(v, 2) + ' m/s.']);
+    }
+    var head = R.bool();
+    for (;;) {
+      m1 = R.int(4, 60) * 5; m2 = R.int(4, 60) * 5; u1 = R.int(5, 60) / 10; u2 = R.int(5, 60) / 10 * (head ? -1 : 1);
+      v = (m1 * u1 + m2 * u2) / (m1 + m2);
+      if ((head || u2 < u1) && Math.abs(v) >= 0.02) break;
+    }
+    var said = head ? 'A ' + m1 + ' kg vehicle moving at ' + num(u1) + ' m/s meets a ' + m2 + ' kg vehicle coming the other way at ' + num(-u2) + ' m/s. They lock together.'
+      : 'A ' + m1 + ' kg vehicle moving at ' + num(u1) + ' m/s runs into the back of a ' + m2 + ' kg vehicle going the same way at ' + num(u2) + ' m/s. They lock together.';
+    var way = v > 0 ? 'the first vehicle\'s way' : 'the second vehicle\'s way';
+    return number(said + ' Take the first vehicle\'s direction as positive. Find their velocity just after, with its sign.' + dpNote(3), v, { dp: 3, unit: 'm/s', v: head ? 'head' : 'chase', g: { m1: m1, u1: u1, m2: m2, u2: u2 } },
+      [(head ? 'The second vehicle moves the other way, so u_2 = ' + num(u2) + ' m/s. ' : '') + 'Momentum before: ' + m1 + ' ' + TIMES + ' ' + num(u1) + ' + ' + m2 + ' ' + TIMES + ' ' + br(u2) + ' = ' + num(m1 * u1) + ' + ' + br(m2 * u2) + ' = ' + num(m1 * u1 + m2 * u2) + ' kg m/s.',
+        'v = ' + num(m1 * u1 + m2 * u2) + ' ' + DIV + ' (' + m1 + ' + ' + m2 + ') = ' + num(v, 3) + ' m/s' + (head ? ', ' + way : '') + '.']);
+  });
+  skill('me-mech', 'me-tractive', 'Tractive effort up a slope', { calc: true, hint: formula('tractive effort = ma + mg sin ' + THETA + ' + friction, where sin ' + THETA + ' = 1 ' + DIV + ' n on a slope of 1 in n') }, function (L, R) {
+    var m = R.int(16, 50) * 50, n = R.int(8, 40), down = m * 9.81 / n, fr, u, v, t, a, TE;
+    var slope = 'a slope of 1 in ' + n + ', measured along the slope', G = ' Take g = 9.81 m/s².';
+    var downLine = 'sin ' + THETA + ' = 1 ' + DIV + ' ' + n + ', so the weight\'s part down the slope is mg ' + DIV + ' ' + n + ' = ' + m + ' ' + TIMES + ' 9.81 ' + DIV + ' ' + n + ' = ' + num(down, 1) + ' N.';
+    if (L === 1) return number('A ' + m + ' kg car stands on ' + slope + '. Find the part of its weight acting down the slope.' + G + dpNote(1), down, { dp: 1, unit: 'N', v: 'down', g: { m: m, n: n } }, [downLine]);
+    fr = R.int(4, 40) * 25;
+    if (L === 2) {
+      TE = down + fr;
+      return number('A ' + m + ' kg car climbs ' + slope + ', at a steady speed against ' + fr + ' N of friction. Find the tractive effort, in newtons.' + G + dpNote(1), TE, { dp: 1, unit: 'N', v: 'steady', g: { m: m, n: n, fr: fr } },
+        [downLine, 'At a steady speed there is no inertia force: ' + num(down, 1) + ' + ' + fr + ' = ' + num(TE, 1) + ' N.']);
+    }
+    u = R.int(0, 5) * 10; v = u + R.int(2, 6) * 10; t = R.int(8, 30); a = (v - u) / 3.6 / t; TE = (m * a + down + fr) / 1000;
+    return number('A ' + m + ' kg car climbs ' + slope + ', speeding up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h in ' + t + ' s. Friction is ' + fr + ' N. Find the tractive effort, in kN.' + G + dpNote(2), TE, { dp: 2, unit: 'kN', v: 'accel', g: { m: m, n: n, fr: fr, u: u, v: v, t: t } },
+      ['a = ' + (u ? '(' + num(v / 3.6, 3) + ' ' + MINUS + ' ' + num(u / 3.6, 3) + ')' : num(v / 3.6, 3)) + ' ' + DIV + ' ' + t + ' = ' + num(a, 4) + ' m/s², with the speeds in m/s.', 'Inertia force: ma = ' + m + ' ' + TIMES + ' ' + num(a, 4) + ' = ' + num(m * a, 1) + ' N.', downLine,
+        'Tractive effort = ' + num(m * a, 1) + ' + ' + num(down, 1) + ' + ' + fr + ' = ' + num(TE * 1000, 1) + ' N = ' + num(TE, 2) + ' kN.']);
+  });
+  skill('me-mech', 'me-work', 'Work and average power', { calc: true, hint: formula('work = force ' + TIMES + ' distance.  average power = work ' + DIV + ' time') }, function (L, R) {
+    var F = R.int(5, 80) / 10, d, t, W, P;
+    if (L === 1) {
+      d = R.int(2, 60) * 10; W = F * d;
+      return number('A winch hauls a load ' + d + ' m with a steady pull of ' + num(F) + ' kN. Find the work done, in kJ.', W, { unit: 'kJ', v: 'W', g: { F: F, d: d } },
+        ['Work = F ' + TIMES + ' d = ' + num(F) + ' kN ' + TIMES + ' ' + d + ' m = ' + num(W) + ' kJ.']);
+    }
+    if (L === 2) {
+      d = R.int(2, 60) * 10; t = R.int(10, 120); W = F * d; P = W / t;
+      return number('A winch hauls a load ' + d + ' m in ' + t + ' s with a steady pull of ' + num(F) + ' kN. Find its average power, in kW.' + dpNote(2), P, { dp: 2, unit: 'kW', v: 'P', g: { F: F, d: d, t: t } },
+        ['Work = ' + num(F) + ' ' + TIMES + ' ' + d + ' = ' + num(W) + ' kJ.', 'P = ' + num(W) + ' ' + DIV + ' ' + t + ' = ' + num(P, 2) + ' kW.']);
+    }
+    var u = R.int(0, 4) * 10, v = u + R.int(2, 6) * 10;
+    F = R.int(15, 60) / 10; d = R.int(5, 60) * 10; t = 2 * d / ((u + v) / 3.6); W = F * d; P = W / t;
+    return number('A car\'s tractive effort is a steady ' + num(F) + ' kN while it speeds up evenly from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h over ' + d + ' m. Find the average power, in kW.' + dpNote(1), P, { dp: 1, unit: 'kW', v: 'car', g: { F: F, d: d, u: u, v: v } },
+      ['In m/s: ' + (u ? num(u / 3.6, 3) + ' and ' : '0 and ') + num(v / 3.6, 3) + '.', 'Time: t = 2s ' + DIV + ' (u + v) = 2 ' + TIMES + ' ' + d + ' ' + DIV + ' ' + num((u + v) / 3.6, 3) + ' = ' + num(t, 4) + ' s.',
+        'Work = ' + num(F) + ' ' + TIMES + ' ' + d + ' = ' + num(W) + ' kJ.', 'P = ' + num(W) + ' ' + DIV + ' ' + num(t, 4) + ' = ' + num(P, 1) + ' kW.']);
+  });
+  skill('me-mech', 'me-forge', 'Energy in a drop forge', { calc: true, hint: formula('potential energy = mgh.  mgh = F ' + TIMES + ' d, for an average force F over a distance d') }, function (L, R) {
+    var m = R.int(10, 200) * 10, h = R.int(5, 30) / 10, PE = m * 9.81 * h, G = ' Take g = 9.81 m/s².';
+    if (L === 1) return number('A ' + m + ' kg drop hammer is raised ' + num(h) + ' m. Find the potential energy it gains, in kJ.' + G + dpNote(2), PE / 1000, { dp: 2, unit: 'kJ', v: 'PE', g: { m: m, h: h } },
+      ['PE = mgh = ' + m + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + num(PE, 1) + ' J = ' + num(PE / 1000, 2) + ' kJ.']);
+    if (L === 2) {
+      var v = Math.sqrt(2 * 9.81 * h);
+      return number('A ' + m + ' kg drop hammer falls freely through ' + num(h) + ' m. How fast is it moving when it strikes?' + G + dpNote(2), v, { dp: 2, unit: 'm/s', v: 'v', g: { m: m, h: h } },
+        ['The potential energy becomes kinetic: mgh = ½mv². The mass cancels, so v² = 2gh.', 'v² = 2 ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + num(2 * 9.81 * h, 3) + ', so v = ' + num(v, 2) + ' m/s.']);
+    }
+    var d = R.int(5, 40), F = PE / (d / 1000) / 1000;
+    return number('A ' + m + ' kg drop hammer falls ' + num(h) + ' m in all before it stops, the last ' + d + ' mm of that into the metal it stamps. Find the average stamping force, in kN.' + G + dpNote(1), F, { dp: 1, unit: 'kN', v: 'F', g: { m: m, h: h, d: d } },
+      ['Energy given up: mgh = ' + m + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + num(PE, 1) + ' J.', 'It is all spent pushing the metal ' + d + ' mm = ' + num(d / 1000) + ' m: F ' + TIMES + ' d = mgh.',
+        'F = ' + num(PE, 1) + ' ' + DIV + ' ' + num(d / 1000) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
+  });
+  // Lesson 7: liquids at rest and in pipes.
+  skill('me-mech', 'me-pressure', 'Pressure at depth', { calc: true, hint: formula('p = ' + String.fromCharCode(961) + 'gh.  1 bar = 100 000 Pa') }, function (L, R) {
+    var RHO = String.fromCharCode(961), LIQ = [['fresh water', 1000], ['seawater', 1025], ['fuel oil', 890], ['lubricating oil', 870]], G = ' Take g = 9.81 m/s².';
+    var liq, h, p;
+    if (L === 1) {
+      liq = R.pick(LIQ); h = R.int(2, 60) / 2; p = liq[1] * 9.81 * h;
+      return number('Find the pressure ' + num(h) + ' m down in ' + liq[0] + ' (density ' + liq[1] + ' kg/m³), in kPa.' + G + dpNote(1), p / 1000, { dp: 1, unit: 'kPa', v: 'p', g: { rho: liq[1], h: h } },
+        ['p = ' + RHO + 'gh = ' + liq[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + num(p, 4) + ' Pa = ' + num(p / 1000, 1) + ' kPa.']);
+    }
+    if (L === 2) {
+      if (R.bool()) {
+        h = R.int(4, 50) * 5; p = 1025 * 9.81 * h;
+        return number('A subsea cable joint lies ' + h + ' m down in seawater of density 1025 kg/m³. Find the water pressure on it, in bar.' + G + dpNote(2), p / 1e5, { dp: 2, unit: 'bar', v: 'bar', g: { rho: 1025, h: h } },
+          ['p = ' + RHO + 'gh = 1025 ' + TIMES + ' 9.81 ' + TIMES + ' ' + h + ' = ' + num(p, 4) + ' Pa.', 'Divide by 100 000: ' + num(p / 1e5, 2) + ' bar.']);
+      }
+      var bar = R.int(5, 120) / 10; h = bar * 1e5 / (1025 * 9.81);
+      return number('At what depth in seawater (density 1025 kg/m³) is the water pressure ' + num(bar) + ' bar?' + G + dpNote(2), h, { dp: 2, unit: 'm', v: 'depth', g: { rho: 1025, bar: bar } },
+        [num(bar) + ' bar = ' + num(bar * 1e5) + ' Pa.', 'h = p ' + DIV + ' ' + RHO + 'g = ' + num(bar * 1e5) + ' ' + DIV + ' (1025 ' + TIMES + ' 9.81) = ' + num(h, 2) + ' m.']);
+    }
+    var oil = R.pick(LIQ.slice(2)), h1 = R.int(2, 20) / 4, h2 = R.int(2, 24) / 4, w = R.pick(LIQ.slice(0, 2)), p1 = oil[1] * 9.81 * h1, p2 = w[1] * 9.81 * h2;
+    return number('A tank holds ' + num(h1) + ' m of ' + oil[0] + ' (density ' + oil[1] + ' kg/m³) floating on ' + num(h2) + ' m of ' + w[0] + ' (density ' + w[1] + ' kg/m³). Find the pressure on the bottom from the liquids, in kPa.' + G + dpNote(2),
+      (p1 + p2) / 1000, { dp: 2, unit: 'kPa', v: 'layers', g: { r1: oil[1], h1: h1, r2: w[1], h2: h2 } },
+      ['The oil adds ' + oil[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h1) + ' = ' + num(p1, 2) + ' Pa.', 'The water adds ' + w[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h2) + ' = ' + num(p2, 2) + ' Pa.',
+        'Together: ' + num(p1 + p2, 2) + ' Pa = ' + num((p1 + p2) / 1000, 2) + ' kPa.']);
+  });
+  skill('me-mech', 'me-thrust', 'Thrust on a vertical wall', { calc: true, hint: formula('thrust = ' + String.fromCharCode(961) + 'g(h ' + DIV + ' 2) ' + TIMES + ' area: the pressure at half the depth times the wetted area. It acts h ' + DIV + ' 3 above the base') }, function (L, R) {
+    var RHO = String.fromCharCode(961), LIQ = [['fresh water', 1000], ['seawater', 1025], ['fuel oil', 890], ['lubricating oil', 870]], G = ' Take g = 9.81 m/s².';
+    var h, b, liq, F;
+    if (L === 1) {
+      if (R.bool()) {
+        h = R.int(4, 40) / 4;
+        return number('Liquid stands ' + num(h) + ' m deep against a vertical wall. How far above the base does its thrust act?' + dpNote(2), h / 3, { dp: 2, unit: 'm', v: 'third', g: { h: h } },
+          ['The pressure grows from nothing at the top to its most at the base, so the thrust acts a third of the way up: ' + num(h) + ' ' + DIV + ' 3 = ' + num(h / 3, 2) + ' m.']);
+      }
+      var pc = R.int(10, 300) / 10, A = R.int(4, 120) / 4;
+      return number('The pressure at the middle depth of a wetted wall is ' + num(pc) + ' kPa, and its wetted area is ' + num(A) + ' m². Find the thrust on it, in kN.', pc * A, { unit: 'kN', v: 'pA', g: { pc: pc, A: A } },
+        ['Thrust = pressure at the middle depth ' + TIMES + ' area = ' + num(pc) + ' ' + TIMES + ' ' + num(A) + ' = ' + num(pc * A) + ' kN.']);
+    }
+    if (L === 2) {
+      liq = R.pick(LIQ); h = R.int(4, 24) / 4; b = R.int(2, 20) / 2; F = liq[1] * 9.81 * h / 2 * h * b / 1000;
+      return number('A tank wall is ' + num(b) + ' m wide, with ' + liq[0] + ' (density ' + liq[1] + ' kg/m³) ' + num(h) + ' m deep against it. Find the thrust on the wall, in kN.' + G + dpNote(1), F, { dp: 1, unit: 'kN', v: 'F', g: { rho: liq[1], h: h, b: b } },
+        ['Pressure at half the depth: ' + liq[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h / 2) + ' = ' + num(liq[1] * 9.81 * h / 2, 2) + ' Pa.', 'Wetted area: ' + num(h) + ' ' + TIMES + ' ' + num(b) + ' = ' + num(h * b) + ' m².',
+          'Thrust = ' + num(liq[1] * 9.81 * h / 2, 2) + ' ' + TIMES + ' ' + num(h * b) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
+    }
+    var l1, l2, h1, h2, F1, F2;
+    do {
+      l1 = R.pick(LIQ); l2 = R.pick(LIQ); h1 = R.int(6, 24) / 4; h2 = R.int(2, 20) / 4; b = R.int(2, 12) / 2;
+      F1 = l1[1] * 9.81 * h1 * h1 * b / 2 / 1000; F2 = l2[1] * 9.81 * h2 * h2 * b / 2 / 1000;
+    } while (h2 >= h1 || F1 < 1.5 * F2);
+    var net = F1 - F2, M = F1 * h1 / 3 - F2 * h2 / 3, y = M / net;
+    var said = 'A vertical plate ' + num(b) + ' m wide divides a tank. On one side ' + l1[0] + ' (density ' + l1[1] + ' kg/m³) stands ' + num(h1) + ' m deep; on the other, ' + l2[0] + ' (density ' + l2[1] + ' kg/m³) stands ' + num(h2) + ' m deep.';
+    var g = { r1: l1[1], h1: h1, r2: l2[1], h2: h2, b: b };
+    var lines = ['Thrust from the deeper side: ' + l1[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h1 / 2) + ' ' + TIMES + ' ' + num(h1 * b) + ' = ' + num(F1 * 1000, 0) + ' N = ' + num(F1, 2) + ' kN, acting ' + num(h1 / 3, 3) + ' m above the base.',
+      'Thrust from the other side: ' + l2[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h2 / 2) + ' ' + TIMES + ' ' + num(h2 * b) + ' = ' + num(F2 * 1000, 0) + ' N = ' + num(F2, 2) + ' kN, acting ' + num(h2 / 3, 3) + ' m above the base.'];
+    var k = R.int(0, 2);
+    if (k === 0) return number(said + ' Find the net thrust on the plate, in kN.' + G + dpNote(1), net, { dp: 1, unit: 'kN', v: 'net', g: g }, lines.concat(['Net thrust = ' + num(F1, 2) + ' ' + MINUS + ' ' + num(F2, 2) + ' = ' + num(net, 1) + ' kN.']));
+    var mLine = 'Moments about the base: ' + num(F1, 2) + ' ' + TIMES + ' ' + num(h1 / 3, 3) + ' ' + MINUS + ' ' + num(F2, 2) + ' ' + TIMES + ' ' + num(h2 / 3, 3) + ' = ' + num(M, k === 1 ? 1 : 3) + ' kN m.';
+    if (k === 1) return number(said + ' Find the overturning moment about the base of the plate, in kN m.' + G + dpNote(1), M, { dp: 1, unit: 'kN m', v: 'M', g: g }, lines.concat([mLine]));
+    return number(said + ' How far above the base does the net thrust act?' + G + dpNote(2), y, { dp: 2, unit: 'm', v: 'y', g: g },
+      lines.concat(['Net thrust = ' + num(F1, 2) + ' ' + MINUS + ' ' + num(F2, 2) + ' = ' + num(net, 3) + ' kN.', mLine, 'Height = moment ' + DIV + ' net thrust = ' + num(M, 3) + ' ' + DIV + ' ' + num(net, 3) + ' = ' + num(y, 2) + ' m.']));
+  });
+  skill('me-mech', 'me-buoyancy', 'Up-thrust and ballast', { calc: true, hint: rule('The up-thrust is the weight of the fluid pushed aside: ' + String.fromCharCode(961) + 'gV. A submerged body neither rises nor sinks when its weight equals the up-thrust.') }, function (L, R) {
+    var RHO = String.fromCharCode(961), G = ' Take g = 9.81 m/s².', W = [['seawater', 1025], ['fresh water', 1000]];
+    var liq = R.pick(W), V, U;
+    if (L === 1) {
+      V = R.int(2, 200) / 10; U = liq[1] * 9.81 * V / 1000;
+      return number('A body of volume ' + num(V) + ' m³ is fully under ' + liq[0] + ' (density ' + liq[1] + ' kg/m³). Find the up-thrust on it, in kN.' + G + dpNote(2), U, { dp: 2, unit: 'kN', v: 'U', g: { rho: liq[1], V: V } },
+        ['Up-thrust = ' + RHO + 'gV = ' + liq[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(V) + ' = ' + num(U * 1000, 4) + ' N = ' + num(U, 2) + ' kN.']);
+    }
+    if (L === 2) {
+      var body = R.pick([['concrete', 2400], ['steel', 7850], ['cast iron', 7200]]);
+      V = R.int(2, 40) / 10; var m = Math.round(body[1] * V / 10) * 10, T = (m - liq[1] * V) * 9.81 / 1000;
+      return number('A ' + m + ' kg ' + body[0] + ' mooring block of volume ' + num(V) + ' m³ hangs from a cable, fully under ' + liq[0] + ' (density ' + liq[1] + ' kg/m³). Find the tension in the cable, in kN.' + G + dpNote(2), T, { dp: 2, unit: 'kN', v: 'T', g: { rho: liq[1], V: V, m: m } },
+        ['Weight: ' + m + ' ' + TIMES + ' 9.81 = ' + num(m * 9.81, 4) + ' N. Up-thrust: ' + liq[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(V) + ' = ' + num(liq[1] * 9.81 * V, 4) + ' N.',
+          'The cable takes the rest: ' + num(m * 9.81, 4) + ' ' + MINUS + ' ' + num(liq[1] * 9.81 * V, 4) + ' = ' + num(T * 1000, 4) + ' N = ' + num(T, 2) + ' kN.']);
+    }
+    var l = R.int(4, 20) / 2, b = R.int(4, 16) / 2, hh = R.int(3, 10) / 2;
+    V = l * b * hh;
+    var dims = num(l) + ' m long, ' + num(b) + ' m wide and ' + num(hh) + ' m high', disp = liq[1] * V / 1000;
+    if (R.bool()) {
+      var M = Math.round(disp * R.int(55, 92) / 100 * 2) / 2, ball = disp - M;
+      return number('A sealed subsea module is a box ' + dims + ', with a mass of ' + num(M) + ' t. How many tonnes of ballast must it take on to hang neutrally buoyant, fully under ' + liq[0] + ' (density ' + liq[1] + ' kg/m³)?' + dpNote(2), ball, { dp: 2, unit: 't', v: 'ballast', g: { rho: liq[1], V: V, M: M } },
+        ['Volume: ' + num(l) + ' ' + TIMES + ' ' + num(b) + ' ' + TIMES + ' ' + num(hh) + ' = ' + num(V) + ' m³.', 'The water it pushes aside has a mass of ' + liq[1] + ' ' + TIMES + ' ' + num(V) + ' = ' + num(liq[1] * V) + ' kg = ' + num(disp, 3) + ' t.',
+          'Neutral when its mass matches that: ' + num(disp, 3) + ' ' + MINUS + ' ' + num(M) + ' = ' + num(ball, 2) + ' t of ballast.']);
+    }
+    var Tk = Math.round(liq[1] * 9.81 * V / 1000 * R.int(30, 200) / 100), Uk = liq[1] * 9.81 * V / 1000, mass = (Tk + Uk) / 9.81;
+    return number('A crane holds a submerged structure on a cable with a tension of ' + Tk + ' kN. The structure displaces the same water as a box ' + dims + ', fully under ' + liq[0] + ' (density ' + liq[1] + ' kg/m³). Find the structure\'s mass, in tonnes.' + G + dpNote(1),
+      mass, { dp: 1, unit: 't', v: 'mass', g: { rho: liq[1], V: V, T: Tk } },
+      ['Volume: ' + num(l) + ' ' + TIMES + ' ' + num(b) + ' ' + TIMES + ' ' + num(hh) + ' = ' + num(V) + ' m³. Up-thrust: ' + liq[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(V) + ' = ' + num(Uk, 2) + ' kN.',
+        'Its weight is held by the cable and the up-thrust together: ' + Tk + ' + ' + num(Uk, 2) + ' = ' + num(Tk + Uk, 2) + ' kN.', 'm = W ' + DIV + ' g = ' + num((Tk + Uk) * 1000, 0) + ' ' + DIV + ' 9.81 = ' + num(mass * 1000, 0) + ' kg = ' + num(mass, 1) + ' t.']);
+  });
+  skill('me-mech', 'me-flow', 'Flow in a tapered pipe', { calc: true, hint: formula('Q = Av, the same at every section: A_1v_1 = A_2v_2.  mass flow = ' + String.fromCharCode(961) + 'Q') }, function (L, R) {
+    var RHO = String.fromCharCode(961), DS = [25, 32, 40, 50, 65, 80, 100, 125, 150, 200, 250, 300], d1, d2, v1, v2, A1, Q;
+    var area = function (d) { return Math.PI * Math.pow(d / 1000, 2) / 4; };
+    var aLine = function (d, A, i) { return 'A' + (i ? '_' + i : '') + ' = ' + PI + ' ' + TIMES + ' ' + num(d / 1000) + '² ' + DIV + ' 4 = ' + num(A, 6) + ' m².'; };
+    if (L === 1) {
+      d1 = R.pick(DS); v1 = R.int(5, 40) / 10; A1 = area(d1); Q = A1 * v1;
+      return number('Water flows at ' + num(v1) + ' m/s along a pipe of ' + d1 + ' mm bore. Find the flow, in litres a second.' + dpNote(2), Q * 1000, { dp: 2, unit: 'L/s', v: 'Q', g: { d1: d1, v1: v1 } },
+        [aLine(d1, A1), 'Q = Av = ' + num(A1, 6) + ' ' + TIMES + ' ' + num(v1) + ' = ' + num(Q, 6) + ' m³/s = ' + num(Q * 1000, 2) + ' L/s.']);
+    }
+    if (L === 2) {
+      do { d1 = R.pick(DS); d2 = R.pick(DS); v1 = R.int(5, 40) / 10; v2 = v1 * Math.pow(d1 / d2, 2); } while (d1 === d2 || v2 > 15 || v2 < 0.1);
+      return number('A pipe changes from ' + d1 + ' mm bore to ' + d2 + ' mm bore. Liquid moves at ' + num(v1) + ' m/s in the ' + d1 + ' mm part. Find its speed in the ' + d2 + ' mm part.' + dpNote(2), v2, { dp: 2, unit: 'm/s', v: 'v2', g: { d1: d1, d2: d2, v1: v1 } },
+        ['A_1v_1 = A_2v_2, and the area goes with the bore squared, so v_2 = v_1 ' + TIMES + ' (d_1 ' + DIV + ' d_2)².', 'v_2 = ' + num(v1) + ' ' + TIMES + ' (' + d1 + ' ' + DIV + ' ' + d2 + ')² = ' + num(v1) + ' ' + TIMES + ' ' + num(Math.pow(d1 / d2, 2), 4) + ' = ' + num(v2, 2) + ' m/s.']);
+    }
+    var liq = R.pick([['water', 1000], ['seawater', 1025], ['fuel oil', 890], ['lubricating oil', 870]]);
+    do { d1 = R.pick(DS.slice(4)); d2 = R.pick(DS.slice(0, 8)); } while (d2 >= d1);
+    if (R.bool()) {
+      v1 = R.int(5, 30) / 10; A1 = area(d1); Q = A1 * v1;
+      return number('A pipe tapers from ' + d1 + ' mm bore to ' + d2 + ' mm bore. ' + liq[0].charAt(0).toUpperCase() + liq[0].slice(1) + ' (density ' + liq[1] + ' kg/m³) enters the wide end at ' + num(v1) + ' m/s. Find the mass flow, in kg/s.' + dpNote(2), liq[1] * Q, { dp: 2, unit: 'kg/s', v: 'mass', g: { rho: liq[1], d1: d1, v1: v1 } },
+        [aLine(d1, A1, 1), 'Q = A_1v_1 = ' + num(A1, 6) + ' ' + TIMES + ' ' + num(v1) + ' = ' + num(Q, 6) + ' m³/s. The same flow passes the narrow end.', 'Mass flow = ' + RHO + 'Q = ' + liq[1] + ' ' + TIMES + ' ' + num(Q, 6) + ' = ' + num(liq[1] * Q, 2) + ' kg/s.']);
+    }
+    var mf, A2;
+    do { mf = R.int(5, 400) / 10; A2 = area(d2); Q = mf / liq[1]; v2 = Q / A2; } while (v2 > 15 || v2 < 0.3);
+    return number('A pipe tapers from ' + d1 + ' mm bore to ' + d2 + ' mm bore and carries ' + num(mf) + ' kg/s of ' + liq[0] + ' (density ' + liq[1] + ' kg/m³). Find the speed at the narrow end.' + dpNote(2), v2, { dp: 2, unit: 'm/s', v: 'v-narrow', g: { rho: liq[1], d2: d2, mf: mf } },
+      ['Q = mass flow ' + DIV + ' ' + RHO + ' = ' + num(mf) + ' ' + DIV + ' ' + liq[1] + ' = ' + num(Q, 6) + ' m³/s.', aLine(d2, A2, 2), 'v_2 = Q ' + DIV + ' A_2 = ' + num(Q, 6) + ' ' + DIV + ' ' + num(A2, 6) + ' = ' + num(v2, 2) + ' m/s.']);
+  });
+  // Lesson 8: heat and gases.
+  skill('me-mech', 'me-expand', 'Linear expansion', { calc: true, hint: formula('change in length = ' + String.fromCharCode(945) + ' ' + TIMES + ' length ' + TIMES + ' change in temperature') }, function (L, R) {
+    var AL = String.fromCharCode(945), MAT = [['steel', 12], ['copper', 17], ['brass', 19], ['aluminium', 23]], m = R.pick(MAT), a = m[1] * 1e-6;
+    var al = ' Take ' + AL + ' = ' + m[1] + ' ' + TIMES + ' 10^{' + MINUS + '6} per ' + DEG + 'C.', len, dT, dl;
+    if (L === 1) {
+      len = R.int(1, 40) / 2; dT = R.int(2, 16) * 5; dl = a * len * 1000 * dT;
+      return number('A ' + m[0] + ' pipe ' + num(len) + ' m long warms by ' + dT + ' ' + DEG + 'C. How much longer does it get, in mm?' + al + dpNote(3), dl, { dp: 3, unit: 'mm', v: 'dl', g: { a: m[1], len: len * 1000, dT: dT } },
+        ['Change in length = ' + AL + 'L' + String.fromCharCode(916) + 'T = ' + num(a, 7) + ' ' + TIMES + ' ' + num(len * 1000) + ' ' + TIMES + ' ' + dT + ' = ' + num(dl, 3) + ' mm.']);
+    }
+    if (L === 2) {
+      len = R.int(4, 60) * 50; var T1 = R.int(10, 25), up = R.bool(), T2 = up ? T1 + R.int(4, 30) * 5 : T1 - R.int(2, 8) * 5;
+      dT = T2 - T1; dl = a * len * dT;
+      return number('A ' + m[0] + ' bar is ' + len + ' mm long at ' + T1 + ' ' + DEG + 'C. Find its length at ' + num(T2) + ' ' + DEG + 'C, in mm.' + al + dpNote(2), len + dl, { dp: 2, unit: 'mm', v: 'new', g: { a: m[1], len: len, dT: dT } },
+        [String.fromCharCode(916) + 'T = ' + num(T2) + ' ' + MINUS + ' ' + T1 + ' = ' + num(dT) + ' ' + DEG + 'C.', 'Change = ' + num(a, 7) + ' ' + TIMES + ' ' + len + ' ' + TIMES + ' ' + br(dT) + ' = ' + num(dl, 4) + ' mm.',
+          'New length = ' + len + ' + ' + br(dl, 4) + ' = ' + num(len + dl, 2) + ' mm.']);
+    }
+    var d, gap, T0, rise;
+    do { d = R.int(4, 40) * 5; gap = R.int(5, 40) / 100; T0 = R.int(15, 22); rise = gap / (a * d); } while (rise < 30 || rise > 350);
+    return number('A ' + m[0] + ' ring has a bore of ' + d + ' mm at ' + T0 + ' ' + DEG + 'C. To slide it over a shaft, the bore must grow by ' + num(gap) + ' mm. To what temperature must it be heated?' + al + dpNote(1), T0 + rise, { dp: 1, unit: DEG + 'C', v: 'fit', g: { a: m[1], d: d, gap: gap, T0: T0 } },
+      ['Rise needed: ' + String.fromCharCode(916) + 'T = change ' + DIV + ' (' + AL + 'L) = ' + num(gap) + ' ' + DIV + ' (' + num(a, 7) + ' ' + TIMES + ' ' + d + ') = ' + num(rise, 2) + ' ' + DEG + 'C.', 'Heat it to ' + T0 + ' + ' + num(rise, 2) + ' = ' + num(T0 + rise, 1) + ' ' + DEG + 'C.']);
+  });
+  skill('me-mech', 'me-heat', 'Heat to warm and to melt', { calc: true, hint: formula('Q = mc' + String.fromCharCode(916) + 'T to warm.  Q = mL to melt, at a steady temperature') }, function (L, R) {
+    var DT = String.fromCharCode(916), m, Q;
+    if (L === 1) {
+      var mat = R.pick([['water', 4.19], ['steel', 0.48], ['aluminium', 0.9], ['copper', 0.39]]), T1 = R.int(10, 25), T2 = T1 + R.int(2, 15) * 5;
+      m = R.int(1, 40) / 2; Q = m * mat[1] * (T2 - T1);
+      return number('Find the heat needed to warm ' + num(m) + ' kg of ' + mat[0] + ' from ' + T1 + ' ' + DEG + 'C to ' + T2 + ' ' + DEG + 'C. Take c = ' + num(mat[1]) + ' kJ/kg K.' + dpNote(1), Q, { dp: 1, unit: 'kJ', v: 'warm', g: { m: m, c: mat[1], dT: T2 - T1 } },
+        [DT + 'T = ' + T2 + ' ' + MINUS + ' ' + T1 + ' = ' + (T2 - T1) + ' K.', 'Q = mc' + DT + 'T = ' + num(m) + ' ' + TIMES + ' ' + num(mat[1]) + ' ' + TIMES + ' ' + (T2 - T1) + ' = ' + num(Q, 1) + ' kJ.']);
+    }
+    var consts = ' Take the latent heat of ice as 335 kJ/kg and c = 4.19 kJ/kg K for water' + (L === 3 ? ' and 2.1 kJ/kg K for ice.' : '.');
+    m = R.int(5, 50) / 10;
+    var T = R.int(2, 16) * 5, melt = m * 335, warm = m * 4.19 * T;
+    if (L === 2) {
+      Q = melt + warm;
+      return number('Find the heat needed to turn ' + num(m) + ' kg of ice at 0 ' + DEG + 'C into water at ' + T + ' ' + DEG + 'C, in kJ.' + consts + dpNote(1), Q, { dp: 1, unit: 'kJ', v: 'melt', g: { m: m, T: T, T0: 0 } },
+        ['Melt it at 0 ' + DEG + 'C: mL = ' + num(m) + ' ' + TIMES + ' 335 = ' + num(melt, 1) + ' kJ.', 'Warm the water: mc' + DT + 'T = ' + num(m) + ' ' + TIMES + ' 4.19 ' + TIMES + ' ' + T + ' = ' + num(warm, 2) + ' kJ.', 'Total: ' + num(Q, 1) + ' kJ.']);
+    }
+    var t0 = R.int(2, 25), ice = m * 2.1 * t0;
+    Q = (ice + melt + warm) / 1000;
+    return number('Find the heat needed to turn ' + num(m) + ' kg of ice at ' + MINUS + t0 + ' ' + DEG + 'C into water at ' + T + ' ' + DEG + 'C, in MJ.' + consts + dpNote(3), Q, { dp: 3, unit: 'MJ', v: 'full', g: { m: m, T: T, T0: -t0 } },
+      ['Warm the ice to 0 ' + DEG + 'C: ' + num(m) + ' ' + TIMES + ' 2.1 ' + TIMES + ' ' + t0 + ' = ' + num(ice, 2) + ' kJ.', 'Melt it: ' + num(m) + ' ' + TIMES + ' 335 = ' + num(melt, 1) + ' kJ.',
+        'Warm the water: ' + num(m) + ' ' + TIMES + ' 4.19 ' + TIMES + ' ' + T + ' = ' + num(warm, 2) + ' kJ.', 'Total: ' + num(ice + melt + warm, 2) + ' kJ = ' + num(Q, 3) + ' MJ.']);
+  });
+  skill('me-mech', 'me-gaslaws', 'Boyle\'s and Charles\' laws', { calc: true, hint: formula('p_1V_1 ' + DIV + ' T_1 = p_2V_2 ' + DIV + ' T_2, with T in kelvin: K = ' + DEG + 'C + 273') }, function (L, R) {
+    var p1, p2, V1, V2, T1, T2, K1, K2;
+    if (L === 1) {
+      p1 = R.int(10, 40) / 10; V1 = R.int(4, 60) * 5;
+      if (R.bool()) {
+        p2 = p1 + R.int(5, 60) / 10; V2 = p1 * V1 / p2;
+        return number('Air in a cylinder is squeezed slowly, at a steady temperature, from ' + num(p1) + ' bar and ' + V1 + ' L to ' + num(p2) + ' bar. Find its new volume, in litres.' + dpNote(1), V2, { dp: 1, unit: 'L', v: 'V2', g: { p1: p1, V1: V1, p2: p2 } },
+          ['Boyle: p_1V_1 = p_2V_2, so V_2 = ' + num(p1) + ' ' + TIMES + ' ' + V1 + ' ' + DIV + ' ' + num(p2) + ' = ' + num(V2, 1) + ' L.']);
+      }
+      V2 = Math.round(V1 * R.int(20, 80) / 100);
+      if (V2 < 1) V2 = 1;
+      p2 = p1 * V1 / V2;
+      return number('Air in a cylinder is squeezed slowly, at a steady temperature, from ' + V1 + ' L at ' + num(p1) + ' bar to ' + V2 + ' L. Find its new pressure, in bar.' + dpNote(2), p2, { dp: 2, unit: 'bar', v: 'p2', g: { p1: p1, V1: V1, V2: V2 } },
+        ['Boyle: p_1V_1 = p_2V_2, so p_2 = ' + num(p1) + ' ' + TIMES + ' ' + V1 + ' ' + DIV + ' ' + V2 + ' = ' + num(p2, 2) + ' bar.']);
+    }
+    if (L === 2) {
+      V1 = R.int(4, 60) * 5; T1 = R.int(5, 30); K1 = T1 + 273;
+      if (R.bool()) {
+        T2 = T1 + R.int(2, 30) * 5; K2 = T2 + 273; V2 = V1 * K2 / K1;
+        return number(V1 + ' L of gas at ' + T1 + ' ' + DEG + 'C is heated to ' + T2 + ' ' + DEG + 'C at a steady pressure. Find its new volume, in litres.' + dpNote(1), V2, { dp: 1, unit: 'L', v: 'V2', g: { V1: V1, T1: T1, T2: T2 } },
+          ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K and ' + T2 + ' + 273 = ' + K2 + ' K.', 'Charles: V ' + DIV + ' T stays the same, so V_2 = ' + V1 + ' ' + TIMES + ' ' + K2 + ' ' + DIV + ' ' + K1 + ' = ' + num(V2, 1) + ' L.']);
+      }
+      V2 = V1 + R.int(1, 30) * 5; K2 = K1 * V2 / V1; T2 = K2 - 273;
+      return number(V1 + ' L of gas at ' + T1 + ' ' + DEG + 'C is heated at a steady pressure until it fills ' + V2 + ' L. Find its new temperature, in ' + DEG + 'C.' + dpNote(1), T2, { dp: 1, unit: DEG + 'C', v: 'T2', g: { V1: V1, T1: T1, V2: V2 } },
+        ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K.', 'Charles: T_2 = ' + K1 + ' ' + TIMES + ' ' + V2 + ' ' + DIV + ' ' + V1 + ' = ' + num(K2, 2) + ' K.', 'Back to ' + DEG + 'C: ' + num(K2, 2) + ' ' + MINUS + ' 273 = ' + num(T2, 1) + ' ' + DEG + 'C.']);
+    }
+    p1 = R.int(10, 30) / 10; V1 = R.int(10, 80) / 100; T1 = R.int(10, 30); K1 = T1 + 273;
+    var say = 'A gas at ' + num(p1) + ' bar fills ' + num(V1) + ' m³ at ' + T1 + ' ' + DEG + 'C.';
+    if (R.bool()) {
+      V2 = Math.round(V1 * R.int(15, 60)) / 100; T2 = R.int(4, 40) * 5; K2 = T2 + 273; p2 = p1 * V1 * K2 / (K1 * V2);
+      return number(say + ' It is squeezed to ' + num(V2) + ' m³ and heated to ' + T2 + ' ' + DEG + 'C. Find its new pressure, in bar.' + dpNote(2), p2, { dp: 2, unit: 'bar', v: 'p2', g: { p1: p1, V1: V1, T1: T1, V2: V2, T2: T2 } },
+        ['In kelvin: ' + K1 + ' K and ' + K2 + ' K.', 'p_2 = p_1V_1T_2 ' + DIV + ' (T_1V_2) = ' + num(p1) + ' ' + TIMES + ' ' + num(V1) + ' ' + TIMES + ' ' + K2 + ' ' + DIV + ' (' + K1 + ' ' + TIMES + ' ' + num(V2) + ') = ' + num(p2, 2) + ' bar.']);
+    }
+    do { V2 = Math.round(V1 * R.int(15, 60)) / 100; p2 = R.int(20, 120) / 10; K2 = p2 * V2 * K1 / (p1 * V1); } while (V2 <= 0 || K2 < 300 || K2 > 800);
+    T2 = K2 - 273;
+    return number(say + ' It is squeezed to ' + num(V2) + ' m³, and its pressure rises to ' + num(p2) + ' bar. Find its new temperature, in ' + DEG + 'C.' + dpNote(1), T2, { dp: 1, unit: DEG + 'C', v: 'T2', g: { p1: p1, V1: V1, T1: T1, V2: V2, p2: p2 } },
+      ['In kelvin: ' + T1 + ' + 273 = ' + K1 + ' K.', 'T_2 = T_1p_2V_2 ' + DIV + ' (p_1V_1) = ' + K1 + ' ' + TIMES + ' ' + num(p2) + ' ' + TIMES + ' ' + num(V2) + ' ' + DIV + ' (' + num(p1) + ' ' + TIMES + ' ' + num(V1) + ') = ' + num(K2, 2) + ' K.',
+        'Back to ' + DEG + 'C: ' + num(K2, 2) + ' ' + MINUS + ' 273 = ' + num(T2, 1) + ' ' + DEG + 'C.']);
+  });
+  skill('me-mech', 'me-gas-eq', 'The characteristic gas equation', { calc: true, hint: formula('pV = mRT, with p in Pa and T in kelvin.  R = c_p ' + MINUS + ' c_v') }, function (L, R) {
+    var p, V, T, K, m, Rg = 287, air = ' Take R = 287 J/kg K for air.';
+    if (L === 1) {
+      p = R.int(10, 150) * 10; V = R.int(5, 200) / 100; K = R.int(280, 400); m = p * 1000 * V / (Rg * K);
+      return number('A receiver holds ' + num(V) + ' m³ of air at ' + p + ' kPa and ' + K + ' K. Find the mass of air in it, in kg.' + air + dpNote(3), m, { dp: 3, unit: 'kg', v: 'm', g: { p: p, V: V, K: K, R: Rg } },
+        ['m = pV ' + DIV + ' RT = ' + (p * 1000) + ' ' + TIMES + ' ' + num(V) + ' ' + DIV + ' (287 ' + TIMES + ' ' + K + ') = ' + num(m, 3) + ' kg, with p in Pa.']);
+    }
+    if (L === 2) {
+      p = R.int(10, 150) * 10; T = R.int(5, 80); K = T + 273;
+      if (R.bool()) {
+        V = R.int(5, 200) / 100; m = p * 1000 * V / (Rg * K);
+        return number('A receiver holds ' + num(V) + ' m³ of air at ' + p + ' kPa and ' + T + ' ' + DEG + 'C. Find the mass of air in it, in kg.' + air + dpNote(3), m, { dp: 3, unit: 'kg', v: 'm', g: { p: p, V: V, K: K, R: Rg } },
+          ['T = ' + T + ' + 273 = ' + K + ' K.', 'm = pV ' + DIV + ' RT = ' + (p * 1000) + ' ' + TIMES + ' ' + num(V) + ' ' + DIV + ' (287 ' + TIMES + ' ' + K + ') = ' + num(m, 3) + ' kg.']);
+      }
+      m = R.int(5, 200) / 10; V = m * Rg * K / (p * 1000);
+      return number('What volume does ' + num(m) + ' kg of air take up at ' + p + ' kPa and ' + T + ' ' + DEG + 'C, in m³?' + air + dpNote(3), V, { dp: 3, unit: 'm³', v: 'V', g: { p: p, m: m, K: K, R: Rg } },
+        ['T = ' + T + ' + 273 = ' + K + ' K.', 'V = mRT ' + DIV + ' p = ' + num(m) + ' ' + TIMES + ' 287 ' + TIMES + ' ' + K + ' ' + DIV + ' ' + (p * 1000) + ' = ' + num(V, 3) + ' m³.']);
+    }
+    T = R.int(5, 80); K = T + 273;
+    if (R.bool()) {
+      V = R.int(5, 200) / 100; do { m = R.int(5, 300) / 10; p = m * Rg * K / V / 1e5; } while (p < 1 || p > 40);
+      return number('A compressed-air receiver of ' + num(V) + ' m³ holds ' + num(m) + ' kg of air at ' + T + ' ' + DEG + 'C. Find the pressure in it, in bar.' + air + dpNote(2), p, { dp: 2, unit: 'bar', v: 'p', g: { m: m, V: V, K: K, R: Rg } },
+        ['T = ' + T + ' + 273 = ' + K + ' K.', 'p = mRT ' + DIV + ' V = ' + num(m) + ' ' + TIMES + ' 287 ' + TIMES + ' ' + K + ' ' + DIV + ' ' + num(V) + ' = ' + num(p * 1e5, 0) + ' Pa.', 'Divide by 100 000: ' + num(p, 2) + ' bar.']);
+    }
+    var gas = R.pick([['air', 1.005, 0.718], ['nitrogen', 1.04, 0.743], ['oxygen', 0.918, 0.658], ['carbon dioxide', 0.846, 0.657]]), Rgas = Math.round((gas[1] - gas[2]) * 1000);
+    p = R.int(10, 150) * 10; V = R.int(5, 200) / 100; m = p * 1000 * V / (Rgas * K);
+    return number('A cylinder of ' + num(V) + ' m³ holds ' + gas[0] + ' at ' + p + ' kPa and ' + T + ' ' + DEG + 'C. For ' + gas[0] + ', c_p = ' + num(gas[1]) + ' kJ/kg K and c_v = ' + num(gas[2]) + ' kJ/kg K. Find the mass of gas, in kg.' + dpNote(3), m, { dp: 3, unit: 'kg', v: 'cpcv', g: { p: p, V: V, K: K, R: Rgas } },
+      ['R = c_p ' + MINUS + ' c_v = ' + num(gas[1]) + ' ' + MINUS + ' ' + num(gas[2]) + ' = ' + num(Rgas / 1000) + ' kJ/kg K = ' + Rgas + ' J/kg K.', 'T = ' + T + ' + 273 = ' + K + ' K.',
+        'm = pV ' + DIV + ' RT = ' + (p * 1000) + ' ' + TIMES + ' ' + num(V) + ' ' + DIV + ' (' + Rgas + ' ' + TIMES + ' ' + K + ') = ' + num(m, 3) + ' kg.']);
+  });
+  skill('me-mech', 'me-held', 'Stress in a rod held as it cools', { calc: true, hint: formula(String.fromCharCode(963) + ' = E' + String.fromCharCode(945) + String.fromCharCode(916) + 'T.  force = ' + String.fromCharCode(963) + ' ' + TIMES + ' A') }, function (L, R) {
+    var SG = String.fromCharCode(963), AL = String.fromCharCode(945), DT = String.fromCharCode(916);
+    var MAT = [['steel', 200, 12], ['steel', 210, 12], ['copper', 120, 17], ['aluminium alloy', 70, 23], ['brass', 100, 19]], m, dT, s, T1, T2;
+    var take = function () { return ' Take E = ' + m[1] + ' GPa and ' + AL + ' = ' + m[2] + ' ' + TIMES + ' 10^{' + MINUS + '6} per ' + DEG + 'C.'; };
+    var sLine = function (dp) { return SG + ' = E' + AL + DT + 'T = ' + grouped(String(m[1] * 1000)) + ' ' + TIMES + ' ' + num(m[2] * 1e-6, 7) + ' ' + TIMES + ' ' + dT + ' = ' + num(s, dp || 2) + ' MPa, with E in MPa.'; };
+    do {
+      m = R.pick(MAT); T1 = R.int(6, 40) * 5; T2 = R.int(0, 5) * 5; dT = T1 - T2; s = m[1] * 1000 * m[2] * 1e-6 * dT;
+    } while (dT < 20 || s > (m[1] < 150 ? 120 : 240));
+    if (L === 1) return number('A ' + m[0] + ' rod is held so that it cannot shorten while it cools by ' + dT + ' ' + DEG + 'C. Find the stress locked into it, in MPa.' + take() + dpNote(1), s, { dp: 1, unit: 'MPa', v: 's', g: { E: m[1], a: m[2], dT: dT } }, [sLine(1)]);
+    var said = 'A ' + m[0] + ' tie rod is fixed between two walls at ' + T1 + ' ' + DEG + 'C and then cools to ' + T2 + ' ' + DEG + 'C, held so that it cannot shorten.';
+    if (L === 2) return number(said + ' Find the stress locked into it, in MPa.' + take() + dpNote(1), s, { dp: 1, unit: 'MPa', v: 's', g: { E: m[1], a: m[2], dT: dT } },
+      [DT + 'T = ' + T1 + ' ' + MINUS + ' ' + T2 + ' = ' + dT + ' ' + DEG + 'C.', sLine(1)]);
+    var d = R.int(8, 40), A = Math.PI * d * d / 4, F = s * A / 1000;
+    return number(said + ' It is ' + d + ' mm across. Find the pull in it, in kN.' + take() + dpNote(1), F, { dp: 1, unit: 'kN', v: 'F', g: { E: m[1], a: m[2], dT: dT, d: d } },
+      [DT + 'T = ' + T1 + ' ' + MINUS + ' ' + T2 + ' = ' + dT + ' ' + DEG + 'C.', sLine(), 'A = ' + PI + ' ' + TIMES + ' ' + d + '² ' + DIV + ' 4 = ' + num(A, 2) + ' mm².', 'F = ' + SG + 'A = ' + num(s, 2) + ' ' + TIMES + ' ' + num(A, 2) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
+  });
+  // ---------- the menu ----------
+  var GROUPS = [['fractions', 'Fractions'], ['negative-numbers', 'Negative numbers'], ['percentages', 'Percentages'], ['powers-and-roots', 'Powers and roots'],
+    ['algebra', 'Algebra'], ['equations', 'Equations and graphs'], ['trigonometry', 'Trigonometry'], ['circuits', 'Circuits'], ['ac', 'AC and three-phase'], ['me-mech', 'Mechanical principles']];
+  var SKILL = {};
+  SK.forEach(function (s) { SKILL[s.id] = s; });
+  function pub(s) { return { id: s.id, name: s.name, group: s.group, calc: s.calc, keys: s.keys.slice(), hint: s.hint ? { label: s.hint.label, text: s.hint.text } : null }; }
+  var groups = GROUPS.map(function (g) { return { id: g[0], title: g[1], skills: SK.filter(function (s) { return s.group === g[0]; }).map(pub) }; });
+  // Sets of topics: every skill by its topic, and Ready for calculus (Dan, 4 Dec: "build it with five
+  // topics"), the groundwork calculus is built on, drawn from the same skills.
+  var CALCULUS = [
+    ['c-number', 'Fractions and negative numbers', ['frac-simplify', 'frac-add', 'frac-sub', 'frac-mul', 'frac-div', 'neg-sub', 'neg-mul', 'neg-div', 'neg-order']],
+    ['c-powers', 'Powers', ['pow-laws', 'pow-eval', 'pow-roots', 'pow-x']],
+    ['c-algebra', 'Algebra', ['alg-expand', 'alg-factor', 'alg-quad', 'eq-quad', 'eq-rearr']],
+    ['c-gradient', 'Gradient and functions', ['fn-eval', 'line-grad', 'fn-slope']],
+    ['c-trig', 'Trigonometry', ['trig-pyth', 'trig-side', 'trig-angle', 'trig-rad', 'trig-unit', 'trig-wave']],
+  ];
+  var sets = [
+    { id: 'all', title: 'All topics', groups: groups },
+    { id: 'calculus', title: 'Ready for calculus', groups: CALCULUS.map(function (g) { return { id: g[0], title: g[1], skills: g[2].map(function (id) { return pub(SKILL[id]); }) }; }) },
+  ];
+  function setOf(id) { return sets.filter(function (x) { return x.id === id; })[0] || null; }
+
+  function make(id, level, rand) {
+    var s = SKILL[id];
+    if (!s) return null;
+    var L = Math.min(3, Math.max(1, Math.round(Number(level)) || 1));
+    var p = s.make(L, dice(rand || Math.random));
+    p.skill = s.id; p.level = L;
+    return p;
+  }
+
+  // A topic with seven skills ticked comes up no more often than one with two: the topic is drawn
+  // first, then one of its ticked skills.
+  function pick(ids, last, rand, setId) {
+    rand = rand || Math.random;
+    var home = {}, seen = {}, by = {}, order = [], n = 0;
+    (setOf(setId) || sets[0]).groups.forEach(function (g) { g.skills.forEach(function (s) { home[s.id] = g.id; }); });
+    (Array.isArray(ids) ? ids : []).forEach(function (id) {
+      var grp = home[id];
+      if (!grp || seen[id]) return;
+      seen[id] = true; n++;
+      if (!by[grp]) { by[grp] = []; order.push(grp); }
+      by[grp].push(id);
+    });
+    if (!n) return null;
+    if (n > 1 && seen[last]) {
+      var g = home[last];
+      by[g] = by[g].filter(function (id) { return id !== last; });
+      if (!by[g].length) order = order.filter(function (x) { return x !== g; });
+    }
+    var list = by[order[Math.floor(rand() * order.length)]];
+    return list[Math.floor(rand() * list.length)];
+  }
+
+  // ---------- checking an answer ----------
+  function readFraction(text) {
+    var s = String(text == null ? '' : text).replace(/[−\u2012\u2013\u2014]/g, '-').replace(/[\u00a0\u202f]/g, ' ').replace(/[\u2044\u2215]/g, '/').trim();
+    if (!s) return { empty: true };
+    var m;
+    if ((m = /^([+-]?)\s*(\d+)\s*\/\s*(\d+)$/.exec(s))) return Number(m[3]) === 0 ? { unreadable: true } : { n: (m[1] === '-' ? -1 : 1) * Number(m[2]), d: Number(m[3]), low: gcd(Number(m[2]), Number(m[3])) === 1 };
+    if ((m = /^([+-]?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(s))) {
+      var w = Number(m[2]), n = Number(m[3]), d = Number(m[4]);
+      return d === 0 ? { unreadable: true } : { n: (m[1] === '-' ? -1 : 1) * (w * d + n), d: d, low: n < d && gcd(n, d) === 1 };
+    }
+    if ((m = /^([+-]?)\s*(\d+)$/.exec(s))) return { n: (m[1] === '-' ? -1 : 1) * Number(m[2]), d: 1, low: true };
+    if (/^[+-]?\s*\d*[.,]\d+$/.test(s)) return { decimal: true };
+    return { unreadable: true };
+  }
+  function grade(text, p) {
+    if (!p) return { state: 'unreadable' };
+    if (p.kind === 'expr') {
+      if (!String(text == null ? '' : text).trim()) return { state: 'empty' };
+      var e = readExpr(text, p.vars);
+      if (e.bad || e.empty) return { state: 'unreadable' };
+      if (!psame(e.poly, p.poly)) return { state: 'wrong' };
+      // The right amount in another form: said, and not counted as a go.
+      if (p.form === 'expanded') {
+        var x = expandedForm(e.tree);
+        if (x === 'brackets') return { state: 'form', say: 'That is the same amount. Now multiply out the brackets.' };
+        if (x === 'collect') return { state: 'form', say: 'Right so far. Now collect the like terms.' };
+      }
+      if (p.form === 'factorised') {
+        var f = factorisedForm(e.tree, p.linear);
+        if (f === 'sum') return { state: 'form', say: p.linear ? 'That is the same amount. Now write it as two brackets.' : 'That is the same amount. Now take the common factor outside a bracket.' };
+        if (f === 'common') return { state: 'form', say: 'Right so far. A bracket still has a common factor to take out.' };
+        if (f === 'linear') return { state: 'form', say: 'Right so far. Now split the bracket into two.' };
+      }
+      return { state: 'right' };
+    }
+    if (p.kind === 'fraction') {
+      var r = readFraction(text);
+      if (r.empty) return { state: 'empty' };
+      if (r.decimal) return { state: 'decimal' };
+      if (r.unreadable) return { state: 'unreadable' };
+      if (r.n * p.frac.d !== p.frac.n * r.d) return { state: 'wrong' };
+      return { state: r.low ? 'right' : 'lowest' };
+    }
+    var g = U.cards.gradeTyped(text, { answer: p.key, loose: true });
+    return g.state === 'unreadable' ? { state: 'unreadable', unit: !!g.unit } : g.prefix ? { state: 'wrong', prefix: true } : { state: g.state };
+  }
+
+  U.drill = { groups: groups, LEVELS: LEVELS, skill: function (id) { return SKILL[id] ? pub(SKILL[id]) : null; }, make: make, pick: pick, grade: grade, rng: rng, readFraction: readFraction, readExpr: readExpr, sets: sets };
+})();

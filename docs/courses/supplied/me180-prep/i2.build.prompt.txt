@@ -1,0 +1,477 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Ready for ME180
+Idea: Trigonometry, circles and solids (Work in degrees and radians, solve any triangle with sine, cosine and the sine and cosine rules, and find arc lengths, areas and volumes.)
+Kind: skill
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the arc growing by one radius for each radian, and the tip's height and width tracing the sine and cosine waves, when you turn the arrow round the circle.
+Title (the app shows it above the frame, so do not repeat it): Trigonometry on real questions
+The rule (the app shows it just above the frame, under "What you're looking at"): Fourteen short screens. Each method gets two. The first shows it. The next gives you a real question to work on paper, and you type the answer. The last two screens mix the methods. On a typed screen, the readouts show ? until you check.
+
+Screen 1 is the main picture. An arrow 75 mm long turns about the centre of a circle. Its angle slider turns it from 0° to 360°. The tip sweeps an arc. Three readouts give the angle in degrees, the angle in radians and the arc length s. On a phone the three readouts wrap onto two rows. Near 57° the arc is as long as the arrow. That angle is one radian. Beside the circle, the tip's height traces a sine wave and its width traces a cosine wave. A switch adds tan, which is height over width. Tan breaks at 90° and 270°. A line below turns 2.1 rad back into degrees: 2.1 × 180 ÷ π = 120.3°. Screen 2 asks you to type 42° in radians. Its hints point back to Trigonometry, lesson 5, for radians.
+
+Screen 3 shades a 1.2 rad sector of a 75 mm plate. Its arc is 75 × 1.2 = 90 mm. The sector is 1.2 ÷ 2π of the whole disc. So its area is ½r²θ. Screen 4 asks you to type that area in mm². Work it in degrees and the area comes out far bigger than the whole plate. One of the slips catches that.
+
+Screen 5 is a road wheel with a 300 mm rolling radius. Each turn lays one circumference, 1.885 m, on the road. A kilometre takes 530.5 turns. At 45 km/h, which is 12.5 m/s, the wheel turns 6.63 times a second. Screen 6 asks you to type its angular velocity in rad/s.
+
+Screen 7 drops a line from the arrow's tip to make a right-angled triangle. The hypotenuse is 8 m long, at 38°. The opposite side reads 8 sin 38° = 4.93 m. The adjacent side reads 8 cos 38° = 6.30 m. Working backwards, tan⁻¹(4.93 ÷ 6.30) gives the 38° back. Screen 8 is a triangle with an adjacent side of 90 m and an angle of 25°. You type the opposite side. If you swap the sides, a hint points back to Trigonometry, lesson 1.
+
+Screen 9 is a frame triangle. Its sides of 6 m and 3.5 m have 125° between them. The arrow at 125° points left of centre, so cos 125° = −0.574. The cosine rule gives a third side of 8.51 m. The sine rule then finds the angles, 19.7° and 35.3°. Screen 10 draws two phasors tip to tail, 80 V then 200 V. The angle between them at the join is 140°. You type the length of the resultant. If you take the cosine as positive, a hint points back to Trigonometry, lesson 3. A hint on the rules points to lesson 4.
+
+Screen 11 shows a bar 0.9 m × 60 mm × 15 mm and a shaft 400 mm long and 50 mm across. Volume is end area times length. The bar holds 8.10 × 10⁻⁴ m³ and the shaft 7.85 × 10⁻⁴ m³. The bar's surface is six rectangles, 0.137 m². The shaft's surface is its curved side, 0.0628 m², plus two end discs. That makes 0.0668 m² in all. Screen 12 is a ball bearing 30 mm across. You type its volume in mm³. If you use the diameter as the radius, a hint points back to Geometry fundamentals, lesson 6.
+
+Screen 13 is an isosceles frame with base angles of 40° and a height of 60 mm. You type a sloping side. Screen 14 returns to the phasors. You type the resultant's angle to the 80 V phasor.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The arrow turns only when you move it. So the waves are drawn against angle, not time. A real turning shaft brings in time through ω. The triangles and solids are exact shapes with sharp corners. A real bar has rounded edges, and a real shaft may be chamfered. So their true volumes are a touch smaller. The wheel's rolling radius is taken as fixed. A loaded tyre really flattens a little where it meets the road.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 13 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 14 (the stepper): 0 (control)
+- Arrow length, mm, screen 1: 75 (assumed)
+- Angle slider, degrees, 0 to 360 in steps of 1: 0 (control)
+- Angle where the arc equals the radius, degrees: 57.3 (constant, source [1])
+- Breaks in tan, degrees: 90 and 270 (computed)
+- Full turn, degrees: 360 (constant)
+- Half turn, degrees: 180 (constant)
+- 2.1 rad × 180 ÷ π, degrees, screen 1: 120.3 (computed)
+- Angle to convert, degrees, screen 2: 42 (assumed)
+- 42 × π ÷ 180, rad, screen 2: 0.733 (computed)
+- Slip: multiplied by 180 ÷ π, screen 2: 2406.4 (computed)
+- Slip: π left out, 42 ÷ 180, screen 2: 0.233 (computed)
+- Plate radius, mm, screen 3: 75 (assumed)
+- Sector angle, rad, screen 3: 1.2 (assumed)
+- Arc 75 × 1.2, mm, screen 3: 90 (computed)
+- Sector area ½ × 75² × 1.2, mm², screen 4: 3375 (computed)
+- Slip: the half left out, mm², screen 4: 6750 (computed)
+- Slip: r not squared, ½ × 75 × 1.2, screen 4: 45 (computed)
+- Slip: θ in degrees, 68.75°, mm², screen 4: 193373 (computed)
+- Rolling radius, mm, screen 5: 300 (assumed)
+- Circumference 2π × 0.3, m, screen 5: 1.885 (computed)
+- Turns per km, 1000 ÷ 1.885, screen 5: 530.5 (computed)
+- Road speed, km/h, screen 5: 45 (assumed)
+- Road speed 45000 ÷ 3600, m/s: 12.5 (computed)
+- Turns per second 12.5 ÷ 1.885, screen 5: 6.63 (computed)
+- ω = 2π × 6.63 or 12.5 ÷ 0.3, rad/s, screen 6: 41.7 (computed)
+- Slip: turns per second given, screen 6: 6.63 (computed)
+- Slip: km/h left in, 45 ÷ 0.3, screen 6: 150 (computed)
+- Slip: radius in mm, 12.5 ÷ 300, screen 6: 0.0417 (computed)
+- Hypotenuse, m, screen 7: 8 (assumed)
+- Angle, degrees, screen 7: 38 (assumed)
+- Opposite 8 sin 38°, m, screen 7: 4.93 (computed)
+- Adjacent 8 cos 38°, m, screen 7: 6.3 (computed)
+- Adjacent side, m, screen 8: 90 (assumed)
+- Angle, degrees, screen 8: 25 (assumed)
+- Opposite 90 tan 25°, m, screen 8: 42 (computed)
+- Slip: 90 ÷ tan 25°, sides swapped, m: 193 (computed)
+- Slip: 90 sin 25°, m: 38 (computed)
+- Slip: 90 cos 25°, m: 81.6 (computed)
+- Slip: calculator in radians, m: -12 (computed)
+- Frame sides, m, screen 9: 6 and 3.5 (assumed)
+- Angle between them, degrees, screen 9: 125 (assumed)
+- cos 125°: -0.574 (computed)
+- 36 + 12.25 − 42 cos 125°, m²: 72.34 (computed)
+- Third side, m, screen 9: 8.51 (computed)
+- Angle facing the 3.5 m side, degrees: 19.7 (computed)
+- Angle facing the 6 m side, degrees: 35.3 (computed)
+- Slip: cos 125° taken as positive, m: 4.92 (computed)
+- Phasors, V, screen 10: 80 and 200 (assumed)
+- Angle at the join, degrees, screen 10: 140 (assumed)
+- Resultant √(6400 + 40000 − 32000 cos 140°), V: 266.3 (computed)
+- Slip: cos 140° taken as positive, V: 147.9 (computed)
+- Slip: the two simply added, V: 280 (computed)
+- Slip: Pythagoras with no angle term, V: 215.4 (computed)
+- Bar, m × mm × mm, screen 11: 0.9 × 60 × 15 (assumed)
+- Bar volume, m³: 8.10 × 10⁻⁴ (computed)
+- Bar surface, m²: 0.137 (computed)
+- Shaft length and diameter, mm, screen 11: 400 and 50 (assumed)
+- Shaft volume π × 0.025² × 0.4, m³: 7.85 × 10⁻⁴ (computed)
+- Shaft curved side 2π × 0.025 × 0.4, m²: 0.0628 (computed)
+- Shaft whole surface, m²: 0.0668 (computed)
+- Slip: 50 mm taken as the radius, shaft volume, m³: 3.14 × 10⁻³ (computed)
+- Ball diameter, mm, screen 12: 30 (assumed)
+- Ball volume (4/3)π × 15³, mm³: 14137 (computed)
+- Slip: 30 mm taken as the radius, mm³: 113097 (computed)
+- Slip: surface area worked instead, mm²: 2827 (computed)
+- Slip: the 4/3 left out, mm³: 10603 (computed)
+- Frame base angles, degrees, screen 13: 40 (assumed)
+- Frame height, mm, screen 13: 60 (assumed)
+- Sloping side 60 ÷ sin 40°, mm: 93.3 (computed)
+- Slip: 60 sin 40°, mm: 38.6 (computed)
+- Slip: 60 ÷ cos 40°, mm: 78.3 (computed)
+- Slip: calculator in radians, mm: 80.5 (computed)
+- Resultant's angle to the 80 V phasor, degrees, screen 14: 28.9 (computed)
+- Slip: sine rule with the 80 V side, degrees: 11.1 (computed)
+- Slip: the angle given in radians: 0.504 (computed)
+- Slip: θ in degrees in s = rθ, plate arc, mm: 5157 (computed)
+- Slip: 8 sin 38 in radians mode, m: 2.37 (computed)
+- 1.2 rad × 180 ÷ π, degrees: 68.75 (computed)
+- Sine and cosine swing between, top and bottom: +1 and −1 (constant)
+- Third side if the angle were 90°, √48.25, m: 6.95 (computed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+An angle is a share of a full turn. A radian measures that share by the arc it sweeps. Turn an arrow of length r about the centre of a circle, and its tip runs along an arc. One radian is the angle whose arc is exactly one radius long. That is about 57.3°. A full turn sweeps the whole circumference, 2πr. That is 2π radii. So a full turn is 2π radians, and 180° is π radians. To change degrees to radians, multiply by π ÷ 180. To go back, multiply by 180 ÷ π. So 2.1 rad is 120.3°. Each radian of turn adds one radius of arc. So the arc is s = rθ. Cut a 75 mm plate to a 1.2 rad sector, and its arc is 75 × 1.2 = 90 mm. Put in 68.75° instead and you get about 5,160 mm. That is far longer than the plate's whole rim. A sector is the share θ ÷ 2π of the whole disc. So its area is θ ÷ 2π × πr². The π cancels and the 2 stays below, which leaves ½r²θ.
+
+A wheel that rolls without slipping moves one circumference along the road each turn. A 300 mm rolling radius lays down 2π × 0.3 = 1.885 m a turn. So a kilometre takes 530.5 turns. At 45 km/h the road passes at 12.5 m/s. So the wheel turns 12.5 ÷ 1.885 = 6.63 times a second. Each turn is 2π radians. So its angular velocity is ω = 2π × 6.63 = 41.7 rad/s. That is the step from turns per second to radians per second, ω = 2πf. And 2π × 0.3 is the circumference. So the same sum in one step is ω = v ÷ r.
+
+Drop a line from the arrow's tip to the ho…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] 5.1 Angles - Precalculus 2e | OpenStax (https://openstax.org/books/precalculus-2e/pages/5-1-angles): "A measure of 1 radian looks to be about 60°. Is that correct? Yes. It is approximately 57.3°."
+[2] 5.1 Angles - Precalculus 2e | OpenStax (https://openstax.org/books/precalculus-2e/pages/5-1-angles): "One radian is the measure of the central angle of a circle such that the length of the arc between the initial side and the terminal side is equal to the radius of the circle."
+[3] C Review of Pre-Calculus - Calculus Volume 3 | OpenStax (https://openstax.org/books/calculus-volume-3/pages/c-review-of-pre-calculus): "Below the figure is the formula for area, A = (1/2)r^2(theta), and sector length, s = r(theta) (theta in radians)."
+[4] Chapter Three: Sinusoidal Steady State Analysis (https://un.uobasrah.edu.iq/lectures/6906.pdf): "we obtain the common relationship between frequency and radian frequency, ω = 2πf"
+[5] C Review of Pre-Calculus - Calculus Volume 3 | OpenStax (https://openstax.org/books/calculus-volume-3/pages/c-review-of-pre-calculus): "Below the figure are the formulas for volume, V = (pi)(r^2)h, and surface area, S = 2(pi)rh."
+[6] C Review of Pre-Calculus - Calculus Volume 3 | OpenStax (https://openstax.org/books/calculus-volume-3/pages/c-review-of-pre-calculus): "Below the figure are the formulas for volume, V = (4/3)(pi)(r^3), and surface area, S = 4(pi)r^2."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

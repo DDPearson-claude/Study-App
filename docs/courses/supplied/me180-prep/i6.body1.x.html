@@ -1,0 +1,878 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .k-seg button { white-space: nowrap; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Labels carry a halo of the page colour, so a line passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .ttl { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }
+  .scene .nv { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  /* Graph: axes, grid, the speed line, the area under it (the distance) and the slope's legs. */
+  .scene .axis { stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .grid { stroke: var(--k-line); stroke-width: 1; stroke-dasharray: 3 4; }
+  .scene .tick { stroke: var(--k-strong); stroke-width: 1.2; }
+  .scene .vline { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linecap: round; }
+  .scene .vdot { fill: var(--k-accent2); }
+  .scene .area { fill: var(--k-fill1); }
+  .scene .keysw { stroke: var(--k-muted); stroke-width: 1; }
+  .scene .tri { fill: none; stroke: var(--k-amber-line); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+  /* Reference lines, sizes and angles. */
+  .scene .ref { fill: none; stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .scene .dim { fill: none; stroke: var(--k-accent); stroke-width: 1.3; }
+  .scene .arc { fill: none; stroke: var(--k-accent); stroke-width: 1.6; }
+  /* The ground, the road, the vehicles, the trolleys' rail and the forge. */
+  .scene .rail { fill: var(--k-strong); }
+  .scene .gnd { fill: var(--k-sunk); }
+  .scene .road { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }
+  .scene .body { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .scene .wheel { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .ghost { fill: none; stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .scene .anvil { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .steel { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.4; stroke-linejoin: round; }
+  .scene .die { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.2; }
+  /* Bars: the three forces (or energies) told apart by colour, keyed by the rows under the picture;
+     the work as a navy outline. */
+  .scene .b1 { fill: var(--k-cat1); stroke: var(--k-bg); stroke-width: 1; }
+  .scene .b2 { fill: var(--k-cat2); stroke: var(--k-bg); stroke-width: 1; }
+  .scene .b3 { fill: var(--k-cat3); stroke: var(--k-bg); stroke-width: 1; }
+  .scene .bout { fill: none; stroke: var(--k-accent2); stroke-width: 2; }
+  /* Arrows: a force (ink); the tractive effort, the inertia force and a total (navy, bold ink);
+     the three parts in their bar colours; a part square to the slope (muted, dashed); a speed (muted). */
+  .scene .a-ink { stroke: var(--k-ink); stroke-width: 2.4; } .scene .h-ink { fill: var(--k-ink); }
+  .scene .a-nv { stroke: var(--k-accent2); stroke-width: 3; } .scene .h-nv { fill: var(--k-accent2); }
+  .scene .a-c1 { stroke: var(--k-cat1); stroke-width: 2.8; } .scene .h-c1 { fill: var(--k-cat1); }
+  .scene .a-c2 { stroke: var(--k-cat2); stroke-width: 3; } .scene .h-c2 { fill: var(--k-cat2); }
+  .scene .a-c3 { stroke: var(--k-cat3); stroke-width: 2.8; } .scene .h-c3 { fill: var(--k-cat3); }
+  .scene .a-mut { stroke: var(--k-muted); stroke-width: 2.2; } .scene .h-mut { fill: var(--k-muted); }
+  .scene .a-dm { stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 5 4; } .scene .h-dm { fill: var(--k-muted); }
+  .scene .a-tot { stroke: var(--k-ink); stroke-width: 3.4; } .scene .h-tot { fill: var(--k-ink); }
+  /* The working under a picture, row by row; a swatch keys each part's colour. */
+  .ro { border-left: 3px solid var(--k-accent2); padding: 4px 0 4px 12px; }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .sw { display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: 8px; vertical-align: -0.05em; }
+  .ro .sw.c1 { background: var(--k-cat1); } .ro .sw.c2 { background: var(--k-cat2); } .ro .sw.c3 { background: var(--k-cat3); }
+  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">A 4570 kg vehicle's speed graph, two trolleys that collide, a 1150 kg car on a slope that tilts, and a drop forge.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 300" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div id="c-grad"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every mass, speed and slope is an example, with g = 9.81 m/s². Right counts as positive.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const calm = () => REDUCE || testing();
+  const FADE = 0.35, TWEEN = 0.6, D2R = Math.PI / 180;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  const sgn = (v, dp) => (v > 1e-9 ? '+' : '') + num(v, dp);
+  // Whole numbers over 9999 get a no-break space between thousands ("11 282").
+  const grp = (v) => { const s = String(Math.round(v)); return s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, NB) : s; };
+  const sl = (vals, hint) => vals.map((value) => ({ value, hint }));
+  // Sources the checks restate (the lesson's own).
+  const SRC = {
+    newton: 'https://openstax.org/books/physics/pages/4-3-newtons-second-law-of-motion',
+    mom: 'https://openstax.org/books/physics/pages/8-section-summary',
+    power: 'https://openstax.org/books/university-physics-volume-1/pages/7-4-power',
+  };
+
+  // ---------- the rules (pure) ----------
+  const G = 9.81, KMH = 3.6;
+  // The large vehicle: speeds turned into m/s, a = (v − u) ÷ t, F = ma, distance = average speed × t.
+  const VM = 4570, VU = 100 / KMH, VV = 190 / KMH, VT = 14.5;
+  const ACC = (VV - VU) / VT, FORCE = VM * ACC, DIST = (VU + VV) / 2 * VT;
+  // The trolleys, right counting as positive: momentum is mass times velocity, and the total is kept.
+  const MA = 120, UA = 7, MB = 175, UB = -4;
+  const PA = MA * UA, PB = MB * UB, PTOT = PA + PB, MJ = MA + MB, VJ = PTOT / MJ;
+  // The car on a slope of 1 in n along the road: tractive effort = ma + mg sin θ + friction.
+  const CM = 1150, CV = 125 / KMH, CT = 23, CF = 1200;
+  const CA = CV / CT, CS = CV / 2 * CT, CW = CM * G;
+  const GRADS = ['1 in 8', '1 in 7', '1 in 6', '1 in 5'], NS = [8, 7, 6, 5];
+  function nOf(g) { const k = GRADS.indexOf(String(g)); return k >= 0 ? NS[k] : 8; }
+  function climb(n) {
+    const sin = 1 / n, inert = CM * CA, wp = CW * sin, te = inert + wp + CF, work = te * CS;
+    return { n, sin, inert, wp, fr: CF, te, work, power: work / CT, ke: 0.5 * CM * CV * CV, h: CS * sin, pe: CM * G * CS * sin, fw: CF * CS };
+  }
+  const C8 = climb(8), C5 = climb(5);
+  // The second car: the distance is given, so its work is counted as energy.
+  const M2 = 1750, U2 = 40 / KMH, V2 = 120 / KMH, S2 = 500, N2 = 7, F2 = 800;
+  const A2 = (V2 * V2 - U2 * U2) / (2 * S2);
+  const KE2 = 0.5 * M2 * (V2 * V2 - U2 * U2), PE2 = M2 * G * S2 / N2, FW2 = F2 * S2, TE2 = (KE2 + PE2 + FW2) / S2;
+  // The drop forge: mgh = F × d.
+  const DM = 35, DH = 2, DD = 0.01, DE = DM * G * DH, DF = DE / DD;
+  const N = {
+    u: num(VU, 2), v: num(VV, 2), acc: num(ACC, 2), F: num(FORCE / 1000, 2), FN: grp(FORCE), D: num(DIST, 0),
+    pa: sgn(PA), pb: num(PB), pt: sgn(PTOT), vj: num(VJ, 3),
+    cv: num(CV, 2), ca: num(CA, 2), W: grp(CW), inert: grp(C8.inert), wp8: grp(C8.wp), wp5: grp(C5.wp),
+    te8: num(C8.te / 1000, 2), te8N: grp(C8.te), te5: num(C5.te / 1000, 2), cs: num(CS, 1),
+    w8: num(C8.work / 1e6, 2), w5: num(C5.work / 1e6, 2), p8: num(C8.power / 1000, 1), p5: num(C5.power / 1000, 1),
+    wJ: grp(Math.round(C8.work / 100) * 100), pW: grp(Math.round(C8.power / 10) * 10),
+    ke: num(C8.ke / 1000, 0), h: num(C8.h, 1), pe: num(C8.pe / 1000, 0), fw: num(C8.fw / 1000, 0),
+    te2: num(TE2 / 1000, 2), de: num(DE, 1), df: num(DF / 1000, 1), dfN: grp(DF),
+  };
+  const COS8 = Math.sqrt(1 - 1 / 64), TAN8 = Math.sin(Math.atan(1 / 8)), COS7 = Math.sqrt(1 - 1 / 49);
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const MOR = 'More in Mechanics and materials, in the lesson ';
+  const MN = MOR + 'Motion and Newton\'s laws.', WE = MOR + 'Work, energy and power.';
+  const TRIG = 'More in Trigonometry, in the lesson Finding angles, and splitting a force.';
+  const T8 = `Now tilt the road from 1 in 8 to 1 in 5. As it steepens, sin θ grows from 1/8 to 1/5. So the weight down the slope grows from ${N.wp8} N to ${N.wp5} N. The inertia force and friction stay the same. So the tractive effort grows with the bar. The car still covers ${N.cs} m in 23 s. *Work* is force times distance. *Power* is the rate of doing work, so average power is work ÷ time.`;
+  const STEPS = [
+    { show: true, id: 'vt', pic: 'graph', name: 'Speed and time', vb: 222, dur: 3.0, outs: ['rA', 'rS'],
+      text: `Work in metres and seconds. A kilometre is 1000 m and an hour is 3600 s, so divide km/h by 3.6. This vehicle speeds up from 100 km/h to 190 km/h in 14.5 s. That is ${N.u} m/s to ${N.v} m/s. The speed climbs in a straight line because the *acceleration* is steady. The slope of the line is the acceleration, the rise in speed over the time. The shaded area under it is the distance.` },
+    { kind: 'typed', id: 'acc', pic: 'graph', name: 'The acceleration', vb: 222, rdur: 1.0, outs: ['rA', 'rS'],
+      ans: 'acc', alabel: 'Acceleration', unit: 'm/s²', answer: +N.acc, decimals: 2, want: N.acc + ' m/s²', mark: N.acc,
+      slips: [].concat(
+        sl([90 / VT], 'That uses the speeds in km/h. Divide each by 3.6 first, to get m/s.'),
+        sl([VV / VT, 3.64], `That leaves out the starting speed. Use the rise in speed, ${N.v} − ${N.u} = 25 m/s.`),
+        sl([VT / 25], 'That is the time over the rise in speed, upside down. Divide the rise in speed by the time.')),
+      task: `The speed rises from ${N.u} m/s to ${N.v} m/s in 14.5 s. What is the acceleration, in m/s²?`,
+      hint: 'Acceleration is the rise in speed divided by the time. ' + MN,
+      why: `Acceleration is the change in speed each second. a = (v − u) ÷ t = (${N.v} − ${N.u}) ÷ 14.5 = 25 ÷ 14.5 = ${N.acc} m/s².` },
+    { show: true, id: 'inf', pic: 'force', name: 'The inertia force', vb: 196, dur: 3.6,
+      text: 'A force changes how a body moves. The overall force needed is mass times acceleration, F = ma. Now a trick that helps later. Count ma as a force pointing backwards, the *inertia force*. Draw it the same size as the driving force. Then the vehicle is in balance, and the two arrows cancel. You can treat it like a part held still.' },
+    { kind: 'typed', id: 'frc', pic: 'force', name: 'The force', vb: 196, rdur: 0.9,
+      ans: 'frc', alabel: 'Force', unit: 'kN', answer: +N.F, accept: [7.86], decimals: 2, want: N.F + ' kN', mark: N.F,
+      slips: [].concat(
+        sl([VM * 90 / VT / 1000, 28.4, VM * 6.21 / 1000], 'That uses the acceleration from km/h, 6.21 m/s². Turn the speeds into m/s first.'),
+        sl([VM * G / 1000, 44.8], 'That is the vehicle\'s weight, mg. The force that speeds it up is ma.'),
+        sl([7879, Math.round(FORCE * 10) / 10, 7880, 7860], 'That is the force in newtons. Divide by 1000 for kN.')),
+      task: `The 4570 kg vehicle speeds up at ${N.acc} m/s². What force does that take, in kN?`,
+      hint: 'Force is mass times acceleration, in newtons. Divide by 1000 for kN. ' + MN,
+      why: `F = ma = 4570 × 1.724 = ${N.FN} N, which is ${N.F} kN. Worked from a rounded 1.72, it comes to 7.86 kN, which also counts. The inertia force is the same size, pointing backwards.` },
+    { show: true, id: 'mom', pic: 'trolleys', name: 'Momentum', vb: 136, dur: 3.6,
+      text: `*Momentum* is mass times velocity. Velocity has a direction, so choose one way as positive. Here right counts as positive, so left takes a minus sign. The 120 kg trolley carries 120 × 7 = ${N.pa} kg m/s. The 175 kg trolley carries 175 × −4 = ${N.pb} kg m/s. They hit and join. Each pushes the other equally hard, for the same time. So the total, ${N.pt} kg m/s, stays the same.` },
+    { kind: 'typed', id: 'vj', pic: 'trolleys', name: 'Joined together', vb: 136, rdur: 2.3,
+      ans: 'vj', alabel: 'Velocity', unit: 'm/s', answer: +N.vj, accept: [0.47], decimals: 3, want: N.vj + ' m/s', mark: N.vj,
+      slips: [].concat(
+        sl([(PA - PB) / MJ], 'That counts both trolleys as moving right. The 175 kg one moves left, so its velocity is −4 m/s.'),
+        sl([PTOT / MA, 1.17], 'That divides by 120 kg only. Once joined, all 295 kg moves together.'),
+        sl([-VJ, -0.47], 'The total, +140 kg m/s, is positive. So the pair moves right, and its velocity is positive.')),
+      task: 'The trolleys join and move off as one. What is their velocity, in m/s? Right counts as positive.',
+      hint: 'The total momentum stays the same. Divide it by the joined mass. ' + MN,
+      why: `Before: ${N.pa} + (${N.pb}) = ${N.pt} kg m/s. That total stays the same. The joined mass is 120 + 175 = 295 kg. So v = 140 ÷ 295 = +${N.vj} m/s. It is positive, so the pair rolls slowly to the right.` },
+    { show: true, id: 'up', pic: 'slope', name: 'Up a slope', vb: 310, dur: 4.4, outs: ['tractive'],
+      text: `A car climbing a slope needs one force for three jobs. It must speed the car up, beat friction and lift it. On a slope of *1 in 8*, the road rises 1 m for every 8 m along it. So sin θ = 1/8. The weight, ${N.W} N, acts straight down. Its part along the slope, mg sin θ = ${N.wp8} N, pulls the car back. The *tractive effort*, the driving force at the wheels, must match the whole bar.` },
+    { kind: 'typed', id: 'te', pic: 'slope', name: 'Tractive effort', vb: 310, rdur: 0.9, outs: ['tractive'],
+      ans: 'te', alabel: 'Tractive effort', unit: 'kN', answer: +N.te8, decimals: 2, want: N.te8 + ' kN', mark: N.te8,
+      slips: [].concat(
+        sl([(C8.inert + CF) / 1000], `That leaves out the weight down the slope, mg sin θ = ${N.wp8} N.`),
+        sl([(C8.inert + CW * COS8 + CF) / 1000, 14.1], 'That uses cos θ. The part along the slope is mg sin θ, with sin θ = 1/8. ' + TRIG),
+        sl([(CM * 125 / CT + C8.wp + CF) / 1000], `That uses 125 km/h as it is. Divide by 3.6 first, for ${N.cv} m/s.`),
+        sl([(C8.inert + CW * TAN8 + CF) / 1000], 'That takes 1 in 8 as tan θ. The 8 m here runs along the road, so sin θ = 1/8.'),
+        sl([(C8.inert + C8.wp) / 1000], 'That leaves out friction, 1200 N.')),
+      task: 'The 1150 kg car speeds up from rest to 125 km/h in 23 s. It climbs the 1 in 8 slope against 1200 N of friction. What tractive effort does it need, in kN?',
+      hint: 'Add the inertia force ma, the weight part mg sin θ and friction, all in N. ' + MN,
+      why: `v = 125 ÷ 3.6 = ${N.cv} m/s, so a = ${N.cv} ÷ 23 = ${N.ca} m/s². The inertia force is ma = 1150 × ${N.ca} = ${N.inert} N. The weight down the slope is ${N.W} ÷ 8 = ${N.wp8} N. Add friction: ${N.inert} + ${N.wp8} + 1200 = ${N.te8N} N, which is ${N.te8} kN.` },
+    { show: true, id: 'tilt', pic: 'slope', live: true, name: 'Tilt the slope', vb: 310, dur: 3.2, outs: ['tractive', 'work', 'power'], say: true,
+      sched: [[0.6, '1 in 7'], [1.5, '1 in 6'], [2.4, '1 in 5']],
+      text: T8 + ' Tap each slope to compare.',
+      read: T8 + ` On 1 in 5, the tractive effort is ${N.te5} kN and the work ${N.w5} MJ.`,
+      still: { gradient: '1 in 5' } },
+    { kind: 'typed', id: 'pw', pic: 'slope', name: 'Average power', vb: 310, rdur: 0.6, outs: ['tractive', 'work', 'power'],
+      ans: 'pw', alabel: 'Average power', unit: 'kW', answer: +N.p8, accept: [75.7], decimals: 1, want: N.p8 + ' kW', mark: N.p8,
+      slips: [].concat(
+        sl([C8.te * CV / 1000, 151], `That is the tractive effort times the top speed, ${N.cv} m/s. The car averages half that, so use work ÷ time.`),
+        sl([C8.power / 1e6, 0.0755], 'That is the power in MW. Times it by 1000 for kW.')),
+      task: 'On the 1 in 8 slope, the tractive effort does its work in 23 s. What is the average power, in kW?',
+      hint: 'Power is work divided by time. Joules divided by seconds gives watts. ' + WE,
+      why: `The work is ${N.te8N} N × ${N.cs} m. Kept unrounded, that is ${N.wJ} J. Divided by 23 s, it is ${N.pW} W, or ${N.p8} kW. Worked from the rounded ${N.w8} MJ, it comes to 75.7 kW, which also counts. The car moves faster late in the run, so its power then is higher than this average.` },
+    { show: true, id: 'en', pic: 'energy', name: 'The energy route', vb: 300, dur: 4.3,
+      text: `The same work can be counted as energy. The tractive effort does three jobs. It gives the car kinetic energy, ½mv² = ${N.ke} kJ. It lifts the car ${N.cs} ÷ 8 = ${N.h} m, which stores mgh = ${N.pe} kJ of potential energy. It beats friction, 1200 × ${N.cs} = ${N.fw} kJ. The three add to ${N.w8} MJ, the same work. With the time given, use forces. With the distance given, energy skips the acceleration.` },
+    { kind: 'typed', id: 'te2', pic: 'car2', name: 'A second car', vb: 226, rdur: 1.4,
+      ans: 'te2', alabel: 'Tractive effort', unit: 'kN', answer: +N.te2, decimals: 2, want: N.te2 + ' kN', mark: N.te2,
+      slips: [].concat(
+        sl([(KE2 + FW2) / S2 / 1000], 'That leaves out the potential energy, mgh. The car rises 500 ÷ 7 = 71.4 m.'),
+        sl([(KE2 + PE2) / S2 / 1000], 'That leaves out the work against friction, 0.8 kN × 500 m.'),
+        sl([(0.5 * M2 * (V2 - U2) * (V2 - U2) + PE2 + FW2) / S2 / 1000], 'That squares the change in speed. The kinetic energy gained is ½m(v² − u²), not ½m(v − u)².'),
+        sl([(0.5 * M2 * (120 * 120 - 40 * 40) + PE2 + FW2) / S2 / 1000, 25.7], 'That uses the speeds in km/h. Divide them by 3.6 first.'),
+        sl([(M2 * A2 + M2 * G * COS7 + F2) / 1000, 19.5], 'That uses cos θ for the weight part. On 1 in 7, sin θ = 1/7. ' + TRIG)),
+      task: 'A 1750 kg car speeds up from 40 km/h to 120 km/h over 500 m. It climbs a 1 in 7 slope against 0.8 kN of friction. What tractive effort does it need, in kN?',
+      hint: 'The distance is given, so use energy. Add the kinetic energy gained, mgh and the work against friction, then divide by 500 m. ' + WE,
+      why: `The speeds are 11.11 m/s and 33.33 m/s. The kinetic energy gained is ½ × 1750 × (33.33² − 11.11²) = 864 kJ. The car rises 500 ÷ 7 = 71.4 m, so mgh = 1750 × 9.81 × 71.4 = 1226 kJ. Friction takes 800 × 500 = 400 kJ. The work is 864 + 1226 + 400 = 2490 kJ. Divided by 500 m, that is ${N.te2} kN.` },
+    { kind: 'typed', id: 'df', pic: 'forge', name: 'The drop forge', vb: 222, rdur: 2.0,
+      ans: 'df', alabel: 'Stamping force', unit: 'kN', answer: +N.df, accept: [69.0], decimals: 1, want: N.df + ' kN', mark: N.df,
+      slips: [].concat(
+        sl([DE / 0.1 / 1000], 'That takes 10 mm as 0.1 m. A millimetre is a thousandth of a metre, so 10 mm is 0.01 m.'),
+        sl([DE / 1000], `That is the energy, ${N.de} J, written in kJ. Divide the energy by the depth of the dent.`),
+        sl([DM * DH / DD / 1000], 'That leaves out g. The die\'s energy is m × g × h, with g = 9.81 m/s².')),
+      task: 'A 35 kg die falls 2 m onto a steel block and dents it 10 mm. All its potential energy goes into the dent. What is the average stamping force, in kN?',
+      hint: 'Set mgh equal to the force times the depth of the dent, in metres. ' + WE,
+      why: `The die's energy is mgh = 35 × 9.81 × 2 = ${N.de} J. It all goes into the dent, so F × 0.01 m = ${N.de} J. F = ${N.de} ÷ 0.01 = ${N.dfN} N, which is ${N.df} kN. Counting the last 10 mm of fall as well gives 69.0 kN, which also counts.` },
+    { kind: 'typed', id: 'dist', pic: 'graph', name: 'How far it goes', vb: 222, rdur: 1.6, outs: ['rA', 'rS'],
+      ans: 'dist', alabel: 'Distance', unit: 'm', answer: +N.D, decimals: 0, want: N.D + ' m', mark: N.D,
+      slips: [].concat(
+        sl([145 * VT], 'That uses the speeds in km/h, 145 × 14.5. Turn them into m/s first.'),
+        sl([(VU + VV) * VT], 'That adds the two speeds without halving them. The average speed is half their sum.'),
+        sl([VV * VT], 'That uses the final speed for the whole run. It started slower, so use the average speed.'),
+        sl([VU * VT], 'That uses the starting speed for the whole run. It sped up, so use the average speed.')),
+      task: `Back to the 4570 kg vehicle, speeding up from ${N.u} m/s to ${N.v} m/s in 14.5 s. How far does it travel, in m?`,
+      hint: 'Distance is the average speed times the time. With a steady acceleration, the average sits halfway between the two speeds. ' + MN,
+      why: `The average speed is (${N.u} + ${N.v}) ÷ 2 = 40.28 m/s. Over 14.5 s, that is 40.28 × 14.5 = ${N.D} m. It is the shaded area under the line.` },
+  ];
+  const FINISH = 'Turn speeds into m/s, find the acceleration, and F = ma gives the force. Momentum, mass times velocity, is kept when bodies collide. Tractive effort is the inertia force plus the weight down the slope plus friction. Work is force times distance, and power is work over time.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or null.
+  const blank = () => ({ res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity, SCHED = null;
+  // The slope as drawn (SV) eases toward the slope chosen (ST).
+  let SV = 1 / 8, ST = 1 / 8, TW = { from: 1 / 8, k: 1 };
+  const IX = (id) => STEPS.findIndex((d) => d.id === id);
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const gradCtl = K.choice({ id: 'gradient', label: 'Slope', options: GRADS, value: '1 in 8', into: '#c-grad' });
+  const RO = {
+    rA: K.readout({ id: 'rA', label: 'Acceleration', unit: 'm/s²', decimals: 2, into: '#outs' }),
+    rS: K.readout({ id: 'rS', label: 'Distance', unit: 'm', decimals: 0, into: '#outs' }),
+    tractive: K.readout({ id: 'tractive', label: 'Tractive effort', unit: 'kN', decimals: 2, into: '#outs' }),
+    work: K.readout({ id: 'work', label: 'Work done', unit: 'MJ', decimals: 2, into: '#outs' }),
+    power: K.readout({ id: 'power', label: 'Average power', unit: 'kW', decimals: 1, into: '#outs' }),
+  };
+  const roLast = {};
+  // The pure model: the slope -> the tractive effort (kN), its work (MJ) and the average power (kW).
+  K.model((p) => {
+    const c = climb(nOf(p.gradient));
+    return { tractive: c.te / 1000, work: c.work / 1e6, power: c.power / 1000 };
+  });
+
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (finished || d.show || solved(st)) return;
+    ANS[d.ans].check();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  function resetSlope(d) {
+    gradCtl.set('1 in 8', true); SV = ST = 1 / 8; TW = { from: SV, k: 1 };
+    SCHED = d && d.sched ? d.sched.map((e) => ({ t: e[0], v: e[1], done: false })) : null;
+  }
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    phase = 'open';
+    resetSlope(d);
+    play(d.dur);
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration, the slope easing to a new setting and the motion after
+  // an answer; with reduced motion (and while the self-test looks) everything opens finished.
+  const growing = () => TW.k < 1 || !near(SV, ST, 1e-12);
+  function settleAll() {
+    if (SCHED) { SCHED.forEach((e) => { if (!e.done) { e.done = true; gradCtl.set(e.v, true); ST = 1 / nOf(e.v); } }); SCHED = null; }
+    SV = ST; TW = { from: SV, k: 1 };
+    T = Infinity;
+  }
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    let busy = false, fired = false;
+    if (SCHED) {
+      SCHED.forEach((e) => { if (!e.done && T >= e.t) { e.done = true; gradCtl.set(e.v, true); ST = 1 / nOf(e.v); TW = { from: SV, k: 0 }; fired = true; } });
+      if (SCHED.every((e) => e.done)) SCHED = null; else busy = true;
+    }
+    if (TW.k < 1) { TW.k = Math.min(1, TW.k + dt / TWEEN); SV = K.lerp(TW.from, ST, K.ease(TW.k)); busy = true; }
+    if (fired) K.refresh(); else paint();
+    return busy || T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && (T !== Infinity || SCHED || growing())) K.refresh(); });
+  function play(dur) {
+    if (calm()) { anim.pause(); settleAll(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const bx = el(id);
+    bx.classList.remove('enter');
+    void bx.getBoundingClientRect();
+    bx.classList.add('enter');
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    lastStep = i; enter('stepbox'); phase = 'open'; anim.pause(); T = Infinity;
+    resetSlope(d.show ? d : null);
+    if (d.show && d.dur) play(d.dur);
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? 0.5 : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  // Eased travel from a to b seconds.
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function part(a, rise, draw) {
+    if (!(a > 0.001)) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const poly = (pts, cls) => pth('M' + pts.map((p) => r1(p[0]) + ' ' + r1(p[1])).join('L') + 'Z', cls);
+  function tx(x, y, s, cls, anchor) { return add(K.svg('text', { class: cls || 't', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s))); }
+  // An arrow: a shaft and a filled head with its tip at (x2, y2); c names its colour role.
+  function arrow(x1, y1, x2, y2, c) {
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 2) return 0;
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hl = Math.min(10, L * 0.7), hw = hl * 0.5, bx = x2 - ux * hl, by = y2 - uy * hl;
+    ln(x1, y1, x2 - ux * hl * 0.6, y2 - uy * hl * 0.6, 'a-' + c);
+    pth('M' + r1(x2) + ' ' + r1(y2) + 'L' + r1(bx - uy * hw) + ' ' + r1(by + ux * hw) + 'L' + r1(bx + uy * hw) + ' ' + r1(by - ux * hw) + 'Z', 'h-' + c);
+    return L;
+  }
+  // An arc about c from screen angle a0 to a1 (degrees, y down).
+  function arcAt(c, a0, a1, r) {
+    const p = (a) => [c[0] + r * Math.cos(a * D2R), c[1] + r * Math.sin(a * D2R)], s = p(a0), e = p(a1);
+    pth('M' + r1(s[0]) + ' ' + r1(s[1]) + 'A' + r + ' ' + r + ' 0 ' + (Math.abs(a1 - a0) > 180 ? 1 : 0) + ' ' + (a1 > a0 ? 1 : 0) + ' ' + r1(e[0]) + ' ' + r1(e[1]), 'arc');
+  }
+  const known = (id, d, c) => (d.id === id ? c.sv : solved(S[IX(id)]));
+
+  // ---------- screens 1, 2 and 14: the speed-time graph ----------
+  const GX0 = 52, GX1 = 322, GT = 48, GB = 192;
+  const gX = (t) => GX0 + t / 15 * (GX1 - GX0), gY = (v) => GB - v / 60 * (GB - GT);
+  function drawGraph(d, st, c) {
+    const live = !!d.show, run = c.run && !live;
+    pth('M52 18V7H63', 'tri'); tx(68, 17, 'slope: acceleration', 'mu', 'start');
+    box(206, 7, 11, 11, 'area keysw', 1); tx(222, 17, 'area: distance', 'mu', 'start');
+    tx(GX0 + 6, 38, 'speed (m/s)', 'mu', 'start');
+    [20, 40].forEach((v) => ln(GX0, gY(v), GX1, gY(v), 'grid'));
+    [0, 20, 40, 60].forEach((v) => tx(GX0 - 7, gY(v) + 4.5, v, 'mu', 'end'));
+    ln(GX0, GT - 4, GX0, GB, 'axis'); ln(GX0, GB, GX1, GB, 'axis');
+    [0, 5, 10, VT].forEach((t) => ln(gX(t), GB, gX(t), GB + 4, 'tick'));
+    [[0, '0'], [5, '5'], [10, '10'], [VT, '14.5 s']].forEach((q) => tx(gX(q[0]), GB + 17, q[1], 'mu'));
+    const g = live ? trav(0.5, 2.0) : 1;
+    const ga = live ? g : run && d.id === 'dist' ? trav(0.2, 1.4) : 1;
+    const ta = VT * ga, te = VT * g;
+    if (ga > 0.001) poly([[gX(0), gY(0)], [gX(0), gY(VU)], [gX(ta), gY(VU + ACC * ta)], [gX(ta), gY(0)]], 'area');
+    const aT = live ? arr(2.2) : run && d.id === 'acc' ? arr(0.2, 0.6) : 1;
+    part(aT, 0, () => { pth(`M${r1(gX(0))} ${r1(gY(VU))}H${r1(gX(VT))}V${r1(gY(VV))}`, 'tri'); tx(gX(VT) - 7, 112, '25 m/s', 'tb', 'end'); });
+    if (g > 0.001) ln(gX(0), gY(VU), gX(te), gY(VU + ACC * te), 'vline');
+    circ(gX(0), gY(VU), 4, 'vdot');
+    part(live ? arr(0.5) : 1, 0, () => tx(GX0 + 6, 140, N.u + ' m/s', 't', 'start'));
+    part(live ? arr(2.0) : 1, 0, () => { circ(gX(VT), gY(VV), 4, 'vdot'); tx(gX(VT) - 7, gY(VV) - 12, N.v + ' m/s', 't', 'end'); });
+    tx(gX(VT) - 7, GB - 10, '4570 kg vehicle', 't', 'end');
+    REC.rows = [
+      { s: `100 km/h ÷ 3.6 = ${N.u} m/s`, a: live ? arr(0.6) : 1 },
+      { s: `190 km/h ÷ 3.6 = ${N.v} m/s`, a: live ? arr(1.2) : 1 },
+    ];
+    REC.outs = { rA: known('acc', d, c) ? ACC : '?', rS: known('dist', d, c) ? DIST : '?' };
+    REC.said = `A speed-time graph for a 4570 kg vehicle. Its speed climbs in a straight line from ${N.u} m/s at 0 s to ${N.v} m/s at 14.5 s. A slope triangle rises 25 m/s over the 14.5 s, and the area under the line is shaded.`;
+  }
+
+  // ---------- screens 3 and 4: the driving force and the inertia force ----------
+  const FPX = 70 / 7879;
+  function drawForce(d, st, c) {
+    const live = !!d.show, sv = known('frc', d, c), L = FORCE * FPX;
+    box(8, 150, 324, 6, 'rail');
+    circ(150, 143, 7, 'wheel'); circ(190, 143, 7, 'wheel');
+    box(130, 104, 80, 32, 'body', 6);
+    tx(170, 125, '4570 kg', 'tb');
+    part(live ? arr(0.4) : 1, 0, () => { arrow(140, 64, 200, 64, 'mut'); tx(170, 52, 'speeding up at ' + N.acc + ' m/s²', 'mu'); });
+    const g1 = live ? trav(0.8, 1.6) : 1, g2 = live ? trav(1.8, 2.6) : 1;
+    if (g1 > 0.02) arrow(210, 120, 210 + L * g1, 120, 'ink');
+    if (g2 > 0.02) arrow(130, 120, 130 - L * g2, 120, 'nv');
+    part(live ? arr(1.4) : 1, 0, () => tx(245, 94, 'driving force, F', 't'));
+    part(live ? arr(2.4) : 1, 0, () => tx(95, 94, 'inertia force, ma', 'nv'));
+    const val = sv ? N.F + ' kN' : '?';
+    part(live ? arr(2.6) : c.run && sv ? arr(0.2) : 1, 0, () => { tx(245, 142, val, 'tb'); tx(95, 142, val, 'nv'); });
+    part(live ? arr(3.0) : 1, 0, () => tx(170, 182, 'the two arrows cancel', 'mu'));
+    REC.arrows = [L * g1, L * g2];
+    REC.said = 'A 4570 kg vehicle speeding up at ' + N.acc + ' m/s². The driving force F points forward from its front. The inertia force ma points backwards from its back, drawn the same size, so the two cancel. Each reads ' + (sv ? N.F + ' kN.' : 'a question mark.');
+  }
+
+  // ---------- screens 5 and 6: two trolleys hit and join ----------
+  const TRY = 120, KPX = 14, TXA = 60, TXB = 280, MPX = 0.12, THIT = 160 / (KPX * (UA - UB)), TM0 = 1.0;
+  function trolleyAt(x, w) {
+    circ(x - 18, TRY - 5, 5, 'wheel'); circ(x + 18, TRY - 5, 5, 'wheel');
+    box(x - 30, TRY - 32, 60, 22, 'body', 4);
+    tx(x, TRY - 16.5, w, 'tb');
+  }
+  function drawTrolleys(d, st, c) {
+    const live = !!d.show;
+    tx(12, 14, 'momentum in kg m/s', 'ttl', 'start');
+    box(8, TRY, 324, 6, 'rail');
+    const tau = live ? K.clamp(T - TM0, 0, THIT) : THIT;
+    if (live) reg(TM0, TM0 + THIT);
+    let roll = 0;
+    if (!live && c.sv) { roll = VJ * KPX * (c.run ? K.clamp(T - 0.2, 0, 2) : 2); if (c.run) reg(0.2, 2.2); }
+    const xA = TXA + UA * KPX * tau + roll, xB = TXB + UB * KPX * tau + roll, xJ = (xA + xB) / 2;
+    REC.xJ = xJ;
+    trolleyAt(xA, '120 kg'); trolleyAt(xB, '175 kg');
+    const aPre = live ? Math.min(arr(0.4), 1 - K.arrive(T, TM0 + THIT, 0.4)) : 0;
+    if (live) reg(TM0 + THIT, TM0 + THIT + 0.4);
+    part(aPre, 0, () => {
+      arrow(xA, 72, xA + PA * MPX, 72, 'c1'); tx(xA + PA * MPX / 2, 62, '120 × 7 = ' + N.pa, 'tb');
+      arrow(xB, 44, xB + PB * MPX, 44, 'c2'); tx(xB + PB * MPX / 2, 34, '175 × −4 = ' + N.pb, 'tb');
+    });
+    const vk = known('vj', d, c);
+    part(live ? arr(TM0 + THIT + 0.4) : 1, 0, () => {
+      arrow(xJ, 72, xJ + PTOT * MPX, 72, 'tot');
+      tx(xJ, 58, '295 kg moving at ' + (vk ? N.vj : '?') + ' m/s', 'tb');
+    });
+    REC.rows = [
+      { s: 'Right counts as positive.', a: live ? arr(0.4) : 1 },
+      { s: `Before: ${N.pa} + (${N.pb}) = ${N.pt} kg m/s`, a: live ? arr(0.8) : 1 },
+      { s: `After: 295 kg together, still ${N.pt} kg m/s`, a: live ? arr(TM0 + THIT + 0.9) : 1 },
+    ];
+    REC.said = (live ? 'A 120 kg trolley rolling right at 7 m/s and a 175 kg trolley rolling left at 4 m/s, with momentum arrows of ' + N.pa + ' and ' + N.pb + ' kg m/s. They hit and join. ' : 'Two trolleys, 120 kg and 175 kg, joined after hitting. ') +
+      'The joined pair carries the same total, ' + N.pt + ' kg m/s, ' + (vk ? 'rolling slowly right at ' + N.vj + ' m/s.' : 'and its velocity is the question.');
+  }
+
+  // ---------- screens 7 to 10: the car on a slope, and the bar of forces it must beat ----------
+  const SO = [14, 204], SDC = 170, SLW = 70, SC = 300 / 5200, BX = 14;
+  // The slope drawn 2.2 times steeper than real, so the angle shows.
+  function geo(sinR, o) {
+    o = o || SO;
+    const sd = Math.min(0.9, 2.2 * sinR), cs = Math.sqrt(1 - sd * sd), u = [cs, -sd], nr = [-sd, -cs];
+    const atD = (dist, off) => [o[0] + u[0] * dist + nr[0] * (off || 0), o[1] + u[1] * dist + nr[1] * (off || 0)];
+    return { o, sd, cs, u, nr, at: atD, deg: Math.asin(sd) / D2R, end: [326, o[1] - (326 - o[0]) * sd / cs] };
+  }
+  function road(g) {
+    const e = g.end, k = 8;
+    poly([g.o, e, [e[0] + g.sd * k, e[1] + g.cs * k], [g.o[0] + g.sd * k, g.o[1] + g.cs * k]], 'gnd');
+    ln(g.o[0], g.o[1], e[0], e[1], 'road');
+  }
+  function theta(g) {
+    ln(g.o[0], g.o[1], g.o[0] + 130, g.o[1], 'ref');
+    arcAt(g.o, -g.deg, 0, 44);
+    const h = g.deg / 2 * D2R;
+    tx(g.o[0] + 60 * Math.cos(h), g.o[1] - 60 * Math.sin(h) + 4.5, 'θ', 'tl');
+  }
+  function car(g, dist, ghost) {
+    [-17, 17].forEach((k) => { const w = g.at(dist + k, 5); circ(w[0], w[1], 5, ghost ? 'ghost' : 'wheel'); });
+    poly([g.at(dist - 26, 6), g.at(dist + 26, 6), g.at(dist + 26, 25), g.at(dist - 26, 25)], ghost ? 'ghost' : 'body');
+  }
+  const teK = (n) => climb(n).te / 1000;
+  function drawSlope(d, st, c) {
+    const live = !!d.live, up = d.id === 'up', isTe = d.id === 'te';
+    const nT = live ? nOf(gradCtl.get()) : 8, sNow = live ? SV : 1 / 8;
+    const g = geo(sNow), cc = climb(nT), now = { inert: CM * CA, wp: CW * sNow, fr: CF };
+    now.te = now.inert + now.wp + now.fr;
+    const aW = up ? arr(0.4) : 1, gP = up ? trav(0.9, 1.7) : 1;
+    const gB = up ? [trav(1.7, 2.3), trav(2.3, 2.9), trav(2.9, 3.5)] : [1, 1, 1];
+    const gT = up ? trav(3.5, 4.1) : 1, aTl = up ? arr(3.7, 0.4) : 1;
+    if (live) d.sched.forEach((e) => reg(e[0], e[0] + TWEEN));
+    tx(14, 16, '1150 kg car: rest to 125 km/h in 23 s', 't', 'start');
+    const line2 = up || (isTe && c.sv) ? `a = ${N.cv} ÷ 23 = ${N.ca} m/s²` : isTe ? '' : `it covers ${N.cs} m in that time`;
+    if (line2) part(up ? arr(0.5) : isTe && c.run ? arr(0.2) : 1, 0, () => tx(14, 34, line2, 'mu', 'start'));
+    road(g); theta(g); car(g, SDC);
+    const C = g.at(SDC, 15);
+    part(aW, 0, () => {
+      arrow(C[0], C[1], C[0], C[1] + SLW, 'ink');
+      tx(C[0] - 7, C[1] + SLW - 12, 'weight', 't', 'end'); tx(C[0] - 7, C[1] + SLW + 4, N.W + ' N', 't', 'end');
+    });
+    REC.along = 0;
+    if (gP > 0.02) {
+      const La = SLW * g.sd * gP, Lp = SLW * g.cs * gP;
+      arrow(C[0], C[1], C[0] - g.u[0] * La, C[1] - g.u[1] * La, 'c2');
+      arrow(C[0], C[1], C[0] - g.nr[0] * Lp, C[1] - g.nr[1] * Lp, 'dm');
+      REC.along = La;
+    }
+    const pq = [C[0] - g.nr[0] * SLW * g.cs, C[1] - g.nr[1] * SLW * g.cs];
+    part(up ? arr(1.7) : 1, 0, () => { tx(pq[0] + 6, pq[1] - 2, 'square to', 'mu', 'start'); tx(pq[0] + 6, pq[1] + 14, 'the slope', 'mu', 'start'); });
+    if (gT > 0.02) { const a0 = g.at(SDC + 28, 15), a1 = g.at(SDC + 28 + 64 * gT, 15); arrow(a0[0], a0[1], a1[0], a1[1], 'nv'); }
+    part(aTl, 0, () => { const q = g.at(SDC + 66, 36); tx(q[0], q[1], 'tractive effort', 'nv'); });
+    // the bar: the three forces the tractive effort must match
+    part(up ? arr(1.6) : 1, 0, () => tx(BX, 244, 'the forces the car must beat', 'ttl', 'start'));
+    let x = BX;
+    REC.bar = [];
+    [['b1', now.inert], ['b2', now.wp], ['b3', now.fr]].forEach((s, k) => { const w = s[1] * SC * gB[k]; if (w > 0.3) box(x, 252, w, 18, s[0]); REC.bar.push(w); x += w; });
+    REC.barEnd = x;
+    if (gT > 0.02) arrow(BX, 284, BX + now.te * SC * gT, 284, 'nv');
+    REC.tePx = now.te * SC * gT;
+    part(aTl, 0, () => tx(BX + now.te * SC / 2, 302, 'tractive effort matches the whole bar', 'nv'));
+    const rv = !isTe || c.sv, ra = (t0) => (up ? arr(t0) : 1);
+    REC.rows = [
+      { s: `1 in ${nT}: up 1 m for every ${nT} m of road, so sin θ = 1/${nT}`, a: ra(0.6) },
+      { s: rv ? `Inertia force, ma = 1150 × ${N.ca} = ${N.inert} N` : 'Inertia force, ma', a: ra(1.9), sw: 'c1' },
+      { s: rv ? `Weight down the slope, mg sin θ = ${N.W} ÷ ${nT} = ${grp(cc.wp)} N` : 'Weight down the slope, mg sin θ', a: ra(2.5), sw: 'c2' },
+      { s: 'Friction: 1200 N', a: ra(3.1), sw: 'c3' },
+    ];
+    if (up) REC.outs = { tractive: solved(S[IX('te')]) ? teK(8) : '?' };
+    else if (isTe) REC.outs = { tractive: c.sv ? teK(8) : '?' };
+    else if (live) REC.outs = { tractive: cc.te / 1000, work: cc.work / 1e6, power: solved(S[IX('pw')]) ? cc.power / 1000 : '?' };
+    else REC.outs = { tractive: teK(8), work: C8.work / 1e6, power: c.sv ? C8.power / 1000 : '?' };
+    if (live) REC.say = `On 1 in ${nT}, sin θ = 1/${nT}, so the weight down the slope is ${grp(cc.wp)} N. ` +
+      (cc.wp > cc.inert ? 'That is now the biggest part of the bar.' : 'The inertia force and friction have not changed.');
+    REC.said = `A 1150 kg car on a road sloping 1 in ${nT}, drawn steeper than real. Its weight, ${N.W} N, points straight down and splits into a part down the slope and a part square to it. A tractive effort arrow points up the slope from the car's front. Below, a bar stacks the inertia force, the weight down the slope and friction, and the tractive effort arrow under it is as long as the whole bar.`;
+  }
+
+  // ---------- screen 11: the same work counted as energy ----------
+  const ESC = 300 / 1.8e6;
+  function drawEnergy() {
+    const g = geo(1 / 8), gM = trav(0.5, 2.1), aE = arr(2.1), dc = 30 + 250 * gM;
+    tx(14, 16, '1150 kg car on 1 in 8, from rest', 't', 'start');
+    road(g);
+    const p0 = g.at(30, 0), p1 = g.at(280, 0);
+    part(aE, 0, () => {
+      ln(p0[0], p0[1], 322, p0[1], 'ref');
+      ln(316, p0[1], 316, p1[1], 'dim'); ln(311, p0[1], 321, p0[1], 'dim'); ln(311, p1[1], 321, p1[1], 'dim');
+      tx(309, (p0[1] + p1[1]) / 2 + 14, 'rise ' + N.h + ' m', 't', 'end');
+    });
+    car(g, 30, true);
+    const q0 = g.at(30, 40); tx(q0[0], q0[1], 'at rest', 'mu');
+    car(g, dc);
+    part(aE, 0, () => { const q = g.at(280, 40); tx(q[0], q[1], N.cv + ' m/s', 'tb'); });
+    const Wd = C8.work * ESC;
+    part(arr(0.5), 0, () => { tx(14, 232, `work: ${N.te8} kN × ${N.cs} m = ${N.w8} MJ`, 'nv', 'start'); box(14, 240, Wd, 16, 'bout', 2); });
+    const gs = [trav(2.2, 2.8), trav(2.8, 3.4), trav(3.4, 4.0)];
+    let x = 14;
+    [['b1', C8.ke], ['b2', C8.pe], ['b3', C8.fw]].forEach((p, k) => { const w = p[1] * ESC * gs[k]; if (w > 0.3) box(x, 262, w, 16, p[0]); x += w; });
+    REC.eEnd = x; REC.wEnd = 14 + Wd;
+    part(arr(3.9, 0.4), 0, () => tx(14, 294, 'the three add to the same ' + N.w8 + ' MJ', 'mu', 'start'));
+    REC.rows = [
+      { s: `Kinetic energy, ½mv² = ½ × 1150 × ${N.cv}² = ${N.ke} kJ`, a: arr(2.2), sw: 'c1' },
+      { s: `Potential energy, mgh = 1150 × 9.81 × ${N.h} = ${N.pe} kJ`, a: arr(2.8), sw: 'c2' },
+      { s: `Work against friction, 1200 × ${N.cs} = ${N.fw} kJ`, a: arr(3.4), sw: 'c3' },
+    ];
+    REC.said = `The 1150 kg car drives from rest up the 1 in 8 slope to ${N.cv} m/s, rising ${N.h} m. Below, a navy outline shows the work, ${N.w8} MJ, and three blocks for kinetic energy, potential energy and work against friction stack to the same length.`;
+  }
+
+  // ---------- screen 12: a second car, the distance given ----------
+  const S2O = [14, 196];
+  function drawCar2(d, st, c) {
+    const g = geo(1 / N2, S2O);
+    tx(14, 16, '1750 kg car: 40 to 120 km/h over 500 m', 't', 'start');
+    tx(14, 34, '1 in 7 slope, friction 0.8 kN', 'mu', 'start');
+    road(g);
+    car(g, 268, true);
+    const q1 = g.at(268, 36); tx(q1[0], q1[1], '120 km/h', 'mu');
+    car(g, 60);
+    const q0 = g.at(40, 34); tx(q0[0], q0[1], '40 km/h', 'mu');
+    const d0 = g.at(60, -14), d1 = g.at(268, -14);
+    ln(d0[0], d0[1], d1[0], d1[1], 'dim');
+    [d0, d1].forEach((p) => ln(p[0] - g.nr[0] * 5, p[1] - g.nr[1] * 5, p[0] + g.nr[0] * 5, p[1] + g.nr[1] * 5, 'dim'));
+    const q2 = g.at(164, -34); tx(q2[0], q2[1], '500 m', 'tl');
+    const f0 = g.at(32, 12), f1 = g.at(6, 12); arrow(f0[0], f0[1], f1[0], f1[1], 'c3');
+    tx(16, 216, 'friction 0.8 kN', 't', 'start');
+    const gT = c.run ? trav(0.2, 1.0) : 1, a0 = g.at(88, 15), a1 = g.at(88 + 56 * gT, 15);
+    if (gT > 0.02) arrow(a0[0], a0[1], a1[0], a1[1], 'nv');
+    const q3 = g.at(116, 38);
+    part(c.run ? arr(0.8) : 1, 0, () => tx(q3[0], q3[1], 'tractive effort ' + (c.sv ? N.te2 + ' kN' : '?'), 'nv'));
+    REC.rows = [{ s: '1 in 7: up 1 m for every 7 m of road, so sin θ = 1/7', a: 1 }];
+    REC.said = 'A 1750 kg car on a 1 in 7 slope, drawn steeper than real, at 40 km/h near the bottom. A dashed outline 500 m further up the road marks where it reaches 120 km/h. Friction of 0.8 kN points down the slope, and the tractive effort arrow points up it, reading ' + (c.sv ? N.te2 + ' kN.' : 'a question mark.');
+  }
+
+  // ---------- screen 13: the drop forge ----------
+  function drawForge(d, st, c) {
+    const sv = c.sv, run = c.run && sv;
+    const tf = run ? K.clamp((T - 0.2) / 0.8, 0, 1) : sv ? 1 : 0;
+    if (run) reg(0.2, 1.0);
+    const yb = 72 + 96 * tf * tf, hit = tf >= 1;
+    tx(14, 16, '35 kg die drops 2 m and dents the block 10 mm', 't', 'start');
+    part(run ? arr(1.0) : 1, 0, () => tx(14, 34, 'average stamping force ' + (sv ? N.df + ' kN' : '?'), 'tb', 'start'));
+    box(112, 186, 116, 26, 'anvil', 2);
+    if (hit) pth('M136 160H146V168H194V160H204V186H136Z', 'steel');
+    else { box(136, 160, 68, 26, 'steel'); box(146, 160, 48, 8, 'ref'); }
+    box(146, yb - 26, 48, 26, 'die', 3);
+    tx(164, yb - 9, '35 kg', 'tb');
+    ln(124, 72, 124, 160, 'dim'); ln(119, 72, 129, 72, 'dim'); ln(119, 160, 129, 160, 'dim');
+    tx(117, 120, '2 m', 'tl', 'end');
+    tx(130, 180, '10 mm dent', 'mu', 'end');
+    part(run ? arr(1.0) : sv ? 1 : 0, 0, () => { arrow(186, yb - 50, 186, yb, 'nv'); tx(194, yb - 42, 'stamping force', 'nv', 'start'); });
+    REC.yb = yb;
+    REC.said = 'A 35 kg die ' + (hit ? 'has fallen 2 m and dented a steel block on an anvil by 10 mm. A navy arrow shows the stamping force, ' + N.df + ' kN on average.' : 'hangs 2 m above a steel block on an anvil. A dashed outline marks the 10 mm dent it will make. The average stamping force is the question.');
+  }
+
+  const PIC = { graph: drawGraph, force: drawForce, trolleys: drawTrolleys, slope: drawSlope, energy: drawEnergy, car2: drawCar2, forge: drawForge };
+  const strip = (s) => String(s).replace(/[`*]/g, '');
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], rows: [], said: '', outs: {}, say: '' };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    svg.setAttribute('viewBox', '0 0 340 ' + d.vb);
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent)
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => strip(r.s)))
+      .concat((d.outs || []).map((id) => (typeof REC.outs[id] === 'number' ? RO[id].format(REC.outs[id]) : String(REC.outs[id]))));
+    return REC;
+  }
+  function paint() {
+    const i = at(), d = STEPS[i];
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    // The box fades in with its first row, so its border never stands empty.
+    const maxA = REC.rows.reduce((m, r) => Math.max(m, K.clamp(r.a, 0, 1)), 0);
+    K.fade(el('ro'), maxA, 0);
+    REC.rows.forEach((r) => {
+      const p = K.el('p', {});
+      if (r.sw) p.appendChild(K.el('i', { class: 'sw ' + r.sw, 'aria-hidden': 'true' }));
+      const sp = K.el('span', {}); write(sp, r.s); p.appendChild(sp);
+      rows.appendChild(p); K.fade(p, maxA > 0 ? K.clamp(r.a / maxA, 0, 1) : 0, 4);
+    });
+    el('ro').hidden = !REC.rows.length || finished;
+    const outs = finished ? [] : d.outs || [];
+    el('outs').hidden = !outs.length;
+    Object.keys(RO).forEach((id) => {
+      const show = outs.indexOf(id) >= 0;
+      RO[id].el.hidden = !show;
+      if (!show) { roLast[id] = undefined; return; }
+      if (roLast[id] !== REC.outs[id]) { roLast[id] = REC.outs[id]; RO[id].set(REC.outs[id]); }
+    });
+    const say = el('say');
+    say.hidden = !d.say || finished;
+    say.textContent = d.say ? REC.say : '';
+  }
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (m\/s²|m\/s|km\/h|kN|MJ|kJ|kW|MW|mm|kg|N|J|W|s|m)(?![A-Za-z0-9²\/])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(/(\d) kg m\/s/g, '$1' + NB + 'kg' + NB + 'm/s').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) inline(node.appendChild(K.el('span', { class: 'nw' })), seg);
+      else inline(node, seg);
+    });
+  }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing() && (SCHED || growing() || T !== Infinity)) { settleAll(); K.refresh(); return; }
+    if (i !== lastStep) { enterStep(i); K.refresh(); return; }
+    // Dan has chosen a slope on the main screen: the road and the bar ease to it.
+    if (d.live) {
+      const s = 1 / nOf(p.gradient);
+      if (!near(s, ST, 1e-12)) {
+        SCHED = null; ST = s; TW = { from: SV, k: 0 };
+        if (calm()) settleAll(); else if (!anim.playing()) { motionEnd = 0; anim.play(); }
+      }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    // The kit has just set the model's readouts from the model: paint sets each one as this screen shows it.
+    ['tractive', 'work', 'power'].forEach((k) => { roLast[k] = undefined; });
+    paint();
+    el('c-grad').hidden = finished || !d.live;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden || finished;
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' : st.res === 'wrong' ? st.hint : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('Newton\'s second law states how force causes changes in motion: the force that speeds the vehicle up is its mass times its acceleration, and the car\'s inertia force follows the same rule', () =>
+    near(FORCE, VM * ACC, 1e-9) && near(C8.inert, CM * CA, 1e-9) && near(C5.inert, C8.inert, 1e-9), { source: SRC.newton });
+  K.check('Momentum is the product of mass multiplied by velocity: each trolley\'s momentum is its mass times its velocity, so the one moving left counts as negative', () =>
+    near(PA, MA * UA) && near(PB, MB * UB) && PB < 0, { source: SRC.mom });
+  K.check('Power is the rate of doing work: on every slope the average power is the work divided by the time', () =>
+    GRADS.every((g) => { const o = K.at({ gradient: g }); return near(o.power, o.work * 1000 / CT, 1e-9); }), { source: SRC.power });
+  K.check('Power is measured in joules per second, called watts: the work in joules over the time in seconds gives watts, shown here in kW', () =>
+    near(C8.power, C8.work / CT, 1e-6) && near(K.at({ gradient: '1 in 8' }).power, C8.work / CT / 1000, 1e-9), { source: SRC.power });
+  K.check('The work-energy theorem relates the net work done on a body to its kinetic energy: on every slope, the net force on the car times the distance equals its kinetic energy gained', () =>
+    NS.every((n) => { const k = climb(n); return near((k.te - k.wp - k.fr) * CS, k.ke, 1e-6); }), { source: SRC.power });
+  K.check('The lesson\'s figures: 27.78 and 52.78 m/s, 1.72 m/s², 7.88 kN, 584 m; +840, −700, +140 kg m/s and 0.475 m/s; 34.72 m/s, 1.51 m/s², 11 282 N, 1736, 1410 and 2256 N; 4.35 and 5.19 kN; 399.3 m; 1.74 and 2.07 MJ; 75.5 and 90.1 kW; 693, 563 and 479 kJ, 49.9 m; 4.98 kN; 686.7 J and 68.7 kN', () =>
+    N.u === '27.78' && N.v === '52.78' && N.acc === '1.72' && N.F === '7.88' && N.D === '584' && N.pa === '+840' && N.pb === '−700' && N.pt === '+140' && N.vj === '0.475' &&
+    N.cv === '34.72' && N.ca === '1.51' && N.W === '11' + NB + '282' && N.inert === '1736' && N.wp8 === '1410' && N.wp5 === '2256' && N.te8 === '4.35' && N.te5 === '5.19' &&
+    N.cs === '399.3' && N.w8 === '1.74' && N.w5 === '2.07' && N.p8 === '75.5' && N.p5 === '90.1' && N.ke === '693' && N.pe === '563' && N.fw === '479' && N.h === '49.9' &&
+    N.te2 === '4.98' && N.de === '686.7' && N.df === '68.7');
+  K.check('Tilting from 1 in 8 to 1 in 5 grows only the weight down the slope; the inertia force and friction stay put, and the tractive effort, work and power rise at every step', () => {
+    const o = GRADS.map((g) => K.at({ gradient: g }));
+    return o.every((q, k) => k === 0 || (q.tractive > o[k - 1].tractive && q.work > o[k - 1].work && q.power > o[k - 1].power)) &&
+      near(C5.wp - C8.wp, C5.te - C8.te, 1e-9) && near(o[0].tractive, 4.3463, 1e-3) && near(o[3].tractive, 5.1924, 1e-3);
+  });
+  K.check('Counted as energy, the kinetic energy gained plus mgh plus the work against friction equals the tractive effort times the distance, on every slope', () =>
+    NS.every((n) => { const k = climb(n); return near(k.ke + k.pe + k.fw, k.work, 1e-6 * k.work); }));
+  K.check('The second car by energy, 864 + 1226 + 400 kJ over 500 m, gives 4.98 kN, the same as by forces', () =>
+    near(TE2, M2 * A2 + M2 * G / N2 + F2, 1e-6) && num(KE2 / 1000, 0) === '864' && num(PE2 / 1000, 0) === '1226' && near(FW2, 400000));
+  K.check('The main picture follows the slope: the bar\'s weight part is the weight over n, the other two parts keep their length, and the tractive effort arrow is as long as the whole bar', () => {
+    const i = IX('tilt'), keep = [SV, ST, gradCtl.get(), TW];
+    try {
+      const r = NS.map((n, k) => { SV = ST = 1 / n; TW = { from: SV, k: 1 }; gradCtl.set(GRADS[k], true); const q = drawn(i, blank()); return { bar: q.bar.slice(), end: q.barEnd, te: q.tePx }; });
+      return r.every((q, k) => near(q.bar[1], CW / NS[k] * SC, 1e-6) && near(q.bar[0], r[0].bar[0], 1e-9) && near(q.bar[2], r[0].bar[2], 1e-9) && near(q.end - BX, q.te, 1e-6)) && r[3].bar[1] > r[0].bar[1];
+    } finally { SV = keep[0]; ST = keep[1]; TW = keep[3]; gradCtl.set(keep[2], true); paint(); }
+  });
+  K.check('The trolleys keep their total momentum: 295 kg at the joined velocity carries +140 kg m/s, and once that velocity is checked the pair rolls to the right', () => {
+    const i = IX('vj'), a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return near(MJ * VJ, PTOT, 1e-9) && b.xJ > a.xJ && near(b.xJ - a.xJ, VJ * KPX * 2, 1e-6);
+  });
+  K.check('On the energy screen the three energy blocks end exactly where the work bar ends', () => {
+    const r = drawn(IX('en'), blank());
+    return near(r.eEnd, r.wEnd, 1e-6);
+  });
+  K.check('The drop forge\'s die falls only once its force is checked, and lands in the 10 mm dent', () => {
+    const i = IX('df');
+    return near(drawn(i, blank()).yb, 72, 1e-9) && near(drawn(i, solvedSt()).yb, 168, 1e-9) && near(DF * DD, DE, 1e-9);
+  });
+  K.check('Every typed answer is worked from its rule (1.72 m/s², 7.88 kN, 0.475 m/s, 4.35 kN, 75.5 kW, 4.98 kN, 68.7 kN, 584 m); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = d.unit ? K.answer.grade(d.answer + ' ' + d.unit, sp) : r;
+      return r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && !!g.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '1.72,7.88,0.475,4.35,75.5,4.98,68.7,584');
+  K.check('Before a typed answer is checked, nothing drawn or read out names it; once checked, the picture or a readout shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('Every demonstration screen says its piece in at most 90 words', () =>
+    STEPS.every((d) => !d.show || strip(d.text).split(/\s+/).filter(Boolean).length <= 90));
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

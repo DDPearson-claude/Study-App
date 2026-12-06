@@ -1,0 +1,68 @@
+{
+  "iid": "i9",
+  "title": "DC networks, Kirchhoff and diodes",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the battery's current fall through zero and reverse, so it starts charging, when you raise the charger's EMF past 13.3 V and the drill's voltage passes 12 V.",
+    "title": "Networks, loops and diodes",
+    "controls": [ { "id": "step", "label": "Screen", "min": 0, "max": 13, "step": 1, "value": 0, "unit": "" } ],
+    "outputs": [],
+    "whatAmILookingAt": "Fourteen screens. Each method gets a screen that shows it, then a screen where you work a question on paper and type the answer. The last two screens mix the methods.\n\nScreen 1 is a network across 12 V: R1 2.2 kΩ, then R2 4.7 kΩ in parallel with R3 1.5 kΩ, then R4 1 kΩ. The pair collapses to 1,137 Ω, then the chain adds to 4.34 kΩ. Screen 2 asks for the supply current in mA.\n\nScreen 3 shows the drops: 6.09 V, 3.15 V and 2.77 V. The pair's 3.15 V splits into 0.67 mA and 2.10 mA. Screen 4 asks for R3's current.\n\nScreen 5 is a 12 V battery with 1 Ω inside driving a 47 Ω drill: 0.25 A, 11.75 V at the terminals. Screen 6 asks for the drill's power.\n\nScreen 7 adds a 50 V charger with 5 Ω inside, and writes the two loop equations. Screen 8 asks for I1.\n\nScreen 9 is the main picture. You raise the charger's EMF from 0 to 50 V. I1, I2 and the drill's current read out. Screen 10 asks for the drill's current at 50 V.\n\nScreen 11 shows two diode curves. Screen 12 asks which is silicon. Screen 13 asks for the drill's power with the charger on. Screen 14 asks which way an ammeter moves R3's reading.",
+    "ignores": "The battery and the charger each keep one EMF and one internal resistance. Real ones drift with charge and temperature. The drill is a fixed 47 Ω, while a real motor's current changes with its speed.",
+    "numbers": [
+      { "label": "Screen, 1 to 14 (the stepper)", "value": 0, "kind": "control" },
+      { "label": "Supply, V", "value": 12, "kind": "assumed" },
+      { "label": "R1, kΩ", "value": 2.2, "kind": "assumed" },
+      { "label": "R2, kΩ", "value": 4.7, "kind": "assumed" },
+      { "label": "R3, kΩ", "value": 1.5, "kind": "assumed" },
+      { "label": "R4, kΩ", "value": 1, "kind": "assumed" },
+      { "label": "R2 and R3 in parallel, Ω", "value": 1137, "kind": "computed" },
+      { "label": "Total resistance, kΩ", "value": 4.34, "kind": "computed" },
+      { "label": "Supply current, mA", "value": 2.77, "kind": "computed" },
+      { "label": "Drop across R1, V", "value": 6.09, "kind": "computed" },
+      { "label": "Drop across the pair, V", "value": 3.15, "kind": "computed" },
+      { "label": "Drop across R4, V", "value": 2.77, "kind": "computed" },
+      { "label": "Current in R2, mA", "value": 0.67, "kind": "computed" },
+      { "label": "Current in R3, mA", "value": 2.1, "kind": "computed" },
+      { "label": "Battery EMF, V", "value": 12, "kind": "assumed" },
+      { "label": "Battery internal resistance, Ω", "value": 1, "kind": "assumed" },
+      { "label": "Drill, Ω", "value": 47, "kind": "assumed" },
+      { "label": "Drill current alone, A", "value": 0.25, "kind": "computed" },
+      { "label": "Terminal voltage, V", "value": 11.75, "kind": "computed" },
+      { "label": "Drill power alone, W", "value": 2.94, "kind": "computed" },
+      { "label": "Charger EMF, V", "value": 50, "kind": "control" },
+      { "label": "Charger internal resistance, Ω", "value": 5, "kind": "assumed" },
+      { "label": "I1, A", "value": -6.01, "kind": "computed" },
+      { "label": "I2, A", "value": 6.4, "kind": "computed" },
+      { "label": "Drill current with charger, A", "value": 0.383, "kind": "computed" },
+      { "label": "Drill voltage with charger, V", "value": 18.0, "kind": "computed" },
+      { "label": "Drill power with charger, W", "value": 6.9, "kind": "computed" },
+      { "label": "Charger EMF where the battery reverses, V", "value": 13.3, "kind": "computed" }
+    ]
+  },
+  "explain": {
+    "text": "Every DC network is solved with two facts: current is never lost at a junction, and the voltage rises and drops round any loop add to zero.[^1] Series resistors add.[^5] A parallel pair is less than its smallest resistor.[^6] So a series-parallel network collapses step by step to one resistance.[^9] 4.7 kΩ and 1.5 kΩ in parallel make 1,137 Ω, and the chain makes 4.34 kΩ, so 2.77 mA flows. The pair gets only 3.15 V.\n\nA battery's EMF is its voltage with no current.[^10] Its internal resistance takes a share once current flows.[^11] A 12 V battery with 1 Ω inside drives 0.25 A through a 47 Ω drill.\n\nAdd a 50 V charger with 5 Ω inside across the drill. Write a loop equation for each loop: 48 I1 + 47 I2 = 12 and 47 I1 + 52 I2 = 50.[^2] Solve them and I1 = −6.01 A. The minus sign means the battery is being charged.[^4] The drill carries 0.383 A at 18.0 V.\n\nA diode conducts only after its knee, about 0.6 to 0.7 V for silicon and 0.2 to 0.3 V for germanium. **Collapse what you can, and write loop equations for the rest.**"
+  },
+  "analogy": {
+    "text": "Two water tanks feed one outlet pipe. Raise one tank high enough and it fills the other as well as feeding the outlet.",
+    "breaks": "A tank's level changes as it fills."
+  },
+  "practice": {
+    "text": "- Collapse every parallel pair, then add the series parts.\n- Find the supply current, then each drop.\n- For two sources, write a loop equation for each loop and solve them together.\n\n**Worked example:** the battery, drill and charger give I1 = −6.01 A and I2 = 6.40 A, so the drill carries 0.383 A.\n\n**Common mistakes**\n- Treating a negative loop current as a mistake.\n- Putting the full supply across a parallel pair."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    { "n": 1, "title": "Ch. 21 Section Summary - College Physics | OpenStax", "url": "https://openstax.org/books/college-physics/pages/21-section-summary", "quote": "Kirchhoff’s first rule—the junction rule: The sum of all currents entering a junction must equal the sum of all currents leaving the junction." },
+    { "n": 2, "title": "Ch. 21 Section Summary - College Physics | OpenStax", "url": "https://openstax.org/books/college-physics/pages/21-section-summary", "quote": "Kirchhoff’s second rule—the loop rule: The algebraic sum of changes in potential around any closed circuit path (loop) must be zero." },
+    { "n": 4, "title": "Ch. 21 Section Summary - College Physics | OpenStax", "url": "https://openstax.org/books/college-physics/pages/21-section-summary", "quote": "When calculating potential and current using Kirchhoff’s rules, a set of conventions must be followed for determining the correct signs of various terms." },
+    { "n": 5, "title": "Ch. 21 Section Summary - College Physics | OpenStax", "url": "https://openstax.org/books/college-physics/pages/21-section-summary", "quote": "The total resistance of an electrical circuit with resistors wired in a series is the sum of the individual resistances" },
+    { "n": 6, "title": "Ch. 21 Section Summary - College Physics | OpenStax", "url": "https://openstax.org/books/college-physics/pages/21-section-summary", "quote": "The total resistance of an electrical circuit with resistors wired in parallel is less than the lowest resistance of any of the components" },
+    { "n": 9, "title": "Ch. 21 Section Summary - College Physics | OpenStax", "url": "https://openstax.org/books/college-physics/pages/21-section-summary", "quote": "it can be reduced to a single equivalent resistance by identifying its various parts as series or parallel, reducing each to its equivalent, and continuing until a single resistance is eventually reached." },
+    { "n": 10, "title": "Ch. 21 Section Summary - College Physics | OpenStax", "url": "https://openstax.org/books/college-physics/pages/21-section-summary", "quote": "The emf is the potential difference of a source when no current is flowing." },
+    { "n": 11, "title": "Ch. 21 Section Summary - College Physics | OpenStax", "url": "https://openstax.org/books/college-physics/pages/21-section-summary", "quote": "The internal resistance of a voltage source affects the output voltage when a current flows." }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

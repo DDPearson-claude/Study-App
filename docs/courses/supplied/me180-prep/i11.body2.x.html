@@ -1,0 +1,1302 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.06rem; font-weight: 400; line-height: 1.6; }
+  .pz sup { font-size: .72em; line-height: 0; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; touch-action: pan-y; }
+  /* Labels carry a halo of the page colour, so a field line passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene #art * { pointer-events: none; }
+  /* Magnets, field lines and the coil. */
+  .scene .pole { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .fl { stroke: var(--k-muted); stroke-width: 1.1; }
+  .scene .fl.on { stroke: var(--k-accent); stroke-width: 1.8; }
+  .scene .flh { fill: var(--k-muted); }
+  .scene .flh.on { fill: var(--k-accent); }
+  .scene .coil { stroke: var(--k-ink); stroke-width: 3.5; stroke-linecap: round; }
+  .scene .cface { fill: none; stroke: var(--k-ink); stroke-width: 3; stroke-linejoin: round; }
+  .scene .wire { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .axle { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .pdot { fill: var(--k-ink); }
+  .scene .px { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
+  .scene .frc { stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .frch { fill: var(--k-accent2); }
+  .scene .vel { stroke: var(--k-ink); stroke-width: 1.8; }
+  .scene .velh { fill: var(--k-ink); }
+  .scene .acr { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .acrh { fill: var(--k-accent2); }
+  .scene .alg { stroke: var(--k-muted); stroke-width: 2; }
+  .scene .algh { fill: var(--k-muted); }
+  .scene .fla { stroke: var(--k-accent); stroke-width: 3; }
+  .scene .flah { fill: var(--k-accent); }
+  .scene .fline { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 6 4; }
+  .scene .ref { stroke: var(--k-ink); stroke-width: 1.4; stroke-dasharray: 2 3; }
+  .scene .arc { fill: none; stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .orbit { fill: none; stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 2 4; }
+  .scene .rot { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .roth { fill: var(--k-ink); }
+  /* Pole faces, the ring and its coil. */
+  .scene .face { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .grid { stroke: var(--k-line); stroke-width: 1; }
+  .scene .fdot { fill: var(--k-bg); stroke: var(--k-accent); stroke-width: 1.5; }
+  .scene .fdc { fill: var(--k-accent); }
+  .scene .inset { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .tiny { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1; }
+  .scene .iron { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .hole { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .turn { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .lead { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .mpath { fill: none; stroke: var(--k-muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+  .scene .fch { fill: var(--k-accent); }
+  .scene .cch { fill: var(--k-accent2); }
+  .scene .arm { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .palm { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .spr { fill: none; stroke: var(--k-ink); stroke-width: 1.5; stroke-linejoin: round; }
+  .scene .ctc { fill: var(--k-ink); }
+  .scene .dev { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .cgap { fill: var(--k-bg); stroke: none; }
+  .scene .cpl { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .scene .cps { stroke: var(--k-ink); stroke-width: 5; }
+  /* Graphs: axes, the EMF in navy, the torque in teal, the rest of the turn dashed. */
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .zero { stroke: var(--k-muted); stroke-width: 1; }
+  .scene .cv { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .ct { fill: none; stroke: var(--k-accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .rest { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .lp { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; }
+  .scene .chord { stroke: var(--k-muted); stroke-width: 1.2; }
+  .scene .steep { stroke: var(--k-amber-line); stroke-width: 2.4; }
+  .scene .cell { fill: var(--k-fill2); }
+  .scene .sw0 { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 4 4; }
+  .scene .guide { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 3 4; }
+  .scene .dc { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .dt { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .pen { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .mk { fill: var(--k-accent2); }
+  .scene .mko { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2.2; }
+  .scene .bar { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  .scene .bfill { fill: var(--k-fill3); stroke: var(--k-accent); stroke-width: 1.2; }
+  .scene .mid { stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .lbg { fill: var(--k-bg); stroke: none; }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .mu, .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .ta { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
+  .scene .pl { font: 700 16px var(--k-font); fill: var(--k-ink); }
+  .scene .grip { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: grab; touch-action: none; }
+  .scene .grip:focus { outline: none; }
+  .scene .grip:focus-visible { stroke: var(--k-accent); stroke-width: 3; }
+  /* The working under a picture, row by row, with a bar down its left. */
+  .ro { position: relative; padding: 4px 0 4px 15px; }
+  .ro .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--k-accent2); }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .end { font-weight: 700; color: var(--k-accent2); }
+  .ro .bad { color: var(--k-warn); }
+  .outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 8px; }
+  .ctl { display: grid; gap: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.05rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">Example pole faces and an iron ring, then a coil 12&nbsp;cm by 8&nbsp;cm with 80 turns, turning at 1200&nbsp;rev/min in a 1.4&nbsp;T field, with 5&nbsp;A through it as a motor.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 300" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g></svg>
+    <div class="ctl" id="c-th"></div>
+    <div class="row" id="tools"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts outs" id="outs"></div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="answers" id="answers"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every value is an example. The field is drawn even, and the coil is ideal.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = '\u00a0';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  const RAD = Math.PI / 180;
+  const sinD = (d) => Math.sin(d * RAD), cosD = (d) => Math.cos(d * RAD);
+  // The lesson's sources; each check that cites one restates its quote.
+  const SRC_IEEE = 'https://technav.ieee.org/area/magnetic-flux-density/';
+  const SRC_LIB = 'https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/10%3A_Magnetic_Circuits_and_Transformers/10.3%3A_Magnetic_Circuits';
+
+  // ---------- the rules (pure) ----------
+  const MU0 = 4 * Math.PI * 1e-7;                                // H/m, the permeability of free space
+  const muR = (B, H) => B / (MU0 * H);                           // μr = B ÷ (μ0H)
+  const CM2 = 10000;                                             // cm² in a m²
+  const bT = (phiMWb, a, b) => phiMWb / 1000 / (a * b / CM2);    // B = Φ ÷ A, Φ in mWb, sides in cm
+  // The example cast-iron table, H in A/m and B in T.
+  const TAB = [[200, 0.05], [500, 0.18], [1500, 0.42], [3000, 0.62], [5000, 0.75], [7000, 0.80]];
+  const MUS = TAB.map((q) => Math.round(muR(q[1], q[0])));       // 199, 286, 223, 164, 119, 91
+  // The coil: 12 cm by 8 cm, 80 turns, 1.4 T, 1200 rev/min, 5 A as a motor.
+  const BF = 1.4, LS = 0.12, SS = 0.08, NT = 80, IM = 5, RPM = 1200;
+  const AR = LS * SS;                                            // 0.0096 m²
+  const NS = RPM / 60;                                           // 20 rev/s
+  const F1 = BF * IM * LS;                                       // F = BIl on one long side: 0.84 N
+  const FN = NT * F1;                                            // 80 turns: 67.2 N
+  const TPK = +(FN * SS).toFixed(2);                             // T = BIAN: 5.38 N m
+  const E0 = 2 * Math.PI * NS * NT * BF * AR;                    // Emax = 2πnNBA: 135.11 V
+  const EPK = +E0.toFixed(1);                                    // 135.1 V, as the lesson rounds it
+  const emfAt = (d) => EPK * sinD(d);                            // E = 135.1 sin θ
+  const torqueAt = (d) => TPK * sinD(d);                         // T = 5.38 sin θ
+  const PHI0 = BF * AR;                                          // flux through it face square to the field: 0.01344 Wb
+  const FW = 0.5 * 8 * 0.3;                                      // the wire example: 1.2 N
+  const EEX = 2 * Math.PI * (3000 / 60) * 100 * 0.5 * (0.10 * 0.05);   // the EMF example: 78.5 V
+  // The sketched loops: B against H, both scaled to ±1. Falling branch dir = +1, rising dir = −1.
+  const LOOPS = [{ hc: 0.08, w: 0.18, name: 'soft iron: narrow loop' }, { hc: 0.42, w: 0.24, name: 'hard steel: wide loop' }];
+  const lpB = (L, H, dir) => Math.tanh((H + dir * L.hc) / L.w);
+  function loopAt(L, u) { if (u < 0.5) { const H = 1 - 4 * u; return [H, lpB(L, H, 1)]; } const H = -1 + 4 * (u - 0.5); return [H, lpB(L, H, -1)]; }
+  function loopArea(L) { let a = 0; for (let k = 0; k < 400; k++) { const H = -1 + 2 * (k + 0.5) / 400; a += (lpB(L, H, 1) - lpB(L, H, -1)) * 2 / 400; } return a; }
+
+  // The typed answers, worked from the rules, and the slips that become hints.
+  const A_B2 = +(bT(0.15, 20, 10) * 1000).toFixed(1);            // 7.5 mT
+  const A_MU1 = Math.round(muR(0.42, 1500));                     // 223
+  const A_MU2 = Math.round(muR(0.80, 7000));                     // 91
+  const A_F = +F1.toFixed(2);                                    // 0.84 N
+  const A_SQ = +(1 * 10 * (0.2 * 0.2) * 100).toFixed(2);         // 40 N m
+  const A_EM = +E0.toFixed(1);                                   // 135.1 V
+  const A_E40 = +emfAt(40).toFixed(1);                           // 86.8 V
+  const A_T40 = +torqueAt(40).toFixed(2);                        // 3.46 N m
+  const A_PHI = +(PHI0 * 1000).toFixed(1);                       // 13.4 mWb
+  const MU_SLIPS = (B, H) => [{ value: +(B / H).toPrecision(3), hint: 'That is B ÷ H. Divide by μ0 too.' },
+    { value: Math.round(B / (1e-7 * H)), hint: 'μ0 is 4π × 10⁻⁷, not 10⁻⁷.' }];
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const STEPS = [
+    { show: true, pic: 'face', name: 'Flux and flux density', dur: 3.2,
+      text: '*Flux*, Φ, in webers, is the total field crossing an area. The dots stand for flux coming straight out of this pole face. *Flux density*, B, is the flux through each square metre. So B = Φ ÷ A, in teslas, and the other way round Φ = B × A. One tesla is one weber per square metre. Areas often come in cm². The inset square is 100 cm a side, so 1 m² is 10,000 cm².',
+      rows: ['5 × 4 = 20 cm²', '20 ÷ 10,000 = 0.002 m²', '0.06 mWb = 0.00006 Wb', { s: 'B = 0.00006 ÷ 0.002 = 0.03 T, or 30 mT', end: true },
+        { s: '~Divide by 100 instead: 20 ÷ 100 = 0.2 m², so B = 0.3 mT~. That is a hundred times too small.', bad: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'face2', name: 'A bigger pole face', rdur: 0.8,
+      ans: 'b2', alabel: 'Flux density', unit: 'mT', answer: A_B2, decimals: 1, want: '7.5 mT', mark: '7.5 mT',
+      slips: [{ value: +(0.15 / 1000 / (200 / 100) * 1000).toFixed(3), hint: '1 m² is 10,000 cm², not 100. Divide 200 cm² by 10,000.' },
+        { value: Math.round(0.15 / (200 / CM2) * 1000), hint: '0.15 mWb is 0.00015 Wb. Milli is a thousandth.' },
+        { value: +(A_B2 / 1000).toFixed(4), hint: 'That is in teslas. Multiply by 1,000 for mT.' }],
+      task: 'A pole face 20 cm by 10 cm carries 0.15 mWb. What is the flux density, in mT to one place?',
+      hint: 'Turn cm² into m² and mWb into Wb first. More in Transformers and magnetism, lesson 1, Current makes a field.',
+      why: '20 × 10 = 200 cm², and 200 ÷ 10,000 = 0.02 m². 0.15 mWb is 0.00015 Wb. So B = 0.00015 ÷ 0.02 = 0.0075 T, which is 7.5 mT.' },
+    { show: true, pic: 'ring', name: 'Iron carries more flux', dur: 3.0, ring: { name: 'steel', B: '1.0', H: '800' },
+      text: 'A coil wound on a ring of steel drives flux round it. H, the *magnetising force*, is the coil\'s ampere-turns for each metre of the ring, in A/m. The rule is B = μ0μrH. Here μ0 = 4π × 10⁻⁷ H/m belongs to empty space. μr, the *relative permeability*, says how many times more flux the steel carries at the same H. So μr = B ÷ (μ0H), and it has no unit.',
+      rows: ['μ0H = 4π × 10⁻⁷ × 800 = 0.001005', { s: 'μr = 1.0 ÷ 0.001005 = 995', end: true }, 'The steel carries 995 times the flux empty space would at 800 A/m.'],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'ring', name: 'Cast iron at 1500 A/m', rdur: 0.8, ring: { name: 'cast iron', B: '0.42', H: '1500' },
+      ans: 'mu1', alabel: 'μr', unit: '', answer: A_MU1, decimals: 0, want: '223', mark: '223',
+      slips: MU_SLIPS(0.42, 1500),
+      task: 'Cast iron carries 0.42 T at H = 1500 A/m. What is its μr, to the nearest whole number?',
+      hint: 'Work out μ0H first, then divide B by it. More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
+      why: 'μ0H = 4π × 10⁻⁷ × 1500 = 0.001885. Then μr = 0.42 ÷ 0.001885 = 223.' },
+    { kind: 'typed', pic: 'ring', name: 'Cast iron at 7000 A/m', rdur: 0.8, ring: { name: 'cast iron', B: '0.80', H: '7000' },
+      ans: 'mu2', alabel: 'μr', unit: '', answer: A_MU2, decimals: 0, want: '91', mark: '91',
+      slips: MU_SLIPS(0.80, 7000),
+      task: 'The same cast iron carries 0.80 T at H = 7000 A/m. What is its μr now, to the nearest whole number?',
+      hint: 'Work out μ0H first, then divide B by it. More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
+      why: 'μ0H = 4π × 10⁻⁷ × 7000 = 0.008796. Then μr = 0.80 ÷ 0.008796 = 91. That is far less than its 223 at 1500 A/m.' },
+    { show: true, pic: 'bh', name: 'The B-H curve and its loop', dur: 3.2,
+      text: 'This example cast-iron table is plotted as B against H. A line from the origin to a point has slope μ0μr. It leans most at 500 A/m, then leans over as the curve flattens. That flattening is *saturation*. Picture the iron\'s own tiny magnets. Nearly all have lined up, so more H has little left to turn. With H back at zero, B stays at the *remanence*. A reverse H, the *coercive force*, brings B to zero. Soft iron\'s loop is narrow. Hard steel\'s is wide.',
+      still: () => { LOOP = 1; settle(); } },
+    { kind: 'pick', pic: 'loops', name: 'A permanent magnet', rdur: 0.8,
+      task: 'Which material suits a permanent magnet?',
+      opts: ['Soft iron: a narrow loop and low remanence', 'Hard steel: a wide loop and high remanence', 'Either: the loop makes no difference'], want: 'Hard steel: a wide loop and high remanence',
+      hints: { 'Soft iron: a narrow loop and low remanence': 'A narrow loop lets go of its flux when H is removed. A magnet must keep it.',
+        'Either: the loop makes no difference': 'The loop\'s width sets how much flux it keeps.' },
+      hint: 'Think what a magnet must do once H is removed. More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
+      why: 'A permanent magnet must keep its flux once H is removed. Hard steel\'s wide loop holds a high remanence. It takes a large coercive force to clear it. Soft iron\'s narrow loop lets its flux go.' },
+    { show: true, pic: 'link', name: 'Both ways: relay and transformer', dur: 3.6,
+      text: 'Current and field work both ways. In a relay, current round the coil makes the core a magnet. It pulls the armature and closes the contacts. With the current off, the spring opens them. In a transformer on AC, the primary\'s flux keeps changing. So the secondary has an EMF, a sine like the supply. On DC the flux builds once at switch-on, then holds steady. The secondary gives one brief kick, then nothing.',
+      still: () => { RELAY = 1; relayFrom = 1; settle(); } },
+    { kind: 'pick', pic: 'xf', name: 'A transformer on DC', rdur: 0.8,
+      task: 'A transformer\'s primary is switched onto a steady 24 V DC supply. Once the switch-on has passed, what EMF does the secondary give?',
+      opts: ['24 V scaled by the turns ratio', 'None: the flux has stopped changing', 'A steady DC voltage of its own'], want: 'None: the flux has stopped changing',
+      hints: { '24 V scaled by the turns ratio': 'The turns ratio scales an EMF made by changing flux. Steady DC makes steady flux.',
+        'A steady DC voltage of its own': 'An EMF needs the flux to change.' },
+      hint: 'Ask whether the flux is still changing. More in Transformers and magnetism, lesson 3, Changing flux makes a voltage.',
+      why: 'Once switched on, the DC current is steady, so the flux in the core is steady. An EMF needs the flux to change. So after its brief kick at switch-on, the secondary gives none.' },
+    { show: true, pic: 'wire', name: 'The force on a wire', dur: 3.0, out: true,
+      text: 'Here the field runs from the north pole on the left to the south pole on the right. A wire at right angles to a field feels a force, F = BIl. Here l is the length of wire in the field. Fleming\'s left hand gives the direction. The first finger points along the field, the second finger along the current and the thumb along the force. With the current out of the page, the force points up.',
+      rows: ['F = B × I × l', 'F = 0.5 × 8 × 0.3', { s: 'F = 1.2 N, up the screen', end: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'fcoil', name: 'One long side', rdur: 0.8,
+      face: { w: 8, h: 12, U: 11, y0: 38, hLab: '12 cm', wLab: '8 cm', iLab: '5 A', line: 'seen face on, field 1.4 T left to right', q: 'force on a long side: ? N', a: 'force on a long side: 0.84 N' },
+      ans: 'f12', alabel: 'Force', unit: 'N', answer: A_F, decimals: 2, want: '0.84 N', mark: '0.84 N',
+      slips: [{ value: Math.round(BF * IM * 12), hint: '12 cm is 0.12 m.' }, { value: +(BF * IM * SS).toFixed(2), hint: 'That uses the 8 cm side. The long side is 12 cm.' }],
+      task: 'One long side of a coil is 12 cm, carries 5 A and lies at right angles across 1.4 T. What force acts on that wire, in N to two places?',
+      hint: 'Use F = BIl, with l in metres.',
+      why: 'F = BIl = 1.4 × 5 × 0.12 = 0.84 N. Only the 12 cm of wire across the field counts.' },
+    { kind: 'pick', pic: 'wire2', name: 'Which way?', rdur: 0.8,
+      task: 'The same field runs left to right and the current flows into the page. Which way is the force?',
+      opts: ['Up the screen', 'Down the screen', 'Left to right, along the field', 'Into the page'], want: 'Down the screen',
+      hints: { 'Up the screen': 'That is the right hand. Motors use the left.',
+        'Left to right, along the field': 'The force is at right angles to both the field and the current.',
+        'Into the page': 'The force is at right angles to both the field and the current.' },
+      hint: 'Use your left hand: first finger along the field, second finger along the current.',
+      why: 'Point your left hand\'s first finger right, along the field. Point the second finger into the page, along the current. Your thumb then points down the screen.' },
+    { show: true, pic: 'torque', name: 'Torque on a coil', dur: 4.0, spin: 90, workTh: 90,
+      text: 'Here the coil is seen end on. One long side carries current into the page and the other out of it. Each side\'s force keeps its size and direction, always across the field. So only the part of the coil\'s width that lies along the field holds the two forces\' lines apart. That part is the width times sin θ. θ is measured from the coil\'s face square to the field. So T = BIAN sin θ. At θ = 0 the forces pull through the axle.',
+      rows: ['Each side\'s force: 80 × 0.84 = 67.2 N', 'With the face along the field, the sides are 8 cm apart', 'T = 67.2 × 0.08 = 5.38 N m', { s: 'That is BIAN = 1.4 × 5 × 0.0096 × 80 = 5.38 N m', end: true }],
+      still: () => stillWork(90) },
+    { kind: 'typed', pic: 'fcoil', name: 'A square coil', rdur: 0.8,
+      face: { w: 20, h: 20, U: 6, y0: 44, hLab: '20 cm', wLab: '20 cm', iLab: '10 A', line: '100 turns in 1 T, seen face on', q: 'greatest torque: ? N m', a: 'greatest torque: 40 N m' },
+      ans: 'sq', alabel: 'Greatest torque', unit: 'N m', answer: A_SQ, decimals: 0, tolerance: 0.3, want: '40 N m', mark: '40 N m',
+      slips: [{ value: 0.4, hint: 'Each of the 100 turns adds its own force.' }, { value: 4000, hint: '400 cm² is 0.04 m².' },
+        { value: 200, hint: 'That is the force on one side, in N. Multiply by the 0.2 m between the sides.' },
+        { value: 0, hint: 'That is the coil\'s dead position. The greatest torque comes with its face along the field.' }],
+      task: 'A square coil of 100 turns, 20 cm a side, carries 10 A in a 1 T field. What is its greatest torque, in N m?',
+      hint: 'The greatest torque is BIAN, with A in m². More in Mechanics and materials, lesson 2, Moments and beams.',
+      why: '20 cm by 20 cm is 400 cm², which is 0.04 m². So T = BIAN = 1 × 10 × 0.04 × 100 = 40 N m. As forces, each side feels 100 × 1 × 10 × 0.2 = 200 N, and 200 N × 0.2 m = 40 N m.' },
+    { show: true, pic: 'vel', name: 'The EMF of a turning coil', dur: 3.2, spin: 60,
+      text: 'Spun round, the same coil is a generator. A wire cutting straight across a field at speed v has an EMF, E = Blv. Each side\'s velocity arrow splits in two. The bold part runs straight across the field and cuts flux. The other part runs along the field and cuts none. The peak comes when both sides cut straight across: Emax = 2πnNBA, with n in rev/s. The reason is drawn under the coil.',
+      rows: ['100 turns, 10 cm by 5 cm, in 0.5 T at 3000 rev/min', 'n = 3000 ÷ 60 = 50 rev/s', 'A = 0.10 × 0.05 = 0.005 m²', { s: 'Emax = 2π × 50 × 100 × 0.5 × 0.005 = 78.5 V', end: true }],
+      still: () => stillWork(60) },
+    { kind: 'typed', pic: 'coilq', name: 'The greatest EMF', rdur: 0.8,
+      ans: 'em', alabel: 'Greatest EMF', unit: 'V', answer: A_EM, decimals: 1, want: '135.1 V', mark: '135.1 V',
+      slips: [{ value: +(E0 * 60).toFixed(1), hint: '1200 rev/min is 20 rev/s.' }, { value: +(E0 / (2 * Math.PI)).toFixed(1), hint: '2π turns rev/s into rad/s.' },
+        { value: +(E0 * 100).toFixed(1), hint: '96 cm² is 0.0096 m².' }, { value: +(E0 / 2).toFixed(1), hint: 'Both long sides cut the flux, and their EMFs add.' }],
+      task: 'A coil 12 cm by 8 cm, 80 turns, spins at 1200 rev/min in 1.4 T. What is its greatest EMF, in V to one place?',
+      hint: 'Turn rev/min into rev/s and cm² into m² first. More in AC circuits, lesson 1, AC from a turning coil.',
+      why: 'n = 1200 ÷ 60 = 20 rev/s. A = 0.12 × 0.08 = 0.0096 m². So Emax = 2π × 20 × 80 × 1.4 × 0.0096 = 135.1 V.' },
+    { show: true, pic: 'main', name: 'The coil turning', dur: 4.0, spin: 90, workTh: 45,
+      text: 'Each side moves at right angles to the coil\'s face. So its velocity makes the angle θ with the field. Only the bold part, v sin θ, cuts flux. At 0° the sides slide along the flux, so the EMF and torque are zero. The flux through the coil is greatest there, but for that moment it is not changing. At 90° they cut straight across, the flux changes fastest, and both peak. Past 180° the sides cut the other way and the EMF reverses.',
+      rows: ['E = 135.1 × sin 45° = 95.5 V', { s: 'T = 5.38 × sin 45° = 3.80 N m', end: true }],
+      still: () => stillWork(45) },
+    { kind: 'typed', pic: 'wave', wave: 'E', name: 'The EMF at 40°', rdur: 0.8,
+      ans: 'e40', alabel: 'EMF', unit: 'V', answer: A_E40, decimals: 1, want: '86.8 V', mark: '86.8 V',
+      slips: [{ value: +(EPK * cosD(40)).toFixed(1), hint: 'θ is measured from the face square to the field, so use sin.' },
+        { value: +(EPK * Math.sin(40)).toFixed(1), hint: 'Your calculator is in radians. Switch it to degrees.' },
+        { value: +(EPK * 40 / 90).toFixed(1), hint: 'The EMF follows a sine, not a straight line.' }],
+      task: 'At θ = 40°, what EMF does the coil make, in V to one place?',
+      hint: 'Use E = 135.1 sin θ, with the calculator in degrees. More in Trigonometry, lesson 3, Round the circle: any angle.',
+      why: 'E = Emax sin θ = 135.1 × sin 40° = 135.1 × 0.6428 = 86.8 V.' },
+    { kind: 'typed', pic: 'wave', wave: 'T', name: 'The torque at 40°', rdur: 0.8,
+      ans: 't40', alabel: 'Torque', unit: 'N m', answer: A_T40, decimals: 2, want: '3.46 N m', mark: '3.46 N m',
+      slips: [{ value: +(TPK * cosD(40)).toFixed(2), hint: 'Use sin θ, as for the EMF.' }, { value: TPK, hint: 'That is the torque at 90°.' },
+        { value: +(TPK * Math.sin(40)).toFixed(2), hint: 'Switch your calculator to degrees.' }],
+      task: 'Run as a motor with 5 A through it, what torque does the coil give at θ = 40°, in N m to two places?',
+      hint: 'Use T = 5.38 sin θ. More in Trigonometry, lesson 3, Round the circle: any angle.',
+      why: 'T = 5.38 × sin 40° = 5.38 × 0.6428 = 3.46 N m. The torque follows the same sine as the EMF.' },
+    { kind: 'typed', pic: 'flux0', name: 'Flux at 0°', rdur: 0.8,
+      ans: 'phi', alabel: 'Flux', unit: 'mWb', answer: A_PHI, decimals: 1, tolerance: 0.006, accept: [+(PHI0 * 1000).toFixed(2)], want: '13.4 mWb', mark: '13.4 mWb',
+      slips: [{ value: 0, hint: 'At 0° all the flux passes through. It is the EMF that is zero there.' }, { value: Math.round(BF * 0.96 * 1000), hint: '96 cm² is 0.0096 m².' },
+        { value: +PHI0.toFixed(4), hint: 'Multiply by 1,000 for mWb.' }],
+      task: 'How much flux passes through the coil at θ = 0°, face square to the field, in mWb to one place?',
+      hint: 'Use Φ = B × A, with A in m². More in AC circuits, lesson 1, AC from a turning coil.',
+      why: 'Face square to the field, all of it crosses the coil. Φ = B × A = 1.4 × 0.0096 = 0.01344 Wb, which is 13.4 mWb.' },
+  ];
+  const FINISH = 'Flux density is flux per square metre, B = Φ ÷ A. A current across a field feels a force, F = BIl, so a coil feels T = BIAN sin θ. Turned, the same coil makes E = 2πnNBA sin θ. Both peak at 90°, when the sides cut straight across the flux.';
+  const PICK = 'Choose one of the answers.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries), 'empty' or null.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank), WK = STEPS.map(() => 0);
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity, over = null;
+  let LOOP = 0, RELAY = 0, relayFrom = 0, SPIN = null, spinQ = null;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const thCtl = K.control({ id: 'th', label: 'Coil angle θ', min: 0, max: 360, step: 15, value: 90, fmt: (v) => Math.round(v) + '°', into: '#c-th' });
+  K.model((p) => ({ deg: Math.round(p.th), E: emfAt(p.th), Tq: torqueAt(p.th) }));
+  K.readout({ id: 'deg', label: 'Angle θ', fmt: (v) => Math.round(v) + '°', into: '#outs' });
+  K.readout({ id: 'E', label: 'EMF', fmt: (v) => num(v, 1) + NB + 'V', into: '#outs' });
+  K.readout({ id: 'Tq', label: 'Torque at 5 A', fmt: (v) => num(v, 2) + NB + 'N' + NB + 'm', into: '#outs' });
+
+  function cancelSpin() { if (SPIN) { SPIN = null; anim.pause(); T = Infinity; phase = 'free'; } }
+  function settle() { cancelSpin(); phase = 'free'; T = Infinity; anim.pause(); K.refresh(); }
+  // A demonstration's still: the working all written, the coil at the angle the working uses.
+  function stillWork(th) {
+    const i = at();
+    cancelSpin();
+    if (th != null) { thCtl.set(th, true); spinQ = th; }
+    WK[i] = 1; settle();
+  }
+  const workBtn = K.button({ label: 'Work it', into: '#tools', press: () => {
+    const i = at(), d = STEPS[i];
+    if (finished || !d.show || !d.rows) return;
+    cancelSpin();
+    if (d.workTh != null) { thCtl.set(d.workTh, true); spinQ = d.workTh; }
+    WK[i] = 1; phase = 'work'; play(0.35 + 0.55 * d.rows.length);
+  } });
+  const loopBtn = K.button({ label: 'Take H back', into: '#tools', press: () => {
+    if (finished || STEPS[at()].pic !== 'bh') return;
+    LOOP = 1; phase = 'loop'; play(3.3);
+  } });
+  const relayBtn = K.button({ label: 'Energise', into: '#tools', press: () => {
+    if (finished || STEPS[at()].pic !== 'link') return;
+    relayFrom = relayNow(); RELAY = RELAY ? 0 : 1; phase = 'relay'; play(0.7);
+  } });
+  const swBtn = K.button({ label: 'Switch on', secondary: true, into: '#tools', press: () => {
+    if (finished || STEPS[at()].pic !== 'link') return;
+    phase = 'sw'; play(2.2);
+  } });
+  const turnBtn = K.button({ label: 'Turn', into: '#tools', press: () => {
+    if (finished || STEPS[at()].pic !== 'main') return;
+    if (phase === 'spin' && SPIN && anim.playing()) { cancelSpin(); return; }
+    thCtl.set(0, true); spinQ = 0;
+    SPIN = { from: 0, to: 360, t0: 0.1, dur: 4.8 }; phase = 'spin'; play(5.0);
+  } });
+  const pickBtns = [0, 1, 2, 3].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const spec = { id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } };
+    if (d.tolerance != null) spec.tolerance = d.tolerance;
+    const a = K.answer(spec);
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right') startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    cancelSpin(); finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); WK = STEPS.map(() => 0); finished = false; lastStep = -1; LOOP = 0; RELAY = 0; relayFrom = 0;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration, each button's motion and the motion after an answer;
+  // with reduced motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    if (SPIN) spinTick();
+    paint();
+    if (T >= motionEnd) { if (SPIN) endSpin(); return false; }
+    return true;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { if (SPIN) endSpin(); T = Infinity; paint(); } });
+  function play(dur) {
+    if (REDUCE || testing()) {
+      if (SPIN) { const to = SPIN.to; SPIN = null; spinQ = to; thCtl.set(to, true); }
+      T = Infinity; anim.pause(); paint(); return;
+    }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  // The coil turning steadily: its own angle moves smoothly; the slider (and so the readouts)
+  // follows in its 15° steps.
+  function spinNow() { return SPIN.from + (SPIN.to - SPIN.from) * (T === Infinity ? 1 : K.clamp((T - SPIN.t0) / SPIN.dur, 0, 1)); }
+  function spinTick() {
+    const q = Math.min(SPIN.to, Math.floor(spinNow() / 15 + 1e-9) * 15);
+    if (q !== spinQ) { spinQ = q; thCtl.set(q, true); K.refresh(); }
+  }
+  function endSpin() { const to = SPIN.to; SPIN = null; spinQ = to; thCtl.set(to, true); phase = 'free'; T = Infinity; K.refresh(); }
+  function thNow() {
+    if (over && over.th != null) return over.th;
+    if (SPIN) { reg(SPIN.t0, SPIN.t0 + SPIN.dur); return spinNow(); }
+    return thCtl.get();
+  }
+  function relayNow() { return phase === 'relay' && T !== Infinity ? K.lerp(relayFrom, RELAY, trav(0, 0.6)) : RELAY; }
+  function enter(id) {
+    if (REDUCE) return;
+    const bx = el(id);
+    bx.classList.remove('enter');
+    void bx.getBoundingClientRect();
+    bx.classList.add('enter');
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art'), ui = el('ui');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, dd) { dd = dd == null ? 0.5 : dd; reg(t0, t0 + dd); return K.arrive(T, t0, dd); }
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function lin(a, b) { reg(a, b); return T === Infinity ? 1 : K.clamp((T - a) / (b - a), 0, 1); }
+  function part(a, rise, draw) {
+    if (!(a > 0.001)) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const xf = (b) => [K.clamp(1 - 2 * b, 0, 1), K.clamp(2 * b - 1, 0, 1)];   // a label swap: the old fades out before the new fades in
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const poly = (pts) => 'M' + pts.map((q) => r1(q[0]) + ' ' + r1(q[1])).join('L');
+  // An arrow from p to q with a filled head; null when too short to draw.
+  function arrow(p, q, cls, hcls, head) {
+    const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), h = head || 8;
+    if (L < h + 2) return null;
+    const ux = dx / L, uy = dy / L, bx = q[0] - ux * h, by = q[1] - uy * h, w = h * 0.55;
+    const l = ln(p[0], p[1], bx + ux, by + uy, cls);
+    pth('M' + r1(q[0]) + ' ' + r1(q[1]) + 'L' + r1(bx - uy * w) + ' ' + r1(by + ux * w) + 'L' + r1(bx + uy * w) + ' ' + r1(by - ux * w) + 'Z', hcls);
+    return l;
+  }
+  function chev(x, y, dir, cls) {
+    const a = 5, b = 4.5;
+    const P = { u: [[x, y - a], [x - b, y + a], [x + b, y + a]], d: [[x, y + a], [x - b, y - a], [x + b, y - a]],
+      l: [[x - a, y], [x + a, y - b], [x + a, y + b]], r: [[x + a, y], [x - a, y - b], [x - a, y + b]] }[dir];
+    add(K.svg('polygon', { class: cls, points: P.map((q) => q.map(r1).join(',')).join(' ') }));
+  }
+  // A wire seen end on: a dot for current coming out of the page, a cross for current going in.
+  function wireEnd(p, kind, r) {
+    r = r || 8;
+    circ(p[0], p[1], r, 'wire');
+    const c = r * 0.47;
+    if (kind === 'out') circ(p[0], p[1], 2.8, 'pdot');
+    else if (kind === 'in') { ln(p[0] - c, p[1] - c, p[0] + c, p[1] + c, 'px'); ln(p[0] - c, p[1] + c, p[0] + c, p[1] - c, 'px'); }
+  }
+  function fluxDot(x, y, r) { circ(x, y, r, 'fdot'); circ(x, y, 1.8, 'fdc'); }
+  // A cell on an upright wire, its long (positive) plate on top.
+  function cell(x, y) { box(x - 3, y, 6, 10, 'cgap'); ln(x - 13, y, x + 13, y, 'cpl'); ln(x - 7, y + 10, x + 7, y + 10, 'cps'); }
+  // Each DO step's label: a question mark until the answer is in, then the answer.
+  function swap(c, x, y, q, a, cls, anchor) {
+    const B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
+    part(xf(B)[0], 0, () => tx(x, y, q, cls, anchor));
+    part(xf(B)[1], 0, () => tx(x, y, a, cls, anchor));
+  }
+  const widths = {};
+  function tw(s, cls) {
+    const k = cls + '|' + s;
+    if (widths[k]) return widths[k];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, s));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[k] = w; return w; }
+    return String(s).length * 7;
+  }
+  // A key inside the drawing, in rows: each item a swatch and its name. Returns the bottom.
+  function keyRows(items, y, a) {
+    let x = 8, row = 0;
+    items.forEach((it) => {
+      const w = it.w + 6 + tw(it.label, 'ky');
+      if (x > 8 && x + w > 334) { x = 8; row++; }
+      const yy = y + row * 22, x0 = x;
+      part(a == null ? 1 : a, 0, () => { it.sw(x0, yy); tx(x0 + it.w + 6, yy + 4.5, it.label, 'ky', 'start'); });
+      x += w + 16;
+    });
+    return y + row * 22 + 12;
+  }
+  const kLine = (cls, label) => ({ w: 22, sw: (x, y) => ln(x, y, x + 22, y, cls), label });
+  const kArrow = (cls, hcls, label) => ({ w: 24, sw: (x, y) => arrow([x, y], [x + 24, y], cls, hcls, 7), label });
+  // Magnet poles either side of a gap, and the field running across it, north to south.
+  function poles(a, x0, x1, top, bot, lines, on) {
+    part(a, 0, () => {
+      box(x0 - 24, top, 24, bot - top, 'pole', 3); box(x1, top, 24, bot - top, 'pole', 3);
+      tx(x0 - 12, (top + bot) / 2 + 6, 'N', 'pl'); tx(x1 + 12, (top + bot) / 2 + 6, 'S', 'pl');
+      lines.forEach((y) => { const o = on && on(y) ? ' on' : ''; ln(x0, y, x1 - 8, y, 'fl' + o); pth('M' + x1 + ' ' + y + 'l-9 -4v8z', 'flh' + o); });
+    });
+  }
+
+  // ---------- screens 1 and 2: pole faces ----------
+  function drawFace(d, st, c) {
+    const A = (t) => (phase === 'open' ? arr(t) : 1), X0 = 50, Y0 = 32, U = 24;
+    tx(110, 20, 'pole face', 'tb');
+    part(A(0.4), 0, () => {
+      box(X0, Y0, 5 * U, 4 * U, 'face', 2);
+      for (let k = 1; k < 5; k++) ln(X0 + k * U, Y0, X0 + k * U, Y0 + 4 * U, 'grid');
+      for (let k = 1; k < 4; k++) ln(X0, Y0 + k * U, X0 + 5 * U, Y0 + k * U, 'grid');
+    });
+    part(A(0.9), 0, () => { for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) fluxDot(X0 + (i + 0.5) * U, Y0 + (j + 0.5) * U, 5.5); });
+    part(A(1.4), 0, () => {
+      pth('M' + X0 + ' ' + (Y0 + 4 * U + 6) + 'v6H' + (X0 + 5 * U) + 'v-6', 'brk');
+      tx(X0 + 2.5 * U, Y0 + 4 * U + 28, '5 cm', 't');
+      pth('M' + (X0 - 6) + ' ' + Y0 + 'h-6V' + (Y0 + 4 * U) + 'h6', 'brk');
+      tx(X0 - 16, Y0 + 2 * U + 4.5, '4 cm', 't', 'end');
+      tx(110, 180, 'Φ = 0.06 mWb', 't');
+    });
+    // The inset: a square metre, 100 cm a side, ruled in 10 cm squares, with the pole face to its scale.
+    const IX0 = 205, IY0 = 32, IU = 1.2;
+    part(A(2.0), 0, () => {
+      tx(265, 20, 'one square metre', 'tb');
+      box(IX0, IY0, 100 * IU, 100 * IU, 'inset', 0);
+      for (let k = 1; k < 10; k++) { ln(IX0 + k * 12, IY0, IX0 + k * 12, IY0 + 120, 'grid'); ln(IX0, IY0 + k * 12, IX0 + 120, IY0 + k * 12, 'grid'); }
+      tx(265, 172, '100 cm by 100 cm', 't');
+      tx(265, 190, '= 10,000 cm²', 't');
+    });
+    part(A(2.6), 0, () => { box(IX0 + 1, IY0 + 1, 5 * IU, 4 * IU, 'tiny', 0); box(IX0 + 9, IY0 + 4, 70, 18, 'lbg', 3); tx(IX0 + 12, IY0 + 17, 'pole face', 'lb', 'start'); });
+    REC.h = keyRows([{ w: 14, sw: (x, y) => fluxDot(x + 7, y, 5.5), label: 'flux coming out of the face' }], 214, A(0.9)) + 4;
+    REC.said = 'A pole face 5 cm by 4 cm, ruled into 20 square centimetres, each with a dot of flux coming out of it, 0.06 milliwebers in all. Beside it, a square metre 100 cm a side, ruled into 10 cm squares, with the pole face drawn to its scale in one corner.';
+  }
+  function drawFace2(d, st, c) {
+    const X0 = 60, Y0 = 32, U = 12;
+    tx(180, 20, 'Φ = 0.15 mWb', 'tb');
+    box(X0, Y0, 20 * U, 10 * U, 'face', 2);
+    for (let i = 0; i < 10; i++) for (let j = 0; j < 5; j++) fluxDot(X0 + (2 * i + 1) * U, Y0 + (2 * j + 1) * U, 4.5);
+    pth('M' + X0 + ' ' + (Y0 + 10 * U + 6) + 'v6H' + (X0 + 20 * U) + 'v-6', 'brk');
+    tx(180, Y0 + 10 * U + 28, '20 cm', 't');
+    pth('M' + (X0 - 6) + ' ' + Y0 + 'h-6V' + (Y0 + 10 * U) + 'h6', 'brk');
+    tx(X0 - 16, Y0 + 5 * U + 4.5, '10 cm', 't', 'end');
+    swap(c, 180, 204, 'B = ? mT', 'B = ' + num(A_B2, 1) + ' mT', 'nv');
+    REC.h = 214;
+    REC.said = 'A pole face 20 cm by 10 cm with flux coming out of it, 0.15 milliwebers in all.' + (c.sv ? ' Its flux density is 7.5 millitesla.' : ' Its flux density is unknown.');
+  }
+
+  // ---------- screens 3 to 5: a coil on a ring of iron ----------
+  const RX = 110, RY = 28, RS = 150, RT = 30;
+  function drawRing(d, st, c) {
+    const sh = !!d.show, A = (t) => (sh && phase === 'open' ? arr(t) : 1), m = d.ring, hx = RX + RS / 2;
+    part(A(0.4), 0, () => { box(RX, RY, RS, RS, 'iron', 18); box(RX + RT, RY + RT, RS - 2 * RT, RS - 2 * RT, 'hole', 6); });
+    part(A(0.9), 0, () => {
+      pth('M102 69H82M102 139H82', 'lead'); circ(79, 69, 3, 'term'); circ(79, 139, 3, 'term');
+      for (let k = 0; k < 8; k++) box(102, 66 + k * 10, 46, 6, 'turn', 3);
+      tx(96, 109, 'coil', 't', 'end');
+    });
+    part(A(1.4), 0, () => {
+      box(RX + RT / 2, RY + RT / 2, RS - RT, RS - RT, 'mpath', 12);
+      chev(hx, RY + RT / 2, 'r', 'fch'); chev(RX + RS - RT / 2, RY + RS / 2, 'd', 'fch'); chev(hx, RY + RS - RT / 2, 'l', 'fch');
+    });
+    part(A(1.9), 0, () => {
+      tx(hx, 92, m.name, 'tb');
+      tx(hx, 112, 'B = ' + m.B + ' T', 't');
+      tx(hx, 200, 'H = ' + m.H + ' A/m round the mean path', 't');
+    });
+    if (!sh) swap(c, hx, 135, 'μr = ?', 'μr = ' + d.answer, 'nv');
+    REC.h = keyRows([kLine('mpath', 'mean path'), { w: 12, sw: (x, y) => chev(x + 6, y, 'r', 'fch'), label: 'flux' }], 224, A(1.4)) + 4;
+    REC.said = 'A coil wound on one side of a square ring of ' + m.name + ', driving flux round it: ' + m.B + ' tesla at H = ' + m.H + ' amperes per metre round the mean path.' +
+      (sh ? '' : c.sv ? ' Its relative permeability is ' + d.answer + '.' : ' Its relative permeability is unknown.');
+  }
+
+  // ---------- screens 6 and 7: the B-H curve and the loops ----------
+  const BX0 = 50, BX1 = 320, BY0 = 170, BY1 = 30;
+  const bx = (H) => BX0 + H / 7000 * (BX1 - BX0), by = (B) => BY0 - B / 0.9 * (BY0 - BY1);
+  // The curve through the table's points: a monotone cubic, so it never overshoots between them.
+  const CURVE = (function () {
+    const P = [[0, 0]].concat(TAB), k = P.length, dx = [], m = [], t = [];
+    for (let i = 0; i < k - 1; i++) { dx[i] = P[i + 1][0] - P[i][0]; m[i] = (P[i + 1][1] - P[i][1]) / dx[i]; }
+    t[0] = m[0]; t[k - 1] = m[k - 2];
+    for (let i = 1; i < k - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+    for (let i = 0; i < k - 1; i++) {
+      const a = t[i] / m[i], b = t[i + 1] / m[i], s = a * a + b * b;
+      if (s > 9) { const q = 3 / Math.sqrt(s); t[i] = q * a * m[i]; t[i + 1] = q * b * m[i]; }
+    }
+    const out = [];
+    for (let i = 0; i < k - 1; i++) for (let j = 0; j < 16; j++) {
+      const u = j / 16, h = dx[i], u2 = u * u, u3 = u2 * u;
+      out.push([P[i][0] + u * h, (2 * u3 - 3 * u2 + 1) * P[i][1] + (u3 - 2 * u2 + u) * h * t[i] + (-2 * u3 + 3 * u2) * P[i + 1][1] + (u3 - u2) * h * t[i + 1]]);
+    }
+    out.push(P[k - 1]);
+    return out;
+  })();
+  const ramp = (u, u0) => K.clamp((u - u0) * 25, 0, 1);
+  function loopDraw(L, cx, cy, hw, hh, u, pen, marks) {
+    const P = (H, B) => [cx + H * hw, cy - B * hh];
+    ln(cx - hw - 4, cy, cx + hw + 4, cy, 'ax'); ln(cx, cy - hh - 6, cx, cy + hh + 6, 'ax');
+    tx(cx + hw + 7, cy + 4.5, 'H', 'tk', 'start'); tx(cx + 7, cy - hh - 4, 'B', 'tk', 'start');
+    const pts = [];
+    for (let k = 0; k <= 80; k++) { const H = 1 - 2 * k / 80; pts.push(P(H, lpB(L, H, 1))); }
+    for (let k = 0; k <= 80; k++) { const H = -1 + 2 * k / 80; pts.push(P(H, lpB(L, H, -1))); }
+    pth(poly(pts) + 'Z', 'lp');
+    const rm = P(0, lpB(L, 0, 1)), cf = P(-L.hc, 0);
+    if (marks.r > 0.001) part(marks.r, 0, () => circ(rm[0], rm[1], 4.5, 'mk'));
+    if (marks.c > 0.001) part(marks.c, 0, () => circ(cf[0], cf[1], 4.5, 'mko'));
+    if (pen) { const q = loopAt(L, u), p = P(q[0], q[1]); circ(p[0], p[1], 5, 'pen'); }
+  }
+  function drawBH(d, st, c) {
+    const A = (t) => (phase === 'open' ? arr(t) : 1), G = phase === 'open' ? trav(0.9, 2.2) : 1;
+    part(A(0.4), 0, () => {
+      ln(BX0, BY1 - 8, BX0, BY0, 'ax'); ln(BX0, BY0, BX1 + 6, BY0, 'ax');
+      [0, 0.3, 0.6, 0.9].forEach((b) => { ln(BX0 - 4, by(b), BX0, by(b), 'ax'); tx(BX0 - 7, by(b) + 4.5, num(b), 'tk', 'end'); });
+      [0, 2000, 4000, 6000].forEach((h) => { ln(bx(h), BY0, bx(h), BY0 + 5, 'ax'); tx(bx(h), BY0 + 19, String(h), 'tk'); });
+      tx(6, 16, 'B (T)', 'mu', 'start'); tx(BX1, BY0 + 36, 'H (A/m)', 'mu', 'end');
+    });
+    part(A(1.6), 0, () => TAB.forEach((q, k) => ln(bx(0), by(0), bx(q[0]), by(q[1]), k === 1 ? 'steep' : 'chord')));
+    if (G > 0.001) { const n = Math.max(2, Math.round(CURVE.length * G)); pth(poly(CURVE.slice(0, n).map((q) => [bx(q[0]), by(q[1])])), 'cv'); }
+    part(A(1.2), 0, () => TAB.forEach((q) => circ(bx(q[0]), by(q[1]), 4.5, 'dc')));
+    // The table, with each point's μr worked out.
+    part(A(2.0), 0, () => {
+      box(117, 249, 42, 18, 'cell', 3);
+      [['H (A/m)', TAB.map((q) => String(q[0]))], ['B (T)', TAB.map((q) => q[1].toFixed(2))], ['μr', MUS.map(String)]].forEach((r, j) => {
+        const y = 222 + 20 * j;
+        tx(8, y, r[0], 'mu', 'start');
+        r[1].forEach((v, k) => tx(92 + 46 * k, y, v, 't'));
+      });
+    });
+    const k1 = keyRows([kLine('chord', 'line from the origin: slope μ0μr'), kLine('steep', 'the steepest, at 500 A/m')], 286, A(2.0));
+    // The two loops: Take H back runs the pen round each, marking where it passes the remanence and the coercive force.
+    const u = phase === 'loop' && T !== Infinity ? lin(0.1, 3.1) : LOOP ? 1 : 0, CY2 = k1 + 60;
+    part(A(2.6), 0, () => LOOPS.forEach((L, k) => {
+      const cx = k ? 255 : 85;
+      loopDraw(L, cx, CY2, 62, 36, u, true, { r: ramp(u, 0.25), c: ramp(u, (1 + L.hc) / 4) });
+      tx(cx, CY2 + 56, L.name, 't');
+    }));
+    REC.loopU = u;
+    REC.h = keyRows([{ w: 10, sw: (x, y) => circ(x + 5, y, 4.5, 'mk'), label: 'remanence' }, { w: 10, sw: (x, y) => circ(x + 5, y, 4.5, 'mko'), label: 'coercive force' }], CY2 + 78, A(2.6)) + 4;
+    REC.said = 'The example cast-iron table plotted as flux density against H, its six points joined into a curve that flattens past 1500 amperes per metre. Lines from the origin to each point, the steepest to the point at 500. Below, a table of each point with its relative permeability: 199, 286, 223, 164, 119 and 91. Under it, two sketched loops side by side: soft iron\'s narrow, hard steel\'s wide.' +
+      (u >= 1 ? ' Their remanence and coercive force are marked.' : '');
+  }
+  function drawLoops(d, st, c) {
+    const B = c.sv ? (c.run ? arr(0.2, 0.5) : 1) : 0;
+    LOOPS.forEach((L, k) => {
+      const cx = k ? 255 : 85;
+      loopDraw(L, cx, 98, 64, 52, 1, false, { r: 1, c: 1 });
+      tx(cx, 180, L.name, 't');
+    });
+    part(B, 0, () => tx(255, 198, 'keeps its flux: a magnet', 'nv'));
+    REC.h = keyRows([{ w: 10, sw: (x, y) => circ(x + 5, y, 4.5, 'mk'), label: 'remanence' }, { w: 10, sw: (x, y) => circ(x + 5, y, 4.5, 'mko'), label: 'coercive force' }], 222) + 4;
+    REC.said = 'Two sketched loops of flux density against H: soft iron\'s narrow, with low remanence; hard steel\'s wide, with high remanence and a large coercive force.' + (c.sv ? ' Hard steel keeps its flux, so it makes the magnet.' : '');
+  }
+
+  // ---------- screens 8 and 9: a relay and a transformer ----------
+  function drawLink(d, st, c) {
+    const A = (t) => (phase === 'open' ? arr(t) : 1), s = relayNow(), ang = -7 * (1 - s);
+    // The relay: an iron frame and core, the coil on the core, the armature on its hinge, the spring and the contacts.
+    part(A(0.4), 0, () => {
+      box(34, 44, 12, 82, 'iron', 2); box(34, 118, 50, 8, 'iron', 2); box(60, 54, 24, 64, 'iron', 2);
+      for (let k = 0; k < 6; k++) box(54, 61 + k * 9.4, 36, 6, 'turn', 3);
+      pth('M90 64H108M90 111H108', 'lead'); circ(111, 64, 3, 'term'); circ(111, 111, 3, 'term');
+      tx(118, 92, 'coil', 't', 'start');
+      ln(138, 8, 172, 8, 'lead');
+      box(198, 53, 8, 5, 'ctc', 1); pth('M202 58V82H232', 'lead'); circ(235, 82, 3, 'term');
+      const ga = add(K.svg('g', { transform: 'rotate(' + r1(ang) + ' 40 44)' }));
+      const keep = into; into = ga;
+      box(40, 40, 166, 8, 'arm', 2); box(198, 48, 8, 5, 'ctc', 1);
+      into = keep;
+      circ(40, 44, 4, 'term');
+      const ca = Math.cos(ang * RAD), sa = Math.sin(ang * RAD), sx = 40 + 115 * ca + 4 * sa, sy = 44 + 115 * sa - 4 * ca;
+      const zz = [[155, 8]];
+      for (let k = 1; k < 8; k++) zz.push([155 + (k % 2 ? 5 : -5) + (sx - 155) * k / 8, 8 + (sy - 8) * k / 8]);
+      zz.push([sx, sy]);
+      pth(poly(zz), 'spr');
+      tx(100, 24, 'armature', 'lb'); tx(166, 24, 'spring', 'lb', 'start');
+      part(xf(s)[0], 0, () => tx(216, 52, 'contacts open', 'lb', 'start'));
+      part(xf(s)[1], 0, () => tx(216, 52, 'contacts closed', 'lb', 'start'));
+      part(xf(s)[0], 0, () => tx(72, 142, 'core', 't'));
+      part(xf(s)[1], 0, () => tx(72, 142, 'core, now a magnet', 't'));
+      part(s, 0, () => { chev(72, 72, 'u', 'fch'); chev(72, 100, 'u', 'fch'); chev(99, 64, 'l', 'cch'); chev(99, 111, 'r', 'cch'); });
+    });
+    // The transformer: an iron ring, the primary on its supply, the secondary's two ends.
+    part(A(1.2), 0, () => {
+      box(54, 166, 96, 96, 'iron', 12); box(74, 186, 56, 56, 'hole', 4);
+      pth('M48 193.5H24V202.5M48 233.5H24V224.5', 'lead'); circ(24, 213.5, 11, 'dev');
+      for (let k = 0; k < 6; k++) box(48, 191 + k * 8, 32, 5, 'turn', 2.5);
+      for (let k = 0; k < 5; k++) box(124, 195 + k * 9, 32, 5, 'turn', 2.5);
+      pth('M156 197.5H172M156 233.5H172', 'lead'); circ(175, 197.5, 3, 'term'); circ(175, 233.5, 3, 'term');
+      tx(24, 186, 'supply', 't'); tx(64, 280, 'primary', 't'); tx(140, 280, 'secondary', 't');
+      tx(263, 158, 'secondary EMF', 'mu');
+      tx(330, 174, 'on AC', 'tb', 'end'); tx(330, 230, 'on DC', 'tb', 'end');
+      ln(196, 196, 330, 196, 'zero'); ln(196, 252, 330, 252, 'zero');
+      ln(204, 176, 204, 268, 'sw0'); tx(204, 284, 'switch-on', 'mu', 'start');
+    });
+    const g = phase === 'open' ? trav(1.6, 3.2) : phase === 'sw' && T !== Infinity ? trav(0.1, 2.0) : 1;
+    if (g > 0.001) {
+      const xe = 196 + 134 * g, ac = [], dc = [];
+      for (let x = 196; x <= xe + 0.01; x += 2) {
+        ac.push([x, 196 - (x < 204 ? 0 : 16 * Math.sin(2 * Math.PI * (x - 204) / 52))]);
+        if (x < 204) dc.push([x, 252]); else { if (x === 204) dc.push([204, 252]); dc.push([x, 252 - 16 * Math.exp(-(x - 204) / 7)]); }
+      }
+      if (ac.length > 1) { pth(poly(ac), 'cv'); pth(poly(dc), 'cv'); }
+    }
+    part(phase === 'open' ? arr(3.0) : phase === 'sw' && T !== Infinity ? arr(1.6) : 1, 0, () => { tx(214, 240, 'brief kick', 'lb', 'start'); tx(330, 270, 'then nothing', 'lb', 'end'); });
+    REC.contacts = s >= 1 ? 'closed' : s <= 0 ? 'open' : 'moving';
+    REC.h = 292;
+    REC.said = 'A relay: a coil on an iron core, an armature on a hinge held up by a spring, and a pair of contacts, ' + (s >= 0.5 ? 'energised, the armature pulled down and the contacts closed.' : 'released, the armature up and the contacts open.') +
+      ' Below, a transformer and its secondary EMF from switch-on: on AC a steady sine, on DC one brief kick, then nothing.';
+  }
+  function drawXf(d, st, c) {
+    const B = c.sv ? (c.run ? arr(0.2, 0.5) : 1) : 0;
+    box(70, 34, 96, 96, 'iron', 12); box(90, 54, 56, 56, 'hole', 4);
+    pth('M64 61.5H30V76M64 101.5H30V86', 'lead'); cell(30, 76);
+    for (let k = 0; k < 6; k++) box(64, 59 + k * 8, 32, 5, 'turn', 2.5);
+    for (let k = 0; k < 5; k++) box(140, 63 + k * 9, 32, 5, 'turn', 2.5);
+    pth('M172 65.5H206V67M172 101.5H206V97', 'lead'); circ(206, 82, 15, 'dev');
+    swap(c, 206, 87, '? V', '0 V', 'nv');
+    tx(30, 124, '24 V DC', 't'); tx(206, 54, 'secondary', 't');
+    chev(118, 44, 'r', 'fch'); chev(118, 120, 'l', 'fch'); tx(118, 24, 'steady flux', 'ta');
+    part(B, 0, () => {
+      ln(240, 82, 332, 82, 'zero'); ln(246, 60, 246, 96, 'sw0');
+      const dc = [[240, 82], [246, 82]];
+      for (let x = 246; x <= 332; x += 2) dc.push([x, 82 - 18 * Math.exp(-(x - 246) / 6)]);
+      pth(poly(dc), 'cv'); tx(286, 124, 'kick, then zero', 'lb');
+    });
+    REC.h = 136;
+    REC.said = 'A transformer whose primary is switched onto a steady 24 V DC supply, with steady flux round its core and a meter across its secondary.' + (c.sv ? ' The meter reads 0 V: after one kick at switch-on, the EMF is zero.' : ' The meter\'s reading is unknown.');
+  }
+
+  // ---------- screens 10 to 12: a wire across the field ----------
+  const WLINES = [34, 50, 66, 82, 98, 114, 130, 146, 162];
+  function drawWire(d, st, c) {
+    const sh = !!d.show, A = (t) => (sh && phase === 'open' ? arr(t) : 1), W = [170, 98];
+    poles(A(0.4), 30, 310, 24, 172, WLINES);
+    part(A(0.4), 0, () => tx(170, 16, sh ? 'field B = 0.5 T, left to right' : 'field, left to right', 'ta'));
+    if (sh) {
+      part(A(1.4), 0, () => { arrow([170, 87], [170, 40], 'frc', 'frch', 10); tx(180, 58, 'F', 'nv', 'start'); });
+      part(A(0.9), 0, () => wireEnd(W, 'out', 10));
+      part(A(1.9), 0, () => { tx(170, 192, 'I = 8 A, out of the page', 't'); tx(170, 210, 'l = 0.3 m of wire in the field', 't'); });
+      // Fleming's left hand, drawn as three arrows at right angles.
+      part(A(2.4), 0, () => {
+        tx(332, 240, 'your left hand', 'tb', 'end');
+        box(68, 252, 46, 40, 'palm', 10);
+        arrow([91, 252], [91, 222], 'frc', 'frch', 9); tx(100, 230, 'thumb: force', 'lb', 'start');
+        arrow([114, 270], [170, 270], 'fla', 'flah', 9); tx(176, 274.5, 'first finger: field', 'lb', 'start');
+        wireEnd([91, 272], 'out', 8);
+        tx(8, 312, 'second finger: current, out of the page', 'lb', 'start');
+      });
+      REC.fdir = -1;
+      REC.h = 322;
+      REC.said = 'A north pole on the left and a south pole on the right, the field running across between them. A wire seen end on carries current out of the page, and the force on it points up. Below, a left hand drawn as three arrows: thumb up for the force, first finger right along the field, second finger out of the page along the current.';
+      return;
+    }
+    const B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
+    part(B, 0, () => { arrow([170, 109], [170, 156], 'frc', 'frch', 10); });
+    wireEnd(W, 'in', 10);
+    swap(c, 186, 140, 'force ?', 'force', 'nv', 'start');
+    tx(170, 192, 'current into the page', 't');
+    REC.fdir = c.sv ? 1 : 0;
+    REC.h = 204;
+    REC.said = 'The same field, left to right, and a wire seen end on carrying current into the page.' + (c.sv ? ' The force on it points down the screen.' : ' The force\'s direction is unknown.');
+  }
+  const FLINES = [27, 46, 65, 84, 103, 122, 141, 160, 179];
+  function drawFaceCoil(d, st, c) {
+    const f = d.face, w = f.w * f.U, h = f.h * f.U, x0 = 170 - w / 2, y0 = f.y0;
+    poles(1, 30, 310, 18, 188, FLINES);
+    box(x0, y0, w, h, 'cface', 2);
+    chev(x0, y0 + h / 2, 'u', 'cch'); chev(x0 + w, y0 + h / 2, 'd', 'cch'); chev(170, y0, 'r', 'cch'); chev(170, y0 + h, 'l', 'cch');
+    pth('M' + r1(x0 - 6) + ' ' + y0 + 'h-6V' + r1(y0 + h) + 'h6', 'brk'); tx(x0 - 17, 98, f.hLab, 't', 'end');
+    pth('M' + r1(x0) + ' ' + (y0 - 6) + 'v-6H' + r1(x0 + w) + 'v6', 'brk'); tx(170, y0 - 19, f.wLab, 't');
+    tx(x0 + w + 10, 117, f.iLab, 'nv', 'start');
+    tx(170, 208, f.line, 't');
+    swap(c, 170, 230, f.q, f.a, 'nv');
+    REC.h = 242;
+    REC.said = 'A rectangular coil seen face on, ' + f.hLab + ' tall and ' + f.wLab + ' wide, with ' + f.iLab + ' flowing round it, in a field running left to right across its face.' + (c.sv ? ' The answer, ' + d.want + ', is marked.' : '');
+  }
+
+  // ---------- screens 13 to 20: the coil seen end on ----------
+  const CX = 110, CY = 100, RC = 46, VL = 44;
+  const ELINES = [34, 50.5, 67, 83.5, 100, 116.5, 133, 149.5, 166];
+  const sideA = (d) => [CX + RC * sinD(d), CY - RC * cosD(d)];
+  const sideB = (d) => [CX - RC * sinD(d), CY + RC * cosD(d)];
+  const live3 = (d) => !!d.show && (d.pic === 'torque' || d.pic === 'vel' || d.pic === 'main');
+  function coilEnd(th, kinds) {
+    const pa = sideA(th), pb = sideB(th);
+    ln(pa[0], pa[1], pb[0], pb[1], 'coil');
+    circ(CX, CY, 3, 'axle');
+    wireEnd(pa, kinds ? kinds[0] : ''); wireEnd(pb, kinds ? kinds[1] : '');
+  }
+  // The angle from the face-square position (straight up from the axle) round to side A.
+  function angleMark(th) {
+    ln(CX, CY, CX, CY - 32, 'ref');
+    const m = ((th % 360) + 360) % 360;
+    if (m > 2 && m < 358) {
+      const r = 18, q = [CX + r * sinD(m), CY - r * cosD(m)];
+      pth('M' + CX + ' ' + (CY - r) + 'A' + r + ' ' + r + ' 0 ' + (m > 180 ? 1 : 0) + ' 1 ' + r1(q[0]) + ' ' + r1(q[1]), 'arc');
+    }
+    if (m > 28 && m < 332) tx(CX + 30 * sinD(m / 2), CY - 30 * cosD(m / 2) + 4.5, 'θ', 'lb');
+  }
+  // Each side's velocity, at right angles to the coil's face, split into its parts across and along the field.
+  function velArrows(th) {
+    const u = [cosD(th), sinD(th)];
+    [[sideA(th), 1], [sideB(th), -1]].forEach((q) => {
+      const p = q[0], vx = q[1] * u[0] * VL, vy = q[1] * u[1] * VL;
+      arrow(p, [p[0] + vx, p[1]], 'alg', 'algh', 7);
+      arrow(p, [p[0] + vx, p[1] + vy], 'vel', 'velh', 7);
+      arrow(p, [p[0], p[1] + vy], 'acr', 'acrh', 8);
+    });
+    return { across: Math.abs(u[1] * VL), along: Math.abs(u[0] * VL) };
+  }
+  function ringIf(d, th) { if (!finished && live3(d) && !over) { const pa = sideA(th); circ(pa[0], pa[1], 13, 'ring'); } }
+  function drawTorque(d, st, c) {
+    const th = thNow(), A = (t) => (phase === 'open' ? arr(t) : 1);
+    const pa = sideA(th), pb = sideB(th), xl = Math.min(pa[0], pb[0]), xr = Math.max(pa[0], pb[0]);
+    poles(A(0.4), 28, 192, 24, 176, ELINES);
+    part(A(1.4), 0, () => { ln(pa[0], 28, pa[0], 186, 'fline'); ln(pb[0], 28, pb[0], 186, 'fline'); });
+    part(A(0.9), 0, () => { angleMark(th); coilEnd(th, ['in', 'out']); ringIf(d, th); });
+    part(A(1.4), 0, () => {
+      arrow([pa[0], pa[1] + 9], [pa[0], pa[1] + 44], 'frc', 'frch', 9);
+      arrow([pb[0], pb[1] - 9], [pb[0], pb[1] - 44], 'frc', 'frch', 9);
+      const ra = pa[0] >= CX - 0.5, rb = pb[0] > CX + 0.5;
+      tx(pa[0] + (ra ? 9 : -9), pa[1] + 32, 'F', 'nv', ra ? 'start' : 'end');
+      tx(pb[0] + (rb ? 9 : -9), pb[1] - 22, 'F', 'nv', rb ? 'start' : 'end');
+    });
+    part(A(1.9), 0, () => { pth('M' + r1(xl) + ' 194V200H' + r1(xr) + 'V194', 'brk'); tx(CX, 216, 'b sin θ', 'lb'); });
+    REC.geo = { sep: xr - xl };
+    REC.h = keyRows([
+      { w: 34, sw: (x, y) => { wireEnd([x + 7, y], 'in'); wireEnd([x + 27, y], 'out'); }, label: 'current into, out of the page' },
+      kArrow('frc', 'frch', 'force on a side'), kLine('fline', 'line of each force'), kLine('ref', 'θ = 0: face square to the field'),
+    ], 240, A(1.9)) + 6;
+    REC.said = 'The coil seen end on between a north and a south pole, turned ' + Math.round(th) + ' degrees from face square to the field. One side carries current into the page and is pushed down, the other out of it and is pushed up. The lines of the two forces are b sin theta apart.';
+  }
+  function drawVel(d, st, c) {
+    const th = thNow(), A = (t) => (phase === 'open' ? arr(t) : 1);
+    poles(A(0.4), 28, 192, 24, 176, ELINES);
+    let g = null;
+    part(A(0.9), 0, () => {
+      circ(CX, CY, RC, 'orbit'); angleMark(th);
+      g = velArrows(th); coilEnd(th); ringIf(d, th);
+      const pa = sideA(th), pb = sideB(th), mx = (CX + pb[0]) / 2, my = (CY + pb[1]) / 2, nx = cosD(th), ny = sinD(th);
+      tx(mx - nx * 12, my - ny * 12 + 4.5, 'b', 'lb');
+    });
+    part(A(1.9), 0, () => {
+      tx(8, 198, 'each side: E = Blv, l its length into the page', 't', 'start');
+      tx(8, 216, 'each side moves at v = ωb/2, where ω = 2πn', 't', 'start');
+      tx(8, 234, '2 sides × N turns: Emax = 2NBl × ωb/2 = 2πnNBA', 't', 'start');
+    });
+    REC.geo = g || velGeo(th);
+    REC.h = keyRows([kArrow('vel', 'velh', 'velocity v'), kArrow('acr', 'acrh', 'v sin θ, across the field'), kArrow('alg', 'algh', 'along the field')], 256, A(1.9)) + 4;
+    REC.said = 'The coil seen end on, turned ' + Math.round(th) + ' degrees from face square to the field, its width b between its two sides. Each side\'s velocity is split into a bold part across the field, v sin theta, and a part along it. Below, the EMF worked up from E = Blv for each side to Emax = 2 pi n N B A.';
+  }
+  const velGeo = (th) => ({ across: Math.abs(sinD(th) * VL), along: Math.abs(cosD(th) * VL) });
+  const TX0 = 52, TXS = 280 / 360, TXp = (a) => TX0 + a * TXS, AMP = 34;
+  function traceAxes(Y, pk) {
+    ln(TX0, Y - AMP - 6, TX0, Y + AMP + 4, 'ax'); ln(TX0, Y, TXp(360), Y, 'zero');
+    [90, 180, 270, 360].forEach((a) => ln(TXp(a), Y - 4, TXp(a), Y + 4, 'ax'));
+    ln(TX0 - 4, Y - AMP, TX0, Y - AMP, 'ax'); ln(TX0 - 4, Y + AMP, TX0, Y + AMP, 'ax');
+    tx(TX0 - 6, Y - AMP + 4.5, pk, 'tk', 'end'); tx(TX0 - 6, Y + 4.5, '0', 'tk', 'end'); tx(TX0 - 6, Y + AMP + 4.5, '−' + pk, 'tk', 'end');
+  }
+  function sinPath(Y, a0, a1, cls) {
+    if (a1 - a0 < 0.05) return;
+    const n = Math.max(2, Math.ceil((a1 - a0) / 3)), pts = [];
+    for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; pts.push([TXp(a), Y - AMP * sinD(a)]); }
+    pth(poly(pts), cls);
+  }
+  function drawMain(d, st, c) {
+    const th = thNow(), A = (t) => (phase === 'open' ? arr(t) : 1), cth = cosD(th), band = RC * Math.abs(cth);
+    const EY = 244, QY = 350, tc = K.clamp(th, 0, 360);
+    poles(A(0.4), 28, 192, 24, 176, ELINES, (y) => Math.abs(y - CY) < band - 0.5);
+    part(A(0.9), 0, () => { angleMark(th); velArrows(th); coilEnd(th); ringIf(d, th); });
+    // The flux through the coil: B × A face square to the field, nothing with its face along the field.
+    part(A(1.4), 0, () => {
+      tx(282, 16, 'flux through', 'mu'); tx(282, 31, 'the coil', 'mu');
+      box(240, 40, 14, 120, 'bar', 3);
+      const h = 60 * cth;
+      if (Math.abs(h) > 0.3) box(240, Math.min(100, 100 - h), 14, Math.abs(h), 'bfill');
+      ln(236, 100, 258, 100, 'mid');
+      tx(262, 45, 'B × A', 't', 'start'); tx(262, 104.5, '0', 't', 'start'); tx(262, 164, '−B × A', 't', 'start');
+    });
+    part(A(1.9), 0, () => {
+      tx(6, 200, 'EMF (V)', 'mu', 'start'); traceAxes(EY, num(EPK, 1)); tx(TXp(90), 202, 'peak at 90°', 'mu');
+      tx(6, QY - AMP - 10, 'torque at 5 A (N m)', 'mu', 'start'); traceAxes(QY, num(TPK, 2));
+      [0, 90, 180, 270, 360].forEach((a) => tx(TXp(a), QY + AMP + 20, a + '°', 'tk', a === 360 ? 'end' : 'middle'));
+    });
+    part(A(2.4), 0, () => {
+      sinPath(EY, 0, tc, 'cv'); sinPath(EY, tc, 360, 'rest');
+      sinPath(QY, 0, tc, 'ct'); sinPath(QY, tc, 360, 'rest');
+      circ(TXp(tc), EY - AMP * sinD(tc), 5, 'dc'); circ(TXp(tc), QY - AMP * sinD(tc), 5, 'dt');
+    });
+    REC.geo = { bar: cth };
+    REC.h = keyRows([kArrow('vel', 'velh', 'velocity'), kArrow('acr', 'acrh', 'v sin θ, across the field'), kArrow('alg', 'algh', 'along the field'),
+      kLine('cv', 'EMF so far'), kLine('ct', 'torque so far'), kLine('rest', 'the rest of the turn')], QY + AMP + 44, A(2.4)) + 4;
+    REC.said = 'The coil seen end on, turned ' + Math.round(th) + ' degrees from face square to the field, each side\'s velocity split into its part across the field and its part along it. A bar shows the flux through the coil. Below, the EMF and the torque traced against the angle from 0 to 360 degrees, drawn so far up to the coil\'s angle, both peaking at 90 degrees.';
+  }
+  function drawCoilQ(d, st, c) {
+    poles(1, 28, 192, 24, 176, ELINES);
+    circ(CX, CY, RC, 'orbit');
+    const R2 = 58, a0 = 20, a1 = 60, pts = [];
+    for (let a = a0; a <= a1; a += 4) pts.push([CX + R2 * sinD(a), CY - R2 * cosD(a)]);
+    pth(poly(pts), 'rot');
+    const e = [CX + R2 * sinD(a1 + 8), CY - R2 * cosD(a1 + 8)], b = pts[pts.length - 1], ux = e[0] - b[0], uy = e[1] - b[1], L = Math.hypot(ux, uy);
+    pth('M' + r1(e[0]) + ' ' + r1(e[1]) + 'L' + r1(b[0] - uy / L * 4.5) + ' ' + r1(b[1] + ux / L * 4.5) + 'L' + r1(b[0] + uy / L * 4.5) + ' ' + r1(b[1] - ux / L * 4.5) + 'Z', 'roth');
+    coilEnd(90);
+    tx(170, 198, '12 cm by 8 cm, 80 turns, in 1.4 T', 't');
+    tx(170, 216, 'turning at 1200 rev/min', 't');
+    swap(c, 170, 238, 'Emax = ? V', 'Emax = ' + num(A_EM, 1) + ' V', 'nv');
+    REC.h = 250;
+    REC.said = 'The 12 cm by 8 cm coil of 80 turns seen end on in a 1.4 tesla field, its face along the field, turning at 1200 revolutions a minute.' + (c.sv ? ' Its greatest EMF is 135.1 V.' : ' Its greatest EMF is unknown.');
+  }
+  function drawFlux0(d, st, c) {
+    poles(1, 28, 192, 24, 176, ELINES, (y) => Math.abs(y - CY) < RC - 0.5);
+    coilEnd(0);
+    pth('M134 54h6V146h-6', 'brk'); tx(146, 95, '8 cm', 't', 'start');
+    tx(170, 198, 'face square to the field, 12 cm into the page', 't');
+    swap(c, 170, 220, 'flux through the coil: ? mWb', 'flux through the coil: ' + num(A_PHI, 1) + ' mWb', 'nv');
+    REC.h = keyRows([kLine('fl on', 'field lines through the coil')], 244) + 4;
+    REC.said = 'The coil seen end on with its face square to the 1.4 tesla field, 8 cm tall and 12 cm into the page, every field line between its sides passing through it.' + (c.sv ? ' The flux through it is 13.4 milliwebers.' : ' The flux through it is unknown.');
+  }
+  function drawWave(d, st, c) {
+    const isE = d.wave === 'E', Y = 96, AM = 58, X = TXp, pk = isE ? num(EPK, 1) : num(TPK, 2);
+    tx(6, 18, isE ? 'EMF (V): E = 135.1 sin θ' : 'torque at 5 A (N m): T = 5.38 sin θ', 'mu', 'start');
+    ln(TX0, Y - AM - 8, TX0, Y + AM + 4, 'ax'); ln(TX0, Y, X(360), Y, 'zero');
+    [90, 180, 270, 360].forEach((a) => ln(X(a), Y - 4, X(a), Y + 4, 'ax'));
+    ln(TX0 - 4, Y - AM, TX0, Y - AM, 'ax'); ln(TX0 - 4, Y + AM, TX0, Y + AM, 'ax');
+    tx(TX0 - 6, Y - AM + 4.5, pk, 'tk', 'end'); tx(TX0 - 6, Y + 4.5, '0', 'tk', 'end'); tx(TX0 - 6, Y + AM + 4.5, '−' + pk, 'tk', 'end');
+    const pts = [];
+    for (let a = 0; a <= 360; a += 3) pts.push([X(a), Y - AM * sinD(a)]);
+    pth(poly(pts), isE ? 'cv' : 'ct');
+    [0, 40, 90, 180, 270, 360].forEach((a) => tx(X(a), Y + AM + 20, a + '°', 'tk', a === 360 ? 'end' : 'middle'));
+    const x40 = X(40), y40 = Y - AM * sinD(40);
+    ln(x40, Y, x40, y40, 'guide'); circ(x40, y40, 5, isE ? 'dc' : 'dt');
+    swap(c, x40 + 9, y40 + 18, isE ? '? V' : '? N m', d.want, 'nv', 'start');
+    REC.h = 186;
+    REC.said = (isE ? 'The EMF of the turning coil, 135.1 sin theta,' : 'The torque on the coil with 5 A through it, 5.38 sin theta,') + ' traced from 0 to 360 degrees, with a dot at 40 degrees.' + (c.sv ? ' There it is ' + d.want + '.' : ' Its value there is unknown.');
+  }
+
+  // ---------- the picture for a step now; returns what it drew, for the checks ----------
+  const PIC = { face: drawFace, face2: drawFace2, ring: drawRing, bh: drawBH, loops: drawLoops, link: drawLink, xf: drawXf, wire: drawWire, wire2: drawWire,
+    fcoil: drawFaceCoil, torque: drawTorque, vel: drawVel, coilq: drawCoilQ, main: drawMain, wave: drawWave, flux0: drawFlux0 };
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], rows: [], said: '', h: 300, geo: null };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    // The working, row by row: hidden until Work it, then written one line at a time.
+    if (d.rows) {
+      const on = (over && over.work) || WK[i];
+      d.rows.forEach((r, k) => {
+        const row = typeof r === 'string' ? { s: r } : r;
+        const a = !on ? 0 : phase === 'work' && T !== Infinity && !over ? arr(0.2 + 0.55 * k, 0.35) : 1;
+        REC.rows.push({ s: row.s, end: !!row.end, bad: !!row.bad, a });
+      });
+    }
+    svg.setAttribute('viewBox', '0 0 340 ' + Math.round(REC.h));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/\u00a0/g, ' '))
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => r.s.replace(/~/g, '')));
+    return REC;
+  }
+  // The grip for turning the coil by hand: it sits on side A while the coil can be turned.
+  const grip = ui.appendChild(K.svg('circle', { class: 'grip', cx: -60, cy: -60, r: 22, tabindex: -1, role: 'slider', 'aria-label': 'The coil\'s angle θ' }));
+  grip.style.display = 'none';
+  function placeGrip(d) {
+    const on = !finished && live3(d);
+    grip.style.display = on ? '' : 'none';
+    grip.setAttribute('tabindex', on ? '0' : '-1');
+    if (!on) return;
+    const th = thNow(), pa = sideA(th);
+    grip.setAttribute('cx', r1(pa[0])); grip.setAttribute('cy', r1(pa[1]));
+    grip.setAttribute('aria-valuemin', '0'); grip.setAttribute('aria-valuemax', '360'); grip.setAttribute('aria-valuenow', String(Math.round(th)));
+  }
+  function angleFrom(e) {
+    const m = svg.getScreenCTM();
+    if (!m) return null;
+    const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    let a = Math.atan2(q.x - CX, -(q.y - CY)) / RAD;
+    if (a < 0) a += 360;
+    return Math.round(a / 15) * 15;
+  }
+  function setTh(v) {
+    if (v == null || !live3(STEPS[at()]) || finished) return;
+    if (v === Math.round(thCtl.get()) && !SPIN) return;
+    cancelSpin(); spinQ = v; thCtl.set(v); K.reveal();
+  }
+  let held = null;
+  grip.addEventListener('pointerdown', (e) => {
+    held = e.pointerId;
+    try { grip.setPointerCapture(e.pointerId); } catch (err) { /* the drag still follows while the pointer stays on the grip */ }
+    e.preventDefault(); setTh(angleFrom(e));
+  });
+  grip.addEventListener('pointermove', (e) => { if (held === e.pointerId) setTh(angleFrom(e)); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => grip.addEventListener(n, () => { held = null; }));
+  grip.addEventListener('keydown', (e) => {
+    const by = { ArrowUp: 15, ArrowRight: 15, ArrowDown: -15, ArrowLeft: -15 }[e.key];
+    if (by == null) return;
+    e.preventDefault(); setTh(K.clamp(Math.round(thCtl.get()) + by, 0, 360));
+  });
+  function paint() {
+    const i = at();
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    const vis = REC.rows.filter((r) => r.a > 0.001);
+    let top = 0;
+    vis.forEach((r) => { const p = K.el('p', { class: r.end ? 'end' : r.bad ? 'bad' : '' }); write(p, r.s); rows.appendChild(p); K.fade(p, K.clamp(r.a, 0, 1), 4); top = Math.max(top, r.a); });
+    if (vis.length) K.fade(rows.appendChild(K.el('i', { class: 'bar', 'aria-hidden': 'true' })), K.clamp(top, 0, 1), 0);
+    el('ro').hidden = !vis.length || finished;
+    placeGrip(STEPS[i]);
+  }
+
+  // ---------- words: amber key terms, crossed-out slips, units kept with their numbers ----------
+  const UNIT_GAP = /([\d⁷]) (mWb|Wb|mT|T|cm²|m²|cm|m|A\/m|A|N|V|rev\/min|rev\/s|H\/m)(?![A-Za-z0-9²\/])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*|~[^~]+~)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else if (p.length > 2 && p[0] === '~' && p[p.length - 1] === '~') parent.appendChild(K.el('s', {}, p.slice(1, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    inline(node, String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').replace(/N m\b/g, 'N' + NB + 'm'));
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+  function sayTorque(t) {
+    const a = Math.round(t), m = a % 360, s = Math.abs(sinD(a));
+    if (m % 180 === 0) return 'At ' + a + '°, both forces pull straight through the axle, so there is no torque.';
+    const dir = m < 180 ? 'clockwise' : 'anticlockwise';
+    if (m === 90 || m === 270) return 'At ' + a + '°, the face lies along the field. The forces\' lines are the full 8 cm apart, so the torque is its greatest, 5.38 N m, turning the coil ' + dir + '.';
+    if (m < 180) return 'At ' + a + '°, the forces\' lines are 8 cm × sin ' + a + '° = ' + num(8 * s, 2) + ' cm apart. So the torque is 5.38 N m × sin ' + a + '° = ' + num(TPK * s, 2) + ' N m, turning the coil clockwise.';
+    return 'At ' + a + '°, the forces\' lines are ' + num(8 * s, 2) + ' cm apart, 8 cm × ' + num(s, 2) + '. The torque, ' + num(TPK * s, 2) + ' N m, now turns the coil anticlockwise.';
+  }
+  function sayVel(t) {
+    const a = Math.round(t), m = a % 360, s = Math.abs(sinD(a));
+    if (m % 180 === 0) return 'At ' + a + '°, each side moves along the field and cuts no flux, so there is no EMF.';
+    if (m === 90) return 'At 90°, each side moves straight across the field, so the EMF is at its peak.';
+    if (m === 270) return 'At 270°, each side moves straight across the field the other way, so the EMF is at its peak, reversed.';
+    if (m < 180) return 'At ' + a + '°, the part of each side\'s speed across the field is v × sin ' + a + '° = ' + num(s, 2) + 'v. So the EMF is ' + num(s, 2) + ' of its peak.';
+    return 'At ' + a + '°, each side cuts across at ' + num(s, 2) + ' of its speed, the other way. So the EMF is ' + num(s, 2) + ' of its peak, reversed.';
+  }
+  function sayMain(t) {
+    const a = Math.round(t), m = a % 360, s = Math.abs(sinD(a));
+    if (m === 0) return 'At ' + a + '°, the sides slide along the flux and cut none. The flux through the coil is greatest, but for that moment it is not changing. So the EMF and torque are zero.';
+    if (m === 180) return 'At 180°, the sides slide along the flux again. The flux through the coil is greatest the other way round, and not changing, so the EMF and torque are zero.';
+    if (m === 90) return 'At 90°, the sides cut straight across the flux. The flux through the coil is passing zero, changing fastest, so the EMF and torque peak.';
+    if (m === 270) return 'At 270°, the sides cut straight across the other way. So the EMF and torque peak, reversed.';
+    if (m < 180) return 'At ' + a + '°, each side cuts across the field at sin ' + a + '° = ' + num(s, 2) + ' of its speed. So the EMF and torque are both ' + num(s, 2) + ' of their peaks.';
+    return 'At ' + a + '°, the sides cut the other way, at ' + num(s, 2) + ' of their speed. So the EMF and torque are reversed, at ' + num(s, 2) + ' of their peaks.';
+  }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (SPIN && anim.playing() && Math.round(p.th) !== spinQ) { SPIN = null; anim.pause(); T = Infinity; phase = 'free'; }
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open'; SPIN = null; WK[i] = 0;
+      if (d.spin) { thCtl.set(0, true); spinQ = 0; SPIN = { from: 0, to: d.spin, t0: 0.8, dur: d.spin / 30 }; }
+      if (d.pic === 'link') { RELAY = 0; relayFrom = 0; }
+      if (d.pic === 'bh') LOOP = 0;
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st), live = !!d.show && !finished;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    const coil = live && live3(d);
+    el('c-th').hidden = !coil;
+    el('say').hidden = !coil;
+    if (coil) write(el('say'), d.pic === 'torque' ? sayTorque(p.th) : d.pic === 'vel' ? sayVel(p.th) : sayMain(p.th));
+    el('outs').hidden = !(live && d.pic === 'main');
+    workBtn.el.hidden = !(live && d.rows); workBtn.setLabel(WK[i] ? 'Work it again' : 'Work it');
+    loopBtn.el.hidden = !(live && d.pic === 'bh'); loopBtn.setLabel(LOOP ? 'Take H back again' : 'Take H back');
+    relayBtn.el.hidden = !(live && d.pic === 'link'); relayBtn.setLabel(RELAY ? 'Release' : 'Energise');
+    swBtn.el.hidden = !(live && d.pic === 'link');
+    turnBtn.el.hidden = !(live && d.pic === 'main'); turnBtn.setLabel(phase === 'spin' && SPIN && anim.playing() ? 'Stop' : 'Turn');
+    el('tools').hidden = [workBtn, loopBtn, relayBtn, swBtn, turnBtn].every((b) => b.el.hidden);
+    const opts = d.kind === 'pick' && !finished ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (pic) => STEPS.findIndex((d) => d.pic === pic && d.show);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, o) {
+    const keepS = S[i], keepT = T, keepP = phase, keepO = over, keepSpin = SPIN;
+    S[i] = st; T = Infinity; phase = 'free'; over = o || {}; SPIN = null;
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; over = keepO; SPIN = keepSpin; paint(); }
+  }
+  const ANGLES = Array.from({ length: 25 }, (_, k) => k * 15);
+
+  K.check('B = μH, where μ = μ0μr: the permeability of free space, 4π × 10⁻⁷ H/m, times the relative permeability. Each table point\'s μr times μ0H gives back its B, and steel at 1.0 T and 800 A/m has μr 995', () =>
+    near(MU0, 1.2566370614e-6, 1e-15) && TAB.every((q) => near(muR(q[1], q[0]) * MU0 * q[0], q[1], 1e-12)) && Math.round(muR(1.0, 800)) === 995 &&
+    MUS.join() === '199,286,223,164,119,91' && A_MU1 === 223 && A_MU2 === 91, { source: SRC_IEEE });
+  K.check('One tesla equals one weber per square metre: 0.00006 Wb over 0.002 m² is 0.03 T, 0.00015 Wb over 0.02 m² is 7.5 mT, and dividing cm² by 100 makes the answer a hundred times too small', () =>
+    near(bT(0.06, 5, 4), 0.03, 1e-12) && A_B2 === 7.5 && near(bT(0.06, 5, 4) / (0.06 / 1000 / (20 / 100)), 100, 1e-9), { source: SRC_IEEE });
+  K.check('The B-H curve\'s flattening corresponds to saturation: past 500 A/m each point\'s line from the origin leans less than the one before, so μr falls from 286 to 91', () => {
+    for (let k = 2; k < TAB.length; k++) if (!(muR(TAB[k][1], TAB[k][0]) < muR(TAB[k - 1][1], TAB[k - 1][0]))) return false;
+    return MUS.indexOf(Math.max.apply(null, MUS)) === 1 && muR(TAB[1][1], TAB[1][0]) > muR(TAB[0][1], TAB[0][0]);
+  }, { source: SRC_LIB });
+  K.check('Remanence is the flux density kept when H returns to zero, and the coercive field is the reverse H that brings B to zero: on each drawn loop B is above zero at H = 0 on the way back, and zero at the coercive force', () =>
+    LOOPS.every((L) => lpB(L, 0, 1) > 0 && near(lpB(L, -L.hc, 1), 0, 1e-12) && lpB(L, 0, -1) < 0), { source: SRC_IEEE });
+  K.check('Soft magnetic materials have narrow loops with low coercivity; hard ones have wide loops with high coercivity and high remanence, suiting permanent magnets: the hard steel loop is the wider and keeps more flux', () =>
+    LOOPS[1].hc > LOOPS[0].hc && lpB(LOOPS[1], 0, 1) > lpB(LOOPS[0], 0, 1) && loopArea(LOOPS[1]) > 2 * loopArea(LOOPS[0]), { source: SRC_IEEE });
+  K.check('Take H back runs the pen round each loop and marks the remanence and the coercive force as it passes them; before it, the pen waits at the top of the loop', () => {
+    const i = IX('bh'), keep = LOOP;
+    LOOP = 0; const a = drawn(i, blank()); LOOP = 1; const b = drawn(i, blank()); LOOP = keep; paint();
+    return a.loopU === 0 && b.loopU === 1 && near(loopAt(LOOPS[0], 0.25)[0], 0, 1e-12) && near(loopAt(LOOPS[1], (1 + LOOPS[1].hc) / 4)[1], 0, 1e-12);
+  });
+  K.check('The relay closes its contacts when energised and opens them when released', () => {
+    const i = IX('link'), keep = [RELAY, relayFrom];
+    RELAY = 1; relayFrom = 1; const a = drawn(i, blank()); RELAY = 0; relayFrom = 0; const b = drawn(i, blank());
+    RELAY = keep[0]; relayFrom = keep[1]; paint();
+    return a.contacts === 'closed' && b.contacts === 'open' && a.texts.indexOf('contacts closed') >= 0 && b.texts.indexOf('contacts open') >= 0;
+  });
+  K.check('F = BIl: 0.5 T × 8 A × 0.3 m = 1.2 N; one 12 cm side with 5 A in 1.4 T feels 0.84 N, and 80 turns make 67.2 N', () =>
+    near(FW, 1.2, 1e-12) && A_F === 0.84 && near(FN, 67.2, 1e-9));
+  K.check('Fleming\'s left hand, as the cross product of current and field: with the field left to right, current out of the page gives a force up the screen, and current into it a force down, as drawn', () => {
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], Bv = [1, 0, 0];
+    const w1 = drawn(IX('wire'), blank()), w2 = drawn(STEPS.findIndex((d) => d.pic === 'wire2'), solvedSt());
+    return cross([0, 0, 1], Bv)[1] === 1 && cross([0, 0, -1], Bv)[1] === -1 && w1.fdir === -1 && w2.fdir === 1;
+  });
+  K.check('The torque is a side\'s force times the gap between the two forces\' lines: on the drawing that gap is the width × sin θ at every slider angle, so T = 67.2 N × 0.08 m × sin θ, zero at 0° and 180° and greatest, 5.38 N m, at 90°', () => {
+    const i = IX('torque');
+    if (!ANGLES.every((a) => near(drawn(i, blank(), { th: a }).geo.sep, 2 * RC * Math.abs(sinD(a)), 1e-6))) return false;
+    return TPK === 5.38 && near(torqueAt(0), 0) && near(torqueAt(90), 5.38, 1e-12) && Math.abs(torqueAt(180)) < 1e-9 && near(FN * SS, BF * IM * AR * NT, 1e-12) && A_SQ === 40;
+  });
+  K.check('Each side\'s velocity is at right angles to the coil\'s face: on the drawing its part across the field is v sin θ and its part along the field v cos θ, at every slider angle', () => {
+    const i = IX('vel');
+    return ANGLES.every((a) => { const g = drawn(i, blank(), { th: a }).geo; return near(g.across, VL * Math.abs(sinD(a)), 1e-6) && near(g.along, VL * Math.abs(cosD(a)), 1e-6); });
+  });
+  K.check('Emax = 2πnNBA: 100 turns of 0.005 m² in 0.5 T at 50 rev/s give 78.5 V, and the 12 cm by 8 cm coil of 80 turns in 1.4 T at 20 rev/s gives 135.1 V', () =>
+    num(EEX, 1) === '78.5' && EPK === 135.1 && A_EM === 135.1 && near(NS, 20, 1e-12) && near(AR, 0.0096, 1e-15));
+  K.check('The EMF follows E = 135.1 sin θ: zero at 0°, its peak at 90°, zero again at 180° and reversed past it; at 45° it is 95.5 V and the torque 3.80 N m', () =>
+    near(emfAt(0), 0) && near(emfAt(90), 135.1, 1e-9) && Math.abs(emfAt(180)) < 1e-9 && emfAt(225) < 0 && torqueAt(225) < 0 &&
+    num(emfAt(45), 1) === '95.5' && num(torqueAt(45), 2) === '3.80' && A_E40 === 86.8 && A_T40 === 3.46);
+  K.check('The EMF comes from the flux changing: the flux bar, B × A × cos θ, is full at 0° and empty at 90°, and the EMF\'s share of its peak is how fast the flux\'s share falls (−d cos θ ÷ dθ = sin θ)', () => {
+    const okRate = ANGLES.every((a) => { const h = 1e-4, rate = -(cosD(a + h) - cosD(a - h)) / (2 * h * RAD); return near(rate, sinD(a), 1e-6); });
+    const i = IX('main'), r0 = drawn(i, blank(), { th: 0 }), r90 = drawn(i, blank(), { th: 90 }), r180 = drawn(i, blank(), { th: 180 });
+    return okRate && near(r0.geo.bar, 1, 1e-9) && near(r90.geo.bar, 0, 1e-9) && near(r180.geo.bar, -1, 1e-9) && near(PHI0, 0.01344, 1e-12) && A_PHI === 13.4;
+  });
+  K.check('Every typed answer is worked from its rule (7.5 mT, 223, 91, 0.84 N, 40 N m, 135.1 V, 86.8 V, 3.46 N m, 13.4 mWb); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      if (d.tolerance != null) sp.tolerance = d.tolerance;
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade((d.answer + ' ' + d.unit).trim(), sp);
+      return r.state === 'right' && u.state === 'right' && (d.accept || []).every((x) => K.answer.grade(String(x), sp).state === 'right') &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '7.5,223,91,0.84,40,135.1,86.8,3.46,13.4');
+  K.check('Every choice puzzle has its answer among two to four options, and every other option has its own hint', () =>
+    STEPS.every((d) => d.kind !== 'pick' || (d.opts.length >= 2 && d.opts.length <= 4 && d.opts.indexOf(d.want) >= 0 && d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o])))));
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('No demonstration gives away a later puzzle\'s answer, in its words, its working or any state of its picture; the coil\'s readouts, in 15° steps, never land on 40°', () => {
+    const keep = [LOOP, RELAY, relayFrom], seen = {};
+    STEPS.forEach((e, j) => {
+      if (!e.show) return;
+      const out = [];
+      if (live3(e)) ANGLES.forEach((a) => out.push(drawn(j, blank(), { th: a, work: 1 }).texts.join(' | ')));
+      else if (e.pic === 'bh') [0, 1].forEach((v) => { LOOP = v; out.push(drawn(j, blank(), { work: 1 }).texts.join(' | ')); });
+      else if (e.pic === 'link') [0, 1].forEach((v) => { RELAY = v; relayFrom = v; out.push(drawn(j, blank(), { work: 1 }).texts.join(' | ')); });
+      else out.push(drawn(j, blank(), { work: 1 }).texts.join(' | '));
+      seen[j] = out.join(' || ') + ' || ' + (e.text || '') + ' ' + (e.rows || []).map((r) => (typeof r === 'string' ? r : r.s)).join(' ');
+    });
+    LOOP = keep[0]; RELAY = keep[1]; relayFrom = keep[2]; paint();
+    const ok = STEPS.every((d, i) => d.kind !== 'typed' || STEPS.every((e, j) => !e.show || j > i || seen[j].indexOf(d.mark) < 0));
+    return ok && ANGLES.every((a) => num(emfAt(a), 1) !== num(A_E40, 1) && num(torqueAt(a), 2) !== num(A_T40, 2));
+  });
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase, keepSpin = SPIN;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      SPIN = ph === 'open' && STEPS[i].spin ? { from: 0, to: STEPS[i].spin, t0: 0.8, dur: STEPS[i].spin / 30 } : null;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; SPIN = keepSpin; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

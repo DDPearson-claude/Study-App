@@ -1,0 +1,32 @@
+{
+ "issues": [
+  {
+   "path": "practice.text",
+   "severity": "fix",
+   "problem": "For 7c + 14ac − 3cd, c(7 + 14ac − 3d) is not just 'not fully factorised': it is wrong, since it expands to 7c + 14ac² − 3cd. The real slip is failing to divide one term by the factor; the right answer is c(7 + 14a − 3d).",
+   "now": "- Turn every prefix into its power of ten before you calculate: μ is 10⁻⁶, m is 10⁻³, k is 10³ and M is 10⁶.\n- Rearrange for the letter you want before you put numbers in. Do the same thing to both sides.\n- Simplify powers of one base with the index laws: add to multiply, subtract to divide, multiply for a power of a power.\n- Combine logs with the same laws. Turn each multiplier into an index first.\n- For a straight-line law, plot the readings and take the gradient from two points far apart. Then put one point back in to find c.\n- Factorise by taking out what every term shares. Check by expanding.\n- For a quadratic, set it equal to zero and try factorising. If it will not go, use the formula. Reject any root that makes no physical sense.\n- Give answers to three significant figures unless told otherwise.\n\n**Rule of thumb:** put every answer back into the starting equation. If it balances, the algebra is right.\n\n**Worked example:** a composite strip grows from 45 cm at 4 N to 99 cm at 28 N in even steps. The gradient is (99 − 45) ÷ (28 − 4) = 54 ÷ 24 = 2.25 cm/N. Put the first reading back in: 45 = 2.25 × 4 + c, so c = 45 − 9 = 36 cm. The law is l = 2.25F + 36. Check it at 16 N: 2.25 × 16 + 36 = 72 cm, the length measured.\n\n**Common mistakes**\n- Taking μ as 10⁻³. 750 μA is 0.00075 A, not 0.75 A. The slip makes a 2.4 kΩ resistor look like 2.4 Ω.\n- Multiplying indices that should be added. y³ × y^0.5 is y^3.5, not y^1.5.\n- Splitting log(a + b) into log a + log b. Only the log of a product splits into a sum.\n- Not dividing every term by the factor. 7c + 14ac − 3cd is c(7 + 14a − 3d). Writing c(7 + 14ac − 3d) keeps a c that should have gone, and it expands to 14ac², not 14ac.\n- Losing the minus in front of b in the formula. For the tank, that gives 3.72 m, the rejected root with its sign flipped, instead of 1.09 m."
+  },
+  {
+   "path": "explain.text",
+   "severity": "fix",
+   "problem": "'It gives two roots' fails when b² − 4ac is zero (one repeated root) or negative (no real root); 'y⁰ is 1' needs y not zero; 'how many times a number multiplies itself' would make b⁷ six multiplications; 'rises' clashes with the analogy's negative gradient.",
+   "now": "Algebra is a few moves that change how an equation looks without changing what it says. An index counts how many copies of a number are multiplied together, so b⁷ is seven b's multiplied together. Multiply by b⁴ and you have a row of eleven b's, so multiplying adds the indices. Dividing by b³ cancels three of them, so dividing subtracts: b⁷ × b⁴ ÷ b³ = b⁸. Raise a power to a power and you multiply the indices.[^1] Each step down the index divides by y once more. So y⁰ is 1 for any y except zero, and y⁻³ is 1 ÷ y³. A half index is a square root, because y^½ × y^½ adds up to y¹.\n\nA [[logarithm]] is an index. log₂ 8 = 3 because 2³ = 8, so aᵇ = c says the same as log_a c = b. Because a log is an index, the log laws are the index laws again. Multiplying adds indices, so the log of a product is the sum of the logs.[^2] Dividing subtracts them, so the log of a quotient is the difference. A power multiplies the index, so n log x = log xⁿ. That turns 4 log b² + 3 log a² into log b⁸ + log a⁶, which is log(a⁶b⁸). No index law adds two powers, so log(a + b) cannot be split and stays as it is.[^3]\n\nReadings that change evenly follow a straight-line law, y = mx + c. The [[gradient]] m is how much y changes for each 1 that x rises. The [[intercept]] c is where the line meets x = 0.[^4] The strip in the picture grows 9 cm for every 4 N, so its gradient is 9 ÷ 4 = 2.25 cm/N. Go back 4 N from the first reading and 45 − 9 leaves 36 cm, so l = 2.25F + 36. Two readings put into y = mx + c give two equations with the same c. Take one from the other and c cancels, leaving m.[^5] Put m back into either equation to find c. Factorising runs expanding backwards. Take out what every term shares, so 6y − 15 = 3(2y − 5). Four terms can group in pairs: 2ax + 6ay + bx + 3by is 2a(x + 3y) + b(x + 3y), which is (2a + b)(x + 3y). A quadratic set to zero factorises the same way. x² + 5x − 36 = (x + 9)(x − 4), because 9 × −4 is −36 and 9 − 4 is 5. A product is zero only when one of its factors is zero, so x = −9 or 4. When it will not factorise, x = (−b ± √(b² − 4ac)) ÷ 2a solves any quadratic ax² + bx + c = 0.[^6] It gives at most two real roots. Reject one that makes no physical sense, such as a negative radius. Where a line meets a curve they share the same y, so set them equal and solve what is left.\n\nLater, a battery, a charger and a drill give two equations in two unknown currents, and they are solved the way two readings fix a line. **Multiplying powers adds their indices, and a log is an index, so the log laws follow. Two readings fix a straight-line law. For a quadratic, factorise first and use the formula when that fails.[^7]**"
+  },
+  {
+   "path": "interactive.ignores",
+   "severity": "fix",
+   "problem": "A straight-line stretch holds up to the limit of proportionality, which is at or below the elastic limit, and some elastic materials are never linear; 'only while it stays elastic' implies the whole elastic range is straight, which i5 would contradict.",
+   "now": "The seven test points sit exactly on the line, so the fit is perfect. Real readings scatter a little, and then the best line runs between them with points on either side. A real strip stretches in a straight line only up to a limit, which comes at or a little before the point where it stops springing back. So the law holds over the loads tested, and it is not a forecast beyond them."
+  },
+  {
+   "path": "interactive.numbers",
+   "severity": "note",
+   "problem": "The number '6y − 15 = 3(2y − 5), the common factor' is labelled screen 9, but whatAmILookingAt puts the grouping rectangle on screen 9 and the common-factor example only in the explanation; the label's screen is off (frozen, so noted)."
+  },
+  {
+   "path": "interactive.whatAmILookingAt",
+   "severity": "note",
+   "problem": "Screen 10 lists the terms as 7c, 14ac and 3cd; the expression being factorised is 7c + 14ac − 3cd, so the built tiles should show the third term's minus sign to match the practice and the right option c(7 + 14a − 3d)."
+  }
+ ]
+}

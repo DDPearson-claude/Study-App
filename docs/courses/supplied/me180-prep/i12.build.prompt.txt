@@ -1,0 +1,529 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Ready for ME180
+Idea: AC: sine waves, phasors and the power supply (Read a sine wave's equation, find an RC circuit's impedance and phase lag, add sine waves as phasors, and follow a DC power supply's stages.)
+Kind: skill
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the sum arrow fall short of the two peaks added when you open the angle between the two phasors. Its wave then peaks between the two waves.
+Title (the app shows it above the frame, so do not repeat it): Sine waves, phasors and supplies
+The rule (the app shows it just above the frame, under "What you're looking at"): Twenty-two short screens. Each method gets a screen that shows it, with a worked example on other numbers. Then comes a screen where you work a question on paper and type the answer. The last two screens mix the methods. On a typed screen, the readouts show ? until you check. Rows of readouts or buttons wrap onto a second line on a phone.
+
+Screen 1 draws the wave v = 80 sin(100πt + 0.785) over two cycles. Its words: an AC voltage is written v = Vm sin(ωt + φ). Vm is the number in front of sin. It is the amplitude: the peak, in volts. An AC meter reads the rms, which is the peak ÷ √2. So the peak is the rms × √2. ω is the number in front of t, in radians per second. It is 2πf, so f = ω ÷ 2π. The period is T = 1 ÷ f. A Work it button writes the lines one at a time: ω = 100π = 314.2 rad/s; f = 314.2 ÷ 2π = 50 Hz; T = 1 ÷ 50 = 0.02 s = 20 ms; rms = 80 ÷ √2 = 56.6 V. The picture marks the peak at 80 V and a dashed line at 56.6 V for the rms. It also marks one period of 20 ms. Screen 2 asks: v = 100 sin(50πt − 0.523). What is its period, in ms? Typed: ω = 50π = 157.1 rad/s, f = 157.1 ÷ 2π = 25 Hz, T = 1 ÷ 25 = 0.04 s = 40 ms. Each slip has its own hint. 20 takes the 50 as the frequency: "50π is ω. Divide by 2π: f = 25 Hz." 6.4 is one over ω: "Find f = ω ÷ 2π first, then T = 1 ÷ f." 0.04 is left in seconds: "That is in seconds. Multiply by 1,000 for ms." 25 is the frequency: "That is f, in Hz. The period is 1 ÷ f."
+
+Screen 3 draws the same wave beside a dashed reference, 80 sin(100πt). The wave's peak comes 2.5 ms earlier. Its words: the bracket is an angle in radians. φ, the number added at the end, is the phase angle. Multiply it by 180 ÷ π to turn it into degrees. A plus sign means the wave peaks earlier than the reference, so it leads. A minus sign means it peaks later, so it lags. Work it writes: φ = 0.785 × 180 ÷ π = 45.0°; the sign is plus, so it leads by 45.0°. Screen 4 asks: for v = 100 sin(50πt − 0.523), what is the phase angle, in degrees to one place? Typed: 0.523 × 180 ÷ π = 30.0°, and the minus sign means it lags. Both 30.0 and −30.0 count as right. 0.5 is still in radians: "That is radians. Multiply by 180 ÷ π." 94.1 leaves the π out: "Divide by π as well: × 180 ÷ π."
+
+Screen 5 draws the same wave, with a dot on it at a chosen instant. Its words: to find v at an instant, put t into the bracket and work it out. The bracket is in radians, so set the calculator to radians. Then take sin and multiply by the peak. Work it writes: at t = 0, the bracket is 0.785 and v = 80 sin(0.785) = 56.5 V; at t = 2 ms, the bracket is 100π × 0.002 + 0.785 = 1.413 and v = 80 sin(1.413) = 79.0 V. A last line is crossed out. It takes sin(0.785) in degrees mode and gets 1.1 V. The dot sits at 56.5 V at t = 0, and the still shows it there. Screen 6 asks: what is v = 100 sin(50πt − 0.523) at t = 0, in V to one place? Typed: 100 sin(−0.523) = −49.9 V, and −50 counts too. −0.9 comes from degrees mode: "Your calculator is in degrees. The bracket is in radians." 49.9 loses the sign: "The sine of a negative angle is negative." 0 drops the phase: "At t = 0 the bracket is −0.523, not zero."
+
+Screen 7 draws a falling curve of reactance against frequency for a 4.7 μF capacitor. A marker sits at 50 Hz. Its words: a capacitor opposes AC by its reactance, XC, in ohms. XC = 1 ÷ (2πfC), with C in farads, and 1 μF is 10⁻⁶ F. XC falls as f or C rises. That is because more charge flows in and out each second for the same voltage. Work it writes: 2π × 50 × 4.7 × 10⁻⁶ = 0.001477; XC = 1 ÷ 0.001477 = 677.3 Ω. Screen 8 asks: a 10 μF capacitor sits on a 50 Hz supply. What is its reactance, in Ω to one place? Typed: 1 ÷ (2π × 50 × 10 × 10⁻⁶) = 318.3 Ω. 2000 drops the 2π: "XC = 1 ÷ (2πfC). The 2π is missing." 0.3 takes μ as milli: "Micro is 10⁻⁶, not 10⁻³."
+
+Screen 9 draws R in series with C across the supply, with the output taken across C. Beside it is a right-angled triangle of voltages. VR runs along the current, VC at right angles below it, and the supply along the long side. Its words: R and C carry the same current. The voltage across R is in step with it. The voltage across C lags it by 90°. The current is greatest while C's voltage changes fastest, as it crosses zero. C's voltage peaks a quarter cycle later, as the current falls to zero. So the voltages add like vectors, and Z = √(R² + XC²). Then I = V ÷ Z, and the output is VC = I × XC. Work it takes 1 kΩ with the 4.7 μF capacitor at 50 Hz on 10 V peak. It writes: Z = √(1000² + 677.3²) = 1207.8 Ω; I = 10 ÷ 1207.8 = 8.28 mA; VC = 0.00828 × 677.3 = 5.61 V peak. A crossed-out line adds them as plain numbers: 1000 + 677.3 = 1677.3 Ω, too big. Screen 10 asks: 20 V peak at 50 Hz feeds 500 Ω in series with 10 μF. What is the impedance, in Ω to one place? Typed: √(500² + 318.3²) = 592.7 Ω. 818.3 adds them as plain numbers: "R and XC are 90° apart. Use √(R² + XC²)." 181.7 takes one away: "Not a difference either. Use √(R² + XC²)." 351321.2 skips the root: "That is R² + XC². Take its square root." Screen 11 asks: what is the output's peak across C, in V to one place? Typed: I = 20 ÷ 592.7 = 33.7 mA, and 0.0337 × 318.3 = 10.7 V. 16.9 is across R: "That is the voltage across R. The output is across C." 7.8 uses Z as R + XC: "Use Z = 592.7 Ω, not 818.3 Ω." 20 is the whole supply: "C takes only part of the supply."
+
+Screen 12 draws the supply and the output across C as two traces over one cycle. The output peaks later. Beside them is the voltage triangle, with the angle between the supply and VC marked. Its words: the output across C peaks later than the supply. In the triangle, the angle between the supply and VC is that lag. Its tangent is VR ÷ VC. Both carry the same current, so that is R ÷ XC. So the lag = tan⁻¹(R ÷ XC). As a time, it is the lag ÷ 360 × T. Work it writes: tan⁻¹(1000 ÷ 677.3) = tan⁻¹(1.476) = 55.9°; 55.9 ÷ 360 × 20 ms = 3.1 ms. Screen 13 asks: by how many degrees does the output across C lag the supply, to one place? Typed: tan⁻¹(500 ÷ 318.3) = 57.5°, which is 57.5 ÷ 360 × 20 ms = 3.2 ms. Both traces keep the supply's 20 ms and 50 Hz. 32.5 is tan⁻¹(XC ÷ R): "That is the current's lead. The output across C lags by tan⁻¹(R ÷ XC)." 1.0 is in radians: "Set your calculator to degrees." 90 is C's own lag: "C's voltage lags the current by 90°, not the supply."
+
+Screen 14 is the main picture. Two arrows, v1 and v2, start from one point. Each is a phasor, as long as its peak and turned through its phase angle. Lags are drawn clockwise. Steppers set each arrow's size and angle. A switch, Take v2 away, turns v2 round. v2 is redrawn from v1's tip, tip to tail. The sum arrow runs from the start to v2's tip. Two readouts, free to wrap on a phone, give the sum's size in V and its angle in degrees. Beside the arrows, v1, v2 and their sum are drawn as three waves on one time axis. The sum peaks between the two. Its words: each wave is the height of its arrow as the arrows spin together at ω. They spin together, so the angle between them stays fixed. So at every instant the heights add just as the arrows do. Split each into x = V cos φ and y = V sin φ. Add the x parts and the y parts. Then size = √(x² + y²) and angle = tan⁻¹(y ÷ x). Work it takes 60 sin ωt + 80 sin(ωt − 60°). It writes: x = 60 + 80 cos(−60°) = 100; y = 80 sin(−60°) = −69.28; size = √(100² + 69.28²) = 121.7 V; angle = tan⁻¹(−69.28 ÷ 100) = −34.7°, so the sum lags v1 by 34.7°. The still and the opening setting show that sum. With 0° between the arrows, the sum is the two peaks added. As the angle opens, the sum falls short. Screen 15 asks: v1 = 50 sin ωt and v2 = 100 sin(ωt − π/6). What is the peak of v1 + v2, in V to one place? Typed: π/6 is 30°; x = 50 + 100 cos(−30°) = 136.6; y = 100 sin(−30°) = −50; √(136.6² + 50²) = 145.5 V. 150 adds the peaks: "Peaks add as plain numbers only when the waves are in step." 111.8 treats them as 90° apart: "They are 30° apart, not 90°. Split each into x and y." Screen 16 asks: what is the phase angle of v1 + v2, in degrees to one place? Typed: tan⁻¹(−50 ÷ 136.6) = −20.1°, so v1 + v2 = 145.5 sin(ωt − 0.351). 20.1 loses the sign: "Right size. y is negative, so the sum lags: −20.1°." −0.351 is in radians: "That is radians. Set the calculator to degrees." −30 is v2's angle: "That is v2's own angle. The sum sits between v1 and v2." −69.9 turns tan⁻¹ upside down: "The angle is tan⁻¹(y ÷ x), not x ÷ y."
+
+Screen 17 turns the switch on. Its words: to take v2 away, turn its arrow round. Add 180° to its angle, then add as before. Then check the quadrant. An angle and that angle plus 180° have the same tangent. So a calculator's tan⁻¹ cannot tell left from right. It only answers between −90° and 90°. When x is negative the arrow points left, so add 180°. Work it takes 40 sin ωt − 90 sin(ωt − 40°). It writes: turned round, v2 is 90 V at 140°; x = 40 + 90 cos 140° = −28.94; y = 90 sin 140° = 57.85; size = √(28.94² + 57.85²) = 64.7 V; tan⁻¹(57.85 ÷ −28.94) = −63.4°; x is negative, so the angle is −63.4° + 180° = 116.6°, leading. The still shows that difference, with the sum arrow in the second quadrant. Screen 18 asks: v1 = 120 sin ωt and v2 = 200 sin(ωt − π/4). What is the phase angle of v1 − v2, in degrees to one place? Typed: turned round, v2 is 200 V at 135°; x = 120 + 200 cos 135° = −21.42; y = 200 sin 135° = 141.42; tan⁻¹(141.42 ÷ −21.42) = −81.4°; x is negative, so 98.6°, leading. −81.4 skips the quadrant check: "x is negative, so add 180°." 81.4 does the same and loses the sign, and gets the same hint. −28.4 adds instead: "That adds v2. Turn its arrow round first." 1.7 is in radians: "That is radians. Set the calculator to degrees."
+
+Screen 19 draws a DC supply as four stages in a column. A transformer takes 230 V rms down to 12 V rms. Then come a bridge of four diodes, a smoothing capacitor and a load. Each stage has its waveform beside it. The transformer's trace is a sine of 17.0 V peak. The bridge's trace flips every negative half up, so it gives 100 humps a second. The capacitor's trace rises to each peak and sags between them. A switch swaps the bridge for one diode. Then the humps come half as often, with gaps between. A choice, Light load or Heavy load, sets the sag, and the heavy load makes it deeper. Its words: the transformer steps the mains down. The bridge steers both halves of each cycle the same way through the load. One diode passes only one half of each cycle. The capacitor charges to each peak and feeds the load between peaks. So the output dips a little, and that dip is the ripple. A heavier load drains it further. A bigger capacitor dips less for the same charge, since V = Q ÷ C. In a read-through, the still shows the bridge with a light load. Screen 20 asks: the bridge is swapped for one diode, with the same capacitor and load. What happens to the ripple? Four options appear. The right one is "It grows: the capacitor feeds the load for a whole cycle between peaks". "It shrinks: one diode drops less voltage" gets the hint "The ripple depends on how long the capacitor feeds the load between peaks". "It stays the same: the peaks are just as high" gets "The peaks are as high, but they come half as often". "The output becomes AC" gets "One diode still blocks one half of each cycle, so the output keeps one polarity".
+
+Screen 21 asks: v1 = 120 sin ωt and v2 = 200 sin(ωt − π/4). What is the peak of v1 − v2, in V to one place? Typed: √(21.42² + 141.42²) = 143.0 V, so v1 − v2 = 143.0 sin(ωt + 1.721). 297.2 adds instead: "That adds v2. Turn its arrow round first." 80 takes the peaks away: "Peaks take away as plain numbers only when the waves are in step." Screen 22 asks: a meter across C in the 500 Ω and 10 μF circuit reads rms. What does it show, in V to one place? Typed: 10.7 ÷ √2 = 7.6 V. 10.7 is the peak: "A meter reads rms: divide the peak by √2." 15.1 multiplies: "rms is smaller than the peak: divide by √2." 14.1 is the supply's rms: "That is the supply. The question is across C."
+
+When a recall slips, a hint names the built lesson to look back at. From AC circuits: lesson 1, "AC from a turning coil"; lesson 2, "Rms: the number on the label"; lesson 5, "Capacitance: the store that fills and empties"; and lesson 6, "Series RL and RC: impedance you can measure". From Trigonometry: lesson 3, "Round the circle: any angle"; lesson 5, "Radians: angle as arc over radius"; and lesson 7, "Adding waves with phasors". From Electronics: lesson 2, "Rectifiers: AC in, DC out"; and lesson 3, "Smoothing and the DC link".
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): Every wave is a pure sine of one frequency. Every part is ideal: the resistor has no inductance and the capacitor no leakage. The phasor arrows are drawn still. Really they all spin together at ω, and the drawing is one moment of that. The supply's diodes are drawn with no voltage drop. In reality each conducting diode takes about its knee voltage. The transformer has no losses. The supply's waveforms are sketches of their shape, so they carry no figure for the ripple. Mains is close to a sine, but not a perfect one.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 21 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 22 (the stepper): 0 (control)
+- Example wave peak, V: 80 (assumed)
+- Example ω, rad/s (100π): 314.2 (computed)
+- Example frequency, Hz: 50 (computed)
+- Example period, s: 0.02 (computed)
+- Example period, ms: 20 (computed)
+- Example rms, V: 56.6 (computed)
+- Example phase, rad: 0.785 (assumed)
+- Example phase, degrees: 45 (computed)
+- Example peak earlier than reference, ms: 2.5 (computed)
+- Example v at t = 0, V: 56.5 (computed)
+- Example v at t = 0 in degrees mode, V: 1.1 (computed)
+- Example instant, ms: 2 (assumed)
+- Example instant, s: 0.002 (computed)
+- Example bracket at 2 ms, rad: 1.413 (computed)
+- Example v at 2 ms, V: 79 (computed)
+- Degrees in π radians: 180 (constant)
+- Task wave peak, V: 100 (assumed)
+- Task wave ω, rad/s (50π): 157.1 (computed)
+- Task wave frequency, Hz: 25 (computed)
+- Task wave period, s: 0.04 (computed)
+- Task wave period, ms, screen 2: 40 (computed)
+- Slip on screen 2: 50 taken as f, ms: 20 (computed)
+- Slip on screen 2: one over ω, ms: 6.4 (computed)
+- Task wave phase, rad: 0.523 (assumed)
+- Task wave phase, degrees, screen 4: 30 (computed)
+- Slip on screen 4: π left out, degrees: 94.1 (computed)
+- Task wave v at t = 0, V, screen 6: -49.9 (computed)
+- Slip on screen 6: degrees mode, V: -0.9 (computed)
+- Reactance example capacitance, μF: 4.7 (assumed)
+- Supply frequency in the RC examples, Hz: 50 (assumed)
+- Microfarads to farads: 0.000001 (constant)
+- 2πfC for 4.7 μF at 50 Hz: 0.001477 (computed)
+- Reactance of 4.7 μF at 50 Hz, Ω: 677.3 (computed)
+- Task capacitance, μF: 10 (assumed)
+- Reactance of 10 μF at 50 Hz, Ω, screen 8: 318.3 (computed)
+- Slip on screen 8: 2π dropped, Ω: 2000 (computed)
+- Slip on screen 8: μ taken as milli, Ω: 0.3 (computed)
+- Angle between C voltage and current, degrees: 90 (computed)
+- RC example resistance, Ω: 1000 (assumed)
+- RC example supply peak, V: 10 (assumed)
+- RC example impedance, Ω: 1207.8 (computed)
+- RC example current, mA: 8.28 (computed)
+- RC example output across C, V peak: 5.61 (computed)
+- RC example R + XC wrongly, Ω: 1677.3 (computed)
+- Task resistance, Ω: 500 (assumed)
+- Task supply peak, V: 20 (assumed)
+- Task impedance, Ω, screen 10: 592.7 (computed)
+- Slip on screen 10: R + XC, Ω: 818.3 (computed)
+- Slip on screen 10: R − XC, Ω: 181.7 (computed)
+- Slip on screen 10: root not taken, Ω²: 351321.2 (computed)
+- Task current, mA: 33.7 (computed)
+- Task output across C, V peak, screen 11: 10.7 (computed)
+- Slip on screen 11: across R, V: 16.9 (computed)
+- Slip on screen 11: Z as R + XC, V: 7.8 (computed)
+- RC example R ÷ XC: 1.476 (computed)
+- RC example output lag, degrees: 55.9 (computed)
+- RC example lag as a time, ms: 3.1 (computed)
+- Degrees in one cycle: 360 (constant)
+- Task output lag, degrees, screen 13: 57.5 (computed)
+- Task lag as a time, ms: 3.2 (computed)
+- Slip on screen 13: tan⁻¹(XC ÷ R), degrees: 32.5 (computed)
+- Slip on screen 13: radians mode: 1 (computed)
+- Adding example v1 peak, V: 60 (assumed)
+- Adding example v2 peak, V: 80 (assumed)
+- Adding example v2 angle, degrees: -60 (assumed)
+- Adding example x part: 100 (computed)
+- Adding example y part: -69.28 (computed)
+- Adding example sum, V: 121.7 (computed)
+- Adding example sum angle, degrees: -34.7 (computed)
+- Phasor size steppers, V, from: 10 (control)
+- Phasor size steppers, V, step: 10 (control)
+- Phasor angle steppers, degrees, step: 20 (control)
+- Phasor size steppers, V, up to: 100 (control)
+- Phasor angle steppers, degrees, from: -180 (control)
+- Phasor angle steppers, degrees, up to: 180 (control)
+- Task v1 peak for adding, V: 50 (assumed)
+- Task v2 peak for adding, V: 100 (assumed)
+- Task v2 angle, degrees (π/6): -30 (computed)
+- Task sum x part: 136.6 (computed)
+- Task sum y part: -50 (computed)
+- Task sum peak, V, screen 15: 145.5 (computed)
+- Slip on screen 15: peaks added, V: 150 (computed)
+- Slip on screen 15: as if 90° apart, V: 111.8 (computed)
+- Task sum angle, degrees, screen 16: -20.1 (computed)
+- Task sum angle, rad: -0.351 (computed)
+- Slip on screen 16: tan⁻¹ upside down, degrees: -69.9 (computed)
+- Degrees added to turn an arrow round: 180 (constant)
+- Subtracting example v1 peak, V: 40 (assumed)
+- Subtracting example v2 peak, V: 90 (assumed)
+- Subtracting example v2 angle, degrees: -40 (assumed)
+- Subtracting example v2 turned round, degrees: 140 (computed)
+- Subtracting example x part: -28.94 (computed)
+- Subtracting example y part: 57.85 (computed)
+- Subtracting example size, V: 64.7 (computed)
+- Subtracting example calculator tan⁻¹, degrees: -63.4 (computed)
+- Subtracting example angle, degrees: 116.6 (computed)
+- Task v1 peak for subtracting, V: 120 (assumed)
+- Task v2 peak for subtracting, V: 200 (assumed)
+- Task v2 angle for subtracting, degrees (π/4): -45 (computed)
+- Task v2 turned round, degrees: 135 (computed)
+- Task difference x part: -21.42 (computed)
+- Task difference y part: 141.42 (computed)
+- Task difference calculator tan⁻¹, degrees: -81.4 (computed)
+- Task difference angle, degrees, screen 18: 98.6 (computed)
+- Slip on screen 18: added instead, degrees: -28.4 (computed)
+- Slip on screen 18: radians: 1.7 (computed)
+- Task difference peak, V, screen 21: 143 (computed)
+- Task difference angle, rad: 1.721 (computed)
+- Slip on screen 21: added instead, V: 297.2 (computed)
+- Slip on screen 21: peaks taken away, V: 80 (computed)
+- Mains supply, V rms: 230 (assumed)
+- Transformer output, V rms: 12 (assumed)
+- Transformer output peak, V: 17 (computed)
+- Bridge humps per second at 50 Hz: 100 (computed)
+- Task output across C, V rms, screen 22: 7.6 (computed)
+- Slip on screen 22: multiplied by √2, V: 15.1 (computed)
+- Slip on screen 22: supply rms, V: 14.1 (computed)
+- Mains peak, V: 325.3 (computed)
+- Adding example peaks added as plain numbers, V: 140 (computed)
+- Practice v1 peak, V: 30 (assumed)
+- Practice v2 peak, V: 40 (assumed)
+- Practice v2 angle, degrees (π/2): -90 (computed)
+- Practice sum peak, V: 50 (computed)
+- Practice sum angle, degrees: -53.1 (computed)
+- Practice sum angle, rad: -0.927 (computed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+An AC voltage is a sine wave. Its equation gives the peak, the frequency and the timing. In v = Vm sin(ωt + φ), Vm is the peak. ω sets how fast it repeats. φ shifts it earlier or later than a reference. An AC meter reads the rms, which is the peak ÷ √2. ω is in radians per second, and ω = 2πf. So f = ω ÷ 2π, and the period is 1 ÷ f. The bracket is an angle in radians. So to find v at an instant, the calculator must be in radians. A plus sign on φ means the wave leads. A minus sign means it lags. Take v = 80 sin(100πt + 0.785). That gives 80 V peak, 56.6 V rms, 50 Hz, 20 ms, and a lead of 45.0°.
+
+A capacitor lets AC through, but it opposes it. This opposition is its reactance, XC = 1 ÷ (2πfC), in ohms. It falls as f or C rises. That is because more charge flows in and out each second for the same voltage. In a series RC circuit, the same current flows through both parts. The voltage across R is in step with that current. The voltage across C is not. The current is greatest while C's voltage changes fastest, as it crosses zero. C's voltage peaks a quarter cycle later, as the current falls to zero. So the two voltages are 90° apart. They cannot be added as plain numbers. The impedance is Z = √(R² + XC²). The output across C lags the supply by tan⁻¹(R ÷ XC). Take 1 kΩ and 4.7 μF on 10 V peak at 50 Hz. Then XC = 677.3 Ω and Z = 1207.8 Ω. The output is 5.61 V peak, 55.9° behind.
+
+An…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] AC circuits, alternating current electricity (https://www.animations.physics.unsw.edu.au/jw/AC.html): "we shall use V = V m /√2 and I = I m /√2 without subscripts to refer to the RMS values"
+[2] Chapter Three: Sinusoidal Steady State Analysis (https://un.uobasrah.edu.iq/lectures/6906.pdf): "we obtain the common relationship between frequency and radian frequency, ω = 2πf"
+[3] Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki] (https://wiki.analog.com/university/courses/electronics/text/chapter-6): "When a simple transformer with out a center tapped secondary is used, four diodes are required instead of the one needed for half-wave rectification."
+[4] Chapter 6: Diode applications (Power supplies, voltage regulators & limiters) [Analog Devices Wiki] (https://wiki.analog.com/university/courses/electronics/text/chapter-6): "The amplitude of the remaining ripple depends on how much the load discharges the capacitor between the peaks of the waveform."
+[5] AC circuits, alternating current electricity (https://www.animations.physics.unsw.edu.au/jw/AC.html): "The amplitudes and the RMS voltages V do not add up in a simple arithmetical way. Instead, they add like vectors."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.
