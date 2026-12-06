@@ -291,6 +291,12 @@ course's folder or the course itself is marked `hidden: true`, remove that flag 
 or Dan cannot see the course (the Science shelf was hidden on 27 Oct and hid Scientific thinking). Finally copy `$D` (without
 `tools/` and the PNGs) into `docs/courses/<shelf>/<course>/` and commit.
 
+A course built straight from Dan's own learning material (his course files, notes or documents, not
+a researched topic) goes on the Supplied Material Courses shelf (Dan, 6 Dec): `shelves/supplied`,
+docs/shelves-supplied.json, with `{"shelf": "supplied", ...}` in `$D/shelf.json` so the topic's
+`readyMade` names it. Design and verification, HV Subsea Cable Testing and Motors moved there from
+Electrical on 6 Dec; their files stay under docs/courses/electrical/.
+
 ## 8. Refresher lessons (a course Dan has done before: Design and verification)
 The design is `docs/courses/<shelf>/<course>/format/refresher.md`; it changes what a lesson holds,
 not the stages above. Each lesson is still a steps lesson (`format: 'steps'`, read mode), built and
