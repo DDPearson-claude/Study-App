@@ -557,6 +557,7 @@ U.errText = function (e) {
     if (/^(permission_denied|not_granted|revoked)$/.test(code || '')) return 'Saving is not allowed in this view.';
     if (code === 'invalid_argument') return 'That could not be saved because it was not in the right form.';
   }
+  if (U.offline && /^(not_granted|unavailable|timeout|tools_unavailable)$/.test(code || '')) return 'This needs Claude, so it only works in the live app. The offline copy has everything else.';
   if (code === 'not_granted') return 'Claude needs your permission for this. Tap allow when the app asks.';
   if (code === 'rate_limited') return 'Claude is busy right now. Wait a moment and try again.';
   if (code === 'cancelled') return 'Stopped.';

@@ -274,9 +274,10 @@
           seg('Most reviews in a day', CAPS.map(function (c) { return { value: c, label: String(c) }; }), p.cap, function (v) { S.set('cap', v); }),
           toggle('Light days', 'Just 5 reviews a day until you turn this off. For busy or tired weeks.', p.light, function (v) { S.set('light', v); }, 'light'),
         ], 'The most reviews Today will offer in one day.') : null,
-        group('Research', research),
-        pictures,
+        U.offline ? null : group('Research', research),
+        U.offline ? null : pictures,
         group('Backup', backupBtn, 'Save a copy of everything: topics, lessons, sources, your answers, review cards and settings.'),
+        U.offlineCopy ? U.offlineCopy.settingsGroup(group) : null,
         U.h('p', { class: 'set-build muted small' }, 'Build ' + U.BUILD));
 
       // Settings runs taller than a laptop dialog or a phone sheet: while more is below, the

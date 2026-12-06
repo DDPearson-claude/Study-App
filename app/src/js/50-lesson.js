@@ -229,7 +229,8 @@
     // below already counts ideas ("Idea 1 of 6"), so a second "of N" would only confuse. Screen
     // readers hear the count from each segment's label ("Step 1 of 5: Predict, current step").
     var stepLabel = U.h('span', { class: 'lsn-steps-label', 'aria-hidden': 'true' });
-    var askBtn = U.h('button', { class: 'lsn-ask', type: 'button', 'aria-label': 'Ask Claude', on: { click: openTutor } },
+    // Not in an offline copy (05-offline.js): there is no Claude to ask.
+    var askBtn = U.offline ? null : U.h('button', { class: 'lsn-ask', type: 'button', 'aria-label': 'Ask Claude', on: { click: openTutor } },
       U.icon('chat'), U.h('span', null, 'Ask', U.h('span', { class: 'lsn-wide' }, ' Claude')));
     // The calculator (46-calc-sheet.js): the lesson hides the top bar, so its icon sits here too.
     var calcBtn = U.calcSheet ? U.calcSheet.button('lsn-calc') : null;

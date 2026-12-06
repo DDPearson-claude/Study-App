@@ -15,7 +15,7 @@ Everything happens inside it:
 | Live research with real sources | In the page | `mcp` connector "Parallel Search" (`web_search`, `web_fetch`) passed to `sample` as tools. Optional: without it lessons are labelled "not yet source-checked" |
 | Run interactives safely | In the page | `<iframe sandbox="allow-scripts" srcdoc>` + the house kit (`app/kit`) |
 | Remember everything | In the page | `db` (+ `user` for the private subtree) |
-| Book, dossier and backup exports | In the page | `downloads` |
+| Book, dossier and backup exports; the offline copy (section 13) | In the page | `downloads` |
 | Build, test, audit the app | Claude Code (this repo) | Playwright + the runtime stub in `tools/harness` |
 
 Verified on Dan's Android phone (Claude app, 360×707 @3x): db, user private subtree, sample
@@ -2133,3 +2133,48 @@ as comment cards. Two parts, both additive (no screen's markup or behaviour was 
   A steps lesson (`format: 'steps'`) keeps its puzzles' own Check and Why? inside the frame; Ask
   Claude in the lesson bar is its way to talk to Claude.
 
+
+## 13. The offline copy (Dan, 6 Dec)
+
+"Turn this into an offline ready file as well as being online": for his Android phone or laptop,
+with no signal (at sea), uncompressed. The live artifact stays as it is; the offline copy is one
+HTML file the live app writes on his device, with everything in it.
+
+**Saving a copy** (78-offline.js, Settings: "Save an offline copy"; live app only). `U.offlineCopy.gather`
+reads every document the app reads, straight from the db: `shelves/*`, `art/*`, `topics/*` and, for
+each topic, `lessons/*`, `guide/*`, `research/*`, `case/file` and `sheet/main`; and Dan's own
+`data/users/{uid}/profile`, `profile/progress/*`, `profile/cards/*`, `profile/dossiers/*` with each
+dossier's `chapters/*`. A new collection the app reads must be added here too. `O.parts` writes the
+page as Blob parts: a doctype with charset and viewport, the shell (`U.SHELL`: head.html and
+body.html, filled by tools/build.mjs as `"@@SHELL@@"`), the styles (`#mu-css`), the documents as
+JSON in `<script type="application/json" id="mu-offline">` (one part per document, every `<`
+written as `<`), then the app's script (`#mu-js`, its own text). `downloads.save` offers
+`my-university-offline-<date>.html` (no size cap short of the Android app's 200 MiB).
+
+**Running from the file** (05-offline.js, before 10-runtime.js). With `#mu-offline` present and no
+`window.claude`, it defines `window.claude.use`: `db` and `user` answer from the snapshot with the
+platform's contract (frozen documents, even/odd paths, set/update/delete, queries, onSnapshot;
+`user.id()` is the uid the copy was made for, so the private subtree is found); `downloads` saves
+through a link; `sample`, `mcp` and `permissions` are null, so whatever needs Claude stays hidden
+(Ask Claude in a lesson and its read-through, Settings' Research and Course pictures) or says, in
+`U.errText`, that it needs the live app. Every change is kept in IndexedDB `mu-offline`, store
+`changes`, key `<copy id>|<path>` -> `{path, data|null, at}`, and laid over the snapshot when the
+file opens again; a new copy has a new id, so an old copy's changes never land on it. A device
+that will not keep them (no IndexedDB within 4 s, or a write refused) gets one toast at once and a
+red line in Settings: save your progress before closing. `U.offline` = `{copy, madeAt, build, uid,
+ready, persistent(), changes(), progress()}`; null in the live app.
+
+**Bringing progress home.** In the copy, Settings' "Offline copy" group says when it was made and
+how much has changed, and "Save my progress" downloads `my-university-progress-<date>.json`:
+`{kind:'offline-progress', v:1, copy, madeAt, uid, savedAt, docs:{path:{data|null, base|null, at}}}`,
+each changed document beside the copy's own version of it. In the live app, "Bring in offline
+progress" reads it (a file input) and, for Dan's own documents only (`data/users/{uid}/`; changes to
+shared documents are counted and left out), `O.plan` decides with a three-way merge against the db:
+the side that left a document alone gives way to the side that changed it; both changed merges key
+by key (`O.merge3`), a plain value changed on both sides going to the later `updatedAt` (the copy's
+`at` when it has none); a review card changed on both sides is kept whole from the side that
+reviewed it last (`O.mergeCards`); a document deleted here since the copy was made stays deleted (a
+removed course is never brought back); bringing the same file in twice changes nothing. Writes go
+through `U.store.setDoc`. Tests: tests/offline.test.mjs, tests/e2e/offline.spec.mjs (a real course
+saved, opened from a file in a plain browser at 360 px with no network, studied, reloaded, its
+progress saved and brought back).

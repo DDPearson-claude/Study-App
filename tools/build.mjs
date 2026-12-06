@@ -54,18 +54,24 @@ const examples = listed(join(kitDir, 'examples'), '.html').map((f) => {
 const optional = {
   '"@@KIT_MD@@"': JSON.stringify(existsSync(join(kitDir, 'KIT.md')) ? read(join(kitDir, 'KIT.md')) : ''),
   '"@@KIT_EXAMPLES@@"': JSON.stringify(examples),
+  // The page's shell, for Settings' "Save an offline copy" (78-offline.js), which rebuilds this
+  // page from it and the page's own #mu-css and #mu-js.
+  '"@@SHELL@@"': JSON.stringify({ head: read(join(app, 'src', 'head.html')).trim(), body: read(join(app, 'src', 'body.html')).trim() }),
 };
 for (const [k, v] of Object.entries(optional)) js = js.split(k).join(v.replace(/<!--/g, '<\\u0021--'));
 // A literal </script> inside the bundle would end the script element early.
 js = js.replace(/<\/script/gi, '<\\/script');
+// A literal "<!--" would put the HTML parser in the escaped state, where a later "<script" makes the
+// bundle's own closing tag invisible and the page never starts. Say where it is instead.
+if (js.includes('<!--')) throw new Error('"<!--" in app/src/js would break the page; reword it (near: ' + JSON.stringify(js.slice(Math.max(0, js.indexOf('<!--') - 80), js.indexOf('<!--') + 20)) + ')');
 
 const html = [
   read(join(app, 'src', 'head.html')).trim(),
-  '<style>',
+  '<style id="mu-css">',
   css,
   '</style>',
   read(join(app, 'src', 'body.html')).trim(),
-  '<script>',
+  '<script id="mu-js">',
   '"use strict";',
   js,
   '</script>',
