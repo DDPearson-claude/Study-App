@@ -1,0 +1,528 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Maintenance and condition monitoring
+Idea: Making it a routine: baselines, intervals, records and when to act (Run a monitoring routine: a known-good baseline, checks set by the P-F window, consistent records, and alarm levels set to warn without crying wolf.)
+Kind: skill
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the warning left shrink, then turn too late, when you change the check from monthly to quarterly, because the fault must first climb to the alert line before any check can see it.
+Title (the app shows it above the frame, so do not repeat it): The round
+The rule (the app shows it just above the frame, under "What you're looking at"): A short lesson in fourteen small screens on one picture, the round. It shows one pump motor's records over two years, with months 0 to 24 along the bottom. Three panels share that time axis. Top: insulation resistance corrected to 40 °C, in MΩ, baseline 800 MΩ. Middle: vibration at the drive-end bearing, in mm/s RMS, baseline 1.2 mm/s, with faint bands at the zone limits for a Group 2 motor on a rigid base, 1.4, 2.8 and 4.5 mm/s. Bottom: one lug's temperature above the matching lugs on the other phases, at one steady load, its ΔT in °C, baseline 1 °C. Each baseline is a thin dashed line: the reading when the motor was known to be good.
+
+Readings drop in as dots at the check interval, each wandering round its baseline with honest noise from a bell curve. The standard deviations are 40 MΩ, 0.1 mm/s and 0.5 °C. The noise is fixed on each screen, so its still always looks the same. It is fresh on each run.
+
+Each panel has an alert line with a drag handle and small up and down buttons. On insulation it sits below the baseline, since a fault lowers the reading. On vibration and ΔT it sits above. It moves in steps of 10 MΩ, 0.1 mm/s or 0.5 °C, opens two standard deviations from its baseline, at 720 MΩ, 1.4 mm/s and 2 °C, and prints its value at its right end. A switch, Alert lines, hides all three.
+
+One row of controls sits under the panels and wraps on a phone, with no word split: Check every (Week, Month, Quarter), Run, New fault, Repair at month 12 (on/off) and a Reset after repair switch. Three readouts wrap too: Readings taken, per record; False alarms, across all three records; and Warning left, in months to one decimal place, or – when there is nothing to show.
+
+The fault. New fault picks one record and a start month P at random, from month 3 to 17, so F lands inside the two years. P and F are marked on that panel, six months apart. From P the reading moves steadily away from its baseline, with the noise on top. Insulation falls 100 MΩ a month, 800 to 200 MΩ at F, like a damp winding. Vibration climbs 0.5 mm/s a month, 1.2 to 4.2 mm/s, like a wearing bearing. ΔT climbs 2.5 °C a month, 1 to 16 °C, like a loosening lug. The straight climbs are sketches.
+
+The rules. Run plays the two years in about 12 seconds. Weekly gives 104 readings per record, monthly 24 and quarterly 8. A false alarm is a reading past its line while its record has no fault: before P, or in a record the fault is not in. Each is ringed red and counted. The fault is caught by the first reading after P, in the faulty record, past its line. A marker rings it, and a bar, warning left, runs from it to F: F − the time of that reading. Beneath it a bar, time to act, is 2 months: the spare, the outage and the work. One word gives the outcome. In time: warning left 2 months or more. Too late: less. Missed at F: nothing caught it, as always with the lines hidden. The run stops at F, or at month 24 with no fault.
+
+Leaving the noise aside, the least warning left is the P-F interval, less the time to climb from baseline to line, less one check interval: the fault can cross just after a reading.
+
+The repair. With Repair at month 12 on, a new bearing goes in at month 12, marked by a small spanner, and the vibration settles round 0.8 mm/s, its new normal. With Reset after repair on, the dashed baseline steps to 0.8 mm/s and the alert line keeps its distance, so a line at 1.9 mm/s drops to 1.5 mm/s. With it off, both stay, and the old baseline is drawn faded, labelled old baseline.
+
+After a puzzle is answered, one line under the panels says what is happening, cause then effect. Screens that only show have no such line.
+
+Screen 1, do, a typed answer. A bell curve of honest readings, with a band two standard deviations either side. "Honest readings scatter round their mean. Close to 95 % land within two standard deviations. What percentage land more than two standard deviations above it?" Answer: 2.5 %, one decimal place. Also accept 2.3. Slips: 5, hint "That counts both sides. A high alert line only rings for readings above it."; 95, hint "That is the share inside the band." Why: "5 % lie outside the band, half on each side. So 2.5 % lie above. A line there rings for about one honest reading in 40." Read: the question. Still: the 2.5 % above the band shaded.
+
+Screen 2, show. Weekly checks, all three lines at two standard deviations, no fault, run to month 24. The words: "Here is one pump motor's round over two years. Three records share one time line. Top is insulation, corrected to 40 °C. Middle is vibration at the drive-end bearing. Bottom is one lug's temperature above its neighbours. Each starts at its baseline, taken when the motor was known to be good. Each wanders a little with honest noise. Each alert line sits two standard deviations from its baseline. Run the clock with weekly readings. False alarms count up with no fault at all." Read: the same words, ending "With weekly readings, false alarms count up with no fault at all." Still: run to month 24, false alarms ringed.
+
+Screen 3, do, a typed answer. The vibration panel, weekly, line at 1.4 mm/s. "Weekly vibration readings for two years make 104 readings. The alert line sits two standard deviations above the baseline. With no fault, how many false alarms do you expect, to one decimal place?" Answer: 2.6. Slips: 5.2, hint "Only readings above the line ring it. That is 2.5 %, not 5 %."; 0.6, hint "That is for monthly readings. Weekly makes 104." Why: "104 × 0.025 = 2.6. Three records set like this give 7.8 in two years, on average. Lines that ring for nothing teach people to stop listening." Read: the question. Still: answered.
+
+Screen 4, show. The card dims to the vibration panel, weekly, no fault, its line dragged to 1.9 mm/s, run to month 24. The words: "A good line sits clear of the noise, yet close enough to see a real change. For vibration, one standard rule sets the alert at the motor's baseline plus 25 % of the top of zone B. On a Group 2 motor with a rigid base, zone B ends at 2.8 mm/s. So the step is 0.7 mm/s. A 1.2 mm/s baseline then alarms at 1.9 mm/s. The line should not normally go above 3.5 mm/s. Here the noise stays well below it." Read: the same words. Still: line at 1.9 mm/s, no false alarms.
+
+Screen 5, do, a typed answer. The vibration panel, baseline redrawn at 1.6 mm/s, line hidden until checked. "Another Group 2 motor on a rigid base has a steady baseline of 1.6 mm/s. Where does its alert line go, in mm/s?" Answer: 2.3. Slips: 2.0, hint "Add 25 % of zone B's top, which is 2.8 mm/s. Don't take 25 % of the baseline."; 1.9, hint "1.9 belonged to a 1.2 mm/s baseline. Start from this motor's own."; 3.5, hint "That is the cap." Why: "25 % of 2.8 is 0.7 mm/s. 1.6 + 0.7 = 2.3 mm/s. That is under the 3.5 cap and still inside zone B." Once answered, the line appears at 2.3 mm/s. Read: the question. Still: answered.
+
+Screen 6, show. Weekly, lines hidden, a wearing bearing with P at month 13.8, run to F. The words: "Now the lines are gone. The readings still drop in each week. Just before month 14, a bearing starts to wear. Its vibration climbs reading after reading. Nothing on the record says look. So the round goes on until the motor fails at F. Every reading was taken and logged. None of them led to a decision. A line drawn before the fault turns the same readings into a warning." Read: the same words. Still: run to F, outcome Missed at F.
+
+Screen 7, do. The vibration panel, lines hidden, its readings climbing to F. "Two years of weekly vibration readings sit in a logbook. They climbed for months, then the bearing failed with nobody acting. What was missing?" Choices: "A number that meant look, set before the fault" (right); "More frequent readings"; "A more accurate instrument". Hint for the second: "Weekly readings already showed the climb." Hint for the third: "The readings were good enough to show the climb." Why: "The record held the warning. But no line turned it into a decision." Once answered, the line appears at 1.9 mm/s and rings the first reading past it. Read: the question.
+
+Screen 8, show. Quarterly, vibration line at 1.9 mm/s, the other two lines at four standard deviations, 640 MΩ and 3 °C, the same bearing fault with P at month 13.8, run to F. On screens 6 and 8 the month 15 reading stays below 1.9 mm/s. The words: "Now the line is back at 1.9 mm/s. The bearing starts to wear at P and climbs 0.5 mm/s a month. It crosses the line 1.4 months later, at month 15.2. That is just after a quarterly check. The next check sees it, at month 18. F comes at month 19.8, so 1.8 months are left. A bearing change needs 2 months here. So the catch is too late. Checked monthly, it would be seen at month 16, with 3.8 months left." Read: the same words. Still: run to F, outcome Too late, warning left 1.8 months.
+
+Screen 9, do, a typed answer. The vibration panel, quarterly, line at 1.9 mm/s, P and F six months apart, warning bar hidden. "Once a bearing starts to wear, its vibration climbs 0.5 mm/s a month from its 1.2 mm/s baseline. The alert line is at 1.9 mm/s. F comes 6 months after P. Checked every 3 months, what is the least warning left, in months?" Answer: 1.6. Slips: 3, hint "The round sees it only once the reading passes the line."; 4.6, hint "It can cross just after a check. Take off a whole interval."; 1.4, hint "That is the time to reach the line. Count on to F, less one interval." Why: "0.7 mm/s at 0.5 a month takes 1.4 months. 6 − 1.4 = 4.6 months to F. Less 3 months leaves 1.6. That is short of a 2-month job. Monthly checks would leave 3.6." Once answered, the warning bar appears at its shortest. Read: the question. Still: answered.
+
+Screen 10, show. Monthly, Repair at month 12 on, Reset after repair off, a new bearing fault with P at month 16, run to F at month 22. Both lines are drawn: the old one at 1.9 mm/s and, faint, the reset one at 1.5 mm/s. The words: "At month 12 the bearing is changed. The motor settles round 0.8 mm/s, its new normal. Reset the baseline, and the alert drops to 0.8 + 0.7 = 1.5 mm/s. Forget, and the line stays at 1.9. A new fault starts at month 16. It reaches the old line at month 18.2, not 17.4. That is 0.8 months of warning lost. A repair that raised the level would do the opposite. Then the old line could ring for nothing." Read: the same words. Still: run to F, both lines drawn.
+
+Screen 11, do, a typed answer. The vibration panel after the repair, round 0.8 mm/s, the old line at 1.9 mm/s. "After a bearing change, a Group 2 motor on a rigid base settles round 0.8 mm/s. What should its alert line be now, in mm/s?" Answer: 1.5. Slips: 1.9, hint "That line belonged to the old baseline. The repair set a new normal."; 1.0, hint "Add 25 % of zone B's top, not 25 % of the baseline."; 3.5, hint "That is the cap, not the line." Why: "Take the new baseline, 0.8 mm/s, and add the 0.7 mm/s step: 1.5 mm/s." Once answered, Reset after repair switches on and the line steps down. Read: the question. Still: answered.
+
+Screen 12, show. The card dims to one reading's record card beside the insulation panel: date, reading, load, winding temperature, humidity, and the reading corrected to 40 °C. The words: "A reading only joins its record if it was taken the same way. Log the load, the winding temperature and the humidity with each one. Correct insulation readings to the base temperature before you plot them. Keep each thermal image with its numbers and an alert temperature. Then review the interval itself. If the rounds find few faults, you may stretch it. If faults are common, shorten it. Stay inside the P-F rule either way." Read: the same words. Still: the record card shown.
+
+Screen 13, do. Twelve pump motors in a row, each with four years of ticks and no faults. "Twelve similar pump motors have had monthly rounds for four years, with no faults found. Their bearings last five years and give six months' warning. What can you do with the interval?" Choices: "Stretch it a little, staying well inside six months" (right); "Stretch it towards five years, the bearings' life"; "Leave it monthly, since an interval is never changed". Hint for the second: "Life is not the warning. The check must beat the P-F interval." Hint for the third: "Few faults found is a reason to review it." Why: "Few faults supports a longer interval. But with six months' warning and two months to act, the check stays well under four months." Read: the question.
+
+Screen 14, do, a typed answer. The insulation panel, one new reading not yet plotted. "A winding reads 300 MΩ at 30 °C. What goes on its plot at the 40 °C base, in MΩ?" Answer: 150, a whole number. Slips: 600, hint "Warmer insulation reads lower. Going up 10 °C halves it."; 300, hint "Correct it before it goes on the plot." Why: "As a rule of thumb, each 10 °C rise halves it. So 300 ÷ 2 = 150 MΩ. Plotted raw, it would look twice as healthy as it is." Once answered, the dot drops in at 150 MΩ. Read: the question. Still: answered.
+
+Some screens show an idea and the rest ask you to try it.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The faults climb in straight lines, at a steady rate. Real faults usually speed up as they near F. So the time after the line is often shorter than drawn. Each fault gets the same six-month P-F interval, chosen for the example. Readings land exactly on schedule, each with noise of its own. Only one fault happens at a time. The lug is read at one steady load. In practice its ΔT changes roughly with the square of the current. So it is compared at like loads. The insulation dots are already corrected to 40 °C. The 25 % rule is for vibration only. The insulation and lug lines are placed by eye for the example, not by a rule. Noise can also pull a reading that is just past the line back under it. Then a catch can come one check later than the least warning suggests. Real routines often add other triggers, such as a fast rate of change or two readings in a row past the line. How each instrument takes its reading is left out.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 13 in steps of 1, opening at 0
+Outputs (return each from K.model under exactly this key, and show it once: as a K.readout with the same id and the decimals given, which is how the explanation rounds it, or as a label on the drawing when the drawing already shows it, never both. Target checks read K.model, not the tile):
+- id "readings": Readings taken, decimals: 0
+- id "falseAlarms": False alarms, decimals: 0
+- id "warningLeft": Warning left (months), decimals: 1
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 14 (the stepper): 0 (control)
+- Months on the time axis: 24 (assumed)
+- Insulation baseline, corrected, MΩ: 800 (assumed)
+- Base temperature for insulation, as in lesson 2, °C: 40 (assumed)
+- Vibration baseline, mm/s: 1.2 (assumed)
+- Lug ΔT baseline, °C: 1 (assumed)
+- Zone A/B limit, Group 2 rigid, mm/s: 1.4 (constant, source [1])
+- Zone B/C limit, Group 2 rigid, mm/s: 2.8 (constant, source [1])
+- Zone C/D limit, Group 2 rigid, mm/s: 4.5 (constant, source [1])
+- Machine group in the zone table: 2 (constant, source [1])
+- Insulation noise, one standard deviation, MΩ: 40 (assumed)
+- Vibration noise, one standard deviation, mm/s: 0.1 (assumed)
+- Lug ΔT noise, one standard deviation, °C: 0.5 (assumed)
+- Opening line distance, standard deviations: 2 (assumed)
+- Insulation line at two standard deviations, MΩ: 720 (computed)
+- Vibration line at two standard deviations, mm/s: 1.4 (computed)
+- Lug line at two standard deviations, °C: 2 (computed)
+- Line steps, insulation, MΩ: 10 (assumed)
+- Line steps, vibration, mm/s: 0.1 (assumed)
+- Line steps, lug, °C: 0.5 (assumed)
+- Fault start, earliest month: 3 (assumed)
+- Fault start, latest month: 17 (assumed)
+- P-F interval of each fault, months: 6 (assumed)
+- Insulation fall after P, MΩ a month: 100 (assumed)
+- Insulation at F, MΩ: 200 (computed)
+- Vibration climb after P, mm/s a month: 0.5 (assumed)
+- Vibration at F, mm/s: 4.2 (computed)
+- Lug ΔT climb after P, °C a month: 2.5 (assumed)
+- Lug ΔT at F, °C: 16 (computed)
+- Run time for two years, seconds: 12 (assumed)
+- Weekly readings per record in two years: 104 (computed)
+- Monthly readings per record in two years: 24 (computed)
+- Quarterly readings per record in two years: 8 (computed)
+- Time to act, a bearing change, months: 2 (assumed)
+- Share within two standard deviations, close to, %: 95 (constant)
+- Share outside two standard deviations, %: 5 (computed)
+- Share above two standard deviations, %: 2.5 (computed)
+- Share above, accepted closer figure, %: 2.3 (constant)
+- Honest readings per false alarm at that line, about: 40 (computed)
+- Expected false alarms, weekly, one record: 2.6 (computed)
+- Expected false alarms, both sides counted, a slip: 5.2 (computed)
+- Expected false alarms, monthly, a slip: 0.6 (computed)
+- Records on the round: 3 (assumed)
+- Expected false alarms, three records, two years: 7.8 (computed)
+- Alarm step, share of zone B's top, %: 25 (constant, source [2])
+- Alarm step, Group 2 rigid, mm/s: 0.7 (computed)
+- Alert line for a 1.2 mm/s baseline, mm/s: 1.9 (constant, source [3])
+- Alarm cap, times zone B's top: 1.25 (constant, source [2])
+- Alarm cap, Group 2 rigid, mm/s: 3.5 (computed)
+- Second motor's baseline, mm/s: 1.6 (assumed)
+- Second motor's alert line, mm/s: 2.3 (computed)
+- Baseline times 1.25, a slip, mm/s: 2 (computed)
+- Bearing fault start in screens 6 and 8, month: 13.8 (assumed)
+- Time to reach the 1.9 line, months: 1.4 (computed)
+- Line crossing, month: 15.2 (computed)
+- F in screens 6 and 8, month: 19.8 (computed)
+- Quarterly check that sees it, month: 18 (computed)
+- Warning left, quarterly, months: 1.8 (computed)
+- Monthly check that sees it, month: 16 (computed)
+- Warning left, monthly, months: 3.8 (computed)
+- Quarterly check interval, months: 3 (assumed)
+- Least warning left, quarterly, months: 1.6 (computed)
+- Line crossing to F, months: 4.6 (computed)
+- Least warning left, monthly, months: 3.6 (computed)
+- Repair month: 12 (assumed)
+- Vibration after the new bearing, mm/s: 0.8 (assumed)
+- Reset alert line, mm/s: 1.5 (computed)
+- New fault start after the repair, month: 16 (assumed)
+- F after the repair, month: 22 (computed)
+- Reset line reached, month: 17.4 (computed)
+- Old line reached, month: 18.2 (computed)
+- Warning lost by keeping the old line, months: 0.8 (computed)
+- New baseline times 1.25, a slip, mm/s: 1 (computed)
+- Insulation and lug lines in screen 8, standard deviations: 4 (assumed)
+- Insulation line in screen 8, MΩ: 640 (computed)
+- Lug line in screen 8, °C: 3 (computed)
+- Similar pump motors in the review puzzle: 12 (assumed)
+- Years of monthly rounds in the review puzzle: 4 (assumed)
+- Bearing life in the review puzzle, years: 5 (assumed)
+- Check limit there, six months less two, months: 4 (computed)
+- Halving step for insulation, °C: 10 (constant, source [4])
+- Year of the NFPA 70B edition: 2023 (date, source [5])
+- Winding reading in the last puzzle, MΩ: 300 (assumed)
+- Winding temperature in the last puzzle, °C: 30 (assumed)
+- Corrected to 40 °C, MΩ: 150 (computed)
+- Doubled instead of halved, a slip, MΩ: 600 (computed)
+- The course puzzle's two readings, MΩ: 500 (constant)
+- The course puzzle's lower reading, MΩ: 50 (constant)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+A routine turns readings into decisions. Each record needs a baseline taken when the machine is known to be good. It needs an alert line: a mark on the record that means a real change. And it needs checks often enough that the alert comes in time to act.
+
+Start with the baseline. It is read at one point and in one direction, at a stated speed and load. It is taken while the machine is known to be good. Readings round it rarely repeat exactly. That honest noise often roughly follows the bell curve from statistics. If it does, close to 95 % of readings land within two standard deviations. So about 2.5 % land more than two above. An alert line there rings for about one honest reading in 40. Weekly readings on three records give 7.8 false alarms in two years, on average. Lines set that tight ring until people stop listening. With no line at all, the opposite happens. The readings pile up, and nothing on the record says look. So the line goes clear of the noise. For vibration, one standard rule sets it at the baseline plus 25 % of the top of zone B. On a Group 2 motor with a rigid base, a 1.2 mm/s baseline alarms at 1.9 mm/s. The noise there is 0.1 mm/s, so the line sits seven standard deviations clear. Yet a wearing bearing soon climbs past it.
+
+The line also decides when the round can first see a fault. A wearing bearing starts to climb at P. The round does not flag it there. It …
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] MACHVORY | Motor Vibration Limits: ISO 10816 and 20816 Zone Table and Units (https://machvory.co.id/en/blog/standar-vibrasi-motor-listrik): "sits on a concrete foundation that has been assessed as rigid. Its power lies between 15 and 300 kW, so the motor is in Group 2, and the limits from Table 2 are 1.4, 2.8, and 4.5 mm/s RMS."
+[2] ISO 20816 Vibration Limits: Zones A to D Chart in mm/s (https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/): "Set the ALARM limit at your machine's own steady baseline plus 25 percent of the upper limit of Zone B, and do not normally let it exceed 1.25 times that Zone B limit."
+[3] ISO 20816 Vibration Limits: Zones A to D Chart in mm/s (https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/): "For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s."
+[4] A guide to diagnostic insulation testing above 1 kV (https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576): "for every 10º C increase in temperature, halve the resistance; or for every 10º C decrease in temperature, double the resistance. For example, a 100 GΩ resistance at 20º C becomes 25 GΩ at 40º C."
+[5] Understanding 2023 NFPA 70B - Standard for electrical equipment maintenance (https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/eaton-nfpa-70b-white-paper-wp027024Xen.pdf): "In the 2023 NFPA 70B standard, language was added to allow continuous monitoring and predictive techniques to drive maintenance intervals compared to the tables provided."
+[6] Trending, Baselines and Alarm Limits | Vibration and Condition Monitoring (https://siliconwit.com/learn/vibration-condition-monitoring/trending-alarm-limits-baselines): "A baseline is the level of one measurement point, in one direction, when the machine is known to be in good condition, at a stated speed and load."
+[7] Trending, Baselines and Alarm Limits | Vibration and Condition Monitoring (https://siliconwit.com/learn/vibration-condition-monitoring/trending-alarm-limits-baselines): "The opposite failure is as common: limits set so tight that the alarm sounds every month, until the staff stop listening to it."
+[8] Guidance Notes on Reliability-Centered Maintenance 2018 (https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf): "For a condition-monitoring task to be technically feasible, the available P-F interval must be longer than the time required to take action to prevent the functional failure (or minimize its effects)."
+[9] Severity, trends and alarm limits (Vibration Monitoring by the Numbers) | KEVOS® (https://kevos.com/reados/publications/vibration-monitoring-by-the-numbers/severity-trends-and-alarm-limits): "Baselines and limits are reset after every repair that changes a machine’s vibration, because a machine with a new bearing or a freshly balanced rotor has a new normal."
+[10] Maintaining portable electricla equipment (https://www.hse.gov.uk//pubns/priced/hsg107.pdf): "Over time, and with practical maintenance experience, it may be possible to extend maintenance intervals if results of checks, inspections or tests show that few faults are found."
+[11] Maintaining portable electricla equipment (https://www.hse.gov.uk//pubns/priced/hsg107.pdf): "However, if faults are common it may be necessary to reduce intervals or take other action to improve maintenance and reduce risk."
+[12] JA1012_200201.fm (https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf): "In these cases a task interval must be selected that is less than the shortest of the likely P-F intervals. This ensures a reasonable degree of certainty of detecting the potential failure before it becomes a functional failure."
+[13] A guide to diagnostic insulation testing above 1 kV (https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576): "A record of the relative humidity near the equipment at the time of the test is helpful in evaluating the reading and trend as low temperatures and high humidity might suggest condensation on the surface of the insulation."
+[14] Guide to Thermal Imaging in Preventive Maintenance Programs | Fluke (https://www.fluke.com/en-us/learn/blog/thermal-imaging/preventive-maintenance): "If the alarm goes off when you take the new measurement, that indicates a significant change in temperature that needs to be investigated"
+[15] JA1012_200201.fm (https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf): "people often have difficulty in distinguishing between the “life” of a component and the P-F interval."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

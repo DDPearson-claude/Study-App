@@ -1,0 +1,251 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Healthy, the lines stand at 1.0, 0.4, 0.4 and 0.4 mm/s, so overall = √(1 + 0.16 + 0.16 + 0.16) = 1.2 mm/s: a change of 0.0 at 1470 rev/min",
+        "ok": true
+      },
+      {
+        "label": "At full size a heavy spot reads 3.1 mm/s, a coupling offset 2.9, a worn bearing 2.3, an off-centre rotor 2.7 and a whirling rotor 3.1; a heavy spot reads 1.7, 2.1 and 2.6 mm/s at 25, 50 and 75 %",
+        "ok": true
+      },
+      {
+        "label": "Cutting the power drops 2×LF and a whirling rotor's magnetic 1× at once: still at 1470 rev/min, the whirling rotor falls from 3.1 to 1.1 mm/s, and the off-centre rotor's 2×LF line is gone from the drawing",
+        "ok": true
+      },
+      {
+        "label": "Coasting to 735 rev/min, half speed, the mechanical lines stand at a quarter of their height at half their frequency; stopped with the power off, nothing shakes",
+        "ok": true
+      },
+      {
+        "label": "At 1470 rev/min 1× sits at 1470 ÷ 60 = 24.5 Hz and 2× at 49 Hz; 2×LF stays at 2 × 50 = 100 Hz while 1× slides to half its frequency at half speed",
+        "ok": true
+      },
+      {
+        "label": "For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s",
+        "ok": true,
+        "source": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/"
+      },
+      {
+        "label": "Any step change, up or down, larger than 25 percent of the Zone B/C boundary counts as significant: 2.1 against the 1.2 baseline does, 1.9 does not, a fall to 0.4 does",
+        "ok": true,
+        "source": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/"
+      },
+      {
+        "label": "For a Group 2 motor on a rigid foundation the zone limits are 1.4, 2.8 and 4.5 mm/s: the gauge splits A, B, C and D there",
+        "ok": true,
+        "source": "https://machvory.co.id/en/blog/standar-vibrasi-motor-listrik"
+      },
+      {
+        "label": "A bearing race line sits at a non-integer multiple of running speed, high in frequency: a worn bearing raises only the band, and no band line sits at a whole multiple of 24.5 Hz",
+        "ok": true,
+        "source": "https://www.fabrico.io/blog/vibration-spectrum-analysis"
+      },
+      {
+        "label": "Imbalance shows high amplitude at 1x and relatively low levels at the other harmonics: a heavy spot raises 1× alone",
+        "ok": true
+      },
+      {
+        "label": "In misalignment both 1x and 2x usually rise, but 2x dominates: from 50 % up, a coupling offset stands 2× taller than 1×",
+        "ok": true
+      },
+      {
+        "label": "Many electrical problems are detected at 2x line frequency: an off-centre rotor raises only the line at 2 × 50 = 100 Hz",
+        "ok": true,
+        "source": "https://cdn.skfmediahub.skf.com/api/public/0901d1968024acef/pdf_preview_medium/0901d1968024acef_pdf_preview_medium.pdf"
+      },
+      {
+        "label": "Electrical vibration vanishes once power to the motor is cut, while mechanical vibration persists: for every fault the cut keeps the mechanical lines and removes the magnetic ones",
+        "ok": true,
+        "source": "https://irispower.com/wp-content/uploads/2023/07/Induction-Motor-Vibration-Electrical-Problems-Doyle-IRMC-2023.pdf"
+      },
+      {
+        "label": "This month's dot turns red, with a bracket, only beyond 0.7 mm/s from the baseline: a 25 % heavy spot (1.7 mm/s) stays plain, a 50 % one (2.1 mm/s) is marked",
+        "ok": true
+      },
+      {
+        "label": "Every typed answer is worked from the rule (2 × 2 = 4, 2.3 − 1.2 = 1.1, 1470 ÷ 60 × 2 = 49, 100 − 99 = 1, 1.6 − 1.2 = 0.4); each is accepted with or without its unit, and each slip is refused with its own hint",
+        "ok": true
+      },
+      {
+        "label": "Before a typed answer is checked, nothing on screen shows it; once checked, the picture (or the change readout) does",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "fault",
+      "size",
+      "power",
+      "rpm"
+    ],
+    "readouts": [
+      "overall",
+      "change",
+      "speed"
+    ],
+    "outputs": [
+      "overall",
+      "change",
+      "speed"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "Twice the speed",
+          "Level and zones",
+          "Level or change",
+          "Against its baseline",
+          "How big a step",
+          "The spectrum",
+          "Twice per turn",
+          "Off centre",
+          "Two lines close together",
+          "Power off",
+          "Gone with the power",
+          "Fades with the speed",
+          "The right baseline"
+        ],
+        "value": 0
+      },
+      {
+        "id": "fault",
+        "kind": "choice",
+        "label": "Fault",
+        "options": [
+          "none",
+          "spot",
+          "coupling",
+          "bearing",
+          "offc",
+          "whirl"
+        ],
+        "labels": [
+          "None",
+          "Heavy spot",
+          "Coupling offset",
+          "Worn bearing",
+          "Rotor off centre",
+          "Rotor whirling"
+        ],
+        "value": "none",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "size",
+        "kind": "control",
+        "label": "Fault size",
+        "min": 0,
+        "max": 100,
+        "step": 25,
+        "log": false,
+        "value": 50,
+        "shown": false
+      },
+      {
+        "id": "power",
+        "kind": "toggle",
+        "label": "Power on",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "rpm",
+        "kind": "control",
+        "label": "Motor speed",
+        "min": 0,
+        "max": 1470,
+        "step": 1,
+        "log": false,
+        "value": 1470,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Cut the power",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The motor"
+    ],
+    "answers": [
+      {
+        "id": "a-pull",
+        "answer": 4,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-step",
+        "answer": 1.1,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-f2",
+        "answer": 49,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-gap",
+        "answer": 1,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-load",
+        "answer": 0.4,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

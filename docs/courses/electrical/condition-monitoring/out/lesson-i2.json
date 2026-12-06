@@ -1,0 +1,800 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T15:56:07.416Z",
+ "startedAt": "2026-12-06T15:56:07.416Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i2",
+  "format": "steps",
+  "title": "Insulation over the years: correct it, then trend it",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the raw readings' zigzag fall into one sloping line when you tap Correct to 40 °C, as each point slides by the halve-per-10 °C rule.",
+   "title": "The winding's logbook",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 12,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "Two cards. The first is a winding's logbook. One pump motor's insulation resistance, eight yearly readings, years 1 to 8 along the bottom. Resistance runs up the side on a log scale from 10 MΩ to 10 000 MΩ. It is the same kind of log scale used in statistics. On a log scale each step up the side is ten times the one below. So a fall by the same fraction each year draws a straight line. Each point carries a small label: the winding temperature on the day of the test. Labels sit above a point tested at 40 °C or colder and below one tested hotter. A neighbour on the same side sits a step further out, so they never overlap at 340 px.\n\nThe readings were taken at different times of year, so the winding temperatures differ. In years 1 to 8 they are 20, 50, 20, 40, 30, 50, 20 and 40 °C. The picture chose these. Insulation resistance halves for every 10 °C the winding warms, as a rule of thumb. So a reading taken at T °C, corrected to 40 °C, is: reading at 40 °C = raw reading × 2^((T − 40) ÷ 10). A reading taken at 30 °C halves. A reading taken at 50 °C doubles.\n\nBehind the points sits the winding's own insulation, drawn as its reading at 40 °C. It is a sketch. It starts at 1600 MΩ in year 1 and falls by the same fraction every year. A slider, Yearly fall from damp, sets that fraction from 0 to 30 %, in steps of 5 %. It opens at 10 %. Each raw point is the 40 °C value moved by the rule to its own test temperature: raw = value at 40 °C × 2^((40 − T) ÷ 10). So the raw points zigzag: high in a year tested cold, low in a year tested hot.\n\nTwo buttons, Raw and Correct to 40 °C. Correct to 40 °C slides each point, in about a second, along a short arrow from its raw place to its corrected place. Corrected, all eight lie on the straight sloping line. The raw points stay as faint rings beside them. Any point can be dragged up or down to change its test temperature, from 10 to 60 °C. Its label changes, and its raw point moves by the rule. Its corrected point stays where it was, because the insulation inside has not changed.\n\nBeneath the logbook runs a PI track on its own small axis, from 0 to 4. PI is the 10-minute reading divided by the 1-minute reading. A common guide is 2.0 or more, marked by a dashed line. The track is a sketch tied to the same damp slider: PI in year n = 1 + 2 × (1 − yearly fall)^(n − 1). So at 0 % it holds flat at 3, and more damp pulls the corrected line and the PI down together. The PI points do not move when a temperature is dragged, because both of its readings are taken at the same temperature and the factor cancels.\n\nA switch, Motor and Oil-filled transformer. Oil-filled draws the PI track flat near 1, at 1.1, with the corrected line flat, the yearly fall set to 0 %. Its label reads \"oil-filled transformer\", and \"healthy unit\" is added only once the puzzle is answered.\n\nTwo readouts: Year 8 at 40 °C, in MΩ, and Year 8 PI. At the opening setting they read 765 MΩ and 1.96. On a phone the buttons, the switch and the readouts each wrap onto a second line rather than squeeze.\n\nThe second card, A and B, is the high-and-falling against the low-and-flat case. Two corrected lines on the same log scale over eight years. A starts at 4000 MΩ and falls by A's yearly fall each year, a slider from 0 to 50 % in steps of 10 %, opening at 30 %. B holds flat at B's level, a slider from 50 to 1000 MΩ in steps of 50 MΩ, opening at 200 MΩ. Tabs, Logbook and A and B, switch the cards and wrap on a phone.\n\nScreen 1, do, a typed answer. The logbook dims and shows one point labelled 400 MΩ at 30 °C. \"As a rule of thumb, insulation resistance halves for every 10 °C it warms. A winding reads 400 MΩ at 30 °C. What would it read at 20 °C?\" Answer: 800 MΩ. Slips: 200, hint \"Cooler insulation reads higher. Double it.\"; 400, hint \"That is the reading at 30 °C. It changes by a factor of two for every 10 °C.\" Why: \"20 °C is 10 °C cooler. Cooling by 10 °C doubles the reading. 400 × 2 = 800 MΩ.\" Read: \"A winding reads 400 MΩ at 30 °C. What would it read at 20 °C?\"\n\nScreen 2, show. Raw, yearly fall 10 %. The words: \"This is one motor's insulation log. It has a reading a year for eight years, on a log scale. Each point carries the winding's temperature on the day. Raw, the readings zigzag. They are high in the years it was tested cold and low in the years it was tested hot. That zigzag is mostly temperature, not the insulation. The line is the insulation itself, drawn at one temperature. Plotted raw like this, a log says little about where the insulation is heading.\" Read: the same words. Still: raw, yearly fall 10 %.\n\nScreen 3, do, a typed answer. The logbook dims and shows one point, 800 MΩ at 30 °C, with a dashed line marked 40 °C. \"A winding reads 800 MΩ at 30 °C. What is that reading corrected to 40 °C?\" Answer: 400 MΩ. Slips: 1600, hint \"Warmer insulation reads lower. Halve it.\"; 800, hint \"That is the raw reading. 40 °C is one 10 °C step warmer.\" Why: \"40 °C is 10 °C warmer than the test. Warming by 10 °C halves the reading. 800 ÷ 2 = 400 MΩ.\" Read: \"A winding reads 800 MΩ at 30 °C. What is that reading corrected to 40 °C?\"\n\nScreen 4, show. Correct to 40 °C, yearly fall 10 %. The words: \"To compare readings, bring every one to the same temperature. That is temperature correction. The temperature you choose is the base temperature, here 40 °C. Each point slides by the halving rule. The zigzag becomes one line. Tap Raw, then Correct to 40 °C, to watch each point slide. Some places use 20 °C instead. What matters is one base for the whole record. Drag a ring up or down to change its test temperature. Only its raw point moves.\" Read: \"To compare readings, bring every one to the same temperature. That is temperature correction. The temperature you choose is the base temperature, here 40 °C. Corrected, the zigzag becomes one line. Some places use 20 °C instead. What matters is one base for the whole record. Test the winding warmer or colder, and only its raw reading changes. Its corrected reading should stay the same.\" Still: corrected, yearly fall 10 %, the raw points shown as faint rings with an arrow from each to its corrected point.\n\nScreen 5, do. The logbook dims and shows two points, 800 MΩ at 30 °C and 300 MΩ at 50 °C, with a dashed line marked 40 °C. \"Two identical pump motors are tested. One reads 800 MΩ at 30 °C. The other reads 300 MΩ at 50 °C, just after a run. Which shows the higher resistance once both are corrected to 40 °C?\" Choices: \"The one that read 300 MΩ\" (right); \"The one that read 800 MΩ\"; \"They come out the same\". Hint for the second: \"The 800 MΩ reading was taken cooler. Correct both to 40 °C first.\" Hint for the third: \"800 MΩ at 30 °C is 400 MΩ at 40 °C. Now correct 300 MΩ at 50 °C.\" Why: \"At 40 °C the first is 800 ÷ 2 = 400 MΩ. The second is 300 × 2 = 600 MΩ. The lower raw reading was the higher resistance. It was simply taken hotter.\" Read: \"One motor reads 800 MΩ at 30 °C. Another reads 300 MΩ at 50 °C. Which shows the higher resistance once both are corrected to 40 °C?\"\n\nScreen 6, show. Correct to 40 °C, yearly fall 10 %, the points for years 3 and 7 ringed and labelled 1296 MΩ and 850 MΩ, with a bracket under the four years between them marked \"4 years: 850 ÷ 1296 = 0.66\". The words: \"Corrected, the log shows the insulation itself. Now judge the slope, not the height. On a log scale, a fall by the same fraction each year draws a straight line. So measure a slope as a fraction. Year 3 reads 1296 MΩ. Year 7 reads 850 MΩ. 850 ÷ 1296 is 0.66, so in four years it kept about two thirds. One reading has no slope. Readings scatter, so trust a fall that holds over several years.\" Read: the same words. Still: as set.\n\nScreen 7, do, a typed answer. Two corrected points, 1000 MΩ in year 2 and 250 MΩ in year 6. Once answered, a bracket marks the two halvings, 1000 to 500 to 250 MΩ, and another the 4 years. \"A winding's corrected readings are 1000 MΩ in year 2 and 250 MΩ in year 6. How many years does it take to halve?\" Answer: 2 years. Slips: 4, hint \"That is the whole span. Count the halvings in it.\"; 8, hint \"Divide the years by the halvings, not multiply.\" Why: \"1000 to 500 to 250 MΩ is two halvings. They took 6 − 2 = 4 years. 4 ÷ 2 = one halving every 2 years.\" Read: \"A winding's corrected readings are 1000 MΩ in year 2 and 250 MΩ in year 6. How many years does it take to halve?\"\n\nScreen 8, show. Correct to 40 °C, Motor, yearly fall 25 %. The words: \"Under the log runs a PI track. You have met PI on cable tests. A common guide is 2.0 or more. What is new here is temperature. The winding barely cools in ten minutes. Both readings carry the same temperature factor, so it cancels. That is why PI normally needs no correction. It is good at showing damp soaking in. Slide the damp up. The corrected line and the PI fall together.\" Read: \"Under the log runs a PI track. You have met PI on cable tests. A common guide is 2.0 or more. What is new here is temperature. The winding barely cools in ten minutes. Both readings carry the same temperature factor, so it cancels. That is why PI normally needs no correction. It is good at showing damp soaking in. Here, with more damp, the corrected line and the PI fall together.\" Still: as set.\n\nScreen 9, do. Oil-filled transformer, yearly fall 0 %, the PI track flat at 1.1 and the corrected line flat. \"An oil-filled transformer gives a PI of 1.1. Its corrected readings have held flat for six years. What does the low PI tell you?\" Choices: \"Little on its own, as oil-filled units read near 1\" (right); \"Damp has got in, so open it up\"; \"It passes, as a good PI is anything above 1\". Hint for the second: \"Liquid insulation gives a PI near 1 even when healthy. Look at the flat history.\" Hint for the third: \"Above 1 is no pass mark. The PI is low here because of the oil.\" Why: \"Oil behaves differently from solid insulation, so a healthy unit reads close to 1. The flat corrected record says this one is steady. Judge its PI against its own history.\" Read: \"An oil-filled transformer gives a PI of 1.1. Its corrected readings have held flat for six years. What does the low PI tell you?\"\n\nScreen 10, show. The A and B card, A's yearly fall 30 %, B's level 200 MΩ. The words: \"Here are two windings over eight years. A reads high but falls every year. B reads far lower but holds flat. A is the worrying one, because its slope says something is changing. B's flat line says its insulation is probably fine. Drag A's yearly fall and B's level to try other cases.\" Read: \"Here are two windings over eight years. A reads high but falls every year. B reads far lower but holds flat. A is the worrying one, because its slope says something is changing. B's flat line says its insulation is probably fine.\" Still: as set.\n\nScreen 11, do. The A and B card, drawn as the question's own case: the 500 MΩ motor's three readings, 2000, 1000 and 500 MΩ in years 6 to 8, and the 50 MΩ motor flat at 50 MΩ for years 4 to 8. The lines are labelled \"500 MΩ motor\" and \"50 MΩ motor\". \"Two seawater pump motors both pass their insulation test. Corrected to 40 °C, one reads 500 MΩ and one reads 50 MΩ. The 500 MΩ motor read 2000 MΩ two years ago and 1000 MΩ last year. The 50 MΩ motor has read about 50 MΩ for five years. Which should worry you more?\" Choices: \"The 500 MΩ motor\" (right); \"The 50 MΩ motor\"; \"Neither, as both pass\". Hint for the second: \"It is low, but it is flat. Which one is changing?\" Hint for the third: \"A pass is one day's result. Look at how each one has moved.\" Why: \"The 500 MΩ motor has halved twice in two years, so something is changing in it. The 50 MΩ motor is low but steady. Retest the falling one, take a PI and look for the cause.\" Read: \"Corrected to 40 °C, one motor reads 500 MΩ. It read 2000 MΩ and then 1000 MΩ in the two years before. Another reads 50 MΩ, as it has for five years. Which should worry you more?\"\n\nScreen 12, do, a typed answer. \"A pump motor read 800 MΩ at 40 °C in year 1. In year 5 it reads 800 MΩ again, but at 20 °C. What is the year 5 reading corrected to 40 °C?\" Answer: 200 MΩ. Slips: 3200, hint \"Warmer insulation reads lower. Halve, don't double.\"; 400, hint \"20 °C to 40 °C is two 10 °C steps. Halve twice.\"; 800, hint \"That is the raw reading. Correct it to 40 °C.\" Why: \"40 °C is two 10 °C steps warmer, so halve twice: 800 to 400 to 200 MΩ. Raw, nothing seemed to change. Corrected, it has fallen to a quarter.\" Read: \"A motor read 800 MΩ at 40 °C in year 1. In year 5 it reads 800 MΩ at 20 °C. What is the year 5 reading corrected to 40 °C?\"\n\nScreen 13, do. \"Early on a cold morning, a winding is tested at 10 °C. Corrected, its reading falls well below its line. The air is very humid. What should you suspect first?\" Choices: \"Condensation on the insulation's surface\" (right); \"The insulation has failed\"; \"The halving rule has stopped working\". Hint for the second: \"One low point is a reason to retest. What does cold, humid air leave on a surface?\" Hint for the third: \"The rule still holds. Think about the air the reading was taken in.\" Why: \"Cold insulation in humid air can gather condensation on its surface. That can pull a reading down. Note the humidity, then retest once the surface is dry. Act on a fall that holds over several readings.\" Read: \"On a very humid morning, a cold winding, corrected, falls well below its line. What should you suspect first?\"\n\nSome screens show an idea and the rest ask you to try it.",
+   "ignores": "The halving rule is a rule of thumb for when there is no better data. A real winding follows its own curve. A maker's curve beats the rule. The corrected line is a sketch that falls by the same fraction every year. A real record wanders. Readings scatter from one day to the next. The PI track is tied to the damp slider only to show that both fall together. Real resistance and PI move for their own reasons. A real PI can fall below 1. Humidity, test voltage and timing are held the same in every year. Why insulation ages is not shown. How the insulation tester measures is left to Measurement and test instruments. So is testing safely near electronics.",
+   "numbers": [
+    {
+     "label": "Screen, 1 to 13 (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Yearly fall from damp at the start, %",
+     "value": 10,
+     "kind": "control"
+    },
+    {
+     "label": "Yearly fall slider, top of range, %",
+     "value": 30,
+     "kind": "control"
+    },
+    {
+     "label": "Test temperature drag, lowest, °C",
+     "value": 10,
+     "kind": "control"
+    },
+    {
+     "label": "Test temperature drag, highest, °C",
+     "value": 60,
+     "kind": "control"
+    },
+    {
+     "label": "A's yearly fall at the start, %",
+     "value": 30,
+     "kind": "control"
+    },
+    {
+     "label": "A's yearly fall slider, top of range, %",
+     "value": 50,
+     "kind": "control"
+    },
+    {
+     "label": "B's level at the start, MΩ",
+     "value": 200,
+     "kind": "control"
+    },
+    {
+     "label": "B's level slider, top of range, MΩ",
+     "value": 1000,
+     "kind": "control"
+    },
+    {
+     "label": "B's level slider, bottom of range, MΩ",
+     "value": 50,
+     "kind": "control"
+    },
+    {
+     "label": "Temperature step for one halving, °C",
+     "value": 10,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Base temperature in the picture, °C",
+     "value": 40,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Other base temperature in use, °C",
+     "value": 20,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Common guide for PI, at least",
+     "value": 2,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "PI's later reading, minutes",
+     "value": 10,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "PI's first reading, minutes",
+     "value": 1,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Oil-filled unit's PI, very close to",
+     "value": 1,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Readings in the log",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Log scale bottom, MΩ",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Log scale top, MΩ",
+     "value": 10000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Year 1 winding value at 40 °C, MΩ",
+     "value": 1600,
+     "kind": "assumed"
+    },
+    {
+     "label": "Coldest test temperature in the log, °C",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Hottest test temperature in the log, °C",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Year 8 at 40 °C at the start, 1600 × 0.9^7, MΩ",
+     "value": 765,
+     "kind": "computed"
+    },
+    {
+     "label": "Year 8 PI at the start, 1 + 2 × 0.9^7",
+     "value": 1.96,
+     "kind": "computed"
+    },
+    {
+     "label": "Year 3 at 40 °C, 1600 × 0.9^2, MΩ",
+     "value": 1296,
+     "kind": "computed"
+    },
+    {
+     "label": "Year 7 at 40 °C, 1600 × 0.9^6, MΩ",
+     "value": 850,
+     "kind": "computed"
+    },
+    {
+     "label": "Fraction kept from year 3 to year 7, 850 ÷ 1296",
+     "value": 0.66,
+     "kind": "computed"
+    },
+    {
+     "label": "PI with no damp",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "PI track axis top",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Oil-filled PI drawn on the track",
+     "value": 1.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "A's start, MΩ",
+     "value": 4000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Damp in the PI screen, %",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall reading, MΩ",
+     "value": 400,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall test temperature, °C",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall target temperature, °C",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall answer, 400 × 2, MΩ",
+     "value": 800,
+     "kind": "computed"
+    },
+    {
+     "label": "Raw reading in the correction example, MΩ",
+     "value": 800,
+     "kind": "assumed"
+    },
+    {
+     "label": "Its test temperature, °C",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Corrected to 40 °C, 800 ÷ 2, MΩ",
+     "value": 400,
+     "kind": "computed"
+    },
+    {
+     "label": "Wrong way round, 800 × 2, MΩ",
+     "value": 1600,
+     "kind": "computed"
+    },
+    {
+     "label": "Hot raw reading in the example, MΩ",
+     "value": 300,
+     "kind": "assumed"
+    },
+    {
+     "label": "Its test temperature, °C",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Corrected to 40 °C, 300 × 2, MΩ",
+     "value": 600,
+     "kind": "computed"
+    },
+    {
+     "label": "Corrected reading in year 2, MΩ",
+     "value": 1000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Corrected reading in year 6, MΩ",
+     "value": 250,
+     "kind": "assumed"
+    },
+    {
+     "label": "Halvings from 1000 to 250 MΩ",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Years between year 2 and year 6",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Years to halve, 4 ÷ 2",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Whole span slip, years",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Multiplied slip, 4 × 2, years",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Years of flat record on the transformer",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Pump motor A now, MΩ",
+     "value": 500,
+     "kind": "assumed"
+    },
+    {
+     "label": "Pump motor B now, MΩ",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Motor A two years ago, MΩ",
+     "value": 2000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Motor A last year, MΩ",
+     "value": 1000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Years motor B has held flat",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example reading, years 1 and 5, MΩ",
+     "value": 800,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example year 5 test temperature, °C",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "One halving on the way, MΩ",
+     "value": 400,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example corrected, 800 ÷ 4, MΩ",
+     "value": 200,
+     "kind": "computed"
+    },
+    {
+     "label": "Wrong way round, 800 × 4, MΩ",
+     "value": 3200,
+     "kind": "computed"
+    },
+    {
+     "label": "Years in the worked example",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Halvings in the worked example, 800 to 200 MΩ",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example years per halving, 4 ÷ 2",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Cold morning winding temperature, °C",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Years in the A and B card",
+     "value": 8,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "One insulation reading says little about a winding. Correct every reading to one temperature first. Then judge the winding by how its readings move over the years.\n\nInsulation resistance swings with temperature. As a rule of thumb, it halves for every 10 °C the winding warms and doubles for every 10 °C it cools.[^1] So the same winding reads high when tested cold. It reads low when tested hot after a run. Plot raw readings taken through the seasons and they zigzag. The zigzag hides any real change. The cure is [[temperature correction]]. Use the same rule to bring each reading to one [[base temperature]]. Say a winding reads 800 MΩ at 30 °C. Going to 40 °C is one 10 °C step warmer, so halve it: 400 MΩ. Another reads 300 MΩ at 50 °C. Going to 40 °C is one step cooler, so double it: 600 MΩ. The lower raw reading was the higher resistance. It was simply taken hotter. One common base is 40 °C.[^2] Another is 20 °C.[^3] What matters is one base for the machine's whole record.\n\nCorrected, the zigzag settles into a line. That line shows the insulation itself. Now judge its slope, not its height. How high a winding reads depends on its size and make. So healthy machines differ. A fall in its own record is what a developing fault looks like. A winding that reads high but falls year after year is the worry. One that reads lower but holds flat is probably fine. A slope needs two readings and the time between them. Read it as a fraction. Say the corrected readings are 1000 MΩ in year 2 and 250 MΩ in year 6. That is two halvings in four years, so it halves every two years. One reading alone has no slope. Readings also scatter from one day to the next. So one odd point is a reason to retest. A fall that holds over several years is a reason to look for the cause. An insulation monitor watches a whole insulated system live. This offline test looks at one machine at a time, so its record shows which machine is going.\n\nA polarisation index gives a second view. You have met it on cable tests. It is the 10-minute reading divided by the 1-minute reading. A common guide is 2.0 or more.[^4] The DAR is the shorter version, the 60-second reading over the 30-second one. A common guide for it is 1.4 or more.[^5] What is new here is temperature. The winding barely cools in ten minutes. So both readings carry the same temperature factor. It cancels in the ratio. That is why PI normally needs no correction. PI is especially good at showing damp, oil soaking in and other contamination that spreads through the insulation. Take care with oil-filled equipment such as a transformer. It gives a PI very close to 1 even when healthy.[^6] Its liquid insulation behaves differently from solid insulation. **Correct every reading to one base temperature. Then, unless a reading is very low, judge the winding by the slope of its record, not by any one reading.**"
+  },
+  "analogy": {
+   "text": "Think of checking a tyre for a slow puncture. A tyre reads higher straight after a long run, while it is hot. So you compare pressures taken cold, or allow for the heat. One good reading tells you nothing about a slow leak. A pressure that drops a little every week does tell you. It matters even while the pressure is still above the minimum.",
+   "breaks": "Heat works the other way round here. It raises a tyre's pressure but lowers insulation resistance. A tyre's pressure also changes only a little with heat, in step with the gas warming. Insulation resistance changes far more, halving for every 10 °C. And a soft tyre just gets pumped back up. A falling winding needs its cause found and put right."
+  },
+  "practice": {
+   "text": "- Take each reading the same way every time: the same test voltage, the same timing and the same connections.\n- Write down the winding temperature and the relative humidity with every reading.\n- Correct each reading to the machine's base temperature. Use the maker's curve if there is one. If not, use halve-per-10 °C.\n- Keep one base temperature for the machine's whole record.\n- Plot the corrected readings against the date on a log scale.\n- Judge the slope over several years. Retest before acting on one odd point.\n- Take a PI as well. It normally needs no correction. A falling PI can point to damp or contamination.\n- On oil-filled equipment, expect a PI near 1 when healthy. Trend it against its own history.\n\n**Rule of thumb:** every 10 °C warmer halves the reading, and every 10 °C cooler doubles it.\n\n**Worked example:** In year 1 a pump motor reads 800 MΩ at 40 °C. In year 5 it reads 800 MΩ again, but at 20 °C. Raw, nothing has changed. To correct it, go from 20 °C to 40 °C. That is two 10 °C steps, so halve twice: 800 to 400 to 200 MΩ. The insulation is at a quarter of its year 1 value. It has halved twice in four years, so it is halving every two years. Retest it, take a PI and look for the cause, such as damp.\n\n**Common mistakes**\n- Comparing raw readings taken at different temperatures.\n- Passing a winding on one good reading. A high reading that falls every year is the worry.\n- Reading a rate from one point. A rate needs two readings and the time between them.\n- Changing the base temperature partway through a record.\n- Condemning a winding on one low reading taken cold in humid air. Condensation on the surface may be the cause. Retest once it is dry.\n- Calling a PI near 1 on an oil-filled transformer a fault without looking at its history."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "sources": [
+   {
+    "n": 1,
+    "title": "A guide to diagnostic insulation testing above 1 kV",
+    "url": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576",
+    "quote": "for every 10º C increase in temperature, halve the resistance; or for every 10º C decrease in temperature, double the resistance. For example, a 100 GΩ resistance at 20º C becomes 25 GΩ at 40º C."
+   },
+   {
+    "n": 2,
+    "title": "A guide to diagnostic insulation testing above 1 kV",
+    "url": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576",
+    "quote": "insulation resistance is highly temperature dependent, and thus the results should be corrected to a standard temperature, usually 40º C."
+   },
+   {
+    "n": 3,
+    "title": "A Stitch in Time",
+    "url": "https://megger.widen.net/s/wzw6pczpxk/a-stitch-in-time",
+    "quote": "you should correct the readings to a base temperature, such as 20°C, or take all your readings at approximately the same temperature"
+   },
+   {
+    "n": 4,
+    "title": "Q and A: Insulation resistance testing | Megger",
+    "url": "https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing",
+    "quote": "the ratio of the resistance measured after 10 minutes to the resistance measured after one minute. This ratio is the polarisation index. If the insulation is in good condition, the PI will be 2.0 or higher."
+   },
+   {
+    "n": 5,
+    "title": "Q and A: Insulation resistance testing | Megger",
+    "url": "https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing",
+    "quote": "Typically, the DAR will be 1.4 or higher if the insulation being tested is in good condition."
+   },
+   {
+    "n": 6,
+    "title": "Polarization index (PI) test | Megger",
+    "url": "https://www.megger.com/en/PIpredictor",
+    "quote": "Carrying out a test on these materials would then produce a result very close to 1. An example is oil filled transformers, because behaviour of liquid insulation is physically different from solid insulation."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: quantity -->\n<style>\n  [hidden] { display: none !important; }\n  .pz, .lead, .caption { max-width: 34rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .nw { white-space: nowrap; }\n  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }\n  #scene.nodrag { touch-action: auto; }\n  /* A log scale of insulation resistance: against year (the logbook, A and B) or test temperature. */\n  .scene .axis { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }\n  .scene .tk { stroke: var(--k-strong); stroke-width: 1.4; }\n  .scene .line40 { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; stroke-linecap: round; }\n  .scene .pt { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }\n  .scene .ring { fill: var(--k-bg); stroke: var(--k-muted); stroke-width: 1.6; }\n  .scene .trail { stroke: var(--k-muted); stroke-width: 1.5; fill: none; stroke-linecap: round; }\n  .scene .head { fill: var(--k-muted); }\n  .scene .hl { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; }\n  .scene .brk { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }\n  .scene .dash { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }\n  .scene .pil { stroke: var(--k-accent); stroke-width: 2; fill: none; stroke-linejoin: round; }\n  .scene .pip { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.2; }\n  .scene .la { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; stroke-linejoin: round; }\n  .scene .pa { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.2; }\n  .scene .lb { stroke: var(--k-accent); stroke-width: 2.5; fill: none; }\n  .scene .pb { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.2; }\n  .scene .hdl { fill: none; pointer-events: all; cursor: grab; }\n  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .scene .lab { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }\n  .ctl > * + * { margin-top: 12px; }\n  /* Readouts wrap onto two lines on a phone, so no word splits. */\n  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }\n  #outs .k-readout { min-width: 0; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  /* Answer choices sit one under another, each label whole. */\n  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }\n  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .picks .k-btn[aria-pressed=\"true\"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }\n  .picks .k-btn[aria-pressed=\"true\"]::before { content: \"\\2713\"; margin-right: .45em; font-weight: 800; }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<p class=\"lead\">A winding's insulation resistance on a log scale: its readings year by year, a reading against its test temperature, and two windings side by side. Every value is an example.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <svg class=\"scene\" id=\"scene\" viewBox=\"0 0 340 264\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"art\"></g><g id=\"hdls\"></g></svg>\n    <div class=\"ctl\" id=\"ctl\">\n      <div id=\"c-view\"></div>\n      <div id=\"c-fall\"></div>\n      <div id=\"c-kind\"></div>\n      <div id=\"c-afall\"></div>\n      <div id=\"c-blevel\"></div>\n      <div id=\"c-temps\" hidden></div>\n    </div>\n    <div class=\"k-readouts\" id=\"outs\"></div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <div class=\"row picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">A sketch, not measured data. Resistance halves for every 10 °C warmer, as a rule of thumb.</p>\n\n<script>\n  // ---------- helpers ----------\n  const NB = ' ';\n  const el = (id) => document.getElementById(id);\n  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const FADE = 0.35, SLIDE = 1.1;\n  // Sources the checks restate (the lesson's own).\n  const MEG = 'https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576';\n  const QA = 'https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing';\n  const PIP = 'https://www.megger.com/en/PIpredictor';\n\n  // ---------- the rule (pure) ----------\n  // Insulation resistance halves for every 10 °C warmer, so a reading taken at T0 reads, at T1,\n  // R × 2^((T0 − T1) ÷ 10). Corrected to 40 °C: raw × 2^((T − 40) ÷ 10). The winding's own value\n  // at 40 °C (a sketch) starts at 1600 MΩ and falls by the same fraction every year; the PI track\n  // is tied to the same fraction: 1 + 2 × (1 − fall)^(n − 1). An oil-filled unit holds at 1.1.\n  const BASE = 40, HALF = 10, V1 = 1600, A1 = 4000, OIL_PI = 1.1, COND = 4;\n  const TEMPS0 = [20, 50, 20, 40, 30, 50, 20, 40];\n  const shift = (R, T0, T1) => R * Math.pow(2, (T0 - T1) / HALF);\n  const toBase = (raw, T) => shift(raw, T, BASE);\n  const atTemp = (v, T) => shift(v, BASE, T);\n  const v40 = (n, pct) => V1 * Math.pow(1 - pct / 100, n - 1);\n  const piAt = (n, pct) => 1 + 2 * Math.pow(1 - pct / 100, n - 1);\n  const aAt = (n, pct) => A1 * Math.pow(1 - pct / 100, n - 1);\n  const lbl = (R, T) => Math.round(R) + NB + 'MΩ at ' + T + NB + '°C';\n\n  // ---------- the drawing's scales ----------\n  // Resistance: 10 000 MΩ at y = 50 down to 10 MΩ at y = 212, 54 units a decade. Years 1 to 8 at\n  // x = 68 to 320. Test temperature 10 to 60 °C at x = 60 to 320. PI 0 to 4 at y = 324 to 264.\n  const Y4 = 50, DEC = 54, YB = Y4 + 3 * DEC, YP0 = 324, YPU = 15;\n  const yR = (R) => Y4 + (4 - Math.log10(Math.max(R, 1e-9))) * DEC;\n  const Rof = (y) => Math.pow(10, 4 - (y - Y4) / DEC);\n  const XN = (n) => 68 + (n - 1) * 36;\n  const TX = (T) => 60 + (T - 10) * 5.2;\n  const yP = (v) => YP0 - v * YPU;\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  // pic: 'rule' (a reading against test temperature), 'log' (the logbook) or 'ab' (A and B).\n  // set: what the screen opens with. ctl: the controls it shows. tl: a demonstration's timetable.\n  const STEPS = [\n    { kind: 'typed', name: 'Colder reads higher', pic: 'rule', rdur: 1.6,\n      pts: [{ T: 30, R: 400, lab: [0, 26.5, 'middle'] }],\n      goes: [{ from: 0, T: 20, lab: [0, -13.2, 'middle'], op: '×' + NB + '2', opAt: [128, 134] }],\n      ans: 'cold', alabel: 'At 20 °C', unit: 'MΩ', answer: shift(400, 30, 20), want: '800 MΩ',\n      slips: [{ value: 200, hint: 'Cooler insulation reads higher. Double it.' },\n        { value: 400, hint: 'That is the reading at 30 °C. It changes by a factor of two for every 10 °C.' }],\n      task: 'As a rule of thumb, insulation resistance halves for every 10 °C it warms. A winding reads 400 MΩ at 30 °C. What would it read at 20 °C?',\n      hint: 'Cooling by 10 °C doubles the reading.',\n      why: '20 °C is 10 °C cooler. Cooling by 10 °C doubles the reading. 400 × 2 = 800 MΩ.',\n      read: 'A winding reads 400 MΩ at 30 °C. What would it read at 20 °C?' },\n    { show: true, name: 'The raw log', pic: 'log', set: { view: 'raw', fall: 10 }, outs: true, dur: 3.5,\n      tl: { pts: [0.4, 0.3], line: 2.8, key: 2.8 },\n      text: 'This is one motor\\'s insulation log. It has a reading a year for eight years, on a log scale. Each point carries the winding\\'s temperature on the day. Raw, the readings zigzag. They are high in the years it was tested cold and low in the years it was tested hot. That zigzag is mostly temperature, not the insulation. The line is the insulation itself, drawn at one temperature. Plotted raw like this, a log says little about where the insulation is heading.',\n      read: 'This is one motor\\'s insulation log. It has a reading a year for eight years, on a log scale. Each point carries the winding\\'s temperature on the day. Raw, the readings zigzag. They are high in the years it was tested cold and low in the years it was tested hot. That zigzag is mostly temperature, not the insulation. The line is the insulation itself, drawn at one temperature. Plotted raw like this, a log says little about where the insulation is heading.',\n      still: { view: 'raw', fall: 10 } },\n    { kind: 'typed', name: 'To 40 °C', pic: 'rule', base: true, rdur: 1.6,\n      pts: [{ T: 30, R: 800, lab: [8, 23, 'end'] }],\n      goes: [{ from: 0, T: 40, lab: [10, 5, 'start'], op: '÷' + NB + '2', opAt: [192, 140] }],\n      ans: 'to40', alabel: 'Corrected to 40 °C', unit: 'MΩ', answer: shift(800, 30, 40), want: '400 MΩ',\n      slips: [{ value: 1600, hint: 'Warmer insulation reads lower. Halve it.' },\n        { value: 800, hint: 'That is the raw reading. 40 °C is one 10 °C step warmer.' }],\n      task: 'A winding reads 800 MΩ at 30 °C. What is that reading corrected to 40 °C?',\n      hint: 'Warming by 10 °C halves the reading.',\n      why: '40 °C is 10 °C warmer than the test. Warming by 10 °C halves the reading. 800 ÷ 2 = 400 MΩ.',\n      read: 'A winding reads 800 MΩ at 30 °C. What is that reading corrected to 40 °C?' },\n    { show: true, name: 'One base', pic: 'log', set: { view: 'raw', fall: 10 }, slide: [0.6, 1.8], ctl: ['view'], drag: true, outs: true, dur: 3.0,\n      tl: {},\n      text: 'To compare readings, bring every one to the same temperature. That is *temperature correction*. The temperature you choose is the *base temperature*, here 40 °C. Each point slides by the halving rule. The zigzag becomes one line. Tap Raw, then Correct to 40 °C, to watch each point slide. Some places use 20 °C instead. What matters is one base for the whole record. Drag a ring up or down to change its test temperature. Only its raw point moves.',\n      read: 'To compare readings, bring every one to the same temperature. That is temperature correction. The temperature you choose is the base temperature, here 40 °C. Corrected, the zigzag becomes one line. Some places use 20 °C instead. What matters is one base for the whole record. Test the winding warmer or colder, and only its raw reading changes. Its corrected reading should stay the same.',\n      still: { view: 'corr', fall: 10 } },\n    { kind: 'pick', name: 'Two motors', pic: 'rule', base: true, rdur: 1.6,\n      pts: [{ T: 30, R: 800, lab: [8, -13, 'end'] }, { T: 50, R: 300, lab: [68, 23, 'end'] }],\n      goes: [{ from: 0, T: 40, lab: [-8, 16, 'end'], short: true }, { from: 1, T: 40, lab: [8, -7, 'start'], short: true }],\n      task: 'Two identical pump motors are tested. One reads 800 MΩ at 30 °C. The other reads 300 MΩ at 50 °C, just after a run. Which shows the higher resistance once both are corrected to 40 °C?',\n      opts: ['The one that read 300 MΩ', 'The one that read 800 MΩ', 'They come out the same'],\n      want: 'The one that read 300 MΩ',\n      hint: 'Correct both to 40 °C first.',\n      hints: { 'The one that read 800 MΩ': 'The 800 MΩ reading was taken cooler. Correct both to 40 °C first.',\n        'They come out the same': '800 MΩ at 30 °C is 400 MΩ at 40 °C. Now correct 300 MΩ at 50 °C.' },\n      why: 'At 40 °C the first is 800 ÷ 2 = 400 MΩ. The second is 300 × 2 = 600 MΩ. The lower raw reading was the higher resistance. It was simply taken hotter.',\n      read: 'One motor reads 800 MΩ at 30 °C. Another reads 300 MΩ at 50 °C. Which shows the higher resistance once both are corrected to 40 °C?' },\n    { show: true, name: 'Judge the slope', pic: 'log', set: { view: 'corr', fall: 10 }, noRaw: true, ring37: true, outs: true, dur: 3.0,\n      tl: { r3: 0.5, r7: 1.1, brk: 1.7 },\n      text: 'Corrected, the log shows the insulation itself. Now judge the slope, not the height. On a log scale, a fall by the same fraction each year draws a straight line. So measure a slope as a fraction. Year 3 reads 1296 MΩ. Year 7 reads 850 MΩ. 850 ÷ 1296 is 0.66, so in four years it kept about two thirds. One reading has no slope. Readings scatter, so trust a fall that holds over several years.',\n      read: 'Corrected, the log shows the insulation itself. Now judge the slope, not the height. On a log scale, a fall by the same fraction each year draws a straight line. So measure a slope as a fraction. Year 3 reads 1296 MΩ. Year 7 reads 850 MΩ. 850 ÷ 1296 is 0.66, so in four years it kept about two thirds. One reading has no slope. Readings scatter, so trust a fall that holds over several years.',\n      still: { view: 'corr', fall: 10 } },\n    { kind: 'typed', name: 'Time to halve', pic: 'log', mode: 'fall', rdur: 1.8,\n      pairs: [{ n: 2, R: 1000, lab: [0, -11, 'middle'] }, { n: 6, R: 250, lab: [-10, 4, 'end'] }],\n      ans: 'fall', alabel: 'Years to halve', unit: 'years', answer: (6 - 2) / Math.log2(1000 / 250), want: '2 years',\n      slips: [{ value: 4, hint: 'That is the whole span. Count the halvings in it.' },\n        { value: 8, hint: 'Divide the years by the halvings, not multiply.' }],\n      task: 'A winding\\'s corrected readings are 1000 MΩ in year 2 and 250 MΩ in year 6. How many years does it take to halve?',\n      hint: 'Count the halvings from 1000 MΩ to 250 MΩ, then share the years between them.',\n      why: '1000 to 500 to 250 MΩ is two halvings. They took 6 − 2 = 4 years. 4 ÷ 2 = one halving every 2 years.',\n      read: 'A winding\\'s corrected readings are 1000 MΩ in year 2 and 250 MΩ in year 6. How many years does it take to halve?' },\n    { show: true, name: 'The PI track', pic: 'log', set: { view: 'corr', fall: 25 }, noRaw: true, pi: true, glide: [10, 25], gt: [0.9, 3.6], ctl: ['fall'], outs: true, dur: 3.8,\n      tl: { pi: 0.4 },\n      text: 'Under the log runs a PI track. You have met *PI* on cable tests. A common guide is 2.0 or more. What is new here is temperature. The winding barely cools in ten minutes. Both readings carry the same temperature factor, so it cancels. That is why PI normally needs no correction. It is good at showing damp soaking in. Slide the damp up. The corrected line and the PI fall together.',\n      read: 'Under the log runs a PI track. You have met PI on cable tests. A common guide is 2.0 or more. What is new here is temperature. The winding barely cools in ten minutes. Both readings carry the same temperature factor, so it cancels. That is why PI normally needs no correction. It is good at showing damp soaking in. Here, with more damp, the corrected line and the PI fall together.',\n      still: { view: 'corr', fall: 25 } },\n    { kind: 'pick', name: 'Oil-filled', pic: 'log', set: { view: 'corr', fall: 0, kind: 'oil' }, view: 'corr', noRaw: true, pi: true, kindAfter: true, rdur: 0.6,\n      task: 'An oil-filled transformer gives a PI of 1.1. Its corrected readings have held flat for six years. What does the low PI tell you?',\n      opts: ['Little on its own, as oil-filled units read near 1', 'Damp has got in, so open it up', 'It passes, as a good PI is anything above 1'],\n      want: 'Little on its own, as oil-filled units read near 1',\n      hint: 'Think about what oil does to the PI.',\n      hints: { 'Damp has got in, so open it up': 'Liquid insulation gives a PI near 1 even when healthy. Look at the flat history.',\n        'It passes, as a good PI is anything above 1': 'Above 1 is no pass mark. The PI is low here because of the oil.' },\n      why: 'Oil behaves differently from solid insulation, so a healthy unit reads close to 1. The flat corrected record says this one is steady. Judge its PI against its own history.',\n      read: 'An oil-filled transformer gives a PI of 1.1. Its corrected readings have held flat for six years. What does the low PI tell you?' },\n    { show: true, name: 'A and B', pic: 'ab', set: { afall: 30, blevel: 200 }, ctl: ['afall', 'blevel'], dur: 3.0,\n      tl: { draw: [0.4, 2.4], A: 0.8, B: 1.4 },\n      text: 'Here are two windings over eight years. A reads high but falls every year. B reads far lower but holds flat. A is the worrying one, because its slope says something is changing. B\\'s flat line says its insulation is probably fine. Drag A\\'s yearly fall and B\\'s level to try other cases.',\n      read: 'Here are two windings over eight years. A reads high but falls every year. B reads far lower but holds flat. A is the worrying one, because its slope says something is changing. B\\'s flat line says its insulation is probably fine.',\n      still: { afall: 30, blevel: 200 } },\n    { kind: 'pick', name: 'Which worries you?', pic: 'ab', set: { afall: 50, blevel: 50 }, own: true, rdur: 0.6,\n      task: 'Two seawater pump motors both pass their insulation test. Corrected to 40 °C, one reads 500 MΩ and one reads 50 MΩ. The 500 MΩ motor read 2000 MΩ two years ago and 1000 MΩ last year. The 50 MΩ motor has read about 50 MΩ for five years. Which should worry you more?',\n      opts: ['The 500 MΩ motor', 'The 50 MΩ motor', 'Neither, as both pass'],\n      want: 'The 500 MΩ motor',\n      hint: 'Which one is changing?',\n      hints: { 'The 50 MΩ motor': 'It is low, but it is flat. Which one is changing?',\n        'Neither, as both pass': 'A pass is one day\\'s result. Look at how each one has moved.' },\n      why: 'The 500 MΩ motor has halved twice in two years, so something is changing in it. The 50 MΩ motor is low but steady. Retest the falling one, take a PI and look for the cause.',\n      read: 'Corrected to 40 °C, one motor reads 500 MΩ. It read 2000 MΩ and then 1000 MΩ in the two years before. Another reads 50 MΩ, as it has for five years. Which should worry you more?' },\n    { kind: 'typed', name: 'Same reading, colder', pic: 'log', mode: 'colder', rdur: 1.8,\n      pairs: [{ n: 1, R: 800, T: 40 }, { n: 5, R: 800, T: 20 }],\n      ans: 'yr5', alabel: 'Year 5 at 40 °C', unit: 'MΩ', answer: shift(800, 20, 40), want: '200 MΩ',\n      slips: [{ value: 3200, hint: 'Warmer insulation reads lower. Halve, don\\'t double.' },\n        { value: 400, hint: '20 °C to 40 °C is two 10 °C steps. Halve twice.' },\n        { value: 800, hint: 'That is the raw reading. Correct it to 40 °C.' }],\n      task: 'A pump motor read 800 MΩ at 40 °C in year 1. In year 5 it reads 800 MΩ again, but at 20 °C. What is the year 5 reading corrected to 40 °C?',\n      hint: 'Each 10 °C warmer halves the reading.',\n      why: '40 °C is two 10 °C steps warmer, so halve twice: 800 to 400 to 200 MΩ. Raw, nothing seemed to change. Corrected, it has fallen to a quarter.',\n      read: 'A motor read 800 MΩ at 40 °C in year 1. In year 5 it reads 800 MΩ at 20 °C. What is the year 5 reading corrected to 40 °C?' },\n    { kind: 'pick', name: 'A cold morning', pic: 'log', set: { view: 'corr', fall: 10 }, view: 'corr', noRaw: true, cold: true, rdur: 0.6,\n      task: 'Early on a cold morning, a winding is tested at 10 °C. Corrected, its reading falls well below its line. The air is very humid. What should you suspect first?',\n      opts: ['Condensation on the insulation\\'s surface', 'The insulation has failed', 'The halving rule has stopped working'],\n      want: 'Condensation on the insulation\\'s surface',\n      hint: 'Think about the air the reading was taken in.',\n      hints: { 'The insulation has failed': 'One low point is a reason to retest. What does cold, humid air leave on a surface?',\n        'The halving rule has stopped working': 'The rule still holds. Think about the air the reading was taken in.' },\n      why: 'Cold insulation in humid air can gather condensation on its surface. That can pull a reading down. Note the humidity, then retest once the surface is dry. Act on a fall that holds over several readings.',\n      read: 'On a very humid morning, a cold winding, corrected, falls well below its line. What should you suspect first?' },\n  ];\n  const FINISH = 'Correct every reading to one base temperature first. Then judge the winding by how its record falls over the years, not by one reading.';\n  const PICK = 'Tap one of the answers.';\n\n  // ---------- each step's state ----------\n  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let S = STEPS.map(blank);\n  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, phase = 'open';\n  let REC = null, latest = 0, earliest = Infinity, curFall = 10, curMix = 0, mixFrom = 0;\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => stepper.get();\n  const pct = (v) => Math.round(v) + NB + '%';\n  const viewCtl = K.choice({ id: 'view', label: 'Readings', options: [{ value: 'raw', label: 'Raw' }, { value: 'corr', label: 'Correct to 40 °C' }], value: 'raw', into: '#c-view' });\n  const fallCtl = K.control({ id: 'fall', label: 'Yearly fall from damp', min: 0, max: 30, step: 5, value: 10, snap: [10, 25], fmt: pct, into: '#c-fall' });\n  const kindCtl = K.choice({ id: 'kind', label: 'What is tested', options: [{ value: 'motor', label: 'Motor' }, { value: 'oil', label: 'Oil-filled transformer' }], value: 'oil', into: '#c-kind' });\n  const aCtl = K.control({ id: 'afall', label: 'A\\'s yearly fall', min: 0, max: 50, step: 10, value: 30, fmt: pct, into: '#c-afall' });\n  const bCtl = K.control({ id: 'blevel', label: 'B\\'s level', min: 50, max: 1000, step: 50, value: 200, fmt: (v) => Math.round(v) + NB + 'MΩ', into: '#c-blevel' });\n  // Each reading's test temperature: dragged on the drawing (its raw point follows the finger).\n  const tCtl = [], HND = [];\n  for (let n = 1; n <= 8; n++) {\n    tCtl.push(K.control({ id: 't' + n, label: 'Year ' + n + ' test temperature', min: 10, max: 60, step: 5, value: TEMPS0[n - 1], fmt: (v) => Math.round(v) + NB + '°C', into: '#c-temps' }));\n    const h = el('hdls').appendChild(K.svg('circle', { class: 'hdl', cx: XN(n), cy: 100, r: 13 }));\n    K.drag(h, { control: 't' + n, toValue: (x, y) => K.clamp(Math.round((BASE - HALF * Math.log2(Rof(y) / v40(n, curFall))) / 5) * 5, 10, 60) });\n    HND.push(h);\n  }\n  const sig = () => [viewCtl.get(), fallCtl.get(), aCtl.get(), bCtl.get(), kindCtl.get()].concat(tCtl.map((c) => c.get())).join('|');\n  const r8 = K.readout({ id: 'y8', label: 'Year 8 at 40 °C', fmt: (v) => Math.round(v) + NB + 'MΩ', into: '#outs' });\n  const rp = K.readout({ id: 'pi8', label: 'Year 8 PI', decimals: 2, into: '#outs' });\n\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n    if (anim.playing()) anim.pause();\n    T = Infinity;\n  } }));\n  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: 0, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; startRun(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';\n        } else { st.res = null; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res !== 'right') st.tries += 1;\n    if (st.res === 'right') startRun(i);\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || (!solved(st) && st.tries === 0)) return;\n    st.why = !st.why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const i = at(), d = STEPS[i];\n    if (!d.show || finished) return;\n    applyOpen(i);\n    phase = 'open'; play(d.dur);\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; anim.pause(); T = Infinity;\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n  // What a screen opens with: its view, damp, A and B, and every test temperature as logged.\n  function applyOpen(i) {\n    const d = STEPS[i], s = d.set || {};\n    if (s.view != null) viewCtl.set(s.view, true);\n    if (s.fall != null) fallCtl.set(d.glide ? d.glide[0] : s.fall, true);\n    if (s.afall != null) aCtl.set(s.afall, true);\n    if (s.blevel != null) bCtl.set(s.blevel, true);\n    if (s.kind != null) kindCtl.set(s.kind, true);\n    tCtl.forEach((c, k) => c.set(TEMPS0[k], true));\n    lastSig = sig();\n  }\n\n  // One animation plays each demonstration, the slide when the view changes and the motion after\n  // an answer; with reduced motion (and while the self-test looks) everything opens finished.\n  const glideAt = (d, t) => d.glide[0] + (d.glide[1] - d.glide[0]) * K.ease(K.clamp((t - d.gt[0]) / (d.gt[1] - d.gt[0]), 0, 1));\n  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {\n    if (finished) return false;\n    T += dt;\n    const d = STEPS[at()];\n    if (phase === 'open') {\n      if (d.glide) { fallCtl.set(Math.round(glideAt(d, T) / 5) * 5, true); lastSig = sig(); }\n      if (d.slide && T >= d.slide[0] && viewCtl.get() !== 'corr') { viewCtl.set('corr', true); lastSig = sig(); }\n    }\n    paint();\n    return T < motionEnd;\n  } });\n  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });\n  function play(dur) {\n    const d = STEPS[at()];\n    if (REDUCE || testing()) {\n      T = Infinity; anim.pause();\n      if (phase === 'open' && d.glide) fallCtl.set(d.glide[1], true);\n      if (phase === 'open' && d.slide) viewCtl.set('corr', true);\n      lastSig = sig();\n      paint(); return;\n    }\n    motionEnd = dur; T = 0; anim.play();\n  }\n  // Raw <-> Correct to 40 °C: each point slides along its arrow in about a second.\n  function slideTo() {\n    mixFrom = curMix; phase = 'slide';\n    if (REDUCE || testing()) { T = Infinity; anim.pause(); return; }\n    motionEnd = SLIDE; T = 0; anim.play();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.getBoundingClientRect();\n    box.classList.add('enter');\n  }\n\n  // ---------- drawing ----------\n  const svg = el('scene'), art = el('art');\n  let into = null, yk = 254;\n  const add = (n) => (into || art).appendChild(n);\n  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }\n  function arr(t0, d) { d = d == null ? K.SOFT : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }\n  function part(a, rise, draw) { if (a <= 0) return; const g = add(K.svg('g')); K.fade(g, a, rise); const keep = into; into = g; draw(); into = keep; }\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));\n  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));\n  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));\n  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));\n  const widths = {};\n  function tw(s, cls) {\n    const k = cls + '|' + s;\n    if (widths[k]) return widths[k];\n    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, String(s)));\n    let w = 0;\n    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }\n    svg.removeChild(t);\n    if (w > 0) { widths[k] = w; return w; }\n    return String(s).length * 7.2;\n  }\n  // An arrow from one place to another, stopping short of the dots at both ends.\n  function arrow(x0, y0, x1, y1) {\n    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);\n    if (L < 24) return;\n    const ux = dx / L, uy = dy / L, ex = x1 - ux * 6.5, ey = y1 - uy * 6.5;\n    ln(x0 + ux * 6.5, y0 + uy * 6.5, ex - ux * 5, ey - uy * 5, 'trail');\n    pth('M' + r1(ex) + ' ' + r1(ey) + ' L' + r1(ex - ux * 7 - uy * 3.5) + ' ' + r1(ey - uy * 7 + ux * 3.5) + ' L' + r1(ex - ux * 7 + uy * 3.5) + ' ' + r1(ey - uy * 7 - ux * 3.5) + ' Z', 'head');\n  }\n  function key(items) {\n    let kx = 12;\n    items.forEach((it) => {\n      const x0 = kx, draw = () => { it.sw(x0); tx(x0 + it.w + 6, yk + 4, it.label, 'mu', 'start'); };\n      if (it.a == null) draw(); else part(it.a, 0, draw);\n      kx += it.w + 6 + tw(it.label, 'mu') + 16;\n    });\n  }\n  // The resistance axis: a log scale, 10 to 10 000 MΩ, one tick a decade.\n  function logAxis(title) {\n    ln(48, 30, 48, YB, 'axis'); ln(48, YB, 330, YB, 'axis');\n    [[10, '10'], [100, '100'], [1000, '1000'], [10000, '10\\u202f000']].forEach((q) => { const y = yR(q[0]); ln(43, y, 48, y, 'tk'); tx(41, y + 4, q[1], 'mu', 'end'); });\n    tx(48, 16, title, 'lab', 'start');\n  }\n  function yearAxis() { for (let n = 1; n <= 8; n++) tx(XN(n), 230, n === 1 ? 'year 1' : String(n), 'mu'); }\n\n  // The logbook's state now: a live screen reads its controls (or its glide or slide), a puzzle its own.\n  function mixNow(d) {\n    if (!d.show) return d.view === 'corr' ? 1 : 0;\n    const target = viewCtl.get() === 'corr' ? 1 : 0;\n    if (phase === 'open' && d.slide) reg(d.slide[0], d.slide[1]);\n    if (phase === 'slide') reg(0, SLIDE);\n    if (T === Infinity) return target;\n    if (phase === 'open' && d.slide) return K.ease(K.clamp((T - d.slide[0]) / (d.slide[1] - d.slide[0]), 0, 1));\n    if (phase === 'slide') return K.lerp(mixFrom, target, K.ease(K.clamp(T / SLIDE, 0, 1)));\n    return target;\n  }\n  function logState(d, over) {\n    const live = !!d.show;\n    const oil = d.kindAfter ? (over.kind || kindCtl.get()) === 'oil' : false;\n    let f = over.fall != null ? over.fall : live ? fallCtl.get() : d.set.fall;\n    if (live && d.glide && phase === 'open') reg(d.gt[0], d.gt[1]);\n    if (live && d.glide && over.fall == null && phase === 'open' && T !== Infinity) f = glideAt(d, T);\n    if (oil) f = 0;\n    const temps = over.temps || (live ? tCtl.map((c) => c.get()) : TEMPS0.slice());\n    const mix = d.noRaw ? 1 : over.mix != null ? over.mix : mixNow(d);\n    return { oil, f, temps, mix };\n  }\n\n  function drawLog(i, d, st, over) {\n    over = over || {};\n    const sv = solved(st), tl = d.show && d.tl ? d.tl : {};\n    const ta = (t) => (t == null ? 1 : arr(t));\n    logAxis('Insulation resistance (MΩ)'); yearAxis();\n    if (d.pairs) { drawPairs(d, sv); return 240; }\n    const s = logState(d, over), f = s.f, showRaw = !d.noRaw;\n    curFall = f; curMix = s.mix;\n    REC.fall = f; REC.mix = s.mix;\n    // the winding's own insulation at 40 °C: one straight line, as it falls by one fraction a year\n    const line = [[XN(1), yR(v40(1, f))], [XN(8), yR(v40(8, f))]];\n    REC.line = line;\n    part(ta(tl.line), 0, () => pth('M' + r1(line[0][0]) + ' ' + r1(line[0][1]) + ' L' + r1(line[1][0]) + ' ' + r1(line[1][1]), 'line40'));\n    let side = 0, run = 0;\n    for (let n = 1; n <= 8; n++) {\n      const v = v40(n, f), T0 = s.temps[n - 1], x = XN(n), yC = yR(v), yRaw = yR(atTemp(v, T0));\n      // labels go above (40 °C or colder) or below; a neighbour on the same side steps 13 units further out\n      const up = T0 <= BASE ? 1 : -1;\n      run = up === side ? run + 1 : 0; side = up;\n      const stag = run % 2 ? 13 : 0;\n      const cold = !!d.cold && n === 8;\n      const y = cold ? yR(v / COND) : showRaw ? K.lerp(yRaw, yC, s.mix) : yC;\n      const a = tl.pts ? arr(tl.pts[0] + tl.pts[1] * (n - 1)) : 1;\n      part(a, 4, () => {\n        if (showRaw && s.mix > 0.005) { part(Math.min(1, s.mix * 2), 0, () => circ(x, yRaw, 4.5, 'ring')); arrow(x, yRaw, x, y); }\n        circ(x, y, 4.5, 'pt');\n        // each reading's test temperature sits by its raw place, on the side away from the line\n        if (showRaw) tx(x, up > 0 ? yRaw - 10 - stag : yRaw + 19 + stag, T0 + NB + '°C', 't');\n        if (cold) tx(330, y + 23, '10' + NB + '°C, humid air', 't', 'end');\n      });\n      if (d.ring37 && (n === 3 || n === 7)) part(ta(n === 3 ? tl.r3 : tl.r7), 0, () => { circ(x, yC, 9, 'hl'); tx(x, yC - 15, Math.round(v) + NB + 'MΩ', 't'); });\n      REC.pts.push({ n, x, y, yC, yRaw: showRaw ? yRaw : null, T: T0 });\n      if (d.drag) { HND[n - 1].setAttribute('cx', r1(x)); HND[n - 1].setAttribute('cy', r1(yRaw)); }\n    }\n    if (d.ring37) part(ta(tl.brk), 0, () => { pth('M' + XN(3) + ' 181 V186 H' + XN(7) + ' V181', 'brk'); tx((XN(3) + XN(7)) / 2, 202, (7 - 3) + NB + 'years: ' + Math.round(v40(7, f)) + ' ÷ ' + Math.round(v40(3, f)) + ' = ' + (v40(7, f) / v40(3, f)).toFixed(2), 't'); });\n    if (d.kindAfter) tx(191, 180, (s.oil ? 'oil-filled transformer' : 'pump motor') + (sv ? ', healthy unit' : ''), 't');\n\n    // the PI track: its own small axis, a dashed line at a good PI of 2.0\n    let H = 264;\n    yk = 254;\n    const piv = (n) => (s.oil ? OIL_PI : piAt(n, f));\n    if (d.pi) {\n      tx(48, 254, 'PI', 'lab', 'start');\n      ln(48, 258, 48, YP0, 'axis'); ln(48, YP0, 330, YP0, 'axis');\n      [0, 2, 4].forEach((v) => { ln(43, yP(v), 48, yP(v), 'tk'); tx(41, yP(v) + 4, String(v), 'mu', 'end'); });\n      ln(48, yP(2), 330, yP(2), 'dash');\n      REC.good = yP(2);\n      part(ta(tl.pi), 0, () => {\n        let ps = '';\n        for (let n = 1; n <= 8; n++) ps += (n === 1 ? 'M' : ' L') + XN(n) + ' ' + r1(yP(piv(n)));\n        pth(ps, 'pil');\n        for (let n = 1; n <= 8; n++) circ(XN(n), yP(piv(n)), 4, 'pip');\n      });\n      for (let n = 1; n <= 8; n++) REC.pi.push(yP(piv(n)));\n      H = 376; yk = 346;\n    }\n    part(ta(tl.key), 0, () => {\n      const items = [{ label: 'insulation at 40 °C', w: 18, sw: (x0) => ln(x0, yk, x0 + 18, yk, 'line40') },\n        { label: 'reading', w: 10, sw: (x0) => circ(x0 + 5, yk, 4.5, 'pt') }];\n      if (showRaw) items.push({ label: 'raw', w: 10, a: Math.min(1, s.mix * 2), sw: (x0) => circ(x0 + 5, yk, 4.5, 'ring') });\n      key(items);\n      if (d.pi) {\n        yk += 20;\n        key([{ label: 'PI each year', w: 18, sw: (x0) => { ln(x0, yk, x0 + 18, yk, 'pil'); circ(x0 + 9, yk, 3.5, 'pip'); } },\n          { label: 'common guide, 2.0 or more', w: 18, sw: (x0) => ln(x0, yk, x0 + 18, yk, 'dash') }]);\n      }\n    });\n    REC.r8 = v40(8, f); REC.pi8 = piv(8);\n    if (d.outs) { r8.set(REC.r8); rp.set(REC.pi8); }\n    REC.said = 'Insulation resistance on a log scale, years 1 to 8. ' + (s.oil ? 'An oil-filled transformer. ' : '') +\n      (showRaw ? (s.mix >= 0.5 ? 'Each reading has slid by the halving rule to its value at 40 °C, onto the sloping insulation line. Rings mark the raw readings, each labelled with its test temperature. '\n        : 'The raw readings zigzag about the sloping insulation line: high in the years tested cold, low in the years tested hot. ')\n        : 'The corrected readings lie on the insulation line, which falls ' + Math.round(f) + ' % a year. ') +\n      (d.cold ? 'Year 8, tested at 10 °C in humid air, sits well below the line. ' : '') +\n      (d.ring37 ? 'Years 3 and 7 are ringed, at ' + Math.round(v40(3, f)) + ' and ' + Math.round(v40(7, f)) + ' MΩ, with a bracket of 4 years between them: it keeps ' + (v40(7, f) / v40(3, f)).toFixed(2) + ' of its value. ' : '') +\n      (d.pi ? 'Below, the PI track ' + (s.oil ? 'holds flat near 1, under the dashed line at 2.0.' : f > 0 ? 'falls with the line, against a dashed line at 2.0.' : 'holds flat at 3.') : '');\n    return H;\n  }\n\n  // Two worked readings on the logbook's frame: the fall between two years, or one reading corrected.\n  function drawPairs(d, sv) {\n    const late = (t) => (sv ? arr(t) : 0);\n    const P = d.pairs, pos = P.map((q) => ({ x: XN(q.n), y: yR(q.R) }));\n    if (d.mode === 'fall') {\n      P.forEach((q, k) => { circ(pos[k].x, pos[k].y, 4.5, 'pt'); tx(pos[k].x + q.lab[0], pos[k].y + q.lab[1], Math.round(q.R) + NB + 'MΩ', 't', q.lab[2]); });\n      const halves = Math.log2(P[0].R / P[1].R), yrs = P[1].n - P[0].n, rate = yrs / halves, xb = pos[1].x + 16, ym = yR(P[0].R / 2);\n      part(late(0.1), 0, () => {\n        ln(pos[0].x + 7, pos[0].y, xb, pos[0].y, 'dash');\n        pth('M' + (xb - 6) + ' ' + r1(pos[0].y) + ' H' + xb + ' V' + r1(pos[1].y) + ' H' + (xb - 6), 'brk');\n        ln(xb - 6, ym, xb, ym, 'tk');\n        tx(xb + 6, (pos[0].y + ym) / 2 + 4.5, '÷' + NB + '2', 'tb', 'start');\n        tx(xb + 6, (ym + pos[1].y) / 2 + 4.5, '÷' + NB + '2', 'tb', 'start');\n      });\n      part(late(0.6), 0, () => { pth('M' + pos[0].x + ' 181 V186 H' + pos[1].x + ' V181', 'brk'); tx((pos[0].x + pos[1].x) / 2, 202, yrs + NB + 'years', 't'); });\n      part(late(1.1), 0, () => tx(176, 168, Math.round(halves) + ' halvings in ' + yrs + NB + 'years: one every ' + Math.round(rate) + NB + 'years', 't'));\n      if (sv) REC.ans = rate;\n      REC.said = 'Two corrected readings on a log scale: 1000 MΩ in year 2 and 250 MΩ in year 6.' + (sv ? ' A bracket marks two halvings, 1000 to 500 to 250 MΩ, and another the 4 years between them: one halving every 2 years.' : '');\n      return;\n    }\n    // 'colder': year 1 at 40 °C, year 5 the same raw reading taken at 20 °C\n    const q0 = P[0], q1 = P[1];\n    circ(pos[0].x, pos[0].y, 4.5, 'pt');\n    tx(pos[0].x - 8, pos[0].y - 11, lbl(q0.R, q0.T), 't', 'start');\n    tx(pos[1].x - 8, pos[1].y - 11, lbl(q1.R, q1.T), 't', 'start');\n    const Rm = shift(q1.R, q1.T, q1.T + HALF), R2 = shift(q1.R, q1.T, BASE), ym = yR(Rm), y2 = yR(R2);\n    let p = 0;\n    if (sv) { reg(0.1, 1.5); p = T === Infinity ? 1 : K.ease(K.clamp((T - 0.1) / 1.4, 0, 1)); }\n    const y = K.lerp(pos[1].y, y2, p);\n    if (sv) {\n      part(Math.min(1, p * 3), 0, () => circ(pos[1].x, pos[1].y, 4.5, 'ring'));\n      arrow(pos[1].x, pos[1].y, pos[1].x, y);\n      part(arr(0.6), 0, () => { ln(pos[1].x - 6, ym, pos[1].x + 6, ym, 'tk'); tx(pos[1].x + 12, (pos[1].y + ym) / 2 + 3.5, '÷' + NB + '2', 'tb', 'start'); });\n      part(arr(1.1), 0, () => { tx(pos[1].x + 12, (ym + y2) / 2 + 5, '÷' + NB + '2', 'tb', 'start'); tx(pos[1].x - 8, y2 + 24, lbl(R2, BASE), 't', 'start'); });\n      REC.ans = R2;\n    }\n    circ(pos[1].x, y, 4.5, 'pt');\n    REC.said = 'Two readings on a log scale: 800 MΩ at 40 °C in year 1, and 800 MΩ at 20 °C in year 5.' + (sv ? ' The year 5 reading slides down two halvings to 200 MΩ at 40 °C.' : '');\n  }\n\n  // A reading against its test temperature: after the answer, it slides along the halving rule.\n  function drawRule(d, st) {\n    const sv = solved(st);\n    logAxis('Insulation resistance (MΩ)');\n    [10, 20, 30, 40, 50, 60].forEach((t) => tx(TX(t), 230, String(t), 'mu'));\n    tx(336, 250, 'Test temperature (°C)', 'lab', 'end');\n    if (d.base) { ln(TX(BASE), 40, TX(BASE), YB, 'dash'); tx(TX(BASE), 34, BASE + NB + '°C', 'tb'); }\n    let p = 0;\n    if (sv) { reg(0.1, 1.1); p = T === Infinity ? 1 : K.ease(K.clamp((T - 0.1) / 1.0, 0, 1)); }\n    const moving = (k) => sv && d.goes.some((g) => g.from === k);\n    d.pts.forEach((q, k) => {\n      const x = TX(q.T), y = yR(q.R);\n      if (!moving(k)) circ(x, y, 4.5, 'pt');\n      else part(Math.min(1, p * 3), 0, () => circ(x, y, 4.5, 'ring'));\n      tx(x + q.lab[0], y + q.lab[1], lbl(q.R, q.T), 't', q.lab[2]);\n    });\n    if (sv) d.goes.forEach((g, k) => {\n      const q = d.pts[g.from], R1 = shift(q.R, q.T, g.T);\n      const x0 = TX(q.T), y0 = yR(q.R), x1 = TX(g.T), y1 = yR(R1), x = K.lerp(x0, x1, p), y = K.lerp(y0, y1, p);\n      arrow(x0, y0, x, y);\n      circ(x, y, 4.5, 'pt');\n      part(arr(0.9), 0, () => {\n        tx(x1 + g.lab[0], y1 + g.lab[1], g.short ? Math.round(R1) + NB + 'MΩ' : lbl(R1, g.T), 't', g.lab[2]);\n        if (g.op) tx(g.opAt[0], g.opAt[1], g.op, 'tb');\n      });\n      if (k === 0) REC.ans = R1;\n      REC.moved.push({ T: g.T, R: R1, y: y1 });\n    });\n    REC.said = 'Insulation resistance on a log scale against test temperature, 10 to 60 °C. ' +\n      d.pts.map((q) => 'A reading of ' + q.R + ' MΩ at ' + q.T + ' °C. ').join('') + (d.base ? 'A dashed line marks 40 °C. ' : '') +\n      (sv ? 'Each reading slides along the halving rule to its value at ' + d.goes[0].T + ' °C.' : '');\n    return 260;\n  }\n\n  // A and B: two corrected lines on the same log scale.\n  function drawAB(d, st, over) {\n    over = over || {};\n    const live = !!d.show, tl = live && d.tl ? d.tl : {};\n    const ta = (t) => (t == null ? 1 : arr(t));\n    const af = over.afall != null ? over.afall : live ? aCtl.get() : d.set.afall;\n    const bl = over.blevel != null ? over.blevel : live ? bCtl.get() : d.set.blevel;\n    logAxis('Insulation resistance at 40 °C (MΩ)'); yearAxis();\n    let up = 8;\n    if (tl.draw) { reg(tl.draw[0], tl.draw[1]); if (T !== Infinity) up = 1 + 7 * K.ease(K.clamp((T - tl.draw[0]) / (tl.draw[1] - tl.draw[0]), 0, 1)); }\n    const series = (fn, lc, pc) => {\n      const k = Math.floor(up + 1e-9);\n      let s = 'M' + XN(1) + ' ' + r1(yR(fn(1)));\n      for (let n = 2; n <= k; n++) s += ' L' + XN(n) + ' ' + r1(yR(fn(n)));\n      if (k < 8 && up - k > 1e-6) { const t = up - k; s += ' L' + r1(K.lerp(XN(k), XN(k + 1), t)) + ' ' + r1(K.lerp(yR(fn(k)), yR(fn(k + 1)), t)); }\n      pth(s, lc);\n      for (let n = 1; n <= 8; n++) { const a = K.clamp((up - n) / 0.3 + 1, 0, 1); if (a > 0) part(a, 0, () => circ(XN(n), yR(fn(n)), 4, pc)); }\n    };\n    if (d.own) {\n      // the question's own case: 2000, 1000 and 500 MΩ in years 6 to 8; 50 MΩ for years 4 to 8\n      const A = [[6, 2000], [7, 1000], [8, 500]], B = [[4, 50], [5, 50], [6, 50], [7, 50], [8, 50]];\n      const run = (P, lc, pc) => { pth(P.map((q, k) => (k ? ' L' : 'M') + XN(q[0]) + ' ' + r1(yR(q[1]))).join(''), lc); P.forEach((q) => circ(XN(q[0]), yR(q[1]), 4, pc)); };\n      run(A, 'la', 'pa'); run(B, 'lb', 'pb');\n      tx(XN(6) - 10, yR(2000) + 4, '500' + NB + 'MΩ motor', 'tb', 'end');\n      tx(XN(4) - 10, yR(50) + 4, '50' + NB + 'MΩ motor', 'tb', 'end');\n      A.forEach((q) => REC.a.push(yR(q[1]))); B.forEach((q) => REC.b.push(yR(q[1])));\n      REC.said = 'Two motors on a log scale at 40 °C. The 500 MΩ motor read 2000, 1000 and 500 MΩ in years 6, 7 and 8. The 50 MΩ motor holds flat at 50 MΩ from year 4 to year 8.';\n      return 240;\n    }\n    const fa = (n) => aAt(n, af), fb = () => bl;\n    series(fa, 'la', 'pa');\n    series(fb, 'lb', 'pb');\n    part(ta(tl.A), 4, () => tx(XN(1), yR(A1) - 12, 'A', 'tb'));\n    part(ta(tl.B), 4, () => tx(XN(1), yR(bl) - 12, 'B', 'tb'));\n    for (let n = 1; n <= 8; n++) { REC.a.push(yR(fa(n))); REC.b.push(yR(fb(n))); }\n    REC.said = 'Two windings over eight years on a log scale. A starts at 4000 MΩ and falls by ' + af + ' % a year. B holds flat at ' + bl + ' MΩ.';\n    return 240;\n  }\n\n  // The picture for a step now; returns what it drew, for the checks.\n  function scene(i, st, over) {\n    const d = STEPS[i];\n    art.textContent = '';\n    into = null;\n    REC = { texts: [], pts: [], pi: [], line: null, good: null, ans: null, moved: [], a: [], b: [], r8: null, pi8: null, said: '' };\n    HND.forEach((h) => { h.style.display = d.drag ? '' : 'none'; });\n    svg.classList.toggle('nodrag', !d.drag);\n    const H = d.pic === 'rule' ? drawRule(d, st) : d.pic === 'ab' ? drawAB(d, st, over) : drawLog(i, d, st, over);\n    svg.setAttribute('viewBox', '0 0 340 ' + H);\n    svg.setAttribute('aria-label', REC.said);\n    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '));\n    return REC;\n  }\n  function paint() { scene(at(), S[at()]); }\n\n  // ---------- words: amber key terms, units kept with their numbers ----------\n  const UNIT_GAP = /(\\d) (°C|MΩ|%|years?|minutes?)(?![A-Za-z])/g;\n  function write(node, s) {\n    node.textContent = '';\n    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {\n      if (!seg) return;\n      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }\n      const re = /\\*([^*]+)\\*/g;\n      let from = 0, mm;\n      while ((mm = re.exec(seg))) {\n        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));\n        node.appendChild(K.el('span', { class: 'term' }, mm[1]));\n        from = mm.index + mm[0].length;\n      }\n      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));\n    });\n  }\n  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;\n  const CTLS = ['view', 'fall', 'kind', 'afall', 'blevel'];\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = Math.round(p.step), d = STEPS[i], st = S[i];\n    if (!anim.playing()) T = Infinity;\n    if (i !== lastStep) {\n      lastStep = i; enter('stepbox'); phase = 'open'; applyOpen(i);\n      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }\n    } else if (sig() !== lastSig) {\n      // Dan tapped Raw or Correct (the points slide), or moved a slider or a reading (it settles at once).\n      const wasView = lastSig.split('|')[0];\n      lastSig = sig();\n      if (d.show && d.pic === 'log' && viewCtl.get() !== wasView) slideTo();\n      else { if (anim.playing()) anim.pause(); T = Infinity; phase = 'free'; }\n    }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const sv = solved(st);\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    paint();\n    el('outs').hidden = !d.outs || finished;\n    rp.el.hidden = !d.pi;\n    const shown = (k) => (d.ctl && d.ctl.indexOf(k) >= 0) || (k === 'kind' && !!d.kindAfter && sv);\n    CTLS.forEach((k) => { el('c-' + k).hidden = !shown(k); });\n    el('ctl').hidden = !CTLS.some(shown);\n    replayBtn.el.hidden = !d.show || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      b.setLabel(opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });\n    el('answers').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sv;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    write(fb, d.show ? '' : st.res === 'right' ? 'That\\'s it.' : st.res === 'shown' ? 'Here is the working.' :\n      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sv && st.tries === 0;\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sv);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const IX = (name) => STEPS.findIndex((d) => d.name === name);\n  const solvedSt = () => Object.assign(blank(), { res: 'right' });\n  // A step drawn in the state given, settled: what it shows.\n  function drawn(i, st, over) {\n    const keepS = S[i], keepT = T, keepP = phase;\n    S[i] = st; T = Infinity; phase = 'free';\n    try { return scene(i, st, over); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }\n  }\n\n  K.check('For every 10 °C increase in temperature, halve the resistance, and for every 10 °C decrease, double it: 100 GΩ at 20 °C becomes 25 GΩ at 40 °C', () =>\n    near(toBase(100000, 20), 25000, 1e-6) && near(shift(800, 30, 40), 400) && near(shift(400, 30, 20), 800) && near(shift(300, 50, 40), 600), { source: MEG });\n  K.check('Results are corrected to a standard temperature, usually 40 °C: corrected, all eight readings sit on the insulation line at their 40 °C values, whatever temperature each was tested at', () => {\n    const g = drawn(IX('One base'), blank(), { mix: 1, fall: 10, temps: TEMPS0 });\n    return g.pts.length === 8 && g.pts.every((q) => near(q.y, yR(v40(q.n, 10)), 1e-9) && near(Rof(q.yRaw), atTemp(v40(q.n, 10), TEMPS0[q.n - 1]), 1e-6 * Rof(q.yRaw))) &&\n      g.pts.every((q) => near(q.y, K.lerp(g.line[0][1], g.line[1][1], (q.n - 1) / 7), 1e-9));\n  }, { source: MEG });\n  K.check('Raw, the readings zigzag about the line: year 1, tested at 20 °C, reads four times its 40 °C value; year 2, tested at 50 °C, half of it; year 4, tested at 40 °C, sits on the line', () => {\n    const g = drawn(IX('The raw log'), blank(), { mix: 0, fall: 10, temps: TEMPS0 });\n    const a = g.pts[0], b = g.pts[1], c = g.pts[3];\n    return near(Rof(a.y), 4 * v40(1, 10), 1e-6 * 6400) && near(Rof(b.y), v40(2, 10) / 2, 1e-6 * 720) && near(c.y, c.yC, 1e-9) && a.y < a.yC && b.y > b.yC && g.texts.indexOf('50 °C') >= 0;\n  });\n  K.check('Testing a reading warmer moves only its raw point: year 3 tested at 60 °C instead of 20 °C reads 16 times lower raw, while its corrected point and every other reading stay put', () => {\n    const i = IX('One base'), t = TEMPS0.slice();\n    t[2] = 60;\n    const a = drawn(i, blank(), { mix: 1, fall: 10, temps: TEMPS0 }), b = drawn(i, blank(), { mix: 1, fall: 10, temps: t });\n    return near(a.pts[2].y, b.pts[2].y, 1e-9) && near(Rof(a.pts[2].yRaw) / Rof(b.pts[2].yRaw), 16, 1e-6) &&\n      a.pts.every((q, k) => k === 2 || near(q.yRaw, b.pts[k].yRaw, 1e-9)) && b.texts.indexOf('60 °C') >= 0;\n  });\n  K.check('At the opening 10 % yearly fall, year 8 at 40 °C is 1600 × 0.9⁷ = 765 MΩ and its PI is 1 + 2 × 0.9⁷ = 1.96', () => {\n    const g = drawn(IX('The PI track'), blank(), { fall: 10 });\n    return near(g.r8, 765.275, 0.001) && near(g.pi8, 1.9566, 0.0001) && Math.round(g.r8) === 765 && g.pi8.toFixed(2) === '1.96';\n  });\n  K.check('If the insulation is in good condition, the PI will be 2.0 or higher: the PI track marks 2.0 with its dashed line, a common guide', () => {\n    const g = drawn(IX('The PI track'), blank(), { fall: 10 });\n    return near(g.good, yP(2)) && g.pi.length === 8 && near(g.pi[0], yP(3), 1e-9);\n  }, { source: QA });\n  K.check('Both PI readings are taken at the same temperature, so the factor cancels: with every test temperature changed, the PI track does not move', () => {\n    const i = IX('The PI track'), t = [60, 10, 60, 10, 60, 10, 60, 10];\n    const a = drawn(i, blank(), { fall: 25, temps: TEMPS0 }), b = drawn(i, blank(), { fall: 25, temps: t });\n    return a.pi.every((y, k) => near(y, b.pi[k], 1e-9)) && near(toBase(3000, 20) / toBase(1000, 20), 3, 1e-12) && near(toBase(3000, 60) / toBase(1000, 60), 3, 1e-12);\n  });\n  K.check('A test on liquid insulation gives a PI very close to 1, as in oil-filled transformers: the oil-filled track holds at 1.1, its corrected line flat, named a healthy unit only once answered', () => {\n    const g = drawn(IX('Oil-filled'), solvedSt(), { kind: 'oil' }), g0 = drawn(IX('Oil-filled'), blank(), { kind: 'oil' });\n    return !g0.texts.some((s) => /healthy/.test(s)) && g.pi.length === 8 && g.pi.every((y) => near(y, yP(OIL_PI), 1e-9)) && near(g.line[0][1], g.line[1][1], 1e-9) && g.texts.some((s) => /healthy unit/.test(s));\n  }, { source: PIP });\n  K.check('More damp pulls the corrected line and the PI down together: after year 1, both fall at every step of the yearly fall from 0 to 30 %, and with no damp the PI holds at 3', () => {\n    for (let n = 2; n <= 8; n++) for (let f = 0; f < 30; f += 5) if (!(v40(n, f + 5) < v40(n, f) && piAt(n, f + 5) < piAt(n, f))) return false;\n    const a = drawn(IX('The PI track'), blank(), { fall: 0 });\n    return a.pi.every((y) => near(y, yP(3), 1e-9)) && near(a.line[0][1], a.line[1][1], 1e-9);\n  });\n  K.check('A starts at 4000 MΩ and falls by A\\'s yearly fall each year while B holds flat: at 30 %, A reads 4000 × 0.7⁷ = 329 MΩ in year 8 and B stays at 200 MΩ', () => {\n    const g = drawn(IX('A and B'), blank(), { afall: 30, blevel: 200 });\n    return near(Rof(g.a[0]), 4000, 1e-6) && near(Rof(g.a[7]), 329.4172, 0.001) && g.b.every((y) => near(y, yR(200), 1e-9));\n  });\n  K.check('Every typed answer is worked from the rule (400 × 2 = 800 MΩ, 800 ÷ 2 = 400 MΩ, 4 years ÷ 2 halvings = 2 years, 800 ÷ 4 = 200 MΩ); each is accepted with or without its unit, and each slip is refused with its own hint', () =>\n    STEPS.every((d) => {\n      if (d.kind !== 'typed') return true;\n      const sp = { answer: d.answer, decimals: 0, slips: d.slips, unit: d.unit };\n      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);\n      return d.want.indexOf(d.answer + ' ' + d.unit) === 0 && r.state === 'right' && u.state === 'right' &&\n        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });\n    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '800,400,2,200');\n  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the reading moves by the rule and its label shows the answer', () =>\n    STEPS.every((d, i) => {\n      if (d.kind !== 'typed') return true;\n      const a = drawn(i, blank()), b = drawn(i, solvedSt()), s = d.answer + ' ' + d.unit;\n      return !a.texts.some((t) => t.indexOf(s) === 0) && a.ans == null && b.texts.some((t) => t.indexOf(s) >= 0) && near(b.ans, d.answer, 1e-9);\n    }));\n  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\\'s motion within 2.5 s', () => {\n    const keepT = T, keepP = phase;\n    const timed = (i, st, ph) => {\n      const keepS = S[i];\n      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;\n      try { scene(i, st, {}); } finally { S[i] = keepS; }\n      return { late: latest, early: earliest };\n    };\n    const ok = STEPS.every((d, i) => {\n      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }\n      const r = timed(i, solvedSt(), 'run');\n      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;\n    });\n    T = keepT; phase = keepP; paint();\n    return ok;\n  });\n\n  K.ready();\n</script>",
+  "title": "The winding's logbook",
+  "brief": "The one thing you should see is the raw readings' zigzag fall into one sloping line when you tap Correct to 40 °C, as each point slides by the halve-per-10 °C rule.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "For every 10 °C increase in temperature, halve the resistance, and for every 10 °C decrease, double it: 100 GΩ at 20 °C becomes 25 GΩ at 40 °C",
+     "ok": true,
+     "source": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576"
+    },
+    {
+     "label": "Results are corrected to a standard temperature, usually 40 °C: corrected, all eight readings sit on the insulation line at their 40 °C values, whatever temperature each was tested at",
+     "ok": true,
+     "source": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576"
+    },
+    {
+     "label": "Raw, the readings zigzag about the line: year 1, tested at 20 °C, reads four times its 40 °C value; year 2, tested at 50 °C, half of it; year 4, tested at 40 °C, sits on the line",
+     "ok": true
+    },
+    {
+     "label": "Testing a reading warmer moves only its raw point: year 3 tested at 60 °C instead of 20 °C reads 16 times lower raw, while its corrected point and every other reading stay put",
+     "ok": true
+    },
+    {
+     "label": "At the opening 10 % yearly fall, year 8 at 40 °C is 1600 × 0.9⁷ = 765 MΩ and its PI is 1 + 2 × 0.9⁷ = 1.96",
+     "ok": true
+    },
+    {
+     "label": "If the insulation is in good condition, the PI will be 2.0 or higher: the PI track marks 2.0 with its dashed line, a common guide",
+     "ok": true,
+     "source": "https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing"
+    },
+    {
+     "label": "Both PI readings are taken at the same temperature, so the factor cancels: with every test temperature changed, the PI track does not move",
+     "ok": true
+    },
+    {
+     "label": "A test on liquid insulation gives a PI very close to 1, as in oil-filled transformers: the oil-filled track holds at 1.1, its corrected line flat, named a healthy unit only once answered",
+     "ok": true,
+     "source": "https://www.megger.com/en/PIpredictor"
+    },
+    {
+     "label": "More damp pulls the corrected line and the PI down together: after year 1, both fall at every step of the yearly fall from 0 to 30 %, and with no damp the PI holds at 3",
+     "ok": true
+    },
+    {
+     "label": "A starts at 4000 MΩ and falls by A's yearly fall each year while B holds flat: at 30 %, A reads 4000 × 0.7⁷ = 329 MΩ in year 8 and B stays at 200 MΩ",
+     "ok": true
+    },
+    {
+     "label": "Every typed answer is worked from the rule (400 × 2 = 800 MΩ, 800 ÷ 2 = 400 MΩ, 4 years ÷ 2 halvings = 2 years, 800 ÷ 4 = 200 MΩ); each is accepted with or without its unit, and each slip is refused with its own hint",
+     "ok": true
+    },
+    {
+     "label": "Before a typed answer is checked, nothing drawn names it; once checked, the reading moves by the rule and its label shows the answer",
+     "ok": true
+    },
+    {
+     "label": "Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "view",
+    "fall",
+    "kind",
+    "afall",
+    "blevel",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "t7",
+    "t8"
+   ],
+   "readouts": [
+    "y8",
+    "pi8"
+   ],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 12,
+     "step": 1,
+     "steps": [
+      "Colder reads higher",
+      "The raw log",
+      "To 40 °C",
+      "One base",
+      "Two motors",
+      "Judge the slope",
+      "Time to halve",
+      "The PI track",
+      "Oil-filled",
+      "A and B",
+      "Which worries you?",
+      "Same reading, colder",
+      "A cold morning"
+     ],
+     "value": 0
+    },
+    {
+     "id": "view",
+     "kind": "choice",
+     "label": "Readings",
+     "options": [
+      "raw",
+      "corr"
+     ],
+     "labels": [
+      "Raw",
+      "Correct to 40 °C"
+     ],
+     "value": "raw",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "fall",
+     "kind": "control",
+     "label": "Yearly fall from damp",
+     "min": 0,
+     "max": 30,
+     "step": 5,
+     "log": false,
+     "value": 10,
+     "shown": false,
+     "snap": [
+      10,
+      25
+     ]
+    },
+    {
+     "id": "kind",
+     "kind": "choice",
+     "label": "What is tested",
+     "options": [
+      "motor",
+      "oil"
+     ],
+     "labels": [
+      "Motor",
+      "Oil-filled transformer"
+     ],
+     "value": "oil",
+     "index": 1,
+     "shown": false
+    },
+    {
+     "id": "afall",
+     "kind": "control",
+     "label": "A's yearly fall",
+     "min": 0,
+     "max": 50,
+     "step": 10,
+     "log": false,
+     "value": 30,
+     "shown": false
+    },
+    {
+     "id": "blevel",
+     "kind": "control",
+     "label": "B's level",
+     "min": 50,
+     "max": 1000,
+     "step": 50,
+     "log": false,
+     "value": 200,
+     "shown": false
+    },
+    {
+     "id": "t1",
+     "kind": "control",
+     "label": "Year 1 test temperature",
+     "min": 10,
+     "max": 60,
+     "step": 5,
+     "log": false,
+     "value": 20,
+     "shown": false
+    },
+    {
+     "id": "t2",
+     "kind": "control",
+     "label": "Year 2 test temperature",
+     "min": 10,
+     "max": 60,
+     "step": 5,
+     "log": false,
+     "value": 50,
+     "shown": false
+    },
+    {
+     "id": "t3",
+     "kind": "control",
+     "label": "Year 3 test temperature",
+     "min": 10,
+     "max": 60,
+     "step": 5,
+     "log": false,
+     "value": 20,
+     "shown": false
+    },
+    {
+     "id": "t4",
+     "kind": "control",
+     "label": "Year 4 test temperature",
+     "min": 10,
+     "max": 60,
+     "step": 5,
+     "log": false,
+     "value": 40,
+     "shown": false
+    },
+    {
+     "id": "t5",
+     "kind": "control",
+     "label": "Year 5 test temperature",
+     "min": 10,
+     "max": 60,
+     "step": 5,
+     "log": false,
+     "value": 30,
+     "shown": false
+    },
+    {
+     "id": "t6",
+     "kind": "control",
+     "label": "Year 6 test temperature",
+     "min": 10,
+     "max": 60,
+     "step": 5,
+     "log": false,
+     "value": 50,
+     "shown": false
+    },
+    {
+     "id": "t7",
+     "kind": "control",
+     "label": "Year 7 test temperature",
+     "min": 10,
+     "max": 60,
+     "step": 5,
+     "log": false,
+     "value": 20,
+     "shown": false
+    },
+    {
+     "id": "t8",
+     "kind": "control",
+     "label": "Year 8 test temperature",
+     "min": 10,
+     "max": 60,
+     "step": 5,
+     "log": false,
+     "value": 40,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "Demonstration"
+   ],
+   "answers": [
+    {
+     "id": "a-cold",
+     "answer": 800,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-to40",
+     "answer": 400,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-fall",
+     "answer": 2,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-yr5",
+     "answer": 200,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [
+    "SVG labels \"40 °C\" and \"30 °C\" are only 1 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 2, and 3 more settings)"
+   ],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T15:56:07.416Z",
+  "applied": [
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "Screen 13 says a winding at 10 °C \"reads well below its corrected line\": a raw 10 °C reading set against the 40 °C line mixes temperatures, which the lesson warns against (it should sit about eight times above the line). Say its corrected reading falls below the line."
+   },
+   {
+    "path": "practice.text",
+    "problem": "\"A falling PI points to damp or contamination\" and the worked example’s \"look for damp\" are firmer than the sources: PI is particularly good at revealing damp, but a low PI only calls for further investigation, and a falling trend can have other causes."
+   }
+  ],
+  "notes": [
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "Dragging an early year’s test temperature towards 10 °C sends its raw point above the 10 000 MΩ axis top (year 1 at 10 °C: 1600 × 2^3 = 12 800 MΩ; year 2 at 10 % damp: 11 520 MΩ). The build should clamp or extend the axis; the axis range is frozen."
+   },
+   {
+    "path": "practice.text",
+    "problem": "The steps do not say to isolate the machine before an insulation test or to discharge the winding after it, which matters after a 10-minute PI on a large winding. Dan is a qualified tester and ignores sends test safety to another course, so this is left as a note."
+   }
+  ]
+ },
+ "error": null,
+ "flags": {}
+}

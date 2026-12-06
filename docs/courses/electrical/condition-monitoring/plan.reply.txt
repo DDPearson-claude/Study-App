@@ -1,0 +1,18 @@
+{
+  "title": "Maintenance and condition monitoring",
+  "hook": "Two seawater pump motors pass their insulation test, one at 500 MΩ and one at 50 MΩ. Why might the 500 MΩ motor be the one to worry about?",
+  "oneBreath": "Most faults give a warning long before they cause a failure, if you look often enough and in the right way. This course reads insulation, heat, vibration and motor current as trends against each machine's own history, taken the same way every time. Then it sets the checks so the warning comes early enough to act.",
+  "ideas": [
+    { "id": "i1", "title": "Why check at all: strategies and the P-F curve", "oneLine": "Choose a check interval shorter than the P-F interval, the time from a fault first showing to a test until failure, leaving time to act.", "deps": [], "kind": "quantity" },
+    { "id": "i2", "title": "Insulation over the years: correct it, then trend it", "oneLine": "Correct each insulation reading to one base temperature, then judge the winding by how its trend falls over the years, not by one reading.", "deps": ["i1"], "kind": "quantity" },
+    { "id": "i3", "title": "Thermal imaging: reading heat honestly", "oneLine": "Judge a thermal image by comparing each joint with similar joints at the same load, knowing which surfaces and conditions make the camera mislead.", "deps": ["i1", "i2"], "kind": "mechanism" },
+    { "id": "i4", "title": "Vibration on electrical machines: levels, baselines and simple spectra", "oneLine": "Read a motor's vibration against its own baseline and the zone limits, using the spectrum's lines to tell mechanical faults from electrical ones.", "deps": ["i1", "i2"], "kind": "mechanism" },
+    { "id": "i5", "title": "Motor current signature analysis: the sidebands of a broken bar", "oneLine": "Find a broken rotor bar from the starter as two small peaks either side of supply frequency in the current spectrum, which need load to show.", "deps": ["i1", "i4"], "kind": "quantity" },
+    { "id": "i6", "title": "The other tests, in outline", "oneLine": "Match each fault to a test that can see it: winding resistance balance, surge comparison, partial discharge and oil gas analysis each catch different faults.", "deps": ["i2", "i3", "i4", "i5"], "kind": "concept" },
+    { "id": "i7", "title": "Making it a routine: baselines, intervals, records and when to act", "oneLine": "Run a monitoring routine: a known-good baseline, checks set by the P-F window, consistent records, and alarm levels set to warn without crying wolf.", "deps": ["i1", "i2", "i3", "i4"], "kind": "skill" }
+  ],
+  "calibration": [
+    { "id": "c1", "iid": "i1", "q": "A pump bearing fault shows up on a vibration check about 6 months before it fails. With checks every 5 months, what is the least warning you could get?", "options": ["About 6 months", "About 1 month", "About 5 months", "None: the fault is bound to be missed"], "answer": 1, "why": "If the fault first shows just after a check, the next one comes 5 months later, leaving 6 − 5 = 1 month. The full 6 months comes only when a check falls on the day it first shows. It cannot be missed, because checks come more often than every 6 months." },
+    { "id": "c2", "iid": "i3", "q": "A loose lug reads 6 °C warmer than its neighbours with its circuit at 40% load. At full load, roughly how much warmer would you expect it?", "options": ["About the same, 6 °C", "About 15 °C", "About 35 to 40 °C"], "answer": 2, "why": "The joint's extra heat goes with the current squared, and its rise above its neighbours goes with that heat: (1 ÷ 0.4)² is about 6.25, so about 37 °C, a rough estimate. 15 °C scales with the current alone and forgets the square." }
+  ]
+}

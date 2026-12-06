@@ -1,0 +1,763 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T15:56:07.416Z",
+ "startedAt": "2026-12-06T15:56:07.416Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i3",
+  "format": "steps",
+  "title": "Thermal imaging: reading heat honestly",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is lug B glowing hotter than A and C as you drag the load up, its gap growing fourfold for twice the load, because its joint's extra resistance makes extra I²R heat.",
+   "title": "The board through the camera",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 12,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "lugB",
+     "label": "Lug B reads",
+     "unit": "°C",
+     "decimals": 0
+    },
+    {
+     "id": "gap",
+     "label": "Widest gap between lugs",
+     "unit": "°C",
+     "decimals": 0
+    },
+    {
+     "id": "aboveAir",
+     "label": "Hottest lug above the air",
+     "unit": "°C",
+     "decimals": 0
+    }
+   ],
+   "whatAmILookingAt": "One card: the board through the camera. A breaker's three outgoing lugs, A, B and C, one for each phase, each with its cable bolted on. The load is balanced, so all three carry the same current. The picture sets the air around them at 30 °C.\n\nA switch offers Visible and Thermal. Visible draws the lugs as your eye sees them, three alike. Thermal shades each lug in ink by the temperature the camera reads, faint near the air and strongest at 100 °C. A scale bar from 30 to 100 °C sits beside it, and each lug carries its spot reading.\n\nEach lug makes heat in its own resistance, I²R. Its thermal resistance says how hard that heat finds it to escape. Its rise above the air is the heat times its thermal resistance. So the rise grows with the square of the current. The picture sets a good lug's rise at full load to 25 °C. Rise = 25 °C × (load ÷ 100)² × joint factor. A slider, Load, runs from 0 to 100 % in steps of 20 %, opening at 80 %. So a good lug rises 1, 4, 9, 16 and 25 °C at 20, 40, 60, 80 and 100 % load. A second slider, Lug B's joint, sets B's joint resistance as a multiple of a good joint's. It runs from ×1 to ×4 in steps of 0.5 and opens at ×2.5. A and C stay at ×1. At ×1 all three match at every load, because no lug makes extra heat. At 0 % load all three sit at the air temperature, because no current makes no heat.\n\nA picker, Surface, sets all three lugs to Painted, Taped or Bare copper. It opens on Painted. A surface gives off infrared of its own and reflects infrared from whatever it faces. Its emissivity, from 0 to 1, says how well it gives infrared off. An opaque surface reflects the rest, which is 1 − emissivity. The picture gives paint and tape 0.95 and shiny bare copper 0.1. The camera is set to 0.95 and assumes each lug faces 30 °C air. From what it receives it works back to one temperature. To keep it simple, the picture adds temperatures rather than infrared power. Reading = (e × true temperature + (1 − e) × temperature faced − 0.05 × 30) ÷ 0.95, where e is the lug's emissivity and 0.05 is 1 − 0.95. With e at 0.95, facing 30 °C air, the reading is the true temperature. With e at 0.1 the reading sits close to 30 °C, whatever the lug's true temperature.\n\nA picker, Trap, offers None, Lamp on A, Draught and Fuse blown on C. It opens on None. Lamp on A puts a work lamp whose face is at 100 °C in front of lug A, so A faces 100 °C instead of 30 °C air. Draught halves every lug's rise, because moving air carries heat away faster. The picture chose the half. On screen 10, picking Draught also sets B's joint to ×2.5, so the draught has a fault to hide. Fuse blown on C stops C's current, so C makes no heat and sits at 30 °C. A and B carry on as before.\n\nEach spot reading is rounded to the whole degree. Each gap is taken between the rounded readings, so it always matches the numbers drawn. Three readouts: Lug B reads, Widest gap between lugs, and Hottest lug above the air, all in °C. At the opening setting A and C read 46 °C and B reads 70 °C, so the readouts show 70, 24 and 40 °C. A label beside the gap gives its band, from a common guide for similar components. On screens 8 and 10, where the camera is being fooled, that line starts \"By the camera's readings\". 0 °C: no difference. 1 to 3 °C: possible, investigate. 4 to 15 °C: probable, repair as time permits. Over 15 °C: major, repair at once. On a phone, the three readouts, the switch and each picker's buttons wrap onto more lines rather than squeeze. No word splits.\n\nScreen 1, do, a typed answer. The card dims and shows one cable, its current marked I and then 1.2 I. \"The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?\" Answer: 1.44. Slips: 1.2, hint \"Copper loss is I²R. Multiply 1.2 by itself.\"; 2.4, hint \"Squaring is 1.2 × 1.2, not 1.2 × 2.\" Why: \"Copper loss is I²R. R stays the same. 1.2 × 1.2 = 1.44 times the loss.\" Read: \"The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?\"\n\nScreen 2, show. Thermal, load 80 %, Lug B's joint ×2.5, Painted, no trap. The words: \"These are a breaker's three outgoing lugs at 80 % load. To the eye they look alike. Tap Visible, then Thermal, to compare. Through the camera, lug B glows. Its joint has 2.5 times a good joint's resistance. It carries the same current as A and C. So it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C.\" Read: \"These are a breaker's three outgoing lugs at 80 % load. To the eye they look alike. Through the camera, lug B glows. Its joint has 2.5 times a good joint's resistance. It carries the same current as A and C. So it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C.\" Still: as set, Thermal.\n\nScreen 3, do, a typed answer. Thermal, load 20 %, Lug B's joint ×3, Painted: A and C read 31 °C and B reads 33 °C. \"At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?\" Answer: 32 °C. Slips: 8, hint \"The current is 4 times bigger. Heat goes with its square.\"; 2, hint \"The bad joint's extra heat grows with the load. Square the ratio.\" Why: \"80 % is 4 times 20 %. Heat goes roughly with the square of the current, so 4 × 4 = 16 times. The gap grows to about 2 × 16 = 32 °C.\" Once answered, the load slides to 80 % and B reads 78 °C against 46 °C. Read: \"At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?\" Still: load 80 %, Lug B's joint ×3.\n\nScreen 4, show. Load 20 %, Lug B's joint ×3, Painted. The words: \"Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only about a sixth of full-load heat, since 0.4 × 0.4 = 0.16. Drag the load and watch the gap grow with its square.\" Read: \"Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only about a sixth of full-load heat, since 0.4 × 0.4 = 0.16. The gap grows with the square of the load.\" Still: as set.\n\nScreen 5, do, a typed answer. Load 40 %, Lug B's joint ×2.5, Painted: A and C read 34 °C and B reads 40 °C. \"At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?\" Answer: 37.5 °C. Slips: 15, hint \"That scales with the load alone. Heat goes with its square: 2.5 × 2.5 = 6.25.\"; 6, hint \"Full load is 2.5 times the current. The gap grows.\" Why: \"Full load is 100 ÷ 40 = 2.5 times the current. The heat grows about 2.5 × 2.5 = 6.25 times. So the gap reaches about 6 × 6.25 = 37.5 °C, well over 15 °C.\" Once answered, a note beside the gap reads \"at full load: about 6 × 6.25 = 37.5 °C\". The load stays at 40 %. Read: \"At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?\" Still: as set.\n\nScreen 6, show. Load 80 %, Lug B's joint ×2.5, Painted, with a bracket from A to B marked 24 °C and one from the air to A marked 16 °C. The words: \"Judge a lug against similar lugs at the same load. A, B and C share the same current and air. So their normal heat cancels out. The gap shows the fault's extra heat alone. B is 40 °C above the air. But 16 °C of that is heat every lug makes. One guide reads the gap like this. 1 to 3 °C: investigate. 4 to 15 °C: repair as time permits. Over 15 °C: repair at once. Other equipment can need very different limits. The maker's limit always comes first.\" Read: the same words. Still: as set.\n\nScreen 7, do, a typed answer. Load 60 %, Lug B's joint ×3, Painted: A and C read 39 °C and B reads 57 °C. \"At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?\" Answer: 18 °C. Slips: 27, hint \"That is B above the air. Compare it with A and C, which carry the same current.\"; 9, hint \"That is A above the air. Take B minus A.\" Why: \"57 − 39 = 18 °C. That is over 15 °C, so repair at once. B's 27 °C above the air includes the 9 °C every lug makes at this load.\" Read: \"At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?\" Still: as set.\n\nScreen 8, show. Bare copper, load 80 %, Lug B's joint ×2.5, no trap: A and C read 32 °C and B reads 34 °C. The words: \"The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. Emissivity says how well a surface gives it off, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Below about 0.6, no camera can correct its reading reliably. Shiny bare copper is far below that. This picture gives it 0.1. It mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C. Pick Taped and B reads 70 °C again.\" Read: \"The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. Emissivity says how well a surface gives it off, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Below about 0.6, no camera can correct its reading reliably. Shiny bare copper is far below that. This picture gives it 0.1. It mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C. With tape on, B reads 70 °C again.\" Still: Bare copper, as set.\n\nScreen 9, do. The card dims and shows two lugs on the same circuit, one bare copper reading 32 °C and one taped reading 46 °C. \"Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?\" Choices: \"Nothing reliable about the bare lug's temperature\" (right); \"The bare lug is 14 °C cooler\"; \"The taped lug has a bad joint\". Hint for the second: \"Shiny copper mostly reflects the air around it. It reads near the air, whatever its temperature.\" Hint for the third: \"The bare reading cannot be compared with the taped one. Make the surfaces alike first.\" Why: \"Bare copper gives off little infrared, so it reads near its surroundings. Here both lugs are in fact at 46 °C. Tape the bare lug while the circuit is dead, then compare like with like.\" Read: \"Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?\"\n\nScreen 10, show. Bare copper, Lamp on A, Lug B's joint ×1, load 80 %: A reads 98 °C, B and C read 32 °C. The words: \"Two more traps. A shiny lug reflects anything hot it faces. Here a work lamp at 100 °C faces lug A. All three joints are healthy, yet A reads 98 °C. Painted, A would read 50 °C. That is near its true 46 °C. Moving air is the other trap. A draught cools the hot spot itself. So it can hide a fault altogether.\" Read: the same words. Still: as set.\n\nScreen 11, do. Painted, Fuse blown on C, Lug B's joint ×1, load 80 %: A and B read 46 °C and C reads 30 °C. The box is labelled fused switch. \"At 80 % load in 30 °C air, two phases of a fused switch read 46 °C. The third reads 30 °C. What does the cool one suggest?\" Choices: \"It may carry no current, as with a blown fuse\" (right); \"It is the healthiest phase\"; \"Nothing, as only hot spots matter\". Hint for the second: \"The same load on all three should make the same heat. Why would one make none?\" Hint for the third: \"A gap either way is a clue. Ask why one phase makes no heat.\" Why: \"A phase with no current makes no I²R heat. So it sits at the air temperature. Check the fuse with the circuit dead and isolated.\" Read: \"Two phases of a fused switch read 46 °C at 80 % load in 30 °C air. The third reads 30 °C. What does the cool one suggest?\"\n\nScreen 12, do, a typed answer. Painted, Draught, Lug B's joint ×2.5, load 80 %: A and C read 38 °C and B reads 50 °C. \"A fan blows across a board. Lug B reads 12 °C above its neighbours. In this picture the draught halves every rise. What would the gap be in still air?\" Answer: 24 °C. Slips: 6, hint \"Still air lets the heat build back up. Double it, don't halve it.\"; 12, hint \"That is the gap in the draught. Take the draught away.\" Why: \"The draught halves every rise, so it halves the gap too. In still air the gap is 12 × 2 = 24 °C. That is over 15 °C, so repair at once.\" Once answered, the trap returns to None and the gap reads 24 °C. Read: \"A fan blows across a board. Lug B reads 12 °C above its neighbours. If the draught halves every rise, what would the gap be in still air?\" Still: as set.\n\nScreen 13, do. Bare copper, load 20 %, Lug B's joint ×2.5, no trap: all three read 30 °C. \"A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?\" Choices: \"Very little until the load is higher and the lugs are taped\" (right); \"The joints are healthy\"; \"One more look at the same load will settle it\". Hint for the second: \"At 20 % load a fault makes little heat. And bare copper reads near the air.\" Hint for the third: \"The same load and the same surface would fool the camera again.\" Why: \"Light load makes little heat. And bare copper reads near its surroundings. Here B's joint is in fact 2.5 times a good one's. Survey at 40 % load or more, through tape or paint fitted while the circuit is dead.\" Once answered, the surface turns to Taped and the load to 80 %. B reads 70 °C. Read: \"A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?\" Still: as set.\n\nSome screens show an idea and the rest ask you to try it.",
+   "ignores": "To keep it simple, the picture adds temperatures. A real camera works with infrared power, which rises with the fourth power of absolute temperature. So real errors differ in size. They still lean the same way. Each lug is drawn at one steady temperature. A real hot spot takes time to warm and spreads along the cable. A and C are identical and the load is balanced. Real phases differ a little. The picture chose to let the draught halve every rise. With a fuse blown on C, A and B carry on as before. On a motor the other two phases would draw more current. The emissivities are chosen values. Real bare copper varies with how tarnished it is. The bands come from one guide, for similar components. How the camera measures, its settings and safe work near open panels are a separate topic, Measurement and test instruments.",
+   "numbers": [
+    {
+     "label": "Screen, 1 to 13 (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Load at the start, %",
+     "value": 80,
+     "kind": "control"
+    },
+    {
+     "label": "Load slider, top of range, %",
+     "value": 100,
+     "kind": "control"
+    },
+    {
+     "label": "Load slider, bottom of range, %",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Load slider step, %",
+     "value": 20,
+     "kind": "control"
+    },
+    {
+     "label": "Lug B's joint at the start, times a good joint",
+     "value": 2.5,
+     "kind": "control"
+    },
+    {
+     "label": "Lug B's joint slider, top of range",
+     "value": 4,
+     "kind": "control"
+    },
+    {
+     "label": "Lug B's joint slider, bottom of range",
+     "value": 1,
+     "kind": "control"
+    },
+    {
+     "label": "Lug B's joint slider step",
+     "value": 0.5,
+     "kind": "control"
+    },
+    {
+     "label": "Air temperature, °C",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Good lug's rise at full load, °C",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Scale bar top, °C",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Emissivity of paint and tape in the picture",
+     "value": 0.95,
+     "kind": "assumed"
+    },
+    {
+     "label": "Emissivity of shiny bare copper in the picture",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Camera's emissivity setting",
+     "value": 0.95,
+     "kind": "assumed"
+    },
+    {
+     "label": "Reflected share at the camera's setting, 1 − 0.95",
+     "value": 0.05,
+     "kind": "computed"
+    },
+    {
+     "label": "Work lamp's face, °C",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Share of each rise left in the draught",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Minimum load for a survey, %",
+     "value": 40,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Guide's lowest gap worth investigating, °C",
+     "value": 1,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Top of the investigate band, °C",
+     "value": 3,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Bottom of the probable band, °C",
+     "value": 4,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Gap above which repair is immediate, °C",
+     "value": 15,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Rise above normal that can mean a severe fault on an enclosed bus duct, °C",
+     "value": 5,
+     "kind": "constant",
+     "source": 6
+    },
+    {
+     "label": "Emissivity below which a camera's correction is not accurate",
+     "value": 0.6,
+     "kind": "constant",
+     "source": 7
+    },
+    {
+     "label": "Good lug's rise at 20 % load, °C",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Good lug's rise at 40 % load, °C",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Good lug's rise at 60 % load, °C",
+     "value": 9,
+     "kind": "computed"
+    },
+    {
+     "label": "Good lug's rise at 80 % load, °C",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "A and C at the start, 30 + 16, °C",
+     "value": 46,
+     "kind": "computed"
+    },
+    {
+     "label": "B at the start, 30 + 16 × 2.5, °C",
+     "value": 70,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap at the start, 70 − 46, °C",
+     "value": 24,
+     "kind": "computed"
+    },
+    {
+     "label": "B above the air at the start, °C",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall: current ratio",
+     "value": 1.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall: copper loss ratio, 1.2 × 1.2",
+     "value": 1.44,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall slip, 1.2 × 2",
+     "value": 2.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 3 load, %",
+     "value": 20,
+     "kind": "control"
+    },
+    {
+     "label": "Screen 3 joint, times a good joint",
+     "value": 3,
+     "kind": "control"
+    },
+    {
+     "label": "A and C at 20 % load, °C",
+     "value": 31,
+     "kind": "computed"
+    },
+    {
+     "label": "B at 20 % load, joint ×3, °C",
+     "value": 33,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap at 20 % load, joint ×3, °C",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Load ratio, 80 ÷ 20",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Heat ratio, 4 × 4",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap at 80 % load, joint ×3, 2 × 16, °C",
+     "value": 32,
+     "kind": "computed"
+    },
+    {
+     "label": "Linear slip, 2 × 4, °C",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "B at 80 % load, joint ×3, °C",
+     "value": 78,
+     "kind": "computed"
+    },
+    {
+     "label": "Heat share at 40 % load, 0.4 × 0.4",
+     "value": 0.16,
+     "kind": "computed"
+    },
+    {
+     "label": "A and C at 40 % load, °C",
+     "value": 34,
+     "kind": "computed"
+    },
+    {
+     "label": "B at 40 % load, joint ×2.5, °C",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap at 40 % load, °C",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Current ratio to full load, 100 ÷ 40",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Heat ratio to full load, 2.5 × 2.5",
+     "value": 6.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap at full load, 6 × 6.25, °C",
+     "value": 37.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Linear slip, 6 × 2.5, °C",
+     "value": 15,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 load, %",
+     "value": 60,
+     "kind": "control"
+    },
+    {
+     "label": "A and C at 60 % load, °C",
+     "value": 39,
+     "kind": "computed"
+    },
+    {
+     "label": "B at 60 % load, joint ×3, °C",
+     "value": 57,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap at 60 % load, 57 − 39, °C",
+     "value": 18,
+     "kind": "computed"
+    },
+    {
+     "label": "B above the air at 60 % load, °C",
+     "value": 27,
+     "kind": "computed"
+    },
+    {
+     "label": "Bare A and C read at 80 % load, °C",
+     "value": 32,
+     "kind": "computed"
+    },
+    {
+     "label": "Bare B reads at 80 % load, joint ×2.5, °C",
+     "value": 34,
+     "kind": "computed"
+    },
+    {
+     "label": "Bare lug's apparent shortfall, 46 − 32, °C",
+     "value": 14,
+     "kind": "computed"
+    },
+    {
+     "label": "Bare A facing the lamp reads, °C",
+     "value": 98,
+     "kind": "computed"
+    },
+    {
+     "label": "Painted A facing the lamp reads, °C",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "A and B with C's fuse blown, °C",
+     "value": 46,
+     "kind": "computed"
+    },
+    {
+     "label": "C with its fuse blown, °C",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "A and C in the draught, °C",
+     "value": 38,
+     "kind": "computed"
+    },
+    {
+     "label": "B in the draught, °C",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap in the draught, °C",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Gap in still air, 12 × 2, °C",
+     "value": 24,
+     "kind": "computed"
+    },
+    {
+     "label": "Halved slip, 12 ÷ 2, °C",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Bare lugs at 20 % load read, °C",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: load ratio to full load squared, (100 ÷ 60)²",
+     "value": 2.78,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice: gap at full load, 18 × 25 ÷ 9, °C",
+     "value": 50,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A thermal camera shows where heat is being made. Judge each joint against similar joints carrying the same load, not against the air. Then make sure the surface and its surroundings are not fooling the camera.\n\nA poor joint has extra resistance. On a balanced load it carries the same current as the lugs beside it. So it makes extra I²R heat. That heat is what the camera finds. Heating in electrical gear generally goes with the square of the current.[^4] So load matters a great deal. Halve the current and that heat falls to roughly a quarter. A lug's rise above the air is its heat times its thermal resistance. So the rise falls to a quarter too. At light loads a fault makes little heat and is hard to see. So survey with the load at 40 % or more.[^1] Even at 40 %, a joint makes only about a sixth of its full-load heat. That is because 0.4 × 0.4 = 0.16. Say lug B is 6 °C above its neighbours at 40 % load. Full load is 2.5 times the current. So the heat and the gap grow roughly 2.5 × 2.5 = 6.25 times. The gap reaches about 37.5 °C.\n\nCompare like with like. Look for a spot hotter than similar equipment at the same load, when you did not expect it. The three lugs of one breaker share the same current, the same air and the same normal heating. So the gap between them is the fault's extra heat alone. A lug's rise above the air also holds the normal heat that every lug makes. That normal heat grows with load. So the air is a poor yardstick when a twin sits beside it. One common guide for similar components reads the gap like this. A gap of 1 to 3 °C is a possible fault worth investigating.[^2] From 4 to 15 °C it is a probable fault, to repair as time permits. Over 15 °C it is a major one, to repair at once.[^3] Other equipment can need very different limits. On an enclosed bus duct, just 5 °C above normal can mean a severe fault. The maker's temperature limit for the equipment always comes first.[^5] Say lugs A, B and C read 39, 57 and 39 °C at 60 % load in 30 °C air. B's gap is 18 °C, so repair at once. Its 27 °C above the air includes 9 °C that every lug makes at that load. A cool lug is a clue too. A phase whose fuse has blown carries no current. So it makes no heat and sits near the air temperature.\n\nThe camera reads infrared, not temperature. A surface gives off infrared of its own and reflects infrared from whatever it faces. Its [[emissivity]] says how well it gives infrared off, on a scale from 0 to 1. An opaque surface reflects whatever share it does not give off. Paint and electrical tape have a high emissivity. Shiny metal has a low one. So a shiny surface mostly shows the camera its surroundings. That is why a camera cannot accurately measure the temperature of most bare metals. Setting the camera to the metal's own emissivity does not rescue it. Below about 0.6 the camera's correction is unreliable. It also fails when the surroundings are far hotter or colder than the surface. A hot, shiny lug can read close to the air around it. A healthy one facing a hot lamp can read hot. Moving air is a different trap. A draught carries heat away faster. So the hot spot itself runs cooler, and a fault can hide. **Survey at 40 % load or more. Compare each joint with similar joints at the same load. Trust only surfaces that give off infrared well.**"
+  },
+  "analogy": {
+   "text": "Think of a diesel generator's exhaust temperatures, one for each cylinder. All of them climb as the load goes up. So one reading against the engine-room air says little. The telling sign is one cylinder running hotter than the rest at the same load.",
+   "breaks": "An exhaust thermocouple sits in the gas and measures by touch. So a shiny surface or a reflection cannot fool it. A camera measures from a distance, by the infrared a surface sends out. That is where its traps come from."
+  },
+  "practice": {
+   "text": "- Work to the site's rules for live panels. Keep your distance.\n- Check the load first. Survey at 40 % load or more, and write the load down with each image.\n- Compare each joint with its twins. These are the other phases of the same breaker, at the same load.\n- Read the gap between them against the guide. Do not judge by the colour or by one number.\n- Check the surface. Do not trust a reading on bare metal. Fit tape or paint to it while the circuit is dead. Then read the tape or paint.\n- Check what a shiny surface faces. A lamp, a light fitting or you can show up on it as heat.\n- Note any fan or draught. Survey in still air where you safely can.\n- Treat a cool phase as a clue too. It may carry no current, as after a blown fuse.\n- Save each image with its temperatures, the load and the air temperature. Then the next survey can compare like with like.\n\n**Rule of thumb:** twice the load gives roughly four times the heat, and four times the gap.\n\n**Worked example:** At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. B's gap is 57 − 39 = 18 °C. That is over 15 °C, so repair at once. It reads 27 °C above the air. But 9 °C of that is normal heat that every lug makes. Full load would make it worse. The current would be 100 ÷ 60 times as big. So the heat grows by (100 ÷ 60)², which is 25 ÷ 9. The gap would reach roughly 18 × 25 ÷ 9 = 50 °C.\n\n**Common mistakes**\n- Surveying at light load and calling a clean image healthy.\n- Judging a lug against the air when its twins are right beside it.\n- Trusting the number on a shiny busbar or a bare lug.\n- Taking the reflection of a lamp, a light fitting or a person for a hot spot.\n- Missing a fault because a fan was blowing across the board.\n- Looking only for hot spots. A cool phase can be a fault too.\n- Expecting the camera to find the cause. It shows where heat is made. Find out why with the circuit dead and isolated."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "sources": [
+   {
+    "n": 1,
+    "title": "Guide to Thermal Imaging in Preventive Maintenance Programs | Fluke",
+    "url": "https://www.fluke.com/en-us/learn/blog/thermal-imaging/preventive-maintenance",
+    "quote": "Verify that the target system is operating at a minimum 40% of load (lighter loads don’t produce much heat, making it hard to detect problems)."
+   },
+   {
+    "n": 2,
+    "title": "Thermal Imaging for Predictive Electrical Maintenance | MD Electric Group",
+    "url": "https://mdeg.us/blog/thermal-imaging-predictive-maintenance",
+    "quote": "For similar components, a difference of 1 to 3 degrees Celsius is a possible deficiency that warrants investigation"
+   },
+   {
+    "n": 3,
+    "title": "Thermal Imaging for Predictive Electrical Maintenance | MD Electric Group",
+    "url": "https://mdeg.us/blog/thermal-imaging-predictive-maintenance",
+    "quote": "4 to 15 degrees indicates a probable deficiency to be repaired as time permits; more than 15 degrees is a major discrepancy to be repaired immediately."
+   },
+   {
+    "n": 4,
+    "title": "APP NOTE: 3358415 Electrical inspections using thermal imaging",
+    "url": "https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf",
+    "quote": "Heating is generally related to the square of the current"
+   },
+   {
+    "n": 5,
+    "title": "Infrared thermography inspection field guide for electrical equipment - Anvilfield",
+    "url": "https://anvilfield.com/field-guides/electrical/infrared-thermography-inspection",
+    "quote": "Also check the equipment's manufacturer temperature limits; a differential table cannot authorize operation above them."
+   },
+   {
+    "n": 6,
+    "title": "Infrared THermography Guide",
+    "url": "https://restservice.epri.com/publicdownload/000000003002012582/0/Product",
+    "quote": "Some simple electrical connections might be tolerant of a temperature up to 75–90°C, whereas a small temperature rise of 5°C above normal could be indicative of a severe problem on an enclosed bus duct or bushings"
+   },
+   {
+    "n": 7,
+    "title": "Fixing Infrared Thermography Issues on Reflective Surfaces | Fluke",
+    "url": "https://www.fluke.com/en/learn/blog/thermal-imaging/fixing-thermography-reflectivity",
+    "quote": "this correction is not as accurate as we would like, such as when: 1. The surface being measured has an emissivity of less than 0.6. 2. The reflected temperature is extremely different than the surface temperature"
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: mechanism -->\n<style>\n  [hidden] { display: none !important; }\n  .pz, .lead, .caption { max-width: 34rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .nw { white-space: nowrap; }\n  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }\n  /* The board: a breaker, its three outgoing lugs and their cables. */\n  .scene .board { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1.5; }\n  .scene .brkb { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }\n  .scene .cable { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }\n  .scene .lug { stroke: var(--k-strong); stroke-width: 1.5; }\n  .scene .lug.painted { fill: color-mix(in srgb, var(--k-muted) 30%, var(--k-panel)); }\n  .scene .lug.taped { fill: color-mix(in srgb, var(--k-ink) 72%, var(--k-panel)); }\n  .scene .lug.bare { fill: color-mix(in srgb, var(--k-cat2) 65%, var(--k-panel)); }\n  .scene .lug.hot { stroke: var(--k-strong); }\n  .scene .wrap { stroke: var(--k-panel); stroke-width: 2; opacity: .45; }\n  .scene .shine { stroke: var(--k-bg); stroke-width: 2.5; stroke-linecap: round; opacity: .8; }\n  .scene .bolt { fill: none; stroke: var(--k-strong); stroke-width: 1.6; }\n  .scene .lampb { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }\n  .scene .lampf { stroke: var(--k-amber-line); stroke-width: 4; stroke-linecap: round; }\n  .scene .ray { stroke: var(--k-amber-line); stroke-width: 2; stroke-dasharray: 4 3; }\n  .scene .air { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-linecap: round; }\n  .scene .airh { fill: var(--k-accent); }\n  .scene .cur { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }\n  .scene .curh { fill: var(--k-accent2); }\n  .scene .card { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }\n  /* The camera's scale: 30 to 100 °C, each lug's reading marked on it. */\n  .scene .ramp { fill: url(#heatramp); stroke: var(--k-strong); stroke-width: 1; }\n  .scene .tk { stroke: var(--k-strong); stroke-width: 1.4; }\n  .scene .mk { fill: var(--k-ink); }\n  .scene .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }\n  .scene .truth-b { fill: none; stroke: var(--k-bg); stroke-width: 4; }\n  .scene .truth { fill: none; stroke: var(--k-ink); stroke-width: 1.8; }\n  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .scene .lab { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }\n  .scene .wt { font: 700 13px var(--k-font); fill: var(--k-warn); }\n  .ctl > * + * { margin-top: 12px; }\n  .band { margin-top: 8px; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  /* Answer choices sit one under another, each label whole. */\n  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }\n  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .picks .k-btn[aria-pressed=\"true\"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }\n  .picks .k-btn[aria-pressed=\"true\"]::before { content: \"\\2713\"; margin-right: .45em; font-weight: 800; }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<p class=\"lead\">A breaker's three outgoing lugs, A, B and C, seen by eye or through a thermal camera, in 30 °C air. Every value is an example.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <svg class=\"scene\" id=\"scene\" viewBox=\"0 0 340 302\" width=\"100%\" role=\"img\" aria-label=\"\">\n      <defs>\n        <linearGradient id=\"heatramp\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\">\n          <stop offset=\"0\" style=\"stop-color: color-mix(in srgb, var(--k-ink) 12%, var(--k-panel))\"/>\n          <stop offset=\"1\" style=\"stop-color: var(--k-ink)\"/>\n        </linearGradient>\n      </defs>\n      <g id=\"art\"></g>\n    </svg>\n    <div class=\"ctl\" id=\"ctl\">\n      <div id=\"c-view\"></div>\n      <div id=\"c-load\"></div>\n      <div id=\"c-joint\"></div>\n      <div id=\"c-surface\"></div>\n      <div id=\"c-trap\"></div>\n    </div>\n    <p class=\"band\" id=\"band\"></p>\n    <div class=\"replay\" id=\"replay\"></div>\n    <div class=\"row picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">A sketch, not measured data. The rise above the air grows with the square of the load.</p>\n\n<script>\n  // ---------- helpers ----------\n  const NB = ' ';\n  const el = (id) => document.getElementById(id);\n  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const FADE = 0.35, TWEEN = 0.6;\n  // Sources the checks restate (the lesson's own).\n  const SRC_LOAD = 'https://www.fluke.com/en-us/learn/blog/thermal-imaging/preventive-maintenance';\n  const SRC_BANDS = 'https://mdeg.us/blog/thermal-imaging-predictive-maintenance';\n  const SRC_SQUARE = 'https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf';\n  const SRC_BARE = 'https://www.fluke.com/en/learn/blog/thermal-imaging/fixing-thermography-reflectivity';\n\n  // ---------- the rule (pure) ----------\n  // Each lug makes I²R heat; its rise above the air is that heat times its thermal resistance, so\n  // rise = 25 °C × (load ÷ 100)² × joint factor (A and C ×1, B the slider). A draught halves every\n  // rise; a blown fuse on C stops its current. The camera, set to 0.95 and assuming 30 °C air in\n  // front of each lug, reads (e × true + (1 − e) × faced − 0.05 × 30) ÷ 0.95.\n  const AIR = 30, RISE = 25, E_CAM = 0.95, LAMP = 100, SHARE = 0.5, TOP = 100;\n  const EM = { painted: 0.95, taped: 0.95, bare: 0.1 };\n  const NAMES = ['A', 'B', 'C'];\n  const OPEN = { view: 'thermal', load: 80, joint: 2.5, surface: 'painted', trap: 'none' };\n  const full = (s) => Object.assign({}, OPEN, s || {});\n  // A drawing state: th 0 (visible) to 1 (thermal), load %, joint, e, and lamp, draught and fuse from 0 to 1.\n  const cont = (s) => ({ th: s.view === 'visible' ? 0 : 1, load: +s.load, joint: +s.joint, e: EM[s.surface], surf: s.surface,\n    lamp: s.trap === 'lamp' ? 1 : 0, dk: s.trap === 'draught' ? 1 : 0, fuse: s.trap === 'fuse' ? 1 : 0 });\n  function trueT(c) {\n    const g = RISE * Math.pow(c.load / 100, 2) * (1 - SHARE * c.dk);\n    return [AIR + g, AIR + g * c.joint, AIR + g * (1 - c.fuse)];\n  }\n  const camera = (T, e, faced) => (e * T + (1 - e) * faced - (1 - E_CAM) * AIR) / E_CAM;\n  const reads = (c) => trueT(c).map((T, k) => camera(T, c.e, k === 0 ? AIR + (LAMP - AIR) * c.lamp : AIR));\n  function judge(c) {\n    const R = reads(c).map((v) => Math.round(v)), hi = Math.max(R[0], R[1], R[2]), lo = Math.min(R[0], R[1], R[2]);\n    return { R, lugB: R[1], gap: hi - lo, aboveAir: hi - AIR };\n  }\n  const gapAt = (s) => judge(cont(full(s))).gap;\n  const band = (g) => (g <= 0 ? 'no difference' : g <= 3 ? 'possible, investigate' : g <= 15 ? 'probable, repair as time permits' : 'major, repair at once');\n  const fmtJ = (v) => '×' + (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1));\n  const pct = (v) => Math.round(v) + NB + '%';\n  const deg = (v) => Math.round(v) + NB + '°C';\n  const FULL_RATIO = Math.pow(100 / 40, 2);\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  // set: what the screen opens with. demo: what a demonstration starts from and when it moves.\n  // after/run: where a puzzle's picture moves once answered. brk: brackets on the camera's scale.\n  const STEPS = [\n    { kind: 'typed', name: 'Copper loss', pic: 'card1', rdur: 0.9,\n      ans: 'loss', alabel: 'Copper loss rises by', unit: 'times', answer: +(1.2 * 1.2).toFixed(2), decimals: 2, want: '1.44 times',\n      slips: [{ value: 1.2, hint: 'Copper loss is I²R. Multiply 1.2 by itself.' },\n        { value: 2.4, hint: 'Squaring is 1.2 × 1.2, not 1.2 × 2.' }],\n      task: 'The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?',\n      hint: 'Copper loss is I²R. Square the change in current.',\n      why: 'Copper loss is I²R. R stays the same. 1.2 × 1.2 = 1.44 times the loss.',\n      read: 'The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?' },\n    { show: true, name: 'Through the camera', set: {}, demo: { from: { view: 'visible' }, at: [0.8, 2.0], ctl: 'view' }, ctl: ['view'], outs: true, dur: 3.2,\n      brk: [{ kind: 'gapN' }],\n      text: 'These are a breaker\\'s three outgoing lugs at 80 % load. To the eye they look alike. Tap Visible, then Thermal, to compare. Through the camera, lug B glows. Its joint has 2.5 times a good joint\\'s resistance. It carries the same current as A and C. So it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C.',\n      read: 'These are a breaker\\'s three outgoing lugs at 80 % load. To the eye they look alike. Through the camera, lug B glows. Its joint has 2.5 times a good joint\\'s resistance. It carries the same current as A and C. So it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C.',\n      still: full({}) },\n    { kind: 'typed', name: 'Four times the load', set: { load: 20, joint: 3 }, after: { load: 80 }, run: [0.1, 1.7], rdur: 1.7,\n      brk0: [{ kind: 'gapN' }], brk1: [{ kind: 'gapN' }],\n      ans: 'g80', alabel: 'Gap at 80 % load', unit: '°C', answer: gapAt({ load: 20, joint: 3 }) * Math.pow(80 / 20, 2), decimals: 0, want: '32 °C',\n      slips: [{ value: 8, hint: 'The current is 4 times bigger. Heat goes with its square.' },\n        { value: 2, hint: 'The bad joint\\'s extra heat grows with the load. Square the ratio.' }],\n      task: 'At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?',\n      hint: 'Heat goes with the square of the current.',\n      why: '80 % is 4 times 20 %. Heat goes roughly with the square of the current, so 4 × 4 = 16 times. The gap grows to about 2 × 16 = 32 °C.',\n      read: 'At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?' },\n    { show: true, name: 'Light loads', set: { load: 20, joint: 3 }, demo: { from: { load: 80 }, at: [0.6, 3.0], ctl: 'load' }, ctl: ['load'], outs: true, dur: 3.4,\n      brk: [{ kind: 'gapN' }],\n      text: 'Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only about a sixth of full-load heat, since 0.4 × 0.4 = 0.16. Drag the load and watch the gap grow with its square.',\n      read: 'Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only about a sixth of full-load heat, since 0.4 × 0.4 = 0.16. The gap grows with the square of the load.',\n      still: full({ load: 20, joint: 3 }) },\n    { kind: 'typed', name: 'Up to full load', set: { load: 40 }, rdur: 0.9,\n      brk0: [{ kind: 'gapN' }], brk1: [{ kind: 'gapN' }], note: () => 'at full load: about ' + gapAt({ load: 40 }) + ' × ' + FULL_RATIO + ' = ' + (gapAt({ load: 40 }) * FULL_RATIO) + NB + '°C', noteAt: 0.2,\n      ans: 'full', alabel: 'Gap at full load', unit: '°C', answer: gapAt({ load: 40 }) * FULL_RATIO, decimals: 1, want: '37.5 °C',\n      slips: [{ value: 15, hint: 'That scales with the load alone. Heat goes with its square: 2.5 × 2.5 = 6.25.' },\n        { value: 6, hint: 'Full load is 2.5 times the current. The gap grows.' }],\n      task: 'At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?',\n      hint: 'Find how many times the current grows, then square it.',\n      why: 'Full load is 100 ÷ 40 = 2.5 times the current. The heat grows about 2.5 × 2.5 = 6.25 times. So the gap reaches about 6 × 6.25 = 37.5 °C, well over 15 °C.',\n      read: 'At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?' },\n    { show: true, name: 'Like with like', set: {}, ctl: ['load', 'joint'], outs: false, dur: 3.0,\n      brk: [{ kind: 'gapN', at: 0.6 }, { kind: 'air', at: 1.4 }],\n      text: 'Judge a lug against similar lugs at the same load. A, B and C share the same current and air. So their normal heat cancels out. The gap shows the fault\\'s extra heat alone. B is 40 °C above the air. But 16 °C of that is heat every lug makes. One guide reads the gap like this. 1 to 3 °C: investigate. 4 to 15 °C: repair as time permits. Over 15 °C: repair at once. Other equipment can need very different limits. The maker\\'s limit always comes first.',\n      read: 'Judge a lug against similar lugs at the same load. A, B and C share the same current and air. So their normal heat cancels out. The gap shows the fault\\'s extra heat alone. B is 40 °C above the air. But 16 °C of that is heat every lug makes. One guide reads the gap like this. 1 to 3 °C: investigate. 4 to 15 °C: repair as time permits. Over 15 °C: repair at once. Other equipment can need very different limits. The maker\\'s limit always comes first.',\n      still: full({}) },\n    { kind: 'typed', name: 'Neighbours, not air', set: { load: 60, joint: 3 }, rdur: 1.1,\n      brk0: [], brk1: [{ kind: 'gapN', at: 0.1 }, { kind: 'air', at: 0.5 }],\n      ans: 'g60', alabel: 'B above A and C', unit: '°C', answer: gapAt({ load: 60, joint: 3 }), decimals: 0, want: '18 °C',\n      slips: [{ value: 27, hint: 'That is B above the air. Compare it with A and C, which carry the same current.' },\n        { value: 9, hint: 'That is A above the air. Take B minus A.' }],\n      task: 'At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?',\n      hint: 'Take B\\'s reading minus A\\'s.',\n      why: '57 − 39 = 18 °C. That is over 15 °C, so repair at once. B\\'s 27 °C above the air includes the 9 °C every lug makes at this load.',\n      read: 'At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?' },\n    { show: true, name: 'Bare copper', set: { surface: 'bare' }, demo: { from: { surface: 'painted' }, at: [0.8, 2.3], ctl: 'surface' }, ctl: ['surface'], outs: true, dur: 3.0,\n      brk: [{ kind: 'gapN' }], rings: true, camBand: true,\n      text: 'The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. *Emissivity* says how well a surface gives it off, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Below about 0.6, no camera can correct its reading reliably. Shiny bare copper is far below that. This picture gives it 0.1. It mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C. Pick Taped and B reads 70 °C again.',\n      read: 'The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. Emissivity says how well a surface gives it off, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Below about 0.6, no camera can correct its reading reliably. Shiny bare copper is far below that. This picture gives it 0.1. It mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C. With tape on, B reads 70 °C again.',\n      still: full({ surface: 'bare' }) },\n    { kind: 'pick', name: 'Bare beside taped', pic: 'card9', rdur: 0.8,\n      task: 'Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?',\n      opts: ['The bare lug is 14 °C cooler', 'Nothing reliable about the bare lug\\'s temperature', 'The taped lug has a bad joint'],\n      want: 'Nothing reliable about the bare lug\\'s temperature',\n      hint: 'Think about what shiny copper gives off.',\n      hints: { 'The bare lug is 14 °C cooler': 'Shiny copper mostly reflects the air around it. It reads near the air, whatever its temperature.',\n        'The taped lug has a bad joint': 'The bare reading cannot be compared with the taped one. Make the surfaces alike first.' },\n      why: 'Bare copper gives off little infrared, so it reads near its surroundings. Here both lugs are in fact at 46 °C. Tape the bare lug while the circuit is dead, then compare like with like.',\n      read: 'Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?' },\n    { show: true, name: 'Reflections and draughts', set: { surface: 'bare', trap: 'lamp', joint: 1 }, demo: { from: { trap: 'none' }, at: [0.6, 2.2], ctl: 'trap' }, ctl: ['trap', 'surface'], outs: true, dur: 3.0,\n      brk: [{ kind: 'gapN' }], rings: true, camBand: true, trapJoint: { draught: 2.5 },\n      text: 'Two more traps. A shiny lug reflects anything hot it faces. Here a work lamp at 100 °C faces lug A. All three joints are healthy, yet A reads 98 °C. Painted, A would read 50 °C. That is near its true 46 °C. Moving air is the other trap. A draught cools the hot spot itself. So it can hide a fault altogether.',\n      read: 'Two more traps. A shiny lug reflects anything hot it faces. Here a work lamp at 100 °C faces lug A. All three joints are healthy, yet A reads 98 °C. Painted, A would read 50 °C. That is near its true 46 °C. Moving air is the other trap. A draught cools the hot spot itself. So it can hide a fault altogether.',\n      still: full({ surface: 'bare', trap: 'lamp', joint: 1 }) },\n    { kind: 'pick', name: 'One cool phase', set: { trap: 'fuse', joint: 1 }, noCur: true, boxName: 'fused switch', rdur: 0.8,\n      task: 'At 80 % load in 30 °C air, two phases of a fused switch read 46 °C. The third reads 30 °C. What does the cool one suggest?',\n      opts: ['It may carry no current, as with a blown fuse', 'It is the healthiest phase', 'Nothing, as only hot spots matter'],\n      want: 'It may carry no current, as with a blown fuse',\n      hint: 'Ask why one phase makes no heat.',\n      hints: { 'It is the healthiest phase': 'The same load on all three should make the same heat. Why would one make none?',\n        'Nothing, as only hot spots matter': 'A gap either way is a clue. Ask why one phase makes no heat.' },\n      why: 'A phase with no current makes no I²R heat. So it sits at the air temperature. Check the fuse with the circuit dead and isolated.',\n      read: 'Two phases of a fused switch read 46 °C at 80 % load in 30 °C air. The third reads 30 °C. What does the cool one suggest?' },\n    { kind: 'typed', name: 'Still air', set: { trap: 'draught' }, after: { trap: 'none' }, run: [0.1, 1.7], rdur: 1.7,\n      brk0: [{ kind: 'gapN' }], brk1: [{ kind: 'gapN' }],\n      ans: 'still', alabel: 'Gap in still air', unit: '°C', answer: gapAt({ trap: 'draught' }) / SHARE, decimals: 0, want: '24 °C',\n      slips: [{ value: 6, hint: 'Still air lets the heat build back up. Double it, don\\'t halve it.' },\n        { value: 12, hint: 'That is the gap in the draught. Take the draught away.' }],\n      task: 'A fan blows across a board. Lug B reads 12 °C above its neighbours. In this picture the draught halves every rise. What would the gap be in still air?',\n      hint: 'The draught halves the gap. Undo that.',\n      why: 'The draught halves every rise, so it halves the gap too. In still air the gap is 12 × 2 = 24 °C. That is over 15 °C, so repair at once.',\n      read: 'A fan blows across a board. Lug B reads 12 °C above its neighbours. If the draught halves every rise, what would the gap be in still air?' },\n    { kind: 'pick', name: 'Light load, shiny lugs', set: { surface: 'bare', load: 20 }, after: { surface: 'taped', load: 80 }, run: [0.1, 1.8], rdur: 2.4,\n      brk0: [], brk1: [{ kind: 'gapN', at: 1.8 }],\n      task: 'A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?',\n      opts: ['The joints are healthy', 'One more look at the same load will settle it', 'Very little until the load is higher and the lugs are taped'],\n      want: 'Very little until the load is higher and the lugs are taped',\n      hint: 'Think about the load and the surface.',\n      hints: { 'The joints are healthy': 'At 20 % load a fault makes little heat. And bare copper reads near the air.',\n        'One more look at the same load will settle it': 'The same load and the same surface would fool the camera again.' },\n      why: 'Light load makes little heat. And bare copper reads near its surroundings. Here B\\'s joint is in fact 2.5 times a good one\\'s. Survey at 40 % load or more, through tape or paint fitted while the circuit is dead.',\n      read: 'A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?' },\n  ];\n  const FINISH = 'A thermal camera shows where heat is being made. Judge each joint against similar joints carrying the same load, not against the air. Then make sure the surface and its surroundings are not fooling the camera.';\n  const PICK = 'Tap one of the answers.';\n\n  // ---------- each step's state ----------\n  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let S = STEPS.map(blank);\n  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, phase = 'open';\n  let REC = null, latest = 0, earliest = Infinity, curC = null, tweenFrom = null;\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => stepper.get();\n  const viewCtl = K.choice({ id: 'view', label: 'Camera', options: [{ value: 'visible', label: 'Visible' }, { value: 'thermal', label: 'Thermal' }], value: 'thermal', into: '#c-view' });\n  const loadCtl = K.control({ id: 'load', label: 'Load', min: 0, max: 100, step: 20, value: 80, fmt: pct, into: '#c-load' });\n  const jointCtl = K.control({ id: 'joint', label: 'Lug B\\'s joint', min: 1, max: 4, step: 0.5, value: 2.5, fmt: fmtJ, into: '#c-joint' });\n  const surfCtl = K.choice({ id: 'surface', label: 'Surface', options: [{ value: 'painted', label: 'Painted' }, { value: 'taped', label: 'Taped' }, { value: 'bare', label: 'Bare copper' }], value: 'painted', into: '#c-surface' });\n  const trapCtl = K.choice({ id: 'trap', label: 'Trap', options: [{ value: 'none', label: 'None' }, { value: 'lamp', label: 'Lamp on A' }, { value: 'draught', label: 'Draught' }, { value: 'fuse', label: 'Fuse blown on C' }], value: 'none', into: '#c-trap' });\n  const CT = { view: viewCtl, load: loadCtl, joint: jointCtl, surface: surfCtl, trap: trapCtl };\n  const CTLS = Object.keys(CT);\n  const sig = () => CTLS.map((k) => CT[k].get()).join('|');\n  function setCtls(s) { CTLS.forEach((k) => CT[k].set(s[k], true)); lastSig = sig(); }\n\n  K.model((p) => { const j = judge(cont(p)); return { lugB: j.lugB, gap: j.gap, aboveAir: j.aboveAir }; });\n\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; startRun(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';\n        } else { st.res = null; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res !== 'right') st.tries += 1;\n    if (st.res === 'right') startRun(i);\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || (!solved(st) && st.tries === 0)) return;\n    st.why = !st.why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const i = at(), d = STEPS[i];\n    if (!d.show || finished) return;\n    applyOpen(i);\n    phase = 'open'; play(d.dur);\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; anim.pause(); T = Infinity;\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n  // What a screen opens with: its own settings, or where its demonstration starts.\n  function applyOpen(i) {\n    const d = STEPS[i], s = full(d.set);\n    setCtls(d.show && d.demo ? Object.assign({}, s, d.demo.from) : s);\n  }\n\n  // One animation plays each demonstration, the glide after Dan changes a setting, and the motion\n  // after an answer; with reduced motion (and while the self-test looks) everything opens finished.\n  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {\n    if (finished) return false;\n    T += dt;\n    const d = STEPS[at()];\n    if (phase === 'open' && d.show && d.demo) demoControls(d);\n    paint();\n    return T < motionEnd;\n  } });\n  // The demonstration moves its control too, so the readouts follow the picture.\n  function demoControls(d) {\n    const a = d.demo.at, k = d.demo.ctl, s = full(d.set), f = Object.assign({}, s, d.demo.from);\n    const v = k === 'load' ? Math.round(K.lerp(f.load, s.load, K.ease(K.clamp((T - a[0]) / (a[1] - a[0]), 0, 1))) / 20) * 20 : T >= a[0] ? s[k] : f[k];\n    if (CT[k].get() !== v) { CT[k].set(v, true); lastSig = sig(); K.refresh(); }\n  }\n  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });\n  function play(dur) {\n    const d = STEPS[at()];\n    if (REDUCE || testing()) {\n      T = Infinity; anim.pause();\n      if (phase === 'open' && d.show) setCtls(full(d.set));\n      paint(); return;\n    }\n    motionEnd = dur; T = 0; anim.play();\n  }\n  function startTween() {\n    tweenFrom = curC; phase = 'tween';\n    if (REDUCE || testing() || !tweenFrom) { T = Infinity; anim.pause(); return; }\n    motionEnd = TWEEN; T = 0; anim.play();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.getBoundingClientRect();\n    box.classList.add('enter');\n  }\n\n  // ---------- drawing ----------\n  const svg = el('scene'), art = el('art');\n  let into = null;\n  const add = (n) => (into || art).appendChild(n);\n  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }\n  function arr(t0, d) { d = d == null ? K.SOFT : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }\n  function part(a, rise, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, Math.min(1, a), rise); const keep = into; into = g; draw(); into = keep; }\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));\n  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx || 0 }));\n  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));\n  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));\n  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));\n  const widths = {};\n  function tw(s, cls) {\n    const k = cls + '|' + s;\n    if (widths[k]) return widths[k];\n    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, String(s)));\n    let w = 0;\n    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }\n    svg.removeChild(t);\n    if (w > 0) { widths[k] = w; return w; }\n    return String(s).length * 7.4;\n  }\n  // The camera's shade for a reading, one ink hue: faint at 30 °C, full ink at 100 °C, in either theme.\n  function heat(T0) {\n    const t = K.clamp((T0 - AIR) / (TOP - AIR), 0, 1);\n    return 'color-mix(in srgb, var(--k-ink) ' + (12 + 88 * t).toFixed(1) + '%, var(--k-panel))';\n  }\n  const XL = [100, 170, 240];\n  const XS = (T0) => 30 + (K.clamp(T0, AIR, TOP) - AIR) * 4;\n  const SURF = { painted: 'painted lugs', taped: 'taped lugs', bare: 'bare copper lugs' };\n  function mix(a, b, p) {\n    const o = {};\n    Object.keys(b).forEach((k) => { o[k] = typeof b[k] === 'number' ? K.lerp(a[k], b[k], p) : (p > 0 ? b[k] : a[k]); });\n    return o;\n  }\n\n  // One lug as the eye sees it: painted, wrapped in tape, or shiny copper.\n  function lugLook(x, y, w, h, surf) {\n    box(x - w / 2, y, w, h, 'lug ' + surf, 4);\n    if (surf === 'taped') for (let j = 0; j < 4; j++) ln(x - w / 2 + 2 + j * (w - 12) / 3, y + h - 2, x - w / 2 + 10 + j * (w - 12) / 3, y + 2, 'wrap');\n    if (surf === 'bare') ln(x - w / 2 + 6, y + 5, x + 2, y + 5, 'shine');\n    circ(x, y + h / 2, 6, 'bolt');\n  }\n\n  // The board and the camera's scale, in drawing state c.\n  function drawBoard(c, o) {\n    o = o || {};\n    const tr = trueT(c), rd = reads(c), R = rd.map((v) => Math.round(v)), th = c.th, plain = !!o.plain;\n    if (!plain) { REC.R = R; REC.T = tr; }\n    box(14, 4, 312, 148, 'board', 10);\n    box(60, 12, 220, 38, 'brkb', 6);\n    if (!plain) {\n      tx(70, 27, o.boxName || 'breaker', 'mu', 'start');\n      tx(70, 43, SURF[c.surf], 't', 'start');\n      part(c.fuse, 0, () => tx(272, 43, 'fuse blown', 'wt', 'end'));\n    }\n    XL.forEach((x, k) => {\n      box(x - 10, 82, 20, 32, 'cable', 3);\n      lugLook(x, 54, 40, 28, c.surf);\n      if (!plain) part(th, 0, () => add(K.svg('rect', { class: 'lug hot', x: x - 20, y: 54, width: 40, height: 28, rx: 4, style: 'fill:' + heat(rd[k]) })));\n    });\n    if (plain) return;\n    // a work lamp facing lug A\n    part(c.lamp, 0, () => {\n      pth('M22 60 H38 L52 54 V94 L38 88 H22 Z', 'lampb');\n      add(K.svg('line', { class: 'lampf', x1: 55, y1: 57, x2: 55, y2: 91, style: th >= 0.5 ? 'stroke:' + heat(LAMP) : '' }));\n      [62, 74, 86].forEach((y) => ln(61, y, 74, y, 'ray'));\n      tx(37, 108, 'lamp', 't'); tx(37, 122, '100' + NB + '°C', 't');\n    });\n    // a draught across the board\n    part(c.dk, 0, () => {\n      [94, 106].forEach((y) => { pth('M20 ' + y + ' q12 -5 24 0' + ' t24 0'.repeat(9), 'air'); pth('M268 ' + y + ' l-9 -5 v10 z', 'airh'); });\n      tx(322, 104, 'draught', 't', 'end');\n    });\n    // each lug's name, and its spot reading through the camera\n    XL.forEach((x, k) => {\n      if (th < 0.999) part(1 - th, 0, () => tx(x, 130, NAMES[k], 'tb'));\n      part(th, 0, () => tx(x, 130, NAMES[k] + ' ' + deg(R[k]), k === 1 ? 'tb' : 't'));\n    });\n    tx(170, 147, 'joint ' + fmtJ(c.joint), 'mu');\n    part(o.noCur || 0, 0, () => tx(240, 147, 'no current', 'wt'));\n\n    // the camera's scale\n    tx(30, 166, 'camera reading, °C', 'lab', 'start');\n    tx(310, 166, 'air 30' + NB + '°C', 'mu', 'end');\n    box(30, 196, 280, 12, 'ramp', 2);\n    for (let t = 30; t <= 100; t += 10) { ln(XS(t), 208, XS(t), 213, 'tk'); tx(XS(t), 227, String(t), 'mu'); }\n    part(th, 0, () => {\n      markers(R);\n      if (o.rings) rings(tr, rd);\n      brackets(o.brk || [], R);\n      if (o.note) part(o.note.a, 0, () => tx(30, 294, o.note.s, 't', 'start'));\n    });\n    const view = th >= 0.5 ? 'seen through the thermal camera. A reads ' + deg(R[0]) + ', B ' + deg(R[1]) + ' and C ' + deg(R[2]) + '.' : 'as the eye sees them, all three alike.';\n    REC.said = 'Three ' + SURF[c.surf] + ', A, B and C, on a ' + (o.boxName || 'breaker') + ' at ' + pct(c.load) + ' load in 30 °C air, ' + view +\n      ' Lug B\\'s joint is ' + fmtJ(c.joint) + ' a good one.' + (c.lamp >= 0.5 ? ' A work lamp at 100 °C faces lug A.' : '') +\n      (c.dk >= 0.5 ? ' A draught blows across the board.' : '') + (c.fuse >= 0.5 ? ' C\\'s fuse has blown.' : '');\n  }\n  // Each lug's reading marked on the scale; lugs reading alike share one mark.\n  function markers(R) {\n    const groups = [];\n    [0, 1, 2].forEach((k) => { const g = groups.filter((q) => q.v === R[k])[0]; if (g) g.k.push(k); else groups.push({ v: R[k], k: [k] }); });\n    groups.sort((p, q) => p.v - q.v);\n    let right = -Infinity;\n    groups.forEach((g) => {\n      const x = XS(g.v), s = g.k.map((k) => NAMES[k]).join(', '), w = tw(s, 'tb');\n      let lx = Math.max(x, right + 6 + w / 2);\n      lx = Math.min(lx, 336 - w / 2);\n      right = lx + w / 2;\n      pth('M' + r1(x) + ' 195 l-5 -7 h10 z', 'mk');\n      tx(lx, 183, s, 'tb');\n      if (g.v > TOP) pth('M313 196 l7 6 l-7 6 z', 'mk');\n    });\n  }\n  // Rings on the scale at each lug's true temperature, where the camera reads it wrongly.\n  function rings(tr, rd) {\n    const err = Math.max.apply(null, tr.map((t, k) => Math.abs(t - rd[k])));\n    part(K.clamp(err / 6, 0, 1), 0, () => {\n      const seen = [];\n      tr.forEach((t) => {\n        if (seen.some((s) => Math.abs(s - t) < 0.5)) return;\n        seen.push(t);\n        circ(XS(t), 202, 5, 'truth-b'); circ(XS(t), 202, 5, 'truth');\n      });\n      circ(36, 290, 5, 'truth'); tx(47, 294, 'true temperature', 't', 'start');\n    });\n  }\n  // Brackets under the scale: the gap between lugs, and A above the air.\n  function brackets(list, R) {\n    const lo = Math.min(R[0], R[1], R[2]), hi = Math.max(R[0], R[1], R[2]), items = [];\n    list.forEach((b) => {\n      if (b.kind === 'air') { if (R[0] > AIR) items.push({ x1: XS(AIR), x2: XS(R[0]), lines: [deg(R[0] - AIR), 'A above air'], a: b.a }); }\n      else if (hi > lo) items.push({ x1: XS(lo), x2: XS(hi), lines: b.kind === 'gapN' ? [deg(hi - lo), 'gap'] : ['gap'], a: b.a });\n      if (b.kind !== 'air' && hi > lo) REC.gapDrawn = b.kind === 'gapN' ? hi - lo : true;\n    });\n    items.sort((p, q) => (p.x1 + p.x2) - (q.x1 + q.x2));\n    let right = -Infinity;\n    items.forEach((it) => {\n      const w = Math.max.apply(null, it.lines.map((s, k) => tw(s, k ? 'mu' : 'tb')));\n      let cx = Math.max((it.x1 + it.x2) / 2, right + 10 + w / 2);\n      cx = K.clamp(cx, 4 + w / 2, 336 - w / 2);\n      right = cx + w / 2;\n      part(it.a == null ? 1 : it.a, 0, () => {\n        pth('M' + r1(it.x1) + ' 236 V242 H' + r1(it.x2) + ' V236', 'brk');\n        it.lines.forEach((s, k) => tx(cx, 259 + 16 * k, s, k ? 'mu' : 'tb'));\n      });\n    });\n  }\n\n  // The two cards a puzzle draws over the dimmed board.\n  function dimBoard() { box(30, 22, 280, 256, 'card', 12); }\n  function arrowRight(x0, x1, y, w) {\n    ln(x0, y, x1 - 9, y, 'cur');\n    pth('M' + x1 + ' ' + y + ' l-11 -6 v12 z', 'curh');\n  }\n  function drawCard1(d, st) {\n    const sv = solved(st), run = phase === 'run';\n    dimBoard();\n    tx(170, 52, 'One cable, the same resistance', 't');\n    tx(46, 106, 'before', 'mu', 'start');\n    box(104, 96, 190, 14, 'cable', 7);\n    arrowRight(124, 254, 82);\n    tx(186, 70, 'I', 'tb');\n    tx(46, 186, 'after', 'mu', 'start');\n    box(104, 176, 190, 14, 'cable', 7);\n    arrowRight(124, 278, 162);\n    tx(198, 150, '1.2' + NB + 'I', 'tb');\n    if (sv) part(run ? arr(0.2) : 1, 0, () => { tx(170, 228, 'copper loss rises', 't'); tx(170, 248, '1.2 × 1.2 = ' + d.answer + ' times', 'tb'); });\n    REC.said = 'A card over the board: one cable of the same resistance, carrying a current I before and 1.2 I after.' + (sv ? ' Its copper loss rises 1.2 × 1.2 = 1.44 times.' : '');\n  }\n  function drawCard9(d, st) {\n    const sv = solved(st), run = phase === 'run';\n    const T46 = trueT(cont(full({ joint: 1 })))[0], bare = Math.round(camera(T46, EM.bare, AIR)), taped = Math.round(camera(T46, EM.taped, AIR));\n    dimBoard();\n    tx(170, 52, 'Same current, same circuit', 't');\n    [[115, 'bare', 'bare copper', bare], [225, 'taped', 'taped', taped]].forEach((q) => {\n      box(q[0] - 11, 102, 22, 58, 'cable', 3);\n      lugLook(q[0], 72, 44, 30, q[1]);\n      tx(q[0], 184, q[2], 't');\n      tx(q[0], 204, 'reads ' + deg(q[3]), 'tb');\n    });\n    if (sv) part(run ? arr(0.2) : 1, 0, () => tx(170, 244, 'both really ' + deg(T46), 't'));\n    REC.card9 = [bare, taped, T46];\n    REC.said = 'A card over the board: a bare copper lug reading ' + deg(bare) + ' and a taped lug reading ' + deg(taped) + ' on the same current.' + (sv ? ' Both are really at ' + deg(T46) + '.' : '');\n  }\n\n  // The drawing state of a step now: a live screen follows its controls (or its demonstration or\n  // glide), a puzzle its own settings, moving to where it goes once answered.\n  function stateFor(i, st, over) {\n    const d = STEPS[i];\n    if (d.show) {\n      const target = over ? cont(full(Object.assign({}, d.set, over))) : cont(K.params());\n      if (phase === 'open' && d.demo) {\n        const a = d.demo.at;\n        reg(a[0], a[1]);\n        if (T === Infinity) return target;\n        const from = cont(full(Object.assign({}, d.set, d.demo.from)));\n        return mix(from, cont(full(d.set)), K.ease(K.clamp((T - a[0]) / (a[1] - a[0]), 0, 1)));\n      }\n      if (phase === 'tween' && tweenFrom) {\n        reg(0, TWEEN);\n        if (T === Infinity) return target;\n        return mix(tweenFrom, target, K.ease(K.clamp(T / TWEEN, 0, 1)));\n      }\n      return target;\n    }\n    const s0 = cont(full(d.set));\n    if (!solved(st) || !d.after) return s0;\n    const s1 = cont(full(Object.assign({}, d.set, d.after)));\n    if (phase === 'run') {\n      reg(d.run[0], d.run[1]);\n      if (T !== Infinity) return mix(s0, s1, K.ease(K.clamp((T - d.run[0]) / (d.run[1] - d.run[0]), 0, 1)));\n    }\n    return s1;\n  }\n  function optsFor(d, st) {\n    const sv = solved(st), o = { brk: [], rings: false, note: null, noCur: 0, boxName: d.boxName };\n    if (d.show) {\n      o.rings = !!d.rings;\n      (d.brk || []).forEach((b) => o.brk.push({ kind: b.kind, a: phase === 'open' && b.at != null ? arr(b.at) : 1 }));\n      return o;\n    }\n    const run = phase === 'run';\n    (sv ? d.brk1 || [] : d.brk0 || []).forEach((b) => o.brk.push({ kind: b.kind, a: sv && run && b.at != null ? arr(b.at) : 1 }));\n    if (sv && d.note) o.note = { s: d.note(), a: run ? arr(d.noteAt) : 1 };\n    if (sv && d.noCur) o.noCur = run ? arr(0.2) : 1;\n    return o;\n  }\n  // The picture for a step now; returns what it drew, for the checks.\n  function scene(i, st, over) {\n    const d = STEPS[i];\n    art.textContent = '';\n    into = null;\n    REC = { texts: [], R: null, T: null, said: '', gapDrawn: null, card9: null };\n    let tall = true;\n    if (d.pic === 'card1') drawCard1(d, st);\n    else if (d.pic === 'card9') drawCard9(d, st);\n    else {\n      const c = stateFor(i, st, over), op = optsFor(d, st);\n      if (!over) curC = c;\n      drawBoard(c, op);\n      // Room under the scale only while brackets, rings or a note can be drawn there.\n      tall = !!(op.brk.length || op.rings || op.note);\n    }\n    svg.setAttribute('viewBox', '0 0 340 ' + (tall ? 302 : 238));\n    svg.setAttribute('aria-label', REC.said);\n    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '));\n    return REC;\n  }\n  function paint() { scene(at(), S[at()]); }\n\n  // ---------- words: amber key terms, units kept with their numbers ----------\n  const UNIT_GAP = /(\\d) (°C|%|times)(?![A-Za-z])/g;\n  function write(node, s) {\n    node.textContent = '';\n    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {\n      if (!seg) return;\n      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }\n      const re = /\\*([^*]+)\\*/g;\n      let from = 0, mm;\n      while ((mm = re.exec(seg))) {\n        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));\n        node.appendChild(K.el('span', { class: 'term' }, mm[1]));\n        from = mm.index + mm[0].length;\n      }\n      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));\n    });\n  }\n  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;\n\n  write(el('finish'), FINISH);\n  K.update((p, out) => {\n    const i = Math.round(p.step), d = STEPS[i], st = S[i];\n    if (!anim.playing()) T = Infinity;\n    if (i !== lastStep) {\n      lastStep = i; enter('stepbox'); phase = 'open'; tweenFrom = null; applyOpen(i);\n      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }\n      K.refresh();\n      return;\n    }\n    if (sig() !== lastSig) {\n      // Dan changed a setting: the picture glides to it.\n      // On the traps screen a draught gets a poor joint at B to hide.\n      const jw = d.trapJoint ? (d.trapJoint[trapCtl.get()] || full(d.set).joint) : null;\n      const jumped = jw != null && +jointCtl.get() !== jw;\n      if (jumped) jointCtl.set(jw, true);\n      lastSig = sig();\n      if (d.show) startTween();\n      if (jumped) { K.refresh(); return; }\n    }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const sv = solved(st);\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    paint();\n    el('band').hidden = !d.outs || finished;\n    write(el('band'), (d.camBand ? 'By the camera\\'s readings, the hottest lug is ' : 'The hottest lug is ') + out.aboveAir + ' °C above the air. Gap band: ' + band(out.gap) + '.');\n    CTLS.forEach((k) => { el('c-' + k).hidden = !(d.ctl && d.ctl.indexOf(k) >= 0); });\n    el('ctl').hidden = !d.ctl || !d.ctl.length;\n    replayBtn.el.hidden = !d.show || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      b.setLabel(opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });\n    el('answers').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sv;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    write(fb, d.show ? '' : st.res === 'right' ? 'That\\'s it.' : st.res === 'shown' ? 'Here is the working.' :\n      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sv && st.tries === 0;\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sv);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const IX = (name) => STEPS.findIndex((d) => d.name === name);\n  const solvedSt = () => Object.assign(blank(), { res: 'right' });\n  const J = (s) => judge(cont(full(s))).R.join(',');\n  // A step drawn in the state given, settled: what it shows.\n  function drawn(i, st, over) {\n    const keepS = S[i], keepT = T, keepP = phase;\n    S[i] = st; T = Infinity; phase = 'free';\n    try { return scene(i, st, over || {}); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }\n  }\n\n  K.check('Heating is generally related to the square of the current: twice the load makes four times a good lug\\'s rise, and no load makes none', () => {\n    const rise = (L) => trueT(cont(full({ load: L })))[0] - AIR;\n    return near(rise(40) / rise(20), 4) && near(rise(80) / rise(40), 4) && near(rise(100), RISE) && rise(0) === 0;\n  }, { source: SRC_SQUARE });\n  K.check('At the opening setting A and C read 46 °C and B reads 70 °C, so B reads 70, the widest gap is 24 and the hottest lug is 40 °C above the air', () => {\n    const o = K.at({});\n    return J({}) === '46,70,46' && o.lugB === 70 && o.gap === 24 && o.aboveAir === 40;\n  });\n  K.check('Each puzzle\\'s readings come from the rule: 31, 33, 31 °C at 20 % with B at ×3, then 46, 78, 46 at 80 %; 34, 40, 34 at 40 %; 39, 57, 39 at 60 % with B at ×3', () =>\n    J({ load: 20, joint: 3 }) === '31,33,31' && J({ load: 80, joint: 3 }) === '46,78,46' && J({ load: 40 }) === '34,40,34' && J({ load: 60, joint: 3 }) === '39,57,39');\n  K.check('The traps read as the lesson says: bare 32, 34, 32 °C; a lamp on bare A 98 °C, painted 50 °C; a blown fuse 46, 46, 30; a draught 38, 50, 38; bare at 20 % all 30', () =>\n    J({ surface: 'bare' }) === '32,34,32' && J({ surface: 'taped' }) === '46,70,46' && J({ surface: 'bare', trap: 'lamp', joint: 1 }) === '98,32,32' &&\n    J({ trap: 'lamp', joint: 1 }) === '50,46,46' && J({ trap: 'fuse', joint: 1 }) === '46,46,30' && J({ trap: 'draught' }) === '38,50,38' && J({ surface: 'bare', load: 20 }) === '30,30,30');\n  K.check('With B\\'s joint at ×1 the three lugs read alike at every load, and at 0 % load all three sit at the air temperature', () =>\n    [0, 20, 40, 60, 80, 100].every((L) => { const R = judge(cont(full({ load: L, joint: 1 }))).R; return R[0] === R[1] && R[1] === R[2]; }) &&\n    [1, 2.5, 4].every((j) => J({ load: 0, joint: j }) === '30,30,30') && K.at({ load: 0 }).gap === 0);\n  K.check('Verify that the target system is operating at a minimum 40% of load: at 40 % a lug makes 0.16 of its full-load heat', () =>\n    near(Math.pow(40 / 100, 2), 0.16) && near(trueT(cont(full({ load: 40 })))[0] - AIR, 0.16 * RISE), { source: SRC_LOAD });\n  K.check('For similar components, 1 to 3 degrees Celsius is a possible deficiency, 4 to 15 probable, more than 15 major', () =>\n    band(0) === 'no difference' && band(1) === 'possible, investigate' && band(3) === 'possible, investigate' && band(4) === 'probable, repair as time permits' &&\n    band(15) === 'probable, repair as time permits' && band(16) === 'major, repair at once', { source: SRC_BANDS });\n  K.check('Below an emissivity of 0.6 the camera\\'s correction is not accurate: shiny bare copper at 0.1 reads near the air whether its joint is good or poor', () =>\n    [20, 40, 60, 80, 100].every((L) => [1, 2.5, 4].every((j) => {\n      const c = cont(full({ load: L, joint: j, surface: 'bare' })), t = trueT(c), r = reads(c), cp = cont(full({ load: L, joint: j }));\n      return r.every((v, k) => v - AIR <= 0.11 * (t[k] - AIR) + 1e-9) && reads(cp).every((v, k) => near(v, trueT(cp)[k], 1e-9));\n    })), { source: SRC_BARE });\n  K.check('Every typed answer is worked from the rule (1.2 × 1.2 = 1.44, 2 × 16 = 32, 6 × 6.25 = 37.5, 57 − 39 = 18, 12 × 2 = 24); each is accepted with or without its unit, and each slip is refused with its own hint', () =>\n    STEPS.every((d) => {\n      if (d.kind !== 'typed') return true;\n      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit };\n      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);\n      return d.want.indexOf(d.answer + ' ' + d.unit) === 0 && r.state === 'right' && u.state === 'right' &&\n        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });\n    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '1.44,32,37.5,18,24' &&\n    gapAt({ load: 80, joint: 3 }) === 32 && gapAt({}) === 24);\n  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>\n    STEPS.every((d, i) => {\n      if (d.kind !== 'typed') return true;\n      const a = drawn(i, blank()), b = drawn(i, solvedSt());\n      return !a.texts.some((t) => t.indexOf(d.want) >= 0) && b.texts.some((t) => t.indexOf(d.want) >= 0);\n    }));\n  K.check('The opening picture marks lug B hottest, with the gap bracketed on the scale; with B\\'s joint at ×1 there is no gap to bracket', () => {\n    const a = drawn(IX('Through the camera'), blank(), {}), b = drawn(IX('Through the camera'), blank(), { joint: 1 });\n    return a.R.join() === '46,70,46' && a.gapDrawn === 24 && a.texts.indexOf('24 °C') >= 0 && a.texts.indexOf('B 70 °C') >= 0 && b.gapDrawn === null;\n  });\n  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\\'s motion within 2.5 s', () => {\n    const keepT = T, keepP = phase;\n    const timed = (i, st, ph) => {\n      const keepS = S[i];\n      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;\n      try { scene(i, st, {}); } finally { S[i] = keepS; }\n      return { late: latest, early: earliest };\n    };\n    const ok = STEPS.every((d, i) => {\n      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }\n      const r = timed(i, solvedSt(), 'run');\n      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;\n    });\n    T = keepT; phase = keepP; paint();\n    return ok;\n  });\n\n  K.ready();\n</script>",
+  "title": "The board through the camera",
+  "brief": "The one thing you should see is lug B glowing hotter than A and C as you drag the load up, its gap growing fourfold for twice the load, because its joint's extra resistance makes extra I²R heat.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Heating is generally related to the square of the current: twice the load makes four times a good lug's rise, and no load makes none",
+     "ok": true,
+     "source": "https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf"
+    },
+    {
+     "label": "At the opening setting A and C read 46 °C and B reads 70 °C, so B reads 70, the widest gap is 24 and the hottest lug is 40 °C above the air",
+     "ok": true
+    },
+    {
+     "label": "Each puzzle's readings come from the rule: 31, 33, 31 °C at 20 % with B at ×3, then 46, 78, 46 at 80 %; 34, 40, 34 at 40 %; 39, 57, 39 at 60 % with B at ×3",
+     "ok": true
+    },
+    {
+     "label": "The traps read as the lesson says: bare 32, 34, 32 °C; a lamp on bare A 98 °C, painted 50 °C; a blown fuse 46, 46, 30; a draught 38, 50, 38; bare at 20 % all 30",
+     "ok": true
+    },
+    {
+     "label": "With B's joint at ×1 the three lugs read alike at every load, and at 0 % load all three sit at the air temperature",
+     "ok": true
+    },
+    {
+     "label": "Verify that the target system is operating at a minimum 40% of load: at 40 % a lug makes 0.16 of its full-load heat",
+     "ok": true,
+     "source": "https://www.fluke.com/en-us/learn/blog/thermal-imaging/preventive-maintenance"
+    },
+    {
+     "label": "For similar components, 1 to 3 degrees Celsius is a possible deficiency, 4 to 15 probable, more than 15 major",
+     "ok": true,
+     "source": "https://mdeg.us/blog/thermal-imaging-predictive-maintenance"
+    },
+    {
+     "label": "Below an emissivity of 0.6 the camera's correction is not accurate: shiny bare copper at 0.1 reads near the air whether its joint is good or poor",
+     "ok": true,
+     "source": "https://www.fluke.com/en/learn/blog/thermal-imaging/fixing-thermography-reflectivity"
+    },
+    {
+     "label": "Every typed answer is worked from the rule (1.2 × 1.2 = 1.44, 2 × 16 = 32, 6 × 6.25 = 37.5, 57 − 39 = 18, 12 × 2 = 24); each is accepted with or without its unit, and each slip is refused with its own hint",
+     "ok": true
+    },
+    {
+     "label": "Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it",
+     "ok": true
+    },
+    {
+     "label": "The opening picture marks lug B hottest, with the gap bracketed on the scale; with B's joint at ×1 there is no gap to bracket",
+     "ok": true
+    },
+    {
+     "label": "Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "view",
+    "load",
+    "joint",
+    "surface",
+    "trap"
+   ],
+   "readouts": [],
+   "outputs": [
+    "lugB",
+    "gap",
+    "aboveAir"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 12,
+     "step": 1,
+     "steps": [
+      "Copper loss",
+      "Through the camera",
+      "Four times the load",
+      "Light loads",
+      "Up to full load",
+      "Like with like",
+      "Neighbours, not air",
+      "Bare copper",
+      "Bare beside taped",
+      "Reflections and draughts",
+      "One cool phase",
+      "Still air",
+      "Light load, shiny lugs"
+     ],
+     "value": 0
+    },
+    {
+     "id": "view",
+     "kind": "choice",
+     "label": "Camera",
+     "options": [
+      "visible",
+      "thermal"
+     ],
+     "labels": [
+      "Visible",
+      "Thermal"
+     ],
+     "value": "thermal",
+     "index": 1,
+     "shown": false
+    },
+    {
+     "id": "load",
+     "kind": "control",
+     "label": "Load",
+     "min": 0,
+     "max": 100,
+     "step": 20,
+     "log": false,
+     "value": 80,
+     "shown": false
+    },
+    {
+     "id": "joint",
+     "kind": "control",
+     "label": "Lug B's joint",
+     "min": 1,
+     "max": 4,
+     "step": 0.5,
+     "log": false,
+     "value": 2.5,
+     "shown": false
+    },
+    {
+     "id": "surface",
+     "kind": "choice",
+     "label": "Surface",
+     "options": [
+      "painted",
+      "taped",
+      "bare"
+     ],
+     "labels": [
+      "Painted",
+      "Taped",
+      "Bare copper"
+     ],
+     "value": "painted",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "trap",
+     "kind": "choice",
+     "label": "Trap",
+     "options": [
+      "none",
+      "lamp",
+      "draught",
+      "fuse"
+     ],
+     "labels": [
+      "None",
+      "Lamp on A",
+      "Draught",
+      "Fuse blown on C"
+     ],
+     "value": "none",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "Demonstration"
+   ],
+   "answers": [
+    {
+     "id": "a-loss",
+     "answer": 1.44,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-g80",
+     "answer": 32,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-full",
+     "answer": 37.5,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-g60",
+     "answer": 18,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-still",
+     "answer": 24,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T15:56:07.416Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "The 6 °C to 37.5 °C extrapolation is stated as exact, but the source says heating is only \"generally\" related to I²; a bad joint`s resistance rises as it heats and cooling is not strictly proportional, so the scaled gap is an estimate."
+   },
+   {
+    "path": "practice.text",
+    "problem": "A thermal camera cannot see through an ordinary glass viewing pane, so \"an inspection window\" must be an infrared window; and the I² rule of thumb and the 50 °C full-load extrapolation are estimates, so they need \"roughly\" to match the hedged explanation."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

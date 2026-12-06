@@ -1,0 +1,592 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T15:56:07.416Z",
+ "startedAt": "2026-12-06T15:56:07.416Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i6",
+  "format": "steps",
+  "title": "The other tests: which fault each one sees",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the IR tile stay grey while the Surge tile lights and its traces part when you drag a turn-to-turn short into the winding. IR’s path runs to earth, not between turns.",
+   "title": "Which test sees the fault",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "seen",
+     "label": "Tests that see it",
+     "unit": "of 7",
+     "decimals": 0
+    },
+    {
+     "id": "worst",
+     "label": "Worst phase off average",
+     "unit": "%",
+     "decimals": 1
+    }
+   ],
+   "whatAmILookingAt": "One card shows which test sees the fault. Two machines are drawn open, side by side. On a phone they stack. On the left is a motor's stator. Its three-phase winding sits in the slots, with its leads running to a terminal box. A cage rotor sits inside. On the right is an oil-filled transformer. Its core and windings sit in a tank of oil.\n\nBelow them sits a tray of six defects: Loose lead joint, Turn-to-turn short, Void in slot insulation, Damp winding, Broken rotor bar and Hot spot in the oil. Drag one onto its machine, or tap it. It drops into its place, drawn in red. The lead joint sits in the terminal box. The turn short joins two turns in a slot. The void sits in the slot wall. The damp spreads across the winding. The broken bar sits in the cage. The hot spot sits in the transformer's winding, under the oil. One defect is in at a time. A new one replaces the last.\n\nUnder the machines is a row of seven test tiles: IR and PI, Winding resistance, Surge, Partial discharge, Motor current, Thermal and Oil gas. Each tile has four looks. Lit in ink, it can see the defect. Outlined, it may hint at it. Dashed, it must wait for another test first. Grey, the defect is off its path. Each tile carries one line saying why. A lit tile opens its trace beneath the row. Tap another lit tile to switch. Two readouts sit beside the row. Tests that see it counts the lit tiles, out of 7. Worst phase off average shows a % while the winding resistance trace is open. Otherwise it shows –.\n\nThe rule. Each test measures along one path. IR and PI drive DC from all the copper to the frame. They see anything that lowers the resistance to earth, such as damp. Winding resistance drives current end to end through each phase, four-wire, and compares the phases. It sees extra resistance in a phase's copper, joints and leads. Worst phase off average takes the largest gap between a phase and the average. It is that gap ÷ average × 100. Surge sends a short, steep pulse into a phase. The winding's inductance shares its voltage across the turns. The ringing is compared with another phase's. It sees shorts between turns, coils or phases. Partial discharge picks up small sparks in voids, between layers or across surfaces. Motor current reads one phase's current with the motor running loaded. Thermal sees heat on surfaces in view, under load. Oil gas measures gases dissolved in a transformer's oil, as a trend.\n\nThe tiles. Damp winding: IR and PI lit, and Surge dashed, reading Not until IR and PI pass. Loose lead joint: Winding resistance and Thermal lit. Motor current outlined, since a bad joint can unbalance the phase currents a little. Turn-to-turn short: Surge lit. Winding resistance outlined, since one turn among many moves it only a little. Motor current outlined, since running current analysis can flag stator faults. IR and PI grey, since all the turns sit at one voltage on that test. Void in slot insulation: Partial discharge lit, and IR and PI grey, since the sound insulation round the void still blocks the leakage. Broken rotor bar: Motor current lit, and the stator tests grey. Hot spot in the oil: Oil gas lit. IR and PI grey, since oil reads a PI near 1 anyway. Motor current reads Motors only. On motor defects, Oil gas reads No oil in this motor. Every other tile is grey.\n\nThe traces. IR and PI: five yearly corrected readings falling. Winding resistance: three bars, 1.200, 1.204 and 1.260 Ω, a dashed line at their average, 1.221 Ω, and a teal band 2 % either side. The high bar stands outside it in red. Thermal: the three leads in the terminal box under load, one glowing. Surge: two ringing waves against time, a good phase and the faulty one, which rings faster, so they part. Partial discharge: one cycle of the voltage, with short spikes as it climbs towards each peak. Motor current: the broken bar's spectrum at full load, slip 0.02. It has a main peak at 50 Hz. Sidebands sit 2 × 0.02 × 50 = 2 Hz either side, at 48 and 52 Hz. Oil gas: five yearly samples, a gentle rise for four years, then a steep one. After a puzzle is answered, one line under the tiles says what is happening, cause then effect. On a screen that only shows, the line appears once you put in a different defect, and it speaks for that defect.\n\nScreen 1, do, a typed answer. The card dims to a circuit: a meter, two test leads and one motor phase. \"Start with a low resistance. A motor phase is 1.200 Ω. You measure it two-wire, through two leads of 0.05 Ω each. What does the meter read?\" Answer: 1.300 Ω. Slips: 1.25, hint \"Both leads carry the current, so both add.\"; 1.2, hint \"That is the winding alone. Two-wire, the leads add to it.\" Why: \"The meter's current runs through both leads and the winding, so it reads all three. 1.200 + 0.05 + 0.05 = 1.300 Ω. The leads add more than 8 % here. Real leads and clip contacts add an unknown amount. It changes each time you reconnect, and it is bigger than the gaps you are hunting. Four wires keep them out. Two carry the current. Two sense the voltage right at the winding.\" Once answered, the circuit redraws four-wire.\n\nScreen 2, show. A damp winding is in the motor. The words: \"Here a motor and an oil-filled transformer are drawn open. Below sit a tray of defects and seven test tiles. A damp winding is in the motor. The IR and PI tile lights, because damp lowers the insulation's resistance to earth. The Surge tile waits for IR and PI to pass. Each test measures along one path through the machine. It sees faults on that path. A fault off its path can slip past it. Tap any defect to try it, or a lit tile to see its trace.\" Read: the same words, ending \"Each defect can be tried in turn, and each lit tile has its own trace.\" Still: damp winding in.\n\nScreen 3, show. A loose lead joint is in, and the Winding resistance trace is open. The words: \"Now a lead joint works loose. Winding resistance balance compares the phases, each measured four-wire. The joint adds resistance to one phase. The phases read 1.200, 1.204 and 1.260 Ω, so the worst sits 3.2 % above their average of 1.221 Ω. A common limit is 2 % for random windings and 1 % for form-wound coils. Random windings are round wire laid in loosely, as in most low-voltage motors. Form-wound coils are shaped before fitting, as in large, higher-voltage machines. Under load, a camera sees the joint's heat too.\" Still: loose lead joint in, resistance trace open.\n\nScreen 4, do, a typed answer. A loose lead joint is in. The bars read 1.200, 1.212 and 1.236 Ω, with no limit band, and Worst phase off average shows ? until checked. \"A random-wound motor's phases read 1.200, 1.212 and 1.236 Ω. Their average is 1.216 Ω. How far from the average is the worst phase, in %, to one decimal place?\" Answer: 1.6 %. Slips: 3.0, hint \"Measure from the average, not from the lowest phase.\"; 0.020, hint \"That is the gap in ohms. Divide it by the average.\"; 1.3, hint \"That is the low phase. The high one sits further out.\" Why: \"The worst phase is 1.236 − 1.216 = 0.020 Ω above the average. 0.020 ÷ 1.216 = 0.0164, or 1.6 %.\" Still: as set, answered.\n\nScreen 5, do. The same bars. The 2 % band appears once it is checked. \"The worst phase sits 1.6 % from the average. What do you make of it?\" Choices: \"It is inside the 2 % limit for a random winding\" (right); \"It fails, because 1.6 % is more than 1 %\"; \"Correct each phase to 40 °C before comparing\".\n\nScreen 6, show. A turn-to-turn short is in, and the Surge trace is open. The words: \"Now two turns short together. The IR and PI tile stays grey. An insulation test drives DC from the copper to the frame. All the turns are joined through the copper, so they sit at one voltage. The insulation between them has no voltage across it. A surge tester sends a short, steep pulse instead. The winding's inductance shares its voltage across the turns. A shorted turn makes its phase ring faster. Set beside a good phase's trace, the two traces part. That is a surge comparison.\" Still: turn short in, surge trace open.\n\nScreen 7, do. The card dims to the IR and PI tile, reading 2 GΩ and PI 3. \"A 440 V pump motor reads 2 GΩ to earth with a PI of 3. A colleague says the winding is sound. What can you say?\" Choices: \"Its insulation to earth is good, but a turn short could still hide\" (right); \"It is sound, since IR and PI rule out every winding fault\"; \"It is suspect, since a PI of 3 is too high\". Once answered, a turn short appears and the Surge tile lights.\n\nScreen 8, do. A damp winding is in. The Surge tile shows only ? until it is checked. \"A motor has been laid up in a damp space, and you also suspect a turn short. In what order do you test?\" Choices: \"Insulation resistance and PI first, then surge\" (right); \"Surge first, because it finds the turn short\"; \"Surge alone, since IR cannot see turn shorts\".\n\nScreen 9, show. A void in slot insulation is in, and the Partial discharge trace is open. The words: \"Now a small void sits in the slot insulation. The gas in it breaks down more easily than the solid around it. Small sparks jump across it where the field is stronger than the gas can stand. That is partial discharge. The trace shows them as spikes as the voltage climbs to each peak. Each spark erodes the insulation a little. IR and PI stay grey, because the sound insulation round the void still blocks leakage to earth. This matters mainly in machines of a few kilovolts and up.\" Still: void in, partial discharge trace open.\n\nScreen 10, do. The card dims to the motor's slot, with a void drawn in it. \"A high-voltage motor has a small void in its slot insulation. Which test is built to find it?\" Choices: \"Partial discharge\" (right); \"Insulation resistance\"; \"Winding resistance balance\".\n\nScreen 11, show. A hot spot in the oil is in, and the Oil gas trace is open. The words: \"Now a hot spot forms inside an oil-filled transformer. Heat breaks a little of the oil and paper down into gases. The gases dissolve in the oil. A sample of the oil shows how much of each gas there is. That is dissolved gas analysis. Some gas comes from normal ageing. So the trend tells you more than one sample. Here the gas rose gently for four years, then steeply. The fault shows in that change of pace.\" Still: hot spot in, oil gas trace open.\n\nScreen 12, do. The oil gas trace shows its last two samples. \"Two yearly oil samples from one transformer both show some gas. Which of these helps decide whether to worry?\" Choices: \"How fast the gas is building, against normal ageing\" (right); \"Any gas at all, since gas means a fault\"; \"The PI, since it should read 2.0 or more\".\n\nScreen 13, do. The card dims to three lit-up results: IR and PI good, phases within 0.5 %, surge traces together. \"A motor passes IR and PI, its phases sit within 0.5 % of the average, and its surge traces sit together. Which fault could it still have?\" Choices: \"A broken rotor bar\" (right); \"A turn-to-turn short\"; \"A loose lead joint\". Once answered, a broken rotor bar drops in and the Motor current tile lights.\n\nScreen 14, do, a typed answer. A loose lead joint is in. The bars read 0.400, 0.402 and 0.410 Ω, with a teal band 1 % either side of the average, and Worst phase off average shows ? until checked. \"A form-wound motor's phases read 0.400, 0.402 and 0.410 Ω. Their average is 0.404 Ω. How far from the average is the worst phase, in %, to one decimal place?\" Answer: 1.5 %. Slips: 2.5, hint \"Measure from the average, not from the lowest phase.\"; 0.006, hint \"That is the gap in ohms. Divide it by the average.\"; 1.0, hint \"That is the low phase. The high one sits further out.\" Why: \"0.410 − 0.404 = 0.006 Ω. 0.006 ÷ 0.404 = 0.0149, or 1.5 %. That is outside the 1 % limit for form-wound coils. So look for a high-resistance joint in that phase or its leads.\" Still: as set, answered.\n\nEach show screen reads its words aloud, and each puzzle its question. Some screens show an idea and the rest ask you to try it.",
+   "ignores": "The tiles make each test look all or nothing. Real tests overlap at the edges, and a fault that grows spreads to other paths. A turn short that runs on soon heats the whole winding. Then a camera or a temperature sensor may see it, with little warning left. The hot spot's cause is left open. If it were a bad joint inside the transformer, a winding resistance test could find it too. Partial discharge matters most in machines and cables of a few kilovolts and more. It is drawn in this motor to keep the cutaways few. Vibration is left off the tiles. Yet a broken bar can bow a rotor and show at 1×. The traces are sketches, except the resistances. On a motor with only three leads, you measure lead to lead, two phases at a time. A high phase still shows. How each instrument works, its test voltages and how to use it safely are left out.",
+   "numbers": [
+    {
+     "label": "Screen, 1 to 14 (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Test tiles in the row",
+     "value": 7,
+     "kind": "assumed"
+    },
+    {
+     "label": "Defects in the tray",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Motor phase in the recall, ohms",
+     "value": 1.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Each test lead in the recall, ohms",
+     "value": 0.05,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-wire reading, 1.200 + 0.05 + 0.05, ohms",
+     "value": 1.3,
+     "kind": "computed"
+    },
+    {
+     "label": "One lead only, a slip, ohms",
+     "value": 1.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Leads added to the winding, more than, %",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Phases with a loose joint, lowest, ohms",
+     "value": 1.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Phases with a loose joint, middle, ohms",
+     "value": 1.204,
+     "kind": "assumed"
+    },
+    {
+     "label": "Phases with a loose joint, high, ohms",
+     "value": 1.26,
+     "kind": "assumed"
+    },
+    {
+     "label": "Their average, ohms",
+     "value": 1.221,
+     "kind": "computed"
+    },
+    {
+     "label": "Worst phase above that average, %",
+     "value": 3.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Unbalance limit, random windings, % from average",
+     "value": 2,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Unbalance limit, form-wound coils, % from average",
+     "value": 1,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Random-wound puzzle, middle phase, ohms",
+     "value": 1.212,
+     "kind": "assumed"
+    },
+    {
+     "label": "Random-wound puzzle, high phase, ohms",
+     "value": 1.236,
+     "kind": "assumed"
+    },
+    {
+     "label": "Random-wound puzzle, average, ohms",
+     "value": 1.216,
+     "kind": "computed"
+    },
+    {
+     "label": "Random-wound puzzle, worst gap, ohms",
+     "value": 0.02,
+     "kind": "computed"
+    },
+    {
+     "label": "Random-wound puzzle, worst gap as a fraction",
+     "value": 0.0164,
+     "kind": "computed"
+    },
+    {
+     "label": "Random-wound puzzle, worst phase off average, %",
+     "value": 1.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Random-wound puzzle, high phase from lowest, a slip, %",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Random-wound puzzle, low phase off average, a slip, %",
+     "value": 1.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Base temperature in the hint, from the winding logbook, degrees C",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Pump motor supply, V",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Insulation resistance in the example, gigaohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "PI in the example",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "PI pointing to good insulation, or higher",
+     "value": 2,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Phases within, in the mixed puzzle, %",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Form-wound puzzle, lowest phase, ohms",
+     "value": 0.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Form-wound puzzle, middle phase, ohms",
+     "value": 0.402,
+     "kind": "assumed"
+    },
+    {
+     "label": "Form-wound puzzle, high phase, ohms",
+     "value": 0.41,
+     "kind": "assumed"
+    },
+    {
+     "label": "Form-wound puzzle, average, ohms",
+     "value": 0.404,
+     "kind": "computed"
+    },
+    {
+     "label": "Form-wound puzzle, worst gap, ohms",
+     "value": 0.006,
+     "kind": "computed"
+    },
+    {
+     "label": "Form-wound puzzle, worst gap as a fraction",
+     "value": 0.0149,
+     "kind": "computed"
+    },
+    {
+     "label": "Form-wound puzzle, worst phase off average, %",
+     "value": 1.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Form-wound puzzle, high phase from lowest, a slip, %",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Form-wound puzzle, low phase off average, a slip, %",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Yearly readings or samples in a trend trace",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Years of gentle gas rise in the sketch",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Supply frequency in the motor current trace, Hz",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Lower sideband at full load, from the broken bar, Hz",
+     "value": 48,
+     "kind": "computed"
+    },
+    {
+     "label": "Upper sideband at full load, from the broken bar, Hz",
+     "value": 52,
+     "kind": "computed"
+    },
+    {
+     "label": "PI of oil-filled equipment, near",
+     "value": 1,
+     "kind": "constant"
+    },
+    {
+     "label": "Vibration line for a bowed rotor, times running speed",
+     "value": 1,
+     "kind": "constant"
+    },
+    {
+     "label": "Full-load slip in the motor current trace",
+     "value": 0.02,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Every test works along one path through the machine. It sends its stress or its measurement down that path. It sees the faults on that path. A fault off the path can slip past it. So a pass clears only the path that test measured. Match the test to the fault you are hunting. Or run several and read them together.\n\nStart with the insulation resistance test you know. It drives DC from the copper to the frame. Every turn is joined to every other through the copper. So they all sit at the test voltage together. The insulation between two turns has no voltage across it. So a short between two turns passes the test.\n\nA surge tester works another way. It sends a short, steep pulse into one phase and records how it rings. The winding's inductance fights the fast change. So the pulse's voltage is shared out across the turns. Now each turn's insulation is stressed. A shorted turn lowers the phase's inductance. So that phase rings faster than a good one, and the two traces part. Comparing phases this way is a [[surge comparison]]. It can find shorts between turns, between coils or between phases.\n\nSurge testing comes after IR and PI. The winding must first pass IR, and PI where that applies.[^1] Once the insulation to earth is proved, the surge result reads as a test of the turns.\n\nOther tests follow paths of their own. Winding resistance balance measures each phase's copper end to end, four-wire. Then it compares the phases. That finds high-resistance joints in the winding and its leads. The phases sit at nearly one temperature. So they compare without correction. A common limit is 2 % from the average for random windings and 1 % for form-wound coils.[^2] Random windings are round wire laid in loosely, as in most low-voltage motors. Form-wound coils are shaped in orderly layers before fitting, as in large, higher-voltage machines.[^3]\n\n[[Partial discharge]] is a small spark inside the insulation. It jumps in a void, between layers, or across a surface. It happens where the local field is stronger than the gas in the defect can stand. Each spark erodes the insulation a little, so the defect can grow. A small void barely changes the leakage to earth. So an IR test usually misses it.\n\nAn oil-filled transformer has a test of its own. Overheating or sparking breaks the oil and paper down into gases. The gases dissolve in the oil. Measuring them from a sample is [[dissolved gas analysis]]. Some gas comes from normal ageing. So a key question is whether it is building faster than normal. Like a winding's insulation readings, it is read as a trend.\n\nThe picture is a teaching model. Real tests overlap a little at the edges. A fault that grows spreads to other paths. **Each test sees the faults on its own path, so a winding that passes IR and PI can still fail a surge comparison.**"
+  },
+  "analogy": {
+   "text": "Think of initial verification on a new circuit. A ring with a loose joint in it can pass insulation resistance. So can a circuit with its polarity crossed. Continuity and polarity tests catch those. Each test proves its own thing, so you run the set. Machine tests work the same way. A winding can pass IR and still hide a short between turns. A surge comparison is the test that stresses it.",
+   "breaks": "Those tests prove a new installation against fixed limits, once. Most machine readings are trended over years, because these faults grow. Machine tests also overlap less neatly. One fault can hint on more than one tile."
+  },
+  "practice": {
+   "text": "- Safety first. Do insulation, winding resistance and surge tests on a machine that is isolated, locked off and proved dead. A winding holds charge after an insulation or surge test. Discharge it before you touch the leads. Motor current and thermal checks happen on running plant. Take them only under your site's safe system of work.\n- Name the fault you suspect. Pick the test whose path runs through it.\n- Run insulation resistance and PI first. Surge test only a winding that has passed IR, and PI where it applies.\n- For winding resistance, measure every phase four-wire. Find the average. Then work out each phase's distance from it in %.\n- Record each result with the conditions it was taken in. Next time, compare it with the machine's own history.\n\n**Which test for which fault:**\n- Damp or dirty winding: insulation resistance and PI.\n- Loose or high-resistance joint: winding resistance balance, and a camera under load.\n- Short between turns, coils or phases: surge comparison.\n- Voids and surface sparking in higher-voltage insulation: partial discharge.\n- Broken rotor bar: motor current analysis, with the motor loaded.\n- Overheating or sparking inside an oil-filled transformer: dissolved gas analysis.\n- A main battery cell wearing out: trend each cell's impedance against its own first reading, then prove it with a capacity test.\n\n**Rules of thumb:** A pass clears only the path that test measures. Read oil gas as a rate, not just as one number.\n\n**Worked example:** A 440 V random-wound pump motor has started running warm. IR reads 2 GΩ with a PI of 3. That PI is well above the 2.0 that points to good insulation.[^4] So the insulation to earth is good. Its phases read 1.200, 1.212 and 1.236 Ω. Their average is 1.216 Ω. The worst phase sits 0.020 Ω above it. That is 1.6 %. It is inside the 2 % limit for a random winding. So no joint stands out. Neither test stresses the insulation between turns. So a good next test is a surge comparison.\n\n**Common mistakes**\n- Calling a winding sound because it passed IR and PI.\n- Surge testing before IR and PI have passed.\n- Measuring winding resistance two-wire. The leads and clip contacts add an unknown amount that changes each time you reconnect. It is bigger than the gaps you are looking for.\n- Working a phase's difference from the lowest phase instead of the average.\n- Judging form-wound coils against the 2 % limit for random windings.\n- Treating any gas in transformer oil as a fault, or one sample as a trend."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "sources": [
+   {
+    "n": 1,
+    "title": "How to field test 3-phase squirrel cage motors - Plant Engineering",
+    "url": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors",
+    "quote": "Perform the surge test only if the winding has an acceptable IR value and, if applicable, an acceptable PI value."
+   },
+   {
+    "n": 2,
+    "title": "How to field test 3-phase squirrel cage motors - Plant Engineering",
+    "url": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors",
+    "quote": "Per CSA C392 and ANSI/EASA AR100, the resistance unbalance limit for random windings should be 2% from the average, and 1% from the average for form coil windings."
+   },
+   {
+    "n": 3,
+    "title": "Model Repair Specifications for Low Voltage Induction Motors",
+    "url": "http://www1.eere.energy.gov/manufacturing/tech_assistance/pdfs/repair_specs_motors.pdf",
+    "quote": "Winding method in which preformed coils are wound in orderly layers of rectangular cross-section wire. This is most common in medium and high voltage machines over 500 HP."
+   },
+   {
+    "n": 4,
+    "title": "Q and A: Insulation resistance testing | Megger",
+    "url": "https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing",
+    "quote": "the ratio of the resistance measured after 10 minutes to the resistance measured after one minute. This ratio is the polarisation index. If the insulation is in good condition, the PI will be 2.0 or higher."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: concept -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { position: relative; }\n  .pz, .lead, .caption { max-width: 34rem; }\n  .pz > * + *, #stepbox > * + *, #live > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .nw { white-space: nowrap; }\n  .fig { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }\n  /* The two machines: side by side on a laptop, stacked on a phone. */\n  .machines { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 10px 14px; justify-items: center; }\n  .machines svg { display: block; width: 100%; max-width: 16rem; }\n  svg .core { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; fill-rule: evenodd; }\n  svg .cu { fill: var(--k-cat2); fill-opacity: .4; stroke: var(--k-cat2); stroke-width: 1.2; }\n  svg .rotor { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }\n  svg .rbar { fill: var(--k-muted); }\n  svg .shaft { fill: var(--k-strong); }\n  svg .tbox { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }\n  svg .stud { fill: var(--k-strong); stroke: var(--k-ink); stroke-width: 1; }\n  svg .lead { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }\n  svg .leader { stroke: var(--k-muted); stroke-width: 1.1; }\n  svg .tank { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.6; }\n  svg .oilf { fill: var(--k-fill2); fill-opacity: .45; }\n  svg .oilline { stroke: var(--k-amber-line); stroke-width: 1.2; }\n  svg .bush { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }\n  svg .wring { fill: none; stroke: var(--k-warn); stroke-width: 2; }\n  svg .wfill { fill: var(--k-warn); }\n  svg .wline { fill: none; stroke: var(--k-warn); stroke-width: 2.4; stroke-linecap: round; }\n  svg .halo { fill: var(--k-warn); fill-opacity: .2; }\n  svg .dampband { fill: var(--k-warn); fill-opacity: .16; fill-rule: evenodd; }\n  svg .t { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  svg .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  svg .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  svg .lab { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }\n  svg .wt { font: 700 13px var(--k-font); fill: var(--k-warn); }\n  svg .axis { fill: none; stroke: var(--k-strong); stroke-width: 1.4; }\n  svg .zero { stroke: var(--k-line); stroke-width: 1.2; }\n  svg .tline { stroke: var(--k-accent2); stroke-width: 2; stroke-linecap: round; }\n  svg .dot { fill: var(--k-accent2); }\n  svg .bar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.4; }\n  svg .bar.out { fill: var(--k-warn); fill-opacity: .22; stroke: var(--k-warn); }\n  svg .band { fill: var(--k-accent); fill-opacity: .16; }\n  svg .avg { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 5 4; }\n  svg .wgood { fill: none; stroke: var(--k-accent2); stroke-width: 2; stroke-linejoin: round; }\n  svg .wbad { fill: none; stroke: var(--k-warn); stroke-width: 2; stroke-linejoin: round; }\n  svg .vline { fill: none; stroke: var(--k-muted); stroke-width: 1.6; }\n  svg .spike { stroke: var(--k-warn); stroke-width: 2; stroke-linecap: round; }\n  svg .spec { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.6; stroke-linejoin: round; }\n  svg .card { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }\n  svg .meter { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }\n  svg .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }\n  svg .wire { fill: none; stroke: var(--k-muted); stroke-width: 3; stroke-linejoin: round; }\n  svg .sense { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-linejoin: round; }\n  svg .coil { fill: none; stroke: var(--k-cat2); stroke-width: 2.6; }\n  svg .irt { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2; }\n  svg .rowl { stroke: var(--k-line); stroke-width: 1.2; }\n  svg .liner { fill: var(--k-fill3); stroke: var(--k-accent); stroke-width: 1.2; }\n  svg .air { fill: var(--k-bg); }\n  svg .wedge { fill: var(--k-strong); }\n  svg .twin { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 4 3; }\n  /* The test tiles: lit in ink, outlined, dashed (test later), or grey. */\n  .tkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; color: var(--k-muted); }\n  .tkey span { display: inline-flex; align-items: center; gap: 6px; }\n  .tkey i { display: inline-block; width: 16px; height: 12px; border-radius: 3px; }\n  .tkey .s-lit { background: var(--k-accent2); }\n  .tkey .s-hint { background: var(--k-bg); box-shadow: inset 0 0 0 2px var(--k-accent2); }\n  .tkey .s-off { background: var(--k-sunk); box-shadow: inset 0 0 0 1px var(--k-strong); }\n  .tkey .s-wait { box-sizing: border-box; background: var(--k-bg); border: 2px dashed var(--k-strong); }\n  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 6px; }\n  .tile { padding: 8px 9px 9px; border-radius: 10px; border: 2px solid var(--k-line); background: var(--k-sunk); color: var(--k-muted);\n    transition: background-color .45s, color .45s, border-color .45s, box-shadow .45s; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .tile b { display: block; font-size: .92rem; line-height: 1.25; }\n  .tile span { display: block; font-size: .78rem; line-height: 1.3; margin-top: 3px; }\n  .tile.lit { background: var(--k-accent2); border-color: var(--k-accent2); color: var(--k-on-accent2); cursor: pointer; }\n  .tile.hint { background: var(--k-bg); border-color: var(--k-accent2); color: var(--k-ink); }\n  .tile.wait { background: var(--k-bg); border-style: dashed; border-color: var(--k-strong); color: var(--k-ink); }\n  .tile.open { box-shadow: 0 0 0 3px var(--k-accent); }\n  .tile:focus-visible { outline: 3px solid var(--k-accent); outline-offset: 2px; }\n  .tray { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 6px; }\n  .tray .k-btn { min-height: 44px; white-space: normal; text-align: left; justify-content: flex-start; touch-action: none; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .tray .k-btn[aria-pressed=\"true\"] { border-color: var(--k-warn); box-shadow: inset 0 0 0 1.5px var(--k-warn); }\n  .ghost { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; padding: 8px 12px; border-radius: 10px; background: var(--k-panel);\n    border: 2px solid var(--k-warn); font-weight: 700; font-size: .9rem; max-width: 9rem; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }\n  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .picks .k-btn[aria-pressed=\"true\"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }\n  .picks .k-btn[aria-pressed=\"true\"]::before { content: \"\\2713\"; margin-right: .45em; font-weight: 800; }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter, #live.enter, #cardfig.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing #live.enter, html.k-testing #cardfig.enter { animation: none; }\n  html.k-testing .tile { transition: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, #live.enter, #cardfig.enter { animation: none; } .tile { transition: none; } }\n</style>\n\n<p class=\"lead\">A warm-up question first. Then a motor and an oil-filled transformer, drawn open, with a tray of defects and a row of seven test tiles.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <div id=\"texts\"></div>\n    <svg class=\"fig\" id=\"cardfig\" viewBox=\"0 0 340 200\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"cardg\"></g></svg>\n    <div id=\"live\">\n      <div class=\"machines\" id=\"machines\">\n        <svg id=\"motorfig\" viewBox=\"0 0 220 184\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"motorg\"></g></svg>\n        <svg id=\"xfmrfig\" viewBox=\"0 0 220 184\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"xfmrg\"></g></svg>\n      </div>\n      <div class=\"tray\" id=\"tray\"></div>\n      <div class=\"tkey\" id=\"tkey\" aria-hidden=\"true\"></div>\n      <div class=\"tiles\" id=\"tiles\"></div>\n      <div class=\"k-readouts\" id=\"outs\"></div>\n      <svg class=\"fig\" id=\"tracefig\" viewBox=\"0 0 340 184\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"traceg\"></g></svg>\n    </div>\n    <p class=\"say\" id=\"say\"></p>\n    <div class=\"replay\" id=\"replay\"></div>\n    <div class=\"row picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div id=\"whys\"></div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n<div id=\"c-hidden\" hidden></div>\n\n<p class=\"caption\">The traces are sketches with no scale, except the resistances, which are example readings.</p>\n\n<script>\n  // ---------- helpers ----------\n  const NB = ' ';\n  const el = (id) => document.getElementById(id);\n  const hide = (id, h) => { el(id).toggleAttribute('hidden', !!h); };\n  const near = (a, b, tol) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const quiet = () => REDUCE || testing();\n  const fix = (v, d) => +(+v).toFixed(d);\n  const fmtN = (v) => { const r = Math.round(v * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };\n  const ohm = (v) => (+v).toFixed(3) + NB + 'Ω';\n  // The lesson's own sources, for the checks that restate them.\n  const SRC_PE = 'https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors';\n  const SRC_MG = 'https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing';\n\n  // ---------- the rule (pure) ----------\n  // Each test measures along one path, and sees only the defects on it. A tile is lit (it sees\n  // the defect), outlined (it may hint at it), dashed (it can see it, but must wait for another test)\n  // or grey (the defect is off its path), with one line why.\n  const TESTS = [\n    { id: 'ir', name: 'IR and PI' }, { id: 'wr', name: 'Winding resistance' }, { id: 'surge', name: 'Surge' },\n    { id: 'pd', name: 'Partial discharge' }, { id: 'mcsa', name: 'Motor current' }, { id: 'thermal', name: 'Thermal' }, { id: 'oil', name: 'Oil gas' },\n  ];\n  const DEFECTS = [\n    { id: 'joint', name: 'Loose lead joint', at: 'motor', main: 'wr' },\n    { id: 'turn', name: 'Turn-to-turn short', at: 'motor', main: 'surge' },\n    { id: 'void', name: 'Void in slot insulation', at: 'motor', main: 'pd' },\n    { id: 'damp', name: 'Damp winding', at: 'motor', main: 'ir' },\n    { id: 'bar', name: 'Broken rotor bar', at: 'motor', main: 'mcsa' },\n    { id: 'oil', name: 'Hot spot in the oil', at: 'xfmr', main: 'oil' },\n  ];\n  const LIT = 'lit', HINT = 'hint', WAIT = 'wait', OFF = 'off';\n  const NOOIL = [OFF, 'No oil in this motor'], ROTOR = [OFF, 'The fault is in the rotor'], NOVOID = [OFF, 'No void to spark across'];\n  const LOOKS = {\n    damp: { ir: [LIT, 'Damp lowers the resistance to earth'], wr: [OFF, 'The copper is untouched'], surge: [WAIT, 'Not until IR and PI pass'], pd: NOVOID,\n      mcsa: [OFF, 'The running current is unchanged'], thermal: [OFF, 'No hot spot to see'], oil: NOOIL },\n    joint: { ir: [OFF, 'The insulation to earth is sound'], wr: [LIT, 'One phase reads high'], surge: [OFF, 'No short between turns'], pd: NOVOID,\n      mcsa: [HINT, 'May unbalance the currents a little'], thermal: [LIT, 'The joint runs hot under load'], oil: NOOIL },\n    turn: { ir: [OFF, 'All the turns sit at one voltage'], wr: [HINT, 'One turn among many moves it a little'], surge: [LIT, 'That phase rings faster'], pd: NOVOID,\n      mcsa: [HINT, 'May flag a stator fault'], thermal: [OFF, 'No heat to see yet'], oil: NOOIL },\n    void: { ir: [OFF, 'Sound insulation still blocks leakage'], wr: [OFF, 'The copper is untouched'], surge: [OFF, 'No short between turns'], pd: [LIT, 'Sparks jump across the void'],\n      mcsa: [OFF, 'The running current is unchanged'], thermal: [OFF, 'No heat to see'], oil: NOOIL },\n    bar: { ir: ROTOR, wr: ROTOR, surge: ROTOR, pd: ROTOR, mcsa: [LIT, 'Sidebands either side of 50' + NB + 'Hz'], thermal: [OFF, 'No hot spot in view'], oil: NOOIL },\n    oil: { ir: [OFF, 'Oil reads a PI near 1 anyway'], wr: [OFF, 'The copper reads as before'], surge: [OFF, 'No short between turns'], pd: [OFF, 'A hot spot makes no sparks'],\n      mcsa: [OFF, 'Motors only'], thermal: [OFF, 'The hot spot is under the oil'], oil: [LIT, 'Heat breaks oil into gases'] },\n    none: {},\n  };\n  TESTS.forEach((t) => { LOOKS.none[t.id] = [OFF, 'No defect in yet']; });\n  const lookOf = (def, t) => (LOOKS[def] || LOOKS.none)[t] || [OFF, ''];\n  const openOf = (def, tr) => (lookOf(def, tr)[0] === LIT ? tr : null);\n  const seenOf = (def) => TESTS.filter((t) => lookOf(def, t.id)[0] === LIT).length;\n  const MAIN = {}; DEFECTS.forEach((x) => { MAIN[x.id] = x.main; });\n  const placeOf = (def) => { const x = DEFECTS.find((q) => q.id === def); return x ? x.at : ''; };\n  // Winding resistance balance: worst phase off average = largest gap ÷ average × 100.\n  const BARS_A = [1.2, 1.204, 1.26], BARS_B = [1.2, 1.212, 1.236], BARS_C = [0.4, 0.402, 0.41];\n  const avgOf = (b) => b.reduce((s, v) => s + v, 0) / b.length;\n  const gapOf = (b) => { const a = avgOf(b); return Math.max(...b.map((v) => Math.abs(v - a))); };\n  const worstOf = (b) => 100 * gapOf(b) / avgOf(b);\n  const twoWire = (rw, rl) => rw + 2 * rl;\n  // Motor current: a broken bar puts sidebands 2 × s × f either side of the supply frequency.\n  const F = 50, SLIP = 0.02, sbOff = (s) => 2 * s * F;\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  const NONE = { defect: 'none', trace: 'none' };\n  const STEPS = [\n    { kind: 'typed', name: 'Two-wire', card: 'wire', ans: 'wire', alabel: 'The meter reads', unit: 'Ω', answer: fix(twoWire(1.2, 0.05), 3), decimals: 3, want: '1.300 Ω',\n      slips: [{ value: 1.25, hint: 'Both leads carry the current, so both add.' }, { value: 1.2, hint: 'That is the winding alone. Two-wire, the leads add to it.' }],\n      task: 'Start with a low resistance. A motor phase is 1.200 Ω. You measure it two-wire, through two leads of 0.05 Ω each. What does the meter read?',\n      hint: \"Add up everything the meter's current runs through.\",\n      why: \"The meter's current runs through both leads and the winding, so it reads all three. 1.200 + 0.05 + 0.05 = 1.300 Ω. The leads add more than 8 % here. Real leads and clip contacts add an unknown amount. It changes each time you reconnect, and it is bigger than the gaps you are hunting. Four wires keep them out. Two carry the current. Two sense the voltage right at the winding.\" },\n    { show: true, name: 'Two machines', set: { defect: 'damp', trace: 'ir' }, demo: { from: NONE, at: [[0.8, { defect: 'damp', trace: 'ir' }]] }, dur: 3.8,\n      text: \"Here a motor and an oil-filled transformer are drawn open. Below sit a tray of defects and seven test tiles. A damp winding is in the motor. The IR and PI tile lights, because damp lowers the insulation's resistance to earth. The Surge tile waits for IR and PI to pass. Each test measures along one path through the machine. It sees faults on that path. A fault off its path can slip past it. Tap any defect to try it, or a lit tile to see its trace.\",\n      readText: \"Here a motor and an oil-filled transformer are drawn open. Below sit a tray of defects and seven test tiles. A damp winding is in the motor. The IR and PI tile lights, because damp lowers the insulation's resistance to earth. The Surge tile waits for IR and PI to pass. Each test measures along one path through the machine. It sees faults on that path. A fault off its path can slip past it. Each defect can be tried in turn, and each lit tile has its own trace.\" },\n    { show: true, name: 'Loose joint', set: { defect: 'joint', trace: 'wr' }, demo: { from: NONE, at: [[0.8, { defect: 'joint', trace: 'wr' }]] }, dur: 3.8,\n      text: \"Now a lead joint works loose. *Winding resistance balance* compares the phases, each measured four-wire. The joint adds resistance to one phase. The phases read 1.200, 1.204 and 1.260 Ω, so the worst sits 3.2 % above their average of 1.221 Ω. A common limit is 2 % for random windings and 1 % for form-wound coils. Random windings are round wire laid in loosely, as in most low-voltage motors. Form-wound coils are shaped before fitting, as in large, higher-voltage machines. Under load, a camera sees the joint's heat too.\" },\n    { kind: 'typed', name: 'Random-wound', set: { defect: 'joint', trace: 'wr' }, bars: BARS_B, hideWorst: true, hideBand: 'always',\n      ans: 'rand', alabel: 'Worst phase off average', unit: '%', answer: fix(worstOf(BARS_B), 1), decimals: 1, want: '1.6 %',\n      slips: [{ value: 3, hint: 'Measure from the average, not from the lowest phase.' }, { value: 0.02, hint: 'That is the gap in ohms. Divide it by the average.' },\n        { value: 1.3, hint: 'That is the low phase. The high one sits further out.' }],\n      task: \"A random-wound motor's phases read 1.200, 1.212 and 1.236 Ω. Their average is 1.216 Ω. How far from the average is the worst phase, in %, to one decimal place?\",\n      hint: 'Find the biggest gap from the average, then divide it by the average.',\n      why: 'The worst phase is 1.236 − 1.216 = 0.020 Ω above the average. 0.020 ÷ 1.216 = 0.0164, or 1.6 %.' },\n    { kind: 'pick', name: 'Inside the limit', set: { defect: 'joint', trace: 'wr' }, bars: BARS_B, hideBand: 'unsolved',\n      task: 'The worst phase sits 1.6 % from the average. What do you make of it?',\n      opts: ['It fails, because 1.6 % is more than 1 %', 'It is inside the 2 % limit for a random winding', 'Correct each phase to 40 °C before comparing'],\n      want: 'It is inside the 2 % limit for a random winding',\n      hint: 'Which limit applies to a random winding?',\n      hints: { 'It fails, because 1.6 % is more than 1 %': '1 % is the limit for form-wound coils. This one is random-wound.',\n        'Correct each phase to 40 °C before comparing': 'All three phases sit at nearly one temperature. Correction would scale them all alike.' },\n      why: 'A random winding may sit up to 2 % from the average, and 1.6 % is inside that. The same spread on form-wound coils, with their 1 % limit, would fail.' },\n    { show: true, name: 'Turn short', set: { defect: 'turn', trace: 'surge' }, demo: { from: NONE, at: [[0.8, { defect: 'turn', trace: 'surge' }]] }, dur: 4.2,\n      text: \"Now two turns short together. The IR and PI tile stays grey. An insulation test drives DC from the copper to the frame. All the turns are joined through the copper, so they sit at one voltage. The insulation between them has no voltage across it. A surge tester sends a short, steep pulse instead. The winding's inductance shares its voltage across the turns. A shorted turn makes its phase ring faster. Set beside a good phase's trace, the two traces part. That is a *surge comparison*.\" },\n    { kind: 'pick', name: 'Sound to earth', card: 'ir', toLive: true, after: { defect: 'turn', trace: 'surge' },\n      task: 'A 440 V pump motor reads 2 GΩ to earth with a PI of 3. A colleague says the winding is sound. What can you say?',\n      opts: ['It is sound, since IR and PI rule out every winding fault', 'It is suspect, since a PI of 3 is too high', 'Its insulation to earth is good, but a turn short could still hide'],\n      want: 'Its insulation to earth is good, but a turn short could still hide',\n      hint: 'Think about which path IR and PI test.',\n      hints: { 'It is sound, since IR and PI rule out every winding fault': 'IR tests from copper to earth. What sits between the turns?',\n        'It is suspect, since a PI of 3 is too high': 'A PI of 2.0 or more points to good insulation.' },\n      why: 'IR and PI test the path from copper to earth. All the turns sit at one voltage on that test, so a short between them passes. A surge comparison stresses the turns.' },\n    { kind: 'pick', name: 'Test order', set: { defect: 'damp', trace: 'ir' }, hideLine: 'surge',\n      task: 'A motor has been laid up in a damp space, and you also suspect a turn short. In what order do you test?',\n      opts: ['Surge first, because it finds the turn short', 'Insulation resistance and PI first, then surge', 'Surge alone, since IR cannot see turn shorts'],\n      want: 'Insulation resistance and PI first, then surge',\n      hint: 'Which test must the winding pass first?',\n      hints: { 'Surge first, because it finds the turn short': 'Surge comes only after the winding passes IR, and PI where it applies.',\n        'Surge alone, since IR cannot see turn shorts': 'IR cannot see a turn short. The winding still has to pass it first.' },\n      why: 'A surge test comes only after an acceptable IR, and PI where it applies. With the insulation to earth proved first, the surge result reads as a test of the turns.' },\n    { show: true, name: 'Void', set: { defect: 'void', trace: 'pd' }, demo: { from: NONE, at: [[0.8, { defect: 'void', trace: 'pd' }]] }, dur: 4.2,\n      text: 'Now a small void sits in the slot insulation. The gas in it breaks down more easily than the solid around it. Small sparks jump across it where the field is stronger than the gas can stand. That is *partial discharge*. The trace shows them as spikes as the voltage climbs to each peak. Each spark erodes the insulation a little. IR and PI stay grey, because the sound insulation round the void still blocks leakage to earth. This matters mainly in machines of a few kilovolts and up.' },\n    { kind: 'pick', name: 'Void test', card: 'slot',\n      task: 'A high-voltage motor has a small void in its slot insulation. Which test is built to find it?',\n      opts: ['Insulation resistance', 'Winding resistance balance', 'Partial discharge'],\n      want: 'Partial discharge',\n      hint: 'Ask which test picks up sparks.',\n      hints: { 'Insulation resistance': 'The sound insulation round the void still blocks the leakage to earth.',\n        'Winding resistance balance': 'The copper is untouched. Only the insulation has a flaw.' },\n      why: 'A void leaves the copper and the leakage path to earth almost as they were. Its sparks give it away, and a partial discharge test picks them up.' },\n    { show: true, name: 'Hot spot', set: { defect: 'oil', trace: 'oil' }, demo: { from: NONE, at: [[0.8, { defect: 'oil', trace: 'oil' }]] }, dur: 4.2,\n      text: 'Now a hot spot forms inside an oil-filled transformer. Heat breaks a little of the oil and paper down into gases. The gases dissolve in the oil. A sample of the oil shows how much of each gas there is. That is *dissolved gas analysis*. Some gas comes from normal ageing. So the trend tells you more than one sample. Here the gas rose gently for four years, then steeply. The fault shows in that change of pace.' },\n    { kind: 'pick', name: 'Gas trend', set: { defect: 'oil', trace: 'oil' }, twoOnly: true,\n      task: 'Two yearly oil samples from one transformer both show some gas. Which of these helps decide whether to worry?',\n      opts: ['Any gas at all, since gas means a fault', 'How fast the gas is building, against normal ageing', 'The PI, since it should read 2.0 or more'],\n      want: 'How fast the gas is building, against normal ageing',\n      hint: 'Some gas is normal. What would tell a fault apart?',\n      hints: { 'Any gas at all, since gas means a fault': 'Some gas comes from normal ageing of the insulation.',\n        'The PI, since it should read 2.0 or more': 'An oil-filled transformer reads a PI near 1 anyway. It says nothing about the gas.' },\n      why: \"Normal ageing makes some gas, and a fault makes it faster. So you compare the rate with the transformer's own history.\" },\n    { kind: 'pick', name: 'Still hiding', card: 'three', toLive: true, after: { defect: 'bar', trace: 'mcsa' },\n      task: 'A motor passes IR and PI, its phases sit within 0.5 % of the average, and its surge traces sit together. Which fault could it still have?',\n      opts: ['A turn-to-turn short', 'A broken rotor bar', 'A loose lead joint'],\n      want: 'A broken rotor bar',\n      hint: 'Ask which part of the motor those three tests look at.',\n      hints: { 'A turn-to-turn short': 'The surge traces would part.', 'A loose lead joint': 'One phase would read high on winding resistance.' },\n      why: 'All three tests look at the stator. A broken bar is in the rotor. Motor current analysis can find it from the starter, with the motor loaded.' },\n    { kind: 'typed', name: 'Form-wound', set: { defect: 'joint', trace: 'wr' }, bars: BARS_C, band: 1, hideWorst: true,\n      ans: 'form', alabel: 'Worst phase off average', unit: '%', answer: fix(worstOf(BARS_C), 1), decimals: 1, want: '1.5 %',\n      slips: [{ value: 2.5, hint: 'Measure from the average, not from the lowest phase.' }, { value: 0.006, hint: 'That is the gap in ohms. Divide it by the average.' },\n        { value: 1, hint: 'That is the low phase. The high one sits further out.' }],\n      task: \"A form-wound motor's phases read 0.400, 0.402 and 0.410 Ω. Their average is 0.404 Ω. How far from the average is the worst phase, in %, to one decimal place?\",\n      hint: 'Find the biggest gap from the average, then divide it by the average.',\n      why: '0.410 − 0.404 = 0.006 Ω. 0.006 ÷ 0.404 = 0.0149, or 1.5 %. That is outside the 1 % limit for form-wound coils. So look for a high-resistance joint in that phase or its leads.' },\n  ];\n  // The read-through: a SHOW step reads its own words; a DO step its question. Each still is the\n  // state its picture ends on.\n  STEPS.forEach((d) => { d.read = d.show ? (d.readText || d.text).replace(/\\*/g, '') : d.task; if (d.set && !d.card) d.still = Object.assign({}, d.set); });\n  const FINISH = 'Each test sees the faults on its own path. A pass clears only that path, so match the test to the fault you are hunting.';\n  const PICK = 'Tap one of the answers.';\n  const barsOf = (d) => d.bars || BARS_A;\n  const bandOf = (d) => d.band || 2;\n  const stepOf = (v) => K.clamp(Math.round(+v || 0), 0, STEPS.length - 1);\n\n  // ---------- words: amber key terms, units kept with their numbers ----------\n  const UNIT_GAP = /(\\d) (Ω|%|Hz|GΩ|V|°C)(?![A-Za-z])/g;\n  function write(node, s) {\n    node.textContent = '';\n    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {\n      if (!seg) return;\n      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }\n      const re = /\\*([^*]+)\\*/g;\n      let from = 0, mm;\n      while ((mm = re.exec(seg))) {\n        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));\n        node.appendChild(K.el('span', { class: 'term' }, mm[1]));\n        from = mm.index + mm[0].length;\n      }\n      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));\n    });\n  }\n  const TASKS = STEPS.map((d) => { const n = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(n, d.show ? d.text : d.task); el('texts').appendChild(n); return n; });\n  const WHYS = STEPS.map((d) => { if (d.show) return null; const n = K.el('div', { class: 'note why' }); write(n, d.why); el('whys').appendChild(n); return n; });\n\n  // ---------- each step's state ----------\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '', moved: false });\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let S = STEPS.map(blank);\n  let finished = false, lastStep = -1, lastDone = false, lastLive = null, lastDef = 'none', lastTr = 'none';\n  let clock = 0, motionEnd = 0, defSince = -1e9, trSince = -1e9, solvedAt = -1e9, sched = [], schedK = 0, schedT0 = 0, FULL = false, REC = null;\n  const figs = (d, st) => { const card = !!d.card && !(d.toLive && solved(st)); return { card, live: !card }; };\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => stepper.get();\n  // Which defect is in and which trace is open are set by the tray and the tiles, never by hand.\n  const defCtl = K.choice({ id: 'defect', label: 'Defect', value: 'none', into: '#c-hidden',\n    options: [{ value: 'none', label: 'None' }].concat(DEFECTS.map((x) => ({ value: x.id, label: x.name }))) });\n  const trCtl = K.choice({ id: 'trace', label: 'Trace', value: 'none', into: '#c-hidden',\n    options: [{ value: 'none', label: 'None' }].concat(TESTS.map((t) => ({ value: t.id, label: t.name }))) });\n  function applySet(o) { if (o && 'defect' in o) defCtl.set(o.defect, true); if (o && 'trace' in o) trCtl.set(o.trace, true); }\n\n  K.model((p) => {\n    const d = STEPS[stepOf(p.step)];\n    return { seen: seenOf(p.defect), worst: openOf(p.defect, p.trace) === 'wr' ? worstOf(barsOf(d)) : '–' };\n  });\n  // Worst phase off average reads \"?\" on a puzzle that asks for it, until it is checked.\n  const worstTxt = (i, st, v) => (STEPS[i].hideWorst && !solved(st) ? '?' : typeof v === 'number' ? K.fmt(v, { decimals: 1 }) + NB + '%' : '–');\n  K.readout({ id: 'seen', label: 'Tests that see it', decimals: 0, fmt: (v) => (typeof v === 'number' ? K.fmt(v, { decimals: 0 }) + ' of 7' : '–'), into: '#outs' });\n  K.readout({ id: 'worst', label: 'Worst phase off average', decimals: 1, fmt: (v) => worstTxt(at(), S[at()], v), into: '#outs' });\n\n  // The key and the seven test tiles. A lit tile opens its trace when tapped.\n  [['s-lit', 'sees it'], ['s-hint', 'may hint at it'], ['s-wait', 'test later'], ['s-off', 'off its path']].forEach((q) => el('tkey').appendChild(K.el('span', null, K.el('i', { class: q[0] }), q[1])));\n  const TILE = {};\n  TESTS.forEach((t) => {\n    const line = K.el('span', null, '');\n    const n = K.el('div', { class: 'tile off', 'data-test': t.id }, K.el('b', null, t.name), line);\n    n.addEventListener('click', () => tileTap(t.id));\n    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tileTap(t.id); } });\n    el('tiles').appendChild(n);\n    TILE[t.id] = { n, line };\n  });\n  function tileTap(id) {\n    const i = at();\n    if (finished || !figs(STEPS[i], S[i]).live) return;\n    const p = K.params();\n    if (lookOf(p.defect, id)[0] !== LIT || p.trace === id) return;\n    trCtl.set(id, true);\n    K.refresh();\n  }\n  // A puzzle that asks about a tile hides that tile's look and line until it is checked.\n  function paintTiles(p, d, st) {\n    const open = openOf(p.defect, p.trace);\n    TESTS.forEach((t) => {\n      const masked = !!d && d.hideLine === t.id && !solved(st);\n      const lk = masked ? [OFF, '?'] : lookOf(p.defect, t.id), x = TILE[t.id], cls = 'tile ' + lk[0] + (open === t.id ? ' open' : '');\n      if (x.n.className !== cls) x.n.className = cls;\n      if (x.line.textContent !== lk[1]) x.line.textContent = lk[1];\n      if (lk[0] === LIT) { x.n.setAttribute('role', 'button'); x.n.tabIndex = 0; x.n.setAttribute('aria-pressed', open === t.id ? 'true' : 'false'); }\n      else { x.n.removeAttribute('role'); x.n.removeAttribute('tabindex'); x.n.removeAttribute('aria-pressed'); }\n    });\n  }\n\n  // The tray: tap a defect, or drag it onto the machines. One defect is in at a time.\n  const trayOn = () => !finished && !!STEPS[at()].show;\n  function put(id) {\n    if (!trayOn()) return;\n    // A tap ends the demonstration: what he puts in stays in.\n    sched = []; schedK = 0;\n    defCtl.set(id, true); trCtl.set(MAIN[id], true);\n    const i = at();\n    S[i].moved = id !== ((STEPS[i].set || NONE).defect);\n    K.refresh();\n  }\n  const CHIPS = {};\n  const ghost = K.el('div', { class: 'ghost', 'aria-hidden': 'true' });\n  ghost.hidden = true; el('pz').appendChild(ghost);\n  let drag = null;\n  DEFECTS.forEach((x) => {\n    const b = K.button({ label: x.name, secondary: true, into: '#tray', press: () => put(x.id) });\n    b.el.addEventListener('pointerdown', (e) => { if (trayOn()) drag = { id: x.id, name: x.name, x: e.clientX, y: e.clientY, moved: false, pid: e.pointerId }; });\n    CHIPS[x.id] = b;\n  });\n  document.addEventListener('pointermove', (e) => {\n    if (!drag || e.pointerId !== drag.pid) return;\n    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 10) return;\n    drag.moved = true;\n    const r = el('pz').getBoundingClientRect();\n    ghost.textContent = drag.name; ghost.hidden = false;\n    const gx = K.clamp(e.clientX - r.left - 40, 0, Math.max(0, r.width - 150)), gy = e.clientY - r.top - 24;\n    ghost.style.transform = 'translate(' + Math.round(gx) + 'px,' + Math.round(gy) + 'px)';\n  });\n  document.addEventListener('pointerup', (e) => {\n    if (!drag || e.pointerId !== drag.pid) return;\n    const g = drag; drag = null; ghost.hidden = true;\n    if (!g.moved) return;\n    const m = el('machines').getBoundingClientRect();\n    if (e.clientX >= m.left && e.clientX <= m.right && e.clientY >= m.top && e.clientY <= m.bottom) put(g.id);\n  });\n  document.addEventListener('pointercancel', () => { drag = null; ghost.hidden = true; });\n\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n    K.refresh();\n  } }));\n  // A solved puzzle plays what follows from it: a defect dropped in, a redrawn circuit, a longer trend.\n  function onSolve(i) {\n    if (at() !== i) return;\n    const d = STEPS[i];\n    solvedAt = clock; motionEnd = Math.max(motionEnd, clock + 2.6);\n    if (d.after) {\n      if (quiet()) applySet(d.after);\n      else { sched = [[0.35, d.after]]; schedK = 0; schedT0 = clock; motionEnd = Math.max(motionEnd, clock + 3.6); }\n    }\n  }\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; onSolve(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); onSolve(i); } else st.res = 'wrong';\n        } else { st.res = null; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; K.refresh(); return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res !== 'right') st.tries += 1;\n    else onSolve(i);\n    K.refresh();\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || (!solved(st) && (st.tries === 0 || d.kind === 'typed'))) return;\n    st.why = !st.why;\n    K.refresh();\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const i = at(), d = STEPS[i];\n    if (!d.show || !d.demo || finished || quiet()) return;\n    reopen(i);\n    startDemo(d);\n    K.refresh();\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; K.refresh(); return; }\n    stepper.set(Math.max(0, at() - 1), true);\n    K.refresh();\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }\n    finished = true; anim.pause();\n    if (typeof K.complete === 'function') K.complete();\n    K.refresh();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n    K.refresh();\n  } });\n\n  // What a screen opens with: its own settings (a solved puzzle keeps what followed from it), or\n  // where its demonstration starts.\n  function openState(i) {\n    const d = STEPS[i];\n    return Object.assign({}, NONE, d.set || {}, !d.show && solved(S[i]) && d.after ? d.after : {});\n  }\n  function reopen(i) {\n    const d = STEPS[i], s = openState(i);\n    S[i].moved = false;\n    applySet(d.show && d.demo && !quiet() ? Object.assign({}, s, d.demo.from) : s);\n    lastDef = defCtl.get(); lastTr = trCtl.get();\n    clock = 0; motionEnd = 0; defSince = -1e9; trSince = -1e9; solvedAt = -1e9; sched = []; schedK = 0; schedT0 = 0;\n  }\n\n  // ---------- motion ----------\n  // One animation plays each demonstration, drops each defect into its place and draws each trace.\n  // With reduced motion (and while the self-test looks) everything opens finished and still.\n  function startDemo(d) { sched = d.demo.at.slice(); schedK = 0; schedT0 = clock; motionEnd = clock + d.dur; go(); }\n  const settled = () => FULL || quiet() || clock >= motionEnd;\n  const arr = (t0, dur) => (settled() ? 1 : K.ease(K.clamp((clock - t0) / (dur || 0.6), 0, 1)));\n  const lin = (t0, dur) => (settled() ? 1 : K.clamp((clock - t0) / dur, 0, 1));\n  const anim = K.anim({ button: false, label: 'The test bench', step: (dt) => {\n    if (finished || quiet()) { clock = Math.max(clock, motionEnd); return false; }\n    dt = Math.min(Math.max(dt || 0, 0), 0.1);\n    clock += dt;\n    let fresh = false;\n    while (schedK < sched.length && clock - schedT0 >= sched[schedK][0]) { applySet(sched[schedK][1]); schedK += 1; fresh = true; }\n    if (fresh) K.refresh(); else paint();\n    return clock < motionEnd || schedK < sched.length;\n  } });\n  function go() { if (!quiet() && !finished && (clock < motionEnd || schedK < sched.length) && !anim.playing()) anim.play(); }\n  document.addEventListener('visibilitychange', () => {\n    if (document.hidden || anim.playing()) return;\n    while (schedK < sched.length) { applySet(sched[schedK][1]); schedK += 1; }\n    clock = Math.max(clock, motionEnd);\n    K.refresh();\n  });\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.getBoundingClientRect();\n    box.classList.add('enter');\n  }\n\n  // ---------- drawing ----------\n  const SV = { card: el('cardfig'), motor: el('motorfig'), xfmr: el('xfmrfig'), trace: el('tracefig') };\n  const GR = { card: el('cardg'), motor: el('motorg'), xfmr: el('xfmrg'), trace: el('traceg') };\n  let G = null;\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const add = (n) => G.appendChild(n);\n  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));\n  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));\n  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r: r1(r) }));\n  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));\n  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));\n  function part(a, draw, rise) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, Math.min(1, a), rise == null ? 6 : rise); const keep = G; G = g; draw(); G = keep; }\n  const ring = (cx, cy, R, r) => ['M', cx - R, cy, 'a', R, R, 0, 1, 0, 2 * R, 0, 'a', R, R, 0, 1, 0, -2 * R, 0, 'Z', 'M', cx - r, cy, 'a', r, r, 0, 1, 0, 2 * r, 0, 'a', r, r, 0, 1, 0, -2 * r, 0, 'Z'].join(' ');\n\n  // The motor, drawn open: the stator's core with the winding in its slots, the leads to the\n  // terminal box, and the cage rotor inside.\n  const MX = 82, MY = 116;\n  const pol = (r, deg) => { const a = deg * Math.PI / 180; return [MX + r * Math.cos(a), MY + r * Math.sin(a)]; };\n  const MARK = {\n    joint: () => { circ(146, 29, 7.5, 'wring'); ln(146, 33, 146, 38, 'wline'); tx(166, 24, 'loose', 'wt', 'start'); tx(166, 38, 'joint', 'wt', 'start'); ln(164, 30, 155, 29, 'leader'); },\n    turn: () => { const c = pol(42.5, 0); circ(c[0], c[1], 9, 'wring'); ln(c[0] - 4, c[1] - 3, c[0] + 4, c[1] + 3, 'wline'); tx(150, 120, 'turn short', 'wt', 'start'); ln(147, 117, c[0] + 10, c[1], 'leader'); },\n    void: () => { const c = pol(42.5, -30); circ(c[0], c[1], 9, 'wring'); circ(c[0] + 2.2, c[1] + 3.8, 2.6, 'wfill'); tx(150, 92, 'void', 'wt', 'start'); ln(147, 89, c[0] + 8, c[1] - 3, 'leader'); },\n    damp: () => {\n      pth(ring(MX, MY, 49, 36), 'dampband');\n      [-60, 0, 60, 120, 180, 240].forEach((a) => { const q = pol(42, a); pth('M' + r1(q[0]) + ' ' + r1(q[1] - 4.5) + 'q3.4 4.4 0 6.6q-3.4-2.2 0-6.6z', 'wfill'); });\n      const q = pol(42, -60); tx(150, 76, 'damp', 'wt', 'start'); ln(147, 73, q[0] + 5, q[1] - 1, 'leader');\n    },\n    bar: () => { const q = pol(26.5, 67.5); circ(q[0], q[1], 3.4, 'wfill'); circ(q[0], q[1], 7.5, 'wring'); tx(150, 178, 'broken bar', 'wt', 'start'); ln(147, 174, q[0] + 6, q[1] + 5, 'leader'); },\n  };\n  const SAYS = { joint: 'A loose joint sits on the W lead in the terminal box.', turn: 'A turn-to-turn short joins two turns in a slot.', void: 'A void sits in a slot wall.',\n    damp: 'Damp spreads across the winding.', bar: 'A broken bar sits in the cage.', oil: 'A hot spot sits in the winding, under the oil.' };\n  function drawMotor(def) {\n    G = GR.motor; G.textContent = '';\n    tx(8, 16, 'motor', 'lab', 'start');\n    box(98, 6, 62, 34, 'tbox', 4);\n    [['U', 112], ['V', 129], ['W', 146]].forEach((q) => { tx(q[1], 19, q[0], 'mu'); circ(q[1], 29, 3.5, 'stud'); });\n    tx(94, 36, 'terminal box', 'mu', 'end');\n    pth(ring(MX, MY, 56, 36), 'core');\n    for (let k = 0; k < 12; k++) add(K.svg('rect', { class: 'cu', x: MX + 37, y: MY - 3.5, width: 11, height: 7, rx: 1.5, transform: 'rotate(' + (-90 + 30 * k) + ' ' + MX + ' ' + MY + ')' }));\n    pth('M112 32V44L90 61', 'lead'); pth('M129 32V47L100 63', 'lead'); pth('M146 32V50L110 68', 'lead');\n    circ(MX, MY, 32, 'rotor');\n    for (let k = 0; k < 16; k++) { const q = pol(26.5, 22.5 * k); circ(q[0], q[1], 2.4, 'rbar'); }\n    circ(MX, MY, 6, 'shaft');\n    tx(150, 136, 'winding', 't', 'start'); ln(147, 132, 127, 139, 'leader');\n    tx(150, 158, 'cage rotor', 't', 'start'); ln(147, 154, 107, 141, 'leader');\n    const on = placeOf(def) === 'motor';\n    REC.motor = on ? def : '';\n    if (on) part(arr(defSince, 0.6), MARK[def], -10);\n    SV.motor.setAttribute('aria-label', 'A motor drawn open: its winding sits in the stator slots, with leads to a terminal box, and a cage rotor inside. ' + (on ? SAYS[def] : 'No defect is in it.'));\n  }\n  // The transformer, drawn open: its core and windings in a tank of oil.\n  function drawXfmr(def) {\n    G = GR.xfmr; G.textContent = '';\n    tx(8, 16, 'oil-filled transformer', 'lab', 'start');\n    box(40, 24, 8, 14, 'bush', 2); box(108, 24, 8, 14, 'bush', 2);\n    box(8, 38, 142, 138, 'tank', 6);\n    box(11, 52, 136, 121, 'oilf', 3);\n    ln(11, 52, 147, 52, 'oilline');\n    pth('M34 66H124V162H34Z M56 84V144H102V84Z', 'core');\n    box(26, 88, 38, 52, 'cu', 3); box(94, 88, 38, 52, 'cu', 3);\n    ln(44, 38, 44, 88, 'lead'); ln(112, 38, 112, 88, 'lead');\n    tx(156, 70, 'oil', 't', 'start'); ln(154, 66, 140, 62, 'leader');\n    tx(156, 118, 'winding', 't', 'start'); ln(154, 114, 134, 114, 'leader');\n    tx(156, 160, 'core', 't', 'start'); ln(154, 156, 127, 154, 'leader');\n    const on = placeOf(def) === 'xfmr';\n    REC.xfmr = on ? def : '';\n    if (on) part(arr(defSince, 0.6), () => { circ(113, 104, 11, 'halo'); circ(113, 104, 4.5, 'wfill'); tx(156, 94, 'hot spot', 'wt', 'start'); ln(154, 91, 125, 101, 'leader'); }, -10);\n    SV.xfmr.setAttribute('aria-label', 'An oil-filled transformer drawn open: its core and windings sit in a tank of oil. ' + (on ? SAYS[def] : 'No defect is in it.'));\n  }\n\n  // ---------- the traces ----------\n  const header = (title, sub) => { tx(8, 16, title, 'lab', 'start'); if (sub) tx(8, 33, sub, 'mu', 'start'); };\n  const TXS = [76, 132, 188, 244, 300], IR_V = [0.9, 0.78, 0.64, 0.48, 0.3], GAS_V = [0.16, 0.22, 0.28, 0.34, 0.78];\n  // A yearly trend: each sample arrives in turn, and the line grows to it.\n  function trend(vals, aOf, ylab, xlab) {\n    ln(44, 46, 44, 150, 'axis'); ln(44, 150, 320, 150, 'axis');\n    tx(52, 52, ylab, 'mu', 'start'); tx(170, 172, xlab, 'mu'); tx(300, 172, 'now', 'mu');\n    const P = vals.map((v, k) => [TXS[k], 150 - v * 96]);\n    P.forEach((q, k) => {\n      const a = aOf(k);\n      if (k > 0) { const s = Math.min(aOf(k - 1), a), A = P[k - 1]; if (s > 0) ln(A[0], A[1], K.lerp(A[0], q[0], s), K.lerp(A[1], q[1], s), 'tline'); }\n    });\n    P.forEach((q, k) => { const a = aOf(k); if (a > 0) part(a, () => circ(q[0], q[1], 4.5, 'dot')); });\n  }\n  function drawIR() {\n    header('IR and PI: resistance to earth', 'a sketch, no scale');\n    trend(IR_V, (k) => arr(trSince + 0.2 + 0.3 * k, 0.5), 'corrected IR', 'one reading a year');\n    part(arr(trSince + 1.7, 0.5), () => tx(268, 100, 'falling', 't', 'start'));\n    return 'A sketch of five yearly insulation resistance readings, each corrected, falling year on year.';\n  }\n  function drawWR(d, st) {\n    const b = barsOf(d), band = bandOf(d), avg = avgOf(b), lo = avg * 0.96, hi = avg * 1.045;\n    const Y = (v) => 150 - (v - lo) / (hi - lo) * 98, yT = Y(avg * (1 + band / 100)), yB = Y(avg * (1 - band / 100));\n    header('winding resistance, four-wire', 'each phase, end to end');\n    pth('M90 48V134l-5 3 10 4-5 3V150', 'axis'); ln(90, 150, 266, 150, 'axis');\n    tx(84, 145, 'axis cut', 'mu', 'end'); tx(84, 166, 'phase', 'mu', 'end');\n    const aB = arr(trSince + 1.2, 0.6);\n    // The limit band stays hidden on the puzzles that ask about it, until the limit puzzle is checked.\n    const bandOn = !d.hideBand || (d.hideBand === 'unsolved' && solved(st));\n    if (bandOn) part(aB, () => { box(90, yT, 176, yB - yT, 'band'); tx(84, yT + 4, '±' + band + NB + '% limit', 'lab', 'end'); });\n    const xs = [118, 178, 238];\n    b.forEach((v, k) => {\n      const g = arr(trSince + 0.2 + 0.15 * k, 0.8), top = K.lerp(150, Y(v), g), out = 100 * Math.abs(v - avg) / avg > band + 1e-9;\n      if (g > 0.001) box(xs[k] - 20, top, 40, 150 - top, 'bar' + (out ? ' out' : ''));\n      tx(xs[k], 166, ['U', 'V', 'W'][k], 'mu');\n      part(arr(trSince + 0.9 + 0.15 * k, 0.5), () => tx(xs[k], 180, ohm(v), out ? 'wt' : 't'));\n    });\n    part(aB, () => { ln(90, Y(avg), 266, Y(avg), 'avg'); tx(272, Y(avg) - 3, 'average', 't', 'start'); tx(272, Y(avg) + 12, ohm(avg), 't', 'start'); });\n    return 'Three bars, one for each phase, U, V and W: ' + b.map(ohm).join(', ') + '. A dashed line marks their average, ' + ohm(avg) + (bandOn ? ', with a band ' + band + ' % either side.' : '.');\n  }\n  function wave(f, pr, x0, w, cy, amp) {\n    const N = 140, pts = [];\n    for (let k = 0; k <= Math.floor(N * pr); k++) { const u = k / N; pts.push(r1(x0 + u * w) + ' ' + r1(cy - amp * Math.exp(-2.2 * u) * Math.cos(2 * Math.PI * f * u))); }\n    return pts.length > 1 ? 'M' + pts.join('L') : '';\n  }\n  function drawSurge() {\n    header('surge comparison', 'voltage against time · a sketch, no scale');\n    ln(44, 56, 44, 146, 'axis'); ln(44, 100, 320, 100, 'zero');\n    tx(52, 52, 'voltage', 'mu', 'start'); tx(320, 162, 'time', 'mu', 'end');\n    const pr = lin(trSince + 0.2, 1.8), g = wave(3, pr, 44, 276, 100, 40), f = wave(3.75, pr, 44, 276, 100, 40);\n    if (g) { pth(g, 'wgood'); pth(f, 'wbad'); }\n    ln(44, 175, 62, 175, 'wgood'); tx(68, 179, 'good phase', 't', 'start');\n    ln(160, 175, 178, 175, 'wbad'); tx(184, 179, 'shorted phase', 't', 'start');\n    return 'Two ringing waves against time: a good phase and the shorted phase, which rings faster, so the two traces part.';\n  }\n  const PDS = [[0.05, 7], [0.08, 11], [0.11, 8], [0.14, 13], [0.17, 9], [0.2, 12], [0.225, 8], [0.55, 7], [0.58, 11], [0.61, 8], [0.64, 13], [0.67, 9], [0.7, 12], [0.725, 8]];\n  function drawPD() {\n    header('partial discharge: one cycle', 'a sketch, no scale');\n    ln(44, 56, 44, 146, 'axis'); ln(44, 100, 320, 100, 'zero');\n    tx(320, 162, 'time', 'mu', 'end');\n    const pr = lin(trSince + 0.2, 2.0), N = 120, pts = [];\n    for (let k = 0; k <= Math.floor(N * pr); k++) { const u = k / N; pts.push(r1(44 + u * 276) + ' ' + r1(100 - 40 * Math.sin(2 * Math.PI * u))); }\n    if (pts.length > 1) pth('M' + pts.join('L'), 'vline');\n    PDS.forEach((s) => {\n      if (s[0] > pr) return;\n      const x = 44 + s[0] * 276, y = 100 - 40 * Math.sin(2 * Math.PI * s[0]), dir = s[0] < 0.5 ? -1 : 1;\n      ln(x, y, x, y + dir * s[1], 'spike');\n    });\n    ln(44, 175, 62, 175, 'vline'); tx(68, 179, 'voltage', 't', 'start');\n    ln(150, 169, 150, 181, 'spike'); tx(158, 179, 'discharges', 't', 'start');\n    return 'One cycle of the voltage, with short discharge spikes as it climbs towards each peak.';\n  }\n  function drawMCSA() {\n    const off = sbOff(SLIP), X = (f) => 40 + (f - 45) * 28, g = arr(trSince + 0.2, 0.9);\n    header(\"motor current: one phase's spectrum\", 'full load, slip 0.02 · a sketch, no scale');\n    tx(8, 50, 'sidebands 2 × 0.02 × 50 = ' + fmtN(off) + NB + 'Hz either side', 'mu', 'start');\n    ln(40, 148, 320, 148, 'axis');\n    const peak = (f, h) => pth('M' + r1(X(f) - 9) + ' 148L' + r1(X(f)) + ' ' + r1(148 - h * g) + 'L' + r1(X(f) + 9) + ' 148Z', 'spec');\n    peak(F, 84); peak(F - off, 22); peak(F + off, 22);\n    [F - off, F, F + off].forEach((f) => { ln(X(f), 148, X(f), 152, 'axis'); tx(X(f), 166, fmtN(f) + NB + 'Hz', 'mu'); });\n    part(arr(trSince + 0.9, 0.5), () => { tx(X(F - off), 116, 'sideband', 'mu'); tx(X(F + off), 116, 'sideband', 'mu'); });\n    return 'A spectrum of one phase current at full load: a main peak at 50 Hz and two small sidebands, at ' + fmtN(F - off) + ' and ' + fmtN(F + off) + ' Hz.';\n  }\n  function drawThermal() {\n    header('thermal image: terminal box', 'under load · a sketch, no scale');\n    box(80, 48, 180, 112, 'tbox', 6);\n    [130, 170, 210].forEach((x, k) => { ln(x, 48, x, 116, 'lead'); circ(x, 124, 7, 'stud'); tx(x, 176, 'UVW'[k], 'mu'); });\n    const a = arr(trSince + 0.2, 1.2);\n    part(a, () => { [30, 20, 12].forEach((r) => circ(210, 124, r * (0.6 + 0.4 * a), 'halo')); circ(210, 124, 7, 'wfill'); tx(270, 128, 'hot joint', 'wt', 'start'); ln(267, 124, 242, 124, 'leader'); });\n    return 'The three leads in the terminal box under load. The W joint glows hot.';\n  }\n  function drawOil(d, st) {\n    header('oil gas: gas dissolved in the oil', 'a sketch, no scale');\n    const two = !!d.twoOnly && !solved(st), late = !!d.twoOnly;\n    const aOf = (k) => (two ? (k < 3 ? 0 : arr(trSince + 0.2 + 0.3 * (k - 3), 0.5)) : late ? (k < 3 ? arr(solvedAt + 0.2 + 0.3 * k, 0.5) : arr(trSince + 0.2 + 0.3 * (k - 3), 0.5)) : arr(trSince + 0.2 + 0.3 * k, 0.5));\n    trend(GAS_V, aOf, 'gas in the oil', 'one sample a year');\n    if (!two) part(arr((late ? solvedAt : trSince) + 1.7, 0.5), () => { tx(150, 108, 'gentle rise', 't'); tx(266, 84, 'steep rise', 't', 'end'); });\n    return two ? 'The last two yearly samples of gas dissolved in the oil.' : 'Five yearly samples of gas dissolved in the oil: a gentle rise for four years, then a steep one.';\n  }\n  const TRACE = { ir: drawIR, wr: drawWR, surge: drawSurge, pd: drawPD, mcsa: drawMCSA, thermal: drawThermal, oil: drawOil };\n  function drawTrace(d, st, p) {\n    G = GR.trace; G.textContent = '';\n    const open = openOf(p.defect, p.trace);\n    REC.open = open;\n    if (!open) { K.fade(GR.trace, 1, 0); tx(170, 96, p.defect === 'none' ? 'No defect in yet' : 'No trace open', 'mu'); SV.trace.setAttribute('aria-label', 'No trace is open.'); return; }\n    const said = TRACE[open](d, st);\n    K.fade(GR.trace, arr(trSince, 0.4), 0);\n    SV.trace.setAttribute('aria-label', said);\n  }\n\n  // ---------- the puzzle cards ----------\n  function frame(h) { SV.card.setAttribute('viewBox', '0 0 340 ' + h); box(10, 6, 320, h - 12, 'card', 12); }\n  function cardWire(sv) {\n    frame(240);\n    const a = sv ? arr(solvedAt + 0.2, 0.6) : 0, b = sv ? arr(solvedAt + 0.8, 0.6) : 0, c = sv ? arr(solvedAt + 1.3, 0.6) : 0;\n    tx(170, 28, sv ? 'four-wire: it reads the winding alone' : 'one motor phase, measured two-wire', 'mu');\n    box(16, 44, 96, 80, 'meter', 8); box(26, 54, 76, 28, 'disp', 4); tx(64, 112, 'meter', 'mu');\n    if (!sv) tx(64, 74, '?', 'tb'); else part(b, () => tx(64, 74, ohm(1.2), 'tb'));\n    pth('M196 150a12 12 0 0 1 24 0a12 12 0 0 1 24 0a12 12 0 0 1 24 0a12 12 0 0 1 24 0', 'coil');\n    tx(244, 128, 'motor phase ' + ohm(1.2), 't');\n    pth('M112 70H176V150H196', 'wire'); pth('M64 124V184H312V150H292', 'wire');\n    tx(150, 62, 'lead 0.05' + NB + 'Ω', 't'); tx(188, 200, 'lead 0.05' + NB + 'Ω', 't');\n    if (sv) part(a, () => { pth('M112 98H164V164H196V152', 'sense'); pth('M84 124V172H292V152', 'sense'); tx(138, 92, 'sense', 'lab'); tx(240, 165, 'sense', 'lab'); });\n    if (sv) part(c, () => tx(170, 226, 'two-wire: 1.200 + 0.05 + 0.05 = ' + ohm(twoWire(1.2, 0.05)), 't'));\n    return sv ? 'The circuit redrawn four-wire: two leads carry the current, and two sense leads clip right at the winding, so the meter reads 1.200 Ω. Two-wire it read 1.300 Ω.'\n      : 'A meter measures one motor phase of 1.200 Ω two-wire, through two leads of 0.05 Ω each. Its display shows a question mark.';\n  }\n  function cardIR() {\n    frame(176);\n    tx(170, 28, 'a 440' + NB + 'V pump motor', 'mu');\n    box(60, 42, 220, 118, 'irt', 12);\n    tx(170, 68, 'IR and PI', 'tb');\n    tx(84, 102, 'IR to earth', 't', 'start'); tx(256, 102, '2' + NB + 'GΩ', 'tb', 'end');\n    ln(80, 116, 260, 116, 'rowl');\n    tx(84, 142, 'PI', 't', 'start'); tx(256, 142, '3', 'tb', 'end');\n    return 'The IR and PI results of a 440 V pump motor: 2 GΩ to earth, and a PI of 3.';\n  }\n  function cardSlot() {\n    frame(206);\n    tx(170, 28, 'one slot of the motor, in section', 'mu');\n    box(40, 40, 260, 152, 'core', 0);\n    box(136, 40, 68, 132, 'air', 0);\n    pth('M140 48V166H200V48H194V160H146V48Z', 'liner');\n    box(150, 58, 40, 46, 'cu', 3); box(150, 110, 40, 46, 'cu', 3);\n    box(138, 42, 64, 7, 'wedge', 2);\n    tx(52, 62, 'core', 't', 'start');\n    tx(212, 86, 'slot insulation', 't', 'start'); ln(210, 82, 201, 90, 'leader');\n    tx(212, 136, 'copper', 't', 'start'); ln(210, 132, 191, 132, 'leader');\n    add(K.svg('ellipse', { class: 'wfill', cx: 143, cy: 128, rx: 2.4, ry: 7 }));\n    tx(118, 132, 'void', 'wt', 'end'); ln(121, 128, 139, 128, 'leader');\n    return 'One slot of the motor in section: copper inside the slot insulation, in the core, with a small void in the insulation wall.';\n  }\n  function cardThree() {\n    frame(190);\n    tx(170, 28, \"one motor's results\", 'mu');\n    tx(30, 62, 'IR and PI', 'tb', 'start'); tx(310, 62, 'good', 't', 'end');\n    ln(24, 80, 316, 80, 'rowl');\n    tx(30, 106, 'Phases', 'tb', 'start'); tx(310, 106, 'within 0.5' + NB + '% of the average', 't', 'end');\n    ln(24, 124, 316, 124, 'rowl');\n    tx(30, 152, 'Surge', 'tb', 'start');\n    pth(wave(3, 1, 96, 96, 148, 14), 'wgood'); pth(wave(3, 1, 96, 96, 148, 14), 'twin');\n    tx(310, 152, 'traces together', 't', 'end');\n    return \"One motor's results: IR and PI good, the phases within 0.5 % of the average, and the two surge traces together.\";\n  }\n  const CARDS = { wire: cardWire, ir: cardIR, slot: cardSlot, three: cardThree };\n\n  // The pictures for a step in a state; returns what they drew, for the checks.\n  function scene(i, st, p) {\n    const d = STEPS[i], f = figs(d, st);\n    REC = { texts: [], motor: '', xfmr: '', open: null };\n    if (f.card) { G = GR.card; G.textContent = ''; SV.card.setAttribute('aria-label', CARDS[d.card](solved(st))); }\n    else { drawMotor(p.defect); drawXfmr(p.defect); paintTiles(p, d, st); drawTrace(d, st, p); }\n    const groups = f.card ? [GR.card] : [GR.motor, GR.xfmr, GR.trace];\n    REC.texts = [].concat.apply([], groups.map((g) => Array.from(g.querySelectorAll('text')).map((n) => n.textContent)));\n    if (f.live) TESTS.forEach((t) => REC.texts.push(TILE[t.id].n.textContent));\n    return REC;\n  }\n  function paint() { const i = at(); scene(i, S[i], K.params()); }\n\n  // What is happening now, cause then effect.\n  function sayFor(p, d) {\n    const open = openOf(p.defect, p.trace);\n    if (p.defect === 'damp') return \"Damp lowers the insulation's resistance to earth, so IR and PI see it. The surge test waits until they pass.\";\n    if (p.defect === 'joint') {\n      if (open === 'thermal') return 'The loose joint adds resistance to phase W, so it runs hot under load, and the camera sees it.';\n      const out = worstOf(barsOf(d)) > bandOf(d);\n      if (d.hideBand === 'always') return 'The loose joint adds resistance to phase W, so W reads higher than the other two.';\n      return 'The loose joint adds resistance to phase W, so W reads higher than the other two. It sits ' + (out ? 'outside' : 'inside') + ' the ' + bandOf(d) + ' % limit.';\n    }\n    if (p.defect === 'turn') return 'Two turns short together, so that phase rings faster and its trace parts from the good one. IR and PI see nothing, because all the turns sit at one voltage on that test.';\n    if (p.defect === 'void') return 'Sparks jump across the void as the voltage climbs, so partial discharge picks them up. The sound insulation round it still blocks leakage to earth.';\n    if (p.defect === 'bar') return 'The broken bar makes the current swell and fade, so two sidebands stand either side of 50 Hz. The stator tests see nothing, because the fault is in the rotor.';\n    if (p.defect === 'oil') return 'Heat breaks a little oil and paper down into gas, so the gas in the oil climbs faster than ageing alone would make it.';\n    return '';\n  }\n  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = stepOf(p.step), d = STEPS[i], st = S[i];\n    if (i !== lastStep) {\n      lastStep = i; lastLive = null; enter('stepbox');\n      reopen(i);\n      if (d.show && d.demo && !quiet()) startDemo(d); else anim.pause();\n      K.refresh();\n      return;\n    }\n    // A puzzle keeps its own defect: the tray is off there, so a defect or trace set from outside\n    // goes back to the puzzle's own (a lit tile may still open its trace).\n    if (!d.show && !finished) {\n      const s = openState(i), own = [(d.set || NONE).defect, s.defect];\n      if (own.indexOf(p.defect) < 0) { applySet(s); K.refresh(); return; }\n      const okTr = [(d.set || NONE).trace, s.trace, 'none'];\n      if (lookOf(p.defect, p.trace)[0] !== LIT && okTr.indexOf(p.trace) < 0) { applySet({ trace: p.defect === s.defect ? s.trace : (d.set || NONE).trace }); K.refresh(); return; }\n    }\n    let fresh = false;\n    if (p.defect !== lastDef) { lastDef = p.defect; defSince = clock; fresh = true; }\n    if (p.trace !== lastTr) { lastTr = p.trace; trSince = clock + (fresh ? 0.45 : 0); fresh = true; }\n    if (fresh) motionEnd = Math.max(motionEnd, clock + 3);\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const sv = solved(st), f = figs(d, st);\n    if (lastLive === false && f.live) enter('live');\n    lastLive = f.live;\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;\n    TASKS.forEach((n, k) => { n.hidden = k !== i; });\n    WHYS.forEach((n, k) => { if (n) n.hidden = k !== i || !st.why; });\n    paint();\n    hide('cardfig', !f.card); hide('live', !f.live); hide('tray', !trayOn());\n    DEFECTS.forEach((x) => CHIPS[x.id].el.setAttribute('aria-pressed', p.defect === x.id ? 'true' : 'false'));\n    const sayOn = f.live && (d.show ? st.moved : sv);\n    el('say').hidden = !sayOn;\n    write(el('say'), sayOn ? sayFor(p, d) : '');\n    replayBtn.el.hidden = !(d.show && d.demo) || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      b.setLabel(opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });\n    el('answers').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sv;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    write(fb, d.show ? '' : st.res === 'right' ? \"That's it.\" : st.res === 'shown' ? 'Here is the working.' :\n      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sv && (st.tries === 0 || d.kind === 'typed');\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sv);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n    go();\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const IX = (name) => STEPS.findIndex((d) => d.name === name);\n  const solvedSt = () => Object.assign(blank(), { res: 'right' });\n  const sp1 = (s) => String(s).replace(/\\s/g, ' ');\n  const hasWant = (texts, want) => texts.some((t) => {\n    const s = sp1(t);\n    for (let k = s.indexOf(want); k >= 0; k = s.indexOf(want, k + 1)) if (!/[\\d.]/.test(s.charAt(k - 1))) return true;\n    return false;\n  });\n  // A step drawn in the state given, settled: what it shows.\n  function drawn(i, st, over) {\n    const keep = S[i], keepFull = FULL;\n    S[i] = st; FULL = true;\n    try {\n      const p = Object.assign({}, K.params(), openState(i), over || {});\n      p.step = i;\n      return scene(i, st, p);\n    } finally { S[i] = keep; FULL = keepFull; paint(); }\n  }\n\n  K.check('Two-wire, the meter reads 1.200 + 0.05 + 0.05 = 1.300 Ω, so the leads add more than 8 %; redrawn four-wire it reads 1.200 Ω', () => {\n    const b = drawn(IX('Two-wire'), solvedSt());\n    return near(twoWire(1.2, 0.05), 1.3, 1e-12) && 100 * 0.1 / 1.2 > 8 && hasWant(b.texts, '1.300 Ω') && hasWant(b.texts, '1.200 Ω');\n  });\n  K.check('The phases 1.200, 1.204 and 1.260 Ω average 1.221 Ω, and the worst sits 3.2 % above it', () => {\n    const i = IX('Loose joint'), o = K.at({ step: i, defect: 'joint', trace: 'wr' }), r = drawn(i, blank(), { defect: 'joint', trace: 'wr' });\n    return near(avgOf(BARS_A), 1.2213333, 1e-6) && typeof o.worst === 'number' && o.worst.toFixed(1) === '3.2' && hasWant(r.texts, '1.221 Ω') && hasWant(r.texts, '1.260 Ω');\n  });\n  K.check('Random-wound: 1.200, 1.212 and 1.236 Ω average 1.216 Ω, the worst 0.020 Ω off, 0.0164 or 1.6 %, with the slips 3.0 % and 1.3 %. Form-wound: 0.400, 0.402 and 0.410 Ω average 0.404 Ω, the worst 0.006 Ω off, 0.0149 or 1.5 %, with the slips 2.5 % and 1.0 %', () =>\n    near(avgOf(BARS_B), 1.216, 1e-12) && near(gapOf(BARS_B), 0.02, 1e-9) && (gapOf(BARS_B) / avgOf(BARS_B)).toFixed(4) === '0.0164' && worstOf(BARS_B).toFixed(1) === '1.6' &&\n    near(100 * (1.236 - 1.2) / 1.2, 3, 1e-9) && (100 * (1.216 - 1.2) / 1.216).toFixed(1) === '1.3' &&\n    near(avgOf(BARS_C), 0.404, 1e-12) && near(gapOf(BARS_C), 0.006, 1e-9) && (gapOf(BARS_C) / avgOf(BARS_C)).toFixed(4) === '0.0149' && worstOf(BARS_C).toFixed(1) === '1.5' &&\n    near(100 * (0.41 - 0.4) / 0.4, 2.5, 1e-9) && (100 * (0.404 - 0.4) / 0.404).toFixed(1) === '1.0' &&\n    K.at({ step: IX('Random-wound'), defect: 'joint', trace: 'wr' }).worst.toFixed(1) === '1.6' && K.at({ step: IX('Form-wound'), defect: 'joint', trace: 'wr' }).worst.toFixed(1) === '1.5');\n  K.check('The resistance unbalance limit is 2% from the average for random windings and 1% from the average for form coil windings: 3.2 % fails, 1.6 % passes a random winding, and 1.5 % fails a form-wound one', () =>\n    bandOf(STEPS[IX('Random-wound')]) === 2 && bandOf(STEPS[IX('Form-wound')]) === 1 && worstOf(BARS_A) > 2 && worstOf(BARS_B) < 2 && worstOf(BARS_C) > 1, { source: SRC_PE });\n  K.check('By comparing the phases, the lead-to-lead resistance test can detect high resistance joints in winding and lead connections: a loose lead joint lights Winding resistance, and Thermal too', () =>\n    lookOf('joint', 'wr')[0] === LIT && lookOf('joint', 'thermal')[0] === LIT && lookOf('joint', 'mcsa')[0] === HINT && seenOf('joint') === 2, { source: SRC_PE });\n  K.check('The surge test can detect turn-to-turn, coil-to-coil or phase-to-phase shorts: a turn short lights Surge, while IR and PI stay grey', () =>\n    lookOf('turn', 'surge')[0] === LIT && lookOf('turn', 'ir')[0] === OFF && lookOf('turn', 'wr')[0] === HINT && lookOf('turn', 'mcsa')[0] === HINT && seenOf('turn') === 1, { source: SRC_PE });\n  K.check('Perform the surge test only if the winding has an acceptable IR value and, if applicable, an acceptable PI value: with a damp winding, Surge is marked test later and reads Not until IR and PI pass', () =>\n    lookOf('damp', 'ir')[0] === LIT && lookOf('damp', 'surge')[0] === WAIT && lookOf('damp', 'surge')[1] === 'Not until IR and PI pass' && seenOf('damp') === 1, { source: SRC_PE });\n  K.check('Partial discharge is a localized dielectric breakdown within voids, delamination or at surfaces of the insulation: a void lights Partial discharge, and IR and PI stay grey', () =>\n    lookOf('void', 'pd')[0] === LIT && lookOf('void', 'ir')[0] === OFF && seenOf('void') === 1);\n  K.check('Some gas generation is expected from normal aging, so normal and excessive gassing rates must be told apart: the trend rises gently, then steeply, and only Oil gas lights for the hot spot', () => {\n    const g = GAS_V.slice(1).map((v, k) => v - GAS_V[k]);\n    return g.slice(0, 3).every((x) => near(x, g[0], 1e-9)) && g[3] > 5 * g[0] && lookOf('oil', 'oil')[0] === LIT && seenOf('oil') === 1 &&\n      lookOf('oil', 'ir')[1] === 'Oil reads a PI near 1 anyway' && lookOf('oil', 'mcsa')[1] === 'Motors only';\n  });\n  K.check('If the insulation is in good condition, the PI will be 2.0 or higher: the pump motor with a PI of 3 reads as good to earth, yet a turn short leaves IR and PI grey', () =>\n    3 >= 2.0 && lookOf('turn', 'ir')[0] === OFF, { source: SRC_MG });\n  K.check('At full load with slip 0.02, the broken bar puts sidebands 2 × 0.02 × 50 = 2 Hz either side, at 48 and 52 Hz, and only Motor current lights', () => {\n    const r = drawn(IX('Still hiding'), solvedSt());\n    return near(sbOff(SLIP), 2, 1e-12) && near(F - sbOff(SLIP), 48, 1e-12) && r.open === 'mcsa' && hasWant(r.texts, '48 Hz') && hasWant(r.texts, '52 Hz') &&\n      seenOf('bar') === 1 && ['ir', 'wr', 'surge', 'pd'].every((t) => lookOf('bar', t)[0] === OFF);\n  });\n  K.check('One defect is in at a time, each in its own machine, and every motor defect reads No oil in this motor on Oil gas', () => {\n    const i = IX('Loose joint');\n    const a = drawn(i, blank(), { defect: 'joint', trace: 'wr' }), b = drawn(i, blank(), { defect: 'oil', trace: 'oil' }), c = drawn(i, blank(), { defect: 'bar', trace: 'mcsa' });\n    return DEFECTS.filter((x) => x.at === 'motor').every((x) => lookOf(x.id, 'oil')[1] === 'No oil in this motor') &&\n      a.motor === 'joint' && a.xfmr === '' && b.motor === '' && b.xfmr === 'oil' && c.motor === 'bar' && c.xfmr === '';\n  });\n  K.check('Worst phase off average shows a % only while the winding resistance trace is open; otherwise it shows –', () =>\n    typeof K.at({ defect: 'joint', trace: 'wr' }).worst === 'number' && K.at({ defect: 'joint', trace: 'thermal' }).worst === '–' &&\n    K.at({ defect: 'turn', trace: 'wr' }).worst === '–' && K.at({ defect: 'damp', trace: 'ir' }).worst === '–' && K.at(NONE).worst === '–');\n  K.check('Every typed answer is worked from the rule (1.200 + 0.05 + 0.05 = 1.300 Ω, 0.020 ÷ 1.216 = 1.6 %, 0.006 ÷ 0.404 = 1.5 %); each is accepted with or without its unit, and each slip is refused with its own hint', () =>\n    STEPS.every((d) => {\n      if (d.kind !== 'typed') return true;\n      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit };\n      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.want, sp);\n      return sp1(d.want) === sp1(K.fmt(d.answer, { decimals: d.decimals }) + ' ' + d.unit) && r.state === 'right' && u.state === 'right' &&\n        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });\n    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '1.3,1.6,1.5');\n  K.check('Before a typed answer is checked, nothing on screen shows it; once checked, the picture or the readout does', () =>\n    STEPS.every((d, i) => {\n      if (d.kind !== 'typed') return true;\n      const a = drawn(i, blank()), b = drawn(i, solvedSt()), w = sp1(d.want);\n      if (d.hideWorst) {\n        const v = K.at(Object.assign({ step: i }, openState(i))).worst;\n        return !hasWant(a.texts, w) && sp1(worstTxt(i, blank(), v)) === '?' && sp1(worstTxt(i, solvedSt(), v)) === w;\n      }\n      return !hasWant(a.texts, w) && hasWant(b.texts, w);\n    }));\n\n  K.check('Before the limit puzzle is checked, the trace shows no limit band; the Surge tile on the order puzzle shows no line until checked', () => {\n    const a = drawn(IX('Random-wound'), solvedSt()), b = drawn(IX('Inside the limit'), blank()), c = drawn(IX('Inside the limit'), solvedSt()), e = drawn(IX('Test order'), blank());\n    return !a.texts.some((t) => /limit/.test(t)) && !b.texts.some((t) => /limit/.test(t)) && c.texts.some((t) => /limit/.test(t)) && !e.texts.some((t) => /Not until/.test(t));\n  });\n\n  K.ready();\n</script>",
+  "title": "Which test sees the fault",
+  "brief": "The one thing you should see is the IR tile stay grey while the Surge tile lights and its traces part when you drag a turn-to-turn short into the winding. IR’s path runs to earth, not between turns.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Two-wire, the meter reads 1.200 + 0.05 + 0.05 = 1.300 Ω, so the leads add more than 8 %; redrawn four-wire it reads 1.200 Ω",
+     "ok": true
+    },
+    {
+     "label": "The phases 1.200, 1.204 and 1.260 Ω average 1.221 Ω, and the worst sits 3.2 % above it",
+     "ok": true
+    },
+    {
+     "label": "Random-wound: 1.200, 1.212 and 1.236 Ω average 1.216 Ω, the worst 0.020 Ω off, 0.0164 or 1.6 %, with the slips 3.0 % and 1.3 %. Form-wound: 0.400, 0.402 and 0.410 Ω average 0.404 Ω, the worst 0.006 Ω off, 0.0149 or 1.5 %, with the slips 2.5 % and 1.0 %",
+     "ok": true
+    },
+    {
+     "label": "The resistance unbalance limit is 2% from the average for random windings and 1% from the average for form coil windings: 3.2 % fails, 1.6 % passes a random winding, and 1.5 % fails a form-wound one",
+     "ok": true,
+     "source": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors"
+    },
+    {
+     "label": "By comparing the phases, the lead-to-lead resistance test can detect high resistance joints in winding and lead connections: a loose lead joint lights Winding resistance, and Thermal too",
+     "ok": true,
+     "source": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors"
+    },
+    {
+     "label": "The surge test can detect turn-to-turn, coil-to-coil or phase-to-phase shorts: a turn short lights Surge, while IR and PI stay grey",
+     "ok": true,
+     "source": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors"
+    },
+    {
+     "label": "Perform the surge test only if the winding has an acceptable IR value and, if applicable, an acceptable PI value: with a damp winding, Surge is marked test later and reads Not until IR and PI pass",
+     "ok": true,
+     "source": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors"
+    },
+    {
+     "label": "Partial discharge is a localized dielectric breakdown within voids, delamination or at surfaces of the insulation: a void lights Partial discharge, and IR and PI stay grey",
+     "ok": true
+    },
+    {
+     "label": "Some gas generation is expected from normal aging, so normal and excessive gassing rates must be told apart: the trend rises gently, then steeply, and only Oil gas lights for the hot spot",
+     "ok": true
+    },
+    {
+     "label": "If the insulation is in good condition, the PI will be 2.0 or higher: the pump motor with a PI of 3 reads as good to earth, yet a turn short leaves IR and PI grey",
+     "ok": true,
+     "source": "https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing"
+    },
+    {
+     "label": "At full load with slip 0.02, the broken bar puts sidebands 2 × 0.02 × 50 = 2 Hz either side, at 48 and 52 Hz, and only Motor current lights",
+     "ok": true
+    },
+    {
+     "label": "One defect is in at a time, each in its own machine, and every motor defect reads No oil in this motor on Oil gas",
+     "ok": true
+    },
+    {
+     "label": "Worst phase off average shows a % only while the winding resistance trace is open; otherwise it shows –",
+     "ok": true
+    },
+    {
+     "label": "Every typed answer is worked from the rule (1.200 + 0.05 + 0.05 = 1.300 Ω, 0.020 ÷ 1.216 = 1.6 %, 0.006 ÷ 0.404 = 1.5 %); each is accepted with or without its unit, and each slip is refused with its own hint",
+     "ok": true
+    },
+    {
+     "label": "Before a typed answer is checked, nothing on screen shows it; once checked, the picture or the readout does",
+     "ok": true
+    },
+    {
+     "label": "Before the limit puzzle is checked, the trace shows no limit band; the Surge tile on the order puzzle shows no line until checked",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "defect",
+    "trace"
+   ],
+   "readouts": [
+    "seen",
+    "worst"
+   ],
+   "outputs": [
+    "seen",
+    "worst"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "steps": [
+      "Two-wire",
+      "Two machines",
+      "Loose joint",
+      "Random-wound",
+      "Inside the limit",
+      "Turn short",
+      "Sound to earth",
+      "Test order",
+      "Void",
+      "Void test",
+      "Hot spot",
+      "Gas trend",
+      "Still hiding",
+      "Form-wound"
+     ],
+     "value": 0
+    },
+    {
+     "id": "defect",
+     "kind": "choice",
+     "label": "Defect",
+     "options": [
+      "none",
+      "joint",
+      "turn",
+      "void",
+      "damp",
+      "bar",
+      "oil"
+     ],
+     "labels": [
+      "None",
+      "Loose lead joint",
+      "Turn-to-turn short",
+      "Void in slot insulation",
+      "Damp winding",
+      "Broken rotor bar",
+      "Hot spot in the oil"
+     ],
+     "value": "none",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "trace",
+     "kind": "choice",
+     "label": "Trace",
+     "options": [
+      "none",
+      "ir",
+      "wr",
+      "surge",
+      "pd",
+      "mcsa",
+      "thermal",
+      "oil"
+     ],
+     "labels": [
+      "None",
+      "IR and PI",
+      "Winding resistance",
+      "Surge",
+      "Partial discharge",
+      "Motor current",
+      "Thermal",
+      "Oil gas"
+     ],
+     "value": "none",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Loose lead joint",
+    "Turn-to-turn short",
+    "Void in slot insulation",
+    "Damp winding",
+    "Broken rotor bar",
+    "Hot spot in the oil",
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "The test bench"
+   ],
+   "answers": [
+    {
+     "id": "a-wire",
+     "answer": 1.3,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-rand",
+     "answer": 1.6,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-form",
+     "answer": 1.5,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 1
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T15:56:07.416Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Oil gas is judged on the level and kind of gas as well as the rate, so \"what matters is\" the rate overstates; the limit comes from two named repair standards, so \"usual\" is too broad; PD erosion lets a defect grow, not certainly."
+   },
+   {
+    "path": "practice.text",
+    "problem": "The kept steps are more certain than the explanation: surge needs PI only where it applies; one oil sample with a large or telling gas still matters, so \"not as one number\" is too absolute; and warm running has other causes, so surge is a good next test, not the only one."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "The worst-phase rule lacks the absolute gap, so a low phase furthest from the average would read negative; the 48 and 52 Hz sidebands are computed but their rule (2 × slip × 50 Hz) is never stated; and screen 12 implies the gassing rate alone decides, though level and kind of gas matter too."
+   },
+   {
+    "path": "interactive.ignores",
+    "problem": "The model measures each phase end to end, but a motor with only three leads can be measured only lead to lead; the lesson should say that simplification so Dan is not puzzled on a real three-lead machine."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

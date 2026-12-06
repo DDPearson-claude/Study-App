@@ -1,0 +1,963 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { position: relative; }
+  .pz, .lead, .caption { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, #live > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .fig { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  #live .key { justify-content: center; }
+  .kring { display: inline-block; flex: none; box-sizing: border-box; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--k-warn); }
+  .kring.hit { border-color: var(--k-accent2); border-width: 2.5px; }
+  .kzone { display: inline-block; flex: none; width: 16px; height: 12px; border-radius: 3px; background: var(--k-sunk); box-shadow: inset 0 0 0 1px var(--k-line); }
+  .key .faint { opacity: .45; }
+  .ksvg { display: inline-block; flex: none; width: 16px; height: 16px; }
+  /* The round's controls: one panel that wraps on a phone. */
+  .ctl { display: grid; gap: 12px; padding: 12px 14px; background: var(--k-panel); border-radius: var(--k-r); }
+  .row .k-btn { flex: 1 1 7rem; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); column-gap: 16px; }
+  .sw .k-field-label, .ng .k-field-label { overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .nudges { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 10px; }
+  .ng { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
+  .ng .k-field-label { grid-column: 1 / -1; font-size: .85rem; }
+  .ng .k-btn { min-width: 44px; padding: 6px 0; font-size: 1rem; }
+  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 8px; }
+  #outs .k-readout { padding: 8px 10px 10px; }
+  #outs .k-readout-label { overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+  /* Drawing */
+  svg .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  svg .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  svg .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  svg .lab { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  svg .wt { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  svg .okt { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  svg .axis { stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .grid { stroke: var(--k-line); stroke-width: 1; }
+  svg .zone { fill: var(--k-sunk); }
+  svg .base { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  svg .base.old { opacity: .45; }
+  svg .alert { stroke: var(--k-amber-line); stroke-width: 2.2; }
+  svg .alert.faint { opacity: .45; }
+  svg .handle { fill: var(--k-amber-line); stroke: var(--k-bg); stroke-width: 2; cursor: ns-resize; }
+  svg .dot { fill: var(--k-accent2); }
+  svg .faring { fill: none; stroke: var(--k-warn); stroke-width: 1.6; }
+  svg .catchring { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; }
+  svg .pfl { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 3 3; }
+  svg .ffl { stroke: var(--k-warn); stroke-width: 1.4; stroke-dasharray: 3 3; }
+  svg .wbar { stroke: var(--k-accent2); stroke-width: 4; }
+  svg .wtick { stroke: var(--k-accent2); stroke-width: 1.6; }
+  svg .abar { stroke: var(--k-muted); stroke-width: 4; }
+  svg .abar.over { stroke: var(--k-warn); }
+  svg .span { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }
+  svg .spanh { fill: var(--k-ink); }
+  svg .spanj { fill: var(--k-bg); }
+  svg .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2; }
+  svg .bandf { fill: var(--k-fill1); }
+  svg .tailf { fill: var(--k-fill2); }
+  svg .alertv { stroke: var(--k-amber-line); stroke-width: 2.2; }
+  svg .leader { stroke: var(--k-muted); stroke-width: 1.1; }
+  svg .card { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }
+  svg .rule { stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .tick { fill: none; stroke: var(--k-accent2); stroke-width: 1.6; }
+  svg .ringm { fill: none; stroke: var(--k-muted); stroke-width: 1.8; }
+  svg .arrow { stroke: var(--k-muted); stroke-width: 1.4; }
+  svg .arrowhead { fill: var(--k-muted); }
+</style>
+
+<p class="lead">An example pump motor's round over two years: insulation, vibration and one lug's temperature rise, from baselines of 800 MΩ, 1.2 mm/s and 1 °C. A warm-up question comes first.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="texts"></div>
+    <svg class="fig" id="cardfig" viewBox="0 0 340 214" width="100%" role="img" aria-label=""><g id="cardg"></g></svg>
+    <div id="live">
+      <div class="key" id="key" aria-hidden="true"></div>
+      <svg class="fig" id="roundfig" viewBox="0 0 340 410" width="100%" role="img" aria-label=""><g id="roundg"></g><g id="handles"></g></svg>
+      <div class="ctl" id="ctl">
+        <div id="c-every"></div>
+        <div class="row" id="c-run"></div>
+        <div class="sw" id="c-sw"></div>
+        <div class="nudges" id="c-nudge"></div>
+      </div>
+      <div class="k-readouts" id="outs"></div>
+    </div>
+    <p class="say" id="say"></p>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+<div id="c-hidden" hidden></div>
+
+<p class="caption">Simulated readings: bell-curve noise round each baseline, with straight climbs after P as sketches.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const hide = (id, h) => { el(id).toggleAttribute('hidden', !!h); };
+  const near = (a, b, tol) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const f1 = (v) => K.fmt(v, { decimals: 1 });
+  const fmtN = (v) => { const r = Math.round(v * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
+  // The lesson's own sources, for the checks that restate them.
+  const SRC_ZONE = 'https://machvory.co.id/en/blog/standar-vibrasi-motor-listrik';
+  const SRC_ALARM = 'https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/';
+  const SRC_IR = 'https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576';
+  const SRC_TIGHT = 'https://siliconwit.com/learn/vibration-condition-monitoring/trending-alarm-limits-baselines';
+  const SRC_PF = 'https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf';
+  const SRC_RESET = 'https://kevos.com/reados/publications/vibration-monitoring-by-the-numbers/severity-trends-and-alarm-limits';
+  const SRC_INT = 'https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf';
+
+  // ---------- the rule (pure) ----------
+  // Three records on one round. Each reading = its baseline + the fault's steady climb after P +
+  // honest noise from a bell curve. A reading past its alert line is a false alarm unless its record
+  // has the fault and the reading comes after P: the first of those is the catch.
+  const REC = ['ir', 'vib', 'dt'];
+  const R = {
+    ir: { name: 'Insulation', title: 'Insulation at 40' + NB + '°C, MΩ', base: 800, sd: 40, rate: -100, step: 10, min: 300, max: 790, open: 720, y: [0, 1000], ticks: [0, 400, 800], down: true },
+    vib: { name: 'Vibration', title: 'Vibration, mm/s', base: 1.2, sd: 0.1, rate: 0.5, step: 0.1, min: 1.3, max: 3.5, open: 1.4, y: [0, 5], ticks: [0, 1.4, 2.8, 4.5] },
+    dt: { name: 'Lug ΔT', title: 'Lug ΔT, °C', base: 1, sd: 0.5, rate: 2.5, step: 0.5, min: 1.5, max: 15, open: 2, y: [0, 20], ticks: [0, 8, 16] },
+  };
+  const ZONES = [1.4, 2.8, 4.5];               // Group 2, rigid base: the A/B, B/C and C/D limits
+  const STEP_B = 0.25 * ZONES[1];              // the alarm step: 25 % of zone B's top
+  const CAP = 1.25 * ZONES[1];                 // no alarm above 1.25 times zone B's top
+  const EVERY = { week: 24 / 104, month: 1, quarter: 3 };
+  const PF = 6, ACT = 2, FIX_AT = 12, NEW_VIB = 0.8;
+  const RUN_SPEED = 2, DEMO_S = 3.6;           // Run: two years in 12 s; a screen's demonstration: 3.6 s
+
+  // Honest noise: a fixed bell-curve draw for each seed, record and moment, so a reading taken at the
+  // same moment reads the same whatever the interval.
+  function mix(a, b, c) {
+    let h = Math.imul((a | 0) ^ 0x9e3779b9, 0x85ebca6b);
+    h = Math.imul(h ^ (h >>> 13) ^ (b | 0), 0xc2b2ae35);
+    h = Math.imul(h ^ (h >>> 16) ^ (c | 0), 0x27d4eb2f);
+    return (h ^ (h >>> 15)) >>> 0;
+  }
+  function uni(s) {
+    let a = s >>> 0;
+    return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function zAt(seed, rec, t) {
+    const g = uni(mix(seed, REC.indexOf(rec) + 1, Math.round(t * 10000)));
+    const u = Math.max(g(), 1e-12), v = g();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  // A vibration fault can't start in the old bearing once the new one is in: it starts after month 12.
+  function effFault(o) {
+    if (!o.fault || o.recs.indexOf(o.fault.rec) < 0) return null;
+    let P = o.fault.P;
+    if (o.repair && o.fault.rec === 'vib' && P < FIX_AT) P = Math.min(17, P + 9);
+    return { rec: o.fault.rec, P };
+  }
+  const baseAt = (o, r, t) => (r !== 'vib' ? R[r].base : o.repair && t > FIX_AT ? NEW_VIB : o.vibBase);
+  const lineAt = (o, r, t) => (r === 'vib' && o.repair && o.reset && t > FIX_AT ? o.line.vib - (o.vibBase - NEW_VIB) : o.line[r]);
+  const trueAt = (o, r, t, f) => baseAt(o, r, t) + (f && f.rec === r && t > f.P ? R[r].rate * (t - f.P) : 0);
+  const pastAt = (r, v, line) => (R[r].down ? v < line : v > line);
+  const CACHE = new Map();
+  function sim(o) {
+    const key = JSON.stringify(o);
+    if (CACHE.has(key)) return CACHE.get(key);
+    const dt = EVERY[o.every] || 1, f = effFault(o), end = f ? f.P + PF : 24, n = Math.round(24 / dt);
+    const times = [];
+    for (let k = 1; k <= n; k++) { const t = k * dt; if (f ? t < end - 1e-9 : t <= 24 + 1e-9) times.push(t); }
+    const s = { times, end, F: f ? end : null, fault: f, pts: {}, caught: null };
+    o.recs.forEach((r) => {
+      let hit = false;
+      s.pts[r] = times.map((t) => {
+        const v = trueAt(o, r, t, f) + R[r].sd * zAt(o.seed, r, t);
+        const q = { t, v, fa: false, hit: false };
+        if (o.lines && pastAt(r, v, lineAt(o, r, t))) {
+          if (f && f.rec === r && t > f.P) { if (!hit) { hit = true; q.hit = true; s.caught = { rec: r, t, v }; } }
+          else q.fa = true;
+        }
+        return q;
+      });
+    });
+    if (CACHE.size > 60) CACHE.clear();
+    CACHE.set(key, s);
+    return s;
+  }
+  const countFA = (s) => Object.keys(s.pts).reduce((n, r) => n + s.pts[r].filter((q) => q.fa).length, 0);
+  const outcomeOf = (s) => (!s.fault ? '' : s.caught ? (s.F - s.caught.t >= ACT - 1e-9 ? 'In time' : 'Too late') : 'Missed at F');
+
+  // One fixed noise for every screen, chosen fairly: the opening round rings 7 or 8 false alarms (7.8
+  // expected), and the screens' sentences hold for it (the month 15 reading stays under 1.9 mm/s).
+  function seedOK(sd) {
+    const z = (t) => zAt(sd, 'vib', t);
+    if (!(z(15) < 0.9 && z(12) < -0.05 && z(18) < 0.9 && z(17) < 1.9)) return false;
+    const base = { seed: sd, every: 'week', lines: true, line: { ir: 720, vib: 1.4, dt: 2 }, repair: false, reset: false, fault: null, recs: REC, vibBase: 1.2 };
+    const a = sim(base), fa = countFA(a), vfa = a.pts.vib.filter((q) => q.fa).length;
+    if (fa < 7 || fa > 8 || vfa < 2 || vfa > 3) return false;
+    const q8 = Object.assign({}, base, { every: 'quarter', line: { ir: 640, vib: 1.9, dt: 3 }, fault: { rec: 'vib', P: 13.8 } });
+    const b = sim(q8), b2 = sim(Object.assign({}, q8, { every: 'month' }));
+    if (countFA(b) || countFA(b2) || !b.caught || !near(b.caught.t, 18) || !b2.caught || !near(b2.caught.t, 16)) return false;
+    const r10 = Object.assign({}, q8, { every: 'month', repair: true, fault: { rec: 'vib', P: 16 }, recs: ['vib'] });
+    const c = sim(r10), c2 = sim(Object.assign({}, r10, { reset: true }));
+    if (countFA(c) || countFA(c2) || !c.caught || !near(c.caught.t, 19) || !c2.caught || !near(c2.caught.t, 18)) return false;
+    const l9 = sim(Object.assign({}, base, { every: 'quarter', line: { ir: 720, vib: 1.9, dt: 2 }, fault: { rec: 'vib', P: 10.6 }, recs: ['vib'] }));
+    return !countFA(l9) && !!l9.caught && near(l9.caught.t, 15);
+  }
+  let SEED = 1;
+  while (SEED < 60000 && !seedOK(SEED)) SEED += 1;
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const DEF = { every: 'week', lines: true, irLine: 720, vibLine: 1.4, dtLine: 2, repair: false, reset: false, frec: 'none', P: 10, month: 24 };
+  const STEPS = [
+    { kind: 'typed', name: 'Honest noise', card: 'bell', ans: 'bell', unit: '%', answer: 2.5, decimals: 1, accept: [2.3], want: '2.5 %',
+      slips: [{ value: 5, hint: 'That counts both sides. A high alert line only rings for readings above it.' }, { value: 95, hint: 'That is the share inside the band.' }],
+      task: 'Honest readings scatter round their mean. Close to 95 % land within two standard deviations. What percentage land more than two standard deviations above it?',
+      hint: 'Find the share outside the band first. Then take the part of it above.',
+      why: '5 % lie outside the band, half on each side. So 2.5 % lie above. A line there rings for about one honest reading in 40.' },
+    { show: true, name: 'The round', set: {},
+      text: "Here is one pump motor's round over two years. Three records share one time line. Top is insulation, corrected to 40 °C. Middle is vibration at the drive-end bearing. Bottom is one lug's temperature above its neighbours. Each starts at its *baseline*, taken when the motor was known to be good. Each wanders a little with honest noise. Each *alert line* sits two standard deviations from its baseline. Run the clock with weekly readings. False alarms count up with no fault at all.",
+      readText: "Here is one pump motor's round over two years. Three records share one time line. Top is insulation, corrected to 40 °C. Middle is vibration at the drive-end bearing. Bottom is one lug's temperature above its neighbours. Each starts at its baseline, taken when the motor was known to be good. Each wanders a little with honest noise. Each alert line sits two standard deviations from its baseline. With weekly readings, false alarms count up with no fault at all." },
+    { kind: 'typed', name: 'Weekly alarms', focus: 'vib', set: {}, hideFA: true, ans: 'week', unit: '', answer: 2.6, decimals: 1, want: '2.6',
+      slips: [{ value: 5.2, hint: 'Only readings above the line ring it. That is 2.5 %, not 5 %.' }, { value: 0.6, hint: 'That is for monthly readings. Weekly makes 104.' }],
+      task: 'Weekly vibration readings for two years make 104 readings. The alert line sits two standard deviations above the baseline. With no fault, how many false alarms do you expect, to one decimal place?',
+      hint: 'Multiply the readings by the share that lands above the line.',
+      why: '104 × 0.025 = 2.6. Three records set like this give 7.8 in two years, on average. Lines that ring for nothing teach people to stop listening.' },
+    { show: true, name: 'A clear line', focus: 'vib', set: { vibLine: 1.9 },
+      text: "A good line sits clear of the noise, yet close enough to see a real change. For vibration, one standard rule sets the alert at the motor's baseline plus 25 % of the top of zone B. On a Group 2 motor with a rigid base, zone B ends at 2.8 mm/s. So the step is 0.7 mm/s. A 1.2 mm/s baseline then alarms at 1.9 mm/s. The line should not normally go above 3.5 mm/s. Here the noise stays well below it." },
+    { kind: 'typed', name: 'Another motor', focus: 'vib', vibBase: 1.6, set: { lines: false, vibLine: 2.3 }, after: { lines: true },
+      ans: 'line', unit: 'mm/s', answer: 2.3, decimals: 1, want: '2.3 mm/s',
+      slips: [{ value: 2, hint: "Add 25 % of zone B's top, which is 2.8 mm/s. Don't take 25 % of the baseline." }, { value: 1.9, hint: "1.9 belonged to a 1.2 mm/s baseline. Start from this motor's own." }, { value: 3.5, hint: 'That is the cap.' }],
+      task: 'Another Group 2 motor on a rigid base has a steady baseline of 1.6 mm/s. Where does its alert line go, in mm/s?',
+      hint: "Add 25 % of zone B's top to this motor's own baseline.",
+      why: '25 % of 2.8 is 0.7 mm/s. 1.6 + 0.7 = 2.3 mm/s. That is under the 3.5 cap and still inside zone B.' },
+    { show: true, name: 'No line', set: { lines: false, vibLine: 1.9, frec: 'vib', P: 13.8, month: 19.8 },
+      text: 'Now the lines are gone. The readings still drop in each week. Just before month 14, a bearing starts to wear. Its vibration climbs reading after reading. Nothing on the record says look. So the round goes on until the motor fails at F. Every reading was taken and logged. None of them led to a decision. A line drawn before the fault turns the same readings into a warning.' },
+    { kind: 'pick', name: 'What was missing', focus: 'vib', set: { lines: false, vibLine: 1.9, frec: 'vib', P: 13.8, month: 19.8 }, after: { lines: true },
+      task: 'Two years of weekly vibration readings sit in a logbook. They climbed for months, then the bearing failed with nobody acting. What was missing?',
+      opts: ['A number that meant look, set before the fault', 'More frequent readings', 'A more accurate instrument'],
+      want: 'A number that meant look, set before the fault',
+      hint: 'Think about what turns a reading into a decision.',
+      hints: { 'More frequent readings': 'Weekly readings already showed the climb.', 'A more accurate instrument': 'The readings were good enough to show the climb.' },
+      why: 'The record held the warning. But no line turned it into a decision.' },
+    { show: true, name: 'Quarterly', set: { every: 'quarter', irLine: 640, vibLine: 1.9, dtLine: 3, frec: 'vib', P: 13.8, month: 19.8 },
+      text: 'Now the line is back at 1.9 mm/s. The bearing starts to wear at P and climbs 0.5 mm/s a month. It crosses the line 1.4 months later, at month 15.2. That is just after a quarterly check. The next check sees it, at month 18. F comes at month 19.8, so 1.8 months are left. A bearing change needs 2 months here. So the catch is too late. Checked monthly, it would be seen at month 16, with 3.8 months left.' },
+    { kind: 'typed', name: 'Least warning', focus: 'vib', markPF: true, hideWarn: true, set: { every: 'quarter', vibLine: 1.9, frec: 'vib', P: 10.6, month: 10.6 }, after: { month: 16.6 },
+      ans: 'least', unit: 'months', answer: 1.6, decimals: 1, want: '1.6 months',
+      slips: [{ value: 3, hint: 'The round sees it only once the reading passes the line.' }, { value: 4.6, hint: 'It can cross just after a check. Take off a whole interval.' }, { value: 1.4, hint: 'That is the time to reach the line. Count on to F, less one interval.' }],
+      task: 'Once a bearing starts to wear, its vibration climbs 0.5 mm/s a month from its 1.2 mm/s baseline. The alert line is at 1.9 mm/s. F comes 6 months after P. Checked every 3 months, what is the least warning left, in months?',
+      hint: 'Find the time to reach the line. Count on to F, then take off one interval.',
+      why: '0.7 mm/s at 0.5 a month takes 1.4 months. 6 − 1.4 = 4.6 months to F. Less 3 months leaves 1.6. That is short of a 2-month job. Monthly checks would leave 3.6.' },
+    { show: true, name: 'After a repair', focus: 'vib', showReset: true, set: { every: 'month', irLine: 640, vibLine: 1.9, dtLine: 3, repair: true, frec: 'vib', P: 16, month: 22 },
+      text: 'At month 12 the bearing is changed. The motor settles round 0.8 mm/s, its new normal. Reset the baseline, and the alert drops to 0.8 + 0.7 = 1.5 mm/s. Forget, and the line stays at 1.9. A new fault starts at month 16. It reaches the old line at month 18.2, not 17.4. That is 0.8 months of warning lost. A repair that raised the level would do the opposite. Then the old line could ring for nothing.' },
+    { kind: 'typed', name: 'New normal', focus: 'vib', set: { every: 'month', vibLine: 1.9, repair: true }, after: { reset: true },
+      ans: 'reset', unit: 'mm/s', answer: 1.5, decimals: 1, want: '1.5 mm/s',
+      slips: [{ value: 1.9, hint: 'That line belonged to the old baseline. The repair set a new normal.' }, { value: 1, hint: "Add 25 % of zone B's top, not 25 % of the baseline." }, { value: 3.5, hint: 'That is the cap, not the line.' }],
+      task: 'After a bearing change, a Group 2 motor on a rigid base settles round 0.8 mm/s. What should its alert line be now, in mm/s?',
+      hint: 'Add the same 0.7 mm/s step to the new baseline.',
+      why: 'Take the new baseline, 0.8 mm/s, and add the 0.7 mm/s step: 1.5 mm/s.' },
+    { show: true, name: 'Record card', card: 'record',
+      text: 'A reading only joins its record if it was taken the same way. Log the load, the winding temperature and the humidity with each one. Correct insulation readings to the base temperature before you plot them. Keep each thermal image with its numbers and an alert temperature. Then review the interval itself. If the rounds find few faults, you may stretch it. If faults are common, shorten it. Stay inside the P-F rule either way.' },
+    { kind: 'pick', name: 'Stretch it?', card: 'motors',
+      task: 'Twelve similar pump motors have had monthly rounds for four years, with no faults found. Their bearings last five years and give six months\' warning. What can you do with the interval?',
+      opts: ['Stretch it a little, staying well inside six months', 'Stretch it towards five years, the bearings\' life', 'Leave it monthly, since an interval is never changed'],
+      want: 'Stretch it a little, staying well inside six months',
+      hint: 'Compare the interval with the warning, not with the life.',
+      hints: { 'Stretch it towards five years, the bearings\' life': 'Life is not the warning. The check must beat the P-F interval.', 'Leave it monthly, since an interval is never changed': 'Few faults found is a reason to review it.' },
+      why: 'Few faults supports a longer interval. But with six months\' warning and two months to act, the check stays well under four months.' },
+    { kind: 'typed', name: 'Correct it', card: 'ins', ans: 'corr', unit: 'MΩ', answer: 150, decimals: 0, want: '150 MΩ',
+      slips: [{ value: 600, hint: 'Warmer insulation reads lower. Going up 10 °C halves it.' }, { value: 300, hint: 'Correct it before it goes on the plot.' }],
+      task: 'A winding reads 300 MΩ at 30 °C. What goes on its plot at the 40 °C base, in MΩ?',
+      hint: 'Each 10 °C rise halves the reading.',
+      why: 'As a rule of thumb, each 10 °C rise halves it. So 300 ÷ 2 = 150 MΩ. Plotted raw, it would look twice as healthy as it is.' },
+  ];
+  // The read-through: a SHOW step reads its own words; a DO step its question. Each still is the
+  // state its picture ends on (a puzzle's, once answered).
+  STEPS.forEach((d) => {
+    d.read = d.show ? (d.readText || d.text).replace(/\*/g, '') : d.task;
+    if (!d.card) d.still = Object.assign({}, DEF, { seed: SEED }, d.set || {}, d.after || {});
+  });
+  const FINISH = 'A routine turns readings into decisions. It needs a baseline, an alert line clear of the noise, and checks often enough to act in time.';
+  const PICK = 'Tap one of the answers.';
+  const stepOf = (v) => K.clamp(Math.round(+v || 0), 0, STEPS.length - 1);
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (MΩ|GΩ|mm\/s|°C|%)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    const str = String(s || '').replace(UNIT_GAP, '$1' + NB + '$2');
+    const re = /\*([^*]+)\*/g;
+    let from = 0, mm;
+    while ((mm = re.exec(str))) {
+      if (mm.index > from) node.appendChild(document.createTextNode(str.slice(from, mm.index)));
+      node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+      from = mm.index + mm[0].length;
+    }
+    if (from < str.length) node.appendChild(document.createTextNode(str.slice(from)));
+  }
+  const TASKS = STEPS.map((d) => { const n = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(n, d.show ? d.text : d.task); el('texts').appendChild(n); return n; });
+  const WHYS = STEPS.map((d) => { if (d.show) return null; const n = K.el('div', { class: 'note why' }); write(n, d.why); el('whys').appendChild(n); return n; });
+
+  // ---------- each step's state ----------
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false;
+  let clock = 0, motionEnd = 0, solvedAt = -1e9, lastRunEnd = -1e9, run = null, runM = 0, demoTo = null, EV = {}, FULL = false, OUT = null;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const liveShow = () => !finished && !!STEPS[at()].show && !STEPS[at()].card;
+  const everyCtl = K.choice({ id: 'every', label: 'Check every', value: 'week', into: '#c-every',
+    options: [{ value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'quarter', label: 'Quarter' }] });
+  K.button({ label: 'Run', into: '#c-run', press: () => { if (!liveShow()) return; seedCtl.set(fresh(), true); startFrom0(RUN_SPEED); } });
+  K.button({ label: 'New fault', secondary: true, into: '#c-run', press: () => {
+    if (!liveShow()) return;
+    const recs = optsOf(K.params()).recs, r = recs[Math.floor(Math.random() * recs.length)];
+    frecCtl.set(r, true); pCtl.set(3 + Math.round(Math.random() * 140) / 10, true); seedCtl.set(fresh(), true);
+    startFrom0(RUN_SPEED);
+  } });
+  const linesCtl = K.toggle({ id: 'lines', label: 'Alert lines', value: true, into: '#c-sw' });
+  const repairCtl = K.toggle({ id: 'repair', label: 'Repair at month 12', value: false, into: '#c-sw' });
+  const resetCtl = K.toggle({ id: 'reset', label: 'Reset after repair', value: false, into: '#c-sw' });
+  // The alert lines' places, the fault, the noise and the clock: set by the handles, the buttons and
+  // the run, never typed in.
+  const LINE = {};
+  REC.forEach((r) => { LINE[r] = K.control({ id: r + 'Line', label: R[r].name + ' alert line', min: R[r].min, max: R[r].max, step: R[r].step, value: R[r].open, into: '#c-hidden' }); });
+  const frecCtl = K.choice({ id: 'frec', label: 'Fault in', value: 'none', options: ['none', 'ir', 'vib', 'dt'], into: '#c-hidden' });
+  const pCtl = K.control({ id: 'P', label: 'Fault starts', min: 3, max: 17, step: 0.1, value: DEF.P, into: '#c-hidden' });
+  const seedCtl = K.control({ id: 'seed', label: 'Noise', min: 0, max: 999999, step: 1, value: SEED, into: '#c-hidden' });
+  const monthCtl = K.control({ id: 'month', label: 'Month', min: 0, max: 24, step: 0.01, value: DEF.month, into: '#c-hidden' });
+  const fresh = () => 1 + Math.floor(Math.random() * 999998);
+  const NG = {};
+  REC.forEach((r) => {
+    const g = K.el('div', { class: 'ng' }, K.el('span', { class: 'k-field-label' }, R[r].name));
+    el('c-nudge').appendChild(g);
+    const dn = K.button({ label: '▼', secondary: true, into: g, press: () => nudge(r, -1) });
+    const up = K.button({ label: '▲', secondary: true, into: g, press: () => nudge(r, 1) });
+    dn.el.setAttribute('aria-label', R[r].name + ' alert line down');
+    up.el.setAttribute('aria-label', R[r].name + ' alert line up');
+    NG[r] = g;
+  });
+  function nudge(r, dir) { if (!liveShow() || !K.params().lines) return; LINE[r].set(+LINE[r].get() + dir * R[r].step); }
+
+  function optsOf(p) {
+    const d = STEPS[stepOf(p.step)];
+    return { seed: Math.round(+p.seed || 0), every: p.every, lines: !!p.lines, line: { ir: +p.irLine, vib: +p.vibLine, dt: +p.dtLine },
+      repair: !!p.repair, reset: !!p.reset, fault: p.frec && p.frec !== 'none' ? { rec: p.frec, P: +p.P } : null,
+      recs: d.focus ? [d.focus] : REC.slice(), vibBase: d.vibBase || R.vib.base };
+  }
+  // Everything the picture and the readouts need at the clock's month.
+  function outsAt(p) {
+    const o = optsOf(p), s = sim(o), m = +p.month, upto = (q) => q.t <= m + 1e-9;
+    let fa = 0;
+    o.recs.forEach((r) => { s.pts[r].forEach((q) => { if (q.fa && upto(q)) fa += 1; }); });
+    const c = s.caught && upto(s.caught) ? s.caught : null;
+    return { o, s, m, readings: s.times.filter((t) => t <= m + 1e-9).length, falseAlarms: fa, caught: c, warningLeft: c ? s.F - c.t : '–', done: m >= s.end - 1e-6 };
+  }
+  K.model((p) => { const r = outsAt(p); return { readings: r.readings, falseAlarms: r.falseAlarms, warningLeft: r.warningLeft }; });
+  // A puzzle that asks for a figure shows "?" in its tile until it is checked.
+  const faTxt = (i, st, v) => (STEPS[i].hideFA && !solved(st) ? '?' : K.fmt(v, { decimals: 0 }));
+  const warnTxt = (i, st, v) => (STEPS[i].hideWarn && !solved(st) ? '?' : typeof v === 'number' ? K.fmt(v, { decimals: 1 }) : '–');
+  K.readout({ id: 'readings', label: 'Readings taken', decimals: 0, into: '#outs' });
+  K.readout({ id: 'falseAlarms', label: 'False alarms', decimals: 0, fmt: (v) => faTxt(at(), S[at()], v), into: '#outs' });
+  K.readout({ id: 'warningLeft', label: 'Warning left (months)', decimals: 1, fmt: (v) => warnTxt(at(), S[at()], v), into: '#outs' });
+
+  // The puzzles' buttons.
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+    K.refresh();
+  } }));
+  // A solved puzzle plays what follows from it: a line appears, a run goes on to F, a line steps down.
+  function onSolve(i) {
+    if (at() !== i) return;
+    const d = STEPS[i];
+    solvedAt = clock; motionEnd = Math.max(motionEnd, clock + 1.4);
+    if (!d.after) return;
+    const rest = Object.assign({}, d.after);
+    delete rest.month;
+    applySet(rest);
+    if ('month' in d.after) {
+      if (quiet()) monthCtl.set(d.after.month, true);
+      else { runM = +monthCtl.get(); run = { to: d.after.month, speed: Math.max(0.5, (d.after.month - runM) / 2.4) }; }
+    }
+  }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const spec = { id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; onSolve(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); onSolve(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } };
+    if (d.accept) spec.accept = d.accept;
+    const a = K.answer(spec);
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; K.refresh(); return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    else onSolve(i);
+    K.refresh();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && (st.tries === 0 || d.kind === 'typed'))) return;
+    st.why = !st.why;
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; K.refresh(); return; }
+    stepper.set(Math.max(0, at() - 1), true);
+    K.refresh();
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }
+    finished = true; run = null; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+    K.refresh();
+  } });
+
+  // What a screen opens with: its own settings, and a solved puzzle keeps what followed from it.
+  function openState(i) {
+    const d = STEPS[i];
+    return Object.assign({}, DEF, { seed: SEED }, d.set || {}, !d.show && solved(S[i]) && d.after ? d.after : {});
+  }
+  const CTL = { every: everyCtl, lines: linesCtl, repair: repairCtl, reset: resetCtl, irLine: LINE.ir, vibLine: LINE.vib, dtLine: LINE.dt, frec: frecCtl, P: pCtl, seed: seedCtl, month: monthCtl };
+  function applySet(o) { Object.keys(o).forEach((k) => { if (CTL[k]) CTL[k].set(o[k], true); }); }
+  const differs = (p, o) => Object.keys(o).some((k) => (CTL[k] ? (typeof o[k] === 'number' ? !near(+p[k], o[k], 1e-6) : p[k] !== o[k]) : false));
+  function reopen(i) {
+    const d = STEPS[i], s = openState(i);
+    run = null; EV = {}; clock = 0; motionEnd = 0; solvedAt = -1e9; lastRunEnd = -1e9; demoTo = null;
+    applySet(s);
+    if (d.show && !d.card && !quiet()) { monthCtl.set(0, true); runM = 0; demoTo = s.month; }
+  }
+  function startFrom0(speed) {
+    EV = {}; lastRunEnd = -1e9;
+    const s = outsAt(Object.assign({}, K.params(), { month: 0 })).s;
+    monthCtl.set(0, true); runM = 0;
+    if (quiet()) { monthCtl.set(s.end, true); run = null; } else run = { to: s.end, speed };
+    K.refresh();
+  }
+
+  // ---------- motion ----------
+  // One animation runs the clock, drops each reading in and fades in what follows. With reduced
+  // motion (and while the self-test looks) everything opens finished and still.
+  const settled = () => FULL || quiet();
+  const arr = (t0, dur) => (settled() ? 1 : K.ease(K.clamp((clock - t0) / (dur || 0.6), 0, 1)));
+  // An event (a catch, an outcome) fades in when it first happens during motion; otherwise it is there.
+  function evA(key, dur) {
+    if (settled()) return 1;
+    if (!(key in EV)) {
+      const live = !!run || clock - lastRunEnd < 1 || clock - solvedAt < 2.5;
+      EV[key] = live ? clock : -1e9;
+      if (live) motionEnd = Math.max(motionEnd, clock + dur + 0.15);
+    }
+    return K.ease(K.clamp((clock - EV[key]) / dur, 0, 1));
+  }
+  const anim = K.anim({ button: false, label: 'The round', step: (dt) => {
+    if (finished || quiet()) { if (run) { const to = run.to; run = null; monthCtl.set(to); } clock = Math.max(clock, motionEnd); return false; }
+    dt = Math.min(Math.max(dt || 0, 0), 0.1);
+    clock += dt;
+    if (run) {
+      runM = Math.min(run.to, runM + dt * run.speed);
+      if (runM >= run.to - 1e-9) { runM = run.to; run = null; lastRunEnd = clock; motionEnd = Math.max(motionEnd, clock + 0.9); }
+      monthCtl.set(+runM.toFixed(2));
+    } else paint();
+    return !!run || clock < motionEnd;
+  } });
+  function go() { if (!quiet() && !finished && (run || clock < motionEnd) && !anim.playing()) anim.play(); }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || anim.playing()) return;
+    if (run) { const to = run.to; run = null; monthCtl.set(to, true); }
+    clock = Math.max(clock, motionEnd);
+    K.refresh();
+  });
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing helpers ----------
+  const SV = { card: el('cardfig'), round: el('roundfig') };
+  const GR = { card: el('cardg'), round: el('roundg') };
+  let G = null;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const add = (n) => G.appendChild(n);
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r: r1(r) }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  function part(a, draw, rise) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, Math.min(1, a), rise == null ? 0 : rise); const keep = G; G = g; draw(); G = keep; }
+  const tickTxt = (r, v) => (r === 'vib' && v ? v.toFixed(1) : String(v));
+  const lineTxt = (r, v) => (r === 'ir' ? K.fmt(v, { decimals: 0 }) : r === 'vib' ? K.fmt(v, { decimals: 1 }) : fmtN(v));
+  function spanner(x, y) {
+    pth('M' + r1(x - 6) + ' ' + r1(y + 6) + 'L' + r1(x + 1.5) + ' ' + r1(y - 1.5), 'span');
+    circ(x + 3.5, y - 3.5, 4, 'spanh'); circ(x + 5.3, y - 5.3, 1.9, 'spanj');
+  }
+
+  // ---------- the round ----------
+  const PL = 36, PR = 272, XM = (m) => PL + (PR - PL) * m / 24;
+  const GEOM = {};
+  function pfLabel(x, y, s, cls) {
+    const hits = (a, b) => [6, 12, 18].some((mm) => XM(mm) >= a && XM(mm) <= b);
+    if (!hits(x + 1, x + 13)) tx(x + 3, y, s, cls, 'start'); else tx(x - 3, y, s, cls, 'end');
+  }
+  function drawRound(i, st, p) {
+    const d = STEPS[i], Q = outsAt(p), o = Q.o, s = Q.s, m = Q.m, f = s.fault, sv = solved(st);
+    const focus = o.recs.length === 1, ph = focus ? 200 : 76, veil = !!d.hideWarn && !sv;
+    const c = veil ? null : Q.caught;
+    const outcome = f && Q.done && !veil ? outcomeOf(s) : '';
+    const showPF = !!f && (Q.done || !!Q.caught || !!d.markPF);
+    const linesA = d.after && 'lines' in d.after && sv ? arr(solvedAt + 0.2, 0.6) : 1;
+    const resetA = d.after && 'reset' in d.after && sv ? arr(solvedAt + 0.2, 0.6) : 1;
+    const fadeM = run ? Math.max(0.05, run.speed * 0.25) : 0;
+    G = GR.round; G.textContent = '';
+    Object.keys(GEOM).forEach((k) => { delete GEOM[k]; });
+    OUT.outcome = outcome; OUT.caught = c; OUT.bars = false; OUT.line = {};
+    let y = 2;
+    o.recs.forEach((r) => {
+      const top = y + 20, bot = top + ph, yr = r === 'vib' && focus ? (f ? [0, 5] : [0, 4]) : R[r].y;
+      const Y = (v) => bot - (bot - top) * (K.clamp(v, yr[0], yr[1]) - yr[0]) / (yr[1] - yr[0]);
+      GEOM[r] = { top, bot, lo: yr[0], hi: yr[1] };
+      tx(4, y + 14, R[r].title, 'tb', 'start');
+      if (r === 'vib') {
+        [[ZONES[0], ZONES[1]], [ZONES[2], yr[1]]].forEach((b) => { if (b[0] < yr[1]) { const hi = Math.min(b[1], yr[1]); box(PL, Y(hi), PR - PL, Y(b[0]) - Y(hi), 'zone'); } });
+        const edges = [yr[0]].concat(ZONES.filter((z) => z < yr[1])).concat([yr[1]]);
+        ['A', 'B', 'C', 'D'].forEach((L, k) => { if (k + 1 < edges.length) tx(330, Y((edges[k] + edges[k + 1]) / 2) + 4.5, L, 'lab'); });
+      }
+      [6, 12, 18].forEach((mm) => ln(XM(mm), top, XM(mm), bot, 'grid'));
+      ln(PL, top, PL, bot, 'axis'); ln(PL, bot, PR, bot, 'axis');
+      R[r].ticks.forEach((v) => { if (v > yr[1] + 1e-9) return; ln(PL - 3, Y(v), PL, Y(v), 'axis'); tx(PL - 5, Y(v) + 4.5, tickTxt(r, v), 'mu', 'end'); });
+      // The baseline: taken when the motor was known to be good.
+      const b0 = r === 'vib' ? o.vibBase : R[r].base;
+      if (r === 'vib' && o.repair) {
+        ln(PL, Y(b0), XM(FIX_AT), Y(b0), 'base');
+        if (o.reset) {
+          if (resetA < 1) part(1 - resetA, () => ln(XM(FIX_AT), Y(b0), PR, Y(b0), 'base old'));
+          part(resetA, () => ln(XM(FIX_AT), Y(NEW_VIB), PR, Y(NEW_VIB), 'base'));
+        } else ln(XM(FIX_AT), Y(b0), PR, Y(b0), 'base old');
+        spanner(XM(FIX_AT), bot - 10);
+      } else ln(PL, Y(b0), PR, Y(b0), 'base');
+      // The alert line, its value at its right end.
+      if (o.lines) {
+        const v0 = o.line[r], two = r === 'vib' && o.repair && o.reset, endV = two ? lineAt(o, r, 24) : v0;
+        OUT.line[r] = endV;
+        part(linesA, () => {
+          if (two) {
+            ln(PL, Y(v0), XM(FIX_AT), Y(v0), 'alert');
+            if (resetA < 1) part(1 - resetA, () => ln(XM(FIX_AT), Y(v0), PR + 2, Y(v0), 'alert'));
+            part(resetA, () => ln(XM(FIX_AT), Y(endV), PR + 2, Y(endV), 'alert'));
+          } else ln(PL, Y(v0), PR + 2, Y(v0), 'alert');
+          if (d.showReset && r === 'vib' && o.repair && !o.reset) {
+            const vr = v0 - (o.vibBase - NEW_VIB);
+            ln(XM(FIX_AT), Y(vr), PR + 2, Y(vr), 'alert faint');
+            tx(PR + 18, Y(vr) + 4.5, lineTxt(r, vr), 'mu', 'start');
+            OUT.line.reset = vr;
+          }
+          tx(PR + 18, Y(endV) + 4.5, lineTxt(r, endV), 't', 'start');
+        });
+      }
+      // P, where the fault starts, and F, where the motor fails.
+      if (showPF && f.rec === r) part(evA('pf:' + f.P, 0.5), () => {
+        const xP = XM(f.P), xF = XM(s.F), ly = R[r].down ? bot - 4 : top + 12;
+        ln(xP, top, xP, bot, 'pfl'); ln(xF, top, xF, bot, 'ffl');
+        pfLabel(xP, ly, 'P', 'tb'); pfLabel(xF, ly, 'F', 'wt');
+      });
+      // The readings, as they drop in.
+      const small = o.every === 'week', hideRings = !!d.hideFA && !sv;
+      s.pts[r].forEach((q) => {
+        if (q.t > m + 1e-9) return;
+        const a = fadeM ? K.clamp((m - q.t) / fadeM, 0, 1) : 1;
+        const x = XM(q.t), cy = Y(q.v) - (1 - a) * 6;
+        const n = circ(x, cy, small ? 1.9 : 2.7, 'dot');
+        if (a < 1) n.setAttribute('opacity', a.toFixed(2));
+        if (o.lines && q.fa && !hideRings) { const g = circ(x, cy, 4.8, 'faring'); if (a < 1) g.setAttribute('opacity', a.toFixed(2)); }
+        if (q.hit && c) part(evA('catch:' + q.t, 0.5), () => circ(x, Y(q.v), 6, 'catchring'));
+      });
+      // Under the fault's record: warning left, from the catch to F, over the time to act.
+      if (c && c.rec === r && f) part(evA('catch:' + c.t, 0.5), () => {
+        const xa = XM(c.t), xF = XM(s.F), xe = XM(c.t + ACT), yb = bot + 9, yt = bot + 25;
+        ln(xa, yb, xF, yb, 'wbar'); ln(xa, yb - 4, xa, yb + 4, 'wtick'); ln(xF, yb - 4, xF, yb + 4, 'wtick');
+        ln(xa, yt, Math.min(xe, xF), yt, 'abar');
+        if (xe > xF + 0.5) ln(xF, yt, xe, yt, 'abar over');
+        if (xa - 86 >= PL) { tx(xa - 6, yb + 4.5, 'warning left', 't', 'end'); tx(xa - 6, yt + 4.5, 'time to act', 'mu', 'end'); }
+        else { const xr = Math.max(xF, xe) + 6; tx(xr, yb + 4.5, 'warning left', 't', 'start'); tx(xr, yt + 4.5, 'time to act', 'mu', 'start'); }
+        OUT.bars = true;
+      });
+      if (outcome && f.rec === r) part(evA('end:' + outcome, 0.6), () => tx(PR, y + 14, outcome, outcome === 'In time' ? 'okt' : 'wt', 'end'));
+      y = bot + 34;
+    });
+    [0, 6, 12, 18, 24].forEach((mm) => tx(XM(mm), y + 12, String(mm), 'mu'));
+    tx(PR + 12, y + 12, 'months', 'mu', 'start');
+    SV.round.setAttribute('viewBox', '0 0 340 ' + Math.round(y + 18));
+    const names = { ir: 'insulation', vib: 'vibration', dt: 'lug temperature rise' };
+    SV.round.setAttribute('aria-label', "One pump motor's " + o.recs.map((r) => names[r]).join(', ') + ' record' + (focus ? '' : 's') + ' over two years, read every ' + o.every + ', each round its dashed baseline' +
+      (o.lines ? ', with an alert line' : ', with no alert lines') + (f && showPF ? '. A fault starts at P and the motor fails at F' : '') + (outcome ? '. Outcome: ' + outcome + '.' : '.'));
+  }
+  // The alert-line handles: made once, moved as the lines move.
+  const HANDLE = {};
+  REC.forEach((r) => {
+    const h = K.svg('circle', { class: 'handle', cx: PR + 8, cy: 0, r: 6.5, display: 'none' });
+    el('handles').appendChild(h);
+    HANDLE[r] = h;
+    K.drag(h, { control: r + 'Line', toValue: (x, yy) => {
+      const g = GEOM[r] || { top: 22, bot: 98, lo: R[r].y[0], hi: R[r].y[1] }, p = K.params();
+      const v = g.lo + (g.bot - yy) / (g.bot - g.top) * (g.hi - g.lo);
+      const off = r === 'vib' && p.repair && p.reset ? (STEPS[at()].vibBase || R.vib.base) - NEW_VIB : 0;
+      return K.clamp(v + off, R[r].min, R[r].max);
+    } });
+  });
+  function placeHandles(i, p) {
+    const d = STEPS[i], o = optsOf(p), on = !!d.show && !d.card && !finished && o.lines;
+    REC.forEach((r) => {
+      const h = HANDLE[r], g = GEOM[r];
+      if (!on || !g || o.recs.indexOf(r) < 0) { h.setAttribute('display', 'none'); return; }
+      const v = r === 'vib' && o.repair && o.reset ? lineAt(o, r, 24) : o.line[r];
+      h.setAttribute('cy', r1(g.bot - (g.bot - g.top) * (K.clamp(v, g.lo, g.hi) - g.lo) / (g.hi - g.lo)));
+      h.removeAttribute('display');
+    });
+  }
+
+  // ---------- the puzzle cards ----------
+  function cardBell(sv) {
+    SV.card.setAttribute('viewBox', '0 0 340 214');
+    const X = (z) => 170 + 40 * z, B = 168, H = 116, Yc = (z) => B - H * Math.exp(-z * z / 2);
+    const pts = (a, b) => { const out = []; for (let k = 0; a + k * 0.05 <= b + 1e-9; k++) { const z = a + k * 0.05; out.push(r1(X(z)) + ' ' + r1(Yc(z))); } return out; };
+    tx(170, 20, 'honest readings round their mean', 'mu');
+    pth('M' + X(-2) + ' ' + B + 'L' + pts(-2, 2).join('L') + 'L' + X(2) + ' ' + B + 'Z', 'bandf');
+    if (sv) part(arr(solvedAt + 0.2, 0.6), () => pth('M' + X(2) + ' ' + B + 'L' + pts(2, 3.5).join('L') + 'L' + X(3.5) + ' ' + B + 'Z', 'tailf'));
+    pth('M' + pts(-3.5, 3.5).join('L'), 'curve');
+    ln(X(-3.5), B, X(3.5), B, 'axis');
+    ln(X(2), B, X(2), 72, 'alertv');
+    tx(X(2), 62, 'alert line', 't');
+    tx(170, 140, 'close to 95' + NB + '%', 'tb');
+    ln(287, 136, 269, 162, 'leader');
+    tx(293, 128, sv ? '2.5' + NB + '%' : '?', 'tb');
+    [-2, 0, 2].forEach((z) => { ln(X(z), B, X(z), B + 4, 'axis'); tx(X(z), B + 19, z === 0 ? '0' : z < 0 ? '−2' : '+2', 'mu'); });
+    tx(170, B + 40, 'standard deviations from the mean', 'mu');
+    return 'A bell curve of honest readings round their mean. The band within two standard deviations is shaded: close to 95 % land there. An alert line stands two standard deviations above the mean.' +
+      (sv ? ' The 2.5 % above the band is shaded.' : ' The share beyond it is marked with a question mark.');
+  }
+  function cardRecord() {
+    SV.card.setAttribute('viewBox', '0 0 340 312');
+    box(10, 6, 320, 178, 'card', 10);
+    tx(24, 30, "one reading's record card", 'lab', 'start');
+    [['Date', ''], ['Reading', 'MΩ'], ['Load', ''], ['Winding temperature', '°C'], ['Humidity', '%'], ['Corrected to 40' + NB + '°C', 'MΩ']].forEach((rw, k) => {
+      const yy = 56 + k * 22;
+      tx(24, yy, rw[0], k === 5 ? 'tb' : 't', 'start');
+      ln(176, yy + 3, 284, yy + 3, 'rule');
+      if (rw[1]) tx(290, yy, rw[1], 'mu', 'start');
+    });
+    const top = 216, bot = 284, Y = (v) => bot - (bot - top) * K.clamp(v, 0, 1000) / 1000, X = (t) => 40 + 260 * t / 24;
+    tx(4, 206, 'its insulation record at 40' + NB + '°C, MΩ', 'tb', 'start');
+    ln(40, top, 40, bot, 'axis'); ln(40, bot, 300, bot, 'axis');
+    [0, 400, 800].forEach((v) => { ln(37, Y(v), 40, Y(v), 'axis'); tx(35, Y(v) + 4.5, String(v), 'mu', 'end'); });
+    ln(40, Y(800), 300, Y(800), 'base');
+    const s = sim({ seed: SEED, every: 'month', lines: false, line: { ir: 720, vib: 1.4, dt: 2 }, repair: false, reset: false, fault: null, recs: ['ir'], vibBase: 1.2 });
+    s.pts.ir.forEach((q) => circ(X(q.t), Y(q.v), 2.7, 'dot'));
+    const last = s.pts.ir[s.pts.ir.length - 1];
+    circ(X(last.t), Y(last.v), 6, 'catchring');
+    ln(297, 172, X(last.t), Y(last.v) - 7, 'leader');
+    tx(40, bot + 22, '0', 'mu'); tx(170, bot + 22, '12', 'mu'); tx(308, bot + 22, '24 months', 'mu', 'end');
+    return "One reading's record card, with lines for the date, the reading, the load, the winding temperature, the humidity and the reading corrected to 40 °C. Below it, the winding's monthly insulation readings at 40 °C, with the latest ringed.";
+  }
+  function cardMotors() {
+    SV.card.setAttribute('viewBox', '0 0 340 248');
+    tx(170, 20, '12 similar pump motors, 4 years', 'tb');
+    tx(170, 40, 'a tick per monthly round, no faults found', 'mu');
+    const X = (k) => 30 + 280 * k / 48;
+    for (let row = 0; row < 12; row++) {
+      const yy = 56 + row * 14;
+      let dd = '';
+      for (let k = 1; k <= 48; k++) dd += 'M' + r1(X(k)) + ' ' + yy + 'v8';
+      pth(dd, 'tick');
+    }
+    [0, 1, 2, 3, 4].forEach((yr) => tx(X(12 * yr), 238, String(yr), 'mu'));
+    return 'Twelve rows, one for each similar pump motor, each with a tick for every monthly round over four years. No faults were found.';
+  }
+  function cardIns(sv) {
+    SV.card.setAttribute('viewBox', '0 0 340 232');
+    box(126, 6, 204, 34, 'card', 8);
+    tx(228, 28, 'new reading: 300' + NB + 'MΩ at 30' + NB + '°C', 't');
+    const top = 76, bot = 200, X = (t) => 44 + 256 * t / 24, Y = (v) => bot - (bot - top) * v / 400, x0 = X(18);
+    tx(4, 60, 'insulation at 40' + NB + '°C, MΩ', 'tb', 'start');
+    ln(44, top, 44, bot, 'axis'); ln(44, bot, 300, bot, 'axis');
+    [0, 200, 400].forEach((v) => { ln(41, Y(v), 44, Y(v), 'axis'); tx(39, Y(v) + 4.5, String(v), 'mu', 'end'); });
+    tx(44, bot + 22, '0', 'mu'); tx(172, bot + 22, '12', 'mu'); tx(308, bot + 22, '24 months', 'mu', 'end');
+    if (!sv) {
+      ln(x0, 42, x0, 68, 'arrow'); pth('M' + (x0 - 5) + ' 66L' + x0 + ' 75L' + (x0 + 5) + ' 66Z', 'arrowhead');
+      tx(x0 + 10, 92, '?', 'tb', 'start');
+      return 'A new insulation reading, 300 MΩ at 30 °C, waits above an empty plot at the 40 °C base. Where it goes is a question mark.';
+    }
+    const a = arr(solvedAt + 0.2, 0.8);
+    part(a, () => { circ(x0, Y(300), 5, 'ringm'); tx(x0 - 10, Y(300) + 4.5, 'raw: 300' + NB + 'MΩ', 'mu', 'end'); });
+    const n = circ(x0, K.lerp(top, Y(150), a), 4.5, 'dot');
+    if (a < 1) n.setAttribute('opacity', Math.max(0.2, a).toFixed(2));
+    part(a, () => tx(x0 - 10, Y(150) + 4.5, '150' + NB + 'MΩ at 40' + NB + '°C', 'tb', 'end'));
+    return 'The reading corrected to 40 °C sits on the plot at 150 MΩ. A faint ring at 300 MΩ shows where it would sit if plotted raw.';
+  }
+  const CARDS = { bell: cardBell, record: cardRecord, motors: cardMotors, ins: cardIns };
+
+  // The pictures for a step in a state; returns what they drew, for the checks.
+  function scene(i, st, p) {
+    const d = STEPS[i];
+    OUT = { texts: [], outcome: '', bars: false, caught: null, line: {} };
+    if (d.card) { G = GR.card; G.textContent = ''; SV.card.setAttribute('aria-label', CARDS[d.card](solved(st))); }
+    else drawRound(i, st, p);
+    OUT.texts = Array.from((d.card ? GR.card : GR.round).querySelectorAll('text')).map((n) => n.textContent);
+    return OUT;
+  }
+  function paint() { const i = at(), p = K.params(); scene(i, S[i], p); placeHandles(i, p); }
+
+  // The key, inside the figure: only what is drawn.
+  let keySig = '';
+  function drawKey(i, p) {
+    const d = STEPS[i], o = optsOf(p), f = effFault(o), vib = o.recs.indexOf('vib') >= 0, sv = solved(S[i]);
+    const items = [['base', 'baseline']];
+    if (o.lines) items.push(['alert', 'alert line']);
+    if (o.lines && d.showReset && o.repair && !o.reset) items.push(['reset', 'reset line']);
+    if (vib && o.repair && !o.reset) items.push(['old', 'old baseline']);
+    if (o.lines && !(d.hideFA && !sv)) items.push(['fa', 'false alarm']);
+    if (o.lines && f && !(d.hideWarn && !sv)) items.push(['hit', 'caught']);
+    if (vib && o.repair) items.push(['fix', 'new bearing']);
+    if (vib) items.push(['zone', 'vibration zones']);
+    const sig = items.map((x) => x[0]).join();
+    if (sig === keySig) return;
+    keySig = sig;
+    const k = el('key');
+    k.textContent = '';
+    const sw = {
+      base: () => K.el('i', { class: 'swatch line dash', style: 'color:var(--k-muted)' }),
+      alert: () => K.el('i', { class: 'swatch line', style: 'color:var(--k-amber-line)' }),
+      reset: () => K.el('i', { class: 'swatch line faint', style: 'color:var(--k-amber-line)' }),
+      old: () => K.el('i', { class: 'swatch line dash faint', style: 'color:var(--k-muted)' }),
+      fa: () => K.el('i', { class: 'kring' }),
+      hit: () => K.el('i', { class: 'kring hit' }),
+      fix: () => K.svg('svg', { class: 'ksvg', viewBox: '0 0 16 16', 'aria-hidden': 'true' }, K.svg('path', { class: 'span', d: 'M3 13L9.5 6.5' }), K.svg('circle', { class: 'spanh', cx: 11, cy: 5, r: 3.6 }), K.svg('circle', { class: 'spanj', cx: 12.6, cy: 3.4, r: 1.7 })),
+      zone: () => K.el('i', { class: 'kzone' }),
+    };
+    items.forEach((x) => k.appendChild(K.el('span', null, sw[x[0]](), x[1])));
+  }
+
+  // What is happening now, cause then effect: only once a puzzle on the round is answered.
+  function sayFor(i, p) {
+    const d = STEPS[i], Q = outsAt(p), s = Q.s, c = Q.caught;
+    if (d.name === 'Weekly alarms') {
+      const n = Q.falseAlarms;
+      return n ? 'Honest noise carried ' + n + ' of the ' + Q.readings + ' weekly readings past the line, so it rang ' + (n === 1 ? 'once' : n + ' times') + ' with no fault at all.'
+        : 'Honest noise kept all ' + Q.readings + ' weekly readings under the line this time, so it never rang.';
+    }
+    if (d.name === 'Another motor') return "This motor's normal is 1.6 mm/s, so its line sits 0.7 mm/s higher, at 2.3 mm/s, and the noise stays well below it.";
+    if (d.name === 'What was missing') return c ? "The bearing's climb takes a reading past the 1.9 mm/s line at month " + f1(c.t) + ', so the round flags it with ' + f1(s.F - c.t) + ' months left before F.' : '';
+    if (d.name === 'Least warning') {
+      if (!c || !s.fault) return '';
+      const cross = s.fault.P + (Q.o.line.vib - Q.o.vibBase) / R.vib.rate;
+      return 'The climb reaches the line at month ' + fmtN(cross) + ', but the next check after that is at month ' + fmtN(c.t) + ', so only ' + f1(s.F - c.t) + ' months are left before F.';
+    }
+    if (d.name === 'New normal') return 'The new bearing settles round 0.8 mm/s, so the reset line steps down to 1.5 mm/s and keeps its 0.7 mm/s gap.';
+    return '';
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = stepOf(p.step), d = STEPS[i], st = S[i];
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox');
+      anim.pause();
+      reopen(i);
+      if (demoTo != null) { run = { to: demoTo, speed: Math.max(0.5, demoTo / DEMO_S) }; runM = 0; demoTo = null; }
+      K.refresh();
+      return;
+    }
+    // A puzzle keeps its own settings: one set from outside goes back to the puzzle's own.
+    if (!d.show && !d.card && !finished && !run) {
+      const w = openState(i);
+      if (differs(p, w)) { applySet(w); K.refresh(); return; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st), o = optsOf(p);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((n, k) => { n.hidden = k !== i; });
+    WHYS.forEach((n, k) => { if (n) n.hidden = k !== i || !st.why; });
+    hide('cardfig', !d.card); hide('live', !!d.card);
+    hide('ctl', !d.show || !!d.card);
+    REC.forEach((r) => { NG[r].hidden = !(o.lines && o.recs.indexOf(r) >= 0); });
+    hide('c-nudge', !o.lines);
+    if (!d.card) drawKey(i, p);
+    paint();
+    const said = !d.card && !d.show && sv ? sayFor(i, p) : '';
+    el('say').hidden = !said;
+    write(el('say'), said);
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? "That's it." : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && (st.tries === 0 || d.kind === 'typed');
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    go();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  const sp1 = (s) => String(s).replace(/\s/g, ' ');
+  const hasWant = (texts, want) => texts.some((t) => {
+    const s = sp1(t);
+    for (let k = s.indexOf(want); k >= 0; k = s.indexOf(want, k + 1)) if (!/[\d.]/.test(s.charAt(k - 1)) && !/\d/.test(s.charAt(k + want.length))) return true;
+    return false;
+  });
+  // A step's full settings, as it opens (and, with done, as its puzzle leaves it once answered).
+  const full = (i, done) => Object.assign({}, DEF, { seed: SEED }, STEPS[i].set || {}, done && STEPS[i].after ? STEPS[i].after : {}, { step: i });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, over) {
+    const keep = S[i], keepFull = FULL;
+    S[i] = st; FULL = true;
+    try {
+      const p = Object.assign({}, K.params(), openState(i), over || {});
+      p.step = i;
+      return scene(i, st, p);
+    } finally { S[i] = keep; FULL = keepFull; paint(); }
+  }
+  const least = (dt) => PF - (1.9 - R.vib.base) / R.vib.rate - dt;
+  const corr = (r, temp) => r * Math.pow(0.5, (40 - temp) / 10);
+
+  K.check('Close to 95 % lie within two standard deviations, so 2.5 % lie above it, one honest reading in 40. Weekly for two years gives 104 readings, so 104 × 0.025 = 2.6 false alarms a record and 7.8 for three. Monthly gives 24 readings and quarterly 8', () => {
+    const a = full(IX('The round'));
+    return near((100 - 95) / 2, 2.5) && near(100 / 2.5, 40) && near(104 * 0.025, 2.6, 1e-9) && near(3 * 104 * 0.025, 7.8, 1e-9) &&
+      K.at(a).readings === 104 && K.at(Object.assign({}, a, { every: 'month' })).readings === 24 && K.at(Object.assign({}, a, { every: 'quarter' })).readings === 8;
+  });
+  K.check('A Group 2 motor on a rigid base has limits of 1.4, 2.8 and 4.5 mm/s RMS, so the vibration panel draws zones A to D there', () => {
+    const r = drawn(IX('Quarterly'), blank());
+    return ZONES.join() === '1.4,2.8,4.5' && ['A', 'B', 'C', 'D'].every((L) => r.texts.indexOf(L) >= 0);
+  }, { source: SRC_ZONE });
+  K.check('For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s, where the vibration line stops', () =>
+    near(STEP_B, 0.7, 1e-12) && near(R.vib.base + STEP_B, 1.9, 1e-12) && near(CAP, 3.5, 1e-12) && R.vib.max === 3.5 && near(1.6 + STEP_B, 2.3, 1e-12) && near(NEW_VIB + STEP_B, 1.5, 1e-12),
+  { source: SRC_ALARM });
+  K.check('Limits set so tight that the alarm sounds every month, until the staff stop listening: on the opening round the lines at two standard deviations ring with no fault, while the vibration line moved up by the rule rings for none', () => {
+    const a = K.at(full(IX('The round'))), b = K.at(full(IX('A clear line'))), w = K.at(full(IX('Weekly alarms')));
+    return a.falseAlarms >= 7 && a.falseAlarms <= 8 && w.falseAlarms >= 2 && w.falseAlarms <= 3 && b.falseAlarms === 0;
+  }, { source: SRC_TIGHT });
+  K.check('Quarterly, the bearing that starts at month 13.8 crosses 1.9 mm/s at month 15.2, is seen at month 18 with 19.8 − 18 = 1.8 months left, too late for a 2-month job. Monthly it is seen at month 16 with 3.8 left', () => {
+    const a = full(IX('Quarterly')), q = K.at(a), mo = K.at(Object.assign({}, a, { every: 'month' })), r = drawn(IX('Quarterly'), blank());
+    return near(13.8 + (1.9 - 1.2) / 0.5, 15.2, 1e-9) && near(q.warningLeft, 1.8, 1e-9) && near(mo.warningLeft, 3.8, 1e-9) &&
+      r.outcome === 'Too late' && r.bars && hasWant(r.texts, 'warning left') && hasWant(r.texts, 'time to act') && q.falseAlarms === 0;
+  });
+  K.check('The least warning left is 6 − 1.4 − 3 = 1.6 months for quarterly checks and 3.6 for monthly. The drawn case crosses at month 12, just as a check is taken, and is seen at month 15 with 1.6 left', () =>
+    near(least(3), 1.6, 1e-9) && near(least(1), 3.6, 1e-9) && near(K.at(full(IX('Least warning'), true)).warningLeft, 1.6, 1e-9) && K.at(full(IX('Least warning'))).warningLeft === '–');
+  K.check('For a condition-monitoring task to be technically feasible, the available P-F interval must be longer than the time required to take action: a catch counts as in time only when the warning left is at least the time to act', () =>
+    outcomeOf({ fault: {}, F: 20, caught: { t: 18 } }) === 'In time' && outcomeOf({ fault: {}, F: 19.8, caught: { t: 18 } }) === 'Too late' &&
+    outcomeOf({ fault: {}, F: 20, caught: null }) === 'Missed at F' && outcomeOf({ fault: null }) === '', { source: SRC_PF });
+  K.check('A task interval must be selected that is less than the shortest of the likely P-F intervals: a quarterly round leaves less warning than the time to act, a monthly one leaves more', () =>
+    least(3) < ACT && least(1) >= ACT, { source: SRC_INT });
+  K.check('Baselines and limits are reset after every repair that changes a machine\'s vibration: with Reset after repair on, the baseline steps down at the repair and the alert line keeps its distance', () => {
+    const o = optsOf(Object.assign(full(IX('After a repair')), { reset: true }));
+    return near(baseAt(o, 'vib', 13), NEW_VIB) && near(lineAt(o, 'vib', 13) - baseAt(o, 'vib', 13), o.line.vib - o.vibBase, 1e-9) && near(lineAt(o, 'vib', 11), 1.9, 1e-9);
+  }, { source: SRC_RESET });
+  K.check('After the repair the 1.9 mm/s line resets to 1.5 mm/s. A fault from month 16 climbs from 0.8 and reaches 1.5 at month 17.4 and 1.9 at month 18.2, so the old line loses 0.8 months. Monthly checks see it at month 19 with 3 months left, or at month 18 with 4 once reset', () => {
+    const a = full(IX('After a repair')), off = K.at(a), on = K.at(Object.assign({}, a, { reset: true }));
+    return near(16 + (1.5 - 0.8) / 0.5, 17.4, 1e-9) && near(16 + (1.9 - 0.8) / 0.5, 18.2, 1e-9) && near(18.2 - 17.4, 0.8, 1e-9) &&
+      near(off.warningLeft, 3, 1e-9) && near(on.warningLeft, 4, 1e-9) && off.falseAlarms === 0;
+  });
+  K.check('For every 10 °C increase in temperature, halve the resistance: 100 GΩ at 20 °C becomes 25 GΩ at 40 °C, and 300 MΩ at 30 °C goes on the 40 °C plot as 150 MΩ', () =>
+    near(corr(100, 20), 25, 1e-9) && near(corr(300, 30), 150, 1e-9) && STEPS[IX('Correct it')].answer === 150, { source: SRC_IR });
+  K.check('Six months after P, with no noise, insulation falls from 800 to 200 MΩ, vibration climbs from 1.2 to 4.2 mm/s and the lug from 1 to 16 °C', () => {
+    const o = optsOf(full(IX('The round'))), want = { ir: 200, vib: 4.2, dt: 16 };
+    return REC.every((r) => near(trueAt(o, r, 11, { rec: r, P: 5 }), want[r], 1e-9) && near(trueAt(o, r, 5, { rec: r, P: 5 }), R[r].base, 1e-9));
+  });
+  K.check('A false alarm is a reading past its line before P, or in a record with no fault. With the lines hidden there are none, and the bearing fault is missed at F', () => {
+    const o = Object.assign(optsOf(full(IX('The round'))), { fault: { rec: 'vib', P: 13.8 } }), s = sim(o);
+    const ok = s.pts.vib.every((q) => !q.fa || q.t <= 13.8) && s.pts.vib.some((q) => q.hit && q.t > 13.8);
+    const hid = K.at(full(IX('No line'))), r = drawn(IX('No line'), blank());
+    return ok && hid.falseAlarms === 0 && hid.warningLeft === '–' && r.outcome === 'Missed at F';
+  });
+  K.check('Every typed answer is worked from the rule (2.5 %, 2.6, 2.3 mm/s, 1.6 months, 1.5 mm/s, 150 MΩ); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.want, sp);
+      return sp1(d.want) === sp1(K.fmt(d.answer, { decimals: d.decimals }) + (d.unit ? ' ' + d.unit : '')) && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((x) => { const g = K.answer.grade(String(x.value), sp); return g.state === 'wrong' && g.hint === x.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '2.5,2.6,2.3,1.6,1.5,150');
+  K.check('Before a typed answer is checked, nothing on screen shows it; once checked, the picture or the readout does', () => {
+    const t = (name, fn) => fn(IX(name));
+    return t('Honest noise', (i) => !hasWant(drawn(i, blank()).texts, '2.5 %') && hasWant(drawn(i, solvedSt()).texts, '2.5 %')) &&
+      t('Weekly alarms', (i) => faTxt(i, blank(), 3) === '?' && faTxt(i, solvedSt(), 3) === '3' && !hasWant(drawn(i, blank()).texts, '2.6')) &&
+      t('Another motor', (i) => !hasWant(drawn(i, blank()).texts, '2.3') && hasWant(drawn(i, solvedSt()).texts, '2.3')) &&
+      t('Least warning', (i) => warnTxt(i, blank(), 1.6) === '?' && warnTxt(i, solvedSt(), 1.6) === '1.6' && !hasWant(drawn(i, blank()).texts, '1.6') && drawn(i, solvedSt()).bars) &&
+      t('New normal', (i) => !hasWant(drawn(i, blank()).texts, '1.5') && hasWant(drawn(i, solvedSt()).texts, '1.5')) &&
+      t('Correct it', (i) => !hasWant(drawn(i, blank()).texts, '150 MΩ') && hasWant(drawn(i, solvedSt()).texts, '150 MΩ'));
+  });
+
+  K.ready();
+</script>

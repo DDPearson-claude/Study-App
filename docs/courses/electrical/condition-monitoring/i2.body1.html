@@ -1,0 +1,810 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  #scene.nodrag { touch-action: auto; }
+  /* A log scale of insulation resistance: against year (the logbook, A and B) or test temperature. */
+  .scene .axis { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }
+  .scene .tk { stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .line40 { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  .scene .pt { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .ring { fill: var(--k-bg); stroke: var(--k-muted); stroke-width: 1.6; }
+  .scene .trail { stroke: var(--k-muted); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+  .scene .head { fill: var(--k-muted); }
+  .scene .hl { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; }
+  .scene .brk { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .dash { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+  .scene .pil { stroke: var(--k-accent); stroke-width: 2; fill: none; stroke-linejoin: round; }
+  .scene .pip { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.2; }
+  .scene .la { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; stroke-linejoin: round; }
+  .scene .pa { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.2; }
+  .scene .lb { stroke: var(--k-accent); stroke-width: 2.5; fill: none; }
+  .scene .pb { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.2; }
+  .scene .hdl { fill: none; pointer-events: all; cursor: grab; }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .lab { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }
+  .ctl > * + * { margin-top: 12px; }
+  /* Readouts wrap onto two lines on a phone, so no word splits. */
+  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  #outs .k-readout { min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  /* Answer choices sit one under another, each label whole. */
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">A winding's insulation resistance on a log scale: its readings year by year, a reading against its test temperature, and two windings side by side. Every value is an example.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 264" width="100%" role="img" aria-label=""><g id="art"></g><g id="hdls"></g></svg>
+    <div class="ctl" id="ctl">
+      <div id="c-view"></div>
+      <div id="c-fall"></div>
+      <div id="c-kind"></div>
+      <div id="c-afall"></div>
+      <div id="c-blevel"></div>
+      <div id="c-temps" hidden></div>
+    </div>
+    <div class="k-readouts" id="outs"></div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch, not measured data. Resistance halves for every 10 °C warmer, as a rule of thumb.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35, SLIDE = 1.1;
+  // Sources the checks restate (the lesson's own).
+  const MEG = 'https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576';
+  const QA = 'https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing';
+  const PIP = 'https://www.megger.com/en/PIpredictor';
+
+  // ---------- the rule (pure) ----------
+  // Insulation resistance halves for every 10 °C warmer, so a reading taken at T0 reads, at T1,
+  // R × 2^((T0 − T1) ÷ 10). Corrected to 40 °C: raw × 2^((T − 40) ÷ 10). The winding's own value
+  // at 40 °C (a sketch) starts at 1600 MΩ and falls by the same fraction every year; the PI track
+  // is tied to the same fraction: 1 + 2 × (1 − fall)^(n − 1). An oil-filled unit holds at 1.1.
+  const BASE = 40, HALF = 10, V1 = 1600, A1 = 4000, OIL_PI = 1.1, COND = 4;
+  const TEMPS0 = [20, 50, 20, 40, 30, 50, 20, 40];
+  const shift = (R, T0, T1) => R * Math.pow(2, (T0 - T1) / HALF);
+  const toBase = (raw, T) => shift(raw, T, BASE);
+  const atTemp = (v, T) => shift(v, BASE, T);
+  const v40 = (n, pct) => V1 * Math.pow(1 - pct / 100, n - 1);
+  const piAt = (n, pct) => 1 + 2 * Math.pow(1 - pct / 100, n - 1);
+  const aAt = (n, pct) => A1 * Math.pow(1 - pct / 100, n - 1);
+  const lbl = (R, T) => Math.round(R) + NB + 'MΩ at ' + T + NB + '°C';
+
+  // ---------- the drawing's scales ----------
+  // Resistance: 10 000 MΩ at y = 50 down to 10 MΩ at y = 212, 54 units a decade. Years 1 to 8 at
+  // x = 66 to 318. Test temperature 10 to 60 °C at x = 60 to 320. PI 0 to 4 at y = 324 to 264.
+  const Y4 = 50, DEC = 54, YB = Y4 + 3 * DEC, YP0 = 324, YPU = 15;
+  const yR = (R) => Y4 + (4 - Math.log10(Math.max(R, 1e-9))) * DEC;
+  const Rof = (y) => Math.pow(10, 4 - (y - Y4) / DEC);
+  const XN = (n) => 66 + (n - 1) * 36;
+  const TX = (T) => 60 + (T - 10) * 5.2;
+  const yP = (v) => YP0 - v * YPU;
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // pic: 'rule' (a reading against test temperature), 'log' (the logbook) or 'ab' (A and B).
+  // set: what the screen opens with. ctl: the controls it shows. tl: a demonstration's timetable.
+  const STEPS = [
+    { kind: 'typed', name: 'Colder reads higher', pic: 'rule', rdur: 1.6,
+      pts: [{ T: 30, R: 400, lab: [0, 26.5, 'middle'] }],
+      goes: [{ from: 0, T: 20, lab: [0, -13.2, 'middle'], op: '×' + NB + '2', opAt: [128, 134] }],
+      ans: 'cold', alabel: 'At 20 °C', unit: 'MΩ', answer: shift(400, 30, 20), want: '800 MΩ',
+      slips: [{ value: 200, hint: 'Cooler insulation reads higher. Double it.' },
+        { value: 400, hint: 'That is the reading at 30 °C. It changes by a factor of two for every 10 °C.' }],
+      task: 'As a rule of thumb, insulation resistance halves for every 10 °C it warms. A winding reads 400 MΩ at 30 °C. What would it read at 20 °C?',
+      hint: 'Cooling by 10 °C doubles the reading.',
+      why: '20 °C is 10 °C cooler. Cooling by 10 °C doubles the reading. 400 × 2 = 800 MΩ.',
+      read: 'A winding reads 400 MΩ at 30 °C. What would it read at 20 °C?' },
+    { show: true, name: 'The raw log', pic: 'log', set: { view: 'raw', fall: 10 }, outs: true, dur: 3.5,
+      tl: { pts: [0.4, 0.3], line: 2.8, key: 2.8 },
+      text: 'This is one motor\'s insulation log. It has a reading a year for eight years, on a log scale. Each point carries the winding\'s temperature on the day. Raw, the readings zigzag. They are high in the years it was tested cold and low in the years it was tested hot. That zigzag is mostly temperature, not the insulation. Plotted raw like this, a log says little about where the insulation is heading.',
+      read: 'This is one motor\'s insulation log. It has a reading a year for eight years, on a log scale. Each point carries the winding\'s temperature on the day. Raw, the readings zigzag. They are high in the years it was tested cold and low in the years it was tested hot. That zigzag is mostly temperature, not the insulation. Plotted raw like this, a log says little about where the insulation is heading.',
+      still: { view: 'raw', fall: 10 } },
+    { kind: 'typed', name: 'To 40 °C', pic: 'rule', base: true, rdur: 1.6,
+      pts: [{ T: 30, R: 800, lab: [8, 23, 'end'] }],
+      goes: [{ from: 0, T: 40, lab: [10, 5, 'start'], op: '÷' + NB + '2', opAt: [192, 140] }],
+      ans: 'to40', alabel: 'Corrected to 40 °C', unit: 'MΩ', answer: shift(800, 30, 40), want: '400 MΩ',
+      slips: [{ value: 1600, hint: 'Warmer insulation reads lower. Halve it.' },
+        { value: 800, hint: 'That is the raw reading. 40 °C is one 10 °C step warmer.' }],
+      task: 'A winding reads 800 MΩ at 30 °C. What is that reading corrected to 40 °C?',
+      hint: 'Warming by 10 °C halves the reading.',
+      why: '40 °C is 10 °C warmer than the test. Warming by 10 °C halves the reading. 800 ÷ 2 = 400 MΩ.',
+      read: 'A winding reads 800 MΩ at 30 °C. What is that reading corrected to 40 °C?' },
+    { show: true, name: 'One base', pic: 'log', set: { view: 'raw', fall: 10 }, slide: [0.6, 1.8], ctl: ['view'], drag: true, outs: true, dur: 3.0,
+      tl: {},
+      text: 'To compare readings, bring every one to the same temperature. That is *temperature correction*. The temperature you choose is the *base temperature*, here 40 °C. Tap Correct to 40 °C. Each point slides by the halving rule. The zigzag becomes one line. Some places use 20 °C instead. What matters is one base for the whole record. Drag a reading\'s temperature. Only its raw point moves.',
+      read: 'To compare readings, bring every one to the same temperature. That is temperature correction. The temperature you choose is the base temperature, here 40 °C. Corrected, the zigzag becomes one line. Some places use 20 °C instead. What matters is one base for the whole record. Test the winding warmer or colder, and only its raw reading changes. Its corrected reading should stay the same.',
+      still: { view: 'corr', fall: 10 } },
+    { kind: 'pick', name: 'Two motors', pic: 'rule', base: true, rdur: 1.6,
+      pts: [{ T: 30, R: 800, lab: [8, -13, 'end'] }, { T: 50, R: 300, lab: [68, 23, 'end'] }],
+      goes: [{ from: 0, T: 40, lab: [-8, 16, 'end'], short: true }, { from: 1, T: 40, lab: [8, -7, 'start'], short: true }],
+      task: 'Two identical pump motors are tested. One reads 800 MΩ at 30 °C. The other reads 300 MΩ at 50 °C, just after a run. Which shows the higher resistance once both are corrected to 40 °C?',
+      opts: ['The one that read 300 MΩ', 'The one that read 800 MΩ', 'They come out the same'],
+      want: 'The one that read 300 MΩ',
+      hint: 'Correct both to 40 °C first.',
+      hints: { 'The one that read 800 MΩ': 'The 800 MΩ reading was taken cooler. Correct both to 40 °C first.',
+        'They come out the same': '800 MΩ at 30 °C is 400 MΩ at 40 °C. Now correct 300 MΩ at 50 °C.' },
+      why: 'At 40 °C the first is 800 ÷ 2 = 400 MΩ. The second is 300 × 2 = 600 MΩ. The lower raw reading was the higher resistance. It was simply taken hotter.',
+      read: 'One motor reads 800 MΩ at 30 °C. Another reads 300 MΩ at 50 °C. Which shows the higher resistance once both are corrected to 40 °C?' },
+    { show: true, name: 'Judge the slope', pic: 'log', set: { view: 'corr', fall: 10 }, noRaw: true, ring37: true, outs: true, dur: 3.0,
+      tl: { r3: 0.5, r7: 1.1, brk: 1.7 },
+      text: 'Corrected, the log shows the insulation itself. Now judge the slope, not the height. On this log scale, a fall by the same fraction each year draws a straight line. A slope needs two readings and the years between them. Take the fall from one corrected reading to a later one. Share it over those years. One reading on its own has no slope. Readings scatter from day to day. So trust a fall that holds over several years.',
+      read: 'Corrected, the log shows the insulation itself. Now judge the slope, not the height. On this log scale, a fall by the same fraction each year draws a straight line. A slope needs two readings and the years between them. Take the fall from one corrected reading to a later one. Share it over those years. One reading on its own has no slope. Readings scatter from day to day. So trust a fall that holds over several years.',
+      still: { view: 'corr', fall: 10 } },
+    { kind: 'typed', name: 'Average fall', pic: 'log', mode: 'fall', rdur: 1.8,
+      pairs: [{ n: 2, R: 1000, lab: [0, -11, 'middle'] }, { n: 5, R: 700, lab: [0, 23, 'middle'] }],
+      ans: 'fall', alabel: 'Average fall per year', unit: 'MΩ', answer: (1000 - 700) / (5 - 2), want: '100 MΩ a year',
+      slips: [{ value: 300, hint: 'That is the whole fall. Share it over the years between.' },
+        { value: 140, hint: 'That divides one reading by its year. Use the change between two readings.' },
+        { value: 500, hint: 'That divides one reading by its year. Use the change between two readings.' }],
+      task: 'A winding\'s corrected readings are 1000 MΩ in year 2 and 700 MΩ in year 5. What is its average fall per year?',
+      hint: 'Find the whole fall, then share it over the years between.',
+      why: '1000 − 700 = 300 MΩ, lost over 5 − 2 = 3 years. 300 ÷ 3 = 100 MΩ a year.',
+      read: 'A winding\'s corrected readings are 1000 MΩ in year 2 and 700 MΩ in year 5. What is its average fall per year?' },
+    { show: true, name: 'The PI track', pic: 'log', set: { view: 'corr', fall: 25 }, noRaw: true, pi: true, glide: [10, 25], gt: [0.9, 3.6], ctl: ['fall'], outs: true, dur: 3.8,
+      tl: { pi: 0.4 },
+      text: 'Under the log runs a PI track. *PI* is the 10-minute reading divided by the 1-minute reading. The winding barely cools in ten minutes. Both readings carry the same temperature factor, so it cancels. That is why PI normally needs no correction. It is good at showing damp soaking in. Slide the damp up. The corrected line and the PI fall together.',
+      read: 'Under the log runs a PI track. PI is the 10-minute reading divided by the 1-minute reading. The winding barely cools in ten minutes. Both readings carry the same temperature factor, so it cancels. That is why PI normally needs no correction. It is good at showing damp soaking in. Here, with more damp, the corrected line and the PI fall together.',
+      still: { view: 'corr', fall: 25 } },
+    { kind: 'pick', name: 'Oil-filled', pic: 'log', set: { view: 'corr', fall: 0, kind: 'oil' }, view: 'corr', noRaw: true, pi: true, kindAfter: true, rdur: 0.6,
+      task: 'An oil-filled transformer gives a PI of 1.1. Its corrected readings have held flat for six years. What does the low PI tell you?',
+      opts: ['Little on its own, as oil-filled units read near 1', 'Damp has got in, so open it up', 'It passes, as a good PI is anything above 1'],
+      want: 'Little on its own, as oil-filled units read near 1',
+      hint: 'Think about what oil does to the PI.',
+      hints: { 'Damp has got in, so open it up': 'Liquid insulation gives a PI near 1 even when healthy. Look at the flat history.',
+        'It passes, as a good PI is anything above 1': 'Above 1 is no pass mark. The PI is low here because of the oil.' },
+      why: 'Oil behaves differently from solid insulation, so a healthy unit reads close to 1. The flat corrected record says this one is steady. Judge its PI against its own history.',
+      read: 'An oil-filled transformer gives a PI of 1.1. Its corrected readings have held flat for six years. What does the low PI tell you?' },
+    { show: true, name: 'A and B', pic: 'ab', set: { afall: 30, blevel: 200 }, ctl: ['afall', 'blevel'], dur: 3.0,
+      tl: { draw: [0.4, 2.4], A: 0.8, B: 1.4 },
+      text: 'Here are two windings over eight years. A reads high but falls every year. B reads far lower but holds flat. A is the worrying one, because its slope says something is changing. B\'s flat line says its insulation is probably fine. Drag A\'s yearly fall and B\'s level to try other cases.',
+      read: 'Here are two windings over eight years. A reads high but falls every year. B reads far lower but holds flat. A is the worrying one, because its slope says something is changing. B\'s flat line says its insulation is probably fine.',
+      still: { afall: 30, blevel: 200 } },
+    { kind: 'pick', name: 'Which worries you?', pic: 'ab', set: { afall: 50, blevel: 50 }, rdur: 0.6,
+      task: 'Two seawater pump motors both pass their insulation test. Corrected to 40 °C, one reads 500 MΩ and one reads 50 MΩ. The 500 MΩ motor read 2000 MΩ two years ago and 1000 MΩ last year. The 50 MΩ motor has read about 50 MΩ for five years. Which should worry you more?',
+      opts: ['The 500 MΩ motor', 'The 50 MΩ motor', 'Neither, as both pass'],
+      want: 'The 500 MΩ motor',
+      hint: 'Which one is changing?',
+      hints: { 'The 50 MΩ motor': 'It is low, but it is flat. Which one is changing?',
+        'Neither, as both pass': 'A pass is one day\'s result. Look at how each one has moved.' },
+      why: 'The 500 MΩ motor has halved twice in two years, so something is changing in it. The 50 MΩ motor is low but steady. Retest the falling one, take a PI and look for the cause.',
+      read: 'Corrected to 40 °C, one motor reads 500 MΩ. It read 2000 MΩ and then 1000 MΩ in the two years before. Another reads 50 MΩ, as it has for five years. Which should worry you more?' },
+    { kind: 'typed', name: 'Same reading, colder', pic: 'log', mode: 'colder', rdur: 1.8,
+      pairs: [{ n: 1, R: 800, T: 40 }, { n: 5, R: 800, T: 20 }],
+      ans: 'yr5', alabel: 'Year 5 at 40 °C', unit: 'MΩ', answer: shift(800, 20, 40), want: '200 MΩ',
+      slips: [{ value: 3200, hint: 'Warmer insulation reads lower. Halve, don\'t double.' },
+        { value: 400, hint: '20 °C to 40 °C is two 10 °C steps. Halve twice.' },
+        { value: 800, hint: 'That is the raw reading. Correct it to 40 °C.' }],
+      task: 'A pump motor read 800 MΩ at 40 °C in year 1. In year 5 it reads 800 MΩ again, but at 20 °C. What is the year 5 reading corrected to 40 °C?',
+      hint: 'Each 10 °C warmer halves the reading.',
+      why: '40 °C is two 10 °C steps warmer, so halve twice: 800 to 400 to 200 MΩ. Raw, nothing seemed to change. Corrected, it has fallen to a quarter.',
+      read: 'A motor read 800 MΩ at 40 °C in year 1. In year 5 it reads 800 MΩ at 20 °C. What is the year 5 reading corrected to 40 °C?' },
+    { kind: 'pick', name: 'A cold morning', pic: 'log', set: { view: 'corr', fall: 10 }, view: 'corr', noRaw: true, cold: true, rdur: 0.6,
+      task: 'Early on a cold morning, a winding is tested at 10 °C. Corrected, its reading falls well below its line. The air is very humid. What should you suspect first?',
+      opts: ['Condensation on the insulation\'s surface', 'The insulation has failed', 'The halving rule has stopped working'],
+      want: 'Condensation on the insulation\'s surface',
+      hint: 'Think about the air the reading was taken in.',
+      hints: { 'The insulation has failed': 'One low point is a reason to retest. What does cold, humid air leave on a surface?',
+        'The halving rule has stopped working': 'The rule still holds. Think about the air the reading was taken in.' },
+      why: 'Cold insulation in humid air can gather condensation on its surface. That can pull a reading down. Note the humidity, then retest once the surface is dry. Act on a fall that holds over several readings.',
+      read: 'On a very humid morning, a cold winding, corrected, falls well below its line. What should you suspect first?' },
+  ];
+  const FINISH = 'Correct every reading to one base temperature first. Then judge the winding by how its record falls over the years, not by one reading.';
+  const PICK = 'Tap one of the answers.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity, curFall = 10, curMix = 0, mixFrom = 0;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const pct = (v) => Math.round(v) + NB + '%';
+  const viewCtl = K.choice({ id: 'view', label: 'Readings', options: [{ value: 'raw', label: 'Raw' }, { value: 'corr', label: 'Correct to 40 °C' }], value: 'raw', into: '#c-view' });
+  const fallCtl = K.control({ id: 'fall', label: 'Yearly fall from damp', min: 0, max: 30, step: 5, value: 10, snap: [10, 25], fmt: pct, into: '#c-fall' });
+  const kindCtl = K.choice({ id: 'kind', label: 'What is tested', options: [{ value: 'motor', label: 'Motor' }, { value: 'oil', label: 'Oil-filled transformer' }], value: 'oil', into: '#c-kind' });
+  const aCtl = K.control({ id: 'afall', label: 'A\'s yearly fall', min: 0, max: 50, step: 10, value: 30, fmt: pct, into: '#c-afall' });
+  const bCtl = K.control({ id: 'blevel', label: 'B\'s level', min: 50, max: 1000, step: 50, value: 200, fmt: (v) => Math.round(v) + NB + 'MΩ', into: '#c-blevel' });
+  // Each reading's test temperature: dragged on the drawing (its raw point follows the finger).
+  const tCtl = [], HND = [];
+  for (let n = 1; n <= 8; n++) {
+    tCtl.push(K.control({ id: 't' + n, label: 'Year ' + n + ' test temperature', min: 10, max: 60, step: 5, value: TEMPS0[n - 1], fmt: (v) => Math.round(v) + NB + '°C', into: '#c-temps' }));
+    const h = el('hdls').appendChild(K.svg('circle', { class: 'hdl', cx: XN(n), cy: 100, r: 13 }));
+    K.drag(h, { control: 't' + n, toValue: (x, y) => K.clamp(Math.round((BASE - HALF * Math.log2(Rof(y) / v40(n, curFall))) / 5) * 5, 10, 60) });
+    HND.push(h);
+  }
+  const sig = () => [viewCtl.get(), fallCtl.get(), aCtl.get(), bCtl.get(), kindCtl.get()].concat(tCtl.map((c) => c.get())).join('|');
+  const r8 = K.readout({ id: 'y8', label: 'Year 8 at 40 °C', fmt: (v) => Math.round(v) + NB + 'MΩ', into: '#outs' });
+  const rp = K.readout({ id: 'pi8', label: 'Year 8 PI', decimals: 2, into: '#outs' });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+    if (anim.playing()) anim.pause();
+    T = Infinity;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: 0, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right') startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || finished) return;
+    applyOpen(i);
+    phase = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  // What a screen opens with: its view, damp, A and B, and every test temperature as logged.
+  function applyOpen(i) {
+    const d = STEPS[i], s = d.set || {};
+    if (s.view != null) viewCtl.set(s.view, true);
+    if (s.fall != null) fallCtl.set(d.glide ? d.glide[0] : s.fall, true);
+    if (s.afall != null) aCtl.set(s.afall, true);
+    if (s.blevel != null) bCtl.set(s.blevel, true);
+    if (s.kind != null) kindCtl.set(s.kind, true);
+    tCtl.forEach((c, k) => c.set(TEMPS0[k], true));
+    lastSig = sig();
+  }
+
+  // One animation plays each demonstration, the slide when the view changes and the motion after
+  // an answer; with reduced motion (and while the self-test looks) everything opens finished.
+  const glideAt = (d, t) => d.glide[0] + (d.glide[1] - d.glide[0]) * K.ease(K.clamp((t - d.gt[0]) / (d.gt[1] - d.gt[0]), 0, 1));
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    const d = STEPS[at()];
+    if (phase === 'open') {
+      if (d.glide) { fallCtl.set(Math.round(glideAt(d, T) / 5) * 5, true); lastSig = sig(); }
+      if (d.slide && T >= d.slide[0] && viewCtl.get() !== 'corr') { viewCtl.set('corr', true); lastSig = sig(); }
+    }
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    const d = STEPS[at()];
+    if (REDUCE || testing()) {
+      T = Infinity; anim.pause();
+      if (phase === 'open' && d.glide) fallCtl.set(d.glide[1], true);
+      if (phase === 'open' && d.slide) viewCtl.set('corr', true);
+      lastSig = sig();
+      paint(); return;
+    }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  // Raw <-> Correct to 40 °C: each point slides along its arrow in about a second.
+  function slideTo() {
+    mixFrom = curMix; phase = 'slide';
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); return; }
+    motionEnd = SLIDE; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const svg = el('scene'), art = el('art');
+  let into = null, yk = 254;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  function arr(t0, d) { d = d == null ? K.SOFT : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  function part(a, rise, draw) { if (a <= 0) return; const g = add(K.svg('g')); K.fade(g, a, rise); const keep = into; into = g; draw(); into = keep; }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const widths = {};
+  function tw(s, cls) {
+    const k = cls + '|' + s;
+    if (widths[k]) return widths[k];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, String(s)));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[k] = w; return w; }
+    return String(s).length * 7.2;
+  }
+  // An arrow from one place to another, stopping short of the dots at both ends.
+  function arrow(x0, y0, x1, y1) {
+    const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+    if (L < 14) return;
+    const ux = dx / L, uy = dy / L, ex = x1 - ux * 6.5, ey = y1 - uy * 6.5;
+    ln(x0 + ux * 6.5, y0 + uy * 6.5, ex - ux * 5, ey - uy * 5, 'trail');
+    pth('M' + r1(ex) + ' ' + r1(ey) + ' L' + r1(ex - ux * 7 - uy * 3.5) + ' ' + r1(ey - uy * 7 + ux * 3.5) + ' L' + r1(ex - ux * 7 + uy * 3.5) + ' ' + r1(ey - uy * 7 - ux * 3.5) + ' Z', 'head');
+  }
+  function key(items) {
+    let kx = 12;
+    items.forEach((it) => {
+      const x0 = kx, draw = () => { it.sw(x0); tx(x0 + it.w + 6, yk + 4, it.label, 'mu', 'start'); };
+      if (it.a == null) draw(); else part(it.a, 0, draw);
+      kx += it.w + 6 + tw(it.label, 'mu') + 16;
+    });
+  }
+  // The resistance axis: a log scale, 10 to 10 000 MΩ, one tick a decade.
+  function logAxis(title) {
+    ln(52, 30, 52, YB, 'axis'); ln(52, YB, 330, YB, 'axis');
+    [[10, '10'], [100, '100'], [1000, '1000'], [10000, '10' + NB + '000']].forEach((q) => { const y = yR(q[0]); ln(47, y, 52, y, 'tk'); tx(44, y + 4, q[1], 'mu', 'end'); });
+    tx(52, 16, title, 'lab', 'start');
+  }
+  function yearAxis() { for (let n = 1; n <= 8; n++) tx(XN(n), 230, n === 1 ? 'year 1' : String(n), 'mu'); }
+
+  // The logbook's state now: a live screen reads its controls (or its glide or slide), a puzzle its own.
+  function mixNow(d) {
+    if (!d.show) return d.view === 'corr' ? 1 : 0;
+    const target = viewCtl.get() === 'corr' ? 1 : 0;
+    if (phase === 'open' && d.slide) reg(d.slide[0], d.slide[1]);
+    if (phase === 'slide') reg(0, SLIDE);
+    if (T === Infinity) return target;
+    if (phase === 'open' && d.slide) return K.ease(K.clamp((T - d.slide[0]) / (d.slide[1] - d.slide[0]), 0, 1));
+    if (phase === 'slide') return K.lerp(mixFrom, target, K.ease(K.clamp(T / SLIDE, 0, 1)));
+    return target;
+  }
+  function logState(d, over) {
+    const live = !!d.show;
+    const oil = d.kindAfter ? (over.kind || kindCtl.get()) === 'oil' : false;
+    let f = over.fall != null ? over.fall : live ? fallCtl.get() : d.set.fall;
+    if (live && d.glide && phase === 'open') reg(d.gt[0], d.gt[1]);
+    if (live && d.glide && over.fall == null && phase === 'open' && T !== Infinity) f = glideAt(d, T);
+    if (oil) f = 0;
+    const temps = over.temps || (live ? tCtl.map((c) => c.get()) : TEMPS0.slice());
+    const mix = d.noRaw ? 1 : over.mix != null ? over.mix : mixNow(d);
+    return { oil, f, temps, mix };
+  }
+
+  function drawLog(i, d, st, over) {
+    over = over || {};
+    const sv = solved(st), tl = d.show && d.tl ? d.tl : {};
+    const ta = (t) => (t == null ? 1 : arr(t));
+    logAxis('Insulation resistance (MΩ)'); yearAxis();
+    if (d.pairs) { drawPairs(d, sv); return 240; }
+    const s = logState(d, over), f = s.f, showRaw = !d.noRaw;
+    curFall = f; curMix = s.mix;
+    REC.fall = f; REC.mix = s.mix;
+    // the winding's own insulation at 40 °C: one straight line, as it falls by one fraction a year
+    const line = [[XN(1), yR(v40(1, f))], [XN(8), yR(v40(8, f))]];
+    REC.line = line;
+    part(ta(tl.line), 0, () => pth('M' + r1(line[0][0]) + ' ' + r1(line[0][1]) + ' L' + r1(line[1][0]) + ' ' + r1(line[1][1]), 'line40'));
+    for (let n = 1; n <= 8; n++) {
+      const v = v40(n, f), T0 = s.temps[n - 1], x = XN(n), yC = yR(v), yRaw = yR(atTemp(v, T0));
+      const cold = !!d.cold && n === 8;
+      const y = cold ? yR(v / COND) : showRaw ? K.lerp(yRaw, yC, s.mix) : yC;
+      const a = tl.pts ? arr(tl.pts[0] + tl.pts[1] * (n - 1)) : 1;
+      part(a, 4, () => {
+        if (showRaw && s.mix > 0.005) { part(Math.min(1, s.mix * 2), 0, () => circ(x, yRaw, 4.5, 'ring')); arrow(x, yRaw, x, y); }
+        circ(x, y, 4.5, 'pt');
+        // each reading's test temperature sits by its raw place, on the side away from the line
+        if (showRaw) tx(x, T0 <= BASE ? yRaw - 10 : yRaw + 19, T0 + NB + '°C', 't');
+        if (cold) tx(330, y + 23, '10' + NB + '°C, humid air', 't', 'end');
+      });
+      if (d.ring37 && (n === 3 || n === 7)) part(ta(n === 3 ? tl.r3 : tl.r7), 0, () => circ(x, yC, 9, 'hl'));
+      REC.pts.push({ n, x, y, yC, yRaw: showRaw ? yRaw : null, T: T0 });
+      if (d.drag) { HND[n - 1].setAttribute('cx', r1(x)); HND[n - 1].setAttribute('cy', r1(yRaw)); }
+    }
+    if (d.ring37) part(ta(tl.brk), 0, () => { pth('M' + XN(3) + ' 181 V186 H' + XN(7) + ' V181', 'brk'); tx((XN(3) + XN(7)) / 2, 202, (7 - 3) + NB + 'years', 't'); });
+    if (d.kindAfter) tx(191, 180, s.oil ? 'oil-filled transformer, healthy unit' : 'pump motor, healthy unit', 't');
+
+    // the PI track: its own small axis, a dashed line at a good PI of 2.0
+    let H = 264;
+    yk = 254;
+    const piv = (n) => (s.oil ? OIL_PI : piAt(n, f));
+    if (d.pi) {
+      tx(52, 254, 'PI', 'lab', 'start');
+      ln(52, 258, 52, YP0, 'axis'); ln(52, YP0, 330, YP0, 'axis');
+      [0, 2, 4].forEach((v) => { ln(47, yP(v), 52, yP(v), 'tk'); tx(44, yP(v) + 4, String(v), 'mu', 'end'); });
+      ln(52, yP(2), 330, yP(2), 'dash');
+      REC.good = yP(2);
+      part(ta(tl.pi), 0, () => {
+        let ps = '';
+        for (let n = 1; n <= 8; n++) ps += (n === 1 ? 'M' : ' L') + XN(n) + ' ' + r1(yP(piv(n)));
+        pth(ps, 'pil');
+        for (let n = 1; n <= 8; n++) circ(XN(n), yP(piv(n)), 4, 'pip');
+      });
+      for (let n = 1; n <= 8; n++) REC.pi.push(yP(piv(n)));
+      H = 376; yk = 346;
+    }
+    part(ta(tl.key), 0, () => {
+      const items = [{ label: 'insulation at 40 °C', w: 18, sw: (x0) => ln(x0, yk, x0 + 18, yk, 'line40') },
+        { label: 'reading', w: 10, sw: (x0) => circ(x0 + 5, yk, 4.5, 'pt') }];
+      if (showRaw) items.push({ label: 'raw', w: 10, a: Math.min(1, s.mix * 2), sw: (x0) => circ(x0 + 5, yk, 4.5, 'ring') });
+      key(items);
+      if (d.pi) {
+        yk += 20;
+        key([{ label: 'PI each year', w: 18, sw: (x0) => { ln(x0, yk, x0 + 18, yk, 'pil'); circ(x0 + 9, yk, 3.5, 'pip'); } },
+          { label: 'good PI, 2.0 or more', w: 18, sw: (x0) => ln(x0, yk, x0 + 18, yk, 'dash') }]);
+      }
+    });
+    REC.r8 = v40(8, f); REC.pi8 = piv(8);
+    if (d.outs) { r8.set(REC.r8); rp.set(REC.pi8); }
+    REC.said = 'Insulation resistance on a log scale, years 1 to 8. ' + (s.oil ? 'An oil-filled transformer. ' : '') +
+      (showRaw ? (s.mix >= 0.5 ? 'Each reading has slid by the halving rule to its value at 40 °C, onto the sloping insulation line. Rings mark the raw readings, each labelled with its test temperature. '
+        : 'The raw readings zigzag about the sloping insulation line: high in the years tested cold, low in the years tested hot. ')
+        : 'The corrected readings lie on the insulation line, which falls ' + Math.round(f) + ' % a year. ') +
+      (d.cold ? 'Year 8, tested at 10 °C in humid air, sits well below the line. ' : '') +
+      (d.ring37 ? 'Years 3 and 7 are ringed, with a bracket of 4 years between them. ' : '') +
+      (d.pi ? 'Below, the PI track ' + (s.oil ? 'holds flat near 1, under the dashed line at 2.0.' : f > 0 ? 'falls with the line, against a dashed line at 2.0.' : 'holds flat at 3.') : '');
+    return H;
+  }
+
+  // Two worked readings on the logbook's frame: the fall between two years, or one reading corrected.
+  function drawPairs(d, sv) {
+    const late = (t) => (sv ? arr(t) : 0);
+    const P = d.pairs, pos = P.map((q) => ({ x: XN(q.n), y: yR(q.R) }));
+    if (d.mode === 'fall') {
+      P.forEach((q, k) => { circ(pos[k].x, pos[k].y, 4.5, 'pt'); tx(pos[k].x + q.lab[0], pos[k].y + q.lab[1], Math.round(q.R) + NB + 'MΩ', 't', q.lab[2]); });
+      const drop = P[0].R - P[1].R, yrs = P[1].n - P[0].n, rate = drop / yrs, xb = pos[1].x + 16;
+      part(late(0.1), 0, () => {
+        ln(pos[0].x + 7, pos[0].y, xb, pos[0].y, 'dash');
+        pth('M' + (xb - 6) + ' ' + r1(pos[0].y) + ' H' + xb + ' V' + r1(pos[1].y) + ' H' + (xb - 6), 'brk');
+        tx(xb + 6, (pos[0].y + pos[1].y) / 2 + 4.5, Math.round(drop) + NB + 'MΩ', 't', 'start');
+      });
+      part(late(0.6), 0, () => { pth('M' + pos[0].x + ' 181 V186 H' + pos[1].x + ' V181', 'brk'); tx((pos[0].x + pos[1].x) / 2, 202, yrs + NB + 'years', 't'); });
+      part(late(1.1), 0, () => tx(191, 168, Math.round(drop) + NB + 'MΩ ÷ ' + yrs + NB + 'years = ' + Math.round(rate) + NB + 'MΩ a year', 't'));
+      if (sv) REC.ans = rate;
+      REC.said = 'Two corrected readings on a log scale: 1000 MΩ in year 2 and 700 MΩ in year 5.' + (sv ? ' A bracket marks the 300 MΩ fall and another the 3 years between them.' : '');
+      return;
+    }
+    // 'colder': year 1 at 40 °C, year 5 the same raw reading taken at 20 °C
+    const q0 = P[0], q1 = P[1];
+    circ(pos[0].x, pos[0].y, 4.5, 'pt');
+    tx(pos[0].x - 8, pos[0].y - 11, lbl(q0.R, q0.T), 't', 'start');
+    tx(pos[1].x - 8, pos[1].y - 11, lbl(q1.R, q1.T), 't', 'start');
+    const Rm = shift(q1.R, q1.T, q1.T + HALF), R2 = shift(q1.R, q1.T, BASE), ym = yR(Rm), y2 = yR(R2);
+    let p = 0;
+    if (sv) { reg(0.1, 1.5); p = T === Infinity ? 1 : K.ease(K.clamp((T - 0.1) / 1.4, 0, 1)); }
+    const y = K.lerp(pos[1].y, y2, p);
+    if (sv) {
+      part(Math.min(1, p * 3), 0, () => circ(pos[1].x, pos[1].y, 4.5, 'ring'));
+      arrow(pos[1].x, pos[1].y, pos[1].x, y);
+      part(arr(0.6), 0, () => { ln(pos[1].x - 6, ym, pos[1].x + 6, ym, 'tk'); tx(pos[1].x + 12, (pos[1].y + ym) / 2 + 3.5, '÷' + NB + '2', 'tb', 'start'); });
+      part(arr(1.1), 0, () => { tx(pos[1].x + 12, (ym + y2) / 2 + 5, '÷' + NB + '2', 'tb', 'start'); tx(pos[1].x - 8, y2 + 24, lbl(R2, BASE), 't', 'start'); });
+      REC.ans = R2;
+    }
+    circ(pos[1].x, y, 4.5, 'pt');
+    REC.said = 'Two readings on a log scale: 800 MΩ at 40 °C in year 1, and 800 MΩ at 20 °C in year 5.' + (sv ? ' The year 5 reading slides down two halvings to 200 MΩ at 40 °C.' : '');
+  }
+
+  // A reading against its test temperature: after the answer, it slides along the halving rule.
+  function drawRule(d, st) {
+    const sv = solved(st);
+    logAxis('Insulation resistance (MΩ)');
+    [10, 20, 30, 40, 50, 60].forEach((t) => tx(TX(t), 230, String(t), 'mu'));
+    tx(336, 250, 'Test temperature (°C)', 'lab', 'end');
+    if (d.base) { ln(TX(BASE), 40, TX(BASE), YB, 'dash'); tx(TX(BASE), 34, BASE + NB + '°C', 'tb'); }
+    let p = 0;
+    if (sv) { reg(0.1, 1.1); p = T === Infinity ? 1 : K.ease(K.clamp((T - 0.1) / 1.0, 0, 1)); }
+    const moving = (k) => sv && d.goes.some((g) => g.from === k);
+    d.pts.forEach((q, k) => {
+      const x = TX(q.T), y = yR(q.R);
+      if (!moving(k)) circ(x, y, 4.5, 'pt');
+      else part(Math.min(1, p * 3), 0, () => circ(x, y, 4.5, 'ring'));
+      tx(x + q.lab[0], y + q.lab[1], lbl(q.R, q.T), 't', q.lab[2]);
+    });
+    if (sv) d.goes.forEach((g, k) => {
+      const q = d.pts[g.from], R1 = shift(q.R, q.T, g.T);
+      const x0 = TX(q.T), y0 = yR(q.R), x1 = TX(g.T), y1 = yR(R1), x = K.lerp(x0, x1, p), y = K.lerp(y0, y1, p);
+      arrow(x0, y0, x, y);
+      circ(x, y, 4.5, 'pt');
+      part(arr(0.9), 0, () => {
+        tx(x1 + g.lab[0], y1 + g.lab[1], g.short ? Math.round(R1) + NB + 'MΩ' : lbl(R1, g.T), 't', g.lab[2]);
+        if (g.op) tx(g.opAt[0], g.opAt[1], g.op, 'tb');
+      });
+      if (k === 0) REC.ans = R1;
+      REC.moved.push({ T: g.T, R: R1, y: y1 });
+    });
+    REC.said = 'Insulation resistance on a log scale against test temperature, 10 to 60 °C. ' +
+      d.pts.map((q) => 'A reading of ' + q.R + ' MΩ at ' + q.T + ' °C. ').join('') + (d.base ? 'A dashed line marks 40 °C. ' : '') +
+      (sv ? 'Each reading slides along the halving rule to its value at ' + d.goes[0].T + ' °C.' : '');
+    return 260;
+  }
+
+  // A and B: two corrected lines on the same log scale.
+  function drawAB(d, st, over) {
+    over = over || {};
+    const live = !!d.show, tl = live && d.tl ? d.tl : {};
+    const ta = (t) => (t == null ? 1 : arr(t));
+    const af = over.afall != null ? over.afall : live ? aCtl.get() : d.set.afall;
+    const bl = over.blevel != null ? over.blevel : live ? bCtl.get() : d.set.blevel;
+    logAxis('Insulation resistance at 40 °C (MΩ)'); yearAxis();
+    let up = 8;
+    if (tl.draw) { reg(tl.draw[0], tl.draw[1]); if (T !== Infinity) up = 1 + 7 * K.ease(K.clamp((T - tl.draw[0]) / (tl.draw[1] - tl.draw[0]), 0, 1)); }
+    const series = (fn, lc, pc) => {
+      const k = Math.floor(up + 1e-9);
+      let s = 'M' + XN(1) + ' ' + r1(yR(fn(1)));
+      for (let n = 2; n <= k; n++) s += ' L' + XN(n) + ' ' + r1(yR(fn(n)));
+      if (k < 8 && up - k > 1e-6) { const t = up - k; s += ' L' + r1(K.lerp(XN(k), XN(k + 1), t)) + ' ' + r1(K.lerp(yR(fn(k)), yR(fn(k + 1)), t)); }
+      pth(s, lc);
+      for (let n = 1; n <= 8; n++) { const a = K.clamp((up - n) / 0.3 + 1, 0, 1); if (a > 0) part(a, 0, () => circ(XN(n), yR(fn(n)), 4, pc)); }
+    };
+    const fa = (n) => aAt(n, af), fb = () => bl;
+    series(fa, 'la', 'pa');
+    series(fb, 'lb', 'pb');
+    part(ta(tl.A), 4, () => tx(XN(1), yR(A1) - 12, 'A', 'tb'));
+    part(ta(tl.B), 4, () => tx(XN(1), yR(bl) - 12, 'B', 'tb'));
+    for (let n = 1; n <= 8; n++) { REC.a.push(yR(fa(n))); REC.b.push(yR(fb(n))); }
+    REC.said = 'Two windings over eight years on a log scale. A starts at 4000 MΩ and falls by ' + af + ' % a year. B holds flat at ' + bl + ' MΩ.';
+    return 240;
+  }
+
+  // The picture for a step now; returns what it drew, for the checks.
+  function scene(i, st, over) {
+    const d = STEPS[i];
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], pts: [], pi: [], line: null, good: null, ans: null, moved: [], a: [], b: [], r8: null, pi8: null, said: '' };
+    HND.forEach((h) => { h.style.display = d.drag ? '' : 'none'; });
+    svg.classList.toggle('nodrag', !d.drag);
+    const H = d.pic === 'rule' ? drawRule(d, st) : d.pic === 'ab' ? drawAB(d, st, over) : drawLog(i, d, st, over);
+    svg.setAttribute('viewBox', '0 0 340 ' + H);
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '));
+    return REC;
+  }
+  function paint() { scene(at(), S[at()]); }
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (°C|MΩ|%|years?|minutes?)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }
+      const re = /\*([^*]+)\*/g;
+      let from = 0, mm;
+      while ((mm = re.exec(seg))) {
+        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));
+        node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+        from = mm.index + mm[0].length;
+      }
+      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));
+    });
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+  const CTLS = ['view', 'fall', 'kind', 'afall', 'blevel'];
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open'; applyOpen(i);
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+    } else if (sig() !== lastSig) {
+      // Dan tapped Raw or Correct (the points slide), or moved a slider or a reading (it settles at once).
+      const wasView = lastSig.split('|')[0];
+      lastSig = sig();
+      if (d.show && d.pic === 'log' && viewCtl.get() !== wasView) slideTo();
+      else { if (anim.playing()) anim.pause(); T = Infinity; phase = 'free'; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    el('outs').hidden = !d.outs || finished;
+    rp.el.hidden = !d.pi;
+    const shown = (k) => (d.ctl && d.ctl.indexOf(k) >= 0) || (k === 'kind' && !!d.kindAfter && sv);
+    CTLS.forEach((k) => { el('c-' + k).hidden = !shown(k); });
+    el('ctl').hidden = !CTLS.some(shown);
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, over) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st, over); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('For every 10 °C increase in temperature, halve the resistance, and for every 10 °C decrease, double it: 100 GΩ at 20 °C becomes 25 GΩ at 40 °C', () =>
+    near(toBase(100000, 20), 25000, 1e-6) && near(shift(800, 30, 40), 400) && near(shift(400, 30, 20), 800) && near(shift(300, 50, 40), 600), { source: MEG });
+  K.check('Results are corrected to a standard temperature, usually 40 °C: corrected, all eight readings sit on the insulation line at their 40 °C values, whatever temperature each was tested at', () => {
+    const g = drawn(IX('One base'), blank(), { mix: 1, fall: 10, temps: TEMPS0 });
+    return g.pts.length === 8 && g.pts.every((q) => near(q.y, yR(v40(q.n, 10)), 1e-9) && near(Rof(q.yRaw), atTemp(v40(q.n, 10), TEMPS0[q.n - 1]), 1e-6 * Rof(q.yRaw))) &&
+      g.pts.every((q) => near(q.y, K.lerp(g.line[0][1], g.line[1][1], (q.n - 1) / 7), 1e-9));
+  }, { source: MEG });
+  K.check('Raw, the readings zigzag about the line: year 1, tested at 20 °C, reads four times its 40 °C value; year 2, tested at 50 °C, half of it; year 4, tested at 40 °C, sits on the line', () => {
+    const g = drawn(IX('The raw log'), blank(), { mix: 0, fall: 10, temps: TEMPS0 });
+    const a = g.pts[0], b = g.pts[1], c = g.pts[3];
+    return near(Rof(a.y), 4 * v40(1, 10), 1e-6 * 6400) && near(Rof(b.y), v40(2, 10) / 2, 1e-6 * 720) && near(c.y, c.yC, 1e-9) && a.y < a.yC && b.y > b.yC && g.texts.indexOf('50 °C') >= 0;
+  });
+  K.check('Testing a reading warmer moves only its raw point: year 3 tested at 60 °C instead of 20 °C reads 16 times lower raw, while its corrected point and every other reading stay put', () => {
+    const i = IX('One base'), t = TEMPS0.slice();
+    t[2] = 60;
+    const a = drawn(i, blank(), { mix: 1, fall: 10, temps: TEMPS0 }), b = drawn(i, blank(), { mix: 1, fall: 10, temps: t });
+    return near(a.pts[2].y, b.pts[2].y, 1e-9) && near(Rof(a.pts[2].yRaw) / Rof(b.pts[2].yRaw), 16, 1e-6) &&
+      a.pts.every((q, k) => k === 2 || near(q.yRaw, b.pts[k].yRaw, 1e-9)) && b.texts.indexOf('60 °C') >= 0;
+  });
+  K.check('At the opening 10 % yearly fall, year 8 at 40 °C is 1600 × 0.9⁷ = 765 MΩ and its PI is 1 + 2 × 0.9⁷ = 1.96', () => {
+    const g = drawn(IX('The PI track'), blank(), { fall: 10 });
+    return near(g.r8, 765.17, 0.01) && near(g.pi8, 1.9566, 0.0001) && Math.round(g.r8) === 765 && g.pi8.toFixed(2) === '1.96';
+  });
+  K.check('If the insulation is in good condition, the PI will be 2.0 or higher: the PI track marks 2.0 with its dashed line', () => {
+    const g = drawn(IX('The PI track'), blank(), { fall: 10 });
+    return near(g.good, yP(2)) && g.pi.length === 8 && near(g.pi[0], yP(3), 1e-9);
+  }, { source: QA });
+  K.check('Both PI readings are taken at the same temperature, so the factor cancels: with every test temperature changed, the PI track does not move', () => {
+    const i = IX('The PI track'), t = [60, 10, 60, 10, 60, 10, 60, 10];
+    const a = drawn(i, blank(), { fall: 25, temps: TEMPS0 }), b = drawn(i, blank(), { fall: 25, temps: t });
+    return a.pi.every((y, k) => near(y, b.pi[k], 1e-9)) && near(toBase(3000, 20) / toBase(1000, 20), 3, 1e-12) && near(toBase(3000, 60) / toBase(1000, 60), 3, 1e-12);
+  });
+  K.check('A test on liquid insulation gives a PI very close to 1, as in oil-filled transformers: the oil-filled track holds at 1.1, its corrected line flat, named a healthy unit', () => {
+    const g = drawn(IX('Oil-filled'), blank(), { kind: 'oil' });
+    return g.pi.length === 8 && g.pi.every((y) => near(y, yP(OIL_PI), 1e-9)) && near(g.line[0][1], g.line[1][1], 1e-9) && g.texts.some((s) => /healthy unit/.test(s));
+  }, { source: PIP });
+  K.check('More damp pulls the corrected line and the PI down together: after year 1, both fall at every step of the yearly fall from 0 to 30 %, and with no damp the PI holds at 3', () => {
+    for (let n = 2; n <= 8; n++) for (let f = 0; f < 30; f += 5) if (!(v40(n, f + 5) < v40(n, f) && piAt(n, f + 5) < piAt(n, f))) return false;
+    const a = drawn(IX('The PI track'), blank(), { fall: 0 });
+    return a.pi.every((y) => near(y, yP(3), 1e-9)) && near(a.line[0][1], a.line[1][1], 1e-9);
+  });
+  K.check('A starts at 4000 MΩ and falls by A\'s yearly fall each year while B holds flat: at 30 %, A reads 4000 × 0.7⁷ = 329 MΩ in year 8 and B stays at 200 MΩ', () => {
+    const g = drawn(IX('A and B'), blank(), { afall: 30, blevel: 200 });
+    return near(Rof(g.a[0]), 4000, 1e-6) && near(Rof(g.a[7]), 329.4172, 0.001) && g.b.every((y) => near(y, yR(200), 1e-9));
+  });
+  K.check('Every typed answer is worked from the rule (400 × 2 = 800, 800 ÷ 2 = 400, 300 ÷ 3 = 100, 800 ÷ 4 = 200 MΩ); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: 0, slips: d.slips, unit: d.unit };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return d.want.indexOf(d.answer + ' MΩ') === 0 && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '800,400,100,200');
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the reading moves by the rule and its label shows the answer', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt()), s = d.answer + ' MΩ';
+      return !a.texts.some((t) => t.indexOf(s) === 0) && a.ans == null && b.texts.some((t) => t.indexOf(s) >= 0) && near(b.ans, d.answer, 1e-9);
+    }));
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st, {}); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

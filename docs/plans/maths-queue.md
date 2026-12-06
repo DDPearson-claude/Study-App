@@ -118,3 +118,11 @@ Progress:
 - 6 Dec: pair 2 building (Circuit analysis, Digital circuits).
 - 6 Dec, 09:00: the last three started alongside them, five at once (Measurement and test instruments,
   Maintenance and condition monitoring, Electrical materials).
+- 6 Dec: all seven live. Digital circuits (digital-circuits-vc67p, 9.6M tokens), Circuit analysis
+  (circuit-analysis-hh7ei, 9.7M), Electrical materials (electrical-materials-rkz7k, 8.0M), Measurement and
+  test instruments (measurement-and-test-instruments-mub35, 9.1M), Maintenance and condition monitoring
+  (maintenance-and-condition-monitoring-ec1yg, 8.9M). Shelf at version 21.
+  Hand fixes after the runs: format "steps" set by hand on Digital circuits and Maintenance (the writer
+  left it off every lesson); quotes the fix stages added without the quote check were checked word for
+  word against the fetched pages (Measurement 4; Maintenance 3, 4, 5, 6); Electrical materials 1's recall
+  readout hidden (attempt 10) and lesson 5's two mixed puzzles made words only (guide under 250 KB).

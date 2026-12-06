@@ -1,0 +1,793 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* The board: a breaker, its three outgoing lugs and their cables. */
+  .scene .board { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1.5; }
+  .scene .brkb { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .cable { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .lug { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .lug.painted { fill: color-mix(in srgb, var(--k-muted) 30%, var(--k-panel)); }
+  .scene .lug.taped { fill: color-mix(in srgb, var(--k-ink) 72%, var(--k-panel)); }
+  .scene .lug.bare { fill: color-mix(in srgb, var(--k-cat2) 65%, var(--k-panel)); }
+  .scene .lug.hot { stroke: var(--k-strong); }
+  .scene .wrap { stroke: var(--k-panel); stroke-width: 2; opacity: .45; }
+  .scene .shine { stroke: var(--k-bg); stroke-width: 2.5; stroke-linecap: round; opacity: .8; }
+  .scene .bolt { fill: none; stroke: var(--k-strong); stroke-width: 1.6; }
+  .scene .lampb { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .lampf { stroke: var(--k-amber-line); stroke-width: 4; stroke-linecap: round; }
+  .scene .ray { stroke: var(--k-amber-line); stroke-width: 2; stroke-dasharray: 4 3; }
+  .scene .air { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-linecap: round; }
+  .scene .airh { fill: var(--k-accent); }
+  .scene .cur { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+  .scene .curh { fill: var(--k-accent2); }
+  .scene .card { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  /* The camera's scale: 30 to 100 °C, each lug's reading marked on it. */
+  .scene .ramp { fill: url(#heatramp); stroke: var(--k-strong); stroke-width: 1; }
+  .scene .tk { stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .mk { fill: var(--k-ink); }
+  .scene .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .truth-b { fill: none; stroke: var(--k-bg); stroke-width: 4; }
+  .scene .truth { fill: none; stroke: var(--k-ink); stroke-width: 1.8; }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .lab { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }
+  .scene .wt { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .ctl > * + * { margin-top: 12px; }
+  .band { margin-top: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  /* Answer choices sit one under another, each label whole. */
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">A breaker's three outgoing lugs, A, B and C, seen by eye or through a thermal camera, in 30 °C air. Every value is an example.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 302" width="100%" role="img" aria-label="">
+      <defs>
+        <linearGradient id="heatramp" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" style="stop-color: color-mix(in srgb, var(--k-ink) 12%, var(--k-panel))"/>
+          <stop offset="1" style="stop-color: var(--k-ink)"/>
+        </linearGradient>
+      </defs>
+      <g id="art"></g>
+    </svg>
+    <div class="ctl" id="ctl">
+      <div id="c-view"></div>
+      <div id="c-load"></div>
+      <div id="c-joint"></div>
+      <div id="c-surface"></div>
+      <div id="c-trap"></div>
+    </div>
+    <p class="band" id="band"></p>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch, not measured data. The rise above the air grows with the square of the load.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35, TWEEN = 0.6;
+  // Sources the checks restate (the lesson's own).
+  const SRC_LOAD = 'https://www.fluke.com/en-us/learn/blog/thermal-imaging/preventive-maintenance';
+  const SRC_BANDS = 'https://mdeg.us/blog/thermal-imaging-predictive-maintenance';
+  const SRC_SQUARE = 'https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf';
+  const SRC_BARE = 'https://www.fluke.com/en/learn/blog/thermal-imaging/fixing-thermography-reflectivity';
+
+  // ---------- the rule (pure) ----------
+  // Each lug makes I²R heat; its rise above the air is that heat times its thermal resistance, so
+  // rise = 25 °C × (load ÷ 100)² × joint factor (A and C ×1, B the slider). A draught halves every
+  // rise; a blown fuse on C stops its current. The camera, set to 0.95 and assuming 30 °C air in
+  // front of each lug, reads (e × true + (1 − e) × faced − 0.05 × 30) ÷ 0.95.
+  const AIR = 30, RISE = 25, E_CAM = 0.95, LAMP = 100, SHARE = 0.5, TOP = 100;
+  const EM = { painted: 0.95, taped: 0.95, bare: 0.1 };
+  const NAMES = ['A', 'B', 'C'];
+  const OPEN = { view: 'thermal', load: 80, joint: 2.5, surface: 'painted', trap: 'none' };
+  const full = (s) => Object.assign({}, OPEN, s || {});
+  // A drawing state: th 0 (visible) to 1 (thermal), load %, joint, e, and lamp, draught and fuse from 0 to 1.
+  const cont = (s) => ({ th: s.view === 'visible' ? 0 : 1, load: +s.load, joint: +s.joint, e: EM[s.surface], surf: s.surface,
+    lamp: s.trap === 'lamp' ? 1 : 0, dk: s.trap === 'draught' ? 1 : 0, fuse: s.trap === 'fuse' ? 1 : 0 });
+  function trueT(c) {
+    const g = RISE * Math.pow(c.load / 100, 2) * (1 - SHARE * c.dk);
+    return [AIR + g, AIR + g * c.joint, AIR + g * (1 - c.fuse)];
+  }
+  const camera = (T, e, faced) => (e * T + (1 - e) * faced - (1 - E_CAM) * AIR) / E_CAM;
+  const reads = (c) => trueT(c).map((T, k) => camera(T, c.e, k === 0 ? AIR + (LAMP - AIR) * c.lamp : AIR));
+  function judge(c) {
+    const R = reads(c).map((v) => Math.round(v)), hi = Math.max(R[0], R[1], R[2]), lo = Math.min(R[0], R[1], R[2]);
+    return { R, lugB: R[1], gap: hi - lo, aboveAir: hi - AIR };
+  }
+  const gapAt = (s) => judge(cont(full(s))).gap;
+  const band = (g) => (g <= 0 ? 'no difference' : g <= 3 ? 'possible, investigate' : g <= 15 ? 'probable, repair as time permits' : 'major, repair at once');
+  const fmtJ = (v) => '×' + (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1));
+  const pct = (v) => Math.round(v) + NB + '%';
+  const deg = (v) => Math.round(v) + NB + '°C';
+  const FULL_RATIO = Math.pow(100 / 40, 2);
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // set: what the screen opens with. demo: what a demonstration starts from and when it moves.
+  // after/run: where a puzzle's picture moves once answered. brk: brackets on the camera's scale.
+  const STEPS = [
+    { kind: 'typed', name: 'Copper loss', pic: 'card1', rdur: 0.9,
+      ans: 'loss', alabel: 'Copper loss rises by', unit: 'times', answer: +(1.2 * 1.2).toFixed(2), decimals: 2, want: '1.44 times',
+      slips: [{ value: 1.2, hint: 'Copper loss is I²R. Multiply 1.2 by itself.' },
+        { value: 2.4, hint: 'Squaring is 1.2 × 1.2, not 1.2 × 2.' }],
+      task: 'The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?',
+      hint: 'Copper loss is I²R. Square the change in current.',
+      why: 'Copper loss is I²R. R stays the same. 1.2 × 1.2 = 1.44 times the loss.',
+      read: 'The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?' },
+    { show: true, name: 'Through the camera', set: {}, demo: { from: { view: 'visible' }, at: [0.8, 2.0], ctl: 'view' }, ctl: ['view'], outs: true, dur: 3.2,
+      brk: [{ kind: 'gapN' }],
+      text: 'These are a breaker\'s three outgoing lugs at 80 % load. To the eye they look alike. Tap Visible, then Thermal, to compare. Through the camera, lug B glows. Its joint has 2.5 times a good joint\'s resistance. It carries the same current as A and C. So it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C.',
+      read: 'These are a breaker\'s three outgoing lugs at 80 % load. To the eye they look alike. Through the camera, lug B glows. Its joint has 2.5 times a good joint\'s resistance. It carries the same current as A and C. So it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C.',
+      still: full({}) },
+    { kind: 'typed', name: 'Four times the load', set: { load: 20, joint: 3 }, after: { load: 80 }, run: [0.1, 1.7], rdur: 1.7,
+      brk0: [{ kind: 'gapN' }], brk1: [{ kind: 'gapN' }],
+      ans: 'g80', alabel: 'Gap at 80 % load', unit: '°C', answer: gapAt({ load: 20, joint: 3 }) * Math.pow(80 / 20, 2), decimals: 0, want: '32 °C',
+      slips: [{ value: 8, hint: 'The current is 4 times bigger. Heat goes with its square.' },
+        { value: 2, hint: 'The bad joint\'s extra heat grows with the load. Square the ratio.' }],
+      task: 'At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?',
+      hint: 'Heat goes with the square of the current.',
+      why: '80 % is 4 times 20 %. Heat goes roughly with the square of the current, so 4 × 4 = 16 times. The gap grows to about 2 × 16 = 32 °C.',
+      read: 'At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?' },
+    { show: true, name: 'Light loads', set: { load: 20, joint: 3 }, demo: { from: { load: 80 }, at: [0.6, 3.0], ctl: 'load' }, ctl: ['load'], outs: true, dur: 3.4,
+      brk: [{ kind: 'gapN' }],
+      text: 'Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only about a sixth of full-load heat, since 0.4 × 0.4 = 0.16. Drag the load and watch the gap grow with its square.',
+      read: 'Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only about a sixth of full-load heat, since 0.4 × 0.4 = 0.16. The gap grows with the square of the load.',
+      still: full({ load: 20, joint: 3 }) },
+    { kind: 'typed', name: 'Up to full load', set: { load: 40 }, rdur: 0.9,
+      brk0: [{ kind: 'gapN' }], brk1: [{ kind: 'gapN' }], note: () => 'at full load: about ' + gapAt({ load: 40 }) + ' × ' + FULL_RATIO + ' = ' + (gapAt({ load: 40 }) * FULL_RATIO) + NB + '°C', noteAt: 0.2,
+      ans: 'full', alabel: 'Gap at full load', unit: '°C', answer: gapAt({ load: 40 }) * FULL_RATIO, decimals: 1, want: '37.5 °C',
+      slips: [{ value: 15, hint: 'That scales with the load alone. Heat goes with its square: 2.5 × 2.5 = 6.25.' },
+        { value: 6, hint: 'Full load is 2.5 times the current. The gap grows.' }],
+      task: 'At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?',
+      hint: 'Find how many times the current grows, then square it.',
+      why: 'Full load is 100 ÷ 40 = 2.5 times the current. The heat grows about 2.5 × 2.5 = 6.25 times. So the gap reaches about 6 × 6.25 = 37.5 °C, well over 15 °C.',
+      read: 'At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?' },
+    { show: true, name: 'Like with like', set: {}, ctl: ['load', 'joint'], outs: false, dur: 3.0,
+      brk: [{ kind: 'gapN', at: 0.6 }, { kind: 'air', at: 1.4 }],
+      text: 'Judge a lug against similar lugs at the same load. A, B and C share the same current and air. So their normal heat cancels out. The gap shows the fault\'s extra heat alone. B is 40 °C above the air. But 16 °C of that is heat every lug makes. One guide reads the gap like this. 1 to 3 °C: investigate. 4 to 15 °C: repair as time permits. Over 15 °C: repair at once. Other equipment can need very different limits. The maker\'s limit always comes first.',
+      read: 'Judge a lug against similar lugs at the same load. A, B and C share the same current and air. So their normal heat cancels out. The gap shows the fault\'s extra heat alone. B is 40 °C above the air. But 16 °C of that is heat every lug makes. One guide reads the gap like this. 1 to 3 °C: investigate. 4 to 15 °C: repair as time permits. Over 15 °C: repair at once. Other equipment can need very different limits. The maker\'s limit always comes first.',
+      still: full({}) },
+    { kind: 'typed', name: 'Neighbours, not air', set: { load: 60, joint: 3 }, rdur: 1.1,
+      brk0: [], brk1: [{ kind: 'gapN', at: 0.1 }, { kind: 'air', at: 0.5 }],
+      ans: 'g60', alabel: 'B above A and C', unit: '°C', answer: gapAt({ load: 60, joint: 3 }), decimals: 0, want: '18 °C',
+      slips: [{ value: 27, hint: 'That is B above the air. Compare it with A and C, which carry the same current.' },
+        { value: 9, hint: 'That is A above the air. Take B minus A.' }],
+      task: 'At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?',
+      hint: 'Take B\'s reading minus A\'s.',
+      why: '57 − 39 = 18 °C. That is over 15 °C, so repair at once. B\'s 27 °C above the air includes the 9 °C every lug makes at this load.',
+      read: 'At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?' },
+    { show: true, name: 'Bare copper', set: { surface: 'bare' }, demo: { from: { surface: 'painted' }, at: [0.8, 2.3], ctl: 'surface' }, ctl: ['surface'], outs: true, dur: 3.0,
+      brk: [{ kind: 'gapN' }], rings: true, camBand: true,
+      text: 'The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. *Emissivity* says how well a surface gives it off, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Below about 0.6, no camera can correct its reading reliably. Shiny bare copper is far below that. This picture gives it 0.1. It mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C. Pick Taped and B reads 70 °C again.',
+      read: 'The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. Emissivity says how well a surface gives it off, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Below about 0.6, no camera can correct its reading reliably. Shiny bare copper is far below that. This picture gives it 0.1. It mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C. With tape on, B reads 70 °C again.',
+      still: full({ surface: 'bare' }) },
+    { kind: 'pick', name: 'Bare beside taped', pic: 'card9', rdur: 0.8,
+      task: 'Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?',
+      opts: ['The bare lug is 14 °C cooler', 'Nothing reliable about the bare lug\'s temperature', 'The taped lug has a bad joint'],
+      want: 'Nothing reliable about the bare lug\'s temperature',
+      hint: 'Think about what shiny copper gives off.',
+      hints: { 'The bare lug is 14 °C cooler': 'Shiny copper mostly reflects the air around it. It reads near the air, whatever its temperature.',
+        'The taped lug has a bad joint': 'The bare reading cannot be compared with the taped one. Make the surfaces alike first.' },
+      why: 'Bare copper gives off little infrared, so it reads near its surroundings. Here both lugs are in fact at 46 °C. Tape the bare lug while the circuit is dead, then compare like with like.',
+      read: 'Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?' },
+    { show: true, name: 'Reflections and draughts', set: { surface: 'bare', trap: 'lamp', joint: 1 }, demo: { from: { trap: 'none' }, at: [0.6, 2.2], ctl: 'trap' }, ctl: ['trap', 'surface'], outs: true, dur: 3.0,
+      brk: [{ kind: 'gapN' }], rings: true, camBand: true, trapJoint: { draught: 2.5 },
+      text: 'Two more traps. A shiny lug reflects anything hot it faces. Here a work lamp at 100 °C faces lug A. All three joints are healthy, yet A reads 98 °C. Painted, A would read 50 °C. That is near its true 46 °C. Moving air is the other trap. A draught cools the hot spot itself. So it can hide a fault altogether.',
+      read: 'Two more traps. A shiny lug reflects anything hot it faces. Here a work lamp at 100 °C faces lug A. All three joints are healthy, yet A reads 98 °C. Painted, A would read 50 °C. That is near its true 46 °C. Moving air is the other trap. A draught cools the hot spot itself. So it can hide a fault altogether.',
+      still: full({ surface: 'bare', trap: 'lamp', joint: 1 }) },
+    { kind: 'pick', name: 'One cool phase', set: { trap: 'fuse', joint: 1 }, noCur: true, boxName: 'fused switch', rdur: 0.8,
+      task: 'At 80 % load in 30 °C air, two phases of a fused switch read 46 °C. The third reads 30 °C. What does the cool one suggest?',
+      opts: ['It may carry no current, as with a blown fuse', 'It is the healthiest phase', 'Nothing, as only hot spots matter'],
+      want: 'It may carry no current, as with a blown fuse',
+      hint: 'Ask why one phase makes no heat.',
+      hints: { 'It is the healthiest phase': 'The same load on all three should make the same heat. Why would one make none?',
+        'Nothing, as only hot spots matter': 'A gap either way is a clue. Ask why one phase makes no heat.' },
+      why: 'A phase with no current makes no I²R heat. So it sits at the air temperature. Check the fuse with the circuit dead and isolated.',
+      read: 'Two phases of a fused switch read 46 °C at 80 % load in 30 °C air. The third reads 30 °C. What does the cool one suggest?' },
+    { kind: 'typed', name: 'Still air', set: { trap: 'draught' }, after: { trap: 'none' }, run: [0.1, 1.7], rdur: 1.7,
+      brk0: [{ kind: 'gapN' }], brk1: [{ kind: 'gapN' }],
+      ans: 'still', alabel: 'Gap in still air', unit: '°C', answer: gapAt({ trap: 'draught' }) / SHARE, decimals: 0, want: '24 °C',
+      slips: [{ value: 6, hint: 'Still air lets the heat build back up. Double it, don\'t halve it.' },
+        { value: 12, hint: 'That is the gap in the draught. Take the draught away.' }],
+      task: 'A fan blows across a board. Lug B reads 12 °C above its neighbours. In this picture the draught halves every rise. What would the gap be in still air?',
+      hint: 'The draught halves the gap. Undo that.',
+      why: 'The draught halves every rise, so it halves the gap too. In still air the gap is 12 × 2 = 24 °C. That is over 15 °C, so repair at once.',
+      read: 'A fan blows across a board. Lug B reads 12 °C above its neighbours. If the draught halves every rise, what would the gap be in still air?' },
+    { kind: 'pick', name: 'Light load, shiny lugs', set: { surface: 'bare', load: 20 }, after: { surface: 'taped', load: 80 }, run: [0.1, 1.8], rdur: 2.4,
+      brk0: [], brk1: [{ kind: 'gapN', at: 1.8 }],
+      task: 'A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?',
+      opts: ['The joints are healthy', 'One more look at the same load will settle it', 'Very little until the load is higher and the lugs are taped'],
+      want: 'Very little until the load is higher and the lugs are taped',
+      hint: 'Think about the load and the surface.',
+      hints: { 'The joints are healthy': 'At 20 % load a fault makes little heat. And bare copper reads near the air.',
+        'One more look at the same load will settle it': 'The same load and the same surface would fool the camera again.' },
+      why: 'Light load makes little heat. And bare copper reads near its surroundings. Here B\'s joint is in fact 2.5 times a good one\'s. Survey at 40 % load or more, through tape or paint fitted while the circuit is dead.',
+      read: 'A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?' },
+  ];
+  const FINISH = 'A thermal camera shows where heat is being made. Judge each joint against similar joints carrying the same load, not against the air. Then make sure the surface and its surroundings are not fooling the camera.';
+  const PICK = 'Tap one of the answers.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity, curC = null, tweenFrom = null;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const viewCtl = K.choice({ id: 'view', label: 'Camera', options: [{ value: 'visible', label: 'Visible' }, { value: 'thermal', label: 'Thermal' }], value: 'thermal', into: '#c-view' });
+  const loadCtl = K.control({ id: 'load', label: 'Load', min: 0, max: 100, step: 20, value: 80, fmt: pct, into: '#c-load' });
+  const jointCtl = K.control({ id: 'joint', label: 'Lug B\'s joint', min: 1, max: 4, step: 0.5, value: 2.5, fmt: fmtJ, into: '#c-joint' });
+  const surfCtl = K.choice({ id: 'surface', label: 'Surface', options: [{ value: 'painted', label: 'Painted' }, { value: 'taped', label: 'Taped' }, { value: 'bare', label: 'Bare copper' }], value: 'painted', into: '#c-surface' });
+  const trapCtl = K.choice({ id: 'trap', label: 'Trap', options: [{ value: 'none', label: 'None' }, { value: 'lamp', label: 'Lamp on A' }, { value: 'draught', label: 'Draught' }, { value: 'fuse', label: 'Fuse blown on C' }], value: 'none', into: '#c-trap' });
+  const CT = { view: viewCtl, load: loadCtl, joint: jointCtl, surface: surfCtl, trap: trapCtl };
+  const CTLS = Object.keys(CT);
+  const sig = () => CTLS.map((k) => CT[k].get()).join('|');
+  function setCtls(s) { CTLS.forEach((k) => CT[k].set(s[k], true)); lastSig = sig(); }
+
+  K.model((p) => { const j = judge(cont(p)); return { lugB: j.lugB, gap: j.gap, aboveAir: j.aboveAir }; });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right') startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || finished) return;
+    applyOpen(i);
+    phase = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  // What a screen opens with: its own settings, or where its demonstration starts.
+  function applyOpen(i) {
+    const d = STEPS[i], s = full(d.set);
+    setCtls(d.show && d.demo ? Object.assign({}, s, d.demo.from) : s);
+  }
+
+  // One animation plays each demonstration, the glide after Dan changes a setting, and the motion
+  // after an answer; with reduced motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    const d = STEPS[at()];
+    if (phase === 'open' && d.show && d.demo) demoControls(d);
+    paint();
+    return T < motionEnd;
+  } });
+  // The demonstration moves its control too, so the readouts follow the picture.
+  function demoControls(d) {
+    const a = d.demo.at, k = d.demo.ctl, s = full(d.set), f = Object.assign({}, s, d.demo.from);
+    const v = k === 'load' ? Math.round(K.lerp(f.load, s.load, K.ease(K.clamp((T - a[0]) / (a[1] - a[0]), 0, 1))) / 20) * 20 : T >= a[0] ? s[k] : f[k];
+    if (CT[k].get() !== v) { CT[k].set(v, true); lastSig = sig(); K.refresh(); }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    const d = STEPS[at()];
+    if (REDUCE || testing()) {
+      T = Infinity; anim.pause();
+      if (phase === 'open' && d.show) setCtls(full(d.set));
+      paint(); return;
+    }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function startTween() {
+    tweenFrom = curC; phase = 'tween';
+    if (REDUCE || testing() || !tweenFrom) { T = Infinity; anim.pause(); return; }
+    motionEnd = TWEEN; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  function arr(t0, d) { d = d == null ? K.SOFT : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  function part(a, rise, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, Math.min(1, a), rise); const keep = into; into = g; draw(); into = keep; }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const widths = {};
+  function tw(s, cls) {
+    const k = cls + '|' + s;
+    if (widths[k]) return widths[k];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, String(s)));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[k] = w; return w; }
+    return String(s).length * 7.4;
+  }
+  // The camera's shade for a reading, one ink hue: faint at 30 °C, full ink at 100 °C, in either theme.
+  function heat(T0) {
+    const t = K.clamp((T0 - AIR) / (TOP - AIR), 0, 1);
+    return 'color-mix(in srgb, var(--k-ink) ' + (12 + 88 * t).toFixed(1) + '%, var(--k-panel))';
+  }
+  const XL = [100, 170, 240];
+  const XS = (T0) => 30 + (K.clamp(T0, AIR, TOP) - AIR) * 4;
+  const SURF = { painted: 'painted lugs', taped: 'taped lugs', bare: 'bare copper lugs' };
+  function mix(a, b, p) {
+    const o = {};
+    Object.keys(b).forEach((k) => { o[k] = typeof b[k] === 'number' ? K.lerp(a[k], b[k], p) : (p > 0 ? b[k] : a[k]); });
+    return o;
+  }
+
+  // One lug as the eye sees it: painted, wrapped in tape, or shiny copper.
+  function lugLook(x, y, w, h, surf) {
+    box(x - w / 2, y, w, h, 'lug ' + surf, 4);
+    if (surf === 'taped') for (let j = 0; j < 4; j++) ln(x - w / 2 + 2 + j * (w - 12) / 3, y + h - 2, x - w / 2 + 10 + j * (w - 12) / 3, y + 2, 'wrap');
+    if (surf === 'bare') ln(x - w / 2 + 6, y + 5, x + 2, y + 5, 'shine');
+    circ(x, y + h / 2, 6, 'bolt');
+  }
+
+  // The board and the camera's scale, in drawing state c.
+  function drawBoard(c, o) {
+    o = o || {};
+    const tr = trueT(c), rd = reads(c), R = rd.map((v) => Math.round(v)), th = c.th, plain = !!o.plain;
+    if (!plain) { REC.R = R; REC.T = tr; }
+    box(14, 4, 312, 148, 'board', 10);
+    box(60, 12, 220, 38, 'brkb', 6);
+    if (!plain) {
+      tx(70, 27, o.boxName || 'breaker', 'mu', 'start');
+      tx(70, 43, SURF[c.surf], 't', 'start');
+      part(c.fuse, 0, () => tx(272, 43, 'fuse blown', 'wt', 'end'));
+    }
+    XL.forEach((x, k) => {
+      box(x - 10, 82, 20, 32, 'cable', 3);
+      lugLook(x, 54, 40, 28, c.surf);
+      if (!plain) part(th, 0, () => add(K.svg('rect', { class: 'lug hot', x: x - 20, y: 54, width: 40, height: 28, rx: 4, style: 'fill:' + heat(rd[k]) })));
+    });
+    if (plain) return;
+    // a work lamp facing lug A
+    part(c.lamp, 0, () => {
+      pth('M22 60 H38 L52 54 V94 L38 88 H22 Z', 'lampb');
+      add(K.svg('line', { class: 'lampf', x1: 55, y1: 57, x2: 55, y2: 91, style: th >= 0.5 ? 'stroke:' + heat(LAMP) : '' }));
+      [62, 74, 86].forEach((y) => ln(61, y, 74, y, 'ray'));
+      tx(37, 108, 'lamp', 't'); tx(37, 122, '100' + NB + '°C', 't');
+    });
+    // a draught across the board
+    part(c.dk, 0, () => {
+      [94, 106].forEach((y) => { pth('M20 ' + y + ' q12 -5 24 0' + ' t24 0'.repeat(9), 'air'); pth('M268 ' + y + ' l-9 -5 v10 z', 'airh'); });
+      tx(322, 104, 'draught', 't', 'end');
+    });
+    // each lug's name, and its spot reading through the camera
+    XL.forEach((x, k) => {
+      if (th < 0.999) part(1 - th, 0, () => tx(x, 130, NAMES[k], 'tb'));
+      part(th, 0, () => tx(x, 130, NAMES[k] + ' ' + deg(R[k]), k === 1 ? 'tb' : 't'));
+    });
+    tx(170, 147, 'joint ' + fmtJ(c.joint), 'mu');
+    part(o.noCur || 0, 0, () => tx(240, 147, 'no current', 'wt'));
+
+    // the camera's scale
+    tx(30, 166, 'camera reading, °C', 'lab', 'start');
+    tx(310, 166, 'air 30' + NB + '°C', 'mu', 'end');
+    box(30, 196, 280, 12, 'ramp', 2);
+    for (let t = 30; t <= 100; t += 10) { ln(XS(t), 208, XS(t), 213, 'tk'); tx(XS(t), 227, String(t), 'mu'); }
+    part(th, 0, () => {
+      markers(R);
+      if (o.rings) rings(tr, rd);
+      brackets(o.brk || [], R);
+      if (o.note) part(o.note.a, 0, () => tx(30, 294, o.note.s, 't', 'start'));
+    });
+    const view = th >= 0.5 ? 'seen through the thermal camera. A reads ' + deg(R[0]) + ', B ' + deg(R[1]) + ' and C ' + deg(R[2]) + '.' : 'as the eye sees them, all three alike.';
+    REC.said = 'Three ' + SURF[c.surf] + ', A, B and C, on a ' + (o.boxName || 'breaker') + ' at ' + pct(c.load) + ' load in 30 °C air, ' + view +
+      ' Lug B\'s joint is ' + fmtJ(c.joint) + ' a good one.' + (c.lamp >= 0.5 ? ' A work lamp at 100 °C faces lug A.' : '') +
+      (c.dk >= 0.5 ? ' A draught blows across the board.' : '') + (c.fuse >= 0.5 ? ' C\'s fuse has blown.' : '');
+  }
+  // Each lug's reading marked on the scale; lugs reading alike share one mark.
+  function markers(R) {
+    const groups = [];
+    [0, 1, 2].forEach((k) => { const g = groups.filter((q) => q.v === R[k])[0]; if (g) g.k.push(k); else groups.push({ v: R[k], k: [k] }); });
+    groups.sort((p, q) => p.v - q.v);
+    let right = -Infinity;
+    groups.forEach((g) => {
+      const x = XS(g.v), s = g.k.map((k) => NAMES[k]).join(', '), w = tw(s, 'tb');
+      let lx = Math.max(x, right + 6 + w / 2);
+      lx = Math.min(lx, 336 - w / 2);
+      right = lx + w / 2;
+      pth('M' + r1(x) + ' 195 l-5 -7 h10 z', 'mk');
+      tx(lx, 183, s, 'tb');
+      if (g.v > TOP) pth('M313 196 l7 6 l-7 6 z', 'mk');
+    });
+  }
+  // Rings on the scale at each lug's true temperature, where the camera reads it wrongly.
+  function rings(tr, rd) {
+    const err = Math.max.apply(null, tr.map((t, k) => Math.abs(t - rd[k])));
+    part(K.clamp(err / 6, 0, 1), 0, () => {
+      const seen = [];
+      tr.forEach((t) => {
+        if (seen.some((s) => Math.abs(s - t) < 0.5)) return;
+        seen.push(t);
+        circ(XS(t), 202, 5, 'truth-b'); circ(XS(t), 202, 5, 'truth');
+      });
+      circ(36, 290, 5, 'truth'); tx(47, 294, 'true temperature', 't', 'start');
+    });
+  }
+  // Brackets under the scale: the gap between lugs, and A above the air.
+  function brackets(list, R) {
+    const lo = Math.min(R[0], R[1], R[2]), hi = Math.max(R[0], R[1], R[2]), items = [];
+    list.forEach((b) => {
+      if (b.kind === 'air') { if (R[0] > AIR) items.push({ x1: XS(AIR), x2: XS(R[0]), lines: [deg(R[0] - AIR), 'A above air'], a: b.a }); }
+      else if (hi > lo) items.push({ x1: XS(lo), x2: XS(hi), lines: b.kind === 'gapN' ? [deg(hi - lo), 'gap'] : ['gap'], a: b.a });
+      if (b.kind !== 'air' && hi > lo) REC.gapDrawn = b.kind === 'gapN' ? hi - lo : true;
+    });
+    items.sort((p, q) => (p.x1 + p.x2) - (q.x1 + q.x2));
+    let right = -Infinity;
+    items.forEach((it) => {
+      const w = Math.max.apply(null, it.lines.map((s, k) => tw(s, k ? 'mu' : 'tb')));
+      let cx = Math.max((it.x1 + it.x2) / 2, right + 10 + w / 2);
+      cx = K.clamp(cx, 4 + w / 2, 336 - w / 2);
+      right = cx + w / 2;
+      part(it.a == null ? 1 : it.a, 0, () => {
+        pth('M' + r1(it.x1) + ' 236 V242 H' + r1(it.x2) + ' V236', 'brk');
+        it.lines.forEach((s, k) => tx(cx, 259 + 16 * k, s, k ? 'mu' : 'tb'));
+      });
+    });
+  }
+
+  // The two cards a puzzle draws over the dimmed board.
+  function dimBoard() { box(30, 22, 280, 256, 'card', 12); }
+  function arrowRight(x0, x1, y, w) {
+    ln(x0, y, x1 - 9, y, 'cur');
+    pth('M' + x1 + ' ' + y + ' l-11 -6 v12 z', 'curh');
+  }
+  function drawCard1(d, st) {
+    const sv = solved(st), run = phase === 'run';
+    dimBoard();
+    tx(170, 52, 'One cable, the same resistance', 't');
+    tx(46, 106, 'before', 'mu', 'start');
+    box(104, 96, 190, 14, 'cable', 7);
+    arrowRight(124, 254, 82);
+    tx(186, 70, 'I', 'tb');
+    tx(46, 186, 'after', 'mu', 'start');
+    box(104, 176, 190, 14, 'cable', 7);
+    arrowRight(124, 278, 162);
+    tx(198, 150, '1.2' + NB + 'I', 'tb');
+    if (sv) part(run ? arr(0.2) : 1, 0, () => { tx(170, 228, 'copper loss rises', 't'); tx(170, 248, '1.2 × 1.2 = ' + d.answer + ' times', 'tb'); });
+    REC.said = 'A card over the board: one cable of the same resistance, carrying a current I before and 1.2 I after.' + (sv ? ' Its copper loss rises 1.2 × 1.2 = 1.44 times.' : '');
+  }
+  function drawCard9(d, st) {
+    const sv = solved(st), run = phase === 'run';
+    const T46 = trueT(cont(full({ joint: 1 })))[0], bare = Math.round(camera(T46, EM.bare, AIR)), taped = Math.round(camera(T46, EM.taped, AIR));
+    dimBoard();
+    tx(170, 52, 'Same current, same circuit', 't');
+    [[115, 'bare', 'bare copper', bare], [225, 'taped', 'taped', taped]].forEach((q) => {
+      box(q[0] - 11, 102, 22, 58, 'cable', 3);
+      lugLook(q[0], 72, 44, 30, q[1]);
+      tx(q[0], 184, q[2], 't');
+      tx(q[0], 204, 'reads ' + deg(q[3]), 'tb');
+    });
+    if (sv) part(run ? arr(0.2) : 1, 0, () => tx(170, 244, 'both really ' + deg(T46), 't'));
+    REC.card9 = [bare, taped, T46];
+    REC.said = 'A card over the board: a bare copper lug reading ' + deg(bare) + ' and a taped lug reading ' + deg(taped) + ' on the same current.' + (sv ? ' Both are really at ' + deg(T46) + '.' : '');
+  }
+
+  // The drawing state of a step now: a live screen follows its controls (or its demonstration or
+  // glide), a puzzle its own settings, moving to where it goes once answered.
+  function stateFor(i, st, over) {
+    const d = STEPS[i];
+    if (d.show) {
+      const target = over ? cont(full(Object.assign({}, d.set, over))) : cont(K.params());
+      if (phase === 'open' && d.demo) {
+        const a = d.demo.at;
+        reg(a[0], a[1]);
+        if (T === Infinity) return target;
+        const from = cont(full(Object.assign({}, d.set, d.demo.from)));
+        return mix(from, cont(full(d.set)), K.ease(K.clamp((T - a[0]) / (a[1] - a[0]), 0, 1)));
+      }
+      if (phase === 'tween' && tweenFrom) {
+        reg(0, TWEEN);
+        if (T === Infinity) return target;
+        return mix(tweenFrom, target, K.ease(K.clamp(T / TWEEN, 0, 1)));
+      }
+      return target;
+    }
+    const s0 = cont(full(d.set));
+    if (!solved(st) || !d.after) return s0;
+    const s1 = cont(full(Object.assign({}, d.set, d.after)));
+    if (phase === 'run') {
+      reg(d.run[0], d.run[1]);
+      if (T !== Infinity) return mix(s0, s1, K.ease(K.clamp((T - d.run[0]) / (d.run[1] - d.run[0]), 0, 1)));
+    }
+    return s1;
+  }
+  function optsFor(d, st) {
+    const sv = solved(st), o = { brk: [], rings: false, note: null, noCur: 0, boxName: d.boxName };
+    if (d.show) {
+      o.rings = !!d.rings;
+      (d.brk || []).forEach((b) => o.brk.push({ kind: b.kind, a: phase === 'open' && b.at != null ? arr(b.at) : 1 }));
+      return o;
+    }
+    const run = phase === 'run';
+    (sv ? d.brk1 || [] : d.brk0 || []).forEach((b) => o.brk.push({ kind: b.kind, a: sv && run && b.at != null ? arr(b.at) : 1 }));
+    if (sv && d.note) o.note = { s: d.note(), a: run ? arr(d.noteAt) : 1 };
+    if (sv && d.noCur) o.noCur = run ? arr(0.2) : 1;
+    return o;
+  }
+  // The picture for a step now; returns what it drew, for the checks.
+  function scene(i, st, over) {
+    const d = STEPS[i];
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], R: null, T: null, said: '', gapDrawn: null, card9: null };
+    let tall = true;
+    if (d.pic === 'card1') drawCard1(d, st);
+    else if (d.pic === 'card9') drawCard9(d, st);
+    else {
+      const c = stateFor(i, st, over), op = optsFor(d, st);
+      if (!over) curC = c;
+      drawBoard(c, op);
+      // Room under the scale only while brackets, rings or a note can be drawn there.
+      tall = !!(op.brk.length || op.rings || op.note);
+    }
+    svg.setAttribute('viewBox', '0 0 340 ' + (tall ? 302 : 238));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '));
+    return REC;
+  }
+  function paint() { scene(at(), S[at()]); }
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (°C|%|times)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }
+      const re = /\*([^*]+)\*/g;
+      let from = 0, mm;
+      while ((mm = re.exec(seg))) {
+        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));
+        node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+        from = mm.index + mm[0].length;
+      }
+      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));
+    });
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p, out) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open'; tweenFrom = null; applyOpen(i);
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (sig() !== lastSig) {
+      // Dan changed a setting: the picture glides to it.
+      // On the traps screen a draught gets a poor joint at B to hide.
+      const jw = d.trapJoint ? (d.trapJoint[trapCtl.get()] || full(d.set).joint) : null;
+      const jumped = jw != null && +jointCtl.get() !== jw;
+      if (jumped) jointCtl.set(jw, true);
+      lastSig = sig();
+      if (d.show) startTween();
+      if (jumped) { K.refresh(); return; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    el('band').hidden = !d.outs || finished;
+    write(el('band'), (d.camBand ? 'By the camera\'s readings, the hottest lug is ' : 'The hottest lug is ') + out.aboveAir + ' °C above the air. Gap band: ' + band(out.gap) + '.');
+    CTLS.forEach((k) => { el('c-' + k).hidden = !(d.ctl && d.ctl.indexOf(k) >= 0); });
+    el('ctl').hidden = !d.ctl || !d.ctl.length;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  const J = (s) => judge(cont(full(s))).R.join(',');
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, over) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st, over || {}); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('Heating is generally related to the square of the current: twice the load makes four times a good lug\'s rise, and no load makes none', () => {
+    const rise = (L) => trueT(cont(full({ load: L })))[0] - AIR;
+    return near(rise(40) / rise(20), 4) && near(rise(80) / rise(40), 4) && near(rise(100), RISE) && rise(0) === 0;
+  }, { source: SRC_SQUARE });
+  K.check('At the opening setting A and C read 46 °C and B reads 70 °C, so B reads 70, the widest gap is 24 and the hottest lug is 40 °C above the air', () => {
+    const o = K.at({});
+    return J({}) === '46,70,46' && o.lugB === 70 && o.gap === 24 && o.aboveAir === 40;
+  });
+  K.check('Each puzzle\'s readings come from the rule: 31, 33, 31 °C at 20 % with B at ×3, then 46, 78, 46 at 80 %; 34, 40, 34 at 40 %; 39, 57, 39 at 60 % with B at ×3', () =>
+    J({ load: 20, joint: 3 }) === '31,33,31' && J({ load: 80, joint: 3 }) === '46,78,46' && J({ load: 40 }) === '34,40,34' && J({ load: 60, joint: 3 }) === '39,57,39');
+  K.check('The traps read as the lesson says: bare 32, 34, 32 °C; a lamp on bare A 98 °C, painted 50 °C; a blown fuse 46, 46, 30; a draught 38, 50, 38; bare at 20 % all 30', () =>
+    J({ surface: 'bare' }) === '32,34,32' && J({ surface: 'taped' }) === '46,70,46' && J({ surface: 'bare', trap: 'lamp', joint: 1 }) === '98,32,32' &&
+    J({ trap: 'lamp', joint: 1 }) === '50,46,46' && J({ trap: 'fuse', joint: 1 }) === '46,46,30' && J({ trap: 'draught' }) === '38,50,38' && J({ surface: 'bare', load: 20 }) === '30,30,30');
+  K.check('With B\'s joint at ×1 the three lugs read alike at every load, and at 0 % load all three sit at the air temperature', () =>
+    [0, 20, 40, 60, 80, 100].every((L) => { const R = judge(cont(full({ load: L, joint: 1 }))).R; return R[0] === R[1] && R[1] === R[2]; }) &&
+    [1, 2.5, 4].every((j) => J({ load: 0, joint: j }) === '30,30,30') && K.at({ load: 0 }).gap === 0);
+  K.check('Verify that the target system is operating at a minimum 40% of load: at 40 % a lug makes 0.16 of its full-load heat', () =>
+    near(Math.pow(40 / 100, 2), 0.16) && near(trueT(cont(full({ load: 40 })))[0] - AIR, 0.16 * RISE), { source: SRC_LOAD });
+  K.check('For similar components, 1 to 3 degrees Celsius is a possible deficiency, 4 to 15 probable, more than 15 major', () =>
+    band(0) === 'no difference' && band(1) === 'possible, investigate' && band(3) === 'possible, investigate' && band(4) === 'probable, repair as time permits' &&
+    band(15) === 'probable, repair as time permits' && band(16) === 'major, repair at once', { source: SRC_BANDS });
+  K.check('Below an emissivity of 0.6 the camera\'s correction is not accurate: shiny bare copper at 0.1 reads near the air whether its joint is good or poor', () =>
+    [20, 40, 60, 80, 100].every((L) => [1, 2.5, 4].every((j) => {
+      const c = cont(full({ load: L, joint: j, surface: 'bare' })), t = trueT(c), r = reads(c), cp = cont(full({ load: L, joint: j }));
+      return r.every((v, k) => v - AIR <= 0.11 * (t[k] - AIR) + 1e-9) && reads(cp).every((v, k) => near(v, trueT(cp)[k], 1e-9));
+    })), { source: SRC_BARE });
+  K.check('Every typed answer is worked from the rule (1.2 × 1.2 = 1.44, 2 × 16 = 32, 6 × 6.25 = 37.5, 57 − 39 = 18, 12 × 2 = 24); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return d.want.indexOf(d.answer + ' ' + d.unit) === 0 && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '1.44,32,37.5,18,24' &&
+    gapAt({ load: 80, joint: 3 }) === 32 && gapAt({}) === 24);
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.want) >= 0) && b.texts.some((t) => t.indexOf(d.want) >= 0);
+    }));
+  K.check('The opening picture marks lug B hottest, with the gap bracketed on the scale; with B\'s joint at ×1 there is no gap to bracket', () => {
+    const a = drawn(IX('Through the camera'), blank(), {}), b = drawn(IX('Through the camera'), blank(), { joint: 1 });
+    return a.R.join() === '46,70,46' && a.gapDrawn === 24 && a.texts.indexOf('24 °C') >= 0 && a.texts.indexOf('B 70 °C') >= 0 && b.gapDrawn === null;
+  });
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st, {}); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

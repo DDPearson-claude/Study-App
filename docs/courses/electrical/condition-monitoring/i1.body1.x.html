@@ -1,0 +1,742 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* The P-F curve: condition against time, the checks as ticks under the time axis. */
+  .scene .axis { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }
+  .scene .curve { stroke: var(--k-accent2); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .curve2 { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; stroke-dasharray: 7 5; stroke-linecap: round; }
+  .scene .dot { fill: var(--k-ink); }
+  .scene .dot.bad { fill: var(--k-warn); }
+  .scene .tick { stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }
+  .scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; }
+  .scene .brk { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  /* Warning left: the main quantity, red once it is too short. Time to act: the comparison. */
+  .scene .wbar { fill: var(--k-accent2); }
+  .scene .wbar.bad { fill: var(--k-warn); }
+  .scene .abar { fill: var(--k-muted); }
+  .scene .band { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1; }
+  .scene .ovh { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 4 3; }
+  .scene .heap { fill: var(--k-ink); }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .lab { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }
+  .scene text.bad { fill: var(--k-warn); }
+  .ctl > * + * { margin-top: 12px; }
+  /* Readouts wrap onto two lines on a phone, so no word splits. */
+  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  #outs .k-readout { min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  /* Answer choices sit one under another, each label whole. */
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter, #scene.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing #scene.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, #scene.enter { animation: none; } }
+</style>
+
+<p class="lead">A machine's condition against time in months, with a tick under the time axis for each check. Every value is an example.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 276" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="ctl" id="ctl">
+      <div id="c-strat"></div>
+      <div id="c-ci"></div>
+      <div id="c-pf"></div>
+      <div id="c-act"></div>
+    </div>
+    <div class="k-readouts" id="outs"></div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch, not measured data. Warning left = P-F interval − check interval.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = '\u00a0';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const mo = (v) => { const r = Math.round(v); return r + NB + (r === 1 ? 'month' : 'months'); };
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  // Sources the checks restate (the lesson's own).
+  const ABS = 'https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf';
+  const SAE = 'https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf';
+
+  // ---------- the rule (pure) ----------
+  // F sits at month 15 of an 18-month axis; P sits P-F interval before it, just after a check (the
+  // unluckiest timing), so the checks fall at P + k × check interval and the first one after P comes
+  // a whole check interval later. Warning left = P-F interval − check interval, when that check
+  // lands before F. Overhauls (planned overhaul) fall at month 1 and every overhaul interval after.
+  const TF = 15, TMAX = 18, PHASE = 1;
+  function rule(ci, pf, act) {
+    const tP = TF - pf, found = ci < pf - 1e-9, left = found ? pf - ci : 0;
+    return { tP, found, find: found ? tP + ci : null, left, verdict: !found ? 'missed' : left > act + 1e-9 ? 'enough' : 'too short' };
+  }
+  function ticksOf(ci, tP) {
+    const out = [];
+    if (!(ci > 0)) return out;
+    for (let k = Math.ceil(-tP / ci - 1e-9); tP + k * ci <= TMAX + 1e-9; k++) out.push(tP + k * ci);
+    return out;
+  }
+  function marksOf(oi) { const out = []; for (let t = PHASE; t < TMAX - 1e-9; t += oi) out.push(t); return out; }
+  // The check interval's glide on the stepping-over screen.
+  const G0 = 0.5, G1 = 4.0;
+  const glideAt = (d, t) => d.glide[0] + (d.glide[1] - d.glide[0]) * K.ease(K.clamp((t - G0) / (G1 - G0), 0, 1));
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // pic: 'tub' (the bathtub) or 'curve' (the P-F curve). mode: 'cbm' (condition-based), 'plan'
+  // (planned overhaul), 'run' (run to failure) or 'switch' (the strategy switch decides). set: the
+  // check interval, P-F interval and time to act the screen opens with. ctl: the controls it shows.
+  // actOn: the time to act is drawn. hideFind: the ringed check and the warning-left bar wait for
+  // the answer. outs: the readouts show. tl: a demonstration's timetable, in seconds.
+  const STEPS = [
+    { kind: 'pick', name: 'The bathtub', pic: 'tub', rdur: 1.6,
+      task: 'Failure rate against age makes a bathtub. In what order do its three stretches come?',
+      opts: ['Early failures, a long flat middle, wear-out', 'Wear-out, a long flat middle, early failures', 'A long flat middle, early failures, wear-out'],
+      want: 'Early failures, a long flat middle, wear-out',
+      hint: 'Read the curve from left to right.',
+      hints: { 'Wear-out, a long flat middle, early failures': 'Age runs left to right. Wear-out comes when parts are old.',
+        'A long flat middle, early failures, wear-out': 'The rate starts high. Weak parts fail soon after they are fitted.' },
+      why: 'Still there. Weak parts fail early, so the rate starts high. Then it settles low and flat, where failures come at random. At the end parts wear out and the rate climbs.' },
+    { show: true, name: 'Three ways', pic: 'curve', mode: 'switch', set: { ci: 1, pf: 6, act: 2 }, ctl: ['strat'], dur: 3.2,
+      tl: { ticks: 0.6, find: 1.2, bar: 1.8, pf: 2.4 },
+      text: 'There are three ways to look after a machine. Run it until it fails, and mend it then. Overhaul it on a calendar or on hours run, whatever its state. Or check its condition, and act when a check shows a fault starting. That last way is *condition-based maintenance*. Tap through the switch to see each one.',
+      read: 'There are three ways to look after a machine. Run it until it fails. Overhaul it on a calendar or on hours run. Or check its condition, and act when a check shows a fault starting. That last way is condition-based maintenance.',
+      still: { strat: 'cbm', ci: 1, pf: 6, act: 2 } },
+    { kind: 'pick', name: 'Halve the overhauls', pic: 'curve', mode: 'plan', oi: 6, half: true, rdur: 1.6,
+      task: 'Say a part fails at random, in the bathtub\'s flat middle. You halve the time between overhauls. What happens?',
+      opts: ['No fewer random failures, and twice as many early-failure heaps', 'Half as many failures', 'No failures at all'],
+      want: 'No fewer random failures, and twice as many early-failure heaps',
+      hint: 'Think about what an overhaul does to a part that fails at random.',
+      hints: { 'Half as many failures': 'In the flat middle, an old part is no likelier to fail than a young one.',
+        'No failures at all': 'A fresh part can still fail at random, and a new one can fail early.' },
+      why: 'Replacing a part younger helps only if failure comes with age. In the flat middle it does not. Each overhaul also fits new parts, and new parts start in the bathtub\'s early-failure stretch.' },
+    { show: true, name: 'P and F', pic: 'curve', mode: 'cbm', set: { ci: 1, pf: 6, act: 2 }, outs: true, dur: 4.5,
+      tl: { level: 0.5, P: 1.1, slide: [1.5, 2.5], F: 2.5, pf: 3.0, ticks: 3.4, find: 3.8, bar: 3.8 },
+      text: 'Many faults give warning. Condition holds level, then starts to slide. P is the first point a test could see the slide. F is where the machine can no longer do its job. The time from P to F is the *P-F interval*. A check finds the fault only if it lands between P and F.',
+      read: 'Many faults give warning. Condition holds level, then starts to slide. P is the first point a test could see the slide. F is where the machine can no longer do its job. The time from P to F is the P-F interval. A check finds the fault only if it lands between P and F.',
+      still: { ci: 1, pf: 6, act: 2 } },
+    { kind: 'typed', name: 'Warning left', pic: 'curve', mode: 'cbm', set: { ci: 1, pf: 6 }, outs: true, hideFind: true, rdur: 1.1,
+      ans: 'w1', alabel: 'Warning left', unit: 'months', answer: 6 - 1, want: '5 months',
+      slips: [{ value: 6, hint: 'The first check after P comes a month later. Take that month off.' },
+        { value: 1, hint: 'That is the check interval. Take it off the P-F interval.' }],
+      task: 'You check every month. The P-F interval is six months. The fault starts just after a check. How much warning is left?',
+      hint: 'Take the check interval off the P-F interval.',
+      why: 'The next check finds the fault a month after P. That leaves 6 − 1 = 5 months before F.' },
+    { show: true, name: 'Stepping over', pic: 'curve', mode: 'cbm', set: { ci: 1, pf: 6, act: 2 }, glide: [1, 7], ctl: ['ci'], outs: true, dur: 4.3,
+      text: 'The warning left is the P-F interval minus the check interval. Stretch the check interval and the warning shrinks. Once the check interval is as long as the P-F interval, a check can step clean over the window. The fault is never seen. F arrives as if you had run to failure. So the check interval must be shorter than the P-F interval. Drag the check interval to watch it happen.',
+      read: 'The warning left is the P-F interval minus the check interval. Stretch the check interval and the warning shrinks. Here the check interval is seven months and the P-F interval six. No check lands between P and F. The fault is never seen. So the check interval must be shorter than the P-F interval.',
+      still: { ci: 7, pf: 6 } },
+    { kind: 'pick', name: 'Life is not warning', pic: 'curve', mode: 'cbm', set: { ci: 12, pf: 4 }, outs: true, band: true, rdur: 0.9,
+      task: 'Say a bearing lasts about five years. A check can first see it failing four months before it seizes. How often should you check it?',
+      opts: ['More often than every four months', 'Every five years, its life', 'Every two and a half years, half its life'],
+      want: 'More often than every four months',
+      hint: 'The check has to land inside the warning.',
+      hints: { 'Every five years, its life': 'Five years is how long it lasts. The warning only starts four months before it fails.',
+        'Every two and a half years, half its life': 'Half its life is still far longer than the four months of warning.' },
+      why: 'The check has to land inside the warning window, and that window is four months long. The bearing\'s life tells you when the window might open, not how long it stays open.' },
+    { show: true, name: 'Time to act', pic: 'curve', mode: 'cbm', set: { ci: 5, pf: 6, act: 2 }, actOn: true, ctl: ['ci', 'act'], outs: true, dur: 3.0,
+      tl: { act: 0.6, red: 1.8 },
+      text: 'Finding the fault is not the end. You still need the spare, the outage and the hands to fit it. That is the *time to act*. The warning left must be longer than the time to act. Otherwise you see the fault coming and still lose the machine. Here a two-month rewind meets one month of warning. The bar is red.',
+      read: 'Finding the fault is not the end. You still need the spare, the outage and the hands to fit it. That is the time to act. The warning left must be longer than the time to act. Otherwise you see the fault coming and still lose the machine. Here a two-month rewind meets one month of warning. The bar is red.',
+      still: { ci: 5, pf: 6, act: 2 } },
+    { kind: 'typed', name: 'A rewind', pic: 'curve', mode: 'cbm', set: { ci: 3, pf: 6, act: 2 }, actOn: true, outs: true, hideFind: true, rdur: 1.1,
+      ans: 'w2', alabel: 'Warning left', unit: 'months', answer: 6 - 3, want: '3 months',
+      slips: [{ value: 6, hint: 'The fault can start just after a check. Take off the check interval.' },
+        { value: 4, hint: 'That is the P-F interval minus the time to act. Warning left takes off the check interval.' },
+        { value: 1, hint: 'Take the check interval off the P-F interval.' }],
+      task: 'A winding\'s P-F interval is six months. A rewind needs two months. You check every three months. How much warning is left, at least?',
+      hint: 'Take the check interval off the P-F interval.',
+      why: '6 − 3 = 3 months of warning. That is more than the two months the rewind needs. So the bar stays ink.' },
+    { show: true, name: 'Two numbers', pic: 'curve', mode: 'cbm', set: { ci: 3, pf: 6, act: 2 }, actOn: true, land: true, ctl: ['ci', 'pf', 'act'], outs: true, dur: 3.0,
+      tl: { land: 0.6 },
+      text: 'So two numbers set the check. The check interval must be shorter than the P-F interval minus the time to act. With six months of warning and a two-month rewind, check more often than every four months. Checking more often still works, but every check costs a round of work. A machine can fail in several ways, each with its own warning. Plan on the shortest of them.',
+      read: 'So two numbers set the check. The check interval must be shorter than the P-F interval minus the time to act. With six months of warning and a two-month rewind, check more often than every four months. Checking more often still works, but every check costs a round of work. A machine can fail in several ways, each with its own warning. Plan on the shortest of them.',
+      still: { ci: 3, pf: 6, act: 2 } },
+    { kind: 'pick', name: 'Fewest rounds', pic: 'curve', mode: 'cbm', set: { pf: 6, act: 2 }, actOn: true, outs: true, rdur: 1.4,
+      pickCi: { 'Every month': 1, 'Every three months': 3, 'Every five months': 5 },
+      task: 'Which check gives enough warning with the fewest rounds?',
+      opts: ['Every month', 'Every three months', 'Every five months'],
+      want: 'Every three months',
+      hint: 'Find the longest check interval that still leaves more than the time to act.',
+      hints: { 'Every month': 'It leaves five months, but takes twelve rounds a year. Can fewer do?',
+        'Every five months': '6 − 5 leaves one month, short of the two you need.' },
+      why: 'Every three months leaves 6 − 3 = 3 months. That is more than the two you need, in four rounds a year. Monthly leaves more, for three times the work.' },
+    { kind: 'typed', name: 'Two ways to fail', pic: 'curve', mode: 'cbm', set: { ci: 2, pf: 4 }, second: 9, outs: true, hideFind: true, rdur: 1.1,
+      ans: 'w3', alabel: 'Warning left on the bearing', unit: 'months', answer: 4 - 2, want: '2 months',
+      slips: [{ value: 7, hint: 'That is the winding. The bearing\'s shorter window sets the plan.' },
+        { value: 4, hint: 'Take off the two months between checks.' }],
+      task: 'A motor\'s bearing gives four months\' warning and its winding nine. You check both every two months. How much warning will a bearing fault give, at least?',
+      hint: 'Take the check interval off the bearing\'s P-F interval.',
+      why: '4 − 2 = 2 months. The winding\'s longer window is covered too. Plan on the shortest P-F interval and the longer ones are safe.' },
+    { kind: 'pick', name: 'No warning', pic: 'curve', mode: 'cbm', set: { ci: 1 }, noslide: true, rdur: 0.9,
+      task: 'A fault gives no sign any test can see before it fails. Which way of looking after it cannot work?',
+      opts: ['Condition-based', 'Run to failure', 'Planned overhaul'],
+      want: 'Condition-based',
+      hint: 'Which way needs a warning to see?',
+      hints: { 'Run to failure': 'Running to failure needs no warning. It just accepts the failure.',
+        'Planned overhaul': 'Overhauls go by the calendar, so they need no warning either.' },
+      why: 'Condition checks look for the slide between P and F. With no slide to see, there is nothing to find. Then the choice is planned replacement if failures come with age. Or it is running to failure, where a failure is safe and cheap.' },
+  ];
+  const FINISH = 'Check more often than the P-F interval minus the time to act. Then a check finds the fault with time left to act on it. Plan on the shortest P-F interval of all the ways a machine can fail.';
+  const PICK = 'Tap one of the answers.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const stratCtl = K.choice({ id: 'strat', label: 'How it is looked after', options: [{ value: 'run', label: 'Run to failure' }, { value: 'plan', label: 'Planned overhaul' }, { value: 'cbm', label: 'Condition-based' }], value: 'cbm', into: '#c-strat' });
+  const ciCtl = K.control({ id: 'ci', label: 'Check interval', min: 1, max: 12, step: 1, value: 1, snap: [1, 3, 5, 7], fmt: mo, into: '#c-ci' });
+  const pfCtl = K.control({ id: 'pf', label: 'P-F interval', min: 2, max: 12, step: 1, value: 6, snap: [4, 6], fmt: mo, into: '#c-pf' });
+  const actCtl = K.control({ id: 'act', label: 'Time to act', min: 1, max: 6, step: 1, value: 2, snap: [2], fmt: mo, into: '#c-act' });
+  const sig = () => [stratCtl.get(), ciCtl.get(), pfCtl.get(), actCtl.get()].join('|');
+  const rLeft = K.readout({ id: 'left', label: 'Warning left', into: '#outs' });
+  const rVerd = K.readout({ id: 'verdict', label: 'Enough time to act?', into: '#outs' });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+    if (anim.playing()) anim.pause();
+    T = Infinity;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: 0, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right' || d.pickCi) startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || finished) return;
+    applyOpen(i);
+    phase = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  // What a screen opens with: its intervals and, on the switch screen, condition-based.
+  function applyOpen(i) {
+    const d = STEPS[i], s = d.set || {};
+    if (s.ci != null) ciCtl.set(d.glide ? d.glide[0] : s.ci, true);
+    if (s.pf != null) pfCtl.set(s.pf, true);
+    if (s.act != null) actCtl.set(s.act, true);
+    if (d.mode === 'switch') stratCtl.set('cbm', true);
+    lastSig = sig();
+  }
+
+  // One animation plays each demonstration and the motion after an answer; with reduced motion
+  // (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    const d = STEPS[at()];
+    if (d.glide && phase === 'open') { ciCtl.set(Math.round(glideAt(d, T)), true); lastSig = sig(); }
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    const d = STEPS[at()];
+    if (REDUCE || testing()) {
+      T = Infinity; anim.pause();
+      if (d.glide && phase === 'open') { ciCtl.set(d.glide[1], true); lastSig = sig(); }
+      paint(); return;
+    }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  function arr(t0, d) { d = d == null ? K.SOFT : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  function part(a, rise, draw) { if (a <= 0) return; const g = add(K.svg('g')); K.fade(g, a, rise); const keep = into; into = g; draw(); into = keep; }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const rc = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const widths = {};
+  function tw(s, cls) {
+    const key = cls + '|' + s;
+    if (widths[key]) return widths[key];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, String(s)));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[key] = w; return w; }
+    return String(s).length * 7.2;
+  }
+
+  // The frame: the time axis runs 0 to 18 months; under it, three rows (the P-F bracket, the
+  // warning-left bar, the time-to-act bar), then the key.
+  const X0 = 44, X1 = 326, YL = 48, YF = 122, YA = 156, YN = 182, YRA = 192, YRB = 216, YRC = 234, YK = 266, HC = 276;
+  const X = (t) => X0 + t * (X1 - X0) / TMAX;
+  // A sketch of the slide: it starts gently at P and steepens towards F.
+  const slideY = (t, tP, pf) => YL + (YF - YL) * Math.pow(K.clamp((t - tP) / pf, 0, 1), 2);
+  function slidePath(tP, pf, f) {
+    let s = 'M' + r1(X(tP)) + ' ' + YL;
+    for (let k = 1; k <= 24; k++) { const t = tP + pf * f * k / 24; s += ' L' + r1(X(t)) + ' ' + r1(slideY(t, tP, pf)); }
+    return s;
+  }
+  // A bracket along the time axis with its name beside its start or under its middle.
+  function bracket(t0, t1, y, label, place) {
+    const a = X(t0), b = X(t1), w = tw(label, 't');
+    if (b - a >= 4) pth('M' + r1(a + 1) + ' ' + (y - 5) + ' V' + y + ' H' + r1(b - 1) + ' V' + (y - 5), 'brk');
+    if (place === 'left') tx(a - 6, y + 4, label, 't', 'end');
+    else tx(K.clamp((a + b) / 2, 4 + w / 2, 336 - w / 2), y + 16, label, 't');
+  }
+  const barAt = (t0, t1, y, cls) => rc(X(t0), y, X(t1) - X(t0), 8, cls, 2);
+  // A heap of six dots, the early failures just after an overhaul.
+  function heap(x0, yb) { [[0, 0], [1, 0], [2, 0], [0.5, 1], [1.5, 1], [1, 2]].forEach((p) => circ(x0 + 3 + p[0] * 5.5, yb - 3 - p[1] * 5.2, 2.4, 'heap')); }
+  function key(items) {
+    let kx = 12;
+    items.forEach((it) => { it.sw(kx); kx += it.w + 6; tx(kx, YK + 4, it.label, 'mu', 'start'); kx += tw(it.label, 'mu') + 16; });
+  }
+  const swTick = { w: 8, sw: (x0) => ln(x0 + 4, YK - 6, x0 + 4, YK + 4, 'tick') };
+  const swRing = { w: 18, sw: (x0) => { ln(x0 + 9, YK - 6, x0 + 9, YK + 4, 'tick'); circ(x0 + 9, YK - 1, 8, 'ring'); } };
+  const swOvh = { w: 8, sw: (x0) => ln(x0 + 4, YK - 8, x0 + 4, YK + 5, 'ovh') };
+  const swHeap = { w: 18, sw: (x0) => heap(x0 - 2, YK + 5) };
+
+  // The intervals a screen draws now: a live screen reads its sliders (or the glide), a puzzle
+  // its own; the fewest-rounds puzzle draws the checks of the answer once it is checked.
+  function vals(d, st, over) {
+    const live = !!d.show, s = d.set || {};
+    const g = (k, ctl) => (over[k] != null ? over[k] : live ? ctl.get() : s[k]);
+    let ci = g('ci', ciCtl);
+    if (live && d.glide && over.ci == null && phase === 'open' && T !== Infinity) ci = glideAt(d, T);
+    if (d.pickCi) ci = (st.res === 'right' || st.res === 'wrong') && st.pick != null ? d.pickCi[st.pick] : null;
+    return { ci, pf: g('pf', pfCtl), act: g('act', actCtl) };
+  }
+
+  function drawCurve(i, d, st, over) {
+    over = over || {};
+    const sv = solved(st), tl = d.show && d.tl ? d.tl : {};
+    const ta = (t) => (t == null ? 1 : arr(t));
+    const late = (t) => (sv || (d.pickCi && st.res === 'wrong') ? arr(t) : 0);
+    const strat = d.mode === 'switch' ? (over.strat || stratCtl.get()) : d.mode;
+    const v = vals(d, st, over), ci = v.ci, pf = v.pf || 0, act = v.act || 0, tP = TF - pf;
+    const checks = strat === 'cbm' && ci != null;
+    const R = checks && !d.noslide ? rule(ci, pf, act) : null;
+    if (d.glide && phase === 'open') reg(G0, G1);
+
+    // the axes
+    ln(X0, YL - 16, X0, YA, 'axis'); ln(X0, YA, X1, YA, 'axis');
+    tx(X0, 16, 'Condition', 'lab', 'start');
+    [0, 6, 12].forEach((t) => tx(X(t), YN, String(t), 'mu'));
+    tx(336, YN, '18' + NB + 'months', 'mu', 'end');
+
+    if (strat === 'plan') {
+      // overhauled on the calendar: a mark every overhaul interval, a heap of early failures after each
+      pth('M' + X0 + ' ' + YL + ' H' + X1, 'curve');
+      const oi = d.oi || 6, base = marksOf(oi), all = d.half && sv ? marksOf(oi / 2) : base;
+      let n = 0;
+      all.forEach((t) => {
+        const isNew = !base.some((b) => near(b, t, 1e-6)), a = isNew ? late(0.2 + 0.3 * n++) : 1;
+        part(a, 0, () => { ln(X(t), YL - 6, X(t), YA, 'ovh'); heap(X(t) + 2, YA - 1); });
+        if (a >= 0.5) REC.marks.push(t);
+      });
+      REC.heaps = REC.marks.length;
+      tx(12, YRA + 4, 'Overhauls go by the calendar, not the state.', 't', 'start');
+      tx(12, YRB + 8, 'A heap of early failures follows each one.', 't', 'start');
+      if (d.half) part(late(0.9), 0, () => tx(12, YRC + 8, 'Twice the overhauls, twice the heaps.', 'tb', 'start'));
+      key([Object.assign({ label: 'overhaul' }, swOvh), Object.assign({ label: 'early failures' }, swHeap)]);
+      REC.said = 'Condition against time in months. The machine is overhauled at ' + REC.marks.length + ' marks along the time axis, and a small heap of early failures follows each overhaul. No checks.';
+      return HC;
+    }
+
+    // the condition line: level while healthy, then the slide from P to F
+    if (d.noslide) {
+      part(ta(tl.level), 0, () => pth('M' + X0 + ' ' + YL + ' H' + r1(X(TF)) + ' V' + YF, 'curve'));
+    } else {
+      part(ta(tl.level), 0, () => pth('M' + X0 + ' ' + YL + ' H' + r1(X(tP)), 'curve'));
+      let f = 1;
+      if (tl.slide) { reg(tl.slide[0], tl.slide[1]); f = T === Infinity ? 1 : K.ease(K.clamp((T - tl.slide[0]) / (tl.slide[1] - tl.slide[0]), 0, 1)); }
+      if (f > 0.001) pth(slidePath(tP, pf, f), 'curve');
+      if (d.second) pth(slidePath(TF - d.second, d.second, 1), 'curve2');
+      part(ta(tl.P), 4, () => {
+        circ(X(tP), YL, 4.5, 'dot'); tx(X(tP), YL - 10, d.second ? 'P, bearing' : 'P', 'tb');
+        if (d.second) { circ(X(TF - d.second), YL, 4.5, 'dot'); tx(X(TF - d.second), YL - 10, 'P, winding', 'tb'); }
+      });
+    }
+    // F, marked missed when no check lands before it
+    const missA = R ? K.clamp((ci - pf + 0.5) / 0.5, 0, 1) : 0, foundA = R && R.found ? K.clamp((pf - ci) / 0.5, 0, 1) : 0;
+    part(ta(tl.F), 4, () => {
+      circ(X(TF), YF, 4.5, 'dot');
+      if (missA > 0) part(missA, 0, () => { circ(X(TF), YF, 4.5, 'dot bad'); tx(X(TF) + 8, YF + 21, 'missed', 't bad', 'start'); });
+      tx(X(TF) + 8, YF + 5, 'F', 'tb', 'start');
+    });
+    REC.missed = missA >= 0.5;
+
+    // the checks, the one that finds the fault, and the warning it leaves
+    if (checks) {
+      const ts = ticksOf(ci, tP), tA = d.pickCi ? late(0.1) : ta(tl.ticks);
+      part(tA, 0, () => ts.forEach((t) => ln(X(t), YA + 1, X(t), YA + 9, 'tick')));
+      if (tA >= 0.5) REC.ticks = ts;
+    }
+    if (R && R.found && foundA > 0) {
+      const ringA = (d.hideFind ? late(0.1) : d.pickCi ? late(0.4) : ta(tl.find)) * foundA;
+      const barA = (d.hideFind ? late(0.4) : d.pickCi ? late(0.7) : ta(tl.bar)) * foundA;
+      const bad = !!d.actOn && R.verdict !== 'enough';
+      part(ringA, 0, () => circ(X(R.find), YA + 5, 8, 'ring'));
+      part(barA, 0, () => {
+        barAt(R.find, TF, YRB, 'wbar');
+        if (bad) part(tl.red != null ? arr(tl.red) : 1, 0, () => barAt(R.find, TF, YRB, 'wbar bad'));
+        tx(X(R.find) - 6, YRB + 8, 'warning left', 't', 'end');
+      });
+      if (ringA >= 0.5) REC.find = R.find;
+      if (barA >= 0.5) { REC.bar = [R.find, TF]; REC.barBad = bad; }
+    }
+    if (d.hideFind && !sv) tx(X(TF), YRB + 8, 'warning left ?', 't', 'end');
+
+    // the window a check must land in to leave time to act
+    if (R && (d.land || (d.band && sv))) {
+      const b0 = tP, b1 = TF - (d.actOn ? act : 0);
+      if (b1 - b0 > 1e-9) {
+        const a = d.land ? ta(tl.land) : late(0.2);
+        part(a, 0, () => {
+          rc(X(b0), YA - 6, X(b1) - X(b0), 6, 'band', 1);
+          const lab = 'check must land here: ' + mo(b1 - b0), w = tw(lab, 't');
+          tx(K.clamp((X(b0) + X(b1)) / 2, 4 + w / 2, X(TF) - 4 - w / 2), YA - 12, lab, 't');
+        });
+        if (a >= 0.5) REC.band = [b0, b1];
+      }
+    }
+
+    // the rows under the axis
+    if (d.noslide) {
+      tx(12, YRA + 4, 'No sign any test can see before F.', 't', 'start');
+      part(late(0.2), 0, () => tx(12, YRB + 8, 'So a check has nothing to find.', 'tb', 'start'));
+    } else if (d.second) {
+      part(ta(tl.pf), 0, () => { bracket(TF - d.second, TF, YRA, 'winding P-F ' + mo(d.second), 'mid'); bracket(tP, TF, YRC + 4, 'bearing P-F ' + mo(pf), 'left'); });
+    } else {
+      part(ta(tl.pf), 0, () => bracket(tP, TF, YRA, 'P-F interval ' + mo(pf), 'mid'));
+    }
+    if (strat === 'run') tx(12, YRB + 8, 'No checks, so nothing is seen before F.', 't', 'start');
+    if (d.actOn && strat === 'cbm') {
+      const t0 = Math.max(0, TF - act), g = tl.act != null ? arr(tl.act, 0.9) : 1, w = (X(TF) - X(t0)) * g;
+      if (g > 0) part(Math.min(1, g * 2), 0, () => { rc(X(TF) - w, YRC, w, 8, 'abar', 2); tx(X(TF) - w - 6, YRC + 8, 'time to act ' + mo(act), 't', 'end'); });
+      if (g >= 0.5) REC.act = [t0, TF];
+    }
+    if (strat === 'cbm') {
+      const k1 = Object.assign({ label: 'check, every ' + (ci == null ? '?' + NB + 'months' : mo(ci)) }, swTick);
+      key(d.noslide ? [k1] : [k1, Object.assign({ label: 'finds the fault' }, swRing)]);
+    }
+
+    // the readouts: the warning left, and from the time-to-act screen on, whether it is enough
+    el('outs').hidden = !d.outs || finished;
+    rVerd.el.hidden = !d.actOn;
+    if (d.outs) {
+      const hide = (d.hideFind && !sv) || (d.pickCi && ci == null);
+      const Rr = R ? rule(Math.round(ci), pf, act) : null;
+      REC.left = hide ? '?' : Rr && Rr.found ? mo(Rr.left) : 'none';
+      REC.verdict = hide ? '?' : Rr ? Rr.verdict : '?';
+      rLeft.set(REC.left);
+      rVerd.set(REC.verdict);
+    }
+    REC.said = 'Condition against time in months. ' + (strat === 'run' ? 'Run to failure, with no checks. ' : '') +
+      (d.noslide ? 'Condition holds level, then drops straight to F with no warning. ' :
+        'Condition holds level until P at month ' + Math.round(tP) + ', then slides to F at month ' + TF + ', a P-F interval of ' + mo(pf) + '. ') +
+      (d.second ? 'A second, dashed curve for the winding leaves the level line at month ' + (TF - d.second) + ', ' + mo(d.second) + ' before F. ' : '') +
+      (checks ? 'A check every ' + mo(ci) + '. ' : '') +
+      (REC.bar ? 'The first check after P finds the fault, leaving ' + mo(R.left) + ' of warning before F' + (d.actOn ? (REC.barBad ? ', no more than the ' : ', more than the ') + mo(act) + ' needed to act.' : '.') :
+        REC.missed ? 'No check lands between P and F, so F is missed.' : d.actOn ? 'Time to act ' + mo(act) + '.' : '');
+    return HC;
+  }
+
+  // The bathtub: failure rate against age.
+  function drawTub(d, st) {
+    const sv = solved(st);
+    ln(44, 24, 44, 170, 'axis'); ln(44, 170, 326, 170, 'axis');
+    tx(44, 16, 'Failure rate', 'lab', 'start'); tx(326, 190, 'Age', 'lab', 'end');
+    pth('M50 40 C 62 105, 80 138, 115 140 L 240 140 C 275 140, 300 120, 320 46', 'curve');
+    const labs = [['early failures', 58, 34, 'start'], ['random failures', 178, 128, 'middle'], ['wear-out', 312, 34, 'end']];
+    labs.forEach((l, k) => part(sv ? arr(0.1 + 0.4 * k) : 0, 4, () => tx(l[1], l[2], l[0], 't', l[3])));
+    REC.said = 'A bathtub curve of failure rate against age: high at first and falling, then low and flat for a long stretch, then climbing.' +
+      (sv ? ' Its stretches are labelled early failures, random failures and wear-out.' : '');
+    return 200;
+  }
+
+  // The picture for a step now; returns what it drew, for the checks.
+  function scene(i, st, over) {
+    const d = STEPS[i];
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], ticks: [], find: null, bar: null, barBad: false, act: null, heaps: 0, marks: [], missed: false, band: null, left: '', verdict: '', said: '' };
+    const H = d.pic === 'tub' ? drawTub(d, st) : drawCurve(i, d, st, over);
+    svg.setAttribute('viewBox', '0 0 340 ' + H);
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/\u00a0/g, ' '));
+    return REC;
+  }
+  function paint() { scene(at(), S[at()]); }
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (months?|years?)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }
+      const re = /\*([^*]+)\*/g;
+      let from = 0, mm;
+      while ((mm = re.exec(seg))) {
+        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));
+        node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+        from = mm.index + mm[0].length;
+      }
+      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));
+    });
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open'; applyOpen(i);
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+    } else if (sig() !== lastSig) {
+      // Dan moved a slider or the switch: whatever was playing settles at once.
+      const was = lastSig.split('|')[0];
+      lastSig = sig();
+      if (anim.playing()) anim.pause();
+      T = Infinity; phase = 'free';
+      if (stratCtl.get() !== was && d.mode === 'switch') enter('scene');
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    el('outs').hidden = !d.outs || finished;
+    ['strat', 'ci', 'pf', 'act'].forEach((k) => { el('c-' + k).hidden = !(d.ctl && d.ctl.indexOf(k) >= 0); });
+    el('ctl').hidden = !d.ctl;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, over) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st, over); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('If the inspection interval is once per month and the P-F interval is six (6) months, the time between discovery of the potential failure and the functional failure is five (5) months: the rule gives 6 − 1 = 5, and the picture rings the check 1 month after P and runs the warning-left bar 5 months to F', () => {
+    const r = rule(1, 6, 2), g = drawn(IX('P and F'), blank(), { ci: 1, pf: 6, act: 2 });
+    return near(r.left, 5) && near(g.find, TF - 6 + 1) && !!g.bar && near(g.bar[1] - g.bar[0], 5) && g.left === mo(5);
+  }, { source: ABS });
+  K.check('If a condition-monitoring task is performed on intervals longer than the P-F interval, the potential failure may not be detected: at every check interval as long as the P-F interval or longer, no check lands between P and F, the warning-left bar is gone and F is marked missed', () => {
+    for (let pf = 2; pf <= 12; pf++) for (let ci = pf; ci <= 12; ci++) {
+      const tP = TF - pf;
+      if (rule(ci, pf, 2).found || ticksOf(ci, tP).some((t) => t > tP + 1e-9 && t < TF - 1e-9)) return false;
+    }
+    const g = drawn(IX('Stepping over'), blank(), { ci: 7, pf: 6 });
+    return g.missed && !g.bar && g.find == null && g.left === 'none' && g.texts.indexOf('missed') >= 0;
+  }, { source: ABS });
+  K.check('For a condition-monitoring task to be technically feasible, the available P-F interval must be longer than the time required to take action: wherever the warning left is not longer than the time to act, the warning-left bar is drawn in the warning colour and the word reads too short', () => {
+    for (let pf = 2; pf <= 12; pf++) for (let ci = 1; ci < pf; ci++) for (let act = 1; act <= 6; act++) {
+      if ((rule(ci, pf, act).verdict === 'enough') !== (pf - ci > act)) return false;
+    }
+    const i7 = IX('Time to act'), i9 = IX('Two numbers');
+    const a = drawn(i7, blank(), { ci: 5, pf: 6, act: 2 }), b = drawn(i9, blank(), { ci: 3, pf: 6, act: 2 }), c = drawn(i9, blank(), { ci: 4, pf: 6, act: 2 });
+    return a.barBad && a.verdict === 'too short' && !b.barBad && b.verdict === 'enough' && c.barBad && c.verdict === 'too short';
+  }, { source: ABS });
+  K.check('A task interval less than the shortest of the likely P-F intervals gives a reasonable certainty of detecting the potential failure: on the two-way screen, checks closer than the bearing\'s window find the bearing\'s fault before F, and they land inside the winding\'s longer window too', () => {
+    const i = IX('Two ways to fail'), d = STEPS[i], g = drawn(i, solvedSt());
+    const w = ticksOf(d.set.ci, TF - d.set.pf).filter((t) => t > TF - d.second + 1e-9)[0];
+    return near(g.find, TF - d.set.pf + d.set.ci) && !!g.bar && near(g.bar[1] - g.bar[0], 2) && w < TF && rule(d.set.ci, d.second, 0).found && !rule(d.set.pf, d.set.pf, 0).found;
+  }, { source: SAE });
+  K.check('The warning left falls by exactly one month for each month added to the check interval, and the first check after P always comes one whole check interval after P, at every P-F interval', () => {
+    for (let pf = 2; pf <= 12; pf++) for (let ci = 1; ci < pf; ci++) {
+      const tP = TF - pf, r = rule(ci, pf, 0), first = ticksOf(ci, tP).filter((t) => t > tP + 1e-9)[0];
+      if (!near(first, r.find) || !near(r.find - tP, ci)) return false;
+      if (ci + 1 < pf && !near(r.left - rule(ci + 1, pf, 0).left, 1)) return false;
+    }
+    return true;
+  });
+  K.check('On the switch, run to failure draws the slide to F with no checks, planned overhaul draws overhauls with heaps of early failures and no checks, and condition-based draws the checks, the ringed check 1 month after P and a 5-month warning-left bar', () => {
+    const i = IX('Three ways'), o = { ci: 1, pf: 6, act: 2 };
+    const r = drawn(i, blank(), Object.assign({ strat: 'run' }, o)), p = drawn(i, blank(), Object.assign({ strat: 'plan' }, o)), c = drawn(i, blank(), Object.assign({ strat: 'cbm' }, o));
+    return r.ticks.length === 0 && !r.bar && r.texts.indexOf('F') >= 0 && p.ticks.length === 0 && p.heaps === 3 && !p.bar &&
+      c.ticks.length > 0 && near(c.find, TF - 6 + 1) && !!c.bar && near(c.bar[1] - c.bar[0], 5);
+  });
+  K.check('Halving the time between overhauls doubles the heaps of early failures, from 3 to 6, and draws no check', () => {
+    const i = IX('Halve the overhauls'), a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return a.heaps === 3 && b.heaps === 6 && a.marks.length === 3 && b.marks.length === 6 && a.ticks.length === 0 && b.ticks.length === 0 && near(b.marks[1] - b.marks[0], 3);
+  });
+  K.check('Fewest rounds: checked every month the warning left is 5 months, every three months 3 and every five months 1, against 2 months to act; every four months would only equal the 2 months, so three months is the longest whole-month interval with enough. No checks are drawn before Check, and after it the ticks follow the answer chosen', () => {
+    const i = IX('Fewest rounds'), d = STEPS[i], vs = [1, 3, 5].map((c) => rule(c, 6, 2));
+    const ok = near(vs[0].left, 5) && near(vs[1].left, 3) && near(vs[2].left, 1) && vs[0].verdict === 'enough' && vs[1].verdict === 'enough' &&
+      vs[2].verdict === 'too short' && rule(4, 6, 2).verdict === 'too short' && d.pickCi[d.want] === 3;
+    const a = drawn(i, blank()), b = drawn(i, Object.assign(blank(), { pick: 'Every five months', res: 'wrong' })), c = drawn(i, Object.assign(blank(), { pick: d.want, res: 'right' }));
+    return ok && a.ticks.length === 0 && a.left === '?' && near(b.ticks[1] - b.ticks[0], 5) && b.barBad && b.verdict === 'too short' &&
+      near(c.ticks[1] - c.ticks[0], 3) && !c.barBad && c.verdict === 'enough' && c.left === mo(3);
+  });
+  K.check('Every typed answer is worked from the rule, warning left = P-F interval − check interval (6 − 1 = 5, 6 − 3 = 3 and 4 − 2 = 2 months), is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: 0, slips: d.slips, unit: d.unit };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' months', sp);
+      return near(d.answer, rule(d.set.ci, d.set.pf, 0).left) && d.want === d.answer + ' months' && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && [5, 3, 2].every((n, k) => STEPS.filter((d) => d.kind === 'typed')[k].answer === n));
+  K.check('Before a typed answer is checked, its picture shows no ringed check and no warning-left bar and the readout shows ?; once checked, the ring sits one check interval after P and the bar runs to F', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt()), tP = TF - d.set.pf;
+      return a.find == null && a.bar == null && a.left === '?' && near(b.find, tP + d.set.ci) && !!b.bar && near(b.bar[1] - b.bar[0], d.answer) && b.left === mo(d.answer);
+    }));
+  K.check('Once answered, the bathtub labels its three stretches early failures, random failures and wear-out; before an answer it labels none of them', () => {
+    const i = IX('The bathtub'), a = drawn(i, blank()), b = drawn(i, solvedSt()), L = ['early failures', 'random failures', 'wear-out'];
+    return L.every((s) => a.texts.indexOf(s) < 0) && L.every((s) => b.texts.indexOf(s) >= 0);
+  });
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion, right or wrong, within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st, STEPS[i].show ? Object.assign({ strat: 'cbm' }, STEPS[i].set) : {}); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      const w = !d.pickCi || d.opts.every((o) => timed(i, Object.assign(blank(), { pick: o, res: o === d.want ? 'right' : 'wrong' }), 'run').late <= d.rdur + 1e-9);
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5 && w;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

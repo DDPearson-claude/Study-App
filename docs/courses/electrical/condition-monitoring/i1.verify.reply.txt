@@ -1,0 +1,26 @@
+{
+ "issues": [
+  {
+   "path": "explain.text",
+   "severity": "fix",
+   "problem": "[^5] is pinned to 'a machine fails in several ways', but its source means one failure mode's P-F interval varies between failures; also 'one test result cannot say' fails for a single hot joint, zone C/D vibration or broken-bar sidebands (i3-i5), and the bold rule promises a find.",
+   "now": "Many faults give warning before they stop a machine. How often you check should follow from how long that warning lasts, and from how long you need to act on it.\n\nPicture a motor's condition against time. It holds level for years. Then a fault starts and the condition begins to slide. P is the first moment a test could see the slide. F is the moment the motor can no longer do its job. The time from P to F is the [[P-F interval]].[^2] A check finds the fault only if it lands between P and F. The fault can start just after a check, so the next one may come a whole check interval later. That leaves the P-F interval minus the check interval. Checked monthly, a six-month P-F interval leaves five months.[^1] Checked less often than the P-F interval, the checks can step right over the window and miss it.[^3]\n\nFinding the fault is only half the job. You still need the spare, the outage and the hands, and that takes time. The warning left must be longer than that time to act.[^4] So the check interval must be shorter than the P-F interval minus the time to act. With six months of warning and a two-month rewind, you check more often than every four months. The warning varies from one failure to the next, so you plan on the shortest likely P-F interval.[^5] A part's life is a different number, and the two are easy to mix up.[^6] Say a bearing lasts five years and gives four months' warning. Checked every two and a half years, half its life, the fault is missed most of the time.\n\nChecking and acting on what you find is [[condition-based maintenance]]. You will also hear it called predictive maintenance. The main other choices are to run to failure, or [[planned maintenance]] on a fixed calendar or hours run. Planned work helps when failures come with age, in the bathtub's wear-out stretch. A part that fails at random is no safer for being replaced younger. Each overhaul also fits new parts, and new parts can bring early failures of their own. A single reading can look healthy while the trend is already sliding. Often only checks repeated over time show the slide. **Check more often than the P-F interval minus the time to act, and a starting fault can usually be found with time left to put it right.**[^4]"
+  },
+  {
+   "path": "practice.text",
+   "severity": "fix",
+   "problem": "The no-warning step leaves no option when failures are random and unsafe or costly to run to; the standard answer then is to change the design, so the step as written can leave a dangerous failure unmanaged.",
+   "now": "- List the ways the machine can fail that matter.\n- For each one, find a test that can see it starting, and judge how long it gives from first sign to failure. That is its P-F interval.\n- Work out the time to act: the spare, the outage and the labour.\n- Set the check interval shorter than the shortest P-F interval minus the time to act.\n- If no test can see a failure coming, condition checks cannot help. Replace on age if failures come with age. Run to failure only where a failure is safe and cheap. Otherwise, look at changing the design.\n\n**Rule of thumb:** the least warning you can count on is the P-F interval minus the check interval.\n\n**Worked example:** Say a winding gives six months' warning and a rewind needs two months. Checked every five months, it can leave just one month, too short. Checked every three months, it leaves at least three months, in four rounds a year. Checked monthly, it leaves five months, but takes twelve rounds a year.\n\n**Common mistakes**\n- Setting the check from the part's life. A bearing that lasts five years may give only four months of warning.\n- Forgetting the time to act. A fault found with a week to go is still a lost machine if the spare takes a month to arrive.\n- Planning on a typical P-F interval rather than the shortest likely one.\n- Overhauling more often to stop failures that come at random. It stops none of them and can add early failures."
+  },
+  {
+   "path": "interactive.whatAmILookingAt",
+   "severity": "note",
+   "problem": "At equality (e.g. check 4, P-F 6, act 2) the bar is not red (red only when shorter) yet the word cannot be 'enough' (only when longer); the source needs warning strictly longer than time to act, so the bar should be red at equality."
+  },
+  {
+   "path": "interactive.whatAmILookingAt",
+   "severity": "note",
+   "problem": "Screen 13's why gives only age replacement or run to failure when no warning shows; where failure is unsafe or costly, a design change (or a failure-finding check for hidden failures) is the usual answer. Left as a note because the screens are built from this text."
+  }
+ ]
+}

@@ -1,0 +1,448 @@
+TASK: repair-interactive
+
+The interactive below, written for Dan's learning app, failed its automatic checks. Fix every problem listed and return the complete corrected body. Keep what already works.
+
+## The idea
+Topic: Maintenance and condition monitoring
+Idea: Vibration on electrical machines: levels, baselines and simple spectra (Read a motor's vibration against its own baseline and the zone limits, using the spectrum's lines to tell mechanical faults from electrical ones.)
+Kind: mechanism
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the 2×LF line drop at once, while 1× fades as the motor coasts, when you press Cut the power, because the uneven gap's magnetic pull dies with the field.
+Title (the app shows it above the frame, so do not repeat it): The motor on its feet
+The rule (the app shows it just above the frame, under "What you're looking at"): One card: the motor on its feet. Side on, a motor drives a seawater pump through a coupling, both bolted to a bedplate. A probe sits on the motor's bearing housing. Beside them an end view shows the air gap between rotor and stator, drawn far larger than life. The motor is four-pole and runs at 1470 rev/min on 50 Hz, the picture's choice. The end view is slowed 50 times, so the rotor turns about once every two seconds.
+
+Three readouts in a row: Overall vibration, in mm/s; Change from baseline, in mm/s; and Speed, in rev/min. The overall reading is the RMS velocity at the probe, rounded to 0.1 mm/s. The change is taken between the rounded reading and the 1.2 mm/s baseline, so it always matches the numbers drawn. On a phone the readouts wrap onto more lines rather than squeeze, and no word splits.
+
+A zone gauge, a bar from 0 to 6 mm/s. Its marks sit at 1.4, 2.8 and 4.5 mm/s, the textbook zone limits for a medium motor on a rigid base. They split it into zones A, B, C and D. Zone D is edged in red. A dashed tick marks the baseline at 1.2 mm/s. An amber tick marks the alarm at 1.9 mm/s, the baseline plus a quarter of the 2.8 mm/s B/C limit. A needle shows the overall reading.
+
+A spectrum below the gauge is a bar chart of how much shaking there is at each frequency, 0 to 300 Hz across and 0 to 3.5 mm/s up. Teal labels mark four places. 1× sits at the running speed, 24.5 Hz. 2× sits at twice it, 49 Hz. 2×LF sits at twice the supply frequency, 100 Hz. The bearing band is small lines sketched between 150 and 250 Hz. Healthy, 1× stands at 1.0 mm/s and each of the others at 0.4 mm/s, the picture's choice. Shaking at different frequencies combines as the square root of the sum of squares. So overall = √(1×² + 2×² + 2×LF² + band²), in mm/s. Healthy, that is √(1 + 0.16 + 0.16 + 0.16) = 1.2 mm/s.
+
+A trend strip at the bottom shows twelve monthly readings. The first eleven sit at the baseline, a steady history the picture chose. The last is this month's overall reading, taken with the power on. A dashed line marks the baseline and an amber line the alarm. When this month's reading is more than 0.7 mm/s from the baseline, up or down, its dot turns red and a bracket marks the step.
+
+A picker, Fault, offers None, Heavy spot, Coupling offset, Worn bearing, Rotor off centre and Rotor whirling. It opens on None, and its buttons wrap on a phone. A slider, Fault size, runs from 0 to 100 % in steps of 25 %, opening at 50 %. Each fault adds to its own lines in proportion to its size, by amounts the picture chose. At full size:
+- Heavy spot adds 2.0 mm/s to 1×. A dot on the rotor carries its pull arrow round.
+- Coupling offset adds 0.6 mm/s to 1× and 2.0 mm/s to 2×. The coupling halves are drawn out of line.
+- Worn bearing adds 1.6 mm/s to the band. The race is drawn pitted.
+- Rotor off centre holds the rotor towards one side and adds 2.0 mm/s to 2×LF. Its pull arrow points to the narrow side and pulses twice per supply cycle, slowed to twice a second.
+- Rotor whirling turns the narrow side with the rotor, once per turn, and adds 2.0 mm/s to 1×. Its pull arrow turns too.
+
+Why each line sits where it does. A heavy spot pulls once per turn, so it builds 1×. Magnetic pull goes with the square of the flux, so it peaks twice in each supply cycle. A centred rotor's pulls balance all round, and no arrow is drawn. The flux crosses a narrow gap more easily, so it is denser there. That side pulls harder, at 100 Hz. A narrow side that turns with the rotor turns its pull with it, so it builds 1×.
+
+At full size, Heavy spot reads 3.1 mm/s, Coupling offset 2.9, Worn bearing 2.3, Rotor off centre 2.7 and Rotor whirling 3.1. Heavy spot reads 1.7 mm/s at 25 %, 2.1 at 50 % and 2.6 at 75 %.
+
+A button, Cut the power, then reads Restore power. The cut removes the magnetic pull at once. 2×LF and a whirling rotor's magnetic 1× drop to nothing. The speed then falls steadily from 1470 rev/min to 0 over 8 seconds, in real time, the picture's choice. The mechanical lines are 1×, 2× and the band. They slide left with the speed and shrink with its square, as a heavy spot's pull does. At half speed, 735 rev/min, they stand at a quarter of their height. Restore power and the motor runs back up over 8 seconds. The trend strip reads only at full speed with the power on.
+
+Screen 1, do, a typed answer. The card dims and shows a rotor with a heavy spot and its pull arrow. "A heavy spot pulls on a rotor's bearings at 1500 rev/min. The rotor speeds up to 3000 rev/min. How many times bigger is the pull?" Answer: 4. Slips: 2, hint "The pull is m r ω². The speed is squared."; 8, hint "Square the 2. Don't cube it." Why: "The pull is m r ω², so it goes with the speed squared. Twice the speed gives 2 × 2 = 4 times the pull." Read: the question.
+
+Screen 2, show. Fault None, power on: the readouts show 1.2 mm/s, 0.0 mm/s and 1470 rev/min. The words: "This seawater pump motor runs at 1470 rev/min. A probe on its bearing housing reads how fast the casing shakes to and fro, in mm/s. Here it reads 1.2 mm/s. The gauge sorts readings into zones. A is typical of a new machine. B is fine for long running. C is unsatisfactory for continuous running, so plan a repair. D is likely to cause damage. For a medium motor on a rigid base, B ends at 2.8 mm/s." Read: the same words. Still: as set.
+
+Screen 3, do. The card dims and shows two trend strips ending at 2.4 mm/s. A's is flat. B's is flat at 1.4 mm/s, then jumps. "Two pump motors like this one both read 2.4 mm/s, inside zone B. Motor A has read 2.4 mm/s since it was fitted. Motor B read 1.4 mm/s for two years, then rose this month. Which needs looking at first?" Choices: "Motor B, because its reading has jumped" (right); "Motor A, because it has run high for longer"; "Neither, as both are inside zone B". Hint for the second: "A has always read 2.4 mm/s. What has changed for B?" Hint for the third: "Zone B says the level is acceptable. It says nothing about a sudden rise." Why: "A's 2.4 mm/s is its normal. B has risen 1.0 mm/s in a month. Something has started. A sudden change in one machine says more than a steady level." Read: the question.
+
+Screen 4, show. Fault Heavy spot, size 25 %: the readouts show 1.7 mm/s and 0.5 mm/s, and this month's dot sits below the alarm line, unmarked. The words: "So each point gets a baseline. That is its reading when the motor was known good, at the same point, speed and load. Here it is 1.2 mm/s, dashed on the gauge. A step of over a quarter of the B/C limit counts, up or down. That is 0.7 mm/s. So the alarm sits at 1.9 mm/s. A small heavy spot reads 1.7 mm/s. That is a step of 0.5. Drag Fault size up and watch the trend strip mark the step." Read: the same words, with "A bigger one passes 0.7 mm/s. Then the trend strip marks the step." as the last sentences. Still: as set.
+
+Screen 5, do, a typed answer. Fault Heavy spot, size 50 %: the overall readout shows 2.1 mm/s. The change readout shows ? until the answer is checked. "The baseline is 1.2 mm/s. With a bigger heavy spot, this month reads 2.1 mm/s. How big is the step?" Answer: 0.9 mm/s. Slips: 2.1, hint "That is the level. Take away the baseline."; 0.7, hint "That is the step that counts. Work out this one, 2.1 − 1.2." Why: "2.1 − 1.2 = 0.9 mm/s. That is over 0.7 mm/s, so it is significant. Yet 2.1 mm/s is still in zone B." Once answered, the change readout shows 0.9 mm/s and this month's dot turns red. Read: the question. Still: as set, answered.
+
+Screen 6, show. Fault Heavy spot, size 100 %: 1× stands at 3.0 mm/s and the overall reads 3.1 mm/s. The words: "The overall reading adds all the shaking together. The spectrum splits it up. It shows how much shaking there is at each frequency. Each cause pushes at its own rhythm. A heavy spot pulls once per turn, so 1× stands tall and the rest stay low. At 1470 rev/min, 1× is 24.5 Hz. A coupling offset raises 1× and 2× together, with 2× the taller. A worn bearing raises a band of higher lines. They usually sit at no whole multiple of the speed. Pick each fault to compare." Read: the same words without the last sentence. Still: as set.
+
+Screen 7, do, a typed answer. Fault Coupling offset, size 100 %: 2× stands tallest, its frequency label showing ? until the answer is checked. "This four-pole motor runs at 1470 rev/min. At what frequency is its 2× line?" Answer: 49 Hz. Slips: 24.5, hint "That is 1×, once per turn. 2× is twice per turn."; 2940, hint "That is in rev/min. Divide by 60 for Hz."; 100, hint "100 Hz is twice the supply frequency. 2× is twice the running speed." Why: "1470 ÷ 60 = 24.5 turns a second, so 1× is 24.5 Hz. 2× is twice that, 49 Hz. The speed sets it, not the supply." Read: the question. Still: as set, answered.
+
+Screen 8, show. Fault Rotor off centre, size 100 %: 2×LF stands at 2.4 mm/s and the overall reads 2.7 mm/s. The words: "Now the rotor sits off centre and stays there. The air gap is narrow on one side. Magnetic pull across a gap goes with the square of the flux. So it peaks twice in every supply cycle, whichever way the flux points. A centred rotor feels equal pulls all round. Off centre, the narrow side pulls harder. On 50 Hz, the rotor is tugged that way 100 times a second. That is twice line frequency, 2×LF. Many electrical faults show there." Read: the same words. Still: as set.
+
+Screen 9, do, a typed answer. The card dims and shows a spectrum with two lines almost touching near 100 Hz, unlabelled. "A two-pole motor runs at 2970 rev/min on 50 Hz. How far apart are its 2× and 2×LF lines?" Answer: 1 Hz. Slips: 0.5, hint "That is the gap at 1×. Compare 2× with 100 Hz."; 30, hint "That is in rev/min. Work in Hz, 2970 ÷ 60 × 2."; 0, hint "2970 rev/min is just under 3000. Work out 2× in Hz." Why: "2970 ÷ 60 = 49.5 Hz, so 2× is 99 Hz. 2×LF is 2 × 50 = 100 Hz. They sit just 1 Hz apart. That is too close to tell apart on an ordinary spectrum. So you need a finer spectrum or another test." Read: the question.
+
+Screen 10, show. Fault Rotor off centre, size 100 %, power on, then Cut the power. The words: "Press Cut the power. The field collapses, and its pull goes with it. So the 2×LF line drops at once. The mechanical lines stay. They last as long as the rotor turns. So they shrink and slide left as the motor coasts down. That is the test. Electrical vibration vanishes once the power is cut. Mechanical vibration persists. On the two-pole motor, 2× would fade and 2×LF would drop." Read: the same words, opening "Cut the power, and the field collapses. Its pull goes with it." Still: power cut, at 735 rev/min: the 2×LF line is gone and the other lines stand at a quarter of their height, at half their frequency.
+
+Screen 11, do. Rotor whirling, size 100 %. The card dims to the readouts and spectrum, 1× tall, 3.1 mm/s overall. "A pump motor's 1× line stood high. So it was balanced last month. 1× is still high, at 3.1 mm/s overall. You cut the power, and the reading falls to 1.1 mm/s at once. What is the likely cause?" Choices: "The rotor runs off centre, its narrow gap turning with it" (right); "The balancing was poor, so balance it again"; "A misaligned coupling". Hint for the second: "A heavy spot keeps pulling while the rotor turns. This line fell with the power." Hint for the third: "Misalignment raises 2× more than 1×. It also fades as the motor slows." Why: "A rotor whirling off centre carries its narrow gap round once per turn. Its magnetic pull swings round with it. So it builds 1×, like a heavy spot. But the pull dies with the field. So the line drops at once. Balancing cannot remove a magnetic pull." Once answered, the whole card shows, the narrow gap turning. Read: the question.
+
+Screen 12, do. Coupling offset, size 100 %. The card dims to the readouts and spectrum, 2.9 mm/s overall. "A pump was changed, and now the motor reads 2.9 mm/s. 1× and 2× have both risen, with 2× the taller. You cut the power, and both lines fade slowly as it coasts. What is the likely cause?" Choices: "A misaligned coupling" (right); "A heavy spot on the rotor"; "A rotor sitting off centre in its gap". Hint for the second: "A heavy spot raises 1× and leaves the rest low. Here 2× is the taller." Hint for the third: "A magnetic pull would vanish once the power went. These lines faded with the speed." Why: "A coupling offset raises 1× and 2× together. A taller 2× points to it. The lines faded with the speed, so the cause is mechanical. 2.9 mm/s is also in zone C. So plan the realignment." Once answered, the whole card shows. Read: the question.
+
+Screen 13, do, a typed answer. The card dims and shows a log of readings at one point, each with its load. "A pump motor's baseline at full flow is 1.2 mm/s. At half flow it usually reads 0.8 mm/s. This month, at full flow, it reads 1.6 mm/s. What is the change from the right baseline?" Answer: 0.4 mm/s. Slips: 0.8, hint "That compares with the half-flow reading. Use the baseline taken at the same load."; 1.6, hint "That is the level. Take away the full-flow baseline." Why: "1.6 − 1.2 = 0.4 mm/s. That is under 0.7 mm/s, so it is not yet a significant step. Against the half-flow reading, it would look like 0.8 mm/s. That would be a false alarm. Compare readings taken at the same load." Read: the question.
+
+Some screens show an idea and the rest ask you to try it.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The lines are drawn thin and clean. A real spectrum has noise, more harmonics and small sidebands around each line. Each fault comes alone and at a set size, while real faults often mix. The amounts each fault adds, the healthy lines and the steady history are the picture's choices. The coast-down falls in a straight line over 8 seconds. A real one slows fastest at first. A real field takes a fraction of a second to die away. The mechanical lines shrink with the square of the speed, a simplification. A real machine's response also depends on where its resonances sit. A whirling rotor's extra 1× is drawn as all magnetic, with nothing added at 2×LF. A real one also raises 2×LF and small sidebands. A bent shaft that makes it whirl adds some ordinary unbalance as well. The off-centre rotor's pull acts in one direction, so a real probe reads it more strongly in some directions than others. The bearing band's place is a sketch. How the probe and the analyser work is left out.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 12 in steps of 1, opening at 0
+Outputs (return each from K.model under exactly this key, and show it once: as a K.readout with the same id and the decimals given, which is how the explanation rounds it, or as a label on the drawing when the drawing already shows it, never both. Target checks read K.model, not the tile):
+- id "overall": Overall vibration (mm/s), decimals: 1
+- id "change": Change from baseline (mm/s), decimals: 1
+- id "speed": Speed (rev/min), decimals: 0
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 13 (the stepper): 0 (control)
+- Fault size at the start, %: 50 (control)
+- Fault size slider, top of range, %: 100 (control)
+- Fault size slider, bottom of range, %: 0 (control)
+- Fault size slider step, %: 25 (control)
+- Running speed, rev/min: 1470 (assumed)
+- Supply frequency, Hz: 50 (assumed)
+- End view slowed, times: 50 (assumed)
+- Rotor turns drawn per second, 24.5 ÷ 50: 0.49 (computed)
+- Pull arrow pulses drawn per second, 100 ÷ 50: 2 (computed)
+- Zone B/C limit, medium motor, rigid base, mm/s: 2.8 (constant, source [1])
+- Significant step, quarter of B/C limit, mm/s: 0.7 (constant, source [1])
+- Significant step as share of B/C limit, %: 25 (constant, source [2])
+- Baseline, mm/s: 1.2 (constant, source [1])
+- Alarm, baseline plus step, mm/s: 1.9 (constant, source [1])
+- Zone A/B limit, medium motor, rigid base, mm/s: 1.4 (constant)
+- Zone C/D limit, medium motor, rigid base, mm/s: 4.5 (constant)
+- Gauge top, mm/s: 6 (assumed)
+- Spectrum top, Hz: 300 (assumed)
+- Spectrum height, mm/s: 3.5 (assumed)
+- 1× line, 1470 ÷ 60, Hz: 24.5 (computed)
+- 2× line, Hz: 49 (computed)
+- 2×LF line, 2 × 50, Hz: 100 (computed)
+- Bearing band low edge, Hz: 150 (assumed)
+- Bearing band high edge, Hz: 250 (assumed)
+- Healthy 1×, mm/s: 1 (assumed)
+- Healthy 2×, 2×LF and band, each, mm/s: 0.4 (assumed)
+- 0.4 squared: 0.16 (computed)
+- Healthy overall, mm/s: 1.2 (computed)
+- Months in the trend strip: 12 (assumed)
+- Months at the baseline: 11 (assumed)
+- Heavy spot's 1× addition at full size, mm/s: 2 (assumed)
+- Coupling offset's 1× addition, mm/s: 0.6 (assumed)
+- Coupling offset's 2× addition, mm/s: 2 (assumed)
+- Worn bearing's band addition, mm/s: 1.6 (assumed)
+- Off-centre rotor's 2×LF addition, mm/s: 2 (assumed)
+- Whirling rotor's magnetic 1× addition, mm/s: 2 (assumed)
+- Heavy spot at full size, overall, mm/s: 3.1 (computed)
+- Heavy spot's 1× at full size, mm/s: 3 (computed)
+- Coupling offset at full size, overall, mm/s: 2.9 (computed)
+- Worn bearing at full size, overall, mm/s: 2.3 (computed)
+- Off-centre rotor at full size, overall, mm/s: 2.7 (computed)
+- Off-centre rotor's 2×LF at full size, mm/s: 2.4 (computed)
+- Whirling rotor at full size, overall, mm/s: 3.1 (computed)
+- Heavy spot at 25 %, overall, mm/s: 1.7 (computed)
+- Heavy spot at 50 %, overall, mm/s: 2.1 (computed)
+- Heavy spot at 75 %, overall, mm/s: 2.6 (computed)
+- Coast-down time, s: 8 (assumed)
+- Half speed, rev/min: 735 (computed)
+- Line height at half speed, share: 0.25 (computed)
+- Recall: lower speed, rev/min: 1500 (assumed)
+- Recall: higher speed, rev/min: 3000 (assumed)
+- Recall: speed ratio: 2 (computed)
+- Recall: pull ratio, 2 × 2: 4 (computed)
+- Recall slip, cubed, 2 × 2 × 2: 8 (computed)
+- Two motors' level, mm/s: 2.4 (assumed)
+- Motor B's earlier level, mm/s: 1.4 (assumed)
+- Motor B's steady years: 2 (assumed)
+- Motor B's rise, 2.4 − 1.4, mm/s: 1 (computed)
+- Small heavy spot's step, 1.7 − 1.2, mm/s: 0.5 (computed)
+- Bigger heavy spot's step, 2.1 − 1.2, mm/s: 0.9 (computed)
+- Seconds in a minute: 60 (constant)
+- Slip: 2× in rev/min, 1470 × 2: 2940 (computed)
+- Two-pole motor speed, rev/min: 2970 (assumed)
+- Two-pole motor's 1×, 2970 ÷ 60, Hz: 49.5 (computed)
+- Two-pole motor's 2×, Hz: 99 (computed)
+- Gap between 2× and 2×LF, Hz: 1 (computed)
+- Slip: gap at 1×, 50 − 49.5, Hz: 0.5 (computed)
+- Slip: gap in rev/min, 3000 − 2970: 30 (computed)
+- Slip: no gap, Hz: 0 (computed)
+- Whirling rotor after the cut, overall, mm/s: 1.1 (computed)
+- Half-flow reading, mm/s: 0.8 (assumed)
+- This month at full flow, mm/s: 1.6 (assumed)
+- Change from the full-flow baseline, 1.6 − 1.2, mm/s: 0.4 (computed)
+- Change against the half-flow reading, 1.6 − 0.8, mm/s: 0.8 (computed)
+- Harmonics of a six-pulse drive, lower: 5 (constant)
+- Harmonics of a six-pulse drive, upper: 7 (constant)
+- Main harmonic of single-phase electronics: 3 (constant)
+
+## What the checks found (at 340, 720 and 1040 px wide)
+- Error: The spectrum, gauge and trend SVGs (and the machine SVG on the dimmed screens 11 and 12) are never hidden, because the page sets svg.hidden, which does nothing on SVG elements: card screens 1, 3, 9 and 13 show stale drawings left by the checks under the card, and screen 1 even prints "49 Hz", screen 7's answer; hide them with the hidden attribute (toggleAttribute) so card screens show only the card, and screens 11 and 12 show only the readouts and spectrum until answered.
+- Missing output "overall": the lesson reads it, so K.model must return it under exactly this key (a readout alone is not enough).
+- Missing output "change": the lesson reads it, so K.model must return it under exactly this key (a readout alone is not enough).
+- Missing output "speed": the lesson reads it, so K.model must return it under exactly this key (a readout alone is not enough).
+- The page uses K.answer, but the self-test graded no typed answer: test it again with the current kit.
+
+## How to fix the usual problems
+- A thrown error (also from a K.button press or a K.anim step): go to the body line it names; check element ids, variable names and the kit call signatures.
+- NaN or Infinity: guard the maths at the ends of every control's range (division by zero, log of 0, square root of a negative), or start the range where the rule makes sense.
+- A model output that is a list or object: K.model returns single numbers or short strings; keep lists in your own variables.
+- Too wide at 340 px: let rows wrap (flex-wrap), use width:100% and max-width:100%, give SVG a viewBox with width 100%, no fixed widths over 300 px, shorter labels.
+- Text cut off: shorten it or let it wrap, or give it room (a wider box, a bigger viewBox); never cut it off or hide the overflow. SVG labels printed over each other, even by a letter or two: move one, or place them with K.labels. A plot's axis title too long for a phone: shorten it (about 30 characters). A word split across two lines (often at Text size XL): size its grid columns or tiles in rem, not px (minmax(6rem, 1fr)), so they reflow to fewer, wider columns; or use a shorter word.
+- SVG text too small on a phone: font-size 13-16 in a drawing about 340 wide. A line or arrowhead through a label: place the label with K.labels and pass that line in avoid, or stop the line short of it. More labels than room (K.labels says avoid cannot be honoured): label fewer things, or move the names into a key under the drawing or a list beside it.
+- A readout's value printed elsewhere (a label, an aria-label or a plot label that follows it): while Dan answers a check the app hides only the readout and the .say line, so show the number in the readout alone and name the thing elsewhere.
+- Text hard to read (contrast) or a colour name: ink, muted, accent2, accent, warn or good (on-accent2 on navy), as var(--k-…) or K.color set in K.update, so it follows the theme.
+- A blank hole before Dan moves: hide only the answer (a line, a mark, a sentence), never a whole figure.
+- The first control far below the main figure (phone layout): put the visual and its controls together with K.stage(visual, controls), secondary figures below.
+- K.sound: frequencies 20 to 20,000 Hz (200 to 2,000 for anything Dan must hear on a phone), dur above 0 and at most 10 s, gain 0 to 1, a listed type; play it from a K.button press.
+- Navigation, links out, connections or frames: everything stays on this page (no <a href> or forms, no location changes, no WebSocket, XMLHttpRequest or iframes); name sources in words.
+- A failing check: work the expected value out again by hand. Fix whichever is wrong, the model or the check. Never delete a correct check or change its expected answer to pass. A tolerance that was unrealistically tight (a millionth, where square roots or small steps meet rounding) may be widened to a sensible one (a thousandth of the size).
+- Slow updates: sample curves less densely and do not rebuild large parts of the page on every change.
+- Missing ids: use exactly the ids listed; an output must be a key of the object K.model returns.
+- An unlisted web address: delete it, and the {source} that held it.
+- A target out of reach: make the model follow the lesson's rule with the lesson's ranges and opening values, so moving that one control brings the output to the target.
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] ISO 20816 Vibration Limits: Zones A to D Chart in mm/s (https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/): "For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s."
+[2] ISO 20816 Vibration Limits: Zones A to D Chart in mm/s (https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/): "ISO 20816-3 treats any step change, up or down, larger than 25 percent of the Zone B/C boundary as significant"
+[3] ISO 20816 Vibration Limits: Zones A to D Chart in mm/s (https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/): "Zone C : unsatisfactory for continuous operation; the machine may run for a limited period until remedial action can be scheduled."
+[4] Motor Vibration Analysis and the FFT Spectrum (https://drgmotor.com/en/blog/electric-motors/motor-vibration-analysis-fft): "Imbalance is one of the most easily recognised signatures in the spectrum: high amplitude at 1x and relatively low levels at the other harmonics."
+[5] Motor Vibration Analysis and the FFT Spectrum (https://drgmotor.com/en/blog/electric-motors/motor-vibration-analysis-fft): "In misalignment, both 1x and 2x usually rise, but the dominance of 2x points to misalignment."
+[6] CM5118 EN Spectrum Analysis 121712 - SKF (https://cdn.skfmediahub.skf.com/api/public/0901d1968024acef/pdf_preview_medium/0901d1968024acef_pdf_preview_medium.pdf): "Many issues associated with electrical problems are detected at 2x line frequency."
+[7] Induction Motor Vibration - Electrical Problems (https://irispower.com/wp-content/uploads/2023/07/Induction-Motor-Vibration-Electrical-Problems-Doyle-IRMC-2023.pdf): "vibration will vanish once power to motor is cut, while “mechanical” vibration will persist"
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## The body that failed
+The body you just wrote (/home/user/Study-App/build/electrical/condition-monitoring/i4.body1.x.html). You already have it; it is not repeated here. Return the complete corrected body.
+
+## Output
+Return ONLY the complete corrected body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.

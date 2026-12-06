@@ -1,0 +1,875 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .fig { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* The machine, side on and end on. */
+  .fig .bed { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .fig .body { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .fig .foot { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .housing { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .fig .probe { fill: var(--k-ink); }
+  .fig .lead { stroke: var(--k-muted); stroke-width: 1.5; }
+  .fig .shaft { stroke: var(--k-strong); stroke-width: 6; }
+  .fig .cplh { fill: var(--k-muted); stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .stator { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; fill-rule: evenodd; }
+  .fig .slot { stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .rotor { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .fig .bar { stroke: var(--k-muted); stroke-width: 3; stroke-linecap: round; }
+  .fig .race { fill: none; stroke: var(--k-strong); stroke-width: 1.4; }
+  .fig .ball { fill: var(--k-muted); }
+  .fig .pit { fill: var(--k-warn); }
+  .fig .shaftc { fill: var(--k-strong); }
+  .fig .spot { fill: var(--k-ink); }
+  .fig .mech { stroke: var(--k-accent2); stroke-width: 3; }
+  .fig .mechh { fill: var(--k-accent2); }
+  .fig .mag { stroke: var(--k-cat2); stroke-width: 3; }
+  .fig .magh { fill: var(--k-cat2); }
+  /* The gauge, the spectrum and the trend. */
+  .fig .zone { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .zone.d { stroke: var(--k-warn); stroke-width: 2; }
+  .fig .base { stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 4 3; }
+  .fig .alarm { stroke: var(--k-amber-line); stroke-width: 2.5; }
+  .fig .needle { stroke: var(--k-accent2); stroke-width: 3; }
+  .fig .needleh { fill: var(--k-accent2); }
+  .fig .axis { stroke: var(--k-strong); stroke-width: 1.4; }
+  .fig .tick { stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .ln { fill: var(--k-accent2); }
+  .fig .leader { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 2 3; }
+  .fig .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .brk.w { stroke: var(--k-warn); }
+  .fig .old { fill: var(--k-muted); }
+  .fig .now { fill: var(--k-accent2); }
+  .fig .now.w { fill: var(--k-warn); }
+  .fig .card { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .fig .inset { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .rowl { stroke: var(--k-line); stroke-width: 1.2; }
+  .fig .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .fig .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .fig .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .fig .lab { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }
+  .fig .wt { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .ctl > * + * { margin-top: 12px; }
+  #c-fault .k-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+  #c-fault .k-seg button { text-align: center; padding-left: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter, .fig.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing .fig.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, .fig.enter { animation: none; } }
+</style>
+
+<p class="lead">A seawater pump motor on its bedplate, side on and end on, with its vibration readings. An example motor: four-pole, 1470 rev/min on 50 Hz.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="texts"></div>
+    <svg class="fig" id="scene" viewBox="0 0 340 178" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="key" id="key">
+      <span><i class="swatch line" style="color:var(--k-accent2)"></i>Heavy spot's pull</span>
+      <span><i class="swatch line" style="color:var(--k-cat2)"></i>Magnetic pull</span>
+    </div>
+    <div class="k-readouts" id="outs"></div>
+    <svg class="fig" id="specfig" viewBox="0 0 340 196" width="100%" role="img" aria-label=""><g id="spec"></g></svg>
+    <div class="ctl" id="ctl">
+      <div id="c-fault"></div>
+      <div id="c-size"></div>
+      <div class="row" id="c-power"></div>
+    </div>
+    <p class="say" id="say"></p>
+    <svg class="fig" id="gaugefig" viewBox="0 0 340 92" width="100%" role="img" aria-label=""><g id="gauge"></g></svg>
+    <svg class="fig" id="trendfig" viewBox="0 0 340 132" width="100%" role="img" aria-label=""><g id="trend"></g></svg>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+<div id="c-hidden" hidden></div>
+
+<p class="caption">A sketch: the line sizes are chosen. Overall = √(1×² + 2×² + 2×LF² + band²), in mm/s.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const hide = (id, h) => { el(id).toggleAttribute('hidden', !!h); };
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const TWEEN = 0.6;
+  // The lesson's own sources, for the checks that restate them.
+  const SRC_ISO = 'https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/';
+  const SRC_FFT = 'https://drgmotor.com/en/blog/electric-motors/motor-vibration-analysis-fft';
+  const SRC_SKF = 'https://cdn.skfmediahub.skf.com/api/public/0901d1968024acef/pdf_preview_medium/0901d1968024acef_pdf_preview_medium.pdf';
+  const SRC_IRIS = 'https://irispower.com/wp-content/uploads/2023/07/Induction-Motor-Vibration-Electrical-Problems-Doyle-IRMC-2023.pdf';
+
+  // ---------- the rule (pure) ----------
+  // Four lines make up the shaking at the probe: 1x (once per turn), 2x (twice per turn), 2xLF
+  // (twice the supply frequency) and the bearing band. Healthy they stand at 1.0, 0.4, 0.4 and
+  // 0.4 mm/s; each fault adds to its own lines in proportion to its size. Mechanical lines shrink
+  // with the square of the speed; magnetic ones (2xLF and a whirling rotor's 1x) need the power on.
+  // Overall = the square root of the sum of the squares, rounded to 0.1 mm/s.
+  const RPM = 1470, LF = 50, SLOW = 50, COAST = 8, HALF = RPM / 2;
+  const BASE = 1.2, AB = 1.4, BC = 2.8, CD = 4.5, GTOP = 6, STEP = BC / 4, ALARM = BASE + STEP;
+  const HEALTHY = { one: 1.0, two: 0.4, lf: 0.4, band: 0.4 };
+  const ADD = { spot: { one: 2.0 }, coupling: { one: 0.6, two: 2.0 }, bearing: { band: 1.6 }, offc: { lf: 2.0 }, whirl: { mag: 2.0 } };
+  const BAND = [[160, 0.7], [180, 0.9], [200, 1], [220, 0.8], [240, 0.6]];
+  const round1 = (v) => (Math.round(v * 10 + 1e-9) / 10) || 0;
+  function lines(fault, size, power, rpm) {
+    const s = K.clamp(+size, 0, 100) / 100, n = K.clamp(+rpm, 0, RPM), k = Math.pow(n / RPM, 2), on = power ? 1 : 0, a = ADD[fault] || {};
+    return { one: (HEALTHY.one + (a.one || 0) * s) * k + (a.mag || 0) * s * on, two: (HEALTHY.two + (a.two || 0) * s) * k,
+      lf: (HEALTHY.lf + (a.lf || 0) * s) * on, band: (HEALTHY.band + (a.band || 0) * s) * k, f1: n / 60, k };
+  }
+  const rms = (L) => Math.sqrt(L.one * L.one + L.two * L.two + L.lf * L.lf + L.band * L.band);
+  const overallOf = (f, s, on, n) => round1(rms(lines(f, s, on, n)));
+  const monthOf = (f, s) => overallOf(f, s, true, RPM);
+  const significant = (v) => Math.abs(round1(v - BASE)) > STEP + 1e-9;
+  const mms = (v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + NB + 'mm/s';
+  const zoneOf = (v) => (v < AB ? 'A' : v < BC ? 'B' : v < CD ? 'C' : 'D');
+  const FAULTS = [{ value: 'none', label: 'None' }, { value: 'spot', label: 'Heavy spot' }, { value: 'coupling', label: 'Coupling offset' },
+    { value: 'bearing', label: 'Worn bearing' }, { value: 'offc', label: 'Rotor off centre' }, { value: 'whirl', label: 'Rotor whirling' }];
+  const OPEN = { fault: 'none', size: 50, power: true, rpm: RPM };
+  const full = (s) => Object.assign({}, OPEN, s || {});
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const STEPS = [
+    { kind: 'typed', name: 'Twice the speed', pic: 'spot', rdur: 1.4,
+      ans: 'pull', alabel: 'The pull grows by', unit: 'times', answer: Math.pow(3000 / 1500, 2), decimals: 0, want: '4 times',
+      slips: [{ value: 2, hint: 'The pull is m r ω². The speed is squared.' }, { value: 8, hint: "Square the 2. Don't cube it." }],
+      task: "A heavy spot pulls on a rotor's bearings at 1500 rev/min. The rotor speeds up to 3000 rev/min. How many times bigger is the pull?",
+      hint: 'The pull goes with the speed squared.',
+      why: 'The pull is m r ω², so it goes with the speed squared. Twice the speed gives 2 × 2 = 4 times the pull.',
+      read: "A heavy spot pulls on a rotor's bearings at 1500 rev/min. The rotor speeds up to 3000 rev/min. How many times bigger is the pull?" },
+    { show: true, name: 'Level and zones', set: { fault: 'none' }, demo: { arrive: true }, gaugeIn: true, dur: 3.6, ctl: [],
+      text: 'This seawater pump motor runs at 1470 rev/min. A probe on its bearing housing reads how fast the casing shakes to and fro, in mm/s. Here it reads 1.2 mm/s. The gauge sorts readings into *zones*. A is typical of a new machine. B is fine for long running. C is unsatisfactory for continuous running, so plan a repair. D is likely to cause damage. For a medium motor on a rigid base, B ends at 2.8 mm/s.',
+      read: 'This seawater pump motor runs at 1470 rev/min. A probe on its bearing housing reads how fast the casing shakes to and fro, in mm/s. Here it reads 1.2 mm/s. The gauge sorts readings into zones. A is typical of a new machine. B is fine for long running. C is unsatisfactory for continuous running, so plan a repair. D is likely to cause damage. For a medium motor on a rigid base, B ends at 2.8 mm/s.',
+      still: full({ fault: 'none' }) },
+    { kind: 'pick', name: 'Level or change', pic: 'two', rdur: 1.0,
+      task: 'Two pump motors like this one both read 2.4 mm/s, inside zone B. Motor A has read 2.4 mm/s since it was fitted. Motor B read 1.4 mm/s for two years, then rose this month. Which needs looking at first?',
+      opts: ['Motor A, because it has run high for longer', 'Motor B, because its reading has jumped', 'Neither, as both are inside zone B'],
+      want: 'Motor B, because its reading has jumped',
+      hint: 'Ask what has changed for each motor.',
+      hints: { 'Motor A, because it has run high for longer': 'A has always read 2.4 mm/s. What has changed for B?',
+        'Neither, as both are inside zone B': 'Zone B says the level is acceptable. It says nothing about a sudden rise.' },
+      why: "A's 2.4 mm/s is its normal. B has risen 1.0 mm/s in a month. Something has started. A sudden change in one machine says more than a steady level.",
+      read: 'Two pump motors like this one both read 2.4 mm/s, inside zone B. Motor A has read 2.4 mm/s since it was fitted. Motor B read 1.4 mm/s for two years, then rose this month. Which needs looking at first?' },
+    { show: true, name: 'Against its baseline', set: { fault: 'spot', size: 25 }, demo: { from: { size: 0 }, at: [0.8, 2.4], ctl: 'size' }, dur: 3.0, ctl: ['size'],
+      text: 'So each point gets a *baseline*. That is its reading when the motor was known good, at the same point, speed and load. Here it is 1.2 mm/s, dashed on the gauge. A step of over a quarter of the B/C limit counts, up or down. That is 0.7 mm/s. So the alarm sits at 1.9 mm/s. A small heavy spot reads 1.7 mm/s. That is a step of 0.5. Drag Fault size up and watch the trend strip mark the step.',
+      read: 'So each point gets a baseline. That is its reading when the motor was known good, at the same point, speed and load. Here it is 1.2 mm/s, dashed on the gauge. A step of over a quarter of the B/C limit counts, up or down. That is 0.7 mm/s. So the alarm sits at 1.9 mm/s. A small heavy spot reads 1.7 mm/s. That is a step of 0.5. A bigger one passes 0.7 mm/s. Then the trend strip marks the step.',
+      still: full({ fault: 'spot', size: 25 }) },
+    { kind: 'typed', name: 'How big a step', set: { fault: 'spot', size: 50 }, hideChange: true, plainDot: true, rdur: 1.0,
+      ans: 'step', alabel: 'The step', unit: 'mm/s', answer: round1(monthOf('spot', 50) - BASE), decimals: 1, want: '0.9 mm/s',
+      slips: [{ value: 2.1, hint: 'That is the level. Take away the baseline.' }, { value: 0.7, hint: 'That is the step that counts. Work out this one, 2.1 − 1.2.' }],
+      task: 'The baseline is 1.2 mm/s. With a bigger heavy spot, this month reads 2.1 mm/s. How big is the step?',
+      hint: "Take the baseline away from this month's reading.",
+      why: '2.1 − 1.2 = 0.9 mm/s. That is over 0.7 mm/s, so it is significant. Yet 2.1 mm/s is still in zone B.',
+      read: 'The baseline is 1.2 mm/s. With a bigger heavy spot, this month reads 2.1 mm/s. How big is the step?' },
+    { show: true, name: 'The spectrum', set: { fault: 'spot', size: 100 }, demo: { from: { fault: 'none' }, at: [0.8, 2.6], ctl: 'fault' }, dur: 3.2, ctl: ['fault'],
+      text: 'The overall reading adds all the shaking together. The *spectrum* splits it up. It shows how much shaking there is at each frequency. Each cause pushes at its own rhythm. A heavy spot pulls once per turn, so 1× stands tall and the rest stay low. At 1470 rev/min, 1× is 24.5 Hz. A coupling offset raises 1× and 2× together, with 2× the taller. A worn bearing raises a band of higher lines. They usually sit at no whole multiple of the speed. Pick each fault to compare.',
+      read: 'The overall reading adds all the shaking together. The spectrum splits it up. It shows how much shaking there is at each frequency. Each cause pushes at its own rhythm. A heavy spot pulls once per turn, so 1× stands tall and the rest stay low. At 1470 rev/min, 1× is 24.5 Hz. A coupling offset raises 1× and 2× together, with 2× the taller. A worn bearing raises a band of higher lines. They usually sit at no whole multiple of the speed.',
+      still: full({ fault: 'spot', size: 100 }) },
+    { kind: 'typed', name: 'Twice per turn', set: { fault: 'coupling', size: 100 }, note2x: true, rdur: 1.0,
+      ans: 'f2', alabel: '2× line', unit: 'Hz', answer: 2 * RPM / 60, decimals: 0, want: '49 Hz',
+      slips: [{ value: 24.5, hint: 'That is 1×, once per turn. 2× is twice per turn.' }, { value: 2940, hint: 'That is in rev/min. Divide by 60 for Hz.' },
+        { value: 100, hint: '100 Hz is twice the supply frequency. 2× is twice the running speed.' }],
+      task: 'This four-pole motor runs at 1470 rev/min. At what frequency is its 2× line?',
+      hint: 'Turn rev/min into turns a second, then double it.',
+      why: '1470 ÷ 60 = 24.5 turns a second, so 1× is 24.5 Hz. 2× is twice that, 49 Hz. The speed sets it, not the supply.',
+      read: 'This four-pole motor runs at 1470 rev/min. At what frequency is its 2× line?' },
+    { show: true, name: 'Off centre', set: { fault: 'offc', size: 100 }, demo: { from: { size: 0 }, at: [0.8, 2.8], ctl: 'size' }, dur: 3.4, ctl: ['fault', 'size'],
+      text: 'Now the rotor sits off centre and stays there. The air gap is narrow on one side. Magnetic pull across a gap goes with the square of the flux. So it peaks twice in every supply cycle, whichever way the flux points. A centred rotor feels equal pulls all round. Off centre, the narrow side pulls harder. On 50 Hz, the rotor is tugged that way 100 times a second. That is twice line frequency, *2×LF*. Many electrical faults show there.',
+      read: 'Now the rotor sits off centre and stays there. The air gap is narrow on one side. Magnetic pull across a gap goes with the square of the flux. So it peaks twice in every supply cycle, whichever way the flux points. A centred rotor feels equal pulls all round. Off centre, the narrow side pulls harder. On 50 Hz, the rotor is tugged that way 100 times a second. That is twice line frequency, 2×LF. Many electrical faults show there.',
+      still: full({ fault: 'offc', size: 100 }) },
+    { kind: 'typed', name: 'Two lines close together', pic: 'close', rdur: 1.2,
+      ans: 'gap', alabel: 'Gap between the lines', unit: 'Hz', answer: 2 * LF - 2 * 2970 / 60, decimals: 1, want: '1 Hz',
+      slips: [{ value: 0.5, hint: 'That is the gap at 1×. Compare 2× with 100 Hz.' }, { value: 30, hint: 'That is in rev/min. Work in Hz, 2970 ÷ 60 × 2.' },
+        { value: 0, hint: '2970 rev/min is just under 3000. Work out 2× in Hz.' }],
+      task: 'A two-pole motor runs at 2970 rev/min on 50 Hz. How far apart are its 2× and 2×LF lines?',
+      hint: 'Work out 2× in Hz, then compare it with 100 Hz.',
+      why: '2970 ÷ 60 = 49.5 Hz, so 2× is 99 Hz. 2×LF is 2 × 50 = 100 Hz. They sit just 1 Hz apart. That is too close to tell apart on an ordinary spectrum. So you need a finer spectrum or another test.',
+      read: 'A two-pole motor runs at 2970 rev/min on 50 Hz. How far apart are its 2× and 2×LF lines?' },
+    { show: true, name: 'Power off', set: { fault: 'offc', size: 100 }, demo: { cut: 0.8 }, dur: 4.8, ctl: ['power'],
+      text: 'Press Cut the power. The field collapses, and its pull goes with it. So the 2×LF line drops at once. The mechanical lines stay. They last as long as the rotor turns. So they shrink and slide left as the motor coasts down. That is the test. Electrical vibration vanishes once the power is cut. Mechanical vibration persists. On the two-pole motor, 2× would fade and 2×LF would drop.',
+      read: 'Cut the power, and the field collapses. Its pull goes with it. So the 2×LF line drops at once. The mechanical lines stay. They last as long as the rotor turns. So they shrink and slide left as the motor coasts down. That is the test. Electrical vibration vanishes once the power is cut. Mechanical vibration persists. On the two-pole motor, 2× would fade and 2×LF would drop.',
+      still: { fault: 'offc', size: 100, power: false, rpm: HALF } },
+    { kind: 'pick', name: 'Gone with the power', set: { fault: 'whirl', size: 100 }, dim: true, ctlAfter: ['power'], rdur: 1.0,
+      task: "A pump motor's 1× line stood high. So it was balanced last month. 1× is still high, at 3.1 mm/s overall. You cut the power, and the reading falls to 1.1 mm/s at once. What is the likely cause?",
+      opts: ['The balancing was poor, so balance it again', 'A misaligned coupling', 'The rotor runs off centre, its narrow gap turning with it'],
+      want: 'The rotor runs off centre, its narrow gap turning with it',
+      hint: 'Ask which pull dies with the power.',
+      hints: { 'The balancing was poor, so balance it again': 'A heavy spot keeps pulling while the rotor turns. This line fell with the power.',
+        'A misaligned coupling': 'Misalignment raises 2× more than 1×. It also fades as the motor slows.' },
+      why: 'A rotor whirling off centre carries its narrow gap round once per turn. Its magnetic pull swings round with it. So it builds 1×, like a heavy spot. But the pull dies with the field. So the line drops at once. Balancing cannot remove a magnetic pull.',
+      read: "A pump motor's 1× line stood high. So it was balanced last month. 1× is still high, at 3.1 mm/s overall. With the power cut, the reading falls to 1.1 mm/s at once. What is the likely cause?" },
+    { kind: 'pick', name: 'Fades with the speed', set: { fault: 'coupling', size: 100 }, dim: true, ctlAfter: ['power'], rdur: 1.0,
+      task: 'A pump was changed, and now the motor reads 2.9 mm/s. 1× and 2× have both risen, with 2× the taller. You cut the power, and both lines fade slowly as it coasts. What is the likely cause?',
+      opts: ['A misaligned coupling', 'A heavy spot on the rotor', 'A rotor sitting off centre in its gap'],
+      want: 'A misaligned coupling',
+      hint: 'Ask which fault raises 2× most, and whether it is mechanical.',
+      hints: { 'A heavy spot on the rotor': 'A heavy spot raises 1× and leaves the rest low. Here 2× is the taller.',
+        'A rotor sitting off centre in its gap': 'A magnetic pull would vanish once the power went. These lines faded with the speed.' },
+      why: 'A coupling offset raises 1× and 2× together. A taller 2× points to it. The lines faded with the speed, so the cause is mechanical. 2.9 mm/s is also in zone C. So plan the realignment.',
+      read: 'A pump was changed, and now the motor reads 2.9 mm/s. 1× and 2× have both risen, with 2× the taller. With the power cut, both lines fade slowly as it coasts. What is the likely cause?' },
+    { kind: 'typed', name: 'The right baseline', pic: 'log', rdur: 1.0,
+      ans: 'load', alabel: 'Change from the right baseline', unit: 'mm/s', answer: round1(1.6 - BASE), decimals: 1, want: '0.4 mm/s',
+      slips: [{ value: 0.8, hint: 'That compares with the half-flow reading. Use the baseline taken at the same load.' }, { value: 1.6, hint: 'That is the level. Take away the full-flow baseline.' }],
+      task: "A pump motor's baseline at full flow is 1.2 mm/s. At half flow it usually reads 0.8 mm/s. This month, at full flow, it reads 1.6 mm/s. What is the change from the right baseline?",
+      hint: 'Compare readings taken at the same flow.',
+      why: '1.6 − 1.2 = 0.4 mm/s. That is under 0.7 mm/s, so it is not yet a significant step. Against the half-flow reading, it would look like 0.8 mm/s. That would be a false alarm. Compare readings taken at the same load.',
+      read: "A pump motor's baseline at full flow is 1.2 mm/s. At half flow it usually reads 0.8 mm/s. This month, at full flow, it reads 1.6 mm/s. What is the change from the right baseline?" },
+  ];
+  const FINISH = "A motor's level says whether something has changed and how bad it is: read it against its own baseline and the zones. Its spectrum says what kind of fault it is. Cut the power, and electrical lines drop at once while mechanical ones fade with the speed.";
+  const PICK = 'Tap one of the answers.';
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (mm\/s|rev\/min|Hz|%|times)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }
+      const re = /\*([^*]+)\*/g;
+      let from = 0, mm;
+      while ((mm = re.exec(seg))) {
+        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));
+        node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+        from = mm.index + mm[0].length;
+      }
+      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));
+    });
+  }
+  // Each screen keeps its own words, so a sentence stays fixed to its screen.
+  const TASKS = STEPS.map((d) => { const n = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(n, d.show ? d.text : d.task); el('texts').appendChild(n); return n; });
+  const WHYS = STEPS.map((d) => { if (d.show) return null; const n = K.el('div', { class: 'note why' }); write(n, d.why); el('whys').appendChild(n); return n; });
+
+  // ---------- each step's state ----------
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', lastDim = null, T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, curC = null, tweenFrom = null, ang = -20, tLF = 0.25, spd = RPM, motorDir = 0, demoCut = false;
+  const changeHidden = (i, st) => !!STEPS[i].hideChange && !solved(st);
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const faultCtl = K.choice({ id: 'fault', label: 'Fault', options: FAULTS, value: 'none', into: '#c-fault' });
+  const sizeCtl = K.control({ id: 'size', label: 'Fault size', min: 0, max: 100, step: 25, value: 50, unit: '%', into: '#c-size' });
+  // The power and the speed are set by the Cut the power button and the coast, never by hand.
+  const powerCtl = K.toggle({ id: 'power', label: 'Power on', value: true, into: '#c-hidden' });
+  const rpmCtl = K.control({ id: 'rpm', label: 'Motor speed', min: 0, max: RPM, step: 1, value: RPM, unit: 'rev/min', into: '#c-hidden' });
+  const sig = () => faultCtl.get() + '|' + sizeCtl.get();
+  function setCtls(s) { faultCtl.set(s.fault, true); sizeCtl.set(s.size, true); powerCtl.set(!!s.power, true); rpmCtl.set(s.rpm, true); spd = rpmCtl.get(); lastSig = sig(); }
+
+  K.model((p) => {
+    const overall = overallOf(p.fault, p.size, p.power, p.rpm);
+    return { overall, change: round1(overall - BASE), speed: Math.round(p.rpm) };
+  });
+  K.readout({ id: 'overall', label: 'Overall vibration', unit: 'mm/s', decimals: 1, into: '#outs' });
+  K.readout({ id: 'change', label: 'Change from baseline', decimals: 1, fmt: (v) => (changeHidden(at(), S[at()]) ? '?' : mms(v)), into: '#outs' });
+  K.readout({ id: 'speed', label: 'Speed', decimals: 0, fmt: (v) => Math.round(v) + NB + 'rev/min', into: '#outs' });
+
+  const ctlNow = () => { const d = STEPS[at()]; return d.show ? (d.ctl || []) : (solved(S[at()]) && d.ctlAfter) || []; };
+  const powerBtn = K.button({ label: 'Cut the power', into: '#c-power', press: () => {
+    if (finished || ctlNow().indexOf('power') < 0) return;
+    if (powerCtl.get()) cut(); else restore();
+  } });
+  // The cut kills the field at once; the rotor then coasts down over 8 s. Restored, it runs back up.
+  function cut(refresh) {
+    powerCtl.set(false, true); spd = rpmCtl.get();
+    if (quiet()) { spd = Math.min(spd, HALF); rpmCtl.set(Math.round(spd), true); motorDir = 0; } else motorDir = -1;
+    if (refresh !== false) { K.refresh(); go(); }
+  }
+  function restore() {
+    powerCtl.set(true, true); spd = rpmCtl.get();
+    if (quiet()) { spd = RPM; rpmCtl.set(RPM, true); motorDir = 0; } else motorDir = 1;
+    K.refresh(); go();
+  }
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right') startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || !d.demo || finished) return;
+    applyOpen(i);
+    phase = 'open'; play(d.dur);
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity; motorDir = 0;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  // What a screen opens with: its own settings, or where its demonstration starts. The motor runs.
+  function applyOpen(i) {
+    const d = STEPS[i], s = full(d.set);
+    motorDir = 0; demoCut = false;
+    setCtls(d.show && d.demo && d.demo.from ? Object.assign({}, s, d.demo.from) : s);
+  }
+
+  // ---------- motion ----------
+  // One animation turns the end view (slowed 50 times), pulses the magnetic pull, coasts the motor,
+  // plays each demonstration, the glide after a change and the motion after an answer. With reduced
+  // motion (and while the self-test looks) everything opens finished and still.
+  const liveVisible = () => { const d = STEPS[at()]; return !finished && !d.pic && !(d.dim && !solved(S[at()])) && (rpmCtl.get() > 0 || powerCtl.get()); };
+  const moving = () => motorDir !== 0 || T < motionEnd || liveVisible();
+  const anim = K.anim({ button: false, label: 'The motor', step: (dt) => {
+    if (finished || quiet()) { T = Infinity; return false; }
+    dt = Math.min(Math.max(dt || 0, 0), 0.1);
+    T += dt;
+    const d = STEPS[at()];
+    let fresh = false;
+    if (phase === 'open' && d.show && d.demo) fresh = demoStep(d);
+    if (motorDir) {
+      spd = K.clamp(spd + motorDir * RPM / COAST * dt, 0, RPM);
+      if ((motorDir < 0 && spd <= 0) || (motorDir > 0 && spd >= RPM)) motorDir = 0;
+      const r = Math.round(spd);
+      if (rpmCtl.get() !== r) { rpmCtl.set(r, true); K.refresh(); fresh = true; }
+    }
+    ang = (ang + (motorDir ? spd : rpmCtl.get()) / 60 / SLOW * 360 * dt) % 360;
+    if (powerCtl.get()) tLF = (tLF + dt) % 1;
+    if (!fresh) paint();
+    return moving();
+  } });
+  // A demonstration moves its control too, so the readouts follow the picture.
+  function demoStep(d) {
+    const dm = d.demo;
+    if (dm.cut != null) { if (!demoCut && T >= dm.cut) { demoCut = true; cut(); return true; } return false; }
+    if (!dm.ctl) return false;
+    const s = full(d.set), f = Object.assign({}, s, dm.from), e = K.ease(K.clamp((T - dm.at[0]) / (dm.at[1] - dm.at[0]), 0, 1));
+    const v = dm.ctl === 'size' ? Math.round(K.lerp(f.size, s.size, e) / 25) * 25 : (T >= dm.at[0] ? s[dm.ctl] : f[dm.ctl]);
+    const C = dm.ctl === 'size' ? sizeCtl : faultCtl;
+    if (C.get() !== v) { C.set(v, true); lastSig = sig(); K.refresh(); return true; }
+    return false;
+  }
+  function go() { if (!quiet() && moving() && !anim.playing()) anim.play(); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    const d = STEPS[at()];
+    if (quiet()) {
+      T = Infinity; anim.pause();
+      if (phase === 'open' && d.show) { setCtls(full(d.set)); if (d.demo && d.demo.cut != null) cut(false); }
+      paint(); return;
+    }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function startTween() {
+    tweenFrom = curC; phase = 'tween';
+    if (quiet() || !tweenFrom) { T = Infinity; return; }
+    motionEnd = TWEEN; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const SV = { scene: el('scene'), spec: el('specfig'), gauge: el('gaugefig'), trend: el('trendfig') };
+  const GR = { scene: el('art'), spec: el('spec'), gauge: el('gauge'), trend: el('trend') };
+  let G = null;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const add = (n) => G.appendChild(n);
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  function part(a, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, Math.min(1, a)); const keep = G; G = g; draw(); G = keep; }
+  const arr = (t0) => K.arrive(T, t0, K.SOFT);
+  const view = (k, h) => SV[k].setAttribute('viewBox', '0 0 340 ' + h);
+  const widths = {};
+  function tw(s, cls, svg) {
+    const key = cls + '|' + s;
+    if (widths[key]) return widths[key];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, String(s)));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[key] = w; return w; }
+    return String(s).length * 7.4;
+  }
+  // A straight arrow, its head on the far end; a short one gets a smaller head.
+  function arrow(x1, y1, x2, y2, cls) {
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 4) return;
+    const hd = Math.min(8, L * 0.7), ux = (x2 - x1) / L, uy = (y2 - y1) / L, hx = x2 - ux * hd, hy = y2 - uy * hd, hw = hd * 0.65;
+    if (L - hd > 1) ln(x1, y1, hx, hy, cls);
+    pth('M' + r1(x2) + ' ' + r1(y2) + 'L' + r1(hx - uy * hw) + ' ' + r1(hy + ux * hw) + 'L' + r1(hx + uy * hw) + ' ' + r1(hy - ux * hw) + 'Z', cls + 'h');
+  }
+  const ring = (cx, cy, R, r) => ['M', cx - R, cy, 'a', R, R, 0, 1, 0, 2 * R, 0, 'a', R, R, 0, 1, 0, -2 * R, 0, 'Z', 'M', cx - r, cy, 'a', r, r, 0, 1, 0, 2 * r, 0, 'a', r, r, 0, 1, 0, -2 * r, 0, 'Z'].join(' ');
+
+  // The drawing state: each line's height, the 1x frequency, what each fault puts on the machine,
+  // whether the field is on, and this month's reading (taken at full speed with the power on).
+  function cont(p) {
+    const L = lines(p.fault, p.size, p.power, p.rpm), s = K.clamp(+p.size, 0, 100) / 100, f = p.fault;
+    return { one: L.one, two: L.two, lf: L.lf, band: L.band, f1: L.f1, k: L.k, n: L.f1 * 60,
+      spot: f === 'spot' ? s : 0, cpl: f === 'coupling' ? s : 0, brg: f === 'bearing' ? s : 0, offc: f === 'offc' ? s : 0, whirl: f === 'whirl' ? s : 0,
+      on: p.power ? 1 : 0, month: monthOf(f, p.size) };
+  }
+  function mix(a, b, e) { const o = {}; Object.keys(b).forEach((k) => { o[k] = K.lerp(a[k], b[k], e); }); return o; }
+  function stateFor(i, st, over) {
+    const d = STEPS[i];
+    if (over) return cont(Object.assign(full(d.set), over));
+    const p = K.params(), target = cont(p);
+    if (d.show && phase === 'open' && d.demo && d.demo.at && T !== Infinity) {
+      const keep = { power: p.power, rpm: p.rpm }, a = d.demo.at, e = K.ease(K.clamp((T - a[0]) / (a[1] - a[0]), 0, 1));
+      return mix(cont(Object.assign(full(d.set), d.demo.from, keep)), cont(Object.assign(full(d.set), keep)), e);
+    }
+    if (phase === 'tween' && tweenFrom && T !== Infinity) return mix(tweenFrom, target, K.ease(K.clamp(T / TWEEN, 0, 1)));
+    return target;
+  }
+
+  // The motor and pump on their bedplate, and the end view of the rotor in its air gap.
+  function machine(c) {
+    view('scene', 178);
+    const dy = 6 * c.cpl;
+    box(6, 134, 206, 12, 'bed', 2); tx(109, 166, 'bedplate', 'mu');
+    box(22, 122, 14, 12, 'foot'); box(82, 122, 14, 12, 'foot');
+    box(8, 76, 8, 38, 'body', 2); box(14, 66, 90, 58, 'body', 6);
+    tx(59, 100, 'motor', 'tb');
+    box(104, 80, 12, 28, 'housing', 2);
+    ln(110, 70, 110, 38, 'lead'); box(105, 70, 10, 10, 'probe', 2); tx(110, 30, 'probe', 't');
+    ln(116, 94, 129, 94, 'shaft');
+    box(128, 81, 9, 26, 'cplh', 1); box(139, 81 - dy, 9, 26, 'cplh', 1);
+    ln(147, 94 - dy, 162, 94 - dy, 'shaft');
+    box(170, 118 - dy, 24, 16 + dy, 'foot');
+    box(186, 60 - dy, 12, 16, 'body', 1);
+    circ(182, 96 - dy, 24, 'body');
+    tx(182, 101 - dy, 'pump', 'tb');
+    ln(132, 66, 132, 80, 'lead'); tx(124, 58, 'coupling', 't', 'start');
+    // the end view, its gap drawn far larger than life
+    const CX = 276, CY = 100, RO = 56, RB = 44, RR = 32;
+    tx(CX, 18, 'end view', 'tb'); tx(CX, 34, 'slowed 50 times', 'mu');
+    pth(ring(CX, CY, RO, RB), 'stator');
+    for (let k = 0; k < 24; k++) { const a = k * Math.PI / 12; ln(CX + RB * Math.cos(a), CY + RB * Math.sin(a), CX + (RB + 6) * Math.cos(a), CY + (RB + 6) * Math.sin(a), 'slot'); }
+    const th = ang * Math.PI / 180;
+    const rx = CX + 8 * c.offc + 8 * c.whirl * Math.cos(th), ry = CY + 8 * c.whirl * Math.sin(th);
+    circ(rx, ry, RR, 'rotor');
+    for (let k = 0; k < 16; k++) { const a = th + k * Math.PI / 8; ln(rx + 25 * Math.cos(a), ry + 25 * Math.sin(a), rx + 29 * Math.cos(a), ry + 29 * Math.sin(a), 'bar'); }
+    circ(rx, ry, 13, 'race'); circ(rx, ry, 8.5, 'race');
+    for (let k = 0; k < 8; k++) { const a = th * 0.4 + k * Math.PI / 4; circ(rx + 10.75 * Math.cos(a), ry + 10.75 * Math.sin(a), 2, 'ball'); }
+    if (c.brg > 0.01) part(Math.min(1, c.brg * 4), () => { for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + 0.3; circ(rx + 13 * Math.cos(a), ry + 13 * Math.sin(a), 1 + 1.2 * c.brg, 'pit'); } });
+    circ(rx, ry, 4.5, 'shaftc');
+    // a heavy spot pulls outwards on the shaft, harder with the square of the speed
+    if (c.spot > 0.001) part(Math.min(1, c.spot * 4), () => {
+      const a = th - Math.PI / 4, ca = Math.cos(a), sa = Math.sin(a), L = 24 * c.spot * c.k;
+      circ(rx + 19 * ca, ry + 19 * sa, 3 + 2 * c.spot, 'spot');
+      arrow(rx + 23 * ca, ry + 23 * sa, rx + (23 + L) * ca, ry + (23 + L) * sa, 'mech');
+    });
+    // the magnetic pull towards the narrow side: it peaks twice per supply cycle (here twice a second)
+    const pulse = quiet() ? 1 : Math.pow(Math.sin(2 * Math.PI * tLF), 2);
+    const vx = c.offc * pulse + c.whirl * Math.cos(th), vy = c.whirl * Math.sin(th), vm = Math.hypot(vx, vy), vl = vm * c.on;
+    if (vl > 0.01) arrow(rx + 6 * vx / vm, ry + 6 * vy / vm, rx + (6 + 24 * vl) * vx / vm, ry + (6 + 24 * vl) * vy / vm, 'mag');
+    ln(CX, 160, CX, CY + RB - 3, 'lead'); tx(CX, 174, 'air gap', 't');
+    const bits = ["A motor drives a seawater pump through a coupling, both bolted to a bedplate, with a probe on the motor's bearing housing. Beside it, an end view of the rotor in its air gap."];
+    if (c.spot > 0.01) bits.push('A heavy spot on the rotor carries its pull round.');
+    if (c.cpl > 0.01) bits.push('The coupling halves are out of line.');
+    if (c.brg > 0.01) bits.push('The bearing race is pitted.');
+    if (c.offc > 0.01) bits.push('The rotor sits off centre, nearer one side' + (c.on > 0.5 ? ', and the narrow side pulls it that way.' : '.'));
+    if (c.whirl > 0.01) bits.push('The rotor whirls, its narrow gap turning with it' + (c.on > 0.5 ? ', and the pull turns too.' : '.'));
+    if (c.on < 0.5) bits.push(c.n > 0.5 ? 'The power is off and the motor is coasting down.' : 'The power is off and the motor has stopped.');
+    else if (c.n < RPM - 0.5) bits.push('The motor is running up to speed.');
+    REC.said = bits.join(' ');
+  }
+
+  // The zone gauge: zones A to D, the baseline and the alarm, and a needle at the overall reading.
+  function drawGauge(d, c) {
+    G = GR.gauge; G.textContent = '';
+    const X = (v) => 30 + K.clamp(v, 0, GTOP) * 48, inA = phase === 'open' && !!d.gaugeIn, a = (t0) => (inA ? arr(t0) : 1), v = rms(c);
+    tx(8, 14, 'zones', 'lab', 'start'); tx(60, 14, 'overall vibration, mm/s', 'mu', 'start');
+    pth('M268 4 l-5 9 h10 z', 'needleh'); tx(278, 14, 'reading', 't', 'start');
+    [[0, AB, 'A'], [AB, BC, 'B'], [BC, CD, 'C'], [CD, GTOP, 'D']].forEach((z, k) => part(a(0.5 + 0.55 * k), () => {
+      box(X(z[0]), 38, X(z[1]) - X(z[0]), 18, 'zone' + (z[2] === 'D' ? ' d' : ''), 0);
+      tx(X((z[0] + z[1]) / 2), 84, z[2], z[2] === 'D' ? 'wt' : 'tb');
+      if (k === 0) tx(X(0), 84, '0', 'mu');
+      tx(X(z[1]), 84, Number.isInteger(z[1]) ? String(z[1]) : z[1].toFixed(1), 'mu');
+    }));
+    part(a(2.8), () => {
+      ln(X(BASE), 36, X(BASE), 60, 'base'); tx(X(BASE) - 4, 31, 'baseline ' + BASE.toFixed(1), 't', 'end');
+      ln(X(ALARM), 36, X(ALARM), 60, 'alarm'); tx(X(ALARM) + 4, 31, 'alarm ' + ALARM.toFixed(1), 't', 'start');
+      const xn = X(v);
+      ln(xn, 38, xn, 58, 'needle'); pth('M' + r1(xn) + ' 58 l-6 9 h12 z', 'needleh');
+    });
+    SV.gauge.setAttribute('aria-label', 'A zone gauge for overall vibration, with zones A to D, the baseline and the alarm marked. The needle sits in zone ' + zoneOf(round1(v)) + '.');
+  }
+
+  // The spectrum: how much shaking at each frequency, 0 to 300 Hz.
+  function drawSpec(d, st, c) {
+    G = GR.spec; G.textContent = '';
+    const X = (f) => 44 + K.clamp(f, 0, 300) * 280 / 300, Y = (v) => 150 - K.clamp(v, 0, 3.5) * 30, sh = c.f1 * 60 / RPM;
+    tx(8, 14, 'spectrum', 'lab', 'start'); tx(84, 14, 'how much shaking at each frequency', 'mu', 'start');
+    ln(44, 150, 324, 150, 'axis'); ln(44, 150, 44, 44, 'axis');
+    [0, 1, 2, 3].forEach((v) => { ln(40, Y(v), 44, Y(v), 'tick'); tx(37, Y(v) + 4, String(v), 'mu', 'end'); });
+    tx(40, 34, 'mm/s', 'mu', 'end');
+    [0, 100, 200, 300].forEach((f) => { ln(X(f), 150, X(f), 155, 'tick'); tx(f === 300 ? 330 : X(f), 168, f === 300 ? '300 Hz' : String(f), 'mu', f === 300 ? 'end' : 'middle'); });
+    const bar = (f, v, w) => { if (v > 0.004) box(X(f) - w / 2, Y(v), w, 150 - Y(v), 'ln'); };
+    bar(c.f1, c.one, 6); bar(2 * c.f1, c.two, 6); bar(2 * LF, c.lf, 6);
+    BAND.forEach((b) => bar(b[0] * sh, c.band * b[1], 3));
+    // the places: teal labels with a dotted line down to their line (or to the axis when it is gone)
+    const items = [['1×', c.f1, c.one], ['2×', 2 * c.f1, c.two], ['2×LF', 2 * LF, c.lf]].map((q) => ({ s: q[0], x: X(q[1]), top: Y(q[2]) })).sort((p, q) => p.x - q.x);
+    let right = 50;
+    items.forEach((it) => {
+      const w = tw(it.s, 'lab', SV.spec);
+      let lx = Math.max(it.x, right + 6 + w / 2);
+      lx = Math.min(lx, 334 - w / 2);
+      right = lx + w / 2;
+      tx(lx, 32, it.s, 'lab');
+      const y2 = Math.min(it.top, 150) - 4;
+      if (y2 > 42) ln(lx, 38, it.x, y2, 'leader');
+    });
+    const b1 = X(150 * sh), b2 = X(250 * sh), bw = tw('bearing band', 't', SV.spec);
+    pth('M' + r1(b1) + ' 174V178H' + r1(b2) + 'V174', 'brk');
+    tx(K.clamp((b1 + b2) / 2, 4 + bw / 2, 336 - bw / 2), 192, 'bearing band', 't');
+    if (d.note2x) {
+      const x = X(2 * c.f1), sv = solved(st);
+      ln(x, 153, x, 178, 'leader');
+      if (sv) part(phase === 'run' ? arr(0.2) : 1, () => tx(x, 192, String(2 * RPM / 60) + NB + 'Hz', 'tb'));
+      else tx(x, 192, '?', 'tb');
+    }
+    REC.lfH = c.lf; REC.lfX = X(2 * LF); REC.oneX = X(c.f1);
+    const tall = [['1×', c.one], ['2×', c.two], ['2×LF', c.lf], ['the bearing band', c.band]].sort((p, q) => q[1] - p[1])[0];
+    SV.spec.setAttribute('aria-label', 'A spectrum from 0 to 300 Hz with lines at 1×, 2× and 2×LF and a bearing band. ' +
+      (c.on < 0.5 ? 'The power is off, so 2×LF has gone. ' : '') + (tall[1] > 0.004 ? 'The tallest line is ' + tall[0] + '.' : 'No line stands up.'));
+  }
+
+  // The trend: eleven months at the baseline, then this month's reading.
+  function drawTrend(d, st, c) {
+    G = GR.trend; G.textContent = '';
+    const MX = (m) => 80 + (m - 1) * 210 / 11, TY = (v) => 108 - K.clamp(v, 0, 3.5) * 80 / 3.5;
+    tx(8, 14, 'trend', 'lab', 'start'); tx(58, 14, 'monthly readings at this point', 'mu', 'start');
+    ln(76, 108, 298, 108, 'axis');
+    ln(76, TY(ALARM), 298, TY(ALARM), 'alarm'); tx(72, TY(ALARM) + 4, 'alarm', 't', 'end');
+    ln(76, TY(BASE), 298, TY(BASE), 'base'); tx(72, TY(BASE) + 4, 'baseline', 't', 'end');
+    for (let m = 1; m <= 11; m++) circ(MX(m), TY(BASE), 4, 'old');
+    const v = round1(c.month), hold = !!d.plainDot && !solved(st), red = significant(v) && !hold, x = MX(12), y = TY(v), yb = TY(BASE);
+    circ(x, y, 5.5, 'now');
+    if (red) part(d.plainDot && phase === 'run' ? arr(0.2) : 1, () => {
+      circ(x, y, 5.5, 'now w');
+      pth('M299 ' + r1(yb) + 'H303V' + r1(y) + 'H299', 'brk w');
+      tx(307, (yb + y) / 2 + 4, 'step', 'wt', 'start');
+    });
+    tx(x, 126, 'this month', 'mu');
+    REC.red = red; REC.bracket = red;
+    SV.trend.setAttribute('aria-label', "Twelve monthly readings: eleven at the baseline, and this month's " +
+      (v > ALARM + 1e-9 ? 'above the alarm line' : v > BASE + 1e-9 ? 'between the baseline and the alarm line' : 'on the baseline') + (red ? ', marked as a step.' : '.'));
+  }
+
+  // ---------- the puzzle cards ----------
+  function card(h) { view('scene', h); box(10, 6, 320, h - 12, 'card', 12); }
+  function cardSpot(d, st) {
+    const sv = solved(st), run = phase === 'run', ratio = Math.pow(3000 / 1500, 2), L0 = 16;
+    card(206);
+    tx(170, 32, 'a heavy spot on a turning rotor', 't');
+    const a = -Math.PI / 4, ca = Math.cos(a), sa = Math.sin(a);
+    [[95, 1500], [245, 3000]].forEach((q, j) => {
+      const x = q[0], y = 112, pull = (L) => arrow(x + 24 * ca, y + 24 * sa, x + (24 + L) * ca, y + (24 + L) * sa, 'mech');
+      circ(x, y, 34, 'rotor'); circ(x, y, 5, 'shaftc');
+      circ(x + 19 * ca, y + 19 * sa, 4.5, 'spot');
+      if (j === 0) { pull(L0); tx(x + 44 * ca + 8, y + 44 * sa + 2, 'pull', 't', 'start'); }
+      else if (sv) part(run ? arr(0.2) : 1, () => pull(L0 * ratio));
+      else tx(x + 40, y - 30, '?', 'tb');
+      tx(x, 170, q[1] + NB + 'rev/min', 'tb');
+    });
+    if (sv) part(run ? arr(0.7) : 1, () => tx(245, 190, ratio + ' times the pull', 't'));
+    REC.said = 'A card: the same rotor with a heavy spot at 1500 rev/min and at 3000 rev/min, with its pull drawn as an arrow at 1500 rev/min.' + (sv ? ' At 3000 rev/min the arrow is 4 times as long.' : '');
+  }
+  function cardTwo(d, st) {
+    const sv = solved(st), run = phase === 'run', XS = (j) => 104 + j * 24;
+    card(236);
+    tx(170, 30, 'readings, mm/s', 't');
+    [['Motor A', 100, 2.4], ['Motor B', 180, 1.4]].forEach((q) => {
+      const b = q[1];
+      ln(96, b, 306, b, 'axis');
+      tx(20, b - 22, q[0], 'tb', 'start');
+      for (let j = 0; j < 8; j++) circ(XS(j), b - q[2] * 20, 4, 'old');
+      circ(XS(8), b - 2.4 * 20, 5, 'now');
+      tx(XS(8), b - 2.4 * 20 - 11, '2.4', 't');
+    });
+    tx(XS(1), 180 - 1.4 * 20 - 11, '1.4', 'mu');
+    tx(100, 200, 'two years ago', 'mu', 'start'); tx(306, 200, 'this month', 'mu', 'end');
+    if (sv) part(run ? arr(0.2) : 1, () => tx(170, 222, 'B rose ' + (2.4 - 1.4).toFixed(1) + NB + 'mm/s this month', 'tb'));
+    REC.said = 'A card: two trend strips. Motor A reads 2.4 mm/s throughout. Motor B reads 1.4 mm/s for two years, then 2.4 mm/s this month.';
+  }
+  function cardClose(d, st) {
+    const sv = solved(st), run = phase === 'run', X = (f) => 40 + f * 0.9, b = 160, f2 = 2 * 2970 / 60, fl = 2 * LF;
+    card(214);
+    tx(100, 32, 'its spectrum', 't');
+    ln(40, b, 310, b, 'axis');
+    [0, 100, 200, 300].forEach((f) => { ln(X(f), b, X(f), b + 5, 'tick'); tx(f === 300 ? 316 : X(f), b + 18, f === 300 ? '300 Hz' : String(f), 'mu', f === 300 ? 'end' : 'middle'); });
+    box(X(f2) - 1.5, b - 56, 2, 56, 'ln'); box(X(fl) - 0.5, b - 40, 2, 40, 'ln');
+    ln(134, 112, 190, 100, 'leader');
+    box(190, 44, 120, 96, 'inset', 6);
+    tx(250, 62, 'close up', 'mu');
+    ln(200, 118, 300, 118, 'axis');
+    box(234, 76, 4, 42, 'ln'); box(262, 88, 4, 30, 'ln');
+    if (sv) part(run ? arr(0.2) : 1, () => {
+      tx(236, 134, String(f2), 't'); tx(264, 134, String(fl), 't');
+      tx(170, 198, f2 + NB + 'Hz and ' + fl + NB + 'Hz: just ' + (fl - f2) + NB + 'Hz apart', 'tb');
+    });
+    REC.said = 'A card: a spectrum from 0 to 300 Hz with two unlabelled lines almost touching near 100 Hz, and a close up showing them as two lines.' + (sv ? ' They sit at 99 and 100 Hz.' : '');
+  }
+  function cardLog(d, st) {
+    const sv = solved(st), run = phase === 'run';
+    card(200);
+    tx(170, 32, 'readings at one point', 't');
+    [['baseline, full flow', 1.2], ['usual, half flow', 0.8], ['this month, full flow', 1.6]].forEach((q, j) => {
+      const y = 70 + j * 32, cls = j === 2 ? 'tb' : 't';
+      tx(28, y, q[0], cls, 'start'); tx(312, y, q[1].toFixed(1) + NB + 'mm/s', cls, 'end');
+      ln(24, y + 12, 316, y + 12, 'rowl');
+    });
+    if (sv) part(run ? arr(0.2) : 1, () => tx(170, 176, '1.6 − 1.2 = ' + round1(1.6 - BASE).toFixed(1) + NB + 'mm/s', 'tb'));
+    REC.said = 'A card: a log at one point. Baseline at full flow, 1.2 mm/s. Usual at half flow, 0.8 mm/s. This month at full flow, 1.6 mm/s.';
+  }
+
+  // The pictures for a step now; returns what they drew, for the checks.
+  function scene(i, st, over) {
+    const d = STEPS[i];
+    REC = { texts: [], said: '', lfH: null, lfX: null, oneX: null, red: null, bracket: false };
+    const c = d.pic ? null : stateFor(i, st, over);
+    if (c && !over) curC = c;
+    G = GR.scene; G.textContent = '';
+    if (d.pic === 'spot') cardSpot(d, st);
+    else if (d.pic === 'two') cardTwo(d, st);
+    else if (d.pic === 'close') cardClose(d, st);
+    else if (d.pic === 'log') cardLog(d, st);
+    else machine(c);
+    SV.scene.setAttribute('aria-label', REC.said);
+    if (c) { drawSpec(d, st, c); drawGauge(d, c); drawTrend(d, st, c); }
+    const groups = c ? [GR.scene, GR.spec, GR.gauge, GR.trend] : [GR.scene];
+    REC.texts = [].concat.apply([], groups.map((g) => Array.from(g.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '))));
+    return REC;
+  }
+  function paint() { scene(at(), S[at()]); }
+
+  // What is happening now, cause then effect.
+  function sayFor(p) {
+    const s = +p.size, f = p.fault, n = Math.round(p.rpm);
+    if (!p.power) return n <= 0 ? 'The power is off and the motor has stopped, so every line has gone.'
+      : 'The power is off, so the magnetic pull has gone and 2×LF has dropped. 1×, 2× and the band shrink and slide left as the motor coasts down.';
+    if (n < RPM) return 'The power is on, so 2×LF is back at once. The mechanical lines grow and slide right as the motor runs up.';
+    if (f === 'none') return 'A healthy motor: 1× is the tallest line, and the rest stay small.';
+    if (s === 0) return 'At 0 % this fault adds nothing, so the lines stay as they are when healthy.';
+    return { spot: 'The heavy spot pulls once per turn, so 1× stands tall.',
+      coupling: 'The offset coupling raises 1× and 2× together' + (s >= 50 ? ', with 2× the taller.' : '.'),
+      bearing: 'The pitted race raises the bearing band of small lines.',
+      offc: 'The narrow side pulls hardest twice each supply cycle, so 2×LF grows.',
+      whirl: 'The narrow gap turns with the rotor, so its pull builds 1×.' }[f];
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p, out) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; lastDim = null; enter('stepbox'); phase = 'open'; tweenFrom = null; applyOpen(i);
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (sig() !== lastSig) { lastSig = sig(); if (d.show) startTween(); }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st), isCard = !!d.pic, dim = !!d.dim && !sv;
+    if (lastDim === true && !dim) ['scene', 'gaugefig', 'trendfig'].forEach(enter);
+    lastDim = dim;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((n, k) => { n.hidden = k !== i; });
+    WHYS.forEach((n, k) => { if (n) n.hidden = k !== i || !st.why; });
+    paint();
+    // SVG elements have no hidden property: set the attribute itself.
+    hide('scene', dim);
+    hide('key', isCard || dim);
+    hide('outs', isCard);
+    hide('specfig', isCard);
+    hide('gaugefig', isCard || dim);
+    hide('trendfig', isCard || dim);
+    el('say').hidden = isCard || dim;
+    write(el('say'), isCard || dim ? '' : sayFor(p));
+    const ctl = ctlNow();
+    ['fault', 'size', 'power'].forEach((k) => { el('c-' + k).hidden = ctl.indexOf(k) < 0; });
+    el('ctl').hidden = !ctl.length;
+    powerBtn.setLabel(p.power ? 'Cut the power' : 'Restore power');
+    replayBtn.el.hidden = !(d.show && d.demo) || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? "That's it." : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    go();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  const FULLF = ['spot', 'coupling', 'bearing', 'offc', 'whirl'];
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, over) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st, over || {}); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('Healthy, the lines stand at 1.0, 0.4, 0.4 and 0.4 mm/s, so overall = √(1 + 0.16 + 0.16 + 0.16) = 1.2 mm/s: a change of 0.0 at 1470 rev/min', () => {
+    const L = lines('none', 50, true, RPM), o = K.at({ fault: 'none', power: true, rpm: RPM });
+    return near(L.one, 1) && near(L.two, 0.4) && near(L.lf, 0.4) && near(L.band, 0.4) && near(rms(L), Math.sqrt(1.48), 1e-12) && o.overall === 1.2 && o.change === 0 && o.speed === 1470;
+  });
+  K.check('At full size a heavy spot reads 3.1 mm/s, a coupling offset 2.9, a worn bearing 2.3, an off-centre rotor 2.7 and a whirling rotor 3.1; a heavy spot reads 1.7, 2.1 and 2.6 mm/s at 25, 50 and 75 %', () =>
+    FULLF.map((f) => K.at({ fault: f, size: 100 }).overall).join() === '3.1,2.9,2.3,2.7,3.1' &&
+    [25, 50, 75].map((s) => K.at({ fault: 'spot', size: s }).overall).join() === '1.7,2.1,2.6' &&
+    near(lines('spot', 100, true, RPM).one, 3) && near(lines('offc', 100, true, RPM).lf, 2.4));
+  K.check("Cutting the power drops 2×LF and a whirling rotor's magnetic 1× at once: still at 1470 rev/min, the whirling rotor falls from 3.1 to 1.1 mm/s, and the off-centre rotor's 2×LF line is gone from the drawing", () => {
+    const a = drawn(IX('Power off'), blank(), { power: false, rpm: RPM });
+    return K.at({ fault: 'whirl', size: 100, power: false }).overall === 1.1 && K.at({ fault: 'none', power: false }).overall === 1.1 &&
+      lines('offc', 100, false, RPM).lf === 0 && a.lfH === 0;
+  });
+  K.check('Coasting to 735 rev/min, half speed, the mechanical lines stand at a quarter of their height at half their frequency; stopped with the power off, nothing shakes', () =>
+    ['none', 'spot', 'coupling', 'bearing'].every((f) => {
+      const a = lines(f, 100, false, RPM), b = lines(f, 100, false, HALF);
+      return near(b.one, a.one / 4) && near(b.two, a.two / 4) && near(b.band, a.band / 4) && near(b.f1, a.f1 / 2);
+    }) && HALF === 735 && FULLF.every((f) => rms(lines(f, 100, false, 0)) === 0));
+  K.check('At 1470 rev/min 1× sits at 1470 ÷ 60 = 24.5 Hz and 2× at 49 Hz; 2×LF stays at 2 × 50 = 100 Hz while 1× slides to half its frequency at half speed', () => {
+    const i = IX('Off centre'), a = drawn(i, blank(), {}), b = drawn(i, blank(), { rpm: HALF, power: false });
+    return near(lines('none', 0, true, RPM).f1, 24.5) && near(2 * RPM / 60, 49) && near(a.lfX, b.lfX) && near(a.lfX, 44 + 100 * 280 / 300) && near(b.oneX - 44, (a.oneX - 44) / 2);
+  });
+  K.check('For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s', () =>
+    near(BC, 2.8) && near(STEP, 0.7) && near(BASE, 1.2) && near(ALARM, 1.9) && ALARM < 3.5, { source: SRC_ISO });
+  K.check('Any step change, up or down, larger than 25 percent of the Zone B/C boundary counts as significant: 2.1 against the 1.2 baseline does, 1.9 does not, a fall to 0.4 does', () =>
+    near(STEP / BC, 0.25) && significant(2.1) && !significant(1.9) && significant(0.4) && !significant(1.6), { source: SRC_ISO });
+  K.check('Imbalance shows high amplitude at 1x and relatively low levels at the other harmonics: a heavy spot raises 1× alone', () => {
+    const a = lines('spot', 100, true, RPM), h = lines('none', 100, true, RPM);
+    return a.one > 2 * h.one && near(a.two, h.two) && near(a.lf, h.lf) && near(a.band, h.band);
+  }, { source: SRC_FFT });
+  K.check('In misalignment both 1x and 2x usually rise, but 2x dominates: from 50 % up, a coupling offset stands 2× taller than 1×', () =>
+    [50, 75, 100].every((s) => { const a = lines('coupling', s, true, RPM), h = lines('none', s, true, RPM); return a.one > h.one && a.two > h.two && a.two > a.one; }), { source: SRC_FFT });
+  K.check('Many electrical problems are detected at 2x line frequency: an off-centre rotor raises only the line at 2 × 50 = 100 Hz', () => {
+    const a = lines('offc', 100, true, RPM), h = lines('none', 100, true, RPM);
+    return a.lf > h.lf && near(a.one, h.one) && near(a.two, h.two) && near(a.band, h.band) && 2 * LF === 100;
+  }, { source: SRC_SKF });
+  K.check('Electrical vibration vanishes once power to the motor is cut, while mechanical vibration persists: for every fault the cut keeps the mechanical lines and removes the magnetic ones', () =>
+    FULLF.concat('none').every((f) => {
+      const on = lines(f, 100, true, RPM), off = lines(f, 100, false, RPM), mag = (ADD[f] || {}).mag || 0;
+      return off.lf === 0 && near(off.one, on.one - mag) && near(off.two, on.two) && near(off.band, on.band) && rms(lines(f, 100, false, HALF)) > 0;
+    }), { source: SRC_IRIS });
+  K.check("This month's dot turns red, with a bracket, only beyond 0.7 mm/s from the baseline: a 25 % heavy spot (1.7 mm/s) stays plain, a 50 % one (2.1 mm/s) is marked", () => {
+    const i = IX('Against its baseline'), a = drawn(i, blank(), { size: 25 }), b = drawn(i, blank(), { size: 50 });
+    return a.red === false && b.red === true && b.bracket === true && monthOf('spot', 25) === 1.7 && monthOf('spot', 50) === 2.1;
+  });
+  K.check('Every typed answer is worked from the rule (2 × 2 = 4, 2.1 − 1.2 = 0.9, 1470 ÷ 60 × 2 = 49, 100 − 99 = 1, 1.6 − 1.2 = 0.4); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return d.want === d.answer + ' ' + d.unit && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '4,0.9,49,1,0.4');
+  K.check('Before a typed answer is checked, nothing on screen shows it; once checked, the picture (or the change readout) does', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      if (d.hideChange) return changeHidden(i, blank()) && !changeHidden(i, solvedSt()) && mms(K.at(full(d.set)).change) === d.want.replace(' ', NB);
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.want) >= 0) && b.texts.some((t) => t.indexOf(d.want) >= 0);
+    }));
+
+  K.ready();
+</script>

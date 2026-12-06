@@ -1,0 +1,959 @@
+<!-- kind: concept -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { position: relative; }
+  .pz, .lead, .caption { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, #live > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .fig { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* The two machines: side by side on a laptop, stacked on a phone. */
+  .machines { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 10px 14px; justify-items: center; }
+  .machines svg { display: block; width: 100%; max-width: 16rem; }
+  svg .core { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; fill-rule: evenodd; }
+  svg .cu { fill: var(--k-cat2); fill-opacity: .4; stroke: var(--k-cat2); stroke-width: 1.2; }
+  svg .rotor { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  svg .rbar { fill: var(--k-muted); }
+  svg .shaft { fill: var(--k-strong); }
+  svg .tbox { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }
+  svg .stud { fill: var(--k-strong); stroke: var(--k-ink); stroke-width: 1; }
+  svg .lead { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  svg .leader { stroke: var(--k-muted); stroke-width: 1.1; }
+  svg .tank { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.6; }
+  svg .oilf { fill: var(--k-fill2); fill-opacity: .45; }
+  svg .oilline { stroke: var(--k-amber-line); stroke-width: 1.2; }
+  svg .bush { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .wring { fill: none; stroke: var(--k-warn); stroke-width: 2; }
+  svg .wfill { fill: var(--k-warn); }
+  svg .wline { fill: none; stroke: var(--k-warn); stroke-width: 2.4; stroke-linecap: round; }
+  svg .halo { fill: var(--k-warn); fill-opacity: .2; }
+  svg .dampband { fill: var(--k-warn); fill-opacity: .16; fill-rule: evenodd; }
+  svg .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  svg .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  svg .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  svg .lab { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }
+  svg .wt { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  svg .axis { fill: none; stroke: var(--k-strong); stroke-width: 1.4; }
+  svg .zero { stroke: var(--k-line); stroke-width: 1.2; }
+  svg .tline { stroke: var(--k-accent2); stroke-width: 2; stroke-linecap: round; }
+  svg .dot { fill: var(--k-accent2); }
+  svg .bar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.4; }
+  svg .bar.out { fill: var(--k-warn); fill-opacity: .22; stroke: var(--k-warn); }
+  svg .band { fill: var(--k-accent); fill-opacity: .16; }
+  svg .avg { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  svg .wgood { fill: none; stroke: var(--k-accent2); stroke-width: 2; stroke-linejoin: round; }
+  svg .wbad { fill: none; stroke: var(--k-warn); stroke-width: 2; stroke-linejoin: round; }
+  svg .vline { fill: none; stroke: var(--k-muted); stroke-width: 1.6; }
+  svg .spike { stroke: var(--k-warn); stroke-width: 2; stroke-linecap: round; }
+  svg .spec { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.6; stroke-linejoin: round; }
+  svg .card { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  svg .meter { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  svg .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .wire { fill: none; stroke: var(--k-muted); stroke-width: 3; stroke-linejoin: round; }
+  svg .sense { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-linejoin: round; }
+  svg .coil { fill: none; stroke: var(--k-cat2); stroke-width: 2.6; }
+  svg .irt { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2; }
+  svg .rowl { stroke: var(--k-line); stroke-width: 1.2; }
+  svg .liner { fill: var(--k-fill3); stroke: var(--k-accent); stroke-width: 1.2; }
+  svg .air { fill: var(--k-bg); }
+  svg .wedge { fill: var(--k-strong); }
+  svg .twin { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 4 3; }
+  /* The test tiles: lit in ink, outlined, dashed (test later), or grey. */
+  .tkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .85rem; color: var(--k-muted); }
+  .tkey span { display: inline-flex; align-items: center; gap: 6px; }
+  .tkey i { display: inline-block; width: 16px; height: 12px; border-radius: 3px; }
+  .tkey .s-lit { background: var(--k-accent2); }
+  .tkey .s-hint { background: var(--k-bg); box-shadow: inset 0 0 0 2px var(--k-accent2); }
+  .tkey .s-off { background: var(--k-sunk); box-shadow: inset 0 0 0 1px var(--k-strong); }
+  .tkey .s-wait { box-sizing: border-box; background: var(--k-bg); border: 2px dashed var(--k-strong); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 6px; }
+  .tile { padding: 8px 9px 9px; border-radius: 10px; border: 2px solid var(--k-line); background: var(--k-sunk); color: var(--k-muted);
+    transition: background-color .45s, color .45s, border-color .45s, box-shadow .45s; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .tile b { display: block; font-size: .92rem; line-height: 1.25; }
+  .tile span { display: block; font-size: .78rem; line-height: 1.3; margin-top: 3px; }
+  .tile.lit { background: var(--k-accent2); border-color: var(--k-accent2); color: var(--k-on-accent2); cursor: pointer; }
+  .tile.hint { background: var(--k-bg); border-color: var(--k-accent2); color: var(--k-ink); }
+  .tile.wait { background: var(--k-bg); border-style: dashed; border-color: var(--k-strong); color: var(--k-ink); }
+  .tile.open { box-shadow: 0 0 0 3px var(--k-accent); }
+  .tile:focus-visible { outline: 3px solid var(--k-accent); outline-offset: 2px; }
+  .tray { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 6px; }
+  .tray .k-btn { min-height: 44px; white-space: normal; text-align: left; justify-content: flex-start; touch-action: none; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .tray .k-btn[aria-pressed="true"] { border-color: var(--k-warn); box-shadow: inset 0 0 0 1.5px var(--k-warn); }
+  .ghost { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; padding: 8px 12px; border-radius: 10px; background: var(--k-panel);
+    border: 2px solid var(--k-warn); font-weight: 700; font-size: .9rem; max-width: 9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter, #live.enter, #cardfig.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing #live.enter, html.k-testing #cardfig.enter { animation: none; }
+  html.k-testing .tile { transition: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, #live.enter, #cardfig.enter { animation: none; } .tile { transition: none; } }
+</style>
+
+<p class="lead">A warm-up question first. Then a motor and an oil-filled transformer, drawn open, with a tray of defects and a row of seven test tiles.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="texts"></div>
+    <svg class="fig" id="cardfig" viewBox="0 0 340 200" width="100%" role="img" aria-label=""><g id="cardg"></g></svg>
+    <div id="live">
+      <div class="machines" id="machines">
+        <svg id="motorfig" viewBox="0 0 220 184" width="100%" role="img" aria-label=""><g id="motorg"></g></svg>
+        <svg id="xfmrfig" viewBox="0 0 220 184" width="100%" role="img" aria-label=""><g id="xfmrg"></g></svg>
+      </div>
+      <div class="tray" id="tray"></div>
+      <div class="tkey" id="tkey" aria-hidden="true"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="k-readouts" id="outs"></div>
+      <svg class="fig" id="tracefig" viewBox="0 0 340 184" width="100%" role="img" aria-label=""><g id="traceg"></g></svg>
+    </div>
+    <p class="say" id="say"></p>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+<div id="c-hidden" hidden></div>
+
+<p class="caption">The traces are sketches with no scale, except the resistances, which are example readings.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const hide = (id, h) => { el(id).toggleAttribute('hidden', !!h); };
+  const near = (a, b, tol) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const fix = (v, d) => +(+v).toFixed(d);
+  const fmtN = (v) => { const r = Math.round(v * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
+  const ohm = (v) => (+v).toFixed(3) + NB + 'Ω';
+  // The lesson's own sources, for the checks that restate them.
+  const SRC_PE = 'https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors';
+  const SRC_MG = 'https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing';
+
+  // ---------- the rule (pure) ----------
+  // Each test measures along one path, and sees only the defects on it. A tile is lit (it sees
+  // the defect), outlined (it may hint at it), dashed (it can see it, but must wait for another test)
+  // or grey (the defect is off its path), with one line why.
+  const TESTS = [
+    { id: 'ir', name: 'IR and PI' }, { id: 'wr', name: 'Winding resistance' }, { id: 'surge', name: 'Surge' },
+    { id: 'pd', name: 'Partial discharge' }, { id: 'mcsa', name: 'Motor current' }, { id: 'thermal', name: 'Thermal' }, { id: 'oil', name: 'Oil gas' },
+  ];
+  const DEFECTS = [
+    { id: 'joint', name: 'Loose lead joint', at: 'motor', main: 'wr' },
+    { id: 'turn', name: 'Turn-to-turn short', at: 'motor', main: 'surge' },
+    { id: 'void', name: 'Void in slot insulation', at: 'motor', main: 'pd' },
+    { id: 'damp', name: 'Damp winding', at: 'motor', main: 'ir' },
+    { id: 'bar', name: 'Broken rotor bar', at: 'motor', main: 'mcsa' },
+    { id: 'oil', name: 'Hot spot in the oil', at: 'xfmr', main: 'oil' },
+  ];
+  const LIT = 'lit', HINT = 'hint', WAIT = 'wait', OFF = 'off';
+  const NOOIL = [OFF, 'No oil in this motor'], ROTOR = [OFF, 'The fault is in the rotor'], NOVOID = [OFF, 'No void to spark across'];
+  const LOOKS = {
+    damp: { ir: [LIT, 'Damp lowers the resistance to earth'], wr: [OFF, 'The copper is untouched'], surge: [WAIT, 'Not until IR and PI pass'], pd: NOVOID,
+      mcsa: [OFF, 'The running current is unchanged'], thermal: [OFF, 'No hot spot to see'], oil: NOOIL },
+    joint: { ir: [OFF, 'The insulation to earth is sound'], wr: [LIT, 'One phase reads high'], surge: [OFF, 'No short between turns'], pd: NOVOID,
+      mcsa: [HINT, 'May unbalance the currents a little'], thermal: [LIT, 'The joint runs hot under load'], oil: NOOIL },
+    turn: { ir: [OFF, 'All the turns sit at one voltage'], wr: [HINT, 'One turn among many moves it a little'], surge: [LIT, 'That phase rings faster'], pd: NOVOID,
+      mcsa: [HINT, 'May flag a stator fault'], thermal: [OFF, 'No heat to see yet'], oil: NOOIL },
+    void: { ir: [OFF, 'Sound insulation still blocks leakage'], wr: [OFF, 'The copper is untouched'], surge: [OFF, 'No short between turns'], pd: [LIT, 'Sparks jump across the void'],
+      mcsa: [OFF, 'The running current is unchanged'], thermal: [OFF, 'No heat to see'], oil: NOOIL },
+    bar: { ir: ROTOR, wr: ROTOR, surge: ROTOR, pd: ROTOR, mcsa: [LIT, 'Sidebands either side of 50' + NB + 'Hz'], thermal: [OFF, 'No hot spot in view'], oil: NOOIL },
+    oil: { ir: [OFF, 'Oil reads a PI near 1 anyway'], wr: [OFF, 'The copper reads as before'], surge: [OFF, 'No short between turns'], pd: [OFF, 'A hot spot makes no sparks'],
+      mcsa: [OFF, 'Motors only'], thermal: [OFF, 'The hot spot is under the oil'], oil: [LIT, 'Heat breaks oil into gases'] },
+    none: {},
+  };
+  TESTS.forEach((t) => { LOOKS.none[t.id] = [OFF, 'No defect in yet']; });
+  const lookOf = (def, t) => (LOOKS[def] || LOOKS.none)[t] || [OFF, ''];
+  const openOf = (def, tr) => (lookOf(def, tr)[0] === LIT ? tr : null);
+  const seenOf = (def) => TESTS.filter((t) => lookOf(def, t.id)[0] === LIT).length;
+  const MAIN = {}; DEFECTS.forEach((x) => { MAIN[x.id] = x.main; });
+  const placeOf = (def) => { const x = DEFECTS.find((q) => q.id === def); return x ? x.at : ''; };
+  // Winding resistance balance: worst phase off average = largest gap ÷ average × 100.
+  const BARS_A = [1.2, 1.204, 1.26], BARS_B = [1.2, 1.212, 1.236], BARS_C = [0.4, 0.402, 0.41];
+  const avgOf = (b) => b.reduce((s, v) => s + v, 0) / b.length;
+  const gapOf = (b) => { const a = avgOf(b); return Math.max(...b.map((v) => Math.abs(v - a))); };
+  const worstOf = (b) => 100 * gapOf(b) / avgOf(b);
+  const twoWire = (rw, rl) => rw + 2 * rl;
+  // Motor current: a broken bar puts sidebands 2 × s × f either side of the supply frequency.
+  const F = 50, SLIP = 0.02, sbOff = (s) => 2 * s * F;
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const NONE = { defect: 'none', trace: 'none' };
+  const STEPS = [
+    { kind: 'typed', name: 'Two-wire', card: 'wire', ans: 'wire', alabel: 'The meter reads', unit: 'Ω', answer: fix(twoWire(1.2, 0.05), 3), decimals: 3, want: '1.300 Ω',
+      slips: [{ value: 1.25, hint: 'Both leads carry the current, so both add.' }, { value: 1.2, hint: 'That is the winding alone. Two-wire, the leads add to it.' }],
+      task: 'Start with a low resistance. A motor phase is 1.200 Ω. You measure it two-wire, through two leads of 0.05 Ω each. What does the meter read?',
+      hint: "Add up everything the meter's current runs through.",
+      why: "The meter's current runs through both leads and the winding, so it reads all three. 1.200 + 0.05 + 0.05 = 1.300 Ω. The leads add more than 8 % here. Real leads and clip contacts add an unknown amount. It changes each time you reconnect, and it is bigger than the gaps you are hunting. Four wires keep them out. Two carry the current. Two sense the voltage right at the winding." },
+    { show: true, name: 'Two machines', set: { defect: 'damp', trace: 'ir' }, demo: { from: NONE, at: [[0.8, { defect: 'damp', trace: 'ir' }]] }, dur: 3.8,
+      text: "Here a motor and an oil-filled transformer are drawn open. Below sit a tray of defects and seven test tiles. A damp winding is in the motor. The IR and PI tile lights, because damp lowers the insulation's resistance to earth. The Surge tile waits for IR and PI to pass. Each test measures along one path through the machine. It sees faults on that path. A fault off its path can slip past it. Tap any defect to try it, or a lit tile to see its trace.",
+      readText: "Here a motor and an oil-filled transformer are drawn open. Below sit a tray of defects and seven test tiles. A damp winding is in the motor. The IR and PI tile lights, because damp lowers the insulation's resistance to earth. The Surge tile waits for IR and PI to pass. Each test measures along one path through the machine. It sees faults on that path. A fault off its path can slip past it. Each defect can be tried in turn, and each lit tile has its own trace." },
+    { show: true, name: 'Loose joint', set: { defect: 'joint', trace: 'wr' }, demo: { from: NONE, at: [[0.8, { defect: 'joint', trace: 'wr' }]] }, dur: 3.8,
+      text: "Now a lead joint works loose. *Winding resistance balance* compares the phases, each measured four-wire. The joint adds resistance to one phase. The phases read 1.200, 1.204 and 1.260 Ω, so the worst sits 3.2 % above their average of 1.221 Ω. A common limit is 2 % for random windings and 1 % for form-wound coils. Random windings are round wire laid in loosely, as in most low-voltage motors. Form-wound coils are shaped before fitting, as in large, higher-voltage machines. Under load, a camera sees the joint's heat too." },
+    { kind: 'typed', name: 'Random-wound', set: { defect: 'joint', trace: 'wr' }, bars: BARS_B, hideWorst: true, hideBand: 'always',
+      ans: 'rand', alabel: 'Worst phase off average', unit: '%', answer: fix(worstOf(BARS_B), 1), decimals: 1, want: '1.6 %',
+      slips: [{ value: 3, hint: 'Measure from the average, not from the lowest phase.' }, { value: 0.02, hint: 'That is the gap in ohms. Divide it by the average.' },
+        { value: 1.3, hint: 'That is the low phase. The high one sits further out.' }],
+      task: "A random-wound motor's phases read 1.200, 1.212 and 1.236 Ω. Their average is 1.216 Ω. How far from the average is the worst phase, in %, to one decimal place?",
+      hint: 'Find the biggest gap from the average, then divide it by the average.',
+      why: 'The worst phase is 1.236 − 1.216 = 0.020 Ω above the average. 0.020 ÷ 1.216 = 0.0164, or 1.6 %.' },
+    { kind: 'pick', name: 'Inside the limit', set: { defect: 'joint', trace: 'wr' }, bars: BARS_B, hideBand: 'unsolved',
+      task: 'The worst phase sits 1.6 % from the average. What do you make of it?',
+      opts: ['It fails, because 1.6 % is more than 1 %', 'It is inside the 2 % limit for a random winding', 'Correct each phase to 40 °C before comparing'],
+      want: 'It is inside the 2 % limit for a random winding',
+      hint: 'Which limit applies to a random winding?',
+      hints: { 'It fails, because 1.6 % is more than 1 %': '1 % is the limit for form-wound coils. This one is random-wound.',
+        'Correct each phase to 40 °C before comparing': 'All three phases sit at nearly one temperature. Correction would scale them all alike.' },
+      why: 'A random winding may sit up to 2 % from the average, and 1.6 % is inside that. The same spread on form-wound coils, with their 1 % limit, would fail.' },
+    { show: true, name: 'Turn short', set: { defect: 'turn', trace: 'surge' }, demo: { from: NONE, at: [[0.8, { defect: 'turn', trace: 'surge' }]] }, dur: 4.2,
+      text: "Now two turns short together. The IR and PI tile stays grey. An insulation test drives DC from the copper to the frame. All the turns are joined through the copper, so they sit at one voltage. The insulation between them has no voltage across it. A surge tester sends a short, steep pulse instead. The winding's inductance shares its voltage across the turns. A shorted turn makes its phase ring faster. Set beside a good phase's trace, the two traces part. That is a *surge comparison*." },
+    { kind: 'pick', name: 'Sound to earth', card: 'ir', toLive: true, after: { defect: 'turn', trace: 'surge' },
+      task: 'A 440 V pump motor reads 2 GΩ to earth with a PI of 3. A colleague says the winding is sound. What can you say?',
+      opts: ['It is sound, since IR and PI rule out every winding fault', 'It is suspect, since a PI of 3 is too high', 'Its insulation to earth is good, but a turn short could still hide'],
+      want: 'Its insulation to earth is good, but a turn short could still hide',
+      hint: 'Think about which path IR and PI test.',
+      hints: { 'It is sound, since IR and PI rule out every winding fault': 'IR tests from copper to earth. What sits between the turns?',
+        'It is suspect, since a PI of 3 is too high': 'A PI of 2.0 or more points to good insulation.' },
+      why: 'IR and PI test the path from copper to earth. All the turns sit at one voltage on that test, so a short between them passes. A surge comparison stresses the turns.' },
+    { kind: 'pick', name: 'Test order', set: { defect: 'damp', trace: 'ir' }, hideLine: 'surge',
+      task: 'A motor has been laid up in a damp space, and you also suspect a turn short. In what order do you test?',
+      opts: ['Surge first, because it finds the turn short', 'Insulation resistance and PI first, then surge', 'Surge alone, since IR cannot see turn shorts'],
+      want: 'Insulation resistance and PI first, then surge',
+      hint: 'Which test must the winding pass first?',
+      hints: { 'Surge first, because it finds the turn short': 'Surge comes only after the winding passes IR, and PI where it applies.',
+        'Surge alone, since IR cannot see turn shorts': 'IR cannot see a turn short. The winding still has to pass it first.' },
+      why: 'A surge test comes only after an acceptable IR, and PI where it applies. With the insulation to earth proved first, the surge result reads as a test of the turns.' },
+    { show: true, name: 'Void', set: { defect: 'void', trace: 'pd' }, demo: { from: NONE, at: [[0.8, { defect: 'void', trace: 'pd' }]] }, dur: 4.2,
+      text: 'Now a small void sits in the slot insulation. The gas in it breaks down more easily than the solid around it. Small sparks jump across it where the field is stronger than the gas can stand. That is *partial discharge*. The trace shows them as spikes as the voltage climbs to each peak. Each spark erodes the insulation a little. IR and PI stay grey, because the sound insulation round the void still blocks leakage to earth. This matters mainly in machines of a few kilovolts and up.' },
+    { kind: 'pick', name: 'Void test', card: 'slot',
+      task: 'A high-voltage motor has a small void in its slot insulation. Which test is built to find it?',
+      opts: ['Insulation resistance', 'Winding resistance balance', 'Partial discharge'],
+      want: 'Partial discharge',
+      hint: 'Ask which test picks up sparks.',
+      hints: { 'Insulation resistance': 'The sound insulation round the void still blocks the leakage to earth.',
+        'Winding resistance balance': 'The copper is untouched. Only the insulation has a flaw.' },
+      why: 'A void leaves the copper and the leakage path to earth almost as they were. Its sparks give it away, and a partial discharge test picks them up.' },
+    { show: true, name: 'Hot spot', set: { defect: 'oil', trace: 'oil' }, demo: { from: NONE, at: [[0.8, { defect: 'oil', trace: 'oil' }]] }, dur: 4.2,
+      text: 'Now a hot spot forms inside an oil-filled transformer. Heat breaks a little of the oil and paper down into gases. The gases dissolve in the oil. A sample of the oil shows how much of each gas there is. That is *dissolved gas analysis*. Some gas comes from normal ageing. So the trend tells you more than one sample. Here the gas rose gently for four years, then steeply. The fault shows in that change of pace.' },
+    { kind: 'pick', name: 'Gas trend', set: { defect: 'oil', trace: 'oil' }, twoOnly: true,
+      task: 'Two yearly oil samples from one transformer both show some gas. Which of these helps decide whether to worry?',
+      opts: ['Any gas at all, since gas means a fault', 'How fast the gas is building, against normal ageing', 'The PI, since it should read 2.0 or more'],
+      want: 'How fast the gas is building, against normal ageing',
+      hint: 'Some gas is normal. What would tell a fault apart?',
+      hints: { 'Any gas at all, since gas means a fault': 'Some gas comes from normal ageing of the insulation.',
+        'The PI, since it should read 2.0 or more': 'An oil-filled transformer reads a PI near 1 anyway. It says nothing about the gas.' },
+      why: "Normal ageing makes some gas, and a fault makes it faster. So you compare the rate with the transformer's own history." },
+    { kind: 'pick', name: 'Still hiding', card: 'three', toLive: true, after: { defect: 'bar', trace: 'mcsa' },
+      task: 'A motor passes IR and PI, its phases sit within 0.5 % of the average, and its surge traces sit together. Which fault could it still have?',
+      opts: ['A turn-to-turn short', 'A broken rotor bar', 'A loose lead joint'],
+      want: 'A broken rotor bar',
+      hint: 'Ask which part of the motor those three tests look at.',
+      hints: { 'A turn-to-turn short': 'The surge traces would part.', 'A loose lead joint': 'One phase would read high on winding resistance.' },
+      why: 'All three tests look at the stator. A broken bar is in the rotor. Motor current analysis can find it from the starter, with the motor loaded.' },
+    { kind: 'typed', name: 'Form-wound', set: { defect: 'joint', trace: 'wr' }, bars: BARS_C, band: 1, hideWorst: true,
+      ans: 'form', alabel: 'Worst phase off average', unit: '%', answer: fix(worstOf(BARS_C), 1), decimals: 1, want: '1.5 %',
+      slips: [{ value: 2.5, hint: 'Measure from the average, not from the lowest phase.' }, { value: 0.006, hint: 'That is the gap in ohms. Divide it by the average.' },
+        { value: 1, hint: 'That is the low phase. The high one sits further out.' }],
+      task: "A form-wound motor's phases read 0.400, 0.402 and 0.410 Ω. Their average is 0.404 Ω. How far from the average is the worst phase, in %, to one decimal place?",
+      hint: 'Find the biggest gap from the average, then divide it by the average.',
+      why: '0.410 − 0.404 = 0.006 Ω. 0.006 ÷ 0.404 = 0.0149, or 1.5 %. That is outside the 1 % limit for form-wound coils. So look for a high-resistance joint in that phase or its leads.' },
+  ];
+  // The read-through: a SHOW step reads its own words; a DO step its question. Each still is the
+  // state its picture ends on.
+  STEPS.forEach((d) => { d.read = d.show ? (d.readText || d.text).replace(/\*/g, '') : d.task; if (d.set && !d.card) d.still = Object.assign({}, d.set); });
+  const FINISH = 'Each test sees the faults on its own path. A pass clears only that path, so match the test to the fault you are hunting.';
+  const PICK = 'Tap one of the answers.';
+  const barsOf = (d) => d.bars || BARS_A;
+  const bandOf = (d) => d.band || 2;
+  const stepOf = (v) => K.clamp(Math.round(+v || 0), 0, STEPS.length - 1);
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (Ω|%|Hz|GΩ|V|°C)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }
+      const re = /\*([^*]+)\*/g;
+      let from = 0, mm;
+      while ((mm = re.exec(seg))) {
+        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));
+        node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+        from = mm.index + mm[0].length;
+      }
+      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));
+    });
+  }
+  const TASKS = STEPS.map((d) => { const n = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(n, d.show ? d.text : d.task); el('texts').appendChild(n); return n; });
+  const WHYS = STEPS.map((d) => { if (d.show) return null; const n = K.el('div', { class: 'note why' }); write(n, d.why); el('whys').appendChild(n); return n; });
+
+  // ---------- each step's state ----------
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '', moved: false });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastLive = null, lastDef = 'none', lastTr = 'none';
+  let clock = 0, motionEnd = 0, defSince = -1e9, trSince = -1e9, solvedAt = -1e9, sched = [], schedK = 0, schedT0 = 0, FULL = false, REC = null;
+  const figs = (d, st) => { const card = !!d.card && !(d.toLive && solved(st)); return { card, live: !card }; };
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  // Which defect is in and which trace is open are set by the tray and the tiles, never by hand.
+  const defCtl = K.choice({ id: 'defect', label: 'Defect', value: 'none', into: '#c-hidden',
+    options: [{ value: 'none', label: 'None' }].concat(DEFECTS.map((x) => ({ value: x.id, label: x.name }))) });
+  const trCtl = K.choice({ id: 'trace', label: 'Trace', value: 'none', into: '#c-hidden',
+    options: [{ value: 'none', label: 'None' }].concat(TESTS.map((t) => ({ value: t.id, label: t.name }))) });
+  function applySet(o) { if (o && 'defect' in o) defCtl.set(o.defect, true); if (o && 'trace' in o) trCtl.set(o.trace, true); }
+
+  K.model((p) => {
+    const d = STEPS[stepOf(p.step)];
+    return { seen: seenOf(p.defect), worst: openOf(p.defect, p.trace) === 'wr' ? worstOf(barsOf(d)) : '–' };
+  });
+  // Worst phase off average reads "?" on a puzzle that asks for it, until it is checked.
+  const worstTxt = (i, st, v) => (STEPS[i].hideWorst && !solved(st) ? '?' : typeof v === 'number' ? K.fmt(v, { decimals: 1 }) + NB + '%' : '–');
+  K.readout({ id: 'seen', label: 'Tests that see it', decimals: 0, fmt: (v) => (typeof v === 'number' ? K.fmt(v, { decimals: 0 }) + ' of 7' : '–'), into: '#outs' });
+  K.readout({ id: 'worst', label: 'Worst phase off average', decimals: 1, fmt: (v) => worstTxt(at(), S[at()], v), into: '#outs' });
+
+  // The key and the seven test tiles. A lit tile opens its trace when tapped.
+  [['s-lit', 'sees it'], ['s-hint', 'may hint at it'], ['s-wait', 'test later'], ['s-off', 'off its path']].forEach((q) => el('tkey').appendChild(K.el('span', null, K.el('i', { class: q[0] }), q[1])));
+  const TILE = {};
+  TESTS.forEach((t) => {
+    const line = K.el('span', null, '');
+    const n = K.el('div', { class: 'tile off', 'data-test': t.id }, K.el('b', null, t.name), line);
+    n.addEventListener('click', () => tileTap(t.id));
+    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tileTap(t.id); } });
+    el('tiles').appendChild(n);
+    TILE[t.id] = { n, line };
+  });
+  function tileTap(id) {
+    const i = at();
+    if (finished || !figs(STEPS[i], S[i]).live) return;
+    const p = K.params();
+    if (lookOf(p.defect, id)[0] !== LIT || p.trace === id) return;
+    trCtl.set(id, true);
+    K.refresh();
+  }
+  // A puzzle that asks about a tile hides that tile's look and line until it is checked.
+  function paintTiles(p, d, st) {
+    const open = openOf(p.defect, p.trace);
+    TESTS.forEach((t) => {
+      const masked = !!d && d.hideLine === t.id && !solved(st);
+      const lk = masked ? [OFF, '?'] : lookOf(p.defect, t.id), x = TILE[t.id], cls = 'tile ' + lk[0] + (open === t.id ? ' open' : '');
+      if (x.n.className !== cls) x.n.className = cls;
+      if (x.line.textContent !== lk[1]) x.line.textContent = lk[1];
+      if (lk[0] === LIT) { x.n.setAttribute('role', 'button'); x.n.tabIndex = 0; x.n.setAttribute('aria-pressed', open === t.id ? 'true' : 'false'); }
+      else { x.n.removeAttribute('role'); x.n.removeAttribute('tabindex'); x.n.removeAttribute('aria-pressed'); }
+    });
+  }
+
+  // The tray: tap a defect, or drag it onto the machines. One defect is in at a time.
+  const trayOn = () => !finished && !!STEPS[at()].show;
+  function put(id) {
+    if (!trayOn()) return;
+    // A tap ends the demonstration: what he puts in stays in.
+    sched = []; schedK = 0;
+    defCtl.set(id, true); trCtl.set(MAIN[id], true);
+    const i = at();
+    S[i].moved = id !== ((STEPS[i].set || NONE).defect);
+    K.refresh();
+  }
+  const CHIPS = {};
+  const ghost = K.el('div', { class: 'ghost', 'aria-hidden': 'true' });
+  ghost.hidden = true; el('pz').appendChild(ghost);
+  let drag = null;
+  DEFECTS.forEach((x) => {
+    const b = K.button({ label: x.name, secondary: true, into: '#tray', press: () => put(x.id) });
+    b.el.addEventListener('pointerdown', (e) => { if (trayOn()) drag = { id: x.id, name: x.name, x: e.clientX, y: e.clientY, moved: false, pid: e.pointerId }; });
+    CHIPS[x.id] = b;
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 10) return;
+    drag.moved = true;
+    const r = el('pz').getBoundingClientRect();
+    ghost.textContent = drag.name; ghost.hidden = false;
+    const gx = K.clamp(e.clientX - r.left - 40, 0, Math.max(0, r.width - 150)), gy = e.clientY - r.top - 24;
+    ghost.style.transform = 'translate(' + Math.round(gx) + 'px,' + Math.round(gy) + 'px)';
+  });
+  document.addEventListener('pointerup', (e) => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const g = drag; drag = null; ghost.hidden = true;
+    if (!g.moved) return;
+    const m = el('machines').getBoundingClientRect();
+    if (e.clientX >= m.left && e.clientX <= m.right && e.clientY >= m.top && e.clientY <= m.bottom) put(g.id);
+  });
+  document.addEventListener('pointercancel', () => { drag = null; ghost.hidden = true; });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+    K.refresh();
+  } }));
+  // A solved puzzle plays what follows from it: a defect dropped in, a redrawn circuit, a longer trend.
+  function onSolve(i) {
+    if (at() !== i) return;
+    const d = STEPS[i];
+    solvedAt = clock; motionEnd = Math.max(motionEnd, clock + 2.6);
+    if (d.after) {
+      if (quiet()) applySet(d.after);
+      else { sched = [[0.35, d.after]]; schedK = 0; schedT0 = clock; motionEnd = Math.max(motionEnd, clock + 3.6); }
+    }
+  }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; onSolve(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); onSolve(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; K.refresh(); return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    else onSolve(i);
+    K.refresh();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && (st.tries === 0 || d.kind === 'typed'))) return;
+    st.why = !st.why;
+    K.refresh();
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || !d.demo || finished || quiet()) return;
+    reopen(i);
+    startDemo(d);
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; K.refresh(); return; }
+    stepper.set(Math.max(0, at() - 1), true);
+    K.refresh();
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+    K.refresh();
+  } });
+
+  // What a screen opens with: its own settings (a solved puzzle keeps what followed from it), or
+  // where its demonstration starts.
+  function openState(i) {
+    const d = STEPS[i];
+    return Object.assign({}, NONE, d.set || {}, !d.show && solved(S[i]) && d.after ? d.after : {});
+  }
+  function reopen(i) {
+    const d = STEPS[i], s = openState(i);
+    S[i].moved = false;
+    applySet(d.show && d.demo && !quiet() ? Object.assign({}, s, d.demo.from) : s);
+    lastDef = defCtl.get(); lastTr = trCtl.get();
+    clock = 0; motionEnd = 0; defSince = -1e9; trSince = -1e9; solvedAt = -1e9; sched = []; schedK = 0; schedT0 = 0;
+  }
+
+  // ---------- motion ----------
+  // One animation plays each demonstration, drops each defect into its place and draws each trace.
+  // With reduced motion (and while the self-test looks) everything opens finished and still.
+  function startDemo(d) { sched = d.demo.at.slice(); schedK = 0; schedT0 = clock; motionEnd = clock + d.dur; go(); }
+  const settled = () => FULL || quiet() || clock >= motionEnd;
+  const arr = (t0, dur) => (settled() ? 1 : K.ease(K.clamp((clock - t0) / (dur || 0.6), 0, 1)));
+  const lin = (t0, dur) => (settled() ? 1 : K.clamp((clock - t0) / dur, 0, 1));
+  const anim = K.anim({ button: false, label: 'The test bench', step: (dt) => {
+    if (finished || quiet()) { clock = Math.max(clock, motionEnd); return false; }
+    dt = Math.min(Math.max(dt || 0, 0), 0.1);
+    clock += dt;
+    let fresh = false;
+    while (schedK < sched.length && clock - schedT0 >= sched[schedK][0]) { applySet(sched[schedK][1]); schedK += 1; fresh = true; }
+    if (fresh) K.refresh(); else paint();
+    return clock < motionEnd || schedK < sched.length;
+  } });
+  function go() { if (!quiet() && !finished && (clock < motionEnd || schedK < sched.length) && !anim.playing()) anim.play(); }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || anim.playing()) return;
+    while (schedK < sched.length) { applySet(sched[schedK][1]); schedK += 1; }
+    clock = Math.max(clock, motionEnd);
+    K.refresh();
+  });
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const SV = { card: el('cardfig'), motor: el('motorfig'), xfmr: el('xfmrfig'), trace: el('tracefig') };
+  const GR = { card: el('cardg'), motor: el('motorg'), xfmr: el('xfmrg'), trace: el('traceg') };
+  let G = null;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const add = (n) => G.appendChild(n);
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r: r1(r) }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  function part(a, draw, rise) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, Math.min(1, a), rise == null ? 6 : rise); const keep = G; G = g; draw(); G = keep; }
+  const ring = (cx, cy, R, r) => ['M', cx - R, cy, 'a', R, R, 0, 1, 0, 2 * R, 0, 'a', R, R, 0, 1, 0, -2 * R, 0, 'Z', 'M', cx - r, cy, 'a', r, r, 0, 1, 0, 2 * r, 0, 'a', r, r, 0, 1, 0, -2 * r, 0, 'Z'].join(' ');
+
+  // The motor, drawn open: the stator's core with the winding in its slots, the leads to the
+  // terminal box, and the cage rotor inside.
+  const MX = 82, MY = 116;
+  const pol = (r, deg) => { const a = deg * Math.PI / 180; return [MX + r * Math.cos(a), MY + r * Math.sin(a)]; };
+  const MARK = {
+    joint: () => { circ(146, 29, 7.5, 'wring'); ln(146, 33, 146, 38, 'wline'); tx(166, 24, 'loose', 'wt', 'start'); tx(166, 38, 'joint', 'wt', 'start'); ln(164, 30, 155, 29, 'leader'); },
+    turn: () => { const c = pol(42.5, 0); circ(c[0], c[1], 9, 'wring'); ln(c[0] - 4, c[1] - 3, c[0] + 4, c[1] + 3, 'wline'); tx(150, 120, 'turn short', 'wt', 'start'); ln(147, 117, c[0] + 10, c[1], 'leader'); },
+    void: () => { const c = pol(42.5, -30); circ(c[0], c[1], 9, 'wring'); circ(c[0] + 2.2, c[1] + 3.8, 2.6, 'wfill'); tx(150, 92, 'void', 'wt', 'start'); ln(147, 89, c[0] + 8, c[1] - 3, 'leader'); },
+    damp: () => {
+      pth(ring(MX, MY, 49, 36), 'dampband');
+      [-60, 0, 60, 120, 180, 240].forEach((a) => { const q = pol(42, a); pth('M' + r1(q[0]) + ' ' + r1(q[1] - 4.5) + 'q3.4 4.4 0 6.6q-3.4-2.2 0-6.6z', 'wfill'); });
+      const q = pol(42, -60); tx(150, 76, 'damp', 'wt', 'start'); ln(147, 73, q[0] + 5, q[1] - 1, 'leader');
+    },
+    bar: () => { const q = pol(26.5, 67.5); circ(q[0], q[1], 3.4, 'wfill'); circ(q[0], q[1], 7.5, 'wring'); tx(150, 178, 'broken bar', 'wt', 'start'); ln(147, 174, q[0] + 6, q[1] + 5, 'leader'); },
+  };
+  const SAYS = { joint: 'A loose joint sits on the W lead in the terminal box.', turn: 'A turn-to-turn short joins two turns in a slot.', void: 'A void sits in a slot wall.',
+    damp: 'Damp spreads across the winding.', bar: 'A broken bar sits in the cage.', oil: 'A hot spot sits in the winding, under the oil.' };
+  function drawMotor(def) {
+    G = GR.motor; G.textContent = '';
+    tx(8, 16, 'motor', 'lab', 'start');
+    box(98, 6, 62, 34, 'tbox', 4);
+    [['U', 112], ['V', 129], ['W', 146]].forEach((q) => { tx(q[1], 19, q[0], 'mu'); circ(q[1], 29, 3.5, 'stud'); });
+    tx(94, 36, 'terminal box', 'mu', 'end');
+    pth(ring(MX, MY, 56, 36), 'core');
+    for (let k = 0; k < 12; k++) add(K.svg('rect', { class: 'cu', x: MX + 37, y: MY - 3.5, width: 11, height: 7, rx: 1.5, transform: 'rotate(' + (-90 + 30 * k) + ' ' + MX + ' ' + MY + ')' }));
+    pth('M112 32V44L90 61', 'lead'); pth('M129 32V47L100 63', 'lead'); pth('M146 32V50L110 68', 'lead');
+    circ(MX, MY, 32, 'rotor');
+    for (let k = 0; k < 16; k++) { const q = pol(26.5, 22.5 * k); circ(q[0], q[1], 2.4, 'rbar'); }
+    circ(MX, MY, 6, 'shaft');
+    tx(150, 136, 'winding', 't', 'start'); ln(147, 132, 127, 139, 'leader');
+    tx(150, 158, 'cage rotor', 't', 'start'); ln(147, 154, 107, 141, 'leader');
+    const on = placeOf(def) === 'motor';
+    REC.motor = on ? def : '';
+    if (on) part(arr(defSince, 0.6), MARK[def], -10);
+    SV.motor.setAttribute('aria-label', 'A motor drawn open: its winding sits in the stator slots, with leads to a terminal box, and a cage rotor inside. ' + (on ? SAYS[def] : 'No defect is in it.'));
+  }
+  // The transformer, drawn open: its core and windings in a tank of oil.
+  function drawXfmr(def) {
+    G = GR.xfmr; G.textContent = '';
+    tx(8, 16, 'oil-filled transformer', 'lab', 'start');
+    box(40, 24, 8, 14, 'bush', 2); box(108, 24, 8, 14, 'bush', 2);
+    box(8, 38, 142, 138, 'tank', 6);
+    box(11, 52, 136, 121, 'oilf', 3);
+    ln(11, 52, 147, 52, 'oilline');
+    pth('M34 66H124V162H34Z M56 84V144H102V84Z', 'core');
+    box(26, 88, 38, 52, 'cu', 3); box(94, 88, 38, 52, 'cu', 3);
+    ln(44, 38, 44, 88, 'lead'); ln(112, 38, 112, 88, 'lead');
+    tx(156, 70, 'oil', 't', 'start'); ln(154, 66, 140, 62, 'leader');
+    tx(156, 118, 'winding', 't', 'start'); ln(154, 114, 134, 114, 'leader');
+    tx(156, 160, 'core', 't', 'start'); ln(154, 156, 127, 154, 'leader');
+    const on = placeOf(def) === 'xfmr';
+    REC.xfmr = on ? def : '';
+    if (on) part(arr(defSince, 0.6), () => { circ(113, 104, 11, 'halo'); circ(113, 104, 4.5, 'wfill'); tx(156, 94, 'hot spot', 'wt', 'start'); ln(154, 91, 125, 101, 'leader'); }, -10);
+    SV.xfmr.setAttribute('aria-label', 'An oil-filled transformer drawn open: its core and windings sit in a tank of oil. ' + (on ? SAYS[def] : 'No defect is in it.'));
+  }
+
+  // ---------- the traces ----------
+  const header = (title, sub) => { tx(8, 16, title, 'lab', 'start'); if (sub) tx(8, 33, sub, 'mu', 'start'); };
+  const TXS = [76, 132, 188, 244, 300], IR_V = [0.9, 0.78, 0.64, 0.48, 0.3], GAS_V = [0.16, 0.22, 0.28, 0.34, 0.78];
+  // A yearly trend: each sample arrives in turn, and the line grows to it.
+  function trend(vals, aOf, ylab, xlab) {
+    ln(44, 46, 44, 150, 'axis'); ln(44, 150, 320, 150, 'axis');
+    tx(52, 52, ylab, 'mu', 'start'); tx(170, 172, xlab, 'mu'); tx(300, 172, 'now', 'mu');
+    const P = vals.map((v, k) => [TXS[k], 150 - v * 96]);
+    P.forEach((q, k) => {
+      const a = aOf(k);
+      if (k > 0) { const s = Math.min(aOf(k - 1), a), A = P[k - 1]; if (s > 0) ln(A[0], A[1], K.lerp(A[0], q[0], s), K.lerp(A[1], q[1], s), 'tline'); }
+    });
+    P.forEach((q, k) => { const a = aOf(k); if (a > 0) part(a, () => circ(q[0], q[1], 4.5, 'dot')); });
+  }
+  function drawIR() {
+    header('IR and PI: resistance to earth', 'a sketch, no scale');
+    trend(IR_V, (k) => arr(trSince + 0.2 + 0.3 * k, 0.5), 'corrected IR', 'one reading a year');
+    part(arr(trSince + 1.7, 0.5), () => tx(268, 100, 'falling', 't', 'start'));
+    return 'A sketch of five yearly insulation resistance readings, each corrected, falling year on year.';
+  }
+  function drawWR(d, st) {
+    const b = barsOf(d), band = bandOf(d), avg = avgOf(b), lo = avg * 0.96, hi = avg * 1.045;
+    const Y = (v) => 150 - (v - lo) / (hi - lo) * 98, yT = Y(avg * (1 + band / 100)), yB = Y(avg * (1 - band / 100));
+    header('winding resistance, four-wire', 'each phase, end to end');
+    pth('M90 48V134l-5 3 10 4-5 3V150', 'axis'); ln(90, 150, 266, 150, 'axis');
+    tx(84, 145, 'axis cut', 'mu', 'end'); tx(84, 166, 'phase', 'mu', 'end');
+    const aB = arr(trSince + 1.2, 0.6);
+    // The limit band stays hidden on the puzzles that ask about it, until the limit puzzle is checked.
+    const bandOn = !d.hideBand || (d.hideBand === 'unsolved' && solved(st));
+    if (bandOn) part(aB, () => { box(90, yT, 176, yB - yT, 'band'); tx(84, yT + 4, '±' + band + NB + '% limit', 'lab', 'end'); });
+    const xs = [118, 178, 238];
+    b.forEach((v, k) => {
+      const g = arr(trSince + 0.2 + 0.15 * k, 0.8), top = K.lerp(150, Y(v), g), out = 100 * Math.abs(v - avg) / avg > band + 1e-9;
+      if (g > 0.001) box(xs[k] - 20, top, 40, 150 - top, 'bar' + (out ? ' out' : ''));
+      tx(xs[k], 166, ['U', 'V', 'W'][k], 'mu');
+      part(arr(trSince + 0.9 + 0.15 * k, 0.5), () => tx(xs[k], 180, ohm(v), out ? 'wt' : 't'));
+    });
+    part(aB, () => { ln(90, Y(avg), 266, Y(avg), 'avg'); tx(272, Y(avg) - 3, 'average', 't', 'start'); tx(272, Y(avg) + 12, ohm(avg), 't', 'start'); });
+    return 'Three bars, one for each phase, U, V and W: ' + b.map(ohm).join(', ') + '. A dashed line marks their average, ' + ohm(avg) + (bandOn ? ', with a band ' + band + ' % either side.' : '.');
+  }
+  function wave(f, pr, x0, w, cy, amp) {
+    const N = 140, pts = [];
+    for (let k = 0; k <= Math.floor(N * pr); k++) { const u = k / N; pts.push(r1(x0 + u * w) + ' ' + r1(cy - amp * Math.exp(-2.2 * u) * Math.cos(2 * Math.PI * f * u))); }
+    return pts.length > 1 ? 'M' + pts.join('L') : '';
+  }
+  function drawSurge() {
+    header('surge comparison', 'voltage against time · a sketch, no scale');
+    ln(44, 56, 44, 146, 'axis'); ln(44, 100, 320, 100, 'zero');
+    tx(52, 52, 'voltage', 'mu', 'start'); tx(320, 162, 'time', 'mu', 'end');
+    const pr = lin(trSince + 0.2, 1.8), g = wave(3, pr, 44, 276, 100, 40), f = wave(3.75, pr, 44, 276, 100, 40);
+    if (g) { pth(g, 'wgood'); pth(f, 'wbad'); }
+    ln(44, 175, 62, 175, 'wgood'); tx(68, 179, 'good phase', 't', 'start');
+    ln(160, 175, 178, 175, 'wbad'); tx(184, 179, 'shorted phase', 't', 'start');
+    return 'Two ringing waves against time: a good phase and the shorted phase, which rings faster, so the two traces part.';
+  }
+  const PDS = [[0.05, 7], [0.08, 11], [0.11, 8], [0.14, 13], [0.17, 9], [0.2, 12], [0.225, 8], [0.55, 7], [0.58, 11], [0.61, 8], [0.64, 13], [0.67, 9], [0.7, 12], [0.725, 8]];
+  function drawPD() {
+    header('partial discharge: one cycle', 'a sketch, no scale');
+    ln(44, 56, 44, 146, 'axis'); ln(44, 100, 320, 100, 'zero');
+    tx(320, 162, 'time', 'mu', 'end');
+    const pr = lin(trSince + 0.2, 2.0), N = 120, pts = [];
+    for (let k = 0; k <= Math.floor(N * pr); k++) { const u = k / N; pts.push(r1(44 + u * 276) + ' ' + r1(100 - 40 * Math.sin(2 * Math.PI * u))); }
+    if (pts.length > 1) pth('M' + pts.join('L'), 'vline');
+    PDS.forEach((s) => {
+      if (s[0] > pr) return;
+      const x = 44 + s[0] * 276, y = 100 - 40 * Math.sin(2 * Math.PI * s[0]), dir = s[0] < 0.5 ? -1 : 1;
+      ln(x, y, x, y + dir * s[1], 'spike');
+    });
+    ln(44, 175, 62, 175, 'vline'); tx(68, 179, 'voltage', 't', 'start');
+    ln(150, 169, 150, 181, 'spike'); tx(158, 179, 'discharges', 't', 'start');
+    return 'One cycle of the voltage, with short discharge spikes as it climbs towards each peak.';
+  }
+  function drawMCSA() {
+    const off = sbOff(SLIP), X = (f) => 40 + (f - 45) * 28, g = arr(trSince + 0.2, 0.9);
+    header("motor current: one phase's spectrum", 'full load, slip 0.02 · a sketch, no scale');
+    tx(8, 50, 'sidebands 2 × 0.02 × 50 = ' + fmtN(off) + NB + 'Hz either side', 'mu', 'start');
+    ln(40, 148, 320, 148, 'axis');
+    const peak = (f, h) => pth('M' + r1(X(f) - 9) + ' 148L' + r1(X(f)) + ' ' + r1(148 - h * g) + 'L' + r1(X(f) + 9) + ' 148Z', 'spec');
+    peak(F, 84); peak(F - off, 22); peak(F + off, 22);
+    [F - off, F, F + off].forEach((f) => { ln(X(f), 148, X(f), 152, 'axis'); tx(X(f), 166, fmtN(f) + NB + 'Hz', 'mu'); });
+    part(arr(trSince + 0.9, 0.5), () => { tx(X(F - off), 116, 'sideband', 'mu'); tx(X(F + off), 116, 'sideband', 'mu'); });
+    return 'A spectrum of one phase current at full load: a main peak at 50 Hz and two small sidebands, at ' + fmtN(F - off) + ' and ' + fmtN(F + off) + ' Hz.';
+  }
+  function drawThermal() {
+    header('thermal image: terminal box', 'under load · a sketch, no scale');
+    box(80, 48, 180, 112, 'tbox', 6);
+    [130, 170, 210].forEach((x, k) => { ln(x, 48, x, 116, 'lead'); circ(x, 124, 7, 'stud'); tx(x, 176, 'UVW'[k], 'mu'); });
+    const a = arr(trSince + 0.2, 1.2);
+    part(a, () => { [30, 20, 12].forEach((r) => circ(210, 124, r * (0.6 + 0.4 * a), 'halo')); circ(210, 124, 7, 'wfill'); tx(270, 128, 'hot joint', 'wt', 'start'); ln(267, 124, 242, 124, 'leader'); });
+    return 'The three leads in the terminal box under load. The W joint glows hot.';
+  }
+  function drawOil(d, st) {
+    header('oil gas: gas dissolved in the oil', 'a sketch, no scale');
+    const two = !!d.twoOnly && !solved(st), late = !!d.twoOnly;
+    const aOf = (k) => (two ? (k < 3 ? 0 : arr(trSince + 0.2 + 0.3 * (k - 3), 0.5)) : late ? (k < 3 ? arr(solvedAt + 0.2 + 0.3 * k, 0.5) : arr(trSince + 0.2 + 0.3 * (k - 3), 0.5)) : arr(trSince + 0.2 + 0.3 * k, 0.5));
+    trend(GAS_V, aOf, 'gas in the oil', 'one sample a year');
+    if (!two) part(arr((late ? solvedAt : trSince) + 1.7, 0.5), () => { tx(150, 108, 'gentle rise', 't'); tx(266, 84, 'steep rise', 't', 'end'); });
+    return two ? 'The last two yearly samples of gas dissolved in the oil.' : 'Five yearly samples of gas dissolved in the oil: a gentle rise for four years, then a steep one.';
+  }
+  const TRACE = { ir: drawIR, wr: drawWR, surge: drawSurge, pd: drawPD, mcsa: drawMCSA, thermal: drawThermal, oil: drawOil };
+  function drawTrace(d, st, p) {
+    G = GR.trace; G.textContent = '';
+    const open = openOf(p.defect, p.trace);
+    REC.open = open;
+    if (!open) { K.fade(GR.trace, 1, 0); tx(170, 96, p.defect === 'none' ? 'No defect in yet' : 'No trace open', 'mu'); SV.trace.setAttribute('aria-label', 'No trace is open.'); return; }
+    const said = TRACE[open](d, st);
+    K.fade(GR.trace, arr(trSince, 0.4), 0);
+    SV.trace.setAttribute('aria-label', said);
+  }
+
+  // ---------- the puzzle cards ----------
+  function frame(h) { SV.card.setAttribute('viewBox', '0 0 340 ' + h); box(10, 6, 320, h - 12, 'card', 12); }
+  function cardWire(sv) {
+    frame(240);
+    const a = sv ? arr(solvedAt + 0.2, 0.6) : 0, b = sv ? arr(solvedAt + 0.8, 0.6) : 0, c = sv ? arr(solvedAt + 1.3, 0.6) : 0;
+    tx(170, 28, sv ? 'four-wire: it reads the winding alone' : 'one motor phase, measured two-wire', 'mu');
+    box(16, 44, 96, 80, 'meter', 8); box(26, 54, 76, 28, 'disp', 4); tx(64, 112, 'meter', 'mu');
+    if (!sv) tx(64, 74, '?', 'tb'); else part(b, () => tx(64, 74, ohm(1.2), 'tb'));
+    pth('M196 150a12 12 0 0 1 24 0a12 12 0 0 1 24 0a12 12 0 0 1 24 0a12 12 0 0 1 24 0', 'coil');
+    tx(244, 128, 'motor phase ' + ohm(1.2), 't');
+    pth('M112 70H176V150H196', 'wire'); pth('M64 124V184H312V150H292', 'wire');
+    tx(150, 62, 'lead 0.05' + NB + 'Ω', 't'); tx(188, 200, 'lead 0.05' + NB + 'Ω', 't');
+    if (sv) part(a, () => { pth('M112 98H164V164H196V152', 'sense'); pth('M84 124V172H292V152', 'sense'); tx(138, 92, 'sense', 'lab'); tx(240, 165, 'sense', 'lab'); });
+    if (sv) part(c, () => tx(170, 226, 'two-wire: 1.200 + 0.05 + 0.05 = ' + ohm(twoWire(1.2, 0.05)), 't'));
+    return sv ? 'The circuit redrawn four-wire: two leads carry the current, and two sense leads clip right at the winding, so the meter reads 1.200 Ω. Two-wire it read 1.300 Ω.'
+      : 'A meter measures one motor phase of 1.200 Ω two-wire, through two leads of 0.05 Ω each. Its display shows a question mark.';
+  }
+  function cardIR() {
+    frame(176);
+    tx(170, 28, 'a 440' + NB + 'V pump motor', 'mu');
+    box(60, 42, 220, 118, 'irt', 12);
+    tx(170, 68, 'IR and PI', 'tb');
+    tx(84, 102, 'IR to earth', 't', 'start'); tx(256, 102, '2' + NB + 'GΩ', 'tb', 'end');
+    ln(80, 116, 260, 116, 'rowl');
+    tx(84, 142, 'PI', 't', 'start'); tx(256, 142, '3', 'tb', 'end');
+    return 'The IR and PI results of a 440 V pump motor: 2 GΩ to earth, and a PI of 3.';
+  }
+  function cardSlot() {
+    frame(206);
+    tx(170, 28, 'one slot of the motor, in section', 'mu');
+    box(40, 40, 260, 152, 'core', 0);
+    box(136, 40, 68, 132, 'air', 0);
+    pth('M140 48V166H200V48H194V160H146V48Z', 'liner');
+    box(150, 58, 40, 46, 'cu', 3); box(150, 110, 40, 46, 'cu', 3);
+    box(138, 42, 64, 7, 'wedge', 2);
+    tx(52, 62, 'core', 't', 'start');
+    tx(212, 86, 'slot insulation', 't', 'start'); ln(210, 82, 201, 90, 'leader');
+    tx(212, 136, 'copper', 't', 'start'); ln(210, 132, 191, 132, 'leader');
+    add(K.svg('ellipse', { class: 'wfill', cx: 143, cy: 128, rx: 2.4, ry: 7 }));
+    tx(118, 132, 'void', 'wt', 'end'); ln(121, 128, 139, 128, 'leader');
+    return 'One slot of the motor in section: copper inside the slot insulation, in the core, with a small void in the insulation wall.';
+  }
+  function cardThree() {
+    frame(190);
+    tx(170, 28, "one motor's results", 'mu');
+    tx(30, 62, 'IR and PI', 'tb', 'start'); tx(310, 62, 'good', 't', 'end');
+    ln(24, 80, 316, 80, 'rowl');
+    tx(30, 106, 'Phases', 'tb', 'start'); tx(310, 106, 'within 0.5' + NB + '% of the average', 't', 'end');
+    ln(24, 124, 316, 124, 'rowl');
+    tx(30, 152, 'Surge', 'tb', 'start');
+    pth(wave(3, 1, 96, 96, 148, 14), 'wgood'); pth(wave(3, 1, 96, 96, 148, 14), 'twin');
+    tx(310, 152, 'traces together', 't', 'end');
+    return "One motor's results: IR and PI good, the phases within 0.5 % of the average, and the two surge traces together.";
+  }
+  const CARDS = { wire: cardWire, ir: cardIR, slot: cardSlot, three: cardThree };
+
+  // The pictures for a step in a state; returns what they drew, for the checks.
+  function scene(i, st, p) {
+    const d = STEPS[i], f = figs(d, st);
+    REC = { texts: [], motor: '', xfmr: '', open: null };
+    if (f.card) { G = GR.card; G.textContent = ''; SV.card.setAttribute('aria-label', CARDS[d.card](solved(st))); }
+    else { drawMotor(p.defect); drawXfmr(p.defect); paintTiles(p, d, st); drawTrace(d, st, p); }
+    const groups = f.card ? [GR.card] : [GR.motor, GR.xfmr, GR.trace];
+    REC.texts = [].concat.apply([], groups.map((g) => Array.from(g.querySelectorAll('text')).map((n) => n.textContent)));
+    if (f.live) TESTS.forEach((t) => REC.texts.push(TILE[t.id].n.textContent));
+    return REC;
+  }
+  function paint() { const i = at(); scene(i, S[i], K.params()); }
+
+  // What is happening now, cause then effect.
+  function sayFor(p, d) {
+    const open = openOf(p.defect, p.trace);
+    if (p.defect === 'damp') return "Damp lowers the insulation's resistance to earth, so IR and PI see it. The surge test waits until they pass.";
+    if (p.defect === 'joint') {
+      if (open === 'thermal') return 'The loose joint adds resistance to phase W, so it runs hot under load, and the camera sees it.';
+      const out = worstOf(barsOf(d)) > bandOf(d);
+      if (d.hideBand === 'always') return 'The loose joint adds resistance to phase W, so W reads higher than the other two.';
+      return 'The loose joint adds resistance to phase W, so W reads higher than the other two. It sits ' + (out ? 'outside' : 'inside') + ' the ' + bandOf(d) + ' % limit.';
+    }
+    if (p.defect === 'turn') return 'Two turns short together, so that phase rings faster and its trace parts from the good one. IR and PI see nothing, because all the turns sit at one voltage on that test.';
+    if (p.defect === 'void') return 'Sparks jump across the void as the voltage climbs, so partial discharge picks them up. The sound insulation round it still blocks leakage to earth.';
+    if (p.defect === 'bar') return 'The broken bar makes the current swell and fade, so two sidebands stand either side of 50 Hz. The stator tests see nothing, because the fault is in the rotor.';
+    if (p.defect === 'oil') return 'Heat breaks a little oil and paper down into gas, so the gas in the oil climbs faster than ageing alone would make it.';
+    return '';
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = stepOf(p.step), d = STEPS[i], st = S[i];
+    if (i !== lastStep) {
+      lastStep = i; lastLive = null; enter('stepbox');
+      reopen(i);
+      if (d.show && d.demo && !quiet()) startDemo(d); else anim.pause();
+      K.refresh();
+      return;
+    }
+    // A puzzle keeps its own defect: the tray is off there, so a defect or trace set from outside
+    // goes back to the puzzle's own (a lit tile may still open its trace).
+    if (!d.show && !finished) {
+      const s = openState(i), own = [(d.set || NONE).defect, s.defect];
+      if (own.indexOf(p.defect) < 0) { applySet(s); K.refresh(); return; }
+      const okTr = [(d.set || NONE).trace, s.trace, 'none'];
+      if (lookOf(p.defect, p.trace)[0] !== LIT && okTr.indexOf(p.trace) < 0) { applySet({ trace: p.defect === s.defect ? s.trace : (d.set || NONE).trace }); K.refresh(); return; }
+    }
+    let fresh = false;
+    if (p.defect !== lastDef) { lastDef = p.defect; defSince = clock; fresh = true; }
+    if (p.trace !== lastTr) { lastTr = p.trace; trSince = clock + (fresh ? 0.45 : 0); fresh = true; }
+    if (fresh) motionEnd = Math.max(motionEnd, clock + 3);
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st), f = figs(d, st);
+    if (lastLive === false && f.live) enter('live');
+    lastLive = f.live;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((n, k) => { n.hidden = k !== i; });
+    WHYS.forEach((n, k) => { if (n) n.hidden = k !== i || !st.why; });
+    paint();
+    hide('cardfig', !f.card); hide('live', !f.live); hide('tray', !trayOn());
+    DEFECTS.forEach((x) => CHIPS[x.id].el.setAttribute('aria-pressed', p.defect === x.id ? 'true' : 'false'));
+    const sayOn = f.live && (d.show ? st.moved : sv);
+    el('say').hidden = !sayOn;
+    write(el('say'), sayOn ? sayFor(p, d) : '');
+    replayBtn.el.hidden = !(d.show && d.demo) || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? "That's it." : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && (st.tries === 0 || d.kind === 'typed');
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    go();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  const sp1 = (s) => String(s).replace(/\s/g, ' ');
+  const hasWant = (texts, want) => texts.some((t) => {
+    const s = sp1(t);
+    for (let k = s.indexOf(want); k >= 0; k = s.indexOf(want, k + 1)) if (!/[\d.]/.test(s.charAt(k - 1))) return true;
+    return false;
+  });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, over) {
+    const keep = S[i], keepFull = FULL;
+    S[i] = st; FULL = true;
+    try {
+      const p = Object.assign({}, K.params(), openState(i), over || {});
+      p.step = i;
+      return scene(i, st, p);
+    } finally { S[i] = keep; FULL = keepFull; paint(); }
+  }
+
+  K.check('Two-wire, the meter reads 1.200 + 0.05 + 0.05 = 1.300 Ω, so the leads add more than 8 %; redrawn four-wire it reads 1.200 Ω', () => {
+    const b = drawn(IX('Two-wire'), solvedSt());
+    return near(twoWire(1.2, 0.05), 1.3, 1e-12) && 100 * 0.1 / 1.2 > 8 && hasWant(b.texts, '1.300 Ω') && hasWant(b.texts, '1.200 Ω');
+  });
+  K.check('The phases 1.200, 1.204 and 1.260 Ω average 1.221 Ω, and the worst sits 3.2 % above it', () => {
+    const i = IX('Loose joint'), o = K.at({ step: i, defect: 'joint', trace: 'wr' }), r = drawn(i, blank(), { defect: 'joint', trace: 'wr' });
+    return near(avgOf(BARS_A), 1.2213333, 1e-6) && typeof o.worst === 'number' && o.worst.toFixed(1) === '3.2' && hasWant(r.texts, '1.221 Ω') && hasWant(r.texts, '1.260 Ω');
+  });
+  K.check('Random-wound: 1.200, 1.212 and 1.236 Ω average 1.216 Ω, the worst 0.020 Ω off, 0.0164 or 1.6 %, with the slips 3.0 % and 1.3 %. Form-wound: 0.400, 0.402 and 0.410 Ω average 0.404 Ω, the worst 0.006 Ω off, 0.0149 or 1.5 %, with the slips 2.5 % and 1.0 %', () =>
+    near(avgOf(BARS_B), 1.216, 1e-12) && near(gapOf(BARS_B), 0.02, 1e-9) && (gapOf(BARS_B) / avgOf(BARS_B)).toFixed(4) === '0.0164' && worstOf(BARS_B).toFixed(1) === '1.6' &&
+    near(100 * (1.236 - 1.2) / 1.2, 3, 1e-9) && (100 * (1.216 - 1.2) / 1.216).toFixed(1) === '1.3' &&
+    near(avgOf(BARS_C), 0.404, 1e-12) && near(gapOf(BARS_C), 0.006, 1e-9) && (gapOf(BARS_C) / avgOf(BARS_C)).toFixed(4) === '0.0149' && worstOf(BARS_C).toFixed(1) === '1.5' &&
+    near(100 * (0.41 - 0.4) / 0.4, 2.5, 1e-9) && (100 * (0.404 - 0.4) / 0.404).toFixed(1) === '1.0' &&
+    K.at({ step: IX('Random-wound'), defect: 'joint', trace: 'wr' }).worst.toFixed(1) === '1.6' && K.at({ step: IX('Form-wound'), defect: 'joint', trace: 'wr' }).worst.toFixed(1) === '1.5');
+  K.check('The resistance unbalance limit is 2% from the average for random windings and 1% from the average for form coil windings: 3.2 % fails, 1.6 % passes a random winding, and 1.5 % fails a form-wound one', () =>
+    bandOf(STEPS[IX('Random-wound')]) === 2 && bandOf(STEPS[IX('Form-wound')]) === 1 && worstOf(BARS_A) > 2 && worstOf(BARS_B) < 2 && worstOf(BARS_C) > 1, { source: SRC_PE });
+  K.check('By comparing the phases, the lead-to-lead resistance test can detect high resistance joints in winding and lead connections: a loose lead joint lights Winding resistance, and Thermal too', () =>
+    lookOf('joint', 'wr')[0] === LIT && lookOf('joint', 'thermal')[0] === LIT && lookOf('joint', 'mcsa')[0] === HINT && seenOf('joint') === 2, { source: SRC_PE });
+  K.check('The surge test can detect turn-to-turn, coil-to-coil or phase-to-phase shorts: a turn short lights Surge, while IR and PI stay grey', () =>
+    lookOf('turn', 'surge')[0] === LIT && lookOf('turn', 'ir')[0] === OFF && lookOf('turn', 'wr')[0] === HINT && lookOf('turn', 'mcsa')[0] === HINT && seenOf('turn') === 1, { source: SRC_PE });
+  K.check('Perform the surge test only if the winding has an acceptable IR value and, if applicable, an acceptable PI value: with a damp winding, Surge is marked test later and reads Not until IR and PI pass', () =>
+    lookOf('damp', 'ir')[0] === LIT && lookOf('damp', 'surge')[0] === WAIT && lookOf('damp', 'surge')[1] === 'Not until IR and PI pass' && seenOf('damp') === 1, { source: SRC_PE });
+  K.check('Partial discharge is a localized dielectric breakdown within voids, delamination or at surfaces of the insulation: a void lights Partial discharge, and IR and PI stay grey', () =>
+    lookOf('void', 'pd')[0] === LIT && lookOf('void', 'ir')[0] === OFF && seenOf('void') === 1);
+  K.check('Some gas generation is expected from normal aging, so normal and excessive gassing rates must be told apart: the trend rises gently, then steeply, and only Oil gas lights for the hot spot', () => {
+    const g = GAS_V.slice(1).map((v, k) => v - GAS_V[k]);
+    return g.slice(0, 3).every((x) => near(x, g[0], 1e-9)) && g[3] > 5 * g[0] && lookOf('oil', 'oil')[0] === LIT && seenOf('oil') === 1 &&
+      lookOf('oil', 'ir')[1] === 'Oil reads a PI near 1 anyway' && lookOf('oil', 'mcsa')[1] === 'Motors only';
+  });
+  K.check('If the insulation is in good condition, the PI will be 2.0 or higher: the pump motor with a PI of 3 reads as good to earth, yet a turn short leaves IR and PI grey', () =>
+    3 >= 2.0 && lookOf('turn', 'ir')[0] === OFF, { source: SRC_MG });
+  K.check('At full load with slip 0.02, the broken bar puts sidebands 2 × 0.02 × 50 = 2 Hz either side, at 48 and 52 Hz, and only Motor current lights', () => {
+    const r = drawn(IX('Still hiding'), solvedSt());
+    return near(sbOff(SLIP), 2, 1e-12) && near(F - sbOff(SLIP), 48, 1e-12) && r.open === 'mcsa' && hasWant(r.texts, '48 Hz') && hasWant(r.texts, '52 Hz') &&
+      seenOf('bar') === 1 && ['ir', 'wr', 'surge', 'pd'].every((t) => lookOf('bar', t)[0] === OFF);
+  });
+  K.check('One defect is in at a time, each in its own machine, and every motor defect reads No oil in this motor on Oil gas', () => {
+    const i = IX('Loose joint');
+    const a = drawn(i, blank(), { defect: 'joint', trace: 'wr' }), b = drawn(i, blank(), { defect: 'oil', trace: 'oil' }), c = drawn(i, blank(), { defect: 'bar', trace: 'mcsa' });
+    return DEFECTS.filter((x) => x.at === 'motor').every((x) => lookOf(x.id, 'oil')[1] === 'No oil in this motor') &&
+      a.motor === 'joint' && a.xfmr === '' && b.motor === '' && b.xfmr === 'oil' && c.motor === 'bar' && c.xfmr === '';
+  });
+  K.check('Worst phase off average shows a % only while the winding resistance trace is open; otherwise it shows –', () =>
+    typeof K.at({ defect: 'joint', trace: 'wr' }).worst === 'number' && K.at({ defect: 'joint', trace: 'thermal' }).worst === '–' &&
+    K.at({ defect: 'turn', trace: 'wr' }).worst === '–' && K.at({ defect: 'damp', trace: 'ir' }).worst === '–' && K.at(NONE).worst === '–');
+  K.check('Every typed answer is worked from the rule (1.200 + 0.05 + 0.05 = 1.300 Ω, 0.020 ÷ 1.216 = 1.6 %, 0.006 ÷ 0.404 = 1.5 %); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.want, sp);
+      return sp1(d.want) === sp1(K.fmt(d.answer, { decimals: d.decimals }) + ' ' + d.unit) && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '1.3,1.6,1.5');
+  K.check('Before a typed answer is checked, nothing on screen shows it; once checked, the picture or the readout does', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt()), w = sp1(d.want);
+      if (d.hideWorst) {
+        const v = K.at(Object.assign({ step: i }, openState(i))).worst;
+        return !hasWant(a.texts, w) && sp1(worstTxt(i, blank(), v)) === '?' && sp1(worstTxt(i, solvedSt(), v)) === w;
+      }
+      return !hasWant(a.texts, w) && hasWant(b.texts, w);
+    }));
+
+  K.check('Before the limit puzzle is checked, the trace shows no limit band; the Surge tile on the order puzzle shows no line until checked', () => {
+    const a = drawn(IX('Random-wound'), solvedSt()), b = drawn(IX('Inside the limit'), blank()), c = drawn(IX('Inside the limit'), solvedSt()), e = drawn(IX('Test order'), blank());
+    return !a.texts.some((t) => /limit/.test(t)) && !b.texts.some((t) => /limit/.test(t)) && c.texts.some((t) => /limit/.test(t)) && !e.texts.some((t) => /Not until/.test(t));
+  });
+
+  K.ready();
+</script>

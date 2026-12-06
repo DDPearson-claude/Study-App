@@ -1,0 +1,410 @@
+{
+  "iid": "i2",
+  "title": "Insulation over the years: correct it, then trend it",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the raw readings' zigzag fall into one sloping line when you tap Correct to 40 °C, as each point slides by the halve-per-10 °C rule.",
+    "title": "The winding's logbook",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Two cards. The first is a winding's logbook. One pump motor's insulation resistance, eight yearly readings, years 1 to 8 along the bottom. Resistance runs up the side on a log scale from 10 MΩ to 10 000 MΩ, the log scale met in statistics. On a log scale each step up the side is ten times the one below. So a fall by the same fraction each year draws a straight line. Each point carries a small label: the winding temperature on the day of the test. Labels sit above or below their points, alternating, so they never overlap at 340 px.\n\nThe readings were taken at different times of year, so the winding temperatures differ. In years 1 to 8 they are 20, 50, 20, 40, 30, 50, 20 and 40 °C, the picture's choice. Insulation resistance halves for every 10 °C the winding warms, as a rule of thumb. So a reading taken at T °C, corrected to 40 °C, is: reading at 40 °C = raw reading × 2^((T − 40) ÷ 10). A reading taken at 30 °C halves. A reading taken at 50 °C doubles.\n\nBehind the points sits the winding's own insulation, drawn as its reading at 40 °C. It is a sketch. It starts at 1600 MΩ in year 1 and falls by the same fraction every year. A slider, Yearly fall from damp, sets that fraction from 0 to 30 %, in steps of 5 %. It opens at 10 %. Each raw point is the 40 °C value moved by the rule to its own test temperature: raw = value at 40 °C × 2^((40 − T) ÷ 10). So the raw points zigzag: high in a year tested cold, low in a year tested hot.\n\nTwo buttons, Raw and Correct to 40 °C. Correct to 40 °C slides each point, in about a second, along a short arrow from its raw place to its corrected place. Corrected, all eight lie on the straight sloping line. The raw points stay as faint rings beside them. Any point can be dragged up or down to change its test temperature, from 10 to 60 °C. Its label changes, and its raw point moves by the rule. Its corrected point stays where it was, because the insulation inside has not changed.\n\nBeneath the logbook runs a PI track on its own small axis, from 0 to 4. PI is the 10-minute reading divided by the 1-minute reading. Good insulation gives 2.0 or more, marked by a dashed line. The track is a sketch tied to the same damp slider: PI in year n = 1 + 2 × (1 − yearly fall)^(n − 1). So at 0 % it holds flat at 3, and more damp pulls the corrected line and the PI down together. The PI points do not move when a temperature is dragged, because both of its readings are taken at the same temperature and the factor cancels.\n\nA switch, Motor and Oil-filled transformer. Oil-filled draws the PI track flat near 1, at 1.1, with the corrected line flat, the yearly fall set to 0 %. Its label reads \"healthy unit\".\n\nTwo readouts: Year 8 at 40 °C, in MΩ, and Year 8 PI. At the opening setting they read 765 MΩ and 1.96. On a phone the buttons, the switch and the readouts each wrap onto a second line rather than squeeze.\n\nThe second card, A and B, is the high-and-falling against the low-and-flat case. Two corrected lines on the same log scale over eight years. A starts at 4000 MΩ and falls by A's yearly fall each year, a slider from 0 to 50 % in steps of 10 %, opening at 30 %. B holds flat at B's level, a slider from 50 to 1000 MΩ in steps of 50 MΩ, opening at 200 MΩ. Tabs, Logbook and A and B, switch the cards and wrap on a phone.\n\nScreen 1, do, a typed answer. The logbook dims and shows one point labelled 400 MΩ at 30 °C. \"As a rule of thumb, insulation resistance halves for every 10 °C it warms. A winding reads 400 MΩ at 30 °C. What would it read at 20 °C?\" Answer: 800 MΩ. Slips: 200, hint \"Cooler insulation reads higher. Double it.\"; 400, hint \"That is the reading at 30 °C. It changes by a factor of two for every 10 °C.\" Why: \"Still there. 20 °C is 10 °C cooler, and cooling by 10 °C doubles the reading. 400 × 2 = 800 MΩ.\" Read: \"A winding reads 400 MΩ at 30 °C. What would it read at 20 °C?\"\n\nScreen 2, show. Raw, yearly fall 10 %. The words: \"This is one motor's insulation log, a reading a year for eight years, on a log scale. Each point carries the winding's temperature on the day. Raw, the readings zigzag. They are high in the years it was tested cold and low in the years it was tested hot. That zigzag is mostly temperature, not the insulation. Plotted raw like this, a log says little about where the insulation is heading.\" Read: the same words. Still: raw, yearly fall 10 %.\n\nScreen 3, do, a typed answer. The logbook dims and shows one point, 800 MΩ at 30 °C, with a dashed line marked 40 °C. \"A winding reads 800 MΩ at 30 °C. What is that reading corrected to 40 °C?\" Answer: 400 MΩ. Slips: 1600, hint \"Warmer insulation reads lower. Halve it.\"; 800, hint \"That is the raw reading. 40 °C is one 10 °C step warmer.\" Why: \"40 °C is 10 °C warmer than the test. Warming by 10 °C halves the reading. 800 ÷ 2 = 400 MΩ.\" Read: \"A winding reads 800 MΩ at 30 °C. What is that reading corrected to 40 °C?\"\n\nScreen 4, show. Correct to 40 °C, yearly fall 10 %. The words: \"To compare readings, bring every one to the same temperature. That is temperature correction. The temperature you choose is the base temperature, here 40 °C. Tap Correct to 40 °C. Each point slides by the halving rule, and the zigzag becomes one line. Some guides use 20 °C instead. What matters is one base for the whole record. Drag a reading's temperature. Only its raw point moves.\" Read: \"To compare readings, bring every one to the same temperature. That is temperature correction. The temperature you choose is the base temperature, here 40 °C. Corrected, the zigzag becomes one line. Some guides use 20 °C instead. What matters is one base for the whole record. Test the winding warmer or colder and only its raw reading changes. Its corrected reading should stay the same.\" Still: corrected, yearly fall 10 %, the raw points shown as faint rings with an arrow from each to its corrected point.\n\nScreen 5, do. The logbook dims and shows two points, 800 MΩ at 30 °C and 300 MΩ at 50 °C, with a dashed line marked 40 °C. \"Two identical pump motors are tested. One reads 800 MΩ at 30 °C. The other reads 300 MΩ at 50 °C, just after a run. Which shows the higher resistance once both are corrected to 40 °C?\" Choices: \"The one that read 300 MΩ\" (right); \"The one that read 800 MΩ\"; \"They come out the same\". Hint for the second: \"The 800 MΩ reading was taken cooler. Correct both to 40 °C first.\" Hint for the third: \"800 MΩ at 30 °C is 400 MΩ at 40 °C. Now correct 300 MΩ at 50 °C.\" Why: \"At 40 °C the first is 800 ÷ 2 = 400 MΩ. The second is 300 × 2 = 600 MΩ. The lower raw reading was the higher resistance. It was simply taken hotter.\" Read: \"One motor reads 800 MΩ at 30 °C. Another reads 300 MΩ at 50 °C. Which shows the higher resistance once both are corrected to 40 °C?\"\n\nScreen 6, show. Correct to 40 °C, yearly fall 10 %, the points for years 3 and 7 ringed, with a bracket under the four years between them. The words: \"Corrected, the log shows the insulation itself. Now judge the slope, not the height. On this log scale, a fall by the same fraction each year draws a straight line. A slope needs two readings and the years between them. Take the fall from one corrected reading to a later one, and share it over those years. One reading on its own has no slope. Readings scatter from day to day, so trust a fall that holds over several years.\" Read: the same words. Still: as set.\n\nScreen 7, do, a typed answer. Two corrected points, 1000 MΩ in year 2 and 700 MΩ in year 5. \"A winding's corrected readings are 1000 MΩ in year 2 and 700 MΩ in year 5. What is its average fall per year?\" Answer: 100 MΩ. Slips: 300, hint \"That is the whole fall. Share it over the years between.\"; 140, hint \"That divides one reading by its year. Use the change between two readings.\"; 500, hint \"That divides one reading by its year. Use the change between two readings.\" Why: \"1000 − 700 = 300 MΩ, lost over 5 − 2 = 3 years. 300 ÷ 3 = 100 MΩ a year.\" Read: \"A winding's corrected readings are 1000 MΩ in year 2 and 700 MΩ in year 5. What is its average fall per year?\"\n\nScreen 8, show. Correct to 40 °C, Motor, yearly fall 25 %. The words: \"Under the log runs a PI track. PI is the 10-minute reading divided by the 1-minute reading. The winding barely cools in ten minutes. So both readings carry the same temperature factor, and it cancels. So PI normally needs no correction. It is good at showing damp soaking in. Slide the damp up. The corrected line and the PI fall together.\" Read: \"Under the log runs a PI track. PI is the 10-minute reading divided by the 1-minute reading. The winding barely cools in ten minutes. So both readings carry the same temperature factor, and it cancels. So PI normally needs no correction. It is good at showing damp soaking in. Here, with more damp, the corrected line and the PI fall together.\" Still: as set.\n\nScreen 9, do. Oil-filled transformer, yearly fall 0 %, the PI track flat at 1.1 and the corrected line flat. \"An oil-filled transformer gives a PI of 1.1. Its corrected readings have held flat for six years. What does the low PI tell you?\" Choices: \"Little on its own, as oil-filled units read near 1\" (right); \"Damp has got in, so open it up\"; \"It passes, as a good PI is anything above 1\". Hint for the second: \"Liquid insulation gives a PI near 1 even when healthy. Look at the flat history.\" Hint for the third: \"Above 1 is no pass mark. The PI is low here because of the oil.\" Why: \"Oil behaves differently from solid insulation, so a healthy unit reads close to 1. The flat corrected record says this one is steady. Judge its PI against its own history.\" Read: \"An oil-filled transformer gives a PI of 1.1. Its corrected readings have held flat for six years. What does the low PI tell you?\"\n\nScreen 10, show. The A and B card, A's yearly fall 30 %, B's level 200 MΩ. The words: \"Here are two windings over eight years. A reads high but falls every year. B reads far lower but holds flat. A is the worrying one, because its slope says something is changing. B's flat line says its insulation is probably fine. Drag A's yearly fall and B's level to try other cases.\" Read: \"Here are two windings over eight years. A reads high but falls every year. B reads far lower but holds flat. A is the worrying one, because its slope says something is changing. B's flat line says its insulation is probably fine.\" Still: as set.\n\nScreen 11, do. The A and B card. \"Two seawater pump motors both pass their insulation test. Corrected to 40 °C, one reads 500 MΩ and one reads 50 MΩ. The 500 MΩ motor read 2000 MΩ two years ago and 1000 MΩ last year. The 50 MΩ motor has read about 50 MΩ for five years. Which should worry you more?\" Choices: \"The 500 MΩ motor\" (right); \"The 50 MΩ motor\"; \"Neither, as both pass\". Hint for the second: \"It is low, but it is flat. Which one is changing?\" Hint for the third: \"A pass is one day's result. Look at how each one has moved.\" Why: \"The 500 MΩ motor has halved twice in two years, so something is changing in it. The 50 MΩ motor is low but steady. Retest the falling one, take a PI and look for the cause.\" Read: \"Corrected to 40 °C, one motor reads 500 MΩ, after 2000 MΩ and 1000 MΩ in the two years before. Another reads 50 MΩ, as it has for five years. Which should worry you more?\"\n\nScreen 12, do, a typed answer. \"A pump motor read 800 MΩ at 40 °C in year 1. In year 5 it reads 800 MΩ again, but at 20 °C. What is the year 5 reading corrected to 40 °C?\" Answer: 200 MΩ. Slips: 3200, hint \"Warmer insulation reads lower. Halve, don't double.\"; 400, hint \"20 °C to 40 °C is two 10 °C steps. Halve twice.\"; 800, hint \"That is the raw reading. Correct it to 40 °C.\" Why: \"40 °C is two 10 °C steps warmer, so halve twice: 800 to 400 to 200 MΩ. Raw, nothing seemed to change. Corrected, it has fallen to a quarter.\" Read: \"A motor read 800 MΩ at 40 °C in year 1. In year 5 it reads 800 MΩ at 20 °C. What is the year 5 reading corrected to 40 °C?\"\n\nScreen 13, do. \"Early on a cold morning, a winding at 10 °C reads well below its corrected line. The air is very humid. What should you suspect first?\" Choices: \"Condensation on the insulation's surface\" (right); \"The insulation has failed\"; \"The halving rule has stopped working\". Hint for the second: \"One low point is a reason to retest. What does cold, humid air leave on a surface?\" Hint for the third: \"The rule still holds. Think about the air the reading was taken in.\" Why: \"Cold insulation in humid air can gather condensation on its surface, and that can pull a reading down. Note the humidity, then retest once the surface is dry. Act on a fall that holds over several readings.\" Read: \"A cold winding reads well below its line on a very humid morning. What should you suspect first?\"\n\nSome screens show an idea and the rest ask you to try it.",
+    "ignores": "The halving rule is a rule of thumb for when there is no better data. A real winding follows its own curve, and a maker's curve beats the rule. The corrected line is a sketch that falls by the same fraction every year. A real record wanders, and readings scatter from one day to the next. The PI track is tied to the damp slider only to show that both fall together. Real resistance and PI move for their own reasons, and a real PI can fall below 1. Humidity, test voltage and timing are held the same in every year. Why insulation ages is not shown. How the insulation tester measures, and testing safely near electronics, belong to Measurement and test instruments.",
+    "numbers": [
+      {
+        "label": "Screen, 1 to 13 (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Yearly fall from damp at the start, %",
+        "value": 10,
+        "kind": "control"
+      },
+      {
+        "label": "Yearly fall slider, top of range, %",
+        "value": 30,
+        "kind": "control"
+      },
+      {
+        "label": "Test temperature drag, lowest, °C",
+        "value": 10,
+        "kind": "control"
+      },
+      {
+        "label": "Test temperature drag, highest, °C",
+        "value": 60,
+        "kind": "control"
+      },
+      {
+        "label": "A's yearly fall at the start, %",
+        "value": 30,
+        "kind": "control"
+      },
+      {
+        "label": "A's yearly fall slider, top of range, %",
+        "value": 50,
+        "kind": "control"
+      },
+      {
+        "label": "B's level at the start, MΩ",
+        "value": 200,
+        "kind": "control"
+      },
+      {
+        "label": "B's level slider, top of range, MΩ",
+        "value": 1000,
+        "kind": "control"
+      },
+      {
+        "label": "B's level slider, bottom of range, MΩ",
+        "value": 50,
+        "kind": "control"
+      },
+      {
+        "label": "Temperature step for one halving, °C",
+        "value": 10,
+        "kind": "constant",
+        "source": 1
+      },
+      {
+        "label": "Base temperature in the picture, °C",
+        "value": 40,
+        "kind": "constant",
+        "source": 9
+      },
+      {
+        "label": "Other base temperature in use, °C",
+        "value": 20,
+        "kind": "constant",
+        "source": 2
+      },
+      {
+        "label": "Good PI, at least",
+        "value": 2.0,
+        "kind": "constant",
+        "source": 14
+      },
+      {
+        "label": "PI's later reading, minutes",
+        "value": 10,
+        "kind": "constant",
+        "source": 14
+      },
+      {
+        "label": "PI's first reading, minutes",
+        "value": 1,
+        "kind": "constant",
+        "source": 14
+      },
+      {
+        "label": "Oil-filled unit's PI, very close to",
+        "value": 1,
+        "kind": "constant",
+        "source": 12
+      },
+      {
+        "label": "Readings in the log",
+        "value": 8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Log scale bottom, MΩ",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Log scale top, MΩ",
+        "value": 10000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Year 1 winding value at 40 °C, MΩ",
+        "value": 1600,
+        "kind": "assumed"
+      },
+      {
+        "label": "Coldest test temperature in the log, °C",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "Hottest test temperature in the log, °C",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Year 8 at 40 °C at the start, 1600 × 0.9^7, MΩ",
+        "value": 765,
+        "kind": "computed"
+      },
+      {
+        "label": "Year 8 PI at the start, 1 + 2 × 0.9^7",
+        "value": 1.96,
+        "kind": "computed"
+      },
+      {
+        "label": "PI with no damp",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "PI track axis top",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Oil-filled PI drawn on the track",
+        "value": 1.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "A's start, MΩ",
+        "value": 4000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Damp in the PI screen, %",
+        "value": 25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Recall reading, MΩ",
+        "value": 400,
+        "kind": "assumed"
+      },
+      {
+        "label": "Recall test temperature, °C",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Recall target temperature, °C",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "Recall answer, 400 × 2, MΩ",
+        "value": 800,
+        "kind": "computed"
+      },
+      {
+        "label": "Raw reading in the correction example, MΩ",
+        "value": 800,
+        "kind": "assumed"
+      },
+      {
+        "label": "Its test temperature, °C",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Corrected to 40 °C, 800 ÷ 2, MΩ",
+        "value": 400,
+        "kind": "computed"
+      },
+      {
+        "label": "Wrong way round, 800 × 2, MΩ",
+        "value": 1600,
+        "kind": "computed"
+      },
+      {
+        "label": "Hot raw reading in the example, MΩ",
+        "value": 300,
+        "kind": "assumed"
+      },
+      {
+        "label": "Its test temperature, °C",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Corrected to 40 °C, 300 × 2, MΩ",
+        "value": 600,
+        "kind": "computed"
+      },
+      {
+        "label": "Corrected reading in year 2, MΩ",
+        "value": 1000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Corrected reading in year 5, MΩ",
+        "value": 700,
+        "kind": "assumed"
+      },
+      {
+        "label": "Fall between them, MΩ",
+        "value": 300,
+        "kind": "computed"
+      },
+      {
+        "label": "Years between them",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Average fall, 300 ÷ 3, MΩ a year",
+        "value": 100,
+        "kind": "computed"
+      },
+      {
+        "label": "One point's slip, 700 ÷ 5, MΩ",
+        "value": 140,
+        "kind": "computed"
+      },
+      {
+        "label": "Other point's slip, 1000 ÷ 2, MΩ",
+        "value": 500,
+        "kind": "computed"
+      },
+      {
+        "label": "Years of flat record on the transformer",
+        "value": 6,
+        "kind": "assumed"
+      },
+      {
+        "label": "Pump motor A now, MΩ",
+        "value": 500,
+        "kind": "assumed"
+      },
+      {
+        "label": "Pump motor B now, MΩ",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Motor A two years ago, MΩ",
+        "value": 2000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Motor A last year, MΩ",
+        "value": 1000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Years motor B has held flat",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example reading, years 1 and 5, MΩ",
+        "value": 800,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example year 5 test temperature, °C",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "One halving on the way, MΩ",
+        "value": 400,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example corrected, 800 ÷ 4, MΩ",
+        "value": 200,
+        "kind": "computed"
+      },
+      {
+        "label": "Wrong way round, 800 × 4, MΩ",
+        "value": 3200,
+        "kind": "computed"
+      },
+      {
+        "label": "Loss in the worked example, MΩ",
+        "value": 600,
+        "kind": "computed"
+      },
+      {
+        "label": "Years in the worked example",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example fall, 600 ÷ 4, MΩ a year",
+        "value": 150,
+        "kind": "computed"
+      },
+      {
+        "label": "Cold morning winding temperature, °C",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Years in the A and B card",
+        "value": 8,
+        "kind": "assumed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "One insulation reading says little about a winding. Correct every reading to one temperature first. Then judge the winding by how its readings move over the years.\n\nInsulation resistance swings with temperature. As a rule of thumb, it halves for every 10 °C the winding warms and doubles for every 10 °C it cools.[^1] So the same winding reads high when tested cold and low when tested hot after a run. Plot raw readings taken through the seasons and they zigzag. The zigzag hides any real change. The cure is [[temperature correction]]: use the same rule to bring each reading to one [[base temperature]]. Say a winding reads 800 MΩ at 30 °C. 40 °C is one 10 °C step warmer, so halve it: 400 MΩ. Another reads 300 MΩ at 50 °C. 40 °C is one step cooler, so double it: 600 MΩ. The lower raw reading was the higher resistance. It was simply taken hotter. Some guides use 20 °C as the base.[^2] Others use 40 °C.[^9] What matters is one base for the machine's whole record.\n\nCorrected, the zigzag settles into a line, and the line shows the insulation itself. Now judge its slope, not its height. A winding's height depends on its size and make, so healthy machines differ. A fall in its own record is what a developing fault looks like. A winding that reads high but falls year after year is the worry. One that reads lower but holds flat is probably fine. A slope needs two readings and the time between them. Say the corrected readings are 1000 MΩ in year 2 and 700 MΩ in year 5. That is 300 MΩ lost over three years, or 100 MΩ a year. One reading alone has no slope. Readings also scatter from one day to the next. So one odd point is a reason to retest. A fall that holds over several years is a reason to look for the cause.\n\nA polarisation index adds a second view. Remember it is the 10-minute reading divided by the 1-minute reading. Good insulation gives 2.0 or more.[^14] The winding barely cools in ten minutes. So both readings carry the same temperature factor, and it cancels in the ratio. That is why PI normally needs no correction. PI is particularly good at showing damp, oil soaking in, and other contamination that spreads through the insulation. One caution: oil-filled equipment such as a transformer gives a PI very close to 1 even when healthy.[^12] Its liquid insulation behaves differently from solid insulation. **Correct every reading to one base temperature, and unless a reading is very low, judge the winding by the slope of its record rather than by any one reading.**[^5]"
+  },
+  "analogy": {
+    "text": "Think of checking a tyre for a slow puncture. A tyre reads higher straight after a long run, while it is hot. So you compare pressures taken cold, or allow for the heat. One good reading tells you nothing about a slow leak. A pressure that drops a little every week does, even while it is still above the minimum.",
+    "breaks": "A tyre's pressure changes only a little with heat, in step with the gas warming. Insulation resistance changes far more, halving for every 10 °C. And a soft tyre is pumped back up, while a falling winding needs its cause found and put right."
+  },
+  "practice": {
+    "text": "- Take each reading the same way every time: the same test voltage, the same timing and the same connections.\n- Write down the winding temperature and the relative humidity with every reading.[^13]\n- Correct each reading to the machine's base temperature. Use the maker's curve if there is one, and halve-per-10 °C if not.\n- Keep one base temperature for the machine's whole record.\n- Plot the corrected readings against the date on a log scale.\n- Judge the slope over several years. Retest before acting on one odd point.\n- Take a PI as well. It normally needs no correction, and a falling PI points to damp or contamination.\n- On oil-filled equipment, expect a PI near 1 when healthy, and trend it against its own history.\n\n**Rule of thumb:** every 10 °C warmer halves the reading, and every 10 °C cooler doubles it.\n\n**Worked example:** In year 1 a pump motor reads 800 MΩ at 40 °C. In year 5 it reads 800 MΩ again, but at 20 °C. Raw, nothing has changed. To correct it, go from 20 °C to 40 °C. That is two 10 °C steps, so halve twice: 800 to 400 to 200 MΩ. The insulation is at a quarter of its year 1 value. It has lost 600 MΩ in four years, 150 MΩ a year. Retest it, take a PI and look for damp.\n\n**Common mistakes**\n- Comparing raw readings taken at different temperatures.\n- Passing a winding on one good reading. A high reading that falls every year is the worry.\n- Reading a rate from one point. A rate needs two readings and the time between them.\n- Changing the base temperature partway through a record.\n- Condemning a winding on one low reading taken cold in humid air. Condensation on the surface may be the cause, so retest once it is dry.\n- Taking a PI near 1 on an oil-filled transformer as a fault, without looking at its history."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "A guide to diagnostic insulation testing above 1 kV",
+      "url": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576",
+      "quote": "for every 10º C increase in temperature, halve the resistance; or for every 10º C decrease in temperature, double the resistance. For example, a 100 GΩ resistance at 20º C becomes 25 GΩ at 40º C."
+    },
+    {
+      "n": 2,
+      "title": "A Stitch in Time",
+      "url": "https://megger.widen.net/s/wzw6pczpxk/a-stitch-in-time",
+      "quote": "you should correct the readings to a base temperature, such as 20°C, or take all your readings at approximately the same temperature"
+    },
+    {
+      "n": 5,
+      "title": "A guide to diagnostic insulation testing above 1 kV",
+      "url": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576",
+      "quote": "Unless the result is catastrophically low, it is best used when trended against previously obtained values."
+    },
+    {
+      "n": 9,
+      "title": "A guide to diagnostic insulation testing above 1 kV",
+      "url": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576",
+      "quote": "insulation resistance is highly temperature dependent, and thus the results should be corrected to a standard temperature, usually 40º C."
+    },
+    {
+      "n": 12,
+      "title": "Polarization index (PI) test | Megger",
+      "url": "https://www.megger.com/en/PIpredictor",
+      "quote": "Carrying out a test on these materials would then produce a result very close to 1. An example is oil filled transformers, because behaviour of liquid insulation is physically different from solid insulation."
+    },
+    {
+      "n": 13,
+      "title": "A guide to diagnostic insulation testing above 1 kV",
+      "url": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576",
+      "quote": "A record of the relative humidity near the equipment at the time of the test is helpful in evaluating the reading and trend as low temperatures and high humidity might suggest condensation on the surface of the insulation."
+    },
+    {
+      "n": 14,
+      "title": "Q and A: Insulation resistance testing | Megger",
+      "url": "https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing",
+      "quote": "the ratio of the resistance measured after 10 minutes to the resistance measured after one minute. This ratio is the polarisation index. If the insulation is in good condition, the PI will be 2.0 or higher."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

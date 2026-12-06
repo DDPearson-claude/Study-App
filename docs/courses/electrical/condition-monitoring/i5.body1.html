@@ -1,0 +1,840 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .fig { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* The starter, the cable, the motor and the end view of its rotor. */
+  .fig .body { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .fig .cable { fill: none; stroke: var(--k-muted); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .core { fill: none; stroke: var(--k-ink); stroke-width: 1.8; stroke-linejoin: round; }
+  .fig .ct { fill: none; stroke: var(--k-accent2); stroke-width: 3; }
+  .fig .leader { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 2 3; }
+  .fig .stator { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; fill-rule: evenodd; }
+  .fig .pole { fill: var(--k-fill3); stroke: var(--k-strong); stroke-width: 1; }
+  .fig .rotor { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .fig .bar { stroke: var(--k-muted); stroke-width: 3.2; stroke-linecap: round; }
+  .fig .bar.br { stroke: var(--k-warn); stroke-width: 3.8; }
+  .fig .shaftc { fill: var(--k-strong); }
+  /* The trace and the spectrum. */
+  .fig .band { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.2; stroke-linejoin: round; }
+  .fig .axis { stroke: var(--k-strong); stroke-width: 1.4; }
+  .fig .tick { stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .spec { fill: none; stroke: var(--k-accent2); stroke-width: 1.7; stroke-linejoin: round; }
+  .fig .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .guide { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  /* The cards. */
+  .fig .card { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .fig .plate { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .fig .rivet { fill: var(--k-strong); }
+  .fig .rowl { stroke: var(--k-line); stroke-width: 1.2; }
+  .fig .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .fig .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .fig .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .fig .lab { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .02em; }
+  .ctl > * + * { margin-top: 12px; }
+  #c-cap .k-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); }
+  #c-clamp .k-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+  #c-cap .k-seg button, #c-clamp .k-seg button { text-align: center; padding-left: 12px; white-space: nowrap; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter, .fig.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing .fig.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, .fig.enter { animation: none; } }
+</style>
+
+<p class="lead">A warm-up question first. Then a seawater pump motor fed from its starter down a long cable, with its current over time and its spectrum. It is an example motor: four-pole, 1470&nbsp;rev/min at full load on 50&nbsp;Hz, with 28 rotor bars.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <div id="texts"></div>
+    <svg class="fig" id="scene" viewBox="0 0 340 178" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <svg class="fig" id="tracefig" viewBox="0 0 340 134" width="100%" role="img" aria-label=""><g id="trace"></g></svg>
+    <svg class="fig" id="specfig" viewBox="0 0 340 200" width="100%" role="img" aria-label=""><g id="spec"></g></svg>
+    <div class="k-readouts" id="outs"></div>
+    <div class="ctl" id="ctl">
+      <div class="row" id="c-break"></div>
+      <div id="c-load"></div>
+      <div id="c-cap"></div>
+      <div id="c-clamp"></div>
+    </div>
+    <p class="say" id="say"></p>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div id="whys"></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+<div id="c-hidden" hidden></div>
+
+<p class="caption">A sketch: sideband sizes, the noise floor and each peak's spread are chosen. Sidebands sit twice the slip frequency from 50 Hz.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const hide = (id, h) => { el(id).toggleAttribute('hidden', !!h); };
+  const near = (a, b, tol) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+  const TWEEN = 0.6;
+  const fix = (v, d) => +(+v).toFixed(d);
+  const fmtN = (v) => { const r = Math.round(v * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
+  const hz = (v) => fmtN(v) + NB + 'Hz';
+  // The lesson's own sources, for the checks that restate them.
+  const SRC_T = 'https://oaktrust.library.tamu.edu/server/api/core/bitstreams/f1ab87ad-ad32-4190-892e-ceeff5c60f80/content';
+  const SRC_I = 'https://ieeexplore.ieee.org/document/930988';
+  const SRC_N = 'https://ndl.ethernet.edu.et/server/api/core/bitstreams/d9718521-e578-4f96-afdc-0bdf7fb30f20/content';
+
+  // ---------- the rule (pure) ----------
+  // Four poles on 50 Hz turn the field at 1500 rev/min. Slip grows in step with the load (the
+  // picture's choice): s = 0.02 × load ÷ 100. The field passes each bar at s × f, and each cycle
+  // brings two poles, so a broken bar makes the current swell and fade at 2sf, which puts two
+  // sidebands at f(1 − 2s) and f(1 + 2s). Each sits 40 − 20 × log10(load ÷ 100) dB below the main
+  // peak (a sketch). A sideband stands clear only above the 50 dB floor and at least two lines
+  // (2 ÷ T Hz, for a capture T s long) from 50 Hz.
+  const F = 50, POLES = 4, NS = 120 * F / POLES, FULL_SLIP = 0.02, BARS = 28, TH = 0.35;
+  const GAP_FULL = 40, FLOOR = 50, DEPTH = 60, LINES = 2, WIN = 4, BIG = 10, SPREAD = 25;
+  const slipOf = (load) => FULL_SLIP * K.clamp(+load, 0, 100) / 100;
+  const offsetOf = (s) => 2 * s * F;
+  const speedOf = (s) => NS * (1 - s);
+  const gapOf = (load) => (+load > 0 ? GAP_FULL - 20 * Math.log10(+load / 100) : Infinity);
+  const ratioOf = (load) => (+load > 0 ? Math.pow(10, -gapOf(load) / 20) : 0);
+  function clear(p) {
+    const load = +p.load, off = offsetOf(slipOf(load));
+    return !!p.broken && load > 0 && gapOf(load) < FLOOR && off >= LINES / +p.capture - 1e-9;
+  }
+  // The trace: the current's height is 1, less a dip each time a pole sits over the broken bar, plus
+  // faint noise at the floor's level. Both the swing and the noise are drawn 10 times larger.
+  const NOISE = [[3.1, 0], [4.7, 1.1], [6.9, 2.3], [9.3, 3.7]], NA = BIG * Math.pow(10, -FLOOR / 20) / NOISE.length;
+  const noise = (t) => NOISE.reduce((s, q) => s + NA * Math.sin(2 * Math.PI * q[0] * t + q[1]), 0);
+  const swingOf = (load, broken) => (broken ? BIG * 2 * ratioOf(load) : 0);
+  const heightAt = (m, beta, t) => 1 - m * Math.cos(POLES * beta) + noise(t);
+  const OPEN = { broken: false, load: 100, capture: 10, clamp: 'starter' };
+  const full = (s) => Object.assign({}, OPEN, s || {});
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const STEPS = [
+    { kind: 'typed', name: 'Slip first', pic: true, view: 'plate', rdur: 1.0,
+      plate: [['poles', '4'], ['supply', '50' + NB + 'Hz'], ['speed', '1437' + NB + 'rev/min']], after: 'slip = 63 ÷ 1500 = 4.2' + NB + '%',
+      ans: 'slip', alabel: 'Slip', unit: '%', answer: fix(100 * (NS - 1437) / NS, 1), decimals: 1, want: '4.2 %',
+      slips: [{ value: 63, hint: 'That is the slip in rev/min. Divide it by 1500.' }, { value: 0.042, hint: 'Give the fraction as a percentage.' },
+        { value: 4.4, hint: "Divide by the field's speed, 1500, not by 1437." }],
+      task: 'Start with slip. A four-pole motor on 50 Hz runs at 1437 rev/min. What is its slip?',
+      hint: 'Take the speed from 1500, then divide by 1500.',
+      why: 'Four poles on 50 Hz give 1500 rev/min. The rotor lags by 1500 − 1437 = 63 rev/min. 63 ÷ 1500 = 0.042, or 4.2 %.',
+      read: 'Start with slip. A four-pole motor on 50 Hz runs at 1437 rev/min. What is its slip?' },
+    { show: true, name: 'One peak', set: {}, demo: { arrive: true }, dur: 2.6, ctl: [],
+      text: 'This seawater pump motor runs at 1470 rev/min at full load. Its starter sits in the switchboard room, far up the cable. A clip-on CT round one phase there feeds an analyser. The trace shows the current against time. The *spectrum* shows how much current there is at each frequency. It reads in decibels below the tallest peak. A current a hundredth of another sits 40 dB below it. With a healthy rotor there is one peak, at 50 Hz. The trace is a steady band.',
+      read: 'This seawater pump motor runs at 1470 rev/min at full load. Its starter sits in the switchboard room, far up the cable. A clip-on CT round one phase there feeds an analyser. The trace shows the current against time. The spectrum shows how much current there is at each frequency. It reads in decibels below the tallest peak. A current a hundredth of another sits 40 dB below it. With a healthy rotor there is one peak, at 50 Hz. The trace is a steady band.',
+      still: full({}) },
+    { show: true, name: 'Break a bar', set: { broken: true }, demo: { from: { broken: false }, at: [[0.8, { broken: true }]] }, dur: 4.6, ctl: ['break'],
+      text: 'Press Break a bar. A broken bar carries no current, so the cage grips the field less there. Seen from the turning field, the poles stand still and the rotor drifts back. The grip dips each time the broken bar passes under a pole. The stator\'s current follows the rotor\'s, as a primary\'s follows its secondary. So the current swells and fades. At full load the field passes the bars at 0.02 × 50 = 1 Hz. Two poles a cycle make 2 swells a second.',
+      read: 'A bar has broken. It carries no current, so the cage grips the field less there. Seen from the turning field, the poles stand still and the rotor drifts back. The grip dips each time the broken bar passes under a pole. The stator\'s current follows the rotor\'s, as a primary\'s follows its secondary. So the current swells and fades. At full load the field passes the bars at 0.02 × 50 = 1 Hz. Two poles a cycle make 2 swells a second.',
+      still: full({ broken: true }) },
+    { kind: 'typed', name: 'Half load', set: { broken: true, load: 50 }, hideTrace: true, hideOff: true, askLabels: true, countLabel: true, rdur: 1.2,
+      ans: 'swell', alabel: 'Swell rate', unit: 'Hz', answer: fix(offsetOf(slipOf(50)), 1), decimals: 1, want: '1 Hz',
+      slips: [{ value: 0.5, hint: 'That is how often the field passes the bars. Each pass brings two poles.' }, { value: 2, hint: 'That was at full load. Work it from this slip, 0.01.' }],
+      task: "At half load this motor's slip is 0.01, at 1485 rev/min. How often does the current swell and fade now?",
+      hint: 'Work out s × f, then double it for the two poles.',
+      why: 'The field passes the bars at 0.01 × 50 = 0.5 Hz. Each pass brings two poles. So the current swells 2 × 0.5 = 1 time a second.',
+      read: "At half load this motor's slip is 0.01, at 1485 rev/min. How often does the current swell and fade now?",
+      still: full({ broken: true, load: 50 }) },
+    { show: true, name: 'Two sidebands', set: { broken: true }, demo: { grow: [0.8, 2.6] }, dur: 3.4, ctl: ['break'],
+      text: 'A current whose height swells and fades is the same as steady waves added together. A 50 Hz wave swelling 2 times a second equals a 50 Hz wave plus two small ones, 2 Hz either side. So the spectrum grows two small peaks, at 48 and 52 Hz. They are called *sidebands*. In general they sit at f(1 − 2s) and f(1 + 2s), where f is the supply frequency. Here each sits 40 dB below the main peak. That is a hundredth of its current.',
+      read: 'A current whose height swells and fades is the same as steady waves added together. A 50 Hz wave swelling 2 times a second equals a 50 Hz wave plus two small ones, 2 Hz either side. So the spectrum grows two small peaks, at 48 and 52 Hz. They are called sidebands. In general they sit at f(1 − 2s) and f(1 + 2s), where f is the supply frequency. Here each sits 40 dB below the main peak. That is a hundredth of its current.',
+      still: full({ broken: true }) },
+    { kind: 'typed', name: 'Lower sideband', set: { broken: true, load: 50 }, hideOff: true, askLabels: true, rdur: 1.0,
+      ans: 'lower', alabel: 'Lower sideband', unit: 'Hz', answer: fix(F - offsetOf(slipOf(50)), 1), decimals: 1, want: '49 Hz',
+      slips: [{ value: 49.5, hint: 'That is s × f away. The sidebands sit 2 × s × f from 50 Hz.' }, { value: 48, hint: 'That was at full load. Use 0.01.' },
+        { value: 51, hint: 'That is the upper one.' }],
+      task: 'At half load the slip is 0.01. At what frequency is the lower sideband?',
+      hint: 'Work out 2 × s × f, then take it from 50 Hz.',
+      why: '2 × 0.01 × 50 = 1 Hz. So the sidebands sit at 50 − 1 = 49 Hz and 50 + 1 = 51 Hz.',
+      read: 'At half load the slip is 0.01. At what frequency is the lower sideband?',
+      still: full({ broken: true, load: 50 }) },
+    { kind: 'pick', name: 'No load', set: { broken: true }, view: 'spec', ctlAfter: ['load'], rdur: 3.2,
+      run: [[0.4, { load: 75 }], [1.1, { load: 50 }], [1.8, { load: 25 }], [2.5, { load: 0 }]],
+      task: 'The motor still has its broken bar. You uncouple the pump and run the motor with no load. What happens to the two sidebands?',
+      opts: ['They stay just as they are', 'They sink into the 50 Hz peak and vanish', 'They stand out more, with less current to hide them'],
+      want: 'They sink into the 50 Hz peak and vanish',
+      hint: 'Think about the slip with no load.',
+      hints: { 'They stay just as they are': 'With no load, how much does the rotor slip?',
+        'They stand out more, with less current to hide them': "The bars' current comes from the slip. With no load there is almost none." },
+      why: "With no load the rotor turns at almost the field's speed. So the bars carry almost no current, and a broken bar has almost nothing to miss. The sidebands cannot be found.",
+      read: 'The motor still has its broken bar. You uncouple the pump and run the motor with no load. What happens to the two sidebands?',
+      still: full({ broken: true, load: 0 }) },
+    { show: true, name: 'Load brings them out', set: { broken: true, load: 50 }, demo: { from: { load: 0 }, at: [[1.0, { load: 25 }], [2.2, { load: 50 }]] }, dur: 3.4, ctl: ['load'],
+      text: 'Drag Load from 0 up to 100 %. The slip grows with the load, so the sidebands slide out from 50 Hz. The bars carry more current, so the sidebands grow too. At 25 % they are still lost in the noise. On real motors, broken bars have been found once the slip passes 35 % of its full-load value. This motor\'s full-load slip is 0.02. So that is a slip of 0.007, or 1489.5 rev/min.',
+      read: 'As the load rises, the slip grows, so the sidebands slide out from 50 Hz. The bars carry more current, so the sidebands grow too. At 25 % they are still lost in the noise. On real motors, broken bars have been found once the slip passes 35 % of its full-load value. This motor\'s full-load slip is 0.02. So that is a slip of 0.007, or 1489.5 rev/min.',
+      still: full({ broken: true, load: 50 }) },
+    { kind: 'typed', name: 'Below what speed', pic: true, view: 'plate', rdur: 1.0,
+      plate: [['poles', '4'], ['supply', '50' + NB + 'Hz'], ['full-load speed', '1440' + NB + 'rev/min']], after: '35' + NB + '% of 60 = 21, so below 1479' + NB + 'rev/min',
+      ans: 'speed', alabel: 'Run below', unit: 'rev/min', answer: Math.round(NS - TH * (NS - 1440)), decimals: 0, want: '1479 rev/min',
+      slips: [{ value: 21, hint: 'That is the slip in rev/min. Take it from 1500.' }, { value: 1461, hint: "Count the slip down from 1500, the field's speed, not from 1440." },
+        { value: 1440, hint: 'That is full load. 35 % of the full-load slip is enough.' }],
+      task: 'Another pump motor runs at 1440 rev/min at full load on 50 Hz. By the 35 % finding, below what speed must it run for a broken bar to show?',
+      hint: 'Find the full-load slip in rev/min, take 35 % of it, then take that from 1500.',
+      why: 'The full-load slip is 1500 − 1440 = 60 rev/min. 35 % of 60 is 21 rev/min. So it must run below 1500 − 21 = 1479 rev/min.',
+      read: 'Another pump motor runs at 1440 rev/min at full load on 50 Hz. By the 35 % finding, below what speed must it run for a broken bar to show?' },
+    { show: true, name: 'Capture time', set: { broken: true, load: 50, capture: 1 }, demo: { from: { capture: 10 }, at: [[0.9, { capture: 5 }], [1.9, { capture: 2 }], [2.9, { capture: 1 }]] }, dur: 3.8, ctl: ['capture'],
+      text: 'The sidebands sit only a hertz or two from a huge peak. To split frequencies that close, the analyser must record for long enough. A capture T seconds long gives lines 1/T apart. Here a sideband stands clear only when it sits at least two lines from the peak. Drag Capture time down to 1 s. The lines spread to 1 Hz apart, and the sidebands smear into the main peak. The trace still swells.',
+      read: 'The sidebands sit only a hertz or two from a huge peak. To split frequencies that close, the analyser must record for long enough. A capture T seconds long gives lines 1/T apart. Here a sideband stands clear only when it sits at least two lines from the peak. At 1 s the lines are 1 Hz apart, and the sidebands smear into the main peak. The trace still swells.',
+      still: full({ broken: true, load: 50, capture: 1 }) },
+    { kind: 'typed', name: 'Shortest capture', set: { broken: true, load: 50, capture: 1 }, ctlAfter: ['capture'], rdur: 1.4,
+      run: [[0.4, { capture: 2 }]],
+      ans: 'cap', alabel: 'Shortest capture', unit: 's', answer: fix(LINES / offsetOf(slipOf(50)), 1), decimals: 1, want: '2 s',
+      slips: [{ value: 1, hint: 'That gives lines 1 Hz apart, so the sideband sits just one line out.' }, { value: 0.5, hint: 'That is the line spacing you need, in Hz. The capture is 1 ÷ 0.5.' }],
+      task: 'At half load the sidebands sit 1 Hz from 50 Hz. A sideband must sit two lines out to stand clear. What is the shortest capture that splits them?',
+      hint: 'Find the line spacing that puts 1 Hz two lines out.',
+      why: 'Two lines in 1 Hz means lines 0.5 Hz apart. A capture of 1 ÷ 0.5 = 2 s gives them.',
+      read: 'At half load the sidebands sit 1 Hz from 50 Hz. A sideband must sit two lines out to stand clear. What is the shortest capture that splits them?',
+      still: full({ broken: true, load: 50, capture: 2 }) },
+    { kind: 'pick', name: 'Where to clip', set: { broken: true }, view: 'scene', ctlAfter: ['clamp'], rdur: 1.0,
+      task: 'This pump motor sits in a hot, cramped machinery space. Its starter is in the switchboard room. Where do you clip the CT?',
+      opts: ['Round one phase at the motor terminals, nearer the fault', 'Round all three phases together at the motor', 'Round one phase at the starter'],
+      want: 'Round one phase at the starter',
+      hint: 'Think about the current along the cable.',
+      hints: { 'Round one phase at the motor terminals, nearer the fault': 'The same current flows the whole length of the cable. Nearer the motor shows nothing more.',
+        'Round all three phases together at the motor': 'Round all three, a balanced current adds up to almost nothing. One phase is enough.' },
+      why: 'The cable carries practically the same current at both ends. So the sidebands reach the starter unchanged. One phase is enough, and you need not enter the machinery space.',
+      read: 'This pump motor sits in a hot, cramped machinery space. Its starter is in the switchboard room. Where do you clip the CT?',
+      still: full({ broken: true }) },
+    { kind: 'pick', name: 'Which bar', set: { broken: true }, view: 'spec', rdur: 1.0,
+      task: 'A colleague sees these sidebands and asks which bar has broken, so it can be repaired. What can you tell them?',
+      opts: ['A bar is likely broken, but the test cannot say which', "Bar 14, where the trace's swell is deepest", 'The bar nearest the phase with the CT on it'],
+      want: 'A bar is likely broken, but the test cannot say which',
+      hint: 'Ask what in the current could name one bar.',
+      hints: { "Bar 14, where the trace's swell is deepest": 'Every swell comes from the same broken bar. Nothing in it names the bar.',
+        'The bar nearest the phase with the CT on it': 'All three phases see the same rotor.' },
+      why: 'The sidebands point to a broken bar. The test cannot say where in the cage it is. That has to be found another way.',
+      read: 'A colleague sees these sidebands and asks which bar has broken, so it can be repaired. What can you tell them?' },
+    { kind: 'typed', name: 'Speed from sidebands', pic: true, view: 'spec', rdur: 1.0,
+      specCard: { off: 1.2, L: GAP_FULL, df: 0.1, vis: 1, txt: ['48.8' + NB + 'Hz', '51.2' + NB + 'Hz'] }, note: '1500 × (1 − 0.012) = 1482' + NB + 'rev/min',
+      ans: 'run', alabel: 'Speed', unit: 'rev/min', answer: Math.round(NS * (1 - 1.2 / (2 * F))), decimals: 0, want: '1482 rev/min',
+      slips: [{ value: 1464, hint: '1.2 Hz is 2 × s × f, not s × f. Halve it first.' }, { value: 18, hint: 'That is the slip in rev/min. Take it from 1500.' }],
+      task: 'A four-pole motor on 50 Hz shows sidebands at 48.8 and 51.2 Hz. At what speed is it running?',
+      hint: 'Find s from the 1.2 Hz gap, then work out 1500 × (1 − s).',
+      why: 'Each sideband sits 1.2 Hz from 50 Hz. 1.2 = 2 × s × 50, so s = 0.012. The speed is 1500 × (1 − 0.012) = 1482 rev/min.',
+      read: 'A four-pole motor on 50 Hz shows sidebands at 48.8 and 51.2 Hz. At what speed is it running?' },
+  ];
+  const FINISH = "A broken bar shows in one phase's current as two small peaks at f(1 ± 2s). They show only when the motor is loaded enough to slip.";
+  const PICK = 'Tap one of the answers.';
+  const runEnd = (d) => Object.assign({}, ...(d.run || []).map((r) => r[1]));
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (Hz|rev\/min|%|dB|s|times)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }
+      const re = /\*([^*]+)\*/g;
+      let from = 0, mm;
+      while ((mm = re.exec(seg))) {
+        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));
+        node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+        from = mm.index + mm[0].length;
+      }
+      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));
+    });
+  }
+  // Each screen keeps its own words, so a sentence stays fixed to its screen.
+  const TASKS = STEPS.map((d) => { const n = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(n, d.show ? d.text : d.task); el('texts').appendChild(n); return n; });
+  const WHYS = STEPS.map((d) => { if (d.show) return null; const n = K.el('div', { class: 'note why' }); write(n, d.why); el('whys').appendChild(n); return n; });
+
+  // ---------- each step's state ----------
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastDim = null, T = Infinity, motionEnd = 0, phase = 'open';
+  let sched = [], schedK = 0, REC = null, SP = null;
+  let tNow = WIN, theta = -1.1, BUF = [], lastSampleT = 0;
+  let lastBroken = false, brokeSince = -Infinity, brOn = false, brSince = -Infinity;
+  const ctlFor = (i, st) => { const d = STEPS[i]; return d.show ? (d.ctl || []) : (solved(st) && d.ctlAfter) || []; };
+  const offHidden = (i, st) => !!STEPS[i].hideOff && !solved(st);
+  function figs(d, st) {
+    const v = d.view && (d.pic || !solved(st)) ? d.view : null;
+    return { v, scene: !v || v === 'scene' || v === 'plate', trace: !v, spec: !v || v === 'spec', live: !v };
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const loadCtl = K.control({ id: 'load', label: 'Load', min: 0, max: 100, step: 25, value: 100, unit: '%', snap: [50, 75], into: '#c-load' });
+  const capCtl = K.choice({ id: 'capture', label: 'Capture time', options: [0.5, 1, 2, 5, 10].map((v) => ({ value: v, label: fmtN(v) + NB + 's' })), value: 10, into: '#c-cap' });
+  const clampCtl = K.choice({ id: 'clamp', label: 'Clamp at', options: [{ value: 'starter', label: 'Starter' }, { value: 'motor', label: 'Motor terminals' }], value: 'starter', into: '#c-clamp' });
+  // Whether a bar is broken is set by the Break a bar button, never by hand.
+  const brokenCtl = K.toggle({ id: 'broken', label: 'A bar broken', value: false, into: '#c-hidden' });
+  function setCtls(s) { loadCtl.set(s.load, true); capCtl.set(s.capture, true); clampCtl.set(s.clamp, true); brokenCtl.set(!!s.broken, true); }
+  function applySet(o) {
+    if ('load' in o) loadCtl.set(o.load, true);
+    if ('capture' in o) capCtl.set(o.capture, true);
+    if ('clamp' in o) clampCtl.set(o.clamp, true);
+    if ('broken' in o) brokenCtl.set(!!o.broken, true);
+  }
+
+  K.model((p) => {
+    const s = slipOf(p.load);
+    return { slip: 100 * s, offset: offsetOf(s), gap: clear(p) ? gapOf(p.load) : 'none' };
+  });
+  K.readout({ id: 'slip', label: 'Slip', unit: '%', decimals: 1, into: '#outs' });
+  K.readout({ id: 'offset', label: 'Sidebands from 50 Hz', decimals: 1, fmt: (v) => (offHidden(at(), S[at()]) ? '?' : K.fmt(v, { decimals: 1 }) + NB + 'Hz'), into: '#outs' });
+  K.readout({ id: 'gap', label: 'Sideband gap', unit: 'dB', decimals: 1, into: '#outs' });
+
+  const ctlNow = () => ctlFor(at(), S[at()]);
+  const breakBtn = K.button({ label: 'Break a bar', into: '#c-break', press: () => {
+    if (finished || ctlNow().indexOf('break') < 0) return;
+    brokenCtl.set(!brokenCtl.get(), true);
+    K.refresh();
+  } });
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+    K.refresh();
+  } }));
+  // A solved puzzle plays what follows from it: a moved setting, a fading label.
+  function onSolve(i) {
+    if (at() !== i) return;
+    const d = STEPS[i];
+    phase = 'run';
+    startSched(d.run || [], d.rdur || 1);
+  }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; onSolve(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); onSolve(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; K.refresh(); return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    else onSolve(i);
+    K.refresh();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+    K.refresh();
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || !d.demo || finished || quiet()) return;
+    reopen(i);
+    startDemo(d);
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; K.refresh(); return; }
+    stepper.set(Math.max(0, at() - 1), true);
+    K.refresh();
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+    K.refresh();
+  } });
+
+  // What a screen opens with: its own settings (a solved puzzle keeps what followed from it), or
+  // where its demonstration starts.
+  function openState(i) {
+    const d = STEPS[i];
+    return full(Object.assign({}, d.set, !d.show && solved(S[i]) ? runEnd(d) : {}));
+  }
+  function reopen(i) {
+    const d = STEPS[i], s = openState(i);
+    setCtls(d.show && d.demo && d.demo.from && !quiet() ? Object.assign({}, s, d.demo.from) : s);
+    const q = K.params();
+    specSync(q, true); refill(q);
+    lastBroken = !!q.broken; brokeSince = -Infinity; brOn = true; brSince = -Infinity;
+  }
+
+  // ---------- motion ----------
+  // One animation drifts the rotor at the slip in real time, scrolls the trace, slides the spectrum
+  // and plays each demonstration and what follows an answer. With reduced motion (and while the
+  // self-test looks) everything opens finished and still.
+  function startSched(list, dur) {
+    sched = list || []; schedK = 0; motionEnd = dur || 0; T = 0;
+    if (quiet()) { while (schedK < sched.length) { applySet(sched[schedK][1]); schedK += 1; } T = Infinity; return; }
+    go();
+  }
+  function startDemo(d) {
+    phase = 'open';
+    if (d.demo.grow && !quiet()) {
+      const tg = specTarget(full(d.set));
+      SP = { from: Object.assign({}, tg, { L: DEPTH + 4, vis: 0 }), to: tg, t: -d.demo.grow[0], dur: d.demo.grow[1] - d.demo.grow[0] };
+    }
+    startSched(d.demo.at || [], d.dur);
+  }
+  const specMoving = () => !!SP && SP.t < SP.dur;
+  const moving = () => !finished && (!STEPS[at()].pic || T < motionEnd || specMoving());
+  const anim = K.anim({ button: false, label: 'The motor', step: (dt) => {
+    if (finished || quiet()) { T = Infinity; return false; }
+    dt = Math.min(Math.max(dt || 0, 0), 0.1);
+    T += dt;
+    if (SP) SP.t += dt;
+    let fresh = false;
+    while (schedK < sched.length && T >= sched[schedK][0]) { applySet(sched[schedK][1]); schedK += 1; fresh = true; }
+    if (!STEPS[at()].pic) advance(dt, K.params());
+    if (fresh) K.refresh(); else paint();
+    return moving();
+  } });
+  function go() { if (!quiet() && moving() && !anim.playing()) anim.play(); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing()) { T = Infinity; paint(); go(); } });
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+  const arr = (t0) => K.arrive(T, t0, K.SOFT);
+
+  // The trace's record: samples 0.02 s apart over the last 4 s. Each keeps the height, the swing it
+  // was drawn with, and u = 4θ ÷ 2π (a pole sits over the broken bar each time u passes a whole number).
+  const DT = 0.02, NSAMP = Math.round(WIN / DT) + 1;
+  const driftOf = (p) => 2 * Math.PI * slipOf(p.load) * NS / 60;
+  function refill(p) {
+    const w = driftOf(p), m = swingOf(p.load, p.broken);
+    BUF = [];
+    for (let k = 0; k < NSAMP; k++) {
+      const t = tNow - WIN + k * DT, th = theta + w * (tNow - t);
+      BUF.push({ t, a: heightAt(m, th, t), u: POLES * th / (2 * Math.PI), m });
+    }
+    lastSampleT = BUF[BUF.length - 1].t;
+  }
+  function advance(dt, p) {
+    const w = driftOf(p), m = swingOf(p.load, p.broken), t0 = tNow, th0 = theta;
+    tNow += dt; theta -= w * dt;
+    while (lastSampleT + DT <= tNow + 1e-9) {
+      const t = lastSampleT + DT, th = th0 - w * (t - t0);
+      BUF.push({ t, a: heightAt(m, th, t), u: POLES * th / (2 * Math.PI), m });
+      lastSampleT = t;
+    }
+    while (BUF.length > NSAMP + 2) BUF.shift();
+  }
+  function dips() {
+    const out = [];
+    for (let k = 1; k < BUF.length; k++) {
+      const a = BUF[k - 1], b = BUF[k];
+      if (b.m > 0 && a.t >= tNow - WIN - 1e-9 && Math.floor(a.u) !== Math.floor(b.u)) {
+        const n = Math.floor(a.u), f = (a.u - n) / (a.u - b.u);
+        out.push(a.t + f * (b.t - a.t));
+      }
+    }
+    return out;
+  }
+
+  // The spectrum's state: where the sidebands sit, how far down, the line spacing, and whether they
+  // stand clear. A change glides there over 0.6 s (1.2 s when a bar first breaks).
+  function specTarget(p) {
+    const load = +p.load, off = offsetOf(slipOf(load)), on = !!p.broken && load > 0;
+    return { off, L: on ? Math.min(DEPTH + 4, gapOf(load)) : DEPTH + 4, df: 1 / +p.capture, vis: clear(p) ? 1 : 0, txt: [hz(F - off), hz(F + off)], on };
+  }
+  const specKey = (c) => [c.off, c.L, c.df, c.vis].map((v) => (+v).toFixed(4)).join('|');
+  const specMix = (a, b, e) => ({ off: K.lerp(a.off, b.off, e), L: K.lerp(a.L, b.L, e), df: K.lerp(a.df, b.df, e), vis: K.lerp(a.vis, b.vis, e), txt: b.txt, on: b.on });
+  function specNow() {
+    if (!SP) return null;
+    if (quiet() || SP.t >= SP.dur) return SP.to;
+    return specMix(SP.from, SP.to, K.ease(K.clamp(SP.t / SP.dur, 0, 1)));
+  }
+  function specSync(p, snap) {
+    const tg = specTarget(p);
+    if (snap || !SP || quiet()) { SP = { from: tg, to: tg, t: 1, dur: 1 }; return; }
+    if (specKey(tg) !== specKey(SP.to)) SP = { from: specNow(), to: tg, t: 0, dur: !SP.to.on && tg.on ? 1.2 : TWEEN };
+  }
+  const brokeA = () => (quiet() || phase === 'free' ? 1 : K.clamp((tNow - brokeSince) / 0.6, 0, 1));
+
+  // ---------- drawing ----------
+  const SV = { scene: el('scene'), trace: el('tracefig'), spec: el('specfig') };
+  const GR = { scene: el('art'), trace: el('trace'), spec: el('spec') };
+  let G = null;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const add = (n) => G.appendChild(n);
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  function part(a, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, Math.min(1, a)); const keep = G; G = g; draw(); G = keep; }
+  const view = (k, h) => SV[k].setAttribute('viewBox', '0 0 340 ' + h);
+  const ring = (cx, cy, R, r) => ['M', cx - R, cy, 'a', R, R, 0, 1, 0, 2 * R, 0, 'a', R, R, 0, 1, 0, -2 * R, 0, 'Z', 'M', cx - r, cy, 'a', r, r, 0, 1, 0, 2 * r, 0, 'a', r, r, 0, 1, 0, -2 * r, 0, 'Z'].join(' ');
+  function sector(cx, cy, ra, rb, a0, a1) {
+    const P = (r, a) => r1(cx + r * Math.cos(a)) + ' ' + r1(cy + r * Math.sin(a));
+    return 'M' + P(ra, a0) + 'L' + P(rb, a0) + 'A' + rb + ' ' + rb + ' 0 0 1 ' + P(rb, a1) + 'L' + P(ra, a1) + 'A' + ra + ' ' + ra + ' 0 0 0 ' + P(ra, a0) + 'Z';
+  }
+
+  // The starter, the long cable and the motor, the clip-on CT, and the end view of the rotor as the
+  // turning field sees it: the poles stand still and the rotor drifts back at the slip.
+  function machine(p) {
+    view('scene', 178);
+    const atMotor = p.clamp === 'motor', load = +p.load;
+    box(8, 22, 62, 44, 'body', 4); tx(39, 49, 'starter', 'tb');
+    tx(8, 84, 'switchboard room', 'mu', 'start');
+    pth('M104 43H116Q124 43 124 51V128Q124 136 116 136H104', 'cable');
+    [34, 43, 52].forEach((y) => pth('M70 ' + y + 'H88L104 43', 'core'));
+    [127, 136, 145].forEach((y) => pth('M104 136L98 ' + y + 'H88', 'core'));
+    box(8, 114, 80, 44, 'body', 4); tx(48, 141, 'motor', 'tb');
+    tx(8, 172, 'machinery space', 'mu', 'start');
+    tx(132, 72, 'long cable', 't', 'start');
+    if (atMotor) { add(K.svg('ellipse', { class: 'ct', cx: 93, cy: 127, rx: 3.5, ry: 6 })); tx(8, 104, 'clip-on CT', 't', 'start'); ln(77, 106, 90, 119, 'leader'); }
+    else { add(K.svg('ellipse', { class: 'ct', cx: 80, cy: 34, rx: 3.5, ry: 6 })); tx(80, 12, 'clip-on CT', 't'); ln(80, 16, 80, 26, 'leader'); }
+    // the end view
+    const CX = 262, CY = 96, s = slipOf(load);
+    tx(CX, 14, 'rotor ' + fmtN(speedOf(s)) + NB + 'rev/min', 'tb');
+    pth(ring(CX, CY, 56, 46), 'stator');
+    for (let k = 0; k < 4; k++) { const a = -Math.PI / 2 + k * Math.PI / 2; pth(sector(CX, CY, 46, 56, a - 0.42, a + 0.42), 'pole'); }
+    tx(CX, 33, 'N', 'tb'); tx(CX + 63, CY + 5, 'S', 'tb', 'start'); tx(CX, CY + 72, 'N', 'tb'); tx(CX - 63, CY + 5, 'S', 'tb', 'end');
+    circ(CX, CY, 42, 'rotor');
+    for (let k = 0; k < BARS; k++) {
+      const a = theta + k * 2 * Math.PI / BARS, c = Math.cos(a), sn = Math.sin(a);
+      ln(CX + 33 * c, CY + 33 * sn, CX + 39 * c, CY + 39 * sn, 'bar');
+    }
+    if (p.broken) part(brokeA(), () => {
+      const c = Math.cos(theta), sn = Math.sin(theta);
+      ln(CX + 33 * c, CY + 33 * sn, CX + 39 * c, CY + 39 * sn, 'bar br');
+      ln(134, 142, 134, 154, 'bar br'); tx(141, 153, 'broken bar', 't', 'start');
+    });
+    circ(CX, CY, 7, 'shaftc');
+    REC.ct = atMotor ? 'motor' : 'starter';
+    REC.said = 'A starter in the switchboard room feeds a seawater pump motor in the machinery space down a long cable. A clip-on CT rings one phase at the ' +
+      (atMotor ? 'motor terminals' : 'starter') + '. Beside it, an end view of the cage rotor in its stator, as the turning field sees it: the four poles stand still' +
+      (load > 0 ? ' and the rotor drifts slowly back.' : ' and the rotor keeps pace with them.') + (p.broken ? ' One bar is broken.' : '');
+  }
+
+  // The current against time over the last 4 s: 200 cycles too close to draw, so a band between its peaks.
+  function drawTrace(d, st, p) {
+    G = GR.trace; G.textContent = '';
+    tx(8, 14, 'current', 'lab', 'start'); tx(332, 14, 'swell and noise drawn 10 times larger', 'mu', 'end');
+    tx(36, 130, '4' + NB + 's ago', 'mu', 'start'); tx(330, 130, 'now', 'mu', 'end');
+    const show = !(d.hideTrace && !solved(st)), dl = dips();
+    let sw = 0;
+    BUF.forEach((b) => { if (b.t >= tNow - WIN - 1e-9) sw = Math.max(sw, Math.abs(b.a - 1)); });
+    REC.traceHidden = !show; REC.swing = sw; REC.dips = dl.length;
+    if (!show) { tx(183, 78, '?', 'tb'); SV.trace.setAttribute('aria-label', 'The current against time, hidden until the answer is checked.'); return; }
+    const swelling = !!p.broken && +p.load > 0;
+    part(d.hideTrace && phase === 'run' ? arr(0.1) : 1, () => {
+      const t0 = tNow - WIN, X = (t) => 36 + K.clamp((t - t0) / WIN, 0, 1) * 294, cy = 70, SC = 28;
+      const pts = BUF.filter((b) => b.t >= t0 - 1e-9);
+      const top = pts.map((b) => r1(X(b.t)) + ' ' + r1(cy - SC * b.a)).join('L');
+      const bot = pts.slice().reverse().map((b) => r1(X(b.t)) + ' ' + r1(cy + SC * b.a)).join('L');
+      const dstr = 'M' + top + 'L' + bot + 'Z';
+      pth(dstr, 'band'); REC.traceD = dstr;
+      const bracket = (x1, x2) => pth('M' + r1(x1) + ' 110V114H' + r1(x2) + 'V110', 'brk');
+      if (d.countLabel && solved(st)) {
+        const n = Math.round(WIN * offsetOf(slipOf(p.load)));
+        if (swelling && n > 0) { const s = n + ' swells in 4' + NB + 's'; bracket(36, 330); tx(183, 130, s, 't'); REC.countTxt = s.replace(/\s/g, ' '); }
+        return;
+      }
+      const can = swelling && dl.length >= 2;
+      if (phase !== 'free') { if (can && !brOn) { brOn = true; brSince = tNow; } if (!can) brOn = false; }
+      if (!can) return;
+      let best = 0;
+      for (let k = 1; k < dl.length - 1; k++) if (Math.abs((dl[k] + dl[k + 1]) / 2 - (tNow - 2)) < Math.abs((dl[best] + dl[best + 1]) / 2 - (tNow - 2))) best = k;
+      const x1 = X(dl[best]), x2 = X(dl[best + 1]);
+      part(quiet() || phase === 'free' ? 1 : K.clamp((tNow - brSince) / 0.6, 0, 1), () => { bracket(x1, x2); tx(K.clamp((x1 + x2) / 2, 130, 236), 130, 'one swell', 't'); });
+    });
+    SV.trace.setAttribute('aria-label', 'The current against time over the last 4 s, drawn as a band' +
+      (swelling ? ', swelling and fading each time a pole passes the broken bar.' : ', flat and steady.'));
+  }
+
+  // The spectrum: how much current at each frequency, 45 to 55 Hz, in dB below the main peak. Each
+  // peak falls 25 dB a line either side (a sketch), so it reaches the floor two lines from its top.
+  function drawSpec(d, st, sp) {
+    G = GR.spec; G.textContent = '';
+    const sv = solved(st), card = !!d.specCard;
+    view('spec', card ? 226 : 200);
+    const X = (f) => 38 + (f - 45) * 25.8, Y = (db) => 44 + K.clamp(db, 0, DEPTH) * 2.2;
+    tx(8, 14, 'spectrum', 'lab', 'start'); tx(84, 14, card ? 'a four-pole motor on 50' + NB + 'Hz' : 'current at each frequency', 'mu', 'start');
+    tx(8, 32, 'dB below the main peak', 'mu', 'start');
+    ln(38, 44, 38, 176, 'axis'); ln(38, 176, 296, 176, 'axis');
+    [0, 20, 40, 60].forEach((v) => { ln(34, Y(v), 38, Y(v), 'tick'); tx(31, Y(v) + 4, String(v), 'mu', 'end'); });
+    for (let f = 45; f <= 55; f++) ln(X(f), 176, X(f), f % 5 ? 179 : 181, 'tick');
+    tx(X(45), 195, '45', 'mu'); tx(X(50), 195, '50', 'mu'); tx(X(55), 195, '55' + NB + 'Hz', 'mu');
+    tx(300, 150, 'noise', 'mu', 'start'); tx(300, 164, 'floor', 'mu', 'start');
+    const lo = F - sp.off, hi = F + sp.off, slope = SPREAD / Math.max(sp.df, 1e-6);
+    const pk = [[F, 0]];
+    if (sp.L < FLOOR && sp.off > 1e-6) pk.push([lo, sp.L], [hi, sp.L]);
+    const lev = (f) => pk.reduce((m, q) => Math.min(m, q[1] + slope * Math.abs(f - q[0])), FLOOR);
+    const xs = [45, 55];
+    pk.forEach((q) => { const w = (FLOOR - q[1]) / slope; xs.push(q[0], q[0] - w, q[0] + w); });
+    pk.forEach((A) => pk.forEach((B) => {
+      if (A[0] >= B[0]) return;
+      const fx = (B[1] - A[1] + slope * (A[0] + B[0])) / (2 * slope);
+      if (fx > A[0] && fx < B[0]) xs.push(fx);
+    }));
+    const fs = xs.filter((f) => f >= 45 && f <= 55).sort((a, b) => a - b).filter((f, k, all) => k === 0 || f - all[k - 1] > 1e-6);
+    const dstr = 'M' + fs.map((f) => r1(X(f)) + ' ' + r1(Y(lev(f)))).join('L');
+    pth(dstr, 'spec'); REC.specD = dstr;
+    const ask = !card && !!d.askLabels && !sv, shown = sp.vis > 0.5 && sp.off > 0.05;
+    if (sp.vis > 0.001 && sp.off > 0.05) {
+      const txt = ask ? ['?', '?'] : sp.txt;
+      if (shown) REC.sbTxt = txt.map((s) => s.replace(/\s/g, ' '));
+      part(sp.vis * (d.askLabels && phase === 'run' ? arr(0.2) : 1), () => { tx(X(lo), 171, txt[0], 'lab'); tx(X(hi), 171, txt[1], 'lab'); });
+      if (!card && sp.L < FLOOR) part(sp.vis, () => {
+        const xb = X(hi) + 10, y0 = Y(0), y1 = Y(sp.L);
+        ln(X(F) + 4, y0, xb - 6, y0, 'guide');
+        pth('M' + r1(xb - 4) + ' ' + r1(y0) + 'H' + r1(xb) + 'V' + r1(y1) + 'H' + r1(xb - 4), 'brk');
+        tx(xb + 5, (y0 + y1) / 2 + 4, 'gap', 't', 'start');
+      });
+    }
+    if (card && sv) part(phase === 'run' ? arr(0.3) : 1, () => tx(170, 218, d.note, 'tb'));
+    SV.spec.setAttribute('aria-label', 'A spectrum from 45 to 55 Hz, in dB below the main peak, with the main peak at 50 Hz' +
+      (shown ? (ask ? ' and two sidebands, one either side.' : ' and two sidebands, at ' + sp.txt[0] + ' and ' + sp.txt[1] + '.') : ' and nothing else above the noise floor.'));
+  }
+
+  // ---------- the puzzle cards ----------
+  function card(h) { view('scene', h); box(10, 6, 320, h - 12, 'card', 12); }
+  function plateCard(d, st) {
+    const sv = solved(st), run = phase === 'run';
+    card(200);
+    tx(170, 28, "the motor's nameplate", 'mu');
+    box(30, 38, 280, 108, 'plate', 6);
+    [[40, 48], [300, 48], [40, 136], [300, 136]].forEach((q) => circ(q[0], q[1], 3, 'rivet'));
+    d.plate.forEach((q, j) => {
+      const y = 70 + j * 28;
+      tx(48, y, q[0], 't', 'start'); tx(292, y, q[1], 'tb', 'end');
+      if (j < d.plate.length - 1) ln(44, y + 10, 296, y + 10, 'rowl');
+    });
+    if (sv) part(run ? arr(0.2) : 1, () => tx(170, 178, d.after, 'tb'));
+    REC.said = 'A card: a motor nameplate reading ' + d.plate.map((q) => q[0] + ' ' + q[1]).join(', ') + '.' + (sv ? ' ' + d.after + '.' : '');
+  }
+
+  // The pictures for a step in a state; returns what they drew, for the checks.
+  function scene(i, st, p, sp) {
+    const d = STEPS[i], f = figs(d, st);
+    REC = { texts: [], said: '', ct: '', traceHidden: false, swing: 0, dips: 0, countTxt: '', sbTxt: [], specD: '', traceD: '',
+      offTxt: offHidden(i, st) ? '?' : 'shown', capHidden: ctlFor(i, st).indexOf('capture') < 0 };
+    if (quiet()) refill(p);
+    G = GR.scene; G.textContent = '';
+    if (d.plate) plateCard(d, st); else machine(p);
+    SV.scene.setAttribute('aria-label', REC.said);
+    drawTrace(d, st, p);
+    drawSpec(d, st, d.specCard || sp || specNow() || specTarget(p));
+    const arrive = d.show && d.demo && d.demo.arrive && phase === 'open';
+    K.fade(GR.scene, arrive ? arr(0.2) : 1, 0); K.fade(GR.trace, arrive ? arr(0.9) : 1, 0); K.fade(GR.spec, arrive ? arr(1.6) : 1, 0);
+    const groups = [];
+    if (f.scene) groups.push(GR.scene);
+    if (f.trace) groups.push(GR.trace);
+    if (f.spec) groups.push(GR.spec);
+    REC.texts = [].concat.apply([], groups.map((g) => Array.from(g.querySelectorAll('text')).map((n) => n.textContent.replace(/\s/g, ' '))));
+    return REC;
+  }
+  function paint() { const i = at(); scene(i, S[i], K.params()); }
+
+  // What is happening now, cause then effect.
+  function sayFor(p) {
+    const load = +p.load, rate = offsetOf(slipOf(load));
+    const pre = p.clamp === 'motor' ? 'The CT at the motor terminals sees practically the same current as at the starter. ' : '';
+    if (!p.broken) return pre + (load > 0 ? 'Every bar carries its share of current, so the cage grips the field evenly. The current is a steady band, with one peak at 50 Hz.'
+      : 'With no load the rotor keeps pace with the field. The current is a steady band, with one peak at 50 Hz.');
+    if (load === 0) return pre + 'With no load the rotor keeps pace with the field, so the bars carry almost no current. The broken bar has nothing to miss, so the sidebands vanish into the main peak.';
+    const first = 'Each time a pole passes the broken bar, the grip dips, so the current swells and fades ' + (rate === 1 ? 'once' : fmtN(rate) + ' times') + ' a second.';
+    if (clear(p)) return pre + first + ' Two sidebands stand clear, at ' + hz(F - rate) + ' and ' + hz(F + rate) + '.';
+    if (gapOf(load) >= FLOOR) return pre + first + ' But at this load the sidebands are too small, so they are lost under the noise floor.';
+    return pre + first + ' But a ' + fmtN(+p.capture) + ' s capture gives lines ' + hz(1 / +p.capture) + ' apart, so the sidebands smear into the main peak.';
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; lastDim = null; enter('stepbox'); phase = 'open'; sched = []; schedK = 0; motionEnd = 0;
+      reopen(i);
+      if (d.show && d.demo && !quiet()) startDemo(d); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (!!p.broken !== lastBroken) { lastBroken = !!p.broken; if (lastBroken) brokeSince = tNow; }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    specSync(p, false);
+    const sv = solved(st), f = figs(d, st), dim = !!d.view && !d.pic && !sv;
+    if (lastDim === true && !dim) ['scene', 'tracefig', 'specfig'].forEach(enter);
+    lastDim = dim;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    TASKS.forEach((n, k) => { n.hidden = k !== i; });
+    WHYS.forEach((n, k) => { if (n) n.hidden = k !== i || !st.why; });
+    paint();
+    // SVG elements have no hidden property: set the attribute itself.
+    hide('scene', !f.scene); hide('tracefig', !f.trace); hide('specfig', !f.spec); hide('outs', !f.live);
+    const sayOn = f.live && (d.show || sv);
+    el('say').hidden = !sayOn;
+    write(el('say'), sayOn ? sayFor(p) : '');
+    const ctl = ctlNow();
+    [['break', 'c-break'], ['load', 'c-load'], ['capture', 'c-cap'], ['clamp', 'c-clamp']].forEach((q) => { el(q[1]).hidden = ctl.indexOf(q[0]) < 0; });
+    el('ctl').hidden = !ctl.length;
+    breakBtn.setLabel(p.broken ? 'Mend the bar' : 'Break a bar');
+    replayBtn.el.hidden = !(d.show && d.demo) || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? "That's it." : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    go();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  const hasWant = (texts, want) => texts.some((t) => {
+    const s = t.replace(/\s/g, ' ');
+    for (let k = s.indexOf(want); k >= 0; k = s.indexOf(want, k + 1)) if (!/[\d.]/.test(s.charAt(k - 1))) return true;
+    return false;
+  });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, over) {
+    const keep = { s: S[i], T, phase, BUF, tNow, theta, lastSampleT, SP };
+    S[i] = st; T = Infinity; phase = 'free';
+    try {
+      const p = Object.assign({}, K.params(), openState(i), over || {});
+      refill(p);
+      return scene(i, st, p, specTarget(p));
+    } finally {
+      S[i] = keep.s; T = keep.T; phase = keep.phase; BUF = keep.BUF; tNow = keep.tNow; theta = keep.theta; lastSampleT = keep.lastSampleT; SP = keep.SP;
+      paint();
+    }
+  }
+
+  K.check('Four poles on 50 Hz turn the field at 1500 rev/min. At full load, 1470 rev/min, the slip is 0.02 or 2.0 %, and the sidebands sit 2.0 Hz either side, at 48 and 52 Hz', () => {
+    const o = K.at({ load: 100, broken: true, capture: 10 }), r = drawn(IX('Two sidebands'), blank(), { load: 100, broken: true, capture: 10 });
+    return NS === 1500 && near(slipOf(100), 0.02) && near(o.slip, 2) && near(o.offset, 2) && near(speedOf(0.02), 1470) &&
+      r.sbTxt.join() === '48 Hz,52 Hz' && r.texts.indexOf('rotor 1470 rev/min') >= 0;
+  });
+  K.check("At full load with a slip of 0.01, sidebands sit ±2 × 0.01 × 50 = ±1 Hz around the 50 Hz component, as this motor's do at half load", () =>
+    near(offsetOf(0.01), 1) && near(slipOf(50), 0.01) && near(K.at({ load: 50 }).offset, 1), { source: SRC_T });
+  K.check('From 100 % down, the slip is 0.02, 0.015, 0.01, 0.005 and 0, at 1470, 1477.5, 1485, 1492.5 and 1500 rev/min, and the sidebands sit at 48 and 52, 48.5 and 51.5, 49 and 51, and 49.5 and 50.5 Hz', () => {
+    const L = [100, 75, 50, 25, 0], sl = [0.02, 0.015, 0.01, 0.005, 0], sp = [1470, 1477.5, 1485, 1492.5, 1500], lo = [48, 48.5, 49, 49.5, 50];
+    return L.every((l, k) => near(slipOf(l), sl[k], 1e-12) && near(speedOf(slipOf(l)), sp[k], 1e-9) && near(F - offsetOf(slipOf(l)), lo[k], 1e-9) && near(F + offsetOf(slipOf(l)), 100 - lo[k], 1e-9));
+  });
+  K.check('The gap is 40 − 20 × log10(load ÷ 100) dB: 40.0, 42.5 and 46.0 dB at 100, 75 and 50 %. At 25 % it would be 52.0 dB, under the 50 dB floor, so it reads none, as it does with a healthy rotor', () =>
+    [100, 75, 50].map((l) => (+K.at({ load: l, broken: true, capture: 10 }).gap).toFixed(1)).join() === '40.0,42.5,46.0' && near(gapOf(25), 52.04, 0.01) &&
+    K.at({ load: 25, broken: true, capture: 10 }).gap === 'none' && K.at({ load: 100, broken: false, capture: 10 }).gap === 'none');
+  K.check('The detection of the twice slip frequency sidebands on no-load is not possible, since the current in the rotor bars is negligible: with no load they sit on the main peak, the trace is flat and the gap reads none', () => {
+    const o = K.at({ load: 0, broken: true, capture: 10 });
+    return o.offset === 0 && o.gap === 'none' && swingOf(0, true) === 0;
+  }, { source: SRC_T });
+  K.check('Broken bars can be detected once the slip is greater than 35 percent of the full-load slip: 0.35 × 0.02 = 0.007, or 1489.5 rev/min, and a motor of 1440 rev/min at full load must run below 1500 − 0.35 × 60 = 1479 rev/min', () =>
+    near(TH * FULL_SLIP, 0.007, 1e-12) && near(speedOf(TH * FULL_SLIP), 1489.5, 1e-9) && near(NS - TH * (NS - 1440), 1479, 1e-9), { source: SRC_T });
+  K.check('A sideband stands clear only two lines, 2 ÷ T Hz, or more from 50 Hz and above the floor: at a 1 s capture only full load shows them, at 0.5 s none do, at 2 s half load still does, and 25 % never does', () => {
+    const vis = (l, c) => typeof K.at({ load: l, broken: true, capture: c }).gap === 'number';
+    return vis(100, 1) && !vis(75, 1) && !vis(50, 1) && [100, 75, 50, 25].every((l) => !vis(l, 0.5)) && vis(50, 2) && vis(75, 2) &&
+      [10, 5, 2, 1, 0.5].every((c) => !vis(25, c)) && vis(50, 10) && vis(50, 5);
+  });
+  K.check('This is a twice slip frequency sideband: at every load the current dips each time a pole passes the broken bar, twice the slip frequency, and each sideband sits that far from the supply frequency', () =>
+    [25, 50, 75, 100].every((l) => { const s = slipOf(l); return near(POLES * s * NS / 60, 2 * s * F, 1e-9) && near(K.at({ load: l }).offset, 2 * s * F, 1e-9); }), { source: SRC_I });
+  K.check('The trace swings 2 % either way at full load, drawn 10 times larger as 20 %. Healthy it is a flat band. At half load it shows 4 swells in its 4 s', () => {
+    const r = drawn(IX('Half load'), solvedSt(), {}), h = drawn(IX('One peak'), blank(), {}), b = drawn(IX('Two sidebands'), blank(), {});
+    return near(swingOf(100, true), 0.2, 1e-12) && near(2 * ratioOf(100), 0.02, 1e-12) && swingOf(100, false) === 0 &&
+      r.dips === 4 && r.countTxt === '4 swells in 4 s' && h.swing < 0.035 && b.swing > 0.19 && b.swing < 0.24;
+  });
+  K.check('Moving the CT from the starter to the motor terminals changes nothing: the ring moves, and the outputs, trace and spectrum stay the same', () => {
+    const a = K.at({ clamp: 'starter', broken: true }), b = K.at({ clamp: 'motor', broken: true }), i = IX('Where to clip');
+    const ra = drawn(i, solvedSt(), { clamp: 'starter' }), rb = drawn(i, solvedSt(), { clamp: 'motor' });
+    return a.slip === b.slip && a.offset === b.offset && a.gap === b.gap && ra.ct === 'starter' && rb.ct === 'motor' &&
+      ra.specD === rb.specD && ra.traceD === rb.traceD && ra.specD.length > 0 && ra.traceD.length > 0;
+  });
+  K.check('The test cannot identify the position in the cage winding where there is a broken bar: whichever bar breaks, the sidebands and the swell are the same, only shifted in time', () => {
+    const m = swingOf(100, true), w = driftOf({ load: 100 });
+    const env = (b0) => { let lo = 9, hi = -9; for (let k = 0; k < 2000; k++) { const v = 1 - m * Math.cos(POLES * (b0 - w * k * 0.002)); lo = Math.min(lo, v); hi = Math.max(hi, v); } return [lo, hi]; };
+    const a = env(0), b = env(1.3);
+    return near(a[0], b[0], 1e-4) && near(a[1], b[1], 1e-4) && near(a[1] - a[0], 2 * m, 1e-4);
+  }, { source: SRC_N });
+  K.check('Every typed answer is worked from the rule (63 ÷ 1500 = 4.2 %, 2 × 0.01 × 50 = 1 Hz, 50 − 1 = 49 Hz, 1500 − 21 = 1479 rev/min, 1 ÷ 0.5 = 2 s, 1500 × 0.988 = 1482 rev/min); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.want, sp);
+      return d.want === d.answer + ' ' + d.unit && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '4.2,1,49,1479,2,1482');
+  K.check('Before a typed answer is checked, nothing on screen shows it; once checked, the picture does', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      const off = !d.hideOff || (a.offTxt === '?' && b.offTxt !== '?');
+      if (d.hideTrace) return off && a.traceHidden && !b.traceHidden;
+      if (d.run) return off && a.capHidden && !b.capHidden && runEnd(d).capture === d.answer;
+      return off && !hasWant(a.texts, d.want) && hasWant(b.texts, d.want);
+    }));
+
+  K.ready();
+</script>

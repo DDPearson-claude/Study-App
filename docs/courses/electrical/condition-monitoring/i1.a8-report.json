@@ -1,0 +1,244 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "If the inspection interval is once per month and the P-F interval is six (6) months, the time between discovery of the potential failure and the functional failure is five (5) months: the rule gives 6 − 1 = 5, and the picture rings the check 1 month after P and runs the warning-left bar 5 months to F",
+        "ok": true,
+        "source": "https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf"
+      },
+      {
+        "label": "If a condition-monitoring task is performed on intervals longer than the P-F interval, the potential failure may not be detected: at every check interval as long as the P-F interval or longer, no check lands between P and F, the warning-left bar is gone and F is marked missed",
+        "ok": true,
+        "source": "https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf"
+      },
+      {
+        "label": "For a condition-monitoring task to be technically feasible, the available P-F interval must be longer than the time required to take action: wherever the warning left is not longer than the time to act, the warning-left bar is drawn in the warning colour and the word reads too short",
+        "ok": true,
+        "source": "https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf"
+      },
+      {
+        "label": "A task interval less than the shortest of the likely P-F intervals gives a reasonable certainty of detecting the potential failure: on the two-way screen, checks closer than the bearing's window find the bearing's fault before F, and they land inside the winding's longer window too",
+        "ok": true,
+        "source": "https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf"
+      },
+      {
+        "label": "The warning left falls by exactly one month for each month added to the check interval, and the first check after P always comes one whole check interval after P, at every P-F interval",
+        "ok": true
+      },
+      {
+        "label": "On the switch, run to failure draws the slide to F with no checks, planned overhaul draws overhauls with heaps of early failures and no checks, and condition-based draws the checks, the ringed check 1 month after P and a 5-month warning-left bar",
+        "ok": true
+      },
+      {
+        "label": "Halving the time between overhauls doubles the heaps of early failures, from 3 to 6, and draws no check",
+        "ok": true
+      },
+      {
+        "label": "Fewest rounds: with a 9-month P-F interval and 3 months to act, every five months leaves 9 − 5 = 4 months, enough; every six months leaves 3, only equal, so too short; every nine months is missed. Before Check no checks are drawn, the key reads every ? months and the readouts show ?; after it the ticks are 5 months apart and the verdict reads enough",
+        "ok": true
+      },
+      {
+        "label": "Every typed answer is worked from the rule, warning left = P-F interval − check interval (6 − 1 = 5, 6 − 3 = 3 and 4 − 2 = 2 months), or on fewest rounds is the longest whole-month check interval that leaves more than the time to act (5 months, as 9 − 5 = 4 is more than 3); each is accepted with or without its unit, and each slip is refused with its own hint",
+        "ok": true
+      },
+      {
+        "label": "Before a typed answer is checked, its picture shows no ringed check and no warning-left bar and the readout shows ?; once checked, the ring sits one check interval after P and the bar runs to F",
+        "ok": true
+      },
+      {
+        "label": "Once answered, the bathtub labels its three stretches early failures, random failures and wear-out; before an answer it labels none of them",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "strat",
+      "ci",
+      "pf",
+      "act"
+    ],
+    "readouts": [
+      "left",
+      "verdict"
+    ],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "The bathtub",
+          "Three ways",
+          "Halve the overhauls",
+          "P and F",
+          "Warning left",
+          "Stepping over",
+          "Life is not warning",
+          "Time to act",
+          "A rewind",
+          "Two numbers",
+          "Fewest rounds",
+          "Two ways to fail",
+          "No warning"
+        ],
+        "value": 0
+      },
+      {
+        "id": "strat",
+        "kind": "choice",
+        "label": "How it is looked after",
+        "options": [
+          "run",
+          "plan",
+          "cbm"
+        ],
+        "labels": [
+          "Run to failure",
+          "Planned overhaul",
+          "Condition-based"
+        ],
+        "value": "cbm",
+        "index": 2,
+        "shown": false
+      },
+      {
+        "id": "ci",
+        "kind": "control",
+        "label": "Check interval",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "log": false,
+        "value": 1,
+        "shown": false,
+        "snap": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "id": "pf",
+        "kind": "control",
+        "label": "P-F interval",
+        "min": 2,
+        "max": 12,
+        "step": 1,
+        "log": false,
+        "value": 6,
+        "shown": false,
+        "snap": [
+          4,
+          6
+        ]
+      },
+      {
+        "id": "act",
+        "kind": "control",
+        "label": "Time to act",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "log": false,
+        "value": 2,
+        "shown": false,
+        "snap": [
+          2
+        ]
+      }
+    ],
+    "actions": [
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "Demonstration"
+    ],
+    "answers": [
+      {
+        "id": "a-w1",
+        "answer": 5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-w2",
+        "answer": 3,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-ci1",
+        "answer": 5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-w3",
+        "answer": 2,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1 (the first step that shows a control)",
+    "strat = \"run\"",
+    "ci = 9.25",
+    "pf = 9.5",
+    "act = 4.75"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-360-light.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-360-light-end.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-360-dark.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-1280-light.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-1280-dark.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i1.a8-1280-dark-end.png"
+  ]
+}

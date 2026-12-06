@@ -1,0 +1,594 @@
+{
+ "iid": "i7",
+ "title": "Making it a routine: baselines, alerts and intervals",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the warning left shrink, then turn too late, when you change the check from monthly to quarterly, because the fault must first climb to the alert line before any check can see it.",
+  "title": "The round",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [
+   {
+    "id": "readings",
+    "label": "Readings taken",
+    "unit": "",
+    "decimals": 0
+   },
+   {
+    "id": "falseAlarms",
+    "label": "False alarms",
+    "unit": "",
+    "decimals": 0
+   },
+   {
+    "id": "warningLeft",
+    "label": "Warning left",
+    "unit": "months",
+    "decimals": 1
+   }
+  ],
+  "whatAmILookingAt": "A short lesson in fourteen small screens on one picture, the round. It shows one pump motor's records over two years, with months 0 to 24 along the bottom. Three panels sit one above another and share that time axis. Top: insulation resistance corrected to 40 °C, in MΩ, with a baseline of 800 MΩ. Middle: vibration at the drive-end bearing, in mm/s RMS, with a baseline of 1.2 mm/s. Faint bands behind it mark the zone limits for a Group 2 motor on a rigid base, at 1.4, 2.8 and 4.5 mm/s. Bottom: one lug's temperature above the matching lugs on the other phases, at the same steady load, its ΔT in °C, with a baseline of 1 °C. Each baseline is a thin dashed line: the reading when the motor was known to be good.\n\nReadings drop in as dots at the check interval. Each one wanders round its baseline with honest noise, drawn from a bell curve. The standard deviations are 40 MΩ, 0.1 mm/s and 0.5 °C. The noise is fixed on each screen, so its stills always look the same, and fresh on each run.\n\nEach panel has an alert line with a drag handle. On insulation it sits below the baseline, since a fault lowers the reading. On vibration and ΔT it sits above. Drag a line, or use its small up and down buttons, and it moves in steps of 10 MΩ, 0.1 mm/s or 0.5 °C. It opens two standard deviations from its baseline: 720 MΩ, 1.4 mm/s and 2 °C. Its value is printed at its right end. A switch, Alert lines, hides all three.\n\nThe controls sit in one row under the panels, and on a phone the row wraps, with no word split. Check every: Week, Month or Quarter. Run. New fault. Repair at month 12, an on/off button. Reset after repair, a switch. Three readouts sit beside them and wrap too: Readings taken, per record; False alarms, across all three records; and Warning left, in months to one decimal place, or – when there is nothing to show.\n\nThe fault. New fault picks one record and a start month P at random, from month 3 to month 17, so that F lands inside the two years. P and F are marked on that panel's time axis, six months apart. From P the reading moves away from its baseline in a straight line, with the noise riding on top. Insulation falls 100 MΩ a month, from 800 to 200 MΩ at F, as a damp winding would. Vibration climbs 0.5 mm/s a month, from 1.2 to 4.2 mm/s at F, as a wearing bearing would. ΔT climbs 2.5 °C a month, from 1 to 16 °C at F, as a loosening lug would. The straight climbs are sketches.\n\nThe rules. Run plays the two years in about 12 seconds, and the readings drop in at the interval. Weekly gives 104 readings per record, monthly 24 and quarterly 8. A false alarm is a reading past its line while its record has no fault: before P, or in a record the fault is not in. Each one is ringed red and counted. The fault is caught by the first reading after P, in the faulty record, that is past its line. A marker rings it, and a bar labelled warning left runs from it to F. Warning left = F − the time of that reading. Beneath it a second bar, time to act, is 2 months long: the time to get the spare, plan the outage and do the work. One word shows the outcome. In time: the warning left is 2 months or more. Too late: it is less. Missed at F: no reading caught it before F, which is always the case with the lines hidden. The run stops at F, or at month 24 with no fault.\n\nThe worst case. A fault crosses its line some time after P, because the reading has to climb to it first. The time from P to the crossing is the gap from baseline to line divided by the climb per month. If the crossing comes just after a reading, the next one comes a whole interval later. So the least warning left is the P-F interval, less the time to reach the line, less one check interval.\n\nThe repair. With Repair at month 12 on, a new bearing is fitted at month 12. The vibration then settles round 0.8 mm/s, its new normal, and a small spanner marks the month. With Reset after repair on, the dashed baseline steps down to 0.8 mm/s, and the alert line moves with it, keeping its distance. So a line at 1.9 mm/s, 0.7 mm/s above the old baseline, drops to 1.5 mm/s. With the switch off, the baseline and line stay where they were, and the old baseline is drawn faded, with the words old baseline.\n\nAfter a puzzle is answered, one line under the panels says what is happening, cause then effect. Screens that only show have no such line. On the read-through each screen is drawn as its still.\n\nScreen 1, do, a typed answer. The card dims to a bell curve of honest readings round their mean, with a band two standard deviations either side. \"Honest readings scatter round their mean. Close to 95 % of them land within two standard deviations. What percentage land more than two standard deviations above the mean?\" Answer: 2.5 %, one decimal place. Also accept 2.3. Slips: 5, hint \"That counts both sides. A high alert line only rings for readings above it.\"; 95, hint \"That is the share inside the band. Look at what lies outside it, above.\" Why: \"5 % lie outside the band. The curve is symmetrical, so half of them, 2.5 %, lie above it. An alert line there rings for about one honest reading in 40.\" Read: the question. Still: the curve, with the 2.5 % above the band shaded.\n\nScreen 2, show. Weekly checks, all three lines at two standard deviations, no fault, run to month 24. The words: \"Here is one pump motor's round over two years. Three records share one time line: insulation corrected to 40 °C, vibration at the drive-end bearing, and one lug's temperature above its neighbours. Each starts at its baseline, taken when the motor was known to be good. Each wanders a little with honest noise. Here each alert line sits two standard deviations from its baseline. Run the clock with weekly readings, and false alarms count up with no fault at all.\" Read: \"Here is one pump motor's round over two years. Three records share one time line: insulation corrected to 40 °C, vibration at the drive-end bearing, and one lug's temperature above its neighbours. Each starts at its baseline, taken when the motor was known to be good. Each wanders a little with honest noise. Each alert line sits two standard deviations from its baseline. With weekly readings, false alarms count up with no fault at all.\" Still: run to month 24, false alarms ringed.\n\nScreen 3, do, a typed answer. The card dims to the vibration panel, weekly, its line at 1.4 mm/s. \"Weekly vibration readings for two years make 104 readings. The alert line sits two standard deviations above the baseline. With no fault, how many false alarms do you expect, to one decimal place?\" Answer: 2.6. Slips: 5.2, hint \"Only readings above the line ring it. That is 2.5 %, not 5 %.\"; 0.6, hint \"That is for monthly readings. Weekly makes 104.\" Why: \"104 × 0.025 = 2.6. Three records set like this give 7.8 false alarms in two years, on average. Lines that ring for nothing teach people to stop listening.\" Read: the question. Still: as set, answered.\n\nScreen 4, show. The card dims to the vibration panel, weekly, no fault, its line dragged to 1.9 mm/s, run to month 24. The words: \"A good line sits clear of the noise, yet close enough to see a real change. For vibration, one standard rule sets the alert at the motor's baseline plus 25 % of the top of zone B. On a Group 2 motor with a rigid base, zone B ends at 2.8 mm/s. So the step is 0.7 mm/s, and a 1.2 mm/s baseline alarms at 1.9 mm/s. The line should not normally go above 3.5 mm/s. Here the noise stays well below it.\" Read: the same words. Still: line at 1.9 mm/s, no false alarms.\n\nScreen 5, do, a typed answer. The vibration panel, its baseline redrawn at 1.6 mm/s, its line hidden until checked. \"Another Group 2 motor on a rigid base has a steady baseline of 1.6 mm/s. Where does its alert line go, in mm/s?\" Answer: 2.3. Slips: 2.0, hint \"Add 25 % of zone B's top, 2.8 mm/s, not 25 % of the baseline.\"; 1.9, hint \"1.9 belonged to a 1.2 mm/s baseline. Start from this motor's own.\"; 3.5, hint \"That is the cap. The line starts from this motor's baseline.\" Why: \"The step is 25 % of 2.8, which is 0.7 mm/s. 1.6 + 0.7 = 2.3 mm/s, well under the 3.5 cap. Remember the motor that sat at 1.6 mm/s for two years, then rose to 2.6 in a month? This line rings for it while it is still in zone B.\" Once answered, the line appears at 2.3 mm/s. Read: the question. Still: as set, answered.\n\nScreen 6, show. Weekly, lines hidden, a wearing bearing with P at month 13.8, run to F. The words: \"Now the lines are gone. The readings still drop in each week. Just before month 14 a bearing starts to wear, and its vibration climbs reading after reading. Nothing on the record says look. So the round goes on until the motor fails at F. Every reading was taken and logged, and none of them led to a decision. A line drawn before the fault turns the same readings into a warning.\" Read: the same words. Still: run to F, outcome Missed at F.\n\nScreen 7, do. The vibration panel, lines hidden, its climbing readings shown to F. \"Two years of weekly vibration readings sit in a logbook. They climbed for months, then the bearing failed with nobody acting. What was missing?\" Choices: \"A number that meant look, set before the fault\" (right); \"More frequent readings\"; \"A more accurate instrument\". Hint for the second: \"Weekly readings already showed the climb. Nothing said it mattered.\" Hint for the third: \"The readings were good enough to show the climb.\" Why: \"The record held the warning, but no line turned it into a decision. An alert line set from the baseline makes a reading ask for action.\" Once answered, the line appears at 1.9 mm/s and rings the first reading past it. Read: the question.\n\nScreen 8, show. Quarterly, vibration line at 1.9 mm/s, the insulation and lug lines at four standard deviations, 640 MΩ and 3 °C, the same bearing fault with P at month 13.8, run to F. The words: \"Now the line is back at 1.9 mm/s. The bearing starts to wear at P and climbs 0.5 mm/s a month. It crosses the line 1.4 months later, at month 15.2, just after a quarterly check. The next check, at month 18, sees it. F comes at month 19.8, so 1.8 months are left. A bearing change needs 2 months here, so the catch is too late. Checked monthly, it would be seen at month 16, with 3.8 months left.\" Read: the same words. Still: run to F, outcome Too late, warning left 1.8 months.\n\nScreen 9, do, a typed answer. The vibration panel, quarterly, line at 1.9 mm/s, P and F marked six months apart, the warning bar hidden. \"Once a bearing starts to wear, its vibration climbs 0.5 mm/s a month from its 1.2 mm/s baseline. The alert line is at 1.9 mm/s, and F comes 6 months after P. Checked every 3 months, what is the least warning left, in months?\" Answer: 1.6. Slips: 3, hint \"The round cannot see it at P. It sees it once the reading passes the line.\"; 4.6, hint \"It can cross just after a check. Take off a whole check interval.\"; 1.4, hint \"That is the time to reach the line. Count on from there to F, less one interval.\" Why: \"The climb to the line is 0.7 mm/s at 0.5 a month, so 1.4 months. That leaves 6 − 1.4 = 4.6 months to F. At worst it crosses just after a check, so take off 3 months. That leaves 1.6 months, short of a 2-month job. Monthly checks would leave 3.6.\" Once answered, the warning bar appears at its shortest. Read: the question. Still: as set, answered.\n\nScreen 10, show. Monthly, Repair at month 12 on, Reset after repair off, a new bearing fault with P at month 16, run to F at month 22. Both lines are drawn: the old one at 1.9 mm/s and, faint, the reset one at 1.5 mm/s. The words: \"At month 12 the bearing is changed. The motor settles round 0.8 mm/s, its new normal. Reset the baseline, and the alert drops to 0.8 + 0.7 = 1.5 mm/s. Forget, and the line stays at 1.9. A new fault starting at month 16 then reaches the old line at month 18.2, not 17.4. That is 0.8 months of warning lost. A repair that raised the level would do the opposite, and the old line could ring for nothing.\" Read: the same words. Still: run to F, both lines drawn.\n\nScreen 11, do, a typed answer. The vibration panel after the repair, settled round 0.8 mm/s, the old line at 1.9 mm/s. \"After a bearing change, a Group 2 motor on a rigid base settles round 0.8 mm/s. What should its alert line be now, in mm/s?\" Answer: 1.5. Slips: 1.9, hint \"That line belonged to the old baseline. The repair gave the motor a new normal.\"; 1.0, hint \"Add 25 % of zone B's top, not 25 % of the baseline.\"; 3.5, hint \"That is the cap, not the line.\" Why: \"A repair that changes the vibration sets a new normal. So take a new baseline, 0.8 mm/s, and add the 0.7 mm/s step. 0.8 + 0.7 = 1.5 mm/s.\" Once answered, Reset after repair switches on and the line steps down. Read: the question. Still: as set, answered.\n\nScreen 12, show. The card dims to one reading's record card beside the insulation panel: date, reading, load, winding temperature, humidity, and the reading corrected to 40 °C. The words: \"A reading only joins its record if it was taken the same way. Log the load, the winding temperature and the humidity with each one. Correct insulation readings to the base temperature before you plot them. Keep each thermal image with its numbers and an alert temperature. Then review the interval itself. If the rounds find few faults, you may stretch it. If faults are common, shorten it. Stay inside the P-F rule either way.\" Read: the same words. Still: the record card shown.\n\nScreen 13, do. The card dims to a row of twelve pump motors, each with four years of ticks and no faults. \"Twelve similar pump motors have had monthly rounds for four years, with no faults found. Their bearings last five years and give six months' warning. What can you do with the interval?\" Choices: \"Stretch it a little, staying well inside six months\" (right); \"Stretch it towards five years, the bearings' life\"; \"Leave it monthly, since an interval is never changed\". Hint for the second: \"Life is not the warning. The check must beat the P-F interval.\" Hint for the third: \"Few faults found is a reason to review it.\" Why: \"Few faults found supports a longer interval. But the check must stay shorter than the P-F interval, less the time to reach the line and the time to act. With six months' warning and two months to act, it stays well under four months.\" Read: the question.\n\nScreen 14, do, a typed answer. The insulation panel, with one new reading not yet plotted. \"A winding reads 300 MΩ at 30 °C. What goes on its plot at the 40 °C base, in MΩ?\" Answer: 150, a whole number. Slips: 600, hint \"Warmer insulation reads lower. Going up 10 °C halves it.\"; 300, hint \"Correct it before it goes on the plot.\" Why: \"Each 10 °C rise halves the resistance. 30 °C to 40 °C is one step, so 300 ÷ 2 = 150 MΩ. Plotted raw at 300, it would look twice as healthy as it is beside readings corrected to 40 °C.\" Once answered, the dot drops onto the plot at 150 MΩ. Read: the question. Still: as set, answered.\n\nSome screens show an idea and the rest ask you to try it.",
+  "ignores": "The faults climb in straight lines, at a steady rate. Real faults usually speed up as they near F, so the time after the line is often shorter than drawn. Each fault gets the same six-month P-F interval, chosen for the example. Readings land exactly on schedule, each with noise of its own, and one fault happens at a time. The lug is read at one steady load. In practice its ΔT changes with the square of the current, so it is compared at like loads. The insulation dots are already corrected to 40 °C. The 25 % rule is for vibration only. The insulation and lug lines are placed by eye for the example, not by a rule. Real routines often add other triggers, such as a fast rate of change or two readings in a row past the line. How each instrument takes its reading is left out.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 14 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Months on the time axis",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Insulation baseline, corrected, MΩ",
+    "value": 800,
+    "kind": "assumed"
+   },
+   {
+    "label": "Base temperature for insulation, °C",
+    "value": 40,
+    "kind": "constant",
+    "source": 23
+   },
+   {
+    "label": "Vibration baseline, mm/s",
+    "value": 1.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Lug ΔT baseline, °C",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Zone A/B limit, Group 2 rigid, mm/s",
+    "value": 1.4,
+    "kind": "constant",
+    "source": 49
+   },
+   {
+    "label": "Zone B/C limit, Group 2 rigid, mm/s",
+    "value": 2.8,
+    "kind": "constant",
+    "source": 49
+   },
+   {
+    "label": "Zone C/D limit, Group 2 rigid, mm/s",
+    "value": 4.5,
+    "kind": "constant",
+    "source": 49
+   },
+   {
+    "label": "Machine group in the zone table",
+    "value": 2,
+    "kind": "constant",
+    "source": 49
+   },
+   {
+    "label": "Insulation noise, one standard deviation, MΩ",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Vibration noise, one standard deviation, mm/s",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Lug ΔT noise, one standard deviation, °C",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Opening line distance, standard deviations",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Insulation line at two standard deviations, MΩ",
+    "value": 720,
+    "kind": "computed"
+   },
+   {
+    "label": "Vibration line at two standard deviations, mm/s",
+    "value": 1.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Lug line at two standard deviations, °C",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Line steps, insulation, MΩ",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Line steps, vibration, mm/s",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Line steps, lug, °C",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Fault start, earliest month",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Fault start, latest month",
+    "value": 17,
+    "kind": "assumed"
+   },
+   {
+    "label": "P-F interval of each fault, months",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Insulation fall after P, MΩ a month",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Insulation at F, MΩ",
+    "value": 200,
+    "kind": "computed"
+   },
+   {
+    "label": "Vibration climb after P, mm/s a month",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Vibration at F, mm/s",
+    "value": 4.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Lug ΔT climb after P, °C a month",
+    "value": 2.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Lug ΔT at F, °C",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Run time for two years, seconds",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Weekly readings per record in two years",
+    "value": 104,
+    "kind": "computed"
+   },
+   {
+    "label": "Monthly readings per record in two years",
+    "value": 24,
+    "kind": "computed"
+   },
+   {
+    "label": "Quarterly readings per record in two years",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Time to act, a bearing change, months",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Share within two standard deviations, close to, %",
+    "value": 95,
+    "kind": "constant"
+   },
+   {
+    "label": "Share outside two standard deviations, %",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Share above two standard deviations, %",
+    "value": 2.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Share above, accepted closer figure, %",
+    "value": 2.3,
+    "kind": "constant"
+   },
+   {
+    "label": "Honest readings per false alarm at that line, about",
+    "value": 40,
+    "kind": "computed"
+   },
+   {
+    "label": "Expected false alarms, weekly, one record",
+    "value": 2.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Expected false alarms, both sides counted, a slip",
+    "value": 5.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Expected false alarms, monthly, a slip",
+    "value": 0.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Records on the round",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Expected false alarms, three records, two years",
+    "value": 7.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Alarm step, share of zone B's top, %",
+    "value": 25,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Alarm step, Group 2 rigid, mm/s",
+    "value": 0.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Alert line for a 1.2 mm/s baseline, mm/s",
+    "value": 1.9,
+    "kind": "constant",
+    "source": 42
+   },
+   {
+    "label": "Alarm cap, times zone B's top",
+    "value": 1.25,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Alarm cap, Group 2 rigid, mm/s",
+    "value": 3.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Second motor's baseline, mm/s",
+    "value": 1.6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second motor's alert line, mm/s",
+    "value": 2.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Baseline times 1.25, a slip, mm/s",
+    "value": 2.0,
+    "kind": "computed"
+   },
+   {
+    "label": "Steady motor's later reading, mm/s",
+    "value": 2.6,
+    "kind": "constant",
+    "source": 44
+   },
+   {
+    "label": "Months the steady motor sat at 1.6 mm/s",
+    "value": 2,
+    "kind": "constant",
+    "source": 44
+   },
+   {
+    "label": "Bearing fault start in screens 6 and 8, month",
+    "value": 13.8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Time to reach the 1.9 line, months",
+    "value": 1.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Line crossing, month",
+    "value": 15.2,
+    "kind": "computed"
+   },
+   {
+    "label": "F in screens 6 and 8, month",
+    "value": 19.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Quarterly check that sees it, month",
+    "value": 18,
+    "kind": "computed"
+   },
+   {
+    "label": "Warning left, quarterly, months",
+    "value": 1.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Monthly check that sees it, month",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Warning left, monthly, months",
+    "value": 3.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Quarterly check interval, months",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Least warning left, quarterly, months",
+    "value": 1.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Line crossing to F, months",
+    "value": 4.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Least warning left, monthly, months",
+    "value": 3.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Repair month",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Vibration after the new bearing, mm/s",
+    "value": 0.8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Reset alert line, mm/s",
+    "value": 1.5,
+    "kind": "computed"
+   },
+   {
+    "label": "New fault start after the repair, month",
+    "value": 16,
+    "kind": "assumed"
+   },
+   {
+    "label": "F after the repair, month",
+    "value": 22,
+    "kind": "computed"
+   },
+   {
+    "label": "Reset line reached, month",
+    "value": 17.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Old line reached, month",
+    "value": 18.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Warning lost by keeping the old line, months",
+    "value": 0.8,
+    "kind": "computed"
+   },
+   {
+    "label": "New baseline times 1.25, a slip, mm/s",
+    "value": 1.0,
+    "kind": "computed"
+   },
+   {
+    "label": "Insulation and lug lines in screen 8, standard deviations",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Insulation line in screen 8, MΩ",
+    "value": 640,
+    "kind": "computed"
+   },
+   {
+    "label": "Lug line in screen 8, °C",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Similar pump motors in the review puzzle",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Years of monthly rounds in the review puzzle",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Bearing life in the review puzzle, years",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Check limit there, six months less two, months",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Halving step for insulation, °C",
+    "value": 10,
+    "kind": "constant",
+    "source": 15
+   },
+   {
+    "label": "Winding reading in the last puzzle, MΩ",
+    "value": 300,
+    "kind": "assumed"
+   },
+   {
+    "label": "Winding temperature in the last puzzle, °C",
+    "value": 30,
+    "kind": "assumed"
+   },
+   {
+    "label": "Corrected to 40 °C, MΩ",
+    "value": 150,
+    "kind": "computed"
+   },
+   {
+    "label": "Doubled instead of halved, a slip, MΩ",
+    "value": 600,
+    "kind": "computed"
+   },
+   {
+    "label": "The course puzzle's two readings, MΩ",
+    "value": 500,
+    "kind": "constant"
+   },
+   {
+    "label": "The course puzzle's lower reading, MΩ",
+    "value": 50,
+    "kind": "constant"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A routine turns readings into decisions. Each record needs a baseline taken when the machine is known to be good. It needs an alert line that marks a real change. And it needs checks close enough together that the alert comes in time to act.\n\nStart with the baseline. It is one point, in one direction, read when the machine is known to be good, at a stated speed and load.[^1] Readings round it never quite repeat. That honest noise follows the bell curve from statistics. Close to 95 % of readings land within two standard deviations, so 2.5 % land more than two above. An alert line there rings for about one honest reading in 40. Weekly readings on three records give 7.8 false alarms in two years. Lines set that tight ring until people stop listening.[^4] With no line at all, the opposite happens: the readings pile up and nothing says look. So the line goes clear of the noise. For vibration, one standard rule sets it at the baseline plus 25 % of the top of zone B.[^3] On a Group 2 motor with a rigid base, a 1.2 mm/s baseline alarms at 1.9 mm/s.[^42] That is seven standard deviations above noise of 0.1 mm/s, yet a wearing bearing soon climbs past it.\n\nThe line also decides when the round can first see a fault. A wearing bearing is not seen at P. It is seen once its climb carries it past the line. At worst it crosses just after a check, and the next check comes a whole interval later. So the least warning left is the time from the crossing to F, less one check interval. It must be longer than the time it takes to act.[^13] A repair that changes the vibration gives the motor a new normal, so the baseline and line are reset with it.[^2] All this rests on records taken the same way each time, with insulation corrected to its base temperature. Then the interval itself is reviewed. If checks find few faults, it can be stretched.[^5] If faults are common, it should be shortened.[^6] The round is a teaching model, with straight-line faults and example noise. Real faults usually speed up as they near F, which leaves even less time after the line.\n\nThat is how the 500 MΩ motor gets caught. Its corrected readings fall towards a line drawn from its own baseline, long before any pass mark fails. **Set each alert line from a known-good baseline and its noise, and check often enough that the warning left beats the time to act.**[^13]"
+ },
+ "analogy": {
+  "text": "Think of an RCD feeding a lot of IT equipment. Each filter leaks a little to earth all the time. That standing leakage is the circuit's normal. If it creeps up close to the trip point, the RCD trips for nothing, and people start to treat its trips as a nuisance. So you keep the normal well below the trip, splitting the load if you must. Then a real earth fault still trips it, and a trip still means something. An alert line needs the same gap: clear of the noise, close enough for a real change.",
+  "breaks": "An RCD watches all the time and acts by itself in milliseconds. A round only samples now and then, and a person decides, so the check interval matters too. And an RCD's trip point is fixed for safety, while an alert line is set from each machine's own baseline."
+ },
+ "practice": {
+  "text": "Safety first. Take running readings, such as vibration and thermal images, only under your site's safe system of work, clear of moving parts and live terminals. Insulation tests are done on a machine that is isolated, locked off and proved dead, and the winding is discharged afterwards.\n\n- Take a baseline when the machine is known to be good: the same point, the same direction, at a stated speed and load.\n- Watch a few readings in steady running, to see how far honest readings wander.\n- Set an alert line on every record before any fault. For vibration, use the baseline plus 25 % of the top of zone B, and normally no more than 1.25 times that top.[^3]\n- Set the interval from the shortest likely P-F interval.[^10] The least warning left is the time from the line crossing to F, less one interval, and it must beat the time to act.\n- Log every reading with its date, load, temperature and humidity.[^27] Correct insulation readings to the base temperature before you plot them.\n- Keep each thermal image with its numbers and an alert temperature, so the next survey shows at once if it has changed.[^8]\n- After a repair that changes a reading, take a new baseline and reset the line.\n- Review the interval as experience builds. Stretch it if few faults turn up, and shorten it if many do.\n\n**Rules of thumb:** A line two standard deviations from the baseline rings for about one honest reading in 40. A record with no line is a logbook, not a routine. Where a machine is watched continuously, the monitoring itself can set the maintenance interval, instead of a fixed table.[^7]\n\n**Worked example:** A Group 2 pump motor on a rigid base reads a steady 1.2 mm/s, so its alert line goes at 1.9 mm/s, 0.7 mm/s above. Say a wearing bearing climbs 0.5 mm/s a month and gives six months from P to F. It takes 1.4 months to reach the line, leaving 4.6 months to F. Checked monthly, the least warning left is 3.6 months, which beats a 2-month bearing change. Checked quarterly, it can be just 1.6 months, too late. After the new bearing, the motor settles round 0.8 mm/s, so the line moves to 1.5 mm/s.\n\n**Common mistakes**\n- Setting lines so tight that they ring every month, until nobody listens.\n- Taking readings with no line, so nothing ever says look.\n- Keeping the old baseline after a repair has set a new normal.\n- Setting the interval from a part's life instead of its P-F interval.[^14]\n- Comparing readings taken at different loads, or insulation not corrected for temperature.\n- Stretching the interval past the P-F rule because nothing has gone wrong yet."
+ },
+ "say": null,
+ "checks": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Trending, Baselines and Alarm Limits | Vibration and Condition Monitoring",
+   "url": "https://siliconwit.com/learn/vibration-condition-monitoring/trending-alarm-limits-baselines",
+   "quote": "A baseline is the level of one measurement point, in one direction, when the machine is known to be in good condition, at a stated speed and load."
+  },
+  {
+   "n": 2,
+   "title": "Severity, trends and alarm limits (Vibration Monitoring by the Numbers) | KEVOS®",
+   "url": "https://kevos.com/reados/publications/vibration-monitoring-by-the-numbers/severity-trends-and-alarm-limits",
+   "quote": "Baselines and limits are reset after every repair that changes a machine’s vibration, because a machine with a new bearing or a freshly balanced rotor has a new normal."
+  },
+  {
+   "n": 3,
+   "title": "ISO 20816 Vibration Limits: Zones A to D Chart in mm/s",
+   "url": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/",
+   "quote": "Set the ALARM limit at your machine's own steady baseline plus 25 percent of the upper limit of Zone B, and do not normally let it exceed 1.25 times that Zone B limit."
+  },
+  {
+   "n": 4,
+   "title": "Trending, Baselines and Alarm Limits | Vibration and Condition Monitoring",
+   "url": "https://siliconwit.com/learn/vibration-condition-monitoring/trending-alarm-limits-baselines",
+   "quote": "The opposite failure is as common: limits set so tight that the alarm sounds every month, until the staff stop listening to it."
+  },
+  {
+   "n": 5,
+   "title": "Maintaining portable electricla equipment",
+   "url": "https://www.hse.gov.uk//pubns/priced/hsg107.pdf",
+   "quote": "Over time, and with practical maintenance experience, it may be possible to extend maintenance intervals if results of checks, inspections or tests show that few faults are found."
+  },
+  {
+   "n": 6,
+   "title": "Maintaining portable electricla equipment",
+   "url": "https://www.hse.gov.uk//pubns/priced/hsg107.pdf",
+   "quote": "However, if faults are common it may be necessary to reduce intervals or take other action to improve maintenance and reduce risk."
+  },
+  {
+   "n": 7,
+   "title": "Understanding 2023 NFPA 70B - Standard for electrical equipment maintenance",
+   "url": "https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/eaton-nfpa-70b-white-paper-wp027024Xen.pdf",
+   "quote": "In the 2023 NFPA 70B standard, language was added to allow continuous monitoring and predictive techniques to drive maintenance intervals compared to the tables provided."
+  },
+  {
+   "n": 8,
+   "title": "Guide to Thermal Imaging in Preventive Maintenance Programs | Fluke",
+   "url": "https://www.fluke.com/en-us/learn/blog/thermal-imaging/preventive-maintenance",
+   "quote": "If the alarm goes off when you take the new measurement, that indicates a significant change in temperature that needs to be investigated"
+  },
+  {
+   "n": 10,
+   "title": "JA1012_200201.fm",
+   "url": "https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf",
+   "quote": "In these cases a task interval must be selected that is less than the shortest of the likely P-F intervals. This ensures a reasonable degree of certainty of detecting the potential failure before it becomes a functional failure."
+  },
+  {
+   "n": 13,
+   "title": "Guidance Notes on Reliability-Centered Maintenance 2018",
+   "url": "https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf",
+   "quote": "For a condition-monitoring task to be technically feasible, the available P-F interval must be longer than the time required to take action to prevent the functional failure (or minimize its effects)."
+  },
+  {
+   "n": 14,
+   "title": "JA1012_200201.fm",
+   "url": "https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf",
+   "quote": "people often have difficulty in distinguishing between the “life” of a component and the P-F interval."
+  },
+  {
+   "n": 27,
+   "title": "A guide to diagnostic insulation testing above 1 kV",
+   "url": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576",
+   "quote": "A record of the relative humidity near the equipment at the time of the test is helpful in evaluating the reading and trend as low temperatures and high humidity might suggest condensation on the surface of the insulation."
+  },
+  {
+   "n": 42,
+   "title": "ISO 20816 Vibration Limits: Zones A to D Chart in mm/s",
+   "url": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/",
+   "quote": "For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s."
+  }
+ ],
+ "confidence": "simplified",
+ "contested": null
+}

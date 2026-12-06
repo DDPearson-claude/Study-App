@@ -1,0 +1,395 @@
+TASK: repair-interactive
+
+The interactive below, written for Dan's learning app, failed its automatic checks. Fix every problem listed and return the complete corrected body. Keep what already works.
+
+## The idea
+Topic: Maintenance and condition monitoring
+Idea: Thermal imaging: reading heat honestly (Judge a thermal image by comparing each joint with similar joints at the same load, knowing which surfaces and conditions make the camera mislead.)
+Kind: mechanism
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is lug B glowing hotter than A and C as you drag the load up, its gap growing fourfold for twice the load, because its joint's extra resistance makes extra I²R heat.
+Title (the app shows it above the frame, so do not repeat it): The board through the camera
+The rule (the app shows it just above the frame, under "What you're looking at"): One card: the board through the camera. A breaker's three outgoing lugs, A, B and C, one for each phase, each with its cable bolted on. The load is balanced, so all three carry the same current. The picture sets the air around them at 30 °C.
+
+A switch offers Visible and Thermal. Visible draws the lugs as your eye sees them, three alike. Thermal colours each lug by the temperature the camera reads. A scale bar from 30 to 100 °C sits beside it, and each lug carries its spot reading.
+
+Each lug makes heat in its own resistance, I²R. Its thermal resistance says how hard that heat finds it to escape. Its rise above the air is the heat times its thermal resistance. So the rise grows with the square of the current. The picture sets a good lug's rise at full load to 25 °C. Rise = 25 °C × (load ÷ 100)² × joint factor. A slider, Load, runs from 0 to 100 % in steps of 20 %, opening at 80 %. So a good lug rises 1, 4, 9, 16 and 25 °C at 20, 40, 60, 80 and 100 % load. A second slider, Lug B's joint, sets B's joint resistance as a multiple of a good joint's. It runs from ×1 to ×4 in steps of 0.5 and opens at ×2.5. A and C stay at ×1. At ×1 all three match at every load, because no lug makes extra heat. At 0 % load all three sit at the air temperature, because no current makes no heat.
+
+A picker, Surface, sets all three lugs to Painted, Taped or Bare copper. It opens on Painted. A surface gives off infrared of its own and reflects infrared from whatever it faces. Its emissivity, from 0 to 1, says how well it gives infrared off. An opaque surface reflects the rest, which is 1 − emissivity. The picture gives paint and tape 0.95 and shiny bare copper 0.1. The camera is set to 0.95 and assumes each lug faces 30 °C air. From what it receives it works back to one temperature. To keep it simple, the picture adds temperatures rather than infrared power. Reading = (e × true temperature + (1 − e) × temperature faced − 0.05 × 30) ÷ 0.95, where e is the lug's emissivity and 0.05 is 1 − 0.95. With e at 0.95, facing 30 °C air, the reading is the true temperature. With e at 0.1 the reading sits close to 30 °C, whatever the lug's true temperature.
+
+A picker, Trap, offers None, Lamp on A, Draught and Fuse blown on C. It opens on None. Lamp on A puts a work lamp whose face is at 100 °C in front of lug A, so A faces 100 °C instead of 30 °C air. Draught halves every lug's rise, because moving air carries heat away faster. The picture chose the half. Fuse blown on C stops C's current, so C makes no heat and sits at 30 °C. A and B carry on as before.
+
+Each spot reading is rounded to the whole degree. Each gap is taken between the rounded readings, so it always matches the numbers drawn. Three readouts: Lug B reads, Widest gap between lugs, and Hottest lug above the air, all in °C. At the opening setting A and C read 46 °C and B reads 70 °C, so the readouts show 70, 24 and 40 °C. A label beside the gap gives its band, from a common guide for similar components. 0 °C: no difference. 1 to 3 °C: possible, investigate. 4 to 15 °C: probable, repair as time permits. Over 15 °C: major, repair at once. On a phone, the three readouts, the switch and each picker's buttons wrap onto more lines rather than squeeze. No word splits.
+
+Screen 1, do, a typed answer. The card dims and shows one cable, its current marked I and then 1.2 I. "The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?" Answer: 1.44. Slips: 1.2, hint "Copper loss is I²R. Multiply 1.2 by itself."; 2.4, hint "Squaring is 1.2 × 1.2, not 1.2 × 2." Why: "Copper loss is I²R. R stays the same. 1.2 × 1.2 = 1.44 times the loss." Read: "The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?"
+
+Screen 2, show. Thermal, load 80 %, Lug B's joint ×2.5, Painted, no trap. The words: "These are a breaker's three outgoing lugs at 80 % load. To the eye they look alike. Tap Visible, then Thermal, to compare. Through the camera, lug B glows. Its joint has 2.5 times a good joint's resistance. It carries the same current as A and C. So it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C." Read: "These are a breaker's three outgoing lugs at 80 % load. To the eye they look alike. Through the camera, lug B glows. Its joint has 2.5 times a good joint's resistance. It carries the same current as A and C. So it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C." Still: as set, Thermal.
+
+Screen 3, do, a typed answer. Thermal, load 20 %, Lug B's joint ×3, Painted: A and C read 31 °C and B reads 33 °C. "At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?" Answer: 32 °C. Slips: 8, hint "The current is 4 times bigger. Heat goes with its square."; 2, hint "The bad joint's extra heat grows with the load. Square the ratio." Why: "80 % is 4 times 20 %. Heat goes with the square of the current, so 4 × 4 = 16 times. 2 × 16 = 32 °C." Once answered, the load slides to 80 % and B reads 78 °C against 46 °C. Read: "At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?" Still: load 80 %, Lug B's joint ×3.
+
+Screen 4, show. Load 20 %, Lug B's joint ×3, Painted. The words: "Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only about a sixth of full-load heat, since 0.4 × 0.4 = 0.16. Drag the load and watch the gap grow with its square." Read: "Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only about a sixth of full-load heat, since 0.4 × 0.4 = 0.16. The gap grows with the square of the load." Still: as set.
+
+Screen 5, do, a typed answer. Load 40 %, Lug B's joint ×2.5, Painted: A and C read 34 °C and B reads 40 °C. "At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?" Answer: 37.5 °C. Slips: 15, hint "That scales with the load alone. Heat goes with its square: 2.5 × 2.5 = 6.25."; 6, hint "Full load is 2.5 times the current. The gap grows." Why: "Full load is 100 ÷ 40 = 2.5 times the current. The heat grows 2.5 × 2.5 = 6.25 times. 6 × 6.25 = 37.5 °C, well over 15 °C." Once answered, a note beside the gap reads "at full load: 6 × 6.25 = 37.5 °C". The load stays at 40 %. Read: "At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?" Still: as set.
+
+Screen 6, show. Load 80 %, Lug B's joint ×2.5, Painted, with a bracket from A to B marked 24 °C and one from the air to A marked 16 °C. The words: "Judge a lug against similar lugs at the same load. A, B and C share the same current and air. So their normal heat cancels out. The gap shows the fault's extra heat alone. B is 40 °C above the air. But 16 °C of that is heat every lug makes at this load. A common guide for similar components reads the gap like this. 1 to 3 °C: investigate. 4 to 15 °C: repair as time permits. Over 15 °C: repair at once." Read: the same words. Still: as set.
+
+Screen 7, do, a typed answer. Load 60 %, Lug B's joint ×3, Painted: A and C read 39 °C and B reads 57 °C. "At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?" Answer: 18 °C. Slips: 27, hint "That is B above the air. Compare it with A and C, which carry the same current."; 9, hint "That is A above the air. Take B minus A." Why: "57 − 39 = 18 °C. That is over 15 °C, so repair at once. B's 27 °C above the air includes the 9 °C every lug makes at this load." Read: "At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?" Still: as set.
+
+Screen 8, show. Bare copper, load 80 %, Lug B's joint ×2.5, no trap: A and C read 32 °C and B reads 34 °C. The words: "The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. Emissivity says how well a surface gives it off, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Shiny bare copper is nearer 0.1. It mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C. A and C read 32 °C. Pick Taped and B reads 70 °C again." Read: "The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. Emissivity says how well a surface gives it off, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Shiny bare copper is nearer 0.1. It mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C. A and C read 32 °C. With tape on, B reads 70 °C again." Still: Bare copper, as set.
+
+Screen 9, do. The card dims and shows two lugs on the same circuit, one bare copper reading 32 °C and one taped reading 46 °C. "Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?" Choices: "Nothing reliable about the bare lug's temperature" (right); "The bare lug is 14 °C cooler"; "The taped lug has a bad joint". Hint for the second: "Shiny copper mostly reflects the air around it. It reads near the air, whatever its temperature." Hint for the third: "The bare reading cannot be compared with the taped one. Make the surfaces alike first." Why: "Bare copper gives off little infrared, so it reads near its surroundings. Here both lugs are in fact at 46 °C. Tape the bare lug while the circuit is dead, then compare like with like." Read: "Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?"
+
+Screen 10, show. Bare copper, Lamp on A, Lug B's joint ×1, load 80 %: A reads 98 °C, B and C read 32 °C. The words: "Two more things fool the camera. A shiny lug reflects anything hot it faces. Here a work lamp at 100 °C faces lug A. All three joints are healthy, yet A reads 98 °C. Painted, A would read 50 °C. That is near its true 46 °C. Moving air fools it too. A draught carries heat away, so a hot spot reads cooler. It can hide a fault altogether." Read: the same words. Still: as set.
+
+Screen 11, do. Painted, Fuse blown on C, Lug B's joint ×1, load 80 %: A and B read 46 °C and C reads 30 °C. "At 80 % load in 30 °C air, two phases of a fused switch read 46 °C. The third reads 30 °C. What does the cool one suggest?" Choices: "It may carry no current, as with a blown fuse" (right); "It is the healthiest phase"; "Nothing, as only hot spots matter". Hint for the second: "The same load on all three should make the same heat. Why would one make none?" Hint for the third: "A gap either way is a clue. Ask why one phase makes no heat." Why: "A phase with no current makes no I²R heat. So it sits at the air temperature. Check the fuse with the circuit dead and isolated." Read: "Two phases of a fused switch read 46 °C at 80 % load in 30 °C air. The third reads 30 °C. What does the cool one suggest?"
+
+Screen 12, do, a typed answer. Painted, Draught, Lug B's joint ×2.5, load 80 %: A and C read 38 °C and B reads 50 °C. "A fan blows across a board. Lug B reads 12 °C above its neighbours. In this picture the draught halves every rise. What would the gap be in still air?" Answer: 24 °C. Slips: 6, hint "Still air lets the heat build back up. Double it, don't halve it."; 12, hint "That is the gap in the draught. Take the draught away." Why: "The draught halves every rise, so it halves the gap too. In still air the gap is 12 × 2 = 24 °C. That is over 15 °C, so repair at once." Once answered, the trap returns to None and the gap reads 24 °C. Read: "A fan blows across a board. Lug B reads 12 °C above its neighbours. If the draught halves every rise, what would the gap be in still air?" Still: as set.
+
+Screen 13, do. Bare copper, load 20 %, Lug B's joint ×2.5, no trap: all three read 30 °C. "A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?" Choices: "Very little until the load is higher and the lugs are taped" (right); "The joints are healthy"; "One more look at the same load will settle it". Hint for the second: "At 20 % load a fault makes little heat. And bare copper reads near the air." Hint for the third: "The same load and the same surface would fool the camera again." Why: "Light load makes little heat. And bare copper reads near its surroundings. Here B's joint is in fact 2.5 times a good one's. Survey at 40 % load or more, through tape or paint fitted while the circuit is dead." Once answered, the surface turns to Taped and the load to 80 %. B reads 70 °C. Read: "A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?" Still: as set.
+
+Some screens show an idea and the rest ask you to try it.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): To keep it simple, the picture adds temperatures. A real camera works with infrared power, which rises with the fourth power of absolute temperature. So real errors differ in size. They still lean the same way. Each lug is drawn at one steady temperature. A real hot spot takes time to warm and spreads along the cable. A and C are identical and the load is balanced. Real phases differ a little. The picture chose to let the draught halve every rise. With a fuse blown on C, A and B carry on as before. On a motor the other two phases would draw more current. The emissivities are chosen values. Real bare copper varies with how tarnished it is. The bands come from one guide, for similar components. How the camera measures, its settings and safe work near open panels are a separate topic, Measurement and test instruments.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 12 in steps of 1, opening at 0
+Outputs (return each from K.model under exactly this key, and show it once: as a K.readout with the same id and the decimals given, which is how the explanation rounds it, or as a label on the drawing when the drawing already shows it, never both. Target checks read K.model, not the tile):
+- id "lugB": Lug B reads (°C), decimals: 0
+- id "gap": Widest gap between lugs (°C), decimals: 0
+- id "aboveAir": Hottest lug above the air (°C), decimals: 0
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 13 (the stepper): 0 (control)
+- Load at the start, %: 80 (control)
+- Load slider, top of range, %: 100 (control)
+- Load slider, bottom of range, %: 0 (control)
+- Load slider step, %: 20 (control)
+- Lug B's joint at the start, times a good joint: 2.5 (control)
+- Lug B's joint slider, top of range: 4 (control)
+- Lug B's joint slider, bottom of range: 1 (control)
+- Lug B's joint slider step: 0.5 (control)
+- Air temperature, °C: 30 (assumed)
+- Good lug's rise at full load, °C: 25 (assumed)
+- Scale bar top, °C: 100 (assumed)
+- Emissivity of paint and tape in the picture: 0.95 (assumed)
+- Emissivity of shiny bare copper in the picture: 0.1 (assumed)
+- Camera's emissivity setting: 0.95 (assumed)
+- Reflected share at the camera's setting, 1 − 0.95: 0.05 (computed)
+- Work lamp's face, °C: 100 (assumed)
+- Share of each rise left in the draught: 0.5 (assumed)
+- Minimum load for a survey, %: 40 (constant, source [1])
+- Guide's lowest gap worth investigating, °C: 1 (constant, source [2])
+- Top of the investigate band, °C: 3 (constant, source [2])
+- Bottom of the probable band, °C: 4 (constant, source [3])
+- Gap above which repair is immediate, °C: 15 (constant, source [3])
+- Good lug's rise at 20 % load, °C: 1 (computed)
+- Good lug's rise at 40 % load, °C: 4 (computed)
+- Good lug's rise at 60 % load, °C: 9 (computed)
+- Good lug's rise at 80 % load, °C: 16 (computed)
+- A and C at the start, 30 + 16, °C: 46 (computed)
+- B at the start, 30 + 16 × 2.5, °C: 70 (computed)
+- Gap at the start, 70 − 46, °C: 24 (computed)
+- B above the air at the start, °C: 40 (computed)
+- Recall: current ratio: 1.2 (assumed)
+- Recall: copper loss ratio, 1.2 × 1.2: 1.44 (computed)
+- Recall slip, 1.2 × 2: 2.4 (computed)
+- Screen 3 load, %: 20 (control)
+- Screen 3 joint, times a good joint: 3 (control)
+- A and C at 20 % load, °C: 31 (computed)
+- B at 20 % load, joint ×3, °C: 33 (computed)
+- Gap at 20 % load, joint ×3, °C: 2 (computed)
+- Load ratio, 80 ÷ 20: 4 (computed)
+- Heat ratio, 4 × 4: 16 (computed)
+- Gap at 80 % load, joint ×3, 2 × 16, °C: 32 (computed)
+- Linear slip, 2 × 4, °C: 8 (computed)
+- B at 80 % load, joint ×3, °C: 78 (computed)
+- Heat share at 40 % load, 0.4 × 0.4: 0.16 (computed)
+- A and C at 40 % load, °C: 34 (computed)
+- B at 40 % load, joint ×2.5, °C: 40 (computed)
+- Gap at 40 % load, °C: 6 (computed)
+- Current ratio to full load, 100 ÷ 40: 2.5 (computed)
+- Heat ratio to full load, 2.5 × 2.5: 6.25 (computed)
+- Gap at full load, 6 × 6.25, °C: 37.5 (computed)
+- Linear slip, 6 × 2.5, °C: 15 (computed)
+- Screen 7 load, %: 60 (control)
+- A and C at 60 % load, °C: 39 (computed)
+- B at 60 % load, joint ×3, °C: 57 (computed)
+- Gap at 60 % load, 57 − 39, °C: 18 (computed)
+- B above the air at 60 % load, °C: 27 (computed)
+- Bare A and C read at 80 % load, °C: 32 (computed)
+- Bare B reads at 80 % load, joint ×2.5, °C: 34 (computed)
+- Bare lug's apparent shortfall, 46 − 32, °C: 14 (computed)
+- Bare A facing the lamp reads, °C: 98 (computed)
+- Painted A facing the lamp reads, °C: 50 (computed)
+- A and B with C's fuse blown, °C: 46 (computed)
+- C with its fuse blown, °C: 30 (computed)
+- A and C in the draught, °C: 38 (computed)
+- B in the draught, °C: 50 (computed)
+- Gap in the draught, °C: 12 (computed)
+- Gap in still air, 12 × 2, °C: 24 (computed)
+- Halved slip, 12 ÷ 2, °C: 6 (computed)
+- Bare lugs at 20 % load read, °C: 30 (computed)
+- Practice: load ratio to full load squared, (100 ÷ 60)²: 2.78 (computed)
+- Practice: gap at full load, 18 × 25 ÷ 9, °C: 50 (computed)
+
+## What the checks found (at 340, 720 and 1040 px wide)
+- While sweeping the controls: output "lugB" has a readout, and the text "These are a breaker's three outgoing lu…" (<p#task.task>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)
+- While sweeping the controls: output "lugB" has a readout, and the text "B 70 °C" (<text.tb>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)
+- While sweeping the controls: output "lugB" has a readout, and the aria-label of <svg#scene.scene> ("Three painted lugs, A, B and C, on a br…") prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)
+- While sweeping the controls: output "gap" has a readout, and the text "Light loads make little heat, so a faul…" (<p#task.task>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)
+
+## How to fix the usual problems
+- A thrown error (also from a K.button press or a K.anim step): go to the body line it names; check element ids, variable names and the kit call signatures.
+- NaN or Infinity: guard the maths at the ends of every control's range (division by zero, log of 0, square root of a negative), or start the range where the rule makes sense.
+- A model output that is a list or object: K.model returns single numbers or short strings; keep lists in your own variables.
+- Too wide at 340 px: let rows wrap (flex-wrap), use width:100% and max-width:100%, give SVG a viewBox with width 100%, no fixed widths over 300 px, shorter labels.
+- Text cut off: shorten it or let it wrap, or give it room (a wider box, a bigger viewBox); never cut it off or hide the overflow. SVG labels printed over each other, even by a letter or two: move one, or place them with K.labels. A plot's axis title too long for a phone: shorten it (about 30 characters). A word split across two lines (often at Text size XL): size its grid columns or tiles in rem, not px (minmax(6rem, 1fr)), so they reflow to fewer, wider columns; or use a shorter word.
+- SVG text too small on a phone: font-size 13-16 in a drawing about 340 wide. A line or arrowhead through a label: place the label with K.labels and pass that line in avoid, or stop the line short of it. More labels than room (K.labels says avoid cannot be honoured): label fewer things, or move the names into a key under the drawing or a list beside it.
+- A readout's value printed elsewhere (a label, an aria-label or a plot label that follows it): while Dan answers a check the app hides only the readout and the .say line, so show the number in the readout alone and name the thing elsewhere.
+- Text hard to read (contrast) or a colour name: ink, muted, accent2, accent, warn or good (on-accent2 on navy), as var(--k-…) or K.color set in K.update, so it follows the theme.
+- A blank hole before Dan moves: hide only the answer (a line, a mark, a sentence), never a whole figure.
+- The first control far below the main figure (phone layout): put the visual and its controls together with K.stage(visual, controls), secondary figures below.
+- K.sound: frequencies 20 to 20,000 Hz (200 to 2,000 for anything Dan must hear on a phone), dur above 0 and at most 10 s, gain 0 to 1, a listed type; play it from a K.button press.
+- Navigation, links out, connections or frames: everything stays on this page (no <a href> or forms, no location changes, no WebSocket, XMLHttpRequest or iframes); name sources in words.
+- A failing check: work the expected value out again by hand. Fix whichever is wrong, the model or the check. Never delete a correct check or change its expected answer to pass. A tolerance that was unrealistically tight (a millionth, where square roots or small steps meet rounding) may be widened to a sensible one (a thousandth of the size).
+- Slow updates: sample curves less densely and do not rebuild large parts of the page on every change.
+- Missing ids: use exactly the ids listed; an output must be a key of the object K.model returns.
+- An unlisted web address: delete it, and the {source} that held it.
+- A target out of reach: make the model follow the lesson's rule with the lesson's ranges and opening values, so moving that one control brings the output to the target.
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Guide to Thermal Imaging in Preventive Maintenance Programs | Fluke (https://www.fluke.com/en-us/learn/blog/thermal-imaging/preventive-maintenance): "Verify that the target system is operating at a minimum 40% of load (lighter loads don’t produce much heat, making it hard to detect problems)."
+[2] Thermal Imaging for Predictive Electrical Maintenance | MD Electric Group (https://mdeg.us/blog/thermal-imaging-predictive-maintenance): "For similar components, a difference of 1 to 3 degrees Celsius is a possible deficiency that warrants investigation"
+[3] Thermal Imaging for Predictive Electrical Maintenance | MD Electric Group (https://mdeg.us/blog/thermal-imaging-predictive-maintenance): "4 to 15 degrees indicates a probable deficiency to be repaired as time permits; more than 15 degrees is a major discrepancy to be repaired immediately."
+[4] APP NOTE: 3358415 Electrical inspections using thermal imaging (https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf): "Heating is generally related to the square of the current"
+[5] Thermal imaging electrical maintenance application - ISA (https://www.isa.org/intech-home/2016/january-february/features/thermal-imaging-electrical-maintenance-application): "look for a spot that is hotter than similar equipment under the same load conditions that you do not expect."
+[6] Fixing Infrared Thermography Issues on Reflective Surfaces | Fluke (https://www.fluke.com/en/learn/blog/thermal-imaging/fixing-thermography-reflectivity): "It means that you cannot accurately measure the temperature of most bare metals."
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## The body that failed
+The body you just wrote (/home/user/Study-App/build/electrical/condition-monitoring/i3.body1.x.html). You already have it; it is not repeated here. Return the complete corrected body.
+
+## Output
+Return ONLY the complete corrected body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

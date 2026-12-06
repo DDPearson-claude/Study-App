@@ -1,0 +1,461 @@
+{
+  "iid": "i3",
+  "title": "Thermal imaging: reading heat honestly",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is lug B glow hotter than A and C, its gap growing fourfold for twice the load, when you drag the load up, because its joint's extra resistance makes extra I²R heat.",
+    "title": "The board through the camera",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [
+      {
+        "id": "lugB",
+        "label": "Lug B reads",
+        "unit": "°C",
+        "decimals": 0
+      },
+      {
+        "id": "gap",
+        "label": "Widest gap between lugs",
+        "unit": "°C",
+        "decimals": 0
+      },
+      {
+        "id": "aboveAir",
+        "label": "Hottest lug above the air",
+        "unit": "°C",
+        "decimals": 0
+      }
+    ],
+    "whatAmILookingAt": "One card: the board through the camera. A breaker's three outgoing lugs, A, B and C, one for each phase, each with its cable bolted on. The load is balanced, so all three carry the same current. The air around them is at 30 °C. The picture chose that.\n\nA switch, Visible and Thermal. Visible draws the lugs as your eye sees them: three alike. Thermal colours each lug by the temperature the camera reads. A scale bar from 30 to 100 °C sits beside it, and each lug carries its spot reading.\n\nEach lug makes heat in its own resistance, I²R. Its rise above the air is that heat times its thermal resistance, how hard the heat finds it to escape. So the rise grows with the square of the current. In the picture a good lug rises 25 °C at full load. The picture chose that. Rise = 25 °C × (load ÷ 100)² × joint factor. A slider, Load, runs from 0 to 100 % in steps of 20 %, opening at 80 %. So a good lug rises 1, 4, 9, 16 and 25 °C at 20, 40, 60, 80 and 100 % load. A second slider, Lug B's joint, sets B's joint resistance as a multiple of a good joint's, from ×1 to ×4 in steps of 0.5, opening at ×2.5. A and C stay at ×1. At ×1 all three match at every load, because no lug makes extra heat. At 0 % load all three sit at the air temperature, because no current makes no heat.\n\nA picker, Surface: Painted, Taped and Bare copper, for all three lugs. It opens on Painted. A surface gives off infrared of its own and reflects infrared from whatever it faces. Its emissivity, from 0 to 1, says how well it gives infrared off. An opaque surface reflects the rest, 1 − emissivity. The picture chose 0.95 for paint and tape and 0.1 for shiny bare copper. The camera is set to 0.95 and assumes each lug faces 30 °C air. From what it receives it works back to one temperature. As a simplification the picture adds temperatures rather than infrared power: reading = (e × true temperature + (1 − e) × temperature faced − 0.05 × 30) ÷ 0.95, where e is the lug's emissivity and 0.05 is 1 − 0.95. With e at 0.95, facing 30 °C air, the reading is the true temperature. With e at 0.1 the reading sits close to 30 °C, whatever the lug's true temperature.\n\nA picker, Trap: None, Lamp on A, Draught and Fuse blown on C. It opens on None. Lamp on A puts a work lamp whose face is at 100 °C in front of lug A, so A faces 100 °C instead of 30 °C air. Draught halves every lug's rise, because moving air carries heat away faster. The picture chose the half. Fuse blown on C stops C's current, so C makes no heat and sits at 30 °C. A and B carry on as before.\n\nEach spot reading is rounded to the whole degree. Each gap is taken between the rounded readings, so it always matches the numbers drawn. Three readouts: Lug B reads, Widest gap between lugs, and Hottest lug above the air, all in °C. At the opening setting A and C read 46 °C and B reads 70 °C, so the readouts show 70, 24 and 40 °C. Beside the gap a label gives its band, from one guide for similar components: 0 °C, no difference; 1 to 3 °C, possible, investigate; 4 to 15 °C, probable, repair as time permits; over 15 °C, major, repair at once. On a phone the three readouts, the switch and each picker's buttons wrap onto more lines rather than squeeze, and no word splits.\n\nScreen 1, do, a typed answer. The card dims and shows one cable, its current marked I and then 1.2 I. \"The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?\" Answer: 1.44. Slips: 1.2, hint \"Copper loss is I²R. Multiply 1.2 by itself.\"; 2.4, hint \"Squaring is 1.2 × 1.2, not 1.2 × 2.\" Why: \"Copper loss is I²R, and R stays the same. 1.2 × 1.2 = 1.44 times the loss.\" Read: \"The current in a cable rises to 1.2 times what it was. By how many times does its copper loss rise?\"\n\nScreen 2, show. Thermal, load 80 %, Lug B's joint ×2.5, Painted, no trap. The words: \"These are a breaker's three outgoing lugs at 80 % load. To the eye they look alike. Tap Visible, then Thermal, to compare. Through the camera, lug B glows. Its joint has 2.5 times a good joint's resistance. It carries the same current as A and C, so it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C.\" Read: \"These are a breaker's three outgoing lugs at 80 % load. To the eye they look alike. Through the camera, lug B glows. Its joint has 2.5 times a good joint's resistance. It carries the same current as A and C, so it makes 2.5 times their I²R heat. A and C read 46 °C. B reads 70 °C.\" Still: as set, Thermal.\n\nScreen 3, do, a typed answer. Thermal, load 20 %, Lug B's joint ×3, Painted: A and C read 31 °C and B reads 33 °C. \"At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?\" Answer: 32 °C. Slips: 8, hint \"The current is 4 times bigger. Heat goes with its square.\"; 2, hint \"The bad joint's extra heat grows with the load. Square the ratio.\" Why: \"80 % is 4 times 20 %. Heat goes with the square of the current, so 4 × 4 = 16 times. 2 × 16 = 32 °C.\" Once answered, the load slides to 80 % and B reads 78 °C against 46 °C. Read: \"At 20 % load, lug B reads 2 °C above its neighbours. The load rises to 80 %. What gap do you expect?\" Still: load 80 %, Lug B's joint ×3.\n\nScreen 4, show. Load 20 %, Lug B's joint ×3, Painted. The words: \"Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only a sixth or so of full-load heat, as 0.4 × 0.4 = 0.16. Drag the load and watch the gap grow with its square.\" Read: \"Light loads make little heat, so a fault is hard to see. At 20 % load, B is just 2 °C above its neighbours. At 80 % it was 32 °C. So survey with the load at 40 % or more. Even 40 % gives only a sixth or so of full-load heat, as 0.4 × 0.4 = 0.16. The gap grows with the square of the load.\" Still: as set.\n\nScreen 5, do, a typed answer. Load 40 %, Lug B's joint ×2.5, Painted: A and C read 34 °C and B reads 40 °C. \"At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?\" Answer: 37.5 °C. Slips: 15, hint \"That scales with the load alone. Heat goes with its square: 2.5 × 2.5 = 6.25.\"; 6, hint \"Full load is 2.5 times the current. The gap grows.\" Why: \"Full load is 100 ÷ 40 = 2.5 times the current. The heat grows 2.5 × 2.5 = 6.25 times. 6 × 6.25 = 37.5 °C, well over 15 °C.\" Once answered, a note beside the gap reads \"at full load: 6 × 6.25 = 37.5 °C\". The load stays at 40 %. Read: \"At 40 % load, lug B reads 6 °C above its neighbours. What would the gap be at full load?\" Still: as set.\n\nScreen 6, show. Load 80 %, Lug B's joint ×2.5, Painted, with a bracket from A to B marked 24 °C and one from the air to A marked 16 °C. The words: \"Judge a lug against similar lugs at the same load. A, B and C share the same current and air. So their normal heat cancels, and the gap shows the fault's extra heat alone. B is 40 °C above the air. But 16 °C of that is heat every lug makes at this load. One guide for similar components reads the gap: 1 to 3 °C, investigate. 4 to 15 °C, repair as time permits. Over 15 °C, repair at once.\" Read: the same words. Still: as set.\n\nScreen 7, do, a typed answer. Load 60 %, Lug B's joint ×3, Painted: A and C read 39 °C and B reads 57 °C. \"At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?\" Answer: 18 °C. Slips: 27, hint \"That is B above the air. Compare it with A and C, which carry the same current.\"; 9, hint \"That is A above the air. Take B minus A.\" Why: \"57 − 39 = 18 °C. That is over 15 °C, so repair at once. B's 27 °C above the air includes the 9 °C every lug makes at this load.\" Read: \"At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. How far is B above its neighbours?\" Still: as set.\n\nScreen 8, show. Bare copper, load 80 %, Lug B's joint ×2.5, no trap: A and C read 32 °C and B reads 34 °C. The words: \"The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. How well it gives it off is its emissivity, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Shiny bare copper, say 0.1, mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C, and A and C read 32 °C. Pick Taped and B reads 70 °C again.\" Read: \"The camera reads infrared, not temperature. A surface gives off some and reflects some from what it faces. How well it gives it off is its emissivity, from 0 to 1. This camera is set to 0.95, which suits paint and tape. Shiny bare copper, say 0.1, mostly reflects the 30 °C air. So the joint at 70 °C reads 34 °C, and A and C read 32 °C. Taped, B reads 70 °C again.\" Still: Bare copper, as set.\n\nScreen 9, do. The card dims and shows two lugs on the same circuit, one bare copper reading 32 °C and one taped reading 46 °C. \"Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?\" Choices: \"Nothing reliable about the bare lug's temperature\" (right); \"The bare lug is 14 °C cooler\"; \"The taped lug has a bad joint\". Hint for the second: \"Shiny copper mostly reflects the air around it. It reads near the air, whatever its temperature.\" Hint for the third: \"The bare reading cannot be compared with the taped one. Make the surfaces alike first.\" Why: \"Bare copper gives off little infrared, so it reads near its surroundings. Here both lugs are in fact at 46 °C. Tape the bare lug while the circuit is dead, then compare like with like.\" Read: \"Two lugs carry the same current. A bare copper one reads 32 °C. A taped one reads 46 °C. What does the camera tell you?\"\n\nScreen 10, show. Bare copper, Lamp on A, Lug B's joint ×1, load 80 %: A reads 98 °C, B and C read 32 °C. The words: \"Two more things fool the camera. A shiny lug reflects anything hot it faces. Here a work lamp at 100 °C faces lug A. All three joints are healthy, yet A reads 98 °C. Painted, A would read 50 °C, near its true 46 °C. Moving air fools it too. A draught carries heat away, so a hot spot reads cooler. It can hide a fault altogether.\" Read: the same words. Still: as set.\n\nScreen 11, do. Painted, Fuse blown on C, Lug B's joint ×1, load 80 %: A and B read 46 °C and C reads 30 °C. \"At 80 % load in 30 °C air, two phases of a fused switch read 46 °C. The third reads 30 °C. What does the cool one suggest?\" Choices: \"It may carry no current, as with a blown fuse\" (right); \"It is the healthiest phase\"; \"Nothing, as only hot spots matter\". Hint for the second: \"The same load on all three should make the same heat. Why would one make none?\" Hint for the third: \"A gap either way is a clue. Ask why one phase makes no heat.\" Why: \"A phase with no current makes no I²R heat, so it sits at the air temperature. Check the fuse with the circuit dead and isolated.\" Read: \"Two phases of a fused switch read 46 °C at 80 % load in 30 °C air. The third reads 30 °C. What does the cool one suggest?\"\n\nScreen 12, do, a typed answer. Painted, Draught, Lug B's joint ×2.5, load 80 %: A and C read 38 °C and B reads 50 °C. \"A fan blows across a board. Lug B reads 12 °C above its neighbours. In this picture the draught halves every rise. What would the gap be in still air?\" Answer: 24 °C. Slips: 6, hint \"Still air lets the heat build back up. Double it, don't halve it.\"; 12, hint \"That is the gap in the draught. Take the draught away.\" Why: \"The draught halves every rise, so it halves the gap too. In still air the gap is 12 × 2 = 24 °C. That is over 15 °C, so repair at once.\" Once answered, the trap returns to None and the gap reads 24 °C. Read: \"A fan blows across a board. Lug B reads 12 °C above its neighbours. If the draught halves every rise, what would the gap be in still air?\" Still: as set.\n\nScreen 13, do. Bare copper, load 20 %, Lug B's joint ×2.5, no trap: all three read 30 °C. \"A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?\" Choices: \"Very little until the load is higher and the lugs are taped\" (right); \"The joints are healthy\"; \"One more look at the same load will settle it\". Hint for the second: \"At 20 % load a fault makes little heat. And bare copper reads near the air.\" Hint for the third: \"The same load and the same surface would fool the camera again.\" Why: \"Light load makes little heat, and bare copper reads near its surroundings. Here B's joint is in fact 2.5 times a good one's. Survey at 40 % load or more, through tape or paint fitted while the circuit is dead.\" Once answered, the surface turns to Taped and the load to 80 %, and B reads 70 °C. Read: \"A survey at 20 % load finds three bare copper lugs all reading 30 °C. What can you conclude?\" Still: as set.\n\nSome screens show an idea and the rest ask you to try it.",
+    "ignores": "The picture adds temperatures as a simplification. A real camera works with infrared power, which rises with the fourth power of absolute temperature. So real errors differ in size, though they lean the same way. Each lug is drawn at one steady temperature. A real hot spot takes time to warm and spreads along the cable. A and C are identical and the load is balanced. Real phases differ a little. The draught halving every rise is the picture's choice. With a fuse blown on C, A and B carry on as before. On a motor the other two phases would draw more current. The emissivities are chosen values. Real bare copper varies with how tarnished it is. The bands are one guide's, for similar components. How the camera measures, its settings and working safely near open panels are left to Measurement and test instruments.",
+    "numbers": [
+      {
+        "label": "Screen, 1 to 13 (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Load at the start, %",
+        "value": 80,
+        "kind": "control"
+      },
+      {
+        "label": "Load slider, top of range, %",
+        "value": 100,
+        "kind": "control"
+      },
+      {
+        "label": "Load slider, bottom of range, %",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Load slider step, %",
+        "value": 20,
+        "kind": "control"
+      },
+      {
+        "label": "Lug B's joint at the start, times a good joint",
+        "value": 2.5,
+        "kind": "control"
+      },
+      {
+        "label": "Lug B's joint slider, top of range",
+        "value": 4,
+        "kind": "control"
+      },
+      {
+        "label": "Lug B's joint slider, bottom of range",
+        "value": 1,
+        "kind": "control"
+      },
+      {
+        "label": "Lug B's joint slider step",
+        "value": 0.5,
+        "kind": "control"
+      },
+      {
+        "label": "Air temperature, °C",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Good lug's rise at full load, °C",
+        "value": 25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Scale bar top, °C",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Emissivity of paint and tape in the picture",
+        "value": 0.95,
+        "kind": "assumed"
+      },
+      {
+        "label": "Emissivity of shiny bare copper in the picture",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Camera's emissivity setting",
+        "value": 0.95,
+        "kind": "assumed"
+      },
+      {
+        "label": "Reflected share at the camera's setting, 1 − 0.95",
+        "value": 0.05,
+        "kind": "computed"
+      },
+      {
+        "label": "Work lamp's face, °C",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Share of each rise left in the draught",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Minimum load for a survey, %",
+        "value": 40,
+        "kind": "constant",
+        "source": 4
+      },
+      {
+        "label": "Guide's lowest gap worth investigating, °C",
+        "value": 1,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Top of the investigate band, °C",
+        "value": 3,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Bottom of the probable band, °C",
+        "value": 4,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "Gap above which repair is immediate, °C",
+        "value": 15,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "Good lug's rise at 20 % load, °C",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Good lug's rise at 40 % load, °C",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Good lug's rise at 60 % load, °C",
+        "value": 9,
+        "kind": "computed"
+      },
+      {
+        "label": "Good lug's rise at 80 % load, °C",
+        "value": 16,
+        "kind": "computed"
+      },
+      {
+        "label": "A and C at the start, 30 + 16, °C",
+        "value": 46,
+        "kind": "computed"
+      },
+      {
+        "label": "B at the start, 30 + 16 × 2.5, °C",
+        "value": 70,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at the start, 70 − 46, °C",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "B above the air at the start, °C",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Recall: current ratio",
+        "value": 1.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Recall: copper loss ratio, 1.2 × 1.2",
+        "value": 1.44,
+        "kind": "computed"
+      },
+      {
+        "label": "Recall slip, 1.2 × 2",
+        "value": 2.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 3 load, %",
+        "value": 20,
+        "kind": "control"
+      },
+      {
+        "label": "Screen 3 joint, times a good joint",
+        "value": 3,
+        "kind": "control"
+      },
+      {
+        "label": "A and C at 20 % load, °C",
+        "value": 31,
+        "kind": "computed"
+      },
+      {
+        "label": "B at 20 % load, joint ×3, °C",
+        "value": 33,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at 20 % load, joint ×3, °C",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Load ratio, 80 ÷ 20",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Heat ratio, 4 × 4",
+        "value": 16,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at 80 % load, joint ×3, 2 × 16, °C",
+        "value": 32,
+        "kind": "computed"
+      },
+      {
+        "label": "Linear slip, 2 × 4, °C",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "B at 80 % load, joint ×3, °C",
+        "value": 78,
+        "kind": "computed"
+      },
+      {
+        "label": "Heat share at 40 % load, 0.4 × 0.4",
+        "value": 0.16,
+        "kind": "computed"
+      },
+      {
+        "label": "A and C at 40 % load, °C",
+        "value": 34,
+        "kind": "computed"
+      },
+      {
+        "label": "B at 40 % load, joint ×2.5, °C",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at 40 % load, °C",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Current ratio to full load, 100 ÷ 40",
+        "value": 2.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Heat ratio to full load, 2.5 × 2.5",
+        "value": 6.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at full load, 6 × 6.25, °C",
+        "value": 37.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Linear slip, 6 × 2.5, °C",
+        "value": 15,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 7 load, %",
+        "value": 60,
+        "kind": "control"
+      },
+      {
+        "label": "A and C at 60 % load, °C",
+        "value": 39,
+        "kind": "computed"
+      },
+      {
+        "label": "B at 60 % load, joint ×3, °C",
+        "value": 57,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at 60 % load, 57 − 39, °C",
+        "value": 18,
+        "kind": "computed"
+      },
+      {
+        "label": "B above the air at 60 % load, °C",
+        "value": 27,
+        "kind": "computed"
+      },
+      {
+        "label": "Bare A and C read at 80 % load, °C",
+        "value": 32,
+        "kind": "computed"
+      },
+      {
+        "label": "Bare B reads at 80 % load, joint ×2.5, °C",
+        "value": 34,
+        "kind": "computed"
+      },
+      {
+        "label": "Bare lug's apparent shortfall, 46 − 32, °C",
+        "value": 14,
+        "kind": "computed"
+      },
+      {
+        "label": "Bare A facing the lamp reads, °C",
+        "value": 98,
+        "kind": "computed"
+      },
+      {
+        "label": "Painted A facing the lamp reads, °C",
+        "value": 50,
+        "kind": "computed"
+      },
+      {
+        "label": "A and B with C's fuse blown, °C",
+        "value": 46,
+        "kind": "computed"
+      },
+      {
+        "label": "C with its fuse blown, °C",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "A and C in the draught, °C",
+        "value": 38,
+        "kind": "computed"
+      },
+      {
+        "label": "B in the draught, °C",
+        "value": 50,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap in the draught, °C",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap in still air, 12 × 2, °C",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "Halved slip, 12 ÷ 2, °C",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Bare lugs at 20 % load read, °C",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: load ratio to full load squared, (100 ÷ 60)²",
+        "value": 2.78,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: gap at full load, 18 × 25 ÷ 9, °C",
+        "value": 50,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "A thermal camera shows where heat is being made. Judge each joint against similar joints carrying the same load, not against the air. Then make sure the surface and its surroundings are not fooling the camera.\n\nA poor joint has extra resistance. On a balanced load it carries the same current as the lugs beside it. So it makes extra I²R heat, and that heat is what the camera finds. Heating in electrical gear generally goes with the square of the current.[^1] So load matters a great deal. Halve the load and the heat falls to a quarter. A lug's rise above the air is its heat times its thermal resistance, so the rise falls to a quarter too. At light loads a fault makes little heat and is hard to see. So survey with the load at 40 % or more.[^4] Even then the heat is a fraction of its full-load value. Say lug B is 6 °C above its neighbours at 40 % load. Full load is 2.5 times the current. So the heat, and the gap, grow 2.5 × 2.5 = 6.25 times, to 37.5 °C.\n\nCompare like with like. Look for a spot hotter than similar equipment at the same load, when you did not expect it.[^3] The three lugs of one breaker share the same current, the same air and the same normal heating. So the gap between them is the fault's extra heat alone. A lug's rise above the air also holds the normal heat every lug makes, and that grows with load. So the air is a poor yardstick when a twin sits beside it. One common guide for similar components reads the gap like this. A gap of 1 to 3 °C is a possible fault worth investigating.[^7] From 4 to 15 °C it is a probable fault to repair as time permits, and over 15 °C a major one to repair at once.[^8] Say lugs A, B and C read 39, 57 and 39 °C at 60 % load in 30 °C air. B's gap is 18 °C, so repair at once. Its 27 °C above the air includes 9 °C that every lug makes at that load. A cool lug is a clue too. A phase whose fuse has blown carries no current, so it makes no heat and sits near the air temperature.\n\nThe camera reads infrared, not temperature. A surface gives off infrared of its own and reflects infrared from whatever it faces. How well it gives it off is its [[emissivity]], on a scale from 0 to 1. Textbooks add two facts. An opaque surface reflects whatever share it does not give off. And paint and electrical tape have a high emissivity, shiny metal a low one. So a shiny surface mostly shows the camera its surroundings. That is why a camera cannot accurately measure the temperature of most bare metals.[^6] A hot, shiny lug can read close to the air around it. Facing a hot lamp, a healthy one can read hot. Moving air fools the camera too. A draught carries heat away faster, so a hot spot reads cooler and can vanish. **Compare each joint with similar joints at the same load, at 40 % load or more, and trust only surfaces that give off infrared well.**"
+  },
+  "analogy": {
+    "text": "Think of a diesel generator's exhaust temperatures, one for each cylinder. All of them climb as the load goes up. So one reading against the engine-room air says little. What tells you something is one cylinder running hotter than the rest at the same load.",
+    "breaks": "An exhaust thermocouple sits in the gas and measures by touch. So a shiny surface or a reflection cannot fool it. A camera measures from a distance, by the infrared a surface sends out, and that is where its traps come from."
+  },
+  "practice": {
+    "text": "- Work to the site's rules for live panels. Keep your distance, and view through an inspection window where one is fitted.\n- Check the load first. Survey at 40 % load or more, and write the load down with each image.\n- Compare each joint with its twins: the other phases of the same breaker, at the same load.\n- Read the gap between them against the guide. Do not judge by the colour or by one number.\n- Check the surface. Do not trust a reading on bare metal. Fit tape or paint to it while the circuit is dead, then read that.\n- Check what the surface faces. Move a step to one side. A reflection moves with you. A real hot spot stays on the joint.\n- Note any fan or draught, and survey in still air where you safely can.\n- Treat a cool phase as a clue too. It may carry no current, as after a blown fuse.\n- Save each image with its temperatures, the load and the air temperature, so the next survey compares like with like.\n\n**Rule of thumb:** twice the load gives four times the heat, and four times the gap.\n\n**Worked example:** At 60 % load in 30 °C air, lugs A, B and C read 39, 57 and 39 °C. B's gap is 57 − 39 = 18 °C. That is over 15 °C, so repair at once. Its 27 °C above the air would mislead, because 9 °C of it is normal heat. Full load would make it worse. The current would be 100 ÷ 60 times as big, so the heat grows by (100 ÷ 60)², which is 25 ÷ 9. The gap would reach 18 × 25 ÷ 9 = 50 °C.\n\n**Common mistakes**\n- Surveying at light load and calling a clean image healthy.\n- Judging a lug against the air when its twins are right beside it.\n- Trusting the number on a shiny busbar or a bare lug.\n- Taking the reflection of a lamp, a light fitting or a person for a hot spot.\n- Missing a fault because a fan was blowing across the board.\n- Looking only for hot spots. A cool phase can be a fault too.\n- Expecting the camera to find the cause. It shows where heat is made. Find out why with the circuit dead and isolated."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "APP NOTE: 3358415 Electrical inspections using thermal imaging",
+      "url": "https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf",
+      "quote": "Heating is generally related to the square of the current"
+    },
+    {
+      "n": 3,
+      "title": "Thermal imaging electrical maintenance application - ISA",
+      "url": "https://www.isa.org/intech-home/2016/january-february/features/thermal-imaging-electrical-maintenance-application",
+      "quote": "look for a spot that is hotter than similar equipment under the same load conditions that you do not expect."
+    },
+    {
+      "n": 4,
+      "title": "Guide to Thermal Imaging in Preventive Maintenance Programs | Fluke",
+      "url": "https://www.fluke.com/en-us/learn/blog/thermal-imaging/preventive-maintenance",
+      "quote": "Verify that the target system is operating at a minimum 40% of load (lighter loads don’t produce much heat, making it hard to detect problems)."
+    },
+    {
+      "n": 6,
+      "title": "Fixing Infrared Thermography Issues on Reflective Surfaces | Fluke",
+      "url": "https://www.fluke.com/en/learn/blog/thermal-imaging/fixing-thermography-reflectivity",
+      "quote": "It means that you cannot accurately measure the temperature of most bare metals."
+    },
+    {
+      "n": 7,
+      "title": "Thermal Imaging for Predictive Electrical Maintenance | MD Electric Group",
+      "url": "https://mdeg.us/blog/thermal-imaging-predictive-maintenance",
+      "quote": "For similar components, a difference of 1 to 3 degrees Celsius is a possible deficiency that warrants investigation"
+    },
+    {
+      "n": 8,
+      "title": "Thermal Imaging for Predictive Electrical Maintenance | MD Electric Group",
+      "url": "https://mdeg.us/blog/thermal-imaging-predictive-maintenance",
+      "quote": "4 to 15 degrees indicates a probable deficiency to be repaired as time permits; more than 15 degrees is a major discrepancy to be repaired immediately."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

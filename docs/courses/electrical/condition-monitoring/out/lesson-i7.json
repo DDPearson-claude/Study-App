@@ -1,0 +1,933 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T15:56:07.416Z",
+ "startedAt": "2026-12-06T15:56:07.416Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i7",
+  "format": "steps",
+  "title": "Making it a routine: baselines, alerts and intervals",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the warning left shrink, then turn too late, when you change the check from monthly to quarterly, because the fault must first climb to the alert line before any check can see it.",
+   "title": "The round",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [
+    {
+     "id": "readings",
+     "label": "Readings taken",
+     "unit": "",
+     "decimals": 0
+    },
+    {
+     "id": "falseAlarms",
+     "label": "False alarms",
+     "unit": "",
+     "decimals": 0
+    },
+    {
+     "id": "warningLeft",
+     "label": "Warning left",
+     "unit": "months",
+     "decimals": 1
+    }
+   ],
+   "whatAmILookingAt": "A short lesson in fourteen small screens on one picture, the round. It shows one pump motor's records over two years, with months 0 to 24 along the bottom. Three panels share that time axis. Top: insulation resistance corrected to 40 °C, in MΩ, baseline 800 MΩ. Middle: vibration at the drive-end bearing, in mm/s RMS, baseline 1.2 mm/s, with faint bands at the zone limits for a Group 2 motor on a rigid base, 1.4, 2.8 and 4.5 mm/s. Bottom: one lug's temperature above the matching lugs on the other phases, at one steady load, its ΔT in °C, baseline 1 °C. Each baseline is a thin dashed line: the reading when the motor was known to be good.\n\nReadings drop in as dots at the check interval, each wandering round its baseline with honest noise from a bell curve. The standard deviations are 40 MΩ, 0.1 mm/s and 0.5 °C. The noise is fixed on each screen, so its still always looks the same. It is fresh on each run.\n\nEach panel has an alert line with a drag handle and small up and down buttons. On insulation it sits below the baseline, since a fault lowers the reading. On vibration and ΔT it sits above. It moves in steps of 10 MΩ, 0.1 mm/s or 0.5 °C, opens two standard deviations from its baseline, at 720 MΩ, 1.4 mm/s and 2 °C, and prints its value at its right end. A switch, Alert lines, hides all three. On the three-panel view, a record with no fault is drawn zoomed round its baseline: insulation 500 to 900 MΩ, vibration 0.8 to 2.2 mm/s (from 0.4 with the repair on) and ΔT 0 to 5 °C. So its line, its baseline and its noise sit apart. The record with the fault keeps its full scale.\n\nOne row of controls sits under the panels and wraps on a phone, with no word split: Check every (Week, Month, Quarter), Run, New fault, Repair at month 12 (on/off) and a Reset after repair switch. The two repair switches appear from screen 10, where repairs come in. Three readouts wrap too: Readings taken, per record; False alarms, across all three records; and Warning left, in months to one decimal place, or – when there is nothing to show.\n\nThe fault. New fault picks one record and a start month P at random, from month 3 to 17, so F lands inside the two years. P and F are marked on that panel, six months apart. From P the reading moves steadily away from its baseline, with the noise on top. Insulation falls 100 MΩ a month, 800 to 200 MΩ at F, like a damp winding. Vibration climbs 0.5 mm/s a month, 1.2 to 4.2 mm/s, like a wearing bearing. ΔT climbs 2.5 °C a month, 1 to 16 °C, like a loosening lug. The straight climbs are sketches.\n\nThe rules. Run plays the two years in about 12 seconds. Weekly gives 104 readings per record, monthly 24 and quarterly 8. A false alarm is a reading past its line while its record has no fault: before P, or in a record the fault is not in. Each is ringed red and counted. The fault is caught by the first reading after P, in the faulty record, past its line. A marker rings it, and a bar, warning left, runs from it to F: F − the time of that reading. Beneath it a bar, time to act, is 2 months: the spare, the outage and the work. One word gives the outcome. In time: warning left 2 months or more. Too late: less. Missed at F: nothing caught it, as always with the lines hidden. The run stops at F, or at month 24 with no fault.\n\nLeaving the noise aside, the least warning left is the P-F interval, less the time to climb from baseline to line, less one check interval: the fault can cross just after a reading.\n\nThe repair. With Repair at month 12 on, a new bearing goes in at month 12, marked by a small spanner, and the vibration settles round 0.8 mm/s, its new normal. With Reset after repair on, the dashed baseline steps to 0.8 mm/s and the alert line keeps its distance, so a line at 1.9 mm/s drops to 1.5 mm/s. With it off, both stay, and the old baseline is drawn faded, labelled old baseline.\n\nAfter a puzzle is answered, two or three short sentences under the panels say what is happening, cause first. Screens that only show have no such line.\n\nScreen 1, do, a typed answer. A bell curve of honest readings, with a band two standard deviations either side. \"Honest readings scatter round their mean. Close to 95 % land within two standard deviations. What percentage land more than two standard deviations above it?\" Answer: 2.5 %, one decimal place. Also accept 2.3. Slips: 5, hint \"That counts both sides. A high alert line only rings for readings above it.\"; 95, hint \"That is the share inside the band.\" Why: \"5 % lie outside the band, half on each side. So 2.5 % lie above. A line there rings for about one honest reading in 40.\" Read: the question. Still: the 2.5 % above the band shaded.\n\nScreen 2, show. Weekly checks, all three lines at two standard deviations, no fault, run to month 24. The words: \"Here is one pump motor's round over two years. Three records share one time line. Top is insulation, corrected to 40 °C. Middle is vibration at the drive-end bearing. Bottom is one lug's temperature above its neighbours. Each starts at its baseline, taken when the motor was known to be good. Each wanders a little with honest noise. Each alert line sits two standard deviations from its baseline. Run the clock with weekly readings. False alarms count up with no fault at all.\" Read: the same words, ending \"With weekly readings, false alarms count up with no fault at all.\" Still: run to month 24, false alarms ringed.\n\nScreen 3, do, a typed answer. The vibration panel, weekly, line at 1.4 mm/s. \"Weekly vibration readings for two years make 104 readings. The alert line sits two standard deviations above the baseline. With no fault, how many false alarms do you expect, to one decimal place?\" Answer: 2.6. Slips: 5.2, hint \"Only readings above the line ring it. That is 2.5 %, not 5 %.\"; 0.6, hint \"That is for monthly readings. Weekly makes 104.\" Why: \"104 × 0.025 = 2.6. Three records set like this give 7.8 in two years, on average. Lines that ring for nothing teach people to stop listening.\" Read: the question. Still: answered.\n\nScreen 4, show. The card dims to the vibration panel, weekly, no fault, its line dragged to 1.9 mm/s, run to month 24. The words: \"A good line sits clear of the noise, yet close enough to see a real change. For vibration, one standard rule sets the alert at the motor's baseline plus 25 % of the top of zone B. On a Group 2 motor with a rigid base, zone B ends at 2.8 mm/s. So the step is 0.7 mm/s. A 1.2 mm/s baseline then alarms at 1.9 mm/s. The line should not normally go above 3.5 mm/s. The noise stays well below it. Each line can be moved to see how often it rings.\" Read: the same words. Still: line at 1.9 mm/s, no false alarms.\n\nScreen 5, do, a typed answer. The vibration panel, baseline redrawn at 1.6 mm/s, line hidden until checked. \"Another Group 2 motor on a rigid base has a steady baseline of 1.6 mm/s. Where does its alert line go, in mm/s?\" Answer: 2.3. Slips: 2.0, hint \"Add 25 % of zone B's top, which is 2.8 mm/s. Don't take 25 % of the baseline.\"; 1.9, hint \"1.9 belonged to a 1.2 mm/s baseline. Start from this motor's own.\"; 3.5, hint \"That is the cap.\" Why: \"25 % of 2.8 is 0.7 mm/s. 1.6 + 0.7 = 2.3 mm/s. That is under the 3.5 cap and still inside zone B.\" Once answered, the line appears at 2.3 mm/s. Read: the question. Still: answered.\n\nScreen 6, show. Weekly, lines hidden, a wearing bearing with P at month 13.8, run to F. The words: \"Now the lines are gone. The readings still drop in each week. Just before month 14, a bearing starts to wear. Faults like this can start in any record, at any month. Its vibration climbs reading after reading. Nothing on the record says look. So the round goes on until the motor fails at F. Every reading was taken and logged. None of them led to a decision. A line drawn before the fault turns the same readings into a warning.\" Read: the same words. Still: run to F, outcome Missed at F.\n\nScreen 7, do. The vibration panel, lines hidden, its readings climbing to F. \"Two years of weekly vibration readings sit in a logbook. They climbed for months, then the bearing failed with nobody acting. What was missing?\" Choices: \"A number that meant look, set before the fault\" (right); \"More frequent readings\"; \"A more accurate instrument\". Hint for the second: \"Weekly readings already showed the climb.\" Hint for the third: \"The readings were good enough to show the climb.\" Why: \"The record held the warning. But no line turned it into a decision.\" Once answered, the line appears at 1.9 mm/s and rings the first reading past it. Read: the question.\n\nScreen 8, show. Quarterly, vibration line at 1.9 mm/s, the other two lines at four standard deviations, 640 MΩ and 3 °C, the same bearing fault with P at month 13.8, run to F. On screens 6 and 8 the month 15 reading stays below 1.9 mm/s. The words: \"Now the line is back at 1.9 mm/s. The other two lines move clear of the noise too. The bearing starts to wear at P and climbs 0.5 mm/s a month. It crosses the line 1.4 months later, at month 15.2. That is just after a quarterly check. The next check sees it, at month 18. F comes at month 19.8, so 1.8 months are left. A bearing change takes 2 months. So the catch is too late. Checked monthly, it would be seen at month 16, with 3.8 months left.\" Read: the same words. Still: run to F, outcome Too late, warning left 1.8 months.\n\nScreen 9, do, a typed answer. The vibration panel, quarterly, line at 1.9 mm/s, P and F six months apart, warning bar hidden. \"Once a bearing starts to wear, its vibration climbs 0.5 mm/s a month from its 1.2 mm/s baseline. The alert line is at 1.9 mm/s. F comes 6 months after P. Checked every 3 months, what is the least warning left, in months?\" Answer: 1.6. Slips: 3, hint \"The round sees it only once the reading passes the line.\"; 4.6, hint \"It can cross just after a check. Take off a whole interval.\"; 1.4, hint \"That is the time to reach the line. Count on to F, less one interval.\" Why: \"0.7 mm/s at 0.5 a month takes 1.4 months. 6 − 1.4 = 4.6 months to F. Less 3 months leaves 1.6. That is short of a 2-month job. Monthly checks would leave 3.6.\" Once answered, the warning bar appears at its shortest. Read: the question. Still: answered.\n\nScreen 10, show. Monthly, Repair at month 12 on, Reset after repair off, a new bearing fault with P at month 16, run to F at month 22. Both lines are drawn: the old one at 1.9 mm/s and, faint, the reset one at 1.5 mm/s. The words: \"At month 12 the bearing is changed. The motor settles round 0.8 mm/s, its new normal. Reset the baseline, and the alert drops to 0.8 + 0.7 = 1.5 mm/s. Forget, and the line stays at 1.9. A new fault starts at month 16. Climbing 0.5 mm/s a month from 0.8, it reaches the reset line at month 17.4 and the old line at month 18.2. That is 0.8 months of warning lost. A repair that raised the level would do the opposite. Then the old line could ring for nothing.\" Read: the same words. Still: run to F, both lines drawn.\n\nScreen 11, do, a typed answer. The vibration panel after the repair, round 0.8 mm/s, the old line at 1.9 mm/s. \"After a bearing change, a Group 2 motor on a rigid base settles round 0.8 mm/s. What should its alert line be now, in mm/s?\" Answer: 1.5. Slips: 1.9, hint \"That line belonged to the old baseline. The repair set a new normal.\"; 1.0, hint \"Add 25 % of zone B's top, not 25 % of the baseline.\"; 3.5, hint \"That is the cap, not the line.\" Why: \"Take the new baseline, 0.8 mm/s, and add the 0.7 mm/s step: 1.5 mm/s.\" Once answered, Reset after repair switches on and the line steps down. Read: the question. Still: answered.\n\nScreen 12, show. The card dims to one reading's record card beside the insulation panel: date, reading, load, winding temperature, humidity, and the reading corrected to 40 °C. The words: \"A reading only joins its record if it was taken the same way. Log the load, the winding temperature and the humidity with each one. Correct insulation readings to the base temperature before you plot them. Keep each thermal image with its numbers and an alert temperature. Then review the interval itself. If the rounds find few faults, you may stretch it. If faults are common, you may need to shorten it. Stay inside the P-F rule either way.\" Read: the same words. Still: the record card shown.\n\nScreen 13, do. Twelve pump motors in a row, each with four years of ticks and no faults. \"Twelve similar pump motors have had monthly rounds for four years, with no faults found. A bearing fault gives six months' warning, and a bearing change takes two months. What can you do with the interval?\" Choices: \"Stretch it a little, staying well inside six months\" (right); \"Stretch it towards five years, the bearings' life\"; \"Leave it monthly, since an interval is never changed\". Hint for the second: \"Life is not the warning. The check must beat the P-F interval.\" Hint for the third: \"Few faults found is a reason to review it.\" Why: \"Few faults supports a longer interval. But with six months' warning and two months to act, the check stays well under four months.\" Read: the question.\n\nScreen 14, do, a typed answer. The insulation panel, one new reading not yet plotted. \"A winding reads 300 MΩ at 30 °C. What goes on its plot at the 40 °C base, in MΩ?\" Answer: 150, a whole number. Slips: 600, hint \"Warmer insulation reads lower. Going up 10 °C halves it.\"; 300, hint \"Correct it before it goes on the plot.\" Why: \"As a rule of thumb, each 10 °C rise halves it. So 300 ÷ 2 = 150 MΩ. Plotted raw, it would look twice as healthy as it is.\" Once answered, the dot drops in at 150 MΩ. Read: the question. Still: answered.\n\nSome screens show an idea and the rest ask you to try it.",
+   "ignores": "The faults climb in straight lines, at a steady rate. Real faults usually speed up as they near F. So the time after the line is often shorter than drawn. Each fault gets the same six-month P-F interval, chosen for the example. Readings land exactly on schedule, each with noise of its own. Only one fault happens at a time. The lug is read at one steady load. In practice its ΔT changes roughly with the square of the current. So it is compared at like loads. The insulation dots are already corrected to 40 °C. The 25 % rule is for vibration only. The insulation and lug lines are placed by eye for the example, not by a rule. Noise can also pull a reading that is just past the line back under it. Then a catch can come one check later than the least warning suggests. Real routines often add other triggers, such as a fast rate of change or two readings in a row past the line. How each instrument takes its reading is left out.",
+   "numbers": [
+    {
+     "label": "Screen, 1 to 14 (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Months on the time axis",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Insulation baseline, corrected, MΩ",
+     "value": 800,
+     "kind": "assumed"
+    },
+    {
+     "label": "Base temperature for insulation, as in lesson 2, °C",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Vibration baseline, mm/s",
+     "value": 1.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Lug ΔT baseline, °C",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Zone A/B limit, Group 2 rigid, mm/s",
+     "value": 1.4,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Zone B/C limit, Group 2 rigid, mm/s",
+     "value": 2.8,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Zone C/D limit, Group 2 rigid, mm/s",
+     "value": 4.5,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Machine group in the zone table",
+     "value": 2,
+     "kind": "constant",
+     "source": 1
+    },
+    {
+     "label": "Insulation noise, one standard deviation, MΩ",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Vibration noise, one standard deviation, mm/s",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Lug ΔT noise, one standard deviation, °C",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Opening line distance, standard deviations",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Insulation line at two standard deviations, MΩ",
+     "value": 720,
+     "kind": "computed"
+    },
+    {
+     "label": "Vibration line at two standard deviations, mm/s",
+     "value": 1.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Lug line at two standard deviations, °C",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Line steps, insulation, MΩ",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Line steps, vibration, mm/s",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Line steps, lug, °C",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fault start, earliest month",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fault start, latest month",
+     "value": 17,
+     "kind": "assumed"
+    },
+    {
+     "label": "P-F interval of each fault, months",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Insulation fall after P, MΩ a month",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Insulation at F, MΩ",
+     "value": 200,
+     "kind": "computed"
+    },
+    {
+     "label": "Vibration climb after P, mm/s a month",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Vibration at F, mm/s",
+     "value": 4.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Lug ΔT climb after P, °C a month",
+     "value": 2.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Lug ΔT at F, °C",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Run time for two years, seconds",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Weekly readings per record in two years",
+     "value": 104,
+     "kind": "computed"
+    },
+    {
+     "label": "Monthly readings per record in two years",
+     "value": 24,
+     "kind": "computed"
+    },
+    {
+     "label": "Quarterly readings per record in two years",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Time to act, a bearing change, months",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Share within two standard deviations, close to, %",
+     "value": 95,
+     "kind": "constant"
+    },
+    {
+     "label": "Share outside two standard deviations, %",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Share above two standard deviations, %",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Share above, accepted closer figure, %",
+     "value": 2.3,
+     "kind": "constant"
+    },
+    {
+     "label": "Honest readings per false alarm at that line, about",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Expected false alarms, weekly, one record",
+     "value": 2.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Expected false alarms, both sides counted, a slip",
+     "value": 5.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Expected false alarms, monthly, a slip",
+     "value": 0.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Records on the round",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Expected false alarms, three records, two years",
+     "value": 7.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Alarm step, share of zone B's top, %",
+     "value": 25,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Alarm step, Group 2 rigid, mm/s",
+     "value": 0.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Alert line for a 1.2 mm/s baseline, mm/s",
+     "value": 1.9,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Alarm cap, times zone B's top",
+     "value": 1.25,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Alarm cap, Group 2 rigid, mm/s",
+     "value": 3.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Second motor's baseline, mm/s",
+     "value": 1.6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Second motor's alert line, mm/s",
+     "value": 2.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Baseline times 1.25, a slip, mm/s",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Bearing fault start in screens 6 and 8, month",
+     "value": 13.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Time to reach the 1.9 line, months",
+     "value": 1.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Line crossing, month",
+     "value": 15.2,
+     "kind": "computed"
+    },
+    {
+     "label": "F in screens 6 and 8, month",
+     "value": 19.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Quarterly check that sees it, month",
+     "value": 18,
+     "kind": "computed"
+    },
+    {
+     "label": "Warning left, quarterly, months",
+     "value": 1.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Monthly check that sees it, month",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Warning left, monthly, months",
+     "value": 3.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Quarterly check interval, months",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Least warning left, quarterly, months",
+     "value": 1.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Line crossing to F, months",
+     "value": 4.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Least warning left, monthly, months",
+     "value": 3.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Repair month",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Vibration after the new bearing, mm/s",
+     "value": 0.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Reset alert line, mm/s",
+     "value": 1.5,
+     "kind": "computed"
+    },
+    {
+     "label": "New fault start after the repair, month",
+     "value": 16,
+     "kind": "assumed"
+    },
+    {
+     "label": "F after the repair, month",
+     "value": 22,
+     "kind": "computed"
+    },
+    {
+     "label": "Reset line reached, month",
+     "value": 17.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Old line reached, month",
+     "value": 18.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Warning lost by keeping the old line, months",
+     "value": 0.8,
+     "kind": "computed"
+    },
+    {
+     "label": "New baseline times 1.25, a slip, mm/s",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Insulation and lug lines in screen 8, standard deviations",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Insulation line in screen 8, MΩ",
+     "value": 640,
+     "kind": "computed"
+    },
+    {
+     "label": "Lug line in screen 8, °C",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Similar pump motors in the review puzzle",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Years of monthly rounds in the review puzzle",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bearing life in the review puzzle, years",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Check limit there, six months less two, months",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Halving step for insulation, °C",
+     "value": 10,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Year of the NFPA 70B edition",
+     "value": 2023,
+     "kind": "date",
+     "source": 5
+    },
+    {
+     "label": "Winding reading in the last puzzle, MΩ",
+     "value": 300,
+     "kind": "assumed"
+    },
+    {
+     "label": "Winding temperature in the last puzzle, °C",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Corrected to 40 °C, MΩ",
+     "value": 150,
+     "kind": "computed"
+    },
+    {
+     "label": "Doubled instead of halved, a slip, MΩ",
+     "value": 600,
+     "kind": "computed"
+    },
+    {
+     "label": "The course puzzle's two readings, MΩ",
+     "value": 500,
+     "kind": "constant"
+    },
+    {
+     "label": "The course puzzle's lower reading, MΩ",
+     "value": 50,
+     "kind": "constant"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A routine turns readings into decisions. Each record needs a baseline taken when the machine is known to be good. It needs an [[alert line]]: a mark on the record that means a real change. And it needs checks often enough that the alert comes in time to act.\n\nStart with the baseline. It is read at one point and in one direction, at a stated speed and load. It is taken while the machine is known to be good. Readings round it rarely repeat exactly. That honest noise often roughly follows the bell curve from statistics. If it does, close to 95 % of readings land within two standard deviations. So about 2.5 % land more than two standard deviations above. An alert line there rings for about one honest reading in 40. Weekly readings on three records give 7.8 false alarms in two years, on average. Lines set that tight ring until people stop listening. With no line at all, the opposite happens. The readings pile up, and nothing on the record says look. So the line goes clear of the noise. For vibration, one standard rule sets it at the baseline plus 25 % of the top of zone B.[^2] On a Group 2 motor with a rigid base, a 1.2 mm/s baseline alarms at 1.9 mm/s.[^3] The noise there is 0.1 mm/s, so the line sits seven standard deviations clear. Yet a wearing bearing soon climbs past it.\n\nThe line also decides when the round can first see a fault. A wearing bearing starts to climb at P. The round does not flag it there. It flags it only once the climb carries it past the line. At worst it crosses just after a check. Then the next check comes a whole interval later. So the least warning left is the time from the crossing to F, less one check interval. It must be longer than the time it takes to act. A repair that changes the vibration gives the motor a new normal. So the baseline and line are reset with it. Say a new bearing brings the level down. If the line stays where it was, a new fault has further to climb. So it is seen later. All this rests on records taken the same way each time. Insulation readings are corrected to their base temperature first. Then the interval itself is reviewed. If checks find few faults, you may be able to stretch it. If faults are common, you may need to shorten it. The round is a teaching model. Its faults climb in straight lines, and its noise is an example. Real faults usually speed up as they near F. That leaves even less time after the line.\n\nThink back to the motor that read 2000, then 1000, then 500 MΩ, once corrected for temperature. That is how it gets caught. Its corrected readings fall towards a line drawn from its own baseline. That happens long before any pass mark fails. **Set each alert line from a known-good baseline and its noise, and check often enough that the warning left beats the time to act.**"
+  },
+  "analogy": {
+   "text": "Think of an RCD feeding a lot of IT equipment. Each filter leaks a little to earth all the time. That standing leakage is the circuit's normal. If it creeps up close to the trip point, the RCD trips for nothing. Then people start to treat its trips as a nuisance. So you keep the normal well below the trip. You split the load if you must. Then a real earth fault still trips it. And a trip still means something. An alert line needs the same gap. It sits clear of the noise, yet close enough for a real change.",
+   "breaks": "An RCD watches all the time and acts by itself in milliseconds. A round only samples now and then, and a person decides. So the check interval matters too. And an RCD's trip point is fixed for safety. An alert line is set from each machine's own baseline."
+  },
+  "practice": {
+   "text": "Safety first. Take running readings like vibration and thermal images only under your site's safe system of work. Keep clear of moving parts and live terminals. Test insulation only on a machine that is isolated, locked off and proved dead. Discharge the winding afterwards.\n\n- Take a baseline when the machine is known to be good. Use the same point and direction, at a stated speed and load.\n- Watch a few readings in steady running. They show how far honest readings wander.\n- Set an alert line on every record before any fault. For vibration, use the baseline plus 25 % of the top of zone B. Normally keep it no higher than 1.25 times that top.[^2]\n- Set the interval from the shortest likely P-F interval. The least warning left is the time from the line crossing to F, less one interval. It must beat the time to act.\n- Log every reading with its date, load and temperature. Record the humidity too. Cold and damp can mean condensation on the insulation.\n- Correct insulation readings to the base temperature before you plot them. As a rule of thumb, halve for each 10 °C the test was colder than the base. Double for each 10 °C it was warmer.[^4]\n- Keep each thermal image with its numbers and an alert temperature. Then the next survey shows at once if it has changed.\n- After a repair that changes a reading, take a new baseline and reset the line.\n- Review the interval as experience builds. If few faults turn up, you may stretch it within the P-F rule. If many do, you may need to shorten it.\n\n**Rules of thumb:** If the noise roughly follows a bell curve, a line two standard deviations from the baseline rings for about one honest reading in 40. A record with no line is a logbook, not a routine. NFPA 70B is a US electrical maintenance standard. Its 2023 edition lets continuous monitoring and predictive results drive intervals instead of its tables.[^5]\n\n**Worked example:** A Group 2 pump motor on a rigid base reads a steady 1.2 mm/s. Its alert line goes 0.7 mm/s above, at 1.9 mm/s. Say a wearing bearing climbs 0.5 mm/s a month and gives six months from P to F. It takes 1.4 months to reach the line. That leaves 4.6 months to F. Checked monthly, the least warning left is 3.6 months. That beats a 2-month bearing change. Checked quarterly, it can be just 1.6 months. That is too late. After the new bearing, the motor settles round 0.8 mm/s. So the line moves to 1.5 mm/s.\n\n**Common mistakes**\n- Setting lines so tight that they ring every month, until nobody listens.\n- Taking readings with no line, so nothing ever says look.\n- Keeping the old baseline after a repair has set a new normal.\n- Setting the interval from a part's life instead of its P-F interval.\n- Comparing readings taken at different loads, or insulation readings not corrected for temperature.\n- Stretching the interval past the P-F rule because nothing has gone wrong yet."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "sources": [
+   {
+    "n": 1,
+    "title": "MACHVORY | Motor Vibration Limits: ISO 10816 and 20816 Zone Table and Units",
+    "url": "https://machvory.co.id/en/blog/standar-vibrasi-motor-listrik",
+    "quote": "sits on a concrete foundation that has been assessed as rigid. Its power lies between 15 and 300 kW, so the motor is in Group 2, and the limits from Table 2 are 1.4, 2.8, and 4.5 mm/s RMS."
+   },
+   {
+    "n": 2,
+    "title": "ISO 20816 Vibration Limits: Zones A to D Chart in mm/s",
+    "url": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/",
+    "quote": "Set the ALARM limit at your machine's own steady baseline plus 25 percent of the upper limit of Zone B, and do not normally let it exceed 1.25 times that Zone B limit."
+   },
+   {
+    "n": 3,
+    "title": "ISO 20816 Vibration Limits: Zones A to D Chart in mm/s",
+    "url": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/",
+    "quote": "For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s."
+   },
+   {
+    "n": 4,
+    "title": "A guide to diagnostic insulation testing above 1 kV",
+    "url": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576",
+    "quote": "for every 10º C increase in temperature, halve the resistance; or for every 10º C decrease in temperature, double the resistance. For example, a 100 GΩ resistance at 20º C becomes 25 GΩ at 40º C."
+   },
+   {
+    "n": 5,
+    "title": "Understanding 2023 NFPA 70B - Standard for electrical equipment maintenance",
+    "url": "https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/eaton-nfpa-70b-white-paper-wp027024Xen.pdf",
+    "quote": "In the 2023 NFPA 70B standard, language was added to allow continuous monitoring and predictive techniques to drive maintenance intervals compared to the tables provided."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: skill -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { position: relative; }\n  .pz, .lead, .caption { max-width: 34rem; }\n  .pz > * + *, #stepbox > * + *, #live > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin: 4px 0 0; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .nw { white-space: nowrap; }\n  .fig { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }\n  #live .key { justify-content: center; }\n  .kring { display: inline-block; flex: none; box-sizing: border-box; width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--k-warn); }\n  .kring.hit { border-color: var(--k-accent2); border-width: 2.5px; }\n  .kzone { display: inline-block; flex: none; width: 16px; height: 12px; border-radius: 3px; background: var(--k-sunk); box-shadow: inset 0 0 0 1px var(--k-line); }\n  .key .faint { opacity: .45; }\n  .ksvg { display: inline-block; flex: none; width: 16px; height: 16px; }\n  /* The round's controls: one panel that wraps on a phone. */\n  .ctl { display: grid; gap: 12px; padding: 12px 14px; background: var(--k-panel); border-radius: var(--k-r); }\n  .row .k-btn { flex: 1 1 7rem; }\n  .sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); column-gap: 16px; }\n  .sw .k-field-label, .ng .k-field-label { overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .nudges { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 10px; }\n  .ng { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }\n  .ng .k-field-label { grid-column: 1 / -1; font-size: .85rem; }\n  .ng .k-btn { min-width: 44px; padding: 6px 0; font-size: 1rem; }\n  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 8px; }\n  #outs .k-readout { padding: 8px 10px 10px; }\n  #outs .k-readout-label { overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }\n  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .picks .k-btn[aria-pressed=\"true\"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }\n  .picks .k-btn[aria-pressed=\"true\"]::before { content: \"\\2713\"; margin-right: .45em; font-weight: 800; }\n  .answers .k-answer { max-width: 20rem; }\n  .answers .k-answer-unit { font: 600 1.06rem/1 var(--k-font); }\n  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n  /* Drawing */\n  svg .t { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  svg .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }\n  svg .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  svg .lab { font: 700 13px var(--k-font); fill: var(--k-accent); }\n  svg .wt { font: 700 13px var(--k-font); fill: var(--k-warn); }\n  svg .okt { font: 700 13px var(--k-font); fill: var(--k-accent2); }\n  svg .axis { stroke: var(--k-strong); stroke-width: 1.2; }\n  svg .grid { stroke: var(--k-line); stroke-width: 1; }\n  svg .zone { fill: var(--k-sunk); }\n  svg .base { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 5 4; }\n  svg .base.old { opacity: .45; }\n  svg .alert { stroke: var(--k-amber-line); stroke-width: 2.2; }\n  svg .alert.faint { opacity: .45; }\n  svg .handle { fill: var(--k-amber-line); stroke: var(--k-bg); stroke-width: 2; cursor: ns-resize; }\n  svg .dot { fill: var(--k-accent2); }\n  svg .faring { fill: none; stroke: var(--k-warn); stroke-width: 1.6; }\n  svg .catchring { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; }\n  svg .pfl { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 3 3; }\n  svg .ffl { stroke: var(--k-warn); stroke-width: 1.4; stroke-dasharray: 3 3; }\n  svg .wbar { stroke: var(--k-accent2); stroke-width: 4; }\n  svg .wtick { stroke: var(--k-accent2); stroke-width: 1.6; }\n  svg .abar { stroke: var(--k-muted); stroke-width: 4; }\n  svg .abar.over { stroke: var(--k-warn); }\n  svg .span { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }\n  svg .spanh { fill: var(--k-ink); }\n  svg .spanj { fill: var(--k-bg); }\n  svg .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2; }\n  svg .bandf { fill: var(--k-fill1); }\n  svg .tailf { fill: var(--k-fill2); }\n  svg .alertv { stroke: var(--k-amber-line); stroke-width: 2.2; }\n  svg .leader { stroke: var(--k-muted); stroke-width: 1.1; }\n  svg .card { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }\n  svg .rule { stroke: var(--k-strong); stroke-width: 1.2; }\n  svg .tick { fill: none; stroke: var(--k-accent2); stroke-width: 1.6; }\n  svg .ringm { fill: none; stroke: var(--k-muted); stroke-width: 1.8; }\n  svg .arrow { stroke: var(--k-muted); stroke-width: 1.4; }\n  svg .arrowhead { fill: var(--k-muted); }\n</style>\n\n<p class=\"lead\">An example pump motor's round over two years: insulation, vibration and one lug's temperature rise, from baselines of 800&nbsp;MΩ, 1.2&nbsp;mm/s and 1&nbsp;°C. A warm-up question comes first.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <div id=\"texts\"></div>\n    <svg class=\"fig\" id=\"cardfig\" viewBox=\"0 0 340 214\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"cardg\"></g></svg>\n    <div id=\"live\">\n      <div class=\"key\" id=\"key\" aria-hidden=\"true\"></div>\n      <svg class=\"fig\" id=\"roundfig\" viewBox=\"0 0 340 410\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"roundg\"></g><g id=\"handles\"></g></svg>\n      <div class=\"ctl\" id=\"ctl\">\n        <div id=\"c-every\"></div>\n        <div class=\"row\" id=\"c-run\"></div>\n        <div class=\"sw\" id=\"c-sw\"></div>\n        <div class=\"nudges\" id=\"c-nudge\"></div>\n      </div>\n      <div class=\"k-readouts\" id=\"outs\"></div>\n    </div>\n    <p class=\"say\" id=\"say\"></p>\n    <div class=\"row picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div id=\"whys\"></div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n<div id=\"c-hidden\" hidden></div>\n\n<p class=\"caption\">Simulated readings: bell-curve noise round each baseline, with straight climbs after P as sketches.</p>\n\n<script>\n  // ---------- helpers ----------\n  const NB = ' ';\n  const el = (id) => document.getElementById(id);\n  const hide = (id, h) => { el(id).toggleAttribute('hidden', !!h); };\n  const near = (a, b, tol) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const quiet = () => REDUCE || testing();\n  const f1 = (v) => K.fmt(v, { decimals: 1 });\n  const fmtN = (v) => { const r = Math.round(v * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };\n  // The lesson's own sources, for the checks that restate them.\n  const SRC_ZONE = 'https://machvory.co.id/en/blog/standar-vibrasi-motor-listrik';\n  const SRC_ALARM = 'https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/';\n  const SRC_IR = 'https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576';\n\n  // ---------- the rule (pure) ----------\n  // Three records on one round. Each reading = its baseline + the fault's steady climb after P +\n  // honest noise from a bell curve. A reading past its alert line is a false alarm unless its record\n  // has the fault and the reading comes after P: the first of those is the catch.\n  const REC = ['ir', 'vib', 'dt'];\n  const R = {\n    ir: { name: 'Insulation', title: 'Insulation at 40' + NB + '°C, MΩ', base: 800, sd: 40, rate: -100, step: 10, min: 300, max: 790, open: 720, y: [0, 1000], ticks: [0, 400, 800], down: true },\n    vib: { name: 'Vibration', title: 'Vibration, mm/s', base: 1.2, sd: 0.1, rate: 0.5, step: 0.1, min: 1.3, max: 3.5, open: 1.4, y: [0, 5], ticks: [0, 1.4, 2.8, 4.5] },\n    dt: { name: 'Lug ΔT', title: 'Lug ΔT, °C', base: 1, sd: 0.5, rate: 2.5, step: 0.5, min: 1.5, max: 15, open: 2, y: [0, 20], ticks: [0, 8, 16] },\n  };\n  const ZONES = [1.4, 2.8, 4.5];               // Group 2, rigid base: the A/B, B/C and C/D limits\n  const STEP_B = 0.25 * ZONES[1];              // the alarm step: 25 % of zone B's top\n  const CAP = 1.25 * ZONES[1];                 // no alarm above 1.25 times zone B's top\n  const EVERY = { week: 24 / 104, month: 1, quarter: 3 };\n  const PF = 6, ACT = 2, FIX_AT = 12, NEW_VIB = 0.8;\n  const RUN_SPEED = 2, DEMO_S = 3.6;           // Run: two years in 12 s; a screen's demonstration: 3.6 s\n\n  // Honest noise: a fixed bell-curve draw for each seed, record and moment, so a reading taken at the\n  // same moment reads the same whatever the interval.\n  function mix(a, b, c) {\n    let h = Math.imul((a | 0) ^ 0x9e3779b9, 0x85ebca6b);\n    h = Math.imul(h ^ (h >>> 13) ^ (b | 0), 0xc2b2ae35);\n    h = Math.imul(h ^ (h >>> 16) ^ (c | 0), 0x27d4eb2f);\n    return (h ^ (h >>> 15)) >>> 0;\n  }\n  function uni(s) {\n    let a = s >>> 0;\n    return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };\n  }\n  function zAt(seed, rec, t) {\n    const g = uni(mix(seed, REC.indexOf(rec) + 1, Math.round(t * 10000)));\n    const u = Math.max(g(), 1e-12), v = g();\n    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);\n  }\n  // A vibration fault can't start in the old bearing once the new one is in: it starts after month 12.\n  function effFault(o) {\n    if (!o.fault || o.recs.indexOf(o.fault.rec) < 0) return null;\n    let P = o.fault.P;\n    if (o.repair && o.fault.rec === 'vib' && P < FIX_AT) P = Math.min(17, P + 9);\n    return { rec: o.fault.rec, P };\n  }\n  const baseAt = (o, r, t) => (r !== 'vib' ? R[r].base : o.repair && t > FIX_AT ? NEW_VIB : o.vibBase);\n  const lineAt = (o, r, t) => (r === 'vib' && o.repair && o.reset && t > FIX_AT ? o.line.vib - (o.vibBase - NEW_VIB) : o.line[r]);\n  const trueAt = (o, r, t, f) => baseAt(o, r, t) + (f && f.rec === r && t > f.P ? R[r].rate * (t - f.P) : 0);\n  const pastAt = (r, v, line) => (R[r].down ? v < line : v > line);\n  const CACHE = new Map();\n  function sim(o) {\n    const key = JSON.stringify(o);\n    if (CACHE.has(key)) return CACHE.get(key);\n    const dt = EVERY[o.every] || 1, f = effFault(o), end = f ? f.P + PF : 24, n = Math.round(24 / dt);\n    const times = [];\n    for (let k = 1; k <= n; k++) { const t = k * dt; if (f ? t < end - 1e-9 : t <= 24 + 1e-9) times.push(t); }\n    const s = { times, end, F: f ? end : null, fault: f, pts: {}, caught: null };\n    o.recs.forEach((r) => {\n      let hit = false;\n      s.pts[r] = times.map((t) => {\n        const v = trueAt(o, r, t, f) + R[r].sd * zAt(o.seed, r, t);\n        const q = { t, v, fa: false, hit: false };\n        if (o.lines && pastAt(r, v, lineAt(o, r, t))) {\n          if (f && f.rec === r && t > f.P) { if (!hit) { hit = true; q.hit = true; s.caught = { rec: r, t, v }; } }\n          else q.fa = true;\n        }\n        return q;\n      });\n    });\n    if (CACHE.size > 60) CACHE.clear();\n    CACHE.set(key, s);\n    return s;\n  }\n  const countFA = (s) => Object.keys(s.pts).reduce((n, r) => n + s.pts[r].filter((q) => q.fa).length, 0);\n  const outcomeOf = (s) => (!s.fault ? '' : s.caught ? (s.F - s.caught.t >= ACT - 1e-9 ? 'In time' : 'Too late') : 'Missed at F');\n\n  // One fixed noise for every screen, chosen fairly: the opening round rings 7 or 8 false alarms (7.8\n  // expected), and the screens' sentences hold for it (the month 15 reading stays under 1.9 mm/s).\n  function seedOK(sd) {\n    const z = (t) => zAt(sd, 'vib', t);\n    if (!(z(15) < 0.9 && z(12) < -0.05 && z(18) < 0.9 && z(17) < 1.9)) return false;\n    const base = { seed: sd, every: 'week', lines: true, line: { ir: 720, vib: 1.4, dt: 2 }, repair: false, reset: false, fault: null, recs: REC, vibBase: 1.2 };\n    const a = sim(base), fa = countFA(a), vfa = a.pts.vib.filter((q) => q.fa).length;\n    if (fa < 7 || fa > 8 || vfa < 2 || vfa > 3) return false;\n    const q8 = Object.assign({}, base, { every: 'quarter', line: { ir: 640, vib: 1.9, dt: 3 }, fault: { rec: 'vib', P: 13.8 } });\n    const b = sim(q8), b2 = sim(Object.assign({}, q8, { every: 'month' }));\n    if (countFA(b) || countFA(b2) || !b.caught || !near(b.caught.t, 18) || !b2.caught || !near(b2.caught.t, 16)) return false;\n    const r10 = Object.assign({}, q8, { every: 'month', repair: true, fault: { rec: 'vib', P: 16 }, recs: ['vib'] });\n    const c = sim(r10), c2 = sim(Object.assign({}, r10, { reset: true }));\n    if (countFA(c) || countFA(c2) || !c.caught || !near(c.caught.t, 19) || !c2.caught || !near(c2.caught.t, 18)) return false;\n    const l9 = sim(Object.assign({}, base, { every: 'quarter', line: { ir: 720, vib: 1.9, dt: 2 }, fault: { rec: 'vib', P: 10.6 }, recs: ['vib'] }));\n    return !countFA(l9) && !!l9.caught && near(l9.caught.t, 15);\n  }\n  let SEED = 1;\n  while (SEED < 60000 && !seedOK(SEED)) SEED += 1;\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  const DEF = { every: 'week', lines: true, irLine: 720, vibLine: 1.4, dtLine: 2, repair: false, reset: false, frec: 'none', P: 10, month: 24 };\n  const STEPS = [\n    { kind: 'typed', name: 'Honest noise', card: 'bell', ans: 'bell', unit: '%', answer: 2.5, decimals: 1, accept: [2.3], want: '2.5 %',\n      slips: [{ value: 5, hint: 'That counts both sides. A high alert line only rings for readings above it.' }, { value: 95, hint: 'That is the share inside the band.' }],\n      task: 'Honest readings scatter round their mean. Close to 95 % land within two standard deviations. What percentage land more than two standard deviations above it?',\n      hint: 'Find the share outside the band first. Then take the part of it above.',\n      why: '5 % lie outside the band, half on each side. So 2.5 % lie above. A line there rings for about one honest reading in 40.' },\n    { show: true, name: 'The round', set: {},\n      text: \"Here is one pump motor's round over two years. Three records share one time line. Top is insulation, corrected to 40 °C. Middle is vibration at the drive-end bearing. Bottom is one lug's temperature above its neighbours. Each starts at its *baseline*, taken when the motor was known to be good. Each wanders a little with honest noise. Each *alert line* sits two standard deviations from its baseline. Run the clock with weekly readings. False alarms count up with no fault at all.\",\n      readText: \"Here is one pump motor's round over two years. Three records share one time line. Top is insulation, corrected to 40 °C. Middle is vibration at the drive-end bearing. Bottom is one lug's temperature above its neighbours. Each starts at its baseline, taken when the motor was known to be good. Each wanders a little with honest noise. Each alert line sits two standard deviations from its baseline. With weekly readings, false alarms count up with no fault at all.\" },\n    { kind: 'typed', name: 'Weekly alarms', focus: 'vib', set: {}, hideFA: true, ans: 'week', unit: '', answer: 2.6, decimals: 1, want: '2.6',\n      slips: [{ value: 5.2, hint: 'Only readings above the line ring it. That is 2.5 %, not 5 %.' }, { value: 0.6, hint: 'That is for monthly readings. Weekly makes 104.' }],\n      task: 'Weekly vibration readings for two years make 104 readings. The alert line sits two standard deviations above the baseline. With no fault, how many false alarms do you expect, to one decimal place?',\n      hint: 'Multiply the readings by the share that lands above the line.',\n      why: '104 × 0.025 = 2.6. Three records set like this give 7.8 in two years, on average. Lines that ring for nothing teach people to stop listening.' },\n    { show: true, name: 'A clear line', focus: 'vib', set: { vibLine: 1.9 },\n      text: \"A good line sits clear of the noise, yet close enough to see a real change. For vibration, one standard rule sets the alert at the motor's baseline plus 25 % of the top of zone B. On a Group 2 motor with a rigid base, zone B ends at 2.8 mm/s. So the step is 0.7 mm/s. A 1.2 mm/s baseline then alarms at 1.9 mm/s. The line should not normally go above 3.5 mm/s. The noise stays well below it. Each line can be moved to see how often it rings.\" },\n    { kind: 'typed', name: 'Another motor', focus: 'vib', vibBase: 1.6, set: { lines: false, vibLine: 2.3 }, after: { lines: true },\n      ans: 'line', unit: 'mm/s', answer: 2.3, decimals: 1, want: '2.3 mm/s',\n      slips: [{ value: 2, hint: \"Add 25 % of zone B's top, which is 2.8 mm/s. Don't take 25 % of the baseline.\" }, { value: 1.9, hint: \"1.9 belonged to a 1.2 mm/s baseline. Start from this motor's own.\" }, { value: 3.5, hint: 'That is the cap.' }],\n      task: 'Another Group 2 motor on a rigid base has a steady baseline of 1.6 mm/s. Where does its alert line go, in mm/s?',\n      hint: \"Add 25 % of zone B's top to this motor's own baseline.\",\n      why: '25 % of 2.8 is 0.7 mm/s. 1.6 + 0.7 = 2.3 mm/s. That is under the 3.5 cap and still inside zone B.' },\n    { show: true, name: 'No line', set: { lines: false, vibLine: 1.9, frec: 'vib', P: 13.8, month: 19.8 },\n      text: 'Now the lines are gone. The readings still drop in each week. Just before month 14, a bearing starts to wear. Faults like this can start in any record, at any month. Its vibration climbs reading after reading. Nothing on the record says look. So the round goes on until the motor fails at F. Every reading was taken and logged. None of them led to a decision. A line drawn before the fault turns the same readings into a warning.' },\n    { kind: 'pick', name: 'What was missing', focus: 'vib', set: { lines: false, vibLine: 1.9, frec: 'vib', P: 13.8, month: 19.8 }, after: { lines: true },\n      task: 'Two years of weekly vibration readings sit in a logbook. They climbed for months, then the bearing failed with nobody acting. What was missing?',\n      opts: ['A number that meant look, set before the fault', 'More frequent readings', 'A more accurate instrument'],\n      want: 'A number that meant look, set before the fault',\n      hint: 'Think about what turns a reading into a decision.',\n      hints: { 'More frequent readings': 'Weekly readings already showed the climb.', 'A more accurate instrument': 'The readings were good enough to show the climb.' },\n      why: 'The record held the warning. But no line turned it into a decision.' },\n    { show: true, name: 'Quarterly', set: { every: 'quarter', irLine: 640, vibLine: 1.9, dtLine: 3, frec: 'vib', P: 13.8, month: 19.8 },\n      text: 'Now the line is back at 1.9 mm/s. The other two lines move clear of the noise too. The bearing starts to wear at P and climbs 0.5 mm/s a month. It crosses the line 1.4 months later, at month 15.2. That is just after a quarterly check. The next check sees it, at month 18. F comes at month 19.8, so 1.8 months are left. A bearing change takes 2 months. So the catch is too late. Checked monthly, it would be seen at month 16, with 3.8 months left.' },\n    { kind: 'typed', name: 'Least warning', focus: 'vib', markPF: true, hideWarn: true, set: { every: 'quarter', vibLine: 1.9, frec: 'vib', P: 10.6, month: 10.6 }, after: { month: 16.6 },\n      ans: 'least', unit: 'months', answer: 1.6, decimals: 1, want: '1.6 months',\n      slips: [{ value: 3, hint: 'The round sees it only once the reading passes the line.' }, { value: 4.6, hint: 'It can cross just after a check. Take off a whole interval.' }, { value: 1.4, hint: 'That is the time to reach the line. Count on to F, less one interval.' }],\n      task: 'Once a bearing starts to wear, its vibration climbs 0.5 mm/s a month from its 1.2 mm/s baseline. The alert line is at 1.9 mm/s. F comes 6 months after P. Checked every 3 months, what is the least warning left, in months?',\n      hint: 'Find the time to reach the line. Count on to F, then take off one interval.',\n      why: '0.7 mm/s at 0.5 a month takes 1.4 months. 6 − 1.4 = 4.6 months to F. Less 3 months leaves 1.6. That is short of a 2-month job. Monthly checks would leave 3.6.' },\n    { show: true, name: 'After a repair', focus: 'vib', showReset: true, set: { every: 'month', irLine: 640, vibLine: 1.9, dtLine: 3, repair: true, frec: 'vib', P: 16, month: 22 },\n      text: 'At month 12 the bearing is changed. The motor settles round 0.8 mm/s, its new normal. Reset the baseline, and the alert drops to 0.8 + 0.7 = 1.5 mm/s. Forget, and the line stays at 1.9. A new fault starts at month 16. Climbing 0.5 mm/s a month from 0.8, it reaches the reset line at month 17.4 and the old line at month 18.2. That is 0.8 months of warning lost. A repair that raised the level would do the opposite. Then the old line could ring for nothing.' },\n    { kind: 'typed', name: 'New normal', focus: 'vib', set: { every: 'month', vibLine: 1.9, repair: true }, after: { reset: true },\n      ans: 'reset', unit: 'mm/s', answer: 1.5, decimals: 1, want: '1.5 mm/s',\n      slips: [{ value: 1.9, hint: 'That line belonged to the old baseline. The repair set a new normal.' }, { value: 1, hint: \"Add 25 % of zone B's top, not 25 % of the baseline.\" }, { value: 3.5, hint: 'That is the cap, not the line.' }],\n      task: 'After a bearing change, a Group 2 motor on a rigid base settles round 0.8 mm/s. What should its alert line be now, in mm/s?',\n      hint: 'Add the same 0.7 mm/s step to the new baseline.',\n      why: 'Take the new baseline, 0.8 mm/s, and add the 0.7 mm/s step: 1.5 mm/s.' },\n    { show: true, name: 'Record card', card: 'record',\n      text: 'A reading only joins its record if it was taken the same way. Log the load, the winding temperature and the humidity with each one. Correct insulation readings to the base temperature before you plot them. Keep each thermal image with its numbers and an alert temperature. Then review the interval itself. If the rounds find few faults, you may stretch it. If faults are common, you may need to shorten it. Stay inside the P-F rule either way.' },\n    { kind: 'pick', name: 'Stretch it?', card: 'motors',\n      task: 'Twelve similar pump motors have had monthly rounds for four years, with no faults found. A bearing fault gives six months\\' warning, and a bearing change takes two months. What can you do with the interval?',\n      opts: ['Stretch it a little, staying well inside six months', 'Stretch it towards five years, the bearings\\' life', 'Leave it monthly, since an interval is never changed'],\n      want: 'Stretch it a little, staying well inside six months',\n      hint: 'Compare the interval with the warning, not with the life.',\n      hints: { 'Stretch it towards five years, the bearings\\' life': 'Life is not the warning. The check must beat the P-F interval.', 'Leave it monthly, since an interval is never changed': 'Few faults found is a reason to review it.' },\n      why: 'Few faults supports a longer interval. But with six months\\' warning and two months to act, the check stays well under four months.' },\n    { kind: 'typed', name: 'Correct it', card: 'ins', ans: 'corr', unit: 'MΩ', answer: 150, decimals: 0, want: '150 MΩ',\n      slips: [{ value: 600, hint: 'Warmer insulation reads lower. Going up 10 °C halves it.' }, { value: 300, hint: 'Correct it before it goes on the plot.' }],\n      task: 'A winding reads 300 MΩ at 30 °C. What goes on its plot at the 40 °C base, in MΩ?',\n      hint: 'Each 10 °C rise halves the reading.',\n      why: 'As a rule of thumb, each 10 °C rise halves it. So 300 ÷ 2 = 150 MΩ. Plotted raw, it would look twice as healthy as it is.' },\n  ];\n  // The read-through: a SHOW step reads its own words; a DO step its question. Each still is the\n  // state its picture ends on (a puzzle's, once answered).\n  STEPS.forEach((d) => {\n    d.read = d.show ? (d.readText || d.text).replace(/\\*/g, '') : d.task;\n    if (!d.card) d.still = Object.assign({}, DEF, { seed: SEED }, d.set || {}, d.after || {});\n  });\n  const REPAIR_AT = STEPS.findIndex((d) => d.name === 'After a repair');\n  const FINISH = 'A routine turns readings into decisions. It needs a baseline, an alert line clear of the noise, and checks often enough to act in time.';\n  const PICK = 'Tap one of the answers.';\n  const stepOf = (v) => K.clamp(Math.round(+v || 0), 0, STEPS.length - 1);\n\n  // ---------- words: amber key terms, units kept with their numbers ----------\n  const UNIT_GAP = /(\\d) (MΩ|GΩ|mm\\/s|°C|%)(?![A-Za-z])/g;\n  function write(node, s) {\n    node.textContent = '';\n    const str = String(s || '').replace(UNIT_GAP, '$1' + NB + '$2');\n    const re = /\\*([^*]+)\\*/g;\n    let from = 0, mm;\n    while ((mm = re.exec(str))) {\n      if (mm.index > from) node.appendChild(document.createTextNode(str.slice(from, mm.index)));\n      node.appendChild(K.el('span', { class: 'term' }, mm[1]));\n      from = mm.index + mm[0].length;\n    }\n    if (from < str.length) node.appendChild(document.createTextNode(str.slice(from)));\n  }\n  const TASKS = STEPS.map((d) => { const n = K.el('p', { class: 'task' + (d.show ? ' show' : '') }); write(n, d.show ? d.text : d.task); el('texts').appendChild(n); return n; });\n  const WHYS = STEPS.map((d) => { if (d.show) return null; const n = K.el('div', { class: 'note why' }); write(n, d.why); el('whys').appendChild(n); return n; });\n\n  // ---------- each step's state ----------\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let S = STEPS.map(blank);\n  let finished = false, lastStep = -1, lastDone = false;\n  let clock = 0, motionEnd = 0, solvedAt = -1e9, lastRunEnd = -1e9, run = null, runM = 0, demoTo = null, EV = {}, FULL = false, OUT = null;\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => stepper.get();\n  const liveShow = () => !finished && !!STEPS[at()].show && !STEPS[at()].card;\n  const everyCtl = K.choice({ id: 'every', label: 'Check every', value: 'week', into: '#c-every',\n    options: [{ value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'quarter', label: 'Quarter' }] });\n  K.button({ label: 'Run', into: '#c-run', press: () => { if (!liveShow()) return; seedCtl.set(fresh(), true); startFrom0(RUN_SPEED); } });\n  K.button({ label: 'New fault', secondary: true, into: '#c-run', press: () => {\n    if (!liveShow()) return;\n    const recs = optsOf(K.params()).recs, r = recs[Math.floor(Math.random() * recs.length)];\n    frecCtl.set(r, true); pCtl.set(3 + Math.round(Math.random() * 140) / 10, true); seedCtl.set(fresh(), true);\n    startFrom0(RUN_SPEED);\n  } });\n  const linesCtl = K.toggle({ id: 'lines', label: 'Alert lines', value: true, into: '#c-sw' });\n  const repairCtl = K.toggle({ id: 'repair', label: 'Repair at month 12', value: false, into: '#c-sw' });\n  const resetCtl = K.toggle({ id: 'reset', label: 'Reset after repair', value: false, into: '#c-sw' });\n  // The alert lines' places, the fault, the noise and the clock: set by the handles, the buttons and\n  // the run, never typed in.\n  const LINE = {};\n  REC.forEach((r) => { LINE[r] = K.control({ id: r + 'Line', label: R[r].name + ' alert line', min: R[r].min, max: R[r].max, step: R[r].step, value: R[r].open, into: '#c-hidden' }); });\n  const frecCtl = K.choice({ id: 'frec', label: 'Fault in', value: 'none', options: ['none', 'ir', 'vib', 'dt'], into: '#c-hidden' });\n  const pCtl = K.control({ id: 'P', label: 'Fault starts', min: 3, max: 17, step: 0.1, value: DEF.P, into: '#c-hidden' });\n  const seedCtl = K.control({ id: 'seed', label: 'Noise', min: 0, max: 999999, step: 1, value: SEED, into: '#c-hidden' });\n  const monthCtl = K.control({ id: 'month', label: 'Month', min: 0, max: 24, step: 0.01, value: DEF.month, into: '#c-hidden' });\n  const fresh = () => 1 + Math.floor(Math.random() * 999998);\n  const NG = {};\n  REC.forEach((r) => {\n    const g = K.el('div', { class: 'ng' }, K.el('span', { class: 'k-field-label' }, R[r].name));\n    el('c-nudge').appendChild(g);\n    const dn = K.button({ label: '▼', secondary: true, into: g, press: () => nudge(r, -1) });\n    const up = K.button({ label: '▲', secondary: true, into: g, press: () => nudge(r, 1) });\n    dn.el.setAttribute('aria-label', R[r].name + ' alert line down');\n    up.el.setAttribute('aria-label', R[r].name + ' alert line up');\n    NG[r] = g;\n  });\n  function nudge(r, dir) { if (!liveShow() || !K.params().lines) return; LINE[r].set(+LINE[r].get() + dir * R[r].step); }\n\n  function optsOf(p) {\n    const d = STEPS[stepOf(p.step)];\n    return { seed: Math.round(+p.seed || 0), every: p.every, lines: !!p.lines, line: { ir: +p.irLine, vib: +p.vibLine, dt: +p.dtLine },\n      repair: !!p.repair, reset: !!p.reset, fault: p.frec && p.frec !== 'none' ? { rec: p.frec, P: +p.P } : null,\n      recs: d.focus ? [d.focus] : REC.slice(), vibBase: d.vibBase || R.vib.base };\n  }\n  // Everything the picture and the readouts need at the clock's month.\n  function outsAt(p) {\n    const o = optsOf(p), s = sim(o), m = +p.month, upto = (q) => q.t <= m + 1e-9;\n    let fa = 0;\n    o.recs.forEach((r) => { s.pts[r].forEach((q) => { if (q.fa && upto(q)) fa += 1; }); });\n    const c = s.caught && upto(s.caught) ? s.caught : null;\n    return { o, s, m, readings: s.times.filter((t) => t <= m + 1e-9).length, falseAlarms: fa, caught: c, warningLeft: c ? s.F - c.t : '–', done: m >= s.end - 1e-6 };\n  }\n  K.model((p) => { const r = outsAt(p); return { readings: r.readings, falseAlarms: r.falseAlarms, warningLeft: r.warningLeft }; });\n  // A puzzle that asks for a figure shows \"?\" in its tile until it is checked.\n  const faTxt = (i, st, v) => (STEPS[i].hideFA && !solved(st) ? '?' : K.fmt(v, { decimals: 0 }));\n  const warnTxt = (i, st, v) => (STEPS[i].hideWarn && !solved(st) ? '?' : typeof v === 'number' ? K.fmt(v, { decimals: 1 }) : '–');\n  K.readout({ id: 'readings', label: 'Readings taken', decimals: 0, into: '#outs' });\n  K.readout({ id: 'falseAlarms', label: 'False alarms', decimals: 0, fmt: (v) => faTxt(at(), S[at()], v), into: '#outs' });\n  K.readout({ id: 'warningLeft', label: 'Warning left (months)', decimals: 1, fmt: (v) => warnTxt(at(), S[at()], v), into: '#outs' });\n\n  // The puzzles' buttons.\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n    K.refresh();\n  } }));\n  // A solved puzzle plays what follows from it: a line appears, a run goes on to F, a line steps down.\n  function onSolve(i) {\n    if (at() !== i) return;\n    const d = STEPS[i];\n    solvedAt = clock; motionEnd = Math.max(motionEnd, clock + 1.4);\n    if (!d.after) return;\n    const rest = Object.assign({}, d.after);\n    delete rest.month;\n    applySet(rest);\n    if ('month' in d.after) {\n      if (quiet()) monthCtl.set(d.after.month, true);\n      else { runM = +monthCtl.get(); run = { to: d.after.month, speed: Math.max(0.5, (d.after.month - runM) / 2.4) }; }\n    }\n  }\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const spec = { id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; onSolve(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); onSolve(i); } else st.res = 'wrong';\n        } else { st.res = null; st.hint = ''; }\n        K.refresh();\n      } };\n    if (d.accept) spec.accept = d.accept;\n    const a = K.answer(spec);\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; K.refresh(); return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res !== 'right') st.tries += 1;\n    else onSolve(i);\n    K.refresh();\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || (!solved(st) && (st.tries === 0 || d.kind === 'typed'))) return;\n    st.why = !st.why;\n    K.refresh();\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; K.refresh(); return; }\n    stepper.set(Math.max(0, at() - 1), true);\n    K.refresh();\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }\n    finished = true; run = null; anim.pause();\n    if (typeof K.complete === 'function') K.complete();\n    K.refresh();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n    K.refresh();\n  } });\n\n  // What a screen opens with: its own settings, and a solved puzzle keeps what followed from it.\n  function openState(i) {\n    const d = STEPS[i];\n    return Object.assign({}, DEF, { seed: SEED }, d.set || {}, !d.show && solved(S[i]) && d.after ? d.after : {});\n  }\n  const CTL = { every: everyCtl, lines: linesCtl, repair: repairCtl, reset: resetCtl, irLine: LINE.ir, vibLine: LINE.vib, dtLine: LINE.dt, frec: frecCtl, P: pCtl, seed: seedCtl, month: monthCtl };\n  function applySet(o) { Object.keys(o).forEach((k) => { if (CTL[k]) CTL[k].set(o[k], true); }); }\n  const differs = (p, o) => Object.keys(o).some((k) => (CTL[k] ? (typeof o[k] === 'number' ? !near(+p[k], o[k], 1e-6) : p[k] !== o[k]) : false));\n  function reopen(i) {\n    const d = STEPS[i], s = openState(i);\n    run = null; EV = {}; clock = 0; motionEnd = 0; solvedAt = -1e9; lastRunEnd = -1e9; demoTo = null;\n    applySet(s);\n    if (d.show && !d.card && !quiet()) { monthCtl.set(0, true); runM = 0; demoTo = s.month; }\n  }\n  function startFrom0(speed) {\n    EV = {}; lastRunEnd = -1e9;\n    const s = outsAt(Object.assign({}, K.params(), { month: 0 })).s;\n    monthCtl.set(0, true); runM = 0;\n    if (quiet()) { monthCtl.set(s.end, true); run = null; } else run = { to: s.end, speed };\n    K.refresh();\n  }\n\n  // ---------- motion ----------\n  // One animation runs the clock, drops each reading in and fades in what follows. With reduced\n  // motion (and while the self-test looks) everything opens finished and still.\n  const settled = () => FULL || quiet();\n  const arr = (t0, dur) => (settled() ? 1 : K.ease(K.clamp((clock - t0) / (dur || 0.6), 0, 1)));\n  // An event (a catch, an outcome) fades in when it first happens during motion; otherwise it is there.\n  function evA(key, dur) {\n    if (settled()) return 1;\n    if (!(key in EV)) {\n      const live = !!run || clock - lastRunEnd < 1 || clock - solvedAt < 2.5;\n      EV[key] = live ? clock : -1e9;\n      if (live) motionEnd = Math.max(motionEnd, clock + dur + 0.15);\n    }\n    return K.ease(K.clamp((clock - EV[key]) / dur, 0, 1));\n  }\n  const anim = K.anim({ button: false, label: 'The round', step: (dt) => {\n    if (finished || quiet()) { if (run) { const to = run.to; run = null; monthCtl.set(to); } clock = Math.max(clock, motionEnd); return false; }\n    dt = Math.min(Math.max(dt || 0, 0), 0.1);\n    clock += dt;\n    if (run) {\n      runM = Math.min(run.to, runM + dt * run.speed);\n      if (runM >= run.to - 1e-9) { runM = run.to; run = null; lastRunEnd = clock; motionEnd = Math.max(motionEnd, clock + 0.9); }\n      monthCtl.set(+runM.toFixed(2));\n    } else paint();\n    return !!run || clock < motionEnd;\n  } });\n  function go() { if (!quiet() && !finished && (run || clock < motionEnd) && !anim.playing()) anim.play(); }\n  document.addEventListener('visibilitychange', () => {\n    if (document.hidden || anim.playing()) return;\n    if (run) { const to = run.to; run = null; monthCtl.set(to, true); }\n    clock = Math.max(clock, motionEnd);\n    K.refresh();\n  });\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.getBoundingClientRect();\n    box.classList.add('enter');\n  }\n\n  // ---------- drawing helpers ----------\n  const SV = { card: el('cardfig'), round: el('roundfig') };\n  const GR = { card: el('cardg'), round: el('roundg') };\n  let G = null;\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const add = (n) => G.appendChild(n);\n  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));\n  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));\n  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r: r1(r) }));\n  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));\n  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));\n  function part(a, draw, rise) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, Math.min(1, a), rise == null ? 0 : rise); const keep = G; G = g; draw(); G = keep; }\n  const tickTxt = (r, v) => (r === 'vib' && v ? v.toFixed(1) : String(v));\n  const lineTxt = (r, v) => (r === 'ir' ? K.fmt(v, { decimals: 0 }) : r === 'vib' ? K.fmt(v, { decimals: 1 }) : fmtN(v));\n  function spanner(x, y) {\n    pth('M' + r1(x - 6) + ' ' + r1(y + 6) + 'L' + r1(x + 1.5) + ' ' + r1(y - 1.5), 'span');\n    circ(x + 3.5, y - 3.5, 4, 'spanh'); circ(x + 5.3, y - 5.3, 1.9, 'spanj');\n  }\n\n  // ---------- the round ----------\n  const PL = 36, PR = 272, XM = (m) => PL + (PR - PL) * m / 24;\n  // On the three-panel view a record with no fault is drawn zoomed round its baseline, so its line,\n  // its baseline and its noise sit apart; the record with the fault keeps its full scale.\n  const ZOOM = { ir: { y: () => [500, 900], ticks: [600, 800] }, vib: { y: (o) => [o.repair ? 0.4 : 0.8, 2.2], ticks: [1, 1.4, 2] }, dt: { y: () => [0, 5], ticks: [0, 2, 4] } };\n  const GEOM = {};\n  function pfLabel(x, y, s, cls) {\n    const hits = (a, b) => [6, 12, 18].some((mm) => XM(mm) >= a && XM(mm) <= b);\n    if (!hits(x + 1, x + 13)) tx(x + 3, y, s, cls, 'start'); else tx(x - 3, y, s, cls, 'end');\n  }\n  function drawRound(i, st, p) {\n    const d = STEPS[i], Q = outsAt(p), o = Q.o, s = Q.s, m = Q.m, f = s.fault, sv = solved(st);\n    const focus = o.recs.length === 1, ph = focus ? 200 : 76, veil = !!d.hideWarn && !sv;\n    const c = veil ? null : Q.caught;\n    const outcome = f && Q.done && !veil ? outcomeOf(s) : '';\n    const showPF = !!f && (Q.done || !!Q.caught || !!d.markPF);\n    const linesA = d.after && 'lines' in d.after && sv ? arr(solvedAt + 0.2, 0.6) : 1;\n    const resetA = d.after && 'reset' in d.after && sv ? arr(solvedAt + 0.2, 0.6) : 1;\n    const fadeM = run ? Math.max(0.05, run.speed * 0.25) : 0;\n    G = GR.round; G.textContent = '';\n    Object.keys(GEOM).forEach((k) => { delete GEOM[k]; });\n    OUT.outcome = outcome; OUT.caught = c; OUT.bars = false; OUT.line = {};\n    let y = 2;\n    o.recs.forEach((r) => {\n      const zoom = !focus && !(f && f.rec === r);\n      const top = y + 20, bot = top + ph, yr = r === 'vib' && focus ? (f ? [0, 5] : [0, 4]) : zoom ? ZOOM[r].y(o) : R[r].y;\n      const Y = (v) => bot - (bot - top) * (K.clamp(v, yr[0], yr[1]) - yr[0]) / (yr[1] - yr[0]);\n      GEOM[r] = { top, bot, lo: yr[0], hi: yr[1] };\n      tx(4, y + 14, R[r].title, 'tb', 'start');\n      if (r === 'vib') {\n        [[ZONES[0], ZONES[1]], [ZONES[2], yr[1]]].forEach((b) => { if (b[0] < yr[1]) { const hi = Math.min(b[1], yr[1]); box(PL, Y(hi), PR - PL, Y(b[0]) - Y(hi), 'zone'); } });\n        const edges = [yr[0]].concat(ZONES.filter((z) => z < yr[1])).concat([yr[1]]);\n        ['A', 'B', 'C', 'D'].forEach((L, k) => { if (k + 1 < edges.length) tx(330, Y((edges[k] + edges[k + 1]) / 2) + 4.5, L, 'lab'); });\n      }\n      [6, 12, 18].forEach((mm) => ln(XM(mm), top, XM(mm), bot, 'grid'));\n      ln(PL, top, PL, bot, 'axis'); ln(PL, bot, PR, bot, 'axis');\n      (zoom ? ZOOM[r].ticks : R[r].ticks).forEach((v) => { if (v > yr[1] + 1e-9 || v < yr[0] - 1e-9) return; ln(PL - 3, Y(v), PL, Y(v), 'axis'); tx(PL - 5, Y(v) + 4.5, tickTxt(r, v), 'mu', 'end'); });\n      // The baseline: taken when the motor was known to be good.\n      const b0 = r === 'vib' ? o.vibBase : R[r].base;\n      if (r === 'vib' && o.repair) {\n        ln(PL, Y(b0), XM(FIX_AT), Y(b0), 'base');\n        if (o.reset) {\n          if (resetA < 1) part(1 - resetA, () => ln(XM(FIX_AT), Y(b0), PR, Y(b0), 'base old'));\n          part(resetA, () => ln(XM(FIX_AT), Y(NEW_VIB), PR, Y(NEW_VIB), 'base'));\n        } else ln(XM(FIX_AT), Y(b0), PR, Y(b0), 'base old');\n        spanner(XM(FIX_AT), bot - 10);\n      } else ln(PL, Y(b0), PR, Y(b0), 'base');\n      // The alert line, its value at its right end.\n      if (o.lines) {\n        const v0 = o.line[r], two = r === 'vib' && o.repair && o.reset, endV = two ? lineAt(o, r, 24) : v0;\n        OUT.line[r] = endV;\n        part(linesA, () => {\n          if (two) {\n            ln(PL, Y(v0), XM(FIX_AT), Y(v0), 'alert');\n            if (resetA < 1) part(1 - resetA, () => ln(XM(FIX_AT), Y(v0), PR + 2, Y(v0), 'alert'));\n            part(resetA, () => ln(XM(FIX_AT), Y(endV), PR + 2, Y(endV), 'alert'));\n          } else ln(PL, Y(v0), PR + 2, Y(v0), 'alert');\n          if (d.showReset && r === 'vib' && o.repair && !o.reset) {\n            const vr = v0 - (o.vibBase - NEW_VIB);\n            ln(XM(FIX_AT), Y(vr), PR + 2, Y(vr), 'alert faint');\n            tx(PR + 18, Y(vr) + 4.5, lineTxt(r, vr), 'mu', 'start');\n            OUT.line.reset = vr;\n          }\n          tx(PR + 18, Y(endV) + 4.5, lineTxt(r, endV), 't', 'start');\n        });\n      }\n      // P, where the fault starts, and F, where the motor fails.\n      if (showPF && f.rec === r) part(evA('pf:' + f.P, 0.5), () => {\n        const xP = XM(f.P), xF = XM(s.F), ly = R[r].down ? bot - 4 : top + 12;\n        ln(xP, top, xP, bot, 'pfl'); ln(xF, top, xF, bot, 'ffl');\n        pfLabel(xP, ly, 'P', 'tb'); pfLabel(xF, ly, 'F', 'wt');\n      });\n      // The readings, as they drop in.\n      const small = o.every === 'week', hideRings = !!d.hideFA && !sv;\n      s.pts[r].forEach((q) => {\n        if (q.t > m + 1e-9) return;\n        const a = fadeM ? K.clamp((m - q.t) / fadeM, 0, 1) : 1;\n        const x = XM(q.t), cy = Y(q.v) - (1 - a) * 6;\n        const n = circ(x, cy, small ? 1.9 : 2.7, 'dot');\n        if (a < 1) n.setAttribute('opacity', a.toFixed(2));\n        if (o.lines && q.fa && !hideRings) { const g = circ(x, cy, 4.8, 'faring'); if (a < 1) g.setAttribute('opacity', a.toFixed(2)); }\n        if (q.hit && c) part(evA('catch:' + q.t, 0.5), () => circ(x, Y(q.v), 6, 'catchring'));\n      });\n      // Under the fault's record: warning left, from the catch to F, over the time to act.\n      if (c && c.rec === r && f) part(evA('catch:' + c.t, 0.5), () => {\n        const xa = XM(c.t), xF = XM(s.F), xe = XM(c.t + ACT), yb = bot + 9, yt = bot + 25;\n        ln(xa, yb, xF, yb, 'wbar'); ln(xa, yb - 4, xa, yb + 4, 'wtick'); ln(xF, yb - 4, xF, yb + 4, 'wtick');\n        ln(xa, yt, Math.min(xe, xF), yt, 'abar');\n        if (xe > xF + 0.5) ln(xF, yt, xe, yt, 'abar over');\n        if (xa - 86 >= PL) { tx(xa - 6, yb + 4.5, 'warning left', 't', 'end'); tx(xa - 6, yt + 4.5, 'time to act', 'mu', 'end'); }\n        else { const xr = Math.max(xF, xe) + 6; tx(xr, yb + 4.5, 'warning left', 't', 'start'); tx(xr, yt + 4.5, 'time to act', 'mu', 'start'); }\n        OUT.bars = true;\n      });\n      if (outcome && f.rec === r) part(evA('end:' + outcome, 0.6), () => tx(PR, y + 14, outcome, outcome === 'In time' ? 'okt' : 'wt', 'end'));\n      y = bot + 34;\n    });\n    [0, 6, 12, 18, 24].forEach((mm) => tx(XM(mm), y + 12, String(mm), 'mu'));\n    tx(PR + 12, y + 12, 'months', 'mu', 'start');\n    SV.round.setAttribute('viewBox', '0 0 340 ' + Math.round(y + 18));\n    const names = { ir: 'insulation', vib: 'vibration', dt: 'lug temperature rise' };\n    SV.round.setAttribute('aria-label', \"One pump motor's \" + o.recs.map((r) => names[r]).join(', ') + ' record' + (focus ? '' : 's') + ' over two years, read every ' + o.every + ', each round its dashed baseline' +\n      (o.lines ? ', with an alert line' : ', with no alert lines') + (f && showPF ? '. A fault starts at P and the motor fails at F' : '') + (outcome ? '. Outcome: ' + outcome + '.' : '.'));\n  }\n  // The alert-line handles: made once, moved as the lines move.\n  const HANDLE = {};\n  REC.forEach((r) => {\n    const h = K.svg('circle', { class: 'handle', cx: PR + 8, cy: 0, r: 8, display: 'none' });\n    el('handles').appendChild(h);\n    HANDLE[r] = h;\n    K.drag(h, { control: r + 'Line', toValue: (x, yy) => {\n      const g = GEOM[r] || { top: 22, bot: 98, lo: R[r].y[0], hi: R[r].y[1] }, p = K.params();\n      const v = g.lo + (g.bot - yy) / (g.bot - g.top) * (g.hi - g.lo);\n      const off = r === 'vib' && p.repair && p.reset ? (STEPS[at()].vibBase || R.vib.base) - NEW_VIB : 0;\n      return K.clamp(v + off, R[r].min, R[r].max);\n    } });\n  });\n  function placeHandles(i, p) {\n    const d = STEPS[i], o = optsOf(p), on = !!d.show && !d.card && !finished && o.lines;\n    REC.forEach((r) => {\n      const h = HANDLE[r], g = GEOM[r];\n      if (!on || !g || o.recs.indexOf(r) < 0) { h.setAttribute('display', 'none'); return; }\n      const v = r === 'vib' && o.repair && o.reset ? lineAt(o, r, 24) : o.line[r];\n      h.setAttribute('cy', r1(g.bot - (g.bot - g.top) * (K.clamp(v, g.lo, g.hi) - g.lo) / (g.hi - g.lo)));\n      h.removeAttribute('display');\n    });\n  }\n\n  // ---------- the puzzle cards ----------\n  function cardBell(sv) {\n    SV.card.setAttribute('viewBox', '0 0 340 214');\n    const X = (z) => 170 + 40 * z, B = 168, H = 116, Yc = (z) => B - H * Math.exp(-z * z / 2);\n    const pts = (a, b) => { const out = []; for (let k = 0; a + k * 0.05 <= b + 1e-9; k++) { const z = a + k * 0.05; out.push(r1(X(z)) + ' ' + r1(Yc(z))); } return out; };\n    tx(170, 20, 'honest readings round their mean', 'mu');\n    pth('M' + X(-2) + ' ' + B + 'L' + pts(-2, 2).join('L') + 'L' + X(2) + ' ' + B + 'Z', 'bandf');\n    if (sv) part(arr(solvedAt + 0.2, 0.6), () => pth('M' + X(2) + ' ' + B + 'L' + pts(2, 3.5).join('L') + 'L' + X(3.5) + ' ' + B + 'Z', 'tailf'));\n    pth('M' + pts(-3.5, 3.5).join('L'), 'curve');\n    ln(X(-3.5), B, X(3.5), B, 'axis');\n    ln(X(2), B, X(2), 72, 'alertv');\n    tx(X(2), 62, 'alert line', 't');\n    tx(170, 140, 'close to 95' + NB + '%', 'tb');\n    ln(287, 136, 269, 162, 'leader');\n    tx(293, 128, sv ? '2.5' + NB + '%' : '?', 'tb');\n    [-2, 0, 2].forEach((z) => { ln(X(z), B, X(z), B + 4, 'axis'); tx(X(z), B + 19, z === 0 ? '0' : z < 0 ? '−2' : '+2', 'mu'); });\n    tx(170, B + 40, 'standard deviations from the mean', 'mu');\n    return 'A bell curve of honest readings round their mean. The band within two standard deviations is shaded: close to 95 % land there. An alert line stands two standard deviations above the mean.' +\n      (sv ? ' The 2.5 % above the band is shaded.' : ' The share beyond it is marked with a question mark.');\n  }\n  function cardRecord() {\n    SV.card.setAttribute('viewBox', '0 0 340 312');\n    box(10, 6, 320, 178, 'card', 10);\n    tx(24, 30, \"one reading's record card\", 'lab', 'start');\n    [['Date', ''], ['Reading', 'MΩ'], ['Load', ''], ['Winding temperature', '°C'], ['Humidity', '%'], ['Corrected to 40' + NB + '°C', 'MΩ']].forEach((rw, k) => {\n      const yy = 56 + k * 22;\n      tx(24, yy, rw[0], k === 5 ? 'tb' : 't', 'start');\n      ln(176, yy + 3, 284, yy + 3, 'rule');\n      if (rw[1]) tx(290, yy, rw[1], 'mu', 'start');\n    });\n    const top = 216, bot = 284, Y = (v) => bot - (bot - top) * K.clamp(v, 0, 1000) / 1000, X = (t) => 40 + 260 * t / 24;\n    tx(4, 206, 'its insulation record at 40' + NB + '°C, MΩ', 'tb', 'start');\n    ln(40, top, 40, bot, 'axis'); ln(40, bot, 300, bot, 'axis');\n    [0, 400, 800].forEach((v) => { ln(37, Y(v), 40, Y(v), 'axis'); tx(35, Y(v) + 4.5, String(v), 'mu', 'end'); });\n    ln(40, Y(800), 300, Y(800), 'base');\n    const s = sim({ seed: SEED, every: 'month', lines: false, line: { ir: 720, vib: 1.4, dt: 2 }, repair: false, reset: false, fault: null, recs: ['ir'], vibBase: 1.2 });\n    s.pts.ir.forEach((q) => circ(X(q.t), Y(q.v), 2.7, 'dot'));\n    const last = s.pts.ir[s.pts.ir.length - 1];\n    circ(X(last.t), Y(last.v), 6, 'catchring');\n    ln(297, 172, X(last.t), Y(last.v) - 7, 'leader');\n    tx(40, bot + 22, '0', 'mu'); tx(170, bot + 22, '12', 'mu'); tx(308, bot + 22, '24 months', 'mu', 'end');\n    return \"One reading's record card, with lines for the date, the reading, the load, the winding temperature, the humidity and the reading corrected to 40 °C. Below it, the winding's monthly insulation readings at 40 °C, with the latest ringed.\";\n  }\n  function cardMotors() {\n    SV.card.setAttribute('viewBox', '0 0 340 248');\n    tx(170, 20, '12 similar pump motors, 4 years', 'tb');\n    tx(170, 40, 'a tick per monthly round, no faults found', 'mu');\n    const X = (k) => 30 + 280 * k / 48;\n    for (let row = 0; row < 12; row++) {\n      const yy = 56 + row * 14;\n      let dd = '';\n      for (let k = 1; k <= 48; k++) dd += 'M' + r1(X(k)) + ' ' + yy + 'v8';\n      pth(dd, 'tick');\n    }\n    [0, 1, 2, 3, 4].forEach((yr) => tx(X(12 * yr), 238, String(yr), 'mu'));\n    return 'Twelve rows, one for each similar pump motor, each with a tick for every monthly round over four years. No faults were found.';\n  }\n  function cardIns(sv) {\n    SV.card.setAttribute('viewBox', '0 0 340 232');\n    box(126, 6, 204, 34, 'card', 8);\n    tx(228, 28, 'new reading: 300' + NB + 'MΩ at 30' + NB + '°C', 't');\n    const top = 76, bot = 200, X = (t) => 44 + 256 * t / 24, Y = (v) => bot - (bot - top) * v / 400, x0 = X(18);\n    tx(4, 60, 'insulation at 40' + NB + '°C, MΩ', 'tb', 'start');\n    ln(44, top, 44, bot, 'axis'); ln(44, bot, 300, bot, 'axis');\n    [0, 200, 400].forEach((v) => { ln(41, Y(v), 44, Y(v), 'axis'); tx(39, Y(v) + 4.5, String(v), 'mu', 'end'); });\n    tx(44, bot + 22, '0', 'mu'); tx(172, bot + 22, '12', 'mu'); tx(308, bot + 22, '24 months', 'mu', 'end');\n    if (!sv) {\n      ln(x0, 42, x0, 68, 'arrow'); pth('M' + (x0 - 5) + ' 66L' + x0 + ' 75L' + (x0 + 5) + ' 66Z', 'arrowhead');\n      tx(x0 + 10, 92, '?', 'tb', 'start');\n      return 'A new insulation reading, 300 MΩ at 30 °C, waits above an empty plot at the 40 °C base. Where it goes is a question mark.';\n    }\n    const a = arr(solvedAt + 0.2, 0.8);\n    part(a, () => { circ(x0, Y(300), 5, 'ringm'); tx(x0 - 10, Y(300) + 4.5, 'raw: 300' + NB + 'MΩ', 'mu', 'end'); });\n    const n = circ(x0, K.lerp(top, Y(150), a), 4.5, 'dot');\n    if (a < 1) n.setAttribute('opacity', Math.max(0.2, a).toFixed(2));\n    part(a, () => tx(x0 - 10, Y(150) + 4.5, '150' + NB + 'MΩ at 40' + NB + '°C', 'tb', 'end'));\n    return 'The reading corrected to 40 °C sits on the plot at 150 MΩ. A faint ring at 300 MΩ shows where it would sit if plotted raw.';\n  }\n  const CARDS = { bell: cardBell, record: cardRecord, motors: cardMotors, ins: cardIns };\n\n  // The pictures for a step in a state; returns what they drew, for the checks.\n  function scene(i, st, p) {\n    const d = STEPS[i];\n    OUT = { texts: [], outcome: '', bars: false, caught: null, line: {} };\n    if (d.card) { G = GR.card; G.textContent = ''; SV.card.setAttribute('aria-label', CARDS[d.card](solved(st))); }\n    else drawRound(i, st, p);\n    OUT.texts = Array.from((d.card ? GR.card : GR.round).querySelectorAll('text')).map((n) => n.textContent);\n    return OUT;\n  }\n  function paint() { const i = at(), p = K.params(); scene(i, S[i], p); placeHandles(i, p); }\n\n  // The key, inside the figure: only what is drawn.\n  let keySig = '';\n  function drawKey(i, p) {\n    const d = STEPS[i], o = optsOf(p), f = effFault(o), vib = o.recs.indexOf('vib') >= 0, sv = solved(S[i]);\n    const items = [['base', 'baseline']];\n    if (o.lines) items.push(['alert', 'alert line']);\n    if (o.lines && d.showReset && o.repair && !o.reset) items.push(['reset', 'reset line']);\n    if (vib && o.repair && !o.reset) items.push(['old', 'old baseline']);\n    if (o.lines && !(d.hideFA && !sv)) items.push(['fa', 'false alarm']);\n    if (o.lines && f && !(d.hideWarn && !sv)) items.push(['hit', 'caught']);\n    if (vib && o.repair) items.push(['fix', 'new bearing']);\n    if (vib) items.push(['zone', 'vibration zones']);\n    const sig = items.map((x) => x[0]).join();\n    if (sig === keySig) return;\n    keySig = sig;\n    const k = el('key');\n    k.textContent = '';\n    const sw = {\n      base: () => K.el('i', { class: 'swatch line dash', style: 'color:var(--k-muted)' }),\n      alert: () => K.el('i', { class: 'swatch line', style: 'color:var(--k-amber-line)' }),\n      reset: () => K.el('i', { class: 'swatch line faint', style: 'color:var(--k-amber-line)' }),\n      old: () => K.el('i', { class: 'swatch line dash faint', style: 'color:var(--k-muted)' }),\n      fa: () => K.el('i', { class: 'kring' }),\n      hit: () => K.el('i', { class: 'kring hit' }),\n      fix: () => K.svg('svg', { class: 'ksvg', viewBox: '0 0 16 16', 'aria-hidden': 'true' }, K.svg('path', { class: 'span', d: 'M3 13L9.5 6.5' }), K.svg('circle', { class: 'spanh', cx: 11, cy: 5, r: 3.6 }), K.svg('circle', { class: 'spanj', cx: 12.6, cy: 3.4, r: 1.7 })),\n      zone: () => K.el('i', { class: 'kzone' }),\n    };\n    items.forEach((x) => k.appendChild(K.el('span', null, sw[x[0]](), x[1])));\n  }\n\n  // What is happening now, cause then effect: only once a puzzle on the round is answered.\n  function sayFor(i, p) {\n    const d = STEPS[i], Q = outsAt(p), s = Q.s, c = Q.caught;\n    if (d.name === 'Weekly alarms') {\n      const n = Q.falseAlarms;\n      return n ? 'Honest noise carried ' + n + ' of the ' + Q.readings + ' weekly readings past the line. So it rang ' + (n === 1 ? 'once' : n + ' times') + ' with no fault at all.'\n        : 'Honest noise kept all ' + Q.readings + ' weekly readings under the line this time. So it never rang.';\n    }\n    if (d.name === 'Another motor') return \"This motor's normal is 1.6 mm/s. Its line sits 0.7 mm/s higher, at 2.3 mm/s. The noise stays well below it.\";\n    if (d.name === 'What was missing') return c ? \"The bearing's climb takes a reading past the 1.9 mm/s line at month \" + f1(c.t) + '. So the round flags it, with ' + f1(s.F - c.t) + ' months left before F.' : '';\n    if (d.name === 'Least warning') {\n      if (!c || !s.fault) return '';\n      const cross = s.fault.P + (Q.o.line.vib - Q.o.vibBase) / R.vib.rate, onCheck = s.times.some((t) => near(t, cross, 1e-6));\n      return 'The climb reaches the line at month ' + fmtN(cross) + '. ' + (onCheck\n        ? 'The check at month ' + fmtN(cross) + ' lands just as it does, so it reads just under. The next one, at month ' + fmtN(c.t) + ', flags it, with ' + f1(s.F - c.t) + ' months left before F.'\n        : 'The next check after that is at month ' + fmtN(c.t) + '. So only ' + f1(s.F - c.t) + ' months are left before F.');\n    }\n    if (d.name === 'New normal') return 'The new bearing settles round 0.8 mm/s. So the reset line steps down to 1.5 mm/s. It keeps its 0.7 mm/s gap.';\n    return '';\n  }\n  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = stepOf(p.step), d = STEPS[i], st = S[i];\n    if (i !== lastStep) {\n      lastStep = i; enter('stepbox');\n      anim.pause();\n      reopen(i);\n      if (demoTo != null) { run = { to: demoTo, speed: Math.max(0.5, demoTo / DEMO_S) }; runM = 0; demoTo = null; }\n      K.refresh();\n      return;\n    }\n    // A puzzle keeps its own settings: one set from outside goes back to the puzzle's own.\n    if (!d.show && !d.card && !finished && !run) {\n      const w = openState(i);\n      if (differs(p, w)) { applySet(w); K.refresh(); return; }\n    }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const sv = solved(st), o = optsOf(p);\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;\n    TASKS.forEach((n, k) => { n.hidden = k !== i; });\n    WHYS.forEach((n, k) => { if (n) n.hidden = k !== i || !st.why; });\n    hide('cardfig', !d.card); hide('live', !!d.card);\n    hide('ctl', !d.show || !!d.card);\n    REC.forEach((r) => { NG[r].hidden = !(o.lines && o.recs.indexOf(r) >= 0); });\n    hide('c-nudge', !o.lines);\n    repairCtl.el.hidden = resetCtl.el.hidden = i < REPAIR_AT;\n    if (!d.card) drawKey(i, p);\n    paint();\n    const said = !d.card && !d.show && sv ? sayFor(i, p) : '';\n    el('say').hidden = !said;\n    write(el('say'), said);\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      b.setLabel(opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });\n    el('answers').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sv;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    write(fb, d.show ? '' : st.res === 'right' ? \"That's it.\" : st.res === 'shown' ? 'Here is the working.' :\n      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sv && (st.tries === 0 || d.kind === 'typed');\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sv);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n    go();\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const IX = (name) => STEPS.findIndex((d) => d.name === name);\n  const solvedSt = () => Object.assign(blank(), { res: 'right' });\n  const sp1 = (s) => String(s).replace(/\\s/g, ' ');\n  const hasWant = (texts, want) => texts.some((t) => {\n    const s = sp1(t);\n    for (let k = s.indexOf(want); k >= 0; k = s.indexOf(want, k + 1)) if (!/[\\d.]/.test(s.charAt(k - 1)) && !/\\d/.test(s.charAt(k + want.length))) return true;\n    return false;\n  });\n  // A step's full settings, as it opens (and, with done, as its puzzle leaves it once answered).\n  const full = (i, done) => Object.assign({}, DEF, { seed: SEED }, STEPS[i].set || {}, done && STEPS[i].after ? STEPS[i].after : {}, { step: i });\n  // A step drawn in the state given, settled: what it shows.\n  function drawn(i, st, over) {\n    const keep = S[i], keepFull = FULL;\n    S[i] = st; FULL = true;\n    try {\n      const p = Object.assign({}, K.params(), openState(i), over || {});\n      p.step = i;\n      return scene(i, st, p);\n    } finally { S[i] = keep; FULL = keepFull; paint(); }\n  }\n  const least = (dt) => PF - (1.9 - R.vib.base) / R.vib.rate - dt;\n  const corr = (r, temp) => r * Math.pow(0.5, (40 - temp) / 10);\n\n  K.check('Close to 95 % lie within two standard deviations, so 2.5 % lie above it, one honest reading in 40. Weekly for two years gives 104 readings, so 104 × 0.025 = 2.6 false alarms a record and 7.8 for three. Monthly gives 24 readings and quarterly 8', () => {\n    const a = full(IX('The round'));\n    return near((100 - 95) / 2, 2.5) && near(100 / 2.5, 40) && near(104 * 0.025, 2.6, 1e-9) && near(3 * 104 * 0.025, 7.8, 1e-9) &&\n      K.at(a).readings === 104 && K.at(Object.assign({}, a, { every: 'month' })).readings === 24 && K.at(Object.assign({}, a, { every: 'quarter' })).readings === 8;\n  });\n  K.check('A Group 2 motor on a rigid base has limits of 1.4, 2.8 and 4.5 mm/s RMS, so the vibration panel draws zones A to D there', () => {\n    const r = drawn(IX('Quarterly'), blank());\n    return ZONES.join() === '1.4,2.8,4.5' && ['A', 'B', 'C', 'D'].every((L) => r.texts.indexOf(L) >= 0);\n  }, { source: SRC_ZONE });\n  K.check('For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s, where the vibration line stops', () =>\n    near(STEP_B, 0.7, 1e-12) && near(R.vib.base + STEP_B, 1.9, 1e-12) && near(CAP, 3.5, 1e-12) && R.vib.max === 3.5 && near(1.6 + STEP_B, 2.3, 1e-12) && near(NEW_VIB + STEP_B, 1.5, 1e-12),\n  { source: SRC_ALARM });\n  K.check('Limits set so tight that the alarm sounds every month, until the staff stop listening: on the opening round the lines at two standard deviations ring with no fault, while the vibration line moved up by the rule rings for none', () => {\n    const a = K.at(full(IX('The round'))), b = K.at(full(IX('A clear line'))), w = K.at(full(IX('Weekly alarms')));\n    return a.falseAlarms >= 7 && a.falseAlarms <= 8 && w.falseAlarms >= 2 && w.falseAlarms <= 3 && b.falseAlarms === 0;\n  });\n  K.check('Quarterly, the bearing that starts at month 13.8 crosses 1.9 mm/s at month 15.2, is seen at month 18 with 19.8 − 18 = 1.8 months left, too late for a 2-month job. Monthly it is seen at month 16 with 3.8 left', () => {\n    const a = full(IX('Quarterly')), q = K.at(a), mo = K.at(Object.assign({}, a, { every: 'month' })), r = drawn(IX('Quarterly'), blank());\n    return near(13.8 + (1.9 - 1.2) / 0.5, 15.2, 1e-9) && near(q.warningLeft, 1.8, 1e-9) && near(mo.warningLeft, 3.8, 1e-9) &&\n      r.outcome === 'Too late' && r.bars && hasWant(r.texts, 'warning left') && hasWant(r.texts, 'time to act') && q.falseAlarms === 0;\n  });\n  K.check('The least warning left is 6 − 1.4 − 3 = 1.6 months for quarterly checks and 3.6 for monthly. The drawn case crosses at month 12, just as a check is taken, and is seen at month 15 with 1.6 left', () =>\n    near(least(3), 1.6, 1e-9) && near(least(1), 3.6, 1e-9) && near(K.at(full(IX('Least warning'), true)).warningLeft, 1.6, 1e-9) && K.at(full(IX('Least warning'))).warningLeft === '–');\n  K.check('For a condition-monitoring task to be technically feasible, the available P-F interval must be longer than the time required to take action: a catch counts as in time only when the warning left is at least the time to act', () =>\n    outcomeOf({ fault: {}, F: 20, caught: { t: 18 } }) === 'In time' && outcomeOf({ fault: {}, F: 19.8, caught: { t: 18 } }) === 'Too late' &&\n    outcomeOf({ fault: {}, F: 20, caught: null }) === 'Missed at F' && outcomeOf({ fault: null }) === '');\n  K.check('A task interval must be selected that is less than the shortest of the likely P-F intervals: a quarterly round leaves less warning than the time to act, a monthly one leaves more', () =>\n    least(3) < ACT && least(1) >= ACT);\n  K.check('Baselines and limits are reset after every repair that changes a machine\\'s vibration: with Reset after repair on, the baseline steps down at the repair and the alert line keeps its distance', () => {\n    const o = optsOf(Object.assign(full(IX('After a repair')), { reset: true }));\n    return near(baseAt(o, 'vib', 13), NEW_VIB) && near(lineAt(o, 'vib', 13) - baseAt(o, 'vib', 13), o.line.vib - o.vibBase, 1e-9) && near(lineAt(o, 'vib', 11), 1.9, 1e-9);\n  });\n  K.check('After the repair the 1.9 mm/s line resets to 1.5 mm/s. A fault from month 16 climbs from 0.8 and reaches 1.5 at month 17.4 and 1.9 at month 18.2, so the old line loses 0.8 months. Monthly checks see it at month 19 with 3 months left, or at month 18 with 4 once reset', () => {\n    const a = full(IX('After a repair')), off = K.at(a), on = K.at(Object.assign({}, a, { reset: true }));\n    return near(16 + (1.5 - 0.8) / 0.5, 17.4, 1e-9) && near(16 + (1.9 - 0.8) / 0.5, 18.2, 1e-9) && near(18.2 - 17.4, 0.8, 1e-9) &&\n      near(off.warningLeft, 3, 1e-9) && near(on.warningLeft, 4, 1e-9) && off.falseAlarms === 0;\n  });\n  K.check('For every 10 °C increase in temperature, halve the resistance: 100 GΩ at 20 °C becomes 25 GΩ at 40 °C, and 300 MΩ at 30 °C goes on the 40 °C plot as 150 MΩ', () =>\n    near(corr(100, 20), 25, 1e-9) && near(corr(300, 30), 150, 1e-9) && STEPS[IX('Correct it')].answer === 150, { source: SRC_IR });\n  K.check('Six months after P, with no noise, insulation falls from 800 to 200 MΩ, vibration climbs from 1.2 to 4.2 mm/s and the lug from 1 to 16 °C', () => {\n    const o = optsOf(full(IX('The round'))), want = { ir: 200, vib: 4.2, dt: 16 };\n    return REC.every((r) => near(trueAt(o, r, 11, { rec: r, P: 5 }), want[r], 1e-9) && near(trueAt(o, r, 5, { rec: r, P: 5 }), R[r].base, 1e-9));\n  });\n  K.check('A false alarm is a reading past its line before P, or in a record with no fault. With the lines hidden there are none, and the bearing fault is missed at F', () => {\n    const o = Object.assign(optsOf(full(IX('The round'))), { fault: { rec: 'vib', P: 13.8 } }), s = sim(o);\n    const ok = s.pts.vib.every((q) => !q.fa || q.t <= 13.8) && s.pts.vib.some((q) => q.hit && q.t > 13.8);\n    const hid = K.at(full(IX('No line'))), r = drawn(IX('No line'), blank());\n    return ok && hid.falseAlarms === 0 && hid.warningLeft === '–' && r.outcome === 'Missed at F';\n  });\n  K.check('Every typed answer is worked from the rule (2.5 %, 2.6, 2.3 mm/s, 1.6 months, 1.5 mm/s, 150 MΩ); each is accepted with or without its unit, and each slip is refused with its own hint', () =>\n    STEPS.every((d) => {\n      if (d.kind !== 'typed') return true;\n      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept };\n      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.want, sp);\n      return sp1(d.want) === sp1(K.fmt(d.answer, { decimals: d.decimals }) + (d.unit ? ' ' + d.unit : '')) && r.state === 'right' && u.state === 'right' &&\n        d.slips.every((x) => { const g = K.answer.grade(String(x.value), sp); return g.state === 'wrong' && g.hint === x.hint; });\n    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '2.5,2.6,2.3,1.6,1.5,150');\n  K.check('Before a typed answer is checked, nothing on screen shows it; once checked, the picture or the readout does', () => {\n    const t = (name, fn) => fn(IX(name));\n    return t('Honest noise', (i) => !hasWant(drawn(i, blank()).texts, '2.5 %') && hasWant(drawn(i, solvedSt()).texts, '2.5 %')) &&\n      t('Weekly alarms', (i) => faTxt(i, blank(), 3) === '?' && faTxt(i, solvedSt(), 3) === '3' && !hasWant(drawn(i, blank()).texts, '2.6')) &&\n      t('Another motor', (i) => !hasWant(drawn(i, blank()).texts, '2.3') && hasWant(drawn(i, solvedSt()).texts, '2.3')) &&\n      t('Least warning', (i) => warnTxt(i, blank(), 1.6) === '?' && warnTxt(i, solvedSt(), 1.6) === '1.6' && !hasWant(drawn(i, blank()).texts, '1.6') && drawn(i, solvedSt()).bars) &&\n      t('New normal', (i) => !hasWant(drawn(i, blank()).texts, '1.5') && hasWant(drawn(i, solvedSt()).texts, '1.5')) &&\n      t('Correct it', (i) => !hasWant(drawn(i, blank()).texts, '150 MΩ') && hasWant(drawn(i, solvedSt()).texts, '150 MΩ'));\n  });\n\n  K.ready();\n</script>",
+  "title": "The round",
+  "brief": "The one thing you should see is the warning left shrink, then turn too late, when you change the check from monthly to quarterly, because the fault must first climb to the alert line before any check can see it.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Close to 95 % lie within two standard deviations, so 2.5 % lie above it, one honest reading in 40. Weekly for two years gives 104 readings, so 104 × 0.025 = 2.6 false alarms a record and 7.8 for three. Monthly gives 24 readings and quarterly 8",
+     "ok": true
+    },
+    {
+     "label": "A Group 2 motor on a rigid base has limits of 1.4, 2.8 and 4.5 mm/s RMS, so the vibration panel draws zones A to D there",
+     "ok": true,
+     "source": "https://machvory.co.id/en/blog/standar-vibrasi-motor-listrik"
+    },
+    {
+     "label": "For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s, where the vibration line stops",
+     "ok": true,
+     "source": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/"
+    },
+    {
+     "label": "Limits set so tight that the alarm sounds every month, until the staff stop listening: on the opening round the lines at two standard deviations ring with no fault, while the vibration line moved up by the rule rings for none",
+     "ok": true
+    },
+    {
+     "label": "Quarterly, the bearing that starts at month 13.8 crosses 1.9 mm/s at month 15.2, is seen at month 18 with 19.8 − 18 = 1.8 months left, too late for a 2-month job. Monthly it is seen at month 16 with 3.8 left",
+     "ok": true
+    },
+    {
+     "label": "The least warning left is 6 − 1.4 − 3 = 1.6 months for quarterly checks and 3.6 for monthly. The drawn case crosses at month 12, just as a check is taken, and is seen at month 15 with 1.6 left",
+     "ok": true
+    },
+    {
+     "label": "For a condition-monitoring task to be technically feasible, the available P-F interval must be longer than the time required to take action: a catch counts as in time only when the warning left is at least the time to act",
+     "ok": true
+    },
+    {
+     "label": "A task interval must be selected that is less than the shortest of the likely P-F intervals: a quarterly round leaves less warning than the time to act, a monthly one leaves more",
+     "ok": true
+    },
+    {
+     "label": "Baselines and limits are reset after every repair that changes a machine's vibration: with Reset after repair on, the baseline steps down at the repair and the alert line keeps its distance",
+     "ok": true
+    },
+    {
+     "label": "After the repair the 1.9 mm/s line resets to 1.5 mm/s. A fault from month 16 climbs from 0.8 and reaches 1.5 at month 17.4 and 1.9 at month 18.2, so the old line loses 0.8 months. Monthly checks see it at month 19 with 3 months left, or at month 18 with 4 once reset",
+     "ok": true
+    },
+    {
+     "label": "For every 10 °C increase in temperature, halve the resistance: 100 GΩ at 20 °C becomes 25 GΩ at 40 °C, and 300 MΩ at 30 °C goes on the 40 °C plot as 150 MΩ",
+     "ok": true,
+     "source": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576"
+    },
+    {
+     "label": "Six months after P, with no noise, insulation falls from 800 to 200 MΩ, vibration climbs from 1.2 to 4.2 mm/s and the lug from 1 to 16 °C",
+     "ok": true
+    },
+    {
+     "label": "A false alarm is a reading past its line before P, or in a record with no fault. With the lines hidden there are none, and the bearing fault is missed at F",
+     "ok": true
+    },
+    {
+     "label": "Every typed answer is worked from the rule (2.5 %, 2.6, 2.3 mm/s, 1.6 months, 1.5 mm/s, 150 MΩ); each is accepted with or without its unit, and each slip is refused with its own hint",
+     "ok": true
+    },
+    {
+     "label": "Before a typed answer is checked, nothing on screen shows it; once checked, the picture or the readout does",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "every",
+    "lines",
+    "repair",
+    "reset",
+    "irLine",
+    "vibLine",
+    "dtLine",
+    "frec",
+    "P",
+    "seed",
+    "month"
+   ],
+   "readouts": [
+    "readings",
+    "falseAlarms",
+    "warningLeft"
+   ],
+   "outputs": [
+    "readings",
+    "falseAlarms",
+    "warningLeft"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "steps": [
+      "Honest noise",
+      "The round",
+      "Weekly alarms",
+      "A clear line",
+      "Another motor",
+      "No line",
+      "What was missing",
+      "Quarterly",
+      "Least warning",
+      "After a repair",
+      "New normal",
+      "Record card",
+      "Stretch it?",
+      "Correct it"
+     ],
+     "value": 0
+    },
+    {
+     "id": "every",
+     "kind": "choice",
+     "label": "Check every",
+     "options": [
+      "week",
+      "month",
+      "quarter"
+     ],
+     "labels": [
+      "Week",
+      "Month",
+      "Quarter"
+     ],
+     "value": "week",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "lines",
+     "kind": "toggle",
+     "label": "Alert lines",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    },
+    {
+     "id": "repair",
+     "kind": "toggle",
+     "label": "Repair at month 12",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "reset",
+     "kind": "toggle",
+     "label": "Reset after repair",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "irLine",
+     "kind": "control",
+     "label": "Insulation alert line",
+     "min": 300,
+     "max": 790,
+     "step": 10,
+     "log": false,
+     "value": 720,
+     "shown": false
+    },
+    {
+     "id": "vibLine",
+     "kind": "control",
+     "label": "Vibration alert line",
+     "min": 1.3,
+     "max": 3.5,
+     "step": 0.1,
+     "log": false,
+     "value": 1.4,
+     "shown": false
+    },
+    {
+     "id": "dtLine",
+     "kind": "control",
+     "label": "Lug ΔT alert line",
+     "min": 1.5,
+     "max": 15,
+     "step": 0.5,
+     "log": false,
+     "value": 2,
+     "shown": false
+    },
+    {
+     "id": "frec",
+     "kind": "choice",
+     "label": "Fault in",
+     "options": [
+      "none",
+      "ir",
+      "vib",
+      "dt"
+     ],
+     "labels": [
+      "none",
+      "ir",
+      "vib",
+      "dt"
+     ],
+     "value": "none",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "P",
+     "kind": "control",
+     "label": "Fault starts",
+     "min": 3,
+     "max": 17,
+     "step": 0.1,
+     "log": false,
+     "value": 10,
+     "shown": false
+    },
+    {
+     "id": "seed",
+     "kind": "control",
+     "label": "Noise",
+     "min": 0,
+     "max": 999999,
+     "step": 1,
+     "log": false,
+     "value": 16,
+     "shown": false
+    },
+    {
+     "id": "month",
+     "kind": "control",
+     "label": "Month",
+     "min": 0,
+     "max": 24,
+     "step": 0.01,
+     "log": false,
+     "value": 24,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Run",
+    "New fault",
+    "▼",
+    "▲",
+    "▼",
+    "▲",
+    "▼",
+    "▲",
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Back",
+    "Continue",
+    "Start again",
+    "The round"
+   ],
+   "answers": [
+    {
+     "id": "a-bell",
+     "answer": 2.5,
+     "accept": [
+      2.3
+     ],
+     "ok": true
+    },
+    {
+     "id": "a-week",
+     "answer": 2.6,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-line",
+     "answer": 2.3,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-least",
+     "answer": 1.6,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-reset",
+     "answer": 1.5,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-corr",
+     "answer": 150,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [
+    "SVG labels \"24\" and \"months\" are only 4 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 2, and 1 more setting) [at 340 px wide]",
+    "SVG labels \"24\" and \"months\" are only 4 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 3, and 10 more settings) [at 340 px wide]",
+    "SVG labels \"24\" and \"months\" are only 4 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 6, and 3 more settings) [at 340 px wide]"
+   ],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 1
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T15:56:07.416Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "States as fact that honest noise follows the bell curve and that exactly 2.5 % land above 2 SD (it is about 2.3 %); says a bearing is 'not seen at P', against i1's P (first shows to a test); 'can be stretched'/'should be shortened' is firmer than HSG107's 'may'."
+   },
+   {
+    "path": "practice.text",
+    "problem": "'halving for each 10 °C above it' reads as halving a reading taken above the base, the wrong way round (warm readings are doubled to a cooler base); interval review and the one-in-40 rule are stated more firmly than the sources and the bell-curve assumption allow."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "With noise of 0.1 mm/s a reading just past the line can read below it, so the readout can show less than the stated 'least warning left'; the rule is exact only leaving the noise aside."
+   },
+   {
+    "path": "interactive.ignores",
+    "problem": "Heating is 'generally related' to the square of the current, so ΔT only roughly scales with it; and the panel should own that noise can delay a catch by one check, below the stated least warning."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

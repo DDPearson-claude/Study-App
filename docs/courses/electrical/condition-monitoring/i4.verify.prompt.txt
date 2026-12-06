@@ -1,0 +1,654 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Maintenance and condition monitoring
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i4 "Vibration on electrical machines: levels, baselines and simple spectra" — Read a motor's vibration against its own baseline and the zone limits, using the spectrum's lines to tell mechanical faults from electrical ones. [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i5 Motor current signature analysis: the sidebands of a broken bar — Find a broken rotor bar from the starter as two small peaks either side of supply frequency in the current spectrum, which need load to show.
+- i6 The other tests, in outline — Match each fault to a test that can see it: winding resistance balance, surge comparison, partial discharge and oil gas analysis each catch different faults.
+- i7 Making it a routine: baselines, intervals, records and when to act — Run a monitoring routine: a known-good baseline, checks set by the P-F window, consistent records, and alarm levels set to warn without crying wolf.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] ISO 20816 Vibration Limits: Zones A to D Chart in mm/s — https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/
+    "Zone C : unsatisfactory for continuous operation; the machine may run for a limited period until remedial action can be scheduled."
+[R2] ISO 20816 Vibration Limits: Zones A to D Chart in mm/s — https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/
+    "For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s."
+[R3] ISO 20816 Vibration Limits: Zones A to D Chart in mm/s — https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/
+    "ISO 20816-3 treats any step change, up or down, larger than 25 percent of the Zone B/C boundary as significant"
+[R4] MACHVORY | Motor Vibration Limits: ISO 10816 and 20816 Zone Table and Units — https://machvory.co.id/en/blog/standar-vibrasi-motor-listrik
+    "A motor that sat steady at 1.6 mm/s RMS for two years and then rose to 2.6 mm/s RMS in one month deserves more investigation than a similar motor that has run at 2.6 mm/s RMS since installation"
+[R5] Motor Vibration Analysis and the FFT Spectrum — https://drgmotor.com/en/blog/electric-motors/motor-vibration-analysis-fft
+    "Imbalance is one of the most easily recognised signatures in the spectrum: high amplitude at 1x and relatively low levels at the other harmonics."
+[R6] Motor Vibration Analysis and the FFT Spectrum — https://drgmotor.com/en/blog/electric-motors/motor-vibration-analysis-fft
+    "In misalignment, both 1x and 2x usually rise, but the dominance of 2x points to misalignment."
+[R7] CM5118 EN Spectrum Analysis 121712 - SKF — https://cdn.skfmediahub.skf.com/api/public/0901d1968024acef/pdf_preview_medium/0901d1968024acef_pdf_preview_medium.pdf
+    "Many issues associated with electrical problems are detected at 2x line frequency."
+[R8] Induction Motor Vibration - Electrical Problems — https://irispower.com/wp-content/uploads/2023/07/Induction-Motor-Vibration-Electrical-Problems-Doyle-IRMC-2023.pdf
+    "vibration will vanish once power to motor is cut, while “mechanical” vibration will persist"
+[R9] Guidance Notes on Reliability-Centered Maintenance 2018 — https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf
+    "P-F Interval: The Potential Failure interval is the time interval between the point at which the onset of failure can be detected and the point at which functional failure occurs."
+[R10] JA1012_200201.fm — https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf
+    "In these cases a task interval must be selected that is less than the shortest of the likely P-F intervals. This ensures a reasonable degree of certainty of detecting the potential failure before it becomes a functional failure."
+[R11] Guidance Notes on Reliability-Centered Maintenance 2018 — https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf
+    "If a condition-monitoring task is performed on intervals longer than the P-F interval, the potential failure may not be detected."
+[R12] Guidance Notes on Reliability-Centered Maintenance 2018 — https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf
+    "if the inspection interval is once per month and the P-F interval is six (6) months, the time between discovery of the potential failure and the occurrence of the functional failure is five (5) months."
+[R13] Guidance Notes on Reliability-Centered Maintenance 2018 — https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf
+    "For a condition-monitoring task to be technically feasible, the available P-F interval must be longer than the time required to take action to prevent the functional failure (or minimize its effects)."
+[R14] JA1012_200201.fm — https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf
+    "people often have difficulty in distinguishing between the “life” of a component and the P-F interval."
+[R15] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "for every 10º C increase in temperature, halve the resistance; or for every 10º C decrease in temperature, double the resistance. For example, a 100 GΩ resistance at 20º C becomes 25 GΩ at 40º C."
+[R16] A Stitch in Time — https://megger.widen.net/s/wzw6pczpxk/a-stitch-in-time
+    "you should correct the readings to a base temperature, such as 20°C, or take all your readings at approximately the same temperature"
+[R17] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "The readings taken create confusion if they are not corrected for temperature. When plotted, they produce a chart that is of limited use in determining a trend."
+[R18] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "While Apparatus “A” has much higher absolute resistance values than Apparatus “B,” the trend is quite worrying."
+[R19] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "Unless the result is catastrophically low, it is best used when trended against previously obtained values."
+[R20] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "If the same data is corrected for temperature and plotted, the graph begins to provide a valuable picture of the deterioration of the insulation."
+[R21] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "Apparatus “B” has a fairly consistent flat trend, indicating that the insulation quality is probably acceptable."
+[R22] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "They can vary widely for one motor or machine tested three days in a row, yet not mean bad insulation."
+[R23] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "insulation resistance is highly temperature dependent, and thus the results should be corrected to a standard temperature, usually 40º C."
+[R24] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "The result is a pure number and can normally be considered independent of temperature since the thermal mass of the equipment being tested is usually so great that the overall cooling which takes place during the 10 minutes of the test is negligible."
+[R25] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "the Polarization Index test is particularly valuable in revealing moisture ingress, oil soaks, and similar pervasive contamination."
+[R26] Polarization index (PI) test | Megger — https://www.megger.com/en/PIpredictor
+    "Carrying out a test on these materials would then produce a result very close to 1. An example is oil filled transformers, because behaviour of liquid insulation is physically different from solid insulation."
+[R27] A guide to diagnostic insulation testing above 1 kV — https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576
+    "A record of the relative humidity near the equipment at the time of the test is helpful in evaluating the reading and trend as low temperatures and high humidity might suggest condensation on the surface of the insulation."
+[R28] Q and A: Insulation resistance testing | Megger — https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing
+    "the ratio of the resistance measured after 10 minutes to the resistance measured after one minute. This ratio is the polarisation index. If the insulation is in good condition, the PI will be 2.0 or higher."
+[R29] Q and A: Insulation resistance testing | Megger — https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing
+    "Typically, the DAR will be 1.4 or higher if the insulation being tested is in good condition."
+Notes (claims, and the sources that support them):
+- Vibration severity zones run from A (as new) through B (acceptable for long-term running) and C (unsatisfactory for continuous running) to D (likely to cause damage). [R1]
+- For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s and no alarm should sit above 3.5 mm/s. [R2]
+- A step change of more than 25 percent of the zone B/C boundary is significant, even when the zone has not changed. [R3]
+- A motor that rises from steady 1.6 to 2.6 mm/s RMS in a month deserves more investigation than one that has run at 2.6 since installation. [R4]
+- Unbalance shows as high amplitude at 1x running speed with relatively low levels at the other harmonics. [R5]
+- In misalignment both the 1x and 2x peaks usually rise, and a dominant 2x points to misalignment. [R6]
+- Many electrical problems show at 2x line frequency, and electrical vibration vanishes when power is cut while mechanical vibration persists. [R7][R8]
+- The P-F interval is the time from the point where the onset of a failure can be detected to the point where functional failure occurs. [R9]  (from an idea this one builds on)
+- A check interval must be shorter than the shortest likely P-F interval; checking at longer intervals may miss the potential failure. [R10][R11]  (from an idea this one builds on)
+- With a monthly check and a six month P-F interval, the time between finding the fault and failure is five months, the available P-F interval. [R12]  (from an idea this one builds on)
+- A condition-monitoring task is only feasible if the available P-F interval is longer than the time needed to act to prevent the failure or lessen its effects. [R13]  (from an idea this one builds on)
+- People often confuse a component's life with its P-F interval, and then base check frequency on that life. [R14]  (from an idea this one builds on)
+- A rule of thumb in the absence of detailed data is that insulation resistance halves for every 10 degrees C rise in temperature and doubles for every 10 degrees C fall. [R15]  (from an idea this one builds on)
+- To compare readings reliably, correct them to a base temperature such as 20 degrees C, or take every reading at about the same temperature. [R16]  (from an idea this one builds on)
+- Readings not corrected for temperature give a plotted chart that is of limited use for seeing a trend; corrected readings show the deterioration. [R17]  (from an idea this one builds on)
+- A winding with much higher absolute readings can still be the worrying one if its trend is falling, while a lower but flat trend can be acceptable. [R18]  (from an idea this one builds on)
+- A single insulation reading is best used when trended against values obtained previously, unless it is catastrophically low. [R19]  (from an idea this one builds on)
+- Temperature-corrected readings, plotted, begin to show the deterioration of the insulation. [R20]  (from an idea this one builds on)
+- A lower winding with a fairly consistent flat trend is probably acceptable. [R21]  (from an idea this one builds on)
+- Readings can vary widely for one machine tested three days in a row without meaning bad insulation. [R22]  (from an idea this one builds on)
+- Insulation resistance is highly temperature dependent; the above 1 kV guide corrects to a standard temperature, usually 40 degrees C. [R23]  (from an idea this one builds on)
+- PI is a pure number that can normally be considered independent of temperature, because the equipment barely cools during the 10 minute test. [R24]  (from an idea this one builds on)
+- PI is particularly valuable in revealing moisture ingress, oil soaks and similar pervasive contamination. [R25]  (from an idea this one builds on)
+- Oil-filled transformers give a PI very close to 1, because liquid insulation behaves differently from solid insulation. [R26]  (from an idea this one builds on)
+- Record the relative humidity at each test: low temperature with high humidity may mean condensation on the insulation surface. [R27]  (from an idea this one builds on)
+- PI is the 10 minute resistance over the 1 minute resistance; good insulation gives 2.0 or higher. [R28]  (from an idea this one builds on)
+- i2: DAR is the 60 second resistance over the 30 second resistance; it typically reads 1.4 or higher when the insulation is in good condition. [R29]  (from an idea this one builds on)
+- A condition-monitoring task catches a fault only if the interval between checks is shorter than the P-F interval, the time from the fault first being detectable to functional failure. [R9][R11][R10]  (whole topic)
+- Insulation resistance readings change a lot with temperature, so readings are only comparable once corrected to one base temperature, or taken at about the same temperature. [R15][R16]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i4",
+ "title": "Vibration on electrical machines: levels, baselines and simple spectra",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the 2×LF line drop at once, while 1× fades as the motor coasts, when you press Cut the power, because the uneven gap's magnetic pull dies with the field.",
+  "title": "The motor on its feet",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [
+   {
+    "id": "overall",
+    "label": "Overall vibration",
+    "unit": "mm/s",
+    "decimals": 1
+   },
+   {
+    "id": "change",
+    "label": "Change from baseline",
+    "unit": "mm/s",
+    "decimals": 1
+   },
+   {
+    "id": "speed",
+    "label": "Speed",
+    "unit": "rev/min",
+    "decimals": 0
+   }
+  ],
+  "whatAmILookingAt": "One card: the motor on its feet. Side on, a motor drives a seawater pump through a coupling, both bolted to a bedplate. A probe sits on the motor's bearing housing. Beside them an end view shows the air gap between rotor and stator, drawn far larger than life. The motor is four-pole and runs at 1470 rev/min on 50 Hz, the picture's choice. The end view is slowed 50 times, so the rotor turns about once every two seconds.\n\nThree readouts in a row: Overall vibration, in mm/s; Change from baseline, in mm/s; and Speed, in rev/min. The overall reading is the RMS velocity at the probe, rounded to 0.1 mm/s. The change is taken between the rounded reading and the 1.2 mm/s baseline, so it always matches the numbers drawn. On a phone the readouts wrap onto more lines rather than squeeze, and no word splits.\n\nA zone gauge, a bar from 0 to 6 mm/s. Its marks sit at 1.4, 2.8 and 4.5 mm/s, the textbook zone limits for a medium motor on a rigid base. They split it into zones A, B, C and D. Zone D is edged in red. A dashed tick marks the baseline at 1.2 mm/s. An amber tick marks the alarm at 1.9 mm/s, the baseline plus a quarter of the 2.8 mm/s B/C limit. A needle shows the overall reading.\n\nA spectrum below the gauge is a bar chart of how much shaking there is at each frequency, 0 to 300 Hz across and 0 to 3.5 mm/s up. Teal labels mark four places. 1× sits at the running speed, 24.5 Hz. 2× sits at twice it, 49 Hz. 2×LF sits at twice the supply frequency, 100 Hz. The bearing band is small lines sketched between 150 and 250 Hz. Healthy, 1× stands at 1.0 mm/s and each of the others at 0.4 mm/s, the picture's choice. Shaking at different frequencies combines as the square root of the sum of squares. So overall = √(1×² + 2×² + 2×LF² + band²), in mm/s. Healthy, that is √(1 + 0.16 + 0.16 + 0.16) = 1.2 mm/s.\n\nA trend strip at the bottom shows twelve monthly readings. The first eleven sit at the baseline, a steady history the picture chose. The last is this month's overall reading, taken with the power on. A dashed line marks the baseline and an amber line the alarm. When this month's reading is more than 0.7 mm/s from the baseline, up or down, its dot turns red and a bracket marks the step.\n\nA picker, Fault, offers None, Heavy spot, Coupling offset, Worn bearing, Rotor off centre and Rotor whirling. It opens on None, and its buttons wrap on a phone. A slider, Fault size, runs from 0 to 100 % in steps of 25 %, opening at 50 %. Each fault adds to its own lines in proportion to its size, by amounts the picture chose. At full size:\n- Heavy spot adds 2.0 mm/s to 1×. A dot on the rotor carries its pull arrow round.\n- Coupling offset adds 0.6 mm/s to 1× and 2.0 mm/s to 2×. The coupling halves are drawn out of line.\n- Worn bearing adds 1.6 mm/s to the band. The race is drawn pitted.\n- Rotor off centre holds the rotor towards one side and adds 2.0 mm/s to 2×LF. Its pull arrow points to the narrow side and pulses twice per supply cycle, slowed to twice a second.\n- Rotor whirling turns the narrow side with the rotor, once per turn, and adds 2.0 mm/s to 1×. Its pull arrow turns too.\n\nWhy each line sits where it does. A heavy spot pulls once per turn, so it builds 1×. Magnetic pull goes with the square of the flux, so it peaks twice in each supply cycle. A centred rotor's pulls balance all round, and no arrow is drawn. The flux crosses a narrow gap more easily, so it is denser there and that side pulls harder, at 100 Hz. A narrow side that turns with the rotor turns its pull with it, so it builds 1×.\n\nAt full size, Heavy spot reads 3.1 mm/s, Coupling offset 2.9, Worn bearing 2.3, Rotor off centre 2.7 and Rotor whirling 3.1. Heavy spot reads 1.7 mm/s at 25 %, 2.1 at 50 % and 2.6 at 75 %.\n\nA button, Cut the power, then reads Restore power. The cut removes the magnetic pull at once. 2×LF and a whirling rotor's magnetic 1× drop to nothing. The speed then falls steadily from 1470 rev/min to 0 over 8 seconds, in real time, the picture's choice. The mechanical lines are 1×, 2× and the band. They slide left with the speed and shrink with its square, as a heavy spot's pull does. At half speed, 735 rev/min, they stand at a quarter of their height. Restore power and the motor runs back up over 8 seconds. The trend strip reads only at full speed with the power on.\n\nScreen 1, do, a typed answer. The card dims and shows a rotor with a heavy spot and its pull arrow. \"A heavy spot pulls on a rotor's bearings at 1500 rev/min. The rotor speeds up to 3000 rev/min. How many times bigger is the pull?\" Answer: 4. Slips: 2, hint \"The pull is m r ω². The speed is squared.\"; 8, hint \"Square the 2. Don't cube it.\" Why: \"The pull is m r ω², so it goes with the speed squared. Twice the speed gives 2 × 2 = 4 times the pull.\" Read: the question.\n\nScreen 2, show. Fault None, power on: the readouts show 1.2 mm/s, 0.0 mm/s and 1470 rev/min. The words: \"This seawater pump motor runs at 1470 rev/min. A probe on its bearing housing reads how fast the casing shakes to and fro, in mm/s. Here it reads 1.2 mm/s. The gauge sorts readings into zones. A is typical of a new machine. B is fine for long running. C is unsatisfactory for continuous running, so plan a repair. D is likely to cause damage. For a medium motor on a rigid base, B ends at 2.8 mm/s.\" Read: the same words. Still: as set.\n\nScreen 3, do. The card dims and shows two trend strips ending at 2.4 mm/s. A's is flat. B's is flat at 1.4 mm/s, then jumps. \"Two pump motors like this one both read 2.4 mm/s, inside zone B. Motor A has read 2.4 mm/s since it was fitted. Motor B read 1.4 mm/s for two years, then rose this month. Which needs looking at first?\" Choices: \"Motor B, because its reading has jumped\" (right); \"Motor A, because it has run high for longer\"; \"Neither, as both are inside zone B\". Hint for the second: \"A has always read 2.4 mm/s. What has changed for B?\" Hint for the third: \"Zone B says the level is acceptable. It says nothing about a sudden rise.\" Why: \"A's 2.4 mm/s is its normal. B has risen 1.0 mm/s in a month, so something has started. A sudden change in one machine says more than a steady level.\" Read: the question.\n\nScreen 4, show. Fault Heavy spot, size 25 %: the readouts show 1.7 mm/s and 0.5 mm/s, and this month's dot sits below the alarm line, unmarked. The words: \"So each point gets a baseline. That is its reading when the motor was known good, at the same point, speed and load. Here it is 1.2 mm/s, dashed on the gauge. A step of over a quarter of the B/C limit counts, up or down. That is 0.7 mm/s, so the alarm sits at 1.9 mm/s. A small heavy spot reads 1.7 mm/s, a step of 0.5. Drag Fault size up and watch the trend strip mark the step.\" Read: the same words, with \"A bigger one passes 0.7 mm/s, and the trend strip marks the step.\" as the last sentence. Still: as set.\n\nScreen 5, do, a typed answer. Fault Heavy spot, size 50 %: the overall readout shows 2.1 mm/s. The change readout shows ? until the answer is checked. \"The baseline is 1.2 mm/s. With a bigger heavy spot, this month reads 2.1 mm/s. How big is the step?\" Answer: 0.9 mm/s. Slips: 2.1, hint \"That is the level. Take away the baseline.\"; 0.7, hint \"That is the step that counts. Work out this one, 2.1 − 1.2.\" Why: \"2.1 − 1.2 = 0.9 mm/s. That is over 0.7 mm/s, so it is significant, though 2.1 mm/s is still in zone B.\" Once answered, the change readout shows 0.9 mm/s and this month's dot turns red. Read: the question. Still: as set, answered.\n\nScreen 6, show. Fault Heavy spot, size 100 %: 1× stands at 3.0 mm/s and the overall reads 3.1 mm/s. The words: \"The overall reading adds all the shaking together. The spectrum splits it, showing how much shaking there is at each frequency. Each cause pushes at its own rhythm. A heavy spot pulls once per turn, so 1× stands tall and the rest stay low. At 1470 rev/min, 1× is 24.5 Hz. A coupling offset raises 1× and 2× together, with 2× the taller. A worn bearing raises a band of higher lines, usually at no whole multiple of the speed. Pick each fault to compare.\" Read: the same words without the last sentence. Still: as set.\n\nScreen 7, do, a typed answer. Fault Coupling offset, size 100 %: 2× stands tallest, its frequency label showing ? until the answer is checked. \"This four-pole motor runs at 1470 rev/min. At what frequency is its 2× line?\" Answer: 49 Hz. Slips: 24.5, hint \"That is 1×, once per turn. 2× is twice per turn.\"; 2940, hint \"That is in rev/min. Divide by 60 for Hz.\"; 100, hint \"100 Hz is twice the supply frequency. 2× is twice the running speed.\" Why: \"1470 ÷ 60 = 24.5 turns a second, so 1× is 24.5 Hz. 2× is twice that, 49 Hz. The speed sets it, not the supply.\" Read: the question. Still: as set, answered.\n\nScreen 8, show. Fault Rotor off centre, size 100 %: 2×LF stands at 2.4 mm/s and the overall reads 2.7 mm/s. The words: \"Now the rotor sits off centre and stays there. The air gap is narrow on one side. Magnetic pull across a gap goes with the square of the flux. So it peaks twice in every supply cycle, whichever way the flux points. A centred rotor feels equal pulls all round. Off centre, the narrow side pulls harder. So the rotor is tugged that way 100 times a second on 50 Hz. That is twice line frequency, 2×LF, where many electrical faults show.\" Read: the same words. Still: as set.\n\nScreen 9, do, a typed answer. The card dims and shows a spectrum with two lines almost touching near 100 Hz, unlabelled. \"A two-pole motor runs at 2970 rev/min on 50 Hz. How far apart are its 2× and 2×LF lines?\" Answer: 1 Hz. Slips: 0.5, hint \"That is the gap at 1×. Compare 2× with 100 Hz.\"; 30, hint \"That is in rev/min. Work in Hz, 2970 ÷ 60 × 2.\"; 0, hint \"2970 rev/min is just under 3000. Work out 2× in Hz.\" Why: \"2970 ÷ 60 = 49.5 Hz, so 2× is 99 Hz. 2×LF is 2 × 50 = 100 Hz. They sit just 1 Hz apart, too close to tell apart by eye. So you need another test.\" Read: the question.\n\nScreen 10, show. Fault Rotor off centre, size 100 %, power on, then Cut the power. The words: \"Press Cut the power. The field collapses, and its pull goes with it. So the 2×LF line drops at once. The mechanical lines stay. They shrink and slide left as the motor coasts down, because they last as long as the rotor turns. That is the test. Electrical vibration vanishes once the power is cut, while mechanical vibration persists. On the two-pole motor, 2× would fade and 2×LF would drop.\" Read: the same words, opening \"Cut the power, and the field collapses. Its pull goes with it.\" Still: power cut, at 735 rev/min: the 2×LF line is gone and the other lines stand at a quarter of their height, at half their frequency.\n\nScreen 11, do. Rotor whirling, size 100 %. The card dims to the readouts and spectrum, 1× tall, 3.1 mm/s overall. \"A pump motor's 1× line stood high, so it was balanced last month. 1× is still high, at 3.1 mm/s overall. You cut the power, and the reading falls to 1.1 mm/s at once. What is the likely cause?\" Choices: \"The rotor runs off centre, its narrow gap turning with it\" (right); \"The balancing was poor, so balance it again\"; \"A misaligned coupling\". Hint for the second: \"A heavy spot keeps pulling while the rotor turns. This line fell with the power.\" Hint for the third: \"Misalignment raises 2× more than 1×, and it fades as the motor slows.\" Why: \"A rotor whirling off centre carries its narrow gap round once per turn. Its magnetic pull swings round with it, so it builds 1× like a heavy spot. But the pull dies with the field, so the line drops at once. Balancing cannot remove a magnetic pull.\" Once answered, the whole card shows, the narrow gap turning. Read: the question.\n\nScreen 12, do. Coupling offset, size 100 %. The card dims to the readouts and spectrum, 2.9 mm/s overall. \"A pump was changed, and now the motor reads 2.9 mm/s. 1× and 2× have both risen, with 2× the taller. You cut the power, and both lines fade slowly as it coasts. What is the likely cause?\" Choices: \"A misaligned coupling\" (right); \"A heavy spot on the rotor\"; \"A rotor sitting off centre in its gap\". Hint for the second: \"A heavy spot raises 1× and leaves the rest low. Here 2× is the taller.\" Hint for the third: \"A magnetic pull would vanish once the power went. These lines faded with the speed.\" Why: \"A coupling offset raises 1× and 2× together, and a taller 2× points to it. The lines faded with the speed, so the cause is mechanical. 2.9 mm/s is in zone C too, so plan the realignment.\" Once answered, the whole card shows. Read: the question.\n\nScreen 13, do, a typed answer. The card dims and shows a log of readings at one point, each with its load. \"A pump motor's baseline at full flow is 1.2 mm/s. At half flow it usually reads 0.8 mm/s. This month, at full flow, it reads 1.6 mm/s. What is the change from the right baseline?\" Answer: 0.4 mm/s. Slips: 0.8, hint \"That compares with the half-flow reading. Use the baseline taken at the same load.\"; 1.6, hint \"That is the level. Take away the full-flow baseline.\" Why: \"1.6 − 1.2 = 0.4 mm/s. That is under 0.7 mm/s, so not yet a significant step. Against the half-flow reading it looks like 0.8 mm/s, a false alarm. Compare readings taken at the same load.\" Read: the question.\n\nSome screens show an idea and the rest ask you to try it.",
+  "ignores": "The lines are drawn thin and clean. A real spectrum has noise, more harmonics and small sidebands around each line. Each fault comes alone and at a set size, while real faults often mix. The amounts each fault adds, the healthy lines and the steady history are the picture's choices. The coast-down falls in a straight line over 8 seconds. A real one slows fastest at first, and a real field takes a fraction of a second to die away. The mechanical lines shrink with the square of the speed, a simplification. A real machine's response also depends on where its resonances sit. A whirling rotor's extra 1× is drawn as all magnetic. A bent shaft that makes a rotor whirl adds some ordinary unbalance as well. The off-centre rotor's pull acts in one direction, so a real probe reads it more strongly in some directions than others. The bearing band's place is a sketch. How the probe and the analyser work are left to Measurement and test instruments.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 13 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Fault size at the start, %",
+    "value": 50,
+    "kind": "control"
+   },
+   {
+    "label": "Fault size slider, top of range, %",
+    "value": 100,
+    "kind": "control"
+   },
+   {
+    "label": "Fault size slider, bottom of range, %",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Fault size slider step, %",
+    "value": 25,
+    "kind": "control"
+   },
+   {
+    "label": "Running speed, rev/min",
+    "value": 1470,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply frequency, Hz",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "End view slowed, times",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Rotor turns drawn per second, 24.5 ÷ 50",
+    "value": 0.49,
+    "kind": "computed"
+   },
+   {
+    "label": "Pull arrow pulses drawn per second, 100 ÷ 50",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Zone B/C limit, medium motor, rigid base, mm/s",
+    "value": 2.8,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Significant step, quarter of B/C limit, mm/s",
+    "value": 0.7,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Significant step as share of B/C limit, %",
+    "value": 25,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Baseline, mm/s",
+    "value": 1.2,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Alarm, baseline plus step, mm/s",
+    "value": 1.9,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Zone A/B limit, medium motor, rigid base, mm/s",
+    "value": 1.4,
+    "kind": "constant"
+   },
+   {
+    "label": "Zone C/D limit, medium motor, rigid base, mm/s",
+    "value": 4.5,
+    "kind": "constant"
+   },
+   {
+    "label": "Gauge top, mm/s",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Spectrum top, Hz",
+    "value": 300,
+    "kind": "assumed"
+   },
+   {
+    "label": "Spectrum height, mm/s",
+    "value": 3.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "1× line, 1470 ÷ 60, Hz",
+    "value": 24.5,
+    "kind": "computed"
+   },
+   {
+    "label": "2× line, Hz",
+    "value": 49,
+    "kind": "computed"
+   },
+   {
+    "label": "2×LF line, 2 × 50, Hz",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Bearing band low edge, Hz",
+    "value": 150,
+    "kind": "assumed"
+   },
+   {
+    "label": "Bearing band high edge, Hz",
+    "value": 250,
+    "kind": "assumed"
+   },
+   {
+    "label": "Healthy 1×, mm/s",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Healthy 2×, 2×LF and band, each, mm/s",
+    "value": 0.4,
+    "kind": "assumed"
+   },
+   {
+    "label": "0.4 squared",
+    "value": 0.16,
+    "kind": "computed"
+   },
+   {
+    "label": "Healthy overall, mm/s",
+    "value": 1.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Months in the trend strip",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Months at the baseline",
+    "value": 11,
+    "kind": "assumed"
+   },
+   {
+    "label": "Heavy spot's 1× addition at full size, mm/s",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Coupling offset's 1× addition, mm/s",
+    "value": 0.6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Coupling offset's 2× addition, mm/s",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Worn bearing's band addition, mm/s",
+    "value": 1.6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Off-centre rotor's 2×LF addition, mm/s",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Whirling rotor's magnetic 1× addition, mm/s",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Heavy spot at full size, overall, mm/s",
+    "value": 3.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Heavy spot's 1× at full size, mm/s",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Coupling offset at full size, overall, mm/s",
+    "value": 2.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Worn bearing at full size, overall, mm/s",
+    "value": 2.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Off-centre rotor at full size, overall, mm/s",
+    "value": 2.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Off-centre rotor's 2×LF at full size, mm/s",
+    "value": 2.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Whirling rotor at full size, overall, mm/s",
+    "value": 3.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Heavy spot at 25 %, overall, mm/s",
+    "value": 1.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Heavy spot at 50 %, overall, mm/s",
+    "value": 2.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Heavy spot at 75 %, overall, mm/s",
+    "value": 2.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Coast-down time, s",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Half speed, rev/min",
+    "value": 735,
+    "kind": "computed"
+   },
+   {
+    "label": "Line height at half speed, share",
+    "value": 0.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall: lower speed, rev/min",
+    "value": 1500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Recall: higher speed, rev/min",
+    "value": 3000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Recall: speed ratio",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall: pull ratio, 2 × 2",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall slip, cubed, 2 × 2 × 2",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Two motors' level, mm/s",
+    "value": 2.4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Motor B's earlier level, mm/s",
+    "value": 1.4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Motor B's steady years",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Motor B's rise, 2.4 − 1.4, mm/s",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Small heavy spot's step, 1.7 − 1.2, mm/s",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Bigger heavy spot's step, 2.1 − 1.2, mm/s",
+    "value": 0.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Seconds in a minute",
+    "value": 60,
+    "kind": "constant"
+   },
+   {
+    "label": "Slip: 2× in rev/min, 1470 × 2",
+    "value": 2940,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-pole motor speed, rev/min",
+    "value": 2970,
+    "kind": "assumed"
+   },
+   {
+    "label": "Two-pole motor's 1×, 2970 ÷ 60, Hz",
+    "value": 49.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-pole motor's 2×, Hz",
+    "value": 99,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap between 2× and 2×LF, Hz",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip: gap at 1×, 50 − 49.5, Hz",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip: gap in rev/min, 3000 − 2970",
+    "value": 30,
+    "kind": "computed"
+   },
+   {
+    "label": "Slip: no gap, Hz",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "Whirling rotor after the cut, overall, mm/s",
+    "value": 1.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Half-flow reading, mm/s",
+    "value": 0.8,
+    "kind": "assumed"
+   },
+   {
+    "label": "This month at full flow, mm/s",
+    "value": 1.6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Change from the full-flow baseline, 1.6 − 1.2, mm/s",
+    "value": 0.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Change against the half-flow reading, 1.6 − 0.8, mm/s",
+    "value": 0.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Harmonics of a six-pulse drive, lower",
+    "value": 5,
+    "kind": "constant"
+   },
+   {
+    "label": "Harmonics of a six-pulse drive, upper",
+    "value": 7,
+    "kind": "constant"
+   },
+   {
+    "label": "Main harmonic of single-phase electronics",
+    "value": 3,
+    "kind": "constant"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A motor's vibration tells you two things. Its level, read against its own history and the zone limits, says whether something has changed and how bad it is. Its spectrum says what kind of fault it is, and whether the cause is mechanical or electrical.\n\nA probe on a bearing housing reads how fast the casing shakes to and fro, in mm/s. Readings fall into zones. Zone A is typical of a newly fitted machine, zone B is fine for long running, and zone D is likely to cause damage. Zone C is unsatisfactory for continuous running, so the machine may run only until a repair can be scheduled.[^3] The limits depend on the machine's size and how stiff its base is. For a medium motor on a rigid base, zone B ends at 2.8 mm/s.[^1] A level alone can hide a fault that has just started, though. So each measuring point gets a [[baseline]]. That is its reading when the motor was known good, in one direction, at a stated speed and load. A step bigger than a quarter of the B/C limit counts as significant, up or down, even inside one zone.[^2] Here a quarter of 2.8 mm/s is 0.7 mm/s, so a baseline of 1.2 mm/s puts the alarm at 1.9 mm/s.[^1] A motor that jumps from 1.4 to 2.4 mm/s needs looking at. One that has read 2.4 mm/s steadily since it was fitted may not. That step is often the first sign, the P of the P-F interval, with time left to act.\n\nThe overall reading lumps all the shaking together. The spectrum splits it into lines, showing how much shaking there is at each frequency. Each cause pushes at its own rhythm, so each builds its own line. A heavy spot pulls once per turn. So it shows as a tall line at running speed, 1×, with the other lines low.[^4] At 1470 rev/min that is 24.5 Hz. One way to picture a coupling offset: the coupling flexes twice each turn as well as once. Misalignment usually raises 1× and 2× together, and a 2× taller than 1× points to it.[^5] Textbooks add that a worn bearing raises a band of higher lines, set by its balls and races, usually at no whole multiple of the speed.\n\nElectrical faults push at the supply's rhythm instead. Textbooks add that magnetic pull goes with the square of the flux. So the pull across the air gap peaks twice in every supply cycle, whichever way the flux points. With the rotor centred, the pulls all round the gap balance. A rotor off centre in its gap is called [[eccentricity]]. The flux crosses a narrow gap more easily, so it is denser there. So the narrow side pulls harder, and the rotor is tugged towards it 100 times a second on 50 Hz. Many electrical problems show at this twice line frequency, 2×LF.[^6] If the narrow side whirls round with the rotor, its pull swings round once per turn. Then it builds 1× instead, just like a heavy spot, and balancing cannot remove it. The test that splits them is to cut the power. Electrical vibration vanishes once the power is cut, while mechanical vibration persists as the motor coasts down.[^7] **Read the level against the motor's own baseline and the zone limits, then read the spectrum's lines, and cut the power to tell an electrical cause from a mechanical one.**"
+ },
+ "analogy": {
+  "text": "Think of harmonics on a supply. One overall distortion figure tells you how bad it is. The bar chart of harmonics tells you who did it. Six-pulse drives build mostly the 5th and 7th, and single-phase electronics mostly the 3rd. Vibration works the same way. The overall mm/s says how bad, and the lines say which cause.",
+  "breaks": "Supply harmonics sit at whole multiples of 50 Hz, locked to the supply. Most vibration lines follow the running speed instead, which sits a little below synchronous and falls as the motor coasts. That is why 2× and 2×LF can sit close yet differ, and why a bearing's lines usually sit at no whole multiple at all."
+ },
+ "practice": {
+  "text": "- Take readings only where you can safely reach the bearing housing on running plant. Keep the guards on, and stay clear of the shaft and coupling.\n- Mark each measuring point, and read it in the same direction every time.\n- Write down the speed and load with every reading. Compare only with the baseline taken at the same speed and load.\n- Read the level against the zone limits for that machine's size and base.\n- Work out the change from the baseline. For a medium motor on a rigid base, a step over 0.7 mm/s, up or down, needs looking at, even inside zone B.\n- Look at the spectrum's tallest line. A tall 1× suggests a heavy spot. A 2× taller than 1× suggests misalignment. A raised band of high lines suggests a bearing. A tall 2×LF suggests an electrical cause, such as an uneven air gap.\n- Where 2× sits close to 2×LF, or 1× stays high after balancing, cut the power if the plant can be stopped. Watch which lines drop at once and which fade.\n\n**Rules of thumb:** a step of a quarter of the B/C limit matters before the zone changes. Electrical lines drop within a moment of the power going. Mechanical lines fade as the motor slows.\n\n**Worked example:** A medium pump motor on a rigid base has a baseline of 1.2 mm/s. This month it reads 2.1 mm/s, still in zone B. The step is 2.1 − 1.2 = 0.9 mm/s. That is more than 0.7 mm/s, so it is significant. The tallest line is at 24.5 Hz, the motor's 1× at 1470 rev/min. That points to a heavy spot or a whirling rotor. You cut the power, and the 1× line fades slowly as the motor coasts. So the cause is mechanical, and a heavy spot is the likely one.\n\n**Common mistakes**\n- Calling a reading fine because it is still in zone B.\n- Comparing readings taken at different loads, points or directions.\n- Balancing a motor whose 1× drops as soon as the power goes.\n- Taking 2× for 2×LF on a two-pole motor, where they can sit 1 Hz apart.\n- Judging by the overall number alone, without the spectrum."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "sources": [
+  {
+   "n": 1,
+   "title": "ISO 20816 Vibration Limits: Zones A to D Chart in mm/s",
+   "url": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/",
+   "quote": "For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s."
+  },
+  {
+   "n": 2,
+   "title": "ISO 20816 Vibration Limits: Zones A to D Chart in mm/s",
+   "url": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/",
+   "quote": "ISO 20816-3 treats any step change, up or down, larger than 25 percent of the Zone B/C boundary as significant"
+  },
+  {
+   "n": 3,
+   "title": "ISO 20816 Vibration Limits: Zones A to D Chart in mm/s",
+   "url": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/",
+   "quote": "Zone C : unsatisfactory for continuous operation; the machine may run for a limited period until remedial action can be scheduled."
+  },
+  {
+   "n": 4,
+   "title": "Motor Vibration Analysis and the FFT Spectrum",
+   "url": "https://drgmotor.com/en/blog/electric-motors/motor-vibration-analysis-fft",
+   "quote": "Imbalance is one of the most easily recognised signatures in the spectrum: high amplitude at 1x and relatively low levels at the other harmonics."
+  },
+  {
+   "n": 5,
+   "title": "Motor Vibration Analysis and the FFT Spectrum",
+   "url": "https://drgmotor.com/en/blog/electric-motors/motor-vibration-analysis-fft",
+   "quote": "In misalignment, both 1x and 2x usually rise, but the dominance of 2x points to misalignment."
+  },
+  {
+   "n": 6,
+   "title": "CM5118 EN Spectrum Analysis 121712 - SKF",
+   "url": "https://cdn.skfmediahub.skf.com/api/public/0901d1968024acef/pdf_preview_medium/0901d1968024acef_pdf_preview_medium.pdf",
+   "quote": "Many issues associated with electrical problems are detected at 2x line frequency."
+  },
+  {
+   "n": 7,
+   "title": "Induction Motor Vibration - Electrical Problems",
+   "url": "https://irispower.com/wp-content/uploads/2023/07/Induction-Motor-Vibration-Electrical-Problems-Doyle-IRMC-2023.pdf",
+   "quote": "vibration will vanish once power to motor is cut, while “mechanical” vibration will persist"
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

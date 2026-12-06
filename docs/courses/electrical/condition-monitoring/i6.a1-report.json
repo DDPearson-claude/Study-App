@@ -1,0 +1,250 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Two-wire, the meter reads 1.200 + 0.05 + 0.05 = 1.300 Ω, so the leads add more than 8 %; redrawn four-wire it reads 1.200 Ω",
+        "ok": true
+      },
+      {
+        "label": "The phases 1.200, 1.204 and 1.260 Ω average 1.221 Ω, and the worst sits 3.2 % above it",
+        "ok": true
+      },
+      {
+        "label": "Random-wound: 1.200, 1.212 and 1.236 Ω average 1.216 Ω, the worst 0.020 Ω off, 0.0164 or 1.6 %, with the slips 3.0 % and 1.3 %. Form-wound: 0.400, 0.402 and 0.410 Ω average 0.404 Ω, the worst 0.006 Ω off, 0.0149 or 1.5 %, with the slips 2.5 % and 1.0 %",
+        "ok": true
+      },
+      {
+        "label": "The resistance unbalance limit is 2% from the average for random windings and 1% from the average for form coil windings: 3.2 % fails, 1.6 % passes a random winding, and 1.5 % fails a form-wound one",
+        "ok": true,
+        "source": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors"
+      },
+      {
+        "label": "By comparing the phases, the lead-to-lead resistance test can detect high resistance joints in winding and lead connections: a loose lead joint lights Winding resistance, and Thermal too",
+        "ok": true,
+        "source": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors"
+      },
+      {
+        "label": "The surge test can detect turn-to-turn, coil-to-coil or phase-to-phase shorts: a turn short lights Surge, while IR and PI stay grey",
+        "ok": true,
+        "source": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors"
+      },
+      {
+        "label": "Perform the surge test only if the winding has an acceptable IR value and, if applicable, an acceptable PI value: with a damp winding, Surge reads Not until IR and PI pass",
+        "ok": true,
+        "source": "https://www.plantengineering.com/how-to-field-test-3-phase-squirrel-cage-motors"
+      },
+      {
+        "label": "Partial discharge is a localized dielectric breakdown within voids, delamination or at surfaces of the insulation: a void lights Partial discharge, and IR and PI stay grey",
+        "ok": true,
+        "source": "https://www.mdpi.com/2075-1702/14/7/751"
+      },
+      {
+        "label": "Some gas generation is expected from normal aging, so normal and excessive gassing rates must be told apart: the trend rises gently, then steeply, and only Oil gas lights for the hot spot",
+        "ok": true,
+        "source": "https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/17TB/Dissolved%20Gas%20Analysis%20June%202017%20-%20Technical%20Bulletin_508.pdf"
+      },
+      {
+        "label": "If the insulation is in good condition, the PI will be 2.0 or higher: the pump motor with a PI of 3 reads as good to earth, yet a turn short leaves IR and PI grey",
+        "ok": true,
+        "source": "https://www.megger.com/en-us/et-online/june-2019/q-a-insulation-resistance-testing"
+      },
+      {
+        "label": "At full load with slip 0.02, the broken bar puts sidebands 2 × 0.02 × 50 = 2 Hz either side, at 48 and 52 Hz, and only Motor current lights",
+        "ok": true
+      },
+      {
+        "label": "One defect is in at a time, each in its own machine, and every motor defect reads No oil in this motor on Oil gas",
+        "ok": true
+      },
+      {
+        "label": "Worst phase off average shows a % only while the winding resistance trace is open; otherwise it shows –",
+        "ok": true
+      },
+      {
+        "label": "Every typed answer is worked from the rule (1.200 + 0.05 + 0.05 = 1.300 Ω, 0.020 ÷ 1.216 = 1.6 %, 0.006 ÷ 0.404 = 1.5 %); each is accepted with or without its unit, and each slip is refused with its own hint",
+        "ok": true
+      },
+      {
+        "label": "Before a typed answer is checked, nothing on screen shows it; once checked, the picture or the readout does",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "defect",
+      "trace"
+    ],
+    "readouts": [
+      "seen",
+      "worst"
+    ],
+    "outputs": [
+      "seen",
+      "worst"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 13,
+        "step": 1,
+        "steps": [
+          "Two-wire",
+          "Two machines",
+          "Loose joint",
+          "Random-wound",
+          "Inside the limit",
+          "Turn short",
+          "Sound to earth",
+          "Test order",
+          "Void",
+          "Void test",
+          "Hot spot",
+          "Gas trend",
+          "Still hiding",
+          "Form-wound"
+        ],
+        "value": 0
+      },
+      {
+        "id": "defect",
+        "kind": "choice",
+        "label": "Defect",
+        "options": [
+          "none",
+          "joint",
+          "turn",
+          "void",
+          "damp",
+          "bar",
+          "oil"
+        ],
+        "labels": [
+          "None",
+          "Loose lead joint",
+          "Turn-to-turn short",
+          "Void in slot insulation",
+          "Damp winding",
+          "Broken rotor bar",
+          "Hot spot in the oil"
+        ],
+        "value": "none",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "trace",
+        "kind": "choice",
+        "label": "Trace",
+        "options": [
+          "none",
+          "ir",
+          "wr",
+          "surge",
+          "pd",
+          "mcsa",
+          "thermal",
+          "oil"
+        ],
+        "labels": [
+          "None",
+          "IR and PI",
+          "Winding resistance",
+          "Surge",
+          "Partial discharge",
+          "Motor current",
+          "Thermal",
+          "Oil gas"
+        ],
+        "value": "none",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Loose lead joint",
+      "Turn-to-turn short",
+      "Void in slot insulation",
+      "Damp winding",
+      "Broken rotor bar",
+      "Hot spot in the oil",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The test bench"
+    ],
+    "answers": [
+      {
+        "id": "a-wire",
+        "answer": 1.3,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-rand",
+        "answer": 1.6,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-form",
+        "answer": 1.5,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "defect = \"joint\"",
+    "trace = \"ir\"",
+    "pressed \"Loose lead joint\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-360-light.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-360-light-end.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-360-dark.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/condition-monitoring/i6.a1-1280-dark-end.png"
+  ]
+}

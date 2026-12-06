@@ -1,0 +1,354 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Close to 95 % lie within two standard deviations, so 2.5 % lie above it, one honest reading in 40. Weekly for two years gives 104 readings, so 104 × 0.025 = 2.6 false alarms a record and 7.8 for three. Monthly gives 24 readings and quarterly 8",
+        "ok": true
+      },
+      {
+        "label": "A Group 2 motor on a rigid base has limits of 1.4, 2.8 and 4.5 mm/s RMS, so the vibration panel draws zones A to D there",
+        "ok": true,
+        "source": "https://machvory.co.id/en/blog/standar-vibrasi-motor-listrik"
+      },
+      {
+        "label": "For a Group 2 motor on a rigid base, Zone B ends at 2.8 mm/s, so the step is 0.7 mm/s: a baseline of 1.2 mm/s gives an alarm at 1.9 mm/s, and no alarm should sit above 3.5 mm/s, where the vibration line stops",
+        "ok": true,
+        "source": "https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/"
+      },
+      {
+        "label": "Limits set so tight that the alarm sounds every month, until the staff stop listening: on the opening round the lines at two standard deviations ring with no fault, while the vibration line moved up by the rule rings for none",
+        "ok": true,
+        "source": "https://siliconwit.com/learn/vibration-condition-monitoring/trending-alarm-limits-baselines"
+      },
+      {
+        "label": "Quarterly, the bearing that starts at month 13.8 crosses 1.9 mm/s at month 15.2, is seen at month 18 with 19.8 − 18 = 1.8 months left, too late for a 2-month job. Monthly it is seen at month 16 with 3.8 left",
+        "ok": true
+      },
+      {
+        "label": "The least warning left is 6 − 1.4 − 3 = 1.6 months for quarterly checks and 3.6 for monthly. The drawn case crosses at month 12, just as a check is taken, and is seen at month 15 with 1.6 left",
+        "ok": true
+      },
+      {
+        "label": "For a condition-monitoring task to be technically feasible, the available P-F interval must be longer than the time required to take action: a catch counts as in time only when the warning left is at least the time to act",
+        "ok": true,
+        "source": "https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/design_and_analysis/132_reliabilitycenteredmaintenance/rcm-gn-aug18.pdf"
+      },
+      {
+        "label": "A task interval must be selected that is less than the shortest of the likely P-F intervals: a quarterly round leaves less warning than the time to act, a monthly one leaves more",
+        "ok": true,
+        "source": "https://ifmaindy.org/images/downloads/RCM/a_guide_to_the_rel_centered_maint_rcm_standard.pdf"
+      },
+      {
+        "label": "Baselines and limits are reset after every repair that changes a machine's vibration: with Reset after repair on, the baseline steps down at the repair and the alert line keeps its distance",
+        "ok": true,
+        "source": "https://kevos.com/reados/publications/vibration-monitoring-by-the-numbers/severity-trends-and-alarm-limits"
+      },
+      {
+        "label": "After the repair the 1.9 mm/s line resets to 1.5 mm/s. A fault from month 16 climbs from 0.8 and reaches 1.5 at month 17.4 and 1.9 at month 18.2, so the old line loses 0.8 months. Monthly checks see it at month 19 with 3 months left, or at month 18 with 4 once reset",
+        "ok": true
+      },
+      {
+        "label": "For every 10 °C increase in temperature, halve the resistance: 100 GΩ at 20 °C becomes 25 GΩ at 40 °C, and 300 MΩ at 30 °C goes on the 40 °C plot as 150 MΩ",
+        "ok": true,
+        "source": "https://www.megger.com/sites/g/files/utfabz201/files/dam/tprkwbbyv4/Above-1kV_InsulationGuide_br_en.pdf?changed=1793120576"
+      },
+      {
+        "label": "Six months after P, with no noise, insulation falls from 800 to 200 MΩ, vibration climbs from 1.2 to 4.2 mm/s and the lug from 1 to 16 °C",
+        "ok": true
+      },
+      {
+        "label": "A false alarm is a reading past its line before P, or in a record with no fault. With the lines hidden there are none, and the bearing fault is missed at F",
+        "ok": true
+      },
+      {
+        "label": "Every typed answer is worked from the rule (2.5 %, 2.6, 2.3 mm/s, 1.6 months, 1.5 mm/s, 150 MΩ); each is accepted with or without its unit, and each slip is refused with its own hint",
+        "ok": true
+      },
+      {
+        "label": "Before a typed answer is checked, nothing on screen shows it; once checked, the picture or the readout does",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "every",
+      "lines",
+      "repair",
+      "reset",
+      "irLine",
+      "vibLine",
+      "dtLine",
+      "frec",
+      "P",
+      "seed",
+      "month"
+    ],
+    "readouts": [
+      "readings",
+      "falseAlarms",
+      "warningLeft"
+    ],
+    "outputs": [
+      "readings",
+      "falseAlarms",
+      "warningLeft"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 13,
+        "step": 1,
+        "steps": [
+          "Honest noise",
+          "The round",
+          "Weekly alarms",
+          "A clear line",
+          "Another motor",
+          "No line",
+          "What was missing",
+          "Quarterly",
+          "Least warning",
+          "After a repair",
+          "New normal",
+          "Record card",
+          "Stretch it?",
+          "Correct it"
+        ],
+        "value": 0
+      },
+      {
+        "id": "every",
+        "kind": "choice",
+        "label": "Check every",
+        "options": [
+          "week",
+          "month",
+          "quarter"
+        ],
+        "labels": [
+          "Week",
+          "Month",
+          "Quarter"
+        ],
+        "value": "week",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "lines",
+        "kind": "toggle",
+        "label": "Alert lines",
+        "options": [
+          false,
+          true
+        ],
+        "value": true,
+        "shown": false
+      },
+      {
+        "id": "repair",
+        "kind": "toggle",
+        "label": "Repair at month 12",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "reset",
+        "kind": "toggle",
+        "label": "Reset after repair",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "irLine",
+        "kind": "control",
+        "label": "Insulation alert line",
+        "min": 300,
+        "max": 790,
+        "step": 10,
+        "log": false,
+        "value": 720,
+        "shown": false
+      },
+      {
+        "id": "vibLine",
+        "kind": "control",
+        "label": "Vibration alert line",
+        "min": 1.3,
+        "max": 3.5,
+        "step": 0.1,
+        "log": false,
+        "value": 1.4,
+        "shown": false
+      },
+      {
+        "id": "dtLine",
+        "kind": "control",
+        "label": "Lug ΔT alert line",
+        "min": 1.5,
+        "max": 15,
+        "step": 0.5,
+        "log": false,
+        "value": 2,
+        "shown": false
+      },
+      {
+        "id": "frec",
+        "kind": "choice",
+        "label": "Fault in",
+        "options": [
+          "none",
+          "ir",
+          "vib",
+          "dt"
+        ],
+        "labels": [
+          "none",
+          "ir",
+          "vib",
+          "dt"
+        ],
+        "value": "none",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "P",
+        "kind": "control",
+        "label": "Fault starts",
+        "min": 3,
+        "max": 17,
+        "step": 0.1,
+        "log": false,
+        "value": 10,
+        "shown": false
+      },
+      {
+        "id": "seed",
+        "kind": "control",
+        "label": "Noise",
+        "min": 0,
+        "max": 999999,
+        "step": 1,
+        "log": false,
+        "value": 16,
+        "shown": false
+      },
+      {
+        "id": "month",
+        "kind": "control",
+        "label": "Month",
+        "min": 0,
+        "max": 24,
+        "step": 0.01,
+        "log": false,
+        "value": 24,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Run",
+      "New fault",
+      "▼",
+      "▲",
+      "▼",
+      "▲",
+      "▼",
+      "▲",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Back",
+      "Continue",
+      "Start again",
+      "The round"
+    ],
+    "answers": [
+      {
+        "id": "a-bell",
+        "answer": 2.5,
+        "accept": [
+          2.3
+        ],
+        "ok": true
+      },
+      {
+        "id": "a-week",
+        "answer": 2.6,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-line",
+        "answer": 2.3,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-least",
+        "answer": 1.6,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-reset",
+        "answer": 1.5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-corr",
+        "answer": 150,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [
+      "SVG labels \"24\" and \"months\" are only 4 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 2, and 5 more settings) [at 340 px wide]",
+      "SVG labels \"24\" and \"months\" are only 4 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 3, and 10 more settings) [at 340 px wide]",
+      "SVG labels \"24\" and \"months\" are only 4 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 7, and 6 more settings) [at 340 px wide]"
+    ],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}
