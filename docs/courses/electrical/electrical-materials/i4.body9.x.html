@@ -1,0 +1,822 @@
+<!-- kind: structure -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  svg.pic { display: block; width: 100%; height: auto; max-width: 26rem; margin-inline: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .ctl { max-width: 26rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }
+  .lights { padding: 10px 12px 12px; border-radius: var(--k-r); background: var(--k-panel); }
+  .lgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; margin-top: 8px; }
+  .light { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: center; }
+  .bulb { grid-row: span 2; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--k-strong); background: transparent; transition: background-color .4s ease, border-color .4s ease; }
+  .bulb.ok { background: var(--k-accent2); border-color: var(--k-accent2); }
+  .bulb.bad { background: var(--k-warn); border-color: var(--k-warn); }
+  .lname { font-size: .9rem; color: var(--k-muted); line-height: 1.3; }
+  .lstate { font-weight: 700; line-height: 1.3; }
+  .lstate.bad { color: var(--k-warn); }
+  .lstate.off { font-weight: 400; color: var(--k-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 8rem; min-height: 44px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  .pz .nav { flex-wrap: nowrap; }
+  .nav .k-btn { flex: 0 1 9rem; min-width: 0; }
+  .nav .k-btn:last-child { margin-left: auto; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  html.k-testing .bulb { transition: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } .bulb { transition: none; } }
+
+  /* The cable in cross-section. */
+  svg .wire { fill: var(--k-strong); stroke: var(--k-ink); stroke-width: 1; }
+  svg .sheath { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; fill-rule: evenodd; }
+  svg .insul { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; fill-rule: evenodd; }
+  svg .insul.sag { fill: var(--k-warn); fill-opacity: .22; stroke: var(--k-warn); stroke-width: 2; }
+  svg .insul.dmg { fill: var(--k-warn); fill-opacity: .36; stroke: var(--k-warn); stroke-width: 2; }
+  svg .mica { fill: var(--k-fill3); stroke: var(--k-strong); stroke-width: 1; fill-rule: evenodd; }
+  svg .core { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1; }
+  svg .cu { fill: var(--k-cat2); stroke: var(--k-ink); stroke-width: .8; }
+  svg .flame { fill: var(--k-warn); fill-opacity: .2; stroke: var(--k-warn); stroke-width: 1.5; stroke-linejoin: round; }
+  svg .lead { stroke: var(--k-ink); stroke-width: 1; }
+  svg .leadw { stroke: var(--k-warn); stroke-width: 1.3; }
+  svg .ldot { fill: var(--k-ink); }
+  /* The window into the insulation, and the lug. */
+  svg .winbg { fill: var(--k-fill1); }
+  svg .winbad { fill: var(--k-warn); fill-opacity: .16; }
+  svg .winring { fill: none; stroke: var(--k-strong); stroke-width: 2; }
+  svg .winring.bad { stroke: var(--k-warn); stroke-width: 3; }
+  svg .chain { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  svg .chain.bad { stroke: var(--k-warn); }
+  svg .bead { fill: var(--k-accent2); }
+  svg .bead.bad { fill: var(--k-warn); }
+  svg .xlink { stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }
+  svg .xlink.bad { stroke: var(--k-warn); }
+  svg .term { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  svg .term.hot { stroke: var(--k-warn); stroke-width: 2.5; }
+  svg .heat { fill: none; stroke: var(--k-amber-line); stroke-dasharray: 10 6; }
+  svg .heathead { fill: var(--k-amber-line); }
+  svg .lsheath { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .linsul { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1; }
+  svg .barrel, svg .palm { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.3; }
+  svg .crimp { fill: var(--k-strong); }
+  svg .bolt { fill: var(--k-strong); stroke: var(--k-ink); stroke-width: 1; }
+  /* The temperature scale. */
+  svg .tube { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.3; }
+  svg .tfill { fill: var(--k-accent2); }
+  svg .tover { fill: var(--k-warn); }
+  svg .tk { stroke: var(--k-strong); stroke-width: 1.3; }
+  svg .runl { stroke: var(--k-ink); stroke-width: 2.6; }
+  svg .scl { stroke: var(--k-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  svg .ptrl { stroke: var(--k-ink); stroke-width: 2; }
+  svg .brk { stroke: var(--k-muted); stroke-width: 1.3; }
+  svg .brk.over { stroke: var(--k-warn); }
+  svg .tb12, svg .tb13 { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  svg .km { font: 400 14px var(--k-font); fill: var(--k-muted); }
+  svg .tw12, svg .tw13 { font: 700 14px var(--k-font); fill: var(--k-warn); }
+</style>
+
+<p class="lead">A single-core cable in cross-section, a magnified patch of its insulation, the lug at its end, and the conductor’s temperature on a scale.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="board">
+      <figure class="pane" id="pane">
+        <svg class="pic" id="cab" viewBox="0 0 340 258" width="100%" role="img" aria-label=""><g id="cg"></g></svg>
+        <div class="k-controls ctl" id="ctlB">
+          <div id="c-cond"></div>
+          <div id="c-ins"></div>
+          <div id="c-sheath"></div>
+          <div id="c-mica"></div>
+          <div id="c-armour"></div>
+        </div>
+      </figure>
+      <div class="side">
+        <svg class="pic" id="win" viewBox="0 0 340 214" width="100%" role="img" aria-label=""><defs><clipPath id="wclip"><circle cx="80" cy="100" r="68"></circle></clipPath></defs><g id="wg"></g></svg>
+        <svg class="pic" id="gau" viewBox="0 0 340 106" width="100%" role="img" aria-label=""><g id="gg"></g></svg>
+        <div class="k-controls ctl" id="ctlT">
+          <div id="c-temp"></div>
+          <div id="c-fire"></div>
+        </div>
+        <div class="k-readouts" id="outs"></div>
+        <div class="lights" id="lights">
+          <p class="k-label">In a fire</p>
+          <div class="lgrid" id="lgrid"></div>
+        </div>
+        <p class="say" id="say"></p>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption" id="cap">A sketch of why, not real molecules. The limits are the standard figures for each insulation.</p>
+
+<script>
+  // ---------- the rule ----------
+  // Each insulation's running limit, short-circuit limit (°C) and the k it gives a cpc.
+  const LIM = { PVC: { run: 70, sc: 160, k: 115 }, XLPE: { run: 90, sc: 250, k: 143 }, EPR: { run: 90, sc: 250, k: 143 } };
+  const INS = ['PVC', 'XLPE', 'EPR'];
+  const TERM = 70;                 // BS 7671: the most a conductor may run at the equipment, °C
+  const FIRE_T = 750;              // the fire is drawn at a standard fire-test flame, °C
+  const TMIN = 20, TMAX = 300;
+  const IET = 'https://electrical.theiet.org/wiring-matters/years/2022/93-november-2022/thermoplastic-pvc-or-thermosetting-xlpe-swa-cable';
+  const crossLinked = (ins) => ins !== 'PVC';
+  // How far the PVC chains have slid, 0 to 1: nothing up to 70 °C, all the way by 130 °C.
+  const SLIDE_SPAN = 60;
+  const slideOf = (ins, T) => {
+    if (crossLinked(ins)) return 0;
+    const u = K.clamp((T - LIM.PVC.run) / SLIDE_SPAN, 0, 1);
+    return 1 - (1 - u) * (1 - u);
+  };
+  const damagedAt = (ins, T) => T > LIM[ins].sc + 1e-9;
+  const terminalHot = (T) => T > TERM + 1e-9;
+  const flameOf = () => 'Slowed';                                              // every build is flame-retardant
+  const smokeOf = (st) => (st.ins === 'PVC' || st.sheath === 'PVC') ? 'Heavy' : 'Low';
+  const circuitOf = (st) => st.mica ? 'Holds' : 'Fails';
+  const jigSpeed = (T) => 2 + 10 * K.clamp((T - TMIN) / (TMAX - TMIN), 0, 1.5);
+  const jigAmp = (T) => 0.8 + 2.4 * K.clamp((T - TMIN) / (TMAX - TMIN), 0, 1.2);
+  const cpc = (I2t, k) => Math.sqrt(I2t) / k;
+  const fadeIn = (v, from, span) => K.clamp((v - from) / span, 0, 1);
+  const r2d = (v) => Math.round(v * 100) / 100;
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const nbsp = (s) => String(s).replace(/(\d) (?=(?:K|°C|mm²|A²s|%)(?![A-Za-z]))/g, '$1' + NB);
+  const plain = (s) => clean(s).replace(/\[\[([^\]]+)\]\]/g, '$1');
+
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  let CLK = 0, FAST = false;
+  const instant = () => REDUCE || FAST || testing();
+  const JIG = { t: 0, left: 0 }, JIG_RUN = 1;
+
+  function mkState(base) {
+    const s = Object.assign({ cond: 'c2', ins: 'PVC', mica: false, sheath: 'PVC', armour: false, temp: 20, fire: false, build: 4,
+      res: null, pick: null, tries: 0, why: false, fbText: '', shown: false, seq: null, seqT0: 0, tw: [] }, base || {});
+    if (s.fireA == null) s.fireA = s.fire ? 1 : 0;
+    return s;
+  }
+  // The temperature the picture is drawn at: the slider's, or the fire's.
+  const dispT = (st) => K.lerp(st.temp, FIRE_T, st.fireA);
+
+  // ---------- actions a screen plays ----------
+  const tween = (k, to, dur, delay) => (s) => { s.tw = s.tw.filter((w) => w.k !== k); s.tw.push({ k, from: s[k], to, dur, t0: CLK + (delay || 0) }); };
+  const setK = (k, v) => (s) => { s[k] = v; };
+  const setAll = (o) => (s) => { Object.assign(s, o); };
+  const fireTo = (on, dur) => (s) => { s.fire = on; tween('fireA', on ? 1 : 0, dur)(s); };
+
+  // ---------- the lesson: SHOW screens demonstrate, DO screens are puzzles ----------
+  const STEPS = [
+    { name: 'Still there?', kind: 'typed', field: 'kr', unit: '', dec: 2, want: '0.80', base: {}, ctl: ['ins', 'temp'],
+      task: `You size a cpc with S = √(I²t) ÷ k. PVC insulation gives k = 115. XLPE gives k = 143. For the same fault, what fraction of the PVC cpc's area does the XLPE one need? Give it to two decimal places.`,
+      answer: 0.80,
+      slips: [{ value: 1.24, hint: `That is 143 ÷ 115. The bigger k gives the smaller area.` }, { value: 0.65, hint: `S is divided by k, not by k squared. Just work 115 ÷ 143.` }],
+      hint: `Same I²t, so the area goes as 1 ÷ k. Work 115 ÷ 143.`,
+      why: `√(I²t) is the same for both. So the XLPE area ÷ the PVC area = 115 ÷ 143 = 0.80. XLPE survives a hotter fault, so its cpc can be a fifth smaller.`, right: 'Still there.' },
+    { name: 'One job each', show: true, base: { armour: true, build: 0 }, ctl: ['cond', 'ins', 'sheath', 'mica', 'armour'],
+      demo: [[0.2, tween('build', 4, 2.8)]], end: setK('build', 4),
+      text: `Each layer of a cable has one job. The conductor carries the current. Class 2 has a few thick strands, for fixed runs. Class 5 has many fine ones, to bend and flex. Marine cable often uses class 5 throughout, from 1.5 mm² up, even in fixed runs. It handles well in tight routes. The insulation holds the voltage. The sheath faces the world outside, with its oil, damp, salt and knocks. Armour adds strength.`,
+      read: `The cross-section shows four layers from the centre out. They are a class 2 copper conductor, PVC insulation, a PVC sheath and a ring of armour wires. Each is labelled with its job.` },
+    { name: 'The weak layer', kind: 'pick', base: { temp: 60 }, ctl: ['ins', 'temp'],
+      task: `A cable runs warm on a heavy load. Which layer sets the most it may safely reach?`,
+      opts: [`The conductor, because the copper is what heats up`, `The insulation, because it softens and ages first`, `The sheath, because it is the outside layer`],
+      want: `The insulation, because it softens and ages first`,
+      hint: `The heat starts in the copper. But copper takes far more heat than the plastic round it.`,
+      hints: { 'The conductor, because the copper is what heats up': `The heat starts in the copper. But copper takes far more heat than the plastic round it.`, 'The sheath, because it is the outside layer': `The sheath runs cooler than the core. The plastic touching the hot conductor suffers first.` },
+      why: `The copper shrugs off heat that would ruin any plastic. The insulation touches the hot conductor. Heat softens it and ages it. So the insulation's limit is the cable's limit, just as a thermal class is a winding's.` },
+    { name: 'PVC in the heat', show: true, base: {}, ctl: ['temp', 'ins'],
+      demo: [[0.4, tween('temp', 90, 3)]], end: setK('temp', 90),
+      text: `PVC is a [[thermoplastic]]. It softens and loses its form under continuous heat. Drag the temperature up on PVC to watch it. One way to picture it: its molecules are long chains. Only weak bonds hold them to each other. Heat makes them jiggle harder. Past 70 °C they slide past one another. The conductor sinks into the softened insulation, which thins on one side. Thinner insulation feels more volts per millimetre.`,
+      read: `At 90 °C on PVC, the chains in the window have slid apart. The conductor has sunk into the softened insulation, which has thinned on one side, in red. Margin to the running limit reads −20 K.` },
+    { name: 'Why XLPE runs hotter', kind: 'pick', base: { ins: 'XLPE', temp: 90 }, ctl: ['ins', 'temp'],
+      task: `At 90 °C, XLPE keeps its shape where PVC sagged. Why may XLPE run at 90 °C when PVC stops at 70 °C?`,
+      opts: [`It has a higher dielectric strength, so it holds more volts`, `Cross-links tie its chains together, so they cannot slide`, `It carries heat away faster, so it stays cooler`],
+      want: `Cross-links tie its chains together, so they cannot slide`,
+      hint: `Both hold far more than the working voltage. The limit is about keeping their shape when hot.`,
+      hints: { 'It has a higher dielectric strength, so it holds more volts': `Both hold far more than the working voltage. The limit is about keeping their shape when hot.`, 'It carries heat away faster, so it stays cooler': `The plastic touching the conductor is at the conductor's temperature, whichever plastic it is.` },
+      why: `XLPE is cross-linked polyethylene. Short bridges tie each chain to its neighbours. So working heat cannot make them slide. A plastic set like this is [[thermosetting]]. It keeps its form under heat, so it can run hotter.` },
+    { name: 'Two limits', show: true, base: { ins: 'XLPE', temp: 90 }, ctl: ['temp', 'ins'],
+      demo: [[0.4, tween('temp', 250, 2.8)]], end: setK('temp', 250),
+      text: `A fault lasts only seconds. So the insulation may briefly get much hotter than its running limit. PVC runs to 70 °C and may reach 160 °C in a fault. XLPE runs to 90 °C and may reach 250 °C.[^1] That extra room is mostly what raises XLPE's k to 143, against PVC's 115. EPR is a cross-linked rubber. It has XLPE's limits and bends more easily.`,
+      read: `At 250 °C on XLPE, the chains are still tied. That is right at its short-circuit limit. PVC at 250 °C would be well past its 160 °C limit. Its window would read Damaged.` },
+    { name: 'Room in a fault', kind: 'typed', field: 'room', unit: 'K', dec: 0, want: '160 K', base: { ins: 'XLPE', temp: 90 }, ctl: ['ins', 'temp'],
+      task: `In a fault, how many kelvin may an XLPE conductor rise from its running limit to its short-circuit limit?`,
+      answer: 160,
+      slips: [{ value: 90, hint: `That is PVC's room, 160 − 70. Use XLPE's limits.` }, { value: 180, hint: `XLPE starts from 90 °C, not 70 °C.` }, { value: 250, hint: `That is the limit itself. Take away the running limit.` }],
+      hint: `XLPE's short-circuit limit − its running limit.`,
+      why: `250 − 90 = 160 K. PVC gets only 160 − 70 = 90 K. That bigger room is mostly why XLPE's k is bigger.` },
+    { name: 'At the terminal', show: true, base: { ins: 'XLPE', temp: 50 }, ctl: ['temp', 'ins'],
+      demo: [[0.4, tween('temp', 90, 2.4)]], end: setK('temp', 90),
+      text: `XLPE may run at 90 °C, but the terminal it lands on may not. BS 7671 says equipment is not connected to conductors running above 70 °C at the equipment. The exception is when its maker confirms it can take it. A hot conductor carries its heat into the lug, the terminal and the gear behind it. Drag past 70 °C and the terminal label turns red, whatever the insulation.`,
+      read: `At 90 °C on XLPE, the insulation holds. But the terminal label, which reads 70 °C at the equipment, is red.` },
+    { name: 'Into a starter', kind: 'pick', base: { ins: 'XLPE', temp: 90 }, ctl: ['ins', 'temp'],
+      task: `You size an XLPE cable to run at 90 °C into a starter. The starter's terminals are rated for 70 °C. What do you do?`,
+      opts: [`Nothing, because XLPE is rated for 90 °C`, `Size it to run at 70 °C, unless the maker approves more`, `Swap to PVC cable of the same size`],
+      want: `Size it to run at 70 °C, unless the maker approves more`,
+      hint: `The cable's rating covers its insulation, not the starter's terminals.`,
+      hints: { 'Nothing, because XLPE is rated for 90 °C': `The cable's rating covers its insulation, not the starter's terminals.`, 'Swap to PVC cable of the same size': `The same size still runs at 90 °C, past PVC's 70 °C. Now the cable overheats too.` },
+      why: `The copper carries its heat into the terminal. A bigger cable has less resistance. It runs cooler on the same current. So size it to run at 70 °C, unless the maker confirms the terminals take more.` },
+    { name: 'Three questions in a fire', show: true, base: { ins: 'XLPE', temp: 90 }, ctl: ['ins', 'sheath', 'mica', 'fire'],
+      demo: [[0.3, fireTo(true, 2.4)]], end: setAll({ fire: true, fireA: 1 }),
+      text: `In a fire, ask three separate questions. Does the flame spread along the cable? What comes off it? Does the circuit keep working? Burning PVC gives dense smoke. It also gives a gas that forms hydrochloric acid with water. With XLPE inside, a halogen-free sheath changes only the second light. Mica tape round the conductor changes only the third. Mica is a mineral that does not burn. It keeps the conductor insulated after the plastic has gone.`,
+      read: `In the fire, XLPE with a PVC sheath shows three lights. Flame spread reads Slowed, Smoke and acid reads Heavy, and Circuit alive reads Fails. A halogen-free sheath turns only the second light to Low. Mica tape turns only the third to Holds.` },
+    { name: 'A fire pump', kind: 'pick', base: { ins: 'XLPE', temp: 90, fire: true }, ctl: ['ins', 'sheath', 'mica', 'fire'],
+      task: `A fire pump must keep running through a fire in a closed, crewed space. Its cable has XLPE insulation. What else does it need?`,
+      opts: [`A halogen-free sheath`, `Mica tape`, `A halogen-free sheath and mica tape`],
+      want: `A halogen-free sheath and mica tape`,
+      hint: `Halogen-free cuts the smoke and acid. It does nothing to keep the pump running.`,
+      hints: { 'A halogen-free sheath': `Halogen-free cuts the smoke and acid. It does nothing to keep the pump running.`, 'Mica tape': `Mica keeps the pump running. But a PVC sheath still fills the space with smoke and acid.` },
+      why: `The pump must keep working, so the cable must keep its circuit alive. People share the space, so the cable must not fill it with smoke and acid. A cable can be low-smoke and halogen-free without keeping its circuit alive in a fire. So critical circuits usually need both.` },
+    { name: 'Mixed: a cpc', kind: 'typed', field: 'cpc', unit: 'mm²', dec: 2, want: '3.50 mm²', base: { ins: 'XLPE', temp: 20 }, ctl: ['ins', 'temp'],
+      task: `A fault lets through I²t = 250,000 A²s. With XLPE, k = 143. What cpc area does S = √(I²t) ÷ k give? Give it to two decimal places.`,
+      answer: 3.50,
+      slips: [{ value: 4.35, hint: `That uses PVC's k of 115. XLPE's is 143.` }, { value: 1748.25, hint: `Take the square root of I²t first. √250,000 = 500.` }],
+      hint: `√250,000 = 500, then divide by 143.`,
+      why: `√250,000 = 500. 500 ÷ 143 = 3.50 mm². With PVC it would be 500 ÷ 115 = 4.35 mm². Then you pick the next standard size up.` },
+    { name: 'Mixed: weeks at 85 °C', kind: 'pick', base: { temp: 85 }, ctl: ['ins', 'temp'],
+      task: `A PVC cable's conductor has run at 85 °C for weeks. What is happening to it?`,
+      opts: [`Nothing yet, because PVC may reach 160 °C`, `Only the copper suffers, as it resists more when hot`, `Its insulation is past its limit, softening and ageing fast`],
+      want: `Its insulation is past its limit, softening and ageing fast`,
+      hint: `160 °C is for the few seconds of a fault, not for weeks.`,
+      hints: { 'Nothing yet, because PVC may reach 160 °C': `160 °C is for the few seconds of a fault, not for weeks.`, 'Only the copper suffers, as it resists more when hot': `The copper does resist more. But it is the PVC round it that softens and ages.` },
+      why: `85 °C is 15 K past PVC's 70 °C running limit. Its chains slide. The conductor sinks into it, and it thins on one side. Heat also ages it faster, just as it ages a winding run over its class.` },
+  ];
+  STEPS.forEach((d) => {
+    if (!d.show) d.read = d.task;
+    else if (/\[\[/.test(d.text) && !d.read) d.read = plain(d.text);
+  });
+  const I = { recall: 0, layers: 1, which: 2, pvc: 3, xlpe: 4, limits: 5, room: 6, term: 7, starter: 8, fire: 9, pump: 10, cpc: 11, weeks: 12 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const FINISH = 'The insulation sets how hot a cable may run. Cross-links let XLPE keep its shape at 90 °C, where PVC softens past 70 °C. The terminal still asks for 70 °C at the equipment.';
+
+  function fresh(i) { return mkState(STEPS[i].base); }
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false, queued = false;
+  // The controls a screen lets Dan use: a SHOW screen's, and a puzzle's once it is answered.
+  function live(i, k) {
+    if (finished) return false;
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return false;
+    return d.ctl.indexOf(k) >= 0;
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r: r2(r) });
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });
+  const poly = (g, pts, cls) => add(g, 'polyline', { class: cls, points: pts.map((p) => r2(p[0]) + ',' + r2(p[1])).join(' ') });
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const tri = (g, pts, cls) => add(g, 'path', { class: cls, d: 'M' + pts.map((p) => r2(p[0]) + ' ' + r2(p[1])).join(' L') + ' Z' });
+  const circD = (cx, cy, r) => 'M' + r2(cx - r) + ' ' + r2(cy) + 'a' + r2(r) + ' ' + r2(r) + ' 0 1 0 ' + r2(2 * r) + ' 0a' + r2(r) + ' ' + r2(r) + ' 0 1 0 ' + r2(-2 * r) + ' 0Z';
+  const cabSvg = el('cab'), cg = el('cg'), winSvg = el('win'), wg = el('wg'), gauSvg = el('gau'), gg = el('gg');
+
+  // ---------- the cable in cross-section ----------
+  const CX = 98, CY = 124, R_COND = 34, R_MICA = 40, R_INS = 63, R_SH = 77, R_ARM = 83, R_WIRE = 5, N_WIRE = 44;
+  const rad = (a) => a * Math.PI / 180;
+  const polar = (r, a, dy) => [CX + r * Math.cos(rad(a)), CY + (dy || 0) + r * Math.sin(rad(a))];
+  // The conductor's strands: one solid core, class 2's seven thick strands, class 5's many fine ones.
+  const STRANDS = (() => {
+    const c2 = [], c5 = [], r = R_COND / 3, f = 3.3;
+    c2.push([0, 0, r - 0.6]);
+    for (let k = 0; k < 6; k++) c2.push([2 * r * Math.cos(k * Math.PI / 3), 2 * r * Math.sin(k * Math.PI / 3), r - 0.6]);
+    for (let row = -12; row <= 12; row++) for (let col = -12; col <= 12; col++) {
+      const x = (col + (row % 2 ? 0.5 : 0)) * 2 * f, y = row * f * Math.sqrt(3);
+      if (Math.hypot(x, y) <= R_COND - f - 0.3) c5.push([x, y, f - 0.35]);
+    }
+    return { solid: [[0, 0, R_COND]], c2, c5 };
+  })();
+  const COND_NAME = { solid: 'solid', c2: 'class 2', c5: 'class 5' };
+  const COND_LINE = { solid: 'Solid core', c2: 'Class 2, fixed runs', c5: 'Class 5, flexes' };
+  const SHEATH_NAME = { PVC: 'PVC', LSHF: 'halogen-free' };
+  // Flames along the cable's lower edge.
+  function flameD(R) {
+    const n = 10, a0 = 35, a1 = 145, pts = [];
+    for (let j = 0; j <= 2 * n; j++) pts.push(polar(j % 2 ? R + 12 + 6 * ((j >> 1) % 2) : R + 1, a0 + (a1 - a0) * j / (2 * n)));
+    const end = polar(R + 1, a0);
+    return 'M' + pts.map((p) => r2(p[0]) + ' ' + r2(p[1])).join(' L') + ' A' + r2(R + 1) + ' ' + r2(R + 1) + ' 0 0 0 ' + r2(end[0]) + ' ' + r2(end[1]) + ' Z';
+  }
+  function paintCable(st) {
+    const g = cg;
+    g.textContent = '';
+    const T = dispT(st), sl = slideOf(st.ins, T), dmg = damagedAt(st.ins, T), fire = st.fireA > 0.01;
+    const rIn = st.mica ? R_MICA : R_COND, s = sl * (R_INS - rIn - 6), Rout = st.armour ? R_ARM + R_WIRE : R_SH;
+    const layer = (k) => { const a = K.clamp(st.build - k, 0, 1); return add(g, 'g', a < 0.999 ? { opacity: r2(a) } : {}); };
+    if (fire) {
+      const fg = add(g, 'g', st.fireA < 0.99 ? { opacity: r2(st.fireA) } : {});
+      add(fg, 'path', { class: 'flame', d: flameD(Rout) });
+      text(fg, CX, 252, 'Fire, 750' + NB + '°C', 'tw13');
+    }
+    if (st.armour) { const ga = layer(3); for (let j = 0; j < N_WIRE; j++) { const p = polar(R_ARM, j * 360 / N_WIRE); circle(ga, p[0], p[1], R_WIRE, 'wire'); } }
+    add(layer(2), 'path', { class: 'sheath', d: circD(CX, CY, R_SH) + circD(CX, CY, R_INS) });
+    // The insulation: past 70 °C, PVC lets the conductor sink, so the ring thins on one side.
+    add(layer(1), 'path', { class: 'insul' + (dmg ? ' dmg' : sl > 0 ? ' sag' : ''), d: circD(CX, CY, R_INS) + circD(CX, CY + s, rIn) });
+    const gc = layer(0);
+    if (st.mica) add(gc, 'path', { class: 'mica', d: circD(CX, CY + s, R_MICA) + circD(CX, CY + s, R_COND) });
+    circle(gc, CX, CY + s, R_COND, 'core');
+    STRANDS[st.cond].forEach((q) => circle(gc, CX + q[0], CY + s + q[1], q[2], 'cu'));
+    // Each layer's name and its job.
+    const lab = (k, y, from, name, job, bad, third) => {
+      const gl = layer(k);
+      line(gl, from[0], from[1], 190, y - 4, 'lead');
+      circle(gl, from[0], from[1], 2.4, 'ldot');
+      text(gl, 194, y, name, 'tb13', 'start');
+      if (job) text(gl, 194, y + 16, job, bad ? 'tw12' : 'km', 'start');
+      if (third) text(gl, 194, y + 32, third, 'km', 'start');
+    };
+    if (st.armour) lab(3, 30, polar(R_ARM, -360 * 7 / N_WIRE), 'Armour', 'Adds strength');
+    lab(2, 72, polar(70, -28), 'Sheath', fire ? 'Burning' : 'Faces the world', fire);
+    lab(1, 114, polar(57, -8), 'Insulation', st.hold && (dmg || sl > 0) ? '' : dmg ? 'Damaged' : sl > 0 ? 'Thinned on one side' : 'Holds the voltage', dmg || sl > 0);
+    if (st.mica) lab(0, 156, polar(37, 32, s), 'Mica tape', fire ? 'Still insulating' : 'Insulates in a fire');
+    lab(0, 194, polar(18, 48, s), 'Conductor', 'Carries the current', false, COND_LINE[st.cond]);
+    cabSvg.setAttribute('aria-label', 'Cross-section of a single-core cable. From the centre out: a ' + COND_NAME[st.cond] + ' copper conductor' + (st.mica ? ', mica tape' : '') +
+      ', ' + st.ins + ' insulation and a ' + SHEATH_NAME[st.sheath] + ' sheath' + (st.armour ? ', then a ring of armour wires' : '') + '. Each layer is labelled with its job. ' +
+      (dmg ? 'The insulation is damaged.' : sl > 0 ? 'The conductor has sunk into the softened insulation, which has thinned on one side.' : 'The insulation keeps its round shape.') +
+      (st.fire ? ' Flames lick the cable.' : ''));
+  }
+
+  // ---------- the window into the insulation, and the lug at the cable's end ----------
+  const WX = 80, WY = 100, WR = 70;
+  const offOf = (k, sl) => sl * 24 * (k % 2 ? 1 : -1);
+  function chainY(k, x, sl, J, ph) {
+    const y0 = WY + (k - 2) * 23 * (1 + 0.2 * sl);
+    return y0 + 5 * Math.sin(2 * Math.PI * (x - offOf(k, sl)) / 30 + 1.7 * k + 0.45 * Math.sin(ph + k)) + J * Math.sin(1.3 * ph + 2 * k);
+  }
+  function paintWin(st) {
+    const g = wg;
+    g.textContent = '';
+    const T = dispT(st), sl = slideOf(st.ins, T), dmg = damagedAt(st.ins, T), xl = crossLinked(st.ins), ph = JIG.t, J = jigAmp(T);
+    const bad = dmg || sl > 0;
+    text(g, WX, 14, 'Inside the insulation', 'tb12');
+    circle(g, WX, WY, WR, 'winbg');
+    if (dmg) circle(g, WX, WY, WR, 'winbad');
+    const cl = add(g, 'g', { 'clip-path': 'url(#wclip)' });
+    // The cross-links: short bridges tying each chain to the next.
+    if (xl) for (let k = 0; k < 4; k++) (k % 2 ? [-22, 22] : [-38, 2, 40]).forEach((dx) => {
+      const x = WX + dx, ya = chainY(k, x, sl, J, ph) + 2, yb = chainY(k + 1, x, sl, J, ph) - 2;
+      if (dmg) { const c = (yb - ya) * 0.3; line(cl, x, ya, x, ya + c, 'xlink bad'); line(cl, x, yb - c, x, yb, 'xlink bad'); }
+      else line(cl, x, ya, x, yb, 'xlink');
+    });
+    for (let k = 0; k < 5; k++) {
+      const pts = [];
+      for (let x = WX - 76; x <= WX + 76; x += 3) pts.push([x, chainY(k, x, sl, J, ph)]);
+      poly(cl, pts, bad ? 'chain bad' : 'chain');
+      for (let j = -4; j <= 4; j++) { const x = WX + offOf(k, sl) + 18 * j; circle(cl, x, chainY(k, x, sl, J, ph), 2.6, bad ? 'bead bad' : 'bead'); }
+    }
+    circle(g, WX, WY, WR, dmg ? 'winring bad' : 'winring');
+    text(g, WX, 190, st.ins + ' chains', 'tb12');
+    if (!st.hold) text(g, WX, 208, dmg ? 'Damaged' : sl > 0 ? 'Sliding apart' : xl ? 'Tied by cross-links' : 'Side by side', bad ? 'tw12' : 'km');
+
+    const hot = terminalHot(T), hw = 1.5 + 4.5 * K.clamp((T - TMIN) / (TMAX - TMIN), 0, 1);
+    text(g, 255, 14, 'At the cable’s end', 'tb12');
+    text(g, 336, 50, '70' + NB + '°C at the equipment', hot ? 'tw12' : 'tb12', 'end');
+    line(g, 318, 55, 318, 70, hot ? 'leadw' : 'lead');
+    rect(g, 300, 70, 34, 80, hot ? 'term hot' : 'term', 4);
+    // The conductor's heat flows along it into the lug and the terminal.
+    const hl = line(g, 182, 92, 284, 92, 'heat');
+    hl.setAttribute('stroke-width', r2(hw));
+    hl.setAttribute('stroke-dashoffset', r2(-((JIG.t * 4) % 16)));
+    tri(g, [[284, 89 - hw], [296, 92], [284, 95 + hw]], 'heathead');
+    text(g, 232, 82, 'Heat', 'tb12');
+    rect(g, 174, 100, 40, 24, 'lsheath', 2);
+    rect(g, 214, 103, 12, 18, 'linsul', 0);
+    rect(g, 226, 106, 12, 12, 'cu', 0);
+    rect(g, 236, 103, 40, 18, 'barrel', 3);
+    rect(g, 246, 103, 5, 18, 'crimp', 0);
+    rect(g, 260, 103, 5, 18, 'crimp', 0);
+    rect(g, 274, 106, 32, 12, 'palm', 2);
+    circle(g, 294, 112, 4.5, 'bolt');
+    text(g, 256, 142, 'Lug', 'tb12');
+    text(g, 338, 168, 'Terminal', 'tb12', 'end');
+    if (hot) { const ta = fadeIn(T - TERM, 0, 5); text(g, 338, 190, 'Too hot for the terminal', 'tw12', 'end').setAttribute('opacity', r2(ta)); }
+    winSvg.setAttribute('aria-label', 'A magnified patch of the ' + st.ins + ' insulation. Its molecules are drawn as long wavy chains' +
+      (xl ? ', tied to their neighbours by short cross-links. ' : ', lying side by side, not joined. ') +
+      (dmg ? 'It is past its short-circuit limit and reads Damaged.' : sl > 0 ? 'The chains are sliding past each other.' : 'The chains hold their places.') +
+      ' At the cable’s end, a crimped lug is bolted to a terminal whose label gives the most a conductor may run at there' + (hot ? '. The label warns that the conductor is hotter than that.' : '.'));
+  }
+
+  // ---------- the temperature scale ----------
+  const GX = (T) => 20 + (K.clamp(T, TMIN, TMAX) - TMIN) * 300 / (TMAX - TMIN);
+  function paintGauge(st) {
+    const g = gg;
+    g.textContent = '';
+    const T = dispT(st), L = LIM[st.ins], xr = GX(L.run), xs = GX(L.sc), xt = GX(T), over = T > L.run + 1e-9;
+    text(g, K.clamp(xs, 106, 232), 14, 'Short-circuit limit, ' + L.sc + NB + '°C', 'tb12');
+    text(g, K.clamp(xr, 80, 200), 31, 'Running limit, ' + L.run + NB + '°C', 'tb12');
+    if (st.fireA > 0.01) text(g, 336, 31, '750' + NB + '°C', 'tw12', 'end').setAttribute('opacity', r2(Math.min(1, st.fireA)));
+    rect(g, 20, 40, 300, 16, 'tube', 4);
+    if (xt > 20.2) rect(g, 20, 40, Math.min(xt, xr) - 20, 16, 'tfill', 0);
+    if (xt > xr + 0.2) rect(g, xr, 40, xt - xr, 16, 'tover', 0);
+    [L.run, L.sc].forEach((v) => line(g, GX(v), 56, GX(v), 61, 'tk'));
+    line(g, xs, 19, xs, 60, 'scl');
+    line(g, xr, 35, xr, 60, 'runl');
+    line(g, xt, 37, xt, 59, 'ptrl');
+    [20, L.run, L.sc].forEach((v) => text(g, GX(v), 76, String(v), 'km'));
+    text(g, 334, 76, '300' + NB + '°C', 'km', 'end');
+    // The margin to the running limit, marked without its number.
+    const dx = Math.abs(xt - xr);
+    if (dx >= 4) {
+      const bc = over ? 'brk over' : 'brk', a = Math.min(xt, xr), b = Math.max(xt, xr);
+      line(g, a, 84, b, 84, bc); line(g, a, 80, a, 88, bc); line(g, b, 80, b, 88, bc);
+      // Its word fades in over the last 5 °C before there is room for it (the slider rests on 5 °C steps).
+      const by = Math.abs(Math.min(T, TMAX) - L.run), la = over ? fadeIn(by, 30, 5) : fadeIn(by, 45, 5);
+      if (la > 0 && !st.hold) text(g, K.clamp((a + b) / 2, 46, 294), 101, over ? 'Over' : 'Margin', over ? 'tw12' : 'km').setAttribute('opacity', r2(la));
+    }
+    gauSvg.setAttribute('aria-label', 'A conductor-temperature scale marked at each insulation’s limits. The ' + st.ins +
+      ' running limit is a solid line and its short-circuit limit a dashed one. A pointer marks the conductor' + (st.fire ? ', in the fire, off the end of the scale.' : '.') +
+      (over ? ' It is over the running limit.' : ' It is within the running limit.'));
+  }
+
+  // ---------- the fire panel ----------
+  const LIGHTS = ['Flame spread', 'Smoke and acid', 'Circuit alive'].map((name) => {
+    const bulb = K.el('span', { class: 'bulb', 'aria-hidden': 'true' }), state = K.el('span', { class: 'lstate off' }, 'No fire');
+    el('lgrid').appendChild(K.el('div', { class: 'light' }, bulb, K.el('span', { class: 'lname' }, name), state));
+    return { bulb, state };
+  });
+  function paintLights(st) {
+    const vals = [flameOf(), smokeOf(st), circuitOf(st)];
+    LIGHTS.forEach((L, k) => {
+      const on = st.fire && st.fireA * 3 - k > 0.5, v = vals[k], bad = on && (v === 'Heavy' || v === 'Fails');
+      L.bulb.className = 'bulb' + (on ? (bad ? ' bad' : ' ok') : '');
+      L.state.className = 'lstate' + (on ? (bad ? ' bad' : '') : ' off');
+      L.state.textContent = on ? v : 'No fire';
+    });
+  }
+  function paint(st, hold) { st.hold = !!hold; paintCable(st); paintWin(st); paintGauge(st); paintLights(st); }
+
+  // ---------- words ----------
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return '';
+    if (st.fire) {
+      return 'In the fire, every build here slows the flame. ' +
+        (smokeOf(st) === 'Heavy' ? 'PVC in the cable gives heavy smoke and acid. ' : 'With no PVC in it, the cable gives little smoke and no acid. ') +
+        (st.mica ? 'The mica tape keeps the conductor insulated, so the circuit holds.' : 'With no mica tape, the circuit fails once the plastic burns away.');
+    }
+    const T = dispT(st), L = LIM[st.ins], m = L.run - T, n = st.ins;
+    const deg = Math.round(T) + NB + '°C', kk = K.fmt(Math.abs(Math.round(m)), { decimals: 0 }) + NB + 'K';
+    let a;
+    if (damagedAt(n, T)) a = 'At ' + deg + ' the ' + n + ' is past its ' + L.sc + NB + '°C short-circuit limit, so the insulation is damaged.';
+    else if (n === 'PVC' && T > L.run + 1e-9) a = 'At ' + deg + ' the PVC chains slide past one another. The conductor sinks into the softened insulation, which thins on one side. It is ' + kk + ' over its running limit.';
+    else if (T > L.run + 1e-9) a = 'At ' + deg + ' the ' + n + ' chains jiggle hard, but the cross-links hold them, so it keeps its shape. It is ' + kk + ' over its running limit, which it may pass only for the seconds of a fault.';
+    else if (Math.abs(m) < 0.5) a = 'At ' + deg + ' the ' + n + ' sits right on its running limit and still keeps its shape.';
+    else if (n === 'PVC') a = 'At ' + deg + ' the PVC chains jiggle side by side. The insulation keeps its shape, ' + kk + ' under its running limit.';
+    else a = 'At ' + deg + ' the cross-links hold the ' + n + ' chains in place. It keeps its shape, ' + kk + ' under its running limit.';
+    if (terminalHot(T)) a += ' At the lug, the conductor is hotter than the 70' + NB + '°C the terminal allows.';
+    return a;
+  }
+  function richInto(node, s) {
+    node.textContent = '';
+    clean(nbsp(s)).split(/(\[\[[^\]]+\]\])/).forEach((p) => {
+      const mt = /^\[\[(.+)\]\]$/.exec(p);
+      if (mt) node.appendChild(K.el('span', { class: 'term' }, mt[1]));
+      else if (p) node.appendChild(document.createTextNode(p));
+    });
+  }
+
+  // ---------- what a screen plays: timed actions and smooth moves ----------
+  const busy = (st) => !!st.seq || st.tw.length > 0;
+  function runTw(st, all) {
+    if (!st.tw.length) return false;
+    st.tw = st.tw.filter((w) => {
+      const p = all || instant() ? 1 : K.clamp((CLK - w.t0) / w.dur, 0, 1);
+      st[w.k] = p >= 1 ? w.to : K.lerp(w.from, w.to, K.ease(p));
+      return p < 1;
+    });
+    return true;
+  }
+  function runSeq(st, all) {
+    if (!st.seq) return false;
+    let did = false;
+    while (st.seq && st.seq.length && (all || instant() || CLK - st.seqT0 >= st.seq[0][0])) { st.seq.shift()[1](st); did = true; }
+    if (st.seq && !st.seq.length) st.seq = null;
+    return did;
+  }
+  function startSeq(st, list) {
+    st.seq = list && list.length ? list.slice() : null;
+    st.seqT0 = CLK;
+    if (instant()) { runSeq(st, true); runTw(st, true); } else runSeq(st, false);
+  }
+  // Dan takes over: anything still playing jumps to its end, and his move starts from there.
+  function takeOver(i) {
+    const st = S[i];
+    FAST = true;
+    try { runSeq(st, true); runTw(st, true); } finally { FAST = false; }
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const idx = (v) => K.clamp(Math.round(v) || 0, 0, STEPS.length - 1);
+  const at = () => idx(stepper.get());
+  const CTL = {
+    cond: K.choice({ id: 'cond', label: 'Conductor', options: [{ value: 'solid', label: 'Solid' }, { value: 'c2', label: 'Class 2' }, { value: 'c5', label: 'Class 5' }], value: 'c2', into: '#c-cond' }),
+    ins: K.choice({ id: 'ins', label: 'Insulation', options: INS.map((v) => ({ value: v, label: v })), value: 'PVC', into: '#c-ins' }),
+    sheath: K.choice({ id: 'sheath', label: 'Sheath', options: [{ value: 'PVC', label: 'PVC' }, { value: 'LSHF', label: 'Halogen-free' }], value: 'PVC', into: '#c-sheath' }),
+    mica: K.toggle({ id: 'mica', label: 'Mica tape', value: false, into: '#c-mica' }),
+    armour: K.toggle({ id: 'armour', label: 'Armour', value: false, into: '#c-armour' }),
+    temp: K.control({ id: 'temp', label: 'Conductor temperature', min: TMIN, max: TMAX, step: 5, value: 20, fmt: (v) => Math.round(v) + NB + '°C', snap: [70, 90, 160, 250], into: '#c-temp' }),
+    fire: K.toggle({ id: 'fire', label: 'Fire', value: false, into: '#c-fire' }),
+  };
+  const CK = Object.keys(CTL);
+  const pushed = {};
+  CK.forEach((k) => { pushed[k] = CTL[k].get(); });
+  function ctlVal(st, k) {
+    if (k === 'temp') return K.clamp(Math.round(st.temp / 5) * 5, TMIN, TMAX);
+    if (k === 'mica' || k === 'armour' || k === 'fire') return !!st[k];
+    return st[k];
+  }
+  function apply(st, k, v) {
+    if (k === 'temp') st.temp = +v;
+    else if (k === 'fire') fireTo(!!v, 0.9)(st);
+    else if (k === 'mica' || k === 'armour') st[k] = !!v;
+    else st[k] = v;
+  }
+  // The page moves the controls itself (silently, so it is not taken for Dan's move).
+  function push() {
+    const st = S[at()];
+    CK.forEach((k) => { const v = ctlVal(st, k); if (CTL[k].get() !== v) CTL[k].set(v, true); pushed[k] = CTL[k].get(); });
+  }
+  K.readout({ id: 'margin', label: 'Margin to the running limit', unit: 'K', decimals: 0, into: '#outs' });
+  el('finish').textContent = FINISH;
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+    K.refresh();
+  } }));
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.dec, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = d.right || 'That’s it.'; }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) st.res = 'empty';
+    else if (st.pick === d.want) st.res = 'right';
+    else st.res = 'wrong';
+    K.refresh();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; K.refresh(); return; }
+    stepper.set(Math.max(0, at() - 1), true);
+    K.refresh();
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+    K.refresh();
+  } });
+
+  // One animation runs the screen: values easing to new settings, and the chains jiggling,
+  // faster the hotter they are, for a moment after anything changes, then resting.
+  // With reduced motion (and under test) everything stands at its end.
+  const anim = K.anim({ button: false, label: 'The picture', step: (dt) => {
+    if (finished || instant()) return false;
+    dt = Math.min(dt, 0.1);
+    CLK += dt;
+    const i = at(), st = S[i];
+    const a = runSeq(st, false), b = runTw(st, false);
+    if (busy(st)) JIG.left = Math.max(JIG.left, JIG_RUN);
+    let wig = false;
+    if (JIG.left > 0) { JIG.left -= dt; JIG.t += dt * jigSpeed(dispT(st)); wig = true; }
+    if (a || b) K.refresh();
+    else if (wig) paintWin(st);
+    return busy(st) || JIG.left > 0;
+  } });
+  function kick() {
+    const st = S[at()];
+    if (!instant() && !finished && (busy(st) || JIG.left > 0)) anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+  // The read-through's still of each step: the state its sentence ends on.
+  function demoEnd(i) {
+    const d = STEPS[i], st = fresh(i);
+    FAST = true;
+    try { startSeq(st, d.demo); runSeq(st, true); runTw(st, true); if (d.end) d.end(st); } finally { FAST = false; }
+    return st;
+  }
+  STEPS.forEach((d, i) => {
+    d.still = () => {
+      anim.pause();
+      if (d.show) S[i] = demoEnd(i);
+      else {
+        S[i] = fresh(i);
+        const st = S[i];
+        st.res = 'right'; st.fbText = d.right || 'That’s it.';
+        if (d.kind === 'pick') st.pick = d.want;
+      }
+      JIG.left = 0;
+      if (at() !== i) stepper.set(i, true);
+      lastStep = i;
+      push();
+      K.refresh();
+    };
+  });
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const st = S[idx(p.step)], L = LIM[st.ins];
+    return { runLimit: L.run, margin: L.run - dispT(st) };
+  });
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i], entering = i !== lastStep;
+    if (entering) {
+      lastStep = i; enter('stepbox');
+      if (d.show) { S[i] = fresh(i); startSeq(S[i], d.demo); }
+      JIG.left = d.show && !instant() ? JIG_RUN : 0;
+      // The readouts were worked out before this screen set its state: work them out again.
+      if (!queued) { queued = true; Promise.resolve().then(() => { queued = false; K.refresh(); }); }
+    } else {
+      // Only the controls this screen shows move its picture; a hidden one is set back silently.
+      const mv = CK.filter((k) => p[k] !== pushed[k] && live(i, k));
+      if (mv.length) {
+        takeOver(i);
+        mv.forEach((k) => apply(S[i], k, p[k]));
+        if (instant()) { runSeq(S[i], true); runTw(S[i], true); }
+        else JIG.left = JIG_RUN;
+      }
+    }
+    push();
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const st = S[i], right = st.res === 'right';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    richInto(task, d.show ? d.text : d.task);
+    el('cap').hidden = finished;
+    const shows = {};
+    CK.forEach((k) => { shows[k] = live(i, k); el('c-' + k).hidden = !shows[k]; });
+    el('ctlB').hidden = !['cond', 'ins', 'sheath', 'mica', 'armour'].some((k) => shows[k]);
+    el('ctlT').hidden = !(shows.temp || shows.fire);
+    el('lights').hidden = !(st.fire || d.ctl.indexOf('fire') >= 0);
+
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, n) => {
+      x.el.hidden = n >= opts.length;
+      if (n >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, nbsp(opts[n])));
+      x.el.setAttribute('aria-pressed', st.pick === opts[n] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((n) => { BOX[n].hidden = +n !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? 'That’s it.' : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = nbsp(f);
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    if (d.show) why.textContent = ''; else richInto(why, d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !right;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    // An unanswered puzzle holds back the words that name a state, and the margin; a fire hides the margin.
+    el('outs').hidden = (!d.show && !right) || st.fire;
+    paint(st, !d.show && !right);
+    kick();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  K.check('Thermosetting insulation rated 90 °C has a final temperature of 250 °C (k = 143), and 70 °C thermoplastic insulation a final temperature of 160 °C (k = 115): the running and short-circuit limits drawn for XLPE and EPR, and for PVC', () =>
+    LIM.XLPE.run === 90 && LIM.XLPE.sc === 250 && LIM.XLPE.k === 143 && LIM.EPR.run === 90 && LIM.EPR.sc === 250 && LIM.EPR.k === 143 &&
+    LIM.PVC.run === 70 && LIM.PVC.sc === 160 && LIM.PVC.k === 115, { source: IET });
+  K.check('Thermoplastic materials lose their form with continuous heating and thermoset materials keep theirs, so thermoset cables can run hotter: PVC slides and sags only past its running limit, the cross-linked XLPE and EPR never do, and their running limit is the higher', () => {
+    for (let T = TMIN; T <= TMAX; T += 5) {
+      if (slideOf('XLPE', T) !== 0 || slideOf('EPR', T) !== 0) return false;
+      if ((slideOf('PVC', T) > 0) !== (T > LIM.PVC.run)) return false;
+    }
+    return LIM.XLPE.run > LIM.PVC.run && LIM.EPR.run > LIM.PVC.run;
+  });
+  K.check('A cable can be low-smoke and halogen-free without keeping its circuit alive in a fire, so critical circuits usually need both: across every build, a halogen-free sheath changes only the smoke light, mica tape only the circuit light, and flame spread never changes', () => {
+    let ok = true, sheathMatters = false;
+    INS.forEach((ins) => [false, true].forEach((mica) => {
+      const a = mkState({ ins, mica, sheath: 'PVC', fire: true }), b = mkState({ ins, mica, sheath: 'LSHF', fire: true }), c = mkState({ ins, mica: !mica, sheath: 'PVC', fire: true });
+      ok = ok && circuitOf(a) === circuitOf(b) && smokeOf(a) === smokeOf(c) && circuitOf(a) !== circuitOf(c);
+      if (smokeOf(a) !== smokeOf(b)) sheathMatters = true;
+    }));
+    const x = mkState({ ins: 'XLPE', sheath: 'PVC', fire: true }), y = mkState({ ins: 'XLPE', sheath: 'LSHF', fire: true });
+    return ok && sheathMatters && smokeOf(x) === 'Heavy' && smokeOf(y) === 'Low' && smokeOf(mkState({ ins: 'PVC', sheath: 'LSHF' })) === 'Heavy' && flameOf() === 'Slowed';
+  });
+  K.check('Worked by hand, margin = running limit − conductor temperature: PVC at 20 °C gives 50 K, at 60 °C 10 K and at 85 °C −15 K; XLPE at 90 °C gives 0 K and at 20 °C 70 K; in the fire PVC gives 70 − 750 = −680 K', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      return K.at({ step: I.recall }).margin === 50 && K.at({ step: I.which }).margin === 10 && K.at({ step: I.weeks }).margin === -15 &&
+        K.at({ step: I.xlpe }).margin === 0 && K.at({ step: I.cpc }).margin === 70 && K.at({ step: I.recall }).runLimit === 70 && K.at({ step: I.xlpe }).runLimit === 90 &&
+        LIM.PVC.run - dispT(mkState({ fire: true })) === -680;
+    } finally { S = keep; }
+  });
+  K.check('Worked by hand: 115 ÷ 143 = 0.80 (slips 143 ÷ 115 = 1.24 and 115² ÷ 143² = 0.65); 250 − 90 = 160 K (slips 90, 180 and 250); √250,000 ÷ 143 = 3.50 mm² (slips 500 ÷ 115 = 4.35 and 250,000 ÷ 143 = 1748.25)', () => {
+    const sl = (k) => STEPS[k].slips.map((x) => x.value);
+    const eq = (a, b) => a.length === b.length && a.every((x, j) => K.near(x, b[j], 1e-9));
+    return STEPS[I.recall].answer === r2d(LIM.PVC.k / LIM.XLPE.k) && eq(sl(I.recall), [r2d(LIM.XLPE.k / LIM.PVC.k), r2d(Math.pow(LIM.PVC.k / LIM.XLPE.k, 2))]) &&
+      STEPS[I.room].answer === LIM.XLPE.sc - LIM.XLPE.run && eq(sl(I.room), [LIM.PVC.sc - LIM.PVC.run, LIM.XLPE.sc - LIM.PVC.run, LIM.XLPE.sc]) &&
+      STEPS[I.cpc].answer === r2d(cpc(250000, LIM.XLPE.k)) && eq(sl(I.cpc), [r2d(cpc(250000, LIM.PVC.k)), r2d(250000 / LIM.XLPE.k)]) &&
+      STEPS[I.recall].want === '0.80' && STEPS[I.room].want === '160 K' && STEPS[I.cpc].want === '3.50 mm²';
+  });
+  K.check('The terminal label turns red just past 70 °C whatever the insulation, never at or below it, and in the fire', () =>
+    INS.every((ins) => !terminalHot(dispT(mkState({ ins, temp: 70 }))) && terminalHot(dispT(mkState({ ins, temp: 75 }))) && terminalHot(dispT(mkState({ ins, fire: true })))));
+  K.check('Past its short-circuit limit the window reads Damaged: PVC just over 160 °C, XLPE and EPR just over 250 °C; PVC’s slide grows steadily from 70 °C and is complete by 130 °C; the chains jiggle faster as it heats; solid is one core, class 2 seven strands, class 5 many finer ones', () => {
+    let rising = true;
+    for (let T = 75; T <= LIM.PVC.run + SLIDE_SPAN; T += 5) if (!(slideOf('PVC', T) > slideOf('PVC', T - 5))) rising = false;
+    return !damagedAt('PVC', 160) && damagedAt('PVC', 165) && !damagedAt('XLPE', 250) && damagedAt('XLPE', 255) && !damagedAt('EPR', 250) && damagedAt('EPR', 255) &&
+      rising && slideOf('PVC', 70) === 0 && slideOf('PVC', 130) === 1 && slideOf('PVC', 160) === 1 && slideOf('PVC', 300) === 1 && jigSpeed(90) > jigSpeed(20) && jigSpeed(250) > jigSpeed(90) &&
+      STRANDS.solid.length === 1 && STRANDS.c2.length === 7 && STRANDS.c5.length > 60 && STRANDS.c5[0][2] < STRANDS.c2[0][2] / 2;
+  });
+  K.check('Each demonstration ends on the state its words describe: the layers all built with armour on; PVC at 90 °C sagging with margin −20 K; XLPE at 250 °C holding, not damaged, margin −160 K; XLPE at 90 °C with the terminal label red; the fire reading Slowed, Heavy and Fails', () => {
+    const a = demoEnd(I.layers), b = demoEnd(I.pvc), c = demoEnd(I.limits), e = demoEnd(I.term), f = demoEnd(I.fire);
+    const mg = (st) => LIM[st.ins].run - dispT(st);
+    return a.build === 4 && a.armour && b.ins === 'PVC' && b.temp === 90 && slideOf(b.ins, dispT(b)) > 0.3 && mg(b) === -20 &&
+      c.ins === 'XLPE' && c.temp === 250 && slideOf(c.ins, dispT(c)) === 0 && !damagedAt(c.ins, dispT(c)) && mg(c) === -160 &&
+      e.ins === 'XLPE' && e.temp === 90 && terminalHot(dispT(e)) && !damagedAt(e.ins, dispT(e)) &&
+      f.fire && f.fireA === 1 && f.ins === 'XLPE' && f.sheath === 'PVC' && !f.mica && flameOf() === 'Slowed' && smokeOf(f) === 'Heavy' && circuitOf(f) === 'Fails';
+  });
+  K.check('Each puzzle opens unanswered with its controls held back, on the setting its question names', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      return DO.every((i) => S[i].res === null && S[i].pick === null && CK.every((k) => !live(i, k))) &&
+        live(I.layers, 'cond') && live(I.pvc, 'temp') && live(I.fire, 'fire') && live(I.fire, 'mica') &&
+        S[I.which].temp === 60 && S[I.weeks].temp === 85 && S[I.weeks].ins === 'PVC' && S[I.pump].fire && S[I.room].ins === 'XLPE' && S[I.cpc].temp === 20;
+    } finally { S = keep; }
+  });
+
+  K.ready();
+</script>

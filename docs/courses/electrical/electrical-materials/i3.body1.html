@@ -1,0 +1,751 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  svg.pic { display: block; width: 100%; height: auto; max-width: 26rem; margin-inline: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .ctl { max-width: 26rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 8rem; min-height: 44px; }
+  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }
+  .tools:not([hidden]) { animation: screen-in .35s ease-out both; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  .pz .nav { flex-wrap: nowrap; }
+  .nav .k-btn { flex: 0 1 9rem; min-width: 0; }
+  .nav .k-btn:last-child { margin-left: auto; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing .tools { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, .tools:not([hidden]) { animation: none; } }
+
+  /* The scale, the strength bar and the stacks. */
+  svg .tube { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  svg .tfill { fill: var(--k-accent2); }
+  svg .tk { stroke: var(--k-strong); stroke-width: 1.3; }
+  svg .lim { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  svg .ptr { fill: var(--k-accent2); }
+  svg .brk { stroke: var(--k-muted); stroke-width: 1.3; }
+  svg .brk.over { stroke: var(--k-warn); }
+  svg .barbg { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  svg .barf { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
+  svg .eol { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 6 4; }
+  svg .eol.hit { stroke: var(--k-warn); }
+  svg .inc { stroke: var(--k-accent); stroke-width: 1.8; stroke-dasharray: 2 3; }
+  svg .elec { fill: var(--k-strong); }
+  svg .ins { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .gas { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.2; }
+  svg .spark { fill: none; stroke: var(--k-warn); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  svg .sRoom { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }
+  svg .sRise { fill: var(--k-fill3); stroke: var(--k-strong); stroke-width: 1; }
+  svg .sHs { fill: var(--k-fill2); stroke: var(--k-strong); stroke-width: 1; }
+  /* The life line. */
+  svg .grid { stroke: var(--k-line); stroke-width: 1; }
+  svg .ax { stroke: var(--k-strong); stroke-width: 1.3; }
+  svg .limv { stroke: var(--k-muted); stroke-width: 1.3; stroke-dasharray: 3 3; }
+  svg .lifes { stroke: var(--k-accent2); stroke-width: 2.6; stroke-linecap: round; }
+  svg .lifed { stroke: var(--k-accent2); stroke-width: 2.6; stroke-dasharray: 7 5; }
+  svg .stepc { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 1.5; }
+  svg .dot { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  svg .dot.off { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2; }
+  svg .t12 { font: 400 12px var(--k-font); fill: var(--k-ink); }
+  svg .tb12 { font: 700 12px var(--k-font); fill: var(--k-ink); }
+  svg .tb13 { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  svg .km { font: 400 12px var(--k-font); fill: var(--k-muted); }
+  svg .tw12 { font: 700 12px var(--k-font); fill: var(--k-warn); }
+  svg .tm12 { font: 600 12px var(--k-font); fill: var(--k-accent); }
+  svg .acc { fill: var(--k-accent2); }
+  svg .mut { fill: var(--k-muted); }
+</style>
+
+<p class="lead">A winding’s hot spot on a temperature scale, its insulation’s strength falling with running hours, and its life on a log scale, with an example 20,000 hours of life at the class limit.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="board">
+      <figure class="pane" id="pane">
+        <svg class="pic" id="clk" viewBox="0 0 340 308" width="100%" role="img" aria-label=""><g id="cg"></g></svg>
+        <div class="k-controls ctl" id="ctl1">
+          <div id="c-cls"></div>
+          <div id="c-hot"></div>
+          <div id="c-hours"></div>
+          <div class="row tools" id="c-run"></div>
+          <div id="c-vd"></div>
+        </div>
+        <svg class="pic" id="lp" viewBox="0 0 340 250" width="100%" role="img" aria-label=""><g id="lg"></g></svg>
+        <div class="k-controls ctl" id="ctl2">
+          <div id="c-ks"></div>
+          <div class="row tools" id="c-bat"></div>
+        </div>
+      </figure>
+      <div class="side">
+        <div class="k-readouts" id="outs"></div>
+        <p class="say" id="say"></p>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption" id="cap">A sketch of the halving rule, with an example 20,000 hours of life at the class limit.</p>
+
+<script>
+  // ---------- the rule ----------
+  const CLS = ['B', 'F', 'H'];
+  const LIM = { B: 130, F: 155, H: 180 };             // each class's limit, °C
+  const RISE = { B: 80, F: 105, H: 125 };             // the rise the load may add, K (textbook values)
+  const HS = { B: 10, F: 10, H: 15 };                 // the margin for the hot spot, K (textbook values)
+  const ROOM = 40;                                    // the room a motor's rating assumes, °C
+  const LIFE0 = 20000;                                // life at the class limit, chosen for the picture, hours
+  const EOLP = 50, INC = 70;                          // end of life and the inception line, % of new strength
+  const HMAX = 200000;
+  const lifeOf = (T, L, ks) => Math.pow(2, (L - T) / ks);        // life ÷ the class life
+  const eolOf = (T, L, ks) => LIFE0 * lifeOf(T, L, ks);          // hours to half strength
+  const strengthOf = (h, eol) => Math.max(EOLP, 100 - 50 * h / eol);
+  const dashedAt = (T, L) => T < L;                                // the cooler side is not promised
+  const sparkingAt = (h, eol) => strengthOf(h, eol) < INC - 1e-9;
+  const FOCUS = 'https://www.focusensing.com/motor-insulation-class-b-f-and-h-temperature-limits-and-ptc-rating_n204';
+  const EC = 'https://www.electronics-cooling.com/2017/08/10c-increase-temperature-really-reduce-life-electronics-half';
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const nbsp = (s) => String(s).replace(/(\d) (?=(?:K|°C|hours|h|%)(?![A-Za-z]))/g, '$1' + NB);
+  const plain = (s) => clean(s).replace(/\[\[([^\]]+)\]\]/g, '$1');
+  const fmtL = (v) => K.fmt(v, { decimals: 2 });
+  const fmtH = (v) => K.fmt(Number(v.toPrecision(3)), { decimals: 0 });
+  const fmtHr = (v) => K.fmt(Math.round(v / 1000) * 1000, { decimals: 0 });
+
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  let CLK = 0, FAST = false;
+  const instant = () => REDUCE || FAST || testing();
+  const SPARK = { t: 0, left: 0 }, SPARK_RUN = 1.2;
+
+  function mkState(base) {
+    const s = Object.assign({ cls: 'F', hot: 130, hours: 0, vd: false, ks: 10,
+      res: null, pick: null, tries: 0, why: false, fbText: '', shown: false, seq: null, seqT0: 0, tw: [] }, base || {});
+    s.limV = LIM[s.cls]; s.voidA = s.vd ? 1 : 0;
+    return s;
+  }
+  const eolNow = (st) => eolOf(st.hot, LIM[st.cls], st.ks);
+  const sparkingOf = (st) => !!st.vd && sparkingAt(st.hours, eolNow(st));
+
+  // ---------- actions a screen plays ----------
+  const tween = (k, to, dur, delay) => (s) => { s.tw = s.tw.filter((w) => w.k !== k); s.tw.push({ k, from: s[k], to, dur, t0: CLK + (delay || 0) }); };
+  const setK = (k, v) => (s) => { s[k] = v; };
+  const setAll = (o) => (s) => { Object.assign(s, o); };
+  const clsTo = (c, dur) => (s) => { s.cls = c; tween('limV', LIM[c], dur)(s); };
+  const voidTo = (on, dur) => (s) => { s.vd = on; tween('voidA', on ? 1 : 0, dur)(s); };
+  function runHours(st) {
+    const target = Math.min(HMAX, Math.ceil(eolNow(st) / 1000 - 1e-9) * 1000);
+    if (st.hours >= target - 1) st.hours = 0;
+    tween('hours', target, 3.4)(st);
+  }
+
+  // ---------- the lesson: SHOW screens demonstrate, DO screens are puzzles ----------
+  const STEPS = [
+    { name: 'Still there?', kind: 'typed', field: 'bat', unit: '%', dec: 0, want: '25%', base: {}, ctl: ['hot', 'ks', 'bat'],
+      task: `Think back to batteries. Say a battery's life halves for every 8 °C hotter. It runs 16 °C hotter than its rated temperature. What percentage of its rated life does it get?`,
+      answer: 25,
+      slips: [{ value: 50, hint: `That is one step. 16 °C is two steps of 8 °C.` }, { value: 400, hint: `Hotter means shorter. Halve, don't double.` }],
+      hint: `16 ÷ 8 = 2 steps, so halve twice.`,
+      why: `16 ÷ 8 = 2 steps. Half of a half is a quarter, 25%. Insulation ages by the same kind of rule.`, right: 'Still there.' },
+    { name: 'Ageing, hour by hour', show: true, bar: true, base: { hot: 155 }, ctl: ['hours', 'run', 'hot'],
+      demo: [[0.5, tween('hours', 20000, 3.2)]], end: setK('hours', 20000),
+      text: `Insulation does not suddenly fail at its class limit. Heat ages it slowly, every hour it runs. Heat breaks its long molecules, and it turns brittle. The bar shows its dielectric strength, 100% when new. Run the hours forward, and the bar falls. Its life ends when it can no longer be trusted to hold its working voltage. The picture marks that point at half its new strength. Run hotter, and the bar reaches that line sooner.`,
+      read: `As the hours run, the strength bar falls from 100% towards the half-strength line. At 155 °C on class F it reaches the line at 20,000 hours. A hotter hot spot reaches it sooner.` },
+    { name: 'One hot hour', kind: 'pick', bar: true, base: { cls: 'B', hot: 130 }, ctl: ['hot', 'hours', 'run'],
+      task: `A class B winding's hot spot touched 135 °C for one hour. What did that hour do to its insulation?`,
+      opts: [`Aged it faster than usual, for that hour`, `Failed it, because it passed 130 °C`, `Nothing, because heat only harms it above 180 °C`],
+      want: `Aged it faster than usual, for that hour`,
+      hint: `130 °C is not a cliff. Passing it speeds the ageing, and one hour adds very little.`,
+      hints: { 'Failed it, because it passed 130 °C': `130 °C is not a cliff. Passing it speeds the ageing, and one hour adds very little.`, 'Nothing, because heat only harms it above 180 °C': `Heat ages insulation at any working temperature. Hotter just ages it faster.` },
+      why: `Ageing is slow chemistry that runs all the time. An hour at 135 °C uses up more life than an hour at 130 °C. But one hour is a tiny share of the whole. The bar barely moves.` },
+    { name: 'The thermal classes', show: true, base: {}, ctl: ['cls', 'hot'],
+      demo: [[0.3, clsTo('B', 0.8)], [1.5, clsTo('H', 0.8)], [2.7, clsTo('F', 0.8)]], end: setAll({ cls: 'F', limV: 155 }),
+      text: `Each [[thermal class]] is the hottest its insulation may reach: 130 °C for class B, 155 °C for class F and 180 °C for class H.[^1] The stack under each letter shows how a motor's limit is built. It starts from a 40 °C room. Then comes the rise the load may add. Last comes a margin for the [[hot spot]], the hottest point deep in the winding. Class F is 40 + 105 + 10. The class is a ceiling, not the temperature the motor runs at.` },
+    { name: 'Under the ceiling', kind: 'pick', base: { hot: 120 }, hide: ['margin'], ctl: ['cls', 'hot'],
+      task: `A class F motor's winding hot spot reads 120 °C at full load. What does that tell you?`,
+      opts: [`It is 35 K under the most its insulation may reach`, `It is past its 105 K rise, so it is overheating`, `It is running 35 K below where class F should run`],
+      want: `It is 35 K under the most its insulation may reach`,
+      hint: `105 K is a rise above a 40 °C room, not a temperature. Add the room and the hot-spot margin.`,
+      hints: { 'It is past its 105 K rise, so it is overheating': `105 K is a rise above a 40 °C room, not a temperature. Add the room and the hot-spot margin.`, 'It is running 35 K below where class F should run': `155 °C is a ceiling, not a target. Running under it is good.` },
+      why: `Class F allows 40 + 105 + 10 = 155 °C at the hot spot. 155 − 120 = 35 K of margin. That margin is life in hand.` },
+    { name: 'Each step halves it', show: true, bar: true, base: { hot: 155, hours: 10000 }, ctl: ['hot', 'hours', 'run'],
+      demo: [[0.5, tween('hot', 165, 2.6)]], end: setK('hot', 165),
+      text: `Drag the hot spot up past 155 °C. On the rule, each 10 K hotter halves the life. A 10 K step is a 10 °C difference. The life line uses a log scale. That gives each halving the same height. So the rule draws a straight line. Life ÷ class life = 2 to the power of (class limit − hot spot) ÷ 10. At 165 °C on class F that is a half.`,
+      read: `On class F, the life line halves at each 10 K step hotter. At 165 °C the life is half the class life.` },
+    { name: 'Two steps hotter', kind: 'typed', field: 'h175', unit: 'hours', dec: 0, want: '5,000 hours', bar: true, base: { hot: 155 }, ctl: ['hot', 'hours', 'run'],
+      task: `The picture gives class F insulation 20,000 hours at 155 °C. On the 10 K rule, how many hours does it get at 175 °C?`,
+      answer: 5000,
+      slips: [{ value: 10000, hint: `That is one step. 175 °C is two steps of 10 K above 155 °C.` }, { value: 40000, hint: `Hotter means shorter. Halve the hours, don't double them.` }],
+      hint: `Two steps hotter, so halve 20,000 twice.`,
+      why: `175 − 155 = 20 K, which is two steps. 20,000 ÷ 2 ÷ 2 = 5,000 hours.` },
+    { name: 'One kind of chemistry', show: true, base: { hot: 165 }, ctl: ['ks', 'bat'],
+      demo: [[0.6, tween('ks', 8, 2.2)]], end: setK('ks', 8),
+      text: `Ageing is slow chemistry. Chemistry speeds up with heat. How strongly depends on the reaction. For one kind of failure, over about 75 to 125 °C, 10 °C more roughly doubles the rate.[^2] Windings run hotter than that. Insulation takes the same step, as an average over many samples. Twice the rate uses the life up in half the time. So the 10 K step belongs to one chemistry. Tap 8 K, battery, to try the step from the first puzzle. The line keeps its shape. Only its slope changes.`,
+      read: `With the step at 8 K the life line is steeper. At 165 °C on class F the life falls from 0.50 to 0.42 of the class life.` },
+    { name: 'Built cooler', kind: 'typed', field: 'x130', unit: 'times', dec: 1, want: '5.7 times', base: { hot: 130 }, hide: ['life'], ctl: ['cls', 'hot', 'ks', 'bat'],
+      task: `A class F motor is built so its hot spot reaches only class B's 130 °C. On the 10 K rule, how many times its class life does it get? Give it to one decimal place.`,
+      answer: 5.7,
+      slips: [{ value: 2.5, hint: `That is the number of steps. Life doubles at each one.` }, { value: 25, hint: `25 K is the margin. Divide by 10 for the steps first.` }, { value: 5, hint: `2.5 steps is not 2.5 × 2. Work out 2 to the power 2.5.` }],
+      hint: `155 − 130 = 25 K, which is 2.5 steps. Work out 2 to the power 2.5.`,
+      why: `The margin is 25 K, so 2.5 steps. 2 to the power 2.5 = 5.66, which is 5.7 to one place. On the rule it lasts 5.7 times its class life.` },
+    { name: 'Argued over', show: true, base: { hot: 155 }, ctl: ['hot', 'cls'],
+      demo: [[0.5, tween('hot', 145, 2.6)]], end: setK('hot', 145),
+      text: `The rule is argued over. It is often taught as a law. But it holds only for one kind of failure, at its own temperatures. And that failure must be what ends the life.[^3] Cool a winding, and another kind of ageing may take over. Damp, vibration or the bearings may end it first. So the cooler side of the line is dashed.`,
+      read: `Below the class limit the life line is dashed. At 145 °C the formula gives 2 times the class life, but that gain is not promised.` },
+    { name: 'A better fan', kind: 'pick', base: { hot: 145 }, ctl: ['hot', 'cls'],
+      task: `A better fan takes 10 K off a motor's hot spot. Two years later the motor fails on a worn bearing. Does that prove the 10 K rule wrong?`,
+      opts: [`No. The rule covers one kind of insulation ageing, and something else ended the life.`, `Yes. Cooling it 10 K should have doubled its life.`, `Yes. A cooler motor should never fail early.`],
+      want: `No. The rule covers one kind of insulation ageing, and something else ended the life.`,
+      hint: `The rule is about the insulation's ageing. It promises nothing about the bearings.`,
+      hints: { 'Yes. Cooling it 10 K should have doubled its life.': `The rule is about the insulation's ageing. It promises nothing about the bearings.`, 'Yes. A cooler motor should never fail early.': `Cooling slows one kind of ageing. Damp, vibration and bearings can still end a motor's life.` },
+      why: `The rule fits one kind of failure. It holds only when that failure is what ends the life. Here a bearing ended it first. The insulation's extra life was never used.` },
+    { name: 'Partial discharge', show: true, bar: true, base: { hot: 155 }, ctl: ['vd', 'hours', 'run'],
+      demo: [[0.4, voidTo(true, 0.6)], [1.0, tween('hours', 14000, 2.4)]], end: setAll({ vd: true, voidA: 1, hours: 14000 }),
+      text: `Tap Void. A small gas-filled gap now sits inside the insulation. A void can spark across without bridging the whole thickness. That spark is a [[partial discharge]]. Each spark eats at the void's walls. So the damage spreads. Partial discharge is a warning sign. It matters most at high voltage and on motors fed by drives. In the sketch, sparks start once the strength falls below the inception line.`,
+      read: `With a void in the insulation, sparks flicker inside it once the strength bar falls below the inception line, drawn at 70%. At 155 °C on class F that comes at 12,000 hours.` },
+    { name: 'Mixed: class H', kind: 'typed', field: 'h160', unit: 'times', dec: 0, want: '4 times', base: { cls: 'H', hot: 180 }, hide: ['life'], ctl: ['cls', 'hot'],
+      task: `A class H winding's hot spot runs at 160 °C. On the 10 K rule, how many times its class life does it get?`,
+      answer: 4,
+      slips: [{ value: 2, hint: `That is one step. 180 − 160 = 20 K, two steps.` }, { value: 0.25, hint: `It runs under its limit, so it lasts longer, not shorter.` }],
+      hint: `Class H allows 180 °C. Count the 10 K steps under it.`,
+      why: `180 − 160 = 20 K, two steps under. 2 × 2 = 4 times the class life, on the rule.` },
+    { name: 'Mixed: class B', kind: 'typed', field: 'b160', unit: '%', dec: 1, want: '12.5%', base: { cls: 'B', hot: 130 }, ctl: ['cls', 'hot'],
+      task: `A class B winding's hot spot runs at 160 °C. On the 10 K rule, what percentage of its class life does it get? Give it to one decimal place.`,
+      answer: 12.5,
+      slips: [{ value: 25, hint: `That is two steps. 160 − 130 = 30 K, three steps.` }, { value: 800, hint: `It runs over its limit, so it lasts less, not more.` }, { value: 50, hint: `That is one step. Count the 10 K steps over 130 °C.` }],
+      hint: `Class B allows 130 °C. 30 K over is three steps, so halve three times.`,
+      why: `160 − 130 = 30 K, three steps over. Half of a half of a half is an eighth, 12.5%.` },
+  ];
+  STEPS.forEach((d) => {
+    if (!d.show) d.read = d.task;
+    else if (/\[\[/.test(d.text) && !d.read) d.read = plain(d.text);
+  });
+  const I = { recall: 0, age: 1, hour: 2, classes: 3, f120: 4, halves: 5, h175: 6, chem: 7, x130: 8, argued: 9, fan: 10, pd: 11, h160: 12, b160: 13 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const FINISH = 'On the rule, each 10 K hotter halves insulation life. Margin under the class ceiling buys life. Read it as a comparison, not a forecast.';
+
+  function fresh(i) { return mkState(STEPS[i].base); }
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false, queued = false;
+  // The controls a screen lets Dan use: a SHOW screen's, and a puzzle's once it is answered.
+  function live(i, k) {
+    if (finished) return false;
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return false;
+    return d.ctl.indexOf(k) >= 0;
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r: r2(r) });
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });
+  const poly = (g, pts, cls) => add(g, 'polyline', { class: cls, points: pts.map((p) => r2(p[0]) + ',' + r2(p[1])).join(' ') });
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const tri = (g, pts, cls) => add(g, 'path', { class: cls, d: 'M' + pts.map((p) => r2(p[0]) + ' ' + r2(p[1])).join(' L') + ' Z' });
+  const clkSvg = el('clk'), cg = el('cg'), lpSvg = el('lp'), lg = el('lg');
+
+  // ---------- the scale, the strength bar and the stacks ----------
+  // 1.6 drawing units to the degree (100 to 200 °C) and to the percent (0 to 100%).
+  const T2Y = (T) => 194 - 1.6 * (T - 100);
+  const S2Y = (s) => 194 - 1.6 * s;
+  const SPARKS = [[[276, 166], [279, 170], [282, 165], [285, 169]], [[284, 164], [287, 168], [290, 163]], [[280, 171], [283, 167], [287, 172], [291, 168]]];
+  function paintClock(st) {
+    const g = cg;
+    g.textContent = '';
+    const Le = LIM[st.cls], hot = st.hot, hy = T2Y(hot), Ly = T2Y(st.limV), m = Le - hot;
+    const e = eolNow(st), s = strengthOf(st.hours, e), reached = s <= EOLP + 1e-9, sp = sparkingOf(st);
+    // the temperature scale, with the three class limits
+    text(g, 64, 20, 'Hot spot, °C', 'tb12');
+    [100, 200].forEach((T) => { line(g, 53, T2Y(T), 58, T2Y(T), 'tk'); text(g, 50, T2Y(T) + 4, String(T), 'km', 'end'); });
+    CLS.forEach((c) => {
+      const y = T2Y(LIM[c]), on = c === st.cls;
+      line(g, 53, y, 58, y, 'tk');
+      text(g, 50, y + 4, String(LIM[c]), on ? 'tb12' : 'km', 'end');
+      text(g, 16, y + 5, c, on ? 'tb13 acc' : 'tb13 mut');
+    });
+    rect(g, 58, 34, 12, 160, 'tube', 5);
+    if (hot > 100.2) rect(g, 58, hy, 12, 194 - hy, 'tfill', 0);
+    line(g, 54, Ly, 78, Ly, 'lim');
+    tri(g, [[71, hy], [79, hy - 5], [79, hy + 5]], 'ptr');
+    const gap = Math.abs(hy - Ly);
+    if (gap >= 6) {
+      const bc = m < 0 ? 'brk over' : 'brk';
+      line(g, 85, Ly, 85, hy, bc); line(g, 82, Ly, 88, Ly, bc); line(g, 82, hy, 88, hy, bc);
+    }
+    const yl = Ly + 4;
+    let yh = hy + 4;
+    if (Math.abs(yh - yl) < 15) yh = yl + (hy <= Ly ? -15 : 15);
+    text(g, 93, yl, st.cls + ' limit', 'tb12 acc', 'start');
+    text(g, 93, yh, Math.round(hot) + NB + '°C', 'tb12', 'start');
+    if (gap >= 34) text(g, 93, (Ly + hy) / 2 + 4, m < 0 ? 'Over the limit' : 'Margin', m < 0 ? 'tw12' : 'km', 'start');
+
+    // the strength bar: it falls in a straight line with the hours and stops at half
+    text(g, 228, 20, 'Dielectric strength', 'tb12');
+    rect(g, 208, 34, 40, 160, 'barbg', 3);
+    rect(g, 208, S2Y(s), 40, 194 - S2Y(s), 'barf', 0);
+    const lines = [S2Y(EOLP)].concat(st.voidA > 0.01 ? [S2Y(INC)] : []);
+    let ly = S2Y(s) + 16;
+    for (let pass = 0; pass < 2; pass++) lines.forEach((L) => { if (ly - 12 < L + 1.5 && ly + 3 > L - 1.5) ly = L + 15; });
+    text(g, 228, Math.min(ly, 190), Math.round(s) + '%', 'tb12');
+    line(g, 202, S2Y(EOLP), 254, S2Y(EOLP), reached ? 'eol hit' : 'eol');
+    text(g, 258, S2Y(EOLP) + 4, 'End of life', reached ? 'tw12' : 'km', 'start');
+    if (reached) text(g, 258, S2Y(EOLP) + 18, 'at ' + fmtH(e) + NB + 'h', 'tw12', 'start');
+    text(g, 228, 212, st.hours < 500 ? 'New' : 'At ' + fmtHr(st.hours) + NB + 'h', 't12');
+    // the void: a gas-filled gap in a slab, and the line where it starts to spark
+    if (st.voidA > 0.01) {
+      const vg = add(g, 'g', st.voidA < 0.99 ? { opacity: r2(st.voidA) } : {});
+      line(vg, 202, S2Y(INC), 254, S2Y(INC), 'inc');
+      text(vg, 258, S2Y(INC) + 4, 'Inception', 'tm12', 'start');
+      rect(vg, 262, 146, 72, 5, 'elec', 1);
+      rect(vg, 262, 151, 72, 34, 'ins', 0);
+      rect(vg, 262, 185, 72, 5, 'elec', 1);
+      add(vg, 'ellipse', { class: 'gas', cx: 284, cy: 168, rx: 12, ry: 6 });
+      text(vg, 302, 172, 'Void', 't12', 'start');
+      if (sp) {
+        const flick = !instant() && SPARK.left > 0;
+        SPARKS.forEach((pts, k) => { if (!flick || (Math.floor(SPARK.t * 10) + k) % 3 !== 0) poly(vg, pts, 'spark'); });
+        text(vg, 298, 206, 'Partial', 'tw12');
+        text(vg, 298, 220, 'discharge', 'tw12');
+      }
+    }
+
+    // how each limit is built: a 40 °C room, the load's rise and a hot-spot margin
+    rect(g, 28, 231, 10, 10, 'sRoom', 1); text(g, 42, 240, 'Room', 'km', 'start');
+    rect(g, 100, 231, 10, 10, 'sRise', 1); text(g, 114, 240, 'Rise', 'km', 'start');
+    rect(g, 170, 231, 10, 10, 'sHs', 1); text(g, 184, 240, 'Hot-spot margin', 'km', 'start');
+    CLS.forEach((c, k) => {
+      const y0 = 250 + 20 * k, on = c === st.cls, w1 = ROOM * 0.8, w2 = RISE[c] * 0.8, w3 = HS[c] * 0.8;
+      text(g, 14, y0 + 11, c, on ? 'tb13 acc' : 'tb13 mut');
+      rect(g, 28, y0, w1, 12, 'sRoom', 0);
+      rect(g, 28 + w1, y0, w2, 12, 'sRise', 0);
+      rect(g, 28 + w1 + w2, y0, w3, 12, 'sHs', 0);
+      text(g, 184, y0 + 10, ROOM + ' + ' + RISE[c] + ' + ' + HS[c] + ' = ' + LIM[c] + NB + '°C', on ? 'tb12' : 'km', 'start');
+    });
+
+    const where = Math.abs(m) < 0.5 ? 'on' : m > 0 ? 'under' : 'over';
+    clkSvg.setAttribute('aria-label', 'A temperature scale from 100 to 200 °C marks class B at 130 °C, class F at 155 °C and class H at 180 °C. The class ' + st.cls +
+      ' limit is drawn bold, and the hot spot sits at ' + Math.round(hot) + ' °C, ' + where + ' it. Beside it, the dielectric strength bar ' +
+      (reached ? 'has fallen to half, its end of life, at ' + fmtH(e) + ' hours.' : 'stands at ' + Math.round(s) + '% after ' + fmtHr(st.hours) + ' hours, above the half-strength end of life line.') +
+      (st.vd ? ' A gas-filled void sits in a slab beside it, ' + (sp ? 'with sparks in it.' : 'quiet so far.') : '') +
+      ' Below, three stacks build each limit from a 40 °C room, the load’s rise and a hot-spot margin.');
+  }
+
+  // ---------- the life line, on a log scale ----------
+  const PX = (T) => 56 + 2.7 * (T - 100);
+  const PY = (v) => 180 - 40 * (Math.log10(v) + 2);
+  function paintPlot(st) {
+    const g = lg;
+    g.textContent = '';
+    const L = st.limV, ks = st.ks, lf = (T) => Math.pow(2, (L - T) / ks);
+    text(g, 56, 12, 'Life, times the class life, log scale', 'tb12', 'start');
+    [[100, '100'], [10, '10'], [1, '1'], [0.1, '0.1'], [0.01, '0.01']].forEach((t) => { line(g, 56, PY(t[0]), 326, PY(t[0]), 'grid'); text(g, 50, PY(t[0]) + 4, t[1], 'km', 'end'); });
+    line(g, 56, 20, 56, 180, 'ax'); line(g, 56, 180, 326, 180, 'ax');
+    for (let T = 100; T <= 200; T += 20) { line(g, PX(T), 180, PX(T), 184, 'ax'); text(g, PX(T), 197, String(T), 'km'); }
+    text(g, 191, 212, 'Hot spot, °C', 'km');
+    line(g, PX(L), 20, PX(L), 180, 'limv');
+    text(g, PX(L) + 5, 37, st.cls + ' limit', 'tb12 acc', 'start');
+    // solid at the limit and hotter, dashed on the cooler side; kept inside 0.01 to 100
+    const span = ks * Math.log2(100), lo = Math.max(100, L - span), hi = Math.min(200, L + span);
+    if (lo < L - 0.01) line(g, PX(lo), PY(lf(lo)), PX(L), PY(1), 'lifed');
+    if (hi > L + 0.01) line(g, PX(L), PY(1), PX(hi), PY(lf(hi)), 'lifes');
+    for (let k = -14; k <= 14; k++) { const T = L + k * ks; if (T >= lo - 1e-9 && T <= hi + 1e-9) circle(g, PX(T), PY(Math.pow(2, -k)), 2.6, 'stepc'); }
+    const v = lf(st.hot), off = v > 100 || v < 0.01;
+    circle(g, PX(st.hot), PY(K.clamp(v, 0.01, 100)), 5.5, off ? 'dot off' : 'dot');
+    // the key
+    line(g, 10, 222, 28, 222, 'lifes'); text(g, 34, 226, 'At the limit and hotter', 'km', 'start');
+    circle(g, 196, 222, 5, 'dot'); text(g, 206, 226, 'Hot spot', 'km', 'start');
+    line(g, 10, 238, 28, 238, 'lifed'); text(g, 34, 242, 'Cooler: not promised', 'km', 'start');
+    circle(g, 196, 238, 2.6, 'stepc'); text(g, 206, 242, 'Each step halves it', 'km', 'start');
+    lpSvg.setAttribute('aria-label', 'A log-scale plot of life, times the class life, against hot-spot temperature. The line passes 1 at the class ' + st.cls + ' limit of ' + LIM[st.cls] +
+      ' °C and halves with each ' + Math.round(ks) + ' K step hotter. It is solid at the limit and hotter, and dashed on the cooler side. The dot marks the hot spot at ' + Math.round(st.hot) + ' °C' +
+      (off ? ', off the scale.' : '.'));
+  }
+  function paint(st) { paintClock(st); paintPlot(st); }
+
+  // ---------- words ----------
+  const article = (n) => (n === 8 || n === 11 ? 'an ' : 'a ');
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return '';
+    const L = LIM[st.cls], h = Math.round(st.hot), m = L - st.hot, lf = lifeOf(st.hot, L, st.ks), e = LIFE0 * lf, s = strengthOf(st.hours, e);
+    const ks = Math.round(st.ks), mm = K.fmt(Math.abs(m), { decimals: 0 });
+    let a;
+    if (Math.abs(m) < 0.5) a = 'at ' + h + NB + '°C the hot spot sits on the class ' + st.cls + ' limit, so the rule gives exactly the class life.';
+    else if (m < 0) a = 'at ' + h + NB + '°C the hot spot is ' + mm + NB + 'K over the class ' + st.cls + ' limit, so the rule gives ' + fmtL(lf) + ' times the class life.';
+    else a = 'at ' + h + NB + '°C the hot spot is ' + mm + NB + 'K under the class ' + st.cls + ' limit. The rule gives ' + fmtL(lf) + ' times the class life, but that gain is not promised.';
+    a = ks === 10 ? 'A' + a.slice(1) : 'With ' + article(ks) + ks + NB + 'K step, ' + a;
+    const parts = [a];
+    if (d.bar || st.hours >= 500) {
+      if (st.hours < 500) parts.push(e > HMAX ? 'New insulation starts at full strength. Here it would run past 200,000' + NB + 'h before reaching half strength.'
+        : 'New insulation starts at full strength. Here it reaches half strength, its end of life, at ' + fmtH(e) + NB + 'h.');
+      else if (s > EOLP + 1e-9) parts.push('After ' + fmtHr(st.hours) + NB + 'h its strength has fallen to ' + Math.round(s) + '%. It reaches end of life at ' + (e > HMAX ? 'over 200,000' : fmtH(e)) + NB + 'h.');
+      else parts.push('Its strength fell to half, its end of life, at ' + fmtH(e) + NB + 'h.');
+    }
+    if (st.vd) parts.push(sparkingOf(st) ? 'Its strength is below the inception line, so sparks flicker in the void.' : 'The void stays quiet until the strength falls to the inception line.');
+    return parts.join(' ');
+  }
+  function richInto(node, s) {
+    node.textContent = '';
+    clean(nbsp(s)).split(/(\[\[[^\]]+\]\])/).forEach((p) => {
+      const mt = /^\[\[(.+)\]\]$/.exec(p);
+      if (mt) node.appendChild(K.el('span', { class: 'term' }, mt[1]));
+      else if (p) node.appendChild(document.createTextNode(p));
+    });
+  }
+
+  // ---------- what a screen plays: timed actions and smooth moves ----------
+  const busy = (st) => !!st.seq || st.tw.length > 0;
+  function runTw(st, all) {
+    if (!st.tw.length) return false;
+    st.tw = st.tw.filter((w) => {
+      const p = all || instant() ? 1 : K.clamp((CLK - w.t0) / w.dur, 0, 1);
+      st[w.k] = p >= 1 ? w.to : K.lerp(w.from, w.to, K.ease(p));
+      return p < 1;
+    });
+    return true;
+  }
+  function runSeq(st, all) {
+    if (!st.seq) return false;
+    let did = false;
+    while (st.seq && st.seq.length && (all || instant() || CLK - st.seqT0 >= st.seq[0][0])) { st.seq.shift()[1](st); did = true; }
+    if (st.seq && !st.seq.length) st.seq = null;
+    return did;
+  }
+  function startSeq(st, list) {
+    st.seq = list && list.length ? list.slice() : null;
+    st.seqT0 = CLK;
+    if (instant()) { runSeq(st, true); runTw(st, true); } else runSeq(st, false);
+  }
+  // Dan takes over: anything still playing jumps to its end, and his move starts from there.
+  function takeOver(i) {
+    const st = S[i];
+    FAST = true;
+    try { runSeq(st, true); runTw(st, true); } finally { FAST = false; }
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const idx = (v) => K.clamp(Math.round(v) || 0, 0, STEPS.length - 1);
+  const at = () => idx(stepper.get());
+  const CTL = {
+    cls: K.choice({ id: 'cls', label: 'Class', options: CLS.map((c) => ({ value: c, label: c })), value: 'F', into: '#c-cls' }),
+    hot: K.control({ id: 'hot', label: 'Hot spot', min: 100, max: 200, step: 1, value: 130, fmt: (v) => Math.round(v) + NB + '°C', snap: [155, 165, 175], into: '#c-hot' }),
+    hours: K.control({ id: 'hours', label: 'Running hours', min: 0, max: HMAX, step: 1000, value: 0, fmt: (v) => K.fmt(v, { decimals: 0 }) + NB + 'h', into: '#c-hours' }),
+    vd: K.toggle({ id: 'vd', label: 'Void', value: false, into: '#c-vd' }),
+    ks: K.control({ id: 'ks', label: 'Halving step', min: 6, max: 14, step: 1, value: 10, fmt: (v) => Math.round(v) + NB + 'K', into: '#c-ks' }),
+  };
+  const CK = Object.keys(CTL);
+  const pushed = {};
+  CK.forEach((k) => { pushed[k] = CTL[k].get(); });
+  function ctlVal(st, k) {
+    if (k === 'cls') return st.cls;
+    if (k === 'hot') return K.clamp(Math.round(st.hot), 100, 200);
+    if (k === 'hours') return K.clamp(Math.round(st.hours / 1000) * 1000, 0, HMAX);
+    if (k === 'vd') return !!st.vd;
+    return K.clamp(Math.round(st.ks), 6, 14);
+  }
+  function apply(st, k, v) {
+    if (k === 'cls') clsTo(v, 0.5)(st);
+    else if (k === 'hot') st.hot = +v;
+    else if (k === 'hours') st.hours = +v;
+    else if (k === 'vd') voidTo(!!v, 0.4)(st);
+    else st.ks = +v;
+  }
+  // The page moves the controls itself (silently, so it is not taken for Dan's move).
+  function push() {
+    const st = S[at()];
+    CK.forEach((k) => { const v = ctlVal(st, k); if (CTL[k].get() !== v) CTL[k].set(v, true); pushed[k] = CTL[k].get(); });
+  }
+  K.readout({ id: 'margin', label: 'Margin to the class limit', unit: 'K', decimals: 0, into: '#outs' });
+  K.readout({ id: 'life', label: 'Life, times the class life', unit: '×', decimals: 2, into: '#outs' });
+  el('finish').textContent = FINISH;
+
+  K.button({ label: 'Run the hours', secondary: true, into: '#c-run', press: () => {
+    const i = at(), st = S[i];
+    if (!live(i, 'run')) return;
+    takeOver(i);
+    runHours(st);
+    if (instant()) runTw(st, true);
+    if (st.vd) SPARK.left = SPARK_RUN;
+    K.refresh();
+  } });
+  K.button({ label: '8 K, battery', secondary: true, into: '#c-bat', press: () => {
+    const i = at(), st = S[i];
+    if (!live(i, 'bat')) return;
+    takeOver(i);
+    tween('ks', 8, 0.8)(st);
+    if (instant()) runTw(st, true);
+    K.refresh();
+  } });
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+    K.refresh();
+  } }));
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.dec, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = d.right || 'That’s it.'; }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) st.res = 'empty';
+    else if (st.pick === d.want) st.res = 'right';
+    else st.res = 'wrong';
+    K.refresh();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; K.refresh(); return; }
+    stepper.set(Math.max(0, at() - 1), true);
+    K.refresh();
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+    K.refresh();
+  } });
+
+  // One animation runs the screen: values easing to new settings, and the sparks in the void,
+  // which flicker for a moment and then rest. With reduced motion (and under test) everything
+  // stands at its end.
+  const anim = K.anim({ button: false, label: 'The picture', step: (dt) => {
+    if (finished || instant()) return false;
+    dt = Math.min(dt, 0.1);
+    CLK += dt;
+    const i = at(), st = S[i];
+    const was = sparkingOf(st);
+    const a = runSeq(st, false), b = runTw(st, false);
+    const sp = sparkingOf(st);
+    if (sp && (!was || busy(st))) SPARK.left = Math.max(SPARK.left, SPARK_RUN);
+    let flick = false;
+    if (sp && SPARK.left > 0) { SPARK.t += dt; SPARK.left -= dt; flick = true; }
+    if (a || b) K.refresh();
+    else if (flick) paint(st);
+    return busy(st) || (sp && SPARK.left > 0);
+  } });
+  function kick() {
+    const st = S[at()];
+    if (!instant() && !finished && (busy(st) || (sparkingOf(st) && SPARK.left > 0))) anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+  // The read-through's still of each step: the state its sentence ends on.
+  function demoEnd(i) {
+    const d = STEPS[i], st = fresh(i);
+    FAST = true;
+    try { startSeq(st, d.demo); runSeq(st, true); runTw(st, true); if (d.end) d.end(st); } finally { FAST = false; }
+    return st;
+  }
+  STEPS.forEach((d, i) => {
+    d.still = () => {
+      anim.pause();
+      if (d.show) S[i] = demoEnd(i);
+      else {
+        S[i] = fresh(i);
+        const st = S[i];
+        st.res = 'right'; st.fbText = d.right || 'That’s it.';
+        if (d.kind === 'pick') st.pick = d.want;
+      }
+      SPARK.left = 0;
+      if (at() !== i) stepper.set(i, true);
+      lastStep = i;
+      push();
+      K.refresh();
+    };
+  });
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const i = idx(p.step), st = S[i], d = STEPS[i], L = LIM[st.cls];
+    const hid = (k) => !!(d.hide && d.hide.indexOf(k) >= 0 && st.res !== 'right');
+    return { margin: hid('margin') ? '?' : L - st.hot, life: hid('life') ? '?' : lifeOf(st.hot, L, st.ks) };
+  });
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i], entering = i !== lastStep;
+    if (entering) {
+      lastStep = i; enter('stepbox');
+      if (d.show) { S[i] = fresh(i); startSeq(S[i], d.demo); }
+      SPARK.left = sparkingOf(S[i]) && !instant() ? SPARK_RUN : 0;
+      // The readouts were worked out before this screen set its state: work them out again.
+      if (!queued) { queued = true; Promise.resolve().then(() => { queued = false; K.refresh(); }); }
+    } else {
+      // Only the controls this screen shows move its picture; a hidden one is set back silently.
+      const mv = CK.filter((k) => p[k] !== pushed[k] && live(i, k));
+      if (mv.length) {
+        takeOver(i);
+        mv.forEach((k) => apply(S[i], k, p[k]));
+        if (instant()) { runSeq(S[i], true); runTw(S[i], true); }
+        if (sparkingOf(S[i]) && !instant()) SPARK.left = SPARK_RUN;
+      }
+    }
+    push();
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const st = S[i], right = st.res === 'right';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    richInto(task, d.show ? d.text : d.task);
+    el('outs').hidden = i === I.recall && !right;
+    el('cap').hidden = finished;
+    const shows = {};
+    ['cls', 'hot', 'hours', 'run', 'vd', 'ks', 'bat'].forEach((k) => { shows[k] = live(i, k); el('c-' + k).hidden = !shows[k]; });
+    el('ctl1').hidden = !['cls', 'hot', 'hours', 'run', 'vd'].some((k) => shows[k]);
+    el('ctl2').hidden = !(shows.ks || shows.bat);
+
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, n) => {
+      x.el.hidden = n >= opts.length;
+      if (n >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, nbsp(opts[n])));
+      x.el.setAttribute('aria-pressed', st.pick === opts[n] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((n) => { BOX[n].hidden = +n !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? 'That’s it.' : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = nbsp(f);
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    if (d.show) why.textContent = ''; else richInto(why, d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !right;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    paint(st);
+    kick();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  K.check('A motor insulation class sets the hottest temperature the winding insulation may reach: 130 °C for class B, 155 °C for class F and 180 °C for class H', () =>
+    LIM.B === 130 && LIM.F === 155 && LIM.H === 180, { source: FOCUS });
+  K.check('Each limit is built from a 40 °C room, the load’s rise and a hot-spot margin: 40 + 80 + 10 = 130, 40 + 105 + 10 = 155 and 40 + 125 + 15 = 180', () =>
+    CLS.every((c) => ROOM + RISE[c] + HS[c] === LIM[c]));
+  K.check('Over about 75 to 125 °C an activation energy of 0.8 eV gives an acceleration factor of about 2 for 10 °C, which leads to the “10 °C increase = half life” rule of thumb: on the 10 K step, every 10 K hotter halves the life, at each class from 100 to 190 °C', () => {
+    for (const c of CLS) for (let T = 100; T <= 190; T++) if (!K.near(lifeOf(T + 10, LIM[c], 10) / lifeOf(T, LIM[c], 10), 0.5, 1e-12)) return false;
+    return true;
+  }, { source: EC });
+  K.check('The 10 °C rule is really only valid for a failure mechanism with a specific activation energy and operating temperature, and only if that is the mechanism that leads to failure: so the life line is dashed on the cooler side of every class limit, and solid at the limit and hotter', () =>
+    CLS.every((c) => dashedAt(LIM[c] - 1, LIM[c]) && !dashedAt(LIM[c], LIM[c]) && !dashedAt(LIM[c] + 1, LIM[c])), { source: EC });
+  K.check('Worked by hand: class F at 130 °C is 25 K under, 2.5 steps, so 2 to the power 2.5 = 5.66 times and end of life near 113,000 h; at 165 °C it is 0.50 times, or 0.42 on an 8 K step; at 145 °C it is 2.00 times; class H at 160 °C gets 4 times and class B at 160 °C an eighth', () =>
+    LIM.F - 130 === 25 && K.near(lifeOf(130, 155, 10), Math.pow(2, 2.5), 1e-12) && fmtL(lifeOf(130, 155, 10)) === '5.66' && fmtH(eolOf(130, 155, 10)) === '113,000' &&
+    fmtL(lifeOf(165, 155, 10)) === '0.50' && fmtL(lifeOf(165, 155, 8)) === '0.42' && K.near(lifeOf(145, 155, 10), 2, 1e-12) &&
+    K.near(lifeOf(160, 180, 10), 4, 1e-12) && K.near(lifeOf(160, 130, 10), 0.125, 1e-12));
+  K.check('The strength falls in a straight line and stops at half: class F at 155 °C is at 75% after 10,000 h, reaches 50% at 20,000 h and stays there; each 10 K hotter halves the hours to half strength; a void starts sparking past 12,000 h, at 70%, and 14,000 h leaves 65%', () => {
+    const e = eolOf(155, 155, 10);
+    return e === 20000 && strengthOf(10000, e) === 75 && strengthOf(20000, e) === 50 && strengthOf(40000, e) === 50 &&
+      K.near(strengthOf(5000, e) - strengthOf(0, e), strengthOf(15000, e) - strengthOf(10000, e), 1e-12) &&
+      K.near(eolOf(165, 155, 10) / e, 0.5, 1e-12) && K.near(eolOf(175, 155, 10), 5000, 1e-9) &&
+      !sparkingAt(12000, e) && K.near(strengthOf(12000, e), 70, 1e-9) && sparkingAt(13000, e) && K.near(strengthOf(14000, e), 65, 1e-9);
+  });
+  K.check('Worked by hand: 100 ÷ 2 ÷ 2 = 25% (slips 50 and 400); 20,000 ÷ 2 ÷ 2 = 5,000 hours (slips 10,000 and 40,000); 2 to the power 2.5 = 5.7 times to one place (slips 2.5, 25 and 5); 2 × 2 = 4 times (slips 2 and 0.25); 100 ÷ 2 ÷ 2 ÷ 2 = 12.5% (slips 25, 800 and 50)', () => {
+    const sl = (k) => STEPS[k].slips.map((x) => x.value);
+    const eq = (a, b) => a.length === b.length && a.every((x, j) => K.near(x, b[j], 1e-9));
+    return K.near(STEPS[I.recall].answer, 100 * lifeOf(16, 0, 8), 1e-9) && eq(sl(I.recall), [100 / 2, 100 * 4]) &&
+      K.near(STEPS[I.h175].answer, eolOf(175, 155, 10), 1e-9) && eq(sl(I.h175), [20000 / 2, 20000 * 2]) &&
+      STEPS[I.x130].answer === Math.round(10 * lifeOf(130, 155, 10)) / 10 && eq(sl(I.x130), [25 / 10, 25, 5]) &&
+      K.near(STEPS[I.h160].answer, lifeOf(160, 180, 10), 1e-12) && eq(sl(I.h160), [2, 0.25]) &&
+      K.near(STEPS[I.b160].answer, 100 * lifeOf(160, 130, 10), 1e-9) && eq(sl(I.b160), [25, 800, 50]) &&
+      STEPS[I.x130].want === '5.7 times' && STEPS[I.h175].want === '5,000 hours' && STEPS[I.b160].want === '12.5%';
+  });
+  K.check('Each demonstration ends on the state its words describe: 20,000 h at 155 °C reaches half strength; the classes end back on F; 165 °C gives 0.50; an 8 K step gives 0.42; 145 °C gives 2.00 on the dashed side; the void sparks at 14,000 h with 65% left', () => {
+    const lf = (st) => lifeOf(st.hot, LIM[st.cls], st.ks);
+    const a = demoEnd(I.age), b = demoEnd(I.classes), c = demoEnd(I.halves), d = demoEnd(I.chem), e = demoEnd(I.argued), f = demoEnd(I.pd);
+    return a.hours === 20000 && strengthOf(a.hours, eolNow(a)) === 50 && b.cls === 'F' && b.limV === 155 &&
+      c.hot === 165 && fmtL(lf(c)) === '0.50' && d.ks === 8 && fmtL(lf(d)) === '0.42' && e.hot === 145 && fmtL(lf(e)) === '2.00' && dashedAt(e.hot, LIM[e.cls]) &&
+      f.vd && f.hours === 14000 && sparkingOf(f) && K.near(strengthOf(f.hours, eolNow(f)), 65, 1e-9);
+  });
+  K.check('Each puzzle opens unanswered with its controls held back, and the readout that would give its answer shows “?” until it is right', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      const held = DO.every((i) => S[i].res === null && S[i].pick === null && CK.concat(['run', 'bat']).every((k) => !live(i, k)));
+      const m4 = K.at({ step: I.f120 }), m9 = K.at({ step: I.x130 }), m13 = K.at({ step: I.h160 });
+      S[I.x130].res = 'right';
+      const after = K.at({ step: I.x130 });
+      return held && m4.margin === '?' && m9.life === '?' && m13.life === '?' && m9.margin === 25 && K.near(after.life, Math.pow(2, 2.5), 1e-12) &&
+        S[I.f120].hot === 120 && S[I.h160].cls === 'H' && S[I.b160].cls === 'B' && live(I.age, 'run') && live(I.chem, 'bat') && live(I.pd, 'vd');
+    } finally { S = keep; }
+  });
+
+  K.ready();
+</script>

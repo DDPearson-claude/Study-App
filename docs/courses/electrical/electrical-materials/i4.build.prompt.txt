@@ -1,0 +1,581 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Electrical materials
+Idea: Cables: choosing the conductor, the insulation and the sheath (Choose a cable layer by layer for heat, surroundings and fire, knowing why cross-linked plastic insulation such as XLPE runs hotter than PVC.)
+Kind: structure
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the PVC chains sliding and the insulation sagging in red past 70 °C, while cross-linked XLPE holds its shape to 90 °C and beyond, when you drag the conductor temperature up.
+Title (the app shows it above the frame, so do not repeat it): The cable in the heat
+The rule (the app shows it just above the frame, under "What you're looking at"): Thirteen small screens on one picture, with Back and Continue. Five show an idea and eight ask you to try it. No marks and no timers.
+
+The picture has four parts. On a laptop the cable sits on the left, the rest on the right. On a phone they stack, the cable on top.
+
+The cable. A round cross-section of a single-core cable, drawn large. From the centre out come the conductor, an optional ring of mica tape, the insulation, the sheath and an optional ring of armour wires. Each layer is labelled with its name and its job. Rows of pickers build it. Conductor: Solid, Class 2, Class 5, opening on Class 2. Solid draws one round core. Class 2 draws a few thick strands, and class 5 many fine ones. Insulation: PVC, XLPE, EPR, opening on PVC. Mica tape: a switch, opening off. Sheath: PVC, Halogen-free, opening on PVC. Armour: a switch, opening off. Every row of pickers and readouts wraps onto separate rows on a phone, with no word split.
+
+The chains. A round window magnifies a patch of the insulation. Its molecules are drawn as long wavy chains. For PVC the chains lie side by side, touching but not joined. For XLPE and EPR short bridges, the cross-links, tie each chain to its neighbours. The chains jiggle faster as the temperature rises. Above 70 °C the PVC chains slide past one another. The insulation ring sags towards the conductor and thins on one side, drawn in red. The XLPE and EPR chains jiggle but hold their places up to 250 °C. Past a material's short-circuit limit, the window turns red and reads Damaged. That is 160 °C for PVC and 250 °C for XLPE and EPR.
+
+The temperature. A conductor-temperature slider runs from 20 to 300 °C in steps of 5 °C, opening at 20 °C. Marks on it read 70, 90, 160 and 250 °C. A Fire switch, opening off, puts the cable in a fire. The fire is drawn at 750 °C, about the flame a standard fire test for cable uses. Two readouts sit under the slider. Running limit reads 70 °C for PVC and 90 °C for XLPE and EPR. Margin to the running limit is the running limit − the conductor temperature, in K. It goes negative past the limit. At the opening, PVC at 20 °C, it reads 50 K.
+
+The lug. At the cable's end a crimped lug is bolted to an equipment terminal. A label on the terminal reads 70 °C at the equipment. When the conductor passes 70 °C the label turns red, whatever the insulation.
+
+The fire panel. Three lights in a row: Flame spread, Smoke and acid, Circuit alive. They light only with Fire on. Flame spread reads Slowed for every build, because every build is drawn as flame-retardant cable. Smoke and acid reads Heavy, in red, while any layer is PVC, and Low when none is. Circuit alive reads Fails, in red, without mica tape, and Holds with it. So a halogen-free sheath can change only the second light, and mica tape only the third.
+
+The rule. Each insulation has two limits. Its running limit is the most it may reach in service. Its short-circuit limit is the most it may reach for the few seconds of a fault. PVC's are 70 and 160 °C. XLPE's and EPR's are 90 and 250 °C.[^1] A thermoplastic such as PVC softens under continuous heat, so its limits are lower. A thermosetting plastic such as XLPE keeps its form, so it can run hotter.[^2] The conductor class and the armour change nothing on the temperature. They are chosen for flexing and for strength.
+
+Screen 1, try it, typed, Still there? PVC, class 2, 20 °C. “You size a cpc with S = √(I²t) ÷ k. PVC insulation gives k = 115. XLPE gives k = 143. For the same fault, what fraction of the PVC cpc's area does the XLPE one need? Give it to two decimal places.” A field with no unit. Answer 0.80. Slips: 1.24, “That is 143 ÷ 115. The bigger k gives the smaller area.”; 0.65, “S is divided by k, not by k squared. Just work 115 ÷ 143.” Hint when wrong: “Same I²t, so the area goes as 1 ÷ k. Work 115 ÷ 143.” Why: “√(I²t) is the same for both. So the XLPE area ÷ the PVC area = 115 ÷ 143 = 0.80. XLPE survives a hotter fault, so its cpc can be a fifth smaller.” A right Check says “Still there.” Read: the question. Still: PVC, class 2, 20 °C, Running limit 70 °C, Margin to the running limit 50 K.
+
+Screen 2, show. PVC insulation, class 2, PVC sheath, armour on, 20 °C. The words: “Each layer of a cable has one job. The conductor carries the current. Marine cable uses stranded annealed copper, for flexibility and a small size.[^3] Class 2 has a few thick strands, for fixed runs. Class 5 has many fine ones, to bend and flex. The insulation holds the voltage. The sheath faces the world outside, with its oil, damp, salt and knocks. Armour adds strength.” Read: “The cross-section shows four layers from the centre out. They are a class 2 copper conductor, PVC insulation, a PVC sheath and a ring of steel armour wires. Each is labelled with its job.” Still: as set, Margin to the running limit 50 K.
+
+Screen 3, try it. PVC, 60 °C. “A cable runs warm on a heavy load. Which layer sets the most it may safely reach?” Three choices, in this order: “The conductor, because the copper is what heats up”; “The insulation, because it softens and ages first”; “The sheath, because it is the outside layer”. Right, the second. Hint for the first: “The heat starts in the copper. But copper takes far more heat than the plastic round it.” Hint for the third: “The sheath runs cooler than the core. The plastic touching the hot conductor suffers first.” Why: “The copper shrugs off heat that would ruin any plastic. The insulation touches the hot conductor. Heat softens it and ages it. So the insulation's limit is the cable's limit, just as a thermal class is a winding's.” Read: the question. Still: PVC, 60 °C, Margin to the running limit 10 K.
+
+Screen 4, show. PVC, 20 °C. The words: “PVC is a thermoplastic. It softens and loses its form under continuous heat.[^2] Drag the temperature up on PVC to watch it. One way to picture it: its molecules are long chains. Only weak bonds hold them to each other. Heat makes them jiggle harder. Past 70 °C they slide past one another. The insulation sags towards the conductor and thins. Thinner insulation feels more volts per millimetre.” Read: “At 90 °C on PVC, the chains in the window have slid apart. The insulation has sagged towards the conductor, in red. Margin to the running limit reads −20 K.” Still: PVC, 90 °C, Margin to the running limit −20 K, sagging.
+
+Screen 5, try it. XLPE, 90 °C. “At 90 °C, XLPE keeps its shape where PVC sagged. Why may XLPE run at 90 °C when PVC stops at 70 °C?” Three choices, in this order: “It has a higher dielectric strength, so it holds more volts”; “Cross-links tie its chains together, so they cannot slide”; “It carries heat away faster, so it stays cooler”. Right, the second. Hint for the first: “Both hold far more than the working voltage. The limit is about keeping their shape when hot.” Hint for the third: “The plastic touching the conductor is at the conductor's temperature, whichever plastic it is.” Why: “XLPE is cross-linked polyethylene. Short bridges tie each chain to its neighbours. So working heat cannot make them slide. A plastic set like this is thermosetting. It keeps its form under heat, so it can run hotter.[^2]” Read: the question. Still: XLPE, 90 °C, Running limit 90 °C, Margin to the running limit 0 K, chains holding.
+
+Screen 6, show. XLPE, 90 °C. The words: “A fault lasts only seconds. So the insulation may briefly get much hotter than its running limit. PVC runs to 70 °C and may reach 160 °C in a fault. XLPE runs to 90 °C and may reach 250 °C.[^1] That extra room is mostly what raises XLPE's k to 143, against PVC's 115. EPR is a cross-linked rubber. It has XLPE's limits and bends more easily.” Read: “At 250 °C on XLPE, the chains are still tied. That is right at its short-circuit limit. PVC at 250 °C would be well past its 160 °C limit. Its window would read Damaged.” Still: XLPE, 250 °C, Margin to the running limit −160 K, chains holding.
+
+Screen 7, try it, typed. XLPE, 90 °C. “In a fault, how many kelvin may an XLPE conductor rise from its running limit to its short-circuit limit?” A field in K. Answer 160 K. Slips: 90, “That is PVC's room, 160 − 70. Use XLPE's limits.”; 180, “XLPE starts from 90 °C, not 70 °C.”; 250, “That is the limit itself. Take away the running limit.” Hint when wrong: “XLPE's short-circuit limit − its running limit.” Why: “250 − 90 = 160 K. PVC gets only 160 − 70 = 90 K. That bigger room is mostly why XLPE's k is bigger.” Read: the question. Still: XLPE, 90 °C, Margin to the running limit 0 K.
+
+Screen 8, show. XLPE, 90 °C. The words: “XLPE may run at 90 °C, but the terminal it lands on may not. BS 7671 says equipment is not connected to conductors running above 70 °C at the equipment. The exception is when its maker confirms it can take it. A hot conductor carries its heat into the lug, the terminal and the gear behind it. Drag past 70 °C and the terminal label turns red, whatever the insulation.” Read: “At 90 °C on XLPE, the insulation holds. But the terminal label, which reads 70 °C at the equipment, is red.” Still: XLPE, 90 °C, Margin to the running limit 0 K, terminal red.
+
+Screen 9, try it. XLPE, 90 °C. “You size an XLPE cable to run at 90 °C into a starter. The starter's terminals are rated for 70 °C. What do you do?” Three choices, in this order: “Nothing, because XLPE is rated for 90 °C”; “Size it to run at 70 °C, unless the maker approves more”; “Swap to PVC cable of the same size”. Right, the second. Hint for the first: “The cable's rating covers its insulation, not the starter's terminals.” Hint for the third: “The same size still runs at 90 °C, past PVC's 70 °C. Now the cable overheats too.” Why: “The copper carries its heat into the terminal. A bigger cable has less resistance. It runs cooler on the same current. So size it to run at 70 °C, unless the maker confirms the terminals take more.” Read: the question. Still: XLPE, 90 °C, terminal red.
+
+Screen 10, show. XLPE insulation, PVC sheath, mica tape off, Fire on. The words: “In a fire, ask three separate questions. Does the flame spread along the cable? What comes off it? Does the circuit keep working? Burning PVC gives dense smoke. It also gives a gas that forms hydrochloric acid with water. With XLPE inside, a halogen-free sheath changes only the second light. Mica tape round the conductor changes only the third. Mica is a mineral that does not burn. It keeps the conductor insulated after the plastic has gone.” Read: “In the fire, XLPE with a PVC sheath shows three lights. Flame spread reads Slowed, Smoke and acid reads Heavy, and Circuit alive reads Fails. A halogen-free sheath turns only the second light to Low. Mica tape turns only the third to Holds.” Still: XLPE, PVC sheath, mica off, Fire on, 750 °C.
+
+Screen 11, try it. XLPE insulation, Fire on. “A fire pump must keep running through a fire in a closed, crewed space. Its cable has XLPE insulation. What else does it need?” Three choices, in this order: “A halogen-free sheath”; “Mica tape”; “A halogen-free sheath and mica tape”. Right, the third. Hint for the first: “Halogen-free cuts the smoke and acid. It does nothing to keep the pump running.” Hint for the second: “Mica keeps the pump running. But a PVC sheath still fills the space with smoke and acid.” Why: “The pump must keep working, so the cable must keep its circuit alive. People share the space, so the cable must not fill it with smoke and acid. A cable can be low-smoke and halogen-free without keeping its circuit alive in a fire. So critical circuits usually need both.[^4]” Read: the question. Still: XLPE, PVC sheath, mica off, Fire on.
+
+Screen 12, try it, typed, mixed. XLPE, 20 °C. “A fault lets through I²t = 250,000 A²s. With XLPE, k = 143. What cpc area does S = √(I²t) ÷ k give? Give it to two decimal places.” A field in mm². Answer 3.50 mm². Slips: 4.35, “That uses PVC's k of 115. XLPE's is 143.”; 1748.25, “Take the square root of I²t first. √250,000 = 500.” Hint when wrong: “√250,000 = 500, then divide by 143.” Why: “√250,000 = 500. 500 ÷ 143 = 3.50 mm². With PVC it would be 500 ÷ 115 = 4.35 mm². Then you pick the next standard size up.” Read: the question. Still: XLPE, 20 °C, Margin to the running limit 70 K.
+
+Screen 13, try it, mixed. PVC, 85 °C. “A PVC cable's conductor has run at 85 °C for weeks. What is happening to it?” Three choices, in this order: “Nothing yet, because PVC may reach 160 °C”; “Only the copper suffers, as it resists more when hot”; “Its insulation is past its limit, softening and ageing fast”. Right, the third. Hint for the first: “160 °C is for the few seconds of a fault, not for weeks.” Hint for the second: “The copper does resist more. But it is the PVC round it that softens and ages.” Why: “85 °C is 15 K past PVC's 70 °C running limit. Its chains slide. It sags towards the conductor. Heat also ages it faster, just as it ages a winding run over its class.” Read: the question. Still: PVC, 85 °C, Margin to the running limit −15 K, sagging.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The chains are a picture of why, not a drawing of real molecules. The sag is drawn as starting at 70 °C. Real PVC softens gradually. Its limit also guards its life, as a thermal class does. The cable is drawn with one temperature all through. A real cable is hottest at the conductor and cooler at the sheath. The fire lights are yes or no. Real cables are tested and graded on each. A fire-resistant cable keeps working for the length of a test, not for ever. Flame spread is the same for every build only because every build is drawn as flame-retardant. Real compounds differ. Some halogen-free sheaths are thermoplastic too. PVC's 160 °C and k of 115 hold for conductors up to 300 mm². Bigger ones are allowed 140 °C. The k values here are for a cpc that is a core of the cable. A separate cpc starts cooler, so its k is bigger.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 12 in steps of 1, opening at 0
+Outputs (return each from K.model under exactly this key, and show it once: as a K.readout with the same id and the decimals given, which is how the explanation rounds it, or as a label on the drawing when the drawing already shows it, never both. Target checks read K.model, not the tile):
+- id "runLimit": Running limit (°C), decimals: 0
+- id "margin": Margin to the running limit (K), decimals: 0
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen control lowest: 0 (control)
+- Screen control highest: 12 (control)
+- Temperature slider lowest, °C: 20 (control)
+- Temperature slider highest, °C: 300 (control)
+- Temperature slider step, °C: 5 (control)
+- Fire drawn at, standard fire-test flame, °C: 750 (constant)
+- PVC running limit, °C: 70 (constant, source [1])
+- PVC short-circuit limit, °C: 160 (constant, source [1])
+- XLPE running limit, °C: 90 (constant, source [1])
+- XLPE short-circuit limit, °C: 250 (constant, source [1])
+- k for PVC insulation: 115 (constant, source [1])
+- k for XLPE insulation: 143 (constant, source [1])
+- Equipment terminal limit, BS 7671, °C: 70 (constant)
+- Opening margin to the running limit, K: 50 (computed)
+- Screen 1: XLPE area ÷ PVC area: 0.8 (computed)
+- Screen 1 slip: 143 ÷ 115: 1.24 (computed)
+- Screen 1 slip: divided by k squared: 0.65 (computed)
+- Screen 3 still: conductor temperature, °C: 60 (control)
+- Screen 3 still: margin, K: 10 (computed)
+- Screen 4 still: conductor temperature, °C: 90 (control)
+- Screen 4 still: margin, K: -20 (computed)
+- Screen 5 still: margin, K: 0 (computed)
+- Screen 6 still: margin, K: -160 (computed)
+- Screen 7: XLPE room in a fault, K: 160 (computed)
+- Screen 7: PVC room in a fault, K: 90 (computed)
+- Screen 7 slip: 250 − 70, K: 180 (computed)
+- Screen 12: fault I²t, A²s: 250000 (assumed)
+- Screen 12: square root of I²t: 500 (computed)
+- Screen 12: XLPE cpc area, mm²: 3.5 (computed)
+- Screen 12: PVC cpc area, mm²: 4.35 (computed)
+- Screen 12 slip: no square root, mm²: 1748.25 (computed)
+- Screen 12 still: margin, K: 70 (computed)
+- Screen 13: conductor temperature, °C: 85 (assumed)
+- Screen 13: margin, K: -15 (computed)
+- Screen 13: past the limit, K: 15 (computed)
+- XLPE runs hotter than PVC by, K: 20 (computed)
+- Next standard size above 3.50 mm², mm²: 4 (constant)
+- Next standard size above 4.35 mm², mm²: 6 (constant)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+A cable is a few layers, each picked for one job. The conductor carries the current. The insulation holds the voltage. The sheath faces the world outside, and any fire. The insulation also sets how hot the whole cable may run.
+
+The insulation's limit is the cable's limit. Current heats the conductor, and a hotter conductor resists more. The copper shrugs that heat off. The plastic touching it does not. It works just like a winding's thermal class. A thermoplastic such as PVC softens and loses its form under continuous heat. A thermosetting plastic such as XLPE keeps its form, so it can run hotter. One way to picture it: a plastic's molecules are long chains. In PVC, only weak bonds hold them to each other. Heat lets them slide past one another. Cross-linking is the X in XLPE. It ties each chain to its neighbours with short bridges. Then working heat cannot make them slide. Softened PVC sags towards the conductor and thins. Thinner insulation feels more volts per millimetre. That sag is what PVC's limit guards against.
+
+Each plastic has two limits you work to. PVC runs to 70 °C. Up to 300 mm², it may reach 160 °C for the few seconds of a fault. XLPE runs to 90 °C and may reach 250 °C. That extra room for a fault's heat is mostly what raises XLPE's k from 115 to 143. Take a fault with I²t = 250,000 A²s, so √(I²t) = 500. With PVC, S = 500 ÷ 115 = 4.35 mm². With XLPE, S = 500 ÷ 14…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Thermoplastic (PVC) or Thermosetting (XLPE) SWA cable? (https://electrical.theiet.org/wiring-matters/years/2022/93-november-2022/thermoplastic-pvc-or-thermosetting-xlpe-swa-cable): "the final temperature for 90 °C thermosetting insulation is 250 °C (k =143), compared with 70 °C thermoplastic insulation which has a final temperature of 160 °C (k =115"
+[2] [PDF] FIRE PERFORMANCE CABLE - Prysmian Group (https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Fire%20Performance%20Cables.pdf): "Thermoplastic materials tend to lose their form with continuous heating, while thermoset materials tend to maintain their form. This means that cables with thermoset materials can operate at higher temperatures than thermoplastic cables"
+[3] Marine Cable Catalogue | Prysmian (https://dk.prysmian.com/sites/dk.prysmiangroup.com/files/2023-07/Marine%20Cable%20Catalogue_%20North%20Europe_web.pdf): "Marine cable conductors are made with stranded annealed copper, combining flexibility and small dimensions to provide excellent handling"
+[4] What is LSZH cable and does your vessel need it? - Actisense (https://actisense.com/news/what-is-lszh-cable-and-does-your-vessel-need-it): "Note that LSZH and fire-resistant are different things. A cable can be LSZH without maintaining circuit integrity in a fire, so critical circuits usually need both"
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: structure). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: structure -->
+<style>
+  .heart text { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .heart .organ { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }
+  .heart .vessel { fill: none; stroke: var(--k-sunk); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .heart .room { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 2; }
+  .heart .room.here { fill: var(--k-fill1); stroke: var(--k-accent2); }
+  .heart .room.thick { stroke-width: 5; }
+  .heart .trail { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .heart .poor { stroke: var(--k-cat1); }
+  .heart .rich { stroke: var(--k-cat2); }
+  .heart .valve { stroke: var(--k-ink); stroke-width: 2.5; stroke-linecap: round; }
+  .heart .arrow { fill: var(--k-muted); }
+  .heart .side { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; fill: var(--k-accent); }
+  .heart .valve-name { font-size: 13px; fill: var(--k-accent2); }
+  .heart .drop { stroke: var(--k-bg); stroke-width: 2.5; }
+  .dot-poor { background: var(--k-cat1); }
+  .dot-rich { background: var(--k-cat2); }
+</style>
+
+<p class="lead">Follow one drop of blood through the heart. Drag it along, or press Play, and watch which chamber it passes through.</p>
+
+<div id="scene">
+  <svg class="heart" id="heart" viewBox="0 0 340 340" role="img" aria-label="">
+    <rect class="organ" x="80" y="6" width="200" height="46" rx="14"/>
+    <text x="104" y="40">Lungs</text>
+    <rect class="organ" x="80" y="292" width="200" height="42" rx="14"/>
+    <text x="180" y="326" text-anchor="middle">Rest of the body</text>
+    <path class="vessel" id="vessels"/>
+    <rect class="room" id="room-ra" x="58" y="92" width="90" height="58" rx="12"/>
+    <rect class="room" id="room-la" x="192" y="92" width="90" height="58" rx="12"/>
+    <rect class="room" id="room-rv" x="58" y="160" width="90" height="86" rx="14"/>
+    <rect class="room thick" id="room-lv" x="192" y="160" width="90" height="86" rx="14"/>
+    <text x="117" y="114" text-anchor="middle">Right</text><text x="117" y="129" text-anchor="middle">atrium</text>
+    <text x="225" y="114" text-anchor="middle">Left</text><text x="225" y="129" text-anchor="middle">atrium</text>
+    <text x="117" y="191" text-anchor="middle">Right</text><text x="117" y="206" text-anchor="middle">ventricle</text>
+    <text x="225" y="191" text-anchor="middle">Left</text><text x="225" y="206" text-anchor="middle">ventricle</text>
+    <text class="side" x="103" y="266" text-anchor="middle">THEIR RIGHT</text>
+    <text class="side" x="237" y="266" text-anchor="middle">THEIR LEFT</text>
+    <path class="trail poor" id="trail-poor"/>
+    <path class="trail rich" id="trail-rich"/>
+    <g id="valves"></g>
+    <g class="k-after-move" id="arrows"></g>
+    <g id="valve-label"></g>
+    <circle class="drop" id="drop" r="7"/>
+  </svg>
+  <div class="key" aria-hidden="true">
+    <span><i class="swatch dot-poor"></i>Blood low in oxygen</span>
+    <span><i class="swatch dot-rich"></i>Blood rich in oxygen</span>
+  </div>
+</div>
+<div class="k-controls" id="controls"></div>
+<div class="k-readouts" id="outs"></div>
+<p class="say" id="say"></p>
+<p class="caption">A flat map of the heart seen from the front, so the person's right side is on your left.</p>
+
+<script>
+  // Source [1] of the lesson: the heart's chambers, valves and the two circuits.
+  const SOURCE = 'https://en.wikipedia.org/wiki/Heart';
+
+  // The drop's loop, leg by leg: the path it follows (viewBox units), its share of the slider
+  // (weights add up to 100, so short valves still get room), what it is, and where it goes next.
+  const LEGS = [
+    { key: 'body', name: 'Rest of the body', pts: [[180, 303], [80, 303]], w: 10, next: 'Right atrium',
+      say: 'The drop is out in the body, where its oxygen has just been handed to the cells. Next it heads back to the heart.' },
+    { key: 'veins', name: 'Big veins from the body', pts: [[80, 303], [30, 303], [30, 135], [58, 135]], w: 8, next: 'Right atrium',
+      say: 'Low on oxygen, it rides the big veins (the venae cavae) back to the heart\'s right side.' },
+    { key: 'ra', name: 'Right atrium', room: 'ra', pts: [[58, 135], [80, 135], [80, 150]], w: 8, next: 'Right ventricle',
+      say: 'It collects in the right atrium, the holding chamber at the top of the heart\'s right side.' },
+    { key: 'tricuspid', name: 'Tricuspid valve', valve: true, pts: [[80, 150], [80, 160]], w: 3, next: 'Right ventricle',
+      say: 'The tricuspid valve opens one way only: blood can drop into the right ventricle but not flow back.' },
+    { key: 'rv', name: 'Right ventricle', room: 'rv', pts: [[80, 160], [80, 225], [148, 225]], w: 8, next: 'Lungs',
+      say: 'The right ventricle squeezes it out to the lungs, not to the body.' },
+    { key: 'pulmonary', name: 'Pulmonary valve', valve: true, pts: [[148, 225], [158, 225]], w: 3, next: 'Lungs',
+      say: 'Through the pulmonary valve, another one-way door.' },
+    { key: 'artery', name: 'Pulmonary artery', pts: [[158, 225], [170, 225], [170, 52]], w: 6, next: 'Lungs',
+      say: 'The pulmonary artery carries it to the lungs. It counts as an artery because it leads away from the heart, even though this blood is low in oxygen.' },
+    { key: 'lungs', name: 'Lungs', pts: [[170, 52], [170, 20], [260, 20], [260, 52]], w: 9, next: 'Left atrium',
+      say: 'In the lungs it gives up carbon dioxide and picks up oxygen from the air breathed in.' },
+    { key: 'pveins', name: 'Pulmonary veins', pts: [[260, 52], [260, 92]], w: 5, next: 'Left atrium',
+      say: 'Rich in oxygen now, it returns along the pulmonary veins to the heart\'s left side.' },
+    { key: 'la', name: 'Left atrium', room: 'la', pts: [[260, 92], [260, 150]], w: 8, next: 'Left ventricle',
+      say: 'It collects in the left atrium.' },
+    { key: 'mitral', name: 'Mitral valve', valve: true, pts: [[260, 150], [260, 160]], w: 3, next: 'Left ventricle',
+      say: 'The mitral valve lets it into the left ventricle and stops it flowing back.' },
+    { key: 'lv', name: 'Left ventricle', room: 'lv', pts: [[260, 160], [260, 225], [282, 225]], w: 8, next: 'Rest of the body',
+      say: 'The left ventricle has the thickest wall of the four: it pushes blood all the way round the body.' },
+    { key: 'aortic', name: 'Aortic valve', valve: true, pts: [[282, 225], [292, 225]], w: 3, next: 'Rest of the body',
+      say: 'Out through the aortic valve, the last of the four one-way doors.' },
+    { key: 'aorta', name: 'Aorta', pts: [[292, 225], [310, 225], [310, 303], [280, 303]], w: 8, next: 'Rest of the body',
+      say: 'Into the aorta, the body\'s biggest artery, which branches to every part of the body.' },
+    { key: 'body2', name: 'Rest of the body', pts: [[280, 303], [180, 303]], w: 10, next: 'Right atrium',
+      say: 'Back in the body, it hands over its oxygen. One loop has taken it through the heart twice: once on each side.' },
+  ];
+  // Each leg's span of the slider [from, to) and its path length.
+  let at0 = 0;
+  LEGS.forEach((L) => {
+    L.from = at0; at0 += L.w; L.to = at0;
+    L.len = L.pts.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - L.pts[i][0], q[1] - L.pts[i][1]), 0);
+  });
+  const LUNGS = LEGS.find((L) => L.key === 'lungs'), LUNGS_MID = LUNGS.from + LUNGS.w / 2;   // oxygen picked up from here on
+  const legAt = (pos) => LEGS.find((L) => pos < L.to) || LEGS[LEGS.length - 1];
+  // The point a fraction f of the way along a leg's path.
+  function pointOn(L, f) {
+    let d = f * L.len;
+    for (let i = 1; i < L.pts.length; i++) {
+      const a = L.pts[i - 1], b = L.pts[i], s = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (d <= s || i === L.pts.length - 1) { const t = s ? Math.min(1, d / s) : 0; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+      d -= s;
+    }
+    return L.pts[L.pts.length - 1];
+  }
+  const where = (pos) => { const L = legAt(pos); return pointOn(L, Math.min(1, (pos - L.from) / L.w)); };
+  // The path from slider position a to b, as an SVG path.
+  function pathBetween(a, b) {
+    if (!(b > a)) return '';
+    const pts = [where(a)];
+    LEGS.forEach((L) => L.pts.forEach((q, i) => {
+      const pos = L.from + L.w * (L.len ? L.pts.slice(1, i + 1).reduce((s, r, j) => s + Math.hypot(r[0] - L.pts[j][0], r[1] - L.pts[j][1]), 0) / L.len : 0);
+      if (pos > a && pos < b) pts.push(q);
+    }));
+    pts.push(where(b));
+    return 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
+  }
+  const oxygen = (pos) => pos >= LUNGS_MID ? 'Plenty' : 'Little';
+
+  const pos = K.control({ id: 'pos', label: 'Round the loop', min: 0, max: 100, step: 1, value: 22, unit: '%', into: '#controls' });
+  // Play moves the slider. The slider moves in whole steps, so the drawing follows the exact
+  // position while playing; Dan dragging the slider takes over from wherever he leaves it.
+  let smooth = null;
+  K.anim({ label: 'Play the loop', into: '#controls', step: (dt) => {
+    const from = smooth !== null && Math.abs(smooth - pos.get()) < 1 ? smooth : pos.get();
+    smooth = (from + dt * 5) % 100;
+    pos.set(smooth);
+  } });
+  K.stage('#scene', '#controls');
+
+  K.readout({ id: 'place', label: 'Where the drop is', into: '#outs' });
+  K.readout({ id: 'oxygen', label: 'Oxygen it carries', into: '#outs' });
+  // Shows "?" until Dan moves something: it would answer his prediction.
+  K.readout({ id: 'next', label: 'Where it goes next', afterMove: true, into: '#outs' });
+
+  // The pure model: position round the loop -> where the drop is (text outputs only).
+  K.model((p) => {
+    const L = legAt(p.pos);
+    return { place: L.name, oxygen: oxygen(p.pos), next: L.next, leg: L.key };
+  });
+
+  // The drawing that never changes: vessels, valves, and the flow arrows kept for after a move.
+  const svg = document.getElementById('heart');
+  document.getElementById('vessels').setAttribute('d', pathBetween(0, 100));
+  LEGS.filter((L) => L.valve).forEach((L) => {
+    const [a, b] = L.pts, cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, across = a[0] === b[0];
+    document.getElementById('valves').appendChild(across
+      ? K.svg('path', { class: 'valve', d: `M${cx - 8} ${cy - 2}L${cx} ${cy + 3}L${cx + 8} ${cy - 2}` })
+      : K.svg('path', { class: 'valve', d: `M${cx - 2} ${cy - 8}L${cx + 3} ${cy}L${cx - 2} ${cy + 8}` }));
+  });
+  [['veins', 0.55], ['artery', 0.55], ['pveins', 0.5], ['aorta', 0.5], ['body', 0.5], ['lungs', 0.5]].forEach(([key, f]) => {
+    const L = LEGS.find((x) => x.key === key), a = pointOn(L, f - 0.02), b = pointOn(L, f + 0.02);
+    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, c = pointOn(L, f);
+    document.getElementById('arrows').appendChild(K.svg('path', { class: 'arrow', d: 'M-5 -5L5 0L-5 5Z', transform: `translate(${c[0]} ${c[1]}) rotate(${ang})` }));
+  });
+
+  K.update((p, o) => {
+    const at = smooth !== null && Math.abs(smooth - p.pos) < 1 ? smooth : p.pos;
+    const L = legAt(at), [x, y] = where(at), rich = at >= LUNGS_MID;
+    document.getElementById('trail-poor').setAttribute('d', pathBetween(0, Math.min(at, LUNGS_MID)));
+    document.getElementById('trail-rich').setAttribute('d', pathBetween(LUNGS_MID, at));
+    const drop = document.getElementById('drop');
+    drop.setAttribute('cx', x.toFixed(1)); drop.setAttribute('cy', y.toFixed(1));
+    drop.style.fill = K.color(rich ? 'cat2' : 'cat1');
+    ['ra', 'rv', 'la', 'lv'].forEach((r) => document.getElementById('room-' + r).classList.toggle('here', L.room === r));
+    // Name a valve while the drop is going through it, placed clear of the other labels and off the trails.
+    const v = L.valve ? L : null;
+    K.labels('#valve-label', v ? [{ x: v.pts[0][0] + 12, y: v.pts[0][1] + 9, text: v.name.toLowerCase(), anchor: 'start', class: 'valve-name' }] : [], { avoid: '.trail' });
+    svg.setAttribute('aria-label', 'Map of the heart. The drop is in the ' + L.name.toLowerCase() + ', carrying ' + o.oxygen.toLowerCase() + ' oxygen.');
+    // Until Dan moves something, the sentence asks rather than tells.
+    document.getElementById('say').textContent = K.moved ? L.say : 'Where will this drop go after the right atrium? Make your guess, then move it on.';
+  });
+
+  // Known answers: the route and the valves, as the source describes them.
+  const visits = (keep) => {
+    const out = [];
+    for (let q = 0; q < 100; q += 0.5) { const n = K.at({ pos: q }).place; if (keep(n) && out[out.length - 1] !== n) out.push(n); }
+    return out;
+  };
+  const STOPS = ['Rest of the body', 'Right atrium', 'Right ventricle', 'Lungs', 'Left atrium', 'Left ventricle'];
+  K.check('One loop: body, right atrium, right ventricle, lungs, left atrium, left ventricle, body', () =>
+    visits((n) => STOPS.includes(n)).join('|') === STOPS.concat(['Rest of the body']).join('|'), { source: SOURCE });
+  K.check('Four valves, each passed once, in order: tricuspid, pulmonary, mitral, aortic', () =>
+    visits((n) => / valve$/.test(n)).join('|') === 'Tricuspid valve|Pulmonary valve|Mitral valve|Aortic valve', { source: SOURCE });
+  K.check('The right side carries blood low in oxygen, the left side blood rich in it', () =>
+    ['Right atrium', 'Right ventricle', 'Pulmonary artery'].every((n) => K.at({ pos: LEGS.find((L) => L.name === n).from + 1 }).oxygen === 'Little') &&
+    ['Pulmonary veins', 'Left atrium', 'Left ventricle', 'Aorta'].every((n) => K.at({ pos: LEGS.find((L) => L.name === n).from + 1 }).oxygen === 'Plenty'));
+  K.check('Each loop goes through the heart twice, once on each side', () =>
+    visits((n) => /atrium$/.test(n)).length === 2);
+  K.check('The ends of the slider are the same place: the loop closes', () =>
+    at0 === 100 && K.at({ pos: 0 }).place === K.at({ pos: 100 }).place && Math.hypot(where(0)[0] - where(100)[0], where(0)[1] - where(100)[1]) < 1e-9);
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

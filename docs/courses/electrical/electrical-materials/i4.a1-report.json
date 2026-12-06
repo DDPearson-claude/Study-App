@@ -1,0 +1,274 @@
+{
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Thermosetting insulation rated 90 °C has a final temperature of 250 °C (k = 143), and 70 °C thermoplastic insulation a final temperature of 160 °C (k = 115): the running and short-circuit limits drawn for XLPE and EPR, and for PVC",
+        "ok": true,
+        "source": "https://electrical.theiet.org/wiring-matters/years/2022/93-november-2022/thermoplastic-pvc-or-thermosetting-xlpe-swa-cable"
+      },
+      {
+        "label": "Thermoplastic materials lose their form with continuous heating and thermoset materials keep theirs, so thermoset cables can run hotter: PVC slides and sags only past its running limit, the cross-linked XLPE and EPR never do, and their running limit is the higher",
+        "ok": true,
+        "source": "https://asean.prysmian.com/sites/asean.prysmian.com/files/media/documents/241218%20-%20Prysmian%20Fire%20Performance%20Cables.pdf"
+      },
+      {
+        "label": "A cable can be low-smoke and halogen-free without keeping its circuit alive in a fire, so critical circuits usually need both: across every build, a halogen-free sheath changes only the smoke light, mica tape only the circuit light, and flame spread never changes",
+        "ok": true,
+        "source": "https://actisense.com/news/what-is-lszh-cable-and-does-your-vessel-need-it"
+      },
+      {
+        "label": "Worked by hand, margin = running limit − conductor temperature: PVC at 20 °C gives 50 K, at 60 °C 10 K and at 85 °C −15 K; XLPE at 90 °C gives 0 K and at 20 °C 70 K; in the fire PVC gives 70 − 750 = −680 K",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: 115 ÷ 143 = 0.80 (slips 143 ÷ 115 = 1.24 and 115² ÷ 143² = 0.65); 250 − 90 = 160 K (slips 90, 180 and 250); √250,000 ÷ 143 = 3.50 mm² (slips 500 ÷ 115 = 4.35 and 250,000 ÷ 143 = 1748.25)",
+        "ok": true
+      },
+      {
+        "label": "The terminal label turns red just past 70 °C whatever the insulation, never at or below it, and in the fire",
+        "ok": true
+      },
+      {
+        "label": "Past its short-circuit limit the window reads Damaged: PVC just over 160 °C, XLPE and EPR just over 250 °C; PVC’s slide grows steadily from 70 °C and is complete at 160 °C; the chains jiggle faster as it heats; solid is one core, class 2 seven strands, class 5 many finer ones",
+        "ok": true
+      },
+      {
+        "label": "Each demonstration ends on the state its words describe: the layers all built with armour on; PVC at 90 °C sagging with margin −20 K; XLPE at 250 °C holding, not damaged, margin −160 K; XLPE at 90 °C with the terminal label red; the fire reading Slowed, Heavy and Fails",
+        "ok": true
+      },
+      {
+        "label": "Each puzzle opens unanswered with its controls held back, on the setting its question names",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": false,
+      "problems": [
+        "output \"runLimit\" has a readout, and the aria-label of <svg#gau.pic> (\"A conductor-temperature scale from 20 t…\") prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)",
+        "output \"runLimit\" has a readout, and the text \"PVC is a thermoplastic. It softens and …\" (<p#task.task>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)"
+      ]
+    },
+    "controls": [
+      "step",
+      "cond",
+      "ins",
+      "sheath",
+      "mica",
+      "armour",
+      "temp",
+      "fire"
+    ],
+    "readouts": [
+      "runLimit",
+      "margin"
+    ],
+    "outputs": [
+      "runLimit",
+      "margin"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "One job each",
+          "The weak layer",
+          "PVC in the heat",
+          "Why XLPE runs hotter",
+          "Two limits",
+          "Room in a fault",
+          "At the terminal",
+          "Into a starter",
+          "Three questions in a fire",
+          "A fire pump",
+          "Mixed: a cpc",
+          "Mixed: weeks at 85 °C"
+        ],
+        "value": 0
+      },
+      {
+        "id": "cond",
+        "kind": "choice",
+        "label": "Conductor",
+        "options": [
+          "solid",
+          "c2",
+          "c5"
+        ],
+        "labels": [
+          "Solid",
+          "Class 2",
+          "Class 5"
+        ],
+        "value": "c2",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "ins",
+        "kind": "choice",
+        "label": "Insulation",
+        "options": [
+          "PVC",
+          "XLPE",
+          "EPR"
+        ],
+        "labels": [
+          "PVC",
+          "XLPE",
+          "EPR"
+        ],
+        "value": "PVC",
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "sheath",
+        "kind": "choice",
+        "label": "Sheath",
+        "options": [
+          "PVC",
+          "LSHF"
+        ],
+        "labels": [
+          "PVC",
+          "Halogen-free"
+        ],
+        "value": "PVC",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "mica",
+        "kind": "toggle",
+        "label": "Mica tape",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "armour",
+        "kind": "toggle",
+        "label": "Armour",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "temp",
+        "kind": "control",
+        "label": "Conductor temperature",
+        "min": 20,
+        "max": 300,
+        "step": 5,
+        "log": false,
+        "value": 20,
+        "shown": true,
+        "snap": [
+          70,
+          90,
+          160,
+          250
+        ]
+      },
+      {
+        "id": "fire",
+        "kind": "toggle",
+        "label": "Fire",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Back",
+      "Continue",
+      "Start again",
+      "The picture"
+    ],
+    "answers": [
+      {
+        "id": "kr",
+        "answer": 0.8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "room",
+        "answer": 160,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "cpc",
+        "answer": 3.5,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": false
+      },
+      {
+        "width": 720,
+        "ok": false
+      },
+      {
+        "width": 1040,
+        "ok": false
+      }
+    ]
+  },
+  "moved": [
+    "step = 1 (the first step that shows a control)",
+    "cond = \"c5\"",
+    "ins = \"XLPE\"",
+    "sheath = \"LSHF\"",
+    "mica = true",
+    "armour = false",
+    "temp = 230",
+    "fire = true"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-360-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-360-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-360-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i4.a1-1280-dark-end.png"
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "A motor insulation class sets the hottest temperature the winding insulation may reach: 130 °C for class B, 155 °C for class F and 180 °C for class H",
+        "ok": true,
+        "source": "https://www.focusensing.com/motor-insulation-class-b-f-and-h-temperature-limits-and-ptc-rating_n204"
+      },
+      {
+        "label": "Each limit is built from a 40 °C room, the load’s rise and a hot-spot margin: 40 + 80 + 10 = 130, 40 + 105 + 10 = 155 and 40 + 125 + 15 = 180",
+        "ok": true
+      },
+      {
+        "label": "Over about 75 to 125 °C an activation energy of 0.8 eV gives an acceleration factor of about 2 for 10 °C, which leads to the “10 °C increase = half life” rule of thumb: on the 10 K step, every 10 K hotter halves the life, at each class from 100 to 190 °C",
+        "ok": true,
+        "source": "https://www.electronics-cooling.com/2017/08/10c-increase-temperature-really-reduce-life-electronics-half"
+      },
+      {
+        "label": "The 10 °C rule is really only valid for a failure mechanism with a specific activation energy and operating temperature, and only if that is the mechanism that leads to failure: so the life line is dashed on the cooler side of every class limit, and solid at the limit and hotter",
+        "ok": true,
+        "source": "https://www.electronics-cooling.com/2017/08/10c-increase-temperature-really-reduce-life-electronics-half"
+      },
+      {
+        "label": "Worked by hand: class F at 130 °C is 25 K under, 2.5 steps, so 2 to the power 2.5 = 5.66 times and end of life near 113,000 h; at 165 °C it is 0.50 times, or 0.42 on an 8 K step; at 145 °C it is 2.00 times; class H at 160 °C gets 4 times and class B at 160 °C an eighth",
+        "ok": true
+      },
+      {
+        "label": "The strength falls in a straight line and stops at half: class F at 155 °C is at 75% after 10,000 h, reaches 50% at 20,000 h and stays there; each 10 K hotter halves the hours to half strength; a void starts sparking past 12,000 h, at 70%, and 14,000 h leaves 65%",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: 100 ÷ 2 ÷ 2 = 25% (slips 50 and 400); 20,000 ÷ 2 ÷ 2 = 5,000 hours (slips 10,000 and 40,000); 2 to the power 2.5 = 5.7 times to one place (slips 2.5, 25 and 5); 2 × 2 = 4 times (slips 2 and 0.25); 100 ÷ 2 ÷ 2 ÷ 2 = 12.5% (slips 25, 800 and 50)",
+        "ok": true
+      },
+      {
+        "label": "Each demonstration ends on the state its words describe: 20,000 h at 155 °C reaches half strength; the classes end back on F; 165 °C gives 0.50; an 8 K step gives 0.42; 145 °C gives 2.00 on the dashed side; the void sparks at 14,000 h with 65% left",
+        "ok": true
+      },
+      {
+        "label": "Each puzzle opens unanswered with its controls held back, and the readout that would give its answer shows “?” until it is right",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "cls",
+      "hot",
+      "hours",
+      "vd",
+      "ks"
+    ],
+    "readouts": [
+      "margin",
+      "life"
+    ],
+    "outputs": [
+      "margin",
+      "life"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 13,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "Ageing, hour by hour",
+          "One hot hour",
+          "The thermal classes",
+          "Under the ceiling",
+          "Each step halves it",
+          "Two steps hotter",
+          "One kind of chemistry",
+          "Built cooler",
+          "Argued over",
+          "A better fan",
+          "Partial discharge",
+          "Mixed: class H",
+          "Mixed: class B"
+        ],
+        "value": 0
+      },
+      {
+        "id": "cls",
+        "kind": "choice",
+        "label": "Class",
+        "options": [
+          "B",
+          "F",
+          "H"
+        ],
+        "labels": [
+          "B",
+          "F",
+          "H"
+        ],
+        "value": "F",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "hot",
+        "kind": "control",
+        "label": "Hot spot",
+        "min": 100,
+        "max": 200,
+        "step": 1,
+        "log": false,
+        "value": 130,
+        "shown": true,
+        "snap": [
+          155,
+          165,
+          175
+        ]
+      },
+      {
+        "id": "hours",
+        "kind": "control",
+        "label": "Running hours",
+        "min": 0,
+        "max": 200000,
+        "step": 1000,
+        "log": false,
+        "value": 0,
+        "shown": false
+      },
+      {
+        "id": "vd",
+        "kind": "toggle",
+        "label": "Void",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "ks",
+        "kind": "control",
+        "label": "Halving step",
+        "min": 6,
+        "max": 14,
+        "step": 1,
+        "log": false,
+        "value": 10,
+        "shown": true
+      }
+    ],
+    "actions": [
+      "Run the hours",
+      "8 K, battery",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Back",
+      "Continue",
+      "Start again",
+      "The picture"
+    ],
+    "answers": [
+      {
+        "id": "bat",
+        "answer": 25,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "h175",
+        "answer": 5000,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "x130",
+        "answer": 5.7,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "h160",
+        "answer": 4,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "b160",
+        "answer": 12.5,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1 (the first step that shows a control)",
+    "cls = \"H\"",
+    "hot = 175",
+    "hours = 150000",
+    "vd = true",
+    "ks = 12"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-360-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-360-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-360-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i3.a1-1280-dark-end.png"
+  ]
+}

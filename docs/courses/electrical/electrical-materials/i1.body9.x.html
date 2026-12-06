@@ -1,0 +1,821 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  .tabs { max-width: 26rem; }
+  svg.pic { display: block; width: 100%; height: auto; max-width: 26rem; margin-inline: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .ctl { max-width: 26rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 8rem; min-height: 44px; }
+  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  .nav .k-btn { flex: 0 1 9rem; }
+  .nav .k-btn:last-child { margin-left: auto; }
+  /* The temperature slider's marked settings, in teal. */
+  .k-control[data-id="temp"] .k-scale { position: relative; padding-bottom: 1.35em; }
+  .k-control[data-id="temp"] .k-scale > span:last-child { color: var(--k-accent); font-weight: 600; }
+  .k-control[data-id="temp"] .k-scale .tmark { position: absolute; top: 1.25em; transform: translateX(-50%); color: var(--k-accent); font-weight: 600; white-space: nowrap; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+
+  /* The metal: a strip of conductor, its atoms and free electrons, and a resistance bar. */
+  svg .cuS { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1.5; }
+  svg .alS { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  svg .w { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  svg .plate { stroke: var(--k-ink); stroke-width: 1.8; }
+  svg .plate.s { stroke-width: 4; }
+  svg .ring { fill: none; stroke: var(--k-muted); stroke-width: 1; }
+  svg .ring.hit { stroke: var(--k-accent2); stroke-width: 2; }
+  svg .atom { fill: var(--k-ink); }
+  svg .elec { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 0.8; }
+  svg .trail { fill: none; stroke: var(--k-accent2); stroke-opacity: .55; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  svg .barT { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  svg .barF { fill: var(--k-accent2); }
+  svg .tick { stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .halo { stroke: var(--k-bg); stroke-width: 5; stroke-linecap: round; }
+  svg .cmk { stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }
+  svg .omk { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 4 3; }
+  /* The cable: cut across, with a thermometer bar. */
+  svg .cuf { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1.5; }
+  svg .insf { fill: var(--k-fill3); stroke: var(--k-accent); stroke-width: 1.5; }
+  svg .heat { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
+  svg .heatf { fill: var(--k-ink); }
+  svg .lead1 { stroke: var(--k-muted); stroke-width: 1; }
+  svg .thT { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .thF { fill: var(--k-fill1); }
+  svg .lim { stroke: var(--k-warn); stroke-width: 2.4; stroke-linecap: round; }
+  svg .mkr { fill: var(--k-ink); }
+  svg .mkr.bad { fill: var(--k-warn); }
+  svg .mkp { fill: var(--k-bg); stroke: var(--k-muted); stroke-width: 1.6; }
+  svg .lv { stroke: var(--k-ink); stroke-width: 1.6; }
+  svg .lv.bad { stroke: var(--k-warn); }
+  svg .t12 { font: 400 12px var(--k-font); fill: var(--k-ink); }
+  svg .tb12 { font: 700 12px var(--k-font); fill: var(--k-ink); }
+  svg .tb13 { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  svg .km { font: 400 12px var(--k-font); fill: var(--k-muted); }
+  svg .tw12 { font: 700 12px var(--k-font); fill: var(--k-warn); }
+  svg .tm12 { font: 600 12px var(--k-font); fill: var(--k-accent); }
+</style>
+
+<p class="lead">A metal strip seen close up, and a copper cable cut across.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="tabs" id="tabs"></div>
+    <div class="board">
+      <figure class="pane" id="pane">
+        <div id="card1">
+          <svg class="pic" id="metal" viewBox="0 0 340 256" width="100%" role="img" aria-label=""><g id="mst"></g><g id="mlat"></g><g id="mlab"></g></svg>
+        </div>
+        <div id="card2" hidden>
+          <svg class="pic" id="cable" viewBox="0 0 340 212" width="100%" role="img" aria-label=""><g id="cst"></g></svg>
+        </div>
+        <div class="k-controls ctl" id="ctl">
+          <div id="c-temp"></div>
+          <div id="c-mat"></div>
+          <div id="c-area"></div>
+          <div id="c-amps"></div>
+          <div id="c-lim"></div>
+          <div id="c-cold"></div>
+          <div class="row tools" id="c-run"></div>
+        </div>
+      </figure>
+      <div class="side">
+        <div class="k-readouts" id="outs1"></div>
+        <div class="k-readouts" id="outs2"></div>
+        <p class="say" id="say"></p>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption" id="cap">A cartoon lattice. Resistance is resistivity × length ÷ area, rising by a fixed fraction for each degree over 20 °C.</p>
+
+<script>
+  // ---------- the rule ----------
+  // Resistivity at 20 °C in Ω·mm²/m, and the fraction of R20 gained per degree.
+  const RHO = { cu: 0.017241, al: 0.02826 };
+  const ALPHA = { cu: 0.00393, al: 0.004 };
+  const LEN = 100, A0 = 2.5;                        // the metal card: 100 m of 2.5 mm² × the area slider
+  const ROOM = 30, RTH = 5, CABLE_A = 25;           // the cable card: 25 mm² copper, 5 K·m/W, a 30 °C room
+  const RPM = RHO.cu / CABLE_A;                     // the cable's Ω per metre at 20 °C
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const plain = (s) => clean(s).replace(/\[\[([^\]]+)\]\]/g, '$1');
+
+  const factorOf = (mat, T) => 1 + ALPHA[mat] * (T - 20);
+  const R20of = (st) => RHO[st.mat] * LEN / (A0 * st.area);
+  const Rof = (st) => R20of(st) * factorOf(st.mat, st.T);
+  const RcuMark = (st) => RHO.cu * LEN / A0 * factorOf('cu', st.T);   // copper, 2.5 mm², same temperature
+  const riseOf = (st) => ALPHA[st.mat] * (st.T - 20) * 100;
+  // The cable settles where heat made, I² × R(T) per metre, equals heat lost, (T − room) ÷ RTH.
+  // T − 30 = k (1 + α (T − 20)) with k = RTH × I² × R20 per metre, so T − 30 = k (1 + 10α) ÷ (1 − kα).
+  function Tc(I) { const k = RTH * I * I * RPM, a = ALPHA.cu; return ROOM + k * (1 + a * (ROOM - 20)) / (1 - k * a); }
+  const Tcold = (I) => ROOM + RTH * I * I * RPM;     // the same sum with R held at its 20 °C value
+  const Ilim = (L) => Math.sqrt((L - ROOM) / (1 + ALPHA.cu * (L - 20)) / (RTH * RPM));
+
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  let CLK = 0, FAST = false;
+  const instant = () => REDUCE || FAST || testing();
+
+  function mkState(base) {
+    return Object.assign({ card: 'metal', T: 20, mat: 'cu', area: 1, I: 60, lim: 70, cold: false,
+      limD: null, barD: null, res: null, pick: null, tries: 0, why: false, fbText: '', shown: false, seq: null, seqT0: 0, tw: [] }, base || {});
+  }
+
+  // ---------- actions a screen plays ----------
+  const tween = (k, to, dur) => (s) => { s.tw = s.tw.filter((w) => w.k !== k); s.tw.push({ k, from: s[k], to, dur, t0: CLK }); };
+  const setK = (k, v) => (s) => { s[k] = v; };
+  const setAll = (o) => (s) => { Object.assign(s, o); };
+
+  // ---------- the lesson: SHOW screens demonstrate, DO screens are puzzles ----------
+  const STEPS = [
+    { name: 'Still there?', kind: 'typed', field: 'recall', unit: '°C', dec: 0, base: { card: 'cable' },
+      task: 'A cable makes 20 W of heat per metre. It loses that heat through 2 K·m/W of insulation and surroundings. How far above the room does the conductor settle?',
+      answer: 40,
+      slips: [{ value: 10, hint: 'Rise is the heat times the thermal resistance, not divided by it.' }, { value: 22, hint: 'Multiply the two, don’t add them.' }],
+      hint: 'Rise = heat per metre × thermal resistance.',
+      why: 'Rise = 20 W/m × 2 K·m/W = 40 °C.', right: 'Still there.' },
+    { name: 'Resistivity', show: true, base: {},
+      text: 'Every material has its own resistance, called its [[resistivity]]. It is the resistance of 1 m of the material, 1 mm² across. Annealed copper is the yardstick. It scores 100% on the international annealed copper standard, IACS. At 20 °C, 1 m of 1 mm² copper has 0.017241 Ω.[^1] Then R = ρ × L ÷ A, with ρ the resistivity, adds the shape. So 100 m of 2.5 mm² copper has 0.690 Ω.' },
+    { name: 'Warm it up', kind: 'pick', base: {}, after: [[0.3, tween('T', 90, 2.4)]],
+      task: 'Warm a copper strip from 20 °C to 90 °C. What happens to its resistance?',
+      opts: ['It rises', 'It falls', 'It stays the same'],
+      want: 'It rises',
+      hint: 'Heat gives the atoms more energy, so they shake harder. That gets in the electrons’ way.',
+      hints: { 'It falls': 'Heat gives the atoms more energy, so they shake harder. That gets in the electrons’ way.', 'It stays the same': 'The metal keeps its electrons, but its atoms shake harder. That gets in the electrons’ way.' },
+      why: 'It rises, by 27.5% at 90 °C. Heat makes the atoms shake harder, and the drifting electrons bump into them more often.' },
+    { name: 'Heat', show: true, base: {}, end: setK('T', 90),
+      text: 'Here is why. Drag the temperature from 20 °C to 90 °C. The atoms shake harder as the metal warms. A drifting electron bumps into a shaking atom more often. Each bump knocks it off course. So the same push moves less current, and the resistance rises. That is why most metals resist more when hot.[^3] The metal has lost nothing. It keeps the same free electrons. They simply bump more.',
+      read: 'At 90 °C the atoms shake harder than at 20 °C. The electrons bump more often, and the resistance reads higher.' },
+    { name: 'The warm busbar', kind: 'pick', base: {}, after: [[0.3, tween('T', 90, 2.4)]],
+      task: 'A copper busbar carries the same current cold, then 50 °C warmer. Why does the warm busbar drop more volts?',
+      opts: ['Its atoms shake harder and get in the electrons’ way', 'It runs short of free electrons', 'It expands, so the current has further to go'],
+      want: 'Its atoms shake harder and get in the electrons’ way',
+      hint: 'Warm copper keeps its free electrons. They just bump more often.',
+      hints: { 'It runs short of free electrons': 'Warm copper keeps its free electrons. They just bump more often.', 'It expands, so the current has further to go': 'It grows a little, but far too little to matter. The shaking atoms are the cause.' },
+      why: 'Heat makes the atoms shake harder. The drifting electrons bump into them more often, so the same push moves less current.' },
+    { name: 'A straight line', show: true, base: { T: 70 },
+      text: 'The rise is a straight line. R at T = R20 × (1 + α × (T − 20)). R20 is the resistance at 20 °C. α is the [[temperature coefficient]], the fraction of R20 gained per degree. Copper’s is 0.00393.[^4] At 70 °C the factor is 1 + 0.00393 × 50 = 1.197, so copper resists 20% more. At 90 °C the factor is 1.275, or 27.5% more. You know these as the 1.20 and 1.28 you apply to R1 + R2. Those round α to 0.004.[^8]' },
+    { name: 'A hot run', kind: 'typed', field: 'hot', unit: 'Ω', dec: 3, base: {}, after: [[0.3, tween('T', 70, 2.2)]],
+      task: 'A 50 m run of 4 mm² copper reads 0.216 Ω at 20 °C. What does it read at 70 °C?',
+      answer: 0.259, accept: [0.258],
+      slips: [{ value: 0.275, hint: 'Count the degrees above 20 °C. 70 − 20 = 50.' }, { value: 0.042, hint: 'That is only the gain. Add it to 0.216, or multiply 0.216 by 1.197.' }, { value: 0.216, hint: 'That is the cold reading. Multiply by 1 + 0.00393 × 50.' }],
+      hint: 'Multiply 0.216 by 1 + 0.00393 × (70 − 20).',
+      why: '1 + 0.00393 × 50 = 1.197, and 0.216 × 1.197 = 0.259 Ω. With the unrounded factor 1.1965 it is 0.258 Ω. Either is right.' },
+    { name: 'Aluminium', show: true, base: {}, end: setAll({ mat: 'al', area: 1.64 }),
+      text: 'Tap Aluminium. Conductor aluminium conducts 61% as well as copper. Its resistivity is 0.02826 Ω·mm²/m.[^1] At copper’s size it resists 0.02826 ÷ 0.017241 = 1.64 times as much. Drag its area up and the bar falls. Near 1.64 times copper’s area it meets the copper mark. Aluminium is lighter and cheaper per ampere. That is why large feeders often use it.[^2] Its weak point is its joints, because its oxide does not conduct.[^6]',
+      read: 'Aluminium at copper’s size resists 1.64 times as much. Given 1.64 times copper’s area, it meets copper’s resistance.' },
+    { name: 'Same resistance', kind: 'typed', field: 'alarea', unit: 'mm²', dec: 1, base: { mat: 'al' }, after: [[0.3, tween('area', 1.64, 1.8)]],
+      task: 'A copper feeder is 10 mm². What area of aluminium has the same resistance over the same length?',
+      answer: 16.4,
+      slips: [{ value: 6.1, hint: 'That shrinks it. Aluminium conducts less, so it needs more area.' }, { value: 10, hint: 'At the same size, aluminium resists 1.64 times as much.' }],
+      hint: 'Multiply copper’s area by 1.64.',
+      why: '10 × 1.64 = 16.4 mm². A standard 16 mm² of aluminium resists about 2.5% more than the 10 mm² of copper. Whether that matters is for the voltage-drop and rating checks.' },
+    { name: 'The cable', show: true, base: { card: 'cable', I: 60, lim: 70 }, end: setAll({ card: 'cable', I: 108, lim: 70, cold: true }),
+      demo: [[0.5, tween('I', 98, 1.8)], [3.2, setK('cold', true)], [3.8, tween('I', 108, 1.6)]],
+      text: 'A cable settles where the heat it makes equals the heat it loses. It makes I² × R per metre, using the hot R. It loses the rise over the room ÷ its thermal resistance. Take 25 mm² copper in a 30 °C room, with 5 K·m/W around it. Watch the current climb. Near 98 A it settles on its 70 °C limit. Then Hold R cold comes on. The cold sum allows near 108 A. But at 108 A the copper settles 10 °C past the red line.',
+      read: 'Near 98 A the copper settles on its 70 °C line. The cold sum would allow near 108 A. But 108 A really takes the copper 10 °C past the line.' },
+    { name: 'More headroom', kind: 'pick', base: { card: 'cable', I: 98, lim: 70 }, after: [[0.3, (s) => { s.limD = s.lim; s.lim = 90; tween('limD', 90, 0.9)(s); }], [1.0, tween('I', 117, 1.8)]],
+      task: 'Raise the same cable’s limit from 70 °C to 90 °C, in the same 30 °C room. The headroom over the room grows from 40 °C to 60 °C. On headroom alone, the current would grow by 22%. What does it really grow by?',
+      opts: ['Less than 22%, because hot copper makes more heat per amp', '22%, because only the headroom changed', 'More than 22%, because a hotter cable sheds heat faster'],
+      want: 'Less than 22%, because hot copper makes more heat per amp',
+      hint: 'The copper’s resistance changes too. Each amp makes more heat at 90 °C.',
+      hints: { '22%, because only the headroom changed': 'The copper’s resistance changes too. Each amp makes more heat at 90 °C.', 'More than 22%, because a hotter cable sheds heat faster': 'It does shed more heat, and that is the 22%. But each amp also makes more.' },
+      why: 'Heat goes with I², so the current goes with the square root of the heat allowed. On headroom alone, √(60 ÷ 40) = 1.22, so 22% more. But at 90 °C each amp makes 1.275 ÷ 1.197 = 1.065 times the heat it made at 70 °C. So √(1.5 ÷ 1.065) = 1.19, and the current grows by 19%, from near 98 A to near 117 A.' },
+    { name: 'Mixed: a long hot run', kind: 'typed', field: 'mixr', unit: 'Ω', dec: 3, base: {}, after: [[0.3, tween('T', 90, 2.4)]],
+      task: 'A 200 m run of 25 mm² copper runs at 90 °C. What is its resistance?',
+      answer: 0.176,
+      slips: [{ value: 0.138, hint: 'That is the cold value. Multiply by 1 + 0.00393 × 70.' }, { value: 0.187, hint: 'Count the degrees above 20 °C. 90 − 20 = 70.' }],
+      hint: 'Find R20 = 0.017241 × 200 ÷ 25. Then multiply by 1 + 0.00393 × 70.',
+      why: 'R20 = 0.017241 × 200 ÷ 25 = 0.138 Ω. At 90 °C, 0.138 × 1.275 = 0.176 Ω.' },
+    { name: 'Mixed: a long feeder', kind: 'pick', base: {}, after: [[0.3, (s) => { const r0 = Rof(s); s.mat = 'al'; s.barD = r0; tween('barD', Rof(s), 0.7)(s); }], [1.1, (s) => { s.tw = s.tw.filter((w) => w.k !== 'barD'); s.barD = null; tween('area', 1.64, 1.8)(s); }]],
+      task: 'A long feeder where weight and cost matter more than size. Which conductor fits, and how do you size it?',
+      opts: ['Aluminium, with 1.64 times copper’s area', 'Aluminium, at the same area as copper', 'Copper, because aluminium resists more at any size'],
+      want: 'Aluminium, with 1.64 times copper’s area',
+      hint: 'At the same size, aluminium resists 1.64 times as much.',
+      hints: { 'Aluminium, at the same area as copper': 'At the same size, aluminium resists 1.64 times as much.', 'Copper, because aluminium resists more at any size': 'Give aluminium more area and it matches copper’s resistance.' },
+      why: 'That is the trade. Copper gives the lower resistance for its size. Aluminium is lighter and cheaper per ampere. With 1.64 times the area, it matches copper’s resistance. Its joints need more care, because its oxide does not conduct. Marine cables use stranded copper.[^7]' },
+  ];
+  STEPS.forEach((d) => {
+    if (d.kind === 'typed') d.want = d.answer + ' ' + d.unit;
+    if (!d.show) d.read = d.task;
+    else if (/\[\[/.test(d.text) && !d.read) d.read = plain(d.text);
+  });
+  const I = { recall: 0, rho: 1, predict: 2, heat: 3, busbar: 4, line: 5, hot: 6, al: 7, alarea: 8, cable: 9, head: 10, mix: 11, feeder: 12 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const FINISH = 'Of the everyday conductor metals, copper carries current best for its size. Aluminium matches it with 1.64 times the area. Both resist more as they warm, because the shaking atoms get in the electrons’ way. A hotter cable makes more heat per amp, so it reaches its limit at fewer amps than a cold sum says.';
+  const EPI = 'https://episensor.com/knowledge-base/tools/conductor-resistance';
+  const OSX = 'https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance';
+
+  function fresh(i) { return mkState(STEPS[i].base); }
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false;
+  // The controls a screen lets Dan use: a SHOW screen's, and a puzzle's once it is answered,
+  // and only those of the card on show.
+  const CARD_OF = { temp: 'metal', mat: 'metal', area: 'metal', run: 'metal', amps: 'cable', lim: 'cable', cold: 'cable' };
+  function live(i, k) {
+    if (finished) return false;
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return false;
+    return k === 'card' ? i >= I.cable : CARD_OF[k] === st.card;
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r: r2(r) });
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });
+  const poly = (g, pts, cls) => add(g, 'polyline', { class: cls, points: pts.map((p) => r2(p[0]) + ',' + r2(p[1])).join(' ') });
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const tri = (g, pts, cls) => add(g, 'path', { class: cls, d: 'M' + pts.map((p) => r2(p[0]) + ' ' + r2(p[1])).join(' L') + ' Z' });
+  const metalSvg = el('metal'), mst = el('mst'), mlat = el('mlat'), mlab = el('mlab'), cableSvg = el('cable'), cst = el('cst');
+
+  // ---------- the lattice: atoms shake about their places, free electrons drift and bump ----------
+  // A cartoon: the shake is exaggerated to be seen; the bump rate follows the resistance's own factor.
+  const SX0 = 22, SX1 = 212, STY = 40, H1 = 64, NCOL = 8, DXA = (SX1 - SX0) / NCOL;
+  const SPEED = 44, TURN = 1.6, BUMP0 = 1.4, NEAR = 8.5, TRAIL = 28, PRE = 1.6, RUN = 4;
+  const hOf = (area) => H1 * area;                                   // the strip grows thicker with its area
+  const rowsOf = (area) => Math.max(2, Math.round(hOf(area) / 21.5));
+  const neOf = (area) => Math.round(5 * area);                       // more area, more room, more electrons
+  const amp = (T) => 1.6 + 4.4 * (T - 20) / 70;                      // how far each atom shakes, drawing units
+  const bumpRate = (st) => BUMP0 * factorOf(st.mat, st.T);           // bumps each second rise with R's factor
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const LAT = { t: 0, left: 0, E: [], rnd: rng(1), area: 1, hit: {}, sig: '' };
+  function newE(h) { const r = LAT.rnd; return { x: SX0 + r() * (SX1 - SX0), y: STY + 4 + r() * (h - 8), th: (r() - 0.5) * 2, wait: -Math.log(1 - r()), trail: [], acc: 0 }; }
+  function atomAt(c, r, st, t) {
+    const rows = rowsOf(st.area), dy = hOf(st.area) / rows, A = amp(st.T), ph = c * 7.31 + r * 3.17;
+    const hx = SX0 + DXA * (c + 0.5), hy = STY + dy * (r + 0.5);
+    return [hx + A * (0.62 * Math.sin(11.3 * t + ph) + 0.38 * Math.sin(17.9 * t + 2.1 * ph)),
+      hy + A * (0.62 * Math.cos(12.7 * t + 1.3 * ph) + 0.38 * Math.sin(15.1 * t + 0.7 * ph)), hx, hy];
+  }
+  function latStep(st, dt) {
+    LAT.t += dt;
+    const h = hOf(st.area), rows = rowsOf(st.area), dy = h / rows, top = STY + 3.5, bot = STY + h - 3.5, rate = bumpRate(st);
+    LAT.E.forEach((e) => {
+      e.th *= Math.exp(-TURN * dt);                                   // the cell's push turns it back along the strip
+      e.x += SPEED * Math.cos(e.th) * dt;
+      e.y += SPEED * Math.sin(e.th) * dt;
+      if (e.y < top) { e.y = Math.min(bot, 2 * top - e.y); e.th = -e.th; }
+      else if (e.y > bot) { e.y = Math.max(top, 2 * bot - e.y); e.th = -e.th; }
+      e.wait -= rate * dt;
+      if (e.wait <= 0) {
+        const c = K.clamp(Math.floor((e.x - SX0) / DXA), 0, NCOL - 1), r = K.clamp(Math.floor((e.y - STY) / dy), 0, rows - 1);
+        const a = atomAt(c, r, st, LAT.t);
+        if (Math.hypot(e.x - a[0], e.y - a[1]) < NEAR) {             // it meets a shaking atom: knocked off course
+          const away = Math.atan2(e.y - a[1], e.x - a[0]);
+          e.th = K.clamp(away + (LAT.rnd() - 0.5) * 1.4, -2.2, 2.2);
+          e.wait = -Math.log(1 - LAT.rnd());
+          e.trail.push([e.x, e.y]);
+          LAT.hit[c + ',' + r] = LAT.t;
+        }
+      }
+      if (e.x > SX1) { e.x -= SX1 - SX0; e.trail = []; }
+      else if (e.x < SX0) { e.x += SX1 - SX0; e.trail = []; }
+      e.acc += dt;
+      if (e.acc >= 0.05) { e.acc = 0; e.trail.push([e.x, e.y]); }
+      while (e.trail.length > TRAIL) e.trail.shift();
+    });
+  }
+  function latSim(st, secs) { for (let s = 0; s < secs; s += 1 / 30) latStep(st, 1 / 30); }
+  function latReset(st, seed) {
+    LAT.rnd = rng(seed); LAT.t = 0; LAT.area = st.area; LAT.hit = {};
+    const h = hOf(st.area), n = neOf(st.area);
+    LAT.E = [];
+    for (let k = 0; k < n; k++) { const e = newE(h); e.x = SX0 + (k + 0.2 + 0.6 * LAT.rnd()) / n * (SX1 - SX0); LAT.E.push(e); }
+    latSim(st, PRE);
+  }
+  // The area changed: stretch the lattice, then add or drop electrons to fit the room.
+  function latFit(st) {
+    if (Math.abs(st.area - LAT.area) < 1e-9) return;
+    const k = st.area / LAT.area, h = hOf(st.area), n = neOf(st.area);
+    LAT.E.forEach((e) => { e.y = STY + (e.y - STY) * k; e.trail.forEach((p) => { p[1] = STY + (p[1] - STY) * k; }); });
+    LAT.area = st.area;
+    while (LAT.E.length > n) LAT.E.pop();
+    while (LAT.E.length < n) LAT.E.push(newE(h));
+  }
+  const sigOf = (i, st) => i + '|' + st.T.toFixed(3) + '|' + st.area.toFixed(3) + '|' + st.mat;
+  function latSync(i, st, entering) {
+    const sig = sigOf(i, st);
+    if (entering || !LAT.sig || !LAT.E.length || (instant() && sig !== LAT.sig)) {
+      latReset(st, i + 1);
+      if (instant()) { latSim(st, RUN); LAT.left = 0; } else LAT.left = entering ? (STEPS[i].show ? RUN : 0) : Math.max(LAT.left, 2.5);
+    } else if (sig !== LAT.sig) { latFit(st); LAT.left = Math.max(LAT.left, 2.5); }
+    LAT.sig = sig;
+  }
+  function paintLat(st) {
+    const g = mlat;
+    g.textContent = '';
+    const rows = rowsOf(st.area), A = amp(st.T), t = LAT.t;
+    latFit(st);
+    const rg = add(g, 'g'), ag = add(g, 'g'), tg = add(g, 'g'), eg = add(g, 'g');
+    for (let r = 0; r < rows; r++) for (let c = 0; c < NCOL; c++) {
+      const a = atomAt(c, r, st, t), h = LAT.hit[c + ',' + r];
+      circle(rg, a[2], a[3], A + 3.4, h != null && t - h < 0.3 ? 'ring hit' : 'ring');
+      circle(ag, a[0], a[1], 3.4, 'atom');
+    }
+    LAT.E.forEach((e) => {
+      if (e.trail.length) poly(tg, e.trail.concat([[e.x, e.y]]), 'trail');
+      circle(eg, e.x, e.y, 2.6, 'elec');
+    });
+  }
+
+  // ---------- card 1: the metal ----------
+  const BX = 262, BW = 22, BY0 = 40, BY1 = 184, BMAX = 1.5;
+  const yR = (R) => BY1 - K.clamp(R, 0, BMAX) / BMAX * (BY1 - BY0);
+  function paintMetal(i, st) {
+    const g = mst, tx = mlab;
+    g.textContent = ''; tx.textContent = '';
+    const h = hOf(st.area), ym = STY + h / 2, cu = st.mat === 'cu', CY = 206;
+    // the strip, and the cell that pushes the electrons through it
+    poly(g, [[111, CY], [12, CY], [12, ym], [SX0, ym]], 'w');
+    poly(g, [[123, CY], [222, CY], [222, ym], [SX1, ym]], 'w');
+    line(g, 111, CY - 6, 111, CY + 6, 'plate s');
+    line(g, 123, CY - 12, 123, CY + 12, 'plate');
+    rect(g, SX0, STY, SX1 - SX0, h, cu ? 'cuS' : 'alS', 3);
+    text(tx, 104, CY - 6, '−', 'tb13', 'end');
+    text(tx, 130, CY - 6, '+', 'tb13', 'start');
+    text(tx, 143, CY - 6, 'Cell', 'km', 'start');
+    text(tx, SX0, 28, (cu ? 'Copper' : 'Aluminium') + ', 100' + NB + 'm of ' + K.fmt(A0 * st.area, { decimals: 2 }) + NB + 'mm²', 'tb12', 'start');
+    text(tx, (SX0 + SX1) / 2, STY + h + 15, 'Electrons drift this way →', 'km');
+    // the key, inside the drawing
+    circle(g, 26, 228, 7, 'ring'); circle(g, 26, 228, 3.4, 'atom');
+    text(tx, 40, 232, 'Atom, ringed by how far it shakes', 'km', 'start');
+    line(g, 12, 247, 22, 243, 'trail'); circle(g, 26, 243, 2.6, 'elec');
+    text(tx, 40, 248, 'Free electron, and its recent path', 'km', 'start');
+    // the resistance bar for 100 m, with copper's mark when the strip is aluminium
+    const R = Rof(st), R20 = R20of(st), Rc = RcuMark(st), Rb = st.barD == null ? R : st.barD;
+    text(tx, BX + BW / 2, 28, 'Resistance, Ω', 'tb12');
+    rect(g, BX, BY0, BW, BY1 - BY0, 'barT', 3);
+    rect(g, BX, yR(Rb), BW, BY1 - yR(Rb), 'barF', 0);
+    [0, 0.5, 1, 1.5].forEach((v) => { line(g, BX - 4, yR(v), BX, yR(v), 'tick'); text(tx, BX - 6, yR(v) + 4, v === 0 ? '0' : v.toFixed(1), 'km', 'end'); });
+    const labs = [];
+    if (st.T - 20 >= 2.5) {
+      line(g, BX, yR(R20), BX + BW, yR(R20), 'omk');
+      labs.push({ y: yR(R20), text: '20' + NB + '°C', cls: 'km' });
+    }
+    if (!cu) {
+      line(g, BX - 4, yR(Rc), BX + BW + 4, yR(Rc), 'halo');
+      line(g, BX - 4, yR(Rc), BX + BW + 4, yR(Rc), 'cmk');
+      labs.push({ y: yR(Rc), text: 'Copper', cls: 'tb12' });
+    }
+    labs.sort((a, b) => a.y - b.y);
+    if (labs.length === 2 && labs[1].y - labs[0].y < 14) { const m = (labs[0].y + labs[1].y) / 2; labs[0].y = m - 7; labs[1].y = m + 7; }
+    labs.forEach((l) => text(tx, BX + BW + 7, l.y + 4, l.text, l.cls, 'start'));
+    paintLat(st);
+    const hot = st.T >= 21 ? 'warm, ' + Math.round(st.T) + ' °C: its atoms shake harder and its electrons bump more often' : 'at 20 °C: its atoms shake a little and its electrons bump now and then';
+    metalSvg.setAttribute('aria-label', 'Close up, a ' + (cu ? 'copper' : 'aluminium') + ' strip, ' + hot + '. Free electrons drift left to right, pushed by a cell. ' +
+      'Beside it, a bar for the resistance of 100 m' + (cu ? '.' : ', with a mark for copper of 2.5 mm² at the same temperature.'));
+  }
+
+  // ---------- card 2: the cable ----------
+  const CX = 98, CYC = 102, RCU = 30, RINS = 52;
+  const TBX = 290, TBW = 14, TY0 = 22, TY1 = 182;
+  const yT = (T) => TY1 - (K.clamp(T, 20, 120) - 20) * (TY1 - TY0) / 100;
+  function arrow(g, x1, y1, x2, y2) {
+    const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+    line(g, x1, y1, x2 - ux * 7, y2 - uy * 7, 'heat');
+    tri(g, [[x2, y2], [x2 - ux * 9 - uy * 4.5, y2 - uy * 9 + ux * 4.5], [x2 - ux * 9 + uy * 4.5, y2 - uy * 9 - ux * 4.5]], 'heatf');
+  }
+  function paintCable(i, st) {
+    const g = cst;
+    g.textContent = '';
+    const T = Tc(st.I), Tk = Tcold(st.I), heat = (T - ROOM) / RTH, past = Math.round(T) > st.lim, LD = st.limD == null ? st.lim : st.limD;
+    // heat leaves outwards into the room, more the more the copper makes
+    const len = heat > 0.02 ? 6 + 1.6 * heat : 0;
+    let tip = null;
+    for (let k = 0; k < 8; k++) {
+      const a = (22.5 + 45 * k) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+      if (len > 0) arrow(g, CX + (RINS + 4) * ca, CYC + (RINS + 4) * sa, CX + (RINS + 4 + len) * ca, CYC + (RINS + 4 + len) * sa);
+      if (k === 6) tip = [CX + (RINS + 4 + len) * ca, CYC + (RINS + 4 + len) * sa];
+    }
+    circle(g, CX, CYC, RINS, 'insf');
+    circle(g, CX, CYC, RCU, 'cuf');
+    text(g, CX, CYC - 2, 'Copper', 'tb12');
+    text(g, CX, CYC + 14, '25' + NB + 'mm²', 't12');
+    text(g, 8, 18, 'Room 30' + NB + '°C', 'km', 'start');
+    if (len > 0) text(g, tip[0] + 6, tip[1] + 4, 'Heat out', 'km', 'start');
+    line(g, CX, CYC + RINS + 2, CX, 186, 'lead1');
+    text(g, CX, 202, 'Insulation and air: 5' + NB + 'K·m/W', 'km');
+    // the thermometer bar: the conductor's temperature, the insulation's limit in red
+    rect(g, TBX, TY0, TBW, TY1 - TY0, 'thT', 3);
+    rect(g, TBX + 2, yT(T), TBW - 4, TY1 - yT(T), 'thF', 0);
+    [20, 40, 60, 80, 100, 120].forEach((v) => { line(g, TBX + TBW, yT(v), TBX + TBW + 3, yT(v), 'tick'); text(g, TBX + TBW + 5, yT(v) + 4, v, 'km', 'start'); });
+    text(g, TBX + TBW + 5, 11, '°C', 'km', 'start');
+    line(g, TBX - 4, yT(LD), TBX + TBW + 2, yT(LD), 'lim');
+    text(g, TBX + TBW + 5, yT(LD) + 4, 'Limit', 'tw12', 'start');
+    const labs = [{ y: yT(T), text: 'Conductor', cls: past ? 'tw12' : 'tb12' }];
+    if (st.cold) {
+      tri(g, [[TBX - 2, yT(Tk)], [TBX - 12, yT(Tk) - 6], [TBX - 12, yT(Tk) + 6]], 'mkp');
+      labs.push({ y: yT(Tk), text: 'R held cold', cls: 'km' });
+    }
+    line(g, TBX, yT(T), TBX + TBW, yT(T), 'lv' + (past ? ' bad' : ''));
+    tri(g, [[TBX - 2, yT(T)], [TBX - 12, yT(T) - 6], [TBX - 12, yT(T) + 6]], 'mkr' + (past ? ' bad' : ''));
+    labs.sort((a, b) => a.y - b.y);
+    if (labs.length === 2 && labs[1].y - labs[0].y < 15) { const m = (labs[0].y + labs[1].y) / 2; labs[0].y = m - 7.5; labs[1].y = m + 7.5; }
+    labs.forEach((l) => text(g, TBX - 16, l.y + 4, l.text, l.cls, 'end'));
+    const where = past ? 'past' : Math.round(T) === st.lim ? 'on' : 'under';
+    cableSvg.setAttribute('aria-label', 'A cable cut across: a 25 mm² copper core inside its insulation, with heat flowing out into a 30 °C room. ' +
+      'A thermometer bar beside it has the insulation’s limit at ' + st.lim + ' °C as a red line. The conductor’s marker sits ' + where + ' the line' +
+      (st.cold ? ', and a second marker shows where it would sit if its resistance stayed at its 20 °C value.' : '.'));
+  }
+
+  // ---------- words ----------
+  const ohm = (R) => K.fmt(R, { decimals: 3 }) + NB + 'Ω';
+  function sayMetal(st) {
+    const mat = st.mat === 'cu' ? 'copper' : 'aluminium', R = Rof(st);
+    const size = '100' + NB + 'm of ' + K.fmt(A0 * st.area, { decimals: 2 }) + NB + 'mm² ' + mat;
+    let s;
+    if (st.T < 20.5) s = 'At 20' + NB + '°C the atoms shake only a little, and the electrons bump now and then. This ' + size + ' resists ' + ohm(R) + '.';
+    else s = 'At ' + Math.round(st.T) + NB + '°C the atoms shake harder, and the electrons bump more often. This ' + size + ' resists ' + K.fmt(riseOf(st), { decimals: 1 }) + '% more than at 20' + NB + '°C, ' + ohm(R) + '.';
+    if (st.mat === 'al') {
+      const r = R / RcuMark(st);
+      if (Math.abs(r - 1) < 0.005) s += ' That matches copper of 2.5' + NB + 'mm² at the same temperature.';
+      else if (r > 1) s += ' That is ' + K.fmt(r, { decimals: 2 }) + ' times copper of 2.5' + NB + 'mm² at the same temperature.';
+      else s += ' That is less than copper of 2.5' + NB + 'mm² at the same temperature.';
+    }
+    return s;
+  }
+  function sayCable(st) {
+    if (st.I < 0.5) return 'With no current the copper makes no heat, so it sits at the room’s 30' + NB + '°C.';
+    const T = Math.round(Tc(st.I)), A = Math.round(st.I), L = st.lim;
+    let s = 'At ' + A + NB + 'A the copper settles at ' + T + NB + '°C, where the heat it makes equals the heat it loses. ' +
+      (T > L ? 'That is past the ' + L + NB + '°C line.' : T === L ? 'That is on the ' + L + NB + '°C line.' : 'That is under the ' + L + NB + '°C line.');
+    if (st.cold) {
+      const k = Math.round(Tcold(st.I));
+      s += ' Held at its 20' + NB + '°C resistance, the sum would put it at ' + k + NB + '°C' + (k < T ? ', lower than it really runs.' : '.');
+    }
+    return s;
+  }
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return '';
+    return st.card === 'metal' ? sayMetal(st) : sayCable(st);
+  }
+  function richInto(node, s) {
+    node.textContent = '';
+    clean(s).split(/(\[\[[^\]]+\]\])/).forEach((p) => {
+      const m = /^\[\[(.+)\]\]$/.exec(p);
+      if (m) node.appendChild(K.el('span', { class: 'term' }, m[1]));
+      else if (p) node.appendChild(document.createTextNode(p));
+    });
+  }
+
+  // ---------- what a screen plays: timed actions and smooth moves ----------
+  const busy = (st) => !!st.seq || st.tw.length > 0;
+  function runTw(st, all) {
+    if (!st.tw.length) return false;
+    st.tw = st.tw.filter((w) => {
+      const p = all || instant() ? 1 : K.clamp((CLK - w.t0) / w.dur, 0, 1);
+      st[w.k] = p >= 1 ? w.to : K.lerp(w.from, w.to, K.ease(p));
+      return p < 1;
+    });
+    return true;
+  }
+  function runSeq(st, all) {
+    if (!st.seq) return false;
+    let did = false;
+    while (st.seq && st.seq.length && (all || instant() || CLK - st.seqT0 >= st.seq[0][0])) { st.seq.shift()[1](st); did = true; }
+    if (st.seq && !st.seq.length) st.seq = null;
+    return did;
+  }
+  function startSeq(st, list) {
+    st.seq = list && list.length ? list.slice() : null;
+    st.seqT0 = CLK;
+    if (instant()) { runSeq(st, true); runTw(st, true); } else runSeq(st, false);
+  }
+  // Dan takes over: anything still playing jumps to its end, and his move starts from there.
+  function takeOver(i) {
+    const st = S[i];
+    FAST = true;
+    try { runSeq(st, true); runTw(st, true); } finally { FAST = false; }
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const idx = (v) => K.clamp(Math.round(v) || 0, 0, STEPS.length - 1);
+  const at = () => idx(stepper.get());
+  const CTL = {
+    card: K.choice({ id: 'card', label: 'Picture', options: [{ value: 'metal', label: 'The metal' }, { value: 'cable', label: 'The cable' }], value: 'metal', into: '#tabs' }),
+    temp: K.control({ id: 'temp', label: 'Temperature', min: 20, max: 90, step: 1, value: 20, fmt: (v) => Math.round(v) + NB + '°C', snap: [70, 90], into: '#c-temp' }),
+    mat: K.choice({ id: 'mat', label: 'Material', options: [{ value: 'cu', label: 'Copper' }, { value: 'al', label: 'Aluminium' }], value: 'cu', into: '#c-mat' }),
+    area: K.control({ id: 'area', label: 'Area, times copper’s', min: 1, max: 2, step: 0.01, value: 1, fmt: (v) => K.fmt(v, { decimals: 2 }) + '×', snap: [1.64], into: '#c-area' }),
+    amps: K.control({ id: 'amps', label: 'Current', min: 0, max: 130, step: 1, value: 60, fmt: (v) => Math.round(v) + NB + 'A', snap: [98, 108, 117], into: '#c-amps' }),
+    lim: K.choice({ id: 'lim', label: 'Insulation limit', options: [{ value: '70', label: '70 °C' }, { value: '90', label: '90 °C' }], value: '70', into: '#c-lim' }),
+    cold: K.toggle({ id: 'cold', label: 'Hold R cold', value: false, hint: 'Work the sum as if R stayed at its 20 °C value', into: '#c-cold' }),
+  };
+  // 70 °C marked in teal on the temperature scale; its 90 °C end is teal too.
+  (function markScale() {
+    const sc = CTL.temp.el.querySelector('.k-scale');
+    if (!sc) return;
+    const t = (70 - 20) / 70;
+    const mk = K.el('span', { class: 'tmark', style: 'left: calc(13px + (100% - 26px) * ' + t.toFixed(4) + ')' }, '70' + NB + '°C');
+    sc.insertBefore(mk, sc.lastElementChild);
+  })();
+  const CK = Object.keys(CTL);
+  const pushed = {};
+  CK.forEach((k) => { pushed[k] = CTL[k].get(); });
+  function ctlVal(st, k) {
+    if (k === 'temp') return K.clamp(Math.round(st.T), 20, 90);
+    if (k === 'area') return K.clamp(Math.round(st.area * 100) / 100, 1, 2);
+    if (k === 'amps') return K.clamp(Math.round(st.I), 0, 130);
+    if (k === 'lim') return String(st.lim);
+    if (k === 'cold') return !!st.cold;
+    if (k === 'mat') return st.mat;
+    return st.card;
+  }
+  function apply(st, k, v) {
+    st.limD = null; st.barD = null;
+    if (k === 'temp') st.T = +v;
+    else if (k === 'area') st.area = +v;
+    else if (k === 'amps') st.I = +v;
+    else if (k === 'lim') st.lim = +v;
+    else if (k === 'cold') st.cold = !!v;
+    else if (k === 'mat') { st.mat = v; LAT.left = Math.max(LAT.left, 2.5); }
+    else { st.card = v; if (v === 'metal') LAT.left = Math.max(LAT.left, RUN); }
+  }
+  // The page moves the controls itself (silently, so it is not taken for Dan's move).
+  function push() {
+    const st = S[at()];
+    CK.forEach((k) => { const v = ctlVal(st, k); if (CTL[k].get() !== v) CTL[k].set(v, true); pushed[k] = CTL[k].get(); });
+  }
+  K.readout({ id: 'resistance', label: 'Resistance', unit: 'Ω', decimals: 3, into: '#outs1' });
+  K.readout({ id: 'riseOverCold', label: 'Rise over 20 °C', unit: '%', decimals: 1, into: '#outs1' });
+  K.readout({ id: 'conductorTemp', label: 'Conductor temperature', unit: '°C', decimals: 0, into: '#outs2' });
+  el('finish').textContent = FINISH;
+
+  const runBtn = K.button({ label: 'Watch them move again', secondary: true, into: '#c-run', press: () => {
+    const i = at();
+    if (!live(i, 'run')) return;
+    LAT.left = RUN;
+    K.refresh();
+  } });
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+    K.refresh();
+  } }));
+  function afterRight(i) { startSeq(S[i], STEPS[i].after); }
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, accept: d.accept, decimals: d.dec, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = d.right || 'That’s it.'; afterRight(i); }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); afterRight(i); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) st.res = 'empty';
+    else if (st.pick === d.want) { st.res = 'right'; afterRight(i); }
+    else st.res = 'wrong';
+    K.refresh();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; K.refresh(); return; }
+    stepper.set(Math.max(0, at() - 1), true);
+    K.refresh();
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+    K.refresh();
+  } });
+
+  // One animation runs the screen: the lattice shaking and drifting, and any value easing to a new
+  // setting. With reduced motion (and under test) everything stands at its end.
+  const anim = K.anim({ button: false, label: 'The lattice', step: (dt) => {
+    if (finished || instant()) return false;
+    dt = Math.min(dt, 0.1);
+    CLK += dt;
+    const i = at(), st = S[i];
+    const a = runSeq(st, false), b = runTw(st, false);
+    const metal = st.card === 'metal';
+    if (metal && busy(st)) LAT.left = Math.max(LAT.left, 1);
+    let moved = false;
+    if (metal && LAT.left > 0) {
+      // It slows to a stop over its last 0.8 s, rather than freezing.
+      const sp = K.clamp(LAT.left / 0.8, 0, 1), m = sp < 1 ? K.ease(sp) : 1;
+      let left = dt * m;
+      latFit(st);
+      while (left > 1e-6) { const h = Math.min(left, 0.04); latStep(st, h); left -= h; }
+      LAT.left -= dt;
+      moved = true;
+    }
+    if (a || b) K.refresh();
+    else if (moved) paintLat(st);
+    return busy(st) || (metal && LAT.left > 0);
+  } });
+  function kick() { if (!instant() && !finished && (busy(S[at()]) || (S[at()].card === 'metal' && LAT.left > 0))) anim.play(); }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+  // The read-through's still of each step: the state its sentence ends on.
+  STEPS.forEach((d, i) => {
+    d.still = () => {
+      anim.pause(); FAST = true;
+      try {
+        S[i] = fresh(i);
+        const st = S[i];
+        if (!d.show) { st.res = 'right'; st.fbText = d.right || 'That’s it.'; if (d.kind === 'pick') st.pick = d.want; }
+        startSeq(st, d.show ? d.demo : d.after);
+        runSeq(st, true); runTw(st, true);
+        if (d.end) d.end(st);
+        latReset(st, i + 1); latSim(st, RUN); LAT.left = 0; LAT.sig = sigOf(i, st);
+      } finally { FAST = false; }
+      push();
+      K.refresh();
+    };
+  });
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const st = S[idx(p.step)];
+    return { resistance: Rof(st), riseOverCold: riseOf(st), conductorTemp: Tc(st.I) };
+  });
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i], entering = i !== lastStep;
+    if (entering) {
+      lastStep = i; enter('stepbox');
+      if (d.show) { S[i] = fresh(i); startSeq(S[i], d.demo); }
+    } else {
+      // Only the controls this screen shows move its picture; a hidden one is set back silently.
+      const mv = CK.filter((k) => p[k] !== pushed[k] && live(i, k));
+      if (mv.length) { takeOver(i); mv.forEach((k) => apply(S[i], k, p[k])); }
+    }
+    push();
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const st = S[i], right = st.res === 'right', metal = st.card === 'metal';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    richInto(task, d.show ? d.text : d.task);
+    el('card1').hidden = !metal;
+    el('card2').hidden = metal;
+    el('pane').hidden = i === I.recall && !right;
+    el('cap').hidden = !metal || el('pane').hidden || finished;
+    el('outs1').hidden = !metal;
+    el('outs2').hidden = metal;
+    el('tabs').hidden = !live(i, 'card');
+    const shows = {};
+    ['temp', 'mat', 'area', 'amps', 'lim', 'cold'].forEach((k) => { shows[k] = live(i, k); el('c-' + k).hidden = !shows[k]; });
+    el('c-run').hidden = !live(i, 'run') || REDUCE;
+    el('ctl').hidden = !Object.keys(shows).some((k) => shows[k]);
+
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, n) => {
+      x.el.hidden = n >= opts.length;
+      if (n >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, opts[n]));
+      x.el.setAttribute('aria-pressed', st.pick === opts[n] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((n) => { BOX[n].hidden = +n !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? 'That’s it.' : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = f;
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    if (d.show) why.textContent = ''; else richInto(why, d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !right;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    if (metal) { latSync(i, st, entering); paintMetal(i, st); } else paintCable(i, st);
+    if (entering && !metal) LAT.sig = '';
+    kick();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const mk = (o) => mkState(o);
+  K.check('At 20 °C annealed copper is 0.017241 Ω·mm²/m, the 100% IACS reference, and conductor aluminium at 61% IACS is 2.826 × 10⁻⁸ Ω·m, which is 0.02826 Ω·mm²/m', () =>
+    RHO.cu === 0.017241 && RHO.al === 0.02826 && Math.round(100 * RHO.cu / RHO.al) === 61, { source: EPI });
+  K.check('Aluminium needs roughly 1.6 times the cross-section for the same resistance: at 1.64 times copper’s area its 100 m reads 0.689 Ω against copper’s 0.690 Ω, and 1.130 Ω at copper’s own size', () =>
+    (RHO.al / RHO.cu).toFixed(2) === '1.64' && Rof(mk({ mat: 'al', area: 1.64 })).toFixed(3) === '0.689' && Rof(mk({})).toFixed(3) === '0.690' &&
+    Rof(mk({ mat: 'al' })).toFixed(3) === '1.130' && Math.abs(Rof(mk({ mat: 'al', area: 1.64 })) / RcuMark(mk({})) - 1) < 0.005, { source: EPI });
+  K.check('Resistance rises by 0.393% per °C from 20 °C, the coefficient being 1 ÷ (234.5 + 20) = 0.00393: 100 m of 2.5 mm² copper reads 0.690 Ω at 20 °C, 0.825 Ω (19.7% more) at 70 °C and 0.879 Ω (27.5% more) at 90 °C', () =>
+    K.near(1 / (234.5 + 20), ALPHA.cu, 1e-5) && Rof(mk({ T: 70 })).toFixed(3) === '0.825' && K.fmt(riseOf(mk({ T: 70 })), { decimals: 1 }) === '19.7' &&
+    Rof(mk({ T: 90 })).toFixed(3) === '0.879' && K.fmt(riseOf(mk({ T: 90 })), { decimals: 1 }) === '27.5' && riseOf(mk({})) === 0, { source: EPI });
+  K.check('In most metals resistivity increases with temperature, because the atoms’ vibrations get in the electrons’ way: from 20 °C to 90 °C the drawn shake, the bump rate and the resistance rise at every degree, for both metals', () => {
+    for (const m of ['cu', 'al']) for (let T = 20; T < 90; T++) {
+      const a = mk({ mat: m, T }), b = mk({ mat: m, T: T + 1 });
+      if (!(amp(T + 1) > amp(T) && bumpRate(b) > bumpRate(a) && Rof(b) > Rof(a))) return false;
+    }
+    return true;
+  }, { source: OSX });
+  K.check('The metal keeps its free electrons when hot: the strip holds the same electrons at 20 °C and 90 °C, and doubling the area doubles its rows of atoms and its electrons', () =>
+    neOf(1) === 5 && neOf(2) === 2 * neOf(1) && rowsOf(2) === 2 * rowsOf(1) && neOf.length === 1 &&
+    Rof(mk({ area: 2 })).toFixed(3) === '0.345' && K.near(Rof(mk({ area: 2 })) * 2, Rof(mk({})), 1e-12));
+  K.check('The cable: near 98 A it settles on its 70 °C line; the cold sum allows near 108 A, where it really settles at 80 °C, past the line; near 117 A it reaches 90 °C; at 60 A it sits at 44 °C, and with no current at the room’s 30 °C', () =>
+    Math.round(Ilim(70)) === 98 && Math.round(Tc(98)) === 70 && Math.round(Math.sqrt(40 / (RTH * RPM))) === 108 && Math.round(Tcold(108)) === 70 &&
+    Math.round(Tc(108)) === 80 && Math.round(Ilim(90)) === 117 && Math.round(Tc(117)) === 90 && Math.round(Tc(60)) === 44 && Tc(0) === ROOM &&
+    Tc(130) < 120 && Tc(117) > Tc(98));
+  K.check('Raising the limit from 70 °C to 90 °C: headroom alone (40 °C to 60 °C) would grow the current by 22%, but each amp makes 1.275 ÷ 1.197 = 1.065 times the heat, so it grows by 19%', () =>
+    Math.round(100 * (Math.sqrt(60 / 40) - 1)) === 22 && (1.275 / 1.197).toFixed(3) === '1.065' && factorOf('cu', 90).toFixed(3) === '1.275' &&
+    K.near(factorOf('cu', 70), 1.1965, 1e-9) && Math.round(100 * (Ilim(90) / Ilim(70) - 1)) === 19);
+  K.check('Worked by hand: 40 °C (slips 10, 22); 16.4 mm² (slips 6.1, 10), where 16 mm² resists 2.5% more; 0.259 Ω with the factor 1.197, or 0.258 Ω unrounded (slips 0.275, 0.042, 0.216); 0.176 Ω (slips 0.138, 0.187); the R1 + R2 multipliers 1.20 and 1.28 are 1 + 0.004 × 50 and × 70; √(60 ÷ 40) = 1.22 and √(1.5 ÷ 1.065) = 1.19', () => {
+    const sl = (k) => STEPS[k].slips.map((x) => x.value);
+    const eq = (a, b) => a.length === b.length && a.every((x, j) => K.near(x, b[j], 1e-9));
+    return STEPS[I.recall].answer === 20 * 2 && eq(sl(I.recall), [20 / 2, 20 + 2]) &&
+      (10 * 1.64).toFixed(1) === String(STEPS[I.alarea].answer) && (16.4 / 16).toFixed(3) === '1.025' && eq(sl(I.alarea), [+(10 / 1.64).toFixed(1), 10]) &&
+      (RHO.cu * 50 / 4).toFixed(3) === '0.216' && (0.216 * 1.197).toFixed(3) === String(STEPS[I.hot].answer) && (0.216 * factorOf('cu', 70)).toFixed(3) === String(STEPS[I.hot].accept[0]) &&
+      (1 + 0.004 * 50).toFixed(2) === '1.20' && (1 + 0.004 * 70).toFixed(2) === '1.28' && Math.sqrt(60 / 40).toFixed(2) === '1.22' && Math.sqrt(1.5 / 1.065).toFixed(2) === '1.19' && (0.6896 * 1.197).toFixed(3) === Rof(mk({ T: 70 })).toFixed(3) &&
+      eq(sl(I.hot), [+(0.216 * factorOf('cu', 90)).toFixed(3), +(0.216 * ALPHA.cu * 50).toFixed(3), 0.216]) &&
+      (RHO.cu * 200 / 25).toFixed(3) === '0.138' && (RHO.cu * 200 / 25 * factorOf('cu', 90)).toFixed(3) === String(STEPS[I.mix].answer) &&
+      eq(sl(I.mix), [+(RHO.cu * 200 / 25).toFixed(3), +(RHO.cu * 200 / 25 * factorOf('cu', 110)).toFixed(3)]) &&
+      STEPS[I.hot].want === '0.259 Ω' && STEPS[I.alarea].want === '16.4 mm²';
+  });
+  K.check('Each puzzle opens unanswered with its controls held back, and none shows its answer: the aluminium puzzle opens at copper’s size, the hot-run puzzles at 20 °C, the headroom puzzle at 98 A on the 70 °C line', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      return DO.every((i) => S[i].res === null && S[i].pick === null && !live(i, 'temp') && !live(i, 'amps') && !live(i, 'card')) &&
+        S[I.alarea].area === 1 && S[I.hot].T === 20 && S[I.mix].T === 20 && S[I.head].I === 98 && S[I.head].lim === 70 &&
+        S[I.recall].card === 'cable' && S[I.feeder].mat === 'cu' && S[I.predict].T === 20 && S[I.cable].I === 60 && live(I.rho, 'temp') && !live(I.rho, 'card') && !live(I.line, 'card') && live(I.cable, 'card');
+    } finally { S = keep; }
+  });
+
+  K.ready();
+</script>

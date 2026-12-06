@@ -1,0 +1,961 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  svg.pic { display: block; width: 100%; height: auto; max-width: 26rem; margin-inline: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .ctl { max-width: 26rem; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 8rem; min-height: 44px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  .pz .nav { flex-wrap: nowrap; }
+  .nav .k-btn { flex: 0 1 9rem; min-width: 0; }
+  .nav .k-btn:last-child { margin-left: auto; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+
+  /* The joint. */
+  svg .al { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; }
+  svg .cu { fill: var(--k-cat2); fill-opacity: .5; stroke: var(--k-cat2); stroke-width: 1.6; stroke-linejoin: round; }
+  svg .cab { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }
+  svg .st { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.3; }
+  svg .stl { stroke: var(--k-ink); stroke-width: 1; }
+  svg .iw { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.2; }
+  svg .paste { fill: var(--k-fill3); stroke: var(--k-muted); stroke-width: .8; }
+  svg .ox { fill: var(--k-muted); fill-opacity: .8; stroke: var(--k-ink); stroke-width: .6; stroke-linejoin: round; }
+  svg .film { fill: var(--k-cat1); fill-opacity: .45; stroke: var(--k-cat1); stroke-width: 1; }
+  svg .flow { fill: none; stroke: var(--k-accent2); stroke-width: 1.5; stroke-linejoin: round; }
+  svg .flowh { fill: var(--k-accent2); }
+  svg .heat { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-linecap: round; }
+  svg .heat.hot { stroke: var(--k-warn); }
+  svg .scorch { fill: var(--k-warn); fill-opacity: .3; }
+  svg .gripo { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .gripf { fill: var(--k-accent2); }
+  svg .lead { stroke: var(--k-ink); stroke-width: 1; }
+  svg .lp { fill: none; stroke-width: 2.2; stroke-linecap: round; }
+  svg .lp.on { stroke: var(--k-ink); } svg .lp.off { stroke: var(--k-muted); } svg .lp.red { stroke: var(--k-warn); }
+  svg .lph.on { fill: var(--k-ink); } svg .lph.off { fill: var(--k-muted); } svg .lph.red { fill: var(--k-warn); }
+  svg .t13 { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  svg .tb13 { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  svg .tw13 { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  /* The contacts. */
+  svg .rod { fill: var(--k-strong); }
+  svg .ag { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }
+  svg .arc { fill: none; stroke: var(--k-amber-line); stroke-width: 2.4; stroke-linejoin: round; }
+  svg .glow { fill: var(--k-fill2); }
+  svg .molten { fill: var(--k-amber-line); }
+  svg .bit { fill: var(--k-ink); }
+  svg .track { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  svg .barf { fill: var(--k-accent2); }
+  svg .otherm { stroke: var(--k-ink); stroke-width: 2.2; stroke-dasharray: 5 3; }
+  /* The close-up of the lug's edge. */
+  svg .inset { fill: var(--k-panel); stroke: none; }
+  svg .insetf { fill: none; stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .zoom { fill: none; stroke: var(--k-strong); stroke-width: 1; stroke-dasharray: 3 2; }
+</style>
+
+<p class="lead">An example joint: a copper lug bolted to an aluminium bar, seen from the side. It carries 400&nbsp;A, with 20&nbsp;µΩ across its clean faces. A second card shows a contactor’s contacts.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="k-controls ctl" id="modebox"><div id="c-mode"></div></div>
+    <div class="board">
+      <figure class="pane" id="pane">
+        <svg class="pic" id="joint" viewBox="0 -100 340 386" width="100%" role="img" aria-label=""><g id="jg"></g></svg>
+        <svg class="pic" id="cont" viewBox="0 0 340 352" width="100%" role="img" aria-label=""><g id="cg"></g></svg>
+      </figure>
+      <div class="side">
+        <div class="k-controls ctl" id="ctl">
+          <div id="c-months"></div>
+          <div id="c-wet"></div>
+          <div id="c-contact"></div>
+          <div id="c-pair"></div>
+          <div id="c-paste"></div>
+          <div id="c-area"></div>
+          <div id="c-mat"></div>
+          <div class="row" id="c-act"></div>
+        </div>
+        <div class="k-readouts" id="outs"></div>
+        <p class="say" id="say"></p>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption" id="cap">A sketch, not measured data. Heat is current squared times resistance. The monthly rise is chosen to show the loop.</p>
+
+<script>
+  // ---------- the rule ----------
+  const SRC_CUPAL = 'https://cupal.hu/en/knowledge-base/galvanic-corrosion-prevention';
+  const SRC_AL = 'https://episensor.com/knowledge-base/tools/conductor-resistance';
+  const I_LOAD = 400;                     // the load the picture chooses, A
+  const R0 = 20;                          // the clean joint's contact resistance, µΩ (chosen for the sketch)
+  const R_RED = 2 * R0;                   // the loop turns red past twice the clean value
+  const R_BURN = 200;                     // drawn burnt here, and the climb stops (a sketch)
+  const RISE = { dry: 0, rain: 0.01, salt: 0.04 };   // monthly rise at the clean joint's heat (a sketch)
+  const PASTE = 2;                        // paste halves the rise
+  const CU_AREA = 10;                     // the wetted copper, cm²
+  const CU_AL = 1.6;                      // aluminium's cross-section for the same resistance, times copper's
+  const heatOf = (R) => I_LOAD * I_LOAD * R / 1e6;   // I² × R, with R in µΩ
+  // The corrosion current runs only when all three hold: wet, touching, different metals.
+  const running = (st) => st.wet !== 'dry' && st.contact === 'bolt' && st.pair === 'cual';
+  // The monthly rise at the clean joint's heat: paste halves it, a smaller aluminium area speeds it.
+  const rateOf = (st) => running(st) ? RISE[st.wet] / (st.paste ? PASTE : 1) * (CU_AREA / st.area) : 0;
+  // Month by month the rise grows in step with the joint's heat (R / R0 at the same current).
+  const stepR = (R, r) => Math.min(R_BURN, R * (1 + r * R / R0));
+  // From resistance Rs, n months on at rate r (n may be part of a month).
+  function grow(Rs, r, n) {
+    const f = Math.floor(n);
+    let R = Rs;
+    for (let k = 0; k < f && R < R_BURN; k++) R = stepR(R, r);
+    return n > f && R < R_BURN ? K.lerp(R, stepR(R, r), n - f) : R;
+  }
+  const afterMonths = (r, n) => grow(R0, r, n);
+  // The oxide's resistance at the months shown, washer or not. A joint keeps the oxide it has grown:
+  // when a condition changes, st.hist records the month and resistance it changed at, and the new
+  // rate runs on from there. A joint with no history has run on its present setting from month 0.
+  function rxOf(st) {
+    const m = K.clamp(st.months, 0, 24);
+    let R = R0, from = 0, r = rateOf(st);
+    (st.hist || []).forEach((h) => { if (h.m <= m) { R = h.R; from = h.m; r = h.r; } });
+    return grow(R, r, m - from);
+  }
+  // A condition changes at the months shown: the oxide so far stays, and only the growth from here on changes.
+  function rebase(st, change) {
+    const m = K.clamp(st.months, 0, 24), Rx = rxOf(st);
+    const h = (st.hist || [{ m: 0, R: R0, r: rateOf(st) }]).filter((x) => x.m < m);
+    change(st);
+    h.push({ m, R: Rx, r: rateOf(st) });
+    st.hist = h;
+  }
+  // The contact resistance after the months shown, or null when the washer opens the circuit.
+  const resOf = (st) => st.contact !== 'bolt' ? null : rxOf(st);
+  // How much oxide is drawn (0 to 1), and the bolt's grip as the oxide swells (no figures).
+  const oxOf = (st) => Math.sqrt(K.clamp((rxOf(st) - R0) / (R_BURN - R0), 0, 1));
+  const gripOf = (ox) => 1 - 0.7 * ox;
+  const isBurnt = (R) => R != null && R >= R_BURN - 1e-9;
+  // The contacts card: the two materials compared, no figures.
+  const MAT = {
+    ag: { name: 'Fine silver', cr: 0.35, weld: 0.8, wear: 0.75 },
+    sno: { name: 'Silver-tin oxide', cr: 0.6, weld: 0.3, wear: 0.35 },
+  };
+  const r1 = (v) => Math.round(v * 10) / 10;
+
+  const NB = '\u00a0';
+  const el = (id) => document.getElementById(id);
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const nbsp = (s) => String(s).replace(/(\d) (?=(?:µΩ|W|A|V|K|°C|cm²|mm²|times|months?)(?![A-Za-z]))/g, '$1' + NB);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  let CLK = 0, FAST = false;
+  const instant = () => REDUCE || FAST || testing();
+  const monthsF = (v) => { const n = Math.round(v); return n + NB + (n === 1 ? 'month' : 'months'); };
+
+  // ---------- each screen's own state, and what the picture shows easing towards it ----------
+  const FILM = { dry: 0, rain: 0.55, salt: 1 };
+  function targets(st) {
+    const R = resOf(st);
+    return { oxD: oxOf(st), filmD: FILM[st.wet], flowD: running(st) ? 1 : 0, pasteD: st.paste ? 1 : 0, washD: st.contact === 'bolt' ? 0 : 1,
+      heatD: R == null ? 0 : heatOf(R) / heatOf(R_BURN), pairD: st.pair === 'cucu' ? 1 : 0, burnD: isBurnt(R) ? 1 : 0, matD: st.mat === 'ag' ? 0 : 1 };
+  }
+  const EASE_T = 0.6;
+  function easeDisp(st, dt) {
+    const t = targets(st);
+    let moved = false;
+    Object.keys(t).forEach((k) => {
+      const v = st[k];
+      if (v !== t[k]) { st[k] = v < t[k] ? Math.min(t[k], v + dt / EASE_T) : Math.max(t[k], v - dt / EASE_T); moved = true; }
+    });
+    return moved;
+  }
+  const syncDisp = (st) => { Object.assign(st, targets(st)); };
+  const dispBusy = (st) => { const t = targets(st); return Object.keys(t).some((k) => st[k] !== t[k]); };
+  function mkState(base) {
+    const s = Object.assign({ mode: 'joint', wet: 'salt', contact: 'bolt', pair: 'cual', paste: false, area: 10, months: 0,
+      mat: 'ag', pos: 0, carc: 0, oarc: 0, spot: 0, bits: 0,
+      hist: null, newD: 0,
+      res: null, pick: null, tries: 0, why: false, fbText: '', shown: false, moved: false, seq: null, seqT0: 0, tw: [] }, base || {});
+    syncDisp(s);
+    return s;
+  }
+
+  // ---------- actions a screen plays ----------
+  const tween = (k, to, dur) => (s) => { s.tw = s.tw.filter((w) => w.k !== k); s.tw.push({ k, from: s[k], to, dur, t0: CLK }); };
+  const setK = (k, v) => (s) => { s[k] = v; };
+  const setAll = (o) => (s) => { Object.assign(s, o); };
+  // A condition changes on a joint in service: the oxide it has grown stays.
+  const setC = (o) => (s) => rebase(s, (x) => Object.assign(x, o));
+  // A new joint: the months start again from a clean joint, marked as new for a moment.
+  const newJoint = (o) => (s) => { s.tw = s.tw.filter((w) => w.k !== 'months'); Object.assign(s, o, { months: 0, hist: null, newD: 1 }); syncDisp(s); tween('newD', 0, 2)(s); };
+  const at0 = (t0, list) => list.map((q) => [q[0] + t0, q[1]]);
+  // Close: the faces come together, a brief closing arc, then a spot of molten metal that cools.
+  const CLOSE = [[0, setAll({ oarc: 0, bits: 0, carc: 0, spot: 0 })], [0, tween('pos', 1, 0.7)], [0.5, setK('carc', 1)], [0.66, setK('spot', 1)],
+    [0.66, tween('carc', 0, 0.3)], [1.0, tween('spot', 0, 0.8)]];
+  // Open: the faces part, drawing a longer arc that carries a little metal off them.
+  const OPEN = [[0, setAll({ carc: 0, spot: 0, bits: 0, oarc: 0 })], [0, tween('pos', 0, 1.0)], [0.06, tween('oarc', 1, 0.3)], [0.12, tween('bits', 1, 1.1)]];
+
+  // ---------- the lesson: SHOW screens demonstrate, DO screens are puzzles ----------
+  const STEPS = [
+    { name: 'Still there?', kind: 'pick', base: {},
+      task: `Remember the lead-acid cell. Why does it give about 2 V?`,
+      opts: [`Each plate material has its own potential, and the gap is the voltage`, `The strength of the acid between the plates sets it`, `The area of the plates sets it, so bigger cells give more`],
+      want: `Each plate material has its own potential, and the gap is the voltage`,
+      hint: `The acid strength nudges it a little as the cell charges and discharges. The two plate materials set the roughly 2 V.`,
+      hints: { 'The strength of the acid between the plates sets it': `The acid strength nudges it a little as the cell charges and discharges. The two plate materials set the roughly 2 V.`, 'The area of the plates sets it, so bigger cells give more': `Bigger plates give more amp-hours, not more volts.` },
+      why: `Each plate material sits at its own potential in the acid. The difference is the cell's voltage. Any two different metals joined by a wet, conductive film make a cell the same way.`, right: 'Still there.' },
+    { name: 'Two metals, one cell', show: true, base: { wet: 'dry' },
+      demo: [[0.2, setC({ wet: 'salt' })], [0.8, tween('months', 6, 2.6)]], end: setAll({ wet: 'salt', months: 6 }),
+      text: `Here a copper lug is bolted to an aluminium bar in damp, salty air. The two metals sit at different potentials, like a cell's two plates. A wet film joins them at the edge. The bolt shorts this cell. So a small current runs while the film is wet. The current leaves the more active metal through the film and carries it away. Next to copper, aluminium is the active one. So the aluminium is eaten. The copper is spared, so it is called the noble metal. This is [[galvanic corrosion]].`,
+      read: `At 6 months in salt spray, arrows run from the aluminium into the film, across to the copper, and back through the bolted faces. A thin grey oxide has started at the aluminium's edge. The joint reads 26.0 µΩ and 4.2 W.` },
+    { name: 'A dry switchboard', kind: 'pick', base: {},
+      task: `The same lug and bar sit inside a dry switchboard. Which metal corrodes?`,
+      opts: [`The aluminium, slowly, because the copper still touches it`, `Neither, because no wet film joins them`, `The copper, because it is the noble metal`],
+      want: `Neither, because no wet film joins them`,
+      hint: `The current needs a wet film to leave the aluminium.`,
+      hints: { 'The aluminium, slowly, because the copper still touches it': `The current needs a wet film to leave the aluminium.`, 'The copper, because it is the noble metal': `The noble metal is the one spared.` },
+      why: `A cell needs an electrolyte. With no wet film, no current runs. So the difference in potential corrodes nothing. With Wetness set to Dry, the joint stays at 20.0 µΩ as the months pass.` },
+    { name: 'Three conditions', show: true, base: { months: 12 },
+      demo: [[0.3, setC({ wet: 'dry' })], [1.3, setC({ wet: 'salt', pair: 'cucu' })], [2.3, setC({ pair: 'cual', contact: 'washer' })]],
+      end: setAll({ wet: 'salt', pair: 'cual', contact: 'washer', months: 12 }),
+      text: `Three things must hold at once. Two different metals in contact. A wet film joining them. A big enough difference in potential to drive the current. Copper and aluminium differ by 0.55 V. That is nearly four times the 0.15 V guidance for sea air.[^12] Remove any one condition and the corrosion stops. Each has its own control here: Wetness, Contact and Metal pair. The insulating washer and sleeve have a cost. They break the metal contact, so the load current stops too.`,
+      read: `With salt spray, a bolted contact and copper on aluminium, arrows run. With Dry, or with Copper on copper, they stop. The oxide already grown stays at 36.8 µΩ, but no more grows. The insulating washer and sleeve stop them too, and Load current reads 0 A.` },
+    { name: 'Stop it, keep the current', kind: 'pick', base: { months: 12 },
+      task: `Which change stops the corrosion and still lets the joint carry its current?`,
+      opts: [`Fit an insulating washer and sleeve`, `Coat the faces with jointing paste`, `Move the joint into a dry, sealed enclosure`],
+      want: `Move the joint into a dry, sealed enclosure`,
+      hint: `It stops the corrosion, but it opens the circuit, so the load current falls to 0 A.`,
+      hints: { 'Fit an insulating washer and sleeve': `It stops the corrosion, but it opens the circuit, so the load current falls to 0 A.`, 'Coat the faces with jointing paste': `With paste on, the arrows slow, but they still run.` },
+      why: `Taking the water away removes the electrolyte. The joint still carries 400 A. The washer and sleeve stop the corrosion but open the circuit. Paste keeps some water off the faces, so it slows the attack. It does not stop it. A joint pasted from new still reaches 37.6 µΩ by 24 months in salt spray.` },
+    { name: 'The runaway loop', show: true, base: { months: 0 },
+      demo: [[0.1, tween('months', 12, 1.5)], [1.8, tween('months', 24, 1.6)]], end: setK('months', 24),
+      text: `Corroding aluminium turns to aluminium oxide, which is an insulator. So the joint's [[contact resistance]] rises. The oxide also takes up more room than the metal it came from. It pushes the faces apart and loosens the bolt. A looser bolt presses the faces together less hard. So the resistance rises again. More resistance at the same current makes more heat. Corrosion is a chemical reaction, and like insulation ageing, it runs faster when hot. So the resistance climbs again. Drag the months on.`,
+      read: `At 12 months in salt spray, the joint reads 36.8 µΩ and 5.9 W. That is up from 3.2 W, but still modest. At 24 months it reads 166.6 µΩ and 26.7 W, and the loop is red.` },
+    { name: 'Four times the resistance', kind: 'typed', field: 'jheat', unit: 'W', dec: 1, want: '12.8 W', base: {},
+      task: `The lug carries 400 A. Clean, its contact resistance was 20 µΩ, making 3.2 W. Oxide has pushed it to 80 µΩ. How much heat does the joint make now?`,
+      answer: 12.8,
+      slips: [{ value: 0.032, hint: `That is the volt drop across it, I × R. Heat is I² × R.` }, { value: 12800, hint: `A microhm is a millionth of an ohm, not a thousandth.` }, { value: 51.2, hint: `Only the current is squared. At the same current, heat rises in step with R.` }],
+      hint: `Heat = I² × R, with 80 µΩ written as 0.000080 Ω.`,
+      why: `400 × 400 × 0.000080 = 12.8 W. Four times the resistance gives four times the heat, all in one small joint. That heat speeds the corrosion.` },
+    { name: 'Salt and area', show: true, base: { wet: 'rain', months: 0, area: 10 },
+      demo: [[0.2, tween('months', 24, 1.6)], [2.4, newJoint({ wet: 'salt' })], [2.6, tween('months', 24, 1.6)], [4.8, newJoint({ area: 1 })], [5.0, tween('months', 4, 1.2)]], end: setAll({ wet: 'salt', area: 1, months: 4 }),
+      text: `The film decides how freely the current flows. Rain makes a weak one. Salt water conducts far better. So salty damp, such as condensation in a closed hull or a bilge, attacks the same joint far faster. Remember the salty film that leaked current across an insulator's surface? It carries this current too. Area matters as well. A small wetted patch of aluminium next to a big wetted area of copper is attacked hardest. The same current leaves through less metal.`,
+      read: `In rain, the joint reaches 26.2 µΩ by 24 months. A new joint in salt spray reaches 166.6 µΩ. A new one with only 1 cm² of wetted aluminium reaches 200 µΩ and burns at month 4.` },
+    { name: 'A smaller patch', kind: 'typed', field: 'patch', unit: 'times', dec: 0, want: '10 times', base: { area: 10 },
+      task: `The same corrosion current now leaves through 1 cm² of aluminium instead of 10 cm². How many times faster is each square centimetre eaten?`,
+      answer: 10,
+      slips: [{ value: 0.1, hint: `Less metal carries the same current, so each bit is eaten faster.` }, { value: 100, hint: `The area fell ten times. Nothing here is squared.` }],
+      hint: `The same current over a tenth of the area.`,
+      why: `10 ÷ 1 = 10. So keep the wetted aluminium large next to the copper. An aluminium washer or rivet in a copper part is a poor match.` },
+    { name: 'Contacts and arcs', show: true, base: { mode: 'contacts', mat: 'ag', pos: 0 },
+      demo: at0(0.1, CLOSE).concat(at0(2.0, OPEN)), end: setAll({ pos: 0, oarc: 1, bits: 1, carc: 0, spot: 0 }),
+      text: `A contactor's contacts face a different enemy, the arc. You met it in a breaker's arc chute. A closing arc can melt the faces and weld them shut. That is [[contact welding]]. An opening arc lasts longer and wears metal away. In time the contacts no longer close to a low resistance. Fine silver conducts best and oxidises far less than copper. Silver-tin oxide resists welding and wear better, but its contact resistance is higher.`,
+      read: `With fine silver, the contact-resistance bar sits lower. The weld-risk and arc-wear bars sit higher. With silver-tin oxide it is the other way round.` },
+    { name: 'A bilge pump contactor', kind: 'pick', base: { mode: 'contacts', mat: 'ag' },
+      task: `A contactor starts a bilge pump's motor many times an hour. Each start pushes the motor's large starting current through the closing contacts. They must never weld shut. Which contact material suits it?`,
+      opts: [`Fine silver`, `Silver-tin oxide`, `Plain copper`],
+      want: `Silver-tin oxide`,
+      hint: `It conducts best, but it welds more readily.`,
+      hints: { 'Fine silver': `It conducts best, but it welds more readily.`, 'Plain copper': `Copper tarnishes in air, so its contact resistance creeps up.` },
+      why: `The large starting current makes each closing arc big, and every start adds another. Silver-tin oxide resists welding and wear better. Its higher contact resistance is the price.` },
+    { name: 'Mixed: an aluminium feeder', kind: 'typed', field: 'feed', unit: 'mm²', dec: 0, want: '152 mm²', base: {},
+      task: `A feeder in 95 mm² copper is to be redone in aluminium with the same resistance. Aluminium needs about 1.6 times copper's cross-section.[^4] What area does it need?`,
+      answer: 152,
+      slips: [{ value: 59.4, hint: `Aluminium resists more, so it needs more area, not less.` }, { value: 95, hint: `The same area of aluminium resists more.` }],
+      hint: `Multiply copper's area by 1.6.`,
+      why: `95 × 1.6 = 152 mm². In practice you take the next standard size up. Where that aluminium meets a copper terminal, it needs a lug made for the pair.` },
+    { name: 'Mixed: the cable beside it', kind: 'typed', field: 'age', unit: 'times', dec: 0, want: '4 times', base: { months: 12 },
+      task: `A corroding joint now heats the cable insulation beside it from 60 °C to 80 °C. The cable is XLPE, rated to run at 90 °C. On the rule that each 10 K hotter halves insulation life, how many times shorter is its life now?`,
+      answer: 4,
+      slips: [{ value: 2, hint: `That is one 10 K step. The rise is 20 K, so halve twice.` }, { value: 0.25, hint: `That is the share of life left. The question asks how many times shorter.` }],
+      hint: `20 K is two 10 K steps, and each step halves the life.`,
+      why: `80 − 60 = 20 K, which is two steps. 2 × 2 = 4, so the life is about four times shorter. Read the rule as a rough comparison, not a forecast. The insulation is still under its 90 °C rating, yet it ages faster. So a hot joint harms its cable as well as itself.` },
+  ];
+  STEPS.forEach((d) => { if (!d.show) d.read = d.task; });
+  const I = { recall: 0, cell: 1, dry: 2, three: 3, stop: 4, loop: 5, heat: 6, salt: 7, patch: 8, arcs: 9, pump: 10, feed: 11, faster: 12 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const FINISH = 'Two different metals in a wet film make a small battery that eats the more active one. Take away the water, the contact or the difference, and it stops.';
+
+  function fresh(i) { return mkState(STEPS[i].base); }
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false, queued = false;
+  const JOINTK = ['months', 'wet', 'contact', 'pair', 'paste', 'area'], CONTK = ['mat', 'act'];
+  function live(i) {
+    if (finished) return false;
+    return !!STEPS[i].show || S[i].res === 'right';
+  }
+  function can(i, k) {
+    if (!live(i)) return false;
+    if (k === 'mode') return !STEPS[i].show;
+    if (JOINTK.indexOf(k) >= 0) return S[i].mode === 'joint';
+    if (CONTK.indexOf(k) >= 0) return S[i].mode === 'contacts';
+    return true;
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r: r2(r) });
+  const ellipse = (g, cx, cy, rx, ry, cls) => add(g, 'ellipse', { class: cls, cx: r2(cx), cy: r2(cy), rx: r2(Math.max(0, rx)), ry: r2(Math.max(0, ry)) });
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const poly = (g, pts, cls) => add(g, 'path', { class: cls, d: 'M' + pts.map((p) => r2(p[0]) + ' ' + r2(p[1])).join(' L') + ' Z' });
+  const fade = (node, a) => { if (a < 0.99) node.setAttribute('opacity', r2(Math.max(0, a))); return node; };
+  const jointSvg = el('joint'), jg = el('jg'), contSvg = el('cont'), cg = el('cg');
+
+  // The picture moves for a moment after anything changes, then rests.
+  const RUN = { left: 0, t: 0 }, RUN_T = 1;
+  let FLOW = 0;
+  function wake() { RUN.left = Math.max(RUN.left, RUN_T); }
+
+  // Small arrows marching round a closed path.
+  function flowArrows(g, pts, op, phase) {
+    const segs = [];
+    let L = 0;
+    pts.forEach((a, j) => { const b = pts[(j + 1) % pts.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); segs.push({ a, b, l, s: L }); L += l; });
+    fade(add(g, 'path', { class: 'flow', d: 'M' + pts.map((p) => r2(p[0]) + ' ' + r2(p[1])).join(' L') + ' Z' }), op);
+    const n = 6;
+    for (let k = 0; k < n; k++) {
+      const s = (((phase + k * L / n) % L) + L) % L;
+      const q = segs.find((w) => s >= w.s && s < w.s + w.l) || segs[segs.length - 1];
+      const t = (s - q.s) / q.l, x = K.lerp(q.a[0], q.b[0], t), y = K.lerp(q.a[1], q.b[1], t);
+      const ux = (q.b[0] - q.a[0]) / q.l, uy = (q.b[1] - q.a[1]) / q.l;
+      fade(poly(g, [[x + 4.5 * ux, y + 4.5 * uy], [x - 3 * ux - 3.4 * uy, y - 3 * uy + 3.4 * ux], [x - 3 * ux + 3.4 * uy, y - 3 * uy - 3.4 * ux]], 'flowh'), op);
+    }
+  }
+  function wave(g, x, y0, h, ph, cls, op) {
+    let d = '';
+    for (let j = 0; j <= 10; j++) { const y = y0 - h * j / 10; d += (j ? ' L' : 'M') + r2(x + 2.4 * Math.sin(j * 1.15 + ph)) + ' ' + r2(y); }
+    fade(add(g, 'path', { class: cls, d }), op);
+  }
+
+  // ---------- the joint ----------
+  const LC = [262, 240], LR = 22;
+  const onLoop = (a) => [LC[0] + LR * Math.cos(a * Math.PI / 180), LC[1] + LR * Math.sin(a * Math.PI / 180)];
+  function drawLoop(g, cls) {
+    [[-90, 30], [30, 150], [150, 270]].forEach((q) => {
+      const a0 = q[0] + 24, a1 = q[1] - 30, p0 = onLoop(a0), p1 = onLoop(a1);
+      add(g, 'path', { class: 'lp ' + cls, d: 'M' + r2(p0[0]) + ' ' + r2(p0[1]) + ' A' + LR + ' ' + LR + ' 0 0 1 ' + r2(p1[0]) + ' ' + r2(p1[1]) });
+      const rad = a1 * Math.PI / 180, ux = -Math.sin(rad), uy = Math.cos(rad);
+      poly(g, [[p1[0] + 6 * ux, p1[1] + 6 * uy], [p1[0] - 2 * ux - 4 * uy, p1[1] - 2 * uy + 4 * ux], [p1[0] - 2 * ux + 4 * uy, p1[1] - 2 * uy - 4 * ux]], 'lph ' + cls);
+    });
+    text(g, LC[0], LC[1] - LR - 10, 'Oxide', 't13');
+    text(g, LC[0] + 30, LC[1] + LR + 14, 'Resistance', 't13');
+    text(g, LC[0] - 30, LC[1] + LR + 14, 'Heat', 't13');
+  }
+  function drawJoint(g, st) {
+    const R = resOf(st), run = running(st), red = run && R > R_RED;
+    const ox = st.oxD, u = 5 * st.washD, v = 4 * st.washD, LIFT = 6 * ox;
+    // The wetted aluminium: the film reaches less far along the bar as the area falls.
+    const xe = 246 + 46 * (K.clamp(st.area, 1, 10) - 1) / 9, xa = Math.max(247, 240 + 0.46 * (xe - 240));
+    const lift = (x) => x <= 174 ? 0 : LIFT * Math.min(1, (x - 174) / 66);
+    const T = (x) => 112 - u - lift(x), B = (x) => 120 - u - lift(x);
+    // The key, inside the drawing.
+    line(g, 14, 202, 30, 202, 'flow');
+    poly(g, [[36, 202], [29, 198], [29, 206]], 'flowh');
+    text(g, 42, 206, 'Corrosion current', 't13', 'start');
+    rect(g, 14, 222, 20, 10, 'ox', 2);
+    text(g, 42, 232, 'Aluminium oxide', 't13', 'start');
+    rect(g, 14, 244, 20, 10, 'film', 2);
+    text(g, 42, 254, 'Wet film', 't13', 'start');
+    if (st.pasteD > 0.01) {
+      fade(rect(g, 14, 266, 20, 10, 'paste', 2), st.pasteD);
+      fade(text(g, 42, 276, 'Jointing paste', 't13', 'start'), st.pasteD);
+    }
+    // The bar, aluminium or copper.
+    rect(g, 112, 120, 220, 28, 'al', 2);
+    if (st.pairD > 0.01) fade(rect(g, 112, 120, 220, 28, 'cu', 2), st.pairD);
+    text(g, 290, 166, st.pairD > 0.5 ? 'Copper bar' : 'Aluminium bar', 't13');
+    // The aluminium at the edge turned to oxide, between the faces and just beyond.
+    if (ox > 0.01) {
+      const x0 = 240 - 44 * ox, x1 = 240 + 20 * ox;
+      poly(g, [[x0, 120], [x0, B(x0)], [240, B(240)], [240 + 8 * ox, 120 - 4 * ox], [x1, 120], [240, 120 + 3.5 * ox]], 'ox');
+    }
+    // The insulating washer lifts the lug off the bar.
+    if (st.washD > 0.01) fade(rect(g, 108, 115, 137, 5, 'iw', 1), st.washD);
+    // Jointing paste over the lug's edge.
+    if (st.pasteD > 0.01) fade(poly(g, [[222, T(222) - 2], [242.5, T(240) - 2], [243.5, 117.5], [260, 117.5], [260, 120], [240, 120], [240, T(240)], [222, T(222)]], 'paste'), st.pasteD);
+    // The cable, the lug's barrel and its flat palm.
+    rect(g, 0, 102 - u, 46, 16, 'cab', 4);
+    rect(g, 44, 98 - u, 66, 24, 'cu', 7);
+    poly(g, [[104, T(104)], [174, T(174)], [240, T(240)], [240, B(240)], [174, B(174)], [104, B(104)]], 'cu');
+    if (st.burnD > 0.01) fade(ellipse(g, 234, 118, 34, 13, 'scorch'), st.burnD);
+    // The wet film across both metals at the lug's edge.
+    if (st.filmD > 0.01) {
+      const th = 1 + 3.5 * st.filmD;
+      fade(add(g, 'path', { class: 'film', d: 'M222 ' + r2(T(222)) + ' Q236 ' + r2(T(236) - th - 3) + ' 246 ' + r2(T(240) + 3) + ' Q' + r2(246 + 0.11 * (xe - 246)) + ' ' + r2(120 - th) + ' ' + r2(xe) + ' 120 L240 120 L240 ' + r2(T(240)) + ' Z' }), K.clamp(st.filmD / 0.55, 0, 1));
+      if (st.filmD > 0.3) text(g, 306, 96, st.wet === 'rain' || (st.wet === 'dry' && st.filmD < 0.8) ? 'Rain film' : 'Salt film', 't13');
+    }
+    // The steel bolt, washer and nut. With the insulating parts, a washer under the head and a sleeve
+    // round the shank keep the bolt from bridging the lug and the bar.
+    rect(g, 155, 112 - u - v, 10, 36 + u + v, 'st');
+    rect(g, 140, 108 - u - v, 40, 4, 'st', 1);
+    rect(g, 146, 94 - u - v, 28, 14, 'st', 2);
+    line(g, 155, 94 - u - v, 155, 108 - u - v, 'stl'); line(g, 165, 94 - u - v, 165, 108 - u - v, 'stl');
+    if (st.washD > 0.01) {
+      fade(rect(g, 140, 112 - u - v, 40, v, 'iw', 1), st.washD);
+      fade(rect(g, 151, 112 - u, 4, 36 + u, 'iw'), st.washD);
+      fade(rect(g, 165, 112 - u, 4, 36 + u, 'iw'), st.washD);
+    }
+    rect(g, 146, 148, 28, 14, 'st', 2);
+    line(g, 155, 148, 155, 162, 'stl'); line(g, 165, 148, 165, 162, 'stl');
+    rect(g, 155, 162, 10, 5, 'st', 1);
+    // The corrosion current: out of the aluminium into the film, through the film to the copper,
+    // and back through the bolted faces.
+    if (st.flowD > 0.01) flowArrows(g, [[xa, 134], [xa, 119], [236, T(236) + 4], [212, T(212) + 4], [212, 134]], st.flowD, FLOW);
+    // The joint's heat, rising off the palm.
+    const hop = 1 - st.washD;
+    if (hop > 0.01) {
+      const h = 8 + 44 * K.clamp(st.heatD, 0, 1), hot = red || st.burnD > 0.5;
+      [190, 202, 214].forEach((x, j) => wave(g, x, T(x) - 4, h, 3 * RUN.t + j * 1.7, 'heat' + (hot ? ' hot' : ''), hop));
+      fade(text(g, 204, 44, st.burnD > 0.5 ? 'Joint burnt' : 'Joint heat', st.burnD > 0.5 ? 'tw13' : 'tb13'), hop);
+    }
+    if (st.washD > 0.01) {
+      fade(text(g, 334, 58, 'Insulating washer', 't13', 'end'), st.washD);
+      fade(text(g, 334, 72, 'and sleeve', 't13', 'end'), st.washD);
+      fade(line(g, 248, 77, 243, 114, 'lead'), st.washD);
+    }
+    // The bolt's grip, falling as the oxide swells.
+    const gh = 44 * gripOf(ox);
+    rect(g, 124, 58, 10, 44, 'gripo', 2);
+    rect(g, 124, 102 - gh, 10, gh, 'gripf', 2);
+    text(g, 129, 50, 'Bolt grip', 'tb13');
+    text(g, 76, 84, 'Copper lug', 't13');
+    text(g, 22, 136, 'Cable', 't13');
+    text(g, 190, 184, 'Potential gap ' + (st.pairD > 0.5 ? '0' : '0.55') + NB + 'V', 't13', 'start');
+    // The cycle: oxide raises the resistance, the resistance makes heat, the heat speeds the oxide.
+    drawLoop(g, !run ? 'off' : red ? 'red' : 'on');
+    jointSvg.setAttribute('aria-label', 'A copper lug bolted to ' + (st.pair === 'cucu' ? 'a copper bar' : 'an aluminium bar') + ', seen from the side, with a cable running into the lug. ' +
+      (st.contact !== 'bolt' ? 'An insulating washer sits between the lug and the bar, another sits under the bolt head, and an insulating sleeve lines the bolt hole. ' : '') +
+      (st.wet === 'dry' ? 'The joint is dry. ' : 'A ' + (st.wet === 'rain' ? 'rain' : 'salt') + ' film lies across both metals at the lug’s edge. ') +
+      (st.wet !== 'dry' && st.area < 10 ? 'The film wets only a small patch of the aluminium. ' : '') +
+      (st.paste ? 'Jointing paste coats the edge. ' : '') +
+      (run ? 'Small arrows show a corrosion current leaving the aluminium into the film, crossing to the copper and returning through the bolted faces. ' : 'No corrosion current runs. ') +
+      (oxOf(st) > 0.02 ? 'Aluminium oxide has grown between the faces, and the bolt grip has fallen. ' : 'No oxide has grown, and the bolt grip is full. ') +
+      (isBurnt(R) ? 'The joint is drawn burnt. ' : '') +
+      'Below the bar, a label reads Potential gap ' + (st.pair === 'cucu' ? '0 V' : '0.55 V') + '. ' +
+      'Below, a loop of three arrows runs from Oxide to Resistance to Heat and back' + (red ? ', drawn as a warning. ' : '. ') +
+      'Above, a close-up shows the lug’s edge larger.');
+  }
+
+  function paintJoint(st) {
+    jg.textContent = '';
+    drawJoint(add(jg, 'g'), st);
+    // The close-up: the lug's edge drawn 2.3 times larger above the joint, so the film, the oxide and
+    // the arrows read on a phone.
+    add(add(add(jg, 'defs'), 'clipPath', { id: 'jclip' }), 'rect', { x: 206, y: 98, width: 80, height: 40 });
+    rect(jg, 150, -96, 184, 92, 'inset', 3);
+    drawJoint(add(jg, 'g', { transform: 'translate(-323.8 -321.4) scale(2.3)', 'clip-path': 'url(#jclip)', 'aria-hidden': 'true' }), st);
+    rect(jg, 150, -96, 184, 92, 'insetf', 3);
+    rect(jg, 206, 98, 80, 40, 'zoom');
+    text(jg, 142, -54, 'Close-up', 'tb13', 'end');
+    text(jg, 142, -38, 'of the edge', 't13', 'end');
+    if (st.newD > 0.01) fade(text(jg, 14, 24, 'A new joint', 'tb13', 'start'), st.newD);
+  }
+
+  // ---------- the contacts ----------
+  function zig(x, y1, y2, amp, n) {
+    let d = 'M' + r2(x) + ' ' + r2(y1);
+    for (let j = 1; j < n; j++) d += ' L' + r2(x + (j % 2 ? amp : -amp)) + ' ' + r2(y1 + (y2 - y1) * j / n);
+    return d + ' L' + r2(x) + ' ' + r2(y2);
+  }
+  const matVal = (k, m) => K.lerp(MAT.ag[k], MAT.sno[k], m);
+  function paintCont(st) {
+    const g = cg;
+    g.textContent = '';
+    const m = st.matD, mine = m < 0.5 ? MAT.ag : MAT.sno, other = m < 0.5 ? MAT.sno : MAT.ag;
+    const tb = 170 - 56 * (1 - st.pos), cT = tb - 28, gap = 170 - tb, mid = (tb + 170) / 2;
+    rect(g, 166, 6, 8, cT - 6, 'rod');
+    rect(g, 110, cT, 130, 16, 'cu', 3);
+    rect(g, 145, cT + 16, 50, 12, 'ag', 2);
+    rect(g, 145, 170, 50, 12, 'ag', 2);
+    rect(g, 110, 182, 130, 16, 'cu', 3);
+    text(g, 102, cT + 12, 'Moving contact', 't13', 'end');
+    text(g, 102, 194, 'Fixed contact', 't13', 'end');
+    text(g, 175, 218, 'Faces: ' + mine.name.toLowerCase(), 't13');
+    // The closing arc: brief, as the faces meet.
+    if (st.carc > 0.01) {
+      fade(ellipse(g, 170, mid, 9 + 6 * st.carc, 4 + gap / 2 + 3 * st.carc, 'glow'), st.carc);
+      fade(add(g, 'path', { class: 'arc', d: zig(170, tb, Math.max(170, tb + 1), 3, Math.max(2, Math.round(gap / 5))) }), st.carc);
+      fade(text(g, 250, 160, 'Closing arc', 't13', 'start'), st.carc);
+    }
+    // The molten spot it leaves; bigger for the material that welds more readily.
+    if (st.spot > 0.01) {
+      const w = matVal('weld', m);
+      fade(ellipse(g, 170, 170, 3 + 7 * w, 2 + 2.5 * w, 'molten'), st.spot);
+      fade(text(g, 250, 178, 'Molten metal', 't13', 'start'), st.spot);
+    }
+    // The opening arc: longer, stretching as the faces part, carrying metal off them.
+    if (st.oarc > 0.01) {
+      fade(ellipse(g, 170, mid, 8 + 6 * st.oarc, gap / 2 + 4, 'glow'), st.oarc);
+      fade(add(g, 'path', { class: 'arc', d: zig(170, tb, 170, 4.5, Math.max(2, Math.round(gap / 6))) }), st.oarc);
+      fade(text(g, 250, mid + 4, 'Opening arc', 't13', 'start'), st.oarc);
+    }
+    if (st.bits > 0.01 && st.bits < 0.99) {
+      const n = Math.round(3 + 8 * matVal('wear', m)), e = K.ease(st.bits);
+      for (let k = 0; k < n; k++) {
+        const dir = (k % 2 ? 1 : -1) * (0.6 + 0.4 * ((k * 37) % 10) / 10), dy = (((k * 53) % 10) - 5) / 10;
+        fade(circle(g, 170 + dir * 46 * e, mid + dy * 18 * e, 2, 'bit'), 1 - st.bits);
+      }
+    }
+    // The card: the chosen material's bars, with the other's level dashed across them.
+    rect(g, 14, 231, 14, 10, 'barf', 2);
+    text(g, 34, 240, mine.name, 't13', 'start');
+    line(g, 150, 236, 166, 236, 'otherm');
+    text(g, 172, 240, other.name, 't13', 'start');
+    [['cr', 70, ['Contact', 'resistance']], ['weld', 170, ['Weld risk']], ['wear', 270, ['Arc wear']]].forEach((q) => {
+      const v = matVal(q[0], m), vo = matVal(q[0], 1 - m), x = q[1];
+      rect(g, x - 20, 252, 40, 64, 'track', 2);
+      rect(g, x - 20, 316 - 64 * v, 40, 64 * v, 'barf', 2);
+      line(g, x - 27, 316 - 64 * vo, x + 27, 316 - 64 * vo, 'otherm');
+      q[2].forEach((w, j) => text(g, x, 332 + 14 * j, w, 'tb13'));
+    });
+    contSvg.setAttribute('aria-label', 'A contactor’s moving contact above its fixed contact, both faced with ' + mine.name.toLowerCase() + '. The contacts are ' + (st.pos > 0.5 ? 'closed' : 'open') + '. ' +
+      (st.oarc > 0.5 ? 'An opening arc stretches across the gap. ' : st.carc > 0.5 ? 'A brief closing arc jumps the last of the gap. ' : '') +
+      (st.spot > 0.3 ? 'A spot of molten metal sits where the faces met. ' : '') +
+      'Below, three bars compare ' + mine.name.toLowerCase() + ' with ' + other.name.toLowerCase() + ', marked dashed. ' +
+      (m < 0.5 ? 'Fine silver’s contact-resistance bar sits lower, and its weld-risk and arc-wear bars sit higher.' : 'Silver-tin oxide’s contact-resistance bar sits higher, and its weld-risk and arc-wear bars sit lower.'));
+  }
+  function paint(st) {
+    if (instant()) syncDisp(st);
+    if (st.mode === 'joint') paintJoint(st); else paintCont(st);
+  }
+
+  // ---------- words ----------
+  function sayJoint(st) {
+    const R = resOf(st), m = Math.round(st.months);
+    // A condition switched off stops the growth; the oxide already grown stays.
+    const kept = rxOf(st) > R0 + 0.05, none = kept ? 'nothing more corrodes' : 'nothing corrodes', tail = kept ? ' The oxide already grown stays.' : '';
+    if (st.contact !== 'bolt') return 'The insulating washer and sleeve keep the lug off the bar, so no corrosion current runs. But the load current has no path either, so the joint carries nothing.' + tail;
+    if (st.pair === 'cucu') return (st.wet === 'dry' ? 'With copper on copper and no wet film, nothing drives a current. So ' + none + '.'
+      : 'Copper on copper has no difference in potential to drive a current. So ' + none + ', even in ' + (st.wet === 'rain' ? 'rain.' : 'salt spray.')) + tail;
+    if (st.wet === 'dry') return 'With no wet film, the current has no path out of the aluminium. So ' + none + ', however long the joint is in service.' + tail;
+    const film = st.wet === 'rain' ? 'Rain makes a weak film, so the attack is slow.' : 'Salt spray makes a strong film, so the attack is fast.';
+    let extra = '';
+    if (st.paste) extra += ' The paste slows the current, but it still runs.';
+    if (st.area < 10) {
+      const f = CU_AREA / st.area;
+      extra += ' With ' + st.area + NB + 'cm² of aluminium wetted, each square centimetre is eaten ' + K.fmt(f, { decimals: Number.isInteger(f) ? 0 : 1 }) + ' times as fast.';
+    }
+    if (isBurnt(R)) return 'Oxide, resistance and heat fed each other until the resistance reached ten times the clean joint’s. The joint has burnt.';
+    if (m === 0) return film + ' The bolt shorts the cell, so a small current runs from the aluminium into the film. No oxide has formed yet.' + extra;
+    if (R > R_RED) return 'After ' + monthsF(m) + ', the oxide has more than doubled the resistance. The heat now speeds the corrosion, which raises the resistance again, ever faster.' + extra;
+    return film + ' After ' + monthsF(m) + ', a little aluminium has turned to oxide and the bolt grips a little less. So the joint runs a little warmer.' + extra;
+  }
+  function sayCont(st) {
+    const ag = st.mat === 'ag';
+    if (st.oarc > 0.5) return 'As the faces part, the opening arc carries a little metal off them. ' + (ag ? 'Fine silver wears faster than silver-tin oxide.' : 'Silver-tin oxide wears more slowly than fine silver.');
+    if (st.pos > 0.5) return (st.spot > 0.05 || st.carc > 0.05 ? 'The faces met with a brief closing arc that melted a spot of metal. ' : 'The contacts are closed. ') +
+      (ag ? 'Fine silver gives the lower contact resistance, but it welds more readily.' : 'Silver-tin oxide resists welding, at a higher contact resistance.');
+    return 'The contacts are open. ' + (ag ? 'Fine silver conducts best, but it welds and wears more readily.' : 'Silver-tin oxide resists welding and wear, at a higher contact resistance.');
+  }
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return '';
+    if (d.show && !st.moved) return '';   // a SHOW screen describes the setting only once Dan has moved a control
+    return st.mode === 'joint' ? sayJoint(st) : sayCont(st);
+  }
+  function richInto(node, s) {
+    node.textContent = '';
+    clean(nbsp(s)).split(/(\[\[[^\]]+\]\])/).forEach((p) => {
+      const mt = /^\[\[(.+)\]\]$/.exec(p);
+      if (mt) node.appendChild(K.el('span', { class: 'term' }, mt[1]));
+      else if (p) node.appendChild(document.createTextNode(p));
+    });
+  }
+
+  // ---------- what a screen plays: timed actions and smooth moves ----------
+  const busy = (st) => !!st.seq || st.tw.length > 0 || dispBusy(st);
+  function runTw(st, all) {
+    if (!st.tw.length) return false;
+    st.tw = st.tw.filter((w) => {
+      const p = all || instant() ? 1 : K.clamp((CLK - w.t0) / w.dur, 0, 1);
+      st[w.k] = p >= 1 ? w.to : K.lerp(w.from, w.to, K.ease(p));
+      return p < 1;
+    });
+    return true;
+  }
+  function runSeq(st, all) {
+    if (!st.seq) return false;
+    let did = false;
+    while (st.seq && st.seq.length && (all || instant() || CLK - st.seqT0 >= st.seq[0][0])) { st.seq.shift()[1](st); did = true; }
+    if (st.seq && !st.seq.length) st.seq = null;
+    return did;
+  }
+  function startSeq(st, list) {
+    st.seq = list && list.length ? list.slice() : null;
+    st.seqT0 = CLK;
+    if (instant()) { runSeq(st, true); runTw(st, true); syncDisp(st); } else runSeq(st, false);
+  }
+  // Dan takes over: anything still playing jumps to its end, and his move starts from there.
+  function takeOver(i) {
+    const st = S[i];
+    FAST = true;
+    try { runSeq(st, true); runTw(st, true); syncDisp(st); } finally { FAST = false; }
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const idx = (v) => K.clamp(Math.round(v) || 0, 0, STEPS.length - 1);
+  const at = () => idx(stepper.get());
+  const CTL = {
+    mode: K.choice({ id: 'mode', label: 'Mode', options: [{ value: 'joint', label: 'Joint' }, { value: 'contacts', label: 'Contacts' }], value: 'joint', into: '#c-mode' }),
+    months: K.control({ id: 'months', label: 'Months in service', min: 0, max: 24, step: 1, value: 0, fmt: monthsF, snap: [4, 6, 12, 24], into: '#c-months' }),
+    wet: K.choice({ id: 'wet', label: 'Wetness', options: [{ value: 'dry', label: 'Dry' }, { value: 'rain', label: 'Rain' }, { value: 'salt', label: 'Salt spray' }], value: 'salt', into: '#c-wet' }),
+    contact: K.choice({ id: 'contact', label: 'Contact', options: [{ value: 'bolt', label: 'Bolted metal to metal' }, { value: 'washer', label: 'Insulating washer and sleeve' }], value: 'bolt', into: '#c-contact' }),
+    pair: K.choice({ id: 'pair', label: 'Metal pair', options: [{ value: 'cual', label: 'Copper on aluminium' }, { value: 'cucu', label: 'Copper on copper' }], value: 'cual', into: '#c-pair' }),
+    paste: K.toggle({ id: 'paste', label: 'Jointing paste', value: false, into: '#c-paste' }),
+    area: K.control({ id: 'area', label: 'Aluminium wetted area', min: 1, max: 10, step: 1, value: 10, fmt: (v) => Math.round(v) + NB + 'cm²', snap: [1, 10], into: '#c-area' }),
+    mat: K.choice({ id: 'mat', label: 'Contact material', options: [{ value: 'ag', label: 'Fine silver' }, { value: 'sno', label: 'Silver-tin oxide' }], value: 'ag', into: '#c-mat' }),
+  };
+  const CK = Object.keys(CTL);
+  const COND = ['wet', 'contact', 'pair', 'paste', 'area'];
+  const pushed = {};
+  CK.forEach((k) => { pushed[k] = CTL[k].get(); });
+  function ctlVal(st, k) {
+    if (k === 'months') return K.clamp(Math.round(st.months), 0, 24);
+    if (k === 'area') return K.clamp(Math.round(st.area), 1, 10);
+    if (k === 'paste') return !!st.paste;
+    return st[k];
+  }
+  function apply(st, k, v) {
+    if (k === 'months' || k === 'area') st[k] = +v;
+    else if (k === 'paste') st.paste = v === true;
+    else st[k] = v;
+  }
+  // The page moves the controls itself (silently, so it is not taken for Dan's move).
+  function push() {
+    const st = S[at()];
+    CK.forEach((k) => { const v = ctlVal(st, k); if (CTL[k].get() !== v) CTL[k].set(v, true); pushed[k] = CTL[k].get(); });
+  }
+  function act(kind) {
+    const i = at(), st = S[i];
+    if (!can(i, 'act')) return;
+    takeOver(i);
+    if (kind === 'close' ? st.pos > 0.5 : st.pos < 0.5) return;
+    st.moved = true;
+    startSeq(st, kind === 'close' ? CLOSE : OPEN);
+    if (!instant()) wake();
+    K.refresh();
+  }
+  K.button({ label: 'Close', into: '#c-act', press: () => act('close') });
+  K.button({ label: 'Open', secondary: true, into: '#c-act', press: () => act('open') });
+  K.readout({ id: 'contactRes', label: 'Contact resistance', unit: 'µΩ', decimals: 1, into: '#outs' });
+  K.readout({ id: 'jointHeat', label: 'Joint heat', unit: 'W', decimals: 1, into: '#outs' });
+  K.readout({ id: 'loadCurrent', label: 'Load current', unit: 'A', decimals: 0, into: '#outs' });
+  el('finish').textContent = FINISH;
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+    K.refresh();
+  } }));
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.dec, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = d.right || 'That’s it.'; }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) st.res = 'empty';
+    else if (st.pick === d.want) st.res = 'right';
+    else st.res = 'wrong';
+    K.refresh();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; K.refresh(); return; }
+    stepper.set(Math.max(0, at() - 1), true);
+    K.refresh();
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+    K.refresh();
+  } });
+
+  // One animation runs the screen: values easing to new settings, the corrosion current marching,
+  // the heat rising, the arcs. Under test, and with reduced motion, everything stands at its end.
+  const anim = K.anim({ button: false, label: 'The picture', step: (dt) => {
+    if (finished || instant()) return false;
+    dt = Math.min(dt, 0.1);
+    CLK += dt;
+    const st = S[at()];
+    const a = runSeq(st, false), b = runTw(st, false), v = easeDisp(st, dt);
+    if (a || b) wake();
+    let w = false;
+    if (RUN.left > 0) {
+      RUN.left = Math.max(0, RUN.left - dt); RUN.t += dt; w = true;
+      const R = resOf(st);
+      FLOW += dt * K.clamp(18 * Math.sqrt(rateOf(st) * (R || R0) / R0 / 0.04), 4, 80);
+    }
+    if (a || b) K.refresh();
+    else if (v || w) paint(st);
+    return busy(st) || RUN.left > 0;
+  } });
+  function kick() {
+    const st = S[at()];
+    if (!instant() && !finished && (busy(st) || RUN.left > 0)) anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+  function later() { if (!queued) { queued = true; Promise.resolve().then(() => { queued = false; K.refresh(); }); } }
+  // The read-through's still of each step: the state its sentence ends on.
+  function demoEnd(i) {
+    const d = STEPS[i], st = fresh(i);
+    FAST = true;
+    try { startSeq(st, d.demo); runSeq(st, true); runTw(st, true); if (d.end) d.end(st); syncDisp(st); } finally { FAST = false; }
+    return st;
+  }
+  STEPS.forEach((d, i) => {
+    d.still = () => {
+      anim.pause();
+      if (d.show) S[i] = demoEnd(i);
+      else {
+        S[i] = fresh(i);
+        const st = S[i];
+        st.res = 'right'; st.fbText = d.right || 'That’s it.';
+        if (d.kind === 'pick') st.pick = d.want;
+      }
+      RUN.left = 0;
+      if (at() !== i) stepper.set(i, true);
+      lastStep = i;
+      push();
+      K.refresh();
+    };
+  });
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const st = S[idx(p.step)], R = resOf(st);
+    return R == null ? { contactRes: 'open', jointHeat: 0, loadCurrent: 0 } : { contactRes: R, jointHeat: heatOf(R), loadCurrent: I_LOAD };
+  });
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i], entering = i !== lastStep;
+    if (entering) {
+      lastStep = i; enter('stepbox');
+      if (d.show) { S[i] = fresh(i); startSeq(S[i], d.demo); }
+      if (d.show && !instant()) wake(); else RUN.left = 0;
+      later();   // the readouts were worked out before this screen set its state
+    } else {
+      // Only the controls this screen shows move its picture; a hidden one is set back silently.
+      const mv = CK.filter((k) => p[k] !== pushed[k] && can(i, k));
+      if (mv.length) {
+        takeOver(i);
+        const st = S[i];
+        // Months move the joint through its history; a condition changed keeps the oxide grown so far.
+        mv.filter((k) => COND.indexOf(k) < 0).forEach((k) => apply(st, k, p[k]));
+        const mc = mv.filter((k) => COND.indexOf(k) >= 0);
+        if (mc.length) rebase(st, (x) => mc.forEach((k) => apply(x, k, p[k])));
+        st.moved = true;
+        if (instant()) syncDisp(st); else wake();
+        later();
+      }
+    }
+    push();
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const st = S[i], right = st.res === 'right', joint = st.mode === 'joint';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    richInto(task, d.show ? d.text : d.task);
+    el('cap').hidden = finished;
+    const shows = {};
+    CK.concat(['act']).forEach((k) => { shows[k] = can(i, k); el('c-' + k).hidden = !shows[k]; });
+    el('modebox').hidden = !shows.mode;
+    el('ctl').hidden = !JOINTK.concat(CONTK).some((k) => shows[k]);
+    jointSvg.toggleAttribute('hidden', !joint);
+    contSvg.toggleAttribute('hidden', joint);
+    el('outs').hidden = !joint;
+
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = nbsp(say);
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, n) => {
+      x.el.hidden = n >= opts.length;
+      if (n >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, nbsp(opts[n])));
+      x.el.setAttribute('aria-pressed', st.pick === opts[n] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((n) => { BOX[n].hidden = +n !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? (d.right || 'That’s it.') : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = nbsp(f);
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    if (d.show) why.textContent = ''; else richInto(why, d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !right;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    paint(st);
+    kick();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const J = (o) => { const R = resOf(mkState(o)); return R == null ? null : [r1(R), r1(heatOf(R))]; };
+  const same = (a, b) => !!a && a[0] === b[0] && a[1] === b[1];
+  K.check('Worked by hand, heat = 400 A × 400 A × R: clean, 20.0 µΩ and 3.2 W; in salt spray 26.0 µΩ and 4.2 W at 6 months, 36.8 and 5.9 at 12, 166.6 and 26.7 at 24; in rain 26.2 and 4.2 at 24; with paste in salt spray 37.6 and 6.0 at 24; copper on copper 20.0 and 3.2, wet or dry', () =>
+    same(J({}), [20, 3.2]) && same(J({ months: 6 }), [26, 4.2]) && same(J({ months: 12 }), [36.8, 5.9]) && same(J({ months: 24 }), [166.6, 26.7]) &&
+    same(J({ wet: 'rain', months: 24 }), [26.2, 4.2]) && same(J({ paste: true, months: 24 }), [37.6, 6]) &&
+    same(J({ pair: 'cucu', months: 24 }), [20, 3.2]) && same(J({ pair: 'cucu', wet: 'dry', months: 24 }), [20, 3.2]));
+  K.check('With 1 cm² of aluminium wetted in salt spray the climb is ten times as fast: 28.0 µΩ at month 1, past 40 µΩ at month 2, and 200 µΩ and 32.0 W at month 4, drawn burnt. With 10 cm² the loop turns red at month 14', () => {
+    const R = (n, o) => afterMonths(rateOf(mkState(o)), n);
+    return K.near(R(1, { area: 1 }), 28, 1e-9) && R(2, { area: 1 }) > R_RED && R(3, { area: 1 }) < R_BURN && R(4, { area: 1 }) === R_BURN &&
+      r1(heatOf(R_BURN)) === 32 && isBurnt(resOf(mkState({ area: 1, months: 4 }))) && R(13, {}) < R_RED && R(14, {}) > R_RED;
+  });
+  K.check('Three conditions have to hold at once: two different metals in contact, a wet film joining them, and a difference in potential to drive the current. Remove any one and the corrosion stops: with Dry, the insulating washer or copper on copper, nothing grows in 24 months', () => {
+    for (const wet of ['dry', 'rain', 'salt']) for (const contact of ['bolt', 'washer']) for (const pair of ['cual', 'cucu']) for (const paste of [false, true]) for (const area of [1, 5, 10]) {
+      const st = mkState({ wet, contact, pair, paste, area, months: 24 }), all3 = wet !== 'dry' && contact === 'bolt' && pair === 'cual', R = resOf(st);
+      if (all3 !== running(st)) return false;
+      if (all3 && !(R > R0)) return false;
+      if (!all3 && !(R === null || R === R0)) return false;
+      if ((contact === 'washer') !== (R === null)) return false;
+    }
+    return true;
+  }, { source: SRC_CUPAL });
+  K.check('Aluminium oxide is an insulator, so the joint’s contact resistance rises as it forms, and it takes up more room than the metal it came from, so the bolted joint loosens: month by month in salt spray the drawn oxide grows, the bolt grip falls and the contact resistance rises', () => {
+    let prev = null;
+    for (let m = 0; m <= 24; m++) {
+      const st = mkState({ months: m }), now = { R: resOf(st), ox: oxOf(st), g: gripOf(oxOf(st)) };
+      if (prev && !(now.R > prev.R && now.ox > prev.ox && now.g < prev.g)) return false;
+      prev = now;
+    }
+    return gripOf(0) === 1 && oxOf(mkState({})) === 0 && gripOf(oxOf(mkState({ months: 24 }))) < 0.4;
+  }, { source: SRC_CUPAL });
+  K.check('The oxide raises the contact resistance, the joint heats up, and the heat speeds up the corrosion: a self-sustaining cycle. Each month’s rise in salt spray is bigger than the one before, and at twice the clean resistance the monthly rate is twice as fast', () => {
+    const r = rateOf(mkState({}));
+    let last = 0;
+    for (let m = 0; m < 24; m++) { const d = afterMonths(r, m + 1) - afterMonths(r, m); if (!(d > last)) return false; last = d; }
+    const frac = (R) => (R * (1 + r * R / R0) - R) / R;
+    return K.near(frac(2 * R0), 2 * frac(R0), 1e-12) && K.near(frac(R0), 0.04, 1e-12);
+  }, { source: SRC_CUPAL });
+  K.check('Aluminium needs roughly 1.6 times copper’s cross-section for the same resistance: 95 mm² of copper becomes 95 × 1.6 = 152 mm² of aluminium (slips 59.4 for dividing, 95 for the same area)', () =>
+    K.near(95 * CU_AL, 152, 1e-9) && STEPS[I.feed].answer === 152 && STEPS[I.feed].slips[0].value === r1(95 / CU_AL) && STEPS[I.feed].slips[1].value === 95 && STEPS[I.feed].want === '152 mm²',
+  { source: SRC_AL });
+  K.check('Worked by hand: 400 × 400 × 0.000080 = 12.8 W, four times 3.2 W (slips 0.032 for I × R, 12800 reading micro as milli, 51.2 squaring the resistance ratio); 10 ÷ 1 = 10 times (slips 0.1 upside down, 100 squared)', () => {
+    const sl = (k) => STEPS[k].slips.map((x) => x.value);
+    const eq = (a, b) => a.length === b.length && a.every((x, j) => K.near(x, b[j], 1e-9));
+    return K.near(heatOf(80), 12.8, 1e-9) && K.near(heatOf(80) / heatOf(R0), 4, 1e-12) && STEPS[I.heat].answer === r1(heatOf(80)) &&
+      eq(sl(I.heat), [I_LOAD * 80e-6, I_LOAD * I_LOAD * 80e-3, heatOf(R0) * Math.pow(80 / R0, 2)]) && STEPS[I.heat].want === '12.8 W' &&
+      STEPS[I.patch].answer === CU_AREA / 1 && eq(sl(I.patch), [1 / CU_AREA, Math.pow(CU_AREA / 1, 2)]) && STEPS[I.patch].want === '10 times';
+  });
+  K.check('The insulating washer opens the circuit: Contact resistance reads open, Joint heat 0.0 W and Load current 0 A, and no corrosion current runs; at 6 months in salt spray the readouts show 26.0 µΩ, 4.2 W and 400 A', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      S[I.three] = demoEnd(I.three); S[I.cell] = demoEnd(I.cell);
+      const a = K.at({ step: I.three }), b = K.at({ step: I.cell }), c = K.at({ step: I.stop });
+      return a.contactRes === 'open' && a.jointHeat === 0 && a.loadCurrent === 0 && !running(S[I.three]) &&
+        r1(b.contactRes) === 26 && r1(b.jointHeat) === 4.2 && b.loadCurrent === 400 && r1(c.contactRes) === 36.8 && r1(c.jointHeat) === 5.9;
+    } finally { S = keep; }
+  });
+  K.check('A joint keeps the oxide it has grown: at 12 months in salt spray it reads 36.8 µΩ; switched to Dry, it still reads 36.8 µΩ at 24 months and 26.0 µΩ back at month 6; switched to the washer and sleeve, its oxide is still drawn', () => {
+    const st = mkState({ months: 12 });
+    rebase(st, (x) => { x.wet = 'dry'; });
+    const a = resOf(st); st.months = 24; const b = resOf(st); st.months = 6; const c = resOf(st);
+    const w = mkState({ months: 12 }); rebase(w, (x) => { x.contact = 'washer'; });
+    return r1(a) === 36.8 && r1(b) === 36.8 && r1(c) === 26 && resOf(w) === null && r1(rxOf(w)) === 36.8 && oxOf(w) > 0.3;
+  });
+  K.check('On the rule that each 10 K hotter halves insulation life, 60 °C to 80 °C is two steps, so the life is 2 × 2 = 4 times shorter (slips 2 for one step, 0.25 for the share left)', () =>
+    STEPS[I.faster].answer === Math.pow(2, (80 - 60) / 10) && STEPS[I.faster].slips[0].value === 2 && STEPS[I.faster].slips[1].value === 1 / 4 && STEPS[I.faster].want === '4 times');
+  K.check('Fine silver’s contact-resistance bar sits lower than silver-tin oxide’s, and its weld-risk and arc-wear bars sit higher', () =>
+    MAT.ag.cr < MAT.sno.cr && MAT.ag.weld > MAT.sno.weld && MAT.ag.wear > MAT.sno.wear);
+  K.check('Each demonstration ends on the state its words describe: 6 months in salt spray, the current running; the insulating washer fitted at 12 months; 24 months with the loop red; 1 cm² in salt spray burnt at month 4; fine silver just opened, its opening arc drawn', () => {
+    const a = demoEnd(I.cell), b = demoEnd(I.three), c = demoEnd(I.loop), e = demoEnd(I.salt), f = demoEnd(I.arcs), Rc = resOf(c);
+    return a.wet === 'salt' && a.months === 6 && a.area === 10 && running(a) && a.flowD === 1 && r1(resOf(a)) === 26 &&
+      b.contact === 'washer' && b.wet === 'salt' && b.pair === 'cual' && b.months === 12 && resOf(b) === null && b.washD === 1 &&
+      c.months === 24 && Rc > R_RED && r1(Rc) === 166.6 && running(c) &&
+      e.wet === 'salt' && e.area === 1 && e.months === 4 && isBurnt(resOf(e)) && e.burnD === 1 && e.newD === 0 && !e.hist &&
+      f.mode === 'contacts' && f.mat === 'ag' && f.pos === 0 && f.oarc === 1 && f.carc === 0;
+  });
+  K.check('Each puzzle opens unanswered with its controls held back, on the setting its question names', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      return DO.every((i) => S[i].res === null && S[i].pick === null && CK.concat(['act']).every((k) => !can(i, k))) &&
+        can(I.loop, 'months') && can(I.arcs, 'act') && !can(I.arcs, 'months') && !can(I.loop, 'mode') &&
+        S[I.recall].months === 0 && S[I.recall].wet === 'salt' && S[I.stop].months === 12 && S[I.patch].area === 10 &&
+        S[I.pump].mode === 'contacts' && S[I.pump].mat === 'ag' && S[I.faster].months === 12 && S[I.feed].mode === 'joint';
+    } finally { S = keep; }
+  });
+
+  K.ready();
+</script>

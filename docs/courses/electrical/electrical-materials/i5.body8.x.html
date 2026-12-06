@@ -1,0 +1,937 @@
+<!-- kind: concept -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  svg.pic { display: block; width: 100%; height: auto; max-width: 26rem; margin-inline: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .ctl { max-width: 26rem; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #c-preset .k-seg.stack { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+  .scale { max-width: 26rem; margin-inline: auto; }
+  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 8rem; min-height: 44px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  .pz .nav { flex-wrap: nowrap; }
+  .nav .k-btn { flex: 0 1 9rem; min-width: 0; }
+  .nav .k-btn:last-child { margin-left: auto; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+
+  /* The loop. */
+  svg .axis { stroke: var(--k-ink); stroke-width: 1.4; }
+  svg .axhead { fill: var(--k-ink); }
+  svg .lossfill { fill: var(--k-fill2); }
+  svg .loopline { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; }
+  svg .faint { fill: none; stroke: var(--k-muted); stroke-width: 1.3; stroke-dasharray: 4 3; }
+  svg .al { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+  svg .dsh { stroke-dasharray: 7 3; }
+  svg .c0 { stroke: var(--k-cat1); } svg .c1 { stroke: var(--k-cat2); } svg .c2 { stroke: var(--k-cat3); } svg .c3 { stroke: var(--k-cat4); }
+  svg .af0 { fill: var(--k-cat1); fill-opacity: .1; } svg .af1 { fill: var(--k-cat2); fill-opacity: .1; }
+  svg .af2 { fill: var(--k-cat3); fill-opacity: .1; } svg .af3 { fill: var(--k-cat4); fill-opacity: .1; }
+  svg .mk0 { fill: var(--k-cat1); } svg .mk1 { fill: var(--k-cat2); } svg .mk2 { fill: var(--k-cat3); } svg .mk3 { fill: var(--k-cat4); }
+  svg .acdot { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  svg .track { stroke: var(--k-strong); stroke-width: 3; stroke-linecap: round; }
+  svg .mark { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  svg .hdl { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  svg .hdla { fill: none; stroke: var(--k-on-accent2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  svg .hd { cursor: grab; }
+  svg .t13 { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  svg .tb13 { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  svg .tm13 { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  /* The lattice, the band-gap bar and the copper wire. */
+  svg .si { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  svg .dp { fill: var(--k-panel); stroke: var(--k-accent2); stroke-width: 2.6; }
+  svg .tsi { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  svg .tdp { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  svg .bd { fill: var(--k-muted); }
+  svg .fe { fill: var(--k-accent2); }
+  svg .hole { fill: none; stroke: var(--k-accent2); stroke-width: 1.6; }
+  svg .gapbar { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 1.5; }
+  svg .lvl { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; }
+  svg .wire { fill: var(--k-panel); stroke: var(--k-cat2); stroke-width: 1.6; }
+  svg .cu { fill: var(--k-cat2); stroke: var(--k-ink); stroke-width: .8; }
+  svg .shk { fill: none; stroke: var(--k-muted); stroke-width: 1.3; stroke-linecap: round; }
+</style>
+
+<p class="lead">A core’s hysteresis loop, its flux against the push on it, and a flat patch of silicon atoms with a copper wire below.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="k-controls ctl" id="modebox"><div id="c-mode"></div></div>
+    <div class="board">
+      <figure class="pane" id="pane">
+        <svg class="pic" id="mag" viewBox="0 0 340 352" width="100%" role="img" aria-label=""><g id="mg"></g><g id="mh">
+          <g id="hW" class="hd"><circle r="8.5" class="hdl"></circle><path class="hdla" d="M-4.5 0 L4.5 0 M-4.5 0 l2.6 -2.6 M-4.5 0 l2.6 2.6 M4.5 0 l-2.6 -2.6 M4.5 0 l-2.6 2.6"></path></g>
+          <g id="hH" class="hd"><circle r="8.5" class="hdl"></circle><path class="hdla" d="M0 -4.5 L0 4.5 M0 -4.5 l-2.6 2.6 M0 -4.5 l2.6 2.6 M0 4.5 l-2.6 -2.6 M0 4.5 l2.6 -2.6"></path></g>
+        </g></svg>
+        <svg class="pic" id="semi" viewBox="0 0 340 314" width="100%" role="img" aria-label=""><g id="sg"></g></svg>
+        <p class="small muted scale" id="scale">The soft loops are drawn far wider than true scale, and the magnet’s widths are squeezed.</p>
+      </figure>
+      <div class="side">
+        <div class="k-controls ctl" id="ctl">
+          <div id="c-preset"></div>
+          <div id="c-mt"></div>
+          <div id="c-hw"></div>
+          <div id="c-br"></div>
+          <div id="c-dtype"></div>
+          <div id="c-dop"></div>
+          <div id="c-temp"></div>
+        </div>
+        <div class="k-readouts" id="outs"></div>
+        <p class="say" id="say"></p>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption" id="cap">A sketch, not measured data. The loops keep the real order of widths. Each dopant adds one carrier, and heat frees pairs that double every 10 K.</p>
+
+<script>
+  // ---------- the rule ----------
+  const SRC_CU = 'https://episensor.com/knowledge-base/tools/conductor-resistance';
+  const SRC_IEEE = 'https://technav.ieee.org/area/magnetic-materials/';
+  // Every loop drawn keeps the same squareness: remanence is 0.9 of the saturation flux.
+  const RHO = 0.9;
+  const KC = Math.PI / (2 * Math.asin(RHO));       // how far past the coercivity a branch runs to saturation, in widths
+  const S1 = (x) => x >= 1 ? 1 : x <= -1 ? -1 : Math.sin(Math.PI * x / 2);
+  const loopShape = (w, h) => ({ w, h, bs: h / RHO, c: w * KC, tip: w * (1 + KC) });
+  const Bdown = (L, H) => L.bs * S1((H + L.w) / L.c);   // the branch coming back from saturation one way
+  const Bup = (L, H) => L.bs * S1((H - L.w) / L.c);     // the branch coming back from the other
+  const lossOf = (w, h) => 4 * w * h / RHO;              // the area inside: in step with width times height
+  // A sketch in the real order of widths; the magnet at about the steels' height.
+  const PRE = {
+    amo: { name: 'Amorphous alloy', w: 0.25, h: 0.7 },
+    go: { name: 'Grain-oriented steel, along', w: 0.45, h: 0.85 },
+    no: { name: 'Non-oriented steel', w: 0.7, h: 0.8 },
+    gox: { name: 'Grain-oriented steel, across', w: 0.95, h: 0.7 },
+    mag: { name: 'Permanent magnet', w: 4, h: 0.85 },
+  };
+  const PKEYS = ['amo', 'go', 'no', 'gox', 'mag'];
+  // Colour per loop: grain-oriented steel keeps one colour, dashed across its rolling direction.
+  const COL = [0, 1, 2, 1, 3], DASH = [false, false, false, true, false];
+  const W_MIN = 0.2, W_MAX = 4, H_MIN = 0.3, H_MAX = 1;
+  const magFactor = (T) => 1 - 0.05 * (T - 20) / 10;     // the magnet's coercivity loses 5% of its 20 °C value each 10 K
+  const magDraw = (T) => 0.7 + 0.3 * magFactor(T);       // drawn on a squeezed scale, so a hot magnet still looks hard
+  const softness = (w) => K.clamp((w - W_MIN) / (W_MAX - W_MIN), 0, 1);
+  const shapeOf = (k) => loopShape(PRE[k].w, PRE[k].h);
+  function loopOf(st) {
+    if (st.preset === 'own') return loopShape(st.w, st.h);
+    const p = PRE[st.preset] || PRE.no;
+    return loopShape(st.preset === 'mag' ? p.w * magDraw(st.mt) : p.w, p.h);
+  }
+  // Silicon: each dopant atom adds one carrier; heat frees pairs, one at 20 °C, doubling every 10 K.
+  const ALPHA = 0.00393;
+  const pairsAt = (T) => Math.pow(2, (T - 20) / 10);
+  const carriersOf = (n, T) => n + 2 * pairsAt(T);
+  const siOf = (n, T) => 2 / carriersOf(n, T);
+  const cuOf = (T) => 1 + ALPHA * (T - 20);
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  const rd2 = (v) => Math.round(v * 100) / 100;
+
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const nbsp = (s) => String(s).replace(/(\d) (?=(?:K|°C|%|times)(?![A-Za-z]))/g, '$1' + NB);
+  const plain = (s) => clean(s).replace(/\[\[([^\]]+)\]\]/g, '$1');
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  let CLK = 0, FAST = false;
+  const instant = () => REDUCE || FAST || testing();
+
+  // ---------- the lattice's fixed layout ----------
+  const SX = (c) => 30 + 38 * c, SY = (r) => 46 + 38 * r;
+  const DS = [[2, 2], [4, 4], [4, 1], [1, 4], [3, 0], [0, 2], [5, 2], [2, 5]];   // where dopant atoms go, in order
+  const DIDX = {};
+  DS.forEach((q, k) => { DIDX[q[0] + ',' + q[1]] = k; });
+  const isD = (c, r) => DIDX[c + ',' + r] != null;
+  const BONDS = [];
+  for (let r = 0; r < 6; r++) for (let c = -1; c < 6; c++) BONDS.push({ x: SX(c) + 19, y: SY(r), h: true, inner: c >= 0 && c < 5, a: [c, r], b: [c + 1, r] });
+  for (let c = 0; c < 6; c++) for (let r = -1; r < 6; r++) BONDS.push({ x: SX(c), y: SY(r) + 19, h: false, inner: r >= 0 && r < 5, a: [c, r], b: [c, r + 1] });
+  const dot0 = (b) => b.h ? [b.x - 3.5, b.y] : [b.x, b.y - 3.5];
+  const dot1 = (b) => b.h ? [b.x + 3.5, b.y] : [b.x, b.y + 3.5];
+  function shuffled(list, seed) {
+    const a = list.slice();
+    let s = seed;
+    for (let j = a.length - 1; j > 0; j--) { s = (s * 16807) % 2147483647; const k = s % (j + 1); const t = a[j]; a[j] = a[k]; a[k] = t; }
+    return a;
+  }
+  // An acceptor's hole starts in the bond on its right (on its left at the right-hand edge).
+  const AB = DS.map((q) => BONDS.findIndex((b) => b.h && b.inner && (q[0] < 5 ? b.a[0] === q[0] && b.a[1] === q[1] : b.b[0] === q[0] && b.b[1] === q[1])));
+  // Heat breaks bonds away from the dopants: 32 of them, enough for 70 °C.
+  const TB = shuffled(BONDS.map((b, j) => j).filter((j) => BONDS[j].inner && !isD(BONDS[j].a[0], BONDS[j].a[1]) && !isD(BONDS[j].b[0], BONDS[j].b[1])), 7).slice(0, 32);
+  const HOLE_AT = {};
+  TB.forEach((j, k) => { HOLE_AT[j] = 'P' + k; });
+  AB.forEach((j, k) => { HOLE_AT[j] = 'A' + k; });
+  const SQ = (c, r) => [SX(c) + 19, SY(r) + 19];
+  const DSQ = DS.map((q) => [Math.min(q[0], 4), Math.min(q[1], 4)]);
+  const DSLOT = DSQ.map((q) => { const p = SQ(q[0], q[1]); return [p[0] + 7, p[1] + 6]; });
+  const TSLOT = (() => {
+    const f = [];
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+      const p = SQ(c, r);
+      f.push([p[0] - 7, p[1] - 6]);
+      if (!DSQ.some((q) => q[0] === c && q[1] === r)) f.push([p[0] + 7, p[1] + 6]);
+    }
+    return shuffled(f, 11).slice(0, 32);
+  })();
+
+  // Which carriers are present: dopant atoms, donor electrons, acceptor holes, heat-freed pairs.
+  function visTargets(st) {
+    const t = {}, n = Math.round(st.dop), pr = Math.round(pairsAt(st.temp)), don = st.dtype === 'donor';
+    for (let k = 0; k < 8; k++) { t['D' + k] = k < n ? 1 : 0; t['E' + k] = don && k < n ? 1 : 0; t['A' + k] = !don && k < n ? 1 : 0; }
+    for (let k = 0; k < 32; k++) t['P' + k] = k < pr ? 1 : 0;
+    return t;
+  }
+  function drawnCarriers(st) {
+    const v = visTargets(st);
+    let e = 0, h = 0;
+    for (let k = 0; k < 8; k++) { e += v['E' + k]; h += v['A' + k]; }
+    for (let k = 0; k < 32; k++) { e += v['P' + k]; h += v['P' + k]; }
+    return { e, h };
+  }
+  const VIS_T = 0.7;
+  function easeVis(st, dt) {
+    const t = visTargets(st);
+    let moved = false;
+    Object.keys(t).forEach((k) => {
+      const v = st.vis[k] || 0;
+      if (v !== t[k]) { st.vis[k] = v < t[k] ? Math.min(t[k], v + dt / VIS_T) : Math.max(t[k], v - dt / VIS_T); moved = true; }
+    });
+    return moved;
+  }
+  const syncVis = (st) => { st.vis = visTargets(st); };
+  function visBusy(st) { const t = visTargets(st); return Object.keys(t).some((k) => (st.vis[k] || 0) !== t[k]); }
+
+  function mkState(base) {
+    const s = Object.assign({ mode: 'mag', preset: 'no', w: 0.5, h: 0.8, mt: 20, a0: 1, a1: 1, a2: 1, a3: 1, a4: 1, dot: 1,
+      dtype: 'donor', dop: 0, temp: 20, res: null, pick: null, tries: 0, why: false, fbText: '', shown: false, seq: null, seqT0: 0, tw: [] }, base || {});
+    if (s.tD == null) s.tD = s.temp;
+    s.vis = visTargets(s);
+    return s;
+  }
+
+  // ---------- actions a screen plays ----------
+  const tween = (k, to, dur, delay) => (s) => { s.tw = s.tw.filter((w) => w.k !== k); s.tw.push({ k, from: s[k], to, dur, t0: CLK + (delay || 0) }); };
+  const setK = (k, v) => (s) => { s[k] = v; };
+  const setAll = (o) => (s) => { Object.assign(s, o); };
+  const DOT_T = 2.6;
+  const dotGo = (dur) => (s) => { s.dot = 0; tween('dot', 1, dur || DOT_T)(s); };
+  const tempTo = (v) => (s) => { s.temp = v; tween('tD', v, 0.6)(s); };
+
+  // ---------- the lesson: SHOW screens demonstrate, DO screens are puzzles ----------
+  const STEPS = [
+    { name: 'Still there?', kind: 'pick', base: { mode: 'mag', preset: 'no' },
+      task: `Most transformer cores are built from thin sheets of silicon steel. What do the thin sheets and the silicon both do?`,
+      opts: [`They raise the permeability, so the core carries more flux`, `They cut the eddy currents that circulate inside the iron`, `They stop the core saturating at full load`],
+      want: `They cut the eddy currents that circulate inside the iron`,
+      hint: `Both fight a loss, not a shortage of flux.`,
+      hints: { 'They raise the permeability, so the core carries more flux': `Both fight a loss, not a shortage of flux.`, 'They stop the core saturating at full load': `Saturation depends on how hard the core is driven. These fight a loss.` },
+      why: `The changing flux drives currents round inside the iron. Thin sheets give them less room. Silicon raises the resistivity. The core's other loss is its loop. How the two losses split depends on the material, the frequency, the flux and the temperature.`, right: 'Still there.' },
+    { name: 'The loop', show: true, base: { mode: 'mag', preset: 'own', w: 0.5, h: 0.8 },
+      demo: [[0.1, dotGo(3.2)], [0.4, tween('w', 1, 2.8)]], end: setK('w', 1),
+      text: `Each AC cycle drags the core round its hysteresis loop. The loop's width marks the reverse push needed to wipe the flux out, its [[coercivity]]. Its height at zero push marks the flux left behind, its [[remanence]]. The shaded area is the energy the core turns to heat each cycle. Drag the loop wider, and the shaded area grows. A material with low coercivity has a narrow loop. It loses little energy each cycle.`,
+      read: `Here the loop is twice its width at the same height. The shaded area is twice as big. So the core turns twice the energy to heat each cycle.` },
+    { name: 'A relay armature', kind: 'pick', base: { mode: 'mag', preset: 'own', w: 2.1, h: 0.8 },
+      task: `A relay's armature must drop away the moment its coil is switched off. What loop should its iron have?`,
+      opts: [`Narrow, soft iron that lets go easily`, `Wide, hard iron that holds its magnetism`, `Any loop, because the spring does the work`],
+      want: `Narrow, soft iron that lets go easily`,
+      hint: `A wide loop holds on to its flux. The armature could stick.`,
+      hints: { 'Wide, hard iron that holds its magnetism': `A wide loop holds on to its flux. The armature could stick.`, 'Any loop, because the spring does the work': `Flux left in the iron pulls against the spring.` },
+      why: `With the coil off, a little flux is left. Soft iron's low coercivity lets a small reverse push wipe it out. So the spring wins.` },
+    { name: 'Four materials', show: true, base: { mode: 'mag', preset: 'all', a0: 0, a1: 0, a2: 0, a3: 0, a4: 0 },
+      demo: [[0.2, tween('a0', 1, 0.6)], [0.8, tween('a1', 1, 0.6)], [1.4, tween('a2', 1, 0.6)], [2.0, tween('a3', 1, 0.6)], [2.6, tween('a4', 1, 0.6)]], end: setAll({ a0: 1, a1: 1, a2: 1, a3: 1, a4: 1 }),
+      text: `Grain-oriented silicon steel has its crystals lined up along the rolling direction. Its loop is narrow that way, and wide across it. So it suits transformer cores, where the flux runs along each limb. In a motor the flux turns, so it would cross grain-oriented steel's poor direction. Non-oriented steel is much the same every way, so motors use it. Amorphous alloy has no crystals. Its loop is narrowest, but it saturates lower, so it needs a bigger core. A magnet's loop is far wider than any of them.`,
+      read: `The amorphous alloy's loop is narrowest and a little lower. Grain-oriented steel's along its rolling direction is next, then non-oriented steel's. Grain-oriented steel's across its rolling direction is wider still. The magnet's is far wider.` },
+    { name: 'Lightly loaded', kind: 'pick', base: { mode: 'mag', preset: 'all' },
+      task: `A distribution transformer is energised all day, mostly on light load. Its core loss is paid every hour, load or not. Which core material loses least?`,
+      opts: [`Amorphous alloy`, `Grain-oriented silicon steel`, `Non-oriented silicon steel`],
+      want: `Amorphous alloy`,
+      hint: `The usual choice, but one loop is narrower still.`,
+      hints: { 'Grain-oriented silicon steel': `The usual choice, but one loop is narrower still.`, 'Non-oriented silicon steel': `Its loop is wider. It suits flux that turns, as in a motor.` },
+      why: `The core goes round its loop every cycle, loaded or not. Amorphous alloy's loop is narrowest, so it loses least. The trade is a bigger core.` },
+    { name: 'A hot magnet', show: true, base: { mode: 'mag', preset: 'mag', mt: 20 },
+      demo: [[0.1, dotGo(3.4)], [0.4, tween('mt', 180, 3)]], end: setK('mt', 180),
+      text: `A magnet must stay magnetised. A hard material resists being demagnetised and keeps a large remanence after the field goes. Its loop is wide. A rare-earth magnet's coercivity falls as it warms. Drag the magnet's temperature up, and its loop narrows. A narrower loop takes a smaller reverse push to wipe out. So a hot magnet facing a motor's stator field can lose some of its magnetism for good. Even hot, it stays far harder than any core steel.`,
+      read: `At 180 °C the magnet's coercivity is a fifth of what it was at 20 °C, so its loop has narrowed. A far smaller reverse push would wipe it out. Even so, it is still far harder than any core steel.` },
+    { name: 'A hot motor', kind: 'pick', base: { mode: 'mag', preset: 'mag', mt: 120 },
+      task: `A permanent-magnet motor runs hot on overload. Its stator field pushes against the magnets. Why are the hot magnets at risk?`,
+      opts: [`Their loop narrows, so a smaller reverse push can demagnetise them`, `Their loop widens, so they lose more energy each cycle`, `They are not at risk, because a magnet is not driven round its loop`],
+      want: `Their loop narrows, so a smaller reverse push can demagnetise them`,
+      hint: `Watch the loop as it warms. It narrows.`,
+      hints: { 'Their loop widens, so they lose more energy each cycle': `Watch the loop as it warms. It narrows.`, 'They are not at risk, because a magnet is not driven round its loop': `The stator's field is a reverse push on the magnets.` },
+      why: `Heat lowers the coercivity, so the loop narrows. Then the stator's reverse push can wipe out part of the magnetism. Some of it does not come back when the magnet cools.` },
+    { name: 'Silicon and dopants', show: true, base: { mode: 'semi' },
+      demo: [[0.8, setK('dop', 1)]], end: setK('dop', 1),
+      text: `Now silicon. Each atom shares its four outer electrons in bonds with four neighbours. To conduct, an electron must take enough energy to break free. That energy is the [[band gap]], drawn as the bar. At 20 °C heat frees very few. So pure silicon conducts poorly. A donor is an atom with five outer electrons. Its spare one wanders free. That makes n-type silicon. Its carriers are negative electrons. An acceptor has three, and leaves a hole. That makes p-type.`,
+      read: `Pure silicon at 20 °C shows one freed pair, an electron and its hole. One donor adds one free electron, so Free carriers reads 3. The band-gap bar has not moved.` },
+    { name: 'Six donors', kind: 'typed', field: 'six', unit: '', dec: 0, want: '8', base: { mode: 'semi' },
+      task: `Pure silicon here has 2 free carriers at 20 °C, from one freed pair. You drop in 6 donors. How many free carriers are there now?`,
+      answer: 8,
+      slips: [{ value: 6, hint: `The pair that heat freed is still there. Add it in.` }, { value: 14, hint: `Each donor adds one free electron, not a pair.` }],
+      hint: `Add one per donor to the 2 already free.`,
+      why: `2 + 6 = 8. Each donor brings one spare electron. The band gap did not move. There are simply more carriers. So the resistance falls to 2 ÷ 8 = 0.25 of pure silicon's.` },
+    { name: 'Heat frees pairs', show: true, base: { mode: 'semi' },
+      demo: [[0.4, tempTo(30)], [1.0, tempTo(40)], [1.6, tempTo(50)], [2.2, tempTo(60)], [2.8, tempTo(70)]], end: setAll({ temp: 70, tD: 70 }),
+      text: `Heat frees carriers too. It shakes electrons out of their bonds. Each leaves a hole behind. So pure silicon conducts better as it warms. In this picture the freed pairs double every 10 K. Copper goes the other way. Its free electrons are there already. Heat only makes its atoms shake harder and get in their way. Drag the temperature up. By 70 °C copper resists about a fifth more. The silicon resists a thirty-second of what it did. The band-gap bar never moves.`,
+      read: `At 70 °C pure silicon shows 64 free carriers. Silicon resistance reads 0.031. Copper resistance reads 1.20. The band-gap bar is where it was.` },
+    { name: 'What donors changed', kind: 'pick', base: { mode: 'semi', dop: 6 },
+      task: `You dropped in donors and the resistance fell. What did the donors change?`,
+      opts: [`They shrank the band gap, so electrons break free more easily`, `They added free electrons, one each, and the band gap barely moved`, `They made the electrons move faster through the lattice`],
+      want: `They added free electrons, one each, and the band gap barely moved`,
+      hint: `Watch the bar. It has not moved.`,
+      hints: { 'They shrank the band gap, so electrons break free more easily': `Watch the bar. It has not moved.`, 'They made the electrons move faster through the lattice': `Each carrier moves much as before. Count them.` },
+      why: `Each donor's spare electron has no bond to sit in, so it is free. The silicon's bonds hold as tightly as before. Doping works by adding carriers, not by shrinking the gap.` },
+    { name: 'Mixed: warm silicon', kind: 'typed', field: 'warm', unit: 'times', dec: 3, want: '0.125 times', base: { mode: 'semi' },
+      task: `Pure silicon here warms from 20 °C to 50 °C. Its freed pairs double every 10 K. What does its resistance become, in times its value at 20 °C? Give it to three decimal places.`,
+      answer: 0.125,
+      slips: [{ value: 8, hint: `That is how much the carriers grew. More carriers means less resistance.` }, { value: 0.25, hint: `From 20 to 50 °C is three doublings, not two.` }, { value: 1.118, hint: `That is copper's rise. Silicon goes the other way.` }],
+      hint: `Three doublings, and resistance goes as 1 ÷ carriers.`,
+      why: `30 K is three doublings, so 2 × 2 × 2 = 8 times the carriers. The resistance falls to 1 ÷ 8 = 0.125. Copper rises to 1.118 times.` },
+    { name: 'Mixed: copper and silicon', kind: 'pick', base: { mode: 'semi' },
+      task: `Copper and pure silicon both warm from 20 °C to 70 °C. What happens to each one's resistance?`,
+      opts: [`Both rise, because their atoms shake and get in the way`, `Both fall, because warm electrons move faster`, `Copper's rises by about a fifth, and silicon's falls a long way`],
+      want: `Copper's rises by about a fifth, and silicon's falls a long way`,
+      hint: `Copper's does. But heat frees silicon's bound electrons.`,
+      hints: { 'Both rise, because their atoms shake and get in the way': `Copper's does. But heat frees silicon's bound electrons.`, 'Both fall, because warm electrons move faster': `Warm carriers do not drift any easier. Count them.` },
+      why: `Copper's shaking atoms block its electrons more, so it rises to 1.20 times.[^1] Heat frees silicon's carriers, so it falls. Every material is a trade. A core wants a narrow loop. A magnet wants a wide one that survives heat. A semiconductor gets more carriers from heat than its design asked for.` },
+  ];
+  STEPS.forEach((d) => { if (!d.show) d.read = d.task; });
+  const I = { recall: 0, loop: 1, relay: 2, four: 3, light: 4, hot: 5, motor: 6, silicon: 7, six: 8, heat: 9, changed: 10, warm: 11, both: 12 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const FINISH = 'A core wants a narrow loop. A magnet wants a wide one that survives heat. Doping and heat add free carriers to silicon, and its band gap barely moves.';
+
+  function fresh(i) { return mkState(STEPS[i].base); }
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false, queued = false;
+  const MAGK = ['preset', 'mt', 'hw', 'br'], SEMK = ['dtype', 'dop', 'temp'];
+  // The controls a screen lets Dan use: a SHOW screen's, and a puzzle's once it is answered.
+  function live(i) {
+    if (finished) return false;
+    return !!STEPS[i].show || S[i].res === 'right';
+  }
+  function can(i, k) {
+    if (!live(i)) return false;
+    const st = S[i];
+    if (k === 'mode') return !STEPS[i].show;
+    if (MAGK.indexOf(k) >= 0) {
+      if (st.mode !== 'mag') return false;
+      if (k === 'mt') return st.preset === 'mag';
+      if (k === 'hw' || k === 'br') return st.preset !== 'all';
+      return true;
+    }
+    if (SEMK.indexOf(k) >= 0) return st.mode === 'semi';
+    return true;
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r: r2(r) });
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const tri = (g, pts, cls) => add(g, 'path', { class: cls, d: 'M' + pts.map((p) => r2(p[0]) + ' ' + r2(p[1])).join(' L') + ' Z' });
+  const magSvg = el('mag'), mg = el('mg'), semiSvg = el('semi'), sg = el('sg'), hW = el('hW'), hH = el('hH');
+
+  // The wander: carriers drift and atoms shake for a moment after anything changes, then rest.
+  const RUN = { left: 0, age: 0, t: 0 }, RUN_T = 1;
+  function wake() { if (RUN.left <= 0) RUN.age = 0; RUN.left = Math.max(RUN.left, RUN_T); }
+  const envOf = () => instant() ? 0 : Math.max(0, Math.min(1, RUN.age / 0.4, RUN.left / 0.5));
+
+  // ---------- the loop ----------
+  const MX = (H) => 170 + 14.5 * H, MY = (B) => 142 - 92 * B;
+  function loopD(L, n) {
+    let d = '';
+    for (let j = 0; j <= n; j++) { const H = L.tip * (1 - 2 * j / n); d += (j ? ' L' : 'M') + r2(MX(H)) + ' ' + r2(MY(Bdown(L, H))); }
+    for (let j = 1; j < n; j++) { const H = -L.tip * (1 - 2 * j / n); d += ' L' + r2(MX(H)) + ' ' + r2(MY(Bup(L, H))); }
+    return d + ' Z';
+  }
+  // The AC cycle: the push swings from saturation one way to the other and back.
+  function dotXY(L, ph) {
+    const H = L.tip * Math.cos(2 * Math.PI * ph), f = ph - Math.floor(ph);
+    return [MX(H), MY(f < 0.5 ? Bdown(L, H) : Bup(L, H))];
+  }
+  const zoneOf = (t) => t < 0.3 ? 'soft' : t > 0.7 ? 'hard' : 'mid';
+  function keyIcon(g, x, y, d) {
+    const gg = add(g, 'g', { transform: 'translate(' + x + ' ' + y + ')' });
+    circle(gg, 0, 0, 7, 'hdl');
+    add(gg, 'path', { class: 'hdla', d });
+  }
+  function paintMag(st) {
+    const g = mg;
+    g.textContent = '';
+    const all = st.preset === 'all', L = all ? null : loopOf(st);
+    if (L) add(g, 'path', { class: 'lossfill', d: loopD(L, 90) });
+    if (all) PKEYS.forEach((k, j) => {
+      const a = st['a' + j];
+      if (a <= 0.01) return;
+      const at = { class: 'af' + COL[j], d: loopD(shapeOf(k), 80) };
+      if (a < 0.99) at.opacity = r2(a);
+      add(g, 'path', at);
+    });
+    line(g, 18, 142, 316, 142, 'axis');
+    tri(g, [[316, 137.5], [326, 142], [316, 146.5]], 'axhead');
+    line(g, 170, 262, 170, 30, 'axis');
+    tri(g, [[165.5, 30], [170, 20], [174.5, 30]], 'axhead');
+    text(g, 322, 162, 'Push, H', 'tm13', 'end');
+    text(g, 180, 30, 'Flux, B', 'tm13', 'start');
+    if (!all) PKEYS.forEach((k) => { if (k !== st.preset) add(g, 'path', { class: 'faint', d: loopD(shapeOf(k), 70) }); });
+    if (all) PKEYS.forEach((k, j) => {
+      const a = st['a' + j];
+      if (a <= 0.01) return;
+      const at = { class: 'al c' + COL[j] + (DASH[j] ? ' dsh' : ''), d: loopD(shapeOf(k), 80) };
+      if (a < 0.99) at.opacity = r2(a);
+      add(g, 'path', at);
+    });
+    if (L) {
+      add(g, 'path', { class: 'loopline', d: loopD(L, 90) });
+      const q = dotXY(L, st.dot);
+      circle(g, q[0], q[1], 5, 'acdot');
+    }
+    // Soft to hard, by the loop's width.
+    text(g, 18, 285, 'Soft', 'tb13', 'start');
+    text(g, 322, 285, 'Hard', 'tb13', 'end');
+    line(g, 60, 280, 280, 280, 'track');
+    if (L) circle(g, 60 + 220 * softness(L.w), 280, 7, 'mark');
+    else PKEYS.forEach((k, j) => { const a = st['a' + j]; if (a > 0.01) { const c = circle(g, 60 + 220 * softness(PRE[k].w), 280, 5, 'mk' + COL[j]); if (a < 0.99) c.setAttribute('opacity', r2(a)); } });
+    // The key.
+    if (!all) {
+      rect(g, 18, 296, 16, 12, 'lossfill', 2);
+      text(g, 40, 306, 'Heat lost each cycle', 't13', 'start');
+      line(g, 176, 302, 196, 302, 'faint');
+      text(g, 202, 306, 'Other materials', 't13', 'start');
+      keyIcon(g, 26, 321, 'M-4 0 L4 0 M-4 0 l2.4 -2.4 M-4 0 l2.4 2.4 M4 0 l-2.4 -2.4 M4 0 l-2.4 2.4');
+      text(g, 40, 326, 'Width: coercivity', 't13', 'start');
+      keyIcon(g, 184, 321, 'M0 -4 L0 4 M0 -4 l-2.4 2.4 M0 -4 l2.4 2.4 M0 4 l-2.4 -2.4 M0 4 l2.4 -2.4');
+      text(g, 198, 326, 'Height: remanence', 't13', 'start');
+    } else {
+      [['Amorphous alloy', 18, 306], ['Grain-oriented, along', 166, 306], ['Non-oriented steel', 18, 326], ['Grain-oriented, across', 166, 326], ['Permanent magnet', 18, 346]].forEach((q, j) => {
+        line(g, q[1], q[2] - 4, q[1] + 16, q[2] - 4, 'al c' + COL[j] + (DASH[j] ? ' dsh' : ''));
+        text(g, q[1] + 22, q[2], q[0], 't13', 'start');
+      });
+    }
+    const t = L ? softness(L.w) : 0;
+    magSvg.setAttribute('aria-label', 'A hysteresis loop, with the flux density B up and the push H across. ' + (all
+      ? 'Five loops are drawn. Amorphous alloy’s is the narrowest and a little lower, then grain-oriented steel’s along its rolling direction, then non-oriented steel’s, then grain-oriented steel’s across its rolling direction. The permanent magnet’s is far wider.'
+      : (st.preset === 'own' ? 'Your own loop' : PRE[st.preset].name + '’s loop') + ' is drawn with its inside shaded, the heat lost each cycle, and the other materials faint behind. Handles on the two axes set its width and height. A marker on a scale from Soft to Hard sits ' +
+        ({ soft: 'near Soft.', hard: 'near Hard.', mid: 'between them.' })[zoneOf(t)]));
+  }
+  function placeHandles(st) {
+    const on = st.mode === 'mag' && st.preset !== 'all' && can(at(), 'hw');
+    const L = loopOf(st);
+    hW.setAttribute('transform', 'translate(' + r2(MX(L.w)) + ' ' + r2(MY(0)) + ')');
+    hH.setAttribute('transform', 'translate(' + r2(MX(0)) + ' ' + r2(MY(L.h)) + ')');
+    hW.style.display = on ? '' : 'none';
+    hH.style.display = on ? '' : 'none';
+  }
+
+  // ---------- the lattice, the band-gap bar and the copper wire ----------
+  const arcD = (x, y, R, a0, a1) => {
+    const p = (a) => r2(x + R * Math.cos(a * Math.PI / 180)) + ' ' + r2(y + R * Math.sin(a * Math.PI / 180));
+    return 'M' + p(a0) + ' A' + R + ' ' + R + ' 0 0 1 ' + p(a1);
+  };
+  function paintSemi(st) {
+    const g = sg;
+    g.textContent = '';
+    const E = envOf(), t = RUN.t, don = st.dtype === 'donor', s = K.clamp((st.tD - 20) / 50, 0, 1);
+    const aSi = (0.4 + 1.6 * s) * E;
+    circle(g, 16, 10, 3.6, 'fe'); text(g, 24, 14, 'Free electron', 't13', 'start');
+    circle(g, 130, 10, 3.4, 'hole'); text(g, 138, 14, 'Hole', 't13', 'start');
+    circle(g, 182, 10, 2.2, 'bd'); circle(g, 189, 10, 2.2, 'bd'); text(g, 197, 14, 'Shared pair', 't13', 'start');
+    // The shared pairs; a broken bond has lost one of its two.
+    BONDS.forEach((b, j) => {
+      const hv = HOLE_AT[j] ? (st.vis[HOLE_AT[j]] || 0) : 0, p0 = dot0(b), p1 = dot1(b);
+      if (hv < 0.99) { const c = circle(g, p0[0], p0[1], 2.2, 'bd'); if (hv > 0.01) c.setAttribute('opacity', r2(1 - hv)); }
+      circle(g, p1[0], p1[1], 2.2, 'bd');
+    });
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+      const k = DIDX[c + ',' + r], v = k == null ? 0 : (st.vis['D' + k] || 0);
+      const x = SX(c) + aSi * Math.sin(9 * t + 1.3 * c + 2.1 * r), y = SY(r) + aSi * Math.cos(8 * t + 0.7 * c + 1.7 * r);
+      if (v < 0.99) { const gg = add(g, 'g', v > 0.01 ? { opacity: r2(1 - v) } : {}); circle(gg, x, y, 12, 'si'); text(gg, x, y + 4.5, 'Si', 'tsi'); }
+      if (v > 0.01) { const gg = add(g, 'g', v < 0.99 ? { opacity: r2(v) } : {}); circle(gg, x, y, 12, 'dp'); text(gg, x, y + 4.5, don ? '5' : '3', 'tdp'); }
+    }
+    // Holes hop from bond to bond.
+    Object.keys(HOLE_AT).forEach((j) => {
+      const key = HOLE_AT[j], hv = st.vis[key] || 0;
+      if (hv <= 0.01) return;
+      const b = BONDS[j], p = dot0(b), n = +key.slice(1) + (key[0] === 'A' ? 40 : 0);
+      // A hole hops sideways off its bond into the square between atoms, clear of their labels.
+      const hop = (n % 2 ? 1 : -1) * E * 9 * (0.5 - 0.5 * Math.cos(2.2 * t + n));
+      const c0 = circle(g, p[0] + (b.h ? 0 : hop), p[1] + (b.h ? hop : 0), 3.4, 'hole');
+      if (hv < 0.99) c0.setAttribute('opacity', r2(hv));
+    });
+    // Free electrons leave their atom or bond, then wander.
+    const drawE = (from, to, v, n) => {
+      if (v <= 0.01) return;
+      const e = K.ease(Math.min(1, v));
+      const c0 = circle(g, K.lerp(from[0], to[0], e) + E * 4 * Math.sin(1.7 * t + 2.3 * n), K.lerp(from[1], to[1], e) + E * 4 * Math.cos(1.3 * t + 1.1 * n), 3.6, 'fe');
+      if (v < 0.99) c0.setAttribute('opacity', r2(Math.min(1, v * 1.6)));
+    };
+    for (let k = 0; k < 8; k++) drawE([SX(DS[k][0]), SY(DS[k][1])], DSLOT[k], st.vis['E' + k] || 0, k);
+    for (let k = 0; k < 32; k++) drawE(dot0(BONDS[TB[k]]), TSLOT[k], st.vis['P' + k] || 0, k + 10);
+    // The band-gap bar: no control reaches it.
+    ['Band gap:', 'energy to', 'free a bound', 'electron'].forEach((w, j) => text(g, 292, 52 + 16 * j, w, j ? 't13' : 'tb13'));
+    text(g, 292, 124, 'Free', 'tm13');
+    line(g, 264, 132, 320, 132, 'lvl');
+    rect(g, 282, 136, 20, 60, 'gapbar', 2);
+    line(g, 264, 200, 320, 200, 'lvl');
+    text(g, 292, 218, 'Bound', 'tm13');
+    // A short copper wire: its free electrons are there already; heat shakes its atoms.
+    text(g, 14, 276, 'Copper wire', 'tb13', 'start');
+    rect(g, 12, 282, 316, 26, 'wire', 13);
+    const aCu = (0.6 + 2.4 * s) * E;
+    for (let k = 0; k < 9; k++) {
+      const x = 34 + 34 * k + aCu * Math.sin(10 * t + 1.9 * k), y = 295 + aCu * 0.6 * Math.cos(9 * t + 1.3 * k);
+      for (let j = 0; j < 3; j++) {
+        const o = j === 0 ? 1 : K.clamp(2 * s - (j - 1), 0, 1);
+        if (o <= 0.01) continue;
+        const R = 10.5 + 2 * j;
+        const a1 = add(g, 'path', { class: 'shk', d: arcD(x, y, R, -30, 30) }), a2 = add(g, 'path', { class: 'shk', d: arcD(x, y, R, 150, 210) });
+        if (o < 0.99) { a1.setAttribute('opacity', r2(o)); a2.setAttribute('opacity', r2(o)); }
+      }
+      circle(g, x, y, 8, 'cu');
+    }
+    for (let k = 0; k < 8; k++) circle(g, 51 + 34 * k + E * 5 * Math.sin(1.1 * t + k), 295 + (k % 2 ? 8 : -8), 3, 'fe');
+    const n = Math.round(st.dop);
+    semiSvg.setAttribute('aria-label', 'A flat patch of 36 silicon atoms, each bonded to its four neighbours by a shared pair of electrons. ' +
+      (n ? (n === 1 ? 'One ' + (don ? 'donor atom, marked 5, sets one electron free. ' : 'acceptor atom, marked 3, leaves one hole. ') : n + (don ? ' donor atoms, marked 5, each set one electron free. ' : ' acceptor atoms, marked 3, each leave one hole. ')) : 'No dopant atoms. ') +
+      'Free electrons wander between the atoms, and holes sit where a bond has lost an electron. Beside it stands the band-gap bar, the energy to free a bound electron. Below, a copper wire’s atoms shake ' + (st.temp > 20 ? 'harder as it warms.' : 'gently.'));
+  }
+  function paint(st) {
+    if (instant()) syncVis(st);
+    if (st.mode === 'mag') paintMag(st); else paintSemi(st);
+    placeHandles(st);
+  }
+
+  // ---------- words ----------
+  const nearR = (r, v) => Math.abs(r - v) < 0.005;
+  const ratioText = (r) => K.fmt(r, { decimals: Math.abs(r - 1) < 0.05 ? 2 : 1 }) + ' times';
+  const ZMORE = {
+    soft: 'A small reverse push wipes out its flux, and it turns little energy to heat each cycle.',
+    mid: 'It takes a firmer reverse push to wipe out its flux, and it turns more energy to heat each cycle.',
+    hard: 'It holds its flux against a strong reverse push. As a core it would turn a lot of energy to heat each cycle.',
+  };
+  const ZNAME = { soft: 'A narrow, soft loop.', mid: 'A loop between soft and hard.', hard: 'A wide, hard loop.' };
+  function sayMag(i, st) {
+    if (st.preset === 'all') return 'The soft loops run from amorphous alloy’s, the narrowest, to grain-oriented steel’s across its rolling direction. The magnet’s is far wider.';
+    if (st.preset === 'mag') {
+      const T = Math.round(st.mt / 10) * 10;
+      return T <= 20 ? 'The magnet’s loop is wide, so it takes a strong reverse push to wipe out its flux. A core with this loop would turn a lot of energy to heat each cycle.'
+        : 'At ' + T + NB + '°C the magnet’s coercivity is ' + Math.round(100 * magFactor(T)) + '% of its 20' + NB + '°C value. It is still far harder than any core steel.';
+    }
+    if (st.preset !== 'own') return ({
+      amo: 'Amorphous alloy has the narrowest loop, a little lower than the steels’. A small reverse push wipes out its flux, and it turns the least energy to heat each cycle.',
+      go: 'Grain-oriented steel’s loop is narrow along its rolling direction. A small reverse push wipes out its flux, and it turns little energy to heat each cycle.',
+      no: 'Non-oriented steel’s loop is a little wider, so it turns a little more energy to heat each cycle. It is much the same in every direction.',
+      gox: 'Across its rolling direction, grain-oriented steel’s loop is wider than non-oriented steel’s. In a motor the flux would cross this poor direction.',
+    })[st.preset];
+    const L = loopOf(st), z = zoneOf(softness(L.w)), o = fresh(i);
+    if (o.preset === 'all') return ZNAME[z] + ' ' + ZMORE[z];
+    const O = loopOf(o), rw = L.w / O.w, rh = L.h / O.h, ra = rw * rh;
+    if (nearR(rw, 1) && nearR(rh, 1)) return ZNAME[z] + ' ' + ZMORE[z];
+    const wp = nearR(rw, 1) ? 'the same width as' : nearR(rw, 2) ? 'twice the width of' : nearR(rw, 0.5) ? 'half the width of' : ratioText(rw) + ' the width of';
+    const hp = nearR(rh, 1) ? ', at the same height.' : ', and ' + (nearR(rh, 2) ? 'twice its height.' : nearR(rh, 0.5) ? 'half its height.' : ratioText(rh) + ' its height.');
+    const ap = nearR(ra, 1) ? 'the same energy' : nearR(ra, 2) ? 'twice the energy' : nearR(ra, 0.5) ? 'half the energy' : ratioText(ra) + ' the energy';
+    return ZNAME[z] + ' It has ' + wp + ' the loop this screen opened on' + hp + ' So it turns ' + ap + ' to heat each cycle.';
+  }
+  function saySemi(st) {
+    const n = Math.round(st.dop), T = st.temp, pr = pairsAt(T), don = st.dtype === 'donor';
+    let a = n === 0 ? 'Pure silicon. ' : n === 1 ? (don ? 'One donor atom sets one electron free. ' : 'One acceptor atom leaves one hole. ')
+      : n + (don ? ' donor atoms each set one electron free. ' : ' acceptor atoms each leave one hole. ');
+    a += 'At ' + T + NB + '°C heat has freed ' + (pr === 1 ? 'one pair, an electron and its hole. ' : pr + ' pairs, each an electron and its hole. ');
+    if (carriersOf(n, T) > 2) a += 'With more free carriers than pure silicon at 20' + NB + '°C, the silicon resists less. ';
+    if (T > 20) a += 'Copper’s atoms shake harder, so it resists more. ';
+    return a + 'The band-gap bar has not moved.';
+  }
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return '';
+    if (d.show && !st.moved) return '';   // a SHOW screen describes the setting only once Dan has moved a control
+    return st.mode === 'mag' ? sayMag(i, st) : saySemi(st);
+  }
+  function richInto(node, s) {
+    node.textContent = '';
+    clean(nbsp(s)).split(/(\[\[[^\]]+\]\])/).forEach((p) => {
+      const mt = /^\[\[(.+)\]\]$/.exec(p);
+      if (mt) node.appendChild(K.el('span', { class: 'term' }, mt[1]));
+      else if (p) node.appendChild(document.createTextNode(p));
+    });
+  }
+
+  // ---------- what a screen plays: timed actions and smooth moves ----------
+  const busy = (st) => !!st.seq || st.tw.length > 0 || visBusy(st);
+  function runTw(st, all) {
+    if (!st.tw.length) return false;
+    st.tw = st.tw.filter((w) => {
+      const p = all || instant() ? 1 : K.clamp((CLK - w.t0) / w.dur, 0, 1);
+      st[w.k] = p >= 1 ? w.to : K.lerp(w.from, w.to, K.ease(p));
+      return p < 1;
+    });
+    return true;
+  }
+  function runSeq(st, all) {
+    if (!st.seq) return false;
+    let did = false;
+    while (st.seq && st.seq.length && (all || instant() || CLK - st.seqT0 >= st.seq[0][0])) { st.seq.shift()[1](st); did = true; }
+    if (st.seq && !st.seq.length) st.seq = null;
+    return did;
+  }
+  function startSeq(st, list) {
+    st.seq = list && list.length ? list.slice() : null;
+    st.seqT0 = CLK;
+    if (instant()) { runSeq(st, true); runTw(st, true); syncVis(st); } else runSeq(st, false);
+  }
+  // Dan takes over: anything still playing jumps to its end, and his move starts from there.
+  function takeOver(i) {
+    const st = S[i];
+    FAST = true;
+    try { runSeq(st, true); runTw(st, true); syncVis(st); } finally { FAST = false; }
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const idx = (v) => K.clamp(Math.round(v) || 0, 0, STEPS.length - 1);
+  const at = () => idx(stepper.get());
+  const degf = (v) => Math.round(v) + NB + '°C';
+  const CTL = {
+    mode: K.choice({ id: 'mode', label: 'Mode', options: [{ value: 'mag', label: 'Magnetic' }, { value: 'semi', label: 'Semiconductor' }], value: 'mag', into: '#c-mode' }),
+    preset: K.choice({ id: 'preset', label: 'Material', value: 'no', into: '#c-preset', options: [
+      { value: 'amo', label: 'Amorphous alloy' }, { value: 'go', label: 'Grain-oriented, along' }, { value: 'no', label: 'Non-oriented steel' },
+      { value: 'gox', label: 'Grain-oriented, across' }, { value: 'mag', label: 'Permanent magnet' }, { value: 'own', label: 'Your own' }, { value: 'all', label: 'All' }] }),
+    mt: K.control({ id: 'mt', label: 'Magnet temperature', min: 20, max: 180, step: 10, value: 20, fmt: degf, snap: [120, 180], into: '#c-mt' }),
+    hw: K.control({ id: 'hw', label: 'Loop width', min: W_MIN, max: W_MAX, step: 0.05, value: 0.7, fmt: (v) => K.fmt(v, { decimals: 2 }), snap: [0.5, 1, 2.1], into: '#c-hw' }),
+    br: K.control({ id: 'br', label: 'Loop height', min: H_MIN, max: H_MAX, step: 0.05, value: 0.8, fmt: (v) => K.fmt(v, { decimals: 2 }), snap: [0.8], into: '#c-br' }),
+    dtype: K.choice({ id: 'dtype', label: 'Dopant', options: [{ value: 'donor', label: 'Donor' }, { value: 'acceptor', label: 'Acceptor' }], value: 'donor', into: '#c-dtype' }),
+    dop: K.control({ id: 'dop', label: 'Dopant atoms', min: 0, max: 8, step: 1, value: 0, fmt: (v) => String(Math.round(v)), snap: [1, 6], into: '#c-dop' }),
+    temp: K.control({ id: 'temp', label: 'Temperature', min: 20, max: 70, step: 10, value: 20, fmt: degf, snap: [50, 70], into: '#c-temp' }),
+  };
+  const CK = Object.keys(CTL);
+  const pushed = {};
+  CK.forEach((k) => { pushed[k] = CTL[k].get(); });
+  function ctlVal(st, k) {
+    if (k === 'hw') return K.clamp(Math.round(loopOf(st).w * 20) / 20, W_MIN, W_MAX);
+    if (k === 'br') return K.clamp(Math.round(loopOf(st).h * 20) / 20, H_MIN, H_MAX);
+    if (k === 'mt') return K.clamp(Math.round(st.mt / 10) * 10, 20, 180);
+    if (k === 'temp') return K.clamp(Math.round(st.temp / 10) * 10, 20, 70);
+    if (k === 'dop') return K.clamp(Math.round(st.dop), 0, 8);
+    return st[k];
+  }
+  function apply(st, k, v) {
+    if (k === 'hw' || k === 'br') {
+      const L = loopOf(st);
+      st.w = k === 'hw' ? +v : L.w;
+      st.h = k === 'br' ? +v : L.h;
+      st.preset = 'own';
+    } else if (k === 'preset') {
+      if (v === 'own' && st.preset !== 'own') { const L = loopOf(st); st.w = L.w; st.h = L.h; }
+      st.preset = v;
+      st.a0 = st.a1 = st.a2 = st.a3 = st.a4 = 1;
+    } else if (k === 'temp') { st.temp = +v; tween('tD', +v, 0.6)(st); }
+    else if (k === 'mt' || k === 'dop') st[k] = +v;
+    else st[k] = v;
+  }
+  // The page moves the controls itself (silently, so it is not taken for Dan's move).
+  function push() {
+    const st = S[at()];
+    CK.forEach((k) => { const v = ctlVal(st, k); if (CTL[k].get() !== v) CTL[k].set(v, true); pushed[k] = CTL[k].get(); });
+  }
+  // The loop's two handles: across sets its width, up sets its height.
+  K.drag(hW, { control: 'hw', toValue: (x) => (x - 170) / 14.5 });
+  K.drag(hH, { control: 'br', toValue: (x, y) => (142 - y) / 92 });
+  K.readout({ id: 'freeCarriers', label: 'Free carriers', decimals: 0, into: '#outs' });
+  K.readout({ id: 'siResistance', label: 'Silicon resistance', unit: '×', decimals: 3, into: '#outs' });
+  K.readout({ id: 'cuResistance', label: 'Copper resistance', unit: '×', decimals: 2, into: '#outs' });
+  el('finish').textContent = FINISH;
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+    K.refresh();
+  } }));
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.dec, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = d.right || 'That’s it.'; }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) st.res = 'empty';
+    else if (st.pick === d.want) st.res = 'right';
+    else st.res = 'wrong';
+    K.refresh();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; K.refresh(); return; }
+    stepper.set(Math.max(0, at() - 1), true);
+    K.refresh();
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+    K.refresh();
+  } });
+
+  // One animation runs the screen: values easing to new settings, carriers arriving, the AC
+  // cycle's dot going round, and a moment of wander afterwards. Under test, and with reduced
+  // motion, everything stands at its end.
+  const anim = K.anim({ button: false, label: 'The picture', step: (dt) => {
+    if (finished || instant()) return false;
+    dt = Math.min(dt, 0.1);
+    CLK += dt;
+    const st = S[at()];
+    const a = runSeq(st, false), b = runTw(st, false), v = easeVis(st, dt);
+    if (a || b || v) wake();
+    let w = false;
+    if (RUN.left > 0) { RUN.left = Math.max(0, RUN.left - dt); RUN.age += dt; RUN.t += dt; w = true; }
+    if (a || b) K.refresh();
+    else if (v || w) paint(st);
+    return busy(st) || RUN.left > 0;
+  } });
+  function kick() {
+    const st = S[at()];
+    if (!instant() && !finished && (busy(st) || RUN.left > 0)) anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+  // The read-through's still of each step: the state its sentence ends on.
+  function demoEnd(i) {
+    const d = STEPS[i], st = fresh(i);
+    FAST = true;
+    try { startSeq(st, d.demo); runSeq(st, true); runTw(st, true); if (d.end) d.end(st); syncVis(st); } finally { FAST = false; }
+    return st;
+  }
+  STEPS.forEach((d, i) => {
+    d.still = () => {
+      anim.pause();
+      if (d.show) S[i] = demoEnd(i);
+      else {
+        S[i] = fresh(i);
+        const st = S[i];
+        st.res = 'right'; st.fbText = d.right || 'That’s it.';
+        if (d.kind === 'pick') st.pick = d.want;
+      }
+      RUN.left = 0;
+      if (at() !== i) stepper.set(i, true);
+      lastStep = i;
+      push();
+      K.refresh();
+    };
+  });
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const st = S[idx(p.step)], n = Math.round(st.dop), T = st.temp;
+    return { freeCarriers: carriersOf(n, T), siResistance: siOf(n, T), cuResistance: cuOf(T) };
+  });
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i], entering = i !== lastStep;
+    if (entering) {
+      lastStep = i; enter('stepbox');
+      if (d.show) { S[i] = fresh(i); startSeq(S[i], d.demo); }
+      if (d.show && !instant()) wake(); else RUN.left = 0;
+      // The readouts were worked out before this screen set its state: work them out again.
+      if (!queued) { queued = true; Promise.resolve().then(() => { queued = false; K.refresh(); }); }
+    } else {
+      // Only the controls this screen shows move its picture; a hidden one is set back silently.
+      const mv = CK.filter((k) => p[k] !== pushed[k] && can(i, k));
+      if (mv.length) {
+        takeOver(i);
+        const st = S[i];
+        mv.forEach((k) => apply(st, k, p[k]));
+        st.moved = true;
+        if (st.mode === 'mag' && st.preset !== 'all') dotGo(DOT_T)(st);
+        if (instant()) { runSeq(st, true); runTw(st, true); syncVis(st); } else wake();
+      }
+    }
+    push();
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const st = S[i], right = st.res === 'right', mag = st.mode === 'mag';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    richInto(task, d.show ? d.text : d.task);
+    el('cap').hidden = finished;
+    const shows = {};
+    CK.forEach((k) => { shows[k] = can(i, k); el('c-' + k).hidden = !shows[k]; });
+    el('modebox').hidden = !shows.mode;
+    el('ctl').hidden = !MAGK.concat(SEMK).some((k) => shows[k]);
+    magSvg.toggleAttribute('hidden', !mag);
+    semiSvg.toggleAttribute('hidden', mag);
+    el('scale').hidden = !mag;
+    el('outs').hidden = mag;
+
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, n) => {
+      x.el.hidden = n >= opts.length;
+      if (n >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, nbsp(opts[n])));
+      x.el.setAttribute('aria-pressed', st.pick === opts[n] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((n) => { BOX[n].hidden = +n !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? (d.right || 'That’s it.') : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = nbsp(f);
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    if (d.show) why.textContent = ''; else richInto(why, d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !right;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    paint(st);
+    kick();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  K.check('Copper’s resistance rises by 0.393% per °C from 20 °C, a coefficient of 0.00393 per °C: 1.20 times at 70 °C and 1.118 times at 50 °C', () =>
+    ALPHA === 0.00393 && cuOf(20) === 1 && rd2(cuOf(70)) === 1.2 && r3(cuOf(50)) === 1.118, { source: SRC_CU });
+  K.check('Low coercivity makes the hysteresis loop narrow and the energy lost each cycle small: the shaded area measured off the drawn loop is 4 × width × height ÷ 0.9, twice the width gives twice the area, each steel along its easy direction loses under a sixth of what the magnet’s does, and grain-oriented steel across it more than non-oriented steel but under a quarter of the magnet’s', () => {
+    const meas = (L) => {
+      const N = 4000;
+      let A = 0;
+      for (let j = 0; j < N; j++) {
+        const H0 = -L.tip + 2 * L.tip * j / N, H1 = -L.tip + 2 * L.tip * (j + 1) / N;
+        A += 0.5 * ((Bdown(L, H0) - Bup(L, H0)) + (Bdown(L, H1) - Bup(L, H1))) * (H1 - H0);
+      }
+      return A;
+    };
+    const fits = [[0.5, 0.8], [1, 0.8], [2.1, 0.8], [4, 0.85], [0.25, 0.7]].every((q) => K.near(meas(loopShape(q[0], q[1])), lossOf(q[0], q[1]), 1e-3 * lossOf(q[0], q[1])));
+    const m = lossOf(PRE.mag.w, PRE.mag.h);
+    return fits && K.near(lossOf(1, 0.8) / lossOf(0.5, 0.8), 2, 1e-12) &&
+      ['amo', 'go', 'no'].every((k) => lossOf(PRE[k].w, PRE[k].h) < m / 6) &&
+      lossOf(PRE.amo.w, PRE.amo.h) < lossOf(PRE.go.w, PRE.go.h) && lossOf(PRE.go.w, PRE.go.h) < lossOf(PRE.no.w, PRE.no.h) &&
+      lossOf(PRE.no.w, PRE.no.h) < lossOf(PRE.gox.w, PRE.gox.h) && lossOf(PRE.gox.w, PRE.gox.h) < m / 4;
+  }, { source: SRC_IEEE });
+  K.check('Hard magnetic materials resist demagnetisation and keep a large remanence: their loops are wide, with high coercivity and high remanence. The magnet’s loop is over four times as wide as any soft loop, at the grain-oriented steel’s height', () =>
+    PRE.mag.w > 4 * Math.max(PRE.amo.w, PRE.go.w, PRE.no.w, PRE.gox.w) && PRE.no.w < PRE.gox.w && PRE.mag.h === PRE.go.h && PRE.mag.h >= PRE.no.h && PRE.amo.h < PRE.no.h &&
+    PRE.amo.w < PRE.go.w && PRE.go.w < PRE.no.w, { source: SRC_IEEE });
+  K.check('As a sketch the magnet’s coercivity loses 5% of its 20 °C value each 10 K: 95% at 30 °C, 50% at 120 °C and 20% at 180 °C. Its loop is drawn squeezed, 0.7 + 0.3 × that fraction as wide as at 20 °C, so at 180 °C it still sits in the Hard zone, over three times as wide as any soft loop, its height unchanged', () => {
+    const lw = (T) => loopOf(mkState({ preset: 'mag', mt: T }));
+    return K.near(magFactor(30), 0.95, 1e-12) && K.near(magFactor(120), 0.5, 1e-12) && K.near(magFactor(180), 0.2, 1e-12) &&
+      K.near(lw(180).w / lw(20).w, 0.76, 1e-12) && lw(180).w < lw(120).w && lw(120).w < lw(20).w && zoneOf(softness(lw(180).w)) === 'hard' &&
+      lw(180).w > 3 * Math.max(PRE.amo.w, PRE.go.w, PRE.no.w, PRE.gox.w) && lw(180).h === lw(20).h;
+  });
+  K.check('Worked by hand, free carriers = dopant atoms + 2 × pairs and silicon resistance = 2 ÷ carriers: pure at 20 °C 2 and 1.000; one donor 3 and 0.667; six donors 8 and 0.250; pure at 50 °C 16 and 0.125; pure at 70 °C 32 pairs, 64 and 0.031', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      S[I.silicon] = demoEnd(I.silicon); S[I.heat] = demoEnd(I.heat);
+      const a = K.at({ step: I.six }), b = K.at({ step: I.silicon }), c = K.at({ step: I.changed }), e = K.at({ step: I.heat });
+      return a.freeCarriers === 2 && a.siResistance === 1 && a.cuResistance === 1 && b.freeCarriers === 3 && r3(b.siResistance) === 0.667 &&
+        c.freeCarriers === 8 && c.siResistance === 0.25 && e.freeCarriers === 64 && r3(e.siResistance) === 0.031 && rd2(e.cuResistance) === 1.2 &&
+        pairsAt(70) === 32 && carriersOf(0, 50) === 16 && siOf(0, 50) === 0.125;
+    } finally { S = keep; }
+  });
+  K.check('The lattice draws every carrier the rule counts: donors add electrons only, acceptors holes only, and heat adds electrons and holes in equal numbers, at every setting', () => {
+    for (const dt of ['donor', 'acceptor']) for (let n = 0; n <= 8; n++) for (let T = 20; T <= 70; T += 10) {
+      const c = drawnCarriers(mkState({ mode: 'semi', dtype: dt, dop: n, temp: T })), pr = pairsAt(T);
+      if (c.e + c.h !== carriersOf(n, T) || c.e !== (dt === 'donor' ? n : 0) + pr || c.h !== (dt === 'donor' ? 0 : n) + pr) return false;
+    }
+    return TB.length === 32 && new Set(TB.concat(AB)).size === 40 && AB.every((j) => j >= 0);
+  });
+  K.check('Worked by hand: 2 + 6 = 8 free carriers (slips 6 without the freed pair, 14 counting each donor as a pair); 20 to 50 °C is three doublings, so 1 ÷ 8 = 0.125 times (slips 8, 0.25 for two doublings, 1.118 for copper)', () => {
+    const sl = (k) => STEPS[k].slips.map((x) => x.value);
+    const eq = (a, b) => a.length === b.length && a.every((x, j) => K.near(x, b[j], 1e-9));
+    return STEPS[I.six].answer === carriersOf(6, 20) && eq(sl(I.six), [6, 2 + 2 * 6]) && STEPS[I.six].want === '8' &&
+      STEPS[I.warm].answer === siOf(0, 50) && eq(sl(I.warm), [pairsAt(50), siOf(0, 40), r3(cuOf(50))]) && STEPS[I.warm].want === '0.125 times';
+  });
+  K.check('Each demonstration ends on the state its words describe: the loop at twice its opening width and the same height, with twice the shaded area; all five loops drawn; the magnet at 180 °C with a fifth of its coercivity, still in the Hard zone; one donor; pure silicon at 70 °C', () => {
+    const a = demoEnd(I.loop), a0 = fresh(I.loop), b = demoEnd(I.four), c = demoEnd(I.hot), e = demoEnd(I.silicon), f = demoEnd(I.heat);
+    return a.preset === 'own' && a.w === 2 * a0.w && a.h === a0.h && K.near(lossOf(a.w, a.h) / lossOf(a0.w, a0.h), 2, 1e-12) &&
+      b.preset === 'all' && [0, 1, 2, 3, 4].every((j) => b['a' + j] === 1) &&
+      c.preset === 'mag' && c.mt === 180 && K.near(magFactor(c.mt), 0.2, 1e-12) && K.near(loopOf(c).w, 0.76 * PRE.mag.w, 1e-12) && zoneOf(softness(loopOf(c).w)) === 'hard' &&
+      e.mode === 'semi' && e.dop === 1 && e.dtype === 'donor' && carriersOf(e.dop, e.temp) === 3 &&
+      f.temp === 70 && f.tD === 70 && f.dop === 0 && carriersOf(f.dop, f.temp) === 64;
+  });
+  K.check('Each puzzle opens unanswered with its controls held back, on the setting its question names; the relay’s loop sits midway between Soft and Hard', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      return DO.every((i) => S[i].res === null && S[i].pick === null && CK.every((k) => !can(i, k))) &&
+        can(I.loop, 'hw') && can(I.hot, 'mt') && can(I.heat, 'temp') && !can(I.heat, 'hw') &&
+        S[I.recall].preset === 'no' && S[I.relay].w === 2.1 && K.near(softness(S[I.relay].w), 0.5, 1e-9) && S[I.light].preset === 'all' &&
+        S[I.motor].mt === 120 && S[I.changed].dop === 6 && S[I.six].dop === 0 && S[I.warm].temp === 20 && S[I.both].mode === 'semi';
+    } finally { S = keep; }
+  });
+
+  K.ready();
+</script>

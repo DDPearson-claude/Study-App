@@ -1,0 +1,281 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "An electric field pulls their electrons a fair bit away from their atom, but they do not escape completely: from 0 to 20 kV/mm each cloud leans further towards the positive plate, and its atom always stays inside it",
+        "ok": true,
+        "source": "https://openstax.org/books/physics/pages/18-5-capacitors-and-dielectrics?utm_source=chatgpt.com"
+      },
+      {
+        "label": "Above its dielectric strength an insulating material begins to break down and conduct: the picture’s polythene holds 40 kV across 2 mm, which is 20.0 kV/mm, and breaks down at 41 kV, 20.5 kV/mm",
+        "ok": true,
+        "source": "https://openstax.org/books/college-physics-2e/pages/19-5-capacitors-and-dielectrics"
+      },
+      {
+        "label": "The surface leakage current is there because the surface is contaminated with moisture or salts: a dry surface draws no film and no leak, a damp one a few dots, and a damp and salty one many more",
+        "ok": true,
+        "source": "https://www.cablejoints.co.uk/upload/Megger_Guide_to_Cable_Insulation_Testing_above_1kV.pdf"
+      },
+      {
+        "label": "Insulation resistance varies inversely with temperature, and at 75 to 80 °C may be one-tenth of its cold value: the sketch falls at every degree, from 100% at 20 °C to 10% at 80 °C",
+        "ok": true,
+        "source": "https://www.eto-engineer.com/2021/12/measuring-insulation-resistance-on-ships.html"
+      },
+      {
+        "label": "Stress = voltage ÷ thickness: 10 kV over 2 mm is 5.0 kV/mm, 40 kV over 4 mm is 10.0 and holds, 30 kV over 1.5 mm is 20.0 and holds, 45 kV over 3 mm is 15.0, and water never breaks down, even at 60 kV over 0.5 mm",
+        "ok": true
+      },
+      {
+        "label": "The creepage path is 20, 30, 40 and 50 mm with 0 to 3 ribs, so the leak is 100, 67, 50 and 40% of the ribless one, and the leak dots arrive half as often when the path doubles; the heat sketch reads 32% at 50 °C",
+        "ok": true
+      },
+      {
+        "label": "Water’s molecules swing further into line as the field grows, and with relative permittivities of 80 and 2.3 the plates hold 80 ÷ 2.3 = 35 times polythene’s charge",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: 4 × 2 = 8 kV (slips 4 ÷ 2 and 4 + 2); 30 ÷ 20 = 1.5 mm, and 1 mm fails (slips 30 × 20 and 20 ÷ 30); 100 × 20 ÷ 40 = 50% (slips 200 and 100); 200 ÷ 10 = 20 MΩ (slips 200 × 10, 200 × 1.2 and 200 ÷ 100); 45 ÷ 3 = 15 kV/mm (slips 45 × 3 and 3 ÷ 45); 8 MΩ is 84% below 50 MΩ",
+        "ok": true
+      },
+      {
+        "label": "Each puzzle opens unanswered with its controls held back: the slab puzzles on a new 2 mm slab at 10 kV, the leak puzzle on a flat salty surface, the hot puzzles at 80 °C",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "card",
+      "volts",
+      "thick",
+      "mat",
+      "surf",
+      "ribs",
+      "temp"
+    ],
+    "readouts": [
+      "stress",
+      "leakShare",
+      "irShare"
+    ],
+    "outputs": [
+      "stress",
+      "leakShare",
+      "irShare"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "Tied to their atoms",
+          "A field inside?",
+          "Breakdown",
+          "The thinnest slab",
+          "Water",
+          "Wet insulation",
+          "Across the surface",
+          "Twice the path",
+          "Heat",
+          "A hot reading",
+          "Mixed: hot or worse?",
+          "Mixed: a thicker slab"
+        ],
+        "value": 0
+      },
+      {
+        "id": "card",
+        "kind": "choice",
+        "label": "Picture",
+        "options": [
+          "through",
+          "across"
+        ],
+        "labels": [
+          "Through",
+          "Across"
+        ],
+        "value": "through",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "volts",
+        "kind": "control",
+        "label": "Voltage",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "log": false,
+        "value": 10,
+        "shown": true,
+        "snap": [
+          40,
+          41
+        ]
+      },
+      {
+        "id": "thick",
+        "kind": "control",
+        "label": "Thickness",
+        "min": 0.5,
+        "max": 4,
+        "step": 0.5,
+        "log": false,
+        "value": 2,
+        "shown": true
+      },
+      {
+        "id": "mat",
+        "kind": "choice",
+        "label": "Material",
+        "options": [
+          "poly",
+          "water"
+        ],
+        "labels": [
+          "Polythene",
+          "Water"
+        ],
+        "value": "poly",
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "surf",
+        "kind": "control",
+        "label": "Surface",
+        "min": 0,
+        "max": 2,
+        "step": 1,
+        "log": false,
+        "value": 0,
+        "shown": false
+      },
+      {
+        "id": "ribs",
+        "kind": "control",
+        "label": "Ribs",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "log": false,
+        "value": 0,
+        "shown": false
+      },
+      {
+        "id": "temp",
+        "kind": "control",
+        "label": "Temperature",
+        "min": 20,
+        "max": 80,
+        "step": 1,
+        "log": false,
+        "value": 20,
+        "shown": false,
+        "snap": [
+          50,
+          80
+        ]
+      }
+    ],
+    "actions": [
+      "New slab",
+      "Watch it leak again",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Back",
+      "Continue",
+      "Start again",
+      "The picture"
+    ],
+    "answers": [
+      {
+        "id": "recall",
+        "answer": 8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "thin",
+        "answer": 1.5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "leak",
+        "answer": 50,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "hot",
+        "answer": 20,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "mixs",
+        "answer": 15,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1 (the first step that shows a control)",
+    "card = \"across\"",
+    "volts = 45",
+    "thick = 3.125",
+    "mat = \"water\"",
+    "surf = 1.5",
+    "ribs = 2.25",
+    "temp = 65"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-360-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-360-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-360-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-1280-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-1280-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i2.a2-1280-dark-end.png"
+  ]
+}

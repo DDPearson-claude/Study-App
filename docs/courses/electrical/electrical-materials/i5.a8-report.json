@@ -1,0 +1,300 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Copper’s resistance rises by 0.393% per °C from 20 °C, a coefficient of 0.00393 per °C: 1.20 times at 70 °C and 1.118 times at 50 °C",
+        "ok": true,
+        "source": "https://episensor.com/knowledge-base/tools/conductor-resistance"
+      },
+      {
+        "label": "Low coercivity makes the hysteresis loop narrow and the energy lost each cycle small: the shaded area measured off the drawn loop is 4 × width × height ÷ 0.9, twice the width gives twice the area, each steel along its easy direction loses under a sixth of what the magnet’s does, and grain-oriented steel across it more than non-oriented steel but under a quarter of the magnet’s",
+        "ok": true,
+        "source": "https://technav.ieee.org/area/magnetic-materials/"
+      },
+      {
+        "label": "Hard magnetic materials resist demagnetisation and keep a large remanence: their loops are wide, with high coercivity and high remanence. The magnet’s loop is over four times as wide as any soft loop, at the grain-oriented steel’s height",
+        "ok": true,
+        "source": "https://technav.ieee.org/area/magnetic-materials/"
+      },
+      {
+        "label": "As a sketch the magnet’s coercivity loses 5% of its 20 °C value each 10 K: 95% at 30 °C, 50% at 120 °C and 20% at 180 °C. Its loop is drawn squeezed, 0.7 + 0.3 × that fraction as wide as at 20 °C, so at 180 °C it still sits in the Hard zone, over three times as wide as any soft loop, its height unchanged",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand, free carriers = dopant atoms + 2 × pairs and silicon resistance = 2 ÷ carriers: pure at 20 °C 2 and 1.000; one donor 3 and 0.667; six donors 8 and 0.250; pure at 50 °C 16 and 0.125; pure at 70 °C 32 pairs, 64 and 0.031",
+        "ok": true
+      },
+      {
+        "label": "The lattice draws every carrier the rule counts: donors add electrons only, acceptors holes only, and heat adds electrons and holes in equal numbers, at every setting",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: 2 + 6 = 8 free carriers (slips 6 without the freed pair, 14 counting each donor as a pair); 20 to 50 °C is three doublings, so 1 ÷ 8 = 0.125 times (slips 8, 0.25 for two doublings, 1.118 for copper)",
+        "ok": true
+      },
+      {
+        "label": "Each demonstration ends on the state its words describe: the loop at twice its opening width and the same height, with twice the shaded area; all five loops drawn; the magnet at 180 °C with a fifth of its coercivity, still in the Hard zone; one donor; pure silicon at 70 °C",
+        "ok": true
+      },
+      {
+        "label": "Each puzzle opens unanswered with its controls held back, on the setting its question names; the relay’s loop sits midway between Soft and Hard",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "mode",
+      "preset",
+      "mt",
+      "hw",
+      "br",
+      "dtype",
+      "dop",
+      "temp"
+    ],
+    "readouts": [
+      "freeCarriers",
+      "siResistance",
+      "cuResistance"
+    ],
+    "outputs": [
+      "freeCarriers",
+      "siResistance",
+      "cuResistance"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "The loop",
+          "A relay armature",
+          "Four materials",
+          "Lightly loaded",
+          "A hot magnet",
+          "A hot motor",
+          "Silicon and dopants",
+          "Six donors",
+          "Heat frees pairs",
+          "What donors changed",
+          "Mixed: warm silicon",
+          "Mixed: copper and silicon"
+        ],
+        "value": 0
+      },
+      {
+        "id": "mode",
+        "kind": "choice",
+        "label": "Mode",
+        "options": [
+          "mag",
+          "semi"
+        ],
+        "labels": [
+          "Magnetic",
+          "Semiconductor"
+        ],
+        "value": "mag",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "preset",
+        "kind": "choice",
+        "label": "Material",
+        "options": [
+          "amo",
+          "go",
+          "no",
+          "gox",
+          "mag",
+          "own",
+          "all"
+        ],
+        "labels": [
+          "Amorphous alloy",
+          "Grain-oriented, along",
+          "Non-oriented steel",
+          "Grain-oriented, across",
+          "Permanent magnet",
+          "Your own",
+          "All"
+        ],
+        "value": "no",
+        "index": 2,
+        "shown": false
+      },
+      {
+        "id": "mt",
+        "kind": "control",
+        "label": "Magnet temperature",
+        "min": 20,
+        "max": 180,
+        "step": 10,
+        "log": false,
+        "value": 20,
+        "shown": false,
+        "snap": [
+          120,
+          180
+        ]
+      },
+      {
+        "id": "hw",
+        "kind": "control",
+        "label": "Loop width",
+        "min": 0.2,
+        "max": 4,
+        "step": 0.05,
+        "log": false,
+        "value": 0.7,
+        "shown": false,
+        "snap": [
+          0.5,
+          1,
+          2.1
+        ]
+      },
+      {
+        "id": "br",
+        "kind": "control",
+        "label": "Loop height",
+        "min": 0.3,
+        "max": 1,
+        "step": 0.05,
+        "log": false,
+        "value": 0.8,
+        "shown": false,
+        "snap": [
+          0.8
+        ]
+      },
+      {
+        "id": "dtype",
+        "kind": "choice",
+        "label": "Dopant",
+        "options": [
+          "donor",
+          "acceptor"
+        ],
+        "labels": [
+          "Donor",
+          "Acceptor"
+        ],
+        "value": "donor",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "dop",
+        "kind": "control",
+        "label": "Dopant atoms",
+        "min": 0,
+        "max": 8,
+        "step": 1,
+        "log": false,
+        "value": 0,
+        "shown": false,
+        "snap": [
+          1,
+          6
+        ]
+      },
+      {
+        "id": "temp",
+        "kind": "control",
+        "label": "Temperature",
+        "min": 20,
+        "max": 70,
+        "step": 10,
+        "log": false,
+        "value": 20,
+        "shown": false,
+        "snap": [
+          50,
+          70
+        ]
+      }
+    ],
+    "actions": [
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Back",
+      "Continue",
+      "Start again",
+      "The picture"
+    ],
+    "answers": [
+      {
+        "id": "six",
+        "answer": 8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "warm",
+        "answer": 0.125,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1 (the first step that shows a control)",
+    "mode = \"semi\"",
+    "preset = \"all\"",
+    "mt = 140",
+    "hw = 3.05",
+    "br = 1",
+    "dtype = \"acceptor\"",
+    "dop = 6",
+    "temp = 57.5"
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-360-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-360-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-360-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-1280-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-1280-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i5.a8-1280-dark-end.png"
+  ]
+}

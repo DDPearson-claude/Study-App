@@ -1,0 +1,273 @@
+{
+  "ok": false,
+  "reachChecked": true,
+  "problems": [
+    "While sweeping the controls: output \"conductorTemp\" has a readout, and the text \"Raise the same cable’s limit from 70 °C…\" (<p#task.task>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)"
+  ],
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "At 20 °C annealed copper is 0.017241 Ω·mm²/m, the 100% IACS reference, and conductor aluminium at 61% IACS is 2.826 × 10⁻⁸ Ω·m, which is 0.02826 Ω·mm²/m",
+        "ok": true,
+        "source": "https://episensor.com/knowledge-base/tools/conductor-resistance"
+      },
+      {
+        "label": "Aluminium needs roughly 1.6 times the cross-section for the same resistance: at 1.64 times copper’s area its 100 m reads 0.689 Ω against copper’s 0.690 Ω, and 1.130 Ω at copper’s own size",
+        "ok": true,
+        "source": "https://episensor.com/knowledge-base/tools/conductor-resistance"
+      },
+      {
+        "label": "Resistance rises by 0.393% per °C from 20 °C, the coefficient being 1 ÷ (234.5 + 20) = 0.00393: 100 m of 2.5 mm² copper reads 0.690 Ω at 20 °C, 0.825 Ω (19.7% more) at 70 °C and 0.879 Ω (27.5% more) at 90 °C",
+        "ok": true,
+        "source": "https://episensor.com/knowledge-base/tools/conductor-resistance"
+      },
+      {
+        "label": "In most metals resistivity increases with temperature, because the atoms’ vibrations get in the electrons’ way: from 20 °C to 90 °C the drawn shake, the bump rate and the resistance rise at every degree, for both metals",
+        "ok": true,
+        "source": "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance"
+      },
+      {
+        "label": "The metal keeps its free electrons when hot: the strip holds the same electrons at 20 °C and 90 °C, and doubling the area doubles its rows of atoms and its electrons",
+        "ok": true
+      },
+      {
+        "label": "The cable: near 98 A it settles on its 70 °C line; the cold sum allows near 108 A, where it really settles at 80 °C, past the line; near 117 A it reaches 90 °C; at 60 A it sits at 44 °C, and with no current at the room’s 30 °C",
+        "ok": true
+      },
+      {
+        "label": "Raising the limit from 70 °C to 90 °C: headroom alone (40 °C to 60 °C) would grow the current by 22%, but each amp makes 1.275 ÷ 1.197 = 1.065 times the heat, so it grows by 19%",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: 40 °C (slips 10, 22); 16.4 mm² (slips 6.1, 10), where 16 mm² resists 2.5% more; 0.259 Ω with the factor 1.197, or 0.258 Ω unrounded (slips 0.275, 0.042, 0.216); 0.176 Ω (slips 0.138, 0.187); the R1 + R2 multipliers 1.20 and 1.28 are 1 + 0.004 × 50 and × 70; √(60 ÷ 40) = 1.22 and √(1.5 ÷ 1.065) = 1.19",
+        "ok": true
+      },
+      {
+        "label": "Each puzzle opens unanswered with its controls held back, and none shows its answer: the aluminium puzzle opens at copper’s size, the hot-run puzzles at 20 °C, the headroom puzzle at 98 A on the 70 °C line",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": false,
+      "problems": [
+        "output \"conductorTemp\" has a readout, and the text \"Raise the same cable’s limit from 70 °C…\" (<p#task.task>) prints its value too: while Dan answers a check on it, the app hides only the readout and the .say line, so this gives the answer away. Show that value in its readout alone (no label or aria-label repeating it)"
+      ]
+    },
+    "controls": [
+      "step",
+      "card",
+      "temp",
+      "mat",
+      "area",
+      "amps",
+      "lim",
+      "cold"
+    ],
+    "readouts": [
+      "resistance",
+      "riseOverCold",
+      "conductorTemp"
+    ],
+    "outputs": [
+      "resistance",
+      "riseOverCold",
+      "conductorTemp"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "Resistivity",
+          "Warm it up",
+          "Heat",
+          "The warm busbar",
+          "A straight line",
+          "A hot run",
+          "Aluminium",
+          "Same resistance",
+          "The cable",
+          "More headroom",
+          "Mixed: a long hot run",
+          "Mixed: a long feeder"
+        ],
+        "value": 0
+      },
+      {
+        "id": "card",
+        "kind": "choice",
+        "label": "Picture",
+        "options": [
+          "metal",
+          "cable"
+        ],
+        "labels": [
+          "The metal",
+          "The cable"
+        ],
+        "value": "cable",
+        "index": 1,
+        "shown": false
+      },
+      {
+        "id": "temp",
+        "kind": "control",
+        "label": "Temperature",
+        "min": 20,
+        "max": 90,
+        "step": 1,
+        "log": false,
+        "value": 20,
+        "shown": false,
+        "snap": [
+          70,
+          90
+        ]
+      },
+      {
+        "id": "mat",
+        "kind": "choice",
+        "label": "Material",
+        "options": [
+          "cu",
+          "al"
+        ],
+        "labels": [
+          "Copper",
+          "Aluminium"
+        ],
+        "value": "cu",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "area",
+        "kind": "control",
+        "label": "Area, times copper’s",
+        "min": 1,
+        "max": 2,
+        "step": 0.01,
+        "log": false,
+        "value": 1,
+        "shown": false,
+        "snap": [
+          1.64
+        ]
+      },
+      {
+        "id": "amps",
+        "kind": "control",
+        "label": "Current",
+        "min": 0,
+        "max": 130,
+        "step": 1,
+        "log": false,
+        "value": 60,
+        "shown": true,
+        "snap": [
+          98,
+          108,
+          117
+        ]
+      },
+      {
+        "id": "lim",
+        "kind": "choice",
+        "label": "Insulation limit",
+        "options": [
+          "70",
+          "90"
+        ],
+        "labels": [
+          "70 °C",
+          "90 °C"
+        ],
+        "value": "70",
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "cold",
+        "kind": "toggle",
+        "label": "Hold R cold",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": true
+      }
+    ],
+    "actions": [
+      "Watch them move again",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Back",
+      "Continue",
+      "Start again",
+      "The lattice"
+    ],
+    "answers": [
+      {
+        "id": "recall",
+        "answer": 40,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "hot",
+        "answer": 0.259,
+        "accept": [
+          0.258
+        ],
+        "ok": true
+      },
+      {
+        "id": "alarea",
+        "answer": 16.4,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "mixr",
+        "answer": 0.176,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [
+      "SVG labels \"+\" and \"Cell\" are only 4 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 2, and 23 more settings) [at 340 px wide]",
+      "SVG labels \"+\" and \"Cell\" are only 4 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at step = step 2, and 13 more settings) [at 720 px wide]"
+    ],
+    "widths": [
+      {
+        "width": 340,
+        "ok": false
+      },
+      {
+        "width": 720,
+        "ok": false
+      },
+      {
+        "width": 1040,
+        "ok": false
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

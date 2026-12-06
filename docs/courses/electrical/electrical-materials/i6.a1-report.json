@@ -1,0 +1,309 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Worked by hand, heat = 400 A × 400 A × R: clean, 20.0 µΩ and 3.2 W; in salt spray 26.0 µΩ and 4.2 W at 6 months, 36.8 and 5.9 at 12, 166.6 and 26.7 at 24; in rain 26.2 and 4.2 at 24; with paste in salt spray 37.6 and 6.0 at 24; copper on copper 20.0 and 3.2, wet or dry",
+        "ok": true
+      },
+      {
+        "label": "With 1 cm² of aluminium wetted in salt spray the climb is ten times as fast: 28.0 µΩ at month 1, past 40 µΩ at month 2, and 200 µΩ and 32.0 W at month 4, drawn burnt. With 10 cm² the loop turns red at month 14",
+        "ok": true
+      },
+      {
+        "label": "Three conditions have to hold at once: two different metals in contact, a wet film joining them, and a difference in potential to drive the current. Remove any one and the corrosion stops: with Dry, the insulating washer or copper on copper, nothing grows in 24 months",
+        "ok": true,
+        "source": "https://cupal.hu/en/knowledge-base/galvanic-corrosion-prevention"
+      },
+      {
+        "label": "Aluminium oxide is an insulator, so the joint’s contact resistance rises as it forms, and it takes up more room than the metal it came from, so the bolted joint loosens: month by month in salt spray the drawn oxide grows, the bolt grip falls and the contact resistance rises",
+        "ok": true,
+        "source": "https://cupal.hu/en/knowledge-base/galvanic-corrosion-prevention"
+      },
+      {
+        "label": "The oxide raises the contact resistance, the joint heats up, and the heat speeds up the corrosion: a self-sustaining cycle. Each month’s rise in salt spray is bigger than the one before, and at twice the clean resistance the monthly rate is twice as fast",
+        "ok": true,
+        "source": "https://cupal.hu/en/knowledge-base/galvanic-corrosion-prevention"
+      },
+      {
+        "label": "Aluminium needs roughly 1.6 times copper’s cross-section for the same resistance: 95 mm² of copper becomes 95 × 1.6 = 152 mm² of aluminium (slips 59.4 for dividing, 95 for the same area)",
+        "ok": true,
+        "source": "https://episensor.com/knowledge-base/tools/conductor-resistance"
+      },
+      {
+        "label": "Worked by hand: 400 × 400 × 0.000080 = 12.8 W, four times 3.2 W (slips 0.032 for I × R, 12800 reading micro as milli, 51.2 squaring the resistance ratio); 10 ÷ 1 = 10 times (slips 0.1 upside down, 100 squared)",
+        "ok": true
+      },
+      {
+        "label": "The insulating washer opens the circuit: Contact resistance reads open, Joint heat 0.0 W and Load current 0 A, and no corrosion current runs; at 6 months in salt spray the readouts show 26.0 µΩ, 4.2 W and 400 A",
+        "ok": true
+      },
+      {
+        "label": "Fine silver’s contact-resistance bar sits lower than silver-tin oxide’s, and its weld-risk and arc-wear bars sit higher",
+        "ok": true
+      },
+      {
+        "label": "Each demonstration ends on the state its words describe: 6 months in salt spray, the current running; the insulating washer fitted at 12 months; 24 months with the loop red; 1 cm² in salt spray burnt at month 4; fine silver just opened, its opening arc drawn",
+        "ok": true
+      },
+      {
+        "label": "Each puzzle opens unanswered with its controls held back, on the setting its question names",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "mode",
+      "months",
+      "wet",
+      "contact",
+      "pair",
+      "paste",
+      "area",
+      "mat"
+    ],
+    "readouts": [
+      "contactRes",
+      "jointHeat",
+      "loadCurrent"
+    ],
+    "outputs": [
+      "contactRes",
+      "jointHeat",
+      "loadCurrent"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "Two metals, one cell",
+          "A dry switchboard",
+          "Three conditions",
+          "Stop it, keep the current",
+          "The runaway loop",
+          "Four times the resistance",
+          "Salt and area",
+          "A smaller patch",
+          "Contacts and arcs",
+          "A bilge pump contactor",
+          "Mixed: an aluminium feeder",
+          "Mixed: ever faster"
+        ],
+        "value": 0
+      },
+      {
+        "id": "mode",
+        "kind": "choice",
+        "label": "Mode",
+        "options": [
+          "joint",
+          "contacts"
+        ],
+        "labels": [
+          "Joint",
+          "Contacts"
+        ],
+        "value": "joint",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "months",
+        "kind": "control",
+        "label": "Months in service",
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "log": false,
+        "value": 0,
+        "shown": false,
+        "snap": [
+          4,
+          6,
+          12,
+          24
+        ]
+      },
+      {
+        "id": "wet",
+        "kind": "choice",
+        "label": "Wetness",
+        "options": [
+          "dry",
+          "rain",
+          "salt"
+        ],
+        "labels": [
+          "Dry",
+          "Rain",
+          "Salt spray"
+        ],
+        "value": "salt",
+        "index": 2,
+        "shown": false
+      },
+      {
+        "id": "contact",
+        "kind": "choice",
+        "label": "Contact",
+        "options": [
+          "bolt",
+          "washer"
+        ],
+        "labels": [
+          "Bolted metal to metal",
+          "Insulating washer"
+        ],
+        "value": "bolt",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "pair",
+        "kind": "choice",
+        "label": "Metal pair",
+        "options": [
+          "cual",
+          "cucu"
+        ],
+        "labels": [
+          "Copper on aluminium",
+          "Copper on copper"
+        ],
+        "value": "cual",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "paste",
+        "kind": "toggle",
+        "label": "Jointing paste",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "area",
+        "kind": "control",
+        "label": "Aluminium wetted area",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "log": false,
+        "value": 10,
+        "shown": false,
+        "snap": [
+          1,
+          10
+        ]
+      },
+      {
+        "id": "mat",
+        "kind": "choice",
+        "label": "Contact material",
+        "options": [
+          "ag",
+          "sno"
+        ],
+        "labels": [
+          "Fine silver",
+          "Silver-tin oxide"
+        ],
+        "value": "ag",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Close",
+      "Open",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Back",
+      "Continue",
+      "Start again",
+      "The picture"
+    ],
+    "answers": [
+      {
+        "id": "jheat",
+        "answer": 12.8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "patch",
+        "answer": 10,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "feed",
+        "answer": 152,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1 (the first step that shows a control)",
+    "mode = \"contacts\"",
+    "months = 18",
+    "wet = \"rain\"",
+    "contact = \"washer\"",
+    "pair = \"cucu\"",
+    "paste = true",
+    "area = 7.75",
+    "mat = \"sno\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-360-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-360-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-360-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/electrical-materials/i6.a1-1280-dark-end.png"
+  ]
+}
