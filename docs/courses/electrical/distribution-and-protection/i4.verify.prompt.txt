@@ -1,0 +1,570 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Switchboards, distribution and protection
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i4 "Settings: the trip unit and the relay" — Set a breaker's built-in trip unit, or a relay working its breaker from outside, to choose how long it waits at each fault current. [skill]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i5 Discrimination: only the nearest device opens — Set devices in steps from load to source so that, at every fault current, the one nearest the fault opens with time to spare.
+- i6 Coupling and breaking connections — Switch the board by one rule: join live to live only by synchronising, and live to dead with a plain close, shore included.
+- i7 The emergency supply — When main power fails, the emergency board drops its feed from the main board, a battery bridges the gap, and the emergency generator takes over.
+- i8 DC boards, and proving the protection works — Break DC by driving the arc's voltage above the supply's, then prove protection by feeding test current into the relay, or through the whole chain.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "Long-time Protects conductors and equipment from sustained overloads. It has an inverse-time response: the greater the overload, the shorter the operating time."
+[R2] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "S Short-time Responds to higher overcurrents with an intentional delay, allowing a downstream device time to clear a fault first."
+[R3] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "Trips without intentional delay above its pickup. It limits fault duration but can defeat selectivity when upstream and downstream instantaneous regions overlap."
+[R4] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "A poorly coordinated G function can trip the main before the feeder device."
+[R5] Technical Manual — https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf
+    "top is the operating time ● T is the time multiplier setting ● I is the measured current ● Is is the current threshold setting. The ratio I/Is is sometimes defined as ‘M’ or ‘PSM’ (Plug Setting Multiplier)."
+[R6] INTERNATIONAL STANDARD NORME INTERNATIONALE — https://elec-engg.com/wp-content/uploads/2023/08/IEC-60255-151-2009.pdf
+    "3.10 time multiplier setting TMS setting which describes an adjustable factor that may be provided by a relay manufacturer which is applicable to the theoretical curve of time versus characteristic quantity"
+[R7] Technical Manual — https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf
+    "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+[R8] IEC 60255-151 Inverse-Time Curve Constants Explained | GridAPM — https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants
+    "The four classic families are Standard Inverse (k = 0.14, α = 0.02), Very Inverse (k = 13.5, α = 1), Extremely Inverse (k = 80, α = 2) and Long-Time Inverse (k = 120, α = 1)."
+[R9] 46 CFR Subpart 111.51—Calculation of Short-Circuit Currents and Coordination of Overcurrent Protective Devices — https://www.ecfr.gov/current/title-46/part-111/subpart-111.51
+    "From the aggregate contribution of all generators that can simultaneously operate in parallel; (2) From the largest probable motor load; and (3) With a three-phase fault on the load terminals of the protective device."
+[R10] 46 CFR Subpart 111.51—Calculation of Short-Circuit Currents and Coordination of Overcurrent Protective Devices — https://www.ecfr.gov/current/title-46/part-111/subpart-111.51
+    "The maximum asymmetrical short-circuit current for an alternating current system must be assumed to be 10 times the aggregate normal rated generator currents plus 4 times the aggregate normal rated currents of all motors that may be in operation."
+[R11] Generator Short-Circuit Current — https://service.multiquip.com/files/2-20230808-083811.pdf
+    "The symmetrical current can reach the equivalent to the full load current multiplied by the reciprocal of the sub-transient reactance when a short-circuit is initiated."
+[R12] IEEE TUTORIAL ON THE PROTECTION OF SYNCHRONOUS GENERATORS — https://www.pes-psrc.org/kb/report/026.pdf
+    "Since the subtransient reactance value gives the highest initial current value, it is generally used in system short-circuit calculations for relay applications."
+[R13] Generator protection - Electrical Installation Guide — https://www.electrical-installation.org/enwiki/Generator_protection
+    "When a short-circuit appears at the terminals of a generator, the current is first made at a relatively high value of around 6 to 12 In during the first cycle (0 to 20 ms)."
+[R14] Calculating generator reactances — https://engx.theiet.org/cfs-file/__key/telligent-evolution-components-attachments/00-04-01-00-00-07-00-11/pt_2D00_6008_2D00_generatorreactances_2D00_en.pdf
+    "If the short occurs at the point where voltage is at zero, the DC component will be at its maximum, and the peak current will be almost two times the symmetrical current."
+[R15] Shore-Side Electricity — https://emsa.europa.eu/electrification/sse/download/7259/4799/23.html
+    "The rated making capacity of the circuit breaker and the earthing switch shall not be less than the prospective peak value of the short-circuit current (IP) calculated in accordance with IEC 61363-1."
+[R16] Selection of a circuit-breaker - Electrical Installation Guide — https://www.electrical-installation.org/enwiki/Selection_of_a_circuit-breaker
+    "have a rated short-circuit breaking capacity Icu (or Icn) which is equal to or exceeds the prospective short-circuit current calculated for its point of installation,"
+[R17] All Motors Contribute to the Main Busbar Short-Circuit, Reality or Dream? - Schneider Electric Blog — https://blog.se.com/industry/machine-and-process-management/2018/07/16/all-motors-contribute-to-the-main-busbar-short-circuit-reality-or-dream
+    "Consequently, their contribution to fault is also significant, even if the great majority of the current will be provided by the grid or the local generation."
+[R18] Techniques to get selectivity in low and medium voltage - Selectivity | For low and medium voltage devices | Basic concepts | ABB — https://new.abb.com/low-voltage/solutions/selectivity/basic-concepts/selectivity-techniques
+    "Selectivity (discrimination) is achieved by automatic protective devices when a fault is cleared by the protection device installed immediately upstream of it, while all the other protection devices remain unaffected."
+[R19] http://www.classnk.or.jp/hp/pdf/rules/420_part_h_e_202606.pdf — http://www.classnk.or.jp/hp/pdf/rules/420_part_h_e_202606.pdf
+    "Main busbars are to be subdivided into at least two parts which are to be normally connected by circuit breakers or other approved means."
+[R20] BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY — https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf
+    "The design and settings of circuit breakers and protective relays are specified to isolate any faults to the lowest level possible without causing a full blackout."
+[R21] MSIN6-2020-Annex 3 — https://www.mardep.gov.hk/filemanager/en/share/msnote/pdf/msin2006anx3.pdf
+    "Coupling and breaking connection between switchboards and distribution"
+Notes (claims, and the sources that support them):
+- A breaker's electronic trip unit has a long-time function with an inverse-time response: the greater the overload, the shorter the operating time. [R1]
+- Its short-time function responds to higher overcurrents with an intentional delay so a downstream device can clear a fault first. [R2]
+- Its instantaneous function trips without intentional delay above its pickup and can defeat selectivity where upstream and downstream instantaneous regions overlap. [R3]
+- The ground-fault function must be coordinated, because a poorly coordinated one can trip the main before the feeder device. [R4]
+- A relay's operating time depends on the time multiplier setting, the measured current and the current threshold setting, with the ratio I over Is called the plug setting multiplier. [R5][R6]
+- For the standard inverse characteristic, at ten times the setting current and a time multiplier of 1, the relay operates in 3 seconds. [R7]
+- The standard inverse, very inverse and extremely inverse curves use constants k of 0.14, 13.5 and 80 with exponents 0.02, 1 and 2. [R8]
+- The available short-circuit current is computed from all generators that can run in parallel, from the largest probable motor load, with a three-phase fault at the load terminals of the protective device. [R9]  (from an idea this one builds on)
+- For small systems US Coast Guard rules say to assume a maximum asymmetrical fault current of 10 times the generators' rated currents plus 4 times the running motors' rated currents. [R10]  (from an idea this one builds on)
+- A generator's symmetrical fault current can reach its full-load current multiplied by the reciprocal of its per-unit subtransient reactance. [R11]  (from an idea this one builds on)
+- The subtransient reactance gives the highest initial current, so it is generally the value used in system short-circuit calculations for relay applications. [R12]  (from an idea this one builds on)
+- For the first cycle after a short at generator terminals, the current is around 6 to 12 times rated current, set by the subtransient reactance. [R13]  (from an idea this one builds on)
+- If the short starts at the point where voltage is at zero, the DC component is greatest and the peak current is almost two times the symmetrical current. [R14]  (from an idea this one builds on)
+- A breaker's rated making capacity must not be less than the prospective peak value of the short-circuit current. [R15]  (from an idea this one builds on)
+- A breaker's breaking capacity Icu must equal or exceed the prospective short-circuit current at its place of installation, unless backed up by an upstream device that has it. [R16]  (from an idea this one builds on)
+- Running motors add to a fault, even if most of the current comes from the generators; adding two large motors in one example pushed the busbar fault above the board rating. [R17]  (from an idea this one builds on)
+- Selectivity, also called discrimination, means a fault is cleared by the protective device immediately upstream of it while all the other protective devices stay unaffected. [R18]  (whole topic)
+- Class rules require main busbars to be split into at least two parts, normally joined by circuit breakers or other approved means. [R19]  (whole topic)
+- A ship's protection must be set to isolate a fault to the lowest level possible without a full blackout. [R20]  (whole topic)
+- The short-circuit current available at a point must be computed from all generators that can run in parallel and the largest probable motor load. [R9]  (whole topic)
+- Coupling and breaking connection between switchboards and distribution panels is a named skill in marine electro-technical officer syllabi. [R21]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i4",
+ "title": "Settings: the trip unit and the relay",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the plug setting sliding the relay’s curve sideways and the TMS sliding it up and down, while the trip time at the fault line recomputes, when you change each setting.",
+  "title": "Shape the curve",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Fourteen small screens share one picture. Six show an idea and eight ask you to try it.\n\nThe picture. A time-current chart on log-log axes. Current runs along the bottom, 100 A to 100 kA in primary amps, marked at each power of ten. Time runs up the side, 0.01 s to 1000 s, marked the same way. One curve is drawn in ink. A vertical fault-current line crosses the chart, with a round handle about 40 px across at its foot. It snaps to 100, 120, 150, 200, 250, 300, 400, 500, 600 and 800 in each decade. A dot marks where it meets the curve.\n\nA Mode switch picks Trip unit or Relay. The controls under the chart wrap onto rows on a phone, with no word split.\n\nTrip unit mode is Q11 from lesson 3, an example 400 A breaker, every setting an example. Four steppers, each also a handle on the curve. L pickup, 160 to 400 A in steps of 20, opening at 320 A. S pickup, 0.6 to 3.0 kA in steps of 0.1, opening at 1.2 kA. S delay, 0.1 to 0.4 s in steps of 0.1, opening at 0.2 s. I pickup, 1.5 to 10 kA in steps of 0.5, opening at 2.5 kA, as in lesson 3. Two switches: I, opening on, and G, opening off.\n\nThe trip unit’s rule. Each part gives a time at each current, and the quickest part trips the breaker. Long-time: below its pickup it never trips, so the curve rises off the top there. Above it, t = 360 s × (pickup ÷ I)². It is a sketch: twice the current, a quarter of the time. Short-time: at or above its pickup, it waits its delay. Instantaneous: at or above its pickup, 0.02 s, an example opening time with no deliberate delay. Drag S pickup past I pickup and I pickup is pushed along. Small teal labels name each part by its job: “Long-time: overload”, “Short-time: waits”, “Instantaneous: no delay”. With I off, the short-time step runs on to the right edge. G on adds a dashed earth-fault curve, an example 120 A pickup and 0.2 s delay, labelled “G: earth-fault current only”. The readouts ignore it. Three readout tiles wrap: Fault current, Trip time in s to two decimals, and Trips on, which reads L, S, I or none.\n\nRelay mode: a relay rated 5 A, fed by a CT. Named choices: CT, 200/5, 500/5 or 1000/5, opening 500/5; Curve, Standard, Very or Extremely inverse, opening Standard. Steppers: Plug setting, 50% to 200% in steps of 25%, opening 50%; TMS, 0.05 to 1.00 in steps of 0.05, opening 0.10. Dragging the curve sideways sets the plug, up or down the TMS.\n\nThe relay’s rule. Is, the current it starts at, is the plug percentage of 5 A in the secondary. Times the CT ratio, it is in primary amps. The secondary current is the fault current ÷ the CT ratio. PSM is the secondary current ÷ Is. Then t = TMS × k ÷ (PSM^α − 1). k is 0.14 and α is 0.02 for standard inverse, 13.5 and 1 for very, 80 and 2 for extremely inverse. The curve is drawn against primary amps, from where it drops below 1000 s up to PSM 20, and stops there. After any change, the last curve stays as a faint dashed ghost, so the move shows. Three readout tiles wrap: Secondary current in A to one decimal, PSM to two decimals, Trip time in s to two decimals. Past PSM 20 they read “past 20”, and at PSM 1 or below, “no trip”. Under them, the working with its numbers in, from Is to t, as in “t = 0.10 × 0.14 ÷ (8^0.02 − 1) = 0.33 s”.\n\nScreen 1, try it, typed, Still there?. Relay mode, opening settings, no fault line. “A 500/5 CT carries 2000 A in its primary. What current flows round its secondary?” A field in A. Answer 20 A. Slips: 400, “That divides by 5 alone. 500/5 is 100 to 1.”; 4, “That divides by 500 alone. Multiply by 5 as well.” Hint when wrong: “Secondary = primary × 5 ÷ 500.” A right Check says “Still there.” Why: “2000 × 5 ÷ 500 = 20 A. The CT steps the current down 100 to 1.” Read: the question. Still: as above.\n\nScreen 2, show. Trip unit mode, the opening settings, the fault line at 2 kA. The words: “A trip unit and a relay answer one question. How long should the breaker wait at this current? The answer is a curve. Current runs along the bottom and time up the side, both on power-of-ten scales. Your BS 7671 devices each had one fixed curve. Q11’s trip unit draws its curve in parts, and each part moves. Long-time trips sooner the bigger the overload. Short-time waits a set delay, so a breaker nearer the fault can clear it first. Instantaneous trips with no deliberate delay.” Read: “Q11’s curve has three parts. Long-time handles overload. Short-time waits a set delay. Instantaneous has none.” Still: as above.\n\nScreen 3, try it, typed. Screen 2’s picture, Trip time and Trips on as ?. “Q11 is set to L 320 A, S 1.2 kA with a 0.2 s delay, and I 2.5 kA. A 2 kA fault flows. How long does Q11 wait?” A field in s. Answer 0.2 s. Slips: 9.2, “That is the long-time part. Short-time is quicker here, and the quickest part trips.”; 0.02, “2 kA is short of the 2.5 kA instantaneous pickup.” Hint when wrong: “Find which pickups 2 kA has passed, then take the quickest part.” Why: “2 kA is past the long-time and short-time pickups, but short of instantaneous. Long-time would take 360 × (320 ÷ 2000)² = 9.2 s. Short-time waits only 0.2 s, so it trips Q11.” Read: the question. Still: as above.\n\nScreen 4, show. I and G to switch, the fault line at 10 kA. The words: “Each part moves on its own. The long-time pickup suits the load the cable carries. A longer short-time delay gives the breaker below more time. Now switch I off. The step runs on, and a 10 kA fault waits 0.2 s instead of 0.02 s. That is ten times as long, so ten times the I²t. The breaker must carry the fault for all of it. Switch G on. It adds an earth-fault curve, which needs an earthed board.” Read: “With I off, the short-time step runs on to the right edge. A 10 kA fault now waits 0.2 s, not 0.02 s. G adds a dashed earth-fault curve.” Still: I off, G on.\n\nScreen 5, try it. Screen 4’s picture with I on. “An incomer’s instantaneous region overlaps Q11’s, so both trip on a big fault. Someone suggests switching the incomer’s instantaneous off. What must be checked first?” Three choices, in this order: “That the incomer can carry the fault for its whole short-time delay”; “Nothing: waiting longer can only help”; “That its long-time pickup is above the load”. Right, the first. Hint for the second: “Waiting longer lets the fault’s I²t grow. Something must survive that.” Hint for the third: “Long-time handles overload. This fault is far bigger.” Why: “With I off, the incomer holds the biggest fault for its whole short-time delay. It must be rated to carry that current for that time.” Read: the question. Still: as above.\n\nScreen 6, show. Relay mode, plug 100%, the fault line at 2000 A. The words: “A relay makes the same decision from outside the breaker. A CT feeds it a small copy of the line current. When its time runs out, it trips the breaker through the breaker’s trip coil. Its plug setting is the current it starts at, Is, as a percentage of its rated 5 A. PSM, the plug setting multiplier, is the current it sees divided by Is.[^1] At 100% on a 500/5 CT, Is is 5 A. A 2000 A fault gives 20 A, so PSM is 4.” Read: “At 100% on a 500/5 CT, Is is 5 A, or 500 A primary. A 2000 A fault gives 20 A in the secondary and a PSM of 4.” Still: as above.\n\nScreen 7, try it, typed. Plug 50%, fault 2000 A, PSM and Trip time as ?. “The plug is now at 50%. The fault is still 2000 A in the primary of the 500/5 CT. What is the PSM?” A field with no unit. Answer 8. Slips: 4, “That divides by the full 5 A. At 50%, it starts at 2.5 A.”; 0.08, “That divides secondary amps by a primary setting. Keep both on one side.”; 800, “That divides primary amps by a secondary setting. Keep both on one side.” Hint when wrong: “Work Is in secondary amps, then divide 20 A by it.” Why: “Is = 50% × 5 A = 2.5 A. The secondary carries 20 A, so PSM = 20 ÷ 2.5 = 8. On the primary side, 2000 ÷ 250 A gives 8 too.” Read: the question. Still: as above.\n\nScreen 8, show. Standard inverse, plug 50%, TMS 1.00, fault 2500 A. The words: “The relay then waits a time worked from PSM: t = TMS × k ÷ (PSM^α − 1). The constants k and α give the curve’s shape. For standard inverse, k is 0.14 and α is 0.02.[^2] TMS scales every time on the curve. Check it at PSM 10 and TMS 1. 10^0.02 is 1.0471, so t = 0.14 ÷ 0.0471 = 2.97 s. That is the standard curve’s known 3 seconds at ten times setting.” Read: “At PSM 10 and TMS 1, the working reads t = 1.00 × 0.14 ÷ (10^0.02 − 1) = 2.97 s.” Still: as above.\n\nScreen 9, try it, typed. TMS 0.10, fault 2000 A, Trip time as ?. “Back to PSM 8 and the 2000 A fault. Standard inverse, TMS 0.1. How long does the relay wait? Give it to two decimal places.” A field in s. Answer 0.33 s. Slips: 3.30, “That leaves out TMS. Multiply by 0.1.”; 0.19, “Those are very inverse constants. Standard is 0.14 and 0.02.”; 0.35, “Keep four decimals in 8^0.02: it is 1.0425.” Hint when wrong: “Work 8^0.02 first, then take 1 away.” Why: “8^0.02 = 1.0425. So t = 0.1 × 0.14 ÷ 0.0425 = 0.33 s.” Read: the question. Still: as above.\n\nScreen 10, show. Plug and TMS to change, fault 2000 A. The words: “The two settings do different jobs. At a given TMS, the time depends only on PSM. So doubling the plug doubles the current at every point on the curve. On a log scale, doubling is the same step everywhere. The whole curve slides sideways. TMS multiplies every time instead, so the curve slides up or down. That is why a relay’s own chart puts PSM along the bottom. One curve serves every plug setting.” Read: “From 50% to 100%, the curve slides right of its ghost. At 2000 A the trip time rises from 0.33 s to 0.50 s.” Still: plug 100%, TMS 0.10, the 50% curve as the ghost.\n\nScreen 11, try it. The opening settings. “The relay now starts at 250 A in the primary. You want it to ignore everything up to 450 A. Which setting do you change?” Three choices, in this order: “The plug setting”; “The TMS”; “The curve”. Right, the first. Hint for the second: “TMS slides the curve up or down. It still starts at 250 A.” Hint for the third: “Every curve starts at the same Is. Only the shape changes.” Why: “The plug setting is Is, the current it starts at. At 100% it starts at 500 A. TMS changes only how long it waits.” Read: the question. Still: as above.\n\nScreen 12, show. Curve to switch, plug 50%, TMS 0.10, fault 2000 A. The words: “The curve choice sets the shape. Very and extremely inverse fall more steeply. At 2000 A, PSM 8, standard waits 0.33 s, very 0.19 s and extremely 0.13 s. Move the fault to 500 A, PSM 2, and the order flips: 1.00 s, 1.35 s and 2.67 s. A steeper curve waits longer on a small overcurrent and acts faster on a big fault.” Read: “Very inverse falls more steeply than the standard curve’s ghost. At 2000 A it waits 0.19 s, against standard’s 0.33 s.” Still: very inverse, the standard curve as the ghost.\n\nScreen 13, try it, typed, the first of two mixed puzzles. CT 1000/5, plug 100%, very inverse, TMS 0.20, fault 2 kA, readouts as ?. “An incomer’s relay has a 1000/5 CT, plug 100%, very inverse, TMS 0.2. A 2 kA fault flows. How long does it wait? Give it to two decimal places.” A field in s. Answer 2.70 s. Slips: 13.5, “That leaves out TMS.”; 1.35, “Take 1 from PSM before dividing.” Hint when wrong: “Find the secondary current and PSM first.” Why: “The secondary carries 2000 ÷ 200 = 10 A. Is is 5 A, so PSM = 2. t = 0.2 × 13.5 ÷ (2 − 1) = 2.70 s.” Read: the question. Still: as above.\n\nScreen 14, try it, the last mixed puzzle. Trip unit mode, the opening settings. “Q11’s short-time delay and a relay’s TMS do the same kind of job. What is it?” Three choices, in this order: “They set how long it waits, not where it starts”; “They set the current where it starts”; “They set how big a fault it can break”. Right, the first. Hint for the second: “That is the job of a pickup or a plug setting.” Hint for the third: “Breaking capacity is the breaker’s rating, Icu. No setting changes it.” Why: “Each device has both kinds of setting. A pickup or plug says where it starts. A delay or TMS says how long it waits once it has.” Read: the question. Still: as above.",
+  "ignores": "The trip unit’s curve is drawn as one sharp line. A real curve is a band, with tolerances on every pickup and time, and lesson 5 draws bands. The long-time shape is a sketch of an inverse-time curve. Makers differ, and many add a long-time delay setting. The short-time step is drawn flat. Many units also offer a sloped short-time option. The 0.02 s instantaneous floor is an example of a breaker’s own opening time. The relay’s curve is not drawn past PSM 20, where makers differ. The CT is drawn as perfect, with no saturation on a big fault. The relay time is the relay’s alone. The breaker’s own opening time adds to it.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 14 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Number of screens",
+    "value": 14,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that show an idea",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that ask you to try it",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Chart current range, low end, in A",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Chart current range, high end, in kA",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Chart time range, low end, in s",
+    "value": 0.01,
+    "kind": "assumed"
+   },
+   {
+    "label": "Chart time range, high end, in s",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Q11's example rating, in A",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "L pickup, opening, in A",
+    "value": 320,
+    "kind": "control"
+   },
+   {
+    "label": "L pickup range, low end, in A",
+    "value": 160,
+    "kind": "assumed"
+   },
+   {
+    "label": "L pickup step, in A",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "S pickup, opening, in kA",
+    "value": 1.2,
+    "kind": "control"
+   },
+   {
+    "label": "S pickup range, low end, in kA",
+    "value": 0.6,
+    "kind": "assumed"
+   },
+   {
+    "label": "S pickup range, high end, in kA",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "S delay, opening, in s",
+    "value": 0.2,
+    "kind": "control"
+   },
+   {
+    "label": "S delay range, low end, in s",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "S delay range, high end, in s",
+    "value": 0.4,
+    "kind": "assumed"
+   },
+   {
+    "label": "I pickup, opening, in kA",
+    "value": 2.5,
+    "kind": "control"
+   },
+   {
+    "label": "I pickup range, low end, in kA",
+    "value": 1.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "I pickup range, high end, in kA",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Long-time sketch constant, in s",
+    "value": 360,
+    "kind": "assumed"
+   },
+   {
+    "label": "Instantaneous example opening time, in s",
+    "value": 0.02,
+    "kind": "assumed"
+   },
+   {
+    "label": "G example pickup, in A",
+    "value": 120,
+    "kind": "assumed"
+   },
+   {
+    "label": "G example delay, in s",
+    "value": 0.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Long-time time at 2 kA, 360 × (320 ÷ 2000)², in s",
+    "value": 9.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Example fault for the I switch, in kA",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Times longer with I off, 0.2 ÷ 0.02",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay rated current, in A",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Plug setting, opening, in %",
+    "value": 50,
+    "kind": "control"
+   },
+   {
+    "label": "Plug setting range, high end, in %",
+    "value": 200,
+    "kind": "assumed"
+   },
+   {
+    "label": "Plug setting step, in %",
+    "value": 25,
+    "kind": "assumed"
+   },
+   {
+    "label": "TMS, opening",
+    "value": 0.1,
+    "kind": "control"
+   },
+   {
+    "label": "TMS range, low end",
+    "value": 0.05,
+    "kind": "assumed"
+   },
+   {
+    "label": "TMS range, high end",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example CT ratio, primary amps per 5 A",
+    "value": 500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example fault current, primary, in A",
+    "value": 2000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Secondary current, 2000 × 5 ÷ 500, in A",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Is at 50%, 50% × 5, in A",
+    "value": 2.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Is at 50%, primary, 2.5 × 100, in A",
+    "value": 250,
+    "kind": "computed"
+   },
+   {
+    "label": "Is at 100%, primary, in A",
+    "value": 500,
+    "kind": "computed"
+   },
+   {
+    "label": "PSM at 100%, 20 ÷ 5",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "PSM at 50%, 20 ÷ 2.5",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Standard inverse k",
+    "value": 0.14,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Standard inverse α",
+    "value": 0.02,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Very inverse k",
+    "value": 13.5,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Very inverse α",
+    "value": 1,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Extremely inverse k",
+    "value": 80,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Extremely inverse α",
+    "value": 2,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Highest PSM drawn",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Fault for the check, PSM 10 at 50%, in A",
+    "value": 2500,
+    "kind": "computed"
+   },
+   {
+    "label": "10^0.02",
+    "value": 1.0471,
+    "kind": "computed"
+   },
+   {
+    "label": "Standard inverse at PSM 10, TMS 1, in s",
+    "value": 2.97,
+    "kind": "computed"
+   },
+   {
+    "label": "Standard inverse check time at ten times setting, in s",
+    "value": 3,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "8^0.02",
+    "value": 1.0425,
+    "kind": "computed"
+   },
+   {
+    "label": "Standard inverse, PSM 8, TMS 0.1, in s",
+    "value": 0.33,
+    "kind": "computed"
+   },
+   {
+    "label": "Very inverse, PSM 8, TMS 0.1, in s",
+    "value": 0.19,
+    "kind": "computed"
+   },
+   {
+    "label": "Extremely inverse, PSM 8, TMS 0.1, in s",
+    "value": 0.13,
+    "kind": "computed"
+   },
+   {
+    "label": "Standard inverse, PSM 4, TMS 0.1, in s",
+    "value": 0.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Fault for PSM 2 at 50%, in A",
+    "value": 500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Standard inverse, PSM 2, TMS 0.1, in s",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Very inverse, PSM 2, TMS 0.1, in s",
+    "value": 1.35,
+    "kind": "computed"
+   },
+   {
+    "label": "Extremely inverse, PSM 2, TMS 0.1, in s",
+    "value": 2.67,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer CT ratio, primary amps per 5 A",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Incomer TMS",
+    "value": 0.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Incomer secondary current, 2000 ÷ 200, in A",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer PSM, 10 ÷ 5",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer time, 0.2 × 13.5 ÷ 1, in s",
+    "value": 2.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Final-circuit RCD rating, in mA",
+    "value": 30,
+    "kind": "constant"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A trip unit and a relay answer the same question. How long should the breaker wait at this current? Each answers with a curve of time against current. You set that curve for three things. The breaker should ignore normal load. It should wait while a breaker nearer a fault clears it. And it should open fast on a fault nobody else will clear.\n\nA breaker’s built-in [[trip unit]] draws its curve in parts, and each part moves. Your BS 7671 devices each had one fixed curve. Long-time guards cables and equipment against overload. The bigger the overload, the sooner it trips.[^4] Its pickup sits just above the load the circuit should carry. Short-time waits a set delay on bigger currents. That delay gives a downstream breaker time to clear the fault first.[^5] Instantaneous trips with no deliberate delay above its pickup.[^6] At any current, the quickest part trips the breaker. Take Q11’s example settings and a 2 kA fault. It is past the 1.2 kA short-time pickup. It is short of the 2.5 kA instantaneous pickup. So Q11 waits its 0.2 s delay. A fourth part, G, watches earth-fault current. It needs grading as carefully as the rest.[^7] It works only where an earth fault draws real current. On an insulated board, a first earth fault draws very little, as you saw in Insulated systems.\n\nA relay makes the same decision from outside the breaker. A CT feeds it a small copy of the line current. When its time runs out, it trips the breaker through the breaker’s trip coil. Its [[plug setting]] is the current it starts at, Is. Here it is set as a percentage of the relay’s rated 5 A. The current the relay sees, divided by Is, is the plug setting multiplier, PSM.[^1] Work it on one side of the CT. Take a 500/5 CT with the plug at 50%. Is is 2.5 A in the secondary, or 250 A in the primary. A 2000 A fault puts 20 A round the secondary. So PSM = 20 ÷ 2.5 = 8. On the primary side, 2000 ÷ 250 gives the same 8.\n\nThe relay then waits t = TMS × k ÷ (PSM^α − 1). The constants k and α give the curve’s shape. Standard inverse uses 0.14 and 0.02. Very inverse uses 13.5 and 1, and extremely inverse 80 and 2.[^2] The [[time multiplier setting]], TMS, scales every time on the curve. Check standard inverse at PSM 10 and TMS 1. 10^0.02 is 1.0471, so t = 0.14 ÷ 0.0471 = 2.97 s. That matches the standard curve’s familiar 3 seconds at ten times setting.[^3] At PSM 8 and TMS 0.1, it gives 0.33 s. For a given TMS, the time depends only on PSM. So raising the plug multiplies every current on the curve by the same amount. On a log scale, that slides the whole curve sideways. TMS multiplies every time instead, so it slides the curve up or down.\n\nThis picture is simplified. Each curve is drawn as one sharp line, where real curves are bands with tolerances.\n\n**A trip unit or a relay is set with two kinds of setting. A pickup or plug says where it starts. A delay or TMS says how long it waits.**"
+ },
+ "analogy": {
+  "text": "A time-delayed S-type RCD at the head of a board does the same two jobs. Its rated residual current says where it starts. Its built-in delay says how long it waits. That delay lets a 30 mA RCD on the final circuit clear an earth fault first, so only that circuit goes off. A trip unit’s short-time pickup and delay, or a relay’s plug and TMS, are the same two jobs, made adjustable.",
+  "breaks": "An S-type RCD’s settings are fixed when it is made. A relay’s are set on site, and its wait follows a curve you choose. An RCD also measures leakage to earth, not the line current."
+ },
+ "practice": {
+  "text": "- Safety first: settings come from the board’s protection study. Change one only with authority, record it, and prove it afterwards.\n- For a trip unit, set the long-time pickup just above the load the cable should carry, and no higher than the cable allows.\n- Set the short-time pickup and delay so a downstream breaker clears its own faults first.\n- Set the instantaneous pickup above anything a downstream breaker should clear. Leave it on unless the breaker can carry a fault for the whole short-time delay.\n- On an earthed board, grade G as carefully as the rest.\n- For a relay, find Is in secondary amps: the plug percentage times the relay’s rating. Convert it to primary amps with the CT ratio.\n- Work PSM on one side of the CT, then t = TMS × k ÷ (PSM^α − 1).\n- Choose the plug for where it starts, the TMS for how long it waits, and the curve for its shape.\n\n**Rules of thumb:** The plug slides the curve sideways and TMS slides it up and down. PSM comes out the same on either side of the CT. Standard inverse at PSM 10 and TMS 1 gives about 3 s, a quick check on any working.[^3] A steeper curve waits longer on small overcurrents and acts faster on big faults.\n\n**Worked example:** A 500/5 CT feeds a relay set at 50%, TMS 0.1. Is is 2.5 A, or 250 A primary. A 2000 A fault gives 20 A round the secondary, so PSM is 8. Standard inverse: 8^0.02 = 1.0425, so t = 0.1 × 0.14 ÷ 0.0425 = 0.33 s. Very inverse: 0.1 × 13.5 ÷ 7 = 0.19 s. Extremely inverse: 0.1 × 80 ÷ 63 = 0.13 s.\n\n**Common mistakes**\n- Changing TMS to make the relay start at a higher current. TMS only changes the wait. The plug sets the start.\n- Dividing secondary amps by a primary setting. Keep both on one side of the CT.\n- Switching off the instantaneous to help discrimination without checking the breaker can carry the fault for the short-time delay. Overlapping instantaneous regions can defeat discrimination, but this fix holds the biggest faults longer.[^6]\n- Forgetting G. A poorly graded G can trip the main breaker before the feeder’s.[^7]\n- Working the rule far past PSM 20. This lesson works PSM only up to 20. Beyond that, check the relay’s own data."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Technical Manual",
+   "url": "https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf",
+   "quote": "top is the operating time ● T is the time multiplier setting ● I is the measured current ● Is is the current threshold setting. The ratio I/Is is sometimes defined as ‘M’ or ‘PSM’ (Plug Setting Multiplier)."
+  },
+  {
+   "n": 2,
+   "title": "IEC 60255-151 Inverse-Time Curve Constants Explained | GridAPM",
+   "url": "https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants",
+   "quote": "The four classic families are Standard Inverse (k = 0.14, α = 0.02), Very Inverse (k = 13.5, α = 1), Extremely Inverse (k = 80, α = 2) and Long-Time Inverse (k = 120, α = 1)."
+  },
+  {
+   "n": 3,
+   "title": "Technical Manual",
+   "url": "https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf",
+   "quote": "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+  },
+  {
+   "n": 4,
+   "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+   "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+   "quote": "Long-time Protects conductors and equipment from sustained overloads. It has an inverse-time response: the greater the overload, the shorter the operating time."
+  },
+  {
+   "n": 5,
+   "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+   "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+   "quote": "S Short-time Responds to higher overcurrents with an intentional delay, allowing a downstream device time to clear a fault first."
+  },
+  {
+   "n": 6,
+   "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+   "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+   "quote": "Trips without intentional delay above its pickup. It limits fault duration but can defeat selectivity when upstream and downstream instantaneous regions overlap."
+  },
+  {
+   "n": 7,
+   "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+   "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+   "quote": "A poorly coordinated G function can trip the main before the feeder device."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

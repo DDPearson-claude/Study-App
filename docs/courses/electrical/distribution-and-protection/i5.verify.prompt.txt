@@ -1,0 +1,779 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Switchboards, distribution and protection
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i5 "Discrimination: only the nearest device opens" — Set devices in steps from load to source so that, at every fault current, the one nearest the fault opens with time to spare. [skill]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i6 Coupling and breaking connections — Switch the board by one rule: join live to live only by synchronising, and live to dead with a plain close, shore included.
+- i7 The emergency supply — When main power fails, the emergency board drops its feed from the main board, a battery bridges the gap, and the emergency generator takes over.
+- i8 DC boards, and proving the protection works — Break DC by driving the arc's voltage above the supply's, then prove protection by feeding test current into the relay, or through the whole chain.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Techniques to get selectivity in low and medium voltage - Selectivity | For low and medium voltage devices | Basic concepts | ABB — https://new.abb.com/low-voltage/solutions/selectivity/basic-concepts/selectivity-techniques
+    "Selectivity (discrimination) is achieved by automatic protective devices when a fault is cleared by the protection device installed immediately upstream of it, while all the other protection devices remain unaffected."
+[R2] Making sense of time-current curves - Plant Engineering — https://www.plantengineering.com/making-sense-of-time-current-curves/
+    "The time difference between the rightmost edge of the first curve and the leftmost edge of the second curve is called the Coordination Time Interval (CTI)."
+[R3] Making sense of time-current curves - Plant Engineering — https://www.plantengineering.com/making-sense-of-time-current-curves/
+    "TCCs for fuses and circuit breakers are properly displayed as a band — not a single line."
+[R4] Making sense of time-current curves - Plant Engineering — https://www.plantengineering.com/making-sense-of-time-current-curves/
+    "When that breaker closest to the fault opens first, its arc impedance forces a reduction in the current. If it is below the instantaneous pickup of the upstream breaker, selective coordination is achieved."
+[R5] SEL APPLICATION GUIDE — https://selinc.com/api/download/103018?lang=en-us
+    "This is the condition for which both curves have the minimum separation, corresponding to a typical coordination interval between 0.2 and 0.4 seconds."
+[R6] Slide 1 — https://r5.ieee.org/houston/wp-content/uploads/sites/32/2016/01/2015-11-03-Overcurrent-Coordination-Industrial-Applications.pdf
+    "For a fault current of 10 kA the CTI is 0.2 s. For a fault current of 20 kA the CTI is 0.06 s."
+[R7] PROTECTION & AUTOMATION — https://www.gevernova.com/electrification/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf
+    "Typically, the major fuse must have a rating of at least 160% of the minor fuse for discrimination to be obtained."
+[R8] PROTECTION & AUTOMATION — https://www.gevernova.com/electrification/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf
+    "It has been established by tests that satisfactory grading between the two fuses will generally be achieved if the current rating ratio between them is greater than two."
+[R9] Techniques to get selectivity in low and medium voltage - Selectivity | For low and medium voltage devices | Basic concepts | ABB — https://new.abb.com/low-voltage/solutions/selectivity/basic-concepts/selectivity-techniques
+    "This type of selectivity is based on the observation that the closer the fault point to the power supply source of the installation, the higher the short-circuit current."
+[R10] BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY — https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf
+    "A fault is present within the port propulsion motor. The circuit breaker immediately upstream of the faulty motor should trip to isolate the faulty section of the system."
+[R11] BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY — https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf
+    "the two feeder breakers and the generator breaker upstream of the faulty motor trip instead, causing a loss of power to the port section of the ship."
+[R12] 1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers. — https://www.nrc.gov/docs/ML1123/ML11238A225.pdf
+    "Figure 1-9 the arc is transferred to splitter plates to form a number of short series arcs. o Figure 1-10 small arcs are stretched into loops where it is cooled. o Figure 1-11 arc is extinguished."
+[R13] AC High Voltage Circuit Breakers — https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf
+    "AC circuit-breakers interrupt short-circuit currents at current zero because at this instant the input power from the system is zero"
+[R14] Application Information - Mersen — https://www.mersen.com/sites/default/files/medias/files/2024-12/AP-Application-Information-Mersen-EN.pdf
+    "Current-limiting fuses are capable of isolating a faulted circuit before the fault current has sufficient time to reach its maximum value."
+[R15] A High-Voltage Fuse Tutorial and Application Guide or: how I learned to stop worrying and love the fuse protection 1. — https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2019-1_Leach_HV_Fuse_Tutorial.pdf
+    "The lowest current at which a fuse shows this current-limiting effect, called its “threshold current”, is usually about 20 to 30 times the fuse’s current rating."
+[R16] Application Information - Mersen — https://www.mersen.com/sites/default/files/medias/files/2024-12/AP-Application-Information-Mersen-EN.pdf
+    "I 2 t (Ampere Squared Seconds) A measure of the thermal energy associated with current flow. I 2 t is equal to (lRMS) 2 x t, where t is the duration of current flow in seconds."
+[R17] The Arc-Extinction — https://khannapublishers.in/system/storage/download/Chapter_4_Switchgear_Protection_and_Power_Systems_by_S_Rao.pdf.0bOTWZQhh356YYd4BlXmb4SCtFF8qLa6
+    "The interruption of d.c. arcs is relatively more difficult than a.c. arcs. In a.c. arcs, as the current becomes zero during the regular wave, the arc vanishes and it is prevented from restriking."
+[R18] Application Information - Mersen — https://www.mersen.com/sites/default/files/medias/files/2024-12/AP-Application-Information-Mersen-EN.pdf
+    "This current-limiting action provides several benefits: • It limits thermal and mechanical stresses created by the fault currents. • It reduces the magnitude and duration of the system voltage drop caused by fault currents."
+[R19] AC High Voltage Circuit Breakers — https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf
+    "The arc core that has a very high temperature of 20 000 K to 25 000 K."
+[R20] Medium voltage fuses catalog CA132062EN — https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-medium-voltage-fuses/eaton-bussmann-series-medium-voltage-fuses-ca132062en-us.pdf
+    "back-up (or sometimes called partial range), fuse links, which will interrupt any current from their rated Breaking capacity down to a Minimum breaking current, specified by the manufacturer."
+[R21] 46 CFR Subpart 111.51—Calculation of Short-Circuit Currents and Coordination of Overcurrent Protective Devices — https://www.ecfr.gov/current/title-46/part-111/subpart-111.51
+    "From the aggregate contribution of all generators that can simultaneously operate in parallel; (2) From the largest probable motor load; and (3) With a three-phase fault on the load terminals of the protective device."
+[R22] 46 CFR Subpart 111.51—Calculation of Short-Circuit Currents and Coordination of Overcurrent Protective Devices — https://www.ecfr.gov/current/title-46/part-111/subpart-111.51
+    "The maximum asymmetrical short-circuit current for an alternating current system must be assumed to be 10 times the aggregate normal rated generator currents plus 4 times the aggregate normal rated currents of all motors that may be in operation."
+[R23] Generator Short-Circuit Current — https://service.multiquip.com/files/2-20230808-083811.pdf
+    "The symmetrical current can reach the equivalent to the full load current multiplied by the reciprocal of the sub-transient reactance when a short-circuit is initiated."
+[R24] IEEE TUTORIAL ON THE PROTECTION OF SYNCHRONOUS GENERATORS — https://www.pes-psrc.org/kb/report/026.pdf
+    "Since the subtransient reactance value gives the highest initial current value, it is generally used in system short-circuit calculations for relay applications."
+[R25] Generator protection - Electrical Installation Guide — https://www.electrical-installation.org/enwiki/Generator_protection
+    "When a short-circuit appears at the terminals of a generator, the current is first made at a relatively high value of around 6 to 12 In during the first cycle (0 to 20 ms)."
+[R26] Calculating generator reactances — https://engx.theiet.org/cfs-file/__key/telligent-evolution-components-attachments/00-04-01-00-00-07-00-11/pt_2D00_6008_2D00_generatorreactances_2D00_en.pdf
+    "If the short occurs at the point where voltage is at zero, the DC component will be at its maximum, and the peak current will be almost two times the symmetrical current."
+[R27] Shore-Side Electricity — https://emsa.europa.eu/electrification/sse/download/7259/4799/23.html
+    "The rated making capacity of the circuit breaker and the earthing switch shall not be less than the prospective peak value of the short-circuit current (IP) calculated in accordance with IEC 61363-1."
+[R28] Selection of a circuit-breaker - Electrical Installation Guide — https://www.electrical-installation.org/enwiki/Selection_of_a_circuit-breaker
+    "have a rated short-circuit breaking capacity Icu (or Icn) which is equal to or exceeds the prospective short-circuit current calculated for its point of installation,"
+[R29] All Motors Contribute to the Main Busbar Short-Circuit, Reality or Dream? - Schneider Electric Blog — https://blog.se.com/industry/machine-and-process-management/2018/07/16/all-motors-contribute-to-the-main-busbar-short-circuit-reality-or-dream
+    "Consequently, their contribution to fault is also significant, even if the great majority of the current will be provided by the grid or the local generation."
+[R30] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "Long-time Protects conductors and equipment from sustained overloads. It has an inverse-time response: the greater the overload, the shorter the operating time."
+[R31] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "S Short-time Responds to higher overcurrents with an intentional delay, allowing a downstream device time to clear a fault first."
+[R32] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "Trips without intentional delay above its pickup. It limits fault duration but can defeat selectivity when upstream and downstream instantaneous regions overlap."
+[R33] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "A poorly coordinated G function can trip the main before the feeder device."
+[R34] Technical Manual — https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf
+    "top is the operating time ● T is the time multiplier setting ● I is the measured current ● Is is the current threshold setting. The ratio I/Is is sometimes defined as ‘M’ or ‘PSM’ (Plug Setting Multiplier)."
+[R35] INTERNATIONAL STANDARD NORME INTERNATIONALE — https://elec-engg.com/wp-content/uploads/2023/08/IEC-60255-151-2009.pdf
+    "3.10 time multiplier setting TMS setting which describes an adjustable factor that may be provided by a relay manufacturer which is applicable to the theoretical curve of time versus characteristic quantity"
+[R36] Technical Manual — https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf
+    "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+[R37] IEC 60255-151 Inverse-Time Curve Constants Explained | GridAPM — https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants
+    "The four classic families are Standard Inverse (k = 0.14, α = 0.02), Very Inverse (k = 13.5, α = 1), Extremely Inverse (k = 80, α = 2) and Long-Time Inverse (k = 120, α = 1)."
+[R38] http://www.classnk.or.jp/hp/pdf/rules/420_part_h_e_202606.pdf — http://www.classnk.or.jp/hp/pdf/rules/420_part_h_e_202606.pdf
+    "Main busbars are to be subdivided into at least two parts which are to be normally connected by circuit breakers or other approved means."
+[R39] BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY — https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf
+    "The design and settings of circuit breakers and protective relays are specified to isolate any faults to the lowest level possible without causing a full blackout."
+[R40] MSIN6-2020-Annex 3 — https://www.mardep.gov.hk/filemanager/en/share/msnote/pdf/msin2006anx3.pdf
+    "Coupling and breaking connection between switchboards and distribution"
+Notes (claims, and the sources that support them):
+- Selectivity is achieved when a fault is cleared by the device immediately upstream of it while all other devices remain unaffected. [R1]
+- Reading time-current curves: follow a current up the page; the first curve met is the first device to trip, and the gap to the next curve is the coordination time interval. [R2]
+- Breaker and fuse curves are properly shown as a band, not a single line, since hidden overlap can cause a selective coordination failure. [R3]
+- When the breaker nearest the fault opens, its arc impedance cuts the current; if this falls below the upstream breaker's instantaneous pickup, selectivity is achieved. [R4]
+- At the maximum fault current the two relays' curves have their minimum separation, with a typical coordination interval of 0.2 to 0.4 seconds. [R5]
+- In one example the interval was 0.2 s at a fault of 10 kA and 0.06 s at 20 kA. [R6]
+- Between fuses, the major fuse typically needs a rating of at least 160 percent of the minor fuse; another guide gives a rating ratio greater than two. [R7][R8]  [CONTESTED: Sources give 160 percent of the minor fuse rating in one guide and a ratio greater than two in another.]
+- Setting instantaneous trips to different currents works because the nearer the fault is to the source, the higher its short-circuit current. [R9]
+- With uncoordinated settings, a motor fault on a split bus can trip two feeder breakers and the generator breaker upstream, causing loss of power to that section of the ship. [R10][R11]
+- In an air breaker the arc is moved onto splitter plates as several short arcs in series, stretched into loops where it is cooled, and then extinguished. [R12]  (from an idea this one builds on)
+- AC breakers interrupt a short-circuit current at current zero, because at that instant the power the system feeds the arc is zero. [R13]  (from an idea this one builds on)
+- A current-limiting fuse isolates a faulted circuit before the fault current reaches its maximum value, which limits thermal and mechanical stress. [R14]  (from an idea this one builds on)
+- A fuse shows its current-limiting effect only above its threshold current, usually about 20 to 30 times its rating for the high-voltage fuses described. [R15]  (from an idea this one builds on)
+- I squared t is the square of the RMS current multiplied by the time it flows, and measures the thermal energy of a fault. [R16]  (from an idea this one builds on)
+- Interrupting a DC arc is harder than an AC arc, which vanishes as the current reaches zero in the regular wave. [R17]  (from an idea this one builds on)
+- Current limiting cuts the thermal and mechanical stress of a fault and shortens and lessens the system voltage drop it causes (i2: what limiting buys). [R18]  (from an idea this one builds on)
+- The core of a breaker arc reaches 20 000 K to 25 000 K (i2: the arc-flash screen). [R19]  (from an idea this one builds on)
+- Back-up (partial-range) current-limiting fuses interrupt currents only down to a minimum breaking current stated by the maker (i2: the fuse caveat). [R20]  (from an idea this one builds on)
+- The available short-circuit current is computed from all generators that can run in parallel, from the largest probable motor load, with a three-phase fault at the load terminals of the protective device. [R21]  (from an idea this one builds on)
+- For small systems US Coast Guard rules say to assume a maximum asymmetrical fault current of 10 times the generators' rated currents plus 4 times the running motors' rated currents. [R22]  (from an idea this one builds on)
+- A generator's symmetrical fault current can reach its full-load current multiplied by the reciprocal of its per-unit subtransient reactance. [R23]  (from an idea this one builds on)
+- The subtransient reactance gives the highest initial current, so it is generally the value used in system short-circuit calculations for relay applications. [R24]  (from an idea this one builds on)
+- For the first cycle after a short at generator terminals, the current is around 6 to 12 times rated current, set by the subtransient reactance. [R25]  (from an idea this one builds on)
+- If the short starts at the point where voltage is at zero, the DC component is greatest and the peak current is almost two times the symmetrical current. [R26]  (from an idea this one builds on)
+- A breaker's rated making capacity must not be less than the prospective peak value of the short-circuit current. [R27]  (from an idea this one builds on)
+- A breaker's breaking capacity Icu must equal or exceed the prospective short-circuit current at its place of installation, unless backed up by an upstream device that has it. [R28]  (from an idea this one builds on)
+- Running motors add to a fault, even if most of the current comes from the generators; adding two large motors in one example pushed the busbar fault above the board rating. [R29]  (from an idea this one builds on)
+- A breaker's electronic trip unit has a long-time function with an inverse-time response: the greater the overload, the shorter the operating time. [R30]  (from an idea this one builds on)
+- Its short-time function responds to higher overcurrents with an intentional delay so a downstream device can clear a fault first. [R31]  (from an idea this one builds on)
+- Its instantaneous function trips without intentional delay above its pickup and can defeat selectivity where upstream and downstream instantaneous regions overlap. [R32]  (from an idea this one builds on)
+- The ground-fault function must be coordinated, because a poorly coordinated one can trip the main before the feeder device. [R33]  (from an idea this one builds on)
+- A relay's operating time depends on the time multiplier setting, the measured current and the current threshold setting, with the ratio I over Is called the plug setting multiplier. [R34][R35]  (from an idea this one builds on)
+- For the standard inverse characteristic, at ten times the setting current and a time multiplier of 1, the relay operates in 3 seconds. [R36]  (from an idea this one builds on)
+- The standard inverse, very inverse and extremely inverse curves use constants k of 0.14, 13.5 and 80 with exponents 0.02, 1 and 2. [R37]  (from an idea this one builds on)
+- Selectivity, also called discrimination, means a fault is cleared by the protective device immediately upstream of it while all the other protective devices stay unaffected. [R1]  (whole topic)
+- Class rules require main busbars to be split into at least two parts, normally joined by circuit breakers or other approved means. [R38]  (whole topic)
+- A ship's protection must be set to isolate a fault to the lowest level possible without a full blackout. [R39]  (whole topic)
+- The short-circuit current available at a point must be computed from all generators that can run in parallel and the largest probable motor load. [R21]  (whole topic)
+- Coupling and breaking connection between switchboards and distribution panels is a named skill in marine electro-technical officer syllabi. [R40]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i5",
+ "title": "Discrimination: only the nearest device opens",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the gap between the feeder relay’s and the incomer’s curves shrinking towards the top of the range, when you drag the fault current up from overload to the section board’s maximum.",
+  "title": "Two curves and a fault",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Fourteen small screens share one picture. Six show an idea and eight ask you to try it.\n\nThe picture. Lesson 4’s log-log chart: current from 100 A to 100 kA along the bottom, time from 0.01 s to 1000 s up the side. Beside it, above it on a phone, a small single-line. An incomer feeds half A of the main board. A feeder breaker feeds a section board, where an MCCB feeds a pump. A red fault marker sits on the section board or the pump circuit. A Fault on choice picks which, opening Section board.\n\nA vertical fault-current line crosses the chart. A round handle about 40 px across at its foot runs from 200 A to 10 kA, the most this example section board can see. It snaps to lesson 4’s steps in each decade. Each device the fault passes through is drawn, with a teal label, so the MCCB shows only for a pump-circuit fault.\n\nThe devices, all example settings. The feeder relay: standard inverse, starting at 500 A, TMS 0.15, a solid ink line. The incomer relay: standard inverse, starting at 1000 A, a dashed ink line. A TMS stepper sets the incomer, 0.05 to 0.30 in steps of 0.01, opening 0.22. Dragging its curve up or down does the same. Each relay follows lesson 4’s rule. PSM = I ÷ Is, then t = TMS × 0.14 ÷ (PSM^0.02 − 1). At or below its start current it never trips. Curves run from where they drop below 1000 s up to PSM 20.\n\nThe MCCB: a choice of 160 A or 250 A, opening 160 A. Its band sketches a thermal-magnetic breaker of rating In. Thermal part: the lower edge is t = 20 s × In² ÷ (I² − In²), and the top edge is twice that. Magnetic part: from 8 × In the lower edge drops to 0.01 s, and from 12 × In the top edge drops to 0.02 s.\n\nWho opens. The first curve or band the fault line meets opens. The gap is the quickest device behind’s time minus the nearest device’s latest time, a band’s top edge. Positive: the nearest device opens, and only what it feeds goes dark. Negative: the device behind opens first, or may, and what it feeds goes dark too, up to all of half A. A Margin slider runs from 0.20 to 0.40 s in steps of 0.05, opening 0.30. A gap below it turns red, with the words “below margin”.\n\nThree readout tiles wrap on a phone, and no word ever splits: Opens first, a device name or “Both may open”; Nearest device’s time, in s to two decimals; Gap to the next device, in s to two decimals, or “never trips”. Under them, each relay’s working with its numbers in.\n\nFuse pair mode. A Mode switch, Relays or Fuse pair, opens on Relays. Fuse pair swaps the chart for two bars. The minor fuse, nearer the load, is 125 A. A Major fuse choice picks 160 A, 200 A or 250 A, opening 200 A. One bar is the minor fuse’s total I²t, the heat it lets through while it clears. The other is the major fuse’s pre-arcing I²t, the heat that starts its element melting. Both are in units of the minor’s pre-arcing I²t. It is a sketch, chosen to agree with the 160% rule: pre-arcing I²t rises with the square of the rating, and total I²t is 2.5 times pre-arcing. So the minor’s bar is 2.5 and the major’s is (rating ÷ 125)²: 1.64, 2.56 or 4.00. If the minor’s is taller, both fuses blow, in red. Readouts: Ratio of ratings, 1.28, 1.60 or 2.00; Discriminates, yes or no.\n\nScreen 1, try it, typed. The chart alone. “On the current axis, the 100 A and 1000 A marks are one decade apart. What current sits exactly halfway between them? Give it to the nearest amp.” A field in A. Answer 316 A. Slips: 550, “That reads the axis as linear. Equal steps are equal ratios.”; 500, “500 A sits about 70% of the way across.” Hint when wrong: “Halfway means the same ratio each side.” Why: “Each half is the same ratio, √10 = 3.16. 100 × 3.16 = 316 A, and 316 × 3.16 = 1000 A.” Read: the question. Still: as above.\n\nScreen 2, show. Fault on the section board, at 2 kA, TMS 0.22. The words: “Discrimination is something you set. Every device between a fault and its source carries fault current at once. So each must wait a different time. The one nearest the fault must run out first. Here the feeder relay starts at 500 A and waits 0.75 s. The incomer relay starts at 1000 A and waits 2.21 s. Follow the fault line up the chart. The first curve it meets opens. Only the section board goes dark.” Read: “At 2 kA the fault line meets the feeder relay’s curve first, at 0.75 s, below the incomer’s 2.21 s. Only the section board goes dark.” Still: as above.\n\nScreen 3, try it. As screen 2, the fault at 1.5 kA, Opens first as ?. “A fault on the section board draws 1.5 kA. Which breaker opens, and what goes dark?” Three choices, in this order: “Both: they carry the same current, so half A goes dark”; “The feeder breaker: the section board goes dark”; “The incomer: it is the bigger breaker, so half A goes dark”. Right, the second. Hint for the first: “Both carry it. Which time runs out first?” Hint for the third: “Size does not decide it. Time does.” Why: “Both carry 1.5 kA. The feeder relay waits 0.95 s, the incomer 3.78 s. The fault is gone before the incomer’s time runs out.” Read: the question. Still: as above.\n\nScreen 4, show. The Margin slider to try, the fault at 10 kA, TMS 0.22. The words: “At one current, the time between the nearest device’s curve and the next is the gap. Engineers call it the [[coordination time interval]]. It must be at least a margin. The margin leaves room for the first breaker to open and for errors in the relays. A typical margin is 0.2 to 0.4 s.[^1] At 10 kA this pair has a gap of 0.31 s. A gap below the margin turns red.” Read: “At 10 kA the gap is 0.65 − 0.34 = 0.31 s. Against a 0.35 s margin it turns red.” Still: margin 0.35.\n\nScreen 5, try it. TMS 0.15, the fault at 10 kA, margin 0.30, Gap as ?. “The incomer is now at TMS 0.15. Its curve never crosses the feeder relay’s. At 10 kA it waits 0.11 s longer. With a 0.3 s margin, do they discriminate?” Three choices, in this order: “Yes: the curves never cross”; “No: 0.11 s is less than the margin”; “Yes: the incomer still waits longer”. Right, the second. Hint for both: “Not crossing is not enough. The gap must cover the margin.” Why: “The feeder breaker takes time to open, and real relays have errors. 0.11 s may not cover them, so the incomer could trip too.” Read: the question. Still: as above.\n\nScreen 6, show. TMS 0.11, the fault handle to drag. The words: “Now grade the incomer at 2 kA. The feeder relay waits 0.75 s there. TMS 0.10 gives the incomer 1.00 s, a gap of only 0.26 s. So round up to 0.11, which waits 1.10 s. Now drag the fault up towards 10 kA. The gap shrinks as the current rises. Near 7 kA the curves cross. Above that the incomer opens first, and all of half A goes dark.” Read: “Graded at 2 kA, TMS 0.11 leaves a gap of 0.36 s. At 10 kA the incomer’s curve is below the feeder relay’s, so half A goes dark.” Still: TMS 0.11, the fault at 10 kA.\n\nScreen 7, try it, typed. TMS 0.11, the fault at 10 kA, readouts and working as ?. “The incomer starts at 1000 A, standard inverse, TMS 0.11. A 10 kA fault flows on the section board. How long does the incomer wait, to two decimal places?” A field in s. Answer 0.33 s. Slips: 1.10, “That is its time at 2 kA. At 10 kA its PSM is 10.”; 0.25, “That uses the feeder relay’s PSM of 20. The incomer starts at 1000 A.”; 2.97, “That leaves out the TMS. Multiply by 0.11.” Hint when wrong: “Find its PSM first, then use lesson 4’s rule.” Why: “PSM is 10, and 10^0.02 = 1.0471. So t = 0.11 × 0.14 ÷ 0.0471 = 0.33 s. The feeder relay waits 0.34 s, so the incomer trips first.” Read: the question. Still: as above.\n\nScreen 8, show. TMS 0.22, the fault at 10 kA, the TMS stepper to try. The words: “Why does the gap shrink at the top? The incomer’s curve has the feeder relay’s shape. It is slid right by its higher start current and up by its TMS. Low down, both curves are steep. There the slide right lifts the incomer’s time a long way. High up, both curves flatten. The TMS does most of the work there. So the gap is smallest at the maximum fault current. Grade there.” Read: “At TMS 0.22 the gap is 0.31 s at 10 kA and 1.46 s at 2 kA. Lowering the TMS closes the gap at 10 kA first.” Still: as above.\n\nScreen 9, try it, typed. TMS 0.11, the fault at 10 kA, readouts as ?. “Grade at 10 kA instead. The feeder relay waits 0.34 s. At TMS 1 the incomer would wait 2.97 s. What is the smallest TMS, to two decimal places, that leaves a gap of at least 0.3 s?” A field with no unit. Answer 0.22. Slips: 0.21, “Round up. 0.21 leaves a gap of 0.28 s.”; 0.10, “Add the feeder relay’s 0.34 s first.”; 0.11, “That was graded at 2 kA.” Hint when wrong: “Find the time the incomer needs, then divide by 2.97 s.” Why: “0.34 + 0.3 = 0.64 s. 0.64 ÷ 2.97 = 0.215, so round up to 0.22. It waits 0.65 s, a gap of 0.31 s.” Read: the question. Still: as above.\n\nScreen 10, show. Fuse pair mode, major 200 A, the Major fuse choice to try. The words: “Fuses grade by heat. Both fuses carry the same fault current for the same time. So the major fuse must not even start to melt while the minor one clears. The minor fuse’s total I²t must stay below the I²t that starts the major’s element melting. In practice the major fuse needs at least 160% of the minor’s rating.[^2] A ratio above two generally grades well.” Read: “A 200 A major’s bar is 2.56, over the 125 A minor’s 2.5, so only the minor blows. A 160 A major’s is 1.64, and both blow.” Still: major 160 A.\n\nScreen 11, try it, typed. Fuse pair mode, the readouts as ?. “A 125 A fuse protects a feeder. The fuse behind it must be at least 160% of it. What is the smallest rating that allows?” A field in A. Answer 200 A. Slips: 285, “That adds 160% on top. Take 160% of 125 A.”; 250, “That is the comfortable ratio of two. The minimum is lower.”; 78, “That divides by 1.6. The major fuse is the bigger one.” Hint when wrong: “Multiply 125 A by 1.6.” Why: “125 × 1.6 = 200 A. Its bar, 2.56, just clears the minor’s 2.5.” Read: the question. Still: as above.\n\nScreen 12, show. Fault on the pump circuit, the MCCB choice to try, the fault at 10 kA. The words: “Now the fault is on the pump circuit, past a 160 A MCCB. Its curve is a band, because a real breaker’s time falls within limits. A line would hide an overlap. Read the gap from the band’s top edge. This MCCB clears 10 kA within 0.02 s, a gap of 0.32 s. Now switch to a 250 A MCCB. Its band has a different shape from the relay’s curve. Low down, it rises into it.” Read: “The 160 A MCCB’s band stays below the feeder relay’s curve at every current. A 250 A MCCB’s band overlaps it near 1 kA.” Still: MCCB 250 A, the fault at 1 kA.\n\nScreen 13, try it, the first of two mixed puzzles. Fault on the pump circuit, MCCB 250 A, the fault at 10 kA. “A 250 A MCCB replaces the 160 A one. At 10 kA the gap to the feeder relay is still 0.32 s. Does the pair discriminate at every current?” Three choices, in this order: “Yes: the top of the range is the worst case”; “No: near 1 kA the MCCB’s band overlaps the relay’s curve”; “Yes: the MCCB is nearer the fault”. Right, the second. Hint for the first: “That holds for curves of one shape. These differ.” Hint for the third: “Nearer only wins if its time runs out first.” Why: “At 1 kA the feeder relay waits 1.50 s. That is inside the MCCB’s band, 1.33 to 2.67 s. Either may open. Check the whole range.” Read: the question. Still: as above.\n\nScreen 14, try it, the last mixed puzzle. Fault on the section board, TMS 0.22; the chart draws no earth-fault settings. “On an earthed board, the incomer’s earth-fault setting is quicker than the feeder’s. An earth fault on the section board draws real current. What happens?” Three choices, in this order: “The feeder opens: it is nearer”; “The incomer opens first, and half A goes dark”; “Nothing: earth faults draw too little to trip”. Right, the second. Hint for the first: “Nearer only wins if its time runs out first.” Hint for the third: “That holds on an insulated board. This one is earthed.” Why: “Earth-fault settings need grading like the rest. The incomer’s runs out first, so half A goes dark.” Read: the question. Still: as above.",
+  "ignores": "The relays are drawn as single lines. Real relays have errors too, and the margin is there to cover them and the breaker’s opening time. The MCCB’s band and the fuses’ heat bars are sketches, chosen to agree with the rules shown. The single-line has one incomer carrying all the fault current. On a board with several running sets, each set’s breaker carries only its own share. The fault current here is a control. On a real board it is set by the sources running and by where the fault is. Each relay’s rule is worked only up to PSM 20. Beyond that, makers’ data take over.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 14 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Number of screens",
+    "value": 14,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that show an idea",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that ask you to try it",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Chart current range, low end, in A",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Chart current range, high end, in kA",
+    "value": 100,
+    "kind": "assumed"
+   },
+   {
+    "label": "Chart time range, low end, in s",
+    "value": 0.01,
+    "kind": "assumed"
+   },
+   {
+    "label": "Chart time range, high end, in s",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Handle size, in pixels",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Fault current range, low end, in A",
+    "value": 200,
+    "kind": "assumed"
+   },
+   {
+    "label": "Most the example section board can see, in kA",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Feeder relay start current, in A",
+    "value": 500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Feeder relay TMS",
+    "value": 0.15,
+    "kind": "assumed"
+   },
+   {
+    "label": "Incomer relay start current, in A",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Incomer TMS, opening",
+    "value": 0.22,
+    "kind": "control"
+   },
+   {
+    "label": "Incomer TMS range, low end",
+    "value": 0.05,
+    "kind": "assumed"
+   },
+   {
+    "label": "Incomer TMS range, high end",
+    "value": 0.3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Incomer TMS step",
+    "value": 0.01,
+    "kind": "assumed"
+   },
+   {
+    "label": "Standard inverse k",
+    "value": 0.14,
+    "kind": "constant"
+   },
+   {
+    "label": "Standard inverse exponent",
+    "value": 0.02,
+    "kind": "constant"
+   },
+   {
+    "label": "Highest PSM drawn",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "MCCB rating, opening, in A",
+    "value": 160,
+    "kind": "control"
+   },
+   {
+    "label": "Larger MCCB rating, in A",
+    "value": 250,
+    "kind": "assumed"
+   },
+   {
+    "label": "MCCB sketch thermal constant, in s",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "MCCB band top edge, times the lower edge",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "MCCB magnetic band starts, times rating",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "MCCB magnetic band ends, times rating",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "MCCB magnetic lower edge, in s",
+    "value": 0.01,
+    "kind": "assumed"
+   },
+   {
+    "label": "MCCB magnetic top edge, in s",
+    "value": 0.02,
+    "kind": "assumed"
+   },
+   {
+    "label": "Margin, opening, in s",
+    "value": 0.3,
+    "kind": "control"
+   },
+   {
+    "label": "Margin range, low end, in s",
+    "value": 0.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Margin range, high end, in s",
+    "value": 0.4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Margin step, in s",
+    "value": 0.05,
+    "kind": "assumed"
+   },
+   {
+    "label": "Typical margin, low end, in s",
+    "value": 0.2,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Typical margin, high end, in s",
+    "value": 0.4,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Minor fuse rating, in A",
+    "value": 125,
+    "kind": "assumed"
+   },
+   {
+    "label": "Major fuse rating, opening, in A",
+    "value": 200,
+    "kind": "control"
+   },
+   {
+    "label": "Smaller major fuse choice, in A",
+    "value": 160,
+    "kind": "assumed"
+   },
+   {
+    "label": "Larger major fuse choice, in A",
+    "value": 250,
+    "kind": "assumed"
+   },
+   {
+    "label": "Sketch: total I²t, times pre-arcing I²t",
+    "value": 2.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Major bar at 160 A, (160 ÷ 125)²",
+    "value": 1.64,
+    "kind": "computed"
+   },
+   {
+    "label": "Major bar at 200 A, (200 ÷ 125)²",
+    "value": 2.56,
+    "kind": "computed"
+   },
+   {
+    "label": "Major bar at 250 A, (250 ÷ 125)²",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Ratio of ratings, 160 ÷ 125",
+    "value": 1.28,
+    "kind": "computed"
+   },
+   {
+    "label": "Ratio of ratings, 200 ÷ 125",
+    "value": 1.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Ratio of ratings, 250 ÷ 125",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Major fuse minimum, in % of the minor",
+    "value": 160,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Fuse rating ratio that grades well, above",
+    "value": 2,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Halfway between 100 A and 1000 A, √(100 × 1000), in A",
+    "value": 316,
+    "kind": "computed"
+   },
+   {
+    "label": "Square root of 10",
+    "value": 3.16,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 1 slip: read as linear, in A",
+    "value": 550,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 1 slip: 500 A, share of the way across, in %",
+    "value": 70,
+    "kind": "computed"
+   },
+   {
+    "label": "Example fault for grading low, in kA",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Feeder relay at 2 kA, PSM 4, in s",
+    "value": 0.75,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer at 2 kA, TMS 0.22, in s",
+    "value": 2.21,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3 fault, in kA",
+    "value": 1.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Feeder relay at 1.5 kA, in s",
+    "value": 0.95,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer at 1.5 kA, TMS 0.22, in s",
+    "value": 3.78,
+    "kind": "computed"
+   },
+   {
+    "label": "Feeder relay at 10 kA, PSM 20, in s",
+    "value": 0.34,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer at 10 kA, TMS 0.22, in s",
+    "value": 0.65,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap at 10 kA, TMS 0.22, in s",
+    "value": 0.31,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap at 2 kA, TMS 0.22, in s",
+    "value": 1.46,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 4 margin setting, in s",
+    "value": 0.35,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 5 incomer TMS",
+    "value": 0.15,
+    "kind": "assumed"
+   },
+   {
+    "label": "Gap at 10 kA, TMS 0.15, in s",
+    "value": 0.11,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer TMS graded at 2 kA, rounded down",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer at 2 kA, TMS 0.10, in s",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap at 2 kA, TMS 0.10, in s",
+    "value": 0.26,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer TMS graded at 2 kA",
+    "value": 0.11,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer needs at 2 kA, 0.75 + 0.3, in s",
+    "value": 1.05,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer at 2 kA, TMS 0.11, in s",
+    "value": 1.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap at 2 kA, TMS 0.11, in s",
+    "value": 0.36,
+    "kind": "computed"
+   },
+   {
+    "label": "Curves cross, TMS 0.11, near, in kA",
+    "value": 7,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer PSM at 10 kA, 10 000 ÷ 1000",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "10^0.02",
+    "value": 1.0471,
+    "kind": "computed"
+   },
+   {
+    "label": "10^0.02 − 1",
+    "value": 0.0471,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer at 10 kA, TMS 0.11, in s",
+    "value": 0.33,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 slip: PSM 20 used, in s",
+    "value": 0.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer at 10 kA, TMS 1, in s",
+    "value": 2.97,
+    "kind": "computed"
+   },
+   {
+    "label": "Incomer needs at 10 kA, 0.34 + 0.3, in s",
+    "value": 0.64,
+    "kind": "computed"
+   },
+   {
+    "label": "TMS needed, 0.64 ÷ 2.97",
+    "value": 0.215,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 9 slip: TMS 0.21 gap, in s",
+    "value": 0.28,
+    "kind": "computed"
+   },
+   {
+    "label": "Smallest major fuse, 125 × 1.6, in A",
+    "value": 200,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 slip: 125 + 160, in A",
+    "value": 285,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 slip: twice 125, in A",
+    "value": 250,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 slip: 125 ÷ 1.6, in A",
+    "value": 78,
+    "kind": "computed"
+   },
+   {
+    "label": "Gap from 160 A MCCB at 10 kA, 0.34 − 0.02, in s",
+    "value": 0.32,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 12 and 13 low fault, in kA",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Feeder relay at 1 kA, PSM 2, in s",
+    "value": 1.5,
+    "kind": "computed"
+   },
+   {
+    "label": "250 A MCCB band at 1 kA, lower edge, in s",
+    "value": 1.33,
+    "kind": "computed"
+   },
+   {
+    "label": "250 A MCCB band at 1 kA, top edge, in s",
+    "value": 2.67,
+    "kind": "computed"
+   },
+   {
+    "label": "Published worked example: lower fault, in kA",
+    "value": 10,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Published worked example: gap at 10 kA, in s",
+    "value": 0.2,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Published worked example: higher fault, in kA",
+    "value": 20,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Published worked example: gap at 20 kA, in s",
+    "value": 0.06,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Phone width, in pixels",
+    "value": 360,
+    "kind": "assumed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Discrimination is something you set. Every device between a fault and its source carries fault current at the same moment. So each is set to wait a different time, and the one nearest the fault must run out first. Setting devices in steps like this, from the load back towards the source, is called [[grading]]. A ship’s protection is set to isolate a fault at the lowest level possible, without a blackout.[^5] Take a split-bus ship with a fault in its port propulsion motor. Only the breaker immediately upstream of the motor should trip.[^6] With settings that are not coordinated, two feeder breakers and the generator breaker upstream can trip instead. The port section loses power.[^7]\n\nDraw every device’s curve on one log-log chart. Follow a fault current up the page. The first curve it meets belongs to the first device to trip. The time from the nearest device’s curve up to the next one is the gap, the [[coordination time interval]].[^8] It must be at least a margin, typically 0.2 to 0.4 s.[^1] And it must hold at every current the fault can reach. Take an example feeder relay: standard inverse, starting at 500 A, TMS 0.15. The incomer behind it starts at 1000 A. Grade them at 2 kA. The feeder relay waits 0.75 s, so the incomer needs at least 1.05 s. TMS 0.11 gives 1.10 s, a gap of 0.36 s. Now raise the fault to 10 kA. The feeder relay waits 0.34 s. The incomer waits 0.11 × 0.14 ÷ (10^0.02 − 1) = 0.33 s. It is now the quicker of the two. The curves cross near 7 kA, and above that half A goes dark.\n\nWhy does the gap shrink at the top? The incomer’s curve has the same shape as the feeder relay’s. It is slid right by its higher start current and up by its TMS. Low down, both curves are steep, so the slide right lifts the incomer’s time a long way. High up, both curves flatten, so the slide right adds little and the TMS does most of the work. That is why the gap between two such curves is smallest at the maximum fault current.[^1] In one worked example, the gap was 0.2 s at 10 kA but only 0.06 s at 20 kA.[^4] So grade at the maximum. TMS 0.22 gives the incomer 0.65 s at 10 kA, a gap of 0.31 s. At 2 kA the gap is then 1.46 s.\n\nThe top is the worst case for curves of one shape. Devices of different shapes can meet lower down. A 250 A MCCB’s thermal band rises into the feeder relay’s curve near 1 kA, even though the gap at 10 kA is 0.32 s. So breakers and fuses are drawn as bands, not lines.[^9] And the gap is checked across the whole range. Fuses grade by heat. The major fuse must not start to melt while the minor one clears. In practice it needs at least 160% of the minor fuse’s rating.[^2] A ratio above two generally grades well.[^3] This picture is simplified. It draws the relays as lines and sketches the MCCB’s band and the fuses’ heat.\n\n**Grade each device so the one nearest a fault opens first with at least the margin to spare, and check that gap at every current from overload to the maximum fault.**"
+ },
+ "analogy": {
+  "text": "Think of a B6 MCB on a lighting circuit, fed from a B32 MCB on a sub-main. On a modest overload, the 6 A trips while the 32 A barely notices. On a big short, both are past their magnetic trips. Both open with no deliberate delay, so either may go, or both. Room to spare low down, little or none at the top: the same pattern as the two relays.",
+  "breaks": "An MCB’s magnetic trip has no delay you can set. So the fix is a different device. A relay’s TMS lets you add the time the top of the range needs."
+ },
+ "practice": {
+  "text": "- Safety first: settings come from the board’s protection study. Change one only with authority, record it, and prove it afterwards.\n- List every device on the path from each load back to its source.\n- Draw their curves on one log-log chart. Draw breakers and fuses as bands.\n- Grade from the load towards the source. Each device should start at a higher current, and wait longer, than the one below it.\n- Set each relay against its downstream neighbour at the maximum fault current that neighbour can see. Leave at least the margin.\n- Then check the low end, where devices of different shapes meet.\n- On an earthed board, grade the earth-fault settings too.\n- Between fuses, keep the major at least 160% of the minor, and above twice where you can.\n\n**Rules of thumb:** Two curves of one shape are closest at the top of the range. Grade there, then check the bottom. On a log axis, equal steps are equal ratios. Halfway between 100 A and 1000 A is 316 A, not 550 A.\n\n**Worked example:** A feeder relay, standard inverse, starts at 500 A with TMS 0.15. At 10 kA its PSM is 20. It waits 0.15 × 0.14 ÷ (20^0.02 − 1) = 0.34 s. The incomer starts at 1000 A, so its PSM is 10. It needs at least 0.34 + 0.3 = 0.64 s. At TMS 1 it would wait 2.97 s. So TMS = 0.64 ÷ 2.97 = 0.215, rounded up to 0.22. It waits 0.65 s, a gap of 0.31 s. At 2 kA the gap is 1.46 s.\n\n**Common mistakes**\n- Grading at one current. Graded at 2 kA, the example incomer crossed below the feeder relay near 7 kA.\n- Taking curves that do not cross as discriminating. A gap below the margin is not enough.\n- Reading a log axis as if it were linear.\n- Drawing breakers and fuses as lines. A line hides an overlap.[^9]\n- Forgetting the earth-fault settings. A badly graded one can trip the main breaker before the feeder’s.[^10]"
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "SEL APPLICATION GUIDE",
+   "url": "https://selinc.com/api/download/103018?lang=en-us",
+   "quote": "This is the condition for which both curves have the minimum separation, corresponding to a typical coordination interval between 0.2 and 0.4 seconds."
+  },
+  {
+   "n": 2,
+   "title": "PROTECTION & AUTOMATION",
+   "url": "https://www.gevernova.com/electrification/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf",
+   "quote": "Typically, the major fuse must have a rating of at least 160% of the minor fuse for discrimination to be obtained."
+  },
+  {
+   "n": 3,
+   "title": "PROTECTION & AUTOMATION",
+   "url": "https://www.gevernova.com/electrification/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf",
+   "quote": "It has been established by tests that satisfactory grading between the two fuses will generally be achieved if the current rating ratio between them is greater than two."
+  },
+  {
+   "n": 4,
+   "title": "Slide 1",
+   "url": "https://r5.ieee.org/houston/wp-content/uploads/sites/32/2016/01/2015-11-03-Overcurrent-Coordination-Industrial-Applications.pdf",
+   "quote": "For a fault current of 10 kA the CTI is 0.2 s. For a fault current of 20 kA the CTI is 0.06 s."
+  },
+  {
+   "n": 5,
+   "title": "BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY",
+   "url": "https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf",
+   "quote": "The design and settings of circuit breakers and protective relays are specified to isolate any faults to the lowest level possible without causing a full blackout."
+  },
+  {
+   "n": 6,
+   "title": "BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY",
+   "url": "https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf",
+   "quote": "A fault is present within the port propulsion motor. The circuit breaker immediately upstream of the faulty motor should trip to isolate the faulty section of the system."
+  },
+  {
+   "n": 7,
+   "title": "BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY",
+   "url": "https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf",
+   "quote": "the two feeder breakers and the generator breaker upstream of the faulty motor trip instead, causing a loss of power to the port section of the ship."
+  },
+  {
+   "n": 8,
+   "title": "Making sense of time-current curves - Plant Engineering",
+   "url": "https://www.plantengineering.com/making-sense-of-time-current-curves/",
+   "quote": "The time difference between the rightmost edge of the first curve and the leftmost edge of the second curve is called the Coordination Time Interval (CTI)."
+  },
+  {
+   "n": 9,
+   "title": "Making sense of time-current curves - Plant Engineering",
+   "url": "https://www.plantengineering.com/making-sense-of-time-current-curves/",
+   "quote": "TCCs for fuses and circuit breakers are properly displayed as a band — not a single line."
+  },
+  {
+   "n": 10,
+   "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+   "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+   "quote": "A poorly coordinated G function can trip the main before the feeder device."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

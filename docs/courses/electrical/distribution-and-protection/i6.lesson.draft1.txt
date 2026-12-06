@@ -1,0 +1,245 @@
+{
+ "iid": "i6",
+ "title": "Coupling and breaking connections",
+ "format": "steps",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the interlock refusing a close and naming its rule, when you tap a breaker that would join two live sources unsynchronised or put shore onto a live board.",
+  "title": "The interlocked board",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Fourteen small screens share one picture, with Back and Continue. Six show an idea and eight ask you to try it. No marks and no timers.\n\nThe picture. A sketch single-line of lesson 1’s example main switchboard, 440 V and 60 Hz. Every value on it is an example. Busbar half A sits on the left and half B on the right, joined by bus-tie Q5. Sets G1 and G3 feed half A through Q1 and Q3. Set G2 feeds half B through Q2. Shore breaker Q4 feeds half A from the shore panel. Half A feeds pump 1. Half B feeds pump 2, the accommodation fans and, through interconnector breaker Q23, the emergency board with its emergency lighting. The pumps are four-pole motors and the fans six-pole. Each motor icon has a turning arrow, with its speed beside it. Each load has a lamp, lit when it has supply. Every set is running. Each screen sets which breakers are closed. At phone width the sheet is drawn tall: the sources in a row at the top, then the two halves, then the loads. Each breaker is a tap target about 40 px across, and every label stays readable at 360 px.\n\nLive and dead. A line is live when closed breakers join it to a running set or to shore. Live lines are bold ink and dead ones pale.\n\nThe interlock. Tap a closed breaker to open it. Opening is always allowed. Tap an open breaker to close it, and the interlock looks at what is live on each side.\n- Live to dead: a plain close. The breaker closes at once, and the dead side goes live.\n- Live to live, on a set’s breaker or on Q5: refused, with the words “Live to live: synchronise first.” A Synchronise button appears beside that breaker.\n- Q4 while any set’s breaker is closed: refused, with “Shore goes only onto a dead board, with every set’s breaker open.”\n- A set’s breaker while Q4 is closed: refused, with “Shore is on: no set’s breaker may close.”\nA refused breaker flashes red once. Its rule shows in red under the sheet until the next tap.\n\nSynchronising. G2 runs 0.1 Hz faster than G1 and G3, an example. So the two sides of a live-to-live breaker drift in and out of step, one turn every 10 s. A synchroscope dial appears beside that breaker, with the angle between the two sides. Synchronise stands in for an automatic synchroniser. It trims the incoming set until the pointer slows and sits within 10° of twelve o’clock, then closes the breaker. That 10° is this example check-sync relay’s window. On Q5 the dial compares the two halves, and Synchronise trims G2.\n\nThe shore panel, under the sheet. Two voltmeters and two frequency meters, one pair marked Board and one marked Shore. A dead board’s meters read zero. Shore reads 440 V. A Shore frequency choice, 60 Hz or 50 Hz, opens on 60 Hz. A Shore phases choice, Correct order or Two swapped, opens on Correct order. A Phase sequence test button lights the CORRECT lamp in ink, or the WRONG lamp in red. The two choices and the button wrap onto two rows at 360 px, with no word split.\n\nWhat the supply does to the motors. Each motor’s synchronous speed is ns = 120 f ÷ p, with f the supply frequency in Hz and p its number of poles. At 60 Hz the pumps read 1800 rev/min and the fans 1200 rev/min. On 50 Hz shore they read 1500 and 1000 rev/min, and their arrows turn visibly slower. On shore with two phases swapped, every motor’s arrow turns the other way, in red, with the word “backwards”.\n\nThe readouts, three tiles that wrap on a phone, no word split: Half A and Half B, each “Dead” or “Live from” its sources, such as “G1, G3” or “shore”; and Angle across the breaker, in degrees, while a dial is up. Under Q5’s dial, the volts across one pole of open Q5: 2 × 254 × sin(angle ÷ 2). Here 254 V is each phase’s voltage, 440 ÷ √3. In step it reads zero. At 180° it reads 508 V.\n\nScreen 1, try it. Q1 closed and half A live, G3 running with Q3 open, all else open. “G3 is running, and its breaker Q3 is open. G1 already feeds half A. Before Q3 closes, what must match?” Three choices, in this order: “Voltage, frequency, phase sequence and phase angle”; “Only the voltage: that is all a breaker sees”; “Nothing: the interlock takes care of it”. Right, the first. Hint for the second: “Two waves at one voltage can still be out of step.” Hint for the third: “The interlock refuses a bad close. It cannot make one good.” Why: “Two live sources may join only when their waves match and are in step at the instant the breaker closes.[^2] That is synchronising.” Read: the question. Still: as above.\n\nScreen 2, show. Every breaker open, the board dead, Q1 to tap. The words: “Every close joins two sides. Ask what is live on each. Live to dead is a plain close. The dead side has no wave of its own to match. Live to live needs synchronising, because both waves must be in step as the breaker closes. The [[interlock]] is that rule built into the wiring. It refuses any close that breaks the rule, and names it. Tap Q1 now. Half A is dead, so Q1 closes at once.” Read: “With half A dead, Q1 closes at once, and G1 makes half A live.” Still: Q1 closed, half A live.\n\nScreen 3, try it. Q1 closed, half A live, half B dead, Q5 open. “G1 feeds half A. Half B is dead, and bus-tie Q5 is open. You tap Q5. What does the interlock do?” Three choices, in this order: “Closes it: half B is dead, so this is a plain close”; “Refuses until the two halves are synchronised”; “Refuses: a bus-tie only closes with the board dead”. Right, the first. Hint for the second: “Synchronise with what? Half B has no wave of its own.” Hint for the third: “Only one side is live. Closing onto a dead side is allowed.” Why: “Q5 joins live half A to dead half B. Nothing on half B has a wave to match, so it closes. Half B’s loads land on G1 at once, so check G1 can carry them.” Read: the question. Still: Q5 closed, both halves live from G1.\n\nScreen 4, show. Q1 and Q2 closed, both halves live, Q5 open, the dial up on Q5, Synchronise to tap. The words: “Now both halves are live, from different sets. No two engines run at exactly the same speed. So the halves drift in and out of step. Closing Q5 now joins live to live. Its [[check-sync relay]] lets it close only while the halves are nearly in step. Out of step, the close drives a violent surge of current and torque. That can damage the sets, their couplings and their engines.[^4] Tap Synchronise to trim G2 until the pointer settles.” Read: “The pointer creeps round once every 10 s. Q5 closes only once G2 is trimmed and the pointer sits near twelve o’clock.” Still: the pointer at twelve o’clock, Q5 closed.\n\nScreen 5, try it, typed. As screen 4, the pointer held at six o’clock, the angle at 180°, the pole volts as ?. “Each half is 440 V line to line, so 254 V on each phase. The halves are 180° apart. What voltage sits across one pole of open Q5?” A field in V. Answer 508 V. Slips: 0, “That is the in-step case. At 180° nothing cancels.”; 254, “That is one side alone. At 180° the two sides add.”; 440, “That is the line voltage. Here a phase faces its own twin, reversed.” Hint when wrong: “At 180° each phase is the exact opposite of its twin.” Why: “The two phase voltages point opposite ways. Across the pole they add: 254 + 254 = 508 V. Closing then would drive a current far beyond any load.” Read: the question. Still: as above, the pole volts showing 508 V.\n\nScreen 6, show. Q1 and Q2 closed, Q4 to tap, the shore panel showing 440 V and 60 Hz. The words: “Shore is a source the sets are never in step with. Where the change to shore goes through a blackout, shore may only be connected to a dead switchboard.[^7] On this board, Q4 cannot close while any set’s breaker is closed. And no set’s breaker can close while Q4 is closed. So shore never runs in parallel with a set.[^12] Tap Q4 with the sets on. The interlock refuses it, and names the rule.” Read: “With G1 and G2 on the board, Q4 is refused. Shore goes only onto a dead board, with every set’s breaker open.” Still: Q4 refused, the rule in red.\n\nScreen 7, try it. Q2 closed, half B live, half A dead, Q5 open. “G2 feeds half B. Half A is dead, and Q5 is open. You tap Q4 to put shore on half A. What does the interlock do?” Three choices, in this order: “Refuses: a set’s breaker is still closed”; “Closes it: half A is dead”; “Closes it once shore is synchronised to G2”. Right, the first. Hint for the second: “Half A is dead, but the board is not. Look at Q2.” Hint for the third: “This board never runs shore in parallel with a set, even in step.” Why: “Q2 is closed. With Q4 closed too, one tap on Q5 would join shore and G2 out of step. So Q4 stays locked while any set’s breaker is closed.” Read: the question. Still: Q4 refused, the rule in red.\n\nScreen 8, show. Every breaker open, the board dead, Q5 closed, the shore panel and its test button to try. The words: “Before Q4 closes, check what shore is sending. The panel has a voltmeter and a frequency meter for the board, and a pair for shore. Shore should match the voltage and frequency the board’s loads are built for. Then press Phase sequence test. CORRECT lights when the three phases arrive in the ship’s order. WRONG means two are swapped. Then the shore supply is isolated, two phases are changed over, and it is tested again.” Read: “With the board dead, its meters read zero. Shore reads 440 V and 60 Hz, and the test lights CORRECT.” Still: as above, CORRECT lit.\n\nScreen 9, try it. Every set’s breaker open, Q5 closed, Shore phases on Two swapped, WRONG lit, Q4 about to close. “The test lights WRONG, but shore reads 440 V and 60 Hz. Q4 is closed anyway, with Q5 closed. What do pumps 1 and 2 do?” Three choices, in this order: “Run backwards”; “Run normally: the voltage and frequency are right”; “Stop: the swapped phases cancel”. Right, the first. Hint for the second: “Volts and hertz are right. The order is not.” Hint for the third: “Each phase still brings its full voltage.” Why: “A three-phase motor turns the way its field rotates. The order of the phases sets that way. Swap two, and every motor on the board runs backwards.” Read: the question. Still: Q4 closed, both pumps backwards in red.\n\nScreen 10, show. On shore with the correct order, Q4 and Q5 closed, the Shore frequency choice to try, opening on 50 Hz. The words: “Now shore sends 50 Hz to this 60 Hz board. A motor’s synchronous speed follows frequency: ns = 120 f ÷ p, where p is its number of poles. So every motor slows to 50 ÷ 60, five sixths of its speed. The four-pole pumps drop from 1800 to 1500 rev/min. Pumps move less water, and fans move less air.” Read: “On 50 Hz shore the pumps turn at 1500 rev/min, not 1800, and the fans at 1000, not 1200.” Still: 50 Hz.\n\nScreen 11, try it, typed. As screen 10, the fans’ speed as ?. “The accommodation fans have six-pole motors. On the 60 Hz board they turn at 1200 rev/min, synchronous. What is their synchronous speed on 50 Hz shore?” A field in rev/min. Answer 1000 rev/min. Slips: 1440, “That multiplies by 60 ÷ 50. Lower frequency means lower speed.”; 1200, “Speed follows frequency, not voltage.”; 1500, “That is a four-pole motor at 50 Hz. These have six poles.” Hint when wrong: “Use ns = 120 f ÷ p with the shore frequency.” Why: “ns = 120 × 50 ÷ 6 = 1000 rev/min. That is also 1200 × 50 ÷ 60.” Read: the question. Still: as above, the fans at 1000 rev/min.\n\nScreen 12, show. On shore, Q4 and Q5 closed, Q1 and Q3 open, every breaker to tap. The words: “Leaving shore uses the same rule. Open Q4, and the board goes dead for a moment. Close Q1 onto dead half A: a plain close. Half A is live now, so G3 must synchronise. The interlock must hold even when part of it fails, such as the circuit that senses the blackout.[^9] Some shore connections avoid the blackout with a short parallel run. That needs automatic synchronising and automatic load transfer.[^10]” Read: “Opening Q4 blacks out the board. Q1 then closes as a plain close, and Q3 waits for synchronising.” Still: Q4 open, Q1 closed, Q3 refused.\n\nScreen 13, try it, the first of two mixed puzzles. On shore, Q4 and Q5 closed, G1 and G3 running with Q1 and Q3 open. “You are on shore. G1 and G3 are running. Which order gets the board back onto the sets?” Three choices, in this order: “Open Q4, close Q1 as a plain close, then synchronise G3 and close Q3”; “Synchronise G1 to shore, close Q1, then open Q4”; “Open Q4, then close Q1 and Q3 both as plain closes”. Right, the first. Hint for the second: “No set’s breaker may close while Q4 is closed.” Hint for the third: “Once Q1 closes, half A is live. What does Q3 join then?” Why: “Q4 must open first. Q1 then closes onto a dead board. That makes half A live, so Q3 joins live to live and must synchronise.” Read: the question. Still: Q1 and Q3 closed, both halves live from G1 and G3.\n\nScreen 14, try it, the last mixed puzzle. On shore, Q4 and Q5 closed, Q23 open, the emergency board dead. “You are on shore, with Q4 and Q5 closed. The emergency board is dead, and its interconnector breaker Q23 is open. You tap Q23. What does the interlock do?” Three choices, in this order: “Closes it: live to dead is a plain close”; “Refuses: shore may only feed the main board”; “Refuses until the two are synchronised”. Right, the first. Hint for the second: “Shore is barred only from meeting another source.” Hint for the third: “Synchronise with what? The emergency board is dead.” Why: “Half B is live from shore, and the emergency board is dead. Nothing there has a wave to match, so Q23 closes. Lesson 7 shows what feeds that board when the main supply fails.” Read: the question. Still: Q23 closed, the emergency lighting lit.",
+  "ignores": "The board is a sketch: three sets, one shore breaker on half A, a bus-tie and the emergency feeder. The emergency board’s own generator is left out until lesson 7. Synchronise stands in for an automatic synchroniser, and the 10° window is an example setting. Real check-sync relays also compare voltage and frequency. The shore rules shown were written for high-voltage shore connections. This 440 V board uses them for the principle. The speeds are synchronous speeds. A real induction motor runs a little slower, by its slip. A 60 Hz motor on 50 Hz at full voltage also carries more flux, by six fifths, so it takes more magnetising current. The picture lets you close shore on the wrong order so that you can see what it does.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 14 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Number of screens",
+    "value": 14,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that show an idea",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that ask you to try it",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example board line voltage, in V",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example board frequency, in Hz",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Tap target size, in pixels",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Phone width, in pixels",
+    "value": 360,
+    "kind": "assumed"
+   },
+   {
+    "label": "G2 runs faster than G1 and G3 by, in Hz",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "One turn of the synchroscope, 1 ÷ 0.1, in s",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Example check-sync window, in degrees",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shore voltage, in V",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shore frequency, opening, in Hz",
+    "value": 60,
+    "kind": "control"
+   },
+   {
+    "label": "Shore frequency, other choice, in Hz",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Synchronous speed rule constant, ns = 120 f ÷ p",
+    "value": 120,
+    "kind": "constant"
+   },
+   {
+    "label": "Pump motor poles",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Fan motor poles",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Pump speed at 60 Hz, 120 × 60 ÷ 4, in rev/min",
+    "value": 1800,
+    "kind": "computed"
+   },
+   {
+    "label": "Pump speed at 50 Hz, 120 × 50 ÷ 4, in rev/min",
+    "value": 1500,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan speed at 60 Hz, 120 × 60 ÷ 6, in rev/min",
+    "value": 1200,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan speed at 50 Hz, 120 × 50 ÷ 6, in rev/min",
+    "value": 1000,
+    "kind": "computed"
+   },
+   {
+    "label": "Phase voltage, 440 ÷ √3, in V",
+    "value": 254,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 angle between the halves, in degrees",
+    "value": 180,
+    "kind": "assumed"
+   },
+   {
+    "label": "Pole volts at 180°, 2 × 254, in V",
+    "value": 508,
+    "kind": "computed"
+   },
+   {
+    "label": "Pole volts in step, in V",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 slip: one side alone, in V",
+    "value": 254,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 slip: the line voltage, in V",
+    "value": 440,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 slip: 1200 × 60 ÷ 50, in rev/min",
+    "value": 1440,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 slip: four-pole speed at 50 Hz, in rev/min",
+    "value": 1500,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 slip: speed left unchanged, in rev/min",
+    "value": 1200,
+    "kind": "computed"
+   },
+   {
+    "label": "Flux rise on 50 Hz at full voltage, 60 ÷ 50",
+    "value": 1.2,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Coupling and breaking connections comes down to one rule. Before any close, ask what is live on each side. Live to dead is a plain close, because the dead side has no wave of its own to match. Live to live needs synchronising: the two waves must be in step at the instant the breaker closes.[^2] Out of step, the close drives a violent surge of current and torque through the sets.[^4] The [[interlock]] is that rule built into the wiring. It refuses any close that would break it.\n\nThe bus-tie shows both cases. With half B dead, closing Q5 is a plain close. Half B’s loads then land on the running sets at once, so check those sets can carry them. With both halves live from different sets, closing Q5 joins live to live. Its [[check-sync relay]] lets it close only while the halves are nearly in step. Out of step, the gap is large. Each half is 440 V line to line, so 254 V on each phase. At 180° apart a phase faces its twin reversed, so 254 + 254 = 508 V sits across each open pole. Closing the tie also puts every set in parallel. A fault then draws from all of them, as in lesson 3. That is why breakers are rated for every set that can run in parallel.[^21] The grading from lesson 5 must hold at that higher current too.\n\nShore is a source the sets are never in step with. Where the change to shore goes through a blackout, shore may only be connected to a dead switchboard.[^7] Shore and the ship’s own power must not be switched on together onto a dead board either.[^8] On this example board, Q4 cannot close while any set’s breaker is closed. No set’s breaker can close while Q4 is closed. So shore never runs in parallel with a set.[^12] The interlock must hold even when part of it fails.[^9] Some shore connections avoid the blackout with a short parallel run. That needs automatic synchronising and automatic load transfer.[^10] Before Q4 closes, check shore’s voltage, frequency and phase sequence. Swap two phases and every motor runs backwards. A 50 Hz supply on a 60 Hz board slows every motor to five sixths of its speed. From ns = 120 f ÷ p, a four-pole pump drops from 1800 to 1500 rev/min. This board is a simplified sketch, with an automatic synchroniser behind one button.\n\n**Join live to live only by synchronising and live to dead with a plain close, and check shore’s voltage, frequency and phase sequence before it goes onto a dead board.**"
+ },
+ "analogy": {
+  "text": "Ashore, a standby generator for a house often feeds through a changeover switch. The switch connects the load to the mains or to the set, never both, and passes through off on the way. Going onto shore through a blackout works the same way. The board leaves its sets, goes dead for a moment, then takes shore.",
+  "breaks": "A simple changeover switch never joins two live sources at all. A ship’s board does, between its own sets, by synchronising. And its interlock ties separate breakers together through wiring, not inside one switch."
+ },
+ "practice": {
+  "text": "- Safety first: switch the board by its own operating procedure, with authority. Tell whoever is running the loads before a blackout transfer.\n- Before every close, name what is live on each side.\n- Live to dead: a plain close. First check that the running sets can carry the loads that will land on them.\n- Live to live: synchronise, or let the check-sync relay close it.\n- Closing the bus-tie puts every set in parallel. The breakers and the grading must be set for that fault current.\n- Going onto shore through a blackout: compare shore’s voltage and frequency with what the board needs. Press the phase sequence test. Open every set’s breaker. Close the shore breaker. Close the bus-tie to feed the other half.\n- WRONG lit: isolate the shore supply, change over two phases, and test again.\n- Leaving shore: start the sets. Open the shore breaker. Close one set’s breaker as a plain close. Synchronise the rest.\n\n**Rules of thumb:** If you cannot say what is live on both sides, do not close. Motor speed follows frequency, so 50 Hz on a 60 Hz board gives five sixths of the speed.\n\n**Worked example:** Shore reads 440 V and 50 Hz. The board runs at 60 Hz. A four-pole pump’s synchronous speed falls from 120 × 60 ÷ 4 = 1800 rev/min to 120 × 50 ÷ 4 = 1500 rev/min. A six-pole fan falls from 1200 to 1000 rev/min. Every pump and fan delivers less.\n\n**Common mistakes**\n- Taking a dead half for a dead board. Shore stays locked out while any set’s breaker is closed.\n- Closing a second set as a plain close straight after the first. Once the first closes, the busbar is live.\n- Trusting the voltmeter alone. The right voltage can arrive in the wrong order.\n- Forgetting that closing the bus-tie raises the fault level."
+ },
+ "say": null,
+ "checks": [],
+ "sources": [
+  {
+   "n": 2,
+   "title": "Generators and switchgear · PWR-240 Lesson 3 · HSM University",
+   "url": "https://hsmuniversity.org/us/course/pwr-240-stationary-engineering-ii-electricity-controls-and-plant-management/lesson-3-generators-and-switchgear",
+   "quote": "The phase angle must be zero: the voltage waves must be in step at the instant the breaker closes."
+  },
+  {
+   "n": 4,
+   "title": "Generators and switchgear · PWR-240 Lesson 3 · HSM University",
+   "url": "https://hsmuniversity.org/us/course/pwr-240-stationary-engineering-ii-electricity-controls-and-plant-management/lesson-3-generators-and-switchgear",
+   "quote": "Closing out of phase produces a violent current surge and torque that can damage the generator, the coupling and the prime mover."
+  },
+  {
+   "n": 7,
+   "title": "No. Onshore Power Supply No. 182 182",
+   "url": "https://iims-media-library.s3.eu-west-2.amazonaws.com/wp-content/uploads/2025/02/03145947/Rec-182-New-Dec-2024.pdf",
+   "quote": "When load transfer is via blackout, interlocking means should be provided to ensure that the shore supply can only be connected to a dead switchboard."
+  },
+  {
+   "n": 8,
+   "title": "Microsoft Word - Guidelines on High Voltage Shore Connection Systems_Rev 01_July 2025_CLN version",
+   "url": "https://www.irclass.org/media/7893/guidelines-on-shore-connection-systems-on-ships_rev-01_july-2025.pdf",
+   "quote": "Interlocking means are to be provided so that shore power and on-board power are not switched on simultaneously onto a dead switchboard."
+  },
+  {
+   "n": 9,
+   "title": "No. Onshore Power Supply No. 182 182",
+   "url": "https://iims-media-library.s3.eu-west-2.amazonaws.com/wp-content/uploads/2025/02/03145947/Rec-182-New-Dec-2024.pdf",
+   "quote": "The interlocking system should be fault tolerant so that connection to a live switchboard is prevented when operating normally and also in the event of a fault, for example a fault in the blackout monitoring circuit."
+  },
+  {
+   "n": 10,
+   "title": "Microsoft Word - Guidelines on High Voltage Shore Connection Systems_Rev 01_July 2025_CLN version",
+   "url": "https://www.irclass.org/media/7893/guidelines-on-shore-connection-systems-on-ships_rev-01_july-2025.pdf",
+   "quote": "The shore power voltage is to be within the regulation range of the automatic voltage regulator of the on-board generator  Automatic means of synchronization are to be provided  Automatic means of load transfer are to be provided"
+  },
+  {
+   "n": 12,
+   "title": "Chief Engineer's Log",
+   "url": "https://chiefengineerlog.com/2022/09/09/what-you-need-to-know-about-shore-power-connection/",
+   "quote": "This arrangement prevents the shore supply being paralleled with any other supply."
+  },
+  {
+   "n": 21,
+   "title": "46 CFR Subpart 111.51—Calculation of Short-Circuit Currents and Coordination of Overcurrent Protective Devices",
+   "url": "https://www.ecfr.gov/current/title-46/part-111/subpart-111.51",
+   "quote": "From the aggregate contribution of all generators that can simultaneously operate in parallel; (2) From the largest probable motor load; and (3) With a three-phase fault on the load terminals of the protective device."
+  }
+ ],
+ "confidence": "simplified",
+ "contested": null
+}

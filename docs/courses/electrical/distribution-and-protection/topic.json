@@ -1,0 +1,171 @@
+{
+ "title": "Switchboards, distribution and protection",
+ "hook": "A short on one pump's feeder pulls current from every running generator connected to it, through each of their breakers too. So why should only the pump's own breaker open, and what makes sure it does?",
+ "oneBreath": "A ship's power runs from its generators through breakers onto a main switchboard split into two or more parts, then out along feeders to every load, with an emergency board and a battery behind it. When something shorts, every running source connected to it feeds the fault, so each breaker must be able to break that current, or be backed up by one that can, and the breakers are set so that the one nearest the fault clears it first. Running the board safely means knowing which connections may be made while live, and proving that the protection really works.",
+ "ideas": [
+  {
+   "id": "i1",
+   "title": "The switchboard as a system",
+   "oneLine": "Trace a split main switchboard on its single-line: which sources feed which half, which breakers carry a fault's current, and what each opening leaves running.",
+   "deps": [],
+   "kind": "structure"
+  },
+  {
+   "id": "i2",
+   "title": "Breaking the current: the arc, the chute and the fuse",
+   "oneLine": "An opening breaker's arc is cooled in its chute until it dies at a current zero; a current-limiting fuse kills a big fault sooner.",
+   "deps": [
+    "i1"
+   ],
+   "kind": "mechanism"
+  },
+  {
+   "id": "i3",
+   "title": "Fault level: every source feeds the fault",
+   "oneLine": "Total the fault current from every running generator and motor, and check each breaker can break it and close onto its first peak.",
+   "deps": [
+    "i1",
+    "i2"
+   ],
+   "kind": "quantity"
+  },
+  {
+   "id": "i4",
+   "title": "Settings: the trip unit and the relay",
+   "oneLine": "Set a breaker's built-in trip unit, or a relay working its breaker from outside, to choose how long it waits at each fault current.",
+   "deps": [
+    "i3"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "i5",
+   "title": "Discrimination: only the nearest device opens",
+   "oneLine": "Set devices in steps from load to source so that, at every fault current, the one nearest the fault opens with time to spare.",
+   "deps": [
+    "i2",
+    "i3",
+    "i4"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "i6",
+   "title": "Coupling and breaking connections",
+   "oneLine": "Switch the board by one rule: join live to live only by synchronising, and live to dead with a plain close, shore included.",
+   "deps": [
+    "i1",
+    "i3",
+    "i5"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "i7",
+   "title": "The emergency supply",
+   "oneLine": "When main power fails, the emergency board drops its feed from the main board, a battery bridges the gap, and the emergency generator takes over.",
+   "deps": [
+    "i1",
+    "i6"
+   ],
+   "kind": "process"
+  },
+  {
+   "id": "i8",
+   "title": "DC boards, and proving the protection works",
+   "oneLine": "Break DC by driving the arc's voltage above the supply's, then prove protection by feeding test current into the relay, or through the whole chain.",
+   "deps": [
+    "i2",
+    "i3",
+    "i4"
+   ],
+   "kind": "mechanism"
+  }
+ ],
+ "calibration": [
+  {
+   "id": "c1",
+   "iid": "i1",
+   "q": "A short on one feeder pulls the switchboard's voltage down for a moment before that feeder's breaker opens. Which loads feel the dip?",
+   "options": [
+    "Only the loads on that feeder, beyond the fault",
+    "Every load fed from that busbar",
+    "None, because the breaker acts before anything notices"
+   ],
+   "answer": 1,
+   "why": "Every load on a busbar shares its voltage. The fault's huge current through the sources pulls that voltage down for all of them until the breaker clears it. Thinking only the loads past the fault notice treats a short like an ordinary break in the line."
+  },
+  {
+   "id": "c2",
+   "iid": "i3",
+   "q": "A ship's generator is rated at 800 A. For the first few cycles of a dead short right at its breaker, roughly what current does it push?",
+   "options": [
+    "About 800 A, its rated current",
+    "About 1,600 A, twice its rating",
+    "Several thousand amps, many times its rating"
+   ],
+   "answer": 2,
+   "why": "In those first cycles only the machine's own small internal reactance holds the current back, so it is often several times rated, then dies down. A rating is what it can carry all day without overheating, not a limit on what a short can draw."
+  }
+ ],
+ "query": "Switchboards, distribution and protection",
+ "level": "some",
+ "mode": "read",
+ "intake": {
+  "questions": [
+   {
+    "id": "q1",
+    "q": "What do you want from this course?",
+    "options": [
+     "To understand switchboards, distribution and protection and how to work with them",
+     "A quick refresher of the methods",
+     "Exam practice"
+    ],
+    "multi": false,
+    "other": false
+   },
+   {
+    "id": "q2",
+    "q": "Where will you use it?",
+    "options": [
+     "On the job and in everyday life",
+     "For further study",
+     "Just curiosity"
+    ],
+    "multi": false,
+    "other": false
+   },
+   {
+    "id": "q3",
+    "q": "How do you like to learn?",
+    "options": [
+     "Hands-on, with the why explained in full",
+     "Rules and worked examples only",
+     "Lots of practice questions"
+    ],
+    "multi": false,
+    "other": false
+   }
+  ],
+  "answers": {
+   "q1": {
+    "picked": [
+     "To understand switchboards, distribution and protection and how to work with them"
+    ],
+    "other": null
+   },
+   "q2": {
+    "picked": [
+     "On the job and in everyday life"
+    ],
+    "other": null
+   },
+   "q3": {
+    "picked": [
+     "Hands-on, with the why explained in full"
+    ],
+    "other": null
+   }
+  }
+ }
+}

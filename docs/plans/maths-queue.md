@@ -110,3 +110,9 @@ batteries and drawings. The gaps, now on the Electrical shelf (settings in tools
 
 Left out on purpose: Instrumentation and control (Dan, 3 Nov: not wanted), Fault-finding (parked by Dan, 24 Oct),
 and power systems above 1000 V (the submarine plant is 440 V; HV Subsea Cable Testing covers HV testing).
+
+Progress:
+- 6 Dec: Motor starting, control and protection live (tid motor-starting-control-and-protection-ijwrm),
+  about 11.1M tokens. Switchboards, distribution and protection live (tid
+  switchboards-distribution-and-protection-zdu3q), about 11.0M tokens.
+- 6 Dec: pair 2 building (Circuit analysis, Digital circuits).

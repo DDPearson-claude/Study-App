@@ -1,0 +1,288 @@
+{
+  "ok": true,
+  "reachChecked": true,
+  "problems": [],
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "DC has no natural current zero, so a forced zero must be made by the breaker: on DC with 100 V of arcs the current never reaches zero, while on AC it reaches its natural zero 8.33 ms after the fault starts",
+        "ok": true,
+        "source": "https://assets.new.siemens.com/siemens/assets/api/uuid:cacbc29b-5d0d-4b12-9053-696eb0b43e74/Protections-for-Data-Centers-Powered-by-Direct-Current-Technical-Paper_original.pdf"
+      },
+      {
+        "label": "The interruption is successful only if Ua > U: with both poles at 120 V (240 V) the current reaches zero, at 110 V (220 V) and 100 V (200 V) it never does",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/4b22f4bae7e5424d9bf87039c3c1d0ba/9AKK108470A2501_Technical%20Application%20Paper_Protection%20Devices%20for%20Direct%20Current%20Applications.pdf"
+      },
+      {
+        "label": "After a second earth fault the breaker can have to interrupt the full voltage on a single polarity, with too little arc voltage: at 150 V per pole both poles clear it, but one pole alone levels off at 1.4 kA",
+        "ok": true,
+        "source": "https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf"
+      },
+      {
+        "label": "Secondary injection tests the relay; primary injection tests the relay and the CT circuit that feeds it: secondary marks only the relay tested, primary marks the CT, its wiring, the relay and the breaker trip",
+        "ok": true,
+        "source": "https://megavar.com.au/technical-insights/protection-relay-testing-guide"
+      },
+      {
+        "label": "A secondary test tells you nothing about the CT and the connections between the CT and the relay: with a wrong CT ratio or a CT wired backwards, secondary still passes",
+        "ok": true,
+        "source": "https://www.megger.com/en-gb/et-online/december-2019/Protection-testing-the-primary-way"
+      },
+      {
+        "label": "Primary injection also tests the CT ratios and polarity: it flags the wrong CT ratio as Slow, at 5 A and 5.01 s, and the backwards CT as Polarity reversed",
+        "ok": true,
+        "source": "https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf"
+      },
+      {
+        "label": "Standard Inverse uses k = 0.14 and α = 0.02: 10 A on a 2.5 A plug trips in 2.49 s at TMS 0.5, and in 4.98 s at TMS 1, which both tests find",
+        "ok": true,
+        "source": "https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants"
+      },
+      {
+        "label": "Worked by hand: 2400 A (slips 4400, 2000); 400 A and 7.2 ms; 110 V per pole (slips 220, 100) and 9.6 ms at 115 V; 750 A per ms, 4.4 ms and 8.8 ms; 375 A per ms (slips 750, 125); 3.2 ms and 1.4 kA; 800 A (slips 0, 2800); 500 A (slips 0, 5500); 2.49 s (slips 4.98, 5.01)",
+        "ok": true
+      },
+      {
+        "label": "Each puzzle opens unanswered and gives nothing away: screens 2, 4, 10 and 15 hide the current after parting, screen 6 shows ? for the arc voltage with its slider held back, screen 8 ? for the fall rate, screen 12 ? for the trip time",
+        "ok": true
+      },
+      {
+        "label": "An AC break waits at most half a cycle, whatever the arc voltage: at 0, 50 and 300 V per pole the current reaches zero by 8.33 ms",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "pole",
+      "tau",
+      "supply",
+      "ef",
+      "test",
+      "fault"
+    ],
+    "readouts": [
+      "ua",
+      "fall",
+      "zero",
+      "irelay",
+      "ttrip",
+      "result"
+    ],
+    "outputs": [
+      "ua",
+      "fall",
+      "zero",
+      "irelay",
+      "ttrip",
+      "result"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 15,
+        "step": 1,
+        "steps": [
+          "No current zero",
+          "After the contacts part",
+          "Round the loop",
+          "Where it levels off",
+          "Beating the battery",
+          "Volts per pole",
+          "The pace",
+          "How fast it falls",
+          "A second earth fault",
+          "One pole",
+          "Proving the chain",
+          "Secondary trip time",
+          "A wrong CT",
+          "Which test finds it",
+          "Mixed: a 110 V board",
+          "Mixed: an AC rating"
+        ],
+        "value": 0
+      },
+      {
+        "id": "pole",
+        "kind": "control",
+        "label": "Arc voltage per pole",
+        "min": 0,
+        "max": 300,
+        "step": 5,
+        "log": false,
+        "value": 50,
+        "shown": false,
+        "snap": [
+          0,
+          50,
+          100,
+          110,
+          115,
+          120,
+          135,
+          150,
+          180
+        ]
+      },
+      {
+        "id": "tau",
+        "kind": "control",
+        "label": "L ÷ R",
+        "min": 2,
+        "max": 20,
+        "step": 1,
+        "log": false,
+        "value": 4,
+        "shown": false,
+        "snap": [
+          4,
+          8
+        ]
+      },
+      {
+        "id": "supply",
+        "kind": "choice",
+        "label": "Supply",
+        "options": [
+          "DC",
+          "AC"
+        ],
+        "labels": [
+          "DC",
+          "AC"
+        ],
+        "value": "DC",
+        "index": 0,
+        "shown": true
+      },
+      {
+        "id": "ef",
+        "kind": "toggle",
+        "label": "Second earth fault",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "test",
+        "kind": "choice",
+        "label": "Test",
+        "options": [
+          "sec",
+          "pri"
+        ],
+        "labels": [
+          "Secondary",
+          "Primary"
+        ],
+        "value": "sec",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "fault",
+        "kind": "choice",
+        "label": "Planted fault",
+        "options": [
+          "none",
+          "ratio",
+          "rev",
+          "tms"
+        ],
+        "labels": [
+          "None",
+          "Wrong CT ratio",
+          "CT wired backwards",
+          "TMS set to 1"
+        ],
+        "value": "none",
+        "index": 0,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Run test",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "The current"
+    ],
+    "answers": [
+      {
+        "id": "lvl",
+        "answer": 2400,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "pole",
+        "answer": 110,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "fall",
+        "answer": 375,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "one",
+        "answer": 800,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "trip",
+        "answer": 2.49,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "mix",
+        "answer": 500,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

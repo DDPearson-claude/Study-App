@@ -1,0 +1,853 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  /* The picture and the puzzle: stacked on a phone, side by side when there is room. */
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  .wrap { position: relative; max-width: 26rem; margin-inline: auto; }
+  svg.pic { display: block; width: 100%; max-width: 26rem; margin-inline: auto; height: auto; -webkit-user-select: none; user-select: none; }
+  svg.pic * { pointer-events: none; }
+  /* The touch strip over pump 1's cable: drag the fault along it, or tap a tick. */
+  .cgrip { position: absolute; touch-action: none; cursor: ns-resize; border-radius: 10px; }
+  .cgrip:focus { outline: none; }
+  .cgrip:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
+  .ctl { max-width: 26rem; margin-inline: auto; display: grid; gap: 12px; }
+  .grp .k-label { margin: 0 0 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ctl .k-btn { flex: 1 1 9rem; min-height: 44px; white-space: normal; }
+  .ctl .sets .k-btn { flex-basis: 5rem; }
+  .sw .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  .k-readout.bad .k-readout-value { color: var(--k-warn); }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+
+  /* The board */
+  .pic .bus { stroke: var(--k-ink); stroke-width: 5; }
+  .pic .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; }
+  .pic .cable { stroke: var(--k-ink); stroke-width: 2.6; }
+  .pic .tick { stroke: var(--k-muted); stroke-width: 1.4; }
+  .pic .gen { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .pic .ring { fill: none; stroke-width: 3.5; }
+  .pic .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .pic .blade { stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }
+  .pic .brk { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .pic .plate { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  .pic .ldr { stroke: var(--k-muted); stroke-width: 1.2; }
+  .pic .drv { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .pic .flt { fill: var(--k-warn); stroke: var(--k-bg); stroke-width: 1.5; }
+  .pic .bolt { fill: none; stroke: var(--k-bg); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .handle { fill: none; stroke: var(--k-accent2); stroke-width: 1.8; }
+  /* The bar and the trace */
+  .pic .track { fill: var(--k-sunk); }
+  .pic .seg { stroke: var(--k-bg); stroke-width: 1; }
+  .pic .ref { stroke: var(--k-ink); stroke-width: 2.4; }
+  .pic .refd { stroke: var(--k-ink); stroke-width: 2; stroke-dasharray: 4 3; }
+  .pic .refm { stroke: var(--k-ink); stroke-width: 1.6; stroke-dasharray: 9 4; }
+  .pic .ref.bad, .pic .refd.bad, .pic .refm.bad { stroke: var(--k-warn); }
+  .pic .ax { stroke: var(--k-muted); stroke-width: 1.2; }
+  .pic .zl { stroke: var(--k-strong); stroke-width: 1.2; }
+  .pic .cur { fill: none; stroke: var(--k-accent2); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .dot { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .pic .nm { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .pic .hd { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .pic .lab { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .pic .rl { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .pic .rl.warnt { fill: var(--k-warn); }
+  .pic .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .pic .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }
+</style>
+
+<p class="lead">An example main board at 440 V and 60 Hz, with three 630 kVA sets, two 200 A motors, and the fault current through breaker Q11.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="board">
+      <figure class="pane">
+        <div class="wrap" id="wrap">
+          <svg class="pic" id="bsvg" viewBox="0 0 340 314" width="100%" role="img" aria-label=""><g id="bart"></g></svg>
+          <div class="cgrip" id="cgrip" role="slider" aria-label="Fault point along pump 1’s cable" tabindex="-1" hidden></div>
+        </div>
+        <div class="ctl" id="ctl">
+          <div class="grp" id="setsGrp"><p class="k-label">Sets</p><div class="row sw sets" id="setsRow"></div></div>
+          <div class="grp" id="tieGrp"><p class="k-label">Bus-tie</p><div class="row sw" id="tieRow"></div></div>
+          <div class="grp" id="motGrp"><p class="k-label">Motors</p><div class="row sw" id="motRow"></div></div>
+          <div class="grp" id="strikeGrp"><p class="k-label">The fault strikes</p><div class="row sw" id="strikeRow"></div></div>
+          <div class="grp" id="minGrp"><div class="row sw" id="minRow"></div></div>
+        </div>
+        <svg class="pic" id="gsvg" viewBox="0 0 340 330" width="100%" role="img" aria-label=""><g id="gart"></g></svg>
+      </figure>
+      <div class="side">
+        <div class="k-readouts" id="outs"></div>
+        <p class="say" id="say"></p>
+        <div class="row tools" id="tools"></div>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every value is an example. The trace is a sketch of the rule, not measured data.</p>
+
+<script>
+  // ---------- the rule: an example main board at 440 V, 60 Hz ----------
+  const VLL = 440, VPH = VLL / Math.sqrt(3), F = 60, W = 2 * Math.PI * F, CYCLE = 1000 / F, WIN = 5 * CYCLE;   // times in ms
+  const KVA = 630, IR = KVA * 1000 / (Math.sqrt(3) * VLL), XD2 = 0.15, XD1 = 0.25, LATER = 3;
+  const I2S = IR / XD2 / 1000, I1S = IR / XD1 / 1000, ILS = LATER * IR / 1000;   // one set: first, transient and later levels, kA rms
+  const T2 = 0.02, T1 = 0.3, TM = 0.02, TA = 0.016;                                // time constants, s
+  const MOT_A = 200, MOT_X = 6, IM = MOT_X * MOT_A / 1000;                        // one direct-on-line motor's first feed, kA
+  const ICU = 18, ICM = 36, TRIP = 2.5;                                            // Q11's plate, kA
+  const ZC = 0.4, LEN = 200, SNAP = 10, TICK = 50;                                 // pump 1's cable: mΩ per m, m
+  const SRC = ['G1', 'G3', 'G2', 'M1', 'M2'], SETS = ['G1', 'G3', 'G2'];
+  const CAT = { G1: 'cat1', G3: 'cat2', G2: 'cat3', M1: 'cat4', M2: 'cat4' };
+
+  // A source feeds the fault when it runs and a closed path joins it to the fault. Q11 is on half A,
+  // so G2 and the motors (on half B) reach it only through a closed Q5. Shares at the board, kA.
+  function reach(st) {
+    const s = { G1: 0, G3: 0, G2: 0, M1: 0, M2: 0 };
+    if (st.d == null) return s;
+    const pend = st.pend || [];
+    ['G1', 'G3'].forEach((n) => { if (st.on[n] && !pend.includes(n)) s[n] = I2S; });
+    if (st.tie) {
+      if (st.on.G2 && !pend.includes('G2')) s.G2 = I2S;
+      ['M1', 'M2'].forEach((n) => { if (modeOf(st, n) === 'dol' && !pend.includes(n)) s[n] = IM; });
+    }
+    return s;
+  }
+  // Down the cable every share is multiplied by Zs ÷ (Zs + 0.4 mΩ × the distance); Zs = 254 V ÷ the total at the board.
+  function calc(st) {
+    const b = reach(st), board = SRC.reduce((a, k) => a + b[k], 0);
+    const zs = board > 0 ? VPH / board : 0, f = board > 0 ? zs / (zs + ZC * (st.d || 0)) : 0;   // V ÷ kA = mΩ
+    const src = {};
+    SRC.forEach((k) => { src[k] = b[k] * f; });
+    const ss = src.G1 + src.G3 + src.G2, sm = src.M1 + src.M2, tot = ss + sm;
+    return { src, board, zs, f, tot, ss, sm, pk: st.d == null || tot <= 0 ? null : firstPeak(ss, sm, st.strike) };
+  }
+  // The trace: each set falls from its first level towards its transient level (0.02 s), then on towards
+  // its later level (0.3 s); the motors' part dies away (0.02 s). Struck at a voltage zero, an offset
+  // (16 ms) lets the inductive current start from zero.
+  const gSet = (t) => ((I2S - I1S) * Math.exp(-t / T2) + (I1S - ILS) * Math.exp(-t / T1) + ILS) / I2S;
+  const gMot = (t) => Math.exp(-t / TM);
+  function iAt(ss, sm, strike, tms) {
+    const t = tms / 1000, E = ss * gSet(t) + sm * gMot(t);
+    if (strike === 'zero') return Math.SQRT2 * ((ss + sm) * Math.exp(-t / TA) - E * Math.cos(W * t));
+    return Math.SQRT2 * E * Math.sin(W * t);
+  }
+  // The first peak: the highest point of the first cycle.
+  const PKC = {};
+  let pkn = 0;
+  function firstPeak(ss, sm, strike) {
+    const key = ss.toFixed(5) + '|' + sm.toFixed(5) + '|' + strike;
+    if (PKC[key]) return PKC[key];
+    let v = 0, t = 0;
+    for (let k = 0; k <= 1000; k++) { const tk = k * CYCLE / 1000, a = Math.abs(iAt(ss, sm, strike, tk)); if (a > v) { v = a; t = tk; } }
+    if (++pkn > 400) { Object.keys(PKC).forEach((k) => { delete PKC[k]; }); pkn = 0; }
+    return (PKC[key] = { v, t, sign: Math.sign(iAt(ss, sm, strike, t)) || 1 });
+  }
+  const modeOf = (st, n) => (st.mix ? (n === 'M1' ? 'drive' : 'dol') : st.mot);
+  const isMin = (st) => !!st.on.G1 && !st.on.G2 && !st.on.G3 && st.mot !== 'dol';
+
+  // ---------- numbers as the lesson writes them ----------
+  const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d);
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const opt3 = (o, h1, h2) => { const m = {}; m[o[1]] = h1; m[o[2]] = h2; return m; };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const ONE = { G1: true, G3: false, G2: false }, TWO = { G1: true, G3: true, G2: false }, ALL = { G1: true, G3: true, G2: true };
+  const B0 = { on: ALL, tie: true, mot: 'dol', d: 0 };   // every source on, Q5 closed, the motors direct-on-line, the fault at the board
+  const OM = ['No: the running motors feed the fault too', 'Yes: motors take current, they do not give it', 'Yes: the motors are on half B, away from the fault'];
+  const OW = ['Icu and Icm against the biggest, the trip against the smallest', 'All three against the biggest fault', 'All three against the usual running fault'];
+  const STEPS = [
+    { name: 'Still there?', kind: 'typed', field: 'tx', unit: 'A', decimals: 0, base: { on: ONE, d: 0 },
+      task: 'A transformer’s secondary is rated 100 A. Its impedance is 5%. With a stiff supply behind it, what is the most fault current it can give?',
+      answer: 2000, want: '2000 A',
+      slips: [{ value: 20, hint: 'That divides by 5 but leaves out the × 100.' }, { value: 500, hint: 'Divide by Z%. Do not multiply.' }],
+      hint: 'fault current = rated current × 100 ÷ Z%.', rightFb: 'Still there.',
+      why: '100 × 100 ÷ 5 = 2000 A. In per unit, 5% is 0.05. And 1 ÷ 0.05 = 20 times rated.',
+      read: 'A transformer’s secondary is rated 100 A. Its impedance is 5%. With a stiff supply behind it, what is the most fault current it can give?' },
+    { name: 'One set', show: true, demo: 'strike', base: { on: ONE, d: 0 },
+      text: 'Each source pushes current into a fault through its own impedance. Here only G1 runs. At the first instant, a set’s impedance is its sub-transient reactance. Here that is 0.15 per unit. Its voltage is 1 per unit, so its current is 1 ÷ 0.15 = 6.67 per unit. That is 6.67 times its rated current.[^1] So G1 gives 6.67 × 826.7 A = 5.5 kA rms. It is the transformer’s rule again, with 0.15 in place of 0.05.',
+      read: 'Only G1 runs. Its bar reads 5.5 kA, 6.67 times its rated current.',
+      end: () => {} },
+    { name: 'A second set', kind: 'typed', field: 'two', unit: 'kA', decimals: 1, base: { on: TWO, d: 0, pend: ['G3'] }, hide: ['rms', 'pk'], grow: true,
+      task: 'G3 starts and joins half A. It is the same size as G1. What rms fault current flows through Q11? Give it to one decimal place.',
+      answer: 11.0, accept: [11.02], want: '11.0 kA',
+      slips: [{ value: 5.5, hint: 'That is one set. G3 adds its own.' }, { value: 2.8, hint: 'The sets do not share one set’s current. Each adds its own.' }],
+      hint: 'Each set gives 826.7 A ÷ 0.15.',
+      why: 'Each set gives 826.7 ÷ 0.15 = 5.5 kA. Both drive into the same fault. So 5.5 + 5.5 = 11.0 kA flows through Q11.',
+      onRight: (st) => { st.pend = []; },
+      read: 'G3 starts and joins half A. It is the same size as G1. What rms fault current flows through Q11?' },
+    { name: 'Close the bus-tie', show: true, ctl: ['sets', 'tie'], base: { on: ALL, tie: false, d: 0 },
+      text: 'Close bus-tie Q5, and G2 joins in. The three currents add. The fault holds the busbar near zero volts. So each set has its full voltage across its own impedance, whatever the others do. Each pushes its own 5.5 kA, so 16.5 kA flows. Q11 must be able to break that. Its breaking capacity, Icu, must be at least the fault current where it is fitted.[^2] Here it is an example 18 kA.',
+      read: 'With Q5 closed, three bars of 5.5 kA stack to 16.5 kA. That is inside Q11’s Icu of 18 kA.',
+      end: (st) => { st.tie = true; } },
+    { name: 'The motors start', kind: 'pick', base: { on: ALL, tie: true, d: 0 }, grow: true,
+      task: 'The two big motors on half B start, direct-on-line. Q5 stays closed. Does Q11 stay inside its 18 kA?',
+      opts: OM, want: OM[0], hints: opt3(OM, 'A spinning motor keeps its field for a moment. So it can push current out.', 'Q5 is closed, so half B is joined straight to the fault.'),
+      why: 'A running motor keeps turning, and its field lasts a moment. With the busbar pulled down, it drives current back out like a small generator. 16.5 kA plus the motors’ share passes 18 kA.',
+      onRight: (st) => { st.mot = 'dol'; },
+      read: 'The two big motors on half B start, direct-on-line. Q5 stays closed. Does Q11 stay inside its 18 kA?' },
+    { name: 'Motors feed it', show: true, ctl: ['mot'], base: B0,
+      text: 'A running motor feeds a fault for a few cycles. Its rotor still spins and still holds its field. With the busbar pulled down, the motor acts as a generator. It feeds about its starting current. Here that is an example 6 × 200 A each. Nothing keeps its field up, so its share dies away. Tap On drives, and their bar goes. A drive’s diode rectifier lets almost nothing flow back.',
+      read: 'Direct-on-line, the motors’ 2.4 kA stacks on the sets’ 16.5 kA. The total is 18.9 kA, and Q11’s Icu line has turned red. On drives, the motors’ bar goes.',
+      end: (st) => { st.mot = 'dol'; } },
+    { name: 'One on a drive', kind: 'typed', field: 'drv', unit: 'kA', decimals: 1, base: { on: ALL, tie: true, mot: 'dol', mix: true, d: 0, pend: ['M2'] }, hide: ['rms', 'pk'], grow: true,
+      task: 'One motor now runs on a drive with a diode rectifier. The other stays direct-on-line. What rms fault current flows through Q11? Give it to one decimal place.',
+      answer: 17.7, accept: [17.73], want: '17.7 kA',
+      slips: [{ value: 18.9, hint: 'The motor on a drive feeds almost nothing back.' }, { value: 16.5, hint: 'The direct-on-line motor still adds 6 × 200 A.' }],
+      hint: 'Add the sets, then only the motor that can feed back.',
+      why: 'The sets give 3 × 5.5 = 16.5 kA. The direct-on-line motor adds 6 × 200 A = 1.2 kA. The motor on a drive adds almost nothing. 16.5 + 1.2 = 17.7 kA, just inside Q11’s 18 kA.',
+      onRight: (st) => { st.pend = []; },
+      read: 'One motor now runs on a drive with a diode rectifier. The other stays direct-on-line. What rms fault current flows through Q11?' },
+    { name: 'Closing onto it', show: true, ctl: ['strike'], base: Object.assign({}, B0, { strike: 'peak' }),
+      text: 'Q11 may also have to close onto a fault. Its making capacity, Icm, must not be less than the prospective peak.[^3] Tap At a voltage zero. In an inductive circuit the current lags the voltage by a quarter cycle. So its steady wave would start at a peak. Yet it must start from zero, and an offset fills the gap. The first peak can be almost twice the normal peak.[^4] That is 2 × √2 = 2.83 times the rms value. Resistance and the sets’ fall pull it lower. Here it reaches 38.6 kA, past Q11’s Icm of 36 kA.',
+      read: 'Struck at a voltage zero, the trace starts offset. Its first peak reaches 38.6 kA, and the Icm line has turned red. Struck at a peak, it is 24.4 kA.',
+      end: (st) => { st.strike = 'zero'; } },
+    { name: 'The worst peak', kind: 'typed', field: 'pkw', unit: 'kA', decimals: 1, base: Object.assign({}, B0, { strike: 'zero' }),
+      task: 'An 18.9 kA rms fault is struck at a voltage zero. Take the worst case, with no resistance and no fall in the sets. What is the highest its first peak could be? Give it to one decimal place.',
+      answer: 53.5, accept: [53.6], want: '53.5 kA',
+      slips: [{ value: 26.7, hint: 'That is the normal peak, with no offset. The offset can nearly double it.' }, { value: 37.8, hint: 'That doubles the rms value. Double the peak instead.' }],
+      hint: 'Multiply the rms value by 2 × √2 = 2.83.',
+      why: 'The normal peak is √2 × 18.9 = 26.7 kA. A full offset nearly doubles it: 2.83 × 18.9 = 53.5 kA. That is a ceiling. Resistance and the sets’ fall hold the trace to 38.6 kA.',
+      read: 'An 18.9 kA rms fault is struck at a voltage zero. Take the worst case, with no resistance and no fall in the sets. What is the highest its first peak could be?' },
+    { name: 'Further out', show: true, ctl: ['drag'], base: B0,
+      text: 'A fault further out is smaller. Drag the fault down pump 1’s cable, and every bar shrinks together. The cable’s impedance adds in series with all the sources at once. Divide the phase voltage by the impedance in the path. Here that is 254 V over the sources’ 13.4 mΩ plus 0.4 mΩ per metre of each line. A three-phase fault has no return conductor to add. At 50 m the cable adds 20 mΩ. The fault current falls to 7.6 kA.',
+      read: 'With the fault 50 m down pump 1’s cable, every bar has shrunk. The total is 7.6 kA, down from 18.9 kA.',
+      end: (st) => { st.d = 50; } },
+    { name: 'At 100 m', kind: 'typed', field: 'far', unit: 'kA', decimals: 1, base: Object.assign({}, B0, { d: 50 }), hide: ['rms'], slideTo: 100,
+      task: 'The sources together act as 13.4 mΩ in each line. Pump 1’s cable adds 0.4 mΩ per metre in each line. The fault is 100 m out. What rms fault current flows? Give it to one decimal place.',
+      answer: 4.8, accept: [4.76], want: '4.8 kA',
+      slips: [{ value: 6.4, hint: 'That leaves out the sources’ own 13.4 mΩ.' }, { value: 18.9, hint: 'The cable’s impedance adds to every source’s, so the current falls.' }],
+      hint: 'Add the impedances, then divide 254 V by the total.',
+      why: 'The cable adds 100 × 0.4 = 40 mΩ. The total is 13.4 + 40 = 53.4 mΩ. 254 V ÷ 0.0534 Ω = 4.8 kA.',
+      read: 'The sources together act as 13.4 mΩ in each line. Pump 1’s cable adds 0.4 mΩ per metre in each line. The fault is 100 m out. What rms fault current flows?' },
+    { name: 'The smallest fault', show: true, ctl: ['min', 'drag'], base: B0,
+      text: 'Breakers are rated for the biggest fault. Protection must also work on the smallest. Press Minimum: one set and no motors. A set’s fault current must still be enough to trip its own breaker.[^5] The same check goes for every breaker it feeds. Now drag the fault to the far end, 200 m out. Only 2.0 kA flows at first. That is below Q11’s 2.5 kA instant trip. The set’s fall takes it lower still within cycles. So Q11 falls back on a slower setting. This is the check behind your maximum Zs.',
+      read: 'With one set, no motors and the fault 200 m out, only 2.0 kA flows. That is below Q11’s instant trip of 2.5 kA.',
+      end: (st) => { st.on = Object.assign({}, ONE); st.mot = 'stop'; st.d = LEN; } },
+    { name: 'A rule of thumb', kind: 'typed', field: 'us', unit: 'kA', decimals: 1, base: B0,
+      task: 'A US rule for small systems assumes 10 times the sets’ rated currents, plus 4 times the running motors’.[^6] Say this board counts as small. Three 826.7 A sets and two 200 A motors run. What fault current must be assumed? Give it in kA to one decimal place.',
+      answer: 26.4, want: '26.4 kA',
+      slips: [{ value: 24.8, hint: 'Add the motors’ share, 4 × 400 A.' }, { value: 9.9, hint: 'That counts one set. All three run.' }],
+      hint: '10 × the sets’ total, plus 4 × the motors’ total.',
+      why: 'The sets: 10 × 3 × 826.7 A = 24 801 A. The motors: 4 × 2 × 200 A = 1 600 A. Together that is 26 401 A, or 26.4 kA. It is an rms value that allows for the offset. So it sits above 18.9 kA, but it is not a peak to set against Icm. Larger systems are worked out in full, by the method in IEC 61363-1.',
+      read: 'A US rule for small systems assumes 10 times the sets’ rated currents, plus 4 times the running motors’. Say this board counts as small. Three 826.7 A sets and two 200 A motors run. What fault current must be assumed?' },
+    { name: 'Which check?', kind: 'pick', base: { on: ONE, tie: true, mot: 'stop', d: LEN },
+      task: 'Q11 has an Icu, an Icm and an instant trip. Which fault current do you check each one against?',
+      opts: OW, want: OW[0], hints: opt3(OW, 'The biggest fault trips a breaker easily. The test is whether the smallest still does.', 'A breaker must survive the worst case it can meet, not the usual one.'),
+      why: 'A breaker must break and close onto the biggest fault. That is every source on and the fault at the board. The smallest fault has the fewest sources and sits far out. It must still trip the breaker.',
+      read: 'Q11 has an Icu, an Icm and an instant trip. Which fault current do you check each one against?' },
+  ];
+  const I = { tx: 0, one: 1, two: 2, tie: 3, mot: 4, feed: 5, drv: 6, strike: 7, pkw: 8, out: 9, far: 10, min: 11, us: 12, which: 13 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const DUR = { grow: 0.8, sweep: 1.8, demoDelay: 0.3, demoGrow: 1.2, demoSweep: 2.4, slideDelay: 0.2, slide: 1.2 };
+  const FINISH = 'A fault draws current from every source that can reach it. Each running set and each direct-on-line motor pushes its own share, and the shares add. Every breaker there must break that total and close onto its first peak. Protection must still trip on the smallest fault, with the fewest sources and the fault far out.';
+  const URL1 = 'https://service.multiquip.com/files/2-20230808-083811.pdf';
+  const URL2 = 'https://www.electrical-installation.org/enwiki/Selection_of_a_circuit-breaker';
+  const URL3 = 'https://emsa.europa.eu/electrification/sse/download/7259/4799/23.html';
+  const URL4 = 'https://engx.theiet.org/cfs-file/__key/telligent-evolution-components-attachments/00-04-01-00-00-07-00-11/pt_2D00_6008_2D00_generatorreactances_2D00_en.pdf';
+  const URL6 = 'https://www.ecfr.gov/current/title-46/part-111/subpart-111.51';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+
+  // ---------- each step's state ----------
+  function blank() { return { on: Object.assign({}, ONE), tie: false, mot: 'stop', mix: false, strike: 'peak', d: 0, pend: [], pick: null, res: null, why: false, tries: 0, shown: false, fbText: '', touched: false }; }
+  function mk(over) {
+    const st = Object.assign(blank(), over || {});
+    st.on = Object.assign({}, (over && over.on) || ONE);
+    st.pend = ((over && over.pend) || []).slice();
+    return st;
+  }
+  const fresh = (i) => mk(STEPS[i].base);
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false;
+  const idx = (v) => K.clamp(Math.round(v), 0, STEPS.length - 1);
+  const live = (i) => !finished && !!STEPS[i].show;
+  const hasCtl = (i, c) => live(i) && (STEPS[i].ctl || []).includes(c);
+  const hiddenK = (i, k) => (STEPS[i].keep || []).includes(k) || ((STEPS[i].hide || []).includes(k) && S[i].res !== 'right');
+  function values(st) {
+    const v = calc(st);
+    if (st.d == null) return { rms: '—', pk: '—', at: '—' };
+    return { rms: fx(v.tot, 1) + ' kA', pk: fx(v.pk ? v.pk.v : 0, 1) + ' kA', at: fx(st.d, 0) + ' m' };
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const VB_B = 314;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r });
+  const path = (g, d, cls) => add(g, 'path', { class: cls, d });
+  const dOf = (pts) => pts.map((p, k) => (k ? 'L' : 'M') + r2(p[0]) + ' ' + r2(p[1])).join('');
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const el = (id) => document.getElementById(id);
+  const bSvg = el('bsvg'), bArt = el('bart'), gSvg = el('gsvg'), gArt = el('gart');
+
+  // The board's geometry.
+  const SX = { G1: 40, G3: 110, G2: 236 }, SY = 60, BUSY = 122, QX = 70, MX = 282, MOTX = [258, 306], MOTY = 204;
+  const CY0 = 158, CU = 0.6, yD = (d) => CY0 + d * CU;   // pump 1's cable: 0 m just past Q11, 200 m at the foot
+  function drawBoard(st, v, lv, i) {
+    const g = bArt;
+    text(g, 170, 14, 'Each set: X″d ' + XD2 + ', 1 ÷ ' + XD2 + ' = ' + fx(1 / XD2, 2) + ' × rated', 'tk');
+    text(g, 170, 30, KVA + ' kVA at ' + VLL + ' V, ' + fx(IR, 1) + ' A rated', 'tk');
+    // The sets, each with its switch to the busbar.
+    SETS.forEach((n) => {
+      const x = SX[n], on = !!st.on[n], pend = (st.pend || []).includes(n);
+      if (v.src[n] > 1e-9) add(g, 'circle', { class: 'ring', cx: x, cy: SY, r: 20, style: 'stroke:var(--k-' + CAT[n] + ')' });
+      circle(g, x, SY, 15, 'gen');
+      text(g, x, SY + 4.5, n, 'nm');
+      text(g, x + 26, SY + 4.5, pend ? 'starting' : on ? 'on' : 'off', on ? 'lab' : 'tk', 'start');
+      line(g, x, SY + 15, x, 88, 'wire');
+      if (on) line(g, x, 88, x, 104, 'blade'); else line(g, x, 104, x + 9, 90, 'blade');
+      circle(g, x, 88, 2.5, 'term');
+      circle(g, x, 104, 2.5, 'term');
+      line(g, x, 104, x, BUSY, 'wire');
+    });
+    // The busbar halves and bus-tie Q5.
+    line(g, 12, BUSY, 158, BUSY, 'bus');
+    line(g, 186, BUSY, 328, BUSY, 'bus');
+    if (st.tie) line(g, 160, BUSY, 184, BUSY, 'blade'); else line(g, 160, BUSY, 181, 112, 'blade');
+    circle(g, 160, BUSY, 2.5, 'term');
+    circle(g, 184, BUSY, 2.5, 'term');
+    text(g, 172, 100, st.tie ? 'Q5 closed' : 'Q5 open', 'nm');
+    text(g, 50, 114, 'half A', 'tk', 'start');
+    text(g, 328, 114, 'half B', 'tk', 'end');
+    // Q11, its plate, and pump 1's cable with a tick every 50 m.
+    line(g, QX, BUSY, QX, 130, 'wire');
+    rect(g, QX - 7, 130, 14, 14, 'brk', 2);
+    line(g, QX, 144, QX, 292, 'cable');
+    for (let dd = 0; dd <= LEN; dd += TICK) { line(g, QX - 6, yD(dd), QX + 6, yD(dd), 'tick'); text(g, QX - 18, yD(dd) + 4.5, dd + ' m', 'tk', 'end'); }
+    line(g, QX + 7, 137, 90, 137, 'ldr');
+    rect(g, 90, 128, 142, 68, 'plate', 6);
+    text(g, 98, 144, 'Q11', 'nm', 'start');
+    text(g, 98, 159, 'Icu ' + ICU + ' kA', 'ky', 'start');
+    text(g, 98, 174, 'Icm ' + ICM + ' kA', 'ky', 'start');
+    text(g, 98, 189, 'instant trip ' + fx(TRIP, 1) + ' kA', 'ky', 'start');
+    text(g, QX + 16, 240, 'pump 1’s cable', 'tk', 'start');
+    text(g, QX + 16, 256, fx(ZC, 1) + ' mΩ per metre', 'tk', 'start');
+    text(g, QX, 308, 'pump 1', 'tk');
+    // Q24 and the motor group on half B.
+    line(g, MX, BUSY, MX, 130, 'wire');
+    rect(g, MX - 7, 130, 14, 14, 'brk', 2);
+    text(g, MX + 13, 141, 'Q24', 'nm', 'start');
+    line(g, MX, 144, MX, 156, 'wire');
+    line(g, MOTX[0], 156, MOTX[1], 156, 'wire');
+    MOTX.forEach((mx, k) => {
+      const n = 'M' + (k + 1);
+      line(g, mx, 156, mx, MOTY - 14, 'wire');
+      if (modeOf(st, n) === 'drive') { rect(g, mx - 20, 162, 40, 18, 'drv', 3); text(g, mx, 175.5, 'drive', 'ky'); }
+      if (v.src[n] > 1e-9) add(g, 'circle', { class: 'ring', cx: mx, cy: MOTY, r: 18, style: 'stroke:var(--k-' + CAT[n] + ')' });
+      circle(g, mx, MOTY, 14, 'gen');
+      text(g, mx, MOTY + 4.5, n, 'nm');
+    });
+    text(g, MX, 238, MOT_A + ' A each', 'tk');
+    text(g, MX, 254, MOT_X + ' × rated each', 'tk');
+    if (st.mix) { text(g, 330, 270, 'M1 on a drive', 'lab', 'end'); text(g, 330, 286, 'M2 direct‑on‑line', 'lab', 'end'); }
+    else text(g, MX, 270, st.mot === 'dol' ? 'direct‑on‑line' : st.mot === 'drive' ? 'on drives' : 'stopped', 'lab');
+    // The fault.
+    if (st.d != null) {
+      const fy = yD(st.d);
+      if (hasCtl(i, 'drag')) circle(g, QX, fy, 13, 'handle');
+      circle(g, QX, fy, 9, 'flt');
+      path(g, 'M' + (QX + 2) + ' ' + r2(fy - 6) + 'L' + (QX - 3) + ' ' + r2(fy + 1) + 'L' + (QX + 2) + ' ' + r2(fy + 0.5) + 'L' + (QX - 2) + ' ' + r2(fy + 6), 'bolt');
+    }
+  }
+  function boardAlt(st) {
+    const sets = SETS.map((n) => n + ((st.pend || []).includes(n) ? ' starting' : st.on[n] ? ' running' : ' off')).join(', ');
+    const mot = st.mix ? 'M1 on a drive and M2 direct-on-line' : st.mot === 'dol' ? 'running direct-on-line' : st.mot === 'drive' ? 'on drives' : 'stopped';
+    const flt = st.d == null ? 'no fault' : st.d === 0 ? 'a fault just past Q11' : 'a fault down pump 1’s cable';
+    return 'An example main board: ' + sets + '; bus-tie Q5 ' + (st.tie ? 'closed' : 'open') + '; the two motors ' + mot + '; ' + flt + '.';
+  }
+
+  // The bar: 0 to 25 kA across 300 units. The trace: five cycles, ±45 kA.
+  const BX0 = 20, BU = 12, BY = 44, BH = 22;
+  const PX0 = 46, PX1 = 326, PM = 226, PH = 56, YMAX = 45;
+  const xT = (t) => PX0 + t / WIN * (PX1 - PX0), yI = (v) => PM - K.clamp(v, -YMAX, YMAX) / YMAX * PH;
+  let gState = { icu: false, icm: false, trip: false };
+  function drawGraphs(st, v, disp, sweep) {
+    const g = gArt;
+    text(g, 12, 16, 'Fault current through Q11, rms (kA)', 'hd', 'start');
+    const dtot = SRC.reduce((a, k) => a + disp[k], 0);
+    const icuBad = dtot > ICU + 1e-9, tripBad = st.d != null && v.tot > 0 && v.tot < TRIP - 1e-9;
+    rect(g, BX0, BY, 25 * BU, BH, 'track', 3);
+    let x = BX0;
+    SRC.forEach((k) => {
+      const w = Math.min(disp[k] * BU, BX0 + 25 * BU - x);
+      if (w > 0.05) { add(g, 'rect', { class: 'seg', x: r2(x), y: BY, width: r2(w), height: BH, style: 'fill:var(--k-' + CAT[k] + ')' }); x += w; }
+    });
+    const xi = BX0 + ICU * BU, xt = BX0 + TRIP * BU;
+    line(g, xt, BY - 3, xt, BY + BH + 5, 'refd' + (tripBad ? ' bad' : ''));
+    line(g, xi, BY - 3, xi, BY + BH + 5, 'ref' + (icuBad ? ' bad' : ''));
+    text(g, xt - 6, 34, 'instant trip ' + fx(TRIP, 1) + ' kA', 'rl' + (tripBad ? ' warnt' : ''), 'start');
+    text(g, xi, 34, 'Icu ' + ICU + ' kA', 'rl' + (icuBad ? ' warnt' : ''));
+    for (let k = 0; k <= 25; k += 5) { const tx = BX0 + k * BU; line(g, tx, BY + BH, tx, BY + BH + 5, 'ax'); text(g, tx, 85, String(k), 'tk'); }
+    // The key: each segment and its kA.
+    const items = SRC.filter((k) => v.src[k] > 1e-9);
+    if (st.d == null) text(g, 12, 108, 'No fault yet, so no fault current flows.', 'tk', 'start');
+    else if (!items.length) text(g, 12, 108, 'No running source can reach the fault.', 'tk', 'start');
+    items.forEach((k, n) => {
+      const kx = 12 + (n % 3) * 110, ky = 108 + Math.floor(n / 3) * 20;
+      add(g, 'rect', { x: kx, y: ky - 10, width: 12, height: 12, rx: 2, style: 'fill:var(--k-' + CAT[k] + ')' });
+      text(g, kx + 18, ky, k + ' ' + fx(v.src[k], 1) + ' kA', 'ky', 'start');
+    });
+    // The trace of the first five cycles.
+    text(g, 12, 150, 'First five cycles through Q11 (kA)', 'hd', 'start');
+    line(g, PX0, PM - PH - 2, PX0, PM + PH + 2, 'ax');
+    line(g, PX0, PM, PX1, PM, 'zl');
+    [[YMAX, String(YMAX)], [0, '0'], [-YMAX, '−' + YMAX]].forEach((a) => { line(g, PX0 - 4, yI(a[0]), PX0, yI(a[0]), 'ax'); text(g, PX0 - 7, yI(a[0]) + 4.5, a[1], 'tk', 'end'); });
+    [0, 20, 40, 60, 80].forEach((t) => { line(g, xT(t), PM - 3, xT(t), PM + 3, 'ax'); text(g, xT(t), 300, t === 80 ? '80 ms' : String(t), 'tk'); });
+    const ss = disp.G1 + disp.G3 + disp.G2, sm = disp.M1 + disp.M2, flows = st.d != null && ss + sm > 1e-9;
+    const fp = flows ? firstPeak(ss, sm, st.strike) : null;
+    const icmBad = !!fp && fp.v > ICM + 1e-9 && sweep >= fp.t - 1e-9;
+    line(g, PX0, yI(ICM), PX1, yI(ICM), 'refm' + (icmBad ? ' bad' : ''));
+    text(g, PX1, yI(ICM) - 6, 'Icm ' + ICM + ' kA', 'rl' + (icmBad ? ' warnt' : ''), 'end');
+    const end = flows ? Math.min(sweep, WIN) : WIN, pts = [];
+    for (let t = 0; t < end - 1e-9; t += 0.2) pts.push([xT(t), yI(flows ? iAt(ss, sm, st.strike, t) : 0)]);
+    pts.push([xT(end), yI(flows ? iAt(ss, sm, st.strike, end) : 0)]);
+    if (end > 0.05) path(g, dOf(pts), 'cur');
+    if (fp && sweep >= fp.t - 1e-9) circle(g, xT(fp.t), yI(fp.sign * fp.v), 4, 'dot');
+    if (fp && fp.v < 9) text(g, PX0 + 8, PM + PH - 4, 'Fixed scale: a small fault looks flat.', 'tk', 'start');
+    line(g, 12, 317.5, 32, 317.5, 'cur');
+    text(g, 38, 322, 'current through Q11', 'ky', 'start');
+    circle(g, 196, 317.5, 4, 'dot');
+    text(g, 206, 322, 'first peak', 'ky', 'start');
+    gState = { icu: icuBad, icm: icmBad, trip: tripBad };
+  }
+  function graphAlt(st) {
+    const s = 'A stacked bar of the rms fault current through Q11, one segment for each source that reaches the fault, against Q11’s Icu and instant trip lines, above a trace of the first five cycles against its Icm line.';
+    if (st.d == null) return s + ' There is no fault, so both are empty.';
+    const w = [];
+    if (gState.icu) w.push('The bar passes Icu.');
+    if (gState.icm) w.push('The first peak passes Icm.');
+    if (gState.trip) w.push('The bar falls short of the instant trip.');
+    return s + (w.length ? ' ' + w.join(' ') : '');
+  }
+
+  // ---------- motion: one animation, a few tweens ----------
+  let tw = {}, clock = 0, runStep = -1, lastDisp = { G1: 0, G3: 0, G2: 0, M1: 0, M2: 0 };
+  const still = () => REDUCE || testing();
+  function tv(name, linear) {
+    const w = tw[name];
+    if (!w) return null;
+    const p = K.clamp((clock - w.t0) / w.dur, 0, 1);
+    return K.lerp(w.from, w.to, linear ? p : K.ease(p));
+  }
+  function stopAll() { tw = {}; if (anim.playing()) anim.pause(); }
+  // The bars grow or shrink from what is drawn now to the new shares.
+  function grow(dur, delay) { if (still()) return; tw.sh = { from: Object.assign({}, lastDisp), t0: clock + (delay || 0), dur: dur || DUR.grow }; anim.play(); }
+  // The trace is drawn again from the strike, left to right.
+  function sweep(dur, delay) { if (still()) return; tw.sw = { from: 0, to: WIN, t0: clock + (delay || 0), dur: dur || DUR.sweep }; anim.play(); }
+  function slide(i, to) {
+    if (still()) { S[i].d = to; return; }
+    runStep = i;
+    tw.d = { from: S[i].d, to, t0: clock + DUR.slideDelay, dur: DUR.slide };
+    anim.play();
+  }
+
+  // ---------- the picture ----------
+  function paint() {
+    const i = at(), st = S[i], v = calc(st);
+    let disp = v.src;
+    if (tw.sh) {
+      const p = K.ease(K.clamp((clock - tw.sh.t0) / tw.sh.dur, 0, 1));
+      disp = {};
+      SRC.forEach((k) => { disp[k] = K.lerp(tw.sh.from[k], v.src[k], p); });
+    }
+    lastDisp = Object.assign({}, disp);
+    const sw = tw.sw ? tv('sw', true) : WIN;
+    bArt.textContent = '';
+    gArt.textContent = '';
+    drawBoard(st, v, live(i), i);
+    drawGraphs(st, v, disp, sw);
+    placeGrip(st, hasCtl(i, 'drag'));
+    bSvg.setAttribute('aria-label', boardAlt(st));
+    gSvg.setAttribute('aria-label', graphAlt(st));
+  }
+  const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+  function placeGrip(st, on) {
+    const cg = el('cgrip');
+    cg.hidden = !on;
+    cg.tabIndex = on ? 0 : -1;
+    if (!on) return;
+    cg.style.left = pct(QX - 30, 340); cg.style.width = pct(60, 340);
+    cg.style.top = pct(CY0 - 16, VB_B); cg.style.height = pct(LEN * CU + 32, VB_B);
+    const d = Math.round(st.d || 0);
+    cg.setAttribute('aria-valuemin', '0'); cg.setAttribute('aria-valuemax', String(LEN));
+    cg.setAttribute('aria-valuenow', String(d)); cg.setAttribute('aria-valuetext', d + ' m down the cable');
+  }
+
+  // ---------- words: the .say line ----------
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return '';
+    if (d.say) return d.say;
+    if (st.d == null) return 'There is no fault yet, so G1 simply carries its load.';
+    const v = calc(st), sets = SETS.filter((n) => v.src[n] > 1e-9), mots = ['M1', 'M2'].filter((n) => v.src[n] > 1e-9);
+    if (!sets.length && !mots.length) return 'No running source can reach the fault, so no fault current flows.';
+    const parts = [];
+    if (sets.length === 3) parts.push('all three sets'); else if (sets.length) parts.push(sets.join(' and ') + (sets.length === 1 && !mots.length ? ' alone' : ''));
+    if (mots.length === 2) parts.push('both motors'); else if (mots.length) parts.push(mots[0]);
+    const who = parts.join(' and '), many = sets.length + mots.length > 1;
+    const cut = [];
+    if (!st.tie && st.on.G2) cut.push('G2');
+    if (!st.tie && (st.mot === 'dol' || st.mix)) cut.push('the motors');
+    let pre = '';
+    if (cut.length) pre = 'With Q5 open, ' + cut.join(' and ') + ' cannot reach the fault. ';
+    else if (st.mix) pre = 'M1’s drive feeds almost nothing back. ';
+    else if (st.mot === 'drive') pre = 'On drives the motors feed almost nothing back. ';
+    const core = who.charAt(0).toUpperCase() + who.slice(1) + (many ? ' push ' : ' pushes ') + fx(v.tot, 1) + ' kA' + (st.d > 0 ? ' through ' + fx(st.d, 0) + ' m of cable' : '') + ' into the fault.';
+    let tail;
+    if (st.strike === 'zero' && v.pk && v.pk.v > ICM) tail = 'Struck at a voltage zero, its first peak passes Q11’s Icm of ' + ICM + ' kA.';
+    else if (v.tot > ICU) tail = 'That passes Q11’s Icu of ' + ICU + ' kA.';
+    else if (v.tot < TRIP) tail = 'That is below Q11’s instant trip of ' + fx(TRIP, 1) + ' kA.';
+    else if (st.d > 0) tail = 'The cable’s impedance adds to every source’s.';
+    else tail = 'That is inside Q11’s Icu of ' + ICU + ' kA.';
+    return pre + core + ' ' + tail;
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => idx(stepper.get());
+  // A button acts only on a screen that offers it (a hidden button changes nothing).
+  function act(c, fn) {
+    const i = at();
+    if (finished || !hasCtl(i, c)) return;
+    S[i].touched = true;
+    fn(i, S[i]);
+    K.reveal();
+    K.refresh();
+  }
+  const setBtns = {};
+  ['G1', 'G2', 'G3'].forEach((n) => { setBtns[n] = K.button({ label: n, secondary: true, into: '#setsRow', press: () => act('sets', (i, st) => { grow(); st.on[n] = !st.on[n]; }) }); });
+  const tieBtns = [false, true].map((c) => K.button({ label: c ? 'Q5 closed' : 'Q5 open', secondary: true, into: '#tieRow', press: () => act('tie', (i, st) => { if (st.tie === c) return; grow(); st.tie = c; }) }));
+  const MOTS = [['dol', 'Direct‑on‑line'], ['drive', 'On drives'], ['stop', 'Stopped']];
+  const motBtns = MOTS.map((m) => K.button({ label: m[1], secondary: true, into: '#motRow', press: () => act('mot', (i, st) => { if (st.mot === m[0]) return; grow(); st.mot = m[0]; }) }));
+  const STRIKES = [['peak', 'At a voltage peak'], ['zero', 'At a voltage zero']];
+  const strikeBtns = STRIKES.map((m) => K.button({ label: m[1], secondary: true, into: '#strikeRow', press: () => act('strike', (i, st) => { if (st.strike === m[0]) return; st.strike = m[0]; sweep(); }) }));
+  const minBtn = K.button({ label: 'Minimum', secondary: true, into: '#minRow', press: () => act('min', (i, st) => {
+    grow();
+    if (isMin(st)) { const b = STEPS[i].base; st.on = Object.assign({}, b.on); st.mot = b.mot || 'stop'; }
+    else { st.on = Object.assign({}, ONE); st.mot = 'stop'; }
+  }) });
+  const roText = (k) => { const i = at(); return hiddenK(i, k) ? '?' : values(S[i])[k]; };
+  const RO = {
+    rms: K.readout({ id: 'rms', label: 'Fault current, rms', fmt: () => roText('rms'), into: '#outs' }),
+    pk: K.readout({ id: 'pk', label: 'First peak', fmt: () => roText('pk'), into: '#outs' }),
+    at: K.readout({ id: 'at', label: 'Fault point', fmt: () => roText('at'), into: '#outs' }),
+  };
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // What a right answer changes in the picture.
+  function afterRight(i) {
+    const d = STEPS[i], st = S[i];
+    if (d.grow) grow();
+    if (d.onRight) d.onRight(st);
+    if (d.slideTo != null) slide(i, d.slideTo);
+  }
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = d.rightFb || 'That’s it.'; afterRight(i); }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); afterRight(i); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    if (st.pick === d.want) { st.res = 'right'; afterRight(i); } else st.res = 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+  } });
+  const replayBtn = K.button({ label: 'Start this screen again', secondary: true, into: '#tools', press: () => {
+    const i = at();
+    if (!live(i)) return;
+    stopAll(); S[i] = fresh(i); entry(i); K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    stopAll(); finished = true;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    stopAll(); S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+  } });
+  // A screen's opening motion: on One set, G1's bar grows as the fault strikes and the trace is drawn.
+  function entry(i) {
+    if (STEPS[i].demo !== 'strike' || still()) return;
+    lastDisp = { G1: 0, G3: 0, G2: 0, M1: 0, M2: 0 };
+    grow(DUR.demoGrow, DUR.demoDelay);
+    sweep(DUR.demoSweep, DUR.demoDelay);
+  }
+  // The read-through's still of each step: the state its sentence ends on.
+  STEPS.forEach((d, i) => {
+    if (d.show) d.still = () => { stopAll(); S[i] = fresh(i); d.end(S[i]); S[i].touched = true; K.refresh(); };
+  });
+  [I.two, I.mot, I.far].forEach((i) => {
+    const d = STEPS[i];
+    d.still = () => { stopAll(); const st = S[i]; st.res = 'right'; if (d.kind === 'pick') st.pick = d.want; if (d.onRight) d.onRight(st); if (d.slideTo != null) st.d = d.slideTo; K.refresh(); };
+  });
+
+  // One animation grows the bars, draws the trace and slides the fault; with reduced motion (and
+  // while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) { tw = {}; return false; }
+    clock += dt;
+    const i = at(), sliding = !!tw.d && runStep === i;
+    if (sliding) S[i].d = tv('d');
+    Object.keys(tw).forEach((k) => {
+      if (clock - tw[k].t0 < tw[k].dur) return;
+      if (k === 'd' && runStep === i) S[i].d = tw.d.to;
+      delete tw[k];
+    });
+    if (sliding) K.refresh(); else paint();
+    return Object.keys(tw).length > 0;
+  } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || anim.playing() || !Object.keys(tw).length) return;
+    if (tw.d && runStep === at()) S[runStep].d = tw.d.to;
+    tw = {}; K.refresh();
+  });
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+
+  // ---------- dragging the fault along pump 1's cable (or tapping a tick) ----------
+  const cg = el('cgrip');
+  let cdrag = null;
+  function dFromY(clientY) {
+    const r = bSvg.getBoundingClientRect();
+    if (!r.height) return null;
+    const y = (clientY - r.top) / r.height * VB_B;
+    return K.clamp(Math.round((y - CY0) / CU / SNAP) * SNAP, 0, LEN);
+  }
+  function setD(v) {
+    const i = at();
+    if (v == null || !isFinite(v) || !hasCtl(i, 'drag')) return;
+    if (tw.d) delete tw.d;
+    if (S[i].d === v) { K.reveal(); return; }
+    S[i].d = v; S[i].touched = true;
+    K.reveal(); K.refresh();
+  }
+  cg.addEventListener('pointerdown', (e) => {
+    if (!hasCtl(at(), 'drag')) return;
+    e.preventDefault();
+    cdrag = e.pointerId;
+    try { cg.setPointerCapture(e.pointerId); } catch (er) { /* moves still arrive while over the strip */ }
+    setD(dFromY(e.clientY));
+  });
+  cg.addEventListener('pointermove', (e) => { if (cdrag !== e.pointerId) return; setD(dFromY(e.clientY)); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => cg.addEventListener(n, () => { cdrag = null; }));
+  cg.addEventListener('keydown', (e) => {
+    const by = { ArrowDown: SNAP, ArrowRight: SNAP, ArrowUp: -SNAP, ArrowLeft: -SNAP }[e.key];
+    if (by == null || !hasCtl(at(), 'drag')) return;
+    e.preventDefault();
+    setD(K.clamp((S[at()].d || 0) + by, 0, LEN));
+  });
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const i = idx(p.step), vv = values(S[i]), o = {};
+    ['rms', 'pk', 'at'].forEach((k) => { o[k] = hiddenK(i, k) ? '?' : vv[k]; });
+    return o;
+  });
+  el('finish').textContent = FINISH;
+  let reentry = false;
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i];
+    if (i !== lastStep) {
+      lastStep = i; stopAll(); enter('stepbox');
+      if (d.show) { S[i] = fresh(i); entry(i); }
+      else if (S[i].res === 'right' && d.slideTo != null) S[i].d = d.slideTo;
+      if (!reentry) { reentry = true; try { K.refresh(); } finally { reentry = false; } return; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+
+    const st = S[i], right = st.res === 'right', lv = live(i), v = calc(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    task.textContent = clean(d.show ? d.text : d.task);
+
+    const has = (c) => hasCtl(i, c);
+    el('ctl').hidden = !['sets', 'tie', 'mot', 'strike', 'min'].some(has);
+    el('setsGrp').hidden = !has('sets');
+    el('tieGrp').hidden = !has('tie');
+    el('motGrp').hidden = !has('mot');
+    el('strikeGrp').hidden = !has('strike');
+    el('minGrp').hidden = !has('min');
+    ['G1', 'G2', 'G3'].forEach((n) => setBtns[n].el.setAttribute('aria-pressed', st.on[n] ? 'true' : 'false'));
+    tieBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.tie === (k === 1) ? 'true' : 'false'));
+    motBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.mot === MOTS[k][0] ? 'true' : 'false'));
+    strikeBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.strike === STRIKES[k][0] ? 'true' : 'false'));
+    minBtn.el.setAttribute('aria-pressed', isMin(st) ? 'true' : 'false');
+
+    RO.rms.el.classList.toggle('bad', !hiddenK(i, 'rms') && st.d != null && v.tot > 0 && (v.tot > ICU || v.tot < TRIP));
+    RO.pk.el.classList.toggle('bad', !hiddenK(i, 'pk') && !!v.pk && v.pk.v > ICM);
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+
+    replayBtn.el.hidden = !lv;
+    el('tools').hidden = !lv;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, k) => {
+      x.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, opts[k]));   // one flex item, so the words wrap as one line of text
+      x.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((k) => { BOX[k].hidden = +k !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? (d.rightFb || 'That’s it.') : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = f;
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    why.textContent = d.show ? '' : d.why;
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    paint();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const near = (a, b, tol) => K.near(a, b, tol == null ? 1e-9 : tol);
+  const atB = (over) => calc(mk(Object.assign({}, B0, over || {})));
+  K.check('The symmetrical current can reach the full load current multiplied by the reciprocal of the sub-transient reactance: each 630 kVA set at 440 V is rated 826.7 A, and 826.7 A ÷ 0.15 = 5.5 kA, 6.67 times rated', () =>
+    fx(IR, 1) === '826.7' && near(I2S * 1000 / IR, 1 / XD2) && fx(I2S, 1) === '5.5' && fx(1 / XD2, 2) === '6.67', { source: URL1 });
+  K.check('The breaking capacity Icu must equal or exceed the prospective short-circuit current at the breaker’s point of installation: Q11’s 18 kA covers three sets’ 16.5 kA, but not the 18.9 kA with both motors direct-on-line', () => {
+    const three = atB({ mot: 'stop' }), all = atB();
+    return three.tot <= ICU && all.tot > ICU && fx(three.tot, 1) === '16.5' && fx(all.tot, 1) === '18.9';
+  }, { source: URL2 });
+  K.check('The rated making capacity shall not be less than the prospective peak short-circuit current: struck at a voltage zero, the first peak of 38.6 kA passes Q11’s Icm of 36 kA; struck at a voltage peak, 24.4 kA does not', () => {
+    const z = atB({ strike: 'zero' }), pp = atB({ strike: 'peak' });
+    return fx(z.pk.v, 1) === '38.6' && z.pk.v > ICM && fx(pp.pk.v, 1) === '24.4' && pp.pk.v < ICM;
+  }, { source: URL3 });
+  K.check('If the short occurs where the voltage is at zero, the DC component is at its maximum and the peak is almost two times the symmetrical peak: with nothing decaying, the first peak would be 2 × √2 × 18.93 = 53.6 kA; with the decays it is 38.6 kA; struck at a voltage peak there is no offset', () => {
+    const E = 3 * I2S + 2 * IM;
+    let m = 0;
+    for (let k = 0; k <= 1000; k++) { const t = k * CYCLE / 1000 / 1000; m = Math.max(m, Math.SQRT2 * E * (1 - Math.cos(W * t))); }
+    return fx(m, 1) === '53.6' && near(m / E, 2 * Math.SQRT2, 1e-6) && near(iAt(3 * I2S, 2 * IM, 'zero', 0), 0, 1e-9) &&
+      near(iAt(3 * I2S, 2 * IM, 'peak', 0), 0, 1e-9) && atB({ strike: 'zero' }).pk.v < m;
+  }, { source: URL4 });
+  K.check('The maximum asymmetrical short-circuit current must be assumed to be 10 times the aggregate rated generator currents plus 4 times the aggregate rated currents of the motors: 10 × 3 × 826.7 A + 4 × 2 × 200 A = 26.4 kA', () =>
+    fx((10 * 3 * IR + 4 * 2 * MOT_A) / 1000, 1) === '26.4' && STEPS[I.us].answer === 26.4, { source: URL6 });
+  K.check('The motors’ contribution is significant, though the great majority comes from the local generation: both motors give 2.4 kA of the 18.9 kA, the three sets the other 16.5 kA', () => {
+    const all = atB();
+    return fx(all.sm, 1) === '2.4' && fx(all.ss, 1) === '16.5' && all.sm > 0.1 * all.tot && all.ss > 0.8 * all.tot;
+  });
+  K.check('Only a closed path feeds the fault: with Q5 open, G2 and the motors add nothing; on drives or stopped the motors add nothing; with no fault nothing flows; and each source adds its own share', () => {
+    const a = atB({ tie: false }), b = atB({ mot: 'drive' }), c = atB({ mot: 'stop' }), z = atB({ d: null }), one = atB({ on: ONE, mot: 'stop' });
+    return a.src.G2 === 0 && a.src.M1 === 0 && near(a.tot, 2 * I2S) && b.src.M1 === 0 && b.src.M2 === 0 && near(b.tot, 3 * I2S) && near(c.tot, 3 * I2S) &&
+      z.tot === 0 && near(one.tot, I2S) && near(atB().tot, 3 * I2S + 2 * IM);
+  });
+  K.check('Down the cable every share shrinks by the same factor: Zs is 254 V ÷ 18.9 kA = 13.4 mΩ; at 50 m each set gives 2.2 kA and the total is 7.6 kA; at 100 m it is 4.8 kA; and the current falls at every 10 m step to 200 m', () => {
+    const v50 = atB({ d: 50 }), v100 = atB({ d: 100 });
+    let falls = true;
+    for (let d = SNAP; d <= LEN; d += SNAP) if (!(atB({ d }).tot < atB({ d: d - SNAP }).tot)) falls = false;
+    return fx(v50.zs, 1) === '13.4' && fx(VPH, 0) === '254' && fx(v50.src.G1, 1) === '2.2' && near(v50.src.M1 / v50.src.G1, IM / I2S, 1e-12) &&
+      fx(v50.tot, 1) === '7.6' && fx(ZC * 50, 0) === '20' && fx(v100.tot, 1) === '4.8' && falls;
+  });
+  K.check('The smallest fault: one set, no motors and the fault 200 m out gives 2.0 kA, below Q11’s 2.5 kA instant trip; at the board the same set gives 5.5 kA, above it', () => {
+    const m200 = atB({ on: ONE, mot: 'stop', d: LEN }), m0 = atB({ on: ONE, mot: 'stop', d: 0 });
+    return fx(m200.tot, 1) === '2.0' && m200.tot < TRIP && m0.tot > TRIP && fx(m0.tot, 1) === '5.5' && isMin(mk({ on: ONE, mot: 'stop' })) && !isMin(mk(B0));
+  });
+  K.check('Worked by hand: 100 × 100 ÷ 5 = 2000 A (slips 20, 500); 5.5 + 5.5 = 11.0 kA (slips 5.5, 2.8); 16.5 + 1.2 = 17.7 kA (slips 18.9, 16.5); 2.83 × 18.9 = 53.5 kA (slips 26.7, 37.8); 254 ÷ 53.4 mΩ = 4.8 kA (slips 6.4, 18.9); 10 × 2480 + 4 × 400 A = 26.4 kA (slips 24.8, 9.9)', () => {
+    const sl = (k) => STEPS[k].slips.map((s) => s.value).join();
+    return 100 * 100 / 5 === 2000 && STEPS[I.tx].answer === 2000 && sl(I.tx) === '20,500' && fx(100 * 100 / 5 / 100, 0) === '20' &&
+      fx(2 * I2S, 1) === '11.0' && STEPS[I.two].answer === 11 && sl(I.two) === '5.5,2.8' && fx(I2S / 2, 1) === '2.8' &&
+      fx(3 * I2S + IM, 1) === '17.7' && fx(calc(mk(Object.assign({}, STEPS[I.drv].base, { pend: [] }))).tot, 1) === '17.7' && STEPS[I.drv].answer === 17.7 && sl(I.drv) === '18.9,16.5' &&
+      fx(2.83 * 18.9, 1) === '53.5' && fx(Math.SQRT2 * 18.9, 1) === '26.7' && fx(2 * 18.9, 1) === '37.8' && fx(2 * Math.SQRT2, 2) === '2.83' && STEPS[I.pkw].answer === 53.5 && sl(I.pkw) === '26.7,37.8' &&
+      fx(VPH / (13.4 + 40), 1) === '4.8' && fx(VPH / 40, 1) === '6.4' && STEPS[I.far].answer === 4.8 && sl(I.far) === '6.4,18.9' &&
+      fx(10 * 3 * IR / 1000, 1) === '24.8' && fx((10 * IR + 4 * 2 * MOT_A) / 1000, 1) === '9.9' && sl(I.us) === '24.8,9.9' &&
+      STEPS[I.tx].want === '2000 A' && STEPS[I.two].want === '11.0 kA' && STEPS[I.drv].want === '17.7 kA' && STEPS[I.pkw].want === '53.5 kA' && STEPS[I.far].want === '4.8 kA' && STEPS[I.us].want === '26.4 kA';
+  });
+  K.check('Before an answer nothing gives it away: every puzzle opens unanswered; Fault current shows ? on screens 3, 7 and 11 and First peak on screens 3 and 7; G3’s share waits for screen 3’s answer and M2’s for screen 7’s; and both show their readouts after the answer', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      const o3 = K.at({ step: I.two }), o7 = K.at({ step: I.drv }), o11 = K.at({ step: I.far });
+      const ok = DO.every((i) => S[i].res === null && S[i].pick === null) && o3.rms === '?' && o3.pk === '?' && o7.rms === '?' && o7.pk === '?' && o11.rms === '?' && calc(S[I.two]).src.G3 === 0 && calc(S[I.drv]).src.M2 === 0 && calc(S[I.drv]).src.M1 === 0;
+      S[I.drv].res = 'right'; S[I.two].res = 'right';
+      return ok && K.at({ step: I.drv }).rms !== '?' && K.at({ step: I.two }).rms !== '?';
+    } finally { S = keep; }
+  });
+  K.check('Every motion settles within 4.5 s, and each move shows its effect within about 3 s: the bars grow in ' + DUR.grow + ' s, the trace is drawn in ' + DUR.sweep + ' s, and the fault slides to 100 m in ' + DUR.slide + ' s', () =>
+    DUR.grow <= 1 && DUR.sweep <= 3 && DUR.demoDelay + Math.max(DUR.demoGrow, DUR.demoSweep) <= 4.5 && DUR.slideDelay + DUR.slide <= 3);
+
+  K.ready();
+</script>

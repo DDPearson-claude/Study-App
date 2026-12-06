@@ -1,0 +1,1221 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done, .work { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  /* The pictures and the puzzle: stacked on a phone, side by side when there is room. */
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  .pane .dev { max-width: 26rem; margin: 0 auto; }
+  .pane .dev + svg.sl { margin-top: 4px; }
+  .wrap { position: relative; max-width: 26rem; margin-inline: auto; }
+  svg.pic, svg.sl { display: block; width: 100%; max-width: 26rem; margin-inline: auto; height: auto; -webkit-user-select: none; user-select: none; }
+  svg.pic *, svg.sl * { pointer-events: none; }
+  .grip { position: absolute; touch-action: none; border-radius: 10px; }
+  .grip:focus { outline: none; }
+  .grip:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
+  .fgrip { cursor: ew-resize; }
+  .pgrip { cursor: ns-resize; }
+  .ctl { max-width: 26rem; margin-inline: auto; display: grid; gap: 12px; }
+  .grp .k-label { margin: 0 0 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ctl .row .k-btn { flex: 1 1 6.5rem; min-height: 44px; white-space: normal; }
+  .sw .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .spins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 8px 16px; }
+  .spin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+  .spin .nm { flex: 1 1 6rem; font-weight: 600; }
+  .spin .ud { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .spin .ud .k-btn { width: 44px; min-width: 44px; height: 44px; padding: 0; font-size: 1.25rem; line-height: 1; }
+  .spin .val { min-width: 4.8rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ghint { margin: 0; }
+  .side .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }
+  .k-readout.bad .k-readout-value { color: var(--k-warn); }
+  .work { font-variant-numeric: tabular-nums; line-height: 1.65; }
+  .work p { margin: 0; }
+  .work p.in { padding-left: 1.2rem; }
+  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+
+  /* The chart */
+  .pic .grid { stroke: var(--k-line); stroke-width: 1; }
+  .pic .ax { stroke: var(--k-muted); stroke-width: 1.2; }
+  .pic .crv { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .crv.dash { stroke-dasharray: 8 5; stroke-linecap: butt; }
+  .pic .band { fill: var(--k-fill3); stroke: var(--k-ink); stroke-width: 1.3; stroke-linejoin: round; }
+  .pic .fline { stroke: var(--k-accent2); stroke-width: 2; }
+  .pic .guide { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .pic .dot { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .pic .knob { fill: var(--k-accent2); }
+  .pic .knobr { fill: none; stroke: var(--k-on-accent2); stroke-width: 1.6; }
+  .pic .ring { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2; }
+  .pic .gap { fill: none; stroke: var(--k-ink); stroke-width: 2; }
+  .pic .gap.bad { stroke: var(--k-warn); }
+  .pic .mrg { fill: none; stroke: var(--k-muted); stroke-width: 2; }
+  .pic .run { stroke: var(--k-accent2); stroke-width: 4.5; stroke-linecap: round; }
+  .pic .clock { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2.6; }
+  .pic .bar1 { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.6; }
+  .pic .bar2 { fill: var(--k-fill3); stroke: var(--k-ink); stroke-width: 1.6; }
+  .pic .bar2.bad { fill: var(--k-warn); fill-opacity: .22; stroke: var(--k-warn); stroke-width: 2; }
+  .pic .ref { stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 6 4; }
+  .pic text { paint-order: stroke fill; stroke: var(--k-bg); stroke-width: 3.5px; stroke-linejoin: round; }
+  .pic .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .pic .hd { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .pic .lab { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .pic .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .pic .labk { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .pic .labw { font: 600 13px var(--k-font); fill: var(--k-warn); }
+  .pic .labm { font: 600 13px var(--k-font); fill: var(--k-muted); }
+
+  /* The single-line diagram */
+  .sl text { paint-order: stroke fill; stroke: var(--k-bg); stroke-width: 3.5px; stroke-linejoin: round; }
+  .sl .w { stroke: var(--k-ink); stroke-width: 2; }
+  .sl .bus { stroke: var(--k-ink); stroke-width: 5; stroke-linecap: round; }
+  .sl .w.dead, .sl .bus.dead { stroke: var(--k-muted); }
+  .sl .arw { fill: var(--k-ink); stroke: none; }
+  .sl .arw.dead { fill: var(--k-muted); stroke: none; }
+  .sl .mot { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .sl .mot.dead { stroke: var(--k-muted); }
+  .sl .slm { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .sl .slm.dead { fill: var(--k-muted); }
+  .sl .box, .sl .fbox { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .sl .fbox.bad { stroke: var(--k-warn); stroke-width: 2.2; }
+  .sl .ct { fill: var(--k-ink); }
+  .sl .blade { stroke: var(--k-ink); stroke-width: 2.4; stroke-linecap: round; transform-box: view-box; }
+  .sl .blade.open { transform: rotate(-38deg); }
+  .sl .fin { stroke: var(--k-ink); stroke-width: 2; }
+  .sl .fin.gone { opacity: 0; }
+  .sl .zone { fill: var(--k-sunk); opacity: 0; }
+  .sl .zone.on { opacity: 1; }
+  .sl .zl, .sl .fm, .sl .sbl { opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+  .sl .zl.on, .sl .fm.on, .sl .sbl.on { opacity: 1; visibility: visible; transition: opacity .45s ease, visibility 0s linear 0s; }
+  .sl .zl, .sl .slb, .sl .sbl { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .sl .sbl.bad { fill: var(--k-warn); }
+  .sl .sll { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .sl .slo { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .sl .fz { fill: none; stroke: var(--k-warn); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .sl .fzt { font: 600 13px var(--k-font); fill: var(--k-warn); }
+  .sl .zone, .sl .fin { transition: opacity .45s ease; }
+  .sl .blade { transition: transform .45s ease; }
+  .sl .w, .sl .bus, .sl .mot, .sl .fbox { transition: stroke .45s ease; }
+  .sl .arw, .sl .slm { transition: fill .45s ease; }
+  svg.sl.snap *, html.k-testing svg.sl * { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) { svg.sl * { transition: none !important; } }
+</style>
+
+<p class="lead">An example board’s protection beside its single-line diagram: an incomer relay starting at 1000 A, a feeder relay starting at 500 A with TMS 0.15, and a pump’s MCCB.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="board">
+      <figure class="pane">
+        <p class="k-label dev" id="dev"></p>
+        <svg class="sl" id="ssvg" viewBox="0 0 340 118" width="100%" role="img" aria-label=""></svg>
+        <div class="wrap" id="wrap">
+          <svg class="pic" id="csvg" viewBox="0 0 340 362" width="100%" role="img" aria-label=""><g id="cart"></g></svg>
+          <div class="grip pgrip" id="pgrip" aria-hidden="true" hidden></div>
+          <div class="grip fgrip" id="fgrip" role="slider" aria-label="Fault current" tabindex="-1" hidden></div>
+        </div>
+        <div class="ctl" id="ctl">
+          <div class="grp" id="modeGrp"><p class="k-label">Mode</p><div class="row sw" id="modeRow"></div></div>
+          <div class="grp" id="onGrp"><p class="k-label">Fault on</p><div class="row sw" id="onRow"></div></div>
+          <div class="grp" id="mccbGrp"><p class="k-label">MCCB</p><div class="row sw" id="mccbRow"></div></div>
+          <div class="grp" id="majGrp"><p class="k-label">Major fuse</p><div class="row sw" id="majRow"></div></div>
+          <div class="spins" id="spins"></div>
+          <p class="k-hint ghint" id="ghint"></p>
+        </div>
+      </figure>
+      <div class="side">
+        <div class="k-readouts" id="outs"></div>
+        <div class="work" id="work"></div>
+        <p class="say" id="say"></p>
+        <div class="row tools" id="tools"></div>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every setting is an example. The relay curves follow the standard inverse rule. The band and the heat bars are sketches.</p>
+
+<script>
+  // ---------- the chart: current 100 A to 100 kA, time 0.01 s to 1000 s, both on power-of-ten scales ----------
+  const PL = 44, PR = 330, PT = 26, PB = 276, VBH = 362;
+  const DX = (PR - PL) / 3, DY = (PB - PT) / 5;
+  const TICKY = PB + 15, HY = PB + 40, HR = 18, TITLEY = PB + 78, TITLE0 = PB + 40, VB0 = PB + 50;
+  let vbh = VBH;
+  const xI = (a) => PL + (Math.log10(a) - 2) * DX;
+  const yT = (t) => PB - (Math.log10(t) + 2) * DY;
+  const Iof = (x) => Math.pow(10, (x - PL) / DX + 2);
+  const F_LO = 200, F_HI = 10000;
+  const SNAPS = [];
+  [100, 1000, 10000].forEach((dec) => [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8].forEach((m) => { const v = Math.round(m * dec); if (v >= F_LO && v <= F_HI) SNAPS.push(v); }));
+  const snapFault = (a) => SNAPS.reduce((b, v) => (Math.abs(Math.log(v / a)) < Math.abs(Math.log(b / a)) ? v : b), SNAPS[0]);
+  const EPS = 1e-9;
+
+  // ---------- the relays: standard inverse, PSM = I ÷ Is, t = TMS × 0.14 ÷ (PSM^0.02 − 1) ----------
+  const K_SI = 0.14, A_SI = 0.02, PSM_MAX = 20, T_TOP = 1000;
+  const FDR_IS = 500, FDR_TMS = 0.15, INC_IS = 1000;
+  const TMS_R = [0.05, 0.3, 0.01], MARG = [0.2, 0.4, 0.05];
+  const tSI = (tms, psm) => tms * K_SI / (Math.pow(psm, A_SI) - 1);
+  // A relay never trips at or below its start current.
+  const relT = (Is, tms, I) => (I / Is > 1 + EPS ? tSI(tms, I / Is) : Infinity);
+  const startPsm = (tms) => Math.pow(1 + tms * K_SI / T_TOP, 1 / A_SI);   // where its curve drops below 1000 s
+
+  // ---------- the MCCB's band: a sketch of a thermal-magnetic breaker of rating In ----------
+  const MC_K = 20, MC_TOP = 2, MAG_LO = 8, MAG_HI = 12, T_MAG_LO = 0.01, T_MAG_HI = 0.02, MCCBS = [160, 250];
+  const thermal = (In, I) => MC_K * In * In / (I * I - In * In);
+  function band(In, I) {
+    if (!(I > In * (1 + EPS))) return { lo: Infinity, hi: Infinity };
+    const th = thermal(In, I);
+    return { lo: I >= MAG_LO * In - EPS ? T_MAG_LO : th, hi: I >= MAG_HI * In - EPS ? T_MAG_HI : MC_TOP * th };
+  }
+
+  // ---------- the fuse pair: a sketch where pre-arcing I²t rises with the square of the rating ----------
+  const MINOR = 125, MAJORS = [160, 200, 250], TOT = 2.5, RULE = 1.6;
+  const fuse = (maj) => { const bar = Math.pow(maj / MINOR, 2); return { bar, ratio: maj / MINOR, disc: bar > TOT }; };
+
+  // ---------- who opens ----------
+  const AREA = { mccb: 'pump', fdr: 'sec', inc: 'half' };
+  const AREA_W = { pump: 'the pump', sec: 'the section board', half: 'all of half A' };
+  const BRKN = { mccb: 'MCCB', fdr: 'Feeder breaker', inc: 'Incomer' };
+  const BRKW = { mccb: 'the MCCB', fdr: 'the feeder breaker', inc: 'the incomer' };
+  const CRVW = { mccb: 'the MCCB’s band', fdr: 'the feeder relay’s curve', inc: 'the incomer relay’s curve' };
+  // Nearest device first. The gap is the quickest device behind, less the nearest device's latest time.
+  function judge(c, I) {
+    const T = { fdr: relT(FDR_IS, FDR_TMS, I), inc: relT(INC_IS, c.tms, I) };
+    const B = c.on === 'pump' ? band(c.mccb, I) : null;
+    const chain = c.on === 'pump' ? ['mccb', 'fdr', 'inc'] : ['fdr', 'inc'];
+    const lo = (id) => (id === 'mccb' ? B.lo : T[id]), hi = (id) => (id === 'mccb' ? B.hi : T[id]);
+    const n = chain[0], b = chain.slice(1).reduce((p, q) => (lo(q) < lo(p) ? q : p));
+    const r = { n, b, T, B, tN: hi(n), tNlo: lo(n), tB: lo(b), gap: Infinity, opens: 'none', who: null, may: false };
+    if (r.tN === Infinity) return r;
+    if (r.tB < Infinity) r.gap = r.tB - r.tN;
+    if (r.gap > 0) { r.opens = 'n'; r.who = n; }
+    else if (r.tB < r.tNlo) { r.opens = 'b'; r.who = b; }
+    else { r.opens = 'both'; r.who = b; r.may = true; }
+    return r;
+  }
+  const r2d = (v) => Math.round(v * 100) / 100;
+  const isBad = (r, margin) => r.gap < Infinity && r2d(r.gap) < margin - EPS;
+
+  // ---------- numbers as the lesson writes them ----------
+  const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d);
+  const trim = (v, d) => String(+(+v).toFixed(d));
+  const sgn2 = (v) => { const r = r2d(v); return (r < 0 ? '−' : '') + Math.abs(r).toFixed(2); };
+  const fmtA = (a) => (a >= 1000 ? trim(a / 1000, 2) + ' kA' : trim(a, 0) + ' A');
+  const num = (n) => (n >= 10000 ? String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : trim(n, 0));
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const opt3 = (o, want, h1, h2) => { const w = o.filter((x) => x !== want), m = {}; m[w[0]] = h1; m[w[1]] = h2; return m; };
+  const snapTo = (v, step, lo, hi) => +K.clamp(Math.round(v / step) * step, lo, hi).toFixed(6);
+
+  // ---------- motion ----------
+  const DUR = { move: 0.5, demoDelay: 0.8, glide: 1.0, sweep: 2.4, second: 2.0, slide: 1.2, climbDelay: 0.6, climb: 1.8, fade: 0.5 };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const O3 = ['Both: they carry the same current, so half A goes dark', 'The feeder breaker: the section board goes dark', 'The incomer: it is the bigger breaker, so half A goes dark'];
+  const O5 = ['Yes: the curves never cross', 'No: 0.11 s is less than the margin', 'Yes: the incomer still waits longer'];
+  const O13 = ['Yes: the top of the range is the worst case', 'No: near 1 kA the MCCB’s band overlaps the relay’s curve', 'Yes: the MCCB is nearer the fault'];
+  const O14 = ['The feeder opens: it is nearer', 'The incomer opens first, and half A goes dark', 'Nothing: earth faults draw too little to trip'];
+  const STEPS = [
+    { name: 'Halfway', kind: 'typed', field: 'half', unit: 'A', decimals: 0, bare: true, base: { fault: null },
+      task: 'On the current axis, the 100 A and 1000 A marks are one decade apart. What current sits exactly halfway between them? Give it to the nearest amp.',
+      answer: 316, want: '316 A',
+      slips: [{ value: 550, hint: 'That reads the axis as linear. Equal steps are equal ratios.' }, { value: 500, hint: '500 A sits about 70% of the way across.' }],
+      hint: 'Halfway means the same ratio each side.',
+      why: 'Each half is the same ratio: √10 = 3.16. 100 × 3.16 = 316 A. And 316 × 3.16 = 1000 A.',
+      read: 'On the current axis, the 100 A and 1000 A marks are one decade apart. What current sits exactly halfway between them? Give it to the nearest amp.' },
+    { name: 'Follow the line', show: true, climb: true, base: { fault: 2000 }, ctl: ['fault', 'on'],
+      text: 'Discrimination is something you set. Every device between a fault and its source carries the fault current at the same moment. So each must wait a different time. The one nearest the fault must run out first. Here the feeder relay starts at 500 A and waits 0.75 s. The incomer relay starts at 1000 A and waits 2.21 s. Follow the fault line up the chart. The device whose curve it meets first opens. Only the section board goes dark.',
+      read: 'At 2 kA the fault line meets the feeder relay’s curve first, at 0.75 s. The incomer’s curve is higher, at 2.21 s. Only the section board goes dark.' },
+    { name: 'Which opens?', kind: 'pick', base: { fault: 1500 }, hide: ['opens', 'gap', 'brk', 'out'],
+      task: 'A fault on the section board draws 1.5 kA. Which breaker opens, and what goes dark?',
+      opts: O3, want: O3[1], hints: opt3(O3, O3[1], 'Both carry it. Which time runs out first?', 'Size does not decide it. Time does.'),
+      why: 'Both carry 1.5 kA. The feeder relay waits 0.95 s. The incomer waits 3.78 s. So the fault is gone before the incomer’s time runs out.',
+      read: 'A fault on the section board draws 1.5 kA. Which breaker opens, and what goes dark?' },
+    { name: 'The gap', show: true, base: { fault: 10000 }, ctl: ['margin', 'fault'],
+      demo: [{ at: DUR.demoDelay, dur: DUR.glide, set: (st) => { st.margin = 0.35; } }],
+      text: 'The gap is the time between the nearest device’s curve and the next, at one current. Engineers call it the [[coordination time interval]]. The gap must be at least a margin. The margin leaves room for the first breaker to open and for errors in the relays. A typical margin is 0.2 to 0.4 s.[^1] At 10 kA this pair has a gap of 0.31 s. A gap below the margin turns red.',
+      read: 'At 10 kA the gap is 0.65 − 0.34 = 0.31 s. Against a 0.35 s margin it turns red.' },
+    { name: 'Enough gap?', kind: 'pick', base: { tms: 0.15, fault: 10000, margin: 0.3 }, hide: ['gap', 'brk'],
+      task: 'The incomer is now at TMS 0.15. Its curve never crosses the feeder relay’s. At 10 kA it waits 0.11 s longer. With a 0.3 s margin, do they discriminate?',
+      opts: O5, want: O5[1], hints: opt3(O5, O5[1], 'Not crossing is not enough. The gap must cover the margin.', 'Not crossing is not enough. The gap must cover the margin.'),
+      why: 'The feeder breaker takes time to open. Real relays have errors too. 0.11 s may not cover them, so the incomer could trip as well.',
+      read: 'The incomer is now at TMS 0.15. Its curve never crosses the feeder relay’s. At 10 kA it waits 0.11 s longer. With a 0.3 s margin, do they discriminate?' },
+    { name: 'Grade low', show: true, base: { tms: 0.1, fault: 2000 }, ctl: ['fault'],
+      demo: [{ at: DUR.demoDelay, dur: DUR.glide, set: (st) => { st.tms = 0.11; } }],
+      end: (st) => { st.fault = 10000; },
+      text: 'Now grade the incomer at 2 kA, where the feeder relay waits 0.75 s. TMS 0.10 gives the incomer 1.00 s. That is a gap of only 0.26 s. So round up to 0.11, which waits 1.10 s. Now drag the fault up towards 10 kA. As the current rises, the gap shrinks. The curves cross near 7 kA. Above that the incomer opens first, and all of half A goes dark.',
+      read: 'Graded at 2 kA, TMS 0.11 leaves a gap of 0.36 s. At 10 kA the incomer’s curve is below the feeder relay’s. So half A goes dark.' },
+    { name: 'How long?', kind: 'typed', field: 'tinc', unit: 's', decimals: 2, base: { tms: 0.11, fault: 10000 }, hide: ['opens', 'tN', 'gap', 'work', 'brk', 'out', 'idot'],
+      task: 'The incomer starts at 1000 A, standard inverse, TMS 0.11. A 10 kA fault flows on the section board. How long does the incomer wait? Give it to two decimal places.',
+      answer: 0.33, want: '0.33 s',
+      slips: [{ value: 1.1, hint: 'That is its time at 2 kA. At 10 kA its PSM is 10.' }, { value: 0.25, hint: 'That uses the feeder relay’s PSM of 20. The incomer starts at 1000 A.' }, { value: 2.97, hint: 'That leaves out the TMS. Multiply by 0.11.' }],
+      hint: 'Find its PSM first. Then use the standard inverse rule.',
+      why: 'Its PSM is 10, and 10^0.02 = 1.0471. So t = 0.11 × 0.14 ÷ 0.0471 = 0.33 s. The feeder relay waits 0.34 s. So the incomer trips first.',
+      read: 'The incomer starts at 1000 A, standard inverse, TMS 0.11. A 10 kA fault flows on the section board. How long does the incomer wait? Give it to two decimal places.' },
+    { name: 'Grade at the top', show: true, cmp: 2000, base: { tms: 0.22, fault: 2000 }, ctl: ['tms', 'fault'],
+      demo: [{ at: DUR.demoDelay, dur: DUR.sweep, set: (st) => { st.fault = 10000; } }],
+      text: 'The gap is smallest at the maximum fault current, so grade there. Here is why. The incomer’s curve has the feeder relay’s shape. Its higher start current slides it right. Its TMS slides it up. Low down, both curves are steep. There the slide right lifts the incomer’s time a long way. High up, both curves flatten. There the TMS does most of the work.',
+      read: 'At TMS 0.22 the gap is 0.31 s at 10 kA and 1.46 s at 2 kA. Lowering the TMS closes the gap at 10 kA first.' },
+    { name: 'The right TMS', kind: 'typed', field: 'tmsq', unit: '', decimals: 2, base: { tms: 0.11, fault: 10000 }, hide: ['opens', 'tN', 'gap'],
+      task: 'Grade at 10 kA instead. The feeder relay waits 0.34 s. At TMS 1 the incomer would wait 2.97 s. What is the smallest TMS that leaves a gap of at least 0.3 s? Give it to two decimal places.',
+      answer: 0.22, want: '0.22',
+      slips: [{ value: 0.21, hint: 'Round up. 0.21 leaves a gap of 0.28 s.' }, { value: 0.1, hint: 'Add the feeder relay’s 0.34 s first.' }, { value: 0.11, hint: 'That was graded at 2 kA.' }],
+      hint: 'Find the time the incomer needs. Then divide by 2.97 s.',
+      why: '0.34 + 0.3 = 0.64 s. 0.64 ÷ 2.97 = 0.215, so round up to 0.22. It waits 0.65 s, which leaves a gap of 0.31 s.',
+      rightSet: (st) => { st.tms = 0.22; },
+      read: 'Grade at 10 kA instead. The feeder relay waits 0.34 s. At TMS 1 the incomer would wait 2.97 s. What is the smallest TMS that leaves a gap of at least 0.3 s? Give it to two decimal places.' },
+    { name: 'Fuses by heat', show: true, base: { mode: 'fuse', major: 200 }, ctl: ['mode', 'major'],
+      demo: [{ at: DUR.demoDelay, dur: DUR.glide, set: (st) => { st.major = 160; } }],
+      text: 'Fuses grade by heat. Both fuses carry the same fault current for the same time. So the major fuse must not even start to melt while the minor one clears. That means the minor fuse’s total I²t must stay below the I²t that starts the major’s element melting. Typically the major fuse needs at least 160% of the minor’s rating.[^2] A ratio above two generally grades well.',
+      read: 'A 200 A major’s bar is 2.56. That is over the 125 A minor’s 2.5, so only the minor blows. A 160 A major’s bar is 1.64, so both blow.' },
+    { name: 'The smallest fuse', kind: 'typed', field: 'maj', unit: 'A', decimals: 0, base: { mode: 'fuse', major: 160 }, hide: ['ratio', 'disc'],
+      task: 'A 125 A fuse protects a feeder. The fuse behind it must be at least 160% of its rating. What is the smallest rating it can have?',
+      answer: 200, want: '200 A',
+      slips: [{ value: 285, hint: 'That adds 160 A on top. Take 160% of 125 A.' }, { value: 250, hint: 'That is the comfortable ratio of two. The minimum is lower.' }, { value: 78, hint: 'That divides by 1.6. The major fuse is the bigger one.' }],
+      hint: 'Multiply 125 A by 1.6.',
+      why: '125 × 1.6 = 200 A. Its bar is 2.56, which just clears the minor’s 2.5.',
+      rightSet: (st) => { st.major = 200; },
+      read: 'A 125 A fuse protects a feeder. The fuse behind it must be at least 160% of its rating. What is the smallest rating it can have?' },
+    { name: 'A band', show: true, base: { on: 'pump', fault: 10000, mccb: 160 }, ctl: ['mccb', 'fault', 'on'],
+      demo: [{ at: DUR.demoDelay, dur: DUR.glide, set: (st) => { st.mccb = 250; } }, { at: DUR.second, dur: DUR.slide, set: (st) => { st.fault = 1000; } }],
+      text: 'Now the fault is on the pump circuit, past a 160 A MCCB. Its curve is a band, because a real breaker’s time falls within limits. A line would hide an overlap. Read the gap from the band’s top edge. This MCCB clears 10 kA within 0.02 s. That leaves a gap of 0.32 s. Now switch to a 250 A MCCB. Its band has a different shape from the relay’s curve. Low down, the band rises into the curve.',
+      read: 'The 160 A MCCB’s band stays below the feeder relay’s curve at every current. A 250 A MCCB’s band overlaps it near 1 kA.' },
+    { name: 'Every current?', kind: 'pick', base: { on: 'pump', mccb: 250, fault: 10000 },
+      task: 'A 250 A MCCB replaces the 160 A one. At 10 kA the gap to the feeder relay is still 0.32 s. Does the pair discriminate at every current?',
+      opts: O13, want: O13[1], hints: opt3(O13, O13[1], 'That holds for curves of one shape. These differ.', 'Nearer only wins if its time runs out first.'),
+      why: 'At 1 kA the feeder relay waits 1.50 s. That is inside the MCCB’s band, which runs from 1.33 to 2.67 s. Either may open. Check the whole range.',
+      read: 'A 250 A MCCB replaces the 160 A one. At 10 kA the gap to the feeder relay is still 0.32 s. Does the pair discriminate at every current?' },
+    { name: 'Earth faults', kind: 'pick', base: { fault: null }, cap: 'The chart draws no earth-fault settings.', rightOut: 'inc',
+      task: 'On an earthed board, the incomer’s earth-fault setting is quicker than any setting on the feeder. An earth fault on the section board draws real current. What happens?',
+      opts: O14, want: O14[1], hints: opt3(O14, O14[1], 'Nearer only wins if its time runs out first.', 'That holds on an insulated board. This one is earthed.'),
+      why: 'Earth-fault settings need grading like the rest. The incomer’s runs out first, so half A goes dark.',
+      read: 'On an earthed board, the incomer’s earth-fault setting is quicker than any setting on the feeder. An earth fault on the section board draws real current. What happens?' },
+  ];
+  const IX = { half: 0, follow: 1, which: 2, gapS: 3, disc: 4, low: 5, tinc: 6, top: 7, tmsq: 8, fuses: 9, maj: 10, band: 11, every: 12, earth: 13 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const OUTK = ['opens', 'tN', 'gap', 'ratio', 'disc'];
+  const REL_ALL = ['mode', 'fault', 'on', 'tms', 'margin', 'mccb'], FUSE_ALL = ['mode', 'major'];
+  const FINISH = 'Discrimination is something you set. Each device waits a different time, and the one nearest the fault runs out first. The gap must be at least a margin, at every current the fault can reach.';
+  const URL_SEL = 'https://selinc.com/api/download/103018?lang=en-us';
+  const URL_GE = 'https://www.gevernova.com/electrification/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf';
+  const URL_IEEE = 'https://r5.ieee.org/houston/wp-content/uploads/sites/32/2016/01/2015-11-03-Overcurrent-Coordination-Industrial-Applications.pdf';
+  const URL_ABS = 'https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf';
+  const URL_PE = 'https://www.plantengineering.com/making-sense-of-time-current-curves/';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+
+  // ---------- each step's state ----------
+  function mk(b) {
+    b = b || {};
+    const pick = (k, v) => (b[k] === undefined ? v : b[k]);
+    return { mode: pick('mode', 'rel'), on: pick('on', 'sec'), fault: pick('fault', 2000), tms: pick('tms', 0.22), margin: pick('margin', 0.3), mccb: pick('mccb', 160), major: pick('major', 200),
+      pick: null, res: null, why: false, tries: 0, shown: false, fbText: '', touched: false };
+  }
+  const fresh = (i) => mk(STEPS[i].base);
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false;
+  const idx = (v) => K.clamp(Math.round(v), 0, STEPS.length - 1);
+  const live = (i) => !finished && !!STEPS[i].show;
+  const ctlOf = (i) => (S[i].mode === (STEPS[i].base.mode || 'rel') ? STEPS[i].ctl || [] : S[i].mode === 'rel' ? REL_ALL : FUSE_ALL);
+  const hasCtl = (i, c) => live(i) && ctlOf(i).includes(c);
+  const hiddenK = (i, k) => (STEPS[i].hide || []).includes(k) && S[i].res !== 'right';
+  const relLive = (i) => S[i].mode === 'rel' && hasCtl(i, 'tms');
+  function values(st) {
+    const v = { opens: '—', tN: '—', gap: '—', ratio: '—', disc: '—' };
+    if (st.mode === 'fuse') { const f = fuse(st.major); v.ratio = fx(f.ratio, 2); v.disc = f.disc ? 'yes' : 'no'; return v; }
+    if (st.fault == null) return v;
+    const r = judge(st, st.fault);
+    v.opens = r.opens === 'none' ? 'Nothing' : r.opens === 'both' ? 'Both may open' : BRKN[r.who];
+    v.tN = r.tN === Infinity ? 'never trips' : fx(r.tN, 2) + ' s';
+    v.gap = r.gap === Infinity ? 'never trips' : sgn2(r.gap) + ' s';
+    return v;
+  }
+
+  // ---------- words: the working, the .say line ----------
+  function relWork(name, Is, tms, I) {
+    const psm = I / Is, P = trim(psm, 2), head = ': PSM = ' + num(I) + ' ÷ ' + Is + ' = ' + P;
+    if (psm <= 1 + EPS) return [{ name, s: head + '. That is not above 1, so it never trips.' }];
+    return [{ name, s: head }, { s: 't = ' + fx(tms, 2) + ' × 0.14 ÷ (' + P + '^0.02 − 1) = ' + fx(tSI(tms, psm), 2) + ' s', cls: 'in' }];
+  }
+  function mccbWork(In, I) {
+    if (!(I > In * (1 + EPS))) return [{ name: 'MCCB', s: ': ' + fmtA(I) + ' is not above its ' + In + ' A rating, so it never trips.' }];
+    if (I >= MAG_HI * In - EPS) return [{ name: 'MCCB', s: ': ' + fmtA(I) + ' is past 12 × ' + In + ' A, so its top edge is 0.02 s.' }];
+    return [{ name: 'MCCB', s: ' top edge = 2 × 20 × ' + In + '² ÷ (' + num(I) + '² − ' + In + '²) = ' + fx(MC_TOP * thermal(In, I), 2) + ' s' }];
+  }
+  function workLines(i, st) {
+    const d = STEPS[i];
+    if (st.mode !== 'rel' || d.bare || st.fault == null || hiddenK(i, 'work')) return [];
+    const I = st.fault, out = [];
+    if (st.on === 'pump') out.push.apply(out, mccbWork(st.mccb, I));
+    out.push.apply(out, relWork('Feeder relay', FDR_IS, FDR_TMS, I));
+    out.push.apply(out, relWork('Incomer relay', INC_IS, st.tms, I));
+    return out;
+  }
+  const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  function relSay(st) {
+    const I = st.fault, F = fmtA(I), r = judge(st, I), n = r.n, b = r.b;
+    if (r.opens === 'none') return F + ' is not above ' + (n === 'mccb' ? 'the MCCB’s ' + st.mccb + ' A rating' : 'the feeder relay’s 500 A start') + ', so nothing trips.';
+    const met = n === 'mccb' ? 'At ' + F + ' the MCCB clears within ' + fx(r.tN, 2) + ' s, the top of its band.' : 'At ' + F + ' the fault line meets ' + CRVW[n] + ' first, at ' + fx(r.tN, 2) + ' s.';
+    if (r.opens === 'n' && r.gap === Infinity) return met + ' Nothing behind it trips at this current, so only ' + AREA_W[AREA[n]] + ' goes dark.';
+    if (r.opens === 'n') {
+      let s = met + ' ' + cap1(CRVW[b]) + ' is ' + fx(r.gap, 2) + ' s higher, so only ' + AREA_W[AREA[n]] + ' goes dark.';
+      if (isBad(r, st.margin)) s += ' That gap is below the ' + fx(st.margin, 2) + ' s margin, so ' + BRKW[b] + ' could trip as well.';
+      return s;
+    }
+    if (r.opens === 'b') return 'At ' + F + ' ' + CRVW[b] + ' is below ' + CRVW[n] + '. So ' + BRKW[b] + ' opens first, and ' + AREA_W[AREA[b]] + ' goes dark.';
+    return 'At ' + F + ' ' + CRVW[b] + (n === 'mccb' ? ' runs inside the MCCB’s band.' : ' meets ' + CRVW[n] + '.') + ' Either may open, so ' + AREA_W[AREA[b]] + ' may go dark.';
+  }
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (d.bare) return '';
+    if (!d.show && st.res !== 'right') return d.cap || '';
+    if (st.mode === 'fuse') {
+      const f = fuse(st.major), v = fx(f.bar, 2);
+      return f.disc ? 'The ' + st.major + ' A major fuse’s bar is ' + v + '. That is over the 125 A minor’s 2.5, so only the minor fuse blows.'
+        : 'The ' + st.major + ' A major fuse’s bar is ' + v + '. That is under the 125 A minor’s 2.5, so its element starts melting too. Both fuses blow.';
+    }
+    if (st.fault == null) return d.cap || '';
+    let s = relSay(st);
+    if (d.cmp && st.on === 'sec' && st.fault !== d.cmp) {
+      const g2 = judge(st, d.cmp).gap;
+      if (g2 < Infinity) s += ' At ' + fmtA(d.cmp) + ' the gap is ' + sgn2(g2) + ' s.';
+    }
+    return s;
+  }
+  function altText(i, st) {
+    const d = STEPS[i];
+    if (d.bare) return 'Empty log-log axes: current from 100 A to 100 kA along the bottom, time from 0.01 s to 1000 s up the side.' + (st.res === 'right' ? ' A mark at 316 A sits halfway between 100 A and 1000 A.' : '');
+    if (st.mode === 'fuse') return 'Two bars, in units of the minor fuse’s pre-arcing I²t: the 125 A minor fuse’s total I²t, and the ' + st.major + ' A major fuse’s pre-arcing I²t, with a dashed line at the minor’s total.';
+    return 'A time-current chart on log-log axes: the feeder relay’s solid curve, starting at 500 A, and the incomer relay’s dashed curve, starting at 1000 A with TMS ' + fx(st.tms, 2) +
+      (st.on === 'pump' ? ', and the ' + st.mccb + ' A MCCB’s band' : '') + '.' + (st.fault == null ? ' No fault line is drawn.' : ' A fault line stands at ' + fmtA(st.fault) + '.');
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const el = (id) => document.getElementById(id);
+  const cSvg = el('csvg'), cArt = el('cart'), slSvg = el('ssvg');
+  const rd = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: rd(x1), y1: rd(y1), x2: rd(x2), y2: rd(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: rd(cx), cy: rd(cy), r });
+  const dOf = (pts) => pts.map((p, k) => (k ? 'L' : 'M') + rd(p[0]) + ' ' + rd(p[1])).join('');
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: rd(x), y: rd(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  const fade = (node, op) => { if (op < 1) node.setAttribute('opacity', rd(Math.max(0, op))); return node; };
+  function drawPath(g, pts, cls, op, segs) {
+    if (pts.length < 2 || op <= 0.01) return null;
+    const p = fade(add(g, 'path', { class: cls, d: dOf(pts) }), op);
+    for (let k = 1; k < pts.length; k++) segs.push([pts[k - 1][0], pts[k - 1][1], pts[k][0], pts[k][1]]);
+    return p;
+  }
+  const WC = new Map();
+  function textW(s, cls) {
+    const key = cls + '|' + s;
+    if (WC.has(key)) return WC.get(key);
+    let w = 0;
+    try { const t = text(cArt, 0, -40, s, cls, 'start'); w = t.getComputedTextLength(); t.remove(); } catch (e) { w = 0; }
+    if (!(w > 0)) return s.length * (cls === 'tk' || cls === 'ky' ? 7.2 : 7.8);
+    WC.set(key, w + 2);
+    return w + 2;
+  }
+  function segHitsBox(s, b) {
+    const x1 = s[0], y1 = s[1], dx = s[2] - x1, dy = s[3] - y1;
+    const p = [-dx, dx, -dy, dy], q = [x1 - b.x, b.x + b.w - x1, y1 - b.y, b.y + b.h - y1];
+    let t0 = 0, t1 = 1;
+    for (let k = 0; k < 4; k++) {
+      if (p[k] === 0) { if (q[k] < 0) return false; continue; }
+      const r = q[k] / p[k];
+      if (p[k] < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; }
+    }
+    return t0 <= t1;
+  }
+  const boxHit = (a, b, m) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m;
+  // Labels go to the first spot clear of every line, mark and other label. On a second pass a label may
+  // cross the fault line, and its halo keeps it readable. Returns the labels that found no spot.
+  function place(g, items, segs, boxes, soft) {
+    const failed = [];
+    items.forEach((it) => {
+      let done = false;
+      for (let pass = 0; pass < 2 && !done; pass++) {
+        for (const c of it.cands) {
+          const lines = it.lines, w = Math.max.apply(null, lines.map((s) => textW(s, it.cls))), h = 15 * lines.length - 1;
+          const x0 = c[2] === 'end' ? c[0] - w : c[2] === 'middle' ? c[0] - w / 2 : c[0];
+          const b = { x: x0, y: c[1] - 11, w, h };
+          if (b.x < PL + 3 || b.x + b.w > PR - 2 || b.y < PT + 2 || b.y + b.h > PB - 2) continue;
+          const pad = { x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 };
+          if (segs.some((s) => segHitsBox(s, pad)) || (pass === 0 && soft.some((s) => segHitsBox(s, pad))) || boxes.some((o) => boxHit(o, b, 5))) continue;
+          boxes.push(b);
+          lines.forEach((s, k) => fade(text(g, c[0], c[1] + 15 * k, s, it.cls, c[2]), it.op == null ? 1 : it.op));
+          done = true;
+          break;
+        }
+      }
+      if (!done) failed.push(it);
+    });
+    return failed;
+  }
+  // A device whose label found no spot is named in a key along the top instead.
+  function keyRow(g, failed) {
+    let x = 336;
+    failed.filter((it) => it.key).forEach((it) => {
+      const s = it.lines[0], w = textW(s, 'ky');
+      text(g, x, 15, s, 'ky', 'end');
+      if (it.key === 'band') add(g, 'rect', { class: 'band', x: rd(x - w - 22), y: 5, width: 16, height: 11 });
+      else line(g, x - w - 28, 10.5, x - w - 6, 10.5, it.key);
+      x -= w + 38;
+    });
+  }
+  const YTL = { '-2': '0.01', '-1': '0.1', '0': '1', '1': '10', '2': '100', '3': '1000' };
+  const XTL = [[100, '100 A', 'start', -2], [1000, '1 kA', 'middle', 0], [10000, '10 kA', 'middle', 0], [100000, '100 kA', 'end', 2]];
+  function drawAxes(g, ty) {
+    text(g, 6, 15, 'Time (s)', 'hd', 'start');
+    for (let e = -2; e <= 3; e++) {
+      const y = yT(Math.pow(10, e));
+      if (e > -2 && e < 3) line(g, PL, y, PR, y, 'grid');
+      line(g, PL - 4, y, PL, y, 'ax');
+      text(g, PL - 7, y + 4.5, YTL[e], 'tk', 'end');
+      if (e < 3) for (let m = 2; m <= 9; m++) { const ym = yT(m * Math.pow(10, e)); line(g, PL - 2.5, ym, PL, ym, 'ax'); }
+    }
+    XTL.forEach((t) => {
+      const x = xI(t[0]);
+      if (t[0] > 100 && t[0] < 100000) line(g, x, PT, x, PB, 'grid');
+      line(g, x, PB, x, PB + 4, 'ax');
+      text(g, x + t[3], TICKY, t[1], 'tk', t[2]);
+    });
+    for (let e = 2; e < 5; e++) for (let m = 2; m <= 9; m++) { const xm = xI(m * Math.pow(10, e)); line(g, xm, PB, xm, PB + 2.5, 'ax'); }
+    line(g, PL, PT, PL, PB, 'ax');
+    line(g, PL, PB, PR, PB, 'ax');
+    text(g, (PL + PR) / 2, ty, 'Fault current, in amps', 'tk');
+  }
+
+  // ---------- the curves and the band as drawn ----------
+  function relPts(Is, tms) {
+    const u0 = Math.log10(startPsm(tms) - 1), u1 = Math.log10(PSM_MAX - 1), n = 80, pts = [];
+    for (let k = 0; k <= n; k++) { const psm = 1 + Math.pow(10, u0 + (u1 - u0) * k / n); pts.push([xI(psm * Is), yT(K.clamp(tSI(tms, psm), 0.01, T_TOP))]); }
+    return pts;
+  }
+  function bandPts(In) {
+    const top = [], low = [], n = 36;
+    const a0 = In * Math.sqrt(1 + MC_TOP * MC_K / T_TOP), a1 = MAG_HI * In;
+    for (let k = 0; k <= n; k++) { const I = a0 * Math.pow(a1 / a0, k / n); top.push([xI(I), yT(K.clamp(MC_TOP * thermal(In, I), 0.01, T_TOP))]); }
+    top.push([xI(a1), yT(T_MAG_HI)], [PR, yT(T_MAG_HI)]);
+    const b0 = In * Math.sqrt(1 + MC_K / T_TOP), b1 = MAG_LO * In;
+    low.push([PR, yT(T_MAG_LO)], [xI(b1), yT(T_MAG_LO)]);
+    for (let k = n; k >= 0; k--) { const I = b0 * Math.pow(b1 / b0, k / n); low.push([xI(I), yT(K.clamp(thermal(In, I), 0.01, T_TOP))]); }
+    return top.concat(low);
+  }
+  // Spots for a curve's label: beside it at a run of times, then around its lower end.
+  function relCands(Is, tms, prefer) {
+    const tEnd = tSI(tms, PSM_MAX), xE = xI(PSM_MAX * Is), yE = yT(tEnd), L = [], R = [];
+    const at = (t) => [xI(Is * Math.pow(1 + tms * K_SI / t, 1 / A_SI)), yT(t)];
+    [0.6, 0.8, 1, 1.3, 1.7, 2.2, 3, 4, 6, 9, 14, 20, 30, 50, 80, 130, 200, 350].forEach((t) => {
+      if (t <= tEnd * 1.08 || t > 900) return;
+      const p = at(t);
+      L.push([p[0] - 9, p[1] + 5, 'end']);
+      R.push([p[0] + 9, p[1] + 5, 'start']);
+    });
+    const E = [[xE + 8, yE + 17, 'start'], [xE - 8, yE + 17, 'end'], [xE + 8, yE + 33, 'start'], [xE + 10, yE + 4, 'start'], [xE - 8, yE + 33, 'end']];
+    return prefer === 'left' ? L.concat(E, R) : R.concat(L, E);
+  }
+  const faultCands = (xf) => [[xf + 6, PT + 15, 'start'], [xf - 6, PT + 15, 'end'], [xf + 6, PT + 31, 'start'], [xf - 6, PT + 31, 'end'], [xf + 6, PT + 47, 'start'], [xf - 6, PT + 47, 'end']];
+
+  // ---------- the chart, relays mode ----------
+  function climbing(i) { return !!(tw.climb && tw.climb.i === i && clock < tw.climb.t0 + DUR.climb); }
+  function drawHalf(g) {
+    const r10 = Math.sqrt(10), mid = 100 * r10, x0 = xI(100), xm = xI(mid), x1 = xI(1000), yb = PB - 12;
+    [[x0, xm], [xm, x1]].forEach((ab) => {
+      const a = ab[0] + 1.5, b = ab[1] - 1.5;
+      line(g, a, yb, b, yb, 'gap'); line(g, a, yb, a, yb + 6, 'gap'); line(g, b, yb, b, yb + 6, 'gap');
+      text(g, (ab[0] + ab[1]) / 2, yb - 6, '× ' + fx(r10, 2), 'ky');
+    });
+    line(g, xm, PB, xm, PB - 40, 'guide');
+    circle(g, xm, PB, 4, 'dot');
+    text(g, xm, PB - 46, trim(Math.round(mid), 0) + ' A', 'labk');
+  }
+  function paintRel(g, i, st, dr) {
+    const d = STEPS[i], hand = dr.fault != null && hasCtl(i, 'fault');
+    vbh = hand ? VBH : VB0;
+    cSvg.setAttribute('viewBox', '0 0 340 ' + vbh);
+    drawAxes(g, hand ? TITLEY : TITLE0);
+    if (d.bare) { if (st.res === 'right') drawHalf(g); return; }
+    const segs = [], soft = [], boxes = [], first = [], devs = [];
+    const f = dr.fault, xf = f == null ? null : xI(f);
+    const yc = (t) => yT(K.clamp(t, 0.01, T_TOP));
+    if (dr.on === 'pump') {
+      const P = bandPts(dr.mccb);
+      add(g, 'path', { class: 'band', d: dOf(P) + 'Z' });
+      for (let k = 1; k < P.length; k++) { if (P[k - 1][1] >= PB - 0.5 && P[k][1] >= PB - 0.5) continue; segs.push([P[k - 1][0], P[k - 1][1], P[k][0], P[k][1]]); }
+      const yb = yT(T_MAG_HI);
+      devs.push({ cls: 'lab', lines: ['MCCB ' + st.mccb + ' A'], key: 'band', cands: [[PR - 4, yb - 7, 'end'], [PR - 4, yb - 23, 'end'], [xI(MAG_HI * dr.mccb) + 8, yb - 7, 'start'], [PR - 4, yb - 39, 'end'], [xI(MAG_HI * dr.mccb) + 8, yb - 23, 'start']] });
+    }
+    drawPath(g, relPts(FDR_IS, FDR_TMS), 'crv', 1, segs);
+    drawPath(g, relPts(INC_IS, dr.tms), 'crv dash', 1, segs);
+    devs.push({ cls: 'lab', lines: ['feeder relay'], key: 'crv', cands: relCands(FDR_IS, FDR_TMS, 'left') });
+    devs.push({ cls: 'lab', lines: ['incomer relay'], key: 'crv dash', cands: relCands(INC_IS, dr.tms, 'right') });
+    if (relLive(i)) {
+      const xt = st.fault == null ? null : xI(st.fault);
+      const psm = [3, 5, 2, 8].find((q) => xt == null || Math.abs(xI(q * INC_IS) - xt) >= 18) || 3;
+      const hx = xI(psm * INC_IS), hy = yc(tSI(dr.tms, psm));
+      circle(g, hx, hy, 7, 'ring');
+      boxes.push({ x: hx - 9, y: hy - 9, w: 18, h: 18 });
+    }
+    if (f != null) {
+      line(g, xf, PT, xf, PB, 'fline');
+      soft.push([xf, PT, xf, PB]);
+      first.push({ cls: 'lab', lines: ['fault'], cands: faultCands(xf) });
+      const r = judge(dr, f);
+      if (tw.climb && tw.climb.i === i) {
+        const c = tw.climb, tFirst = Math.min(r.tNlo, r.tB);
+        if (tFirst < Infinity) {
+          const p = K.ease(K.clamp((clock - c.t0) / DUR.climb, 0, 1)), op = 1 - K.clamp((clock - c.t0 - DUR.climb) / DUR.fade, 0, 1);
+          const y = K.lerp(PB, yc(tFirst), p);
+          if (op > 0.01) { fade(line(g, xf, PB, xf, y, 'run'), op); fade(circle(g, xf, y, 6, 'clock'), op); boxes.push({ x: xf - 8, y: y - 8, w: 16, h: 16 }); }
+        }
+      }
+      const dot = (t) => { if (!(t <= T_TOP)) return; const y = yc(t); circle(g, xf, y, 4.5, 'dot'); boxes.push({ x: xf - 6, y: y - 6, w: 12, h: 12 }); };
+      if (f / FDR_IS <= PSM_MAX + EPS) dot(r.T.fdr);
+      if (!hiddenK(i, 'idot')) dot(r.T.inc);
+      if (r.B) dot(r.B.hi);
+      if (!hiddenK(i, 'brk') && !hiddenK(i, 'idot') && r.tN < Infinity && r.gap < Infinity) {
+        const xb = xf + 8, ya = yc(r.tN), yb = yc(r.tB), bad = isBad(r, dr.margin), cls = 'gap' + (bad ? ' bad' : '');
+        line(g, xb, ya, xb, yb, cls); line(g, xf + 3, ya, xb, ya, cls); line(g, xf + 3, yb, xb, yb, cls);
+        segs.push([xb, ya, xb, yb], [xf + 3, ya, xb, ya], [xf + 3, yb, xb, yb]);
+        const top = Math.min(ya, yb), bot = Math.max(ya, yb), ym = (ya + yb) / 2;
+        first.push({ cls: bad ? 'labw' : 'labk', lines: [bad ? 'below margin' : 'gap'],
+          cands: [[xb + 6, ym + 4.5, 'start'], [xb + 6, top + 4, 'start'], [xb + 6, bot + 4, 'start'], [xb + 2, top - 7, 'start'], [xb + 2, bot + 16, 'start'], [xb + 6, top - 21, 'start'], [xb + 6, bot + 31, 'start'], [xf - 16, ym + 4.5, 'end']] });
+      }
+      if (i >= IX.gapS && r.tN < Infinity) {
+        const xm = xf - 8, ya = yc(r.tN), yb = yc(r.tN + dr.margin);
+        line(g, xm, ya, xm, yb, 'mrg'); line(g, xm, ya, xf - 3, ya, 'mrg'); line(g, xm, yb, xf - 3, yb, 'mrg');
+        segs.push([xm, ya, xm, yb], [xm, ya, xf - 3, ya], [xm, yb, xf - 3, yb]);
+        const ym = (ya + yb) / 2;
+        first.push({ cls: 'labm', lines: ['margin'], cands: [[xm - 6, ym + 4.5, 'end'], [xm - 6, yb + 4, 'end'], [xm - 2, yb - 7, 'end'], [xm - 6, ya + 4, 'end'], [xm - 2, ya + 16, 'end'], [xm - 6, yb - 21, 'end'], [xm - 2, ya + 31, 'end']] });
+      }
+      if (hand) { circle(g, xf, HY, HR, 'knob'); circle(g, xf, HY, HR - 6, 'knobr'); }
+    }
+    keyRow(g, place(g, first.concat(devs), segs, boxes, soft));
+  }
+
+  // ---------- the chart, fuse pair mode: two heat bars ----------
+  const FT = 50, FB = 236, FL = 46, FVB = 280, FMAX = 4.5;
+  const yF = (v) => FB - v / FMAX * (FB - FT);
+  function paintFuse(g, i, st, dr) {
+    vbh = FVB;
+    cSvg.setAttribute('viewBox', '0 0 340 ' + FVB);
+    text(g, 6, 15, 'I²t, in units of the minor’s', 'hd', 'start');
+    text(g, 6, 31, 'pre-arcing I²t', 'hd', 'start');
+    for (let v = 0; v <= 4; v++) {
+      const y = yF(v);
+      if (v > 0) line(g, FL, y, PR, y, 'grid');
+      line(g, FL - 4, y, FL, y, 'ax');
+      text(g, FL - 7, y + 4.5, String(v), 'tk', 'end');
+    }
+    line(g, FL, FT, FL, FB, 'ax');
+    line(g, FL, FB, PR, FB, 'ax');
+    const vMaj = Math.pow(dr.major / MINOR, 2), vT = fuse(st.major).bar, ok = vMaj > TOT;
+    add(g, 'rect', { class: 'bar1', x: 84, y: rd(yF(TOT)), width: 60, height: rd(FB - yF(TOT)) });
+    add(g, 'rect', { class: 'bar2' + (ok ? '' : ' bad'), x: 176, y: rd(yF(vMaj)), width: 60, height: rd(FB - yF(vMaj)) });
+    line(g, FL, yF(TOT), 238, yF(TOT), 'ref');
+    text(g, 242, yF(TOT) + 4.5, 'minor’s total', 'labm', 'start');
+    text(g, 114, yF(TOT) - 7, '2.5', 'ky');
+    text(g, 206, yF(vMaj) - 7, fx(vT, 2), ok ? 'ky' : 'labw');
+    text(g, 114, FB + 18, 'Minor 125 A', 'lab');
+    text(g, 114, FB + 33, 'total I²t', 'tk');
+    text(g, 206, FB + 18, 'Major ' + st.major + ' A', 'lab');
+    text(g, 206, FB + 33, 'pre-arcing I²t', 'tk');
+  }
+
+  // ---------- the single-line diagram: built once, its state changes by class ----------
+  const SLY = 44;
+  const mkS = (p, tag, attrs, txt) => { const n = txt == null ? K.svg(tag, attrs) : K.svg(tag, attrs, String(txt)); p.appendChild(n); return n; };
+  const sgR = mkS(slSvg, 'g', {}), sgF = mkS(slSvg, 'g', {});
+  const SR = { zones: {}, wires: [], blades: {}, fm: {} }, SF = { zones: {}, wires: [], fin: {}, box: {}, bl: {} };
+  function wire(p, store, lvl, x1, y1, x2, y2, cls) { store.wires.push([mkS(p, 'line', { class: cls || 'w', x1, y1, x2, y2 }), lvl]); }
+  function arrow(p, store, lvl, x, y) { store.wires.push([mkS(p, 'path', { class: 'arw', d: 'M' + x + ' ' + (y - 5) + 'L' + (x + 8) + ' ' + y + 'L' + x + ' ' + (y + 5) + 'Z' }), lvl]); }
+  function motor(p, store, lvl, x) {
+    store.wires.push([mkS(p, 'circle', { class: 'mot', cx: x, cy: SLY, r: 13 }), lvl]);
+    store.wires.push([mkS(p, 'text', { class: 'slm', x, y: SLY + 4.5, 'text-anchor': 'middle' }, 'M'), lvl]);
+  }
+  function breaker(p, key, x) {
+    mkS(p, 'rect', { class: 'box', x: x - 8, y: SLY - 8, width: 16, height: 16, rx: 2 });
+    mkS(p, 'circle', { class: 'ct', cx: x - 5, cy: SLY, r: 1.6 });
+    mkS(p, 'circle', { class: 'ct', cx: x + 5, cy: SLY, r: 1.6 });
+    SR.blades[key] = mkS(p, 'line', { class: 'blade', x1: x - 5, y1: SLY, x2: x + 5, y2: SLY, style: 'transform-origin:' + (x - 5) + 'px ' + SLY + 'px' });
+  }
+  function faultMark(p, x, y, lx, ly, anchor) {
+    const g = mkS(p, 'g', { class: 'fm' });
+    mkS(g, 'polyline', { class: 'fz', points: (x + 4) + ',' + y + ' ' + (x - 4) + ',' + (y + 8) + ' ' + (x + 4) + ',' + (y + 10) + ' ' + (x - 4) + ',' + (y + 20) });
+    mkS(g, 'text', { class: 'fzt', x: lx, y: ly, 'text-anchor': anchor }, 'fault');
+    return g;
+  }
+  (function buildRelaySL() {
+    const p = sgR;
+    [['half', 40], ['sec', 116], ['pump', 234]].forEach((z) => { SR.zones[z[0]] = mkS(p, 'rect', { class: 'zone', x: z[1], y: 24, width: 338 - z[1], height: 92, rx: 8 }); });
+    wire(p, SR, 0, 4, SLY, 22, SLY);
+    breaker(p, 'inc', 30);
+    wire(p, SR, 3, 38, SLY, 66, SLY);
+    wire(p, SR, 3, 66, 26, 66, 100, 'bus');
+    wire(p, SR, 3, 66, 90, 84, 90); arrow(p, SR, 3, 84, 90);
+    wire(p, SR, 3, 66, SLY, 96, SLY);
+    breaker(p, 'fdr', 104);
+    wire(p, SR, 2, 112, SLY, 182, SLY);
+    wire(p, SR, 2, 182, 26, 182, 100, 'bus');
+    wire(p, SR, 2, 182, 90, 198, 90); arrow(p, SR, 2, 198, 90);
+    wire(p, SR, 2, 182, SLY, 214, SLY);
+    breaker(p, 'mccb', 222);
+    wire(p, SR, 1, 230, SLY, 291, SLY);
+    motor(p, SR, 1, 304);
+    mkS(p, 'text', { class: 'slb', x: 66, y: 18, 'text-anchor': 'middle' }, 'Half A');
+    mkS(p, 'text', { class: 'slb', x: 182, y: 18, 'text-anchor': 'middle' }, 'Section board');
+    mkS(p, 'text', { class: 'slb', x: 304, y: 22, 'text-anchor': 'middle' }, 'Pump');
+    mkS(p, 'text', { class: 'sll', x: 30, y: 70, 'text-anchor': 'middle' }, 'Incomer');
+    mkS(p, 'text', { class: 'sll', x: 104, y: 70, 'text-anchor': 'middle' }, 'Feeder');
+    mkS(p, 'text', { class: 'sll', x: 222, y: 70, 'text-anchor': 'middle' }, 'MCCB');
+    mkS(p, 'text', { class: 'slo', x: 96, y: 95, 'text-anchor': 'start' }, 'other loads');
+    mkS(p, 'text', { class: 'slo', x: 210, y: 95, 'text-anchor': 'start' }, 'other loads');
+    SR.fm.sec = faultMark(p, 182, 56, 172, 78, 'end');
+    SR.fm.pump = faultMark(p, 260, 50, 268, 72, 'start');
+    SR.zl = mkS(p, 'text', { class: 'zl', x: 334, y: 112, 'text-anchor': 'end' }, 'dark');
+  })();
+  (function buildFuseSL() {
+    const p = sgF;
+    [['all', 86], ['load', 214]].forEach((z) => { SF.zones[z[0]] = mkS(p, 'rect', { class: 'zone', x: z[1], y: 24, width: 338 - z[1], height: 92, rx: 8 }); });
+    wire(p, SF, 0, 4, SLY, 58, SLY);
+    [['maj', 70], ['min', 198]].forEach((fz) => {
+      SF.box[fz[0]] = mkS(p, 'rect', { class: 'fbox', x: fz[1] - 12, y: SLY - 6, width: 24, height: 12, rx: 1.5 });
+      SF.fin[fz[0]] = mkS(p, 'line', { class: 'fin', x1: fz[1] - 12, y1: SLY, x2: fz[1] + 12, y2: SLY });
+    });
+    wire(p, SF, 2, 82, SLY, 140, SLY);
+    wire(p, SF, 2, 140, 26, 140, 100, 'bus');
+    wire(p, SF, 2, 140, 90, 158, 90); arrow(p, SF, 2, 158, 90);
+    wire(p, SF, 2, 140, SLY, 186, SLY);
+    wire(p, SF, 1, 210, SLY, 287, SLY);
+    motor(p, SF, 1, 300);
+    mkS(p, 'text', { class: 'slb', x: 140, y: 18, 'text-anchor': 'middle' }, 'Board');
+    mkS(p, 'text', { class: 'slb', x: 300, y: 22, 'text-anchor': 'middle' }, 'Load');
+    SF.majT = mkS(p, 'text', { class: 'sll', x: 70, y: 70, 'text-anchor': 'middle' }, 'Major 200 A');
+    mkS(p, 'text', { class: 'sll', x: 198, y: 70, 'text-anchor': 'middle' }, 'Minor 125 A');
+    mkS(p, 'text', { class: 'slo', x: 170, y: 95, 'text-anchor': 'start' }, 'other loads');
+    SF.bl.maj = mkS(p, 'text', { class: 'sbl', x: 70, y: 30, 'text-anchor': 'middle' }, 'blows');
+    SF.bl.min = mkS(p, 'text', { class: 'sbl', x: 198, y: 30, 'text-anchor': 'middle' }, 'blows');
+    SF.fm = faultMark(p, 254, 50, 262, 72, 'start');
+    SF.fm.classList.add('on');
+    SF.zl = mkS(p, 'text', { class: 'zl', x: 334, y: 112, 'text-anchor': 'end' }, 'dark');
+  })();
+  const tog = (node, cls, on) => node.classList.toggle(cls, !!on);
+  let slSnap = true;
+  function paintSL(i, st, dr) {
+    const d = STEPS[i];
+    el('dev').hidden = !!d.bare;
+    slSvg.style.display = d.bare ? 'none' : '';
+    if (d.bare) return;
+    if (slSnap) slSvg.classList.add('snap');
+    const fz = dr.mode === 'fuse';
+    sgR.style.display = fz ? 'none' : '';
+    sgF.style.display = fz ? '' : 'none';
+    el('dev').textContent = fz ? 'Two fuses in series' : 'Half A of the main board';
+    let alt;
+    if (fz) {
+      const ok = Math.pow(dr.major / MINOR, 2) > TOT, lvl = ok ? 1 : 2;
+      tog(SF.zones.load, 'on', ok); tog(SF.zones.all, 'on', !ok); tog(SF.zl, 'on', true);
+      SF.wires.forEach((w) => tog(w[0], 'dead', w[1] >= 1 && w[1] <= lvl));
+      tog(SF.fin.min, 'gone', true); tog(SF.fin.maj, 'gone', !ok);
+      tog(SF.box.maj, 'bad', !ok);
+      tog(SF.bl.min, 'on', true); tog(SF.bl.maj, 'on', !ok); tog(SF.bl.maj, 'bad', !ok);
+      SF.majT.textContent = 'Major ' + st.major + ' A';
+      alt = 'Single-line diagram: a ' + st.major + ' A major fuse feeds a board, and a 125 A minor fuse feeds the faulted load. ' + (ok ? 'Only the minor fuse blows, so only the load goes dark.' : 'Both fuses blow, so the whole board goes dark.');
+    } else {
+      let out = null;
+      if (st.res === 'right' && d.rightOut) out = { who: d.rightOut, n: null, may: false };
+      else if (dr.fault != null && !hiddenK(i, 'out') && !climbing(i)) { const r = judge(dr, dr.fault); if (r.who) out = { who: r.who, n: r.n, may: r.may }; }
+      const area = out ? AREA[out.who] : null, lvl = { pump: 1, sec: 2, half: 3 }[area] || 0;
+      Object.keys(SR.zones).forEach((k) => tog(SR.zones[k], 'on', k === area));
+      tog(SR.zl, 'on', !!area);
+      SR.zl.textContent = out && out.may ? 'may go dark' : 'dark';
+      SR.wires.forEach((w) => tog(w[0], 'dead', w[1] >= 1 && w[1] <= lvl));
+      Object.keys(SR.blades).forEach((k) => tog(SR.blades[k], 'open', out && (k === out.who || (out.may && k === out.n))));
+      tog(SR.fm.sec, 'on', st.on === 'sec'); tog(SR.fm.pump, 'on', st.on === 'pump');
+      alt = 'Single-line diagram: the incomer feeds half A, a feeder breaker feeds the section board, and an MCCB there feeds a pump. The fault is on the ' + (st.on === 'pump' ? 'pump circuit' : 'section board') + '. ' +
+        (!out ? 'Nothing has opened.' : out.may ? 'The MCCB and the feeder breaker may both open, so the section board may go dark.' : cap1(BRKW[out.who]) + ' opens, and ' + AREA_W[area] + ' goes dark.');
+    }
+    slSvg.setAttribute('aria-label', alt);
+    if (slSnap) { void getComputedStyle(SR.zones.half).opacity; slSvg.classList.remove('snap'); slSnap = false; }
+  }
+
+  // ---------- the picture ----------
+  function paint() {
+    const i = at(), st = S[i], dr = drawnNow(st);
+    cArt.textContent = '';
+    if (dr.mode === 'fuse') paintFuse(cArt, i, st, dr); else paintRel(cArt, i, st, dr);
+    DRAW = dr;
+    cSvg.setAttribute('aria-label', altText(i, st));
+    paintSL(i, st, dr);
+    placeGrips(i, st);
+  }
+
+  // ---------- motion: one animation, a few tweens ----------
+  let tw = {}, clock = 0, DRAW = null;
+  const tgt = (st) => ({ mode: st.mode, on: st.on, fault: st.fault, tms: st.tms, margin: st.margin, mccb: st.mccb, major: st.major });
+  function drawnNow(st) {
+    const T = tgt(st), m = tw.m;
+    if (!m || !m.from || m.from.mode !== T.mode || m.from.on !== T.on) return T;
+    const p = K.ease(K.clamp((clock - m.t0) / m.dur, 0, 1)), F = m.from;
+    const lg = (a, b) => (a == null || b == null ? b : Math.exp(K.lerp(Math.log(a), Math.log(b), p)));
+    return { mode: T.mode, on: T.on, fault: lg(F.fault, T.fault), tms: K.lerp(F.tms, T.tms, p), margin: K.lerp(F.margin, T.margin, p), mccb: lg(F.mccb, T.mccb), major: lg(F.major, T.major) };
+  }
+  const still = () => REDUCE || testing();
+  function stopAll() { tw = {}; if (anim.playing()) anim.pause(); }
+  function finishEntry() { delete tw.demo; delete tw.climb; }
+  function startTween(dur) {
+    if (still() || !DRAW || DRAW.mode !== S[at()].mode) return;
+    tw.m = { from: DRAW, t0: clock, dur: dur || DUR.move };
+    anim.play();
+  }
+  // A screen's opening motion: on Follow the line time climbs the fault line to the first curve;
+  // elsewhere the change the words describe happens by itself. With motion off it lands at once.
+  function entry(i) {
+    const d = STEPS[i];
+    if (still()) { (d.demo || []).forEach((sg) => sg.set(S[i])); return; }
+    if (d.climb) tw.climb = { t0: clock + DUR.climbDelay, i };
+    if (d.demo) tw.demo = { t0: clock, stages: d.demo, k: 0, i };
+    if (d.climb || d.demo) anim.play();
+  }
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) { tw = {}; return false; }
+    clock += dt;
+    if (tw.demo) {
+      const q = tw.demo;
+      while (q.k < q.stages.length && clock >= q.t0 + q.stages[q.k].at) {
+        const sg = q.stages[q.k++];
+        if (q.i === at()) {
+          const from = DRAW;
+          sg.set(S[q.i]);
+          if (from && from.mode === S[q.i].mode) tw.m = { from, t0: clock, dur: sg.dur };
+          K.refresh();
+        }
+      }
+      if (q.k >= q.stages.length) delete tw.demo;
+    }
+    if (tw.climb && clock >= tw.climb.t0 + DUR.climb + DUR.fade) delete tw.climb;
+    if (tw.m && clock - tw.m.t0 >= tw.m.dur) delete tw.m;
+    paint();
+    return Object.keys(tw).length > 0;
+  } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || anim.playing() || !Object.keys(tw).length) return;
+    tw = {}; K.refresh();
+  });
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => idx(stepper.get());
+  // A control acts only on a screen that offers it (a hidden button changes nothing).
+  function act(c, fn) {
+    const i = at();
+    if (finished || !hasCtl(i, c)) return;
+    finishEntry();
+    S[i].touched = true;
+    fn(i, S[i]);
+    K.reveal();
+    K.refresh();
+  }
+  function setCfg(st, patch) {
+    if (Object.keys(patch).every((k) => st[k] === patch[k])) return;
+    Object.assign(st, patch);
+    startTween();
+  }
+  const SPINS = [['tms', 'Incomer TMS'], ['margin', 'Margin']];
+  const SP = {};
+  SPINS.forEach((s) => {
+    const wrap = K.el('div', { class: 'spin' }), ud = K.el('div', { class: 'ud' }), val = K.el('output', { class: 'val' });
+    wrap.appendChild(K.el('span', { class: 'nm' }, s[1]));
+    wrap.appendChild(ud);
+    el('spins').appendChild(wrap);
+    SP[s[0]] = { wrap, ud, val, name: s[1] };
+  });
+  function bump(k, v, dir) { return k === 'tms' ? snapTo(v + dir * TMS_R[2], TMS_R[2], TMS_R[0], TMS_R[1]) : snapTo(v + dir * MARG[2], MARG[2], MARG[0], MARG[1]); }
+  function spinBtn(k, dir) {
+    const b = K.button({ label: dir > 0 ? '+' : '−', secondary: true, into: SP[k].ud, press: () => act(k, (i, st) => setCfg(st, { [k]: bump(k, st[k], dir) })) });
+    b.el.setAttribute('aria-label', (dir > 0 ? 'Raise ' : 'Lower ') + SP[k].name);
+    return b;
+  }
+  const UP = {}, DN = {};
+  ['margin', 'tms'].forEach((k) => { UP[k] = spinBtn(k, 1); DN[k] = spinBtn(k, -1); });
+  SPINS.forEach((s) => { const sp = SP[s[0]]; sp.ud.appendChild(DN[s[0]].el); sp.ud.appendChild(sp.val); sp.ud.appendChild(UP[s[0]].el); });
+  const MODES = [['rel', 'Relays'], ['fuse', 'Fuse pair']];
+  const modeBtns = MODES.map((mm) => K.button({ label: mm[1], secondary: true, into: '#modeRow', press: () => act('mode', (i, st) => {
+    if (st.mode === mm[0]) return;
+    st.mode = mm[0]; delete tw.m;
+    if (st.fault == null) st.fault = 2000;
+  }) }));
+  const ONS = [['sec', 'Section board'], ['pump', 'Pump circuit']];
+  const onBtns = ONS.map((o) => K.button({ label: o[1], secondary: true, into: '#onRow', press: () => act('on', (i, st) => { if (st.on !== o[0]) { st.on = o[0]; delete tw.m; } }) }));
+  const mccbBtns = MCCBS.map((v) => K.button({ label: v + ' A', secondary: true, into: '#mccbRow', press: () => act('mccb', (i, st) => setCfg(st, { mccb: v })) }));
+  const majBtns = MAJORS.map((v) => K.button({ label: v + ' A', secondary: true, into: '#majRow', press: () => act('major', (i, st) => setCfg(st, { major: v })) }));
+  function hintFor(i) {
+    const out = [], st = S[i];
+    if (st.mode === 'rel' && hasCtl(i, 'fault') && st.fault != null) out.push('Drag the round handle under the chart to change the fault current.');
+    if (relLive(i)) out.push('You can also drag the incomer’s curve up or down to set its TMS.');
+    return out.join(' ');
+  }
+  const showV = (v) => (v == null ? '—' : String(v));
+  const RO = {
+    opens: K.readout({ id: 'opens', label: 'Opens first', fmt: showV, into: '#outs' }),
+    tN: K.readout({ id: 'tN', label: 'Nearest device’s time', fmt: showV, into: '#outs' }),
+    gap: K.readout({ id: 'gap', label: 'Gap to the next device', fmt: showV, into: '#outs' }),
+    ratio: K.readout({ id: 'ratio', label: 'Ratio of ratings', fmt: showV, into: '#outs' }),
+    disc: K.readout({ id: 'disc', label: 'Discriminates', fmt: showV, into: '#outs' }),
+  };
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function onRight(i) { const d = STEPS[i]; if (d.rightSet) { d.rightSet(S[i]); startTween(); } }
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = 'That’s it.'; onRight(i); }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); onRight(i); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+  } });
+  const replayBtn = K.button({ label: 'Start this screen again', secondary: true, into: '#tools', press: () => {
+    const i = at();
+    if (!live(i)) return;
+    stopAll(); S[i] = fresh(i); DRAW = null; slSnap = true; entry(i); K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    stopAll(); finished = true;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    stopAll(); S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+  } });
+  // The read-through's still of each step: the state its sentence ends on, or the puzzle answered.
+  STEPS.forEach((d, i) => {
+    if (d.show) d.still = () => { stopAll(); S[i] = fresh(i); (d.demo || []).forEach((sg) => sg.set(S[i])); if (d.end) d.end(S[i]); S[i].touched = true; DRAW = null; slSnap = true; K.refresh(); };
+    else d.still = () => { stopAll(); const st = S[i]; st.res = 'right'; if (d.kind === 'pick') st.pick = d.want; else st.fbText = 'That’s it.'; if (d.rightSet) d.rightSet(st); DRAW = null; slSnap = true; K.refresh(); };
+  });
+
+  // ---------- dragging: the fault handle, and the incomer's curve ----------
+  const fg = el('fgrip'), pg = el('pgrip');
+  const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+  function placeGrips(i, st) {
+    const fOn = st.mode === 'rel' && hasCtl(i, 'fault') && st.fault != null, pOn = relLive(i);
+    fg.hidden = !fOn; fg.tabIndex = fOn ? 0 : -1;
+    if (fOn) {
+      fg.style.left = pct(PL - 24, 340); fg.style.width = pct(PR - PL + 32, 340);
+      fg.style.top = pct(HY - 26, VBH); fg.style.height = pct(52, VBH);
+      fg.setAttribute('aria-valuemin', String(F_LO)); fg.setAttribute('aria-valuemax', String(F_HI));
+      fg.setAttribute('aria-valuenow', String(st.fault)); fg.setAttribute('aria-valuetext', fmtA(st.fault));
+    }
+    pg.hidden = !pOn;
+    if (pOn) { pg.style.left = pct(PL, 340); pg.style.width = pct(PR - PL, 340); pg.style.top = pct(PT, vbh); pg.style.height = pct(PB - PT, vbh); }
+  }
+  function vbPt(e) {
+    const r = cSvg.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    return [(e.clientX - r.left) / r.width * 340, (e.clientY - r.top) / r.height * vbh];
+  }
+  function setFault(v) {
+    const i = at();
+    if (v == null || !isFinite(v) || !hasCtl(i, 'fault')) return;
+    finishEntry(); delete tw.m;
+    if (S[i].fault === v) { K.reveal(); return; }
+    S[i].fault = v; S[i].touched = true;
+    K.reveal(); K.refresh();
+  }
+  const faultAt = (p) => snapFault(K.clamp(Iof(p[0]), F_LO, F_HI));
+  let fdrag = null;
+  fg.addEventListener('pointerdown', (e) => {
+    const p = vbPt(e);
+    if (!p || !hasCtl(at(), 'fault')) return;
+    e.preventDefault();
+    fdrag = e.pointerId;
+    try { fg.setPointerCapture(e.pointerId); } catch (er) { /* moves still arrive while over the track */ }
+    setFault(faultAt(p));
+  });
+  fg.addEventListener('pointermove', (e) => { if (fdrag !== e.pointerId) return; const p = vbPt(e); if (p) setFault(faultAt(p)); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => fg.addEventListener(n, () => { fdrag = null; }));
+  fg.addEventListener('keydown', (e) => {
+    const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    const i = at();
+    if (by == null || !hasCtl(i, 'fault') || S[i].fault == null) return;
+    e.preventDefault();
+    const k = SNAPS.indexOf(snapFault(S[i].fault));
+    setFault(SNAPS[K.clamp(k + by, 0, SNAPS.length - 1)]);
+  });
+  let pdrag = null;
+  pg.addEventListener('pointerdown', (e) => {
+    const i = at(), p = vbPt(e);
+    if (!p || !relLive(i)) return;
+    e.preventDefault();
+    finishEntry(); delete tw.m;
+    pdrag = { id: e.pointerId, y0: p[1], tms0: S[i].tms };
+    try { pg.setPointerCapture(e.pointerId); } catch (er) { /* moves still arrive while over the chart */ }
+    K.reveal();
+  });
+  pg.addEventListener('pointermove', (e) => {
+    if (!pdrag || pdrag.id !== e.pointerId) return;
+    const i = at(), st = S[i], p = vbPt(e);
+    if (!p || !relLive(i)) return;
+    const nt = snapTo(pdrag.tms0 * Math.pow(10, (pdrag.y0 - p[1]) / DY), TMS_R[2], TMS_R[0], TMS_R[1]);
+    if (nt === st.tms) return;
+    st.tms = nt; st.touched = true;
+    K.refresh();
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => pg.addEventListener(n, () => { pdrag = null; }));
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const i = idx(p.step), vv = values(S[i]), o = {};
+    OUTK.forEach((k) => { o[k] = hiddenK(i, k) ? '?' : vv[k]; });
+    return o;
+  });
+  el('finish').textContent = FINISH;
+  function richInto(node, s) {
+    node.textContent = '';
+    clean(s).split(/(\[\[[^\]]+\]\])/).forEach((part) => {
+      const m = /^\[\[(.+)\]\]$/.exec(part);
+      if (m) node.appendChild(K.el('span', { class: 'term' }, m[1]));
+      else if (part) node.appendChild(document.createTextNode(part));
+    });
+  }
+  const GROUPS = { modeGrp: ['mode'], onGrp: ['on'], mccbGrp: ['mccb'], majGrp: ['major'], spins: ['tms', 'margin'] };
+  let reentry = false;
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i];
+    if (i !== lastStep) {
+      lastStep = i; stopAll(); enter('stepbox'); DRAW = null; slSnap = true;
+      if (d.show) { S[i] = fresh(i); entry(i); }
+      if (!reentry) { reentry = true; try { K.refresh(); } finally { reentry = false; } return; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+
+    const st = S[i], right = st.res === 'right', lv = live(i), rel = st.mode === 'rel';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    richInto(task, d.show ? d.text : d.task);
+
+    const has = (c) => hasCtl(i, c) && (c !== 'mccb' || st.on === 'pump');
+    let any = false;
+    Object.keys(GROUPS).forEach((gid) => { const on = GROUPS[gid].some(has); el(gid).hidden = !on; if (on) any = true; });
+    SPINS.forEach((s) => { SP[s[0]].wrap.hidden = !has(s[0]); });
+    SP.tms.val.textContent = fx(st.tms, 2);
+    SP.margin.val.textContent = fx(st.margin, 2) + ' s';
+    modeBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.mode === MODES[k][0] ? 'true' : 'false'));
+    onBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.on === ONS[k][0] ? 'true' : 'false'));
+    mccbBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.mccb === MCCBS[k] ? 'true' : 'false'));
+    majBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.major === MAJORS[k] ? 'true' : 'false'));
+    const hint = lv ? hintFor(i) : '';
+    el('ghint').textContent = hint;
+    el('ghint').hidden = !hint;
+    el('ctl').hidden = !any && !hint;
+
+    const relRO = rel && !d.bare && st.fault != null;
+    ['opens', 'tN', 'gap'].forEach((k) => { RO[k].el.hidden = !relRO; });
+    ['ratio', 'disc'].forEach((k) => { RO[k].el.hidden = rel; });
+    el('outs').hidden = !relRO && rel;
+    RO.gap.el.classList.toggle('bad', relRO && !hiddenK(i, 'gap') && isBad(judge(st, st.fault), st.margin));
+    const wk = el('work'), lines = workLines(i, st);
+    wk.textContent = '';
+    lines.forEach((ln) => wk.appendChild(K.el('p', ln.cls ? { class: ln.cls } : {}, ln.name ? K.el('strong', {}, ln.name) : null, ln.s)));
+    wk.hidden = !lines.length;
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+
+    replayBtn.el.hidden = !lv;
+    el('tools').hidden = !lv;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, k) => {
+      x.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, opts[k]));   // one flex item, so the words wrap as one line of text
+      x.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((k) => { BOX[k].hidden = +k !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? 'That’s it.' : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = f;
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    why.textContent = d.show ? '' : d.why;
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    paint();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const near = (a, b, tol) => K.near(a, b, tol == null ? 1e-9 : tol);
+  const f2 = (v) => fx(v, 2);
+  const cfg = (o) => Object.assign({ on: 'sec', tms: 0.22, mccb: 160, margin: 0.3 }, o || {});
+  const gapAt = (o, I) => judge(cfg(o), I).gap;
+  function crossAt(tms) {
+    let a = Math.log(INC_IS * 1.001), b = Math.log(20000);
+    const g = (u) => relT(INC_IS, tms, Math.exp(u)) - relT(FDR_IS, FDR_TMS, Math.exp(u));
+    for (let k = 0; k < 80; k++) { const m = (a + b) / 2; if (g(m) > 0) a = m; else b = m; }
+    return Math.exp((a + b) / 2);
+  }
+  K.check('This is the condition for which both curves have the minimum separation, with a typical coordination interval between 0.2 and 0.4 seconds: for every incomer TMS from 0.15 to 0.30 the gap shrinks at every step up to the 10 kA maximum, and the margin runs from 0.2 to 0.4 s', () => {
+    for (let k = 15; k <= 30; k++) {
+      let prev = Infinity;
+      for (const I of SNAPS) { if (I <= INC_IS) continue; const gp = gapAt({ tms: k / 100 }, I); if (!(gp < prev)) return false; prev = gp; }
+    }
+    return MARG[0] === 0.2 && MARG[1] === 0.4;
+  }, { source: URL_SEL });
+  K.check('For a fault current of 10 kA the CTI is 0.2 s, and for a fault current of 20 kA the CTI is 0.06 s: the interval shrinks as the fault grows, and this pair’s gap shrinks too, from 1.46 s at 2 kA to 0.31 s at 10 kA', () =>
+    0.06 < 0.2 && f2(gapAt({}, 2000)) === '1.46' && f2(gapAt({}, 10000)) === '0.31', { source: URL_IEEE });
+  K.check('Time-current curves for fuses and circuit breakers are properly displayed as a band, not a single line: for both MCCBs the top edge lies above the lower edge at every current past the rating', () => {
+    for (const In of MCCBS) for (const I of SNAPS) { if (I <= In) continue; const B = band(In, I); if (!(B.hi > B.lo) || !isFinite(B.hi)) return false; }
+    return true;
+  }, { source: URL_PE });
+  K.check('Typically, the major fuse must have a rating of at least 160% of the minor fuse for discrimination to be obtained: in the sketch a 200 A major (160%) discriminates and a 160 A major (128%) does not', () =>
+    fuse(MINOR * RULE).disc === true && fuse(160).disc === false && near(200 / MINOR, RULE) && near(160 / MINOR, 1.28), { source: URL_GE });
+  K.check('The circuit breaker immediately upstream of the faulty motor should trip to isolate the faulty section: with the 160 A MCCB and the incomer at TMS 0.22, every fault on the pump circuit opens the MCCB alone, and every section-board fault that trips anything opens the feeder breaker alone', () => {
+    for (const I of SNAPS) {
+      const rp = judge(cfg({ on: 'pump' }), I), rs = judge(cfg(), I);
+      if (!(rp.opens === 'n' && rp.who === 'mccb')) return false;
+      if (rs.opens === 'none' ? I > FDR_IS : !(rs.opens === 'n' && rs.who === 'fdr')) return false;
+    }
+    return true;
+  }, { source: URL_ABS });
+  K.check('The lesson’s relay figures: feeder 0.75 s and incomer 2.21 s at 2 kA, 0.95 s and 3.78 s at 1.5 kA, 0.34 s and 0.65 s at 10 kA; gaps 0.31 s and 1.46 s; TMS 0.15 leaves 0.11 s at 10 kA and never crosses; TMS 0.10 gives 1.00 s and 0.26 s, TMS 0.11 gives 1.10 s and 0.36 s at 2 kA, 0.33 s at 10 kA, crossing near 7 kA; TMS 1 gives 2.97 s; 0.64 ÷ 2.97 = 0.215; TMS 0.21 leaves 0.28 s', () => {
+    const a = judge(cfg(), 2000), b = judge(cfg(), 1500), c = judge(cfg(), 10000), x = crossAt(0.11);
+    let never = true;
+    for (const I of SNAPS) if (I > INC_IS && !(gapAt({ tms: 0.15 }, I) > 0)) never = false;
+    return f2(a.T.fdr) === '0.75' && f2(a.T.inc) === '2.21' && f2(b.T.fdr) === '0.95' && f2(b.T.inc) === '3.78' && f2(c.T.fdr) === '0.34' && f2(c.T.inc) === '0.65' &&
+      f2(c.gap) === '0.31' && f2(a.gap) === '1.46' && f2(gapAt({ tms: 0.15 }, 10000)) === '0.11' && never &&
+      f2(relT(INC_IS, 0.1, 2000)) === '1.00' && f2(gapAt({ tms: 0.1 }, 2000)) === '0.26' && f2(relT(INC_IS, 0.11, 2000)) === '1.10' && f2(gapAt({ tms: 0.11 }, 2000)) === '0.36' &&
+      f2(relT(INC_IS, 0.11, 10000)) === '0.33' && x > 7000 && x < 7100 && f2(relT(INC_IS, 1, 10000)) === '2.97' && fx(0.64 / 2.97, 3) === '0.215' &&
+      f2(gapAt({ tms: 0.21 }, 10000)) === '0.28' && f2(gapAt({ tms: 0.22 }, 10000)) === '0.31' && Math.pow(10, 0.02).toFixed(4) === '1.0471';
+  });
+  K.check('The MCCB figures: the 160 A MCCB clears 10 kA within 0.02 s, a gap of 0.32 s, and stays below the feeder relay’s curve at every current; the 250 A MCCB also leaves 0.32 s at 10 kA, but at 1 kA its band runs from 1.33 to 2.67 s around the relay’s 1.50 s, so both may open', () => {
+    const p10 = judge(cfg({ on: 'pump' }), 10000), q1 = judge(cfg({ on: 'pump', mccb: 250 }), 1000), q10 = judge(cfg({ on: 'pump', mccb: 250 }), 10000), b1 = band(250, 1000);
+    let ok160 = true, over250 = false;
+    for (const I of SNAPS) { if (I <= FDR_IS) continue; const t = relT(FDR_IS, FDR_TMS, I); if (!(band(160, I).hi < t)) ok160 = false; if (band(250, I).hi >= t) over250 = true; }
+    return p10.tN === 0.02 && f2(p10.gap) === '0.32' && f2(q10.gap) === '0.32' && f2(b1.lo) === '1.33' && f2(b1.hi) === '2.67' && f2(q1.T.fdr) === '1.50' && q1.opens === 'both' && q1.may === true && ok160 && over250;
+  });
+  K.check('The fuse figures: the minor’s bar is 2.5; the major’s bar is 1.64, 2.56 or 4.00 for 160, 200 or 250 A; the ratios are 1.28, 1.60 and 2.00; only 160 A fails to discriminate', () => {
+    const a = fuse(160), b = fuse(200), c = fuse(250);
+    return TOT === 2.5 && f2(a.bar) === '1.64' && f2(b.bar) === '2.56' && f2(c.bar) === '4.00' && f2(a.ratio) === '1.28' && f2(b.ratio) === '1.60' && f2(c.ratio) === '2.00' && !a.disc && b.disc && c.disc;
+  });
+  K.check('Worked by hand: √(100 × 1000) = 316 A (slips 550, 500); t = 0.11 × 0.14 ÷ 0.0471 = 0.33 s (slips 1.10, 0.25, 2.97); TMS 0.22 (slips 0.21, 0.10, 0.11); 125 × 1.6 = 200 A (slips 285, 250, 78)', () => {
+    const sl = (k) => STEPS[k].slips.map((s) => s.value).join();
+    return Math.round(Math.sqrt(100 * 1000)) === STEPS[IX.half].answer && sl(IX.half) === '550,500' && (100 + 1000) / 2 === 550 && fx(Math.log10(5) * 100, 0) === '70' && fx(Math.sqrt(10), 2) === '3.16' &&
+      f2(relT(INC_IS, 0.11, 10000)) === f2(STEPS[IX.tinc].answer) && sl(IX.tinc) === '1.1,0.25,2.97' && f2(relT(INC_IS, 0.11, 2000)) === '1.10' && f2(tSI(0.11, PSM_MAX)) === '0.25' && f2(relT(INC_IS, 1, 10000)) === '2.97' &&
+      Math.ceil(0.64 / 2.97 * 100 - EPS) / 100 === STEPS[IX.tmsq].answer && sl(IX.tmsq) === '0.21,0.1,0.11' && f2(0.3 / 2.97) === '0.10' &&
+      fx(MINOR * RULE, 0) === '200' && STEPS[IX.maj].answer === 200 && sl(IX.maj) === '285,250,78' && MINOR + 160 === 285 && 2 * MINOR === 250 && fx(MINOR / RULE, 0) === '78' &&
+      STEPS[IX.half].want === '316 A' && STEPS[IX.tinc].want === '0.33 s' && STEPS[IX.tmsq].want === '0.22' && STEPS[IX.maj].want === '200 A';
+  });
+  K.check('Before an answer nothing gives it away: Opens first and the gap show ? on screen 3, the gap on screen 5, all three tiles and the working on screen 7, all three tiles on screen 9, and both fuse tiles on screen 11; each shows its value once answered', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      const o2 = K.at({ step: IX.which }), o4 = K.at({ step: IX.disc }), o6 = K.at({ step: IX.tinc }), o8 = K.at({ step: IX.tmsq }), o10 = K.at({ step: IX.maj });
+      const ok = DO.every((i) => S[i].res === null && S[i].pick === null) && o2.opens === '?' && o2.gap === '?' && o2.tN === '0.95 s' && o4.gap === '?' && o4.opens === 'Feeder breaker' &&
+        o6.opens === '?' && o6.tN === '?' && o6.gap === '?' && o8.opens === '?' && o8.tN === '?' && o8.gap === '?' && o10.ratio === '?' && o10.disc === '?' && workLines(IX.tinc, S[IX.tinc]).length === 0;
+      [IX.which, IX.disc, IX.tinc, IX.tmsq, IX.maj].forEach((i) => { S[i].res = 'right'; });
+      const a2 = K.at({ step: IX.which }), a4 = K.at({ step: IX.disc }), a6 = K.at({ step: IX.tinc }), a10 = K.at({ step: IX.maj });
+      return ok && a2.opens === 'Feeder breaker' && a4.gap === '0.11 s' && a6.opens === 'Incomer' && a6.tN === '0.34 s' && a6.gap === '−0.01 s' && a10.ratio === '1.28' && a10.disc === 'no' && workLines(IX.tinc, S[IX.tinc]).length === 4;
+    } finally { S = keep; }
+  });
+  K.check('Who opens: at TMS 0.11 a 10 kA fault opens the incomer and half A goes dark, while 6 kA still opens the feeder breaker; at TMS 0.22 a 2 kA fault opens the feeder breaker alone; a gap below the margin turns red (0.31 s against 0.35 s, 0.26 s against 0.30 s) and 0.31 s against 0.30 s does not', () => {
+    const a = judge(cfg({ tms: 0.11 }), 10000), b = judge(cfg({ tms: 0.11 }), 6000), c = judge(cfg(), 2000);
+    return a.opens === 'b' && a.who === 'inc' && AREA[a.who] === 'half' && b.opens === 'n' && b.who === 'fdr' && c.opens === 'n' && AREA[c.who] === 'sec' &&
+      isBad(judge(cfg(), 10000), 0.35) === true && isBad(judge(cfg({ tms: 0.1 }), 2000), 0.3) === true && isBad(judge(cfg(), 10000), 0.3) === false;
+  });
+  K.check('The edges: a relay never trips at its own start current; at 200 A on the section board nothing trips and both times read never trips; at 600 A only the feeder relay trips, so the gap reads never trips; the 250 A MCCB never trips at 200 A; with no fault every tile reads a dash; each curve runs from 1000 s down to PSM 20', () => {
+    const v200 = values(mk({ fault: 200 })), v600 = values(mk({ fault: 600 })), p200 = values(mk({ on: 'pump', mccb: 250, fault: 200 })), none = values(mk({ fault: null }));
+    const pf = relPts(FDR_IS, FDR_TMS), pi = relPts(INC_IS, 0.22);
+    return relT(FDR_IS, FDR_TMS, FDR_IS) === Infinity && relT(INC_IS, 0.22, INC_IS) === Infinity && v200.opens === 'Nothing' && v200.tN === 'never trips' && v200.gap === 'never trips' &&
+      v600.opens === 'Feeder breaker' && v600.gap === 'never trips' && p200.opens === 'Nothing' && ['opens', 'tN', 'gap'].every((k) => none[k] === '—') &&
+      near(pf[0][1], PT, 1e-6) && near(pf[pf.length - 1][0], xI(PSM_MAX * FDR_IS), 1e-6) && near(pi[pi.length - 1][0], xI(PSM_MAX * INC_IS), 1e-6);
+  });
+  K.check('Every motion settles within about 3.5 s: a setting glides in ' + DUR.move + ' s; the climb up the fault line arrives by ' + (DUR.climbDelay + DUR.climb) + ' s; each demonstration ends by ' + Math.max(DUR.demoDelay + DUR.sweep, DUR.second + DUR.slide) + ' s', () =>
+    DUR.move <= 1 && DUR.climbDelay + DUR.climb + DUR.fade <= 3.5 && DUR.demoDelay + DUR.sweep <= 3.5 && DUR.second + DUR.slide <= 3.5 && DUR.demoDelay + DUR.glide <= DUR.second);
+
+  K.ready();
+</script>

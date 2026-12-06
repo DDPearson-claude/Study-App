@@ -1,0 +1,475 @@
+{
+ "iid": "i8",
+ "title": "DC boards, and proving the protection works",
+ "format": "steps",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the DC current falling to zero instead of climbing in red when you drag the arc voltage above the battery’s 220 V, because the arcs then push back harder than the battery.",
+  "title": "Breaking DC, and proving it",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Sixteen small screens share two cards. Seven show an idea and nine ask you to try it.\n\nCard 1, Breaking DC. A sketch of a battery board. The battery, U = 220 V, feeds a feeder through a two-pole breaker, one pole in each conductor. A short joins the two conductors past the breaker. The loop is drawn as a resistance R, 0.05 Ω, the battery’s own included, and an inductance L. Each pole’s arc grows taller in its chute as its voltage rises. Below, the current in kA against time, 0 to 40 ms from the fault starting. A dashed line marks 4.4 kA, the prospective current U ÷ R.\n\nThe rule. The current rises as i = 4.4 kA × (1 − e^(−t/τ)), where τ = L ÷ R is the time constant. When it reaches 2.0 kA, the trip parts the contacts. From then each pole in the loop adds its arc voltage, so the total, Ua, is twice the voltage per pole. Round the loop, L × di/dt = U − iR − Ua. So the current heads for (U − Ua) ÷ R along the same e^(−t/τ) shape. If Ua > U, that target is below zero, so the current reaches zero. The arc goes out, and the trace turns ink. The time to zero after parting is τ × ln(1 + 2000 × R ÷ (Ua − U)). If Ua ≤ U, the trace stays red, and a dashed red line marks its level, (U − Ua) ÷ R.\n\nControls: Arc voltage per pole, 0 to 300 V in steps of 5, opening on 50 V. L ÷ R, 2 to 20 ms in steps of 1, opening on 4 ms, with L = R × τ shown beside it, 0.2 mH at 4 ms. Supply, DC or AC. Second earth fault, off or on.\n\nAC swaps in lesson 2’s 60 Hz wave, 4.4 kA peak, for the DC rise. The arc goes out at the next current zero, at most 8.3 ms later, whatever the arc voltage.\n\nSecond earth fault draws the hull, touched by the negative at the battery and by the positive feeder past the breaker. The loop now runs through the positive pole only, so the negative chute stays dark and Ua is one pole’s voltage.\n\nReadouts: Total arc voltage, in V; Current falls at first, (Ua − U + 2000 × R) ÷ L in A per ms with L in mH, shown as “rises at” when negative; Time to zero after parting, in ms to one decimal, or “never”.\n\nCard 2, Proving the protection. A chain of four boxes: CT 500/5, CT wiring, relay, breaker trip. The relay is standard inverse, plug 2.5 A, TMS 0.5. Controls: Test, Secondary or Primary; Hidden fault, None, Wrong CT ratio, CT wired backwards or TMS set to 1; a Run test button. Secondary injects 10 A at the relay’s terminals, and only the relay lights as tested. The rest stay grey. Primary injects 1000 A through the CT. All four light, and the breaker opens. The relay sees the primary ÷ 100, or ÷ 200 with Wrong CT ratio, a 1000/5 CT fitted where the drawing shows 500/5. Its time is lesson 4’s t = TMS × 0.14 ÷ (PSM^0.02 − 1), with PSM = relay current ÷ 2.5 A. Readouts: Current at the relay, in A; Trip time, in s to two decimals; Result, Pass or the fault found. Wrong CT ratio: primary gives 5 A and 5.01 s, flagged Slow; secondary passes. CT wired backwards: primary flags Polarity reversed; secondary passes. TMS set to 1: both find it, at 4.98 s.\n\nTiles, controls, buttons and the chain wrap onto more rows at 360 px, with no word split.\n\nScreen 1, show. Card 1. The words: “On AC, lesson 2’s arc died at a current zero. A DC supply has no natural current zero. So a DC breaker must force one.[^1] Here a short hits a 220 V battery board. With nothing in the way, the current would climb to 220 ÷ 0.05 = 4400 A. Switch the supply to AC and back. The AC arc dies at its next zero. The DC arc burns on.” Read: “On AC the arc dies at the next zero, within 8.3 ms. On DC, with the arc voltage low, the current flows on.” Still: DC, 50 V per pole, L ÷ R 4 ms.\n\nScreen 2, try it. The trace hidden after the contacts part. “The contacts have parted on the DC short. Each pole arcs at 50 V. What does the current do?” Three choices, in this order: “Keeps flowing, heading for a new steady value”; “Falls to zero within half a cycle, as on AC”; “Stops the moment the contacts part”. Right, the first. Hint for the second: “A battery has no half cycles. Its current has no zero to reach.” Hint for the third: “Parting the contacts starts an arc. It does not stop the current.” Why: “100 V of arcs against 220 V: the battery still drives current through them.” Read: the question. Still: the trace climbing in red.\n\nScreen 3, show. The arc voltage slider, opening on 0 V, to try. The words: “Go round the loop. The battery’s 220 V is shared three ways. Part drives current through the resistance, iR. Part appears across the inductance, L × di/dt. The rest holds the arcs, Ua. So L × di/dt = U − iR − Ua. The two arcs are in series, so their voltages add. While U − iR − Ua is above zero, the current climbs. Drag the arc voltage per pole from 0 up to 50 V. The red trace still climbs.” Read: “With 50 V per pole, 100 V in all, the current climbs from 2 kA towards 2.4 kA.” Still: 50 V per pole, the dashed line at 2.4 kA.\n\nScreen 4, try it, typed. The dashed line’s value as ?. “The contacts part at 2 kA, and the arcs hold 100 V in total. Where does the current level off?” A field in A. Answer 2400 A. Slips: 4400, “That leaves the arcs out. Take Ua from U first.”; 2000, “That is where it started. It is still climbing.” Hint when wrong: “It levels off when L × di/dt = 0, so iR = U − Ua.” Why: “(220 − 100) ÷ 0.05 = 2400 A.” Read: the question. Still: the dashed line at 2.4 kA.\n\nScreen 5, show. The arc voltage slider to try. The words: “The chute cools and stretches the arcs, so their voltage climbs.[^2] Drag the arc voltage up to 100 V per pole. Ua is now 200 V. The current falls, but levels off at 400 A. As the current falls, iR shrinks. Near zero, only Ua is left to oppose the battery. So the current reaches zero only if Ua > U.[^3] Drag on to 120 V per pole, 240 V in all. The trace turns ink and reaches zero.” Read: “At 200 V in all, the current levels off at 400 A. At 240 V, it reaches zero 7.2 ms after parting.” Still: 120 V per pole.\n\nScreen 6, try it, typed. The arc voltage readout as ?. “Both poles hold the same arc voltage. Above what voltage per pole can this breaker bring the current to zero?” A field in V. Answer 110 V. Slips: 220, “That is both poles together. Each holds half.”; 100, “That is the drop across R at 2 kA. It fades as the current falls.” Hint when wrong: “Both arcs together must beat 220 V.” Why: “2 × 110 = 220 V. Any more, and Ua beats U.” Read: the question. Still: 115 V per pole, zero in 9.6 ms.\n\nScreen 7, show. The L ÷ R slider to try. The words: “Once Ua beats U, L ÷ R sets the pace. It is the time constant from Differential equations. At the moment of parting, the voltage across L is Ua − U + iR. With 135 V per pole, Ua is 270 V. So the current falls at first at (270 − 220 + 100) ÷ 0.2 mH = 750 A per ms. It reaches zero 4.4 ms later. Drag L ÷ R from 4 ms to 8 ms. L doubles, so the break takes twice as long.” Read: “At 4 ms the current falls at 750 A per ms and is zero in 4.4 ms. At 8 ms, 8.8 ms.” Still: 135 V per pole, L ÷ R 8 ms.\n\nScreen 8, try it, typed. The fall-rate readout as ?. “L ÷ R is 8 ms, so L is 0.4 mH. Ua is 270 V, and the contacts part at 2 kA. How fast does the current fall at first?” A field in A per ms. Answer 375 A per ms. Slips: 750, “That uses 0.2 mH. L is now 0.4 mH.”; 125, “That leaves out iR. At 2 kA, R drops 100 V.” Hint when wrong: “Rate = (Ua − U + iR) ÷ L.” Why: “(270 − 220 + 100) ÷ 0.4 = 375 A per ms.” Read: the question. Still: the readout at 375 A per ms.\n\nScreen 9, show. The Second earth fault switch to try. The words: “An insulated DC board can run with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the positive pole only. That one pole must break the full 220 V with one arc.[^4] Switch on the second earth fault, with 150 V per pole. The trace turns red and levels off.” Read: “Both poles, 300 V, clear it in 3.2 ms. One pole, 150 V, cannot: the current levels off at 1.4 kA.” Still: second earth fault on, 150 V per pole.\n\nScreen 10, try it, typed. Second earth fault on, 180 V per pole, the dashed line’s value as ?. “Each pole holds 180 V, and the second earth fault is on. Where does the current level off?” A field in A. Answer 800 A. Slips: 0, “Only one pole is in the loop. 180 V is below 220 V.”; 2800, “That counts both poles. Only the positive pole is in the loop.” Hint when wrong: “One pole, so Ua = 180 V. Level = (U − Ua) ÷ R.” Why: “(220 − 180) ÷ 0.05 = 800 A.” Read: the question. Still: the dashed line at 0.8 kA.\n\nScreen 11, show. Card 2, Test and Run test to try. The words: “Settings only work if every part of the chain works. A CT feeds the relay through its wiring. The relay times the current, then trips the breaker. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it.[^6] Run Secondary. Only the relay lights as tested. Run Primary. Every box lights, and the breaker opens.[^5]” Read: “Secondary proves the relay alone. Primary proves the CT, its wiring, the relay and the breaker trip.” Still: Primary run, every box lit.\n\nScreen 12, try it, typed. Card 2, Secondary, the trip time as ?. “The relay is standard inverse, plug 2.5 A, TMS 0.5. Secondary injection feeds it 10 A. What trip time should it give?” A field in s, to two decimal places. Answer 2.49 s. Slips: 4.98, “That is at TMS 1. Multiply by 0.5.”; 5.01, “That divides by the relay’s 5 A rating, not the 2.5 A plug.” Hint when wrong: “PSM = 10 ÷ 2.5. Then t = TMS × 0.14 ÷ (PSM^0.02 − 1).” Why: “PSM = 4. 4^0.02 = 1.0281, so t = 0.5 × 0.14 ÷ 0.0281 = 2.49 s.” Read: the question. Still: Secondary run, 2.49 s.\n\nScreen 13, show. Card 2, Wrong CT ratio planted, Test to try. The words: “A 1000/5 CT is fitted where the drawing shows 500/5. Run Secondary. The relay still trips in 2.49 s and passes. That test tells you nothing about the CT or its wiring.[^7] Run Primary with 1000 A. The relay sees only 5 A, so PSM is 2. It trips in 5.01 s, about twice as long. Primary injection checks the CT’s ratio and polarity too.[^9]” Read: “With the wrong CT, secondary still passes at 2.49 s. Primary finds it: 5.01 s.” Still: Wrong CT ratio, Primary run, flagged Slow.\n\nScreen 14, try it. Card 2, CT wired backwards planted, Secondary passed. “Secondary injection passed. Later, a CT on that feeder turns out to be wired backwards. Which test would have found it?” Three choices, in this order: “Primary injection, through the CT”; “Secondary injection again, at a higher current”; “Neither: CT faults show only in service”. Right, the first. Hint for the second: “Secondary current never passes through the CT.” Hint for the third: “One test drives current through the CT itself.” Why: “Secondary injection starts at the relay, after the CT. Primary injection checks the CT’s polarity too.” Read: the question. Still: Primary run, flagged Polarity reversed.\n\nScreen 15, try it, typed, the first of two mixed puzzles. Card 1 as screen 2. “A 110 V DC board has a loop resistance of 0.02 Ω. The contacts part at 3 kA, and the arcs hold 100 V in total. Where does the current level off?” A field in A. Answer 500 A. Slips: 0, “100 V is below 110 V, so no zero comes.”; 5500, “That leaves the arcs out. Take Ua from U.” Hint when wrong: “Is Ua above U? If not, level = (U − Ua) ÷ R.” Why: “(110 − 100) ÷ 0.02 = 500 A.” Read: the question. Still: card 1 as screen 2.\n\nScreen 16, try it, the last mixed puzzle. Card 1, Supply on AC. “A spare breaker is rated 440 V AC. Can you assume it breaks a fault on a 220 V DC board?” Three choices, in this order: “No: check its DC rating, as no zero will help”; “Yes: 220 V is half its rating”; “Yes, if the DC fault current is smaller”. Right, the first. Hint for the second: “Its AC rating counts on a current zero to finish the break.” Hint for the third: “A smaller current still needs Ua above 220 V to reach zero.” Why: “An AC break ends at a natural zero. A DC break ends only once the arcs beat the supply.” Read: the question. Still: Supply on DC, 50 V per pole.",
+  "ignores": "The loop is a sketch: one resistance and one inductance, with the battery held at 220 V. A real battery’s voltage sags under a short. The arcs hold a steady voltage, set by the slider, from the moment the contacts part. A real arc’s voltage builds as it enters the chute and changes with the current. The picture does not show that a small fault’s arc can enter the chute more slowly. The contacts part at exactly 2.0 kA. The AC wave keeps its shape while the arc burns. The hull adds no resistance. The relay trips exactly on its curve. A real relay times within a tolerance band, and no pass band is shown here. How a test set works is not shown.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 16 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Number of screens",
+    "value": 16,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that show an idea",
+    "value": 7,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that ask you to try it",
+    "value": 9,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example battery voltage U, in V",
+    "value": 220,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example loop resistance R, in ohms",
+    "value": 0.05,
+    "kind": "assumed"
+   },
+   {
+    "label": "Prospective current, 220 ÷ 0.05, in A",
+    "value": 4400,
+    "kind": "computed"
+   },
+   {
+    "label": "Current when the contacts part, in kA",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Plot time range, end, in ms",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Arc voltage per pole, opening, in V",
+    "value": 50,
+    "kind": "control"
+   },
+   {
+    "label": "Arc voltage per pole range, highest, in V",
+    "value": 300,
+    "kind": "assumed"
+   },
+   {
+    "label": "Arc voltage per pole step, in V",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "L ÷ R, opening, in ms",
+    "value": 4,
+    "kind": "control"
+   },
+   {
+    "label": "L ÷ R range, lowest, in ms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "L ÷ R range, highest, in ms",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "L at 4 ms, 0.05 × 4, in mH",
+    "value": 0.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Example AC frequency, in Hz",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Longest wait for an AC zero, 1 ÷ 120 s, in ms",
+    "value": 8.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3 total arc voltage, 2 × 50, in V",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 4 level, (220 − 100) ÷ 0.05, in A",
+    "value": 2400,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 total arc voltage, 2 × 100, in V",
+    "value": 200,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 level, (220 − 200) ÷ 0.05, in A",
+    "value": 400,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 arc voltage per pole, second setting, in V",
+    "value": 120,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 5 time to zero at 240 V, in ms",
+    "value": 7.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 6 threshold per pole, 220 ÷ 2, in V",
+    "value": 110,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 6 slip: drop across R, 2000 × 0.05, in V",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 6 still arc voltage per pole, in V",
+    "value": 115,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 6 time to zero at 230 V, in ms",
+    "value": 9.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 arc voltage per pole, in V",
+    "value": 135,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 7 total arc voltage, 2 × 135, in V",
+    "value": 270,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 first fall rate, 150 ÷ 0.2, in A per ms",
+    "value": 750,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 time to zero at 4 ms, in ms",
+    "value": 4.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 time to zero at 8 ms, in ms",
+    "value": 8.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 8 L at 8 ms, 0.05 × 8, in mH",
+    "value": 0.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 8 first fall rate, 150 ÷ 0.4, in A per ms",
+    "value": 375,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 8 slip: iR left out, 50 ÷ 0.4, in A per ms",
+    "value": 125,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 9 arc voltage per pole, in V",
+    "value": 150,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 9 both poles, 2 × 150, in V",
+    "value": 300,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 9 time to zero, both poles, in ms",
+    "value": 3.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 9 level, one pole, (220 − 150) ÷ 0.05, in kA",
+    "value": 1.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 10 arc voltage per pole, in V",
+    "value": 180,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 10 level, (220 − 180) ÷ 0.05, in A",
+    "value": 800,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 10 slip: both poles, (360 − 220) ÷ 0.05, in A",
+    "value": 2800,
+    "kind": "computed"
+   },
+   {
+    "label": "Example CT ratio, primary, in A",
+    "value": 500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example CT ratio, secondary, in A",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay plug setting, in A",
+    "value": 2.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay TMS",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Standard inverse constant k",
+    "value": 0.14,
+    "kind": "constant",
+    "source": 35
+   },
+   {
+    "label": "Standard inverse exponent",
+    "value": 0.02,
+    "kind": "constant",
+    "source": 35
+   },
+   {
+    "label": "Secondary injection current, in A",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "PSM at 10 A, 10 ÷ 2.5",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "4 to the power 0.02",
+    "value": 1.0281,
+    "kind": "computed"
+   },
+   {
+    "label": "Expected trip time at TMS 0.5, in s",
+    "value": 2.49,
+    "kind": "computed"
+   },
+   {
+    "label": "Trip time at TMS 1, in s",
+    "value": 4.98,
+    "kind": "computed"
+   },
+   {
+    "label": "Primary injection current, in A",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Wrong CT fitted, primary, in A",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay current with the wrong CT, 1000 ÷ 200, in A",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "PSM with the wrong CT, 5 ÷ 2.5",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Trip time with the wrong CT, in s",
+    "value": 5.01,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay rated current, in A",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 15 board voltage, in V",
+    "value": 110,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 15 loop resistance, in ohms",
+    "value": 0.02,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 15 current when the contacts part, in kA",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 15 level, (110 − 100) ÷ 0.02, in A",
+    "value": 500,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 15 slip: arcs left out, 110 ÷ 0.02, in A",
+    "value": 5500,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 16 spare breaker AC rating, in V",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Arc energy, up to about this many times the starting energy",
+    "value": 1.5,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Prospective current, in kA",
+    "value": 4.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3 arc voltage per pole, opening, in V",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 4 level, in kA",
+    "value": 2.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 voltage driving the fall, 270 − 220 + 100, in V",
+    "value": 150,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 10 level, in kA",
+    "value": 0.8,
+    "kind": "computed"
+   },
+   {
+    "label": "4 to the power 0.02, minus 1, rounded",
+    "value": 0.0281,
+    "kind": "computed"
+   },
+   {
+    "label": "Phone width, in pixels",
+    "value": 360,
+    "kind": "assumed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A DC breaker has no current zero to wait for, so it must force one. It does that by raising its arcs’ voltage above the supply’s. Protection then has to be proved, not trusted.\n\nOn AC, lesson 2’s arc died at a current zero. DC has no natural current zero.[^1] Take a 220 V battery board with a short past a two-pole breaker. Go round the loop, and the battery’s voltage U is shared three ways. Part drives the current through the loop’s resistance, as iR. Part appears across its inductance, as L × di/dt. The rest holds the arcs, as Ua. So L × di/dt = U − iR − Ua. The chute cools and stretches each arc, which raises its voltage.[^2] The two poles’ arcs are in series, so their voltages add. Once Ua beats U − iR, the current falls. But as it falls, iR shrinks. Near zero, only Ua is left to oppose U. So the break succeeds only if Ua > U.[^3] Below that, the current levels off at (U − Ua) ÷ R, and the arcs burn on.\n\nThe pace is set by L ÷ R, the time constant. With R 0.05 Ω and L 0.2 mH, it is 4 ms. Say the contacts part at 2 kA with Ua at 270 V. The current falls at first at (270 − 220 + 100) ÷ 0.2 = 750 A per ms. It reaches zero 4.4 ms later. The breaker must also absorb the arc’s energy. That can be about 1.5 times the energy at the start of the break.[^3] On an insulated DC board, a second earth fault can leave one pole breaking the full voltage, with too little arc voltage.[^4] Textbooks add that a chute’s magnetic drive comes from the current itself. So a small DC fault can arc for longer than a big one. This picture is a simplified sketch, with a steady arc voltage and a steady battery voltage.\n\nProtection is a chain: a CT, its wiring, the relay and the breaker’s trip. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it.[^6] A passed secondary test tells you nothing about the CT or its wiring to the relay.[^7] Primary injection trips the breaker too.[^5] It also checks the CT’s ratio and polarity.[^9] Take a relay set at 2.5 A and TMS 0.5 on standard inverse. Inject 10 A, and PSM is 4. Lesson 4’s curve, t = TMS × 0.14 ÷ (PSM^0.02 − 1), gives 2.49 s.[^35] Now fit a 1000/5 CT where the drawing shows 500/5. Secondary injection still passes. Primary injection of 1000 A gives the relay only 5 A, and the trip takes 5.01 s. This is the last link in why only the pump’s own breaker opens on its short. The settings choose that breaker, and a primary test proves the chain will carry them out.\n\n**A DC break succeeds only once the arcs’ voltage beats the supply’s, and protection is proved only when the test reaches every part: secondary injection proves the relay, primary injection the whole chain.[^6]**"
+ },
+ "analogy": {
+  "text": "Picture a heavy boat driven ahead by an engine you cannot stop. A tug made fast astern pulls back to stop her. The water’s drag helps while she is fast, but fades as she slows. If the tug pulls less than the engine pushes, she slows to a steady crawl and never stops. If the tug pulls harder, she stops. The heavier the boat, the longer the stop takes. The engine is the battery, the drag the resistance, her mass the inductance and the tug the arcs.",
+  "breaks": "Water drag grows faster than speed, while the drop across a resistance grows in step with the current. And once the current reaches zero, the arc goes out. A tug still pulling would drag the boat astern."
+ },
+ "practice": {
+  "text": "- Safety first: work on a battery board and on protection only under its procedure and permit. No switch makes a battery’s cells dead.\n- Before a breaker goes on a DC board, check it is rated for DC at that voltage. An AC rating counts on a current zero.\n- On an insulated DC board, find and clear a first earth fault promptly. A second can leave one pole breaking the full voltage.[^4]\n- To prove a relay, inject at its test terminals and compare the trip time with its curve.\n- To prove the chain, inject primary current through the CT. Check the current the relay sees, its trip time, and that the breaker opens.\n- After a CT is changed or rewired, prove it by primary injection. A secondary test cannot see it.\n- Keep a CT’s secondary shorted or connected whenever its primary can carry current, as in Transformers lesson 8.\n\n**Rules of thumb:** A DC break needs Ua > U, and each pole’s arc adds to Ua. L ÷ R sets how long the break takes. Secondary injection proves the relay. Primary injection proves the chain.\n\n**Worked example:** A relay is set at 2.5 A and TMS 0.5 on standard inverse, behind a 500/5 CT. Secondary injection of 10 A gives PSM 4, so it should trip in 2.49 s. Primary injection of 1000 A should give the relay the same 10 A and the same 2.49 s. If it trips in 5.01 s instead, the relay is seeing 5 A. Look for a CT of the wrong ratio.\n\n**Common mistakes**\n- Taking an AC breaker’s rating as good for the same DC voltage.\n- Assuming a smaller DC fault is easier to break. Textbooks add that a chute’s magnetic drive weakens at low current, so a small fault can arc for longer.\n- Calling the protection proved after a secondary test alone.\n- Forgetting the CTs built into a moulded-case breaker. A secondary test of its trip unit does not check them.[^8]"
+ },
+ "say": null,
+ "checks": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Protections for data centers",
+   "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:cacbc29b-5d0d-4b12-9053-696eb0b43e74/Protections-for-Data-Centers-Powered-by-Direct-Current-Technical-Paper_original.pdf",
+   "quote": "Lastly, DC power doesn’t have the natural current zero-crossing as in an AC system. Therefore, a forced zero-crossing must be created by switching and interrupting devices."
+  },
+  {
+   "n": 2,
+   "title": "ABB circuit-breakers for direct current applications",
+   "url": "https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf",
+   "quote": "it is necessary to cool and extend the arc, so that a higher and higher arc resistance is inserted in the circuit (with the consequent increase of the arc voltage Ua)."
+  },
+  {
+   "n": 3,
+   "title": "— Protection Devices for Direct Current Applications",
+   "url": "https://library.e.abb.com/public/4b22f4bae7e5424d9bf87039c3c1d0ba/9AKK108470A2501_Technical%20Application%20Paper_Protection%20Devices%20for%20Direct%20Current%20Applications.pdf",
+   "quote": "The interruption is successful only if Ua > U and if the circuit breaker can support energy Wa , which can be about 1.5 times higher than the initial energy."
+  },
+  {
+   "n": 4,
+   "title": "ABB circuit-breakers for direct current applications",
+   "url": "https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf",
+   "quote": "in case of a second earth fault, the CB could have to interrupt the fault current, under the worst conditions, with the full voltage applied to a single polarity and consequently with an insufficient arc voltage"
+  },
+  {
+   "n": 5,
+   "title": "Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits",
+   "url": "https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf",
+   "quote": "primary injection techniques (see appendix H) that trigger protective relays and lockout relay, trip circuit breakers, and initiate annunciations and indications."
+  },
+  {
+   "n": 6,
+   "title": "Protection Relay Testing Guide | Test Intervals | Megavar",
+   "url": "https://megavar.com.au/technical-insights/protection-relay-testing-guide",
+   "quote": "Secondary injection tests the relay; primary injection tests the relay and the CT circuit that feeds it."
+  },
+  {
+   "n": 7,
+   "title": "Protection testing the primary way | Megger",
+   "url": "https://www.megger.com/en-gb/et-online/december-2019/Protection-testing-the-primary-way",
+   "quote": "But it would tell you nothing about the CT and the connections between the CT and the relay."
+  },
+  {
+   "n": 8,
+   "title": "Primary vs secondary injection testing of molded case circuit breakers",
+   "url": "https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/eaton-eess-mccb-primary-vs-secondary-injection-testing-mz027042en.pdf",
+   "quote": "It should be noted that the secondary injection test does not validate the integral current transformers within the circuit breakers"
+  },
+  {
+   "n": 9,
+   "title": "Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits",
+   "url": "https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf",
+   "quote": "This technique also tests the CT or PT ratios, polarity, and phasing."
+  },
+  {
+   "n": 35,
+   "title": "IEC 60255-151 Inverse-Time Curve Constants Explained | GridAPM",
+   "url": "https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants",
+   "quote": "The four classic families are Standard Inverse (k = 0.14, α = 0.02), Very Inverse (k = 13.5, α = 1), Extremely Inverse (k = 80, α = 2) and Long-Time Inverse (k = 120, α = 1)."
+  }
+ ],
+ "confidence": "simplified",
+ "contested": null
+}

@@ -1,0 +1,215 @@
+{
+  "ok": false,
+  "reachChecked": true,
+  "problems": [
+    "Text cut off: SVG text \"about 20 000 K\" has a line through it (<line.runner>): move the label off the line (K.labels with avoid: [that line]) or stop the line short of it (at step = step 8, and 1 more setting)"
+  ],
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [
+      "SVG text \"about 20 000 K\" has a line through it (<line.runner>): move the label off the line (K.labels with avoid: [that line]) or stop the line short of it (at step = step 8, and 1 more setting)"
+    ],
+    "checks": [
+      {
+        "label": "The arc is transferred to splitter plates to form a number of short series arcs: 6 plates between the runners split it into 7, and the arc voltage step is drawn 7 times as tall",
+        "ok": true,
+        "source": "https://www.nrc.gov/docs/ML1123/ML11238A225.pdf"
+      },
+      {
+        "label": "AC breakers interrupt short-circuit currents at current zero, because at that instant the input power from the system is zero: with the arc in the plates from 2 ms, this breaker clears at the first current zero, 8.3 ms in, where the current is zero",
+        "ok": true,
+        "source": "https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf"
+      },
+      {
+        "label": "In AC arcs, as the current becomes zero the arc vanishes and is prevented from restriking: once the cooled gap recovers, the current stays at zero through every later zero, and the gap reads Recovered",
+        "ok": true,
+        "source": "https://khannapublishers.in/system/storage/download/Chapter_4_Switchgear_Protection_and_Power_Systems_by_S_Rao.pdf.0bOTWZQhh356YYd4BlXmb4SCtFF8qLa6"
+      },
+      {
+        "label": "Held on the contacts past the first zero, the arc strikes again: moved into the plates at 10 ms, it runs a further half cycle, drawn red from 8.3 to 16.7 ms, and clears at 16.7 ms; at 12 ms the gap reads Restruck, at 6 ms Arcing",
+        "ok": true
+      },
+      {
+        "label": "Current-limiting fuses isolate a faulted circuit before the fault current can reach its maximum: at 10 kA this fuse brings the current to zero at 2.9 ms, before the prospective peak at 4.2 ms, after a cut-off of 7.25 kA, below the 14.1 kA peak",
+        "ok": true,
+        "source": "https://www.mersen.com/sites/default/files/medias/files/2024-12/AP-Application-Information-Mersen-EN.pdf"
+      },
+      {
+        "label": "I²t is the rms current squared times the time: a steady 10 kA for 0.01 s gives 1 000 000 A²s, and the first half cycle of a 10 kA rms fault, 10 000² × 1/120 s, gives 833 000 A²s",
+        "ok": true,
+        "source": "https://www.mersen.com/sites/default/files/medias/files/2024-12/AP-Application-Information-Mersen-EN.pdf"
+      },
+      {
+        "label": "A fuse’s threshold current, the lowest at which it limits, is usually about 20 to 30 times its rating: this 100 A fuse limits from 2.5 kA, 25 times its rating, and not at 2 kA or below",
+        "ok": true,
+        "source": "https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2019-1_Leach_HV_Fuse_Tutorial.pdf"
+      },
+      {
+        "label": "Worked by hand: zeros come 1 ÷ 120 s = 8.3 ms apart (slips 16.7, 4.2 and 0.0083); parting 2 ms after a zero clears 8.3 − 2 = 6.3 ms later (slips 8.3, 2, 14.6 and 14.7); 10 000² × 0.01 = 1 000 000 A²s and 10 000² × 0.0025 = 250 000 A²s; at 10 kA the fuse cuts at 7.25 kA and lets through 52 300 of 833 000 A²s; a 1.5 kA fault melts it after the first peak and clears at 16.7 ms",
+        "ok": true
+      },
+      {
+        "label": "Before an answer nothing gives it away: every puzzle opens unanswered, Current now shows ? on screen 3, Cleared on screen 7 and Limiting on screen 12, and screens 7 and 12 open before their current stops",
+        "ok": true
+      },
+      {
+        "label": "Every motion settles within 4.5 s, and each move shows its answer within about 3 s: parting runs time on in 1.4 s, the switch to Fuse runs in 3 s, and the answers’ run-ons take 1.5 and 2.5 s",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "t",
+      "ka"
+    ],
+    "readouts": [
+      "now",
+      "arc",
+      "gap",
+      "clr",
+      "peak",
+      "lt",
+      "pros",
+      "lim"
+    ],
+    "outputs": [
+      "now",
+      "arc",
+      "gap",
+      "clr",
+      "peak",
+      "lt",
+      "pros",
+      "lim"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 13,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "The contacts part",
+          "Still flowing?",
+          "Into the plates",
+          "Zero to zero",
+          "Struck again",
+          "When it stops",
+          "Without the chute",
+          "The fuse",
+          "Heat in a fault",
+          "The threshold",
+          "Below the threshold",
+          "A quarter of the time",
+          "Breaker or fuse?"
+        ],
+        "value": 0
+      },
+      {
+        "id": "t",
+        "kind": "control",
+        "label": "Time",
+        "min": 0,
+        "max": 33.333333333333336,
+        "step": 0.1,
+        "log": false,
+        "value": 0,
+        "shown": false,
+        "snap": [
+          8.33333333333,
+          16.6666666667,
+          25,
+          33.3333333333
+        ]
+      },
+      {
+        "id": "ka",
+        "kind": "control",
+        "label": "Fault size",
+        "min": 1,
+        "max": 20,
+        "step": 0.5,
+        "log": false,
+        "value": 10,
+        "shown": false
+      }
+    ],
+    "actions": [
+      "Breaker",
+      "Fuse",
+      "Part the contacts",
+      "Arc in the plates",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Start this screen again",
+      "Back",
+      "Continue",
+      "Start again",
+      "Demonstration"
+    ],
+    "answers": [
+      {
+        "id": "zz",
+        "answer": 8.3,
+        "accept": [
+          8.33
+        ],
+        "ok": true
+      },
+      {
+        "id": "stop",
+        "answer": 6.3,
+        "accept": [
+          6.33
+        ],
+        "ok": true
+      },
+      {
+        "id": "i2t",
+        "answer": 1000000,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "qt",
+        "answer": 250000,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [
+      "SVG labels \"30\" and \"ms\" are only 1 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at the opening state, and 71 more settings) [at 340 and 720 px wide]",
+      "SVG labels \"30\" and \"ms\" are only 2 px apart on one row, so they read as one: leave at least 4 px between them, or label only what differs (at the opening state, and 71 more settings) [at 1040 px wide]"
+    ],
+    "widths": [
+      {
+        "width": 340,
+        "ok": false
+      },
+      {
+        "width": 720,
+        "ok": false
+      },
+      {
+        "width": 1040,
+        "ok": false
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

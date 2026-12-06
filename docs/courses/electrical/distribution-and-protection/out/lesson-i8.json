@@ -1,0 +1,885 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T04:50:54.940Z",
+ "startedAt": "2026-12-06T04:50:54.940Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i8",
+  "title": "DC boards, and proving the protection works",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the DC current falling to zero instead of climbing in red. You see it when you drag the arc voltage above the battery’s 220 V. The arcs then push back harder than the battery.",
+   "title": "Breaking DC, and proving it",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 15,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "Sixteen small screens share two cards. Seven show an idea and nine ask you to try it.\n\nCard 1, Breaking DC. A sketch of a battery board. The battery, U = 220 V, feeds a feeder through a two-pole breaker. It has one pole in each conductor. A short joins the two conductors past the breaker. The loop is drawn as a resistance R and an inductance L. R is 0.05 Ω, the battery’s own included. Each pole’s arc grows taller in its chute as its voltage rises. Below is a plot of the current in kA against time, 0 to 40 ms from the fault starting. A dashed line marks 4.4 kA, the prospective current U ÷ R.\n\nThe rule. The current rises as i = 4.4 kA × (1 − e^(−t/τ)), where τ = L ÷ R is the time constant. When it reaches 2.0 kA, the trip parts the contacts. From then each pole in the loop adds its arc voltage. So the total, Ua, is twice the voltage per pole. Round the loop, L × di/dt = U − iR − Ua. So the current heads for (U − Ua) ÷ R along the same e^(−t/τ) shape. If Ua > U, that target is below zero, so the current reaches zero. The arc goes out, and the trace stops being red. The time to zero after parting is τ × ln(1 + 2000 × R ÷ (Ua − U)). If Ua ≤ U, the trace stays red. A dashed red line marks its level, (U − Ua) ÷ R.\n\nControls: Arc voltage per pole, 0 to 300 V in steps of 5, opening on 50 V. L ÷ R, 2 to 20 ms in steps of 1, opening on 4 ms, with L = R × τ shown beside it, 0.2 mH at 4 ms. Supply, DC or AC. Second earth fault, off or on.\n\nAC swaps in lesson 2’s 60 Hz wave, 4.4 kA peak, for the DC rise. The arc goes out at the next current zero, at most 8.3 ms later, whatever the arc voltage.\n\nSecond earth fault draws the hull. The negative touches it at the battery, and the positive feeder touches it past the breaker. The loop now runs through the positive pole only. So the negative chute stays dark, and Ua is one pole’s voltage.\n\nReadouts: Total arc voltage, in V; Current falls at first, (Ua − U + 2000 × R) ÷ L in A per ms with L in mH, shown as “rises at” when negative; Time to zero after parting, in ms to one decimal, or “never”.\n\nCard 2, Proving the protection. A chain of four boxes: CT 500/5, CT wiring, relay, breaker trip. The relay is standard inverse, plug 2.5 A, TMS 0.5. Controls: Test, Secondary or Primary; Hidden fault, None, Wrong CT ratio, CT wired backwards or TMS set to 1; a Run test button. Secondary injects 10 A at the relay’s terminals, or 20 A on screen 12. Only the relay lights as tested. The CT and its wiring stay grey, and the breaker trip box reads Trip isolated. Primary injects 1000 A through the CT. All four light, and the breaker opens. The relay sees the primary ÷ 100. With Wrong CT ratio, it sees the primary ÷ 200, as a 1000/5 CT is fitted where the drawing shows 500/5. Its time is lesson 4’s t = TMS × 0.14 ÷ (PSM^0.02 − 1), with PSM = relay current ÷ 2.5 A. Readouts: Current at the relay, in A; Trip time, in s to two decimals; Result, Pass or the fault found. Wrong CT ratio: primary gives 5 A and 5.01 s, flagged Slow. Secondary passes. CT wired backwards: primary flags Polarity reversed, and the relay still trips in 2.49 s, as overcurrent ignores direction. Secondary passes. TMS set to 1: both find it, at 4.98 s.\n\nTiles, controls, buttons and the chain wrap onto more rows at 360 px, with no word split.\n\nScreen 1, show. Card 1. The words: “On AC, the arc in lesson 2 died at a current zero. A DC supply has no natural current zero. So a DC breaker must force one.[^1] Here a short hits a 220 V battery board. The loop’s resistance is 0.05 Ω. With nothing to stop it, the current would climb to 220 ÷ 0.05 = 4400 A. Switch the supply to AC and back. The AC arc usually dies at its next zero. DC has no zero to wait for.” On DC the current after parting stays hidden, so screen 2 is still a prediction. Read: the words, with the switch sentence replaced by “On AC, the arc usually dies at the next zero, within 8.3 ms.” Still: DC, 50 V per pole, L ÷ R 4 ms, the current after parting hidden.\n\nScreen 2, try it. The trace hidden after the contacts part. “The contacts have parted on the DC short. Each pole arcs at 50 V. What does the current do?” Three choices, in this order: “Keeps flowing, heading for a new steady value”; “Falls to zero within half a cycle, as on AC”; “Stops the moment the contacts part”. Right, the first. Hint for the second: “A battery has no half cycles. Its current has no zero to reach.” Hint for the third: “Parting the contacts starts an arc. It does not stop the current.” Why: “The arcs hold 100 V against 220 V. So the battery still drives current through them.” Read: the question. Still: the trace climbing in red.\n\nScreen 3, show. The arc voltage slider, opening on 0 V, to try. The words: “Go round the loop. The battery’s 220 V is shared three ways. Part drives current through the resistance, iR. Part appears across the inductance, L × di/dt. The rest holds the arcs, Ua. So L × di/dt = U − iR − Ua. The two arcs are in series. So their voltages add. While U − iR − Ua is above zero, the current climbs. Drag the arc voltage per pole from 0 up to 50 V. The red trace still climbs.” Read: the words, with the drag sentences replaced by “At 50 V per pole, the arcs hold 100 V in all. The current climbs from 2 kA towards 2.4 kA.” Still: 50 V per pole, the dashed line at 2.4 kA.\n\nScreen 4, try it, typed. Each pole at 80 V, the current after parting hidden. “The contacts part at 2 kA, and each pole’s arc holds 80 V. Where does the current level off?” A field in A. Answer 1200 A. Slips: 4400, “That leaves the arcs out. Take Ua from U first.”; 2800, “That counts one arc. The two poles’ arcs add, so Ua = 160 V.”; 2000, “That is where it started. The arcs pull it down from there.” Hint when wrong: “It levels off when L × di/dt = 0, so iR = U − Ua.” Why: “Ua = 2 × 80 = 160 V. So (220 − 160) ÷ 0.05 = 1200 A.” Read: the question. Still: the dashed line at 1.2 kA.\n\nScreen 5, show. The arc voltage slider to try. The words: “The chute cools and stretches the arcs. That makes their voltage climb.[^2] Drag the arc voltage up to 100 V per pole. Ua is now 200 V. The current falls, but it levels off at 400 A. As the current falls, iR shrinks. Near zero, only Ua is left to oppose the battery. So the current reaches zero only if Ua > U.[^3] Drag on to 120 V per pole, 240 V in all. The trace stops being red and reaches zero.” Read: the words, with the drag sentences replaced by “At 100 V per pole, Ua is 200 V.” and “At 120 V per pole, 240 V in all, it reaches zero 7.2 ms after parting.” Still: 120 V per pole.\n\nScreen 6, try it, typed. The arc voltage readout as ?. “Both poles hold the same arc voltage. Above what voltage per pole can this breaker bring the current to zero?” A field in V. Answer 110 V. Slips: 220, “That is both poles together. Each holds half.”; 100, “At 100 V per pole it levels off at 400 A. Each pole needs a little more.” Hint when wrong: “Both arcs together must beat 220 V.” Why: “2 × 110 = 220 V. Any more than that, and Ua beats U.” Read: the question. Still: 115 V per pole, zero in 9.6 ms.\n\nScreen 7, show. The L ÷ R slider to try. The words: “Once Ua beats U, L ÷ R sets the pace. It is the time constant from Differential equations. At the moment of parting, the voltage across L is Ua − U + iR. With 135 V per pole, Ua is 270 V. At 2 kA, iR is 2000 × 0.05 = 100 V. So the current falls at first at (270 − 220 + 100) ÷ 0.2 mH = 750 A per ms. It reaches zero 4.4 ms later. Drag L ÷ R from 4 ms to 8 ms. L doubles. So the break takes twice as long.” Read: the words, with the drag sentence replaced by “At 8 ms, L doubles. So the break takes twice as long, 8.8 ms.” Still: 135 V per pole, L ÷ R 8 ms.\n\nScreen 8, try it, typed. L ÷ R at 10 ms, the fall-rate readout as ?. “L ÷ R is 10 ms, so L is 0.5 mH. Ua is 270 V, and the contacts part at 2 kA. How fast does the current fall at first?” A field in A per ms. Answer 300 A per ms. Slips: 750, “That uses 0.2 mH. L is now 0.5 mH.”; 375, “That uses 0.4 mH, from 8 ms. L is now 0.5 mH.”; 100, “That leaves out iR. At 2 kA, R drops 100 V.” Hint when wrong: “Rate = (Ua − U + iR) ÷ L.” Why: “(270 − 220 + 100) ÷ 0.5 = 300 A per ms.” Read: the question. Still: the readout at 300 A per ms.\n\nScreen 9, show. The Second earth fault switch to try. The words: “An insulated DC board can run with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the positive pole only. That one pole must break the full 220 V with one arc.[^4] Switch on the second earth fault, with 150 V per pole. The trace turns red and levels off.” Read: the words, with the switch sentences replaced by “At 150 V per pole, both poles hold 300 V and clear it in 3.2 ms. One pole alone holds 150 V and cannot. The current levels off at 1.4 kA.” Still: second earth fault on, 150 V per pole.\n\nScreen 10, try it, typed. Second earth fault on, 180 V per pole, the dashed line’s value as ?. “Each pole holds 180 V, and the second earth fault is on. Where does the current level off?” A field in A. Answer 800 A. Slips: 0, “Only one pole is in the loop. 180 V is below 220 V.”; 2800, “That counts both poles. Only the positive pole is in the loop.” Hint when wrong: “One pole, so Ua = 180 V. Level = (U − Ua) ÷ R.” Why: “(220 − 180) ÷ 0.05 = 800 A.” Read: the question. Still: the dashed line at 0.8 kA.\n\nScreen 11, show. Card 2, Test and Run test to try. The words: “Settings work only if every part of the chain works. A CT feeds the relay through its wiring. The relay times the current, then trips the breaker. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it.[^5] Run Secondary. Only the relay lights as tested. Run Primary. Every box lights, and the breaker opens.[^6]” Read: the words, with the run sentences replaced by “Secondary proves the relay, not the CT or its wiring. Primary proves the CT, its wiring, the relay and the breaker trip.” Still: Primary run, every box lit.\n\nScreen 12, try it, typed. Card 2, Secondary at 20 A, the trip time as ?. “The relay is standard inverse, plug 2.5 A, TMS 0.5. Secondary injection feeds it 20 A. What trip time should it give?” A field in s, to two decimal places. Answer 1.65 s. Slips: 3.30, “That is at TMS 1. Multiply by 0.5.”; 2.49, “That is PSM 4. Divide 20 A by the 2.5 A plug.” Hint when wrong: “PSM = 20 ÷ 2.5. Then t = TMS × 0.14 ÷ (PSM^0.02 − 1).” Why: “PSM = 8. 8^0.02 = 1.0425, so t = 0.5 × 0.14 ÷ 0.0425 = 1.65 s.” Read: the question. Still: Secondary run at 20 A, 1.65 s.\n\nScreen 13, show. Card 2, Wrong CT ratio planted, Test to try. The words: “A 1000/5 CT is fitted where the drawing shows 500/5. Run Secondary. The relay still trips in 2.49 s and passes. That test tells you nothing about the CT or its wiring.[^7] Run Primary with 1000 A. The relay sees only 5 A, so PSM is 2. It trips in 5.01 s, about twice as long. Primary injection checks the CT’s ratio and polarity too.[^8]” Read: the words, with the run sentences replaced by “Secondary injection still trips the relay in 2.49 s and passes.” and “Primary injection of 1000 A gives the relay only 5 A, so PSM is 2.” Still: Wrong CT ratio, Primary run, flagged Slow.\n\nScreen 14, try it. Card 2, CT wired backwards planted, Secondary passed. “Secondary injection passed. Later, a CT on that feeder turns out to be wired backwards. Which test would have found it?” Three choices, in this order: “Primary injection, through the CT”; “Secondary injection again, at a higher current”; “Neither: CT faults show only in service”. Right, the first. Hint for the second: “Secondary current never passes through the CT.” Hint for the third: “One test drives current through the CT itself.” Why: “Secondary injection starts at the relay, after the CT. Primary injection drives current through the CT, so it sees which way the CT sends it. Polarity matters to directional, differential and earth-fault relays.[^11] Plain overcurrent ignores it, so this relay still tripped on time.” Read: the question. Still: Primary run, flagged Polarity reversed.\n\nScreen 15, try it, typed, the first of two mixed puzzles, from the whole course. Card 2, no test run yet. “A feeder relay waits 0.34 s at the maximum fault current. The grading margin is 0.3 s. What is the shortest time the incomer may wait at that current?” A field in s, to two decimal places. Answer 0.64 s. Slips: 0.3, “That is the margin alone. Add it to the feeder’s time.”; 0.04, “That takes the margin away. The incomer must wait longer.” Hint when wrong: “The incomer waits the feeder’s time plus the margin.” Why: “0.34 + 0.3 = 0.64 s. A primary test then proves each relay will keep that gap.” Read: the question. Still: card 2, no test run.\n\nScreen 16, try it, the last mixed puzzle. Card 1, Supply on AC. “A spare breaker is rated 440 V AC. Can you assume it breaks a fault on a 220 V DC board?” Three choices, in this order: “No: check its DC rating. No current zero comes to help.”; “Yes: 220 V is half its rating”; “Yes, if the DC fault current is smaller”. Right, the first. Hint for the second: “Its AC rating counts on a current zero to finish the break.” Hint for the third: “A small DC fault can arc for longer. Its chute’s magnetic drive weakens at low current.” Why: “An AC break ends at a natural zero. A DC break ends only once the arcs beat the supply.” Read: the question. Still: Supply on DC, 50 V per pole.",
+   "ignores": "The loop is a sketch: one resistance and one inductance, with the battery held at 220 V. A real battery’s voltage sags under a short. The arcs hold a steady voltage from the moment the contacts part. The slider sets it. A real arc’s voltage builds as it enters the chute and changes with the current. The picture does not show that a small fault’s arc can enter the chute more slowly. The contacts part at exactly 2.0 kA. The AC wave keeps its shape while the arc burns. The hull adds no resistance. The relay trips exactly on its curve. A real relay times within a tolerance band. No pass band is shown here. A real AC arc can restrike and clear at a later zero. A secondary test can trip the breaker too. That happens when the relay’s trip output is left connected. How a test set works is not shown.",
+   "numbers": [
+    {
+     "label": "Screen, 1 to 16 (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Number of screens",
+     "value": 16,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screens that show an idea",
+     "value": 7,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screens that ask you to try it",
+     "value": 9,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example battery voltage U, in V",
+     "value": 220,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example loop resistance R, in ohms",
+     "value": 0.05,
+     "kind": "assumed"
+    },
+    {
+     "label": "Prospective current, 220 ÷ 0.05, in A",
+     "value": 4400,
+     "kind": "computed"
+    },
+    {
+     "label": "Current when the contacts part, in kA",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Plot time range, end, in ms",
+     "value": 40,
+     "kind": "assumed"
+    },
+    {
+     "label": "Arc voltage per pole, opening, in V",
+     "value": 50,
+     "kind": "control"
+    },
+    {
+     "label": "Arc voltage per pole range, highest, in V",
+     "value": 300,
+     "kind": "assumed"
+    },
+    {
+     "label": "Arc voltage per pole step, in V",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "L ÷ R, opening, in ms",
+     "value": 4,
+     "kind": "control"
+    },
+    {
+     "label": "L ÷ R range, lowest, in ms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "L ÷ R range, highest, in ms",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "L at 4 ms, 0.05 × 4, in mH",
+     "value": 0.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Example AC frequency, in Hz",
+     "value": 60,
+     "kind": "assumed"
+    },
+    {
+     "label": "Longest wait for an AC zero, 1 ÷ 120 s, in ms",
+     "value": 8.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 3 total arc voltage, 2 × 50, in V",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 3 level, (220 − 100) ÷ 0.05, in A",
+     "value": 2400,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 5 total arc voltage, 2 × 100, in V",
+     "value": 200,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 5 level, (220 − 200) ÷ 0.05, in A",
+     "value": 400,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 5 arc voltage per pole, second setting, in V",
+     "value": 120,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 5 time to zero at 240 V, in ms",
+     "value": 7.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 6 threshold per pole, 220 ÷ 2, in V",
+     "value": 110,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 6 slip: drop across R, 2000 × 0.05, in V",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 6 still arc voltage per pole, in V",
+     "value": 115,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 6 time to zero at 230 V, in ms",
+     "value": 9.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 arc voltage per pole, in V",
+     "value": 135,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 7 total arc voltage, 2 × 135, in V",
+     "value": 270,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 first fall rate, 150 ÷ 0.2, in A per ms",
+     "value": 750,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 time to zero at 4 ms, in ms",
+     "value": 4.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 time to zero at 8 ms, in ms",
+     "value": 8.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 L at 8 ms, 0.05 × 8, in mH",
+     "value": 0.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 8 slip: L at 8 ms, 150 ÷ 0.4, in A per ms",
+     "value": 375,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 9 arc voltage per pole, in V",
+     "value": 150,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 9 both poles, 2 × 150, in V",
+     "value": 300,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 9 time to zero, both poles, in ms",
+     "value": 3.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 9 level, one pole, (220 − 150) ÷ 0.05, in kA",
+     "value": 1.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 10 arc voltage per pole, in V",
+     "value": 180,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 10 level, (220 − 180) ÷ 0.05, in A",
+     "value": 800,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 10 slip: both poles, (360 − 220) ÷ 0.05, in A",
+     "value": 2800,
+     "kind": "computed"
+    },
+    {
+     "label": "Example CT ratio, primary, in A",
+     "value": 500,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example CT ratio, secondary, in A",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Relay plug setting, in A",
+     "value": 2.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Relay TMS",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Standard inverse constant k",
+     "value": 0.14,
+     "kind": "constant",
+     "source": 9
+    },
+    {
+     "label": "Standard inverse exponent",
+     "value": 0.02,
+     "kind": "constant",
+     "source": 9
+    },
+    {
+     "label": "Secondary injection current, in A",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "PSM at 10 A, 10 ÷ 2.5",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "4 to the power 0.02",
+     "value": 1.0281,
+     "kind": "computed"
+    },
+    {
+     "label": "Expected trip time at TMS 0.5, in s",
+     "value": 2.49,
+     "kind": "computed"
+    },
+    {
+     "label": "Trip time at TMS 1, in s",
+     "value": 4.98,
+     "kind": "computed"
+    },
+    {
+     "label": "Primary injection current, in A",
+     "value": 1000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Wrong CT fitted, primary, in A",
+     "value": 1000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Relay current with the wrong CT, 1000 ÷ 200, in A",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "PSM with the wrong CT, 5 ÷ 2.5",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Trip time with the wrong CT, in s",
+     "value": 5.01,
+     "kind": "computed"
+    },
+    {
+     "label": "Relay rated current, in A",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 16 spare breaker AC rating, in V",
+     "value": 440,
+     "kind": "assumed"
+    },
+    {
+     "label": "Arc energy, up to about this many times the starting energy",
+     "value": 1.5,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Prospective current, in kA",
+     "value": 4.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 3 arc voltage per pole, opening, in V",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 3 level, in kA",
+     "value": 2.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 voltage driving the fall, 270 − 220 + 100, in V",
+     "value": 150,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 10 level, in kA",
+     "value": 0.8,
+     "kind": "computed"
+    },
+    {
+     "label": "4 to the power 0.02, minus 1, rounded",
+     "value": 0.0281,
+     "kind": "computed"
+    },
+    {
+     "label": "Phone width, in pixels",
+     "value": 360,
+     "kind": "assumed"
+    },
+    {
+     "label": "Current when the contacts part, in A",
+     "value": 2000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 4 arc voltage per pole, in V",
+     "value": 80,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 4 total arc voltage, 2 × 80, in V",
+     "value": 160,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 4 level, (220 − 160) ÷ 0.05, in A",
+     "value": 1200,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 4 level, in kA",
+     "value": 1.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 4 slip: one arc, (220 − 80) ÷ 0.05, in A",
+     "value": 2800,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 drop across R at 2 kA, 2000 × 0.05, in V",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 8 L ÷ R, in ms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 8 L at 10 ms, 0.05 × 10, in mH",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 8 first fall rate, 150 ÷ 0.5, in A per ms",
+     "value": 300,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 8 slip: iR left out, 50 ÷ 0.5, in A per ms",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 12 secondary injection current, in A",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 12 PSM, 20 ÷ 2.5",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "8 to the power 0.02",
+     "value": 1.0425,
+     "kind": "computed"
+    },
+    {
+     "label": "8 to the power 0.02, minus 1, rounded",
+     "value": 0.0425,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 12 trip time at TMS 0.5, in s",
+     "value": 1.65,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 12 slip: trip time at TMS 1, in s",
+     "value": 3.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 15 feeder relay time, in s",
+     "value": 0.34,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 15 grading margin, in s",
+     "value": 0.3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screen 15 incomer time, 0.34 + 0.3, in s",
+     "value": 0.64,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 15 slip: margin taken away, 0.34 − 0.3, in s",
+     "value": 0.04,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A DC breaker has no current zero to wait for. So it must force one. It does that by raising its arcs’ voltage above the supply’s. Protection then has to be proved, not trusted.\n\nOn AC, the arc in lesson 2 died at a current zero. DC has no natural current zero. Take a 220 V battery board with a short past a two-pole breaker. Go round the loop, and the battery’s voltage U is shared three ways. Part drives the current through the loop’s resistance, as iR. Part appears across its inductance, as L × di/dt. The rest holds the arcs, as Ua. So L × di/dt = U − iR − Ua. The chute cools and stretches each arc. That raises its voltage. The two poles’ arcs are in series. So their voltages add. Once Ua beats U − iR, the current falls. But as it falls, iR shrinks. Near zero, only Ua is left to oppose U. So the break succeeds only if Ua > U.[^3] Below that, the current levels off at (U − Ua) ÷ R. The arcs burn on.\n\nL ÷ R, the time constant, sets the pace. With R at 0.05 Ω and L at 0.2 mH, it is 4 ms. Say the contacts part at 2 kA with Ua at 270 V. The current falls at first at (270 − 220 + 100) ÷ 0.2 = 750 A per ms. It reaches zero 4.4 ms later. The breaker must also absorb the arc’s energy. That can be about 1.5 times the energy at the start of the break.[^3] On an insulated DC board, a second earth fault can leave one pole to break the full voltage. Its arc alone can hold too little voltage. A chute’s magnetic drive comes from the current itself. So a small DC fault can arc for longer than a big one. The picture is a simplified sketch. It holds the arc voltage and the battery voltage steady.\n\nProtection is a chain: a CT, its wiring, the relay and the breaker’s trip. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it. A passed secondary test tells you nothing about the CT or its wiring to the relay. Primary injection trips the breaker too. It also checks the CT’s ratio and polarity. Take a relay set at 2.5 A and TMS 0.5 on standard inverse. Inject 10 A, and PSM is 4. The curve from lesson 4 gives 2.49 s: t = TMS × 0.14 ÷ (PSM^0.02 − 1).[^9] Now fit a 1000/5 CT where the drawing shows 500/5. Secondary injection still passes. Primary injection of 1000 A gives the relay only 5 A. The trip takes 5.01 s. This is the last link in why only the pump’s own breaker opens on its short. The settings choose that breaker. A primary test proves the chain will carry them out.\n\n**A DC break succeeds only once the arcs’ voltage beats the supply’s. Protection is proved only when the test reaches every part. Secondary injection proves the relay. Primary injection proves the whole chain.**"
+  },
+  "analogy": {
+   "text": "Picture a heavy boat driven ahead by an engine you cannot stop. A tug made fast astern pulls back to stop her. The water’s drag helps while she is fast, but fades as she slows. If the tug pulls less than the engine pushes, she settles at a steady speed and never stops. If the tug pulls harder, she stops. The heavier the boat, the longer the stop takes. The engine is the battery, the drag the resistance, her mass the inductance and the tug the arcs.",
+   "breaks": "Water drag grows faster than speed. The drop across a resistance grows in step with the current. Once the current reaches zero, the arc goes out. A tug that kept pulling would drag the boat astern."
+  },
+  "practice": {
+   "text": "- Safety first: work on a battery board and on protection only under its procedure and permit. No switch makes a battery’s cells dead.\n- Before a breaker goes on a DC board, check it is rated for DC at that voltage. An AC rating counts on a current zero.\n- On an insulated DC board, find and clear a first earth fault promptly. A second fault can leave one pole to break the full voltage.[^4]\n- To prove a relay, inject at its test terminals and compare the trip time with its curve.\n- To prove the chain, inject primary current through the CT. Check the current the relay sees, its trip time, and that the breaker opens.\n- After a CT is changed or rewired, prove it by primary injection. A secondary test cannot see it.\n- Keep a CT’s secondary shorted or connected whenever its primary can carry current. You met this in Transformers lesson 8.\n\n**Rules of thumb:** A DC break needs Ua > U. Each pole’s arc adds to Ua. L ÷ R sets how long the break takes. Secondary injection proves the relay. Primary injection proves the chain.\n\n**Worked example:** A relay is set at 2.5 A and TMS 0.5 on standard inverse, behind a 500/5 CT. Secondary injection of 10 A gives PSM 4. So it should trip in 2.49 s. Primary injection of 1000 A should give the relay the same 10 A and the same 2.49 s. If it trips in 5.01 s instead, the relay is seeing 5 A. Look for a CT of the wrong ratio.\n\n**Common mistakes**\n- Taking an AC breaker’s rating as good for the same DC voltage.\n- Assuming a smaller DC fault is easier to break. A chute’s magnetic drive weakens at low current. So a small fault can arc for longer.\n- Calling the protection proved after a secondary test alone.\n- Forgetting the CTs built into a moulded-case breaker. A secondary test of its trip unit does not check them.[^10]"
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "Protections for data centers",
+    "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:cacbc29b-5d0d-4b12-9053-696eb0b43e74/Protections-for-Data-Centers-Powered-by-Direct-Current-Technical-Paper_original.pdf",
+    "quote": "Lastly, DC power doesn’t have the natural current zero-crossing as in an AC system. Therefore, a forced zero-crossing must be created by switching and interrupting devices."
+   },
+   {
+    "n": 2,
+    "title": "ABB circuit-breakers for direct current applications",
+    "url": "https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf",
+    "quote": "it is necessary to cool and extend the arc, so that a higher and higher arc resistance is inserted in the circuit (with the consequent increase of the arc voltage Ua)."
+   },
+   {
+    "n": 3,
+    "title": "— Protection Devices for Direct Current Applications",
+    "url": "https://library.e.abb.com/public/4b22f4bae7e5424d9bf87039c3c1d0ba/9AKK108470A2501_Technical%20Application%20Paper_Protection%20Devices%20for%20Direct%20Current%20Applications.pdf",
+    "quote": "The interruption is successful only if Ua > U and if the circuit breaker can support energy Wa , which can be about 1.5 times higher than the initial energy."
+   },
+   {
+    "n": 4,
+    "title": "ABB circuit-breakers for direct current applications",
+    "url": "https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf",
+    "quote": "in case of a second earth fault, the CB could have to interrupt the fault current, under the worst conditions, with the full voltage applied to a single polarity and consequently with an insufficient arc voltage"
+   },
+   {
+    "n": 5,
+    "title": "Protection Relay Testing Guide | Test Intervals | Megavar",
+    "url": "https://megavar.com.au/technical-insights/protection-relay-testing-guide",
+    "quote": "Secondary injection tests the relay; primary injection tests the relay and the CT circuit that feeds it."
+   },
+   {
+    "n": 6,
+    "title": "Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits",
+    "url": "https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf",
+    "quote": "primary injection techniques (see appendix H) that trigger protective relays and lockout relay, trip circuit breakers, and initiate annunciations and indications."
+   },
+   {
+    "n": 7,
+    "title": "Protection testing the primary way | Megger",
+    "url": "https://www.megger.com/en-gb/et-online/december-2019/Protection-testing-the-primary-way",
+    "quote": "But it would tell you nothing about the CT and the connections between the CT and the relay."
+   },
+   {
+    "n": 8,
+    "title": "Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits",
+    "url": "https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf",
+    "quote": "This technique also tests the CT or PT ratios, polarity, and phasing."
+   },
+   {
+    "n": 9,
+    "title": "IEC 60255-151 Inverse-Time Curve Constants Explained | GridAPM",
+    "url": "https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants",
+    "quote": "The four classic families are Standard Inverse (k = 0.14, α = 0.02), Very Inverse (k = 13.5, α = 1), Extremely Inverse (k = 80, α = 2) and Long-Time Inverse (k = 120, α = 1)."
+   },
+   {
+    "n": 10,
+    "title": "Primary vs secondary injection testing of molded case circuit breakers",
+    "url": "https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/eaton-eess-mccb-primary-vs-secondary-injection-testing-mz027042en.pdf",
+    "quote": "It should be noted that the secondary injection test does not validate the integral current transformers within the circuit breakers"
+   },
+   {
+    "n": 11,
+    "title": "Primary injection testing of protection system for wiring errors between VTs / CTs and relays | EEP",
+    "url": "https://electrical-engineering-portal.com/primary-injection-testing-protection-system",
+    "quote": "If the equipment includes directional, differential or earth fault relays, the polarity of the main current transformers must be checked. It is not necessary to conduct the test if only overcurrent relays are used."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: mechanism -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 60rem; }\n  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }\n  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + *, #card1 > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-weight: 400; line-height: 1.6; }\n  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }\n  .pane, .side { margin: 0; min-width: 0; }\n  svg.pic { display: block; width: 100%; height: auto; max-width: 26rem; margin-inline: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none; }\n  .ctl { max-width: 26rem; margin-inline: auto; grid-template-columns: minmax(0, 1fr); }\n  .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 8rem; min-height: 44px; }\n  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }\n  .picks { display: flex; flex-direction: column; gap: 8px; }\n  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }\n  .picks .k-btn[aria-pressed=\"true\"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }\n  .picks .k-btn .opt { text-align: center; }\n  .fb { font-weight: 700; min-height: 1.5em; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n\n  /* The board: a pale wire carries no current; a bold one does. */\n  svg .w { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }\n  svg .wl { fill: none; stroke: var(--k-ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }\n  svg .rbox { fill: var(--k-bg); stroke: var(--k-muted); stroke-width: 1.6; }\n  svg .rbox.on { stroke: var(--k-ink); stroke-width: 2.6; }\n  svg .plate { stroke: var(--k-ink); stroke-width: 1.6; }\n  svg .plate.s { stroke-width: 4; }\n  svg .src { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.8; }\n  svg .chute { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }\n  svg .spl { stroke: var(--k-muted); stroke-width: 1.2; }\n  svg .ctc { stroke: var(--k-ink); stroke-width: 3.4; stroke-linecap: round; }\n  svg .arc { fill: none; stroke: var(--k-amber-line); stroke-width: 3; stroke-linejoin: round; }\n  svg .glow { fill: none; stroke: var(--k-amber-line); stroke-opacity: .3; stroke-width: 8; }\n  svg .hull { fill: var(--k-strong); }\n  svg .fz { fill: none; stroke: var(--k-warn); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n  /* The plot. */\n  svg .gl { stroke: var(--k-line); stroke-width: 1; }\n  svg .ax { stroke: var(--k-strong); stroke-width: 1.4; }\n  svg .ref { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 5 4; }\n  svg .mk { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 2 3; }\n  svg .tr { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n  svg .tr.bad { stroke: var(--k-warn); }\n  svg .lvl { stroke: var(--k-warn); stroke-width: 1.6; stroke-dasharray: 6 4; }\n  svg .dot { fill: var(--k-ink); }\n  svg .zdot { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  svg .cur { stroke: var(--k-accent2); stroke-width: 2; }\n  svg .curh { fill: var(--k-accent2); }\n  svg .q { font: 700 20px var(--k-font); fill: var(--k-muted); }\n  /* The chain. */\n  svg .bx { fill: var(--k-panel); stroke: var(--k-muted); stroke-width: 1.4; }\n  svg .bx.on { stroke: var(--k-ink); stroke-width: 2.2; }\n  svg .bx.bad { stroke: var(--k-warn); stroke-width: 2.6; }\n  svg .lit { fill: var(--k-fill1); }\n  svg .core { fill: none; stroke: var(--k-ink); stroke-width: 2; }\n  svg .arw { stroke: var(--k-muted); stroke-width: 1.6; }\n  svg .arh { fill: var(--k-muted); }\n  svg .inj { stroke: var(--k-accent2); stroke-width: 2; }\n  svg .injh { fill: var(--k-accent2); }\n  svg .ptr { fill: var(--k-ink); }\n  svg .ptr.bad { fill: var(--k-warn); }\n  svg .t12 { font: 400 12px var(--k-font); fill: var(--k-ink); }\n  svg .kt { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  svg .kt12 { font: 400 12px var(--k-font); fill: var(--k-muted); }\n  svg .tg { font: 700 13px var(--k-font); fill: var(--k-ink); }\n  svg .tg12 { font: 700 12px var(--k-font); fill: var(--k-ink); }\n  svg .tm12 { font: 600 12px var(--k-font); fill: var(--k-accent); }\n  svg .tw12 { font: 700 12px var(--k-font); fill: var(--k-warn); }\n  svg .st { font: 600 12px var(--k-font); fill: var(--k-muted); }\n  svg .sto { font: 700 12px var(--k-font); fill: var(--k-ink); }\n  svg .stb { font: 700 12px var(--k-font); fill: var(--k-warn); }\n</style>\n\n<p class=\"lead\">An example 220 V battery board with a short past its two-pole breaker, its fault current against time, and a protection chain from CT to breaker trip.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <div class=\"board\">\n      <figure class=\"pane\">\n        <div id=\"card1\">\n          <svg class=\"pic\" id=\"circ\" viewBox=\"0 0 340 214\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"cart\"></g></svg>\n          <svg class=\"pic\" id=\"plot\" viewBox=\"0 0 340 200\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"part\"></g><g id=\"plab\"></g></svg>\n        </div>\n        <div id=\"card2\" hidden>\n          <svg class=\"pic\" id=\"chain\" viewBox=\"0 0 340 236\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"hart\"></g></svg>\n        </div>\n        <div class=\"k-controls ctl\" id=\"ctl\">\n          <div id=\"c-pole\"></div>\n          <div id=\"c-tau\"></div>\n          <div id=\"c-sw\"></div>\n          <div id=\"c-test\"></div>\n          <div id=\"c-fault\"></div>\n          <div class=\"row\" id=\"c-run\"></div>\n        </div>\n      </figure>\n      <div class=\"side\">\n        <div class=\"k-readouts\" id=\"outs1\"></div>\n        <div class=\"k-readouts\" id=\"outs2\"></div>\n        <p class=\"say\" id=\"say\"></p>\n        <div class=\"row tools\" id=\"tools\"></div>\n        <div class=\"picks\" id=\"picks\"></div>\n        <div id=\"ansbox\"></div>\n        <div class=\"row acts\" id=\"acts\"></div>\n        <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n        <div class=\"note why\" id=\"why\" hidden></div>\n      </div>\n    </div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">A sketch with example values: the board, its loop, the CT and the relay settings.</p>\n\n<script>\n  // ---------- the rule: the example board, its loop and the relay ----------\n  const T_END = 40, F_AC = 60;                      // plot length in ms; lesson 2's AC wave\n  const W_AC = 2 * Math.PI * F_AC / 1000;           // radians per ms\n  const HALF = 1000 / (2 * F_AC);                   // half a cycle, 8.33 ms\n  const PLUG = 2.5, TMS = 0.5, K_SI = 0.14, A_SI = 0.02, SEC_I = 10, PRI_I = 1000;\n  const NB = ' ';\n  const el = (id) => document.getElementById(id);\n  const clean = (s) => String(s).replace(/\\[\\^\\d+\\]/g, '');\n  const f1 = (t) => K.fmt(t, { decimals: 1 });\n  const kA1 = (a) => K.fmt(a / 1000, { decimals: 1 }) + NB + 'kA';\n  const amps = (a) => (a < 999.5 ? Math.round(Math.max(0, a)) + NB + 'A' : kA1(a));\n  const fmtL = (v) => String(+v.toFixed(3));\n\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  let CLK = 0, FAST = false;\n  const instant = () => REDUCE || FAST || testing();\n\n  function mkState(base) {\n    return Object.assign({ U: 220, R: 0.05, Ip: 2000, pole: 50, tau: 4, ac: false, ef: false, cur: T_END,\n      test: 'sec', fault: 'none', ran: null, rp: 1, secI: SEC_I,\n      res: null, pick: null, tries: 0, why: false, fbText: '', shown: false, seq: null, seqT0: 0, tw: [] }, base || {});\n  }\n  // Breaking DC: L × di/dt = U − iR − Ua, with Ua the poles' arc voltages added.\n  const nPoles = (st) => (st.ef ? 1 : 2);\n  const Ua = (st) => st.pole * nPoles(st);\n  const Ipros = (st) => st.U / st.R;                       // prospective current, U ÷ R\n  const Lmh = (st) => st.R * st.tau;                       // L in mH, from L ÷ R in ms\n  const level = (st) => (st.U - Ua(st)) / st.R;            // where the current heads after parting\n  const tPart = (st) => (st.ac ? Math.asin(st.Ip / Ipros(st)) / W_AC : -st.tau * Math.log(1 - st.Ip / Ipros(st)));\n  const breaks = (st) => st.ac || Ua(st) > st.U + 1e-9;\n  const tZero = (st) => (st.ac ? HALF - tPart(st) : breaks(st) ? st.tau * Math.log(1 + st.Ip * st.R / (Ua(st) - st.U)) : Infinity);\n  const fall = (st) => (Ua(st) - st.U + st.Ip * st.R) / Lmh(st);   // A per ms at the moment of parting\n  function cur(st, t) {\n    const tp = tPart(st);\n    if (st.ac) return t <= HALF ? Math.max(0, Ipros(st) * Math.sin(W_AC * t)) : 0;\n    if (t <= tp) return Ipros(st) * (1 - Math.exp(-t / st.tau));\n    const dt = t - tp;\n    if (breaks(st) && dt >= tZero(st)) return 0;\n    const lv = level(st), v = lv + (st.Ip - lv) * Math.exp(-dt / st.tau);\n    return breaks(st) ? Math.max(0, v) : v;\n  }\n  // Proving it: standard inverse, t = TMS × 0.14 ÷ (PSM^0.02 − 1).\n  const tripT = (I, tms) => tms * K_SI / (Math.pow(I / PLUG, A_SI) - 1);\n  const EXPECT = tripT(SEC_I, TMS);\n  function outcome(st) {\n    if (!st.ran) return null;\n    const pri = st.ran === 'pri';\n    const I = pri ? PRI_I / (st.fault === 'ratio' ? 200 : 100) : st.secI;\n    const exp = tripT(pri ? PRI_I / 100 : st.secI, TMS);\n    const t = tripT(I, st.fault === 'tms' ? 1 : TMS);\n    const rev = pri && st.fault === 'rev';\n    const found = rev ? 'wiring' : pri && st.fault === 'ratio' ? 'ct' : st.fault === 'tms' ? 'relay' : null;\n    return { pri, I, t, rev, found, result: rev ? 'Polarity reversed' : t > exp + 0.005 ? 'Slow' : 'Pass', tested: pri ? ['ct', 'wiring', 'relay', 'trip'] : ['relay'] };\n  }\n\n  // ---------- actions a screen plays ----------\n  const tween = (k, to, dur, lin) => (s) => { s.tw = s.tw.filter((w) => w.k !== k); s.tw.push({ k, from: s[k], to, dur, t0: CLK, lin: !!lin }); };\n  const sweep = (from, dur) => (s) => { s.cur = from === 'tp' ? tPart(s) : from; tween('cur', T_END, dur, true)(s); };\n  const setK = (k, v) => (s) => { s[k] = v; };\n  const runTest = (s) => { s.ran = s.test; s.rp = 0; tween('rp', 1, s.test === 'pri' ? 3.2 : 2, true)(s); };\n  const ranPri = (s) => { s.test = 'pri'; s.ran = 'pri'; s.rp = 1; s.tw = []; };\n  const CONT = [[0, sweep('tp', 2.2)]];\n\n  // ---------- the lesson: SHOW screens demonstrate, DO screens are puzzles ----------\n  const STEPS = [\n    { name: 'No current zero', show: true, card: 1, ctl: ['supply'], base: { cur: 0 }, demo: [[0.3, sweep(0, 3.2)]],\n      veil: ['post', 'fall', 'zero'],\n      text: 'On AC, the arc in lesson 2 died at a current zero. A DC supply has no natural current zero. So a DC breaker must force one.[^1] Here a short hits a 220\\u00a0V battery board. The loop’s resistance is 0.05\\u00a0Ω. With nothing to stop it, the current would climb to 220 ÷ 0.05 = 4400\\u00a0A. Switch the supply to AC and back. The AC arc usually dies at its next zero. DC has no zero to wait for.',\n      read: 'On AC, the arc in lesson 2 died at a current zero. A DC supply has no natural current zero. So a DC breaker must force one. Here a short hits a 220\\u00a0V battery board. The loop’s resistance is 0.05\\u00a0Ω. With nothing to stop it, the current would climb to 220 ÷ 0.05 = 4400\\u00a0A. On AC, the arc usually dies at the next zero, within 8.3\\u00a0ms. DC has no zero to wait for.' },\n    { name: 'After the contacts part', kind: 'pick', card: 1, base: {}, hide: ['post', 'fall', 'zero'], after: CONT,\n      task: 'The contacts have parted on the DC short. Each pole arcs at 50\\u00a0V. What does the current do?',\n      opts: ['Keeps flowing, heading for a new steady value', 'Falls to zero within half a cycle, as on AC', 'Stops the moment the contacts part'],\n      want: 'Keeps flowing, heading for a new steady value',\n      hint: 'A battery has no half cycles. Its current has no zero to reach.',\n      hints: { 'Falls to zero within half a cycle, as on AC': 'A battery has no half cycles. Its current has no zero to reach.', 'Stops the moment the contacts part': 'Parting the contacts starts an arc. It does not stop the current.' },\n      why: 'The arcs hold 100\\u00a0V against 220\\u00a0V. So the battery still drives current through them.' },\n    { name: 'Round the loop', show: true, card: 1, ctl: ['pole'], base: { pole: 0, cur: 0 }, demo: [[0.3, sweep(0, 3.2)]], end: setK('pole', 50),\n      text: 'Go round the loop. The battery’s 220\\u00a0V is shared three ways. Part drives current through the resistance, iR. Part appears across the inductance, L × di/dt. The rest holds the arcs, Ua. So L × di/dt = U − iR − Ua. The two arcs are in series. So their voltages add. While U − iR − Ua is above zero, the current climbs. Drag the arc voltage per pole from 0 up to 50\\u00a0V. The red trace still climbs.',\n      read: 'Go round the loop. The battery’s 220\\u00a0V is shared three ways. Part drives current through the resistance, iR. Part appears across the inductance, L × di/dt. The rest holds the arcs, Ua. So L × di/dt = U − iR − Ua. The two arcs are in series. So their voltages add. While U − iR − Ua is above zero, the current climbs. At 50\\u00a0V per pole, the arcs hold 100\\u00a0V in all. The current climbs from 2\\u00a0kA towards 2.4\\u00a0kA.' },\n    { name: 'Where it levels off', kind: 'typed', field: 'lvl', unit: 'A', dec: 0, card: 1, base: { pole: 80 }, hide: ['post'], after: CONT, ctlAfter: ['pole'],\n      task: 'The contacts part at 2\\u00a0kA, and each pole’s arc holds 80\\u00a0V. Where does the current level off?',\n      answer: 1200,\n      slips: [{ value: 4400, hint: 'That leaves the arcs out. Take Ua from U first.' }, { value: 2800, hint: 'That counts one arc. The two poles’ arcs add, so Ua = 160\\u00a0V.' }, { value: 2000, hint: 'That is where it started. The arcs pull it down from there.' }],\n      hint: 'It levels off when L × di/dt = 0, so iR = U − Ua.',\n      why: 'Ua = 2 × 80 = 160\\u00a0V. So (220 − 160) ÷ 0.05 = 1200\\u00a0A.' },\n    { name: 'Beating the battery', show: true, card: 1, ctl: ['pole'], base: {}, end: setK('pole', 120),\n      text: 'The chute cools and stretches the arcs. That makes their voltage climb.[^2] Drag the arc voltage up to 100\\u00a0V per pole. Ua is now 200\\u00a0V. The current falls, but it levels off at 400\\u00a0A. As the current falls, iR shrinks. Near zero, only Ua is left to oppose the battery. So the current reaches zero only if Ua > U.[^3] Drag on to 120\\u00a0V per pole, 240\\u00a0V in all. The trace stops being red and reaches zero.',\n      read: 'The chute cools and stretches the arcs. That makes their voltage climb. At 100\\u00a0V per pole, Ua is 200\\u00a0V. The current falls, but it levels off at 400\\u00a0A. As the current falls, iR shrinks. Near zero, only Ua is left to oppose the battery. So the current reaches zero only if Ua > U. At 120\\u00a0V per pole, 240\\u00a0V in all, it reaches zero 7.2\\u00a0ms after parting.' },\n    { name: 'Volts per pole', kind: 'typed', field: 'pole', unit: 'V', dec: 0, card: 1, base: { pole: 100 }, hide: ['ua'], after: [[0.2, tween('pole', 115, 1.4)]], ctlAfter: ['pole'],\n      task: 'Both poles hold the same arc voltage. Above what voltage per pole can this breaker bring the current to zero?',\n      answer: 110,\n      slips: [{ value: 220, hint: 'That is both poles together. Each holds half.' }, { value: 100, hint: 'At 100\\u00a0V per pole it levels off at 400\\u00a0A. Each pole needs a little more.' }],\n      hint: 'Both arcs together must beat 220\\u00a0V.',\n      why: '2 × 110 = 220\\u00a0V. Any more than that, and Ua beats U.' },\n    { name: 'The pace', show: true, card: 1, ctl: ['tau'], base: { pole: 135 }, end: setK('tau', 8),\n      text: 'Once Ua beats U, L ÷ R sets the pace. It is the time constant from Differential equations. At the moment of parting, the voltage across L is Ua − U + iR. With 135\\u00a0V per pole, Ua is 270\\u00a0V. At 2\\u00a0kA, iR is 2000 × 0.05 = 100\\u00a0V. So the current falls at first at (270 − 220 + 100) ÷ 0.2\\u00a0mH = 750\\u00a0A per ms. It reaches zero 4.4\\u00a0ms later. Drag L ÷ R from 4\\u00a0ms to 8\\u00a0ms. L doubles. So the break takes twice as long.',\n      read: 'Once Ua beats U, L ÷ R sets the pace. It is the time constant from Differential equations. At the moment of parting, the voltage across L is Ua − U + iR. With 135\\u00a0V per pole, Ua is 270\\u00a0V. At 2\\u00a0kA, iR is 2000 × 0.05 = 100\\u00a0V. So the current falls at first at (270 − 220 + 100) ÷ 0.2\\u00a0mH = 750\\u00a0A per ms. It reaches zero 4.4\\u00a0ms later. At 8\\u00a0ms, L doubles. So the break takes twice as long, 8.8\\u00a0ms.' },\n    { name: 'How fast it falls', kind: 'typed', field: 'fall', unit: 'A per ms', dec: 0, card: 1, base: { pole: 135, tau: 10 }, hide: ['fall'], ctlAfter: ['tau'],\n      task: 'L ÷ R is 10\\u00a0ms, so L is 0.5\\u00a0mH. Ua is 270\\u00a0V, and the contacts part at 2\\u00a0kA. How fast does the current fall at first?',\n      answer: 300,\n      slips: [{ value: 750, hint: 'That uses 0.2\\u00a0mH. L is now 0.5\\u00a0mH.' }, { value: 375, hint: 'That uses 0.4\\u00a0mH, from 8\\u00a0ms. L is now 0.5\\u00a0mH.' }, { value: 100, hint: 'That leaves out iR. At 2\\u00a0kA, R drops 100\\u00a0V.' }],\n      hint: 'Rate = (Ua − U + iR) ÷ L.',\n      why: '(270 − 220 + 100) ÷ 0.5 = 300\\u00a0A per ms.' },\n    { name: 'A second earth fault', show: true, card: 1, ctl: ['ef'], base: { pole: 150 }, end: setK('ef', true),\n      text: 'An insulated DC board can run with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the positive pole only. That one pole must break the full 220\\u00a0V with one arc.[^4] Switch on the second earth fault, with 150\\u00a0V per pole. The trace turns red and levels off.',\n      read: 'An insulated DC board can run with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the positive pole only. That one pole must break the full 220\\u00a0V with one arc. At 150\\u00a0V per pole, both poles hold 300\\u00a0V and clear it in 3.2\\u00a0ms. One pole alone holds 150\\u00a0V and cannot. The current levels off at 1.4\\u00a0kA.' },\n    { name: 'One pole', kind: 'typed', field: 'one', unit: 'A', dec: 0, card: 1, base: { pole: 180, ef: true }, hide: ['post', 'zero'], after: CONT, ctlAfter: ['pole'],\n      task: 'Each pole holds 180\\u00a0V, and the second earth fault is on. Where does the current level off?',\n      answer: 800,\n      slips: [{ value: 0, hint: 'Only one pole is in the loop. 180\\u00a0V is below 220\\u00a0V.' }, { value: 2800, hint: 'That counts both poles. Only the positive pole is in the loop.' }],\n      hint: 'One pole, so Ua = 180\\u00a0V. Level = (U − Ua) ÷ R.',\n      why: '(220 − 180) ÷ 0.05 = 800\\u00a0A.' },\n    { name: 'Proving the chain', show: true, card: 2, ctl: ['test', 'run'], base: {}, end: ranPri,\n      text: 'Settings work only if every part of the chain works. A CT feeds the relay through its wiring. The relay times the current, then trips the breaker. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it.[^5] Run Secondary. Only the relay lights as tested. Run Primary. Every box lights, and the breaker opens.[^6]',\n      read: 'Settings work only if every part of the chain works. A CT feeds the relay through its wiring. The relay times the current, then trips the breaker. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it. Secondary proves the relay, not the CT or its wiring. Primary proves the CT, its wiring, the relay and the breaker trip.' },\n    { name: 'Secondary trip time', kind: 'typed', field: 'trip', unit: 's', dec: 2, card: 2, base: { ran: 'sec', secI: 20 }, hide: ['ttrip'], ctlAfter: ['test', 'run'],\n      task: 'The relay is standard inverse, plug 2.5\\u00a0A, TMS 0.5. Secondary injection feeds it 20\\u00a0A. What trip time should it give?',\n      answer: 1.65,\n      slips: [{ value: 3.3, hint: 'That is at TMS 1. Multiply by 0.5.' }, { value: 2.49, hint: 'That is PSM 4. Divide 20\\u00a0A by the 2.5\\u00a0A plug.' }],\n      hint: 'PSM = 20 ÷ 2.5. Then t = TMS × 0.14 ÷ (PSM^0.02 − 1).',\n      why: 'PSM = 8. 8^0.02 = 1.0425, so t = 0.5 × 0.14 ÷ 0.0425 = 1.65\\u00a0s.' },\n    { name: 'A wrong CT', show: true, card: 2, ctl: ['test', 'run', 'fault'], base: { fault: 'ratio' }, end: ranPri,\n      text: 'A 1000/5 CT is fitted where the drawing shows 500/5. Run Secondary. The relay still trips in 2.49\\u00a0s and passes. That test tells you nothing about the CT or its wiring.[^7] Run Primary with 1000\\u00a0A. The relay sees only 5\\u00a0A, so PSM is 2. It trips in 5.01\\u00a0s, about twice as long. Primary injection checks the CT’s ratio and polarity too.[^8]',\n      read: 'A 1000/5 CT is fitted where the drawing shows 500/5. Secondary injection still trips the relay in 2.49\\u00a0s and passes. That test tells you nothing about the CT or its wiring. Primary injection of 1000\\u00a0A gives the relay only 5\\u00a0A, so PSM is 2. It trips in 5.01\\u00a0s, about twice as long. Primary injection checks the CT’s ratio and polarity too.' },\n    { name: 'Which test finds it', kind: 'pick', card: 2, base: { fault: 'rev', ran: 'sec' }, after: [[0.3, setK('test', 'pri')], [0.6, runTest]], ctlAfter: ['test', 'run'],\n      task: 'Secondary injection passed. Later, a CT on that feeder turns out to be wired backwards. Which test would have found it?',\n      opts: ['Primary injection, through the CT', 'Secondary injection again, at a higher current', 'Neither: CT faults show only in service'],\n      want: 'Primary injection, through the CT',\n      hint: 'Secondary current never passes through the CT.',\n      hints: { 'Secondary injection again, at a higher current': 'Secondary current never passes through the CT.', 'Neither: CT faults show only in service': 'One test drives current through the CT itself.' },\n      why: 'Secondary injection starts at the relay, after the CT. Primary injection drives current through the CT, so it sees which way the CT sends it. Polarity matters to directional, differential and earth-fault relays.[^11] Plain overcurrent ignores it, so this relay still tripped on time.' },\n    { name: 'Mixed: grading the incomer', kind: 'typed', field: 'mix', unit: 's', dec: 2, card: 2, base: {}, ctlAfter: ['test', 'run'],\n      task: 'A feeder relay waits 0.34\\u00a0s at the maximum fault current. The grading margin is 0.3\\u00a0s. What is the shortest time the incomer may wait at that current?',\n      answer: 0.64,\n      slips: [{ value: 0.3, hint: 'That is the margin alone. Add it to the feeder’s time.' }, { value: 0.04, hint: 'That takes the margin away. The incomer must wait longer.' }],\n      hint: 'The incomer waits the feeder’s time plus the margin.',\n      why: '0.34 + 0.3 = 0.64\\u00a0s. A primary test then proves each relay will keep that gap.' },\n    { name: 'Mixed: an AC rating', kind: 'pick', card: 1, base: { ac: true }, after: [[0.3, (s) => { s.ac = false; sweep(0, 2.6)(s); }]],\n      task: 'A spare breaker is rated 440\\u00a0V AC. Can you assume it breaks a fault on a 220\\u00a0V DC board?',\n      opts: ['No: check its DC rating. No current zero comes to help.', 'Yes: 220\\u00a0V is half its rating', 'Yes, if the DC fault current is smaller'],\n      want: 'No: check its DC rating. No current zero comes to help.',\n      hint: 'Its AC rating counts on a current zero to finish the break.',\n      hints: { 'Yes: 220\\u00a0V is half its rating': 'Its AC rating counts on a current zero to finish the break.', 'Yes, if the DC fault current is smaller': 'A small DC fault can arc for longer. Its chute’s magnetic drive weakens at low current.' },\n      why: 'An AC break ends at a natural zero. A DC break ends only once the arcs beat the supply.' },\n  ];\n  STEPS.forEach((d) => {\n    if (d.kind === 'typed') d.want = d.answer + ' ' + d.unit;\n    if (!d.read) d.read = d.show ? d.text : d.task;\n  });\n  const I = { zero: 0, after: 1, loop: 2, lvl: 3, beat: 4, pole: 5, pace: 6, fall: 7, ef: 8, one: 9, chain: 10, trip: 11, wrong: 12, which: 13, mix: 14, acr: 15 };\n  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);\n  const FINISH = 'A DC break succeeds only once the arcs’ voltage beats the supply’s. Protection is proved only when the test reaches every part. Secondary injection proves the relay. Primary injection proves the whole chain.';\n  const SIE = 'https://assets.new.siemens.com/siemens/assets/api/uuid:cacbc29b-5d0d-4b12-9053-696eb0b43e74/Protections-for-Data-Centers-Powered-by-Direct-Current-Technical-Paper_original.pdf';\n  const ABB_TAP = 'https://library.e.abb.com/public/4b22f4bae7e5424d9bf87039c3c1d0ba/9AKK108470A2501_Technical%20Application%20Paper_Protection%20Devices%20for%20Direct%20Current%20Applications.pdf';\n  const ABB_CB = 'https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf';\n  const MEGAVAR = 'https://megavar.com.au/technical-insights/protection-relay-testing-guide';\n  const MEGGER = 'https://www.megger.com/en-gb/et-online/december-2019/Protection-testing-the-primary-way';\n  const USBR = 'https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf';\n  const GRID = 'https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants';\n\n  function fresh(i) { return mkState(STEPS[i].base); }\n  let S = STEPS.map((d, i) => fresh(i));\n  let finished = false, lastStep = -1, lastDone = false;\n  // A puzzle hides what would give its answer until Check says it is right.\n  const hid = (i, what) => { const d = STEPS[i]; if (d.veil && !S[i].ac && d.veil.indexOf(what) >= 0) return true; return !d.show && S[i].res !== 'right' && (d.hide || []).indexOf(what) >= 0; };\n  // The controls a screen lets Dan use: a SHOW screen's own, and a puzzle's once it is answered.\n  function live(i, k) {\n    if (finished) return false;\n    const d = STEPS[i];\n    return (d.ctl || []).indexOf(k) >= 0 || (S[i].res === 'right' && (d.ctlAfter || []).indexOf(k) >= 0);\n  }\n\n  // ---------- drawing helpers (K.svg, never innerHTML) ----------\n  const r2 = (v) => Math.round(v * 100) / 100;\n  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));\n  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });\n  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r });\n  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });\n  const poly = (g, pts, cls) => add(g, 'polyline', { class: cls, points: pts.map((p) => r2(p[0]) + ',' + r2(p[1])).join(' ') });\n  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));\n  const coil = (g, cls) => add(g, 'path', { class: cls, d: 'M108 74 a5.5 5.5 0 0 1 11 0 a5.5 5.5 0 0 1 11 0 a5.5 5.5 0 0 1 11 0 a5.5 5.5 0 0 1 11 0' });\n  function arrow(g, x1, y1, x2, y2, cls, hcls) {\n    const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;\n    line(g, x1, y1, x2 - ux * 8, y2 - uy * 8, cls);\n    add(g, 'path', { class: hcls, d: 'M' + r2(x2) + ' ' + r2(y2) + ' L' + r2(x2 - ux * 10 - uy * 5) + ' ' + r2(y2 - uy * 10 + ux * 5) + ' L' + r2(x2 - ux * 10 + uy * 5) + ' ' + r2(y2 - uy * 10 - ux * 5) + ' Z' });\n  }\n  const circSvg = el('circ'), cart = el('cart'), plotSvg = el('plot'), part = el('part'), plab = el('plab'), chainSvg = el('chain'), hart = el('hart');\n\n  // ---------- card 1: the board ----------\n  function paintCirc(i, st) {\n    const g = cart;\n    g.textContent = '';\n    const tp = tPart(st), tS = hid(i, 'post') ? Math.min(st.cur, tp) : st.cur;\n    const parted = tS >= tp - 1e-9, flowing = cur(st, tS) > 0.5;\n    const base = add(g, 'g'), lv = add(g, 'g'), sym = add(g, 'g'), tx = add(g, 'g');\n    const XF = 306;\n    if (st.ef) { rect(base, 48, 204, 286, 6, 'hull'); rect(base, 328, 60, 6, 150, 'hull'); }\n    // the wires, pale; the loop the current takes, bold while it flows\n    const src = st.ac ? [[[34, 98], [34, 74], [66, 74]], [[34, 122], [34, 140], [188, 140]]] : [[[34, 101], [34, 74], [66, 74]], [[34, 119], [34, 140], [188, 140]]];\n    [src[0], [[96, 74], [108, 74]], [[152, 74], [188, 74]], [[212, 74], [XF, 74]], src[1], [[212, 140], [XF, 140]]].forEach((p) => poly(base, p, 'w'));\n    if (!st.ef) { poly(base, [[262, 74], [262, 95]], 'w'); poly(base, [[262, 119], [262, 140]], 'w'); }\n    coil(base, 'w');\n    if (flowing) {\n      [src[0], [[96, 74], [108, 74]], [[152, 74], [188, 74]]].forEach((p) => poly(lv, p, 'wl'));\n      coil(lv, 'wl');\n      const bot = st.ac ? 122 : 119;\n      if (st.ef) { poly(lv, [[212, 74], [XF, 74]], 'wl'); poly(lv, [[60, 140], [34, 140], [34, bot]], 'wl'); }\n      else { poly(lv, [[212, 74], [262, 74], [262, 95]], 'wl'); poly(lv, [[262, 119], [262, 140], [212, 140]], 'wl'); poly(lv, [[188, 140], [34, 140], [34, bot]], 'wl'); }\n    }\n    rect(sym, 66, 68, 30, 12, 'rbox' + (flowing ? ' on' : ''), 1);\n    if (st.ac) {\n      circle(sym, 34, 110, 12, 'src');\n      add(sym, 'path', { class: 'w', d: 'M26 110 q4 -8 8 0 t8 0' });\n    } else {\n      line(sym, 22, 101, 46, 101, 'plate'); line(sym, 28, 107, 40, 107, 'plate s');\n      line(sym, 22, 113, 46, 113, 'plate'); line(sym, 28, 119, 40, 119, 'plate s');\n    }\n    // the fault: a short across the conductors, or two earth faults through the hull\n    if (st.ef) {\n      poly(sym, [[XF, 74], [312, 67], [318, 81], [324, 67], [328, 74]], 'fz');\n      poly(sym, [[60, 140], [60, 160], [53, 166], [67, 174], [53, 182], [60, 188], [60, 204]], 'fz');\n    } else poly(sym, [[262, 95], [255, 99], [269, 103], [255, 107], [269, 111], [255, 115], [262, 119]], 'fz');\n    // the two poles, each with its chute; an arc grows taller as its voltage rises\n    function drawPole(y, dir, active) {\n      const cy = dir < 0 ? 20 : 148;\n      rect(sym, 176, cy, 48, 46, 'chute', 3);\n      for (let k = 0; k < 5; k++) line(sym, 182, cy + 7 + k * 8, 218, cy + 7 + k * 8, 'spl');\n      if (!parted) line(sym, 188, y, 212, y, 'ctc');\n      else {\n        line(sym, 186, y, 192, y, 'ctc'); line(sym, 208, y, 214, y, 'ctc');\n        if (active && flowing) {\n          const h = 10 + 36 * K.clamp(st.pole, 0, 300) / 300, top = y + dir * h, mid = y + dir * h * 0.7;\n          const d = 'M192 ' + y + ' C190 ' + r2(mid) + ' 194 ' + r2(top) + ' 200 ' + r2(top) + ' C206 ' + r2(top) + ' 210 ' + r2(mid) + ' 208 ' + y;\n          add(sym, 'path', { class: 'glow', d }); add(sym, 'path', { class: 'arc', d });\n        }\n      }\n      const burning = parted && active && flowing;\n      text(tx, 230, dir < 0 ? 46 : 180, !parted ? 'Closed' : !active ? 'No arc' : flowing ? Math.round(st.pole) + NB + 'V' : 'Out', burning ? 'tg' : 'kt', 'start');\n    }\n    drawPole(74, -1, true);\n    drawPole(140, 1, !st.ef);\n    // words on the drawing\n    if (st.ac) { text(tx, 52, 106, 'AC', 'tg', 'start'); text(tx, 52, 122, F_AC + NB + 'Hz', 't12', 'start'); }\n    else {\n      text(tx, 18, 98, '+', 'tg'); text(tx, 18, 127, '−', 'tg');\n      text(tx, 52, 106, 'U', 'tg', 'start'); text(tx, 52, 122, st.U + NB + 'V', 't12', 'start');\n    }\n    text(tx, 81, 60, 'R ' + String(st.R) + NB + 'Ω', 't12');\n    text(tx, 130, 60, 'L', 'tg');\n    text(tx, 170, 46, 'Chute', 'kt12', 'end');\n    text(tx, 200, 113, 'Breaker', 'kt12');\n    text(tx, XF, 64, 'Feeder', 'kt12', 'end');\n    if (st.ef) { text(tx, 300, 199, 'Hull', 'kt12'); text(tx, 70, 182, 'Earth fault', 'tw12', 'start'); text(tx, 322, 96, 'Earth fault', 'tw12', 'end'); }\n    else text(tx, 277, 111, 'Short', 'tw12', 'start');\n    circSvg.setAttribute('aria-label', 'A sketch of ' + (st.ac ? 'an AC' : 'a ' + st.U + ' V battery') + ' board. ' +\n      (st.ef ? 'The negative touches the hull at the battery, and the positive feeder touches the hull past the breaker.' : 'A short joins the two conductors past a two-pole breaker.') + ' ' +\n      (!parted ? 'The breaker’s contacts are still closed.' : flowing ? (st.ef ? 'The positive pole arcs in its chute. The negative pole carries no current.' : 'Both poles arc in their chutes.') : 'The contacts are open and the arcs are out.'));\n  }\n\n  // ---------- card 1: current against time ----------\n  function paintPlot(i, st) {\n    const g = part;\n    g.textContent = '';\n    const ymax = Math.ceil(Ipros(st) / 1000 + 0.3);\n    const X = (t) => 46 + t * 7, Y = (a) => 164 - a / 1000 / ymax * 142;\n    for (let k = 1; k <= ymax; k++) line(g, 46, Y(k * 1000), 326, Y(k * 1000), 'gl');\n    for (let k = 0; k <= ymax; k++) text(g, 40, Y(k * 1000) + 4, String(k), 'kt12', 'end');\n    line(g, 46, 22, 46, 164, 'ax');\n    line(g, 46, 164, 326, 164, 'ax');\n    [0, 10, 20, 30, 40].forEach((t) => { line(g, X(t), 164, X(t), 169, 'ax'); text(g, X(t), 180, t === 40 ? '40 ms' : String(t), 'kt12', t === 40 ? 'end' : 'middle'); });\n    text(g, 8, 13, 'Current i, kA', 'tm12', 'start');\n    const avoid = [];\n    const yP = Y(Ipros(st));\n    avoid.push(line(g, 46, yP, 326, yP, 'ref'));\n    const tp = tPart(st), xp = X(tp), hidePost = hid(i, 'post'), tEnd = Math.min(st.cur, T_END);\n    avoid.push(line(g, xp, 22, xp, 164, 'mk'));\n    text(g, Math.max(4, xp - 6), 195, 'Contacts part at ' + kA1(st.Ip), 'tg12', 'start');\n    // the trace: the rise to parting, then what the arcs make of it\n    const pts = (a, b) => {\n      const out = [];\n      if (b <= a) return out;\n      const n = Math.max(2, Math.ceil((b - a) / 0.1));\n      for (let k = 0; k <= n; k++) { const t = a + (b - a) * k / n; out.push([X(t), Y(cur(st, t))]); }\n      return out;\n    };\n    const pre = pts(0, Math.min(tEnd, tp));\n    if (pre.length) avoid.push(poly(g, pre, 'tr'));\n    const ok = breaks(st), tzAbs = ok ? tp + tZero(st) : Infinity;\n    let zeroShown = false, showLvl = false;\n    if (!hidePost && tEnd > tp) {\n      const post = pts(tp, Math.min(tEnd, tzAbs));\n      if (tEnd > tzAbs) post.push([X(tEnd), Y(0)]);\n      avoid.push(poly(g, post, 'tr' + (ok ? '' : ' bad')));\n      if (ok && tzAbs <= tEnd) { circle(g, X(tzAbs), 164, 4, 'zdot'); zeroShown = true; }\n      if (!ok) { showLvl = true; avoid.push(line(g, xp, Y(level(st)), 326, Y(level(st)), 'lvl')); }\n    }\n    if (tEnd >= tp) circle(g, xp, Y(st.Ip), 3.5, 'dot');\n    if (hidePost) text(g, (xp + 326) / 2, 108, '?', 'q');\n    if (st.cur < T_END - 1e-6) {\n      const xc = X(st.cur);\n      avoid.push(line(g, xc, 22, xc, 164, 'cur'));\n      circle(g, xc, Y(cur(st, hidePost ? Math.min(st.cur, tp) : st.cur)), 4.5, 'curh');\n    }\n    plotSvg.setAttribute('aria-label', plotAlt(i, st));\n    if (el('card1').hidden) return;\n    const items = [], lvA = level(st);\n    if (!(showLvl && Math.abs(lvA - Ipros(st)) < 1)) items.push({ x: 324, y: yP - 6, anchor: 'end', text: (st.ac ? 'Peak ' : 'Prospective ') + kA1(Ipros(st)), class: 'kt12' });\n    if (showLvl) { const yl = Y(lvA); items.push({ x: 324, y: lvA >= st.Ip - 0.5 || yl + 15 > 158 ? yl - 6 : yl + 15, anchor: 'end', text: 'Levels off at ' + amps(lvA), class: 'tw12' }); }\n    if (zeroShown) items.push({ x: X(tzAbs) + 8, y: 152, anchor: 'start', text: st.ac ? 'Natural zero: arc out' : st.ef ? 'Zero: arc out' : 'Zero: arcs out', class: 'tg12' });\n    K.labels(plab, items, { avoid });\n  }\n  function plotAlt(i, st) {\n    const s = 'A plot of the current in kA against time, 0 to 40 ms from the fault. The current rises to ' + kA1(st.Ip) + ', where the contacts part.';\n    if (hid(i, 'post')) return s + (STEPS[i].show ? ' What it does next on DC is hidden for now.' : ' What it does next is hidden until you check your answer.');\n    if (st.ac) return s + ' It then follows the AC wave down to its natural zero, and stays at zero.';\n    if (breaks(st)) return s + ' It then falls to zero, and the arcs go out.';\n    return s + ' It then heads for ' + amps(level(st)) + ', and the arcs burn on.';\n  }\n\n  // ---------- card 2: the chain ----------\n  const BX = { ct: [12, 34], wiring: [188, 34], relay: [188, 150], trip: [12, 150] }, BW = 140, BH = 76;\n  function paintChain(i, st) {\n    const g = hart;\n    g.textContent = '';\n    const o = outcome(st), rp = o ? st.rp : 0, done = !!o && st.rp >= 0.999;\n    const starts = o ? (o.pri ? { ct: 0.05, wiring: 0.25, relay: 0.45, trip: 0.88 } : { relay: 0.1 }) : {};\n    const lit = (k) => (k in starts ? K.clamp((rp - starts[k]) / 0.1, 0, 1) : 0);\n    const timing = !!o && lit('relay') >= 1 && rp < (o.pri ? 0.86 : 0.9);\n    const openA = o && o.pri ? K.ease(K.clamp((rp - 0.88) / 0.1, 0, 1)) : 0;\n    arrow(g, 152, 72, 186, 72, 'arw', 'arh');\n    arrow(g, 258, 110, 258, 148, 'arw', 'arh');\n    arrow(g, 188, 188, 154, 188, 'arw', 'arh');\n    Object.keys(BX).forEach((k) => {\n      const x = BX[k][0], y = BX[k][1], a = lit(k), bad = done && o.found === k;\n      rect(g, x, y, BW, BH, 'bx' + (bad ? ' bad' : a >= 0.5 ? ' on' : ''), 8);\n      if (a > 0.001) K.fade(rect(g, x + 1.5, y + 1.5, BW - 3, BH - 3, 'lit', 7), a, 0);\n    });\n    const stat = (k) => {\n      if (done && o.found === k) return [k === 'ct' ? '1000/5 fitted' : k === 'wiring' ? 'Reversed' : 'TMS set to 1', 'stb'];\n      if (k === 'relay' && timing) return ['Timing', 'sto'];\n      if (lit(k) >= 0.5) return [k === 'trip' && openA >= 0.5 ? 'Tested, opened' : 'Tested', 'sto'];\n      if (k === 'trip' && done && !o.pri) return ['Trip isolated', 'st'];\n      return ['Not tested', 'st'];\n    };\n    const status = (k) => { const s = stat(k); text(g, BX[k][0] + 16, BX[k][1] + 68, s[0], s[1], 'start'); };\n    // the CT: the primary conductor runs through its core\n    let x = BX.ct[0], y = BX.ct[1];\n    const ctOn = lit('ct') > 0.001;\n    text(g, x + 12, y + 20, 'CT 500/5', 'tg', 'start');\n    line(g, x + 8, y + 42, x + 78, y + 42, ctOn ? 'wl' : 'w');\n    add(g, 'ellipse', { class: 'core', cx: x + 42, cy: y + 42, rx: 6, ry: 11 });\n    if (ctOn) text(g, x + 86, y + 46, PRI_I + NB + 'A', 'tg12', 'start');\n    status('ct');\n    // the CT's wiring: two cores to the relay; arrows show which way the current runs\n    x = BX.wiring[0]; y = BX.wiring[1];\n    const wOn = lit('wiring') > 0.001;\n    text(g, x + 12, y + 20, 'CT wiring', 'tg', 'start');\n    line(g, x + 12, y + 36, x + 128, y + 36, wOn ? 'wl' : 'w');\n    line(g, x + 12, y + 48, x + 128, y + 48, wOn ? 'wl' : 'w');\n    if (wOn) {\n      const back = o.rev, cx = x + 98, cls = back ? 'ptr bad' : 'ptr';\n      [36, 48].forEach((dy, n) => {\n        const dir = (n === 0 ? 1 : -1) * (back ? -1 : 1), yy = y + dy - 7;\n        add(g, 'path', { class: cls, d: 'M' + (cx + dir * 6) + ' ' + yy + ' L' + (cx - dir * 5) + ' ' + (yy - 4.5) + ' L' + (cx - dir * 5) + ' ' + (yy + 4.5) + ' Z' });\n      });\n    }\n    status('wiring');\n    // the relay and its settings\n    x = BX.relay[0]; y = BX.relay[1];\n    text(g, x + 12, y + 20, 'Relay', 'tg', 'start');\n    text(g, x + 16, y + 37, 'Standard inverse', 't12', 'start');\n    text(g, x + 16, y + 52, 'Plug 2.5' + NB + 'A, TMS 0.5', 't12', 'start');\n    status('relay');\n    // the breaker it trips\n    x = BX.trip[0]; y = BX.trip[1];\n    text(g, x + 12, y + 20, 'Breaker trip', 'tg', 'start');\n    line(g, x + 18, y + 44, x + 40, y + 44, 'w');\n    line(g, x + 76, y + 44, x + 110, y + 44, 'w');\n    const th = openA * 0.55;\n    line(g, x + 40, y + 44, x + 40 + 34 * Math.cos(th), y + 44 - 34 * Math.sin(th), 'ctc');\n    circle(g, x + 40, y + 44, 2.6, 'dot');\n    circle(g, x + 76, y + 44, 2.6, 'dot');\n    status('trip');\n    // where the test current goes in\n    if (!o) text(g, 14, 136, 'No test run yet', 'kt', 'start');\n    else if (o.pri) { text(g, 14, 128, 'Primary injection', 'tg12', 'start'); text(g, 14, 143, PRI_I + NB + 'A through the CT', 't12', 'start'); }\n    else { text(g, 14, 128, 'Secondary injection', 'tg12', 'start'); text(g, 14, 143, st.secI + NB + 'A into the relay', 't12', 'start'); arrow(g, 142, 134, 186, 160, 'inj', 'injh'); }\n    chainSvg.setAttribute('aria-label', 'A protection chain: a CT drawn as 500/5, its wiring, a standard inverse relay with plug 2.5 A and TMS 0.5, and the breaker trip. ' +\n      (!o ? 'No test has run, so every box is marked not tested.' : o.pri ? 'Primary injection drives 1000 A through the CT.' : 'Secondary injection feeds ' + st.secI + ' A into the relay.') +\n      (done ? ' ' + o.tested.length + ' of 4 boxes are marked tested' + (o.found ? ', and one is marked with the fault found.' : '.') : ''));\n  }\n\n  // ---------- words ----------\n  function say1(st) {\n    if (st.cur < tPart(st) - 1e-9) return st.ac ? 'The short has just struck. The current rises with the AC wave until the contacts part at ' + kA1(st.Ip) + '.'\n      : 'The short has just struck. The current climbs towards ' + kA1(Ipros(st)) + ' until the contacts part at ' + kA1(st.Ip) + '.';\n    if (st.ac) return 'On AC, the current follows its wave down to a natural zero ' + f1(tZero(st)) + NB + 'ms after the contacts part. The arc usually goes out there, whatever its voltage.';\n    const ua = Math.round(Ua(st)), lv = level(st), one = st.ef;\n    const hold = one ? 'Only the positive pole is in the loop, so one arc holds ' + ua + NB + 'V' : 'The two arcs hold ' + ua + NB + 'V in all';\n    const burn = one ? 'the arc burns on' : 'the arcs burn on';\n    if (ua === 0) return (one ? 'Only the positive pole is in the loop, and its arc holds no voltage.' : 'The arcs hold no voltage.') + ' Nothing pushes back, so the current climbs on towards ' + kA1(Ipros(st)) + '.';\n    if (ua < st.U) {\n      if (lv > st.Ip + 0.5) return hold + ', too little against the battery’s ' + st.U + NB + 'V. The current climbs on past ' + kA1(st.Ip) + ' towards ' + amps(lv) + ', and ' + burn + '.';\n      if (lv > st.Ip - 0.5) return hold + '. That just balances the battery’s push, so the current holds at ' + kA1(st.Ip) + ', and ' + burn + '.';\n      return hold + ', less than the battery’s ' + st.U + NB + 'V. The current falls, but levels off at ' + amps(lv) + ', and ' + burn + '.';\n    }\n    if (ua === st.U) return hold + ', exactly the battery’s ' + st.U + NB + 'V. The current creeps towards zero but never reaches it, so ' + burn + '.';\n    return hold + ', more than the battery’s ' + st.U + NB + 'V. So the current falls to zero ' + f1(tZero(st)) + NB + 'ms after the contacts part, and ' + (one ? 'the arc goes' : 'the arcs go') + ' out.';\n  }\n  function say2(st) {\n    const o = outcome(st);\n    if (!o) return 'No test has run yet, so nothing in the chain is proved.';\n    if (st.rp < 0.999) return o.pri ? 'Primary injection is driving 1000 A through the CT.' : 'Secondary injection is feeding ' + st.secI + NB + 'A into the relay’s terminals.';\n    const t = K.fmt(o.t, { decimals: 2 }) + NB + 's';\n    if (!o.pri) return 'Secondary injection fed ' + st.secI + NB + 'A straight into the relay’s terminals. ' + (st.fault === 'tms' ? 'It took ' + t + ' to trip, twice the time it should. Its TMS is set to 1.'\n      : 'It tripped in ' + t + ' and passed. The CT and its wiring stay unproved. With its trip output isolated, so does the breaker trip.');\n    const a = 'Primary injection drove 1000 A through the CT. ';\n    if (st.fault === 'ratio') return a + 'The relay saw only 5 A, so it tripped late, in ' + t + '. The CT fitted is 1000/5, not the 500/5 drawn.';\n    if (st.fault === 'rev') return a + 'The current reached the relay the wrong way round. The CT is wired backwards. An overcurrent relay ignores direction, so it still tripped in ' + t + '. Directional, differential and earth-fault relays would not.';\n    if (st.fault === 'tms') return a + 'The relay saw 10 A but took ' + t + ' to trip, twice the time it should. Its TMS is set to 1.';\n    return a + 'The relay saw 10 A, tripped in ' + t + ' and opened the breaker. The whole chain is proved.';\n  }\n  function sayFor(i) {\n    const d = STEPS[i], st = S[i];\n    if (!d.show && st.res !== 'right') return '';\n    if (d.card === 1 && hid(i, 'post') && st.cur >= tPart(st) - 1e-9) return 'The current climbed until the contacts parted at ' + kA1(st.Ip) + '. What it does next on DC is hidden for now.';\n    return d.card === 2 ? say2(st) : say1(st);\n  }\n  function richInto(node, s) {\n    node.textContent = '';\n    clean(s).split(/(\\[\\[[^\\]]+\\]\\])/).forEach((p) => {\n      const m = /^\\[\\[(.+)\\]\\]$/.exec(p);\n      if (m) node.appendChild(K.el('span', { class: 'term' }, m[1]));\n      else if (p) node.appendChild(document.createTextNode(p));\n    });\n  }\n\n  // ---------- what a screen plays: timed actions and smooth moves ----------\n  const busy = (st) => !!st.seq || st.tw.length > 0;\n  function runTw(st, all) {\n    if (!st.tw.length) return false;\n    st.tw = st.tw.filter((w) => {\n      const p = all || instant() ? 1 : K.clamp((CLK - w.t0) / w.dur, 0, 1);\n      st[w.k] = p >= 1 ? w.to : K.lerp(w.from, w.to, w.lin ? p : K.ease(p));\n      return p < 1;\n    });\n    return true;\n  }\n  function runSeq(st, all) {\n    if (!st.seq) return false;\n    let did = false;\n    while (st.seq && st.seq.length && (all || instant() || CLK - st.seqT0 >= st.seq[0][0])) { st.seq.shift()[1](st); did = true; }\n    if (st.seq && !st.seq.length) st.seq = null;\n    return did;\n  }\n  function startSeq(st, list) {\n    st.seq = list && list.length ? list.slice() : null;\n    st.seqT0 = CLK;\n    if (instant()) { runSeq(st, true); runTw(st, true); } else runSeq(st, false);\n  }\n  // Dan takes over: anything still playing jumps to its end, and his move starts from there.\n  function takeOver(i) {\n    const st = S[i];\n    FAST = true;\n    try { runSeq(st, true); runTw(st, true); } finally { FAST = false; }\n  }\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const idx = (v) => K.clamp(Math.round(v) || 0, 0, STEPS.length - 1);\n  const at = () => idx(stepper.get());\n  const CTL = {\n    pole: K.control({ id: 'pole', label: 'Arc voltage per pole', min: 0, max: 300, step: 5, value: 50, fmt: (v) => Math.round(v) + NB + 'V', snap: [0, 50, 80, 100, 110, 115, 120, 135, 150, 180], into: '#c-pole' }),\n    tau: K.control({ id: 'tau', label: 'L ÷ R', min: 2, max: 20, step: 1, value: 4, fmt: (v) => Math.round(v) + NB + 'ms, so L = ' + fmtL(S[at()].R * Math.round(v)) + NB + 'mH', snap: [4, 8, 10], into: '#c-tau' }),\n    supply: K.choice({ id: 'supply', label: 'Supply', options: ['DC', 'AC'], value: 'DC', into: '#c-sw' }),\n    ef: K.toggle({ id: 'ef', label: 'Second earth fault', value: false, hint: 'The negative and the positive feeder touch the hull', into: '#c-sw' }),\n    test: K.choice({ id: 'test', label: 'Test', options: [{ value: 'sec', label: 'Secondary' }, { value: 'pri', label: 'Primary' }], value: 'sec', into: '#c-test' }),\n    fault: K.choice({ id: 'fault', label: 'Planted fault', options: [{ value: 'none', label: 'None' }, { value: 'ratio', label: 'Wrong CT ratio' }, { value: 'rev', label: 'CT wired backwards' }, { value: 'tms', label: 'TMS set to 1' }], value: 'none', into: '#c-fault' }),\n  };\n  const CK = Object.keys(CTL);\n  const pushed = {};\n  CK.forEach((k) => { pushed[k] = CTL[k].get(); });\n  function ctlVal(st, k) {\n    if (k === 'pole') return K.clamp(Math.round(st.pole / 5) * 5, 0, 300);\n    if (k === 'tau') return Math.round(st.tau);\n    if (k === 'supply') return st.ac ? 'AC' : 'DC';\n    if (k === 'ef') return !!st.ef;\n    return st[k];\n  }\n  function replay(st, from) { if (instant()) st.cur = T_END; else sweep(from, from === 'tp' ? 1.8 : 2.6)(st); }\n  function apply(st, k, v) {\n    if (k === 'pole') st.pole = +v;\n    else if (k === 'tau') st.tau = +v;\n    else if (k === 'supply') { st.ac = v === 'AC'; replay(st, 0); }\n    else if (k === 'ef') { st.ef = !!v; replay(st, 'tp'); }\n    else { st[k] = v; st.ran = null; st.rp = 1; st.tw = st.tw.filter((w) => w.k !== 'rp'); }\n  }\n  // The page moves the controls itself (silently, so it is not taken for Dan's move).\n  function push() {\n    const st = S[at()];\n    CK.forEach((k) => { const v = ctlVal(st, k); if (CTL[k].get() !== v) CTL[k].set(v, true); pushed[k] = CTL[k].get(); });\n  }\n  K.button({ label: 'Run test', into: '#c-run', press: () => {\n    const i = at();\n    if (!live(i, 'run')) return;\n    takeOver(i);\n    runTest(S[i]);\n    if (instant()) runTw(S[i], true);\n    K.reveal(); K.refresh();\n  } });\n\n  function fallText(i) {\n    const st = S[i];\n    if (hid(i, 'fall')) return '?';\n    if (st.ac) return 'follows the wave';\n    const r = fall(st);\n    if (Math.abs(r) < 0.5) return 'holds steady';\n    return (r > 0 ? 'falls at ' : 'rises at ') + Math.round(Math.abs(r)) + NB + 'A per ms';\n  }\n  function zeroText(i) {\n    const st = S[i];\n    if (hid(i, 'zero')) return '?';\n    return breaks(st) ? f1(tZero(st)) + NB + 'ms' : 'never';\n  }\n  const doneRun = (st) => !!st.ran && st.rp >= 0.999;\n  const uaText = (i) => (hid(i, 'ua') ? '?' : Math.round(Ua(S[i])) + NB + 'V');\n  const irText = (i) => { const st = S[i], o = outcome(st); return !doneRun(st) ? '—' : o.I + NB + 'A' + (o.rev ? ', reversed' : ''); };\n  const ttText = (i) => { const st = S[i]; return hid(i, 'ttrip') ? '?' : !doneRun(st) ? '—' : K.fmt(outcome(st).t, { decimals: 2 }) + NB + 's'; };\n  const resText = (i) => { const st = S[i]; return !st.ran ? 'Not run' : !doneRun(st) ? 'Running' : outcome(st).result; };\n  // The readouts take whole words (strings), so a long one wraps inside its tile.\n  K.readout({ id: 'ua', label: 'Total arc voltage, Ua', into: '#outs1' });\n  K.readout({ id: 'fall', label: 'Current at first', into: '#outs1' });\n  K.readout({ id: 'zero', label: 'Zero after parting', into: '#outs1' });\n  K.readout({ id: 'irelay', label: 'Current at the relay', into: '#outs2' });\n  K.readout({ id: 'ttrip', label: 'Trip time', into: '#outs2' });\n  K.readout({ id: 'result', label: 'Result', into: '#outs2' });\n  el('finish').textContent = FINISH;\n\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;\n    st.pick = d.opts[k]; st.res = null;\n    K.refresh();\n  } }));\n  function afterRight(i) { startSeq(S[i], STEPS[i].after); }\n  // The typed answers: Check grades what is typed; two wrong tries show the working.\n  const ANS = {}, BOX = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));\n    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.dec, slips: d.slips, into: BOX[i], onCheck: (r) => {\n      const st = S[i];\n      if (st.res === 'right') return;\n      if (r.state === 'right') { st.res = 'right'; st.fbText = 'That’s it.'; afterRight(i); }\n      else if (r.state === 'wrong') {\n        st.tries += 1;\n        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); afterRight(i); }\n        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }\n      } else { st.res = null; st.fbText = ''; }\n      K.refresh();\n    } });\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || st.res === 'right') return;\n    if (d.kind === 'typed') { ANS[i].check(); return; }\n    if (st.pick == null) st.res = 'empty';\n    else if (st.pick === d.want) { st.res = 'right'; afterRight(i); }\n    else st.res = 'wrong';\n    K.refresh();\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const i = at();\n    if (finished || STEPS[i].show) return;\n    S[i].why = !S[i].why;\n    K.refresh();\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#tools', press: () => {\n    const i = at(), d = STEPS[i];\n    if (finished || !d.show || !d.demo) return;\n    S[i] = fresh(i);\n    startSeq(S[i], d.demo);\n    K.refresh();\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; K.refresh(); return; }\n    stepper.set(Math.max(0, at() - 1), true);\n    K.refresh();\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); K.refresh(); return; }\n    finished = true;\n    if (typeof K.complete === 'function') K.complete();\n    K.refresh();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map((d, i) => fresh(i));\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    finished = false; lastStep = -1; stepper.set(0, true);\n    K.refresh();\n  } });\n\n  // One animation runs both cards: the current drawn against time, an arc voltage easing to a\n  // new value, a test lighting the chain. With reduced motion (and under test) all stand at the end.\n  const anim = K.anim({ button: false, label: 'The current', step: (dt) => {\n    if (finished || instant()) return false;\n    CLK += dt;\n    const st = S[at()];\n    const a = runSeq(st, false), b = runTw(st, false);\n    if (a || b) K.refresh();\n    return busy(S[at()]);\n  } });\n  function kick() { if (!instant() && !finished && busy(S[at()])) anim.play(); }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');\n  }\n  // The read-through's still of each step: the state its sentence ends on.\n  STEPS.forEach((d, i) => {\n    d.still = () => {\n      anim.pause(); FAST = true;\n      try {\n        S[i] = fresh(i);\n        const st = S[i];\n        if (!d.show) { st.res = 'right'; st.fbText = 'That’s it.'; if (d.kind === 'pick') st.pick = d.want; }\n        startSeq(st, d.show ? d.demo : d.after);\n        runSeq(st, true); runTw(st, true);\n        if (d.end) d.end(st);\n      } finally { FAST = false; }\n      push();\n      K.refresh();\n    };\n  });\n\n  // ---------- the page ----------\n  K.model((p) => {\n    const i = idx(p.step);\n    return { ua: uaText(i), fall: fallText(i), zero: zeroText(i), irelay: irText(i), ttrip: ttText(i), result: resText(i) };\n  });\n  K.update((p) => {\n    const i = idx(p.step), d = STEPS[i];\n    if (i !== lastStep) {\n      lastStep = i; enter('stepbox');\n      if (d.show) { S[i] = fresh(i); startSeq(S[i], d.demo); }\n    } else {\n      // Only the controls this screen shows move its picture; a hidden one is set back silently.\n      const mv = CK.filter((k) => p[k] !== pushed[k] && live(i, k));\n      if (mv.length) { takeOver(i); mv.forEach((k) => apply(S[i], k, p[k])); }\n    }\n    push();\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const st = S[i], right = st.res === 'right', c1 = d.card === 1;\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    richInto(task, d.show ? d.text : d.task);\n    el('card1').hidden = !c1;\n    el('card2').hidden = c1;\n    el('outs1').hidden = !c1;\n    el('outs2').hidden = c1;\n    const shows = {};\n    CK.concat(['run']).forEach((k) => { shows[k] = live(i, k); });\n    el('c-pole').hidden = !shows.pole;\n    el('c-tau').hidden = !shows.tau;\n    CTL.supply.el.hidden = !shows.supply;\n    CTL.ef.el.hidden = !shows.ef;\n    el('c-sw').hidden = !shows.supply && !shows.ef;\n    el('c-test').hidden = !shows.test;\n    el('c-fault').hidden = !shows.fault;\n    el('c-run').hidden = !shows.run;\n    el('ctl').hidden = !Object.keys(shows).some((k) => shows[k]);\n\n    const say = sayFor(i);\n    el('say').hidden = !say;\n    el('say').textContent = say;\n    replayBtn.el.hidden = !d.show || !d.demo || REDUCE;\n    el('tools').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((x, n) => {\n      x.el.hidden = n >= opts.length;\n      if (n >= opts.length) return;\n      x.el.textContent = '';\n      x.el.appendChild(K.el('span', { class: 'opt' }, opts[n]));\n      x.el.setAttribute('aria-pressed', st.pick === opts[n] ? 'true' : 'false');\n    });\n    Object.keys(BOX).forEach((n) => { BOX[n].hidden = +n !== i; });\n    el('ansbox').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = right;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    let f = '';\n    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? 'That’s it.' : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';\n    fb.className = 'fb' + (right && !st.shown ? ' right' : '');\n    fb.textContent = f;\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    if (d.show) why.textContent = ''; else richInto(why, d.why);\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !right;\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !right);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n    if (c1) { paintCirc(i, st); paintPlot(i, st); } else paintChain(i, st);\n    kick();\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const mk = (o) => mkState(o);\n  K.check('DC has no natural current zero, so a forced zero must be made by the breaker: on DC with 100 V of arcs the current never reaches zero, while on AC it reaches its natural zero 8.33 ms after the fault starts', () => {\n    const dc = mk({}), ac = mk({ ac: true });\n    return !breaks(dc) && cur(dc, 40) > 2000 && K.near(tPart(ac) + tZero(ac), 1000 / 120, 1e-9) && cur(ac, 9) === 0 && cur(ac, 4) > 0;\n  }, { source: SIE });\n  K.check('The interruption is successful only if Ua > U: with both poles at 120 V (240 V) the current reaches zero, at 110 V (220 V) and 100 V (200 V) it never does', () => {\n    const a = mk({ pole: 120 }), b = mk({ pole: 110 }), c = mk({ pole: 100 });\n    return breaks(a) && cur(a, 40) === 0 && !breaks(b) && cur(b, 40) > 0 && !breaks(c) && K.near(cur(c, 40), 400, 1);\n  }, { source: ABB_TAP });\n  K.check('After a second earth fault the breaker can have to interrupt the full voltage on a single polarity, with too little arc voltage: at 150 V per pole both poles clear it, but one pole alone levels off at 1.4 kA', () => {\n    const two = mk({ pole: 150 }), one = mk({ pole: 150, ef: true });\n    return breaks(two) && Ua(one) === 150 && !breaks(one) && K.near(level(one), 1400, 1e-6);\n  }, { source: ABB_CB });\n  K.check('Secondary injection tests the relay; primary injection tests the relay and the CT circuit that feeds it: secondary marks only the relay tested, primary marks the CT, its wiring, the relay and the breaker trip', () => {\n    const s = outcome(mk({ ran: 'sec' })), p = outcome(mk({ ran: 'pri' }));\n    return s.tested.join() === 'relay' && p.tested.join() === 'ct,wiring,relay,trip' && s.result === 'Pass' && p.result === 'Pass';\n  }, { source: MEGAVAR });\n  K.check('A secondary test tells you nothing about the CT and the connections between the CT and the relay: with a wrong CT ratio or a CT wired backwards, secondary still passes', () =>\n    ['ratio', 'rev'].every((f) => { const o = outcome(mk({ ran: 'sec', fault: f })); return o.result === 'Pass' && !o.found; }), { source: MEGGER });\n  K.check('Primary injection also tests the CT ratios and polarity: it flags the wrong CT ratio as Slow, at 5 A and 5.01 s, and the backwards CT as Polarity reversed', () => {\n    const r = outcome(mk({ ran: 'pri', fault: 'ratio' })), v = outcome(mk({ ran: 'pri', fault: 'rev' }));\n    return r.I === 5 && r.t.toFixed(2) === '5.01' && r.result === 'Slow' && r.found === 'ct' && v.result === 'Polarity reversed' && v.found === 'wiring';\n  }, { source: USBR });\n  K.check('Standard Inverse uses k = 0.14 and α = 0.02: 10 A on a 2.5 A plug trips in 2.49 s at TMS 0.5, and in 4.98 s at TMS 1, which both tests find', () => {\n    const a = outcome(mk({ ran: 'sec', fault: 'tms' })), b = outcome(mk({ ran: 'pri', fault: 'tms' }));\n    return K_SI === 0.14 && A_SI === 0.02 && EXPECT.toFixed(2) === '2.49' && a.t.toFixed(2) === '4.98' && b.t.toFixed(2) === '4.98' && a.found === 'relay' && b.found === 'relay' && a.result === 'Slow';\n  }, { source: GRID });\n  K.check('Worked by hand: 1200 A at 80 V per pole (slips 4400, 2800, 2000); 2.4 kA at 50 V; 400 A and 7.2 ms; 110 V per pole (slips 220, 100) and 9.6 ms at 115 V; 750 A per ms, 4.4 ms and 8.8 ms; 300 A per ms at 10 ms (slips 750, 375, 100); 3.2 ms and 1.4 kA; 800 A (slips 0, 2800); 0.64 s (slips 0.3, 0.04); 1.65 s at 20 A (slips 3.30, 2.49)', () => {\n    const sl = (k) => STEPS[k].slips.map((x) => x.value);\n    const eq = (a, b) => a.length === b.length && a.every((x, j) => K.near(x, b[j], 1e-6));\n    const at4 = (o) => mk(o);\n    return K.near(level(at4({ pole: 80 })), STEPS[I.lvl].answer, 1e-6) && STEPS[I.lvl].answer === 1200 && eq(sl(I.lvl), [Ipros(at4({})), (220 - 80) / 0.05, 2000]) && K.near(level(at4({ pole: 50 })), 2400, 1e-6) &&\n      K.near(level(at4({ pole: 100 })), 400, 1e-6) && tZero(at4({ pole: 120 })).toFixed(1) === '7.2' &&\n      !breaks(at4({ pole: 110 })) && breaks(at4({ pole: 115 })) && STEPS[I.pole].answer === 110 && eq(sl(I.pole), [220, 2000 * 0.05]) && tZero(at4({ pole: 115 })).toFixed(1) === '9.6' &&\n      K.near(fall(at4({ pole: 135 })), 750, 1e-6) && tZero(at4({ pole: 135 })).toFixed(1) === '4.4' && tZero(at4({ pole: 135, tau: 8 })).toFixed(1) === '8.8' &&\n      K.near(fall(at4({ pole: 135, tau: 10 })), STEPS[I.fall].answer, 1e-6) && STEPS[I.fall].answer === 300 && eq(sl(I.fall), [750, fall(at4({ pole: 135, tau: 8 })), 50 / 0.5]) &&\n      tZero(at4({ pole: 150 })).toFixed(1) === '3.2' && K.near(level(at4({ pole: 150, ef: true })), 1400, 1e-6) &&\n      K.near(level(at4({ pole: 180, ef: true })), STEPS[I.one].answer, 1e-6) && eq(sl(I.one), [0, (360 - 220) / 0.05]) &&\n      K.near(0.34 + 0.3, STEPS[I.mix].answer, 1e-9) && eq(sl(I.mix), [0.3, 0.34 - 0.3]) &&\n      K.near(STEPS[I.trip].answer, +tripT(20, TMS).toFixed(2), 1e-9) && eq(sl(I.trip), [+tripT(20, 1).toFixed(2), +EXPECT.toFixed(2)]) && outcome(mk({ ran: 'sec', secI: 20 })).result === 'Pass' &&\n      STEPS[I.trip].want === '1.65 s' && STEPS[I.fall].want === '300 A per ms' && K.near(Lmh(at4({})), 0.2, 1e-9) && K.near(HALF, 8.333, 0.001);\n  });\n  K.check('Each puzzle opens unanswered and gives nothing away: screens 2, 4 and 10 hide the current after parting, screen 6 shows ? for the arc voltage with its slider held back, screen 8 ? for the fall rate, screen 12 ? for the trip time; screen 1 hides the DC current after parting too', () => {\n    const keep = S;\n    try {\n      S = STEPS.map((d, i) => fresh(i));\n      return DO.every((i) => S[i].res === null && S[i].pick === null) && hid(I.after, 'post') && hid(I.after, 'fall') && hid(I.after, 'zero') &&\n        hid(I.lvl, 'post') && hid(I.pole, 'ua') && !live(I.pole, 'pole') && hid(I.fall, 'fall') && !live(I.fall, 'tau') && hid(I.one, 'post') && hid(I.one, 'zero') &&\n        hid(I.trip, 'ttrip') && hid(I.zero, 'post') && !hid(I.zero, 'ua') && outcome(S[I.which]).result === 'Pass' && S[I.acr].ac === true;\n    } finally { S = keep; }\n  });\n  K.check('An AC break waits at most half a cycle, whatever the arc voltage: at 0, 50 and 300 V per pole the current reaches zero by 8.33 ms', () =>\n    [0, 50, 300].every((v) => { const s = mk({ ac: true, pole: v }); return breaks(s) && cur(s, HALF + 0.01) === 0 && tZero(s) < HALF; }));\n\n  K.ready();\n</script>",
+  "title": "Breaking DC, and proving it",
+  "brief": "The one thing you should see is the DC current falling to zero instead of climbing in red. You see it when you drag the arc voltage above the battery’s 220 V. The arcs then push back harder than the battery.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "DC has no natural current zero, so a forced zero must be made by the breaker: on DC with 100 V of arcs the current never reaches zero, while on AC it reaches its natural zero 8.33 ms after the fault starts",
+     "ok": true,
+     "source": "https://assets.new.siemens.com/siemens/assets/api/uuid:cacbc29b-5d0d-4b12-9053-696eb0b43e74/Protections-for-Data-Centers-Powered-by-Direct-Current-Technical-Paper_original.pdf"
+    },
+    {
+     "label": "The interruption is successful only if Ua > U: with both poles at 120 V (240 V) the current reaches zero, at 110 V (220 V) and 100 V (200 V) it never does",
+     "ok": true,
+     "source": "https://library.e.abb.com/public/4b22f4bae7e5424d9bf87039c3c1d0ba/9AKK108470A2501_Technical%20Application%20Paper_Protection%20Devices%20for%20Direct%20Current%20Applications.pdf"
+    },
+    {
+     "label": "After a second earth fault the breaker can have to interrupt the full voltage on a single polarity, with too little arc voltage: at 150 V per pole both poles clear it, but one pole alone levels off at 1.4 kA",
+     "ok": true,
+     "source": "https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf"
+    },
+    {
+     "label": "Secondary injection tests the relay; primary injection tests the relay and the CT circuit that feeds it: secondary marks only the relay tested, primary marks the CT, its wiring, the relay and the breaker trip",
+     "ok": true,
+     "source": "https://megavar.com.au/technical-insights/protection-relay-testing-guide"
+    },
+    {
+     "label": "A secondary test tells you nothing about the CT and the connections between the CT and the relay: with a wrong CT ratio or a CT wired backwards, secondary still passes",
+     "ok": true,
+     "source": "https://www.megger.com/en-gb/et-online/december-2019/Protection-testing-the-primary-way"
+    },
+    {
+     "label": "Primary injection also tests the CT ratios and polarity: it flags the wrong CT ratio as Slow, at 5 A and 5.01 s, and the backwards CT as Polarity reversed",
+     "ok": true,
+     "source": "https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf"
+    },
+    {
+     "label": "Standard Inverse uses k = 0.14 and α = 0.02: 10 A on a 2.5 A plug trips in 2.49 s at TMS 0.5, and in 4.98 s at TMS 1, which both tests find",
+     "ok": true,
+     "source": "https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants"
+    },
+    {
+     "label": "Worked by hand: 1200 A at 80 V per pole (slips 4400, 2800, 2000); 2.4 kA at 50 V; 400 A and 7.2 ms; 110 V per pole (slips 220, 100) and 9.6 ms at 115 V; 750 A per ms, 4.4 ms and 8.8 ms; 300 A per ms at 10 ms (slips 750, 375, 100); 3.2 ms and 1.4 kA; 800 A (slips 0, 2800); 0.64 s (slips 0.3, 0.04); 1.65 s at 20 A (slips 3.30, 2.49)",
+     "ok": true
+    },
+    {
+     "label": "Each puzzle opens unanswered and gives nothing away: screens 2, 4 and 10 hide the current after parting, screen 6 shows ? for the arc voltage with its slider held back, screen 8 ? for the fall rate, screen 12 ? for the trip time; screen 1 hides the DC current after parting too",
+     "ok": true
+    },
+    {
+     "label": "An AC break waits at most half a cycle, whatever the arc voltage: at 0, 50 and 300 V per pole the current reaches zero by 8.33 ms",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "pole",
+    "tau",
+    "supply",
+    "ef",
+    "test",
+    "fault"
+   ],
+   "readouts": [
+    "ua",
+    "fall",
+    "zero",
+    "irelay",
+    "ttrip",
+    "result"
+   ],
+   "outputs": [
+    "ua",
+    "fall",
+    "zero",
+    "irelay",
+    "ttrip",
+    "result"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 15,
+     "step": 1,
+     "steps": [
+      "No current zero",
+      "After the contacts part",
+      "Round the loop",
+      "Where it levels off",
+      "Beating the battery",
+      "Volts per pole",
+      "The pace",
+      "How fast it falls",
+      "A second earth fault",
+      "One pole",
+      "Proving the chain",
+      "Secondary trip time",
+      "A wrong CT",
+      "Which test finds it",
+      "Mixed: grading the incomer",
+      "Mixed: an AC rating"
+     ],
+     "value": 0
+    },
+    {
+     "id": "pole",
+     "kind": "control",
+     "label": "Arc voltage per pole",
+     "min": 0,
+     "max": 300,
+     "step": 5,
+     "log": false,
+     "value": 50,
+     "shown": false,
+     "snap": [
+      0,
+      50,
+      80,
+      100,
+      110,
+      115,
+      120,
+      135,
+      150,
+      180
+     ]
+    },
+    {
+     "id": "tau",
+     "kind": "control",
+     "label": "L ÷ R",
+     "min": 2,
+     "max": 20,
+     "step": 1,
+     "log": false,
+     "value": 4,
+     "shown": false,
+     "snap": [
+      4,
+      8,
+      10
+     ]
+    },
+    {
+     "id": "supply",
+     "kind": "choice",
+     "label": "Supply",
+     "options": [
+      "DC",
+      "AC"
+     ],
+     "labels": [
+      "DC",
+      "AC"
+     ],
+     "value": "DC",
+     "index": 0,
+     "shown": true
+    },
+    {
+     "id": "ef",
+     "kind": "toggle",
+     "label": "Second earth fault",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "test",
+     "kind": "choice",
+     "label": "Test",
+     "options": [
+      "sec",
+      "pri"
+     ],
+     "labels": [
+      "Secondary",
+      "Primary"
+     ],
+     "value": "sec",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "fault",
+     "kind": "choice",
+     "label": "Planted fault",
+     "options": [
+      "none",
+      "ratio",
+      "rev",
+      "tms"
+     ],
+     "labels": [
+      "None",
+      "Wrong CT ratio",
+      "CT wired backwards",
+      "TMS set to 1"
+     ],
+     "value": "none",
+     "index": 0,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Run test",
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "The current"
+   ],
+   "answers": [
+    {
+     "id": "lvl",
+     "answer": 1200,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "pole",
+     "answer": 110,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "fall",
+     "answer": 300,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "one",
+     "answer": 800,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "trip",
+     "answer": 1.65,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "mix",
+     "answer": 0.64,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T04:50:54.940Z",
+  "applied": [
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "Screen 1 says the AC arc dies at its next zero as a general fact, but a real AC arc can restrike and clear at a later zero; and screen 11 says secondary proves \"the relay alone\", though a secondary test with the trip connected also proves the breaker trip."
+   },
+   {
+    "path": "interactive.ignores",
+    "problem": "The panel does not say that real AC arcs can restrike past the first zero, or that the card shows a secondary test with the breaker trip left out, though a secondary test can trip the breaker when its trip output is connected."
+   },
+   {
+    "path": "analogy.text",
+    "problem": "With the tug weaker than the engine the boat is said to slow to a crawl, but the matching DC case can climb (screen 3: 50 V per pole, 2 kA rising towards 2.4 kA), so it settles at a steady speed, not always a slower one."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

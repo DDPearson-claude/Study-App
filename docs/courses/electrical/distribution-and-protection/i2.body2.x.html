@@ -1,0 +1,927 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 60rem; }
+  .lead, .caption, .task, .say, .fb, .why, .done { max-width: 34rem; }
+  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-weight: 400; line-height: 1.6; }
+  /* The picture and the puzzle: stacked on a phone, side by side when there is room. */
+  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }
+  .pane, .side { margin: 0; min-width: 0; }
+  .wrap { position: relative; max-width: 26rem; margin-inline: auto; }
+  svg.pic { display: block; width: 100%; height: auto; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  svg.pic * { pointer-events: none; }
+  /* Touch layers over the picture: the arc's handle (dragged up or down) and the plot (a sideways drag moves time). */
+  .grip { position: absolute; border-radius: 50%; touch-action: none; cursor: grab; }
+  .tgrip { position: absolute; touch-action: pan-y; cursor: ew-resize; border-radius: 8px; }
+  .grip:focus, .tgrip:focus { outline: none; }
+  .grip:focus-visible, .tgrip:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }
+  .ctl { max-width: 26rem; margin-inline: auto; display: grid; gap: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 8rem; min-height: 44px; white-space: normal; }
+  .sw .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .picks .k-btn .opt { text-align: center; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  .k-readout.bad .k-readout-value { color: var(--k-warn); }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+
+  /* The breaker and the fuse */
+  .pic .house { fill: none; stroke: var(--k-line); stroke-width: 1.4; }
+  .pic .plate { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.3; stroke-linejoin: round; }
+  .pic .runner, .pic .stub { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .pic .cont, .pic .el { fill: var(--k-ink); }
+  .pic .arm { stroke: var(--k-ink); stroke-width: 5; stroke-linecap: round; }
+  .pic .piv { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .pic .arc { fill: none; stroke: var(--k-amber-line); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .pic .arc.bad { stroke: var(--k-warn); }
+  .pic .glow { fill: none; stroke: var(--k-fill2); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .pic .handle { fill: none; stroke: var(--k-accent2); stroke-width: 2.4; }
+  .pic .ldr { stroke: var(--k-accent); stroke-width: 1.2; }
+  .pic .body { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.6; }
+  .pic .cap { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 1.6; }
+  /* The plot and the strip */
+  .pic .ax { stroke: var(--k-muted); stroke-width: 1.2; }
+  .pic .zl { stroke: var(--k-strong); stroke-width: 1.2; }
+  .pic .pros { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 6 4; }
+  .pic .cur { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .pic .cur.bad { stroke: var(--k-warn); }
+  .pic .zero { fill: var(--k-bg); stroke: var(--k-accent); stroke-width: 1.6; }
+  .pic .ev { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 2 3; }
+  .pic .curs { stroke: var(--k-accent2); stroke-width: 1.6; }
+  .pic .cgrip { fill: var(--k-accent2); }
+  .pic .vs { fill: none; stroke: var(--k-amber-line); stroke-width: 2.2; stroke-linejoin: round; }
+  .pic .pa { fill: var(--k-sunk); stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 5 3; }
+  .pic .la { fill: var(--k-fill1); stroke: var(--k-ink); stroke-width: 1.4; stroke-linejoin: round; }
+  .pic .dot { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .pic .lab { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .pic .labw { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .pic .labi { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .pic .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .pic .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }
+</style>
+
+<p class="lead">An air breaker’s contacts and arc chute, or a fuse, above two cycles of an example 10 kA fault on a 60 Hz supply.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="board">
+      <figure class="pane">
+        <div class="wrap" id="wrap">
+          <svg class="pic" id="scene" viewBox="0 0 340 474" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+          <div class="tgrip" id="tgrip" role="slider" aria-label="Time" tabindex="-1" hidden></div>
+          <div class="grip" id="agrip" role="button" aria-label="Move the arc between the contacts and the plates" tabindex="-1" hidden></div>
+        </div>
+        <div class="ctl" id="ctl">
+          <div class="row sw" id="modeRow"></div>
+          <div class="row sw" id="actRow"></div>
+          <div id="tSlot"></div>
+          <div id="kaSlot"></div>
+        </div>
+      </figure>
+      <div class="side">
+        <div class="k-readouts" id="outsB"></div>
+        <div class="k-readouts" id="outsF"></div>
+        <p class="say" id="say"></p>
+        <div class="row tools" id="tools"></div>
+        <div class="picks" id="picks"></div>
+        <div id="ansbox"></div>
+        <div class="row acts" id="acts"></div>
+        <p class="fb" id="fb" aria-live="polite"></p>
+        <div class="note why" id="why" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Example values: a 10 kA fault on a 60 Hz supply and a 100 A fuse. Arc voltage is sketched.</p>
+
+<script>
+  // ---------- the rule: an example 10 kA rms fault on a 60 Hz supply, starting at a current zero ----------
+  const F = 60, CYCLE = 1000 / F, HALF = CYCLE / 2, WIN = 2 * CYCLE, WR = 2 * Math.PI * F;   // times in ms
+  const KA0 = 10, PLATES = 6, SERIES = PLATES + 1, PART = 2;
+  const RATING = 100, THR_X = 25, THR = THR_X * RATING / 1000;   // the example fuse: 100 A, threshold 25 times its rating, in kA
+  const MELT = 26000, TAU = 1.5;                                  // example melting I²t (A²s) and arcing time (ms)
+  const ZEROS = [1, 2, 3, 4].map((k) => k * HALF);                // the current zeros after the fault starts
+  const EPS = 1e-6;
+  const ipk = (ka) => Math.SQRT2 * ka;                            // the prospective peak, kA
+  const pros = (ka, t) => ipk(ka) * Math.sin(WR * t / 1000);      // the prospective current, kA
+  // The prospective wave's I²t from the start to t ms, in A²s: the current squared added up over time.
+  const cumI2t = (ka, t) => { const I = ipk(ka) * 1000, s = t / 1000; return I * I * (s / 2 - Math.sin(2 * WR * s) / (4 * WR)); };
+
+  // The breaker. The arc carries the current on until a current zero finds it in the plates.
+  // st.part: when the contacts parted; st.ev: where the arc was moved, and when.
+  function posAt(st, t) { let p = false; st.ev.forEach((e) => { if (e.t <= t + EPS) p = e.p; }); return p; }
+  function brk(st, x) {
+    const part = st.part != null && st.part <= x + EPS ? st.part : null;
+    let tc = null;
+    const rs = [];
+    if (part != null) for (const z of ZEROS) {
+      if (z <= part + EPS) continue;
+      if (z > x + EPS) break;
+      if (posAt(st, z)) { tc = z; break; }   // cooled in the plates: the gap recovers
+      rs.push(z);                            // still hot on the contacts: the arc strikes again
+    }
+    const state = part == null ? 'closed' : tc != null ? 'out' : posAt(st, x) ? 'plates' : 'contacts';
+    return { part, tc, rs, state, x };
+  }
+  const iBrk = (b, t) => (b.tc != null && t >= b.tc - EPS ? 0 : pros(KA0, t));
+  const redOf = (b) => b.rs.map((z) => [z, Math.min(z + HALF, b.tc != null ? b.tc : b.x)]);
+  const ARCW = { closed: 'Closed', contacts: 'On the contacts', plates: 'In the plates', out: 'Out' };
+  const gapWord = (b) => (b.state === 'closed' ? 'Closed' : b.state === 'out' ? 'Recovered' : b.rs.length ? 'Restruck' : 'Arcing');
+  // The sketch's arc voltage: a small step on the contacts, seven times as tall across the plates, signed as the current.
+  const SA = 19, stepOf = (inPlates) => (inPlates ? SA : SA / SERIES);
+  function vArc(st, b, t) {
+    if (b.part == null || t < b.part - EPS || (b.tc != null && t > b.tc + EPS)) return 0;
+    return (Math.sign(pros(KA0, t)) || 0) * stepOf(posAt(st, t));
+  }
+
+  // The fuse. It melts once the I²t since the fault began reaches MELT. Before the first peak, its arc
+  // forces the current down in a straight line over TAU; after it, the current runs on to the next zero.
+  const FC = {};
+  function fuse(ka) {
+    const key = String(ka);
+    if (FC[key]) return FC[key];
+    let tm = null;
+    if (cumI2t(ka, WIN) >= MELT) {
+      let lo = 0, hi = WIN;
+      for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (cumI2t(ka, m) >= MELT) hi = m; else lo = m; }
+      tm = hi;
+    }
+    const lim = tm != null && tm < HALF / 2;
+    let tcl = null;
+    if (tm != null) { tcl = lim ? tm + TAU : Math.ceil(tm / HALF - 1e-9) * HALF; if (!lim && tcl <= tm) tcl += HALF; tcl = Math.min(tcl, WIN); }
+    const f = { ka, tm, lim, tcl, im: tm != null ? pros(ka, tm) : 0, pros1: ka * ka * 1e6 * HALF / 1000 };
+    f.lt = ltUpTo(f, WIN);
+    FC[key] = f;
+    return f;
+  }
+  function iFuse(f, t) {
+    if (f.tm == null || t < f.tm) return pros(f.ka, t);
+    if (f.lim) return t < f.tcl ? f.im * (1 - (t - f.tm) / TAU) : 0;
+    return t < f.tcl ? pros(f.ka, t) : 0;
+  }
+  function ltUpTo(f, x) {
+    if (f.tm == null || x <= f.tm) return cumI2t(f.ka, x);
+    if (f.lim) { const d = Math.min(x - f.tm, TAU), s = d / TAU, I = f.im * 1000; return cumI2t(f.ka, f.tm) + I * I * (d / 1000) * (1 - s + s * s / 3); }
+    return cumI2t(f.ka, Math.min(x, f.tcl));
+  }
+  function peakUpTo(f, x) {
+    const upto = f.tm == null ? x : f.lim ? Math.min(x, f.tm) : Math.min(x, f.tcl);
+    return upto >= HALF / 2 ? ipk(f.ka) : Math.abs(pros(f.ka, upto));
+  }
+  function fuseAt(ka, x) {
+    const f = fuse(ka);
+    return { f, state: f.tm == null || x < f.tm - EPS ? 'intact' : x < f.tcl - EPS ? 'arcing' : 'cleared' };
+  }
+
+  // ---------- numbers as the lesson writes them ----------
+  const fx = (v, d) => K.fmt(Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v, { decimals: d });
+  const sig3 = (v) => Number(Number(v).toPrecision(3));
+  const grp = (v, sep) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  const NB = ' ';
+  const F10 = fuse(KA0);
+  const T_HALF = fx(HALF, 1), T_CYC = fx(CYCLE, 1), T_PK = fx(ipk(KA0), 1), T_CUT = fx(F10.im, 2);
+  const T_LT = grp(sig3(F10.lt), ' '), T_PR = grp(sig3(F10.pros1), ' '), T_THR = fx(THR, 1);
+  const A_STOP = Number((Number(T_HALF) - PART).toFixed(1));
+  const clean = (s) => String(s).replace(/\[\^\d+\]/g, '');
+  const opt3 = (o, h1, h2) => { const m = {}; m[o[1]] = h1; m[o[2]] = h2; return m; };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const O1 = ['At a current zero, as the current passes through nothing', 'At the current’s peak, when the arc is hottest', 'Only when a breaker opens'];
+  const O3 = ['Yes, the full fault current, through the arc', 'No, the gap is open', 'Only a small leakage across the gap'];
+  const O11 = ['It melts after the first peak, and clears at a current zero', 'It cuts the current before the first peak', 'It never melts at this current'];
+  const O13 = ['The fuse, which cuts the current before its first peak', 'The breaker, which cools its arc in the plates', 'Neither, as both must wait for a current zero'];
+  const FUSE10 = { mode: 'fuse', ka: KA0, t: WIN };
+  const STEPS = [
+    { name: 'Still there?', kind: 'pick', base: {},
+      task: 'An arcing earth fault on an AC board goes out by itself, for a moment. When?',
+      opts: O1, want: O1[0], hints: opt3(O1, 'At the peak the arc is fed the most power.', 'An AC arc can die with no breaker, each time its current passes zero.'),
+      rightFb: 'Still there.',
+      why: 'AC current passes zero twice a cycle. For that instant nothing drives the arc, so it goes out. Whether it stays out depends on what happens next.',
+      read: 'An arcing earth fault on an AC board goes out by itself, for a moment. When?' },
+    { name: 'The contacts part', show: true, base: { t: PART },
+      text: 'Opening the contacts does not stop the current. A short sits past this air breaker, and the wave below is its fault current. Tap Part the contacts. The moving contact swings away, yet the current carries straight on. As the contacts part, the whole current crowds through the last spot of touching metal. That spot gets hot enough to fill the gap with glowing gas that conducts. That gas is the arc. The circuit’s inductance will not let the current change suddenly. So the arc carries all of it.',
+      read: 'The contacts have parted. An arc burns between them, and the current wave runs on unchanged.',
+      end: (st) => { st.part = PART; st.ev = []; st.t = 6; } },
+    { name: 'Still flowing?', kind: 'pick', base: { t: 6, part: PART }, hide: 'now',
+      task: 'The contacts are apart. Is current flowing in the circuit?',
+      opts: O3, want: O3[0], hints: opt3(O3, 'Look at the solid line. It did not drop when the contacts parted.', 'The arc is hot conducting gas. It carries the whole current.'),
+      why: 'Parting the contacts makes a gap. The arc fills that gap with gas that conducts. The circuit’s inductance keeps the current going, so all of it flows through the arc.',
+      read: 'The contacts are apart. Is current flowing in the circuit?' },
+    { name: 'Into the plates', show: true, base: { t: 6, part: PART },
+      text: 'The plates cool the arc, and a current zero puts it out. Drag the arc up the runners into the splitter plates. There it splits into several short arcs in series. They are stretched into loops and cooled.[^1] Each short arc holds a voltage of its own, so the arc voltage steps up. Now drag time on to the next current zero. At that instant the system feeds the arc no power, because volts times zero amps is zero.[^2] The cooled gap stops conducting. The current stays at zero.',
+      read: 'In the plates, the arc has split into short arcs and the arc voltage has stepped up. At the next current zero the gap recovered. The current stays at zero.',
+      end: (st) => { st.part = PART; st.ev = [{ t: 6, p: true }]; st.t = 12; } },
+    { name: 'Zero to zero', kind: 'typed', field: 'zz', unit: 'ms', decimals: 1, base: {},
+      task: 'The supply is ' + F + ' Hz. How long is it from one current zero to the next? Give it to one decimal place.',
+      answer: Number(T_HALF), accept: [8.33], want: T_HALF + ' ms',
+      slips: [{ value: Number(T_CYC), hint: 'That is a whole cycle. It holds two zeros.' },
+        { value: Number(fx(CYCLE / 4, 1)), hint: 'That is a quarter cycle, from a zero to a peak.' },
+        { value: 0.0083, hint: 'That is in seconds. The field is in milliseconds.' }],
+      hint: 'One cycle lasts 1 ÷ 60 of a second, and it holds two zeros.',
+      why: 'One cycle lasts 1 ÷ 60 s = ' + T_CYC + ' ms. The current passes zero twice in each cycle, so the zeros come ' + T_CYC + ' ÷ 2 = ' + T_HALF + ' ms apart.',
+      read: 'The supply is ' + F + ' Hz. How long is it from one current zero to the next?' },
+    { name: 'Struck again', show: true, base: { t: 6, part: PART },
+      text: 'A gap that is still hot at the zero lets the arc strike again. Leave the arc on the contacts and drag time past the next current zero. The current reaches zero, but the gap is still full of hot gas. The supply’s voltage returns across it and strikes the arc again. That extra half cycle is drawn in red. Then drag the arc into the plates. It clears at the zero after that.',
+      read: 'Held on the contacts, the arc struck again at the current zero. The current ran a further half cycle, drawn in red. Once moved into the plates, the arc cleared at the next zero.',
+      end: (st) => { st.part = PART; st.ev = [{ t: 10, p: true }]; st.t = 20; } },
+    { name: 'When it stops', kind: 'typed', field: 'stop', unit: 'ms', decimals: 1, hide: 'clr', runTo: 12, fx: 1.5,
+      base: { t: PART, part: PART, ev: [{ t: PART, p: true }] },
+      task: 'The supply is ' + F + ' Hz. The contacts part 2 ms after a current zero. The arc reaches the plates at once. How long after the contacts part does the current stop? Give it to one decimal place.',
+      answer: A_STOP, accept: [6.33], want: fx(A_STOP, 1) + ' ms',
+      slips: [{ value: Number(T_HALF), hint: 'The first 2 ms of that half cycle had gone before the contacts parted.' },
+        { value: PART, hint: 'That is the time before the parting. Count on from the parting.' },
+        { value: Number((2 * Number(T_HALF) - PART).toFixed(1)), hint: 'The arc is cooled in the plates, so it clears at the first zero.' },
+        { value: Number(fx(2 * HALF - PART, 1)), hint: 'The arc is cooled in the plates, so it clears at the first zero.' }],
+      hint: 'The current stops at the next current zero. How far away is it?',
+      why: 'The arc is cooled in the plates, so the gap recovers at the next current zero. That zero comes ' + T_HALF + ' ms after the last one. The contacts parted 2 ms in, so ' + T_HALF + ' − 2 = ' + fx(A_STOP, 1) + ' ms remain.',
+      read: 'The supply is ' + F + ' Hz. The contacts part 2 ms after a current zero. The arc reaches the plates at once. How long after the contacts part does the current stop?' },
+    { name: 'The fuse', show: true, base: FUSE10, demo: 'run',
+      text: 'This fuse does not wait for a current zero. Switch to Fuse. A ' + RATING + ' A fuse now guards the same circuit. The dashed wave is the prospective current, which would flow with nothing in the way. It would peak at ' + T_PK + ' kA. The element melts in the first rise. The fuse’s own arc then forces the current down to zero. So the current is cut before its first peak.[^3] The shaded areas are I²t, the current squared times the time.[^4] I²t measures the heat a fault delivers.',
+      read: 'In Fuse mode, the current is cut at ' + T_CUT + ' kA. That is before the prospective peak of ' + T_PK + ' kA. The let-through I²t is a small part of the prospective area.',
+      end: (st) => { st.mode = 'fuse'; st.ka = KA0; st.t = WIN; } },
+    { name: 'Heat in a fault', kind: 'typed', field: 'i2t', unit: 'A²s', decimals: 0, base: FUSE10,
+      task: 'A steady 10 kA flows for 0.01 s. What is its I²t?',
+      answer: 1000000, want: '1 000 000 A²s',
+      slips: [{ value: 100, hint: 'That is the current times the time. Square the current first.' },
+        { value: 1, hint: 'That squares 10 kA as 10. Work in amps, so use 10 000 A.' },
+        { value: 100000, hint: '10 000 squared is 100 000 000, eight noughts.' }],
+      hint: 'Square the current in amps, then multiply by the time in seconds.',
+      why: 'I²t is the current squared times the time. 10 000² = 100 000 000. Times 0.01 s gives 1 000 000 A²s.',
+      read: 'A steady 10 kA flows for 0.01 s. What is its I²t?' },
+    { name: 'The threshold', show: true, base: FUSE10,
+      text: 'A fuse limits only faults above its threshold current. Slide Fault size down. A smaller fault builds its I²t more slowly, so the element melts later. Below ' + T_THR + ' kA it no longer melts before the first peak. The fuse stops limiting. It clears at a current zero, like an ordinary timed fuse. For high-voltage fuses, the threshold is usually about 20 to 30 times the rating.[^5] This fuse’s threshold is ' + T_THR + ' kA, ' + THR_X + ' times its ' + RATING + ' A.',
+      read: 'At 2 kA the fuse melts after the first peak. The current runs on to the current zero. Limiting reads No. The fuse limits only above ' + T_THR + ' kA.',
+      end: (st) => { st.mode = 'fuse'; st.ka = 2; st.t = WIN; } },
+    { name: 'Below the threshold', kind: 'pick', base: { mode: 'fuse', ka: 1.5, t: 0 }, hide: 'lim', runTo: WIN, fx: 2.5,
+      task: 'The example fuse, rated ' + RATING + ' A, has a threshold of ' + T_THR + ' kA. A 1.5 kA fault strikes. What does the fuse do?',
+      opts: O11, want: O11[0], hints: opt3(O11, '1.5 kA is below its ' + T_THR + ' kA threshold.', '1.5 kA is ' + fx(1500 / RATING, 0) + ' times its rating. It still melts, just later.'),
+      why: 'A 1.5 kA fault builds the element’s I²t slowly, so it melts after the first peak. Below its threshold the fuse cannot limit. Its arc lasts to the next current zero, like an ordinary timed fuse.',
+      read: 'The example fuse, rated ' + RATING + ' A, has a threshold of ' + T_THR + ' kA. A 1.5 kA fault strikes. What does the fuse do?' },
+    { name: 'A quarter of the time', kind: 'typed', field: 'qt', unit: 'A²s', decimals: 0, base: FUSE10,
+      task: 'Now a steady 10 kA lasts only 0.0025 s. That is a quarter of 0.01 s. What is its I²t?',
+      answer: 250000, want: '250 000 A²s',
+      slips: [{ value: 1000000, hint: 'That is for 0.01 s. The time is now a quarter of that.' },
+        { value: 62500, hint: 'Only the time is a quarter. The current is still 10 000 A.' },
+        { value: 25, hint: 'That is the current times the time. Square the current first.' }],
+      hint: 'Square 10 000, then multiply by 0.0025.',
+      why: '10 000² = 100 000 000. Times 0.0025 s gives 250 000 A²s. That is a quarter of screen 9’s answer. A fuse also holds the current down. So it lets through even less, because the current is squared.',
+      read: 'Now a steady 10 kA lasts only 0.0025 s. That is a quarter of 0.01 s. What is its I²t?' },
+    { name: 'Breaker or fuse?', kind: 'pick', base: FUSE10,
+      task: 'The same 10 kA fault strikes at a current zero on a ' + F + ' Hz supply. It meets either the air breaker or the ' + RATING + ' A fuse. Which lets through less I²t?',
+      opts: O13, want: O13[0], hints: opt3(O13, 'The breaker cools its arc, but the current still runs on to a zero.', 'Above its threshold the fuse forces the current down itself.'),
+      why: 'This air breaker cannot clear before the first current zero, ' + T_HALF + ' ms in. By then a full half cycle has flowed: ' + T_PR + ' A²s. The fuse cuts the current at ' + T_CUT + ' kA. It lets through ' + T_LT + ' A²s, less than a tenth.',
+      read: 'The same 10 kA fault strikes at a current zero on a ' + F + ' Hz supply. It meets either the air breaker or the ' + RATING + ' A fuse. Which lets through less I²t?' },
+  ];
+  const I = { still: 0, part: 1, flow: 2, plates: 3, zz: 4, again: 5, stop: 6, fuse: 7, i2t: 8, thr: 9, below: 10, quarter: 11, less: 12 };
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const DUR = { swing: 0.5, run: 1.4, delay: 0.35, climb: 0.45, fuse: 3.0 };
+  const FINISH = 'Parting a breaker’s contacts does not stop a fault current. The current carries on across the gap as an arc. On AC, an ordinary air breaker makes that gap stop conducting at a current zero, once its arc has been cooled. A current-limiting fuse does not wait for a zero. On a big fault it forces the current down before its first peak.';
+  const URL1 = 'https://www.nrc.gov/docs/ML1123/ML11238A225.pdf';
+  const URL2 = 'https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf';
+  const URL3 = 'https://www.mersen.com/sites/default/files/medias/files/2024-12/AP-Application-Information-Mersen-EN.pdf';
+  const URL5 = 'https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2019-1_Leach_HV_Fuse_Tutorial.pdf';
+  const URL6 = 'https://khannapublishers.in/system/storage/download/Chapter_4_Switchgear_Protection_and_Power_Systems_by_S_Rao.pdf.0bOTWZQhh356YYd4BlXmb4SCtFF8qLa6';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+
+  // ---------- each step's state ----------
+  function blank() { return { mode: 'brk', ka: KA0, t: 0, part: null, ev: [], pick: null, res: null, why: false, tries: 0, shown: false, fbText: '', touched: false }; }
+  function mk(over) { const st = Object.assign(blank(), over || {}); st.ev = ((over && over.ev) || []).map((e) => ({ t: e.t, p: e.p })); return st; }
+  const fresh = (i) => mk(STEPS[i].base);
+  let S = STEPS.map((d, i) => fresh(i));
+  let finished = false, lastStep = -1, lastDone = false;
+  const idx = (v) => K.clamp(Math.round(v), 0, STEPS.length - 1);
+  const live = (i) => !finished && !!STEPS[i].show;
+  const hidden = (i, k) => STEPS[i].hide === k && S[i].res !== 'right';
+
+  // What the readouts say for a state.
+  const KEYS = ['now', 'arc', 'gap', 'clr', 'peak', 'lt', 'pros', 'lim'];
+  function values(st) {
+    const v = { now: '—', arc: '—', gap: '—', clr: '—', peak: '—', lt: '—', pros: '—', lim: '—' };
+    if (st.mode === 'brk') {
+      const b = brk(st, st.t);
+      v.now = fx(iBrk(b, st.t), 1) + ' kA'; v.arc = ARCW[b.state]; v.gap = gapWord(b); v.clr = b.tc != null ? fx(b.tc, 1) + ' ms' : '—';
+    } else {
+      const f = fuse(st.ka);
+      v.peak = fx(peakUpTo(f, st.t), 2) + ' kA'; v.lt = grp(sig3(ltUpTo(f, st.t)), NB) + ' A²s';
+      v.pros = grp(sig3(f.pros1), NB) + ' A²s'; v.lim = f.lim ? 'Yes' : 'No';
+    }
+    return v;
+  }
+
+  // ---------- drawing helpers (K.svg, never innerHTML) ----------
+  const VB_H = 474, PX0 = 46, PX1 = 326, PY0 = 186, PYM = 250, PH = 64, PY1 = PYM + PH, TLY = 331, SLY = 350, SYM = 377, SB = 398, SH = 38, KY = 420;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));
+  const rect = (g, x, y, w, h, cls, rx) => add(g, 'rect', { class: cls, x: r2(x), y: r2(y), width: r2(Math.max(0, w)), height: r2(Math.max(0, h)), rx: rx || 0 });
+  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });
+  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r });
+  const path = (g, d, cls) => add(g, 'path', { class: cls, d });
+  const dOf = (pts) => pts.map((p, k) => (k ? 'L' : 'M') + r2(p[0]) + ' ' + r2(p[1])).join('');
+  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  function times(to, extra) {
+    const a = [];
+    for (let k = 0; k * 0.1 < to - 1e-9; k++) a.push(k * 0.1);
+    a.push(to);
+    (extra || []).forEach((e) => { if (e != null && e > 0 && e < to) a.push(e); });
+    return a.sort((p, q) => p - q).filter((t, k, s) => k === 0 || t - s[k - 1] > 1e-7);
+  }
+
+  // The breaker's geometry: a fixed contact, a moving contact on an arm, two runners in a V, six plates.
+  const FF = [148, 134], PIV = [190, 168];
+  const ARM = Math.hypot(156 - PIV[0], 136 - PIV[1]), ANG0 = Math.atan2(136 - PIV[1], 156 - PIV[0]), SWING = 0.8;
+  const tipAt = (o) => [PIV[0] + ARM * Math.cos(ANG0 + o * SWING), PIV[1] + ARM * Math.sin(ANG0 + o * SWING)];
+  const RUN_L = [[137, 126], [100, 56]], RUN_R = [[197, 118], [240, 56]], AY = 62;
+  const onRun = (r, y) => r[0][0] + (r[1][0] - r[0][0]) * (r[0][1] - y) / (r[0][1] - r[1][1]);
+  const LTX = onRun(RUN_L, AY), RTX = onRun(RUN_R, AY);
+  const PLX = Array.from({ length: PLATES }, (_, k) => LTX + (RTX - LTX) * (k + 1) / SERIES);
+  const loopSpans = () => { const xs = [LTX].concat(...PLX.map((x) => [x - 2.5, x + 2.5]), [RTX]); const out = []; for (let k = 0; k < xs.length; k += 2) out.push([xs[k], xs[k + 1]]); return out; };
+  // One arc between its two ends, u = 0 on the contacts to 1 at the top of the runners.
+  function arcPts(u, open) {
+    const tp = tipAt(open), b0 = [tp[0] - 6, tp[1]];
+    const A = [K.lerp(FF[0], LTX, u), K.lerp(FF[1], AY, u)], B = [K.lerp(b0[0], RTX, u), K.lerp(b0[1], AY, u)];
+    const C = [(A[0] + B[0]) / 2, Math.min(A[1], B[1]) - K.lerp(12, 6, u)], pts = [], n = 12;
+    for (let k = 0; k <= n; k++) {
+      const s = k / n, w0 = (1 - s) * (1 - s), w1 = 2 * (1 - s) * s, w2 = s * s, j = k === 0 || k === n ? 0 : k % 2 ? 1.8 : -1.8;
+      pts.push([w0 * A[0] + w1 * C[0] + w2 * B[0], w0 * A[1] + w1 * C[1] + w2 * B[1] + j]);
+    }
+    return pts;
+  }
+  const HY0 = arcPts(0, 1)[6][1], HY1 = arcPts(1, 1)[6][1];
+
+  // ---------- motion: one animation, a few tweens ----------
+  let tw = {}, clock = 0, runStep = -1, adrag = null;
+  function tv(name) { const w = tw[name]; if (!w) return null; return K.lerp(w.from, w.to, K.ease(K.clamp((clock - w.t0) / w.dur, 0, 1))); }
+  const still = () => REDUCE || testing();
+  function tween(name, from, to, dur, delay) { if (still()) return; tw[name] = { from, to, t0: clock + (delay || 0), dur }; anim.play(); }
+  function runFrom(i, from, to, dur, delay) {
+    if (still()) { S[i].t = to; return; }
+    S[i].t = from; runStep = i;
+    tw.run = { from, to, t0: clock + (delay || 0), dur };
+    anim.play();
+  }
+  function stopAll() { tw = {}; if (anim.playing()) anim.pause(); }
+  function takeOver(i) { stopAll(); S[i].touched = true; }
+
+  // ---------- the picture ----------
+  const el = (id) => document.getElementById(id);
+  const scene = el('scene'), art = el('art');
+  function drawBreaker(G, st, b, lv) {
+    const g = G.xs;
+    rect(g, 92, 22, 156, 70, 'house', 6);
+    PLX.forEach((cx) => path(g, 'M' + r2(cx - 2.5) + ' 30H' + r2(cx + 2.5) + 'V84L' + r2(cx) + ' 77L' + r2(cx - 2.5) + ' 84Z', 'plate'));
+    line(g, RUN_L[0][0], RUN_L[0][1], RUN_L[1][0], RUN_L[1][1], 'runner');
+    line(g, RUN_R[0][0], RUN_R[0][1], RUN_R[1][0], RUN_R[1][1], 'runner');
+    line(g, 22, 136, 126, 136, 'stub');
+    line(g, PIV[0], PIV[1], 318, PIV[1], 'stub');
+    rect(g, 126, 126, 22, 20, 'cont', 3);
+    const sw = tv('swing'), open = sw != null ? sw : b.part != null ? 1 : 0, tp = tipAt(open);
+    line(g, PIV[0], PIV[1], tp[0], tp[1], 'arm');
+    circle(g, tp[0], tp[1], 7, 'cont');
+    circle(g, PIV[0], PIV[1], 4, 'piv');
+    let hc = null;
+    if (b.state === 'contacts' || b.state === 'plates') {
+      const cl = tv('climb'), u = adrag ? adrag.u : cl != null ? cl : b.state === 'plates' ? 1 : 0;
+      const bad = b.state === 'contacts' && b.rs.length > 0, k = K.clamp((u - 0.8) / 0.2, 0, 1), pts = arcPts(u, open);
+      if (k < 1) { const ga = add(G.arc, 'g'); path(ga, dOf(pts), 'glow'); path(ga, dOf(pts), 'arc' + (bad ? ' bad' : '')); K.fade(ga, 1 - k, 0); }
+      if (k > 0) {
+        const gl = add(G.arc, 'g');
+        loopSpans().forEach((s) => { const d = 'M' + r2(s[0]) + ' ' + AY + 'C' + r2(s[0]) + ' ' + (AY - 11) + ' ' + r2(s[1]) + ' ' + (AY - 11) + ' ' + r2(s[1]) + ' ' + AY; path(gl, d, 'glow'); path(gl, d, 'arc'); });
+        K.fade(gl, k, 0);
+      }
+      hc = pts[6];
+      if (lv) circle(G.arc, hc[0], hc[1], 17, 'handle');
+    }
+    const T = G.txt;
+    text(T, 254, 46, 'splitter', 'lab', 'start'); text(T, 254, 61, 'plates', 'lab', 'start');
+    text(T, 96, 112, 'arc runners', 'lab', 'end'); line(T, 99, 108, 122, 103, 'ldr');
+    text(T, 74, 158, 'fixed contact', 'lab');
+    text(T, 204, 150, 'moving contact', 'lab', 'start');
+    const said = b.state === 'contacts' ? (b.rs.length ? 'struck again' : 'arc') : b.state === 'plates' ? SERIES + ' short arcs' : b.state === 'out' ? 'arc out' : '';
+    if (said) text(T, 168, 96, said, b.state === 'contacts' && b.rs.length ? 'labw' : 'lab');
+    return hc;
+  }
+  const NECK = [114, 152, 190, 228];
+  function drawFuse(G, st, a) {
+    const g = G.xs;
+    line(g, 20, 96, 52, 96, 'stub'); line(g, 288, 96, 320, 96, 'stub');
+    rect(g, 76, 72, 188, 48, 'body', 6);
+    rect(g, 52, 66, 24, 60, 'cap', 4); rect(g, 264, 66, 24, 60, 'cap', 4);
+    const melted = a.state !== 'intact', gap = melted ? 5 : 3;
+    const edges = [76].concat(...NECK.map((n) => [n - gap, n + gap]), [264]);
+    for (let k = 0; k < edges.length; k += 2) rect(g, edges[k], 90, edges[k + 1] - edges[k], 12, 'el', 1);
+    if (!melted) NECK.forEach((n) => rect(g, n - 3, 94.5, 6, 3, 'el'));
+    else if (a.state === 'arcing') NECK.forEach((n) => { const d = 'M' + (n - 5) + ' 96L' + (n - 2.5) + ' 92L' + n + ' 99L' + (n + 2.5) + ' 92L' + (n + 5) + ' 96'; path(G.arc, d, 'glow'); path(G.arc, d, 'arc'); });
+    text(G.txt, 170, 56, fx(RATING, 0) + ' A fuse', 'labi');
+    text(G.txt, 170, 146, 'fuse element', 'lab'); line(G.txt, 170, 134, 170, 104, 'ldr');
+    if (melted) text(G.txt, 170, 164, a.state === 'arcing' ? 'element melted, arcing' : 'element melted', 'lab');
+  }
+  function plotFor(st) {
+    const ka = st.mode === 'fuse' ? st.ka : KA0, ymax = ipk(ka) * 1.12;
+    return { ka, xOf: (t) => PX0 + t / WIN * (PX1 - PX0), yOf: (v) => PYM - v / ymax * PH };
+  }
+  function drawPlot(G, st, lv, labs, avoid) {
+    const P = plotFor(st), g = G.plot, x = st.t, ka = P.ka;
+    avoid.push(line(g, PX0, PY0, PX0, PY1, 'ax'), line(g, PX0, PYM, PX1, PYM, 'zl'));
+    text(g, 8, PY0 - 4, 'kA', 'tk', 'start');
+    [ipk(ka), 0, -ipk(ka)].forEach((v) => { line(g, PX0 - 4, P.yOf(v), PX0, P.yOf(v), 'ax'); text(g, PX0 - 7, P.yOf(v) + 4.5, v === 0 ? '0' : fx(v, 1), 'tk', 'end'); });
+    for (let t = 0; t <= 30; t += 5) { line(g, P.xOf(t), PYM - 3, P.xOf(t), PYM + 3, 'ax'); text(g, P.xOf(t), TLY, String(t), 'tk'); }
+    text(g, PX1, TLY, 'ms', 'tk', 'end');
+    avoid.push(path(g, dOf(times(WIN).map((t) => [P.xOf(t), P.yOf(pros(ka, t))])), 'pros'));
+    if (st.mode === 'brk') {
+      const b = brk(st, x);
+      ZEROS.forEach((z) => circle(g, P.xOf(z), PYM, 3.5, 'zero'));
+      if (b.part != null) avoid.push(line(g, P.xOf(b.part), PY0, P.xOf(b.part), PY1, 'ev'));
+      if (x > 0.05) avoid.push(path(g, dOf(times(x, [b.part, b.tc].concat(ZEROS)).map((t) => [P.xOf(t), P.yOf(iBrk(b, t))])), 'cur'));
+      redOf(b).forEach((r) => { if (r[1] - r[0] > 0.01) avoid.push(path(g, dOf(times(r[1], [r[0]]).filter((t) => t >= r[0] - 1e-9).map((t) => [P.xOf(t), P.yOf(iBrk(b, t))])), 'cur bad')); });
+    } else {
+      const f = fuse(ka);
+      if (f.tm != null && x >= f.tm - EPS) avoid.push(line(g, P.xOf(f.tm), PY0, P.xOf(f.tm), PY1, 'ev'));
+      if (x > 0.05) avoid.push(path(g, dOf(times(x, [f.tm, f.tm != null ? f.tm + TAU : null, f.tcl]).map((t) => [P.xOf(t), P.yOf(iFuse(f, t))])), 'cur'));
+      if (f.lim && x >= f.tm - EPS) avoid.push(circle(G.top, P.xOf(f.tm), P.yOf(f.im), 4, 'dot'));
+    }
+    // the time now: a cursor through the plot and the strip
+    const cx = P.xOf(x);
+    avoid.push(line(G.top, cx, PY0 - 6, cx, PY1, 'curs'));
+    line(G.top, cx, 356, cx, SB, 'curs');
+    if (lv) circle(G.top, cx, PY0 - 8, 6, 'cgrip');
+  }
+  function drawStrip(G, st) {
+    const P = plotFor(st), g = G.strip, x = st.t;
+    if (st.mode === 'brk') {
+      text(g, PX1, SLY, 'arc voltage, a sketch', 'lab', 'end');
+      line(g, PX0, SYM, PX1, SYM, 'ax');
+      const b = brk(st, x), end = b.tc != null ? Math.min(b.tc, x) : x;
+      if (b.part != null && end - b.part > 0.02) {
+        const bp = [b.part, end].concat(st.ev.map((e) => e.t), ZEROS).filter((t) => t >= b.part - EPS && t <= end + EPS)
+          .sort((p, q) => p - q).filter((t, k, s) => k === 0 || t - s[k - 1] > 1e-6);
+        const pts = [];
+        for (let k = 1; k < bp.length; k++) { const a = bp[k - 1], c = Math.min(bp[k], end), v = vArc(st, b, (a + c) / 2); pts.push([P.xOf(a), SYM - v], [P.xOf(c), SYM - v]); }
+        if (pts.length) path(g, dOf(pts), 'vs');
+      }
+    } else {
+      text(g, PX1, SLY, 'current squared: its area is I²t', 'lab', 'end');
+      const ka = st.ka, f = fuse(ka), I2 = Math.pow(ipk(ka) * 1000, 2), ys = (v) => SB - v / I2 * SH;
+      const base = 'L' + r2(PX0) + ' ' + SB + 'Z';
+      path(g, dOf(times(HALF).map((t) => [P.xOf(t), ys(Math.pow(pros(ka, t) * 1000, 2))])) + 'L' + r2(P.xOf(HALF)) + ' ' + SB + base, 'pa');
+      const end = f.tcl != null ? Math.min(x, f.tcl) : x;
+      if (end > 0.02) path(g, dOf(times(end, [f.tm, f.tm != null ? f.tm + TAU : null]).map((t) => [P.xOf(t), ys(Math.pow(iFuse(f, t) * 1000, 2))])) + 'L' + r2(P.xOf(end)) + ' ' + SB + base, 'la');
+      line(g, PX0, SB, PX1, SB, 'ax');
+    }
+  }
+  function drawKey(G, st, b) {
+    const g = G.key, y1 = KY, y2 = KY + 22, y3 = KY + 44;
+    line(g, 8, y1 - 4.5, 32, y1 - 4.5, 'pros'); text(g, 38, y1, 'prospective current', 'ky', 'start');
+    line(g, 176, y1 - 4.5, 200, y1 - 4.5, 'cur'); text(g, 206, y1, 'current that flows', 'ky', 'start');
+    if (st.mode === 'brk') {
+      circle(g, 20, y2 - 4.5, 3.5, 'zero'); text(g, 38, y2, 'current zero', 'ky', 'start');
+      if (b && b.part != null) { line(g, 176, y2 - 4.5, 200, y2 - 4.5, 'ev'); text(g, 206, y2, 'contacts part', 'ky', 'start'); }
+      if (b && b.rs.length) { line(g, 8, y3 - 4.5, 32, y3 - 4.5, 'cur bad'); text(g, 38, y3, 'after a restrike', 'ky', 'start'); }
+    } else {
+      rect(g, 8, y2 - 11, 24, 12, 'pa', 2); text(g, 38, y2, 'prospective I²t', 'ky', 'start');
+      rect(g, 176, y2 - 11, 24, 12, 'la', 2); text(g, 206, y2, 'let-through I²t', 'ky', 'start');
+      const f = fuse(st.ka);
+      if (f.tm != null && st.t >= f.tm - EPS) {
+        line(g, 8, y3 - 4.5, 32, y3 - 4.5, 'ev'); text(g, 38, y3, 'element melts', 'ky', 'start');
+        if (f.lim) { circle(g, 188, y3 - 4.5, 4, 'dot'); text(g, 206, y3, 'cut-off', 'ky', 'start'); }
+      }
+    }
+  }
+  function altFor(st) {
+    if (st.mode === 'brk') {
+      const b = brk(st, st.t);
+      const s = { closed: 'The contacts are closed.', contacts: b.rs.length ? 'The contacts are apart, and the arc has struck again between them.' : 'The contacts are apart, and an arc burns between them.',
+        plates: 'The arc is split into ' + SERIES + ' short arcs in the plates.', out: 'The arc is out, and the gap has recovered.' }[b.state];
+      return 'An air breaker’s fixed and moving contacts under two arc runners and ' + PLATES + ' splitter plates, above a plot of two cycles of the fault current and a sketch of the arc voltage. ' + s;
+    }
+    const a = fuseAt(st.ka, st.t);
+    const s = a.state === 'intact' ? 'The element is intact.' : a.f.lim ? 'The element melted before the first peak, and the current is forced down.' : 'The element melted after the first peak, and the current runs on to a current zero.';
+    return 'A ' + RATING + ' A fuse above a plot of two cycles of a ' + fx(st.ka, 1) + ' kA fault, and of the current squared. ' + s;
+  }
+  function paint() {
+    const i = at(), st = S[i], lv = live(i);
+    art.textContent = '';
+    const G = {};
+    ['xs', 'arc', 'txt', 'plot', 'strip', 'top', 'key', 'lab'].forEach((n) => { G[n] = add(art, 'g'); });
+    let hc = null, b = null;
+    if (st.mode === 'brk') { b = brk(st, st.t); hc = drawBreaker(G, st, b, lv); } else drawFuse(G, st, fuseAt(st.ka, st.t));
+    const labs = [], avoid = [];
+    drawPlot(G, st, lv, labs, avoid);
+    drawStrip(G, st);
+    drawKey(G, st, b);
+    placeOverlays(hc, lv, st);
+    scene.setAttribute('aria-label', altFor(st));
+  }
+  const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+  function placeOverlays(hc, lv, st) {
+    const tg = el('tgrip'), ag = el('agrip');
+    tg.hidden = !lv; tg.tabIndex = lv ? 0 : -1;
+    if (lv) {
+      tg.style.left = pct(PX0 - 12, 340); tg.style.width = pct(PX1 - PX0 + 24, 340);
+      tg.style.top = pct(PY0 - 20, VB_H); tg.style.height = pct(SB + 4 - (PY0 - 20), VB_H);
+      tg.setAttribute('aria-valuemin', '0'); tg.setAttribute('aria-valuemax', fx(WIN, 1));
+      tg.setAttribute('aria-valuenow', fx(st.t, 1)); tg.setAttribute('aria-valuetext', 'time ' + fx(st.t, 1) + ' ms');
+    }
+    const aOn = lv && st.mode === 'brk' && hc != null;
+    ag.hidden = !aOn; ag.tabIndex = aOn ? 0 : -1;
+    if (aOn) { ag.style.left = pct(hc[0] - 24, 340); ag.style.top = pct(hc[1] - 24, VB_H); ag.style.width = pct(48, 340); ag.style.height = pct(48, VB_H); }
+  }
+
+  // ---------- words: the .say line ----------
+  function sayFor(i) {
+    const d = STEPS[i], st = S[i];
+    if (!d.show && st.res !== 'right') return '';
+    if (st.mode === 'brk') {
+      const b = brk(st, st.t);
+      if (b.state === 'closed') return st.t < 0.05 ? 'The contacts are closed, and the fault is just starting to drive current through them.' : 'The contacts are closed, so the fault current flows straight through them.';
+      if (b.state === 'out') return 'The arc was cooled in the plates, so at the current zero the gap stopped conducting, and the current stays at zero.';
+      if (b.state === 'contacts') return b.rs.length ? 'The gap was still hot at the current zero, so the returning voltage struck the arc again, and the current runs on.' : 'The contacts are apart, but the arc between them carries the whole current on.';
+      return 'In the plates the arc is split into short arcs and cooled, and its voltage has stepped up, but it carries the current on until the next current zero.';
+    }
+    const a = fuseAt(st.ka, st.t);
+    if (a.state === 'intact') return st.t < 0.05 ? 'The fault is just starting, and the dashed wave shows the current it would drive.' : 'The fault current is flowing, and the element heats as its I²t builds.';
+    if (a.state === 'arcing') return a.f.lim ? 'The element has melted, and the fuse’s own arc forces the current down before the first peak.' : 'The element melted after the first peak, so its arc carries the current on to the next current zero.';
+    return a.f.lim ? 'The fuse cut the current before its first peak, so it let through a small part of the prospective I²t.' : 'This fault is below the fuse’s threshold, so the element melted after the first peak and the fuse cleared at a current zero.';
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => idx(stepper.get());
+  function act(fn) {
+    const i = at();
+    if (finished || !live(i)) return;
+    takeOver(i); fn(i); syncSliders(i); K.reveal(); K.refresh();
+  }
+  const modeB = K.button({ label: 'Breaker', secondary: true, into: '#modeRow', press: () => act((i) => { S[i].mode = 'brk'; }) });
+  const modeF = K.button({ label: 'Fuse', secondary: true, into: '#modeRow', press: () => act((i) => { S[i].mode = 'fuse'; runFrom(i, 0, WIN, DUR.fuse, 0.2); }) });
+  const partBtn = K.button({ label: 'Part the contacts', secondary: true, into: '#actRow', press: () => act((i) => {
+    const st = S[i];
+    if (st.mode !== 'brk' || st.part != null || st.t >= WIN - EPS) return;
+    st.part = st.t; st.ev = [];
+    tween('swing', 0, 1, DUR.swing);
+    runFrom(i, st.t, Math.min(WIN, st.t + 4), DUR.run, DUR.delay);   // time runs on, and the current with it
+  }) });
+  const platesBtn = K.button({ label: 'Arc in the plates', secondary: true, into: '#actRow', press: () => act((i) => setArc(i, !posAt(S[i], S[i].t), null)) });
+  // Moves the arc at the time now (and forgets any later moves); the drawing climbs or drops to it.
+  function setArc(i, p, fromU) {
+    const st = S[i], b = brk(st, st.t);
+    if (b.state !== 'contacts' && b.state !== 'plates') return;
+    const cur = b.state === 'plates';
+    if (cur === p) { if (fromU != null) tween('climb', fromU, p ? 1 : 0, 0.25); return; }
+    st.ev = st.ev.filter((e) => e.t < st.t - 1e-9);
+    st.ev.push({ t: st.t, p });
+    tween('climb', fromU != null ? fromU : cur ? 1 : 0, p ? 1 : 0, DUR.climb);
+  }
+  const ctlT = K.control({ id: 't', label: 'Time', min: 0, max: WIN, step: 0.1, value: 0, fmt: (v) => fx(v, 1) + ' ms', snap: ZEROS.slice(), into: '#tSlot' });
+  const ctlKa = K.control({ id: 'ka', label: 'Fault size', min: 1, max: 20, step: 0.5, value: KA0, fmt: (v) => fx(v, 1) + ' kA', into: '#kaSlot' });
+  const shown = { t: ctlT.get(), ka: ctlKa.get() };
+  // The sliders set to what the picture shows (quietly: this is not Dan moving them).
+  function syncSliders(i) {
+    const st = S[i];
+    if (Math.abs(ctlT.get() - st.t) > 1e-6) ctlT.set(st.t, true);
+    shown.t = ctlT.get();
+    if (Math.abs(ctlKa.get() - st.ka) > 1e-6) ctlKa.set(st.ka, true);
+    shown.ka = ctlKa.get();
+  }
+  // Dragging time back undoes what came after: a later parting and later moves of the arc.
+  function setTime(st, v) {
+    v = v >= WIN - 0.04 ? WIN : K.clamp(v, 0, WIN);
+    st.t = v;
+    if (st.part != null && st.part > v + EPS) { st.part = null; st.ev = []; }
+    st.ev = st.ev.filter((e) => e.t <= v + EPS);
+  }
+  const roText = (k) => { const i = at(); return hidden(i, k) ? '?' : values(S[i])[k]; };
+  const RO = {
+    now: K.readout({ id: 'now', label: 'Current now', fmt: () => roText('now'), into: '#outsB' }),
+    arc: K.readout({ id: 'arc', label: 'Arc', fmt: () => roText('arc'), into: '#outsB' }),
+    gap: K.readout({ id: 'gap', label: 'Gap', fmt: () => roText('gap'), into: '#outsB' }),
+    clr: K.readout({ id: 'clr', label: 'Cleared at', fmt: () => roText('clr'), into: '#outsB' }),
+    peak: K.readout({ id: 'peak', label: 'Peak let-through', fmt: () => roText('peak'), into: '#outsF' }),
+    lt: K.readout({ id: 'lt', label: 'Let-through I²t', fmt: () => roText('lt'), into: '#outsF' }),
+    pros: K.readout({ id: 'pros', label: 'Prospective I²t, half cycle', fmt: () => roText('pros'), into: '#outsF' }),
+    lim: K.readout({ id: 'lim', label: 'Limiting', fmt: () => roText('lim'), into: '#outsF' }),
+  };
+
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The motion after a right answer: time runs on, where the puzzle says.
+  function afterRight(i) {
+    const d = STEPS[i];
+    if (d.runTo != null) { stopAll(); runFrom(i, S[i].t, d.runTo, d.fx || 1.5, 0.2); syncSliders(i); }
+  }
+  // The typed answers: Check grades what is typed; two wrong tries show the working.
+  const ANS = {}, BOX = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));
+    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: BOX[i], onCheck: (r) => {
+      const st = S[i];
+      if (st.res === 'right') return;
+      if (r.state === 'right') { st.res = 'right'; st.fbText = 'That’s it.'; afterRight(i); }
+      else if (r.state === 'wrong') {
+        st.tries += 1;
+        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); afterRight(i); }
+        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }
+      } else { st.res = null; st.fbText = ''; }
+      K.refresh();
+    } });
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || st.res === 'right') return;
+    if (d.kind === 'typed') { ANS[i].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    if (st.pick === d.want) { st.res = 'right'; afterRight(i); } else st.res = 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const i = at();
+    if (finished || STEPS[i].show) return;
+    S[i].why = !S[i].why;
+  } });
+  const replayBtn = K.button({ label: 'Start this screen again', secondary: true, into: '#tools', press: () => {
+    const i = at();
+    if (!live(i)) return;
+    stopAll(); adrag = null; S[i] = fresh(i); entry(i); syncSliders(i);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    stopAll(); finished = true;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    stopAll(); S = STEPS.map((d, i) => fresh(i));
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    finished = false; lastStep = -1; stepper.set(0, true);
+  } });
+  // A screen's opening motion: the fuse screen runs its fault through once.
+  function entry(i) { if (STEPS[i].demo === 'run') runFrom(i, 0, WIN, DUR.fuse, 0.4); }
+  // The read-through's still of each step: the state its sentence ends on.
+  STEPS.forEach((d, i) => {
+    if (d.show) d.still = () => { stopAll(); adrag = null; S[i] = fresh(i); d.end(S[i]); S[i].touched = true; syncSliders(i); K.refresh(); };
+  });
+  [I.flow, I.stop, I.below].forEach((i) => {
+    const d = STEPS[i];
+    d.still = () => { stopAll(); const st = S[i]; st.res = 'right'; if (d.kind === 'pick') st.pick = d.want; if (d.runTo != null) st.t = d.runTo; syncSliders(i); K.refresh(); };
+  });
+
+  // One animation plays the contacts' swing, the arc's climb and time running on; with reduced
+  // motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) { tw = {}; return false; }
+    clock += dt;
+    const i = at(), running = !!tw.run && runStep === i;
+    if (running) S[i].t = tv('run');
+    Object.keys(tw).forEach((k) => { if (clock - tw[k].t0 >= tw[k].dur) delete tw[k]; });
+    if (running) { syncSliders(i); K.refresh(); } else paint();
+    return Object.keys(tw).length > 0;
+  } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || anim.playing() || !Object.keys(tw).length) return;
+    if (tw.run && runStep === at()) S[runStep].t = tw.run.to;
+    tw = {}; syncSliders(at()); K.refresh();
+  });
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  }
+
+  // ---------- dragging the arc, and dragging time across the plot ----------
+  const ag = el('agrip'), tg = el('tgrip');
+  function svgPt(e) {
+    const m = scene.getScreenCTM && scene.getScreenCTM();
+    if (!m) return null;
+    const p = scene.createSVGPoint();
+    p.x = e.clientX; p.y = e.clientY;
+    const q = p.matrixTransform(m.inverse());
+    return [q.x, q.y];
+  }
+  ag.addEventListener('pointerdown', (e) => {
+    const i = at();
+    if (!live(i) || S[i].mode !== 'brk') return;
+    const b = brk(S[i], S[i].t);
+    if (b.state !== 'contacts' && b.state !== 'plates') return;
+    e.preventDefault();
+    takeOver(i);
+    const u0 = b.state === 'plates' ? 1 : 0;
+    adrag = { id: e.pointerId, u: u0, u0, moved: false };
+    try { ag.setPointerCapture(e.pointerId); } catch (er) { /* the drag still follows while the pointer stays on the handle */ }
+    K.reveal();
+    paint();
+  });
+  ag.addEventListener('pointermove', (e) => {
+    if (!adrag || e.pointerId !== adrag.id) return;
+    const q = svgPt(e);
+    if (!q) return;
+    adrag.u = K.clamp((HY0 - q[1]) / (HY0 - HY1), 0, 1);
+    if (Math.abs(adrag.u - adrag.u0) > 0.08) adrag.moved = true;
+    paint();
+  });
+  function endArc(e, cancel) {
+    if (!adrag || e.pointerId !== adrag.id) return;
+    const a = adrag, i = at();
+    adrag = null;
+    const target = cancel ? a.u0 > 0.5 : a.moved ? a.u > 0.5 : a.u0 < 0.5;   // a tap moves it across
+    if (live(i)) setArc(i, target, a.u);
+    K.refresh();
+  }
+  ag.addEventListener('pointerup', (e) => endArc(e, false));
+  ag.addEventListener('pointercancel', (e) => endArc(e, true));
+  ag.addEventListener('keydown', (e) => {
+    const k = e.key;
+    if (k !== 'Enter' && k !== ' ' && k !== 'ArrowUp' && k !== 'ArrowDown') return;
+    e.preventDefault();
+    act((i) => setArc(i, k === 'ArrowUp' ? true : k === 'ArrowDown' ? false : !posAt(S[i], S[i].t), null));
+  });
+  function tFromX(clientX) {
+    const r = scene.getBoundingClientRect();
+    if (!r.width) return null;
+    return K.clamp(((clientX - r.left) / r.width * 340 - PX0) / (PX1 - PX0) * WIN, 0, WIN);
+  }
+  function setT(v) { if (v == null || !isFinite(v)) return; const i = at(); if (!live(i)) return; if (tw.run) stopAll(); ctlT.drag(v); K.reveal(); }
+  let tdrag = null;
+  tg.addEventListener('pointerdown', (e) => {
+    if (!live(at())) return;
+    tdrag = { id: e.pointerId, slid: false };
+    try { tg.setPointerCapture(e.pointerId); } catch (er) { /* moves still arrive while over the plot */ }
+    if (e.pointerType === 'mouse') { e.preventDefault(); tdrag.slid = true; setT(tFromX(e.clientX)); }
+  });
+  tg.addEventListener('pointermove', (e) => { if (!tdrag || tdrag.id !== e.pointerId) return; tdrag.slid = true; setT(tFromX(e.clientX)); });
+  tg.addEventListener('pointerup', (e) => { if (tdrag && tdrag.id === e.pointerId && !tdrag.slid) setT(tFromX(e.clientX)); tdrag = null; });
+  tg.addEventListener('pointercancel', () => { tdrag = null; });
+  tg.addEventListener('lostpointercapture', () => { tdrag = null; });
+  tg.addEventListener('keydown', (e) => {
+    const by = { ArrowRight: 0.5, ArrowUp: 0.5, ArrowLeft: -0.5, ArrowDown: -0.5 }[e.key];
+    if (by == null || !live(at())) return;
+    e.preventDefault();
+    setT(K.clamp(S[at()].t + by, 0, WIN));
+  });
+
+  // ---------- the page ----------
+  K.model((p) => {
+    const i = idx(p.step), v = values(S[i]), o = {};
+    KEYS.forEach((k) => { o[k] = hidden(i, k) ? '?' : v[k]; });
+    return o;
+  });
+  el('finish').textContent = FINISH;
+  let reentry = false;
+  K.update((p) => {
+    const i = idx(p.step), d = STEPS[i];
+    let changed = false;
+    if (i !== lastStep) {
+      lastStep = i; stopAll(); adrag = null; enter('stepbox');
+      if (d.show) { S[i] = fresh(i); entry(i); }
+      else if (S[i].res === 'right' && d.runTo != null) S[i].t = d.runTo;
+      syncSliders(i); changed = true;
+    } else if (live(i)) {
+      // Dan moved a slider: the state follows it, and any running motion stops where it is.
+      if (Math.abs(p.t - shown.t) > 1e-9) { shown.t = p.t; if (tw.run) stopAll(); setTime(S[i], p.t); S[i].touched = true; changed = true; }
+      if (Math.abs(p.ka - shown.ka) > 1e-9) { shown.ka = p.ka; if (S[i].mode === 'fuse') { S[i].ka = p.ka; changed = true; } }
+    } else { shown.t = p.t; shown.ka = p.ka; }
+    if (changed && !reentry) { reentry = true; try { K.refresh(); } finally { reentry = false; } return; }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+
+    const st = S[i], right = st.res === 'right', lv = live(i), brkMode = st.mode === 'brk', b = brk(st, st.t);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    task.textContent = clean(d.show ? d.text : d.task);
+
+    el('ctl').hidden = !lv;
+    el('modeRow').hidden = !lv || i < I.fuse;
+    el('actRow').hidden = !lv || !brkMode;
+    ctlT.el.hidden = !lv;
+    ctlKa.el.hidden = !lv || brkMode;
+    modeB.el.setAttribute('aria-pressed', brkMode ? 'true' : 'false');
+    modeF.el.setAttribute('aria-pressed', brkMode ? 'false' : 'true');
+    partBtn.el.disabled = !lv || !brkMode || b.part != null || st.t >= WIN - EPS;
+    const arcOn = b.state === 'contacts' || b.state === 'plates';
+    platesBtn.el.disabled = !lv || !brkMode || !arcOn;
+    platesBtn.el.setAttribute('aria-pressed', brkMode && b.state === 'plates' ? 'true' : 'false');
+
+    el('outsB').hidden = !brkMode;
+    el('outsF').hidden = brkMode;
+    RO.gap.el.classList.toggle('bad', brkMode && roText('gap') === 'Restruck');
+    const say = sayFor(i);
+    el('say').hidden = !say;
+    el('say').textContent = say;
+
+    replayBtn.el.hidden = !lv;
+    el('tools').hidden = !lv;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((x, k) => {
+      x.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      x.el.textContent = '';
+      x.el.appendChild(K.el('span', { class: 'opt' }, opts[k]));   // one flex item, so the words wrap as one line of text
+      x.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    Object.keys(BOX).forEach((k) => { BOX[k].hidden = +k !== i; });
+    el('ansbox').hidden = d.kind !== 'typed';
+
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    let f = '';
+    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? (d.rightFb || 'That’s it.') : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';
+    fb.className = 'fb' + (right && !st.shown ? ' right' : '');
+    fb.textContent = f;
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    why.textContent = d.show ? '' : d.why;
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+    paint();
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const near = (a, b, tol) => K.near(a, b, tol == null ? 1e-9 : tol);
+  K.check('The arc is transferred to splitter plates to form a number of short series arcs: ' + PLATES + ' plates between the runners split it into ' + SERIES + ', and the arc voltage step is drawn ' + SERIES + ' times as tall', () =>
+    SERIES === 7 && loopSpans().length === 7 && loopSpans().every((s) => s[1] - s[0] > 8) && PLX.every((x, k) => x > LTX && x < RTX && (k === 0 || x > PLX[k - 1])) &&
+    near(stepOf(true) / stepOf(false), 7), { source: URL1 });
+  K.check('AC breakers interrupt short-circuit currents at current zero, because at that instant the input power from the system is zero: with the arc in the plates from 2 ms, this breaker clears at the first current zero, ' + T_HALF + ' ms in, where the current is zero', () => {
+    const b = brk(mk({ part: PART, ev: [{ t: PART, p: true }] }), WIN);
+    return near(b.tc, HALF) && b.rs.length === 0 && Math.abs(pros(KA0, b.tc)) < 1e-9 && fx(b.tc, 1) === '8.3';
+  }, { source: URL2 });
+  K.check('In AC arcs, as the current becomes zero the arc vanishes and is prevented from restriking: once the cooled gap recovers, the current stays at zero through every later zero, and the gap reads Recovered', () => {
+    const st = mk({ part: PART, ev: [{ t: PART, p: true }] }), b = brk(st, WIN);
+    return times(WIN).filter((t) => t >= b.tc).every((t) => iBrk(b, t) === 0) && gapWord(b) === 'Recovered' && b.state === 'out' && iBrk(b, b.tc - 0.5) !== 0;
+  }, { source: URL6 });
+  K.check('Held on the contacts past the first zero, the arc strikes again: moved into the plates at 10 ms, it runs a further half cycle, drawn red from ' + T_HALF + ' to ' + T_CYC + ' ms, and clears at ' + T_CYC + ' ms; at 12 ms the gap reads Restruck, at 6 ms Arcing', () => {
+    const st = mk({ part: PART, ev: [{ t: 10, p: true }] }), b = brk(st, 20), r = redOf(b);
+    return b.rs.length === 1 && near(b.rs[0], HALF) && near(b.tc, 2 * HALF) && r.length === 1 && near(r[0][0], HALF) && near(r[0][1], 2 * HALF) &&
+      gapWord(brk(st, 12)) === 'Restruck' && gapWord(brk(st, 6)) === 'Arcing' && gapWord(brk(st, 1)) === 'Closed';
+  });
+  K.check('Current-limiting fuses isolate a faulted circuit before the fault current can reach its maximum: at 10 kA this fuse brings the current to zero at ' + fx(F10.tcl, 1) + ' ms, before the prospective peak at ' + fx(HALF / 2, 1) + ' ms, after a cut-off of ' + T_CUT + ' kA, below the ' + T_PK + ' kA peak', () =>
+    F10.lim && F10.tcl < HALF / 2 && iFuse(F10, HALF / 2) === 0 && F10.im < ipk(KA0) && near(peakUpTo(F10, WIN), F10.im), { source: URL3 });
+  K.check('I²t is the rms current squared times the time: a steady 10 kA for 0.01 s gives 1 000 000 A²s, and the first half cycle of a 10 kA rms fault, 10 000² × 1/120 s, gives ' + T_PR + ' A²s', () =>
+    near(10000 * 10000 * 0.01, 1e6, 1e-6) && near(cumI2t(KA0, HALF), 1e8 * HALF / 1000, 1e-3) && near(F10.pros1, 1e8 / 120, 1e-6) && T_PR === '833 000', { source: URL3 });
+  K.check('A fuse’s threshold current, the lowest at which it limits, is usually about 20 to 30 times its rating: this ' + RATING + ' A fuse limits from ' + T_THR + ' kA, ' + THR_X + ' times its rating, and not at 2 kA or below', () => {
+    const ks = []; for (let v = 1; v <= 20 + 1e-9; v += 0.5) ks.push(Math.round(v * 2) / 2);
+    return THR_X >= 20 && THR_X <= 30 && near(THR, 2.5) && ks.every((v) => fuse(v).lim === (v >= THR - 1e-9));
+  }, { source: URL5 });
+  K.check('Worked by hand: zeros come 1 ÷ 120 s = 8.3 ms apart (slips 16.7, 4.2 and 0.0083); parting 2 ms after a zero clears 8.3 − 2 = 6.3 ms later (slips 8.3, 2, 14.6 and 14.7); 10 000² × 0.01 = 1 000 000 A²s and 10 000² × 0.0025 = 250 000 A²s; at 10 kA the fuse cuts at 7.25 kA and lets through 52 300 of 833 000 A²s; a 1.5 kA fault melts it after the first peak and clears at ' + T_CYC + ' ms', () => {
+    const sl = (k) => STEPS[k].slips.map((s) => s.value).join();
+    const fv = values(mk(FUSE10)), f15 = fuse(1.5);
+    return T_HALF === '8.3' && T_CYC === '16.7' && fx(CYCLE / 4, 1) === '4.2' && STEPS[I.zz].answer === 8.3 && sl(I.zz) === '16.7,4.2,0.0083' &&
+      STEPS[I.stop].answer === 6.3 && sl(I.stop) === '8.3,2,14.6,14.7' && STEPS[I.i2t].answer === 1000000 && sl(I.i2t) === '100,1,100000' &&
+      near(10000 * 10000 * 0.0025, 250000, 1e-6) && STEPS[I.quarter].answer === 250000 && sl(I.quarter) === '1000000,62500,25' &&
+      T_PK === '14.1' && fv.peak === '7.25 kA' && fv.lt === '52' + NB + '300 A²s' && fv.pros === '833' + NB + '000 A²s' && fv.lim === 'Yes' &&
+      !f15.lim && f15.tm > HALF / 2 && near(f15.tcl, 2 * HALF) && !fuse(2).lim && near(fuse(2).tcl, HALF) &&
+      STEPS[I.zz].want === '8.3 ms' && STEPS[I.stop].want === '6.3 ms' && STEPS[I.i2t].want === '1 000 000 A²s' && STEPS[I.quarter].want === '250 000 A²s';
+  });
+  K.check('Before an answer nothing gives it away: every puzzle opens unanswered, Current now shows ? on screen 3, Cleared at on screen 7 and Limiting on screen 11, and screens 7 and 11 open before their current stops', () => {
+    const keep = S;
+    try {
+      S = STEPS.map((d, i) => fresh(i));
+      const o3 = K.at({ step: I.flow }), o7 = K.at({ step: I.stop }), o11 = K.at({ step: I.below });
+      return DO.every((i) => S[i].res === null && S[i].pick === null) && o3.now === '?' && o7.clr === '?' && o11.lim === '?' &&
+        brk(S[I.stop], S[I.stop].t).tc === null && fuseAt(S[I.below].ka, S[I.below].t).state === 'intact';
+    } finally { S = keep; }
+  });
+  K.check('Every motion settles within 4.5 s, and each move shows its answer within about 3 s: parting runs time on in ' + DUR.run + ' s, the switch to Fuse runs in ' + DUR.fuse + ' s, and the answers’ run-ons take 1.5 and 2.5 s', () =>
+    DUR.delay + DUR.run <= 3 && DUR.swing <= 1 && DUR.climb <= 1 && 0.4 + DUR.fuse <= 4.5 && STEPS.every((d) => d.fx == null || d.fx <= 3));
+
+  K.ready();
+</script>

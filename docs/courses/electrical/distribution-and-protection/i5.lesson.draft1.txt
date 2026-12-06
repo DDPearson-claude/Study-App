@@ -1,0 +1,595 @@
+{
+  "iid": "i5",
+  "title": "Discrimination: only the nearest device opens",
+  "format": "steps",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the gap between the feeder relay’s and the incomer’s curves shrinking towards the top of the range, when you drag the fault current up from overload to the section board’s maximum.",
+    "title": "Two curves and a fault",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Screen",
+        "min": 0,
+        "max": 13,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Fourteen small screens share one picture. Six show an idea and eight ask you to try it.\n\nThe picture. Lesson 4’s time-current chart: log-log axes, current along the bottom from 100 A to 100 kA, time up the side from 0.01 s to 1000 s, marked at each power of ten. Beside it, above it on a phone, a small single-line. An incomer feeds half A of the main board. A feeder breaker on half A feeds a section board. On the section board an MCCB feeds a pump. A red fault marker sits on the section board or on the pump circuit. A Fault on choice picks which, opening Section board.\n\nA vertical fault-current line crosses the chart. A round handle about 40 px across sits at its foot. It runs from 200 A up to 10 kA, the most this example section board can see. It snaps to 100, 120, 150, 200, 250, 300, 400, 500, 600 and 800 in each decade. Every device the fault current passes through is drawn, each with a small teal label. The MCCB shows only when the fault is on the pump circuit.\n\nThe devices. Every setting is an example. The feeder relay: standard inverse, starting at 500 A, TMS 0.15, a solid ink line. The incomer relay: standard inverse, starting at 1000 A, a dashed ink line. A TMS stepper sets the incomer, 0.05 to 0.30 in steps of 0.01, opening 0.22. Dragging the incomer’s curve up or down sets it too. Each relay follows lesson 4’s rule. PSM = I ÷ Is, then t = TMS × 0.14 ÷ (PSM^0.02 − 1). At or below its start current a relay never trips. Each curve is drawn from where it drops below 1000 s up to PSM 20.\n\nThe MCCB. An MCCB choice picks 160 A or 250 A, opening 160 A. Its curve is a band, a sketch of a thermal-magnetic breaker of rating In. Thermal part: the lower edge is t = 20 s × In² ÷ (I² − In²), and the top edge is twice that. Magnetic part: from 8 × In the lower edge drops to 0.01 s, and from 12 × In the top edge drops to 0.02 s.\n\nWho opens. Follow the fault line up. The first curve or band it meets opens. The nearest device to the fault is compared with the quickest device behind it. The gap is the one behind’s time minus the nearest device’s latest time. For a band, its latest time is its top edge. A positive gap: the nearest device opens, and only what it feeds goes dark, the pump or the section board. A negative gap: the device behind opens first, or may, and what it feeds goes dark too, up to all of half A. Its readout then says “Both may open” or names it. A Margin slider runs from 0.20 to 0.40 s in steps of 0.05, opening 0.30. A gap below the margin turns red, with the words “below margin”.\n\nThree readout tiles wrap on a phone, and no word ever splits. Opens first: a device name, or “Both may open”. Nearest device’s time, in s to two decimals. Gap to the next device, in s to two decimals, or “never trips” when the device behind does not trip at that current. Under them, each relay’s working with its numbers in, such as “Incomer: t = 0.22 × 0.14 ÷ (10^0.02 − 1) = 0.65 s”.\n\nFuse pair mode. A Mode switch picks Relays or Fuse pair, opening Relays. Fuse pair swaps the chart for two bars. The minor fuse, nearer the load, is 125 A. A Major fuse choice picks 160 A, 200 A or 250 A, opening 200 A. One bar is the minor fuse’s total I²t, the heat it lets through while it clears. The other is the major fuse’s pre-arcing I²t, the heat that starts its element melting. Both are in units of the minor fuse’s pre-arcing I²t. It is a sketch: pre-arcing I²t rises with the square of the rating, and total I²t is 2.5 times pre-arcing. Both are chosen so the picture agrees with the 160% rule. So the minor’s bar is 2.5, and the major’s is (rating ÷ 125)²: 1.64, 2.56 or 4.00. If the minor’s bar is taller, both fuses blow, drawn in red. Two readouts: Ratio of ratings, 1.28, 1.60 or 2.00; Discriminates, yes or no.\n\nScreen 1, try it, typed. Relays mode, the chart alone, no devices, no readouts. “On the current axis, the 100 A and 1000 A marks are one decade apart. What current sits exactly halfway between them? Give it to the nearest amp.” A field in A. Answer 316 A. Slips: 550, “That reads the axis as linear. On a log axis, equal steps are equal ratios.”; 500, “500 A sits about 70% of the way across.” Hint when wrong: “Halfway means the same ratio each side: 100 × r = x, and x × r = 1000.” Why: “Each half must be the same ratio. That ratio is √10 = 3.16. 100 × 3.16 = 316 A, and 316 × 3.16 = 1000 A.” Read: the question. Still: as above.\n\nScreen 2, show. Fault on the section board, at 2 kA, TMS 0.22. The words: “Discrimination is something you set. Every device between a fault and its source carries fault current at once. So each must wait a different time. The one nearest the fault must run out first. Here the feeder relay starts at 500 A and waits 0.75 s. The incomer relay starts at 1000 A and waits 2.21 s. Follow the fault line up the chart. The first curve it meets opens. Only the section board goes dark.” Read: “At 2 kA the fault line meets the feeder relay’s curve first, at 0.75 s. The incomer’s curve is higher, at 2.21 s. Only the section board goes dark.” Still: as above.\n\nScreen 3, try it. Screen 2’s picture, the fault at 1.5 kA, Opens first as ?. “A fault on the section board draws 1.5 kA. Which breaker opens, and what goes dark?” Three choices, in this order: “Both: they carry the same current, so half A goes dark”; “The feeder breaker: the section board goes dark”; “The incomer: it is the bigger breaker, so half A goes dark”. Right, the second. Hint for the first: “Both carry 1.5 kA. Look at which time runs out first.” Hint for the third: “Size does not decide it. Time does.” Why: “Both relays carry 1.5 kA. The feeder relay waits 0.95 s and the incomer 3.78 s. So the feeder breaker opens first, and the fault is gone before the incomer’s time runs out.” Read: the question. Still: as above.\n\nScreen 4, show. The Margin slider to try, the fault at 10 kA, TMS 0.22. The words: “At one current, the time between the nearest device’s curve and the next is the [[coordination time interval]]. Call it the gap. It must be at least a margin. The margin leaves room for the first breaker to open and for errors in the relays. A typical margin is 0.2 to 0.4 s.[^5] At 10 kA this pair has a gap of 0.31 s. A gap below the margin turns red.” Read: “At 10 kA the incomer waits 0.65 s and the feeder relay 0.34 s. The gap is 0.31 s, above a 0.30 s margin. With a 0.35 s margin it turns red.” Still: margin 0.35.\n\nScreen 5, try it. TMS 0.15, the fault at 10 kA, margin 0.30, Gap as ?. “The incomer is now at TMS 0.15. Its curve never crosses the feeder relay’s. At 10 kA it waits 0.11 s longer. With a 0.3 s margin, do they discriminate?” Three choices, in this order: “Yes: the curves never cross”; “No: 0.11 s is less than the margin”; “Yes: the incomer still waits longer”. Right, the second. Hint for the first and third: “Not crossing is not enough. The gap must cover the margin.” Why: “The feeder breaker takes time to open, and both relays have errors. A gap of 0.11 s may not cover them, so the incomer could trip too.” Read: the question. Still: as above.\n\nScreen 6, show. TMS 0.11, the fault handle to drag. The words: “Now grade the incomer at 2 kA. The feeder relay waits 0.75 s there. TMS 0.10 gives the incomer 1.00 s, a gap of only 0.26 s. So round up to 0.11, which waits 1.10 s. Now drag the fault up towards 10 kA. The gap shrinks as the current rises. Near 7 kA the curves cross. Above that the incomer opens first, and all of half A goes dark.” Read: “Graded at 2 kA with TMS 0.11, the gap is 0.36 s. At 10 kA the incomer’s curve sits below the feeder relay’s, so half A goes dark.” Still: TMS 0.11, the fault at 10 kA.\n\nScreen 7, try it, typed. TMS 0.11, the fault at 10 kA, readouts and working as ?. “The incomer starts at 1000 A, standard inverse, TMS 0.11. A 10 kA fault flows on the section board. How long does the incomer wait? Give it to two decimal places.” A field in s. Answer 0.33 s. Slips: 1.10, “That is its time at 2 kA. At 10 kA its PSM is 10.”; 0.25, “That uses the feeder relay’s PSM of 20. The incomer starts at 1000 A.”; 2.97, “That leaves out the TMS. Multiply by 0.11.” Hint when wrong: “PSM = 10 000 ÷ 1000. Then t = TMS × 0.14 ÷ (PSM^0.02 − 1).” Why: “PSM is 10, and 10^0.02 = 1.0471. So t = 0.11 × 0.14 ÷ 0.0471 = 0.33 s. The feeder relay waits 0.34 s, so the incomer trips first.” Read: the question. Still: as above.\n\nScreen 8, show. TMS 0.22, the fault at 10 kA, the TMS stepper to try. The words: “Why does the gap shrink at the top? The incomer’s curve has the feeder relay’s shape. It is slid right by its higher start current and up by its TMS. Low down, both curves are steep. There the slide right lifts the incomer’s time a long way. High up, both curves flatten. Only the TMS keeps them apart. So the gap is smallest at the maximum fault current. Grade there.” Read: “With TMS 0.22 the gap is 0.31 s at 10 kA and 1.46 s at 2 kA. Lower the TMS and the gap at 10 kA reaches the margin first.” Still: as above.\n\nScreen 9, try it, typed. TMS 0.11, the fault at 10 kA, readouts as ?. “Grade at 10 kA instead. The feeder relay waits 0.34 s. At TMS 1 the incomer would wait 2.97 s, and its time scales with TMS. What is the smallest TMS, to two decimal places, that leaves a gap of at least 0.3 s?” A field with no unit. Answer 0.22. Slips: 0.21, “Round up. TMS 0.21 leaves a gap of 0.28 s.”; 0.10, “That leaves out the feeder relay’s 0.34 s. The incomer must wait 0.64 s.”; 0.11, “That was graded at 2 kA. At 10 kA it trips first.” Hint when wrong: “Find the time the incomer needs, then divide by 2.97 s.” Why: “0.34 + 0.3 = 0.64 s. 0.64 ÷ 2.97 = 0.215, so round up to 0.22. It waits 0.65 s, a gap of 0.31 s.” Read: the question. Still: as above.\n\nScreen 10, show. Fuse pair mode, major 200 A, the Major fuse choice to try. The words: “Fuses grade by heat. Both fuses carry the same fault current for the same time. So the major fuse must not even start to melt while the minor one clears. The minor fuse’s total I²t must stay below the I²t that starts the major’s element melting. In practice the major fuse needs at least 160% of the minor’s rating.[^7] A ratio above two generally grades well.” Read: “With a 200 A major fuse over the 125 A minor, the major’s bar is 2.56 against the minor’s 2.5, so only the minor blows. With 160 A, its bar is 1.64, and both blow.” Still: major 160 A.\n\nScreen 11, try it, typed. Fuse pair mode, the readouts as ?. “A 125 A fuse protects a feeder. The fuse behind it must be at least 160% of it. What is the smallest rating that allows?” A field in A. Answer 200 A. Slips: 285, “That adds 160% on top. Take 160% of 125 A.”; 250, “That is the comfortable ratio of two. The minimum is lower.”; 78, “That divides by 1.6. The major fuse is the bigger one.” Hint when wrong: “Multiply 125 A by 1.6.” Why: “125 × 1.6 = 200 A. On the bars, 200 A gives 2.56 against the minor’s 2.5, just enough.” Read: the question. Still: as above.\n\nScreen 12, show. Fault on the pump circuit, the MCCB choice to try, the fault at 10 kA. The words: “Now the fault is on the pump circuit, past a 160 A MCCB. Its curve is a band, because a real breaker’s time falls within limits. A line would hide an overlap. Read the gap from the band’s top edge. This MCCB clears 10 kA within 0.02 s, a gap of 0.32 s. Now switch to a 250 A MCCB. Its band has a different shape from the relay’s curve. Low down, it rises into it.” Read: “The 160 A MCCB’s band stays below the feeder relay’s curve at every current. A 250 A MCCB’s band overlaps it near 1 kA, though the gap at 10 kA is still 0.32 s.” Still: MCCB 250 A, the fault at 1 kA.\n\nScreen 13, try it, the first of two mixed puzzles. Fault on the pump circuit, MCCB 250 A, the fault at 10 kA. “A 250 A MCCB replaces the 160 A one. At 10 kA the gap to the feeder relay is still 0.32 s. Does the pair discriminate at every current?” Three choices, in this order: “Yes: the top of the range is the worst case”; “No: near 1 kA the MCCB’s band overlaps the relay’s curve”; “Yes: the MCCB is nearer the fault”. Right, the second. Hint for the first: “The top is the worst case for two curves of one shape. These shapes differ.” Hint for the third: “Nearer only wins if its time runs out first.” Why: “At 1 kA the feeder relay waits 1.50 s. That is inside the MCCB’s band, 1.33 to 2.67 s. Either may open. Check the whole range.” Read: the question. Still: as above.\n\nScreen 14, try it, the last mixed puzzle. Fault on the section board, TMS 0.22. Under the question: “The chart does not draw earth-fault settings.” “On an earthed board, the incomer’s earth-fault setting is quicker than the feeder’s. An earth fault on the section board draws real current. What happens?” Three choices, in this order: “The feeder opens: it is nearer”; “The incomer opens first, and half A goes dark”; “Nothing: earth faults draw too little to trip”. Right, the second. Hint for the first: “Nearer only wins if its time runs out first.” Hint for the third: “That holds on an insulated board. This one is earthed.” Why: “Earth-fault settings need grading like the rest. The incomer’s runs out first, so it trips and half A goes dark.” Read: the question. Still: as above.",
+    "ignores": "The relays are drawn as single lines. Real relays have errors too, and the margin is there to cover them and the breaker’s opening time. The MCCB’s band and the fuses’ heat bars are sketches, chosen to agree with the rules shown. The single-line has one incomer carrying all the fault current. On a board with several running sets, each set’s breaker carries only its own share. The fault current here is a control. On a real board it is set by the sources running and by where the fault is. Each relay’s rule is worked only up to PSM 20. Beyond that, makers’ data take over.",
+    "numbers": [
+      {
+        "label": "Screen, 1 to 14 (the stepper)",
+        "value": 0,
+        "kind": "control"
+      },
+      {
+        "label": "Number of screens",
+        "value": 14,
+        "kind": "assumed"
+      },
+      {
+        "label": "Screens that show an idea",
+        "value": 6,
+        "kind": "assumed"
+      },
+      {
+        "label": "Screens that ask you to try it",
+        "value": 8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Chart current range, low end, in A",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Chart current range, high end, in kA",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Chart time range, low end, in s",
+        "value": 0.01,
+        "kind": "assumed"
+      },
+      {
+        "label": "Chart time range, high end, in s",
+        "value": 1000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Handle size, in pixels",
+        "value": 40,
+        "kind": "assumed"
+      },
+      {
+        "label": "Fault current range, low end, in A",
+        "value": 200,
+        "kind": "assumed"
+      },
+      {
+        "label": "Most the example section board can see, in kA",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Feeder relay start current, in A",
+        "value": 500,
+        "kind": "assumed"
+      },
+      {
+        "label": "Feeder relay TMS",
+        "value": 0.15,
+        "kind": "assumed"
+      },
+      {
+        "label": "Incomer relay start current, in A",
+        "value": 1000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Incomer TMS, opening",
+        "value": 0.22,
+        "kind": "control"
+      },
+      {
+        "label": "Incomer TMS range, low end",
+        "value": 0.05,
+        "kind": "assumed"
+      },
+      {
+        "label": "Incomer TMS range, high end",
+        "value": 0.3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Incomer TMS step",
+        "value": 0.01,
+        "kind": "assumed"
+      },
+      {
+        "label": "Standard inverse k",
+        "value": 0.14,
+        "kind": "constant"
+      },
+      {
+        "label": "Standard inverse exponent",
+        "value": 0.02,
+        "kind": "constant"
+      },
+      {
+        "label": "Highest PSM drawn",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "MCCB rating, opening, in A",
+        "value": 160,
+        "kind": "control"
+      },
+      {
+        "label": "Larger MCCB rating, in A",
+        "value": 250,
+        "kind": "assumed"
+      },
+      {
+        "label": "MCCB sketch thermal constant, in s",
+        "value": 20,
+        "kind": "assumed"
+      },
+      {
+        "label": "MCCB band top edge, times the lower edge",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "MCCB magnetic band starts, times rating",
+        "value": 8,
+        "kind": "assumed"
+      },
+      {
+        "label": "MCCB magnetic band ends, times rating",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "MCCB magnetic lower edge, in s",
+        "value": 0.01,
+        "kind": "assumed"
+      },
+      {
+        "label": "MCCB magnetic top edge, in s",
+        "value": 0.02,
+        "kind": "assumed"
+      },
+      {
+        "label": "Margin, opening, in s",
+        "value": 0.3,
+        "kind": "control"
+      },
+      {
+        "label": "Margin range, low end, in s",
+        "value": 0.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Margin range, high end, in s",
+        "value": 0.4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Margin step, in s",
+        "value": 0.05,
+        "kind": "assumed"
+      },
+      {
+        "label": "Typical margin, low end, in s",
+        "value": 0.2,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Typical margin, high end, in s",
+        "value": 0.4,
+        "kind": "constant",
+        "source": 5
+      },
+      {
+        "label": "Minor fuse rating, in A",
+        "value": 125,
+        "kind": "assumed"
+      },
+      {
+        "label": "Major fuse rating, opening, in A",
+        "value": 200,
+        "kind": "control"
+      },
+      {
+        "label": "Smaller major fuse choice, in A",
+        "value": 160,
+        "kind": "assumed"
+      },
+      {
+        "label": "Larger major fuse choice, in A",
+        "value": 250,
+        "kind": "assumed"
+      },
+      {
+        "label": "Sketch: total I²t, times pre-arcing I²t",
+        "value": 2.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Major bar at 160 A, (160 ÷ 125)²",
+        "value": 1.64,
+        "kind": "computed"
+      },
+      {
+        "label": "Major bar at 200 A, (200 ÷ 125)²",
+        "value": 2.56,
+        "kind": "computed"
+      },
+      {
+        "label": "Major bar at 250 A, (250 ÷ 125)²",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Ratio of ratings, 160 ÷ 125",
+        "value": 1.28,
+        "kind": "computed"
+      },
+      {
+        "label": "Ratio of ratings, 200 ÷ 125",
+        "value": 1.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Ratio of ratings, 250 ÷ 125",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Major fuse minimum, in % of the minor",
+        "value": 160,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Fuse rating ratio that grades well, above",
+        "value": 2,
+        "kind": "constant",
+        "source": 8
+      },
+      {
+        "label": "Halfway between 100 A and 1000 A, √(100 × 1000), in A",
+        "value": 316,
+        "kind": "computed"
+      },
+      {
+        "label": "Square root of 10",
+        "value": 3.16,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 1 slip: read as linear, in A",
+        "value": 550,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 1 slip: 500 A, share of the way across, in %",
+        "value": 70,
+        "kind": "computed"
+      },
+      {
+        "label": "Example fault for grading low, in kA",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Feeder relay at 2 kA, PSM 4, in s",
+        "value": 0.75,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer at 2 kA, TMS 0.22, in s",
+        "value": 2.21,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 3 fault, in kA",
+        "value": 1.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Feeder relay at 1.5 kA, in s",
+        "value": 0.95,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer at 1.5 kA, TMS 0.22, in s",
+        "value": 3.78,
+        "kind": "computed"
+      },
+      {
+        "label": "Feeder relay at 10 kA, PSM 20, in s",
+        "value": 0.34,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer at 10 kA, TMS 0.22, in s",
+        "value": 0.65,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at 10 kA, TMS 0.22, in s",
+        "value": 0.31,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at 2 kA, TMS 0.22, in s",
+        "value": 1.46,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 4 margin setting, in s",
+        "value": 0.35,
+        "kind": "assumed"
+      },
+      {
+        "label": "Screen 5 incomer TMS",
+        "value": 0.15,
+        "kind": "assumed"
+      },
+      {
+        "label": "Gap at 10 kA, TMS 0.15, in s",
+        "value": 0.11,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer TMS graded at 2 kA, rounded down",
+        "value": 0.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer at 2 kA, TMS 0.10, in s",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at 2 kA, TMS 0.10, in s",
+        "value": 0.26,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer TMS graded at 2 kA",
+        "value": 0.11,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer needs at 2 kA, 0.75 + 0.3, in s",
+        "value": 1.05,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer at 2 kA, TMS 0.11, in s",
+        "value": 1.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap at 2 kA, TMS 0.11, in s",
+        "value": 0.36,
+        "kind": "computed"
+      },
+      {
+        "label": "Curves cross, TMS 0.11, near, in kA",
+        "value": 7,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer PSM at 10 kA, 10 000 ÷ 1000",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "10^0.02",
+        "value": 1.0471,
+        "kind": "computed"
+      },
+      {
+        "label": "10^0.02 − 1",
+        "value": 0.0471,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer at 10 kA, TMS 0.11, in s",
+        "value": 0.33,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 7 slip: PSM 20 used, in s",
+        "value": 0.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer at 10 kA, TMS 1, in s",
+        "value": 2.97,
+        "kind": "computed"
+      },
+      {
+        "label": "Incomer needs at 10 kA, 0.34 + 0.3, in s",
+        "value": 0.64,
+        "kind": "computed"
+      },
+      {
+        "label": "TMS needed, 0.64 ÷ 2.97",
+        "value": 0.215,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 9 slip: TMS 0.21 gap, in s",
+        "value": 0.28,
+        "kind": "computed"
+      },
+      {
+        "label": "Smaller fuse example rating, in A",
+        "value": 125,
+        "kind": "assumed"
+      },
+      {
+        "label": "Smallest major fuse, 125 × 1.6, in A",
+        "value": 200,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 11 slip: 125 + 160, in A",
+        "value": 285,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 11 slip: twice 125, in A",
+        "value": 250,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 11 slip: 125 ÷ 1.6, in A",
+        "value": 78,
+        "kind": "computed"
+      },
+      {
+        "label": "Gap from 160 A MCCB at 10 kA, 0.34 − 0.02, in s",
+        "value": 0.32,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 12 and 13 low fault, in kA",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Feeder relay at 1 kA, PSM 2, in s",
+        "value": 1.5,
+        "kind": "computed"
+      },
+      {
+        "label": "250 A MCCB band at 1 kA, lower edge, in s",
+        "value": 1.33,
+        "kind": "computed"
+      },
+      {
+        "label": "250 A MCCB band at 1 kA, top edge, in s",
+        "value": 2.67,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example gap at 10 kA, in kA",
+        "value": 10,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Worked example gap at 10 kA, in s",
+        "value": 0.2,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Worked example fault, in kA",
+        "value": 20,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Worked example gap at 20 kA, in s",
+        "value": 0.06,
+        "kind": "constant",
+        "source": 6
+      },
+      {
+        "label": "Phone width, in pixels",
+        "value": 360,
+        "kind": "assumed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Discrimination is something you set. Every device between a fault and its source carries fault current at the same moment. So each is set to wait a different time, and the one nearest the fault must run out first. Setting devices in steps like this, from the load back towards the source, is called [[grading]]. A ship’s protection is set to isolate a fault at the lowest level possible, without a blackout.[^39] Take a split-bus ship with a fault in its port propulsion motor. Only the breaker immediately upstream of the motor should trip.[^10] If the settings are not coordinated, two feeder breakers and the generator breaker upstream trip instead. The port section loses power.[^11]\n\nDraw every device’s curve on one log-log chart. Follow a fault current up the page. The first curve it meets belongs to the first device to trip. The time from the nearest device’s curve up to the next one is the [[coordination time interval]].[^2] It must be at least a margin, typically 0.2 to 0.4 s.[^5] And it must hold at every current the fault can reach. Take an example feeder relay: standard inverse, starting at 500 A, TMS 0.15. The incomer behind it starts at 1000 A. Grade them at 2 kA. The feeder relay waits 0.75 s, so the incomer needs at least 1.05 s. TMS 0.11 gives 1.10 s, a gap of 0.36 s. Now raise the fault to 10 kA. The feeder relay waits 0.34 s. The incomer waits 0.11 × 0.14 ÷ (10^0.02 − 1) = 0.33 s. It is now the quicker of the two. The curves cross near 7 kA, and above that half A goes dark.\n\nWhy does the gap shrink at the top? The incomer’s curve has the same shape as the feeder relay’s. It is slid right by its higher start current and up by its TMS. Low down, both curves are steep, so the slide right lifts the incomer’s time a long way. High up, both curves flatten, so only the TMS keeps them apart. That is why the gap between two such curves is smallest at the maximum fault current.[^5] In one worked example, the gap was 0.2 s at 10 kA but only 0.06 s at 20 kA.[^6] So grade at the maximum. TMS 0.22 gives the incomer 0.65 s at 10 kA, a gap of 0.31 s. At 2 kA the gap is then 1.46 s.\n\nThe top is the worst case for curves of one shape. Devices of different shapes can meet lower down. A 250 A MCCB’s thermal band rises into the feeder relay’s curve near 1 kA, even though the gap at 10 kA is 0.32 s. So breakers and fuses are drawn as bands, not lines.[^3] And the gap is checked across the whole range. Fuses grade by heat. The major fuse must not start to melt while the minor one clears. In practice it needs at least 160% of the minor fuse’s rating.[^7] A ratio above two generally grades well.[^8] This picture is simplified. It draws the relays as lines and sketches the MCCB’s band and the fuses’ heat.\n\n**Grade each device so the one nearest a fault opens first with at least the margin to spare, and check that gap at every current from overload to the maximum fault.**"
+  },
+  "analogy": {
+    "text": "Think of a B6 MCB on a lighting circuit, fed from a B32 MCB on a sub-main. On a modest overload, the 6 A trips while the 32 A barely notices. On a big short, both are past their magnetic trips. Both open with no deliberate delay, so either may go, or both. Room to spare low down, none at the top: the same pattern as the two relays.",
+    "breaks": "An MCB’s magnetic trip has no delay you can set. So the fix is a different device. A relay’s TMS lets you add the time the top of the range needs."
+  },
+  "practice": {
+    "text": "- Safety first: settings come from the board’s protection study. Change one only with authority, record it, and prove it afterwards.\n- List every device on the path from each load back to its source.\n- Draw their curves on one log-log chart. Draw breakers and fuses as bands.\n- Grade from the load towards the source. Each device should start at a higher current, and wait longer, than the one below it.\n- Set each relay against its downstream neighbour at the maximum fault current that neighbour can see. Leave at least the margin.\n- Then check the low end, where devices of different shapes meet.\n- On an earthed board, grade the earth-fault settings too.\n- Between fuses, keep the major at least 160% of the minor, and above twice where you can.\n\n**Rules of thumb:** Two curves of one shape are closest at the top of the range. Grade there, then check the bottom. On a log axis, equal steps are equal ratios. Halfway between 100 A and 1000 A is 316 A, not 550 A.\n\n**Worked example:** A feeder relay, standard inverse, starts at 500 A with TMS 0.15. At 10 kA its PSM is 20. It waits 0.15 × 0.14 ÷ (20^0.02 − 1) = 0.34 s. The incomer starts at 1000 A, so its PSM is 10. It needs at least 0.34 + 0.3 = 0.64 s. At TMS 1 it would wait 2.97 s. So TMS = 0.64 ÷ 2.97 = 0.215, rounded up to 0.22. It waits 0.65 s, a gap of 0.31 s. At 2 kA the gap is 1.46 s.\n\n**Common mistakes**\n- Grading at one current. Graded at 2 kA, the example incomer crossed below the feeder relay near 7 kA.\n- Taking curves that do not cross as discriminating. A gap below the margin is not enough.\n- Reading a log axis as if it were linear.\n- Drawing breakers and fuses as lines. A line hides an overlap.[^3]\n- Forgetting the earth-fault settings. A badly graded one can trip the main breaker before the feeder’s.[^33]"
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 2,
+      "title": "Making sense of time-current curves - Plant Engineering",
+      "url": "https://www.plantengineering.com/making-sense-of-time-current-curves/",
+      "quote": "The time difference between the rightmost edge of the first curve and the leftmost edge of the second curve is called the Coordination Time Interval (CTI)."
+    },
+    {
+      "n": 3,
+      "title": "Making sense of time-current curves - Plant Engineering",
+      "url": "https://www.plantengineering.com/making-sense-of-time-current-curves/",
+      "quote": "TCCs for fuses and circuit breakers are properly displayed as a band — not a single line."
+    },
+    {
+      "n": 5,
+      "title": "SEL APPLICATION GUIDE",
+      "url": "https://selinc.com/api/download/103018?lang=en-us",
+      "quote": "This is the condition for which both curves have the minimum separation, corresponding to a typical coordination interval between 0.2 and 0.4 seconds."
+    },
+    {
+      "n": 6,
+      "title": "Slide 1",
+      "url": "https://r5.ieee.org/houston/wp-content/uploads/sites/32/2016/01/2015-11-03-Overcurrent-Coordination-Industrial-Applications.pdf",
+      "quote": "For a fault current of 10 kA the CTI is 0.2 s. For a fault current of 20 kA the CTI is 0.06 s."
+    },
+    {
+      "n": 7,
+      "title": "PROTECTION & AUTOMATION",
+      "url": "https://www.gevernova.com/electrification/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf",
+      "quote": "Typically, the major fuse must have a rating of at least 160% of the minor fuse for discrimination to be obtained."
+    },
+    {
+      "n": 8,
+      "title": "PROTECTION & AUTOMATION",
+      "url": "https://www.gevernova.com/electrification/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf",
+      "quote": "It has been established by tests that satisfactory grading between the two fuses will generally be achieved if the current rating ratio between them is greater than two."
+    },
+    {
+      "n": 10,
+      "title": "BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY",
+      "url": "https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf",
+      "quote": "A fault is present within the port propulsion motor. The circuit breaker immediately upstream of the faulty motor should trip to isolate the faulty section of the system."
+    },
+    {
+      "n": 11,
+      "title": "BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY",
+      "url": "https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf",
+      "quote": "the two feeder breakers and the generator breaker upstream of the faulty motor trip instead, causing a loss of power to the port section of the ship."
+    },
+    {
+      "n": 33,
+      "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+      "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+      "quote": "A poorly coordinated G function can trip the main before the feeder device."
+    },
+    {
+      "n": 39,
+      "title": "BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY",
+      "url": "https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf",
+      "quote": "The design and settings of circuit breakers and protective relays are specified to isolate any faults to the lowest level possible without causing a full blackout."
+    }
+  ],
+  "confidence": "simplified",
+  "contested": null
+}

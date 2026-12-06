@@ -1,0 +1,173 @@
+{
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [
+      "SVG text \"Half A\" has a line through it (<rect.ring>): move the label off the line (K.labels with avoid: [that line]) or stop the line short of it (at step = step 7, and 13 more settings)",
+      "SVG text \"Half B\" has a line through it (<rect.ring>): move the label off the line (K.labels with avoid: [that line]) or stop the line short of it (at step = step 9, and 7 more settings)"
+    ],
+    "checks": [
+      {
+        "label": "Main busbars are subdivided into at least two parts, normally connected by circuit breakers: this board’s busbar is two halves, A and B, joined by bus-tie breaker Q5",
+        "ok": true,
+        "source": "http://www.classnk.or.jp/hp/pdf/rules/420_part_h_e_202606.pdf"
+      },
+      {
+        "label": "A preference trip disconnects the non-essential circuits from the main busbar on partial failure or overload: here it opens F2, Q13, F3 and F4, and exactly the four loads tagged N lose supply",
+        "ok": true,
+        "source": "https://marine-offshore.bureauveritas.com/sites/g/files/zypfnx136/files/media/document/PropulsionLoss_FINAL_web_0.pdf"
+      },
+      {
+        "label": "Fault current comes from the aggregate contribution of all generators that can operate in parallel: with the tie closed, G1, G3 and G2 all feed a fault at Q11’s terminals; with it open, only G1 and G3 do",
+        "ok": true,
+        "source": "https://www.ecfr.gov/current/title-46/part-111/subpart-111.51"
+      },
+      {
+        "label": "Discrimination: the device immediately upstream of the fault clears it while all the others remain unaffected. Opening Q11 clears a fault on pump 1’s cable and only pump 1 loses supply; opening Q1 instead leaves G3 and G2 still feeding it",
+        "ok": true,
+        "source": "https://new.abb.com/low-voltage/solutions/selectivity/basic-concepts/selectivity-techniques"
+      },
+      {
+        "label": "Worked by hand: opening Q12 takes off 2 loads (slips 1 and 4); preference trip then Q12 leaves 5 off (slips 6, 2 and 4); with the tie closed Q5 carries G2’s 5 kA (slips 2.5, 7.5, 15 and 10) and Q13 carries 5 + 5 + 5 = 15 kA (slips 5, 10 and 7.5)",
+        "ok": true
+      },
+      {
+        "label": "A fault dips every half it can reach: on pump 1’s cable with the tie open, half A dips and half B stays normal; close the tie and both dip; open Q11 and both are normal again. A fault past F2 draws current through Q1, Q3, Q12 and F2",
+        "ok": true
+      },
+      {
+        "label": "Every arrow starts under its own set, stays on the sheet and ends at the fault, wherever the fault is placed",
+        "ok": true
+      },
+      {
+        "label": "Before an answer nothing gives it away: each puzzle opens unanswered, the loads readout shows ? on both load-count puzzles, and the half readouts show ? on the first fault screens",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration settles within 4.5 s of its screen opening, and every answer’s motion within 2.5 s",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step"
+    ],
+    "readouts": [
+      "halfA",
+      "halfB",
+      "feeding",
+      "dark"
+    ],
+    "outputs": [
+      "halfA",
+      "halfB",
+      "feeding",
+      "dark"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "Two halves",
+          "One breaker opens",
+          "Preference trip",
+          "Two at once",
+          "A short",
+          "Same half",
+          "Close the tie",
+          "Through the tie",
+          "Who should open?",
+          "Nearest the fault",
+          "All the shares"
+        ],
+        "value": 0
+      }
+    ],
+    "actions": [
+      "Bus-tie Q5: open",
+      "Preference trip: off",
+      "Clear fault",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "Demonstration"
+    ],
+    "answers": [
+      {
+        "id": "q12",
+        "answer": 2,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "pt",
+        "answer": 5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "tie",
+        "answer": 5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "q13",
+        "answer": 15,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": false
+      },
+      {
+        "width": 720,
+        "ok": false
+      },
+      {
+        "width": 1040,
+        "ok": false
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "pressed \"Bus-tie Q5: open\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-360-light.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-360-light-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-360-dark.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i1.a1-1280-dark-end.png"
+  ]
+}

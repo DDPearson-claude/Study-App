@@ -1,0 +1,543 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Switchboards, distribution and protection
+Idea: DC boards, and proving the protection works (Break DC by driving the arc's voltage above the supply's, then prove protection by feeding test current into the relay, or through the whole chain.)
+Kind: mechanism
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the DC current falling to zero instead of climbing in red. You see it when you drag the arc voltage above the battery’s 220 V. The arcs then push back harder than the battery.
+Title (the app shows it above the frame, so do not repeat it): Breaking DC, and proving it
+The rule (the app shows it just above the frame, under "What you're looking at"): Sixteen small screens share two cards. Seven show an idea and nine ask you to try it.
+
+Card 1, Breaking DC. A sketch of a battery board. The battery, U = 220 V, feeds a feeder through a two-pole breaker. It has one pole in each conductor. A short joins the two conductors past the breaker. The loop is drawn as a resistance R and an inductance L. R is 0.05 Ω, the battery’s own included. Each pole’s arc grows taller in its chute as its voltage rises. Below is a plot of the current in kA against time, 0 to 40 ms from the fault starting. A dashed line marks 4.4 kA, the prospective current U ÷ R.
+
+The rule. The current rises as i = 4.4 kA × (1 − e^(−t/τ)), where τ = L ÷ R is the time constant. When it reaches 2.0 kA, the trip parts the contacts. From then each pole in the loop adds its arc voltage. So the total, Ua, is twice the voltage per pole. Round the loop, L × di/dt = U − iR − Ua. So the current heads for (U − Ua) ÷ R along the same e^(−t/τ) shape. If Ua > U, that target is below zero, so the current reaches zero. The arc goes out, and the trace turns ink. The time to zero after parting is τ × ln(1 + 2000 × R ÷ (Ua − U)). If Ua ≤ U, the trace stays red. A dashed red line marks its level, (U − Ua) ÷ R.
+
+Controls: Arc voltage per pole, 0 to 300 V in steps of 5, opening on 50 V. L ÷ R, 2 to 20 ms in steps of 1, opening on 4 ms, with L = R × τ shown beside it, 0.2 mH at 4 ms. Supply, DC or AC. Second earth fault, off or on.
+
+AC swaps in lesson 2’s 60 Hz wave, 4.4 kA peak, for the DC rise. The arc goes out at the next current zero, at most 8.3 ms later, whatever the arc voltage.
+
+Second earth fault draws the hull. The negative touches it at the battery, and the positive feeder touches it past the breaker. The loop now runs through the positive pole only. So the negative chute stays dark, and Ua is one pole’s voltage.
+
+Readouts: Total arc voltage, in V; Current falls at first, (Ua − U + 2000 × R) ÷ L in A per ms with L in mH, shown as “rises at” when negative; Time to zero after parting, in ms to one decimal, or “never”.
+
+Card 2, Proving the protection. A chain of four boxes: CT 500/5, CT wiring, relay, breaker trip. The relay is standard inverse, plug 2.5 A, TMS 0.5. Controls: Test, Secondary or Primary; Hidden fault, None, Wrong CT ratio, CT wired backwards or TMS set to 1; a Run test button. Secondary injects 10 A at the relay’s terminals, and only the relay lights as tested. The rest stay grey. Primary injects 1000 A through the CT. All four light, and the breaker opens. The relay sees the primary ÷ 100. With Wrong CT ratio, it sees the primary ÷ 200, as a 1000/5 CT is fitted where the drawing shows 500/5. Its time is lesson 4’s t = TMS × 0.14 ÷ (PSM^0.02 − 1), with PSM = relay current ÷ 2.5 A. Readouts: Current at the relay, in A; Trip time, in s to two decimals; Result, Pass or the fault found. Wrong CT ratio: primary gives 5 A and 5.01 s, flagged Slow. Secondary passes. CT wired backwards: primary flags Polarity reversed. Secondary passes. TMS set to 1: both find it, at 4.98 s.
+
+Tiles, controls, buttons and the chain wrap onto more rows at 360 px, with no word split.
+
+Screen 1, show. Card 1. The words: “On AC, the arc in lesson 2 died at a current zero. A DC supply has no natural current zero. So a DC breaker must force one.[^1] Here a short hits a 220 V battery board. With nothing to stop it, the current would climb to 220 ÷ 0.05 = 4400 A. Switch the supply to AC and back. The AC arc usually dies at its next zero. The DC arc burns on.” Read: “On AC, the arc usually dies at the next zero, within 8.3 ms. On DC, with a low arc voltage, the current flows on.” Still: DC, 50 V per pole, L ÷ R 4 ms.
+
+Screen 2, try it. The trace hidden after the contacts part. “The contacts have parted on the DC short. Each pole arcs at 50 V. What does the current do?” Three choices, in this order: “Keeps flowing, heading for a new steady value”; “Falls to zero within half a cycle, as on AC”; “Stops the moment the contacts part”. Right, the first. Hint for the second: “A battery has no half cycles. Its current has no zero to reach.” Hint for the third: “Parting the contacts starts an arc. It does not stop the current.” Why: “The arcs hold 100 V against 220 V. So the battery still drives current through them.” Read: the question. Still: the trace climbing in red.
+
+Screen 3, show. The arc voltage slider, opening on 0 V, to try. The words: “Go round the loop. The battery’s 220 V is shared three ways. Part drives current through the resistance, iR. Part appears across the inductance, L × di/dt. The rest holds the arcs, Ua. So L × di/dt = U − iR − Ua. The two arcs are in series. So their voltages add. While U − iR − Ua is above zero, the current climbs. Drag the arc voltage per pole from 0 up to 50 V. The red trace still climbs.” Read: “At 50 V per pole, the arcs hold 100 V in all. The current climbs from 2 kA towards 2.4 kA.” Still: 50 V per pole, the dashed line at 2.4 kA.
+
+Screen 4, try it, typed. The dashed line’s value as ?. “The contacts part at 2 kA, and the arcs hold 100 V in total. Where does the current level off?” A field in A. Answer 2400 A. Slips: 4400, “That leaves the arcs out. Take Ua from U first.”; 2000, “That is where it started. It is still climbing.” Hint when wrong: “It levels off when L × di/dt = 0, so iR = U − Ua.” Why: “(220 − 100) ÷ 0.05 = 2400 A.” Read: the question. Still: the dashed line at 2.4 kA.
+
+Screen 5, show. The arc voltage slider to try. The words: “The chute cools and stretches the arcs. That makes their voltage climb.[^2] Drag the arc voltage up to 100 V per pole. Ua is now 200 V. The current falls, but it levels off at 400 A. As the current falls, iR shrinks. Near zero, only Ua is left to oppose the battery. So the current reaches zero only if Ua > U.[^3] Drag on to 120 V per pole, 240 V in all. The trace turns ink and reaches zero.” Read: “At 200 V in all, the current levels off at 400 A. At 240 V, it reaches zero 7.2 ms after parting.” Still: 120 V per pole.
+
+Screen 6, try it, typed. The arc voltage readout as ?. “Both poles hold the same arc voltage. Above what voltage per pole can this breaker bring the current to zero?” A field in V. Answer 110 V. Slips: 220, “That is both poles together. Each holds half.”; 100, “That is the drop across R at 2 kA. It fades as the current falls.” Hint when wrong: “Both arcs together must beat 220 V.” Why: “2 × 110 = 220 V. Any more than that, and Ua beats U.” Read: the question. Still: 115 V per pole, zero in 9.6 ms.
+
+Screen 7, show. The L ÷ R slider to try. The words: “Once Ua beats U, L ÷ R sets the pace. It is the time constant from Differential equations. At the moment of parting, the voltage across L is Ua − U + iR. With 135 V per pole, Ua is 270 V. So the current falls at first at (270 − 220 + 100) ÷ 0.2 mH = 750 A per ms. It reaches zero 4.4 ms later. Drag L ÷ R from 4 ms to 8 ms. L doubles. So the break takes twice as long.” Read: “At 4 ms, the current falls at 750 A per ms and reaches zero in 4.4 ms. At 8 ms, it takes 8.8 ms.” Still: 135 V per pole, L ÷ R 8 ms.
+
+Screen 8, try it, typed. The fall-rate readout as ?. “L ÷ R is 8 ms, so L is 0.4 mH. Ua is 270 V, and the contacts part at 2 kA. How fast does the current fall at first?” A field in A per ms. Answer 375 A per ms. Slips: 750, “That uses 0.2 mH. L is now 0.4 mH.”; 125, “That leaves out iR. At 2 kA, R drops 100 V.” Hint when wrong: “Rate = (Ua − U + iR) ÷ L.” Why: “(270 − 220 + 100) ÷ 0.4 = 375 A per ms.” Read: the question. Still: the readout at 375 A per ms.
+
+Screen 9, show. The Second earth fault switch to try. The words: “An insulated DC board can run with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the positive pole only. That one pole must break the full 220 V with one arc.[^4] Switch on the second earth fault, with 150 V per pole. The trace turns red and levels off.” Read: “With both poles, 300 V clears it in 3.2 ms. With one pole, 150 V cannot. The current levels off at 1.4 kA.” Still: second earth fault on, 150 V per pole.
+
+Screen 10, try it, typed. Second earth fault on, 180 V per pole, the dashed line’s value as ?. “Each pole holds 180 V, and the second earth fault is on. Where does the current level off?” A field in A. Answer 800 A. Slips: 0, “Only one pole is in the loop. 180 V is below 220 V.”; 2800, “That counts both poles. Only the positive pole is in the loop.” Hint when wrong: “One pole, so Ua = 180 V. Level = (U − Ua) ÷ R.” Why: “(220 − 180) ÷ 0.05 = 800 A.” Read: the question. Still: the dashed line at 0.8 kA.
+
+Screen 11, show. Card 2, Test and Run test to try. The words: “Settings work only if every part of the chain works. A CT feeds the relay through its wiring. The relay times the current, then trips the breaker. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it.[^5] Run Secondary. Only the relay lights as tested. Run Primary. Every box lights, and the breaker opens.[^6]” Read: “Secondary proves the relay, not the CT or its wiring. Primary proves the CT, its wiring, the relay and the breaker trip.” Still: Primary run, every box lit.
+
+Screen 12, try it, typed. Card 2, Secondary, the trip time as ?. “The relay is standard inverse, plug 2.5 A, TMS 0.5. Secondary injection feeds it 10 A. What trip time should it give?” A field in s, to two decimal places. Answer 2.49 s. Slips: 4.98, “That is at TMS 1. Multiply by 0.5.”; 5.01, “That divides by the relay’s 5 A rating, not the 2.5 A plug.” Hint when wrong: “PSM = 10 ÷ 2.5. Then t = TMS × 0.14 ÷ (PSM^0.02 − 1).” Why: “PSM = 4. 4^0.02 = 1.0281, so t = 0.5 × 0.14 ÷ 0.0281 = 2.49 s.” Read: the question. Still: Secondary run, 2.49 s.
+
+Screen 13, show. Card 2, Wrong CT ratio planted, Test to try. The words: “A 1000/5 CT is fitted where the drawing shows 500/5. Run Secondary. The relay still trips in 2.49 s and passes. That test tells you nothing about the CT or its wiring.[^7] Run Primary with 1000 A. The relay sees only 5 A, so PSM is 2. It trips in 5.01 s, about twice as long. Primary injection checks the CT’s ratio and polarity too.[^8]” Read: “With the wrong CT, secondary still passes at 2.49 s. Primary finds it: 5.01 s.” Still: Wrong CT ratio, Primary run, flagged Slow.
+
+Screen 14, try it. Card 2, CT wired backwards planted, Secondary passed. “Secondary injection passed. Later, a CT on that feeder turns out to be wired backwards. Which test would have found it?” Three choices, in this order: “Primary injection, through the CT”; “Secondary injection again, at a higher current”; “Neither: CT faults show only in service”. Right, the first. Hint for the second: “Secondary current never passes through the CT.” Hint for the third: “One test drives current through the CT itself.” Why: “Secondary injection starts at the relay, after the CT. Primary injection checks the CT’s polarity too.” Read: the question. Still: Primary run, flagged Polarity reversed.
+
+Screen 15, try it, typed, the first of two mixed puzzles. Card 1 as screen 2. “A 110 V DC board has a loop resistance of 0.02 Ω. The contacts part at 3 kA, and the arcs hold 100 V in total. Where does the current level off?” A field in A. Answer 500 A. Slips: 0, “100 V is below 110 V. So the current never reaches zero.”; 5500, “That leaves the arcs out. Take Ua from U.” Hint when wrong: “Is Ua above U? If not, level = (U − Ua) ÷ R.” Why: “(110 − 100) ÷ 0.02 = 500 A.” Read: the question. Still: card 1 as screen 2.
+
+Screen 16, try it, the last mixed puzzle. Card 1, Supply on AC. “A spare breaker is rated 440 V AC. Can you assume it breaks a fault on a 220 V DC board?” Three choices, in this order: “No: check its DC rating, as no zero will help”; “Yes: 220 V is half its rating”; “Yes, if the DC fault current is smaller”. Right, the first. Hint for the second: “Its AC rating counts on a current zero to finish the break.” Hint for the third: “A smaller current still needs Ua above 220 V to reach zero.” Why: “An AC break ends at a natural zero. A DC break ends only once the arcs beat the supply.” Read: the question. Still: Supply on DC, 50 V per pole.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The loop is a sketch: one resistance and one inductance, with the battery held at 220 V. A real battery’s voltage sags under a short. The arcs hold a steady voltage from the moment the contacts part. The slider sets it. A real arc’s voltage builds as it enters the chute and changes with the current. The picture does not show that a small fault’s arc can enter the chute more slowly. The contacts part at exactly 2.0 kA. The AC wave keeps its shape while the arc burns. The hull adds no resistance. The relay trips exactly on its curve. A real relay times within a tolerance band. No pass band is shown here. A real AC arc can restrike and clear at a later zero. A secondary test can trip the breaker too. That happens when the relay’s trip output is left connected. How a test set works is not shown.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 15 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 16 (the stepper): 0 (control)
+- Number of screens: 16 (assumed)
+- Screens that show an idea: 7 (assumed)
+- Screens that ask you to try it: 9 (assumed)
+- Example battery voltage U, in V: 220 (assumed)
+- Example loop resistance R, in ohms: 0.05 (assumed)
+- Prospective current, 220 ÷ 0.05, in A: 4400 (computed)
+- Current when the contacts part, in kA: 2 (assumed)
+- Plot time range, end, in ms: 40 (assumed)
+- Arc voltage per pole, opening, in V: 50 (control)
+- Arc voltage per pole range, highest, in V: 300 (assumed)
+- Arc voltage per pole step, in V: 5 (assumed)
+- L ÷ R, opening, in ms: 4 (control)
+- L ÷ R range, lowest, in ms: 2 (assumed)
+- L ÷ R range, highest, in ms: 20 (assumed)
+- L at 4 ms, 0.05 × 4, in mH: 0.2 (computed)
+- Example AC frequency, in Hz: 60 (assumed)
+- Longest wait for an AC zero, 1 ÷ 120 s, in ms: 8.3 (computed)
+- Screen 3 total arc voltage, 2 × 50, in V: 100 (computed)
+- Screen 4 level, (220 − 100) ÷ 0.05, in A: 2400 (computed)
+- Screen 5 total arc voltage, 2 × 100, in V: 200 (computed)
+- Screen 5 level, (220 − 200) ÷ 0.05, in A: 400 (computed)
+- Screen 5 arc voltage per pole, second setting, in V: 120 (assumed)
+- Screen 5 time to zero at 240 V, in ms: 7.2 (computed)
+- Screen 6 threshold per pole, 220 ÷ 2, in V: 110 (computed)
+- Screen 6 slip: drop across R, 2000 × 0.05, in V: 100 (computed)
+- Screen 6 still arc voltage per pole, in V: 115 (assumed)
+- Screen 6 time to zero at 230 V, in ms: 9.6 (computed)
+- Screen 7 arc voltage per pole, in V: 135 (assumed)
+- Screen 7 total arc voltage, 2 × 135, in V: 270 (computed)
+- Screen 7 first fall rate, 150 ÷ 0.2, in A per ms: 750 (computed)
+- Screen 7 time to zero at 4 ms, in ms: 4.4 (computed)
+- Screen 7 time to zero at 8 ms, in ms: 8.8 (computed)
+- Screen 8 L at 8 ms, 0.05 × 8, in mH: 0.4 (computed)
+- Screen 8 first fall rate, 150 ÷ 0.4, in A per ms: 375 (computed)
+- Screen 8 slip: iR left out, 50 ÷ 0.4, in A per ms: 125 (computed)
+- Screen 9 arc voltage per pole, in V: 150 (assumed)
+- Screen 9 both poles, 2 × 150, in V: 300 (computed)
+- Screen 9 time to zero, both poles, in ms: 3.2 (computed)
+- Screen 9 level, one pole, (220 − 150) ÷ 0.05, in kA: 1.4 (computed)
+- Screen 10 arc voltage per pole, in V: 180 (assumed)
+- Screen 10 level, (220 − 180) ÷ 0.05, in A: 800 (computed)
+- Screen 10 slip: both poles, (360 − 220) ÷ 0.05, in A: 2800 (computed)
+- Example CT ratio, primary, in A: 500 (assumed)
+- Example CT ratio, secondary, in A: 5 (assumed)
+- Relay plug setting, in A: 2.5 (assumed)
+- Relay TMS: 0.5 (assumed)
+- Standard inverse constant k: 0.14 (constant, source [9])
+- Standard inverse exponent: 0.02 (constant, source [9])
+- Secondary injection current, in A: 10 (assumed)
+- PSM at 10 A, 10 ÷ 2.5: 4 (computed)
+- 4 to the power 0.02: 1.0281 (computed)
+- Expected trip time at TMS 0.5, in s: 2.49 (computed)
+- Trip time at TMS 1, in s: 4.98 (computed)
+- Primary injection current, in A: 1000 (assumed)
+- Wrong CT fitted, primary, in A: 1000 (assumed)
+- Relay current with the wrong CT, 1000 ÷ 200, in A: 5 (computed)
+- PSM with the wrong CT, 5 ÷ 2.5: 2 (computed)
+- Trip time with the wrong CT, in s: 5.01 (computed)
+- Relay rated current, in A: 5 (assumed)
+- Screen 15 board voltage, in V: 110 (assumed)
+- Screen 15 loop resistance, in ohms: 0.02 (assumed)
+- Screen 15 current when the contacts part, in kA: 3 (assumed)
+- Screen 15 level, (110 − 100) ÷ 0.02, in A: 500 (computed)
+- Screen 15 slip: arcs left out, 110 ÷ 0.02, in A: 5500 (computed)
+- Screen 16 spare breaker AC rating, in V: 440 (assumed)
+- Arc energy, up to about this many times the starting energy: 1.5 (constant, source [3])
+- Prospective current, in kA: 4.4 (computed)
+- Screen 3 arc voltage per pole, opening, in V: 0 (assumed)
+- Screen 4 level, in kA: 2.4 (computed)
+- Screen 7 voltage driving the fall, 270 − 220 + 100, in V: 150 (computed)
+- Screen 10 level, in kA: 0.8 (computed)
+- 4 to the power 0.02, minus 1, rounded: 0.0281 (computed)
+- Phone width, in pixels: 360 (assumed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+A DC breaker has no current zero to wait for. So it must force one. It does that by raising its arcs’ voltage above the supply’s. Protection then has to be proved, not trusted.
+
+On AC, the arc in lesson 2 died at a current zero. DC has no natural current zero. Take a 220 V battery board with a short past a two-pole breaker. Go round the loop, and the battery’s voltage U is shared three ways. Part drives the current through the loop’s resistance, as iR. Part appears across its inductance, as L × di/dt. The rest holds the arcs, as Ua. So L × di/dt = U − iR − Ua. The chute cools and stretches each arc. That raises its voltage. The two poles’ arcs are in series. So their voltages add. Once Ua beats U − iR, the current falls. But as it falls, iR shrinks. Near zero, only Ua is left to oppose U. So the break succeeds only if Ua > U. Below that, the current levels off at (U − Ua) ÷ R. The arcs burn on.
+
+L ÷ R, the time constant, sets the pace. With R at 0.05 Ω and L at 0.2 mH, it is 4 ms. Say the contacts part at 2 kA with Ua at 270 V. The current falls at first at (270 − 220 + 100) ÷ 0.2 = 750 A per ms. It reaches zero 4.4 ms later. The breaker must also absorb the arc’s energy. That can be about 1.5 times the energy at the start of the break. On an insulated DC board, a second earth fault can leave one pole to break the full voltage. Its arc alone can hold too little voltage. A chut…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Protections for data centers (https://assets.new.siemens.com/siemens/assets/api/uuid:cacbc29b-5d0d-4b12-9053-696eb0b43e74/Protections-for-Data-Centers-Powered-by-Direct-Current-Technical-Paper_original.pdf): "Lastly, DC power doesn’t have the natural current zero-crossing as in an AC system. Therefore, a forced zero-crossing must be created by switching and interrupting devices."
+[2] ABB circuit-breakers for direct current applications (https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf): "it is necessary to cool and extend the arc, so that a higher and higher arc resistance is inserted in the circuit (with the consequent increase of the arc voltage Ua)."
+[3] — Protection Devices for Direct Current Applications (https://library.e.abb.com/public/4b22f4bae7e5424d9bf87039c3c1d0ba/9AKK108470A2501_Technical%20Application%20Paper_Protection%20Devices%20for%20Direct%20Current%20Applications.pdf): "The interruption is successful only if Ua > U and if the circuit breaker can support energy Wa , which can be about 1.5 times higher than the initial energy."
+[4] ABB circuit-breakers for direct current applications (https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf): "in case of a second earth fault, the CB could have to interrupt the fault current, under the worst conditions, with the full voltage applied to a single polarity and consequently with an insufficient arc voltage"
+[5] Protection Relay Testing Guide | Test Intervals | Megavar (https://megavar.com.au/technical-insights/protection-relay-testing-guide): "Secondary injection tests the relay; primary injection tests the relay and the CT circuit that feeds it."
+[6] Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits (https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf): "primary injection techniques (see appendix H) that trigger protective relays and lockout relay, trip circuit breakers, and initiate annunciations and indications."
+[7] Protection testing the primary way | Megger (https://www.megger.com/en-gb/et-online/december-2019/Protection-testing-the-primary-way): "But it would tell you nothing about the CT and the connections between the CT and the relay."
+[8] Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits (https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf): "This technique also tests the CT or PT ratios, polarity, and phasing."
+[9] IEC 60255-151 Inverse-Time Curve Constants Explained | GridAPM (https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants): "The four classic families are Standard Inverse (k = 0.14, α = 0.02), Very Inverse (k = 13.5, α = 1), Extremely Inverse (k = 80, α = 2) and Long-Time Inverse (k = 120, α = 1)."
+[10] Primary vs secondary injection testing of molded case circuit breakers (https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/eaton-eess-mccb-primary-vs-secondary-injection-testing-mz027042en.pdf): "It should be noted that the secondary injection test does not validate the integral current transformers within the circuit breakers"
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: mechanism). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: mechanism -->
+<style>
+  .push .floor { stroke: var(--k-strong); stroke-width: 2; }
+  .push .tick { stroke: var(--k-line); stroke-width: 2; }
+  .push .box { fill: var(--k-panel); stroke: var(--k-muted); stroke-width: 2; }
+  .push .mass { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .push .yours { stroke: var(--k-accent2); fill: var(--k-accent2); stroke-width: 4; }
+  .push .grip { stroke: var(--k-accent); fill: var(--k-accent); stroke-width: 4; }
+  .push .most { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .push .hand { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  .push .lab { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .push .lab.limit { fill: var(--k-muted); }
+</style>
+
+<p class="lead">Drag the round handle (or the slider) to push the box harder, and watch how hard the floor pushes back.</p>
+
+<svg class="push" id="scene" viewBox="0 0 340 170" role="img" aria-label="">
+  <g id="ticks"></g>
+  <line class="floor" x1="0" y1="100" x2="340" y2="100"/>
+  <rect class="box" id="box" x="150" y="40" width="80" height="60" rx="6"/>
+  <text class="mass" x="190" y="75" text-anchor="middle">20 kg</text>
+  <g id="yours"></g>
+  <line class="most" id="most" y1="122" y2="122" x2="232"/>
+  <g class="k-after-move" id="grip"></g>
+  <circle class="hand" id="hand" cy="70" r="10"/>
+  <g id="labels"></g>
+</svg>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<p class="caption">Example numbers: the floor grips with up to half the box's weight, kept while sliding (simplified: usually a little less).</p>
+
+<script>
+  // Source [1] of the lesson: static friction matches the push, up to a limit.
+  const SOURCE = 'https://en.wikipedia.org/wiki/Friction';
+  const M = 20, G = 9.81, GRIP = 0.5;          // the example box and floor (assumed values)
+  const MOST = GRIP * M * G;                   // the most the floor can grip with: 98.1 N
+  // A simplification, said in the caption: the grip stays at MOST while the box slides (real
+  // sliding friction is usually a little lower than the most a floor grips a box at rest).
+  const S = 0.75;                              // drawing units per newton, the same for both arrows
+  const N = (f) => K.fmt(f, { decimals: Number.isInteger(f) ? 0 : 1 }) + ' N';
+  // Sliding, what is left of the push after the grip speeds the box up (a negative one slows it).
+  const accel = (push) => (push - MOST) / M;
+
+  // The cause Dan controls: his push, by dragging the handle or the slider (they move together).
+  // A drag near the limit lands on it exactly (snap).
+  const push = K.control({ id: 'push', label: 'Your push', min: 0, max: 160, step: 1, value: 40, unit: 'N', snap: [MOST], into: '#controls' });
+  K.stage('#scene', '#controls');
+  const handX = (f) => 136 - f * S;
+  K.drag('#hand', { control: 'push', toValue: (x) => (136 - x) / S });   // its first touch reveals, like a slider move
+
+  // The pure model, for a box that starts at rest: the floor pushes back as hard as the push, up to its limit.
+  K.model((p) => ({ grip: Math.min(p.push, MOST), slides: p.push > MOST ? 'yes' : 'no' }));
+
+  // The box's own state while it slides. The motion runs whenever the push beats the grip, and
+  // stops when the box stands still again: no Play button, the push is what starts it.
+  let speed = 0, slid = 0;
+  const slide = K.anim({ button: false, step: (dt) => {
+    speed = Math.max(0, speed + accel(push.get()) * dt);
+    slid += speed * dt;
+    draw(K.params(), K.outputs());
+    return speed > 0 || push.get() > MOST;
+  } });
+
+  const svg = document.getElementById('scene');
+  // A straight arrow from x1 to x2 at height y: a line and a filled head.
+  function arrow(g, x1, x2, y, cls) {
+    g.textContent = '';
+    const dir = x2 > x1 ? 1 : -1;
+    if (Math.abs(x2 - x1) < 12) return null;
+    const line = K.svg('line', { class: cls, x1, y1: y, x2: x2 - dir * 9, y2: y });
+    g.append(line, K.svg('path', { class: cls, d: `M${x2} ${y}l${-dir * 11} -7v14z` }));
+    return line;
+  }
+  document.getElementById('most').setAttribute('x1', 232 - MOST * S);
+
+  function draw(p, o) {
+    // The floor's marks drift back while the box slides (the view follows the box).
+    const off = (slid * 40) % 20, ticks = document.getElementById('ticks');
+    ticks.textContent = '';
+    for (let x = 10 - off; x < 350; x += 20) ticks.appendChild(K.svg('line', { class: 'tick', x1: x, y1: 101, x2: x - 8, y2: 111 }));
+    const hx = handX(p.push), grip = speed > 0 ? MOST : o.grip;
+    document.getElementById('hand').setAttribute('cx', hx);
+    const yours = arrow(document.getElementById('yours'), hx + 10, 148, 70, 'yours');
+    const gripLine = arrow(document.getElementById('grip'), 232, 232 - grip * S, 122, 'grip');
+    // Labels move with their arrows; K.labels keeps them off the arrows, the box and the limit line.
+    K.labels('#labels', [
+      { x: (hx + 148) / 2, y: 56, text: p.push ? 'push ' + N(p.push) : 'no push', class: 'lab' },
+      { x: 152, y: 126, text: 'grip limit ' + N(MOST), anchor: 'end', class: 'lab limit' },
+    ].concat(K.moved && grip ? [{ x: 232 - grip * S / 2, y: 148, text: 'floor\'s grip ' + N(grip), class: 'lab' }] : []),
+      { avoid: [yours, gripLine, '#most', '#box', '#hand'].filter(Boolean) });
+    svg.setAttribute('aria-label', 'A 20 kg box on a floor, pushed with ' + N(p.push) + (K.moved ? '; the floor grips back with ' + N(grip) + (speed > 0 ? ', and the box is sliding.' : ', and the box stays put.') : '.'));
+
+    let text;
+    if (!K.moved) text = 'The hand pushes with ' + N(p.push) + ' and the box stays put. How hard is the floor pushing back? Make your guess, then drag the handle.';
+    else if (p.push > MOST) text = 'The push (' + N(p.push) + ') is more than the floor can grip with (' + N(MOST) + '), so the box slides and keeps speeding up: ' + K.fmt(speed, { decimals: 1 }) + ' m/s now.';
+    else if (speed > 0) text = 'The push is less than the grip again, so the grip slows the sliding box down: ' + K.fmt(speed, { decimals: 1 }) + ' m/s now.';
+    else if (p.push === 0) text = 'No push, so the floor pushes back with nothing: its grip only ever answers a push.';
+    else text = 'The floor pushes back with exactly ' + N(o.grip) + ', as hard as the hand pushes, so the box stays put. It can grip with up to ' + N(MOST) + '.';
+    document.getElementById('say').textContent = text;
+  }
+  K.update((p, o) => {
+    if (p.push > MOST && !slide.playing()) slide.play();
+    draw(p, o);
+  });
+
+  // Known answers, worked by hand, and the rule as the source states it.
+  K.check('A 40 N push: the floor pushes back with exactly 40 N, and the box stays put', () => K.at({ push: 40 }).grip === 40 && K.at({ push: 40 }).slides === 'no');
+  K.check('The most grip is half the weight: 0.5 × 20 kg × 9.81 m/s² = 98.1 N', () => K.near(MOST, 98.1, 1e-9));
+  K.check('Just past it (100 N) the box slides; in this simplified model the grip stays at 98.1 N', () => { const o = K.at({ push: 100 }); return o.slides === 'yes' && K.near(o.grip, 98.1, 1e-9); });
+  K.check('Pushing 20 N more than the grip speeds the 20 kg box up by 1 m/s every second', () => K.near(accel(MOST + 20), 1, 1e-9));
+  K.check('Static friction matches the push, up to a most of μ × the weight pressing down', () =>
+    [0, 30, 60, 98, 98.1, 120, 160].every((f) => K.near(K.at({ push: f }).grip, Math.min(f, GRIP * M * G), 1e-9)), { source: SOURCE });
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

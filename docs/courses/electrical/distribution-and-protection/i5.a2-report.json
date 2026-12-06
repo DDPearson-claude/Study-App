@@ -1,0 +1,201 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "This is the condition for which both curves have the minimum separation, with a typical coordination interval between 0.2 and 0.4 seconds: for every incomer TMS from 0.15 to 0.30 the gap shrinks at every step up to the 10 kA maximum, and the margin runs from 0.2 to 0.4 s",
+        "ok": true,
+        "source": "https://selinc.com/api/download/103018?lang=en-us"
+      },
+      {
+        "label": "For a fault current of 10 kA the CTI is 0.2 s, and for a fault current of 20 kA the CTI is 0.06 s: the interval shrinks as the fault grows, and this pair’s gap shrinks too, from 1.46 s at 2 kA to 0.31 s at 10 kA",
+        "ok": true,
+        "source": "https://r5.ieee.org/houston/wp-content/uploads/sites/32/2016/01/2015-11-03-Overcurrent-Coordination-Industrial-Applications.pdf"
+      },
+      {
+        "label": "Time-current curves for fuses and circuit breakers are properly displayed as a band, not a single line: for both MCCBs the top edge lies above the lower edge at every current past the rating",
+        "ok": true,
+        "source": "https://www.plantengineering.com/making-sense-of-time-current-curves/"
+      },
+      {
+        "label": "Typically, the major fuse must have a rating of at least 160% of the minor fuse for discrimination to be obtained: in the sketch a 200 A major (160%) discriminates and a 160 A major (128%) does not",
+        "ok": true,
+        "source": "https://www.gevernova.com/electrification/sites/default/files/resources/products/applications/protection-automation-application-guide-v1.pdf"
+      },
+      {
+        "label": "The circuit breaker immediately upstream of the faulty motor should trip to isolate the faulty section: with the 160 A MCCB and the incomer at TMS 0.22, every fault on the pump circuit opens the MCCB alone, and every section-board fault that trips anything opens the feeder breaker alone",
+        "ok": true,
+        "source": "https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf"
+      },
+      {
+        "label": "The lesson’s relay figures: feeder 0.75 s and incomer 2.21 s at 2 kA, 0.95 s and 3.78 s at 1.5 kA, 0.34 s and 0.65 s at 10 kA; gaps 0.31 s and 1.46 s; TMS 0.15 leaves 0.11 s at 10 kA and never crosses; TMS 0.10 gives 1.00 s and 0.26 s, TMS 0.11 gives 1.10 s and 0.36 s at 2 kA, 0.33 s at 10 kA, crossing near 7 kA; TMS 1 gives 2.97 s; 0.64 ÷ 2.97 = 0.215; TMS 0.21 leaves 0.28 s",
+        "ok": true
+      },
+      {
+        "label": "The MCCB figures: the 160 A MCCB clears 10 kA within 0.02 s, a gap of 0.32 s, and stays below the feeder relay’s curve at every current; the 250 A MCCB also leaves 0.32 s at 10 kA, but at 1 kA its band runs from 1.33 to 2.67 s around the relay’s 1.50 s, so both may open",
+        "ok": true
+      },
+      {
+        "label": "The fuse figures: the minor’s bar is 2.5; the major’s bar is 1.64, 2.56 or 4.00 for 160, 200 or 250 A; the ratios are 1.28, 1.60 and 2.00; only 160 A fails to discriminate",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: √(100 × 1000) = 316 A (slips 550, 500); t = 0.11 × 0.14 ÷ 0.0471 = 0.33 s (slips 1.10, 0.25, 2.97); TMS 0.22 (slips 0.21, 0.10, 0.11); 125 × 1.6 = 200 A (slips 285, 250, 78)",
+        "ok": true
+      },
+      {
+        "label": "Before an answer nothing gives it away: Opens first and the gap show ? on screen 3, the gap on screen 5, all three tiles and the working on screen 7, all three tiles on screen 9, and both fuse tiles on screen 11; each shows its value once answered",
+        "ok": true
+      },
+      {
+        "label": "Who opens: at TMS 0.11 a 10 kA fault opens the incomer and half A goes dark, while 6 kA still opens the feeder breaker; at TMS 0.22 a 2 kA fault opens the feeder breaker alone; a gap below the margin turns red (0.31 s against 0.35 s, 0.26 s against 0.30 s) and 0.31 s against 0.30 s does not",
+        "ok": true
+      },
+      {
+        "label": "The edges: a relay never trips at its own start current; at 200 A on the section board nothing trips and both times read never trips; at 600 A only the feeder relay trips, so the gap reads never trips; the 250 A MCCB never trips at 200 A; with no fault every tile reads a dash; each curve runs from 1000 s down to PSM 20",
+        "ok": true
+      },
+      {
+        "label": "Every motion settles within about 3.5 s: a setting glides in 0.5 s; the climb up the fault line arrives by 2.4 s; each demonstration ends by 3.2 s",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step"
+    ],
+    "readouts": [
+      "opens",
+      "tN",
+      "gap",
+      "ratio",
+      "disc"
+    ],
+    "outputs": [
+      "opens",
+      "tN",
+      "gap",
+      "ratio",
+      "disc"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 13,
+        "step": 1,
+        "steps": [
+          "Halfway",
+          "Follow the line",
+          "Which opens?",
+          "The gap",
+          "Enough gap?",
+          "Grade low",
+          "How long?",
+          "Grade at the top",
+          "The right TMS",
+          "Fuses by heat",
+          "The smallest fuse",
+          "A band",
+          "Every current?",
+          "Earth faults"
+        ],
+        "value": 0
+      }
+    ],
+    "actions": [
+      "+",
+      "−",
+      "+",
+      "−",
+      "Relays",
+      "Fuse pair",
+      "Section board",
+      "Pump circuit",
+      "160 A",
+      "250 A",
+      "160 A",
+      "200 A",
+      "250 A",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Start this screen again",
+      "Back",
+      "Continue",
+      "Start again",
+      "Demonstration"
+    ],
+    "answers": [
+      {
+        "id": "half",
+        "answer": 316,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "tinc",
+        "answer": 0.33,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "tmsq",
+        "answer": 0.22,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "maj",
+        "answer": 200,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "pressed \"+\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-360-light.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-360-light-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-360-dark.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-1280-light.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-1280-dark.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i5.a2-1280-dark-end.png"
+  ]
+}

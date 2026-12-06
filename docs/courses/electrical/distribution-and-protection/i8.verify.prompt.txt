@@ -1,0 +1,657 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Switchboards, distribution and protection
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i8 "DC boards, and proving the protection works" — Break DC by driving the arc's voltage above the supply's, then prove protection by feeding test current into the relay, or through the whole chain. [mechanism]
+This is the last idea in the course.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Protections for data centers — https://assets.new.siemens.com/siemens/assets/api/uuid:cacbc29b-5d0d-4b12-9053-696eb0b43e74/Protections-for-Data-Centers-Powered-by-Direct-Current-Technical-Paper_original.pdf
+    "Lastly, DC power doesn’t have the natural current zero-crossing as in an AC system. Therefore, a forced zero-crossing must be created by switching and interrupting devices."
+[R2] ABB circuit-breakers for direct current applications — https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf
+    "it is necessary to cool and extend the arc, so that a higher and higher arc resistance is inserted in the circuit (with the consequent increase of the arc voltage Ua)."
+[R3] — Protection Devices for Direct Current Applications — https://library.e.abb.com/public/4b22f4bae7e5424d9bf87039c3c1d0ba/9AKK108470A2501_Technical%20Application%20Paper_Protection%20Devices%20for%20Direct%20Current%20Applications.pdf
+    "The interruption is successful only if Ua > U and if the circuit breaker can support energy Wa , which can be about 1.5 times higher than the initial energy."
+[R4] ABB circuit-breakers for direct current applications — https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf
+    "in case of a second earth fault, the CB could have to interrupt the fault current, under the worst conditions, with the full voltage applied to a single polarity and consequently with an insufficient arc voltage"
+[R5] Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits — https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf
+    "primary injection techniques (see appendix H) that trigger protective relays and lockout relay, trip circuit breakers, and initiate annunciations and indications."
+[R6] Protection Relay Testing Guide | Test Intervals | Megavar — https://megavar.com.au/technical-insights/protection-relay-testing-guide
+    "Secondary injection tests the relay; primary injection tests the relay and the CT circuit that feeds it."
+[R7] Protection testing the primary way | Megger — https://www.megger.com/en-gb/et-online/december-2019/Protection-testing-the-primary-way
+    "But it would tell you nothing about the CT and the connections between the CT and the relay."
+[R8] Primary vs secondary injection testing of molded case circuit breakers — https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/eaton-eess-mccb-primary-vs-secondary-injection-testing-mz027042en.pdf
+    "It should be noted that the secondary injection test does not validate the integral current transformers within the circuit breakers"
+[R9] Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits — https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf
+    "This technique also tests the CT or PT ratios, polarity, and phasing."
+[R10] 1004 - E115 - Medium Voltage Circuit Breakers - 01 - Introduction to Circuit Breakers. — https://www.nrc.gov/docs/ML1123/ML11238A225.pdf
+    "Figure 1-9 the arc is transferred to splitter plates to form a number of short series arcs. o Figure 1-10 small arcs are stretched into loops where it is cooled. o Figure 1-11 arc is extinguished."
+[R11] AC High Voltage Circuit Breakers — https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf
+    "AC circuit-breakers interrupt short-circuit currents at current zero because at this instant the input power from the system is zero"
+[R12] Application Information - Mersen — https://www.mersen.com/sites/default/files/medias/files/2024-12/AP-Application-Information-Mersen-EN.pdf
+    "Current-limiting fuses are capable of isolating a faulted circuit before the fault current has sufficient time to reach its maximum value."
+[R13] A High-Voltage Fuse Tutorial and Application Guide or: how I learned to stop worrying and love the fuse protection 1. — https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2019-1_Leach_HV_Fuse_Tutorial.pdf
+    "The lowest current at which a fuse shows this current-limiting effect, called its “threshold current”, is usually about 20 to 30 times the fuse’s current rating."
+[R14] Application Information - Mersen — https://www.mersen.com/sites/default/files/medias/files/2024-12/AP-Application-Information-Mersen-EN.pdf
+    "I 2 t (Ampere Squared Seconds) A measure of the thermal energy associated with current flow. I 2 t is equal to (lRMS) 2 x t, where t is the duration of current flow in seconds."
+[R15] The Arc-Extinction — https://khannapublishers.in/system/storage/download/Chapter_4_Switchgear_Protection_and_Power_Systems_by_S_Rao.pdf.0bOTWZQhh356YYd4BlXmb4SCtFF8qLa6
+    "The interruption of d.c. arcs is relatively more difficult than a.c. arcs. In a.c. arcs, as the current becomes zero during the regular wave, the arc vanishes and it is prevented from restriking."
+[R16] Application Information - Mersen — https://www.mersen.com/sites/default/files/medias/files/2024-12/AP-Application-Information-Mersen-EN.pdf
+    "This current-limiting action provides several benefits: • It limits thermal and mechanical stresses created by the fault currents. • It reduces the magnitude and duration of the system voltage drop caused by fault currents."
+[R17] AC High Voltage Circuit Breakers — https://www.ewh.ieee.org/soc/pes/switchgear/presentations/tp_files/2017-2_Tutorial_AC_HV_Circuit_Breakers_Dufournet.pdf
+    "The arc core that has a very high temperature of 20 000 K to 25 000 K."
+[R18] Medium voltage fuses catalog CA132062EN — https://www.eaton.com/content/dam/eaton/products/electrical-circuit-protection/bussmann-iec-medium-voltage-fuses/eaton-bussmann-series-medium-voltage-fuses-ca132062en-us.pdf
+    "back-up (or sometimes called partial range), fuse links, which will interrupt any current from their rated Breaking capacity down to a Minimum breaking current, specified by the manufacturer."
+[R19] 46 CFR Subpart 111.51—Calculation of Short-Circuit Currents and Coordination of Overcurrent Protective Devices — https://www.ecfr.gov/current/title-46/part-111/subpart-111.51
+    "From the aggregate contribution of all generators that can simultaneously operate in parallel; (2) From the largest probable motor load; and (3) With a three-phase fault on the load terminals of the protective device."
+[R20] 46 CFR Subpart 111.51—Calculation of Short-Circuit Currents and Coordination of Overcurrent Protective Devices — https://www.ecfr.gov/current/title-46/part-111/subpart-111.51
+    "The maximum asymmetrical short-circuit current for an alternating current system must be assumed to be 10 times the aggregate normal rated generator currents plus 4 times the aggregate normal rated currents of all motors that may be in operation."
+[R21] Generator Short-Circuit Current — https://service.multiquip.com/files/2-20230808-083811.pdf
+    "The symmetrical current can reach the equivalent to the full load current multiplied by the reciprocal of the sub-transient reactance when a short-circuit is initiated."
+[R22] IEEE TUTORIAL ON THE PROTECTION OF SYNCHRONOUS GENERATORS — https://www.pes-psrc.org/kb/report/026.pdf
+    "Since the subtransient reactance value gives the highest initial current value, it is generally used in system short-circuit calculations for relay applications."
+[R23] Generator protection - Electrical Installation Guide — https://www.electrical-installation.org/enwiki/Generator_protection
+    "When a short-circuit appears at the terminals of a generator, the current is first made at a relatively high value of around 6 to 12 In during the first cycle (0 to 20 ms)."
+[R24] Calculating generator reactances — https://engx.theiet.org/cfs-file/__key/telligent-evolution-components-attachments/00-04-01-00-00-07-00-11/pt_2D00_6008_2D00_generatorreactances_2D00_en.pdf
+    "If the short occurs at the point where voltage is at zero, the DC component will be at its maximum, and the peak current will be almost two times the symmetrical current."
+[R25] Shore-Side Electricity — https://emsa.europa.eu/electrification/sse/download/7259/4799/23.html
+    "The rated making capacity of the circuit breaker and the earthing switch shall not be less than the prospective peak value of the short-circuit current (IP) calculated in accordance with IEC 61363-1."
+[R26] Selection of a circuit-breaker - Electrical Installation Guide — https://www.electrical-installation.org/enwiki/Selection_of_a_circuit-breaker
+    "have a rated short-circuit breaking capacity Icu (or Icn) which is equal to or exceeds the prospective short-circuit current calculated for its point of installation,"
+[R27] All Motors Contribute to the Main Busbar Short-Circuit, Reality or Dream? - Schneider Electric Blog — https://blog.se.com/industry/machine-and-process-management/2018/07/16/all-motors-contribute-to-the-main-busbar-short-circuit-reality-or-dream
+    "Consequently, their contribution to fault is also significant, even if the great majority of the current will be provided by the grid or the local generation."
+[R28] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "Long-time Protects conductors and equipment from sustained overloads. It has an inverse-time response: the greater the overload, the shorter the operating time."
+[R29] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "S Short-time Responds to higher overcurrents with an intentional delay, allowing a downstream device time to clear a fault first."
+[R30] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "Trips without intentional delay above its pickup. It limits fault duration but can defeat selectivity when upstream and downstream instantaneous regions overlap."
+[R31] LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering — https://etemengineering.ca/articles/circuit-breaker-lsi-lsig
+    "A poorly coordinated G function can trip the main before the feeder device."
+[R32] Technical Manual — https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf
+    "top is the operating time ● T is the time multiplier setting ● I is the measured current ● Is is the current threshold setting. The ratio I/Is is sometimes defined as ‘M’ or ‘PSM’ (Plug Setting Multiplier)."
+[R33] INTERNATIONAL STANDARD NORME INTERNATIONALE — https://elec-engg.com/wp-content/uploads/2023/08/IEC-60255-151-2009.pdf
+    "3.10 time multiplier setting TMS setting which describes an adjustable factor that may be provided by a relay manufacturer which is applicable to the theoretical curve of time versus characteristic quantity"
+[R34] Technical Manual — https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf
+    "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+[R35] IEC 60255-151 Inverse-Time Curve Constants Explained | GridAPM — https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants
+    "The four classic families are Standard Inverse (k = 0.14, α = 0.02), Very Inverse (k = 13.5, α = 1), Extremely Inverse (k = 80, α = 2) and Long-Time Inverse (k = 120, α = 1)."
+[R36] Techniques to get selectivity in low and medium voltage - Selectivity | For low and medium voltage devices | Basic concepts | ABB — https://new.abb.com/low-voltage/solutions/selectivity/basic-concepts/selectivity-techniques
+    "Selectivity (discrimination) is achieved by automatic protective devices when a fault is cleared by the protection device installed immediately upstream of it, while all the other protection devices remain unaffected."
+[R37] http://www.classnk.or.jp/hp/pdf/rules/420_part_h_e_202606.pdf — http://www.classnk.or.jp/hp/pdf/rules/420_part_h_e_202606.pdf
+    "Main busbars are to be subdivided into at least two parts which are to be normally connected by circuit breakers or other approved means."
+[R38] BLACKOUT AWARENESS AND PREVENTION ON SHIPS: TECHNICAL AND OPERATIONAL ADVISORY — https://ww2.eagle.org/content/dam/eagle/advisories-and-debriefs/blackout-awareness-advisory.pdf
+    "The design and settings of circuit breakers and protective relays are specified to isolate any faults to the lowest level possible without causing a full blackout."
+[R39] MSIN6-2020-Annex 3 — https://www.mardep.gov.hk/filemanager/en/share/msnote/pdf/msin2006anx3.pdf
+    "Coupling and breaking connection between switchboards and distribution"
+Notes (claims, and the sources that support them):
+- DC has no natural current zero-crossing, so a forced zero-crossing must be created by switching and interrupting devices. [R1]
+- To extinguish a DC arc, the arc is cooled and stretched so its resistance and arc voltage rise. [R2]
+- Interruption succeeds only if the arc voltage is greater than the system voltage. [R3]
+- In a second earth fault, a DC breaker may interrupt with the full voltage on a single polarity and so too little arc voltage. [R4]
+- Primary injection tests the relay and the current transformer circuit feeding it; secondary injection tests only the relay. [R5][R6]
+- Secondary injection does not test the current transformers or the connections between them and the relay. [R7][R8]
+- Primary injection triggers the protective relays and trips circuit breakers, and also tests current transformer ratios, polarity and phasing. [R5][R9]
+- In an air breaker the arc is moved onto splitter plates as several short arcs in series, stretched into loops where it is cooled, and then extinguished. [R10]  (from an idea this one builds on)
+- AC breakers interrupt a short-circuit current at current zero, because at that instant the power the system feeds the arc is zero. [R11]  (from an idea this one builds on)
+- A current-limiting fuse isolates a faulted circuit before the fault current reaches its maximum value, which limits thermal and mechanical stress. [R12]  (from an idea this one builds on)
+- A fuse shows its current-limiting effect only above its threshold current, usually about 20 to 30 times its rating for the high-voltage fuses described. [R13]  (from an idea this one builds on)
+- I squared t is the square of the RMS current multiplied by the time it flows, and measures the thermal energy of a fault. [R14]  (from an idea this one builds on)
+- Interrupting a DC arc is harder than an AC arc, which vanishes as the current reaches zero in the regular wave. [R15]  (from an idea this one builds on)
+- Current limiting cuts the thermal and mechanical stress of a fault and shortens and lessens the system voltage drop it causes (i2: what limiting buys). [R16]  (from an idea this one builds on)
+- The core of a breaker arc reaches 20 000 K to 25 000 K (i2: the arc-flash screen). [R17]  (from an idea this one builds on)
+- Back-up (partial-range) current-limiting fuses interrupt currents only down to a minimum breaking current stated by the maker (i2: the fuse caveat). [R18]  (from an idea this one builds on)
+- The available short-circuit current is computed from all generators that can run in parallel, from the largest probable motor load, with a three-phase fault at the load terminals of the protective device. [R19]  (from an idea this one builds on)
+- For small systems US Coast Guard rules say to assume a maximum asymmetrical fault current of 10 times the generators' rated currents plus 4 times the running motors' rated currents. [R20]  (from an idea this one builds on)
+- A generator's symmetrical fault current can reach its full-load current multiplied by the reciprocal of its per-unit subtransient reactance. [R21]  (from an idea this one builds on)
+- The subtransient reactance gives the highest initial current, so it is generally the value used in system short-circuit calculations for relay applications. [R22]  (from an idea this one builds on)
+- For the first cycle after a short at generator terminals, the current is around 6 to 12 times rated current, set by the subtransient reactance. [R23]  (from an idea this one builds on)
+- If the short starts at the point where voltage is at zero, the DC component is greatest and the peak current is almost two times the symmetrical current. [R24]  (from an idea this one builds on)
+- A breaker's rated making capacity must not be less than the prospective peak value of the short-circuit current. [R25]  (from an idea this one builds on)
+- A breaker's breaking capacity Icu must equal or exceed the prospective short-circuit current at its place of installation, unless backed up by an upstream device that has it. [R26]  (from an idea this one builds on)
+- Running motors add to a fault, even if most of the current comes from the generators; adding two large motors in one example pushed the busbar fault above the board rating. [R27]  (from an idea this one builds on)
+- A breaker's electronic trip unit has a long-time function with an inverse-time response: the greater the overload, the shorter the operating time. [R28]  (from an idea this one builds on)
+- Its short-time function responds to higher overcurrents with an intentional delay so a downstream device can clear a fault first. [R29]  (from an idea this one builds on)
+- Its instantaneous function trips without intentional delay above its pickup and can defeat selectivity where upstream and downstream instantaneous regions overlap. [R30]  (from an idea this one builds on)
+- The ground-fault function must be coordinated, because a poorly coordinated one can trip the main before the feeder device. [R31]  (from an idea this one builds on)
+- A relay's operating time depends on the time multiplier setting, the measured current and the current threshold setting, with the ratio I over Is called the plug setting multiplier. [R32][R33]  (from an idea this one builds on)
+- For the standard inverse characteristic, at ten times the setting current and a time multiplier of 1, the relay operates in 3 seconds. [R34]  (from an idea this one builds on)
+- The standard inverse, very inverse and extremely inverse curves use constants k of 0.14, 13.5 and 80 with exponents 0.02, 1 and 2. [R35]  (from an idea this one builds on)
+- Selectivity, also called discrimination, means a fault is cleared by the protective device immediately upstream of it while all the other protective devices stay unaffected. [R36]  (whole topic)
+- Class rules require main busbars to be split into at least two parts, normally joined by circuit breakers or other approved means. [R37]  (whole topic)
+- A ship's protection must be set to isolate a fault to the lowest level possible without a full blackout. [R38]  (whole topic)
+- The short-circuit current available at a point must be computed from all generators that can run in parallel and the largest probable motor load. [R19]  (whole topic)
+- Coupling and breaking connection between switchboards and distribution panels is a named skill in marine electro-technical officer syllabi. [R39]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i8",
+ "title": "DC boards, and proving the protection works",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the DC current falling to zero instead of climbing in red when you drag the arc voltage above the battery’s 220 V, because the arcs then push back harder than the battery.",
+  "title": "Breaking DC, and proving it",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Sixteen small screens share two cards. Seven show an idea and nine ask you to try it.\n\nCard 1, Breaking DC. A sketch of a battery board. The battery, U = 220 V, feeds a feeder through a two-pole breaker, one pole in each conductor. A short joins the two conductors past the breaker. The loop is drawn as a resistance R, 0.05 Ω, the battery’s own included, and an inductance L. Each pole’s arc grows taller in its chute as its voltage rises. Below, the current in kA against time, 0 to 40 ms from the fault starting. A dashed line marks 4.4 kA, the prospective current U ÷ R.\n\nThe rule. The current rises as i = 4.4 kA × (1 − e^(−t/τ)), where τ = L ÷ R is the time constant. When it reaches 2.0 kA, the trip parts the contacts. From then each pole in the loop adds its arc voltage, so the total, Ua, is twice the voltage per pole. Round the loop, L × di/dt = U − iR − Ua. So the current heads for (U − Ua) ÷ R along the same e^(−t/τ) shape. If Ua > U, that target is below zero, so the current reaches zero. The arc goes out, and the trace turns ink. The time to zero after parting is τ × ln(1 + 2000 × R ÷ (Ua − U)). If Ua ≤ U, the trace stays red, and a dashed red line marks its level, (U − Ua) ÷ R.\n\nControls: Arc voltage per pole, 0 to 300 V in steps of 5, opening on 50 V. L ÷ R, 2 to 20 ms in steps of 1, opening on 4 ms, with L = R × τ shown beside it, 0.2 mH at 4 ms. Supply, DC or AC. Second earth fault, off or on.\n\nAC swaps in lesson 2’s 60 Hz wave, 4.4 kA peak, for the DC rise. The arc goes out at the next current zero, at most 8.3 ms later, whatever the arc voltage.\n\nSecond earth fault draws the hull, touched by the negative at the battery and by the positive feeder past the breaker. The loop now runs through the positive pole only, so the negative chute stays dark and Ua is one pole’s voltage.\n\nReadouts: Total arc voltage, in V; Current falls at first, (Ua − U + 2000 × R) ÷ L in A per ms with L in mH, shown as “rises at” when negative; Time to zero after parting, in ms to one decimal, or “never”.\n\nCard 2, Proving the protection. A chain of four boxes: CT 500/5, CT wiring, relay, breaker trip. The relay is standard inverse, plug 2.5 A, TMS 0.5. Controls: Test, Secondary or Primary; Hidden fault, None, Wrong CT ratio, CT wired backwards or TMS set to 1; a Run test button. Secondary injects 10 A at the relay’s terminals, and only the relay lights as tested. The rest stay grey. Primary injects 1000 A through the CT. All four light, and the breaker opens. The relay sees the primary ÷ 100, or ÷ 200 with Wrong CT ratio, a 1000/5 CT fitted where the drawing shows 500/5. Its time is lesson 4’s t = TMS × 0.14 ÷ (PSM^0.02 − 1), with PSM = relay current ÷ 2.5 A. Readouts: Current at the relay, in A; Trip time, in s to two decimals; Result, Pass or the fault found. Wrong CT ratio: primary gives 5 A and 5.01 s, flagged Slow; secondary passes. CT wired backwards: primary flags Polarity reversed; secondary passes. TMS set to 1: both find it, at 4.98 s.\n\nTiles, controls, buttons and the chain wrap onto more rows at 360 px, with no word split.\n\nScreen 1, show. Card 1. The words: “On AC, lesson 2’s arc died at a current zero. A DC supply has no natural current zero. So a DC breaker must force one.[^1] Here a short hits a 220 V battery board. With nothing in the way, the current would climb to 220 ÷ 0.05 = 4400 A. Switch the supply to AC and back. The AC arc dies at its next zero. The DC arc burns on.” Read: “On AC the arc dies at the next zero, within 8.3 ms. On DC, with the arc voltage low, the current flows on.” Still: DC, 50 V per pole, L ÷ R 4 ms.\n\nScreen 2, try it. The trace hidden after the contacts part. “The contacts have parted on the DC short. Each pole arcs at 50 V. What does the current do?” Three choices, in this order: “Keeps flowing, heading for a new steady value”; “Falls to zero within half a cycle, as on AC”; “Stops the moment the contacts part”. Right, the first. Hint for the second: “A battery has no half cycles. Its current has no zero to reach.” Hint for the third: “Parting the contacts starts an arc. It does not stop the current.” Why: “100 V of arcs against 220 V: the battery still drives current through them.” Read: the question. Still: the trace climbing in red.\n\nScreen 3, show. The arc voltage slider, opening on 0 V, to try. The words: “Go round the loop. The battery’s 220 V is shared three ways. Part drives current through the resistance, iR. Part appears across the inductance, L × di/dt. The rest holds the arcs, Ua. So L × di/dt = U − iR − Ua. The two arcs are in series, so their voltages add. While U − iR − Ua is above zero, the current climbs. Drag the arc voltage per pole from 0 up to 50 V. The red trace still climbs.” Read: “With 50 V per pole, 100 V in all, the current climbs from 2 kA towards 2.4 kA.” Still: 50 V per pole, the dashed line at 2.4 kA.\n\nScreen 4, try it, typed. The dashed line’s value as ?. “The contacts part at 2 kA, and the arcs hold 100 V in total. Where does the current level off?” A field in A. Answer 2400 A. Slips: 4400, “That leaves the arcs out. Take Ua from U first.”; 2000, “That is where it started. It is still climbing.” Hint when wrong: “It levels off when L × di/dt = 0, so iR = U − Ua.” Why: “(220 − 100) ÷ 0.05 = 2400 A.” Read: the question. Still: the dashed line at 2.4 kA.\n\nScreen 5, show. The arc voltage slider to try. The words: “The chute cools and stretches the arcs, so their voltage climbs.[^2] Drag the arc voltage up to 100 V per pole. Ua is now 200 V. The current falls, but levels off at 400 A. As the current falls, iR shrinks. Near zero, only Ua is left to oppose the battery. So the current reaches zero only if Ua > U.[^3] Drag on to 120 V per pole, 240 V in all. The trace turns ink and reaches zero.” Read: “At 200 V in all, the current levels off at 400 A. At 240 V, it reaches zero 7.2 ms after parting.” Still: 120 V per pole.\n\nScreen 6, try it, typed. The arc voltage readout as ?. “Both poles hold the same arc voltage. Above what voltage per pole can this breaker bring the current to zero?” A field in V. Answer 110 V. Slips: 220, “That is both poles together. Each holds half.”; 100, “That is the drop across R at 2 kA. It fades as the current falls.” Hint when wrong: “Both arcs together must beat 220 V.” Why: “2 × 110 = 220 V. Any more, and Ua beats U.” Read: the question. Still: 115 V per pole, zero in 9.6 ms.\n\nScreen 7, show. The L ÷ R slider to try. The words: “Once Ua beats U, L ÷ R sets the pace. It is the time constant from Differential equations. At the moment of parting, the voltage across L is Ua − U + iR. With 135 V per pole, Ua is 270 V. So the current falls at first at (270 − 220 + 100) ÷ 0.2 mH = 750 A per ms. It reaches zero 4.4 ms later. Drag L ÷ R from 4 ms to 8 ms. L doubles, so the break takes twice as long.” Read: “At 4 ms the current falls at 750 A per ms and is zero in 4.4 ms. At 8 ms, 8.8 ms.” Still: 135 V per pole, L ÷ R 8 ms.\n\nScreen 8, try it, typed. The fall-rate readout as ?. “L ÷ R is 8 ms, so L is 0.4 mH. Ua is 270 V, and the contacts part at 2 kA. How fast does the current fall at first?” A field in A per ms. Answer 375 A per ms. Slips: 750, “That uses 0.2 mH. L is now 0.4 mH.”; 125, “That leaves out iR. At 2 kA, R drops 100 V.” Hint when wrong: “Rate = (Ua − U + iR) ÷ L.” Why: “(270 − 220 + 100) ÷ 0.4 = 375 A per ms.” Read: the question. Still: the readout at 375 A per ms.\n\nScreen 9, show. The Second earth fault switch to try. The words: “An insulated DC board can run with one earth fault. Say the negative touches the hull at the battery. Then the positive feeder touches the hull past the breaker. The fault current now runs through the positive pole only. That one pole must break the full 220 V with one arc.[^4] Switch on the second earth fault, with 150 V per pole. The trace turns red and levels off.” Read: “Both poles, 300 V, clear it in 3.2 ms. One pole, 150 V, cannot: the current levels off at 1.4 kA.” Still: second earth fault on, 150 V per pole.\n\nScreen 10, try it, typed. Second earth fault on, 180 V per pole, the dashed line’s value as ?. “Each pole holds 180 V, and the second earth fault is on. Where does the current level off?” A field in A. Answer 800 A. Slips: 0, “Only one pole is in the loop. 180 V is below 220 V.”; 2800, “That counts both poles. Only the positive pole is in the loop.” Hint when wrong: “One pole, so Ua = 180 V. Level = (U − Ua) ÷ R.” Why: “(220 − 180) ÷ 0.05 = 800 A.” Read: the question. Still: the dashed line at 0.8 kA.\n\nScreen 11, show. Card 2, Test and Run test to try. The words: “Settings only work if every part of the chain works. A CT feeds the relay through its wiring. The relay times the current, then trips the breaker. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it.[^5] Run Secondary. Only the relay lights as tested. Run Primary. Every box lights, and the breaker opens.[^6]” Read: “Secondary proves the relay alone. Primary proves the CT, its wiring, the relay and the breaker trip.” Still: Primary run, every box lit.\n\nScreen 12, try it, typed. Card 2, Secondary, the trip time as ?. “The relay is standard inverse, plug 2.5 A, TMS 0.5. Secondary injection feeds it 10 A. What trip time should it give?” A field in s, to two decimal places. Answer 2.49 s. Slips: 4.98, “That is at TMS 1. Multiply by 0.5.”; 5.01, “That divides by the relay’s 5 A rating, not the 2.5 A plug.” Hint when wrong: “PSM = 10 ÷ 2.5. Then t = TMS × 0.14 ÷ (PSM^0.02 − 1).” Why: “PSM = 4. 4^0.02 = 1.0281, so t = 0.5 × 0.14 ÷ 0.0281 = 2.49 s.” Read: the question. Still: Secondary run, 2.49 s.\n\nScreen 13, show. Card 2, Wrong CT ratio planted, Test to try. The words: “A 1000/5 CT is fitted where the drawing shows 500/5. Run Secondary. The relay still trips in 2.49 s and passes. That test tells you nothing about the CT or its wiring.[^7] Run Primary with 1000 A. The relay sees only 5 A, so PSM is 2. It trips in 5.01 s, about twice as long. Primary injection checks the CT’s ratio and polarity too.[^8]” Read: “With the wrong CT, secondary still passes at 2.49 s. Primary finds it: 5.01 s.” Still: Wrong CT ratio, Primary run, flagged Slow.\n\nScreen 14, try it. Card 2, CT wired backwards planted, Secondary passed. “Secondary injection passed. Later, a CT on that feeder turns out to be wired backwards. Which test would have found it?” Three choices, in this order: “Primary injection, through the CT”; “Secondary injection again, at a higher current”; “Neither: CT faults show only in service”. Right, the first. Hint for the second: “Secondary current never passes through the CT.” Hint for the third: “One test drives current through the CT itself.” Why: “Secondary injection starts at the relay, after the CT. Primary injection checks the CT’s polarity too.” Read: the question. Still: Primary run, flagged Polarity reversed.\n\nScreen 15, try it, typed, the first of two mixed puzzles. Card 1 as screen 2. “A 110 V DC board has a loop resistance of 0.02 Ω. The contacts part at 3 kA, and the arcs hold 100 V in total. Where does the current level off?” A field in A. Answer 500 A. Slips: 0, “100 V is below 110 V, so no zero comes.”; 5500, “That leaves the arcs out. Take Ua from U.” Hint when wrong: “Is Ua above U? If not, level = (U − Ua) ÷ R.” Why: “(110 − 100) ÷ 0.02 = 500 A.” Read: the question. Still: card 1 as screen 2.\n\nScreen 16, try it, the last mixed puzzle. Card 1, Supply on AC. “A spare breaker is rated 440 V AC. Can you assume it breaks a fault on a 220 V DC board?” Three choices, in this order: “No: check its DC rating, as no zero will help”; “Yes: 220 V is half its rating”; “Yes, if the DC fault current is smaller”. Right, the first. Hint for the second: “Its AC rating counts on a current zero to finish the break.” Hint for the third: “A smaller current still needs Ua above 220 V to reach zero.” Why: “An AC break ends at a natural zero. A DC break ends only once the arcs beat the supply.” Read: the question. Still: Supply on DC, 50 V per pole.",
+  "ignores": "The loop is a sketch: one resistance and one inductance, with the battery held at 220 V. A real battery’s voltage sags under a short. The arcs hold a steady voltage, set by the slider, from the moment the contacts part. A real arc’s voltage builds as it enters the chute and changes with the current. The picture does not show that a small fault’s arc can enter the chute more slowly. The contacts part at exactly 2.0 kA. The AC wave keeps its shape while the arc burns. The hull adds no resistance. The relay trips exactly on its curve. A real relay times within a tolerance band, and no pass band is shown here. How a test set works is not shown.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 16 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Number of screens",
+    "value": 16,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that show an idea",
+    "value": 7,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screens that ask you to try it",
+    "value": 9,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example battery voltage U, in V",
+    "value": 220,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example loop resistance R, in ohms",
+    "value": 0.05,
+    "kind": "assumed"
+   },
+   {
+    "label": "Prospective current, 220 ÷ 0.05, in A",
+    "value": 4400,
+    "kind": "computed"
+   },
+   {
+    "label": "Current when the contacts part, in kA",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Plot time range, end, in ms",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Arc voltage per pole, opening, in V",
+    "value": 50,
+    "kind": "control"
+   },
+   {
+    "label": "Arc voltage per pole range, highest, in V",
+    "value": 300,
+    "kind": "assumed"
+   },
+   {
+    "label": "Arc voltage per pole step, in V",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "L ÷ R, opening, in ms",
+    "value": 4,
+    "kind": "control"
+   },
+   {
+    "label": "L ÷ R range, lowest, in ms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "L ÷ R range, highest, in ms",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "L at 4 ms, 0.05 × 4, in mH",
+    "value": 0.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Example AC frequency, in Hz",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Longest wait for an AC zero, 1 ÷ 120 s, in ms",
+    "value": 8.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3 total arc voltage, 2 × 50, in V",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 4 level, (220 − 100) ÷ 0.05, in A",
+    "value": 2400,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 total arc voltage, 2 × 100, in V",
+    "value": 200,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 level, (220 − 200) ÷ 0.05, in A",
+    "value": 400,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 arc voltage per pole, second setting, in V",
+    "value": 120,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 5 time to zero at 240 V, in ms",
+    "value": 7.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 6 threshold per pole, 220 ÷ 2, in V",
+    "value": 110,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 6 slip: drop across R, 2000 × 0.05, in V",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 6 still arc voltage per pole, in V",
+    "value": 115,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 6 time to zero at 230 V, in ms",
+    "value": 9.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 arc voltage per pole, in V",
+    "value": 135,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 7 total arc voltage, 2 × 135, in V",
+    "value": 270,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 first fall rate, 150 ÷ 0.2, in A per ms",
+    "value": 750,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 time to zero at 4 ms, in ms",
+    "value": 4.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 time to zero at 8 ms, in ms",
+    "value": 8.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 8 L at 8 ms, 0.05 × 8, in mH",
+    "value": 0.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 8 first fall rate, 150 ÷ 0.4, in A per ms",
+    "value": 375,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 8 slip: iR left out, 50 ÷ 0.4, in A per ms",
+    "value": 125,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 9 arc voltage per pole, in V",
+    "value": 150,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 9 both poles, 2 × 150, in V",
+    "value": 300,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 9 time to zero, both poles, in ms",
+    "value": 3.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 9 level, one pole, (220 − 150) ÷ 0.05, in kA",
+    "value": 1.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 10 arc voltage per pole, in V",
+    "value": 180,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 10 level, (220 − 180) ÷ 0.05, in A",
+    "value": 800,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 10 slip: both poles, (360 − 220) ÷ 0.05, in A",
+    "value": 2800,
+    "kind": "computed"
+   },
+   {
+    "label": "Example CT ratio, primary, in A",
+    "value": 500,
+    "kind": "assumed"
+   },
+   {
+    "label": "Example CT ratio, secondary, in A",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay plug setting, in A",
+    "value": 2.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay TMS",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Standard inverse constant k",
+    "value": 0.14,
+    "kind": "constant",
+    "source": 9
+   },
+   {
+    "label": "Standard inverse exponent",
+    "value": 0.02,
+    "kind": "constant",
+    "source": 9
+   },
+   {
+    "label": "Secondary injection current, in A",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "PSM at 10 A, 10 ÷ 2.5",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "4 to the power 0.02",
+    "value": 1.0281,
+    "kind": "computed"
+   },
+   {
+    "label": "Expected trip time at TMS 0.5, in s",
+    "value": 2.49,
+    "kind": "computed"
+   },
+   {
+    "label": "Trip time at TMS 1, in s",
+    "value": 4.98,
+    "kind": "computed"
+   },
+   {
+    "label": "Primary injection current, in A",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Wrong CT fitted, primary, in A",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Relay current with the wrong CT, 1000 ÷ 200, in A",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "PSM with the wrong CT, 5 ÷ 2.5",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Trip time with the wrong CT, in s",
+    "value": 5.01,
+    "kind": "computed"
+   },
+   {
+    "label": "Relay rated current, in A",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 15 board voltage, in V",
+    "value": 110,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 15 loop resistance, in ohms",
+    "value": 0.02,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 15 current when the contacts part, in kA",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 15 level, (110 − 100) ÷ 0.02, in A",
+    "value": 500,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 15 slip: arcs left out, 110 ÷ 0.02, in A",
+    "value": 5500,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 16 spare breaker AC rating, in V",
+    "value": 440,
+    "kind": "assumed"
+   },
+   {
+    "label": "Arc energy, up to about this many times the starting energy",
+    "value": 1.5,
+    "kind": "constant",
+    "source": 3
+   },
+   {
+    "label": "Prospective current, in kA",
+    "value": 4.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3 arc voltage per pole, opening, in V",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 4 level, in kA",
+    "value": 2.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 voltage driving the fall, 270 − 220 + 100, in V",
+    "value": 150,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 10 level, in kA",
+    "value": 0.8,
+    "kind": "computed"
+   },
+   {
+    "label": "4 to the power 0.02, minus 1, rounded",
+    "value": 0.0281,
+    "kind": "computed"
+   },
+   {
+    "label": "Phone width, in pixels",
+    "value": 360,
+    "kind": "assumed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A DC breaker has no current zero to wait for, so it must force one. It does that by raising its arcs’ voltage above the supply’s. Protection then has to be proved, not trusted.\n\nOn AC, lesson 2’s arc died at a current zero. DC has no natural current zero.[^1] Take a 220 V battery board with a short past a two-pole breaker. Go round the loop, and the battery’s voltage U is shared three ways. Part drives the current through the loop’s resistance, as iR. Part appears across its inductance, as L × di/dt. The rest holds the arcs, as Ua. So L × di/dt = U − iR − Ua. The chute cools and stretches each arc, which raises its voltage.[^2] The two poles’ arcs are in series, so their voltages add. Once Ua beats U − iR, the current falls. But as it falls, iR shrinks. Near zero, only Ua is left to oppose U. So the break succeeds only if Ua > U.[^3] Below that, the current levels off at (U − Ua) ÷ R, and the arcs burn on.\n\nThe pace is set by L ÷ R, the time constant. With R 0.05 Ω and L 0.2 mH, it is 4 ms. Say the contacts part at 2 kA with Ua at 270 V. The current falls at first at (270 − 220 + 100) ÷ 0.2 = 750 A per ms. It reaches zero 4.4 ms later. The breaker must also absorb the arc’s energy. That can be about 1.5 times the energy at the start of the break.[^3] On an insulated DC board, a second earth fault can leave one pole breaking the full voltage, with too little arc voltage.[^4] Textbooks add that a chute’s magnetic drive comes from the current itself. So a small DC fault can arc for longer than a big one. This picture is a simplified sketch, with a steady arc voltage and a steady battery voltage.\n\nProtection is a chain: a CT, its wiring, the relay and the breaker’s trip. Secondary injection tests the relay. Primary injection tests the relay and the CT circuit that feeds it.[^5] A passed secondary test tells you nothing about the CT or its wiring to the relay.[^7] Primary injection trips the breaker too.[^6] It also checks the CT’s ratio and polarity.[^8] Take a relay set at 2.5 A and TMS 0.5 on standard inverse. Inject 10 A, and PSM is 4. Lesson 4’s curve, t = TMS × 0.14 ÷ (PSM^0.02 − 1), gives 2.49 s.[^9] Now fit a 1000/5 CT where the drawing shows 500/5. Secondary injection still passes. Primary injection of 1000 A gives the relay only 5 A, and the trip takes 5.01 s. This is the last link in why only the pump’s own breaker opens on its short. The settings choose that breaker, and a primary test proves the chain will carry them out.\n\n**A DC break succeeds only once the arcs’ voltage beats the supply’s, and protection is proved only when the test reaches every part: secondary injection proves the relay, primary injection the whole chain.[^5]**"
+ },
+ "analogy": {
+  "text": "Picture a heavy boat driven ahead by an engine you cannot stop. A tug made fast astern pulls back to stop her. The water’s drag helps while she is fast, but fades as she slows. If the tug pulls less than the engine pushes, she slows to a steady crawl and never stops. If the tug pulls harder, she stops. The heavier the boat, the longer the stop takes. The engine is the battery, the drag the resistance, her mass the inductance and the tug the arcs.",
+  "breaks": "Water drag grows faster than speed, while the drop across a resistance grows in step with the current. And once the current reaches zero, the arc goes out. A tug still pulling would drag the boat astern."
+ },
+ "practice": {
+  "text": "- Safety first: work on a battery board and on protection only under its procedure and permit. No switch makes a battery’s cells dead.\n- Before a breaker goes on a DC board, check it is rated for DC at that voltage. An AC rating counts on a current zero.\n- On an insulated DC board, find and clear a first earth fault promptly. A second can leave one pole breaking the full voltage.[^4]\n- To prove a relay, inject at its test terminals and compare the trip time with its curve.\n- To prove the chain, inject primary current through the CT. Check the current the relay sees, its trip time, and that the breaker opens.\n- After a CT is changed or rewired, prove it by primary injection. A secondary test cannot see it.\n- Keep a CT’s secondary shorted or connected whenever its primary can carry current, as in Transformers lesson 8.\n\n**Rules of thumb:** A DC break needs Ua > U, and each pole’s arc adds to Ua. L ÷ R sets how long the break takes. Secondary injection proves the relay. Primary injection proves the chain.\n\n**Worked example:** A relay is set at 2.5 A and TMS 0.5 on standard inverse, behind a 500/5 CT. Secondary injection of 10 A gives PSM 4, so it should trip in 2.49 s. Primary injection of 1000 A should give the relay the same 10 A and the same 2.49 s. If it trips in 5.01 s instead, the relay is seeing 5 A. Look for a CT of the wrong ratio.\n\n**Common mistakes**\n- Taking an AC breaker’s rating as good for the same DC voltage.\n- Assuming a smaller DC fault is easier to break. Textbooks add that a chute’s magnetic drive weakens at low current, so a small fault can arc for longer.\n- Calling the protection proved after a secondary test alone.\n- Forgetting the CTs built into a moulded-case breaker. A secondary test of its trip unit does not check them.[^10]"
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "simplified",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Protections for data centers",
+   "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:cacbc29b-5d0d-4b12-9053-696eb0b43e74/Protections-for-Data-Centers-Powered-by-Direct-Current-Technical-Paper_original.pdf",
+   "quote": "Lastly, DC power doesn’t have the natural current zero-crossing as in an AC system. Therefore, a forced zero-crossing must be created by switching and interrupting devices."
+  },
+  {
+   "n": 2,
+   "title": "ABB circuit-breakers for direct current applications",
+   "url": "https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf",
+   "quote": "it is necessary to cool and extend the arc, so that a higher and higher arc resistance is inserted in the circuit (with the consequent increase of the arc voltage Ua)."
+  },
+  {
+   "n": 3,
+   "title": "— Protection Devices for Direct Current Applications",
+   "url": "https://library.e.abb.com/public/4b22f4bae7e5424d9bf87039c3c1d0ba/9AKK108470A2501_Technical%20Application%20Paper_Protection%20Devices%20for%20Direct%20Current%20Applications.pdf",
+   "quote": "The interruption is successful only if Ua > U and if the circuit breaker can support energy Wa , which can be about 1.5 times higher than the initial energy."
+  },
+  {
+   "n": 4,
+   "title": "ABB circuit-breakers for direct current applications",
+   "url": "https://library.e.abb.com/public/37340c2cd069c912c1257385003d26d2/1SDC007104G0201.pdf",
+   "quote": "in case of a second earth fault, the CB could have to interrupt the fault current, under the worst conditions, with the full voltage applied to a single polarity and consequently with an insufficient arc voltage"
+  },
+  {
+   "n": 5,
+   "title": "Protection Relay Testing Guide | Test Intervals | Megavar",
+   "url": "https://megavar.com.au/technical-insights/protection-relay-testing-guide",
+   "quote": "Secondary injection tests the relay; primary injection tests the relay and the CT circuit that feeds it."
+  },
+  {
+   "n": 6,
+   "title": "Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits",
+   "url": "https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf",
+   "quote": "primary injection techniques (see appendix H) that trigger protective relays and lockout relay, trip circuit breakers, and initiate annunciations and indications."
+  },
+  {
+   "n": 7,
+   "title": "Protection testing the primary way | Megger",
+   "url": "https://www.megger.com/en-gb/et-online/december-2019/Protection-testing-the-primary-way",
+   "quote": "But it would tell you nothing about the CT and the connections between the CT and the relay."
+  },
+  {
+   "n": 8,
+   "title": "Operation, Maintenance, and Field Test Procedures for Protective Relays and Associated Circuits",
+   "url": "https://www.usbr.gov/power/data/fist/FIST_3-8_(9-2021).pdf",
+   "quote": "This technique also tests the CT or PT ratios, polarity, and phasing."
+  },
+  {
+   "n": 9,
+   "title": "IEC 60255-151 Inverse-Time Curve Constants Explained | GridAPM",
+   "url": "https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants",
+   "quote": "The four classic families are Standard Inverse (k = 0.14, α = 0.02), Very Inverse (k = 13.5, α = 1), Extremely Inverse (k = 80, α = 2) and Long-Time Inverse (k = 120, α = 1)."
+  },
+  {
+   "n": 10,
+   "title": "Primary vs secondary injection testing of molded case circuit breakers",
+   "url": "https://www.eaton.com/content/dam/eaton/services/eess/eess-documents/eaton-eess-mccb-primary-vs-secondary-injection-testing-mz027042en.pdf",
+   "quote": "It should be noted that the secondary injection test does not validate the integral current transformers within the circuit breakers"
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

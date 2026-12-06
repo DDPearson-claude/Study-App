@@ -1,0 +1,687 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T04:50:54.940Z",
+ "startedAt": "2026-12-06T04:50:54.940Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i4",
+  "title": "Settings: the trip unit and the relay",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is this: as you change each setting, the plug setting slides the relay’s curve sideways and the TMS slides it up and down, while the trip time at the fault line recomputes.",
+   "title": "Shape the curve",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "Fourteen small screens share one picture. Six show an idea and eight ask you to try it.\n\nThe picture. A time-current chart on log-log axes. Current runs along the bottom, 100 A to 100 kA in primary amps, marked at each power of ten. Time runs up the side, 0.01 s to 1000 s, marked the same way. One curve is drawn in ink. A vertical fault-current line crosses the chart. A round handle about 40 px across sits at its foot. It snaps to 100, 120, 150, 200, 250, 300, 400, 500, 600 and 800 in each decade. A dot marks where it meets the curve.\n\nA Mode switch picks Trip unit or Relay. The controls under the chart wrap onto rows on a phone. No word ever splits.\n\nTrip unit mode shows Q11 from lesson 3. It is an example 400 A breaker, and every setting is an example. There are four steppers. Each is also a handle on the curve. L pickup, 160 to 400 A in steps of 20, opening at 320 A. S pickup, 0.6 to 3.0 kA in steps of 0.1, opening at 1.2 kA. S delay, 0.1 to 0.4 s in steps of 0.1, opening at 0.2 s. I pickup, 1.5 to 10 kA in steps of 0.5, opening at 2.5 kA, as in lesson 3. There are two switches. I starts on and G starts off.\n\nThe trip unit’s rule. Each part gives a time at each current. Each part takes over above its own pickup. Long-time: below its pickup it never trips. There the curve rises off the top. Above it, t = 360 s × (pickup ÷ I)². It is a sketch: twice the current, a quarter of the time. Short-time: at or above its pickup, it waits its delay. Instantaneous: at or above its pickup, 0.02 s. That is an example opening time, with no deliberate delay. Drag S pickup past I pickup and it pushes I pickup along. Small teal labels name each part by its job: “Long-time: overload”, “Short-time: waits”, “Instantaneous: no delay”. With I off, the short-time step runs on to the right edge. Switching G on adds a dashed earth-fault curve, labelled “G: earth-fault current only”. It has an example 120 A pickup and 0.2 s delay. The readouts ignore it. Three readout tiles wrap: Fault current, Trip time in s to two decimals, and Trips on. Trips on reads L, S, I or none.\n\nRelay mode shows a relay rated 5 A, fed by a CT. There are two named choices. CT: 200/5, 500/5 or 1000/5, opening 500/5. Curve: Standard, Very or Extremely inverse, opening Standard. There are two steppers. Plug setting: 50% to 200% in steps of 25%, opening 50%. TMS: 0.05 to 1.00 in steps of 0.05, opening 0.10. Drag the curve sideways to set the plug. Drag it up or down to set the TMS.\n\nThe relay’s rule. Is is the current the relay starts at. It is the plug percentage of 5 A, in the secondary. Multiply by the CT ratio to put it in primary amps. The secondary current is the fault current ÷ the CT ratio. PSM is the secondary current ÷ Is. Then t = TMS × k ÷ (PSM^α − 1). For standard inverse, k is 0.14 and α is 0.02. Very inverse uses 13.5 and 1. Extremely inverse uses 80 and 2. The curve is drawn against primary amps. It starts where it drops below 1000 s and stops at PSM 20. After any change, the last curve stays as a faint dashed ghost. That shows the move. Three readout tiles wrap: Secondary current in A to one decimal, PSM to two decimals, Trip time in s to two decimals. Past PSM 20 they read “past 20”. At PSM 1 or below they read “no trip”. Under them sits the working, with its numbers in, from Is to t. For example: “t = 0.10 × 0.14 ÷ (8^0.02 − 1) = 0.33 s”.\n\nScreen 1, try it, typed, Still there?. Relay mode, opening settings, no fault line, no readouts or working. “A 500/5 CT carries 2000 A in its primary. What current flows round its secondary?” A field in A. Answer 20 A. Slips: 400, “That divides by 5 alone. 500/5 is 100 to 1.”; 4, “That divides by 500 alone. Multiply by 5 as well.” Hint when wrong: “Secondary = primary × 5 ÷ 500.” A right Check says “Still there.” Why: “2000 × 5 ÷ 500 = 20 A. The CT steps the current down 100 to 1.” Read: the question. Still: as above.\n\nScreen 2, show. Trip unit mode, the opening settings, the fault line at 2 kA. The words: “A trip unit and a relay answer one question. How long should the breaker wait at this current? The answer is a curve. Current runs along the bottom and time up the side. Both use power-of-ten scales. Your fuses and MCBs each had one fixed curve. Q11’s trip unit draws its curve in parts. Each part moves. Long-time trips sooner as the overload grows. Short-time waits a set delay. That lets a breaker nearer the fault clear it first. Instantaneous trips with no deliberate delay.” Read: “Q11’s curve has three parts. Long-time handles overload. Short-time waits a set delay. Instantaneous has none.” Still: as above.\n\nScreen 3, try it, typed. Screen 2’s picture, Trip time and Trips on as ?. “Q11 is set to L 320 A, S 1.2 kA with a 0.2 s delay, and I 2.5 kA. A 2 kA fault flows. How long does Q11 wait?” A field in s. Answer 0.2 s. Slips: 9.2, “That is the long-time part. Past the short-time pickup, short-time takes over.”; 0.02, “2 kA is short of the 2.5 kA instantaneous pickup.” Hint when wrong: “Find the highest pickup 2 kA has passed. That part sets the time.” Why: “2 kA is past the long-time and short-time pickups. It is short of instantaneous. So short-time has taken over, and Q11 waits its 0.2 s delay. Long-time alone would take 360 × (320 ÷ 2000)² = 9.2 s.” Read: the question. Still: as above.\n\nScreen 4, show. I and G to switch, the fault line at 10 kA. The words: “Each part moves on its own. The long-time pickup suits the load the cable carries. A longer short-time delay gives the breaker below more time. Now switch I off. The short-time delay now runs on to the right edge. A 10 kA fault now waits 0.2 s instead of 0.02 s. That is ten times as long, so ten times the I²t. The breaker must carry the fault for all of it. Switch G on. It adds an earth-fault curve. G needs an earthed board.” Read: “With I off, the short-time step runs on to the right edge. A 10 kA fault now waits 0.2 s, not 0.02 s. G adds a dashed earth-fault curve.” Still: I off, G on.\n\nScreen 5, try it. Screen 4’s picture with I on. “An incomer’s instantaneous region overlaps Q11’s. So both trip on a big fault. Someone suggests switching the incomer’s instantaneous off. What must be checked first?” Under the question: “The chart shows Q11 alone. Lesson 5 draws the two curves together.” Three choices, in this order: “Nothing: waiting longer can only help”; “That the incomer can carry the fault for its whole short-time delay”; “That its long-time pickup is above the load”. Right, the second. Hint for the first: “Waiting longer lets the fault’s I²t grow. Something must survive that.” Hint for the third: “Long-time handles overload. This fault is far bigger.” Why: “With I off, the incomer holds the biggest fault for its whole short-time delay. It must be rated to carry that current for that time.” Read: the question. Still: as above.\n\nScreen 6, show. Relay mode, plug 100%, the fault line at 2000 A. The words: “A relay makes the same decision from outside the breaker. A CT feeds it a small copy of the line current. When its time runs out, it trips the breaker through the breaker’s trip coil. Its plug setting is the current it starts at, Is. It is a percentage of its rated 5 A. The plug setting multiplier, PSM, is the current it sees divided by Is.[^1] At 100% on a 500/5 CT, the relay starts at 5 A. A 2000 A fault gives 20 A. So PSM is 4.” Read: “At 100% on a 500/5 CT, the relay starts at 5 A, or 500 A primary. A 2000 A fault gives 20 A in the secondary and a PSM of 4.” Still: as above.\n\nScreen 7, try it, typed. Plug 50%, fault 2000 A, PSM and Trip time as ?. “The plug is now at 50%. The fault is still 2000 A in the primary of the 500/5 CT. What is the PSM?” A field with no unit. Answer 8. Slips: 4, “That divides by the full 5 A. At 50%, it starts at 2.5 A.”; 0.08, “That divides secondary amps by a primary setting. Keep both on one side.”; 800, “That divides primary amps by a secondary setting. Keep both on one side.” Hint when wrong: “Work Is in secondary amps, then divide 20 A by it.” Why: “Is = 50% × 5 A = 2.5 A. The secondary carries 20 A, so PSM = 20 ÷ 2.5 = 8. On the primary side, 2000 ÷ 250 A gives 8 too.” Read: the question. Still: as above.\n\nScreen 8, show. Standard inverse, plug 50%, TMS 1.00, fault 2500 A. The words: “The relay then waits a time worked from PSM. The rule is t = TMS × k ÷ (PSM^α − 1). The constants k and α give the curve’s shape. For standard inverse, k is 0.14 and α is 0.02.[^2] TMS scales every time on the curve. Check it at PSM 10 and TMS 1. 10^0.02 is 1.0471, so t = 0.14 ÷ 0.0471 = 2.97 s. Engineers use this as a check: standard inverse gives about 3 s at ten times setting and TMS 1.” Read: “At PSM 10 and TMS 1, the working reads t = 1.00 × 0.14 ÷ (10^0.02 − 1) = 2.97 s.” Still: as above.\n\nScreen 9, try it, typed. TMS 0.10, fault 2000 A, Trip time as ?. “Back to PSM 8 and the 2000 A fault. Standard inverse, TMS 0.1. How long does the relay wait? Give it to two decimal places.” A field in s. Answer 0.33 s. Slips: 3.30, “That leaves out TMS. Multiply by 0.1.”; 0.19, “Those are very inverse constants. Standard is 0.14 and 0.02.”; 0.35, “Keep four decimals in 8^0.02. It is 1.0425.” Hint when wrong: “Work 8^0.02 first, then take 1 away.” Why: “8^0.02 = 1.0425. So t = 0.1 × 0.14 ÷ 0.0425 = 0.33 s.” Read: the question. Still: as above.\n\nScreen 10, show. Plug and TMS to change, fault 2000 A. The words: “The two settings do different jobs. At a given TMS, the time depends only on PSM. So doubling the plug doubles the current at every point on the curve. On a log scale, doubling is the same step everywhere. The whole curve slides sideways. TMS multiplies every time instead. So the curve slides up or down. That is why a relay’s own chart puts PSM along the bottom. One curve serves every plug setting.” Read: “From 50% to 100%, the curve slides right of its ghost. At 2000 A the trip time rises from 0.33 s to 0.50 s.” Still: plug 100%, TMS 0.10, the 50% curve as the ghost.\n\nScreen 11, try it. The opening settings. “The relay now starts at 250 A in the primary. You want it to ignore everything up to 450 A. Which setting do you change?” Three choices, in this order: “The TMS”; “The curve”; “The plug setting”. Right, the third. Hint for the first: “TMS slides the curve up or down. It still starts at 250 A.” Hint for the second: “Every curve starts at the same Is. Only the shape changes.” Why: “The plug setting is Is, the current it starts at. At 100% it starts at 500 A. TMS changes only how long it waits.” Read: the question. Still: as above.\n\nScreen 12, show. Curve to switch, plug 50%, TMS 0.10, fault 2000 A. The words: “The curve choice sets the shape. Very and extremely inverse fall more steeply. At 2000 A, PSM 8, standard waits 0.33 s, very 0.19 s and extremely 0.13 s. Now take the fault to 500 A, PSM 2. The order flips: 1.00 s, 1.35 s and 2.67 s. A steeper curve waits longer on a small overcurrent and acts faster on a big fault. So extremely inverse suits grading with fuses. It also rides through switch-on surges on feeders such as pumps.” Read: “Very inverse falls more steeply than the standard curve’s ghost. At 2000 A it waits 0.19 s, against standard’s 0.33 s. At 500 A the order flips: very inverse waits 1.35 s against standard’s 1.00 s.” Still: very inverse, the standard curve as the ghost.\n\nScreen 13, try it, typed, the first of two mixed puzzles. CT 1000/5, plug 100%, very inverse, TMS 0.20, fault 2 kA, readouts as ?. “An incomer’s relay has a 1000/5 CT, plug 100%, very inverse, TMS 0.2. A 2 kA fault flows. How long does it wait? Give it to two decimal places.” A field in s. Answer 2.70 s. Slips: 13.5, “That leaves out TMS.”; 1.35, “Take 1 from PSM before dividing.” Hint when wrong: “Find the secondary current and PSM first.” Why: “The secondary carries 2000 ÷ 200 = 10 A. The relay starts at 5 A, so PSM = 2. t = 0.2 × 13.5 ÷ (2 − 1) = 2.70 s.” Read: the question. Still: as above.\n\nScreen 14, try it, the last mixed puzzle. Trip unit mode, the opening settings. “Q11’s short-time delay and a relay’s TMS do the same kind of job. What is it?” Three choices, in this order: “They set the current where it starts”; “They set how long it waits”; “They set how big a fault it can break”. Right, the second. Hint for the first: “That is the job of a pickup or a plug setting.” Hint for the third: “Breaking capacity is the breaker’s rating, Icu. No setting changes it.” Why: “Each device has both kinds of setting. A pickup or plug says where it starts. A delay or TMS says how long it waits once it has.” Read: the question. Still: as above.",
+   "ignores": "The trip unit’s curve is drawn as one sharp line. A real curve is a band, with tolerances on every pickup and time. Lesson 5 draws bands. The long-time shape is a sketch of an inverse-time curve. Makers differ. Many add a long-time delay setting. The short-time step is drawn flat. Many units also offer a sloped short-time option. The 0.02 s instantaneous floor is an example of a breaker’s own opening time. The relay’s curve is not drawn past PSM 20, where makers differ. The CT is drawn as perfect, with no saturation on a big fault. The relay time is the relay’s alone. The breaker’s own opening time adds to it.",
+   "numbers": [
+    {
+     "label": "Screen, 1 to 14 (the stepper)",
+     "value": 0,
+     "kind": "control"
+    },
+    {
+     "label": "Number of screens",
+     "value": 14,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screens that show an idea",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Screens that ask you to try it",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Chart current range, low end, in A",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Chart current range, high end, in kA",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Chart time range, low end, in s",
+     "value": 0.01,
+     "kind": "assumed"
+    },
+    {
+     "label": "Chart time range, high end, in s",
+     "value": 1000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Q11's example rating, in A",
+     "value": 400,
+     "kind": "assumed"
+    },
+    {
+     "label": "L pickup, opening, in A",
+     "value": 320,
+     "kind": "control"
+    },
+    {
+     "label": "L pickup range, low end, in A",
+     "value": 160,
+     "kind": "assumed"
+    },
+    {
+     "label": "L pickup step, in A",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "S pickup, opening, in kA",
+     "value": 1.2,
+     "kind": "control"
+    },
+    {
+     "label": "S pickup range, low end, in kA",
+     "value": 0.6,
+     "kind": "assumed"
+    },
+    {
+     "label": "S pickup range, high end, in kA",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "S delay, opening, in s",
+     "value": 0.2,
+     "kind": "control"
+    },
+    {
+     "label": "S delay range, low end, in s",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "S delay range, high end, in s",
+     "value": 0.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "I pickup, opening, in kA",
+     "value": 2.5,
+     "kind": "control"
+    },
+    {
+     "label": "I pickup range, low end, in kA",
+     "value": 1.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "I pickup range, high end, in kA",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Long-time sketch constant, in s",
+     "value": 360,
+     "kind": "assumed"
+    },
+    {
+     "label": "Instantaneous example opening time, in s",
+     "value": 0.02,
+     "kind": "assumed"
+    },
+    {
+     "label": "G example pickup, in A",
+     "value": 120,
+     "kind": "assumed"
+    },
+    {
+     "label": "G example delay, in s",
+     "value": 0.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Long-time time at 2 kA, 360 × (320 ÷ 2000)², in s",
+     "value": 9.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Example fault for the I switch, in kA",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Times longer with I off, 0.2 ÷ 0.02",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Relay rated current, in A",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Plug setting, opening, in %",
+     "value": 50,
+     "kind": "control"
+    },
+    {
+     "label": "Plug setting range, high end, in %",
+     "value": 200,
+     "kind": "assumed"
+    },
+    {
+     "label": "Plug setting step, in %",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "TMS, opening",
+     "value": 0.1,
+     "kind": "control"
+    },
+    {
+     "label": "TMS range, low end",
+     "value": 0.05,
+     "kind": "assumed"
+    },
+    {
+     "label": "TMS range, high end",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example CT ratio, primary amps per 5 A",
+     "value": 500,
+     "kind": "assumed"
+    },
+    {
+     "label": "Example fault current, primary, in A",
+     "value": 2000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Secondary current, 2000 × 5 ÷ 500, in A",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Is at 50%, 50% × 5, in A",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Is at 50%, primary, 2.5 × 100, in A",
+     "value": 250,
+     "kind": "computed"
+    },
+    {
+     "label": "Is at 100%, primary, in A",
+     "value": 500,
+     "kind": "computed"
+    },
+    {
+     "label": "PSM at 100%, 20 ÷ 5",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "PSM at 50%, 20 ÷ 2.5",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Standard inverse k",
+     "value": 0.14,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Standard inverse α",
+     "value": 0.02,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Very inverse k",
+     "value": 13.5,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Very inverse α",
+     "value": 1,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Extremely inverse k",
+     "value": 80,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Extremely inverse α",
+     "value": 2,
+     "kind": "constant",
+     "source": 2
+    },
+    {
+     "label": "Highest PSM drawn",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Fault for the check, PSM 10 at 50%, in A",
+     "value": 2500,
+     "kind": "computed"
+    },
+    {
+     "label": "10^0.02",
+     "value": 1.0471,
+     "kind": "computed"
+    },
+    {
+     "label": "Standard inverse at PSM 10, TMS 1, in s",
+     "value": 2.97,
+     "kind": "computed"
+    },
+    {
+     "label": "Standard inverse check time at ten times setting, in s",
+     "value": 3,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "8^0.02",
+     "value": 1.0425,
+     "kind": "computed"
+    },
+    {
+     "label": "Standard inverse, PSM 8, TMS 0.1, in s",
+     "value": 0.33,
+     "kind": "computed"
+    },
+    {
+     "label": "Very inverse, PSM 8, TMS 0.1, in s",
+     "value": 0.19,
+     "kind": "computed"
+    },
+    {
+     "label": "Extremely inverse, PSM 8, TMS 0.1, in s",
+     "value": 0.13,
+     "kind": "computed"
+    },
+    {
+     "label": "Standard inverse, PSM 4, TMS 0.1, in s",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Fault for PSM 2 at 50%, in A",
+     "value": 500,
+     "kind": "assumed"
+    },
+    {
+     "label": "Standard inverse, PSM 2, TMS 0.1, in s",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Very inverse, PSM 2, TMS 0.1, in s",
+     "value": 1.35,
+     "kind": "computed"
+    },
+    {
+     "label": "Extremely inverse, PSM 2, TMS 0.1, in s",
+     "value": 2.67,
+     "kind": "computed"
+    },
+    {
+     "label": "Incomer CT ratio, primary amps per 5 A",
+     "value": 1000,
+     "kind": "assumed"
+    },
+    {
+     "label": "Incomer TMS",
+     "value": 0.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Incomer secondary current, 2000 ÷ 200, in A",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Incomer PSM, 10 ÷ 5",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Incomer time, 0.2 × 13.5 ÷ 1, in s",
+     "value": 2.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Final-circuit RCD rating, in mA",
+     "value": 30,
+     "kind": "constant"
+    }
+   ]
+  },
+  "explain": {
+   "text": "A trip unit and a relay answer the same question. How long should the breaker wait at this current? Each answers with a curve of time against current. You set that curve to do three things. The breaker should ignore normal load. It should wait while a breaker nearer a fault clears it. And it should open fast on a fault nobody else will clear.\n\nA breaker’s built-in [[trip unit]] draws its curve in parts. Each part moves. Your fuses and MCBs each had one fixed curve. Long-time guards cables and equipment against overload. The bigger the overload, the sooner it trips.[^4] Its pickup sits just above the load the circuit should carry. Short-time waits a set delay on bigger currents. That delay gives a downstream breaker time to clear the fault first.[^5] Above its pickup, instantaneous trips with no deliberate delay.[^6] Each part takes over above its own pickup. Take Q11’s example settings and a 2 kA fault. It is past the 1.2 kA short-time pickup. It is short of the 2.5 kA instantaneous pickup. So Q11 waits its 0.2 s delay. A fourth part, G, watches earth-fault current. It needs grading as carefully as the rest.[^7] It works only where an earth fault draws real current. On an insulated board, a first earth fault draws very little. You met that in Insulated systems.\n\nA relay makes the same decision from outside the breaker. A CT feeds it a small copy of the line current. When its time runs out, it trips the breaker through the breaker’s trip coil. Its [[plug setting]] is the current it starts at, Is. Here it is set as a percentage of the relay’s rated 5 A. The plug setting multiplier, PSM, is the current the relay sees divided by Is.[^1] Work it all on one side of the CT. Take a 500/5 CT with the plug at 50%. Is is 2.5 A in the secondary, or 250 A in the primary. A 2000 A fault puts 20 A round the secondary. So PSM = 20 ÷ 2.5 = 8. On the primary side, 2000 ÷ 250 gives the same 8.\n\nThe relay then waits a time t = TMS × k ÷ (PSM^α − 1). The constants k and α give the curve’s shape. Standard inverse uses 0.14 and 0.02. Very inverse uses 13.5 and 1. Extremely inverse uses 80 and 2.[^2] A steeper curve waits longer on a brief peak of load current. So extremely inverse suits grading with fuses. It also suits feeders with surges at switch-on, such as pumps.[^8] The [[time multiplier setting]], TMS, scales every time on the curve. Check standard inverse at PSM 10 and TMS 1. 10^0.02 is 1.0471, so t = 0.14 ÷ 0.0471 = 2.97 s. Engineers use this as a check: standard inverse gives about 3 s at ten times setting and TMS 1.[^3] At PSM 8 and TMS 0.1, it gives 0.33 s. For a given TMS, the time depends only on PSM. So raising the plug multiplies every current on the curve by the same amount. On a log scale, that slides the whole curve sideways. TMS multiplies every time instead. So it slides the curve up or down.\n\nThis picture is simplified. Each curve is drawn as one sharp line. Real curves are bands with tolerances.\n\n**A trip unit or a relay is set with two kinds of setting. A pickup or plug says where it starts. A delay or TMS says how long it waits.**"
+  },
+  "analogy": {
+   "text": "A time-delayed S-type RCD at the head of a board does the same two jobs. Its rated residual current says where it starts. Its built-in delay says how long it waits. That delay lets a 30 mA RCD on the final circuit clear an earth fault first. Then only that circuit goes off. A trip unit’s short-time pickup and delay do the same two jobs, made adjustable. So do a relay’s plug and TMS.",
+   "breaks": "An S-type RCD’s settings are fixed when it is made. A relay’s are set on site. Its wait follows a curve you choose. An RCD also measures leakage to earth, not the line current."
+  },
+  "practice": {
+   "text": "- Safety first: settings come from the board’s protection study. Change one only with authority, record it, and prove it afterwards.\n- For a trip unit, set the long-time pickup just above the load the cable should carry. Keep it no higher than the cable allows.\n- Set the short-time pickup and delay so a downstream breaker clears its own faults first.\n- Set the instantaneous pickup above anything a downstream breaker should clear. Leave it on unless the breaker can carry a fault for the whole short-time delay.\n- On an earthed board, grade G as carefully as the rest.\n- For a relay, find Is in secondary amps. It is the plug percentage times the relay’s rating. Convert it to primary amps with the CT ratio.\n- Work PSM on one side of the CT. Then work t = TMS × k ÷ (PSM^α − 1).\n- Choose the plug for where it starts, the TMS for how long it waits, and the curve for its shape.\n\n**Rules of thumb:** The plug slides the curve sideways and TMS slides it up and down. PSM comes out the same on either side of the CT. Standard inverse at PSM 10 and TMS 1 gives about 3 s.[^3] Use it as a quick check on any working. A steeper curve waits longer on small overcurrents and acts faster on big faults.\n\n**Worked example:** A 500/5 CT feeds a relay set at 50%, TMS 0.1. Is is 2.5 A, or 250 A primary. A 2000 A fault gives 20 A round the secondary, so PSM is 8. Standard inverse: 8^0.02 = 1.0425, so t = 0.1 × 0.14 ÷ 0.0425 = 0.33 s. Very inverse: 0.1 × 13.5 ÷ 7 = 0.19 s. Extremely inverse: 0.1 × 80 ÷ 63 = 0.13 s.\n\n**Common mistakes**\n- Changing TMS to make the relay start at a higher current. TMS only changes the wait. The plug sets the start.\n- Dividing secondary amps by a primary setting. Keep both on one side of the CT.\n- Switching off the instantaneous to help discrimination, without checking the breaker can carry the fault for the short-time delay. Overlapping instantaneous regions can defeat discrimination.[^6] But this fix holds the biggest faults longer.\n- Forgetting G. A poorly graded G can trip the main breaker before the feeder’s.[^7]\n- Working the rule far past PSM 20. The rule here is worked only up to PSM 20. Beyond that, check the relay’s own data."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "simplified",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "Technical Manual",
+    "url": "https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf",
+    "quote": "top is the operating time ● T is the time multiplier setting ● I is the measured current ● Is is the current threshold setting. The ratio I/Is is sometimes defined as ‘M’ or ‘PSM’ (Plug Setting Multiplier)."
+   },
+   {
+    "n": 2,
+    "title": "IEC 60255-151 Inverse-Time Curve Constants Explained | GridAPM",
+    "url": "https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants",
+    "quote": "The four classic families are Standard Inverse (k = 0.14, α = 0.02), Very Inverse (k = 13.5, α = 1), Extremely Inverse (k = 80, α = 2) and Long-Time Inverse (k = 120, α = 1)."
+   },
+   {
+    "n": 3,
+    "title": "Technical Manual",
+    "url": "https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf",
+    "quote": "This characteristic is commonly known as the 3/10 characteristic, i.e. at ten times setting current and TMS of 1 the relay will operate in 3 seconds."
+   },
+   {
+    "n": 4,
+    "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+    "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+    "quote": "Long-time Protects conductors and equipment from sustained overloads. It has an inverse-time response: the greater the overload, the shorter the operating time."
+   },
+   {
+    "n": 5,
+    "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+    "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+    "quote": "S Short-time Responds to higher overcurrents with an intentional delay, allowing a downstream device time to clear a fault first."
+   },
+   {
+    "n": 6,
+    "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+    "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+    "quote": "Trips without intentional delay above its pickup. It limits fault duration but can defeat selectivity when upstream and downstream instantaneous regions overlap."
+   },
+   {
+    "n": 7,
+    "title": "LSI vs LSIG: Coordination, Fault Current & Ontario Code | ETEM Engineering",
+    "url": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig",
+    "quote": "A poorly coordinated G function can trip the main before the feeder device."
+   },
+   {
+    "n": 8,
+    "title": "Technical Manual",
+    "url": "https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf",
+    "quote": "make the relay particularly suitable for grading with fuses and also for protection of feeders which are subject to peak currents on switching in, such as feeders supplying refrigerators, pumps, water heaters etc."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: skill -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 60rem; }\n  .lead, .caption, .task, .say, .fb, .why, .done, .work { max-width: 34rem; }\n  .pz > * + *, #stepbox > * + *, .side > * + *, .pane > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.12rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-weight: 400; line-height: 1.6; }\n  /* The picture and the puzzle: stacked on a phone, side by side when there is room. */\n  .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 14px 24px; align-items: start; }\n  .pane, .side { margin: 0; min-width: 0; }\n  .pane .dev { max-width: 26rem; margin: 0 auto; }\n  .pane .dev + .wrap { margin-top: 6px; }\n  .wrap { position: relative; max-width: 26rem; margin-inline: auto; }\n  svg.pic { display: block; width: 100%; max-width: 26rem; margin-inline: auto; height: auto; -webkit-user-select: none; user-select: none; }\n  svg.pic * { pointer-events: none; }\n  /* Touch areas over the drawing: the fault handle's track, and the curve itself. */\n  .grip { position: absolute; touch-action: none; border-radius: 10px; }\n  .grip:focus { outline: none; }\n  .grip:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 2px; }\n  .fgrip { cursor: ew-resize; }\n  .pgrip { cursor: move; }\n  .ctl { max-width: 26rem; margin-inline: auto; display: grid; gap: 12px; }\n  .grp .k-label { margin: 0 0 6px; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .ctl .row .k-btn { flex: 1 1 6.5rem; min-height: 44px; white-space: normal; }\n  .sw .k-btn[aria-pressed=\"true\"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }\n  .spins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 8px 16px; }\n  .spin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }\n  .spin .nm { flex: 1 1 6rem; font-weight: 600; }\n  .spin .ud { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }\n  .spin .ud .k-btn { width: 44px; min-width: 44px; height: 44px; padding: 0; font-size: 1.25rem; line-height: 1; }\n  .spin .val { min-width: 4.8rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .ghint { margin: 0; }\n  .side .k-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }\n  .work { font-variant-numeric: tabular-nums; line-height: 1.65; }\n  .work p { margin: 0; }\n  .tools .k-btn { flex: 0 1 auto; padding-inline: 16px; }\n  .picks { display: flex; flex-direction: column; gap: 8px; }\n  .picks .k-btn { width: 100%; min-height: 48px; font-size: 1.05rem; white-space: normal; }\n  .picks .k-btn[aria-pressed=\"true\"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }\n  .picks .k-btn .opt { text-align: center; }\n  .fb { font-weight: 700; min-height: 1.5em; }\n  .fb.right { color: var(--k-good); }\n  .why, .done { line-height: 1.6; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n\n  /* The chart */\n  .pic .grid { stroke: var(--k-line); stroke-width: 1; }\n  .pic .ax { stroke: var(--k-muted); stroke-width: 1.2; }\n  .pic .crv { fill: none; stroke: var(--k-ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }\n  .pic .ghost { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 6 5; }\n  .pic .gcrv { fill: none; stroke: var(--k-accent); stroke-width: 2.2; stroke-dasharray: 7 5; }\n  .pic .fline { stroke: var(--k-accent2); stroke-width: 2; }\n  .pic .guide { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 3 3; }\n  .pic .dot { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }\n  .pic .knob { fill: var(--k-accent2); }\n  .pic .knobr { fill: none; stroke: var(--k-on-accent2); stroke-width: 1.6; }\n  .pic .ring { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 2; }\n  .pic text { paint-order: stroke fill; stroke: var(--k-bg); stroke-width: 3.5px; stroke-linejoin: round; }\n  .pic .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .pic .hd { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .pic .lab { font: 600 13px var(--k-font); fill: var(--k-accent); }\n  .pic .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }\n</style>\n\n<p class=\"lead\">Q11, an example 400 A breaker, and a relay rated 5 A fed by a CT, each drawn as one time-current curve on log-log axes.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <div class=\"board\">\n      <figure class=\"pane\">\n        <p class=\"k-label dev\" id=\"dev\"></p>\n        <div class=\"wrap\" id=\"wrap\">\n          <svg class=\"pic\" id=\"csvg\" viewBox=\"0 0 340 362\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"cart\"></g></svg>\n          <div class=\"grip pgrip\" id=\"pgrip\" aria-hidden=\"true\" hidden></div>\n          <div class=\"grip fgrip\" id=\"fgrip\" role=\"slider\" aria-label=\"Fault current\" tabindex=\"-1\" hidden></div>\n        </div>\n        <div class=\"ctl\" id=\"ctl\">\n          <div class=\"grp\" id=\"modeGrp\"><p class=\"k-label\">Mode</p><div class=\"row sw\" id=\"modeRow\"></div></div>\n          <div class=\"spins\" id=\"tripSpins\"></div>\n          <div class=\"grp\" id=\"swGrp\"><p class=\"k-label\">Switches</p><div class=\"row sw\" id=\"swRow\"></div></div>\n          <div class=\"grp\" id=\"ctGrp\"><p class=\"k-label\">CT</p><div class=\"row sw\" id=\"ctRow\"></div></div>\n          <div class=\"grp\" id=\"crvGrp\"><p class=\"k-label\">Curve</p><div class=\"row sw\" id=\"crvRow\"></div></div>\n          <div class=\"spins\" id=\"relSpins\"></div>\n          <p class=\"k-hint ghint\" id=\"ghint\"></p>\n        </div>\n      </figure>\n      <div class=\"side\">\n        <div class=\"k-readouts\" id=\"outs\"></div>\n        <div class=\"work\" id=\"work\"></div>\n        <p class=\"say\" id=\"say\"></p>\n        <div class=\"row tools\" id=\"tools\"></div>\n        <div class=\"picks\" id=\"picks\"></div>\n        <div id=\"ansbox\"></div>\n        <div class=\"row acts\" id=\"acts\"></div>\n        <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n        <div class=\"note why\" id=\"why\" hidden></div>\n      </div>\n    </div>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">Every setting is an example. The curves are sketches of the rules, not a maker’s data.</p>\n\n<script>\n  // ---------- the chart: current 100 A to 100 kA, time 0.01 s to 1000 s, both on power-of-ten scales ----------\n  const PL = 44, PR = 330, PT = 26, PB = 276, VBH = 362;\n  const DX = (PR - PL) / 3, DY = (PB - PT) / 5;\n  const TICKY = PB + 15, HY = PB + 40, HR = 17, TITLEY = PB + 78, TITLE0 = PB + 40, VB0 = PB + 50;\n  let vbh = VBH;\n  const xI = (a) => PL + (Math.log10(a) - 2) * DX;\n  const yT = (t) => PB - (Math.log10(t) + 2) * DY;\n  const Iof = (x) => Math.pow(10, (x - PL) / DX + 2);\n  const Tof = (y) => Math.pow(10, (PB - y) / DY - 2);\n  const SNAPS = [];\n  [100, 1000, 10000].forEach((dec) => [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8].forEach((m) => SNAPS.push(Math.round(m * dec))));\n  SNAPS.push(100000);\n  const snapFault = (a) => SNAPS.reduce((b, v) => (Math.abs(Math.log(v / a)) < Math.abs(Math.log(b / a)) ? v : b), SNAPS[0]);\n  const EPS = 1e-9;\n\n  // ---------- the trip unit's rule: Q11, an example 400 A breaker ----------\n  const LT_K = 360, INST_T = 0.02, G_PU = 120, G_T = 0.2;\n  const TRIP0 = { L: 320, S: 1200, Sd: 0.2, Ip: 2500, Ion: true, G: false };\n  const RANGE = { L: [160, 400, 20], S: [600, 3000, 100], Sd: [0.1, 0.4, 0.1], Ip: [1500, 10000, 500] };\n  // Each part's own time at a current (Infinity where it never trips).\n  function tripParts(c, a) {\n    return { L: a > c.L ? LT_K * Math.pow(c.L / a, 2) : Infinity, S: a >= c.S ? c.Sd : Infinity, I: c.Ion && a >= c.Ip ? INST_T : Infinity };\n  }\n  // Which part trips Q11: each part takes over above its own pickup. Long-time handles overload below\n  // the short-time pickup; above it short-time waits its delay; above the instantaneous pickup, 0.02 s.\n  function tripAt(c, a) {\n    if (a == null) return { t: null, on: 'none' };\n    if (c.Ion && a >= c.Ip) return { t: INST_T, on: 'I' };\n    if (a >= c.S) return { t: c.Sd, on: 'S' };\n    if (a > c.L) return { t: LT_K * Math.pow(c.L / a, 2), on: 'L' };\n    return { t: null, on: 'none' };\n  }\n  const ceil500 = (s) => Math.max(RANGE.Ip[0], Math.ceil(s / 500 - EPS) * 500);\n  // S pickup pushes I pickup along: I pickup never sits below it.\n  const fixTrip = (c) => { c.Ip = Math.max(c.Ip, ceil500(c.S)); return c; };\n  const snapTo = (v, step, lo, hi) => +K.clamp(Math.round(v / step) * step, lo, hi).toFixed(6);\n  function bumpVal(k, v, dir) {\n    if (RANGE[k]) { const R = RANGE[k]; return snapTo(v + dir * R[2], R[2], R[0], R[1]); }\n    if (k === 'plug') return snapTo(v + dir * 25, 25, 50, 200);\n    return snapTo(v + dir * 0.05, 0.05, 0.05, 1);\n  }\n\n  // ---------- the relay's rule: rated 5 A, fed by a CT ----------\n  const IR = 5, PSM_MAX = 20, T_TOP = 1000;\n  const CURVES = {\n    SI: { k: 0.14, a: 0.02, name: 'Standard inverse', btn: 'Standard' },\n    VI: { k: 13.5, a: 1, name: 'Very inverse', btn: 'Very' },\n    EI: { k: 80, a: 2, name: 'Extremely inverse', btn: 'Extremely' },\n  };\n  const ORDER = ['SI', 'VI', 'EI'], CTS = [200, 500, 1000], RELK = ['ct', 'curve', 'plug', 'tms'];\n  const REL0 = { ct: 500, curve: 'SI', plug: 50, tms: 0.1 };\n  const tCurve = (cv, tms, psm) => tms * CURVES[cv].k / (Math.pow(psm, CURVES[cv].a) - 1);\n  // Is = plug % of 5 A (secondary); × the CT ratio for primary amps. Secondary = fault ÷ ratio. PSM = secondary ÷ Is.\n  function relay(c, f) {\n    const R = c.ct / IR, Is = c.plug / 100 * IR, o = { R, Is, IsP: Is * R, sec: null, psm: null, t: null };\n    if (f == null) return o;\n    o.sec = f / R; o.psm = o.sec / Is;\n    if (o.psm > 1 + EPS && o.psm <= PSM_MAX + EPS) o.t = tCurve(c.curve, c.tms, o.psm);\n    return o;\n  }\n  const startPsm = (cv, tms) => Math.pow(1 + tms * CURVES[cv].k / T_TOP, 1 / CURVES[cv].a);   // where it drops below 1000 s\n\n  // ---------- numbers as the lesson writes them ----------\n  const fx = (v, d) => (Math.abs(v) < 0.5 * Math.pow(10, -d) ? 0 : v).toFixed(d);\n  const trim = (v, d) => String(+(+v).toFixed(d));\n  const fmtA = (a, mode) => ((mode === 'trip' ? a >= 1000 : a >= 10000) ? trim(a / 1000, 2) + ' kA' : trim(a, 0) + ' A');\n  const clean = (s) => String(s).replace(/\\[\\^\\d+\\]/g, '');\n  const opt3 = (o, want, h1, h2) => { const w = o.filter((x) => x !== want), m = {}; m[w[0]] = h1; m[w[1]] = h2; return m; };\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  const OI = ['Nothing: waiting longer can only help', 'That the incomer can carry the fault for its whole short-time delay', 'That its long-time pickup is above the load'];\n  const OP = ['The TMS', 'The curve', 'The plug setting'];\n  const OJ = ['They set the current where it starts', 'They set how long it waits', 'They set how big a fault it can break'];\n  const STEPS = [\n    { name: 'Still there?', kind: 'typed', field: 'ct', unit: 'A', decimals: 0, bare: true, base: { mode: 'relay', fault: null },\n      task: 'A 500/5 CT carries 2000 A in its primary. What current flows round its secondary?',\n      answer: 20, want: '20 A',\n      slips: [{ value: 400, hint: 'That divides by 5 alone. 500/5 is 100 to 1.' }, { value: 4, hint: 'That divides by 500 alone. Multiply by 5 as well.' }],\n      hint: 'Secondary = primary × 5 ÷ 500.', rightFb: 'Still there.',\n      why: '2000 × 5 ÷ 500 = 20 A. The CT steps the current down 100 to 1.',\n      read: 'A 500/5 CT carries 2000 A in its primary. What current flows round its secondary?' },\n    { name: 'Three parts', show: true, demo: 'parts', base: { mode: 'trip', fault: 2000 }, ctl: ['mode', 'fault', 'L', 'S', 'Sd', 'Ip'],\n      text: 'A trip unit and a relay answer one question. How long should the breaker wait at this current? The answer is a curve. Current runs along the bottom and time up the side. Both use power-of-ten scales. Your fuses and MCBs each had one fixed curve. Q11’s trip unit draws its curve in parts. Each part moves. Long-time trips sooner as the overload grows. Short-time waits a set delay. That lets a breaker nearer the fault clear it first. Instantaneous trips with no deliberate delay.',\n      read: 'Q11’s curve has three parts. Long-time handles overload. Short-time waits a set delay. Instantaneous has none.' },\n    { name: 'Which part trips?', kind: 'typed', field: 'tq', unit: 's', decimals: 1, base: { mode: 'trip', fault: 2000 }, hide: ['trip', 'on'],\n      task: 'Q11 is set to L 320 A, S 1.2 kA with a 0.2 s delay, and I 2.5 kA. A 2 kA fault flows. How long does Q11 wait?',\n      answer: 0.2, want: '0.2 s',\n      slips: [{ value: 9.2, hint: 'That is the long-time part. Past the short-time pickup, short-time takes over.' }, { value: 0.02, hint: '2 kA is short of the 2.5 kA instantaneous pickup.' }],\n      hint: 'Find the highest pickup 2 kA has passed. That part sets the time.',\n      why: '2 kA is past the long-time and short-time pickups. It is short of instantaneous. So short-time has taken over, and Q11 waits its 0.2 s delay. Long-time alone would take 360 × (320 ÷ 2000)² = 9.2 s.',\n      read: 'Q11 is set to L 320 A, S 1.2 kA with a 0.2 s delay, and I 2.5 kA. A 2 kA fault flows. How long does Q11 wait?' },\n    { name: 'Switch them', show: true, base: { mode: 'trip', fault: 10000 }, ctl: ['mode', 'fault', 'Ion', 'G', 'Sd'],\n      text: 'Each part moves on its own. The long-time pickup suits the load the cable carries. A longer short-time delay gives the breaker below more time. Now switch I off. The short-time delay now runs on to the right edge. A 10 kA fault now waits 0.2 s instead of 0.02 s. That is ten times as long, so ten times the I²t. The breaker must carry the fault for all of it. Switch G on. It adds an earth-fault curve. G needs an earthed board.',\n      read: 'With I off, the short-time step runs on to the right edge. A 10 kA fault now waits 0.2 s, not 0.02 s. G adds a dashed earth-fault curve.',\n      end: (st) => { st.trip.Ion = false; st.trip.G = true; } },\n    { name: 'Switch it off?', kind: 'pick', base: { mode: 'trip', fault: 10000 },\n      cap: 'The chart shows Q11 alone. Lesson 5 draws the two curves together.',\n      task: 'An incomer’s instantaneous region overlaps Q11’s. So both trip on a big fault. Someone suggests switching the incomer’s instantaneous off. What must be checked first?',\n      opts: OI, want: OI[1], hints: opt3(OI, OI[1], 'Waiting longer lets the fault’s I²t grow. Something must survive that.', 'Long-time handles overload. This fault is far bigger.'),\n      why: 'With I off, the incomer holds the biggest fault for its whole short-time delay. It must be rated to carry that current for that time.',\n      read: 'An incomer’s instantaneous region overlaps Q11’s. So both trip on a big fault. Someone suggests switching the incomer’s instantaneous off. What must be checked first? The chart shows Q11 alone. Lesson 5 draws the two curves together.' },\n    { name: 'A relay', show: true, base: { mode: 'relay', rel: { plug: 100 }, fault: 2000 }, ctl: ['mode', 'fault', 'ct'],\n      text: 'A relay makes the same decision from outside the breaker. A CT feeds it a small copy of the line current. When its time runs out, it trips the breaker through the breaker’s trip coil. Its plug setting is the current it starts at, Is. It is a percentage of its rated 5 A. The plug setting multiplier, PSM, is the current it sees divided by Is.[^1] At 100% on a 500/5 CT, the relay starts at 5 A. A 2000 A fault gives 20 A. So PSM is 4.',\n      read: 'At 100% on a 500/5 CT, the relay starts at 5 A, or 500 A primary. A 2000 A fault gives 20 A in the secondary and a PSM of 4.' },\n    { name: 'Work the PSM', kind: 'typed', field: 'psm', unit: '', decimals: 0, base: { mode: 'relay', fault: 2000 }, hide: ['psm', 't'],\n      task: 'The plug is now at 50%. The fault is still 2000 A in the primary of the 500/5 CT. What is the PSM?',\n      answer: 8, want: '8',\n      slips: [{ value: 4, hint: 'That divides by the full 5 A. At 50%, it starts at 2.5 A.' }, { value: 0.08, hint: 'That divides secondary amps by a primary setting. Keep both on one side.' }, { value: 800, hint: 'That divides primary amps by a secondary setting. Keep both on one side.' }],\n      hint: 'Work Is in secondary amps, then divide 20 A by it.',\n      why: 'Is = 50% × 5 A = 2.5 A. The secondary carries 20 A, so PSM = 20 ÷ 2.5 = 8. On the primary side, 2000 ÷ 250 A gives 8 too.',\n      read: 'The plug is now at 50%. The fault is still 2000 A in the primary of the 500/5 CT. What is the PSM?' },\n    { name: 'The time rule', show: true, base: { mode: 'relay', rel: { tms: 1 }, fault: 2500 }, ctl: ['mode', 'fault', 'tms'],\n      text: 'The relay then waits a time worked from PSM. The rule is t = TMS × k ÷ (PSM^α − 1). The constants k and α give the curve’s shape. For standard inverse, k is 0.14 and α is 0.02.[^2] TMS scales every time on the curve. Check it at PSM 10 and TMS 1. 10^0.02 is 1.0471, so t = 0.14 ÷ 0.0471 = 2.97 s. Engineers use this as a check: standard inverse gives about 3 s at ten times setting and TMS 1.',\n      read: 'At PSM 10 and TMS 1, the working reads t = 1.00 × 0.14 ÷ (10^0.02 − 1) = 2.97 s.' },\n    { name: 'How long?', kind: 'typed', field: 'tsi', unit: 's', decimals: 2, base: { mode: 'relay', fault: 2000 }, hide: ['t'],\n      task: 'Back to PSM 8 and the 2000 A fault. Standard inverse, TMS 0.1. How long does the relay wait? Give it to two decimal places.',\n      answer: 0.33, want: '0.33 s',\n      slips: [{ value: 3.3, hint: 'That leaves out TMS. Multiply by 0.1.' }, { value: 0.19, hint: 'Those are very inverse constants. Standard is 0.14 and 0.02.' }, { value: 0.35, hint: 'Keep four decimals in 8^0.02. It is 1.0425.' }],\n      hint: 'Work 8^0.02 first, then take 1 away.',\n      why: '8^0.02 = 1.0425. So t = 0.1 × 0.14 ÷ 0.0425 = 0.33 s.',\n      read: 'Back to PSM 8 and the 2000 A fault. Standard inverse, TMS 0.1. How long does the relay wait?' },\n    { name: 'Two jobs', show: true, demo: 'move', base: { mode: 'relay', fault: 2000 }, ctl: ['mode', 'fault', 'plug', 'tms'],\n      text: 'The two settings do different jobs. At a given TMS, the time depends only on PSM. So doubling the plug doubles the current at every point on the curve. On a log scale, doubling is the same step everywhere. The whole curve slides sideways. TMS multiplies every time instead. So the curve slides up or down. That is why a relay’s own chart puts PSM along the bottom. One curve serves every plug setting.',\n      read: 'From 50% to 100%, the curve slides right of its ghost. At 2000 A the trip time rises from 0.33 s to 0.50 s.',\n      end: (st) => { st.ghost = Object.assign({}, st.rel); st.rel.plug = 100; } },\n    { name: 'Where it starts', kind: 'pick', base: { mode: 'relay', fault: null },\n      task: 'The relay now starts at 250 A in the primary. You want it to ignore everything up to 450 A. Which setting do you change?',\n      opts: OP, want: OP[2], hints: opt3(OP, OP[2], 'TMS slides the curve up or down. It still starts at 250 A.', 'Every curve starts at the same Is. Only the shape changes.'),\n      why: 'The plug setting is Is, the current it starts at. At 100% it starts at 500 A. TMS changes only how long it waits.',\n      read: 'The relay now starts at 250 A in the primary. You want it to ignore everything up to 450 A. Which setting do you change?' },\n    { name: 'Curve shapes', show: true, demo: 'move', base: { mode: 'relay', fault: 2000 }, ctl: ['mode', 'fault', 'curve'],\n      text: 'The curve choice sets the shape. Very and extremely inverse fall more steeply. At 2000 A, PSM 8, standard waits 0.33 s, very 0.19 s and extremely 0.13 s. Now take the fault to 500 A, PSM 2. The order flips: 1.00 s, 1.35 s and 2.67 s. A steeper curve waits longer on a small overcurrent and acts faster on a big fault. So extremely inverse suits grading with fuses. It also rides through switch-on surges on feeders such as pumps.',\n      read: 'Very inverse falls more steeply than the standard curve’s ghost. At 2000 A it waits 0.19 s, against standard’s 0.33 s. At 500 A the order flips: very inverse waits 1.35 s against standard’s 1.00 s.',\n      end: (st) => { st.ghost = Object.assign({}, st.rel); st.rel.curve = 'VI'; } },\n    { name: 'The incomer', kind: 'typed', field: 'inc', unit: 's', decimals: 2, base: { mode: 'relay', rel: { ct: 1000, curve: 'VI', plug: 100, tms: 0.2 }, fault: 2000 }, hide: ['sec', 'psm', 't'],\n      task: 'An incomer’s relay has a 1000/5 CT, plug 100%, very inverse, TMS 0.2. A 2 kA fault flows. How long does it wait? Give it to two decimal places.',\n      answer: 2.7, want: '2.70 s',\n      slips: [{ value: 13.5, hint: 'That leaves out TMS.' }, { value: 1.35, hint: 'Take 1 from PSM before dividing.' }],\n      hint: 'Find the secondary current and PSM first.',\n      why: 'The secondary carries 2000 ÷ 200 = 10 A. The relay starts at 5 A, so PSM = 2. t = 0.2 × 13.5 ÷ (2 − 1) = 2.70 s.',\n      read: 'An incomer’s relay has a 1000/5 CT, plug 100%, very inverse, TMS 0.2. A 2 kA fault flows. How long does it wait?' },\n    { name: 'Same kind of job', kind: 'pick', base: { mode: 'trip', fault: 2000 },\n      task: 'Q11’s short-time delay and a relay’s TMS do the same kind of job. What is it?',\n      opts: OJ, want: OJ[1], hints: opt3(OJ, OJ[1], 'That is the job of a pickup or a plug setting.', 'Breaking capacity is the breaker’s rating, Icu. No setting changes it.'),\n      why: 'Each device has both kinds of setting. A pickup or plug says where it starts. A delay or TMS says how long it waits once it has.',\n      read: 'Q11’s short-time delay and a relay’s TMS do the same kind of job. What is it?' },\n  ];\n  const IX = { ct: 0, parts: 1, tq: 2, sw: 3, off: 4, relay: 5, psm: 6, rule: 7, tsi: 8, jobs: 9, start: 10, shapes: 11, inc: 12, same: 13 };\n  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);\n  const KEYS = ['fault', 'trip', 'on', 'sec', 'psm', 't'];\n  const TRIP_ALL = ['mode', 'fault', 'L', 'S', 'Sd', 'Ip', 'Ion', 'G'], REL_ALL = ['mode', 'fault', 'ct', 'curve', 'plug', 'tms'];\n  const DUR = { move: 0.5, partsDelay: 0.3, partGap: 0.6, partFade: 0.5, demoDelay: 0.8, demo: 1.2 };\n  const FINISH = 'A trip unit and a relay answer one question. How long should the breaker wait at this current? A pickup or a plug setting says where each part starts. A delay or a TMS says how long it waits once it has.';\n  const URL1 = 'https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf';\n  const URL2 = 'https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants';\n  const URL4 = 'https://etemengineering.ca/articles/circuit-breaker-lsi-lsig';\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n\n  // ---------- each step's state ----------\n  function mk(b) {\n    b = b || {};\n    return { mode: b.mode || 'trip', trip: Object.assign({}, TRIP0, b.trip || {}), rel: Object.assign({}, REL0, b.rel || {}), fault: b.fault == null ? null : b.fault,\n      ghost: null, pick: null, res: null, why: false, tries: 0, shown: false, fbText: '', touched: false };\n  }\n  const fresh = (i) => mk(STEPS[i].base);\n  let S = STEPS.map((d, i) => fresh(i));\n  let finished = false, lastStep = -1, lastDone = false;\n  const idx = (v) => K.clamp(Math.round(v), 0, STEPS.length - 1);\n  const live = (i) => !finished && !!STEPS[i].show;\n  const ctlOf = (i) => (S[i].mode === STEPS[i].base.mode ? STEPS[i].ctl || [] : S[i].mode === 'trip' ? TRIP_ALL : REL_ALL);\n  const hasCtl = (i, c) => live(i) && ctlOf(i).includes(c);\n  const hiddenK = (i, k) => (STEPS[i].hide || []).includes(k) && S[i].res !== 'right';\n  const dotHidden = (i) => hiddenK(i, S[i].mode === 'trip' ? 'trip' : 't');\n  const relLive = (i) => S[i].mode === 'relay' && (hasCtl(i, 'plug') || hasCtl(i, 'tms'));\n  const plotLive = (i) => (S[i].mode === 'trip' ? ['L', 'S', 'Sd', 'Ip'].some((k) => hasCtl(i, k)) : relLive(i));\n  function values(st) {\n    const v = { fault: '—', trip: '—', on: '—', sec: '—', psm: '—', t: '—' }, f = st.fault;\n    if (f == null) return v;\n    if (st.mode === 'trip') {\n      const r = tripAt(st.trip, f);\n      v.fault = fmtA(f, 'trip'); v.trip = r.t == null ? 'no trip' : fx(r.t, 2) + ' s'; v.on = r.on;\n    } else {\n      const r = relay(st.rel, f);\n      v.sec = fx(r.sec, 1) + ' A';\n      v.psm = r.psm <= 1 + EPS ? 'no trip' : r.psm > PSM_MAX + EPS ? 'past 20' : fx(r.psm, 2);\n      v.t = r.t == null ? v.psm : fx(r.t, 2) + ' s';\n    }\n    return v;\n  }\n\n  // ---------- words: the working, the .say line ----------\n  function workLines(i, st) {\n    const out = [];\n    if (st.mode !== 'relay' || hiddenK(i, 'sec') || STEPS[i].bare) return out;\n    const r = relay(st.rel, st.fault), C = CURVES[st.rel.curve], hp = hiddenK(i, 'psm');\n    if (!hp) out.push('Is = ' + st.rel.plug + '% × 5 A = ' + trim(r.Is, 2) + ' A, or ' + trim(r.IsP, 0) + ' A primary');\n    if (st.fault == null) return out;\n    out.push('Secondary = ' + trim(st.fault, 0) + ' × 5 ÷ ' + st.rel.ct + ' = ' + trim(r.sec, 2) + ' A');\n    if (hp) return out;\n    if (r.psm <= 1 + EPS) { out.push('PSM = ' + trim(r.sec, 2) + ' ÷ ' + trim(r.Is, 2) + ' = ' + fx(r.psm, 2) + '. That is not above 1, so no trip.'); return out; }\n    out.push('PSM = ' + trim(r.sec, 2) + ' ÷ ' + trim(r.Is, 2) + ' = ' + fx(r.psm, 2));\n    if (hiddenK(i, 't')) return out;\n    if (r.psm > PSM_MAX + EPS) { out.push('PSM is past 20, where the curve stops.'); return out; }\n    out.push('t = ' + fx(st.rel.tms, 2) + ' × ' + C.k + ' ÷ (' + trim(r.psm, 2) + '^' + C.a + ' − 1) = ' + fx(r.t, 2) + ' s');\n    return out;\n  }\n  function ghostNote(st) {\n    const g = st.ghost, c = st.rel;\n    if (!g) return '';\n    if (g.curve !== c.curve) return 'The dashed ghost is the ' + CURVES[g.curve].name.toLowerCase() + ' curve. The new one falls ' + (ORDER.indexOf(c.curve) > ORDER.indexOf(g.curve) ? 'more' : 'less') + ' steeply.';\n    const a = relay(g, null).IsP, b = relay(c, null).IsP;\n    const side = b > a + EPS ? 'right' : b < a - EPS ? 'left' : '', up = c.tms > g.tms + EPS ? 'up' : c.tms < g.tms - EPS ? 'down' : '';\n    if (side && up) return 'The curve has slid ' + side + ' and ' + up + ' from its dashed ghost.';\n    if (side) return 'The curve now sits ' + side + ' of its dashed ghost. It starts at ' + fmtA(b, 'relay') + '.';\n    if (up) return 'The curve now sits ' + (up === 'up' ? 'above' : 'below') + ' its dashed ghost. Every time on it is ' + (up === 'up' ? 'longer' : 'shorter') + '.';\n    return '';\n  }\n  function sayFor(i) {\n    const d = STEPS[i], st = S[i];\n    if (!d.show && st.res !== 'right') return d.cap || '';\n    if (d.bare) return '';\n    const f = st.fault;\n    if (st.mode === 'trip') {\n      const c = st.trip;\n      if (f == null) return 'Q11 is set and waiting. No fault current flows yet.';\n      const r = tripAt(c, f), F = fmtA(f, 'trip');\n      let s;\n      if (r.on === 'none') s = 'At ' + F + ', the current is below the ' + fmtA(c.L, 'trip') + ' long-time pickup, so Q11 never trips.';\n      else if (r.on === 'L') s = F + ' is past the ' + fmtA(c.L, 'trip') + ' long-time pickup but short of the ' + fmtA(c.S, 'trip') + ' short-time pickup. So long-time trips Q11 after ' + fx(r.t, 2) + ' s.';\n      else if (r.on === 'S') s = F + ' is past the ' + fmtA(c.S, 'trip') + ' short-time pickup' + (c.Ion ? ' but short of the ' + fmtA(c.Ip, 'trip') + ' instantaneous pickup' : ', and instantaneous is off') + '. So Q11 waits its ' + fx(c.Sd, 1) + ' s delay.';\n      else s = F + ' is past the ' + fmtA(c.Ip, 'trip') + ' instantaneous pickup. So Q11 trips with no deliberate delay, in 0.02 s.';\n      if (c.G) s += ' G watches earth-fault current only, so the readouts leave it out.';\n      return s;\n    }\n    const r = relay(st.rel, f), IsT = trim(r.Is, 2) + ' A';\n    let s;\n    if (f == null) s = 'The relay starts at ' + IsT + ' in the secondary. That is ' + fmtA(r.IsP, 'relay') + ' in the primary. No fault current flows yet.';\n    else if (r.psm <= 1 + EPS) s = 'A ' + fmtA(f, 'relay') + ' fault gives ' + fx(r.sec, 1) + ' A in the secondary. That is not above the ' + IsT + ' it starts at, so the relay never trips.';\n    else if (r.psm > PSM_MAX + EPS) s = 'A ' + fmtA(f, 'relay') + ' fault gives a PSM past 20. The curve is not drawn that far.';\n    else s = 'A ' + fmtA(f, 'relay') + ' fault gives ' + fx(r.sec, 1) + ' A in the secondary, ' + fx(r.psm, 2) + ' times the ' + IsT + ' it starts at. So the relay waits ' + fx(r.t, 2) + ' s.';\n    const g = ghostNote(st);\n    return g ? s + ' ' + g : s;\n  }\n  function altText(st) {\n    const f = st.fault == null ? ' No fault line is drawn.' : ' A fault line stands at ' + fmtA(st.fault, st.mode) + '.';\n    if (st.mode === 'trip') {\n      const c = st.trip;\n      return 'A time-current chart on log-log axes for Q11’s trip unit: long-time from ' + fmtA(c.L, 'trip') + ', short-time from ' + fmtA(c.S, 'trip') + ' waiting ' + fx(c.Sd, 1) + ' s, ' +\n        (c.Ion ? 'instantaneous from ' + fmtA(c.Ip, 'trip') : 'instantaneous off') + (c.G ? ', and a dashed earth-fault curve.' : '.') + f;\n    }\n    const c = st.rel;\n    return 'A time-current chart on log-log axes for the relay on a ' + c.ct + '/5 CT: ' + CURVES[c.curve].name.toLowerCase() + ', plug ' + c.plug + '%, TMS ' + fx(c.tms, 2) +\n      ', starting at ' + fmtA(relay(c, null).IsP, 'relay') + (st.ghost ? ', with the last setting as a dashed ghost.' : '.') + f;\n  }\n\n  // ---------- drawing helpers (K.svg, never innerHTML) ----------\n  const el = (id) => document.getElementById(id);\n  const cSvg = el('csvg'), cArt = el('cart');\n  const r2 = (v) => Math.round(v * 100) / 100;\n  const add = (g, tag, attrs) => g.appendChild(K.svg(tag, attrs || {}));\n  const line = (g, x1, y1, x2, y2, cls) => add(g, 'line', { class: cls, x1: r2(x1), y1: r2(y1), x2: r2(x2), y2: r2(y2) });\n  const circle = (g, cx, cy, r, cls) => add(g, 'circle', { class: cls, cx: r2(cx), cy: r2(cy), r });\n  const dOf = (pts) => pts.map((p, k) => (k ? 'L' : 'M') + r2(p[0]) + ' ' + r2(p[1])).join('');\n  const text = (g, x, y, s, cls, anchor) => g.appendChild(K.svg('text', { class: cls, x: r2(x), y: r2(y), 'text-anchor': anchor || 'middle' }, String(s)));\n  const fade = (node, op) => { if (op < 1) node.setAttribute('opacity', r2(Math.max(0, op))); return node; };\n  function drawPath(g, pts, cls, op, segs) {\n    if (pts.length < 2 || op <= 0.01) return null;\n    const p = fade(add(g, 'path', { class: cls, d: dOf(pts) }), op);\n    for (let k = 1; k < pts.length; k++) segs.push([pts[k - 1][0], pts[k - 1][1], pts[k][0], pts[k][1]]);\n    return p;\n  }\n  // A label's width, measured once (estimated while the drawing is not laid out).\n  const WC = new Map();\n  function textW(s, cls) {\n    const key = cls + '|' + s;\n    if (WC.has(key)) return WC.get(key);\n    let w = 0;\n    try { const t = text(cArt, 0, -40, s, cls, 'start'); w = t.getComputedTextLength(); t.remove(); } catch (e) { w = 0; }\n    if (!(w > 0)) return s.length * (cls === 'lab' || cls === 'hd' ? 7.8 : 7.2);\n    WC.set(key, w + 2);\n    return w + 2;\n  }\n  // Labels go to the first spot clear of every line, mark and other label (each has a halo as well).\n  function segHitsBox(s, b) {\n    const x1 = s[0], y1 = s[1], dx = s[2] - x1, dy = s[3] - y1;\n    const p = [-dx, dx, -dy, dy], q = [x1 - b.x, b.x + b.w - x1, y1 - b.y, b.y + b.h - y1];\n    let t0 = 0, t1 = 1;\n    for (let k = 0; k < 4; k++) {\n      if (p[k] === 0) { if (q[k] < 0) return false; continue; }\n      const r = q[k] / p[k];\n      if (p[k] < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; }\n    }\n    return t0 <= t1;\n  }\n  const boxHit = (a, b, m) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y < b.y + b.h + m && b.y < a.y + a.h + m;\n  // A part's label stays beside its part: if no spot there is clear of the fault line, it may cross\n  // that line, and its halo keeps it readable.\n  function place(g, items, segs, boxes, soft) {\n    items.forEach((it) => {\n      for (let pass = 0; pass < 2; pass++) {\n        let done = false;\n        for (const c of it.cands) {\n          const lines = c[3] || it.lines, w = Math.max.apply(null, lines.map((s) => textW(s, it.cls))), h = 15 * lines.length - 1;\n          const x0 = c[2] === 'end' ? c[0] - w : c[2] === 'middle' ? c[0] - w / 2 : c[0];\n          const b = { x: x0, y: c[1] - 11, w, h };\n          if (b.x < PL + 3 || b.x + b.w > PR - 2 || b.y < PT + 2 || b.y + b.h > PB - 2) continue;\n          const pad = { x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 };\n          if (segs.some((s) => segHitsBox(s, pad)) || (pass === 0 && soft.some((s) => segHitsBox(s, pad))) || boxes.some((o) => boxHit(o, b, 5))) continue;\n          boxes.push(b);\n          lines.forEach((s, k) => fade(text(g, c[0], c[1] + 15 * k, s, it.cls, c[2]), it.op == null ? 1 : it.op));\n          done = true;\n          break;\n        }\n        if (done) break;\n      }\n    });\n  }\n  function keyLine(g, s, cls, op) {\n    const w = textW(s, 'ky'), x0 = 336 - w;\n    fade(line(g, x0 - 28, 10.5, x0 - 6, 10.5, cls), op);\n    fade(text(g, 336, 15, s, 'ky', 'end'), op);\n  }\n\n  // ---------- the curves as drawn (they glide between settings) ----------\n  const tripTarget = (c) => ({ L: c.L, S: c.S, Sd: c.Sd, Ip: c.Ip, sEnd: c.Ion ? xI(c.Ip) : PR, iOp: c.Ion ? 1 : 0, gOp: c.G ? 1 : 0 });\n  const relTarget = (r) => ({ IsP: r.plug / 100 * IR * r.ct / IR, tms: r.tms, cA: r.curve, cB: r.curve, mix: 1 });\n  const targetOf = (st) => ({ mode: st.mode, p: 1, trip: tripTarget(st.trip), rel: relTarget(st.rel) });\n  let tw = {}, clock = 0, DRAW = null;\n  function drawnNow(st) {\n    const T = targetOf(st), m = tw.m;\n    if (!m || !m.from || m.from.mode !== T.mode) return T;\n    const p = K.ease(K.clamp((clock - m.t0) / m.dur, 0, 1)), F = m.from;\n    const lg = (a, b) => Math.exp(K.lerp(Math.log(a), Math.log(b), p));\n    const ft = F.trip, tt = T.trip, fr = F.rel, tr = T.rel, fromC = fr.mix >= 0.5 ? fr.cB : fr.cA;\n    return { mode: T.mode, p,\n      trip: { L: lg(ft.L, tt.L), S: lg(ft.S, tt.S), Sd: lg(ft.Sd, tt.Sd), Ip: lg(ft.Ip, tt.Ip), sEnd: K.lerp(ft.sEnd, tt.sEnd, p), iOp: K.lerp(ft.iOp, tt.iOp, p), gOp: K.lerp(ft.gOp, tt.gOp, p) },\n      rel: { IsP: lg(fr.IsP, tr.IsP), tms: lg(fr.tms, tr.tms), cA: fromC, cB: tr.cB, mix: fromC === tr.cB ? 1 : p } };\n  }\n  // The relay curve as drawn: between two shapes, each time is blended on the log scale.\n  function tMorph(d, psm) {\n    if (!(psm > 1)) return Infinity;\n    if (d.mix >= 1 || d.cA === d.cB) return tCurve(d.cB, d.tms, psm);\n    const a = Math.min(T_TOP, tCurve(d.cA, d.tms, psm)), b = Math.min(T_TOP, tCurve(d.cB, d.tms, psm));\n    return Math.exp(K.lerp(Math.log(a), Math.log(b), d.mix));\n  }\n  function relPts(d) {\n    const ps = d.mix >= 1 || d.cA === d.cB ? startPsm(d.cB, d.tms) : Math.min(startPsm(d.cA, d.tms), startPsm(d.cB, d.tms));\n    const u0 = Math.log10(ps - 1), u1 = Math.log10(PSM_MAX - 1), n = 90, pts = [];\n    for (let k = 0; k <= n; k++) {\n      const psm = 1 + Math.pow(10, u0 + (u1 - u0) * k / n), t = K.clamp(tMorph(d, psm), 0.01, T_TOP);\n      pts.push([xI(psm * d.IsP), yT(t)]);\n    }\n    return pts;\n  }\n  function tripPts(c) {\n    const xL = xI(c.L), xS = xI(c.S), ySd = yT(c.Sd), tLS = LT_K * Math.pow(c.L / c.S, 2), n = 32;\n    const L = [[xL, PT], [xL, yT(LT_K)]];\n    for (let k = 1; k <= n; k++) { const a = c.L * Math.pow(c.S / c.L, k / n); L.push([xI(a), yT(LT_K * Math.pow(c.L / a, 2))]); }\n    const xP = xI(c.Ip);\n    return { L, S: [[xS, yT(tLS)], [xS, ySd], [Math.max(xS, c.sEnd), ySd]], I: [[xP, ySd], [xP, yT(INST_T)], [PR, yT(INST_T)]] };\n  }\n  // A ring on each part that can be dragged; the delay's ring keeps clear of the fault line.\n  function tripHandles(c, on, xf) {\n    const tLS = LT_K * Math.pow(c.L / c.S, 2), xS = xI(c.S), xE = on ? xI(c.Ip) : PR;\n    let xd = (xS + xE) / 2;\n    if (xf != null) { const alt = [0.5, 0.25, 0.75].map((f) => xS + (xE - xS) * f).concat([xS + 6, xE - 6]).filter((x) => Math.abs(x - xf) >= 13); if (alt.length) xd = alt[0]; }\n    const yS0 = yT(tLS), ySd = yT(c.Sd);\n    const h = { L: [xI(c.L), (PT + yT(LT_K)) / 2], S: [xS, yS0 + 0.35 * (ySd - yS0)], Sd: [xd, ySd] };\n    if (on) h.Ip = [xI(c.Ip), ySd + 0.75 * (yT(INST_T) - ySd)];\n    return h;\n  }\n  const PART = { L: 0, S: 1, Sd: 1, Ip: 2 };\n  function partOps() {\n    if (!tw.parts) return [1, 1, 1];\n    return [0, 1, 2].map((k) => K.ease(K.clamp((clock - tw.parts.t0 - k * DUR.partGap) / DUR.partFade, 0, 1)));\n  }\n  function tripLabels(c, op) {\n    const items = [], xS = xI(c.S), ySd = yT(c.Sd), yIn = yT(INST_T), tLS = LT_K * Math.pow(c.L / c.S, 2), xP = xI(c.Ip);\n    const sc = [], xEnd = Math.max(xS + 12, c.sEnd + 2);\n    [ySd - 9, ySd - 24, ySd - 39, ySd + 20].forEach((y) => { for (let x = xS + 12; x <= xEnd + EPS; x += 8) sc.push([x, y, 'start']); });\n    items.push({ cls: 'lab', lines: ['Short-time: waits'], op: op[1], cands: sc });\n    if (c.iOp > 0.01) {\n      const two = ['Instantaneous:', 'no delay'];\n      items.push({ cls: 'lab', lines: two, op: op[2] * c.iOp, cands: [[xP + 16, ySd + 20, 'start'], [xP - 16, ySd + 20, 'end'], [xP + 16, ySd - 24, 'start'], [xP + 16, yIn - 8, 'start', ['Instantaneous: no delay']], [xP - 16, ySd - 24, 'end']] });\n    }\n    const lc = [], lc2 = [];\n    [250, 150, 90, 50, 28, 16, 9, 5, 3].forEach((t) => {\n      if (!(t > tLS * 1.15 && t < LT_K * 0.95)) return;\n      const cx = xI(c.L * Math.sqrt(LT_K / t));\n      lc.push([cx + 14, yT(t) + 5, 'start']);\n      lc2.push([cx - 12, yT(t) + 16, 'end', ['Long-time:', 'overload']]);\n    });\n    lc.push([xI(c.L) + 12, PT + 15, 'start'], [xI(c.L) + 12, PT + 31, 'start']);\n    items.push({ cls: 'lab', lines: ['Long-time: overload'], op: op[0], cands: lc.concat(lc2) });\n    return items;\n  }\n  const faultCands = (xf) => [[xf + 6, PT + 15, 'start'], [xf - 6, PT + 15, 'end'], [xf + 6, PT + 31, 'start'], [xf - 6, PT + 31, 'end'], [xf + 6, PT + 47, 'start'], [xf - 6, PT + 47, 'end'], [xf + 6, PB - 6, 'start'], [xf - 6, PB - 6, 'end']];\n  const YTL = { '-2': '0.01', '-1': '0.1', '0': '1', '1': '10', '2': '100', '3': '1000' };\n  const XTL = [[100, '100 A', 'start', -2], [1000, '1 kA', 'middle', 0], [10000, '10 kA', 'middle', 0], [100000, '100 kA', 'end', 2]];\n  function drawAxes(g, ty) {\n    text(g, 6, 15, 'Time (s)', 'hd', 'start');\n    for (let e = -2; e <= 3; e++) {\n      const y = yT(Math.pow(10, e));\n      if (e > -2 && e < 3) line(g, PL, y, PR, y, 'grid');\n      line(g, PL - 4, y, PL, y, 'ax');\n      text(g, PL - 7, y + 4.5, YTL[e], 'tk', 'end');\n      if (e < 3) for (let m = 2; m <= 9; m++) { const ym = yT(m * Math.pow(10, e)); line(g, PL - 2.5, ym, PL, ym, 'ax'); }\n    }\n    XTL.forEach((t) => {\n      const x = xI(t[0]);\n      if (t[0] > 100 && t[0] < 100000) line(g, x, PT, x, PB, 'grid');\n      line(g, x, PB, x, PB + 4, 'ax');\n      text(g, x + t[3], TICKY, t[1], 'tk', t[2]);\n    });\n    for (let e = 2; e < 5; e++) for (let m = 2; m <= 9; m++) { const xm = xI(m * Math.pow(10, e)); line(g, xm, PB, xm, PB + 2.5, 'ax'); }\n    line(g, PL, PT, PL, PB, 'ax');\n    line(g, PL, PB, PR, PB, 'ax');\n    text(g, (PL + PR) / 2, ty, 'Fault current, in primary amps', 'tk');\n  }\n\n  // ---------- the picture ----------\n  function paint() {\n    const i = at(), st = S[i], g = cArt, dr = drawnNow(st), m = tw.m;\n    g.textContent = '';\n    const hand = st.fault != null && hasCtl(i, 'fault');\n    vbh = hand ? VBH : VB0;\n    cSvg.setAttribute('viewBox', '0 0 340 ' + vbh);\n    drawAxes(g, hand ? TITLEY : TITLE0);\n    const segs = [], soft = [], boxes = [], items = [], f = st.fault, xf = f == null ? null : xI(f);\n    let dotY = null, dotOp = 1;\n    if (st.mode === 'trip') {\n      const c = dr.trip, op = partOps();\n      if (c.gOp > 0.01) {\n        keyLine(g, 'G: earth-fault current only', 'gcrv', c.gOp);\n        drawPath(g, [[xI(G_PU), PT], [xI(G_PU), yT(G_T)], [PR, yT(G_T)]], 'gcrv', c.gOp, segs);\n      }\n      const P = tripPts(c);\n      drawPath(g, P.L, 'crv', op[0], segs);\n      drawPath(g, P.S, 'crv', op[1], segs);\n      drawPath(g, P.I, 'crv', op[2] * c.iOp, segs);\n      const H = tripHandles(c, c.iOp > 0.5, xf);\n      Object.keys(H).forEach((k) => {\n        if (!hasCtl(i, k)) return;\n        fade(circle(g, H[k][0], H[k][1], 7, 'ring'), op[PART[k]]);\n        boxes.push({ x: H[k][0] - 9, y: H[k][1] - 9, w: 18, h: 18 });\n      });\n      if (f != null && !dotHidden(i)) {\n        const fin = tripAt(st.trip, f).t, yFin = fin == null ? null : yT(fin);\n        dotY = yFin;\n        if (m && m.from && m.from.mode === 'trip' && m.dotFrom != null && yFin != null) dotY = K.lerp(m.dotFrom, yFin, dr.p);\n        dotOp = Math.min(op[0], op[1], op[2]);\n      }\n      items.push.apply(items, tripLabels(c, op));\n    } else {\n      const c = dr.rel;\n      if (st.ghost) {\n        keyLine(g, 'last setting', 'ghost', m && m.newGhost ? dr.p : 1);\n        drawPath(g, relPts(relTarget(st.ghost)), 'ghost', 1, segs);\n      }\n      drawPath(g, relPts(c), 'crv', 1, segs);\n      if (relLive(i)) {\n        const psm = [3, 5, 2, 8].find((q) => xf == null || Math.abs(xI(q * c.IsP) - xf) >= 16) || 3, t = tMorph(c, psm);\n        const hx = xI(psm * c.IsP), hy = yT(K.clamp(t, 0.01, T_TOP));\n        circle(g, hx, hy, 7, 'ring');\n        boxes.push({ x: hx - 9, y: hy - 9, w: 18, h: 18 });\n      }\n      if (f != null && !dotHidden(i)) {\n        const psm = f / c.IsP;\n        if (psm > 1 + EPS && psm <= PSM_MAX + EPS) { const t = tMorph(c, psm); if (t <= T_TOP && t >= 0.01) dotY = yT(t); }\n      }\n      const xs = xI(startPsm(c.cB, c.tms) * c.IsP);\n      items.push({ cls: 'lab', lines: ['starts at ' + fmtA(relay(st.rel, null).IsP, 'relay')],\n        cands: [[xs + 8, PT + 15, 'start'], [xs + 8, PT + 31, 'start'], [xs + 8, PT + 47, 'start'], [xs - 6, PT + 15, 'end'], [xs - 6, PT + 31, 'end'], [xs - 6, PT + 47, 'end']] });\n    }\n    if (f != null) {\n      line(g, xf, PT, xf, PB, 'fline');\n      soft.push([xf, PT, xf, PB]);\n      if (dotY != null) {\n        if (xf - 7 > PL + 2) { fade(line(g, PL, dotY, xf - 7, dotY, 'guide'), dotOp); segs.push([PL, dotY, xf - 7, dotY]); }\n        fade(circle(g, xf, dotY, 5, 'dot'), dotOp);\n        boxes.push({ x: xf - 7, y: dotY - 7, w: 14, h: 14 });\n      }\n      if (hasCtl(i, 'fault')) { circle(g, xf, HY, HR, 'knob'); circle(g, xf, HY, HR - 6, 'knobr'); }\n      items.push({ cls: 'lab', lines: ['fault'], cands: faultCands(xf) });\n    }\n    place(g, items, segs, boxes, soft);\n    DRAW = { mode: dr.mode, trip: dr.trip, rel: dr.rel, dotY };\n    cSvg.setAttribute('aria-label', altText(st));\n    placeGrips(i, st);\n  }\n\n  // ---------- motion: one animation, a few tweens ----------\n  const still = () => REDUCE || testing();\n  function stopAll() { tw = {}; if (anim.playing()) anim.pause(); }\n  function finishEntry() { delete tw.parts; delete tw.demo; }\n  function startTween(newGhost) {\n    if (still() || !DRAW || DRAW.mode !== S[at()].mode) return;\n    tw.m = { from: DRAW, t0: clock, dur: DUR.move, dotFrom: DRAW.dotY, newGhost: !!newGhost };\n    anim.play();\n  }\n  // A screen's opening motion: on Three parts the parts arrive in turn; on Two jobs and Curve shapes\n  // the setting the words describe changes by itself, leaving the old curve as a ghost.\n  function entry(i) {\n    const d = STEPS[i];\n    if (!d.demo || still()) return;\n    if (d.demo === 'parts') tw.parts = { t0: clock + DUR.partsDelay };\n    else tw.demo = { at: clock + DUR.demoDelay, i };\n    anim.play();\n  }\n  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {\n    if (finished) { tw = {}; return false; }\n    clock += dt;\n    if (tw.demo && clock >= tw.demo.at) {\n      const dd = tw.demo;\n      delete tw.demo;\n      if (dd.i === at()) {\n        const st = S[dd.i], from = DRAW, had = !!st.ghost;\n        STEPS[dd.i].end(st);\n        if (from && from.mode === st.mode) tw.m = { from, t0: clock, dur: DUR.demo, dotFrom: from.dotY, newGhost: !had };\n        K.refresh();\n        return true;\n      }\n    }\n    if (tw.m && clock - tw.m.t0 >= tw.m.dur) delete tw.m;\n    if (tw.parts && clock - tw.parts.t0 >= 2 * DUR.partGap + DUR.partFade) delete tw.parts;\n    paint();\n    return Object.keys(tw).length > 0;\n  } });\n  document.addEventListener('visibilitychange', () => {\n    if (document.hidden || anim.playing() || !Object.keys(tw).length) return;\n    tw = {}; K.refresh();\n  });\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');\n  }\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => idx(stepper.get());\n  // A control acts only on a screen that offers it (a hidden button changes nothing).\n  function act(c, fn) {\n    const i = at();\n    if (finished || !hasCtl(i, c)) return;\n    finishEntry();\n    S[i].touched = true;\n    fn(i, S[i]);\n    K.reveal();\n    K.refresh();\n  }\n  function relSet(st, patch) {\n    const before = Object.assign({}, st.rel), after = Object.assign({}, st.rel, patch);\n    if (RELK.every((k) => before[k] === after[k])) return;\n    const first = !st.ghost;\n    st.ghost = before; st.rel = after;\n    startTween(first);\n  }\n  function tripSet(st, patch) {\n    const after = fixTrip(Object.assign({}, st.trip, patch));\n    if (['L', 'S', 'Sd', 'Ip', 'Ion', 'G'].every((k) => after[k] === st.trip[k])) return;\n    st.trip = after;\n    startTween(false);\n  }\n  const SPINS = [['L', 'L pickup', '#tripSpins'], ['S', 'S pickup', '#tripSpins'], ['Sd', 'S delay', '#tripSpins'], ['Ip', 'I pickup', '#tripSpins'], ['plug', 'Plug setting', '#relSpins'], ['tms', 'TMS', '#relSpins']];\n  const SP = {};\n  SPINS.forEach((s) => {\n    const wrap = K.el('div', { class: 'spin' }), ud = K.el('div', { class: 'ud' }), val = K.el('output', { class: 'val' });\n    wrap.appendChild(K.el('span', { class: 'nm' }, s[1]));\n    wrap.appendChild(ud);\n    document.querySelector(s[2]).appendChild(wrap);\n    SP[s[0]] = { wrap, ud, val, name: s[1] };\n  });\n  function spinBtn(k, dir) {\n    const b = K.button({ label: dir > 0 ? '+' : '−', secondary: true, into: SP[k].ud, press: () => act(k, (i, st) => {\n      if (k === 'plug' || k === 'tms') relSet(st, { [k]: bumpVal(k, st.rel[k], dir) });\n      else tripSet(st, { [k]: bumpVal(k, st.trip[k], dir) });\n    }) });\n    b.el.setAttribute('aria-label', (dir > 0 ? 'Raise ' : 'Lower ') + SP[k].name);\n    return b;\n  }\n  const UP = {}, DN = {};\n  UP.Sd = spinBtn('Sd', 1);   // made first, so a first press lands on Three parts' delay\n  DN.Sd = spinBtn('Sd', -1);\n  ['L', 'S', 'Ip', 'plug', 'tms'].forEach((k) => { DN[k] = spinBtn(k, -1); UP[k] = spinBtn(k, 1); });\n  SPINS.forEach((s) => { const sp = SP[s[0]]; sp.ud.appendChild(DN[s[0]].el); sp.ud.appendChild(sp.val); sp.ud.appendChild(UP[s[0]].el); });\n  const swI = K.button({ label: 'I: on', secondary: true, into: '#swRow', press: () => act('Ion', (i, st) => tripSet(st, { Ion: !st.trip.Ion })) });\n  const swG = K.button({ label: 'G: off', secondary: true, into: '#swRow', press: () => act('G', (i, st) => tripSet(st, { G: !st.trip.G })) });\n  const MODES = [['trip', 'Trip unit'], ['relay', 'Relay']];\n  const modeBtns = MODES.map((mm) => K.button({ label: mm[1], secondary: true, into: '#modeRow', press: () => act('mode', (i, st) => {\n    if (st.mode === mm[0]) return;\n    st.mode = mm[0]; st.ghost = null; delete tw.m;\n    if (st.fault == null) st.fault = 2000;\n  }) }));\n  const ctBtns = CTS.map((v) => K.button({ label: v + '/5', secondary: true, into: '#ctRow', press: () => act('ct', (i, st) => relSet(st, { ct: v })) }));\n  const crvBtns = ORDER.map((cv) => K.button({ label: CURVES[cv].btn, secondary: true, into: '#crvRow', press: () => act('curve', (i, st) => relSet(st, { curve: cv })) }));\n  function spinText(st, k) {\n    const c = st.trip, r = st.rel;\n    return { L: trim(c.L, 0) + ' A', S: fx(c.S / 1000, 1) + ' kA', Sd: fx(c.Sd, 1) + ' s', Ip: fx(c.Ip / 1000, 1) + ' kA', plug: r.plug + '%', tms: fx(r.tms, 2) }[k];\n  }\n  function hintFor(i) {\n    const out = [], st = S[i];\n    if (hasCtl(i, 'fault') && st.fault != null) out.push('Drag the round handle under the chart to change the fault current.');\n    if (st.mode === 'trip' && ['L', 'S', 'Sd', 'Ip'].some((k) => hasCtl(i, k))) out.push('You can also drag a ring on the curve.');\n    if (st.mode === 'relay') {\n      const pl = hasCtl(i, 'plug'), tm = hasCtl(i, 'tms');\n      if (pl && tm) out.push('You can also drag the curve. Sideways sets the plug. Up or down sets the TMS.');\n      else if (tm) out.push('You can also drag the curve up or down to set the TMS.');\n      else if (pl) out.push('You can also drag the curve sideways to set the plug.');\n    }\n    return out.join(' ');\n  }\n  const RO = {\n    fault: K.readout({ id: 'fault', label: 'Fault current', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),\n    trip: K.readout({ id: 'trip', label: 'Trip time', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),\n    on: K.readout({ id: 'on', label: 'Trips on', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),\n    sec: K.readout({ id: 'sec', label: 'Secondary current', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),\n    psm: K.readout({ id: 'psm', label: 'PSM', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),\n    t: K.readout({ id: 't', label: 'Trip time', fmt: (v) => (v == null ? '—' : String(v)), into: '#outs' }),\n  };\n\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || st.res === 'right') return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  // The typed answers: Check grades what is typed; two wrong tries show the working.\n  const ANS = {}, BOX = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    BOX[i] = el('ansbox').appendChild(K.el('div', { class: 'ans' }));\n    ANS[i] = K.answer({ id: d.field, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: BOX[i], onCheck: (r) => {\n      const st = S[i];\n      if (st.res === 'right') return;\n      if (r.state === 'right') { st.res = 'right'; st.fbText = d.rightFb || 'That’s it.'; }\n      else if (r.state === 'wrong') {\n        st.tries += 1;\n        if (st.tries >= 2) { st.res = 'right'; st.shown = true; st.why = true; st.fbText = (r.hint ? r.hint + ' ' : '') + 'Here is the working.'; ANS[i].reveal(); }\n        else { st.res = 'wrong'; st.fbText = r.hint || d.hint; }\n      } else { st.res = null; st.fbText = ''; }\n      K.refresh();\n    } });\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || st.res === 'right') return;\n    if (d.kind === 'typed') { ANS[i].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const i = at();\n    if (finished || STEPS[i].show) return;\n    S[i].why = !S[i].why;\n  } });\n  const replayBtn = K.button({ label: 'Start this screen again', secondary: true, into: '#tools', press: () => {\n    const i = at();\n    if (!live(i)) return;\n    stopAll(); S[i] = fresh(i); DRAW = null; entry(i); K.refresh();\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    stopAll(); finished = true;\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    stopAll(); S = STEPS.map((d, i) => fresh(i));\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    finished = false; lastStep = -1; stepper.set(0, true);\n  } });\n  // The read-through's still of each step: the state its sentence ends on, or the puzzle answered.\n  STEPS.forEach((d, i) => {\n    if (d.show) d.still = () => { stopAll(); S[i] = fresh(i); if (d.end) d.end(S[i]); S[i].touched = true; DRAW = null; K.refresh(); };\n    else d.still = () => { stopAll(); const st = S[i]; st.res = 'right'; if (d.kind === 'pick') st.pick = d.want; else st.fbText = d.rightFb || 'That’s it.'; K.refresh(); };\n  });\n\n  // ---------- dragging: the fault handle, and the curve itself ----------\n  const fg = el('fgrip'), pg = el('pgrip');\n  const pct = (v, of) => (v / of * 100).toFixed(3) + '%';\n  function placeGrips(i, st) {\n    const fOn = hasCtl(i, 'fault') && st.fault != null, pOn = plotLive(i);\n    fg.hidden = !fOn; fg.tabIndex = fOn ? 0 : -1;\n    if (fOn) {\n      fg.style.left = pct(PL - 24, 340); fg.style.width = pct(PR - PL + 32, 340);\n      fg.style.top = pct(HY - 26, VBH); fg.style.height = pct(52, VBH);\n      fg.setAttribute('aria-valuemin', '100'); fg.setAttribute('aria-valuemax', '100000');\n      fg.setAttribute('aria-valuenow', String(st.fault)); fg.setAttribute('aria-valuetext', fmtA(st.fault, st.mode));\n    }\n    pg.hidden = !pOn;\n    if (pOn) { pg.style.left = pct(PL, 340); pg.style.width = pct(PR - PL, 340); pg.style.top = pct(PT, vbh); pg.style.height = pct(PB - PT, vbh); }\n  }\n  function vbPt(e) {\n    const r = cSvg.getBoundingClientRect();\n    if (!r.width || !r.height) return null;\n    return [(e.clientX - r.left) / r.width * 340, (e.clientY - r.top) / r.height * vbh];\n  }\n  function setFault(v) {\n    const i = at();\n    if (v == null || !isFinite(v) || !hasCtl(i, 'fault')) return;\n    finishEntry();\n    if (S[i].fault === v) { K.reveal(); return; }\n    S[i].fault = v; S[i].touched = true;\n    K.reveal(); K.refresh();\n  }\n  let fdrag = null;\n  fg.addEventListener('pointerdown', (e) => {\n    const p = vbPt(e);\n    if (!p || !hasCtl(at(), 'fault')) return;\n    e.preventDefault();\n    fdrag = e.pointerId;\n    try { fg.setPointerCapture(e.pointerId); } catch (er) { /* moves still arrive while over the track */ }\n    setFault(snapFault(K.clamp(Iof(p[0]), 100, 100000)));\n  });\n  fg.addEventListener('pointermove', (e) => { if (fdrag !== e.pointerId) return; const p = vbPt(e); if (p) setFault(snapFault(K.clamp(Iof(p[0]), 100, 100000))); });\n  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => fg.addEventListener(n, () => { fdrag = null; }));\n  fg.addEventListener('keydown', (e) => {\n    const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];\n    const i = at();\n    if (by == null || !hasCtl(i, 'fault') || S[i].fault == null) return;\n    e.preventDefault();\n    const k = SNAPS.indexOf(snapFault(S[i].fault));\n    setFault(SNAPS[K.clamp(k + by, 0, SNAPS.length - 1)]);\n  });\n  let pdrag = null;\n  pg.addEventListener('pointerdown', (e) => {\n    const i = at(), st = S[i], p = vbPt(e);\n    if (!p || !plotLive(i)) return;\n    let key = 'curve';\n    if (st.mode === 'trip') {\n      const H = tripHandles(st.trip, st.trip.Ion, st.fault == null ? null : xI(st.fault));\n      let best = 44;\n      key = null;\n      Object.keys(H).forEach((k) => { if (!hasCtl(i, k)) return; const dd = Math.hypot(H[k][0] - p[0], H[k][1] - p[1]); if (dd < best) { best = dd; key = k; } });\n      if (!key) return;\n    }\n    e.preventDefault();\n    finishEntry(); delete tw.m;\n    pdrag = { id: e.pointerId, key, x0: p[0], y0: p[1], rel0: Object.assign({}, st.rel), ghost0: st.ghost };\n    try { pg.setPointerCapture(e.pointerId); } catch (er) { /* moves still arrive while over the chart */ }\n    K.reveal();\n  });\n  pg.addEventListener('pointermove', (e) => {\n    if (!pdrag || pdrag.id !== e.pointerId) return;\n    const i = at(), st = S[i], p = vbPt(e);\n    if (!p || !plotLive(i)) return;\n    if (pdrag.key === 'curve') {\n      const r0 = pdrag.rel0, nx = Object.assign({}, st.rel);\n      if (hasCtl(i, 'plug')) nx.plug = snapTo(r0.plug * Math.pow(10, (p[0] - pdrag.x0) / DX), 25, 50, 200);\n      if (hasCtl(i, 'tms')) nx.tms = snapTo(r0.tms * Math.pow(10, (pdrag.y0 - p[1]) / DY), 0.05, 0.05, 1);\n      if (nx.plug === st.rel.plug && nx.tms === st.rel.tms) return;\n      st.rel = nx;\n      st.ghost = nx.plug === r0.plug && nx.tms === r0.tms ? pdrag.ghost0 : r0;\n    } else {\n      const k = pdrag.key, R = RANGE[k], v = k === 'Sd' ? Tof(p[1]) : Iof(p[0]);\n      const nt = fixTrip(Object.assign({}, st.trip, { [k]: snapTo(v, R[2], R[0], R[1]) }));\n      if (['L', 'S', 'Sd', 'Ip'].every((q) => nt[q] === st.trip[q])) return;\n      st.trip = nt;\n    }\n    st.touched = true;\n    K.refresh();\n  });\n  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => pg.addEventListener(n, () => { pdrag = null; }));\n\n  // ---------- the page ----------\n  K.model((p) => {\n    const i = idx(p.step), vv = values(S[i]), o = {};\n    KEYS.forEach((k) => { o[k] = hiddenK(i, k) ? '?' : vv[k]; });\n    return o;\n  });\n  el('finish').textContent = FINISH;\n  const GROUPS = { modeGrp: ['mode'], tripSpins: ['L', 'S', 'Sd', 'Ip'], swGrp: ['Ion', 'G'], ctGrp: ['ct'], crvGrp: ['curve'], relSpins: ['plug', 'tms'] };\n  let reentry = false;\n  K.update((p) => {\n    const i = idx(p.step), d = STEPS[i];\n    if (i !== lastStep) {\n      lastStep = i; stopAll(); enter('stepbox'); DRAW = null;\n      if (d.show) { S[i] = fresh(i); entry(i); }\n      if (!reentry) { reentry = true; try { K.refresh(); } finally { reentry = false; } return; }\n    }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n\n    const st = S[i], right = st.res === 'right', lv = live(i);\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    task.textContent = clean(d.show ? d.text : d.task);\n    el('dev').textContent = st.mode === 'trip' ? 'Q11’s trip unit' : 'Relay on a ' + st.rel.ct + '/5 CT';\n\n    const has = (c) => hasCtl(i, c);\n    let any = false;\n    Object.keys(GROUPS).forEach((gid) => { const on = GROUPS[gid].some(has); el(gid).hidden = !on; if (on) any = true; });\n    SPINS.forEach((s) => { SP[s[0]].wrap.hidden = !has(s[0]); SP[s[0]].val.textContent = spinText(st, s[0]); });\n    swI.el.hidden = !has('Ion'); swG.el.hidden = !has('G');\n    swI.setLabel(st.trip.Ion ? 'I: on' : 'I: off'); swI.el.setAttribute('aria-pressed', st.trip.Ion ? 'true' : 'false');\n    swG.setLabel(st.trip.G ? 'G: on' : 'G: off'); swG.el.setAttribute('aria-pressed', st.trip.G ? 'true' : 'false');\n    modeBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.mode === MODES[k][0] ? 'true' : 'false'));\n    ctBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.rel.ct === CTS[k] ? 'true' : 'false'));\n    crvBtns.forEach((b, k) => b.el.setAttribute('aria-pressed', st.rel.curve === ORDER[k] ? 'true' : 'false'));\n    const hint = lv ? hintFor(i) : '';\n    el('ghint').textContent = hint;\n    el('ghint').hidden = !hint;\n    el('ctl').hidden = !any && !hint;\n\n    ['fault', 'trip', 'on'].forEach((k) => { RO[k].el.hidden = st.mode !== 'trip'; });\n    ['sec', 'psm', 't'].forEach((k) => { RO[k].el.hidden = st.mode !== 'relay'; });\n    el('outs').hidden = !!d.bare;\n    const wk = el('work'), lines = workLines(i, st);\n    wk.textContent = '';\n    lines.forEach((s) => wk.appendChild(K.el('p', {}, s)));\n    wk.hidden = !lines.length;\n    const say = sayFor(i);\n    el('say').hidden = !say;\n    el('say').textContent = say;\n\n    replayBtn.el.hidden = !lv;\n    el('tools').hidden = !lv;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((x, k) => {\n      x.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      x.el.textContent = '';\n      x.el.appendChild(K.el('span', { class: 'opt' }, opts[k]));   // one flex item, so the words wrap as one line of text\n      x.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    Object.keys(BOX).forEach((k) => { BOX[k].hidden = +k !== i; });\n    el('ansbox').hidden = d.kind !== 'typed';\n\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = right;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    let f = '';\n    if (!d.show) f = d.kind === 'typed' ? st.fbText : right ? (d.rightFb || 'That’s it.') : st.res === 'wrong' ? ((d.hints && d.hints[st.pick]) || d.hint) : st.res === 'empty' ? 'Tap one of the answers.' : '';\n    fb.className = 'fb' + (right && !st.shown ? ' right' : '');\n    fb.textContent = f;\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    why.textContent = d.show ? '' : d.why;\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !right);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n    paint();\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const near = (a, b, tol) => K.near(a, b, tol == null ? 1e-9 : tol);\n  const REL = (over) => Object.assign({}, REL0, over || {});\n  const tAt = (over, f) => relay(REL(over), f).t;\n  K.check('The ratio of the measured current to the current threshold Is is the plug setting multiplier, PSM: for every CT, plug and fault, the relay’s PSM is its secondary current divided by its Is', () => {\n    for (const ct of CTS) for (let plug = 50; plug <= 200; plug += 25) for (const f of SNAPS) {\n      const r = relay(REL({ ct, plug }), f);\n      if (!near(r.psm, (f * IR / ct) / (plug / 100 * IR), 1e-9 * r.psm) || !near(r.IsP, plug / 100 * ct, 1e-9)) return false;\n    }\n    return true;\n  }, { source: URL1 });\n  K.check('The classic inverse families: standard inverse k = 0.14, α = 0.02; very inverse k = 13.5, α = 1; extremely inverse k = 80, α = 2', () =>\n    CURVES.SI.k === 0.14 && CURVES.SI.a === 0.02 && CURVES.VI.k === 13.5 && CURVES.VI.a === 1 && CURVES.EI.k === 80 && CURVES.EI.a === 2, { source: URL2 });\n  K.check('At ten times setting current and a TMS of one, the standard inverse relay operates in about three seconds', () => {\n    const r = relay(REL({ tms: 1 }), 2500);\n    return r.psm === 10 && fx(r.t, 2) === '2.97' && Math.abs(r.t - 3) < 0.05;\n  }, { source: URL1 });\n  K.check('Long-time has an inverse-time response: the greater the overload, the shorter the operating time, at every current from just past its pickup to the short-time pickup', () => {\n    for (const L of [160, 320, 400]) {\n      const c = Object.assign({}, TRIP0, { L, S: 3000, Ip: 3000 });\n      let prev = Infinity;\n      for (let a = L + 1; a < c.S; a *= 1.05) { const r = tripAt(c, a); if (r.on !== 'L' || !(r.t < prev)) return false; prev = r.t; }\n    }\n    return true;\n  }, { source: URL4 });\n  K.check('Short-time responds to higher overcurrents with an intentional delay: from its pickup up to the instantaneous pickup, Q11 waits exactly its delay, at every delay setting', () => {\n    for (let Sd = 0.1; Sd <= 0.4 + EPS; Sd += 0.1) {\n      const c = Object.assign({}, TRIP0, { Sd: +Sd.toFixed(1) });\n      for (const a of SNAPS) if (a >= c.S && a < c.Ip) { const r = tripAt(c, a); if (r.on !== 'S' || r.t !== c.Sd) return false; }\n    }\n    return true;\n  }, { source: URL4 });\n  K.check('Instantaneous trips without intentional delay above its pickup: there Q11 waits only the breaker’s own opening time, at every instantaneous pickup; switched off, the short-time step runs on to the right edge', () => {\n    for (let Ip = 1500; Ip <= 10000; Ip += 500) {\n      const c = Object.assign({}, TRIP0, { Ip }), off = Object.assign({}, c, { Ion: false });\n      for (const a of SNAPS) if (a >= Ip) { if (tripAt(c, a).on !== 'I' || tripAt(c, a).t !== INST_T || tripAt(off, a).on !== 'S') return false; }\n    }\n    return true;\n  }, { source: URL4 });\n  K.check('Each part takes over above its own pickup, and at the opening settings that is always the quickest part up to 10 kA, with I on and with I off', () => {\n    for (const c of [TRIP0, Object.assign({}, TRIP0, { Ion: false })]) for (const a of SNAPS) {\n      if (a > 10000) continue;\n      const pp = tripParts(c, a), mn = Math.min(pp.L, pp.S, pp.I), r = tripAt(c, a);\n      if (mn === Infinity) { if (r.t !== null || r.on !== 'none') return false; continue; }\n      if (!near(r.t, mn) || pp[r.on] !== mn) return false;\n    }\n    return true;\n  });\n  K.check('The lesson’s trip-unit figures: at 2 kA long-time would take 360 × (320 ÷ 2000)² = 9.2 s and short-time trips Q11 after 0.2 s; with I off a 10 kA fault waits 0.2 s, ten times the 0.02 s with I on; S pickup taken past I pickup pushes it along', () => {\n    const pp = tripParts(TRIP0, 2000), a = tripAt(TRIP0, 2000), b = tripAt(Object.assign({}, TRIP0, { Ion: false }), 10000), c = tripAt(TRIP0, 10000);\n    return fx(pp.L, 1) === '9.2' && a.on === 'S' && a.t === 0.2 && b.on === 'S' && b.t === 0.2 && c.on === 'I' && near(b.t / c.t, 10) &&\n      fixTrip(Object.assign({}, TRIP0, { S: 2600 })).Ip === 3000 && fixTrip(Object.assign({}, TRIP0, { Ip: 1000 })).Ip === 1500 && bumpVal('Sd', 0.2, 1) === 0.3;\n  });\n  K.check('The lesson’s relay figures: 2000 A on a 500/5 CT gives 20 A; Is is 2.5 A, or 250 A primary, at 50% and 500 A at 100%; PSM 8 and 4; standard inverse at TMS 0.1 gives 0.33 s at PSM 8 and 0.50 s at PSM 4; very 0.19 s and extremely 0.13 s at PSM 8; at PSM 2, 1.00 s, 1.35 s and 2.67 s; 10^0.02 = 1.0471 and 8^0.02 = 1.0425', () => {\n    const r50 = relay(REL(), 2000), r100 = relay(REL({ plug: 100 }), 2000);\n    return r50.sec === 20 && r50.Is === 2.5 && r50.IsP === 250 && r100.IsP === 500 && r50.psm === 8 && r100.psm === 4 &&\n      fx(r50.t, 2) === '0.33' && fx(r100.t, 2) === '0.50' && fx(tAt({ curve: 'VI' }, 2000), 2) === '0.19' && fx(tAt({ curve: 'EI' }, 2000), 2) === '0.13' &&\n      fx(tAt({}, 500), 2) === '1.00' && fx(tAt({ curve: 'VI' }, 500), 2) === '1.35' && fx(tAt({ curve: 'EI' }, 500), 2) === '2.67' &&\n      Math.pow(10, 0.02).toFixed(4) === '1.0471' && Math.pow(8, 0.02).toFixed(4) === '1.0425';\n  });\n  K.check('The plug slides the curve sideways and the TMS slides it up or down: doubling the plug doubles the current at every time on the curve, and doubling the TMS doubles every time, for all three shapes', () => {\n    for (const curve of ORDER) for (const f of [600, 1000, 1500, 2000, 3000, 4000]) {\n      const a = tAt({ curve, plug: 50 }, f), b = tAt({ curve, plug: 100 }, 2 * f), c = tAt({ curve, tms: 0.2 }, f);\n      if (!(a > 0) || !near(a, b, 1e-9 * a) || !near(c, 2 * a, 1e-9 * a)) return false;\n    }\n    return true;\n  });\n  K.check('The edges: at PSM 1 the relay reads no trip; past PSM 20 it reads past 20; below the long-time pickup Q11 reads no trip and none; with no fault every readout reads a dash; the curve runs from 1000 s down to PSM 20', () => {\n    const one = values(mk({ mode: 'relay', fault: 250 })), past = values(mk({ mode: 'relay', fault: 6000 })), edge = values(mk({ mode: 'relay', fault: 5000 }));\n    const low = values(mk({ mode: 'trip', fault: 300 })), none = values(mk({ mode: 'trip', fault: null }));\n    const pts = relPts(relTarget(REL0));\n    return one.psm === 'no trip' && one.t === 'no trip' && past.psm === 'past 20' && past.t === 'past 20' && edge.psm === '20.00' && edge.t !== 'past 20' &&\n      low.trip === 'no trip' && low.on === 'none' && KEYS.every((k) => none[k] === '—') &&\n      near(pts[0][1], PT, 1e-6) && near(pts[pts.length - 1][0], xI(PSM_MAX * 250), 1e-6);\n  });\n  K.check('Worked by hand: 2000 × 5 ÷ 500 = 20 A (slips 400, 4); Q11 waits 0.2 s at 2 kA (slips 9.2, 0.02); PSM = 20 ÷ 2.5 = 8 (slips 4, 0.08, 800); 0.1 × 0.14 ÷ 0.0425 = 0.33 s (slips 3.30, 0.19, 0.35); 0.2 × 13.5 ÷ (2 − 1) = 2.70 s (slips 13.5, 1.35)', () => {\n    const sl = (k) => STEPS[k].slips.map((s) => s.value).join();\n    return 2000 * 5 / 500 === 20 && STEPS[IX.ct].answer === 20 && sl(IX.ct) === '400,4' && 2000 / 5 === 400 && 2000 / 500 === 4 &&\n      tripAt(TRIP0, 2000).t === STEPS[IX.tq].answer && sl(IX.tq) === '9.2,0.02' && fx(360 * Math.pow(320 / 2000, 2), 1) === '9.2' &&\n      relay(REL(), 2000).psm === STEPS[IX.psm].answer && sl(IX.psm) === '4,0.08,800' && 20 / 5 === 4 && 20 / 250 === 0.08 && 2000 / 2.5 === 800 &&\n      fx(relay(REL(), 2000).t, 2) === '0.33' && STEPS[IX.tsi].answer === 0.33 && sl(IX.tsi) === '3.3,0.19,0.35' && fx(0.14 / (Math.pow(8, 0.02) - 1), 2) === '3.30' && fx(0.1 * 13.5 / 7, 2) === '0.19' && fx(0.1 * 0.14 / 0.04, 2) === '0.35' &&\n      fx(relay(REL({ ct: 1000, curve: 'VI', plug: 100, tms: 0.2 }), 2000).t, 2) === '2.70' && STEPS[IX.inc].answer === 2.7 && sl(IX.inc) === '13.5,1.35' && fx(0.2 * 13.5 / 2, 2) === '1.35' &&\n      STEPS[IX.ct].want === '20 A' && STEPS[IX.tq].want === '0.2 s' && STEPS[IX.psm].want === '8' && STEPS[IX.tsi].want === '0.33 s' && STEPS[IX.inc].want === '2.70 s';\n  });\n  K.check('Before an answer nothing gives it away: every puzzle opens unanswered; Trip time and Trips on show ? on screen 3, PSM and Trip time on screen 7, Trip time on screen 9 and all three on screen 13; the dot waits for the answer; each shows its value once answered', () => {\n    const keep = S;\n    try {\n      S = STEPS.map((d, i) => fresh(i));\n      const o3 = K.at({ step: IX.tq }), o7 = K.at({ step: IX.psm }), o9 = K.at({ step: IX.tsi }), o13 = K.at({ step: IX.inc });\n      const ok = DO.every((i) => S[i].res === null && S[i].pick === null) && o3.trip === '?' && o3.on === '?' && o3.fault === '2 kA' &&\n        o7.psm === '?' && o7.t === '?' && o7.sec === '20.0 A' && o9.t === '?' && o9.psm === '8.00' && o13.sec === '?' && o13.psm === '?' && o13.t === '?' &&\n        [IX.tq, IX.psm, IX.tsi, IX.inc].every((i) => dotHidden(i)) && workLines(IX.inc, S[IX.inc]).length === 0 && workLines(IX.psm, S[IX.psm]).length === 1;\n      [IX.tq, IX.psm, IX.tsi, IX.inc].forEach((i) => { S[i].res = 'right'; });\n      return ok && K.at({ step: IX.tq }).trip === '0.20 s' && K.at({ step: IX.psm }).psm === '8.00' && K.at({ step: IX.tsi }).t === '0.33 s' && K.at({ step: IX.inc }).t === '2.70 s' && !dotHidden(IX.inc);\n    } finally { S = keep; }\n  });\n  K.check('Every motion settles within about 3 s: a setting glides in ' + DUR.move + ' s, the three parts arrive ' + DUR.partGap + ' s apart and are all in by ' + (DUR.partsDelay + 2 * DUR.partGap + DUR.partFade) + ' s, and each demonstration ends by ' + (DUR.demoDelay + DUR.demo) + ' s', () =>\n    DUR.move <= 1 && DUR.partsDelay + 2 * DUR.partGap + DUR.partFade <= 3 && DUR.demoDelay + DUR.demo <= 3);\n\n  K.ready();\n</script>",
+  "title": "Shape the curve",
+  "brief": "The one thing you should see is this: as you change each setting, the plug setting slides the relay’s curve sideways and the TMS slides it up and down, while the trip time at the fault line recomputes.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "The ratio of the measured current to the current threshold Is is the plug setting multiplier, PSM: for every CT, plug and fault, the relay’s PSM is its secondary current divided by its Is",
+     "ok": true,
+     "source": "https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf"
+    },
+    {
+     "label": "The classic inverse families: standard inverse k = 0.14, α = 0.02; very inverse k = 13.5, α = 1; extremely inverse k = 80, α = 2",
+     "ok": true,
+     "source": "https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants"
+    },
+    {
+     "label": "At ten times setting current and a TMS of one, the standard inverse relay operates in about three seconds",
+     "ok": true,
+     "source": "https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf"
+    },
+    {
+     "label": "Long-time has an inverse-time response: the greater the overload, the shorter the operating time, at every current from just past its pickup to the short-time pickup",
+     "ok": true,
+     "source": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig"
+    },
+    {
+     "label": "Short-time responds to higher overcurrents with an intentional delay: from its pickup up to the instantaneous pickup, Q11 waits exactly its delay, at every delay setting",
+     "ok": true,
+     "source": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig"
+    },
+    {
+     "label": "Instantaneous trips without intentional delay above its pickup: there Q11 waits only the breaker’s own opening time, at every instantaneous pickup; switched off, the short-time step runs on to the right edge",
+     "ok": true,
+     "source": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig"
+    },
+    {
+     "label": "Each part takes over above its own pickup, and at the opening settings that is always the quickest part up to 10 kA, with I on and with I off",
+     "ok": true
+    },
+    {
+     "label": "The lesson’s trip-unit figures: at 2 kA long-time would take 360 × (320 ÷ 2000)² = 9.2 s and short-time trips Q11 after 0.2 s; with I off a 10 kA fault waits 0.2 s, ten times the 0.02 s with I on; S pickup taken past I pickup pushes it along",
+     "ok": true
+    },
+    {
+     "label": "The lesson’s relay figures: 2000 A on a 500/5 CT gives 20 A; Is is 2.5 A, or 250 A primary, at 50% and 500 A at 100%; PSM 8 and 4; standard inverse at TMS 0.1 gives 0.33 s at PSM 8 and 0.50 s at PSM 4; very 0.19 s and extremely 0.13 s at PSM 8; at PSM 2, 1.00 s, 1.35 s and 2.67 s; 10^0.02 = 1.0471 and 8^0.02 = 1.0425",
+     "ok": true
+    },
+    {
+     "label": "The plug slides the curve sideways and the TMS slides it up or down: doubling the plug doubles the current at every time on the curve, and doubling the TMS doubles every time, for all three shapes",
+     "ok": true
+    },
+    {
+     "label": "The edges: at PSM 1 the relay reads no trip; past PSM 20 it reads past 20; below the long-time pickup Q11 reads no trip and none; with no fault every readout reads a dash; the curve runs from 1000 s down to PSM 20",
+     "ok": true
+    },
+    {
+     "label": "Worked by hand: 2000 × 5 ÷ 500 = 20 A (slips 400, 4); Q11 waits 0.2 s at 2 kA (slips 9.2, 0.02); PSM = 20 ÷ 2.5 = 8 (slips 4, 0.08, 800); 0.1 × 0.14 ÷ 0.0425 = 0.33 s (slips 3.30, 0.19, 0.35); 0.2 × 13.5 ÷ (2 − 1) = 2.70 s (slips 13.5, 1.35)",
+     "ok": true
+    },
+    {
+     "label": "Before an answer nothing gives it away: every puzzle opens unanswered; Trip time and Trips on show ? on screen 3, PSM and Trip time on screen 7, Trip time on screen 9 and all three on screen 13; the dot waits for the answer; each shows its value once answered",
+     "ok": true
+    },
+    {
+     "label": "Every motion settles within about 3 s: a setting glides in 0.5 s, the three parts arrive 0.6 s apart and are all in by 2 s, and each demonstration ends by 2 s",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step"
+   ],
+   "readouts": [
+    "fault",
+    "trip",
+    "on",
+    "sec",
+    "psm",
+    "t"
+   ],
+   "outputs": [
+    "fault",
+    "trip",
+    "on",
+    "sec",
+    "psm",
+    "t"
+   ],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "steps": [
+      "Still there?",
+      "Three parts",
+      "Which part trips?",
+      "Switch them",
+      "Switch it off?",
+      "A relay",
+      "Work the PSM",
+      "The time rule",
+      "How long?",
+      "Two jobs",
+      "Where it starts",
+      "Curve shapes",
+      "The incomer",
+      "Same kind of job"
+     ],
+     "value": 0
+    }
+   ],
+   "actions": [
+    "+",
+    "−",
+    "−",
+    "+",
+    "−",
+    "+",
+    "−",
+    "+",
+    "−",
+    "+",
+    "−",
+    "+",
+    "I: on",
+    "G: off",
+    "Trip unit",
+    "Relay",
+    "200/5",
+    "500/5",
+    "1000/5",
+    "Standard",
+    "Very",
+    "Extremely",
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Start this screen again",
+    "Back",
+    "Continue",
+    "Start again",
+    "Demonstration"
+   ],
+   "answers": [
+    {
+     "id": "ct",
+     "answer": 20,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "tq",
+     "answer": 0.2,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "psm",
+     "answer": 8,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "tsi",
+     "answer": 0.33,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "inc",
+     "answer": 2.7,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 3
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T04:50:54.940Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "Not every BS 7671 device has one fixed curve: moulded-case and air breakers in BS 7671 work often have adjustable trip units. Fuses and MCBs are the fixed-curve devices, so the claim is narrowed to them."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "Screen 2 says the same as the explanation: not every BS 7671 device has one fixed curve, since many moulded-case and air breakers have adjustable trip units. Narrowed to fuses and MCBs."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

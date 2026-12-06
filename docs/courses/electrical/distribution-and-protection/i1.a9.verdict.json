@@ -1,0 +1,161 @@
+{
+  "ok": false,
+  "reachChecked": true,
+  "problems": [
+    "Text cut off: SVG text \"A dipped\" shows at 10 px on a phone, too small to read: give it a font-size of at least 13 (13-16 in a drawing about 340 wide) (at step = step 8, and 11 more settings) [at 340 px wide]",
+    "Text cut off: SVG text \"B dipped\" shows at 10 px on a phone, too small to read: give it a font-size of at least 13 (13-16 in a drawing about 340 wide) (at step = step 9, and 7 more settings) [at 340 px wide]"
+  ],
+  "report": {
+    "ok": false,
+    "errors": [],
+    "overflow": false,
+    "clipped": [
+      "SVG text \"A dipped\" shows at 10 px on a phone, too small to read: give it a font-size of at least 13 (13-16 in a drawing about 340 wide) (at step = step 8, and 11 more settings) [at 340 px wide]",
+      "SVG text \"B dipped\" shows at 10 px on a phone, too small to read: give it a font-size of at least 13 (13-16 in a drawing about 340 wide) (at step = step 9, and 7 more settings) [at 340 px wide]"
+    ],
+    "checks": [
+      {
+        "label": "Where the main supply is needed for propulsion, the main bus bar is subdivided into at least two sections, normally connected by circuit breakers: this board’s busbar is two halves, A and B, joined by bus-tie breaker Q5",
+        "ok": true,
+        "source": "https://ww2.eagle.org/content/dam/eagle/rules-and-resources/vendor-rule-books/Electric%20Motor%20Generator.pdf"
+      },
+      {
+        "label": "A preference trip disconnects the non-essential circuits from the main busbar on partial failure or overload: here it opens F2, Q13, F3 and F4, and exactly the four loads tagged N lose supply",
+        "ok": true
+      },
+      {
+        "label": "Fault current comes from the aggregate contribution of all generators that can operate in parallel: with the tie closed, G1, G3 and G2 all feed a fault at Q11’s terminals; with it open, only G1 and G3 do",
+        "ok": true,
+        "source": "https://www.ecfr.gov/current/title-46/part-111/subpart-111.51"
+      },
+      {
+        "label": "Discrimination: the device immediately upstream of the fault clears it while all the others remain unaffected. Opening Q11 clears a fault on pump 1’s cable and only pump 1 loses supply; opening Q1 instead leaves G3 and G2 still feeding it",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: opening Q12 takes off 2 loads (slips 1 and 4); preference trip then Q12 leaves 5 off (slips 6, 2 and 4); with the tie closed Q5 carries G2’s 5 kA (slips 2.5, 7.5, 15 and 10) and Q13 carries 5 + 5 + 5 = 15 kA (slips 5, 10 and 7.5)",
+        "ok": true
+      },
+      {
+        "label": "A fault dips every half it can reach: on pump 1’s cable with the tie open, half A dips and half B stays normal; close the tie and both dip; open Q11 and both are normal again. A fault past F2 draws current through Q1, Q3, Q12 and F2",
+        "ok": true
+      },
+      {
+        "label": "Every arrow starts under its own set, stays on the sheet and ends at the fault, wherever the fault is placed",
+        "ok": true
+      },
+      {
+        "label": "Before an answer nothing gives it away: each puzzle opens unanswered, the loads readout shows ? on both load-count puzzles, and the half readouts show ? on the first fault screens, and the share puzzles hide their arrows and the sets readout",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration settles within 4.5 s of its screen opening, and every answer’s motion within 2.5 s",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step"
+    ],
+    "readouts": [
+      "halfA",
+      "halfB",
+      "feeding",
+      "dark"
+    ],
+    "outputs": [
+      "halfA",
+      "halfB",
+      "feeding",
+      "dark"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 11,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "Two halves",
+          "One breaker opens",
+          "Preference trip",
+          "Two at once",
+          "A short",
+          "Same half",
+          "Close the tie",
+          "Through the tie",
+          "Who should open?",
+          "Nearest the fault",
+          "All the shares"
+        ],
+        "value": 0
+      }
+    ],
+    "actions": [
+      "Bus-tie Q5: open",
+      "Preference trip: off",
+      "Clear fault",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "Demonstration"
+    ],
+    "answers": [
+      {
+        "id": "q12",
+        "answer": 2,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "pt",
+        "answer": 5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "tie",
+        "answer": 5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "q13",
+        "answer": 15,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": false
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ],
+    "foreign": [],
+    "unreachable": []
+  }
+}

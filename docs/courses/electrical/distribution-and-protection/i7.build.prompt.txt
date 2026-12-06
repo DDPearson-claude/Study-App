@@ -1,0 +1,524 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Switchboards, distribution and protection
+Idea: The emergency supply (When main power fails, the emergency board drops its feed from the main board, a battery bridges the gap, and the emergency generator takes over.)
+Kind: process
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the battery carrying the lights through the gap. It does that until the emergency generator connects. You see it when you drag time on from the moment the main supply fails.
+Title (the app shows it above the frame, so do not repeat it): The blackout timeline
+The rule (the app shows it just above the frame, under "What you're looking at"): Fourteen small screens share one picture. Six show an idea and eight ask you to try it.
+
+Top half: a sketch single-line of lesson 1’s example board, 440 V and 60 Hz. The main board’s half A and half B sit side by side, joined by bus-tie Q5. G1 and G3 feed half A, and G2 feeds half B. Half B feeds two groups, each through its own breaker: the fans and galley, 150 kW, and the essential loads, 80 kW. From half B, breaker Q23 sends the interconnector down to the emergency board, where Q33 joins it. The emergency generator, the EG, is rated 200 kW. It feeds the emergency board through Q34. Three emergency loads hang on the emergency board, 60 kW between them: the emergency lighting, the steering gear and the navigation lights. A battery sits on its own small bar, charged from the emergency board. It can carry the lighting and the navigation lights, but not the steering gear. A lamp on the main board, marked Battery discharging, lights while the battery supplies. Live lines are bold ink and dead ones pale. Each load’s lamp lights when it has supply.
+
+Bottom half: the timeline. Time runs from −5 s to 60 s, with 0 the moment the main supply fails. Its cursor drags in steps of 0.5 s. Bands along the strip show what feeds the lights: main board, then battery, then EG. A small trace shows the EG’s voltage and frequency ramping from zero to 440 V and 60 Hz over its run-up. A red line stands at 45 s.
+
+The rule. Before 0, the main board feeds everything and the EG is stopped. At 0, the main sets stop and the main board goes dead. Q33 opens automatically. The battery takes the lighting and the navigation lights, and the Battery discharging lamp lights. The steering gear goes dark. At the start delay, the EG cranks and its trace begins to rise. At the start delay plus the run-up, the trace reaches 440 V and 60 Hz. Then Q34 closes onto the dead emergency board. The steering gear comes back, the battery hands over, and its lamp goes out. So the time to connect is the start delay plus the run-up. If that time is past 45 s, the connection mark and the red line flash, marked Late.
+
+Under the timeline: Start delay, 0 to 40 s in steps of 1 s, opening on 15 s. Run-up, 2 to 20 s in steps of 1 s, opening on 6 s. Two switches: Back-feed, off or on, and Shed non-essentials, off or on. A button: Stop EG by hand, which becomes Restart EG once pressed.
+
+With the EG connected, Back-feed closes Q33. The emergency board then feeds the dead main board. The EG carries the emergency loads and the essential loads. It carries the fans and galley too, unless they are shed. Its load is 60 + 80 = 140 kW with the non-essentials shed, and 60 + 80 + 150 = 290 kW without. Over 200 kW, Q34 trips in red with “Overload: EG breaker tripped”.
+
+Stop EG by hand opens Q34, and the EG runs down. Whenever Q34 opens with the main board dead, the steering gear goes dark. The battery takes back the lighting and the navigation lights, and its lamp lights again.
+
+The readouts, three tiles: Time after failure, in s; EG connects at, in s; EG load, in kW, beside its 200 kW rating. Tiles, controls and buttons wrap onto more rows at 360 px, with no word split. Breakers are tap targets about 40 px across.
+
+Screen 1, show. Time at −5 s. The words: “In normal running, the main board feeds the emergency board through one cable, the [[interconnector]]. Q23 sits at the main board and protects it against overload and short circuit.[^1] Q33 joins it to the emergency board. The emergency generator, the EG, stands stopped. Its breaker, Q34, is open. A battery waits on charge. Three emergency loads hang on the emergency board: the emergency lighting, the steering gear and the navigation lights.” Read: as written. Still: time −5 s.
+
+Screen 2, try it. Time held at 1 s, the light bands hidden. “The main supply failed one second ago. What is lighting the emergency lamps now?” Three choices, in this order: “The battery”; “The EG: it starts the moment the main supply fails”; “Nothing: they stay dark until the main board is back”. Right, the first. Hint for the second: “A diesel needs time to crank and run up.” Hint for the third: “The battery on charge is there for exactly this gap.” Why: “The EG needs seconds to crank and run up. The battery supplies automatically when the main supply fails. So the lights do not wait.[^2]” Read: the question. Still: time 1 s, the bands shown.
+
+Screen 3, show. The time cursor to drag. The words: “Drag time on from the moment the main supply fails. Q33 opens automatically. It sits at the emergency board end.[^3] The battery takes the lighting and the navigation lights. A lamp on the main board shows it discharging. The steering gear waits. After its start delay, the EG cranks. Its voltage and frequency run up. Then Q34 closes onto the dead emergency board. That is a plain close. The steering gear comes back, and the battery hands over.” Read: “Q33 opens and the battery takes the lights. The EG starts and runs up. At 21 s, Q34 closes and the battery hands over.” Still: time 25 s.
+
+Screen 4, try it. Time at 25 s, Q33 open. “Why does Q33 open when the main supply fails?” Three choices, in this order: “So the EG feeds only the emergency board, not the dead main board too”; “So the battery can recharge from the main board”; “Because every breaker opens when its voltage is lost”. Right, the first. Hint for the second: “The main board is dead. There is nothing to recharge from.” Hint for the third: “Ask what the EG would try to carry if Q33 stayed shut.” Why: “With Q33 shut, the EG would try to carry the main board’s loads too. It would overload and trip Q34. Opening Q33 keeps the EG for the emergency loads.” Read: the question. Still: time 25 s.
+
+Screen 5, show. The Start delay and Run-up sliders to try. The words: “The time to connect is the start delay plus the run-up. Here that is 15 + 6 = 21 s. On a passenger ship, the emergency generator must take the load within 45 s at most.[^4] The red line marks 45 s. Slide the start delay up. The connection creeps towards the line. Past it, the line flashes red. In one real blackout, no standby set was available. The design delay there was 15 s.[^5] The emergency generator restored the emergency circuits after 21 s.[^6]” Read: “With a 15 s delay and a 6 s run-up, Q34 closes at 21 s. That is well inside the 45 s line.” Still: start delay 15 s, run-up 6 s, time 25 s.
+
+Screen 6, try it, typed. Start delay 25 s, run-up 12 s, the EG connects at readout as ?. “The start delay is 25 s and the run-up 12 s. How many seconds after the main supply fails does Q34 close?” A field in s. Answer 37 s. Slips: 25, “That is when the EG starts cranking. Add its run-up.”; 12, “That is the run-up alone. The delay comes first.”; 45, “That is the limit, not this generator’s time.” Hint when wrong: “Time to connect = start delay + run-up.” Why: “25 + 12 = 37 s. That is inside the 45 s line, with 8 s to spare.” Read: the question. Still: start delay 25 s, run-up 12 s, time 40 s, EG connects at 37 s.
+
+Screen 7, show. Time at 10 s, the battery’s voltage gauge up. The words: “The battery is the [[transitional source]]. It takes over automatically when the main supply fails. It supplies its loads for at least half an hour.[^2] It does that without recharging. Its voltage must stay within 12% of nominal throughout.[^7] This example battery is 24 V. So its band runs from 21.12 V to 26.88 V. Its lamp on the main board stays lit while it supplies.” Read: as written. Still: time 10 s.
+
+Screen 8, try it, typed. The gauge relabelled 110 V, its lower mark as ?. “Another board’s transitional battery is 110 V nominal. Its voltage must stay within 12% of that. What is the lowest voltage it may fall to?” A field in V, to one decimal place. Answer 96.8 V. Slips: 98, “That takes away 12 volts. Take away 12 per cent.”; 123.2, “That is the top of the band. Take the 12% away.”; 99, “That is 10% off. Use 12%.” Hint when wrong: “Lowest = 110 × (1 − 0.12).” Why: “110 × 0.88 = 96.8 V.” Read: the question. Still: the lower mark at 96.8 V.
+
+Screen 9, show. Time 30 s, the EG connected, the main board dead. Back-feed and Shed non-essentials to try. The words: “The emergency board can also feed the main board back. That lets the EG power the main board while the main sets are down. Back-feed closes Q33 while the EG runs. Then the EG carries every load switched on at the main board. So open the breakers for non-essential loads first.[^8] Otherwise they overload the EG and trip Q34. Switch Shed non-essentials on, then Back-feed. The EG carries 140 kW of its 200 kW.” Read: “With the non-essentials shed, back-feed puts 140 kW on the 200 kW EG. Q34 holds.” Still: Shed non-essentials on, Back-feed on.
+
+Screen 10, try it, typed. As screen 9 with Shed non-essentials off, the EG load as ?. “Nobody opened the breakers for the fans and galley, which take 150 kW. The emergency loads take 60 kW and the essential loads 80 kW. What load lands on the EG when back-feed closes?” A field in kW. Answer 290 kW. Slips: 140, “That is with the non-essentials shed. Here they are still on.”; 230, “That leaves out the emergency loads.”; 150, “That is the fans and galley alone.” Hint when wrong: “Add every load still switched on.” Why: “60 + 80 + 150 = 290 kW. That is far over 200 kW. Q34 trips on overload and the steering gear goes dark.” Read: the question. Still: Back-feed on, Shed off, Q34 tripped, EG load 290 kW.
+
+Screen 11, show. Time 40 s, the EG connected, the main board dead. Stop EG by hand to press. The words: “The EG runs and the ship looks calm. It is tempting to stop it. But while the main board is dead, the EG is the only generator the emergency board has. Press Stop EG by hand. Q34 opens and the steering gear goes dark. The battery takes back the lighting and the navigation lights. It carries them only as long as its charge lasts. Get the main supply back first. Only then stop the EG.” Read: “The EG is stopped by hand. The steering gear is dark, and the battery carries the lights again.” Still: the EG stopped.
+
+Screen 12, try it, the first of three mixed puzzles. Time 40 s, the EG connected, the main board dead. “You need to back-feed the main board from the EG. Which order is right?” Three choices, in this order: “Open the non-essential breakers, then close the back-feed”; “Close the back-feed, then open the non-essential breakers as the load climbs”; “Stop the EG, close the back-feed, then restart the EG”. Right, the first. Hint for the second: “Q34 trips the moment the overload lands. There is no later.” Hint for the third: “Stopping the EG darkens the steering gear and gains nothing.” Why: “Shed first, so only 140 kW lands on the 200 kW EG.[^8] Then close the back-feed.” Read: the question. Still: Shed non-essentials on, Back-feed on.
+
+Screen 13, try it, typed. Run-up set to 10 s, the Start delay slider to try, its limit as ?. “The run-up is 10 s. What is the longest start delay that still has Q34 closed by the 45 s line?” A field in s. Answer 35 s. Slips: 45, “That forgets the run-up.”; 55, “That adds the run-up. Take it away.”; 10, “That is the run-up itself.” Hint when wrong: “Start delay = 45 − run-up.” Why: “45 − 10 = 35 s. Any longer crosses the red line.” Read: the question. Still: start delay 35 s, run-up 10 s, time 50 s.
+
+Screen 14, try it, the last mixed puzzle. The main board live again from G1, Q23 closed, the EG still on Q34, Q33 open. “The main supply is back and Q23 is closed. The EG still feeds the emergency board. Q33 is open. What does closing Q33 now join?” Three choices, in this order: “Live to live: synchronise, or open Q34 first so Q33 closes onto a dead board”; “Live to dead: a plain close”; “Nothing: Q33 closes by itself, whatever is live”. Right, the first. Hint for the second: “The EG keeps the emergency board live.” Hint for the third: “Lesson 6’s rule holds for every breaker.” Why: “Both sides are live, fed by separate generators. So Q33 joins live to live. Synchronise, where the board is built for it. Otherwise open Q34, so the emergency board goes dead for a moment.” Read: the question. Still: Q34 open, Q33 closed, the main board feeding the emergency board.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The board is a sketch: one interconnector, one EG, one battery and three emergency loads. The run-up is drawn as two straight ramps. A real generator’s voltage and frequency overshoot and settle. The loads are fixed powers, with no starting surge when the steering gear’s motors come back. The battery’s voltage is drawn steady inside its band. The rules for each ship set which services a real transitional battery must carry. They are not shown here. The start delay, the run-up, the 200 kW rating and the loads are example settings. The picture lets you push the connection past 45 s. It also lets you back-feed without shedding. That way you can see what happens.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 13 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 14 (the stepper): 0 (control)
+- Number of screens: 14 (assumed)
+- Screens that show an idea: 6 (assumed)
+- Screens that ask you to try it: 8 (assumed)
+- Example board line voltage, in V: 440 (assumed)
+- Example board frequency, in Hz: 60 (assumed)
+- Fans and galley load, in kW: 150 (assumed)
+- Essential loads on the main board, in kW: 80 (assumed)
+- Emergency loads together, in kW: 60 (assumed)
+- EG rating, in kW: 200 (assumed)
+- Timeline start, in s: -5 (assumed)
+- Timeline end, in s: 60 (assumed)
+- Moment the main supply fails, in s: 0 (assumed)
+- Time cursor step, in s: 0.5 (assumed)
+- Time cursor, opening, in s: -5 (control)
+- Longest time for the EG to take the load, in s: 45 (constant, source [4])
+- Start delay, opening, in s: 15 (control)
+- Start delay range, lowest, in s: 0 (assumed)
+- Start delay range, highest, in s: 40 (assumed)
+- Start delay step, in s: 1 (assumed)
+- Run-up, opening, in s: 6 (control)
+- Run-up range, lowest, in s: 2 (assumed)
+- Run-up range, highest, in s: 20 (assumed)
+- Time to connect, 15 + 6, in s: 21 (computed)
+- Back-feed load, shed, 60 + 80, in kW: 140 (computed)
+- Back-feed load, unshed, 60 + 80 + 150, in kW: 290 (computed)
+- Tap target size, in pixels: 40 (assumed)
+- Phone width, in pixels: 360 (assumed)
+- Screen 2 time after failure, in s: 1 (assumed)
+- Screen 3 still time, in s: 25 (assumed)
+- Real blackout: designed start delay, in s: 15 (date, source [5])
+- Real blackout: emergency circuits restored after, in s: 21 (date, source [6])
+- Screen 6 start delay, in s: 25 (assumed)
+- Screen 6 run-up, in s: 12 (assumed)
+- Screen 6 time to connect, 25 + 12, in s: 37 (computed)
+- Screen 6 spare before 45 s, 45 − 37, in s: 8 (computed)
+- Screen 6 still time, in s: 40 (assumed)
+- Transitional battery must supply for at least, in minutes: 30 (constant, source [2])
+- Battery voltage band, above or below nominal, in %: 12 (constant, source [7])
+- Example battery nominal voltage, in V: 24 (assumed)
+- Example battery lowest voltage, 24 × 0.88, in V: 21.12 (computed)
+- Example battery highest voltage, 24 × 1.12, in V: 26.88 (computed)
+- Screen 7 time, in s: 10 (assumed)
+- Screen 8 battery nominal voltage, in V: 110 (assumed)
+- Screen 8 lowest voltage, 110 × 0.88, in V: 96.8 (computed)
+- Screen 8 slip: 110 − 12, in V: 98 (computed)
+- Screen 8 slip: top of band, 110 × 1.12, in V: 123.2 (computed)
+- Screen 8 slip: 10% off, 110 × 0.9, in V: 99 (computed)
+- Screen 9 time, in s: 30 (assumed)
+- Screen 10 slip: emergency loads left out, 80 + 150, in kW: 230 (computed)
+- Screen 11 time, in s: 40 (assumed)
+- Screen 13 run-up, in s: 10 (assumed)
+- Screen 13 longest start delay, 45 − 10, in s: 35 (computed)
+- Screen 13 slip: run-up added, 45 + 10, in s: 55 (computed)
+- Screen 13 still time, in s: 50 (assumed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+When the main supply fails, the emergency supply takes over as a chain. The emergency board drops its feed from the main board. A battery bridges the gap. Then the emergency generator starts, runs up and takes over. Each link is there because of the one before it.
+
+In normal running, the main board feeds the emergency board through the interconnector. Its breaker at the emergency board end is Q33. When the main supply fails, Q33 opens automatically. That matters because the emergency generator, the EG, is small. Left joined to the dead main board, it would try to carry that board’s loads too. It would overload, and its own breaker, Q34, would trip. The same happens if you feed the main board back from the emergency board without shedding load. So the non-essential breakers are opened before any back-feed. On the example board, an unshed back-feed would put 290 kW on a 200 kW EG. With the fans and galley off, only 140 kW lands.
+
+A diesel cannot supply the moment it is asked. It waits out its start delay, cranks, and runs up to voltage and frequency. Only then does Q34 close onto the dead emergency board. That is a plain close. So the time to connect is the start delay plus the run-up. On a passenger ship, the EG must take the load within 45 s at most. With an example 15 s delay and 6 s run-up, Q34 closes at 21 s. A battery carries the emergency lighting and the navigation light…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] imorules.com (https://www.imorules.com/GUID-7F31AD5F-EA75-4FB7-AFA1-04BCEFA9462B.html): "The emergency switchboard shall be supplied during normal operation from the main switchboard by an interconnector feeder which is to be adequately protected at the main switchboard against overload and short circuit"
+[2] imorules.com (https://www.imorules.com/GUID-7F31AD5F-EA75-4FB7-AFA1-04BCEFA9462B.html): "and shall be so arranged as to supply automatically in the event of failure of either the main or the emergency source of electrical power for half an hour at least"
+[3] imorules.com (https://www.imorules.com/GUID-7F31AD5F-EA75-4FB7-AFA1-04BCEFA9462B.html): "which is to be disconnected automatically at the emergency switchboard upon failure of the main source of electrical power."
+[4] https://www.classnk.com/hp/pdf/rules/501_passenger_e_202606.pdf (https://www.classnk.com/hp/pdf/rules/501_passenger_e_202606.pdf): "The emergency generator is to supply the required load as quickly as is safe and practicable subject to a maximum of 45 seconds"
+[5] Clonlee Report No 6/2012 (https://maritimesafetyinnovationlab.org/wp-content/uploads/2024/03/UKMAIB-MV-Clonlee-Blackout-Grounding-March-2011.pdf): "If a standby generator was not available the control system should have restored power to the emergency switchboard by automatically starting the emergency generator after a 15 second delay."
+[6] Clonlee Report No 6/2012 (https://maritimesafetyinnovationlab.org/wp-content/uploads/2024/03/UKMAIB-MV-Clonlee-Blackout-Grounding-March-2011.pdf): "Twenty-one seconds later, the emergency generator cut in automatically and restored power to the ship’s emergency circuits."
+[7] imorules.com (https://www.imorules.com/GUID-7F31AD5F-EA75-4FB7-AFA1-04BCEFA9462B.html): "consist of an accumulator battery suitably located for use in an emergency which shall operate without recharging while maintaining the voltage of the battery throughout the discharge period within 12% above or below its nominal voltage"
+[8] BV_PropulsionLoss_11x16_2101:BV_PropulsionLoss_11x16_2101 (https://marine-offshore.bureauveritas.com/sites/g/files/zypfnx136/files/media/document/PropulsionLoss_FINAL_web_0.pdf): "Before back-feeding power from the emergency switchboard, breakers for non-essential equipment must be opened in order to prevent overloading and tripping the emergency generator breaker."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: process). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: process -->
+<style>
+  .flow { list-style: none; padding: 0; margin-top: 6px; }
+  .start { margin-left: 40px; }
+  .grp { position: relative; display: block; margin: 16px 0 4px 40px; }
+  .row-item { position: relative; }
+  /* The thread joining the stages runs behind the dots and through the group labels. */
+  .row-item::before, .grp::before { content: ""; position: absolute; width: 2px; background: var(--k-line); }
+  .row-item::before { left: 13px; top: 0; bottom: 0; }
+  .grp::before { left: -27px; top: -16px; bottom: -4px; }
+  .flow > li:first-child .row-item::before { top: 22px; }
+  .flow > li:last-child .row-item::before { bottom: auto; height: 22px; }
+  .stage {
+    position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px;
+    padding: 6px 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--k-muted); font: inherit;
+  }
+  .dot {
+    flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--k-strong); background: var(--k-bg); font-size: 13px; font-weight: 700; color: var(--k-muted);
+  }
+  .stage.done { color: var(--k-ink); }
+  .stage.done .dot { background: var(--k-accent2); border-color: var(--k-accent2); color: var(--k-on-accent2); }
+  .stage.now { color: var(--k-ink); font-weight: 700; }
+  .stage.now .dot { border-color: var(--k-accent2); color: var(--k-accent2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k-accent2) 16%, transparent); }
+  .stage.skip { text-decoration: line-through; opacity: .55; }
+  .loop { display: inline-flex; align-items: center; gap: 4px; font-size: .85rem; font-weight: 600; color: var(--k-accent); }
+  .loop svg { width: 16px; height: 16px; }
+  .detail { margin: 0 0 8px 40px; padding: 10px 14px; border-radius: 12px; background: var(--k-panel); }
+</style>
+
+<p class="lead">Follow a bill on its way to becoming law. Then flip the switch to see what happens when the second House changes it.</p>
+
+<div>
+  <span class="k-label start">The House where it starts</span>
+  <ol class="flow" id="flow" aria-label="Stages of a bill"></ol>
+</div>
+
+<div class="k-controls" id="controls"></div>
+
+<p class="caption">Simplified from UK Parliament's guide to the passage of a bill; timings vary.</p>
+
+<script>
+  const SOURCE = 'https://www.parliament.uk/about/how/laws/passage-bill/';
+  const LOOP = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.5a4.5 4.5 0 0 1 8.4-2.2M13 9.5a4.5 4.5 0 0 1-8.4 2.2M11.6 1.8v2.7H8.9M4.4 14.2v-2.7h2.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  // Each stage in order. `group` starts a labelled section of the diagram.
+  const FIRST = [
+    { key: 'first', title: 'First reading', text: 'The bill is introduced: its title is read out and it is printed. There is no debate and no vote yet.' },
+    { key: 'second', title: 'Second reading', text: 'The first debate, about the bill\'s main ideas rather than its details. Members can vote it down here.' },
+    { key: 'committee', title: 'Committee stage', text: 'Members go through it line by line and can change the wording. Each change is called an amendment.' },
+    { key: 'report', title: 'Report stage', text: 'The whole House looks at the amended bill and can make more changes.' },
+    { key: 'third', title: 'Third reading', text: 'A last debate on the bill as a whole. In the Commons it can no longer be changed at this point; in the Lords it still can.' },
+  ];
+  const OTHER = { key: 'other', title: 'The same five stages again', group: 'The other House', text: 'The bill goes through first reading to third reading in the other House. (A bill can start in either the Commons or the Lords.)' };
+  const PING = { key: 'ping', title: 'Consideration of amendments', group: 'Back to the first House', text: 'The House where it started votes on the other House\'s changes. If they still disagree, the bill goes back and forth (nicknamed ping-pong) until both agree on every word.' };
+  const ASSENT = { key: 'assent', title: 'Royal Assent', group: 'The monarch', text: 'The monarch formally agrees, and the bill becomes an Act of Parliament: it is now law.' };
+  const ALL = FIRST.concat([OTHER, PING, ASSENT]);
+  const stepsFor = (amended) => FIRST.concat([OTHER], amended ? [PING] : [], [ASSENT]);
+
+  const step = K.stepper({ id: 'step', steps: stepsFor(true).map((s) => s.title), value: 0, compact: true, into: '#controls' });
+  const amended = K.toggle({ id: 'amended', label: 'The other House amends it', hint: 'It changes the wording, so both Houses must agree', value: true, into: '#controls' });
+
+  // Build the diagram once; each update only changes classes and text.
+  const flow = document.getElementById('flow');
+  const rows = {};
+  ALL.forEach((s) => {
+    const btn = K.el('button', { type: 'button', class: 'stage' }, K.el('span', { class: 'dot' }), K.el('span', { class: 'name' }, s.title));
+    const detail = K.el('p', { class: 'detail', hidden: true });
+    const li = K.el('li', null, s.group ? K.el('span', { class: 'k-label grp' }, s.group) : null, K.el('div', { class: 'row-item' }, btn, detail));
+    btn.addEventListener('click', () => { const i = stepsFor(amended.get()).findIndex((x) => x.key === s.key); if (i >= 0) step.set(i); });
+    flow.appendChild(li);
+    rows[s.key] = { btn, detail, dot: btn.querySelector('.dot') };
+  });
+  // The ping-pong row carries a loop badge: the stage that can repeat.
+  const badge = K.el('span', { class: 'loop', html: LOOP + 'repeats until both agree' });
+  rows.ping.btn.querySelector('.name').appendChild(K.el('br'));
+  rows.ping.btn.querySelector('.name').appendChild(badge);
+
+  // The pure model: (step index, amended?) -> where the bill is (numbers and short strings only).
+  const orderFor = (amended) => stepsFor(amended).map((s) => s.title);
+  K.model((p) => {
+    const steps = stepsFor(p.amended);
+    const i = Math.min(Math.max(0, p.step), steps.length - 1);
+    return { total: steps.length, stage: steps[i].title, key: steps[i].key };
+  });
+
+  K.update((p, o) => {
+    step.setSteps(stepsFor(p.amended).map((s) => s.title));
+    const steps = stepsFor(p.amended);
+    ALL.forEach((s) => {
+      const r = rows[s.key], i = steps.findIndex((x) => x.key === s.key), cur = steps.findIndex((x) => x.key === o.key);
+      const skipped = i < 0;
+      r.btn.className = 'stage' + (skipped ? ' skip' : i < cur ? ' done' : i === cur ? ' now' : '');
+      r.btn.disabled = skipped;
+      r.btn.setAttribute('aria-current', i === cur ? 'step' : 'false');
+      r.dot.textContent = skipped ? '' : String(i + 1);
+      r.detail.hidden = i !== cur;
+      if (i === cur) {
+        let text = s.text;
+        if (s.key === 'other') text += p.amended ? ' Here it makes changes, so the bill has to go back.' : ' It makes no changes, so the bill is ready for Royal Assent.';
+        r.detail.textContent = text;
+      }
+      if (s.key === 'ping') {
+        r.btn.querySelector('.name').firstChild.textContent = skipped ? 'Consideration of amendments: not needed' : s.title;
+        badge.hidden = skipped;
+      }
+    });
+  });
+
+  // Known answers from UK Parliament's guide.
+  K.check('Each House\'s stages run: first reading, second reading, committee, report, third reading', () =>
+    orderFor(false).slice(0, 5).join('|') === 'First reading|Second reading|Committee stage|Report stage|Third reading', { source: SOURCE });
+  K.check('With amendments there are 8 steps; without, 7 (no ping-pong)', () =>
+    K.at({ amended: true }).total === 8 && K.at({ amended: false }).total === 7);
+  K.check('Royal Assent is always the last step', () =>
+    [true, false].every((a) => K.at({ amended: a, step: 99 }).stage === 'Royal Assent' && orderFor(a).indexOf('Royal Assent') === orderFor(a).length - 1));
+  K.check('Ping-pong comes after the other House and before Royal Assent', () => {
+    const o = orderFor(true);
+    return o.indexOf('Consideration of amendments') === o.indexOf('The same five stages again') + 1 && o.indexOf('Royal Assent') === o.length - 1;
+  });
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

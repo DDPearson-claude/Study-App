@@ -1,0 +1,514 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Switchboards, distribution and protection
+Idea: Fault level: every source feeds the fault (Total the fault current from every running generator and motor, and check each breaker can break it and close onto its first peak.)
+Kind: quantity
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is this: as you switch sets, motors and the bus-tie on, each running set and motor stacks its own bar onto Q11’s fault current, until the Icu and Icm lines turn red.
+Title (the app shows it above the frame, so do not repeat it): Stack the fault
+The rule (the app shows it just above the frame, under "What you're looking at"): Fourteen small screens share one picture. Five show an idea and nine ask you to try it.
+
+Top to bottom on a phone. First, a sketch of the example main board. Every value on it is an example. Bus-tie Q5 joins busbar halves A and B. G1 and G3 sit on half A, G2 on half B. Each is a 630 kVA set at 440 V, 826.7 A rated, with an on/off switch. Each set is labelled “X″d 0.15, 1 ÷ 0.15 = 6.67 × rated”. On half B, feeder Q24 feeds a motor group M. It holds two big motors, 200 A each, labelled “6 × rated each”. On half A, breaker Q11 feeds pump 1’s cable. The cable runs down the sheet, with ticks every 50 m to 200 m. A red fault marker, about 40 px across, sits on the cable. Q11’s plate reads Icu 18 kA, Icm 36 kA, instant trip 2.5 kA. Second, a horizontal stacked bar of the rms fault current through Q11. Its fixed scale runs 0 to 25 kA. Each source that can reach the fault adds its own segment. A key under it names each segment and its kA. A line marks Icu at 18 kA. A dashed line marks the instant trip at 2.5 kA. Third, a trace of the fault current through Q11 over the first five cycles. It runs 0 to 83.3 ms at 60 Hz, on a fixed scale of ±45 kA. A line marks Icm at 36 kA. Each line turns red once the current passes it.
+
+The controls wrap onto rows on a phone, and no word splits. Bus-tie Q5: open or closed. Motors, three choices: Direct-on-line, On drives, Stopped. Strike, two choices: At a voltage peak, At a voltage zero. A Minimum button runs G1 alone with the motors stopped. Drag the fault marker along the cable, or tap a tick. It snaps every 10 m.
+
+The rule. A source feeds the fault when it runs and a closed path joins it to the fault. With Q5 open, only G1 and G3 can. Each set gives its rated 826.7 A ÷ 0.15 = 5.5 kA rms at first. Each direct-on-line motor gives 6 × 200 A = 1.2 kA at first. On drives or stopped, the motors give nothing. The shares add. Down the cable, every share is multiplied by Zs ÷ (Zs + 0.4 mΩ × the distance). Zs is the sources’ own impedance. It is the phase voltage, 440 ÷ √3 = 254 V, over the total at the board.
+
+The trace. Each set’s part falls as you saw in generator protection. It falls from 5.5 kA towards 3.3 kA with a 0.02 s time constant. Then it falls on towards 2.5 kA with 0.3 s. The motors’ part dies away with a 0.02 s time constant. Struck at a voltage peak, the wave starts at zero with no offset. Struck at a voltage zero, the inductive current must still start from zero. Yet its steady wave would start at a peak. An offset fills the gap, then dies away with an example 16 ms time constant.
+
+The readouts are three tiles that wrap. Fault current, rms, in kA to one decimal. First peak: the highest point of the trace’s first cycle, in kA to one decimal. Fault point, in m.
+
+Screen 1, try it, typed, Still there?. G1 alone, Q5 open, no fault. “A transformer’s secondary is rated 100 A. Its impedance is 5%. With a stiff supply behind it, what is the most fault current it can give?” A field in A. Answer 2000 A. Slips: 20, “That divides by 5 but leaves out the × 100.”; 500, “Divide by Z%. Do not multiply.” Hint when wrong: “I_fault = I_rated × 100 ÷ Z%.” A right Check says “Still there.” Why: “100 × 100 ÷ 5 = 2000 A. In per unit, 5% is 0.05. And 1 ÷ 0.05 = 20 times rated.” Read: the question. Still: as above.
+
+Screen 2, show. G1 alone, Q5 open, the fault just past Q11. The words: “Each source pushes current into a fault through its own impedance. Here only G1 runs. At the first instant, a set’s impedance is its sub-transient reactance. Here that is 0.15 per unit. So G1 gives 1 ÷ 0.15 = 6.67 times its rated current.[^1] That is 6.67 × 826.7 A = 5.5 kA rms. It is the transformer’s rule again, with 0.15 in place of 0.05.” Read: “Only G1 runs. Its bar reads 5.5 kA, 6.67 times its rated current.” Still: as above.
+
+Screen 3, try it, typed. G1 and G3 run, Q5 open, Fault current as ?. “G3 starts and joins half A. It is the same size as G1. What rms fault current flows through Q11? Give it to one decimal place.” A field in kA. Answer 11.0 kA, accepting 11.02. Slips: 5.5, “That is one set. G3 adds its own.”; 2.8, “The sets do not share one set’s current. Each adds its own.” Hint when wrong: “Each set gives 826.7 A ÷ 0.15.” Why: “Each set gives 826.7 ÷ 0.15 = 5.5 kA. Both drive into the same fault. So 5.5 + 5.5 = 11.0 kA flows through Q11.” A right Check shows Fault current. Read: the question. Still: as above.
+
+Screen 4, show. All three sets, Q5 to tap. The words: “Close bus-tie Q5, and G2 joins in. The three currents add. The fault holds the busbar near zero volts. So each set has its full voltage across its own impedance, whatever the others do. Each pushes its own 5.5 kA, so 16.5 kA flows. Q11 must be able to break that. Its breaking capacity, Icu, must be at least the fault current where it is fitted.[^2] Here it is an example 18 kA.” Read: “With Q5 closed, three bars of 5.5 kA stack to 16.5 kA. That is inside Q11’s Icu of 18 kA.” Still: three sets, Q5 closed, the motors stopped.
+
+Screen 5, try it, predict. The screen 4 still. “The two big motors on half B start, direct-on-line. Q5 stays closed. Does Q11 stay inside its 18 kA?” Three choices, in this order: “No: the running motors feed the fault too”; “Yes: motors take current, they do not give it”; “Yes: the motors are on half B, away from the fault”. Right, the first. Hint for the second: “A spinning motor keeps its field for a moment. So it can push current out.” Hint for the third: “Q5 is closed, so half B is joined straight to the fault.” Why: “A running motor keeps turning, and its field lasts a moment. With the busbar pulled down, it drives current back out like a small generator. 16.5 kA plus the motors’ share passes 18 kA.” A right Check sets the motors direct-on-line. Read: the question. Still: as above.
+
+Screen 6, show. Three sets, Q5 closed, Motors to switch. The words: “A running motor feeds a fault for a few cycles. Its rotor still spins and still holds its field. With the busbar pulled down, the motor acts as a generator. It feeds about its starting current. Here that is an example 6 × 200 A each. Nothing keeps its field up, so its share dies away. Switch the motors to drives, and their bar vanishes. A drive’s diode rectifier lets current flow only into the drive.” Read: “Direct-on-line, the motors’ 2.4 kA stacks on the sets’ 16.5 kA. The total is 18.9 kA, and Q11’s Icu line has turned red. On drives, the motors add nothing.” Still: three sets, Q5 closed, the motors direct-on-line.
+
+Screen 7, try it, typed. Three sets, Q5 closed, the motors on drives, Fault current as ?. “One motor now runs on a drive with a diode rectifier. The other stays direct-on-line. What rms fault current flows through Q11? Give it to one decimal place.” A field in kA. Answer 17.7 kA, accepting 17.73. Slips: 18.9, “The motor on a drive feeds nothing back.”; 16.5, “The direct-on-line motor still adds 6 × 200 A.” Hint when wrong: “Add the sets, then only the motor that can feed back.” Why: “The sets give 3 × 5.5 = 16.5 kA. The direct-on-line motor adds 6 × 200 A = 1.2 kA. The motor on a drive adds nothing. 16.5 + 1.2 = 17.7 kA, just inside Q11’s 18 kA.” Fault current stays ?, because the picture cannot split the motors. Read: the question. Still: as above.
+
+Screen 8, show. The screen 6 still, Strike to switch. The words: “Q11 may also have to close onto a fault. Its making capacity, Icm, must not be less than the prospective peak.[^3] Switch Strike to a voltage zero. The current starts with an offset, like a transformer’s flux switched on at a zero. Its first peak can be almost twice the normal peak.[^4] That is 2 × √2 = 2.83 times the rms value. Resistance and the sets’ fall pull it lower. Here it reaches 38.6 kA, past Q11’s Icm of 36 kA.” Read: “Struck at a voltage zero, the trace starts offset. Its first peak reaches 38.6 kA, and the Icm line has turned red. Struck at a peak, it is 24.4 kA.” Still: the screen 6 still, struck at a zero.
+
+Screen 9, try it, typed. The screen 8 still. “An 18.9 kA rms fault is struck at a voltage zero. Take the worst case, with no resistance and no fall in the sets. What is the highest its first peak could be? Give it to one decimal place.” A field in kA. Answer 53.5 kA, accepting 53.6. Slips: 26.7, “That is the normal peak, with no offset. The offset can nearly double it.”; 37.8, “That doubles the rms value. Double the peak instead.” Hint when wrong: “Multiply the rms value by 2 × √2 = 2.83.” Why: “The normal peak is √2 × 18.9 = 26.7 kA. A full offset nearly doubles it: 2.83 × 18.9 = 53.5 kA. That is a ceiling. Resistance and the sets’ fall hold the trace to 38.6 kA.” Read: the question. Still: as above.
+
+Screen 10, show. The screen 6 still, the fault marker to drag. The words: “A fault further out is smaller. Drag the fault down pump 1’s cable, and every bar shrinks together. The cable’s impedance adds in series with all the sources at once. It is your prospective fault current rule. Divide the phase voltage by the impedance in the path. Here that is 254 V over the sources’ 13.4 mΩ plus 0.4 mΩ per metre. At 50 m the cable adds 20 mΩ. The fault current falls to 7.6 kA.” Read: “With the fault 50 m down pump 1’s cable, every bar has shrunk. The total is 7.6 kA, down from 18.9 kA.” Still: as above, the fault at 50 m.
+
+Screen 11, try it, typed. The screen 10 picture, Fault current as ?. “The sources together act as 13.4 mΩ in each line. Pump 1’s cable adds 0.4 mΩ per metre. The fault is 100 m out. What rms fault current flows? Give it to one decimal place.” A field in kA. Answer 4.8 kA, accepting 4.76. Slips: 6.4, “That leaves out the sources’ own 13.4 mΩ.”; 18.9, “The cable’s impedance adds to every source’s, so the current falls.” Hint when wrong: “Add the impedances, then divide 254 V by the total.” Why: “The cable adds 100 × 0.4 = 40 mΩ. The total is 13.4 + 40 = 53.4 mΩ. 254 V ÷ 0.0534 Ω = 4.8 kA.” A right Check moves the fault to 100 m. Read: the question. Still: the fault at 100 m.
+
+Screen 12, show. Minimum to press, the fault marker to drag. The words: “Breakers are rated for the biggest fault. Protection must also work on the smallest. Press Minimum: one set and no motors. A set’s fault current must still be enough to trip its own breaker.[^5] Now drag the fault to the far end, 200 m out. Only 2.0 kA flows at first. That is below Q11’s instant trip, here an example 2.5 kA. So Q11 falls back on a slower setting. This is the check behind your maximum Zs.” Read: “With one set, no motors and the fault 200 m out, only 2.0 kA flows. That is below Q11’s instant trip of 2.5 kA.” Still: Minimum, the fault at 200 m.
+
+Screen 13, try it, typed, the first of two mixed puzzles. Every source on. “A US rule for small systems assumes 10 times the sets’ rated currents, plus 4 times the running motors’.[^6] Say this board counts as small. Three 826.7 A sets and two 200 A motors run. What fault current must be assumed? Give it in kA to one decimal place.” A field in kA. Answer 26.4 kA. Slips: 24.8, “Add the motors’ share, 4 × 400 A.”; 9.9, “That counts one set. All three run.” Hint when wrong: “10 × the sets’ total, plus 4 × the motors’ total.” Why: “The sets: 10 × 3 × 826.7 A = 24 801 A. The motors: 4 × 2 × 200 A = 1 600 A. Together that is 26 401 A, or 26.4 kA. The rule covers the offset too. So it sits well above 18.9 kA.” Read: the question. Still: as above.
+
+Screen 14, try it, the last mixed puzzle. The screen 12 still. “Q11 has an Icu, an Icm and an instant trip. Which fault current do you check each one against?” Three choices, in this order: “Icu and Icm against the biggest, the trip against the smallest”; “All three against the biggest fault”; “All three against the usual running fault”. Right, the first. Hint for the second: “The biggest fault trips a breaker easily. The test is whether the smallest still does.” Hint for the third: “A breaker must survive the worst case it can meet, not the usual one.” Why: “A breaker must break and close onto the biggest fault. That is every source on and the fault at the board. The smallest fault has the fewest sources and sits far out. It must still trip the breaker.” Read: the question. Still: as above.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): Each share is added as a plain number. Real currents add as phasors at slightly different angles. The cable is one impedance per metre. It is drawn shrinking every share without changing the shape of the trace. Its resistance really makes the offset die faster. The fault is a bolted three-phase short with no arc. An arc would lower the current, and so would a fault between just two lines. Pump 1’s own motor, past the fault, would feed it too. It feeds from the far side, not through Q11, so it is left out. A motor on a drive is drawn adding nothing. A little can still come back. A drive with an active front end can feed back more. The rms bar shows the first instant. A full calculation also works out how far the current has fallen when the contacts part. Using the first value is the cautious choice for the breaker ratings. For the smallest fault it is not. There, the later, lower current is the one the slower setting must catch.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 13 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 14 (the stepper): 0 (control)
+- Number of screens: 14 (assumed)
+- Screens that show an idea: 5 (assumed)
+- Screens that ask you to try it: 9 (assumed)
+- Example set rating, in kVA: 630 (assumed)
+- Example board line voltage, in V: 440 (assumed)
+- Example supply frequency, in Hz: 60 (assumed)
+- Example set's rated current, 630 000 ÷ (√3 × 440), in A: 826.7 (computed)
+- Example sub-transient reactance, per unit: 0.15 (assumed)
+- Example transient reactance, per unit: 0.25 (assumed)
+- One set's first fault current, times rated, 1 ÷ 0.15: 6.67 (computed)
+- One set's first fault current, 826.7 ÷ 0.15, in kA: 5.5 (computed)
+- One set, unrounded, in kA: 5.51 (computed)
+- Set's transient level, 826.7 ÷ 0.25, in kA: 3.3 (computed)
+- Set's later level, 3 × rated, in kA: 2.5 (assumed)
+- Sub-transient time constant, in s: 0.02 (assumed)
+- Transient time constant, in s: 0.3 (assumed)
+- Two sets, 5.5 + 5.5, in kA: 11 (computed)
+- Two sets, unrounded, in kA: 11.02 (computed)
+- Three sets, 3 × 5.5, in kA: 16.5 (computed)
+- Motors in the group: 2 (assumed)
+- Example motor rated current, in A: 200 (assumed)
+- Motors' rated currents together, in A: 400 (computed)
+- Example motor feed, times its rated current: 6 (assumed)
+- One motor's first feed, 6 × 200, in kA: 1.2 (computed)
+- Both motors' first feed, 6 × 400, in kA: 2.4 (computed)
+- Motors' time constant, in s: 0.02 (assumed)
+- Three sets and both motors, in kA: 18.9 (computed)
+- Three sets and both motors, unrounded, in kA: 18.93 (computed)
+- Three sets and one motor, 16.5 + 1.2, in kA: 17.7 (computed)
+- Three sets and one motor, unrounded, in kA: 17.73 (computed)
+- Q11's example Icu, in kA: 18 (assumed)
+- Q11's example Icm, in kA: 36 (assumed)
+- Q11's example instant trip, in kA: 2.5 (assumed)
+- Bar scale top, in kA: 25 (assumed)
+- Trace window, five cycles at 60 Hz, in ms: 83.3 (computed)
+- Trace scale, in kA either way: 45 (assumed)
+- Cycles drawn: 5 (assumed)
+- Example offset time constant, in ms: 16 (assumed)
+- Peak factor ceiling, 2 × √2: 2.83 (computed)
+- Square root of 2: 1.414 (constant)
+- First peak, three sets and motors, struck at a zero, in kA: 38.6 (computed)
+- First peak, struck at a voltage peak, in kA: 24.4 (computed)
+- Worst-case first peak, 2.83 × 18.9, in kA: 53.5 (computed)
+- Worst-case first peak, unrounded, in kA: 53.6 (computed)
+- Screen 9 slip: normal peak, √2 × 18.9, in kA: 26.7 (computed)
+- Screen 9 slip: twice the rms, in kA: 37.8 (computed)
+- Phase voltage, 440 ÷ √3, in V: 254 (computed)
+- Square root of 3: 1.732 (constant)
+- Sources' impedance, 254 V ÷ 18.9 kA, in mΩ: 13.4 (computed)
+- One set's impedance, 254 V ÷ 5.5 kA, in mΩ: 46.1 (computed)
+- Example cable impedance, in mΩ per metre: 0.4 (assumed)
+- Cable length drawn, in m: 200 (assumed)
+- Cable tick spacing, in m: 50 (assumed)
+- Fault marker snap, in m: 10 (assumed)
+- Screen 10: fault point, in m: 50 (control)
+- Screen 10: cable impedance, 50 × 0.4, in mΩ: 20 (computed)
+- Screen 10: fault current at 50 m, in kA: 7.6 (computed)
+- Screen 11: fault point, in m: 100 (control)
+- Screen 11: cable impedance, 100 × 0.4, in mΩ: 40 (computed)
+- Screen 11: total impedance, 13.4 + 40, in mΩ: 53.4 (computed)
+- Screen 11: total impedance, in Ω: 0.0534 (computed)
+- Screen 11: fault current, 254 ÷ 53.4 mΩ, in kA: 4.8 (computed)
+- Screen 11: unrounded, in kA: 4.76 (computed)
+- Screen 11 slip: cable alone, 254 ÷ 40 mΩ, in kA: 6.4 (computed)
+- Screen 12: minimum at 200 m, 254 ÷ (46.1 + 80) mΩ, in kA: 2 (computed)
+- Screen 12: cable impedance at 200 m, in mΩ: 80 (computed)
+- Example transformer secondary rating, in A: 100 (assumed)
+- Example transformer impedance, in %: 5 (assumed)
+- Example transformer impedance, per unit: 0.05 (computed)
+- Transformer fault current, 100 × 100 ÷ 5, in A: 2000 (computed)
+- Transformer fault current, times rated, 1 ÷ 0.05: 20 (computed)
+- Screen 1 slip: × 100 left out, in A: 20 (computed)
+- Screen 1 slip: multiplied by 5, in A: 500 (computed)
+- Screen 3 slip: one set's current halved, in kA: 2.8 (computed)
+- US rule: times the sets' rated currents: 10 (constant, source [6])
+- US rule: times the running motors' rated currents: 4 (constant, source [6])
+- Sets' rated currents together, 3 × 826.7, in A: 2480 (computed)
+- US rule: sets' part, 10 × 2480, in A: 24801 (computed)
+- US rule: motors' part, 4 × 400, in A: 1600 (computed)
+- US rule: total, in A: 26401 (computed)
+- US rule: total, in kA: 26.4 (computed)
+- Screen 13 slip: motors left out, in kA: 24.8 (computed)
+- Screen 13 slip: one set counted, in kA: 9.9 (computed)
+- Per unit voltage behind a set: 1 (assumed)
+- Peak factor over the normal peak, almost: 2 (constant, source [4])
+- Tap target size, in pixels: 40 (assumed)
+- Phone width, in pixels: 360 (assumed)
+- Sets on the example board: 3 (assumed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+A short draws current from every source that can reach it. Each running set pushes its own current into the fault through its own impedance. So does each running direct-on-line motor. Those currents add. Their total at a point is that point’s fault level. Every breaker there must be able to break it, or be backed up by one that can. It must also be able to close onto its first peak.
+
+Start with one set. At the first instant its impedance is its sub-transient reactance. That gives the highest current. For the example 630 kVA set it is 0.15 per unit. With 1 per unit of voltage behind it, the current is 1 ÷ Z. So the set gives 1 ÷ 0.15 = 6.67 times its rated 826.7 A. That is 5.5 kA. You know this rule for a transformer: I_fault = I_rated × 100 ÷ Z%. Here it is written in per unit.
+
+Now add a second set. Its current adds to the first. The sets do not share one current. A bolted fault holds the busbar near zero volts. So each set has its full voltage across its own impedance, whatever the other does. Each pushes its own 5.5 kA, and the two add to 11.0 kA. Close the bus-tie, and the third set adds its 5.5 kA as well.
+
+Running motors add a share too, though the sets give most of it. A spinning motor holds its magnetic field for a moment. When the busbar collapses, the motor acts as a small generator. A direct-on-line induction motor feeds about its starting current. That share dies a…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Generator Short-Circuit Current (https://service.multiquip.com/files/2-20230808-083811.pdf): "The symmetrical current can reach the equivalent to the full load current multiplied by the reciprocal of the sub-transient reactance when a short-circuit is initiated."
+[2] Selection of a circuit-breaker - Electrical Installation Guide (https://www.electrical-installation.org/enwiki/Selection_of_a_circuit-breaker): "have a rated short-circuit breaking capacity Icu (or Icn) which is equal to or exceeds the prospective short-circuit current calculated for its point of installation,"
+[3] Shore-Side Electricity (https://emsa.europa.eu/electrification/sse/download/7259/4799/23.html): "The rated making capacity of the circuit breaker and the earthing switch shall not be less than the prospective peak value of the short-circuit current (IP) calculated in accordance with IEC 61363-1."
+[4] Calculating generator reactances (https://engx.theiet.org/cfs-file/__key/telligent-evolution-components-attachments/00-04-01-00-00-07-00-11/pt_2D00_6008_2D00_generatorreactances_2D00_en.pdf): "If the short occurs at the point where voltage is at zero, the DC component will be at its maximum, and the peak current will be almost two times the symmetrical current."
+[5] 6 SOLAS Regulation II-1/41 – Main Source of Electrical Power and ... (https://www.imorules.com/GUID-F6990C10-7C38-4D14-A282-9F35B6BA6C91.html): "the short circuit current of the generator/generator system is sufficient to trip the generator/generator system circuit-breaker taking into account the selectivity of the protective devices for the distribution system."
+[6] 46 CFR Subpart 111.51—Calculation of Short-Circuit Currents and Coordination of Overcurrent Protective Devices (https://www.ecfr.gov/current/title-46/part-111/subpart-111.51): "The maximum asymmetrical short-circuit current for an alternating current system must be assumed to be 10 times the aggregate normal rated generator currents plus 4 times the aggregate normal rated currents of all motors that may be in ope…"
+[7] IEEE TUTORIAL ON THE PROTECTION OF SYNCHRONOUS GENERATORS (https://www.pes-psrc.org/kb/report/026.pdf): "Since the subtransient reactance value gives the highest initial current value, it is generally used in system short-circuit calculations for relay applications."
+[8] All Motors Contribute to the Main Busbar Short-Circuit, Reality or Dream? - Schneider Electric Blog (https://blog.se.com/industry/machine-and-process-management/2018/07/16/all-motors-contribute-to-the-main-busbar-short-circuit-reality-or-dream): "Consequently, their contribution to fault is also significant, even if the great majority of the current will be provided by the grid or the local generation."
+[9] 46 CFR Subpart 111.51—Calculation of Short-Circuit Currents and Coordination of Overcurrent Protective Devices (https://www.ecfr.gov/current/title-46/part-111/subpart-111.51): "From the aggregate contribution of all generators that can simultaneously operate in parallel; (2) From the largest probable motor load; and (3) With a three-phase fault on the load terminals of the protective device."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

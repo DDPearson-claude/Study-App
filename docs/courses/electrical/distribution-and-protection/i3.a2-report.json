@@ -1,0 +1,212 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The symmetrical current can reach the full load current multiplied by the reciprocal of the sub-transient reactance: each 630 kVA set at 440 V is rated 826.7 A, and 826.7 A ÷ 0.15 = 5.5 kA, 6.67 times rated",
+        "ok": true,
+        "source": "https://service.multiquip.com/files/2-20230808-083811.pdf"
+      },
+      {
+        "label": "The breaking capacity Icu must equal or exceed the prospective short-circuit current at the breaker’s point of installation: Q11’s 18 kA covers three sets’ 16.5 kA, but not the 18.9 kA with both motors direct-on-line",
+        "ok": true,
+        "source": "https://www.electrical-installation.org/enwiki/Selection_of_a_circuit-breaker"
+      },
+      {
+        "label": "The rated making capacity shall not be less than the prospective peak short-circuit current: struck at a voltage zero, the first peak of 38.6 kA passes Q11’s Icm of 36 kA; struck at a voltage peak, 24.4 kA does not",
+        "ok": true,
+        "source": "https://emsa.europa.eu/electrification/sse/download/7259/4799/23.html"
+      },
+      {
+        "label": "If the short occurs where the voltage is at zero, the DC component is at its maximum and the peak is almost two times the symmetrical peak: with nothing decaying, the first peak would be 2 × √2 × 18.93 = 53.6 kA; with the decays it is 38.6 kA; struck at a voltage peak there is no offset",
+        "ok": true,
+        "source": "https://engx.theiet.org/cfs-file/__key/telligent-evolution-components-attachments/00-04-01-00-00-07-00-11/pt_2D00_6008_2D00_generatorreactances_2D00_en.pdf"
+      },
+      {
+        "label": "The maximum asymmetrical short-circuit current must be assumed to be 10 times the aggregate rated generator currents plus 4 times the aggregate rated currents of the motors: 10 × 3 × 826.7 A + 4 × 2 × 200 A = 26.4 kA",
+        "ok": true,
+        "source": "https://www.ecfr.gov/current/title-46/part-111/subpart-111.51"
+      },
+      {
+        "label": "The motors’ contribution is significant, though the great majority comes from the local generation: both motors give 2.4 kA of the 18.9 kA, the three sets the other 16.5 kA",
+        "ok": true,
+        "source": "https://blog.se.com/industry/machine-and-process-management/2018/07/16/all-motors-contribute-to-the-main-busbar-short-circuit-reality-or-dream"
+      },
+      {
+        "label": "Only a closed path feeds the fault: with Q5 open, G2 and the motors add nothing; on drives or stopped the motors add nothing; with no fault nothing flows; and each source adds its own share",
+        "ok": true
+      },
+      {
+        "label": "Down the cable every share shrinks by the same factor: Zs is 254 V ÷ 18.9 kA = 13.4 mΩ; at 50 m each set gives 2.2 kA and the total is 7.6 kA; at 100 m it is 4.8 kA; and the current falls at every 10 m step to 200 m",
+        "ok": true
+      },
+      {
+        "label": "The smallest fault: one set, no motors and the fault 200 m out gives 2.0 kA, below Q11’s 2.5 kA instant trip; at the board the same set gives 5.5 kA, above it",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: 100 × 100 ÷ 5 = 2000 A (slips 20, 500); 5.5 + 5.5 = 11.0 kA (slips 5.5, 2.8); 16.5 + 1.2 = 17.7 kA (slips 18.9, 16.5); 2.83 × 18.9 = 53.5 kA (slips 26.7, 37.8); 254 ÷ 53.4 mΩ = 4.8 kA (slips 6.4, 18.9); 10 × 2480 + 4 × 400 A = 26.4 kA (slips 24.8, 9.9)",
+        "ok": true
+      },
+      {
+        "label": "Before an answer nothing gives it away: every puzzle opens unanswered; Fault current shows ? on screens 3, 7 and 11 and First peak on screen 3; G3’s share waits for screen 3’s answer; and screen 7 keeps its ? after the answer",
+        "ok": true
+      },
+      {
+        "label": "Every motion settles within 4.5 s, and each move shows its effect within about 3 s: the bars grow in 0.8 s, the trace is drawn in 1.8 s, and the fault slides to 100 m in 1.2 s",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step"
+    ],
+    "readouts": [
+      "rms",
+      "pk",
+      "at"
+    ],
+    "outputs": [
+      "rms",
+      "pk",
+      "at"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 13,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "One set",
+          "A second set",
+          "Close the bus-tie",
+          "The motors start",
+          "Motors feed it",
+          "One on a drive",
+          "Closing onto it",
+          "The worst peak",
+          "Further out",
+          "At 100 m",
+          "The smallest fault",
+          "A rule of thumb",
+          "Which check?"
+        ],
+        "value": 0
+      }
+    ],
+    "actions": [
+      "G1",
+      "G2",
+      "G3",
+      "Q5 open",
+      "Q5 closed",
+      "Direct‑on‑line",
+      "On drives",
+      "Stopped",
+      "At a voltage peak",
+      "At a voltage zero",
+      "Minimum",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Start this screen again",
+      "Back",
+      "Continue",
+      "Start again",
+      "Demonstration"
+    ],
+    "answers": [
+      {
+        "id": "tx",
+        "answer": 2000,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "two",
+        "answer": 11,
+        "accept": [
+          11.02
+        ],
+        "ok": true
+      },
+      {
+        "id": "drv",
+        "answer": 17.7,
+        "accept": [
+          17.73
+        ],
+        "ok": true
+      },
+      {
+        "id": "pkw",
+        "answer": 53.5,
+        "accept": [
+          53.6
+        ],
+        "ok": true
+      },
+      {
+        "id": "far",
+        "answer": 4.8,
+        "accept": [
+          4.76
+        ],
+        "ok": true
+      },
+      {
+        "id": "us",
+        "answer": 26.4,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "pressed \"G1\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-360-light.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-360-light-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-360-dark.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-1280-light.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-1280-dark.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i3.a2-1280-dark-end.png"
+  ]
+}

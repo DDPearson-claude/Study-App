@@ -1,0 +1,223 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "The ratio of the measured current to the current threshold Is is the plug setting multiplier, PSM: for every CT, plug and fault, the relay’s PSM is its secondary current divided by its Is",
+        "ok": true,
+        "source": "https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf"
+      },
+      {
+        "label": "The classic inverse families: standard inverse k = 0.14, α = 0.02; very inverse k = 13.5, α = 1; extremely inverse k = 80, α = 2",
+        "ok": true,
+        "source": "https://www.gridapm.com/blog/iec-60255-151-inverse-time-curve-constants"
+      },
+      {
+        "label": "At ten times setting current and a TMS of one, the standard inverse relay operates in about three seconds",
+        "ok": true,
+        "source": "https://www.gevernova.com/electrification/sites/default/files/resources/products/manuals/p14ded2-tm-en-11.1.pdf"
+      },
+      {
+        "label": "Long-time has an inverse-time response: the greater the overload, the shorter the operating time, at every current from just past its pickup to the short-time pickup",
+        "ok": true,
+        "source": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig"
+      },
+      {
+        "label": "Short-time responds to higher overcurrents with an intentional delay: from its pickup up to the instantaneous pickup, Q11 waits exactly its delay, at every delay setting",
+        "ok": true,
+        "source": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig"
+      },
+      {
+        "label": "Instantaneous trips without intentional delay above its pickup: there Q11 waits only the breaker’s own opening time, at every instantaneous pickup; switched off, the short-time step runs on to the right edge",
+        "ok": true,
+        "source": "https://etemengineering.ca/articles/circuit-breaker-lsi-lsig"
+      },
+      {
+        "label": "Each part takes over above its own pickup, and at the opening settings that is always the quickest part up to 10 kA, with I on and with I off",
+        "ok": true
+      },
+      {
+        "label": "The lesson’s trip-unit figures: at 2 kA long-time would take 360 × (320 ÷ 2000)² = 9.2 s and short-time trips Q11 after 0.2 s; with I off a 10 kA fault waits 0.2 s, ten times the 0.02 s with I on; S pickup taken past I pickup pushes it along",
+        "ok": true
+      },
+      {
+        "label": "The lesson’s relay figures: 2000 A on a 500/5 CT gives 20 A; Is is 2.5 A, or 250 A primary, at 50% and 500 A at 100%; PSM 8 and 4; standard inverse at TMS 0.1 gives 0.33 s at PSM 8 and 0.50 s at PSM 4; very 0.19 s and extremely 0.13 s at PSM 8; at PSM 2, 1.00 s, 1.35 s and 2.67 s; 10^0.02 = 1.0471 and 8^0.02 = 1.0425",
+        "ok": true
+      },
+      {
+        "label": "The plug slides the curve sideways and the TMS slides it up or down: doubling the plug doubles the current at every time on the curve, and doubling the TMS doubles every time, for all three shapes",
+        "ok": true
+      },
+      {
+        "label": "The edges: at PSM 1 the relay reads no trip; past PSM 20 it reads past 20; below the long-time pickup Q11 reads no trip and none; with no fault every readout reads a dash; the curve runs from 1000 s down to PSM 20",
+        "ok": true
+      },
+      {
+        "label": "Worked by hand: 2000 × 5 ÷ 500 = 20 A (slips 400, 4); Q11 waits 0.2 s at 2 kA (slips 9.2, 0.02); PSM = 20 ÷ 2.5 = 8 (slips 4, 0.08, 800); 0.1 × 0.14 ÷ 0.0425 = 0.33 s (slips 3.30, 0.19, 0.35); 0.2 × 13.5 ÷ (2 − 1) = 2.70 s (slips 13.5, 1.35)",
+        "ok": true
+      },
+      {
+        "label": "Before an answer nothing gives it away: every puzzle opens unanswered; Trip time and Trips on show ? on screen 3, PSM and Trip time on screen 7, Trip time on screen 9 and all three on screen 13; the dot waits for the answer; each shows its value once answered",
+        "ok": true
+      },
+      {
+        "label": "Every motion settles within about 3 s: a setting glides in 0.5 s, the three parts arrive 0.6 s apart and are all in by 2 s, and each demonstration ends by 2 s",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step"
+    ],
+    "readouts": [
+      "fault",
+      "trip",
+      "on",
+      "sec",
+      "psm",
+      "t"
+    ],
+    "outputs": [
+      "fault",
+      "trip",
+      "on",
+      "sec",
+      "psm",
+      "t"
+    ],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 13,
+        "step": 1,
+        "steps": [
+          "Still there?",
+          "Three parts",
+          "Which part trips?",
+          "Switch them",
+          "Switch it off?",
+          "A relay",
+          "Work the PSM",
+          "The time rule",
+          "How long?",
+          "Two jobs",
+          "Where it starts",
+          "Curve shapes",
+          "The incomer",
+          "Same kind of job"
+        ],
+        "value": 0
+      }
+    ],
+    "actions": [
+      "+",
+      "−",
+      "−",
+      "+",
+      "−",
+      "+",
+      "−",
+      "+",
+      "−",
+      "+",
+      "−",
+      "+",
+      "I: on",
+      "G: off",
+      "Trip unit",
+      "Relay",
+      "200/5",
+      "500/5",
+      "1000/5",
+      "Standard",
+      "Very",
+      "Extremely",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Start this screen again",
+      "Back",
+      "Continue",
+      "Start again",
+      "Demonstration"
+    ],
+    "answers": [
+      {
+        "id": "ct",
+        "answer": 20,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "tq",
+        "answer": 0.2,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "psm",
+        "answer": 8,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "tsi",
+        "answer": 0.33,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "inc",
+        "answer": 2.7,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "pressed \"+\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-360-light.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-360-light-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-360-dark.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-1280-light.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-1280-dark.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/distribution-and-protection/i4.a1-1280-dark-end.png"
+  ]
+}
