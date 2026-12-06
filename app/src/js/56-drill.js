@@ -1258,8 +1258,9 @@
   // kept long enough that the next line, done from it, still lands on the answer.
   function sig(x, n) {
     if (!x) return '0';
-    var d = Math.min(12, Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x)) + 1e-12))), v = round(x, d);
-    return num(v, places(v, d));
+    var d = Math.min(12, Math.max(0, n - 1 - Math.floor(Math.log10(Math.abs(x)) + 1e-12))), t = Math.abs(round(x, d)).toFixed(d);
+    if (t.indexOf('.') >= 0) t = t.replace(/0+$/, '').replace(/\.$/, '');
+    return (x < 0 && Number(t) !== 0 ? MINUS : '') + t;
   }
   // At most dp places, with no padding zeros: 25 m/s, not 25.000 m/s.
   function trim(x, dp) { var v = round(x, dp); return num(v, places(v, dp)); }
@@ -1459,16 +1460,16 @@
     }
     shorter(); C = 180 - A - B; sC = Math.sin(rad(C)); value = a * sC / sA;
     return number('A triangular steel frame ABC has side a = ' + num(a) + ' ' + u + ', side b = ' + num(b) + ' ' + u + ' and angle A = ' + A + DEG + '. Find the third side, c.' + dpNote(sd), value, { dp: sd, unit: u, v: 'full', g: { a: a, b: b, A: A } },
-      ['Find B first: sin B = b sin A ' + DIV + ' a = ' + num(b) + ' ' + TIMES + ' sin ' + A + DEG + ' ' + DIV + ' ' + num(a) + ' = ' + num(sB, 5) + ', so B = ' + num(B, 3) + DEG + '.',
-        'The angles add up to 180' + DEG + ': C = 180' + DEG + ' ' + MINUS + ' ' + A + DEG + ' ' + MINUS + ' ' + num(B, 3) + DEG + ' = ' + num(C, 3) + DEG + '.',
-        'c = a sin C ' + DIV + ' sin A = ' + num(a) + ' ' + TIMES + ' sin ' + num(C, 3) + DEG + ' ' + DIV + ' sin ' + A + DEG + ' = ' + num(value, sd) + ' ' + u + '.']);
+      ['Find B first: sin B = b sin A ' + DIV + ' a = ' + num(b) + ' ' + TIMES + ' sin ' + A + DEG + ' ' + DIV + ' ' + num(a) + ' = ' + num(sB, 5) + ', so B = ' + num(B, 4) + DEG + '.',
+        'The angles add up to 180' + DEG + ': C = 180' + DEG + ' ' + MINUS + ' ' + A + DEG + ' ' + MINUS + ' ' + num(B, 4) + DEG + ' = ' + num(C, 4) + DEG + '.',
+        'c = a sin C ' + DIV + ' sin A = ' + num(a) + ' ' + TIMES + ' sin ' + num(C, 4) + DEG + ' ' + DIV + ' sin ' + A + DEG + ' = ' + num(value, sd) + ' ' + u + '.']);
   });
   skill('me-maths', 'me-cos-rule', 'The cosine rule', { calc: true, hint: formula('a² = b² + c² ' + MINUS + ' 2bc cos A.  cos A = (b² + c² ' + MINUS + ' a²) ' + DIV + ' 2bc') }, function (L, R) {
     var u = R.pick(['m', 'mm', 'cm']), a, b, c, A, cA, a2, value;
     if (L === 1) {
       b = R.int(3, 40); c = R.int(3, 40); A = R.int(20, 150); cA = Math.cos(rad(A)); a2 = b * b + c * c - 2 * b * c * cA; value = Math.sqrt(a2);
-      var lines = ['a² = b² + c² ' + MINUS + ' 2bc cos A = ' + (b * b) + ' + ' + (c * c) + ' ' + MINUS + ' 2 ' + TIMES + ' ' + b + ' ' + TIMES + ' ' + c + ' ' + TIMES + ' cos ' + A + DEG + ' = ' + num(a2, 3) + '.',
-        'a = ' + ROOT + num(a2, 3) + ' = ' + num(value, 2) + ' ' + u + '.'];
+      var lines = ['a² = b² + c² ' + MINUS + ' 2bc cos A = ' + (b * b) + ' + ' + (c * c) + ' ' + MINUS + ' 2 ' + TIMES + ' ' + b + ' ' + TIMES + ' ' + c + ' ' + TIMES + ' cos ' + A + DEG + ' = ' + trim(a2, 3) + '.',
+        'a = ' + ROOT + trim(a2, 3) + ' = ' + num(value, 2) + ' ' + u + '.'];
       if (A > 90) lines.unshift('A is obtuse: cos ' + A + DEG + ' = ' + num(cA, 4) + ', so the last term adds on.');
       return number('In triangle ABC, side b = ' + b + ' ' + u + ', side c = ' + c + ' ' + u + ' and the angle between them, A, is ' + A + DEG + '. Find side a.' + dpNote(2), value, { dp: 2, unit: u, v: 'side', g: { b: b, c: c, A: A } }, lines);
     }
@@ -1484,8 +1485,8 @@
     var said = volts ? 'Two alternating voltages of ' + P + ' V and ' + Q + ' V are added. The second leads the first by ' + phi + DEG + '.'
       : 'Two tugs pull a barge with forces of ' + P + ' kN and ' + Q + ' kN, with ' + phi + DEG + ' between their tow lines.';
     var steps = ['Draw the second arrow from the tip of the first. The angle between them inside the triangle is 180' + DEG + ' ' + MINUS + ' ' + phi + DEG + ' = ' + inner + DEG + '.',
-      'R² = ' + P + '² + ' + Q + '² ' + MINUS + ' 2 ' + TIMES + ' ' + P + ' ' + TIMES + ' ' + Q + ' ' + TIMES + ' cos ' + inner + DEG + ' = ' + (P * P) + ' + ' + (Q * Q) + ' ' + MINUS + ' ' + (2 * P * Q) + ' ' + TIMES + ' cos ' + inner + DEG + ' = ' + num(R2, 2) + '.',
-      'R = ' + ROOT + num(R2, 2) + ' = ' + num(Rs, askAngle ? 3 : 1) + ' ' + un + '.'];
+      'R² = ' + P + '² + ' + Q + '² ' + MINUS + ' 2 ' + TIMES + ' ' + P + ' ' + TIMES + ' ' + Q + ' ' + TIMES + ' cos ' + inner + DEG + ' = ' + (P * P) + ' + ' + (Q * Q) + ' ' + MINUS + ' ' + (2 * P * Q) + ' ' + TIMES + ' cos ' + inner + DEG + ' = ' + trim(R2, 2) + '.',
+      'R = ' + ROOT + trim(R2, 2) + ' = ' + num(Rs, askAngle ? 3 : 1) + ' ' + un + '.'];
     if (!askAngle) return number(said + ' Find the size of ' + (volts ? 'their sum.' : 'the resultant force.') + dpNote(1), Rs, { dp: 1, unit: un, v: 'res', g: { P: P, Q: Q, phi: phi } }, steps);
     var sI = Math.sin(rad(inner)), sa = Q * sI / Rs, alpha = Math.atan2(Q * Math.sin(rad(phi)), P + Q * Math.cos(rad(phi))) * 180 / Math.PI;
     steps.push('Then the sine rule: sin α ' + DIV + ' ' + Q + ' = sin ' + inner + DEG + ' ' + DIV + ' R, so sin α = ' + Q + ' ' + TIMES + ' sin ' + inner + DEG + ' ' + DIV + ' ' + num(Rs, 3) + ' = ' + num(sa, 5) + '.',
@@ -2046,7 +2047,7 @@
     u = R.int(0, 5) * 10; v = u + R.int(2, 6) * 10; t = R.int(8, 30); a = (v - u) / 3.6 / t; TE = (m * a + down + fr) / 1000;
     return number(an(m) + ' kg car climbs ' + slope + ', speeding up steadily from ' + (u ? u + ' km/h' : 'rest') + ' to ' + v + ' km/h in ' + t + ' s. Friction is ' + fr + ' N. Find the tractive effort, in kN.' + G + dpNote(2), TE, { dp: 2, unit: 'kN', v: 'accel', g: { m: m, n: n, fr: fr, u: u, v: v, t: t } },
       ['a = ' + (u ? '(' + trim(v / 3.6, 4) + ' ' + MINUS + ' ' + trim(u / 3.6, 4) + ')' : trim(v / 3.6, 4)) + ' ' + DIV + ' ' + t + ' = ' + num(a, 5) + ' m/s², with the speeds in m/s.', 'Inertia force: ma = ' + m + ' ' + TIMES + ' ' + num(a, 5) + ' = ' + num(m * a, 1) + ' N.', downLine,
-        'Tractive effort = ' + num(m * a, 1) + ' + ' + num(down, 1) + ' + ' + fr + ' = ' + num(TE * 1000, 1) + ' N = ' + num(TE, 2) + ' kN.']);
+        'Tractive effort = ' + num(m * a, 1) + ' + ' + num(down, 1) + ' + ' + fr + ' = ' + num(round(m * a, 1) + round(down, 1) + fr, 1) + ' N = ' + num(TE, 2) + ' kN.']);
   });
   skill('me-mech', 'me-work', 'Work and average power', { calc: true, hint: formula('work = force ' + TIMES + ' distance.  average power = work ' + DIV + ' time') }, function (L, R) {
     var F = R.int(5, 80) / 10, d, t, W, P;
@@ -2069,7 +2070,7 @@
   skill('me-mech', 'me-forge', 'Energy in a drop forge', { calc: true, hint: formula('potential energy = mgh.  mgh = F ' + TIMES + ' d, for an average force F over a distance d') }, function (L, R) {
     var m = R.int(10, 200) * 10, h = R.int(5, 30) / 10, PE = m * 9.81 * h, G = ' Take g = 9.81 m/s².';
     if (L === 1) return number(an(m) + ' kg drop hammer is raised ' + num(h) + ' m. Find the potential energy it gains, in kJ.' + G + dpNote(2), PE / 1000, { dp: 2, unit: 'kJ', v: 'PE', g: { m: m, h: h } },
-      ['PE = mgh = ' + m + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + num(PE, 1) + ' J = ' + num(PE / 1000, 2) + ' kJ.']);
+      ['PE = mgh = ' + m + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + trim(PE, 3) + ' J = ' + num(PE / 1000, 2) + ' kJ.']);
     if (L === 2) {
       var v = Math.sqrt(2 * 9.81 * h);
       return number(an(m) + ' kg drop hammer falls freely through ' + num(h) + ' m. How fast is it moving when it strikes?' + G + dpNote(2), v, { dp: 2, unit: 'm/s', v: 'v', g: { m: m, h: h } },
@@ -2077,8 +2078,8 @@
     }
     var d = R.int(5, 40), F = PE / (d / 1000) / 1000;
     return number(an(m) + ' kg drop hammer falls ' + num(h) + ' m in all before it stops, the last ' + d + ' mm of that into the metal it stamps. Find the average stamping force, in kN.' + G + dpNote(1), F, { dp: 1, unit: 'kN', v: 'F', g: { m: m, h: h, d: d } },
-      ['Energy given up: mgh = ' + m + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + num(PE, 1) + ' J.', 'It is all spent pushing the metal ' + d + ' mm = ' + num(d / 1000) + ' m: F ' + TIMES + ' d = mgh.',
-        'F = ' + num(PE, 1) + ' ' + DIV + ' ' + num(d / 1000) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
+      ['Energy given up: mgh = ' + m + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h) + ' = ' + trim(PE, 3) + ' J.', 'It is all spent pushing the metal ' + d + ' mm = ' + num(d / 1000) + ' m: F ' + TIMES + ' d = mgh.',
+        'F = ' + trim(PE, 3) + ' ' + DIV + ' ' + num(d / 1000) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
   });
   // Lesson 7: liquids at rest and in pipes.
   skill('me-mech', 'me-pressure', 'Pressure at depth', { calc: true, hint: formula('p = ' + String.fromCharCode(961) + 'gh.  1 bar = 100 000 Pa') }, function (L, R) {
@@ -2121,8 +2122,8 @@
     if (L === 2) {
       liq = R.pick(LIQ); h = R.int(4, 24) / 4; b = R.int(2, 20) / 2; F = liq[1] * 9.81 * h / 2 * h * b / 1000;
       return number('A tank wall is ' + num(b) + ' m wide, with ' + liq[0] + ' (density ' + liq[1] + ' kg/m³) ' + num(h) + ' m deep against it. Find the thrust on the wall, in kN.' + G + dpNote(1), F, { dp: 1, unit: 'kN', v: 'F', g: { rho: liq[1], h: h, b: b } },
-        ['Pressure at half the depth: ' + liq[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h / 2) + ' = ' + num(liq[1] * 9.81 * h / 2, 2) + ' Pa.', 'Wetted area: ' + num(h) + ' ' + TIMES + ' ' + num(b) + ' = ' + num(h * b) + ' m².',
-          'Thrust = ' + num(liq[1] * 9.81 * h / 2, 2) + ' ' + TIMES + ' ' + num(h * b) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
+        ['Pressure at half the depth: ' + liq[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h / 2) + ' = ' + trim(liq[1] * 9.81 * h / 2, 4) + ' Pa.', 'Wetted area: ' + num(h) + ' ' + TIMES + ' ' + num(b) + ' = ' + num(h * b) + ' m².',
+          'Thrust = ' + trim(liq[1] * 9.81 * h / 2, 4) + ' ' + TIMES + ' ' + num(h * b) + ' = ' + num(F * 1000, 0) + ' N = ' + num(F, 1) + ' kN.']);
     }
     var l1, l2, h1, h2, F1, F2;
     do {
@@ -2130,16 +2131,17 @@
       F1 = l1[1] * 9.81 * h1 * h1 * b / 2 / 1000; F2 = l2[1] * 9.81 * h2 * h2 * b / 2 / 1000;
     } while (h2 >= h1 || F1 < 1.5 * F2);
     var net = F1 - F2, M = F1 * h1 / 3 - F2 * h2 / 3, y = M / net;
+    var netS = round(F1, 3) - round(F2, 3), MS = round(F1, 3) * h1 / 3 - round(F2, 3) * h2 / 3;   // as the shown figures give them
     var said = 'A vertical plate ' + num(b) + ' m wide divides a tank. On one side ' + l1[0] + ' (density ' + l1[1] + ' kg/m³) stands ' + num(h1) + ' m deep; on the other, ' + l2[0] + ' (density ' + l2[1] + ' kg/m³) stands ' + num(h2) + ' m deep.';
     var g = { r1: l1[1], h1: h1, r2: l2[1], h2: h2, b: b };
     var lines = ['Thrust from the deeper side: ' + l1[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h1 / 2) + ' ' + TIMES + ' ' + num(h1 * b) + ' = ' + num(F1 * 1000, 0) + ' N = ' + num(F1, 3) + ' kN, acting ' + num(h1) + ' ' + DIV + ' 3 = ' + trim(h1 / 3, 3) + ' m above the base.',
       'Thrust from the other side: ' + l2[1] + ' ' + TIMES + ' 9.81 ' + TIMES + ' ' + num(h2 / 2) + ' ' + TIMES + ' ' + num(h2 * b) + ' = ' + num(F2 * 1000, 0) + ' N = ' + num(F2, 3) + ' kN, acting ' + num(h2) + ' ' + DIV + ' 3 = ' + trim(h2 / 3, 3) + ' m above the base.'];
     var k = R.int(0, 2);
     if (k === 0) return number(said + ' Find the net thrust on the plate, in kN.' + G + dpNote(1), net, { dp: 1, unit: 'kN', v: 'net', g: g }, lines.concat(['Net thrust = ' + num(F1, 3) + ' ' + MINUS + ' ' + num(F2, 3) + ' = ' + num(net, 1) + ' kN.']));
-    var mLine = 'Moments about the base: ' + num(F1, 3) + ' ' + TIMES + ' ' + num(h1) + ' ' + DIV + ' 3 ' + MINUS + ' ' + num(F2, 3) + ' ' + TIMES + ' ' + num(h2) + ' ' + DIV + ' 3 = ' + num(M, k === 1 ? 1 : 3) + ' kN m.';
+    var mLine = 'Moments about the base: ' + num(F1, 3) + ' ' + TIMES + ' ' + num(h1) + ' ' + DIV + ' 3 ' + MINUS + ' ' + num(F2, 3) + ' ' + TIMES + ' ' + num(h2) + ' ' + DIV + ' 3 = ' + num(k === 1 ? M : MS, k === 1 ? 1 : 3) + ' kN m.';
     if (k === 1) return number(said + ' Find the overturning moment about the base of the plate, in kN m.' + G + dpNote(1), M, { dp: 1, unit: 'kN m', v: 'M', g: g }, lines.concat([mLine]));
     return number(said + ' How far above the base does the net thrust act?' + G + dpNote(2), y, { dp: 2, unit: 'm', v: 'y', g: g },
-      lines.concat(['Net thrust = ' + num(F1, 3) + ' ' + MINUS + ' ' + num(F2, 3) + ' = ' + num(net, 3) + ' kN.', mLine, 'Height = moment ' + DIV + ' net thrust = ' + num(M, 3) + ' ' + DIV + ' ' + num(net, 3) + ' = ' + num(y, 2) + ' m.']));
+      lines.concat(['Net thrust = ' + num(F1, 3) + ' ' + MINUS + ' ' + num(F2, 3) + ' = ' + num(netS, 3) + ' kN.', mLine, 'Height = moment ' + DIV + ' net thrust = ' + num(MS, 3) + ' ' + DIV + ' ' + num(netS, 3) + ' = ' + num(y, 2) + ' m.']));
   });
   skill('me-mech', 'me-buoyancy', 'Up-thrust and ballast', { calc: true, hint: rule('The up-thrust is the weight of the fluid pushed aside: ' + String.fromCharCode(961) + 'gV. A submerged body neither rises nor sinks when its weight equals the up-thrust.') }, function (L, R) {
     var RHO = String.fromCharCode(961), G = ' Take g = 9.81 m/s².', W = [['seawater', 1025], ['fresh water', 1000]];
@@ -2387,12 +2389,12 @@
       P = I * I * r;
       var pd = P < 1 ? 3 : 2;
       return number(bat + ' and drives ' + an(load, true) + ' ' + OHM + ' load. Find the power wasted as heat inside the battery.' + dpNote(pd), P, { dp: pd, unit: 'W', v: 'Pr', g: g },
-        [loop, cur, 'Inside the battery: P = I²r = ' + num(I, 5) + '² ' + TIMES + ' ' + num(r) + ' = ' + num(P, pd) + ' W.']);
+        [loop, cur, 'Inside the battery: P = I²r = ' + num(I, 6) + '² ' + TIMES + ' ' + num(r) + ' = ' + num(P, pd) + ' W.']);
     }
     if (R.bool()) {
       P = I * I * load;
       return number(bat + ' and drives ' + an(load, true) + ' ' + OHM + ' motor. Find the power in the motor.' + dpNote(2), P, { dp: 2, unit: 'W', v: 'P', g: g },
-        [loop, cur, 'In the load: P = I²R = ' + num(I, 5) + '² ' + TIMES + ' ' + load + ' = ' + num(P, 2) + ' W.']);
+        [loop, cur, 'In the load: P = I²R = ' + num(I, 6) + '² ' + TIMES + ' ' + load + ' = ' + num(P, 2) + ' W.']);
     }
     r = R.pick([0.2, 0.25, 0.4, 0.5, 0.8, 1, 1.5, 2]); load = R.int(3, 30);
     var Vs = round(E * load / (load + r), 2), Il = Vs / load, rr = (E - Vs) / Il;
@@ -2501,14 +2503,14 @@
     var u = ' ' + MU + 'F', C1 = R.pick([10, 20, 22, 30, 33, 40, 47, 50, 60, 68, 100]), C2 = R.pick([10, 15, 20, 22, 30, 33, 40, 47, 50, 60, 68, 100]), C3 = R.pick([10, 15, 20, 22, 30, 33, 40, 47, 50, 60, 68, 100]);
     var V = R.pick([12, 24, 50, 100, 200, 240]), Cp = C2 + C3, CT = C1 * Cp / (C1 + Cp), qu = CT * V, g = { C1: C1, C2: C2, C3: C3, V: V };
     var net = 'C_2 = ' + C2 + u + ' and C_3 = ' + C3 + u + ' are in parallel, and that pair is in series with C_1 = ' + C1 + u;
-    var lines = ['The pair in parallel adds: C_p = ' + C2 + ' + ' + C3 + ' = ' + Cp + u + '.', 'In series with C_1, product over sum: C_T = ' + C1 + ' ' + TIMES + ' ' + Cp + ' ' + DIV + ' (' + C1 + ' + ' + Cp + ') = ' + num(CT, L === 1 ? 2 : 3) + u + '.'];
+    var lines = ['The pair in parallel adds: C_p = ' + C2 + ' + ' + C3 + ' = ' + Cp + u + '.', 'In series with C_1, product over sum: C_T = ' + C1 + ' ' + TIMES + ' ' + Cp + ' ' + DIV + ' (' + C1 + ' + ' + Cp + ') = ' + num(CT, L === 1 ? 2 : 5) + u + '.'];
     if (L === 1) return number(net + '. Find the total capacitance.' + dpNote(2), CT, { dp: 2, unit: MU + 'F', v: 'CT', g: g }, lines);
     var big = qu >= 1000, qShow = big ? qu / 1000 : qu, qUnit = big ? 'mC' : MU + 'C';
-    var qLine = 'Q = C_T V = ' + num(CT, 3) + ' ' + TIMES + ' ' + V + ' = ' + num(qu, big ? 2 : 1) + ' ' + MU + 'C' + (big ? ', which is ' + num(qu / 1000, 3) + ' mC.' : '.');
+    var qLine = 'Q = C_T V = ' + num(CT, 5) + ' ' + TIMES + ' ' + V + ' = ' + (big || L === 3 ? trim(qu, 3) : num(qu, 1)) + ' ' + MU + 'C' + (big ? ', which is ' + num(qu / 1000, 3) + ' mC.' : '.');
     var fed = net + ', all across ' + V + ' V.';
     if (L === 2) return number(fed + ' Find the charge taken from the supply, in ' + qUnit + '.' + dpNote(big ? 3 : 1), qShow, { dp: big ? 3 : 1, unit: qUnit, v: 'Q', g: g }, lines.concat([qLine]));
     var want = R.pick(['V1', 'Vp', 'Q2']), V1 = qu / C1, Vp = qu / Cp;
-    var v1Line = 'C_1 and the pair are in series, so each carries Q. V_1 = Q ' + DIV + ' C_1 = ' + num(qu, big ? 2 : 1) + ' ' + DIV + ' ' + C1 + ' = ' + num(V1, want === 'V1' ? 2 : 3) + ' V.';
+    var v1Line = 'C_1 and the pair are in series, so each carries Q. V_1 = Q ' + DIV + ' C_1 = ' + trim(qu, 3) + ' ' + DIV + ' ' + C1 + ' = ' + num(V1, want === 'V1' ? 2 : 3) + ' V.';
     if (want === 'V1') return number(fed + ' Find the voltage across C_1.' + dpNote(2), V1, { dp: 2, unit: 'V', v: 'V1', g: g }, lines.concat([qLine, v1Line]));
     var vpLine = 'The pair takes the rest: V_p = ' + V + ' ' + MINUS + ' ' + num(V1, 3) + ' = ' + num(Vp, want === 'Vp' ? 2 : 3) + ' V.';
     if (want === 'Vp') return number(fed + ' Find the voltage across the parallel pair.' + dpNote(2), Vp, { dp: 2, unit: 'V', v: 'Vp', g: g }, lines.concat([qLine, v1Line, vpLine]));
@@ -2530,22 +2532,22 @@
     var ms = ts < 1, tu = ms ? ts * 1000 : ts, unit = ms ? 'ms' : 's', t = Number((tu * R.pick([0.2, 0.5, 0.7, 1, 1.5, 2, 2.5, 3, 4])).toPrecision(2));
     var x = t / tu, e = Math.exp(-x), V = R.pick([5, 9, 10, 12, 24, 50, 100]);
     g.t = t; g.ms = ms; g.V = V;
-    var lines = [conv, tauLine + (ms ? ' That is ' + num(tu) + ' ms.' : ''), 't ' + DIV + ' τ = ' + num(t) + ' ' + DIV + ' ' + num(tu) + ' = ' + num(x, 6) + '.', 'e^{' + MINUS + num(x, 6) + '} = ' + num(e, 5) + '.'];
+    var lines = [conv, tauLine + (ms ? ' That is ' + num(tu) + ' ms.' : ''), 't ' + DIV + ' τ = ' + num(t) + ' ' + DIV + ' ' + num(tu) + ' = ' + num(x, 6) + '.', 'e^{' + MINUS + num(x, 6) + '} = ' + sig(e, 5) + '.'];
     var setup = 'A ' + cShow + ' capacitor and a ' + rShow + ' resistor are in series. ';
     if (L === 2) {
       var vc = V * (1 - e);
       return number(setup + 'The capacitor starts empty and is switched onto ' + V + ' V. Find its voltage after ' + num(t) + ' ' + unit + '.' + dpNote(2), vc, { dp: 2, unit: 'V', v: 'v-chg', g: g },
-        lines.concat(['Charging: v = V(1 ' + MINUS + ' e^{' + MINUS + 't/τ}) = ' + V + ' ' + TIMES + ' (1 ' + MINUS + ' ' + num(e, 5) + ') = ' + num(vc, 2) + ' V.']));
+        lines.concat(['Charging: v = V(1 ' + MINUS + ' e^{' + MINUS + 't/τ}) = ' + V + ' ' + TIMES + ' (1 ' + MINUS + ' ' + sig(e, 5) + ') = ' + num(vc, 2) + ' V.']));
     }
     if (R.bool()) {
       var vd = V * e;
       return number(setup + 'The capacitor is charged to ' + V + ' V, then discharged through the resistor. Find its voltage after ' + num(t) + ' ' + unit + '.' + dpNote(2), vd, { dp: 2, unit: 'V', v: 'v-dis', g: g },
-        lines.concat(['Discharging: v = Ve^{' + MINUS + 't/τ} = ' + V + ' ' + TIMES + ' ' + num(e, 5) + ' = ' + num(vd, 2) + ' V.']));
+        lines.concat(['Discharging: v = Ve^{' + MINUS + 't/τ} = ' + V + ' ' + TIMES + ' ' + sig(e, 5) + ' = ' + num(vd, 2) + ' V.']));
     }
     var i0 = V / Rk, im = i0 * e, micro = im < 1, ival = micro ? im * 1000 : im;
     return number(setup + 'The capacitor starts empty and is switched onto ' + V + ' V. Find the charging current after ' + num(t) + ' ' + unit + ', in ' + (micro ? MU + 'A' : 'mA') + '.' + dpNote(2), ival, { dp: 2, unit: micro ? MU + 'A' : 'mA', v: 'i-chg', g: g },
-      lines.concat(['At the start all the voltage is across R: I_0 = V ' + DIV + ' R = ' + V + ' ' + DIV + ' ' + num(Rk) + ' k' + OHM + ' = ' + num(i0, 6) + ' mA. Volts over kilohms give milliamps.'].concat(micro ? ['That is ' + num(i0 * 1000, 3) + ' ' + MU + 'A.'] : []).concat([
-        'i = I_0 e^{' + MINUS + 't/τ} = ' + (micro ? num(i0 * 1000, 3) : num(i0, 6)) + ' ' + TIMES + ' ' + num(e, 5) + ' = ' + num(ival, 2) + ' ' + (micro ? MU + 'A' : 'mA') + '.'])));
+      lines.concat(['At the start all the voltage is across R: I_0 = V ' + DIV + ' R = ' + V + ' ' + DIV + ' ' + num(Rk) + ' k' + OHM + ' = ' + num(i0, 6) + ' mA. Volts over kilohms give milliamps.'].concat(micro ? ['That is ' + trim(i0 * 1000, 4) + ' ' + MU + 'A.'] : []).concat([
+        'i = I_0 e^{' + MINUS + 't/τ} = ' + (micro ? trim(i0 * 1000, 4) : num(i0, 6)) + ' ' + TIMES + ' ' + sig(e, 5) + ' = ' + num(ival, 2) + ' ' + (micro ? MU + 'A' : 'mA') + '.'])));
   });
   // Lesson 11: magnetism, induction and machines.
   skill('me-elec', 'me-flux', 'Flux density', { calc: true, hint: formula('B = Φ ' + DIV + ' A, with A in m².  1 cm² = 10^{' + MINUS + '4} m².  1 mm² = 10^{' + MINUS + '6} m²') }, function (L, R) {
@@ -2594,7 +2596,7 @@
     if (L === 2) {
       do { B = R.int(2, 32) * 0.05; H = R.int(4, 160) * 50; mur = B / (mu0 * H); } while (mur < 50 || mur > 5000);
       return number('A B-H table for a steel gives B = ' + num(B) + ' T at H = ' + H + ' A/m. Find the relative permeability there.' + given + dpNote(1), mur, { dp: 1, v: 'mur', g: { B: B, H: H } },
-        [m0, 'Rearrange B = µ0µrH: µr = B ' + DIV + ' (µ0H).', 'µ0H = ' + num(mu0 * 1e6, 6) + ' ' + TIMES + ' 10^{' + MINUS + '6} ' + TIMES + ' ' + H + ' = ' + sig(mu0 * H, 6) + ' T.', 'µr = ' + num(B) + ' ' + DIV + ' ' + sig(mu0 * H, 6) + ' = ' + num(mur, 1) + '. It has no unit.']);
+        [m0, 'Rearrange B = µ0µrH: µr = B ' + DIV + ' (µ0H).', 'µ0H = ' + num(mu0 * 1e6, 6) + ' ' + TIMES + ' 10^{' + MINUS + '6} ' + TIMES + ' ' + H + ' = ' + sig(mu0 * H, 7) + ' T.', 'µr = ' + num(B) + ' ' + DIV + ' ' + sig(mu0 * H, 7) + ' = ' + num(mur, 1) + '. It has no unit.']);
     }
     var N, I, lc, ok;
     do {
@@ -2723,7 +2725,7 @@
   skill('me-elec', 'me-rc-ac', 'An RC circuit on AC', { calc: true, hint: formula('X_C = 1 ' + DIV + ' (2' + PI + 'fC).  Z = ' + ROOT + '(R² + X_C²).  V_C = V ' + TIMES + ' X_C ' + DIV + ' Z.  lag = tan^{' + MINUS + '1}(R ' + DIV + ' X_C)') }, function (L, R) {
     var r, xc, z, f, C, V = R.pick([5, 10, 12, 20, 24]);
     var lagWhy = 'The current leads the input by tan^{' + MINUS + '1}(X_C ' + DIV + ' R), and V_C lags the current by 90' + DEG + '. So V_C lags the input by tan^{' + MINUS + '1}(R ' + DIV + ' X_C).';
-    var zLine = function (dp) { return 'Z = ' + ROOT + '(R² + X_C²) = ' + ROOT + '(' + num(r) + '² + ' + num(xc, L === 1 ? null : 2) + '²) = ' + num(z, dp) + ' ' + OHM + '.'; };
+    var zLine = function (dp) { return 'Z = ' + ROOT + '(R² + X_C²) = ' + ROOT + '(' + num(r) + '² + ' + num(xc, L === 1 ? null : 3) + '²) = ' + num(z, dp) + ' ' + OHM + '.'; };
     if (L === 1) {
       r = R.int(5, 100) * 10; xc = R.int(5, 100) * 10; z = Math.sqrt(r * r + xc * xc);
       var given = an(r) + ' ' + OHM + ' resistor is in series with a capacitor whose reactance is ' + xc + ' ' + OHM + '.', g1 = { R: r, XC: xc };
@@ -2738,17 +2740,17 @@
     } while (r / xc < 0.2 || r / xc > 5);
     z = Math.sqrt(r * r + xc * xc);
     var g = { R: r, C: C, f: f, V: V };
-    var xLine = 'X_C = 1 ' + DIV + ' (2' + PI + 'fC) = 1 ' + DIV + ' (2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(C) + ' ' + TIMES + ' 10^{' + MINUS + '6}) = ' + num(xc, 2) + ' ' + OHM + '.';
+    var xLine = 'X_C = 1 ' + DIV + ' (2' + PI + 'fC) = 1 ' + DIV + ' (2 ' + TIMES + ' ' + PI + ' ' + TIMES + ' ' + f + ' ' + TIMES + ' ' + num(C) + ' ' + TIMES + ' 10^{' + MINUS + '6}) = ' + num(xc, 3) + ' ' + OHM + '.';
     var circ = an(r) + ' ' + OHM + ' resistor and a ' + num(C) + ' ' + MU + 'F capacitor are in series across a ' + V + ' V, ' + f + ' Hz supply. The output is taken across the capacitor.';
     if (L === 2) return number(circ + ' Find the impedance.' + dpNote(1), z, { dp: 1, unit: OHM, v: 'Z', g: g }, [xLine, zLine(1)]);
     if (R.bool()) {
       var vc = V * xc / z;
       return number(circ + ' Find the output voltage.' + dpNote(2), vc, { dp: 2, unit: 'V', v: 'Vc', g: g },
-        [xLine, zLine(2), 'The same current flows through both: I = V ' + DIV + ' Z, and V_C = I X_C.', 'V_C = V ' + TIMES + ' X_C ' + DIV + ' Z = ' + V + ' ' + TIMES + ' ' + num(xc, 2) + ' ' + DIV + ' ' + num(z, 2) + ' = ' + num(vc, 2) + ' V.']);
+        [xLine, zLine(3), 'The same current flows through both: I = V ' + DIV + ' Z, and V_C = I X_C.', 'V_C = V ' + TIMES + ' X_C ' + DIV + ' Z = ' + V + ' ' + TIMES + ' ' + num(xc, 3) + ' ' + DIV + ' ' + num(z, 3) + ' = ' + num(vc, 2) + ' V.']);
     }
     var lag = Math.atan(r / xc) * 180 / Math.PI;
     return number(circ + ' By how many degrees does the output lag the input?' + dpNote(1), lag, { dp: 1, unit: DEG, v: 'lag', g: g },
-      [xLine, lagWhy, 'tan^{' + MINUS + '1}(' + r + ' ' + DIV + ' ' + num(xc, 2) + ') = ' + num(lag, 1) + DEG + '.']);
+      [xLine, lagWhy, 'tan^{' + MINUS + '1}(' + r + ' ' + DIV + ' ' + num(xc, 3) + ') = ' + num(lag, 1) + DEG + '.']);
   });
   skill('me-elec', 'me-phasor', 'Adding sine waves as phasors', { calc: true, keys: [MINUS], hint: rule('Split each wave into a horizontal part, V cos ' + PHI + ', and an upright part, V sin ' + PHI + '. Add the parts, or subtract them. The size is ' + ROOT + '(x² + y²). The angle is tan^{' + MINUS + '1}(y ' + DIV + ' x), with 180' + DEG + ' added or taken away when x is negative.') }, function (L, R) {
     var A, B, a, b, sub, x, y, size, ang;
