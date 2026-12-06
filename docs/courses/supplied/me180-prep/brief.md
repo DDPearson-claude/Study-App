@@ -36,7 +36,7 @@ committed). Then three study guides, made elsewhere, in `build/supplied/me180-pr
   They are extracted, restated plainly, with independently worked answers, in
   `build/supplied/me180-prep/text/unit3-tasks.md`. The book's teaching is not used.
 
-More units may follow; each becomes one or two more lessons in this same course.
+That is all of it (Dan, 6 Dec: "Thats everything and I think it will set me up well").
 
 ## The short version
 
