@@ -9,6 +9,9 @@ import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { wantOf as againMaths } from './drill-me180/again-me-maths.mjs';
+import { againMech } from './drill-me180/again-me-mech.mjs';
+import { againElec } from './drill-me180/again-me-elec.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 function load(files) {
@@ -27,8 +30,10 @@ const typed = (p) => (p.kind === 'fraction' ? p.answer.replace('−', '-') : p.k
 // An expression as the problems write it, typed the way he would: x^2, a plain minus, no spaces.
 const asTyped = (t) => t.replace(/\^\{(\d)\}/g, '^$1').replace(/−/g, '-').replace(/\s+/g, '');
 
-test('the menu: nine groups, every skill named once, with a rule or formula to show', () => {
-  assert.equal(D.groups.length, 9);
+test('the menu: twelve groups, every skill named once, with a rule or formula to show', () => {
+  assert.equal(D.groups.length, 12);
+  assert.deepEqual([...D.groups.slice(9).map((g) => g.id)], ['me-maths', 'me-mech', 'me-elec']);
+  for (const g of D.groups) assert.ok(g.skills.length > 0, g.id);
   assert.ok(skills.length >= 40, 'about forty skills in the first batch');
   assert.equal(new Set(skills.map((s) => s.id)).size, skills.length);
   assert.equal(new Set(skills.map((s) => s.name)).size, skills.length);
@@ -175,6 +180,8 @@ const again = {
   'ac-3ph-power': (p, g, at) => near(p, { S: R3 * g.V * g.I / 1000, P: R3 * g.V * g.I * g.pf / 1000, I: g.P * 1000 / (R3 * g.V * g.pf) }[p.v], at),
   'tx-ratio': (p, g, at) => near(p, { Vs: g.Vp * g.Ns / g.Np, Ns: g.Np * g.Vs / g.Vp, Is: g.Ip * g.Vp / g.Vs, Ip: g.S * 1000 / g.Vp, 'Is-kVA': g.S * 1000 / g.Vs }[p.v], at),
 };
+// The ME180 skills (Ready for ME180): worked out again in tests/drill-me180/, by other routes where there is one.
+for (const list of [againMaths, againMech, againElec]) for (const [id, fn] of Object.entries(list)) again[id] = (p, g, at) => near(p, fn(p, g), at);
 // The equations are checked by putting the answer back into the question as it reads.
 function solves(p, at) {
   const m = /^Solve (.+?)\. What is x\?$/.exec(p.q);
@@ -329,7 +336,7 @@ test('algebra answers: the same amount in an unfinished form is said, not marked
 });
 
 test('the sets: All topics is every group; Ready for calculus is five topics, each mixed evenly', () => {
-  assert.deepEqual([...D.sets.map((x) => x.id)], ['all', 'calculus']);
+  assert.deepEqual([...D.sets.map((x) => x.id)], ['all', 'calculus', 'me180']);
   assert.equal(D.sets[0].groups, D.groups);
   const calc = D.sets[1];
   assert.equal(calc.title, 'Ready for calculus');
@@ -346,4 +353,32 @@ test('the sets: All topics is every group; Ready for calculus is five topics, ea
   assert.ok(c > 0.45 && c < 0.55, 'calculus: gradient about half, ' + c);
   assert.ok(a > 0.28 && a < 0.39, 'all: gradient about a third, ' + a);
   assert.equal(D.pick(both, null, D.rng(3), 'no-such-set') !== null, true, 'an unknown set mixes as All topics');
+});
+
+test('Ready for ME180: twelve lessons in order, each with skills that exist, every new skill in its lesson', () => {
+  const me = D.sets.find((x) => x.id === 'me180');
+  assert.equal(me.title, 'Ready for ME180');
+  assert.deepEqual([...me.groups.map((g) => g.title)], ['1 Algebra', '2 Trigonometry, circles and solids', '3 Statistics', '4 Calculus',
+    '5 Forces, moments and stress', '6 Motion, energy and power', '7 Liquids: thrust, floating and flow', '8 Heat and gases',
+    '9 DC networks, Kirchhoff and diodes', '10 Capacitors and the charging curve', '11 Magnetism, induction and machines',
+    '12 AC: sine waves, phasors and the power supply']);
+  for (const g of me.groups) {
+    assert.ok(g.skills.length > 0, g.title + ' has skills');
+    for (const s of g.skills) assert.ok(D.skill(s.id), s.id);
+  }
+  const ids = me.groups.flatMap((g) => g.skills.map((s) => s.id));
+  assert.equal(new Set(ids).size, ids.length, 'a skill in one lesson only');
+  // Every skill of the three ME180 groups is in the set, and in the lesson it drills.
+  const lessonOf = (id) => me.groups.findIndex((g) => g.skills.some((s) => s.id === id)) + 1;
+  const mine = D.groups.filter((g) => g.id.startsWith('me-')).flatMap((g) => g.skills.map((s) => s.id));
+  assert.equal(mine.length, 48);
+  for (const id of mine) assert.ok(lessonOf(id) > 0, id + ' is in a lesson');
+  const expect = { 'me-log-form': 1, 'me-arc': 2, 'me-skew': 3, 'me-defint': 4, 'me-rivet': 5, 'me-forge': 6, 'me-flow': 7, 'me-held': 8,
+    'me-two-src': 9, 'me-rc': 10, 'me-emf': 11, 'me-phasor': 12, 'pow-laws': 1, 'trig-rad': 2, 'el-series': 9, 'trig-wave': 12, 'ac-rms': 12 };
+  for (const [id, n] of Object.entries(expect)) assert.equal(lessonOf(id), n, id);
+  // Each lesson as likely as any other, whatever its number of skills.
+  const R = D.rng(11), hits = new Array(13).fill(0);
+  let last = null;
+  for (let i = 0; i < 24000; i++) { last = D.pick(ids, last, R, 'me180'); hits[lessonOf(last)]++; }
+  for (let n = 1; n <= 12; n++) assert.ok(hits[n] > 1600 && hits[n] < 2400, 'lesson ' + n + ': ' + hits[n]);
 });

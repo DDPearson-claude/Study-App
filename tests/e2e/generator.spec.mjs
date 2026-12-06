@@ -6,7 +6,8 @@
 // problem; a wrong one gets one more go, then the answer and the working; fractions are typed as
 // fractions; the ticked skills are remembered on this device; and the model is never called. Ready
 // for calculus (Dan, 4 Dec) is a second set of five topics with its own ticks, and its algebra is
-// typed with x, ² and brackets. The answers typed here are worked out in this file from the question
+// typed with x, ² and brackets. Ready for ME180 is a third, a topic per ME180 lesson, opened by a link
+// (#/generator?set=me180) without losing what the other sets remember. The answers typed here are worked out in this file from the question
 // as it reads on the screen.
 // Screenshots in tests/out/generator/.
 // Usage: node tests/e2e/generator.spec.mjs [filter]
@@ -116,9 +117,10 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
     calc: document.querySelector('.dr .calc-btn').hidden, count: !!document.querySelector('.dr-count'),
     h: Math.min(...[...document.querySelectorAll('.dr-tl, .dr-tog')].map((e) => Math.round(e.getBoundingClientRect().height))),
   }));
-  eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Algebra', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase'], 'the topics, grouped as the courses are');
-  eq(menu.ticked, [true, false, false, false, false, false, false, false, false], 'the first topic ticked to start');
-  eq(await page.evaluate(() => [...document.querySelectorAll('.dr-sets .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')])), [['All topics', 'true'], ['Ready for calculus', 'false']], 'All topics open to start');
+  eq(menu.topics, ['Fractions', 'Negative numbers', 'Percentages', 'Powers and roots', 'Algebra', 'Equations and graphs', 'Trigonometry', 'Circuits', 'AC and three-phase',
+    'ME180 maths', 'Mechanical principles', 'Electrical and electronic principles'], 'the topics, grouped as the courses are');
+  eq(menu.ticked, [true, false, false, false, false, false, false, false, false, false, false, false], 'the first topic ticked to start');
+  eq(await page.evaluate(() => [...document.querySelectorAll('.dr-sets .chip')].map((c) => [c.textContent, c.getAttribute('aria-pressed')])), [['All topics', 'true'], ['Ready for calculus', 'false'], ['Ready for ME180', 'false']], 'All topics open to start');
   eq(menu.counts, ['All 7 skills', '5 skills'], 'each topic says how many skills it holds');
   eq([menu.open, menu.all], [0, 'Tick all'], 'the skills folded away');
   assert(menu.skills >= 40, 'about forty skills: ' + menu.skills);
@@ -144,7 +146,7 @@ await test('the Library row opens the menu: a tick box for each topic, its skill
   eq(await page.locator('.dr-topic[data-group="percentages"] .dr-skill input:checked').count(), 0, 'and cleared whole');
   // Tick all, then Clear all, then Generate with nothing ticked.
   await tap(app, '.dr-all');
-  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [9, 'Clear all'], 'Tick all ticks every topic');
+  eq([await page.locator('.dr-tl .dr-box:checked').count(), await text(app, '.dr-all')], [12, 'Clear all'], 'Tick all ticks every topic');
   await tap(app, '.dr-all');
   eq(await page.locator('.dr-box:checked').count(), 0, 'Clear all clears them');
   await tap(app, '.dr-go');
@@ -373,6 +375,7 @@ await test('this device remembers the ticks and level, an older single skill too
       const h = document.createElement('h1'); h.className = 'dr-q'; U.generator.draw(h, p.q); box.appendChild(h);
       const ol = document.createElement('ol'); ol.className = 'dr-steps';
       p.steps.forEach((line) => { const li = document.createElement('li'); U.generator.draw(li, line); ol.appendChild(li); });
+      if (s.hint) { const hp = document.createElement('p'); hp.className = 'dr-hint-text'; U.generator.draw(hp, s.hint.text); box.appendChild(hp); }
       box.appendChild(ol); document.body.appendChild(box);
       if (box.scrollWidth > 329) out.push(s.id + ' L' + L + ': ' + box.scrollWidth + ' px: ' + p.q);
       if (/\^\{|\{\{|_\w/.test(box.textContent)) out.push(s.id + ' L' + L + ': a mark left undrawn in "' + box.textContent.slice(0, 120) + '"');
@@ -380,7 +383,7 @@ await test('this device remembers the ticks and level, an older single skill too
     }
     return out;
   });
-  eq(wide, [], 'every problem and its working fit a phone and leave no marks');
+  eq(wide, [], 'every problem, its working and its rule fit a phone and leave no marks');
 });
 
 await test('Ready for calculus: five topics with their own ticks, and algebra typed with x, ² and brackets', async () => {
@@ -398,7 +401,7 @@ await test('Ready for calculus: five topics with their own ticks, and algebra ty
     counts: [...document.querySelectorAll('.dr-n')].map((n) => n.textContent),
     all: document.querySelector('.dr-all').textContent,
   }));
-  eq([menu.sets, menu.focused], [['false', 'true'], 'calculus'], 'the switch shows the set, and keeps the focus');
+  eq([menu.sets, menu.focused], [['false', 'true', 'false'], 'calculus'], 'the switch shows the set, and keeps the focus');
   assert(/five topics calculus is built on/.test(menu.lede), 'the set says what it is: ' + menu.lede);
   eq(menu.topics, ['Fractions and negative numbers', 'Powers', 'Algebra', 'Gradient and functions', 'Trigonometry'], 'the five topics');
   eq(menu.counts, ['All 9 skills', 'All 4 skills', 'All 5 skills', 'All 3 skills', 'All 6 skills'], 'every skill ticked to start');
@@ -456,6 +459,50 @@ await test('Ready for calculus: five topics with their own ticks, and algebra ty
   await page.locator('.dr-q').waitFor({ timeout: 20000 });
   eq(await page.evaluate(() => document.querySelector('.dr-eb').textContent), 'Expanding bracketsHard', 'straight to the problem');
   await noSideways(app, 'expand hard');
+  eq(asked, 0, 'the model is never called');
+});
+
+await test('Ready for ME180: a link opens the set, twelve lessons all ticked, and the other sets keep their ticks', async () => {
+  const app = await open();
+  const page = app.page;
+  await page.locator('.dr-topics').waitFor({ timeout: 20000 });
+  await tap(app, '.dr-sets .chip[data-set="calculus"]');
+  await page.locator('.dr-topic[data-group="c-trig"]').waitFor({ timeout: 4000 });
+  await tap(app, '.dr-topic[data-group="c-trig"] .dr-tl');   // Ready for calculus: Trigonometry unticked
+  await tap(app, '.dr-sets .chip[data-set="all"]');           // and remembered with All topics open
+  await page.goto(app.url('#/generator?set=me180'));
+  await page.locator('.dr-topic[data-group="m12"]').waitFor({ timeout: 20000 });
+  const menu = await page.evaluate(() => ({
+    sets: [...document.querySelectorAll('.dr-sets .chip')].map((c) => c.getAttribute('aria-pressed')),
+    lede: document.querySelector('.lsn-one').textContent,
+    topics: [...document.querySelectorAll('.dr-tt')].map((t) => t.textContent),
+    ticked: [...document.querySelectorAll('.dr-tl .dr-box')].every((b) => b.checked),
+    all: document.querySelector('.dr-all').textContent,
+  }));
+  eq(menu.sets, ['false', 'false', 'true'], 'the link opens Ready for ME180');
+  assert(/ME180 lesson/.test(menu.lede), 'the set says what it is: ' + menu.lede);
+  eq(menu.topics, ['1 Algebra', '2 Trigonometry, circles and solids', '3 Statistics', '4 Calculus', '5 Forces, moments and stress', '6 Motion, energy and power',
+    '7 Liquids: thrust, floating and flow', '8 Heat and gases', '9 DC networks, Kirchhoff and diodes', '10 Capacitors and the charging curve',
+    '11 Magnetism, induction and machines', '12 AC: sine waves, phasors and the power supply'], 'a topic per lesson, in order');
+  eq([menu.ticked, menu.all], [true, 'Clear all'], 'every lesson ticked to start');
+  await noSideways(app, 'me180 menu');
+  await shot(app, 'me180-menu-360-light');
+  // A lesson's problem at Hard, and every one of its skills makes problems that fit a phone.
+  await choose(app, ['m7'], 'Hard');
+  const names = await page.evaluate(() => [...document.querySelectorAll('.dr-eb')].map((e) => e.textContent));
+  assert(/^(Pressure at depth|Thrust on a vertical wall|Up-thrust and ballast|Flow in a tapered pipe)Hard$/.test(names[0]), 'a lesson 7 skill: ' + names[0]);
+  await noSideways(app, 'me180 problem');
+  await giveUp(app);
+  // The other sets kept what they had.
+  await tap(app, '.dr-change');
+  await page.locator('.dr-topics').waitFor({ timeout: 4000 });
+  const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('mu.drill')));
+  eq([kept.set, kept.sets.calculus.includes('trig-wave'), kept.sets.calculus.includes('alg-quad'), kept.sets.me180, kept.level],
+    ['me180', false, true, ['me-pressure', 'me-thrust', 'me-buoyancy', 'me-flow'], 3], 'each set keeps its own ticks');
+  // With no set in the link, the set he used last comes back.
+  await page.goto(app.url('#/generator'));
+  await page.locator('.dr-topic[data-group="m7"]').waitFor({ timeout: 20000 });
+  eq(await page.locator('.dr-tl .dr-box:checked').evaluateAll((x) => x.map((b) => b.dataset.group)), ['m7'], 'Ready for ME180 as he left it');
   eq(asked, 0, 'the model is never called');
 });
 

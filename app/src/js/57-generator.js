@@ -4,15 +4,17 @@
 // categories, and then the generator will generate random examples based on the categories that
 // have been chosen"). A topic's tick takes all its skills; its Skills button opens them, to tick
 // only some. The problems are made by 56-drill.js (code, never Claude), so each one is there the
-// moment he taps. Two sets of topics (U.drill.sets), switched at the top of the menu: All topics, and
-// Ready for calculus (Dan, 4 Dec: "build it with five topics"), each with its own ticks.
+// moment he taps. Three sets of topics (U.drill.sets), switched at the top of the menu: All topics,
+// Ready for calculus (Dan, 4 Dec: "build it with five topics") and Ready for ME180 (a topic per ME180
+// lesson), each with its own ticks. A link opens on a set, #/generator?set=me180 (the ME180 course
+// page links there); without one the set he used last comes back.
 //
 // What he sees while working is only the problem, the calculator button where the skill wants
 // one, the answer box, and the skill's formula or rule behind one tap. A wrong answer gets one
 // more go, then the answer and the working. A right one offers the working and puts "Next
 // problem" under his thumb. Nothing here goes to spaced review and nothing is saved to the db:
 // the count of right answers is for this sitting only. This device remembers the set, each set's
-// ticks and the level (localStorage 'mu.drill' {set, sets: {all: [id], calculus: [id]}, level},
+// ticks and the level (localStorage 'mu.drill' {set, sets: {all: [id], calculus: [id], me180: [id]}, level},
 // always inside try; release 48's {skills} and release 47's {skill} read as All topics' ticks).
 // An algebra answer (kind 'expr') is typed with x, ² and brackets on keys under the box.
 //
@@ -27,6 +29,11 @@
   var HOW = / ((?:Give your answer|Give it|Give an ordinary number)[^.]*\.)$/;
   function fine() { return !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches); }
   var MINUS = '−';
+  var LEDE = {
+    all: 'Tick one topic or several. Each tap makes a new problem from one of them, picked at random.',
+    calculus: 'The five topics calculus is built on. Tick one or several. Each tap makes a new problem from one of them, picked at random.',
+    me180: 'A topic for each ME180 lesson, with the methods it uses. Tick one or several. Each tap makes a new problem from one of them, picked at random.',
+  };
 
   function href(skills, level, set) {
     var q = [], list = Array.isArray(skills) ? skills : skills ? [skills] : [];
@@ -76,13 +83,14 @@
     var linked = known(q.skills).concat(known(q.skill));
     var setId = setOf(q.set) ? q.set : linked.length ? 'all' : setOf(was.set) ? was.set : 'all';
     // Each set's ticks: a link's, else what he chose last, else All topics' first topic whole and
-    // Ready for calculus whole.
+    // every other set whole.
     var saved = was.sets && typeof was.sets === 'object' ? was.sets : {};
     var all = known(saved.all).length ? known(saved.all) : known(was.skills).length ? known(was.skills) : known(was.skill);
-    var ticks = {
-      all: all.length ? all : D.sets[0].groups[0].skills.map(function (s) { return s.id; }),
-      calculus: saved.calculus ? known(saved.calculus) : idsOf(setOf('calculus')),
-    };
+    var ticks = {};
+    D.sets.forEach(function (set) {
+      ticks[set.id] = set.id === 'all' ? (all.length ? all : set.groups[0].skills.map(function (s) { return s.id; }))
+        : Array.isArray(saved[set.id]) ? known(saved[set.id]) : idsOf(set);
+    });
     if (linked.length) ticks[setId] = linked.filter(function (id) { return idsOf(setOf(setId)).indexOf(id) >= 0; });
     var on = {};
     D.sets.forEach(function (set) { on[set.id] = {}; (ticks[set.id] || []).forEach(function (id) { on[set.id][id] = true; }); });
@@ -91,7 +99,11 @@
       var o = on[id || setId];
       return idsOf(setOf(id || setId)).filter(function (sid) { return o[sid]; });
     }
-    function keep() { remember({ set: setId, sets: { all: ticked('all'), calculus: ticked('calculus') }, level: level }); }
+    function keep() {
+      var each = {};
+      D.sets.forEach(function (set) { each[set.id] = ticked(set.id); });
+      remember({ set: setId, sets: each, level: level });
+    }
     var skillId = null;   // the skill of the problem on screen
     var level = Math.min(3, Math.max(1, Math.round(Number(q.level || was.level)) || 1));
     var tally = { done: 0, right: 0 }, recent = [];
@@ -156,9 +168,7 @@
       } } }, 'Generate');
       body.appendChild(U.h('header', { class: 'lsn-head rd-head' },
         U.h('h1', { class: 'lsn-title', tabindex: '-1' }, 'Problem generator'),
-        U.h('p', { class: 'lsn-one' }, setId === 'calculus'
-          ? 'The five topics calculus is built on. Tick one or several. Each tap makes a new problem from one of them, picked at random.'
-          : 'Tick one topic or several. Each tap makes a new problem from one of them, picked at random.')));
+        U.h('p', { class: 'lsn-one' }, LEDE[setId] || LEDE.all)));
       body.appendChild(U.h('section', { class: 'dr-menu' }, sets,
         U.h('div', { class: 'dr-topics-head' }, U.h('p', { class: 'qc-label', id: 'dr-topics-l' }, 'Topics'), all),
         U.h('div', { class: 'dr-topics', role: 'group', 'aria-labelledby': 'dr-topics-l' }, rows.map(function (r) { return r.el; })),

@@ -272,6 +272,7 @@ Shared content (the artifact is private, so "shared" means Dan's devices).
   research:{ status:'none'|'running'|'done'|'unavailable'|'failed', at, sources, dropped?, error?,
              reason?:'none_confirmed'|'error'|null, tries? },
   readyMade?:{ shelf, course },                                  // a ready-made course (below)
+  drillSet?,                                                     // ready-made: its U.drill.sets id, e.g. 'me180' (below)
   guideV? }                                                      // ready-made: its guides' version, from 2 (puzzles, below)
   // done only with sources >= 1: a run that kept none is failed ("No source could be confirmed…")
   // with reason 'none_confirmed' (it finished: lessons never re-run it, and Sources says no
@@ -307,6 +308,10 @@ no say-it-back, no quick checks, no review cards). He chooses it beside the leve
 topic and can change it later on the topic page (`U.store.topic.update(tid, {mode})`); it applies to
 lessons written after the switch, a Learn it again rewrite included: each lesson records the mode it
 was written for (`lesson.mode`, section 5), and the lesson screen goes by that, not by the topic.
+`drillSet` names a set of the problem generator (56-drill.js `U.drill.sets`, such as `'me180'`): the
+topic page's Practise on paper section then links "Fresh problems for every lesson" to
+`#/generator?set=<drillSet>`, which opens the generator on that set. An id the generator does not
+have shows no link.
 `readyMade` marks a topic built as a ready-made course (shelves, 76-shelves.js): `shelf` is the
 shelf id (`shelves/{shelf}`) and `course` the course id within it. Its plan and lessons are built
 in Claude Code, never in the page: `U.gen.ensureLesson` refuses to write, prefetch, rewrite or
@@ -1661,9 +1666,10 @@ U.problems.pick(pools, n, rand?) -> [item]   pure: n items, one from each pool i
 get better at something is to do it over and over again"). The skills he ticks, a fresh problem on
 every tap, without end. Every problem is made by code: a skill's generator picks the numbers, works
 the answer out itself and writes the working from the same numbers. Claude is never called, so a
-problem is instant and its answer is never a guess. 53 skills in nine groups (fractions, negative
+problem is instant and its answer is never a guess. 101 skills in twelve groups (fractions, negative
 numbers, percentages, powers and roots, algebra, equations and graphs, trigonometry, circuits, AC
-and three-phase), each at three levels (Easy, Medium, Hard). An answer is a figure, a fraction or,
+and three-phase, and for ME180: ME180 maths, mechanical principles, electrical and electronic
+principles), each at three levels (Easy, Medium, Hard). An answer is a figure, a fraction or,
 for algebra, an expression in x (and h). A number is right to the places the question asks for
 (`U.cards.gradeTyped`); an answer that comes out exactly is never asked to be rounded. A fraction
 is right in its lowest terms, top-heavy or mixed; the right value not yet simplified, a decimal,
@@ -1674,13 +1680,16 @@ in the form asked for: expanded (no brackets, like terms collected) or factorise
 taken out whole; a quadratic in first-power brackets). The same amount in another form is said
 (state `'form'`, with `say`: "Now multiply out the brackets", "Now collect the like terms", "Now
 write it as two brackets", "A bracket still has a common factor to take out") and does not cost a
-go. Two sets of topics (`U.drill.sets`): All topics, the nine groups; and Ready for calculus (Dan, 4
+go. Three sets of topics (`U.drill.sets`): All topics, the twelve groups; Ready for calculus (Dan, 4
 Dec: "build it with five topics"), five topics drawn from the same skills: fractions and negative
 numbers, powers (with writing as a power of x), algebra (expanding, factorising, quadratics,
 rearranging), gradient and functions (f(a), the gradient, the slope between two close points), and
-trigonometry (to sine and cosine of any angle and reading a wave). The screen (`#/generator`, a row
-on the Library home): a switch between the two sets, each with its own ticks (Ready for calculus
-starts with every skill ticked); a tick box for each topic of the set (its tick takes all its skills; its Skills button opens them
+trigonometry (to sine and cosine of any angle and reading a wave); and Ready for ME180, one topic per
+ME180 lesson in order ("1 Algebra" to "12 AC: sine waves, phasors and the power supply"), each its own
+ME180 skills and the older skills that drill the same methods, a skill in one lesson only. The screen
+(`#/generator`, a row on the Library home; `?set=me180` opens on a set, as the ME180 course page's
+"Fresh problems for every lesson" does): a switch between the sets, each with its own ticks (every
+set but All topics starts with every skill ticked); a tick box for each topic of the set (its tick takes all its skills; its Skills button opens them
 to tick only some; a topic part-ticked shows as mixed and opens with its skills showing), Tick all
 or Clear all, three level chips, Generate (with nothing ticked it says "Tick at least one topic.").
 Each problem's skill is drawn by `U.drill.pick` (Dan, 4 Dec: "I can tick multiple categories, and
@@ -1694,13 +1703,13 @@ calculator button where the skill wants one, and the skill's rule or formula beh
 then the answer and the working; a right one keeps the working behind a tap; "Next problem" has
 the focus. The count of right answers is for the sitting only: nothing is written to the db and
 nothing goes to spaced review. localStorage `mu.drill` keeps the open set, each set's ticked skills
-and the level (`{set, sets: {all: [id], calculus: [id]}, level}`; release 48's `{skills}` and
+and the level (`{set, sets: {all: [id], calculus: [id], me180: [id]}, level}`; release 48's `{skills}` and
 release 47's `{skill}` read as All topics' ticks). A new skill
 is one `skill(group, id, name, {calc, keys, hint}, make(level, R))` in 56-drill.js, and
-tests/drill.test.mjs wants a second sum for it (`again`).
+tests/drill.test.mjs wants a second sum for it (`again`; the ME180 skills' are in tests/drill-me180/).
 ```
 U.drill.groups -> [{id, title, skills: [{id, name, group, calc, keys, hint: {label, text}}]}]   U.drill.LEVELS
-U.drill.sets -> [{id: 'all' | 'calculus', title, groups: [{id, title, skills}]}]   All topics' groups are U.drill.groups
+U.drill.sets -> [{id: 'all' | 'calculus' | 'me180', title, groups: [{id, title, skills}]}]   All topics' groups are U.drill.groups
 U.drill.make(skillId, level 1..3, rand?) -> {skill, level, q, kind: 'number' | 'fraction' | 'expr', answer, steps, value, dp, unit, frac, key, poly, form, linear, vars, keys, v, g} | null
 U.drill.grade(text, problem) -> {state: 'right' | 'wrong' | 'empty' | 'unreadable' | 'lowest' | 'decimal' | 'form', say?, unit?, prefix?}
 U.drill.pick(skillIds, lastId?, rand?, setId?) -> skillId | null   the next problem's skill from the ticked ones, by the set's topics
@@ -1884,7 +1893,7 @@ topics started here are not source-checked); "Not connected." with the steps to 
 #/t/:tid/:iid/problems lesson   focus        54-problems.js   its worked examples with a figure, worked on paper and typed in
 #/problems/mix         lesson   focus        54-problems.js   mixed problems from finished lessons across chosen courses (?topic=: one course)
 #/sheet/:tid           lesson   focus        55-practice.js   a course's formula sheet (not #/t/:tid/sheet: that is a lesson's address)
-#/generator            lesson   focus        57-generator.js  the Problem generator: a set, ticked topics, a level, one problem after another (?set=calculus opens that set; ?skills=a+b&level=, or an older ?skill=: straight to a problem)
+#/generator            lesson   focus        57-generator.js  the Problem generator: a set, ticked topics, a level, one problem after another (?set=calculus or ?set=me180 opens that set; ?skills=a+b&level=, or an older ?skill=: straight to a problem)
 #/today                today    tab today    60-today.js   the puzzle box; while it is hidden, today's study (section 4, Puzzles)
 #/review               review   focus        60-today.js   while the box is hidden it (and /more, ?topic=) opens #/ in its place
 #/review/more          review   focus        one batch beyond the daily cap

@@ -369,6 +369,8 @@
       wantBack(); wantPic(s); wantBox();
       var ways = ideas.map(function (i, k) { return [guided(i.id, k, s, next), V.readThrough(progress, i.id)]; });
       var mine = ui.box ? ui.box.courses.filter(function (c) { return c.tid === tid; })[0] : null;
+      // Only a set the generator has: an unknown or malformed drillSet shows no link.
+      var drillSet = U.generator && U.drill && U.validId(topic.drillSet) && U.drill.sets.some(function (x) { return x.id === topic.drillSet; }) ? topic.drillSet : null;
       return [
         ['head', sig(topic.title, topic.query, topic.hook, !!topic.oneBreath, checked, topic.hue, ui.mode || V.modeOf(topic), s.current && s.current.id, s.current && s.current.title, s.index, s.started, s.allDone, s.done > 0, V.way(progress), next, ui.back), function () { return head(s, next); }, 'top'],
         topic.oneBreath ? ['breath', sig(topic.oneBreath, hookIs, checked), function () {
@@ -394,13 +396,15 @@
         // Puzzles from this course, once it has cards in the box: flip through just these.
         mine ? ['box', sig(mine), function () { return boxRow(mine, ideas); }] : null,
         // Pen and paper (55-practice.js, 54-problems.js): the course's formula sheet, and mixed
-        // problems from its finished lessons once there is one.
-        topic.readyMade && (U.practice || U.problems) ? ['practise', sig(s.done), function () {
+        // problems from its finished lessons once there is one. A course with a set in the problem
+        // generator (topic.drillSet, a U.drill.sets id such as 'me180') links to it too.
+        topic.readyMade && (U.practice || U.problems) ? ['practise', sig(s.done, drillSet), function () {
           return U.h('section', { class: 'tp-practise', 'aria-labelledby': 'practise-h' },
             U.h('h2', { id: 'practise-h', class: 'tp-practise-h' }, 'Practise on paper'),
             U.h('div', { class: 'tp-practise-row' },
               U.practice ? U.h('a', { class: 'btn secondary small', href: U.practice.sheetHref(tid), 'data-key': 'sheet' }, 'Formula sheet') : null,
-              U.problems && s.done > 0 ? U.h('a', { class: 'btn secondary small', href: U.problems.mixHref(tid), 'data-key': 'mix' }, 'Mixed problems') : null));
+              U.problems && s.done > 0 ? U.h('a', { class: 'btn secondary small', href: U.problems.mixHref(tid), 'data-key': 'mix' }, 'Mixed problems') : null),
+            drillSet ? U.h('a', { class: 'linkish tp-drill', href: U.generator.href(null, null, drillSet), 'data-key': 'drill' }, 'Fresh problems for every lesson') : null);
         }] : null,
         U.tutor && U.tutor.open ? ['ask', 'ask', function () {
           return U.h('button', { class: 'btn secondary wide tp-ask', type: 'button', 'data-key': 'ask', on: { click: function () { U.tutor.open({ topic: topic, tid: tid }); } } }, U.icon('chat'), 'Ask Claude about this topic');

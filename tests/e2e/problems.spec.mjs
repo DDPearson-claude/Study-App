@@ -70,7 +70,7 @@ const doneIdea = { round: 0, stage: 'done', startedAt: at, doneAt: at, readRound
 function db(progress) {
   const t = fx('lesson-ui-topic.json');
   return {
-    'topics/pendulums': { ...t, mode: 'read', readyMade: { shelf: 'maths', course: 'pendulums' } },
+    'topics/pendulums': { ...t, mode: 'read', readyMade: { shelf: 'maths', course: 'pendulums' }, drillSet: 'me180' },
     'topics/pendulums/lessons/i1': stepsLesson('i1'), 'topics/pendulums/lessons/i2': stepsLesson('i2'), 'topics/pendulums/lessons/i3': stepsLesson('i3'),
     'topics/pendulums/guide/i1': GUIDE1, 'topics/pendulums/guide/i2': GUIDE2,
     [PROGRESS]: progress || { updatedAt: at, way: 'quiz', ideas: { i1: { ...doneIdea }, i2: { ...doneIdea } } },
@@ -310,7 +310,7 @@ await test('mixed problems: from Today, across his finished lessons; one course 
   await app.page.evaluate(() => U.go('#/t/pendulums'));
   await app.page.locator('.tp-practise').waitFor({ timeout: 20000 });
   eq(await app.page.evaluate(() => [...document.querySelectorAll('.tp-practise a')].map((a) => [a.textContent, a.getAttribute('href')])),
-    [['Formula sheet', '#/sheet/pendulums'], ['Mixed problems', '#/problems/mix?topic=pendulums']], 'the course page\'s row');
+    [['Formula sheet', '#/sheet/pendulums'], ['Mixed problems', '#/problems/mix?topic=pendulums'], ['Fresh problems for every lesson', '#/generator?set=me180']], 'the course page\'s row, and its set in the problem generator');
   await app.page.locator('.tp-practise a', { hasText: 'Mixed problems' }).click();
   await app.page.locator('.pb-start .btn', { hasText: 'Make the set' }).waitFor({ timeout: 20000 });
   eq(await app.page.evaluate(() => document.querySelectorAll('.pb-course').length), 0, 'one course: no picker');
