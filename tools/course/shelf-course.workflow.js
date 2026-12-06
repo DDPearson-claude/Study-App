@@ -93,8 +93,16 @@ if (!brief || !brief.lessons.length) throw new Error('the brief returned no less
 log(`Brief: ${brief.lessons.length} lessons: ${brief.lessons.map((l) => l.title).join('; ')}`)
 }
 
+// A parallel stream of a course already planned and researched (A.planIdeas = topic.json's ideas, A.from = the
+// first lesson index this stream builds) skips the plan and research and builds only its own lessons.
+let plan = null, research = null
+if (A.planIdeas) {
+  plan = { ideas: A.planIdeas, hook: '', valid: true }
+  research = { kept: 0, dropped: 0, ideasCovered: [] }
+  log(`Stream: lessons ${A.planIdeas.slice(A.from || 0, A.upto || 99).map((i) => i.id).join(', ')} of a planned course`)
+} else {
 phase('Plan')
-const plan = await agent(`Plan the course "${COURSE}" as tools/course/RUNBOOK.md section 1 says (read it, and ${D}/brief.md, the agreed shape: one idea per lesson, in its order, titles exactly: ${JSON.stringify(brief.lessons.map((l) => l.title))}).
+plan = await agent(`Plan the course "${COURSE}" as tools/course/RUNBOOK.md section 1 says (read it, and ${D}/brief.md, the agreed shape: one idea per lesson, in its order, titles exactly: ${JSON.stringify(brief.lessons.map((l) => l.title))}).
 1. node tools/eval/prompts.mjs plan-topic --query "${COURSE}" --level some --mode read --intake ${D}/intake.json > ${D}/plan.prompt.txt
 2. Answer it yourself (model hat: the exact JSON it demands, obeying every rule in it), following the brief's lessons exactly, each idea's oneLine stating the skill, deps as the brief's "builds on", kinds as fit. The hook is a question from Dan's trade that this course answers; oneBreath sums up the whole course in plain words. Save the reply as ${D}/plan.reply.txt.
 3. node tools/eval/validate.mjs plan ${D}/plan.reply.txt  (fix and re-run until it reports no hard problems)
@@ -105,7 +113,7 @@ if (!plan || !plan.valid) throw new Error('the plan did not validate')
 log(`Plan: ${plan.ideas.map((i) => i.id + ' ' + i.title).join('; ')}`)
 
 phase('Research')
-const research = await agent(`RESEARCH-RUN ${A.slug}-build-${A.date}
+research = await agent(`RESEARCH-RUN ${A.slug}-build-${A.date}
 Do the course research for "${COURSE}" exactly as tools/course/RUNBOOK.md section 2 says (read it). Topic: ${D}/topic.json. ${pre ? "The brief's research already saved tool files in " + D + '/tools and checked quotes in ' + D + '/quotes.json with notes in ' + D + '/research-notes.md: start from those, and search' : 'There was no brief research for this course (its brief, ' + D + '/brief.md, was written from Dan\'s own material): search'}${A.researchStart ? ' ' + A.researchStart + ' Then search' : ''} (Parallel Search web_search and web_fetch, loaded with ToolSearch "select:mcp__Parallel_Search__web_search,mcp__Parallel_Search__web_fetch") only for what the ideas still lack. Every idea needs notes, and every number a lesson will state (a rule, a constant, a syllabus line, a trade formula) needs a source.
 1. node tools/eval/prompts.mjs research --topic ${D}/topic.json > ${D}/research.prompt.txt
 2. Answer it (model hat) in exactly the format it demands, every quote copied word for word from a tool result (the saved files or your own calls), never retyped. Save as ${D}/research.reply.txt.
@@ -116,14 +124,15 @@ Return the kept and dropped counts and which ideas have notes.`,
   { model: 'sonnet', effort: 'high', phase: 'Research', label: 'research', schema: S.research })
 if (!research) throw new Error('the research stage returned nothing')
 log(`Research: ${research.kept} sources kept, ${research.dropped} dropped; notes for ${research.ideasCovered.join(', ')}`)
+}
 
 phase('Lessons')
 const results = []
-for (let k = 0; k < Math.min(plan.ideas.length, UPTO); k++) {
+for (let k = A.from || 0; k < Math.min(plan.ideas.length, UPTO); k++) {
   const IID = plan.ideas[k].id, TITLE = plan.ideas[k].title
   const pic = (brief.lessons[k] && brief.lessons[k].picture) || 'as the brief says for this lesson'
   const PH = `${IID} ${TITLE}`
-  const priors = plan.ideas.slice(0, k).map((i) => `${D}/${i.id}.lesson.final.json`).join(',')
+  const priors = plan.ideas.slice(A.priorFrom || 0, k).map((i) => `${D}/${i.id}.lesson.final.json`).join(',')
   const priorArg = priors ? ` --prior ${priors}` : ''
 
   const written = await agent(`Write lesson ${IID} ("${TITLE}") of "${COURSE}" exactly as tools/course/RUNBOOK.md section 3 says (read it, and ${D}/brief.md for this lesson's skill, picture and the misconceptions it catches). ${CONTEXT} ${STYLE(pic)} ${ECONOMY}
@@ -184,7 +193,7 @@ List every finding as one sentence with where it is (screen number or element) a
   if (review.findings.length) {
     fixed = await agent(`Apply the review's findings to lesson ${IID} ("${TITLE}") of "${COURSE}". Findings (${D}/${IID}.review.json): ${JSON.stringify(review.findings)}. ${ECONOMY}
 Words live in ${D}/${IID}.lesson.verified.json (keep ${IID}.lesson.final.json in step for anything you change there); the interactive is ${D}/${IID}.body.final.html. ${STYLE(pic)}
-Apply every finding, "fix" and "polish" alike, in as few edits as you can, keeping each change minimal. If a finding needs a new source, add it to ${D}/research.json at the end of its sources with the next unused n (never reuse a number, renumber or reorder what is there: other lessons cite it) with a note for ${IID}, and cite it in the lesson, keeping the lesson's sources numbered 1..n with no gaps. Then, once (twice at most):
+Apply every finding, "fix" and "polish" alike, in as few edits as you can, keeping each change minimal. If a finding needs a new source, add it to ${D}/research.json at the end of its sources with the next unused n${A.sourceBase ? ' at or above ' + A.sourceBase + ' (this stream\'s own range: other streams of this course are building at the same time, so re-read the file just before writing, change nothing else in it, and write it in one step)' : ''} (never reuse a number, renumber or reorder what is there: other lessons cite it) with a note for ${IID}, and cite it in the lesson, keeping the lesson's sources numbered 1..n with no gaps. Then, once (twice at most):
   cp ${D}/${IID}.body.final.html ${D}/${IID}.bodyF.html && node tools/course/attempt.mjs --dir ${D} --idea ${IID} --attempt F --reply ${D}/${IID}.bodyF.html   (use attempt numbers 8 and 9 for these fix rounds)
   and read only the pictures its lookAt names that bear on what you changed. The verdict must be ok; copy it to ${D}/${IID}.verdict.final.json and the passing ${IID}.bodyF.x.html to ${D}/${IID}.body.final.html. After any words change: node tools/eval/validate.mjs lesson ${D}/${IID}.lesson.verified.json --iid ${IID} --sources ${D}/research.json --topic ${D}/topic.json --final must still pass. Do not touch ${IID}.attempts.txt.
 Return what was fixed, what could not be, and whether the lesson and body still pass. ${PLAIN}`,
@@ -206,11 +215,16 @@ Read ${D}/${IID}.lesson.verified.json and ${D}/${IID}.body.final.html, and look 
   results.push({ iid: IID, title: TITLE, written, checked, built, review, fixed, confirmed })
 }
 
+let assembled = null
+if (A.noAssemble) {
+  log('Assemble skipped: this stream leaves it to the session, once every stream is done')
+} else {
 phase('Assemble')
-const assembled = await agent(`Finish "${COURSE}" (${Math.min(plan.ideas.length, UPTO)} of ${plan.ideas.length} lessons) for the shelf, as tools/course/RUNBOOK.md sections 6b and 7 say (read them; if guide.mjs prints a warning for a lesson, such as an empty still, an unanswered choice or a read sentence that gives the answer, say which). Run, from ${ROOT}, in one shell call:
+assembled = await agent(`Finish "${COURSE}" (${Math.min(plan.ideas.length, UPTO)} of ${plan.ideas.length} lessons) for the shelf, as tools/course/RUNBOOK.md sections 6b and 7 say (read them; if guide.mjs prints a warning for a lesson, such as an empty still, an unanswered choice or a read sentence that gives the answer, say which). Run, from ${ROOT}, in one shell call:
 node tools/build.mjs --out ${ROOT}/tests/out/kit.html && node tools/course/guide.mjs --dir ${D} --app ${ROOT}/tests/out/kit.html && node tools/course/assemble.mjs docs --dir ${D}
 (if it reports a lesson missing or failing, say which and why). Do not write to any database and do not copy anything into docs/. Return assemble's JSON result: ok, tid, the number of docs in the manifest, problems, and one line per lesson (attempts, verified).`,
   { model: 'sonnet', effort: 'low', phase: 'Assemble', label: 'assemble', schema: S.assembled })
 log(`Assemble: ${assembled && assembled.ok ? 'ok' : 'problems'}; ${assembled && assembled.docs} docs; output tokens: ${Math.round(budget.spent() / 1000)}k`)
+}
 
 return { slug: A.slug, pre, brief, plan, research, results, assembled, outputTokens: budget.spent() }
