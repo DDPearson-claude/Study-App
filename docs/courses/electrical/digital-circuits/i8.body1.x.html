@@ -1,0 +1,1193 @@
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 48rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task, .say, .fb, .why, .tip, .done p { max-width: 34rem; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .cnt { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-start; }
+  .cnt .rowpic { flex: 1 1 20rem; min-width: 0; }
+  .cnt .side { flex: 1 1 10rem; display: grid; gap: 10px; align-content: start; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; touch-action: manipulation; }
+  .scene.wide { max-width: 34rem; }
+  .scene text { font-variant-numeric: tabular-nums; }
+  .scene .w0 { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .w1 { fill: none; stroke: var(--k-accent2); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .jd0 { fill: var(--k-strong); }
+  .scene .jd1 { fill: var(--k-accent2); }
+  .scene .ffbox, .scene .box { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 1.5; stroke-linejoin: round; }
+  .scene .bub { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .gate { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .scene .lamp { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.6; }
+  .scene .lamp.on { fill: var(--k-accent2); stroke: var(--k-accent2); }
+  .scene .falsebox { fill: none; stroke: var(--k-warn); stroke-width: 2.5; }
+  .scene .ctrl { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .trc { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .scene .trq { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; }
+  .scene .axis { stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .stf { fill: none; stroke: var(--k-muted); stroke-width: 1.3; }
+  .scene .stc { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .vin { fill: none; stroke: var(--k-amber-line); stroke-width: 2.2; stroke-dasharray: 6 4; }
+  .scene .wa { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .inset { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .scene .lead { stroke: var(--k-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+  .scene .mk { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .sine { fill: none; stroke: var(--k-muted); stroke-width: 1.4; }
+  .scene .sinh { fill: none; stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .ali { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linecap: round; }
+  .scene .alr { fill: none; stroke: var(--k-warn); stroke-width: 2.6; stroke-linecap: round; }
+  .scene .sd { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1; }
+  .scene .zero { stroke: var(--k-line); stroke-width: 1; }
+  .scene .meter { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .lcd { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  .scene .amb { stroke: var(--k-amber-line); stroke-width: 3; stroke-linecap: round; }
+  .scene .ld { font: 700 13px var(--k-font); fill: var(--k-muted); }
+  .scene .ld.on { fill: var(--k-on-accent2); }
+  .scene .tg { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .tgs { font: 700 12.5px var(--k-font); fill: var(--k-accent); }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .gl { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .gls { font: 700 12.5px var(--k-font); fill: var(--k-ink); }
+  .scene .mut { font: 400 12.5px var(--k-font); fill: var(--k-muted); }
+  .scene .big { font: 700 30px var(--k-font); fill: var(--k-ink); }
+  .scene .bigu { font: 700 22px var(--k-font); fill: var(--k-ink); }
+  .scene .q { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .inv { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .scene .td { font: 600 13.5px var(--k-font); fill: var(--k-ink); }
+  .trail ol { list-style: none; margin: 4px 0 0; padding: 0; }
+  .trail li { font: 700 1rem/1.6 ui-monospace, Menlo, Consolas, monospace; color: var(--k-ink); }
+  .trail li .tag { font: 600 .85rem var(--k-font); margin-left: .5em; }
+  .trail li.bad { color: var(--k-warn); }
+  .trail li.none { font: 400 .95rem var(--k-font); color: var(--k-muted); }
+  .trail li.new { animation: li-in .3s ease-out both; }
+  @keyframes li-in { from { opacity: 0; } to { opacity: 1; } }
+  html.k-testing .trail li.new { animation: none; }
+  .ctlrow { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .tools { flex: 1 1 15rem; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+  .tools .k-btn { min-height: 48px; height: auto; white-space: normal; line-height: 1.3; }
+  .tools .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .sw { flex: 1 1 15rem; display: grid; gap: 2px 18px; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  .ctl { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: end; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; height: auto; white-space: normal; text-align: left; justify-content: flex-start; line-height: 1.35; padding-block: 10px; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .tip { font-size: .95rem; color: var(--k-muted); }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter, .trail li.new { animation: none; } }
+</style>
+
+<p class="lead">Four toggling flip-flops count clock pulses. Later screens feed the count to a 10 V staircase, then sample a 50 Hz wave.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="cnt" id="wc">
+      <div class="rowpic"><svg class="scene" id="p1" viewBox="0 0 340 158" width="100%" role="img" aria-label=""><g id="g1"></g></svg></div>
+      <div class="side" id="side">
+        <div class="trail" id="trail"><p class="k-label">Patterns on the way</p><ol id="tlist"></ol></div>
+        <div id="decbox"></div>
+      </div>
+    </div>
+    <div id="w2"><svg class="scene wide" id="p2" viewBox="0 0 340 140" width="100%" role="img" aria-label=""><g id="g2"></g></svg></div>
+    <div id="w3"><svg class="scene wide" id="p3" viewBox="0 0 340 236" width="100%" role="img" aria-label=""><g id="g3"></g></svg></div>
+    <p class="tip" id="tip"></p>
+    <div class="ctlrow" id="ctlrow">
+      <div class="tools" id="tools"></div>
+      <div class="sw" id="sw"></div>
+    </div>
+    <div class="ctl" id="ctl"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A lamp or wire at 1 is drawn filled or bold. A sketch of the rule, not measured data.</p>
+
+<script>
+  // ================= sources =================
+  const SRC1 = 'https://files.digilent.com/datasheets/Analog-to-Digital.pdf';
+  const SRC2 = 'https://www.idc-online.com/technical_references/pdfs/electronic_engineering/Fundamentals%20of%20Digital%20Electronics.pdf';
+  const SRC3 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-11/synchronous-counters/';
+  const SRC4 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters';
+  const SRC5 = 'http://www.allaboutcircuits.com/textbook/digital/chpt-13/digital-ramp-adc';
+  const FX = 0.3;      // a lamp or wire crossfades this long
+  const GROW = 0.3;    // the traces grow to their new end this long
+  const MODE = 0.6;    // the row redraws between ripple and synchronous this long
+  const NB = 0.35;     // the staircase redraws for a new number of bits this long
+  const CH = 0.12, CH_S = 0.3;   // a clock pulse stays high this long (normal, slow motion)
+  const SD = 0.6;      // in slow motion, each flip-flop changes this long after its clock falls
+  const RUN_T = 0.25;  // Run gives a pulse this often
+  const F0 = 50, PH = 0.6;       // the sine on the sampling card, and its starting phase
+  const el = (id) => document.getElementById(id);
+
+  // ================= the rule =================
+  const bstr = (c) => '' + c.q3 + c.q2 + c.q1 + c.q0;
+  const cval = (c) => c.q0 + 2 * c.q1 + 4 * c.q2 + 8 * c.q3;
+  const bits4 = (v) => v.toString(2).padStart(4, '0');
+  const topOf = (n) => Math.pow(2, n) - 1;
+  const stepV = (n) => 10 / Math.pow(2, n);
+  // The staircase is above the input: count × (10 ÷ 2ⁿ) > input, kept in whole numbers (input in tenths of a volt).
+  const above = (count, n, v10) => count * 100 > v10 * Math.pow(2, n);
+  const convPeriod = (n) => (n <= 4 ? 0.4 : 6.4 / Math.pow(2, n));
+  const CF = (n) => (n <= 4 ? 0.25 : 0.08);
+  // The slowest wave through the samples: the sine's frequency minus the nearest whole multiple of the sample rate.
+  const alias = (fs) => F0 - fs * Math.round(F0 / fs);
+  const isRed = (fs) => fs <= 2 * F0;
+  const bitsFor = (N) => { let n = 1; while (Math.pow(2, n) - 1 < N) n++; return n; };
+  function sig3(v) { const d = Math.max(0, 2 - Math.floor(Math.log10(v))); return String(+v.toFixed(d)); }
+  const stepText = (n) => { const v = stepV(n); return v >= 0.1 ? sig3(v) + ' V' : sig3(v * 1000) + ' mV'; };
+  function volts(v) { let s = v.toFixed(3).replace(/0+$/, ''); if (s.slice(-1) === '.') s += '0'; return s; }
+  const vinText = (v10) => K.fmt(v10 / 10, { decimals: 1 });
+  const times = (k) => (k === 1 ? 'once' : k === 2 ? 'twice' : k + ' times');
+  function cycles(tl, sg) {
+    let up = false, n = 0;
+    tl.ev.forEach((e) => { if (e.sig !== sg) return; if (e.v) up = true; else if (up) { n += 1; up = false; } });
+    return n;
+  }
+
+  // ================= worlds: one screen's state and what happens over time =================
+  function newTl(c) { return { init: { clk: 0, q0: c.q0, q1: c.q1, q2: c.q2, q3: c.q3 }, ev: [], k: 0, fallS: 0, sFrom: 0, sNow: 0, growT: null }; }
+  function world(d) {
+    const pic = d.pic;
+    const w = { pic, mode: pic.mode, t: 0, Q: [], fxEnd: -99, veil: Object.assign({}, pic.veil || {}), unT: {}, acted: false, init: true,
+      slow: !!pic.slow, sync: !!pic.sync, syncT: null, run: false, runTok: 0, runLeft: 0, trail: [], trailBad: [], pend: null, c: null, tl: null, a: null, s: null };
+    if (pic.mode === 'cnt') {
+      const b = pic.bits || '0000';
+      w.c = { q3: +b[0], q2: +b[1], q1: +b[2], q0: +b[3], clk: 0, bad: 0, chT: {}, prev: {} };
+      w.tl = newTl(w.c);
+      for (let k = 0; k < (pic.pre || 0); k++) { pulse(w); drain(w); }
+    } else if (pic.mode === 'dac') {
+      w.a = { n: pic.n || 4, pn: null, nT: null, count: pic.count || 0, pc: 0, cT: null, reading: pic.reading == null ? -1 : pic.reading,
+        pulses: pic.pulses || 0, v10: pic.v10 == null ? 30 : pic.v10, tok: 0, busy: false, cmp: 0, chT: {}, prev: {} };
+      deriveA(w);
+    } else if (pic.mode === 'smp') {
+      w.s = { fs: pic.fs || 400, red: 0, chT: {}, prev: {} };
+      w.s.red = isRed(w.s.fs) ? 1 : 0;
+    }
+    w.init = false; w.t = 0; w.Q = [];
+    snapAll(w);
+    return w;
+  }
+  function setK(w, o, k, v) {
+    if (o[k] === v) return false;
+    if (!w.init && o[k] !== undefined) { o.prev[k] = o[k]; o.chT[k] = w.t; }
+    o[k] = v;
+    return true;
+  }
+  const busy = (w) => w.Q.length > 0 || w.t < w.fxEnd;
+  function later(w, dt, fn, demo) { w.Q.push({ t: w.t + dt, fn, demo: !!demo }); w.Q.sort((p, q) => p.t - q.t); }
+  function advance(w, dt) { w.t += dt; let k = 0; while (w.Q.length && w.Q[0].t <= w.t + 1e-9 && k++ < 400) w.Q.shift().fn(w); }
+  function drain(w) {
+    if (w.runLeft === Infinity) stopRun(w);
+    let k = 0;
+    while (w.Q.length && k++ < 30000) { const e = w.Q.shift(); w.t = Math.max(w.t, e.t); e.fn(w); }
+  }
+  function queueScript(w, list) { (list || []).forEach((ev) => later(w, ev[0], ev[1], true)); }
+  const fx = (w, dur) => { w.fxEnd = Math.max(w.fxEnd, w.t + dur); };
+  function snapAll(w) {
+    w.fxEnd = -99; w.syncT = null;
+    Object.keys(w.unT).forEach((k) => { w.unT[k] = null; });
+    if (w.c) w.c.chT = {};
+    if (w.tl) w.tl.growT = null;
+    if (w.a) { w.a.chT = {}; w.a.nT = null; w.a.cT = null; }
+    if (w.s) w.s.chT = {};
+  }
+
+  // ---- the counter: four JK flip-flops with J and K at 1 ----
+  function curS(w, tl) { return tl.growT == null ? tl.sNow : K.lerp(tl.sFrom, tl.sNow, K.ease(K.clamp((w.t - tl.growT) / GROW, 0, 1))); }
+  function growTo(w, s) { const tl = w.tl; tl.sFrom = curS(w, tl); tl.sNow = s; tl.growT = w.t; fx(w, GROW); }
+  // One clock pulse: CLK rises, then falls. Sixteen pulses fill the traces; the next starts them afresh.
+  function pulse(w, demo) {
+    const c = w.c;
+    if (w.tl.k >= 16) w.tl = newTl(c);
+    const tl = w.tl;
+    tl.k += 1;
+    const s0 = tl.k - 1;
+    setK(w, c, 'clk', 1);
+    tl.ev.push({ sig: 'clk', v: 1, s: s0 + 0.15 });
+    growTo(w, s0 + 0.45); fx(w, FX);
+    later(w, w.slow ? CH_S : CH, (v) => fall(v, tl, s0, demo), demo);
+  }
+  // The clock falls. Ripple: only the first flip-flop is clocked. Synchronous: each one whose
+  // lower bits are all 1 at this edge toggles, all together.
+  function fall(w, tl, s0, demo) {
+    const c = w.c, d = w.slow ? SD : 0;
+    setK(w, c, 'clk', 0);
+    tl.ev.push({ sig: 'clk', v: 0, s: s0 + 0.55 });
+    tl.fallS = s0 + 0.55;
+    w.pend = w.slow ? { pats: [bstr(c)], bad: [false] } : null;
+    if (w.sync) {
+      const T = [1, c.q0, c.q0 & c.q1, c.q0 & c.q1 & c.q2];
+      later(w, d, (v) => syncFlip(v, tl, T), demo);
+    } else later(w, d, (v) => tog(v, tl, 0, demo), demo);
+    if (w.tl === tl) growTo(w, s0 + 1);
+    fx(w, FX);
+  }
+  // A ripple flip-flop toggles. If it fell from 1 to 0, that fall clocks the next one.
+  function tog(w, tl, j, demo) {
+    const c = w.c, k = 'q' + j, old = c[k];
+    setK(w, c, k, old ? 0 : 1);
+    tl.ev.push({ sig: k, v: c[k], s: tl.fallS + (w.slow ? 0.07 * j : 0) });
+    const more = old === 1 && j < 3;
+    note(w, more);
+    fx(w, FX);
+    if (more) later(w, w.slow ? SD : 0, (v) => tog(v, tl, j + 1, demo), demo);
+  }
+  function syncFlip(w, tl, T) {
+    const c = w.c;
+    T.forEach((t, j) => { if (!t) return; const k = 'q' + j; setK(w, c, k, c[k] ? 0 : 1); tl.ev.push({ sig: k, v: c[k], s: tl.fallS }); });
+    note(w, false); fx(w, FX);
+  }
+  // In slow motion, every pattern shown on the way to the next count goes in the trail; a pattern
+  // shown while a change is still passing along is a false count.
+  function note(w, more) {
+    const p = w.pend;
+    if (!p) { setK(w, w.c, 'bad', 0); return; }
+    p.pats.push(bstr(w.c)); p.bad.push(more);
+    const any = p.bad.some(Boolean);
+    w.trail = any ? p.pats.slice() : []; w.trailBad = any ? p.bad.slice() : [];
+    setK(w, w.c, 'bad', more ? 1 : 0);
+    if (!more) w.pend = null;
+  }
+  function runPeriod(w) { return w.mode === 'dac' ? Math.min(0.18, 3 / Math.pow(2, w.a.n)) : w.slow ? CH_S + 4 * SD + 0.5 : RUN_T; }
+  function startRun(w, left, demo) {
+    w.run = true; w.runLeft = left;
+    const tok = ++w.runTok;
+    if (w.a) { w.a.tok += 1; w.a.busy = false; }
+    const tick = (v) => {
+      if (!v.run || tok !== v.runTok) return;
+      if (v.mode === 'cnt') pulse(v, demo); else dacInc(v);
+      v.runLeft -= 1;
+      if (v.runLeft > 0) later(v, runPeriod(v), tick, demo); else v.run = false;
+    };
+    tick(w);
+  }
+  function stopRun(w) { w.run = false; w.runLeft = 0; w.runTok += 1; }
+  function setSlow(w, v) { if (w.slow === v) return; w.slow = v; if (!v) { w.trail = []; w.trailBad = []; w.pend = null; setK(w, w.c, 'bad', 0); } }
+  function setSync(w, v) { if (w.sync === v) return; w.sync = v; w.syncT = w.t; fx(w, MODE); }
+
+  // ---- the converter: the count drives a staircase, a comparator watches it against the input ----
+  function deriveA(w) { const a = w.a; setK(w, a, 'cmp', w.pic.cmp && above(a.count, a.n, a.v10) ? 1 : 0); }
+  function setCount(w, v) { const a = w.a; if (a.count !== v) { a.pc = a.count; a.count = v; a.cT = w.init ? null : w.t; } deriveA(w); }
+  function dacInc(w) { setCount(w, (w.a.count + 1) % Math.pow(2, w.a.n)); fx(w, CF(w.a.n)); }
+  // Convert: reset to 0 and count up one step a pulse until the staircase passes the input; keep the count before it.
+  function convert(w, demo) {
+    const a = w.a;
+    stopRun(w);
+    const tok = ++a.tok, per = convPeriod(a.n);
+    setCount(w, 0); a.reading = -1; a.pulses = 0; a.busy = true; fx(w, CF(a.n));
+    const tick = (v) => {
+      const b = v.a;
+      if (tok !== b.tok) return;
+      setCount(v, b.count + 1); b.pulses += 1; fx(v, CF(b.n));
+      if (above(b.count, b.n, b.v10)) { b.reading = b.count - 1; b.busy = false; }
+      else if (b.count >= topOf(b.n)) { b.reading = b.count; b.busy = false; }
+      else later(v, per, tick, demo);
+    };
+    later(w, per, tick, demo);
+  }
+  function setBits(w, n) {
+    const a = w.a;
+    if (a.n === n) return;
+    stopRun(w); a.tok += 1; a.busy = false;
+    a.pn = a.n; a.n = n; a.nT = w.t; a.count = 0; a.pc = 0; a.cT = null; a.reading = -1; a.pulses = 0;
+    deriveA(w); fx(w, NB);
+  }
+  function setVin(w, v10) { const a = w.a; if (a.v10 === v10) return; a.v10 = v10; deriveA(w); fx(w, FX); }
+
+  // ---- the sampler ----
+  function setFs(w, fs) { const s = w.s; setK(w, s, 'fs', fs); setK(w, s, 'red', isRed(fs) ? 1 : 0); fx(w, FX); }
+
+  // ================= events a screen's script can schedule =================
+  const PU = (w) => pulse(w, true);
+  const RUN = (n) => (w) => startRun(w, n, true);
+  const SYNC = (v) => (w) => setSync(w, v);
+  const BITS = (n) => (w) => setBits(w, n);
+  const CONV = (w) => convert(w, true);
+  const FS = (v) => (w) => setFs(w, v);
+  const unveil = (key) => (w) => { if (!w.veil[key]) return; w.veil[key] = false; w.unT[key] = w.t; fx(w, FX); };
+  const SWEEP = [];
+  for (let k = 1; k <= 34; k++) SWEEP.push([Math.round((0.5 + 0.08 * (k - 1)) * 100) / 100, FS(400 - 10 * k)]);
+
+  // ================= the pictures each screen opens on =================
+  const PIC = {
+    recall: { mode: 'recall', veil: { res: true } },
+    chain: { mode: 'cnt', bits: '0000', traces: true },
+    ask3: { mode: 'cnt', bits: '0101', veil: { dec: true } },
+    run: { mode: 'cnt', bits: '0000', traces: true },
+    ask5: { mode: 'cnt', bits: '0000', traces: true, pre: 16, khz: true, veil: { freq: true } },
+    slow: { mode: 'cnt', bits: '0111', slow: true },
+    ask7: { mode: 'cnt', bits: '0011', slow: true },
+    sync: { mode: 'cnt', bits: '0111', slow: true },
+    hours: { mode: 'hours', veil: { bits: true } },
+    dac: { mode: 'dac', n: 4 },
+    ask11: { mode: 'dac', n: 8, veil: { step: true } },
+    conv: { mode: 'dac', n: 4, cmp: true, v10: 30 },
+    ask13: { mode: 'dac', n: 4, cmp: true, v10: 30, veil: { read: true } },
+    smp: { mode: 'smp', fs: 400 },
+    harm: { mode: 'smp', harm: true, veil: { rate: true } },
+    ask16: { mode: 'dac', n: 10, cmp: true, v10: 50, count: 513, reading: 512, pulses: 513, veil: { volts: true } },
+    pump: { mode: 'cnt', bits: '0111', slow: true, pump: true, noSync: true, veil: { pump: true } },
+  };
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const STEPS = [
+    { kind: 'typed', name: 'Recall: a meter\'s step', pic: PIC.recall, ans: 'res', answer: 0.01, decimals: 2, unit: 'V', want: '0.01 V', rightSay: 'Still there.',
+      slips: [{ value: 0.1, hint: 'That is the step of the tenths digit. The last digit here is hundredths.' }, { value: 1, hint: 'That is a whole volt. A display steps by its smallest digit.' }],
+      task: 'A meter shows 12.47 V, and its last digit steps by one. What is its resolution, in volts?', hint: 'Look at the place of the last digit.',
+      after: [[0.2, unveil('res')]],
+      why: 'Resolution is the smallest step a display can show. The last digit is hundredths of a volt, so the reading moves 0.01 V at a time. A converter has a smallest step too. You will meet it later.' },
+    { show: true, name: 'A chain that counts', pic: PIC.chain, dur: 3.4, script: [[0.6, PU], [1.6, PU], [2.6, PU]],
+      text: 'Four JK flip-flops sit in a chain. Each has J and K at 1, so each one toggles. The first toggles at every clock pulse. Each of the others toggles when the one before it falls from 1 to 0. So the lamps count up in binary.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'The next count', pic: PIC.ask3, ans: 'nx', answer: 110, decimals: 0, unit: '', want: '0110', bits: true, fmt: 'Type four bits, like 1010.',
+      slips: [{ value: 100, hint: 'The first flip-flop falls from 1 to 0. That fall toggles the second one too.' }, { value: 111, hint: 'The first flip-flop toggles at every pulse, so its 1 becomes 0.' }],
+      task: 'The lamps show 0101. What do they show after the next clock pulse?', hint: 'The first flip-flop toggles. Does it rise or fall?',
+      after: [[0.2, unveil('dec')], [0.6, PU]],
+      why: 'The first flip-flop falls from 1 to 0. That fall toggles the second, which rises from 0 to 1. A rise does not clock the third, so it stays put. 0101 is 5, and 0110 is 6.' },
+    { show: true, name: 'Halving at each stage', pic: PIC.run, dur: 4.9, script: [[0.3, RUN(16)]],
+      text: 'Each flip-flop\'s output is drawn as a trace below it. Each trace flips half as often as the one above it. So it runs at half the frequency. Four stages divide the clock by 2⁴ = 16.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'The last stage', pic: PIC.ask5, ans: 'f8', answer: 62.5, decimals: 1, unit: 'Hz', want: '62.5 Hz',
+      slips: [{ value: 125, hint: 'That divides by 2 × 4 = 8. Four halvings divide by 2⁴ = 16.' }, { value: 250, hint: 'That is only two halvings. Each of the four stages halves it.' }],
+      task: 'A 1 kHz clock drives these four stages. What frequency comes out of the last stage, in Hz?', hint: 'Halve 1000 Hz once for each stage.',
+      after: [[0.2, unveil('freq')]],
+      why: 'Each stage halves the frequency. 1000 Hz becomes 500, then 250, then 125, then 62.5 Hz. That is 1000 ÷ 2⁴ = 1000 ÷ 16. The last lamp blinks slowest.' },
+    { show: true, name: 'Slow motion: the ripple', pic: PIC.slow, dur: 3.8, script: [[0.4, PU]],
+      text: 'With slow motion on, you can see each flip-flop wait for the one before it. So 0111 does not jump to 1000. It passes through 0110, 0100 and 0000 on the way, each one a *false count*.',
+      read: 'Each flip-flop waits for the one before it. So 0111 does not jump to 1000. It passes through 0110, 0100 and 0000 on the way, each one a false count.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Which patterns flash?', pic: PIC.ask7,
+      opts: ['0100 straight away', '0010, then 0000, then 0100', '0111, then 0100'], want: '0010, then 0000, then 0100',
+      hints: { '0100 straight away': 'That is a synchronous counter. Here each flip-flop waits for the one before it.', '0111, then 0100': 'The first flip-flop moves first. It falls from 1 to 0.' },
+      task: 'The lamps show 0011. Which patterns flash, in order, after the next pulse?', hint: 'The first flip-flop moves first, and each fall moves the next.',
+      after: [[0.3, PU]],
+      why: 'The first flip-flop falls, giving 0010. That fall toggles the second, which falls too, giving 0000. That fall toggles the third, which rises, giving 0100. A rise clocks nothing, so the count settles at 4.' },
+    { show: true, name: 'The synchronous counter', pic: PIC.sync, dur: 3.2, script: [[0.4, SYNC(true)], [1.5, PU]],
+      text: 'Switch to a *synchronous counter*, and every flip-flop takes the same clock edge. A gate lets each one toggle only when all the bits below it are 1. That is when the count carries into it. Now 0111 turns straight into 1000, with no false counts.',
+      read: 'In a synchronous counter, every flip-flop takes the same clock edge. A gate lets each one toggle only when all the bits below it are 1. That is when the count carries into it. So 0111 turns straight into 1000, with no false counts.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Hours run', pic: PIC.hours, ans: 'hrs', answer: 17, decimals: 0, unit: 'bits', want: '17',
+      slips: [{ value: 16, hint: '16 bits top out at 2¹⁶ − 1 = 65,535. That is short of 100,000.' }, { value: 6, hint: 'That counts decimal digits. Each bit only doubles the count.' }],
+      task: 'A running-hours counter adds one each hour. How many bits does it need to reach 100,000 hours?', hint: 'Find the smallest n with 2ⁿ − 1 at least 100,000.',
+      after: [[0.2, unveil('bits')]],
+      why: 'n bits count from 0 to 2ⁿ − 1. 2¹⁶ − 1 = 65,535, which is too few. 2¹⁷ − 1 = 131,071, which is enough. So the counter needs 17 bits.' },
+    { show: true, name: 'A staircase of steps', pic: PIC.dac, dur: 4.3, script: [[0.3, RUN(16)], [3.5, BITS(5)]],
+      text: 'Feed the count to a *digital-to-analogue converter*, and each count adds one equal step of voltage. On a 10 V range one step is 10 V ÷ 2ⁿ. So 4 bits give steps of 0.625 V. Each extra bit halves the step.',
+      still: () => setStill(0, (w) => setCount(w, 15)) },
+    { kind: 'typed', name: 'One 8-bit step', pic: PIC.ask11, ans: 'st8', answer: 39, decimals: 0, unit: 'mV', want: '39 mV',
+      slips: [{ value: 1250, hint: 'That divides by 8, the number of bits. Divide by 2⁸ = 256.' }, { value: 0.039, hint: 'That is the step in volts. One volt is 1000 mV.' }],
+      task: 'An 8-bit converter covers 0 to 10 V. What is one step, in mV, to the nearest mV?', hint: 'Divide 10 V by 2⁸, then turn volts into mV.',
+      after: [[0.2, unveil('step')]],
+      why: 'One step is 10 V ÷ 2⁸ = 10 ÷ 256 = 0.0391 V. That is 39 mV. Another way divides by 2⁸ − 1 = 255 instead, giving 39.2 mV. The two ways differ by less than half a percent.' },
+    { show: true, name: 'The comparator stops it', pic: PIC.conv, dur: 3.4, script: [[0.6, CONV]],
+      text: 'A *comparator* watches the staircase against an input voltage. The count climbs from 0. The comparator stops it when the staircase passes the input. The reading is the last count below the input.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'What count?', pic: PIC.ask13, ans: 'cnt4', answer: 4, decimals: 0, tolerance: 0.01, unit: '', want: '4',
+      slips: [{ value: 4.8, hint: 'The count is whole steps only. Keep the last whole step under the input.' }, { value: 5, hint: 'At 5 the staircase is 3.125 V, above the input. The reading is the last count below it.' }],
+      task: 'A 4-bit converter on 10 V has 0.625 V steps. The input is 3.0 V. What count does it read?', hint: 'Count the whole steps of 0.625 V that fit under 3.0 V.',
+      after: [[0.2, unveil('read')], [0.4, CONV]],
+      why: '3.0 ÷ 0.625 = 4.8, so four whole steps fit under the input. Count 4 stands for 2.5 V. A reading is never more than one step low. That is why one step is the resolution. A larger input needs more steps, so it takes longer to convert.' },
+    { show: true, name: 'Sampling a wave', pic: PIC.smp, dur: 4.0, script: SWEEP,
+      text: 'A converter reads a changing signal as a row of samples. Sample faster than twice the signal\'s frequency, and the samples trace the real wave. Any slower, and they trace a slower wave that is not there.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A harmonic', pic: PIC.harm, ans: 'hz13', answer: 1300, decimals: 0, unit: 'Hz', want: '1300 Hz',
+      slips: [{ value: 650, hint: 'That is one sample a cycle. The dots would all land on the same point of the wave.' }, { value: 325, hint: 'That halves the frequency. The rule doubles it.' }],
+      task: 'You need to see a 650 Hz harmonic. Sampling must be faster than what rate, in Hz?', hint: 'Double the frequency you need to see.',
+      after: [[0.2, unveil('rate')]],
+      why: 'Sampling must be faster than twice the highest frequency you need. 2 × 650 = 1300 Hz. In practice you sample well above that.' },
+    { kind: 'typed', name: 'A 10-bit reading', pic: PIC.ask16, ans: 'v512', answer: 5.0, decimals: 1, unit: 'V', want: '5.0 V',
+      slips: [{ value: 51.2, hint: 'That takes one step as 0.1 V. One step is 10 V ÷ 1024.' }, { value: 10, hint: 'Ten bits give 2¹⁰ = 1024 steps, so 512 is half way.' }],
+      task: 'A 10-bit counting converter covers 0 to 10 V. Its count stops at 512. What voltage does that reading stand for, in V?', hint: 'Work out what fraction of 1024 the count 512 is.',
+      after: [[0.2, unveil('volts')]],
+      why: 'Ten bits give 2¹⁰ = 1024 steps, each 10 V ÷ 1024. The count 512 is half of 1024. So it stands for half of 10 V, which is 5.0 V.' },
+    { kind: 'pick', name: 'Mid-ripple', pic: PIC.pump,
+      opts: ['1111', '0100', '1001'], want: '0100',
+      hints: { '1111': 'The ripple clears the low bits one at a time before the top bit sets. It never sets them all.', '1001': 'The first flip-flop falls to 0 first, so no pattern on the way ends in 1.' },
+      task: 'The lamps are changing from 0111 to 1000. The controller reads the lamps in the middle of this change. Which of these could it see?', hint: 'Bits clear from the right before the top bit sets.',
+      after: [[0.2, unveil('pump')], [0.5, PU]],
+      why: 'The ripple clears bits from the right, one at a time: 0110, 0100, 0000. Only then does the top bit set, giving 1000. A reading taken mid-ripple can catch any of those. A synchronous counter avoids it. So does a reading taken once the count has settled.' },
+  ];
+  STEPS.forEach((d) => { if (d.show && !d.read) d.read = d.text.replace(/\*/g, ''); });
+  const N_ = (name) => STEPS.findIndex((d) => d.name === name);
+  const FINISH = 'Each toggling flip-flop halves the frequency, so a chain of them counts clock pulses in binary. Four stages count 0 to 15 and divide the clock by 16. A *ripple counter* passes each change along, so it shows false counts on the way. A synchronous counter clocks every stage together and shows none. Feed the count to a staircase of equal steps, and a comparator stops it at the input. That makes an *analogue-to-digital converter*, and one step is its resolution. Sample a changing signal faster than twice its highest frequency.';
+
+  // ================= state =================
+  const blank = () => ({ res: null, why: false, tries: 0, hint: '', pick: null });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false;
+  const pushed = { slow: null, sync: null, bits: null, vin: null, fs: null };
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = String(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const canPlay = () => { const i = at(); return !finished && !held && (!!STEPS[i].show || solved(S[i])); };
+  const cntLive = () => canPlay() && W.mode === 'cnt';
+  const dacLive = () => canPlay() && W.mode === 'dac';
+  const smpLive = () => canPlay() && W.mode === 'smp' && !W.pic.harm;
+  const clkBtn = K.button({ label: 'Step clock', into: '#tools', press: () => {
+    if (!cntLive()) return;
+    userAct(); if (W.run) stopRun(W); pulse(W); kick();
+  } });
+  const runBtn = K.button({ label: 'Run', secondary: true, into: '#tools', press: () => {
+    if (!(cntLive() || (dacLive() && !W.pic.cmp))) return;
+    if (W.run) { userAct(); stopRun(W); kick(); return; }
+    userAct(); startRun(W, quiet() ? 16 : Infinity); kick();
+  } });
+  const convBtn = K.button({ label: 'Convert', into: '#tools', press: () => {
+    if (!(dacLive() && W.pic.cmp)) return;
+    userAct(); convert(W); kick();
+  } });
+  const TG = {
+    slow: K.toggle({ id: 'slow', label: 'Slow motion', hint: 'Stretches each change', value: false, into: '#sw' }),
+    sync: K.toggle({ id: 'sync', label: 'Synchronous', hint: 'Every box takes CLK', value: false, into: '#sw' }),
+  };
+  const CT = {
+    bits: K.control({ id: 'bits', label: 'Bits', min: 2, max: 12, step: 1, value: 4, unit: 'bits', into: '#ctl' }),
+    vin: K.control({ id: 'vin', label: 'Input', min: 0, max: 10, step: 0.1, value: 3, unit: 'V', snap: [3], fmt: (v) => K.fmt(v, { decimals: 1 }) + ' V', into: '#ctl' }),
+    fs: K.control({ id: 'fs', label: 'Sample rate', min: 20, max: 400, step: 10, value: 400, unit: 'Hz', snap: [60, 100], into: '#ctl' }),
+  };
+  const mkR = (id, label, into, big) => { const r = K.readout({ id, label, big: !!big, into }); r.last = null; return r; };
+  const setR = (r, s) => { if (r.last !== s) { r.last = s; r.set(s); } };
+  const R = {
+    dec: mkR('dec', 'In decimal', '#decbox', true),
+    stepv: mkR('stepv', 'One step', '#outs'),
+    rd: mkR('rd', 'Reading', '#outs'),
+    rv: mkR('rv', 'Stands for', '#outs'),
+    np: mkR('np', 'Clock pulses', '#outs'),
+    fal: mkR('fal', 'Frequency the samples trace', '#outs'),
+  };
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  const ANS = {};
+  // Bits typed with spaces or commas between them are joined up; the wrong number of bits asks again.
+  function tidy(d) {
+    if (!d.bits) return true;
+    const a = ANS[d.ans], v = a.input.value;
+    if (!/^\s*[01][01\s,]*$/.test(v)) return true;
+    const c = v.replace(/[\s,]+/g, '');
+    if (c !== v) a.set(c);
+    if (c.length === d.want.length) return true;
+    S[STEPS.indexOf(d)].res = 'fmt'; K.refresh();
+    return false;
+  }
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const spec = { id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onEnter: () => { if (tidy(d)) a.check(); },
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); a.input.value = d.bits ? d.want : d.want.replace(/\s*[A-Za-z]+$/, ''); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } };
+    if (d.tolerance != null) spec.tolerance = d.tolerance;
+    const a = K.answer(spec);
+    ANS[d.ans] = a;
+  });
+  // Up to three choices; each pick step fills in its own words.
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null; st.hint = '';
+  } }));
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { if (tidy(d)) ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    if (st.pick === d.want) { st.res = 'right'; playAfter(i); return; }
+    st.tries += 1; st.hint = (d.hints && d.hints[st.pick]) || d.hint;
+    if (st.tries >= 2) { st.res = 'shown'; st.why = true; st.pick = d.want; playAfter(i); }
+    else st.res = 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !solved(st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs the clock =================
+  const anim = K.anim({ button: false, label: 'The counter running', step: (dt) => {
+    if (finished) return false;
+    advance(W, Math.min(dt, 0.1));
+    render(at());
+    return busy(W);
+  } });
+  function kick() {
+    if (quiet()) { drain(W); snapAll(W); K.refresh(); return; }
+    K.refresh();
+    if (busy(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move finishes a demonstration at once, then takes over from its end.
+  function userAct() {
+    held = false; W.acted = true;
+    if (W.Q.some((e) => e.demo)) { drain(W); snapAll(W); }
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (solved(S[i])) { queueScript(W, d.after); drain(W); snapAll(W); }
+  }
+  // A solved puzzle uncovers what was hidden and plays what happens.
+  function playAfter(i) {
+    const d = STEPS[i];
+    anim.pause();
+    W = world(d); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to the point its words end on.
+  function setStill(n, fn) {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, n == null ? d.script : d.script.slice(0, n)); drain(W);
+    if (fn) { fn(W); drain(W); }
+    snapAll(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing helpers =================
+  let G = null;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  function S_(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; G.appendChild(n); return n; }
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const pth = (cls, d) => S_('path', { class: cls, d });
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const dot = (cls, cx, cy, r) => S_('circle', { class: cls, cx: r1(cx), cy: r1(cy), r });
+  function inG(alpha, fn) { if (!(alpha > 0.001)) return; const keep = G; G = S_('g', alpha < 0.999 ? { opacity: r2(alpha) } : {}); fn(); G = keep; }
+  const fa = (t0, dur) => (t0 == null ? 1 : K.ease(K.clamp((W.t - t0) / (dur || FX), 0, 1)));
+  // Anything drawn from one value crossfades from its old value when that value changes.
+  function xf(o, key, draw) {
+    const c = fa(o.chT[key]);
+    if (c < 1 && o.prev[key] !== undefined && o.prev[key] !== o[key]) { inG(1 - c, () => draw(o.prev[key])); inG(c, () => draw(o[key])); }
+    else draw(o[key]);
+  }
+  const veilA = (key) => (W.veil[key] ? 0 : W.unT[key] == null ? 1 : fa(W.unT[key]));
+  const setVB = (svg, h) => { const v = '0 0 340 ' + h; if (svg.getAttribute('viewBox') !== v) svg.setAttribute('viewBox', v); };
+  function wire(o, key, paths, dots, v) {
+    const draw = (val) => { paths.forEach((d) => pth(val ? 'w1' : 'w0', d)); (dots || []).forEach((p) => dot(val ? 'jd1' : 'jd0', p[0], p[1], 3)); };
+    if (v != null) draw(v); else xf(o, key, draw);
+  }
+  function brk(x0, x1, y) { pth('brk', 'M' + x0 + ' ' + (y - 5) + ' V' + y + ' H' + x1 + ' V' + (y - 5)); }
+
+  // ================= the counter row =================
+  const BX = [263, 178, 93, 8], BW = 46, BY = 70, BH = 46, BB = BY + BH;
+  const CX = BX.map((x) => x + BW / 2), RX = BX.map((x) => x + BW);
+  const LY = 36, LR = 12, YQ = 87, YT = 99, YR = 132, YB = 148;
+  function drawRipple(c) {
+    // Each box is clocked by the Q of the box on its right: a falling edge (the bubble) toggles it.
+    for (let j = 1; j < 4; j++) {
+      const gm = (RX[j] + BX[j - 1]) / 2;
+      wire(c, 'q' + (j - 1), ['M' + BX[j - 1] + ' ' + YQ + ' H' + gm + ' V' + YT + ' H' + (RX[j] + 6.5)]);
+    }
+    wire(c, 'clk', ['M339 ' + YT + ' H' + (RX[0] + 6.5)]);
+    for (let j = 0; j < 4; j++) {
+      pth('tri', 'M' + RX[j] + ' ' + (YT - 5) + ' L' + (RX[j] - 7) + ' ' + YT + ' L' + RX[j] + ' ' + (YT + 5));
+      dot('bub', RX[j] + 3.5, YT, 3);
+    }
+    tx(339, YT - 9, 'CLK', 'gls', 'end');
+  }
+  function drawSync(c) {
+    // Every box takes CLK from the bus; its J and K come from the bits on its right through AND gates.
+    const t1 = c.q0, t2 = c.q0 & c.q1, t3 = t2 & c.q2;
+    wire(c, 'clk', ['M339 ' + YB + ' H' + CX[3]].concat(CX.map((x) => 'M' + x + ' ' + YB + ' V' + (BB + 6.5))), [[CX[0], YB], [CX[1], YB], [CX[2], YB]]);
+    for (let j = 0; j < 4; j++) {
+      pth('tri', 'M' + (CX[j] - 5) + ' ' + BB + ' L' + CX[j] + ' ' + (BB - 7) + ' L' + (CX[j] + 5) + ' ' + BB);
+      dot('bub', CX[j], BB + 3.5, 3);
+    }
+    tx(339, YB - 8, 'CLK', 'gls', 'end');
+    pth('w1', 'M' + RX[0] + ' ' + YT + ' H' + (RX[0] + 10));
+    tx(RX[0] + 14, YT + 4.5, '1', 'gl', 'start');
+    const gm = (RX[1] + BX[0]) / 2;
+    wire(c, 'q0', ['M' + BX[0] + ' ' + YQ + ' H' + gm + ' V' + YT + ' H' + RX[1]]);
+    [[2, t1, t2], [3, t2, t3]].forEach((g) => {
+      const j = g[0], L = BX[j - 1], xb = L - 10, hop = CX[j - 1], tap = RX[j - 1] + 6;
+      wire(c, 'q' + (j - 1), ['M' + L + ' ' + YQ + ' H' + (L - 6) + ' V' + (YT - 5) + ' H' + xb]);
+      wire(null, null, ['M' + tap + ' ' + YT + ' V' + YR + ' H' + (hop + 4) + ' A4 4 0 0 0 ' + (hop - 4) + ' ' + YR + ' H' + (L - 4) + ' V' + (YT + 5) + ' H' + xb], [[tap, YT]], g[1]);
+      wire(null, null, ['M' + (xb - 16) + ' ' + YT + ' H' + RX[j]], null, g[2]);
+      pth('gate', 'M' + xb + ' ' + (YT - 9) + ' V' + (YT + 9) + ' H' + (xb - 7) + ' A9 9 0 0 1 ' + (xb - 7) + ' ' + (YT - 9) + ' Z');
+    });
+  }
+  function drawPump(w) {
+    const c = w.c;
+    for (let j = 0; j < 4; j++) wire(c, 'q' + j, ['M' + CX[j] + ' ' + BB + ' V128']);
+    S_('rect', { class: 'ctrl', x: 16, y: 128, width: 288, height: 26, rx: 6 });
+    const a = veilA('pump');
+    inG(1 - a, () => tx(160, 146, 'Pump controller reads the lamps', 'lb'));
+    inG(a, () => tx(160, 146, 'Pump controller reads ' + bstr(c), c.bad ? 'inv' : 'lb'));
+  }
+  function paintCnt(w) {
+    const c = w.c;
+    G = el('g1'); G.textContent = '';
+    for (let j = 0; j < 4; j++) tx(CX[j], 15, String(1 << j), 'tg');
+    const badA = c.chT.bad == null ? c.bad : c.bad ? fa(c.chT.bad) : 1 - fa(c.chT.bad);
+    inG(badA, () => S_('rect', { class: 'falsebox', x: 12, y: 22, width: 293, height: 29, rx: 14.5 }));
+    for (let j = 0; j < 4; j++) {
+      const k = 'q' + j;
+      wire(c, k, ['M' + CX[j] + ' ' + BY + ' V' + (LY + LR)]);
+      xf(c, k, (v) => { dot(v ? 'lamp on' : 'lamp', CX[j], LY, LR); tx(CX[j], LY + 4.5, String(v), v ? 'ld on' : 'ld'); });
+    }
+    const sa = w.syncT == null ? (w.sync ? 1 : 0) : w.sync ? fa(w.syncT, MODE) : 1 - fa(w.syncT, MODE);
+    for (let j = 0; j < 4; j++) {
+      S_('rect', { class: 'ffbox', x: BX[j], y: BY, width: BW, height: BH, rx: 5 });
+      tx(CX[j], BY + 18, 'JK', 'gl');
+      inG(j === 0 ? 1 : 1 - sa, () => tx(CX[j], BY + 33, 'J=K=1', 'mut'));
+    }
+    inG(1 - sa, () => drawRipple(c));
+    inG(sa, () => drawSync(c));
+    if (w.pic.pump) drawPump(w);
+    el('p1').setAttribute('aria-label', 'Four JK flip-flops in a ' + (w.sync ? 'synchronous' : 'ripple') + ' chain, with lamps above them reading ' + bstr(c) + (c.bad ? ', a false count' : '') + '.');
+  }
+
+  // ================= the five traces =================
+  const SIG = ['clk', 'q0', 'q1', 'q2', 'q3'], SNAME = ['CLK', '1s', '2s', '4s', '8s'];
+  function paintTr(w) {
+    const tl = w.tl, s = Math.min(curS(w, tl), 16), x0 = 44, xr = w.pic.khz ? 266 : 334, u = (xr - x0) / 16;
+    G = el('g2'); G.textContent = '';
+    SIG.forEach((sg, r) => {
+      const yc = 16 + 26 * r, hi = yc - 8, lo = yc + 8, X = (v) => r1(x0 + v * u);
+      tx(8, yc + 4.5, SNAME[r], 'lb', 'start');
+      let d = 'M' + x0 + ' ' + (tl.init[sg] ? hi : lo);
+      tl.ev.forEach((e) => { if (e.sig === sg && e.s <= s + 1e-9) d += ' H' + X(e.s) + ' V' + (e.v ? hi : lo); });
+      d += ' H' + X(s);
+      pth(r ? 'trq' : 'trc', d);
+    });
+    if (w.pic.khz) {
+      tx(xr + 8, 20.5, '1 kHz', 'tg', 'start');
+      const a = veilA('freq');
+      for (let j = 0; j < 4; j++) {
+        const f = 1000 / Math.pow(2, j + 1), y = 16 + 26 * (j + 1) + 4.5, t = K.fmt(f, { decimals: f % 1 ? 1 : 0 }) + ' Hz';
+        if (j === 3) inG(1 - a, () => tx(xr + 8, y, '?', 'q', 'start'));
+        inG(a, () => tx(xr + 8, y, t, 'tg', 'start'));
+      }
+    }
+    el('p2').setAttribute('aria-label', 'Five traces over ' + tl.k + ' clock pulses: CLK at the top, then the 1s, 2s, 4s and 8s outputs. Each output flips half as often as the one above it.');
+  }
+
+  // ================= the other cards =================
+  function paintRecall() {
+    setVB(el('p3'), 132); G = el('g3'); G.textContent = '';
+    tx(8, 18, 'RECALL', 'tgs', 'start');
+    S_('rect', { class: 'meter', x: 70, y: 26, width: 200, height: 100, rx: 14 });
+    S_('rect', { class: 'lcd', x: 84, y: 38, width: 172, height: 54, rx: 6 });
+    tx(190, 77, '12.4', 'big', 'end'); tx(191, 77, '7', 'big', 'start'); tx(214, 77, 'V', 'bigu', 'start');
+    inG(veilA('res'), () => { ln('amb', 192, 85, 207, 85); tx(170, 113, 'Steps of 0.01 V', 'tg'); });
+    el('p3').setAttribute('aria-label', 'A meter display reading 12.47 V' + (W.veil.res ? '.' : ', its last digit marked as steps of 0.01 V.'));
+  }
+  function paintHours() {
+    setVB(el('p3'), 130); G = el('g3'); G.textContent = '';
+    const N = 100000, nb = bitsFor(N);
+    tx(8, 18, 'Hours run · one count an hour', 'tg', 'start');
+    const a = veilA('bits');
+    inG(1 - a, () => {
+      for (let i = 0; i < 8; i++) dot('lamp', 322 - 18 * i, 44, 7);
+      tx(158, 49, '• • •', 'mut');
+      brk(20, 330, 62); tx(175, 82, '? bits', 'q');
+    });
+    inG(a, () => {
+      for (let i = 0; i < nb; i++) dot((N >> i) & 1 ? 'lamp on' : 'lamp', 322 - 18 * i, 44, 7);
+      brk(322 - 18 * (nb - 1) - 8, 330, 62); tx(175, 82, nb + ' bits', 'q');
+      tx(175, 102, K.fmt(N) + ' = ' + N.toString(2), 'td');
+      tx(175, 122, 'Top count ' + K.fmt(Math.pow(2, nb) - 1), 'mut');
+    });
+    el('p3').setAttribute('aria-label', W.veil.bits ? 'A long row of lamps marked Hours run, its number of bits unknown.' : 'Seventeen lamps holding 100,000 in binary, 11000011010100000. The top count is 131,071.');
+  }
+
+  // ---- the staircase card ----
+  const PX0 = 40, PX1 = 250, PY0 = 210, PY1 = 60;
+  const xsN = (n, c) => PX0 + c * (PX1 - PX0) / Math.pow(2, n);
+  const ysV = (v) => PY0 - v / 10 * (PY0 - PY1);
+  const levelAt = (n, x) => K.clamp(Math.floor((x - PX0) / ((PX1 - PX0) / Math.pow(2, n))), 0, topOf(n)) * stepV(n);
+  function stairs(w, n, cnt, old) {
+    const a = w.a, N2 = Math.pow(2, n), tp = N2 - 1, sv = stepV(n), X = (c) => r1(xsN(n, c)), Y = (v) => r1(ysV(v));
+    // The count in binary, one lamp a bit, the 1s on the right.
+    const pitch = n <= 8 ? 20 : 15, lr = n <= 8 ? 8 : 6, f = !old && a.cT != null ? fa(a.cT, CF(n)) : 1;
+    for (let b = 0; b < n; b++) {
+      const x = 236 - b * pitch, on = (cnt >> b) & 1, was = (a.pc >> b) & 1;
+      const lamp = (v) => dot(v ? 'lamp on' : 'lamp', x, 26, lr);
+      if (f < 1 && n <= 6 && on !== was) { inG(1 - f, () => lamp(was)); inG(f, () => lamp(on)); } else lamp(on);
+    }
+    tx(PX1 + 2, PY0 + 18, String(tp), 'mut', 'end');
+    // Every step the converter can give, faint.
+    if (n <= 6) {
+      let d = 'M' + X(0) + ' ' + Y(0);
+      for (let c = 0; c <= tp; c++) d += ' H' + X(c + 1) + (c < tp ? ' V' + Y((c + 1) * sv) : '');
+      pth('stf', d);
+    } else pth('stf', 'M' + X(0) + ' ' + Y(0) + ' L' + X(N2) + ' ' + Y(tp * sv));
+    // The steps climbed so far.
+    if (n <= 6) {
+      const base = (k) => {
+        if (k <= 0) return;
+        let d = 'M' + X(0) + ' ' + Y(0);
+        for (let c = 0; c < k; c++) d += ' H' + X(c + 1) + (c + 1 < k ? ' V' + Y((c + 1) * sv) : '');
+        pth('stc', d);
+      };
+      const newest = (k) => pth('stc', 'M' + X(k) + ' ' + Y(Math.max(0, k - 1) * sv) + ' V' + Y(k * sv) + ' H' + X(k + 1));
+      const climbed = (k, na) => { base(k); inG(na, () => newest(k)); };
+      if (f < 1 && a.pc > cnt) { inG(1 - f, () => climbed(a.pc, 1)); inG(f, () => climbed(cnt, 1)); }
+      else climbed(cnt, f);
+      const xr = X(tp) - 3, y1 = Y((tp - 1) * sv), y2 = Y(tp * sv);
+      pth('brk', 'M' + (xr - 3) + ' ' + y1 + ' H' + xr + ' V' + y2 + ' H' + (xr - 3));
+      tx(xr - 6, y2 - 4, 'one step', 'tgs', 'end');
+    } else {
+      pth('stc', 'M' + X(0) + ' ' + Y(0) + ' L' + X(cnt + 1) + ' ' + Y(cnt * sv));
+      // Too fine to draw one by one: a close-up of five steps around the count.
+      const c0 = K.clamp(cnt - 2, 0, tp - 4), mx = X(cnt + 0.5), my = Y(cnt * sv);
+      dot('mk', mx, my, 5);
+      ln('lead', mx, my, 140, 146);
+      S_('rect', { class: 'inset', x: 140, y: 146, width: 106, height: 58, rx: 4 });
+      const ix = (k) => 146 + k * 19, iy = (k) => 196 - k * 7;
+      let fd = 'M' + ix(0) + ' ' + iy(0);
+      for (let k = 0; k < 5; k++) fd += ' H' + ix(k + 1) + (k < 4 ? ' V' + iy(k + 1) : '');
+      pth('stf', fd);
+      const kk = Math.min(4, cnt - c0);
+      if (kk >= 0) {
+        let cd = 'M' + ix(0) + ' ' + iy(0);
+        for (let k = 0; k <= kk; k++) cd += ' H' + ix(k + 1) + (k < kk ? ' V' + iy(k + 1) : '');
+        pth('stc', cd);
+      }
+      pth('brk', 'M' + (ix(4) - 6) + ' ' + iy(3) + ' H' + (ix(4) - 3) + ' V' + iy(4) + ' H' + (ix(4) - 6));
+      tx(ix(4) - 9, iy(4) - 4, 'one step', 'tgs', 'end');
+      tx(243, 200, 'close up', 'tgs', 'end');
+    }
+  }
+  // Where the input's label sits: beside its dashed line, clear of the staircase and the other labels.
+  function inputLabel(n, v, text) {
+    const wd = text.length * 6.9, yv = ysV(v), tp = topOf(n), sv = stepV(n);
+    const keep = [[44, 40, 122, 52]];
+    if (n > 6) keep.push([140, 146, 246, 204]);
+    else { const xr = xsN(n, tp) - 9, yt = ysV(tp * sv) - 4; keep.push([xr - 52, yt - 11, xr, yt + 2]); }
+    const cands = [[46, yv - 6, 'start'], [246, yv + 15, 'end'], [246, yv - 6, 'end'], [46, yv + 15, 'start']];
+    for (let k = 0; k < cands.length; k++) {
+      const c = cands[k], x0 = c[2] === 'start' ? c[0] : c[0] - wd, x1 = x0 + wd, yt = c[1] - 11, yb = c[1] + 2;
+      if (yt < 56 || yb > 208) continue;
+      if (ysV(levelAt(n, x1)) <= yb + 2 && ysV(levelAt(n, x0)) >= yt - 2) continue;
+      if (keep.some((r) => x1 > r[0] && x0 < r[2] && yb > r[1] && yt < r[3])) continue;
+      return c;
+    }
+    return cands[0];
+  }
+  function paintDac(w) {
+    const a = w.a, cmpOn = !!w.pic.cmp;
+    setVB(el('p3'), 234); G = el('g3'); G.textContent = '';
+    tx(8, 22, 'Count', 'lb', 'start');
+    tx(8, 42, String(a.count), 'q', 'start');
+    S_('rect', { class: 'box', x: 256, y: 12, width: 46, height: 28, rx: 5 });
+    tx(279, 31, 'DAC', 'gl');
+    ln('wa', 246, 26, 256, 26);
+    ln('axis', PX0, PY1 - 4, PX0, PY0); ln('axis', PX0, PY0, PX1 + 2, PY0);
+    tx(PX0 - 5, PY0 + 4.5, '0', 'mut', 'end'); tx(PX0 - 5, PY1 + 4.5, '10 V', 'mut', 'end');
+    tx(PX0 + 4, PY1 - 10, 'DAC output', 'tgs', 'start');
+    tx(PX0, PY0 + 18, '0', 'mut'); tx(145, PY0 + 18, 'count', 'mut');
+    const yv = r1(ysV(a.v10 / 10));
+    if (cmpOn) pth('vin', 'M' + PX0 + ' ' + yv + ' H256 V138 H262');
+    const nA = a.nT == null ? 1 : fa(a.nT, NB);
+    if (nA < 0.999 && a.pn != null) inG(1 - nA, () => stairs(w, a.pn, 0, true));
+    inG(nA, () => stairs(w, a.n, a.count, false));
+    if (cmpOn) {
+      ln('wa', 279, 40, 279, 104);
+      S_('rect', { class: 'box', x: 262, y: 104, width: 74, height: 48, rx: 6 });
+      tx(299, 122, 'Comparator', 'gls');
+      xf(a, 'cmp', (v) => dot(v ? 'lamp on' : 'lamp', 299, 138, 7));
+      const text = w.veil.volts ? 'Input' : 'Input ' + vinText(a.v10) + ' V', c = inputLabel(a.n, a.v10 / 10, text);
+      tx(c[0], c[1], text, 'lb', c[2]);
+    }
+    el('p3').setAttribute('aria-label', 'A ' + a.n + '-bit count of ' + a.count + ' drives a converter whose staircase climbs in steps' +
+      (cmpOn ? '. A dashed line marks the input, and a comparator is ' + (a.cmp ? 'lit, the staircase above the input.' : 'dark, the staircase not above the input.') : '.'));
+  }
+
+  // ---- the sampling card ----
+  function paintSmp(w) {
+    const s = w.s, harm = !!w.pic.harm, Tw = harm ? 0.01 : 0.1, f = harm ? 13 * F0 : F0, YC = harm ? 104 : 94, AM = 46, X0 = 36, X1 = 330;
+    setVB(el('p3'), harm ? 200 : 172); G = el('g3'); G.textContent = '';
+    const xt = (t) => r1(X0 + t / Tw * (X1 - X0)), yv = (v) => r1(YC - v * AM);
+    const curve = (fr) => { let d = ''; for (let i = 0; i <= 240; i++) { const t = Tw * i / 240; d += (i ? ' L' : 'M') + xt(t) + ' ' + yv(Math.sin(2 * Math.PI * fr * t + PH)); } return d; };
+    ln('zero', X0, YC, X1, YC);
+    const ty = YC + AM + 20;
+    tx(X0, ty, '0', 'mut', 'start'); tx((X0 + X1) / 2, ty, harm ? '0.005 s' : '0.05 s', 'mut'); tx(X1, ty, harm ? '0.01 s' : '0.1 s', 'mut', 'end');
+    if (harm) {
+      tx(8, 18, 'A drive\'s 13th harmonic', 'tg', 'start');
+      tx(8, 36, '13 × 50 Hz = ' + f + ' Hz', 'lb', 'start');
+      pth('sinh', curve(f));
+      inG(veilA('rate'), () => tx(8, YC + AM + 42, 'Sample faster than ' + (2 * f) + ' Hz', 'q', 'start'));
+      el('p3').setAttribute('aria-label', 'A 650 Hz harmonic drawn over 0.01 s' + (W.veil.rate ? '.' : ', to be sampled faster than 1300 Hz.'));
+      return;
+    }
+    ln('sine', 36, 12, 54, 12); tx(58, 16.5, '50 Hz sine', 'lb', 'start');
+    xf(s, 'red', (v) => ln(v ? 'alr' : 'ali', 150, 12, 168, 12)); tx(172, 16.5, 'Wave the dots trace', 'lb', 'start');
+    pth('sine', curve(F0));
+    const fz = alias(s.fs);
+    xf(s, 'red', (v) => pth(v ? 'alr' : 'ali', curve(fz)));
+    for (let k = 0; k / s.fs <= Tw + 1e-9; k++) { const t = k / s.fs; dot('sd', xt(t), yv(Math.sin(2 * Math.PI * F0 * t + PH)), 3.4); }
+    el('p3').setAttribute('aria-label', 'A faint 50 Hz sine sampled ' + s.fs + ' times a second. The dots trace a ' + Math.abs(fz) + ' Hz wave' + (s.red ? ', drawn as a warning.' : ' that matches the sine.'));
+  }
+
+  // ---- the trail of patterns, beside the lamps ----
+  let trailOld = null;
+  function paintTrail(w) {
+    const key = w.trail.join(',') + '|' + w.trailBad.join(',');
+    if (trailOld && key === trailOld.key) return;
+    const ol = el('tlist'), prev = trailOld ? trailOld.list : [];
+    const grow = prev.length && w.trail.length > prev.length && prev.every((p, k) => p === w.trail[k]);
+    const item = (k, fresh) => ol.appendChild(K.el('li', { class: (w.trailBad[k] ? 'bad' : '') + (fresh ? ' new' : '') },
+      w.trail[k], w.trailBad[k] ? K.el('span', { class: 'tag' }, 'false count') : null));
+    if (grow) { if (ol.lastChild && ol.lastChild.classList) ol.lastChild.className = w.trailBad[prev.length - 1] ? 'bad' : ''; for (let k = prev.length; k < w.trail.length; k++) item(k, true); }
+    else {
+      ol.textContent = '';
+      if (!w.trail.length) ol.appendChild(K.el('li', { class: 'none' }, 'Empty'));
+      else for (let k = 0; k < w.trail.length; k++) item(k, false);
+    }
+    trailOld = { key, list: w.trail.slice() };
+  }
+
+  function paint() {
+    const w = W, m = w.mode;
+    if (m === 'cnt') { paintCnt(w); if (w.pic.traces) paintTr(w); if (w.slow) paintTrail(w); }
+    else if (m === 'recall') paintRecall();
+    else if (m === 'hours') paintHours();
+    else if (m === 'dac') paintDac(w);
+    else paintSmp(w);
+  }
+
+  // ================= what the picture is doing now, in a sentence =================
+  function sayNow() {
+    const w = W;
+    if (w.mode === 'cnt') {
+      const c = w.c, b = bstr(c);
+      if (w.slow && c.bad) return 'The lamps show ' + b + ' for a moment. It is a false count, because the change has not finished passing along the row.';
+      let s = 'The lamps read ' + b + ', which is ' + cval(c) + '.';
+      const k0 = w.pic.traces ? cycles(w.tl, 'q0') : 0;
+      if (k0 >= 1) { const k3 = cycles(w.tl, 'q3'); s += ' Over ' + w.tl.k + ' pulses, the 1s trace has gone up and down ' + times(k0) + ', and the 8s trace ' + (k3 ? times(k3) : 'not at all') + '.'; }
+      else if (w.sync) s += ' Every flip-flop takes the clock edge together, so all the lamps change at once.';
+      else if (w.slow) s += ' Each flip-flop waits for the one to its right, so a change passes along the row.';
+      else s += ' Each flip-flop flips when the one to its right falls, so each lamp changes half as often.';
+      return s;
+    }
+    if (w.mode === 'recall') return 'The last digit of 12.47 V is hundredths, so the reading moves 0.01 V at a time.';
+    if (w.mode === 'hours') { const n = bitsFor(100000); return n + ' bits count up to ' + K.fmt(Math.pow(2, n) - 1) + ', which covers 100,000 hours. ' + (n - 1) + ' bits stop at ' + K.fmt(Math.pow(2, n - 1) - 1) + '.'; }
+    if (w.mode === 'dac') {
+      const a = w.a, lv = volts(a.count * stepV(a.n));
+      if (!w.pic.cmp) return 'The count is ' + a.count + ', so the converter gives ' + (a.count === 1 ? 'one step' : a.count + ' steps') + ' of ' + stepText(a.n) + ', which is ' + lv + ' V.';
+      if (a.busy) return 'The count climbs one step a pulse. The staircase is at ' + lv + ' V, still below the input.';
+      if (a.reading < 0) return 'The dashed line is the input, at ' + vinText(a.v10) + ' V. The count waits at ' + a.count + '.';
+      if (a.reading === topOf(a.n) && !above(a.count, a.n, a.v10)) return 'The staircase reached its top without passing the input, so the reading is the top count, ' + a.reading + '.';
+      return 'The staircase passed the input at count ' + a.count + ', so the comparator stopped the count. The reading is ' + a.reading + ', the last count below, which stands for ' + volts(a.reading * stepV(a.n)) + ' V.';
+    }
+    if (w.pic.harm) return 'Twice 650 Hz is 1300 Hz, so sampling must run faster than that.';
+    const fs = w.s.fs, f = Math.abs(alias(fs));
+    if (fs > 2 * F0) return fs + ' Hz is more than twice 50 Hz, so the dots trace the real 50 Hz wave.';
+    if (fs === 2 * F0) return 'At exactly 100 Hz the dots trace a 50 Hz wave, but they can miss the sine\'s height.';
+    return fs + ' Hz is less than twice 50 Hz, so the dots trace a false ' + f + ' Hz wave.';
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st), w = W, m = w.mode;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    el('wc').hidden = m !== 'cnt';
+    el('w2').hidden = !(m === 'cnt' && w.pic.traces);
+    el('w3').hidden = m === 'cnt';
+    el('trail').hidden = !(m === 'cnt' && w.slow);
+    if (m === 'cnt') setR(R.dec, w.veil.dec ? '?' : String(cval(w.c)));
+    // The readouts under the picture.
+    const a = w.a, dacOn = m === 'dac', cmpOn = dacOn && !!w.pic.cmp, smpOn = m === 'smp' && !w.pic.harm;
+    R.stepv.el.hidden = !dacOn; R.rd.el.hidden = !cmpOn; R.rv.el.hidden = !cmpOn; R.np.el.hidden = !cmpOn; R.fal.el.hidden = !smpOn;
+    el('outs').hidden = !(dacOn || smpOn);
+    if (dacOn) {
+      const got = a.reading >= 0;
+      setR(R.stepv, w.veil.step ? '?' : stepText(a.n));
+      setR(R.rd, w.veil.read ? '?' : got ? String(a.reading) : '–');
+      setR(R.rv, w.veil.read || w.veil.volts ? '?' : got ? volts(a.reading * stepV(a.n)) + ' V' : '–');
+      setR(R.np, w.veil.read ? '?' : a.pulses ? String(a.pulses) : '–');
+    }
+    if (smpOn) setR(R.fal, Math.abs(alias(w.s.fs)) + ' Hz');
+    // The buttons, switches and sliders follow the picture, and show only where they can be used.
+    const cl = cntLive(), dl = dacLive(), sl = smpLive();
+    clkBtn.el.hidden = !cl; runBtn.el.hidden = !(cl || (dl && !cmpOn)); convBtn.el.hidden = !(dl && cmpOn);
+    runBtn.el.setAttribute('aria-pressed', w.run ? 'true' : 'false');
+    el('tools').hidden = clkBtn.el.hidden && runBtn.el.hidden && convBtn.el.hidden;
+    TG.slow.el.hidden = !cl; TG.sync.el.hidden = !(cl && !w.pic.noSync);
+    el('sw').hidden = TG.slow.el.hidden && TG.sync.el.hidden;
+    el('ctlrow').hidden = el('tools').hidden && el('sw').hidden;
+    if (m === 'cnt') {
+      if (TG.slow.get() !== w.slow) TG.slow.set(w.slow, true);
+      if (TG.sync.get() !== w.sync) TG.sync.set(w.sync, true);
+      pushed.slow = w.slow; pushed.sync = w.sync;
+    }
+    CT.bits.el.hidden = !dl; CT.vin.el.hidden = !(dl && cmpOn); CT.fs.el.hidden = !sl;
+    el('ctl').hidden = CT.bits.el.hidden && CT.vin.el.hidden && CT.fs.el.hidden;
+    if (a) {
+      if (CT.bits.get() !== a.n) CT.bits.set(a.n, true);
+      if (Math.round(CT.vin.get() * 10) !== a.v10) CT.vin.set(a.v10 / 10, true);
+      pushed.bits = a.n; pushed.vin = a.v10;
+    }
+    if (w.s && !w.pic.harm) { if (CT.fs.get() !== w.s.fs) CT.fs.set(w.s.fs, true); pushed.fs = w.s.fs; }
+    replayBtn.el.hidden = !d.show || held || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const tipText = !canPlay() ? '' : cl ? 'Step clock gives one pulse. Run keeps the pulses coming until you tap it again.'
+      : dl ? (cmpOn ? 'Convert counts up from 0 until the comparator stops it. Move Input or Bits, then convert again.' : 'Run counts up and round again. Bits sets how many flip-flops feed the converter.')
+        : sl ? 'Drag Sample rate below 100 Hz and watch the joined wave.' : '';
+    const tip = el('tip'); tip.textContent = tipText; tip.hidden = !tipText;
+    const say = el('say'), sayOn = !held && !finished && (d.show || sol || w.acted), sayText = sayOn ? sayNow() : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    // The puzzle.
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = d.rightSay || 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = st.hint;
+      else if (st.res === 'empty') said = d.kind === 'pick' ? 'Choose one first.' : 'Type your answer first.';
+      else if (st.res === 'fmt' || (st.res === 'unreadable' && d.fmt)) said = d.fmt;
+      else if (st.res === 'unreadable') said = 'That does not read as a number.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sol;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { layout(i); paint(); }
+  window.addEventListener('resize', () => render(at()));
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); trailOld = null; }
+    else {
+      // Dan's own moves of a switch or slider.
+      if (pushed.slow != null && !!p.slow !== pushed.slow && cntLive()) { userAct(); setSlow(W, !!p.slow); pushed.slow = !!p.slow; }
+      if (pushed.sync != null && !!p.sync !== pushed.sync && cntLive() && !W.pic.noSync) { userAct(); setSync(W, !!p.sync); pushed.sync = !!p.sync; }
+      if (pushed.bits != null && p.bits !== pushed.bits && dacLive()) { userAct(); setBits(W, p.bits); pushed.bits = p.bits; }
+      const v10 = Math.round(p.vin * 10);
+      if (pushed.vin != null && v10 !== pushed.vin && dacLive() && W.pic.cmp) { userAct(); setVin(W, v10); pushed.vin = v10; }
+      if (pushed.fs != null && p.fs !== pushed.fs && smpLive()) { userAct(); setFs(W, p.fs); pushed.fs = p.fs; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet()) { drain(W); snapAll(W); }
+    render(i);
+    if (!quiet() && busy(W) && !anim.playing()) anim.play();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const T_ = (name) => STEPS[N_(name)];
+  const cntW = (bits, o) => world({ pic: Object.assign({ mode: 'cnt', bits }, o || {}) });
+  const convW = (n, v10) => { const w = world({ pic: { mode: 'dac', n, cmp: true, v10 } }); convert(w); drain(w); return w.a; };
+  const endOf = (i, mode, n, fn) => {
+    const d = STEPS[i], w = world(d), list = mode === 'after' ? d.after : d.script;
+    queueScript(w, n == null ? list : list.slice(0, n)); drain(w);
+    if (fn) { fn(w); drain(w); }
+    snapAll(w);
+    return w;
+  };
+  function settleTime(i) {
+    const d = STEPS[i], w = world(d);
+    queueScript(w, d.script);
+    let k = 0;
+    while (busy(w) && k++ < 1200) advance(w, 1 / 60);
+    return w.t;
+  }
+
+  K.check('Flip-flops in toggle mode give the divide-by-two frequency pattern that counts in a binary sequence', () => {
+    const w = cntW('0000');
+    let ok = true;
+    for (let k = 1; k <= 32; k++) { pulse(w); drain(w); if (cval(w.c) !== k % 16) ok = false; }
+    const v = cntW('0000');
+    for (let k = 0; k < 16; k++) { pulse(v); drain(v); }
+    const flips = [0, 1, 2, 3].map((j) => v.tl.ev.filter((e) => e.sig === 'q' + j).length).join();
+    const cyc = [0, 1, 2, 3].map((j) => cycles(v.tl, 'q' + j)).join();
+    return ok && flips === '16,8,4,2' && cyc === '8,4,2,1' && v.tl.k === 16;
+  }, { source: SRC3 });
+  K.check('The ripple counter ripples from 0111 to 0110 to 0100 to 0000 to 1000', () => {
+    const w = cntW('0111', { slow: true });
+    pulse(w); drain(w);
+    const fast = cntW('0111');
+    pulse(fast); drain(fast);
+    return w.trail.join(' ') === '0111 0110 0100 0000 1000' && w.trailBad.join() === 'false,true,true,true,false' && bstr(w.c) === '1000' && w.c.bad === 0 &&
+      bstr(fast.c) === '1000' && fast.trail.length === 0;
+  }, { source: SRC4 });
+  K.check('Synchronous, each count steps straight to the next with no pattern on the way, while the ripple shows a false count whenever a carry passes', () => {
+    for (let v = 0; v < 16; v++) {
+      const pats = (sync) => {
+        const w = cntW(bits4(v), { slow: true, sync });
+        pulse(w);
+        const seen = [bstr(w.c)];
+        let k = 0;
+        while (w.Q.length && k++ < 50) { const e = w.Q.shift(); w.t = Math.max(w.t, e.t); e.fn(w); if (bstr(w.c) !== seen[seen.length - 1]) seen.push(bstr(w.c)); }
+        return { seen, w };
+      };
+      const s = pats(true), r = pats(false), nx = bits4((v + 1) % 16), carry = (v & 1) === 1;
+      if (s.seen.join() !== bits4(v) + ',' + nx || s.w.trail.length) return false;
+      if (r.seen[r.seen.length - 1] !== nx || (carry ? r.w.trail.length < 3 : r.w.trail.length !== 0)) return false;
+    }
+    return true;
+  });
+  K.check('A 12-bit converter with a 10 V maximum resolves 10 V ÷ 4096 = 2.44 mV', () =>
+    Math.pow(2, 12) === 4096 && K.near(stepV(12) * 1000, 2.44, 0.005) && stepText(12) === '2.44 mV' && stepText(4) === '0.625 V' && stepText(8) === '39.1 mV' && stepText(10) === '9.77 mV', { source: SRC1 });
+  K.check('A 4-bit DAC has 15 steps, a 6-bit DAC has 63 steps, and an 8-bit DAC has 255 steps', () => {
+    const risers = (n) => { let k = 0; for (let c = 1; c <= topOf(n); c++) if (c * stepV(n) > (c - 1) * stepV(n)) k += 1; return k; };
+    return risers(4) === 15 && risers(6) === 63 && risers(8) === 255 && K.near(topOf(4) * stepV(4), 9.375, 1e-12);
+  }, { source: SRC2 });
+  K.check('The DAC output ramps up to the input\'s level, and the binary number at that level is the output', () => {
+    const a = convW(4, 30);
+    let ok = a.reading === 4 && a.pulses === 5 && a.count === 5 && a.cmp === 1;
+    const z = convW(4, 0), f = convW(4, 100);
+    ok = ok && z.reading === 0 && z.pulses === 1 && f.reading === 15 && f.pulses === 15 && f.cmp === 0;
+    [2, 3, 5, 8, 10].forEach((n) => [0, 7, 25, 50, 99, 100].forEach((v10) => {
+      const b = convW(n, v10), want = Math.min(Math.floor(v10 * Math.pow(2, n) / 100), topOf(n));
+      if (b.reading !== want || b.reading * stepV(n) > v10 / 10 + 1e-9) ok = false;
+      if (b.reading < topOf(n) && v10 / 10 - b.reading * stepV(n) >= stepV(n) - 1e-9) ok = false;
+    }));
+    return ok;
+  }, { source: SRC5 });
+  K.check('Sampled at twice its frequency or less, a 50 Hz sine traces a slower wave, drawn red: 10 Hz at 60 Hz. The joined wave meets every dot', () => {
+    let ok = Math.abs(alias(60)) === 10 && Math.abs(alias(400)) === 50 && Math.abs(alias(100)) === 50 && Math.abs(alias(20)) === 10 && Math.abs(alias(70)) === 20;
+    for (let fs = 20; fs <= 400; fs += 10) {
+      const fz = alias(fs);
+      for (let k = 0; k / fs <= 0.1 + 1e-12; k++) { const t = k / fs; if (Math.abs(Math.sin(2 * Math.PI * F0 * t + PH) - Math.sin(2 * Math.PI * fz * t + PH)) > 1e-9) ok = false; }
+      if ((fs < 100) !== (Math.abs(fz) < 50) || isRed(fs) !== (fs <= 100)) ok = false;
+    }
+    return ok;
+  });
+  K.check('The typed answers come from the rule: 0.01 V, 0110, 62.5 Hz, 17, 39 mV, 4, 1300 Hz and 5.0 V, and each slip from its named mistake', () => {
+    const t1 = T_('Recall: a meter\'s step'), dp = '12.47'.split('.')[1].length;
+    const ok1 = K.near(t1.answer, Math.pow(10, -dp), 1e-12) && K.near(t1.slips[0].value, Math.pow(10, 1 - dp), 1e-12) && t1.slips[1].value === 1;
+    const t3 = T_('The next count'), w3 = cntW('0101');
+    pulse(w3); drain(w3);
+    const ok3 = bstr(w3.c) === t3.want && t3.answer === Number(t3.want) && t3.slips[0].value === Number(bits4(5 & ~1)) && t3.slips[1].value === Number(bits4(5 | 2));
+    const t5 = T_('The last stage'), ok5 = t5.answer === 1000 / Math.pow(2, 4) && t5.slips[0].value === 1000 / (2 * 4) && t5.slips[1].value === 1000 / Math.pow(2, 2);
+    const t9 = T_('Hours run'), ok9 = t9.answer === bitsFor(100000) && Math.pow(2, 16) - 1 < 100000 && Math.pow(2, 17) - 1 >= 100000 && t9.slips[0].value === t9.answer - 1 && t9.slips[1].value === String(100000).length;
+    const t11 = T_('One 8-bit step'), ok11 = t11.answer === Math.round(stepV(8) * 1000) && t11.slips[0].value === 10 / 8 * 1000 && K.near(t11.slips[1].value, t11.answer / 1000, 1e-12);
+    const t13 = T_('What count?'), a13 = convW(4, 30), ok13 = t13.answer === a13.reading && K.near(t13.slips[0].value, 3.0 / stepV(4), 1e-12) && t13.slips[1].value === a13.count;
+    const t15 = T_('A harmonic'), ok15 = t15.answer === 2 * 13 * F0 && t15.slips[0].value === 13 * F0 && t15.slips[1].value === 13 * F0 / 2;
+    const t16 = T_('A 10-bit reading'), ok16 = K.near(t16.answer, 512 * stepV(10), 1e-12) && K.near(t16.slips[0].value, 512 * 0.1, 1e-9) && t16.slips[1].value === 10;
+    return ok1 && ok3 && ok5 && ok9 && ok11 && ok13 && ok15 && ok16;
+  });
+  K.check('Every demonstration settles 3 to 5 s after its screen opens, on the state its words end on, and each solved puzzle shows what it hid', () => {
+    const timed = STEPS.every((d, i) => !d.show || (d.dur >= 3 && d.dur <= 5 && d.script.every((e) => e[0] <= d.dur - 0.4) && settleTime(i) <= d.dur + 0.02));
+    const s2 = endOf(N_('A chain that counts')), s4 = endOf(N_('Halving at each stage')), s6 = endOf(N_('Slow motion: the ripple')), s8 = endOf(N_('The synchronous counter'));
+    const s10 = endOf(N_('A staircase of steps')), s10s = endOf(N_('A staircase of steps'), 'script', 0, (w) => setCount(w, 15));
+    const s12 = endOf(N_('The comparator stops it')), s14 = endOf(N_('Sampling a wave'));
+    const shows = bstr(s2.c) === '0011' && s4.tl.k === 16 && cycles(s4.tl, 'q3') === 1 && bstr(s4.c) === '0000' &&
+      s6.trail.join(' ') === '0111 0110 0100 0000 1000' && bstr(s6.c) === '1000' && s8.sync && bstr(s8.c) === '1000' && !s8.trail.length &&
+      s10.a.n === 5 && s10.a.count === 0 && s10s.a.n === 4 && s10s.a.count === 15 &&
+      s12.a.reading === 4 && s12.a.count === 5 && s12.a.cmp === 1 && s12.a.pulses === 5 && s14.s.fs === 60 && s14.s.red === 1;
+    const a3 = endOf(N_('The next count'), 'after'), a7 = endOf(N_('Which patterns flash?'), 'after'), a13 = endOf(N_('What count?'), 'after'), a17 = endOf(N_('Mid-ripple'), 'after');
+    const afters = bstr(a3.c) === '0110' && !a3.veil.dec && a7.trail.join(' ') === '0011 0010 0000 0100' && a13.a.reading === 4 && !a13.veil.read &&
+      a17.trail.join(' ') === '0111 0110 0100 0000 1000' && !a17.veil.pump &&
+      ['Recall: a meter\'s step', 'The last stage', 'Hours run', 'One 8-bit step', 'A harmonic', 'A 10-bit reading'].every((nm) => { const x = endOf(N_(nm), 'after'); return Object.keys(x.veil).every((k) => !x.veil[k]); });
+    return !!(timed && shows && afters);
+  });
+
+  K.ready();
+</script>

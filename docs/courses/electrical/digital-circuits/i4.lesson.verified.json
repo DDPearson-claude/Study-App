@@ -1,0 +1,170 @@
+{
+ "iid": "i4",
+ "format": "steps",
+ "title": "Designing from a truth table: the two-out-of-three vote",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is each legal loop dropping the channel that changes inside it and building one AND gate, when you loop neighbouring 1s on the map until the vote reads AB + BC + AC.",
+  "title": "The vote board",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "One vote board runs through sixteen short screens. Three channel switches, A, B and C, each show 1 for trip or 0 for healthy, with a lamp for the output. The truth table lists all 8 patterns and lights the row the switches set. The Karnaugh map has rows A = 0 and A = 1 and columns BC in the order 00, 01, 11, 10. Tapping a row lights its cell. Loops drawn on the map write their terms, and a circuit of ANDs into an OR builds from them. Later screens stick a channel at 1 or 0, redraw the circuit in NAND gates alone and show a four-input map of 16 cells.",
+  "ignores": "The picture switches every gate the instant an input changes. Real gates take a short time to respond. The gate count treats a three-input gate the same as a two-input one. It counts each NOT as a gate of its own. A channel here is a clean 1 or 0. A real voting system also has to deal with sensors that read slightly differently, wiring faults and testing. None of that is shown. Some designs have input patterns that can never happen. A designer may loop those cells or leave them. They are not shown here. Beyond four inputs the map grows hard to read by eye.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 16 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Channels in a two-out-of-three vote",
+    "value": 3,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Channels that must trip",
+    "value": 2,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Rows for three inputs, 2 × 2 × 2",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Cells in a four-input map, 2 × 2 × 2 × 2",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows of eight where the vote gives 1",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Gates in the row-by-row form of the vote",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Gates in AB + BC + AC",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "NAND gates in the NAND-only vote",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Largest loop size allowed, from 1, 2, 4, 8, 16",
+    "value": 16,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Cells in the red loop",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Fewest legal loops covering 101, 111, 110",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Letters left by a loop of four, four inputs",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan example, rows of eight that run it",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan example, gates in the row-by-row form",
+    "value": 9,
+    "kind": "computed"
+   },
+   {
+    "label": "Fan example, gates in HD + P",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "NAND gates for AB + C",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example, rows of eight that light the lamp",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example, gates in the row-by-row form",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example, gates in R′V′ + RL",
+    "value": 5,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A rule in words becomes a circuit in three moves. Write its truth table. Lay the rows out on a grid where cells side by side differ in one input, and loop the 1s that touch. Each loop gives one AND term, and an OR joins them.\n\nTake a vote between three channels, A, B and C. A channel is one sensor, and all three watch the same thing. Each says 1 for trip. In a two-out-of-three vote, two of the three channels have to trip for the output to trip.[^1] Three tripping is more than enough, so 111 trips too. Three inputs give 2 × 2 × 2 = 8 rows. The output is 1 on four of them: 011, 101, 110 and 111. Give each of those rows an AND term that is 1 on that row alone. A 1 is written plain and a 0 gets a dash, so row 011 is A′BC. An AND gives 1 only when every input is 1. So A′BC is 1 only when A is 0 and B and C are 1. An OR gives 1 when any of its inputs is 1. So ORing the four terms gives 1 on exactly those rows. This is called a [[sum of products]], with one AND term per row: A′BC + AB′C + ABC′ + ABC. It is right, but it is costly. It takes four ANDs, three NOTs and an OR, which is 8 gates.\n\nThe grid makes the shortcut visible. It is called a [[Karnaugh map]]. Its two rows are A = 0 and A = 1. Its four columns are BC in the order 00, 01, 11, 10. In that order only one input changes between cells side by side. This order is called [[Gray code]]. Watch for one slip: writing the columns in counting order, 00, 01, 10, 11. That puts 01 beside 10, and they differ in both B and C. Now loop two neighbours, 011 and 111. They differ only in A. So A′BC + ABC = BC(A′ + A) = BC, because A′ + A = 1. A loop of two drops the one input that changes. Each input dropped doubles the cells a term covers. So a term covers 1, 2, 4, 8 or 16 cells, and a loop must hold one of those numbers.[^2] It must also be a rectangle of neighbouring cells. A loop of three cannot be one term. Bigger loops give shorter terms. Loops may overlap. A 1 counted twice changes nothing, because anything ORed with itself is itself. The first and last columns, 00 and 10, differ only in B. So they are neighbours too, and the map wraps round. Two cells on a diagonal differ in two inputs, so they cannot make a loop of two. The vote needs three loops of two, BC, AC and AB. So the vote is AB + BC + AC, three ANDs and an OR. That is 4 gates instead of 8, with every row of the table unchanged.\n\nThe short form shows what one failed channel leaves. If C sticks at 1, AB + BC + AC becomes AB + B + A. AB drops out, because A + AB = A. That leaves A + B. C's false trip alone does not trip the output, but now A or B alone will. If C sticks at 0, only AB is left, so A and B must both trip. A dead channel still lets the other two trip on a real demand. That is the point of the vote. It catches a real demand, yet one false channel cannot trip it alone.\n\nThe same circuit can also be built from NAND gates alone. Two bubbles on one wire cancel. So put two on each wire from an AND to the OR. Each AND now ends in a bubble, which makes it a NAND. The OR now has a bubble on every input. An OR with every input inverted behaves the same as a NAND.[^3] So the vote is four NAND gates. Tie both inputs of a NAND together and it acts as a NOT, because anything ANDed with itself is itself. So NANDs make NOT, AND and OR, and any truth table's sum of products can be built from them alone. NOR gates can do the same, by the mirror image of these moves.\n\n**Write the truth table and put its 1s on the map. Loop them in the fewest, largest power-of-two loops. Each loop is one AND term of a shortest AND-OR form.**"
+ },
+ "analogy": {
+  "text": "Think of fault-finding a breaker that trips. It trips with the heater on and with the heater off, whenever the pump runs. So the heater is not part of the cause. You write the cause as “the pump runs”. A loop of two does the same. 011 and 111 both give 1, and they differ only in A. So A drops out and the term is BC.",
+  "breaks": "On the map you may loop only neighbouring cells, in rectangles of 1, 2, 4, 8 or 16 cells. Real fault-finding is rarely that tidy. Real loads are not 1s and 0s. Their currents add up, and a fault may not repeat each time you test."
+ },
+ "practice": {
+  "text": "Work on paper first.\n\n- Write the rule in words. Name each input and say what its 1 means.\n- Fill the truth table. Three inputs give 8 rows, and four give 16.\n- Draw the map. Label the columns, and for four inputs the rows too, in the order 00, 01, 11, 10.\n- Copy each 1 from the table into its cell. Check that rows 011 and 100 land apart.\n- Loop every 1 with the fewest, largest loops. Each loop is a rectangle of 1, 2, 4, 8 or 16 cells. Loops may overlap or wrap round the edges.\n- Read each loop's term. Keep the inputs that stay the same across the loop, with a dash on those that stay at 0.\n- OR the terms. Count the gates, then check every row of the table against the circuit.\n\n**Rule of thumb:** A loop of two drops one input, and a loop of four drops two. A 1 with no neighbouring 1 keeps all its letters.\n\n**Worked example:** Say a lamp lights when a pump is stopped and its valve is open. It also lights when the pump runs and the tank is low. Call these R for running, L for tank low and V for valve shut. This is an example, not any real system. The table gives 1 on 4 rows of 8: 000, 010, 110 and 111. Written row by row, that is four ANDs, three NOTs and an OR, which is 8 gates. On the map, with rows R and columns LV, the R = 0 row has 1s in columns 00 and 10. Those columns wrap round, so the two cells make a loop of two. L changes inside it, so it reads R′V′. The R = 1 row has 1s in columns 11 and 10, a loop of two that reads RL. So the lamp lights on R′V′ + RL. That is two ANDs, two NOTs and an OR, which is 5 gates.\n\n**Common mistakes**\n- Writing the columns 00, 01, 10, 11. Cells side by side must differ in one input.\n- Drawing a loop of three, or a loop of two on a diagonal.\n- Stopping at a small loop when a bigger one fits. Loops may overlap.\n- Forgetting that the left and right edges are neighbours.\n- Keeping an input in a term when it changes inside the loop. It drops out.\n- Reading the words loosely. “At least two” includes all three, and “exactly two” does not."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Wiring and Voting Architectures for failsafe Analog Input Modules (F-AI) of the ET 200M",
+   "url": "https://cache.industry.siemens.com/dl/files/377/24690377/att_937280/v3/24690377_Wiring_Voting_AI_V33_en.pdf",
+   "quote": "2oo3 evaluation means that two out of three sensors have to trigger"
+  },
+  {
+   "n": 2,
+   "title": "CHAPTER SEVEN - Karnaugh Maps",
+   "url": "https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf",
+   "quote": "The number of cells in the grouping must equal a power of two, i.e., only groups of 1, 2, 4, 8, or 16 are allowed."
+  },
+  {
+   "n": 3,
+   "title": "DeMorgan’s Theorems | Boolean Algebra | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems",
+   "quote": "an OR gate with all inputs inverted (a Negative-OR gate) behaves the same as a NAND gate, and an AND gate with all inputs inverted (a Negative-AND gate) behaves the same as a NOR gate"
+  },
+  {
+   "n": 4,
+   "title": "What is 1oo2 / 2oo3 voting architecture? MooN ... - Tagsight",
+   "url": "https://tagsight.io/learn/what-is-1oo2-voting",
+   "quote": "2oo3 means two of three channels must vote, used to balance the need to detect a real demand against the risk of spurious trips"
+  }
+ ]
+}

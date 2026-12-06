@@ -1,0 +1,1001 @@
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 48rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task, .say, .fb, .why, .tip, .done p { max-width: 34rem; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 27rem; margin-inline: auto; touch-action: manipulation; }
+  .scene.wide { max-width: 46rem; }
+  .scene text { font-variant-numeric: tabular-nums; }
+  .scene .sw { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .sw.on { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2.5; }
+  .scene .sw.veil { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .lamp { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .scene .glow { fill: var(--k-fill2); stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .lampx { stroke: var(--k-muted); stroke-width: 1.4; }
+  .scene .card { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .ring { fill: none; stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .dot { fill: var(--k-strong); }
+  .scene .tick { fill: none; stroke: var(--k-strong); stroke-width: 1; }
+  .scene .tick.fine { stroke-width: .6; }
+  .scene .hub { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .ptr { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+  .scene .ptrh { fill: var(--k-accent2); }
+  .scene .cur { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .brk { fill: none; stroke: var(--k-accent); stroke-width: 1.5; }
+  .scene .arr { stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .arrh { fill: var(--k-muted); }
+  .scene .ent { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .wt { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .wt.on { font-weight: 700; fill: var(--k-accent2); }
+  .scene .dg { font: 700 17px var(--k-font); fill: var(--k-muted); }
+  .scene .dg.on { fill: var(--k-accent2); }
+  .scene .dgq { font: 700 17px var(--k-font); fill: var(--k-ink); }
+  .scene .hx { font: 700 15px var(--k-font); fill: var(--k-accent); }
+  .scene .sum { font: 600 16px var(--k-font); fill: var(--k-ink); }
+  .scene .sumv { font-weight: 800; }
+  .scene .num { font: 600 14px var(--k-font); fill: var(--k-ink); }
+  .scene .num.on { font-weight: 800; fill: var(--k-accent2); }
+  .scene .pat { font: 400 12.5px var(--k-font); fill: var(--k-muted); }
+  .scene .pat.on { fill: var(--k-ink); }
+  .scene .hd { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .ctr { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .ctr2 { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .lst { font-weight: 600; font-family: var(--k-font); fill: var(--k-ink); }
+  .scene .lead1 { fill: var(--k-accent2); font-weight: 800; }
+  .scene .hp { font: 600 13px var(--k-font); fill: var(--k-muted); }
+  .scene .hp.on { font-weight: 800; fill: var(--k-ink); }
+  .scene .tg { font: 700 13px var(--k-font); fill: var(--k-accent); letter-spacing: .04em; }
+  .scene .tgs { font: 700 12.5px var(--k-font); fill: var(--k-accent); }
+  .scene .mut { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .big { font: 700 24px var(--k-font); fill: var(--k-ink); }
+  .scene .hit { fill: var(--k-bg); fill-opacity: 0; cursor: pointer; }
+  .scene .hit:focus { outline: none; }
+  .scene .hit:focus-visible { stroke: var(--k-accent2); stroke-width: 2; }
+  .ctl { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: end; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools .k-btn { flex: 0 1 12rem; min-height: 48px; height: auto; white-space: normal; }
+  #ro { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 10px; }
+  .tip { font-size: .95rem; color: var(--k-muted); }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">A row of bit switches with each place's weight above, the value written as a sum, and a wheel that holds every pattern.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 200" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g></svg>
+    <p class="tip" id="tip"></p>
+    <div class="ctl" id="ctl"></div>
+    <div class="row tools" id="tools"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="ro"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Each 1 adds its place's weight. Signed, the top place counts negative.</p>
+
+<script>
+  // ================= sources =================
+  const SRC2 = 'https://ewhansen.host.dartmouth.edu/engs31book/section-bits-codes-numbers.html';
+  const SRC4 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-2/negative-binary-numbers';
+  const SRC5 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-1/systems-of-numeration/';
+  const FX = 0.5;      // a part fades in over this long
+  const PDUR = 0.6;    // the pointer takes this long to reach a new place
+  const LDUR = 0.9;    // the pattern list takes this long to double
+  const SUMF = 0.4;    // a new sum fades in over this long
+  const BITF = 0.35;   // a switch takes this long to change
+  const SGSTEP = 0.18; // signed: each wheel number changes this long after the one below it
+  const el = (id) => document.getElementById(id);
+  const HEXD = '0123456789ABCDEF';
+  const SUP = '⁰¹²³⁴⁵⁶⁷⁸';
+  const MINUS = '−';
+  const WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+
+  // ================= the rule: places, weights, hex and the signed reading =================
+  const bitsOf = (k, n) => { const b = []; for (let j = n - 1; j >= 0; j--) b.push((k >> j) & 1); return b; };
+  const pats = (n) => { const out = []; for (let k = 0; k < (1 << n); k++) out.push(bitsOf(k, n).join('')); return out; };
+  const idxOf = (b) => b.reduce((s, v) => s * 2 + v, 0);
+  const fromStr = (s) => s.replace(/\s/g, '').split('').map(Number);
+  const plain = (b) => b.join('');
+  // Place j counts from the left (j = 0 is the top place). Each place is worth twice the one on its right.
+  const weightOf = (j, n, signed) => { const w = Math.pow(2, n - 1 - j); return signed && j === 0 ? -w : w; };
+  const valueOf = (b, signed) => b.reduce((s, v, j) => s + (v ? weightOf(j, b.length, signed) : 0), 0);
+  // Groups of four from the right; a short group on the left reads as if topped up with 0s.
+  const groupsOf = (b) => { const out = []; for (let end = b.length; end > 0; end -= 4) out.unshift(b.slice(Math.max(0, end - 4), end)); return out; };
+  const hexOf = (b) => groupsOf(b).map((g) => HEXD[idxOf(g)]).join('');
+  const patText = (b) => groupsOf(b).map(plain).join(' ');
+  const pt = (b) => (b.length > 4 ? patText(b) : plain(b));
+  const flipOf = (b) => b.map((v) => 1 - v);
+  const plusOne = (b) => bitsOf((idxOf(b) + 1) % Math.pow(2, b.length), b.length);
+  const numText = (v) => (v < 0 ? MINUS + Math.abs(v) : String(v));
+  const wheelLabel = (k, n, signed) => (signed && k >= (1 << n) / 2 ? k - (1 << n) : k);
+  const mod = (x, N) => ((x % N) + N) % N;
+  const circ = (d, N) => mod(d + N / 2, N) - N / 2;
+  function sumText(b, signed) {
+    const terms = [];
+    b.forEach((v, j) => { if (v) terms.push(weightOf(j, b.length, signed)); });
+    if (!terms.length) return '0';
+    const tt = terms.map(numText).join(' + ');
+    return terms.length === 1 ? tt : tt + ' = ' + numText(valueOf(b, signed));
+  }
+  function rowGeom(n) {
+    const p = n <= 4 ? 54 : 38, g = n > 4 ? 12 : 0, G = Math.ceil(n / 4), w = Math.min(40, p - 8);
+    const total = n * p - (p - w) + (G - 1) * g, x0 = (340 - total) / 2, xs = [];
+    for (let j = 0; j < n; j++) xs.push(x0 + j * p + (G - 1 - Math.floor((n - 1 - j) / 4)) * g);
+    return { p, g, G, w, xs };
+  }
+
+  // ================= the pictures =================
+  const PIC = {
+    recall: { n: 5, b: '00000', card: true, noSum: true, noHex: true, ro: '', roAfter: 'p' },
+    grow: { n: 1, b: '0', list: true, noSum: true, noHex: true, ro: 'p' },
+    lamps: { n: 4, b: '0000', lamps: true, ro: 'p', veil: { pats: true } },
+    weights: { n: 4, b: '0000', ro: 'vhp' },
+    r1101: { n: 4, b: '1101', ro: 'vhp', veil: { sum: true, hex: true } },
+    all1: { n: 4, b: '0000', wheel: true, wheelIn: true, ro: 'vhp' },
+    big8: { n: 8, b: '00000000', wheel: true, ro: 'vhp', veil: { wl: true } },
+    hex: { n: 8, b: '00111111', wheel: true, strip: true, stripIn: true, hexIn: true, ro: 'vhp' },
+    hex3f: { n: 8, b: '00111111', wheel: true, strip: true, ro: 'vhp', veil: { bits: true, sum: true } },
+    sign: { n: 4, b: '1011', wheel: true, ro: 'vhp' },
+    s1110: { n: 4, b: '1110', signed: true, wheel: true, ro: 'vhp', veil: { sum: true, wl: true } },
+    neg: { n: 4, b: '0101', signed: true, wheel: true, hist: true, ro: 'vhp' },
+    neg8: { n: 8, b: '00000101', signed: true, wheel: true, hist: true, ro: 'vhp' },
+    w200: { n: 8, b: '00000000', wheel: true, ro: 'vhp' },
+    f6: { n: 8, b: '11110110', signed: true, wheel: true, ro: 'vhp', veil: { bits: true, sum: true } },
+  };
+
+  // ================= worlds: one screen's row, wheel and what happens over time =================
+  function sumKey(w) { return w.veil.sum || w.veil.bits ? '?' : sumText(w.b, w.signed); }
+  function world(d) {
+    const pic = d.pic;
+    const w = { pic, n: pic.n, b: fromStr(pic.b), prev: fromStr(pic.b), bitT: [], signed: !!pic.signed, sgFrom: !!pic.signed, sgT: -99,
+      t: 0, Q: [], fxEnd: -99, veil: Object.assign({}, pic.veil || {}), unT: {}, revB: [],
+      cardT: pic.card ? null : -99, wheelT: pic.wheelIn ? null : -99, stripT: pic.stripIn ? null : -99, hexT: pic.hexIn ? [null, null] : null,
+      hist: [], histT: [], listFrom: pic.n, listT: -99, run: null, pa: 0, pb: 0, pt0: -99, sumS: '', sumT: -99, acted: false };
+    w.pa = w.pb = idxOf(w.b);
+    w.sumS = sumKey(w);
+    return w;
+  }
+  function ptrPos(w) { const p = K.clamp((w.t - w.pt0) / PDUR, 0, 1); return p >= 1 ? w.pb : K.lerp(w.pa, w.pb, K.ease(p)); }
+  // After every change: the pointer sets off for the new place by the short way round, and a new sum fades in.
+  function track(w) {
+    const N = 1 << w.n, k = idxOf(w.b);
+    if (Math.round(mod(w.pb, N)) % N !== k) { const cur = ptrPos(w); w.pa = cur; w.pb = cur + circ(k - cur, N); w.pt0 = w.t; }
+    const s = sumKey(w);
+    if (s !== w.sumS) { w.sumS = s; w.sumT = w.t; }
+  }
+  function snapAll(w) {
+    w.pa = w.pb = idxOf(w.b); w.pt0 = -99;
+    w.prev = w.b.slice(); w.bitT = []; w.sgT = -99; w.sgFrom = w.signed; w.listT = -99; w.listFrom = w.n;
+    w.sumS = sumKey(w); w.sumT = -99; w.fxEnd = -99;
+    if (w.cardT != null) w.cardT = -99;
+    if (w.wheelT != null) w.wheelT = -99;
+    if (w.stripT != null) w.stripT = -99;
+    if (w.hexT) w.hexT = w.hexT.map((t) => (t == null ? null : -99));
+    Object.keys(w.unT).forEach((key) => { w.unT[key] = -99; });
+    w.revB = w.revB.map((t) => (t == null ? null : -99));
+    w.histT = w.histT.map(() => -99);
+  }
+  function settled(w) {
+    const N = 1 << w.n;
+    return w.t >= w.fxEnd && w.t - w.pt0 >= PDUR && w.t - w.sumT >= SUMF && w.t - w.listT >= LDUR &&
+      Math.round(mod(w.pb, N)) % N === idxOf(w.b) && w.sumS === sumKey(w);
+  }
+  const busy = (w) => w.Q.length > 0 || !settled(w);
+  function later(w, dt, fn, demo) { w.Q.push({ t: w.t + dt, fn, demo: !!demo }); w.Q.sort((p, q) => p.t - q.t); }
+  function advance(w, dt) { w.t += dt; let k = 0; while (w.Q.length && w.Q[0].t <= w.t + 1e-9 && k++ < 200) w.Q.shift().fn(w); }
+  function drain(w) { let k = 0; while (w.Q.length && k++ < 500) { const e = w.Q.shift(); w.t = Math.max(w.t, e.t); e.fn(w); } }
+  function queueScript(w, list) { (list || []).forEach((ev) => later(w, ev[0], ev[1], true)); }
+  const fx = (w, dur) => { w.fxEnd = Math.max(w.fxEnd, w.t + dur); };
+  function setBitW(w, j, v) { if (w.b[j] === v) return; w.prev[j] = w.b[j]; w.b[j] = v; w.bitT[j] = w.t; fx(w, BITF); }
+  function setNW(w, n) {
+    if (n === w.n) return;
+    const old = w.b, nb = [];
+    for (let j = 0; j < n; j++) { const src = old.length - n + j; nb.push(src >= 0 ? old[src] : 0); }
+    w.listFrom = w.n; w.listT = w.t; w.n = n; w.b = nb; w.prev = nb.slice(); w.bitT = []; w.hist = []; w.histT = []; w.revB = [];
+    w.pa = w.pb = idxOf(nb); w.pt0 = -99;
+    w.sumS = sumKey(w); w.sumT = w.t;
+    fx(w, LDUR);
+  }
+  function setSignedW(w, s) {
+    if (w.signed === s) return;
+    w.sgFrom = w.signed; w.signed = s; w.sgT = w.t; w.hist = []; w.histT = [];
+    fx(w, w.n <= 4 ? 0.4 + ((1 << w.n) / 2 - 1) * SGSTEP + 0.4 : 0.9);
+  }
+  function negFlipW(w) {
+    if (!w.hist.length) { w.hist = [w.b.slice()]; w.histT = [w.t]; }
+    w.b.forEach((v, j) => { w.prev[j] = v; w.bitT[j] = w.t; });
+    w.b = flipOf(w.b); w.hist.push(w.b.slice()); w.histT.push(w.t);
+    fx(w, FX);
+  }
+  function negAddW(w) {
+    const nb = plusOne(w.b);
+    nb.forEach((v, j) => { if (v !== w.b[j]) { w.prev[j] = w.b[j]; w.bitT[j] = w.t; } });
+    w.b = nb; w.hist.push(nb.slice()); w.histT.push(w.t);
+    fx(w, FX);
+  }
+  const bit = (j, v) => (w) => setBitW(w, j, v);
+  const setN = (n) => (w) => setNW(w, n);
+  const signOn = (w) => setSignedW(w, true);
+  const negFlip = (w) => negFlipW(w);
+  const negAdd = (w) => negAddW(w);
+  const cardOff = (w) => { w.cardT = w.t; fx(w, 0.7); };
+  const wheelOn = (w) => { w.wheelT = w.t; fx(w, 0.3 + (1 << w.n) * 0.05 + 0.5); };
+  const stripOn = (w) => { w.stripT = w.t; fx(w, 0.3 + 0.5); };
+  const hexOn = (gR) => (w) => { if (w.hexT) w.hexT[gR] = w.t; fx(w, FX); };
+  const unveil = (key) => (w) => { if (!w.veil[key]) return; w.veil[key] = false; w.unT[key] = w.t; fx(w, FX); };
+  const showBit = (j) => (w) => {
+    w.revB[j] = w.t; fx(w, BITF);
+    let k = 0; for (let q = 0; q < w.n; q++) if (w.revB[q] != null) k += 1;
+    if (k >= w.n && w.veil.bits) { w.veil.bits = false; w.unT.bits = w.t; }
+  };
+  const lampsTo = (k) => (w) => {
+    const nb = bitsOf(k, w.n);
+    nb.forEach((v, j) => { if (v !== w.b[j]) { w.prev[j] = w.b[j]; w.bitT[j] = w.t; } });
+    w.b = nb; w.run = k + 1; fx(w, 0.15);
+  };
+  const revealBits = (t0, n) => { const out = []; for (let j = 0; j < n; j++) out.push([t0 + 0.12 * j, showBit(j)]); return out; };
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const STEPS = [
+    { kind: 'typed', name: 'Recall: a power of 2', pic: PIC.recall, ans: 'pow', answer: 32, decimals: 0, unit: '', want: '32', right: 'Still there.',
+      slips: [{ value: 10, hint: 'That is 2 × 5. A power multiplies 2 by itself, 5 times over.' }, { value: 25, hint: 'That is 5 × 5. Here the 2 is the number multiplied by itself.' }],
+      task: 'What is 2⁵?', hint: 'Multiply 2 by itself, five times over.',
+      after: [[0.2, cardOff]],
+      why: '2⁵ = 2 × 2 × 2 × 2 × 2 = 32. Each × 2 is one more switch, as the next screens show.' },
+    { show: true, name: 'More bits', pic: PIC.grow, dur: 3.6,
+      script: [[0.9, setN(2)], [2.3, setN(3)]],
+      text: 'One switch, 1 or 0, is one *bit*. Each bit you add doubles the patterns. Every old pattern comes back twice, once with the new bit at 0 and once at 1.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Four lamps', pic: PIC.lamps, ans: 'lamps', answer: 16, decimals: 0, unit: 'patterns', want: '16 patterns',
+      slips: [{ value: 8, hint: 'That is 4 × 2. Each lamp doubles the count, so it is 2 × 2 × 2 × 2.' }, { value: 15, hint: 'That leaves out all four off. That is a pattern too.' }],
+      task: 'Four lamps sit in a row, each on or off. How many different patterns can they show?', hint: 'Each lamp doubles the count. One lamp shows 2.',
+      after: [[0.2, unveil('pats')]].concat(pats(4).map((p, k) => [0.25 + 0.14 * k, lampsTo(k)])),
+      why: 'Three lamps give 8 patterns. The fourth doubles them. So four lamps give 2⁴ = 16. A row of n bits gives 2ⁿ patterns.' },
+    { show: true, name: 'Place weights', pic: PIC.weights, dur: 3.4,
+      script: [[0.6, bit(0, 1)], [1.5, bit(2, 1)], [2.4, bit(3, 1)]],
+      text: 'Each place is worth twice the place on its right. So the *weights* run 1, 2, 4, 8 from the right. A 1 adds its place\'s weight. A 0 adds nothing. So 1011 is 8 + 2 + 1 = 11.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Read 1101', pic: PIC.r1101, ans: 'r1101', answer: 13, decimals: 0, unit: '', want: '13',
+      slips: [{ value: 11, hint: 'That reads the row from the right. The left place is worth 8.' }, { value: 3, hint: 'That counts the 1s. Each 1 is worth its place\'s weight.' }],
+      task: 'The row reads 1101. What whole number is that?', hint: 'Add the weights above the 1s.',
+      after: [[0.2, unveil('sum')], [0.2, unveil('hex')]],
+      why: '8 + 4 + 0 + 1 = 13. The 0 in the twos place adds nothing.' },
+    { show: true, name: 'Every bit at 1', pic: PIC.all1, dur: 4.2,
+      script: [[0.4, bit(3, 1)], [0.9, bit(2, 1)], [1.4, bit(1, 1)], [1.9, bit(0, 1)], [2.4, wheelOn]],
+      text: 'With every bit at 1, 1111 is 8 + 4 + 2 + 1 = 15. Counting 0000 as well, four bits make 16 numbers, 0 to 15. So n bits count from 0 to 2ⁿ − 1.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Largest in 8 bits', pic: PIC.big8, ans: 'max8', answer: 255, decimals: 0, unit: '', want: '255',
+      slips: [{ value: 256, hint: 'That counts the patterns. One of them is 0, so the largest is one less.' }, { value: 128, hint: 'That is the top weight alone. With every bit at 1, the lower weights add on too.' }],
+      task: 'What is the largest whole number 8 bits can hold?', hint: 'Set every bit to 1 and add the weights.',
+      after: [7, 6, 5, 4, 3, 2, 1, 0].map((j, m) => [0.25 + 0.18 * m, bit(j, 1)]).concat([[1.7, unveil('wl')]]),
+      why: '8 bits give 2⁸ = 256 patterns, from 0 to 255. So the largest is 2⁸ − 1 = 255, which is 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1.' },
+    { show: true, name: 'Hex digits', pic: PIC.hex, dur: 3.4,
+      script: [[0.6, stripOn], [1.6, hexOn(0)], [2.5, hexOn(1)]],
+      text: 'Long rows are hard to read. So the bits are grouped in fours from the right. Four bits make 16 patterns, so each group is one *hex digit*. The digits run 0 to 9, then A to F for 10 to 15. So 0011 1111 is written 3F.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Hex 3F', pic: PIC.hex3f, ans: 'h3f', answer: 63, decimals: 0, unit: '', want: '63',
+      slips: [{ value: 18, hint: 'That adds 3 and 15. The 3 sits in the left group, whose weights are 16 times bigger.' }, { value: 315, hint: 'That writes 3 then 15. F is one digit worth 15. The 3 is worth 3 × 16.' }],
+      task: 'What whole number is hex 3F?', hint: 'Write each digit as four bits, then add the weights.',
+      after: revealBits(0.2, 8).concat([[1.4, unveil('sum')]]),
+      why: '3F is 0011 1111, which is 32 + 16 + 8 + 4 + 2 + 1 = 63. The left group\'s weights are 16 times the right group\'s. So 3 × 16 + 15 = 63 as well.' },
+    { show: true, name: 'Signed', pic: PIC.sign, dur: 3.4,
+      script: [[0.9, signOn]],
+      text: '*Signed*, the top place is worth −8 instead of 8. So 1011 is now −8 + 2 + 1 = −5. The patterns stay put on the wheel. But four bits now run from −8 to +7.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Signed 1110', pic: PIC.s1110, ans: 's1110', answer: -2, decimals: 0, unit: '', want: '−2',
+      slips: [{ value: 14, hint: 'That is the unsigned reading. Signed, the top place is worth −8.' }, { value: -6, hint: 'That treats the top bit as a minus sign on 110. The top bit is a weight of −8. Add 4 and 2 to −8.' }],
+      task: 'Signed, what number is 1110?', hint: 'Add the weights of the 1s, with the top weight at −8.',
+      after: [[0.2, unveil('sum')], [0.2, unveil('wl')]],
+      why: '−8 + 4 + 2 = −2. On the wheel, 1110 sits two steps left of 0000.' },
+    { show: true, name: 'Negate', pic: PIC.neg, dur: 3.4,
+      script: [[0.8, negFlip], [2.3, negAdd]],
+      text: '*Negate* flips every bit, then adds one. A pattern and its flip add to 1111, which is −1. So the flip of 5 is −1 − 5 = −6. Adding one lands on −5, the same distance the other side of 0.',
+      still: () => setStill() },
+    { kind: 'typed', name: '−5 in 8 bits', pic: PIC.neg8, ans: 'neg5', answer: 11111011, decimals: 0, unit: '', want: '11111011', bits: true,
+      slips: [{ value: 10000101, hint: 'That puts a minus sign on 5. Flip every bit of 00000101, then add one.' }, { value: 11111010, hint: 'That is the flip alone, which is −6. Add one.' }],
+      task: 'In 8 signed bits, 5 is 00000101. What is the pattern for −5?', hint: 'Flip every bit of 00000101, then add one.',
+      after: [[0.4, negFlip], [1.6, negAdd]],
+      why: 'Flipping gives 11111010, which is −6. Adding one gives 11111011. Check it by weights: −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5.' },
+    { kind: 'typed', name: '200 in 8 bits', pic: PIC.w200, ans: 'b200', answer: 11001000, decimals: 0, unit: '', want: '11001000', bits: true,
+      slips: [{ value: 10011, hint: 'That is 00010011, the bits written backwards. The 128 place goes on the left.' }, { value: 11000100, hint: 'That is 128 + 64 + 4 = 196. After 128 and 64, it is 8 that makes up 200.' }],
+      task: 'Write 200 as 8 bits.', hint: 'Take the largest weight that fits, then the next.',
+      after: [[0.3, bit(0, 1)], [0.9, bit(1, 1)], [1.5, bit(4, 1)]],
+      why: 'Take the largest weight that fits, then the next. 200 − 128 = 72, 72 − 64 = 8, and 8 − 8 = 0. So the 128, 64 and 8 places are 1, which gives 11001000.' },
+    { kind: 'typed', name: 'Hex F6, signed', pic: PIC.f6, ans: 'f6', answer: -10, decimals: 0, unit: '', want: '−10',
+      slips: [{ value: 246, hint: 'That is the unsigned reading. Signed, the top place is worth −128.' }, { value: -118, hint: 'That treats the top bit as a minus sign. The top bit is a weight of −128. The other weights add to it.' }],
+      task: 'Read hex F6 as 8 signed bits. What number is it?', hint: 'Write F6 as eight bits. Then add the weights, with the top one at −128.',
+      after: revealBits(0.2, 8).concat([[1.4, unveil('sum')]]),
+      why: 'F6 is 1111 0110. That is −128 + 64 + 32 + 16 + 4 + 2 = −10. Read unsigned, the same bits are 246.' },
+  ];
+  STEPS.forEach((d) => { if (d.show && !d.read) d.read = d.text.replace(/\*/g, ''); });
+  const FINISH = 'A row of bits is a number. Each place has a weight, twice the place on its right, and the row is worth the sum of the weights of its 1s. n bits make 2ⁿ patterns, so they count from 0 to 2ⁿ − 1. Hex writes each group of four bits as one digit, 0 to 9 then A to F. Signed, the top place counts negative, so four bits run from −8 to +7. To negate, flip every bit, then add one. Next: adding with gates.';
+
+  // ================= state =================
+  const blank = () => ({ res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false;
+  const pushed = { bits: null, signed: null };
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = String(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const canPlay = () => { const i = at(); return !finished && !held && (STEPS[i].show || solved(S[i])); };
+  const tapsLive = () => canPlay() && !(W.pic.card && W.cardT == null);
+  const bitsLive = () => canPlay() && !W.pic.lamps;
+  const signLive = () => canPlay() && at() >= 9 && !W.pic.lamps;
+  const negLive = () => signLive() && W.signed && at() >= 11;
+  const bitsCtl = K.control({ id: 'bits', label: 'Bits in the row', min: 1, max: 8, step: 1, value: 1, fmt: (v) => v + (v === 1 ? ' bit' : ' bits'), into: '#ctl' });
+  const signCtl = K.toggle({ id: 'signed', label: 'Signed', hint: 'The top place counts negative', value: false, into: '#ctl' });
+  const negBtn = K.button({ label: 'Negate', secondary: true, into: '#tools', press: () => {
+    if (!negLive()) return;
+    userAct();
+    let k = 0; while (W.Q.length && k++ < 50) W.Q.shift().fn(W);
+    W.hist = []; W.histT = [];
+    negFlipW(W); later(W, 1.2, negAdd);
+    kick();
+  } });
+  const RO = {
+    v: K.readout({ id: 'val', label: 'Value', into: '#ro' }),
+    h: K.readout({ id: 'hex', label: 'Hex', into: '#ro' }),
+    p: K.readout({ id: 'pats', label: 'Patterns', into: '#ro' }),
+  };
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  const ANS = {};
+  // A row of bits typed with a gap, as in 1111 1011, is read without the gap.
+  function tidy(d) {
+    if (!d.bits) return;
+    const a = ANS[d.ans], v = a.input.value;
+    if (/^\s*[01][01\s]*$/.test(v) && /\s/.test(v.trim())) a.set(v.replace(/\s+/g, ''));
+  }
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onEnter: () => { tidy(d); a.check(); },
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); a.input.value = d.bits ? d.want : String(d.answer); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    tidy(d); ANS[d.ans].check();
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !solved(st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs the clock, the switches, the sum and the wheel =================
+  const anim = K.anim({ button: false, label: 'The bit row', step: (dt) => {
+    if (finished) return false;
+    const h = Math.min(dt, 0.1);
+    advance(W, h);
+    track(W);
+    render(at());
+    return busy(W);
+  } });
+  function kick() {
+    if (quiet()) { drain(W); snapAll(W); K.refresh(); return; }
+    track(W);
+    K.refresh();
+    if (busy(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move finishes a demonstration at once, then takes over from its end.
+  function userAct() {
+    held = false; W.acted = true;
+    const rest = W.Q.filter((e) => e.demo);
+    W.Q = W.Q.filter((e) => !e.demo);
+    rest.forEach((e) => e.fn(W));
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (solved(S[i])) { queueScript(W, d.after); drain(W); snapAll(W); }
+  }
+  // A solved puzzle uncovers what was hidden and plays what happens.
+  function playAfter(i) {
+    const d = STEPS[i];
+    anim.pause();
+    W = world(d); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.script); drain(W); snapAll(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing helpers =================
+  const svg = el('scene'), art = el('art'), ui = el('ui');
+  let G = art;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  function S_(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; G.appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls || 'lb', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const fa = (t0, dur) => (t0 == null ? 0 : K.ease(K.clamp((W.t - t0) / (dur || FX), 0, 1)));
+  function inG(alpha, fn) { if (!(alpha > 0.001)) return; const keep = G; G = S_('g', alpha < 0.99 ? { opacity: r2(alpha) } : {}); fn(); G = keep; }
+  function textW(n, s) { let v = 0; try { v = n.getComputedTextLength(); } catch (e) { v = 0; } return v > 0 ? v : s.length * 8.2; }
+  const bitVeiled = (j) => !!W.veil.bits && W.revB[j] == null;
+  const hexAlpha = (gR) => (!W.hexT ? 1 : W.hexT[gR] == null ? 0 : fa(W.hexT[gR]));
+  const histRoom = () => !!W.pic.hist || (W.signed && at() >= 11);
+
+  // ================= the parts of the picture =================
+  function face(x, y, sw, v) {
+    S_('rect', { class: 'sw' + (v ? ' on' : ''), x: r1(x), y: r1(y), width: r1(sw), height: 40, rx: 6 });
+    tx(x + sw / 2, y + 26, String(v), v ? 'dg on' : 'dg');
+  }
+  function veilFace(x, y, sw) {
+    S_('rect', { class: 'sw veil', x: r1(x), y: r1(y), width: r1(sw), height: 40, rx: 6 });
+    tx(x + sw / 2, y + 26, '?', 'dgq');
+  }
+  function lampFace(cx, cy, v) {
+    S_('circle', { class: v ? 'glow' : 'lamp', cx: r1(cx), cy: r1(cy), r: 17 });
+    if (!v) { ln('lampx', cx - 8, cy - 8, cx + 8, cy + 8); ln('lampx', cx - 8, cy + 8, cx + 8, cy - 8); }
+  }
+  function drawSwitch(x, y, sw, j) {
+    const w = W, v = w.b[j], c = w.bitT[j] != null ? fa(w.bitT[j], w.pic.lamps ? 0.12 : BITF) : 1;
+    if (w.pic.lamps) {
+      if (c < 1) inG(1 - c, () => lampFace(x + sw / 2, y + 20, w.prev[j]));
+      inG(c, () => lampFace(x + sw / 2, y + 20, v));
+      return;
+    }
+    if (bitVeiled(j)) { veilFace(x, y, sw); return; }
+    const a = w.revB[j] != null ? fa(w.revB[j], BITF) : 1;
+    if (a < 1) inG(1 - a, () => veilFace(x, y, sw));
+    inG(a, () => {
+      if (c < 1) inG(1 - c, () => face(x, y, sw, w.prev[j]));
+      inG(c, () => face(x, y, sw, v));
+    });
+  }
+  function drawCard(ox, top, a) {
+    inG(a, () => {
+      S_('rect', { class: 'card', x: ox + 30, y: top - 2, width: 280, height: 66, rx: 10 });
+      tx(ox + 46, top + 17, 'RECALL', 'tg', 'start');
+      tx(ox + 170, top + 48, '2' + SUP[W.n] + ' = ?', 'big');
+    });
+  }
+  function drawHex(ox, y, gm) {
+    const w = W, gs = groupsOf(w.b);
+    let j0 = 0;
+    gs.forEach((g, gi) => {
+      const gR = gm.G - 1 - gi, j1 = j0 + g.length - 1;
+      const x1 = ox + gm.xs[j0], x2 = ox + gm.xs[j1] + gm.w, mx = (x1 + x2) / 2, dig = HEXD[idxOf(g)];
+      inG(hexAlpha(gR), () => {
+        S_('path', { class: 'brk', d: 'M' + r1(x1) + ' ' + y + 'V' + (y + 5) + 'H' + r1(x2) + 'V' + y });
+        if (w.veil.hex) tx(mx, y + 23, '?', 'hx');
+        else {
+          const u = w.unT.hex != null ? fa(w.unT.hex) : 1;
+          if (u < 1) inG(1 - u, () => tx(mx, y + 23, '?', 'hx'));
+          inG(u, () => tx(mx, y + 23, dig, 'hx'));
+        }
+      });
+      j0 = j1 + 1;
+    });
+  }
+  function drawSum(cx, y) {
+    const w = W, s = w.sumS, a = w.sumT > -50 ? 0.15 + 0.85 * fa(w.sumT, SUMF) : 1;
+    inG(a, () => {
+      const t = S_('text', { class: 'sum', x: r1(cx), y: y + 19, 'text-anchor': 'middle' });
+      const cut = s.lastIndexOf(' = ');
+      if (cut > 0) {
+        t.appendChild(document.createTextNode(s.slice(0, cut + 3)));
+        const v = K.svg('tspan', { class: 'sumv' }); v.textContent = s.slice(cut + 3); t.appendChild(v);
+      } else t.textContent = s;
+      const wd = textW(t, s);
+      if (wd > 324) t.style.fontSize = Math.max(12, 16 * 324 / wd).toFixed(1) + 'px';
+    });
+  }
+  // Every pattern of the row, in two lines: the old patterns once with the new bit at 0, once at 1.
+  function listPos(n, line, i, cx, y) {
+    const m = 1 << (n - 1), fs = n <= 3 ? 14 : 13, iw = n * fs * 0.62 + (n <= 3 ? 14 : 8);
+    return [cx + (i - (m - 1) / 2) * iw, y + 20 + line * 28];
+  }
+  function drawList(cx, y) {
+    const w = W, n = w.n;
+    if (n > 4) { tx(cx, y + 34, (1 << n) + ' patterns: too many to list here', 'mut'); return; }
+    const fs = n <= 3 ? 14 : 13, grow = w.listFrom === n - 1 && n >= 2, p = w.listT > -50 ? fa(w.listT, LDUR) : 1;
+    const old = n >= 2 ? pats(n - 1) : [''];
+    [0, 1].forEach((line) => old.forEach((o, i) => {
+      let [x, yy] = listPos(n, line, i, cx, y), a = 1, la = 1;
+      if (p < 1) {
+        if (grow) {
+          const mo = 1 << (n - 2), from = listPos(n - 1, i < mo ? 0 : 1, i % mo, cx, y);
+          if (line === 0) { x = K.lerp(from[0], x, p); yy = K.lerp(from[1], yy, p); la = p; }
+          else { const top = listPos(n, 0, i, cx, y); x = top[0]; yy = K.lerp(top[1], yy, p); a = p; }
+        } else a = p;
+      }
+      inG(a, () => {
+        const t = S_('text', { class: 'lst', x: r1(x), y: r1(yy), 'text-anchor': 'middle', style: 'font-size:' + fs + 'px' });
+        const lead = K.svg('tspan', { class: 'lead1' }); lead.textContent = String(line);
+        if (la < 0.99) lead.setAttribute('fill-opacity', r2(la));
+        t.appendChild(lead);
+        if (o) t.appendChild(document.createTextNode(o));
+      });
+    }));
+  }
+  function drawStrip(ox, y) {
+    const w = W, gs = groupsOf(w.b), hl = {};
+    gs.forEach((g, gi) => { const k = idxOf(g), a = hexAlpha(gs.length - 1 - gi); hl[k] = Math.max(hl[k] || 0, a); });
+    const ra = (r) => (w.stripT == null ? 0 : fa(w.stripT + r * 0.3, 0.5));
+    inG(ra(0), () => tx(ox + 170, y + 13, 'Hex digits', 'tg'));
+    for (let k = 0; k < 16; k++) {
+      const r = k >> 3, c = k & 7, x = ox + 30 + c * 40, ty = y + 22 + r * 50, on = (hl[k] || 0) > 0.5;
+      inG(ra(r), () => {
+        if (hl[k]) inG(hl[k], () => S_('rect', { class: 'ent', x: r1(x - 18), y: ty, width: 36, height: r ? 52 : 40, rx: 6 }));
+        tx(x, ty + 17, HEXD[k], 'hd');
+        tx(x, ty + 33, plain(bitsOf(k, 4)), on ? 'pat on' : 'pat');
+        if (k >= 10) tx(x, ty + 47, String(k), on ? 'pat on' : 'pat');
+      });
+    }
+    return 128;
+  }
+  // The two moves of Negate, above the row: the start, its flip, and the flip plus one.
+  function drawHist(cx, y) {
+    const w = W, h = w.hist, n = w.n;
+    if (!h.length) return;
+    const pw = n <= 4 ? n * 8.6 + 6 : (n + 1) * 8, aw = 44, total = 3 * pw + 2 * aw;
+    let x = cx - total / 2;
+    for (let q = 0; q < 3 && q < h.length; q++) {
+      const ax = x;
+      inG(fa(w.histT[q], FX), () => {
+        if (q > 0) {
+          ln('arr', ax + 5, y + 18, ax + aw - 10, y + 18);
+          S_('path', { class: 'arrh', d: 'M' + r1(ax + aw - 4) + ' ' + (y + 18) + 'L' + r1(ax + aw - 11) + ' ' + (y + 14) + 'L' + r1(ax + aw - 11) + ' ' + (y + 22) + 'Z' });
+          tx(ax + aw / 2, y + 9, q === 1 ? 'flip' : '+ 1', 'tgs');
+        }
+        const px = ax + (q > 0 ? aw : 0);
+        tx(px + pw / 2, y + 23, patText(h[q]), q === h.length - 1 ? 'hp on' : 'hp');
+      });
+      x += (q > 0 ? aw : 0) + pw;
+    }
+  }
+  function drawRow(ox, y0, hit) {
+    const w = W, pic = w.pic, n = w.n, N = 1 << n, gm = rowGeom(n), sw = gm.w, cx = ox + 170;
+    let y = y0;
+    if (histRoom()) { drawHist(cx, y); y += 30; }
+    const top = y, sy = pic.lamps ? top : top + 20;
+    const rowA = pic.card ? (w.cardT == null ? 0 : fa(w.cardT, 0.6)) : 1;
+    inG(rowA, () => {
+      if (!pic.lamps) {
+        const sa = w.sgT > -50 ? fa(w.sgT, 0.5) : 1;
+        for (let j = 0; j < n; j++) {
+          const x = ox + gm.xs[j] + sw / 2, cls = w.b[j] === 1 && !bitVeiled(j) ? 'wt on' : 'wt';
+          if (j === 0 && sa < 1) {
+            inG(1 - sa, () => tx(x, top + 13, numText(weightOf(0, n, w.sgFrom)), cls));
+            inG(sa, () => tx(x, top + 13, numText(weightOf(0, n, w.signed)), cls));
+          } else tx(x, top + 13, numText(weightOf(j, n, w.signed)), cls);
+        }
+      }
+      for (let j = 0; j < n; j++) drawSwitch(ox + gm.xs[j], sy, sw, j);
+    });
+    if (pic.card && rowA < 1) drawCard(ox, top, 1 - rowA);
+    for (let j = 0; j < n; j++) hit.push({ j, x: ox + gm.xs[j] - (gm.p - sw) / 2 + 1, y: top - 2, w: gm.p - 2, h: sy + 42 - top + 2 });
+    y = sy + 44;
+    if (!pic.lamps && !pic.noHex) { drawHex(ox, y, gm); y += 30; }
+    if (!pic.lamps && !pic.noSum) { drawSum(cx, y); y += 30; }
+    if (pic.lamps) { if (w.run != null) tx(cx, y + 18, 'Pattern ' + w.run + ' of ' + N, 'ctr'); y += 28; }
+    if (pic.list) { drawList(cx, y); y += 62; }
+    if (pic.strip) { y += 4; y += drawStrip(ox, y); }
+    return y;
+  }
+  // The wheel: every pattern round a circle, 0 at the top, each next pattern one step clockwise.
+  function drawWheel(cx, cy) {
+    const w = W, n = w.n, N = 1 << n, small = n <= 4;
+    const P = (k, r) => { const a = 2 * Math.PI * k / N; return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; };
+    const inA = w.wheelT == null ? 0 : fa(w.wheelT, 0.5);
+    const lA = (k) => (w.wheelT == null ? 0 : fa(w.wheelT + 0.2 + k * 0.05, 0.4));
+    const hubA = w.wheelT == null ? 0 : fa(w.wheelT + 0.3 + N * 0.05, 0.5);
+    const wl = w.veil.wl ? 0 : w.unT.wl != null ? fa(w.unT.wl) : 1;
+    const ptrA = hubA * (w.veil.bits ? 0 : w.unT.bits != null ? fa(w.unT.bits) : 1);
+    inG(inA, () => {
+      S_('circle', { class: 'ring', cx: r1(cx), cy: r1(cy), r: 48 });
+      if (small) for (let k = 0; k < N; k++) { const q = P(k, 48); S_('circle', { class: 'dot', cx: r1(q[0]), cy: r1(q[1]), r: 2.6 }); }
+      else {
+        let d = '';
+        for (let k = 0; k < N; k++) { const a = P(k, 50), b = P(k, 57); d += 'M' + r1(a[0]) + ' ' + r1(a[1]) + 'L' + r1(b[0]) + ' ' + r1(b[1]); }
+        S_('path', { class: 'tick' + (n >= 7 ? ' fine' : ''), d });
+      }
+    });
+    if (small) {
+      const cur = idxOf(w.b), near = 1 - Math.min(1, Math.abs(circ(ptrPos(w) - cur, N)) * 3);
+      for (let k = 0; k < N; k++) {
+        inG(lA(k), () => {
+          const q = P(k, 94), m = P(k, 66);
+          tx(q[0], q[1] + 4, bitsOf(k, n).join(''), 'pat');
+          inG(wl, () => {
+            const isCur = k === cur && ptrA > 0.5;
+            if (isCur) inG(near, () => S_('circle', { class: 'cur', cx: r1(m[0]), cy: r1(m[1]), r: 12 }));
+            const sa = k >= N / 2 && w.sgT > -50 ? fa(w.sgT + 0.4 + (k - N / 2) * SGSTEP, 0.4) : 1;
+            const cls = 'num' + (isCur && near > 0.5 ? ' on' : '');
+            if (sa < 1) inG(1 - sa, () => tx(m[0], m[1] + 5, numText(wheelLabel(k, n, w.sgFrom)), cls));
+            inG(sa, () => tx(m[0], m[1] + 5, numText(wheelLabel(k, n, w.signed)), cls));
+          });
+        });
+      }
+    } else {
+      // Only 0, the largest and, signed, the most negative are labelled.
+      const labs = (s) => (s ? [[N / 2 - 1, 'b', 1], [N / 2, 'b', -1]] : [[N - 1, 't', -1]]);
+      const put = (q, s) => {
+        const v = wheelLabel(q[0], n, s), x = cx + q[2] * 5, y = q[1] === 't' ? cy - 62 : cy + 72;
+        tx(x, y, numText(v), 'num', q[2] > 0 ? 'start' : 'end');
+      };
+      const sa = w.sgT > -50 ? fa(w.sgT + 0.3, 0.5) : 1;
+      inG(wl * lA(0), () => {
+        tx(cx + 5, cy - 62, '0', 'num', 'start');
+        if (sa < 1) inG(1 - sa, () => labs(w.sgFrom).forEach((q) => put(q, w.sgFrom)));
+        inG(sa, () => labs(w.signed).forEach((q) => put(q, w.signed)));
+      });
+    }
+    inG(ptrA, () => {
+      const a = 2 * Math.PI * ptrPos(w) / N, sx = Math.sin(a), sy = -Math.cos(a);
+      const R = (r) => [cx + r * sx, cy + r * sy];
+      const p1 = R(25), p2 = R(37), tip = R(45);
+      ln('ptr', p1[0], p1[1], p2[0], p2[1]);
+      S_('path', { class: 'ptrh', d: 'M' + r1(tip[0]) + ' ' + r1(tip[1]) + 'L' + r1(p2[0] - 5.5 * sy) + ' ' + r1(p2[1] + 5.5 * sx) + 'L' + r1(p2[0] + 5.5 * sy) + ' ' + r1(p2[1] - 5.5 * sx) + 'Z' });
+    });
+    inG(hubA, () => {
+      S_('circle', { class: 'hub', cx: r1(cx), cy: r1(cy), r: 23 });
+      if (w.veil.bits) tx(cx, cy + 5, '?', 'ctr');
+      else if (small) tx(cx, cy + 5, plain(w.b), 'ctr');
+      else { const g = groupsOf(w.b); tx(cx, cy - 2, plain(g[0]), 'ctr2'); tx(cx, cy + 13, plain(g[1]), 'ctr2'); }
+    });
+  }
+
+  // ================= what is on screen, in words =================
+  const andList = (xs) => (xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const bitsW = (k) => k + (k === 1 ? ' bit' : ' bits');
+  function rowSay() {
+    const w = W, n = w.n, N = 1 << n, b = w.b, s = w.signed, v = valueOf(b, s), P = pt(b), ones = [];
+    b.forEach((x, j) => { if (x) ones.push(weightOf(j, n, s)); });
+    if (!ones.length) return 'Every switch is at 0, so the row is worth 0' + (s ? ', signed or not.' : '.');
+    if (s && b[0]) {
+      const rest = ones.slice(1).reduce((a, c) => a + c, 0), top = numText(ones[0]);
+      if (ones.length === 1) return 'Only the top place is 1, so ' + P + ' is the most negative number, ' + numText(v) + '.';
+      if (ones.length === n) return 'The top 1 is worth ' + top + ' and the other places add ' + rest + ', so ' + P + ' is ' + numText(v) + ', just left of 0.';
+      return 'The top 1 is worth ' + top + ' and the other 1s add ' + rest + ', so ' + P + ' is ' + numText(v) + '.';
+    }
+    if (s) return 'The top place is 0, so ' + P + ' is worth ' + v + ', signed or not.';
+    if (ones.length === n) return 'Every switch is at 1, so ' + P + ' is the largest number, ' + v + ', one less than its ' + N + ' patterns.';
+    if (ones.length === 1) return 'The only 1 sits in the place worth ' + ones[0] + ', so ' + P + ' is worth ' + v + '.';
+    return 'The 1s sit in the places worth ' + andList(ones.map(String)) + ', so ' + P + ' is worth ' + v + '.';
+  }
+  function sayNow() {
+    const w = W, pic = w.pic, n = w.n, N = 1 << n;
+    if (pic.card) return n === 1 ? 'One switch makes 2 patterns, 0 and 1.' : cap(WORD[n]) + ' switches make ' + Array(n).fill('2').join(' × ') + ' = ' + N + ' patterns.';
+    if (pic.lamps) return 'Four lamps can show ' + N + ' patterns, from all off to all on. Each lamp doubles the count.';
+    if (pic.list) {
+      if (n === 1) return 'One bit makes 2 patterns, 0 and 1.';
+      if (n <= 4) return bitsW(n) + ' make ' + N + ' patterns: the ' + N / 2 + ' patterns of ' + bitsW(n - 1) + ', once with the new bit at 0 and once at 1.';
+      return bitsW(n) + ' make ' + N + ' patterns, twice the ' + N / 2 + ' of ' + bitsW(n - 1) + '.';
+    }
+    if (w.hist.length >= 2) {
+      const h = w.hist, v0 = valueOf(h[0], true), v1 = valueOf(h[1], true), P0 = pt(h[0]), P1 = pt(h[1]);
+      if (h.length === 2) return 'Flipping every bit turns ' + P0 + ' into ' + P1 + ', which is ' + numText(v1) + '. A pattern and its flip always add to −1.';
+      const P2 = pt(h[2]), v2 = valueOf(h[2], true);
+      if (v0 === 0) return 'Flipping ' + P0 + ' gives ' + P1 + ', which is −1. Adding one wraps round to ' + P2 + ', so 0 lands on itself.';
+      if (v2 === v0) return 'Flipping ' + P0 + ' gives ' + P1 + ', which is ' + numText(v1) + '. Adding one lands back on ' + numText(v0) + ', because ' + bitsW(n) + ' only reach +' + (N / 2 - 1) + '.';
+      return 'Flipping ' + P0 + ' gives ' + P1 + ', which is ' + numText(v1) + '. Adding one gives ' + P2 + ', which is ' + numText(v2) + ', as far from 0 as ' + numText(v0) + '.';
+    }
+    if (pic.strip) {
+      const gs = groupsOf(w.b).map((g) => { const p4 = g.slice(); while (p4.length < 4) p4.unshift(0); return plain(p4) + ' is ' + HEXD[idxOf(g)]; });
+      return (gs.length === 1 ? 'One group of four is one hex digit: ' : 'Each group of four is one hex digit: ') + andList(gs) + '.';
+    }
+    return rowSay();
+  }
+  function ariaNow() {
+    const w = W, pic = w.pic, b = w.b, N = 1 << w.n;
+    if (pic.card && w.cardT == null) return 'A card marked Recall covers the bit row.';
+    if (pic.lamps) return 'Four lamps in a row: ' + b.map((x) => (x ? 'on' : 'off')).join(', ') + '.';
+    let s = w.veil.bits ? 'A row of ' + bitsW(w.n) + ', hidden, with hex ' + hexOf(b) + ' under it.'
+      : 'A row of ' + bitsW(w.n) + ' reading ' + pt(b) + (w.veil.sum ? ', its value hidden.' : ', worth ' + sumText(b, w.signed) + '.');
+    if (pic.wheel && w.wheelT != null) s += ' A wheel holds all ' + N + ' patterns' + (w.veil.bits ? '.' : ', with the pointer on ' + pt(b) + '.');
+    return s;
+  }
+
+  // ================= tap targets on the switches =================
+  let hitSig = '';
+  function tapBit(ev, j) {
+    ev.preventDefault();
+    if (!tapsLive() || j >= W.n) return;
+    userAct();
+    setBitW(W, j, 1 - W.b[j]);
+    W.hist = []; W.histT = []; W.run = null;
+    kick();
+  }
+  function hits(list) {
+    const live = tapsLive();
+    const sig = live ? list.map((h) => [h.j, r1(h.x), r1(h.y), r1(h.w), r1(h.h)].join(',')).join(';') + '|' + W.signed + '|' + !!W.pic.lamps : '';
+    if (sig === hitSig) return;
+    hitSig = sig; ui.textContent = '';
+    if (!live) return;
+    list.forEach((h) => {
+      const name = W.pic.lamps ? 'Switch lamp ' + (h.j + 1) + ' on or off' : 'Flip the bit worth ' + numText(weightOf(h.j, W.n, W.signed));
+      const r = K.svg('rect', { class: 'hit', x: r1(h.x), y: r1(h.y), width: r1(h.w), height: r1(h.h), role: 'button', tabindex: '0', 'aria-label': name });
+      r.addEventListener('pointerdown', (ev) => tapBit(ev, h.j));
+      r.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') tapBit(ev, h.j); });
+      ui.appendChild(r);
+    });
+  }
+
+  // ================= one paint =================
+  function paint() {
+    const w = W, pic = w.pic, hit = [];
+    const wide = !!pic.wheel && el('pz').clientWidth >= 620, showWheel = !!pic.wheel && (wide || !pic.strip), VW = wide ? 600 : 340;
+    art.textContent = ''; G = art;
+    const rowG = S_('g', {});
+    G = rowG;
+    const y = drawRow(0, 4, hit);
+    G = art;
+    let H = y;
+    if (showWheel) {
+      if (wide) {
+        const WH = 216, rh = y - 4;
+        if (rh < WH) { const dy = (WH - rh) / 2; rowG.setAttribute('transform', 'translate(0 ' + r1(dy) + ')'); hit.forEach((h) => { h.y += dy; }); }
+        drawWheel(470, 4 + Math.max(WH, rh) / 2);
+        H = 4 + Math.max(WH, rh);
+      } else { drawWheel(170, y + 108); H = y + 216; }
+    }
+    svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + Math.round(H + 6));
+    svg.classList.toggle('wide', wide);
+    svg.setAttribute('aria-label', ariaNow());
+    hits(hit);
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  const roLast = {};
+  function roSet(key, text, label) {
+    const r = RO[key];
+    if (roLast[key] !== text) { roLast[key] = text; r.set(text); }
+    if (label) { const lab = r.el.querySelector('.k-readout-label'); if (lab && lab.textContent !== label) lab.textContent = label; }
+  }
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st), w = W, pic = w.pic;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    // The controls follow the picture, and show only where they can be used.
+    if (bitsCtl.get() !== w.n) bitsCtl.set(w.n, true);
+    if (signCtl.get() !== w.signed) signCtl.set(w.signed, true);
+    pushed.bits = w.n; pushed.signed = w.signed;
+    const bl = bitsLive(), sl = signLive(), nl = negLive();
+    bitsCtl.el.hidden = !bl; signCtl.el.hidden = !sl; el('ctl').hidden = !(bl || sl);
+    negBtn.el.hidden = !nl; el('tools').hidden = !nl;
+    replayBtn.el.hidden = !d.show || held || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const tip = el('tip'), tipText = tapsLive() ? (pic.lamps ? 'Tap a lamp to switch it on or off.' : 'Tap a switch to flip it between 1 and 0.') : '';
+    tip.textContent = tipText; tip.hidden = !tipText;
+    const say = el('say'), sayOn = !held && !finished && (d.show || sol || w.acted), sayText = sayOn ? sayNow() : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    // The readouts: the value, the hex and the pattern count.
+    const ro = sol && pic.roAfter != null ? pic.roAfter : pic.ro;
+    el('ro').hidden = !ro;
+    ['v', 'h', 'p'].forEach((k) => { RO[k].el.hidden = ro.indexOf(k) < 0; });
+    roSet('v', w.veil.sum || w.veil.bits ? '?' : numText(valueOf(w.b, w.signed)), w.signed ? 'Signed value' : 'Value');
+    roSet('h', w.veil.hex ? '?' : hexOf(w.b));
+    roSet('p', w.veil.pats ? '?' : String(1 << w.n));
+    // The puzzle.
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = d.right || 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = st.hint;
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !solved(st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { layout(i); paint(); }
+  window.addEventListener('resize', () => render(at()));
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    else {
+      // Dan's own move of the slider or the Signed switch.
+      if (pushed.bits != null && p.bits !== pushed.bits && bitsLive()) { userAct(); setNW(W, p.bits); W.run = null; track(W); }
+      if (pushed.signed != null && p.signed !== pushed.signed && signLive()) { userAct(); setSignedW(W, !!p.signed); track(W); }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet()) { drain(W); snapAll(W); }
+    render(i);
+    if (!quiet() && busy(W) && !anim.playing()) anim.play();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const N_ = (name) => STEPS.findIndex((d) => d.name === name);
+  const T = (name) => STEPS[N_(name)];
+  const B = (s) => fromStr(s);
+  const endOf = (i, after) => { const d = STEPS[i], w = world(d); queueScript(w, after ? d.after : d.script); drain(w); snapAll(w); return w; };
+  function settleTime(i) {
+    const d = STEPS[i], w = world(d);
+    queueScript(w, d.script);
+    let k = 0;
+    while (busy(w) && k++ < 1200) { advance(w, 1 / 60); track(w); }
+    return w.t;
+  }
+
+  K.check('Binary has only two symbols, and each weight is twice as much as the one before it', () => {
+    for (let n = 1; n <= 8; n++) for (let j = 0; j < n - 1; j++) if (weightOf(j, n, false) !== 2 * weightOf(j + 1, n, false)) return false;
+    return weightOf(7, 8, false) === 1 && weightOf(0, 8, false) === 128 && valueOf(B('1011'), false) === 11;
+  }, { source: SRC5 });
+  K.check('Signed, the negative weight bit is the fourth bit, with a place value of negative eight', () =>
+    weightOf(0, 4, true) === -8 && valueOf(B('1011'), true) === -5 && valueOf(B('1011'), false) === 11 && weightOf(0, 8, true) === -128, { source: SRC4 });
+  K.check('Long binary numbers are written compactly by collecting the bits into groups of four, each four-bit code with its own character', () => {
+    const chars = new Set();
+    for (let k = 0; k < 16; k++) chars.add(hexOf(bitsOf(k, 4)));
+    return chars.size === 16 && hexOf(B('0011 1111')) === '3F' && hexOf(B('111111')) === '3F' && hexOf(B('1111 0110')) === 'F6';
+  }, { source: SRC2 });
+  K.check('The letters A to F stand for ten (1010) through fifteen (1111)', () =>
+    hexOf(B('1010')) === 'A' && hexOf(B('1111')) === 'F' && 'ABCDEF'.split('').every((c, q) => hexOf(bitsOf(10 + q, 4)) === c && valueOf(bitsOf(10 + q, 4), false) === 10 + q), { source: SRC2 });
+  K.check('To negate, invert all the bits and then add one: every pattern lands on its opposite, and zero and the most negative land on themselves', () => {
+    for (let n = 1; n <= 8; n++) {
+      const N = 1 << n;
+      for (let k = 0; k < N; k++) {
+        const b = bitsOf(k, n), v = valueOf(b, true), m = valueOf(plusOne(flipOf(b)), true);
+        if (m !== (v === -N / 2 ? v : -v)) return false;
+      }
+    }
+    return plain(plusOne(flipOf(B('0101')))) === '1011' && plain(plusOne(flipOf(B('00000101')))) === '11111011';
+  }, { source: SRC4 });
+  K.check('Each bit doubles the patterns: n bits make 2ⁿ, which count 0 to 2ⁿ − 1, or signed from −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1', () => {
+    for (let n = 1; n <= 8; n++) {
+      const N = 1 << n, us = new Set(), ss = new Set();
+      for (let k = 0; k < N; k++) { us.add(valueOf(bitsOf(k, n), false)); ss.add(valueOf(bitsOf(k, n), true)); }
+      if (us.size !== N || Math.max(...us) !== N - 1 || Math.min(...us) !== 0 || ss.size !== N || Math.max(...ss) !== N / 2 - 1 || Math.min(...ss) !== -N / 2) return false;
+    }
+    return pats(3).length === 8 && pats(3).slice(4).every((p, k) => p === '1' + pats(2)[k]) && pats(3).slice(0, 4).every((p, k) => p === '0' + pats(2)[k]);
+  });
+  K.check('The wheel keeps every pattern in its place: 1111 sits one step anticlockwise of 0000, and signed the bottom reads −8, with −7 to −1 up the left', () =>
+    mod(0 - 1, 16) === 15 && wheelLabel(15, 4, false) === 15 && wheelLabel(15, 4, true) === -1 && wheelLabel(8, 4, true) === -8 &&
+    [0, 1, 2, 3, 4, 5, 6, 7].every((k) => wheelLabel(k, 4, true) === k) && [9, 10, 11, 12, 13, 14, 15].every((k) => wheelLabel(k, 4, true) === k - 16) &&
+    wheelLabel(128, 8, true) === -128 && wheelLabel(127, 8, true) === 127 && wheelLabel(255, 8, false) === 255);
+  K.check('The typed answers come from the rule: 32, 16, 13, 255, 63, −2, 11111011, 11001000 and −10, and each slip from its named mistake', () => {
+    const t1 = T('Recall: a power of 2'), t3 = T('Four lamps'), t5 = T('Read 1101'), t7 = T('Largest in 8 bits'), t9 = T('Hex 3F');
+    const t11 = T('Signed 1110'), t13 = T('−5 in 8 bits'), t14 = T('200 in 8 bits'), t15 = T('Hex F6, signed');
+    const rev = (s) => s.split('').reverse().join('');
+    const ok1 = t1.answer === Math.pow(2, 5) && t1.slips[0].value === 2 * 5 && t1.slips[1].value === 5 * 5;
+    const ok3 = t3.answer === pats(4).length && t3.slips[0].value === 4 * 2 && t3.slips[1].value === pats(4).length - 1;
+    const ok5 = t5.answer === valueOf(B('1101'), false) && t5.slips[0].value === valueOf(B(rev('1101')), false) && t5.slips[1].value === B('1101').filter((x) => x).length;
+    const ok7 = t7.answer === valueOf(B('11111111'), false) && t7.answer === Math.pow(2, 8) - 1 && t7.slips[0].value === Math.pow(2, 8) && t7.slips[1].value === weightOf(0, 8, false);
+    const ok9 = t9.answer === valueOf(B('0011 1111'), false) && t9.answer === 3 * 16 + 15 && t9.slips[0].value === 3 + 15 && t9.slips[1].value === Number('3' + '15');
+    const ok11 = t11.answer === valueOf(B('1110'), true) && t11.slips[0].value === valueOf(B('1110'), false) && t11.slips[1].value === -valueOf(B('110'), false);
+    const n5 = plusOne(flipOf(B('00000101')));
+    const ok13 = t13.answer === Number(plain(n5)) && t13.want === plain(n5) && valueOf(n5, true) === -5 && t13.slips[0].value === Number('1' + plain(B('0000101'))) && t13.slips[1].value === Number(plain(flipOf(B('00000101'))));
+    const b200 = bitsOf(200, 8);
+    const ok14 = t14.answer === Number(plain(b200)) && t14.want === plain(b200) && t14.slips[0].value === Number(rev(plain(b200))) && t14.slips[1].value === Number(plain(bitsOf(196, 8)));
+    const ok15 = t15.answer === valueOf(B('1111 0110'), true) && hexOf(B('1111 0110')) === 'F6' && t15.slips[0].value === valueOf(B('1111 0110'), false) && t15.slips[1].value === -valueOf(B('1110110'), false);
+    return ok1 && ok3 && ok5 && ok7 && ok9 && ok11 && ok13 && ok14 && ok15;
+  });
+  K.check('Every demonstration settles 3 to 5 s after its screen opens, on the state its words end on, and each puzzle plays to its answer', () => {
+    const timed = STEPS.every((d, i) => !d.show || (d.dur >= 3 && d.dur <= 5 && d.script.every((e) => e[0] <= d.dur - 0.4) && settleTime(i) <= d.dur + 0.02));
+    const s2 = endOf(N_('More bits')), s4 = endOf(N_('Place weights')), s6 = endOf(N_('Every bit at 1')), s8 = endOf(N_('Hex digits')), s10 = endOf(N_('Signed')), s12 = endOf(N_('Negate'));
+    const shows = s2.n === 3 && plain(s4.b) === '1011' && sumText(s4.b, false) === '8 + 2 + 1 = 11' &&
+      plain(s6.b) === '1111' && s6.wheelT != null && sumText(s6.b, false) === '8 + 4 + 2 + 1 = 15' &&
+      plain(s8.b) === '00111111' && hexOf(s8.b) === '3F' && s8.stripT != null && s8.hexT.every((t) => t != null) &&
+      s10.signed && plain(s10.b) === '1011' && sumText(s10.b, true) === '−8 + 2 + 1 = −5' &&
+      plain(s12.b) === '1011' && s12.hist.map(plain).join() === '0101,1010,1011' && valueOf(s12.hist[1], true) === -6;
+    const a1 = endOf(N_('Recall: a power of 2'), true), a3 = endOf(N_('Four lamps'), true), a5 = endOf(N_('Read 1101'), true), a7 = endOf(N_('Largest in 8 bits'), true);
+    const a9 = endOf(N_('Hex 3F'), true), a11 = endOf(N_('Signed 1110'), true), a13 = endOf(N_('−5 in 8 bits'), true), a14 = endOf(N_('200 in 8 bits'), true), a15 = endOf(N_('Hex F6, signed'), true);
+    const afters = a1.cardT != null && a3.run === 16 && plain(a3.b) === '1111' && !a3.veil.pats && !a5.veil.sum && !a5.veil.hex &&
+      plain(a7.b) === '11111111' && !a7.veil.wl && !a9.veil.bits && !a9.veil.sum && sumText(a9.b, false) === '32 + 16 + 8 + 4 + 2 + 1 = 63' &&
+      !a11.veil.sum && !a11.veil.wl && plain(a13.b) === '11111011' && plain(a14.b) === '11001000' && sumText(a14.b, false) === '128 + 64 + 8 = 200' &&
+      !a15.veil.bits && !a15.veil.sum && sumText(a15.b, true) === '−128 + 64 + 32 + 16 + 4 + 2 = −10';
+    return timed && shows && afters;
+  });
+
+  K.ready();
+</script>

@@ -1,0 +1,248 @@
+{
+ "iid": "i8",
+ "title": "Counters, registers and conversion",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is each trace flipping half as often as the one above it, because each flip-flop toggles only when the one before it falls, when you run the clock into the four flip-flops.",
+  "title": "The counter that measures",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 16,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Seventeen small screens work on one picture. At the top is a row of four flip-flops, each a box marked JK with J and K tied to 1, so each one toggles. The clock, CLK, enters the right-hand box. Each box to its left is clocked from the box on its right, so it toggles when that one falls from 1 to 0. Above each box is its lamp, lit for 1 and dark for 0, with its place weight above in teal: 8, 4, 2, 1 from left to right. The first flip-flop, the right-hand one, is the 1s place. So the four lamps read as one binary number, and a readout beside them gives it in decimal.\n\nBelow the row sit five traces, one above the other: CLK at the top, then the 1s, 2s, 4s and 8s outputs. Each trace draws 1 high and 0 low as the clock runs, so you can count its flips. Two buttons sit under the picture, Step clock and Run. Step clock gives one clock pulse. Run gives a steady stream until it is tapped again. Two switches sit beside them, Slow motion and Synchronous. Slow motion stretches each flip-flop's change, so a change can be seen passing from box to box, and any pattern shown on the way to the next count flashes red and is written in a trail beside the lamps. Synchronous redraws the row so every box takes CLK itself, with an AND gate in front of each box past the second, so a box toggles only when all the bits to its right are 1. The buttons and switches wrap onto a second line at narrow widths, each kept whole.\n\nThe rule the picture follows: a toggling flip-flop flips at every edge that clocks it. The first is clocked by every pulse, so it goes up and down once for every two pulses, half the clock's frequency. The second flips only when the first falls, which is once for every two flips of the first, so it runs at a quarter of the clock. Each stage halves the frequency again. So n stages count from 0 to 2ⁿ − 1 and divide the clock by 2ⁿ: four stages count 0 to 15 and divide by 16.\n\nLater screens add a second card under the row: a staircase. The count drives a digital-to-analogue converter, drawn as a box marked DAC, that gives an output of count × one step. One step is range ÷ 2ⁿ, with the range set at 10 V. A Bits slider, from 2 to 12, sets n, and a readout gives the step in volts. Past 6 bits the steps are too small to draw one by one, and the staircase is drawn as a fine ramp, with a magnifier showing a few steps. A dashed line marks an input voltage, set by an Input slider from 0 to 10 V in steps of 0.1 V. A box marked Comparator watches the two and lights when the staircase is above the input. A Convert button resets the count to 0 and runs it up, one step a clock pulse. When the staircase passes the input, the comparator lights, the count stops, and the reading kept is the count just before it passed, so it is the number of whole steps under the input. A readout gives the reading as a count and as the voltage it stands for, count × step, and another gives the clock pulses the conversion took.\n\nThe last card is a sampling card. A sine wave of 50 Hz is drawn faintly across it. A Sample rate slider, from 20 to 400 Hz in steps of 10 Hz, sets how often a dot is placed on the wave. The dots are joined by the slowest smooth wave that passes through all of them. That wave's frequency is the sine's frequency minus the nearest whole multiple of the sample rate, ignoring the sign, and a readout, Frequency the samples trace, gives it in hertz. Above 100 Hz, twice the sine's frequency, the joined wave matches the sine and is drawn in ink. Below 100 Hz the joined wave is slower than the sine, and it is drawn in red. At 60 Hz, for instance, the dots trace a 10 Hz wave, since 50 − 60 is 10 Hz once the sign is dropped.\n\nScreen 1, do, a typed answer. The row is covered by a card marked Recall, showing a meter display that reads 12.47 V. “A meter shows 12.47 V, and its last digit steps by one. What is its resolution, in volts?” Answer: 0.01 V. Slips: 0.1, hint “That is the step of the tenths digit. The last digit here is hundredths.”; 1, hint “That is a whole volt. A display steps by its smallest digit.” A right answer shows “Still there.” Why: “Resolution is the smallest step a display can show. The last digit is hundredths of a volt, so the reading moves 0.01 V at a time. A converter has a smallest step too, as this lesson shows later.”\n\nScreen 2, show. Step clock is tapped three times, and the lamps go 0000, 0001, 0010, 0011. The words: “Four JK flip-flops sit in a chain, each with J and K at 1, so each one toggles. The first toggles at every clock pulse. Each of the others toggles when the one before it falls from 1 to 0, and the lamps count up in binary.” Read: the same words. Still: the lamps at 0011, the decimal readout at 3.\n\nScreen 3, do, a typed answer. The lamps show 0101, and the decimal readout shows ?. “The lamps show 0101. What do they show after the next clock pulse?” Answer: 0110. Slips: 0100, hint “The first flip-flop falls from 1 to 0, and that fall toggles the second one too.”; 0111, hint “The first flip-flop toggles at every pulse, so its 1 becomes 0.” Why: “The first flip-flop falls from 1 to 0. That fall toggles the second, which rises from 0 to 1. A rise does not clock the third, so it stays put. 0101 is 5, and 0110 is 6.”\n\nScreen 4, show. Run is on, and the five traces fill with sixteen clock pulses. The words: “Each flip-flop's output is drawn as a trace below it. Each trace flips half as often as the one above it, so it runs at half the frequency. Four stages divide the clock by 2⁴ = 16.” Read: the same words. Still: sixteen clock pulses drawn, with the 8s trace going up and down just once.\n\nScreen 5, do, a typed answer. The traces, with a label marking the clock as 1 kHz and the 8s trace marked ?. “A 1 kHz clock drives these four stages. What frequency comes out of the last stage, in Hz?” Answer: 62.5 Hz. Slips: 125, hint “That divides by 2 × 4 = 8. Four halvings divide by 2⁴ = 16.”; 250, hint “That is only two halvings. Each of the four stages halves it.” Why: “Each stage halves the frequency. 1000 Hz becomes 500, then 250, then 125, then 62.5 Hz. That is 1000 ÷ 2⁴ = 1000 ÷ 16. The last lamp blinks slowest.”\n\nScreen 6, show. Slow motion is on. The lamps show 0111, and Step clock is tapped once. The change passes from right to left, and the trail fills: 0110, 0100, 0000 in red, then 1000. The words: “With slow motion on, you can see each flip-flop wait for the one before it. So 0111 does not jump to 1000. It passes through 0110, 0100 and 0000 on the way, each one a false count.” Read: “Each flip-flop waits for the one before it. So 0111 does not jump to 1000. It passes through 0110, 0100 and 0000 on the way, each one a false count.” Still: the lamps at 1000, with the trail 0111, 0110, 0100, 0000, 1000 beside them and the three false counts in red.\n\nScreen 7, do, choose. Slow motion is on, and the lamps show 0011. The trail is empty. “The lamps show 0011. Which patterns flash, in order, after the next pulse?” Options: “0010, then 0000, then 0100” (right); “0100 straight away”, hint “That is a synchronous counter. Here each flip-flop waits for the one before it.”; “0111, then 0100”, hint “The first flip-flop moves first, and it falls from 1 to 0.” Why: “The first flip-flop falls, giving 0010. That fall toggles the second, which falls too, giving 0000. That fall toggles the third, which rises, giving 0100. A rise clocks nothing, so the count settles at 4.”\n\nScreen 8, show. Synchronous is switched on, and the row redraws with CLK going to every box. The lamps show 0111, and Step clock is tapped once. All four lamps change together, and the trail stays empty. The words: “Switch to a synchronous counter, and every flip-flop takes the same clock edge. A gate lets each one toggle only when all the bits below it are 1. Now 0111 turns straight into 1000, with no false counts.” Read: “In a synchronous counter, every flip-flop takes the same clock edge. A gate lets each one toggle only when all the bits below it are 1. So 0111 turns straight into 1000, with no false counts.” Still: Synchronous on, the lamps at 1000 and the trail empty.\n\nScreen 9, do, a typed answer. The row is drawn longer, with a label marking it Hours run, one count an hour. “A running-hours counter adds one each hour. How many bits does it need to reach 100,000 hours?” Answer: 17. Slips: 16, hint “16 bits top out at 2¹⁶ − 1 = 65,535. That is short of 100,000.”; 6, hint “That counts decimal digits. Each bit only doubles the count.” Why: “n bits count from 0 to 2ⁿ − 1. 2¹⁶ − 1 = 65,535, which is too few. 2¹⁷ − 1 = 131,071, which is enough. So the counter needs 17 bits.”\n\nScreen 10, show. The staircase card opens with Bits at 4. Run is on, and the staircase climbs sixteen steps from 0 V to 9.375 V, then drops back to 0. Bits is then moved to 5, and the steps halve. The words: “Feed the count to a digital-to-analogue converter, and each count adds one equal step of voltage. On a 10 V range one step is 10 V ÷ 2ⁿ, so 4 bits give steps of 0.625 V. Each extra bit halves the step.” Read: the same words. Still: Bits at 4, the full staircase of sixteen levels, the step readout at 0.625 V.\n\nScreen 11, do, a typed answer. The staircase card with Bits at 8, its step readout showing ?. “An 8-bit converter covers 0 to 10 V. What is one step, in mV, to the nearest mV?” Answer: 39 mV. Slips: 1250, hint “That divides by 8, the number of bits. Divide by 2⁸ = 256.”; 0.039, hint “That is the step in volts. One volt is 1000 mV.” Why: “One step is 10 V ÷ 2⁸ = 10 ÷ 256 = 0.0391 V, which is 39 mV. Some texts divide by 2⁸ − 1 = 255 instead, which gives 39.2 mV. The two ways differ by less than half a percent.”\n\nScreen 12, show. Bits is at 4 and Input at 3.0 V. Convert is tapped. The staircase climbs, the comparator lights as the staircase passes the dashed line, and the count stops. The words: “A comparator watches the staircase against an input voltage. The count climbs from 0, and the comparator stops it when the staircase passes the input. The reading is the last count below the input.” Read: the same words. Still: Input at 3.0 V, the staircase stopped just above the dashed line, the reading at 4, which stands for 2.5 V.\n\nScreen 13, do, a typed answer. The staircase card with Bits at 4 and Input at 3.0 V, the reading showing ?. “A 4-bit converter on 10 V has 0.625 V steps. The input is 3.0 V. What count does it read?” Answer: 4. Slips: 5, hint “At 5 the staircase is 3.125 V, above the input. The reading is the last count below it.”; 4.8, hint “The count is whole steps only. Keep the last whole step under the input.” Why: “3.0 ÷ 0.625 = 4.8, so four whole steps fit under the input. Count 4 stands for 2.5 V. A reading can be up to one step low, which is why one step is the resolution. A larger input needs more steps, so it takes longer to convert.”\n\nScreen 14, show. The sampling card. Sample rate starts at 400 Hz, and the dots trace the 50 Hz sine in ink. It is dragged down to 60 Hz, and below 100 Hz the joined wave turns red and slows, reading 10 Hz at 60 Hz. The words: “A converter reads a changing signal as a row of samples. Sample faster than twice the signal's frequency, and the samples trace the real wave. Any slower, and they trace a slower wave that is not there.” Read: the same words. Still: Sample rate at 60 Hz, the red 10 Hz wave through the dots over the faint 50 Hz sine, and the readout at 10 Hz.\n\nScreen 15, do, a typed answer. The sampling card with a label: a drive's 13th harmonic, 13 × 50 Hz = 650 Hz. “You need to see a 650 Hz harmonic. Sampling must be faster than what rate, in Hz?” Answer: 1300 Hz. Slips: 650, hint “That is one sample a cycle. The dots would all land on the same point of the wave.”; 325, hint “That halves the frequency. The rule doubles it.” Why: “Sampling must be faster than twice the highest frequency you need. 2 × 650 = 1300 Hz. In practice you sample well above that.”\n\nScreen 16, do, a typed answer. The staircase card with Bits at 10, the reading showing a count of 512 and its voltage showing ?. “A 10-bit counting converter covers 0 to 10 V. Its count stops at 512. What voltage does that reading stand for, in V?” Answer: 5.0 V. Slips: 51.2, hint “That takes one step as 0.1 V. One step is 10 V ÷ 1024.”; 10, hint “Ten bits give 2¹⁰ = 1024 steps, so 512 is half way.” Why: “Ten bits give 2¹⁰ = 1024 steps, each 10 V ÷ 1024. The count 512 is half of 1024. So it stands for half of 10 V, which is 5.0 V.”\n\nScreen 17, do, choose. The ripple counter, Synchronous off, with a pump controller box reading its lamps. The lamps are changing from 0111 to 1000. “The controller reads the lamps in the middle of this change. Which of these could it see?” Options: “0100” (right); “1111”, hint “The ripple clears the low bits one at a time before the top bit sets. It never sets them all.”; “1001”, hint “The first flip-flop falls to 0 first, so no pattern on the way ends in 1.” Why: “The ripple clears bits from the right, one at a time: 0110, 0100, 0000. Only then does the top bit set, giving 1000. A reading taken mid-ripple can catch any of those. A synchronous counter, or a reading taken once the count has settled, avoids it.”\n\nSome screens show an idea. The rest ask you to try it.",
+  "ignores": "Slow motion stretches each change so you can watch it pass. In a real ripple counter each false count lasts only a few gate delays, far too short to see, though logic can still catch it. The flip-flops are drawn as boxes, and each is clocked as it falls, which is the easiest way to show it. Counters built from rising-edge flip-flops do the same by taking their clock from the one before's inverted output, which rises as Q falls. In a synchronous counter the bits change at almost exactly the same instant, not exactly. The converter's steps are drawn perfectly equal, and the comparator is a block that answers one question. Real converters have small errors in their steps and in the comparator. Some counting converters keep the first count above the input instead of the last one below it, but either way the reading is within one step. Many converters use faster methods than counting, and many digital meters use a dual-slope converter, which are not shown. The sampling card takes each sample in an instant. At exactly twice the sine's frequency, the samples can fall anywhere on the wave and may miss its height. Real converters usually filter out frequencies above half the sample rate before sampling.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 17 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Flip-flops in the counter",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Patterns four stages count, 2 × 2 × 2 × 2",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Highest count of four stages, 16 − 1",
+    "value": 15,
+    "kind": "computed"
+   },
+   {
+    "label": "Clock in the frequency puzzle, Hz",
+    "value": 1000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Last stage frequency, 1000 ÷ 16, Hz",
+    "value": 62.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Meter reading in the recall, V",
+    "value": 12.47,
+    "kind": "assumed"
+   },
+   {
+    "label": "That meter’s resolution, V",
+    "value": 0.01,
+    "kind": "computed"
+   },
+   {
+    "label": "Hours the counter must reach",
+    "value": 100000,
+    "kind": "assumed"
+   },
+   {
+    "label": "Highest count of 16 bits, 2¹⁶ − 1",
+    "value": 65535,
+    "kind": "computed"
+   },
+   {
+    "label": "Years in 65,535 hours, ÷ 8,760",
+    "value": 7.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Highest count of 17 bits, 2¹⁷ − 1",
+    "value": 131071,
+    "kind": "computed"
+   },
+   {
+    "label": "Bits for 100,000 hours",
+    "value": 17,
+    "kind": "computed"
+   },
+   {
+    "label": "Converter range, V",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Step for 4 bits on 10 V, 10 ÷ 16, V",
+    "value": 0.625,
+    "kind": "computed"
+   },
+   {
+    "label": "Top of the 4-bit staircase, 15 × 0.625, V",
+    "value": 9.375,
+    "kind": "computed"
+   },
+   {
+    "label": "Step for 8 bits on 10 V, 10 ÷ 256, mV",
+    "value": 39,
+    "kind": "computed"
+   },
+   {
+    "label": "Step for 8 bits dividing by 255, mV",
+    "value": 39.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Step for 12 bits on 10 V, mV",
+    "value": 2.44,
+    "kind": "constant",
+    "source": 6
+   },
+   {
+    "label": "Steps in a 4-bit converter, counted as 2⁴ − 1",
+    "value": 15,
+    "kind": "constant",
+    "source": 7
+   },
+   {
+    "label": "Change in a 10-bit step, 1024 versus 1023, %",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Step for 10 bits on 10 V, 10 ÷ 1024, mV",
+    "value": 9.77,
+    "kind": "computed"
+   },
+   {
+    "label": "Input in the converter puzzle, V",
+    "value": 3.0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Whole steps under 3.0 V, 3.0 ÷ 0.625 = 4.8",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage count 4 stands for, 4 × 0.625, V",
+    "value": 2.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Count in the last converter puzzle",
+    "value": 512,
+    "kind": "assumed"
+   },
+   {
+    "label": "Voltage 512 stands for, 512 × 10 ÷ 1024, V",
+    "value": 5.0,
+    "kind": "computed"
+   },
+   {
+    "label": "Sine frequency on the sampling card, Hz",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Sample rate slider, lowest, Hz",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Sample rate slider, highest and opening, Hz",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "Twice the sine’s frequency, Hz",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Sample rate in the still, Hz",
+    "value": 60,
+    "kind": "assumed"
+   },
+   {
+    "label": "Wave the samples trace at 60 Hz, 60 − 50, Hz",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Harmonic in the puzzle, 13 × 50, Hz",
+    "value": 650,
+    "kind": "computed"
+   },
+   {
+    "label": "Sample rate to beat, 2 × 650, Hz",
+    "value": 1300,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A counter is a chain of flip-flops that each toggle. Each one flips half as often as the one before, so together they count clock pulses in binary. Feed that count to a staircase of voltages, and the same chain can turn a voltage into a number.\n\nA JK flip-flop with J and K both at 1 toggles at every clock edge, as you saw in the last lesson. Feed the clock to the first one. It flips once per pulse, so its output goes up and down once for every two pulses. That is half the clock's frequency. Clock the second flip-flop from the first, so it toggles each time the first falls from 1 to 0. The first falls once every two pulses, so the second runs at a quarter of the clock. Each stage halves the frequency again, and that divide-by-two pattern is binary counting.[^1] The first flip-flop is the 1s place, then come the 2s, 4s and 8s, just as in Binary and hexadecimal. Four stages count from 0 to 15, then start again at 0. The last stage runs at the clock ÷ 2⁴ = 16, so a 1 kHz clock gives 62.5 Hz there. The four lamps hold one count together, not four separate facts.\n\nThis chain is a [[ripple counter]], because each flip-flop waits for the one before it to fall. So 0111 does not jump straight to 1000. The change ripples along and shows 0110, 0100 and 0000 on the way.[^2] Each false count lasts only a few gate delays. Even so, logic that reads the count at that instant gets a wrong number. Textbooks add the cure, a synchronous counter. Every flip-flop takes the same clock edge, and a gate lets each one toggle only when all the bits below it are 1. All the bits then change together, with no false counts. Flip-flops on one clock that each hold a bit make a [[register]]. Textbooks add the shift register, which passes each bit to its neighbour at every clock edge.\n\nNow feed the count to a digital-to-analogue converter, which gives one equal step of voltage per count. The count becomes a staircase. One step is the range divided by 2ⁿ. So 12 bits on 10 V step 10 V ÷ 4096 = 2.44 mV.[^6] That step is the converter's resolution, the smallest change it can show. Some texts count 2ⁿ − 1 steps instead, 15 for four bits.[^7] At 10 bits, that changes the step by about 0.1%. Add a comparator, which answers one question: is the staircase above the input yet? The count climbs from 0 until the staircase passes the input, and that count gives the reading.[^3] The counter keeps the last count below the input, so the reading is less than one step low. This makes an [[analogue-to-digital converter]]. A bigger input needs more steps, so it takes longer to convert. Textbooks add one rule for a changing input: sample it faster than twice its highest frequency. Any slower, and the samples trace a slower wave that is not really there. So flip-flops in a chain can count every hour a pump runs, and a counter is how one kind of meter turns a voltage into a reading.\n\n**Each toggling flip-flop halves the frequency, so a chain counts in binary, and a counter driving a staircase of equal steps turns a voltage into a number.[^3]**"
+ },
+ "analogy": {
+  "text": "Think of a gear train of 2:1 stages. Each gear turns once for every two turns of the gear driving it. After four stages the last shaft turns once for every sixteen turns of the motor. A counter does the same to a clock, one halving per flip-flop.",
+  "breaks": "A gear turns smoothly, while a flip-flop jumps between 1 and 0. And all the gears in a train move at once, like a synchronous counter, while a ripple counter’s stages change one after another."
+ },
+ "practice": {
+  "text": "Work a counter or a converter from its powers of two.\n\n**Safe way first:** before you trust a digital reading of a changing signal, check that the instrument samples well above twice the signal's frequency. Textbooks warn that too slow a rate can show a slower wave that is not there.\n\n- Frequency out of a counter: divide the clock by 2ⁿ for n stages.\n- Bits for a count: find the smallest n where 2ⁿ − 1 reaches the highest count.\n- Step of a converter: divide its range by 2ⁿ, and say so, since some texts divide by 2ⁿ − 1.\n- A counting converter's reading: the whole steps that fit under the input, so it is less than one step low.\n- Sample rate: faster than twice the highest frequency you need to see.\n\n**Rule of thumb:** each extra bit doubles the count and halves the step.\n\n**Rule of thumb:** read a ripple counter only once it has settled, or use a synchronous one.\n\n**Worked example:** a running-hours counter adds one each hour. 16 bits reach 2¹⁶ − 1 = 65,535 hours, about 7.5 years. To reach 100,000 hours it needs 17 bits, since 2¹⁷ − 1 = 131,071. A 10-bit converter on 10 V steps 10 V ÷ 1024 = 9.77 mV, so its count of 512 stands for 5.0 V.\n\nTextbooks add that a drive's controller times its pulse-width pulses with counters and registers like these.\n\n**Common mistakes**\n- Dividing by 2 × n instead of 2ⁿ. Four stages divide by 16, not 8.\n- Taking the top count as 2ⁿ. n bits count from 0 to 2ⁿ − 1.\n- Reading the lamps the wrong way round. The first flip-flop is the 1s place.\n- Trusting a ripple counter mid-change. On its way from 0111 to 1000 it can show 0100.\n- Sampling at exactly twice a frequency. The rule needs faster than twice."
+ },
+ "say": null,
+ "checks": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Synchronous Counters | Sequential Circuits | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/synchronous-counters/",
+   "quote": "We know that we still have to maintain the same divide-by-two frequency pattern in order to count in a binary sequence, and that this pattern is best achieved utilizing the “toggle” mode of the flip-flop"
+  },
+  {
+   "n": 2,
+   "title": "Asynchronous Counters | Sequential Circuits | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/asynchronous-counters",
+   "quote": "the counter circuit will very quickly ripple from 0111 to 0110 to 0100 to 0000 to 1000"
+  },
+  {
+   "n": 3,
+   "title": "Digital Ramp ADC | Digital-Analog Conversion | Electronics Textbook",
+   "url": "http://www.allaboutcircuits.com/textbook/digital/chpt-13/digital-ramp-adc",
+   "quote": "The effect of this circuit is to produce a DAC output that ramps up to whatever level the analog input signal is at, output the binary number corresponding to that level, and start over again."
+  },
+  {
+   "n": 6,
+   "title": "Analog to Digital Conversion",
+   "url": "https://files.digilent.com/datasheets/Analog-to-Digital.pdf",
+   "quote": "a 12-bit ADC with a maximum input of 10 VDC can resolve the measurement into 10 VDC/4096 = 0.00244 VDC = 2.44 mV"
+  },
+  {
+   "n": 7,
+   "title": "01Title.fm",
+   "url": "https://www.idc-online.com/technical_references/pdfs/electronic_engineering/Fundamentals%20of%20Digital%20Electronics.pdf",
+   "quote": "A 4-bit DAC has 15 steps, a 6-bit DAC has 63 steps, and an 8-bit DAC has 255 steps."
+  }
+ ],
+ "confidence": "settled",
+ "contested": null
+}

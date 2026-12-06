@@ -1,0 +1,1130 @@
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 48rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task, .say, .fb, .why, .tip, .done p { max-width: 34rem; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .pics { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); align-items: start; }
+  .pics .wide { grid-column: 1 / -1; }
+  .scene { display: block; width: 100%; max-width: 27rem; margin-inline: auto; touch-action: manipulation; }
+  .wide .scene { max-width: 34rem; }
+  .scene text { font-variant-numeric: tabular-nums; }
+  .scene .rail { stroke: var(--k-strong); stroke-width: 3; }
+  .scene .w0 { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .w1 { fill: none; stroke: var(--k-accent2); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .wq { fill: none; stroke: var(--k-strong); stroke-width: 1.6; stroke-dasharray: 4 3; }
+  .scene .d0, .scene .dq { fill: var(--k-strong); }
+  .scene .d1 { fill: var(--k-accent2); }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .term.lit { stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .bar { stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }
+  .scene .bar.lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .stem { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .head { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .scene .plate { stroke: var(--k-ink); stroke-width: 2.4; }
+  .scene .plate.lit { stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .bridge { stroke: var(--k-ink); stroke-width: 2.4; }
+  .scene .bridge.lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .coil { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .coil.lit { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 3.5; }
+  .scene .cap { stroke: var(--k-strong); stroke-width: 2; }
+  .scene .gate { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; stroke-linejoin: round; }
+  .scene .gate.bad { fill: none; stroke: var(--k-warn); stroke-width: 3; }
+  .scene .bub { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .bub.bad { fill: none; stroke: var(--k-warn); stroke-width: 2.6; }
+  .scene .sbox { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .sbox.bad { fill: none; stroke: var(--k-warn); stroke-width: 3; }
+  .scene .sw { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .sw.on { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2.5; }
+  .scene .ffbox { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .scene .tr { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .trq { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linejoin: round; }
+  .scene .tick { stroke: var(--k-strong); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .scene .cover { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .scene .rowhl { fill: var(--k-fill1); }
+  .scene .rule { stroke: var(--k-strong); stroke-width: 1; }
+  .scene .dg { font: 700 15px var(--k-font); fill: var(--k-muted); }
+  .scene .dg.on { fill: var(--k-accent2); }
+  .scene .wv { font: 700 13px var(--k-font); fill: var(--k-muted); }
+  .scene .wv.on { fill: var(--k-accent2); }
+  .scene .rl { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .gl { font: 700 12.5px var(--k-font); fill: var(--k-ink); }
+  .scene .tgs { font: 700 12.5px var(--k-font); fill: var(--k-accent); }
+  .scene .tg { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .mut { font: 400 12.5px var(--k-font); fill: var(--k-muted); }
+  .scene .big { font: 700 30px var(--k-font); fill: var(--k-ink); }
+  .scene .inv { font: 700 15px var(--k-font); fill: var(--k-warn); }
+  .scene .q { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .th { font: 700 13px var(--k-font); fill: var(--k-muted); }
+  .scene .td { font: 600 14px var(--k-font); fill: var(--k-ink); }
+  .tools { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); max-width: 30rem; }
+  .tools .k-btn { min-height: 48px; height: auto; white-space: normal; line-height: 1.3; }
+  .tools .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .ctl { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); align-items: end; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .picks { display: flex; flex-direction: column; gap: 8px; }
+  .picks .k-btn { width: 100%; min-height: 48px; height: auto; white-space: normal; text-align: left; justify-content: flex-start; line-height: 1.35; padding-block: 10px; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .tip { font-size: .95rem; color: var(--k-muted); }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">A start-stop rung beside two NOR gates, each one's output feeding the other.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="pics">
+      <div id="w1"><svg class="scene" id="p1" viewBox="0 0 340 154" width="100%" role="img" aria-label=""><g id="g1"></g></svg></div>
+      <div id="w2"><svg class="scene" id="p2" viewBox="0 0 340 172" width="100%" role="img" aria-label=""><g id="g2"></g></svg></div>
+      <div class="wide" id="w3"><svg class="scene" id="p3" viewBox="0 0 340 160" width="100%" role="img" aria-label=""><g id="g3"></g></svg></div>
+    </div>
+    <p class="tip" id="tip"></p>
+    <div class="tools" id="tools"></div>
+    <div class="ctl" id="ctl"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A wire at 1 is drawn bold. Each NOR gives 1 only when both its inputs are 0.</p>
+
+<script>
+  // ================= sources =================
+  const SRC1 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch';
+  const SRC2 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-6/motor-control-circuits/';
+  const SRC3 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-10/digital-logic-with-feedback';
+  const SRC4 = 'http://www.allaboutcircuits.com/technical-articles/circuit-and-operation-of-a-d-flip-flop';
+  const GD = 0.42;     // each gate settles this long after its inputs change, slowly enough to follow
+  const FX = 0.35;     // a wire's 1 or 0 crossfades this long
+  const GROW = 0.3;    // the timing diagram grows to its new end this long
+  const FRONT = 0.6;   // gates added in front of the latch fade in this long
+  const el = (id) => document.getElementById(id);
+  const QB = 'Q̄';
+
+  // ================= the rule: gates, the latch, the flip-flops =================
+  const NOR = (a, b) => (a || b ? 0 : 1);
+  const OR = (a, b) => (a || b ? 1 : 0);
+  const AND = (a, b) => (a && b ? 1 : 0);
+  const NOT = (a) => (a ? 0 : 1);
+  // The latch's S and R after any gates in front of it.
+  function frontsOf(lt) {
+    if (lt.front === 'd') return { s: AND(lt.d, lt.e), r: AND(NOT(lt.d), lt.e) };
+    if (lt.front === 'e') return { s: AND(lt.sP, lt.e), r: AND(lt.rP, lt.e) };
+    if (lt.front === 'rp') return { s: AND(lt.sP, NOT(lt.rP)), r: lt.rP };
+    return { s: lt.sP, r: lt.rP };
+  }
+  // A flip-flop's Q after a rising edge.
+  const nextQ = (f) => (f.kind === 'd' ? f.d : f.j && f.k ? NOT(f.q) : f.j ? 1 : f.k ? 0 : f.q);
+  // Pressing both and letting go together settles either way: a fixed pseudo-random sequence picks.
+  let seed = 20261206;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  // ================= worlds: one screen's state and what happens over time =================
+  function world(d) {
+    const pic = d.pic;
+    const w = { pic, mode: pic.mode, t: 0, Q: [], fxEnd: -99, veil: Object.assign({}, pic.veil || {}), unT: {}, acted: false, pend: false, init: true,
+      cut: false, cutT: null, rung: null, L: [], ff: null, tl: null, item: 0, prevItem: 0, itemT: null };
+    if (pic.rung) w.rung = Object.assign({ start: 0, stop: 0, m: 0, unused: false, chT: {}, prev: {} }, pic.rung);
+    (pic.L || []).forEach((l) => w.L.push(Object.assign({ kind: 'nor', sP: 0, rP: 0, q: 0, qb: 1, e: 0, d: 0, front: 'none', prevFront: null, frontT: null,
+      wide: false, hist: '', histT: null, race: false, chT: {}, prev: {} }, l)));
+    if (pic.ff) {
+      w.ff = Object.assign({ clk: 0, d: 0, j: 0, k: 0, q: 0, chT: {}, prev: {} }, pic.ff);
+      w.tl = newTl(w.ff);
+      (pic.seq || []).forEach((e) => (e === 'c' ? clockW(w) : inputW(w, e[0], e[1])));
+      w.tl.growT = null;
+      w.tl.edges.forEach((e) => { e.t0 = null; });
+      if (pic.cover) w.tl.cover = w.tl.edges[pic.cover - 1].s;
+    }
+    derive(w);
+    w.init = false; w.fxEnd = -99; w.Q = [];
+    return w;
+  }
+  function setK(w, o, k, v) {
+    if (o[k] === v) return false;
+    if (!w.init && o[k] !== undefined) { o.prev[k] = o[k]; o.chT[k] = w.t; }
+    o[k] = v;
+    return true;
+  }
+  // Values that follow at once from others: the rung's live paths, the gates in front of the latch.
+  function derive(w) {
+    const R = w.rung;
+    if (R) {
+      const cond = !R.stop && (R.start || (R.m && !w.cut)) ? 1 : 0;
+      setK(w, R, 'cond', cond); setK(w, R, 'cS', cond && R.start ? 1 : 0); setK(w, R, 'cM', cond && R.m && !w.cut ? 1 : 0);
+    }
+    w.L.forEach((lt, k) => {
+      const qin = w.cut && k === 0 ? 0 : lt.q;
+      if (lt.kind === 'or') { setK(w, lt, 'fin', qin); return; }
+      const f = frontsOf(lt);
+      setK(w, lt, 'fs', f.s); setK(w, lt, 'fr', f.r); setK(w, lt, 'nd', NOT(lt.d)); setK(w, lt, 'nr', NOT(lt.rP)); setK(w, lt, 'qin', qin);
+    });
+  }
+  // One settling step: every gate takes the value its inputs give. If both NOR gates would change
+  // at once (let go together from the invalid state), one of them gets there first.
+  function simStep(w) {
+    w.pend = false;
+    let ch = false;
+    w.L.forEach((lt) => {
+      if (lt.kind === 'or') { ch = setK(w, lt, 'q', OR(lt.sP, lt.fin)) || ch; return; }
+      const tq = NOR(lt.fr, lt.qb), tb = NOR(lt.fs, lt.qin), uq = tq !== lt.q, ub = tb !== lt.qb;
+      if (uq && ub) { lt.race = true; if (rand() < 0.5) setK(w, lt, 'q', tq); else setK(w, lt, 'qb', tb); ch = true; }
+      else { if (uq) ch = setK(w, lt, 'q', tq) || ch; if (ub) ch = setK(w, lt, 'qb', tb) || ch; }
+    });
+    if (w.rung) ch = setK(w, w.rung, 'm', w.rung.cond) || ch;
+    if (ch) { derive(w); fx(w, FX); poke(w); }
+  }
+  const busy = (w) => w.Q.length > 0 || w.t < w.fxEnd;
+  function later(w, dt, fn, demo) { w.Q.push({ t: w.t + dt, fn, demo: !!demo }); w.Q.sort((p, q) => p.t - q.t); }
+  function advance(w, dt) { w.t += dt; let k = 0; while (w.Q.length && w.Q[0].t <= w.t + 1e-9 && k++ < 200) w.Q.shift().fn(w); }
+  function drain(w) { let k = 0; while (w.Q.length && k++ < 500) { const e = w.Q.shift(); w.t = Math.max(w.t, e.t); e.fn(w); } }
+  function queueScript(w, list) { (list || []).forEach((ev) => later(w, ev[0], ev[1], true)); }
+  const fx = (w, dur) => { w.fxEnd = Math.max(w.fxEnd, w.t + dur); };
+  function poke(w) { if (!w.pend) { w.pend = true; later(w, GD, simStep); } }
+  function changed(w) { derive(w); fx(w, FX); poke(w); }
+  function snapAll(w) {
+    w.fxEnd = -99; w.cutT = null; w.itemT = null;
+    if (w.rung) w.rung.chT = {};
+    w.L.forEach((lt) => { lt.chT = {}; lt.frontT = null; lt.histT = null; });
+    if (w.ff) w.ff.chT = {};
+    if (w.tl) { w.tl.growT = null; w.tl.edges.forEach((e) => { e.t0 = null; }); }
+    Object.keys(w.unT).forEach((k) => { w.unT[k] = null; });
+  }
+
+  // A press: Start and S together, Stop and R together, or both pairs at once.
+  function pressW(w, which, v, k) {
+    k = k || 0;
+    const lt = w.L[k], R = k === 0 ? w.rung : null;
+    lt.race = false;
+    if (which !== 'r') { if (R) setK(w, R, 'start', v); setK(w, lt, 'sP', v); }
+    if (which !== 's' && !(R && R.unused)) { if (R) setK(w, R, 'stop', v); setK(w, lt, 'rP', v); }
+    const h = which === 's' ? 'S' : 'R';
+    if (v && which !== 'b' && lt.hist !== h) { lt.hist = h; lt.histT = w.t; }
+    changed(w);
+  }
+  function setCut(w, v) { if (w.cut === v) return; w.cut = v; w.cutT = w.t; changed(w); }
+  function setFront(w, kind) {
+    const lt = w.L[0];
+    if (lt.front === kind) return;
+    lt.prevFront = lt.front; lt.front = kind; lt.frontT = w.t;
+    derive(w); fx(w, FRONT); poke(w);
+  }
+  function setLt(w, key, v) { const lt = w.L[0]; if (setK(w, lt, key, v)) { lt.race = false; changed(w); } }
+
+  // ================= the timing diagram =================
+  // Clock step k sits at slot k − 0.4. A flip of D, J or K sits inside the half-period after the last step.
+  const TX0 = 46, TU = 17.9;
+  const sx = (s) => TX0 + s * TU;
+  function newTl(f) { return { init: { clk: f.clk, d: f.d, q: f.q, j: f.j, k: f.k }, ev: [], edges: [], k: 0, nD: 0, last: null, sFrom: 0.25, sNow: 0.25, growT: null, cover: null }; }
+  function curS(w, tl) { return tl.growT == null ? tl.sNow : K.lerp(tl.sFrom, tl.sNow, K.ease(K.clamp((w.t - tl.growT) / GROW, 0, 1))); }
+  function growTo(w, s) { const tl = w.tl; tl.sFrom = curS(w, tl); tl.sNow = s; tl.growT = w.t; fx(w, GROW); }
+  function clockW(w) {
+    const f = w.ff;
+    if (w.tl.k >= 16) w.tl = newTl(f);   // eight rising edges fill it: a fresh diagram starts
+    const tl = w.tl;
+    tl.k += 1; tl.nD = 0;
+    const s = tl.k - 0.4;
+    setK(w, f, 'clk', NOT(f.clk));
+    tl.ev.push({ sig: 'clk', v: f.clk, s });
+    if (f.clk) {
+      const nq = nextQ(f);
+      tl.edges.push({ s, t0: w.t, n: tl.edges.length + 1, d: f.d, j: f.j, k: f.k, q0: f.q });
+      if (setK(w, f, 'q', nq)) tl.ev.push({ sig: 'q', v: nq, s });
+    }
+    tl.last = { kind: 'clk', v: f.clk };
+    growTo(w, s + 0.45);
+  }
+  function inputW(w, key, v) {
+    const f = w.ff, tl = w.tl;
+    if (f[key] === v) return;
+    setK(w, f, key, v);
+    const base = tl.k === 0 ? 0 : tl.k - 0.4, len = tl.k === 0 ? 0.6 : 1;
+    const s = base + len * (1 - Math.pow(0.5, Math.min(tl.nD, 4) + 1));
+    tl.nD += 1;
+    tl.ev.push({ sig: key, v, s });
+    tl.last = { kind: key, v };
+    growTo(w, Math.max(tl.sNow, Math.min(s + 0.35, base + len - 0.05)));
+  }
+  const valAt = (tl, sig, s) => tl.ev.reduce((v, e) => (e.sig === sig && e.s <= s + 1e-9 ? e.v : v), tl.init[sig]);
+
+  // ================= events a screen's script can schedule =================
+  const P = (which, v, k) => (w) => pressW(w, which, v, k || 0);
+  const cutOn = (w) => setCut(w, true);
+  const setF = (kind) => (w) => setFront(w, kind);
+  const LT = (key, v) => (w) => setLt(w, key, v);
+  const C = (w) => clockW(w);
+  const IN = (key, v) => (w) => inputW(w, key, v);
+  const unveil = (key) => (w) => { if (!w.veil[key]) return; w.veil[key] = false; w.unT[key] = w.t; fx(w, FX); };
+  const LIST = ['E is 1 and D is 1', 'E drops to 0', 'D drops to 0'];
+  const item = (n) => (w) => {
+    const lt = w.L[0];
+    w.prevItem = w.item; w.item = n; w.itemT = w.t;
+    if (n === 1) { setK(w, lt, 'e', 1); setK(w, lt, 'd', 1); } else if (n === 2) setK(w, lt, 'e', 0); else setK(w, lt, 'd', 0);
+    changed(w);
+  };
+
+  // ================= the pictures each screen opens on =================
+  const PIC = {
+    or: { mode: 'or', rung: { unused: true }, L: [{ kind: 'or', q: 0 }] },
+    sr: { mode: 'sr', rung: {}, L: [{ q: 0, qb: 1 }] },
+    ask3: { mode: 'sr', L: [{ q: 0, qb: 1 }], veil: { q: true } },
+    twin: { mode: 'twin', hist: true, L: [{ q: 0, qb: 1 }, { q: 1, qb: 0 }] },
+    ask5: { mode: 'sr', hist: true, L: [{ q: 1, qb: 0, hist: 'S' }], veil: { hist: true } },
+    both: { mode: 'sr', rung: { m: 1 }, L: [{ q: 1, qb: 0 }] },
+    ask7: { mode: 'sr', L: [{ sP: 1, rP: 1, q: 0, qb: 0 }], veil: { out: true } },
+    dl: { mode: 'dl', L: [{ wide: true, q: 1, qb: 0 }] },
+    ask9: { mode: 'dl', list: true, L: [{ wide: true, front: 'd', q: 1, qb: 0 }], veil: { q: true } },
+    dff: { mode: 'ff', ff: { kind: 'd' } },
+    ask11: { mode: 'ff', ff: { kind: 'd', d: 1 }, seq: ['c', 'c', ['d', 0], 'c', ['d', 1], 'c', ['d', 0], 'c', 'c'], cover: 3, veil: { trace: true } },
+    jk: { mode: 'ff', ff: { kind: 'jk', j: 1, k: 1 } },
+    ask13: { mode: 'ff', ff: { kind: 'jk', j: 1, k: 1 }, seq: ['c', 'c', 'c', 'c', 'c', 'c'], cover: 1, veil: { trace: true } },
+    ask14: { mode: 'ff', ff: { kind: 'd' }, seq: [['d', 1], 'c', 'c', 'c', 'c', ['d', 0], 'c', 'c', ['d', 1], 'c', 'c'], cover: 1, veil: { trace: true } },
+    rp: { mode: 'sr', rung: { start: 1, stop: 1 }, L: [{ wide: true, sP: 1, rP: 1, q: 0, qb: 0 }] },
+  };
+  const DFF = [IN('d', 1), C, C, IN('d', 0), C, IN('d', 1), C, IN('d', 0), C, C, IN('d', 1), C].map((f, i) => [Math.round((0.3 + 0.33 * i) * 100) / 100, f]);
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const STEPS = [
+    { show: true, name: 'Feedback holds a 1', pic: PIC.or, dur: 4.6,
+      script: [[0.4, P('s', 1)], [1.2, P('s', 0)], [2.0, cutOn], [2.8, P('s', 1)], [3.6, P('s', 0)]],
+      text: 'Wire an OR gate\'s output back to one of its own inputs. Pulse A to 1, and Q stays at 1 after A drops. The seal-in holds the coil the same way. Cut the feedback wire, or the seal-in contact, and Q drops the moment A does.',
+      still: () => setStill(2) },
+    { show: true, name: 'The SR latch', pic: PIC.sr, dur: 4.2,
+      script: [[0.4, P('s', 1)], [1.6, P('s', 0)], [2.4, P('r', 1)], [3.4, P('r', 0)]],
+      text: 'Two NOR gates make an *SR latch* when each one\'s output feeds the other\'s input. Press Start and S, then let go, and the coil and Q both stay at 1. Press Stop and R, then let go, and both drop to 0 and stay there.',
+      still: () => setStill(2) },
+    { kind: 'typed', name: 'What is Q?', pic: PIC.ask3, ans: 'q3', answer: 0, decimals: 0, unit: '', want: '0',
+      slips: [{ value: 1, hint: 'NOR gives 1 only when both its inputs are 0. One of the upper gate\'s inputs is Q̄, which is 1.' }],
+      task: 'S and R are both 0, and Q̄ is 1. What is Q?', hint: 'A NOR gives 1 only when both its inputs are 0.',
+      after: [[0.2, unveil('q')]],
+      why: 'The upper gate\'s inputs are R and Q̄. R is 0, but Q̄ is 1, so the NOR gives 0. That 0 goes to the lower gate. It then sees two 0s and keeps Q̄ at 1. The pair holds itself.' },
+    { show: true, name: 'Same inputs, different bits', pic: PIC.twin, dur: 3.4,
+      script: [[0.4, P('s', 1, 0)], [0.9, P('r', 1, 1)], [2.0, P('s', 0, 0)], [2.5, P('r', 0, 1)]],
+      text: 'These two latches have the same inputs, S and R both at 0. One holds 1 and the other holds 0. The inputs alone cannot tell you Q. You need to know which input was pressed last.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Which came last?', pic: PIC.ask5,
+      opts: ['It has a fault, since nothing is pressed', 'S was pressed more recently than R', 'Any latch with S and R at 0 shows 1'], want: 'S was pressed more recently than R',
+      hints: { 'It has a fault, since nothing is pressed': 'A latch holds its bit with nothing pressed. That is what the feedback is for.', 'Any latch with S and R at 0 shows 1': 'Two latches with the same inputs can hold different bits. One last pressed R holds 0.' },
+      task: 'S and R have each been pressed at some time. Now both are 0, and Q is 1. What can you say?', hint: 'Only S sets Q to 1.',
+      after: [[0.2, unveil('hist')]],
+      why: 'Pressed on its own, only S sets Q to 1, and only R clears it. With both at 0, the latch holds whatever the last press left. Q is 1, so the last press was S.' },
+    { show: true, name: 'Both at once', pic: PIC.both, dur: 3.6,
+      script: [[0.4, P('b', 1)], [2.2, P('b', 0)]],
+      text: 'Press both at once, and the rung\'s Stop wins. It breaks the coil\'s only path. The latch drives Q and Q̄ both to 0, an *invalid state*. Let both go together, and it may settle either way.',
+      still: () => setStill(1) },
+    { kind: 'pick', name: 'S and R both held', pic: PIC.ask7,
+      opts: ['Q = 1 and Q̄ = 0', 'Whatever was stored before', 'Q = 0 and Q̄ = 0'], want: 'Q = 0 and Q̄ = 0',
+      hints: { 'Q = 1 and Q̄ = 0': 'R at 1 forces the upper NOR to 0, so Q cannot be 1.', 'Whatever was stored before': 'A NOR with any input at 1 gives 0, whatever was stored.' },
+      task: 'S and R are both held at 1. What do the outputs show?', hint: 'A NOR gives 0 when any input is 1.',
+      after: [[0.2, unveil('out')]],
+      why: 'Each NOR has one input at 1, R for the upper gate and S for the lower. A NOR gives 0 when any input is 1. So both outputs are 0, and Q̄ is no longer the opposite of Q.' },
+    { show: true, name: 'The D latch', pic: PIC.dl, dur: 4.6,
+      script: [[0.3, setF('e')], [0.9, setF('d')], [1.5, LT('e', 1)], [2.5, LT('d', 1)], [3.4, LT('e', 0)], [3.9, LT('d', 0)]],
+      text: 'Put an AND gate in front of S and another in front of R. Feed both from an enable input, E. Feed S from D and R from NOT D, so they can never both be 1. This *D latch* lets Q follow D while E is 1. It keeps the last D when E drops to 0.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'The D latch holds', pic: PIC.ask9, ans: 'q9', answer: 1, decimals: 0, unit: '', want: '1',
+      slips: [{ value: 0, hint: 'That has Q following D. With E at 0, both AND gates give 0, so the latch only holds.' }],
+      task: 'E is 1 and D is 1. Then E drops to 0. Then D drops to 0. What is Q?', hint: 'Follow Q through each change in turn.',
+      after: [[0.2, unveil('q')], [0.5, item(1)], [1.1, item(2)], [1.7, item(3)]],
+      why: 'While E was 1, Q followed D up to 1. When E dropped, both AND gates gave 0. So S and R both read 0. The latch holds its 1, whatever D does next.' },
+    { show: true, name: 'The D flip-flop', pic: PIC.dff, dur: 4.6, script: DFF,
+      text: 'This *D flip-flop* takes in D only at the clock\'s *rising edge*, the instant CLK goes from 0 to 1. Q takes D\'s value then and holds it until the next rising edge. Step the clock, and D can change between edges while Q ignores it.',
+      read: 'This D flip-flop takes in D only at the clock\'s rising edge, the instant CLK goes from 0 to 1. Q takes D\'s value then and holds it until the next rising edge. In the diagram, D changes between edges, and Q ignores it.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A pulse between edges', pic: PIC.ask11, ans: 'q11', answer: 0, decimals: 0, unit: '', want: '0',
+      slips: [{ value: 1, hint: 'That catches D\'s pulse. The flip-flop looks at D only at the edge, and D was back at 0 by then.' }],
+      task: 'Q is 0 after edge 2. D rises to 1 just after edge 2 and falls back to 0 before edge 3. What is Q after edge 3?', hint: 'The flip-flop looks at D only at the edge itself.',
+      after: [[0.2, unveil('trace')]],
+      why: 'At edge 3, D reads 0, so Q stays at 0. The pulse came and went between edges. The flip-flop never saw it. A D latch with E at 1 through that pulse would have caught it.' },
+    { show: true, name: 'The JK flip-flop', pic: PIC.jk, dur: 3.4,
+      script: [[0.4, C], [1.0, C], [1.6, C], [2.2, C], [2.8, C]],
+      text: 'A *JK flip-flop* also changes Q at the clock\'s edge. J at 1 sets Q, K at 1 clears it, and both at 0 hold it. Both at 1 was the SR latch\'s invalid case. Here it makes Q toggle to its opposite at every edge.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Three toggles', pic: PIC.ask13, ans: 'q13', answer: 1, decimals: 0, unit: '', want: '1',
+      slips: [{ value: 0, hint: 'Count the toggles. Q goes to 1, then 0, then 1.' }, { value: 3, hint: 'Q is one bit. It flips at each edge rather than counting up.' }],
+      task: 'J and K are both 1, and Q starts at 0. What is Q after three rising edges?', hint: 'Each rising edge flips Q once.',
+      after: [[0.2, unveil('trace')]],
+      why: 'Each rising edge flips Q. So 0 becomes 1, then 0, then 1. An odd number of edges leaves Q at 1.' },
+    { kind: 'typed', name: 'Four edges', pic: PIC.ask14, ans: 'q14', answer: 1101, decimals: 0, unit: '', want: '1101', bits: true,
+      slips: [{ value: 110, hint: 'That puts each value one edge late. Q takes D at the edge itself.' }, { value: 1111, hint: 'D drops to 0 before edge 3, so Q drops there too.' }],
+      task: 'Q starts at 0. At the four rising edges, D reads 1, 1, 0, 1. Write Q after each edge as four bits.', hint: 'At each edge, Q takes the value D has there.',
+      after: [[0.2, unveil('trace')]],
+      why: 'At each rising edge, Q takes the value D has there. So Q reads 1, 1, 0, 1 in turn, which is 1101.' },
+    { kind: 'pick', name: 'Make Stop win', pic: PIC.rp,
+      opts: ['An AND gate in front of S, fed with NOT R', 'A NOT gate on Q', 'An enable input, E'], want: 'An AND gate in front of S, fed with NOT R',
+      hints: { 'A NOT gate on Q': 'That only flips the reading. Both outputs still go to 0 when both are pressed.', 'An enable input, E': 'E only decides when S and R get through. With E at 1, both pressed is still invalid.' },
+      task: 'Both are pressed. The coil is out, and the latch is invalid. You want this latch to act like the rung, with Stop winning when both are pressed. What do you add?', hint: 'Look for a gate that lets R block S.',
+      after: [[0.3, setF('rp')]],
+      why: 'Pass S through an AND gate with NOT R, and holding R blocks S. So pressing both acts as R alone. The latch clears, just as the rung\'s Stop breaks the coil.' },
+  ];
+  STEPS.forEach((d) => { if (d.show && !d.read) d.read = d.text.replace(/\*/g, ''); });
+  const N_ = (name) => STEPS.findIndex((d) => d.name === name);
+  const FINISH = 'Feedback lets gates remember. An OR gate fed from its own output holds a 1, as the seal-in holds the coil. Two cross-fed NOR gates make an *SR latch*. S sets Q to 1 and R clears it. With both at 0, it holds what the last press left. Pressing both at once gives the *invalid state*. A *D latch* lets Q follow D while E is 1. A *D flip-flop* takes in D only at the clock\'s *rising edge*. A *JK flip-flop* toggles Q when J and K are both 1. Next: counters, registers and conversion.';
+
+  // ================= state =================
+  const blank = () => ({ res: null, why: false, tries: 0, hint: '', pick: null });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false;
+  const pushed = { cut: null, e: null, d: null, j: null, k: null };
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = String(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const canPlay = () => { const i = at(); return !finished && !held && (!!STEPS[i].show || solved(S[i])); };
+  const pressLive = () => canPlay() && !!W.rung;
+  const cutLive = () => pressLive() && !W.L[0].wide;
+  const eLive = () => canPlay() && W.mode === 'dl' && W.L[0].front === 'd';
+  const ffLive = () => canPlay() && W.mode === 'ff';
+  const dLive = () => eLive() || (ffLive() && W.ff.kind === 'd');
+  const jkLive = () => ffLive() && W.ff.kind === 'jk';
+  const tgLive = (id) => (id === 'cut' ? cutLive() : id === 'e' ? eLive() : id === 'd' ? dLive() : jkLive());
+  const tgVal = (id) => {
+    const w = W, lt = w.L[0];
+    if (id === 'cut') return !!w.cut;
+    if (id === 'e') return !!(lt && w.mode === 'dl' && lt.e);
+    if (id === 'd') return !!(w.mode === 'dl' ? lt && lt.d : w.ff && w.ff.d);
+    return !!(w.ff && w.ff[id]);
+  };
+  const btnS = K.button({ label: 'Start · S', secondary: true, into: '#tools', press: () => {
+    if (!pressLive()) return;
+    userAct(); pressW(W, 's', W.L[0].sP ? 0 : 1); kick();
+  } });
+  const btnR = K.button({ label: 'Stop · R', secondary: true, into: '#tools', press: () => {
+    if (!pressLive() || W.mode === 'or') return;
+    userAct(); pressW(W, 'r', W.L[0].rP ? 0 : 1); kick();
+  } });
+  const btnB = K.button({ label: 'Both', secondary: true, into: '#tools', press: () => {
+    if (!pressLive() || W.mode === 'or') return;
+    userAct(); pressW(W, 'b', W.L[0].sP && W.L[0].rP ? 0 : 1); kick();
+  } });
+  const clkBtn = K.button({ label: 'Step clock', into: '#tools', press: () => {
+    if (!ffLive()) return;
+    userAct(); clockW(W); kick();
+  } });
+  const TG = {
+    cut: K.toggle({ id: 'cut', label: 'Cut feedback', hint: 'Breaks the seal-in wire and the wire from Q', value: false, into: '#ctl' }),
+    e: K.toggle({ id: 'e', label: 'E', hint: 'The enable, which lets S and R through', value: false, into: '#ctl' }),
+    d: K.toggle({ id: 'd', label: 'D', hint: 'The bit to store', value: false, into: '#ctl' }),
+    j: K.toggle({ id: 'j', label: 'J', hint: 'Sets Q at the next rising edge', value: false, into: '#ctl' }),
+    k: K.toggle({ id: 'k', label: 'K', hint: 'Clears Q at the next rising edge', value: false, into: '#ctl' }),
+  };
+  function applyTg(w, id, v) {
+    const n = v ? 1 : 0;
+    if (id === 'cut') setCut(w, v);
+    else if (id === 'e') setLt(w, 'e', n);
+    else if (id === 'd' && w.mode === 'dl') setLt(w, 'd', n);
+    else inputW(w, id, n);
+  }
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  const ANS = {};
+  function tidy(d) {
+    if (!d.bits) return;
+    const a = ANS[d.ans], v = a.input.value;
+    if (/^\s*[01][01\s]*$/.test(v) && /\s/.test(v.trim())) a.set(v.replace(/\s+/g, ''));
+  }
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onEnter: () => { tidy(d); a.check(); },
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); a.input.value = d.bits ? d.want : String(d.answer); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  // Up to three choices; each pick step fills in its own words.
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null; st.hint = '';
+  } }));
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { tidy(d); ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    if (st.pick === d.want) { st.res = 'right'; playAfter(i); return; }
+    st.tries += 1; st.hint = (d.hints && d.hints[st.pick]) || d.hint;
+    if (st.tries >= 2) { st.res = 'shown'; st.why = true; st.pick = d.want; playAfter(i); }
+    else st.res = 'wrong';
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !solved(st)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs the clock =================
+  const anim = K.anim({ button: false, label: 'The latch settling', step: (dt) => {
+    if (finished) return false;
+    advance(W, Math.min(dt, 0.1));
+    render(at());
+    return busy(W);
+  } });
+  function kick() {
+    if (quiet()) { drain(W); snapAll(W); K.refresh(); return; }
+    K.refresh();
+    if (busy(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move finishes a demonstration at once, then takes over from its end.
+  function userAct() {
+    held = false; W.acted = true;
+    if (W.Q.some((e) => e.demo)) { drain(W); snapAll(W); }
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (solved(S[i])) { queueScript(W, d.after); drain(W); snapAll(W); }
+  }
+  // A solved puzzle uncovers what was hidden and plays what happens.
+  function playAfter(i) {
+    const d = STEPS[i];
+    anim.pause();
+    W = world(d); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to the point its words end on.
+  function setStill(n) {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, n == null ? d.script : d.script.slice(0, n)); drain(W); snapAll(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing helpers =================
+  let G = null;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  function S_(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; G.appendChild(n); return n; }
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const pth = (cls, d) => S_('path', { class: cls, d });
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const dot = (cls, cx, cy, r) => S_('circle', { class: cls, cx: r1(cx), cy: r1(cy), r });
+  function inG(alpha, fn) { if (!(alpha > 0.001)) return; const keep = G; G = S_('g', alpha < 0.999 ? { opacity: r2(alpha) } : {}); fn(); G = keep; }
+  const fa = (t0, dur) => (t0 == null ? 1 : K.ease(K.clamp((W.t - t0) / (dur || FX), 0, 1)));
+  // Anything drawn from one value crossfades from its old value when that value changes.
+  function xf(o, key, draw) {
+    const c = fa(o.chT[key]);
+    if (c < 1 && o.prev[key] !== undefined && o.prev[key] !== o[key]) { inG(1 - c, () => draw(o.prev[key])); inG(c, () => draw(o[key])); }
+    else draw(o[key]);
+  }
+  const veilA = (key) => (W.veil[key] ? 0 : W.unT[key] == null ? 1 : fa(W.unT[key]));
+  function wire(o, key, paths, a, dots) {
+    a = a == null ? 1 : a;
+    const draw = (v) => { paths.forEach((d) => pth(v ? 'w1' : 'w0', d)); (dots || []).forEach((p) => dot(v ? 'd1' : 'd0', p[0], p[1], 3.2)); };
+    if (a < 0.999) inG(1 - a, () => { paths.forEach((d) => pth('wq', d)); (dots || []).forEach((p) => dot('dq', p[0], p[1], 3.2)); });
+    inG(a, () => xf(o, key, draw));
+  }
+  function digit(o, key, x, y, a, anchor) {
+    a = a == null ? 1 : a;
+    if (a < 0.999) inG(1 - a, () => tx(x, y, '?', 'wv', anchor));
+    inG(a, () => xf(o, key, (v) => tx(x, y, String(v), v ? 'wv on' : 'wv', anchor)));
+  }
+  function swBox(o, key, x, y, wd, h) {
+    xf(o, key, (v) => { S_('rect', { class: 'sw' + (v ? ' on' : ''), x, y, width: wd, height: h, rx: 6 }); tx(x + wd / 2, y + h / 2 + 5.5, String(v), v ? 'dg on' : 'dg'); });
+  }
+  // Gates point right: inputs on the left, the output on the right.
+  function orPath(gx, y) {
+    const bx = gx - 2;
+    return 'M' + bx + ' ' + (y - 20) + 'Q' + (gx + 10) + ' ' + y + ' ' + bx + ' ' + (y + 20) + 'Q' + (gx + 28) + ' ' + (y + 20) + ' ' + (gx + 50) + ' ' + y + 'Q' + (gx + 28) + ' ' + (y - 20) + ' ' + bx + ' ' + (y - 20) + 'Z';
+  }
+  function norG(gx, y, bad) { pth(bad ? 'gate bad' : 'gate', orPath(gx, y)); dot(bad ? 'bub bad' : 'bub', gx + 54, y, 4); if (!bad) tx(gx + 24, y + 4.5, 'NOR', 'gl'); }
+  function andG(x, y) { pth('gate', 'M' + x + ' ' + (y - 16) + 'H' + (x + 18) + 'A16 16 0 0 1 ' + (x + 18) + ' ' + (y + 16) + 'H' + x + 'Z'); tx(x + 16, y + 4.5, 'AND', 'gl'); }
+  function notG(x, y) { pth('gate', 'M' + x + ' ' + (y - 10) + 'L' + (x + 20) + ' ' + y + 'L' + x + ' ' + (y + 10) + 'Z'); dot('bub', x + 24, y, 4); }
+  function cutA() { return W.cut ? fa(W.cutT) : 1 - fa(W.cutT); }
+  // The stored bit, always shown: Q in large type, or Invalid when Q and Q̄ are both 0.
+  function stored(x, y, o, aq, redA) {
+    S_('rect', { class: 'sbox', x, y, width: 64, height: 78, rx: 8 });
+    inG(redA, () => S_('rect', { class: 'sbox bad', x, y, width: 64, height: 78, rx: 8 }));
+    tx(x + 32, y + 18, 'Stored', 'tgs'); tx(x + 32, y + 33, 'bit Q', 'tgs');
+    const nor = o.kind === 'nor';
+    const lab = (q, b) => (nor && !q && !b ? 'Invalid' : String(q));
+    const cq = fa(o.chT.q), cb = nor ? fa(o.chT.qb) : 1, c = Math.min(cq, cb);
+    const now = lab(o.q, o.qb), old = lab(cq < 1 ? o.prev.q : o.q, cb < 1 ? o.prev.qb : o.qb);
+    const put = (s) => (s === 'Invalid' ? tx(x + 32, y + 62, s, 'inv') : tx(x + 32, y + 67, s, 'big'));
+    if (aq < 0.999) inG(1 - aq, () => tx(x + 32, y + 67, '?', 'big'));
+    inG(aq, () => { if (old !== now && c < 1) { inG(1 - c, () => put(old)); inG(c, () => put(now)); } else put(now); });
+  }
+
+  // ================= the rung =================
+  const RX0 = 16, RX1 = 324, RY = 58, RYS = 118, XA = 112, XB = 200, PH = 14;
+  // A push button's bar moves: a normally open one is pushed onto its terminals, a normally closed one off them.
+  function pushBtn(R, key, x, nc, litKey) {
+    const c = fa(R.chT[key], 0.25), p0 = c < 1 ? R.prev[key] : R[key], pos = K.lerp(p0 || 0, R[key], c);
+    xf(R, litKey, (lit) => {
+      const L = lit ? ' lit' : '';
+      dot('term' + L, x - PH, RY, 2.4); dot('term' + L, x + PH, RY, 2.4);
+      const by = nc ? K.lerp(RY + 2.6, RY + 10, pos) : K.lerp(RY - 9, RY - 2.6, pos);
+      ln('bar' + L, x - PH - 2, by, x + PH + 2, by);
+      const tp = by - (nc ? 21 : 11);
+      ln('stem', x, by, x, tp); ln('head', x - 6, tp, x + 6, tp);
+    });
+  }
+  function drawRung(R) {
+    ln('rail', RX0, 22, RX0, 146); ln('rail', RX1, 22, RX1, 146);
+    wire(R, 'cond', ['M' + RX0 + ' ' + RY + 'H' + (72 - PH), 'M' + (72 + PH) + ' ' + RY + 'H' + XA, 'M' + XB + ' ' + RY + 'H249', 'M275 ' + RY + 'H' + RX1], 1, [[XA, RY], [XB, RY]]);
+    wire(R, 'cS', ['M' + XA + ' ' + RY + 'H' + (156 - PH), 'M' + (156 + PH) + ' ' + RY + 'H' + XB]);
+    const ca = cutA();
+    wire(R, 'cM', ['M' + XA + ' ' + RY + 'V' + RYS + 'H151', 'M161 ' + RYS + 'H' + XB + 'V96', 'M' + XB + ' 80V' + RY]);
+    if (ca < 0.999) inG(1 - ca, () => wire(R, 'cM', ['M' + XB + ' 96V80']));
+    if (ca > 0.001) inG(ca, () => { ln('cap', XB - 4, 96, XB + 4, 96); ln('cap', XB - 4, 80, XB + 4, 80); tx(XB + 6, 92, 'cut', 'mut', 'start'); });
+    pushBtn(R, 'stop', 72, true, 'cond');
+    pushBtn(R, 'start', 156, false, 'cS');
+    xf(R, 'cM', (lit) => { const L = lit ? ' lit' : ''; ln('plate' + L, 151, RYS - 9, 151, RYS + 9); ln('plate' + L, 161, RYS - 9, 161, RYS + 9); });
+    xf(R, 'm', (v) => { if (v) ln('bridge' + (R.cM ? ' lit' : ''), 151, RYS, 161, RYS); });
+    xf(R, 'm', (v) => dot(v ? 'coil lit' : 'coil', 262, RY, 13));
+    tx(72, 28, 'Stop', 'lb'); tx(156, 28, 'Start', 'lb'); tx(156, 102, 'Seal-in M', 'lb'); tx(262, 38, 'Coil M', 'lb');
+    if (R.unused) tx(72, 84, 'unused', 'mut'); else digit(R, 'stop', 72, 84);
+    digit(R, 'start', 156, 84); digit(R, 'm', 156, 144); digit(R, 'm', 262, 84);
+  }
+
+  // ================= the OR gate with feedback =================
+  function drawOr(lt) {
+    const gx = 110, y = 70, inX = gx + 2.5;
+    tx(8, 65, 'A', 'rl', 'start'); wire(lt, 'sP', ['M24 60H' + inX]); digit(lt, 'sP', 44, 53);
+    pth('gate', orPath(gx, y)); tx(gx + 22, y + 4.5, 'OR', 'gl');
+    wire(lt, 'q', ['M' + (gx + 50) + ' ' + y + 'H214', 'M186 ' + y + 'V116H140'], 1, [[186, y]]);
+    const ca = cutA();
+    if (ca < 0.999) inG(1 - ca, () => wire(lt, 'q', ['M140 116H124']));
+    if (ca > 0.001) inG(ca, () => { ln('cap', 140, 112, 140, 120); ln('cap', 124, 112, 124, 120); tx(132, 134, 'cut', 'mut'); });
+    wire(lt, 'fin', ['M124 116H80V80H' + inX]);
+    digit(lt, 'q', 200, 63); digit(lt, 'fin', 96, 96);
+    tx(220, 75, 'Q', 'rl', 'start');
+    stored(256, 31, lt, 1, 0);
+  }
+
+  // ================= the latch: two NOR gates, and the gates that grow in front of it =================
+  const LN = { gx: 96, yU: 52, yL: 148, qJ: 170, bJ: 182, qV: 66, bV: 78, end: 214, lab: 220, bx: 256, by: 61, qd: [194, 45], bd: [198, 141], qin: [60, 132], bin: [72, 76], h: 172 };
+  const LW = { gx: 162, yU: 60, yL: 156, qJ: 232, bJ: 244, qV: 140, bV: 150, end: 252, lab: 256, bx: 272, by: 69, qd: [241, 53], bd: [232, 149], qin: [133, 140], bin: [144, 84], h: 196 };
+  function frontDraw(lt, kind, Y, inX) {
+    const yU = Y.yU, yL = Y.yL;
+    if (!lt.wide) {
+      tx(8, yU - 5, 'R', 'rl', 'start'); wire(lt, 'rP', ['M24 ' + (yU - 10) + 'H' + inX]); digit(lt, 'rP', 44, yU - 17);
+      tx(8, yL + 15, 'S', 'rl', 'start'); wire(lt, 'sP', ['M24 ' + (yL + 10) + 'H' + inX]); digit(lt, 'sP', 44, yL + 3);
+      return;
+    }
+    const rLab = () => { tx(8, 47, 'R', 'rl', 'start'); digit(lt, 'rP', 44, 35); };
+    const sLab = () => { tx(8, 179, 'S', 'rl', 'start'); digit(lt, 'sP', 44, 167); };
+    const andR = () => { andG(104, 50); wire(lt, 'fr', ['M138 50H' + inX]); tx(144, 43, 'R', 'lb'); digit(lt, 'fr', 156, 43); };
+    const andS = () => { andG(104, 166); wire(lt, 'fs', ['M138 166H' + inX]); tx(144, 188, 'S', 'lb'); digit(lt, 'fs', 156, 188); };
+    if (kind === 'none') {
+      wire(lt, 'rP', ['M24 42H96V50H' + inX]); rLab();
+      wire(lt, 'sP', ['M24 174H96V166H' + inX]); sLab();
+    } else if (kind === 'rp') {
+      wire(lt, 'rP', ['M24 42H96V50H' + inX, 'M60 42V158H66'], 1, [[60, 42]]); rLab();
+      notG(66, 158); wire(lt, 'nr', ['M94 158H104']); digit(lt, 'nr', 99, 151);
+      wire(lt, 'sP', ['M24 174H104']); sLab();
+      andS();
+    } else {
+      swBox(lt, 'e', 52, 95, 32, 26); tx(68, 89, 'E', 'rl');
+      wire(lt, 'e', ['M84 108H92', 'M92 58V158', 'M92 58H104', 'M92 158H104'], 1, [[92, 108]]);
+      if (kind === 'e') { wire(lt, 'rP', ['M24 42H104']); rLab(); wire(lt, 'sP', ['M24 174H104']); sLab(); }
+      else {
+        swBox(lt, 'd', 6, 161, 32, 26); tx(22, 155, 'D', 'rl');
+        wire(lt, 'd', ['M38 174H104', 'M46 174V42H58'], 1, [[46, 174]]);
+        notG(58, 42); wire(lt, 'nd', ['M86 42H104']); digit(lt, 'nd', 95, 35);
+      }
+      andR(); andS();
+    }
+  }
+  function drawLatch(lt, k, showHist) {
+    const Y = lt.wide ? LW : LN, gx = Y.gx, yU = Y.yU, yL = Y.yL, inX = gx + 2.5, oX = gx + 58;
+    const aq = k === 0 ? Math.min(veilA('q'), veilA('out')) : 1, ab = k === 0 ? veilA('out') : 1;
+    const fA = lt.frontT == null ? 1 : fa(lt.frontT, FRONT);
+    if (fA < 0.999 && lt.prevFront) inG(1 - fA, () => frontDraw(lt, lt.prevFront, Y, inX));
+    inG(fA, () => frontDraw(lt, lt.front, Y, inX));
+    norG(gx, yU); norG(gx, yL);
+    // Both gates and the stored bit turn red while Q and Q̄ are both 0.
+    const cq = fa(lt.chT.q), cb = fa(lt.chT.qb), c = Math.min(cq, cb);
+    const qOld = cq < 1 ? lt.prev.q : lt.q, bOld = cb < 1 ? lt.prev.qb : lt.qb;
+    const redA = K.lerp(!qOld && !bOld ? 1 : 0, !lt.q && !lt.qb ? 1 : 0, c) * Math.min(aq, ab);
+    inG(redA, () => { norG(gx, yU, true); norG(gx, yL, true); });
+    // The outputs and the two crossing feedback wires.
+    wire(lt, 'q', ['M' + oX + ' ' + yU + 'H' + Y.end, 'M' + Y.qJ + ' ' + yU + 'V' + (yU + 22) + 'L' + Y.qV + ' ' + (yL - 32) + 'V' + (yL - 27)], aq, [[Y.qJ, yU]]);
+    const ca = k === 0 && !lt.wide ? cutA() : 0;
+    if (ca < 0.999) inG(1 - ca, () => wire(lt, 'q', ['M' + Y.qV + ' ' + (yL - 27) + 'V' + (yL - 17)], aq));
+    if (ca > 0.001) inG(ca, () => { ln('cap', Y.qV - 3, yL - 27, Y.qV + 3, yL - 27); ln('cap', Y.qV - 3, yL - 17, Y.qV + 3, yL - 17); tx(Y.qV + 6, yL - 18, 'cut', 'mut', 'start'); });
+    wire(lt, 'qin', ['M' + Y.qV + ' ' + (yL - 17) + 'V' + (yL - 10) + 'H' + inX], aq);
+    wire(lt, 'qb', ['M' + oX + ' ' + yL + 'H' + Y.end, 'M' + Y.bJ + ' ' + yL + 'V' + (yL - 22) + 'L' + Y.bV + ' ' + (yU + 32) + 'V' + (yU + 10) + 'H' + inX], ab, [[Y.bJ, yL]]);
+    digit(lt, 'q', Y.qd[0], Y.qd[1], aq); digit(lt, 'qb', Y.bd[0], Y.bd[1], ab);
+    digit(lt, 'qin', Y.qin[0], Y.qin[1], aq, 'end'); digit(lt, 'qb', Y.bin[0], Y.bin[1], ab, 'end');
+    tx(Y.lab, yU + 5, 'Q', 'rl', 'start'); tx(Y.lab, yL + 5, QB, 'rl', 'start');
+    stored(Y.bx, Y.by, lt, aq, redA);
+    if (showHist && lt.hist) inG(veilA('hist') * fa(lt.histT), () => tx(Y.bx + 32, Y.by + 97, 'last pressed ' + lt.hist, 'mut'));
+  }
+
+  // ================= the flip-flops and their timing diagram =================
+  function drawFF(f, aq) {
+    const jk = f.kind === 'jk', qy = jk ? 80 : 58, cy = jk ? 80 : 102;
+    const rows = jk ? [['J', 'j', 48], ['CLK', 'clk', 80], ['K', 'k', 112]] : [['D', 'd', 58], ['CLK', 'clk', 102]];
+    rows.forEach((r) => { tx(8, r[2] + 5, r[0], 'lb', 'start'); swBox(f, r[1], 44, r[2] - 12, 32, 24); wire(f, r[1], ['M76 ' + r[2] + 'H124']); });
+    S_('rect', { class: 'ffbox', x: 124, y: jk ? 26 : 30, width: 90, height: jk ? 108 : 100, rx: 6 });
+    tx(169, jk ? 18 : 22, jk ? 'JK flip-flop' : 'D flip-flop', 'lb');
+    if (jk) { tx(131, 53, 'J', 'lb', 'start'); tx(131, 117, 'K', 'lb', 'start'); } else tx(131, 63, 'D', 'lb', 'start');
+    pth('tri', 'M124 ' + (cy - 8) + 'L135 ' + cy + 'L124 ' + (cy + 8));
+    tx(207, qy + 5, 'Q', 'lb', 'end');
+    wire(f, 'q', ['M214 ' + qy + 'H266'], aq); digit(f, 'q', 240, qy - 7, aq);
+    stored(266, 41, f, aq, 0);
+  }
+  function drawTl(w) {
+    const tl = w.tl, jk = w.ff.kind === 'jk', sNow = curS(w, tl);
+    const rows = jk ? [['CLK', 'clk'], ['J', 'j'], ['K', 'k'], ['Q', 'q']] : [['CLK', 'clk'], ['D', 'd'], ['Q', 'q']];
+    const aT = veilA('trace'), cover = tl.cover != null && aT < 0.999 ? tl.cover : null;
+    const qHi = 30 + 40 * (rows.length - 1), bottom = qHi + 26;
+    tx(8, 16, 'edge', 'tgs', 'start');
+    tl.edges.forEach((e) => {
+      if (e.s > sNow + 1e-6) return;
+      inG(fa(e.t0, GROW), () => {
+        const x = sx(e.s);
+        if (cover != null && e.s >= cover - 1e-6) { ln('tick', x, 22, x, qHi - 9); inG(aT, () => ln('tick', x, qHi - 9, x, bottom)); }
+        else ln('tick', x, 22, x, bottom);
+        tx(x, 16, String(e.n), 'tgs');
+      });
+    });
+    rows.forEach((r, i) => {
+      const hi = 30 + 40 * i, lo = hi + 20, sig = r[1];
+      tx(8, lo - 3, r[0], 'lb', 'start');
+      const path = (sEnd, strict) => {
+        let d = 'M' + TX0 + ' ' + (tl.init[sig] ? hi : lo);
+        tl.ev.forEach((e) => { if (e.sig === sig && (strict ? e.s < sEnd - 1e-9 : e.s <= sEnd + 1e-9)) d += 'H' + r1(sx(e.s)) + 'V' + (e.v ? hi : lo); });
+        return d + 'H' + r1(sx(sEnd));
+      };
+      const cls = sig === 'q' ? 'trq' : 'tr';
+      if (sig === 'q' && cover != null) {
+        pth(cls, path(cover, true));
+        inG(aT, () => pth(cls, path(sNow)));
+        inG(1 - aT, () => {
+          const x0 = sx(cover), x1 = Math.max(sx(sNow), x0 + 16);
+          S_('rect', { class: 'cover', x: r1(x0), y: hi - 7, width: r1(x1 - x0), height: 34, rx: 4 });
+          tx((x0 + x1) / 2, hi + 15, '?', 'q');
+        });
+      } else pth(cls, path(sNow));
+    });
+    tx(8, bottom + 18, 'A high line is 1. A low line is 0.', 'mut', 'start');
+  }
+  function drawList(w) {
+    tx(12, 22, 'The changes, in order', 'tgs', 'start');
+    const a = fa(w.itemT);
+    LIST.forEach((s, i) => {
+      const y = 52 + 28 * i, n = i + 1;
+      const hl = (w.item === n ? a : 0) + (w.prevItem === n && w.item !== n ? 1 - a : 0);
+      inG(hl, () => S_('rect', { class: 'rowhl', x: 6, y: y - 19, width: 328, height: 27, rx: 5 }));
+      tx(20, y, String(n), 'tg', 'start'); tx(42, y, s, 'lb', 'start');
+    });
+  }
+  const JKT = [[0, 0, 'hold Q'], [1, 0, 'set Q to 1'], [0, 1, 'clear Q to 0'], [1, 1, 'toggle Q']];
+  function drawTable(f) {
+    tx(40, 24, 'J', 'th'); tx(84, 24, 'K', 'th'); tx(124, 24, 'At each rising edge', 'th', 'start');
+    ln('rule', 16, 33, 324, 33);
+    const cj = fa(f.chT.j), ck = fa(f.chT.k), a = Math.min(cj, ck);
+    const pj = cj < 1 ? f.prev.j : f.j, pk = ck < 1 ? f.prev.k : f.k;
+    JKT.forEach((r, i) => {
+      const y = 58 + 26 * i, on = r[0] === f.j && r[1] === f.k, was = r[0] === pj && r[1] === pk;
+      inG(on ? (was ? 1 : a) : was ? 1 - a : 0, () => S_('rect', { class: 'rowhl', x: 16, y: y - 18, width: 308, height: 25, rx: 4 }));
+      tx(40, y, String(r[0]), 'td'); tx(84, y, String(r[1]), 'td'); tx(124, y, r[2], 'td', 'start');
+    });
+  }
+
+  // ================= what the picture says =================
+  function rungSay(R, w) {
+    if (R.stop && R.start) return 'On the rung, Stop has broken the coil\'s only path, so the coil is out.';
+    if (R.stop) return 'On the rung, Stop holds the coil out.';
+    if (R.start) return 'On the rung, Start feeds the coil.';
+    if (R.m) return 'The seal-in holds the coil in the same way.';
+    return w.cut ? 'The coil is out too, with its seal-in cut.' : 'The coil is out.';
+  }
+  function sayFF(w) {
+    const f = w.ff, tl = w.tl, last = tl.last, e = tl.edges[tl.edges.length - 1];
+    const rise = !!(last && last.kind === 'clk' && last.v === 1 && e);
+    if (f.kind === 'jk') {
+      if (rise) return ['J and K are both 0, so Q held at ' + f.q, 'J is 1, so Q was set to 1', 'K is 1, so Q was cleared to 0', 'J and K are both 1, so Q flipped to ' + f.q][2 * e.k + e.j] + ' at edge ' + e.n + '.';
+      return 'J is ' + f.j + ' and K is ' + f.k + ', so the next rising edge will ' + ['hold Q at ' + f.q, 'set Q to 1', 'clear Q to 0', 'flip Q to ' + NOT(f.q)][2 * f.k + f.j] + '.';
+    }
+    if (!e) return 'Q is ' + f.q + '. It waits for the first rising edge of the clock.';
+    if (last && last.kind === 'd' && f.d !== f.q) return 'D is now ' + f.d + ', but Q stays at ' + f.q + ' until the next rising edge.';
+    if (rise) return 'At edge ' + e.n + ', D was ' + e.d + ', so Q ' + (e.q0 === f.q ? 'stayed at ' : 'became ') + f.q + '.';
+    return 'Q holds ' + f.q + ' until the next rising edge.';
+  }
+  function sayNow() {
+    const w = W, lt = w.L[0], R = w.rung;
+    if (w.mode === 'ff') return sayFF(w);
+    if (w.mode === 'twin') {
+      const a = w.L[0], b = w.L[1], pr = [];
+      if (a.sP) pr.push('S is pressed on the left latch');
+      if (b.rP) pr.push('R is pressed on the right one');
+      if (pr.length) return pr.join(', and ') + '.' + (w.pend ? ' The gates are settling, one after the other.' : '');
+      if (w.pend) return 'The gates are settling, one after the other.';
+      const side = (l, nm) => (l.hist ? 'The ' + nm + ' one was last pressed ' + l.hist + ', so it holds ' + l.q + '.' : 'The ' + nm + ' one holds ' + l.q + '.');
+      return 'Both latches have S and R at 0. ' + side(a, 'left') + ' ' + side(b, 'right');
+    }
+    if (w.mode === 'or') {
+      if (w.pend) return 'The OR gate and the coil are settling.';
+      if (lt.sP) return 'A is 1, so the OR gives Q = 1. Start feeds the coil.';
+      if (lt.q) return 'A is back at 0, but Q is fed back into the OR. So Q stays at 1, as the seal-in holds the coil in.';
+      if (w.cut) return 'With the feedback cut, the OR sees only A. So Q follows A, as the coil does without its seal-in.';
+      return 'A is 0, and so is the fed-back Q. So the OR gives 0, and the coil is out.';
+    }
+    if (w.mode === 'dl' && lt.front === 'none') return 'The SR latch holds Q at ' + lt.q + '.';
+    if (w.mode === 'dl' && lt.front === 'e') return 'Two AND gates now sit in front of S and R. E feeds both. With E at 0, S and R both read 0.';
+    if (w.pend) return 'The gates are settling, one after the other.';
+    if (w.mode === 'dl') return lt.e ? 'E is 1, so D gets through to S, and NOT D to R. Q follows D, so Q is ' + lt.q + '.' : 'E is 0, so both AND gates give 0. The latch holds Q at ' + lt.q + ', whatever D does.';
+    let t;
+    if (!lt.q && !lt.qb) t = 'S and R are both 1, so both NOR gates give 0. ' + QB + ' is no longer the opposite of Q.';
+    else if (lt.front === 'rp' && lt.sP && lt.rP) t = 'R blocks S at the new AND gate. So pressing both acts as R alone, and Q clears to 0.';
+    else if (lt.fr) t = 'R is 1, so the upper gate gives Q = 0. The lower gate then sees two 0s and gives ' + QB + ' = 1.';
+    else if (lt.fs) t = 'S is 1, so the lower gate gives ' + QB + ' = 0. The upper gate then sees two 0s and gives Q = 1.';
+    else if (lt.race) t = 'Both were let go together, and the latch settled at ' + lt.q + ' by chance.';
+    else if (lt.q) t = 'S and R are both 0. Q feeds a 1 into the lower gate, so ' + QB + ' stays at 0 and Q stays at 1.';
+    else if (w.cut) t = 'With the feedback cut, the lower gate sees only S. So Q cannot stay at 1 once S is 0.';
+    else t = 'S and R are both 0. ' + QB + ' feeds a 1 into the upper gate, so Q stays at 0.';
+    if (R) t += ' ' + rungSay(R, w);
+    return t;
+  }
+  function latchAria(lt, name, aq, ab) {
+    const out = aq < 0.5 || ab < 0.5 ? (ab < 0.5 ? 'Both outputs are covered.' : 'Q is covered.') : !lt.q && !lt.qb ? 'Q and ' + QB + ' are both 0, which is invalid.' : 'Q is ' + lt.q + ' and ' + QB + ' is ' + lt.qb + '.';
+    return name + ' with S at ' + lt.fs + ' and R at ' + lt.fr + '. ' + out;
+  }
+
+  // ================= painting =================
+  function setVB(svgEl, h) { const v = '0 0 340 ' + h; if (svgEl.getAttribute('viewBox') !== v) svgEl.setAttribute('viewBox', v); }
+  function paint() {
+    const w = W, pic = w.pic, lt = w.L[0];
+    const k1 = w.mode === 'twin' ? 'twin' : pic.list ? 'list' : w.mode === 'ff' ? (w.ff.kind === 'jk' ? 'table' : null) : w.rung ? 'rung' : null;
+    el('w1').hidden = !k1;
+    G = el('g1'); G.textContent = '';
+    let a1 = '';
+    if (k1 === 'rung') {
+      setVB(el('p1'), 154); drawRung(w.rung);
+      const R = w.rung;
+      a1 = 'A start-stop rung. Start is ' + (R.start ? 'pressed' : 'let go') + (R.unused ? ', Stop is unused' : ', Stop is ' + (R.stop ? 'pressed' : 'let go')) + (w.cut ? ', the seal-in wire is cut' : '') + ', and the coil is ' + (R.m ? 'in.' : 'out.');
+    } else if (k1 === 'twin') { setVB(el('p1'), LN.h); drawLatch(w.L[0], 1, true); a1 = latchAria(w.L[0], 'The left latch', 1, 1); }
+    else if (k1 === 'list') { setVB(el('p1'), 136); drawList(w); a1 = 'The changes, in order: ' + LIST.join(', then ') + '.'; }
+    else if (k1 === 'table') { setVB(el('p1'), 150); drawTable(w.ff); a1 = 'At each rising edge: ' + JKT.map((r) => 'J ' + r[0] + ' and K ' + r[1] + ', ' + r[2]).join('; ') + '.'; }
+    el('p1').setAttribute('aria-label', a1);
+    G = el('g2'); G.textContent = '';
+    let a2 = '';
+    if (w.mode === 'or') {
+      setVB(el('p2'), 140); drawOr(lt);
+      a2 = 'An OR gate with its output Q wired back to its second input' + (w.cut ? ', that wire cut' : '') + '. A is ' + lt.sP + ' and Q is ' + lt.q + '.';
+    } else if (w.mode === 'ff') {
+      const aT = veilA('trace'), f = w.ff;
+      setVB(el('p2'), 140); drawFF(f, aT);
+      a2 = 'A ' + (f.kind === 'jk' ? 'JK flip-flop with J at ' + f.j + ' and K at ' + f.k : 'D flip-flop with D at ' + f.d) + ' and CLK at ' + f.clk + '. ' + (aT < 0.5 ? 'Q is covered.' : 'Q is ' + f.q + '.');
+    } else if (w.mode === 'twin') { setVB(el('p2'), LN.h); drawLatch(w.L[1], 1, true); a2 = latchAria(w.L[1], 'The right latch', 1, 1); }
+    else {
+      setVB(el('p2'), (lt.wide ? LW : LN).h); drawLatch(lt, 0, !!pic.hist);
+      a2 = latchAria(lt, lt.front === 'd' ? 'A D latch, E at ' + lt.e + ' and D at ' + lt.d + ',' : 'Two cross-fed NOR gates', Math.min(veilA('q'), veilA('out')), veilA('out'));
+    }
+    el('p2').setAttribute('aria-label', a2);
+    el('w3').hidden = w.mode !== 'ff';
+    G = el('g3'); G.textContent = '';
+    if (w.mode === 'ff') {
+      setVB(el('p3'), w.ff.kind === 'jk' ? 200 : 160); drawTl(w);
+      el('p3').setAttribute('aria-label', 'A timing diagram with ' + w.tl.edges.length + ' rising edges marked and numbered' + (veilA('trace') < 0.5 ? ', Q covered after edge ' + (w.pic.cover) : '') + '.');
+    }
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st), w = W, lt = w.L[0];
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    // The buttons and switches follow the picture, and show only where they can be used.
+    const pl = pressLive(), fl = ffLive(), orm = w.mode === 'or';
+    el('tools').hidden = !(pl || fl);
+    btnS.el.hidden = !pl; btnR.el.hidden = !pl || orm; btnB.el.hidden = !pl || orm; clkBtn.el.hidden = !fl;
+    setL(btnS, orm ? 'Start · A' : 'Start · S');
+    if (lt) {
+      btnS.el.setAttribute('aria-pressed', lt.sP ? 'true' : 'false');
+      btnR.el.setAttribute('aria-pressed', lt.rP && !lt.sP ? 'true' : 'false');
+      btnB.el.setAttribute('aria-pressed', lt.sP && lt.rP ? 'true' : 'false');
+      if (lt.sP && lt.rP) btnS.el.setAttribute('aria-pressed', 'false');
+    }
+    let anyTg = false;
+    Object.keys(TG).forEach((id) => {
+      const v = tgVal(id), live = tgLive(id);
+      if (TG[id].get() !== v) TG[id].set(v, true);
+      pushed[id] = v;
+      TG[id].el.hidden = !live;
+      anyTg = anyTg || live;
+    });
+    el('ctl').hidden = !anyTg;
+    replayBtn.el.hidden = !d.show || held || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const tipText = !canPlay() ? '' : pl ? 'Tap a button to press it. Tap it again to let go.' : eLive() ? 'Flip E and D, and watch when Q follows D.'
+      : fl ? (w.ff.kind === 'jk' ? 'Each tap of Step clock turns CLK over. Flip J or K between taps.' : 'Each tap of Step clock turns CLK over. Flip D between taps.') : '';
+    const tip = el('tip'); tip.textContent = tipText; tip.hidden = !tipText;
+    const say = el('say'), sayOn = !held && !finished && (d.show || sol || w.acted), sayText = sayOn ? sayNow() : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    // The puzzle.
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = st.hint;
+      else if (st.res === 'empty') said = d.kind === 'pick' ? 'Choose one first.' : 'Type your answer first.';
+      else if (st.res === 'unreadable') said = 'That does not read as a number.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sol;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { layout(i); paint(); }
+  window.addEventListener('resize', () => render(at()));
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    else Object.keys(TG).forEach((id) => {
+      // Dan's own flip of a switch.
+      if (pushed[id] != null && !!p[id] !== pushed[id] && tgLive(id)) { userAct(); applyTg(W, id, !!p[id]); pushed[id] = !!p[id]; }
+    });
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet()) { drain(W); snapAll(W); }
+    render(i);
+    if (!quiet() && busy(W) && !anim.playing()) anim.play();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const T = (name) => STEPS[N_(name)];
+  const run = (pic, acts) => { const w = world({ pic }); (acts || []).forEach((a) => { a(w); drain(w); }); return w; };
+  const endOf = (i, mode, n) => {
+    const d = STEPS[i], w = world(d), list = mode === 'after' ? d.after : d.script;
+    queueScript(w, n == null ? list : list.slice(0, n)); drain(w); snapAll(w);
+    return w;
+  };
+  function settleTime(i) {
+    const d = STEPS[i], w = world(d);
+    queueScript(w, d.script);
+    let k = 0;
+    while (busy(w) && k++ < 1200) advance(w, 1 / 60);
+    return w.t;
+  }
+
+  K.check('An S-R latch is two NOR gates, the output of each fed back to an input of the other, and it holds its bit after S or R is let go', () => {
+    const table = [[0, 0, 1], [0, 1, 0], [1, 0, 0], [1, 1, 0]].every((r) => NOR(r[0], r[1]) === r[2]);
+    const w = run(PIC.sr, [P('s', 1)]), lt = w.L[0], set = lt.q === 1 && lt.qb === 0;
+    P('s', 0)(w); drain(w); const kept = lt.q === 1 && lt.qb === 0;
+    P('r', 1)(w); drain(w); const clr = lt.q === 0 && lt.qb === 1;
+    P('r', 0)(w); drain(w);
+    return table && set && kept && clr && lt.q === 0 && lt.qb === 1;
+  }, { source: SRC1 });
+  K.check('An OR gate whose output feeds back to its input latches in the 1 state after any time A is 1, and follows A once that wire is cut', () => {
+    const w = run(PIC.or, [P('s', 1), P('s', 0)]), lt = w.L[0], kept = lt.q === 1;
+    setCut(w, true); drain(w); const drop = lt.q === 0;
+    P('s', 1)(w); drain(w); const up = lt.q === 1;
+    P('s', 0)(w); drain(w);
+    return kept && drop && up && lt.q === 0;
+  }, { source: SRC3 });
+  K.check('A normally open seal-in contact in parallel with the momentary Start keeps the coil in after Start is let go', () => {
+    const w = run(PIC.sr, [P('s', 1), P('s', 0)]), R = w.rung, kept = R.m === 1 && R.cM === 1;
+    P('r', 1)(w); drain(w); const out = R.m === 0;
+    P('r', 0)(w); drain(w); const stays = R.m === 0;
+    setCut(w, true); P('s', 1)(w); drain(w); const inn = R.m === 1;
+    P('s', 0)(w); drain(w);
+    return kept && out && stays && inn && R.m === 0;
+  }, { source: SRC2 });
+  K.check('Pressed together, Stop wins on the rung while both NOR outputs go to 0. Let go together, the latch settles at 1 or at 0. An AND gate with NOT R in front of S makes R win', () => {
+    const seen = {};
+    for (let k = 0; k < 12; k++) {
+      const w = run(PIC.both, [P('b', 1)]), lt = w.L[0];
+      if (!(w.rung.m === 0 && lt.q === 0 && lt.qb === 0)) return false;
+      P('b', 0)(w); drain(w);
+      if (lt.q + lt.qb !== 1 || w.rung.m !== 0) return false;
+      seen[lt.q] = true;
+    }
+    const r = run(PIC.rp, []), inv = r.L[0].q === 0 && r.L[0].qb === 0;
+    setFront(r, 'rp'); drain(r);
+    const rw = [[0, 0], [1, 0], [0, 1], [1, 1]].every((c) => { const f = frontsOf({ front: 'rp', sP: c[0], rP: c[1] }); return !(f.s && f.r) && (c[1] ? f.s === 0 && f.r === 1 : f.s === c[0] && f.r === 0); });
+    return !!(seen[0] && seen[1]) && inv && r.L[0].q === 0 && r.L[0].qb === 1 && r.rung.m === 0 && rw;
+  });
+  K.check('The D latch: Q follows D while E is 1, keeps what it had while E is 0, and S and R are never both 1', () => {
+    for (const q0 of [0, 1]) for (const e of [0, 1]) for (const dv of [0, 1]) {
+      const w = world({ pic: { mode: 'dl', L: [{ wide: true, front: 'd', q: q0, qb: NOT(q0) }] } });
+      setLt(w, 'e', e); setLt(w, 'd', dv); drain(w);
+      const lt = w.L[0];
+      if (lt.q !== (e ? dv : q0) || lt.qb !== NOT(lt.q) || (lt.fs && lt.fr)) return false;
+    }
+    return true;
+  });
+  K.check('On the rising edges of the clock signal, the data input D is sampled and passed to the Q output, and a pulse of D between two edges never reaches Q', () => {
+    const w = endOf(N_('The D flip-flop')), tl = w.tl;
+    const sampled = tl.edges.length === 4 && tl.edges.every((e) => valAt(tl, 'q', e.s) === valAt(tl, 'd', e.s));
+    const onlyAtEdges = tl.ev.every((e) => e.sig !== 'q' || tl.edges.some((g) => g.s === e.s));
+    const e2 = tl.edges[1].s, e3 = tl.edges[2].s;
+    const pulse = tl.ev.some((e) => e.sig === 'd' && e.v === 1 && e.s > e2 && e.s < e3) && valAt(tl, 'd', e3) === 0 && valAt(tl, 'q', e2) === 0 && valAt(tl, 'q', e3) === 0;
+    let ok = true;
+    for (let k = 0; k < 40 && ok; k++) {
+      const v = world({ pic: { mode: 'ff', ff: { kind: 'd' } } });
+      for (let n = 0; n < 30; n++) { if (rand() < 0.5) clockW(v); else inputW(v, 'd', NOT(v.ff.d)); }
+      const t2 = v.tl;
+      ok = t2.edges.every((e) => valAt(t2, 'q', e.s) === valAt(t2, 'd', e.s)) && t2.ev.every((e) => e.sig !== 'q' || t2.edges.some((g) => g.s === e.s));
+    }
+    return sampled && onlyAtEdges && pulse && ok;
+  }, { source: SRC4 });
+  K.check('The JK flip-flop at each rising edge: J and K at 0 hold Q, J alone sets it, K alone clears it, and both at 1 flip it', () => {
+    const rows = [0, 1].every((q) => nextQ({ kind: 'jk', j: 0, k: 0, q }) === q && nextQ({ kind: 'jk', j: 1, k: 0, q }) === 1 && nextQ({ kind: 'jk', j: 0, k: 1, q }) === 0 && nextQ({ kind: 'jk', j: 1, k: 1, q }) === NOT(q));
+    const w = endOf(N_('The JK flip-flop')), tl = w.tl;
+    const flips = tl.edges.length === 3 && tl.edges.map((e) => valAt(tl, 'q', e.s)).join('') === '101';
+    const table = JKT.every((r) => r[2] === ['hold Q', 'set Q to 1', 'clear Q to 0', 'toggle Q'][2 * r[1] + r[0]]);
+    return rows && flips && table;
+  });
+  K.check('The typed answers come from the rule: 0, 1, 0, 1 and 1101, and each slip from its named mistake', () => {
+    const t3 = T('What is Q?'), t9 = T('The D latch holds'), t11 = T('A pulse between edges'), t13 = T('Three toggles'), t14 = T('Four edges');
+    const ok3 = t3.answer === NOR(0, 1) && t3.slips[0].value === NOR(0, 0);
+    const w9 = endOf(N_('The D latch holds'), 'after');
+    const ok9 = w9.L[0].q === t9.answer && t9.slips[0].value === w9.L[0].d;
+    const tl11 = world(t11).tl, e2 = tl11.edges[1].s, e3 = tl11.edges[2].s;
+    const pulse = Math.max.apply(null, tl11.ev.filter((e) => e.sig === 'd' && e.s > e2 && e.s < e3).map((e) => e.v));
+    const ok11 = valAt(tl11, 'q', e2) === 0 && valAt(tl11, 'q', e3) === t11.answer && t11.slips[0].value === pulse;
+    const tl13 = world(t13).tl;
+    const ok13 = tl13.edges.length === 3 && valAt(tl13, 'q', tl13.edges[2].s) === t13.answer && t13.slips[0].value === valAt(tl13, 'q', tl13.edges[1].s) && t13.slips[1].value === tl13.edges.length;
+    const tl14 = world(t14).tl, qs = tl14.edges.map((e) => valAt(tl14, 'q', e.s)), ds = tl14.edges.map((e) => valAt(tl14, 'd', e.s));
+    const late = [tl14.init.q].concat(qs.slice(0, 3)).join('');
+    const ok14 = ds.join('') === '1101' && qs.join('') === t14.want && t14.answer === Number(qs.join('')) && t14.slips[0].value === Number(late) &&
+      t14.slips[1].value === Number(qs.map((v, i) => (i < 2 ? v : 1)).join(''));
+    return ok3 && ok9 && ok11 && ok13 && ok14;
+  });
+  K.check('Every demonstration settles 3 to 5 s after its screen opens, on the state its words end on, and a press of S shows Q at 1 within a second', () => {
+    const timed = STEPS.every((d, i) => !d.show || (d.dur >= 3 && d.dur <= 5 && d.script.every((e) => e[0] <= d.dur - 0.4) && settleTime(i) <= d.dur + 0.02));
+    const s1 = endOf(N_('Feedback holds a 1')), s1h = endOf(N_('Feedback holds a 1'), 'script', 2);
+    const s2 = endOf(N_('The SR latch')), s2h = endOf(N_('The SR latch'), 'script', 2);
+    const s4 = endOf(N_('Same inputs, different bits'));
+    const s6 = endOf(N_('Both at once')), s6h = endOf(N_('Both at once'), 'script', 1);
+    const s8 = endOf(N_('The D latch')), s10 = endOf(N_('The D flip-flop')), s12 = endOf(N_('The JK flip-flop'));
+    const shows = s1.cut && s1.L[0].q === 0 && s1.rung.m === 0 && s1h.L[0].q === 1 && s1h.L[0].sP === 0 && s1h.rung.m === 1 && s1h.rung.cM === 1 &&
+      s2.L[0].q === 0 && s2.L[0].qb === 1 && s2.rung.m === 0 && s2h.L[0].q === 1 && s2h.L[0].sP === 0 && s2h.rung.m === 1 &&
+      s4.L[0].q === 1 && s4.L[0].hist === 'S' && s4.L[1].q === 0 && s4.L[1].hist === 'R' && s4.L.every((l) => !l.sP && !l.rP) &&
+      s6.L[0].q + s6.L[0].qb === 1 && s6.rung.m === 0 && s6h.L[0].q === 0 && s6h.L[0].qb === 0 && s6h.rung.m === 0 &&
+      s8.L[0].front === 'd' && s8.L[0].e === 0 && s8.L[0].d === 0 && s8.L[0].q === 1 &&
+      s10.tl.edges.length === 4 && s12.tl.edges.length === 3;
+    const a3 = endOf(N_('What is Q?'), 'after'), a5 = endOf(N_('Which came last?'), 'after'), a7 = endOf(N_('S and R both held'), 'after');
+    const a9 = endOf(N_('The D latch holds'), 'after'), a11 = endOf(N_('A pulse between edges'), 'after'), a13 = endOf(N_('Three toggles'), 'after');
+    const a14 = endOf(N_('Four edges'), 'after'), a15 = endOf(N_('Make Stop win'), 'after');
+    const afters = !a3.veil.q && a3.L[0].q === 0 && !a5.veil.hist && !a7.veil.out && a7.L[0].q === 0 && a7.L[0].qb === 0 &&
+      !a9.veil.q && a9.L[0].q === 1 && a9.item === 3 && [a11, a13, a14].every((x) => !x.veil.trace) &&
+      a15.L[0].front === 'rp' && a15.L[0].q === 0 && a15.L[0].qb === 1;
+    const w = world({ pic: PIC.sr });
+    pressW(w, 's', 1);
+    let k = 0;
+    while (w.L[0].q !== 1 && k++ < 600) advance(w, 1 / 60);
+    return !!(timed && shows && afters) && w.t <= 1;
+  });
+
+  K.ready();
+</script>

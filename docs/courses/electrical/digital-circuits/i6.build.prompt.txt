@@ -1,0 +1,484 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Digital circuits: from contacts to counters
+Idea: Adding with gates (A chain of full adders, small gate circuits that each add one column and its carry, adds whole binary numbers as you would on paper.)
+Kind: mechanism
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the carry walking from stage to stage into the top place, worth −32, so 17 + 19 reads −28 with the overflow lamp red, when you press Add.
+Title (the app shows it above the frame, so do not repeat it): The adder chain
+The rule (the app shows it just above the frame, under "What you're looking at"): Fifteen small screens work on one adder chain. Two rows of bit switches sit across the top, A above B, four bits each. Above each place its weight is written in small figures: 1 on the right, then 2, 4 and 8. A switch marked Six bits adds two more places on the left, worth 16 and 32. Under each column sits a box marked FA, for full adder. So the boxes form a chain from right to left. A carry wire runs out of each box's left side into the right side of the next box. The rightmost box has a carry in, shown as 0 or 1. The leftmost box's carry out ends at a small lamp marked Carry out. Each box gives one sum bit below it, and the sum bits make the answer row.
+
+An Add button sends the two numbers through. The boxes settle one at a time from the right, slowly enough to follow. Each box shows its sum bit and its carry only once the carry from its right has arrived. That is why the left box is always last. A carry wire lights when it carries a 1.
+
+Tap any box and it opens into its parts, in a panel under the chain. Inside are two half adders and an OR gate. Each half adder is an XOR gate giving a sum and an AND gate giving a carry. The OR gate joins the two carries. Every wire in the open box shows its 1 or 0. On a phone the open box stacks its two half adders one above the other, with the OR below them.
+
+A switch marked Subtract draws a NOT gate on each B input. The flipped bits are shown going into the boxes, and the first carry in is set to 1.
+
+Three readouts sit in a row under the answer row. Unsigned reads the answer with every weight positive. Signed reads it with the top weight negative, −8 for four bits and −32 for six. The Overflow lamp goes red when the two numbers going into the top box have the same top bit and the answer's top bit differs. That is two numbers of the same sign giving an answer of the other sign. With Subtract on, the flipped B is what goes into the top box. At narrow widths the readouts wrap onto a new line, each kept whole. On a phone the six-bit chain narrows its boxes to fit.
+
+A row such as 0110 lists its bits with the largest weight on the left.
+
+Screen 1, do, a typed answer. The chain is covered by a card marked Recall. “What is 7 + (−5)?” Answer: 2. Slips: 12, hint “That adds 5. Adding −5 takes 5 away.”; −2, hint “That is 5 − 7. Start at 7 and count down 5.” A right answer shows “Still there.” Why: “Adding −5 is the same as taking 5 away. So 7 + (−5) = 7 − 5 = 2. The adder subtracts this way too, as you will see at the end.”
+
+Screen 2, show. The boxes are hidden. A = 0101 and B = 0011 are written as a sum, one above the other. The answer builds one column at a time from the right. Each carry is written small above the next column: 0 carry 1, then 0 carry 1, then 0 carry 1, then 1. The answer reads 1000. The words: “Binary adds column by column, just as on paper. 1 + 1 is two, which binary writes as 10. So the column writes 0 and carries 1. 0101 + 0011 carries three times and gives 1000. That is 5 + 3 = 8.” Read: the same words. Still: the finished sum with its three carries.
+
+Screen 3, do, a typed answer. A = 0110 and B = 0111 written as a sum, with the answer row empty. “Add 0110 and 0111 on paper. What four bits do you get?” Answer: 1101. Slips: 0001, hint “That drops every carry. Where two 1s meet, write 0 and carry 1 left.”; 1001, hint “That loses a carry. The third column adds 1 + 1 and the carry. That makes three, written 11.” Why: “From the right, 0 + 1 = 1. Then 1 + 1 = 10, so write 0 and carry 1. Then 1 + 1 + 1 = 11, so write 1 and carry 1. Then 0 + 0 + 1 = 1. So the answer is 1101. That is 8 + 4 + 1 = 13, and 6 + 7 = 13.”
+
+Screen 4, show. One column alone. Switches A and B feed an open half adder. An XOR gate leads to Sum and an AND gate to Carry. A table of four rows beside it lights each row in turn. 0 and 0 give sum 0, carry 0. 0 and 1, or 1 and 0, give sum 1, carry 0. 1 and 1 give sum 0, carry 1. The words: “One column of two bits has four cases. The sum is 1 when exactly one bit is 1, which is XOR. The carry is 1 only when both are, which is AND. These two gates make a half adder.” Read: the same words. Still: the table with all four rows and the switches at 1 and 1.
+
+Screen 5, do, choose. The half adder with A = 1 and B = 1, its outputs covered. “A half adder gets A = 1 and B = 1. What does it give?” Options: “Sum 0, carry 1” (right); “Sum 1, carry 0”, hint “XOR gives 0 when both inputs are 1.”; “Sum 1, carry 1”, hint “That is 11, which is three. 1 + 1 is two, written 10.” Why: “XOR of 1 and 1 is 0. AND of 1 and 1 is 1. Carry 1 and sum 0 read together as 10, which is two.”
+
+Screen 6, show. A = 0110 and B = 0111 on the chain. The third box from the right opens with A = 1, B = 1 and a carry in of 1. The first half adder gives sum 0 and carry 1. The second adds the carry in to that 0 and gives sum 1, carry 0. The OR gives a carry out of 1. The words: “A middle column must add three bits: A, B and the carry from its right. The first half adder adds A and B. The second adds the carry in to their sum. An OR gate passes on a carry when either half adder carries. The whole block is a full adder.” Read: the same words. Still: the open box with every wire's value.
+
+Screen 7, do, choose. An open box with A = 1, B = 0 and a carry in of 1, its outputs covered. “A full adder gets A = 1, B = 0 and a carry in of 1. What does it give?” Options: “Sum 0, carry out 1” (right); “Sum 1, carry out 0”, hint “That leaves out the carry in. 1 + 0 + 1 is two, written 10.”; “Sum 0, carry out 0”, hint “The second half adder carries, because both its inputs are 1.” Why: “The first half adder gives sum 1, carry 0. The second adds the carry in, 1 + 1, and gives sum 0, carry 1. The OR passes that carry on. Three bits adding to two give 10.”
+
+Screen 8, show. Four boxes in a chain, A = 0110, B = 0111, carry in 0. Add runs. The 2s box settles with sum 0 and its carry wire lights. The 4s box settles with sum 1 and its carry wire lights. Then the 8s box settles with sum 1. The answer row reads 1101 and Unsigned reads 13. Signed and Overflow are hidden. The words: “Four full adders side by side add two four-bit numbers. Each carry out is wired to the next carry in. Each stage needs the carry from its right. So the carry walks left one stage at a time. The left stage gives its final bit last.” Read: the same words. Still: the chain at 1101, its two carry wires lit, and Unsigned at 13.
+
+Screen 9, do, a typed answer. Six bits on. A = 010001, which is 17, and B = 010011, which is 19. The answer row and the readouts are covered, with a ? on Signed. “The six-bit chain adds 17 and 19. What will the Signed readout show?” Answer: −28. Slips: 36, hint “That is the true sum. Six signed bits reach only +31. The top place is worth −32.”; −4, hint “That treats the top bit as a minus sign on 00100. It is a weight of −32, so −32 + 4.” Why: “17 + 19 = 36, which is 100100. Signed, the top place is worth −32. So the same bits read −32 + 4 = −28.”
+
+Screen 10, show. Six bits, A = 010001 and B = 010011. Add runs, and the carries walk left. The answer row reads 100100. Unsigned reads 36, Signed reads −28, and the Overflow lamp goes red. The words: “The chain gives 100100, which is 36 unsigned. Signed, the top place is worth −32. So the same bits read −32 + 4 = −28. Six signed bits reach only +31, so 36 cannot fit. The overflow lamp goes red.” Read: the same words. Still: the answer 100100, Unsigned 36, Signed −28 and the lamp red.
+
+Screen 11, do, a typed answer. Four bits, A = 0110 and B = 0111, the answer 1101 showing and Unsigned at 13. Signed and Overflow are covered. “Read signed, what number is the answer 1101?” Answer: −3. Slips: 13, hint “That is the unsigned reading. Signed, the top place is worth −8.”; −5, hint “That treats the top bit as a minus sign on 101. It is a weight of −8, so −8 + 4 + 1.” Why: “−8 + 4 + 1 = −3. But 6 + 7 is 13. Four signed bits reach only +7. Two positive numbers gave a negative answer, so the signed answer has overflowed.”
+
+Screen 12, show. Four bits, A = 0111 and B = 0101. Subtract switches on. A NOT appears on each B input, 1010 goes into the boxes, and the first carry in turns to 1. Add runs. The answer row reads 0010 and the Carry out lamp lights. Unsigned and Signed both read 2, and the Overflow lamp stays off. The words: “Subtract puts a NOT on each B input and sets the first carry in to 1. That flips B and adds one. So 5 counts as −5, and 7 − 5 gives 0010, which is 2. The carry out of the top is dropped, and the overflow lamp stays off.” Read: the same words. Still: Subtract on, the NOTs drawn, the answer 0010, Carry out lit and Overflow off.
+
+Screen 13, do, a typed answer. Subtract on, A = 0110 and B = 0011, the answer row covered. “With Subtract on, the chain works out 0110 − 0011. What four bits does it give?” Answer: 0011. Slips: 1001, hint “That adds 0011. With Subtract on, B is flipped and the first carry is 1.”; 0010, hint “That flips B but leaves out the first carry of 1. Flip, then add one.” Why: “Flipping 0011 gives 1100, and the carry in adds one. So B counts as 1101, which is −3. 0110 + 1101 = 1 0011. Drop the carry out, and 0011 is 3, which is 6 − 3.”
+
+Screen 14, do, choose. Four bits, A = 1100 and B = 1010. Add has run. The answer row reads 0110 and the Carry out lamp is lit. Signed and Overflow are covered. “Read signed, 1100 + 1010 gives 0110. Is that answer right?” Options: “No, two negatives gave a positive” (right); “Yes, the carry out is just dropped”, hint “Dropping the carry works only when the sign comes out right. Here −4 + (−6) is −10, below −8.”; “Yes, 0110 is +6”, hint “Two negative numbers cannot add to a positive. The answer has overflowed.” Why: “1100 is −4 and 1010 is −6. So the true answer is −10. Four signed bits reach down only to −8. Two negatives gave a positive, so the answer overflowed.”
+
+Screen 15, do, choose. Subtract on, with the rightmost box marked by a ring. “With Subtract on, the rightmost stage gets a carry in of 1. What must that stage be?” Options: “A full adder, which has a carry in” (right); “A half adder, since nothing comes from its right”, hint “When adding, nothing does. Subtract feeds a 1 into it. A half adder has no input for that.”; “An OR gate, since it only passes a carry”, hint “An OR alone cannot make a sum bit. The stage must add A, the flipped B and the 1.” Why: “Subtract adds the one by setting the first carry in to 1. So even the rightmost stage adds three bits. Only a full adder takes three.”
+
+Some screens show an idea. The rest ask you to try it.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The carry is slowed right down so you can watch it walk. Real gates switch far faster than you could see. But each still takes a short time, so a long chain settles later than a short one. Faster adders work out the carries ahead with extra gates. They are not shown here. Adders inside computers are usually much wider than six bits and work the same way. Each box is drawn as two half adders and an OR. A chip may build a full adder from other gates. It gives the same truth table. The Overflow lamp judges the signed reading only. Read unsigned, a carry out of the top stage on an add means the answer did not fit. The Carry out lamp shows that.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 14 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 15 (the stepper): 0 (control)
+- Bits in each number, the opening chain: 4 (assumed)
+- Bits in each number, with Six bits on: 6 (assumed)
+- 7 + (−5), the recall: 2 (computed)
+- 0101 + 0011, 5 + 3: 8 (computed)
+- Cases for a column of two bits, 2 × 2: 4 (computed)
+- 0110 + 0111, 6 + 7, read unsigned: 13 (computed)
+- First six-bit number, an example: 17 (assumed)
+- Second six-bit number, an example: 19 (assumed)
+- 17 + 19, the true sum: 36 (computed)
+- Top weight, six signed bits: -32 (computed)
+- Largest six-bit signed number: 31 (computed)
+- 100100 read signed, −32 + 4: -28 (computed)
+- Top weight, four signed bits: -8 (computed)
+- Largest four-bit signed number: 7 (computed)
+- 1101 read signed, −8 + 4 + 1: -3 (computed)
+- 0111 + 1011 with the carry out dropped, 7 − 5: 2 (computed)
+- 0110 − 0011 by flip and add one, 6 − 3: 3 (computed)
+- 1101 read signed, B after flip and add one: -3 (computed)
+- 1100 read signed: -4 (computed)
+- 1010 read signed: -6 (computed)
+- −4 + (−6), the true sum: -10 (computed)
+- 0110 read signed, the overflowed answer: 6 (computed)
+- 1001 read signed, 7 flipped and one added: -7 (computed)
+- 5 − 7, the worked example, 1110 read signed: -2 (computed)
+- Meter reading before the carry runs, an example: 999 (assumed)
+- Meter reading after the carry runs: 1000 (computed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+A row of small gate circuits adds two binary numbers the way you add them on paper. Each circuit adds one column and the carry from its right, then passes its own carry to the left.
+
+In binary, 1 + 1 makes two, which is written 10. So a column with two 1s writes 0 and carries 1. A column of two bits has four cases. Its sum bit is 1 when exactly one bit is 1. Its carry is 1 only when both are. So the sum is an XOR gate and the carry is an AND gate. Those two gates make a half adder. Every column but the rightmost may also get a carry from its right. So it has three bits to add. A half adder has only two inputs, so it would lose that carry. A full adder takes all three: A, B and the carry in. Two half adders build it. The first adds A and B. The second adds the carry in to their sum. An OR gate gives a carry out when either half adder carries. They never both carry. The second can carry only when the first's sum is 1, and then the first has not carried.
+
+Four full adders side by side add two four-bit numbers. Each carry out is wired to the next stage's carry in. So 0110 + 0111 goes just as it would on paper. The 2s column carries. The 4s column adds three 1s and carries again. The answer is 1101, which is 13. The carry walks from stage to stage. So the left stage cannot give its final bit until every carry has reached it. Each stage added makes the wait longer. This chain is cal…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Half-Adder | Combinational Logic Functions | Electronics Textbook (https://www.allaboutcircuits.com/textbook/digital/chpt-9/half-adder/): "The Σ column is our familiar XOR gate, while the C out column is the AND gate"
+[2] Full-Adder | Combinational Logic Functions | Electronics Textbook (https://www.allaboutcircuits.com/textbook/digital/chpt-9/full-adder/): "Our adder needs three inputs; a, b, and the carry from the previous sum, and we can use our two-input adder to build a three input adder"
+[3] Pearson BTEC International Level 3 in Engineering (http://qualifications.pearson.com/content/dam/pdf/btec-international-level-3/engineering/specification-and-sample-assessments/btecint-eng-specification.pdf): "hierarchical design, e.g. 4-bit adder made from 4 full-adder units each being combinations of half adder units made from discrete gates"
+[4] Negative Binary Numbers | Binary Arithmetic | Electronics Textbook (https://www.allaboutcircuits.com/textbook/digital/chpt-2/negative-binary-numbers): "simply invert all the bits of that number, changing all 1’s to 0’s and vice versa (to arrive at what is called the one’s complement) and then add one"
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: mechanism). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: mechanism -->
+<style>
+  .push .floor { stroke: var(--k-strong); stroke-width: 2; }
+  .push .tick { stroke: var(--k-line); stroke-width: 2; }
+  .push .box { fill: var(--k-panel); stroke: var(--k-muted); stroke-width: 2; }
+  .push .mass { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .push .yours { stroke: var(--k-accent2); fill: var(--k-accent2); stroke-width: 4; }
+  .push .grip { stroke: var(--k-accent); fill: var(--k-accent); stroke-width: 4; }
+  .push .most { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .push .hand { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  .push .lab { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .push .lab.limit { fill: var(--k-muted); }
+</style>
+
+<p class="lead">Drag the round handle (or the slider) to push the box harder, and watch how hard the floor pushes back.</p>
+
+<svg class="push" id="scene" viewBox="0 0 340 170" role="img" aria-label="">
+  <g id="ticks"></g>
+  <line class="floor" x1="0" y1="100" x2="340" y2="100"/>
+  <rect class="box" id="box" x="150" y="40" width="80" height="60" rx="6"/>
+  <text class="mass" x="190" y="75" text-anchor="middle">20 kg</text>
+  <g id="yours"></g>
+  <line class="most" id="most" y1="122" y2="122" x2="232"/>
+  <g class="k-after-move" id="grip"></g>
+  <circle class="hand" id="hand" cy="70" r="10"/>
+  <g id="labels"></g>
+</svg>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<p class="caption">Example numbers: the floor grips with up to half the box's weight, kept while sliding (simplified: usually a little less).</p>
+
+<script>
+  // Source [1] of the lesson: static friction matches the push, up to a limit.
+  const SOURCE = 'https://en.wikipedia.org/wiki/Friction';
+  const M = 20, G = 9.81, GRIP = 0.5;          // the example box and floor (assumed values)
+  const MOST = GRIP * M * G;                   // the most the floor can grip with: 98.1 N
+  // A simplification, said in the caption: the grip stays at MOST while the box slides (real
+  // sliding friction is usually a little lower than the most a floor grips a box at rest).
+  const S = 0.75;                              // drawing units per newton, the same for both arrows
+  const N = (f) => K.fmt(f, { decimals: Number.isInteger(f) ? 0 : 1 }) + ' N';
+  // Sliding, what is left of the push after the grip speeds the box up (a negative one slows it).
+  const accel = (push) => (push - MOST) / M;
+
+  // The cause Dan controls: his push, by dragging the handle or the slider (they move together).
+  // A drag near the limit lands on it exactly (snap).
+  const push = K.control({ id: 'push', label: 'Your push', min: 0, max: 160, step: 1, value: 40, unit: 'N', snap: [MOST], into: '#controls' });
+  K.stage('#scene', '#controls');
+  const handX = (f) => 136 - f * S;
+  K.drag('#hand', { control: 'push', toValue: (x) => (136 - x) / S });   // its first touch reveals, like a slider move
+
+  // The pure model, for a box that starts at rest: the floor pushes back as hard as the push, up to its limit.
+  K.model((p) => ({ grip: Math.min(p.push, MOST), slides: p.push > MOST ? 'yes' : 'no' }));
+
+  // The box's own state while it slides. The motion runs whenever the push beats the grip, and
+  // stops when the box stands still again: no Play button, the push is what starts it.
+  let speed = 0, slid = 0;
+  const slide = K.anim({ button: false, step: (dt) => {
+    speed = Math.max(0, speed + accel(push.get()) * dt);
+    slid += speed * dt;
+    draw(K.params(), K.outputs());
+    return speed > 0 || push.get() > MOST;
+  } });
+
+  const svg = document.getElementById('scene');
+  // A straight arrow from x1 to x2 at height y: a line and a filled head.
+  function arrow(g, x1, x2, y, cls) {
+    g.textContent = '';
+    const dir = x2 > x1 ? 1 : -1;
+    if (Math.abs(x2 - x1) < 12) return null;
+    const line = K.svg('line', { class: cls, x1, y1: y, x2: x2 - dir * 9, y2: y });
+    g.append(line, K.svg('path', { class: cls, d: `M${x2} ${y}l${-dir * 11} -7v14z` }));
+    return line;
+  }
+  document.getElementById('most').setAttribute('x1', 232 - MOST * S);
+
+  function draw(p, o) {
+    // The floor's marks drift back while the box slides (the view follows the box).
+    const off = (slid * 40) % 20, ticks = document.getElementById('ticks');
+    ticks.textContent = '';
+    for (let x = 10 - off; x < 350; x += 20) ticks.appendChild(K.svg('line', { class: 'tick', x1: x, y1: 101, x2: x - 8, y2: 111 }));
+    const hx = handX(p.push), grip = speed > 0 ? MOST : o.grip;
+    document.getElementById('hand').setAttribute('cx', hx);
+    const yours = arrow(document.getElementById('yours'), hx + 10, 148, 70, 'yours');
+    const gripLine = arrow(document.getElementById('grip'), 232, 232 - grip * S, 122, 'grip');
+    // Labels move with their arrows; K.labels keeps them off the arrows, the box and the limit line.
+    K.labels('#labels', [
+      { x: (hx + 148) / 2, y: 56, text: p.push ? 'push ' + N(p.push) : 'no push', class: 'lab' },
+      { x: 152, y: 126, text: 'grip limit ' + N(MOST), anchor: 'end', class: 'lab limit' },
+    ].concat(K.moved && grip ? [{ x: 232 - grip * S / 2, y: 148, text: 'floor\'s grip ' + N(grip), class: 'lab' }] : []),
+      { avoid: [yours, gripLine, '#most', '#box', '#hand'].filter(Boolean) });
+    svg.setAttribute('aria-label', 'A 20 kg box on a floor, pushed with ' + N(p.push) + (K.moved ? '; the floor grips back with ' + N(grip) + (speed > 0 ? ', and the box is sliding.' : ', and the box stays put.') : '.'));
+
+    let text;
+    if (!K.moved) text = 'The hand pushes with ' + N(p.push) + ' and the box stays put. How hard is the floor pushing back? Make your guess, then drag the handle.';
+    else if (p.push > MOST) text = 'The push (' + N(p.push) + ') is more than the floor can grip with (' + N(MOST) + '), so the box slides and keeps speeding up: ' + K.fmt(speed, { decimals: 1 }) + ' m/s now.';
+    else if (speed > 0) text = 'The push is less than the grip again, so the grip slows the sliding box down: ' + K.fmt(speed, { decimals: 1 }) + ' m/s now.';
+    else if (p.push === 0) text = 'No push, so the floor pushes back with nothing: its grip only ever answers a push.';
+    else text = 'The floor pushes back with exactly ' + N(o.grip) + ', as hard as the hand pushes, so the box stays put. It can grip with up to ' + N(MOST) + '.';
+    document.getElementById('say').textContent = text;
+  }
+  K.update((p, o) => {
+    if (p.push > MOST && !slide.playing()) slide.play();
+    draw(p, o);
+  });
+
+  // Known answers, worked by hand, and the rule as the source states it.
+  K.check('A 40 N push: the floor pushes back with exactly 40 N, and the box stays put', () => K.at({ push: 40 }).grip === 40 && K.at({ push: 40 }).slides === 'no');
+  K.check('The most grip is half the weight: 0.5 × 20 kg × 9.81 m/s² = 98.1 N', () => K.near(MOST, 98.1, 1e-9));
+  K.check('Just past it (100 N) the box slides; in this simplified model the grip stays at 98.1 N', () => { const o = K.at({ push: 100 }); return o.slides === 'yes' && K.near(o.grip, 98.1, 1e-9); });
+  K.check('Pushing 20 N more than the grip speeds the 20 kg box up by 1 m/s every second', () => K.near(accel(MOST + 20), 1, 1e-9));
+  K.check('Static friction matches the push, up to a most of μ × the weight pressing down', () =>
+    [0, 30, 60, 98, 98.1, 120, 160].every((f) => K.near(K.at({ push: f }).grip, Math.min(f, GRIP * M * G), 1e-9)), { source: SOURCE });
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

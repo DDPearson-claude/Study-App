@@ -1,0 +1,159 @@
+{
+ "iid": "i3",
+ "format": "steps",
+ "title": "Boolean algebra: fewer gates, same job",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the right-hand gate count fall from 5 to 2, with every row of the shared truth table still ticked, when you apply the rule cards one by one.",
+  "title": "Two circuits, one table",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "The same switches, A, B and C, feed two circuits. The left is a five-gate circuit for AB + BC(B + C). The right starts as a copy. One truth table lists all 8 input patterns. It holds both outputs and ticks rows that match. The lit row is the switches as they are now. Each side shows its gate count. Rule cards rewrite the right-hand circuit one step at a time. Its gate count falls while the ticks stay. A bubble dragged from a gate's output onto every input changes the gate's shape, AND to OR. One screen shows an example close permit for a generator breaker. Plus means OR, times means AND and a dash means NOT.",
+  "ignores": "The picture switches every gate the instant an input changes. Real gates take a short time to respond. That is one reason fewer gates in a row helps. The gate count treats a three-input AND as one gate, the same as a two-input one. Standard logic chips hold gates of one type in fixed numbers. So the cheapest build depends on which chips you use as well as on the count. The rule cards are applied by hand, one at a time. Nothing here proves a form is the shortest possible. It only shows that each step keeps every row the same.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 14 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Logic 1, full supply voltage present",
+    "value": 1,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Logic 0, no voltage",
+    "value": 0,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Rows for three inputs, 2 × 2 × 2",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows for two inputs, 2 × 2",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Boolean 1 + 1",
+    "value": 1,
+    "kind": "constant",
+    "source": 2
+   },
+   {
+    "label": "Gates in AB + BC(B + C)",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Gates in AB + BBC + BCC and in AB + BC + BC",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Gates in AB + BC",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Gates in B(A + C)",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Gates saved, 5 − 2",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows of eight where B(A + C) gives 1",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows of four where A + AB gives 1",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows where AB + BC + AC differs",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Breaker example, gates in DH′ + SH′",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Breaker example, gates in (D + S)H′",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Breaker example, contacts in DH′ + SH′",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Breaker example, contacts in (D + S)H′",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Breaker example, rows of eight that allow a close",
+    "value": 3,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "In a digital circuit, full supply voltage usually stands for 1 and no voltage for 0. Arithmetic with only those two values is called [[Boolean algebra]]. Its rules can rewrite a circuit's expression into a shorter one. No rule changes any row of the truth table. So the shorter circuit gives exactly the same outputs with fewer gates.\n\nThe rules come straight from contacts. Plus means OR, the same as contacts in parallel. Times means AND, the same as contacts in series. A dash means NOT, which is a normally closed contact. So every rule is something you could check on a rung. A contact in parallel with another on the same signal changes nothing. So A + A = A, and 1 + 1 = 1.[^2] That means Boolean plus is not binary addition. There is no carry. A contact in series with its own normally closed partner can never conduct, so A·A′ = 0. Put contact A in series with a pair of contacts, B and C, wired in parallel. It conducts through either branch, so A(B + C) = AB + AC. Brackets multiply out as in ordinary algebra. A letter shared by every term can be taken outside a bracket.\n\nTake a five-gate circuit, AB + BC(B + C). Multiply out the bracket to get AB + BBC + BCC. B·B is B and C·C is C, so that is AB + BC + BC. BC + BC is BC. That leaves AB + BC. Both terms hold B, so take it out: B(A + C). That is two gates, an OR and an AND. It performs the same function as the five. Fewer gates usually means less delay, less power, lower cost and more reliability. Fill both columns of the table and every row matches. But checking a few rows is not enough. A wrong version can match on seven rows of eight and differ on the other one.\n\nOne more rule moves a NOT through a bracket. (AB)′ is 0 only when A and B are both 1. A′ + B′ is 0 only when A′ and B′ are both 0, which is that same row. So (AB)′ = A′ + B′, and in the same way (A + B)′ = A′B′. This is [[De Morgan's theorem]]. Break the bar and change the sign. On a drawing, it is a moving bubble. A NAND acts the same as an OR with both inputs inverted, and a NOR the same as an AND with both inputs inverted.[^3]\n\n**Each Boolean rule leaves every row of the truth table unchanged. So a circuit rewritten by the rules does the same job, often with fewer gates.**"
+ },
+ "analogy": {
+  "text": "Think of simplifying a fraction. 12/16 and 3/4 are written differently, but they are the same amount. Boolean rules do the same to a circuit. AB + BC(B + C) and B(A + C) are written differently, but they give the same output on every row.",
+  "breaks": "A fraction has one simplest form, but a Boolean expression can have several equally short ones. Some Boolean rules, such as A + A = A, have no match in ordinary arithmetic. Boolean algebra also has no subtraction or division."
+ },
+ "practice": {
+  "text": "Work on paper first, from the drawing or the rung.\n\n- Write the circuit's expression, one gate at a time, from the inputs to the output.\n- Fill its truth table before you start. That is what every later step must match.\n- Apply one rule per line, and write its name in the margin.\n- Look for brackets to multiply out, a letter times itself, a repeated term, a letter with its own NOT, and a term that contains another whole.\n- Take a letter shared by every term outside a bracket.\n- Move a NOT through a bracket with De Morgan. Break the bar and change the sign.\n- Fill the table for the short form and compare every row. Count the gates, or the contacts, before and after.\n\n**Rule of thumb:** If one term contains another whole, the longer one goes. A + AB = A. The AB branch needs A shut as well, so it never adds a path. One row that differs means the short form is wrong.\n\n**Worked example:** Say a generator breaker may close in two cases. One is when the bus is dead and the shore breaker is open. The other is when the set is in sync and the shore breaker is open. Call these D for bus dead, S for in sync and H for shore breaker closed. This is an example, not any real board's scheme. Written case by case, it is DH′ + SH′. As a rung, that is two branches. Each has D or S in series with a normally closed shore contact. That makes 4 contacts. Take H′ outside: (D + S)H′. Now D and S sit in parallel. One normally closed shore contact sits in series with the pair. That makes 3 contacts. As gates, it falls from 4 to 3. Both forms allow a close on the same 3 rows of 8. These are D S H = 0 1 0, 1 0 0 and 1 1 0.\n\n**Common mistakes**\n- Taking 1 + 1 as 2. Plus is OR, so 1 + 1 = 1.\n- Trusting a short form after checking a few rows. Fill every row.\n- Breaking a De Morgan bar without changing the sign.\n- Losing a NOT when you take a letter outside a bracket.\n- Cancelling as in ordinary algebra. A + B = A + C does not mean B = C. When A is 1, both sides are 1 anyway."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Digital Signals and Gates | Logic Gates | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates",
+   "quote": "The absence of voltage represents a binary “0” and the presence of full DC supply voltage represents a binary “1.”"
+  },
+  {
+   "n": 2,
+   "title": "Boolean Algebraic Identities | Boolean Algebra | Electronics Textbook",
+   "url": "http://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-algebraic-identities",
+   "quote": "Thus, when we add a Boolean quantity to itself, the sum is equal to the original quantity: 0 + 0 = 0 , and 1 + 1 = 1 ."
+  },
+  {
+   "n": 3,
+   "title": "DeMorgan’s Theorems | Boolean Algebra | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems",
+   "quote": "an OR gate with all inputs inverted (a Negative-OR gate) behaves the same as a NAND gate, and an AND gate with all inputs inverted (a Negative-AND gate) behaves the same as a NOR gate"
+  }
+ ]
+}

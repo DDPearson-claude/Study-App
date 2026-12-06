@@ -1,0 +1,1245 @@
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 48rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task, .say, .fb, .why, .tip, .done p { max-width: 34rem; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 27rem; margin-inline: auto; touch-action: manipulation; }
+  .scene.wide { max-width: 46rem; }
+  /* Wires: bold at 1, thin at 0. */
+  .scene .gw { fill: none; stroke: var(--k-strong); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .gw.lit { stroke: var(--k-accent2); stroke-width: 3.2; }
+  .scene .jn { fill: var(--k-strong); }
+  .scene .jn.lit { fill: var(--k-accent2); }
+  .scene .gate { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; stroke-linejoin: round; }
+  .scene .bub { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .sw { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .sw.on { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2.5; }
+  .scene .sw.stuck { fill: var(--k-sunk); stroke: var(--k-warn); stroke-width: 1.8; stroke-dasharray: 3 2; }
+  .scene .lamp { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .scene .glow { fill: var(--k-fill2); stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .lampx { stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .hl { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .off { fill: var(--k-sunk); }
+  .scene .grid { stroke: var(--k-line); stroke-width: 1.2; }
+  .scene .cell { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1; }
+  .scene .litc { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; }
+  .scene .loop { fill-opacity: .12; stroke-width: 2.5; }
+  .scene .trace { fill: none; stroke: var(--k-accent2); stroke-width: 2; stroke-dasharray: 4 3; }
+  .scene .jump { fill: none; stroke: var(--k-amber-line); stroke-width: 2.2; stroke-linecap: round; }
+  .scene .jumph { fill: var(--k-amber-line); }
+  .scene .cut { stroke: var(--k-warn); stroke-width: 3; stroke-linecap: round; }
+  .scene .swatch { stroke-width: 3; stroke-linecap: round; }
+  .scene .key { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .nm { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .one { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .scene .tg { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .wn { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .scene .mut { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .hit { fill: var(--k-bg); fill-opacity: 0; cursor: pointer; }
+  .scene .lp { fill: var(--k-bg); fill-opacity: 0; cursor: crosshair; touch-action: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools .k-btn { flex: 1 1 8.5rem; min-height: 48px; height: auto; white-space: normal; line-height: 1.25; }
+  .tools .k-btn[aria-pressed="true"], .stkb .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .stuck { display: grid; gap: 10px; }
+  .stkrow .k-label { display: block; margin-bottom: 4px; }
+  .stkb .k-btn { flex: 1 1 6.5rem; min-height: 44px; height: auto; white-space: nowrap; }
+  .tip { font-size: .95rem; color: var(--k-muted); }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; max-width: 34rem; }
+  .picks .k-btn { justify-content: flex-start; min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">Three channel switches feed a vote, with its truth table, its Karnaugh map and the gates the map builds.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 300" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g></svg>
+    <p class="tip" id="tip"></p>
+    <div class="row tools" id="tools"></div>
+    <div class="stuck" id="stuck"></div>
+    <div class="row tools" id="board"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of the logic, not a real voting system. Bold wires carry a 1.</p>
+
+<script>
+  // ================= sources =================
+  const SRC2 = 'https://cache.industry.siemens.com/dl/files/377/24690377/att_937280/v3/24690377_Wiring_Voting_AI_V33_en.pdf';
+  const SRC3 = 'https://faculty.etsu.edu/tarnoff/ntes2150/Ch7_v02.pdf';
+  const SRC5 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems';
+  const FX = 0.5;      // a part fades in over this long
+  const LOOPG = 0.6;   // a loop's term follows it this far behind, and its gate as far again
+  const MDUR = 1.2;    // two map columns take this long to swap places
+  const el = (id) => document.getElementById(id);
+  const ABC = ['A', 'B', 'C'];
+  const bitsOf = (k, n) => { const b = []; for (let j = n - 1; j >= 0; j--) b.push((k >> j) & 1); return b; };
+  const pats = (n) => { const out = []; for (let k = 0; k < (1 << n); k++) out.push(bitsOf(k, n)); return out; };
+  const patIdx = (bits) => bits.reduce((s, v) => s * 2 + v, 0);
+  const bstr = (k, n) => bitsOf(k, n).join('');
+  const ix = (s) => parseInt(s, 2);
+  const uniqSort = (a) => a.filter((x, k) => a.indexOf(x) === k).sort((p, q) => p - q);
+  const GRAY = ['00', '01', '11', '10'], COUNT = ['00', '01', '10', '11'];
+  const CAT = ['var(--k-cat1)', 'var(--k-cat2)', 'var(--k-cat3)', 'var(--k-cat4)'];
+  const INS = [3, 5.5, 8];
+  const WORDS = ['none', 'one', 'two', 'three', 'four'];
+
+  // ================= the rules: functions, terms and loops =================
+  const FN = {
+    vote: { ns: ABC, f: (b) => (b[0] & b[1]) | (b[1] & b[2]) | (b[0] & b[2]), out: 'Trip', pref: ['11-', '-11', '1-1'] },
+    wrap: { ns: ABC, f: (b) => (b[0] === 0 && b[2] === 0 ? 1 : 0), out: 'Out', pref: [] },
+    corners: { ns: ['A', 'B', 'C', 'D'], f: (b) => (b[1] === 0 && b[3] === 0 ? 1 : 0), out: 'Out', pref: [] },
+    fan: { ns: ['H', 'D', 'P'], f: (b) => (b[0] & b[1]) | b[2], out: 'Fan', caps: ['hot', 'door shut', 'purge on'], pref: ['11-', '--1'] },
+  };
+  const ttOf = (fk) => pats(FN[fk].ns.length).map(FN[fk].f);
+  // A term is a cube: one character per input, 1 plain, 0 with a dash, - dropped.
+  const lits = (c) => c.split('').filter((ch) => ch !== '-').length;
+  const termText = (c, ns) => { let s = ''; c.split('').forEach((ch, j) => { if (ch === '1') s += ns[j]; else if (ch === '0') s += ns[j] + '′'; }); return s || '1'; };
+  const termVal = (c, b) => (c.split('').every((ch, j) => ch === '-' || +ch === b[j]) ? 1 : 0);
+  const rankIn = (pref, c) => { const r = pref.indexOf(c); return r < 0 ? 99 : r; };
+  const sortPref = (terms, pref) => terms.map((c, k) => ({ c, k })).sort((p, q) => rankIn(pref, p.c) - rankIn(pref, q.c) || p.k - q.k).map((p) => p.c);
+  const exprText = (terms, ns, pref) => (terms.length ? sortPref(terms, pref || []).map((c) => termText(c, ns)).join(' + ') : '0');
+  const rowTerms = (fk) => pats(FN[fk].ns.length).filter(FN[fk].f).map((b) => b.join(''));
+  function gateCount(terms, n) {
+    const ands = terms.filter((c) => lits(c) >= 2).length, or = terms.length >= 2 ? 1 : 0;
+    let nots = 0;
+    for (let j = 0; j < n; j++) if (terms.some((c) => c[j] === '0')) nots += 1;
+    return { ands, nots, or, n: ands + nots + or };
+  }
+  function gateWords(terms, n, nand) {
+    const g = gateCount(terms, n), parts = [];
+    if (nand) return g.n + ' NAND gates';
+    if (g.ands) parts.push(g.ands === 1 ? 'an AND' : g.ands + ' ANDs');
+    if (g.nots) parts.push(g.nots === 1 ? 'a NOT' : g.nots + ' NOTs');
+    if (g.or) parts.push('an OR');
+    if (!parts.length) return 'no gates';
+    const list = parts.length === 1 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+    return list + ': ' + g.n + (g.n === 1 ? ' gate' : ' gates');
+  }
+  // The simplest sum of products: the fewest terms, then the fewest letters, found by trying every set of prime terms.
+  function cubesN(n) { let out = ['']; for (let j = 0; j < n; j++) { const nx = []; out.forEach((s) => ['0', '1', '-'].forEach((ch) => nx.push(s + ch))); out = nx; } return out; }
+  const contains = (d, c) => d.split('').every((ch, j) => ch === '-' || ch === c[j]);
+  function simplest(col, n) {
+    const ones = []; col.forEach((v, k) => { if (v) ones.push(k); });
+    if (!ones.length) return [];
+    const imp = cubesN(n).filter((c) => col.every((v, k) => v || !termVal(c, bitsOf(k, n))));
+    const primes = imp.filter((c) => !imp.some((d) => d !== c && contains(d, c)));
+    let best = null;
+    for (let mask = 1; mask < (1 << primes.length); mask++) {
+      const set = primes.filter((_, j) => (mask >> j) & 1);
+      if (!ones.every((k) => set.some((c) => termVal(c, bitsOf(k, n))))) continue;
+      const cost = set.length * 100 + set.reduce((a, c) => a + lits(c), 0);
+      if (!best || cost < best.cost) best = { set, cost };
+    }
+    return best.set;
+  }
+  const minVote = () => sortPref(simplest(ttOf('vote'), 3), FN.vote.pref);
+  // The map: rows and columns in the order 00, 01, 11, 10 (or counting order, to show the slip).
+  function mapSpec(fk, order) {
+    const f = FN[fk], n = f.ns.length, rows = n === 4 ? GRAY : ['0', '1'], cols = order === 'count' ? COUNT : GRAY, at = {};
+    const cell = rows.map((rb, r) => cols.map((cb, c) => { const k = ix(rb + cb); at[k] = { r, c }; return k; }));
+    return { fk, n, ns: f.ns, rows, cols, R: rows.length, C: cols.length, at, cell, tt: ttOf(fk), pref: f.pref || [],
+      rowName: n === 4 ? f.ns[0] + f.ns[1] : f.ns[0], colName: n === 4 ? f.ns[2] + f.ns[3] : f.ns[1] + f.ns[2] };
+  }
+  const MSC = {};
+  const MS = (fk, order) => MSC[fk + (order || '')] || (MSC[fk + (order || '')] = mapSpec(fk, order));
+  // A run of rows or columns that may wrap round: its first index, or -1 if it has a gap.
+  function runOf(set, N) {
+    if (set.length === N) return 0;
+    for (let a = 0; a < set.length; a++) {
+      const s = set[a];
+      if (set.indexOf((s - 1 + N) % N) >= 0) continue;
+      for (let q = 0; q < set.length; q++) if (set.indexOf((s + q) % N) < 0) return -1;
+      return s;
+    }
+    return -1;
+  }
+  // A loop is kept if it is a rectangle of neighbouring cells, 1, 2 or 4 each way, all at 1.
+  function judge(cells, ms) {
+    const pos = cells.map((k) => ms.at[k]), Rs = uniqSort(pos.map((p) => p.r)), Cs = uniqSort(pos.map((p) => p.c));
+    const r0 = runOf(Rs, ms.R), c0 = runOf(Cs, ms.C);
+    const rect = Rs.length * Cs.length === cells.length && r0 >= 0 && c0 >= 0;
+    const zero = cells.some((k) => !ms.tt[k]);
+    const pow = [1, 2, 4].indexOf(Rs.length) >= 0 && [1, 2, 4].indexOf(Cs.length) >= 0;
+    const reason = zero ? 'zero' : !rect ? 'shape' : !pow ? 'size' : '';
+    const n = ms.n, cube = bitsOf(cells[0], n).map((b, j) => (cells.every((k) => bitsOf(k, n)[j] === b) ? String(b) : '-')).join('');
+    return { ok: !reason, reason, rect, r0, nr: Rs.length, c0, nc: Cs.length, cube, wraps: rect && (r0 + Rs.length > ms.R || c0 + Cs.length > ms.C) };
+  }
+  function piecesOf(J, ms) {
+    const split = (s, len, N) => (s + len <= N ? [[s, len, 0, 0]] : [[s, N - s, 0, 1], [0, s + len - N, 1, 0]]);
+    const out = [];
+    split(J.r0, J.nr, ms.R).forEach((rp) => split(J.c0, J.nc, ms.C).forEach((cp) => out.push({ r0: rp[0], nr: rp[1], oT: rp[2], oB: rp[3], c0: cp[0], nc: cp[1], oL: cp[2], oR: cp[3] })));
+    return out;
+  }
+  const matchCount = (cubes, ms) => pats(ms.n).filter((b, k) => (cubes.some((c) => termVal(c, b)) ? 1 : 0) === ms.tt[k]).length;
+  // What a stuck channel leaves: the working channels' rule, named as a vote when it is one.
+  function voteLeft(w) {
+    const f = FN[w.fn], ns = f.ns, work = ns.filter((s) => w.stk[s] == null), m = work.length;
+    const g = (bits) => f.f(ns.map((s) => (w.stk[s] != null ? w.stk[s] : bits[work.indexOf(s)])));
+    const col = pats(m).map(g), ex = exprText(simplest(col, m), work, f.pref), any = m < ns.length;
+    if (col.every((x) => x === 1)) return { k: 0, m, name: 'none, it always trips', ex: '', any };
+    if (col.every((x) => x === 0)) return { k: -1, m, name: 'none, it never trips', ex: '', any };
+    for (let k = 1; k <= m; k++) if (pats(m).every((b, j) => col[j] === (b.reduce((a, c) => a + c, 0) >= k ? 1 : 0))) return { k, m, name: WORDS[k] + ' of ' + WORDS[m], ex, any };
+    return { k: -2, m, name: 'a rule of its own', ex, any };
+  }
+
+  // ================= the pictures =================
+  const C4 = ['0000', '0010', '1000', '1010'];
+  const PIC = {
+    count: { fn: 'vote', parts: 'ST', hide: 'out' },
+    rows: { fn: 'vote', parts: 'STC', terms: true, circ: 'rows', rowsUp: true, focus: 'rows' },
+    row101: { fn: 'vote', parts: 'ST', terms: true, blank: 5, inp: { A: 1, B: 0, C: 1 } },
+    fill: { fn: 'vote', parts: 'STM', fillDemo: true, arrow: true, focus: 'fill' },
+    order: { fn: 'vote', parts: 'M', order: 'count', focus: 'swap' },
+    loop: { fn: 'vote', parts: 'SMC', circ: 'loops', draw: true },
+    fewest: { fn: 'vote', parts: 'SMC', circ: 'loops', draw: true, loops: [['011', '111']], focus: 'loop' },
+    red: { fn: 'vote', parts: 'M', draw: true, loops: [['101', '111', '110']], loopsAfter: [], focus: 'loop' },
+    wrap: { fn: 'wrap', parts: 'W', draw: true, fourUI: true, focus: 'loop' },
+    corners: { fn: 'corners', parts: 'SM', draw: true },
+    stuck1: { fn: 'vote', parts: 'STM', stkUI: true, verdLate: true },
+    stuck0: { fn: 'vote', parts: 'STM', stkUI: true, stk: { C: 0 }, hide: 'verdict' },
+    nand: { fn: 'vote', parts: 'SC', circ: 'min', nandUI: true, focus: 'nand' },
+    fan: { fn: 'fan', parts: 'SMC', circ: 'loops', draw: true, hide: 'vals', fanUI: true, focus: 'loop' },
+    letters: { fn: 'corners', parts: 'M', draw: true, hide: 'vals', focus: 'loop' },
+  };
+
+  // ================= worlds: one screen's switches, loops and what happens over time =================
+  function world(d, after) {
+    const pic = d.pic, loops = after && pic.loopsAfter ? pic.loopsAfter : pic.loops || [];
+    const w = { pic, fn: pic.fn, inp: Object.assign({ A: 0, B: 0, C: 0, D: 0, H: 0, P: 0 }, pic.inp || {}), stk: Object.assign({}, pic.stk || {}),
+      loops: loops.map((c) => ({ cells: uniqSort(c.map(ix)), t0: -99 })), sy: {}, t: 0, Q: [], hy: 0, revT: -99, fxEnd: -99,
+      focus: pic.focus || 'inp', fill: pic.fillDemo ? new Set() : null, fT: {}, arrowT: null, tsh: pic.rowsUp ? [null, null, null, null] : null,
+      nand: 0, nT: -99, four: false, fourT: -99, stT: -99, verdT: pic.verdLate ? null : -99, mA: 0, mB: 0, mT0: -99, drag: null, acted: false };
+    snapAll(w);
+    if (after) w.revT = 0;
+    return w;
+  }
+  const effIn = (w) => FN[w.fn].ns.map((s) => (w.stk[s] != null ? w.stk[s] : w.inp[s]));
+  const outNow = (w) => FN[w.fn].f(effIn(w));
+  function legalOf(w, ms) {
+    const out = []; let g = 0;
+    w.loops.forEach((L) => {
+      L.J = judge(L.cells, ms);
+      if (!L.J.ok) return;
+      L.col = CAT[g++ % 4];
+      out.push({ cube: L.J.cube, col: L.col, t0: L.t0 });
+    });
+    return out.map((o, k) => ({ o, k })).sort((p, q) => rankIn(ms.pref, p.o.cube) - rankIn(ms.pref, q.o.cube) || p.k - q.k).map((p) => p.o);
+  }
+  function slotTargets(w) {
+    const t = {};
+    if (w.pic.circ !== 'loops') return t;
+    legalOf(w, MS(w.fn, w.pic.order)).forEach((o, k) => { t[o.cube] = k; });
+    return t;
+  }
+  function mNow(w) { const p = K.clamp((w.t - w.mT0) / MDUR, 0, 1); return p >= 1 ? w.mB : K.lerp(w.mA, w.mB, K.ease(p)); }
+  function tween(w, dt) {
+    const k = 1 - Math.exp(-dt / 0.08), T = patIdx(effIn(w)), e = T - w.hy;
+    w.hy = Math.abs(e) < 2e-3 ? T : w.hy + e * k;
+    const S = slotTargets(w);
+    Object.keys(S).forEach((c) => { if (w.sy[c] == null) w.sy[c] = S[c]; else { const dd = S[c] - w.sy[c]; w.sy[c] = Math.abs(dd) < 2e-3 ? S[c] : w.sy[c] + dd * k; } });
+  }
+  function snapAll(w) {
+    w.hy = patIdx(effIn(w)); w.sy = slotTargets(w);
+    w.revT = -99; w.fxEnd = -99; w.nT = -99; w.fourT = -99; w.stT = -99; w.mA = w.mB; w.mT0 = -99;
+    if (w.verdT != null) w.verdT = -99;
+    if (w.arrowT != null) w.arrowT = -99;
+    if (w.tsh) w.tsh = w.tsh.map((t) => (t == null ? null : -99));
+    Object.keys(w.fT).forEach((k) => { w.fT[k] = -99; });
+    w.loops.forEach((L) => { L.t0 = -99; });
+  }
+  function settled(w) {
+    if (w.hy !== patIdx(effIn(w)) || w.t < w.fxEnd || w.t - w.mT0 < MDUR || w.t - w.revT < FX) return false;
+    const S = slotTargets(w);
+    return Object.keys(S).every((c) => w.sy[c] === S[c]);
+  }
+  const busy = (w) => w.Q.length > 0 || !settled(w);
+  function later(w, dt, fn, demo) { w.Q.push({ t: w.t + dt, fn, demo: !!demo }); w.Q.sort((p, q) => p.t - q.t); }
+  function advance(w, dt) { w.t += dt; let k = 0; while (w.Q.length && w.Q[0].t <= w.t + 1e-9 && k++ < 200) w.Q.shift().fn(w); }
+  function drain(w) { let k = 0; while (w.Q.length && k++ < 500) { const e = w.Q.shift(); w.t = Math.max(w.t, e.t); e.fn(w); } }
+  function queueScript(w, list) { (list || []).forEach((ev) => later(w, ev[0], ev[1], true)); }
+  const fx = (w, dur) => { w.fxEnd = Math.max(w.fxEnd, w.t + dur); };
+  function setPatK(w, k) {
+    const ns = FN[w.fn].ns, b = bitsOf(k, ns.length);
+    if (ns.some((s, j) => w.stk[s] != null && w.stk[s] !== b[j])) return false;
+    ns.forEach((s, j) => { if (w.stk[s] == null) w.inp[s] = b[j]; });
+    w.focus = 'inp';
+    return true;
+  }
+  function pushLoop(w, cells) {
+    cells = uniqSort(cells);
+    const key = cells.join();
+    if (w.loops.some((L) => L.cells.join() === key)) return;
+    w.loops.push({ cells, t0: w.t });
+    while (w.loops.length > 8) w.loops.shift();
+    w.focus = 'loop'; fx(w, 2 * LOOPG + FX);
+  }
+  const setPat = (s) => (w) => { setPatK(w, ix(s)); };
+  const setIn = (n, v) => (w) => { w.inp[n] = v; w.focus = 'inp'; };
+  const addLoop = (list) => (w) => { pushLoop(w, list.map(ix)); };
+  const fillTo = (k) => (w) => { w.fill.add(k); w.fT[k] = w.t; setPatK(w, k); w.focus = 'fill'; fx(w, FX); };
+  const arrowOn = (w) => { w.arrowT = w.t; fx(w, FX); };
+  const showTerm = (k) => (w) => { w.tsh[k] = w.t; w.focus = 'rows'; fx(w, FX); };
+  const stick = (n, v) => (w) => { w.stk[n] = v; w.stT = w.t; w.focus = 'inp'; fx(w, FX); };
+  const verdOn = (w) => { w.verdT = w.t; w.focus = 'inp'; fx(w, FX); };
+  const nandTo = (ph) => (w) => { w.nand = ph; w.nT = w.t; w.focus = 'nand'; fx(w, FX); };
+  const fourTo = (on) => (w) => { w.four = on; w.fourT = w.t; w.focus = 'four'; fx(w, FX); };
+  const moveTo = (v) => (w) => { w.mA = mNow(w); w.mB = v; w.mT0 = w.t; w.focus = 'swap'; };
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const O3 = ['AC', 'AB′C', 'A′BC′'];
+  const O5 = ['01 and 10', '00 and 01', '10 and 11'];
+  const O7 = ['BC + AB′C + ABC′', 'BC + A', 'AB + BC + AC'];
+  const O10 = ['A′B′C′D′', 'B′D′', 'BD'];
+  const O12 = ['AB, so A and B must both trip', 'A + B, so either A or B trips it', 'AB + BC + AC, so nothing changes'];
+  const O14 = ['HDP′ + P', 'H + D + P', 'HD + P'];
+  const STEPS = [
+    { kind: 'typed', name: 'Count the trips', pic: PIC.count, ans: 'trips', answer: 4, decimals: 0, unit: 'rows', want: '4 rows',
+      slips: [{ value: 3, hint: 'That counts the rows with exactly two. At 111 all three trip, and three is at least two.' }, { value: 1, hint: 'That is only 111, all three. Two channels are enough to trip.' }],
+      task: 'The output trips when at least two of the three channels say trip. On how many of the 8 rows is the output 1?',
+      read: 'The truth table lists all 8 rows of the three channels, A, B and C, with the output column hidden. The output trips when at least two of the three channels say trip. On how many of the 8 rows is the output 1?',
+      hint: 'Count the rows where two or three channels say 1.',
+      after: pats(3).map((b, k) => [0.3 + 0.22 * k, setPat(b.join(''))]).concat([[2.3, setPat('011')]]),
+      why: 'The output is 1 at 011, 101, 110 and 111. Three rows have two channels tripping and one has all three. So 4 rows of 8.' },
+    { show: true, name: 'One term per row', pic: PIC.rows, dur: 3.8,
+      script: [[0.5, showTerm(0)], [1.1, showTerm(1)], [1.7, showTerm(2)], [2.3, showTerm(3)], [2.9, setPat('011')]],
+      text: 'Each row that gives 1 gets one AND term. That term is true on that row alone. A 1 is written plain and a 0 gets a dash, so 011 is A′BC. OR the four terms and you have the vote. But it costs 8 gates.',
+      read: 'Each row that gives 1 gets one AND term. That term is true on that row alone. A 1 is written plain and a 0 gets a dash, so 011 is A′BC. OR the four terms and you have the vote. But it costs 8 gates.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A row\'s term', pic: PIC.row101,
+      task: 'Which AND term is 1 on row 1 0 1 and on no other row?',
+      read: 'Row 1 0 1 is lit in the table, with its term blank. Which AND term is 1 on row 1 0 1 and on no other row?',
+      opts: O3, want: 'AB′C', hint: 'Write A, B and C, and put a dash on each 0.',
+      hints: { AC: 'AC is 1 on 1 1 1 as well. A row\'s term names all three channels.', 'A′BC′': 'That puts the dashes on the 1s. A 0 gets the dash, a 1 does not.' },
+      after: [],
+      why: 'On row 1 0 1, A is 1, B is 0 and C is 1. So the term is A, NOT B and C, which is AB′C. It is 1 only when all three channels match that row.' },
+    { show: true, name: 'The map', pic: PIC.fill, dur: 4.0,
+      script: pats(3).map((b, k) => [0.3 + 0.4 * k, fillTo(k)]).concat([[1.91, arrowOn]]),
+      text: 'A *Karnaugh map* lays the 8 rows out as a grid. Its columns run 00, 01, 11, 10. So cells side by side differ in one channel only. Rows 011 and 100 follow each other in the table. But they differ in all three channels, so the map puts them apart.',
+      read: 'A Karnaugh map lays the 8 rows out as a grid. Its columns run 00, 01, 11, 10. So cells side by side differ in one channel only. Rows 011 and 100 follow each other in the table. But they differ in all three channels, so the map puts them apart.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Counting order', pic: PIC.order,
+      task: 'This map\'s columns run in counting order. Which two columns side by side differ in both B and C?',
+      read: 'This map\'s columns run in counting order, 00, 01, 10, 11. Which two columns side by side differ in both B and C?',
+      opts: O5, want: '01 and 10', hint: 'Compare each pair of column labels, one digit at a time.',
+      hints: { '00 and 01': '00 to 01 changes only C.', '10 and 11': '10 to 11 changes only C.' },
+      after: [[0.9, moveTo(1)]],
+      why: '01 to 10 changes B and C at once. Cells across that line are not true neighbours. A loop there would give a wrong term. Swap the last two columns, to 00, 01, 11, 10, to put it right.' },
+    { show: true, name: 'One loop', pic: PIC.loop, dur: 3.8,
+      script: [[0.6, addLoop(['011', '111'])], [2.8, setPat('011')]],
+      text: 'This loop joins two cells that differ only in A. A′BC + ABC = BC(A′ + A). Since A′ + A = 1, the loop reads BC. A loop of two drops one channel, and a loop of four drops two. So a loop holds 1, 2, 4 or 8 cells.',
+      read: 'This loop joins two cells that differ only in A. A′BC + ABC = BC(A′ + A). Since A′ + A = 1, the loop reads BC. A loop of two drops one channel, and a loop of four drops two. So a loop holds 1, 2, 4 or 8 cells.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'The fewest loops', pic: PIC.fewest, play: true,
+      task: 'BC is looped. Loop the other 1s with the fewest, largest loops. What is the simplest form of the vote?',
+      read: 'BC is looped on the vote\'s map. With the other 1s looped by the fewest, largest loops, what is the simplest form of the vote?',
+      opts: O7, want: 'AB + BC + AC', hint: 'Each 1 left over can share 111 with a loop of its own.',
+      hints: { [O7[0]]: '101 and 110 can each join 111. A loop may overlap one already drawn.', 'BC + A': 'The A = 1 row holds 100, which is 0. A loop takes in only 1s.' },
+      after: [[0.4, addLoop(['101', '111'])], [1.4, addLoop(['110', '111'])]],
+      why: '101 and 111 make AC. 110 and 111 make AB. 111 sits in all three loops. That is fine, because A + A = A. The vote is three ANDs and an OR, 4 gates instead of 8. Every row still matches.' },
+    { kind: 'typed', name: 'A red loop', pic: PIC.red, play: true, ans: 'loops', answer: 2, decimals: 0, unit: 'loops', want: '2 loops',
+      slips: [{ value: 1, hint: 'A loop holds 1, 2, 4 or 8 cells. Three is not allowed.' }, { value: 3, hint: 'Single cells are legal but not the fewest. Two loops of two can share 111.' }],
+      task: 'This loop of three is red. What is the fewest legal loops that cover the same three cells?',
+      read: 'A red loop of three goes round 101, 111 and 110 on the vote\'s map. What is the fewest legal loops that cover the same three cells?',
+      hint: 'Loops may overlap, and each holds 1, 2, 4 or 8 cells.',
+      after: [[0.4, addLoop(['101', '111'])], [1.4, addLoop(['110', '111'])]],
+      why: 'One loop goes round 101 and 111. Another goes round 111 and 110. They overlap on 111. That is 2 loops, AC and AB.' },
+    { show: true, name: 'Round the edge', pic: PIC.wrap, dur: 3.2,
+      script: [[0.6, addLoop(['000', '010'])], [2.2, fourTo(true)]],
+      text: 'The first and last columns, 00 and 10, differ only in B. So the map wraps round from edge to edge. Two cells on a diagonal differ in two channels. They cannot make a loop of two. With four inputs the map has 16 cells. Its top and bottom rows are neighbours too.',
+      read: 'The first and last columns, 00 and 10, differ only in B. So the map wraps round from edge to edge. Two cells on a diagonal differ in two channels. They cannot make a loop of two. With four inputs the map has 16 cells. Its top and bottom rows are neighbours too.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Four corners', pic: PIC.corners, play: true,
+      task: 'Four 1s sit in the four corners of this map. What single term covers all four?',
+      read: 'On the four-input map, rows AB and columns CD, each 00, 01, 11, 10, four 1s sit in the four corners. What single term covers all four?',
+      opts: O10, want: 'B′D′', hint: 'Find the letters that keep the same value in all four corners.',
+      hints: { [O10[0]]: 'That is the top-left corner alone. The corners wrap round into one loop of four.', BD: 'In every corner B is 0 and D is 0, so each takes a dash.' },
+      after: [[0.4, addLoop(C4)]],
+      why: 'The top and bottom rows are neighbours. So are the left and right columns. So the four corners make one loop of four. A and C change across it. B and D stay at 0. The term is B′D′.' },
+    { show: true, name: 'Stuck at 1', pic: PIC.stuck1, dur: 3.4,
+      script: [[0.8, stick('C', 1)], [1.8, setIn('A', 1)], [2.6, verdOn]],
+      text: 'Say channel C fails and reads 1 for ever. AB + BC + AC becomes AB + B + A. Since A + AB = A, that leaves A + B. Now a trip from A or from B alone trips the output. The vote left is one of two.',
+      read: 'Say channel C fails and reads 1 for ever. AB + BC + AC becomes AB + B + A. Since A + AB = A, that leaves A + B. Now a trip from A or from B alone trips the output. The vote left is one of two.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Stuck at 0', pic: PIC.stuck0,
+      task: 'Now channel C fails and reads 0 for ever. Which vote is left?',
+      opts: O12, want: O12[0], hint: 'Put C = 0 into AB + BC + AC.',
+      hints: { [O12[1]]: 'That is C stuck at 1. With C at 0, BC and AC are both 0.', [O12[2]]: 'Put C = 0 into each term. Two of them vanish.' },
+      after: [],
+      why: 'With C at 0, BC = 0 and AC = 0. Only AB is left, so A and B must both trip. The vote left is two of two. Whichever way C sticks, the two working channels still make a vote.' },
+    { show: true, name: 'NAND only', pic: PIC.nand, dur: 3.6,
+      script: [[0.6, nandTo(1)], [1.8, nandTo(2)], [2.6, setPat('110')]],
+      text: 'Two bubbles on one wire cancel. So two on each wire from an AND to the OR change nothing. Each AND now ends in a bubble, which makes it a NAND. An OR with a bubble on every input acts as a NAND too. So the vote is four NAND gates.',
+      read: 'Two bubbles on one wire cancel. So two on each wire from an AND to the OR change nothing. Each AND now ends in a bubble, which makes it a NAND. An OR with a bubble on every input acts as a NAND too. So the vote is four NAND gates.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'The fan', pic: PIC.fan,
+      task: 'Say a fan runs when the space is hot and the door is shut. It also runs whenever the purge switch is on. Call these H for hot, D for door shut and P for purge on. Fill the map and loop it. What is the simplest form?',
+      read: 'Say a fan runs when the space is hot and the door is shut. It also runs whenever the purge switch is on. Call these H for hot, D for door shut and P for purge on. Filled in and looped on a map, what is its simplest form?',
+      opts: O14, want: 'HD + P', hint: 'Fill the 8 cells first, then make each loop as large as it can be.',
+      hints: { [O14[0]]: 'Your loop for 110 can be bigger. Let it share 111 with the P loop.', 'H + D + P': 'Try 1 0 0. The space is hot, but the door is open and the purge is off. So the fan stays off.' },
+      after: [[0.8, addLoop(['001', '011', '101', '111'])], [2.0, addLoop(['110', '111'])]],
+      why: 'P is 1 in the middle two columns of both rows. So one loop of four reads P. 110 joins 111 in a loop of two, which reads HD. The fan runs on HD + P: an AND and an OR, 2 gates.' },
+    { kind: 'typed', name: 'Letters left', pic: PIC.letters, ans: 'letters', answer: 2, decimals: 0, unit: 'letters', want: '2 letters',
+      slips: [{ value: 4, hint: 'That is a single cell. Each doubling of a loop drops one letter.' }, { value: 3, hint: 'That is a loop of two. A loop of four drops two letters.' }],
+      task: 'On a four-input map, a loop of four cells gives a term with how many letters?',
+      hint: 'A single cell names all 4 inputs. Each doubling drops one.',
+      after: [[0.6, addLoop(C4)]],
+      why: 'A single cell names all 4 inputs. A loop of two drops one, and a loop of four drops two. So 4 − 2 = 2 letters, as in B′D′.' },
+  ];
+  const FINISH = 'A rule in words becomes a circuit in three moves. Write its truth table. Lay the rows on a Karnaugh map, where cells side by side differ in one input. Loop the 1s that touch, in loops of 1, 2, 4 or 8. Each loop gives one AND term, and an OR joins them. The vote shrinks from 8 gates to AB + BC + AC, which takes 4. Next: binary and hexadecimal.';
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false, sig = '';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = String(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const has = (p) => W.pic.parts.indexOf(p) >= 0;
+  const canPlay = () => { const i = at(), d = STEPS[i]; return !finished && !held && (d.show || !!d.play || solved(S[i])); };
+  const opened = () => { const i = at(); return !finished && !held && (STEPS[i].show || solved(S[i])); };
+  const tapsLive = () => canPlay() && has('S');
+  const drawLive = () => canPlay() && !!W.pic.draw && !(W.pic.hide === 'vals' && !solved(S[at()]));
+  const toolOn = (key) => tapsLive() && FN[W.fn].ns.indexOf(key) >= 0 && W.stk[key] == null;
+  const stkLive = () => opened() && !!W.pic.stkUI;
+  const nandLive = () => opened() && !!W.pic.nandUI;
+  const fourLive = () => opened() && !!W.pic.fourUI;
+  const fanLive = () => opened() && !!W.pic.fanUI && solved(S[at()]);
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onEnter: () => a.check(),
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); a.input.value = String(d.answer); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1;
+    if (st.res === 'right') playAfter(i);
+  } });
+  // Why? opens only once Check has been pressed: after the answer, or after a missed pick.
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  // The switches, as buttons below the picture too.
+  const TOOL = {};
+  ['A', 'B', 'C', 'D', 'H', 'P'].forEach((key) => {
+    TOOL[key] = K.button({ label: 'Switch ' + key + ' to 1', secondary: true, into: '#tools', press: () => { if (!toolOn(key)) return; userAct(); W.inp[key] = W.inp[key] ? 0 : 1; W.focus = 'inp'; kick(); } });
+  });
+  // Each channel: working, stuck at 1 or stuck at 0.
+  const STK = {};
+  ABC.forEach((s) => {
+    const btns = K.el('div', { class: 'row stkb' });
+    el('stuck').appendChild(K.el('div', { class: 'stkrow' }, K.el('span', { class: 'k-label' }, 'Channel ' + s), btns));
+    STK[s] = [null, 1, 0].map((v) => ({ v, b: K.button({ label: v == null ? 'Working' : 'Stuck at ' + v, secondary: true, into: btns, press: () => {
+      if (!stkLive()) return;
+      userAct();
+      if (v == null) delete W.stk[s]; else W.stk[s] = v;
+      W.stT = W.t; W.focus = 'inp';
+      if (W.verdT == null) W.verdT = W.t;
+      fx(W, FX); kick();
+    } }) }));
+  });
+  const nandBtn = K.button({ label: 'NAND only: off', secondary: true, into: '#board', press: () => {
+    if (!nandLive()) return;
+    userAct();
+    if (W.nand) nandTo(0)(W); else { nandTo(1)(W); later(W, 0.9, nandTo(2)); }
+    kick();
+  } });
+  const fourBtn = K.button({ label: 'Four inputs: off', secondary: true, into: '#board', press: () => {
+    if (!fourLive()) return;
+    userAct(); fourTo(!W.four)(W); kick();
+  } });
+  const fanBtn = K.button({ label: 'Fan preset: on', secondary: true, into: '#board', press: () => {
+    if (!fanLive()) return;
+    userAct();
+    W.fn = W.fn === 'fan' ? 'vote' : 'fan';
+    W.loops = []; W.sy = {}; W.stk = {};
+    ['A', 'B', 'C', 'D', 'H', 'P'].forEach((s) => { W.inp[s] = 0; });
+    W.focus = 'inp'; snapAll(W); kick();
+  } });
+  const clearBtn = K.button({ label: 'Clear loops', secondary: true, into: '#board', press: () => {
+    if (!drawLive() || !W.loops.length) return;
+    userAct(); W.loops = []; W.sy = {}; W.focus = 'loop'; kick();
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs the clock, the lit row, the loops and the gates =================
+  const anim = K.anim({ button: false, label: 'The vote board', step: (dt) => {
+    if (finished) return false;
+    const h = Math.min(dt, 0.1);
+    advance(W, h);
+    tween(W, h);
+    render(at());
+    return busy(W);
+  } });
+  function kick() {
+    if (quiet()) { drain(W); snapAll(W); K.refresh(); return; }
+    K.refresh();
+    if (busy(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move finishes a demonstration at once, then takes over from its end.
+  function userAct() {
+    held = false; W.acted = true;
+    const rest = W.Q.filter((e) => e.demo);
+    W.Q = W.Q.filter((e) => !e.demo);
+    rest.forEach((e) => e.fn(W));
+  }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (solved(S[i])) { W = world(d, true); queueScript(W, d.after); drain(W); snapAll(W); }
+  }
+  // A solved puzzle uncovers what was hidden and plays what happens.
+  function playAfter(i) {
+    const d = STEPS[i];
+    anim.pause();
+    W = world(d, true); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.script); drain(W); snapAll(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing helpers =================
+  const svg = el('scene'), art = el('art'), ui = el('ui');
+  let G = art;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const P2 = (a, b) => r1(a) + ' ' + r1(b);
+  function S_(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; G.appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const pl = (cls, pts) => S_('polyline', { class: cls, points: pts.map((q) => r1(q[0]) + ',' + r1(q[1])).join(' ') });
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls || 'lb', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const dot = (cls, x, y, r) => S_('circle', { class: cls, cx: r1(x), cy: r1(y), r });
+  const wcls = (v) => 'gw' + (v === 1 ? ' lit' : '');
+  const setA = (n, a) => { if (n && a != null && a < 0.99) n.setAttribute('opacity', r2(Math.max(0, a))); return n; };
+  const fa = (t0, dur) => (t0 == null ? 0 : K.ease(K.clamp((W.t - t0) / (dur || FX), 0, 1)));
+  function inG(alpha, fn) { const keep = G; G = S_('g', alpha < 0.99 ? { opacity: r2(Math.max(0, alpha)) } : {}); fn(); G = keep; }
+  function backOf(t, x, cy, w, h) {
+    if (t !== 'OR') return () => x;
+    const top = cy - h / 2, c = 0.28 * w;
+    return (py) => { const u = K.clamp((py - top) / h, 0, 1); return x + 2 * u * (1 - u) * c; };
+  }
+  // A gate in its distinctive shape, back edge at x, centred on cy; its outline takes its loop's colour.
+  function shapeC(t, x, cy, w, h, bub, col) {
+    const top = cy - h / 2, st = col ? { style: 'stroke:' + col + ';stroke-width:2.4' } : {};
+    if (t === 'AND') {
+      const r = h / 2;
+      S_('path', Object.assign({ class: 'gate', d: 'M' + P2(x, top) + 'H' + r1(x + w - r) + 'A' + r1(r) + ' ' + r1(r) + ' 0 0 1 ' + P2(x + w - r, top + h) + 'H' + r1(x) + 'Z' }, st));
+    } else {
+      const c = 0.28 * w;
+      S_('path', Object.assign({ class: 'gate', d: 'M' + P2(x, top) + 'Q' + P2(x + 0.6 * w, top) + ' ' + P2(x + w, cy) + 'Q' + P2(x + 0.6 * w, top + h) + ' ' + P2(x, top + h) + 'Q' + P2(x + c, cy) + ' ' + P2(x, top) + 'Z' }, st));
+    }
+    if (bub) dot('bub', x + w + 4.5, cy, 4.5);
+  }
+  function textW(n, s) { let w = 0; try { w = n.getComputedTextLength(); } catch (e) { w = 0; } return w > 0 ? w : s.length * 7.8; }
+  // A row of terms, each underlined in its loop's colour, centred on cx.
+  function chips(cx, y, items, prefix) {
+    const nodes = [];
+    const add = (s, cls, col, a) => { const n = tx(0, y, s, cls, 'start'); setA(n, a); nodes.push({ n, col, a, w: textW(n, s) }); };
+    if (prefix) add(prefix, 'mut');
+    items.forEach((it, k) => { if (k) add('+', 'lb', null, it.a); add(it.text, 'lb', it.col, it.a); });
+    const gap = 6, total = nodes.reduce((s, q) => s + q.w, 0) + gap * (nodes.length - 1);
+    let x = cx - total / 2;
+    nodes.forEach((q) => {
+      q.n.setAttribute('x', r1(x));
+      if (q.col) { const l = ln('swatch', x, y + 6, x + q.w, y + 6); l.setAttribute('style', 'stroke:' + q.col); setA(l, q.a); }
+      x += q.w + gap;
+    });
+  }
+
+  // ================= the parts of the board =================
+  const lampHidden = (sol) => (W.pic.hide === 'out' || W.pic.hide === 'vals') && !sol;
+  const greyK = (k, ms) => { if (ms.fk !== W.fn) return false; const b = bitsOf(k, ms.n); return ms.ns.some((s, j) => W.stk[s] != null && W.stk[s] !== b[j]); };
+  // The switches in a row at the top, and the lamp at the right.
+  function drawSwitches(ox, hit, sol) {
+    const f = FN[W.fn], ns = f.ns, xs = ns.length === 4 ? [40, 96, 152, 208] : [50, 120, 190];
+    let caps = false;
+    ns.forEach((s, k) => {
+      const cx = ox + xs[k], st = W.stk[s], stuck = st != null, v = stuck ? st : W.inp[s];
+      tx(cx - 20, 22, s, 'nm', 'end');
+      S_('rect', { class: stuck ? 'sw stuck' : v ? 'sw on' : 'sw', x: cx - 15, y: 6, width: 30, height: 22, rx: 6 });
+      tx(cx, 22, String(v), stuck ? 'lb' : v ? 'one' : 'lb');
+      const cap = stuck ? 'stuck at ' + st : f.caps ? f.caps[k] : '';
+      if (cap) { caps = true; tx(cx, 46, cap, stuck ? 'wn' : 'mut'); }
+      if (!stuck) hit.push({ kind: 'sw', src: s, x: cx, y: 17 });
+    });
+    const lx = ox + 296, hide = lampHidden(sol), o = outNow(W);
+    tx(lx - 16, 22, f.out, 'lb', 'end');
+    dot('lamp', lx, 17, 10);
+    if (hide) tx(lx, 21.5, '?', 'lb');
+    else {
+      if (o) setA(dot('glow', lx, 17, 10), W.pic.hide === 'out' || W.pic.hide === 'vals' ? fa(W.revT) : 1);
+      ln('lampx', lx - 7, 10, lx + 7, 24); ln('lampx', lx - 7, 24, lx + 7, 10);
+    }
+    return caps ? 56 : 38;
+  }
+  const tableW = () => FN[W.fn].ns.length * 22 + 36 + (W.pic.terms ? 58 : 0);
+  // The truth table: every row, the output beside it, and the row that matches the switches lit.
+  function drawTable(x0, y0, sol, hit) {
+    const pic = W.pic, f = FN[W.fn], ns = f.ns, n = ns.length, iw = 22, ow = 36, rh = 18, rows = 1 << n, tw = tableW();
+    const hideOut = pic.hide === 'out' && !sol, tt = ttOf(W.fn), revA = pic.hide ? fa(W.revT) : 1, ms = MS(W.fn), ones = rowTerms(W.fn);
+    ns.forEach((s, j) => tx(x0 + iw * j + iw / 2, y0 + 14, s, 'nm'));
+    const ox = x0 + n * iw;
+    tx(ox + ow / 2, y0 + 14, f.out, 'lb');
+    if (pic.terms) tx(ox + ow + 29, y0 + 14, 'Term', 'lb');
+    ln('grid', x0, y0 + 20, x0 + tw, y0 + 20);
+    const ga = fa(W.stT);
+    pats(n).forEach((b, k) => { if (greyK(k, ms)) setA(S_('rect', { class: 'off', x: x0, y: y0 + 21 + k * rh, width: tw, height: rh }), ga); });
+    S_('rect', { class: 'hl', x: x0, y: r1(y0 + 21 + K.clamp(W.hy, 0, rows - 1) * rh), width: tw, height: rh });
+    pats(n).forEach((b, k) => {
+      const ry = y0 + 21 + k * rh, off = greyK(k, ms), v = tt[k];
+      b.forEach((bv, j) => tx(x0 + iw * j + iw / 2, ry + 13, String(bv), off ? 'mut' : 'lb'));
+      const node = tx(ox + ow / 2, ry + 13, hideOut ? '?' : String(v), hideOut ? 'lb' : off ? 'mut' : v ? 'one' : 'mut');
+      if (pic.hide === 'out' && sol) setA(node, 0.2 + 0.8 * revA);
+      if (pic.terms && v) {
+        const j = ones.indexOf(bstr(k, n)), isBlank = pic.blank === k;
+        const a = W.tsh ? fa(W.tsh[j]) : isBlank && sol ? fa(W.revT) : 1;
+        if (isBlank && !sol) tx(ox + ow + 8, ry + 13, '?', 'lb', 'start');
+        else if (a > 0.01) setA(tx(ox + ow + 8, ry + 13, termText(bstr(k, n), ns), 'lb', 'start'), a);
+      }
+      hit.push({ kind: 'row', k, x: x0, y: ry, w: tw, h: rh });
+    });
+    const bottom = y0 + 21 + rows * rh;
+    ln('grid', ox, y0 + 3, ox, bottom);
+    if (pic.terms) ln('grid', ox + ow, y0 + 3, ox + ow, bottom);
+    return { w: tw, h: bottom - y0 };
+  }
+  // The Karnaugh map: column and row labels, a cell per row of the table, the lit cell and the loops.
+  let clipN = 0;
+  function drawMap(x0, y0, ms, o) {
+    const cw = o.cw, ch = o.ch, gx = x0 + o.lw, gy = y0 + 36;
+    const cx = (c) => gx + (o.colX ? o.colX(c) : c) * cw;
+    tx(gx + ms.C * cw / 2, y0 + 13, ms.colName, 'nm');
+    ms.cols.forEach((cb, c) => tx(cx(c) + cw / 2, y0 + 30, cb, 'lb'));
+    tx(x0 + o.lw / 2 - 3, y0 + 30, ms.rowName, 'nm');
+    ms.rows.forEach((rb, r) => tx(x0 + o.lw / 2 - 3, gy + r * ch + ch / 2 + 4.5, rb, 'lb'));
+    for (let r = 0; r < ms.R; r++) for (let c = 0; c < ms.C; c++) {
+      const k = ms.cell[r][c], x = cx(c), y = gy + r * ch, off = o.grey && o.grey(k);
+      S_('rect', { class: 'cell', x: r1(x), y: r1(y), width: cw, height: ch });
+      if (off) setA(S_('rect', { class: 'off', x: r1(x + 1), y: r1(y + 1), width: cw - 2, height: ch - 2 }), o.greyA);
+      const a = o.valA ? o.valA(k) : 1;
+      if (a > 0.01) setA(tx(x + cw / 2, y + ch / 2 + 4.5, String(ms.tt[k]), off ? 'mut' : ms.tt[k] ? 'one' : 'mut'), a);
+    }
+    if (o.lit >= 0) { const p = ms.at[o.lit]; S_('rect', { class: 'litc', x: r1(cx(p.c) + 1.5), y: r1(gy + p.r * ch + 1.5), width: cw - 3, height: ch - 3, rx: 4 }); }
+    const loops = o.loops || [];
+    if (loops.length || o.drag) {
+      const id = 'kmclip' + (clipN++), keep = G;
+      G = S_('clipPath', { id }); S_('rect', { x: r1(gx), y: r1(gy), width: ms.C * cw, height: ms.R * ch }); G = keep;
+      G = S_('g', { 'clip-path': 'url(#' + id + ')' });
+      loops.forEach((L, idx) => {
+        const J = L.J || judge(L.cells, ms), a = fa(L.t0), col = J.ok ? L.col || CAT[0] : 'var(--k-warn)', ins = INS[idx % 3];
+        if (a < 0.01) return;
+        const ps = J.rect ? piecesOf(J, ms) : L.cells.map((k) => ({ r0: ms.at[k].r, nr: 1, c0: ms.at[k].c, nc: 1 }));
+        ps.forEach((p) => {
+          let x1 = cx(p.c0) + ins, x2 = cx(p.c0) + p.nc * cw - ins, y1 = gy + p.r0 * ch + ins, y2 = gy + (p.r0 + p.nr) * ch - ins;
+          if (p.oL) x1 -= 24; if (p.oR) x2 += 24; if (p.oT) y1 -= 24; if (p.oB) y2 += 24;
+          setA(S_('rect', { class: 'loop', x: r1(x1), y: r1(y1), width: r1(x2 - x1), height: r1(y2 - y1), rx: 9, style: 'stroke:' + col + ';fill:' + col }), a);
+        });
+      });
+      if (o.drag) o.drag.forEach((k) => { const p = ms.at[k]; S_('rect', { class: 'trace', x: r1(cx(p.c) + 4), y: r1(gy + p.r * ch + 4), width: cw - 8, height: ch - 8, rx: 6 }); });
+      G = keep;
+    }
+    return { w: o.lw + ms.C * cw, h: 36 + ms.R * ch, gx, gy, cw, ch, cx };
+  }
+  const SZ3 = { cw: 44, ch: 36, lw: 34 }, SZ4 = { cw: 40, ch: 32, lw: 38 }, SZS = { cw: 30, ch: 28, lw: 30 };
+  const mapW = (ms, sz) => sz.lw + ms.C * sz.cw;
+  // The map with what goes under it: the arrow's label, the column fix, the loops' terms.
+  function drawMapBlock(x0, y0, ms, legal, sol, hit) {
+    const pic = W.pic, sz = ms.n === 4 ? SZ4 : SZ3, hideV = pic.hide === 'vals' && !sol, revA = pic.hide === 'vals' ? fa(W.revT) : 1;
+    const valA = (k) => (W.fill ? (W.fill.has(k) ? fa(W.fT[k]) : 0) : hideV ? 0 : revA);
+    const m = mNow(W);
+    const colX = pic.order === 'count' ? (c) => (c < 2 ? c : c === 2 ? K.lerp(2, 3, m) : K.lerp(3, 2, m)) : null;
+    const geo = drawMap(x0, y0, ms, { cw: sz.cw, ch: sz.ch, lw: sz.lw, valA, grey: (k) => greyK(k, ms), greyA: fa(W.stT),
+      lit: has('S') ? patIdx(effIn(W)) : -1, loops: W.loops, drag: W.drag, colX });
+    const mid = geo.gx + ms.C * sz.cw / 2;
+    let y = y0 + geo.h + 20;
+    if (pic.arrow && W.arrowT != null) {
+      const a = fa(W.arrowT), pf = ms.at[ix('011')], pt = ms.at[ix('100')], yb = geo.gy + geo.ch;
+      const x1 = geo.cx(pf.c) + 7, y1 = yb - 5, x2 = geo.cx(pt.c) + geo.cw - 7, y2 = yb + 5, ang = Math.atan2(y2 - y1, x2 - x1);
+      const bx = x2 - 8 * Math.cos(ang), by = y2 - 8 * Math.sin(ang), sn = Math.sin(ang), cs = Math.cos(ang);
+      inG(a, () => {
+        ln('jump', x1, y1, bx, by);
+        S_('path', { class: 'jumph', d: 'M' + P2(x2, y2) + 'L' + P2(bx + 4.5 * sn, by - 4.5 * cs) + 'L' + P2(bx - 4.5 * sn, by + 4.5 * cs) + 'Z' });
+        tx(mid, y, '011 → 100: all three change', 'tg');
+      });
+      y += 20;
+    }
+    if (pic.order === 'count' && sol) {
+      const ca = fa(W.revT) * (1 - K.clamp(m * 1.5, 0, 1)), xb = geo.gx + 2 * geo.cw;
+      if (ca > 0.01) setA(ln('cut', xb, geo.gy, xb, geo.gy + ms.R * geo.ch), ca);
+      setA(m >= 0.98 ? tx(mid, y, '00, 01, 11, 10: one change each step', 'tg') : tx(mid, y, 'B and C both change here', 'wn'), fa(W.revT));
+      y += 20;
+    }
+    if ((pic.draw || W.loops.length) && !hideV) {
+      if (legal.length) chips(mid, y, legal.map((o) => ({ text: termText(o.cube, ms.ns), col: o.col, a: fa(o.t0 + LOOPG) })), 'Loops:');
+      else tx(mid, y, W.loops.length ? 'A red loop writes nothing' : 'No loops yet', 'mut');
+      y += 22;
+    }
+    if (drawLive() || tapsLive()) hit.push({ kind: 'map', ms, geo, x: geo.gx, y: geo.gy, w: ms.C * geo.cw, h: ms.R * geo.ch });
+    return y - y0 - 12;
+  }
+  // The circuit: input rails (with a NOT for each dashed letter), an AND per term, then an OR.
+  function drawCirc(x0, y0, slots, o) {
+    const f = FN[W.fn], ns = f.ns, v = effIn(W), m = slots.length, ph = o.nandPh || 0;
+    if (!m) return 0;
+    const three = slots.some((s) => lits(s.cube) === 3);
+    const gh = three ? 30 : 24, step = three ? 38 : 34, gy0 = y0 + 52, aw = three ? 30 : 28;
+    const xp = (j) => x0 + 14 + 30 * j, xc = (j) => xp(j) + 14, ax = x0 + 118, ox = x0 + 222, ow = 30, xEnd = x0 + 290;
+    const cyOf = (p) => gy0 + gh / 2 + step * p;
+    const maxPos = Math.max(m - 1, ...slots.map((s) => s.pos));
+    const lastY = cyOf(maxPos) + gh / 2;
+    ns.forEach((s, j) => {
+      const used = slots.filter((sl) => sl.cube[j] === '0');
+      tx(xp(j), y0 + 12, s, 'nm');
+      ln(wcls(v[j]), xp(j), y0 + 17, xp(j), lastY);
+      if (!used.length) return;
+      inG(Math.max(...used.map((sl) => sl.alpha)), () => {
+        ln(wcls(v[j]), xp(j), y0 + 21, xc(j), y0 + 21);
+        dot('jn' + (v[j] ? ' lit' : ''), xp(j), y0 + 21, 2.6);
+        S_('path', { class: 'gate', d: 'M' + P2(xc(j) - 6, y0 + 22) + 'L' + P2(xc(j) + 6, y0 + 22) + 'L' + P2(xc(j), y0 + 33) + 'Z' });
+        dot('bub', xc(j), y0 + 37, 4);
+        ln(wcls(1 - v[j]), xc(j), y0 + 41, xc(j), lastY);
+      });
+    });
+    const outs = slots.map((sl) => {
+      const cy = cyOf(sl.pos), L = [];
+      sl.cube.split('').forEach((ch, j) => { if (ch !== '-') L.push([j, +ch]); });
+      const tv = termVal(sl.cube, v), nb = ph === 2 && L.length > 1;
+      let xo = ax + aw;
+      inG(sl.alpha, () => {
+        if (L.length === 1) {
+          const j = L[0][0], b = L[0][1], src = b ? xp(j) : xc(j);
+          ln(wcls(tv), src, cy, ax + aw, cy); dot('jn' + (tv ? ' lit' : ''), src, cy, 2.6);
+        } else if (L.length > 1) {
+          const pins = L.length === 3 ? [cy - 10, cy, cy + 10] : L.length === 2 ? [cy - 7, cy + 7] : [cy - 12, cy - 4, cy + 4, cy + 12];
+          L.forEach((lj, q) => { const j = lj[0], b = lj[1], src = b ? xp(j) : xc(j), val = b ? v[j] : 1 - v[j]; ln(wcls(val), src, pins[q], ax, pins[q]); dot('jn' + (val ? ' lit' : ''), src, pins[q], 2.6); });
+          shapeC('AND', ax, cy, aw, L.length === 4 ? 34 : gh, nb, sl.col);
+          if (nb) xo += 9;
+        }
+        const lab = termText(sl.cube, ns);
+        tx(ax + aw + 12, cy - 6, nb ? '(' + lab + ')′' : lab, 'lb', 'start');
+      });
+      return { cy, tv, xo, a: sl.alpha, nb };
+    });
+    const outV = outs.some((q) => q.tv) ? 1 : 0;
+    if (m === 1) {
+      const q = outs[0];
+      inG(q.a, () => { ln(wcls(q.tv), q.xo, q.cy, xEnd, q.cy); tx(xEnd + 6, q.cy + 4.5, String(q.tv), q.tv ? 'one' : 'lb', 'start'); });
+    } else {
+      const ocy = outs.reduce((s, q) => s + q.cy, 0) / m, oh = Math.max(26, 11 * m + 6);
+      const pins = outs.map((_, k) => ocy + (k - (m - 1) / 2) * 11), fin = ph === 2 ? 'AND' : 'OR', back = backOf(fin, ox, ocy, ow, oh);
+      outs.forEach((q, k) => {
+        const outer = Math.min(k, m - 1 - k), jx = ox - 7 - 7 * outer, px = back(pins[k]);
+        inG(q.a, () => {
+          if (ph === 1) {
+            const ba = fa(W.nT);
+            ln(wcls(q.tv), q.xo, q.cy, q.xo + 1, q.cy);
+            pl(wcls(1 - q.tv), [[q.xo + 9, q.cy], [jx, q.cy], [jx, pins[k]], [px - 9, pins[k]]]);
+            setA(dot('bub', q.xo + 4.5, q.cy, 4.5), ba); setA(dot('bub', px - 4.5, pins[k], 4.5), ba);
+          } else pl(wcls(q.nb ? 1 - q.tv : q.tv), [[q.xo, q.cy], [jx, q.cy], [jx, pins[k]], [px, pins[k]]]);
+        });
+      });
+      inG(o.orAlpha == null ? 1 : o.orAlpha, () => {
+        shapeC(fin, ox, ocy, ow, oh, ph === 2, null);
+        const ox2 = ox + ow + (ph === 2 ? 9 : 0);
+        ln(wcls(outV), ox2, ocy, xEnd, ocy);
+        tx(xEnd + 6, ocy + 4.5, String(outV), outV ? 'one' : 'lb', 'start');
+      });
+    }
+    let yy = lastY + 24;
+    if (o.words) { setA(tx(x0 + 150, yy, gateWords(slots.map((s) => s.cube), ns.length, ph === 2), 'mut'), o.wordsA); yy += 18; }
+    if (o.match) { tx(x0 + 150, yy, o.match, 'mut'); yy += 18; }
+    return yy - y0 - 8;
+  }
+  // Which circuit a screen shows, and when each gate arrives.
+  function circFor(ms, legal) {
+    const pic = W.pic, n = ms.n;
+    if (pic.circ === 'rows') {
+      const rows = rowTerms(W.fn), al = rows.map((c, k) => (W.tsh ? fa(W.tsh[k]) : 1));
+      return { slots: rows.map((cube, k) => ({ cube, pos: k, col: null, alpha: al[k] })), o: { words: true, wordsA: al[al.length - 1], orAlpha: al[0] } };
+    }
+    if (pic.circ === 'min') {
+      const mins = minVote(), ph = W.nand;
+      return { slots: mins.map((cube, k) => ({ cube, pos: k, col: null, alpha: 1 })), o: { words: true, nandPh: ph, match: matchCount(mins, ms) === ms.tt.length ? 'Every row matches the table' : '' }, ga: ph === 1 ? 1 : 0.25 + 0.75 * fa(W.nT) };
+    }
+    if (pic.circ === 'loops') {
+      const slots = legal.map((o2, k) => ({ cube: o2.cube, pos: W.sy[o2.cube] != null ? W.sy[o2.cube] : k, col: o2.col, alpha: fa(o2.t0 + 2 * LOOPG) }));
+      const t0s = legal.map((o2) => o2.t0).sort((p, q) => p - q), cubes = legal.map((o2) => o2.cube), mc = matchCount(cubes, ms);
+      return { slots, o: { words: true, orAlpha: t0s.length > 1 ? fa(t0s[1] + 2 * LOOPG) : 1, wordsA: slots.length ? Math.min(...slots.map((s) => s.alpha)) : 1,
+        match: !slots.length ? '' : mc === ms.tt.length ? 'Every row matches the table' : 'Matches ' + mc + ' of the ' + ms.tt.length + ' rows so far' } };
+    }
+    return null;
+  }
+  // Screen 9: the three-input map with its wrapping loop, beside the empty 16-cell map.
+  function drawWrapPair(y0, legal, hit) {
+    const ms = MS('wrap'), m4 = MS('corners');
+    const geo = drawMap(12, y0, ms, { cw: SZS.cw, ch: SZS.ch, lw: SZS.lw, loops: W.loops, drag: W.drag, lit: -1 });
+    const midL = geo.gx + 2 * SZS.cw;
+    if (legal.length) chips(midL, y0 + geo.h + 20, legal.map((o) => ({ text: termText(o.cube, ms.ns), col: o.col, a: fa(o.t0 + LOOPG) })), 'Loops:');
+    else tx(midL, y0 + geo.h + 20, W.loops.length ? 'A red loop writes nothing' : 'No loops yet', 'mut');
+    if (drawLive()) hit.push({ kind: 'map', ms, geo, x: geo.gx, y: geo.gy, w: ms.C * geo.cw, h: ms.R * geo.ch });
+    let h4 = geo.h;
+    if (W.four) inG(fa(W.fourT), () => {
+      const g4 = drawMap(178, y0, m4, { cw: SZS.cw, ch: SZS.ch, lw: SZS.lw, valA: () => 0, lit: -1 });
+      tx(g4.gx + 2 * SZS.cw, y0 + g4.h + 20, '16 cells', 'mut');
+      h4 = g4.h;
+    });
+    else { tx(253, y0 + 70, 'Four inputs', 'mut'); tx(253, y0 + 88, 'is off', 'mut'); }
+    return y0 + Math.max(geo.h, h4) + 30;
+  }
+  // The board's verdict on a stuck channel, and the key for the grey rows.
+  function drawVerdict(cx, y, sol) {
+    const vl = voteLeft(W), hide = W.pic.hide === 'verdict' && !sol;
+    const a = W.pic.hide === 'verdict' ? fa(W.revT) : W.verdT == null ? 0 : fa(W.verdT);
+    if (hide) tx(cx, y + 14, 'Vote left: ?', 'nm');
+    else if (a > 0.01) setA(tx(cx, y + 14, (vl.any ? 'Vote left: ' : 'Vote: ') + vl.name + (vl.ex ? ', ' + vl.ex : ''), 'nm'), a);
+    if (!vl.any) return y + 26;
+    setA(S_('rect', { class: 'key', x: r1(cx - 92), y: r1(y + 27), width: 16, height: 13, rx: 2 }), fa(W.stT));
+    setA(tx(cx - 70, y + 38, 'Grey rows cannot happen', 'mut', 'start'), fa(W.stT));
+    return y + 48;
+  }
+
+  // ================= what is on screen, in words =================
+  const nameList = (xs) => (xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
+  const inWords = (e, ns) => nameList(ns.map((s, j) => s + ' is ' + e[j])) + '. ';
+  function sayIn() {
+    const f = FN[W.fn], ns = f.ns, e = effIn(W), o = f.f(e), stuck = ns.filter((s) => W.stk[s] != null);
+    if (W.fn === 'fan') return (e[0] ? 'The space is hot' : 'The space is not hot') + (e[1] ? ', the door is shut' : ', the door is open') + (e[2] ? ' and the purge switch is on' : ' and the purge switch is off') + (o ? ', so the fan runs.' : ', so the fan stays off.');
+    if (W.fn !== 'vote') return inWords(e, ns) + (o ? 'That cell holds a 1, so the output is 1.' : 'That cell holds a 0, so the output is 0.');
+    if (W.pic.circ === 'rows') {
+      const k = bstr(patIdx(e), 3);
+      return inWords(e, ns) + (o ? 'Only the AND for row ' + k + ', ' + termText(k, ns) + ', gives 1, so the OR gives 1.' : 'None of the four ANDs gives 1, so the OR gives 0.');
+    }
+    if (stuck.length) {
+      let s = nameList(stuck.map((x) => x + ' is stuck at ' + W.stk[x])) + ', so the grey rows cannot happen. ' + inWords(e, ns) + (o ? 'That trips the output.' : 'The output stays healthy.');
+      if (W.verdT != null && !(W.pic.hide === 'verdict' && !solved(S[at()]))) { const vl = voteLeft(W); s += vl.k > 0 ? ' The vote left is ' + vl.name + ', ' + vl.ex + '.' : vl.k === 0 ? ' Nothing is left to vote: the output trips whatever happens.' : ' Nothing is left to vote: the output can never trip.'; }
+      return s;
+    }
+    const n = e.reduce((a, b) => a + b, 0);
+    return inWords(e, ns) + ['No channel says trip', 'Only one channel says trip', 'Two of the three channels say trip', 'All three channels say trip'][n] + (o ? ', so the output trips.' : ', so the output stays healthy.');
+  }
+  function sayRows() {
+    const shown = W.tsh.filter((t) => t != null).length, rows = rowTerms('vote');
+    if (!shown) return 'The output is 1 on four rows: 011, 101, 110 and 111.';
+    const c = rows[shown - 1];
+    return 'Row ' + c + ' gives 1, so it gets the term ' + termText(c, ABC) + '. That term is 1 on its own row alone.' + (shown === 4 ? ' Four ANDs, three NOTs and an OR make 8 gates.' : '');
+  }
+  function sayFill() {
+    const e = effIn(W), k = patIdx(e);
+    let s = 'Row ' + bstr(k, 3) + ' goes in the row where A is ' + e[0] + ', under column ' + e[1] + e[2] + '.';
+    if (W.arrowT != null) s += ' 011 and 100 follow each other in the table. All three channels change between them, so the map puts them apart.';
+    return s;
+  }
+  function sayLoop() {
+    const ms = MS(W.fn, W.pic.order), L = W.loops[W.loops.length - 1];
+    if (!L) return 'No loop is drawn yet.';
+    const J = judge(L.cells, ms), cnt = L.cells.length, ns = ms.ns;
+    if (!J.ok) return 'This loop is red' + (J.reason === 'zero' ? ', because it takes in a 0. A loop takes in only 1s.' : J.reason === 'size' ? ', because it holds ' + cnt + ' cells. A loop holds 1, 2, 4' + (ms.n === 4 ? ', 8 or 16 cells.' : ' or 8 cells.') : ', because its cells are not a rectangle of neighbours.');
+    const changed = ns.filter((s, j) => J.cube[j] === '-'), t = termText(J.cube, ns);
+    let s = cnt === 1 ? 'This loop holds one cell, so it keeps every letter and reads ' + t + '.'
+      : 'This loop holds ' + cnt + ' cells' + (J.wraps ? ' and wraps round the edge' : '') + '. ' + nameList(changed) + (changed.length === 1 ? ' changes across it, so it drops out' : ' change across it, so they drop out') + ' and the loop reads ' + t + '.';
+    if (W.pic.circ === 'loops') {
+      const cubes = legalOf(W, ms).map((o) => o.cube), mc = matchCount(cubes, ms), g = gateCount(cubes, ms.n).n;
+      s += mc === ms.tt.length ? ' Every row matches, with ' + g + (g === 1 ? ' gate.' : ' gates.') : ' The circuit matches ' + mc + ' of the ' + ms.tt.length + ' rows so far.';
+    }
+    return s;
+  }
+  function sayNand() {
+    const e = effIn(W), o = FN.vote.f(e), n = e.reduce((a, b) => a + b, 0);
+    if (W.nand === 0) return 'NAND only is off. ' + inWords(e, ABC) + (o ? 'At least two channels say trip, so the output trips.' : 'Fewer than two channels say trip, so the output stays healthy.');
+    if (W.nand === 1) return 'Two bubbles sit on each wire from an AND to the OR. Each pair cancels, so the output is still ' + o + '.';
+    const hot = minVote().filter((c) => termVal(c, e));
+    if (!hot.length) return 'Four NAND gates do the vote. ' + inWords(e, ABC) + (n ? 'No two channels are both 1' : 'No channel is 1') + ', so every first NAND gives 1 and the last NAND gives 0.';
+    const c = hot[0], ls = ABC.filter((s, j) => c[j] === '1');
+    return 'Four NAND gates do the vote. ' + inWords(e, ABC) + ls[0] + ' and ' + ls[1] + ' are both 1, so the NAND for ' + termText(c, ABC) + ' gives 0. A 0 into the last NAND makes it give 1.';
+  }
+  function saySwap() {
+    return mNow(W) >= 0.98 ? 'Now the columns run 00, 01, 11, 10, so cells side by side differ in one channel only.' : 'Columns 01 and 10 sit side by side, but B and C both change between them.';
+  }
+  function sayNow() {
+    switch (W.focus) {
+      case 'loop': return sayLoop();
+      case 'nand': return sayNand();
+      case 'four': return W.four ? 'With four inputs the map has 16 cells. Its rows and its columns both run 00, 01, 11, 10, so the top and bottom rows are neighbours too.' : 'Four inputs is off, so only the three-input map is drawn.';
+      case 'fill': return sayFill();
+      case 'rows': return sayRows();
+      case 'swap': return saySwap();
+      default: return W.pic.circ === 'min' ? sayNand() : sayIn();
+    }
+  }
+  function ariaNow(sol) {
+    const pic = W.pic, f = FN[W.fn], ns = f.ns, e = effIn(W), out = [];
+    const ms = MS(W.fn, pic.order), legal = legalOf(W, ms);
+    if (has('S')) out.push('Switches ' + nameList(ns.map((s, j) => s + ' at ' + e[j] + (W.stk[s] != null ? ', stuck' : ''))) + '. The ' + f.out.toLowerCase() + ' lamp is ' + (lampHidden(sol) ? 'marked ?' : outNow(W) ? 'lit' : 'dark') + '.');
+    if (has('T')) out.push('A truth table of all ' + (1 << ns.length) + ' rows' + (pic.hide === 'out' && !sol ? ', its output column marked ?' : '') + (pic.terms ? ', with an AND term beside each row that gives 1' : '') + '.');
+    if (has('M') || has('W')) {
+      out.push('A Karnaugh map with rows ' + ms.rowName + ' and columns ' + ms.colName + ' in the order ' + ms.cols.join(', ') + (pic.hide === 'vals' && !sol ? ', its cells blank' : '') + '.');
+      if (W.loops.length) out.push('Loops: ' + W.loops.map((L) => (L.J && L.J.ok ? termText(L.J.cube, ms.ns) : 'a red loop')).join(', ') + '.');
+      if (has('W') && W.four) out.push('Beside it, an empty four-input map of 16 cells.');
+    }
+    const cf = has('C') ? circFor(ms, legal) : null;
+    if (cf && cf.slots.length) out.push('The circuit: ' + exprText(cf.slots.map((s) => s.cube), ns, f.pref) + ', ' + gateWords(cf.slots.map((s) => s.cube), ns.length, cf.o.nandPh === 2) + '.');
+    return out.join(' ');
+  }
+
+  // ================= tap targets on the drawing, and loops you draw =================
+  let MAPS = [], drag = null;
+  function svgPt(ev) { const m = svg.getScreenCTM(); if (!m) return null; return new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()); }
+  function cellAt(h, ev, wrap) {
+    const q = svgPt(ev);
+    if (!q) return null;
+    let c = Math.floor((q.x - h.geo.gx) / h.geo.cw), r = Math.floor((q.y - h.geo.gy) / h.geo.ch);
+    const R = h.ms.R, C = h.ms.C;
+    if (wrap) { if (c === -1) c = C - 1; else if (c === C) c = 0; if (r === -1) r = R - 1; else if (r === R) r = 0; }
+    if (c < 0 || c >= C || r < 0 || r >= R) return null;
+    return h.ms.cell[r][c];
+  }
+  function tapSw(ev, src) { ev.preventDefault(); if (!toolOn(src)) return; userAct(); W.inp[src] = W.inp[src] ? 0 : 1; W.focus = 'inp'; kick(); }
+  function tapRow(ev, k) { ev.preventDefault(); if (!tapsLive()) return; userAct(); setPatK(W, k); kick(); }
+  function mapDown(ev, idx) {
+    const h = MAPS[idx];
+    if (!h || !(drawLive() || tapsLive())) return;
+    const k = cellAt(h, ev, false);
+    if (k == null) return;
+    ev.preventDefault();
+    drag = { h, cells: [k] };
+    try { ev.target.setPointerCapture(ev.pointerId); } catch (e) { /* not every browser */ }
+    if (drawLive()) { W.drag = drag.cells.slice(); K.refresh(); }
+  }
+  function mapMove(ev) {
+    if (!drag || !drawLive()) return;
+    const k = cellAt(drag.h, ev, true);
+    if (k == null || drag.cells.indexOf(k) >= 0) return;
+    drag.cells.push(k); W.drag = drag.cells.slice(); K.refresh();
+  }
+  function mapUp() {
+    if (!drag) return;
+    const cells = drag.cells, h = drag.h;
+    drag = null; W.drag = null;
+    if (cells.length >= 2 && drawLive()) { userAct(); pushLoop(W, cells); kick(); return; }
+    if (cells.length === 1 && tapsLive() && h.ms.fk === W.fn) { userAct(); setPatK(W, cells[0]); kick(); return; }
+    K.refresh();
+  }
+  function hits(i, list) {
+    const keep = list.filter((h) => (h.kind === 'sw' ? toolOn(h.src) : h.kind === 'row' ? tapsLive() : true));
+    MAPS = keep.filter((h) => h.kind === 'map');
+    const dl = drawLive();
+    const key = [i, dl, keep.map((h) => h.kind + ':' + (h.src || h.k || '') + ':' + r1(h.x) + ',' + r1(h.y) + ',' + r1(h.w || 0)).join(';')].join('|');
+    if (key === sig) return;
+    sig = key;
+    ui.textContent = '';
+    keep.forEach((h) => {
+      if (h.kind === 'sw') {
+        const n = K.svg('rect', { class: 'hit', x: r1(h.x - 22), y: r1(h.y - 15), width: 44, height: 30 });
+        n.addEventListener('click', (ev) => tapSw(ev, h.src)); ui.appendChild(n);
+      } else if (h.kind === 'row') {
+        const n = K.svg('rect', { class: 'hit', x: r1(h.x), y: r1(h.y), width: r1(h.w), height: r1(h.h) });
+        n.addEventListener('click', (ev) => tapRow(ev, h.k)); ui.appendChild(n);
+      } else {
+        const idx = MAPS.indexOf(h), g = h.geo;
+        const n = K.svg('rect', { class: dl ? 'lp' : 'hit', x: r1(g.gx - g.cw / 2), y: r1(g.gy - g.ch / 2), width: r1(h.w + g.cw), height: r1(h.h + g.ch) });
+        n.addEventListener('pointerdown', (ev) => mapDown(ev, idx));
+        n.addEventListener('pointermove', mapMove);
+        n.addEventListener('pointerup', mapUp);
+        n.addEventListener('pointercancel', () => { drag = null; W.drag = null; K.refresh(); });
+        ui.appendChild(n);
+      }
+    });
+  }
+
+  // ================= one paint =================
+  function paint(i) {
+    const sol = solved(S[i]), pic = W.pic, hit = [];
+    const ms = MS(W.fn, pic.order), legal = legalOf(W, ms);
+    const wide = has('T') && (has('M') || has('C')) && el('pz').clientWidth >= 620, VW = wide ? 600 : 340;
+    art.textContent = ''; G = art; clipN = 0;
+    let y = 2;
+    if (has('S')) y = drawSwitches((VW - 340) / 2, hit, sol) + 8;
+    const cf = has('C') ? circFor(ms, legal) : null;
+    const circ = (x0, y0) => { let h = 0; inG(cf.ga == null ? 1 : cf.ga, () => { h = drawCirc(x0, y0, cf.slots, cf.o); }); return h; };
+    if (has('W')) y = drawWrapPair(y, legal, hit);
+    else if (wide) {
+      const tb = drawTable(16, y, sol, hit), rx = 16 + tb.w + 40;
+      let ry = y;
+      if (has('M')) ry += drawMapBlock(rx, ry, ms, legal, sol, hit) + 12;
+      if (cf) ry += circ(rx - 12, ry);
+      y = Math.max(y + tb.h + 12, ry);
+    } else {
+      if (has('T')) { const tb = drawTable((VW - tableW()) / 2, y, sol, hit); y += tb.h + 14; }
+      if (has('M')) y += drawMapBlock((VW - mapW(ms, ms.n === 4 ? SZ4 : SZ3)) / 2, y, ms, legal, sol, hit) + 12;
+      if (cf) y += circ((VW - 320) / 2, y);
+    }
+    if (pic.stkUI) y = drawVerdict(VW / 2, y, sol);
+    G = art;
+    svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + Math.round(y + 6));
+    svg.classList.toggle('wide', wide);
+    svg.setAttribute('aria-label', ariaNow(sol));
+    hits(i, hit);
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    let any = false;
+    Object.keys(TOOL).forEach((k) => {
+      const on = toolOn(k);
+      TOOL[k].el.hidden = !on; any = any || on;
+      if (on) setL(TOOL[k], 'Switch ' + k + ' to ' + (W.inp[k] ? '0' : '1'));
+    });
+    el('tools').hidden = !any;
+    const sl = stkLive();
+    el('stuck').hidden = !sl;
+    if (sl) ABC.forEach((s) => STK[s].forEach((q) => q.b.el.setAttribute('aria-pressed', (q.v == null ? W.stk[s] == null : W.stk[s] === q.v) ? 'true' : 'false')));
+    const nl = nandLive(), fl = fourLive(), fnl = fanLive(), dl = drawLive(), cl = dl && W.loops.length > 0;
+    nandBtn.el.hidden = !nl; fourBtn.el.hidden = !fl; fanBtn.el.hidden = !fnl; clearBtn.el.hidden = !cl;
+    if (nl) { setL(nandBtn, 'NAND only: ' + (W.nand ? 'on' : 'off')); nandBtn.el.setAttribute('aria-pressed', W.nand ? 'true' : 'false'); }
+    if (fl) { setL(fourBtn, 'Four inputs: ' + (W.four ? 'on' : 'off')); fourBtn.el.setAttribute('aria-pressed', W.four ? 'true' : 'false'); }
+    if (fnl) { setL(fanBtn, 'Fan preset: ' + (W.fn === 'fan' ? 'on' : 'off')); fanBtn.el.setAttribute('aria-pressed', W.fn === 'fan' ? 'true' : 'false'); }
+    el('board').hidden = !(nl || fl || fnl || cl);
+    replayBtn.el.hidden = !d.show || held || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const tip = el('tip');
+    let tipText = '';
+    if (dl) tipText = 'Drag across 1s on the map to loop them. Drag past an edge to wrap round.';
+    else if (any) { const bits = ['a switch'].concat(has('T') ? ['a row'] : [], has('M') ? ['a cell'] : []); tipText = 'You can also tap ' + (bits.length === 1 ? bits[0] : bits.slice(0, -1).join(', ') + ' or ' + bits[bits.length - 1]) + ' in the drawing.'; }
+    tip.textContent = tipText; tip.hidden = !tipText;
+    const say = el('say'), sayOn = !held && !finished && (d.show || sol || W.acted), sayText = sayOn ? sayNow() : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { layout(i); paint(i); }
+  window.addEventListener('resize', () => { if (!drag) render(at()); });
+
+  K.update(() => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet()) { drain(W); snapAll(W); }
+    render(i);
+    if (!quiet() && busy(W) && !anim.playing()) anim.play();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const endOf = (i, after) => { const d = STEPS[i], w = world(d, after); queueScript(w, after ? d.after : d.script); drain(w); snapAll(w); return w; };
+  function settleTime(i) {
+    const d = STEPS[i], w = world(d);
+    queueScript(w, d.script);
+    let n = 0;
+    while (busy(w) && n++ < 1200) { advance(w, 1 / 60); tween(w, 1 / 60); }
+    return w.t;
+  }
+  const N = (name) => STEPS.findIndex((d) => d.name === name);
+  const cubesOfW = (w) => legalOf(w, MS(w.fn, w.pic.order)).map((o) => o.cube).sort().join();
+
+  K.check('Only groups of 1, 2, 4, 8 or 16 cells are allowed: on an all-1 four-input map, loops of 1, 2, 4, 8 and 16 are kept and a loop of 3 turns red', () => {
+    const all = Object.assign({}, MS('corners'), { tt: ttOf('corners').map(() => 1) });
+    const sel = (rs, cs) => { const out = []; rs.forEach((r) => cs.forEach((c) => out.push(all.cell[r][c]))); return out; };
+    const three = judge(sel([0], [0, 1, 2]), all);
+    return [[[0], [0]], [[0], [0, 1]], [[0, 1], [0, 1]], [[0, 1], [0, 1, 2, 3]], [[0, 1, 2, 3], [0, 1, 2, 3]]].every((q) => judge(sel(q[0], q[1]), all).ok) && !three.ok && three.reason === 'size';
+  }, { source: SRC3 });
+  K.check('2-bit Gray code means only one input differs between neighbouring cells, edges included; counting order puts 01 beside 10, which differ in two', () => {
+    const d = (a, b) => [0, 1].filter((j) => a[j] !== b[j]).length;
+    return GRAY.every((g, c) => d(g, GRAY[(c + 1) % 4]) === 1) && d(COUNT[1], COUNT[2]) === 2;
+  }, { source: SRC3 });
+  K.check('2oo3 means two out of three channels have to trigger: the vote gives 1 on exactly the 4 rows with two or three trips', () =>
+    pats(3).every((b) => FN.vote.f(b) === (b[0] + b[1] + b[2] >= 2 ? 1 : 0)) && ttOf('vote').filter((x) => x).length === 4, { source: SRC2 });
+  K.check('An OR gate with all inputs inverted behaves the same as a NAND gate, so three NANDs into a NAND give AB + BC + AC on all 8 rows', () => {
+    const orInv = pats(3).every((x) => 1 - (x[0] & x[1] & x[2]) === ((1 - x[0]) | (1 - x[1]) | (1 - x[2])));
+    const mins = minVote();
+    const nand = pats(3).every((b) => { const first = mins.map((c) => 1 - termVal(c, b)); return (first.every((q) => q === 1) ? 0 : 1) === FN.vote.f(b); });
+    return orInv && nand && mins.length + 1 === 4;
+  }, { source: SRC5 });
+  K.check('The vote simplifies to AB + BC + AC, 4 gates against 8 row by row; the fan is HD + P on 5 rows, 2 gates against 9', () =>
+    exprText(minVote(), ABC) === 'AB + BC + AC' && gateCount(rowTerms('vote'), 3).n === 8 && gateCount(minVote(), 3).n === 4 &&
+    exprText(simplest(ttOf('fan'), 3), FN.fan.ns, FN.fan.pref) === 'HD + P' && gateCount(rowTerms('fan'), 3).n === 9 && gateCount(simplest(ttOf('fan'), 3), 3).n === 2 && ttOf('fan').filter((x) => x).length === 5);
+  K.check('Loops write their own terms: 011 + 111 reads BC, 000 + 010 wraps to A′C′, the corners read B′D′; a diagonal pair, an L and a loop with a 0 turn red', () => {
+    const v = MS('vote'), w = MS('wrap'), c = MS('corners'), J = (list, ms) => judge(list.map(ix), ms);
+    const bc = J(['011', '111'], v), wr = J(['000', '010'], w), co = J(C4, c);
+    return bc.ok && termText(bc.cube, ABC) === 'BC' && wr.ok && wr.wraps && termText(wr.cube, ABC) === 'A′C′' && co.ok && termText(co.cube, c.ns) === 'B′D′' &&
+      J(['011', '110'], v).reason === 'shape' && J(['011', '111', '110'], v).reason === 'shape' && J(['100', '101'], v).reason === 'zero';
+  });
+  K.check('A stuck channel leaves a smaller vote: C stuck at 1 leaves one of two, A + B; C stuck at 0 leaves two of two, AB', () => {
+    const a = voteLeft({ fn: 'vote', stk: { C: 1 } }), b = voteLeft({ fn: 'vote', stk: { C: 0 } }), c = voteLeft({ fn: 'vote', stk: {} });
+    return a.name === 'one of two' && a.ex === 'A + B' && b.name === 'two of two' && b.ex === 'AB' && c.name === 'two of three' && c.ex === 'AB + BC + AC';
+  });
+  K.check('The typed answers: 4 rows (slips 3 and 1), 2 loops (slips 1 and 3) and 2 letters (slips 4 and 3)', () => {
+    const t1 = STEPS[N('Count the trips')], t8 = STEPS[N('A red loop')], t15 = STEPS[N('Letters left')], vt = ttOf('vote');
+    const exactly = (k) => pats(3).filter((b) => b[0] + b[1] + b[2] === k).length;
+    const three = [0, 0, 0, 0, 0, 1, 1, 1], cover = simplest(three, 3).length;
+    const four = lits(judge(C4.map(ix), MS('corners')).cube);
+    return t1.answer === vt.filter((x) => x).length && t1.slips[0].value === exactly(2) && t1.slips[1].value === exactly(3) &&
+      t8.answer === cover && t8.slips[0].value === 1 && t8.slips[1].value === 3 &&
+      t15.answer === four && t15.answer === 4 - Math.log2(4) && t15.slips[0].value === 4 && t15.slips[1].value === 4 - Math.log2(2);
+  });
+  K.check('Every demonstration settles 3 to 5 s after its screen opens, on the state its words end on, and each puzzle plays to its answer', () => {
+    const timed = STEPS.every((d, i) => !d.show || (d.dur >= 3 && d.dur <= 5 && d.script.every((e) => e[0] <= d.dur - 0.4) && settleTime(i) <= d.dur + 0.02));
+    const s2 = endOf(N('One term per row')), s4 = endOf(N('The map')), s6 = endOf(N('One loop')), s9 = endOf(N('Round the edge')), s11 = endOf(N('Stuck at 1')), s13 = endOf(N('NAND only'));
+    const shows = s2.tsh.every((t) => t != null) && outNow(s2) === 1 && effIn(s2).join('') === '011' &&
+      s4.fill.size === 8 && s4.arrowT != null && effIn(s4).join('') === '111' &&
+      cubesOfW(s6) === '-11' && outNow(s6) === 1 &&
+      cubesOfW(s9) === '0-0' && s9.four &&
+      s11.stk.C === 1 && effIn(s11).join('') === '101' && outNow(s11) === 1 && voteLeft(s11).name === 'one of two' && s11.verdT != null &&
+      s13.nand === 2 && effIn(s13).join('') === '110' && outNow(s13) === 1;
+    const a7 = endOf(N('The fewest loops'), true), a8 = endOf(N('A red loop'), true), a10 = endOf(N('Four corners'), true), a14 = endOf(N('The fan'), true), a15 = endOf(N('Letters left'), true), a5 = endOf(N('Counting order'), true);
+    const afters = cubesOfW(a7) === ['-11', '1-1', '11-'].sort().join() && cubesOfW(a8) === ['1-1', '11-'].sort().join() && a8.loops.length === 2 &&
+      cubesOfW(a10) === '-0-0' && cubesOfW(a14) === ['--1', '11-'].sort().join() && cubesOfW(a15) === '-0-0' && mNow(a5) === 1;
+    const picks = STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0);
+    return timed && shows && afters && picks;
+  });
+
+  K.ready();
+</script>

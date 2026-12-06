@@ -1,0 +1,190 @@
+{
+ "iid": "i6",
+ "format": "steps",
+ "title": "Adding with gates",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the carry walking from stage to stage into the top place, worth −32, so 17 + 19 reads −28 and Overflow reads On, when you press Add.",
+  "title": "The adder chain",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 14,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Fifteen small screens work on one adder chain. Two rows of bit switches sit across the top, A above B, four bits each. Above each place its weight is written in small figures: 1 on the right, then 2, 4 and 8. A switch marked Six bits adds two more places on the left, worth 16 and 32. Under each column sits a box marked FA, for full adder. So the boxes form a chain from right to left. A carry wire runs out of each box's left side into the right side of the next box. The rightmost box has a carry in, shown as 0 or 1. The leftmost box's carry out ends at a small lamp marked Carry out. Each box gives one sum bit below it, and the sum bits make the answer row.\n\nAn Add button sends the two numbers through. The boxes settle one at a time from the right, slowly enough to follow. Each box shows its sum bit and its carry only once the carry from its right has arrived. That is why the left box is always last. A carry wire lights when it carries a 1.\n\nTap any box and it opens into its parts, in a panel under the chain. Inside are two half adders and an OR gate. Each half adder is an XOR gate giving a sum and an AND gate giving a carry. The OR gate joins the two carries. Every wire in the open box shows its 1 or 0. On a phone the open box stacks its two half adders one above the other, with the OR below them. The page scrolls the open box into view as it opens.\n\nA switch marked Subtract draws a NOT gate on each B input. The flipped bits are shown going into the boxes, and the first carry in is set to 1.\n\nThree readouts sit in a row under the answer row. Unsigned reads the answer with every weight positive. Signed reads it with the top weight negative, −8 for four bits and −32 for six. The Overflow readout reads On, in red, when the two numbers going into the top box have the same top bit and the answer's top bit differs. That is two numbers of the same sign giving an answer of the other sign. With Subtract on, the flipped B is what goes into the top box. While Overflow reads On, red rings mark the top bit of A, the top bit going in from B, and the answer's top bit. With Subtract on, the ring goes round the flipped bit under the top NOT. At narrow widths the readouts wrap onto a new line, each kept whole. On a phone the six-bit chain narrows its boxes to fit.\n\nA row such as 0110 lists its bits with the largest weight on the left.\n\nScreen 1, do, a typed answer. The chain is covered by a card marked Recall. “What is 7 + (−5)?” Answer: 2. Slips: 12, hint “That adds 5. Adding −5 takes 5 away.”; −2, hint “That is 5 − 7. Start at 7 and count down 5.” A right answer shows “Still there.” Why: “Adding −5 is the same as taking 5 away. So 7 + (−5) = 7 − 5 = 2. The adder subtracts this way too, as you will see at the end.”\n\nScreen 2, show. The boxes are hidden. A = 0101 and B = 0011 are written as a sum, one above the other. The answer builds one column at a time from the right. Each carry is written small above the next column: 0 carry 1, then 0 carry 1, then 0 carry 1, then 1. The answer reads 1000. The words: “Binary adds column by column, just as on paper. 1 + 1 is two, which binary writes as 10. So the column writes 0 and carries 1. 0101 + 0011 carries three times and gives 1000. That is 5 + 3 = 8.” Read: the same words. Still: the finished sum with its three carries.\n\nScreen 3, do, a typed answer. A = 0110 and B = 0111 written as a sum, with the answer row empty. “Add 0110 and 0111 on paper. What four bits do you get?” Answer: 1101. Slips: 0001, hint “That drops every carry. Where two 1s meet, write 0 and carry 1 left.”; 1001, hint “That loses a carry. The third column adds 1 + 1 and the carry. That makes three, written 11.”; 13, hint “That is its value. Type the four bits.” Why: “From the right, 0 + 1 = 1. Then 1 + 1 = 10, so write 0 and carry 1. Then 1 + 1 + 1 = 11, so write 1 and carry 1. Then 0 + 0 + 1 = 1. So the answer is 1101. That is 8 + 4 + 1 = 13, and 6 + 7 = 13.”\n\nScreen 4, show. One column alone. Switches A and B feed an open half adder. An XOR gate leads to Sum and an AND gate to Carry. A table of four rows beside it lights each row in turn. 0 and 0 give sum 0, carry 0. 0 and 1, or 1 and 0, give sum 1, carry 0. 1 and 1 give sum 0, carry 1. The words: “One column of two bits has four cases. The sum is 1 when exactly one bit is 1, which is XOR. The carry is 1 only when both are, which is AND. These two gates make a half adder.” Read: the same words. Still: the table with all four rows and the switches at 1 and 1.\n\nScreen 5, do, a typed answer. The half adder with A = 1 and B = 1, its outputs covered. “A half adder gets A = 1 and B = 1. Type its two outputs as bits, carry then sum.” Answer: 10. Slips: 01, hint “That is carry 0, sum 1. XOR gives 0 when both inputs are 1.”; 11, hint “That is 11, which is three. 1 + 1 is two, written 10.”; 2, hint “That is its value. Type the two bits, carry then sum.” Why: “XOR of 1 and 1 is 0. AND of 1 and 1 is 1. Carry 1 and sum 0 read together as 10, which is two.”\n\nScreen 6, show. A = 0110 and B = 0111 on the chain. The third box from the right opens with A = 1, B = 1 and a carry in of 1. The first half adder gives sum 0 and carry 1. The second adds the carry in to that 0 and gives sum 1, carry 0. The OR gives a carry out of 1. The words: “Every column left of the first must add three bits: A, B and the carry from its right. The first half adder adds A and B. The second adds the carry in to their sum. An OR gate passes on a carry when either half adder carries. The whole block is a full adder.” Read: the same words. Still: the open box with every wire's value.\n\nScreen 7, do, a typed answer. An open box with A = 1, B = 0 and a carry in of 1, its outputs covered. “A full adder gets A = 1, B = 0 and a carry in of 1. Type its two outputs as bits, carry then sum.” Answer: 10. Slips: 01, hint “That leaves out the carry in. 1 + 0 + 1 is two, written 10.”; 00, hint “The second half adder carries, because both its inputs are 1.”; 2, hint “That is its value. Type the two bits, carry then sum.” Why: “The first half adder gives sum 1, carry 0. The second adds the carry in, 1 + 1, and gives sum 0, carry 1. The OR passes that carry on. Three bits adding to two give 10.”\n\nScreen 8, show. Four boxes in a chain, A = 0110, B = 0111, carry in 0. Add runs. The 2s box settles with sum 0 and its carry wire lights. The 4s box settles with sum 1 and its carry wire lights. Then the 8s box settles with sum 1. The answer row reads 1101 and Unsigned reads 13. Signed and Overflow are hidden. The words: “Four full adders side by side add two four-bit numbers. Each carry out is wired to the next carry in. Each stage needs the carry from its right. So the carry walks left one stage at a time. The left stage gives its final bit last.” Read: the same words. Still: the chain at 1101, its two carry wires lit, and Unsigned at 13.\n\nScreen 9, do, a typed answer. Six bits on. A = 010001, which is 17, and B = 010011, which is 19. The answer row and the readouts are covered, with a ? on Signed. “The six-bit chain adds 17 and 19. What will the Signed readout show?” Answer: −28. Slips: 36, hint “That is the true sum. Six signed bits reach only +31. The top place is worth −32.”; −4, hint “That treats the top bit as a minus sign on 00100. It is a weight of −32, so −32 + 4.” Why: “17 + 19 = 36, which is 100100. Signed, the top place is worth −32. So the same bits read −32 + 4 = −28.”\n\nScreen 10, show. Six bits, A = 010001 and B = 010011. Add runs, and the carries walk left. The answer row reads 100100. Unsigned reads 36, Signed reads −28, and Overflow reads On in red. Red rings mark the top bits of A, B and the answer. The words: “The chain gives 100100, which is 36 unsigned. Signed, the top place is worth −32, so the same bits read −32 + 4 = −28. Six signed bits reach only +31. The sum has run past the top of the wheel into the negatives. This is overflow, so Overflow reads On. Red rings mark the top bits: both 0 going in, 1 coming out.” Read: the same words. Still: the answer 100100, Unsigned 36, Signed −28, Overflow On and the three top bits ringed. If the Six bits switch is turned off here, the chain drops to four bits and waits, and the words under it say to press Add.\n\nScreen 11, do, a typed answer. Four bits, A = 0110 and B = 0111, the answer 1101 showing and Unsigned at 13. Signed and Overflow are covered. “Read signed, what number is 1101?” Answer: −3. Slips: 13, hint “That is the unsigned reading. Signed, the top place is worth −8.”; −5, hint “That treats the top bit as a minus sign on 101. It is a weight of −8, so −8 + 4 + 1.” Why: “−8 + 4 + 1 = −3. But 6 + 7 is 13. Four signed bits reach only +7. Two positive numbers gave a negative answer, so the signed answer has overflowed.”\n\nScreen 12, show. Four bits, A = 0111 and B = 0101. Subtract switches on. A NOT appears on each B input, 1010 goes into the boxes, and the first carry in turns to 1. Add runs. The answer row reads 0010 and the Carry out lamp lights. Unsigned and Signed both read 2, and Overflow reads Off. The words: “Subtract puts a NOT on each B input and sets the first carry in to 1. That flips B and adds one. So B, which is 5, goes in as 1010 plus 1. That makes 1011, which is −5. Unsigned, 1011 is 11, which is 16 − 5. So the chain works out 7 + 11 = 18, which is 1 0010. Dropping the carry out takes away the 16. That leaves 0010, which is 2. Overflow reads Off.” Read: the same words. Still: Subtract on, the NOTs drawn, the answer 0010, Carry out lit and Overflow off.\n\nScreen 13, do, a typed answer. Subtract on, A = 0110 and B = 0011, the answer row covered. “With Subtract on, the chain works out 0110 − 0011. What four bits does it give?” Answer: 0011. Slips: 1001, hint “That adds 0011. With Subtract on, B is flipped and the first carry is 1.”; 0010, hint “That flips B but leaves out the first carry of 1. Flip, then add one.”; 3, hint “That is its value. Type the four bits.” Why: “Flipping 0011 gives 1100, and the carry in adds one. So B counts as 1101, which is −3. 0110 + 1101 = 1 0011. Drop the carry out, and 0011 is 3, which is 6 − 3.”\n\nScreen 14, do, choose. Four bits, A = 1100 and B = 1010. Add has run. The answer row reads 0110 and the Carry out lamp is lit. Signed and Overflow are covered. “Read signed, 1100 + 1010 gives 0110. Is that answer right?” Options: “No, two negatives gave a positive” (right); “Yes, the carry out is just dropped”, hint “Dropping the carry works only when the sign comes out right. Here −4 + (−6) is −10, below −8.”; “Yes, 0110 is +6”, hint “Two negative numbers cannot add to a positive. The answer has overflowed.” Why: “1100 is −4 and 1010 is −6. So the true answer is −10. Four signed bits reach down only to −8. Two negatives gave a positive, so the answer overflowed.”\n\nScreen 15, do, choose. Subtract on, with the rightmost box marked by a dashed ring. The Carry in label sits lower, clear of the ring, and the readouts are hidden. “With Subtract on, the rightmost stage gets a carry in of 1. What must that stage be?” Options: “A full adder, which has a carry in” (right); “A half adder, since nothing comes from its right”, hint “When adding, nothing does. Subtract feeds a 1 into it. A half adder has no input for that.”; “An OR gate, since it only passes a carry”, hint “An OR alone cannot make a sum bit. The stage must add A, the flipped B and the 1.” Why: “Subtract adds the one by setting the first carry in to 1. So even the rightmost stage adds three bits. Only a full adder takes three.”\n\nSome screens show an idea. The rest ask you to try it.",
+  "ignores": "The carry is slowed right down so you can watch it walk. Real gates switch far faster than you could see. But each still takes a short time, so a long chain settles later than a short one. Faster adders work out the carries ahead with extra gates. They are not shown here. Real adders are usually much wider than six bits and work the same way. Each box is drawn as two half adders and an OR. A chip may build a full adder from other gates. It gives the same truth table. The Overflow lamp judges the signed reading only. Read unsigned, a carry out of the top stage on an add means the answer did not fit. The Carry out lamp shows that.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 15 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Bits in each number, the opening chain",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Bits in each number, with Six bits on",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "7 + (−5), the recall",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "0101 + 0011, 5 + 3",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Cases for a column of two bits, 2 × 2",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "0110 + 0111, 6 + 7, read unsigned",
+    "value": 13,
+    "kind": "computed"
+   },
+   {
+    "label": "First six-bit number, an example",
+    "value": 17,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second six-bit number, an example",
+    "value": 19,
+    "kind": "assumed"
+   },
+   {
+    "label": "17 + 19, the true sum",
+    "value": 36,
+    "kind": "computed"
+   },
+   {
+    "label": "Top weight, six signed bits",
+    "value": -32,
+    "kind": "computed"
+   },
+   {
+    "label": "Largest six-bit signed number",
+    "value": 31,
+    "kind": "computed"
+   },
+   {
+    "label": "100100 read signed, −32 + 4",
+    "value": -28,
+    "kind": "computed"
+   },
+   {
+    "label": "Top weight, four signed bits",
+    "value": -8,
+    "kind": "computed"
+   },
+   {
+    "label": "Largest four-bit signed number",
+    "value": 7,
+    "kind": "computed"
+   },
+   {
+    "label": "1101 read signed, −8 + 4 + 1",
+    "value": -3,
+    "kind": "computed"
+   },
+   {
+    "label": "0111 + 1011 with the carry out dropped, 7 − 5",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "0110 − 0011 by flip and add one, 6 − 3",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "1101 read signed, B after flip and add one",
+    "value": -3,
+    "kind": "computed"
+   },
+   {
+    "label": "1100 read signed",
+    "value": -4,
+    "kind": "computed"
+   },
+   {
+    "label": "1010 read signed",
+    "value": -6,
+    "kind": "computed"
+   },
+   {
+    "label": "−4 + (−6), the true sum",
+    "value": -10,
+    "kind": "computed"
+   },
+   {
+    "label": "0110 read signed, the overflowed answer",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "1001 read signed, 7 flipped and one added",
+    "value": -7,
+    "kind": "computed"
+   },
+   {
+    "label": "5 − 7, the worked example, 1110 read signed",
+    "value": -2,
+    "kind": "computed"
+   },
+   {
+    "label": "Meter reading before the carry runs, an example",
+    "value": 999,
+    "kind": "assumed"
+   },
+   {
+    "label": "Meter reading after the carry runs",
+    "value": 1000,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A row of small gate circuits adds two binary numbers the way you add them on paper. Each circuit adds one column and the carry from its right, then passes its own carry to the left.\n\nIn binary, 1 + 1 makes two, which is written 10. So a column with two 1s writes 0 and carries 1. A column of two bits has four cases. Its sum bit is 1 when exactly one bit is 1. Its carry is 1 only when both are. So the sum is an XOR gate and the carry is an AND gate. Those two gates make a [[half adder]]. Every column but the rightmost may also get a carry from its right. So it has three bits to add. A half adder has only two inputs, so it would lose that carry. A [[full adder]] takes all three: A, B and the carry in. Two half adders build it. The first adds A and B. The second adds the carry in to their sum. An OR gate gives a carry out when either half adder carries. They never both carry. The second can carry only when the first's sum is 1, and then the first has not carried.\n\nFour full adders side by side add two four-bit numbers. Each carry out is wired to the next stage's carry in. So 0110 + 0111 goes just as it would on paper. The 2s column carries. The 4s column adds three 1s and carries again. The answer is 1101, which is 13. The carry walks from stage to stage. So the left stage cannot give its final bit until every carry has reached it. Each stage added makes the wait longer. This chain is called a ripple-carry adder. Each gate's short wait is its [[propagation delay]]. Timing it belongs to circuit analysis. Adders like this do the sums in the arithmetic unit at the heart of every processor.[^1] So a PLC or an alarm controller has them too.\n\nThe chain gives only as many bits as it has stages. Read signed, four bits run from −8 to +7. So 6 + 7 = 13 cannot fit. The same bits, 1101, read −8 + 4 + 1 = −3. This is [[overflow]]. The true answer needs more bits than the chain has. Signed, it shows as two numbers of the same sign giving an answer of the other sign. In six bits, 17 + 19 gives 100100, which is 36 unsigned but −32 + 4 = −28 signed. On the wheel of signed numbers, the sum has run past +31 and round into the negatives.\n\nSigned, a carry out of the top stage is not overflow. Take 7 + (−5), which is 0111 + 1011. It gives 1 0010. Unsigned, 1011 is 11, which is 16 − 5. So the chain really works out 7 + 11 = 18. The carry out is worth 16, so dropping it takes the 16 away. That leaves 0010, which is 2. It cannot have overflowed, because a positive and a negative number add to something between them.\n\nSo the same chain subtracts. Flipping every bit and adding one makes a number negative.[^2] A NOT on each B input does the flip. Setting the first carry in to 1 adds the one.\n\n**Each full adder adds one column and its carry. A chain of them adds whole binary numbers as you would on paper.**"
+ },
+ "analogy": {
+  "text": "Think of the hours-run meter again. When a drum rolls from 9 back to 0, it nudges the drum on its left on by one. That nudge is a carry. It can run along several drums, as when 0999 turns to 1000. Each full adder is a drum that takes the nudge from its right. The chain carries along in just the same way. When the top drum rolls past its last face, the reading wraps round to all 0s. An unsigned add that carries out of the top stage loses its carry in the same way.",
+  "breaks": "A meter adds one count at a time. The chain adds a whole second number in one go. And a meter never reads negative, so it has nothing like signed overflow."
+ },
+ "practice": {
+  "text": "Work on paper first. Write each carry small above the next column, as the chain passes it on.\n\n- Add from the right. In each column add the two bits and the carry in.\n- Write the sum bit. Carry 1 when the column makes two or three. 1 + 1 + 1 makes three, written 11. So write 1 and carry 1.\n- Keep only as many bits as the chain has stages. The carry out of the top stage is a separate bit.\n- To subtract, flip every bit of the number you take away and add one. Then add as usual and drop the carry out.\n- Check a signed answer. If both numbers have the same top bit and the answer's top bit differs, it has overflowed.\n- Check an unsigned add. A carry out of the top stage means the answer did not fit.\n\n**Rule of thumb:** A positive and a negative number never overflow when added, because their sum lies between them.\n\n**Rule of thumb:** A half adder will do for the rightmost column of a plain add. Every column that can take a carry in needs a full adder. That includes the rightmost one when the chain also subtracts.\n\n**Worked example:** Work out 5 − 7 in four signed bits. 5 is 0101 and 7 is 0111. Flip 0111 to get 1000, and add one to get 1001, which is −7. Now add 0101 + 1001. From the right, 1 + 1 = 10, so write 0 and carry 1. Then 0 + 0 + 1 = 1. Then 1 + 0 = 1. Then 0 + 1 = 1. The answer is 1110, with no carry out. Signed, 1110 is −8 + 4 + 2 = −2, which is 5 − 7. The two numbers added had different top bits, so the answer cannot have overflowed.\n\n**Common mistakes**\n- Dropping a carry. Where two 1s meet, the column writes 0 and carries 1.\n- Using a half adder where a carry comes in. It has only two inputs, so the carry is lost.\n- Taking a carry out for signed overflow. 0111 + 1011 carries out of the top, yet 0010 is 2, which is right.\n- Flipping the bits but forgetting to add one. That gives an answer one too small.\n- Trusting a signed answer without checking the signs. In four bits, 6 + 7 reads −3."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Project 02 | nand2tetris",
+   "url": "https://www.nand2tetris.org/project02",
+   "quote": "The centerpiece of the computer's architecture is the CPU, or Central Processing Unit, and the centerpiece of the CPU is the ALU, or Arithmetic-Logic Unit."
+  },
+  {
+   "n": 2,
+   "title": "Negative Binary Numbers | Binary Arithmetic | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-2/negative-binary-numbers",
+   "quote": "simply invert all the bits of that number, changing all 1’s to 0’s and vice versa (to arrive at what is called the one’s complement) and then add one"
+  }
+ ]
+}

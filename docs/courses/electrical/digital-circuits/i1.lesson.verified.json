@@ -1,0 +1,111 @@
+{
+ "iid": "i1",
+ "format": "steps",
+ "title": "Switches as logic",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the bold path reaching the lamp on one row of four in series and on three in parallel when you tap the contacts shut and open.",
+  "title": "The rung and its table",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Thirteen small screens work on one ladder rung. Two upright rails carry the control supply. Between them sit contacts, push buttons and a lamp or a coil. A normally open contact is drawn as two parallel lines. A normally closed one has a slash across them. Each contact carries a small 1 or 0. It shows 1 when the contact is operated and 0 when it is not. The path that carries current from rail to rail is drawn in bold ink. Beside the rung, a truth table adds a row for each new pattern you try. A counter under it shows the rows not yet tried. A switch called Show as gates draws the same rung as gates underneath. Three screens show working rungs: a start permissive, a reversing interlock and the seal-in.\n\nScreen 1, do. The seal-in, its current path drawn plain until Check. \"The motor is running and Start has sprung back. What keeps the coil fed?\" Choices: \"The seal-in contact across Start\" (right); \"Start, held in by the coil\"; \"Stop, because it is shut\". Hint for the second: \"Start is a push button. It springs open when you let go.\" Hint for the third: \"Stop is shut, but it sits in series. Something must still bridge the open Start.\" Why: \"The coil closed the seal-in contact when it pulled in. Now current goes round Start. That contact feeds the coil's own state back to it, so the rung remembers. Without that contact, the coil would drop out the moment Start springs back.\"\n\nScreen 2, show. One push button and a lamp. The words: \"Each contact shows its input as 1 or 0. It is 1 when operated and 0 when not. A normally open contact is shut at 1. A lit lamp is 1 and a dark one is 0. Tap the button and both change together.\" Read: \"Each contact shows its input as 1 or 0. It is 1 when operated and 0 when not. A normally open contact is shut at 1. A lit lamp is 1 and a dark one is 0. With one contact, the lamp simply follows it.\" Still: the button pressed, the lamp lit.\n\nScreen 3, do. A covered box with two push buttons, A and B, and a lamp. \"With neither pressed, the lamp is dark. It stays dark with A alone or B alone. It lights with both. How are A and B wired?\" Choices: \"In series\" (right); \"In parallel\"; \"A normally open and B normally closed\". Hint for the second: \"In parallel, either button alone would light it.\" Hint for the third: \"A normally closed B would pass current while B is let go. Then A alone would light it.\" Why: \"The lamp needs both pressed. So the only path runs through both contacts, one after the other. That is series.\"\n\nScreen 4, show. The box opens: A and B in series. The words: \"Series contacts make AND. The lamp lights only when A and B are both 1. Two contacts give four rows. Each contact with its own input doubles them.\" Read: the same words. Still: all four rows filled, A and B at 1, the lamp lit, no rows left to try.\n\nScreen 5, do. A second covered box. \"The lamp lights with A alone. It lights with both. Is this box wired as OR?\" Choices: \"Not yet. Two rows are untried\" (right); \"Yes, it is OR\"; \"No, it is AND\". Hint for the second: \"A lamp worked by A alone, with B doing nothing, gives those two rows too.\" Hint for the third: \"AND would leave the lamp dark with A alone, and it lit.\" Why: \"Two rows fit OR. They also fit a lamp that ignores B. Only all four rows tell them apart. The counter still shows two.\"\n\nScreen 6, show. A and B in parallel. The words: \"Parallel contacts make OR. Each branch is its own path. So the lamp lights when A is 1, B is 1, or both. It is dark on one row only, when both are open.\" Read: the same words. Still: all four rows filled, A at 1, B at 0, the lamp lit.\n\nScreen 7, do, a typed answer. A start permissive: Start and contacts Valve, Level and Healthy feed the pump's coil P. \"A pump's Start button and three permissive contacts are in series. How many rows does its truth table have?\" Answer: 16. Slips: 8, hint \"That is three contacts. The fourth doubles it again.\"; 4, hint \"That counts the contacts. Each one doubles the rows.\" Why: \"Each contact is 1 or 0, so each one doubles the patterns. That gives 2, 4, 8, then 16. One row of the sixteen pulls the coil in.\"\n\nScreen 8, show. A normally closed Stop in series with Start and the coil. The words: \"A normally closed contact makes NOT. It passes current when its input is 0 and breaks when its input is 1. So a pressed Stop is a 1, and the rung sees a 0.\" Read: the same words. Still: Stop pressed, its contact open, Start pressed, the coil out.\n\nScreen 9, do, a typed answer. The drawing holds Start and presses Stop, and the coil shows ? until Check. \"A normally closed Stop and a normally open Start feed the coil in series. There is no seal-in. Someone holds Start and presses Stop. What does the rung give the coil, 1 or 0?\" Answer: 0. Slip: 1, hint \"Stop is pressed, so its input is 1. Its contact opens, so the rung sees a 0.\" Why: \"Start gives 1. Stop's input is 1, and NOT 1 is 0. 1 AND 0 is 0, so the coil gets nothing.\"\n\nScreen 10, show. The reversing interlock, Show as gates on. The words: \"Show as gates draws the rung as gates. Series contacts become an AND gate. Each normally closed contact becomes a NOT on its input. So the forward coil needs Forward AND NOT R, the reverse contactor's contact.\" Read: \"Drawn as gates, series contacts become an AND gate. Each normally closed contact becomes a NOT on its input. The forward coil needs Forward AND NOT R, the reverse contactor's contact.\" Still: the interlock, Show as gates on.\n\nScreen 11, do. A rung of A and B in series feeds the lamp. \"You want the lamp to light whenever this rung would leave it dark. What does that?\" Choices: \"Let the rung drive a relay, and feed the lamp through its normally closed contact\" (right); \"Add a normally closed contact in series with the lamp\"; \"Change A and B to normally closed\". Hint for the second: \"A contact is worked by its own input. Nothing here operates it, so it simply stays shut.\" Hint for the third: \"Try A at 1 and B at 0. The old rung is dark there, so the new one should light. Two normally closed contacts in series stay dark too.\" Why: \"A contact can only invert what operates it. The rung's result can operate a relay coil. That relay's normally closed contact then gives NOT of the whole rung.\"\n\nScreen 12, do, a typed answer. The forward rung has a normally closed Stop, a normally open Forward and the normally closed contact R of the reverse contactor, all in series. \"How many of this rung's rows pull coil F in?\" Answer: 1. Slips: 4, hint \"Half the rows have Forward at 1. Stop and R must also be at 0.\"; 2, hint \"All three must be right at once. Only one pattern does that.\" Why: \"Three contacts give 8 rows. Coil F needs Forward at 1, Stop at 0 and R at 0. Only one row has all three.\"\n\nScreen 13, do. A and B in parallel, then a normally closed contact C in series with them. \"Which gate circuit matches this rung?\" Choices: \"(A OR B) AND NOT C\" (right); \"A OR (B AND NOT C)\"; \"(A AND B) OR NOT C\". Hint for the second: \"C is in series with both branches, so it can break either path.\" Hint for the third: \"A and B sit side by side, so either one will do. That is OR.\" Why: \"The parallel pair is A OR B. C sits in series with the pair. Being normally closed, it gives NOT C. Series means AND.\"\n\nSome screens show an idea. The rest ask you to try it. The pump's three permissive contacts are an example.",
+  "ignores": "The contacts are ideal. Shut means no voltage is lost across a contact. Open means no current at all. They move instantly, with no bounce. Real contacts have a little resistance and bounce briefly as they close. The control supply is drawn as two rails, with no voltage given. The lamp or coil is either fed or not. A coil fed only weakly is not drawn. Logic chips do not need exactly full supply or exactly none. Each family accepts a band of voltages as 1 and another as 0. Much relay logic now runs as a program in a PLC, which follows the same rules.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 13 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Logic 1, full supply voltage present",
+    "value": 1,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Logic 0, no voltage",
+    "value": 0,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Rows for one contact",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows for two contacts, 2 × 2",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows that light two contacts in series",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows that light two contacts in parallel",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows for three contacts, 2 × 2 × 2",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows for four contacts, 2 × 2 × 2 × 2",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Permissive contacts on the example pump",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Rung output with Start and Stop both pressed",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows of eight that pull the forward coil in",
+    "value": 1,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A control rung already does logic. Give each contact the 1 or 0 of what operates it. It is 1 when operated and 0 when not. A normally open contact is shut at 1. Call a lit lamp 1 and a dark one 0. Then series contacts work as AND, parallel contacts as OR, and a normally closed contact as NOT. A digital circuit uses the same two states as voltages. At its simplest, full supply voltage is 1 and none is 0.[^1]\n\nThe reason is the path. Current reaches the lamp only along an unbroken path from rail to rail. In series there is one path, and it runs through every contact. So any open contact breaks it. The lamp lights only when A is 1 and B is 1, which is AND. In parallel each branch is a path of its own, so one shut contact is enough. The lamp lights when A is 1, B is 1, or both. That is OR. A normally closed contact is shut while nothing operates it. So it passes current when its input is 0 and breaks when its input is 1. It turns its input upside down, which is NOT. A pressed Stop is an input of 1. Yet the rung sees a 0 through its contact.\n\nA [[truth table]] writes down the output for every pattern of inputs, one row each. Each contact is 1 or 0. So each contact worked by a new input doubles the patterns. Two contacts give 4 rows, three give 8 and four give 16. A rung's logic is proved only when every row is in. Say a lamp lit with A alone and with both. That fits OR. It also fits a lamp that ignores B.\n\nDrawn as [[logic gate]]s, series contacts become an AND gate. Parallel contacts become an OR gate. A normally closed contact becomes a NOT on its own input. A contact can only invert what operates it. To invert a whole rung's result, let the rung drive a relay. Then use that relay's normally closed contact. The seal-in does something more. It feeds the coil's own state back, so the rung remembers. A chip that counts a pump's running hours uses AND, OR and NOT too. Its switches are transistors, worked fully on or off. Feedback like your seal-in lets it remember.\n\n**Series contacts are AND, parallel contacts are OR and a normally closed contact is NOT. So any rung of contacts can be read as logic, row by row.**"
+ },
+ "analogy": {
+  "text": "Think of isolating valves on a pipe. Two valves in one line pass water only if both are open. That is AND. Two valves on parallel branches pass water if either is open. That is OR. Open is 1 and flow is 1. For a contact, 1 means operated, and a normally open one then shuts.",
+  "breaks": "A valve can be part open, and flow has a size. A contact is only shut or open, and the output is only 1 or 0. An open valve passes flow, but an open contact stops current. So the words open and shut swap meaning between the two."
+ },
+ "practice": {
+  "text": "Work from the drawing. If you must prove a rung on a live panel, follow the isolation and test rules you already use.\n\n- Give each contact a letter for what operates it, such as a button, a relay or a limit switch. 1 means operated.\n- A normally open contact passes current when its letter is 1. A normally closed one passes when its letter is 0. Write NOT in front of it.\n- Contacts in series join with AND. Branches in parallel join with OR. Work from the innermost group outwards.\n- List every pattern. One letter gives 2 rows, and each new letter doubles them. Contacts worked by the same relay share a letter. Trace a path for each row and write 1 if it reaches the coil.\n\n**Rule of thumb:** Any one series contact can stop it. Any one parallel branch can carry it, if the series contacts are shut.\n\n**Worked example:** Say a pump rung has three contacts in series. Stop is normally closed and Start is normally open. A limit switch V is operated while the suction valve is open. Its contact is normally open, so it goes in as V, with no NOT. The coil gets NOT Stop AND Start AND V. Three contacts give 8 rows, and only one feeds the coil. It has Stop at 0, Start at 1 and V at 1. With the valve shut, V is 0 and no press of Start will run the pump.\n\n**Common mistakes**\n- Reading a pressed Stop as a 1 on the rung. The button is at 1, but its contact is open, so the rung sees 0.\n- Calling a rung AND or OR from two rows. Fill every row first.\n- Putting a normally closed contact in series with a coil to invert the rung. A contact inverts only what operates it, so drive a relay and use its normally closed contact.\n- Changing every contact to normally closed to invert a series rung. That gives NOT A AND NOT B. It is dark with A at 1 and B at 0, where the inverse should be lit."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Digital Signals and Gates | Logic Gates | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates",
+   "quote": "The absence of voltage represents a binary “0” and the presence of full DC supply voltage represents a binary “1.”"
+  }
+ ]
+}

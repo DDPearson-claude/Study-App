@@ -1,0 +1,942 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption { max-width: 32rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 26rem; margin-inline: auto; touch-action: manipulation; }
+  /* The ladder: rails, wires, parts. Bold navy parts carry current. */
+  .scene .rail { stroke: var(--k-strong); stroke-width: 3; }
+  .scene .rail.lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .w { fill: none; stroke: var(--k-strong); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .w.lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .term.lit { stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .dot { fill: var(--k-strong); }
+  .scene .dot.lit { fill: var(--k-accent2); }
+  .scene .bar { stroke: var(--k-ink); stroke-width: 2.6; stroke-linecap: round; }
+  .scene .bar.lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .stem { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .head { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .scene .plate { stroke: var(--k-ink); stroke-width: 2.4; }
+  .scene .plate.lit { stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .slash { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .bridge { stroke: var(--k-ink); stroke-width: 2.4; }
+  .scene .bridge.lit { stroke: var(--k-accent2); stroke-width: 4; }
+  .scene .sealbox { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .lamp { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .lamp.lit { fill: var(--k-fill2); stroke: var(--k-accent2); stroke-width: 3.5; }
+  .scene .lampx { stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .coil { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .coil.lit { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 3.5; }
+  .scene .box { fill: var(--k-sunk); stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .knob { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  /* The gates and the truth table. */
+  .scene .gate { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .bub { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .gw { fill: none; stroke: var(--k-strong); stroke-width: 1.6; stroke-linejoin: round; }
+  .scene .gw.lit { stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .hl { fill: var(--k-sunk); }
+  .scene .grid { stroke: var(--k-line); stroke-width: 1.2; }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .gl { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .one { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .scene .tg { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .mut { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  /* Tap targets: invisible, over the push buttons they press. */
+  .scene .hit { fill: var(--k-bg); fill-opacity: 0; cursor: pointer; }
+  .tip { font-size: .95rem; color: var(--k-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools .k-btn { flex: 1 1 8.5rem; min-height: 48px; height: auto; white-space: normal; line-height: 1.25; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 200" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g></svg>
+    <p class="tip" id="tip"></p>
+    <div class="k-controls" id="modebox"></div>
+    <div class="row tools" id="tools"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of the logic, not a wiring diagram. Bold lines carry current. The pump's three permissives are an example.</p>
+
+<script>
+  // ================= the rule: a rung of contacts, read as logic =================
+  // A contact is 1 when it is operated and 0 when it is not. Current reaches the lamp or coil only
+  // along an unbroken path from rail to rail: series parts must all be shut, one shut branch of a
+  // parallel group is enough, and a normally closed contact is shut while its input is 0.
+  const X0 = 14, X1 = 326;   // the two rails
+  const H = 10;              // a part's half-width: its terminals sit H either side of its centre
+  const LR = 11;             // a lamp's or coil's radius
+  const GM = 16;             // the room between a parallel part and its group's buses
+  const GX0 = 136, GSP = 76, GW = 50, OUTX = 282, ROWG = 30;   // the gate drawing
+  const FADE = 0.4;          // a new truth-table row fades in over this long
+  const SRC_AND = 'https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-arithmetic';
+  const SRC_NOT = 'http://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions';
+  const SRC_TABLE = 'https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates';
+  const el = (id) => document.getElementById(id);
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+  // The parts. A rung is a list of items from the left rail to the right, ending in its load.
+  let uid = 0;
+  const pb = (name, nc) => ({ id: 'p' + (uid++), k: 'pb', name, src: name, nc: !!nc });
+  const ct = (name, nc, seal) => ({ id: 'p' + (uid++), k: 'ct', name, src: name, nc: !!nc, seal: !!seal });
+  const lamp = () => ({ id: 'p' + (uid++), k: 'lamp', name: 'Lamp' });
+  const coil = (name) => ({ id: 'p' + (uid++), k: 'coil', name });
+  const par = (...ps) => ({ id: 'g' + (uid++), par: ps.map((p) => [p]) });
+  const box = () => ({ id: 'b' + (uid++), k: 'box' });
+  const isLoad = (e) => e.k === 'lamp' || e.k === 'coil';
+  const loadOf = (r) => r[r.length - 1];
+  const loadLabel = (L) => (L.k === 'lamp' ? 'Lamp' : 'Coil ' + L.name);
+
+  // A contact worked by a coil takes the coil's state; any other takes its own input.
+  const val = (w, s) => (has(w.coil, s) ? w.coil[s] : w.inp[s] || 0);
+  const conducts = (w, p) => (p.nc ? !val(w, p.src) : !!val(w, p.src));
+  function evalEl(w, e) {
+    if (e.par) return e.par.some((b) => evalSeries(w, b));
+    if (e.k === 'box') return false;
+    return isLoad(e) ? true : conducts(w, e);
+  }
+  function evalSeries(w, items) { return items.every((e) => evalEl(w, e)); }
+  // Coils pull in while their rung conducts. Rungs are read in order until nothing changes, so a
+  // seal-in keeps its coil in and the first of two interlocked coils keeps the other out.
+  function settle(w) {
+    for (let n = 0; n < 8; n++) {
+      let moved = false;
+      w.pic.rungs.forEach((r) => {
+        const L = loadOf(r);
+        if (L.k !== 'coil') return;
+        const v = evalSeries(w, r) ? 1 : 0;
+        if (w.coil[L.name] !== v) { w.coil[L.name] = v; moved = true; }
+      });
+      if (!moved) break;
+    }
+    return w;
+  }
+  // The parts that carry current: all of them on a whole rung, except branches that are open.
+  function litSet(w, r) {
+    const s = {};
+    const walk = (items, on) => items.forEach((e) => {
+      if (e.par) e.par.forEach((b) => walk(b, on && evalSeries(w, b)));
+      else if (on) s[e.id] = 1;
+    });
+    walk(r, evalSeries(w, r));
+    return s;
+  }
+  // The same rung as gates: series is AND, parallel is OR, a normally closed contact is a NOT on its input.
+  function treeOf(items) {
+    const kids = items.filter((e) => !isLoad(e)).map((e) => (e.par ? orOf(e.par) : { leaf: e.name, src: e.src, not: e.nc }));
+    return kids.length === 1 ? kids[0] : { op: 'AND', kids };
+  }
+  function orOf(branches) { const kids = branches.map(treeOf); return kids.length === 1 ? kids[0] : { op: 'OR', kids }; }
+  function evalTree(w, n) {
+    if (n.leaf) { const v = val(w, n.src) ? 1 : 0; return n.not ? 1 - v : v; }
+    const vs = n.kids.map((c) => evalTree(w, c));
+    return n.op === 'AND' ? (vs.every(Boolean) ? 1 : 0) : (vs.some(Boolean) ? 1 : 0);
+  }
+  function leavesOf(n, out) { if (n.leaf) out.push(n); else n.kids.forEach((c) => leavesOf(c, out)); return out; }
+  function depthOf(n) { return n.leaf ? 0 : 1 + Math.max.apply(null, n.kids.map(depthOf)); }
+  const exprOf = (n, top) => (n.leaf ? (n.not ? 'NOT ' : '') + n.leaf : (top ? '' : '(') + n.kids.map((c) => exprOf(c)).join(' ' + n.op + ' ') + (top ? '' : ')'));
+
+  // ================= the pictures =================
+  const SEAL = { title: 'The seal-in', rungs: [[pb('Stop', true), par(pb('Start'), ct('M', false, true)), coil('M')]], coil: { M: 1 },
+    hidePath: true, note: 'The dashed contact remembers.', key: 'Coil M works contact M.' };
+  const ONE = { rungs: [[pb('A'), lamp()]], table: ['A'] };
+  const BOX1 = { rungs: [[box(), lamp()]], table: ['A', 'B'], given: [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 1]] };
+  const SER = { rungs: [[pb('A'), pb('B'), lamp()]], table: ['A', 'B'], gatesOK: true };
+  const BOX2 = { rungs: [[box(), lamp()]], table: ['A', 'B'], given: [[1, 0, 1], [1, 1, 1]] };
+  const PAR = { rungs: [[par(pb('A'), pb('B')), lamp()]], table: ['A', 'B'], gatesOK: true };
+  const PERM = { title: 'A start permissive', rungs: [[pb('Start'), ct('Valve'), ct('Level'), ct('Healthy'), coil('P')]], table: ['Start', 'Valve', 'Level', 'Healthy'],
+    key: ['Valve is 1 while the suction valve is open.', 'Level is 1 while the tank is full enough.', 'Healthy is 1 while the motor is not tripped.'] };
+  const NOTR = { rungs: [[pb('Stop', true), pb('Start'), coil('M')]], table: ['Stop', 'Start'], gatesOK: true };
+  const BOTH = { rungs: [[pb('Stop', true), pb('Start'), coil('M')]], inp: { Stop: 1, Start: 1 }, hidePath: true, ask: true };
+  const ILOCK = { title: 'A reversing interlock', rungs: [[pb('Forward'), ct('R', true), coil('F')], [pb('Reverse'), ct('F', true), coil('R')]],
+    gatesOK: true, gates: true, gateTitles: ['The forward rung as gates', 'The reverse rung as gates'], key: 'Each coil works the contact of its own letter.' };
+  const AND2 = { rungs: [[pb('A'), pb('B'), lamp()]] };
+  const RELAY = { rungs: [[pb('A'), pb('B'), coil('K')], [ct('K', true), lamp()]], key: 'Coil K works contact K.' };
+  const FWD = { rungs: [[pb('Stop', true), pb('Forward'), ct('R', true), coil('F')]], tableAfter: ['Stop', 'Forward', 'R'], key: 'R is a contact of the reverse contactor.' };
+  const MIX = { rungs: [[par(ct('A'), ct('B')), ct('C', true), lamp()]], gatesOK: true };
+
+  // ================= worlds: one screen's rung, its inputs, its table, and what happens over time =================
+  function namesOf(pic) {
+    const ins = [], coils = [];
+    const walk = (items) => items.forEach((e) => {
+      if (e.par) e.par.forEach(walk);
+      else if (e.k === 'coil') coils.push(e.name);
+      else if (e.src && ins.indexOf(e.src) < 0) ins.push(e.src);
+    });
+    pic.rungs.forEach(walk);
+    return { ins: ins.filter((s) => coils.indexOf(s) < 0), coils };
+  }
+  function world(d, after) {
+    const pic = (after && d.afterPic) || d.pic, nm = namesOf(pic);
+    const w = { pic, inp: {}, coil: {}, pos: {}, rows: [], gates: !!pic.gates, ga: pic.gates ? 1 : 0, t: 0, Q: [],
+      cols: pic.table || (after && pic.tableAfter) || null };
+    nm.ins.forEach((s) => { w.inp[s] = !after && pic.inp && pic.inp[s] ? 1 : 0; });
+    nm.coils.forEach((s) => { w.coil[s] = pic.coil && pic.coil[s] ? 1 : 0; });
+    settle(w);
+    Object.keys(w.inp).concat(Object.keys(w.coil)).forEach((s) => { w.pos[s] = val(w, s); });
+    if (pic.given) w.rows = pic.given.map((r) => ({ v: r.slice(0, -1), out: r[r.length - 1], t: -9 }));
+    else if (w.cols) note(w, true);
+    return w;
+  }
+  // Each new pattern of inputs writes its row; a pattern tried before writes nothing.
+  function note(w, early) {
+    if (!w.cols || w.pic.given) return;
+    const v = w.cols.map((s) => (val(w, s) ? 1 : 0)), key = v.join('');
+    if (w.rows.some((r) => r.v.join('') === key)) return;
+    w.rows.push({ v, out: evalSeries(w, w.pic.rungs[0]) ? 1 : 0, t: early ? -9 : w.t });
+  }
+  const setIn = (s, v) => (w) => { w.inp[s] = v; settle(w); note(w); };
+  const FW = ['Stop', 'Forward', 'R'];
+  const setPat = (bits) => (w) => { FW.forEach((s, j) => { w.inp[s] = bits[j]; }); settle(w); note(w); };
+  const gatesOn = (w) => { w.gates = true; };
+  function later(w, dt, fn, demo) { w.Q.push({ t: w.t + dt, fn, demo: !!demo }); w.Q.sort((p, q) => p.t - q.t); }
+  function advance(w, dt) { w.t += dt; let k = 0; while (w.Q.length && w.Q[0].t <= w.t + 1e-9 && k++ < 200) w.Q.shift().fn(w); }
+  function drain(w) { let k = 0; while (w.Q.length && k++ < 500) { const e = w.Q.shift(); w.t = Math.max(w.t, e.t); e.fn(w); } }
+  function queueScript(w, list) { (list || []).forEach((ev) => later(w, ev[0], ev[1], true)); }
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const A0 = ['Start, held in by the coil', 'The seal-in contact across Start', 'Stop, because it is shut'];
+  const A2 = ['In parallel', 'A normally open and B normally closed', 'In series'];
+  const A4 = ['Not yet. Two rows are untried', 'Yes, it is OR', 'No, it is AND'];
+  const A10 = ['Add a normally closed contact in series with the lamp', 'Change A and B to normally closed', 'Let the rung drive a relay, and feed the lamp through its normally closed contact'];
+  const A12 = ['A OR (B AND NOT C)', '(A OR B) AND NOT C', '(A AND B) OR NOT C'];
+  const STEPS = [
+    { kind: 'pick', name: 'What keeps it fed?', pic: SEAL,
+      task: 'The motor is running and Start has sprung back. What keeps the coil fed?',
+      opts: A0, want: A0[1], hint: 'Start is a push button. It springs open when you let go.',
+      hints: { [A0[0]]: 'Start is a push button. It springs open when you let go.', [A0[2]]: 'Stop is shut, but it sits in series. Something must still bridge the open Start.' },
+      why: 'The coil closed the seal-in contact when it pulled in. Now current goes round Start. That contact feeds the coil\'s own state back to it, so the rung remembers. Without that contact, the coil would drop out the moment Start springs back.' },
+    { show: true, name: 'One contact', pic: ONE, taps: ['A'], dur: 3.4,
+      script: [[0.8, setIn('A', 1)], [1.8, setIn('A', 0)], [2.8, setIn('A', 1)]],
+      text: 'Each contact shows its input as 1 or 0. It is 1 when operated and 0 when not. A normally open contact is shut at 1. A lit lamp is 1 and a dark one is 0. Tap the button and both change together.',
+      read: 'Each contact shows its input as 1 or 0. It is 1 when operated and 0 when not. A normally open contact is shut at 1. A lit lamp is 1 and a dark one is 0. With one contact, the lamp simply follows it.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'A covered box', pic: BOX1,
+      task: 'A covered box hides how push buttons A and B are wired. With neither pressed, the lamp is dark. It stays dark with A alone or B alone. It lights with both. How are A and B wired?',
+      opts: A2, want: A2[2], hint: 'In parallel, either button alone would light it.',
+      hints: { [A2[0]]: 'In parallel, either button alone would light it.', [A2[1]]: 'A normally closed B would pass current while B is let go. Then A alone would light it.' },
+      why: 'The lamp needs both pressed. So the only path runs through both contacts, one after the other. That is series.' },
+    { show: true, name: 'Series is AND', pic: SER, taps: ['A', 'B'], dur: 3.6,
+      script: [[0.6, setIn('A', 1)], [1.4, setIn('B', 1)], [2.2, setIn('A', 0)], [3.0, setIn('A', 1)]],
+      text: 'Series contacts make *AND*. The lamp lights only when A and B are both 1. Two contacts give four rows. Each contact with its own input doubles them.',
+      read: 'Series contacts make AND. The lamp lights only when A and B are both 1. Two contacts give four rows. Each contact with its own input doubles them.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Is it OR?', pic: BOX2,
+      task: 'A second covered box. The lamp lights with A alone. It lights with both. Is this box wired as OR?',
+      opts: A4, want: A4[0], hint: 'A lamp worked by A alone, with B doing nothing, gives those two rows too.',
+      hints: { [A4[1]]: 'A lamp worked by A alone, with B doing nothing, gives those two rows too.', [A4[2]]: 'AND would leave the lamp dark with A alone, and it lit.' },
+      why: 'Two rows fit OR. They also fit a lamp that ignores B. Only all four rows tell them apart. The counter still shows two.' },
+    { show: true, name: 'Parallel is OR', pic: PAR, taps: ['A', 'B'], dur: 3.0,
+      script: [[0.6, setIn('B', 1)], [1.5, setIn('A', 1)], [2.4, setIn('B', 0)]],
+      text: 'Parallel contacts make *OR*. Each branch is its own path. So the lamp lights when A is 1, B is 1, or both. It is dark on one row only, when both are open.',
+      read: 'Parallel contacts make OR. Each branch is its own path. So the lamp lights when A is 1, B is 1, or both. It is dark on one row only, when both are open.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Rows for the pump', pic: PERM, ans: 'rows', answer: 16, decimals: 0, unit: 'rows', want: '16 rows', hideCount: true,
+      after: [[0.4, setIn('Start', 1)], [0.9, setIn('P1', 1)], [1.4, setIn('P2', 1)], [1.9, setIn('P3', 1)]],
+      slips: [{ value: 8, hint: 'That is three contacts. The fourth doubles it again.' }, { value: 4, hint: 'That counts the contacts. Each one doubles the rows.' }],
+      task: 'A pump\'s Start button and three permissive contacts are in series. How many rows does its truth table have?',
+      hint: 'Each contact is 1 or 0, so each one doubles the rows.',
+      why: 'Each contact is 1 or 0, so each one doubles the patterns. That gives 2, 4, 8, then 16. One row of the sixteen pulls the coil in.' },
+    { show: true, name: 'Normally closed is NOT', pic: NOTR, taps: ['Stop', 'Start'], dur: 3.0,
+      script: [[0.8, setIn('Start', 1)], [2.2, setIn('Stop', 1)]],
+      text: 'A normally closed contact makes *NOT*. It passes current when its input is 0 and breaks when its input is 1. So a pressed Stop is a 1, and the rung sees a 0.',
+      read: 'A normally closed contact makes NOT. It passes current when its input is 0 and breaks when its input is 1. So a pressed Stop is a 1, and the rung sees a 0.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Start and Stop together', pic: BOTH, ans: 'rung', answer: 0, decimals: 0, unit: '', want: '0',
+      after: [[0.4, setIn('Start', 1)], [1.4, setIn('Stop', 1)]],
+      slips: [{ value: 1, hint: 'Stop is pressed, so its input is 1. Its contact opens, so the rung sees a 0.' }],
+      task: 'A normally closed Stop and a normally open Start feed the coil in series. There is no seal-in. Someone holds Start and presses Stop. What does the rung give the coil, 1 or 0?',
+      hint: 'The rung gives 1 or 0. Follow the current through Stop\'s contact.',
+      why: 'Start gives 1. Stop\'s input is 1, and NOT 1 is 0. 1 AND 0 is 0, so the coil gets nothing.' },
+    { show: true, name: 'Show as gates', pic: ILOCK, taps: ['Forward', 'Reverse'], dur: 3.0,
+      script: [[0.8, setIn('Forward', 1)], [2.2, setIn('Reverse', 1)]],
+      text: 'Show as gates draws the rung as gates. Series contacts become an AND gate. Each normally closed contact becomes a NOT on its input. So the forward coil needs Forward AND NOT R, the reverse contactor\'s contact.',
+      read: 'Drawn as gates, series contacts become an AND gate. Each normally closed contact becomes a NOT on its input. The forward coil needs Forward AND NOT R, the reverse contactor\'s contact.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Light it when dark', pic: AND2, afterPic: RELAY,
+      after: [[0.4, setIn('A', 1)], [1.4, setIn('B', 1)], [2.4, setIn('B', 0)]],
+      task: 'A and B in series feed the lamp. You want the lamp to light whenever this rung would leave it dark. What does that?',
+      opts: A10, want: A10[2], hint: 'A contact is worked by its own input. Nothing here operates it, so it simply stays shut.',
+      hints: { [A10[0]]: 'A contact is worked by its own input. Nothing here operates it, so it simply stays shut.',
+        [A10[1]]: 'Try A at 1 and B at 0. The old rung is dark there, so the new one should light. Two normally closed contacts in series stay dark too.' },
+      why: 'A contact can only invert what operates it. The rung\'s result can operate a relay coil. That relay\'s normally closed contact then gives NOT of the whole rung.' },
+    { kind: 'typed', name: 'Forward rung rows', pic: FWD, ans: 'fwd', answer: 1, decimals: 0, unit: '', want: '1',
+      after: [[0, 0, 1], [0, 1, 0], [0, 1, 1], [1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1]].map((b, k) => [0.3 + k * 0.35, setPat(b)]).concat([[2.9, setPat([0, 1, 0])]]),
+      slips: [{ value: 4, hint: 'Half the rows have Forward at 1. Stop and R must also be at 0.' }, { value: 2, hint: 'All three must be right at once. Only one pattern does that.' }],
+      task: 'The forward rung has a normally closed Stop, a normally open Forward and the normally closed contact R of the reverse contactor, all in series. How many of this rung\'s rows pull coil F in?',
+      hint: 'Three contacts give 8 rows. Count the rows where every contact on the path is shut.',
+      why: 'Three contacts give 8 rows. Coil F needs Forward at 1, Stop at 0 and R at 0. Only one row has all three.' },
+    { kind: 'pick', name: 'Which gates?', pic: MIX, after: [[0.4, gatesOn], [1.2, setIn('A', 1)]],
+      task: 'A and B are in parallel, then a normally closed contact C is in series with them. Which gate circuit matches this rung?',
+      opts: A12, want: A12[1], hint: 'C is in series with both branches, so it can break either path.',
+      hints: { [A12[0]]: 'C is in series with both branches, so it can break either path.', [A12[2]]: 'A and B sit side by side, so either one will do. That is OR.' },
+      why: 'The parallel pair is A OR B. C sits in series with the pair. Being normally closed, it gives NOT C. Series means AND.' },
+  ];
+  const FINISH = 'Series contacts are AND, parallel contacts are OR and a normally closed contact is NOT. So any rung of contacts can be read as logic, row by row. A rung is proved only when every row of its truth table is in. Next: gates and truth tables.';
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false, sig = '';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = String(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1;
+    if (st.res === 'right') playAfter(i);
+  } });
+  // Why? opens only once Check has been pressed: after the answer, or after a missed pick.
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  // The picture's push buttons, as buttons below it too. Each press holds the button in; a second lets it go.
+  function toolOn(key) {
+    const d = STEPS[at()];
+    return !finished && !held && !!d.show && !!d.taps && d.taps.indexOf(key) >= 0;
+  }
+  function flip(src) { W.inp[src] = W.inp[src] ? 0 : 1; settle(W); note(W); }
+  const TOOL = {};
+  ['A', 'B', 'Stop', 'Start', 'Forward', 'Reverse'].forEach((key) => {
+    TOOL[key] = K.button({ label: 'Press ' + key, secondary: true, into: '#tools', press: () => { if (!toolOn(key)) return; userAct(); flip(key); kick(); } });
+  });
+  // Show as gates: draws the same rung as gates underneath.
+  const gT = K.toggle({ id: 'gates', label: 'Show as gates', value: false, into: '#modebox' });
+  let gatesPushed = false;
+  function syncGates() { const v = !!W.gates; if (gatesPushed !== v) { gT.set(v, true); gatesPushed = v; } }
+
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // ================= motion: one animation runs the clock, the push buttons, the rows and the gates =================
+  function tween(dt) {
+    const k = 1 - Math.exp(-dt / 0.06);
+    Object.keys(W.pos).forEach((s) => { const t = val(W, s), e = t - W.pos[s]; W.pos[s] = Math.abs(e) < 2e-3 ? t : W.pos[s] + e * k; });
+    const g = W.gates ? 1 : 0, eg = g - W.ga;
+    W.ga = Math.abs(eg) < 2e-3 ? g : W.ga + eg * (1 - Math.exp(-dt / 0.15));
+  }
+  function snapAll() { Object.keys(W.pos).forEach((s) => { W.pos[s] = val(W, s); }); W.ga = W.gates ? 1 : 0; W.rows.forEach((r) => { r.t = -9; }); }
+  const settledAll = () => Object.keys(W.pos).every((s) => W.pos[s] === val(W, s)) && W.ga === (W.gates ? 1 : 0) && W.rows.every((r) => W.t - r.t >= FADE);
+  const busy = () => W.Q.length > 0 || !settledAll();
+  const anim = K.anim({ button: false, label: 'The rung', step: (dt) => {
+    if (finished) return false;
+    advance(W, Math.min(dt, 0.1));
+    tween(Math.min(dt, 0.1));
+    render(at());
+    return busy();
+  } });
+  function kick() {
+    if (quiet()) { drain(W); snapAll(); return; }
+    if (busy() && !anim.playing()) anim.play();
+  }
+  // Dan's own move ends a demonstration where it stands.
+  function userAct() { held = false; W.Q = W.Q.filter((e) => !e.demo); }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (d.after && solved(S[i])) { W = world(d, true); queueScript(W, d.after); drain(W); snapAll(); }
+  }
+  // A solved puzzle plays what happens.
+  function playAfter(i) {
+    const d = STEPS[i];
+    if (!d.after) return;
+    anim.pause();
+    W = world(d, true); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.script); drain(W); snapAll();
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing helpers =================
+  const svg = el('scene'), art = el('art'), ui = el('ui');
+  let G = art;
+  let HIDE = false, ASK = false;   // set per paint: the path drawn plain, the coil shown as ?, until Check
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  function S_(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; G.appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const pl = (cls, pts) => S_('polyline', { class: cls, points: pts.map((q) => r1(q[0]) + ',' + r1(q[1])).join(' ') });
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls || 'lb', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const dot = (cls, x, y, r) => S_('circle', { class: cls, cx: r1(x), cy: r1(y), r });
+  const lc = (b) => (b ? ' lit' : '');
+
+  // Where each item sits along the rung: equal gaps between the rails.
+  function layoutOf(r) {
+    if (r.__L) return r.__L;
+    const ws = r.map((e) => (e.par ? 2 * H + 2 * GM : e.k === 'box' ? 150 : isLoad(e) ? 2 * LR : 2 * H));
+    const g = (X1 - X0 - ws.reduce((s, v) => s + v, 0)) / (r.length + 1);
+    let x = X0 + g;
+    r.__L = ws.map((w) => { const a = { l: x, r: x + w, cx: x + w / 2 }; x += w + g; return a; });
+    return r.__L;
+  }
+  const bhOf = (e) => (e.par.slice(1).some((b) => b.some((p) => p.k === 'pb')) ? 80 : 66);
+  const spanOf = (r) => r.reduce((m, e) => (e.par ? Math.max(m, (e.par.length - 1) * bhOf(e)) : m), 0);
+  const headroom = (r) => (r.some((e) => e.k === 'pb' || (e.par && e.par[0].some((p) => p.k === 'pb'))) ? 44 : 30);
+
+  // One part, drawn as it physically works. A push button's bar moves: a normally open one is
+  // pushed onto its terminals, a normally closed one is pushed off them. A contact's plates are
+  // bridged while it is shut. Each part carries its name, and its 1 or 0 underneath.
+  function drawPart(p, x, y, lit, hitList) {
+    const c = lc(lit), pos = has(W.pos, p.src) ? W.pos[p.src] : 0, v = val(W, p.src) ? 1 : 0;
+    if (p.k === 'lamp') {
+      dot('lamp' + c, x, y, LR);
+      const q = LR * 0.7;
+      ln('lampx', x - q, y - q, x + q, y + q); ln('lampx', x - q, y + q, x + q, y - q);
+      tx(x, y - 17, 'Lamp'); tx(x, y + 26, lit ? '1' : '0', 'tg');
+      return;
+    }
+    if (p.k === 'coil') { dot('coil' + c, x, y, LR); tx(x, y - 17, 'Coil ' + p.name); tx(x, y + 26, ASK ? '?' : lit ? '1' : '0', 'tg'); return; }
+    if (p.k === 'pb') {
+      dot('term' + c, x - H, y, 2.2); dot('term' + c, x + H, y, 2.2);
+      const by = p.nc ? K.lerp(y + 2.6, y + 10, pos) : K.lerp(y - 9, y - 2.6, pos);
+      ln('bar' + c, x - H - 2, by, x + H + 2, by);
+      const tp = by - (p.nc ? 21 : 11);
+      ln('stem', x, by, x, tp); ln('head', x - 6, tp, x + 6, tp);
+      tx(x, y - 30, p.name);
+      hitList.push({ src: p.src, x, y });
+    } else {
+      ln('w' + c, x - H, y, x - 5, y); ln('w' + c, x + 5, y, x + H, y);
+      ln('plate' + c, x - 5, y - 9, x - 5, y + 9); ln('plate' + c, x + 5, y - 9, x + 5, y + 9);
+      if (p.nc) ln('slash', x - 10, y + 11, x + 10, y - 11);
+      const shut = p.nc ? 1 - pos : pos;
+      if (shut > 0.02) { const b = ln('bridge' + c, x - 5, y, x + 5, y); if (shut < 0.98) b.setAttribute('opacity', r2(shut)); }
+      if (p.seal) S_('rect', { class: 'sealbox', x: x - 16, y: y - 13, width: 32, height: 26, rx: 4 });
+      tx(x, y - 16, p.name);
+    }
+    tx(x, y + 26, String(v), 'tg');
+  }
+  function drawBox(a, y) {
+    S_('rect', { class: 'box', x: r1(a.l), y: y - 26, width: r1(a.r - a.l), height: 52, rx: 6 });
+    tx(a.cx, y - 8, 'Wiring hidden', 'mut');
+    [['A', a.cx - 30], ['B', a.cx + 30]].forEach((q) => { dot('knob', q[1], y + 12, 10); tx(q[1], y + 16.5, q[0]); });
+  }
+  function drawGroup(e, a, y, on, lit, hitList) {
+    const bh = bhOf(e), n = e.par.length, conds = e.par.map((b) => evalSeries(W, b));
+    for (let k = 1; k < n; k++) {
+      const segOn = on && conds.slice(k).some(Boolean);
+      ln('w' + lc(segOn), a.l, y + (k - 1) * bh, a.l, y + k * bh);
+      ln('w' + lc(segOn), a.r, y + (k - 1) * bh, a.r, y + k * bh);
+    }
+    e.par.forEach((b, k) => {
+      const yk = y + k * bh, bon = on && conds[k], p = b[0];
+      ln('w' + lc(bon), a.l, yk, a.cx - H, yk);
+      ln('w' + lc(bon), a.cx + H, yk, a.r, yk);
+      drawPart(p, a.cx, yk, !!lit[p.id], hitList);
+    });
+    dot('dot' + lc(on), a.l, y, 2.8); dot('dot' + lc(on), a.r, y, 2.8);
+  }
+  function drawRung(r, y, hitList) {
+    const L = layoutOf(r), real = evalSeries(W, r), on = real && !HIDE, lit = HIDE ? {} : litSet(W, r);
+    if (HIDE && real && !ASK) lit[loadOf(r).id] = 1;
+    let px = X0;
+    r.forEach((e, k) => { ln('w' + lc(on), px, y, L[k].l, y); px = L[k].r; });
+    ln('w' + lc(on), px, y, X1, y);
+    r.forEach((e, k) => {
+      if (e.par) drawGroup(e, L[k], y, on, lit, hitList);
+      else if (e.k === 'box') drawBox(L[k], y);
+      else drawPart(e, L[k].cx, y, !!lit[e.id], hitList);
+    });
+  }
+
+  // The truth table: a row for each pattern tried, the current one shaded, and the rows still to try.
+  function drawTable(y0, hide, room) {
+    const cols = W.cols, n = cols.length + 1, cw = Math.min(64, Math.floor(300 / n)), tw = n * cw, x0 = Math.round((340 - tw) / 2);
+    const heads = cols.concat([loadLabel(loadOf(W.pic.rungs[0]))]), live = !W.pic.given, cur = cols.map((s) => (val(W, s) ? 1 : 0)).join('');
+    tx(x0, y0 + 13, 'Truth table', 'lb', 'start');
+    const hy = y0 + 34;
+    heads.forEach((h, k) => tx(x0 + cw * k + cw / 2, hy, h));
+    ln('grid', x0, hy + 6, x0 + tw, hy + 6);
+    W.rows.forEach((r, k) => {
+      const ry = hy + 7 + k * 18, a = quiet() ? 1 : K.clamp((W.t - r.t) / FADE, 0, 1), keep = G;
+      G = S_('g', a < 0.99 ? { opacity: r2(a) } : {});
+      if (live && r.v.join('') === cur) S_('rect', { class: 'hl', x: x0, y: ry, width: tw, height: 18 });
+      r.v.forEach((v, j) => tx(x0 + cw * j + cw / 2, ry + 13.5, String(v)));
+      tx(x0 + cw * cols.length + cw / 2, ry + 13.5, String(r.out), r.out ? 'one' : 'lb');
+      G = keep;
+    });
+    const bottom = hy + 7 + W.rows.length * 18;
+    ln('grid', x0 + cw * cols.length, hy - 14, x0 + cw * cols.length, bottom);
+    const total = 1 << cols.length, left = total - W.rows.length;
+    tx(170, bottom + 20, hide ? 'Rows not yet tried: ?' : left ? left + ' of ' + total + ' rows not yet tried' : 'All ' + total + ' rows tried. None left.');
+    return hy + 7 + Math.max(room || 0, W.rows.length) * 18 + 28;
+  }
+
+  // The gates: inputs on the left, a NOT on each normally closed input, the gates, the load on the right.
+  function gateTrees(pic) {
+    if (!pic.gatesOK) return [];
+    return pic.rungs.map((r, k) => ({ T: treeOf(r), L: loadOf(r), title: pic.gateTitles ? pic.gateTitles[k] : 'The same rung as gates' })).filter((x) => !!x.T.op);
+  }
+  function wireTo(x1, y1, x2, y2, v) {
+    const c = 'gw' + lc(v);
+    if (Math.abs(y1 - y2) < 0.5) ln(c, x1, y1, x2, y2);
+    else { const xm = x2 - 7; pl(c, [[x1, y1], [xm, y1], [xm, y2], [x2, y2]]); }
+  }
+  function drawNode(n, px, py) {
+    const v = evalTree(W, n);
+    if (n.leaf) {
+      const y = n.gy, vin = val(W, n.src) ? 1 : 0;
+      tx(60, y + 4.5, n.leaf, 'lb', 'end');
+      tx(68, y - 5, String(vin), 'tg', 'start');
+      if (n.not) {
+        ln('gw' + lc(vin), 64, y, 86, y);
+        S_('path', { class: 'gate', d: 'M86 ' + r1(y - 8) + 'L86 ' + r1(y + 8) + 'L102 ' + r1(y) + 'Z' });
+        dot('bub', 105.5, y, 3.5);
+        tx(94, y - 12, 'NOT', 'gl');
+        tx(113, y - 5, String(v), 'tg', 'start');
+        wireTo(109, y, px, py, v);
+      } else wireTo(64, y, px, py, v);
+      return;
+    }
+    const x = n.gx, w = GW, h = n.h, top = n.cy - h / 2, m = n.kids.length;
+    n.kids.forEach((c, j) => {
+      const pyj = n.cy - (m - 1) * 8 + j * 16, t = (pyj - top) / h;
+      drawNode(c, n.op === 'OR' ? x + 2 * t * (1 - t) * 0.28 * w : x, pyj);
+    });
+    const d = n.op === 'AND'
+      ? 'M' + r1(x) + ' ' + r1(top) + 'H' + r1(x + w - h / 2) + 'A' + h / 2 + ' ' + h / 2 + ' 0 0 1 ' + r1(x + w - h / 2) + ' ' + r1(top + h) + 'H' + r1(x) + 'Z'
+      : 'M' + r1(x) + ' ' + r1(top) + 'Q' + r1(x + 0.6 * w) + ' ' + r1(top) + ' ' + r1(x + w) + ' ' + r1(n.cy) + 'Q' + r1(x + 0.6 * w) + ' ' + r1(top + h) + ' ' + r1(x) + ' ' + r1(top + h) + 'Q' + r1(x + 0.28 * w) + ' ' + r1(n.cy) + ' ' + r1(x) + ' ' + r1(top) + 'Z';
+    S_('path', { class: 'gate', d });
+    tx(n.op === 'AND' ? x + (w - h / 2) / 2 + 4 : x + 0.52 * w, n.cy + 4.5, n.op, 'gl');
+    tx(x + w + 4, n.cy - 5, String(v), 'tg', 'start');
+    wireTo(x + w, n.cy, px, py, v);
+  }
+  function drawGates(y0, alpha, trees) {
+    const keep = G;
+    G = S_('g', alpha < 0.99 ? { opacity: r2(alpha) } : {});
+    let y = y0;
+    trees.forEach((T) => {
+      tx(X0, y + 13, T.title, 'mut', 'start');
+      const lv = leavesOf(T.T, []), y1 = y + 44, D = depthOf(T.T);
+      lv.forEach((n, j) => { n.gy = y1 + j * ROWG; });
+      let low = y1 + (lv.length - 1) * ROWG + 12;
+      const place = (n, lev) => {
+        if (n.leaf) { n.oy = n.gy; return; }
+        n.kids.forEach((c) => place(c, lev + 1));
+        n.cy = n.kids.reduce((s, c) => s + c.oy, 0) / n.kids.length; n.oy = n.cy;
+        n.h = Math.max(32, n.kids.length * 16 + 8);
+        n.gx = GX0 + (D - 1 - lev) * GSP;
+        low = Math.max(low, n.cy + n.h / 2 + 6);
+      };
+      place(T.T, 0);
+      drawNode(T.T, OUTX, T.T.oy);
+      tx(OUTX + 6, T.T.oy + 4.5, loadLabel(T.L), 'lb', 'start');
+      y = low + 4;
+    });
+    G = keep;
+    return y;
+  }
+
+  // ================= what is on screen, in words =================
+  const join = (list) => (list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]);
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const nameOf = (p) => (p.k === 'ct' ? 'contact ' + p.name : p.name);
+  const loadWords = (L) => (L.k === 'lamp' ? 'the lamp' : 'coil ' + L.name);
+  function blockWords(p) {
+    const byCoil = has(W.coil, p.src);
+    if (p.k === 'pb') return p.nc ? p.name + ' is pressed, which opens its contact' : p.name + ' is open';
+    if (p.nc) return byCoil ? 'contact ' + p.name + ' is held open by coil ' + p.src : p.name + ' is operated, which opens its contact';
+    return 'contact ' + p.name + ' is open';
+  }
+  function litNames(r) {
+    const out = [];
+    const walk = (items, ok) => items.forEach((e) => {
+      if (e.par) e.par.forEach((b) => walk(b, ok && evalSeries(W, b)));
+      else if (!isLoad(e) && ok) out.push(nameOf(e));
+    });
+    walk(r, true);
+    return out;
+  }
+  function blockers(r) {
+    const out = [];
+    r.forEach((e) => {
+      if (isLoad(e) || evalEl(W, e)) return;
+      if (e.par) { const ns = []; e.par.forEach((b) => b.forEach((p) => ns.push(nameOf(p)))); out.push(join(ns) + (ns.length === 2 ? ' are both open' : ' are all open')); }
+      else out.push(blockWords(e));
+    });
+    return out;
+  }
+  function sayOne(r) {
+    const L = loadOf(r);
+    if (evalSeries(W, r)) return 'Current flows through ' + join(litNames(r)) + ', so ' + loadWords(L) + (L.k === 'lamp' ? ' lights' : ' pulls in') + ' and reads 1.';
+    const b = blockers(r);
+    return cap(b.join(', and ')) + '. There is no whole path, so ' + loadWords(L) + (L.k === 'lamp' ? ' is dark' : ' is out') + ' and reads 0.';
+  }
+  function sayShort(r) {
+    const L = loadOf(r), lw = cap(loadWords(L));
+    if (evalSeries(W, r)) return lw + ' is fed through ' + join(litNames(r)) + '.';
+    return lw + (L.k === 'lamp' ? ' is dark' : ' is out') + ', because ' + join(blockers(r)) + '.';
+  }
+  const sayNow = () => (W.pic.rungs.length > 1 ? W.pic.rungs.map(sayShort).join(' ') : sayOne(W.pic.rungs[0]));
+  function partWords(p) {
+    if (p.k === 'pb') return (p.nc ? 'normally closed push button ' : 'push button ') + p.name;
+    if (p.k === 'ct') return (p.nc ? 'normally closed contact ' : 'normally open contact ') + p.name + (p.seal ? ', the seal-in' : '');
+    if (p.k === 'box') return 'a covered box with push buttons A and B';
+    return loadWords(p);
+  }
+  const rungWords = (r) => r.map((e) => (e.par ? join(e.par.map((b) => b.map(partWords).join(' then '))) + ' in parallel' : partWords(e))).join(', then ');
+  function ariaNow(d) {
+    const pic = W.pic, rs = pic.rungs;
+    let s = (rs.length > 1 ? 'Two ladder rungs between two rails. ' : 'A ladder rung between two rails. ') +
+      rs.map((r, k) => (rs.length > 1 ? 'Rung ' + (k + 1) + ', left to right: ' : 'Left to right: ') + rungWords(r) + '.').join(' ') + ' ';
+    if (pic.given) s += 'The lamp is dark with neither pressed. ';
+    else s += (d.show || solved(S[at()]) ? sayNow() : '') + ' ';
+    if (W.cols) {
+      const left = (1 << W.cols.length) - W.rows.length;
+      s += 'The truth table beside it has ' + W.rows.length + (W.rows.length === 1 ? ' row' : ' rows') + (d.hideCount && !solved(S[at()]) ? '.' : ', with ' + left + ' not yet tried.');
+    }
+    if (W.gates) s += ' Below, the same logic as gates: ' + gateTrees(pic).map((x) => loadLabel(x.L) + ' is fed by ' + exprOf(x.T, true)).join('; ') + '.';
+    return s;
+  }
+
+  // ================= tap targets on the drawing =================
+  function tapIn(ev, src) {
+    ev.preventDefault();
+    if (held || finished) return;
+    userAct(); flip(src);
+    K.refresh(); kick();
+  }
+  function hits(i, list) {
+    const d = STEPS[i], on = !!d.show && !!d.taps && !held && !finished;
+    const key = [i, on, list.map((h) => h.src + ':' + h.x + ',' + h.y).join(';')].join('|');
+    if (key === sig) return;
+    sig = key;
+    ui.textContent = '';
+    if (!on) return;
+    list.forEach((h) => {
+      if (d.taps.indexOf(h.src) < 0) return;
+      const n = K.svg('rect', { class: 'hit', x: r1(h.x - 22), y: r1(h.y - 44), width: 44, height: 64 });
+      n.addEventListener('click', (ev) => tapIn(ev, h.src));
+      ui.appendChild(n);
+    });
+  }
+
+  // ================= one paint =================
+  // The picture's height never grows under his finger: room is kept for every truth-table row, for
+  // the gates while Show as gates is off, for a note shown after Check, and for what a solved puzzle plays.
+  function drawAll(i, root, hitList, dry) {
+    const d = STEPS[i], pic = W.pic, sol = dry || solved(S[i]);
+    root.textContent = ''; G = root;
+    HIDE = !!pic.hidePath && !sol; ASK = !!pic.ask && !sol;
+    let top = 8;
+    if (pic.title) { tx(X0, 16, pic.title, 'mut', 'start'); top = 26; }
+    const ys = [];
+    let cur = top;
+    pic.rungs.forEach((r) => { const y = cur + headroom(r); ys.push(y); cur = y + spanOf(r) + 32; });
+    const lows = pic.rungs.map((r, k) => ys[k] + spanOf(r)), low = Math.max.apply(null, lows);
+    const onYs = pic.rungs.map((r, k) => (!HIDE && evalSeries(W, r) ? ys[k] : -1)).filter((v) => v > 0);
+    [X0, X1].forEach((x) => {
+      ln('rail', x, top, x, low + 8);
+      if (onYs.length) ln('rail lit', x, top, x, Math.max.apply(null, onYs));
+      dot('term', x, top, 3);
+    });
+    pic.rungs.forEach((r, k) => drawRung(r, ys[k], hitList));
+    let y = low + 26;
+    if (pic.note) { y += 20; if (sol) tx(170, y, pic.note, 'mut'); }
+    if (pic.key) [].concat(pic.key).forEach((line) => { y += 20; tx(X0, y, line, 'mut', 'start'); });
+    y += 8;
+    if (W.cols) y = drawTable(y + 6, !dry && d.kind === 'typed' && d.hideCount && !sol, d.show ? 1 << W.cols.length : W.rows.length);
+    const trees = gateTrees(pic);
+    if (trees.length && (W.gates || W.ga > 0.01)) y = drawGates(y + 4, W.ga, trees);
+    else if (trees.length && d.show) { const keep = G; G = K.svg('g', {}); y = drawGates(y + 4, 1, trees); G = keep; }
+    G = art;
+    return y;
+  }
+  const ROOM = {};
+  function roomOf(i) {
+    if (has(ROOM, i)) return ROOM[i];
+    const d = STEPS[i];
+    let h = 0;
+    if (d.after) {
+      const keepW = W, keepH = HIDE, keepA = ASK;
+      W = world(d, true); queueScript(W, d.after); drain(W); snapAll();
+      h = drawAll(i, K.svg('g', {}), [], true);
+      W = keepW; HIDE = keepH; ASK = keepA;
+    }
+    return (ROOM[i] = h);
+  }
+  function paint(i) {
+    const d = STEPS[i], hitList = [];
+    const y = Math.max(drawAll(i, art, hitList, false), roomOf(i));
+    svg.setAttribute('viewBox', '0 0 340 ' + Math.round(y + 6));
+    svg.setAttribute('aria-label', ariaNow(d));
+    hits(i, hitList);
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    el('modebox').hidden = finished || held || !d.show || !W.pic.gatesOK;
+    let any = false;
+    Object.keys(TOOL).forEach((k) => {
+      const on = toolOn(k);
+      TOOL[k].el.hidden = !on; any = any || on;
+      if (on) setL(TOOL[k], (W.inp[k] ? 'Let go of ' : 'Press ') + k);
+    });
+    el('tools').hidden = !any;
+    replayBtn.el.hidden = !d.show || held || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const tip = el('tip'), tipText = d.show && d.taps && !held && !finished ? 'You can also tap a push button in the drawing. Tap it again to let go.' : '';
+    tip.textContent = tipText; tip.hidden = !tipText;
+    const say = el('say'), sayText = d.show && !held && !finished ? sayNow() : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { syncGates(); layout(i); paint(i); }
+
+  K.update((p) => {
+    const i = at(), d = STEPS[i];
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    if (!!p.gates !== gatesPushed) {
+      if (d.show && W.pic.gatesOK && !finished && !held) { userAct(); W.gates = !!p.gates; gatesPushed = W.gates; }
+      else gT.set(gatesPushed, true);
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet()) { drain(W); snapAll(); }
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const pats = (n) => { const out = []; for (let k = 0; k < (1 << n); k++) { const b = []; for (let j = n - 1; j >= 0; j--) b.push((k >> j) & 1); out.push(b); } return out; };
+  function runPic(pic, names, bits) { const w = world({ pic }); names.forEach((s, j) => { w.inp[s] = bits[j]; }); return settle(w); }
+  const outOf = (w, k) => (evalSeries(w, w.pic.rungs[k || 0]) ? 1 : 0);
+  const endOf = (name, which) => { const d = STEPS[idx(name)], w = world(d, which === 'after'); queueScript(w, which === 'after' ? d.after : d.script); drain(w); return w; };
+
+  K.check('Series switch contacts work as an AND gate: the lamp lights only when A and B are both shut', () =>
+    pats(2).every((b) => outOf(runPic(SER, ['A', 'B'], b)) === (b[0] && b[1] ? 1 : 0)), { source: SRC_AND });
+  K.check('Parallel switch contacts work as an OR gate: the lamp lights when A, B or both are shut', () =>
+    pats(2).every((b) => outOf(runPic(PAR, ['A', 'B'], b)) === (b[0] || b[1] ? 1 : 0)), { source: SRC_AND });
+  K.check('A normally closed contact used instead of a normally open one gives the NOT of its input', () => {
+    const ncP = { rungs: [[ct('X', true), lamp()]] }, noP = { rungs: [[ct('X'), lamp()]] };
+    return [0, 1].every((v) => outOf(runPic(ncP, ['X'], [v])) === 1 - v && outOf(runPic(noP, ['X'], [v])) === v);
+  }, { source: SRC_NOT });
+  K.check('A truth table expresses the rung\'s function: one row for each pattern of inputs, and a pattern tried again adds no row', () => {
+    const w = endOf('Series is AND'), n = w.rows.length;
+    w.inp.A = 0; w.inp.B = 0; settle(w); note(w);
+    const keys = w.rows.map((r) => r.v.join(''));
+    return n === 4 && w.rows.length === 4 && keys.filter((k, j) => keys.indexOf(k) === j).length === 4 && w.rows.every((r) => r.out === (r.v[0] && r.v[1] ? 1 : 0));
+  }, { source: SRC_TABLE });
+  K.check('The bold path reaches the lamp on 1 row of 4 in series and on 3 of 4 in parallel, and only through the shut branch', () => {
+    const litRows = (pic) => pats(2).filter((b) => { const w = runPic(pic, ['A', 'B'], b); return !!litSet(w, pic.rungs[0])[loadOf(pic.rungs[0]).id]; }).length;
+    const w = runPic(PAR, ['A', 'B'], [1, 0]), s = litSet(w, PAR.rungs[0]), A = PAR.rungs[0][0].par[0][0], B = PAR.rungs[0][0].par[1][0];
+    return litRows(SER) === 1 && litRows(PAR) === 3 && !!s[A.id] && !s[B.id];
+  });
+  K.check('Each contact doubles the rows: 2, 4, 8 and 16 for one to four contacts. The typed answer is 16, its slips 8 and 4, and one row of the 16 feeds the coil', () => {
+    const d = STEPS[idx('Rows for the pump')], lights = pats(4).filter((b) => outOf(runPic(PERM, PERM.table, b)) === 1);
+    return [1, 2, 3, 4].every((n) => pats(n).length === Math.pow(2, n)) && d.answer === 16 && d.slips[0].value === 8 && d.slips[1].value === 4 &&
+      lights.length === 1 && lights[0].join('') === '1111';
+  });
+  K.check('Start held and the normally closed Stop pressed give the coil 0, the typed answer. The seal-in keeps coil M in after Start springs back, until Stop is pressed', () => {
+    const zero = outOf(runPic(BOTH, ['Stop', 'Start'], [1, 1])) === 0 && outOf(runPic(BOTH, ['Stop', 'Start'], [0, 1])) === 1;
+    const w = world({ pic: SEAL }), m0 = w.coil.M;
+    w.inp.Stop = 1; settle(w); const m1 = w.coil.M;
+    w.inp.Stop = 0; settle(w); const m2 = w.coil.M;
+    w.inp.Start = 1; settle(w); w.inp.Start = 0; settle(w); const m3 = w.coil.M;
+    return zero && STEPS[idx('Start and Stop together')].answer === 0 && m0 === 1 && m1 === 0 && m2 === 0 && m3 === 1;
+  });
+  K.check('The forward rung with Stop has 8 rows, and exactly 1 pulls coil F in: Stop 0, Forward 1, R 0. That is the typed answer', () => {
+    const on = pats(3).filter((b) => outOf(runPic(FWD, FW, b)) === 1), w = endOf('Forward rung rows', 'after');
+    return on.length === 1 && on[0].join('') === '010' && STEPS[idx('Forward rung rows')].answer === 1 && w.rows.length === 8 && w.rows.filter((r) => r.out === 1).length === 1;
+  });
+  K.check('The interlock: with Forward pressed first, coil F pulls in and pressing Reverse leaves coil R out. Its forward rung as gates reads Forward AND NOT R', () => {
+    const w = world({ pic: ILOCK });
+    w.inp.Forward = 1; settle(w); w.inp.Reverse = 1; settle(w);
+    return w.coil.F === 1 && w.coil.R === 0 && exprOf(treeOf(ILOCK.rungs[0]), true) === 'Forward AND NOT R';
+  });
+  K.check('A relay worked by the series rung, with the lamp on its normally closed contact, lights on exactly the 3 rows the rung leaves dark. Two normally closed contacts in series stay dark with A at 1 and B at 0', () => {
+    const inv = pats(2).every((b) => outOf(runPic(RELAY, ['A', 'B'], b), 1) === 1 - (b[0] && b[1] ? 1 : 0));
+    const twoNC = { rungs: [[ct('A', true), ct('B', true), lamp()]] };
+    return inv && pats(2).filter((b) => outOf(runPic(RELAY, ['A', 'B'], b), 1) === 1).length === 3 && outOf(runPic(twoNC, ['A', 'B'], [1, 0])) === 0;
+  });
+  K.check('Each rung drawn as gates gives the rung\'s own output on every row, and the last puzzle\'s rung reads (A OR B) AND NOT C', () => {
+    const ok = [SER, PAR, NOTR, ILOCK, MIX].every((pic) => pic.rungs.every((r) => {
+      const T = treeOf(r), names = leavesOf(T, []).map((n) => n.src).filter((s, k, a) => a.indexOf(s) === k);
+      return pats(names.length).every((b) => {
+        const w = world({ pic });
+        names.forEach((s, j) => { if (has(w.coil, s)) w.coil[s] = b[j]; else w.inp[s] = b[j]; });
+        return (evalSeries(w, r) ? 1 : 0) === evalTree(w, T);
+      });
+    }));
+    return ok && exprOf(treeOf(MIX.rungs[0]), true) === A12[1];
+  });
+  K.check('Every demonstration ends 3 to 5 s after its screen opens, on the state its words end on, and each puzzle ends on its answer', () => {
+    const timed = STEPS.every((d) => !d.show || (d.dur >= 3 && d.dur <= 5 && d.script.every((e) => e[0] <= d.dur - 0.4)));
+    const s1 = endOf('One contact'), s3 = endOf('Series is AND'), s5 = endOf('Parallel is OR'), s7 = endOf('Normally closed is NOT'), s9 = endOf('Show as gates');
+    const shows = s1.inp.A === 1 && outOf(s1) === 1 && s1.rows.length === 2 &&
+      s3.inp.A === 1 && s3.inp.B === 1 && outOf(s3) === 1 && s3.rows.length === 4 &&
+      s5.inp.A === 1 && s5.inp.B === 0 && outOf(s5) === 1 && s5.rows.length === 4 &&
+      s7.inp.Stop === 1 && s7.inp.Start === 1 && s7.coil.M === 0 && s7.rows.length === 3 &&
+      s9.inp.Forward === 1 && s9.inp.Reverse === 1 && s9.coil.F === 1 && s9.coil.R === 0 && s9.gates === true;
+    const a6 = endOf('Rows for the pump', 'after'), a8 = endOf('Start and Stop together', 'after'), a10 = endOf('Light it when dark', 'after'), a12 = endOf('Which gates?', 'after');
+    const afters = a6.rows.length === 5 && outOf(a6) === 1 && a8.coil.M === 0 && a8.inp.Stop === 1 && a8.inp.Start === 1 &&
+      a10.inp.A === 1 && a10.inp.B === 0 && a10.coil.K === 0 && outOf(a10, 1) === 1 && a12.gates === true && outOf(a12) === 1;
+    const picks = STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0);
+    return timed && shows && afters && picks;
+  });
+
+  K.ready();
+</script>

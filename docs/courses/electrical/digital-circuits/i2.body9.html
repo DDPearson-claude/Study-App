@@ -1,0 +1,981 @@
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption { max-width: 32rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 26rem; margin-inline: auto; touch-action: manipulation; }
+  /* Wires: bold at 1, thin at 0, dashed while floating. */
+  .scene .gw, .gcard .gw { fill: none; stroke: var(--k-strong); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .gw.lit { stroke: var(--k-accent2); stroke-width: 3.5; }
+  .scene .gw.flo { stroke: var(--k-warn); stroke-width: 2; stroke-dasharray: 4 3; }
+  .scene .gw.hid { stroke: var(--k-ink); stroke-width: 1.8; }
+  .scene .jn { fill: var(--k-strong); }
+  .scene .jn.lit { fill: var(--k-accent2); }
+  .scene .gate, .gcard .gate { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .back { fill: none; stroke: var(--k-ink); stroke-width: 2; }
+  .scene .bub, .gcard .bub { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.8; }
+  .scene .cover { fill: var(--k-sunk); stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .sw { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .sw.on { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2.5; }
+  .scene .sw.flo { stroke: var(--k-warn); stroke-width: 2; stroke-dasharray: 4 3; }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .lamp { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .glow { fill: var(--k-fill2); stroke: var(--k-accent2); stroke-width: 3.5; }
+  .scene .lamp.bad { stroke: var(--k-warn); stroke-width: 3; }
+  .scene .lamp.bad.on { fill: var(--k-warn); fill-opacity: .35; }
+  .scene .lampx { stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .hl { fill: var(--k-sunk); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .grid { stroke: var(--k-line); stroke-width: 1.2; }
+  .scene .cell { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.2; }
+  .scene .arr { stroke: var(--k-muted); stroke-width: 1.6; }
+  .scene .arrh { fill: var(--k-muted); }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .nm { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .iec, .gcard .iec { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .one { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .scene .tg { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .wn { font: 700 14px var(--k-font); fill: var(--k-warn); }
+  .scene .mut { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  /* Tap targets: invisible, over the switches they flip. */
+  .scene .hit { fill: var(--k-bg); fill-opacity: 0; cursor: pointer; }
+  /* The seven IEC rectangles, in rows that wrap. */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 6px; max-width: 26rem; margin-inline: auto; }
+  .gcard { border: 1.5px solid var(--k-line); border-radius: var(--k-r); background: var(--k-panel); padding: 4px 2px 6px; text-align: center; }
+  .gcard.on { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2); }
+  .gcard svg { display: block; width: 100%; }
+  .gcard b { display: block; font-size: .9rem; line-height: 1.2; }
+  /* The gate picker: a grid that wraps, never a tall list. */
+  #pickbox .k-seg, #pickbox .k-seg.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr)); }
+  #pickbox .k-seg button, #pickbox .k-seg.stack button { text-align: center; padding: 8px 6px; }
+  .tip { font-size: .95rem; color: var(--k-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools .k-btn { flex: 1 1 8.5rem; min-height: 48px; height: auto; white-space: normal; line-height: 1.25; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { justify-content: flex-start; min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 186" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g></svg>
+    <div class="gallery" id="gallery" hidden></div>
+    <p class="tip" id="tip"></p>
+    <div class="k-controls" id="pickbox"></div>
+    <div class="k-controls" id="bubbox"></div>
+    <div class="row tools" id="tools"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of the logic, not a wiring diagram. Bold wires are at 1. A dashed wire is floating.</p>
+
+<script>
+  // ================= the rule: a gate's output for every pattern of inputs =================
+  const SRC_TT = 'https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates';
+  const GFADE = 0.35;   // a new gate shape fades in over this long
+  const FLICK = 1.6;    // a floating input makes the lamp flicker this long, then it stays red
+  const RFADE = 0.4;    // values hidden until Check fade in over this long
+  const FL = [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1];   // the flicker: on or off, each 0.11 s
+  const el = (id) => document.getElementById(id);
+
+  const GATES = ['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR'];
+  const BASE = { AND: 'AND', OR: 'OR', NOT: 'BUF', NAND: 'AND', NOR: 'OR', XOR: 'XOR', XNOR: 'XOR' };
+  const BUB = { AND: false, OR: false, NOT: true, NAND: true, NOR: true, XOR: false, XNOR: true };
+  const LABEL = { AND: '&', OR: '≥1', XOR: '=1', BUF: '1' };
+  const FLIP = { AND: 'NAND', NAND: 'AND', OR: 'NOR', NOR: 'OR', XOR: 'XNOR', XNOR: 'XOR', NOT: 'NOT' };
+  // AND: 1 only if every input is 1. OR: 1 if any input is 1. XOR: 1 if the two inputs differ.
+  function baseOut(b, vs) {
+    if (b === 'AND') return vs.every((v) => v === 1) ? 1 : 0;
+    if (b === 'OR') return vs.some((v) => v === 1) ? 1 : 0;
+    if (b === 'XOR') return vs[0] !== vs[1] ? 1 : 0;
+    return vs[0];
+  }
+  // The bubble is NOT on the output: it turns the base gate's answer over.
+  const gateOut = (g, vs) => { const o = baseOut(BASE[g], vs); return BUB[g] ? 1 - o : o; };
+  // A floating input (null) is neither 1 nor 0. The output is known only if both ways it could drift agree.
+  function outFlo(g, vs) {
+    let all = [[]];
+    vs.forEach((v) => { all = all.reduce((acc, o) => acc.concat(v == null ? [o.concat(0), o.concat(1)] : [o.concat(v)]), []); });
+    const r = all.map((o) => gateOut(g, o));
+    return r.every((x) => x === r[0]) ? r[0] : null;
+  }
+  const pats = (n) => { const out = []; for (let k = 0; k < (1 << n); k++) { const b = []; for (let j = n - 1; j >= 0; j--) b.push((k >> j) & 1); out.push(b); } return out; };
+  const patIdx = (bits) => bits.reduce((s, v) => s * 2 + v, 0);
+  const column = (g, n) => pats(n).map((b) => gateOut(g, b)).join('');
+  // The example circuit: A and B feed a NAND, whose output X joins C at an OR, giving Y.
+  const circX = (a, b) => gateOut('NAND', [a, b]);
+  const circY = (a, b, c) => gateOut('OR', [circX(a, b), c]);
+
+  // ================= the pictures =================
+  const PIC = {
+    tr: { kind: 'tr' },
+    coverXOR: { kind: 'bench', gate: 'XOR', cover: true, fill: true },
+    and: { kind: 'bench', gate: 'AND' },
+    pair: { kind: 'pair' },
+    nor: { kind: 'bench', gate: 'NOR', ask: true },
+    xor: { kind: 'bench', gate: 'XOR' },
+    coverXNOR: { kind: 'bench', gate: 'XNOR', cover: true },
+    iec: { kind: 'bench', gate: 'AND', gallery: true },
+    iecOnly: { kind: 'bench', gate: 'NOR', iecOnly: true, ask: true, noTable: true },
+    flo: { kind: 'bench', gate: 'AND', inp: { A: 1 } },
+    open3: { kind: 'bench', gate: 'AND', n: 3, openC: true, inp: { A: 1, B: 1 }, ask: true },
+    circ: { kind: 'circ' },
+    circT: { kind: 'circ', table: true, ask: true },
+    joined: { kind: 'bench', gate: 'NAND', joined: true, ask: true },
+  };
+  const PAIR = [{ name: 'Gate X', before: [1, 1], now: [0, 1] }, { name: 'Gate Y', before: [0, 0], now: [0, 1] }];
+
+  function insOf(pic, gate) { return pic.joined ? ['A'] : pic.n === 3 ? ['A', 'B', 'C'] : gate === 'NOT' ? ['A'] : ['A', 'B']; }
+  function benchGeo(pic, gate) {
+    const ins = insOf(pic, gate), n = pic.joined ? 2 : ins.length, cy = 72;
+    return {
+      ins, n, cy, x: 98, w: BASE[gate] === 'BUF' ? 44 : 54, h: n === 3 ? 56 : n === 2 ? 48 : 34,
+      pins: n === 3 ? [cy - 16, cy, cy + 16] : n === 2 ? [cy - 12, cy + 12] : [cy],
+      sw: pic.joined ? [cy] : n === 3 ? [42, 72, 102] : n === 2 ? [54, 90] : [cy],
+      rows: pic.n === 3 ? 8 : 4,
+    };
+  }
+  const sv = (w, s) => (w.flo[s] ? null : w.inp[s]);
+  const vecOf = (w) => (w.pic.joined ? [sv(w, 'A'), sv(w, 'A')] : insOf(w.pic, w.gate).map((s) => sv(w, s)));
+  const outNow = (w) => outFlo(w.gate, vecOf(w));
+  const tableCols = (w) => (w.pic.joined ? ['A'] : insOf(w.pic, w.gate));
+  const tableOuts = (w) => (w.pic.joined ? [0, 1].map((a) => gateOut(w.gate, [a, a])) : pats(tableCols(w).length).map((b) => gateOut(w.gate, b)));
+  // The table row that matches the switches, or -1 when an input floats and no row fits.
+  function litIdx(w) {
+    if (w.pic.kind === 'circ') return patIdx(['A', 'B', 'C'].map((s) => w.inp[s]));
+    if (w.pic.kind !== 'bench') return -1;
+    const cols = tableCols(w);
+    return cols.some((s) => w.flo[s]) ? -1 : patIdx(cols.map((s) => w.inp[s]));
+  }
+
+  // ================= worlds: one screen's bench, its switches, and what happens over time =================
+  function world(d, after) {
+    const pic = d.pic;
+    const w = { pic, gate: pic.gate || 'AND', inp: { A: 0, B: 0, C: 0 }, flo: { A: false, B: false, C: !!pic.openC },
+      t: 0, Q: [], gateT: -9, floT: -9, revT: -9, colT: -9, prevOuts: null, lamp: 0, hA: 0, hy: 0, bub: 0 };
+    Object.keys(pic.inp || {}).forEach((s) => { w.inp[s] = pic.inp[s]; });
+    snapAll(w);
+    if (after) { w.revT = 0; if (pic.cover || pic.iecOnly) w.gateT = 0; }
+    return w;
+  }
+  function targets(w) {
+    const k = w.pic.kind, out = k === 'bench' ? outNow(w) : k === 'circ' ? circY(w.inp.A, w.inp.B, w.inp.C) : 0, idx = litIdx(w);
+    return { lamp: out === 1 ? 1 : 0, hA: idx >= 0 ? 1 : 0, hy: idx >= 0 ? idx : w.hy, bub: k === 'bench' && BUB[w.gate] ? 1 : 0 };
+  }
+  const KEYS = ['lamp', 'hA', 'hy', 'bub'];
+  function tween(w, dt) {
+    const T = targets(w), k = 1 - Math.exp(-dt / 0.08);
+    if (w.hA < 0.02 && T.hA === 1) w.hy = T.hy;
+    KEYS.forEach((key) => { const e = T[key] - w[key]; w[key] = Math.abs(e) < 2e-3 ? T[key] : w[key] + e * k; });
+  }
+  function snapAll(w) { const T = targets(w); KEYS.forEach((key) => { w[key] = T[key]; }); w.gateT = -9; w.floT = -9; w.revT = -9; w.colT = -9; }
+  function settled(w) {
+    const T = targets(w);
+    return KEYS.every((key) => w[key] === T[key]) && w.t - w.gateT >= GFADE && w.t - w.floT >= FLICK && w.t - w.revT >= RFADE && w.t - w.colT >= RFADE;
+  }
+  const busy = (w) => w.Q.length > 0 || !settled(w);
+  function later(w, dt, fn, demo) { w.Q.push({ t: w.t + dt, fn, demo: !!demo }); w.Q.sort((p, q) => p.t - q.t); }
+  function advance(w, dt) { w.t += dt; let k = 0; while (w.Q.length && w.Q[0].t <= w.t + 1e-9 && k++ < 200) w.Q.shift().fn(w); }
+  function drain(w) { let k = 0; while (w.Q.length && k++ < 500) { const e = w.Q.shift(); w.t = Math.max(w.t, e.t); e.fn(w); } }
+  function queueScript(w, list) { (list || []).forEach((ev) => later(w, ev[0], ev[1], true)); }
+  const setIn = (s, v) => (w) => { w.inp[s] = v; w.flo[s] = false; };
+  const setPat = (bits, names) => (w) => { names.forEach((s, j) => { w.inp[s] = bits[j]; w.flo[s] = false; }); };
+  // A new gate's lamp column: the digits that change fade in, so the column is seen turning over.
+  const markCol = (w) => { w.prevOuts = w.pic.kind === 'bench' ? tableOuts(w) : null; w.colT = w.t; };
+  const setGate = (g) => (w) => { if (w.gate !== g) { markCol(w); w.gate = g; w.gateT = w.t; } };
+  const flipBub = (w) => { markCol(w); w.gate = FLIP[w.gate]; };
+  const floatIn = (s) => (w) => { w.flo[s] = true; w.floT = w.t; };
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const AB = ['A', 'B'], ABC = ['A', 'B', 'C'];
+  const AR = ['It is off, an open switch, so the lamp is dark', 'It is fully on, so the lamp lights', 'It passes half the current, so the lamp glows dim'];
+  const A0 = ['OR', 'AND', 'Neither. It lights only when A and B differ'];
+  const A2 = ['X lit, Y dark', 'X dark, Y lit', 'Both dark'];
+  const A6 = ['NOR', 'XNOR', 'XOR'];
+  const A8 = ['OR', 'NAND', 'NOR'];
+  const A10 = ['It stays dark, because an open input is 0', 'It cannot be trusted, because C floats', 'It lights, because an unused input is ignored'];
+  const A13 = ['AND', 'None. It passes A straight through', 'NOT'];
+  const STEPS = [
+    { kind: 'pick', name: 'Still there?', pic: PIC.tr, rightFb: 'Still there.',
+      task: 'A transistor\'s base gets no current. What does the transistor do to the lamp?',
+      opts: AR, want: AR[0], hint: 'Base current is what turns it on. With none, it stays off.',
+      hints: { [AR[1]]: 'Base current is what turns it on. With none, it stays off.', [AR[2]]: 'That needs some base current. With none, no collector current flows.' },
+      why: 'With no base current, no collector current flows. The transistor is off and acts as an open switch. Gates are built from transistors switched fully on or off like this. So every wire in a gate is 1 or 0.' },
+    { kind: 'pick', name: 'Under the cover', pic: PIC.coverXOR, flip: true, taps: AB, after: [[0.6, setIn('B', 1)], [1.2, setIn('A', 1)]],
+      task: 'Flip A and B to fill the table. Which gate is under the cover?',
+      read: 'A covered gate\'s lamp is dark for 0 0, lit for 0 1 and 1 0, and dark for 1 1. Which gate is under the cover?',
+      opts: A0, want: A0[2], hint: 'Fill every row of the table first.',
+      hints: { OR: 'OR lights at 1 1. Try both switches at 1.', AND: 'AND stays dark unless both inputs are 1. Try one switch at 1.' },
+      why: 'The lamp lights for 0 1 and 1 0, but not for 1 1. So it is neither OR nor AND. It lights only when A and B differ. That gate is XOR, and screen 7 names it.' },
+    { show: true, name: 'AND and OR', pic: PIC.and, taps: AB, picker: true, dur: 3.0,
+      script: [[0.6, setIn('B', 1)], [1.4, setIn('A', 1)], [2.2, setIn('B', 0)]],
+      text: 'A gate\'s *truth table* describes its logic completely. *AND* gives 1 only when all its inputs are 1. *OR* gives 1 when any input is 1.',
+      read: 'A gate\'s truth table describes its logic completely. AND gives 1 only when all its inputs are 1. OR gives 1 when any input is 1.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Two AND gates', pic: PIC.pair,
+      task: 'Gate X had A 1 and B 1, then A went to 0. Gate Y had both at 0, then B went to 1. Both now have A 0 and B 1. What do their lamps show?',
+      opts: A2, want: 'Both dark', hint: 'X does not hold its last output. Only the inputs now count.',
+      hints: { [A2[0]]: 'X does not hold its last output. Only the inputs now count.', [A2[1]]: 'Y has one input at 1, but AND needs both.' },
+      why: 'A gate has no memory. Its output depends only on its inputs now. Both have A 0 and B 1, and AND gives 0. Your seal-in remembers only because its contact feeds the coil back.' },
+    { show: true, name: 'The bubble', pic: PIC.and, taps: AB, bubble: true, dur: 3.4,
+      script: [[0.6, setIn('A', 1)], [1.3, setIn('B', 1)], [2.4, flipBub]],
+      text: 'The small circle on the output is called the *bubble*. It means NOT. Add it to AND and you get *NAND*. AND\'s column of 0, 0, 0, 1 turns over to 1, 1, 1, 0.',
+      read: 'The small circle on the output is called the bubble. It means NOT. Added to AND, it makes NAND. AND\'s column of 0, 0, 0, 1 turns over to 1, 1, 1, 0.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'NOR\'s column', pic: PIC.nor, ans: 'nor', answer: 1000, decimals: 0, unit: '', want: '1000',
+      after: [[0.4, setIn('B', 1)], [1.0, setPat([1, 0], AB)], [1.6, setIn('B', 1)]],
+      slips: [{ value: 111, hint: 'That is OR. The bubble turns every row over.' }, { value: 1110, hint: 'That is NAND\'s column. Here the bubble sits on OR.' }],
+      task: 'For rows 0 0, 0 1, 1 0 and 1 1, OR\'s column is 0, 1, 1, 1. Add the bubble. Type NOR\'s column as four digits.',
+      read: 'For rows 0 0, 0 1, 1 0 and 1 1, OR\'s column is 0, 1, 1, 1. Add the bubble. What is NOR\'s column, as four digits?',
+      hint: 'The bubble turns each of OR\'s digits over.',
+      why: 'The bubble is NOT on the output. So each of OR\'s 0, 1, 1, 1 turns over to give 1, 0, 0, 0. NOR gives 1 only when every input is 0.' },
+    { show: true, name: 'XOR and XNOR', pic: PIC.xor, taps: AB, picker: true, dur: 3.6,
+      script: [[0.6, setIn('A', 1)], [1.4, setIn('B', 1)], [2.2, setGate('XNOR')], [3.0, setGate('XOR')]],
+      text: '*XOR* means exclusive OR. It was the gate under the cover. It gives 1 when its two inputs differ. Unlike OR, it gives 0 when both are 1. *XNOR* is XOR with a bubble, so it gives 1 when they agree.',
+      read: 'XOR means exclusive OR. It was the gate under the cover. It gives 1 when its two inputs differ. Unlike OR, it gives 0 when both are 1. XNOR is XOR with a bubble, so it gives 1 when they agree.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Name the table', pic: PIC.coverXNOR, after: [[0.8, setIn('A', 1)], [1.6, setIn('B', 1)]],
+      task: 'Which gate has this truth table?',
+      read: 'A gate\'s table reads: 0 0 gives 1, 0 1 gives 0, 1 0 gives 0 and 1 1 gives 1. Which gate has this truth table?',
+      opts: A6, want: 'XNOR', hint: 'NOR gives 0 at 1 1. This table gives 1 there.',
+      hints: { NOR: 'NOR gives 0 at 1 1. This table gives 1 there.', XOR: 'XOR gives 1 when the inputs differ. Here they give 0.' },
+      why: 'The output is 1 exactly when A and B agree. That is XOR turned over, which is XNOR.' },
+    { show: true, name: 'IEC rectangles', pic: PIC.iec, taps: AB, picker: true, dur: 3.4,
+      script: [[0.6, setGate('OR')], [1.3, setGate('XOR')], [2.0, setGate('NAND')], [2.8, setGate('NOR')]],
+      text: 'The shapes above are the ANSI symbols. IEC drawings use one rectangle for every gate. Its label counts the inputs at 1. & needs every input at 1, ≥1 at least one, and =1 exactly one. A rectangle marked 1 passes its input through. 1 with a bubble means NOT.',
+      read: 'The shapes above are the ANSI symbols. IEC drawings use one rectangle for every gate. Its label counts the inputs at 1. & needs every input at 1, ≥1 at least one, and =1 exactly one. A rectangle marked 1 passes its input through. 1 with a bubble means NOT.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Read the rectangle', pic: PIC.iecOnly, after: [[0.8, setIn('A', 1)]],
+      task: 'Which gate is this?',
+      read: 'A rectangle is labelled ≥1, with a bubble on its output. Which gate is this?',
+      opts: A8, want: 'NOR', hint: 'Look at the output. The bubble turns OR over.',
+      hints: { OR: 'Look at the output. The bubble turns OR over.', NAND: '& marks AND. ≥1 means one or more inputs at 1, which is OR.' },
+      why: '≥1 means the output is 1 when at least one input is 1. That is OR. The bubble turns it over, so it is NOR.' },
+    { show: true, name: 'Floating', pic: PIC.flo, taps: AB, float: 'B', dur: 3.6,
+      script: [[0.8, setIn('B', 1)], [1.8, floatIn('B')]],
+      text: 'On a CMOS chip, an input wired to nothing is *floating*. It is neither 1 nor 0. It can drift either way, so the output can change at random.',
+      read: 'On a CMOS chip, an input wired to nothing is floating. It is neither 1 nor 0. It can drift either way, so the output can change at random.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'An unused input', pic: PIC.open3, after: [[0.3, floatIn('C')]],
+      task: 'A three-input CMOS AND gate is used for two signals, A and B. Its input C is left unconnected. A and B are both 1. What does the lamp do?',
+      opts: A10, want: A10[1], hint: 'An open input is not a 0. Nothing holds it at either level.',
+      hints: { [A10[0]]: 'An open input is not a 0. Nothing holds it at either level.', [A10[2]]: 'AND counts every input it has, wired or not.' },
+      why: 'Nothing holds C at 1 or 0, so the lamp may flicker. Never leave a CMOS input open. Tie C to the supply to give it a 1. AND then follows A and B alone.' },
+    { show: true, name: 'Reading a circuit', pic: PIC.circ, taps: ABC, dur: 3.6,
+      script: [[0.6, setIn('A', 1)], [1.4, setIn('B', 1)], [2.2, setIn('C', 1)], [3.0, setIn('C', 0)]],
+      text: 'To read a circuit, work out each wire in turn from the inputs to the output. Here A and B are both 1, so the NAND\'s output X is 0. X and C are both 0, so Y is 0.',
+      read: 'To read a circuit, work out each wire in turn from the inputs to the output. Here A and B are both 1, so the NAND\'s output X is 0. X and C are both 0, so Y is 0.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'The circuit\'s column', pic: PIC.circT, ans: 'circ', answer: 11111101, decimals: 0, unit: '', want: '11111101',
+      after: pats(3).map((b, k) => [0.3 + k * 0.3, setPat(b, ABC)]).concat([[2.8, setPat([1, 1, 0], ABC)]]),
+      slips: [{ value: 11111100, hint: 'Look at 1 1 1. C is 1, so the OR gives 1.' }, { value: 1010111, hint: 'The first gate has a bubble. X is 0 only when A and B are both 1.' }],
+      task: 'Three inputs give 8 rows. Work out Y for every row, from top to bottom. Type the column as eight digits.',
+      read: 'A and B feed a NAND, whose output X joins C at an OR, giving Y. Three inputs give 8 rows. What is Y for every row, from top to bottom, as eight digits?',
+      hint: 'Work out X first, then Y, one row at a time.',
+      why: 'X is 1 unless A and B are both 1. So Y is 1 on the first six rows. At 1 1 0, X is 0 and C is 0, so Y is 0. At 1 1 1, C is 1, so Y is 1.' },
+    { kind: 'pick', name: 'NAND as NOT', pic: PIC.joined, after: [[0.5, setIn('A', 1)], [1.3, setIn('A', 0)], [2.1, setIn('A', 1)]],
+      task: 'A NAND gate has both its inputs joined to one signal, A. What single gate does it act as?',
+      opts: A13, want: 'NOT', hint: 'The bubble still turns the answer over.',
+      hints: { AND: 'The bubble still turns the answer over.', [A13[1]]: 'Try A at 1. NAND sees 1 and 1 and gives 0.' },
+      why: 'Both inputs always match, so only rows 0 0 and 1 1 occur. NAND gives 1 for 0 0 and 0 for 1 1. That is NOT A.' },
+  ];
+  const FINISH = 'A truth table lists the output for every pattern of inputs. So it describes a gate, or a whole circuit without feedback, completely. The bubble turns AND, OR and XOR into NAND, NOR and XNOR. Tie every unused input, because a floating one fits no row. Next: Boolean algebra, for fewer gates doing the same job.';
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '', seen: null });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false, sig = '';
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = String(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const gateC = K.choice({ id: 'gate', label: 'Gate', options: GATES, value: 'AND', into: '#pickbox' });
+  const bubT = K.toggle({ id: 'bubble', label: 'Bubble on the output', value: false, into: '#bubbox' });
+  let pushedGate = 'AND', pushedBub = false;
+  function pickerOn() { const d = STEPS[at()]; return !finished && !held && !!d.show && !!d.picker && W.pic.kind === 'bench'; }
+  function bubbleOn() { const d = STEPS[at()]; return !finished && !held && !!d.show && !!d.bubble && W.pic.kind === 'bench'; }
+  function syncCtl() {
+    const g = W.pic.kind === 'bench' ? W.gate : pushedGate, b = W.pic.kind === 'bench' && BUB[W.gate] && W.gate !== 'NOT';
+    if (gateC.get() !== g) gateC.set(g, true);
+    if (bubT.get() !== b) bubT.set(b, true);
+    pushedGate = g; pushedBub = b;
+  }
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  // A column typed with spaces or commas ("1 0 0 0") is read as its digits.
+  const tidy = (a) => { const v = a.input.value; if (/^\s*[01][01\s,]*$/.test(v)) a.input.value = v.replace(/[\s,]/g, ''); };
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onEnter: () => { tidy(a); a.check(); },
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); a.input.value = String(d.answer); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { tidy(ANS[d.ans]); ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1;
+    if (st.res === 'right') playAfter(i);
+  } });
+  // Why? opens only once Check has been pressed: after the answer, or after a missed pick.
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  // The bench's switches, as buttons below the picture too.
+  const live = (i) => { const d = STEPS[i]; return !!d.show || (!!d.flip && !solved(S[i])); };
+  function toolOn(key, evenFloating) {
+    const d = STEPS[at()];
+    if (finished || held || !live(at()) || !d.taps || d.taps.indexOf(key) < 0) return false;
+    if (W.pic.kind === 'bench' && insOf(W.pic, W.gate).indexOf(key) < 0) return false;
+    return !!evenFloating || !W.flo[key];
+  }
+  function floOn() { const d = STEPS[at()]; return !finished && !held && !!d.show && !!d.float; }
+  function flip(s) { W.inp[s] = W.inp[s] ? 0 : 1; W.flo[s] = false; }
+  const TOOL = {};
+  ['A', 'B', 'C'].forEach((key) => {
+    TOOL[key] = K.button({ label: 'Switch ' + key + ' to 1', secondary: true, into: '#tools', press: () => { if (!toolOn(key)) return; userAct(); flip(key); kick(); } });
+  });
+  const floBtn = K.button({ label: 'Let B float', secondary: true, into: '#tools', press: () => {
+    const d = STEPS[at()];
+    if (!floOn()) return;
+    userAct();
+    if (W.flo[d.float]) W.flo[d.float] = false; else floatIn(d.float)(W);
+    kick();
+  } });
+
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // The seven IEC rectangles (screen 8), the current gate's card outlined.
+  const CARDS = {};
+  GATES.forEach((g) => {
+    const one = BASE[g] === 'BUF';
+    const s = K.svg('svg', { viewBox: '0 0 80 50', role: 'img', 'aria-label': g + ': a rectangle marked ' + LABEL[BASE[g]] + (BUB[g] ? ', with a bubble on its output' : '') });
+    (one ? [25] : [16, 34]).forEach((y) => s.appendChild(K.svg('line', { class: 'gw', x1: 10, y1: y, x2: 24, y2: y })));
+    s.appendChild(K.svg('rect', { class: 'gate', x: 24, y: 6, width: 30, height: 38, rx: 2 }));
+    const t = K.svg('text', { class: 'iec', x: 39, y: 30.5, 'text-anchor': 'middle' });
+    t.textContent = LABEL[BASE[g]];
+    s.appendChild(t);
+    if (BUB[g]) s.appendChild(K.svg('circle', { class: 'bub', cx: 58, cy: 25, r: 4 }));
+    s.appendChild(K.svg('line', { class: 'gw', x1: BUB[g] ? 62 : 54, y1: 25, x2: 72, y2: 25 }));
+    const card = K.el('div', { class: 'gcard' }, s, K.el('b', null, g));
+    el('gallery').appendChild(card);
+    CARDS[g] = card;
+  });
+
+  // ================= motion: one animation runs the clock, the lamp, the lit row, the bubble and the flicker =================
+  const anim = K.anim({ button: false, label: 'The gate bench', step: (dt) => {
+    if (finished) return false;
+    const h = Math.min(dt, 0.1);
+    advance(W, h);
+    tween(W, h);
+    render(at());
+    return busy(W);
+  } });
+  function kick() {
+    if (quiet()) { drain(W); snapAll(W); return; }
+    if (busy(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move ends a demonstration where it stands.
+  function userAct() { held = false; W.Q = W.Q.filter((e) => !e.demo); }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (solved(S[i])) { W = world(d, true); queueScript(W, d.after); drain(W); snapAll(W); }
+  }
+  // A solved puzzle uncovers what was hidden and plays what happens.
+  function playAfter(i) {
+    const d = STEPS[i];
+    anim.pause();
+    W = world(d, true); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.script); drain(W); snapAll(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing helpers =================
+  const svg = el('scene'), art = el('art'), ui = el('ui');
+  let G = art;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const P2 = (a, b) => r1(a) + ' ' + r1(b);
+  function S_(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; G.appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const pl = (cls, pts) => S_('polyline', { class: cls, points: pts.map((q) => r1(q[0]) + ',' + r1(q[1])).join(' ') });
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls || 'lb', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const dot = (cls, x, y, r) => S_('circle', { class: cls, cx: r1(x), cy: r1(y), r });
+  const wcls = (v) => 'gw' + (v === 1 ? ' lit' : v === null ? ' flo' : v === 'hid' ? ' hid' : '');
+  function wire(x1, y1, x2, y2, v, ex) {
+    if (Math.abs(y1 - y2) < 0.5) ln(wcls(v), x1, y1, x2, y2);
+    else pl(wcls(v), [[x1, y1], [ex, y1], [ex, y2], [x2, y2]]);
+  }
+  // Where an input pin meets the gate's back edge (curved on OR and XOR).
+  function backOf(gate, x, cy, w, h) {
+    const b = BASE[gate];
+    if (b !== 'OR' && b !== 'XOR') return () => x;
+    const top = cy - h / 2, c = 0.28 * (b === 'XOR' ? w - 7 : w);
+    return (py) => { const t = K.clamp((py - top) / h, 0, 1); return x + 2 * t * (1 - t) * c; };
+  }
+  // A gate in its distinctive shape, back edge at x, centred on cy; the bubble grows with bub.
+  function shape(gate, x, cy, w, h, bub, alpha) {
+    const b = BASE[gate], top = cy - h / 2, keep = G;
+    G = S_('g', alpha < 0.99 ? { opacity: r2(alpha) } : {});
+    if (b === 'AND') {
+      const r = h / 2;
+      S_('path', { class: 'gate', d: 'M' + P2(x, top) + 'H' + r1(x + w - r) + 'A' + r1(r) + ' ' + r1(r) + ' 0 0 1 ' + P2(x + w - r, top + h) + 'H' + r1(x) + 'Z' });
+    } else if (b === 'OR' || b === 'XOR') {
+      const bx = b === 'XOR' ? x + 7 : x, bw = x + w - bx, c = 0.28 * bw;
+      S_('path', { class: 'gate', d: 'M' + P2(bx, top) + 'Q' + P2(bx + 0.6 * bw, top) + ' ' + P2(x + w, cy) + 'Q' + P2(bx + 0.6 * bw, top + h) + ' ' + P2(bx, top + h) + 'Q' + P2(bx + c, cy) + ' ' + P2(bx, top) + 'Z' });
+      if (b === 'XOR') S_('path', { class: 'back', d: 'M' + P2(x, top) + 'Q' + P2(x + c, cy) + ' ' + P2(x, top + h) });
+    } else S_('path', { class: 'gate', d: 'M' + P2(x, top) + 'L' + P2(x, top + h) + 'L' + P2(x + w, cy) + 'Z' });
+    if (bub > 0.01) dot('bub', x + w + 4.5 * bub, cy, r1(4.5 * bub));
+    G = keep;
+    return { out: x + w + 9 * bub };
+  }
+  // The same gate as an IEC rectangle, its function label inside.
+  function rect(gate, x, cy, h, bub, alpha) {
+    const keep = G;
+    G = S_('g', alpha < 0.99 ? { opacity: r2(alpha) } : {});
+    S_('rect', { class: 'gate', x, y: r1(cy - h / 2), width: 36, height: h, rx: 2 });
+    tx(x + 18, cy + 5.5, LABEL[BASE[gate]], 'iec');
+    if (bub > 0.01) dot('bub', x + 36 + 4 * bub, cy, r1(4 * bub));
+    G = keep;
+    return x + 36 + 8 * bub;
+  }
+  function drawSwitch(s, x, y, v) {
+    tx(x - 6, y + 4.5, s, 'lb', 'end');
+    const hid = v === 'hid';
+    S_('rect', { class: hid ? 'sw' : v == null ? 'sw flo' : v ? 'sw on' : 'sw', x, y: y - 11, width: 30, height: 22, rx: 6 });
+    tx(x + 15, y + 5, hid ? '?' : v == null ? '–' : String(v), hid ? 'lb' : v == null ? 'wn' : v ? 'one' : 'lb');
+  }
+  // The lamp: lit for 1, dark for 0, red and flickering when an input floats and the output is not settled.
+  function lamp(x, y, r, st, label) {
+    tx(x, y - r - 8, label);
+    const keep = G;
+    if (!st.hide && st.rev < 0.99) G = S_('g', { opacity: r2(0.3 + 0.7 * st.rev) });
+    const bad = !st.hide && st.out == null;
+    dot(bad ? 'lamp bad' + (st.flick ? ' on' : '') : 'lamp', x, y, r);
+    if (!st.hide && !bad && st.a > 0.01) { const gl = dot('glow', x, y, r); if (st.a < 0.99) gl.setAttribute('opacity', r2(st.a)); }
+    const q = r * 0.7;
+    ln('lampx', x - q, y - q, x + q, y + q); ln('lampx', x - q, y + q, x + q, y - q);
+    tx(x, y + r + 16, st.hide || bad ? '?' : String(st.out), bad ? 'wn' : 'tg');
+    G = keep;
+  }
+  // The truth table: every pattern of inputs, its output, and the row that matches the switches lit.
+  function table(x0, cols, outs, head, o) {
+    const n = cols.length, tw = 336 - x0, cw = n === 3 ? 23 : n === 2 ? 30 : 50, lw = tw - n * cw, dx = x0 + n * cw;
+    tx(x0, 22, 'Truth table', 'mut', 'start');
+    cols.forEach((s, k) => tx(x0 + cw * k + cw / 2, 44, s));
+    tx(dx + lw / 2, 44, head);
+    ln('grid', x0, 50, x0 + tw, 50);
+    if (o.lit && W.hA > 0.01) {
+      const hr = S_('rect', { class: 'hl', x: x0, y: r1(51 + K.clamp(W.hy, 0, outs.length - 1) * 18), width: tw, height: 18 });
+      if (W.hA < 0.99) hr.setAttribute('opacity', r2(W.hA));
+    }
+    pats(n).forEach((b, k) => {
+      const ry = 51 + k * 18;
+      b.forEach((v, j) => tx(x0 + cw * j + cw / 2, ry + 13.5, String(v)));
+      const unseen = !!o.seen && !o.seen[k];
+      const t = tx(dx + lw / 2, ry + 13.5, o.hide || unseen ? '?' : String(outs[k]), !o.hide && !unseen && outs[k] ? 'one' : 'lb');
+      if (!o.hide && o.rev < 0.99) t.setAttribute('opacity', r2(0.2 + 0.8 * o.rev));
+      else if (!o.hide && o.prev && o.ct < 0.99 && o.prev[k] !== outs[k]) t.setAttribute('opacity', r2(0.1 + 0.9 * K.ease(o.ct)));
+    });
+    const bottom = 51 + outs.length * 18;
+    ln('grid', dx, 32, dx, bottom);
+    if (o.note) tx(x0 + tw / 2, bottom + 20, o.note, 'wn');
+  }
+
+  // ================= the three pictures =================
+  // The gate bench: switches, one gate drawn twice, the lamp, and the truth table beside it.
+  function drawBench(sol, hitList) {
+    const pic = W.pic, g = W.gate, geo = benchGeo(pic, g), ox = pic.noTable ? 58 : 0, cy = geo.cy;
+    const hideOut = !!pic.ask && !sol, topHid = (!!pic.cover || !!pic.iecOnly) && !sol, botHid = !!pic.cover && !sol;
+    const rev = sol && pic.ask ? K.clamp((W.t - W.revT) / RFADE, 0, 1) : 1;
+    const ga = 0.25 + 0.75 * K.ease(K.clamp((W.t - W.gateT) / GFADE, 0, 1));
+    const out = outNow(W), outV = hideOut ? 'hid' : out;
+    const keep = G;
+    G = S_('g', ox ? { transform: 'translate(' + ox + ' 0)' } : {});
+    const back = topHid ? () => 92 : backOf(g, geo.x, cy, geo.w, geo.h);
+    if (pic.joined) {
+      const v = sv(W, 'A');
+      drawSwitch('A', 20, cy, v);
+      hitList.push({ src: 'A', x: 35 + ox, y: cy, h: 34 });
+      ln(wcls(v), 50, cy, 76, cy);
+      geo.pins.forEach((py) => wire(76, cy, back(py), py, v, 76));
+      dot('jn' + (v === 1 ? ' lit' : ''), 76, cy, 3.2);
+    } else {
+      geo.ins.forEach((s, k) => {
+        const py = geo.pins[k], sy = geo.sw[k], v = sv(W, s);
+        if (pic.openC && s === 'C') {
+          pl(sol ? 'gw flo' : 'gw hid', [[63, sy], [74, sy], [74, py], [back(py), py]]);
+          dot('term', 60, sy, 3);
+          tx(54, sy + 4.5, 'C: open', 'lb', 'end');
+          return;
+        }
+        drawSwitch(s, 20, sy, v);
+        hitList.push({ src: s, x: 35 + ox, y: sy, h: geo.n === 3 ? 30 : 34 });
+        wire(50, sy, back(py), py, v, 74);
+      });
+    }
+    if (topHid) {
+      S_('rect', { class: 'cover', x: 92, y: cy - geo.h / 2 - 6, width: 66, height: geo.h + 12, rx: 8 });
+      tx(125, cy + 6, '?', 'nm');
+      wire(158, cy, 190, cy, outV);
+    } else {
+      const s = shape(g, geo.x, cy, geo.w, geo.h, W.bub, ga);
+      wire(s.out, cy, 190, cy, outV);
+    }
+    tx(geo.x + geo.w / 2, 26, topHid ? '?' : g, 'nm');
+    if (!topHid) tx(14, 16, 'ANSI shape', 'mut', 'start');
+    const fl = W.t - W.floT < FLICK ? FL[Math.floor((W.t - W.floT) / 0.11) % FL.length] === 1 : true;
+    lamp(202, cy, 12, { hide: hideOut, out, a: W.lamp, flick: fl, rev }, 'Lamp');
+    // The IEC rectangle, below.
+    const c2 = 152, h2 = geo.n === 3 ? 52 : geo.n === 2 ? 44 : 34, p2 = geo.pins.map((py) => py - cy + c2);
+    tx(14, c2 + 5, 'IEC symbol', 'mut', 'start');
+    const stub = pic.joined ? [sv(W, 'A'), sv(W, 'A')] : geo.ins.map((s) => (pic.openC && s === 'C' && !sol ? 'hid' : sv(W, s)));
+    if (botHid) {
+      S_('rect', { class: 'cover', x: 102, y: c2 - h2 / 2 - 6, width: 56, height: h2 + 12, rx: 8 });
+      tx(130, c2 + 6, '?', 'nm');
+      p2.forEach((py, k) => ln(wcls(stub[k]), 92, py, 102, py));
+      ln(wcls(outV), 158, c2, 172, c2);
+    } else {
+      if (pic.joined) {
+        ln(wcls(stub[0]), 94, c2, 102, c2);
+        p2.forEach((py) => wire(102, c2, 110, py, stub[0], 102));
+        dot('jn' + (stub[0] === 1 ? ' lit' : ''), 102, c2, 3);
+      } else p2.forEach((py, k) => ln(wcls(stub[k]), 92, py, 110, py));
+      const ex = rect(g, 110, c2, h2, W.bub, ga);
+      ln(wcls(outV), ex, c2, 172, c2);
+    }
+    G = keep;
+    if (pic.noTable) return 186;
+    const cols = tableCols(W), fl2 = cols.some((s) => W.flo[s]);
+    table(226, cols, tableOuts(W), 'Lamp', { hide: hideOut, rev, lit: true, note: fl2 && !hideOut ? 'No row fits.' : '',
+      seen: pic.fill && !sol ? S[at()].seen : null, prev: W.prevOuts, ct: K.clamp((W.t - W.colT) / RFADE, 0, 1) });
+    return Math.max(186, 51 + geo.rows * 18 + 30);
+  }
+  // Two AND gates with different histories and the same inputs now.
+  function drawPair(sol) {
+    const rev = sol ? K.clamp((W.t - W.revT) / RFADE, 0, 1) : 1;
+    PAIR.forEach((q, k) => {
+      const y0 = 6 + k * 98, cy = y0 + 62, o = gateOut('AND', q.now);
+      tx(14, y0 + 16, q.name, 'nm', 'start');
+      [['Before', 14, q.before], ['Now', 88, q.now]].forEach((c) => {
+        tx(c[1] + 25, y0 + 36, c[0], 'mut');
+        S_('rect', { class: 'cell', x: c[1], y: y0 + 42, width: 50, height: 40, rx: 5 });
+        tx(c[1] + 25, cy - 4.5, 'A ' + c[2][0], 'lb');
+        tx(c[1] + 25, cy + 13.5, 'B ' + c[2][1], 'lb');
+      });
+      ln('arr', 67, cy, 78, cy);
+      S_('path', { class: 'arrh', d: 'M85 ' + cy + 'l-7 -4.5v9z' });
+      ln(wcls(q.now[0]), 138, cy - 9, 174, cy - 9);
+      ln(wcls(q.now[1]), 138, cy + 9, 174, cy + 9);
+      shape('AND', 174, cy, 44, 36, 0, 1);
+      tx(196, y0 + 38, 'AND', 'lb');
+      ln(wcls(sol ? o : 'hid'), 218, cy, 255, cy);
+      lamp(266, cy, 11, { hide: !sol, out: o, a: 0, flick: true, rev }, 'Lamp');
+    });
+    return 204;
+  }
+  // The second card: A and B feed a NAND, whose output X joins C at an OR, giving Y. Every wire shows its value.
+  function drawCirc(sol, hitList) {
+    const pic = W.pic, ox = pic.table ? 0 : 58, hide = !!pic.ask && !sol;
+    const a = W.inp.A, b = W.inp.B, c = W.inp.C, x = circX(a, b), y = circY(a, b, c), hv = (v) => (hide ? 'hid' : v);
+    const rev = sol && pic.ask ? K.clamp((W.t - W.revT) / RFADE, 0, 1) : 1;
+    const keep = G;
+    G = S_('g', ox ? { transform: 'translate(' + ox + ' 0)' } : {});
+    [['A', 40, a], ['B', 76, b], ['C', 140, c]].forEach((s) => { drawSwitch(s[0], 20, s[1], s[2]); hitList.push({ src: s[0], x: 35 + ox, y: s[1], h: 34 }); });
+    const ob = backOf('OR', 150, 114, 44, 40);
+    wire(50, 40, 80, 48, a, 66);
+    wire(50, 76, 80, 68, b, 66);
+    wire(133, 58, ob(104), 104, hv(x), 142);
+    wire(50, 140, ob(124), 124, c, 142);
+    ln(wcls(hv(y)), 194, 114, 200, 114);
+    shape('NAND', 80, 58, 44, 40, 1, 1);
+    shape('OR', 150, 114, 44, 40, 0, 1);
+    tx(102, 32, 'NAND', 'lb');
+    tx(172, 152, 'OR', 'lb');
+    tx(146, 84, hide ? 'X' : 'X = ' + x, 'tg', 'start');
+    lamp(210, 114, 10, { hide, out: y, a: W.lamp, flick: true, rev }, 'Y');
+    G = keep;
+    if (!pic.table) return 160;
+    table(228, ABC, pats(3).map((p) => circY(p[0], p[1], p[2])), 'Y', { hide, rev, lit: !hide, note: '' });
+    return 202;
+  }
+
+  // The recall: a transistor whose base gets no current, its collector feeding a lamp.
+  function drawTr(sol) {
+    const rev = sol ? K.clamp((W.t - W.revT) / RFADE, 0, 1) : 1, keep = G;
+    ln('gw', 60, 22, 300, 22);
+    tx(54, 26.5, '+V', 'lb', 'end');
+    ln('gw', 60, 22, 60, 110);
+    ln('gw', 60, 110, 100, 110);
+    dot('term', 100, 110, 3); dot('term', 130, 110, 3);
+    ln('gate', 100, 110, 127, 95);
+    dot('gate', 196, 110, 20);
+    ln('gw', 130, 110, 186, 110);
+    tx(115, 134, 'No base current', 'mut');
+    ln('gw', 200, 22, 200, 46);
+    dot('lamp', 200, 58, 12);
+    ln('lampx', 191.6, 49.6, 208.4, 66.4); ln('lampx', 191.6, 66.4, 208.4, 49.6);
+    ln('gw', 200, 70, 200, 92);
+    ln('back', 186, 98, 186, 122);
+    ln('back', 186, 104, 200, 93);
+    ln('back', 186, 116, 200, 127);
+    S_('path', { class: 'arrh', d: 'M200 127l-7.5 -1.5l3.5 -4.5z' });
+    ln('gw', 200, 127, 200, 148);
+    ln('gw', 188, 148, 212, 148); ln('gw', 192, 153, 208, 153); ln('gw', 196, 158, 204, 158);
+    tx(220, 63, sol ? 'Lamp dark' : 'Lamp ?', 'lb', 'start');
+    if (sol) {
+      G = S_('g', rev < 0.99 ? { opacity: r2(rev) } : {});
+      tx(224, 108, 'Off:', 'tg', 'start');
+      tx(224, 124, 'an open switch', 'tg', 'start');
+      G = keep;
+    } else tx(224, 114, 'Transistor', 'lb', 'start');
+    return 166;
+  }
+
+  // ================= what is on screen, in words =================
+  const join = (list) => (list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]);
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const an = (g) => (/^[AOX]/.test(g) ? 'an ' : 'a ') + g;
+  function reason(g, cols) {
+    const v = cols.map((s) => W.inp[s]), out = gateOut(g, v), so = out ? ', so the lamp lights.' : ', so the lamp is dark.', and = out ? ' and the lamp lights.' : ' and the lamp is dark.';
+    const ones = cols.filter((s) => W.inp[s]), zeros = cols.filter((s) => !W.inp[s]);
+    const all = (list, bit) => (list.length === 1 ? list[0] + ' is ' + bit : join(list) + (list.length === 2 ? ' are both ' : ' are all ') + bit);
+    const b = BASE[g];
+    if (b === 'BUF') return 'A is ' + v[0] + '. NOT turns it over to ' + out + so;
+    if (BUB[g]) return FLIP[g] + ' alone would give ' + (1 - out) + ' here. The bubble turns it over to ' + out + so;
+    if (b === 'AND' || b === 'OR') return (out ? all(ones, 1) : all(zeros, 0)) + ', so ' + b + ' gives ' + out + and;
+    return 'A and B ' + (v[0] !== v[1] ? 'differ' : 'agree') + ', so XOR gives ' + out + and;
+  }
+  function sayCirc() {
+    const a = W.inp.A, b = W.inp.B, c = W.inp.C, x = circX(a, b), y = circY(a, b, c);
+    const s1 = a && b ? 'A and B are both 1, so the NAND gives X = 0.' : (!a && !b ? 'A and B are both 0' : !a ? 'A is 0' : 'B is 0') + ', so the NAND gives X = 1.';
+    const s2 = y ? (x && c ? 'X and C are both 1' : x ? 'X is 1' : 'C is 1') + ', so the OR gives Y = 1 and the lamp lights.' : 'X and C are both 0, so the OR gives Y = 0 and the lamp is dark.';
+    return s1 + ' ' + s2;
+  }
+  function sayNow() {
+    const pic = W.pic;
+    if (pic.kind === 'circ') return sayCirc();
+    const g = W.gate, cols = insOf(pic, g), out = outNow(W), flo = cols.filter((s) => W.flo[s]);
+    if (flo.length) {
+      const f = flo[0];
+      if (out == null) return f + ' is floating, so no row of the table fits. ' + g + ' could give 1 or 0 as ' + f + ' drifts, so the lamp flickers and cannot be trusted.';
+      return f + ' is floating, so no row of the table fits. With ' + join(cols.filter((s) => !W.flo[s]).map((s) => s + ' at ' + W.inp[s])) + ', ' + g + ' gives ' + out + ' whichever way ' + f + ' drifts, so the lamp stays ' + (out ? 'lit.' : 'dark.');
+    }
+    const lead = pic.gallery ? g + '\'s rectangle is marked ' + LABEL[BASE[g]] + (BUB[g] ? ', with a bubble. ' : '. ') : '';
+    return lead + reason(g, cols) + ' Row ' + cols.map((s) => W.inp[s]).join(' ') + ' is lit.';
+  }
+  function ariaNow(sol) {
+    const pic = W.pic;
+    if (pic.kind === 'tr') return 'A transistor switch. Its base is fed through a switch that is open, so no base current flows. Its collector feeds a lamp from the supply. ' + (sol ? 'The transistor is off, an open switch, and the lamp is dark.' : 'The lamp is marked ?.');
+    if (pic.kind === 'pair') return 'Two AND gates, X and Y. Gate X had A 1 and B 1, and now has A 0 and B 1. Gate Y had A 0 and B 0, and now has A 0 and B 1. ' + (sol ? 'Both lamps are dark.' : 'Both lamps are marked ?.');
+    if (pic.kind === 'circ') {
+      const hide = pic.ask && !sol, a = W.inp.A, b = W.inp.B, c = W.inp.C;
+      let s = 'Switches A and B feed a NAND gate. Its output X joins switch C at an OR gate, giving Y, which feeds the lamp. ';
+      s += hide ? 'A is ' + a + ', B is ' + b + ' and C is ' + c + '. X and Y are hidden.' : 'A is ' + a + ', B is ' + b + ' and C is ' + c + ', so X is ' + circX(a, b) + ' and Y is ' + circY(a, b, c) + '.';
+      if (pic.table) s += ' Beside it, a truth table lists all 8 rows of A, B and C' + (hide ? ', with Y marked ?.' : ', with Y for each.');
+      return s;
+    }
+    const g = W.gate, geo = benchGeo(pic, g), hideOut = pic.ask && !sol, out = outNow(W);
+    const ins = pic.joined ? 'switch A, at ' + W.inp.A + ', feeds both inputs of '
+      : join(geo.ins.map((s) => (pic.openC && s === 'C' ? 'input C, left unconnected,' : 'switch ' + s + (W.flo[s] ? ', floating,' : ' at ' + W.inp[s])))) + (geo.ins.length > 1 ? ' feed ' : ' feeds ');
+    const gate = pic.cover && !sol ? 'a covered gate marked ?' : pic.iecOnly && !sol ? 'a gate shown only as an IEC rectangle marked ' + LABEL[BASE[g]] + (BUB[g] ? ', with a bubble on its output' : '')
+      : an(g) + ' gate, drawn in its distinctive shape and as an IEC rectangle marked ' + LABEL[BASE[g]] + (BUB[g] ? ' with a bubble' : '');
+    let s = 'A gate bench. ' + cap(ins) + gate + '. ' + (hideOut ? 'The lamp is marked ?.' : out == null ? 'The lamp flickers.' : out ? 'The lamp is lit.' : 'The lamp is dark.');
+    if (!pic.noTable) {
+      const cols = tableCols(W), idx = litIdx(W);
+      s += ' Beside it, the truth table lists ' + (1 << cols.length) + ' rows' + (hideOut ? ', with the lamp column marked ?' : pic.fill && !sol ? ', with the lamp shown only for the rows tried so far' : '') + (idx >= 0 ? '. Row ' + cols.map((c) => W.inp[c]).join(' ') + ' is lit.' : hideOut ? '.' : '. No row fits.');
+    }
+    return s;
+  }
+
+  // ================= tap targets on the drawing =================
+  function tapIn(ev, src) {
+    ev.preventDefault();
+    if (held || finished || !toolOn(src)) return;
+    userAct(); flip(src);
+    K.refresh(); kick();
+  }
+  function hits(i, list) {
+    const d = STEPS[i], on = live(i) && !!d.taps && !held && !finished;
+    const keep = list.filter((h) => on && toolOn(h.src));
+    const key = [i, keep.map((h) => h.src + ':' + h.x + ',' + h.y).join(';')].join('|');
+    if (key === sig) return;
+    sig = key;
+    ui.textContent = '';
+    keep.forEach((h) => {
+      const n = K.svg('rect', { class: 'hit', x: r1(h.x - 22), y: r1(h.y - h.h / 2), width: 44, height: h.h });
+      n.addEventListener('click', (ev) => tapIn(ev, h.src));
+      ui.appendChild(n);
+    });
+  }
+
+  // ================= one paint =================
+  function paint(i) {
+    const sol = solved(S[i]), hitList = [], k = W.pic.kind;
+    art.textContent = ''; G = art;
+    if (W.pic.fill && !sol) { const st = S[i], r = litIdx(W); if (!st.seen) st.seen = [0, 0, 0, 0]; if (r >= 0) st.seen[r] = 1; }
+    const h = k === 'bench' ? drawBench(sol, hitList) : k === 'pair' ? drawPair(sol) : k === 'tr' ? drawTr(sol) : drawCirc(sol, hitList);
+    G = art;
+    svg.setAttribute('viewBox', '0 0 340 ' + Math.round(h));
+    svg.setAttribute('aria-label', ariaNow(sol));
+    hits(i, hitList);
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    el('gallery').hidden = !W.pic.gallery;
+    if (W.pic.gallery) GATES.forEach((g) => CARDS[g].classList.toggle('on', g === W.gate));
+    el('pickbox').hidden = !pickerOn();
+    el('bubbox').hidden = !bubbleOn();
+    let any = false;
+    ['A', 'B', 'C'].forEach((k) => {
+      const on = toolOn(k), shown = on || toolOn(k, true);
+      TOOL[k].el.hidden = !shown; any = any || shown;
+      TOOL[k].el.disabled = !on;
+      if (shown) setL(TOOL[k], 'Switch ' + k + ' to ' + (W.inp[k] ? '0' : '1'));
+    });
+    const fo = floOn();
+    floBtn.el.hidden = !fo; any = any || fo;
+    if (fo) setL(floBtn, W.flo[d.float] ? 'Connect ' + d.float + ' again' : 'Let ' + d.float + ' float');
+    el('tools').hidden = !any;
+    replayBtn.el.hidden = !d.show || held || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const tip = el('tip'), tipText = live(i) && d.taps && !held && !finished ? 'You can also tap a switch in the drawing.' : '';
+    tip.textContent = tipText; tip.hidden = !tipText;
+    const say = el('say'), sayText = d.show && !held && !finished ? sayNow() : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = d.rightFb || 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { syncCtl(); layout(i); paint(i); }
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    if (p.gate !== pushedGate && pickerOn() && GATES.indexOf(p.gate) >= 0) { userAct(); setGate(p.gate)(W); }
+    if (!!p.bubble !== pushedBub && bubbleOn() && W.gate !== 'NOT' && BUB[W.gate] !== !!p.bubble) { userAct(); flipBub(W); }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet()) { drain(W); snapAll(W); }
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const endOf = (i, after) => { const d = STEPS[i], w = world(d, after); queueScript(w, after ? d.after : d.script); drain(w); snapAll(w); return w; };
+  function settleTime(i) {
+    const d = STEPS[i], w = world(d);
+    queueScript(w, d.script);
+    let n = 0;
+    while (busy(w) && n++ < 1200) { advance(w, 1 / 60); tween(w, 1 / 60); }
+    return w.t;
+  }
+  const N = (name) => STEPS.findIndex((d) => d.name === name);
+  const benchAt = (gate, inp, flo) => { const w = world({ pic: PIC.and }); w.gate = gate; Object.assign(w.inp, inp || {}); Object.assign(w.flo, flo || {}); return w; };
+
+  K.check('AND gives 1 only if all its inputs are 1; OR gives 1 if any of its inputs is 1', () =>
+    [2, 3].every((n) => pats(n).every((b) => gateOut('AND', b) === (b.every((v) => v === 1) ? 1 : 0) && gateOut('OR', b) === (b.some((v) => v === 1) ? 1 : 0))));
+  K.check('XOR gives 1 if either input is 1, but not both', () =>
+    column('XOR', 2) === '0110' && pats(2).every((b) => gateOut('XOR', b) === ((b[0] || b[1]) && !(b[0] && b[1]) ? 1 : 0)));
+  K.check('A gate\'s truth table has two raised to the power of its number of inputs rows: two, four and eight for one, two and three inputs', () =>
+    [1, 2, 3].every((n) => pats(n).length === Math.pow(2, n)) && tableOuts(benchAt('NOT')).length === 2 && tableOuts(benchAt('AND')).length === 4 &&
+      benchGeo(PIC.open3, 'AND').rows === pats(benchGeo(PIC.open3, 'AND').ins.length).length, { source: SRC_TT });
+  K.check('A truth table expresses a gate\'s function: for every gate and every pattern of inputs, the lit row is that pattern and its output is the lamp\'s', () =>
+    GATES.every((g) => { const cols = insOf(PIC.and, g); return pats(cols.length).every((b, k) => { const w = benchAt(g); cols.forEach((s, j) => { w.inp[s] = b[j]; }); return litIdx(w) === k && tableOuts(w)[k] === outNow(w); }); }), { source: SRC_TT });
+  K.check('The bubble turns every row over: NAND reads 1110, NOR 1000 and XNOR 1001. NOR\'s 1000 is the typed answer; its slips are 111 (OR typed as 0111) and 1110 (NAND)', () => {
+    const d = STEPS[N('NOR\'s column')];
+    return ['AND', 'OR', 'XOR'].every((g) => pats(2).every((b) => gateOut(FLIP[g], b) === 1 - gateOut(g, b))) &&
+      column('NAND', 2) === '1110' && column('NOR', 2) === '1000' && column('XNOR', 2) === '1001' &&
+      d.answer === Number(column('NOR', 2)) && d.slips[0].value === Number(column('OR', 2)) && d.slips[1].value === Number(column('NAND', 2));
+  });
+  K.check('Worked wire by wire, the circuit gives Y = 11111101 from 0 0 0 to 1 1 1, its only 0 at 1 1 0. That is the typed answer; its slips are 11111100 and 1010111 (no bubble)', () => {
+    const col = pats(3).map((b) => circY(b[0], b[1], b[2])).join(''), d = STEPS[N('The circuit\'s column')];
+    const noBubble = pats(3).map((b) => gateOut('OR', [gateOut('AND', [b[0], b[1]]), b[2]])).join('');
+    return col === '11111101' && d.answer === Number(col) && col.split('').filter((ch) => ch === '0').length === 1 && col.indexOf('0') === 6 &&
+      d.slips[0].value === 11111100 && d.slips[1].value === Number(noBubble);
+  });
+  K.check('A gate has no memory: gate X (1 1, then A to 0) and gate Y (0 0, then B to 1) both give 0 with A 0 and B 1', () => {
+    const x = benchAt('AND', { A: 1, B: 1 }), y = benchAt('AND', { A: 0, B: 0 }), x0 = outNow(x), y0 = outNow(y);
+    setIn('A', 0)(x); setIn('B', 1)(y);
+    return x0 === 1 && y0 === 0 && outNow(x) === 0 && outNow(y) === 0 && PAIR.every((q) => gateOut('AND', q.now) === 0);
+  });
+  K.check('A floating input fits no row: AND with A 1 and B floating has no lit row and no settled output, but with A 0 it gives 0 either way. The open C leaves the three-input AND unsettled with A and B at 1', () => {
+    const s9 = endOf(N('Floating')), w0 = benchAt('AND', { A: 0 }, { B: true }), w3 = world({ pic: PIC.open3 });
+    return litIdx(s9) === -1 && outNow(s9) === null && s9.inp.A === 1 && s9.flo.B === true &&
+      litIdx(w0) === -1 && outNow(w0) === 0 && outNow(w3) === null && w3.inp.A === 1 && w3.inp.B === 1;
+  });
+  K.check('A NAND with both inputs joined to A gives 1 at A 0 and 0 at A 1, which is NOT A', () => {
+    const w = world({ pic: PIC.joined }), a0 = outNow(w);
+    w.inp.A = 1;
+    return a0 === 1 && outNow(w) === 0 && tableOuts(w).join('') === column('NOT', 1);
+  });
+  K.check('The covered gate is XOR: its lamp is lit for 0 1 and 1 0 and dark for 0 0 and 1 1, so the right answer is that it lights only when A and B differ. Its table shows a row only once that pattern is tried', () => {
+    const d = STEPS[N('Under the cover')];
+    return d.pic.gate === 'XOR' && column('XOR', 2) === '0110' && d.want === d.opts[2] && /differ/.test(d.want) && d.opts.indexOf('OR') >= 0 && d.opts.indexOf('AND') >= 0 && d.pic.fill === true;
+  });
+  K.check('Each IEC rectangle has its label: & for AND and NAND, ≥1 for OR and NOR, =1 for XOR and XNOR, and 1 for NOT. Only NAND, NOR, XNOR and NOT carry a bubble', () =>
+    GATES.map((g) => LABEL[BASE[g]] + (BUB[g] ? 'o' : '')).join(' ') === '& ≥1 1o &o ≥1o =1 =1o');
+  K.check('Every demonstration settles 3 to 5 s after its screen opens, on the state its words end on, and each puzzle plays to its answer', () => {
+    const timed = STEPS.every((d, i) => !d.show || (d.dur >= 3 && d.dur <= 5 && d.script.every((e) => e[0] <= d.dur - 0.4) && settleTime(i) <= d.dur + 0.02));
+    const s1 = endOf(N('AND and OR')), s3 = endOf(N('The bubble')), s5 = endOf(N('XOR and XNOR')), s7 = endOf(N('IEC rectangles')), s11 = endOf(N('Reading a circuit'));
+    const shows = s1.gate === 'AND' && s1.inp.A === 1 && s1.inp.B === 0 && outNow(s1) === 0 && litIdx(s1) === 2 &&
+      s3.gate === 'NAND' && s3.inp.A === 1 && s3.inp.B === 1 && outNow(s3) === 0 &&
+      s5.gate === 'XOR' && s5.inp.A === 1 && s5.inp.B === 1 && outNow(s5) === 0 && tableOuts(s5).join('') === '0110' &&
+      s7.gate === 'NOR' && outNow(s7) === 1 &&
+      s11.inp.A === 1 && s11.inp.B === 1 && s11.inp.C === 0 && circX(1, 1) === 0 && circY(1, 1, 0) === 0;
+    const a10 = endOf(N('An unused input'), true), a12 = endOf(N('The circuit\'s column'), true), a13 = endOf(N('NAND as NOT'), true);
+    const afters = outNow(a10) === null && litIdx(a12) === 6 && a13.inp.A === 1 && outNow(a13) === 0;
+    const picks = STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0);
+    return timed && shows && afters && picks;
+  });
+
+  K.ready();
+</script>

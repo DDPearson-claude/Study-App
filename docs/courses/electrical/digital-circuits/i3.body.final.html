@@ -1,0 +1,1081 @@
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption { max-width: 32rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 27rem; margin-inline: auto; touch-action: manipulation; }
+  .scene.grabbing { touch-action: none; }
+  /* Wires: bold at 1, thin at 0, plain while hidden. */
+  .scene .gw { fill: none; stroke: var(--k-strong); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .gw.lit { stroke: var(--k-accent2); stroke-width: 3.2; }
+  .scene .gw.hid { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .jn { fill: var(--k-strong); }
+  .scene .jn.lit { fill: var(--k-accent2); }
+  .scene .gate { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; stroke-linejoin: round; }
+  .scene .bub { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .bub.mv { stroke: var(--k-accent2); stroke-width: 2.2; }
+  .scene .cover { fill: var(--k-sunk); stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .sw { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .sw.on { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 2.5; }
+  .scene .bar { stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }
+  .scene .slash { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .rail { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .lamp { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .scene .glow { fill: var(--k-fill2); stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .lampx { stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .hl { fill: var(--k-sunk); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .grid { stroke: var(--k-line); stroke-width: 1.2; }
+  .scene .tick { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .cross { fill: none; stroke: var(--k-warn); stroke-width: 2.2; stroke-linecap: round; }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .nm { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .ex { font: 600 14px var(--k-font); fill: var(--k-ink); }
+  .scene .big { font: 700 17px var(--k-font); fill: var(--k-ink); }
+  .scene .one { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .scene .tg { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .wn { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .scene .mut { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  /* Tap targets: invisible, over the switches they flip. */
+  .scene .hit { fill: var(--k-bg); fill-opacity: 0; cursor: pointer; }
+  .scene .grab { fill: var(--k-bg); fill-opacity: 0; cursor: grab; }
+  /* Rule cards: rows that wrap, never a split word. */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 8px; max-width: 27rem; margin-inline: auto; }
+  .rcard { border: 1.5px solid var(--k-line); border-radius: var(--k-r); background: var(--k-panel); padding: 8px 10px; min-height: 44px; line-height: 1.3; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .rcard b { display: block; font-size: 1rem; }
+  .rcard span { display: block; font-size: .85rem; color: var(--k-muted); margin-top: 2px; }
+  .rcard .k-label { margin-top: 4px; }
+  .rcard.used { background: var(--k-sunk); }
+  .rcard.next, .rcard.on { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2); }
+  .rcard.next, .rcard.tap { cursor: pointer; }
+  .tip { font-size: .95rem; color: var(--k-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools .k-btn { flex: 1 1 8.5rem; min-height: 48px; height: auto; white-space: normal; line-height: 1.25; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .picks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .picks .k-btn { justify-content: flex-start; min-height: 48px; height: auto; font-size: 1.05rem; line-height: 1.35; padding-block: 8px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: left; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">Circuits drawn as gates and as contacts, with one truth table that checks them row by row.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 300" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g><rect id="grab" class="grab" x="200" y="0" width="92" height="56" display="none"></rect></svg>
+    <div class="cards" id="rules" hidden></div>
+    <div class="cards" id="deck" hidden></div>
+    <div class="row tools" id="deckbtns"></div>
+    <p class="tip" id="tip"></p>
+    <div class="k-controls" id="bubbox"></div>
+    <div class="row tools" id="tools"></div>
+    <div class="replay" id="replay"></div>
+    <p class="say" id="say"></p>
+    <div class="picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p id="finish"></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">A sketch of the logic, not a wiring diagram. Bold wires and contacts carry a 1.</p>
+
+<script>
+  // ================= sources =================
+  const SRC2 = 'http://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-algebraic-identities';
+  const SRC7 = 'https://www.allaboutcircuits.com/textbook/digital/chpt-7/demorgans-theorems';
+  const RFADE = 0.4;   // values hidden until Check fade in over this long
+  const SFADE = 0.5;   // a redrawn bench or a new rule card fades in over this long
+  const MDUR = 1.4;    // a bubble takes this long to travel back across its gate
+  const el = (id) => document.getElementById(id);
+  const ABC = ['A', 'B', 'C'], DSH = ['D', 'S', 'H'], AB = ['A', 'B'];
+  const pats = (n) => { const out = []; for (let k = 0; k < (1 << n); k++) { const b = []; for (let j = n - 1; j >= 0; j--) b.push((k >> j) & 1); out.push(b); } return out; };
+  const patIdx = (bits) => bits.reduce((s, v) => s * 2 + v, 0);
+  const vOf = (ns, b) => { const v = {}; ns.forEach((s, j) => { v[s] = b[j]; }); return v; };
+
+  // ================= the rule: gates, worked from their inputs =================
+  // AND gives 1 only if every input is 1. OR gives 1 if any input is 1. A bubble is NOT.
+  const gv = (t, xs) => (t === 'AND' ? (xs.every((x) => x === 1) ? 1 : 0) : t === 'OR' ? (xs.some((x) => x === 1) ? 1 : 0) : xs[0]);
+  const C1 = 44, C2 = 87, C3 = 126, RX = [4, 19, 34];
+  const G_ = (id, t, x, cy, ins, ob) => ({ id, t, x, cy, ins, ob: !!ob });
+  // Each circuit is a list of gates, in order from the inputs; the last one gives the output.
+  const CIRC = {
+    long: { e: 'AB + BC(B + C)', g: [G_('g1', 'AND', C1, 16, ['A', 'B']), G_('g2', 'AND', C1, 50, ['B', 'C']), G_('g3', 'OR', C1, 84, ['B', 'C']), G_('g4', 'AND', C2, 67, ['g2', 'g3']), G_('g5', 'OR', C3, 40, ['g1', 'g4'])] },
+    mult: { e: 'AB + BBC + BCC', g: [G_('g1', 'AND', C1, 12, ['A', 'B']), G_('g2', 'AND', C1, 46, ['B', 'B', 'C']), G_('g3', 'AND', C1, 84, ['B', 'C', 'C']), G_('g4', 'OR', C2, 46, ['g1', 'g2', 'g3'])] },
+    aa: { e: 'AB + BC + BC', g: [G_('g1', 'AND', C1, 12, ['A', 'B']), G_('g2', 'AND', C1, 46, ['B', 'C']), G_('g3', 'AND', C1, 84, ['B', 'C']), G_('g4', 'OR', C2, 46, ['g1', 'g2', 'g3'])] },
+    abbc: { e: 'AB + BC', g: [G_('g1', 'AND', C1, 16, ['A', 'B']), G_('g2', 'AND', C1, 56, ['B', 'C']), G_('g3', 'OR', C2, 36, ['g1', 'g2'])] },
+    bac: { e: 'B(A + C)', g: [G_('g1', 'OR', C1, 56, ['A', 'C']), G_('g2', 'AND', C2, 40, ['B', 'g1'])] },
+    abac: { e: 'AB + BC + AC', g: [G_('g1', 'AND', C1, 12, ['A', 'B']), G_('g2', 'AND', C1, 46, ['B', 'C']), G_('g3', 'AND', C1, 84, ['A', 'C']), G_('g4', 'OR', C2, 46, ['g1', 'g2', 'g3'])] },
+    dh: { e: 'DH′ + SH′', g: [G_('n1', 'BUF', C1, 88, ['H'], true), G_('g1', 'AND', C2, 16, ['D', 'n1']), G_('g2', 'AND', C2, 56, ['S', 'n1']), G_('g3', 'OR', C3, 36, ['g1', 'g2'])] },
+    dsh: { e: '(D + S)H′', g: [G_('g1', 'OR', C1, 20, ['D', 'S']), G_('n1', 'BUF', C1, 64, ['H'], true), G_('g2', 'AND', C2, 42, ['g1', 'n1'])] },
+  };
+  Object.keys(CIRC).forEach((k) => { const c = CIRC[k]; c.key = k; c.n = c.g.length; c.out = c.g[c.n - 1].id; c.by = {}; c.g.forEach((g) => { c.by[g.id] = g; }); });
+  function evalC(c, v) {
+    const val = Object.assign({}, v);
+    c.g.forEach((g) => { const o = gv(g.t, g.ins.map((s) => val[s])); val[g.id] = g.ob ? 1 - o : o; });
+    return val;
+  }
+  const outC = (c, v) => evalC(c, v)[c.out];
+  const colC = (c, ns) => pats(ns.length).map((b) => outC(c, vOf(ns, b)));
+  // The bench, card by card: each card rewrites the expression by one step.
+  const CHAIN = ['long', 'mult', 'aa', 'abbc', 'bac'];
+  const DECK = [{ n: 'Multiply out', r: 'A(B + C) = AB + AC' }, { n: 'X·X = X', r: 'B·B = B and C·C = C' }, { n: 'X + X = X', r: 'BC + BC = BC' }, { n: 'Take out B', r: 'AB + BC = B(A + C)' }];
+  // One two-input gate with a bubble that moves: form 0 has it where it starts, form 1 once it has crossed the gate.
+  const BF = {
+    nand: { f: [{ t: 'AND', inv: 0, ob: 1 }, { t: 'OR', inv: 1, ob: 0 }], nm: ['NAND', 'OR'], e: ['(AB)′', 'A′ + B′'], say: 'a NAND gate' },
+    nor: { f: [{ t: 'OR', inv: 0, ob: 1 }, { t: 'AND', inv: 1, ob: 0 }], nm: ['NOR', 'AND'], e: ['(A + B)′', 'A′B′'], say: 'a NOR gate' },
+    allor: { f: [{ t: 'OR', inv: 1, ob: 1 }, { t: 'AND', inv: 0, ob: 0 }], nm: ['OR', 'AND'], e: ['(A′ + B′)′', 'AB'], say: 'an OR gate with bubbles on both inputs and on its output' },
+  };
+  const bOut = (f, a, b) => { let xs = [a, b]; if (f.inv) xs = xs.map((x) => 1 - x); const o = gv(f.t, xs); return f.ob ? 1 - o : o; };
+
+  // ================= the rule: contacts =================
+  // Series contacts are AND, parallel contacts are OR, a normally closed contact is NOT.
+  const ct = (c, nc, neg) => ({ c, nc: !!nc, neg: !!neg });
+  const RUNG = {
+    or: [{ par: [[ct('A')], [ct('B')]] }], and: [ct('A'), ct('B')], not: [ct('A', 1)],
+    p11: [{ par: [[{ fix: 1 }], [{ fix: 1 }]] }],
+    aab: [{ par: [[ct('A')], [ct('A'), ct('B')]] }],
+    dh: [{ par: [[ct('D'), ct('H', 1)], [ct('S'), ct('H', 1)]] }],
+    dsh: [{ par: [[ct('D')], [ct('S')]] }, ct('H', 1)],
+  };
+  function eOn(e, v) {
+    if (e.fix != null) return e.fix;
+    if (e.par) return e.par.some((s) => sOn(s, v) === 1) ? 1 : 0;
+    let x = v[e.c];
+    if (e.neg) x = 1 - x;
+    return e.nc ? 1 - x : x;
+  }
+  function sOn(s, v) { return s.every((e) => eOn(e, v) === 1) ? 1 : 0; }
+  const eW = (e) => (e.par ? Math.max.apply(null, e.par.map(sW)) + 20 : 30);
+  function sW(s) { return s.reduce((a, e) => a + eW(e), 0); }
+  function nCont(s) { return s.reduce((a, e) => a + (e.par ? e.par.reduce((b, q) => b + nCont(q), 0) : 1), 0); }
+  const nBr = (s) => s.reduce((m, e) => Math.max(m, e.par ? e.par.length : 1), 1);
+  // The rule cards of screen 4: each one's contacts, and its right-hand side for A at 0 and 1.
+  const RULES = [
+    { k: 'A + 0 = A', l: 'A + 0', r: 'A', s: [{ par: [[ct('A')], [{ fix: 0 }]] }], rv: (a) => a },
+    { k: 'A + 1 = 1', l: 'A + 1', r: '1', s: [{ par: [[ct('A')], [{ fix: 1 }]] }], rv: () => 1 },
+    { k: 'A + A = A', l: 'A + A', r: 'A', s: [{ par: [[ct('A')], [ct('A')]] }], rv: (a) => a },
+    { k: 'A + A′ = 1', l: 'A + A′', r: '1', s: [{ par: [[ct('A')], [ct('A', 1)]] }], rv: () => 1 },
+    { k: 'A·0 = 0', l: 'A·0', r: '0', s: [ct('A'), { fix: 0 }], rv: () => 0 },
+    { k: 'A·1 = A', l: 'A·1', r: 'A', s: [ct('A'), { fix: 1 }], rv: (a) => a },
+    { k: 'A·A = A', l: 'A·A', r: 'A', s: [ct('A'), ct('A')], rv: (a) => a },
+    { k: 'A·A′ = 0', l: 'A·A′', r: '0', s: [ct('A'), ct('A', 1)], rv: () => 0 },
+    { k: 'A″ = A', l: 'A″', r: 'A', s: [ct('A', 1, 1)], rv: (a) => a },
+  ];
+
+  // ================= the pictures =================
+  const PIC = {
+    same: { kind: 'two', L: 'long', R: 'bac', hide: 'out', inp: { A: 0, B: 1, C: 1 } },
+    rungs: { kind: 'rungs3', inp: { A: 0, B: 0 } },
+    p11: { kind: 'p11' },
+    card: { kind: 'card', card: 1, inp: { A: 0 } },
+    aab: { kind: 'aab', hide: 'out', inp: { A: 0, B: 0 } },
+    mult: { kind: 'two', L: 'long', chain: true, stage: 0, deck: 2, inp: { A: 0, B: 1, C: 1 } },
+    short: { kind: 'two', L: 'long', chain: true, stage: 2, deck: 2, deckAfter: 4, inp: { A: 1, B: 1, C: 0 } },
+    saved: { kind: 'two', L: 'long', chain: true, stage: 4, deck: 4, saved: true, inp: { A: 0, B: 1, C: 1 } },
+    abac: { kind: 'two', L: 'long', R: 'abac', hide: 'tick', inp: { A: 0, B: 1, C: 1 } },
+    nand: { kind: 'bub', L: 'nand', R: 'nand', inp: { A: 0, B: 0 } },
+    nor: { kind: 'bub', L: 'nor', R: 'nor', empty: true, hide: 'out', inp: { A: 0, B: 0 } },
+    brk: { kind: 'two', L: 'dh', R: 'dsh', ins: 'DSH', rungL: true, inp: { D: 0, S: 0, H: 1 } },
+    brkR: { kind: 'two', L: 'dh', R: 'dsh', ins: 'DSH', rungs: true, hide: 'bench', inp: { D: 1, S: 0, H: 0 } },
+    allor: { kind: 'bub', L: 'allor', R: 'allor', empty: true, hide: 'out', inp: { A: 1, B: 0 } },
+  };
+  const names = (pic) => (pic.kind === 'two' ? (pic.ins === 'DSH' ? DSH : ABC) : pic.kind === 'card' ? ['A'] : pic.kind === 'p11' ? [] : AB);
+
+  // ================= worlds: one screen's switches, bench and what happens over time =================
+  function world(d, after) {
+    const pic = d.pic;
+    const w = { pic, inp: Object.assign({ A: 0, B: 0, C: 0, D: 0, S: 0, H: 0 }, pic.inp || {}), stage: pic.stage || 0, card: pic.card || 0,
+      mA: 0, mB: 0, mT0: -9, t: 0, Q: [], hy: 0, revT: -9, stT: -9, oy: 0 };
+    snapAll(w);
+    if (after) { w.revT = 0; if (pic.empty) w.stT = 0; }
+    return w;
+  }
+  const benchC = (w) => CIRC[w.pic.chain ? CHAIN[w.stage] : w.pic.R];
+  function targets(w) { const ns = names(w.pic); return { hy: ns.length ? patIdx(ns.map((s) => w.inp[s])) : 0 }; }
+  function mNow(w) { const p = K.clamp((w.t - w.mT0) / MDUR, 0, 1); return p >= 1 ? w.mB : K.lerp(w.mA, w.mB, K.ease(p)); }
+  function tween(w, dt) { const T = targets(w), k = 1 - Math.exp(-dt / 0.08), e = T.hy - w.hy; w.hy = Math.abs(e) < 2e-3 ? T.hy : w.hy + e * k; }
+  function snapAll(w) { w.hy = targets(w).hy; w.mA = w.mB; w.revT = -9; w.stT = -9; w.mT0 = -9; }
+  function settled(w) { return w.hy === targets(w).hy && w.t - w.revT >= RFADE && w.t - w.stT >= SFADE && w.t - w.mT0 >= MDUR; }
+  const busy = (w) => w.Q.length > 0 || !settled(w);
+  function later(w, dt, fn, demo) { w.Q.push({ t: w.t + dt, fn, demo: !!demo }); w.Q.sort((p, q) => p.t - q.t); }
+  function advance(w, dt) { w.t += dt; let k = 0; while (w.Q.length && w.Q[0].t <= w.t + 1e-9 && k++ < 200) w.Q.shift().fn(w); }
+  function drain(w) { let k = 0; while (w.Q.length && k++ < 500) { const e = w.Q.shift(); w.t = Math.max(w.t, e.t); e.fn(w); } }
+  function queueScript(w, list) { (list || []).forEach((ev) => later(w, ev[0], ev[1], true)); }
+  const setIn = (s, v) => (w) => { w.inp[s] = v; };
+  const setPat = (bits, ns) => (w) => { ns.forEach((s, j) => { w.inp[s] = bits[j]; }); };
+  const applyCard = (w) => { if (w.stage < CHAIN.length - 1) { w.stage += 1; w.stT = w.t; } };
+  const setCard = (k) => (w) => { if (w.card !== k) { w.card = k; w.stT = w.t; } };
+  const moveTo = (v) => (w) => { w.mA = mNow(w); w.mB = v; w.mT0 = w.t; };
+  function setM(w, v) { w.mA = v; w.mB = v; w.mT0 = -9; }
+
+  // ================= the lesson: SHOW screens demonstrate, DO screens are puzzles =================
+  const O1 = ['Yes, on the rows where B is 0', 'Never. They match on all 8 rows', 'Yes, on at least one row, because two gates cannot do the work of five'];
+  const O7 = ['B(A + C)', 'AB + C', 'B + AC'];
+  const O9 = ['1 1 1', '0 1 1', '1 0 1'];
+  const O11 = ['A′ + B′', 'A′B′', 'AB'];
+  const O14 = ['A + B', 'A′B′', 'AB'];
+  const STEPS = [
+    { kind: 'pick', name: 'Same job?', pic: PIC.same, explore: true,
+      task: 'The left circuit has five gates and the right has two. Work both outputs for all 8 rows. Do they ever disagree?',
+      read: 'The left circuit, AB + BC(B + C), has five gates. The right, B(A + C), has two. Work both outputs for all 8 rows. Do they ever disagree?',
+      opts: O1, want: O1[1], hint: 'The gate count proves nothing. Work the rows where B is 1, the only rows where they could differ.',
+      hints: { [O1[0]]: 'When B is 0, AB, BC and B(A + C) are all 0. Both outputs are 0.', [O1[2]]: 'The gate count proves nothing. Work the rows where B is 1, the only rows where they could differ.' },
+      after: pats(3).map((b, k) => [0.2 + k * 0.25, setPat(b, ABC)]).concat([[2.4, setPat([0, 1, 1], ABC)]]),
+      why: 'Both give 1 at 0 1 1, 1 1 0 and 1 1 1, and 0 on the other five rows. Every row ticks. So the two-gate circuit does the five-gate circuit\'s job.' },
+    { show: true, name: 'Contacts and gates', pic: PIC.rungs, dur: 3.0,
+      script: [[0.6, setIn('A', 1)], [1.4, setIn('B', 1)], [2.2, setIn('A', 0)]],
+      text: 'Arithmetic with only 1 and 0 is called *Boolean algebra*. Plus means OR, like contacts in parallel. Times means AND, like contacts in series. A dash means NOT, so A′ is a normally closed contact on A.',
+      read: 'Arithmetic with only 1 and 0 is called Boolean algebra. Plus means OR, like contacts in parallel. Times means AND, like contacts in series. A dash means NOT, so A′ is a normally closed contact on A.',
+      still: () => setStill() },
+    { kind: 'typed', name: '1 + 1', pic: PIC.p11, ans: 'one', answer: 1, decimals: 0, unit: '', want: '1',
+      slips: [{ value: 2, hint: 'That is ordinary counting. Here plus means OR, and OR of two 1s is 1.' }, { value: 10, hint: 'That is 2 written in binary. A Boolean value is only ever 1 or 0, with no carry.' }],
+      task: 'In Boolean algebra, what is 1 + 1?',
+      read: 'Two shut contacts in parallel, each marked 1, feed a lamp. In Boolean algebra, what is 1 + 1?',
+      hint: 'Plus means OR. OR gives 1 when any input is 1.',
+      why: 'Plus is OR, and OR gives 1 when any input is 1. Two shut contacts in parallel light the lamp just as one would. So 1 + 1 = 1. Boolean plus is not binary addition.' },
+    { show: true, name: 'Rule cards', pic: PIC.card, dur: 3.8,
+      script: [[0.6, setIn('A', 1)], [1.4, setCard(7)], [2.2, setIn('A', 0)], [3.0, setIn('A', 1)]],
+      text: 'Each rule is a fact about contacts. A in parallel with a shut contact always conducts, so A + 1 = 1. A in series with an open contact never conducts, so A·0 = 0. An open contact in parallel, or a shut one in series, changes nothing. So A + 0 = A and A·1 = A. A with its normally closed partner gives A + A′ = 1 in parallel and A·A′ = 0 in series. Two of the same contact act as one, and two NOTs cancel.',
+      read: 'Each rule is a fact about contacts. A in parallel with a shut contact always conducts, so A + 1 = 1. A in series with an open contact never conducts, so A·0 = 0. An open contact in parallel, or a shut one in series, changes nothing. So A + 0 = A and A·1 = A. A with its normally closed partner gives A + A′ = 1 in parallel and A·A′ = 0 in series. Two of the same contact act as one, and two NOTs cancel.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'A + AB', pic: PIC.aab, ans: 'aab', answer: 2, decimals: 0, unit: 'rows', want: '2 rows', explore: true,
+      after: [[0.3, setPat([0, 0], AB)], [0.8, setPat([0, 1], AB)], [1.3, setPat([1, 0], AB)], [1.8, setPat([1, 1], AB)], [2.3, setPat([1, 0], AB)]],
+      slips: [{ value: 3, hint: 'That is A + B. At 0 1, A is 0 and AB is 0.' }, { value: 1, hint: 'That is AB alone. The A branch gives 1 on both rows where A is 1.' }],
+      task: 'Work A + AB for all four rows. On how many rows does it give 1?',
+      read: 'Contact A sits in parallel with a branch of A and B in series. Work A + AB for all four rows. On how many rows does it give 1?',
+      hint: 'Take each row in turn. AB is 1 only when A and B are both 1.',
+      why: 'A + AB gives 1 at 1 0 and 1 1, the rows where A is 1. That is A\'s own column. So A + AB = A. The branch through B needs A shut as well, so it never adds a path of its own.' },
+    { show: true, name: 'Multiply out', pic: PIC.mult, dur: 3.2,
+      script: [[0.8, applyCard], [2.2, applyCard]],
+      text: 'Contact A in series with a parallel pair, B and C, conducts through either branch. So A(B + C) = AB + AC. Multiplied out the same way, AB + BC(B + C) becomes AB + BBC + BCC. B·B is B and C·C is C. That leaves AB + BC + BC.',
+      read: 'Contact A in series with a parallel pair, B and C, conducts through either branch. So A(B + C) = AB + AC. Multiplied out the same way, AB + BC(B + C) becomes AB + BBC + BCC. B·B is B and C·C is C. That leaves AB + BC + BC.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'Shortest form', pic: PIC.short, explore: true,
+      task: 'Which shorter form does the same job as AB + BC + BC?',
+      opts: O7, want: 'B(A + C)', hint: 'Check each choice against the table, one row at a time.',
+      hints: { [O7[1]]: 'Try 0 0 1. AB + C gives 1, but the left circuit gives 0.', [O7[2]]: 'Try 0 1 0. B + AC gives 1, but the left circuit gives 0.' },
+      after: [[0.6, applyCard], [1.8, applyCard]],
+      why: 'BC + BC is BC, because anything OR itself is itself. That leaves AB + BC, with 3 gates. Both terms hold B, so take it outside a bracket. That gives B(A + C), and every row still ticks.' },
+    { kind: 'typed', name: 'Gates saved', pic: PIC.saved, ans: 'saved', answer: 3, decimals: 0, unit: 'gates', want: '3 gates', explore: true,
+      slips: [{ value: 2, hint: 'That is how many gates are left. Take them from 5.' }, { value: 4, hint: 'B(A + C) needs two gates, an OR and an AND.' }],
+      task: 'The left circuit has 5 gates. How many gates does B(A + C) save?',
+      hint: 'Count the right circuit\'s gates, then take them from 5.',
+      why: 'B(A + C) uses an OR and an AND, which is 2 gates. 5 − 2 = 3. Fewer gates usually means less delay, less power, lower cost and more reliability.' },
+    { kind: 'pick', name: 'A false match', pic: PIC.abac, explore: true,
+      task: 'Someone offers AB + BC + AC as a shorter form of the left circuit. Which row gives it away?',
+      read: 'Someone offers AB + BC + AC as a shorter form of the left circuit, AB + BC(B + C). Which row gives it away?',
+      opts: O9, want: '1 0 1', hint: 'Compare the two output columns row by row.',
+      hints: { '1 1 1': 'At 1 1 1 both outputs are 1. Try the rows where B is 0.', '0 1 1': 'At 0 1 1, BC is 1, so both outputs are 1.' },
+      after: [[0.4, setPat([1, 0, 1], ABC)]],
+      why: 'At 1 0 1, AC is 1, so this version gives 1. The left circuit gives 0, because B is 0. Seven matching rows are not enough. One row that differs means it does a different job.' },
+    { show: true, name: 'Moving the bubble', pic: PIC.nand, dur: 3.4,
+      script: [[0.5, setIn('A', 1)], [1.0, setIn('B', 1)], [1.6, moveTo(1)]],
+      text: 'Move a gate\'s bubble from its output back onto every input. The gate then changes shape. AND becomes OR, and OR becomes AND. So a NAND acts the same as an OR with both inputs inverted.',
+      read: 'A bubble moved from a gate\'s output back onto every input changes the gate\'s shape. AND becomes OR, and OR becomes AND. So a NAND acts the same as an OR with both inputs inverted.',
+      still: () => setStill() },
+    { kind: 'pick', name: 'NOR', pic: PIC.nor, explore: true,
+      task: 'Which expression is the same as (A + B)′, a NOR?',
+      opts: O11, want: 'A′B′', hint: 'The bar sits over a plus. Try the row 0 0.',
+      hints: { [O11[0]]: 'That is NAND\'s form. The bar was over a plus, so the plus becomes a times.', AB: 'Try 0 0. (A + B)′ gives 1, but AB gives 0.' },
+      after: [[0.8, moveTo(1)]],
+      why: 'A NOR gives 1 only when both inputs are 0. A′B′ gives 1 only when A′ and B′ are both 1, which is the same row. Break the bar and change the sign. So (A + B)′ = A′B′, and (AB)′ = A′ + B′.' },
+    { show: true, name: 'A breaker permit', pic: PIC.brk, dur: 3.8,
+      script: [[0.6, setIn('H', 0)], [1.4, setIn('D', 1)], [2.2, setIn('S', 1)], [3.0, setIn('S', 0)]],
+      text: 'Here is an example close permit for a generator breaker. Close if the bus is dead and the shore breaker is open. Also close if the set is in sync and the shore breaker is open. Written case by case, it is DH′ + SH′. Taking out H′ gives (D + S)H′.',
+      read: 'Here is an example close permit for a generator breaker. Close if the bus is dead and the shore breaker is open. Also close if the set is in sync and the shore breaker is open. Written case by case, it is DH′ + SH′. Taking out H′ gives (D + S)H′.',
+      still: () => setStill() },
+    { kind: 'typed', name: 'Contacts', pic: PIC.brkR, ans: 'cont', answer: 3, decimals: 0, unit: 'contacts', want: '3 contacts', explore: true,
+      after: [[0.5, setPat([0, 1, 0], DSH)]],
+      slips: [{ value: 4, hint: 'That is the long form. Taking out H′ leaves one normally closed shore contact.' }, { value: 2, hint: 'H′ is a contact too, a normally closed one.' }],
+      task: 'Draw (D + S)H′ as a rung. How many contacts does it need?',
+      read: 'The rung for DH′ + SH′ has 4 contacts. As a rung, how many contacts does (D + S)H′ need?',
+      hint: 'D and S share one branch pair. Then count the shore contacts.',
+      why: 'D and S go in parallel. One normally closed H contact goes in series with the pair. That is 3 contacts, one fewer than DH′ + SH′. All 8 rows still match.' },
+    { kind: 'pick', name: 'Two bubbles meet', pic: PIC.allor, explore: true,
+      task: 'What is (A′ + B′)′ in its simplest form?',
+      read: 'An OR gate has bubbles on both inputs and on its output. What is (A′ + B′)′ in its simplest form?',
+      opts: O14, want: 'AB', hint: 'Break the bar and change the sign.',
+      hints: { 'A + B': 'Try 1 0. A′ + B′ is 1, so its NOT is 0. A + B gives 1.', [O14[1]]: 'Break the bar and change the sign. Each letter then carries two NOTs.' },
+      after: [[0.8, moveTo(1)]],
+      why: 'By De Morgan, (A′ + B′)′ = A″B″. Two NOTs cancel, so A″ = A. The answer is AB, an AND. On the gate, the output bubble moves back onto the inputs. There it meets the bubbles already in place, and they cancel.' },
+  ];
+  const FINISH = 'Boolean algebra can rewrite a circuit into a shorter one. No rule changes any row of the truth table, so the shorter circuit does the same job with fewer gates. Plus is contacts in parallel, times is contacts in series, and a dash is a normally closed contact. Move a gate\'s bubble onto every input and the gate swaps AND for OR, or OR for AND. Next: designing a circuit from its truth table.';
+
+  // ================= state =================
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  let S = STEPS.map(blank);
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let W = world(STEPS[0]);
+  let held = false, finished = false, lastStep = -1, lastDone = false, sig = '', pushedM = 0;
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const quiet = () => REDUCE || testing();
+
+  // ================= text with amber key terms (built with K.el, never innerHTML) =================
+  function write(node, s) {
+    s = String(s || '');
+    if (node.__s === s) return;
+    node.__s = s;
+    node.textContent = '';
+    s.split(/\*([^*]+)\*/).forEach((seg, k) => {
+      if (!seg) return;
+      node.appendChild(k % 2 ? K.el('span', { class: 'term' }, seg) : document.createTextNode(seg));
+    });
+  }
+
+  // ================= controls =================
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const live = (i) => { const d = STEPS[i]; return !finished && !held && (d.show ? d.pic.kind !== 'p11' : !!d.explore && solved(S[i])); };
+  const toolOn = (key) => live(at()) && names(W.pic).indexOf(key) >= 0;
+  const deckLive = () => live(at()) && W.pic.kind === 'two' && !!W.pic.chain;
+  const rulesLive = () => live(at()) && W.pic.kind === 'card';
+  const bubLive = () => live(at()) && W.pic.kind === 'bub';
+  const deckShown = (i) => { const pic = STEPS[i].pic; return pic.chain ? (solved(S[i]) && pic.deckAfter ? pic.deckAfter : pic.deck) : 0; };
+  const moveC = K.control({ id: 'move', label: 'Bubble', min: 0, max: 1, step: 0.05, value: 0, snap: [0, 1], into: '#bubbox',
+    fmt: (v) => (v <= 0.02 ? 'On the output' : v >= 0.98 ? 'On the inputs' : 'Crossing the gate') });
+  function syncCtl() {
+    const m = W.pic.kind === 'bub' ? Math.round(mNow(W) * 20) / 20 : 0;
+    if (Math.abs(moveC.get() - m) > 1e-9) moveC.set(m, true);
+    pushedM = moveC.get();
+  }
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  // The typed answers: a field each; Check grades it, two misses show the working.
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onEnter: () => a.check(),
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; playAfter(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); a.input.value = String(d.answer); playAfter(i); }
+          else st.res = 'wrong';
+        } else { st.res = r.state; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res === 'wrong') st.tries += 1;
+    if (st.res === 'right') playAfter(i);
+  } });
+  // Why? opens only once Check has been pressed: after the answer, or after a missed pick.
+  const whyOK = (d, st) => solved(st) || (d.kind === 'pick' && st.tries > 0);
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || !whyOK(d, st)) return;
+    st.why = !st.why;
+  } });
+  // The switches, as buttons below the picture too.
+  const TOOL = {};
+  ['A', 'B', 'C', 'D', 'S', 'H'].forEach((key) => {
+    TOOL[key] = K.button({ label: 'Switch ' + key + ' to 1', secondary: true, into: '#tools', press: () => { if (!toolOn(key)) return; userAct(); W.inp[key] = W.inp[key] ? 0 : 1; kick(); } });
+  });
+  const resetBtn = K.button({ label: 'Back to five gates', secondary: true, into: '#deckbtns', press: () => {
+    if (!deckLive() || W.stage === 0) return;
+    userAct(); W.stage = 0; W.stT = W.t; kick();
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    held = false; anim.pause();
+    W = world(d); queueScript(W, d.script);
+    kick();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause();
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // The bench's rule cards (screens 6 to 8) and the nine rule cards of screen 4: pieces of the picture.
+  const press = (fn) => ({ click: fn, keydown: (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fn(); } } });
+  const DCARDS = DECK.map((c, k) => {
+    const mark = K.el('span', { class: 'k-label' });
+    const node = K.el('div', { class: 'rcard', role: 'button', tabindex: '0', on: press(() => tapCard(k)) }, K.el('b', null, c.n), K.el('span', null, c.r), mark);
+    el('deck').appendChild(node);
+    return { el: node, mark };
+  });
+  function tapCard(k) {
+    if (!deckLive() || k !== W.stage || k >= deckShown(at())) return;
+    userAct(); applyCard(W); K.refresh(); kick();
+  }
+  const RCARDS = RULES.map((r, k) => {
+    const node = K.el('div', { class: 'rcard', role: 'button', tabindex: '0', on: press(() => tapRule(k)) }, K.el('b', null, r.k));
+    el('rules').appendChild(node);
+    return node;
+  });
+  function tapRule(k) {
+    if (!rulesLive()) return;
+    userAct(); setCard(k)(W); K.refresh(); kick();
+  }
+
+  // ================= motion: one animation runs the clock, the lit row, the bench and the bubble =================
+  const anim = K.anim({ button: false, label: 'Two circuits, one table', step: (dt) => {
+    if (finished) return false;
+    const h = Math.min(dt, 0.1);
+    advance(W, h);
+    tween(W, h);
+    render(at());
+    return busy(W);
+  } });
+  function kick() {
+    if (quiet()) { drain(W); snapAll(W); return; }
+    if (busy(W) && !anim.playing()) anim.play();
+  }
+  // Dan's own move ends a demonstration where it stands.
+  function userAct() { held = false; W.Q = W.Q.filter((e) => !e.demo); }
+  function enterStep(i) {
+    const d = STEPS[i];
+    held = false; anim.pause();
+    enter('stepbox');
+    W = world(d);
+    if (d.show) queueScript(W, d.script);
+    else if (solved(S[i])) { W = world(d, true); queueScript(W, d.after); drain(W); snapAll(W); }
+  }
+  // A solved puzzle uncovers what was hidden and plays what happens.
+  function playAfter(i) {
+    const d = STEPS[i];
+    anim.pause();
+    W = world(d, true); queueScript(W, d.after);
+    kick();
+  }
+  // The finished picture a still shows (the read-through): the demonstration run to its end.
+  function setStill() {
+    const d = STEPS[at()];
+    anim.pause(); held = true;
+    W = world(d); queueScript(W, d.script); drain(W); snapAll(W);
+    K.refresh();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const b = el(id);
+    b.classList.remove('enter');
+    void b.offsetWidth;
+    b.classList.add('enter');
+  }
+
+  // ================= drawing helpers =================
+  const svg = el('scene'), art = el('art'), ui = el('ui'), grab = el('grab');
+  let G = art;
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const P2 = (a, b) => r1(a) + ' ' + r1(b);
+  function S_(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; G.appendChild(n); return n; }
+  const ln = (cls, x1, y1, x2, y2) => S_('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) });
+  const pl = (cls, pts) => S_('polyline', { class: cls, points: pts.map((q) => r1(q[0]) + ',' + r1(q[1])).join(' ') });
+  const tx = (x, y, s, cls, anchor) => S_('text', { class: cls || 'lb', x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s);
+  const dot = (cls, x, y, r) => S_('circle', { class: cls, cx: r1(x), cy: r1(y), r });
+  const wcls = (v) => 'gw' + (v === 1 ? ' lit' : v === 'hid' ? ' hid' : '');
+  const group = (ox, oy, alpha) => S_('g', alpha < 0.99 ? { transform: 'translate(' + ox + ' ' + oy + ')', opacity: r2(alpha) } : { transform: 'translate(' + ox + ' ' + oy + ')' });
+  const ease01 = (t0, dur) => K.ease(K.clamp((W.t - t0) / dur, 0, 1));
+  const benchAlpha = () => 0.25 + 0.75 * ease01(W.stT, SFADE);
+  const revA = (sol) => (sol ? ease01(W.revT, RFADE) : 1);
+  const gw = (g) => (g.t === 'BUF' ? 20 : 24);
+  const gh = (g) => (g.t === 'BUF' ? 20 : g.ins.length === 3 ? 34 : 24);
+  const pinsOf = (g) => (g.ins.length === 3 ? [g.cy - 11, g.cy, g.cy + 11] : g.ins.length === 2 ? [g.cy - 7, g.cy + 7] : [g.cy]);
+  const outX = (g) => g.x + gw(g) + (g.ob ? 9 : 0);
+  // Where an input pin meets the gate's back edge (curved on OR).
+  function backOf(t, x, cy, w, h) {
+    if (t !== 'OR') return () => x;
+    const top = cy - h / 2, c = 0.28 * w;
+    return (py) => { const u = K.clamp((py - top) / h, 0, 1); return x + 2 * u * (1 - u) * c; };
+  }
+  // A gate in its distinctive shape, back edge at x, centred on cy, with or without its output bubble.
+  function shape(t, x, cy, w, h, bub, alpha) {
+    const top = cy - h / 2, keep = G;
+    G = S_('g', alpha < 0.99 ? { opacity: r2(alpha) } : {});
+    if (t === 'AND') {
+      const r = h / 2;
+      S_('path', { class: 'gate', d: 'M' + P2(x, top) + 'H' + r1(x + w - r) + 'A' + r1(r) + ' ' + r1(r) + ' 0 0 1 ' + P2(x + w - r, top + h) + 'H' + r1(x) + 'Z' });
+    } else if (t === 'OR') {
+      const c = 0.28 * w;
+      S_('path', { class: 'gate', d: 'M' + P2(x, top) + 'Q' + P2(x + 0.6 * w, top) + ' ' + P2(x + w, cy) + 'Q' + P2(x + 0.6 * w, top + h) + ' ' + P2(x, top + h) + 'Q' + P2(x + c, cy) + ' ' + P2(x, top) + 'Z' });
+    } else S_('path', { class: 'gate', d: 'M' + P2(x, top) + 'L' + P2(x, top + h) + 'L' + P2(x + w, cy) + 'Z' });
+    if (bub) dot('bub', x + w + 4.5, cy, 4.5);
+    G = keep;
+  }
+  // The input switches, in one row at the top; each shows 1 or 0.
+  const SWX = { 1: [170], 2: [130, 210], 3: [90, 170, 250] };
+  function drawSwitches(ns, hitList, caps) {
+    const xs = SWX[ns.length];
+    ns.forEach((s, k) => {
+      const cx = xs[k], v = W.inp[s];
+      tx(cx - 21, 22, s, 'lb', 'end');
+      S_('rect', { class: v ? 'sw on' : 'sw', x: cx - 15, y: 6, width: 30, height: 22, rx: 6 });
+      tx(cx, 22, String(v), v ? 'one' : 'lb');
+      if (caps) tx(cx, 46, caps[k], 'mut');
+      hitList.push({ src: s, x: cx - 6, y: 17 });
+    });
+    return caps ? 52 : 32;
+  }
+  // The truth table: every pattern of inputs, a column per output, and the row that matches the switches lit.
+  function table(x0, y0, ns, cols) {
+    const n = ns.length, iw = 24, rows = 1 << n;
+    let cx = x0 + n * iw;
+    ns.forEach((s, j) => tx(x0 + iw * j + iw / 2, y0 + 13, s));
+    cols.forEach((c) => { c.x = cx; if (c.h) tx(cx + c.w / 2, y0 + 13, c.h); cx += c.w; });
+    const tw = cx - x0;
+    ln('grid', x0, y0 + 19, x0 + tw, y0 + 19);
+    S_('rect', { class: 'hl', x: x0, y: r1(y0 + 20 + K.clamp(W.hy, 0, rows - 1) * 17), width: tw, height: 17 });
+    pats(n).forEach((b, k) => {
+      const ry = y0 + 20 + k * 17;
+      b.forEach((v, j) => tx(x0 + iw * j + iw / 2, ry + 12.5, String(v)));
+      cols.forEach((c) => {
+        const v = c.v(k), mx = c.x + c.w / 2, my = ry + 8.5;
+        let node;
+        if (v === 'Y') node = S_('path', { class: 'tick', d: 'M' + P2(mx - 5, my) + 'l3.5 4l7 -9' });
+        else if (v === 'N') node = S_('path', { class: 'cross', d: 'M' + P2(mx - 4.5, my - 4.5) + 'l9 9m0 -9l-9 9' });
+        else node = tx(mx, ry + 12.5, String(v), v === 1 ? 'one' : 'lb');
+        if (c.rev != null && v !== '?' && c.rev < 0.99) node.setAttribute('opacity', r2(0.2 + 0.8 * c.rev));
+      });
+    });
+    const bottom = y0 + 20 + rows * 17;
+    ln('grid', x0 + n * iw, y0 + 2, x0 + n * iw, bottom);
+    return bottom;
+  }
+  // A rung: rails either side, contacts in series and parallel, and a lamp. Bold where current flows.
+  const wcl = (lit, hide) => (hide ? 'gw hid' : lit ? 'gw lit' : 'gw');
+  function drawSeq(seq, x, y, v, lit, o) {
+    seq.forEach((e) => {
+      if (e.par) {
+        const w = eW(e), nb = e.par.length;
+        ln(wcl(lit, o.hide), x, y, x + 5, y); ln(wcl(lit, o.hide), x + w - 5, y, x + w, y);
+        ln(wcl(lit, o.hide), x + 5, y, x + 5, y + 28 * (nb - 1)); ln(wcl(lit, o.hide), x + w - 5, y, x + w - 5, y + 28 * (nb - 1));
+        e.par.forEach((br, k) => {
+          const by = y + 28 * k, bl = lit && sOn(br, v) === 1;
+          ln(wcl(bl, o.hide), x + 5, by, x + 10, by);
+          const ex = drawSeq(br, x + 10, by, v, bl, Object.assign({}, o, { below: k > 0 }));
+          ln(wcl(bl, o.hide), ex, by, x + w - 5, by);
+        });
+        x += w;
+        return;
+      }
+      const shut = eOn(e, v) === 1;
+      ln(wcl(lit, o.hide), x, y, x + 10, y); ln(wcl(lit, o.hide), x + 20, y, x + 30, y);
+      ln('bar', x + 10, y - 8, x + 10, y + 8); ln('bar', x + 20, y - 8, x + 20, y + 8);
+      if (shut) ln(lit && !o.hide ? 'gw lit' : 'gw', x + 10, y, x + 20, y);
+      if (e.nc) ln('slash', x + 6, y + 9, x + 24, y - 9);
+      tx(x + 15, o.below ? y + 24 : y - 13, e.fix != null ? String(e.fix) : e.c + (e.neg ? '′' : ''));
+      x += 30;
+    });
+    return x;
+  }
+  function drawRung(x0, x1, y, seq, v, o) {
+    o = o || {};
+    const on = sOn(seq, v), hide = !!o.hide, yb = y + (nBr(seq) > 1 ? 28 : 0), lx = x1 - 18;
+    ln('rail', x0, y - 10, x0, yb + 10); ln('rail', x1, y - 10, x1, yb + 10);
+    ln(wcl(on, hide), x0, y, x0 + 8, y);
+    const ex = drawSeq(seq, x0 + 8, y, v, on, { hide });
+    ln(wcl(on, hide), ex, y, lx - 8, y);
+    if (o.lamp) tx(lx, y - 16, o.lamp);
+    dot('lamp', lx, y, 8);
+    if (!hide && on) { const g = dot('glow', lx, y, 8); if (o.rev != null && o.rev < 0.99) g.setAttribute('opacity', r2(o.rev)); }
+    ln('lampx', lx - 5.6, y - 5.6, lx + 5.6, y + 5.6); ln('lampx', lx - 5.6, y + 5.6, lx + 5.6, y - 5.6);
+    if (o.val) tx(lx, y + 24, hide ? '?' : String(on), hide ? 'lb' : 'tg');
+    ln(wcl(on, hide), lx + 8, y, x1, y);
+    return yb;
+  }
+
+  // ================= the pictures =================
+  // One circuit as gates: input rails on the left, each wire bold where it carries a 1.
+  function gatePanel(ox, oy, c, ns, hide, alpha, title) {
+    const keep = G;
+    G = group(ox, oy, alpha);
+    tx(0, -44, title, 'nm', 'start');
+    tx(0, -26, c.e, 'ex', 'start');
+    const val = evalC(c, W.inp), hv = (v) => (hide ? 'hid' : v);
+    ns.forEach((s, k) => { tx(RX[k], -6, s); ln(wcls(W.inp[s]), RX[k], 0, RX[k], 100); });
+    const fan = {};
+    c.g.forEach((g) => {
+      const pins = pinsOf(g), back = backOf(g.t, g.x, g.cy, gw(g), gh(g));
+      g.ins.forEach((s, k) => {
+        const py = pins[k], j = ns.indexOf(s);
+        if (j >= 0) {
+          ln(wcls(W.inp[s]), RX[j], py, back(py), py);
+          dot('jn' + (W.inp[s] ? ' lit' : ''), RX[j], py, 2.6);
+        } else {
+          const src = c.by[s], jx = g.x - 9;
+          pl(wcls(hv(val[s])), [[outX(src), src.cy], [jx, src.cy], [jx, py], [back(py), py]]);
+          (fan[s] = fan[s] || []).push([jx, py]);
+        }
+      });
+    });
+    Object.keys(fan).forEach((s) => {
+      const list = fan[s], sy = c.by[s].cy;
+      if (list.length < 2) return;
+      const far = Math.max.apply(null, list.map((q) => Math.abs(q[1] - sy)));
+      list.forEach((q) => { if (Math.abs(q[1] - sy) < far - 0.5) dot('jn' + (!hide && val[s] ? ' lit' : ''), q[0], q[1], 2.6); });
+    });
+    c.g.forEach((g) => shape(g.t, g.x, g.cy, gw(g), gh(g), g.ob, 1));
+    const last = c.by[c.out], ov = hv(val[c.out]);
+    ln(wcls(ov), outX(last), last.cy, 152, last.cy);
+    tx(156, last.cy + 4.5, hide ? '?' : String(ov), !hide && ov ? 'one' : 'lb', 'start');
+    G = keep;
+  }
+  // One circuit as a rung, with its contact count.
+  function rungPanel(ox, oy, title, e, seq, alpha) {
+    const keep = G;
+    G = group(ox, oy, alpha);
+    tx(0, -44, title + ': ' + nCont(seq) + ' contacts', 'nm', 'start');
+    tx(0, -26, e, 'ex', 'start');
+    drawRung(4, 160, 16, seq, W.inp, { lamp: 'Close' });
+    G = keep;
+  }
+  function coverPanel(ox, oy, title, e, h) {
+    const keep = G;
+    G = group(ox, oy, 1);
+    tx(0, -44, title, 'nm', 'start');
+    if (e) tx(0, -26, e, 'ex', 'start');
+    S_('rect', { class: 'cover', x: 10, y: 4, width: 140, height: h, rx: 8 });
+    tx(80, 4 + h / 2 + 6, '?', 'nm');
+    G = keep;
+  }
+  const hides = (pic, sol) => { const h = sol ? '' : pic.hide || ''; return { L: h === 'out', R: h === 'out' || h === 'bench', T: !!h }; };
+  // Two circuits fed by the same switches, and one table for both.
+  function drawTwo(sol, hitList) {
+    const pic = W.pic, ns = names(pic), H = hides(pic, sol), L = CIRC[pic.L], R = benchC(W), rv = pic.hide ? revA(sol) : null;
+    const oy = drawSwitches(ns, hitList, pic.ins === 'DSH' ? ['bus dead', 'in sync', 'shore closed'] : null) + 62;
+    let y;
+    if (pic.rungs) {
+      rungPanel(2, oy, 'Left', L.e, RUNG.dh, 1);
+      if (H.R) coverPanel(172, oy, 'Right: ? contacts', R.e, 64);
+      else rungPanel(172, oy, 'Right', R.e, RUNG.dsh, rv == null ? 1 : 0.25 + 0.75 * rv);
+      y = oy + 76;
+    } else {
+      gatePanel(2, oy, L, ns, H.L, 1, 'Left: ' + L.n + ' gates');
+      gatePanel(172, oy, R, ns, H.R, benchAlpha(), 'Right: ' + R.n + ' gates');
+      if (pic.saved && sol) tx(212, oy + 92, (L.n - R.n) + ' fewer gates', 'tg', 'start');
+      y = oy + 104;
+    }
+    if (pic.rungL) {
+      tx(2, y + 10, 'As a rung', 'mut', 'start');
+      drawRung(6, 164, y + 40, RUNG.dh, W.inp, { lamp: 'Close' });
+      y += 96;
+    }
+    const cl = colC(L, ns), cr = colC(R, ns), ok = cl.map((x, k) => x === cr[k]), diff = ok.filter((x) => !x).length;
+    const bottom = table(50, y + 4, ns, [
+      { h: 'Left', w: 58, v: (k) => (H.L ? '?' : cl[k]), rev: pic.hide === 'out' ? rv : null },
+      { h: 'Right', w: 58, v: (k) => (H.R ? '?' : cr[k]), rev: pic.hide === 'out' || pic.hide === 'bench' ? rv : null },
+      { h: 'Match', w: 52, v: (k) => (H.T ? '?' : ok[k] ? 'Y' : 'N'), rev: rv },
+    ]);
+    if (H.T) return bottom + 10;
+    tx(170, bottom + 20, diff ? diff + (diff === 1 ? ' row differs' : ' rows differ') : 'Every row ticks', diff ? 'wn' : 'mut');
+    return bottom + 30;
+  }
+  // One two-input gate, its bubble where m puts it: 0 on the output, 1 back on the inputs.
+  function bubPanel(ox, oy, key, m, hide, alpha, side) {
+    const B = BF[key], f0 = B.f[0], f1 = B.f[1], x = 50, w = 36, h = 36, cy = 36, pins = [27, 45];
+    const start = m <= 0.02, done = m >= 0.98, fi = m >= 0.5 ? 1 : 0, F = B.f[fi], keep = G;
+    G = group(ox, oy, alpha);
+    tx(0, -44, side + ': ' + B.nm[done ? 1 : 0], 'nm', 'start');
+    tx(0, -26, B.e[done ? 1 : 0], 'ex', 'start');
+    const back = backOf(F.t, x, cy, w, h), a = W.inp.A, b = W.inp.B, out = bOut(F, a, b), ov = hide ? 'hid' : out;
+    const inB = start ? f0.inv : done ? f1.inv : f0.inv;
+    const fade = !start && !done && f0.inv ? K.clamp((1 - m) / 0.15, 0, 1) : 1;
+    AB.forEach((s, k) => {
+      const py = pins[k], bx = back(py), v = W.inp[s];
+      tx(RX[k], -6, s);
+      ln(wcls(v), RX[k], 0, RX[k], 62);
+      ln(wcls(v), RX[k], py, inB ? bx - 9 : bx, py);
+      dot('jn' + (v ? ' lit' : ''), RX[k], py, 2.6);
+    });
+    shape(F.t, x, cy, w, h, 0, 0.3 + 0.7 * K.clamp(Math.abs(m - 0.5) * 5, 0, 1));
+    if (inB) pins.forEach((py) => { const c = dot('bub', back(py) - 4.5, py, 4.5); if (fade < 0.99) c.setAttribute('opacity', r2(fade)); });
+    const obOn = start ? f0.ob : done ? f1.ob : 0;
+    if (obOn) dot('bub', x + w + 4.5, cy, 4.5);
+    if (!start && !done) pins.forEach((py) => {
+      const c = dot('bub mv', K.lerp(x + w + 4.5, back(py) - 4.5, m), K.lerp(cy, py, m), 4.5);
+      if (fade < 0.99) c.setAttribute('opacity', r2(fade));
+    });
+    ln(wcls(ov), x + w + (obOn ? 9 : 0), cy, 128, cy);
+    tx(132, cy + 4.5, hide ? '?' : String(out), !hide && out ? 'one' : 'lb', 'start');
+    G = keep;
+  }
+  function drawBub(sol, hitList) {
+    const pic = W.pic, hide = !!pic.hide && !sol, empty = !!pic.empty && !sol, m = mNow(W), rv = pic.hide ? revA(sol) : null;
+    const oy = drawSwitches(AB, hitList) + 62;
+    W.oy = oy;
+    bubPanel(2, oy, pic.L, 0, hide, 1, 'Left');
+    if (empty) coverPanel(172, oy, 'Right', '', 56);
+    else bubPanel(172, oy, pic.R, m, hide, benchAlpha(), 'Right');
+    const FR = BF[pic.R].f[m >= 0.5 ? 1 : 0], FL = BF[pic.L].f[0];
+    const cl = pats(2).map((q) => bOut(FL, q[0], q[1])), cr = pats(2).map((q) => bOut(FR, q[0], q[1]));
+    const bottom = table(62, oy + 74, AB, [
+      { h: 'Left', w: 58, v: (k) => (hide ? '?' : cl[k]), rev: rv },
+      { h: 'Right', w: 58, v: (k) => (hide || empty ? '?' : cr[k]), rev: rv },
+      { h: 'Match', w: 52, v: (k) => (hide || empty ? '?' : cl[k] === cr[k] ? 'Y' : 'N'), rev: rv },
+    ]);
+    if (hide || empty) return bottom + 10;
+    tx(170, bottom + 20, 'Every row ticks', 'mut');
+    return bottom + 30;
+  }
+  // Screen 2: an OR, an AND and a NOT, each with its rung under it.
+  function drawRungs3(hitList) {
+    const gy = drawSwitches(AB, hitList) + 46, ry = gy + 56;
+    const cols = [{ t: 'OR', nm: 'OR', ins: AB, s: RUNG.or, e: 'A + B' }, { t: 'AND', nm: 'AND', ins: AB, s: RUNG.and, e: 'AB' }, { t: 'BUF', nm: 'NOT', ins: ['A'], s: RUNG.not, e: 'A′', ob: 1 }];
+    cols.forEach((c, k) => {
+      const cx = 62 + 110 * k, one = c.ins.length === 1, w = one ? 24 : 34, h = one ? 24 : 30, x = cx - (one ? 14 : 17);
+      const pins = one ? [gy] : [gy - 9, gy + 9], back = backOf(c.t, x, gy, w, h);
+      tx(cx, gy - 22, c.nm);
+      c.ins.forEach((s, j) => { tx(cx - 44, pins[j] + 4.5, s, 'lb', 'end'); ln(wcls(W.inp[s]), cx - 40, pins[j], back(pins[j]), pins[j]); });
+      shape(c.t, x, gy, w, h, c.ob, 1);
+      let o = gv(c.t, c.ins.map((s) => W.inp[s]));
+      if (c.ob) o = 1 - o;
+      ln(wcls(o), x + w + (c.ob ? 9 : 0), gy, cx + 40, gy);
+      tx(cx + 32, gy - 7, String(o), o ? 'one' : 'lb');
+      drawRung(cx - 50, cx + 50, ry, c.s, W.inp, {});
+      tx(cx, ry + 72, c.e, 'ex');
+    });
+    return ry + 84;
+  }
+  // Screen 3: two shut contacts in parallel, each marked 1, feeding a lamp.
+  function drawP11(sol) {
+    drawRung(60, 280, 50, RUNG.p11, {}, { lamp: 'Lamp', hide: !sol, val: true, rev: revA(sol) });
+    tx(170, 136, sol ? '1 + 1 = 1' : '1 + 1 = ?', 'big');
+    return 150;
+  }
+  // Screen 4: one rule card as contacts, with its two-row table.
+  function drawCard(hitList) {
+    const top = drawSwitches(['A'], hitList), r = RULES[W.card], al = benchAlpha(), keep = G;
+    G = S_('g', al < 0.99 ? { opacity: r2(al) } : {});
+    tx(10, top + 26, r.k, 'big', 'start');
+    drawRung(10, 190, top + 68, r.s, { A: W.inp.A }, { lamp: 'Lamp' });
+    const lc = [0, 1].map((a) => sOn(r.s, { A: a })), rc = [0, 1].map(r.rv);
+    const bottom = table(204, top + 8, ['A'], [{ h: r.l, w: 50, v: (k) => lc[k] }, { h: r.r, w: 30, v: (k) => rc[k] }, { h: '', w: 26, v: (k) => (lc[k] === rc[k] ? 'Y' : 'N') }]);
+    G = keep;
+    return Math.max(top + 68 + 28 + 34, bottom + 12);
+  }
+  // Screen 5: contact A in parallel with A and B in series, beside its four-row table.
+  function drawAab(sol, hitList) {
+    const top = drawSwitches(AB, hitList), hide = !!W.pic.hide && !sol, rv = revA(sol);
+    drawRung(8, 196, top + 46, RUNG.aab, W.inp, { lamp: 'Lamp', hide, val: true, rev: rv });
+    const col = pats(2).map((b) => sOn(RUNG.aab, vOf(AB, b)));
+    const bottom = table(210, top + 12, AB, [{ h: 'A + AB', w: 66, v: (k) => (hide ? '?' : col[k]), rev: rv }]);
+    return Math.max(top + 46 + 28 + 36, bottom + 14);
+  }
+
+  // ================= what is on screen, in words =================
+  const an = (g) => (/^[AEIOU]/.test(g) ? 'an ' : 'a ') + g;
+  function sayTwo() {
+    const pic = W.pic, v = W.inp, L = CIRC[pic.L], R = benchC(W), ns = names(pic), l = outC(L, v), r = outC(R, v);
+    const ok = colC(L, ns).join('') === colC(R, ns).join('');
+    let s;
+    if (pic.ins === 'DSH') {
+      s = (v.D ? 'The bus is dead' : 'The bus is live') + (v.S ? ' and the set is in sync. ' : ' and the set is not in sync. ');
+      s += v.H ? 'The shore breaker is closed, so both circuits give 0 and the breaker may not close.'
+        : v.D || v.S ? 'The shore breaker is open, so both circuits give 1 and the breaker may close.' : 'The shore breaker is open, but nothing else allows a close, so both circuits give 0.';
+    } else s = 'With A at ' + v.A + ', B at ' + v.B + ' and C at ' + v.C + ', the left gives ' + l + ' and the right gives ' + r + '.';
+    return s + (ok ? ' Every row ticks, with ' + L.n + ' gates on the left and ' + R.n + ' on the right.' : '');
+  }
+  function sayRungs3() {
+    const a = W.inp.A, b = W.inp.B;
+    return 'A is ' + a + ' and B is ' + b + '. ' + (a || b ? 'The parallel rung conducts, so A + B = 1. ' : 'Both parallel contacts are open, so A + B = 0. ') +
+      (a && b ? 'Both series contacts are shut, so AB = 1. ' : 'The series rung is broken, so AB = 0. ') +
+      (a ? 'The normally closed contact opens, so A′ = 0.' : 'The normally closed contact stays shut, so A′ = 1.');
+  }
+  function sayCard() {
+    const r = RULES[W.card], a = W.inp.A, on = sOn(r.s, { A: a }), nc = r.s.some((e) => (e.par ? e.par.some((q) => q.some((c) => c.nc)) : e.nc && !e.neg));
+    let s = 'A is ' + a + '. ';
+    if (nc) s += a ? 'Contact A is shut and its normally closed partner is open. ' : 'Contact A is open and its normally closed partner is shut. ';
+    s += (on ? 'Current gets through, so ' : 'No path gets through, so ') + r.l + ' = ' + on + '. ';
+    return s + (/^[01]$/.test(r.r) ? 'It is ' + r.r + ' on both rows, whatever A does.' : 'On both rows it is the same as A.');
+  }
+  function sayBub() {
+    const pic = W.pic, B = BF[pic.R], m = mNow(W), a = W.inp.A, b = W.inp.B, l = bOut(BF[pic.L].f[0], a, b);
+    let s = 'A is ' + a + ' and B is ' + b + ', so both gates give ' + l + '. ';
+    if (m <= 0.02) return s + 'The bubble sits on the right-hand gate\'s output. All 4 rows tick.';
+    if (m >= 0.98) return s + (pic.R === 'allor' ? 'The bubbles met and cancelled, so the right-hand gate is a plain AND. All 4 rows still tick.' : 'The bubbles sit on both inputs, so the right-hand gate is ' + an(B.nm[1]) + '. All 4 rows still tick.');
+    return s + 'The bubble is crossing the gate, and the outputs have not changed.';
+  }
+  function sayNow() {
+    const k = W.pic.kind;
+    return k === 'two' ? sayTwo() : k === 'rungs3' ? sayRungs3() : k === 'card' ? sayCard() : k === 'bub' ? sayBub() : '';
+  }
+  function ariaNow(sol) {
+    const pic = W.pic, v = W.inp, k = pic.kind;
+    if (k === 'p11') return 'Two shut contacts in parallel, each marked 1, feed a lamp. ' + (sol ? 'The lamp is lit, so 1 + 1 = 1.' : 'The lamp is marked ?.');
+    if (k === 'rungs3') return 'Switches A at ' + v.A + ' and B at ' + v.B + ' feed an OR, an AND and a NOT gate. Under each is its rung: A and B in parallel, A and B in series, and a normally closed contact on A, written A + B, AB and A′.';
+    if (k === 'card') { const r = RULES[W.card]; return 'The rule card ' + r.k + ', drawn as contacts feeding a lamp, with A at ' + v.A + '. The lamp is ' + (sOn(r.s, v) ? 'lit' : 'dark') + '. Its two-row table shows ' + r.l + ' and ' + r.r + ' agree for A at 0 and at 1.'; }
+    if (k === 'aab') {
+      const hide = pic.hide && !sol;
+      return 'Contact A in parallel with a branch of A and B in series, feeding a lamp. A is ' + v.A + ' and B is ' + v.B + '. ' +
+        (hide ? 'The lamp and the table\'s A + AB column are marked ?.' : 'The lamp is ' + (sOn(RUNG.aab, v) ? 'lit' : 'dark') + '. The table gives A + AB as 0, 0, 1 and 1.');
+    }
+    if (k === 'bub') {
+      const B = BF[pic.R], m = mNow(W), hide = pic.hide && !sol, empty = pic.empty && !sol, l = bOut(BF[pic.L].f[0], v.A, v.B);
+      return 'Left: ' + BF[pic.L].say + ', ' + BF[pic.L].e[0] + '. ' + (empty ? 'The right is empty, marked ?.' : 'Right: the same gate' +
+        (m >= 0.98 ? ' with its bubble moved back onto the inputs, now ' + an(B.nm[1]) + ', ' + B.e[1] : m <= 0.02 ? ', ' + B.e[0] : ' with its bubble crossing the gate') + '.') +
+        ' A is ' + v.A + ' and B is ' + v.B + '. ' + (hide ? 'Both outputs are marked ?.' : 'Both give ' + l + '.') + ' A truth table lists all 4 rows' + (hide ? ', its outputs marked ?.' : ', every row ticked.');
+    }
+    const ns = names(pic), H = hides(pic, sol), L = CIRC[pic.L], R = benchC(W), l = outC(L, v), r = outC(R, v);
+    const diff = colC(L, ns).filter((x, j) => x !== colC(R, ns)[j]).length;
+    let s = 'Switches ' + ns.map((x) => x + ' at ' + v[x]).join(', ') + ' feed two circuits. Left: ' + L.e + (pic.rungs ? ', a rung of ' + nCont(RUNG.dh) + ' contacts' : ', ' + L.n + ' gates') +
+      '. Right: ' + R.e + (pic.rungs ? (H.R ? ', its rung hidden' : ', a rung of ' + nCont(RUNG.dsh) + ' contacts') : ', ' + R.n + ' gates') + '. ';
+    if (pic.rungL) s += 'Under the left circuit, the same logic as a rung of two branches, each with its own normally closed shore contact. ';
+    s += H.L ? 'Both outputs are marked ?.' : H.R ? 'The left gives ' + l + ' and the right output is marked ?.' : 'The left gives ' + l + ' and the right gives ' + r + '.';
+    return s + ' The truth table lists all 8 rows' + (H.T ? ', its ticks marked ?.' : diff ? ', with ' + diff + ' row crossed.' : ', every row ticked.');
+  }
+
+  // ================= tap targets on the drawing, and the bubble you can drag =================
+  function tapIn(ev, src) {
+    ev.preventDefault();
+    if (!toolOn(src)) return;
+    userAct(); W.inp[src] = W.inp[src] ? 0 : 1;
+    K.refresh(); kick();
+  }
+  function hits(i, list) {
+    const keep = list.filter((h) => toolOn(h.src));
+    const key = [i, keep.map((h) => h.src + ':' + h.x + ',' + h.y).join(';')].join('|');
+    if (key === sig) return;
+    sig = key;
+    ui.textContent = '';
+    keep.forEach((h) => {
+      const n = K.svg('rect', { class: 'hit', x: r1(h.x - 22), y: r1(h.y - 15), width: 44, height: 30 });
+      n.addEventListener('click', (ev) => tapIn(ev, h.src));
+      ui.appendChild(n);
+    });
+  }
+  let dragging = false;
+  function grabAt(ev) {
+    const m = svg.getScreenCTM();
+    if (!m) return null;
+    const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
+    return Math.round(K.clamp((262.5 - q.x) / 45, 0, 1) * 20) / 20;
+  }
+  grab.addEventListener('pointerdown', (ev) => {
+    if (!bubLive()) return;
+    ev.preventDefault(); dragging = true;
+    try { grab.setPointerCapture(ev.pointerId); } catch (e) { /* not every browser */ }
+    const v = grabAt(ev); if (v != null) moveC.set(v);
+  });
+  grab.addEventListener('pointermove', (ev) => { if (!dragging) return; const v = grabAt(ev); if (v != null) moveC.set(v); });
+  ['pointerup', 'pointercancel'].forEach((t) => grab.addEventListener(t, () => { dragging = false; }));
+  function dragPos() {
+    const on = bubLive();
+    grab.setAttribute('display', on ? 'inline' : 'none');
+    svg.classList.toggle('grabbing', on);
+    if (on) grab.setAttribute('y', r1(W.oy + 6));
+  }
+
+  // ================= one paint =================
+  function paint(i) {
+    const sol = solved(S[i]), hitList = [], k = W.pic.kind;
+    art.textContent = ''; G = art;
+    const h = k === 'two' ? drawTwo(sol, hitList) : k === 'bub' ? drawBub(sol, hitList) : k === 'rungs3' ? drawRungs3(hitList)
+      : k === 'card' ? drawCard(hitList) : k === 'aab' ? drawAab(sol, hitList) : drawP11(sol);
+    G = art;
+    svg.setAttribute('viewBox', '0 0 340 ' + Math.round(h));
+    svg.setAttribute('aria-label', ariaNow(sol));
+    hits(i, hitList);
+    dragPos();
+  }
+
+  // ================= the page around the picture =================
+  write(el('finish'), FINISH);
+  const setL = (b, t) => { if (b.el.textContent !== t) b.setLabel(t); };
+  function layoutCards(i) {
+    const pic = W.pic, showRules = pic.kind === 'card' && !finished, lr = rulesLive();
+    el('rules').hidden = !showRules;
+    RCARDS.forEach((c, k) => {
+      c.classList.toggle('on', k === W.card); c.classList.toggle('tap', lr);
+      c.setAttribute('aria-pressed', k === W.card ? 'true' : 'false');
+      c.setAttribute('aria-disabled', lr ? 'false' : 'true');
+    });
+    const n = finished ? 0 : deckShown(i), ld = deckLive();
+    el('deck').hidden = !n;
+    DCARDS.forEach((c, k) => {
+      c.el.hidden = k >= n;
+      c.el.classList.toggle('used', k < W.stage);
+      c.el.classList.toggle('next', ld && k === W.stage && k < n);
+      c.el.setAttribute('aria-disabled', ld && k === W.stage && k < n ? 'false' : 'true');
+      const t = k < W.stage ? 'Used' : '';
+      if (c.mark.textContent !== t) c.mark.textContent = t;
+      c.mark.hidden = !t;
+    });
+    resetBtn.el.hidden = !(ld && W.stage > 0);
+    el('deckbtns').hidden = resetBtn.el.hidden;
+  }
+  function layout(i) {
+    const d = STEPS[i], st = S[i], sol = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Screen ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    layoutCards(i);
+    el('bubbox').hidden = !bubLive();
+    let any = false;
+    Object.keys(TOOL).forEach((k) => {
+      const on = toolOn(k);
+      TOOL[k].el.hidden = !on; any = any || on;
+      if (on) setL(TOOL[k], 'Switch ' + k + ' to ' + (W.inp[k] ? '0' : '1'));
+    });
+    el('tools').hidden = !any;
+    replayBtn.el.hidden = !d.show || held || finished || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const tip = el('tip'), tipText = any ? 'You can also tap a switch in the drawing.' : '';
+    tip.textContent = tipText; tip.hidden = !tipText;
+    const say = el('say'), sayText = d.show && !held && !finished ? sayNow() : '';
+    say.textContent = sayText; say.hidden = !sayText;
+    // The puzzle.
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      setL(b, opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    el('answers').hidden = d.kind !== 'typed';
+    Object.keys(ANS).forEach((key) => { el('ans-' + key).hidden = d.ans !== key; });
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sol;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    let said = '';
+    if (!d.show) {
+      if (st.res === 'right') said = 'That\'s it.';
+      else if (st.res === 'shown') said = 'Here is the working.';
+      else if (st.res === 'wrong') said = d.kind === 'typed' ? st.hint : (d.hints && d.hints[st.pick]) || d.hint;
+      else if (st.res === 'empty' && d.kind === 'pick') said = 'Pick one of the answers first.';
+    }
+    write(fb, said);
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    setL(whyBtn, st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !whyOK(d, st);
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sol);
+    setL(nextBtn, i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  }
+  function render(i) { syncCtl(); layout(i); paint(i); }
+
+  K.update((p) => {
+    const i = at();
+    if (i !== lastStep) { lastStep = i; enterStep(i); }
+    if (p.move !== pushedM) { pushedM = p.move; if (bubLive()) { userAct(); setM(W, p.move); } }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    if (quiet()) { drain(W); snapAll(W); }
+    render(i);
+    kick();
+  });
+
+  // ================= known answers, worked out by hand =================
+  const endOf = (i, after) => { const d = STEPS[i], w = world(d, after); queueScript(w, after ? d.after : d.script); drain(w); snapAll(w); return w; };
+  function settleTime(i) {
+    const d = STEPS[i], w = world(d);
+    queueScript(w, d.script);
+    let n = 0;
+    while (busy(w) && n++ < 1200) { advance(w, 1 / 60); tween(w, 1 / 60); }
+    return w.t;
+  }
+  const N = (name) => STEPS.findIndex((d) => d.name === name);
+  const col = (key, ns) => colC(CIRC[key], ns || ABC).join('');
+
+  K.check('Boolean addition is the OR function and parallel contacts: for every pattern of A and B, the parallel rung conducts exactly when OR gives 1', () =>
+    pats(2).every((b) => sOn(RUNG.or, vOf(AB, b)) === gv('OR', b)));
+  K.check('Boolean multiplication is the AND function and series contacts: the series rung conducts exactly when AND gives 1', () =>
+    pats(2).every((b) => sOn(RUNG.and, vOf(AB, b)) === gv('AND', b)));
+  K.check('NOT is a normally closed contact in place of a normally open one: its rung conducts only when A is 0', () =>
+    sOn(RUNG.not, { A: 0 }) === 1 && sOn(RUNG.not, { A: 1 }) === 0);
+  K.check('A Boolean quantity added to itself is the same quantity: 0 + 0 = 0 and 1 + 1 = 1', () =>
+    gv('OR', [0, 0]) === 0 && gv('OR', [1, 1]) === 1 && sOn(RUNG.p11, {}) === 1, { source: SRC2 });
+  K.check('B(A + C) is much simpler than AB + BC(B + C), yet performs the same function: all 8 rows match, with 2 gates against 5', () =>
+    col('bac') === col('long') && pats(3).length === 8 && CIRC.bac.n === 2 && CIRC.long.n === 5);
+  K.check('An OR gate with all inputs inverted behaves the same as a NAND gate, and an AND gate with all inputs inverted the same as a NOR gate', () =>
+    pats(2).every((b) => bOut(BF.nand.f[1], b[0], b[1]) === 1 - gv('AND', b) && bOut(BF.nor.f[1], b[0], b[1]) === 1 - gv('OR', b)), { source: SRC7 });
+  K.check('Each rule card keeps every row: the bench reads 00010011 at every stage, with 5, 4, 4, 3 and 2 gates, and B(A + C) gives 1 on 3 rows', () =>
+    CHAIN.every((k) => col(k) === '00010011') && CHAIN.map((k) => CIRC[k].n).join() === '5,4,4,3,2' && col('bac').split('').filter((c) => c === '1').length === 3);
+  K.check('AB + BC + AC differs from the left circuit on one row only, 1 0 1. AB + C differs at 0 0 1 and B + AC at 0 1 0', () => {
+    const left = col('long'), x = col('abac'), d = [];
+    for (let k = 0; k < 8; k++) if (left[k] !== x[k]) d.push(k);
+    const abc = pats(3).map((b) => (b[0] & b[1]) | b[2]), bac2 = pats(3).map((b) => b[1] | (b[0] & b[2]));
+    return d.length === 1 && d[0] === patIdx([1, 0, 1]) && abc[1] === 1 && left[1] === '0' && bac2[2] === 1 && left[2] === '0';
+  });
+  K.check('Moving a bubble keeps every row: NAND, NOR and (A′ + B′)′ give the same 4 outputs before and after, and (A′ + B′)′ is AB', () =>
+    ['nand', 'nor', 'allor'].every((k) => pats(2).every((b) => bOut(BF[k].f[0], b[0], b[1]) === bOut(BF[k].f[1], b[0], b[1]))) &&
+      pats(2).every((b) => bOut(BF.allor.f[0], b[0], b[1]) === gv('AND', b) && bOut(BF.nor.f[1], b[0], b[1]) === ((1 - b[0]) & (1 - b[1]))));
+  K.check('The breaker example: DH′ + SH′ and (D + S)H′ match on all 8 rows and allow a close on 3, with 4 and 3 gates and 4 and 3 contacts', () => {
+    const a = col('dh', DSH), b = col('dsh', DSH), ra = pats(3).map((q) => sOn(RUNG.dh, vOf(DSH, q))).join(''), rb = pats(3).map((q) => sOn(RUNG.dsh, vOf(DSH, q))).join('');
+    return a === b && a === '00101010' && ra === a && rb === a && CIRC.dh.n === 4 && CIRC.dsh.n === 3 && nCont(RUNG.dh) === 4 && nCont(RUNG.dsh) === 3;
+  });
+  K.check('Every rule card\'s two-row table agrees: its contacts give the same as its right-hand side for A at 0 and at 1', () =>
+    RULES.length === 9 && RULES.every((r) => [0, 1].every((a) => sOn(r.s, { A: a }) === r.rv(a))));
+  K.check('The typed answers: 1 + 1 = 1 (slips 2 and 10), A + AB gives 1 on 2 rows (slips 3 for A + B and 1 for AB), B(A + C) saves 3 gates (slips 2 and 4), and (D + S)H′ needs 3 contacts (slips 4 and 2)', () => {
+    const t3 = STEPS[N('1 + 1')], t5 = STEPS[N('A + AB')], t8 = STEPS[N('Gates saved')], t13 = STEPS[N('Contacts')];
+    const aab = pats(2).map((b) => sOn(RUNG.aab, vOf(AB, b))).filter((x) => x).length;
+    const orRows = pats(2).filter((b) => b[0] | b[1]).length, andRows = pats(2).filter((b) => b[0] & b[1]).length;
+    return t3.answer === gv('OR', [1, 1]) && t3.slips[0].value === 1 + 1 && t3.slips[1].value === Number((2).toString(2)) &&
+      t5.answer === aab && t5.slips[0].value === orRows && t5.slips[1].value === andRows &&
+      t8.answer === CIRC.long.n - CIRC.bac.n && t8.slips[0].value === CIRC.bac.n && t8.slips[1].value === 4 &&
+      t13.answer === nCont(RUNG.dsh) && t13.slips[0].value === nCont(RUNG.dh) && t13.slips[1].value === 2;
+  });
+  K.check('Every demonstration settles 3 to 5 s after its screen opens, on the state its words end on, and each puzzle plays to its answer', () => {
+    const timed = STEPS.every((d, i) => !d.show || (d.dur >= 3 && d.dur <= 5 && d.script.every((e) => e[0] <= d.dur - 0.4) && settleTime(i) <= d.dur + 0.02));
+    const s4 = endOf(N('Rule cards')), s6 = endOf(N('Multiply out')), s10 = endOf(N('Moving the bubble')), s12 = endOf(N('A breaker permit'));
+    const shows = s4.card === 7 && s4.inp.A === 1 && sOn(RULES[7].s, s4.inp) === 0 &&
+      s6.stage === 2 && benchC(s6).e === 'AB + BC + BC' && benchC(s6).n === 4 &&
+      mNow(s10) === 1 && s10.inp.A === 1 && s10.inp.B === 1 && bOut(BF.nand.f[1], 1, 1) === 0 && bOut(BF.nand.f[0], 1, 1) === 0 &&
+      s12.inp.D === 1 && s12.inp.S === 0 && s12.inp.H === 0 && outC(CIRC.dh, s12.inp) === 1 && outC(CIRC.dsh, s12.inp) === 1;
+    const a7 = endOf(N('Shortest form'), true), a11 = endOf(N('NOR'), true), a14 = endOf(N('Two bubbles meet'), true);
+    const afters = a7.stage === 4 && benchC(a7).n === 2 && mNow(a11) === 1 && mNow(a14) === 1;
+    const picks = STEPS.every((d) => d.kind !== 'pick' || d.opts.indexOf(d.want) >= 0);
+    return timed && shows && afters && picks;
+  });
+
+  K.ready();
+</script>

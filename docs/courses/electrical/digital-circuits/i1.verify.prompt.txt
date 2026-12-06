@@ -1,0 +1,221 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Digital circuits: from contacts to counters
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i1 "Switches as logic" — A control rung is logic: series contacts act as AND, parallel contacts as OR, and a normally closed contact as NOT. [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i2 Gates and truth tables — A truth table, the output for every pattern of inputs, describes a gate or a whole gate circuit completely.
+- i3 Boolean algebra: fewer gates, same job — Boolean algebra, arithmetic with only 1 and 0, shrinks a circuit to fewer gates without changing any row of its truth table.
+- i4 Designing from a truth table: the two-out-of-three vote — Turn a rule in words into a truth table, then use a Karnaugh map, a grid of its rows, to find the simplest AND-OR circuit.
+- i5 Binary and hexadecimal — Read a row of bits as a whole number, as a signed number whose top place counts negative, or as hexadecimal, four bits a digit.
+- i6 Adding with gates — A chain of full adders, small gate circuits that each add one column and its carry, adds whole binary numbers as you would on paper.
+- i7 Memory: the latch and the flip-flop — Gates that feed back hold a bit, as your seal-in does, and a flip-flop changes it only at the instant its clock switches.
+- i8 Counters, registers and conversion — Chained flip-flops count clock pulses, halving the frequency at each stage, and a counter driving a voltage staircase turns a voltage into a number.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Boolean Arithmetic | Boolean Algebra | Electronics Textbook — https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-arithmetic
+    "Boolean addition corresponds to the logical function of an “OR” gate, as well as to parallel switch contacts"
+[R2] Boolean Arithmetic | Boolean Algebra | Electronics Textbook — https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-arithmetic
+    "Boolean multiplication corresponds to the logical function of an “ AND ” gate, as well as to series switch contacts"
+[R3] Digital Logic Functions | Ladder Logic | Electronics Textbook — http://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions
+    "The logical inversion, or NOT, function can be performed on a contact input simply by using a normally-closed contact instead of a normally-open contact"
+[R4] Digital Signals and Gates | Logic Gates | Electronics Textbook — https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates
+    "The absence of voltage represents a binary “0” and the presence of full DC supply voltage represents a binary “1.”"
+[R5] Digital Signals and Gates | Logic Gates | Electronics Textbook — https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates
+    "One common way to express the particular function of a gate circuit is called a truth table."
+Notes (claims, and the sources that support them):
+- Boolean addition matches the OR function and parallel switch contacts; Boolean multiplication matches the AND function and series switch contacts. [R1][R2]
+- A contact input is inverted, which is NOT, by using a normally-closed contact in place of a normally-open one. [R3]
+- In a digital circuit the absence of voltage stands for binary 0 and the presence of full DC supply voltage stands for binary 1. [R4]  (whole topic)
+- A truth table is a common way to express the function of a gate circuit. [R5]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i1",
+ "title": "Switches as logic",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the bold path reaching the lamp only on the rows its rule allows, one row of four in series and three in parallel, when you tap the contacts shut and open.",
+  "title": "The rung and its table",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in thirteen small screens on one ladder rung. Two upright rails carry the control supply. Between them sit contacts, push buttons and a lamp or a coil. A normally open contact is drawn as two parallel lines. A normally closed one has a slash across them. Each contact carries a small 1 or 0: 1 when it is operated, 0 when it is not. The path that carries current, rail to rail, is drawn in bold ink. Beside the rung a truth table writes one row for each new pattern you try, and a counter under it shows the rows not yet tried. A switch, Show as gates, draws the same rung as gates underneath. Three presets load a start permissive, a reversing interlock and the seal-in.\n\nScreen 1, do. The seal-in preset. \"The motor is running and Start has sprung back. What keeps the coil fed?\" Choices: \"The seal-in contact across Start\" (right); \"Start, held in by the coil\"; \"Stop, because it is shut\". Hint for the second: \"Start is a push button. It springs open when you let go.\" Hint for the third: \"Stop is shut, but it sits in series. Something must still bridge the open Start.\" Why: \"Still there. The coil closed the seal-in contact when it pulled in, so current now goes round Start. That contact feeds the coil's own state back to it, so the rung remembers. A rung of contacts worked only by its inputs answers only to those inputs now.\"\n\nScreen 2, show. One push button and a lamp. The words: \"A contact is shut, 1, or open, 0. A lamp is lit, 1, or dark, 0. Tap the button and both change together.\" Read: \"A contact is shut, 1, or open, 0. A lamp is lit, 1, or dark, 0. With one contact, the lamp simply follows it.\" Still: the button pressed, the lamp lit.\n\nScreen 3, do. A covered box with two push buttons, A and B, and a lamp. \"Neither pressed: dark. A alone: dark. B alone: dark. Both: lit. How are A and B wired?\" Choices: \"In series\" (right); \"In parallel\"; \"A normally open and B normally closed\". Hint for the second: \"In parallel, either button alone would light it.\" Hint for the third: \"A normally closed B would pass current with B let go. Then A alone would light it.\" Why: \"The lamp needs both pressed. So the only path runs through both contacts, one after the other. That is series.\"\n\nScreen 4, show. The box opens: A and B in series. The words: \"Series contacts make AND. The lamp lights only when A and B are both 1. Two contacts give four rows, and each contact you add doubles them.\" Read: the same words. Still: all four rows filled, A and B at 1, the lamp lit, no rows left to try.\n\nScreen 5, do. A second covered box. \"A alone: lit. Both: lit. Is this box wired as OR?\" Choices: \"Not yet. Two rows are untried\" (right); \"Yes, it is OR\"; \"No, it is AND\". Hint for the second: \"A lamp worked by A alone, with B doing nothing, gives those two rows too.\" Hint for the third: \"AND would leave the lamp dark with A alone, and it lit.\" Why: \"Two rows fit OR. They also fit a lamp that ignores B. Only all four rows tell them apart, and the counter still shows two.\"\n\nScreen 6, show. A and B in parallel. The words: \"Parallel contacts make OR. Each branch is its own path, so the lamp lights when A or B is 1, or both. It is dark on one row only, with both open.\" Read: the same words. Still: all four rows filled, A at 1, B at 0, the lamp lit.\n\nScreen 7, do, a typed answer. The start permissive preset. \"A pump's Start button and three permissive contacts are in series. How many rows does its truth table have?\" Answer: 16. Slips: 8, hint \"That is three contacts. The fourth doubles it again.\"; 4, hint \"That counts the contacts. Each one doubles the rows.\" Why: \"Each contact is 1 or 0, so each one doubles the patterns: 2, 4, 8, 16. One row of the sixteen lights the lamp.\"\n\nScreen 8, show. A normally closed Stop in series with Start and the coil. The words: \"A normally closed contact makes NOT. It passes current when its input is 0 and breaks when its input is 1. So a pressed Stop is a 1, and the rung sees a 0.\" Read: the same words. Still: Stop pressed, its contact open, Start pressed, the coil out.\n\nScreen 9, do, a typed answer. \"Stop, normally closed, and Start, normally open, feed the coil in series. There is no seal-in. Someone holds Start and presses Stop. What does the rung give the coil, 1 or 0?\" Answer: 0. Slip: 1, hint \"Stop is pressed, so its input is 1. Its contact opens, so the rung sees a 0.\" Why: \"Start gives 1. Stop's input is 1, and NOT 1 is 0. 1 AND 0 is 0, so the coil gets nothing.\"\n\nScreen 10, show. The reversing interlock preset, Show as gates on. The words: \"Show as gates draws the rung as gates. Series contacts become an AND gate and each normally closed contact a NOT on its input. So the forward coil gets Forward AND NOT Reverse.\" Read: \"Drawn as gates, series contacts become an AND gate and each normally closed contact a NOT on its input. The forward coil gets Forward AND NOT Reverse.\" Still: the interlock preset, Show as gates on.\n\nScreen 11, do. A rung of A and B in series feeds the lamp. \"You want the lamp to light whenever this rung would leave it dark. What does that?\" Choices: \"Let the rung drive a relay, and feed the lamp through its normally closed contact\" (right); \"Add a normally closed contact in series with the lamp\"; \"Change A and B to normally closed\". Hint for the second: \"A contact is worked by its own input. Nothing here operates it, so it just stays shut.\" Hint for the third: \"Try A at 1 and B at 0. The old rung is dark there, so the new one should light. Two normally closed contacts in series stay dark too.\" Why: \"A contact can only invert what operates it. The rung's result can operate a relay coil. That relay's normally closed contact then gives NOT of the whole rung.\"\n\nScreen 12, do, a typed answer. The forward rung: Stop, normally closed, Forward Start, normally open, and the reverse contactor's normally closed contact, all in series. \"How many of this rung's rows pull the forward coil in?\" Answer: 1. Slips: 4, hint \"Half the rows have Forward Start at 1. Stop and the reverse contact must also be at 0.\"; 2, hint \"All three must be right at once. Only one pattern does that.\" Why: \"Three contacts give 8 rows. The coil needs Start at 1, Stop at 0 and Reverse at 0. Only one row has all three.\"\n\nScreen 13, do. A and B in parallel, then a normally closed contact C in series with them. \"Which gate circuit matches this rung?\" Choices: \"(A OR B) AND NOT C\" (right); \"A OR (B AND NOT C)\"; \"(A AND B) OR NOT C\". Hint for the second: \"C is in series with both branches, so it can break either path.\" Hint for the third: \"A and B sit side by side, so either one will do. That is OR.\" Why: \"The parallel pair is A OR B. C sits in series with the pair, and being normally closed it gives NOT C. Series means AND.\"\n\nSome screens show an idea and the rest ask you to try it. The pump's three permissive contacts are an example.",
+  "ignores": "The contacts are ideal. Shut means no voltage lost across it, open means no current at all, and they move instantly without bounce. Real contacts have a little resistance and bounce briefly as they close. The control supply is drawn as two rails, with no voltage given. The lamp or coil is either fed or not; a coil that is fed only weakly is not drawn. Logic chips do not need exactly full supply or exactly none: each family accepts a band of voltages as 1 and another as 0. Much relay logic now runs as a program in a PLC, which follows the same rules.",
+  "numbers": [
+   {
+    "label": "Screen, 1 to 13 (the stepper)",
+    "value": 0,
+    "kind": "control"
+   },
+   {
+    "label": "Logic 1, full supply voltage present",
+    "value": 1,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Logic 0, no voltage",
+    "value": 0,
+    "kind": "constant",
+    "source": 1
+   },
+   {
+    "label": "Rows for one contact",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows for two contacts, 2 × 2",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows that light two contacts in series",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows that light two contacts in parallel",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows for three contacts, 2 × 2 × 2",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows for four contacts, 2 × 2 × 2 × 2",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Permissive contacts on the example pump",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Rung output with Start and Stop both pressed",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "Rows of eight that pull the forward coil in",
+    "value": 1,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "A control rung already does logic. Call a shut contact 1 and an open one 0, and a lit lamp 1 and a dark one 0. Then series contacts work as AND, parallel contacts as OR, and a normally closed contact as NOT. A digital circuit uses the same two states as voltages: full supply voltage is 1 and none is 0.[^1]\n\nThe reason is the path. Current reaches the lamp only along an unbroken path from rail to rail. In series there is one path, through every contact, so any open contact breaks it. The lamp lights only when A is 1 and B is 1, which is AND.[^2] In parallel each branch is a path of its own, so one shut contact is enough. The lamp lights when A is 1 or B is 1, or both, which is OR.[^3] A normally closed contact is shut while nothing operates it. So it passes current when its input is 0 and breaks when its input is 1. It turns its input upside down, which is NOT.[^4] A pressed Stop is an input of 1, yet the rung sees a 0 through its contact.\n\nA [[truth table]] writes down the output for every pattern of inputs, one row each.[^5] Each contact is 1 or 0, so each one you add doubles the patterns. Two contacts give 4 rows, three give 8 and four give 16. A rung's logic is proved only when every row is in. A lamp that lit with A alone and with both fits OR, but it also fits a lamp that ignores B.\n\nDrawn as [[logic gate]]s, series contacts become an AND gate and parallel contacts an OR gate. A normally closed contact becomes a NOT on its own input. A contact can only invert what operates it. To invert a whole rung's result as it stands, let the rung drive a relay and use that relay's normally closed contact. The seal-in does something more: it feeds the coil's own state back, so the rung remembers. A chip that counts a pump's running hours does these same three jobs with transistors switched fully on or off, plus feedback like your seal-in.\n\n**Series contacts are AND, parallel contacts are OR and a normally closed contact is NOT, so any rung of contacts can be read, row by row, as logic.**"
+ },
+ "analogy": {
+  "text": "Think of isolating valves on a pipe. Two valves in one line pass water only if both are open: AND. Two valves on parallel branches pass water if either is open: OR. Open is 1 and flow is 1, just as shut is 1 for a contact.",
+  "breaks": "A valve can be part open and flow has a size, while a contact is only shut or open and the output is only 1 or 0. And an open valve passes flow where an open contact stops current, so the words open and shut swap meaning between the two."
+ },
+ "practice": {
+  "text": "Work from the drawing. If you must prove a rung on a live panel, follow the isolation and test rules you already use.\n\n- Give each contact a letter for what operates it: a button, a relay, a limit switch. 1 means operated.\n- A normally open contact passes current when its letter is 1. A normally closed one passes when its letter is 0, so write NOT in front of it.\n- Contacts in series join with AND. Branches in parallel join with OR. Work from the innermost group outwards.\n- List every pattern: 2 rows for one contact, doubling with each one you add. Trace a path for each row and write 1 if it reaches the coil.\n\n**Rule of thumb:** Any one series contact can stop it. Any one parallel branch can start it.\n\n**Worked example:** Say a pump rung has Stop, normally closed, Start, normally open, and a limit switch V, operated while the suction valve is open, all in series. The coil gets NOT Stop AND Start AND V. Three contacts give 8 rows, and only one feeds the coil: Stop at 0, Start at 1 and V at 1. With the valve shut, V is 0 and no press of Start will run the pump.\n\n**Common mistakes**\n- Reading a pressed Stop as a 1 on the rung. The button is at 1, but its contact is open, so the rung sees 0.\n- Calling a rung AND or OR from two rows. Fill every row first.\n- Putting a normally closed contact in series with a coil to invert the rung. A contact inverts only what operates it, so drive a relay and use its normally closed contact.\n- Changing every contact to normally closed to invert a series rung. That gives NOT A AND NOT B, which is dark with A at 1 and B at 0, where the inverse should be lit."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Digital Signals and Gates | Logic Gates | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates",
+   "quote": "The absence of voltage represents a binary “0” and the presence of full DC supply voltage represents a binary “1.”"
+  },
+  {
+   "n": 2,
+   "title": "Boolean Arithmetic | Boolean Algebra | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-arithmetic",
+   "quote": "Boolean multiplication corresponds to the logical function of an “ AND ” gate, as well as to series switch contacts"
+  },
+  {
+   "n": 3,
+   "title": "Boolean Arithmetic | Boolean Algebra | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-arithmetic",
+   "quote": "Boolean addition corresponds to the logical function of an “OR” gate, as well as to parallel switch contacts"
+  },
+  {
+   "n": 4,
+   "title": "Digital Logic Functions | Ladder Logic | Electronics Textbook",
+   "url": "http://www.allaboutcircuits.com/textbook/digital/chpt-6/digital-logic-functions",
+   "quote": "The logical inversion, or NOT, function can be performed on a contact input simply by using a normally-closed contact instead of a normally-open contact"
+  },
+  {
+   "n": 5,
+   "title": "Digital Signals and Gates | Logic Gates | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-3/digital-signals-gates",
+   "quote": "One common way to express the particular function of a gate circuit is called a truth table."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

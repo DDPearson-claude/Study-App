@@ -1,0 +1,195 @@
+{
+ "id": "digital-circuits-vc67p",
+ "title": "Digital circuits: from contacts to counters",
+ "query": "Digital circuits",
+ "createdAt": "2026-12-06T12:57:22.539Z",
+ "updatedAt": "2026-12-06T12:57:22.539Z",
+ "plannedAt": "2026-12-06T12:57:22.539Z",
+ "status": "ready",
+ "error": null,
+ "hook": "A seal-in contact keeps a contactor in after Start is let go. How can a chip built from tiny on-off switches remember like that, and count every hour a pump has run?",
+ "oneBreath": "A digital circuit carries every signal as one of two states, 1 or 0, just as a contact is shut or open. Gates combine those states the way series and parallel contacts do, and a little algebra trims a circuit to fewer parts. Rows of 1s and 0s are numbers that gates can add, and gates whose outputs feed back to their inputs can remember, which is how counters keep time and how one kind of meter turns a voltage into a reading.",
+ "level": "some",
+ "hue": 130,
+ "mode": "read",
+ "intake": {
+  "questions": [
+   {
+    "id": "q1",
+    "q": "What do you want from this course?",
+    "options": [
+     "To understand digital circuits and how to work with them",
+     "A quick refresher of the methods",
+     "Exam practice"
+    ],
+    "multi": false,
+    "other": false
+   },
+   {
+    "id": "q2",
+    "q": "Where will you use it?",
+    "options": [
+     "On the job and in everyday life",
+     "For further study",
+     "Just curiosity"
+    ],
+    "multi": false,
+    "other": false
+   },
+   {
+    "id": "q3",
+    "q": "How do you like to learn?",
+    "options": [
+     "Hands-on, with the why explained in full",
+     "Rules and worked examples only",
+     "Lots of practice questions"
+    ],
+    "multi": false,
+    "other": false
+   }
+  ],
+  "answers": {
+   "q1": {
+    "picked": [
+     "To understand digital circuits and how to work with them"
+    ],
+    "other": null
+   },
+   "q2": {
+    "picked": [
+     "On the job and in everyday life"
+    ],
+    "other": null
+   },
+   "q3": {
+    "picked": [
+     "Hands-on, with the why explained in full"
+    ],
+    "other": null
+   }
+  }
+ },
+ "ideas": [
+  {
+   "id": "i1",
+   "title": "Switches as logic",
+   "oneLine": "A control rung is logic: series contacts act as AND, parallel contacts as OR, and a normally closed contact as NOT.",
+   "deps": [],
+   "kind": "mechanism"
+  },
+  {
+   "id": "i2",
+   "title": "Gates and truth tables",
+   "oneLine": "A truth table, the output for every pattern of inputs, describes a gate or a whole gate circuit completely.",
+   "deps": [
+    "i1"
+   ],
+   "kind": "mechanism"
+  },
+  {
+   "id": "i3",
+   "title": "Boolean algebra: fewer gates, same job",
+   "oneLine": "Boolean algebra, arithmetic with only 1 and 0, shrinks a circuit to fewer gates without changing any row of its truth table.",
+   "deps": [
+    "i1",
+    "i2"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "i4",
+   "title": "Designing from a truth table: the two-out-of-three vote",
+   "oneLine": "Turn a rule in words into a truth table, then use a Karnaugh map, a grid of its rows, to find the simplest AND-OR circuit.",
+   "deps": [
+    "i2",
+    "i3"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "i5",
+   "title": "Binary and hexadecimal",
+   "oneLine": "Read a row of bits as a whole number, as a signed number whose top place counts negative, or as hexadecimal, four bits a digit.",
+   "deps": [
+    "i1"
+   ],
+   "kind": "skill"
+  },
+  {
+   "id": "i6",
+   "title": "Adding with gates",
+   "oneLine": "A chain of full adders, small gate circuits that each add one column and its carry, adds whole binary numbers as you would on paper.",
+   "deps": [
+    "i2",
+    "i5"
+   ],
+   "kind": "mechanism"
+  },
+  {
+   "id": "i7",
+   "title": "Memory: the latch and the flip-flop",
+   "oneLine": "Gates that feed back hold a bit, as your seal-in does, and a flip-flop changes it only at the instant its clock switches.",
+   "deps": [
+    "i1",
+    "i2"
+   ],
+   "kind": "mechanism"
+  },
+  {
+   "id": "i8",
+   "title": "Counters, registers and conversion",
+   "oneLine": "Chained flip-flops count clock pulses, halving the frequency at each stage, and a counter driving a voltage staircase turns a voltage into a number.",
+   "deps": [
+    "i5",
+    "i7"
+   ],
+   "kind": "process"
+  }
+ ],
+ "calibration": [
+  {
+   "id": "c1",
+   "iid": "i1",
+   "q": "Three switches each feed one lamp circuit, and each switch is either on or off. How many different on-off settings of the three switches are there?",
+   "options": [
+    "6",
+    "9",
+    "8",
+    "3"
+   ],
+   "answer": 2,
+   "why": "Eight. Each switch has two settings, and each new switch doubles the count: 2, then 4, then 8. Six comes from three switches times two settings, and nine from three times three, but every setting of the first two can pair with either setting of the third."
+  },
+  {
+   "id": "c2",
+   "iid": "i3",
+   "q": "A lamp is fed through relay A's contact, and also through a second path: another contact of relay A in series with switch B. Does B ever change the lamp?",
+   "options": [
+    "Yes: B lights the lamp when relay A is dropped out",
+    "No: whenever B's path carries current, the first path already does",
+    "Yes: B is needed to light the lamp when relay A pulls in"
+   ],
+   "answer": 1,
+   "why": "No. B's path can only carry current when relay A is in, and then A's first contact already lights the lamp. With A out, both paths are open whatever B does. The tempting answer forgets that B's path also runs through a contact of relay A."
+  }
+ ],
+ "readyMade": {
+  "shelf": "electrical",
+  "course": "digital-circuits"
+ },
+ "overviewChecked": true,
+ "guideV": 3,
+ "checked": {
+  "ready": 8,
+  "checked": 8
+ },
+ "research": {
+  "status": "done",
+  "at": "2026-12-06T12:57:22.539Z",
+  "sources": 48,
+  "dropped": 0,
+  "error": null,
+  "reason": null,
+  "tries": 0
+ }
+}
