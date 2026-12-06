@@ -1,0 +1,689 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Circuit analysis
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i6 "AC networks with complex numbers" — Turn every part into a complex impedance at the supply frequency, and Kirchhoff, mesh, nodal and Thevenin then work for AC as they do for DC. [skill]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i7 Unbalanced three-phase loads — Solve unequal three-phase loads: with a neutral each phase stands alone; without one the star point floats and some loads see well over their normal voltage.
+- i8 Switching transients: the first instant and after — For a switched circuit with one capacitor or coil, find the starting value, the final value and the time constant from the resistance that part sees.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] R, L and C Summary | Reactance and Impedance—R, L, And C | Electronics Textbook — https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/r-l-and-c-summary
+    "Ohm’s Law , Kirchhoff’s Laws , and even the network theorems learned in DC still hold true for AC when voltage, current, and impedance are all expressed with complex numbers."
+[R2] ECE220 Lesson 11 — https://engineering.louisville.edu/raise/EE220/L11.html
+    "Transform inductors by converting L to jωL."
+[R3] ECE220 Lesson 11 — https://engineering.louisville.edu/raise/EE220/L11.html
+    "Transform capacitors by converting C to 1/jωC."
+[R4] ECE220 Lesson 11 — https://engineering.louisville.edu/raise/EE220/L11.html
+    "The analysis for series/parallel combinations of impedances is the same as it is for resistances."
+[R5] Mesh Current Method (Loop Current Method) | DC Network Analysis | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/%20/chpt-10/mesh-current-method
+    "it is usually able to solve a circuit with fewer unknown variables and fewer simultaneous equations."
+[R6] Fundamentals of Electric Circuits, sixth edition - Celka — https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf
+    "each of the diagonal terms is the sum of the resistances in the related mesh, while each of the off-diagonal terms is the negative of the resistance common to meshes 1 and 2."
+[R7] Fundamentals of Electric Circuits, sixth edition - Celka — https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf
+    "But it is actually much easier than what we encountered in the previous section, because the presence of the current sources reduces the number of equations."
+[R8] Node Voltage Method | DC Network Analysis | Electronics Textbook — http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method
+    "The node voltage method of DC network analysis solves for unknown voltages at circuit nodes in terms of a system of Kirchhoff’s current law (KCL) equations."
+[R9] Node Voltage Method | DC Network Analysis | Electronics Textbook — http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method
+    "Additionally, resistor values in ohms are replaced by equivalent conductances (G = 1/R) with units of siemens (S)."
+[R10] Title — https://d1b10bmlvqabco.cloudfront.net/attach/icgvkl3p4x5m0/gyor3wfgyon205/if0gzqqzwtg7/ee16_electronics.pdf
+    "This reduces the number of unknowns to n − 1, where n is the number of nodes."
+[R11] How to Use Thevenin’s Theorem | DC Network Analysis | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem
+    "Thevenin’s theorem states that any linear circuit, no matter how complex, can be simplified to an equivalent circuit consisting of a single voltage source with a series resistance connected to a load."
+[R12] Techniques of Circuit Analysis — https://webpages.charlotte.edu/~sherlock/elet3113/Nilsson3rdCh4.pdf
+    "Thus the Thévenin resistance is the ratio of the open-circuit voltage to the short-circuit current."
+[R13] What is Norton’s Theorem and the Norton Equivalent Circuit? | DC Network Analysis | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/nortons-theorem
+    "Norton’s theorem states that all linear circuits can be simplified to an equivalent circuit with a single current source in parallel with a single resistor connected to a load."
+[R14] 2.004 Dynamics and Control II — https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf
+    "Measurements on an industrial dc power supply showed it to have an open-circuit voltage of 200 v, but when 10 Ω resistor is connected, the voltage drops to 133v."
+[R15] 3.5 Thevenin Equivalence – Applied Electrical Engineering Fundamentals — https://openbooks.library.umass.edu/funee/chapter/3-5
+    "We can model a real battery as an ideal battery in series with a resistor."
+[R16] IET Wiring Regulations Explained: Loop Impedance Testing | Megger — https://www.megger.com/en-gb/knowledge-hub/IET-wiring-regulations
+    "When assessing measured values, electricians must also consider conductor temperature. Under fault conditions, conductor resistance increases as temperature rises."
+[R17] Ch. 10 Summary - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-summary
+    "Kirchhoff’s rules can be used to analyze any circuit, simple or complex. The simpler series and parallel connection rules are special cases of Kirchhoff’s rules."
+[R18] Circuit analysis overview (article) | Khan Academy — https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-dc-circuit-analysis/a/ee-circuit-analysis-overview
+    "These are general-purpose step-by-step recipes to solve a circuit."
+Notes (claims, and the sources that support them):
+- Ohm's law, Kirchhoff's laws and the network theorems from DC still hold for AC when voltage, current and impedance are expressed as complex numbers. [R1]
+- To convert an inductor L to its impedance, use jωL. [R2]
+- To convert a capacitor C to its impedance, use 1/jωC. [R3]
+- Series and parallel combinations of impedances are worked out the same way as for resistances, with complex numbers. [R4]
+- Mesh analysis usually needs fewer unknowns and fewer simultaneous equations than the branch-current method. [R5]  (from an idea this one builds on)
+- In the mesh-current equations of a two-mesh example, each diagonal term is the sum of the resistances in its mesh and each off-diagonal term is the negative of the resistance common to the two meshes. [R6]  (from an idea this one builds on)
+- In mesh analysis, current sources reduce the number of equations: a current source in only one mesh sets that mesh current directly. [R7]  (from an idea this one builds on)
+- The node voltage method solves for unknown node voltages from a system of Kirchhoff current law equations. [R8]  (from an idea this one builds on)
+- In the node method, resistances in ohms are replaced by conductances G = 1/R, in siemens. [R9]  (from an idea this one builds on)
+- With one node chosen as the reference, only n-1 unknown node voltages remain, where n is the number of nodes. [R10]  (from an idea this one builds on)
+- Thevenin's theorem: any linear circuit, however complex, can be simplified to a single voltage source in series with a resistance, connected to the load. [R11]  (from an idea this one builds on)
+- The Thevenin voltage is the open-circuit voltage at the terminals, and the Thevenin resistance is that open-circuit voltage divided by the short-circuit current. [R12]  (from an idea this one builds on)
+- Norton's theorem: a linear circuit can be simplified to a single current source in parallel with a single resistor. [R13]  (from an idea this one builds on)
+- An industrial dc power supply measured 200 V open circuit, and 133 V when a 10 ohm resistor was connected. [R14]  (from an idea this one builds on)
+- A real battery can be modelled as an ideal battery in series with a resistor. [R15]  (from an idea this one builds on)
+- A loop tester reads Zs with the conductors cold; under fault conditions conductor resistance increases as temperature rises, so measured values are checked against temperature-corrected limits. [R16]  (from an idea this one builds on)
+- Kirchhoff's rules can be used to analyse any circuit, simple or complex; the series and parallel rules are special cases of them. [R17]  (whole topic)
+- Mesh and node methods are general-purpose step-by-step recipes for solving a circuit. [R18]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i6",
+ "title": "AC networks with complex numbers",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the branch current arrows, at different angles, closing tip to tail on the supply current while their meter numbers fail to add up, when you drag the capacitor's size.",
+  "title": "Kirchhoff with arrows",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Fourteen small screens share one picture, Kirchhoff with arrows.\n\nOn the left is the circuit. A 230 V, 50 Hz supply feeds a cable of 0.5 + j0.2 Ω. The cable runs to a motor of 8 + j6 Ω. A capacitor sits across the motor, at the motor's node. Each part carries a tag. The tag gives the part's impedance Z, and on screens that ask for it, its admittance Y too. The motor's tag reads Z = 8 + j6 Ω and Y = 0.08 − j0.06 S. The cable's reads Z = 0.5 + j0.2 Ω and Y = 1.72 − j0.69 S. Three ammeters read the supply, motor and capacitor currents as plain numbers, to one decimal place. Two voltmeters read the cable's drop and the motor's voltage. You drag a handle on the capacitor to set its size. It runs from off to +j0.10 S in steps of 0.01 S, and snaps to each step. The capacitor's tag shows its admittance, its impedance and its size at 50 Hz. At +j0.04 S it reads −j25 Ω and 127 µF.\n\nOn the right is the phasor drawing. The supply voltage points right, along 0°. At the node, the motor current and the capacitor current are drawn tip to tail. They land on the supply current's arrow, and its tip is ringed. Round the loop, the cable's drop and the motor's voltage are drawn tip to tail. They land on the 230 V arrow. Under the drawing, a line adds the motor's and capacitor's ammeter numbers as plain numbers. It crosses the sum through against the supply's reading: 22.0 + 8.8 = 30.8, not 18.2.\n\nA switch, Thevenin, folds the supply, cable and capacitor into one source behind one impedance, as the motor sees them. The circuit then shows a source of 231.8∠−1.16° V behind 0.51 + j0.19 Ω, feeding the same motor. The motor's current and voltage do not change.\n\nA small card, the mesh grid, can show the circuit's two-window grid. The solver's results sit under it.\n\nFour readouts sit under the drawing: supply current, motor voltage, motor current and capacitor current. At 360 px they wrap onto two rows, so no word splits.\n\nThe rule: each part's admittance is 1 ÷ its impedance. The motor and capacitor are in parallel, so their admittances add. That sum is flipped back to an impedance, and the cable's is added, because it is in series. The supply current is 230 V ÷ that total. The motor's voltage is the supply current times the parallel pair's impedance. Each branch's current is the motor's voltage times that branch's admittance. A size is √(real part² + j part²), by Pythagoras. At +j0.04 S, the parallel pair is 0.08 − j0.02 S, which is 11.76 + j2.94 Ω. The total is 12.26 + j3.14 Ω, size 12.66 Ω. The supply takes 18.17∠−14.37° A. The motor sees 220.3∠−0.33° V and takes 22.03∠−37.20° A. The capacitor takes 8.81∠89.67° A. The cable drops 9.78∠7.44° V. With the capacitor off, the supply and motor both take 21.86∠−36.11° A, and the motor sees 218.6 V. The supply current is smallest near +j0.06 S, near 17.7 A, where it is nearly in step with the voltage. At +j0.10 S it leads, and has grown back to 19.92 A. The motor's voltage rises the whole way, to 222.7 V.\n\nScreen 1, do, a typed answer, recall. \"A motor of 10∠36.87° Ω sits on 230∠0° V. Its current is 230∠0° ÷ 10∠36.87°. By how many degrees does the current lag the voltage?\" Answer: 36.87°. Slips: 23, hint \"23 A is the current's size. The question asks for its angle.\"; 53.13°, hint \"53.13° is the triangle's other angle. Dividing subtracts the angles: 0° − 36.87°.\" Why: \"Dividing phasors divides the sizes and subtracts the angles. So the current is 23∠−36.87° A, lagging by 36.87°. That is Ohm's law on AC, with complex numbers.\" Read: the question. Still: false.\n\nScreen 2, show. The words: \"Kirchhoff's laws and the methods built on them work on AC once voltages, currents and impedances are complex numbers.[^1] Here a 230 V supply feeds a motor through a cable. A capacitor sits across the motor to correct its power factor. Each tag gives a part's impedance. The real part is resistance. The j part is reactance, plus for a coil and minus for a capacitor. The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. Hold on to those two numbers.\" Read: the same words. Still: the circuit, the capacitor at +j0.04 S, tags showing Z only, the supply's ammeter showing ?, the phasor drawing hidden.\n\nScreen 3, do, choices. \"A 127.3 µF capacitor sits on a 50 Hz supply, so ω = 2π × 50 = 314.2 rad/s. What is its impedance?\" Choices: \"−j25 Ω\" (right); \"+j25 Ω\"; \"25 Ω\". Hint for the second: \"A capacitor's impedance is 1 ÷ jωC. Dividing by j turns +j into −j.\" Hint for the third: \"25 Ω is the reactance's size. The impedance keeps the j and its sign.\" Why: \"Z = 1 ÷ jωC, and 1 ÷ j = −j. ωC = 314.2 × 0.0001273 = 0.04 S, and 1 ÷ 0.04 = 25. So Z = −j25 Ω. A coil goes the other way, to +jωL.\" Read: the question. Still: false.\n\nScreen 4, show. The words: \"Series and parallel parts combine just as resistances do, with complex numbers.[^2] Parallel parts are easiest flipped over. One over an impedance is its [[admittance]], Y, in siemens. It is conductance's AC form, and its j part is the [[susceptance]]. The motor's Y is 1 ÷ (8 + j6) = 0.08 − j0.06 S. The capacitor's is +j0.04 S. Parallel admittances add, to 0.08 − j0.02 S. Flipped back, that is 11.76 + j2.94 Ω. Add the cable's 0.5 + j0.2 Ω. The total is 12.26 + j3.14 Ω.\" Read: the same words. Still: the circuit, tags showing Z and Y, the motor's and capacitor's tags outlined, the supply's ammeter showing ?.\n\nScreen 5, do, a typed answer, the meter mistake. \"The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. The total impedance is 12.26 + j3.14 Ω. What does the supply's ammeter read?\" Answer: 18.2 A. Slips: 30.8 A, hint \"That adds the meter readings. They are sizes only, and these two currents peak at different moments.\"; 13.2 A, hint \"Subtracting sizes works only for currents exactly opposite. Use 230 ÷ the total impedance's size.\"; 18.8 A, hint \"Use the impedance's size, √(12.26² + 3.14²) = 12.66 Ω, not its real part.\" Why: \"The size of 12.26 + j3.14 Ω is 12.66 Ω. 230 ÷ 12.66 = 18.2 A. That is less than the motor alone takes, because the capacitor's current cancels part of the motor's.\" Read: the question. Still: false.\n\nScreen 6, show. The words: \"Kirchhoff's current law holds for the complex currents.[^1] Each current is a sine wave, and the law holds at every instant. The motor's current lags the motor's voltage by 36.9°. The capacitor's leads it by 90°. Drawn tip to tail, the two arrows land exactly on the supply's 18.2 A. Round the loop, the cable's drop and the motor's 220.3 V land tip to tail on the 230 V supply. A meter reading is a size alone. Sizes add only when the currents are in step.\" Read: the same words. Still: the phasor drawing with the node's arrows and the loop's arrows closed, the crossed-through line 22.0 + 8.8 = 30.8 shown, the supply's ammeter reading 18.2 A.\n\nScreen 7, do, a typed answer. \"The motor sees 220.3 V. Its admittance is 0.08 − j0.06 S. What current does it take?\" Answer: 22.0 A. Slips: 17.6 A, hint \"That uses only the real part. The size of 0.08 − j0.06 S is √(0.08² + 0.06²) = 0.1 S.\"; 30.8 A, hint \"Sizes combine by Pythagoras, not by adding 0.08 and 0.06.\" Why: \"Current is voltage times admittance, Ohm's law flipped over. The admittance's size is 0.1 S, so the motor takes 220.3 × 0.1 = 22.0 A. Its angle sits 36.9° behind the motor's voltage.\" Read: the question. Still: false.\n\nScreen 8, show. The words: \"As the capacitor grows, its current arrow grows. That arrow leads the motor's voltage by 90°, so it cancels more of the motor current's lagging part. The supply current swings toward the voltage and shrinks. Less current means a smaller drop in the cable, so the motor's voltage rises. With the capacitor off, the supply takes 21.86 A and the motor sees 218.6 V. At +j0.04 S they are 18.17 A and 220.3 V. The motor's own current barely moves.\" Read: the same words. Still: the capacitor at +j0.04 S, with the supply current's arrow for the capacitor off drawn faint beside it.\n\nScreen 9, do, choices, a prediction. \"Picture the capacitor growing on, past +j0.04 S to +j0.10 S. What does the supply current do?\" Choices: \"It keeps shrinking\"; \"It shrinks to a smallest value, then grows again\" (right); \"It stays at 18.2 A\". Hint for the first: \"Past a point, the capacitor's leading current outweighs the motor's lagging part.\" Hint for the third: \"The capacitor's current keeps growing, so the sum at the node must move.\" Why: \"The supply current is smallest near +j0.06 S, near 17.7 A, where it is nearly in step with the voltage. Beyond that it leads, and at +j0.10 S it is back up to 19.92 A. The motor's voltage still rises, because a leading current through the cable's +j0.2 Ω lifts it.\" Read: the question. Still: false.\n\nScreen 10, show. The words: \"Lesson 4's fold works on AC too. Remove the motor, and the cable and capacitor share the 230 V. The capacitor's share is 230 × (−j25) ÷ (0.5 − j24.8) = 231.8∠−1.16° V. The cable's +j0.2 Ω cancels part of the capacitor's −j25 Ω. So the pair's total is smaller than the capacitor alone, and the capacitor's share is a little more than 230 V. Set the supply to zero, and the cable and capacitor sit in parallel. They make 0.51 + j0.19 Ω.\" Read: the same words. Still: the Thevenin switch on, the circuit showing 231.8∠−1.16° V behind 0.51 + j0.19 Ω feeding the motor, the readouts unchanged.\n\nScreen 11, do, a typed answer. \"The motor sees 231.8 V behind 0.51 + j0.19 Ω. The motor is 8 + j6 Ω. What current does it take?\" Answer: 22.0 A. Slips: 15.8 A, hint \"Add the real parts and the j parts separately, then take the size of 8.51 + j6.19 Ω.\"; 27.2 A, hint \"Use the size of 8.51 + j6.19 Ω, which is 10.52 Ω, not its real part.\" Why: \"The loop is 8.51 + j6.19 Ω, size 10.52 Ω. 231.8 ÷ 10.52 = 22.0 A. That matches the motor's ammeter, as it must, because the fold copies what the motor sees.\" Read: the question. Still: false.\n\nScreen 12, show. The words: \"The grids from lessons 2 and 3 work too, with complex entries. This circuit has two windows. One holds the supply, cable and capacitor. The other holds the capacitor and motor. Down the diagonal go each window's total impedance, 0.5 − j24.8 Ω and 8 − j19 Ω. Off it goes minus the shared capacitor, which is +j25 Ω. The right side is 230 V and 0. The solver does the slow complex division. The rings come out at 18.17 A and 22.03 A. The capacitor carries their difference.\" Read: the same words. Still: the mesh grid card beside the circuit, the two rings drawn, the solver's results shown.\n\nScreen 13, do, a typed answer, mixed. \"Two loads sit in parallel on 230 V. One is 6 + j8 Ω. The other is a capacitor of −j10 Ω. Each takes 23 A. What does the supply take?\" Answer: 14.5 A. Slips: 46 A, hint \"The two currents are not in step. Add the admittances as complex numbers first.\"; 4.6 A, hint \"That uses only the j part. The sum is 0.06 + j0.02 S, so take its size.\" Why: \"The first load's Y is 0.06 − j0.08 S. The capacitor's is +j0.1 S. They add to 0.06 + j0.02 S, size 0.0632 S. 230 × 0.0632 = 14.5 A.\" Read: the question. Still: false.\n\nScreen 14, do, a typed answer, mixed. \"A source is 240 V behind 1 + j2 Ω. A load of 11 + j3 Ω connects to it. What current flows?\" Answer: 18.5 A. Slips: 14.1 A, hint \"Add the real parts and the j parts separately, to 12 + j5 Ω.\"; 20 A, hint \"Use the size of 12 + j5 Ω, which is 13 Ω, not its real part.\" Why: \"The loop is 12 + j5 Ω. Its size is √(12² + 5²) = 13 Ω. 240 ÷ 13 = 18.5 A.\" Read: the question. Still: false.\n\nThe closing line points to unbalanced three-phase loads: the same tools, with three sources.",
+  "ignores": "The phasor drawing stands still. Real phasors turn 50 times a second, and the drawing is one instant of them, at rms size. Every part has a fixed impedance at 50 Hz. A real motor's impedance changes with its load and speed, so 8 + j6 Ω is a snapshot. The supply is ideal, with nothing behind its 230 V, and the capacitor has no losses. Drives and rectifiers add currents at other frequencies, and each frequency needs its own impedances. Every figure is an example value.",
+  "numbers": [
+   {
+    "label": "Number of screens",
+    "value": 14,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply voltage, in volts",
+    "value": 230,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply frequency, in hertz",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Angular frequency at 50 Hz, in rad/s",
+    "value": 314.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Cable resistance, in ohms",
+    "value": 0.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Cable reactance, in ohms",
+    "value": 0.2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Motor resistance, in ohms",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Motor reactance, in ohms",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Capacitor reactance at the worked setting, in ohms",
+    "value": -25,
+    "kind": "assumed"
+   },
+   {
+    "label": "Capacitor admittance at the worked setting, in siemens",
+    "value": 0.04,
+    "kind": "computed"
+   },
+   {
+    "label": "Capacitor size at the worked setting, in microfarads",
+    "value": 127.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Capacitor slider lowest, off, in siemens",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Capacitor slider highest, in siemens",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Capacitor slider step, in siemens",
+    "value": 0.01,
+    "kind": "assumed"
+   },
+   {
+    "label": "Motor admittance, real part, in siemens",
+    "value": 0.08,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor admittance, j part, in siemens",
+    "value": -0.06,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor admittance size, in siemens",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Cable admittance, real part, in siemens",
+    "value": 1.72,
+    "kind": "computed"
+   },
+   {
+    "label": "Cable admittance, j part, in siemens",
+    "value": -0.69,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor and capacitor admittance, real part, in siemens",
+    "value": 0.08,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor and capacitor admittance, j part, in siemens",
+    "value": -0.02,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor and capacitor impedance, real part, in ohms",
+    "value": 11.76,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor and capacitor impedance, j part, in ohms",
+    "value": 2.94,
+    "kind": "computed"
+   },
+   {
+    "label": "Total impedance, real part, in ohms",
+    "value": 12.26,
+    "kind": "computed"
+   },
+   {
+    "label": "Total impedance, j part, in ohms",
+    "value": 3.14,
+    "kind": "computed"
+   },
+   {
+    "label": "Total impedance size, in ohms",
+    "value": 12.66,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply current, in amps",
+    "value": 18.17,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply current angle, in degrees",
+    "value": -14.37,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply ammeter reading, in amps",
+    "value": 18.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor voltage, in volts",
+    "value": 220.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor voltage angle, in degrees",
+    "value": -0.33,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor current, in amps",
+    "value": 22.03,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor current angle, in degrees",
+    "value": -37.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor ammeter reading, in amps",
+    "value": 22,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor current lag behind motor voltage, in degrees",
+    "value": 36.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Capacitor current, in amps",
+    "value": 8.81,
+    "kind": "computed"
+   },
+   {
+    "label": "Capacitor current angle, in degrees",
+    "value": 89.67,
+    "kind": "computed"
+   },
+   {
+    "label": "Capacitor ammeter reading, in amps",
+    "value": 8.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Capacitor current lead on motor voltage, in degrees",
+    "value": 90,
+    "kind": "computed"
+   },
+   {
+    "label": "Meter readings added as plain numbers, in amps",
+    "value": 30.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Cable drop, in volts",
+    "value": 9.78,
+    "kind": "computed"
+   },
+   {
+    "label": "Cable drop angle, in degrees",
+    "value": 7.44,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply and motor current, capacitor off, in amps",
+    "value": 21.86,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply current angle, capacitor off, in degrees",
+    "value": -36.11,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor voltage, capacitor off, in volts",
+    "value": 218.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Capacitor setting for the smallest supply current, in siemens",
+    "value": 0.06,
+    "kind": "computed"
+   },
+   {
+    "label": "Smallest supply current, in amps",
+    "value": 17.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply current at the slider top, in amps",
+    "value": 19.92,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor voltage at the slider top, in volts",
+    "value": 222.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Thevenin voltage seen by the motor, in volts",
+    "value": 231.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Thevenin voltage angle, in degrees",
+    "value": -1.16,
+    "kind": "computed"
+   },
+   {
+    "label": "Thevenin impedance, real part, in ohms",
+    "value": 0.51,
+    "kind": "computed"
+   },
+   {
+    "label": "Thevenin impedance, j part, in ohms",
+    "value": 0.19,
+    "kind": "computed"
+   },
+   {
+    "label": "Cable and capacitor loop, j part, in ohms",
+    "value": -24.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor loop with Thevenin impedance, real part, in ohms",
+    "value": 8.51,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor loop with Thevenin impedance, j part, in ohms",
+    "value": 6.19,
+    "kind": "computed"
+   },
+   {
+    "label": "Motor loop with Thevenin impedance, size, in ohms",
+    "value": 10.52,
+    "kind": "computed"
+   },
+   {
+    "label": "Mesh grid, second window j part, in ohms",
+    "value": -19,
+    "kind": "computed"
+   },
+   {
+    "label": "Mesh grid, off-diagonal, in ohms",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "Phone width for wrapping, in pixels",
+    "value": 360,
+    "kind": "constant"
+   },
+   {
+    "label": "Recall impedance size, in ohms",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Recall impedance angle, in degrees",
+    "value": 36.87,
+    "kind": "assumed"
+   },
+   {
+    "label": "Recall current size, in amps",
+    "value": 23,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall current angle, in degrees",
+    "value": -36.87,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall slip, the triangle's other angle, in degrees",
+    "value": 53.13,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 slip, sizes subtracted, in amps",
+    "value": 13.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 slip, real part only, in amps",
+    "value": 18.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 7 slip, real part only, in amps",
+    "value": 17.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 wrong answer, all parts added, in amps",
+    "value": 15.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 wrong answer, real part only, in amps",
+    "value": 27.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Mixed load resistance, in ohms",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Mixed load reactance, in ohms",
+    "value": 8,
+    "kind": "assumed"
+   },
+   {
+    "label": "Mixed capacitor reactance, in ohms",
+    "value": -10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Mixed branch currents, each, in amps",
+    "value": 23,
+    "kind": "computed"
+   },
+   {
+    "label": "Mixed load admittance, real part, in siemens",
+    "value": 0.06,
+    "kind": "computed"
+   },
+   {
+    "label": "Mixed load admittance, j part, in siemens",
+    "value": -0.08,
+    "kind": "computed"
+   },
+   {
+    "label": "Mixed capacitor admittance, in siemens",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Mixed admittance sum, j part, in siemens",
+    "value": 0.02,
+    "kind": "computed"
+   },
+   {
+    "label": "Mixed admittance sum size, in siemens",
+    "value": 0.0632,
+    "kind": "computed"
+   },
+   {
+    "label": "Mixed supply current, in amps",
+    "value": 14.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Mixed slip, branch currents added, in amps",
+    "value": 46,
+    "kind": "computed"
+   },
+   {
+    "label": "Mixed slip, j part only, in amps",
+    "value": 4.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Second mixed source voltage, in volts",
+    "value": 240,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second mixed source resistance, in ohms",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second mixed source reactance, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second mixed load resistance, in ohms",
+    "value": 11,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second mixed load reactance, in ohms",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Second mixed loop, real part, in ohms",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Second mixed loop, j part, in ohms",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Second mixed loop size, in ohms",
+    "value": 13,
+    "kind": "computed"
+   },
+   {
+    "label": "Second mixed current, in amps",
+    "value": 18.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Second mixed slip, all parts added, in amps",
+    "value": 14.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Second mixed slip, real part only, in amps",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Nodal sum of admittances, real part, in siemens",
+    "value": 1.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Nodal sum of admittances, j part, in siemens",
+    "value": -0.71,
+    "kind": "computed"
+   },
+   {
+    "label": "Analogy line current, each line, in amps",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Analogy three-phase line voltage, in volts",
+    "value": 400,
+    "kind": "constant"
+   },
+   {
+    "label": "Analogy phase spacing, in degrees",
+    "value": 120,
+    "kind": "constant"
+   },
+   {
+    "label": "Analogy currents added as plain numbers, in amps",
+    "value": 30,
+    "kind": "computed"
+   },
+   {
+    "label": "Quarter turn of a reactance, in degrees",
+    "value": 90,
+    "kind": "constant"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Kirchhoff's laws, mesh, nodal and Thevenin all work on AC, once each voltage, current and impedance is written as a complex number.[^1] So the first step on any AC network is to turn every part into its impedance at the supply frequency. After that, nothing is new except the arithmetic. Power is the one result that needs care, as it did in lesson 5.\n\nA resistor stays as its resistance. A coil becomes jωL.[^3] A capacitor becomes 1 ÷ jωC, which is −j ÷ ωC.[^4] Here ω is 2π times the frequency, 314.2 rad/s at 50 Hz. The j records the quarter turn you met in AC circuits. Why do Kirchhoff's laws survive? At every instant, the currents into a node add to zero, and the voltages round a loop add to zero. Every one of them is a sine wave at the same frequency. Two sine waves at the same frequency add to another sine wave at that frequency. Its phasor is the complex sum of theirs. So the laws hold for the phasors. They fail for the sizes alone, because a size throws the angle away.\n\nTake a 230 V supply feeding a motor of 8 + j6 Ω through a cable of 0.5 + j0.2 Ω, with a −j25 Ω capacitor across the motor. These are example values. Series and parallel impedances combine just as resistances do.[^2] Parallel parts are easiest as 1 ÷ Z. Textbooks add that this is called the [[admittance]], Y, in siemens, the AC form of conductance. Its j part is the [[susceptance]]. The motor's Y is 0.08 − j0.06 S and the capacitor's is +j0.04 S. They add to 0.08 − j0.02 S, which flips back to 11.76 + j2.94 Ω. With the cable in series, the total is 12.26 + j3.14 Ω, and the supply takes 18.17∠−14.37° A. The motor sees 220.3 V and takes 22.03 A. The capacitor takes 8.81 A. The meters read 22.0 and 8.8, which do not make 18.2. The motor's current lags its voltage by 36.9° and the capacitor's leads by 90°, so as arrows they close on the supply current. Without the capacitor, the motor sees 218.6 V on 21.86 A, so correcting the power factor also cuts the cable's drop. Seen from the motor, the rest folds into 231.8∠−1.16° V behind 0.51 + j0.19 Ω, as in lesson 4.\n\nMesh and nodal grids work the same way, with impedances down a mesh grid and admittances down a nodal one. Dividing complex numbers by hand is slow, so let a solver or calculator do it. Every part here keeps a fixed impedance at one frequency, which a real motor's changing load does not quite do.\n\n**Turn every part into a complex impedance at the supply frequency, and Kirchhoff, mesh, nodal and Thevenin work for AC as they do for DC.[^1]**"
+ },
+ "analogy": {
+  "text": "You already trust this on a balanced 400/230 V star load. Say each line carries 10 A. The neutral carries none, not 30 A, because the three currents are 120° apart and their arrows close. The motor's node is the same kind of sum. Its meters read 22.0 A and 8.8 A, and the supply carries 18.2 A, because those two currents are not in step either.",
+  "breaks": "On a three-phase supply the 120° comes from the generator and stays fixed. Here the angles come from the impedances, and they move as the capacitor changes. The comparison also shows only the adding at a node, not the first step of turning each part into an impedance."
+ },
+ "practice": {
+  "text": "**AC network, step by step**\n- Find the supply frequency. Work out ω = 2π × the frequency.\n- Turn every part into an impedance. A resistor stays R, a coil becomes +jωL and a capacitor becomes −j ÷ ωC.\n- Write each source as a phasor, with one chosen as the 0° reference.\n- Mark every current and polarity before you write anything, as in lesson 1.\n- Combine series parts by adding impedances and parallel parts by adding admittances. Or write the mesh grid in impedances, or the nodal grid in admittances.\n- Solve with complex numbers. Let a calculator or solver do the division.\n- Check that the complex currents at each node add to zero, and the complex voltages round each loop do too.\n- Only now turn answers into sizes, to compare with meter readings.\n\n**Rule of thumb:** meter readings are sizes. They add as plain numbers only when the currents are in step.\n\n**Rule of thumb:** series parts are easiest as impedances, parallel parts as admittances.\n\n**Rule of thumb:** power needs care. Work it out with AC circuits' real power, volts × amps × power factor. Multiplying the voltage phasor by the current phasor does not give it. Textbooks add that on AC a load takes most power when its resistance equals the source's, and its reactance is equal and opposite.\n\n**Worked example, nodal:** the motor circuit has one node besides the return, the motor's node. These are example values. The cable's admittance is 1 ÷ (0.5 + j0.2) = 1.72 − j0.69 S. The current leaving the node through the cable is (V − 230) × Y cable. The current leaving through the motor and capacitor is V × (Y motor + Y capacitor). The two add to zero. So V = 230 × Y cable ÷ (Y cable + Y motor + Y capacitor). The three admittances add to 1.80 − j0.71 S. So V = 230 × (1.72 − j0.69) ÷ (1.80 − j0.71) = 220.3∠−0.33° V. The motor then takes 220.3 × 0.1 = 22.0 A, and the capacitor 220.3 × 0.04 = 8.8 A. The supply takes 18.2 A, as the series-parallel working gave.\n\n**Common mistakes**\n- Adding meter readings as plain numbers. Add the complex currents, then take the size.\n- Giving a capacitor +j. Its impedance is −j ÷ ωC.\n- Using reactances worked out at the wrong frequency. Every reactance changes with frequency.\n- Adding impedance sizes in series. Add the real parts and the j parts separately, then take the size.\n- Using only the real part of an impedance to find a current.\n- Multiplying a voltage phasor by a current phasor and calling it the power."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "R, L and C Summary | Reactance and Impedance—R, L, And C | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/r-l-and-c-summary",
+   "quote": "Ohm’s Law , Kirchhoff’s Laws , and even the network theorems learned in DC still hold true for AC when voltage, current, and impedance are all expressed with complex numbers."
+  },
+  {
+   "n": 2,
+   "title": "ECE220 Lesson 11",
+   "url": "https://engineering.louisville.edu/raise/EE220/L11.html",
+   "quote": "The analysis for series/parallel combinations of impedances is the same as it is for resistances."
+  },
+  {
+   "n": 3,
+   "title": "ECE220 Lesson 11",
+   "url": "https://engineering.louisville.edu/raise/EE220/L11.html",
+   "quote": "Transform inductors by converting L to jωL."
+  },
+  {
+   "n": 4,
+   "title": "ECE220 Lesson 11",
+   "url": "https://engineering.louisville.edu/raise/EE220/L11.html",
+   "quote": "Transform capacitors by converting C to 1/jωC."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

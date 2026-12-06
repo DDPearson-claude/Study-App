@@ -1,0 +1,944 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 58rem; }
+  .lead, .caption, .task, .why, .fb, .closing, .done { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  #prog { max-width: 36rem; }
+  #prog .k-stepper { gap: 0; }
+  #prog .k-stepper .k-label, #prog .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  /* Phone: circuit, its controls, the phasor drawing, the readouts. Laptop: two columns. */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 24px; grid-template-areas: "circ" "ctl" "ph" "tiles"; align-items: start; }
+  .g-circ { grid-area: circ; width: 100%; max-width: 27rem; }
+  .g-ph { grid-area: ph; width: 100%; max-width: 27rem; }
+  .g-ctl { grid-area: ctl; min-width: 0; max-width: 27rem; }
+  .g-tiles { grid-area: tiles; min-width: 0; max-width: 27rem; }
+  @media (min-width: 48rem) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "circ ph" "ctl tiles"; } }
+  .scene { display: block; width: 100%; }
+  .ctl > * + * { margin-top: 12px; }
+  /* Four readouts wrap to two rows on a phone, so no word splits. */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }
+  .tile { background: var(--k-sunk); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .tile .k-label { display: block; }
+  .tile b { display: block; margin-top: 2px; font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tile .ang { display: block; font-size: .95rem; color: var(--k-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scene .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .res, .scene .src { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .plate { stroke: var(--k-ink); stroke-width: 3; }
+  .scene .jn { fill: var(--k-ink); }
+  .scene .mtr { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .mv { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tl { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tm { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .nm { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .kl { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .rd { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .scene .rl { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .scene .qq { font-weight: 800; fill: var(--k-accent2); }
+  .scene .wr { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  /* The meter numbers added as plain numbers, under the drawing: crossed through when they miss the supply's reading. */
+  .sumline { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; }
+  .sumline .k-label { display: block; }
+  #sumv { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #sumv.struck { color: var(--k-warn); text-decoration: line-through; text-decoration-thickness: 2px; }
+  #sumr { white-space: nowrap; }
+  .scene .ax { stroke: var(--k-muted); stroke-width: 1.5; fill: none; }
+  .scene .trk { stroke: var(--k-strong); stroke-width: 4; stroke-linecap: round; }
+  .scene .knob { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .frame { fill: none; stroke: var(--k-line); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .outl { fill: none; stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .wedge { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .ringA { fill: none; stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .ring2 { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-dasharray: 3 3; }
+  .scene .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.5; }
+  /* The arrows: supply navy, motor orange, capacitor magenta, cable blue, keyed in the drawing. */
+  .scene .aS { stroke: var(--k-accent2); stroke-width: 3.5; stroke-linecap: butt; }
+  .scene .hS { fill: var(--k-accent2); }
+  .scene .aM { stroke: var(--k-cat2); stroke-width: 3; stroke-linecap: butt; }
+  .scene .hM { fill: var(--k-cat2); }
+  .scene .aC { stroke: var(--k-cat3); stroke-width: 3; stroke-linecap: butt; }
+  .scene .hC { fill: var(--k-cat3); }
+  .scene .aK { stroke: var(--k-cat1); stroke-width: 3; stroke-linecap: butt; }
+  .scene .hK { fill: var(--k-cat1); }
+  .scene .aO { stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 6 4; }
+  .scene .hO { fill: var(--k-muted); }
+  .scene .refl { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+  .scene .trail { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-dasharray: 0.5 5; stroke-linecap: round; }
+  .acts, .nav, .replay, .picks, .answers { max-width: 36rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done, .closing { line-height: 1.6; }
+  .closing { font-weight: 600; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead" id="lead">An example circuit: a 230 V, 50 Hz supply feeds a motor through a cable, with a capacitor across the motor.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="grid" id="grid">
+      <div class="g-circ">
+        <svg class="scene" id="circ" viewBox="0 0 340 262" width="100%" role="img" aria-label="">
+          <g id="art1"></g>
+          <circle id="hdl" cx="212" cy="166" r="22" fill="transparent" display="none"></circle>
+        </svg>
+      </div>
+      <div class="g-ctl ctl" id="ctl"><div id="c-cap"></div><div id="c-thev"></div></div>
+      <div class="g-ph" id="phbox">
+        <svg class="scene" id="ph" viewBox="0 0 340 292" width="100%" role="img" aria-label=""><g id="art2"></g></svg>
+        <p class="sumline" id="sumline"><span class="k-label">Meter numbers added</span><span id="sumv"></span> <span id="sumr"></span></p>
+      </div>
+      <div class="g-tiles tiles" id="tiles"></div>
+    </div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+    <p class="closing" id="closing" hidden></p>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every arrow, meter and readout is worked from the impedances shown, one capacitor setting at a time.</p>
+
+<script>
+  // ---------- helpers ----------
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  // The lesson's own sources, each restated by a check.
+  const SRC1 = 'https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/r-l-and-c-summary';
+  const SRC2 = 'https://engineering.louisville.edu/raise/EE220/L11.html';
+  const MINUS = '−', NB = ' ';
+  // A number to dp places, a true minus sign, never "−0.00".
+  const fx = (v, dp) => { const p = Math.pow(10, dp), r = Math.round(v * p) / p; return (Math.abs(r) < 0.5 / p ? 0 : r).toFixed(dp).replace('-', MINUS); };
+  const f1 = (v) => fx(v, 1), f2 = (v) => fx(v, 2), f3 = (v) => fx(v, 3);
+  // As the lesson writes it: at most two places, no trailing zeros.
+  const nm = (v) => fx(v, 2).replace(/\.?0+$/, '');
+  const U = (v, u) => v + NB + u;
+
+  // ---------- complex numbers ----------
+  const C = (re, im) => ({ re, im: im || 0 });
+  const ONE = C(1), ZERO = C(0);
+  const add = (a, b) => C(a.re + b.re, a.im + b.im), sub = (a, b) => C(a.re - b.re, a.im - b.im);
+  const mul = (a, b) => C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const dvd = (a, b) => { const q = b.re * b.re + b.im * b.im; return C((a.re * b.re + a.im * b.im) / q, (a.im * b.re - a.re * b.im) / q); };
+  const scl = (a, k) => C(a.re * k, a.im * k);
+  const mag = (a) => Math.hypot(a.re, a.im), arg = (a) => Math.atan2(a.im, a.re) * 180 / Math.PI;
+  const polarC = (r, deg) => C(r * Math.cos(deg * Math.PI / 180), r * Math.sin(deg * Math.PI / 180));
+  // "8 + j6", "0.08 − j0.06", "−j25", "+j25", as the lesson writes them.
+  function cz(z) {
+    const r = nm(z.re), i = nm(Math.abs(z.im)), neg = z.im < 0;
+    if (r === '0') return (neg ? MINUS : '+') + 'j' + i;
+    if (i === '0') return r;
+    return r + (neg ? ' ' + MINUS + ' j' : ' + j') + i;
+  }
+  const ang = (z) => fx(arg(z), 2) + '°';
+  const polar = (z, dp, u) => fx(mag(z), dp) + '∠' + ang(z) + NB + u;
+
+  // ---------- the rule (pure) ----------
+  // Each part's admittance is 1 ÷ its impedance. Motor and capacitor are in parallel, so their
+  // admittances add; flipped back, the pair is in series with the cable.
+  const VS = C(230), ZC = C(0.5, 0.2), ZM = C(8, 6), YM = dvd(ONE, ZM), YC = dvd(ONE, ZC);
+  const FHZ = 50, OMEGA = 2 * Math.PI * FHZ, KMAX = 10;
+  function net(B) {
+    const Yp = C(YM.re, YM.im + B), Zp = dvd(ONE, Yp), Zt = add(ZC, Zp), Is = dvd(VS, Zt), Vm = mul(Is, Zp);
+    return { B, Yp, Zp, Zt, Is, Vm, Im: mul(Vm, YM), Ic: mul(Vm, C(0, B)), Vc: mul(Is, ZC) };
+  }
+  // Remove the motor: the cable and capacitor share the 230 V; set the supply to zero: they sit in parallel.
+  function thev(B) {
+    if (B <= 0) return { V: VS, Z: ZC };
+    const Zk = C(0, -1 / B), s = add(ZC, Zk);
+    return { V: mul(VS, dvd(Zk, s)), Z: dvd(mul(ZC, Zk), s) };
+  }
+  // Two windows: supply, cable, capacitor; capacitor, motor. Solved by Cramer's rule.
+  function mesh(B) {
+    const Zk = C(0, -1 / B), a = add(ZC, Zk), d = add(ZM, Zk), b = scl(Zk, -1), det = sub(mul(a, d), mul(b, b));
+    const I1 = dvd(mul(VS, d), det), I2 = dvd(scl(mul(VS, b), -1), det);
+    return { a, b, d, I1, I2, Ik: sub(I1, I2) };
+  }
+  const uF = (B) => B / OMEGA * 1e6;
+  const amps = (z) => U(f1(mag(z)), 'A'), volts = (z) => U(f1(mag(z)), 'V');
+  // The puzzles' circuits.
+  const MIX1 = { V: 230, Z1: C(6, 8), Z2: C(0, -10) }, MIX2 = { V: 240, Zs: C(1, 2), Zl: C(11, 3) };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // pic: what the left picture draws; ph: the right picture; cf: the circuit's options; tl: when parts
+  // arrive in a demonstration; seq / rseq: the capacitor's moves [start, end, from, to] in hundredths
+  // of a siemens; fold: when the Thevenin fold's two halves fade [out, in]; after: parts after an answer.
+  const STEPS = [
+    { kind: 'typed', name: 'Dividing phasors', pic: 'lag', still: false, after: { ang: 0.2 }, rdur: 0.8,
+      ans: 'lag', unit: '°', decimals: 2, answer: -26.87, want: '−26.87°',
+      slips: [{ value: 23, hint: "23 A is the current's size. The question asks for its angle." },
+        { value: -36.87, hint: '−36.87° is how far the current lags the voltage. The voltage sits at 10°, so work out 10° − 36.87°.' },
+        { value: 46.87, hint: 'That adds the angles. Dividing subtracts them, so work out 10° − 36.87°.' },
+        { value: 26.87, hint: 'The current sits below the 0° line, so its angle is negative.' }],
+      task: "A motor of 10∠36.87° Ω sits on 230∠10° V. Its current is 230∠10° ÷ 10∠36.87°. What is the current's angle?",
+      hint: 'Dividing phasors subtracts the angles.',
+      why: "Dividing phasors divides the sizes and subtracts the angles. The angle is 10° − 36.87° = −26.87°. So the current is 23∠−26.87° A. It still lags the voltage by 36.87°. That is Ohm's law on AC, with complex numbers." },
+    { show: true, name: 'Complex numbers in Kirchhoff', pic: 'circ', cf: { supQ: true }, tl: { all: 0.4, tcab: 0.9, tmot: 1.4, tcap: 1.9, nums: 2.4 }, dur: 3.0,
+      text: "Write voltages, currents and impedances as complex numbers. Then Kirchhoff's laws and the methods built on them work on AC.[^1] Here a 230 V supply feeds a motor through a cable. A capacitor sits across the motor to correct its power factor. Each tag gives a part's impedance. The real part is resistance. The j part is reactance. It is plus for a coil and minus for a capacitor. The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. Hold on to those two numbers." },
+    { kind: 'typed', name: "A capacitor's impedance", pic: 'capz', still: false, after: { z: 0.2 }, rdur: 0.8,
+      ans: 'cap', unit: 'Ω', decimals: 0, answer: -25, want: '−25 Ω',
+      slips: [{ value: 25, hint: "A capacitor's impedance is 1 ÷ jωC. Dividing by j turns +j into −j, so X is negative." },
+        { value: 0.04, hint: '0.04 S is ωC. The reactance is 1 ÷ ωC.' }],
+      task: 'A 127.3 µF capacitor sits on a 50 Hz supply. So ω = 2π × 50 = 314.2 rad/s. Write its impedance as jX. What is X, with its sign?',
+      hint: 'Work out ωC first. Then find 1 ÷ jωC.',
+      why: 'Z = 1 ÷ jωC, and 1 ÷ j = −j. Next, ωC = 314.2 × 0.0001273 = 0.04 S. And 1 ÷ 0.04 = 25. So Z = −j25 Ω, and X = −25 Ω. A coil goes the other way, to +jωL.' },
+    { show: true, name: 'Admittances add', pic: 'circ', cf: { supQ: true, ytags: true, capY: true, outl: true, pair: true }, tl: { ycab: 0.5, ymot: 1.0, ycap: 1.5, outl: 2.0, pair: 2.5, total: 3.0 }, dur: 3.6,
+      text: "Series and parallel parts combine just as resistances do, with complex numbers.[^2] Parallel parts are easiest flipped over. One over an impedance is its [[admittance]], Y, in siemens. It is the AC form of conductance. Its j part is the [[susceptance]]. The motor's Y is 1 ÷ (8 + j6) = 0.08 − j0.06 S. The capacitor's is +j0.04 S. Parallel admittances add, giving 0.08 − j0.02 S. Flipped back, that is 11.76 + j2.94 Ω. Add the cable's 0.5 + j0.2 Ω. The total is 12.26 + j3.14 Ω." },
+    { kind: 'typed', name: "The supply's ammeter", pic: 'circ', cf: { supQ: 'ask', total: true }, still: false, after: { sup: 0.2 }, rdur: 0.8,
+      ans: 'sup', unit: 'A', decimals: 1, answer: 18.2, want: '18.2 A',
+      slips: [{ value: 30.8, hint: 'That adds the meter readings. They are sizes only. These two currents peak at different moments.' },
+        { value: 13.2, hint: "Subtracting sizes works only for currents exactly opposite. Use 230 ÷ the total impedance's size." },
+        { value: 18.8, hint: "Use the impedance's size, not its real part. That is √(12.26² + 3.14²) = 12.66 Ω." }],
+      task: "The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. The total impedance is 12.26 + j3.14 Ω. What does the supply's ammeter read?",
+      hint: 'Find the size of the total impedance. Then divide 230 V by it.',
+      why: "The size of 12.26 + j3.14 Ω is 12.66 Ω. So 230 ÷ 12.66 = 18.2 A. That is less than the motor alone takes. The capacitor's current cancels part of the motor's." },
+    { show: true, name: 'Kirchhoff with arrows', pic: 'circ', ph: 'phasor', tiles: true, cf: { ytags: true, capY: true }, ctl: ['cap'], open: { cap: 4 }, still: { cap: 4 },
+      tl: { vs: 0.5, im: 1.0, ic: 1.7, is: 2.4, vm: 2.9, vc: 3.3, sum: 3.8 }, dur: 4.5,
+      text: "Kirchhoff's current law holds for the complex currents. Each current is a 50 Hz sine wave. Two such waves add to a third. Its arrow is the complex sum of theirs. At +j0.04 S, the motor's current lags its voltage by 36.9°. The capacitor's leads by 90°. Tip to tail, the two arrows land on the supply's 18.2 A. Round the loop, the cable's drop and the motor's 220.3 V land on the 230 V supply. Meter readings add only when the currents are in step. The capacitor's size can be changed." },
+    { kind: 'typed', name: "The motor's current", pic: 'motor', still: false, after: { amm: 0.2, lag: 0.6 }, rdur: 1.2,
+      ans: 'mot', unit: 'A', decimals: 1, answer: 21.9, want: '21.9 A',
+      slips: [{ value: 17.5, hint: 'That uses only the real part. The size of 0.08 − j0.06 S is √(0.08² + 0.06²) = 0.1 S.' },
+        { value: 30.6, hint: 'Sizes combine by Pythagoras, not by adding 0.08 and 0.06.' }],
+      task: 'With the capacitor off, the motor sees 218.6 V. Its admittance is 0.08 − j0.06 S. What current does it take?',
+      hint: "Current is voltage times admittance. Use the admittance's size.",
+      why: "Current is voltage times admittance. That is Ohm's law flipped over. The admittance's size is 0.1 S. So the motor takes 218.6 × 0.1 = 21.9 A. Its angle sits 36.9° behind the motor's voltage." },
+    { show: true, name: 'A bigger capacitor', pic: 'circ', ph: 'phasor', tiles: true, cf: { ytags: true, capY: true, off: true, trail0: 0 }, ctl: ['cap'], open: { cap: 4 }, still: { cap: 4 },
+      seq: [[0.8, 3.0, 0, 4]], dur: 3.4,
+      text: "As the capacitor grows, its current arrow grows. That arrow leads the motor's voltage by 90°. So it cancels more of the motor current's lagging part. The supply current swings toward the voltage and shrinks. Less current means a smaller drop in the cable. So the motor's voltage rises. With the capacitor off, the supply takes 21.86 A and the motor sees 218.6 V. At +j0.04 S they are 18.17 A and 220.3 V. The motor's own current barely moves." },
+    { kind: 'pick', name: 'Past the best point', pic: 'circ', ph: 'phasor', tiles: true, cf: { ytags: true, capY: true, trailRun: 4 }, open: { cap: 4 }, still: false,
+      rseq: [[0.2, 1.8, 4, 10]], after: { min: 1.8 }, rdur: 2.4,
+      task: 'Picture the capacitor growing past +j0.04 S, up to +j0.10 S. What does the supply current do?',
+      opts: ['It keeps shrinking', 'It shrinks to a smallest value, then grows again', 'It stays at 18.2 A'], want: 'It shrinks to a smallest value, then grows again',
+      hint: "Watch the capacitor's arrow at the node as it keeps growing.",
+      hints: { 'It keeps shrinking': "Past a point, the capacitor's leading current outweighs the motor's lagging part.", 'It stays at 18.2 A': "The capacitor's current keeps growing, so the sum at the node must move." },
+      why: "The supply current is smallest at +j0.06 S, at 17.7 A. There the capacitor's +j0.06 S cancels the motor's −j0.06 S. The pair looks like a plain 12.5 Ω. Only the cable's +j0.2 Ω keeps the current slightly out of step. Beyond that it leads. At +j0.10 S it is back up to 19.92 A. The motor's voltage still rises. A leading current through the cable's +j0.2 Ω lifts it." },
+    { show: true, name: 'The Thevenin fold', pic: 'circ', tiles: true, cf: { ytags: true, capY: true }, ctl: ['cap', 'thev'], open: { cap: 4, thev: true }, still: { cap: 4, thev: true },
+      fold: [0.6, 1.0], dur: 3.0,
+      text: "The Thevenin fold works on AC too. Remove the motor, and the cable and capacitor share the 230 V. The capacitor's share is 230 × (−j25) ÷ (0.5 − j24.8) = 231.8∠−1.16° V. The cable's +j0.2 Ω cancels part of the capacitor's −j25 Ω. So the pair's total is smaller than the capacitor alone. The capacitor's share comes out a little more than 230 V. Set the supply to zero, and the cable and capacitor sit in parallel. Together they make 0.51 + j0.19 Ω." },
+    { kind: 'typed', name: 'What the motor sees', pic: 'circ', cf: { thev: 'always', motQ: 'ask', loop: true }, still: false, after: { loop: 0.2, amm: 0.5, vm: 0.8 }, rdur: 1.4,
+      ans: 'thv', unit: 'Ω', decimals: 2, answer: 10.52, want: '10.52 Ω',
+      slips: [{ value: 14.7, hint: 'The size is √(8.51² + 6.19²), not 8.51 + 6.19 = 14.7 Ω.' },
+        { value: 10, hint: '10 Ω is the motor alone. Add the Thevenin impedance first, part by part.' },
+        { value: 8.51, hint: '8.51 Ω is only the real part. Take the size of 8.51 + j6.19 Ω.' }],
+      task: "The motor sees 231.8 V behind 0.51 + j0.19 Ω. The motor is 8 + j6 Ω. What is the size of the whole loop's impedance?",
+      hint: 'Add the two impedances part by part. Then take the size.',
+      why: "The loop is 8.51 + j6.19 Ω. Its size is √(8.51² + 6.19²) = 10.52 Ω. So the motor takes 231.8 ÷ 10.52 = 22.0 A. That matches the motor's ammeter, as it must. The fold copies what the motor sees." },
+    { show: true, name: 'The mesh grid', pic: 'circ', ph: 'mesh', cf: { rings: true }, tl: { r1: 0.5, r2: 1.0, diag: 1.5, off: 2.0, rhs: 2.5, res: 3.0, cap: 3.5 }, dur: 4.2,
+      text: "The mesh and nodal grids work too, with complex entries. One window holds the supply, cable and capacitor. The other holds the capacitor and motor. Down the diagonal go each window's total impedance, 0.5 − j24.8 Ω and 8 − j19 Ω. Off the diagonal goes minus the shared capacitor, +j25 Ω. The right side is 230 V and 0. A solver does the slow complex division. The rings come out at 18.17 A and 22.03 A. The capacitor carries their complex difference, 8.81 A, not 22.03 − 18.17." },
+    { kind: 'typed', name: 'Two loads in parallel', pic: 'par', still: false, after: { sup: 0.2, arr: 0.6 }, rdur: 1.2,
+      ans: 'mx1', unit: 'A', decimals: 1, answer: 14.5, want: '14.5 A',
+      slips: [{ value: 46, hint: 'The two currents are not in step. Add the admittances as complex numbers first.' },
+        { value: 4.6, hint: 'That uses only the j part. The sum is 0.06 + j0.02 S. Take its size.' }],
+      task: 'Two loads sit in parallel on 230 V. One is 6 + j8 Ω. The other is a capacitor of −j10 Ω. Each takes 23 A. What does the supply take?',
+      hint: 'Add the two admittances as complex numbers. Then multiply by 230 V.',
+      why: "The first load's Y is 0.06 − j0.08 S. The capacitor's is +j0.1 S. They add to 0.06 + j0.02 S, with a size of 0.0632 S. So 230 × 0.0632 = 14.5 A." },
+    { kind: 'typed', name: 'A source and a load', pic: 'sl', still: false, closing: true, after: { amm: 0.2, loop: 0.6 }, rdur: 1.2,
+      ans: 'mx2', unit: 'A', decimals: 1, answer: 18.5, want: '18.5 A',
+      slips: [{ value: 14.1, hint: 'The size is √(12² + 5²) = 13 Ω, not 12 + 5 = 17 Ω.' },
+        { value: 20, hint: 'Use the size of 12 + j5 Ω, not its real part. That size is 13 Ω.' }],
+      task: 'A source is 240 V behind 1 + j2 Ω. A load of 11 + j3 Ω connects to it. What current flows?',
+      hint: 'Add the impedances part by part. Then divide 240 V by the size.',
+      why: 'The loop is 12 + j5 Ω. Its size is √(12² + 5²) = 13 Ω. So 240 ÷ 13 = 18.5 A. This source would give the most power to a load of 1 − j2 Ω. Its resistance matches, and its reactance cancels the source\'s.' },
+  ];
+  const CLOSING = 'Next come unbalanced three-phase loads. The same tools work there, with three sources.';
+  const FINISH = 'Turn each part into its impedance at the supply frequency. Then Kirchhoff, mesh, nodal and Thevenin work as they do on DC. Add currents and voltages as complex numbers. Meter readings add only when the currents are in step.';
+  const PICK = 'Tap one of the answers.';
+
+  // ---------- each step's state ----------
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, mode = 'open';
+  let REC = null, latest = 0, earliest = Infinity, FORCE = false, OVR = null;
+  const has = (d, k) => !!d.ctl && d.ctl.indexOf(k) >= 0;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const capFmt = (k) => (k <= 0 ? 'off' : '+j' + f2(k / 100) + NB + 'S');
+  const CTL = {
+    cap: K.control({ id: 'cap', label: 'Capacitor', hint: 'Its admittance, in siemens', min: 0, max: KMAX, step: 1, value: 4, fmt: capFmt, into: '#c-cap' }),
+    thev: K.toggle({ id: 'thev', label: 'Thevenin', value: false, into: '#c-thev' }),
+  };
+  const sig = () => ['cap', 'thev'].map((k) => String(CTL[k].get())).join('|');
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; mode = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') { st.tries += 1; return; }
+    startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || finished) return;
+    applyOpen(i);
+    mode = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; waiting = false; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  // What a screen opens with: its controls where it says.
+  function applyOpen(i) {
+    const o = STEPS[i].open || {};
+    Object.keys(o).forEach((k) => { if (CTL[k]) CTL[k].set(o[k], true); });
+    lastSig = sig();
+  }
+  // The state a step's picture shows: its own controls where Dan has them, the rest as it opens.
+  function stateOf(d) {
+    const o = d.open || {};
+    const g = (k) => (OVR && OVR[k] !== undefined ? OVR[k] : !FORCE && has(d, k) ? CTL[k].get() : o[k]);
+    const c = g('cap'), t = g('thev');
+    return { cap: c == null ? 4 : +c, thev: !!t };
+  }
+  function seqAt(seq, fn) { let p = seq[0][2]; seq.forEach((q) => { const a = fn(q[0], q[1] - q[0]); if (a > 0) p = a >= 1 ? q[3] : q[2] + (q[3] - q[2]) * a; }); return p; }
+  // The capacitor's setting now, in hundredths of a siemens.
+  function kShown(d, st) {
+    if (d.seq && mode === 'open') return seqAt(d.seq, demo);
+    if (d.rseq && solved(st)) return mode === 'run' ? seqAt(d.rseq, after) : d.rseq[d.rseq.length - 1][3];
+    return stateOf(d).cap;
+  }
+  // How much of the full circuit (fa) and of the Thevenin fold (ft) is drawn.
+  function foldShown(d) {
+    if (d.fold && mode === 'open') return { fa: 1 - demo(d.fold[0], 0.8), ft: demo(d.fold[1], 0.8) };
+    if (d.cf && d.cf.thev === 'always') return { fa: 0, ft: 1 };
+    const t = stateOf(d).thev;
+    return { fa: t ? 0 : 1, ft: t ? 1 : 0 };
+  }
+
+  // One animation plays each demonstration and the motion after an answer; with reduced motion
+  // (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && !waiting && T !== Infinity) { T = Infinity; paint(); } });
+  let waiting = false, seen = true;
+  function play(dur, wait) {
+    waiting = false;
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }
+    motionEnd = dur; T = 0;
+    if (wait && !seen) { anim.pause(); waiting = true; return; }
+    anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const svg1 = el('circ'), svg2 = el('ph'), art1 = el('art1'), art2 = el('art2'), hdl = el('hdl');
+  if (typeof IntersectionObserver === 'function') {
+    seen = false;
+    new IntersectionObserver((es) => {
+      const e = es[es.length - 1];
+      seen = e.isIntersecting && e.intersectionRatio >= 0.5;
+      if (seen && waiting && !finished) { waiting = false; anim.play(); }
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(svg1);
+  }
+  let into = null, base = art1;
+  const add_ = (n) => (into || base).appendChild(n);
+  function arr(t0, d) { if (t0 + d > latest) latest = t0 + d; if (t0 < earliest) earliest = t0; return K.arrive(T, t0, d); }
+  const demo = (t, d) => (mode === 'open' ? arr(t, d) : 1);      // a demonstration's timetable
+  const after = (t, d) => (mode === 'run' ? arr(t, d) : 1);      // the motion after a right answer
+  function part(a, rise, draw) { if (a <= 0.001) return; const g = add_(K.svg('g')); K.fade(g, Math.min(1, a), rise); const keep = into; into = g; draw(); into = keep; }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add_(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const rc = (x, y, w, h, cls, rx) => add_(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add_(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add_(K.svg('path', { class: cls, d }));
+  const W = (pts, cls) => pth('M' + pts.map((q) => r1(q[0]) + ' ' + r1(q[1])).join(' L'), cls || 'wire');
+  function tx(x, y, s, cls, anchor) {
+    const t = add_(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }));
+    String(s).split('?').forEach((p, k) => { if (k) t.appendChild(K.svg('tspan', { class: 'qq' }, '?')); if (p) t.appendChild(document.createTextNode(p)); });
+    return t;
+  }
+  // Text widths in drawing units (13 px labels), a little generous.
+  const twid = (s, bold) => { let w = 0; for (const ch of String(s)) w += /[ .,:;'’]/.test(ch) ? 0.3 : /[−×÷+=()∠]/.test(ch) ? 0.62 : /[mMWµΩ]/.test(ch) ? 0.82 : 0.6; return w * 13 * (bold ? 1.1 : 1); };
+  // An arrow from p0 to p1, its head at p1, in one of the keyed colours.
+  function arrowV(p0, p1, k) {
+    const dx = p1.x - p0.x, dy = p1.y - p0.y, L = Math.hypot(dx, dy);
+    if (L < 0.5) return;
+    const ux = dx / L, uy = dy / L, h = Math.min(10, L * 0.7), w = h * 0.55, hb = { x: p1.x - ux * h, y: p1.y - uy * h };
+    if (L - h > 0.5) ln(p0.x, p0.y, hb.x + ux * 1.5, hb.y + uy * 1.5, 'a' + k);
+    pth('M' + r1(p1.x) + ' ' + r1(p1.y) + ' L' + r1(hb.x - uy * w) + ' ' + r1(hb.y + ux * w) + ' L' + r1(hb.x + uy * w) + ' ' + r1(hb.y - ux * w) + ' Z', 'h' + k);
+  }
+  // A tag: rows of text 17 units apart; returns its box.
+  function tag(x, y, rows, anchor) {
+    let y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity, yy = y;
+    rows.filter(Boolean).forEach((r) => {
+      const w = twid(r[0], r[1] === 'kl'), a = r[2] == null ? 1 : r[2], xs = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
+      part(a, 0, () => tx(x, yy, r[0], r[1], anchor));
+      x0 = Math.min(x0, xs); x1 = Math.max(x1, xs + w); y0 = Math.min(y0, yy - 11); y1 = Math.max(y1, yy + 4); yy += 17;
+    });
+    return { x0, x1, y0, y1 };
+  }
+  const sine = (x, y) => 'M' + (x - 7) + ' ' + y + ' q 3.5 -7 7 0 t 7 0';
+  const meter = (cx, cy, w, text, a) => { rc(cx - w / 2, cy - 11, w, 22, 'mtr', 5); part(a == null ? 1 : a, 0, () => tx(cx, cy + 4.5, text, 'mv')); };
+
+  // ---------- the circuit ----------
+  const TY = 66, BY = 200, SX = 26, SY = 131, KX = 184, MX = 258, VX = 310, MY = 150, AY = 100, HX = 212, HB = 194, HSTEP = 7;
+  const knobY = (k) => HB - HSTEP * k;
+  // A mesh ring: a clockwise arc with its head, its name inside.
+  function ring(cx, cy, r, name) {
+    const a0 = -100 * Math.PI / 180, a1 = 190 * Math.PI / 180, p = (a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const s = p(a0), e = p(a1);
+    pth('M' + r1(s[0]) + ' ' + r1(s[1]) + ' A ' + r + ' ' + r + ' 0 1 1 ' + r1(e[0]) + ' ' + r1(e[1]), 'ringA');
+    const tx0 = -Math.sin(a1), ty0 = Math.cos(a1), hx = e[0] + tx0 * 7, hy = e[1] + ty0 * 7;
+    pth('M' + r1(hx) + ' ' + r1(hy) + ' L' + r1(e[0] - ty0 * 4.5) + ' ' + r1(e[1] + tx0 * 4.5) + ' L' + r1(e[0] + ty0 * 4.5) + ' ' + r1(e[1] - tx0 * 4.5) + ' Z', 'hS');
+    tx(cx, cy + 4.5, name, 'rl');
+  }
+  // o: B, fa / ft (full circuit / Thevenin fold), A (arrivals), ytags, capY, the meters' texts, outl, low, rings, knob.
+  function drawCirc(o) {
+    const n = net(o.B), th = thev(o.B), A = o.A, nums = A('nums'), k = o.B * 100, onStep = Math.abs(k - Math.round(k)) < 1e-9;
+    const capRows = [['Capacitor', 'kl'],
+      o.capY ? [o.B > 0 ? 'Y = +j' + (onStep ? f2 : f3)(o.B) + NB + 'S' : 'Y = 0' + NB + 'S', 'tl', A('ycap')] : null,
+      [o.B > 0 ? 'Z = ' + MINUS + 'j' + nm(1 / o.B) + NB + 'Ω' : 'Z: open circuit', 'tl'],
+      [o.B > 0 ? f1(uF(o.B)) + NB + 'µF' : 'switched off', 'tl']];
+    let boxM = null, boxK = null;
+    part(A('all'), 0, () => {
+      // wires both drawings share
+      W([[SX, SY - 13], [SX, TY], [37, TY]]); W([[87, TY], [100, TY]]); W([[140, TY], [VX, TY], [VX, MY - 11]]);
+      W([[SX, SY + 13], [SX, BY], [VX, BY], [VX, MY + 11]]);
+      W([[MX, TY], [MX, AY - 11]]); W([[MX, AY + 11], [MX, MY - 15]]); W([[MX, MY + 15], [MX, BY]]);
+      circ(MX, TY, 3, 'jn'); circ(MX, BY, 3, 'jn');
+      circ(SX, SY, 13, 'src'); pth(sine(SX, SY), 'wire');
+      circ(MX, MY, 15, 'src'); tx(MX, MY + 4.5, 'M', 'nm');
+      meter(MX, AY, 50, o.motT, nums * o.motA);
+      meter(VX, MY, 54, o.voltT, nums * o.voltA);
+      // the supply's meter, the cable and the capacitor: what the fold replaces
+      part(o.fa, 0, () => {
+        meter(62, TY, 50, o.supT, nums * o.supA);
+        rc(100, TY - 6, 40, 12, 'res', 1.5);
+        W([[94, TY], [94, AY], [97, AY]]); W([[143, AY], [146, AY], [146, TY]]); circ(94, TY, 2.5, 'jn'); circ(146, TY, 2.5, 'jn');
+        meter(120, AY, 46, volts(n.Vc), nums);
+        circ(KX, TY, 3, 'jn'); circ(KX, BY, 3, 'jn');
+        W([[KX, TY], [KX, AY - 11]]); W([[KX, AY + 11], [KX, 146]]); W([[KX, 154], [KX, BY]]);
+        ln(KX - 14, 146, KX + 14, 146, 'plate'); ln(KX - 14, 154, KX + 14, 154, 'plate');
+        meter(KX, AY, 50, amps(n.Ic), nums);
+        if (o.knob) { ln(HX, knobY(KMAX), HX, knobY(0), 'trk'); circ(HX, knobY(k), 8, 'knob'); }
+        part(A('tcab'), 0, () => tag(96, 16, [['Cable', 'kl'], ['Z = ' + cz(ZC) + NB + 'Ω', 'tl'], o.ytags ? ['Y = ' + cz(YC) + NB + 'S', 'tl', A('ycab')] : null], 'start'));
+        part(A('tcap'), 0, () => { boxK = tag(166, 140, capRows, 'end'); });
+        tx(8, 220, nm(VS.re) + NB + 'V, ' + FHZ + NB + 'Hz', 'tl', 'start');
+      });
+      part(o.ft, 0, () => {
+        W([[37, TY], [87, TY]]);
+        rc(100, TY - 6, 40, 12, 'res', 1.5);
+        tag(96, 33, [['Thevenin impedance', 'kl'], ['Z = ' + cz(th.Z) + NB + 'Ω', 'tl']], 'start');
+        tag(8, 220, [['Thevenin source', 'kl'], [polar(th.V, 1, 'V'), 'tl']], 'start');
+      });
+      part(A('tmot'), 0, () => { boxM = tag(MX, 220, [['Motor', 'kl'], ['Z = ' + cz(ZM) + NB + 'Ω', 'tl'], o.ytags ? ['Y = ' + cz(YM) + NB + 'S', 'tl', A('ymot')] : null], 'middle'); });
+      if (o.outl) part(o.outl, 0, () => [boxM, boxK].forEach((b) => { if (b) rc(b.x0 - 5, b.y0 - 3, b.x1 - b.x0 + 10, b.y1 - b.y0 + 6, 'outl', 6); }));
+      (o.low || []).forEach((r, j) => part(r[2] == null ? 1 : r[2], 0, () => tx(8, o.lowY + 17 * j, r[0], r[1], 'start')));
+      if (o.rings) { part(o.rings[0], 0, () => ring(62, 160, 16, 'I₁')); part(o.rings[1], 0, () => ring(221, 166, 14, 'I₂')); }
+    });
+    const low = (o.low || []).length;
+    return { y0: 0, y1: Math.max(o.ytags ? 262 : 246, low ? o.lowY + 17 * (low - 1) + 9 : 0) };
+  }
+
+  // ---------- the phasor drawing ----------
+  // Currents at the node: origin O, 8.3 units an amp. Volts: the tips close up, 8 units a volt from 212 V.
+  const OX = 20, OY = 108, KA = 8.3, FX0 = 184, FY0 = 40, FW = 152, FH = 120, V0 = 212, KV = 8, VY0 = FY0 + 6 * KV;
+  const P = (z) => ({ x: OX + z.re * KA, y: OY - z.im * KA });
+  const Q = (z) => ({ x: FX0 + (z.re - V0) * KV, y: VY0 - z.im * KV });
+  const KEY = { S: 'supply', M: 'motor', C: 'capacitor', K: 'cable' };
+  function drawPh(B, A, o) {
+    const n = net(B);
+    tx(8, 16, 'Currents at the node', 'kl', 'start');
+    tx(FX0, 16, 'Volts round the loop', 'kl', 'start');
+    tx(FX0, 32, 'the tips, close up', 'tm', 'start');
+    // the currents
+    part(A('vs'), 0, () => ln(OX, OY, OX + 154, OY, 'refl'));
+    if (o.off) arrowV(P(ZERO), P(net(0).Is), 'O');
+    if (o.trail && o.trail[1] > o.trail[0] + 1e-6) {
+      const pts = [];
+      for (let b = o.trail[0]; b < o.trail[1]; b += 0.002) pts.push(P(net(b).Is));
+      pts.push(P(net(o.trail[1]).Is));
+      pth('M' + pts.map((q) => r1(q.x) + ' ' + r1(q.y)).join(' L'), 'trail');
+    }
+    const aM = A('im'), aC = A('ic');
+    if (aM > 0.001) arrowV(P(ZERO), P(scl(n.Im, aM)), 'M');
+    if (aC > 0.001 && mag(n.Ic) > 1e-9) arrowV(P(n.Im), P(add(n.Im, scl(n.Ic, aC))), 'C');
+    part(A('is'), 0, () => { arrowV(P(ZERO), P(n.Is), 'S'); const t = P(n.Is); circ(t.x, t.y, 7, 'ring'); });
+    if (o.minA) part(o.minA, 0, () => { const s = net(0.06).Is, m = P(s); circ(m.x, m.y, 7, 'ring2'); tx(m.x - 12, m.y + 16, 'smallest, ' + U(f1(mag(s)), 'A'), 'tl', 'end'); });
+    // the volts, close up on the tips
+    rc(FX0, FY0, FW, FH, 'frame', 8);
+    part(A('vs'), 0, () => { arrowV(Q(C(V0)), Q(VS), 'S'); const t = Q(VS); tx(t.x - 12, n.Vm.im < 0 ? VY0 - 9 : VY0 + 19, U('230', 'V'), 'tl', 'end'); });
+    part(A('vm'), 0, () => arrowV(Q(C(V0, n.Vm.im * V0 / n.Vm.re)), Q(n.Vm), 'M'));
+    part(A('vc'), 0, () => { arrowV(Q(n.Vm), Q(VS), 'K'); const t = Q(VS); circ(t.x, t.y, 7, 'ring'); });
+    tx(FX0 + 2, FY0 + FH + 16, '← all start at 0' + NB + 'V', 'tm', 'start');
+    // the key
+    const rows = [['S', KEY.S], ['M', KEY.M], ['C', KEY.C], ['K', KEY.K], ['ref', 'supply volts, 0°']];
+    if (o.off) rows.push(['O', 'capacitor off']);
+    if (o.trail) rows.push(['T', "supply tip's path"]);
+    rows.forEach((r, j) => {
+      const y = 196 + 17 * j;
+      if (r[0] === 'ref') ln(186, y - 4.5, 206, y - 4.5, 'refl');
+      else if (r[0] === 'T') ln(186, y - 4.5, 206, y - 4.5, 'trail');
+      else ln(186, y - 4.5, 206, y - 4.5, 'a' + r[0]);
+      tx(212, y, r[1], 'tl', 'start');
+    });
+    // the meter numbers, added as plain numbers
+    const sm = Math.round(mag(n.Im) * 10) / 10 + Math.round(mag(n.Ic) * 10) / 10, strike = f1(sm) !== f1(mag(n.Is));
+    const sv_ = el('sumv');
+    el('sumline').style.opacity = String(Math.min(1, A('sum')));
+    sv_.textContent = f1(mag(n.Im)) + ' + ' + f1(mag(n.Ic)) + ' = ' + U(f1(sm), 'A');
+    sv_.className = strike ? 'struck' : '';
+    el('sumr').textContent = 'the supply reads ' + amps(n.Is);
+    REC.sumDom = sv_.textContent + '|' + (strike ? 'struck' : 'plain');
+    REC.sum = { text: f1(mag(n.Im)) + ' + ' + f1(mag(n.Ic)) + ' = ' + f1(sm), strike };
+    REC.said2 = 'Currents at the node: the motor current and the capacitor current, drawn tip to tail, land on the supply current of ' + f2(mag(n.Is)) +
+      ' amps. Volts round the loop, close up on the tips: the motor\'s ' + f1(mag(n.Vm)) + ' volts and the cable\'s ' + f2(mag(n.Vc)) + ' volts land on the 230 volt supply. The meter numbers ' +
+      (strike ? 'added as plain numbers make ' + f1(sm) + ', not the supply\'s ' + f1(mag(n.Is)) + '.' : 'add up to the supply\'s reading.');
+    return { y0: 0, y1: Math.max(240, 196 + 17 * (rows.length - 1) + 8) };
+  }
+
+  // ---------- the mesh grid card ----------
+  function bracket(x, y0, y1, right) { const s = right ? -6 : 6; pth('M' + (x + s) + ' ' + y0 + ' L' + x + ' ' + y0 + ' L' + x + ' ' + y1 + ' L' + (x + s) + ' ' + y1, 'brk'); }
+  function drawMesh(B, A) {
+    const m = mesh(B);
+    tx(8, 16, 'Mesh grid, in ohms and volts', 'kl', 'start');
+    bracket(12, 30, 84); bracket(160, 30, 84, true);
+    part(A('diag'), 0, () => { tx(58, 50, cz(m.a), 'tl'); tx(126, 76, cz(m.d), 'tl'); });
+    part(A('off'), 0, () => { tx(126, 50, cz(m.b), 'tl'); tx(58, 76, cz(m.b), 'tl'); });
+    bracket(172, 30, 84); bracket(204, 30, 84, true);
+    tx(188, 50, 'I₁', 'rl'); tx(188, 76, 'I₂', 'rl');
+    tx(218, 63, '=', 'tl');
+    part(A('rhs'), 0, () => { bracket(232, 30, 84); bracket(280, 30, 84, true); tx(256, 50, U(nm(VS.re), 'V'), 'tl'); tx(256, 76, '0', 'tl'); });
+    part(A('res'), 0, () => {
+      tx(8, 114, 'The solver gives', 'kl', 'start');
+      tx(8, 132, 'I₁ = ' + polar(m.I1, 2, 'A'), 'tl', 'start');
+      tx(8, 150, 'I₂ = ' + polar(m.I2, 2, 'A'), 'tl', 'start');
+    });
+    part(A('cap'), 0, () => {
+      tx(8, 176, 'Capacitor: I₁ ' + MINUS + ' I₂ = ' + U(f2(mag(m.Ik)), 'A'), 'nm', 'start');
+      tx(8, 194, 'not', 'tl', 'start');
+      tx(34, 194, f2(mag(m.I2)) + ' ' + MINUS + ' ' + f2(mag(m.I1)), 'wr', 'start');
+    });
+    REC.said2 = 'The mesh grid: down the diagonal ' + cz(m.a) + ' and ' + cz(m.d) + ' ohms, off it ' + cz(m.b) + ' ohms; the right side 230 volts and 0. The solver gives ring currents of ' +
+      f2(mag(m.I1)) + ' and ' + f2(mag(m.I2)) + ' amps; the capacitor carries their complex difference, ' + f2(mag(m.Ik)) + ' amps.';
+    return { y0: 0, y1: 204 };
+  }
+
+  // The main picture: the circuit, and beside it the phasor drawing or the mesh grid.
+  function drawMain(i, d, st) {
+    const sv = solved(st), tl = d.tl || {}, cf = d.cf || {};
+    const A = (k) => (tl[k] != null ? demo(tl[k], 0.6) : 1);
+    const L = (k) => (d.after && d.after[k] != null ? (sv ? after(d.after[k], 0.6) : 0) : 1);
+    const k = kShown(d, st), B = k / 100;
+    // the slider follows a demonstration and rests on the screen's exact setting
+    if (!FORCE && has(d, 'cap') && d.seq && mode === 'open') { const kk = Math.round(k); if (CTL.cap.get() !== kk) { CTL.cap.set(kk, true); lastSig = sig(); } }
+    const fo = foldShown(d), n = net(B);
+    const ask = (q, key) => (q === 'ask' ? (sv ? [null, L(key)] : ['?', 1]) : q ? ['?', 1] : [null, 1]);
+    const sq = ask(cf.supQ, 'sup'), mq = ask(cf.motQ, 'amm'), vq = ask(cf.motQ, 'vm');
+    const low = [];
+    if (cf.pair) low.push(['Motor and capacitor', 'kl', A('pair')], ['Y = ' + cz(n.Yp) + NB + 'S', 'tl', A('pair')], ['Z = ' + cz(n.Zp) + NB + 'Ω', 'tl', A('pair')]);
+    if (cf.pair || cf.total) low.push(['Total', 'kl', A('total')], ['Z = ' + cz(n.Zt) + NB + 'Ω', 'tl', A('total')]);
+    if (cf.loop) { const lp = add(thev(B).Z, ZM); low.push(['Round the loop', 'kl', L('loop')], ['Z = ' + cz(lp) + NB + 'Ω, size ' + U(nm(mag(lp)), 'Ω'), 'tl', L('loop')]); }
+    const knob = !FORCE && has(d, 'cap') && fo.fa > 0.5;
+    base = art1;
+    const box = drawCirc({ B, fa: fo.fa, ft: fo.ft, A, ytags: !!cf.ytags, capY: !!cf.capY, outl: cf.outl ? A('outl') : 0, low, lowY: cf.loop ? 262 : 237, knob,
+      supT: sq[0] || amps(n.Is), supA: sq[1], motT: mq[0] || amps(n.Im), motA: mq[1], voltT: vq[0] || volts(n.Vm), voltA: vq[1],
+      rings: cf.rings ? [A('r1'), A('r2')] : null });
+    if (knob) { hdl.setAttribute('cx', HX); hdl.setAttribute('cy', r1(knobY(k))); hdl.removeAttribute('display'); }
+    let box2 = null;
+    base = art2;
+    if (d.ph === 'phasor') {
+      const trail = cf.off ? [0, B] : cf.trailRun != null && sv ? [cf.trailRun / 100, B] : null;
+      box2 = drawPh(B, A, { off: !!cf.off, trail, minA: cf.trailRun != null && sv ? L('min') : 0 });
+    } else if (d.ph === 'mesh') box2 = drawMesh(B, A);
+    base = art1;
+    if (d.tiles) {
+      REC.tileL = ['Supply current', 'Motor voltage', 'Motor current', 'Capacitor current'];
+      REC.tiles = [U(f2(mag(n.Is)), 'A'), U(f1(mag(n.Vm)), 'V'), U(f2(mag(n.Im)), 'A'), U(f2(mag(n.Ic)), 'A')];
+      REC.angs = ['∠' + ang(n.Is), '∠' + ang(n.Vm), '∠' + ang(n.Im), B > 0 ? '∠' + ang(n.Ic) : 'off'];
+    }
+    REC.k = k; REC.fold = fo;
+    REC.said = (fo.ft > 0.5 ? 'The motor, 8 plus j6 ohms, fed by its Thevenin source of ' + f1(mag(thev(B).V)) + ' volts behind ' + cz(thev(B).Z) + ' ohms'
+      : 'A 230 volt, 50 hertz supply feeds the motor, 8 plus j6 ohms, through a cable of 0.5 plus j0.2 ohms; a capacitor sits across the motor, ' + (B > 0 ? 'set to plus j' + f2(B) + ' siemens' : 'switched off')) +
+      '. Meters read ' + (fo.fa > 0.5 ? 'the supply ' + (sq[0] || amps(n.Is)) + ', the capacitor ' + amps(n.Ic) + ', ' : '') + 'the motor ' + (mq[0] || amps(n.Im)) + ' at ' + (vq[0] || volts(n.Vm)) + '.';
+    return { box, box2 };
+  }
+
+  // ---------- the puzzles' own pictures ----------
+  // A voltage arrow along 0° and a current arrow lagging it, with the angle between them.
+  function drawLag(o) {
+    const O = { x: o.ox, y: o.oy }, r = o.ang * Math.PI / 180, tip = { x: o.ox + o.ilen * Math.cos(r), y: o.oy + o.ilen * Math.sin(r) };
+    const va = (o.vAng || 0) * Math.PI / 180, vt = { x: o.ox + o.vlen * Math.cos(va), y: o.oy - o.vlen * Math.sin(va) };
+    if (o.ref) { ln(o.ox, o.oy, o.ox + o.vlen + 8, o.oy, 'refl'); tx(o.ox + o.vlen + 8, o.oy + 16, '0°', 'tm', 'end'); }
+    part(o.aV == null ? 1 : o.aV, 0, () => { arrowV(O, vt, 'S'); tx(vt.x, vt.y - 10, o.vLab, 'tl', 'end'); });
+    part(o.aI, 0, () => {
+      arrowV(O, tip, 'M'); tx(tip.x + 8, tip.y + 16, o.iLab, 'tl', 'start');
+      const R = 40;
+      pth('M' + r1(o.ox + R) + ' ' + r1(o.oy) + ' A ' + R + ' ' + R + ' 0 0 1 ' + r1(o.ox + R * Math.cos(r)) + ' ' + r1(o.oy + R * Math.sin(r)), 'wedge');
+      part(o.aA == null ? 1 : o.aA, 0, () => tx(o.ox + 50, o.oy + 27, o.angLab, 'rd', 'start'));
+    });
+  }
+  function drawRecall(d, st) {
+    const sv = solved(st), I = dvd(polarC(230, 10), polarC(10, 36.87)), late = sv ? after(d.after.ang, 0.6) : 1;
+    drawLag({ ox: 30, oy: 60, vlen: 230, vAng: 10, ref: true, vLab: '230∠10°' + NB + 'V', ilen: mag(I) * 6, ang: -arg(I), aI: 1, iLab: sv ? 'current, ' + U(nm(mag(I)), 'A') : 'current',
+      angLab: sv ? fx(arg(I), 2) + '°' : '?', aA: late });
+    REC.said = 'A 0 degree line, a voltage arrow of 230 volts at 10 degrees above it, and the current arrow below the line.' + (sv ? ' The current sits at minus ' + fx(-arg(I), 2) + ' degrees.' : '');
+    return { y0: 0, y1: 176 };
+  }
+  function drawCapZ(d, st) {
+    const sv = solved(st), L = (k) => (sv ? after(d.after[k], 0.6) : 0), x = 60, Cuf = 127.3, Z = dvd(ONE, C(0, OMEGA * Cuf * 1e-6));
+    circ(x, 40, 4.5, 'term'); W([[x, 44.5], [x, 96]]); ln(x - 16, 96, x + 16, 96, 'plate'); ln(x - 16, 104, x + 16, 104, 'plate'); W([[x, 104], [x, 175.5]]); circ(x, 180, 4.5, 'term');
+    tag(88, 70, [['Capacitor', 'kl'], [f1(Cuf) + NB + 'µF at ' + FHZ + NB + 'Hz', 'tl'], ['ω = ' + f1(OMEGA) + NB + 'rad/s', 'tl']], 'start');
+    if (!sv) tx(88, 121, 'Z = ?', 'rd', 'start'); else part(L('z'), 0, () => tx(88, 121, 'Z = ' + cz(Z) + NB + 'Ω', 'rd', 'start'));
+    const ax = 226, oy = 100, kk = 3;
+    ln(ax, 34, ax, 186, 'ax'); ln(ax - 5, oy, ax + 5, oy, 'ax'); tx(ax - 9, oy + 4.5, '0', 'tk', 'end');
+    tx(ax + 8, 44, '+j: coils', 'tl', 'start'); tx(ax + 8, 197, MINUS + 'j: capacitors', 'tl', 'start');
+    part(L('z'), 0, () => { arrowV({ x: ax, y: oy }, { x: ax, y: oy - Z.im * kk }, 'C'); tx(ax + 10, oy + 40, cz(Z) + NB + 'Ω', 'rd', 'start'); });
+    REC.said = 'A 127.3 microfarad capacitor at 50 hertz, and a line of reactance: plus j for coils upward, minus j for capacitors downward.' + (sv ? ' Its impedance is minus j25 ohms, drawn downward.' : '');
+    return { y0: 26, y1: 206 };
+  }
+  function drawMotor(d, st) {
+    const sv = solved(st), L = (k) => (sv ? after(d.after[k], 0.6) : 0), V = 218.6, I = V * mag(YM), x = 50;
+    circ(x, 34, 4.5, 'term'); W([[x, 38.5], [x, 55]]); W([[x, 77], [x, 115]]); W([[x, 145], [x, 195.5]]); circ(x, 200, 4.5, 'term');
+    circ(x, 92, 2.5, 'jn'); circ(x, 168, 2.5, 'jn');
+    W([[x, 92], [110, 92], [110, 119]]); W([[110, 141], [110, 168], [x, 168]]);
+    circ(x, 130, 15, 'src'); tx(x, 134.5, 'M', 'nm');
+    meter(x, 66, 50, sv ? U(f1(I), 'A') : '?', sv ? L('amm') : 1);
+    meter(110, 130, 54, U(f1(V), 'V'));
+    tag(8, 224, [['Motor', 'kl'], ['Z = ' + cz(ZM) + NB + 'Ω', 'tl'], ['Y = ' + cz(YM) + NB + 'S', 'tl']], 'start');
+    if (sv) drawLag({ ox: 176, oy: 74, vlen: 140, vLab: 'voltage', ilen: 110, ang: -arg(YM), aV: L('lag'), aI: L('lag'), iLab: 'current', angLab: f1(-arg(YM)) + '°' });
+    REC.said = 'The motor, 8 plus j6 ohms, with a voltmeter reading ' + f1(V) + ' volts across it and an ammeter reading ' + (sv ? f1(I) + ' amps' : 'a question mark') + '.' +
+      (sv ? ' Beside it, its current lags its voltage by ' + f1(-arg(YM)) + ' degrees.' : '');
+    return { y0: 22, y1: 266 };
+  }
+  function drawPar(d, st) {
+    const sv = solved(st), L = (k) => (sv ? after(d.after[k], 0.6) : 0), c = MIX1;
+    const I1 = dvd(C(c.V), c.Z1), I2 = dvd(C(c.V), c.Z2), Is = add(I1, I2);
+    W([[30, 112], [30, 60], [65, 60]]); W([[115, 60], [290, 60], [290, 81]]); W([[30, 138], [30, 190], [290, 190], [290, 129]]);
+    circ(30, 125, 13, 'src'); pth(sine(30, 125), 'wire'); tx(48, 129.5, U(nm(c.V), 'V'), 'tl', 'start');
+    circ(180, 60, 3, 'jn'); circ(180, 190, 3, 'jn');
+    W([[180, 60], [180, 81]]); W([[180, 103], [180, 113]]); rc(174, 113, 12, 24, 'res', 1.5); W([[180, 137], [180, 190]]);
+    tx(168, 129.5, cz(c.Z1) + NB + 'Ω', 'tl', 'end');
+    W([[290, 103], [290, 121]]); ln(276, 121, 304, 121, 'plate'); ln(276, 129, 304, 129, 'plate');
+    tx(270, 129.5, cz(c.Z2) + NB + 'Ω', 'tl', 'end');
+    meter(180, 92, 50, amps(I1)); meter(290, 92, 50, amps(I2));
+    meter(90, 60, 50, sv ? amps(Is) : '?', sv ? L('sup') : 1);
+    tx(8, 224, 'Currents at the node', 'kl', 'start');
+    const o = { x: 24, y: 252 }, s = 3.5, p = (z) => ({ x: o.x + z.re * s, y: o.y - z.im * s });
+    if (!sv) tx(60, 280, '?', 'rd');
+    part(L('arr'), 0, () => {
+      arrowV(p(ZERO), p(I1), 'M'); arrowV(p(I1), p(Is), 'C'); arrowV(p(ZERO), p(Is), 'S'); const t = p(Is); circ(t.x, t.y, 7, 'ring');
+      [['M', 'load'], ['C', 'capacitor'], ['S', 'supply']].forEach((r, j) => { const y = 252 + 17 * j; ln(150, y - 4.5, 170, y - 4.5, 'a' + r[0]); tx(176, y, r[1], 'tl', 'start'); });
+    });
+    REC.said = 'A 230 volt supply feeds two loads in parallel: 6 plus j8 ohms and a capacitor of minus j10 ohms, each with an ammeter reading 23.0 amps. The supply\'s ammeter reads ' +
+      (sv ? f1(mag(Is)) + ' amps, and below, the two currents drawn tip to tail land on it.' : 'a question mark.');
+    return { y0: 40, y1: 336 };
+  }
+  function drawSL(d, st) {
+    const sv = solved(st), L = (k) => (sv ? after(d.after[k], 0.6) : 0), c = MIX2, Zl = add(c.Zs, c.Zl), I = dvd(C(c.V), Zl);
+    rc(8, 26, 150, 182, 'frame', 10); tx(12, 18, 'The source', 'kl', 'start');
+    W([[40, 112], [40, 60], [100, 60]]); W([[140, 60], [175, 60]]); W([[225, 60], [290, 60], [290, 105]]); W([[290, 145], [290, 190], [40, 190], [40, 138]]);
+    circ(40, 125, 13, 'src'); pth(sine(40, 125), 'wire'); tx(58, 129.5, U(nm(c.V), 'V'), 'tl', 'start');
+    rc(100, 54, 40, 12, 'res', 1.5); tx(120, 46, cz(c.Zs) + NB + 'Ω', 'tl');
+    rc(284, 105, 12, 40, 'res', 1.5); tx(278, 114, 'Load', 'kl', 'end'); tx(278, 131, cz(c.Zl) + NB + 'Ω', 'tl', 'end');
+    meter(200, 60, 50, sv ? amps(I) : '?', sv ? L('amm') : 1);
+    part(L('loop'), 0, () => tx(8, 232, 'Round the loop: ' + cz(Zl) + NB + 'Ω, size ' + U(nm(mag(Zl)), 'Ω'), 'tl', 'start'));
+    REC.said = 'A source of 240 volts behind 1 plus j2 ohms feeds a load of 11 plus j3 ohms. The ammeter reads ' + (sv ? f1(mag(I)) + ' amps; the loop is 12 plus j5 ohms, size 13 ohms.' : 'a question mark.');
+    return { y0: 4, y1: 242 };
+  }
+
+  // The pictures for a step now; returns what they drew, for the checks.
+  function scene(i, st) {
+    const d = STEPS[i];
+    art1.textContent = ''; art2.textContent = '';
+    into = null; base = art1;
+    hdl.setAttribute('display', 'none');
+    REC = { texts: [], texts2: [], tiles: null, angs: null, tileL: null, said: '', said2: '', sum: null, sumDom: null, k: null };
+    let b1, b2 = null;
+    if (d.pic === 'circ') { const r = drawMain(i, d, st); b1 = r.box; b2 = r.box2; }
+    else b1 = d.pic === 'lag' ? drawRecall(d, st) : d.pic === 'capz' ? drawCapZ(d, st) : d.pic === 'motor' ? drawMotor(d, st) : d.pic === 'par' ? drawPar(d, st) : drawSL(d, st);
+    svg1.setAttribute('viewBox', '0 ' + b1.y0 + ' 340 ' + (b1.y1 - b1.y0));
+    svg1.setAttribute('aria-label', REC.said);
+    el('phbox').hidden = !b2;
+    el('sumline').hidden = d.ph !== 'phasor';
+    if (b2) { svg2.setAttribute('viewBox', '0 ' + b2.y0 + ' 340 ' + (b2.y1 - b2.y0)); svg2.setAttribute('aria-label', REC.said2); }
+    REC.texts = Array.from(art1.querySelectorAll('text')).map((t) => t.textContent);
+    REC.texts2 = Array.from(art2.querySelectorAll('text')).map((t) => t.textContent);
+    return REC;
+  }
+  function paint() { applyTiles(scene(at(), S[at()])); }
+  K.drag(hdl, { control: 'cap', toValue: (x, y) => K.clamp(Math.round((HB - y) / HSTEP), 0, KMAX) });
+
+  // ---------- the readouts: built once, filled from each state ----------
+  const TILE = [0, 1, 2, 3].map(() => {
+    const l = K.el('span', { class: 'k-label' }), v = K.el('b'), s = K.el('span', { class: 'ang' }), t = K.el('div', { class: 'tile' }, l, v, s);
+    el('tiles').appendChild(t);
+    return { t, l, v, s };
+  });
+  function applyTiles(r) {
+    el('tiles').hidden = !r.tiles;
+    if (!r.tiles) return;
+    TILE.forEach((x, k) => { x.l.textContent = r.tileL[k]; x.v.textContent = r.tiles[k]; x.s.textContent = r.angs[k]; });
+  }
+
+  // ---------- words: amber key terms, units kept with their numbers, footnote marks left out ----------
+  const UNIT_GAP = /(\d) (A|V|W|Ω|S|Hz|µF|%)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    const str = String(s || '').replace(/\[\^\d+\]/g, '').replace(UNIT_GAP, '$1' + NB + '$2');
+    const re = /\[\[([^\]]+)\]\]|\*([^*]+)\*/g;
+    let from = 0, mm;
+    while ((mm = re.exec(str))) {
+      if (mm.index > from) node.appendChild(document.createTextNode(str.slice(from, mm.index)));
+      node.appendChild(K.el('span', { class: 'term' }, mm[1] || mm[2]));
+      from = mm.index + mm[0].length;
+    }
+    if (from < str.length) node.appendChild(document.createTextNode(str.slice(from)));
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing() && !waiting) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); mode = 'open'; applyOpen(i);
+      if (d.show && d.dur) play(d.dur, true); else { waiting = false; anim.pause(); T = Infinity; }
+    } else if (sig() !== lastSig) {
+      // Dan moved a control: whatever was playing settles at once, and the picture follows him.
+      lastSig = sig();
+      if (anim.playing()) anim.pause();
+      T = Infinity; mode = 'free'; waiting = false;
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('lead').hidden = finished || (d.pic !== 'circ' && d.pic !== 'motor');
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    el('c-cap').hidden = !has(d, 'cap');
+    el('c-thev').hidden = !has(d, 'thev');
+    el('ctl').hidden = el('c-cap').hidden && el('c-thev').hidden;
+    paint();
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? "That's it." : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    const closing = el('closing');
+    closing.hidden = !(d.closing && sv);
+    write(closing, d.closing && sv ? CLOSING : '');
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const openSt = () => blank();
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, finished, as it opens (or with some controls set): what it shows.
+  function drawn(i, st, over) {
+    const keep = { s: S[i], T, mode };
+    S[i] = st; T = Infinity; mode = over ? 'free' : 'open'; FORCE = true; OVR = over || null;
+    try { return scene(i, st); } finally { S[i] = keep.s; T = keep.T; mode = keep.mode; FORCE = false; OVR = null; paint(); }
+  }
+  const allOf = (r) => r.texts.concat(r.texts2, r.tiles || []).join('|') + '|' + r.said + '|' + r.said2;
+  const hasT = (t, x) => t.indexOf(x) >= 0;
+  const SETS = K.linspace(0, KMAX, KMAX + 1);
+
+  K.check("Kirchhoff's laws and the network theorems still hold for AC when voltage, current and impedance are complex: at every setting from off to +j0.10 S the motor and capacitor currents add to the supply current, the cable's drop and the motor's voltage add to 230 V, and the Thevenin source gives the motor its own current", () =>
+    SETS.every((k) => { const n = net(k / 100), th = thev(k / 100);
+      return near(mag(sub(add(n.Im, n.Ic), n.Is)), 0, 1e-9) && near(mag(sub(add(n.Vc, n.Vm), VS)), 0, 1e-9) && near(mag(sub(dvd(th.V, add(th.Z, ZM)), n.Im)), 0, 1e-9); }), { source: SRC1 });
+  K.check('Series and parallel impedances combine as resistances do: the motor\'s Y is 0.08 − j0.06 S, with the capacitor\'s +j0.04 S the pair is 0.08 − j0.02 S or 11.76 + j2.94 Ω, and with the cable the total is 12.26 + j3.14 Ω, size 12.66 Ω; the admittance screen shows each', () => {
+    const n = net(0.04), r = drawn(IX('Admittances add'), openSt());
+    return cz(YM) === '0.08 ' + MINUS + ' j0.06' && cz(YC) === '1.72 ' + MINUS + ' j0.69' && cz(n.Yp) === '0.08 ' + MINUS + ' j0.02' && cz(n.Zp) === '11.76 + j2.94' && cz(n.Zt) === '12.26 + j3.14' &&
+      f2(mag(n.Zt)) === '12.66' && ['Y = 0.08 ' + MINUS + ' j0.02' + NB + 'S', 'Z = 11.76 + j2.94' + NB + 'Ω', 'Z = 12.26 + j3.14' + NB + 'Ω', 'Y = 1.72 ' + MINUS + ' j0.69' + NB + 'S', 'Y = 0.08 ' + MINUS + ' j0.06' + NB + 'S'].every((x) => hasT(r.texts, x)) &&
+      r.texts.indexOf('?') >= 0;
+  }, { source: SRC2 });
+  K.check('Transform capacitors by converting C to 1/jωC: 127.3 µF at 50 Hz, with ω = 314.2 rad/s, is −j25 Ω, and the capacitor\'s tag at +j0.04 S reads +j0.04 S, −j25 Ω and 127.3 µF', () => {
+    const Z = dvd(ONE, C(0, OMEGA * 127.3e-6)), r = drawn(IX('Kirchhoff with arrows'), openSt());
+    return f1(OMEGA) === '314.2' && cz(Z) === MINUS + 'j25' && f1(uF(0.04)) === '127.3' &&
+      ['Y = +j0.04' + NB + 'S', 'Z = ' + MINUS + 'j25' + NB + 'Ω', '127.3' + NB + 'µF'].every((x) => hasT(r.texts, x));
+  }, { source: SRC2 });
+  K.check('Transform inductors by converting L to jωL: a coil\'s j part is plus and doubles when the frequency doubles, while a capacitor\'s is minus and halves', () => {
+    const L = 0.0191, Cc = 127.3e-6, zl = (f) => C(0, 2 * Math.PI * f * L), zc = (f) => dvd(ONE, C(0, 2 * Math.PI * f * Cc));
+    return zl(50).im > 0 && near(zl(100).im, 2 * zl(50).im, 1e-12) && zc(50).im < 0 && near(zc(100).im, zc(50).im / 2, 1e-12);
+  }, { source: SRC2 });
+  K.check('At +j0.04 S the readouts give 18.17 A ∠−14.37°, 220.3 V ∠−0.33°, 22.03 A ∠−37.20° and 8.81 A ∠89.67°; the meters read 18.2, 22.0 and 8.8 A, 9.8 V and 220.3 V; and 22.0 + 8.8 = 30.8 A is crossed through', () => {
+    const r = drawn(IX('Kirchhoff with arrows'), openSt());
+    return r.tiles.join('|') === [U('18.17', 'A'), U('220.3', 'V'), U('22.03', 'A'), U('8.81', 'A')].join('|') &&
+      r.angs.join('|') === ['∠' + MINUS + '14.37°', '∠' + MINUS + '0.33°', '∠' + MINUS + '37.20°', '∠89.67°'].join('|') &&
+      [U('18.2', 'A'), U('22.0', 'A'), U('8.8', 'A'), U('9.8', 'V'), U('220.3', 'V')].every((x) => hasT(r.texts, x)) &&
+      r.sum.strike && r.sum.text === '22.0 + 8.8 = 30.8' && r.sumDom === '22.0 + 8.8 = ' + U('30.8', 'A') + '|struck' && f2(mag(net(0.04).Vc)) === '9.78' && ang(net(0.04).Vc) === '7.44°';
+  });
+  K.check('With the capacitor off, the supply and the motor both take 21.86 A at −36.11° and the motor sees 218.6 V; the meter numbers then do add up, so nothing is crossed through', () => {
+    const n = net(0), r = drawn(IX('A bigger capacitor'), openSt(), { cap: 0 });
+    return near(mag(sub(n.Is, n.Im)), 0, 1e-12) && f2(mag(n.Is)) === '21.86' && ang(n.Is) === MINUS + '36.11°' && f1(mag(n.Vm)) === '218.6' &&
+      !r.sum.strike && r.sumDom === '21.9 + 0.0 = ' + U('21.9', 'A') + '|plain' && r.tiles[0] === U('21.86', 'A') && r.angs[3] === 'off';
+  });
+  K.check('Of the eleven settings, the supply current is smallest at +j0.06 S, 17.69 A and only 0.88° off the voltage; at +j0.10 S it leads at 19.92 A; the motor\'s voltage rises at every step, to 222.7 V; after the prediction the drawing rings the smallest', () => {
+    const I = SETS.map((k) => mag(net(k / 100).Is)), lo = I.indexOf(Math.min.apply(null, I)), r = drawn(IX('Past the best point'), solvedSt());
+    let up = true;
+    for (let k = 1; k <= KMAX; k++) if (!(mag(net(k / 100).Vm) > mag(net((k - 1) / 100).Vm))) up = false;
+    return lo === 6 && f2(I[6]) === '17.69' && Math.abs(arg(net(0.06).Is)) < 1 && f2(I[10]) === '19.92' && arg(net(0.1).Is) > 0 && up && f1(mag(net(0.1).Vm)) === '222.7' &&
+      hasT(r.texts2, 'smallest, ' + U('17.7', 'A')) && r.k === 10 && r.tiles[0] === U('19.92', 'A');
+  });
+  K.check('The Thevenin fold at +j0.04 S is 231.8∠−1.16° V behind 0.51 + j0.19 Ω; with the motor the loop is 8.51 + j6.19 Ω, size 10.52 Ω, giving 22.03 A, the motor\'s own current; the switch draws it and the readouts do not change', () => {
+    const th = thev(0.04), lp = add(th.Z, ZM), on = drawn(IX('The Thevenin fold'), openSt()), off = drawn(IX('The Thevenin fold'), openSt(), { cap: 4, thev: false });
+    return polar(th.V, 1, 'V') === '231.8∠' + MINUS + '1.16°' + NB + 'V' && cz(th.Z) === '0.51 + j0.19' && cz(lp) === '8.51 + j6.19' && f2(mag(lp)) === '10.52' &&
+      f2(mag(th.V) / mag(lp)) === '22.03' && hasT(on.texts, '231.8∠' + MINUS + '1.16°' + NB + 'V') && hasT(on.texts, 'Z = 0.51 + j0.19' + NB + 'Ω') &&
+      on.tiles.join('|') === off.tiles.join('|') && !hasT(off.texts, 'Thevenin source');
+  });
+  K.check('The mesh grid at +j0.04 S has 0.5 − j24.8 Ω and 8 − j19 Ω down its diagonal and +j25 Ω off it; solved, the rings carry 18.17 A and 22.03 A, and their complex difference is the capacitor\'s 8.81 A', () => {
+    const m = mesh(0.04), n = net(0.04), r = drawn(IX('The mesh grid'), openSt());
+    return cz(m.a) === '0.5 ' + MINUS + ' j24.8' && cz(m.d) === '8 ' + MINUS + ' j19' && cz(m.b) === '+j25' && near(mag(sub(m.I1, n.Is)), 0, 1e-9) && near(mag(sub(m.I2, n.Im)), 0, 1e-9) &&
+      f2(mag(m.Ik)) === '8.81' && near(mag(sub(m.Ik, n.Ic)), 0, 1e-9) && hasT(r.texts2, 'Capacitor: I₁ ' + MINUS + ' I₂ = ' + U('8.81', 'A')) && hasT(r.texts, 'I₁') && hasT(r.texts, 'I₂');
+  });
+  K.check('Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint', () => {
+    const I0 = dvd(polarC(230, 10), polarC(10, 36.87)), y1 = dvd(ONE, MIX1.Z1), ys = add(y1, C(0, 0.1)), Zk = dvd(ONE, C(0, OMEGA * 127.3e-6));
+    const fromRule = { lag: arg(I0), cap: Zk.im, sup: 230 / Math.hypot(12.26, 3.14), mot: 218.6 * Math.hypot(0.08, 0.06), thv: Math.hypot(8.51, 6.19), mx1: 230 * mag(ys), mx2: 240 / Math.hypot(12, 5) };
+    const slipRule = { lag: [mag(I0), 10 - 36.87 - 10, 10 + 36.87, -arg(I0)], cap: [-Zk.im, OMEGA * 127.3e-6], sup: [22.0 + 8.8, 22.0 - 8.8, 230 / 12.26], mot: [218.6 * 0.08, 218.6 * (0.08 + 0.06)], thv: [8.51 + 6.19, mag(ZM), 8.51],
+      mx1: [23 + 23, 230 * Math.abs(ys.im)], mx2: [240 / (12 + 5), 240 / 12] };
+    return STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit }, half = 0.5 * Math.pow(10, -d.decimals);
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade((d.answer + ' ' + d.unit).trim(), sp);
+      return Math.abs(d.answer - fromRule[d.ans]) <= half && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s, k) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint && Math.abs(s.value - slipRule[d.ans][k]) <= half; });
+    });
+  });
+  K.check('Before a puzzle is checked, its picture never shows its answer, and once checked it does: −26.87°, −j25 Ω, 18.2 A, 21.9 A, the smallest supply current, 10.52 Ω, 14.5 A and 18.5 A', () => {
+    const o = (n) => allOf(drawn(IX(n), openSt())), s = (n) => allOf(drawn(IX(n), solvedSt()));
+    return !hasT(o('Dividing phasors'), '26.87°') && hasT(s('Dividing phasors'), MINUS + '26.87°') &&
+      !hasT(o("A capacitor's impedance"), 'j25') && hasT(s("A capacitor's impedance"), 'Z = ' + MINUS + 'j25' + NB + 'Ω') &&
+      !hasT(o("The supply's ammeter"), U('18.2', 'A')) && hasT(s("The supply's ammeter"), U('18.2', 'A')) &&
+      !hasT(o("The motor's current"), U('21.9', 'A')) && hasT(s("The motor's current"), U('21.9', 'A')) &&
+      !hasT(o('Past the best point'), 'smallest') && hasT(s('Past the best point'), 'smallest') &&
+      !hasT(o('What the motor sees'), '10.52') && hasT(s('What the motor sees'), 'size ' + U('10.52', 'Ω')) &&
+      !hasT(o('Two loads in parallel'), U('14.5', 'A')) && hasT(s('Two loads in parallel'), U('14.5', 'A')) &&
+      !hasT(o('A source and a load'), U('18.5', 'A')) && hasT(s('A source and a load'), U('18.5', 'A'));
+  });
+  K.check('At every setting each arrow stays inside its own part of the drawing: the currents left of the volts card and above the sums, the volts\' tips inside their card', () =>
+    SETS.every((k) => { const n = net(k / 100), pts = [P(n.Is), P(n.Im), P(net(0).Is)], v = [Q(n.Vm), Q(VS), Q(C(V0, n.Vm.im * V0 / n.Vm.re))];
+      return pts.every((q) => q.x >= 8 && q.x + 7 <= FX0 - 4 && q.y - 7 >= 24 && q.y <= 232) && v.every((q) => q.x >= FX0 && q.x + 7 <= FX0 + FW && q.y - 7 >= FY0 && q.y + 7 <= FY0 + FH); }));
+  K.check('Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepMode = mode;
+    const timed = (i, st, md) => {
+      const keepS = S[i];
+      S[i] = st; mode = md; T = Infinity; latest = 0; earliest = Infinity; FORCE = true;
+      try { scene(i, st); } finally { S[i] = keepS; FORCE = false; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, openSt(), 'open'); return r.late > 0 && r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late > 0 && r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; mode = keepMode; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

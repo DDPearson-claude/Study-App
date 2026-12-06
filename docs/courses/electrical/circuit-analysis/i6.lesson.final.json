@@ -1,0 +1,606 @@
+{
+  "iid": "i6",
+  "title": "AC networks with complex numbers",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is the branch current arrows, at different angles, closing tip to tail on the supply current while their meter numbers fail to add up, when you drag the capacitor's size.",
+    "title": "Kirchhoff with arrows",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Screen",
+        "min": 0,
+        "max": 13,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Fourteen small screens share one picture, Kirchhoff with arrows.\n\nOn the left is the circuit. A 230 V, 50 Hz supply feeds a cable of 0.5 + j0.2 Ω. The cable runs to a motor of 8 + j6 Ω. A capacitor sits across the motor, at the motor's node. Each part carries a tag. The tag gives the part's impedance Z. On screens that ask for it, the tag gives its admittance Y too. The motor's tag reads Z = 8 + j6 Ω and Y = 0.08 − j0.06 S. The cable's reads Z = 0.5 + j0.2 Ω and Y = 1.72 − j0.69 S. Three ammeters read the supply, motor and capacitor currents as plain numbers, to one decimal place. Two voltmeters read the cable's drop and the motor's voltage. You drag a handle on the capacitor to set its size. It runs from off to +j0.10 S in steps of 0.01 S. It snaps to each step. The capacitor's tag shows its admittance, its impedance and its size at 50 Hz. At +j0.04 S it reads −j25 Ω and 127 µF.\n\nOn the right is the phasor drawing. The supply voltage points right, along 0°. At the node, the motor current and the capacitor current are drawn tip to tail. They land on the supply current's arrow, and its tip is ringed. Round the loop, the cable's drop and the motor's voltage are drawn tip to tail. They land on the 230 V arrow. Under the drawing, a line adds the motor's and capacitor's ammeter numbers as plain numbers. The sum is crossed through, because the supply reads 18.2. So 22.0 + 8.8 = 30.8, not 18.2.\n\nA switch marked Thevenin folds the supply, cable and capacitor into one source behind one impedance. That is how the motor sees them. The circuit then shows a source of 231.8∠−1.16° V behind 0.51 + j0.19 Ω, feeding the same motor. The motor's current and voltage do not change.\n\nA small card, the mesh grid, can show the circuit's two-window grid. The solver's results sit under it.\n\nFour readouts sit under the drawing: supply current, motor voltage, motor current and capacitor current. At 360 px they wrap onto two rows, so no word splits.\n\nThe rule: each part's admittance is 1 ÷ its impedance. The motor and capacitor are in parallel, so their admittances add. That sum is flipped back to an impedance. The cable's impedance is added, because it is in series. The supply current is 230 V ÷ that total. The motor's voltage is the supply current times the parallel pair's impedance. Each branch's current is the motor's voltage times that branch's admittance. A size is √(real part² + j part²), by Pythagoras. At +j0.04 S, the parallel pair is 0.08 − j0.02 S. That is 11.76 + j2.94 Ω. The total is 12.26 + j3.14 Ω, size 12.66 Ω. The supply takes 18.17∠−14.37° A. The motor sees 220.3∠−0.33° V and takes 22.03∠−37.20° A. The capacitor takes 8.81∠89.67° A. The cable drops 9.78∠7.44° V. With the capacitor off, the supply and motor both take 21.86∠−36.11° A. The motor then sees 218.6 V. The supply current is smallest near +j0.06 S, at about 17.7 A. There it is nearly in step with the voltage. At +j0.10 S it leads. It has grown back to 19.92 A. The motor's voltage rises the whole way, to 222.7 V.\n\nScreen 1, do, a typed answer, recall. \"A motor of 10∠36.87° Ω sits on 230∠10° V. Its current is 230∠10° ÷ 10∠36.87°. What is the current's angle?\" Answer: −26.87°. Slips: 23, hint \"23 A is the current's size. The question asks for its angle.\"; −36.87°, hint \"−36.87° is how far the current lags the voltage. The voltage sits at 10°, so work out 10° − 36.87°.\"; 46.87°, hint \"That adds the angles. Dividing subtracts them, so work out 10° − 36.87°.\"; 26.87°, hint \"The current sits below the 0° line, so its angle is negative.\" Why: \"Dividing phasors divides the sizes and subtracts the angles. The angle is 10° − 36.87° = −26.87°. So the current is 23∠−26.87° A. It still lags the voltage by 36.87°. That is Ohm's law on AC, with complex numbers.\" Read: the question. Still: false.\n\nScreen 2, show. The words: \"Write voltages, currents and impedances as complex numbers. Then Kirchhoff's laws and the methods built on them work on AC.[^1] Here a 230 V supply feeds a motor through a cable. A capacitor sits across the motor to correct its power factor. Each tag gives a part's impedance. The real part is resistance. The j part is reactance. It is plus for a coil and minus for a capacitor. The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. Hold on to those two numbers.\" Read: the same words. Still: the circuit, the capacitor at +j0.04 S, tags showing Z only, the supply's ammeter showing ?, the phasor drawing hidden.\n\nScreen 3, do, a typed answer. \"A 127.3 µF capacitor sits on a 50 Hz supply. So ω = 2π × 50 = 314.2 rad/s. Write its impedance as jX. What is X, with its sign?\" Answer: −25 Ω. Slips: 25 Ω, hint \"A capacitor's impedance is 1 ÷ jωC. Dividing by j turns +j into −j, so X is negative.\"; 0.04, hint \"0.04 S is ωC. The reactance is 1 ÷ ωC.\" Why: \"Z = 1 ÷ jωC, and 1 ÷ j = −j. Next, ωC = 314.2 × 0.0001273 = 0.04 S. And 1 ÷ 0.04 = 25. So Z = −j25 Ω, and X = −25 Ω. A coil goes the other way, to +jωL.\" Read: the question. Still: false.\n\nScreen 4, show. The words: \"Series and parallel parts combine just as resistances do, with complex numbers.[^2] Parallel parts are easiest flipped over. One over an impedance is its [[admittance]], Y, in siemens. It is the AC form of conductance. Its j part is the [[susceptance]]. The motor's Y is 1 ÷ (8 + j6) = 0.08 − j0.06 S. The capacitor's is +j0.04 S. Parallel admittances add, giving 0.08 − j0.02 S. Flipped back, that is 11.76 + j2.94 Ω. Add the cable's 0.5 + j0.2 Ω. The total is 12.26 + j3.14 Ω.\" Read: the same words. Still: the circuit, tags showing Z and Y, the motor's and capacitor's tags outlined, the supply's ammeter showing ?.\n\nScreen 5, do, a typed answer, the meter mistake. \"The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. The total impedance is 12.26 + j3.14 Ω. What does the supply's ammeter read?\" Answer: 18.2 A. Slips: 30.8 A, hint \"That adds the meter readings. They are sizes only. These two currents peak at different moments.\"; 13.2 A, hint \"Subtracting sizes works only for currents exactly opposite. Use 230 ÷ the total impedance's size.\"; 18.8 A, hint \"Use the impedance's size, not its real part. That is √(12.26² + 3.14²) = 12.66 Ω.\" Why: \"The size of 12.26 + j3.14 Ω is 12.66 Ω. So 230 ÷ 12.66 = 18.2 A. That is less than the motor alone takes. The capacitor's current cancels part of the motor's.\" Read: the question. Still: false.\n\nScreen 6, show. The words: \"Kirchhoff's current law holds for the complex currents. Each current is a 50 Hz sine wave. Two such waves add to a third. Its arrow is the complex sum of theirs. At +j0.04 S, the motor's current lags its voltage by 36.9°. The capacitor's leads by 90°. Tip to tail, the two arrows land on the supply's 18.2 A. Round the loop, the cable's drop and the motor's 220.3 V land on the 230 V supply. Meter readings add only when the currents are in step. The capacitor's size can be changed.\" Read: the same words. Still: the phasor drawing with the node's arrows and the loop's arrows closed, the crossed-through line 22.0 + 8.8 = 30.8 shown, the supply's ammeter reading 18.2 A.\n\nScreen 7, do, a typed answer. \"With the capacitor off, the motor sees 218.6 V. Its admittance is 0.08 − j0.06 S. What current does it take?\" Answer: 21.9 A. Slips: 17.5 A, hint \"That uses only the real part. The size of 0.08 − j0.06 S is √(0.08² + 0.06²) = 0.1 S.\"; 30.6 A, hint \"Sizes combine by Pythagoras, not by adding 0.08 and 0.06.\" Why: \"Current is voltage times admittance. That is Ohm's law flipped over. The admittance's size is 0.1 S. So the motor takes 218.6 × 0.1 = 21.9 A. Its angle sits 36.9° behind the motor's voltage.\" Read: the question. Still: false.\n\nScreen 8, show. The words: \"As the capacitor grows, its current arrow grows. That arrow leads the motor's voltage by 90°. So it cancels more of the motor current's lagging part. The supply current swings toward the voltage and shrinks. Less current means a smaller drop in the cable. So the motor's voltage rises. With the capacitor off, the supply takes 21.86 A and the motor sees 218.6 V. At +j0.04 S they are 18.17 A and 220.3 V. The motor's own current barely moves.\" Read: the same words. Still: the capacitor at +j0.04 S, with the supply current's arrow for the capacitor off drawn faint beside it.\n\nScreen 9, do, choices, a prediction. \"Picture the capacitor growing past +j0.04 S, up to +j0.10 S. What does the supply current do?\" Choices: \"It keeps shrinking\"; \"It shrinks to a smallest value, then grows again\" (right); \"It stays at 18.2 A\". Hint for the first: \"Past a point, the capacitor's leading current outweighs the motor's lagging part.\" Hint for the third: \"The capacitor's current keeps growing, so the sum at the node must move.\" Why: \"The supply current is smallest at +j0.06 S, at 17.7 A. There the capacitor's +j0.06 S cancels the motor's −j0.06 S. The pair looks like a plain 12.5 Ω. Only the cable's +j0.2 Ω keeps the current slightly out of step. Beyond that it leads. At +j0.10 S it is back up to 19.92 A. The motor's voltage still rises. A leading current through the cable's +j0.2 Ω lifts it.\" Read: the question. Still: false.\n\nScreen 10, show. The words: \"The Thevenin fold works on AC too. Remove the motor, and the cable and capacitor share the 230 V. The capacitor's share is 230 × (−j25) ÷ (0.5 − j24.8) = 231.8∠−1.16° V. The cable's +j0.2 Ω cancels part of the capacitor's −j25 Ω. So the pair's total is smaller than the capacitor alone. The capacitor's share comes out a little more than 230 V. Set the supply to zero, and the cable and capacitor sit in parallel. Together they make 0.51 + j0.19 Ω.\" Read: the same words. Still: the Thevenin switch on, the circuit showing 231.8∠−1.16° V behind 0.51 + j0.19 Ω feeding the motor, the readouts unchanged.\n\nScreen 11, do, a typed answer. \"The motor sees 231.8 V behind 0.51 + j0.19 Ω. The motor is 8 + j6 Ω. What is the size of the whole loop's impedance?\" Answer: 10.52 Ω. Slips: 14.7 Ω, hint \"The size is √(8.51² + 6.19²), not 8.51 + 6.19 = 14.7 Ω.\"; 10 Ω, hint \"10 Ω is the motor alone. Add the Thevenin impedance first, part by part.\"; 8.51 Ω, hint \"8.51 Ω is only the real part. Take the size of 8.51 + j6.19 Ω.\" Why: \"The loop is 8.51 + j6.19 Ω. Its size is √(8.51² + 6.19²) = 10.52 Ω. So the motor takes 231.8 ÷ 10.52 = 22.0 A. That matches the motor's ammeter, as it must. The fold copies what the motor sees.\" Read: the question. Still: false. Once checked, a line under the circuit reads: Round the loop, Z = 8.51 + j6.19 Ω, size 10.52 Ω.\n\nScreen 12, show. The words: \"The mesh and nodal grids work too, with complex entries. One window holds the supply, cable and capacitor. The other holds the capacitor and motor. Down the diagonal go each window's total impedance, 0.5 − j24.8 Ω and 8 − j19 Ω. Off the diagonal goes minus the shared capacitor, +j25 Ω. The right side is 230 V and 0. A solver does the slow complex division. The rings come out at 18.17 A and 22.03 A. The capacitor carries their difference.\" Read: the same words. Still: the mesh grid card beside the circuit, the two rings drawn, the solver's results shown.\n\nScreen 13, do, a typed answer, mixed. \"Two loads sit in parallel on 230 V. One is 6 + j8 Ω. The other is a capacitor of −j10 Ω. Each takes 23 A. What does the supply take?\" Answer: 14.5 A. Slips: 46 A, hint \"The two currents are not in step. Add the admittances as complex numbers first.\"; 4.6 A, hint \"That uses only the j part. The sum is 0.06 + j0.02 S. Take its size.\" Why: \"The first load's Y is 0.06 − j0.08 S. The capacitor's is +j0.1 S. They add to 0.06 + j0.02 S, with a size of 0.0632 S. So 230 × 0.0632 = 14.5 A.\" Read: the question. Still: false.\n\nScreen 14, do, a typed answer, mixed. \"A source is 240 V behind 1 + j2 Ω. A load of 11 + j3 Ω connects to it. What current flows?\" Answer: 18.5 A. Slips: 14.1 A, hint \"The size is √(12² + 5²) = 13 Ω, not 12 + 5 = 17 Ω.\"; 20 A, hint \"Use the size of 12 + j5 Ω, not its real part. That size is 13 Ω.\" Why: \"The loop is 12 + j5 Ω. Its size is √(12² + 5²) = 13 Ω. So 240 ÷ 13 = 18.5 A. This source would give the most power to a load of 1 − j2 Ω. Its resistance matches, and its reactance cancels the source's.\" Read: the question. Still: false.\n\nThe lead line naming the example circuit shows only above the screens that draw it.\n\nThe closing line points to unbalanced three-phase loads: the same tools, with three sources. The finish line: \"Turn each part into its impedance at the supply frequency. Then Kirchhoff, mesh, nodal and Thevenin work as they do on DC. Add currents and voltages as complex numbers. Meter readings add only when the currents are in step.\"",
+    "ignores": "The phasor drawing stands still. Real phasors turn 50 times a second. The drawing shows one instant of them, at rms size. Every part has a fixed impedance at 50 Hz. A real motor's impedance changes with its load and speed. So 8 + j6 Ω is a snapshot. The supply is ideal, with nothing behind its 230 V. The capacitor has no losses. Drives and rectifiers add currents at other frequencies. Each frequency needs its own impedances. Every figure is an example value.",
+    "numbers": [
+      {
+        "label": "Number of screens",
+        "value": 14,
+        "kind": "assumed"
+      },
+      {
+        "label": "Supply voltage, in volts",
+        "value": 230,
+        "kind": "assumed"
+      },
+      {
+        "label": "Supply frequency, in hertz",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Angular frequency at 50 Hz, in rad/s",
+        "value": 314.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Cable resistance, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Cable reactance, in ohms",
+        "value": 0.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Motor resistance, in ohms",
+        "value": 8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Motor reactance, in ohms",
+        "value": 6,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitor reactance at the worked setting, in ohms",
+        "value": -25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitor admittance at the worked setting, in siemens",
+        "value": 0.04,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor size at the worked setting, in microfarads",
+        "value": 127.3,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor slider lowest, off, in siemens",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitor slider highest, in siemens",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitor slider step, in siemens",
+        "value": 0.01,
+        "kind": "assumed"
+      },
+      {
+        "label": "Motor admittance, real part, in siemens",
+        "value": 0.08,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor admittance, j part, in siemens",
+        "value": -0.06,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor admittance size, in siemens",
+        "value": 0.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Cable admittance, real part, in siemens",
+        "value": 1.72,
+        "kind": "computed"
+      },
+      {
+        "label": "Cable admittance, j part, in siemens",
+        "value": -0.69,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor and capacitor admittance, real part, in siemens",
+        "value": 0.08,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor and capacitor admittance, j part, in siemens",
+        "value": -0.02,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor and capacitor impedance, real part, in ohms",
+        "value": 11.76,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor and capacitor impedance, j part, in ohms",
+        "value": 2.94,
+        "kind": "computed"
+      },
+      {
+        "label": "Total impedance, real part, in ohms",
+        "value": 12.26,
+        "kind": "computed"
+      },
+      {
+        "label": "Total impedance, j part, in ohms",
+        "value": 3.14,
+        "kind": "computed"
+      },
+      {
+        "label": "Total impedance size, in ohms",
+        "value": 12.66,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply current, in amps",
+        "value": 18.17,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply current angle, in degrees",
+        "value": -14.37,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply ammeter reading, in amps",
+        "value": 18.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor voltage, in volts",
+        "value": 220.3,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor voltage angle, in degrees",
+        "value": -0.33,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor current, in amps",
+        "value": 22.03,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor current angle, in degrees",
+        "value": -37.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor ammeter reading, in amps",
+        "value": 22,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor current lag behind motor voltage, in degrees",
+        "value": 36.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor current, in amps",
+        "value": 8.81,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor current angle, in degrees",
+        "value": 89.67,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor ammeter reading, in amps",
+        "value": 8.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor current lead on motor voltage, in degrees",
+        "value": 90,
+        "kind": "computed"
+      },
+      {
+        "label": "Meter readings added as plain numbers, in amps",
+        "value": 30.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Cable drop, in volts",
+        "value": 9.78,
+        "kind": "computed"
+      },
+      {
+        "label": "Cable drop angle, in degrees",
+        "value": 7.44,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply and motor current, capacitor off, in amps",
+        "value": 21.86,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply current angle, capacitor off, in degrees",
+        "value": -36.11,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor voltage, capacitor off, in volts",
+        "value": 218.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor setting for the smallest supply current, in siemens",
+        "value": 0.06,
+        "kind": "computed"
+      },
+      {
+        "label": "Smallest supply current, in amps",
+        "value": 17.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Supply current at the slider top, in amps",
+        "value": 19.92,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor voltage at the slider top, in volts",
+        "value": 222.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Thevenin voltage seen by the motor, in volts",
+        "value": 231.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Thevenin voltage angle, in degrees",
+        "value": -1.16,
+        "kind": "computed"
+      },
+      {
+        "label": "Thevenin impedance, real part, in ohms",
+        "value": 0.51,
+        "kind": "computed"
+      },
+      {
+        "label": "Thevenin impedance, j part, in ohms",
+        "value": 0.19,
+        "kind": "computed"
+      },
+      {
+        "label": "Cable and capacitor loop, j part, in ohms",
+        "value": -24.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor loop with Thevenin impedance, real part, in ohms",
+        "value": 8.51,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor loop with Thevenin impedance, j part, in ohms",
+        "value": 6.19,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor loop with Thevenin impedance, size, in ohms",
+        "value": 10.52,
+        "kind": "computed"
+      },
+      {
+        "label": "Mesh grid, second window j part, in ohms",
+        "value": -19,
+        "kind": "computed"
+      },
+      {
+        "label": "Mesh grid, off-diagonal, in ohms",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Phone width for wrapping, in pixels",
+        "value": 360,
+        "kind": "constant"
+      },
+      {
+        "label": "Recall impedance size, in ohms",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Recall impedance angle, in degrees",
+        "value": 36.87,
+        "kind": "assumed"
+      },
+      {
+        "label": "Recall current size, in amps",
+        "value": 23,
+        "kind": "computed"
+      },
+      {
+        "label": "Recall current angle, in degrees",
+        "value": -26.87,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 5 slip, sizes subtracted, in amps",
+        "value": 13.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 5 slip, real part only, in amps",
+        "value": 18.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Mixed load resistance, in ohms",
+        "value": 6,
+        "kind": "assumed"
+      },
+      {
+        "label": "Mixed load reactance, in ohms",
+        "value": 8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Mixed capacitor reactance, in ohms",
+        "value": -10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Mixed branch currents, each, in amps",
+        "value": 23,
+        "kind": "computed"
+      },
+      {
+        "label": "Mixed load admittance, real part, in siemens",
+        "value": 0.06,
+        "kind": "computed"
+      },
+      {
+        "label": "Mixed load admittance, j part, in siemens",
+        "value": -0.08,
+        "kind": "computed"
+      },
+      {
+        "label": "Mixed capacitor admittance, in siemens",
+        "value": 0.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Mixed admittance sum, j part, in siemens",
+        "value": 0.02,
+        "kind": "computed"
+      },
+      {
+        "label": "Mixed admittance sum size, in siemens",
+        "value": 0.0632,
+        "kind": "computed"
+      },
+      {
+        "label": "Mixed supply current, in amps",
+        "value": 14.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Mixed slip, branch currents added, in amps",
+        "value": 46,
+        "kind": "computed"
+      },
+      {
+        "label": "Mixed slip, j part only, in amps",
+        "value": 4.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Second mixed source voltage, in volts",
+        "value": 240,
+        "kind": "assumed"
+      },
+      {
+        "label": "Second mixed source resistance, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Second mixed source reactance, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Second mixed load resistance, in ohms",
+        "value": 11,
+        "kind": "assumed"
+      },
+      {
+        "label": "Second mixed load reactance, in ohms",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Second mixed loop, real part, in ohms",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Second mixed loop, j part, in ohms",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Second mixed loop size, in ohms",
+        "value": 13,
+        "kind": "computed"
+      },
+      {
+        "label": "Second mixed current, in amps",
+        "value": 18.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Second mixed slip, all parts added, in amps",
+        "value": 14.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Second mixed slip, real part only, in amps",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Nodal sum of admittances, real part, in siemens",
+        "value": 1.8,
+        "kind": "computed"
+      },
+      {
+        "label": "Nodal sum of admittances, j part, in siemens",
+        "value": -0.71,
+        "kind": "computed"
+      },
+      {
+        "label": "Analogy line current, each line, in amps",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Analogy three-phase line voltage, in volts",
+        "value": 400,
+        "kind": "constant"
+      },
+      {
+        "label": "Analogy phase spacing, in degrees",
+        "value": 120,
+        "kind": "constant"
+      },
+      {
+        "label": "Analogy currents added as plain numbers, in amps",
+        "value": 30,
+        "kind": "computed"
+      },
+      {
+        "label": "Quarter turn of a reactance, in degrees",
+        "value": 90,
+        "kind": "constant"
+      },
+      {
+        "label": "Recall supply voltage angle, in degrees",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Recall current lag behind the voltage, in degrees",
+        "value": 36.87,
+        "kind": "computed"
+      },
+      {
+        "label": "Recall slip, the angles added, in degrees",
+        "value": 46.87,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor reactance asked on screen 3, in ohms",
+        "value": -25,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 7 motor current, capacitor off, in amps",
+        "value": 21.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 7 slip, real part only, in amps",
+        "value": 17.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 7 slip, admittance parts added, in amps",
+        "value": 30.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor and capacitor impedance at +j0.06 S, in ohms",
+        "value": 12.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 11 slip, loop parts added, in ohms",
+        "value": 14.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Motor impedance size, in ohms",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Second mixed slip, loop parts added, in ohms",
+        "value": 17,
+        "kind": "computed"
+      },
+      {
+        "label": "Load for most power from the second mixed source, resistance, in ohms",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Load for most power from the second mixed source, reactance, in ohms",
+        "value": -2,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Write each voltage, current and impedance as a complex number. Then Kirchhoff's laws, mesh, nodal and Thevenin all work on AC.[^1] So the first step on any AC network is to turn each part into its impedance at the supply frequency. After that, nothing is new except the arithmetic. Power is the one result that needs care, just as it did with superposition.\n\nA resistor stays as its resistance. A coil becomes jωL. A capacitor becomes 1 ÷ jωC, which is −j ÷ ωC. Here ω is 2π times the frequency. At 50 Hz it is 314.2 rad/s. The j marks the quarter turn you already know from AC circuits. Why do Kirchhoff's laws still hold? At every instant, the currents into a node add to zero. So do the voltages round a loop. Each one is a sine wave at the same frequency. Two sine waves at the same frequency add to another sine wave at that frequency. Its phasor is the complex sum of theirs. So the laws hold for the phasors. They fail for sizes alone, because a size throws the angle away.\n\nTake a 230 V supply feeding a motor of 8 + j6 Ω. It feeds it through a cable of 0.5 + j0.2 Ω. A −j25 Ω capacitor sits across the motor. These are example values. Series and parallel impedances combine just as resistances do.[^2] Parallel parts are easiest handled as 1 ÷ Z. This is the [[admittance]], Y, measured in siemens. It is the AC form of conductance. Its j part is the [[susceptance]]. The motor's Y is 0.08 − j0.06 S. The capacitor's is +j0.04 S. They add to 0.08 − j0.02 S. Flipped back, that is 11.76 + j2.94 Ω. Add the cable in series, and the total is 12.26 + j3.14 Ω. The supply takes 18.17∠−14.37° A. The motor sees 220.3 V and takes 22.03 A. The capacitor takes 8.81 A. The meters read 22.0 and 8.8. Those do not add to 18.2. The motor's current lags its voltage by 36.9°. The capacitor's leads by 90°. Drawn as arrows, they close on the supply current. Without the capacitor, the motor sees 218.6 V and takes 21.86 A. So correcting the power factor also cuts the cable's drop. Seen from the motor, the rest folds into one Thevenin source. It is 231.8∠−1.16° V behind 0.51 + j0.19 Ω.\n\nMesh and nodal grids work the same way. A mesh grid has impedances down it, and a nodal grid has admittances. Dividing complex numbers by hand is slow. Let a solver or calculator do it. Every part here keeps a fixed impedance at one frequency. A real motor's changing load does not quite do that.\n\n**Turn every part into a complex impedance at the supply frequency, and Kirchhoff, mesh, nodal and Thevenin work for AC as they do for DC.**"
+  },
+  "analogy": {
+    "text": "You already trust this on a balanced 400/230 V star load. Say each line carries 10 A. The neutral carries none, not 30 A. The three currents are 120° apart, so their arrows close. The motor's node is the same kind of sum. Its meters read 22.0 A and 8.8 A, yet the supply carries 18.2 A. Those two currents are not in step either.",
+    "breaks": "On a three-phase supply the 120° comes from the generator and stays fixed. Here the angles come from the impedances. They move as the capacitor changes. The comparison also shows only the adding at a node. It skips the first step, turning each part into an impedance."
+  },
+  "practice": {
+    "text": "**AC network, step by step**\n- Find the supply frequency. Work out ω = 2π × the frequency.\n- Turn every part into an impedance. A resistor stays R. A coil becomes +jωL. A capacitor becomes −j ÷ ωC.\n- Write each source as a phasor. Choose one as the 0° reference.\n- Mark every current and polarity before you write anything, just as on DC.\n- Combine series parts by adding impedances. Combine parallel parts by adding admittances. Or write the mesh grid in impedances, or the nodal grid in admittances.\n- Solve with complex numbers. Let a calculator or solver do the division.\n- Check that the complex currents at each node add to zero. The complex voltages round each loop must too.\n- Only now turn answers into sizes, to compare with meter readings.\n\n**Rule of thumb:** meter readings are sizes. They add as plain numbers only when the currents are in step.\n\n**Rule of thumb:** series parts are easiest as impedances, parallel parts as admittances.\n\n**Rule of thumb:** power needs care. Work it out as real power, which is volts × amps × power factor. Multiplying the voltage phasor by the current phasor does not give it. On AC, a load takes most power when two things hold. Its resistance equals the source's, and its reactance is equal and opposite.[^3] So a source behind 1 + j2 Ω gives most power to a load of 1 − j2 Ω.\n\n**Worked example, nodal:** the motor circuit has one node besides the return. That is the motor's node. These are example values. The cable's admittance is 1 ÷ (0.5 + j0.2) = 1.72 − j0.69 S. The current leaving the node through the cable is (V − 230) × Y cable. The current leaving through the motor and capacitor is V × (Y motor + Y capacitor). The two add to zero. So V = 230 × Y cable ÷ (Y cable + Y motor + Y capacitor). The three admittances add to 1.80 − j0.71 S. So V = 230 × (1.72 − j0.69) ÷ (1.80 − j0.71) = 220.3∠−0.33° V. The motor then takes 220.3 × 0.1 = 22.0 A. The capacitor takes 220.3 × 0.04 = 8.8 A. The supply takes 18.2 A, just as the series-parallel working gave.\n\n**Common mistakes**\n- Adding meter readings as plain numbers. Add the complex currents, then take the size.\n- Giving a capacitor +j. Its impedance is −j ÷ ωC.\n- Using reactances worked out at the wrong frequency. Every reactance changes with frequency.\n- Adding impedance sizes in series. Add the real parts and the j parts separately, then take the size.\n- Using only the real part of an impedance to find a current.\n- Multiplying a voltage phasor by a current phasor and calling it the power."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+    {
+      "n": 1,
+      "title": "R, L and C Summary | Reactance and Impedance—R, L, And C | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/r-l-and-c-summary",
+      "quote": "Ohm’s Law , Kirchhoff’s Laws , and even the network theorems learned in DC still hold true for AC when voltage, current, and impedance are all expressed with complex numbers."
+    },
+    {
+      "n": 2,
+      "title": "ECE220 Lesson 11",
+      "url": "https://engineering.louisville.edu/raise/EE220/L11.html",
+      "quote": "The analysis for series/parallel combinations of impedances is the same as it is for resistances."
+    },
+    {
+      "n": 3,
+      "title": "5.5: Maximum Power Transfer Theorem - Engineering LibreTexts",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.5%3A_Maximum_Power_Transfer_Theorem",
+      "quote": "In sum, we have verified that the resistive portions of the source and load impedance must be identical and that the reactive portions must be of the same magnitude but of opposite sign."
+    }
+  ]
+}

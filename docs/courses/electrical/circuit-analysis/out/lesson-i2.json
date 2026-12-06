@@ -1,0 +1,690 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T13:51:45.391Z",
+ "startedAt": "2026-12-06T13:51:45.391Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i2",
+  "title": "Mesh analysis: loop currents as a matrix",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is a window's row of the grid filling in from the drawing when you tap that window. Its total resistance goes on the diagonal, and minus each shared rung goes off it.",
+   "title": "Rings in a ladder",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 12,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "A short lesson in thirteen small screens on one live picture, the ladder. A ladder of resistors is fed from both ends. A 24 V source sits on the left and a 12 V source on the right. Each is drawn with its + end at the top. Along the top rail run a 1 Ω, a 2 Ω and a 4 Ω. Two 2 Ω rungs stand between the rails and split the ladder into three windows. The bottom rail is a plain wire. Inside each window is a ring of current, drawn as a round arrow. The rings are labelled I₁, I₂ and I₃, and all run clockwise at the start. Each wire carries a small arrow for its real current. That current is the rings through it, added with their directions. Under the drawing, one line per rung writes that sum out, such as \"Rung 1: I₁ − I₂ = 10 − 3 = 7 A\". Each line sits on its own, so it never crowds the windows. The grid sits beside the drawing, or under it on a phone. It has three rows of three numbers, one column per ring, and a right side.\n\nTap a window and its resistors light up. Its row fills in from the drawing. The window's total resistance goes on the diagonal, because its own ring flows through every resistor round it. Minus each shared rung's resistance goes in the neighbour's column. That rung also carries the neighbour's ring the other way. Windows that do not touch get 0. On the right goes each source's rise, as met going round with the ring. The left source is met − first, so it gives + 24. The right source is met + first, so it gives − 12. The finished grid has rows 3, −2, 0 = 24, then −2, 6, −2 = 0, then 0, −2, 6 = −12. Its determinant, 72, shows under it. Under the grid, the solved rings sit in a row of three readouts: 10 A, 3 A and −1 A. The row wraps on a phone. The rung between windows 1 and 2 carries 10 − 3 = 7 A. The rung between windows 2 and 3 carries 3 − (−1) = 4 A. Both flow downwards. A power ledger under the readouts shows the sources giving 240 + 12 = 252 W. It shows the five resistors taking 100 + 98 + 18 + 32 + 4 = 252 W.\n\nTap a ring to turn it round. Its arrow reverses. The signs off the diagonal in its row and column flip. The sign of its right side flips, and its answer changes sign. Every wire's arrow and reading stay exactly as they were. The rung lines show why. Turn ring 3 and \"Rung 2: I₂ − I₃ = 3 − (−1) = 4 A\" becomes \"Rung 2: I₂ + I₃ = 3 + 1 = 4 A\". A switch swaps the 12 V source for a 2 A current source. It is drawn as a circle with an arrow pointing down, so it pushes clockwise round window 3. Row 3 then becomes I₃ = 2 A. Solving the two rows gives I₁ = 10.86 A and I₂ = 4.29 A.\n\nScreen 1, show. The words: \"A ladder is fed from both ends, with 24 V on the left and 12 V on the right. Two rungs split it into three windows. Give each window its own ring of current. Call them I₁, I₂ and I₃, and draw them all clockwise. Each window is called a mesh, and its ring a mesh current. An outside wire carries one ring. A rung shared by two windows carries both rings, running opposite ways. So a rung's current is the difference of its two rings.\" Read: the same words. Still: the opening picture, rings drawn, no grid yet.\n\nScreen 2, do, a typed answer. Two windows sharing a 2 Ω rung are drawn, both rings clockwise. A 12 V source on the left has + at the top, a 4 V source on the right has + at the bottom, and a 4 Ω runs along each top. \"Two windows share a 2 Ω rung, and both rings run clockwise. Solving 6I₁ − 2I₂ = 12 and −2I₁ + 6I₂ = 4 gives I₁ = 2.5 A and I₂ = 1.5 A. What current flows in the shared rung?\" Answer: 1 A. Slips: 4 A, hint \"Clockwise rings run opposite ways through a shared rung. Take one from the other.\"; 2.5 A, hint \"That is ring 1 alone. Ring 2 runs through the rung too, the other way.\" Why: \"Ring 1 runs down the rung and ring 2 runs up it. 2.5 − 1.5 = 1 A, flowing down.\"\n\nScreen 3, show. Window 1 lights up and its ring is traced. The words: \"Rings save work. Five branches would need five unknown currents. Three windows need only three rings. Each ring flows into a node and straight out, so the current law holds by itself. Only the voltage law is left. Walk round window 1. The 24 V source is a rise. The 1 Ω drops 1 × I₁. The shared 2 Ω carries I₁ − I₂, so it drops 2 × (I₁ − I₂). Round a loop, rises and drops add to zero. So the drops equal the 24 V rise, and row 1 reads 3I₁ − 2I₂ = 24.\" Read: the same words. Still: window 1 lit, row 1 filled in.\n\nScreen 4, do, a typed answer. Window 2 lights up, with its row showing ? on the diagonal. \"Walk window 2 the same way. Its ring passes the 2 Ω rung on its left, the 2 Ω along its top and the 2 Ω rung on its right. What number multiplies I₂ in its row?\" Answer: 6 Ω. Slips: 2 Ω, hint \"That is the top 2 Ω alone. Ring 2 flows through both rungs too.\"; 4 Ω, hint \"Count the top 2 Ω as well. Ring 2 flows through all three.\" Why: \"Ring 2 flows through every resistor round its window. That is 2 + 2 + 2 = 6 Ω. The two rungs also carry the neighbours' rings. That gives −2I₁ and −2I₃.\"\n\nScreen 5, show. The words: \"So you can write each row straight from the drawing. This works only for a drawing that lies flat with no wires crossing. Tap a window and its row fills in. The window's total resistance goes on the diagonal. Minus each resistance it shares with a neighbour goes in that neighbour's column.[^1] Windows that do not touch get 0. On the right goes each source's rise, met going round with the ring. Row 3's right side is yours to find next.\" Read: \"Each row comes straight from a drawing that lies flat with no wires crossing. Window 1 gives 3, −2, 0 = 24. Window 2 gives −2, 6, −2 = 0. Window 3 gives 0, −2, 6, and its right side is yours to find next. The window's total sits on the diagonal. Minus each shared resistance sits off it.\" Still: all three rows filled, with row 3's right side shown as ?.\n\nScreen 6, do, a typed answer. Window 3 lights up, with its right side showing ?. \"Walk window 3 clockwise. Its ring goes down through the 12 V source and enters at its + end. What goes on the right side of row 3?\" Answer: −12 V. Slips: 12 V, hint \"Going round with the ring, you meet the + end first. That is a drop, so it counts as −12.\"; 24 V, hint \"Each row takes only the sources round its own window.\" Why: \"Going clockwise, you meet the 12 V source + first. That is a drop of 12 V. As a rise it is −12. So row 3 reads −2I₂ + 6I₃ = −12.\"\n\nScreen 7, show. The readouts and ledger appear. The words: \"Now solve the grid with your matrix tools. Its determinant is 72, not zero, so there is exactly one answer. The rings come out at 10 A, 3 A and −1 A. Ring 3's minus means it really flows anticlockwise.[^2] The rung between windows 1 and 2 carries 10 − 3 = 7 A. The power checks out. The sources give 252 W, and the resistors take 252 W.\" Read: the same words. Still: the solved picture, the second rung's reading hidden.\n\nScreen 8, do, a typed answer. The rung between windows 2 and 3 shows ?. \"What current flows in the rung between windows 2 and 3?\" Answer: 4 A. Slips: 2 A, hint \"I₃ is −1 A. Taking away a minus adds, so work out 3 − (−1).\"; 3 A, hint \"That is ring 2 alone. Ring 3 runs through this rung too.\" Why: \"Ring 2 runs down this rung and ring 3 runs up it. 3 − (−1) = 4 A, flowing down.\"\n\nScreen 9, show. The words: \"Must the rings run clockwise? Tap ring 3 to turn it round. It now runs down the shared rung alongside ring 2. So that rung's entries turn to +2. The 12 V source becomes a rise. So the right side turns to +12. Solve again and ring 3 reads +1 A. Rung 2's line turns from I₂ − I₃ into I₂ + I₃. It still reads 4 A. Each wire is still the rings added. The direction is your choice.\" Read: \"With ring 3 turned anticlockwise, its shared entries become +2 and its right side +12. Ring 3 reads +1 A. Every wire carries what it did before.\" Still: ring 3 turned.\n\nScreen 10, do, choices. \"You turn ring 2 to run anticlockwise and solve again. Which is true?\" Choices: \"Ring 2 reads −3 A, and every wire's current is unchanged\" (right); \"The answers are now wrong, because rings must run clockwise\"; \"Ring 2 still reads 3 A, and the top 2 Ω's current reverses\". Hint for the second: \"Any direction works. The grid's signs change to match, and the wires come out the same.\" Hint for the third: \"A turned ring reads with its sign flipped. The wires themselves do not change.\" Why: \"Ring 2 now reads −3 A. That is −3 A anticlockwise, the same flow as 3 A clockwise. Each wire is still the rings added, so none changes.\"\n\nScreen 11, show. The switch is free. The words: \"Flip the switch to swap the 12 V source for a 2 A current source. An ideal current source holds its current fixed, whatever voltage that takes. Its arrow points the way ring 3 runs. Only ring 3 passes that branch, so I₃ = 2 A. The source's voltage is unknown. So a loop round window 3 would add an unknown. Use I₃ = 2 A as row 3 instead. Two unknowns are left. Solving the two rows gives I₁ = 10.86 A and I₂ = 4.29 A.\" Read: \"With a 2 A current source in place of the 12 V source, row 3 becomes I₃ = 2 A. Two unknowns are left. Solving the two rows gives I₁ = 10.86 A and I₂ = 4.29 A.\" Still: the switch on, sitting just under the drawing.\n\nScreen 12, do, a typed answer, mixed. The current source is in, and row 2's right side shows ?. \"Row 2 reads −2I₁ + 6I₂ − 2I₃ = 0. With I₃ = 2 A known, it has a plain number on its left. Move it across. What is the right side now?\" Answer: 4 V. Slips: −4 V, hint \"−2 × 2 is −4 on the left. Moved across, it becomes +4.\"; 0 V, hint \"I₃ is known now, so −2I₃ is the number −4. Move it across.\" Why: \"−2 × 2 = −4 on the left. Moved to the right, it is +4. So row 2 reads −2I₁ + 6I₂ = 4.\"\n\nScreen 13, do, a typed answer, mixed. A new circuit of two windows is drawn. \"Two windows share a 4 Ω rung. Window 1 has a 24 V source on its left and a 2 Ω along its top. Window 2 has a 4 Ω along its top and a 12 V source on its right. Both sources have + at the top. Ring 1 runs clockwise and ring 2 anticlockwise. What current flows in the shared rung?\" Answer: 3.75 A. Slips: 5.25 A, hint \"Both rings run down the rung, so add them.\"; 4.5 A, hint \"That is ring 1 alone. Ring 2 runs through the rung too.\" Why: \"Both rings run down the rung, so its entries are +4. The grid is 6I₁ + 4I₂ = 24 and 4I₁ + 8I₂ = 12. Solving gives I₁ = 4.5 A and I₂ = −0.75 A. The rung carries 4.5 + (−0.75) = 3.75 A, flowing down.\"\n\nSome screens show an idea and the rest ask you to try it. The closing line points to nodal analysis. It gives each junction a voltage instead of each window a ring.",
+   "ignores": "The rings are bookkeeping. On an outside wire, a ring is the real current. On a shared rung, the two rings are not two flows passing each other. Only their sum, the wire's current, is real and could be measured. The sources are drawn as fixed voltages with no resistance inside them. The wires have no resistance at all. Real supplies sag under load, as the charger and battery did. The current source is ideal. A real one holds its current only over a limited range of voltage. Every figure is an example value.",
+   "numbers": [
+    {
+     "label": "Number of screens",
+     "value": 13,
+     "kind": "assumed"
+    },
+    {
+     "label": "Left source voltage, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Right source voltage, in volts",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Top resistor in window 1, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Top resistor in window 2, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Top resistor in window 3, in ohms",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Each rung's resistance, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Window 1 total, diagonal, in ohms",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Window 2 total, diagonal, in ohms",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Window 3 total, diagonal, in ohms",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared entries off the diagonal, in ohms",
+     "value": -2,
+     "kind": "computed"
+    },
+    {
+     "label": "Row 3 right side, in volts",
+     "value": -12,
+     "kind": "computed"
+    },
+    {
+     "label": "Grid determinant",
+     "value": 72,
+     "kind": "computed"
+    },
+    {
+     "label": "Ring 1 current, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Ring 2 current, in amps",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Ring 3 current, clockwise, in amps",
+     "value": -1,
+     "kind": "computed"
+    },
+    {
+     "label": "Current in the rung between windows 1 and 2, in amps",
+     "value": 7,
+     "kind": "computed"
+    },
+    {
+     "label": "Current in the rung between windows 2 and 3, in amps",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Power given by the 24 V source, in watts",
+     "value": 240,
+     "kind": "computed"
+    },
+    {
+     "label": "Power given by the 12 V source, in watts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Total power given and taken, in watts",
+     "value": 252,
+     "kind": "computed"
+    },
+    {
+     "label": "Power taken by the 1 Ω, in watts",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Power taken by the first rung, in watts",
+     "value": 98,
+     "kind": "computed"
+    },
+    {
+     "label": "Power taken by the top 2 Ω, in watts",
+     "value": 18,
+     "kind": "computed"
+    },
+    {
+     "label": "Power taken by the second rung, in watts",
+     "value": 32,
+     "kind": "computed"
+    },
+    {
+     "label": "Power taken by the 4 Ω, in watts",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Ring 3 current, turned anticlockwise, in amps",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared entries with ring 3 turned, in ohms",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Row 3 right side with ring 3 turned, in volts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Ring 2 current, turned anticlockwise, in amps",
+     "value": -3,
+     "kind": "computed"
+    },
+    {
+     "label": "Current source value, in amps",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ring 1 with the current source, in amps",
+     "value": 10.86,
+     "kind": "computed"
+    },
+    {
+     "label": "Ring 2 with the current source, in amps",
+     "value": 4.29,
+     "kind": "computed"
+    },
+    {
+     "label": "Row 2 right side with the current source, in volts",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Row 2 slip, sign not changed, in volts",
+     "value": -4,
+     "kind": "computed"
+    },
+    {
+     "label": "Row 2 slip, term left out, in volts",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall grid right sides, in volts",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall grid diagonal, in ohms",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall shared rung, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall ring 1, in amps",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall ring 2, in amps",
+     "value": 1.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall rung current, in amps",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall right source, in volts",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall top resistor in each window, in ohms",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall slip, rings added, in amps",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Window 2 slip, top resistor only, in ohms",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Window 2 slip, rungs only, in ohms",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Row 3 slip, sign missed, in volts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Row 3 slip, other window's source, in volts",
+     "value": 24,
+     "kind": "computed"
+    },
+    {
+     "label": "Second rung slip, minus dropped, in amps",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus charger ring, in amps",
+     "value": 15.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus load ring, in amps",
+     "value": 10.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus battery current, the difference, in amps",
+     "value": 4.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-window puzzle, left source, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-window puzzle, top resistor in window 1, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-window puzzle, shared rung, in ohms",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-window puzzle, top resistor in window 2, in ohms",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-window puzzle, right source, in volts",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-window puzzle, window 1 total, in ohms",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-window puzzle, window 2 total, in ohms",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-window puzzle, ring 1, in amps",
+     "value": 4.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-window puzzle, ring 2 anticlockwise, in amps",
+     "value": -0.75,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-window puzzle, rung current, in amps",
+     "value": 3.75,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-window slip, rings subtracted, in amps",
+     "value": 5.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice left source, in volts",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice top resistor in window 1, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice shared rung, in ohms",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice top resistor in window 2, in ohms",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice right source, in volts",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Practice window 1 total, in ohms",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice window 2 total, in ohms",
+     "value": 9,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice determinant",
+     "value": 36,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice determinant first product",
+     "value": 72,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice ring 1, in amps",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice ring 2, in amps",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice rung current, in amps",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice power given by the 20 V source, in watts",
+     "value": 80,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice power taken by the 6 V source, in watts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice power taken by the 2 Ω, in watts",
+     "value": 32,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice power taken by the 6 Ω rung, in watts",
+     "value": 24,
+     "kind": "computed"
+    },
+    {
+     "label": "Practice power taken by the 3 Ω, in watts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Branches in the ladder",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Windows, so rings, in the ladder",
+     "value": 3,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Mesh analysis gives each window of a flat drawing its own ring of current. Then it writes one voltage equation per window. You can write those equations straight from the drawing as a grid. Your matrix tools then solve it. It is a general step-by-step recipe for solving a circuit.[^3] It usually needs fewer unknowns and fewer equations than giving every branch its own current.[^4]\n\nPicture a ring of current flowing round each window. A window of a flat drawing is a loop with nothing inside it. It is called a [[mesh]], and its ring is its [[mesh current]]. An outside wire carries one ring. A rung shared by two windows carries both rings. Its real current is the two added with their directions. Two clockwise rings run opposite ways through a shared rung, so its current is their difference. Each ring flows into every node it meets and straight out again. So the current law holds by itself. Only the voltage law is left, with one equation per window. Walk a window with its ring. Its own ring flows through every resistor round it. So the window's total resistance multiplies its ring. A shared resistor also carries the neighbour's ring the other way. So that resistance multiplies the neighbour's ring, with a minus. Say every ring runs clockwise and there are only voltage sources. Then each row has the window's total on the diagonal and minus each shared resistance off it.[^1] Windows that do not touch get 0. Each shared resistance appears in both windows' rows. So the grid mirrors across its diagonal. On the right goes each source's rise, as you meet it going round with the ring. A source you meet at its − end first counts plus. One you meet at its + end first counts minus.\n\nTake a ladder fed from both ends, with 24 V on the left and 12 V on the right. Both sources have + at the top. Along its top run 1 Ω, 2 Ω and 4 Ω. Two 2 Ω rungs split it into three windows. These are example values. Five branches would mean five unknown currents, but three windows need only three rings. The grid reads 3I₁ − 2I₂ = 24, −2I₁ + 6I₂ − 2I₃ = 0 and −2I₂ + 6I₃ = −12. Its determinant is 72, not zero, so there is exactly one answer. The rings come out at 10 A, 3 A and −1 A. The rungs carry 10 − 3 = 7 A and 3 − (−1) = 4 A. The sources give 240 + 12 = 252 W. The resistors take 100 + 98 + 18 + 32 + 4 = 252 W. So the working balances. Remember the charger and battery on the DC bus? That circuit has two windows, so two rings. They come out at 15.10 A and 10.20 A. The battery sits on the rung they share, so it carries the difference, 4.90 A.\n\nA ring's direction is a choice, not a rule. Turn ring 3 round and it reads +1 A instead of −1 A. Its shared entries turn to +2 and its right side to +12. Every wire's current comes out the same, because each wire is still the rings added. A minus ring simply flows the other way.[^2] Clockwise everywhere is only the habit that makes every shared entry minus. One more case. A [[current source]] holds its current fixed, whatever voltage that takes. It can do so only within its limits. In a branch that only one ring passes through, it fixes that ring. Its row becomes the source's value, with a minus if its arrow runs against the ring. That removes one unknown.[^5]\n\n**Give each window a ring. Write each row as the window's total resistance on the diagonal and minus each shared resistance off it.[^1] Put the sources' rises on the right. Then solve, and add the rings to get every wire's current.**"
+  },
+  "analogy": {
+   "text": "An earth leakage device threads the line and the neutral through one ring core. The core feels only the difference of the two currents, because they pass through it in opposite directions. A shared rung is like that core. Two clockwise rings pass through it opposite ways. The rung carries only their difference.",
+   "breaks": "In the leakage device, the line and the neutral are two real conductors. Each carries its own current. A rung is one wire with one real current. The two rings through it are bookkeeping, not two flows."
+  },
+  "practice": {
+   "text": "**Safety first:** this is paper work. Work out a battery system's currents before you touch it. Measure only with meters and leads rated for it.\n\n- Check the drawing can be laid flat with no wires crossing.\n- Give each window a ring, all clockwise.\n- For each window, write its total resistance on the diagonal.\n- Off the diagonal, write minus each resistance the window shares with a neighbour. Write 0 where windows do not touch.\n- On the right, write each source's rise going round with the ring. It is plus if you meet its − end first, and minus if you meet its + end first.\n- A current source in a branch only one ring passes through fixes that ring. Write its value as that row, with a minus if its arrow runs against the ring.\n- Check the grid mirrors across its diagonal, apart from any current-source row. Then solve it with your matrix tools.\n- Get each wire's current by adding the rings through it with their directions.\n- Check that the power given equals the power taken.\n\n**Rule of thumb:** a rung between two clockwise rings carries their difference.\n\n**Rule of thumb:** with only voltage sources, a grid that does not mirror across its diagonal has a shared resistance in wrong.\n\n**Worked example:** say a 20 V source feeds a 2 Ω, then a 6 Ω rung, then a 3 Ω and a 6 V source. Both sources have + at the top. These are example values. Window 1 totals 2 + 6 = 8 Ω and window 2 totals 6 + 3 = 9 Ω. They share 6 Ω. Going clockwise, you meet the 6 V source + first. So its right side is −6. The grid is 8I₁ − 6I₂ = 20 and −6I₁ + 9I₂ = −6. Its determinant is 72 − 36 = 36. Solving gives I₁ = 4 A and I₂ = 2 A. So the rung carries 4 − 2 = 2 A. Ring 2 runs into the 6 V source's + end. So that source takes power, like a battery on charge. Now check the power. The 20 V source gives 20 × 4 = 80 W. The 6 V source takes 12 W. The resistors take 32, 24 and 12 W. Together they take 12 + 32 + 24 + 12 = 80 W.\n\n**Common mistakes**\n- Taking one ring as a rung's current. A shared rung carries both rings.\n- Leaving out a shared resistor from a window's total. Its own ring flows through it too.\n- Writing a shared resistance as plus when both rings are clockwise. It goes in as minus.\n- Counting a source met at its + end as a rise. Going round with the ring, it is a drop.\n- Thinking the rings must run clockwise. Any direction works if the signs follow it.\n- Writing a loop equation round a current source. Its voltage is unknown, so use the ring's value instead."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "Fundamentals of Electric Circuits, sixth edition - Celka",
+    "url": "https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf",
+    "quote": "each of the diagonal terms is the sum of the resistances in the related mesh, while each of the off-diagonal terms is the negative of the resistance common to meshes 1 and 2."
+   },
+   {
+    "n": 2,
+    "title": "Branch Current Method Analysis | DC Network Analysis | Electronics Textbook",
+    "url": "http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/branch-current-method",
+    "quote": "A negative current and resistance simply mean the current flows opposite to the direction of our initial guess."
+   },
+   {
+    "n": 3,
+    "title": "Circuit analysis overview (article) | Khan Academy",
+    "url": "https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-dc-circuit-analysis/a/ee-circuit-analysis-overview",
+    "quote": "These are general-purpose step-by-step recipes to solve a circuit."
+   },
+   {
+    "n": 4,
+    "title": "Mesh Current Method (Loop Current Method) | DC Network Analysis | Electronics Textbook",
+    "url": "https://www.allaboutcircuits.com/textbook/direct-current/%20/chpt-10/mesh-current-method",
+    "quote": "it is usually able to solve a circuit with fewer unknown variables and fewer simultaneous equations."
+   },
+   {
+    "n": 5,
+    "title": "Fundamentals of Electric Circuits, sixth edition - Celka",
+    "url": "https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf",
+    "quote": "But it is actually much easier than what we encountered in the previous section, because the presence of the current sources reduces the number of equations."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: skill -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 54rem; }\n  .lead, .caption, .task, .why, .fb, .closing, .done { max-width: 36rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .nw { white-space: nowrap; }\n  .v { font-style: italic; }\n  /* The drawing, and the grid beside it (under it on a phone). */\n  .duo { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }\n  .scol { flex: 1 1 19rem; width: 100%; max-width: 30rem; min-width: 0; }\n  .scol > .ctl { margin-top: 10px; }\n  .scene { display: block; width: 100%; }\n  .side { flex: 1 1 15rem; min-width: 0; max-width: 24rem; }\n  .side > * + * { margin-top: 12px; }\n  .scene .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linecap: round; }\n  .scene .res { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .res.lit { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 2.5; }\n  .scene .src { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .dot { fill: var(--k-ink); }\n  .scene .ah { fill: var(--k-ink); }\n  /* A ring of current is the main thing: navy. */\n  .scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }\n  .scene .rhead { fill: var(--k-accent2); }\n  /* A window being walked: amber under its wires, and the walker on them. */\n  .scene .loop { fill: none; stroke: var(--k-amber-line); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; opacity: .55; }\n  .scene .walker { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n  .scene .val { font: 600 14px var(--k-font); fill: var(--k-ink); }\n  .scene .tl { font: 600 14px var(--k-font); fill: var(--k-ink); }\n  .scene .tl13 { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tsum { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  .scene .pm { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  .scene .wn { font: 700 16px var(--k-font); fill: var(--k-accent2); }\n  .scene .qq { font-weight: 800; fill: var(--k-accent2); }\n  .scene #art * { pointer-events: none; }\n  .scene .tap { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: pointer; touch-action: manipulation; }\n  .scene .tap:focus { outline: none; }\n  .scene .tap:focus-visible { stroke: var(--k-accent); stroke-width: 2; }\n  /* The grid: one row per window, one column per ring, then the right side. */\n  .mx { border-collapse: separate; border-spacing: 3px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }\n  .mx th, .mx td { padding: 6px 4px; text-align: center; border-radius: 6px; }\n  .mx thead th { font-size: 1rem; font-weight: 700; color: var(--k-accent2); }\n  .mx thead th.rs { font: 700 .75rem var(--k-font); letter-spacing: .04em; text-transform: uppercase; color: var(--k-accent); min-width: 4.2rem; }\n  .mx tbody th { font-size: .9rem; font-weight: 700; color: var(--k-accent); min-width: 1.4rem; }\n  .mx tr.lit th { color: var(--k-ink); }\n  .mx td { min-width: 2.5rem; }\n  .mx td.dg { background: var(--k-fill1); }\n  .mx td.eq { min-width: .8rem; color: var(--k-muted); }\n  .mx td.rhs { min-width: 3rem; font-weight: 700; }\n  .mx td.q { color: var(--k-accent2); font-weight: 800; }\n  .mx td.empty { color: var(--k-muted); }\n  .det .dl, .csnote { color: var(--k-muted); }\n  .det strong { margin-left: .35em; }\n  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }\n  .tile { background: var(--k-panel); border: 1px solid var(--k-line); border-radius: var(--k-r); padding: 8px 10px; }\n  .tile .tv { display: block; margin-top: 2px; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .ledger p, .reduced p { margin: 4px 0 0; line-height: 1.5; }\n  .ctl > * + * { margin-top: 12px; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  /* Answer choices sit one under another, each label whole. */\n  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }\n  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .picks .k-btn[aria-pressed=\"true\"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }\n  .picks .k-btn[aria-pressed=\"true\"]::before { content: \"\\2713\"; margin-right: .45em; font-weight: 800; }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }\n  .fb.right { color: var(--k-good); }\n  .why, .done, .closing { line-height: 1.6; }\n  .closing { font-weight: 600; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<p class=\"lead\">Every circuit here is an example, and so is every value.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <div class=\"duo\">\n      <div class=\"scol\">\n        <svg class=\"scene\" id=\"scene\" viewBox=\"0 40 340 208\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"art\"></g><g id=\"ui\"></g></svg>\n        <div class=\"ctl\" id=\"ctl\"><div id=\"c-cs\"></div></div>\n      </div>\n      <div class=\"side\" id=\"side\">\n        <div>\n          <p class=\"k-label\">The grid, one row per window</p>\n          <table class=\"mx\" id=\"mx\"></table>\n        </div>\n        <p class=\"det\" id=\"det\"><span class=\"dl\">Determinant</span><strong id=\"detv\"></strong></p>\n        <p class=\"csnote\" id=\"csnote\"></p>\n        <div class=\"reduced\" id=\"reduced\"><p class=\"k-label\">Two unknowns left</p><p id=\"red0\"></p><p id=\"red1\"></p></div>\n        <div class=\"tiles\" id=\"tiles\"></div>\n        <div class=\"ledger\" id=\"ledger\"><p class=\"k-label\">Power</p><p id=\"led0\"></p><p id=\"led1\"></p></div>\n      </div>\n    </div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <div class=\"row picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n    <p class=\"closing\" id=\"closing\" hidden></p>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">Every number comes from the grid: each window's row written from the drawing, then solved.</p>\n\n<script>\n  // ---------- helpers ----------\n  const NB = ' ', MINUS = '−';\n  const el = (id) => document.getElementById(id);\n  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : tol);\n  // A number as the lesson writes it: at most two places, no trailing zeros, a true minus sign.\n  const nm = (v) => { const t = (Math.round(v * 100) / 100).toFixed(2).replace(/\\.?0+$/, ''); return t === '-0' ? '0' : t.replace('-', MINUS); };\n  const par = (v) => (nm(v).charAt(0) === MINUS ? '(' + nm(v) + ')' : nm(v));\n  const SUB = ['₁', '₂', '₃'];\n  const Iof = (k) => 'I' + SUB[k];\n  const sgn = (f) => (f ? -1 : 1);\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const FADE = 0.35;\n  // Sources the checks restate (the lesson's own).\n  const SRC1 = 'https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf';\n  const SRC2 = 'http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/branch-current-method';\n  const SRC4 = 'https://www.allaboutcircuits.com/textbook/direct-current/%20/chpt-10/mesh-current-method';\n\n  // ---------- the rule (pure) ----------\n  // A circuit is a list of branches. Each has a reference direction; `rings` lists the windows whose\n  // ring passes it, +1 where a clockwise ring runs along the reference and −1 where it runs against.\n  // emf: the source's rise met along the reference. cs: a current source's value along it.\n  const LADDER = { n: 3, br: [\n    { id: 'L', R: 0, emf: 24, rings: [[0, 1]] },            // left side, reference up: the 24 V source, − to +\n    { id: 'T1', R: 1, rings: [[0, 1]] },                    // top rail, reference right\n    { id: 'R1', R: 2, rings: [[0, 1], [1, -1]] },           // rung 1, reference down\n    { id: 'T2', R: 2, rings: [[1, 1]] },\n    { id: 'R2', R: 2, rings: [[1, 1], [2, -1]] },           // rung 2, reference down\n    { id: 'T3', R: 4, rings: [[2, 1]] },\n    { id: 'Rt', R: 0, emf: -12, cs: 2, rings: [[2, 1]] },   // right side, reference down: the 12 V met + first, or the 2 A source pushing down\n    { id: 'B1', R: 0, rings: [[0, 1]] }, { id: 'B2', R: 0, rings: [[1, 1]] }, { id: 'B3', R: 0, rings: [[2, 1]] }] };   // bottom rail, reference left\n  const PAIR = { n: 2, br: [\n    { id: 'L', R: 0, emf: 24, rings: [[0, 1]] },\n    { id: 'T1', R: 2, rings: [[0, 1]] },\n    { id: 'R1', R: 4, rings: [[0, 1], [1, -1]] },\n    { id: 'T2', R: 4, rings: [[1, 1]] },\n    { id: 'Rt', R: 0, emf: -12, rings: [[1, 1]] }] };\n  const BR = {};\n  LADDER.br.forEach((b) => { BR[b.id] = b; });\n  // How ring k, running the way s[k] says (+1 clockwise), meets branch b: +1 along, −1 against, 0 not at all.\n  function oOf(b, k, s) { for (let q = 0; q < b.rings.length; q++) if (b.rings[q][0] === k) return b.rings[q][1] * s[k]; return 0; }\n  function det(M) {\n    if (M.length === 2) return M[0][0] * M[1][1] - M[0][1] * M[1][0];\n    return M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);\n  }\n  function cramer(M, E) {\n    const D = det(M);\n    return M.map((z, k) => det(M.map((row, j) => row.map((v, c) => (c === k ? E[j] : v)))) / D);\n  }\n  // The grid straight from the drawing: each ring's own resistance on the diagonal, each shared one\n  // off it (signed by how the two rings meet it), each source's rise on the right; then solved.\n  // With the current source in, its ring's row is simply \"that ring = the source's value\".\n  function mesh(C, s, cs) {\n    const n = C.n, M = [], E = [];\n    for (let j = 0; j < n; j++) { M.push(new Array(n).fill(0)); E.push(0); }\n    C.br.forEach((b) => {\n      for (let j = 0; j < n; j++) {\n        const oj = oOf(b, j, s);\n        if (!oj) continue;\n        if (b.emf && !(cs && b.cs)) E[j] += b.emf * oj;\n        for (let k = 0; k < n; k++) M[j][k] += b.R * oj * oOf(b, k, s);\n      }\n    });\n    if (cs) {\n      const b = C.br.filter((x) => x.cs)[0], k = b.rings[0][0];\n      M[k] = M[k].map((z, c) => (c === k ? 1 : 0));\n      E[k] = b.cs * oOf(b, k, s);\n    }\n    const J = cramer(M, E), cur = {};\n    C.br.forEach((b) => { let v = 0; for (let k = 0; k < n; k++) v += oOf(b, k, s) * J[k]; cur[b.id] = v; });\n    return { s: s.slice(), cs: !!cs, M, E, D: det(M), J, cur };\n  }\n  // Power: a source gives its rise times the current along it; each resistor takes I² × R.\n  function power(m) {\n    const give = [BR.L.emf * m.cur.L, BR.Rt.emf * m.cur.Rt];\n    const res = ['T1', 'R1', 'T2', 'R2', 'T3'].map((id) => BR[id].R * m.cur[id] * m.cur[id]);\n    return { give, res, given: give[0] + give[1], taken: res.reduce((a, b) => a + b, 0) };\n  }\n  const CW = mesh(LADDER, [1, 1, 1], false), CS = mesh(LADDER, [1, 1, 1], true), PM = mesh(PAIR, [1, -1], false);\n  const RECALL_M = [[6, -2], [-2, 6]], RECALL_E = [12, 4], RECALL = cramer(RECALL_M, RECALL_E);\n  // A row written out: \"3I₁ − 2I₂ = 24\".\n  function rowStr(coefs, rhs) {\n    const parts = [];\n    coefs.forEach((c, j) => {\n      if (Math.abs(c) < 1e-12) return;\n      const t = (near(Math.abs(c), 1) ? '' : nm(Math.abs(c))) + Iof(j);\n      parts.push(parts.length ? (c < 0 ? ' − ' : ' + ') + t : (c < 0 ? MINUS : '') + t);\n    });\n    return (parts.join('') || '0') + ' = ' + rhs;\n  }\n  const rowText = (m, k) => rowStr(m.M[k], nm(m.E[k]));\n  // A rung's line: its current down is its two rings added with their directions.\n  function rungLine(b, m, j, label, how) {\n    const oj = oOf(b, j, m.s), ok = oOf(b, j + 1, m.s), down = m.cur[b.id];\n    const sym = (oj > 0 ? '' : MINUS) + Iof(j) + (ok > 0 ? ' + ' : ' − ') + Iof(j + 1);\n    if (how === 'sym') return label + ': ' + sym;\n    if (how === 'hide') return label + ': ' + sym + ' = ?';\n    const num = (oj > 0 ? nm(m.J[j]) : MINUS + par(m.J[j])) + (ok > 0 ? ' + ' : ' − ') + par(m.J[j + 1]);\n    return label + ': ' + sym + ' = ' + num + ' = ' + nm(down) + NB + 'A';\n  }\n  // Walking window k with its ring: each part met, as a rise (+) or a drop (−).\n  const X = [50, 130, 210, 290], YT = 70, YB = 184, CY = 127, RR = 20, CXW = [90, 170, 250], RUNGY = 155;\n  const LY = [214, 236, 262, 284];\n  const PART_AT = { L: [X[0], CY], T1: [CXW[0], YT], R1: [X[1], RUNGY], T2: [CXW[1], YT], R2: [X[2], RUNGY], T3: [CXW[2], YT], Rt: [X[3], CY] };\n  function fracOf(k, id) {\n    const p = PART_AT[id], x0 = X[k], h = YB - YT, w = X[k + 1] - x0, len = 2 * h + 2 * w;\n    if (p[0] === x0) return (YB - p[1]) / len;\n    if (p[1] === YT) return (h + p[0] - x0) / len;\n    return (h + w + p[1] - YT) / len;\n  }\n  function walkTerms(k, s) {\n    const ids = [k === 0 ? 'L' : 'R' + k, 'T' + (k + 1), k === 2 ? 'Rt' : 'R' + (k + 1)];\n    return ids.map((id) => {\n      const b = BR[id], o = oOf(b, k, s), f = fracOf(k, id);\n      let sign, body;\n      if (b.emf) { const rise = b.emf * o; sign = rise >= 0 ? 1 : -1; body = nm(Math.abs(rise)); }\n      else {\n        const others = b.rings.filter((r) => r[0] !== k).map((r) => (o * oOf(b, r[0], s) > 0 ? ' + ' : ' − ') + Iof(r[0]));\n        sign = -1; body = nm(b.R) + ' × ' + (others.length ? '(' + Iof(k) + others.join('') + ')' : Iof(k));\n      }\n      return { id, frac: s[k] > 0 ? f : 1 - f, sign, body };\n    }).sort((a, b) => a.frac - b.frac);\n  }\n  const termText = (t, first) => (first ? (t.sign > 0 ? '+' : MINUS) + t.body : (t.sign > 0 ? ' + ' : ' − ') + t.body);\n  function pointW(k, f, cw) {\n    const x0 = X[k], x1 = X[k + 1], h = YB - YT, w = x1 - x0, len = 2 * h + 2 * w;\n    let s = (cw ? f : 1 - f) * len;\n    s = ((s % len) + len) % len;\n    if (s <= h) return [x0, YB - s];\n    if (s <= h + w) return [x0 + (s - h), YT];\n    if (s <= 2 * h + w) return [x1, YT + (s - h - w)];\n    return [x1 - (s - 2 * h - w), YB];\n  }\n  const WIN_RES = [['T1', 'R1'], ['R1', 'T2', 'R2'], ['R2', 'T3']];\n  // Where each wire's arrow sits, and its reference direction.\n  const ARW = { L: [X[0], 92, 0, -1], T1: [CXW[0] + 28, YT, 1, 0], R1: [X[1], 98, 0, 1], T2: [CXW[1] + 28, YT, 1, 0], R2: [X[2], 98, 0, 1],\n    T3: [CXW[2] + 28, YT, 1, 0], Rt: [X[3], 92, 0, 1], B1: [CXW[0], YB, -1, 0], B2: [CXW[1], YB, -1, 0], B3: [CXW[2], YB, -1, 0] };\n  const TW = { t0: 0.1, dur: 2.0 }, WR = { t0: 0.1, dur: 1.4 }, CS_T = 1.0;\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  // rowsAt: when each row of the grid fills in (−1 not yet, 0 from the start); lit / litSeq: the\n  // window lit; walk: a window walked with its ring; tally: the walk's sum under the drawing;\n  // numbers: the solved readings; hide: shown as ? until the puzzle is answered, then arriving at\n  // `after`; taps: 'win' (windows) or 'both' (windows and rings); switch: the current source is free.\n  const STEPS = [\n    { show: true, name: 'Rings in windows', pic: 'lad', dur: 3.8,\n      tl: { rings: [0.5, 1.1, 1.7], rungs: [2.4, 3.0] },\n      text: 'A ladder is fed from both ends, with 24 V on the left and 12 V on the right. Two rungs split it into three windows. Give each window its own *ring of current*. Call them I₁, I₂ and I₃, and draw them all clockwise. Each window is called a *mesh*, and its ring a *mesh current*. An outside wire carries one ring. A rung shared by two windows carries both rings, running opposite ways. So a rung\\'s current is the difference of its two rings.' },\n    { kind: 'typed', name: 'A shared rung', pic: 'two', ans: 'shared', unit: 'A', decimals: 0, rdur: 1.2,\n      answer: 1, want: '1 A',\n      slips: [{ value: 4, hint: 'Clockwise rings run opposite ways through a shared rung. Take one from the other.' },\n        { value: 2.5, hint: 'That is ring 1 alone. Ring 2 runs through the rung too, the other way.' }],\n      task: 'Two windows share a 2 Ω rung, and both rings run clockwise. Solving `6I₁ − 2I₂ = 12` and `−2I₁ + 6I₂ = 4` gives I₁ = 2.5 A and I₂ = 1.5 A. What current flows in the shared rung?',\n      hint: 'A shared rung carries both rings, running opposite ways.',\n      why: 'Ring 1 runs down the rung and ring 2 runs up it. 2.5 − 1.5 = 1 A, flowing down.' },\n    { show: true, name: 'Walk window 1', pic: 'lad', dur: 4.2, rowsAt: [3.6, -1, -1], lit: 0, litT: 0.4, tally: true,\n      walk: { k: 0, t0: 0.6, dur: 2.8 },\n      text: 'Rings save work. Five branches would need five unknown currents. Three windows need only three rings. Each ring flows into a node and straight out, so the current law holds by itself. Only the voltage law is left. Walk round window 1. The 24 V source is a rise. The 1 Ω drops `1 × I₁`. The shared 2 Ω carries `I₁ − I₂`, so it drops `2 × (I₁ − I₂)`. Round a loop, rises and drops add to zero. So the drops equal the 24 V rise, and row 1 reads `3I₁ − 2I₂ = 24`.' },\n    { kind: 'typed', name: 'Window 2', pic: 'lad', rowsAt: [0, -1, -1], lit: 1, tally: true, ask: { row: 1, col: 1, at: 1.7 },\n      ans: 'diag', unit: 'Ω', decimals: 0, rdur: 2.3, answer: 6, want: '6 Ω',\n      slips: [{ value: 2, hint: 'That is the top 2 Ω alone. Ring 2 flows through both rungs too.' },\n        { value: 4, hint: 'Count the top 2 Ω as well. Ring 2 flows through all three.' }],\n      task: 'Walk window 2 the same way. Its ring passes the 2 Ω rung on its left, the 2 Ω along its top and the 2 Ω rung on its right. What number multiplies I₂ in its row?',\n      hint: 'Add every resistor that ring 2 flows through.',\n      why: 'Ring 2 flows through every resistor round its window. That is 2 + 2 + 2 = 6 Ω. The two rungs also carry the neighbours\\' rings. That gives −2I₁ and −2I₃.' },\n    { show: true, name: 'Every row', pic: 'lad', dur: 4.0, rowsAt: [0.8, 2.0, 3.2], tally: true, taps: 'win', ask: { row: 2, col: 'rhs', at: 0 },\n      litSeq: [[0, 0.4, 1.2], [1, 1.6, 2.4], [2, 2.8, null]],\n      text: 'So you can write each row straight from the drawing. This works only for a drawing that lies flat with no wires crossing. Tap a window and its row fills in. The window\\'s total resistance goes on the diagonal. Minus each resistance it shares with a neighbour goes in that neighbour\\'s column. Windows that do not touch get 0. On the right goes each source\\'s rise, met going round with the ring. Row 3\\'s right side is yours to find next.',\n      read: 'Each row comes straight from a drawing that lies flat with no wires crossing. Window 1 gives 3, −2, 0 = 24. Window 2 gives −2, 6, −2 = 0. Window 3 gives 0, −2, 6, and its right side is yours to find next. The window\\'s total sits on the diagonal. Minus each shared resistance sits off it.' },\n    { kind: 'typed', name: 'Window 3', pic: 'lad', rowsAt: [0, 0, 0], lit: 2, tally: true, ask: { row: 2, col: 'rhs', at: 1.7 },\n      ans: 'rhs3', unit: 'V', decimals: 0, rdur: 2.3, answer: -12, want: '−12 V',\n      slips: [{ value: 12, hint: 'Going round with the ring, you meet the + end first. That is a drop, so it counts as −12.' },\n        { value: 24, hint: 'Each row takes only the sources round its own window.' }],\n      task: 'Walk window 3 clockwise. Its ring goes down through the 12 V source and enters at its + end. What goes on the right side of row 3?',\n      hint: 'Going clockwise, you meet the 12 V source at its + end first.',\n      why: 'Going clockwise, you meet the 12 V source + first. That is a drop of 12 V. As a rise it is −12. So row 3 reads `−2I₂ + 6I₃ = −12`.' },\n    { show: true, name: 'Solve it', pic: 'lad', dur: 4.0, rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true, taps: 'win',\n      hideAlways: ['rung2'], tl: { det: 0.5, wires: 0.9, tiles: [1.3, 1.6, 1.9], rungs: [2.2, 2.6], ledger: [3.0, 3.4] },\n      text: 'Now solve the grid with your matrix tools. Its determinant is 72, not zero, so there is exactly one answer. The rings come out at 10 A, 3 A and −1 A. Ring 3\\'s minus means it really flows anticlockwise. The rung between windows 1 and 2 carries 10 − 3 = 7 A. The power checks out. The sources give 252 W, and the resistors take 252 W.' },\n    { kind: 'typed', name: 'Rung 2', pic: 'lad', rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true,\n      hide: ['rung2'], after: { rung2: 0.3, ledger2: 0.9 },\n      ans: 'rung2', unit: 'A', decimals: 0, rdur: 1.5, answer: 4, want: '4 A',\n      slips: [{ value: 2, hint: 'I₃ is −1 A. Taking away a minus adds, so work out 3 − (−1).' },\n        { value: 3, hint: 'That is ring 2 alone. Ring 3 runs through this rung too.' }],\n      task: 'What current flows in the rung between windows 2 and 3?',\n      hint: 'Take ring 3 from ring 2, minding its sign.',\n      why: 'Ring 2 runs down this rung and ring 3 runs up it. 3 − (−1) = 4 A, flowing down.' },\n    { show: true, name: 'Turn a ring', pic: 'lad', dur: 3.0, rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true, taps: 'both',\n      flipAnim: { k: 2, t: CS_T }, open: { flip: [false, false, true] },\n      text: 'Must the rings run clockwise? Tap ring 3 to turn it round. It now runs down the shared rung alongside ring 2. So that rung\\'s entries turn to +2. The 12 V source becomes a rise. So the right side turns to +12. Solve again and ring 3 reads +1 A. Rung 2\\'s line turns from I₂ − I₃ into I₂ + I₃. It still reads 4 A. Each wire is still the rings added. The direction is your choice.',\n      read: 'With ring 3 turned anticlockwise, its shared entries become +2 and its right side +12. Ring 3 reads +1 A. Every wire carries what it did before.' },\n    { kind: 'pick', name: 'Turn ring 2', pic: 'lad', rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true, open: { flip: [false, true, false] },\n      hide: ['ring2', 'wires', 'ledger'], after: { ring2: 0.1, wires: 0.6, ledger: 1.1 }, rdur: 1.7,\n      task: 'You turn ring 2 to run anticlockwise and solve again. Which is true?',\n      opts: ['Ring 2 reads −3 A, and every wire\\'s current is unchanged', 'The answers are now wrong, because rings must run clockwise', 'Ring 2 still reads 3 A, and the top 2 Ω\\'s current reverses'],\n      want: 'Ring 2 reads −3 A, and every wire\\'s current is unchanged',\n      hint: 'A turned ring changes the signs, not the wires.',\n      hints: { 'The answers are now wrong, because rings must run clockwise': 'Any direction works. The grid\\'s signs change to match, and the wires come out the same.',\n        'Ring 2 still reads 3 A, and the top 2 Ω\\'s current reverses': 'A turned ring reads with its sign flipped. The wires themselves do not change.' },\n      why: 'Ring 2 now reads −3 A. That is −3 A anticlockwise, the same flow as 3 A clockwise. Each wire is still the rings added, so none changes.' },\n    { show: true, name: 'A current source', pic: 'lad', dur: 3.0, rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true, csnote: true, switch: true, taps: 'both',\n      text: 'Flip the switch to swap the 12 V source for a 2 A current source. An ideal *current source* holds its current fixed, whatever voltage that takes. Its arrow points the way ring 3 runs. Only ring 3 passes that branch, so I₃ = 2 A. The source\\'s voltage is unknown. So a loop round window 3 would add an unknown. Use I₃ = 2 A as row 3 instead. Two unknowns are left. Solving the two rows gives I₁ = 10.86 A and I₂ = 4.29 A.',\n      read: 'With a 2 A current source in place of the 12 V source, row 3 becomes I₃ = 2 A. Two unknowns are left. Solving the two rows gives I₁ = 10.86 A and I₂ = 4.29 A.',\n      still: () => { csCtl.set(true, true); lastSig = sig(); T = Infinity; mode = 'free'; K.refresh(); } },\n    { kind: 'typed', name: 'Move it across', pic: 'lad', rowsAt: [0, 0, 0], numbers: true, cs: true, csnote: true, reduced: true,\n      hide: ['tiles', 'wires', 'moved'], after: { moved: 0.1, tiles: 0.5, wires: 1.0 },\n      ans: 'move', unit: 'V', decimals: 0, rdur: 1.6, answer: 4, want: '4 V',\n      slips: [{ value: -4, hint: '−2 × 2 is −4 on the left. Moved across, it becomes +4.' },\n        { value: 0, hint: 'I₃ is known now, so −2I₃ is the number −4. Move it across.' }],\n      task: 'Row 2 reads `−2I₁ + 6I₂ − 2I₃ = 0`. With I₃ = 2 A known, it has a plain number on its left. Move it across. What is the right side now?',\n      hint: 'Work out −2 × 2, then move it to the other side.',\n      why: '−2 × 2 = −4 on the left. Moved to the right, it is +4. So row 2 reads `−2I₁ + 6I₂ = 4`.' },\n    { kind: 'typed', name: 'Two windows', pic: 'pair', closing: true,\n      ans: 'pair', unit: 'A', decimals: 2, rdur: 1.9, answer: 3.75, want: '3.75 A',\n      slips: [{ value: 5.25, hint: 'Both rings run down the rung, so add them.' },\n        { value: 4.5, hint: 'That is ring 1 alone. Ring 2 runs through the rung too.' }],\n      task: 'Two windows share a 4 Ω rung. Window 1 has a 24 V source on its left and a 2 Ω along its top. Window 2 has a 4 Ω along its top and a 12 V source on its right. Both sources have + at the top. Ring 1 runs clockwise and ring 2 anticlockwise. What current flows in the shared rung?',\n      hint: 'Check which way each ring runs through the rung.',\n      why: 'Both rings run down the rung, so its entries are +4. The grid is `6I₁ + 4I₂ = 24` and `4I₁ + 8I₂ = 12`. Solving gives I₁ = 4.5 A and I₂ = −0.75 A. The rung carries 4.5 + (−0.75) = 3.75 A, flowing down.' },\n  ];\n  const CLOSING = 'Give each window a ring and write its row from the drawing. Solve, then add the rings for every wire. Next, nodal analysis gives each junction a voltage instead of each window a ring.';\n  const FINISH = 'Each row comes from its window. Its total resistance goes on the diagonal, and minus each shared resistance goes off it. The sources\\' rises go on the right. A ring\\'s direction is your choice, and every wire is still the rings added.';\n  const PICK = 'Tap one of the answers.';\n\n  // ---------- each step's state ----------\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '', flip: [false, false, false], lit: null });\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let S = STEPS.map(blank);\n  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, mode = 'open';\n  let REC = null, latest = 0, earliest = Infinity;\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => stepper.get();\n  const csCtl = K.toggle({ id: 'cs', label: 'A 2 A current source in window 3', value: false, into: '#c-cs' });\n  const sig = () => String(csCtl.get());\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  function startRun(i) { if (at() !== i) return; mode = 'run'; play(STEPS[i].rdur); }\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; startRun(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';\n        } else { st.res = null; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res !== 'right') { st.tries += 1; return; }\n    startRun(i);\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || (!solved(st) && st.tries === 0)) return;\n    st.why = !st.why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const i = at(), d = STEPS[i];\n    if (!d.show || finished) return;\n    applyOpen(i);\n    mode = 'open'; play(d.dur);\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; anim.pause(); T = Infinity;\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    csCtl.set(false, true); lastSig = sig();\n    stepper.set(0, true);\n  } });\n  // What a screen opens with: its rings' directions, no window lit, the switch off for its demonstration.\n  function applyOpen(i) {\n    const d = STEPS[i], st = S[i];\n    st.flip = (d.open && d.open.flip ? d.open.flip : [false, false, false]).slice();\n    st.lit = null;\n    if (d.switch) { csCtl.set(REDUCE || testing(), true); lastSig = sig(); }\n  }\n\n  // One animation plays each demonstration, a walk round a tapped window, and the motion after an\n  // answer; with reduced motion (and while the self-test looks) everything opens finished.\n  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {\n    if (finished) return false;\n    T += dt;\n    const d = STEPS[at()];\n    if (d.switch && mode === 'open' && T >= CS_T + 0.4 && !csCtl.get()) { csCtl.set(true, true); lastSig = sig(); }\n    paint();\n    return T < motionEnd;\n  } });\n  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });\n  function play(dur) {\n    if (REDUCE || testing()) {\n      T = Infinity; anim.pause();\n      const d = STEPS[at()];\n      if (d.switch && mode === 'open') { csCtl.set(true, true); lastSig = sig(); }\n      paint(); return;\n    }\n    motionEnd = dur; T = 0; anim.play();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.offsetWidth;\n    box.classList.add('enter');\n  }\n\n  // ---------- drawing ----------\n  const svg = el('scene'), art = el('art'), ui = el('ui');\n  let into = null;\n  const add = (n) => (into || art).appendChild(n);\n  // How far a part due at t0 has arrived, noting the timetable for the timing check.\n  function arr(t0, d) { d = d == null ? K.SOFT : d; if (t0 + d > latest) latest = t0 + d; if (t0 < earliest) earliest = t0; return K.arrive(T, t0, d); }\n  const demo = (t, d) => (mode === 'open' ? arr(t, d) : 1);      // a demonstration's timetable\n  const after = (t, d) => (mode === 'run' ? arr(t, d) : 1);      // the motion after a right answer\n  function walkFrac(W) {\n    if (W.t0 + W.dur > latest) latest = W.t0 + W.dur;\n    if (W.t0 < earliest) earliest = W.t0;\n    return T === Infinity ? 1 : K.clamp((T - W.t0) / W.dur, 0, 1);\n  }\n  function part(a, rise, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, a, rise); const keep = into; into = g; draw(); into = keep; }\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));\n  const rc = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));\n  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));\n  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));\n  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));\n  // A text whose \"?\" stands out.\n  function rich(x, y, s, cls, anchor) {\n    const t = add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }));\n    String(s).split('?').forEach((p, k) => { if (k) t.appendChild(K.svg('tspan', { class: 'qq' }, '?')); if (p) t.appendChild(document.createTextNode(p)); });\n    return t;\n  }\n  // A filled arrowhead centred on (x, y), pointing along (dx, dy): a wire's real current.\n  function tri(x, y, dx, dy) {\n    const px = -dy, py = dx;\n    pth('M' + r1(x + 5 * dx) + ' ' + r1(y + 5 * dy) + ' L' + r1(x - 5 * dx + 5 * px) + ' ' + r1(y - 5 * dy + 5 * py) + ' L' + r1(x - 5 * dx - 5 * px) + ' ' + r1(y - 5 * dy - 5 * py) + ' Z', 'ah');\n  }\n  // A ring of current: a round arrow, mirrored (sx = −1) when it runs anticlockwise.\n  function ringAt(cx, cy, r, sx, rot) {\n    const s = Math.abs(sx) < 0.03 ? (sx < 0 ? -0.03 : 0.03) : sx;\n    const g = add(K.svg('g', { transform: 'translate(' + cx + ' ' + cy + ') scale(' + (Math.round(s * 1000) / 1000) + ' 1) rotate(' + r1(rot) + ')' }));\n    const a0 = -10 * Math.PI / 180, a1 = 280 * Math.PI / 180;\n    const p0 = [r * Math.cos(a0), r * Math.sin(a0)], p1 = [r * Math.cos(a1), r * Math.sin(a1)];\n    g.appendChild(K.svg('path', { class: 'ring', d: 'M' + r1(p0[0]) + ' ' + r1(p0[1]) + ' A' + r + ' ' + r + ' 0 1 1 ' + r1(p1[0]) + ' ' + r1(p1[1]) }));\n    const t = [-Math.sin(a1), Math.cos(a1)], n = [-t[1], t[0]], tip = [p1[0] + 5 * t[0], p1[1] + 5 * t[1]], base = [p1[0] - 5 * t[0], p1[1] - 5 * t[1]];\n    g.appendChild(K.svg('path', { class: 'rhead', d: 'M' + r1(tip[0]) + ' ' + r1(tip[1]) + ' L' + r1(base[0] + 5.5 * n[0]) + ' ' + r1(base[1] + 5.5 * n[1]) + ' L' + r1(base[0] - 5.5 * n[0]) + ' ' + r1(base[1] - 5.5 * n[1]) + ' Z' }));\n  }\n  // A voltage source, + at the top (or at the bottom when `down`).\n  function vsrc(x, y, down) { circ(x, y, 15, 'src'); tx(x, y - (down ? 3 : 2), down ? MINUS : '+', 'pm'); tx(x, y + (down ? 12 : 11), down ? '+' : MINUS, 'pm'); }\n  function isrc(x, y) {\n    circ(x, y, 15, 'src'); ln(x, y - 9, x, y + 1, 'wire');\n    pth('M' + x + ' ' + (y + 9) + ' L' + (x - 5) + ' ' + (y + 1) + ' L' + (x + 5) + ' ' + (y + 1) + ' Z', 'ah');\n  }\n  // A window's band, leaving a gap where it passes a source so it never runs through a sign.\n  function winPath(k) {\n    const x0 = X[k], x1 = X[k + 1];\n    if (k === 0) return 'M' + x0 + ' ' + (CY - 15) + ' V' + YT + ' H' + x1 + ' V' + YB + ' H' + x0 + ' V' + (CY + 15);\n    if (k === 2) return 'M' + x1 + ' ' + (CY + 15) + ' V' + YB + ' H' + x0 + ' V' + YT + ' H' + x1 + ' V' + (CY - 15);\n    return 'M' + x0 + ' ' + YB + ' V' + YT + ' H' + x1 + ' V' + YB + ' Z';\n  }\n  function resRect(id, cls) {\n    if (id.charAt(0) === 'T') { const k = +id.charAt(1) - 1; rc(CXW[k] - 17, YT - 6, 34, 12, cls, 2); }\n    else { const j = +id.charAt(1); rc(X[j] - 6, RUNGY - 17, 12, 34, cls, 2); }\n  }\n  // The rings' directions now: a demonstration may be turning one round.\n  function flipsNow(d, st) {\n    const base = st.flip.slice();\n    if (d.flipAnim && mode === 'open') {\n      const p = arr(d.flipAnim.t, 0.8);\n      if (p < 1) { const from = base.slice(); from[d.flipAnim.k] = !base[d.flipAnim.k]; return { from, to: base, p, k: d.flipAnim.k }; }\n    }\n    return { from: base, to: base, p: 1, k: -1 };\n  }\n  // The right-hand source now: the 12 V, the current source, or the switch's demonstration between.\n  function csNow(d) {\n    if (d.cs) return { from: true, to: true, p: 1 };\n    if (!d.switch) return { from: false, to: false, p: 1 };\n    if (mode === 'open') { const p = arr(CS_T, 0.8); if (T !== Infinity && p < 1) return { from: false, to: true, p }; }\n    const v = csCtl.get();\n    return { from: v, to: v, p: 1 };\n  }\n  // The windows lit now, each with how far it has arrived.\n  function litNow(d, st) {\n    if (st.lit != null) return [{ k: st.lit, a: 1 }];\n    if (d.litSeq) return d.litSeq.map((q) => ({ k: q[0], a: demo(q[1], 0.4) * (q[2] == null ? 1 : 1 - demo(q[2], 0.4)) })).filter((L) => L.a > 0.001);\n    if (d.lit != null) return [{ k: d.lit, a: d.litT != null ? demo(d.litT, 0.4) : 1 }];\n    return [];\n  }\n  // Everything written about one state of the ladder, with what is hidden shown as ?.\n  function viewOf(m, hid, numbers) {\n    const v = { cells: m.M.map((row) => row.map(nm)), rhs: m.E.map(nm), det: nm(m.D), wires: {}, led: ['', ''], red: ['', ''], csnote: '',\n      tiles: m.J.map((j, k) => (hid('tiles') || (k === 1 && hid('ring2')) ? '?' : nm(j) + NB + 'A')) };\n    v.rungs = [0, 1].map((r) => rungLine(BR['R' + (r + 1)], m, r, 'Rung ' + (r + 1), !numbers ? 'sym' : hid('wires') || (r === 1 && hid('rung2')) ? 'hide' : 'full'));\n    ['T1', 'T2', 'T3'].forEach((id) => { v.wires[id] = hid('wires') ? '?' : nm(Math.abs(m.cur[id])) + NB + 'A'; });\n    if (!m.cs) {\n      const P = power(m);\n      v.led = ['Sources give ' + P.give.map(nm).join(' + ') + ' = ' + nm(P.given) + NB + 'W',\n        'Resistors take ' + P.res.map((p, j) => (j === 3 && hid('rung2') ? '?' : nm(p))).join(' + ') + ' = ' + nm(P.taken) + NB + 'W'];\n    } else {\n      v.red = [0, 1].map((j) => rowStr([m.M[j][0], m.M[j][1]], j === 1 && hid('moved') ? '?' : nm(m.E[j] - m.M[j][2] * m.J[2])));\n      v.csnote = 'Row 3 now says I₃ = ' + nm(m.E[2]) + NB + 'A.';\n    }\n    return v;\n  }\n\n  // The ladder, its rings, its readings, and the grid beside it.\n  function drawLadder(i, d, st) {\n    const sv = solved(st), tl = d.tl || {};\n    const F = flipsNow(d, st), C = csNow(d);\n    const pp = F.p < 1 ? F.p : C.p < 1 ? C.p : 1;\n    const mA = mesh(LADDER, F.from.map(sgn), C.from), mB = mesh(LADDER, F.to.map(sgn), C.to);\n    const m = pp >= 0.5 ? mB : mA;\n    const sw = (a, b) => (a === b ? 1 : Math.abs(1 - 2 * pp));\n    const visOp = (a, b) => (a && b ? 1 : !a && !b ? 0 : a ? Math.max(0, 1 - 2 * pp) : Math.max(0, 2 * pp - 1));\n    const hideList = (d.hideAlways || []).concat(sv ? [] : d.hide || []);\n    const hid = (key) => hideList.indexOf(key) >= 0;\n    const late = (key) => (sv && d.after && d.after[key] != null ? after(d.after[key]) : 1);\n    const vA = viewOf(mA, hid, !!d.numbers), vB = viewOf(mB, hid, !!d.numbers), v = pp >= 0.5 ? vB : vA;\n    const lits = litNow(d, st);\n    REC.m = m;\n\n    // the lit window's band, under the wires\n    lits.forEach((L) => part(L.a, 0, () => pth(winPath(L.k), 'loop')));\n    // rails, sides and rungs\n    ln(X[0], YT, X[3], YT, 'wire'); ln(X[0], YB, X[3], YB, 'wire');\n    ln(X[0], YT, X[0], CY - 15, 'wire'); ln(X[0], CY + 15, X[0], YB, 'wire');\n    ln(X[3], YT, X[3], CY - 15, 'wire'); ln(X[3], CY + 15, X[3], YB, 'wire');\n    ln(X[1], YT, X[1], YB, 'wire'); ln(X[2], YT, X[2], YB, 'wire');\n    [1, 2].forEach((j) => { circ(X[j], YT, 3.5, 'dot'); circ(X[j], YB, 3.5, 'dot'); });\n    ['T1', 'T2', 'T3', 'R1', 'R2'].forEach((id) => resRect(id, 'res'));\n    lits.forEach((L) => part(L.a, 0, () => WIN_RES[L.k].forEach((id) => resRect(id, 'res lit'))));\n    ['T1', 'T2', 'T3'].forEach((id, k) => tx(CXW[k], YT - 13, nm(BR[id].R) + NB + 'Ω', 'val'));\n    tx(X[1] - 10, RUNGY + 5, nm(BR.R1.R) + NB + 'Ω', 'val', 'end');\n    tx(X[2] - 10, RUNGY + 5, nm(BR.R2.R) + NB + 'Ω', 'val', 'end');\n    vsrc(X[0], CY); tx(X[0] - 18, CY + 5, nm(BR.L.emf) + NB + 'V', 'val', 'end');\n    // the right-hand source: the 12 V, or the 2 A current source pushing down, crossfading on the switch\n    const vOn = C.p < 1 ? 1 - C.p : C.to ? 0 : 1;\n    if (vOn > 0.001) part(vOn, 0, () => { vsrc(X[3], CY); tx(X[3] + 18, CY + 5, nm(-BR.Rt.emf) + NB + 'V', 'val', 'start'); });\n    if (vOn < 0.999) part(1 - vOn, 0, () => { isrc(X[3], CY); tx(X[3] + 18, CY + 5, nm(BR.Rt.cs) + NB + 'A', 'val', 'start'); });\n\n    // each wire's real current: an arrow, and a reading on each top resistor\n    if (d.numbers) {\n      const aW = (tl.wires != null ? demo(tl.wires) : 1) * late('wires');\n      const key = (c) => (Math.abs(c) < 1e-9 ? '0' : (c > 0 ? '+' : '-') + nm(Math.abs(c)));\n      Object.keys(ARW).forEach((id) => {\n        if (hid('wires') || (id === 'R2' && hid('rung2'))) return;\n        const cur = m.cur[id], o = aW * (id === 'R2' ? late('rung2') : 1) * sw(key(mA.cur[id]), key(mB.cur[id]));\n        if (Math.abs(cur) < 1e-9) return;\n        const P = ARW[id], g = cur > 0 ? 1 : -1;\n        part(o, 0, () => tri(P[0], P[1], P[2] * g, P[3] * g));\n      });\n      ['T1', 'T2', 'T3'].forEach((id, k) => part(aW * sw(vA.wires[id], vB.wires[id]), 0, () => rich(CXW[k], 93, v.wires[id], 'val', 'middle')));\n    }\n    // the rings, swinging into place as they arrive and turning over when one is turned round\n    [0, 1, 2].forEach((k) => {\n      const a = tl.rings ? demo(tl.rings[k], 0.8) : 1;\n      const fromS = sgn(F.from[k]), toS = sgn(F.to[k]);\n      const sx = F.k === k ? fromS * Math.cos(Math.PI * F.p) : toS;\n      part(a, 0, () => { ringAt(CXW[k], CY, RR, sx, -120 * (1 - K.ease(a))); tx(CXW[k], CY + 5, Iof(k), 'wn'); });\n    });\n\n    // under the drawing: the walk's sum (on the walking screens), then one line per rung\n    REC.lines = [];\n    const base = d.tally ? 2 : 0;\n    if (d.tally) drawTally(d, st, sv, m, lits);\n    [0, 1].forEach((r) => {\n      const a = (tl.rungs ? demo(tl.rungs[r]) : 1) * (r === 1 ? late('rung2') : 1) * late('wires') * sw(vA.rungs[r], vB.rungs[r]);\n      REC.lines[base + r] = v.rungs[r];\n      part(a, 0, () => rich(16, LY[base + r], v.rungs[r], 'tl', 'start'));\n    });\n\n    REC.side = sideOf(d, st, sv, v, vA, vB, sw, visOp, C, lits, hid, late, mA, mB);\n    REC.said = 'A ladder fed by 24 volts on the left and ' + (m.cs ? 'a 2 amp current source' : '12 volts') + ' on the right, split by two 2 ohm rungs into three windows, with 1, 2 and 4 ohms along the top. ' +\n      [0, 1, 2].map((k) => 'Ring ' + (k + 1) + ' runs ' + (m.s[k] > 0 ? 'clockwise' : 'anticlockwise')).join(', ') + '. ' + REC.lines.filter(Boolean).join('. ').replace(/\\?/g, 'to find');\n    return { y0: 40, H: LY[base + 1] + 12 };\n  }\n  // The walk round a lit window: each rise and drop as the walker passes it, then the row it gives.\n  function drawTally(d, st, sv, m, lits) {\n    lits.forEach((L) => {\n      const k = L.k;\n      let W = null;\n      if (mode === 'walk' && st.lit === k) W = TW;\n      else if (d.walk && d.walk.k === k && mode === 'open') W = d.walk;\n      else if (d.ask && d.ask.row === k && sv && mode === 'run') W = WR;\n      part(L.a, 0, () => {\n        if (d.ask && d.ask.row === k && !sv) {\n          const row = 'Row ' + (k + 1) + ': ' + (d.ask.col === 'rhs' ? rowStr(m.M[k], '?') : '?');\n          rich(16, LY[0], '…', 'tsum', 'start'); rich(16, LY[1], row, 'tb', 'start');\n          circ(X[k], YB, 6, 'walker');\n          REC.lines[0] = '…'; REC.lines[1] = row;\n          return;\n        }\n        const f = W ? walkFrac(W) : 1, terms = walkTerms(k, m.s);\n        const t = add(K.svg('text', { class: 'tsum', x: 16, y: LY[0] }));\n        const piece = (s, a) => { const sp = K.svg('tspan', {}, s); if (a < 1) sp.setAttribute('fill-opacity', Math.max(0, Math.round(a * 100) / 100)); t.appendChild(sp); };\n        let n = 0;\n        terms.forEach((it) => { if (f >= it.frac) { piece(termText(it, n === 0), W ? arr(W.t0 + it.frac * W.dur, 0.35) : 1); n++; } });\n        if (f >= 1) piece(' = 0', W ? arr(W.t0 + W.dur, 0.35) : 1); else piece(n ? ' …' : '…', 1);\n        const ra = f >= 1 ? (W ? arr(W.t0 + W.dur, 0.6) : 1) : 0, row = 'Row ' + (k + 1) + ': ' + rowText(m, k);\n        part(ra, 0, () => tx(16, LY[1], row, 'tb', 'start'));\n        if (W) { const p = pointW(k, f, m.s[k] > 0); circ(p[0], p[1], 6, 'walker'); }\n        REC.lines[0] = t.textContent; REC.lines[1] = ra > 0.001 ? row : '';\n      });\n    });\n  }\n  // The grid, the determinant, the solved rings and the power ledger, as words and opacities.\n  function sideOf(d, st, sv, v, vA, vB, sw, visOp, C, lits, hid, late, mA, mB) {\n    if (!d.rowsAt) return null;\n    const tl = d.tl || {};\n    const rows = [0, 1, 2].map((k) => {\n      const t0 = d.rowsAt[k], ask = d.ask && d.ask.row === k ? d.ask : null;\n      let a = t0 < 0 ? 0 : t0 === 0 ? 1 : demo(t0), md = t0 < 0 ? 'blank' : 'full', rhsA = 1;\n      if (ask && !sv) { md = ask.col === 'rhs' ? 'askr' : 'askc'; if (t0 <= 0) a = 1; }\n      else if (ask && ask.col === 'rhs') rhsA = after(ask.at);\n      else if (ask) { a = after(ask.at); md = 'full'; }\n      if (mode === 'walk' && st.lit === k) a *= arr(TW.t0 + TW.dur, 0.4);\n      const dotC = (o) => ({ text: '·', a: o, empty: true });\n      const val = (tA, tB, t, o) => ({ text: t, a: o * sw(tA, tB) });\n      const lit = lits.reduce((s, L) => (L.k === k ? Math.max(s, L.a) : s), 0);\n      let cells, rhs;\n      if (md === 'blank') { cells = [0, 1, 2].map(() => dotC(1)); rhs = dotC(1); }\n      else if (md === 'askc') { cells = [0, 1, 2].map((j) => (j === k ? { text: '?', a: 1, q: true } : dotC(1))); rhs = dotC(1); }\n      else {\n        const o = a < 0.5 ? 0 : 2 * a - 1;\n        cells = [0, 1, 2].map((j) => (a < 0.5 ? dotC(1 - 2 * a) : val(vA.cells[k][j], vB.cells[k][j], v.cells[k][j], o)));\n        if (md === 'askr') rhs = a < 0.5 ? dotC(1 - 2 * a) : { text: '?', a: o, q: true };\n        else if (a < 0.5) rhs = dotC(1 - 2 * a);\n        else if (rhsA < 0.5) rhs = { text: '?', a: 1 - 2 * rhsA, q: true };\n        else rhs = val(vA.rhs[k], vB.rhs[k], v.rhs[k], o * (rhsA < 1 ? 2 * rhsA - 1 : 1));\n      }\n      return { cells, rhs, lit };\n    });\n    const vc = !mA.cs ? vA : vB, cc = mB.cs ? vB : vA;\n    const legA = (j) => (tl.ledger ? demo(tl.ledger[j]) : 1) * late('ledger') * (j === 1 ? late('ledger2') : 1);\n    // With the current source settled in, the determinant and the ledger leave; during the switch they fade out whole.\n    const vsOn = !(C.from && C.to), vsA = visOp(!C.from, !C.to);\n    return {\n      rows,\n      det: { show: !!d.det && (vsOn || !!d.switch), text: v.det, a: (tl.det != null ? demo(tl.det) : 1) * vsA },\n      csnote: { show: !!d.csnote, text: cc.csnote, a: visOp(C.from, C.to) },\n      redShow: !!d.reduced, red: [0, 1].map((j) => ({ text: v.red[j], a: j === 1 ? late('moved') : 1 })),\n      tilesShow: !!d.numbers, tiles: [0, 1, 2].map((k) => ({ text: v.tiles[k], a: (tl.tiles ? demo(tl.tiles[k]) : 1) * (k === 1 ? late('ring2') : 1) * late('tiles') * sw(vA.tiles[k], vB.tiles[k]) })),\n      ledShow: !!d.ledger && (vsOn || !!d.switch), ledA: vsA, led: [0, 1].map((j) => ({ text: vc.led[j], a: legA(j) })),\n    };\n  }\n\n  // Two windows sharing a rung, for the puzzles: the recall (only the rung named) and the mixed one.\n  const PX = [60, 170, 280], PYT = 54, PYB = 164, PCY = 109, PCX = [115, 225], PR = 29;\n  function frame2() {\n    ln(PX[0], PYT, PX[2], PYT, 'wire'); ln(PX[0], PYB, PX[2], PYB, 'wire');\n    ln(PX[0], PYT, PX[0], PCY - 15, 'wire'); ln(PX[0], PCY + 15, PX[0], PYB, 'wire');\n    ln(PX[2], PYT, PX[2], PCY - 15, 'wire'); ln(PX[2], PCY + 15, PX[2], PYB, 'wire');\n    ln(PX[1], PYT, PX[1], PYB, 'wire');\n    circ(PX[1], PYT, 3.5, 'dot'); circ(PX[1], PYB, 3.5, 'dot');\n    rc(PCX[0] - 17, PYT - 6, 34, 12, 'res', 2); rc(PCX[1] - 17, PYT - 6, 34, 12, 'res', 2);\n    rc(PX[1] - 6, 128, 12, 34, 'res', 2);\n  }\n  function drawTwo(d, st) {\n    const sv = solved(st), J = RECALL;\n    frame2();\n    // Ring 1 meets the left source − first (+12); ring 2, going down, meets the right one − first (+4).\n    const top = RECALL_M[0][0] + RECALL_M[0][1];\n    vsrc(PX[0], PCY); tx(PX[0] - 20, PCY + 5, nm(RECALL_E[0]) + NB + 'V', 'val', 'end');\n    vsrc(PX[2], PCY, true); tx(PX[2] + 20, PCY + 5, nm(RECALL_E[1]) + NB + 'V', 'val', 'start');\n    tx(PCX[0], PYT - 13, nm(top) + NB + 'Ω', 'val'); tx(PCX[1], PYT - 13, nm(top) + NB + 'Ω', 'val');\n    tx(PX[1] - 10, 150, nm(-RECALL_M[0][1]) + NB + 'Ω', 'val', 'end');\n    [0, 1].forEach((k) => { ringAt(PCX[k], PCY, PR, 1, 0); tx(PCX[k], PCY - 2, Iof(k), 'wn'); tx(PCX[k], PCY + 13, nm(J[k]) + NB + 'A', 'val'); });\n    REC.lines = [];\n    if (sv) {\n      part(after(0.2), 0, () => tri(PX[1], 84, 0, 1));\n      const line = 'Rung: I₁ − I₂ = ' + nm(J[0]) + ' − ' + par(J[1]) + ' = ' + nm(J[0] - J[1]) + NB + 'A';\n      part(after(0.6), 0, () => rich(16, PYB + 30, line, 'tl', 'start'));\n      REC.lines[0] = line;\n    } else { rich(16, PYB + 30, 'Rung: ?', 'tl', 'start'); REC.lines[0] = 'Rung: ?'; }\n    REC.side = null;\n    REC.said = 'Two windows of a circuit share a 2 ohm rung, with a 4 ohm along each top. A 12 volt source on the left has plus at the top, and a 4 volt source on the right has plus at the bottom. Both rings run clockwise: I₁ is ' + nm(J[0]) + ' amps and I₂ is ' + nm(J[1]) + ' amps. ' + (sv ? REC.lines[0] : 'The rung\\'s current is to find.');\n    return { y0: 26, H: PYB + 42 };\n  }\n  function drawPair(d, st) {\n    const sv = solved(st), m = PM, b = PAIR.br;\n    frame2();\n    vsrc(PX[0], PCY); tx(PX[0] - 20, PCY + 5, nm(b[0].emf) + NB + 'V', 'val', 'end');\n    vsrc(PX[2], PCY); tx(PX[2] + 20, PCY + 5, nm(-b[4].emf) + NB + 'V', 'val', 'start');\n    tx(PCX[0], PYT - 13, nm(b[1].R) + NB + 'Ω', 'val'); tx(PCX[1], PYT - 13, nm(b[3].R) + NB + 'Ω', 'val');\n    tx(PX[1] - 10, 150, nm(b[2].R) + NB + 'Ω', 'val', 'end');\n    [0, 1].forEach((k) => {\n      ringAt(PCX[k], PCY, PR, m.s[k], 0); tx(PCX[k], PCY - 2, Iof(k), 'wn');\n      if (sv) part(after(0.1), 0, () => tx(PCX[k], PCY + 13, nm(m.J[k]) + NB + 'A', 'val'));\n    });\n    REC.lines = [];\n    if (sv) {\n      const lines = [rungLine(b[2], m, 0, 'Rung', 'full'), 'Row 1: ' + rowText(m, 0), 'Row 2: ' + rowText(m, 1)];\n      part(after(0.5), 0, () => tri(PX[1], 84, 0, m.cur.R1 > 0 ? 1 : -1));\n      lines.forEach((s, j) => part(after(0.5 + 0.4 * j), 0, () => rich(16, PYB + 30 + 22 * j, s, j ? 'tb' : 'tl', 'start')));\n      REC.lines = lines;\n    } else { rich(16, PYB + 30, 'Rung: ?', 'tl', 'start'); REC.lines = ['Rung: ?']; }\n    REC.side = null;\n    REC.said = 'Two windows share a 4 ohm rung. A 24 volt source on the left and a 12 volt source on the right, both with plus at the top, a 2 ohm along the top of window 1 and a 4 ohm along window 2. Ring 1 runs clockwise and ring 2 anticlockwise. ' + (sv ? REC.lines.join('. ') : 'The rung\\'s current is to find.');\n    return { y0: 26, H: PYB + 42 + (sv ? Math.round(440 * after(0.4)) / 10 : 0) };\n  }\n  // The picture for a step now; returns what it drew, for the checks.\n  function scene(i, st) {\n    const d = STEPS[i];\n    art.textContent = '';\n    into = null;\n    REC = { texts: [], lines: [], said: '', side: null, m: null };\n    const box = d.pic === 'two' ? drawTwo(d, st) : d.pic === 'pair' ? drawPair(d, st) : drawLadder(i, d, st);\n    svg.setAttribute('viewBox', '0 ' + box.y0 + ' 340 ' + Math.ceil(box.H - box.y0));\n    svg.setAttribute('aria-label', REC.said);\n    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent);\n    placeUi(d);\n    return REC;\n  }\n  function paint() { const r = scene(at(), S[at()]); applySide(r.side); }\n\n  // ---------- the grid's page: built once, filled from each state ----------\n  const CELL = [], RHS = [], TR = [];\n  (function buildGrid() {\n    const mx = el('mx');\n    const hv = (k) => K.el('th', { scope: 'col' }, K.el('span', { class: 'v' }, Iof(k)));\n    mx.appendChild(K.el('thead', {}, K.el('tr', {}, K.el('th', {}), hv(0), hv(1), hv(2), K.el('th', {}), K.el('th', { class: 'rs', scope: 'col' }, 'right side'))));\n    const body = K.el('tbody');\n    [0, 1, 2].forEach((k) => {\n      const mk = (cls) => { const span = K.el('span'); return { td: K.el('td', { class: cls }, span), span }; };\n      const cs = [0, 1, 2].map((j) => mk(j === k ? 'dg' : 'od')), rh = mk('rhs');\n      const tr = K.el('tr', {}, K.el('th', { scope: 'row' }, String(k + 1)), cs[0].td, cs[1].td, cs[2].td, K.el('td', { class: 'eq' }, '='), rh.td);\n      body.appendChild(tr); CELL.push(cs); RHS.push(rh); TR.push(tr);\n    });\n    mx.appendChild(body);\n  })();\n  const TILE = [0, 1, 2].map((k) => { const v = K.el('span', { class: 'tv' }); el('tiles').appendChild(K.el('div', { class: 'tile' }, K.el('span', { class: 'k-label' }, 'Ring ' + (k + 1)), v)); return v; });\n  const fadeEl = (n, a) => { n.style.opacity = a >= 0.999 ? '' : String(Math.max(0, Math.round(a * 1000) / 1000)); n.style.visibility = a <= 0.001 ? 'hidden' : ''; };\n  function setCell(c, v) { c.span.textContent = v.text; c.td.classList.toggle('q', !!v.q); c.td.classList.toggle('empty', !!v.empty); fadeEl(c.span, v.a); }\n  function applySide(sd) {\n    el('side').hidden = !sd;\n    if (!sd) return;\n    sd.rows.forEach((r, k) => {\n      TR[k].style.background = r.lit > 0.01 ? K.color('fill2', Math.min(1, r.lit)) : '';\n      TR[k].classList.toggle('lit', r.lit >= 0.5);\n      r.cells.forEach((c, j) => setCell(CELL[k][j], c));\n      setCell(RHS[k], r.rhs);\n    });\n    el('det').hidden = !sd.det.show; el('detv').textContent = sd.det.text; fadeEl(el('det'), sd.det.a);\n    el('csnote').hidden = !sd.csnote.show; write(el('csnote'), sd.csnote.text); fadeEl(el('csnote'), sd.csnote.a);\n    el('reduced').hidden = !sd.redShow;\n    sd.red.forEach((x, j) => { write(el('red' + j), x.text); fadeEl(el('red' + j), x.a); });\n    el('tiles').hidden = !sd.tilesShow;\n    sd.tiles.forEach((x, k) => { TILE[k].textContent = x.text; fadeEl(TILE[k], x.a); });\n    el('ledger').hidden = !sd.ledShow; fadeEl(el('ledger'), sd.ledA);\n    sd.led.forEach((x, j) => { el('led' + j).textContent = x.text; fadeEl(el('led' + j), x.a); });\n  }\n\n  // ---------- touching the picture: tap a window to walk it, tap a ring to turn it round ----------\n  function onTap(n, go) {\n    n.addEventListener('click', go);\n    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });\n  }\n  const winTaps = [0, 1, 2].map((k) => {\n    const r = ui.appendChild(K.svg('rect', { class: 'tap', x: X[k] + 4, y: YT + 4, width: X[k + 1] - X[k] - 8, height: YB - YT - 8, rx: 6, role: 'button', tabindex: -1, 'aria-label': 'Walk window ' + (k + 1) + ' and fill in its row' }));\n    onTap(r, () => {\n      const i = at(), d = STEPS[i];\n      if (finished || !d.taps || d.pic !== 'lad') return;\n      S[i].lit = k; mode = 'walk'; K.reveal();\n      play(TW.t0 + TW.dur + 0.5);\n      K.refresh();\n    });\n    return r;\n  });\n  const ringTaps = [0, 1, 2].map((k) => {\n    const c = ui.appendChild(K.svg('circle', { class: 'tap', cx: CXW[k], cy: CY, r: 26, role: 'button', tabindex: -1, 'aria-label': 'Turn ring ' + (k + 1) + ' round' }));\n    onTap(c, () => {\n      const i = at(), d = STEPS[i];\n      if (finished || d.taps !== 'both') return;\n      if (anim.playing()) anim.pause();\n      T = Infinity; mode = 'free';\n      S[i].flip[k] = !S[i].flip[k];\n      K.reveal(); K.refresh();\n    });\n    return c;\n  });\n  function placeUi(d) {\n    const winOn = !!d.taps && d.pic === 'lad' && !finished, ringOn = d.taps === 'both' && !finished;\n    winTaps.forEach((r) => { r.style.display = winOn ? '' : 'none'; r.setAttribute('tabindex', winOn ? '0' : '-1'); });\n    ringTaps.forEach((r) => { r.style.display = ringOn ? '' : 'none'; r.setAttribute('tabindex', ringOn ? '0' : '-1'); });\n  }\n\n  // ---------- words: amber key terms, italic ring currents, units kept with their numbers ----------\n  const UNIT_GAP = /(\\d) (A|V|W|Ω)(?![A-Za-z])/g;\n  const ITAL = /(I[₁₂₃])/;\n  function italics(node, s) {\n    String(s).split(ITAL).forEach((p, k) => { if (!p) return; node.appendChild(k % 2 ? K.el('span', { class: 'v' }, p) : document.createTextNode(p)); });\n  }\n  function write(node, s) {\n    node.textContent = '';\n    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {\n      if (!seg) return;\n      if (k % 2) { italics(node.appendChild(K.el('span', { class: 'nw' })), seg); return; }\n      const re = /\\*([^*]+)\\*/g;\n      let from = 0, mm;\n      while ((mm = re.exec(seg))) {\n        if (mm.index > from) italics(node, seg.slice(from, mm.index));\n        node.appendChild(K.el('span', { class: 'term' }, mm[1]));\n        from = mm.index + mm[0].length;\n      }\n      if (from < seg.length) italics(node, seg.slice(from));\n    });\n  }\n  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = Math.round(p.step), d = STEPS[i], st = S[i];\n    if (!anim.playing()) T = Infinity;\n    if (i !== lastStep) {\n      lastStep = i; enter('stepbox'); mode = 'open'; applyOpen(i); lastSig = sig();\n      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }\n    } else if (sig() !== lastSig) {\n      // Dan flipped the switch: whatever was playing settles at once.\n      lastSig = sig();\n      if (anim.playing()) anim.pause();\n      T = Infinity; mode = 'free';\n    }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const sv = solved(st);\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    paint();\n    el('ctl').hidden = !d.switch;\n    replayBtn.el.hidden = !d.show || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      b.setLabel(opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });\n    el('answers').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sv;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    write(fb, d.show ? '' : st.res === 'right' ? 'That\\'s it.' : st.res === 'shown' ? 'Here is the working.' :\n      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sv && st.tries === 0;\n    const closing = el('closing');\n    closing.hidden = !(d.closing && sv);\n    write(closing, d.closing && sv ? CLOSING : '');\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sv);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const IX = (name) => STEPS.findIndex((d) => d.name === name);\n  const openSt = (i) => { const d = STEPS[i], st = blank(); st.flip = (d.open && d.open.flip ? d.open.flip : [false, false, false]).slice(); return st; };\n  const solvedSt = (i) => Object.assign(openSt(i), { res: 'right' });\n  const GUESSES = [0, 1, 2, 3, 4, 5, 6, 7].map((g) => [!!(g & 1), !!(g & 2), !!(g & 4)]);\n  // A step drawn in the state given, finished: what it shows.\n  function drawn(i, st) {\n    const keepS = S[i], keepT = T, keepM = mode;\n    S[i] = st; T = Infinity; mode = 'open';\n    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; mode = keepM; paint(); }\n  }\n  const rowsOf = (sd) => sd.rows.map((r) => r.cells.map((c) => c.text).join(',') + '=' + r.rhs.text).join('|');\n\n  K.check('Each diagonal term is the sum of the resistances in its mesh, and each off-diagonal term is the negative of the resistance common to the two meshes: with every ring clockwise the grid reads 3, 6 and 6 down its diagonal, −2 for each shared rung and 0 where windows do not touch, and the drawn grid shows those three rows', () => {\n    const M = CW.M;\n    const ok = M[0][0] === 1 + 2 && M[1][1] === 2 + 2 + 2 && M[2][2] === 2 + 4 && M[0][1] === -2 && M[1][0] === -2 && M[1][2] === -2 && M[2][1] === -2 && M[0][2] === 0 && M[2][0] === 0;\n    return ok && rowsOf(drawn(IX('Window 3'), solvedSt(IX('Window 3'))).side) === ['3,−2,0=24', '−2,6,−2=0', '0,−2,6=−12'].join('|') &&\n      rowsOf(drawn(IX('Every row'), openSt(IX('Every row'))).side) === ['3,−2,0=24', '−2,6,−2=0', '0,−2,6=?'].join('|');\n  }, { source: SRC1 });\n  K.check('A negative current simply means the current flows opposite to the initial guess: ring 3 reads −1 A clockwise and +1 A turned round, and under all eight choices of ring directions each ring only changes sign, the determinant stays 72 and every wire carries the same current; rung 2\\'s line turns from I₂ − I₃ = 3 − (−1) to I₂ + I₃ = 3 + 1, still 4 A', () => {\n    const ok = GUESSES.every((fl) => {\n      const s = fl.map(sgn), m = mesh(LADDER, s, false);\n      return [0, 1, 2].every((k) => near(m.J[k], s[k] * CW.J[k], 1e-9)) && Object.keys(CW.cur).every((id) => near(m.cur[id], CW.cur[id], 1e-9)) && near(m.D, 72, 1e-9);\n    });\n    const t = drawn(IX('Turn a ring'), openSt(IX('Turn a ring'))), u = drawn(IX('Rung 2'), solvedSt(IX('Rung 2')));\n    return ok && near(CW.J[2], -1, 1e-9) && t.side.tiles[2].text === '1' + NB + 'A' && t.lines[1] === 'Rung 2: I₂ + I₃ = 3 + 1 = 4' + NB + 'A' &&\n      u.lines[1] === 'Rung 2: I₂ − I₃ = 3 − (−1) = 4' + NB + 'A' && rowsOf(t.side) === ['3,−2,0=24', '−2,6,2=0', '0,2,6=12'].join('|');\n  }, { source: SRC2 });\n  K.check('Mesh analysis usually needs fewer unknowns and fewer simultaneous equations: the ladder\\'s wires carry 5 different currents, one per branch, but its 3 windows need only 3 rings', () => {\n    const sigs = {};\n    LADDER.br.forEach((b) => { sigs[b.rings.map((r) => r[0] + ':' + r[1]).join(',')] = true; });\n    return Object.keys(sigs).length === 5 && LADDER.n === 3;\n  }, { source: SRC4 });\n  K.check('The grid 3, −2, 0 = 24; −2, 6, −2 = 0; 0, −2, 6 = −12 has determinant 72 and solves to 10 A, 3 A and −1 A; the rungs carry 7 A and 4 A downwards; the sources give 240 + 12 = 252 W and the resistors take 100 + 98 + 18 + 32 + 4 = 252 W; and the solved screen draws those readings', () => {\n    const m = CW, P = power(m), t = drawn(IX('Rung 2'), solvedSt(IX('Rung 2')));\n    return near(m.D, 72, 1e-9) && near(m.J[0], 10, 1e-9) && near(m.J[1], 3, 1e-9) && near(m.J[2], -1, 1e-9) &&\n      near(m.cur.R1, 7, 1e-9) && near(m.cur.R2, 4, 1e-9) && P.give.map(nm).join() === '240,12' && nm(P.given) === '252' &&\n      P.res.map(nm).join() === '100,98,18,32,4' && nm(P.taken) === '252' &&\n      t.side.tiles.map((x) => x.text).join('|') === ['10', '3', MINUS + '1'].map((s) => s + NB + 'A').join('|') &&\n      t.lines[0] === 'Rung 1: I₁ − I₂ = 10 − 3 = 7' + NB + 'A' && t.side.led[1].text === 'Resistors take 100 + 98 + 18 + 32 + 4 = 252' + NB + 'W' &&\n      t.side.led[0].text === 'Sources give 240 + 12 = 252' + NB + 'W' && t.side.det.text === '72';\n  });\n  K.check('With the 2 A current source in window 3, row 3 becomes I₃ = 2 A and solving the two rows gives I₁ = 10.86 A and I₂ = 4.29 A; row 2 with I₃ moved across reads −2I₁ + 6I₂ = 4; turning any ring leaves every wire unchanged', () => {\n    const ok = GUESSES.every((fl) => { const mm = mesh(LADDER, fl.map(sgn), true); return Object.keys(CS.cur).every((id) => near(mm.cur[id], CS.cur[id], 1e-9)); });\n    const t = drawn(IX('Move it across'), solvedSt(IX('Move it across')));\n    return ok && near(CS.J[2], 2, 1e-9) && near(CS.J[0], 152 / 14, 1e-9) && near(CS.J[1], 60 / 14, 1e-9) && nm(CS.J[0]) === '10.86' && nm(CS.J[1]) === '4.29' &&\n      t.side.red[1].text === '−2I₁ + 6I₂ = 4' && t.side.red[0].text === '3I₁ − 2I₂ = 24' && t.side.rows[2].cells.map((c) => c.text).join() === '0,0,1' && t.side.rows[2].rhs.text === '2';\n  });\n  K.check('The two-window puzzle with ring 2 anticlockwise: its grid is 6I₁ + 4I₂ = 24 and 4I₁ + 8I₂ = 12, solving to 4.5 A and −0.75 A, and its rung carries 4.5 + (−0.75) = 3.75 A downwards; the recall pair 6I₁ − 2I₂ = 12, −2I₁ + 6I₂ = 4 solves to 2.5 A and 1.5 A', () => {\n    const m = PM, t = drawn(IX('Two windows'), solvedSt(IX('Two windows')));\n    return m.M.map((r) => r.join()).join('|') === '6,4|4,8' && m.E.join() === '24,12' && near(m.J[0], 4.5, 1e-9) && near(m.J[1], -0.75, 1e-9) && near(m.cur.R1, 3.75, 1e-9) &&\n      t.lines[0] === 'Rung: I₁ + I₂ = 4.5 + (−0.75) = 3.75' + NB + 'A' && near(RECALL[0], 2.5, 1e-9) && near(RECALL[1], 1.5, 1e-9);\n  });\n  K.check('Every typed answer is worked from the rule and the figures on screen, is accepted with or without its unit, and each slip is refused with its own hint', () => {\n    const fromRule = { shared: RECALL[0] - RECALL[1], diag: CW.M[1][1], rhs3: CW.E[2], rung2: CW.cur.R2, move: CS.E[1] - CS.M[1][2] * CS.J[2], pair: PM.cur.R1 };\n    return STEPS.every((d) => {\n      if (d.kind !== 'typed') return true;\n      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit };\n      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);\n      return near(d.answer, fromRule[d.ans], 1e-9) && r.state === 'right' && u.state === 'right' &&\n        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });\n    });\n  });\n  K.check('Before a puzzle is checked its picture, and the screen before it, never shows the answer, and once checked it does: the shared rung\\'s 1 A, window 2\\'s 6, row 3\\'s −12, rung 2\\'s 4 A, ring 2\\'s −3 A, row 2\\'s new 4 and the two-window rung\\'s 3.75 A', () => {\n    const o = (n) => drawn(IX(n), openSt(IX(n))), s = (n) => drawn(IX(n), solvedSt(IX(n)));\n    const r2 = o('Rung 2');\n    return o('A shared rung').lines[0] === 'Rung: ?' && s('A shared rung').lines[0] === 'Rung: I₁ − I₂ = 2.5 − 1.5 = 1' + NB + 'A' &&\n      o('Window 2').side.rows[1].cells[1].text === '?' && s('Window 2').side.rows[1].cells[1].text === '6' &&\n      o('Window 3').side.rows[2].rhs.text === '?' && o('Every row').side.rows[2].rhs.text === '?' && !o('Every row').lines.some((x) => x.indexOf('12') >= 0) && s('Window 3').side.rows[2].rhs.text === MINUS + '12' &&\n      r2.lines[1] === 'Rung 2: I₂ − I₃ = ?' && r2.side.led[1].text.indexOf('32') < 0 &&\n      o('Turn ring 2').side.tiles[1].text === '?' && s('Turn ring 2').side.tiles[1].text === MINUS + '3' + NB + 'A' &&\n      o('Move it across').side.red[1].text === '−2I₁ + 6I₂ = ?' && s('Move it across').side.red[1].text === '−2I₁ + 6I₂ = 4' &&\n      o('Two windows').lines[0] === 'Rung: ?' && !o('Two windows').texts.some((x) => x.indexOf('3.75') >= 0);\n  });\n  K.check('Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer\\'s motion within 2.5 s', () => {\n    const keepT = T, keepMode = mode;\n    const timed = (i, st, md) => {\n      const keepS = S[i];\n      S[i] = st; mode = md; T = Infinity; latest = 0; earliest = Infinity;\n      try { scene(i, st); } finally { S[i] = keepS; }\n      return { late: latest, early: earliest };\n    };\n    const ok = STEPS.every((d, i) => {\n      if (d.show) { const r = timed(i, openSt(i), 'open'); return r.late > 0 && r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }\n      const r = timed(i, solvedSt(i), 'run');\n      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;\n    });\n    T = keepT; mode = keepMode; paint();\n    return ok;\n  });\n\n  K.ready();\n</script>",
+  "title": "Rings in a ladder",
+  "brief": "The one thing you should see is a window's row of the grid filling in from the drawing when you tap that window. Its total resistance goes on the diagonal, and minus each shared rung goes off it.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Each diagonal term is the sum of the resistances in its mesh, and each off-diagonal term is the negative of the resistance common to the two meshes: with every ring clockwise the grid reads 3, 6 and 6 down its diagonal, −2 for each shared rung and 0 where windows do not touch, and the drawn grid shows those three rows",
+     "ok": true,
+     "source": "https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf"
+    },
+    {
+     "label": "A negative current simply means the current flows opposite to the initial guess: ring 3 reads −1 A clockwise and +1 A turned round, and under all eight choices of ring directions each ring only changes sign, the determinant stays 72 and every wire carries the same current; rung 2's line turns from I₂ − I₃ = 3 − (−1) to I₂ + I₃ = 3 + 1, still 4 A",
+     "ok": true,
+     "source": "http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/branch-current-method"
+    },
+    {
+     "label": "Mesh analysis usually needs fewer unknowns and fewer simultaneous equations: the ladder's wires carry 5 different currents, one per branch, but its 3 windows need only 3 rings",
+     "ok": true,
+     "source": "https://www.allaboutcircuits.com/textbook/direct-current/%20/chpt-10/mesh-current-method"
+    },
+    {
+     "label": "The grid 3, −2, 0 = 24; −2, 6, −2 = 0; 0, −2, 6 = −12 has determinant 72 and solves to 10 A, 3 A and −1 A; the rungs carry 7 A and 4 A downwards; the sources give 240 + 12 = 252 W and the resistors take 100 + 98 + 18 + 32 + 4 = 252 W; and the solved screen draws those readings",
+     "ok": true
+    },
+    {
+     "label": "With the 2 A current source in window 3, row 3 becomes I₃ = 2 A and solving the two rows gives I₁ = 10.86 A and I₂ = 4.29 A; row 2 with I₃ moved across reads −2I₁ + 6I₂ = 4; turning any ring leaves every wire unchanged",
+     "ok": true
+    },
+    {
+     "label": "The two-window puzzle with ring 2 anticlockwise: its grid is 6I₁ + 4I₂ = 24 and 4I₁ + 8I₂ = 12, solving to 4.5 A and −0.75 A, and its rung carries 4.5 + (−0.75) = 3.75 A downwards; the recall pair 6I₁ − 2I₂ = 12, −2I₁ + 6I₂ = 4 solves to 2.5 A and 1.5 A",
+     "ok": true
+    },
+    {
+     "label": "Every typed answer is worked from the rule and the figures on screen, is accepted with or without its unit, and each slip is refused with its own hint",
+     "ok": true
+    },
+    {
+     "label": "Before a puzzle is checked its picture, and the screen before it, never shows the answer, and once checked it does: the shared rung's 1 A, window 2's 6, row 3's −12, rung 2's 4 A, ring 2's −3 A, row 2's new 4 and the two-window rung's 3.75 A",
+     "ok": true
+    },
+    {
+     "label": "Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "cs"
+   ],
+   "readouts": [],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 12,
+     "step": 1,
+     "steps": [
+      "Rings in windows",
+      "A shared rung",
+      "Walk window 1",
+      "Window 2",
+      "Every row",
+      "Window 3",
+      "Solve it",
+      "Rung 2",
+      "Turn a ring",
+      "Turn ring 2",
+      "A current source",
+      "Move it across",
+      "Two windows"
+     ],
+     "value": 0
+    },
+    {
+     "id": "cs",
+     "kind": "toggle",
+     "label": "A 2 A current source in window 3",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "Demonstration"
+   ],
+   "answers": [
+    {
+     "id": "a-shared",
+     "answer": 1,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-diag",
+     "answer": 6,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-rhs3",
+     "answer": -12,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-rung2",
+     "answer": 4,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-move",
+     "answer": 4,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-pair",
+     "answer": 3.75,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T13:51:45.391Z",
+  "applied": [
+   {
+    "path": "practice.text",
+    "problem": "The mirror check and its rule of thumb fail once a current-source row is written in as the practice says: that row reads only 0s and a 1 (e.g. 0, 0, 1 = 2) while its neighbour's row keeps −2, so a correct grid would be flagged as wrong."
+   },
+   {
+    "path": "explain.text",
+    "problem": "'A current source holds its current fixed, whatever voltage that takes' is true only of an ideal source; read alone in the dossier it is false of real ones, which hold their current only over a limited voltage range, as the lesson's ignores panel says."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

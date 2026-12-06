@@ -1,0 +1,694 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Circuit analysis
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i5 "Superposition and maximum power" — Add each source's effect alone for currents and voltages, never power, and find the load taking most power: one matching the source's internal resistance. [quantity]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i6 AC networks with complex numbers — Turn every part into a complex impedance at the supply frequency, and Kirchhoff, mesh, nodal and Thevenin then work for AC as they do for DC.
+- i7 Unbalanced three-phase loads — Solve unequal three-phase loads: with a neutral each phase stands alone; without one the star point floats and some loads see well over their normal voltage.
+- i8 Switching transients: the first instant and after — For a switched circuit with one capacitor or coil, find the starting value, the final value and the time constant from the resistance that part sees.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Superposition Theorem | DC Network Analysis | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem/
+    "The superposition theorem states that any linear circuit with more than one power source can be analyzed by summing the currents and voltages from each individual power source."
+[R2] Maximum Power Transfer Theorem | DC Network Analysis | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/maximum-power-transfer-theorem/
+    "the maximum amount of power will be dissipated by a load resistance when that load resistance is equal to the Thevenin / Norton resistance of the network supplying the power."
+[R3] 6.6: Maximum Power Transfer Theorem — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.6%3A_Maximum_Power_Transfer_Theorem
+    "Further, efficiency at maximum load power is only 50% (i.e., only half of all generated power goes to the load with the other half being wasted internally)."
+[R4] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Kirchhoff’s first rule—the junction rule. The sum of all currents entering a junction must equal the sum of all currents leaving the junction"
+[R5] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "Kirchhoff’s second rule—the loop rule. The algebraic sum of changes in potential around any closed circuit path (loop) must be zero"
+[R6] 10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules
+    "If there are as many independent equations as unknowns, then the problem can be solved."
+[R7] Branch Current Method Analysis | DC Network Analysis | Electronics Textbook — http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/branch-current-method
+    "A negative current and resistance simply mean the current flows opposite to the direction of our initial guess."
+[R8] How to Use Thevenin’s Theorem | DC Network Analysis | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem
+    "Thevenin’s theorem states that any linear circuit, no matter how complex, can be simplified to an equivalent circuit consisting of a single voltage source with a series resistance connected to a load."
+[R9] Techniques of Circuit Analysis — https://webpages.charlotte.edu/~sherlock/elet3113/Nilsson3rdCh4.pdf
+    "Thus the Thévenin resistance is the ratio of the open-circuit voltage to the short-circuit current."
+[R10] What is Norton’s Theorem and the Norton Equivalent Circuit? | DC Network Analysis | Electronics Textbook — https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/nortons-theorem
+    "Norton’s theorem states that all linear circuits can be simplified to an equivalent circuit with a single current source in parallel with a single resistor connected to a load."
+[R11] 2.004 Dynamics and Control II — https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf
+    "Measurements on an industrial dc power supply showed it to have an open-circuit voltage of 200 v, but when 10 Ω resistor is connected, the voltage drops to 133v."
+[R12] 3.5 Thevenin Equivalence – Applied Electrical Engineering Fundamentals — https://openbooks.library.umass.edu/funee/chapter/3-5
+    "We can model a real battery as an ideal battery in series with a resistor."
+[R13] IET Wiring Regulations Explained: Loop Impedance Testing | Megger — https://www.megger.com/en-gb/knowledge-hub/IET-wiring-regulations
+    "When assessing measured values, electricians must also consider conductor temperature. Under fault conditions, conductor resistance increases as temperature rises."
+[R14] Ch. 10 Summary - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-summary
+    "Kirchhoff’s rules can be used to analyze any circuit, simple or complex. The simpler series and parallel connection rules are special cases of Kirchhoff’s rules."
+[R15] Circuit analysis overview (article) | Khan Academy — https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-dc-circuit-analysis/a/ee-circuit-analysis-overview
+    "These are general-purpose step-by-step recipes to solve a circuit."
+Notes (claims, and the sources that support them):
+- Superposition: a linear circuit with more than one source can be analysed by summing the currents and voltages found with each source alone. [R1]
+- Maximum power reaches the load when the load resistance equals the Thevenin or Norton resistance of the network supplying it. [R2]
+- At maximum load power, efficiency is only 50%: half of the generated power is wasted inside the source. [R3]
+- Kirchhoff's junction rule: the sum of all currents entering a junction equals the sum of all currents leaving it. [R4]  (from an idea this one builds on)
+- Kirchhoff's loop rule: the algebraic sum of the changes in potential around any closed loop is zero. [R5]  (from an idea this one builds on)
+- A problem can be solved when there are as many independent equations as unknowns. [R6]  (from an idea this one builds on)
+- A negative current result simply means the current flows opposite to the direction first guessed, so assumed directions can be chosen freely. [R7]  (from an idea this one builds on)
+- Thevenin's theorem: any linear circuit, however complex, can be simplified to a single voltage source in series with a resistance, connected to the load. [R8]  (from an idea this one builds on)
+- The Thevenin voltage is the open-circuit voltage at the terminals, and the Thevenin resistance is that open-circuit voltage divided by the short-circuit current. [R9]  (from an idea this one builds on)
+- Norton's theorem: a linear circuit can be simplified to a single current source in parallel with a single resistor. [R10]  (from an idea this one builds on)
+- An industrial dc power supply measured 200 V open circuit, and 133 V when a 10 ohm resistor was connected. [R11]  (from an idea this one builds on)
+- A real battery can be modelled as an ideal battery in series with a resistor. [R12]  (from an idea this one builds on)
+- A loop tester reads Zs with the conductors cold; under fault conditions conductor resistance increases as temperature rises, so measured values are checked against temperature-corrected limits. [R13]  (from an idea this one builds on)
+- Kirchhoff's rules can be used to analyse any circuit, simple or complex; the series and parallel rules are special cases of them. [R14]  (whole topic)
+- Mesh and node methods are general-purpose step-by-step recipes for solving a circuit. [R15]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i5",
+ "title": "Superposition and maximum power",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the load's rectangle swell, peak halfway along the supply's line and shrink, while the loss strip above it keeps growing, when you slide the load's dot from open toward short.",
+  "title": "The power rectangle",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Fourteen small screens share two cards, the power rectangle and one source at a time.\n\nThe power rectangle card is lesson 4's industrial supply, 200 V behind 5.04 Ω. A graph has terminal volts up the side, from 0 to 210 V, and amps along the bottom, from 0 to 42 A. The supply's straight line runs from 200 V on the volts axis to 39.7 A on the amps axis. Its end is solid ink, labelled \"39.7 A, worked out\". The load is a dot on the line. You drag it along the line. Three ticks on the line mark the 50 Ω, 10 Ω and 5.04 Ω loads, and the dot snaps to a tick when it comes near. Under the dot a rectangle is shaded, from the origin to the dot. Its height is the terminal voltage and its width is the current, so its area is the load's power. Above it a hatched strip runs from the dot's height up to 200 V, over the same width. Its height is the volts lost inside, so its area is the power heating the source. Rectangle and strip together are 200 × I, everything the source gives. Under the graph a small plot shows load power against current: a hill from 0 A to 39.7 A, with a dot that follows the main dot. Six readouts sit under that: load resistance, terminal volts, current, load power, lost inside and efficiency. At 360 px they wrap onto three rows, so no word splits.\n\nThe rule: the current is I = 200 ÷ (R + 5.04), where R is the load. The terminal voltage is V = 200 − 5.04 × I. Load power is V × I. Lost inside is 5.04 × I². Efficiency is the load's share of everything given, which is V ÷ 200, or R ÷ (R + 5.04). On 10 Ω the dot sits at 13.30 A and 133.0 V: 1768 W in the load, 891 W lost and 66.5 % efficiency. On 5.04 Ω it sits halfway, at 19.84 A and 100 V: 1984 W in the load, 1984 W lost and 50 %. On 50 Ω it sits at 3.63 A and 181.7 V: 660 W in the load, 66.5 W lost and 90.8 %. The hill's top is at 19.84 A, under the 5.04 Ω tick.\n\nThe one source at a time card is lesson 1's bus. The charger, 27 V behind 0.1 Ω, is on the left. The battery, 25 V behind 0.1 Ω, is on the right. The 2.5 Ω load is in the middle, between the bus on top and the return bar below. Each source has a switch, on or off. Off, the source's symbol is replaced by a plain wire, labelled \"short in its place\", and its 0.1 Ω stays. Three readouts sit under the drawing: bus voltage, load current and load power. They wrap at 360 px. Under them are two bar charts. Load current shows three bars: charger alone 5.294 A, battery alone 4.902 A and both on 10.196 A. The first two are stacked in one column, beside the both-on column, and the stack reaches the same height. Load power shows charger alone 70.1 W and battery alone 60.1 W, stacked to 130.1 W, beside both on at 259.9 W. The gap above the stack is labelled \"129.8 W, the 2ab part\". The bar for the switches' present setting is outlined. Both off, every readout reads 0.\n\nThe rule for that card: with one source off, the load and the other 0.1 Ω sit in parallel, 0.0962 Ω. The bus then sits at the source's voltage × 0.0962 ÷ 0.1962. That gives 13.24 V for the charger alone and 12.25 V for the battery alone. Load current is bus voltage ÷ 2.5, and load power is current² × 2.5. Both on, the bus sits at 25.49 V, as in lesson 1.\n\nScreen 1, do, a typed answer, recall. \"The curve y = 40x − x² rises to a top and falls again. What is its slope at the top?\" Answer: 0. Slips: 20, hint \"20 is where the top sits. The question asks for the slope there.\"; 400, hint \"400 is how high the top is. The slope is how steeply the curve climbs there.\" Why: \"Still there. The slope is 40 − 2x, which is zero at x = 20. At a top the curve has stopped rising and not yet started to fall. It is also zero at both x = 0 and x = 40, so its top sits halfway.\" Read: the question. Still: false.\n\nScreen 2, show. The words: \"With two sources, take them one at a time and add.[^1] Switch a source off by putting a plain wire where it was. Keep its own 0.1 Ω. With the charger alone, 5.294 A flows through the load. With the battery alone, 4.902 A flows. Together that is 10.196 A, which is lesson 1's 10.20 A. The bus voltages add too: 13.24 V and 12.25 V make 25.49 V. It works because every resistance is fixed. Double a source and every current it drives doubles.\" Read: the same words. Still: the one source at a time card, charger on, battery off, the current bars shown and the power bars hidden.\n\nScreen 3, do, choices, a prediction. The one source at a time card, power bars hidden. \"The charger alone gives the load 70.1 W. The battery alone gives it 60.1 W. With both on, what does the load take?\" Choices: \"Exactly 130.1 W, the sum\"; \"More than 130.1 W\" (right); \"Less than 130.1 W\". Hint for the first: \"The currents add to 10.196 A. Work out 10.196² × 2.5.\" Hint for the third: \"Both currents flow the same way through the load, so they add rather than cancel.\" Why: \"10.196² × 2.5 = 259.9 W. That is about twice the sum.\" Read: the question. Still: false.\n\nScreen 4, show. The words: \"Powers do not stack. The two alone give 130.1 W, but the load really takes 259.9 W. Power goes with current squared, P = I² × R. Square a sum and you do not get the squares added: (a + b)² = a² + 2ab + b². The missing 129.8 W is the 2ab part, 2 × 5.294 × 4.902 × 2.5. So add the currents or voltages first. Then work out the power.\" Read: the same words. Still: the one source at a time card, both on, both bar charts shown.\n\nScreen 5, do, a typed answer. \"Two sources share a 4 Ω load. The first alone drives 3 A through it. The second alone drives 2 A, the same way. What power does the load take with both on?\" Answer: 100 W. Slips: 52 W, hint \"Powers do not add. Add the currents first, then square.\"; 25 W, hint \"25 is 5². Multiply it by the load's 4 Ω.\" Why: \"The currents add: 3 + 2 = 5 A. Then P = 5² × 4 = 100 W. Adding the powers would give 36 + 16 = 52 W, which is far short.\" Read: the question. Still: false.\n\nScreen 6, show. The words: \"Back to lesson 4's supply, 200 V behind 5.04 Ω. A load puts a dot on its line. The rectangle under the dot is terminal volts times amps. That is the load's power. The strip above it, up to 200 V, is the volts lost inside times the same amps. That is the power heating the source. Together they make 200 × I, everything the source gives. On 10 Ω the load takes 1768 W, and 891 W is lost inside.\" Read: the same words. Still: the power rectangle card, the dot on the 10 Ω tick.\n\nScreen 7, do, choices, a prediction. The power rectangle card, the dot at 200 V. \"Picture the dot sliding from open circuit toward short circuit. Where is the load's rectangle biggest?\" Choices: \"Near open circuit\"; \"Halfway along the line\" (right); \"Near short circuit\". Hint for the first: \"Near open the voltage is high, but almost no current flows.\" Hint for the third: \"Near short the current is big, but almost no voltage is left.\" Why: \"Area is height times width. At each end one of them is zero. The biggest rectangle under a straight line sits at its middle.\" Read: the question. Still: false.\n\nScreen 8, show. The words: \"The rectangle peaks halfway, at 19.84 A and 100 V. The load then takes 1984 W. Its resistance is 100 ÷ 19.84 = 5.04 Ω, the same as the source's. A load takes the most power when its resistance equals the source's internal resistance.[^2] Why halfway? The area is I × (200 − 5.04 × I). That is a hill, zero at both ends, so its flat top sits in the middle. The strip above is just as big. Only half of what the source gives reaches the load.[^3]\" Read: the same words. Still: the power rectangle card, the dot on the 5.04 Ω tick.\n\nScreen 9, do, a typed answer. \"A source is 24 V behind 2 Ω. What is the most power it can give a load?\" Answer: 72 W. Slips: 288 W, hint \"That puts all 24 V across 2 Ω. At the best load, the load sees half: 12 V.\"; 144 W, hint \"144 W is what the source gives at 6 A. Half of it is lost inside.\" Why: \"The best load is 2 Ω. The current is 24 ÷ 4 = 6 A, and the load sees 12 V. 12 × 6 = 72 W. Another 72 W heats the source's own 2 Ω.\" Read: the question. Still: false.\n\nScreen 10, show. The words: \"The load and the source's resistance carry the same current, so power splits as the volts do. Efficiency is terminal volts over open-circuit volts, here R ÷ (R + 5.04). At the matched 5.04 Ω it is 50 %. On 10 Ω the load takes 1768 W at 66.5 %. On 50 Ω it takes 660 W at 90.8 %. Toward the open end you give up some power and cut the waste far more. Textbooks add that supplies and batteries run there.\" Read: the same words. Still: the power rectangle card, the dot on the 50 Ω tick.\n\nScreen 11, do, choices. \"You want a supply to waste as little as it can inside itself. Which load should it run on?\" Choices: \"Much larger than its internal resistance\" (right); \"Equal to its internal resistance\"; \"Smaller than its internal resistance\". Hint for the second: \"That gives the load the most power, but half of it heats the supply.\" Hint for the third: \"Past halfway the load's power falls and the loss inside keeps growing.\" Why: \"Efficiency is R ÷ (R + r). It climbs toward 100 % as the load grows past the internal resistance. Most power and least waste are different aims.\" Read: the question. Still: false.\n\nScreen 12, do, a typed answer, mixed. A drawing: source A, 12 V behind 2 Ω, and source B, 6 V behind 2 Ω, both feed a 2 Ω load from one node. \"Switch source B off. What current flows through the load?\" Answer: 2 A. Slips: 3 A, hint \"A switched-off voltage source becomes a plain wire, not a gap. Its 2 Ω then sits across the load.\"; 4 A, hint \"4 A leaves source A, but it splits between the load and B's 2 Ω.\" Why: \"With B a wire, its 2 Ω and the load sit in parallel: 1 Ω. A drives 12 ÷ (2 + 1) = 4 A. It splits equally, so 2 A goes through the load. B alone gives 1 A the same way, so both on give 3 A.\" Read: the question. Still: false.\n\nScreen 13, do, a typed answer, mixed. \"Lesson 1's bus acts at its load terminals as 26 V behind 0.05 Ω. What is the most power any load there could take?\" Answer: 3380 W. Slips: 13520 W, hint \"That puts all 26 V across 0.05 Ω. At the best load, the load sees 13 V.\"; 6760 W, hint \"6760 W is what the equivalent gives at 260 A. Half of it is lost inside.\" Why: \"The best load is 0.05 Ω. It takes 26 ÷ 0.1 = 260 A at 13 V, so 13 × 260 = 3380 W. The bus would never run there. Its 2.5 Ω load takes 259.9 W, far toward the open end.\" Read: the question. Still: false.\n\nScreen 14, do, a typed answer, mixed. \"Two sources share a 4 Ω load. The first alone drives 3 A down through it. The second alone drives 1 A up through it. What power does the load take with both on?\" Answer: 16 W. Slips: 40 W, hint \"Powers do not add. Add the currents first, with their directions.\"; 64 W, hint \"The second pushes the other way, so its 1 A counts as −1 A.\" Why: \"Down is the first source's direction, so the currents add to 3 − 1 = 2 A. Then P = 2² × 4 = 16 W. A minus sign from lesson 1 means the same here: the other way.\" Read: the question. Still: false.\n\nThe closing line points to AC networks: the same methods, with complex impedances.",
+  "ignores": "The supply is an ideal 200 V behind a fixed 5.04 Ω, and the dot slides as if any load could be fitted. A real supply has a current limit and warms as the current grows, so the far end of its line is never reached. A real battery's voltage and internal resistance change with charge, temperature and age. The bus card switches a source off by putting a perfect wire in its place. That is a step on paper, not something to do to a real charger or battery. Superposition and the matched load both need parts whose resistance stays fixed. A lamp filament, a diode or a regulated supply breaks them. Every figure except the supply's 200 V open and 133 V on 10 Ω is an example value.",
+  "numbers": [
+   {
+    "label": "Number of screens",
+    "value": 14,
+    "kind": "assumed"
+   },
+   {
+    "label": "Recall curve's top, x value",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall curve's top, height",
+    "value": 400,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall slope at the top",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall curve's zeros, x values",
+    "value": 40,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply open-circuit voltage, in volts",
+    "value": 200,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Supply voltage on the test load, in volts",
+    "value": 133,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Supply test load, in ohms",
+    "value": 10,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Supply internal resistance, in ohms",
+    "value": 5.04,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply short-circuit current, in amps",
+    "value": 39.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Supply graph volts axis top, in volts",
+    "value": 210,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply graph amps axis end, in amps",
+    "value": 42,
+    "kind": "assumed"
+   },
+   {
+    "label": "Tick load 50 ohms, in ohms",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Current on 10 ohms, in amps",
+    "value": 13.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage on 10 ohms, in volts",
+    "value": 133,
+    "kind": "computed"
+   },
+   {
+    "label": "Load power on 10 ohms, in watts",
+    "value": 1768,
+    "kind": "computed"
+   },
+   {
+    "label": "Lost inside on 10 ohms, in watts",
+    "value": 891,
+    "kind": "computed"
+   },
+   {
+    "label": "Efficiency on 10 ohms, in percent",
+    "value": 66.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Matched current, in amps",
+    "value": 19.84,
+    "kind": "computed"
+   },
+   {
+    "label": "Matched voltage, in volts",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Matched load power, in watts",
+    "value": 1984,
+    "kind": "computed"
+   },
+   {
+    "label": "Matched loss inside, in watts",
+    "value": 1984,
+    "kind": "computed"
+   },
+   {
+    "label": "Matched efficiency, in percent",
+    "value": 50,
+    "kind": "computed"
+   },
+   {
+    "label": "Current on 50 ohms, in amps",
+    "value": 3.63,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage on 50 ohms, in volts",
+    "value": 181.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Load power on 50 ohms, in watts",
+    "value": 660,
+    "kind": "computed"
+   },
+   {
+    "label": "Lost inside on 50 ohms, in watts",
+    "value": 66.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Efficiency on 50 ohms, in percent",
+    "value": 90.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Charger voltage, in volts",
+    "value": 27,
+    "kind": "assumed"
+   },
+   {
+    "label": "Battery voltage, in volts",
+    "value": 25,
+    "kind": "assumed"
+   },
+   {
+    "label": "Charger and battery internal resistance, in ohms",
+    "value": 0.1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load resistance on the bus, in ohms",
+    "value": 2.5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Load and one 0.1 ohm in parallel, in ohms",
+    "value": 0.0962,
+    "kind": "computed"
+   },
+   {
+    "label": "Parallel pair plus 0.1 ohm, in ohms",
+    "value": 0.1962,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus voltage, charger alone, in volts",
+    "value": 13.24,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus voltage, battery alone, in volts",
+    "value": 12.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus voltage, both on, in volts",
+    "value": 25.49,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current, charger alone, in amps",
+    "value": 5.294,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current, battery alone, in amps",
+    "value": 4.902,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current, both on, in amps",
+    "value": 10.196,
+    "kind": "computed"
+   },
+   {
+    "label": "Load current, both on, lesson 1 rounding, in amps",
+    "value": 10.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Load power, charger alone, in watts",
+    "value": 70.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Load power, battery alone, in watts",
+    "value": 60.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Load powers alone added, in watts",
+    "value": 130.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Load power, both on, in watts",
+    "value": 259.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Missing power, the 2ab part, in watts",
+    "value": 129.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Shared-load example, load resistance, in ohms",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shared-load example, first source's current, in amps",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shared-load example, second source's current, in amps",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Shared-load example, current both on, in amps",
+    "value": 5,
+    "kind": "computed"
+   },
+   {
+    "label": "Shared-load example, power both on, in watts",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Shared-load slip, powers added, in watts",
+    "value": 52,
+    "kind": "computed"
+   },
+   {
+    "label": "Shared-load slip, first source's power alone, in watts",
+    "value": 36,
+    "kind": "computed"
+   },
+   {
+    "label": "Shared-load slip, second source's power alone, in watts",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Shared-load slip, current squared only",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "Small source voltage, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Small source internal resistance, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Small source matched current, in amps",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Small source matched load voltage, in volts",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Small source most power to a load, in watts",
+    "value": 72,
+    "kind": "computed"
+   },
+   {
+    "label": "Small source slip, all volts across 2 ohms, in watts",
+    "value": 288,
+    "kind": "computed"
+   },
+   {
+    "label": "Small source slip, everything the source gives, in watts",
+    "value": 144,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-source network, source A, in volts",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Two-source network, source B, in volts",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Two-source network, each source's resistance and the load, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Two-source network, B's 2 ohms and load in parallel, in ohms",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-source network, current from A alone, in amps",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-source network, load current, A alone, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-source network, load current, B alone, in amps",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-source network, load current, both on, in amps",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus equivalent source, in volts",
+    "value": 26,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus equivalent resistance, in ohms",
+    "value": 0.05,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus matched current, in amps",
+    "value": 260,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus matched load voltage, in volts",
+    "value": 13,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus most power to a load, in watts",
+    "value": 3380,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus slip, all volts across 0.05 ohms, in watts",
+    "value": 13520,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus slip, everything the equivalent gives, in watts",
+    "value": 6760,
+    "kind": "computed"
+   },
+   {
+    "label": "Opposed sources example, first source's current, in amps",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Opposed sources example, second source's current, in amps",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Opposed sources example, current both on, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Opposed sources example, power both on, in watts",
+    "value": 16,
+    "kind": "computed"
+   },
+   {
+    "label": "Opposed sources slip, powers added, in watts",
+    "value": 40,
+    "kind": "computed"
+   },
+   {
+    "label": "Opposed sources slip, currents added without direction, in watts",
+    "value": 64,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery bank open-circuit voltage, in volts",
+    "value": 25.6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Battery bank internal resistance, in milliohms",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Battery bank working current, in amps",
+    "value": 50,
+    "kind": "assumed"
+   },
+   {
+    "label": "Battery bank voltage at 50 A, in volts",
+    "value": 25,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery bank loss at 50 A, in watts",
+    "value": 30,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery bank load power at 50 A, in watts",
+    "value": 1250,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery bank efficiency at 50 A, in percent",
+    "value": 97.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery bank matched current, in amps",
+    "value": 1067,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery bank matched voltage, in volts",
+    "value": 12.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery bank most power to a load, in watts",
+    "value": 13653,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example, load power, A alone, in watts",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example, load power, B alone, in watts",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example, load power, both on, in watts",
+    "value": 18,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example, powers alone added, in watts",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Worked example, circuit resistance with one source off, in ohms",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Battery bank nominal voltage, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Battery bank volts lost at 50 A, in volts",
+    "value": 0.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Small source matched circuit resistance, in ohms",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus matched circuit resistance, in ohms",
+    "value": 0.1,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "With several sources, you can find any current or voltage by taking the sources one at a time and adding what each one causes.[^1] Power is the exception: add first, then work it out. A separate rule tells you which load takes the most power from a source with its own resistance. It is the load whose resistance equals that internal resistance.[^2]\n\nTake lesson 1's bus. Switch the battery off by putting a plain wire where its 25 V was, and keep its 0.1 Ω. The charger alone then drives 5.294 A through the 2.5 Ω load. Now do the reverse. The battery alone drives 4.902 A. Added, that is 10.196 A, which is lesson 1's 10.20 A. This works because every resistance here is fixed. Each Kirchhoff equation then adds up fixed multiples of the currents and the source voltages. So doubling a source doubles every current it drives, and two sources' currents simply stack. This adding is called [[superposition]]. A current source is switched off by opening it instead, as in lesson 4. Power does not stack this way. The charger alone gives the load 70.1 W and the battery alone 60.1 W, which is 130.1 W. The load really takes 259.9 W. Power goes with current squared, and (a + b)² is a² + 2ab + b². The missing 129.8 W is the 2ab part.\n\nNow take lesson 4's industrial supply, which read 200 V open and 133 V on 10 Ω.[^4] It acts as 200 V behind 5.04 Ω. A load sets a point on its line. Terminal volts times current is the load's power, a rectangle under the point. Volts lost inside times the same current is the heat in the source, the strip above it. Near open, almost no current flows. Near short, almost no voltage is left. So the rectangle is biggest in between. Its area is I × (200 − 5.04 × I), a hill that is zero at both ends. Its top, where the slope is zero, is halfway: 19.84 A at 100 V, so 1984 W. The load is then 100 ÷ 19.84 = 5.04 Ω, the source's own resistance. This is the [[matched load]]. The strip above it is the same size, so only half of what the source gives reaches the load.[^3]\n\nThe load and the source's resistance carry the same current, so the power splits between them as the volts do. Efficiency is then terminal volts over open-circuit volts, which is R ÷ (R + 5.04). On 10 Ω the load takes 1768 W at 66.5 %. On 50 Ω it takes 660 W at 90.8 %. Toward the open end you give up a little power and cut the waste far more. Textbooks add that supplies and batteries are run there, with the load far above the internal resistance. For a whole network, the 50 % belongs to its equivalent only, which copies the terminals but not the heat inside. Both rules need fixed resistances, so a lamp or a diode breaks them.\n\n**Add each source's currents and voltages, then work out power, and a load takes the most power when it equals the source's internal resistance.[^2]**"
+ },
+ "analogy": {
+  "text": "Think of a heater at the end of a long cable run. Seen from the heater, the supply and the cable act as one source behind the cable loop's resistance. If the heater's resistance equalled the cable loop's, the heater would get the most power the run could deliver. But the cable would heat just as much, and half the supply voltage would drop along it. Your voltage drop limits keep that drop to a few percent, far toward the open end.",
+  "breaks": "A real heater's resistance rises as it warms, and so does the cable's, so neither stays fixed. On AC the cable has reactance too, which lesson 6 brings in. The supply also has impedance of its own, so the source is more than the cable."
+ },
+ "practice": {
+  "text": "**Safety first:** never load a battery or supply to its matched point to see it. There it carries half its short-circuit current, often far past its rating. Work it out on paper.\n\n**Superposition, step by step**\n- Mark every current and polarity you will add, with one direction for each, as in lesson 1.\n- Keep one source. Replace every other voltage source with a plain wire and every other current source with a gap. Keep each source's own resistance.\n- Solve the simpler circuit for the currents and voltages you need.\n- Repeat for each source in turn.\n- Add the results, with their signs.\n- Only now work out any power, from the added current or voltage.\n\n**Maximum power, step by step**\n- Find the Thevenin equivalent seen by the load, as in lesson 4.\n- The load takes most power when its resistance equals the equivalent's resistance.\n- That load sees half the open-circuit voltage and carries half the short-circuit current.\n- The most power is the open-circuit voltage squared ÷ (4 × the resistance).\n\n**Rule of thumb:** superposition earns its keep when a network has several sources and you need one current. Mesh or nodal is quicker when you need them all.\n\n**Rule of thumb:** efficiency is R ÷ (R + r). Textbooks add that supplies run with the load well above the internal resistance, where the efficiency is high.\n\n**Worked example, superposition:** source A is 12 V behind 2 Ω, source B is 6 V behind 2 Ω, and both feed a 2 Ω load. These are example values. With B a wire, its 2 Ω and the load make 1 Ω, so A drives 12 ÷ 3 = 4 A, and 2 A of it goes through the load. With A a wire, B drives 6 ÷ 3 = 2 A, and 1 A goes through the load. Both on, the load carries 3 A and takes 3² × 2 = 18 W. Adding the powers alone, 8 W and 2 W, would give 10 W, which is wrong.\n\n**Worked example, maximum power:** lesson 4's 24 V battery bank reads 25.6 V open behind 12 mΩ. These are example values. At 50 A it loses 0.6 V, so its terminals read 25.0 V. The load takes 1250 W, and 30 W heats the bank. Efficiency is 25.0 ÷ 25.6 = 97.7 %. The matched load would be 12 mΩ. It would take 1067 A at 12.8 V, which is 13653 W, with the same again heating the bank. That is a figure for understanding, never a way to run.\n\n**Common mistakes**\n- Adding powers from each source. Add currents or voltages, then work out power.\n- Opening a voltage source to switch it off. It becomes a plain wire.\n- Dropping a source's own resistance when you switch the source off.\n- Adding sizes and forgetting directions. A current the other way counts with a minus sign.\n- Using superposition on a lamp, a diode or anything whose resistance changes with current.\n- Thinking the matched load is the best way to run. It gives most power at only 50 % efficiency."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Superposition Theorem | DC Network Analysis | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem/",
+   "quote": "The superposition theorem states that any linear circuit with more than one power source can be analyzed by summing the currents and voltages from each individual power source."
+  },
+  {
+   "n": 2,
+   "title": "Maximum Power Transfer Theorem | DC Network Analysis | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/maximum-power-transfer-theorem/",
+   "quote": "the maximum amount of power will be dissipated by a load resistance when that load resistance is equal to the Thevenin / Norton resistance of the network supplying the power."
+  },
+  {
+   "n": 3,
+   "title": "6.6: Maximum Power Transfer Theorem",
+   "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.6%3A_Maximum_Power_Transfer_Theorem",
+   "quote": "Further, efficiency at maximum load power is only 50% (i.e., only half of all generated power goes to the load with the other half being wasted internally)."
+  },
+  {
+   "n": 4,
+   "title": "2.004 Dynamics and Control II",
+   "url": "https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf",
+   "quote": "Measurements on an industrial dc power supply showed it to have an open-circuit voltage of 200 v, but when 10 Ω resistor is connected, the voltage drops to 133v."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

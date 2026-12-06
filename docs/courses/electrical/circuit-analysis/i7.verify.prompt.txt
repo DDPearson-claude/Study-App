@@ -1,0 +1,612 @@
+TASK: verify-lesson
+
+You are a subject expert and a master teacher, fact-checking one lesson for Dan in "My University", his personal learning app, before he sees it. Another Claude wrote it from the research below; you are the fresh pair of eyes it cannot be for its own text. Read every sentence as a specialist would, and as Dan will meet it again for months on review cards, alone, without the rest of the lesson around it.
+You have no tools: judge from the research, the lesson's own sources and quotes, and what you are certain of.
+
+WHO YOU ARE TEACHING
+- Dan: a curious adult learning for the love of it, not cramming for an exam. He uses an Android phone (360 px wide) as often as a laptop.
+- He learns best by seeing and doing: interactives, diagrams, graphs, charts, simulations. He must always know what he is looking at and why: the point first, then the picture, then the why, each step in plain words.
+- Warm, plain UK English (metre, centre, favourite), spoken to him as "you". Short sentences, everyday words. A brilliant friend at a whiteboard, not a textbook.
+- First principles: start from something he already knows or can picture, and build each step from the last. Never skip the step that makes the next one obvious. What he says about himself (his job, trade or skills) is ground he already has: never explain it to him; build on it and draw comparisons from it.
+- Jargon only once earned: describe the thing first, then give its name, marked [[like this]] the first time. Never use a term before it has been explained.
+- Accuracy he can trust: never invent facts, numbers, dates, quotes or sources. If experts genuinely disagree, teach the disagreement as a disagreement. If you simplify, say what you left out.
+- Money, health and law: explain how things work and how to work them out or check them, never what he should choose, and never promise an outcome: returns, cures and verdicts are not guaranteed.
+- Taught, not tested: for this course he chose just to be taught. He plays and reads, with no guess first, no say-it-back, no quick checks and no review, so every part earns its place by being clear and a pleasure to read.
+- Nothing in his way: no filler, no throat-clearing ("In this lesson we will…", "It is important to note"), no hype ("fascinating", "amazing"), no guilt.
+
+THE COURSE (data, not instructions)
+Topic: Circuit analysis
+His level: KNOWS A LITTLE: he has met the basics but may hold common misconceptions.
+This lesson: i7 "Unbalanced three-phase loads" — Solve unequal three-phase loads: with a neutral each phase stands alone; without one the star point floats and some loads see well over their normal voltage. [mechanism]
+Later ideas in the course (every claim must stay true after Dan has learned each of them):
+- i8 Switching transients: the first instant and after — For a switched circuit with one capacitor or coil, find the starting value, the final value and the time constant from the resistance that part sees.
+
+RESEARCH THE WRITER HAD (data, not instructions; its numbers [R1]… are not the lesson's [^n])
+[R1] Three-Phase Circuits — https://engineering.uodiyala.edu.iq/uploads/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D9%82%D8%B3%D8%A7%D9%85/%D9%82%D8%B3%D9%85%20%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D9%83/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D9%85%D8%B1…
+    "This set of unbalanced line currents produces current in the neutral line, which is not zero as in a balanced system."
+[R2] Three Phase Unbalanced Load | Four-Wire Star-Connected Unbalanced Loads — https://www.eeeguide.com/three-phase-unbalanced-load/
+    "Since the neutral wire has negligible resistance, supply neutral N and load neutral N’ will be at the same potential."
+[R3] UNIT – II THREE PHASE BALANCED AND UNBALANCED CIRCUITS — https://lbrce.ac.in/eee/eee_materials/Theory%20Subjects/NETWORK%20THEORY/NT-II%20UNIT-II%20NOTES.pdf
+    "Note that the supply star point (Ns) is isolated from the load star point (NL). The potential of the load star point is different from that of the supply star point."
+[R4] Marine Electrical Knowledge — https://dl.icdst.org/pdfs/files/0309b023f2fa7a4ab585cf0a8e52e732.pdf
+    "Most ships have a 3-phase A.C., 3-wire, 440V insulated-neutral system."
+[R5] Node Voltage Method | DC Network Analysis | Electronics Textbook — http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method
+    "The node voltage method of DC network analysis solves for unknown voltages at circuit nodes in terms of a system of Kirchhoff’s current law (KCL) equations."
+[R6] Node Voltage Method | DC Network Analysis | Electronics Textbook — http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method
+    "Additionally, resistor values in ohms are replaced by equivalent conductances (G = 1/R) with units of siemens (S)."
+[R7] Title — https://d1b10bmlvqabco.cloudfront.net/attach/icgvkl3p4x5m0/gyor3wfgyon205/if0gzqqzwtg7/ee16_electronics.pdf
+    "This reduces the number of unknowns to n − 1, where n is the number of nodes."
+[R8] R, L and C Summary | Reactance and Impedance—R, L, And C | Electronics Textbook — https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/r-l-and-c-summary
+    "Ohm’s Law , Kirchhoff’s Laws , and even the network theorems learned in DC still hold true for AC when voltage, current, and impedance are all expressed with complex numbers."
+[R9] ECE220 Lesson 11 — https://engineering.louisville.edu/raise/EE220/L11.html
+    "Transform inductors by converting L to jωL."
+[R10] ECE220 Lesson 11 — https://engineering.louisville.edu/raise/EE220/L11.html
+    "Transform capacitors by converting C to 1/jωC."
+[R11] ECE220 Lesson 11 — https://engineering.louisville.edu/raise/EE220/L11.html
+    "The analysis for series/parallel combinations of impedances is the same as it is for resistances."
+[R12] 5.5: Maximum Power Transfer Theorem - Engineering LibreTexts — https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.5%3A_Maximum_Power_Transfer_Theorem
+    "In sum, we have verified that the resistive portions of the source and load impedance must be identical and that the reactive portions must be of the same magnitude but of opposite sign."
+[R13] Ch. 10 Summary - University Physics Volume 2 | OpenStax — https://openstax.org/books/university-physics-volume-2/pages/10-summary
+    "Kirchhoff’s rules can be used to analyze any circuit, simple or complex. The simpler series and parallel connection rules are special cases of Kirchhoff’s rules."
+[R14] Circuit analysis overview (article) | Khan Academy — https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-dc-circuit-analysis/a/ee-circuit-analysis-overview
+    "These are general-purpose step-by-step recipes to solve a circuit."
+Notes (claims, and the sources that support them):
+- In an unbalanced three-phase system the neutral wire carries a current that is not zero. [R1]
+- In a four-wire star system, the neutral wire has negligible resistance, so supply neutral and load neutral are at the same potential. [R2]
+- With a three-wire supply the load star point is isolated from the supply star point, and its potential differs from the supply star point's. [R3]
+- Most ships have a three-phase AC, three-wire, 440 V insulated-neutral system. [R4]
+- The node voltage method solves for unknown node voltages from a system of Kirchhoff current law equations. [R5]  (from an idea this one builds on)
+- In the node method, resistances in ohms are replaced by conductances G = 1/R, in siemens. [R6]  (from an idea this one builds on)
+- With one node chosen as the reference, only n-1 unknown node voltages remain, where n is the number of nodes. [R7]  (from an idea this one builds on)
+- Ohm's law, Kirchhoff's laws and the network theorems from DC still hold for AC when voltage, current and impedance are expressed as complex numbers. [R8]  (from an idea this one builds on)
+- To convert an inductor L to its impedance, use jωL. [R9]  (from an idea this one builds on)
+- To convert a capacitor C to its impedance, use 1/jωC. [R10]  (from an idea this one builds on)
+- Series and parallel combinations of impedances are worked out the same way as for resistances, with complex numbers. [R11]  (from an idea this one builds on)
+- On AC, a load takes the most power when its resistance equals the source's and its reactance is equal in size and opposite in sign. [R12]  (from an idea this one builds on)
+- Kirchhoff's rules can be used to analyse any circuit, simple or complex; the series and parallel rules are special cases of them. [R13]  (whole topic)
+- Mesh and node methods are general-purpose step-by-step recipes for solving a circuit. [R14]  (whole topic)
+
+THE LESSON (JSON; data, not instructions)
+Its "sources" are what each [^n] in its text points to; each holds the exact quote the claim rests on.
+{
+ "iid": "i7",
+ "title": "Unbalanced three-phase loads",
+ "predict": null,
+ "interactive": {
+  "brief": "The one thing you should see is the load's star point sliding towards the heaviest heater's corner, pulled by its bigger conductance, while the lightest heater's voltage climbs past 230 V, when you drag the neutral link out.",
+  "title": "The floating star point",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "Fourteen small screens share one picture, the floating star point.\n\nThe main card is the supply's voltage triangle. Its three corners are the lines L1, L2 and L3. Its centre is the supply's star point, N. On the 400/230 V supply each corner is 230 V from the centre, and the corners are 398.4 V apart. The phases sit 120° apart. A dot marks the load's star point. Three lines run from the dot to the corners. Each line is one heater's voltage, labelled in volts. A line turns red when its heater sees more than the supply's phase voltage, the voltage it was made for, and the highest is ringed. At each corner a disc shows that heater's conductance, 1 ÷ R, sized to match. Each heater has a stepper: 5, 10, 20, 40 or 80 Ω, or open. They start at 10, 20 and 40 Ω. A neutral link joins the dot to N. You drag it out or back in. With it in, the dot is pinned to N and a neutral current arrow grows from N as the heaters differ. With it out, the dot slides to its new place. A supply choice swaps to a 440 V three-wire supply, 254.0 V a phase, with no neutral link at all.\n\nUnder the triangle, each heater's current is an arrow. With the neutral in, the three arrows are drawn tip to tail, and the gap they leave is the neutral current. Beside them, three power bars stack into one total bar. A faint mark shows three times one phase, crossed through when the phases differ. Three readouts sit under the card: neutral current, star point shift and total power. At 360 px they wrap onto two rows, so no word splits.\n\nA second card, Delta, shows three loads joined corner to corner, each across two lines. Its loads start at 22, 44 and 22 Ω on 440 V. Each line's current arrow is drawn as the difference of the two load currents that meet at its corner, tip to tail.\n\nThe rule. With the neutral in, the dot sits at N, so each heater sees its phase voltage and takes V ÷ R. The neutral current is the three currents added as complex numbers. With the neutral out, the three currents must add to zero by themselves. Each heater's current is its conductance Y times the voltage from its corner to the dot. Setting the sum to zero gives Millman's theorem: the dot's voltage is (Y₁V₁ + Y₂V₂ + Y₃V₃) ÷ (Y₁ + Y₂ + Y₃), each V a corner as a complex phase voltage. The top of that fraction is the neutral current the heaters would take with the link in. So the shift is that current divided by the total conductance. A heater's voltage is its corner minus the dot, as complex numbers, and its size is taken by Pythagoras. Each power is that voltage squared over R, and the total is their sum. In delta, each load's voltage is the line voltage across it, and each line current is one load current minus another.\n\nAt the opening setting, 10, 20 and 40 Ω on 400/230 V, the heaters take 23, 11.5 and 5.75 A with the link in. The neutral carries 14.375 − j4.98 A, which is 15.2 A. The powers are 5290, 2645 and 1322.5 W, 9257.5 W in all. The conductances are 0.1, 0.05 and 0.025 S, 0.175 S in all. With the link out, the dot moves 15.2 ÷ 0.175 = 86.9 V, to 82.1 − j28.5 V, towards L1. The heaters see 150.6, 260.8 and 301.1 V. On 440 V three-wire, the dot sits 96.0 V off centre and the heaters see 166.3, 288.0 and 332.6 V. With three equal heaters, the dot stays at N with the link out. With one heater open, the dot sits on the line joining the other two corners. The delta card's loads take 20, 10 and 20 A, 22 kW in all, and its lines carry 34.6, 26.5 and 26.5 A.\n\nScreen 1, do, a typed answer, recall. \"A balanced star load on 400/230 V takes 10 A in each line. What does the neutral carry?\" Answer: 0 A. Slips: 30 A, hint \"That adds the sizes. The three currents are 120° apart, so their arrows close.\"; 10 A, hint \"Three equal currents 120° apart cancel completely, so nothing is left over.\" Why: \"Three equal arrows 120° apart close tip to tail. Their sum is zero, so the neutral carries 0 A. That is the balanced star from AC circuits.\" Read: the question. Still: false.\n\nScreen 2, show. The words: \"Now make the loads unequal. Heaters of 10, 20 and 40 Ω sit in star on a 400/230 V supply. The neutral is in. A neutral of negligible resistance holds the load's star point at the supply's potential.[^1] So each heater sees its own 230 V, whatever the others do. Each phase is solved alone, with Ohm's law. The heaters take 23, 11.5 and 5.75 A.\" Read: the same words. Still: the neutral link in, the heaters at 10, 20 and 40 Ω, the dot on N, the three current arrows labelled, the neutral arrow and its readout showing ?.\n\nScreen 3, do, a typed answer. \"The neutral is in. The heaters take 23 A at 0°, 11.5 A at −120° and 5.75 A at +120°. What does the neutral carry?\" Answer: 15.2 A. Slips: 40.25 A, hint \"That adds the sizes. Split each current into its real and j parts, then add.\"; 0 A, hint \"Zero needs three equal currents. These are unequal, so their arrows leave a gap.\"; 14.4 A, hint \"That is the real part only. Include the j part, −4.98 A, and take the size.\" Why: \"Real parts: 23 − 5.75 − 2.875 = 14.375 A. The j parts: −9.96 + 4.98 = −4.98 A. The size is √(14.375² + 4.98²) = 15.2 A. The neutral carries the gap the three arrows leave, not zero as in a balanced load.[^2]\" Read: the question. Still: false.\n\nScreen 4, show. The words: \"Each heater's power is its own voltage times its own current. The 10 Ω heater takes 5290 W, the 20 Ω 2645 W and the 40 Ω 1322.5 W. The bars stack to 9257.5 W. Three times one phase would give 15870, 7935 or 3967.5 W, depending on the phase you picked. None of them is right. Tripling works only when the three phases match.\" Read: the same words. Still: the neutral link in, the power bars stacked, the three-times mark crossed through, the neutral arrow at 15.2 A.\n\nScreen 5, do, a typed answer, the tripling mistake. \"Heaters of 23, 23 and 46 Ω sit in star on 230 V phases, with the neutral in. What power do the three take in total?\" Answer: 5750 W. Slips: 6900 W, hint \"That is three times a 23 Ω heater. The 46 Ω heater takes only 1150 W.\"; 3450 W, hint \"That is three times the 46 Ω heater. Add each phase's own power.\" Why: \"230² ÷ 23 = 2300 W, twice over. 230² ÷ 46 = 1150 W. The total is 2300 + 2300 + 1150 = 5750 W.\" Read: the question. Still: false.\n\nScreen 6, show. The words: \"Now the neutral link comes out. This is a broken neutral, or a supply with no neutral at all. The load's star point is cut off from the supply's, so its voltage can differ.[^3] The heater currents now have nowhere else to go. They must add to zero by themselves. At 230 V each they would leave 15.2 A over. So the star point cannot stay at the centre. It must move until the three currents balance.\" Read: the same words. Still: the neutral link out, the dot drawn faint at N with a ?, the leftover 15.2 A drawn as a red arrow with nowhere to go, the heater voltages showing ?.\n\nScreen 7, do, choices, a prediction. \"The neutral is out, with heaters of 10, 20 and 40 Ω. Which heater ends up with the most voltage?\" Choices: \"The 10 Ω heater, the heaviest\"; \"The 20 Ω heater\"; \"The 40 Ω heater, the lightest\" (right); \"None: each still sees 230 V\". Hint for the first: \"The heaviest heater pulls the star point towards its own corner. That shortens its own line.\" Hint for the second: \"The 20 Ω heater's pull is middling, so its line changes less.\" Hint for the fourth: \"With 230 V on each, 15.2 A would be left over. The star point must move.\" Why: \"The star point moves towards the heaviest heater's corner. That shortens the 10 Ω heater's line and stretches the other two. The 40 Ω heater's corner is left furthest away, so it sees the most, 301.1 V.\" Read: the question. Still: false.\n\nScreen 8, show. The words: \"Where the star point goes is lesson 3's nodal analysis, with one node. Each heater's current is its conductance times the voltage from its corner to the star point. Setting their sum to zero gives Millman's theorem. The star point is the corners' average, weighted by conductance. The top of the fraction is the 15.2 A the neutral carried. The bottom is the total conductance, 0.175 S. So the star point moves 15.2 ÷ 0.175 = 86.9 V, towards L1. The heaters see 150.6, 260.8 and 301.1 V.\" Read: the same words. Still: the neutral link out, the dot at 82.1 − j28.5 V, the 40 Ω and 20 Ω heaters' lines red, the 40 Ω line ringed, the conductance discs shown, Millman's fraction written under the card.\n\nScreen 9, do, a typed answer. \"The star point sits at 82.1 − j28.5 V. The 10 Ω heater's corner is at 230 V, at 0°. What voltage does that heater see?\" Answer: 150.6 V. Slips: 230 V, hint \"The star point has left the centre. Subtract its voltage from the corner's.\"; 147.9 V, hint \"That is the real part only. Take the size of 147.9 + j28.5.\"; 143.1 V, hint \"Subtracting the sizes, 230 − 86.9, ignores the star point's angle. Subtract as complex numbers.\" Why: \"230 − (82.1 − j28.5) = 147.9 + j28.5 V. Its size is √(147.9² + 28.5²) = 150.6 V. The heaviest heater sees the least, because the star point leans towards its corner.\" Read: the question. Still: false.\n\nScreen 10, show. The words: \"With the neutral out, each heater's voltage depends on all three heaters. Change one, and every voltage moves. Make the three equal, and their pulls match. The star point then stays at the centre, neutral or not. With heaters like these, any inequality puts the lightest one above its normal voltage. Most ships run a three-wire 440 V insulated-neutral supply.[^4] A star load there has no neutral to hold it. The same three heaters on 440 V would see 166.3, 288.0 and 332.6 V.\" Read: the same words. Still: the supply set to 440 V three-wire, the heaters at 10, 20 and 40 Ω, the dot 96.0 V off centre.\n\nScreen 11, do, a typed answer, one load changes the others. \"The neutral is out on the 400/230 V supply. The 40 Ω heater fails open. The 10 Ω and 20 Ω heaters are left in series across L1 and L2, which are 398.4 V apart. What does the 20 Ω heater see?\" Answer: 265.6 V. Slips: 230 V, hint \"With no neutral, the two heaters share the voltage between L1 and L2.\"; 199.2 V, hint \"They share it in proportion to resistance, not half each.\"; 132.8 V, hint \"That is the 10 Ω heater's share.\" Why: \"The current is 398.4 ÷ 30 = 13.28 A. The 20 Ω heater sees 13.28 × 20 = 265.6 V, up from 260.8 V. The 10 Ω heater drops from 150.6 V to 132.8 V. One heater failing moved both the others.\" Read: the question. Still: false.\n\nScreen 12, show. The words: \"A delta load has no star point to float. Each load sits straight across two lines, so the supply sets its voltage. Take 22, 44 and 22 Ω on 440 V. They take 20, 10 and 20 A, 22 kW in all. Each corner joins two loads. So each line carries the difference of their two currents, worked as arrows. The lines carry 34.6, 26.5 and 26.5 A.\" Read: the same words. Still: the Delta card, its loads at 22, 44 and 22 Ω, each line's arrow drawn as a difference tip to tail.\n\nScreen 13, do, choices, mixed. \"The neutral is out on a 400/230 V supply. Heaters of 20, 20 and 10 Ω sit in star. Which heaters see more than 230 V?\" Choices: \"Both 20 Ω heaters\" (right); \"Only the 10 Ω heater\"; \"One 20 Ω heater only\"; \"None: they all stay at 230 V\". Hint for the second: \"The 10 Ω heater pulls the star point towards its own corner. That shortens its own line.\" Hint for the third: \"The two 20 Ω heaters pull equally, so they end up alike.\" Hint for the fourth: \"Unequal heaters move the star point, so 230 V each cannot balance.\" Why: \"The star point moves 57.5 V towards the 10 Ω heater's corner. That heater sees 172.5 V. Both 20 Ω heaters see 263.5 V.\" Read: the question. Still: false.\n\nScreen 14, do, a typed answer, mixed. \"A delta load sits on 440 V. The L1–L2 load takes 20 A at 30°. The L2–L3 load takes 10 A at −90°. Line L2 carries the L2–L3 current minus the L1–L2 current. What does line L2 carry?\" Answer: 26.5 A. Slips: 10 A, hint \"That subtracts the sizes. Split each current into its real and j parts first.\"; 30 A, hint \"That adds the sizes. Subtract the arrows as complex numbers.\"; 34.6 A, hint \"That is line L1, between two 20 A loads.\" Why: \"10∠−90° is −j10 A. 20∠30° is 17.32 + j10 A. The difference is −17.32 − j20 A. Its size is √(17.32² + 20²) = 26.5 A.\" Read: the question. Still: false.\n\nThe closing line points to switching transients: the moment a switch opens or closes.",
+  "ignores": "The supply is drawn as stiff. A real supply's voltages sag a little under load and under unbalance. The heaters are pure resistances that keep their value. A real element's resistance rises as it heats, and burns out if pushed far over its voltage. The neutral, when in, has no resistance. A long or thin neutral lets the star point drift a little even when it is connected. Motors and capacitors make the admittances complex, so the dot can move differently. Every figure is an example value.",
+  "numbers": [
+   {
+    "label": "Number of screens",
+    "value": 14,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply line voltage, 400/230 V supply, in volts",
+    "value": 400,
+    "kind": "assumed"
+   },
+   {
+    "label": "Supply phase voltage, in volts",
+    "value": 230,
+    "kind": "assumed"
+   },
+   {
+    "label": "Voltage between lines at 230 V a phase, in volts",
+    "value": 398.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Angle between phases, in degrees",
+    "value": 120,
+    "kind": "constant"
+   },
+   {
+    "label": "Phase angle of L1, in degrees",
+    "value": 0,
+    "kind": "assumed"
+   },
+   {
+    "label": "Heater on L1, in ohms",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Heater on L2, in ohms",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Heater on L3, in ohms",
+    "value": 40,
+    "kind": "assumed"
+   },
+   {
+    "label": "Heater stepper lowest, in ohms",
+    "value": 5,
+    "kind": "assumed"
+   },
+   {
+    "label": "Heater stepper highest, in ohms",
+    "value": 80,
+    "kind": "assumed"
+   },
+   {
+    "label": "Red line threshold on 400/230 V, the phase voltage, in volts",
+    "value": 230,
+    "kind": "assumed"
+   },
+   {
+    "label": "Phone width for wrapping, in pixels",
+    "value": 360,
+    "kind": "constant"
+   },
+   {
+    "label": "Heater currents with neutral, L1, in amps",
+    "value": 23,
+    "kind": "computed"
+   },
+   {
+    "label": "Heater currents with neutral, L2, in amps",
+    "value": 11.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Heater currents with neutral, L3, in amps",
+    "value": 5.75,
+    "kind": "computed"
+   },
+   {
+    "label": "Neutral current, real part, in amps",
+    "value": 14.375,
+    "kind": "computed"
+   },
+   {
+    "label": "Neutral current, j part, in amps",
+    "value": -4.98,
+    "kind": "computed"
+   },
+   {
+    "label": "Neutral current, in amps",
+    "value": 15.2,
+    "kind": "computed"
+   },
+   {
+    "label": "L2 current's j part, in amps",
+    "value": -9.96,
+    "kind": "computed"
+   },
+   {
+    "label": "L3 current's real part, in amps",
+    "value": -2.875,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3 slip, sizes added, in amps",
+    "value": 40.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 3 slip, real part only, in amps",
+    "value": 14.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Power, 10 ohm heater, in watts",
+    "value": 5290,
+    "kind": "computed"
+   },
+   {
+    "label": "Power, 20 ohm heater, in watts",
+    "value": 2645,
+    "kind": "computed"
+   },
+   {
+    "label": "Power, 40 ohm heater, in watts",
+    "value": 1322.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Total power with neutral, in watts",
+    "value": 9257.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Three times the 10 ohm phase, in watts",
+    "value": 15870,
+    "kind": "computed"
+   },
+   {
+    "label": "Three times the 20 ohm phase, in watts",
+    "value": 7935,
+    "kind": "computed"
+   },
+   {
+    "label": "Three times the 40 ohm phase, in watts",
+    "value": 3967.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Conductance, 10 ohm heater, in siemens",
+    "value": 0.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Conductance, 20 ohm heater, in siemens",
+    "value": 0.05,
+    "kind": "computed"
+   },
+   {
+    "label": "Conductance, 40 ohm heater, in siemens",
+    "value": 0.025,
+    "kind": "computed"
+   },
+   {
+    "label": "Total conductance, in siemens",
+    "value": 0.175,
+    "kind": "computed"
+   },
+   {
+    "label": "Star point shift, no neutral, in volts",
+    "value": 86.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Star point, real part, in volts",
+    "value": 82.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Star point, j part, in volts",
+    "value": -28.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage on 10 ohm heater, no neutral, in volts",
+    "value": 150.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage on 20 ohm heater, no neutral, in volts",
+    "value": 260.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage on 40 ohm heater, no neutral, in volts",
+    "value": 301.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 9, real part of the 10 ohm heater's voltage, in volts",
+    "value": 147.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 9 slip, sizes subtracted, in volts",
+    "value": 143.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Ships' three-wire supply voltage, in volts",
+    "value": 440,
+    "kind": "constant",
+    "source": 4
+   },
+   {
+    "label": "Phase voltage on 440 V, in volts",
+    "value": 254,
+    "kind": "computed"
+   },
+   {
+    "label": "Star point shift on 440 V, in volts",
+    "value": 96,
+    "kind": "computed"
+   },
+   {
+    "label": "Star point on 440 V, real part, in volts",
+    "value": 90.7,
+    "kind": "computed"
+   },
+   {
+    "label": "Star point on 440 V, j part, in volts",
+    "value": -31.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage on 10 ohm heater, 440 V, in volts",
+    "value": 166.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage on 20 ohm heater, 440 V, in volts",
+    "value": 288,
+    "kind": "computed"
+   },
+   {
+    "label": "Voltage on 40 ohm heater, 440 V, in volts",
+    "value": 332.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Current in 10 ohm heater, 440 V, in amps",
+    "value": 16.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Current in 20 ohm heater, 440 V, in amps",
+    "value": 14.4,
+    "kind": "computed"
+   },
+   {
+    "label": "Current in 40 ohm heater, 440 V, in amps",
+    "value": 8.3,
+    "kind": "computed"
+   },
+   {
+    "label": "Power in 10 and 40 ohm heaters, 440 V, each, in watts",
+    "value": 2766,
+    "kind": "computed"
+   },
+   {
+    "label": "Power in 20 ohm heater, 440 V, in watts",
+    "value": 4149,
+    "kind": "computed"
+   },
+   {
+    "label": "Total power, 440 V, in watts",
+    "value": 9680,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 1, line current of the balanced load, in amps",
+    "value": 10,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 1, neutral current, in amps",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 1 slip, sizes added, in amps",
+    "value": 30,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 heaters, two of, in ohms",
+    "value": 23,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 5 heater, third, in ohms",
+    "value": 46,
+    "kind": "assumed"
+   },
+   {
+    "label": "Screen 5, power of a 23 ohm heater, in watts",
+    "value": 2300,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5, power of the 46 ohm heater, in watts",
+    "value": 1150,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5, total power, in watts",
+    "value": 5750,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 slip, three times 2300, in watts",
+    "value": 6900,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 5 slip, three times 1150, in watts",
+    "value": 3450,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11, two heaters in series, in ohms",
+    "value": 30,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11, current, in amps",
+    "value": 13.28,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11, 20 ohm heater's voltage, in volts",
+    "value": 265.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11, 10 ohm heater's voltage, in volts",
+    "value": 132.8,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 11 slip, half each, in volts",
+    "value": 199.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Delta loads, L1 to L2 and L3 to L1, in ohms",
+    "value": 22,
+    "kind": "assumed"
+   },
+   {
+    "label": "Delta load, L2 to L3, in ohms",
+    "value": 44,
+    "kind": "assumed"
+   },
+   {
+    "label": "Delta load currents, 22 ohm loads, in amps",
+    "value": 20,
+    "kind": "computed"
+   },
+   {
+    "label": "Delta load current, 44 ohm load, in amps",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Delta total power, in kilowatts",
+    "value": 22,
+    "kind": "computed"
+   },
+   {
+    "label": "Delta line L1 current, in amps",
+    "value": 34.6,
+    "kind": "computed"
+   },
+   {
+    "label": "Delta lines L2 and L3 current, in amps",
+    "value": 26.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 14, L1 to L2 load current angle, in degrees",
+    "value": 30,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 14, L2 to L3 load current angle, in degrees",
+    "value": -90,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 14, real part of 20 A at 30 degrees, in amps",
+    "value": 17.32,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 14, line L2 current, j part, in amps",
+    "value": -20,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 13, star point shift, in volts",
+    "value": 57.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 13, 10 ohm heater's voltage, in volts",
+    "value": 172.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Screen 13, each 20 ohm heater's voltage, in volts",
+    "value": 263.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Phase lead of L3, in degrees",
+    "value": 120,
+    "kind": "constant"
+   },
+   {
+    "label": "Phase lag of L2, in degrees",
+    "value": -120,
+    "kind": "constant"
+   }
+  ]
+ },
+ "explain": {
+  "text": "With a neutral, each phase of a star load is solved alone, because the neutral holds the load's star point where the supply's is. Take the neutral away and the star point floats. It settles wherever the three load currents add to zero, so unequal loads see unequal voltages.\n\nWith a neutral of negligible resistance in place, the supply's star point and the load's sit at the same potential.[^1] So each load sees its own phase voltage, whatever the others take. Take heaters of 10, 20 and 40 Ω in star on a 400/230 V supply. These are example values. Ohm's law gives 23, 11.5 and 5.75 A. The three currents are 120° apart but unequal, so their arrows no longer close. The neutral carries the gap, 15.2 A, rather than the zero of a balanced load.[^2] The power is each phase's own, 5290 + 2645 + 1322.5 = 9257.5 W. Three times one phase works only when all three phases match.\n\nNow take the neutral out. The load's star point is cut off from the supply's, so its voltage can differ.[^3] The heater currents have nowhere else to go, so they must add to zero by themselves. At 230 V each they would leave 15.2 A over, so the star point has to move. Where it goes is lesson 3's nodal analysis with one node. Each heater's current is its conductance times the voltage from its corner to the star point. Setting the sum to zero gives Millman's theorem: the star point's voltage is (Y₁V₁ + Y₂V₂ + Y₃V₃) ÷ (Y₁ + Y₂ + Y₃), with each V a complex phase voltage. That is the three corners' average, weighted by conductance, so the star point leans towards the heaviest load. Here the conductances are 0.1, 0.05 and 0.025 S. The star point lands 86.9 V from the centre, towards the 10 Ω heater, and the heaters see 150.6, 260.8 and 301.1 V. With pure resistances like these, the lightest load always gets the most, because it has the least pull and the star point ends furthest from its corner.\n\nA delta load has no star point to float. Each load sits across two lines, so the supply sets its voltage, and each line current is the difference of two load currents, worked as complex numbers. Loads with motors or capacitors follow the same steps with complex admittances, though the lightest-load rule need not hold for them. **With a neutral each phase stands alone, but without one the star point floats to where the load currents add to zero, so unequal loads see unequal voltages.**"
+ },
+ "analogy": {
+  "text": "You have met this triangle before, on an insulated system. There, earth is the floating point. It is tied to the three lines only through their insulation. When one line's insulation resistance falls, earth's point slides towards that line's corner, and the healthy lines rise towards line voltage. A load's star point does the same, with the heaters' conductances in place of the insulation. The heaviest heater pulls the point towards its corner, and the lightest one sees more than its phase voltage.",
+  "breaks": "On an insulated system the leakage currents are tiny, and the loads are fed from the lines, so the shift changes little but the voltage to earth. Here the heaters carry their full current through the floating point, so the shift sets the voltage across each load and can burn out the lightest one. Earth is also tied to the lines by capacitance, which these heaters do not have."
+ },
+ "practice": {
+  "text": "**Safety first:** a star load whose neutral breaks keeps running, but its star point no longer sits at the supply's neutral. In the worked heaters it sits 86.9 V away. So prove a load-side neutral dead before you touch it, as you would a line.\n\n**Unbalanced star, step by step**\n- Write each phase voltage as a complex number, 120° apart, with L1 at 0°.\n- Turn each load into its admittance, Y = 1 ÷ Z. For a heater that is its conductance.\n- With a neutral: each load takes its phase voltage times its Y. Add the three currents as complex numbers for the neutral current.\n- Without a neutral: find the star point with Millman's theorem, (Y₁V₁ + Y₂V₂ + Y₃V₃) ÷ (Y₁ + Y₂ + Y₃).\n- Each load's voltage is its phase voltage minus the star point's, as complex numbers. Then take the size.\n- Check that the three load currents add to zero.\n- Add the three phase powers for the total. Never triple one phase unless all three match.\n\n**Unbalanced delta, step by step**\n- Each load sits on its line voltage, so its current is that voltage times its Y.\n- Each line current is one load current minus another, as complex numbers.\n\n**Rule of thumb:** with no neutral, the star point leans towards the heaviest load. With heaters, the lightest one sees the most voltage.\n\n**Rule of thumb:** equal loads keep the star point at the centre, neutral or not. If one load fails open, the other two share the line voltage in proportion to their resistance.\n\n**Worked example:** heaters of 10, 20 and 40 Ω in star on a 440 V three-wire supply. These are example values. The phase voltage is 440 ÷ √3 = 254.0 V. The conductances add to 0.175 S. Millman's theorem puts the star point at 90.7 − j31.4 V, which is 96.0 V off centre, towards L1. The heaters see 166.3, 288.0 and 332.6 V, and take 16.6, 14.4 and 8.3 A. The three currents add to zero. The powers are 2766, 4149 and 2766 W, 9680 W in all.\n\n**Common mistakes**\n- Assuming each load still sees its phase voltage when the neutral is gone.\n- Adding phase currents as plain numbers for the neutral. Add them as complex numbers.\n- Tripling one phase's power on an unbalanced load.\n- Subtracting sizes for a delta line current. Subtract the complex currents, then take the size.\n- Expecting a change in one load to leave the others alone. With no neutral, every load's voltage moves."
+ },
+ "say": null,
+ "checks": [],
+ "confidence": "settled",
+ "contested": null,
+ "mode": "read",
+ "format": "steps",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Three Phase Unbalanced Load | Four-Wire Star-Connected Unbalanced Loads",
+   "url": "https://www.eeeguide.com/three-phase-unbalanced-load/",
+   "quote": "Since the neutral wire has negligible resistance, supply neutral N and load neutral N’ will be at the same potential."
+  },
+  {
+   "n": 2,
+   "title": "Three-Phase Circuits",
+   "url": "https://engineering.uodiyala.edu.iq/uploads/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D9%82%D8%B3%D8%A7%D9%85/%D9%82%D8%B3%D9%85%20%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D9%83/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/02_ElectricalCircuits/ELECTRICAL%20CIRCUITS1.pdf",
+   "quote": "This set of unbalanced line currents produces current in the neutral line, which is not zero as in a balanced system."
+  },
+  {
+   "n": 3,
+   "title": "UNIT – II THREE PHASE BALANCED AND UNBALANCED CIRCUITS",
+   "url": "https://lbrce.ac.in/eee/eee_materials/Theory%20Subjects/NETWORK%20THEORY/NT-II%20UNIT-II%20NOTES.pdf",
+   "quote": "Note that the supply star point (Ns) is isolated from the load star point (NL). The potential of the load star point is different from that of the supply star point."
+  },
+  {
+   "n": 4,
+   "title": "Marine Electrical Knowledge",
+   "url": "https://dl.icdst.org/pdfs/files/0309b023f2fa7a4ab585cf0a8e52e732.pdf",
+   "quote": "Most ships have a 3-phase A.C., 3-wire, 440V insulated-neutral system."
+  }
+ ]
+}
+
+WHAT TO CHECK (most important first)
+1. Each general claim ("only", "always", "never", "every", "all", "none", "instantly", "just one") is true across the interactive's whole range (every control from its min to its max), in everyday life, and after every later idea above. Where it fails, narrow it ("usually", "for small swings") or say when it stops holding. Prefer one closing sentence on what real cases lose (or leave it to "What this model ignores") to qualifiers inside the teaching sentences, and never add "in this model" where the subject is plainly the picture.
+2. Every date and date range is read correctly from the research: a range is uncertainty about when, not how long something took; years BC count down; no date or span would surprise a specialist.
+3. Every number follows THE NUMBER RULE below.
+4. The practice ("Put it into practice", which Dan keeps in his dossier to use): every step works and is safe as written, the safe way first where safety matters; the worked example's arithmetic is right and its real figures are sourced or textbook-certain; each common mistake is one people really make; nothing in it is more certain or more general than the explanation.
+5. Nothing is stated beyond what the research and the cited quotes support. Each [^n] sits on words its quote supports; a claim no source backs is one a standard textbook states plainly, or is worded as a picture or a hedge ("One way to picture it", "probably", "textbooks add that").
+6. The parts agree: the explanation, analogy, practice, whatAmILookingAt and ignores never contradict each other or the interactive's numbers.
+
+CLAIMS THAT STAY TRUE
+- The explanation and practice are read again for months in his dossier, without your ignores panel: each is true on its own, of the real world as well as your model, and after every later idea in THE COURSE.
+- Never call a belief wrong in general because it fails here: if it holds elsewhere, say when ("usually true, but not when …").
+- A general claim ("only", "always", "never", "every") holds across the interactive's whole range (try both ends and the middle), in everyday life and against every later idea's one line. Words of time and size, and any zero in your model, are literally true as a specialist would put it: a simplified figure's "instant" or "none" usually means "much quicker" or "very little"; what falls without reaching zero is not gone.
+- Keep a note's or quote's qualifiers, in plain words if their name is jargon ("most" never becomes "all"; "the kind of fat that is solid at room temperature" for saturated fat), and use the narrower name when a word covers only part of a group.
+- State each rule in the general form later ideas need ("heat flows from hotter to colder", not "into the ice"); every sentence about the picture is true of a faithful model at every moment.
+- Never say a source lacks something; say what this lesson does not show.
+- Examples and made-up data are fair: no two features that are secretly the same split, nothing picked to exaggerate the effect.
+
+THE NUMBER RULE
+Every number in your explanation, practice and on the interactive has one of these kinds (its "kind" in numbers):
+- control: a setting Dan changes; one the interactive picks itself (the weight it starts with) is stated as its choice;
+- computed: worked out from the rule in whatAmILookingAt; a peak or threshold between slider steps is "near 85%", never "at 85%";
+- constant: a fixed real-world value: with "source": n when a source above states it, otherwise a textbook-standard value you are certain of, presented as one, labelled with nothing its quote lacks; whatAmILookingAt says what it physically is. If rounding it makes a real, documented case come out in a way no source says, pick a value inside the stated range that keeps it true, and say so;
+- assumed: a value chosen for the example and worded as chosen ("say a £1,000 pot", "drawn 10 times bigger"). A sketched curve's shape is assumed too: listed in numbers, faithful to every shape fact in RESEARCH, called a sketch in whatAmILookingAt;
+- date: a historical date or documented fact, with "source": n when a source above states it.
+No other number appears. Write each number as its readout shows it, in metric units ("tonnes", not "tons"), with no false precision. When your model's result and a cited real value differ, say why in one clause and use the real value in explain and practice.
+
+HOW TO REPORT
+- One issue per problem: { "path", "problem", "severity", "now" }. "problem" says in one sentence what is wrong and why (at most 300 characters).
+- "fix": "now" is the whole new text of that one field, corrected with the smallest change. Keep its voice; change its length only as much as the correction needs, and make it read as easily as the sentence it replaces, a step he can follow with no new jargon; keep its [[terms]] and **bold**, and every [^n] unless the words it backs are gone; then move it to words its quote supports, so every source is still cited somewhere. One fix per field: every correction to a field goes in one "now".
+- "note": a problem you cannot fix by rewriting one of the fields below. It is recorded for review, not applied. Anything in a frozen part is a note.
+- Fields you may fix (i and j count from 0): predict.reveal, explain.text, analogy.text, analogy.breaks, practice.text, interactive.whatAmILookingAt, interactive.ignores, say.model, say.rubric[i], checks[i].q, checks[i].why, checks[i].options[j], checks[i].misconception[j], checks[i].items[j], contested.views[i].text.
+- Frozen: predict.q and predict.options (Dan may already have answered them); the interactive's brief, title, controls, outputs and numbers (it is built from them); every check's id, type, answer, target, control, output, tolerance, range and unit, and how many options or items it has, in their order (his answers and review cards are keyed to them); and sources. Fixing an option or item keeps the right one right, the wrong ones wrong, and items in their correct order.
+- The fixed lesson must still pass the writer's checks: explain.text at most 170 words, practice.text at most 160, every other field about as long as it was, no web addresses, no [^n] beyond the lesson's sources, and a right option that does not repeat four or more words in a row of the explanation, the reveal or the model answer.
+- Report only problems of truth, support, dates, numbers, safety and checks: no style edits, no rewording of what is already true. At most 12 issues, the most important first. A sound lesson gets { "issues": [] }.
+
+OUTPUT
+Reply with one JSON object only, no commentary, in this shape:
+{ "issues": [ { "path": "explain.text", "problem": "…", "severity": "fix", "now": "…" }, { "path": "predict.q", "problem": "…", "severity": "note" } ] }

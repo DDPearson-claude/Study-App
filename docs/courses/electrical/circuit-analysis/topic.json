@@ -1,0 +1,169 @@
+{
+  "title": "Circuit analysis",
+  "hook": "A charger and a battery share a DC bus feeding one load. If you turn the charger down a couple of volts, how could you work out beforehand whether the battery stops taking charge and starts feeding the load?",
+  "oneBreath": "Any network of sources and resistances, however tangled, can be solved with a system: label it, mark every assumed direction, count what you know against what you don't, and write it as a grid of loop currents or of node voltages for your matrix tools to solve. Then the theorems shrink it: seen from two terminals, any such network acts like one source behind one resistance, which tells you how far a supply sags under load, which load takes the most power, and how fast a coil or capacitor settles after a switch. With complex numbers the same methods work for AC, unequal three-phase loads included.",
+  "ideas": [
+    {
+      "id": "i1",
+      "title": "Kirchhoff, systematically",
+      "oneLine": "Solve any DC network by labelling it, marking every assumed current and polarity first, counting equations against unknowns, then checking power given equals power taken.",
+      "deps": [],
+      "kind": "skill"
+    },
+    {
+      "id": "i2",
+      "title": "Mesh analysis: loop currents as a matrix",
+      "oneLine": "Write a network's loop-current grid straight from the drawing, each loop's total resistance down the diagonal and its shared resistances off it, then solve it.",
+      "deps": [
+        "i1"
+      ],
+      "kind": "skill"
+    },
+    {
+      "id": "i3",
+      "title": "Nodal analysis: node voltages and conductance",
+      "oneLine": "Give each junction a voltage above one chosen reference junction, then write one current equation per junction using conductance, which is 1 ÷ R in siemens.",
+      "deps": [
+        "i1",
+        "i2"
+      ],
+      "kind": "skill"
+    },
+    {
+      "id": "i4",
+      "title": "Thevenin and Norton: any network seen from two terminals",
+      "oneLine": "Reduce a network of sources and resistors, seen from two terminals, to one source behind one resistance, by calculation or from two meter readings.",
+      "deps": [
+        "i1",
+        "i3"
+      ],
+      "kind": "quantity"
+    },
+    {
+      "id": "i5",
+      "title": "Superposition and maximum power",
+      "oneLine": "Add each source's effect alone for currents and voltages, never power, and find the load taking most power: one matching the source's internal resistance.",
+      "deps": [
+        "i1",
+        "i4"
+      ],
+      "kind": "quantity"
+    },
+    {
+      "id": "i6",
+      "title": "AC networks with complex numbers",
+      "oneLine": "Turn every part into a complex impedance at the supply frequency, and Kirchhoff, mesh, nodal and Thevenin then work for AC as they do for DC.",
+      "deps": [
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "kind": "skill"
+    },
+    {
+      "id": "i7",
+      "title": "Unbalanced three-phase loads",
+      "oneLine": "Solve unequal three-phase loads: with a neutral each phase stands alone; without one the star point floats and some loads see well over their normal voltage.",
+      "deps": [
+        "i3",
+        "i6"
+      ],
+      "kind": "mechanism"
+    },
+    {
+      "id": "i8",
+      "title": "Switching transients: the first instant and after",
+      "oneLine": "For a switched circuit with one capacitor or coil, find the starting value, the final value and the time constant from the resistance that part sees.",
+      "deps": [
+        "i4"
+      ],
+      "kind": "process"
+    }
+  ],
+  "calibration": [
+    {
+      "id": "c1",
+      "iid": "i1",
+      "q": "A network has 4 junctions where wires meet, and 6 wires, each carrying its own unknown current. How many junction equations can you write that each tell you something new?",
+      "options": [
+        "4",
+        "6",
+        "3"
+      ],
+      "answer": 2,
+      "why": "Each junction gives a current equation, but the last one always follows from the others, so 4 junctions give only 3 new equations, and the other 3 unknowns need loop equations. Writing all 4 looks thorough but adds nothing new."
+    },
+    {
+      "id": "c2",
+      "iid": "i3",
+      "q": "Two cables of the same size, one 30 m long and one 50 m long, run side by side from one switchboard to the same load. How do they share the current?",
+      "options": [
+        "Half each, since both have the same voltage across them",
+        "The shorter carries 62.5 percent and the longer 37.5 percent",
+        "The shorter carries nearly all of it and the longer almost none"
+      ],
+      "answer": 1,
+      "why": "Both see the same voltage, so each carries current in proportion to its conductance, one over its resistance: 1/30 to 1/50 is 5 to 3, so 62.5 and 37.5 percent. Same voltage does not mean same current, and the longer cable still carries a fair share."
+    }
+  ],
+  "query": "Circuit analysis",
+  "level": "some",
+  "mode": "read",
+  "intake": {
+    "questions": [
+      {
+        "id": "q1",
+        "q": "What do you want from this course?",
+        "options": [
+          "To understand circuit analysis and how to work with it",
+          "A quick refresher of the methods",
+          "Exam practice"
+        ],
+        "multi": false,
+        "other": false
+      },
+      {
+        "id": "q2",
+        "q": "Where will you use it?",
+        "options": [
+          "On the job and in everyday life",
+          "For further study",
+          "Just curiosity"
+        ],
+        "multi": false,
+        "other": false
+      },
+      {
+        "id": "q3",
+        "q": "How do you like to learn?",
+        "options": [
+          "Hands-on, with the why explained in full",
+          "Rules and worked examples only",
+          "Lots of practice questions"
+        ],
+        "multi": false,
+        "other": false
+      }
+    ],
+    "answers": {
+      "q1": {
+        "picked": [
+          "To understand circuit analysis and how to work with it"
+        ],
+        "other": null
+      },
+      "q2": {
+        "picked": [
+          "On the job and in everyday life"
+        ],
+        "other": null
+      },
+      "q3": {
+        "picked": [
+          "Hands-on, with the why explained in full"
+        ],
+        "other": null
+      }
+    }
+  }
+}

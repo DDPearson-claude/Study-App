@@ -1,0 +1,461 @@
+{
+ "iid": "i2",
+ "title": "Mesh analysis: loop currents as a matrix",
+ "predict": null,
+ "format": "steps",
+ "interactive": {
+  "brief": "The one thing you should see is a window's row of the grid filling in from the drawing, its total resistance on the diagonal and minus each shared rung off it, when you tap that window.",
+  "title": "Rings in a ladder",
+  "controls": [
+   {
+    "id": "step",
+    "label": "Screen",
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "value": 0,
+    "unit": ""
+   }
+  ],
+  "outputs": [],
+  "whatAmILookingAt": "A short lesson in thirteen small screens on one live picture, the ladder. A ladder of resistors is fed from both ends. On the left is a 24 V source and on the right a 12 V source, each drawn with its + end at the top. Along the top rail run a 1 Ω, a 2 Ω and a 4 Ω. Two 2 Ω rungs stand between the rails and split the ladder into three windows. The bottom rail is a plain wire. Inside each window is a ring of current drawn as a round arrow, labelled I₁, I₂ and I₃, all clockwise at the start. Each wire carries a small arrow and reading for its real current, which is the rings through it added with their directions. Beside the drawing, or under it on a phone, is the grid: three rows of three numbers, one column a ring, and a right side.\n\nTap a window and its resistors light up, and its row fills in from the drawing. The window's total resistance goes on the diagonal, because its own ring flows through every resistor round it. Minus each shared rung's resistance goes in the neighbour's column, because that rung also carries the neighbour's ring the other way. Windows that do not touch get 0. On the right goes each source's rise, met going round with the ring: + 24 for the left source, met − first, and − 12 for the right source, met + first. The finished grid is 3, −2, 0 = 24; −2, 6, −2 = 0; 0, −2, 6 = −12. Its determinant, 72, shows under it. Under the grid, the solved rings sit in a row of three readouts that wraps on a phone: 10 A, 3 A and −1 A. The rung between windows 1 and 2 carries 10 − 3 = 7 A, and the rung between windows 2 and 3 carries 3 − (−1) = 4 A, both downwards. A power ledger under the readouts shows the sources giving 240 + 12 = 252 W and the five resistors taking 100 + 98 + 18 + 32 + 4 = 252 W.\n\nTap a ring to turn it round. Its arrow reverses, the signs in its row and column off the diagonal flip, the sign of its right side flips, and its answer changes sign. Every wire's arrow and reading stay exactly as they were. A switch swaps the 12 V source for a 2 A current source, drawn as a circle with an arrow pointing down, so it pushes clockwise round window 3. Row 3 then becomes I₃ = 2 A, and the solver gives I₁ = 10.86 A and I₂ = 4.29 A.\n\nScreen 1, show. The words: \"A ladder is fed from both ends: 24 V on the left and 12 V on the right. Two rungs split it into three windows. Give each window its own ring of current, I₁, I₂ and I₃, all drawn clockwise. An outside wire carries one ring. A rung shared by two windows carries both rings, running opposite ways. So a rung's current is the difference of its two rings.\" Read: the same words. Still: the opening picture, rings drawn, no grid yet.\n\nScreen 2, do, a typed answer. Two windows sharing a 2 Ω rung are drawn, both rings clockwise. \"Two windows share a 2 Ω rung, and both rings run clockwise. Solving 6I₁ − 2I₂ = 12 and −2I₁ + 6I₂ = 4 gives I₁ = 2.5 A and I₂ = 1.5 A. What current flows in the shared rung?\" Answer: 1 A. Slips: 4 A, hint \"Clockwise rings run opposite ways through a shared rung. Take one from the other.\"; 2.5 A, hint \"That is ring 1 alone. Ring 2 runs through the rung too, the other way.\" Why: \"Ring 1 runs down the rung and ring 2 runs up it. 2.5 − 1.5 = 1 A, flowing down.\"\n\nScreen 3, show. Window 1 lights up and its ring is traced. The words: \"Rings save work. Each ring flows into a node and straight out again, so the current law holds by itself. Only the voltage law is left, one loop for each window. Walk window 1 with its ring. The 24 V source is a rise of 24 V. The 1 Ω drops 1 × I₁. The shared 2 Ω carries I₁ − I₂, so it drops 2 × (I₁ − I₂). Gather the terms and row 1 reads 3I₁ − 2I₂ = 24.\" Read: the same words. Still: window 1 lit, row 1 filled in.\n\nScreen 4, do, a typed answer. Window 2 lights up, with its row showing ? on the diagonal. \"Walk window 2 the same way. Its ring passes the 2 Ω rung on its left, the 2 Ω along its top and the 2 Ω rung on its right. What number multiplies I₂ in its row?\" Answer: 6 Ω. Slips: 2 Ω, hint \"That is the top 2 Ω alone. Ring 2 flows through both rungs too.\"; 4 Ω, hint \"Count the top 2 Ω as well. Ring 2 flows through all three.\" Why: \"Ring 2 flows through every resistor round its window, 2 + 2 + 2 = 6 Ω. The two rungs also carry the neighbours' rings, which gives −2I₁ and −2I₃.\"\n\nScreen 5, show. The words: \"So you can write each row straight from the drawing. Tap a window and its row fills in. The window's total resistance goes on the diagonal. Minus each resistance it shares with a neighbour goes in that neighbour's column.[^2] Windows that do not touch get 0. On the right goes each source's rise, met going round with the ring.\" Read: \"Each row comes straight from the drawing. Window 1 gives 3, −2, 0 = 24. Window 2 gives −2, 6, −2 = 0. Window 3 gives 0, −2, 6 = −12. The window's total sits on the diagonal and minus each shared resistance off it.\" Still: all three rows filled.\n\nScreen 6, do, a typed answer. Window 3 lights up, with its right side showing ?. \"Walk window 3 clockwise. Its ring goes down through the 12 V source, in at its + end. What goes on the right side of row 3?\" Answer: −12 V. Slips: 12 V, hint \"Going round with the ring you meet the + end first. That is a drop, so it counts as −12.\"; 24 V, hint \"Each row takes only the sources round its own window.\" Why: \"Going clockwise, the 12 V is met + first, a drop of 12 V. As a rise it is −12, so row 3 reads −2I₂ + 6I₃ = −12.\"\n\nScreen 7, show. The readouts and ledger appear. The words: \"Now solve the grid with your matrix tools. Its determinant is 72, not zero, so there is exactly one answer. The rings come out at 10 A, 3 A and −1 A. Ring 3's minus means it really flows anticlockwise.[^6] The rung between windows 1 and 2 carries 10 − 3 = 7 A. Check the power: the sources give 252 W, and the resistors take 252 W.\" Read: the same words. Still: the solved picture, the second rung's reading hidden.\n\nScreen 8, do, a typed answer. The rung between windows 2 and 3 shows ?. \"What current flows in the rung between windows 2 and 3?\" Answer: 4 A. Slips: 2 A, hint \"I₃ is −1 A, and taking away a minus adds: 3 − (−1).\"; 3 A, hint \"That is ring 2 alone. Ring 3 runs through this rung too.\" Why: \"Ring 2 runs down this rung and ring 3 runs up it. 3 − (−1) = 4 A, flowing down.\"\n\nScreen 9, show. The words: \"Must the rings run clockwise? Tap ring 3 to turn it round. It now runs down the shared rung alongside ring 2, so that rung's entries turn to +2. The 12 V source becomes a rise, so the right side turns to +12. Solve again and ring 3 reads +1 A. No wire's current changes, because each is still the rings added. The direction is your choice.\" Read: \"With ring 3 turned anticlockwise, its shared entries become +2 and its right side +12. Ring 3 reads +1 A, and every wire carries what it did before.\" Still: ring 3 turned.\n\nScreen 10, do, choices. \"You turn ring 2 to run anticlockwise and solve again. Which is true?\" Choices: \"Ring 2 reads −3 A, and every wire's current is unchanged\" (right); \"The answers are now wrong, because rings must run clockwise\"; \"Ring 2 still reads 3 A, and the top 2 Ω's current reverses\". Hint for the second: \"Any direction works. The grid's signs change to match, and the wires come out the same.\" Hint for the third: \"A turned ring reads with its sign flipped. The wires themselves do not change.\" Why: \"Ring 2 now reads −3 A, and −3 A anticlockwise is the same flow as 3 A clockwise. Each wire is still the rings added, so none changes.\"\n\nScreen 11, show. The switch is free. The words: \"Flip the switch to swap the 12 V source for a 2 A current source. A current source holds its current fixed, whatever voltage that takes. Only ring 3 passes through that branch, so I₃ = 2 A. The source's voltage is unknown, so window 3's loop would add an unknown. Use I₃ = 2 A as row 3 instead. Two unknowns are left, and the solver gives I₁ = 10.86 A and I₂ = 4.29 A.\" Read: \"With a 2 A current source in place of the 12 V source, row 3 becomes I₃ = 2 A. Two unknowns are left, and the solver gives I₁ = 10.86 A and I₂ = 4.29 A.\" Still: the switch on.\n\nScreen 12, do, a typed answer, mixed. The current source is in, and row 2's right side shows ?. \"With I₃ = 2 A known, row 2, −2I₁ + 6I₂ − 2I₃ = 0, has a plain number on its left. Move it across. What is the right side now?\" Answer: 4 V. Slips: −4 V, hint \"−2 × 2 is −4 on the left. Moved across, it becomes +4.\"; 0 V, hint \"I₃ is known now, so −2I₃ is the number −4. Move it across.\" Why: \"−2 × 2 = −4 on the left. Moved to the right it is +4, so row 2 reads −2I₁ + 6I₂ = 4.\"\n\nScreen 13, do, a typed answer, mixed. A new circuit of two windows is drawn. \"Two windows share a 4 Ω rung. Window 1 has a 24 V source on its left and a 2 Ω along its top. Window 2 has a 4 Ω along its top and a 12 V source on its right. Both sources have + at the top. Ring 1 runs clockwise and ring 2 anticlockwise. What current flows in the shared rung?\" Answer: 3.75 A. Slips: 5.25 A, hint \"Both rings run down the rung, so add them: 4.5 + (−0.75).\"; 4.5 A, hint \"That is ring 1 alone. Ring 2 runs through the rung too.\" Why: \"Both rings run down the rung, so its entries are +4. The grid is 6I₁ + 4I₂ = 24 and 4I₁ + 8I₂ = 12. Solving gives I₁ = 4.5 A and I₂ = −0.75 A. The rung carries 4.5 + (−0.75) = 3.75 A, flowing down.\"\n\nSome screens show an idea and the rest ask you to try it. The closing line points to nodal analysis, which gives each junction a voltage instead of each window a ring.",
+  "ignores": "The rings are bookkeeping. On an outside wire a ring is the real current, but on a shared rung the two rings are not two flows passing each other: only their sum, the wire's current, is real and could be measured. The sources are drawn as fixed voltages with no resistance inside them, and the wires with none at all. Real supplies sag under load, as the charger and battery did. The current source is ideal: a real one holds its current only over a limited range of voltage. The grid-writing rule needs a drawing that lies flat with no wires crossing. Every figure is an example value.",
+  "numbers": [
+   {
+    "label": "Number of screens",
+    "value": 13,
+    "kind": "assumed"
+   },
+   {
+    "label": "Left source voltage, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Right source voltage, in volts",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Top resistor in window 1, in ohms",
+    "value": 1,
+    "kind": "assumed"
+   },
+   {
+    "label": "Top resistor in window 2, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Top resistor in window 3, in ohms",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Each rung's resistance, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Window 1 total, diagonal, in ohms",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Window 2 total, diagonal, in ohms",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Window 3 total, diagonal, in ohms",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Shared entries off the diagonal, in ohms",
+    "value": -2,
+    "kind": "computed"
+   },
+   {
+    "label": "Row 3 right side, in volts",
+    "value": -12,
+    "kind": "computed"
+   },
+   {
+    "label": "Grid determinant",
+    "value": 72,
+    "kind": "computed"
+   },
+   {
+    "label": "Ring 1 current, in amps",
+    "value": 10,
+    "kind": "computed"
+   },
+   {
+    "label": "Ring 2 current, in amps",
+    "value": 3,
+    "kind": "computed"
+   },
+   {
+    "label": "Ring 3 current, clockwise, in amps",
+    "value": -1,
+    "kind": "computed"
+   },
+   {
+    "label": "Current in the rung between windows 1 and 2, in amps",
+    "value": 7,
+    "kind": "computed"
+   },
+   {
+    "label": "Current in the rung between windows 2 and 3, in amps",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Power given by the 24 V source, in watts",
+    "value": 240,
+    "kind": "computed"
+   },
+   {
+    "label": "Power given by the 12 V source, in watts",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Total power given and taken, in watts",
+    "value": 252,
+    "kind": "computed"
+   },
+   {
+    "label": "Power taken by the 1 Ω, in watts",
+    "value": 100,
+    "kind": "computed"
+   },
+   {
+    "label": "Power taken by the first rung, in watts",
+    "value": 98,
+    "kind": "computed"
+   },
+   {
+    "label": "Power taken by the top 2 Ω, in watts",
+    "value": 18,
+    "kind": "computed"
+   },
+   {
+    "label": "Power taken by the second rung, in watts",
+    "value": 32,
+    "kind": "computed"
+   },
+   {
+    "label": "Power taken by the 4 Ω, in watts",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Ring 3 current, turned anticlockwise, in amps",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Shared entries with ring 3 turned, in ohms",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Row 3 right side with ring 3 turned, in volts",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Ring 2 current, turned anticlockwise, in amps",
+    "value": -3,
+    "kind": "computed"
+   },
+   {
+    "label": "Current source value, in amps",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Ring 1 with the current source, in amps",
+    "value": 10.86,
+    "kind": "computed"
+   },
+   {
+    "label": "Ring 2 with the current source, in amps",
+    "value": 4.29,
+    "kind": "computed"
+   },
+   {
+    "label": "Row 2 right side with the current source, in volts",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Row 2 slip, sign not changed, in volts",
+    "value": -4,
+    "kind": "computed"
+   },
+   {
+    "label": "Row 2 slip, term left out, in volts",
+    "value": 0,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall grid right sides, in volts",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Recall grid diagonal, in ohms",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Recall shared rung, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Recall ring 1, in amps",
+    "value": 2.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall ring 2, in amps",
+    "value": 1.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall rung current, in amps",
+    "value": 1,
+    "kind": "computed"
+   },
+   {
+    "label": "Recall slip, rings added, in amps",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Window 2 slip, top resistor only, in ohms",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Window 2 slip, rungs only, in ohms",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Row 3 slip, sign missed, in volts",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Row 3 slip, other window's source, in volts",
+    "value": 24,
+    "kind": "computed"
+   },
+   {
+    "label": "Second rung slip, minus dropped, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus charger ring, in amps",
+    "value": 15.1,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus load ring, in amps",
+    "value": 10.2,
+    "kind": "computed"
+   },
+   {
+    "label": "Bus battery current, the difference, in amps",
+    "value": 4.9,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-window puzzle, left source, in volts",
+    "value": 24,
+    "kind": "assumed"
+   },
+   {
+    "label": "Two-window puzzle, top resistor in window 1, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Two-window puzzle, shared rung, in ohms",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Two-window puzzle, top resistor in window 2, in ohms",
+    "value": 4,
+    "kind": "assumed"
+   },
+   {
+    "label": "Two-window puzzle, right source, in volts",
+    "value": 12,
+    "kind": "assumed"
+   },
+   {
+    "label": "Two-window puzzle, window 1 total, in ohms",
+    "value": 6,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-window puzzle, window 2 total, in ohms",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-window puzzle, ring 1, in amps",
+    "value": 4.5,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-window puzzle, ring 2 anticlockwise, in amps",
+    "value": -0.75,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-window puzzle, rung current, in amps",
+    "value": 3.75,
+    "kind": "computed"
+   },
+   {
+    "label": "Two-window slip, rings subtracted, in amps",
+    "value": 5.25,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice left source, in volts",
+    "value": 20,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice top resistor in window 1, in ohms",
+    "value": 2,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice shared rung, in ohms",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice top resistor in window 2, in ohms",
+    "value": 3,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice right source, in volts",
+    "value": 6,
+    "kind": "assumed"
+   },
+   {
+    "label": "Practice window 1 total, in ohms",
+    "value": 8,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice window 2 total, in ohms",
+    "value": 9,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice determinant",
+    "value": 36,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice determinant first product",
+    "value": 72,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice ring 1, in amps",
+    "value": 4,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice ring 2, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice rung current, in amps",
+    "value": 2,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice power given by the 20 V source, in watts",
+    "value": 80,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice power taken by the 6 V source, in watts",
+    "value": 12,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice power taken by the 2 Ω, in watts",
+    "value": 32,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice power taken by the 6 Ω rung, in watts",
+    "value": 24,
+    "kind": "computed"
+   },
+   {
+    "label": "Practice power taken by the 3 Ω, in watts",
+    "value": 12,
+    "kind": "computed"
+   }
+  ]
+ },
+ "explain": {
+  "text": "Mesh analysis gives each window of a flat drawing its own ring of current, then writes one voltage equation per window. You can write those equations straight from the drawing as a grid, and your matrix tools solve it. It is a general step-by-step recipe for solving a circuit.[^8] It usually needs fewer unknowns and fewer equations than giving every branch its own current.[^1]\n\nPicture a ring of current flowing round each window. A window of a flat drawing, a loop with nothing inside it, is a [[mesh]], and its ring is its [[mesh current]]. An outside wire carries one ring. A rung shared by two windows carries both rings, so its real current is the two added with their directions. Two clockwise rings run opposite ways through a shared rung, so its current is their difference. Each ring flows into every node it meets and straight out again. So the current law holds by itself, and only the voltage law is left, one equation per window. Walk a window with its ring. Its own ring flows through every resistor round it, so the window's total resistance multiplies its ring. A shared resistor also carries the neighbour's ring the other way, so that resistance multiplies the neighbour's ring with a minus. With every ring clockwise and only voltage sources, each row is then the window's total on the diagonal and minus each shared resistance off it.[^2] Windows that do not touch get 0. On the right goes each source's rise, met going round with the ring. A source met at its − end first counts plus, and one met at its + end first counts minus.\n\nTake a ladder fed from both ends, 24 V on the left and 12 V on the right, both with + at the top. Along its top run 1 Ω, 2 Ω and 4 Ω, and two 2 Ω rungs split it into three windows. These are example values. The grid reads 3I₁ − 2I₂ = 24, −2I₁ + 6I₂ − 2I₃ = 0 and −2I₂ + 6I₃ = −12. Its determinant is 72, not zero, so there is exactly one answer. The rings come out at 10 A, 3 A and −1 A. The rungs carry 10 − 3 = 7 A and 3 − (−1) = 4 A. The sources give 240 + 12 = 252 W, and the resistors take 100 + 98 + 18 + 32 + 4 = 252 W, so the working balances. Remember the charger and battery on the DC bus? It has two windows, so two rings. They come out at 15.10 A and 10.20 A, and the battery, on the rung they share, carries the difference, 4.90 A.\n\nA ring's direction is a choice, not a rule. Turn ring 3 round and it reads +1 A instead of −1 A. Its shared entries turn to +2 and its right side to +12. Every wire's current comes out the same, because each wire is still the rings added. A minus ring simply flows the other way.[^6] Clockwise everywhere is only the habit that makes every shared entry minus. One more case. A [[current source]] holds its current fixed, whatever voltage that takes. In a branch that only one ring passes through, it fixes that ring, so its row becomes the ring's value and one unknown goes.\n\n**Give each window a ring, write each row as the window's total resistance on the diagonal and minus each shared resistance off it,[^2] put the sources' rises on the right, then solve and add the rings to get every wire's current.**"
+ },
+ "analogy": {
+  "text": "An earth leakage device threads the line and the neutral through one ring core. The core feels only the difference of the two currents, because they pass through it in opposite directions. A shared rung is like that core. Two clockwise rings pass through it opposite ways, and the rung carries only their difference.",
+  "breaks": "In the leakage device the line and the neutral are two real conductors, each carrying its own current. A rung is one wire with one real current. The two rings through it are bookkeeping, not two flows."
+ },
+ "practice": {
+  "text": "**Safety first:** this is paper work. Work out a battery system's currents before you touch it, and measure only with meters and leads rated for it.\n\n- Check the drawing can be laid flat with no wires crossing.\n- Give each window a ring, all clockwise.\n- For each window, write its total resistance on the diagonal.\n- Off the diagonal, write minus each resistance the window shares with a neighbour, and 0 where windows do not touch.\n- On the right, write each source's rise going round with the ring: plus if you meet its − end first, minus if you meet its + end first.\n- A current source in a branch only one ring passes through fixes that ring. Write its value as that row.\n- Check the grid mirrors across its diagonal, then solve it with your matrix tools.\n- Get each wire's current by adding the rings through it with their directions.\n- Check that the power given equals the power taken.\n\n**Rule of thumb:** a rung between two clockwise rings carries their difference.\n\n**Rule of thumb:** if the grid does not mirror across its diagonal, a shared resistance has gone in wrong.\n\n**Worked example:** say a 20 V source with + at the top feeds a 2 Ω, then a 6 Ω rung, then a 3 Ω and a 6 V source with + at the top. These are example values. Window 1 totals 2 + 6 = 8 Ω and window 2 totals 6 + 3 = 9 Ω. They share 6 Ω. Clockwise, the 6 V source is met + first, so its right side is −6. The grid is 8I₁ − 6I₂ = 20 and −6I₁ + 9I₂ = −6. Its determinant is 72 − 36 = 36. Solving gives I₁ = 4 A and I₂ = 2 A, so the rung carries 4 − 2 = 2 A. Ring 2 runs into the 6 V source's + end, so that source takes power, like a battery on charge. Check: the 20 V source gives 20 × 4 = 80 W. The 6 V source takes 12 W, and the resistors take 32, 24 and 12 W. 12 + 32 + 24 + 12 = 80 W.\n\n**Common mistakes**\n- Taking one ring as a rung's current. A shared rung carries both rings.\n- Leaving out a shared resistor from a window's total. Its own ring flows through it too.\n- Writing a shared resistance as plus when both rings are clockwise. It goes in as minus.\n- Counting a source met at its + end as a rise. Going round with the ring, it is a drop.\n- Thinking the rings must run clockwise. Any direction works if the signs follow it.\n- Writing a loop equation round a current source. Its voltage is unknown, so use the ring's value instead."
+ },
+ "say": null,
+ "checks": [],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Mesh Current Method (Loop Current Method) | DC Network Analysis | Electronics Textbook",
+   "url": "https://www.allaboutcircuits.com/textbook/direct-current/%20/chpt-10/mesh-current-method",
+   "quote": "it is usually able to solve a circuit with fewer unknown variables and fewer simultaneous equations."
+  },
+  {
+   "n": 2,
+   "title": "Fundamentals of Electric Circuits, sixth edition - Celka",
+   "url": "https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf",
+   "quote": "each of the diagonal terms is the sum of the resistances in the related mesh, while each of the off-diagonal terms is the negative of the resistance common to meshes 1 and 2."
+  },
+  {
+   "n": 6,
+   "title": "Branch Current Method Analysis | DC Network Analysis | Electronics Textbook",
+   "url": "http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/branch-current-method",
+   "quote": "A negative current and resistance simply mean the current flows opposite to the direction of our initial guess."
+  },
+  {
+   "n": 8,
+   "title": "Circuit analysis overview (article) | Khan Academy",
+   "url": "https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-dc-circuit-analysis/a/ee-circuit-analysis-overview",
+   "quote": "These are general-purpose step-by-step recipes to solve a circuit."
+  }
+ ],
+ "confidence": "settled",
+ "contested": null
+}

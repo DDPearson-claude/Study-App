@@ -1,0 +1,800 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T13:51:45.391Z",
+ "startedAt": "2026-12-06T13:51:45.391Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i4",
+  "title": "Thevenin and Norton: any network seen from two terminals",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is each load setting's dot landing on the same straight line, whether the box holds lesson 1's bus or one source behind 0.05 Ω, when you turn the load dial.",
+   "title": "The box and its line",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 14,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "Fifteen small screens share one live picture, the box and its line. A sealed box stands with two terminals on its right side. A load dial sits across the terminals, with a voltmeter across them and an ammeter in one lead. The dial is a stepper with eight settings, in order: open, 10 Ω, 5 Ω, 2.5 Ω, 1.25 Ω, 0.5 Ω, 0.1 Ω and short. Under the box is a graph, with terminal volts up the side and amps along the bottom. Each dial setting drops a dot at the volts and amps it gives. Earlier dots stay. Only the current dot carries a label, above and right of it, because the first five dots fall within 20 A of the volts axis. A faint straight line joins the open-circuit voltage on the volts axis to the short-circuit current on the amps axis. Under the graph sit three readouts: dial setting, terminal volts and amps. At 360 px they wrap onto two lines, so no word splits.\n\nA lid switch opens the box to show what is inside. An inside switch has three named options: Network, Thevenin and Norton. Network is lesson 1's bus. The charger is 27 V behind 0.1 Ω, the battery is 25 V behind 0.1 Ω, and both feed the bus, which is the upper terminal. The return bar is the lower terminal. Thevenin is one 26 V source behind 0.05 Ω. Norton is one 520 A current source with 0.05 Ω across it. Switching the inside never moves a dot or the line. The equation line under the graph changes with it, to show why. Network shows \"10 × (27 − V) + 10 × (25 − V) = I\". Thevenin shows \"V = 26 − 0.05 × I\". Norton shows \"I = 520 − V ÷ 0.05\". Each ends on a second line in \"V = 26 − 0.05 × I\".\n\nThe rule: with any of the three inside, the terminal voltage is V = 26 − 0.05 × I. For the bus it comes from writing in equals out at the bus node, as in lesson 3: 10 × (27 − V) + 10 × (25 − V) = I. Each setting's current is where the load's own V = R × I meets that line, so I = 26 ÷ (R + 0.05). So open gives 0 A at 26 V, 2.5 Ω gives 10.20 A at 25.49 V, 1.25 Ω gives 20.00 A at 25.00 V, and short gives 520 A at 0 V. The axes run from 0 to 28 V and 0 to 540 A. Under the readouts, the setting's working shows on two lines, such as \"26 ÷ (2.5 + 0.05) = 10.20 A\" and \"26 − 0.05 × 10.20 = 25.49 V\". The box holds a battery, so the line from the 0.1 Ω dot to the short is dashed red. The short dot is hollow and labelled \"worked out, never tested\".\n\nA mode switch has two named options, Dial and By test. In By test the box holds an industrial DC supply, and the dial gives way to two buttons, \"Read open\" and \"Read on 10 Ω\". Each drops one dot: 0 A at 200 V, then 13.3 A at 133 V. Once both are down, a line joins them. Only once the resistance puzzle is answered does it run on to the amps axis at 39.7 A. The working shows on three lines: \"133 ÷ 10 = 13.3 A\", \"200 − 133 = 67 V\" and \"67 ÷ 13.3 = 5.04 Ω\". The axes run from 0 to 210 V and 0 to 42 A. This supply holds no battery, so its line's end is solid ink, labelled \"39.7 A, worked out\".\n\nA third card, Stiffness, draws two lines on one graph. Up the side is terminal voltage as a percentage of the open-circuit voltage, from 0 to 100 %. Along the bottom is current, from 0 to 20 A. One line is a battery, 12.6 V behind 0.05 Ω. The other is the industrial supply, 200 V behind 5.04 Ω. A marker at 10 A reads 96.0 % on the battery's line, which is 12.1 V, and 74.8 % on the supply's, which is 149.6 V. A note at each line's right end gives its short end, off the graph: 252 A for the battery, worked out, and 39.7 A for the supply.\n\nScreen 1, show. The words: \"Close a network in a box, with two terminals outside. Put a load dial across them, from open to short. Each setting gives one terminal voltage and one current. Plot each as a dot, volts up and amps along. The dots fall on a straight line. It starts at the voltage with nothing connected, where no current flows. It ends at the current with the terminals shorted, where the voltage is zero. That line is everything the terminals can tell you.\" Read: the same words. Still: Network inside, lid shut, dots for open, 10 Ω, 5 Ω and 2.5 Ω, the line drawn faint.\n\nScreen 2, do, a typed answer. \"A 12.6 V battery block has 6.95 mΩ of internal resistance. A dead short across its terminals would meet only that resistance. What current would flow?\" Answer: 1813 A. Slips: 1.813 A, hint \"6.95 mΩ is 0.00695 Ω, not 6.95 Ω.\"; 87.57 A, hint \"Current is volts divided by resistance, not times.\" Why: \"12.6 ÷ 0.00695 = 1813 A. That is the far end of the battery's line, worked out on paper. You work it out rather than short a battery to read it.\" Read: the question. Still: false.\n\nScreen 3, show. The words: \"Inside is lesson 1's bus: the charger at 27 V and the battery at 25 V, each behind 0.1 Ω. Draw a current I out of the terminals. Write in equals out at the bus. Each 0.1 Ω passes 10 A for every volt across it. 10 × (27 − V) + 10 × (25 − V) = I. So V = 26 − 0.05 × I. Every resistance inside is fixed, so each extra amp costs the same 0.05 V. That is why the dots lie on a straight line.\" Read: the same words. Still: Network inside, lid open, the equation under the graph, dots for open to 2.5 Ω on the line.\n\nScreen 4, do, a typed answer. Network inside, lid shut, the 1.25 Ω dot hidden. \"The dial goes from 2.5 Ω down to 1.25 Ω. The box still gives V = 26 − 0.05 × I. What current flows now?\" Answer: 20 A. Slips: 10.2 A, hint \"That is the current at 2.5 Ω. The box's voltage barely moves, so halving the load nearly doubles the current.\"; 20.8 A, hint \"26 ÷ 1.25 leaves out the box's own 0.05 Ω. The terminals sag a little as the current grows.\" Why: \"The load needs V = 1.25 × I, and the box gives V = 26 − 0.05 × I. They agree where 26 = 1.3 × I, so I = 20 A. The terminals then read 25 V. The load set the current. The box's voltage sagged.\" Read: the question. Still: the dial at 1.25 Ω, its dot shown as ?.\n\nScreen 5, show. The words: \"Now the box holds one 26 V source behind 0.05 Ω. Its terminals give V = 26 − 0.05 × I too. So every dot lands on the same line, and the line does not move. From the terminals alone, you could not tell the two boxes apart. Any network of fixed sources and fixed resistances acts at two terminals like one voltage source behind one resistance.[^1] The source is the voltage with nothing connected. The resistance is how many volts the line drops for each amp.\" Read: the same words. Still: Thevenin inside, lid open, all eight dots on the unmoved line.\n\nScreen 6, do, choices. The bus and its equivalent side by side, both open. \"Lesson 1's bus and one 26 V source behind 0.05 Ω give the same line. What does the equivalent get right?\" Choices: \"The volts and amps at the terminals, for any load\" (right); \"The currents in the charger and the battery\"; \"The heat inside the box\". Hint for the second: \"With the terminals open, the real charger still pushes 10 A into the battery. The equivalent carries none.\" Hint for the third: \"Heat goes with the currents inside, and those differ.\" Why: \"The match is at the terminals only. Open, the equivalent carries no current. Inside the real box, the charger still sends (27 − 25) ÷ 0.2 = 10 A into the battery.\" Read: the question. Still: false.\n\nScreen 7, show. The words: \"You can find both numbers on paper. With the load off, two equal 0.1 Ω put the terminals halfway between 27 V and 25 V, at 26 V. Shorted, the charger gives 270 A and the battery 250 A. That makes 520 A. The resistance is the open-circuit voltage divided by the short-circuit current.[^2] 26 ÷ 520 = 0.05 Ω. Or make each source a plain wire, keep its 0.1 Ω, and find the resistance between the terminals. Two 0.1 Ω in parallel give 0.05 Ω.\" Read: the same words. Still: Network inside, lid open, the dial at open reading 26 V, and the line's short end marked 520 A, dashed red, \"worked out, never tested\".\n\nScreen 8, do, a typed answer. A box is drawn open: a 24 V source behind 2 Ω, with 6 Ω across the terminals. \"Inside a box, a 24 V source sits behind 2 Ω. A 6 Ω resistor joins the two terminals. What resistance sits behind the equivalent's source?\" Answer: 1.5 Ω. Slips: 8 Ω, hint \"Replace the 24 V with a wire. Then the 2 Ω and the 6 Ω both join the terminals, side by side.\"; 2 Ω, hint \"The 6 Ω across the terminals counts too. It sits in parallel with the 2 Ω.\" Why: \"With the source a plain wire, 2 Ω and 6 Ω are in parallel: 2 × 6 ÷ 8 = 1.5 Ω. Open, the terminals read 24 × 6 ÷ 8 = 18 V. So the box acts as 18 V behind 1.5 Ω.\" Read: the question. Still: false.\n\nScreen 9, show. The words: \"The same line can come from its other end. Put a current source of the short-circuit current inside, with the same resistance across it. That is one current source in parallel with one resistor. Shorted, all 520 A comes out. Open, all 520 A flows through the 0.05 Ω. That makes 520 × 0.05 = 26 V. Every dot in between lands on the same line again. To swap between the two forms, use I = V ÷ R.\" Read: the same words. Still: Norton inside, lid open, all eight dots on the unmoved line.\n\nScreen 10, do, a typed answer. The box from screen 8, drawn open. \"The box with 24 V behind 2 Ω and 6 Ω across it acts as 18 V behind 1.5 Ω. What current source does its Norton equivalent hold?\" Answer: 12 A. Slips: 27 A, hint \"Current is volts divided by ohms: 18 ÷ 1.5.\"; 9 A, hint \"Use the equivalent's 1.5 Ω, not the 2 Ω inside.\" Why: \"18 ÷ 1.5 = 12 A. Check it with a short on paper. The short bypasses the 6 Ω, so 24 ÷ 2 = 12 A flows. The same 12 A comes out either way.\" Read: the question. Still: false.\n\nScreen 11, show. The words: \"On real equipment, two readings fix the line. Read the voltage with nothing connected. Then connect a known resistance and read again. The current is that loaded reading divided by the resistance. The volts lost inside are the first reading minus the second. Lost volts divided by current is the internal resistance. Two dots fix a straight line, so no dead short is needed. Do not try one on a battery. Work its short end out instead, as with the battery block\" Read: the same words. Still: By test, both dots down, a line joining them, its short end not shown.\n\nScreen 12, do, a typed answer. \"An industrial DC supply reads 200 V open. On a 10 Ω load it reads 133 V.[^3] What is its internal resistance?\" Answer: 5.04 Ω. Slips: 10 Ω, hint \"That is the load. Divide the 67 V lost inside by the current.\"; 15.04 Ω, hint \"200 ÷ 13.3 is the whole circuit, load included. Take away the 10 Ω.\" Why: \"The current is 133 ÷ 10 = 13.3 A. The supply lost 200 − 133 = 67 V. 67 ÷ 13.3 = 5.04 Ω. So it acts as 200 V behind 5.04 Ω. Its line ends at 39.7 A.\" Read: the question. Still: By test with both dots down, a line joining them, and the working and short end hidden. Once answered, the line runs on to 39.7 A.\n\nScreen 13, show. The words: \"A real battery acts roughly like an ideal battery in series with a resistor. Say one is 12.6 V behind 0.05 Ω. At 10 A it loses 0.5 V. The 200 V supply loses 50.4 V at the same current. A stiff supply has a low internal resistance. It holds its voltage as the load changes. The battery's line is nearly flat. The supply's droops. Either way, the load picks the point on the line. The voltage sags as the current grows.\" Read: the same words. Still: the Stiffness card, with the marker at 10 A reading 96.0 % and 74.8 %.\n\nScreen 14, do, a typed answer, mixed. \"A charger holds 14.4 V at its own terminals. The cables to the battery bank total 10 mΩ, there and back. At 50 A, what voltage reaches the battery?\" Answer: 13.9 V. Slips: 14.4 V, hint \"Seen from the battery, the cable is part of the source's resistance. It drops 50 × 0.01 V.\"; 9.4 V, hint \"10 mΩ is 0.01 Ω, so the drop is 0.5 V, not 5 V.\" Why: \"Seen from the battery, the charger and cables act as 14.4 V behind 0.01 Ω. The drop is 50 × 0.01 = 0.5 V. So 14.4 − 0.5 = 13.9 V reaches the battery.\" Read: the question. Still: false.\n\nScreen 15, do, a typed answer, mixed. \"Lesson 1's bus: the charger behind 0.1 Ω, the battery 25 V behind 0.1 Ω, and the 2.5 Ω load. Seen from the battery, the charger and load act as one source behind one resistance. At what charger voltage does the battery stop taking charge?\" Answer: 26 V. Slips: 25 V, hint \"The load pulls the rest of the bus below the charger's voltage. The charger must sit above 25 V.\"; 24.04 V, hint \"That divides the wrong way. The open-circuit voltage is less than the charger's. So the charger must be higher.\" Why: \"With the battery taken off, the rest of the bus reads the charger's voltage × 2.5 ÷ 2.6. The battery takes no current when that equals its 25 V. So the charger is 25 × 2.6 ÷ 2.5 = 26 V. Check it. The bus sits at 25 V. All the charger's 10 A goes to the load. Below 26 V, the battery starts feeding the load.\" Read: the question. Still: false.\n\nThe closing line points to superposition and maximum power: this line, with the load as a dot sliding along it.",
+   "ignores": "The dial's settings are fixed resistances, and each dot appears at once. A real load bank warms and drifts. The sources are ideal voltages behind fixed resistances. A real battery's voltage falls as it discharges, and its internal resistance changes with temperature, age and state of charge. So its line is straight only over a short test. The short-circuit end is a calculation. A real short would also meet cable and connection resistance. It could damage the battery or start a fire. The equivalent copies the terminals only, not the currents or heat inside. The straight line needs parts whose resistance stays fixed. A diode, a lamp filament or a supply's current limit bends it. Every figure except the supply's 200 V and 133 V readings on its 10 Ω load is an example value or worked out from one.",
+   "numbers": [
+    {
+     "label": "Number of screens",
+     "value": 15,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger voltage, in volts",
+     "value": 27,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery voltage, in volts",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger and battery internal resistance, in ohms",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger and battery branch conductance, in siemens",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Load resistance on the bus, in ohms",
+     "value": 2.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bus open-circuit voltage, in volts",
+     "value": 26,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus equivalent resistance, in ohms",
+     "value": 0.05,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus short-circuit current, in amps",
+     "value": 520,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger short-circuit current, in amps",
+     "value": 270,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery short-circuit current, in amps",
+     "value": 250,
+     "kind": "computed"
+    },
+    {
+     "label": "Dial setting 10 ohms, in ohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Dial setting 5 ohms, in ohms",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Dial setting 1.25 ohms, in ohms",
+     "value": 1.25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Dial setting 0.5 ohms, in ohms",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Dial setting 0.1 ohms, in ohms",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Current on 10 ohms, in amps",
+     "value": 2.59,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage on 10 ohms, in volts",
+     "value": 25.87,
+     "kind": "computed"
+    },
+    {
+     "label": "Current on 5 ohms, in amps",
+     "value": 5.15,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage on 5 ohms, in volts",
+     "value": 25.74,
+     "kind": "computed"
+    },
+    {
+     "label": "Current on 2.5 ohms, in amps",
+     "value": 10.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage on 2.5 ohms, in volts",
+     "value": 25.49,
+     "kind": "computed"
+    },
+    {
+     "label": "Current on 1.25 ohms, in amps",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage on 1.25 ohms, in volts",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Current on 0.5 ohms, in amps",
+     "value": 47.27,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage on 0.5 ohms, in volts",
+     "value": 23.64,
+     "kind": "computed"
+    },
+    {
+     "label": "Current on 0.1 ohms, in amps",
+     "value": 173.33,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage on 0.1 ohms, in volts",
+     "value": 17.33,
+     "kind": "computed"
+    },
+    {
+     "label": "Load plus equivalent resistance at 1.25 ohms, in ohms",
+     "value": 1.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus graph volts axis top, in volts",
+     "value": 28,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bus graph amps axis end, in amps",
+     "value": 540,
+     "kind": "assumed"
+    },
+    {
+     "label": "Slip, 1.25 ohms without the box's resistance, in amps",
+     "value": 20.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Circulating current with the bus open, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger and battery resistances in series, in ohms",
+     "value": 0.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall battery voltage, in volts",
+     "value": 12.6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall battery internal resistance, in milliohms",
+     "value": 6.95,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall short-circuit current, in amps",
+     "value": 1813,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall slip, milliohms read as ohms, in amps",
+     "value": 1.813,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall slip, volts times resistance",
+     "value": 87.57,
+     "kind": "computed"
+    },
+    {
+     "label": "Divider source, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Divider series resistor, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Divider resistor across the terminals, in ohms",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Divider series and across resistors added, in ohms",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Divider equivalent resistance, in ohms",
+     "value": 1.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Divider open-circuit voltage, in volts",
+     "value": 18,
+     "kind": "computed"
+    },
+    {
+     "label": "Divider Norton current, in amps",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Divider Norton slip, volts times ohms, in amps",
+     "value": 27,
+     "kind": "computed"
+    },
+    {
+     "label": "Divider Norton slip, 2 ohms used, in amps",
+     "value": 9,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply open-circuit voltage, in volts",
+     "value": 200,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Supply voltage on the test load, in volts",
+     "value": 133,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Supply test load, in ohms",
+     "value": 10,
+     "kind": "constant",
+     "source": 3
+    },
+    {
+     "label": "Supply test current, in amps",
+     "value": 13.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply volts lost inside, in volts",
+     "value": 67,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply internal resistance, in ohms",
+     "value": 5.04,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply short-circuit current, in amps",
+     "value": 39.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply slip, whole circuit resistance, in ohms",
+     "value": 15.04,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply graph volts axis top, in volts",
+     "value": 210,
+     "kind": "assumed"
+    },
+    {
+     "label": "Supply graph amps axis end, in amps",
+     "value": 42,
+     "kind": "assumed"
+    },
+    {
+     "label": "Stiffness battery voltage, in volts",
+     "value": 12.6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Stiffness battery internal resistance, in ohms",
+     "value": 0.05,
+     "kind": "assumed"
+    },
+    {
+     "label": "Stiffness marker current, in amps",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery volts lost at 10 A, in volts",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery voltage at 10 A, in volts",
+     "value": 12.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery voltage at 10 A, in percent of open",
+     "value": 96,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply volts lost at 10 A, in volts",
+     "value": 50.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply voltage at 10 A, in volts",
+     "value": 149.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply voltage at 10 A, in percent of open",
+     "value": 74.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Stiffness battery short-circuit current, in amps",
+     "value": 252,
+     "kind": "computed"
+    },
+    {
+     "label": "Stiffness graph current axis end, in amps",
+     "value": 20,
+     "kind": "assumed"
+    },
+    {
+     "label": "Stiffness graph percentage axis top, in percent",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger set voltage, in volts",
+     "value": 14.4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charging cable resistance, there and back, in milliohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charging current, in amps",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charging cable drop, in volts",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage at the battery bank, in volts",
+     "value": 13.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Charging slip, 10 milliohms read as 0.1 ohms, in volts",
+     "value": 9.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger voltage where the battery stops charging, in volts",
+     "value": 26,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus charger and load resistances added, in ohms",
+     "value": 2.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger and load current at that point, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger slip, divided the wrong way, in volts",
+     "value": 24.04,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example open voltage, in volts",
+     "value": 25.6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example load bank, in ohms",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example loaded voltage, in volts",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example current, in amps",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example volts lost inside, in volts",
+     "value": 0.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example internal resistance, in milliohms",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example terminal voltage at 100 A, in volts",
+     "value": 24.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example volts lost at 100 A, in volts",
+     "value": 1.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example short-circuit current, in amps",
+     "value": 2133,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example nominal bank voltage, in volts",
+     "value": 24,
+     "kind": "assumed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Seen from two terminals, any network of fixed sources and fixed resistances acts like one voltage source behind one resistance.[^1] You can find those two numbers on paper, or from two meter readings on the real thing. Then you can say what any load will get without solving the whole network again.\n\nStart from what you can measure. Close the network in a box and vary a load across its terminals. Each load gives one terminal voltage and one current. Take lesson 1's bus. The charger is at 27 V and the battery at 25 V, each behind 0.1 Ω. Draw a current I out of the bus and write in equals out at its node: 10 × (27 − V) + 10 × (25 − V) = I. Rearranged, V = 26 − 0.05 × I. The terminal voltage falls by the same 0.05 V for every amp, because every resistance inside is fixed. So the points lie on a straight line. With nothing connected, I = 0 and V = 26 V. That is the [[open-circuit voltage]]. Shorted, V = 0 and I = 520 A. That is the short-circuit current. A single 26 V source behind 0.05 Ω gives exactly the same line. So it is the bus's [[Thevenin equivalent]]. Its resistance is the open-circuit voltage divided by the short-circuit current.[^2] It is lesson 1's internal resistance, now for a whole network.\n\nThe same line also comes from its other end. Put a 520 A current source in the box, with 0.05 Ω across it. That is the [[Norton equivalent]]: one current source in parallel with one resistor. Open, all 520 A flows through the 0.05 Ω and makes 26 V. Shorted, all of it comes out. One form turns into the other by I = V ÷ R. There is a second way to find the resistance. Turn each voltage source into a plain wire and each current source into a gap. Keep each source's own resistance. Then work out the resistance between the terminals. Here two 0.1 Ω in parallel give 0.05 Ω.\n\nOn real equipment, two readings fix the line. An industrial DC supply read 200 V open and 133 V on a 10 Ω load.[^3] So 13.3 A flowed, and 67 V was lost inside. 67 ÷ 13.3 = 5.04 Ω. A battery fits the same model. It acts roughly like an ideal battery in series with a resistor. You work out its short end from the line. You never test it with a short. A stiff supply has a low internal resistance. It holds its voltage as the load changes. The load picks where a supply works on its line. That sets the current, and so how far the voltage sags. The equivalent matches the network at its terminals only. Inside, currents and heat can differ. With the bus open, the charger still sends 10 A into the battery.\n\n**Seen from two terminals, a network of fixed sources and fixed resistances is its open-circuit voltage behind one resistance. That resistance is the open-circuit voltage divided by the short-circuit current.[^2]**"
+  },
+  "analogy": {
+   "text": "You already take Thevenin readings when you test earth fault loop impedance. The loop tester reads the supply voltage. Then it briefly draws a known current through a resistor inside it. The dip in voltage, divided by that current, is the loop's impedance. That is the box's line found from two readings. The prospective fault current is the voltage divided by that impedance. It is the line's short end, worked out rather than made with a real fault.",
+   "breaks": "A loop tester works on AC. So it measures an impedance, with reactance as well as resistance. Lesson 6 brings that into these methods. Its test lasts only a moment on a live supply. Another load switching during the test can throw the reading. The box here gives steady DC readings, with nothing else on its supply. It also reads with the conductors cold. A real fault heats them and raises their resistance.[^4] So a measured Zs is checked against limits corrected for temperature. That is where the straight line stops being exact on your own job."
+  },
+  "practice": {
+   "text": "**Safety first:** do not short a battery or a supply to find its short-circuit current. Take an open reading and one loaded reading. Then work the short end out. Use meters, leads and a load rated for the system.\n\n**By calculation**\n- Mark the two terminals the load connects to. Take the load off.\n- Find the voltage between the terminals. Use lesson 3's node method or a divider. That is the open-circuit voltage.\n- Turn each fixed voltage source into a plain wire and each fixed current source into a gap. Keep every source's own resistance.\n- Work out the resistance between the terminals. That is the equivalent's resistance.\n- Check it a second way. Short the terminals on paper and find the current. Divide the open-circuit voltage by it.\n- For Norton, the current source is that short-circuit current, with the same resistance across it.\n\n**By test**\n- Read the terminal voltage with nothing connected.\n- Connect a known load resistance. Read the voltage again quickly, before anything warms or drifts.\n- Current = loaded voltage ÷ load resistance.\n- Internal resistance = (open voltage − loaded voltage) ÷ current.\n- Short-circuit current = open voltage ÷ internal resistance. Work it out. Do not test it.\n\n**Rule of thumb:** a supply with a low internal resistance holds its voltage under load. A supply that sags badly when a load comes on has a high internal resistance. Or the cable to it has.\n\n**Rule of thumb:** seen from the load end, the cable to a source is part of the source's resistance.\n\n**Worked example:** say a 24 V battery bank reads 25.6 V open. On a 0.5 Ω load bank it reads 25.0 V. These are example values. The current is 25.0 ÷ 0.5 = 50 A. The bank lost 25.6 − 25.0 = 0.6 V inside. Its internal resistance is 0.6 ÷ 50 = 0.012 Ω, which is 12 mΩ. So it acts as 25.6 V behind 12 mΩ. At 100 A it loses 1.2 V, and its terminals read 24.4 V. Its short-circuit current works out at 25.6 ÷ 0.012 = 2133 A. It is a rough figure from a straight line. Use it to check protection, and never test it. As a Norton equivalent, it is 2133 A with 12 mΩ across it.\n\n**Common mistakes**\n- Shorting a battery or supply to measure its short-circuit current. Work it out from two readings.\n- Reading the open-circuit voltage with a load still connected. The reading comes out low.\n- Taking the load's resistance as the internal resistance. Divide the volts lost inside by the current.\n- Opening a voltage source to switch it off. A voltage source becomes a wire. A current source becomes a gap.\n- Dropping a source's own resistance when you switch the source off.\n- Using the equivalent to find currents or heat inside the network. It matches the terminals only.\n- Thinking the source alone sets the current. The load picks the point on the source's line. The terminal voltage sags as the current grows.\n- Treating a battery's internal resistance as fixed. It changes with temperature, age and state of charge. Test again when those change."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "How to Use Thevenin’s Theorem | DC Network Analysis | Electronics Textbook",
+    "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem",
+    "quote": "Thevenin’s theorem states that any linear circuit, no matter how complex, can be simplified to an equivalent circuit consisting of a single voltage source with a series resistance connected to a load."
+   },
+   {
+    "n": 2,
+    "title": "Techniques of Circuit Analysis",
+    "url": "https://webpages.charlotte.edu/~sherlock/elet3113/Nilsson3rdCh4.pdf",
+    "quote": "Thus the Thévenin resistance is the ratio of the open-circuit voltage to the short-circuit current."
+   },
+   {
+    "n": 3,
+    "title": "2.004 Dynamics and Control II",
+    "url": "https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf",
+    "quote": "Measurements on an industrial dc power supply showed it to have an open-circuit voltage of 200 v, but when 10 Ω resistor is connected, the voltage drops to 133v."
+   },
+   {
+    "n": 4,
+    "title": "IET Wiring Regulations Explained: Loop Impedance Testing | Megger",
+    "url": "https://www.megger.com/en-gb/knowledge-hub/IET-wiring-regulations",
+    "quote": "When assessing measured values, electricians must also consider conductor temperature. Under fault conditions, conductor resistance increases as temperature rises."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: quantity -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 54rem; }\n  .lead, .caption, .task, .why, .fb, .closing, .done { max-width: 36rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  #prog { max-width: 36rem; }\n  #prog .k-stepper { gap: 0; }\n  #prog .k-stepper .k-label, #prog .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .nw { white-space: nowrap; }\n  /* The picture, and its controls and numbers beside it (under it on a phone). */\n  .duo { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }\n  .scol { flex: 1 1 19rem; width: 100%; max-width: 30rem; min-width: 0; }\n  .side { flex: 1 1 15rem; min-width: 0; max-width: 24rem; }\n  .side > * + * { margin-top: 12px; }\n  .scene { display: block; width: 100%; }\n  .ctl > * + * { margin-top: 12px; }\n  /* Three readouts wrap to two lines on a phone, so no word splits. */\n  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }\n  .tile { background: var(--k-sunk); border-radius: 10px; padding: 8px 10px; min-width: 0; }\n  .tile .k-label { display: block; }\n  .tile b { display: block; margin-top: 2px; font-size: 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: normal; word-break: normal; }\n  .work p, .eq p { margin: 4px 0 0; line-height: 1.5; min-height: 1.5em; font-variant-numeric: tabular-nums; }\n  .eq p { font-weight: 600; }\n  .scene .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }\n  .scene .shortw { stroke: var(--k-warn); stroke-width: 2.5; stroke-dasharray: 6 4; fill: none; }\n  .scene .boxF { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .lid { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .res, .scene .src, .scene .mtr { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .jn { fill: var(--k-ink); }\n  .scene .plL { stroke: var(--k-ink); stroke-width: 2; }\n  .scene .plS { stroke: var(--k-ink); stroke-width: 4.5; }\n  .scene .ahd2 { fill: var(--k-ink); }\n  .scene .pm { font: 700 13px var(--k-font); fill: var(--k-ink); }\n  .scene .ml { font: 700 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tl { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }\n  .scene .nm { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .scene .kl { font: 700 13px var(--k-font); fill: var(--k-accent); }\n  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .scene .rd { font: 700 13px var(--k-font); fill: var(--k-accent2); }\n  .scene .rb { font: 700 13px var(--k-font); fill: var(--k-accent2); }\n  .scene .rs { font: 700 13px var(--k-font); fill: var(--k-accent); }\n  .scene .wn { font: 600 13px var(--k-font); fill: var(--k-warn); }\n  .scene .qq { font-weight: 800; fill: var(--k-accent2); }\n  .scene .ax { stroke: var(--k-muted); stroke-width: 1.5; fill: none; }\n  /* The box's line: faint where the dial reaches, dashed red where it is only worked out. */\n  .scene .ln { stroke: var(--k-muted); stroke-width: 2; fill: none; }\n  .scene .lnr { stroke: var(--k-warn); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }\n  .scene .lnk { stroke: var(--k-ink); stroke-width: 2; fill: none; }\n  .scene .dt { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.2; }\n  .scene .dtc { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }\n  .scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2; }\n  .scene .hol { fill: var(--k-bg); stroke: var(--k-warn); stroke-width: 2; }\n  .scene .endk { fill: var(--k-ink); }\n  .scene .hlb { fill: var(--k-fill2); }\n  .scene .pill { fill: var(--k-bg); stroke: var(--k-line); stroke-width: 1; }\n  .scene .ldr { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 2 3; fill: none; }\n  .scene .arw { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: butt; }\n  .scene .ahd { fill: var(--k-accent2); }\n  .scene .dash { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }\n  .scene .s1 { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; }\n  .scene .s2 { stroke: var(--k-accent); stroke-width: 2.5; fill: none; }\n  .scene .m1 { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }\n  .scene .m2 { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.5; }\n  .scene .mk { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }\n  .acts, .nav, .replay, .picks, .answers { max-width: 36rem; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }\n  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .picks .k-btn[aria-pressed=\"true\"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }\n  .picks .k-btn[aria-pressed=\"true\"]::before { content: \"\\2713\"; margin-right: .45em; font-weight: 800; }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }\n  .fb.right { color: var(--k-good); }\n  .why, .done, .closing { line-height: 1.6; }\n  .closing { font-weight: 600; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<p class=\"lead\">The circuits and values are examples, except the DC supply's two readings.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <div class=\"duo\">\n      <div class=\"scol\">\n        <svg class=\"scene\" id=\"scene\" viewBox=\"0 4 340 352\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"art\"></g></svg>\n      </div>\n      <div class=\"side\" id=\"side\">\n        <div class=\"ctl\" id=\"ctl\"><div id=\"c-dial\"></div><div id=\"c-lid\"></div><div id=\"c-ins\"></div><div id=\"c-mode\"></div><div class=\"row\" id=\"c-reads\"></div><div id=\"c-mk\"></div></div>\n        <div class=\"tiles\" id=\"tiles\"></div>\n        <div class=\"work\" id=\"work\"></div>\n        <div class=\"eq\" id=\"eq\"><p class=\"k-label\">Inside, and at the terminals</p><p id=\"eq0\"></p><p id=\"eq1\"></p></div>\n      </div>\n    </div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <div class=\"row picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n    <p class=\"closing\" id=\"closing\" hidden></p>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">Every dot and line comes from one rule: terminal volts are the open voltage minus resistance times current.</p>\n\n<script>\n  // ---------- helpers ----------\n  const el = (id) => document.getElementById(id);\n  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : tol);\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const FADE = 0.35;\n  // The lesson's own sources, each restated by a check.\n  const SRC1 = 'https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem';\n  const SRC2 = 'https://webpages.charlotte.edu/~sherlock/elet3113/Nilsson3rdCh4.pdf';\n  const SRC4 = 'https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf';\n  const MINUS = '−', NB = ' ';\n  // A number to dp places, a true minus sign, never \"−0.00\".\n  const fx = (v, dp) => { const p = Math.pow(10, dp), r = Math.round(v * p) / p; return (Math.abs(r) < 0.5 / p ? 0 : r).toFixed(dp).replace('-', MINUS); };\n  const f2 = (v) => fx(v, 2), f1 = (v) => fx(v, 1);\n  // As the lesson writes it: at most two places, no trailing zeros.\n  const nm = (v) => fx(v, 2).replace(/\\.?0+$/, '');\n\n  // ---------- the rule (pure) ----------\n  // Lesson 1's bus: a 27 V charger and a 25 V battery, each behind 0.1 Ω, both feeding the bus.\n  const VC = 27, VB = 25, RI = 0.1, GI = 1 / RI;\n  const VOC = (VC * GI + VB * GI) / (GI + GI);      // 26 V with nothing connected\n  const RTH = 1 / (GI + GI);                          // 0.05 Ω, the two 0.1 Ω side by side\n  const ISC = VC * GI + VB * GI;                      // 520 A with the terminals shorted\n  const DIAL = [['open', Infinity], ['10', 10], ['5', 5], ['2.5', 2.5], ['1.25', 1.25], ['0.5', 0.5], ['0.1', 0.1], ['short', 0]]\n    .map((x) => ({ name: x[1] === Infinity || x[1] === 0 ? x[0] : x[0] + NB + 'Ω', R: x[1] }));\n  // The page's one rule for the box: V = 26 − 0.05 × I, met by the load's own V = R × I.\n  function dialAt(k) { const R = DIAL[k].R, I = R === Infinity ? 0 : VOC / (R + RTH); return { I, V: VOC - RTH * I }; }\n  // Each inside worked its own way, for the checks: the bus by in equals out, the two equivalents directly.\n  function busAt(R) {\n    if (R === 0) return { V: 0, I: ISC };\n    const gl = R === Infinity ? 0 : 1 / R, V = (VC * GI + VB * GI) / (GI + GI + gl);\n    return { V, I: V * gl };\n  }\n  function thevAt(R) { if (R === Infinity) return { V: VOC, I: 0 }; const I = VOC / (R + RTH); return { I, V: I * R }; }\n  function nortAt(R) {\n    if (R === Infinity) return { V: ISC * RTH, I: 0 };\n    if (R === 0) return { V: 0, I: ISC };\n    const V = ISC * (RTH * R / (RTH + R));\n    return { V, I: V / R };\n  }\n  function dialWork(k) {\n    const R = DIAL[k].R, o = dialAt(k);\n    return [R === Infinity ? 'Open: no path for current, so 0.00' + NB + 'A' : nm(VOC) + ' ÷ (' + nm(R) + ' + ' + nm(RTH) + ') = ' + f2(o.I) + NB + 'A',\n      nm(VOC) + ' − ' + nm(RTH) + ' × ' + f2(o.I) + ' = ' + f2(o.V) + NB + 'V'];\n  }\n  const EQ_T = 'Terminals: V = ' + nm(VOC) + ' − ' + nm(RTH) + ' × I';\n  const EQ = {\n    net: ['Network: ' + nm(GI) + ' × (' + nm(VC) + ' − V) + ' + nm(GI) + ' × (' + nm(VB) + ' − V) = I', EQ_T],\n    thev: ['Thevenin: V = ' + nm(VOC) + ' − ' + nm(RTH) + ' × I', EQ_T],\n    nort: ['Norton: I = ' + nm(ISC) + ' − V ÷ ' + nm(RTH), EQ_T],\n  };\n  const PAPER = ['Open: halfway between ' + nm(VC) + ' V and ' + nm(VB) + ' V, at ' + nm(VOC) + NB + 'V',\n    'Shorted: ' + nm(VC / RI) + ' A + ' + nm(VB / RI) + ' A = ' + nm(ISC) + NB + 'A',\n    nm(VOC) + ' ÷ ' + nm(ISC) + ' = ' + nm(RTH) + NB + 'Ω'];\n  // The industrial DC supply, by test: 200 V open, 133 V on 10 Ω.\n  const SV0 = 200, SV1 = 133, SRL = 10;\n  const SI = SV1 / SRL, SLOST = SV0 - SV1, SR = SLOST / SI, SISC = SV0 / SR;\n  const TESTW = [nm(SV1) + ' ÷ ' + nm(SRL) + ' = ' + f1(SI) + NB + 'A', nm(SV0) + ' − ' + nm(SV1) + ' = ' + nm(SLOST) + NB + 'V',\n    nm(SLOST) + ' ÷ ' + f1(SI) + ' = ' + f2(SR) + NB + 'Ω'];\n  // Stiffness: a battery 12.6 V behind 0.05 Ω against the supply, 200 V behind 5.04 Ω.\n  const BV = 12.6, BRI = 0.05, PV = SV0, PRI = 5.04;\n  const pct = (V0, R, I) => 100 * (V0 - R * I) / V0;\n  // The puzzles' circuits.\n  const BLK = { V: 12.6, mR: 6.95 }, BLK_I = BLK.V / (BLK.mR / 1000);\n  const DIV = { V: 24, Rs: 2, Rp: 6 }, DIV_R = DIV.Rs * DIV.Rp / (DIV.Rs + DIV.Rp), DIV_V = DIV.V * DIV.Rp / (DIV.Rs + DIV.Rp), DIV_I = DIV_V / DIV_R;\n  const CHG = { V: 14.4, mR: 10, I: 50 }, CHG_VB = CHG.V - CHG.I * CHG.mR / 1000;\n  const RLOAD = 2.5, STOP_VC = VB * (RI + RLOAD) / RLOAD;\n\n  // ---------- the picture's geometry ----------\n  const BX = 8, BY = 12, BW = 152, BH = 124, RT = 28, RB = 100;\n  const GX0 = 50, GX1 = 326, GYT = 172, GYB = 318;\n  const CFG = {\n    dial: { amax: 540, vmax: 28, vt: [0, 10, 20], at: [100, 200, 300, 400, 500], voc: VOC, vocT: nm(VOC) + NB + 'V', isc: ISC },\n    test: { amax: 42, vmax: 210, vt: [0, 50, 100, 150], at: [10, 20, 30, 40], voc: SV0, vocT: nm(SV0) + NB + 'V', isc: SISC },\n  };\n  const gx = (c, a) => GX0 + a / c.amax * (GX1 - GX0), gy = (c, v) => GYB - v / c.vmax * (GYB - GYT);\n  const LINE_LAB = { x: 58, y: 266 };\n  const SX0 = 44, SX1 = 236, SYT = 64, SYB = 304;\n  // Text widths in drawing units (13 px labels), a little generous.\n  const twid = (s, px) => { let w = 0; for (const ch of String(s)) w += /[ .,:]/.test(ch) ? 0.3 : /[−×÷+=()]/.test(ch) ? 0.62 : /[mMWµΩ]/.test(ch) ? 0.82 : 0.6; return w * (px || 13); };\n  const ovl = (a, b, pad) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > -pad && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > -pad;\n  const tbox = (x, y, s, anchor) => { const w = twid(s), x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x; return { x0, x1: x0 + w, y0: y - 11, y1: y + 3 }; };\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  // open: the controls' values on arrival; ctl: the controls shown; dots: the dial settings already down;\n  // seq: the dial turned in a demonstration [time, setting, drops a dot?]; from: the state before the demonstration's change;\n  // reads/rseq: the readings by test; tl: when each part arrives; hide: shown as ? until answered; after: when it arrives then.\n  const ALL = [0, 1, 2, 3, 4, 5, 6, 7];\n  const STEPS = [\n    { show: true, name: 'The box and its line', pic: 'main', ctl: ['dial'], work: 'dial',\n      open: { mode: 'dial', lid: false, inside: 'net', dial: 3 }, dots: [0, 1, 2, 3],\n      seq: [[0.5, 0], [1.1, 1], [1.7, 2], [2.3, 3]], tl: { line: 2.9 }, dur: 3.5,\n      text: 'Close a network in a box, with two terminals outside. Put a load dial across them, from open to short. Each setting gives one terminal voltage and one current. Plot each as a dot, volts up and amps along. The dots fall on a straight line. It starts at the voltage with nothing connected, where no current flows. It ends at the current with the terminals shorted, where the voltage is zero. That line is everything the terminals can tell you.' },\n    { kind: 'typed', name: 'Short a battery', pic: 'blk', still: false, after: { isc: 0.2, never: 0.7 }, rdur: 1.3,\n      ans: 'blk', unit: 'A', decimals: 0, answer: 1813, want: '1813 A',\n      slips: [{ value: 1.813, hint: '6.95 mΩ is 0.00695 Ω, not 6.95 Ω.' }, { value: 87.57, hint: 'Current is volts divided by resistance, not times.' }],\n      task: 'A 12.6 V battery block has 6.95 mΩ of internal resistance. A dead short across its terminals would meet only that resistance. What current would flow?',\n      hint: 'Divide the voltage by the resistance, in ohms.',\n      why: '12.6 ÷ 0.00695 = 1813 A. That is the far end of the battery\\'s line, worked out on paper. You work it out rather than short a battery to read it.' },\n    { show: true, name: 'Look inside', pic: 'main', ctl: ['dial', 'lid'], work: 'dial', eqBox: true,\n      open: { mode: 'dial', lid: true, inside: 'net', dial: 3 }, from: { lid: false }, dots: [0, 1, 2, 3],\n      tl: { lid: 0.5, eq: 1.6 }, dur: 3.0,\n      text: 'Inside is lesson 1\\'s bus: the charger at 27 V and the battery at 25 V, each behind 0.1 Ω. Draw a current I out of the terminals. Write in equals out at the bus. Each 0.1 Ω passes 10 A for every volt across it. 10 × (27 − V) + 10 × (25 − V) = I. So V = 26 − 0.05 × I. Every resistance inside is fixed, so each extra amp costs the same 0.05 V. That is why the dots lie on a straight line.' },\n    { kind: 'typed', name: 'Halve the load', pic: 'main', work: 'dial', still: { dial: 4 },\n      open: { mode: 'dial', lid: false, inside: 'net', dial: 4 }, dots: [0, 1, 2, 3, 4], hide: ['dot', 'tiles', 'work'],\n      after: { dot: 0.2, work: 0.6 }, rdur: 1.2,\n      ans: 'half', unit: 'A', decimals: 1, answer: 20, want: '20 A',\n      slips: [{ value: 10.2, hint: 'That is the current at 2.5 Ω. The box\\'s voltage barely moves, so halving the load nearly doubles the current.' },\n        { value: 20.8, hint: '26 ÷ 1.25 leaves out the box\\'s own 0.05 Ω. The terminals sag a little as the current grows.' }],\n      task: 'The dial goes from 2.5 Ω down to 1.25 Ω. The box still gives V = 26 − 0.05 × I. What current flows now?',\n      hint: 'Find where the load\\'s V = 1.25 × I meets the box\\'s line.',\n      why: 'The load needs V = 1.25 × I, and the box gives V = 26 − 0.05 × I. They agree where 26 = 1.3 × I, so I = 20 A. The terminals then read 25 V. The load set the current. The box\\'s voltage sagged.' },\n    { show: true, name: 'Swap the inside', pic: 'main', ctl: ['dial', 'lid', 'inside'], work: 'dial', eqBox: true,\n      open: { mode: 'dial', lid: true, inside: 'thev', dial: 7 }, from: { inside: 'net' }, dots: ALL, dialFrom: 3,\n      seq: [[1.6, 4], [2.1, 5], [2.6, 6], [3.1, 7]], tl: { inside: 0.5 }, dur: 3.6,\n      text: 'Now the box holds one 26 V source behind 0.05 Ω. Its terminals give V = 26 − 0.05 × I too. So every dot lands on the same line, and the line does not move. From the terminals alone, you could not tell the two boxes apart. Any network of fixed sources and fixed resistances acts at two terminals like one voltage source behind one resistance.[^1] The source is the voltage with nothing connected. The resistance is how many volts the line drops for each amp.' },\n    { kind: 'pick', name: 'What it copies', pic: 'pair', still: false, after: { circ: 0.2, zero: 0.6 }, rdur: 1.2,\n      task: 'Lesson 1\\'s bus and one 26 V source behind 0.05 Ω give the same line. What does the equivalent get right?',\n      opts: ['The volts and amps at the terminals, for any load', 'The currents in the charger and the battery', 'The heat inside the box'],\n      want: 'The volts and amps at the terminals, for any load',\n      hint: 'The match is at the terminals only.',\n      hints: { 'The currents in the charger and the battery': 'With the terminals open, the real charger still pushes 10 A into the battery. The equivalent carries none.',\n        'The heat inside the box': 'Heat goes with the currents inside, and those differ.' },\n      why: 'The match is at the terminals only. Open, the equivalent carries no current. Inside the real box, the charger still sends (27 − 25) ÷ 0.2 = 10 A into the battery.' },\n    { show: true, name: 'Both numbers on paper', pic: 'main', ctl: ['dial', 'lid'], work: 'paper', eqBox: true, hl: true,\n      open: { mode: 'dial', lid: true, inside: 'net', dial: 0 }, dots: [0, 1, 2, 3], dialFrom: 3, seq: [[1.0, 0, false]],\n      tl: { hlV: 1.2, w0: 1.2, hlI: 2.0, w1: 2.0, w2: 2.8 }, dur: 3.6,\n      text: 'You can find both numbers on paper. With the load off, two equal 0.1 Ω put the terminals halfway between 27 V and 25 V, at 26 V. Shorted, the charger gives 270 A and the battery 250 A. That makes 520 A. The resistance is the *open-circuit voltage* divided by the *short-circuit current*.[^2] 26 ÷ 520 = 0.05 Ω. Or make each source a plain wire, keep its 0.1 Ω, and find the resistance between the terminals. Two 0.1 Ω in parallel give 0.05 Ω.' },\n    { kind: 'typed', name: 'Find the resistance', pic: 'div', still: false, after: { eqv: 0.2 }, rdur: 0.8,\n      ans: 'divR', unit: 'Ω', decimals: 1, answer: 1.5, want: '1.5 Ω',\n      slips: [{ value: 8, hint: 'Replace the 24 V with a wire. Then the 2 Ω and the 6 Ω both join the terminals, side by side.' },\n        { value: 2, hint: 'The 6 Ω across the terminals counts too. It sits in parallel with the 2 Ω.' }],\n      task: 'Inside a box, a 24 V source sits behind 2 Ω. A 6 Ω resistor joins the two terminals. What resistance sits behind the equivalent\\'s source?',\n      hint: 'Replace the source with a plain wire. Then find the resistance between the terminals.',\n      why: 'With the source a plain wire, 2 Ω and 6 Ω are in parallel: 2 × 6 ÷ 8 = 1.5 Ω. Open, the terminals read 24 × 6 ÷ 8 = 18 V. So the box acts as 18 V behind 1.5 Ω.' },\n    { show: true, name: 'The other end', pic: 'main', ctl: ['dial', 'lid', 'inside'], work: 'dial', eqBox: true,\n      open: { mode: 'dial', lid: true, inside: 'nort', dial: 0 }, from: { inside: 'thev' }, dots: ALL, dialFrom: 3,\n      seq: [[2.0, 7, false], [2.8, 0, false]], tl: { inside: 0.5 }, dur: 3.4,\n      text: 'The same line can come from its other end. Put a current source of the short-circuit current inside, with the same resistance across it. That is one current source in parallel with one resistor. Shorted, all 520 A comes out. Open, all 520 A flows through the 0.05 Ω. That makes 520 × 0.05 = 26 V. Every dot in between lands on the same line again. To swap between the two forms, use I = V ÷ R.' },\n    { kind: 'typed', name: 'Its Norton current', pic: 'div', nort: true, still: false, after: { swap: 0.2 }, rdur: 0.8,\n      ans: 'divN', unit: 'A', decimals: 1, answer: 12, want: '12 A',\n      slips: [{ value: 27, hint: 'Current is volts divided by ohms: 18 ÷ 1.5.' }, { value: 9, hint: 'Use the equivalent\\'s 1.5 Ω, not the 2 Ω inside.' }],\n      task: 'The box with 24 V behind 2 Ω and 6 Ω across it acts as 18 V behind 1.5 Ω. What current source does its Norton equivalent hold?',\n      hint: 'The current source is the open voltage divided by the resistance.',\n      why: '18 ÷ 1.5 = 12 A. Check it with a short on paper. The short bypasses the 6 Ω, so 24 ÷ 2 = 12 A flows. The same 12 A comes out either way.' },\n    { show: true, name: 'Two readings', pic: 'main', ctl: ['mode', 'reads', 'dial'],\n      open: { mode: 'test', lid: false, inside: 'net', dial: 3 }, dots: [0, 1, 2, 3], reads: ['open', 'ten'],\n      rseq: [[0.5, 'open'], [1.3, 'ten']], tl: { line: 2.1 }, dur: 3.4,\n      text: 'On real equipment, two readings fix the line. Read the voltage with nothing connected. Then connect a known resistance and read again. The current is that loaded reading divided by the resistance. The volts lost inside are the first reading minus the second. Lost volts divided by current is the internal resistance. Two dots fix a straight line, so no dead short is needed. Do not try one on a battery. Work its short end out instead, as with the battery block\\'s 1813 A.' },\n    { kind: 'typed', name: 'The supply\\'s resistance', pic: 'main', work: 'test',\n      open: { mode: 'test', lid: false, inside: 'net', dial: 3 }, reads: ['open', 'ten'], hide: ['isc', 'work'],\n      after: { w0: 0.2, w1: 0.6, w2: 1.0, isc: 1.4 }, rdur: 2.0,\n      ans: 'supR', unit: 'Ω', decimals: 2, answer: 5.04, want: '5.04 Ω',\n      slips: [{ value: 10, hint: 'That is the load. Divide the 67 V lost inside by the current.' },\n        { value: 15.04, hint: '200 ÷ 13.3 is the whole circuit, load included. Take away the 10 Ω.' }],\n      task: 'An industrial DC supply reads 200 V open. On a 10 Ω load it reads 133 V.[^3] What is its internal resistance?',\n      hint: 'Find the current first, then divide the volts lost by it.',\n      why: 'The current is 133 ÷ 10 = 13.3 A. The supply lost 200 − 133 = 67 V. 67 ÷ 13.3 = 5.04 Ω. So it acts as 200 V behind 5.04 Ω. Its line ends at 39.7 A.' },\n    { show: true, name: 'Stiff and soft', pic: 'stiff', ctl: ['mk'], open: { mk: 10 },\n      tl: { b: 0.4, bn: 1.2, s: 1.0, sn: 1.8, mk: 2.0 }, dur: 3.6,\n      text: 'A real battery acts roughly like an ideal battery in series with a resistor. Say one is 12.6 V behind 0.05 Ω. At 10 A it loses 0.5 V. The 200 V supply loses 50.4 V at the same current. A *stiff* supply has a low internal resistance. It holds its voltage as the load changes. The battery\\'s line is nearly flat. The supply\\'s droops. Either way, the load picks the point on the line. The voltage sags as the current grows.' },\n    { kind: 'typed', name: 'Charger cables', pic: 'chg', still: false, after: { vb: 0.2 }, rdur: 0.8,\n      ans: 'chg', unit: 'V', decimals: 1, answer: 13.9, want: '13.9 V',\n      slips: [{ value: 14.4, hint: 'Seen from the battery, the cable is part of the source\\'s resistance. It drops 50 × 0.01 V.' },\n        { value: 9.4, hint: '10 mΩ is 0.01 Ω, so the drop is 0.5 V, not 5 V.' }],\n      task: 'A charger holds 14.4 V at its own terminals. The cables to the battery bank total 10 mΩ, there and back. At 50 A, what voltage reaches the battery?',\n      hint: 'The cables drop current times resistance, in ohms.',\n      why: 'Seen from the battery, the charger and cables act as 14.4 V behind 0.01 Ω. The drop is 50 × 0.01 = 0.5 V. So 14.4 − 0.5 = 13.9 V reaches the battery.' },\n    { kind: 'typed', name: 'Stop charging', pic: 'bus', still: false, closing: true, after: { vc: 0.2, arrows: 0.6, seen: 1.0 }, rdur: 1.6,\n      ans: 'stop', unit: 'V', decimals: 1, answer: 26, want: '26 V',\n      slips: [{ value: 25, hint: 'The load pulls the rest of the bus below the charger\\'s voltage. The charger must sit above 25 V.' },\n        { value: 24.04, hint: 'That divides the wrong way. The open-circuit voltage is less than the charger\\'s. So the charger must be higher.' }],\n      task: 'Lesson 1\\'s bus: the charger behind 0.1 Ω, the battery 25 V behind 0.1 Ω, and the 2.5 Ω load. Seen from the battery, the charger and load act as one source behind one resistance. At what charger voltage does the battery stop taking charge?',\n      hint: 'Take the battery off, find the bus voltage, and set it to 25 V.',\n      why: 'With the battery taken off, the rest of the bus reads the charger\\'s voltage × 2.5 ÷ 2.6. The battery takes no current when that equals its 25 V. So the charger is 25 × 2.6 ÷ 2.5 = 26 V. Check it. The bus sits at 25 V. All the charger\\'s 10 A goes to the load. Below 26 V, the battery starts feeding the load.' },\n  ];\n  const CLOSING = 'Two terminals, one straight line. Next come superposition and maximum power, with the load as a dot sliding along this line.';\n  const FINISH = 'Seen from two terminals, any network of fixed sources and fixed resistances gives one straight line. It runs from the open-circuit voltage to the short-circuit current. One source behind one resistance draws the same line, and so does one current source with that resistance across it. Find it on paper, or from two readings. Never short a battery to find its end.';\n  const PICK = 'Tap one of the answers.';\n\n  // ---------- each step's state ----------\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let S = STEPS.map(blank);\n  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, mode = 'open';\n  let REC = null, latest = 0, earliest = Infinity, FORCE = false, OVR = null;\n  let DOTS = new Set(), READS = new Set(), LAST = null;\n  const has = (d, k) => !!d.ctl && d.ctl.indexOf(k) >= 0;\n  const lastOf = (d) => { const r = d.reads || []; return r.indexOf('ten') >= 0 ? 'ten' : r.indexOf('open') >= 0 ? 'open' : null; };\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => stepper.get();\n  const CTL = {\n    dial: K.control({ id: 'dial', label: 'Load dial', min: 0, max: 7, step: 1, value: 3, fmt: (v) => DIAL[K.clamp(Math.round(v), 0, 7)].name, into: '#c-dial' }),\n    lid: K.toggle({ id: 'lid', label: 'Lid open', value: false, into: '#c-lid' }),\n    inside: K.choice({ id: 'inside', label: 'Inside the box', options: [{ value: 'net', label: 'Network' }, { value: 'thev', label: 'Thevenin' }, { value: 'nort', label: 'Norton' }], value: 'net', into: '#c-ins' }),\n    mode: K.choice({ id: 'mode', label: 'Mode', options: [{ value: 'dial', label: 'Dial' }, { value: 'test', label: 'By test' }], value: 'dial', into: '#c-mode' }),\n    mk: K.control({ id: 'mk', label: 'Marker current', min: 0, max: 20, step: 0.5, value: 10, unit: 'A', snap: [10], into: '#c-mk' }),\n  };\n  const sig = () => ['dial', 'lid', 'inside', 'mode', 'mk'].map((k) => String(CTL[k].get())).join('|');\n  // By test: each button takes one reading and drops its dot.\n  const takeRead = (key) => {\n    const d = STEPS[at()];\n    if (finished || !has(d, 'reads')) return;\n    if (key) { READS.add(key); LAST = key; } else { READS.clear(); LAST = null; }\n    anim.pause(); T = Infinity; mode = 'free'; waiting = false;\n    K.reveal();\n  };\n  K.button({ label: 'Read open', secondary: true, into: '#c-reads', press: () => takeRead('open') });\n  K.button({ label: 'Read on 10 Ω', secondary: true, into: '#c-reads', press: () => takeRead('ten') });\n  K.button({ label: 'Clear readings', secondary: true, into: '#c-reads', press: () => takeRead(null) });\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  function startRun(i) { if (at() !== i) return; mode = 'run'; play(STEPS[i].rdur); }\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; startRun(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';\n        } else { st.res = null; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res !== 'right') { st.tries += 1; return; }\n    startRun(i);\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || (!solved(st) && st.tries === 0)) return;\n    st.why = !st.why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const i = at(), d = STEPS[i];\n    if (!d.show || finished) return;\n    applyOpen(i);\n    mode = 'open'; play(d.dur);\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; waiting = false; anim.pause(); T = Infinity;\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n  // What a screen opens with: its controls where it says, its dots and readings down.\n  function applyOpen(i) {\n    const d = STEPS[i], o = d.open || {};\n    Object.keys(o).forEach((k) => { if (CTL[k]) CTL[k].set(o[k], true); });\n    DOTS = new Set(d.dots || []); READS = new Set(d.reads || []); LAST = lastOf(d);\n    lastSig = sig();\n  }\n  // The state a step's picture shows: its own controls where Dan has them, the rest as it opens.\n  function stateOf(d) {\n    const o = d.open || {};\n    const g = (k) => (OVR && OVR[k] !== undefined ? OVR[k] : !FORCE && has(d, k) ? CTL[k].get() : o[k]);\n    const dl = g('dial');\n    return { mode: g('mode') || 'dial', lid: !!g('lid'), inside: g('inside') || 'net', dial: K.clamp(Math.round(dl == null ? 3 : dl), 0, 7), mk: g('mk') == null ? 10 : +g('mk') };\n  }\n\n  // One animation plays each demonstration and the motion after an answer; with reduced motion\n  // (and while the self-test looks) everything opens finished.\n  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {\n    if (finished) return false;\n    T += dt;\n    paint();\n    return T < motionEnd;\n  } });\n  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && !waiting && T !== Infinity) { T = Infinity; paint(); } });\n  // A screen's demonstration waits until its picture is in view, so on a phone Dan sees the line form\n  // after reading the words above it. Play again starts at once.\n  let waiting = false, seen = true;\n  function play(dur, wait) {\n    waiting = false;\n    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }\n    motionEnd = dur; T = 0;\n    if (wait && !seen) { anim.pause(); waiting = true; return; }\n    anim.play();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.offsetWidth;\n    box.classList.add('enter');\n  }\n\n  // ---------- drawing ----------\n  const svg = el('scene'), art = el('art');\n  if (typeof IntersectionObserver === 'function') {\n    seen = false;\n    new IntersectionObserver((es) => {\n      const e = es[es.length - 1];\n      seen = e.isIntersecting && e.intersectionRatio >= 0.5;\n      if (seen && waiting && !finished) { waiting = false; anim.play(); }\n    }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(svg);\n  }\n  let into = null;\n  const add = (n) => (into || art).appendChild(n);\n  function arr(t0, d) { if (t0 + d > latest) latest = t0 + d; if (t0 < earliest) earliest = t0; return K.arrive(T, t0, d); }\n  const demo = (t, d) => (mode === 'open' ? arr(t, d) : 1);      // a demonstration's timetable\n  const after = (t, d) => (mode === 'run' ? arr(t, d) : 1);      // the motion after a right answer\n  function part(a, rise, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, a, rise); const keep = into; into = g; draw(); into = keep; }\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));\n  const rc = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));\n  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));\n  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));\n  const W = (pts, cls) => pth('M' + pts.map((q) => r1(q[0]) + ' ' + r1(q[1])).join(' L'), cls || 'wire');\n  // A text whose \"?\" stands out.\n  function tx(x, y, s, cls, anchor) {\n    const t = add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }));\n    String(s).split('?').forEach((p, k) => { if (k) t.appendChild(K.svg('tspan', { class: 'qq' }, '?')); if (p) t.appendChild(document.createTextNode(p)); });\n    return t;\n  }\n  // A current arrow from t0 to t1: a navy shaft and a head at t1.\n  function arrowSeg(t0, t1) {\n    const dx = t1.x - t0.x, dy = t1.y - t0.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;\n    const hb = { x: t1.x - ux * 9, y: t1.y - uy * 9 };\n    ln(t0.x, t0.y, hb.x + ux * 2, hb.y + uy * 2, 'arw');\n    pth('M' + r1(t1.x) + ' ' + r1(t1.y) + ' L' + r1(hb.x - uy * 5.5) + ' ' + r1(hb.y + ux * 5.5) + ' L' + r1(hb.x + uy * 5.5) + ' ' + r1(hb.y - ux * 5.5) + ' Z', 'ahd');\n  }\n  // Circuit symbols on a vertical branch: each part centred at c, wires between them.\n  function sym(p, x) {\n    const c = p.c;\n    if (p.t === 'res') { rc(x - 5, c - 12, 10, 24, 'res', 1.5); if (p.lab) tx(p.left ? x - 10 : x + 10, c + 4.5, p.lab, 'tl', p.left ? 'end' : 'start'); }\n    else if (p.t === 'src') { circ(x, c, 12, 'src'); tx(x, c - 1.5, '+', 'pm'); tx(x, c + 9.5, MINUS, 'pm'); if (p.lab) tx(x + 18, c + 4.5, p.lab, 'tl', 'start'); }\n    else if (p.t === 'isrc') { circ(x, c, 12, 'src'); ln(x, c + 7, x, c - 2, 'wire'); pth('M' + x + ' ' + r1(c - 8) + ' l-4.5 7 h9 Z', 'ahd2'); if (p.lab) tx(x + 18, c + 4.5, p.lab, 'tl', 'start'); }\n    else if (p.t === 'cell') { ln(x - 13, c - 4, x + 13, c - 4, 'plL'); ln(x - 6, c + 4, x + 6, c + 4, 'plS'); if (p.lab) tx(x + 18, c + 4.5, p.lab, 'tl', 'start'); }\n  }\n  const HALF = { res: 12, src: 12, isrc: 12, cell: 4 };\n  function branch(x, yT, yB, parts) {\n    let y = yT;\n    parts.forEach((p) => { W([[x, y], [x, p.c - HALF[p.t]]]); sym(p, x); y = p.c + HALF[p.t]; });\n    W([[x, y], [x, yB]]);\n  }\n  // What is inside a box whose corner is (bx, by): rails along the top and bottom to its two terminals.\n  function inside(kind, bx, by, o) {\n    const yT = by + RT, yB = by + RB, xT = bx + BW, top = yT + 18, bot = yB - 20, mid = (yT + yB) / 2, nameY = by + 116;\n    const rails = (x0) => { W([[x0, yT], [xT, yT]]); W([[x0, yB], [xT, yB]]); };\n    const jn = (x) => { circ(x, yT, 3, 'jn'); circ(x, yB, 3, 'jn'); };\n    if (kind === 'net') {\n      const a = bx + 28, b = bx + 96;\n      rails(a); jn(b);\n      branch(a, yT, yB, [{ t: 'res', lab: nm(RI) + NB + 'Ω', c: top }, { t: 'src', lab: nm(VC) + NB + 'V', c: bot }]);\n      branch(b, yT, yB, [{ t: 'res', lab: nm(RI) + NB + 'Ω', c: top }, { t: 'cell', lab: nm(VB) + NB + 'V', c: bot }]);\n      tx(a, nameY, 'Charger', 'nm'); tx(b, nameY, 'Battery', 'nm');\n    } else if (kind === 'thev') {\n      const a = bx + 48;\n      rails(a);\n      branch(a, yT, yB, [{ t: 'res', lab: o.R, c: top }, { t: 'src', lab: o.V, c: bot }]);\n      tx(bx + 76, nameY, 'Thevenin equivalent', 'nm');\n    } else if (kind === 'nort') {\n      const a = bx + 28, b = bx + 96;\n      rails(a); jn(b);\n      branch(a, yT, yB, [{ t: 'isrc', lab: o.I, c: mid }]);\n      branch(b, yT, yB, [{ t: 'res', lab: o.R, c: mid }]);\n      tx(bx + 76, nameY, 'Norton equivalent', 'nm');\n    } else if (kind === 'div') {\n      const a = bx + 24, b = bx + 124, hc = bx + 82;\n      W([[a, yT], [hc - 12, yT]]); rc(hc - 12, yT - 5, 24, 10, 'res', 1.5); W([[hc + 12, yT], [xT, yT]]);\n      tx(hc, yT - 10, nm(DIV.Rs) + NB + 'Ω', 'tl');\n      W([[a, yB], [xT, yB]]); jn(b);\n      branch(a, yT, yB, [{ t: 'src', lab: nm(DIV.V) + NB + 'V', c: mid }]);\n      branch(b, yT, yB, [{ t: 'res', lab: nm(DIV.Rp) + NB + 'Ω', c: mid, left: true }]);\n    } else if (kind === 'blk') {\n      const a = bx + 48;\n      rails(a);\n      branch(a, yT, yB, [{ t: 'res', lab: nm(BLK.mR) + NB + 'mΩ', c: top }, { t: 'cell', lab: nm(BLK.V) + NB + 'V', c: bot }]);\n      tx(bx + 76, nameY, 'Battery block', 'nm');\n    }\n  }\n  // A box: its frame, what is inside (cross-fading from one inside to another), the lid over it, the terminals.\n  function drawBox(bx, by, o) {\n    rc(bx, by, BW, BH, 'boxF', 8);\n    if (o.lidA < 0.999) part(1 - o.lidA, 0, () => {\n      if (o.from) part(1 - o.insA, 0, () => inside(o.from, bx, by, o));\n      part(o.insA, 0, () => inside(o.kind, bx, by, o));\n    });\n    if (o.lidA > 0.001) part(o.lidA, 0, () => {\n      rc(bx, by, BW, BH, 'lid', 8);\n      const n = o.cover.length;\n      o.cover.forEach((t, k) => tx(bx + BW / 2, by + BH / 2 + 4.5 + (k - (n - 1) / 2) * 20, t, 'nm'));\n    });\n    circ(bx + BW, by + RT, 4.5, 'term'); circ(bx + BW, by + RB, 4.5, 'term');\n  }\n  // Outside the main box: an ammeter in the top lead, a voltmeter across, and the load.\n  function outside(load, test) {\n    const yT = BY + RT, yB = BY + RB, xT = BX + BW + 4.5, xl = 266, m = (yT + yB) / 2;\n    W([[xT, yT], [175, yT]]); circ(186, yT, 11, 'mtr'); tx(186, yT + 4.5, 'A', 'ml'); W([[197, yT], [xl, yT]]);\n    circ(222, yT, 3, 'jn'); W([[222, yT], [222, m - 11]]); circ(222, m, 11, 'mtr'); tx(222, m + 4.5, 'V', 'ml'); W([[222, m + 11], [222, yB]]); circ(222, yB, 3, 'jn');\n    W([[xl, yB], [xT, yB]]);\n    const openLoad = () => { W([[xl, yT], [xl, yT + 14]]); circ(xl, yT + 17, 3, 'term'); circ(xl, yB - 17, 3, 'term'); W([[xl, yB - 14], [xl, yB]]); };\n    const fixedR = () => { W([[xl, yT], [xl, m - 12]]); rc(xl - 5, m - 12, 10, 24, 'res', 1.5); W([[xl, m + 12], [xl, yB]]); };\n    let name;\n    if (test) { name = load === 'ten' ? '10' + NB + 'Ω' : 'open'; if (load === 'ten') fixedR(); else openLoad(); }\n    else {\n      name = DIAL[load].name;\n      if (load === 7) W([[xl, yT], [xl, yB]]);\n      else if (load === 0) openLoad();\n      else {\n        fixedR();\n        ln(xl - 11, m + 13, xl + 6.5, m - 8.6, 'wire');\n        pth('M' + r1(xl + 11) + ' ' + r1(m - 14) + ' L' + r1(xl + 9.6) + ' ' + r1(m - 6) + ' L' + r1(xl + 3.4) + ' ' + r1(m - 11.2) + ' Z', 'ahd2');\n      }\n    }\n    tx(xl + 16, m - 10, 'Load', 'kl', 'start');\n    tx(xl + 16, m + 8, name, 'tb', 'start');\n  }\n  // The graph's axes, ticks and titles, and the open-circuit voltage marked on the volts axis.\n  function axes(c) {\n    const X = (a) => gx(c, a), Y = (v) => gy(c, v);\n    ln(GX0, GYB, GX0, GYT - 6, 'ax'); ln(GX0, GYB, GX1 + 8, GYB, 'ax');\n    c.vt.forEach((t) => { ln(GX0 - 4, Y(t), GX0, Y(t), 'ax'); tx(GX0 - 7, Y(t) + 4.5, String(t), 'tk', 'end'); });\n    c.at.forEach((t) => { ln(X(t), GYB, X(t), GYB + 4, 'ax'); tx(X(t), GYB + 18, String(t), 'tk'); });\n    ln(GX0 - 4, Y(c.voc), GX0, Y(c.voc), 'ax'); tx(GX0 - 7, Y(c.voc) + 4.5, c.vocT, 'rd', 'end');\n    tx(GX0 + 4, GYT - 18, 'Terminal volts', 'kl', 'start');\n    tx(GX1, GYB + 34, 'Amps', 'kl', 'end');\n  }\n  const INSIDE_SAID = { net: 'the charger and the battery, each behind 0.1 ohms', thev: 'one 26 volt source behind 0.05 ohms', nort: 'one 520 amp current source with 0.05 ohms across it' };\n\n  // The main picture: the box, its load and meters, and the graph of volts against amps.\n  function drawMain(i, d, st) {\n    const sv = solved(st), tl = d.tl || {}, hidL = sv ? [] : d.hide || [];\n    const hid = (k) => hidL.indexOf(k) >= 0;\n    const late = (k) => (sv && d.after && d.after[k] != null ? after(d.after[k], 0.6) : 1);\n    const aOf = (k) => (tl[k] != null ? demo(tl[k], 0.6) : 1) * late(k);\n    const s = stateOf(d), test = s.mode === 'test', c = test ? CFG.test : CFG.dial;\n    const run = mode === 'open' && T !== Infinity;\n    const X = (a) => gx(c, a), Y = (v) => gy(c, v);\n    // the lid opening, and the inside cross-fading from what it held before\n    let lidA = test ? 1 : s.lid ? 0 : 1, insA = 1, from = null;\n    if (!test && d.from && d.from.lid != null && d.from.lid !== s.lid) { const a = demo(tl.lid, 0.6); lidA = s.lid ? 1 - a : a; }\n    if (!test && d.from && d.from.inside && d.from.inside !== s.inside) { insA = demo(tl.inside, 0.8); if (insA < 0.999) from = d.from.inside; }\n    drawBox(BX, BY, { kind: test ? 'sup' : s.inside, from, insA, lidA, cover: test ? ['Industrial', 'DC supply'] : ['Sealed box'],\n      V: nm(VOC) + NB + 'V', R: nm(RTH) + NB + 'Ω', I: nm(ISC) + NB + 'A' });\n    // the load now: a demonstration turns the dial, or takes the readings, in turn\n    let dial = s.dial, last = LAST, curA = 1;\n    if (!test && d.seq) {\n      if (run) { dial = d.dialFrom != null ? d.dialFrom : d.seq[0][1]; d.seq.forEach((q) => { if (T >= q[0]) dial = q[1]; }); }\n      // the slider follows the demonstration's dial, so it always agrees with the readouts\n      if (run && !FORCE && has(d, 'dial') && Math.round(CTL.dial.get()) !== dial) { CTL.dial.set(dial, true); lastSig = sig(); }\n      const q = d.seq.filter((x) => x[1] === dial)[0];\n      if (q) curA = demo(q[0], q[2] === false ? 0.4 : 0.5);\n    }\n    if (test && d.rseq && run) { last = null; d.rseq.forEach((q) => { if (T >= q[0]) last = q[1]; }); }\n    outside(test ? last : dial, test);\n    // the graph\n    axes(c);\n    const lineOn = test ? READS.has('open') && READS.has('ten') : true;\n    if (d.hl) { part(aOf('hlV'), 0, () => circ(X(0), Y(c.voc), 9, 'hlb')); part(aOf('hlI'), 0, () => circ(X(c.isc), Y(0), 9, 'hlb')); }\n    if (lineOn) part(aOf('line'), 0, () => {\n      if (!test) {\n        const p6 = dialAt(6);\n        ln(X(0), Y(VOC), X(p6.I), Y(p6.V), 'ln'); ln(X(p6.I), Y(p6.V), X(ISC), Y(0), 'lnr');\n        tx(LINE_LAB.x, LINE_LAB.y, 'The box\\'s line', 'tl', 'start');\n        circ(X(ISC), Y(0), 4.5, 'hol');\n        ln(X(ISC), 204, X(ISC), Y(0) - 7, 'ldr');\n        tx(334, 180, 'Short, ' + nm(ISC) + NB + 'A', 'tl', 'end');\n        tx(334, 197, 'worked out, never tested', 'wn', 'end');\n      } else {\n        // Two readings join; the short end runs on only once the supply's resistance puzzle is answered.\n        ln(X(0), Y(SV0), X(SI), Y(SV1), 'lnk');\n        tx(LINE_LAB.x, LINE_LAB.y, 'The supply\\'s line', 'tl', 'start');\n        part(d.kind === 'typed' && sv ? late('isc') : 0, 0, () => {\n          ln(X(SI), Y(SV1), X(SISC), Y(0), 'lnk');\n          circ(X(SISC), Y(0), 4, 'endk');\n          ln(X(SISC), 204, X(SISC), Y(0) - 7, 'ldr');\n          tx(334, 180, 'Short, ' + f1(SISC) + NB + 'A,', 'tl', 'end');\n          tx(334, 197, 'worked out', 'tl', 'end');\n        });\n      }\n    });\n    // the dots already down, then the current one, larger, with its name above and right\n    REC.dots = [];\n    if (!test) {\n      DIAL.forEach((D, k) => {\n        if (!DOTS.has(k)) return;\n        const o = dialAt(k), q = d.seq && d.seq.filter((x) => x[1] === k && x[2] !== false)[0];\n        REC.dots.push(k + '@' + r1(X(o.I)) + ',' + r1(Y(o.V)));\n        if (k === 7 || (k === dial && hid('dot'))) return;\n        part((q ? demo(q[0], 0.5) : 1) * (k === dial ? late('dot') : 1), 0, () => circ(X(o.I), Y(o.V), 3.5, 'dt'));\n      });\n      const o = dialAt(dial), x = X(o.I), y = Y(o.V);\n      if (dial === 7) part(curA, 0, () => circ(x, y, 8.5, 'ring'));\n      else if (hid('dot')) tx(x + 7, y - 8, DIAL[dial].name + ': ?', 'tb', 'start');\n      else part(curA * late('dot'), 0, () => { circ(x, y, 5.5, 'dtc'); tx(x + 7, y - 8, DIAL[dial].name, 'tb', 'start'); });\n    } else {\n      [['open', 0, SV0], ['ten', SI, SV1]].forEach((q) => {\n        if (!READS.has(q[0])) return;\n        const r = d.rseq && d.rseq.filter((x) => x[1] === q[0])[0];\n        REC.dots.push(q[0] + '@' + r1(X(q[1])) + ',' + r1(Y(q[2])));\n        part(r ? demo(r[0], 0.5) : 1, 0, () => circ(X(q[1]), Y(q[2]), last === q[0] ? 5.5 : 3.5, last === q[0] ? 'dtc' : 'dt'));\n      });\n      if (last && READS.has(last)) { const v = last === 'ten' ? SV1 : SV0, cI = last === 'ten' ? SI : 0, r = d.rseq && d.rseq.filter((x) => x[1] === last)[0];\n        part(r ? demo(r[0], 0.5) : 1, 0, () => tx(X(cI) + 7, Y(v) - 8, last === 'ten' ? '10' + NB + 'Ω' : 'open', 'tb', 'start')); }\n    }\n    // the readouts, the working and the equation lines\n    if (!test) {\n      const o = dialAt(dial), q = hid('tiles');\n      REC.tileL = ['Dial', 'Terminal volts', 'Amps'];\n      REC.tiles = [DIAL[dial].name, q ? '?' : f2(o.V) + NB + 'V', q ? '?' : f2(o.I) + NB + 'A'];\n    } else {\n      REC.tileL = ['Reading', 'Terminal volts', 'Amps'];\n      REC.tiles = last === 'ten' && READS.has('ten') ? ['10' + NB + 'Ω', nm(SV1) + NB + 'V', f1(SI) + NB + 'A'] : last === 'open' && READS.has('open') ? ['open', nm(SV0) + NB + 'V', '0' + NB + 'A'] : ['none', 'not read', 'not read'];\n    }\n    if (d.work === 'dial' && !test) REC.work = dialWork(dial).map((t) => ({ s: hid('work') ? '' : t, a: late('work') }));\n    else if (d.work === 'paper' && !test) REC.work = PAPER.map((t, k) => ({ s: t, a: aOf('w' + k) }));\n    else if (d.work === 'test' && test && lineOn) REC.work = TESTW.map((t, k) => ({ s: hid('work') ? '' : t, a: late('w' + k) }));\n    if (d.eqBox && !test) { const ea = from ? Math.abs(2 * insA - 1) : 1; REC.eq = { lines: from && insA < 0.5 ? EQ[from] : EQ[s.inside], a: (1 - lidA) * aOf('eq') * ea }; }\n    const n = REC.dots.length;\n    REC.said = (test ? 'A sealed industrial DC supply with two terminals, its test load ' + (last === 'ten' ? 'at 10 ohms' : 'left open')\n      : 'A sealed box with two terminals, its lid ' + (lidA < 0.5 ? 'open, showing ' + INSIDE_SAID[s.inside] : 'shut') + ', and its load dial at ' + DIAL[dial].name.replace('Ω', 'ohms')) +\n      '. Below, a graph of terminal volts against amps with ' + n + ' dot' + (n === 1 ? '' : 's') + (lineOn ? ' on one straight line.' : '.');\n    return { y0: 4, y1: 356 };\n  }\n  // Two lines on one graph: the battery's nearly flat, the supply's drooping, and a marker across both.\n  function drawStiff(d, st) {\n    const tl = d.tl || {}, aOf = (k, du) => (tl[k] != null ? demo(tl[k], du || 0.8) : 1);\n    const X = (a) => SX0 + a / 20 * (SX1 - SX0), Y = (q) => SYB - q / 100 * (SYB - SYT);\n    const s = stateOf(d), m = s.mk * (tl.mk != null ? K.ease(aOf('mk', 1.2)) : 1);\n    ln(44, 13.5, 66, 13.5, 's1'); tx(72, 18, 'Battery, ' + nm(BV) + NB + 'V behind ' + nm(BRI) + NB + 'Ω', 'tl', 'start');\n    ln(44, 31.5, 66, 31.5, 's2'); tx(72, 36, 'Supply, ' + nm(PV) + NB + 'V behind ' + nm(PRI) + NB + 'Ω', 'tl', 'start');\n    ln(SX0, SYB, SX0, SYT - 6, 'ax'); ln(SX0, SYB, SX1 + 6, SYB, 'ax');\n    [0, 25, 50, 75, 100].forEach((t) => { ln(SX0 - 4, Y(t), SX0, Y(t), 'ax'); tx(SX0 - 7, Y(t) + 4.5, String(t), 'tk', 'end'); });\n    [5, 10, 15, 20].forEach((t) => { ln(X(t), SYB, X(t), SYB + 4, 'ax'); tx(X(t), SYB + 18, String(t), 'tk'); });\n    tx(SX0 + 4, SYT - 12, 'Terminal volts, % of open', 'kl', 'start');\n    tx(SX1, SYB + 34, 'Amps', 'kl', 'end');\n    // each line grows out from 100 % on the volts axis\n    const grow = (V0, R, a, cls) => { const e = 20 * K.ease(a); if (e > 0.01) ln(X(0), Y(100), X(e), Y(pct(V0, R, e)), cls); };\n    grow(BV, BRI, aOf('b'), 's1'); grow(PV, PRI, aOf('s'), 's2');\n    part(aOf('bn'), 0, () => { const y = Y(pct(BV, BRI, 20)); tx(SX1 + 8, y - 1, 'Short: ' + nm(BV / BRI) + NB + 'A,', 'rb', 'start'); tx(SX1 + 8, y + 15, 'worked out', 'rb', 'start'); });\n    part(aOf('sn'), 0, () => { const y = Y(pct(PV, PRI, 20)); tx(SX1 + 8, y + 4, 'Short: ' + f1(PV / PRI) + NB + 'A,', 'rs', 'start'); tx(SX1 + 8, y + 20, 'worked out', 'rs', 'start'); });\n    part(aOf('mk', 0.4), 0, () => {\n      ln(X(m), SYT, X(m), SYB, 'mk');\n      circ(X(m), Y(pct(BV, BRI, m)), 4.5, 'm1'); circ(X(m), Y(pct(PV, PRI, m)), 4.5, 'm2');\n      tx(X(m) + 5, SYB - 8, nm(m) + NB + 'A', 'tl', 'start');\n    });\n    REC.tileL = ['Battery at ' + nm(m) + NB + 'A', 'Supply at ' + nm(m) + NB + 'A'];\n    REC.tiles = [f1(pct(BV, BRI, m)) + NB + '%, ' + f1(BV - BRI * m) + NB + 'V', f1(pct(PV, PRI, m)) + NB + '%, ' + f1(PV - PRI * m) + NB + 'V'];\n    REC.said = 'Terminal volts as a percentage of open against amps. The battery\\'s line stays nearly flat. The supply\\'s line droops. A marker at ' + nm(m) + ' amps crosses both.';\n    return { y0: 4, y1: 342 };\n  }\n  // A battery block with a dead short across its terminals; after the answer, the current it would push.\n  function drawBlk(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);\n    drawBox(BX, BY, { kind: 'blk', lidA: 0, insA: 1 });\n    W([[BX + BW + 4.5, 40], [214, 40], [214, 112], [BX + BW + 4.5, 112]], 'shortw');\n    tx(226, 62, 'Dead short', 'wn', 'start');\n    if (!sv) { rc(224, 72, 30, 22, 'pill', 6); tx(239, 87.5, '?', 'rd'); }\n    else part(late('isc'), 0, () => { rc(224, 72, 60, 22, 'pill', 6); tx(254, 87.5, fx(BLK_I, 0) + NB + 'A', 'rd'); });\n    part(late('never'), 0, () => { tx(226, 114, 'worked out,', 'wn', 'start'); tx(226, 131, 'never tested', 'wn', 'start'); });\n    REC.said = 'A battery block, 12.6 volts behind 6.95 milliohms, with a dead short across its terminals.' + (sv ? ' The short would carry ' + fx(BLK_I, 0) + ' amps, worked out, never tested.' : '');\n    return { y0: 4, y1: 140 };\n  }\n  // A voltmeter across a box's open terminals, with its reading.\n  function meterOut(by, reading) {\n    const yT = by + RT, yB = by + RB, xm = 196, ym = by + 64, w = twid(reading) + 14;\n    W([[BX + BW + 4.5, yT], [xm, yT], [xm, ym - 11]]); circ(xm, ym, 11, 'mtr'); tx(xm, ym + 4.5, 'V', 'ml'); W([[xm, ym + 11], [xm, yB], [BX + BW + 4.5, yB]]);\n    rc(214, ym - 11, w, 22, 'pill', 6); tx(214 + w / 2, ym + 4.5, reading, 'rd');\n  }\n  // The bus and its equivalent, both open; after the answer, the current still going round inside the bus.\n  function drawPair(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0), eq = { V: nm(VOC) + NB + 'V', R: nm(RTH) + NB + 'Ω' };\n    [[12, 'net', 'Lesson 1\\'s bus'], [156, 'thev', 'The equivalent']].forEach((b) => {\n      drawBox(BX, b[0], Object.assign({ kind: b[1], lidA: 0, insA: 1 }, eq));\n      meterOut(b[0], nm(VOC) + NB + 'V');\n      tx(212, b[0] + RB + 4.5, b[2], 'nm', 'start');\n    });\n    const circA = (VC - VB) / (RI + RI);\n    part(late('circ'), 0, () => { arrowSeg({ x: 48, y: 40 }, { x: 92, y: 40 }); arrowSeg({ x: 92, y: 112 }, { x: 48, y: 112 }); tx(70, 32, nm(circA) + NB + 'A', 'rd'); });\n    part(late('zero'), 0, () => tx(110, 177, '0' + NB + 'A', 'rd'));\n    REC.said = 'Lesson 1\\'s bus and one 26 volt source behind 0.05 ohms, each with its terminals open and reading 26 volts.' + (sv ? ' Inside the bus, 10 amps still flows round from the charger into the battery. The equivalent carries none.' : '');\n    return { y0: 4, y1: 286 };\n  }\n  // A box holding 24 V behind 2 Ω with 6 Ω across; below it, its equivalent.\n  function drawDiv(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);\n    const eq = { V: nm(DIV_V) + NB + 'V', R: nm(DIV_R) + NB + 'Ω', I: nm(DIV_I) + NB + 'A' };\n    drawBox(BX, BY, { kind: 'div', lidA: 0, insA: 1 });\n    if (!d.nort) {\n      tx(176, 70, 'Looking in:', 'tl', 'start');\n      if (sv) part(late('eqv'), 0, () => tx(176, 90, eq.R, 'rd', 'start')); else tx(176, 90, '?' + NB + 'Ω', 'rd', 'start');\n      drawBox(BX, 156, Object.assign({ kind: 'thev', lidA: sv ? 1 - late('eqv') : 1, insA: 1, cover: ['Its equivalent', '? behind ?'] }, eq));\n    } else {\n      tx(176, 70, 'Open: ' + eq.V, 'tl', 'start');\n      tx(176, 90, 'Looking in: ' + eq.R, 'tl', 'start');\n      drawBox(BX, 156, Object.assign({ kind: 'nort', from: 'thev', insA: sv ? late('swap') : 0, lidA: 0 }, eq));\n    }\n    REC.said = 'A box holding a 24 volt source behind 2 ohms, with 6 ohms across its terminals. Below it, its equivalent' +\n      (d.nort ? (sv ? ': a 12 amp current source with 1.5 ohms across it.' : ': 18 volts behind 1.5 ohms.') : (sv ? ': 18 volts behind 1.5 ohms.' : ', still shut.'));\n    return { y0: 4, y1: 286 };\n  }\n  // A charger feeding a battery bank through cables; after the answer, the voltage at the bank.\n  function drawChg(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);\n    rc(16, 66, 74, 76, 'boxF', 8); tx(53, 99, 'Charger', 'nm'); tx(53, 119, nm(CHG.V) + NB + 'V', 'tb');\n    W([[94.5, 80], [112, 80]]); rc(112, 75, 32, 10, 'res', 1.5); W([[144, 80], [270, 80], [270, 100]]);\n    ln(257, 100, 283, 100, 'plL'); ln(264, 108, 276, 108, 'plS');\n    W([[270, 108], [270, 128], [94.5, 128]]);\n    circ(90, 80, 4.5, 'term'); circ(90, 128, 4.5, 'term');\n    tx(128, 42, 'Cables', 'nm'); tx(128, 58, nm(CHG.mR) + NB + 'mΩ, there and back', 'tl');\n    arrowSeg({ x: 166, y: 80 }, { x: 214, y: 80 }); tx(190, 98, nm(CHG.I) + NB + 'A', 'rd');\n    tx(270, 148, 'Battery bank', 'nm');\n    if (!sv) { rc(290, 93, 30, 22, 'pill', 6); tx(305, 108.5, '?', 'rd'); }\n    else part(late('vb'), 0, () => { rc(288, 93, 50, 22, 'pill', 6); tx(313, 108.5, f1(CHG_VB) + NB + 'V', 'rd'); });\n    REC.said = 'A charger at 14.4 volts feeding a battery bank at 50 amps through cables of 10 milliohms.' + (sv ? ' The bank gets ' + f1(CHG_VB) + ' volts.' : '');\n    return { y0: 26, y1: 156 };\n  }\n  // Lesson 1's bus seen from the battery; after the answer, the charger's voltage and the currents.\n  function drawBus(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);\n    const yT = 60, yB = 170, a = 56, b = 170, c = 284;\n    W([[a, yT], [c, yT]]); W([[a, yB], [c, yB]]);\n    circ(b, yT, 3, 'jn'); circ(b, yB, 3, 'jn');\n    branch(a, yT, yB, [{ t: 'res', lab: nm(RI) + NB + 'Ω', c: 82 }, { t: 'src', c: 140 }]);\n    branch(b, yT, yB, [{ t: 'res', lab: nm(RLOAD) + NB + 'Ω', c: 115 }]);\n    branch(c, yT, yB, [{ t: 'res', lab: nm(RI) + NB + 'Ω', c: 82 }, { t: 'cell', lab: nm(VB) + NB + 'V', c: 140 }]);\n    if (!sv) tx(a + 18, 144.5, '?' + NB + 'V', 'tl', 'start'); else part(late('vc'), 0, () => tx(a + 18, 144.5, nm(STOP_VC) + NB + 'V', 'rd', 'start'));\n    tx(a, 188, 'Charger', 'nm'); tx(b, 188, 'Load', 'nm'); tx(c, 188, 'Battery', 'nm');\n    tx(64, 52, 'Bus', 'tl', 'start');\n    const ic = (STOP_VC - VB) / RI, il = VB / RLOAD;\n    part(late('arrows'), 0, () => {\n      arrowSeg({ x: a, y: 124 }, { x: a, y: 100 }); tx(a - 10, 116.5, nm(ic) + NB + 'A', 'rd', 'end');\n      arrowSeg({ x: b, y: 134 }, { x: b, y: 160 }); tx(b - 10, 151.5, nm(il) + NB + 'A', 'rd', 'end');\n      tx(c - 10, 116.5, '0' + NB + 'A', 'rd', 'end'); tx(94, 52, nm(VB) + NB + 'V', 'rd', 'start');\n    });\n    part(late('seen'), 0, () => { rc(10, 34, 216, 162, 'dash', 10); tx(14, 28, 'Seen from the battery', 'kl', 'start'); });\n    REC.said = 'Lesson 1\\'s bus: a charger behind 0.1 ohms, a 2.5 ohm load, and a 25 volt battery behind 0.1 ohms.' +\n      (sv ? ' With the charger at 26 volts, the bus sits at 25 volts, 10 amps goes from the charger to the load, and the battery takes none.' : '');\n    return { y0: 14, y1: 202 };\n  }\n  // The picture for a step now; returns what it drew, for the checks.\n  function scene(i, st) {\n    const d = STEPS[i];\n    art.textContent = '';\n    into = null;\n    REC = { texts: [], work: null, tiles: null, tileL: null, eq: null, said: '', dots: [] };\n    const box = d.pic === 'main' ? drawMain(i, d, st) : d.pic === 'stiff' ? drawStiff(d, st) : d.pic === 'blk' ? drawBlk(d, st)\n      : d.pic === 'pair' ? drawPair(d, st) : d.pic === 'div' ? drawDiv(d, st) : d.pic === 'chg' ? drawChg(d, st) : drawBus(d, st);\n    svg.setAttribute('viewBox', '0 ' + box.y0 + ' 340 ' + (box.y1 - box.y0));\n    svg.setAttribute('aria-label', REC.said);\n    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent);\n    return REC;\n  }\n  function paint() { const r = scene(at(), S[at()]); applyTiles(r); applyWork(r.work); applyEq(r.eq); el('side').hidden = sideEmpty(); }\n\n  // ---------- the readouts, the working and the equation lines: built once, filled from each state ----------\n  const TILE = [0, 1, 2].map(() => {\n    const l = K.el('span', { class: 'k-label' }), v = K.el('b'), t = K.el('div', { class: 'tile' }, l, v);\n    el('tiles').appendChild(t);\n    return { t, l, v };\n  });\n  const fadeEl = (n, a) => { n.style.opacity = a >= 0.999 ? '' : String(Math.max(0, Math.round(a * 1000) / 1000)); n.style.visibility = a <= 0.001 ? 'hidden' : ''; };\n  function applyTiles(r) {\n    el('tiles').hidden = !r.tiles;\n    if (!r.tiles) return;\n    TILE.forEach((x, k) => { const on = k < r.tiles.length; x.t.hidden = !on; if (!on) return; x.l.textContent = r.tileL[k]; x.v.textContent = r.tiles[k]; });\n  }\n  function applyWork(w) {\n    const box = el('work');\n    box.textContent = '';\n    (w || []).forEach((x) => { const p = box.appendChild(K.el('p', {})); write(p, x.s); fadeEl(p, x.s ? x.a : 0); });\n    box.hidden = !(w && w.length);\n  }\n  function applyEq(e) {\n    el('eq').hidden = !e;\n    if (!e) return;\n    [0, 1].forEach((k) => { const p = el('eq' + k); write(p, e.lines[k]); fadeEl(p, e.a); });\n  }\n  const sideEmpty = () => ['ctl', 'tiles', 'work', 'eq'].every((id) => el(id).hidden);\n\n  // ---------- words: amber key terms, units kept with their numbers, footnote marks left out ----------\n  const UNIT_GAP = /(\\d) (A|V|W|Ω|mΩ|S|%)(?![A-Za-z])/g;\n  function write(node, s) {\n    node.textContent = '';\n    String(s || '').replace(/\\[\\^\\d+\\]/g, '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {\n      if (!seg) return;\n      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }\n      const re = /\\*([^*]+)\\*/g;\n      let from = 0, mm;\n      while ((mm = re.exec(seg))) {\n        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));\n        node.appendChild(K.el('span', { class: 'term' }, mm[1]));\n        from = mm.index + mm[0].length;\n      }\n      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));\n    });\n  }\n  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = Math.round(p.step), d = STEPS[i], st = S[i];\n    if (!anim.playing() && !waiting) T = Infinity;\n    if (i !== lastStep) {\n      lastStep = i; enter('stepbox'); mode = 'open'; applyOpen(i);\n      if (d.show && d.dur) play(d.dur, true); else { waiting = false; anim.pause(); T = Infinity; }\n    } else if (sig() !== lastSig) {\n      // Dan moved a control: a new dial setting drops its dot, and whatever was playing settles at once.\n      const was = lastSig.split('|')[0];\n      lastSig = sig();\n      if (has(d, 'dial') && String(CTL.dial.get()) !== was) DOTS.add(K.clamp(Math.round(CTL.dial.get()), 0, 7));\n      if (anim.playing()) anim.pause();\n      T = Infinity; mode = 'free'; waiting = false;\n    }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const sv = solved(st);\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    const test = d.pic === 'main' && stateOf(d).mode === 'test';\n    el('c-dial').hidden = !has(d, 'dial') || test;\n    el('c-lid').hidden = !has(d, 'lid') || test;\n    el('c-ins').hidden = !has(d, 'inside') || test;\n    el('c-mode').hidden = !has(d, 'mode');\n    el('c-reads').hidden = !has(d, 'reads') || !test;\n    el('c-mk').hidden = !has(d, 'mk');\n    el('ctl').hidden = ['c-dial', 'c-lid', 'c-ins', 'c-mode', 'c-reads', 'c-mk'].every((id) => el(id).hidden);\n    paint();\n    replayBtn.el.hidden = !d.show || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      b.setLabel(opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });\n    el('answers').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sv;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    write(fb, d.show ? '' : st.res === 'right' ? 'That\\'s it.' : st.res === 'shown' ? 'Here is the working.' :\n      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sv && st.tries === 0;\n    const closing = el('closing');\n    closing.hidden = !(d.closing && sv);\n    write(closing, d.closing && sv ? CLOSING : '');\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sv);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const IX = (name) => STEPS.findIndex((d) => d.name === name);\n  const openSt = () => blank();\n  const solvedSt = () => Object.assign(blank(), { res: 'right' });\n  // A step drawn in the state given, finished, as it opens (or with some controls set): what it shows.\n  function drawn(i, st, over) {\n    const d = STEPS[i], keep = { s: S[i], T, mode, dots: DOTS, reads: READS, last: LAST };\n    S[i] = st; T = Infinity; mode = 'open'; FORCE = true; OVR = over || null;\n    DOTS = new Set(d.dots || []); READS = new Set(d.reads || []); LAST = lastOf(d);\n    try { return scene(i, st); } finally { S[i] = keep.s; T = keep.T; mode = keep.mode; DOTS = keep.dots; READS = keep.reads; LAST = keep.last; FORCE = false; OVR = null; paint(); }\n  }\n  const allOf = (r) => r.texts.concat((r.work || []).map((w) => w.s), r.tiles || [], r.eq ? r.eq.lines : []).join('|') + '|' + r.said;\n\n  K.check('Any linear circuit, no matter how complex, can be simplified to a single voltage source with a series resistance: lesson 1\\'s bus and one 26 V source behind 0.05 Ω give the same terminal volts and amps at all eight dial settings, and swapping the inside moves no dot', () => {\n    const same = DIAL.every((D) => { const a = busAt(D.R), b = thevAt(D.R), r = dialAt(DIAL.indexOf(D)); return near(a.V, b.V, 1e-9) && near(a.I, b.I, 1e-6) && near(a.V, r.V, 1e-9) && near(a.I, r.I, 1e-6); });\n    const k = IX('Swap the inside'), dots = ['net', 'thev', 'nort'].map((x) => drawn(k, openSt(), { inside: x }).dots.join(';'));\n    return same && near(VOC, 26, 1e-12) && near(RTH, 0.05, 1e-12) && dots[0] === dots[1] && dots[1] === dots[2] && dots[0].split(';').length === 8;\n  }, { source: SRC1 });\n  K.check('All linear circuits can be simplified to a single current source in parallel with a single resistor: 520 A with 0.05 Ω across gives the bus\\'s volts and amps at every dial setting, 26 V open and 520 A shorted', () =>\n    DIAL.every((D) => { const a = busAt(D.R), b = nortAt(D.R); return near(a.V, b.V, 1e-9) && near(a.I, b.I, 1e-6); }) &&\n    near(nortAt(Infinity).V, 26, 1e-9) && near(nortAt(0).I, 520, 1e-9) && near(ISC, VOC / RTH, 1e-9));\n  K.check('The Thevenin resistance is the ratio of the open-circuit voltage to the short-circuit current: 26 ÷ (270 + 250) = 0.05 Ω, the same as two 0.1 Ω in parallel, and the supply\\'s 200 V over its 39.7 A short end gives back 5.04 Ω', () =>\n    near(VC / RI, 270, 1e-9) && near(VB / RI, 250, 1e-9) && near(VOC / ISC, 0.05, 1e-12) && near(RI * RI / (RI + RI), 0.05, 1e-12) &&\n    f1(SISC) === '39.7' && near(SV0 / SISC, SR, 1e-12) && f2(SR) === '5.04', { source: SRC2 });\n  K.check('An industrial dc power supply showed 200 V open-circuit, dropping to 133 V when a 10 Ω resistor was connected: By test draws those two dots, at 0 A and 13.3 A, and its working reads 133 ÷ 10 = 13.3 A, 200 − 133 = 67 V and 67 ÷ 13.3 = 5.04 Ω', () => {\n    const r = drawn(IX('The supply\\'s resistance'), solvedSt()), c = CFG.test;\n    return r.dots.join(';') === 'open@' + r1(gx(c, 0)) + ',' + r1(gy(c, 200)) + ';ten@' + r1(gx(c, 13.3)) + ',' + r1(gy(c, 133)) &&\n      r.work.map((w) => w.s).join('|') === ['133 ÷ 10 = 13.3' + NB + 'A', '200 − 133 = 67' + NB + 'V', '67 ÷ 13.3 = 5.04' + NB + 'Ω'].join('|') &&\n      r.texts.indexOf('Short, 39.7' + NB + 'A,') >= 0;\n  }, { source: SRC4 });\n  K.check('A real battery can be modelled as an ideal battery in series with a resistor: 12.6 V behind 0.05 Ω gives 12.1 V, 96.0 % of open, at 10 A and a 252 A short end; the 200 V supply behind 5.04 Ω gives 149.6 V, 74.8 %, and 39.7 A', () => {\n    const r = drawn(IX('Stiff and soft'), openSt());\n    return near(BV - BRI * 10, 12.1, 1e-9) && near(PV - PRI * 10, 149.6, 1e-9) &&\n      r.tiles[0] === '96.0' + NB + '%, 12.1' + NB + 'V' && r.tiles[1] === '74.8' + NB + '%, 149.6' + NB + 'V' &&\n      r.texts.indexOf('Short: 252' + NB + 'A,') >= 0 && r.texts.indexOf('Short: 39.7' + NB + 'A,') >= 0;\n  });\n  K.check('The eight dial settings give 0.00, 2.59, 5.15, 10.20, 20.00, 47.27, 173.33 and 520.00 A at 26.00, 25.87, 25.74, 25.49, 25.00, 23.64, 17.33 and 0.00 V; at 2.5 Ω the working reads 26 ÷ (2.5 + 0.05) = 10.20 A and 26 − 0.05 × 10.20 = 25.49 V; every inside\\'s equation ends in V = 26 − 0.05 × I', () => {\n    const want = [[0, 26], [2.59, 25.87], [5.15, 25.74], [10.2, 25.49], [20, 25], [47.27, 23.64], [173.33, 17.33], [520, 0]];\n    const ok = DIAL.every((D, k) => { const o = dialAt(k); return f2(o.I) === f2(want[k][0]) && f2(o.V) === f2(want[k][1]); });\n    const r = drawn(IX('Look inside'), openSt());\n    return ok && r.work[0].s === '26 ÷ (2.5 + 0.05) = 10.20' + NB + 'A' && r.work[1].s === '26 − 0.05 × 10.20 = 25.49' + NB + 'V' &&\n      r.tiles.join('|') === ['2.5' + NB + 'Ω', '25.49' + NB + 'V', '10.20' + NB + 'A'].join('|') && r.eq.lines[0] === 'Network: 10 × (27 − V) + 10 × (25 − V) = I' &&\n      ['net', 'thev', 'nort'].every((k) => EQ[k][1] === 'Terminals: V = 26 − 0.05 × I') && EQ.nort[0] === 'Norton: I = 520 − V ÷ 0.05';\n  });\n  K.check('Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint', () => {\n    const fromRule = { blk: BLK_I, half: dialAt(4).I, divR: DIV_R, divN: DIV_I, supR: SR, chg: CHG_VB, stop: STOP_VC };\n    const slipRule = { blk: [BLK.V / BLK.mR, BLK.V * BLK.mR], half: [dialAt(3).I, VOC / 1.25], divR: [DIV.Rs + DIV.Rp, DIV.Rs], divN: [DIV_V * DIV_R, DIV_V / DIV.Rs],\n      supR: [SRL, SV0 / SI], chg: [CHG.V, CHG.V - CHG.I * CHG.mR / 100], stop: [VB, VB * RLOAD / (RLOAD + RI)] };\n    return STEPS.every((d) => {\n      if (d.kind !== 'typed') return true;\n      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit }, half = 0.5 * Math.pow(10, -d.decimals);\n      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);\n      return Math.abs(d.answer - fromRule[d.ans]) <= half && r.state === 'right' && u.state === 'right' &&\n        d.slips.every((s, k) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint && Math.abs(s.value - slipRule[d.ans][k]) <= half; });\n    });\n  });\n  K.check('Before a puzzle is checked, its picture and readouts never show its answer, and once checked they do: 1813 A, 20.00 A, 1.5 Ω, 12 A, 5.04 Ω with its 39.7 A end, 13.9 V and 26 V; the pair shows its 10 A going round only after', () => {\n    const o = (n) => allOf(drawn(IX(n), openSt())), s = (n) => allOf(drawn(IX(n), solvedSt()));\n    const hasT = (t, x) => t.indexOf(x) >= 0, A = (v) => v + NB + 'A', V = (v) => v + NB + 'V', R = (v) => v + NB + 'Ω';\n    return !hasT(o('Short a battery'), '1813') && hasT(s('Short a battery'), A('1813')) &&\n      !hasT(o('Look inside'), '20.00') && !hasT(o('Halve the load'), '20.00') && !hasT(o('Halve the load'), '25.00') && hasT(s('Halve the load'), A('20.00')) &&\n      !hasT(o('Find the resistance'), '1.5') && hasT(s('Find the resistance'), R('1.5')) &&\n      !hasT(o('Its Norton current'), A('12')) && hasT(s('Its Norton current'), A('12')) &&\n      !hasT(o('The supply\\'s resistance'), '5.04') && !hasT(o('The supply\\'s resistance'), '39.7') && hasT(s('The supply\\'s resistance'), R('5.04')) &&\n      !hasT(o('Charger cables'), '13.9') && hasT(s('Charger cables'), V('13.9')) &&\n      !hasT(o('Stop charging'), V('26')) && hasT(s('Stop charging'), V('26')) &&\n      !hasT(o('What it copies'), A('10')) && hasT(s('What it copies'), A('10'));\n  });\n  K.check('At every dial setting, the current dot\\'s name stays clear of the short end\\'s label, the 26 V label, the line\\'s label and the axis title, and neither line runs through its label', () => {\n    const c = CFG.dial, fixed = [tbox(334, 180, 'Short, 520' + NB + 'A', 'end'), tbox(334, 197, 'worked out, never tested', 'end'), tbox(GX0 - 7, gy(c, VOC) + 4.5, '26 V', 'end'),\n      tbox(LINE_LAB.x, LINE_LAB.y, 'The box\\'s line'), tbox(GX0 + 4, GYT - 18, 'Terminal volts')];\n    const labs = DIAL.every((D, k) => { if (k === 7) return true; const o = dialAt(k), b = tbox(gx(c, o.I) + 7, gy(c, o.V) - 8, D.name + ': ?'); return fixed.every((f) => !ovl(b, f, 1)); });\n    const clear = (cc, s, Vat) => { const b = tbox(LINE_LAB.x, LINE_LAB.y, s); for (let x = b.x0; x <= b.x1; x += 2) { const a = (x - GX0) / (GX1 - GX0) * cc.amax; if (!(gy(cc, Vat(a)) < b.y0 - 3)) return false; } return true; };\n    const t = CFG.test, tl = tbox(gx(t, SI) + 7, gy(t, SV1) - 8, '10 Ω');\n    return labs && clear(c, 'The box\\'s line', (a) => VOC - RTH * a) && clear(t, 'The supply\\'s line', (a) => SV0 - SR * a) &&\n      !ovl(tl, tbox(334, 180, 'Short, 39.7 A,', 'end'), 1) && !ovl(tbox(gx(t, 0) + 7, gy(t, SV0) - 8, 'open'), tbox(GX0 + 4, GYT - 18, 'Terminal volts'), 1);\n  });\n  K.check('Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer\\'s motion within 2.5 s', () => {\n    const keepT = T, keepMode = mode, keep = { dots: DOTS, reads: READS, last: LAST };\n    const timed = (i, st, md) => {\n      const keepS = S[i], d = STEPS[i];\n      S[i] = st; mode = md; T = Infinity; latest = 0; earliest = Infinity; FORCE = true;\n      DOTS = new Set(d.dots || []); READS = new Set(d.reads || []); LAST = lastOf(d);\n      try { scene(i, st); } finally { S[i] = keepS; FORCE = false; }\n      return { late: latest, early: earliest };\n    };\n    const ok = STEPS.every((d, i) => {\n      if (d.show) { const r = timed(i, openSt(), 'open'); return r.late > 0 && r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }\n      const r = timed(i, solvedSt(), 'run');\n      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;\n    });\n    T = keepT; mode = keepMode; DOTS = keep.dots; READS = keep.reads; LAST = keep.last; paint();\n    return ok;\n  });\n\n  K.ready();\n</script>",
+  "title": "The box and its line",
+  "brief": "The one thing you should see is each load setting's dot landing on the same straight line, whether the box holds lesson 1's bus or one source behind 0.05 Ω, when you turn the load dial.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Any linear circuit, no matter how complex, can be simplified to a single voltage source with a series resistance: lesson 1's bus and one 26 V source behind 0.05 Ω give the same terminal volts and amps at all eight dial settings, and swapping the inside moves no dot",
+     "ok": true,
+     "source": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem"
+    },
+    {
+     "label": "All linear circuits can be simplified to a single current source in parallel with a single resistor: 520 A with 0.05 Ω across gives the bus's volts and amps at every dial setting, 26 V open and 520 A shorted",
+     "ok": true
+    },
+    {
+     "label": "The Thevenin resistance is the ratio of the open-circuit voltage to the short-circuit current: 26 ÷ (270 + 250) = 0.05 Ω, the same as two 0.1 Ω in parallel, and the supply's 200 V over its 39.7 A short end gives back 5.04 Ω",
+     "ok": true,
+     "source": "https://webpages.charlotte.edu/~sherlock/elet3113/Nilsson3rdCh4.pdf"
+    },
+    {
+     "label": "An industrial dc power supply showed 200 V open-circuit, dropping to 133 V when a 10 Ω resistor was connected: By test draws those two dots, at 0 A and 13.3 A, and its working reads 133 ÷ 10 = 13.3 A, 200 − 133 = 67 V and 67 ÷ 13.3 = 5.04 Ω",
+     "ok": true,
+     "source": "https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf"
+    },
+    {
+     "label": "A real battery can be modelled as an ideal battery in series with a resistor: 12.6 V behind 0.05 Ω gives 12.1 V, 96.0 % of open, at 10 A and a 252 A short end; the 200 V supply behind 5.04 Ω gives 149.6 V, 74.8 %, and 39.7 A",
+     "ok": true
+    },
+    {
+     "label": "The eight dial settings give 0.00, 2.59, 5.15, 10.20, 20.00, 47.27, 173.33 and 520.00 A at 26.00, 25.87, 25.74, 25.49, 25.00, 23.64, 17.33 and 0.00 V; at 2.5 Ω the working reads 26 ÷ (2.5 + 0.05) = 10.20 A and 26 − 0.05 × 10.20 = 25.49 V; every inside's equation ends in V = 26 − 0.05 × I",
+     "ok": true
+    },
+    {
+     "label": "Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint",
+     "ok": true
+    },
+    {
+     "label": "Before a puzzle is checked, its picture and readouts never show its answer, and once checked they do: 1813 A, 20.00 A, 1.5 Ω, 12 A, 5.04 Ω with its 39.7 A end, 13.9 V and 26 V; the pair shows its 10 A going round only after",
+     "ok": true
+    },
+    {
+     "label": "At every dial setting, the current dot's name stays clear of the short end's label, the 26 V label, the line's label and the axis title, and neither line runs through its label",
+     "ok": true
+    },
+    {
+     "label": "Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "dial",
+    "lid",
+    "inside",
+    "mode",
+    "mk"
+   ],
+   "readouts": [],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 14,
+     "step": 1,
+     "steps": [
+      "The box and its line",
+      "Short a battery",
+      "Look inside",
+      "Halve the load",
+      "Swap the inside",
+      "What it copies",
+      "Both numbers on paper",
+      "Find the resistance",
+      "The other end",
+      "Its Norton current",
+      "Two readings",
+      "The supply's resistance",
+      "Stiff and soft",
+      "Charger cables",
+      "Stop charging"
+     ],
+     "value": 0
+    },
+    {
+     "id": "dial",
+     "kind": "control",
+     "label": "Load dial",
+     "min": 0,
+     "max": 7,
+     "step": 1,
+     "log": false,
+     "value": 0,
+     "shown": true
+    },
+    {
+     "id": "lid",
+     "kind": "toggle",
+     "label": "Lid open",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    },
+    {
+     "id": "inside",
+     "kind": "choice",
+     "label": "Inside the box",
+     "options": [
+      "net",
+      "thev",
+      "nort"
+     ],
+     "labels": [
+      "Network",
+      "Thevenin",
+      "Norton"
+     ],
+     "value": "net",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "mode",
+     "kind": "choice",
+     "label": "Mode",
+     "options": [
+      "dial",
+      "test"
+     ],
+     "labels": [
+      "Dial",
+      "By test"
+     ],
+     "value": "dial",
+     "index": 0,
+     "shown": false
+    },
+    {
+     "id": "mk",
+     "kind": "control",
+     "label": "Marker current",
+     "min": 0,
+     "max": 20,
+     "step": 0.5,
+     "log": false,
+     "value": 10,
+     "shown": false,
+     "snap": [
+      10
+     ]
+    }
+   ],
+   "actions": [
+    "Read open",
+    "Read on 10 Ω",
+    "Clear readings",
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "Demonstration"
+   ],
+   "answers": [
+    {
+     "id": "a-blk",
+     "answer": 1813,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-half",
+     "answer": 20,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-divR",
+     "answer": 1.5,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-divN",
+     "answer": 12,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-supR",
+     "answer": 5.04,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-chg",
+     "answer": 13.9,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-stop",
+     "answer": 26,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T13:51:45.391Z",
+  "applied": [
+   {
+    "path": "practice.text",
+    "problem": "Two over-reaches: \"turn each voltage source into a wire\" is true only for fixed sources (a controlled source stays in), and the 2133 A extrapolated from one 50 A test is presented as the figure for protection, more certain than the lesson allows."
+   },
+   {
+    "path": "interactive.ignores",
+    "problem": "It says every figure except 200 V and 133 V is an example value, but the 10 Ω test load is also from the source, and many figures are worked out rather than chosen."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

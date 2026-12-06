@@ -1,0 +1,264 @@
+{
+  "report": {
+    "ok": true,
+    "errors": [],
+    "overflow": false,
+    "clipped": [],
+    "checks": [
+      {
+        "label": "Any linear circuit, no matter how complex, can be simplified to a single voltage source with a series resistance: lesson 1's bus and one 26 V source behind 0.05 Ω give the same terminal volts and amps at all eight dial settings, and swapping the inside moves no dot",
+        "ok": true,
+        "source": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem"
+      },
+      {
+        "label": "All linear circuits can be simplified to a single current source in parallel with a single resistor: 520 A with 0.05 Ω across gives the bus's volts and amps at every dial setting, 26 V open and 520 A shorted",
+        "ok": true
+      },
+      {
+        "label": "The Thevenin resistance is the ratio of the open-circuit voltage to the short-circuit current: 26 ÷ (270 + 250) = 0.05 Ω, the same as two 0.1 Ω in parallel, and the supply's 200 V over its 39.7 A short end gives back 5.04 Ω",
+        "ok": true,
+        "source": "https://webpages.charlotte.edu/~sherlock/elet3113/Nilsson3rdCh4.pdf"
+      },
+      {
+        "label": "An industrial dc power supply showed 200 V open-circuit, dropping to 133 V when a 10 Ω resistor was connected: By test draws those two dots, at 0 A and 13.3 A, and its working reads 133 ÷ 10 = 13.3 A, 200 − 133 = 67 V and 67 ÷ 13.3 = 5.04 Ω",
+        "ok": true,
+        "source": "https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf"
+      },
+      {
+        "label": "A real battery can be modelled as an ideal battery in series with a resistor: 12.6 V behind 0.05 Ω gives 12.1 V, 96.0 % of open, at 10 A and a 252 A short end; the 200 V supply behind 5.04 Ω gives 149.6 V, 74.8 %, and 39.7 A",
+        "ok": true
+      },
+      {
+        "label": "The eight dial settings give 0.00, 2.59, 5.15, 10.20, 20.00, 47.27, 173.33 and 520.00 A at 26.00, 25.87, 25.74, 25.49, 25.00, 23.64, 17.33 and 0.00 V; at 2.5 Ω the working reads 26 ÷ (2.5 + 0.05) = 10.20 A and 26 − 0.05 × 10.20 = 25.49 V; every inside's equation ends in V = 26 − 0.05 × I",
+        "ok": true
+      },
+      {
+        "label": "Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint",
+        "ok": true
+      },
+      {
+        "label": "Before a puzzle is checked, its picture and readouts never show its answer, and once checked they do: 1813 A, 20.00 A, 1.5 Ω, 12 A, 5.04 Ω with its 39.7 A end, 13.9 V and 26 V; the pair shows its 10 A going round only after",
+        "ok": true
+      },
+      {
+        "label": "At every dial setting, the current dot's name stays clear of the short end's label, the 26 V label, the line's label and the axis title, and neither line runs through its label",
+        "ok": true
+      },
+      {
+        "label": "Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s",
+        "ok": true
+      }
+    ],
+    "sweep": {
+      "ok": true,
+      "problems": []
+    },
+    "controls": [
+      "step",
+      "dial",
+      "lid",
+      "inside",
+      "mode",
+      "mk"
+    ],
+    "readouts": [],
+    "outputs": [],
+    "inputs": [
+      {
+        "id": "step",
+        "kind": "stepper",
+        "label": "Screen",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "steps": [
+          "The box and its line",
+          "Short a battery",
+          "Look inside",
+          "Halve the load",
+          "Swap the inside",
+          "What it copies",
+          "Both numbers on paper",
+          "Find the resistance",
+          "The other end",
+          "Its Norton current",
+          "Two readings",
+          "The supply's resistance",
+          "Stiff and soft",
+          "Charger cables",
+          "Stop charging"
+        ],
+        "value": 0
+      },
+      {
+        "id": "dial",
+        "kind": "control",
+        "label": "Load dial",
+        "min": 0,
+        "max": 7,
+        "step": 1,
+        "log": false,
+        "value": 0,
+        "shown": true
+      },
+      {
+        "id": "lid",
+        "kind": "toggle",
+        "label": "Lid open",
+        "options": [
+          false,
+          true
+        ],
+        "value": false,
+        "shown": false
+      },
+      {
+        "id": "inside",
+        "kind": "choice",
+        "label": "Inside the box",
+        "options": [
+          "net",
+          "thev",
+          "nort"
+        ],
+        "labels": [
+          "Network",
+          "Thevenin",
+          "Norton"
+        ],
+        "value": "net",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "mode",
+        "kind": "choice",
+        "label": "Mode",
+        "options": [
+          "dial",
+          "test"
+        ],
+        "labels": [
+          "Dial",
+          "By test"
+        ],
+        "value": "dial",
+        "index": 0,
+        "shown": false
+      },
+      {
+        "id": "mk",
+        "kind": "control",
+        "label": "Marker current",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "log": false,
+        "value": 10,
+        "shown": false,
+        "snap": [
+          10
+        ]
+      }
+    ],
+    "actions": [
+      "Read open",
+      "Read on 10 Ω",
+      "Clear readings",
+      "Answer 1",
+      "Answer 2",
+      "Answer 3",
+      "Check",
+      "Why?",
+      "Play again",
+      "Back",
+      "Continue",
+      "Start again",
+      "Demonstration"
+    ],
+    "answers": [
+      {
+        "id": "a-blk",
+        "answer": 1813,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-half",
+        "answer": 20,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-divR",
+        "answer": 1.5,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-divN",
+        "answer": 12,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-supR",
+        "answer": 5.04,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-chg",
+        "answer": 13.9,
+        "accept": [],
+        "ok": true
+      },
+      {
+        "id": "a-stop",
+        "answer": 26,
+        "accept": [],
+        "ok": true
+      }
+    ],
+    "written": [],
+    "ready": true,
+    "warnings": [],
+    "widths": [
+      {
+        "width": 340,
+        "ok": true
+      },
+      {
+        "width": 720,
+        "ok": true
+      },
+      {
+        "width": 1040,
+        "ok": true
+      }
+    ]
+  },
+  "moved": [
+    "step = 1",
+    "dial = 5.25",
+    "lid = true",
+    "inside = \"thev\"",
+    "mode = \"test\"",
+    "mk = 15",
+    "pressed \"Read open\""
+  ],
+  "shots": [
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-360-light.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-360-light-moved.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-360-light-end.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-360-dark.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-360-dark-moved.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-360-dark-end.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-1280-light.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-1280-light-moved.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-1280-light-end.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-1280-dark.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-1280-dark-moved.png",
+    "/home/user/Study-App/build/electrical/circuit-analysis/i4.a9-1280-dark-end.png"
+  ]
+}

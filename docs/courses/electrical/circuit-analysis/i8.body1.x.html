@@ -1,0 +1,886 @@
+<!-- kind: process -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 58rem; }
+  .lead, .caption, .task, .why, .fb, .closing, .done { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  #prog { max-width: 36rem; }
+  #prog .k-stepper { gap: 0; }
+  #prog .k-stepper .k-label, #prog .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .fig { width: 100%; max-width: 28rem; }
+  .scene { display: block; width: 100%; }
+  .ctl { max-width: 28rem; }
+  .ctl > * + * { margin-top: 12px; }
+  /* Three readouts wrap to two rows on a phone, so no word splits. */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; max-width: 28rem; }
+  .tile { background: var(--k-sunk); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .tile .k-label { display: block; }
+  .tile b { display: block; margin-top: 2px; font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--k-ink); }
+  .tile b.wr { color: var(--k-warn); }
+  .tile .sub { display: block; font-size: .95rem; color: var(--k-muted); }
+  .scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .res { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .plateL { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
+  .scene .plateS { stroke: var(--k-ink); stroke-width: 4; stroke-linecap: round; }
+  .scene .plate { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .scene .jn { fill: var(--k-ink); }
+  .scene .jnT { fill: var(--k-accent); }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .blade { stroke: var(--k-accent2); stroke-width: 4; stroke-linecap: round; }
+  .scene .outline { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .hlbox { fill: var(--k-fill2); }
+  .scene .short { fill: none; stroke: var(--k-accent); stroke-width: 2; stroke-dasharray: 4 3; }
+  .scene .tap { fill: transparent; cursor: pointer; }
+  .scene .tap:focus { outline: none; }
+  .scene .frz { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .axis { stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .zero { stroke: var(--k-line); stroke-width: 1; }
+  .scene .tS { fill: none; stroke: var(--k-ink); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .tD { fill: none; stroke: var(--k-accent); stroke-width: 2.25; stroke-dasharray: 6 4; }
+  .scene .tX { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
+  .scene .lvl { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .scene .dotS { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .ja { stroke: var(--k-accent); stroke-width: 2; }
+  .scene .jh { fill: var(--k-accent); }
+  .scene .ca { fill: var(--k-accent2); }
+  .scene .xx { stroke: var(--k-warn); stroke-width: 2.5; stroke-linecap: round; }
+  .scene .tl { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tm { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .nm { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .kl { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .wr { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .scene .qbig { font: 800 16px var(--k-font); fill: var(--k-accent2); }
+  .scene .qq { font-weight: 800; fill: var(--k-accent2); }
+  .acts, .nav, .replay, .picks, .answers { max-width: 36rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done, .closing { line-height: 1.6; }
+  .closing { font-weight: 600; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead" id="lead">Example circuits: a capacitor or a contactor coil, switched on or off, with each value traced against time.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="fig" id="fig">
+      <svg class="scene" id="scene" viewBox="0 0 340 372" width="100%" role="img" aria-label="">
+        <g id="art"></g>
+        <rect id="tap" class="tap" x="50" y="0" width="68" height="52" role="button" tabindex="0" aria-label="The switch: tap to flip it" display="none"></rect>
+      </svg>
+    </div>
+    <div class="ctl" id="ctl"><div id="c-circ"></div><div id="c-shut"></div><div id="c-opened"></div><div id="c-rp"></div></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+    <p class="closing" id="closing" hidden></p>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every trace is worked from the circuit drawn: in each τ, a value covers 63% of the gap left.</p>
+
+<script>
+  // ---------- helpers ----------
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  // The lesson's own sources, each restated by a check.
+  const SRC_AAC = 'https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/voltage-current-calculations/';
+  const SRC_UTAH = 'https://my.ece.utah.edu/~ece2210/ECE22xx_Week05_F20.pdf';
+  const SRC_UH = 'https://courses.egr.uh.edu/ECE/ECE2202/Trombetta%20Lecture%20Notes/Notes.SingleTimeConstantCircuits.pdf';
+  const SRC_MSU = 'https://openbooks.lib.msu.edu/collegephysics2/chapter/rl-circuits-2';
+  const NB = ' ';
+  // Three significant figures, as the lesson writes them: 2.53, 0.316, 11.4, 4; whole volts from 100 up.
+  const g3 = (v) => (Math.abs(v) >= 100 ? String(Math.round(v)) : String(Number(v.toPrecision(3))));
+  const fK = (r) => g3(r / 1000) + ' kΩ';
+  const fR = (r) => (r < 1000 ? r + ' Ω' : fK(r));
+  const fmA = (a) => g3(a * 1000) + ' mA';
+  // A time as the lesson writes it: 0.2 s, 25 ms, 8.1 ms, 1.15 ms, 0.119 ms.
+  function fT(sec, unit) {
+    if (unit === 's') return String(Number(sec.toPrecision(3))) + ' s';
+    const ms = sec * 1000;
+    return (ms >= 2 ? String(Number(ms.toFixed(1))) : String(Number(ms.toPrecision(3)))) + ' ms';
+  }
+
+  // ---------- the rule (pure) ----------
+  // With a steady supply, every value moves from its start to its end as end + (start - end) e^(-t/tau).
+  // The start is what cannot jump (a capacitor's voltage, a coil's current); the end treats the
+  // capacitor as open and the inductance as a short; tau = R C or L / R, with R seen from the part's
+  // terminals with the supply shorted.
+  const RCA = { V: 12, R1: 6000, R2: 3000, C: 100e-6, unit: 's', cLab: '100 µF' };
+  const RCB = { V: 24, R1: 1000, R2: 3000, C: 50e-6, unit: 'ms', cLab: '50 µF' };
+  const RLA = { V: 24, L: 1.2, R: 48, unit: 'ms' };
+  const RLQ = { V: null, L: 0.5, R: 10, unit: 's' };
+  const IOFF = 0.5;
+  const RPS = [10, 22, 47, 100, 220, 470, 1000, 2200, 4700, 10000];
+  function rcOf(c) {
+    const Rth = c.R1 * c.R2 / (c.R1 + c.R2), tau = Rth * c.C, vEnd = c.V * c.R2 / (c.R1 + c.R2);
+    const vC = (t) => (t < 0 ? 0 : vEnd * (1 - Math.exp(-t / tau)));
+    const vR1 = (t) => (t < 0 ? 0 : c.V - vC(t));
+    const iC = (t) => (t < 0 ? 0 : vR1(t) / c.R1 - vC(t) / c.R2);
+    return { c, Rth, tau, vEnd, vC, vR1, iC, iEnd: c.V / (c.R1 + c.R2), slip: c.R1 * c.C };
+  }
+  function rlOf(c) {
+    const tau = c.L / c.R, iEnd = c.V == null ? 1 : c.V / c.R;
+    const iL = (t) => (t < 0 ? 0 : iEnd * (1 - Math.exp(-t / tau)));
+    const vL = (t) => (t < 0 ? 0 : (c.V || 0) * Math.exp(-t / tau));
+    return { c, tau, iEnd, iL, vL };
+  }
+  // Switch off: the coil's 0.5 A flows on round its winding and the resistor across it.
+  function offOf(Rp) {
+    const tau = RLA.L / (RLA.R + Rp), kick = IOFF * Rp;
+    const iL = (t) => (t < 0 ? IOFF : IOFF * Math.exp(-t / tau));
+    const vCoil = (t) => (t < 0 ? RLA.V : -kick * Math.exp(-t / tau));
+    return { Rp, tau, kick, contacts: RLA.V + kick, iL, vCoil, red: kick > RLA.V };
+  }
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // pic: what is drawn; ctl: the controls a SHOW step offers; open: what it opens with; tl: when parts
+  // arrive in a demonstration ([start, length] for motion); after: the motion after a right answer.
+  const STEPS = [
+    { kind: 'typed', name: "A coil's time constant", pic: 'rlq', still: false, after: { lab: 0.1 }, rdur: 0.7,
+      ans: 'tq', unit: 's', decimals: 2, answer: 0.05, want: '0.05 s',
+      slips: [{ value: 5, hint: 'That multiplies L by R. For a coil, τ is L divided by R.' },
+        { value: 20, hint: 'That is R over L. Put the henrys on top.' }],
+      task: 'A coil of 0.5 H sits in series with 10 Ω. What is its time constant?',
+      hint: 'For a coil, divide the henrys by the ohms.',
+      why: 'τ = L ÷ R = 0.5 ÷ 10 = 0.05 s.[^1] That is the coil from Differential equations. Here you find the R to use on any circuit.' },
+    { show: true, name: 'The capacitor holds', pic: 'on', ctl: ['circ', 'shut'], open: { circ: 'rc', shut: true }, still: { circ: 'rc', shut: true },
+      tl: { blade: [0.5, 0.5], jump: 1.1, sweep: [1.1, 2.0], marks: 3.3 }, dur: 3.9,
+      text: "Here is a capacitor circuit. A 12 V supply feeds 6 kΩ, then 3 kΩ and an uncharged 100 µF capacitor side by side. The switch closes. At the [[freeze line]], the capacitor's voltage carries straight across at 0 V.[^2] Its rule says why. A capacitor's current is C times how fast its voltage changes. A sudden jump in voltage would need an infinite current. So the held 0 V is where the whole circuit starts." },
+    { kind: 'typed', name: 'Current at the first instant', pic: 'rc0', still: false, after: { lab: 0.1, jump: 0.5, sweep: [0.5, 1.2], marks: 1.8 }, rdur: 2.4,
+      ans: 'i6', unit: 'mA', decimals: 1, answer: 2.0, want: '2.0 mA',
+      slips: [{ value: 1.33, hint: 'That treats the capacitor as open. Open is the end. At the start it holds 0 V, like a short.' },
+        { value: 0, hint: "The capacitor's voltage holds, but its current is free to jump. The 6 kΩ has the full 12 V across it." },
+        { value: 4.0, hint: 'That is 12 V across the 3 kΩ. The 3 kΩ sits beside the capacitor, so it has 0 V across it.' }],
+      task: 'Same circuit, at the first instant. The capacitor still holds 0 V. What current flows through the 6 kΩ resistor?',
+      hint: 'Hold the capacitor at 0 V. Then use Ohm\'s law on the 6 kΩ.',
+      why: 'The capacitor holds 0 V. So the 3 kΩ beside it has 0 V across it and carries nothing. The 6 kΩ has the full 12 V across it. 12 V ÷ 6 kΩ = 2.0 mA. All of it flows into the capacitor.' },
+    { show: true, name: 'The coil holds', pic: 'on', ctl: ['circ', 'shut'], open: { circ: 'rl', shut: true }, still: { circ: 'rl', shut: true },
+      tl: { blade: [0.5, 0.5], jump: 1.1, sweep: [1.1, 2.0], marks: 3.3 }, dur: 3.9,
+      text: "Now the contactor coil, 1.2 H with a 48 Ω winding, on 24 V. The switch closes. The coil's current carries straight across at 0 A. The voltage across its inductance jumps from 0 to the full 24 V. Capacitor current and coil voltage can both change instantly.[^3] What holds is a capacitor's voltage and a coil's current. A coil's voltage is L times how fast its current changes. So a jump in its current would need an infinite voltage." },
+    { kind: 'pick', name: 'What jumps?', pic: 'rc0p', still: false, after: { jump: 0.2, sweep: [0.2, 1.2], marks: 1.5 }, rdur: 2.1,
+      task: "The RC circuit's switch closes on the uncharged capacitor. What does the capacitor's current do at that instant?",
+      opts: ['It jumps straight to its largest value', 'It cannot change, so it starts at 0', 'It climbs slowly from 0', 'It waits until the voltage has built'],
+      want: 'It jumps straight to its largest value',
+      hint: "Only the capacitor's voltage has to hold.",
+      hints: { 'It cannot change, so it starts at 0': "That rule is for the capacitor's voltage. Its current is free to jump.",
+        'It climbs slowly from 0': "The slow climb is the capacitor's voltage. Its current starts at its biggest and dies away.",
+        'It waits until the voltage has built': 'Current flows from the first instant. That is how the voltage builds at all.' },
+      why: "The capacitor's voltage holds at 0 V, so the full 12 V sits across the 6 kΩ. 2 mA flows into the capacitor at once, then dies away as its voltage builds. Hold the capacitor's voltage and the coil's current. The other two are free to jump." },
+    { show: true, name: 'The end', pic: 'end', ctl: ['shut'], open: { shut: true }, still: { shut: true },
+      tl: { blade: [0.5, 0.5], jump: 1.1, sweep: [1.1, 1.8], marks: 3.0, open: 3.4 }, dur: 4.0,
+      text: "Now the end. Long after the switch, nothing is changing any more. A capacitor's current is C times a rate of change that is now zero. So no current flows into it. In the same way, no voltage sits across a coil's inductance. Treat the capacitor as an open circuit and the inductance as a short.[^4] The 12 V then divides across 6 kΩ and 3 kΩ in series. The capacitor ends at 12 × 3 ÷ 9 = 4 V." },
+    { kind: 'typed', name: 'Where it ends', pic: 'endq', still: false, after: { lab: 0.1 }, rdur: 0.7,
+      ans: 've', unit: 'V', decimals: 0, answer: 18, want: '18 V',
+      slips: [{ value: 24, hint: 'That leaves out the divider. With the capacitor open, the 1 kΩ and 3 kΩ share the 24 V.' },
+        { value: 6, hint: "That is the 1 kΩ's share. The capacitor sits across the 3 kΩ." },
+        { value: 0, hint: 'That is where an uncharged capacitor starts. At the end it is an open circuit.' }],
+      task: 'A 24 V supply feeds 1 kΩ, then 3 kΩ and a capacitor side by side. What voltage does the capacitor end at?',
+      hint: 'Treat the capacitor as open. Then the 1 kΩ and 3 kΩ share the 24 V.',
+      why: 'With the capacitor open, 24 V drives 6 mA through 4 kΩ. The 3 kΩ and the capacitor across it both end at 6 mA × 3 kΩ = 18 V.' },
+    { show: true, name: 'The time constant', pic: 'tau',
+      tl: { short: [0.5, 0.6], hl: 1.2, seen: 1.8, tau: 2.4, slip: [3.0, 0.6], slipX: 3.5 }, dur: 4.1,
+      text: 'The time constant is R times C.[^5] R is the [[Thevenin resistance]] seen by the capacitor, as in lesson 4.[^6] Turn the supply off, which shorts it. Then look in from the capacitor\'s terminals. The 6 kΩ and 3 kΩ sit in parallel, making 2 kΩ. So τ = 2 kΩ × 100 µF = 0.2 s. After one τ it has covered about 63% of the way.[^7] That is 4 × 0.632 = 2.53 V. The 6 kΩ alone would give 0.6 s. That is three times too slow.' },
+    { kind: 'typed', name: 'The resistance it sees', pic: 'tauq', still: false, after: { lab: 0.1 }, rdur: 0.7,
+      ans: 'tb', unit: 'ms', decimals: 1, answer: 37.5, want: '37.5 ms',
+      slips: [{ value: 50, hint: 'That uses only the 1 kΩ. Short the supply, and the capacitor sees 1 kΩ and 3 kΩ in parallel.' },
+        { value: 150, hint: 'That uses only the 3 kΩ. With the supply shorted, the 1 kΩ sits in parallel with it.' },
+        { value: 200, hint: 'With the supply shorted, the two resistors sit in parallel across the capacitor, not in series.' }],
+      task: 'The same 24 V circuit: 1 kΩ, then 3 kΩ beside a 50 µF capacitor. What is its time constant?',
+      hint: 'Short the supply and find the resistance the capacitor sees. Then multiply by C.',
+      why: 'Short the supply. The capacitor then sees 1 kΩ and 3 kΩ in parallel: 1 × 3 ÷ 4 = 0.75 kΩ. τ = 750 Ω × 50 µF = 37.5 ms.' },
+    { show: true, name: "The coil's three numbers", pic: 'rl3', ctl: ['shut'], open: { shut: true }, still: { shut: true },
+      tl: { blade: [0.4, 0.5], jump: 0.9, sweep: [0.9, 1.8], marks: 2.8, short: [3.2, 0.5], hl: 3.2, seen: 3.5, tau: 3.8 }, dur: 4.4,
+      text: 'The coil follows the same three steps. Its current starts at 0 A, because it cannot jump. At the end the inductance acts as a short. So the winding alone limits it: 24 ÷ 48 = 0.5 A. With the supply shorted, the inductance sees only its own 48 Ω. So τ = 1.2 ÷ 48 = 25 ms.[^1] After about five time constants, 125 ms, the current is more than 99% of its final value.[^8]' },
+    { kind: 'typed', name: 'One time constant on', pic: 'rltq', still: false, after: { lab: 0.1 }, rdur: 0.7,
+      ans: 'i1', unit: 'A', decimals: 3, answer: 0.316, want: '0.316 A',
+      slips: [{ value: 0.5, hint: 'That is the end. One time constant covers only 63% of the way.' },
+        { value: 0.184, hint: 'That is the gap still left. The current has covered 63% of the way to 0.5 A.' }],
+      task: 'The contactor coil, 1.2 H with 48 Ω, is switched onto 24 V. What current flows after one time constant, 25 ms?',
+      hint: 'One time constant covers 63% of the way from the start to the end.',
+      why: 'It starts at 0 A and ends at 0.5 A. After one τ it has covered 0.632 of the gap: 0.5 × 0.632 = 0.316 A.' },
+    { show: true, name: 'Switch off', pic: 'off', ctl: ['rp', 'opened'], open: { rp: 3, opened: true }, still: { rp: 9, opened: true },
+      tl: { blade: [0.5, 0.5], jump: 1.1, sweep: [1.1, 1.8], marks: 3.0 }, dur: 3.6,
+      text: "Now the switch opens, with a resistor across the coil. The coil's 0.5 A cannot stop at once. It carries on, round through the resistor. So the coil's voltage at the first instant is 0.5 A times that resistance. With 100 Ω it is 50 V, and τ = 1.2 ÷ 148 = 8.1 ms. With 10 kΩ the kick is 5 kV, and the open contacts see 5024 V. That is the spike a freewheel diode is there to stop." },
+    { kind: 'typed', name: 'The kick', pic: 'kick', still: false, after: { lab: 0.1, jump: 0.3, sweep: [0.3, 1.2], marks: 1.6 }, rdur: 2.2,
+      ans: 'kick', unit: 'V', decimals: 0, answer: 500, want: '500 V',
+      slips: [{ value: 24, hint: "That is the supply. With the switch open, the coil's 0.5 A carries on through the 1 kΩ." },
+        { value: 0, hint: "The coil's current cannot stop at once. It flows on through the resistor." },
+        { value: 524, hint: "That is across the open contacts. It is the coil's voltage plus the 24 V supply." }],
+      task: 'The coil carries 0.5 A. Its switch opens with 1 kΩ across the coil. What voltage appears across the coil at the first instant?',
+      hint: "The coil's 0.5 A flows on through the 1 kΩ. Use Ohm's law.",
+      why: "The coil's current holds at 0.5 A and flows on through the 1 kΩ. 0.5 A × 1 kΩ = 500 V. It is the reverse way round to the supply." },
+    { kind: 'typed', name: 'How fast it dies', pic: 'offtau', still: false, after: { lab: 0.1 }, rdur: 0.7,
+      ans: 'toff', unit: 'ms', decimals: 2, answer: 1.15, want: '1.15 ms',
+      slips: [{ value: 25, hint: 'That is the switch-on time constant. Now the current also flows through the 1 kΩ.' },
+        { value: 1.2, hint: "Include the coil's own 48 Ω. The current flows through both." }],
+      task: 'Same coil, 1.2 H with a 48 Ω winding, switched off with 1 kΩ across it. What is the time constant of its decay?',
+      hint: 'Add the winding and the resistor. Then divide L by that.',
+      why: 'With the switch open, the current flows round the winding and the 1 kΩ. The inductance sees 48 + 1000 = 1048 Ω. τ = 1.2 ÷ 1048 = 1.15 ms. A bigger resistor kicks harder but dies faster.' },
+    { kind: 'typed', name: 'Mixed: one τ in', pic: 'mix', still: false, closing: true, after: { lab: 0.1 }, rdur: 0.7,
+      ans: 'mix', unit: 'V', decimals: 1, answer: 11.4, accept: [11.3], want: '11.4 V',
+      slips: [{ value: 18, hint: 'That is the end. 37.5 ms is one time constant, which covers only 63% of the way.' },
+        { value: 15.2, hint: 'The end is 18 V, not 24 V. Take 63% of 18 V.' },
+        { value: 6.6, hint: 'That is the gap still left. The capacitor has covered 63% of it.' }],
+      task: 'A 24 V supply feeds 1 kΩ, then 3 kΩ and an uncharged 50 µF capacitor side by side. The switch closes. What does the capacitor hold after 37.5 ms?',
+      hint: 'Find the end and τ first. Then see how many time constants 37.5 ms is.',
+      why: 'It starts at 0 V and ends at 18 V, with τ = 37.5 ms. So 37.5 ms is one τ, which covers 0.632 of the gap: 18 × 0.632 = 11.4 V.' },
+  ];
+  const CLOSING = "You now have the whole toolkit, from Kirchhoff's laws to the first instant. A circuit with both a coil and a capacitor needs the second-order equations from Differential equations.";
+  const FINISH = 'Three numbers describe a switching transient. The start comes from what cannot jump. The end comes with the capacitor open and the coil shorted. τ comes from the resistance the part sees with the supply shorted.';
+  const PICK = 'Tap one of the answers.';
+  // The motion when Dan flips the switch himself.
+  const FL = { blade: [0.1, 0.4], jump: 0.6, sweep: [0.6, 1.3], marks: 1.9, open: 2.2 }, FLIP_DUR = 2.8;
+
+  // ---------- each step's state ----------
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, mode = 'open';
+  let REC = null, latest = 0, earliest = Infinity, FORCE = false, OVR = null;
+  const has = (d, k) => !!d.ctl && d.ctl.indexOf(k) >= 0;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const CTL = {
+    circ: K.choice({ id: 'circ', label: 'Circuit', options: [{ value: 'rc', label: 'Capacitor' }, { value: 'rl', label: 'Coil' }], value: 'rc', into: '#c-circ' }),
+    shut: K.toggle({ id: 'shut', label: 'Close the switch', hint: 'Tapping the switch in the drawing does the same', value: true, into: '#c-shut' }),
+    opened: K.toggle({ id: 'opened', label: 'Open the switch', hint: 'Tapping the switch in the drawing does the same', value: true, into: '#c-opened' }),
+    rp: K.control({ id: 'rp', label: 'Resistor across the coil', min: 0, max: 9, step: 1, value: 3, fmt: (k) => fR(RPS[K.clamp(Math.round(k), 0, 9)]), into: '#c-rp' }),
+  };
+  const CK = ['circ', 'shut', 'opened', 'rp'];
+  const sig = () => CK.map((k) => String(CTL[k].get())).join('|');
+  const pickBtns = [0, 1, 2, 3].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; mode = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') { st.tries += 1; if (st.tries >= 2) { st.res = 'shown'; st.why = true; st.pick = d.want; startRun(i); } return; }
+    startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || finished) return;
+    applyOpen(i);
+    mode = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; waiting = false; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  // What a screen opens with: its controls where it says.
+  function applyOpen(i) {
+    const o = STEPS[i].open || {};
+    Object.keys(o).forEach((k) => { if (CTL[k]) CTL[k].set(o[k], true); });
+    lastSig = sig();
+  }
+  // The state a step's picture shows: its own controls where Dan has them, the rest as it opens.
+  function stateOf(d) {
+    const o = d.open || {};
+    const g = (k) => (OVR && OVR[k] !== undefined ? OVR[k] : !FORCE && has(d, k) ? CTL[k].get() : o[k]);
+    const k = g('rp');
+    return { circ: g('circ') === 'rl' ? 'rl' : 'rc', shut: g('shut') !== false, opened: g('opened') !== false, rp: RPS[K.clamp(Math.round(k == null ? 3 : +k), 0, 9)] };
+  }
+  // The switch in the drawing flips the same toggle as the control under it.
+  const tap = el('tap');
+  function tapSwitch() {
+    const d = STEPS[at()];
+    if (finished) return;
+    if (has(d, 'shut')) CTL.shut.set(!CTL.shut.get());
+    else if (has(d, 'opened')) CTL.opened.set(!CTL.opened.get());
+  }
+  tap.addEventListener('click', tapSwitch);
+  tap.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapSwitch(); } });
+
+  // One animation plays each demonstration, the motion after an answer and a flip of the switch;
+  // with reduced motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && !waiting && T !== Infinity) { T = Infinity; paint(); } });
+  let waiting = false, seen = true;
+  function play(dur, wait) {
+    waiting = false;
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }
+    motionEnd = dur; T = 0;
+    if (wait && !seen) { anim.pause(); waiting = true; return; }
+    anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const svg = el('scene'), art = el('art');
+  if (typeof IntersectionObserver === 'function') {
+    seen = false;
+    const watch = new IntersectionObserver((es) => {
+      seen = es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.3);
+      if (seen && waiting && !finished) { waiting = false; anim.play(); }
+    }, { threshold: [0, 0.15, 0.3, 0.5, 0.75, 1] });
+    watch.observe(svg);
+  }
+  let into = null;
+  const add_ = (n) => (into || art).appendChild(n);
+  function arr(t0, d) { if (t0 + d > latest) latest = t0 + d; if (t0 < earliest) earliest = t0; return K.arrive(T, t0, d); }
+  function part(a, rise, draw) { if (a <= 0.001) return; const g = add_(K.svg('g')); K.fade(g, Math.min(1, a), rise); const keep = into; into = g; draw(); into = keep; }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add_(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add_(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add_(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r: r1(r) }));
+  const pth = (d, cls) => add_(K.svg('path', { class: cls, d }));
+  const poly = (pts) => 'M' + pts.map((p) => r1(p[0]) + ' ' + r1(p[1])).join(' L');
+  function tx(x, y, s, cls, anchor) {
+    const t = add_(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }));
+    String(s).split('?').forEach((p, k) => { if (k) t.appendChild(K.svg('tspan', { class: 'qq' }, '?')); if (p) t.appendChild(document.createTextNode(p)); });
+    return t;
+  }
+  // A small arrowhead pointing r, l, u or d, its tip at (x, y): current along a wire.
+  function head(x, y, dir) {
+    const v = { r: [1, 0], l: [-1, 0], u: [0, -1], d: [0, 1] }[dir], bx = x - v[0] * 8, by = y - v[1] * 8;
+    pth('M' + r1(x) + ' ' + r1(y) + ' L' + r1(bx - v[1] * 4.5) + ' ' + r1(by + v[0] * 4.5) + ' L' + r1(bx + v[1] * 4.5) + ' ' + r1(by - v[0] * 4.5) + ' Z', 'ca');
+  }
+  // The arrow beside a jump at the freeze line, from the value before to the value after.
+  function arrowY(x, ya, yb) {
+    const dir = yb < ya ? -1 : 1;
+    ln(x, ya, x, yb - dir * 6, 'ja');
+    pth('M' + r1(x) + ' ' + r1(yb) + ' L' + r1(x - 4) + ' ' + r1(yb - dir * 8) + ' L' + r1(x + 4) + ' ' + r1(yb - dir * 8) + ' Z', 'jh');
+  }
+
+  // ---------- the circuits (top 134 units) ----------
+  function battery(label, shortA) {
+    ln(34, 30, 34, 70, 'wire'); ln(21, 70, 47, 70, 'plateL'); ln(28, 79, 40, 79, 'plateS'); ln(34, 79, 34, 124, 'wire');
+    tx(52, 80, label, 'tl', 'start');
+    if (shortA > 0.001) part(shortA, 0, () => { pth('M34 46 H14 V106 H34', 'short'); circ(34, 46, 2.5, 'jnT'); circ(34, 106, 2.5, 'jnT'); tx(52, 97, 'shorted', 'kl', 'start'); });
+  }
+  // closed: 1 with the blade down on its contact, 0 lifted 30 degrees.
+  function drawSwitch(closed) {
+    ln(34, 30, 62, 30, 'wire');
+    const a = -(1 - K.clamp(closed, 0, 1)) * 30 * Math.PI / 180;
+    ln(66, 30, 66 + 36 * Math.cos(a), 30 + 36 * Math.sin(a), 'blade');
+    circ(66, 30, 4, 'term'); circ(102, 30, 4, 'term');
+  }
+  function drawRC(v) {
+    const c = v.c;
+    battery(v.vLab, v.shortA || 0);
+    drawSwitch(v.closed);
+    ln(106, 30, 124, 30, 'wire');
+    if (v.hlA > 0.001) part(v.hlA, 0, () => { box(119, 18, 58, 24, 'hlbox', 6); box(192, 52, 24, 50, 'hlbox', 6); });
+    box(124, 23, 48, 14, 'res', 2); tx(148, 16, fK(c.R1), 'tl');
+    ln(172, 30, 268, 30, 'wire'); circ(204, 30, 3, 'jn');
+    ln(204, 30, 204, 57, 'wire'); box(197, 57, 14, 40, 'res', 2); ln(204, 97, 204, 124, 'wire'); tx(191, 82, fK(c.R2), 'tl', 'end');
+    ln(268, 30, 268, 73, 'wire'); ln(254, 73, 282, 73, 'plate'); ln(254, 81, 282, 81, 'plate'); ln(268, 81, 268, 124, 'wire');
+    if (v.cLab) tx(290, 82, v.cLab, 'tl', 'start');
+    ln(34, 124, 268, 124, 'wire'); circ(204, 124, 3, 'jn');
+    if (v.openA > 0.001) part(v.openA, 0, () => tx(290, 98, 'open', 'nm', 'start'));
+    if (v.curText && v.curA > 0.001) part(v.curA, 0, () => { head(197, 30, 'r'); tx(186, 48, v.curText, 'nm'); if (v.cur3) tx(191, 98, v.cur3, 'nm', 'end'); });
+    if (v.capV && v.capVA > 0.001) part(v.capVA, 0, () => tx(290, 114, v.capV, 'nm', 'start'));
+    if (v.seenText && v.seenA > 0.001) part(v.seenA, 0, () => tx(120, 116, 'capacitor sees ' + v.seenText, 'kl'));
+  }
+  function drawRL(v) {
+    const c = v.c, isOff = v.card === 'off';
+    battery(v.vLab, v.shortA || 0);
+    drawSwitch(v.closed);
+    ln(106, 30, 132, 30, 'wire');
+    box(120, 8, 158, 48, 'outline', 10);
+    if (v.hlA > 0.001) part(v.hlA, 0, () => box(207, 18, 58, 24, 'hlbox', 6));
+    pth('M132 30 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0 a7 7 0 0 1 14 0', 'wire');
+    ln(188, 30, 212, 30, 'wire'); box(212, 23, 48, 14, 'res', 2); ln(260, 30, 300, 30, 'wire'); ln(300, 30, 300, 124, 'wire'); ln(34, 124, 300, 124, 'wire');
+    tx(160, 50, c.L + ' H', 'tl'); tx(236, 50, c.R + ' Ω', 'tl');
+    if (v.coilLab) tx(199, 72, 'contactor coil', 'kl');
+    if (isOff) {
+      circ(112, 30, 3, 'jn'); ln(112, 30, 112, 92, 'wire'); ln(112, 92, 176, 92, 'wire'); box(176, 85, 48, 14, 'res', 2); ln(224, 92, 300, 92, 'wire'); circ(300, 92, 3, 'jn');
+      tx(200, 114, fR(v.Rp), 'tl');
+      tx(80, 54, 'contacts', v.red ? 'wr' : 'tl');
+      head(300, 64, 'd');
+      if (v.open) { head(150, 92, 'l'); head(112, 60, 'u'); tx(206, 78, 'current carries on', 'kl'); }
+      else head(170, 124, 'l');
+    }
+    if (v.seenText && v.seenA > 0.001) part(v.seenA, 0, () => tx(167, 116, 'inductance sees ' + v.seenText, 'kl'));
+    if (v.tq) part(v.tqA == null ? 1 : v.tqA, 0, () => tx(167, 100, v.tq, 'nm'));
+  }
+
+  // ---------- the traces against time (below the circuit) ----------
+  // Time runs from 1.5 tau before the switch to 5 tau after; the freeze line stands at the switch.
+  const X0 = 24, X1 = 324, PRE = 1.5, SPAN = 6.5, XF = X0 + PRE / SPAN * (X1 - X0), HS = 50, HD = 34;
+  function specOf(card, m) {
+    if (card === 'rc') return { tau: m.tau, list: [
+      { kind: 'S', key: 'S', name: 'Capacitor voltage', f: m.vC, lo: 0, hi: m.vEnd, endV: m.vEnd, hold: 'holds 0 V', end: 'end ' + g3(m.vEnd) + ' V' },
+      { kind: 'D', key: 'iC', name: 'Capacitor current', f: m.iC, lo: 0, hi: m.c.V / m.c.R1, jump: fmA(m.c.V / m.c.R1) },
+      { kind: 'D', key: 'vR', name: fK(m.c.R1) + ' voltage', f: m.vR1, lo: 0, hi: m.c.V, jump: g3(m.c.V) + ' V' }] };
+    if (card === 'rl') return { tau: m.tau, list: [
+      { kind: 'S', key: 'S', name: 'Coil current', f: m.iL, lo: 0, hi: m.iEnd, endV: m.iEnd, hold: 'holds 0 A', end: 'end ' + g3(m.iEnd) + ' A' },
+      { kind: 'D', key: 'D', name: 'Inductance voltage', f: m.vL, lo: 0, hi: m.c.V, jump: g3(m.c.V) + ' V' }] };
+    return { tau: m.tau, list: [
+      { kind: 'S', key: 'S', name: 'Coil current', f: m.iL, lo: 0, hi: IOFF, endV: 0, fall: true, hold: 'holds ' + g3(IOFF) + ' A', end: 'end 0 A' },
+      { kind: 'D', key: 'D', name: 'Coil voltage', f: m.vCoil, lo: -m.kick, hi: RLA.V, jump: 'reversed', pre: '+' + RLA.V + ' V', zero: true }] };
+  }
+  const SV = (card, m, o) => Object.assign({ sp: specOf(card, m), frac: 1, jumpA: 1, holdA: 1, endA: 1, tauA: 1, tauLab: null, tauLabA: 1,
+    slip: null, slipA: 0, slipXA: 0, q: null, axTau: null, axTauA: 1, ax5: null, ax5A: 1, only: false }, o || {});
+  function drawStrips(v, y0) {
+    const sp = v.sp, tau = sp.tau, list = v.only ? sp.list.slice(0, 1) : sp.list;
+    const xt = (t) => X0 + (t / tau + PRE) / SPAN * (X1 - X0);
+    const tEnd = 5 * tau * K.clamp(v.frac, 0, 1);
+    const geo = [];
+    let yS = y0 + 16;
+    list.forEach((s) => { const H = s.kind === 'S' ? HS : HD, P = yS + 16; geo.push({ s, S: yS, P, B: P + H, H }); yS = P + H + 10; });
+    const ya = geo[geo.length - 1].B + 8;
+    tx(XF, y0 + 10, 'freeze line', 'tm');
+    ln(XF, y0 + 14, XF, ya, 'frz');
+    geo.forEach((gm) => {
+      const s = gm.s, P = gm.P, B = gm.B, H = gm.H, yv = (val) => B - (val - s.lo) / (s.hi - s.lo) * H;
+      tx(300, gm.S + 11, s.name, 'tl', 'end');
+      ln(306, gm.S + 7, 328, gm.S + 7, s.kind === 'S' ? 'tS' : 'tD');
+      if (s.zero) ln(X0, yv(0), X1, yv(0), 'zero');
+      const fb = s.f(-1e-9), fa = s.f(0);
+      if (s.kind === 'S' && v.endA > 0.001) part(v.endA, 0, () => {
+        const ye = yv(s.endV);
+        ln(X0, ye, X1, ye, 'lvl');
+        tx(XF - 6, s.fall ? ye - 4 : ye + 13, s.end, 'tl', 'end');
+      });
+      if (s.kind === 'S' && v.slip && v.slipA > 0.001) part(v.slipA, 0, () => {
+        const fs = (t) => s.endV * (1 - Math.exp(-t / v.slip)), pts = [];
+        for (let k = 0; k <= 60; k++) { const t = 5 * tau * k / 60; pts.push([xt(t), yv(fs(t))]); }
+        pth(poly(pts), 'tX');
+        tx(X1 - 2, B - 4, v.slipText, 'wr', 'end');
+        if (v.slipXA > 0.001) part(v.slipXA, 0, () => {
+          const tx0 = ((270 - X0) / (X1 - X0) * SPAN - PRE) * tau, yx = yv(fs(tx0));
+          ln(264, yx - 6, 276, yx + 6, 'xx'); ln(264, yx + 6, 276, yx - 6, 'xx');
+        });
+      });
+      const after = [];
+      if (tEnd > 0) { const N = Math.max(2, Math.round(80 * v.frac)); for (let k = 0; k <= N; k++) { const t = tEnd * k / N; after.push([xt(t), yv(s.f(t))]); } }
+      if (s.kind === 'S') pth(poly([[X0, yv(fb)], [XF, yv(fb)]].concat(after.slice(1))), 'tS');
+      else { pth(poly([[X0, yv(fb)], [XF, yv(fb)]]), 'tD'); if (after.length) pth(poly(after), 'tD'); }
+      if (s.pre) tx(X0 + 2, yv(fb) + 12, s.pre, 'tl', 'start');
+      if (s.kind === 'D' && v.jumpA > 0.001) part(v.jumpA, 0, () => {
+        const ya0 = yv(fb), yb = yv(fa), up = yb < ya0;
+        if (Math.abs(yb - ya0) > 8) arrowY(XF - 6, ya0, yb);
+        tx(XF - 12, up ? yb + 9 : yb - 3, s.jump, 'kl', 'end');
+      });
+      if (v.q === s.key) tx(XF + 14, P + H / 2 + 5, '?', 'qbig', 'start');
+      if (s.kind === 'S') {
+        if (v.holdA > 0.001) part(v.holdA, 0, () => { circ(XF, yv(fb), 3.5, 'dotS'); tx(XF - 6, s.fall ? yv(fb) + 14 : yv(fb) - 5, s.hold, 'nm', 'end'); });
+        if (v.tauLab != null && v.tauA > 0.001) part(v.tauA, 0, () => {
+          const yt = yv(s.f(tau));
+          circ(xt(tau), yt, 3.5, 'dotS');
+          if (v.tauLabA > 0.001) part(v.tauLabA, 0, () => tx(xt(tau), yt - 9, v.tauLab, 'nm'));
+        });
+      }
+    });
+    ln(X0, ya, X1, ya, 'axis');
+    [XF, xt(tau), X1].forEach((x) => ln(x, ya, x, ya + 5, 'axis'));
+    tx(XF, ya + 19, '0', 'tm');
+    if (v.axTau && v.axTauA > 0.001) part(v.axTauA, 0, () => tx(xt(tau), ya + 19, v.axTau, 'tl'));
+    if (v.ax5 && v.ax5A > 0.001) part(v.ax5A, 0, () => tx(X1 + 4, ya + 19, v.ax5, 'tl', 'end'));
+    return ya + 26;
+  }
+
+  // ---------- one step's picture ----------
+  const NAMES = { rc: 'The capacitor circuit', rl: 'The contactor coil circuit', off: 'The contactor coil with a resistor across it' };
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st), tl = d.tl || {}, af = d.after || {};
+    art.textContent = ''; into = null;
+    REC = { tiles: null, tileA: 1, red: null, said: '', texts: [] };
+    const timeOf = (f) => (Array.isArray(f) ? arr(f[0], f[1]) : arr(f, 0.6));
+    const A = (k, fb) => {
+      if (mode === 'flip') { const f = FL[k] != null ? FL[k] : fb != null ? FL[fb] : null; return f == null ? 1 : timeOf(f); }
+      if (mode !== 'open') return 1;
+      const f = tl[k] != null ? tl[k] : fb != null ? tl[fb] : null;
+      return f == null ? 1 : timeOf(f);
+    };
+    const L = (k) => (af[k] == null ? 1 : !sv ? 0 : mode !== 'run' ? 1 : timeOf(af[k]));
+    const s = stateOf(d);
+    let cv = null, sw = null, off = null, show = { kick: true, tau: true }, said = '';
+    switch (d.pic) {
+      case 'rlq': {
+        const m = rlOf(RLQ);
+        cv = { card: 'rl', c: RLQ, vLab: 'supply', closed: 1, tq: sv ? 'τ = ' + fT(m.tau, 's') : 'τ = ?', tqA: sv ? L('lab') : 1 };
+        said = 'A supply, a switch and a coil of 0.5 henrys with a 10 ohm winding, its time constant ' + (sv ? '0.05 seconds.' : 'still to be found.');
+        break;
+      }
+      case 'on': {
+        const c = s.circ === 'rl' ? RLA : RCA, m = s.circ === 'rl' ? rlOf(RLA) : rcOf(RCA), on = s.shut;
+        const g = on ? { cl: A('blade'), fr: A('sweep'), j: A('jump'), mk: A('marks') } : { cl: 0, fr: 0, j: 0, mk: 0 };
+        cv = { card: s.circ, c, vLab: c.V + ' V', closed: g.cl, cLab: c.cLab, coilLab: s.circ === 'rl' };
+        sw = SV(s.circ, m, { frac: g.fr, jumpA: g.j, holdA: g.j, endA: g.mk, tauA: g.mk, tauLab: s.circ === 'rl' ? g3(m.iL(m.tau)) + ' A' : g3(m.vC(m.tau)) + ' V',
+          axTau: 'τ = ' + fT(m.tau, c.unit), ax5: '5τ = ' + fT(5 * m.tau, c.unit) });
+        said = NAMES[s.circ] + ', its switch ' + (on ? 'closed' : 'open') + ', with its values traced against time across the freeze line.';
+        break;
+      }
+      case 'rc0': case 'rc0p': {
+        const m = rcOf(RCA), ask = d.pic === 'rc0';
+        cv = { card: 'rc', c: RCA, vLab: '12 V', closed: 1, cLab: RCA.cLab };
+        if (ask) Object.assign(cv, { curText: sv ? (RCA.V / RCA.R1 * 1000).toFixed(1) + ' mA' : '?', curA: sv ? L('lab') : 1, cur3: sv ? '0 mA' : null });
+        sw = SV('rc', m, { frac: sv ? L('sweep') : 0, jumpA: sv ? L('jump') : 0, holdA: 1, endA: sv ? L('marks') : 0, tauA: sv ? L('marks') : 0, tauLab: g3(m.vC(m.tau)) + ' V',
+          q: !ask && !sv ? 'iC' : null, axTau: 'τ = ' + fT(m.tau, 's'), ax5: '5τ = ' + fT(5 * m.tau, 's') });
+        said = 'The capacitor circuit at the first instant after the switch closes' + (sv ? ', then its traces running on.' : ', its capacitor still at 0 volts.');
+        break;
+      }
+      case 'end': {
+        const m = rcOf(RCA), on = s.shut;
+        const g = on ? { cl: A('blade'), fr: A('sweep'), j: A('jump'), mk: A('marks'), op: A('open') } : { cl: 0, fr: 0, j: 0, mk: 0, op: 0 };
+        cv = { card: 'rc', c: RCA, vLab: '12 V', closed: g.cl, cLab: RCA.cLab, openA: g.op, curText: fmA(m.iEnd), curA: g.op };
+        sw = SV('rc', m, { frac: g.fr, jumpA: g.j, holdA: g.j, endA: g.mk, tauA: g.mk, tauLab: g3(m.vC(m.tau)) + ' V', axTau: 'τ = ' + fT(m.tau, 's'), ax5: '5τ = ' + fT(5 * m.tau, 's') });
+        said = 'The capacitor circuit long after the switch: the capacitor is an open circuit and the supply divides across the two resistors.';
+        break;
+      }
+      case 'endq': {
+        const m = rcOf(RCB);
+        cv = { card: 'rc', c: RCB, vLab: '24 V', closed: 1, cLab: null, openA: 1, capV: sv ? g3(m.vEnd) + ' V' : '?', capVA: sv ? L('lab') : 1, curText: sv ? fmA(m.iEnd) : null, curA: sv ? L('lab') : 0 };
+        said = 'A 24 volt supply, 1 kilohm, then 3 kilohms and a capacitor side by side, long after the switch: the capacitor is open' + (sv ? ' and ends at 18 volts.' : '.');
+        break;
+      }
+      case 'tau': {
+        const m = rcOf(RCA);
+        cv = { card: 'rc', c: RCA, vLab: '12 V', closed: 1, cLab: RCA.cLab, shortA: A('short'), hlA: A('hl'), seenA: A('seen'), seenText: fK(m.Rth) };
+        sw = SV('rc', m, { tauA: A('tau'), tauLab: g3(m.vC(m.tau)) + ' V', slip: m.slip, slipA: A('slip'), slipXA: A('slipX'), slipText: fK(RCA.R1) + ' alone: ' + fT(m.slip, 's'),
+          axTau: 'τ = ' + fT(m.tau, 's'), ax5: '5τ = ' + fT(5 * m.tau, 's') });
+        said = 'The capacitor circuit with its supply shorted: the capacitor sees 6 kilohms and 3 kilohms in parallel.';
+        break;
+      }
+      case 'tauq': {
+        const m = rcOf(RCB);
+        cv = { card: 'rc', c: RCB, vLab: '24 V', closed: 1, cLab: RCB.cLab, shortA: 1, hlA: 1, seenA: sv ? L('lab') : 1, seenText: sv ? fK(m.Rth) : '?' };
+        sw = SV('rc', m, { only: true, tauLab: '63%', axTau: sv ? 'τ = ' + fT(m.tau, 'ms') : 'τ = ?', axTauA: sv ? L('lab') : 1, ax5: '5τ' });
+        said = 'The 24 volt capacitor circuit with its supply shorted, and the capacitor voltage traced against time' + (sv ? ': it sees 0.75 kilohms.' : '.');
+        break;
+      }
+      case 'rl3': {
+        const m = rlOf(RLA), on = s.shut;
+        const g = on ? { cl: A('blade'), fr: A('sweep'), j: A('jump'), mk: A('marks'), ta: A('tau', 'marks') } : { cl: 0, fr: 0, j: 0, mk: 0, ta: 0 };
+        cv = { card: 'rl', c: RLA, vLab: '24 V', closed: g.cl, coilLab: true, shortA: A('short'), hlA: A('hl'), seenA: A('seen'), seenText: RLA.R + ' Ω' };
+        sw = SV('rl', m, { frac: g.fr, jumpA: g.j, holdA: g.j, endA: g.mk, tauA: g.ta, tauLab: g3(m.iL(m.tau)) + ' A', axTau: 'τ = ' + fT(m.tau, 'ms'), ax5: '5τ = ' + fT(5 * m.tau, 'ms') });
+        said = 'The contactor coil circuit, its switch ' + (on ? 'closed' : 'open') + ', with the coil winding highlighted as the resistance the inductance sees.';
+        break;
+      }
+      case 'rltq': {
+        const m = rlOf(RLA);
+        cv = { card: 'rl', c: RLA, vLab: '24 V', closed: 1, coilLab: true };
+        sw = SV('rl', m, { tauLab: sv ? g3(m.iL(m.tau)) + ' A' : '?', tauLabA: sv ? L('lab') : 1, axTau: 'τ = ' + fT(m.tau, 'ms'), ax5: '5τ = ' + fT(5 * m.tau, 'ms') });
+        said = 'The contactor coil switched onto 24 volts, its current after one time constant ' + (sv ? '0.316 amps.' : 'still to be found.');
+        break;
+      }
+      case 'off': case 'kick': case 'offtau': {
+        const live = d.pic === 'off', o = offOf(live ? s.rp : 1000), op = live ? s.opened : true;
+        off = o;
+        let g;
+        if (live) g = op ? { fl: A('blade'), fr: A('sweep'), j: A('jump'), mk: A('marks') } : { fl: 0, fr: 0, j: 0, mk: 0 };
+        else if (d.pic === 'kick') g = { fl: 1, fr: sv ? L('sweep') : 0, j: sv ? L('jump') : 0, mk: sv ? L('marks') : 0 };
+        else g = { fl: 1, fr: 1, j: 1, mk: 1 };
+        const ask = d.pic === 'kick' && !sv;
+        cv = { card: 'off', c: RLA, vLab: '24 V', closed: 1 - g.fl, Rp: o.Rp, open: g.fl > 0.5, red: o.red && g.fl > 0.5 && !ask };
+        sw = SV('off', o, { frac: g.fr, jumpA: g.j, holdA: live ? g.j : 1, endA: g.mk, q: ask ? 'D' : null, axTau: 'τ', ax5: '5τ' });
+        show = { kick: d.pic !== 'kick' || sv, tau: d.pic === 'off' || (d.pic === 'offtau' && sv) };
+        REC.tileA = d.pic === 'off' ? 1 : sv ? L('lab') : 1;
+        said = NAMES.off + ', ' + fR(o.Rp) + ', its switch ' + (op ? 'open' : 'closed') + ', with the coil current and the coil voltage traced against time.';
+        break;
+      }
+      default: {   // 'mix'
+        const m = rcOf(RCB);
+        cv = { card: 'rc', c: RCB, vLab: '24 V', closed: 1, cLab: RCB.cLab };
+        sw = SV('rc', m, { only: true, tauLab: sv ? g3(m.vC(m.tau)) + ' V' : '?', tauLabA: sv ? L('lab') : 1, axTau: sv ? 'τ = ' + fT(m.tau, 'ms') : fT(m.tau, 'ms'), axTauA: sv ? L('lab') : 1, ax5: sv ? '5τ' : null, ax5A: L('lab') });
+        said = 'The 24 volt capacitor circuit switched on, its voltage at 37.5 milliseconds ' + (sv ? '11.4 volts.' : 'still to be found.');
+      }
+    }
+    if (cv.card === 'rc') drawRC(cv); else drawRL(cv);
+    const H = sw ? drawStrips(sw, 134) : 134;
+    svg.setAttribute('viewBox', '0 0 340 ' + H);
+    if (off) {
+      REC.red = off.red;
+      REC.tiles = [
+        ['Coil, first instant', show.kick ? g3(off.kick) + ' V' : '?', show.kick ? '0.5 A × ' + fR(off.Rp) : 'to work out', off.red && show.kick],
+        ['Open contacts', show.kick ? g3(off.contacts) + ' V' : '?', show.kick ? '24 V + ' + g3(off.kick) + ' V' : 'to work out', off.red && show.kick],
+        ['Time constant', show.tau ? fT(off.tau, 'ms') : '?', show.tau ? '1.2 H ÷ ' + (RLA.R + off.Rp) + ' Ω' : 'to work out', false],
+      ];
+    }
+    REC.texts = Array.from(svg.querySelectorAll('text')).map((t) => t.textContent);
+    REC.said = said;
+    svg.setAttribute('aria-label', said);
+    return REC;
+  }
+  function paint() { applyTiles(scene(at(), S[at()])); }
+
+  // ---------- the readouts (switch off): built once, filled from each state ----------
+  const TILE = [0, 1, 2].map(() => {
+    const l = K.el('span', { class: 'k-label' }), v = K.el('b'), s = K.el('span', { class: 'sub' }), t = K.el('div', { class: 'tile' }, l, v, s);
+    el('tiles').appendChild(t);
+    return { l, v, s };
+  });
+  function applyTiles(r) {
+    el('tiles').hidden = !r.tiles || finished;
+    if (!r.tiles) return;
+    TILE.forEach((x, k) => {
+      const t = r.tiles[k];
+      x.l.textContent = t[0]; x.v.textContent = t[1].replace(/ /g, NB); x.s.textContent = t[2];
+      x.v.className = t[3] ? 'wr' : '';
+      const fade = t[1] !== '?' && k < 2 ? r.tileA : t[1] !== '?' && k === 2 && r.tiles[0][1] !== '?' ? 1 : 1;
+      x.v.style.opacity = fade >= 1 ? '' : fade.toFixed(3);
+    });
+  }
+
+  // ---------- words: amber key terms, units kept with their numbers, footnote marks left out ----------
+  const UNIT_GAP = /(\d) (mA|ms|kΩ|µF|kV|A|V|W|Ω|H|s|%)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    const str = String(s || '').replace(/\[\^\d+\]/g, '').replace(UNIT_GAP, '$1' + NB + '$2');
+    const re = /\[\[([^\]]+)\]\]/g;
+    let from = 0, mm;
+    while ((mm = re.exec(str))) {
+      if (mm.index > from) node.appendChild(document.createTextNode(str.slice(from, mm.index)));
+      node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+      from = mm.index + mm[0].length;
+    }
+    if (from < str.length) node.appendChild(document.createTextNode(str.slice(from)));
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing() && !waiting) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); mode = 'open'; applyOpen(i);
+      if (d.show && d.dur) play(d.dur, true); else { waiting = false; anim.pause(); T = Infinity; }
+    } else if (sig() !== lastSig) {
+      // Dan changed a setting: closing (or opening) the switch plays its motion; anything else redraws at once.
+      const was = lastSig.split('|'), now = sig().split('|');
+      lastSig = sig();
+      if (anim.playing()) anim.pause();
+      waiting = false;
+      const flip = (has(d, 'shut') && was[1] === 'false' && now[1] === 'true') || (has(d, 'opened') && was[2] === 'false' && now[2] === 'true');
+      if (flip) { mode = 'flip'; play(FLIP_DUR); } else { mode = 'free'; T = Infinity; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('lead').hidden = finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    CK.forEach((k) => { el('c-' + k).hidden = !has(d, k); });
+    el('ctl').hidden = !d.ctl || !d.ctl.length;
+    if (!finished && (has(d, 'shut') || has(d, 'opened'))) tap.removeAttribute('display'); else tap.setAttribute('display', 'none');
+    paint();
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? "That's it." : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    const closing = el('closing');
+    closing.hidden = !(d.closing && sv);
+    write(closing, d.closing && sv ? CLOSING : '');
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const openSt = () => blank();
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, finished, as it opens (or with some controls set): what it shows.
+  function drawn(i, st, over) {
+    const keep = { s: S[i], T, mode };
+    S[i] = st; T = Infinity; mode = over ? 'free' : 'open'; FORCE = true; OVR = over || null;
+    try { return scene(i, st); } finally { S[i] = keep.s; T = keep.T; mode = keep.mode; FORCE = false; OVR = null; paint(); }
+  }
+  const allOf = (r) => r.texts.concat(r.tiles ? r.tiles.map((t) => t[1]) : []).join('|') + '|' + r.said;
+  const hasT = (t, x) => t.indexOf(x) >= 0;
+  const E = 1e-12;
+
+  K.check("Capacitor voltage cannot change instantaneously: on every capacitor circuit drawn, its voltage just after the switch equals its voltage just before; in the same way the coil's current holds, switching on and at every resistor setting switching off", () =>
+    [RCA, RCB].every((c) => { const m = rcOf(c); return near(m.vC(E), m.vC(-E), 1e-9); }) &&
+    near(rlOf(RLA).iL(E), rlOf(RLA).iL(-E), 1e-9) && RPS.every((r) => near(offOf(r).iL(E), offOf(r).iL(-E), 1e-9)), { source: SRC_UTAH });
+  K.check('Capacitor current and inductor voltage can both change instantly: at the freeze line the capacitor current, the series resistor voltage and the inductance voltage all jump, and so does the coil voltage at every resistor setting when the switch opens', () => {
+    const m = rcOf(RCA), r = rlOf(RLA);
+    return m.iC(-E) === 0 && near(m.iC(0), 0.002) && m.vR1(-E) === 0 && near(m.vR1(0), 12) && r.vL(-E) === 0 && near(r.vL(0), 24) &&
+      RPS.every((x) => { const o = offOf(x); return o.vCoil(-E) === 24 && near(o.vCoil(0), -0.5 * x); });
+  }, { source: SRC_UTAH });
+  K.check("Analysing the capacitor as an open circuit and the inductor as a short circuit gives each trace's final value: the divider's share for the capacitor, the supply over the winding for the coil, and no capacitor current or inductance voltage", () => {
+    const m = rcOf(RCA), b = rcOf(RCB), r = rlOf(RLA);
+    return near(m.vC(1e3), 12 * 3000 / 9000) && near(b.vC(1e3), 24 * 3000 / 4000) && near(m.iC(1e3), 0, 1e-12) && near(r.iL(1e3), 24 / 48) && near(r.vL(1e3), 0, 1e-12);
+  }, { source: SRC_AAC });
+  K.check('In one time constant every value changes approximately 63 percent of the way from its starting value to its final value, on every trace drawn', () => {
+    const share = (f, tau) => (f(tau) - f(0)) / (f(1e9) - f(0));
+    const m = rcOf(RCA), b = rcOf(RCB), r = rlOf(RLA);
+    const fs = [[m.vC, m.tau], [m.iC, m.tau], [m.vR1, m.tau], [b.vC, b.tau], [r.iL, r.tau], [r.vL, r.tau]]
+      .concat(RPS.map((x) => [offOf(x).iL, offOf(x).tau]), RPS.map((x) => [offOf(x).vCoil, offOf(x).tau]));
+    return fs.every((p) => near(share(p[0], p[1]), 1 - Math.exp(-1), 1e-9)) && Math.round((1 - Math.exp(-1)) * 100) === 63;
+  }, { source: SRC_AAC });
+  K.check('After about five time constants the coil current is more than 99% of the final current: 0.497 A of 0.5 A at 125 ms', () => {
+    const r = rlOf(RLA);
+    return r.iL(5 * r.tau) / r.iEnd > 0.99 && g3(r.iL(5 * r.tau)) === '0.497' && fT(5 * r.tau, 'ms') === '125 ms';
+  }, { source: SRC_MSU });
+  K.check('For a series coil, the time constant is the total inductance in henrys divided by the total resistance in ohms: switching on, its winding alone; switching off, its winding plus the resistor across it', () =>
+    near(rlOf(RLA).tau, 1.2 / 48) && near(rlOf(RLQ).tau, 0.05) && RPS.every((x) => near(offOf(x).tau, 1.2 / (48 + x))), { source: SRC_AAC });
+  K.check('The time constant uses the Thevenin equivalent resistance seen by the capacitor: with the supply shorted, the two resistors in parallel, never the series resistor alone', () => {
+    const m = rcOf(RCA), b = rcOf(RCB);
+    return near(m.Rth, 2000) && near(m.tau, 0.2) && near(m.slip, 0.6) && near(b.Rth, 750) && near(b.tau, 0.0375) && fK(m.Rth) === '2 kΩ' && fK(b.Rth) === '0.75 kΩ';
+  }, { source: SRC_UH });
+  K.check('The capacitor card: 2 mA in and 12 V across the 6 kΩ at the first instant; an end of 4 V with 1.33 mA through both resistors; τ = 0.2 s, 2.53 V after one τ and 3.97 V at 1 s; the slip of the 6 kΩ alone, 0.6 s, crossed through', () => {
+    const m = rcOf(RCA), a = drawn(IX('The capacitor holds'), openSt()), b = drawn(IX('The time constant'), openSt()), c = drawn(IX('The end'), openSt());
+    return fmA(m.iC(0)) === '2 mA' && g3(m.vR1(0)) === '12' && g3(m.vEnd) === '4' && fmA(m.iEnd) === '1.33 mA' && fT(m.tau, 's') === '0.2 s' && g3(m.vC(m.tau)) === '2.53' && g3(m.vC(1)) === '3.97' &&
+      ['holds 0 V', 'end 4 V', '2.53 V', '2 mA', '12 V', 'τ = 0.2 s', '5τ = 1 s', 'freeze line', '6 kΩ voltage'].every((x) => hasT(a.texts, x)) &&
+      ['capacitor sees 2 kΩ', '6 kΩ alone: 0.6 s', 'shorted'].every((x) => hasT(b.texts, x)) && ['open', '1.33 mA'].every((x) => hasT(c.texts, x));
+  });
+  K.check("The coil card: 24 V across the inductance at the first instant, an end of 0.5 A, τ = 25 ms and 0.316 A after one τ; the inductance sees only its 48 Ω winding", () => {
+    const r = rlOf(RLA), a = drawn(IX('The coil holds'), openSt()), b = drawn(IX("The coil's three numbers"), openSt());
+    return near(r.vL(0), 24) && g3(r.iEnd) === '0.5' && fT(r.tau, 'ms') === '25 ms' && g3(r.iL(r.tau)) === '0.316' &&
+      ['holds 0 A', 'end 0.5 A', '0.316 A', '24 V', 'τ = 25 ms', '5τ = 125 ms', 'Inductance voltage'].every((x) => hasT(a.texts, x)) && hasT(b.texts, 'inductance sees 48 Ω');
+  });
+  K.check('Switching off: at 100 Ω the coil shows 50 V, the contacts 74 V and τ is 8.1 ms; at 10 Ω, 5 V, 29 V and 20.7 ms; at 1 kΩ, 500 V, 524 V and 1.15 ms; at 10 kΩ, 5000 V, 5024 V and 0.119 ms; both voltages turn red exactly when the coil passes the 24 V supply', () => {
+    const want = { 3: '50 V|74 V|8.1 ms', 0: '5 V|29 V|20.7 ms', 6: '500 V|524 V|1.15 ms', 9: '5000 V|5024 V|0.119 ms' };
+    const tiles = (k) => drawn(IX('Switch off'), openSt(), { rp: k, opened: true });
+    return Object.keys(want).every((k) => tiles(+k).tiles.map((t) => t[1]).join('|') === want[k]) &&
+      RPS.every((x, k) => { const r = tiles(k); return r.red === (0.5 * x > 24) && r.tiles[0][3] === (0.5 * x > 24) && r.tiles[1][3] === (0.5 * x > 24); }) && !offOf(47).red && offOf(100).red;
+  });
+  K.check('Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint', () => {
+    const b = rcOf(RCB), r = rlOf(RLA), o = offOf(1000);
+    const fromRule = { tq: rlOf(RLQ).tau, i6: RCA.V / RCA.R1 * 1000, ve: b.vEnd, tb: b.tau * 1000, i1: r.iL(r.tau), kick: o.kick, toff: o.tau * 1000, mix: b.vC(b.tau) };
+    const slipRule = { tq: [0.5 * 10, 10 / 0.5], i6: [RCA.V / (RCA.R1 + RCA.R2) * 1000, 0, RCA.V / RCA.R2 * 1000], ve: [24, 24 * 1000 / 4000, 0],
+      tb: [1000 * 50e-6 * 1000, 3000 * 50e-6 * 1000, 4000 * 50e-6 * 1000], i1: [r.iEnd, r.iEnd * Math.exp(-1)], kick: [24, 0, 24 + o.kick], toff: [r.tau * 1000, 1.2 / 1000 * 1000],
+      mix: [b.vEnd, 24 * 0.632, b.vEnd - 11.4] };
+    return STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept }, half = 0.5 * Math.pow(10, -d.decimals);
+      const g = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return Math.abs(d.answer - fromRule[d.ans]) <= half && g.state === 'right' && u.state === 'right' &&
+        (d.accept || []).every((x) => K.answer.grade(String(x), sp).state === 'right') &&
+        d.slips.every((s, k) => { const w = K.answer.grade(String(s.value), sp); return w.state === 'wrong' && w.hint === s.hint && Math.abs(s.value - slipRule[d.ans][k]) <= half; });
+    });
+  });
+  K.check('Before a puzzle is checked its picture never shows its answer, and once checked it does: 0.05 s, 2.0 mA, the 2 mA jump, 18 V, 0.75 kΩ, 0.316 A, 500 V, 1.15 ms and 11.4 V', () => {
+    const o = (n) => allOf(drawn(IX(n), openSt())), s = (n) => allOf(drawn(IX(n), solvedSt()));
+    return !hasT(o("A coil's time constant"), '0.05') && hasT(s("A coil's time constant"), 'τ = 0.05 s') &&
+      !hasT(o('Current at the first instant'), '2.0 mA') && hasT(s('Current at the first instant'), '2.0 mA') &&
+      !hasT(o('What jumps?'), '2 mA') && hasT(s('What jumps?'), '2 mA') &&
+      !hasT(o('Where it ends'), '18 V') && hasT(s('Where it ends'), '18 V') &&
+      !hasT(o('The resistance it sees'), '0.75') && !hasT(o('The resistance it sees'), '37.5') && hasT(s('The resistance it sees'), 'capacitor sees 0.75 kΩ') && hasT(s('The resistance it sees'), 'τ = 37.5 ms') &&
+      !hasT(o('One time constant on'), '0.316') && hasT(s('One time constant on'), '0.316 A') &&
+      !hasT(o('The kick'), '500 V') && hasT(s('The kick'), '500 V') &&
+      !hasT(o('How fast it dies'), '1.15') && hasT(s('How fast it dies'), '1.15 ms') &&
+      !hasT(o('Mixed: one τ in'), '11.4') && hasT(s('Mixed: one τ in'), '11.4 V');
+  });
+  K.check("Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s", () => {
+    const keepT = T, keepMode = mode;
+    const timed = (i, st, md) => {
+      const keepS = S[i];
+      S[i] = st; mode = md; T = Infinity; latest = 0; earliest = Infinity; FORCE = true;
+      try { scene(i, st); } finally { S[i] = keepS; FORCE = false; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, openSt(), 'open'); return r.late > 0 && r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late > 0 && r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; mode = keepMode; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

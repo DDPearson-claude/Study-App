@@ -1,0 +1,848 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T13:51:45.391Z",
+ "startedAt": "2026-12-06T13:51:45.391Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i6",
+  "title": "AC networks with complex numbers",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the branch current arrows, at different angles, closing tip to tail on the supply current while their meter numbers fail to add up, when you drag the capacitor's size.",
+   "title": "Kirchhoff with arrows",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "Fourteen small screens share one picture, Kirchhoff with arrows.\n\nOn the left is the circuit. A 230 V, 50 Hz supply feeds a cable of 0.5 + j0.2 Ω. The cable runs to a motor of 8 + j6 Ω. A capacitor sits across the motor, at the motor's node. Each part carries a tag. The tag gives the part's impedance Z. On screens that ask for it, the tag gives its admittance Y too. The motor's tag reads Z = 8 + j6 Ω and Y = 0.08 − j0.06 S. The cable's reads Z = 0.5 + j0.2 Ω and Y = 1.72 − j0.69 S. Three ammeters read the supply, motor and capacitor currents as plain numbers, to one decimal place. Two voltmeters read the cable's drop and the motor's voltage. You drag a handle on the capacitor to set its size. It runs from off to +j0.10 S in steps of 0.01 S. It snaps to each step. The capacitor's tag shows its admittance, its impedance and its size at 50 Hz. At +j0.04 S it reads −j25 Ω and 127 µF.\n\nOn the right is the phasor drawing. The supply voltage points right, along 0°. At the node, the motor current and the capacitor current are drawn tip to tail. They land on the supply current's arrow, and its tip is ringed. Round the loop, the cable's drop and the motor's voltage are drawn tip to tail. They land on the 230 V arrow. Under the drawing, a line adds the motor's and capacitor's ammeter numbers as plain numbers. The sum is crossed through, because the supply reads 18.2. So 22.0 + 8.8 = 30.8, not 18.2.\n\nA switch marked Thevenin folds the supply, cable and capacitor into one source behind one impedance. That is how the motor sees them. The circuit then shows a source of 231.8∠−1.16° V behind 0.51 + j0.19 Ω, feeding the same motor. The motor's current and voltage do not change.\n\nA small card, the mesh grid, can show the circuit's two-window grid. The solver's results sit under it.\n\nFour readouts sit under the drawing: supply current, motor voltage, motor current and capacitor current. At 360 px they wrap onto two rows, so no word splits.\n\nThe rule: each part's admittance is 1 ÷ its impedance. The motor and capacitor are in parallel, so their admittances add. That sum is flipped back to an impedance. The cable's impedance is added, because it is in series. The supply current is 230 V ÷ that total. The motor's voltage is the supply current times the parallel pair's impedance. Each branch's current is the motor's voltage times that branch's admittance. A size is √(real part² + j part²), by Pythagoras. At +j0.04 S, the parallel pair is 0.08 − j0.02 S. That is 11.76 + j2.94 Ω. The total is 12.26 + j3.14 Ω, size 12.66 Ω. The supply takes 18.17∠−14.37° A. The motor sees 220.3∠−0.33° V and takes 22.03∠−37.20° A. The capacitor takes 8.81∠89.67° A. The cable drops 9.78∠7.44° V. With the capacitor off, the supply and motor both take 21.86∠−36.11° A. The motor then sees 218.6 V. The supply current is smallest near +j0.06 S, at about 17.7 A. There it is nearly in step with the voltage. At +j0.10 S it leads. It has grown back to 19.92 A. The motor's voltage rises the whole way, to 222.7 V.\n\nScreen 1, do, a typed answer, recall. \"A motor of 10∠36.87° Ω sits on 230∠10° V. Its current is 230∠10° ÷ 10∠36.87°. What is the current's angle?\" Answer: −26.87°. Slips: 23, hint \"23 A is the current's size. The question asks for its angle.\"; −36.87°, hint \"−36.87° is how far the current lags the voltage. The voltage sits at 10°, so work out 10° − 36.87°.\"; 46.87°, hint \"That adds the angles. Dividing subtracts them, so work out 10° − 36.87°.\"; 26.87°, hint \"The current sits below the 0° line, so its angle is negative.\" Why: \"Dividing phasors divides the sizes and subtracts the angles. The angle is 10° − 36.87° = −26.87°. So the current is 23∠−26.87° A. It still lags the voltage by 36.87°. That is Ohm's law on AC, with complex numbers.\" Read: the question. Still: false.\n\nScreen 2, show. The words: \"Write voltages, currents and impedances as complex numbers. Then Kirchhoff's laws and the methods built on them work on AC.[^1] Here a 230 V supply feeds a motor through a cable. A capacitor sits across the motor to correct its power factor. Each tag gives a part's impedance. The real part is resistance. The j part is reactance. It is plus for a coil and minus for a capacitor. The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. Hold on to those two numbers.\" Read: the same words. Still: the circuit, the capacitor at +j0.04 S, tags showing Z only, the supply's ammeter showing ?, the phasor drawing hidden.\n\nScreen 3, do, a typed answer. \"A 127.3 µF capacitor sits on a 50 Hz supply. So ω = 2π × 50 = 314.2 rad/s. Write its impedance as jX. What is X, with its sign?\" Answer: −25 Ω. Slips: 25 Ω, hint \"A capacitor's impedance is 1 ÷ jωC. Dividing by j turns +j into −j, so X is negative.\"; 0.04, hint \"0.04 S is ωC. The reactance is 1 ÷ ωC.\" Why: \"Z = 1 ÷ jωC, and 1 ÷ j = −j. Next, ωC = 314.2 × 0.0001273 = 0.04 S. And 1 ÷ 0.04 = 25. So Z = −j25 Ω, and X = −25 Ω. A coil goes the other way, to +jωL.\" Read: the question. Still: false.\n\nScreen 4, show. The words: \"Series and parallel parts combine just as resistances do, with complex numbers.[^2] Parallel parts are easiest flipped over. One over an impedance is its [[admittance]], Y, in siemens. It is the AC form of conductance. Its j part is the [[susceptance]]. The motor's Y is 1 ÷ (8 + j6) = 0.08 − j0.06 S. The capacitor's is +j0.04 S. Parallel admittances add, giving 0.08 − j0.02 S. Flipped back, that is 11.76 + j2.94 Ω. Add the cable's 0.5 + j0.2 Ω. The total is 12.26 + j3.14 Ω.\" Read: the same words. Still: the circuit, tags showing Z and Y, the motor's and capacitor's tags outlined, the supply's ammeter showing ?.\n\nScreen 5, do, a typed answer, the meter mistake. \"The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. The total impedance is 12.26 + j3.14 Ω. What does the supply's ammeter read?\" Answer: 18.2 A. Slips: 30.8 A, hint \"That adds the meter readings. They are sizes only. These two currents peak at different moments.\"; 13.2 A, hint \"Subtracting sizes works only for currents exactly opposite. Use 230 ÷ the total impedance's size.\"; 18.8 A, hint \"Use the impedance's size, not its real part. That is √(12.26² + 3.14²) = 12.66 Ω.\" Why: \"The size of 12.26 + j3.14 Ω is 12.66 Ω. So 230 ÷ 12.66 = 18.2 A. That is less than the motor alone takes. The capacitor's current cancels part of the motor's.\" Read: the question. Still: false.\n\nScreen 6, show. The words: \"Kirchhoff's current law holds for the complex currents. Each current is a 50 Hz sine wave. Two such waves add to a third. Its arrow is the complex sum of theirs. At +j0.04 S, the motor's current lags its voltage by 36.9°. The capacitor's leads by 90°. Tip to tail, the two arrows land on the supply's 18.2 A. Round the loop, the cable's drop and the motor's 220.3 V land on the 230 V supply. Meter readings add only when the currents are in step. The capacitor's size can be changed.\" Read: the same words. Still: the phasor drawing with the node's arrows and the loop's arrows closed, the crossed-through line 22.0 + 8.8 = 30.8 shown, the supply's ammeter reading 18.2 A.\n\nScreen 7, do, a typed answer. \"With the capacitor off, the motor sees 218.6 V. Its admittance is 0.08 − j0.06 S. What current does it take?\" Answer: 21.9 A. Slips: 17.5 A, hint \"That uses only the real part. The size of 0.08 − j0.06 S is √(0.08² + 0.06²) = 0.1 S.\"; 30.6 A, hint \"Sizes combine by Pythagoras, not by adding 0.08 and 0.06.\" Why: \"Current is voltage times admittance. That is Ohm's law flipped over. The admittance's size is 0.1 S. So the motor takes 218.6 × 0.1 = 21.9 A. Its angle sits 36.9° behind the motor's voltage.\" Read: the question. Still: false.\n\nScreen 8, show. The words: \"As the capacitor grows, its current arrow grows. That arrow leads the motor's voltage by 90°. So it cancels more of the motor current's lagging part. The supply current swings toward the voltage and shrinks. Less current means a smaller drop in the cable. So the motor's voltage rises. With the capacitor off, the supply takes 21.86 A and the motor sees 218.6 V. At +j0.04 S they are 18.17 A and 220.3 V. The motor's own current barely moves.\" Read: the same words. Still: the capacitor at +j0.04 S, with the supply current's arrow for the capacitor off drawn faint beside it.\n\nScreen 9, do, choices, a prediction. \"Picture the capacitor growing past +j0.04 S, up to +j0.10 S. What does the supply current do?\" Choices: \"It keeps shrinking\"; \"It shrinks to a smallest value, then grows again\" (right); \"It stays at 18.2 A\". Hint for the first: \"Past a point, the capacitor's leading current outweighs the motor's lagging part.\" Hint for the third: \"The capacitor's current keeps growing, so the sum at the node must move.\" Why: \"The supply current is smallest at +j0.06 S, at 17.7 A. There the capacitor's +j0.06 S cancels the motor's −j0.06 S. The pair looks like a plain 12.5 Ω. Only the cable's +j0.2 Ω keeps the current slightly out of step. Beyond that it leads. At +j0.10 S it is back up to 19.92 A. The motor's voltage still rises. A leading current through the cable's +j0.2 Ω lifts it.\" Read: the question. Still: false.\n\nScreen 10, show. The words: \"The Thevenin fold works on AC too. Remove the motor, and the cable and capacitor share the 230 V. The capacitor's share is 230 × (−j25) ÷ (0.5 − j24.8) = 231.8∠−1.16° V. The cable's +j0.2 Ω cancels part of the capacitor's −j25 Ω. So the pair's total is smaller than the capacitor alone. The capacitor's share comes out a little more than 230 V. Set the supply to zero, and the cable and capacitor sit in parallel. Together they make 0.51 + j0.19 Ω.\" Read: the same words. Still: the Thevenin switch on, the circuit showing 231.8∠−1.16° V behind 0.51 + j0.19 Ω feeding the motor, the readouts unchanged.\n\nScreen 11, do, a typed answer. \"The motor sees 231.8 V behind 0.51 + j0.19 Ω. The motor is 8 + j6 Ω. What is the size of the whole loop's impedance?\" Answer: 10.52 Ω. Slips: 14.7 Ω, hint \"The size is √(8.51² + 6.19²), not 8.51 + 6.19 = 14.7 Ω.\"; 10 Ω, hint \"10 Ω is the motor alone. Add the Thevenin impedance first, part by part.\"; 8.51 Ω, hint \"8.51 Ω is only the real part. Take the size of 8.51 + j6.19 Ω.\" Why: \"The loop is 8.51 + j6.19 Ω. Its size is √(8.51² + 6.19²) = 10.52 Ω. So the motor takes 231.8 ÷ 10.52 = 22.0 A. That matches the motor's ammeter, as it must. The fold copies what the motor sees.\" Read: the question. Still: false. Once checked, a line under the circuit reads: Round the loop, Z = 8.51 + j6.19 Ω, size 10.52 Ω.\n\nScreen 12, show. The words: \"The mesh and nodal grids work too, with complex entries. One window holds the supply, cable and capacitor. The other holds the capacitor and motor. Down the diagonal go each window's total impedance, 0.5 − j24.8 Ω and 8 − j19 Ω. Off the diagonal goes minus the shared capacitor, +j25 Ω. The right side is 230 V and 0. A solver does the slow complex division. The rings come out at 18.17 A and 22.03 A. The capacitor carries their complex difference, 8.81 A, not 22.03 − 18.17.\" Read: the same words. Still: the mesh grid card beside the circuit, the two rings drawn, the solver's results shown.\n\nScreen 13, do, a typed answer, mixed. \"Two loads sit in parallel on 230 V. One is 6 + j8 Ω. The other is a capacitor of −j10 Ω. Each takes 23 A. What does the supply take?\" Answer: 14.5 A. Slips: 46 A, hint \"The two currents are not in step. Add the admittances as complex numbers first.\"; 4.6 A, hint \"That uses only the j part. The sum is 0.06 + j0.02 S. Take its size.\" Why: \"The first load's Y is 0.06 − j0.08 S. The capacitor's is +j0.1 S. They add to 0.06 + j0.02 S, with a size of 0.0632 S. So 230 × 0.0632 = 14.5 A.\" Read: the question. Still: false.\n\nScreen 14, do, a typed answer, mixed. \"A source is 240 V behind 1 + j2 Ω. A load of 11 + j3 Ω connects to it. What current flows?\" Answer: 18.5 A. Slips: 14.1 A, hint \"The size is √(12² + 5²) = 13 Ω, not 12 + 5 = 17 Ω.\"; 20 A, hint \"Use the size of 12 + j5 Ω, not its real part. That size is 13 Ω.\" Why: \"The loop is 12 + j5 Ω. Its size is √(12² + 5²) = 13 Ω. So 240 ÷ 13 = 18.5 A. This source would give the most power to a load of 1 − j2 Ω. Its resistance matches, and its reactance cancels the source's.\" Read: the question. Still: false.\n\nThe lead line naming the example circuit shows only above the screens that draw it.\n\nThe closing line points to unbalanced three-phase loads: the same tools, with three sources. The finish line: \"Turn each part into its impedance at the supply frequency. Then Kirchhoff, mesh, nodal and Thevenin work as they do on DC. Add currents and voltages as complex numbers. Meter readings add only when the currents are in step.\"",
+   "ignores": "The phasor drawing stands still. Real phasors turn 50 times a second. The drawing shows one instant of them, at rms size. Every part has a fixed impedance at 50 Hz. A real motor's impedance changes with its load and speed. So 8 + j6 Ω is a snapshot. The supply is ideal, with nothing behind its 230 V. The capacitor has no losses. Drives and rectifiers add currents at other frequencies. Each frequency needs its own impedances. Every figure is an example value.",
+   "numbers": [
+    {
+     "label": "Number of screens",
+     "value": 14,
+     "kind": "assumed"
+    },
+    {
+     "label": "Supply voltage, in volts",
+     "value": 230,
+     "kind": "assumed"
+    },
+    {
+     "label": "Supply frequency, in hertz",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Angular frequency at 50 Hz, in rad/s",
+     "value": 314.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Cable resistance, in ohms",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Cable reactance, in ohms",
+     "value": 0.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Motor resistance, in ohms",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Motor reactance, in ohms",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Capacitor reactance at the worked setting, in ohms",
+     "value": -25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Capacitor admittance at the worked setting, in siemens",
+     "value": 0.04,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitor size at the worked setting, in microfarads",
+     "value": 127.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitor slider lowest, off, in siemens",
+     "value": 0,
+     "kind": "assumed"
+    },
+    {
+     "label": "Capacitor slider highest, in siemens",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Capacitor slider step, in siemens",
+     "value": 0.01,
+     "kind": "assumed"
+    },
+    {
+     "label": "Motor admittance, real part, in siemens",
+     "value": 0.08,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor admittance, j part, in siemens",
+     "value": -0.06,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor admittance size, in siemens",
+     "value": 0.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Cable admittance, real part, in siemens",
+     "value": 1.72,
+     "kind": "computed"
+    },
+    {
+     "label": "Cable admittance, j part, in siemens",
+     "value": -0.69,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor and capacitor admittance, real part, in siemens",
+     "value": 0.08,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor and capacitor admittance, j part, in siemens",
+     "value": -0.02,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor and capacitor impedance, real part, in ohms",
+     "value": 11.76,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor and capacitor impedance, j part, in ohms",
+     "value": 2.94,
+     "kind": "computed"
+    },
+    {
+     "label": "Total impedance, real part, in ohms",
+     "value": 12.26,
+     "kind": "computed"
+    },
+    {
+     "label": "Total impedance, j part, in ohms",
+     "value": 3.14,
+     "kind": "computed"
+    },
+    {
+     "label": "Total impedance size, in ohms",
+     "value": 12.66,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current, in amps",
+     "value": 18.17,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current angle, in degrees",
+     "value": -14.37,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply ammeter reading, in amps",
+     "value": 18.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor voltage, in volts",
+     "value": 220.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor voltage angle, in degrees",
+     "value": -0.33,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor current, in amps",
+     "value": 22.03,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor current angle, in degrees",
+     "value": -37.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor ammeter reading, in amps",
+     "value": 22,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor current lag behind motor voltage, in degrees",
+     "value": 36.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitor current, in amps",
+     "value": 8.81,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitor current angle, in degrees",
+     "value": 89.67,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitor ammeter reading, in amps",
+     "value": 8.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitor current lead on motor voltage, in degrees",
+     "value": 90,
+     "kind": "computed"
+    },
+    {
+     "label": "Meter readings added as plain numbers, in amps",
+     "value": 30.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Cable drop, in volts",
+     "value": 9.78,
+     "kind": "computed"
+    },
+    {
+     "label": "Cable drop angle, in degrees",
+     "value": 7.44,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply and motor current, capacitor off, in amps",
+     "value": 21.86,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current angle, capacitor off, in degrees",
+     "value": -36.11,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor voltage, capacitor off, in volts",
+     "value": 218.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitor setting for the smallest supply current, in siemens",
+     "value": 0.06,
+     "kind": "computed"
+    },
+    {
+     "label": "Smallest supply current, in amps",
+     "value": 17.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply current at the slider top, in amps",
+     "value": 19.92,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor voltage at the slider top, in volts",
+     "value": 222.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin voltage seen by the motor, in volts",
+     "value": 231.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin voltage angle, in degrees",
+     "value": -1.16,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin impedance, real part, in ohms",
+     "value": 0.51,
+     "kind": "computed"
+    },
+    {
+     "label": "Thevenin impedance, j part, in ohms",
+     "value": 0.19,
+     "kind": "computed"
+    },
+    {
+     "label": "Cable and capacitor loop, j part, in ohms",
+     "value": -24.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor loop with Thevenin impedance, real part, in ohms",
+     "value": 8.51,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor loop with Thevenin impedance, j part, in ohms",
+     "value": 6.19,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor loop with Thevenin impedance, size, in ohms",
+     "value": 10.52,
+     "kind": "computed"
+    },
+    {
+     "label": "Mesh grid, second window j part, in ohms",
+     "value": -19,
+     "kind": "computed"
+    },
+    {
+     "label": "Mesh grid, off-diagonal, in ohms",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Phone width for wrapping, in pixels",
+     "value": 360,
+     "kind": "constant"
+    },
+    {
+     "label": "Recall impedance size, in ohms",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall impedance angle, in degrees",
+     "value": 36.87,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall current size, in amps",
+     "value": 23,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall current angle, in degrees",
+     "value": -26.87,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 5 slip, sizes subtracted, in amps",
+     "value": 13.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 5 slip, real part only, in amps",
+     "value": 18.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Mixed load resistance, in ohms",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Mixed load reactance, in ohms",
+     "value": 8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Mixed capacitor reactance, in ohms",
+     "value": -10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Mixed branch currents, each, in amps",
+     "value": 23,
+     "kind": "computed"
+    },
+    {
+     "label": "Mixed load admittance, real part, in siemens",
+     "value": 0.06,
+     "kind": "computed"
+    },
+    {
+     "label": "Mixed load admittance, j part, in siemens",
+     "value": -0.08,
+     "kind": "computed"
+    },
+    {
+     "label": "Mixed capacitor admittance, in siemens",
+     "value": 0.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Mixed admittance sum, j part, in siemens",
+     "value": 0.02,
+     "kind": "computed"
+    },
+    {
+     "label": "Mixed admittance sum size, in siemens",
+     "value": 0.0632,
+     "kind": "computed"
+    },
+    {
+     "label": "Mixed supply current, in amps",
+     "value": 14.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Mixed slip, branch currents added, in amps",
+     "value": 46,
+     "kind": "computed"
+    },
+    {
+     "label": "Mixed slip, j part only, in amps",
+     "value": 4.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Second mixed source voltage, in volts",
+     "value": 240,
+     "kind": "assumed"
+    },
+    {
+     "label": "Second mixed source resistance, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Second mixed source reactance, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Second mixed load resistance, in ohms",
+     "value": 11,
+     "kind": "assumed"
+    },
+    {
+     "label": "Second mixed load reactance, in ohms",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Second mixed loop, real part, in ohms",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Second mixed loop, j part, in ohms",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Second mixed loop size, in ohms",
+     "value": 13,
+     "kind": "computed"
+    },
+    {
+     "label": "Second mixed current, in amps",
+     "value": 18.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Second mixed slip, all parts added, in amps",
+     "value": 14.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Second mixed slip, real part only, in amps",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Nodal sum of admittances, real part, in siemens",
+     "value": 1.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Nodal sum of admittances, j part, in siemens",
+     "value": -0.71,
+     "kind": "computed"
+    },
+    {
+     "label": "Analogy line current, each line, in amps",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Analogy three-phase line voltage, in volts",
+     "value": 400,
+     "kind": "constant"
+    },
+    {
+     "label": "Analogy phase spacing, in degrees",
+     "value": 120,
+     "kind": "constant"
+    },
+    {
+     "label": "Analogy currents added as plain numbers, in amps",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Quarter turn of a reactance, in degrees",
+     "value": 90,
+     "kind": "constant"
+    },
+    {
+     "label": "Recall supply voltage angle, in degrees",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall current lag behind the voltage, in degrees",
+     "value": 36.87,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall slip, the angles added, in degrees",
+     "value": 46.87,
+     "kind": "computed"
+    },
+    {
+     "label": "Capacitor reactance asked on screen 3, in ohms",
+     "value": -25,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 motor current, capacitor off, in amps",
+     "value": 21.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 slip, real part only, in amps",
+     "value": 17.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 7 slip, admittance parts added, in amps",
+     "value": 30.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor and capacitor impedance at +j0.06 S, in ohms",
+     "value": 12.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Screen 11 slip, loop parts added, in ohms",
+     "value": 14.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Motor impedance size, in ohms",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Second mixed slip, loop parts added, in ohms",
+     "value": 17,
+     "kind": "computed"
+    },
+    {
+     "label": "Load for most power from the second mixed source, resistance, in ohms",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Load for most power from the second mixed source, reactance, in ohms",
+     "value": -2,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Write each voltage, current and impedance as a complex number. Then Kirchhoff's laws, mesh, nodal and Thevenin all work on AC.[^1] So the first step on any AC network is to turn each part into its impedance at the supply frequency. After that, nothing is new except the arithmetic. Power is the one result that needs care, just as it did with superposition.\n\nA resistor stays as its resistance. A coil becomes jωL. A capacitor becomes 1 ÷ jωC, which is −j ÷ ωC. Here ω is 2π times the frequency. At 50 Hz it is 314.2 rad/s. The j marks the quarter turn you already know from AC circuits. Why do Kirchhoff's laws still hold? At every instant, the currents into a node add to zero. So do the voltages round a loop. Each one is a sine wave at the same frequency. Two sine waves at the same frequency add to another sine wave at that frequency. Its phasor is the complex sum of theirs. So the laws hold for the phasors. They fail for sizes alone, because a size throws the angle away.\n\nTake a 230 V supply feeding a motor of 8 + j6 Ω. It feeds it through a cable of 0.5 + j0.2 Ω. A −j25 Ω capacitor sits across the motor. These are example values. Series and parallel impedances combine just as resistances do.[^2] Parallel parts are easiest handled as 1 ÷ Z. This is the [[admittance]], Y, measured in siemens. It is the AC form of conductance. Its j part is the [[susceptance]]. The motor's Y is 0.08 − j0.06 S. The capacitor's is +j0.04 S. They add to 0.08 − j0.02 S. Flipped back, that is 11.76 + j2.94 Ω. Add the cable in series, and the total is 12.26 + j3.14 Ω. The supply takes 18.17∠−14.37° A. The motor sees 220.3 V and takes 22.03 A. The capacitor takes 8.81 A. The meters read 22.0 and 8.8. Those do not add to 18.2. The motor's current lags its voltage by 36.9°. The capacitor's leads by 90°. Drawn as arrows, they close on the supply current. Without the capacitor, the motor sees 218.6 V and takes 21.86 A. So correcting the power factor also cuts the cable's drop. Seen from the motor, the rest folds into one Thevenin source. It is 231.8∠−1.16° V behind 0.51 + j0.19 Ω.\n\nMesh and nodal grids work the same way. A mesh grid has impedances down it, and a nodal grid has admittances. Dividing complex numbers by hand is slow. Let a solver or calculator do it. Every part here keeps a fixed impedance at one frequency. A real motor's changing load does not quite do that. Phasors also give only the settled state. They miss the first moments after a switch.\n\n**Turn every part into a complex impedance at the supply frequency, and Kirchhoff, mesh, nodal and Thevenin work for AC as they do for DC.**"
+  },
+  "analogy": {
+   "text": "You already trust this on a balanced 400/230 V star load. Say each line carries 10 A. Say the loads draw smooth sine waves. Then the neutral carries none, not 30 A. The three currents are 120° apart, so their arrows close. The motor's node is the same kind of sum. Its meters read 22.0 A and 8.8 A, yet the supply carries 18.2 A. Those two currents are not in step either.",
+   "breaks": "On a three-phase supply the 120° comes from the generator and stays fixed. Here the angles come from the impedances. They move as the capacitor changes. The comparison also shows only the adding at a node. It skips the first step, turning each part into an impedance."
+  },
+  "practice": {
+   "text": "**AC network, step by step**\n- Find the supply frequency. Work out ω = 2π × the frequency.\n- Turn every part into an impedance. A resistor stays R. A coil becomes +jωL. A capacitor becomes −j ÷ ωC.\n- Write each source as a phasor. Choose one as the 0° reference.\n- Mark every current and polarity before you write anything, just as on DC.\n- Combine series parts by adding impedances. Combine parallel parts by adding admittances. Or write the mesh grid in impedances, or the nodal grid in admittances.\n- Solve with complex numbers. Let a calculator or solver do the division.\n- Check that the complex currents at each node add to zero. The complex voltages round each loop must too.\n- Only now turn answers into sizes, to compare with meter readings.\n\n**Rule of thumb:** meter readings are sizes. They add as plain numbers only when the currents are in step.\n\n**Rule of thumb:** series parts are easiest as impedances, parallel parts as admittances.\n\n**Rule of thumb:** power needs care. Work it out as real power, which is volts × amps × power factor. Multiplying the voltage phasor by the current phasor does not give it. On AC, a load takes most power when two things hold. Its resistance equals the source's, and its reactance is equal and opposite.[^3] So a source behind 1 + j2 Ω gives most power to a load of 1 − j2 Ω.\n\n**Worked example, nodal:** the motor circuit has one node besides the return. That is the motor's node. These are example values. The cable's admittance is 1 ÷ (0.5 + j0.2) = 1.72 − j0.69 S. The current leaving the node through the cable is (V − 230) × Y cable. The current leaving through the motor and capacitor is V × (Y motor + Y capacitor). The two add to zero. So V = 230 × Y cable ÷ (Y cable + Y motor + Y capacitor). The three admittances add to 1.80 − j0.71 S. So V = 230 × (1.72 − j0.69) ÷ (1.80 − j0.71) = 220.3∠−0.33° V. The motor then takes 220.3 × 0.1 = 22.0 A. The capacitor takes 220.3 × 0.04 = 8.8 A. The supply takes 18.2 A, just as the series-parallel working gave.\n\n**Common mistakes**\n- Adding meter readings as plain numbers. Add the complex currents, then take the size.\n- Giving a capacitor +j. Its impedance is −j ÷ ωC.\n- Using reactances worked out at the wrong frequency. Every reactance changes with frequency.\n- Adding impedance sizes in series. Add the real parts and the j parts separately, then take the size.\n- Using only the real part of an impedance to find a current.\n- Multiplying a voltage phasor by a current phasor and calling it the power."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "R, L and C Summary | Reactance and Impedance—R, L, And C | Electronics Textbook",
+    "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/r-l-and-c-summary",
+    "quote": "Ohm’s Law , Kirchhoff’s Laws , and even the network theorems learned in DC still hold true for AC when voltage, current, and impedance are all expressed with complex numbers."
+   },
+   {
+    "n": 2,
+    "title": "ECE220 Lesson 11",
+    "url": "https://engineering.louisville.edu/raise/EE220/L11.html",
+    "quote": "The analysis for series/parallel combinations of impedances is the same as it is for resistances."
+   },
+   {
+    "n": 3,
+    "title": "5.5: Maximum Power Transfer Theorem - Engineering LibreTexts",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/AC_Electrical_Circuit_Analysis%3A_A_Practical_Approach_(Fiore)/05%3A_Analysis_Theorems_and_Techniques/5.5%3A_Maximum_Power_Transfer_Theorem",
+    "quote": "In sum, we have verified that the resistive portions of the source and load impedance must be identical and that the reactive portions must be of the same magnitude but of opposite sign."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: skill -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 58rem; }\n  .lead, .caption, .task, .why, .fb, .closing, .done { max-width: 36rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  #prog { max-width: 36rem; }\n  #prog .k-stepper { gap: 0; }\n  #prog .k-stepper .k-label, #prog .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .nw { white-space: nowrap; }\n  /* Phone: circuit, its controls, the phasor drawing, the readouts. Laptop: two columns. */\n  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 24px; grid-template-areas: \"circ\" \"ctl\" \"ph\" \"tiles\"; align-items: start; }\n  .g-circ { grid-area: circ; width: 100%; max-width: 27rem; }\n  .g-ph { grid-area: ph; width: 100%; max-width: 27rem; }\n  .g-ctl { grid-area: ctl; min-width: 0; max-width: 27rem; }\n  .g-tiles { grid-area: tiles; min-width: 0; max-width: 27rem; }\n  @media (min-width: 48rem) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: \"circ ph\" \"ctl tiles\"; } }\n  .scene { display: block; width: 100%; }\n  .ctl > * + * { margin-top: 12px; }\n  /* Four readouts wrap to two rows on a phone, so no word splits. */\n  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }\n  .tile { background: var(--k-sunk); border-radius: 10px; padding: 8px 10px; min-width: 0; }\n  .tile .k-label { display: block; }\n  .tile b { display: block; margin-top: 2px; font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .tile .ang { display: block; font-size: .95rem; color: var(--k-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }\n  .scene .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }\n  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .res, .scene .src { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .plate { stroke: var(--k-ink); stroke-width: 3; }\n  .scene .jn { fill: var(--k-ink); }\n  .scene .mtr { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; }\n  .scene .mv { font: 700 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tl { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tm { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .scene .nm { font: 700 13px var(--k-font); fill: var(--k-ink); }\n  .scene .kl { font: 700 13px var(--k-font); fill: var(--k-accent); }\n  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .scene .rd { font: 700 13px var(--k-font); fill: var(--k-accent2); }\n  .scene .rl { font: 700 13px var(--k-font); fill: var(--k-accent2); }\n  .scene .qq { font-weight: 800; fill: var(--k-accent2); }\n  .scene .wr { font: 700 13px var(--k-font); fill: var(--k-warn); }\n  /* The meter numbers added as plain numbers, under the drawing: crossed through when they miss the supply's reading. */\n  .sumline { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; }\n  .sumline .k-label { display: block; }\n  #sumv { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }\n  #sumv.struck { color: var(--k-warn); text-decoration: line-through; text-decoration-thickness: 2px; }\n  #sumr { white-space: nowrap; }\n  .scene .ax { stroke: var(--k-muted); stroke-width: 1.5; fill: none; }\n  .scene .trk { stroke: var(--k-strong); stroke-width: 4; stroke-linecap: round; }\n  .scene .knob { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n  .scene .frame { fill: none; stroke: var(--k-line); stroke-width: 1.5; stroke-dasharray: 5 4; }\n  .scene .outl { fill: none; stroke: var(--k-accent2); stroke-width: 2; }\n  .scene .wedge { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }\n  .scene .ringA { fill: none; stroke: var(--k-accent2); stroke-width: 2; }\n  .scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2; }\n  .scene .ring2 { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-dasharray: 3 3; }\n  .scene .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.5; }\n  /* The arrows: supply navy, motor orange, capacitor magenta, cable blue, keyed in the drawing. */\n  .scene .aS { stroke: var(--k-accent2); stroke-width: 3.5; stroke-linecap: butt; }\n  .scene .hS { fill: var(--k-accent2); }\n  .scene .aM { stroke: var(--k-cat2); stroke-width: 3; stroke-linecap: butt; }\n  .scene .hM { fill: var(--k-cat2); }\n  .scene .aC { stroke: var(--k-cat3); stroke-width: 3; stroke-linecap: butt; }\n  .scene .hC { fill: var(--k-cat3); }\n  .scene .aK { stroke: var(--k-cat1); stroke-width: 3; stroke-linecap: butt; }\n  .scene .hK { fill: var(--k-cat1); }\n  .scene .aO { stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 6 4; }\n  .scene .hO { fill: var(--k-muted); }\n  .scene .refl { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 2 3; }\n  .scene .trail { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-dasharray: 0.5 5; stroke-linecap: round; }\n  .acts, .nav, .replay, .picks, .answers { max-width: 36rem; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }\n  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .picks .k-btn[aria-pressed=\"true\"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }\n  .picks .k-btn[aria-pressed=\"true\"]::before { content: \"\\2713\"; margin-right: .45em; font-weight: 800; }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }\n  .fb.right { color: var(--k-good); }\n  .why, .done, .closing { line-height: 1.6; }\n  .closing { font-weight: 600; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<p class=\"lead\" id=\"lead\">An example circuit: a 230 V, 50 Hz supply feeds a motor through a cable, with a capacitor across the motor.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <div class=\"grid\" id=\"grid\">\n      <div class=\"g-circ\">\n        <svg class=\"scene\" id=\"circ\" viewBox=\"0 0 340 262\" width=\"100%\" role=\"img\" aria-label=\"\">\n          <g id=\"art1\"></g>\n          <circle id=\"hdl\" cx=\"212\" cy=\"166\" r=\"22\" fill=\"transparent\" display=\"none\"></circle>\n        </svg>\n      </div>\n      <div class=\"g-ctl ctl\" id=\"ctl\"><div id=\"c-cap\"></div><div id=\"c-thev\"></div></div>\n      <div class=\"g-ph\" id=\"phbox\">\n        <svg class=\"scene\" id=\"ph\" viewBox=\"0 0 340 292\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"art2\"></g></svg>\n        <p class=\"sumline\" id=\"sumline\"><span class=\"k-label\">Meter numbers added</span><span id=\"sumv\"></span> <span id=\"sumr\"></span></p>\n      </div>\n      <div class=\"g-tiles tiles\" id=\"tiles\"></div>\n    </div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <div class=\"row picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n    <p class=\"closing\" id=\"closing\" hidden></p>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">Every arrow, meter and readout is worked from the impedances shown, one capacitor setting at a time.</p>\n\n<script>\n  // ---------- helpers ----------\n  const el = (id) => document.getElementById(id);\n  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : tol);\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const FADE = 0.35;\n  // The lesson's own sources, each restated by a check.\n  const SRC1 = 'https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/r-l-and-c-summary';\n  const SRC2 = 'https://engineering.louisville.edu/raise/EE220/L11.html';\n  const MINUS = '−', NB = ' ';\n  // A number to dp places, a true minus sign, never \"−0.00\".\n  const fx = (v, dp) => { const p = Math.pow(10, dp), r = Math.round(v * p) / p; return (Math.abs(r) < 0.5 / p ? 0 : r).toFixed(dp).replace('-', MINUS); };\n  const f1 = (v) => fx(v, 1), f2 = (v) => fx(v, 2), f3 = (v) => fx(v, 3);\n  // As the lesson writes it: at most two places, no trailing zeros.\n  const nm = (v) => fx(v, 2).replace(/\\.?0+$/, '');\n  const U = (v, u) => v + NB + u;\n\n  // ---------- complex numbers ----------\n  const C = (re, im) => ({ re, im: im || 0 });\n  const ONE = C(1), ZERO = C(0);\n  const add = (a, b) => C(a.re + b.re, a.im + b.im), sub = (a, b) => C(a.re - b.re, a.im - b.im);\n  const mul = (a, b) => C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);\n  const dvd = (a, b) => { const q = b.re * b.re + b.im * b.im; return C((a.re * b.re + a.im * b.im) / q, (a.im * b.re - a.re * b.im) / q); };\n  const scl = (a, k) => C(a.re * k, a.im * k);\n  const mag = (a) => Math.hypot(a.re, a.im), arg = (a) => Math.atan2(a.im, a.re) * 180 / Math.PI;\n  const polarC = (r, deg) => C(r * Math.cos(deg * Math.PI / 180), r * Math.sin(deg * Math.PI / 180));\n  // \"8 + j6\", \"0.08 − j0.06\", \"−j25\", \"+j25\", as the lesson writes them.\n  function cz(z) {\n    const r = nm(z.re), i = nm(Math.abs(z.im)), neg = z.im < 0;\n    if (r === '0') return (neg ? MINUS : '+') + 'j' + i;\n    if (i === '0') return r;\n    return r + (neg ? ' ' + MINUS + ' j' : ' + j') + i;\n  }\n  const ang = (z) => fx(arg(z), 2) + '°';\n  const polar = (z, dp, u) => fx(mag(z), dp) + '∠' + ang(z) + NB + u;\n\n  // ---------- the rule (pure) ----------\n  // Each part's admittance is 1 ÷ its impedance. Motor and capacitor are in parallel, so their\n  // admittances add; flipped back, the pair is in series with the cable.\n  const VS = C(230), ZC = C(0.5, 0.2), ZM = C(8, 6), YM = dvd(ONE, ZM), YC = dvd(ONE, ZC);\n  const FHZ = 50, OMEGA = 2 * Math.PI * FHZ, KMAX = 10;\n  function net(B) {\n    const Yp = C(YM.re, YM.im + B), Zp = dvd(ONE, Yp), Zt = add(ZC, Zp), Is = dvd(VS, Zt), Vm = mul(Is, Zp);\n    return { B, Yp, Zp, Zt, Is, Vm, Im: mul(Vm, YM), Ic: mul(Vm, C(0, B)), Vc: mul(Is, ZC) };\n  }\n  // Remove the motor: the cable and capacitor share the 230 V; set the supply to zero: they sit in parallel.\n  function thev(B) {\n    if (B <= 0) return { V: VS, Z: ZC };\n    const Zk = C(0, -1 / B), s = add(ZC, Zk);\n    return { V: mul(VS, dvd(Zk, s)), Z: dvd(mul(ZC, Zk), s) };\n  }\n  // Two windows: supply, cable, capacitor; capacitor, motor. Solved by Cramer's rule.\n  function mesh(B) {\n    const Zk = C(0, -1 / B), a = add(ZC, Zk), d = add(ZM, Zk), b = scl(Zk, -1), det = sub(mul(a, d), mul(b, b));\n    const I1 = dvd(mul(VS, d), det), I2 = dvd(scl(mul(VS, b), -1), det);\n    return { a, b, d, I1, I2, Ik: sub(I1, I2) };\n  }\n  const uF = (B) => B / OMEGA * 1e6;\n  const amps = (z) => U(f1(mag(z)), 'A'), volts = (z) => U(f1(mag(z)), 'V');\n  // The puzzles' circuits.\n  const MIX1 = { V: 230, Z1: C(6, 8), Z2: C(0, -10) }, MIX2 = { V: 240, Zs: C(1, 2), Zl: C(11, 3) };\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  // pic: what the left picture draws; ph: the right picture; cf: the circuit's options; tl: when parts\n  // arrive in a demonstration; seq / rseq: the capacitor's moves [start, end, from, to] in hundredths\n  // of a siemens; fold: when the Thevenin fold's two halves fade [out, in]; after: parts after an answer.\n  const STEPS = [\n    { kind: 'typed', name: 'Dividing phasors', pic: 'lag', still: false, after: { ang: 0.2 }, rdur: 0.8,\n      ans: 'lag', unit: '°', decimals: 2, answer: -26.87, want: '−26.87°',\n      slips: [{ value: 23, hint: \"23 A is the current's size. The question asks for its angle.\" },\n        { value: -36.87, hint: '−36.87° is how far the current lags the voltage. The voltage sits at 10°, so work out 10° − 36.87°.' },\n        { value: 46.87, hint: 'That adds the angles. Dividing subtracts them, so work out 10° − 36.87°.' },\n        { value: 26.87, hint: 'The current sits below the 0° line, so its angle is negative.' }],\n      task: \"A motor of 10∠36.87° Ω sits on 230∠10° V. Its current is 230∠10° ÷ 10∠36.87°. What is the current's angle?\",\n      hint: 'Dividing phasors subtracts the angles.',\n      why: \"Dividing phasors divides the sizes and subtracts the angles. The angle is 10° − 36.87° = −26.87°. So the current is 23∠−26.87° A. It still lags the voltage by 36.87°. That is Ohm's law on AC, with complex numbers.\" },\n    { show: true, name: 'Complex numbers in Kirchhoff', pic: 'circ', cf: { supQ: true }, tl: { all: 0.4, tcab: 0.9, tmot: 1.4, tcap: 1.9, nums: 2.4 }, dur: 3.0,\n      text: \"Write voltages, currents and impedances as complex numbers. Then Kirchhoff's laws and the methods built on them work on AC.[^1] Here a 230 V supply feeds a motor through a cable. A capacitor sits across the motor to correct its power factor. Each tag gives a part's impedance. The real part is resistance. The j part is reactance. It is plus for a coil and minus for a capacitor. The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. Hold on to those two numbers.\" },\n    { kind: 'typed', name: \"A capacitor's impedance\", pic: 'capz', still: false, after: { z: 0.2 }, rdur: 0.8,\n      ans: 'cap', unit: 'Ω', decimals: 0, answer: -25, want: '−25 Ω',\n      slips: [{ value: 25, hint: \"A capacitor's impedance is 1 ÷ jωC. Dividing by j turns +j into −j, so X is negative.\" },\n        { value: 0.04, hint: '0.04 S is ωC. The reactance is 1 ÷ ωC.' }],\n      task: 'A 127.3 µF capacitor sits on a 50 Hz supply. So ω = 2π × 50 = 314.2 rad/s. Write its impedance as jX. What is X, with its sign?',\n      hint: 'Work out ωC first. Then find 1 ÷ jωC.',\n      why: 'Z = 1 ÷ jωC, and 1 ÷ j = −j. Next, ωC = 314.2 × 0.0001273 = 0.04 S. And 1 ÷ 0.04 = 25. So Z = −j25 Ω, and X = −25 Ω. A coil goes the other way, to +jωL.' },\n    { show: true, name: 'Admittances add', pic: 'circ', cf: { supQ: true, ytags: true, capY: true, outl: true, pair: true }, tl: { ycab: 0.5, ymot: 1.0, ycap: 1.5, outl: 2.0, pair: 2.5, total: 3.0 }, dur: 3.6,\n      text: \"Series and parallel parts combine just as resistances do, with complex numbers.[^2] Parallel parts are easiest flipped over. One over an impedance is its [[admittance]], Y, in siemens. It is the AC form of conductance. Its j part is the [[susceptance]]. The motor's Y is 1 ÷ (8 + j6) = 0.08 − j0.06 S. The capacitor's is +j0.04 S. Parallel admittances add, giving 0.08 − j0.02 S. Flipped back, that is 11.76 + j2.94 Ω. Add the cable's 0.5 + j0.2 Ω. The total is 12.26 + j3.14 Ω.\" },\n    { kind: 'typed', name: \"The supply's ammeter\", pic: 'circ', cf: { supQ: 'ask', total: true }, still: false, after: { sup: 0.2 }, rdur: 0.8,\n      ans: 'sup', unit: 'A', decimals: 1, answer: 18.2, want: '18.2 A',\n      slips: [{ value: 30.8, hint: 'That adds the meter readings. They are sizes only. These two currents peak at different moments.' },\n        { value: 13.2, hint: \"Subtracting sizes works only for currents exactly opposite. Use 230 ÷ the total impedance's size.\" },\n        { value: 18.8, hint: \"Use the impedance's size, not its real part. That is √(12.26² + 3.14²) = 12.66 Ω.\" }],\n      task: \"The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. The total impedance is 12.26 + j3.14 Ω. What does the supply's ammeter read?\",\n      hint: 'Find the size of the total impedance. Then divide 230 V by it.',\n      why: \"The size of 12.26 + j3.14 Ω is 12.66 Ω. So 230 ÷ 12.66 = 18.2 A. That is less than the motor alone takes. The capacitor's current cancels part of the motor's.\" },\n    { show: true, name: 'Kirchhoff with arrows', pic: 'circ', ph: 'phasor', tiles: true, cf: { ytags: true, capY: true }, ctl: ['cap'], open: { cap: 4 }, still: { cap: 4 },\n      tl: { vs: 0.5, im: 1.0, ic: 1.7, is: 2.4, vm: 2.9, vc: 3.3, sum: 3.8 }, dur: 4.5,\n      text: \"Kirchhoff's current law holds for the complex currents. Each current is a 50 Hz sine wave. Two such waves add to a third. Its arrow is the complex sum of theirs. At +j0.04 S, the motor's current lags its voltage by 36.9°. The capacitor's leads by 90°. Tip to tail, the two arrows land on the supply's 18.2 A. Round the loop, the cable's drop and the motor's 220.3 V land on the 230 V supply. Meter readings add only when the currents are in step. The capacitor's size can be changed.\" },\n    { kind: 'typed', name: \"The motor's current\", pic: 'motor', still: false, after: { amm: 0.2, lag: 0.6 }, rdur: 1.2,\n      ans: 'mot', unit: 'A', decimals: 1, answer: 21.9, want: '21.9 A',\n      slips: [{ value: 17.5, hint: 'That uses only the real part. The size of 0.08 − j0.06 S is √(0.08² + 0.06²) = 0.1 S.' },\n        { value: 30.6, hint: 'Sizes combine by Pythagoras, not by adding 0.08 and 0.06.' }],\n      task: 'With the capacitor off, the motor sees 218.6 V. Its admittance is 0.08 − j0.06 S. What current does it take?',\n      hint: \"Current is voltage times admittance. Use the admittance's size.\",\n      why: \"Current is voltage times admittance. That is Ohm's law flipped over. The admittance's size is 0.1 S. So the motor takes 218.6 × 0.1 = 21.9 A. Its angle sits 36.9° behind the motor's voltage.\" },\n    { show: true, name: 'A bigger capacitor', pic: 'circ', ph: 'phasor', tiles: true, cf: { ytags: true, capY: true, off: true, trail0: 0 }, ctl: ['cap'], open: { cap: 4 }, still: { cap: 4 },\n      seq: [[0.8, 3.0, 0, 4]], dur: 3.4,\n      text: \"As the capacitor grows, its current arrow grows. That arrow leads the motor's voltage by 90°. So it cancels more of the motor current's lagging part. The supply current swings toward the voltage and shrinks. Less current means a smaller drop in the cable. So the motor's voltage rises. With the capacitor off, the supply takes 21.86 A and the motor sees 218.6 V. At +j0.04 S they are 18.17 A and 220.3 V. The motor's own current barely moves.\" },\n    { kind: 'pick', name: 'Past the best point', pic: 'circ', ph: 'phasor', tiles: true, cf: { ytags: true, capY: true, trailRun: 4 }, open: { cap: 4 }, still: false,\n      rseq: [[0.2, 1.8, 4, 10]], after: { min: 1.8 }, rdur: 2.4,\n      task: 'Picture the capacitor growing past +j0.04 S, up to +j0.10 S. What does the supply current do?',\n      opts: ['It keeps shrinking', 'It shrinks to a smallest value, then grows again', 'It stays at 18.2 A'], want: 'It shrinks to a smallest value, then grows again',\n      hint: \"Watch the capacitor's arrow at the node as it keeps growing.\",\n      hints: { 'It keeps shrinking': \"Past a point, the capacitor's leading current outweighs the motor's lagging part.\", 'It stays at 18.2 A': \"The capacitor's current keeps growing, so the sum at the node must move.\" },\n      why: \"The supply current is smallest at +j0.06 S, at 17.7 A. There the capacitor's +j0.06 S cancels the motor's −j0.06 S. The pair looks like a plain 12.5 Ω. Only the cable's +j0.2 Ω keeps the current slightly out of step. Beyond that it leads. At +j0.10 S it is back up to 19.92 A. The motor's voltage still rises. A leading current through the cable's +j0.2 Ω lifts it.\" },\n    { show: true, name: 'The Thevenin fold', pic: 'circ', tiles: true, cf: { ytags: true, capY: true }, ctl: ['cap', 'thev'], open: { cap: 4, thev: true }, still: { cap: 4, thev: true },\n      fold: [0.6, 1.0], dur: 3.0,\n      text: \"The Thevenin fold works on AC too. Remove the motor, and the cable and capacitor share the 230 V. The capacitor's share is 230 × (−j25) ÷ (0.5 − j24.8) = 231.8∠−1.16° V. The cable's +j0.2 Ω cancels part of the capacitor's −j25 Ω. So the pair's total is smaller than the capacitor alone. The capacitor's share comes out a little more than 230 V. Set the supply to zero, and the cable and capacitor sit in parallel. Together they make 0.51 + j0.19 Ω.\" },\n    { kind: 'typed', name: 'What the motor sees', pic: 'circ', cf: { thev: 'always', motQ: 'ask', loop: true }, still: false, after: { loop: 0.2, amm: 0.5, vm: 0.8 }, rdur: 1.4,\n      ans: 'thv', unit: 'Ω', decimals: 2, answer: 10.52, want: '10.52 Ω',\n      slips: [{ value: 14.7, hint: 'The size is √(8.51² + 6.19²), not 8.51 + 6.19 = 14.7 Ω.' },\n        { value: 10, hint: '10 Ω is the motor alone. Add the Thevenin impedance first, part by part.' },\n        { value: 8.51, hint: '8.51 Ω is only the real part. Take the size of 8.51 + j6.19 Ω.' }],\n      task: \"The motor sees 231.8 V behind 0.51 + j0.19 Ω. The motor is 8 + j6 Ω. What is the size of the whole loop's impedance?\",\n      hint: 'Add the two impedances part by part. Then take the size.',\n      why: \"The loop is 8.51 + j6.19 Ω. Its size is √(8.51² + 6.19²) = 10.52 Ω. So the motor takes 231.8 ÷ 10.52 = 22.0 A. That matches the motor's ammeter, as it must. The fold copies what the motor sees.\" },\n    { show: true, name: 'The mesh grid', pic: 'circ', ph: 'mesh', cf: { rings: true }, tl: { r1: 0.5, r2: 1.0, diag: 1.5, off: 2.0, rhs: 2.5, res: 3.0, cap: 3.5 }, dur: 4.2,\n      text: \"The mesh and nodal grids work too, with complex entries. One window holds the supply, cable and capacitor. The other holds the capacitor and motor. Down the diagonal go each window's total impedance, 0.5 − j24.8 Ω and 8 − j19 Ω. Off the diagonal goes minus the shared capacitor, +j25 Ω. The right side is 230 V and 0. A solver does the slow complex division. The rings come out at 18.17 A and 22.03 A. The capacitor carries their complex difference, 8.81 A, not 22.03 − 18.17.\" },\n    { kind: 'typed', name: 'Two loads in parallel', pic: 'par', still: false, after: { sup: 0.2, arr: 0.6 }, rdur: 1.2,\n      ans: 'mx1', unit: 'A', decimals: 1, answer: 14.5, want: '14.5 A',\n      slips: [{ value: 46, hint: 'The two currents are not in step. Add the admittances as complex numbers first.' },\n        { value: 4.6, hint: 'That uses only the j part. The sum is 0.06 + j0.02 S. Take its size.' }],\n      task: 'Two loads sit in parallel on 230 V. One is 6 + j8 Ω. The other is a capacitor of −j10 Ω. Each takes 23 A. What does the supply take?',\n      hint: 'Add the two admittances as complex numbers. Then multiply by 230 V.',\n      why: \"The first load's Y is 0.06 − j0.08 S. The capacitor's is +j0.1 S. They add to 0.06 + j0.02 S, with a size of 0.0632 S. So 230 × 0.0632 = 14.5 A.\" },\n    { kind: 'typed', name: 'A source and a load', pic: 'sl', still: false, closing: true, after: { amm: 0.2, loop: 0.6 }, rdur: 1.2,\n      ans: 'mx2', unit: 'A', decimals: 1, answer: 18.5, want: '18.5 A',\n      slips: [{ value: 14.1, hint: 'The size is √(12² + 5²) = 13 Ω, not 12 + 5 = 17 Ω.' },\n        { value: 20, hint: 'Use the size of 12 + j5 Ω, not its real part. That size is 13 Ω.' }],\n      task: 'A source is 240 V behind 1 + j2 Ω. A load of 11 + j3 Ω connects to it. What current flows?',\n      hint: 'Add the impedances part by part. Then divide 240 V by the size.',\n      why: 'The loop is 12 + j5 Ω. Its size is √(12² + 5²) = 13 Ω. So 240 ÷ 13 = 18.5 A. This source would give the most power to a load of 1 − j2 Ω. Its resistance matches, and its reactance cancels the source\\'s.' },\n  ];\n  const CLOSING = 'Next come unbalanced three-phase loads. The same tools work there, with three sources.';\n  const FINISH = 'Turn each part into its impedance at the supply frequency. Then Kirchhoff, mesh, nodal and Thevenin work as they do on DC. Add currents and voltages as complex numbers. Meter readings add only when the currents are in step.';\n  const PICK = 'Tap one of the answers.';\n\n  // ---------- each step's state ----------\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let S = STEPS.map(blank);\n  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, mode = 'open';\n  let REC = null, latest = 0, earliest = Infinity, FORCE = false, OVR = null;\n  const has = (d, k) => !!d.ctl && d.ctl.indexOf(k) >= 0;\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => stepper.get();\n  const capFmt = (k) => (k <= 0 ? 'off' : '+j' + f2(k / 100) + NB + 'S');\n  const CTL = {\n    cap: K.control({ id: 'cap', label: 'Capacitor', hint: 'Its admittance, in siemens', min: 0, max: KMAX, step: 1, value: 4, fmt: capFmt, into: '#c-cap' }),\n    thev: K.toggle({ id: 'thev', label: 'Thevenin', value: false, into: '#c-thev' }),\n  };\n  const sig = () => ['cap', 'thev'].map((k) => String(CTL[k].get())).join('|');\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  function startRun(i) { if (at() !== i) return; mode = 'run'; play(STEPS[i].rdur); }\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; startRun(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';\n        } else { st.res = null; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res !== 'right') { st.tries += 1; return; }\n    startRun(i);\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || (!solved(st) && st.tries === 0)) return;\n    st.why = !st.why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const i = at(), d = STEPS[i];\n    if (!d.show || finished) return;\n    applyOpen(i);\n    mode = 'open'; play(d.dur);\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; waiting = false; anim.pause(); T = Infinity;\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n  // What a screen opens with: its controls where it says.\n  function applyOpen(i) {\n    const o = STEPS[i].open || {};\n    Object.keys(o).forEach((k) => { if (CTL[k]) CTL[k].set(o[k], true); });\n    lastSig = sig();\n  }\n  // The state a step's picture shows: its own controls where Dan has them, the rest as it opens.\n  function stateOf(d) {\n    const o = d.open || {};\n    const g = (k) => (OVR && OVR[k] !== undefined ? OVR[k] : !FORCE && has(d, k) ? CTL[k].get() : o[k]);\n    const c = g('cap'), t = g('thev');\n    return { cap: c == null ? 4 : +c, thev: !!t };\n  }\n  function seqAt(seq, fn) { let p = seq[0][2]; seq.forEach((q) => { const a = fn(q[0], q[1] - q[0]); if (a > 0) p = a >= 1 ? q[3] : q[2] + (q[3] - q[2]) * a; }); return p; }\n  // The capacitor's setting now, in hundredths of a siemens.\n  function kShown(d, st) {\n    if (d.seq && mode === 'open') return seqAt(d.seq, demo);\n    if (d.rseq && solved(st)) return mode === 'run' ? seqAt(d.rseq, after) : d.rseq[d.rseq.length - 1][3];\n    return stateOf(d).cap;\n  }\n  // How much of the full circuit (fa) and of the Thevenin fold (ft) is drawn.\n  function foldShown(d) {\n    if (d.fold && mode === 'open') return { fa: 1 - demo(d.fold[0], 0.8), ft: demo(d.fold[1], 0.8) };\n    if (d.cf && d.cf.thev === 'always') return { fa: 0, ft: 1 };\n    const t = stateOf(d).thev;\n    return { fa: t ? 0 : 1, ft: t ? 1 : 0 };\n  }\n\n  // One animation plays each demonstration and the motion after an answer; with reduced motion\n  // (and while the self-test looks) everything opens finished.\n  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {\n    if (finished) return false;\n    T += dt;\n    paint();\n    return T < motionEnd;\n  } });\n  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && !waiting && T !== Infinity) { T = Infinity; paint(); } });\n  let waiting = false, seen = true;\n  function play(dur, wait) {\n    waiting = false;\n    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }\n    motionEnd = dur; T = 0;\n    if (wait && !seen) { anim.pause(); waiting = true; return; }\n    anim.play();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.offsetWidth;\n    box.classList.add('enter');\n  }\n\n  // ---------- drawing ----------\n  const svg1 = el('circ'), svg2 = el('ph'), art1 = el('art1'), art2 = el('art2'), hdl = el('hdl');\n  if (typeof IntersectionObserver === 'function') {\n    seen = false;\n    new IntersectionObserver((es) => {\n      const e = es[es.length - 1];\n      seen = e.isIntersecting && e.intersectionRatio >= 0.5;\n      if (seen && waiting && !finished) { waiting = false; anim.play(); }\n    }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(svg1);\n  }\n  let into = null, base = art1;\n  const add_ = (n) => (into || base).appendChild(n);\n  function arr(t0, d) { if (t0 + d > latest) latest = t0 + d; if (t0 < earliest) earliest = t0; return K.arrive(T, t0, d); }\n  const demo = (t, d) => (mode === 'open' ? arr(t, d) : 1);      // a demonstration's timetable\n  const after = (t, d) => (mode === 'run' ? arr(t, d) : 1);      // the motion after a right answer\n  function part(a, rise, draw) { if (a <= 0.001) return; const g = add_(K.svg('g')); K.fade(g, Math.min(1, a), rise); const keep = into; into = g; draw(); into = keep; }\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const ln = (x1, y1, x2, y2, cls) => add_(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));\n  const rc = (x, y, w, h, cls, rx) => add_(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));\n  const circ = (cx, cy, r, cls) => add_(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));\n  const pth = (d, cls) => add_(K.svg('path', { class: cls, d }));\n  const W = (pts, cls) => pth('M' + pts.map((q) => r1(q[0]) + ' ' + r1(q[1])).join(' L'), cls || 'wire');\n  function tx(x, y, s, cls, anchor) {\n    const t = add_(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }));\n    String(s).split('?').forEach((p, k) => { if (k) t.appendChild(K.svg('tspan', { class: 'qq' }, '?')); if (p) t.appendChild(document.createTextNode(p)); });\n    return t;\n  }\n  // Text widths in drawing units (13 px labels), a little generous.\n  const twid = (s, bold) => { let w = 0; for (const ch of String(s)) w += /[ .,:;'’]/.test(ch) ? 0.3 : /[−×÷+=()∠]/.test(ch) ? 0.62 : /[mMWµΩ]/.test(ch) ? 0.82 : 0.6; return w * 13 * (bold ? 1.1 : 1); };\n  // An arrow from p0 to p1, its head at p1, in one of the keyed colours.\n  function arrowV(p0, p1, k) {\n    const dx = p1.x - p0.x, dy = p1.y - p0.y, L = Math.hypot(dx, dy);\n    if (L < 0.5) return;\n    const ux = dx / L, uy = dy / L, h = Math.min(10, L * 0.7), w = h * 0.55, hb = { x: p1.x - ux * h, y: p1.y - uy * h };\n    if (L - h > 0.5) ln(p0.x, p0.y, hb.x + ux * 1.5, hb.y + uy * 1.5, 'a' + k);\n    pth('M' + r1(p1.x) + ' ' + r1(p1.y) + ' L' + r1(hb.x - uy * w) + ' ' + r1(hb.y + ux * w) + ' L' + r1(hb.x + uy * w) + ' ' + r1(hb.y - ux * w) + ' Z', 'h' + k);\n  }\n  // A tag: rows of text 17 units apart; returns its box.\n  function tag(x, y, rows, anchor) {\n    let y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity, yy = y;\n    rows.filter(Boolean).forEach((r) => {\n      const w = twid(r[0], r[1] === 'kl'), a = r[2] == null ? 1 : r[2], xs = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;\n      part(a, 0, () => tx(x, yy, r[0], r[1], anchor));\n      x0 = Math.min(x0, xs); x1 = Math.max(x1, xs + w); y0 = Math.min(y0, yy - 11); y1 = Math.max(y1, yy + 4); yy += 17;\n    });\n    return { x0, x1, y0, y1 };\n  }\n  const sine = (x, y) => 'M' + (x - 7) + ' ' + y + ' q 3.5 -7 7 0 t 7 0';\n  const meter = (cx, cy, w, text, a) => { rc(cx - w / 2, cy - 11, w, 22, 'mtr', 5); part(a == null ? 1 : a, 0, () => tx(cx, cy + 4.5, text, 'mv')); };\n\n  // ---------- the circuit ----------\n  const TY = 66, BY = 200, SX = 26, SY = 131, KX = 184, MX = 258, VX = 310, MY = 150, AY = 100, HX = 212, HB = 194, HSTEP = 7;\n  const knobY = (k) => HB - HSTEP * k;\n  // A mesh ring: a clockwise arc with its head, its name inside.\n  function ring(cx, cy, r, name) {\n    const a0 = -100 * Math.PI / 180, a1 = 190 * Math.PI / 180, p = (a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];\n    const s = p(a0), e = p(a1);\n    pth('M' + r1(s[0]) + ' ' + r1(s[1]) + ' A ' + r + ' ' + r + ' 0 1 1 ' + r1(e[0]) + ' ' + r1(e[1]), 'ringA');\n    const tx0 = -Math.sin(a1), ty0 = Math.cos(a1), hx = e[0] + tx0 * 7, hy = e[1] + ty0 * 7;\n    pth('M' + r1(hx) + ' ' + r1(hy) + ' L' + r1(e[0] - ty0 * 4.5) + ' ' + r1(e[1] + tx0 * 4.5) + ' L' + r1(e[0] + ty0 * 4.5) + ' ' + r1(e[1] - tx0 * 4.5) + ' Z', 'hS');\n    tx(cx, cy + 4.5, name, 'rl');\n  }\n  // o: B, fa / ft (full circuit / Thevenin fold), A (arrivals), ytags, capY, the meters' texts, outl, low, rings, knob.\n  function drawCirc(o) {\n    const n = net(o.B), th = thev(o.B), A = o.A, nums = A('nums'), k = o.B * 100, onStep = Math.abs(k - Math.round(k)) < 1e-9;\n    const capRows = [['Capacitor', 'kl'],\n      o.capY ? [o.B > 0 ? 'Y = +j' + (onStep ? f2 : f3)(o.B) + NB + 'S' : 'Y = 0' + NB + 'S', 'tl', A('ycap')] : null,\n      [o.B > 0 ? 'Z = ' + MINUS + 'j' + nm(1 / o.B) + NB + 'Ω' : 'Z: open circuit', 'tl'],\n      [o.B > 0 ? f1(uF(o.B)) + NB + 'µF' : 'switched off', 'tl']];\n    let boxM = null, boxK = null;\n    part(A('all'), 0, () => {\n      // wires both drawings share\n      W([[SX, SY - 13], [SX, TY], [37, TY]]); W([[87, TY], [100, TY]]); W([[140, TY], [VX, TY], [VX, MY - 11]]);\n      W([[SX, SY + 13], [SX, BY], [VX, BY], [VX, MY + 11]]);\n      W([[MX, TY], [MX, AY - 11]]); W([[MX, AY + 11], [MX, MY - 15]]); W([[MX, MY + 15], [MX, BY]]);\n      circ(MX, TY, 3, 'jn'); circ(MX, BY, 3, 'jn');\n      circ(SX, SY, 13, 'src'); pth(sine(SX, SY), 'wire');\n      circ(MX, MY, 15, 'src'); tx(MX, MY + 4.5, 'M', 'nm');\n      meter(MX, AY, 50, o.motT, nums * o.motA);\n      meter(VX, MY, 54, o.voltT, nums * o.voltA);\n      // the supply's meter, the cable and the capacitor: what the fold replaces\n      part(o.fa, 0, () => {\n        meter(62, TY, 50, o.supT, nums * o.supA);\n        rc(100, TY - 6, 40, 12, 'res', 1.5);\n        W([[94, TY], [94, AY], [97, AY]]); W([[143, AY], [146, AY], [146, TY]]); circ(94, TY, 2.5, 'jn'); circ(146, TY, 2.5, 'jn');\n        meter(120, AY, 46, volts(n.Vc), nums);\n        circ(KX, TY, 3, 'jn'); circ(KX, BY, 3, 'jn');\n        W([[KX, TY], [KX, AY - 11]]); W([[KX, AY + 11], [KX, 146]]); W([[KX, 154], [KX, BY]]);\n        ln(KX - 14, 146, KX + 14, 146, 'plate'); ln(KX - 14, 154, KX + 14, 154, 'plate');\n        meter(KX, AY, 50, amps(n.Ic), nums);\n        if (o.knob) { ln(HX, knobY(KMAX), HX, knobY(0), 'trk'); circ(HX, knobY(k), 8, 'knob'); }\n        part(A('tcab'), 0, () => tag(96, 16, [['Cable', 'kl'], ['Z = ' + cz(ZC) + NB + 'Ω', 'tl'], o.ytags ? ['Y = ' + cz(YC) + NB + 'S', 'tl', A('ycab')] : null], 'start'));\n        part(A('tcap'), 0, () => { boxK = tag(166, 140, capRows, 'end'); });\n        tx(8, 220, nm(VS.re) + NB + 'V, ' + FHZ + NB + 'Hz', 'tl', 'start');\n      });\n      part(o.ft, 0, () => {\n        W([[37, TY], [87, TY]]);\n        rc(100, TY - 6, 40, 12, 'res', 1.5);\n        tag(96, 33, [['Thevenin impedance', 'kl'], ['Z = ' + cz(th.Z) + NB + 'Ω', 'tl']], 'start');\n        tag(8, 220, [['Thevenin source', 'kl'], [polar(th.V, 1, 'V'), 'tl']], 'start');\n      });\n      part(A('tmot'), 0, () => { boxM = tag(MX, 220, [['Motor', 'kl'], ['Z = ' + cz(ZM) + NB + 'Ω', 'tl'], o.ytags ? ['Y = ' + cz(YM) + NB + 'S', 'tl', A('ymot')] : null], 'middle'); });\n      if (o.outl) part(o.outl, 0, () => [boxM, boxK].forEach((b) => { if (b) rc(b.x0 - 5, b.y0 - 3, b.x1 - b.x0 + 10, b.y1 - b.y0 + 6, 'outl', 6); }));\n      (o.low || []).forEach((r, j) => part(r[2] == null ? 1 : r[2], 0, () => tx(8, o.lowY + 17 * j, r[0], r[1], 'start')));\n      if (o.rings) { part(o.rings[0], 0, () => ring(62, 160, 16, 'I₁')); part(o.rings[1], 0, () => ring(221, 166, 14, 'I₂')); }\n    });\n    const low = (o.low || []).length;\n    return { y0: 0, y1: Math.max(o.ytags ? 262 : 246, low ? o.lowY + 17 * (low - 1) + 9 : 0) };\n  }\n\n  // ---------- the phasor drawing ----------\n  // Currents at the node: origin O, 8.3 units an amp. Volts: the tips close up, 8 units a volt from 212 V.\n  const OX = 20, OY = 108, KA = 8.3, FX0 = 184, FY0 = 40, FW = 152, FH = 120, V0 = 212, KV = 8, VY0 = FY0 + 6 * KV;\n  const P = (z) => ({ x: OX + z.re * KA, y: OY - z.im * KA });\n  const Q = (z) => ({ x: FX0 + (z.re - V0) * KV, y: VY0 - z.im * KV });\n  const KEY = { S: 'supply', M: 'motor', C: 'capacitor', K: 'cable' };\n  function drawPh(B, A, o) {\n    const n = net(B);\n    tx(8, 16, 'Currents at the node', 'kl', 'start');\n    tx(FX0, 16, 'Volts round the loop', 'kl', 'start');\n    tx(FX0, 32, 'the tips, close up', 'tm', 'start');\n    // the currents\n    part(A('vs'), 0, () => ln(OX, OY, OX + 154, OY, 'refl'));\n    if (o.off) arrowV(P(ZERO), P(net(0).Is), 'O');\n    if (o.trail && o.trail[1] > o.trail[0] + 1e-6) {\n      const pts = [];\n      for (let b = o.trail[0]; b < o.trail[1]; b += 0.002) pts.push(P(net(b).Is));\n      pts.push(P(net(o.trail[1]).Is));\n      pth('M' + pts.map((q) => r1(q.x) + ' ' + r1(q.y)).join(' L'), 'trail');\n    }\n    const aM = A('im'), aC = A('ic');\n    if (aM > 0.001) arrowV(P(ZERO), P(scl(n.Im, aM)), 'M');\n    if (aC > 0.001 && mag(n.Ic) > 1e-9) arrowV(P(n.Im), P(add(n.Im, scl(n.Ic, aC))), 'C');\n    part(A('is'), 0, () => { arrowV(P(ZERO), P(n.Is), 'S'); const t = P(n.Is); circ(t.x, t.y, 7, 'ring'); });\n    if (o.minA) part(o.minA, 0, () => { const s = net(0.06).Is, m = P(s); circ(m.x, m.y, 7, 'ring2'); tx(m.x - 12, m.y + 16, 'smallest, ' + U(f1(mag(s)), 'A'), 'tl', 'end'); });\n    // the volts, close up on the tips\n    rc(FX0, FY0, FW, FH, 'frame', 8);\n    part(A('vs'), 0, () => { arrowV(Q(C(V0)), Q(VS), 'S'); const t = Q(VS); tx(t.x - 12, n.Vm.im < 0 ? VY0 - 9 : VY0 + 19, U('230', 'V'), 'tl', 'end'); });\n    part(A('vm'), 0, () => arrowV(Q(C(V0, n.Vm.im * V0 / n.Vm.re)), Q(n.Vm), 'M'));\n    part(A('vc'), 0, () => { arrowV(Q(n.Vm), Q(VS), 'K'); const t = Q(VS); circ(t.x, t.y, 7, 'ring'); });\n    tx(FX0 + 2, FY0 + FH + 16, '← all start at 0' + NB + 'V', 'tm', 'start');\n    // the key\n    const rows = [['S', KEY.S], ['M', KEY.M], ['C', KEY.C], ['K', KEY.K], ['ref', 'supply volts, 0°']];\n    if (o.off) rows.push(['O', 'capacitor off']);\n    if (o.trail) rows.push(['T', \"supply tip's path\"]);\n    rows.forEach((r, j) => {\n      const y = 196 + 17 * j;\n      if (r[0] === 'ref') ln(186, y - 4.5, 206, y - 4.5, 'refl');\n      else if (r[0] === 'T') ln(186, y - 4.5, 206, y - 4.5, 'trail');\n      else ln(186, y - 4.5, 206, y - 4.5, 'a' + r[0]);\n      tx(212, y, r[1], 'tl', 'start');\n    });\n    // the meter numbers, added as plain numbers\n    const sm = Math.round(mag(n.Im) * 10) / 10 + Math.round(mag(n.Ic) * 10) / 10, strike = f1(sm) !== f1(mag(n.Is));\n    const sv_ = el('sumv');\n    el('sumline').style.opacity = String(Math.min(1, A('sum')));\n    sv_.textContent = f1(mag(n.Im)) + ' + ' + f1(mag(n.Ic)) + ' = ' + U(f1(sm), 'A');\n    sv_.className = strike ? 'struck' : '';\n    el('sumr').textContent = 'the supply reads ' + amps(n.Is);\n    REC.sumDom = sv_.textContent + '|' + (strike ? 'struck' : 'plain');\n    REC.sum = { text: f1(mag(n.Im)) + ' + ' + f1(mag(n.Ic)) + ' = ' + f1(sm), strike };\n    REC.said2 = 'Currents at the node: the motor current and the capacitor current, drawn tip to tail, land on the supply current of ' + f2(mag(n.Is)) +\n      ' amps. Volts round the loop, close up on the tips: the motor\\'s ' + f1(mag(n.Vm)) + ' volts and the cable\\'s ' + f2(mag(n.Vc)) + ' volts land on the 230 volt supply. The meter numbers ' +\n      (strike ? 'added as plain numbers make ' + f1(sm) + ', not the supply\\'s ' + f1(mag(n.Is)) + '.' : 'add up to the supply\\'s reading.');\n    return { y0: 0, y1: Math.max(240, 196 + 17 * (rows.length - 1) + 8) };\n  }\n\n  // ---------- the mesh grid card ----------\n  function bracket(x, y0, y1, right) { const s = right ? -6 : 6; pth('M' + (x + s) + ' ' + y0 + ' L' + x + ' ' + y0 + ' L' + x + ' ' + y1 + ' L' + (x + s) + ' ' + y1, 'brk'); }\n  function drawMesh(B, A) {\n    const m = mesh(B);\n    tx(8, 16, 'Mesh grid, in ohms and volts', 'kl', 'start');\n    bracket(12, 30, 84); bracket(160, 30, 84, true);\n    part(A('diag'), 0, () => { tx(58, 50, cz(m.a), 'tl'); tx(126, 76, cz(m.d), 'tl'); });\n    part(A('off'), 0, () => { tx(126, 50, cz(m.b), 'tl'); tx(58, 76, cz(m.b), 'tl'); });\n    bracket(172, 30, 84); bracket(204, 30, 84, true);\n    tx(188, 50, 'I₁', 'rl'); tx(188, 76, 'I₂', 'rl');\n    tx(218, 63, '=', 'tl');\n    part(A('rhs'), 0, () => { bracket(232, 30, 84); bracket(280, 30, 84, true); tx(256, 50, U(nm(VS.re), 'V'), 'tl'); tx(256, 76, '0', 'tl'); });\n    part(A('res'), 0, () => {\n      tx(8, 114, 'The solver gives', 'kl', 'start');\n      tx(8, 132, 'I₁ = ' + polar(m.I1, 2, 'A'), 'tl', 'start');\n      tx(8, 150, 'I₂ = ' + polar(m.I2, 2, 'A'), 'tl', 'start');\n    });\n    part(A('cap'), 0, () => {\n      tx(8, 176, 'Capacitor: I₁ ' + MINUS + ' I₂ = ' + U(f2(mag(m.Ik)), 'A'), 'nm', 'start');\n      tx(8, 194, 'not', 'tl', 'start');\n      tx(34, 194, f2(mag(m.I2)) + ' ' + MINUS + ' ' + f2(mag(m.I1)), 'wr', 'start');\n    });\n    REC.said2 = 'The mesh grid: down the diagonal ' + cz(m.a) + ' and ' + cz(m.d) + ' ohms, off it ' + cz(m.b) + ' ohms; the right side 230 volts and 0. The solver gives ring currents of ' +\n      f2(mag(m.I1)) + ' and ' + f2(mag(m.I2)) + ' amps; the capacitor carries their complex difference, ' + f2(mag(m.Ik)) + ' amps.';\n    return { y0: 0, y1: 204 };\n  }\n\n  // The main picture: the circuit, and beside it the phasor drawing or the mesh grid.\n  function drawMain(i, d, st) {\n    const sv = solved(st), tl = d.tl || {}, cf = d.cf || {};\n    const A = (k) => (tl[k] != null ? demo(tl[k], 0.6) : 1);\n    const L = (k) => (d.after && d.after[k] != null ? (sv ? after(d.after[k], 0.6) : 0) : 1);\n    const k = kShown(d, st), B = k / 100;\n    // the slider follows a demonstration and rests on the screen's exact setting\n    if (!FORCE && has(d, 'cap') && d.seq && mode === 'open') { const kk = Math.round(k); if (CTL.cap.get() !== kk) { CTL.cap.set(kk, true); lastSig = sig(); } }\n    const fo = foldShown(d), n = net(B);\n    const ask = (q, key) => (q === 'ask' ? (sv ? [null, L(key)] : ['?', 1]) : q ? ['?', 1] : [null, 1]);\n    const sq = ask(cf.supQ, 'sup'), mq = ask(cf.motQ, 'amm'), vq = ask(cf.motQ, 'vm');\n    const low = [];\n    if (cf.pair) low.push(['Motor and capacitor', 'kl', A('pair')], ['Y = ' + cz(n.Yp) + NB + 'S', 'tl', A('pair')], ['Z = ' + cz(n.Zp) + NB + 'Ω', 'tl', A('pair')]);\n    if (cf.pair || cf.total) low.push(['Total', 'kl', A('total')], ['Z = ' + cz(n.Zt) + NB + 'Ω', 'tl', A('total')]);\n    if (cf.loop) { const lp = add(thev(B).Z, ZM); low.push(['Round the loop', 'kl', L('loop')], ['Z = ' + cz(lp) + NB + 'Ω, size ' + U(nm(mag(lp)), 'Ω'), 'tl', L('loop')]); }\n    const knob = !FORCE && has(d, 'cap') && fo.fa > 0.5;\n    base = art1;\n    const box = drawCirc({ B, fa: fo.fa, ft: fo.ft, A, ytags: !!cf.ytags, capY: !!cf.capY, outl: cf.outl ? A('outl') : 0, low, lowY: cf.loop ? 262 : 237, knob,\n      supT: sq[0] || amps(n.Is), supA: sq[1], motT: mq[0] || amps(n.Im), motA: mq[1], voltT: vq[0] || volts(n.Vm), voltA: vq[1],\n      rings: cf.rings ? [A('r1'), A('r2')] : null });\n    if (knob) { hdl.setAttribute('cx', HX); hdl.setAttribute('cy', r1(knobY(k))); hdl.removeAttribute('display'); }\n    let box2 = null;\n    base = art2;\n    if (d.ph === 'phasor') {\n      const trail = cf.off ? [0, B] : cf.trailRun != null && sv ? [cf.trailRun / 100, B] : null;\n      box2 = drawPh(B, A, { off: !!cf.off, trail, minA: cf.trailRun != null && sv ? L('min') : 0 });\n    } else if (d.ph === 'mesh') box2 = drawMesh(B, A);\n    base = art1;\n    if (d.tiles) {\n      REC.tileL = ['Supply current', 'Motor voltage', 'Motor current', 'Capacitor current'];\n      REC.tiles = [U(f2(mag(n.Is)), 'A'), U(f1(mag(n.Vm)), 'V'), U(f2(mag(n.Im)), 'A'), U(f2(mag(n.Ic)), 'A')];\n      REC.angs = ['∠' + ang(n.Is), '∠' + ang(n.Vm), '∠' + ang(n.Im), B > 0 ? '∠' + ang(n.Ic) : 'off'];\n    }\n    REC.k = k; REC.fold = fo;\n    REC.said = (fo.ft > 0.5 ? 'The motor, 8 plus j6 ohms, fed by its Thevenin source of ' + f1(mag(thev(B).V)) + ' volts behind ' + cz(thev(B).Z) + ' ohms'\n      : 'A 230 volt, 50 hertz supply feeds the motor, 8 plus j6 ohms, through a cable of 0.5 plus j0.2 ohms; a capacitor sits across the motor, ' + (B > 0 ? 'set to plus j' + f2(B) + ' siemens' : 'switched off')) +\n      '. Meters read ' + (fo.fa > 0.5 ? 'the supply ' + (sq[0] || amps(n.Is)) + ', the capacitor ' + amps(n.Ic) + ', ' : '') + 'the motor ' + (mq[0] || amps(n.Im)) + ' at ' + (vq[0] || volts(n.Vm)) + '.';\n    return { box, box2 };\n  }\n\n  // ---------- the puzzles' own pictures ----------\n  // A voltage arrow along 0° and a current arrow lagging it, with the angle between them.\n  function drawLag(o) {\n    const O = { x: o.ox, y: o.oy }, r = o.ang * Math.PI / 180, tip = { x: o.ox + o.ilen * Math.cos(r), y: o.oy + o.ilen * Math.sin(r) };\n    const va = (o.vAng || 0) * Math.PI / 180, vt = { x: o.ox + o.vlen * Math.cos(va), y: o.oy - o.vlen * Math.sin(va) };\n    if (o.ref) { ln(o.ox, o.oy, o.ox + o.vlen + 8, o.oy, 'refl'); tx(o.ox + o.vlen + 8, o.oy + 16, '0°', 'tm', 'end'); }\n    part(o.aV == null ? 1 : o.aV, 0, () => { arrowV(O, vt, 'S'); tx(vt.x, vt.y - 10, o.vLab, 'tl', 'end'); });\n    part(o.aI, 0, () => {\n      arrowV(O, tip, 'M'); tx(tip.x + 8, tip.y + 16, o.iLab, 'tl', 'start');\n      const R = 40;\n      pth('M' + r1(o.ox + R) + ' ' + r1(o.oy) + ' A ' + R + ' ' + R + ' 0 0 1 ' + r1(o.ox + R * Math.cos(r)) + ' ' + r1(o.oy + R * Math.sin(r)), 'wedge');\n      const la = o.angAt || [50, 27];\n      part(o.aA == null ? 1 : o.aA, 0, () => tx(o.ox + la[0], o.oy + la[1], o.angLab, 'rd', 'start'));\n    });\n  }\n  function drawRecall(d, st) {\n    const sv = solved(st), I = dvd(polarC(230, 10), polarC(10, 36.87)), late = sv ? after(d.after.ang, 0.6) : 1;\n    drawLag({ ox: 30, oy: 70, vlen: 230, vAng: 10, ref: true, angAt: [52, 17], vLab: '230∠10°' + NB + 'V', ilen: mag(I) * 6, ang: -arg(I), aI: 1, iLab: sv ? 'current, ' + U(nm(mag(I)), 'A') : 'current',\n      angLab: sv ? fx(arg(I), 2) + '°' : '?', aA: late });\n    REC.said = 'A 0 degree line, a voltage arrow of 230 volts at 10 degrees above it, and the current arrow below the line.' + (sv ? ' The current sits at minus ' + fx(-arg(I), 2) + ' degrees.' : '');\n    return { y0: 0, y1: 186 };\n  }\n  function drawCapZ(d, st) {\n    const sv = solved(st), L = (k) => (sv ? after(d.after[k], 0.6) : 0), x = 60, Cuf = 127.3, Z = dvd(ONE, C(0, OMEGA * Cuf * 1e-6));\n    circ(x, 40, 4.5, 'term'); W([[x, 44.5], [x, 96]]); ln(x - 16, 96, x + 16, 96, 'plate'); ln(x - 16, 104, x + 16, 104, 'plate'); W([[x, 104], [x, 175.5]]); circ(x, 180, 4.5, 'term');\n    tag(88, 70, [['Capacitor', 'kl'], [f1(Cuf) + NB + 'µF at ' + FHZ + NB + 'Hz', 'tl'], ['ω = ' + f1(OMEGA) + NB + 'rad/s', 'tl']], 'start');\n    if (!sv) tx(88, 121, 'Z = ?', 'rd', 'start'); else part(L('z'), 0, () => tx(88, 121, 'Z = ' + cz(Z) + NB + 'Ω', 'rd', 'start'));\n    const ax = 226, oy = 100, kk = 3;\n    ln(ax, 34, ax, 186, 'ax'); ln(ax - 5, oy, ax + 5, oy, 'ax'); tx(ax - 9, oy + 4.5, '0', 'tk', 'end');\n    tx(ax + 8, 44, '+j: coils', 'tl', 'start'); tx(ax + 8, 197, MINUS + 'j: capacitors', 'tl', 'start');\n    part(L('z'), 0, () => { arrowV({ x: ax, y: oy }, { x: ax, y: oy - Z.im * kk }, 'C'); tx(ax + 10, oy + 40, cz(Z) + NB + 'Ω', 'rd', 'start'); });\n    REC.said = 'A 127.3 microfarad capacitor at 50 hertz, and a line of reactance: plus j for coils upward, minus j for capacitors downward.' + (sv ? ' Its impedance is minus j25 ohms, drawn downward.' : '');\n    return { y0: 26, y1: 206 };\n  }\n  function drawMotor(d, st) {\n    const sv = solved(st), L = (k) => (sv ? after(d.after[k], 0.6) : 0), V = 218.6, I = V * mag(YM), x = 50;\n    circ(x, 34, 4.5, 'term'); W([[x, 38.5], [x, 55]]); W([[x, 77], [x, 115]]); W([[x, 145], [x, 195.5]]); circ(x, 200, 4.5, 'term');\n    circ(x, 92, 2.5, 'jn'); circ(x, 168, 2.5, 'jn');\n    W([[x, 92], [110, 92], [110, 119]]); W([[110, 141], [110, 168], [x, 168]]);\n    circ(x, 130, 15, 'src'); tx(x, 134.5, 'M', 'nm');\n    meter(x, 66, 50, sv ? U(f1(I), 'A') : '?', sv ? L('amm') : 1);\n    meter(110, 130, 54, U(f1(V), 'V'));\n    tag(8, 224, [['Motor', 'kl'], ['Z = ' + cz(ZM) + NB + 'Ω', 'tl'], ['Y = ' + cz(YM) + NB + 'S', 'tl']], 'start');\n    if (sv) drawLag({ ox: 176, oy: 74, vlen: 140, vLab: 'voltage', ilen: 110, ang: -arg(YM), aV: L('lag'), aI: L('lag'), iLab: 'current', angLab: f1(-arg(YM)) + '°' });\n    REC.said = 'The motor, 8 plus j6 ohms, with a voltmeter reading ' + f1(V) + ' volts across it and an ammeter reading ' + (sv ? f1(I) + ' amps' : 'a question mark') + '.' +\n      (sv ? ' Beside it, its current lags its voltage by ' + f1(-arg(YM)) + ' degrees.' : '');\n    return { y0: 22, y1: 266 };\n  }\n  function drawPar(d, st) {\n    const sv = solved(st), L = (k) => (sv ? after(d.after[k], 0.6) : 0), c = MIX1;\n    const I1 = dvd(C(c.V), c.Z1), I2 = dvd(C(c.V), c.Z2), Is = add(I1, I2);\n    W([[30, 112], [30, 60], [65, 60]]); W([[115, 60], [290, 60], [290, 81]]); W([[30, 138], [30, 190], [290, 190], [290, 129]]);\n    circ(30, 125, 13, 'src'); pth(sine(30, 125), 'wire'); tx(48, 129.5, U(nm(c.V), 'V'), 'tl', 'start');\n    circ(180, 60, 3, 'jn'); circ(180, 190, 3, 'jn');\n    W([[180, 60], [180, 81]]); W([[180, 103], [180, 113]]); rc(174, 113, 12, 24, 'res', 1.5); W([[180, 137], [180, 190]]);\n    tx(168, 129.5, cz(c.Z1) + NB + 'Ω', 'tl', 'end');\n    W([[290, 103], [290, 121]]); ln(276, 121, 304, 121, 'plate'); ln(276, 129, 304, 129, 'plate');\n    tx(270, 129.5, cz(c.Z2) + NB + 'Ω', 'tl', 'end');\n    meter(180, 92, 50, amps(I1)); meter(290, 92, 50, amps(I2));\n    meter(90, 60, 50, sv ? amps(Is) : '?', sv ? L('sup') : 1);\n    tx(8, 224, 'Currents at the node', 'kl', 'start');\n    const o = { x: 24, y: 252 }, s = 3.5, p = (z) => ({ x: o.x + z.re * s, y: o.y - z.im * s });\n    if (!sv) tx(60, 280, '?', 'rd');\n    part(L('arr'), 0, () => {\n      arrowV(p(ZERO), p(I1), 'M'); arrowV(p(I1), p(Is), 'C'); arrowV(p(ZERO), p(Is), 'S'); const t = p(Is); circ(t.x, t.y, 7, 'ring');\n      [['M', 'load'], ['C', 'capacitor'], ['S', 'supply']].forEach((r, j) => { const y = 252 + 17 * j; ln(150, y - 4.5, 170, y - 4.5, 'a' + r[0]); tx(176, y, r[1], 'tl', 'start'); });\n    });\n    REC.said = 'A 230 volt supply feeds two loads in parallel: 6 plus j8 ohms and a capacitor of minus j10 ohms, each with an ammeter reading 23.0 amps. The supply\\'s ammeter reads ' +\n      (sv ? f1(mag(Is)) + ' amps, and below, the two currents drawn tip to tail land on it.' : 'a question mark.');\n    return { y0: 40, y1: 336 };\n  }\n  function drawSL(d, st) {\n    const sv = solved(st), L = (k) => (sv ? after(d.after[k], 0.6) : 0), c = MIX2, Zl = add(c.Zs, c.Zl), I = dvd(C(c.V), Zl);\n    rc(8, 26, 150, 182, 'frame', 10); tx(12, 18, 'The source', 'kl', 'start');\n    W([[40, 112], [40, 60], [100, 60]]); W([[140, 60], [175, 60]]); W([[225, 60], [290, 60], [290, 105]]); W([[290, 145], [290, 190], [40, 190], [40, 138]]);\n    circ(40, 125, 13, 'src'); pth(sine(40, 125), 'wire'); tx(58, 129.5, U(nm(c.V), 'V'), 'tl', 'start');\n    rc(100, 54, 40, 12, 'res', 1.5); tx(120, 46, cz(c.Zs) + NB + 'Ω', 'tl');\n    rc(284, 105, 12, 40, 'res', 1.5); tx(278, 114, 'Load', 'kl', 'end'); tx(278, 131, cz(c.Zl) + NB + 'Ω', 'tl', 'end');\n    meter(200, 60, 50, sv ? amps(I) : '?', sv ? L('amm') : 1);\n    part(L('loop'), 0, () => tx(8, 232, 'Round the loop: ' + cz(Zl) + NB + 'Ω, size ' + U(nm(mag(Zl)), 'Ω'), 'tl', 'start'));\n    REC.said = 'A source of 240 volts behind 1 plus j2 ohms feeds a load of 11 plus j3 ohms. The ammeter reads ' + (sv ? f1(mag(I)) + ' amps; the loop is 12 plus j5 ohms, size 13 ohms.' : 'a question mark.');\n    return { y0: 4, y1: 242 };\n  }\n\n  // The pictures for a step now; returns what they drew, for the checks.\n  function scene(i, st) {\n    const d = STEPS[i];\n    art1.textContent = ''; art2.textContent = '';\n    into = null; base = art1;\n    hdl.setAttribute('display', 'none');\n    REC = { texts: [], texts2: [], tiles: null, angs: null, tileL: null, said: '', said2: '', sum: null, sumDom: null, k: null };\n    let b1, b2 = null;\n    if (d.pic === 'circ') { const r = drawMain(i, d, st); b1 = r.box; b2 = r.box2; }\n    else b1 = d.pic === 'lag' ? drawRecall(d, st) : d.pic === 'capz' ? drawCapZ(d, st) : d.pic === 'motor' ? drawMotor(d, st) : d.pic === 'par' ? drawPar(d, st) : drawSL(d, st);\n    svg1.setAttribute('viewBox', '0 ' + b1.y0 + ' 340 ' + (b1.y1 - b1.y0));\n    svg1.setAttribute('aria-label', REC.said);\n    el('phbox').hidden = !b2;\n    el('sumline').hidden = d.ph !== 'phasor';\n    if (b2) { svg2.setAttribute('viewBox', '0 ' + b2.y0 + ' 340 ' + (b2.y1 - b2.y0)); svg2.setAttribute('aria-label', REC.said2); }\n    REC.texts = Array.from(art1.querySelectorAll('text')).map((t) => t.textContent);\n    REC.texts2 = Array.from(art2.querySelectorAll('text')).map((t) => t.textContent);\n    return REC;\n  }\n  function paint() { applyTiles(scene(at(), S[at()])); }\n  K.drag(hdl, { control: 'cap', toValue: (x, y) => K.clamp(Math.round((HB - y) / HSTEP), 0, KMAX) });\n\n  // ---------- the readouts: built once, filled from each state ----------\n  const TILE = [0, 1, 2, 3].map(() => {\n    const l = K.el('span', { class: 'k-label' }), v = K.el('b'), s = K.el('span', { class: 'ang' }), t = K.el('div', { class: 'tile' }, l, v, s);\n    el('tiles').appendChild(t);\n    return { t, l, v, s };\n  });\n  function applyTiles(r) {\n    el('tiles').hidden = !r.tiles;\n    if (!r.tiles) return;\n    TILE.forEach((x, k) => { x.l.textContent = r.tileL[k]; x.v.textContent = r.tiles[k]; x.s.textContent = r.angs[k]; });\n  }\n\n  // ---------- words: amber key terms, units kept with their numbers, footnote marks left out ----------\n  const UNIT_GAP = /(\\d) (A|V|W|Ω|S|Hz|µF|%)(?![A-Za-z])/g;\n  function write(node, s) {\n    node.textContent = '';\n    const str = String(s || '').replace(/\\[\\^\\d+\\]/g, '').replace(UNIT_GAP, '$1' + NB + '$2');\n    const re = /\\[\\[([^\\]]+)\\]\\]|\\*([^*]+)\\*/g;\n    let from = 0, mm;\n    while ((mm = re.exec(str))) {\n      if (mm.index > from) node.appendChild(document.createTextNode(str.slice(from, mm.index)));\n      node.appendChild(K.el('span', { class: 'term' }, mm[1] || mm[2]));\n      from = mm.index + mm[0].length;\n    }\n    if (from < str.length) node.appendChild(document.createTextNode(str.slice(from)));\n  }\n  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = Math.round(p.step), d = STEPS[i], st = S[i];\n    if (!anim.playing() && !waiting) T = Infinity;\n    if (i !== lastStep) {\n      lastStep = i; enter('stepbox'); mode = 'open'; applyOpen(i);\n      if (d.show && d.dur) play(d.dur, true); else { waiting = false; anim.pause(); T = Infinity; }\n    } else if (sig() !== lastSig) {\n      // Dan moved a control: whatever was playing settles at once, and the picture follows him.\n      lastSig = sig();\n      if (anim.playing()) anim.pause();\n      T = Infinity; mode = 'free'; waiting = false;\n    }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const sv = solved(st);\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('lead').hidden = finished || (d.pic !== 'circ' && d.pic !== 'motor');\n    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    el('c-cap').hidden = !has(d, 'cap');\n    el('c-thev').hidden = !has(d, 'thev');\n    el('ctl').hidden = el('c-cap').hidden && el('c-thev').hidden;\n    paint();\n    replayBtn.el.hidden = !d.show || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      b.setLabel(opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });\n    el('answers').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sv;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    write(fb, d.show ? '' : st.res === 'right' ? \"That's it.\" : st.res === 'shown' ? 'Here is the working.' :\n      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sv && st.tries === 0;\n    const closing = el('closing');\n    closing.hidden = !(d.closing && sv);\n    write(closing, d.closing && sv ? CLOSING : '');\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sv);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const IX = (name) => STEPS.findIndex((d) => d.name === name);\n  const openSt = () => blank();\n  const solvedSt = () => Object.assign(blank(), { res: 'right' });\n  // A step drawn in the state given, finished, as it opens (or with some controls set): what it shows.\n  function drawn(i, st, over) {\n    const keep = { s: S[i], T, mode };\n    S[i] = st; T = Infinity; mode = over ? 'free' : 'open'; FORCE = true; OVR = over || null;\n    try { return scene(i, st); } finally { S[i] = keep.s; T = keep.T; mode = keep.mode; FORCE = false; OVR = null; paint(); }\n  }\n  const allOf = (r) => r.texts.concat(r.texts2, r.tiles || []).join('|') + '|' + r.said + '|' + r.said2;\n  const hasT = (t, x) => t.indexOf(x) >= 0;\n  const SETS = K.linspace(0, KMAX, KMAX + 1);\n\n  K.check(\"Kirchhoff's laws and the network theorems still hold for AC when voltage, current and impedance are complex: at every setting from off to +j0.10 S the motor and capacitor currents add to the supply current, the cable's drop and the motor's voltage add to 230 V, and the Thevenin source gives the motor its own current\", () =>\n    SETS.every((k) => { const n = net(k / 100), th = thev(k / 100);\n      return near(mag(sub(add(n.Im, n.Ic), n.Is)), 0, 1e-9) && near(mag(sub(add(n.Vc, n.Vm), VS)), 0, 1e-9) && near(mag(sub(dvd(th.V, add(th.Z, ZM)), n.Im)), 0, 1e-9); }), { source: SRC1 });\n  K.check('Series and parallel impedances combine as resistances do: the motor\\'s Y is 0.08 − j0.06 S, with the capacitor\\'s +j0.04 S the pair is 0.08 − j0.02 S or 11.76 + j2.94 Ω, and with the cable the total is 12.26 + j3.14 Ω, size 12.66 Ω; the admittance screen shows each', () => {\n    const n = net(0.04), r = drawn(IX('Admittances add'), openSt());\n    return cz(YM) === '0.08 ' + MINUS + ' j0.06' && cz(YC) === '1.72 ' + MINUS + ' j0.69' && cz(n.Yp) === '0.08 ' + MINUS + ' j0.02' && cz(n.Zp) === '11.76 + j2.94' && cz(n.Zt) === '12.26 + j3.14' &&\n      f2(mag(n.Zt)) === '12.66' && ['Y = 0.08 ' + MINUS + ' j0.02' + NB + 'S', 'Z = 11.76 + j2.94' + NB + 'Ω', 'Z = 12.26 + j3.14' + NB + 'Ω', 'Y = 1.72 ' + MINUS + ' j0.69' + NB + 'S', 'Y = 0.08 ' + MINUS + ' j0.06' + NB + 'S'].every((x) => hasT(r.texts, x)) &&\n      r.texts.indexOf('?') >= 0;\n  }, { source: SRC2 });\n  K.check('Transform capacitors by converting C to 1/jωC: 127.3 µF at 50 Hz, with ω = 314.2 rad/s, is −j25 Ω, and the capacitor\\'s tag at +j0.04 S reads +j0.04 S, −j25 Ω and 127.3 µF', () => {\n    const Z = dvd(ONE, C(0, OMEGA * 127.3e-6)), r = drawn(IX('Kirchhoff with arrows'), openSt());\n    return f1(OMEGA) === '314.2' && cz(Z) === MINUS + 'j25' && f1(uF(0.04)) === '127.3' &&\n      ['Y = +j0.04' + NB + 'S', 'Z = ' + MINUS + 'j25' + NB + 'Ω', '127.3' + NB + 'µF'].every((x) => hasT(r.texts, x));\n  }, { source: SRC2 });\n  K.check('Transform inductors by converting L to jωL: a coil\\'s j part is plus and doubles when the frequency doubles, while a capacitor\\'s is minus and halves', () => {\n    const L = 0.0191, Cc = 127.3e-6, zl = (f) => C(0, 2 * Math.PI * f * L), zc = (f) => dvd(ONE, C(0, 2 * Math.PI * f * Cc));\n    return zl(50).im > 0 && near(zl(100).im, 2 * zl(50).im, 1e-12) && zc(50).im < 0 && near(zc(100).im, zc(50).im / 2, 1e-12);\n  }, { source: SRC2 });\n  K.check('At +j0.04 S the readouts give 18.17 A ∠−14.37°, 220.3 V ∠−0.33°, 22.03 A ∠−37.20° and 8.81 A ∠89.67°; the meters read 18.2, 22.0 and 8.8 A, 9.8 V and 220.3 V; and 22.0 + 8.8 = 30.8 A is crossed through', () => {\n    const r = drawn(IX('Kirchhoff with arrows'), openSt());\n    return r.tiles.join('|') === [U('18.17', 'A'), U('220.3', 'V'), U('22.03', 'A'), U('8.81', 'A')].join('|') &&\n      r.angs.join('|') === ['∠' + MINUS + '14.37°', '∠' + MINUS + '0.33°', '∠' + MINUS + '37.20°', '∠89.67°'].join('|') &&\n      [U('18.2', 'A'), U('22.0', 'A'), U('8.8', 'A'), U('9.8', 'V'), U('220.3', 'V')].every((x) => hasT(r.texts, x)) &&\n      r.sum.strike && r.sum.text === '22.0 + 8.8 = 30.8' && r.sumDom === '22.0 + 8.8 = ' + U('30.8', 'A') + '|struck' && f2(mag(net(0.04).Vc)) === '9.78' && ang(net(0.04).Vc) === '7.44°';\n  });\n  K.check('With the capacitor off, the supply and the motor both take 21.86 A at −36.11° and the motor sees 218.6 V; the meter numbers then do add up, so nothing is crossed through', () => {\n    const n = net(0), r = drawn(IX('A bigger capacitor'), openSt(), { cap: 0 });\n    return near(mag(sub(n.Is, n.Im)), 0, 1e-12) && f2(mag(n.Is)) === '21.86' && ang(n.Is) === MINUS + '36.11°' && f1(mag(n.Vm)) === '218.6' &&\n      !r.sum.strike && r.sumDom === '21.9 + 0.0 = ' + U('21.9', 'A') + '|plain' && r.tiles[0] === U('21.86', 'A') && r.angs[3] === 'off';\n  });\n  K.check('Of the eleven settings, the supply current is smallest at +j0.06 S, 17.69 A and only 0.88° off the voltage; at +j0.10 S it leads at 19.92 A; the motor\\'s voltage rises at every step, to 222.7 V; after the prediction the drawing rings the smallest', () => {\n    const I = SETS.map((k) => mag(net(k / 100).Is)), lo = I.indexOf(Math.min.apply(null, I)), r = drawn(IX('Past the best point'), solvedSt());\n    let up = true;\n    for (let k = 1; k <= KMAX; k++) if (!(mag(net(k / 100).Vm) > mag(net((k - 1) / 100).Vm))) up = false;\n    return lo === 6 && f2(I[6]) === '17.69' && Math.abs(arg(net(0.06).Is)) < 1 && f2(I[10]) === '19.92' && arg(net(0.1).Is) > 0 && up && f1(mag(net(0.1).Vm)) === '222.7' &&\n      hasT(r.texts2, 'smallest, ' + U('17.7', 'A')) && r.k === 10 && r.tiles[0] === U('19.92', 'A');\n  });\n  K.check('The Thevenin fold at +j0.04 S is 231.8∠−1.16° V behind 0.51 + j0.19 Ω; with the motor the loop is 8.51 + j6.19 Ω, size 10.52 Ω, giving 22.03 A, the motor\\'s own current; the switch draws it and the readouts do not change', () => {\n    const th = thev(0.04), lp = add(th.Z, ZM), on = drawn(IX('The Thevenin fold'), openSt()), off = drawn(IX('The Thevenin fold'), openSt(), { cap: 4, thev: false });\n    return polar(th.V, 1, 'V') === '231.8∠' + MINUS + '1.16°' + NB + 'V' && cz(th.Z) === '0.51 + j0.19' && cz(lp) === '8.51 + j6.19' && f2(mag(lp)) === '10.52' &&\n      f2(mag(th.V) / mag(lp)) === '22.03' && hasT(on.texts, '231.8∠' + MINUS + '1.16°' + NB + 'V') && hasT(on.texts, 'Z = 0.51 + j0.19' + NB + 'Ω') &&\n      on.tiles.join('|') === off.tiles.join('|') && !hasT(off.texts, 'Thevenin source');\n  });\n  K.check('The mesh grid at +j0.04 S has 0.5 − j24.8 Ω and 8 − j19 Ω down its diagonal and +j25 Ω off it; solved, the rings carry 18.17 A and 22.03 A, and their complex difference is the capacitor\\'s 8.81 A', () => {\n    const m = mesh(0.04), n = net(0.04), r = drawn(IX('The mesh grid'), openSt());\n    return cz(m.a) === '0.5 ' + MINUS + ' j24.8' && cz(m.d) === '8 ' + MINUS + ' j19' && cz(m.b) === '+j25' && near(mag(sub(m.I1, n.Is)), 0, 1e-9) && near(mag(sub(m.I2, n.Im)), 0, 1e-9) &&\n      f2(mag(m.Ik)) === '8.81' && near(mag(sub(m.Ik, n.Ic)), 0, 1e-9) && hasT(r.texts2, 'Capacitor: I₁ ' + MINUS + ' I₂ = ' + U('8.81', 'A')) && hasT(r.texts, 'I₁') && hasT(r.texts, 'I₂');\n  });\n  K.check('Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint', () => {\n    const I0 = dvd(polarC(230, 10), polarC(10, 36.87)), y1 = dvd(ONE, MIX1.Z1), ys = add(y1, C(0, 0.1)), Zk = dvd(ONE, C(0, OMEGA * 127.3e-6));\n    const fromRule = { lag: arg(I0), cap: Zk.im, sup: 230 / Math.hypot(12.26, 3.14), mot: 218.6 * Math.hypot(0.08, 0.06), thv: Math.hypot(8.51, 6.19), mx1: 230 * mag(ys), mx2: 240 / Math.hypot(12, 5) };\n    const slipRule = { lag: [mag(I0), 10 - 36.87 - 10, 10 + 36.87, -arg(I0)], cap: [-Zk.im, OMEGA * 127.3e-6], sup: [22.0 + 8.8, 22.0 - 8.8, 230 / 12.26], mot: [218.6 * 0.08, 218.6 * (0.08 + 0.06)], thv: [8.51 + 6.19, mag(ZM), 8.51],\n      mx1: [23 + 23, 230 * Math.abs(ys.im)], mx2: [240 / (12 + 5), 240 / 12] };\n    return STEPS.every((d) => {\n      if (d.kind !== 'typed') return true;\n      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit }, half = 0.5 * Math.pow(10, -d.decimals);\n      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade((d.answer + ' ' + d.unit).trim(), sp);\n      return Math.abs(d.answer - fromRule[d.ans]) <= half && r.state === 'right' && u.state === 'right' &&\n        d.slips.every((s, k) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint && Math.abs(s.value - slipRule[d.ans][k]) <= half; });\n    });\n  });\n  K.check('Before a puzzle is checked, its picture never shows its answer, and once checked it does: −26.87°, −j25 Ω, 18.2 A, 21.9 A, the smallest supply current, 10.52 Ω, 14.5 A and 18.5 A', () => {\n    const o = (n) => allOf(drawn(IX(n), openSt())), s = (n) => allOf(drawn(IX(n), solvedSt()));\n    return !hasT(o('Dividing phasors'), '26.87°') && hasT(s('Dividing phasors'), MINUS + '26.87°') &&\n      !hasT(o(\"A capacitor's impedance\"), 'j25') && hasT(s(\"A capacitor's impedance\"), 'Z = ' + MINUS + 'j25' + NB + 'Ω') &&\n      !hasT(o(\"The supply's ammeter\"), U('18.2', 'A')) && hasT(s(\"The supply's ammeter\"), U('18.2', 'A')) &&\n      !hasT(o(\"The motor's current\"), U('21.9', 'A')) && hasT(s(\"The motor's current\"), U('21.9', 'A')) &&\n      !hasT(o('Past the best point'), 'smallest') && hasT(s('Past the best point'), 'smallest') &&\n      !hasT(o('What the motor sees'), '10.52') && hasT(s('What the motor sees'), 'size ' + U('10.52', 'Ω')) &&\n      !hasT(o('Two loads in parallel'), U('14.5', 'A')) && hasT(s('Two loads in parallel'), U('14.5', 'A')) &&\n      !hasT(o('A source and a load'), U('18.5', 'A')) && hasT(s('A source and a load'), U('18.5', 'A'));\n  });\n  K.check('At every setting each arrow stays inside its own part of the drawing: the currents left of the volts card and above the sums, the volts\\' tips inside their card', () =>\n    SETS.every((k) => { const n = net(k / 100), pts = [P(n.Is), P(n.Im), P(net(0).Is)], v = [Q(n.Vm), Q(VS), Q(C(V0, n.Vm.im * V0 / n.Vm.re))];\n      return pts.every((q) => q.x >= 8 && q.x + 7 <= FX0 - 4 && q.y - 7 >= 24 && q.y <= 232) && v.every((q) => q.x >= FX0 && q.x + 7 <= FX0 + FW && q.y - 7 >= FY0 && q.y + 7 <= FY0 + FH); }));\n  K.check('Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer\\'s motion within 2.5 s', () => {\n    const keepT = T, keepMode = mode;\n    const timed = (i, st, md) => {\n      const keepS = S[i];\n      S[i] = st; mode = md; T = Infinity; latest = 0; earliest = Infinity; FORCE = true;\n      try { scene(i, st); } finally { S[i] = keepS; FORCE = false; }\n      return { late: latest, early: earliest };\n    };\n    const ok = STEPS.every((d, i) => {\n      if (d.show) { const r = timed(i, openSt(), 'open'); return r.late > 0 && r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }\n      const r = timed(i, solvedSt(), 'run');\n      return r.late > 0 && r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;\n    });\n    T = keepT; mode = keepMode; paint();\n    return ok;\n  });\n\n  K.ready();\n</script>",
+  "title": "Kirchhoff with arrows",
+  "brief": "The one thing you should see is the branch current arrows, at different angles, closing tip to tail on the supply current while their meter numbers fail to add up, when you drag the capacitor's size.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Kirchhoff's laws and the network theorems still hold for AC when voltage, current and impedance are complex: at every setting from off to +j0.10 S the motor and capacitor currents add to the supply current, the cable's drop and the motor's voltage add to 230 V, and the Thevenin source gives the motor its own current",
+     "ok": true,
+     "source": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/r-l-and-c-summary"
+    },
+    {
+     "label": "Series and parallel impedances combine as resistances do: the motor's Y is 0.08 − j0.06 S, with the capacitor's +j0.04 S the pair is 0.08 − j0.02 S or 11.76 + j2.94 Ω, and with the cable the total is 12.26 + j3.14 Ω, size 12.66 Ω; the admittance screen shows each",
+     "ok": true,
+     "source": "https://engineering.louisville.edu/raise/EE220/L11.html"
+    },
+    {
+     "label": "Transform capacitors by converting C to 1/jωC: 127.3 µF at 50 Hz, with ω = 314.2 rad/s, is −j25 Ω, and the capacitor's tag at +j0.04 S reads +j0.04 S, −j25 Ω and 127.3 µF",
+     "ok": true,
+     "source": "https://engineering.louisville.edu/raise/EE220/L11.html"
+    },
+    {
+     "label": "Transform inductors by converting L to jωL: a coil's j part is plus and doubles when the frequency doubles, while a capacitor's is minus and halves",
+     "ok": true,
+     "source": "https://engineering.louisville.edu/raise/EE220/L11.html"
+    },
+    {
+     "label": "At +j0.04 S the readouts give 18.17 A ∠−14.37°, 220.3 V ∠−0.33°, 22.03 A ∠−37.20° and 8.81 A ∠89.67°; the meters read 18.2, 22.0 and 8.8 A, 9.8 V and 220.3 V; and 22.0 + 8.8 = 30.8 A is crossed through",
+     "ok": true
+    },
+    {
+     "label": "With the capacitor off, the supply and the motor both take 21.86 A at −36.11° and the motor sees 218.6 V; the meter numbers then do add up, so nothing is crossed through",
+     "ok": true
+    },
+    {
+     "label": "Of the eleven settings, the supply current is smallest at +j0.06 S, 17.69 A and only 0.88° off the voltage; at +j0.10 S it leads at 19.92 A; the motor's voltage rises at every step, to 222.7 V; after the prediction the drawing rings the smallest",
+     "ok": true
+    },
+    {
+     "label": "The Thevenin fold at +j0.04 S is 231.8∠−1.16° V behind 0.51 + j0.19 Ω; with the motor the loop is 8.51 + j6.19 Ω, size 10.52 Ω, giving 22.03 A, the motor's own current; the switch draws it and the readouts do not change",
+     "ok": true
+    },
+    {
+     "label": "The mesh grid at +j0.04 S has 0.5 − j24.8 Ω and 8 − j19 Ω down its diagonal and +j25 Ω off it; solved, the rings carry 18.17 A and 22.03 A, and their complex difference is the capacitor's 8.81 A",
+     "ok": true
+    },
+    {
+     "label": "Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint",
+     "ok": true
+    },
+    {
+     "label": "Before a puzzle is checked, its picture never shows its answer, and once checked it does: −26.87°, −j25 Ω, 18.2 A, 21.9 A, the smallest supply current, 10.52 Ω, 14.5 A and 18.5 A",
+     "ok": true
+    },
+    {
+     "label": "At every setting each arrow stays inside its own part of the drawing: the currents left of the volts card and above the sums, the volts' tips inside their card",
+     "ok": true
+    },
+    {
+     "label": "Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "cap",
+    "thev"
+   ],
+   "readouts": [],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "steps": [
+      "Dividing phasors",
+      "Complex numbers in Kirchhoff",
+      "A capacitor's impedance",
+      "Admittances add",
+      "The supply's ammeter",
+      "Kirchhoff with arrows",
+      "The motor's current",
+      "A bigger capacitor",
+      "Past the best point",
+      "The Thevenin fold",
+      "What the motor sees",
+      "The mesh grid",
+      "Two loads in parallel",
+      "A source and a load"
+     ],
+     "value": 0
+    },
+    {
+     "id": "cap",
+     "kind": "control",
+     "label": "Capacitor",
+     "min": 0,
+     "max": 10,
+     "step": 1,
+     "log": false,
+     "value": 4,
+     "shown": false
+    },
+    {
+     "id": "thev",
+     "kind": "toggle",
+     "label": "Thevenin",
+     "options": [
+      false,
+      true
+     ],
+     "value": false,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "Demonstration"
+   ],
+   "answers": [
+    {
+     "id": "a-lag",
+     "answer": -26.87,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-cap",
+     "answer": -25,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-sup",
+     "answer": 18.2,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-mot",
+     "answer": 21.9,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-thv",
+     "answer": 10.52,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-mx1",
+     "answer": 14.5,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-mx2",
+     "answer": 18.5,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 3
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T13:51:45.391Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "The claim that Kirchhoff, mesh, nodal and Thevenin work on AC with phasors holds only for the settled sinusoidal state; after lesson i8 (switching transients) Dan should know phasors do not describe the first moments after a switch."
+   },
+   {
+    "path": "interactive.whatAmILookingAt",
+    "problem": "Screen 12 says the capacitor carries the mesh currents' 'difference'; the sizes differ by 3.86 A, but the capacitor takes 8.81 A, the complex difference, so the line invites the very size-arithmetic slip the lesson warns against."
+   },
+   {
+    "path": "analogy.text",
+    "problem": "A balanced star load's neutral carries no current only for loads drawing sine-wave currents; drives, rectifiers and LED drivers put third-harmonic currents in the neutral even when balanced, which an electrician knows and which the ignores panel itself raises."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

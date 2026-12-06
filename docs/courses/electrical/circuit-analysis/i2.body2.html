@@ -1,0 +1,1002 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 54rem; }
+  .lead, .caption, .task, .why, .fb, .closing, .done { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .v { font-style: italic; }
+  /* The drawing, and the grid beside it (under it on a phone). */
+  .duo { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }
+  .scene { display: block; flex: 1 1 19rem; width: 100%; max-width: 30rem; min-width: 0; }
+  .side { flex: 1 1 15rem; min-width: 0; max-width: 24rem; }
+  .side > * + * { margin-top: 12px; }
+  .scene .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linecap: round; }
+  .scene .res { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .res.lit { fill: var(--k-fill2); stroke: var(--k-amber-line); stroke-width: 2.5; }
+  .scene .src { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .dot { fill: var(--k-ink); }
+  .scene .ah { fill: var(--k-ink); }
+  /* A ring of current is the main thing: navy. */
+  .scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+  .scene .rhead { fill: var(--k-accent2); }
+  /* A window being walked: amber under its wires, and the walker on them. */
+  .scene .loop { fill: none; stroke: var(--k-amber-line); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; opacity: .55; }
+  .scene .walker { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .val { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tl { font: 600 14px var(--k-font); fill: var(--k-ink); }
+  .scene .tl13 { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tsum { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .pm { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .wn { font: 700 16px var(--k-font); fill: var(--k-accent2); }
+  .scene .qq { font-weight: 800; fill: var(--k-accent2); }
+  .scene #art * { pointer-events: none; }
+  .scene .tap { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: pointer; touch-action: manipulation; }
+  .scene .tap:focus { outline: none; }
+  .scene .tap:focus-visible { stroke: var(--k-accent); stroke-width: 2; }
+  /* The grid: one row per window, one column per ring, then the right side. */
+  .mx { border-collapse: separate; border-spacing: 3px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .mx th, .mx td { padding: 6px 4px; text-align: center; border-radius: 6px; }
+  .mx thead th { font-size: 1rem; font-weight: 700; color: var(--k-accent2); }
+  .mx thead th.rs { font: 700 .75rem var(--k-font); letter-spacing: .04em; text-transform: uppercase; color: var(--k-accent); min-width: 4.2rem; }
+  .mx tbody th { font-size: .9rem; font-weight: 700; color: var(--k-accent); min-width: 1.4rem; }
+  .mx tr.lit th { color: var(--k-ink); }
+  .mx td { min-width: 2.5rem; }
+  .mx td.dg { background: var(--k-fill1); }
+  .mx td.eq { min-width: .8rem; color: var(--k-muted); }
+  .mx td.rhs { min-width: 3rem; font-weight: 700; }
+  .mx td.q { color: var(--k-accent2); font-weight: 800; }
+  .mx td.empty { color: var(--k-muted); }
+  .det .dl, .csnote { color: var(--k-muted); }
+  .det strong { margin-left: .35em; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }
+  .tile { background: var(--k-panel); border: 1px solid var(--k-line); border-radius: var(--k-r); padding: 8px 10px; }
+  .tile .tv { display: block; margin-top: 2px; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ledger p, .reduced p { margin: 4px 0 0; line-height: 1.5; }
+  .ctl > * + * { margin-top: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  /* Answer choices sit one under another, each label whole. */
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done, .closing { line-height: 1.6; }
+  .closing { font-weight: 600; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">A ladder of resistors is fed from both ends, 24&nbsp;V on the left and 12&nbsp;V on the right. Every value is an example.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="duo">
+      <svg class="scene" id="scene" viewBox="0 40 340 208" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g></svg>
+      <div class="side" id="side">
+        <div>
+          <p class="k-label">The grid, one row per window</p>
+          <table class="mx" id="mx"></table>
+        </div>
+        <p class="det" id="det"><span class="dl">Determinant</span><strong id="detv"></strong></p>
+        <p class="csnote" id="csnote"></p>
+        <div class="reduced" id="reduced"><p class="k-label">Two unknowns left</p><p id="red0"></p><p id="red1"></p></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="ledger" id="ledger"><p class="k-label">Power</p><p id="led0"></p><p id="led1"></p></div>
+      </div>
+    </div>
+    <div class="ctl" id="ctl"><div id="c-cs"></div></div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+    <p class="closing" id="closing" hidden></p>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every number comes from the grid: each window's row written from the drawing, then solved.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ', MINUS = '−';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : tol);
+  // A number as the lesson writes it: at most two places, no trailing zeros, a true minus sign.
+  const nm = (v) => { const t = (Math.round(v * 100) / 100).toFixed(2).replace(/\.?0+$/, ''); return t === '-0' ? '0' : t.replace('-', MINUS); };
+  const par = (v) => (nm(v).charAt(0) === MINUS ? '(' + nm(v) + ')' : nm(v));
+  const SUB = ['₁', '₂', '₃'];
+  const Iof = (k) => 'I' + SUB[k];
+  const sgn = (f) => (f ? -1 : 1);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  // Sources the checks restate (the lesson's own).
+  const SRC1 = 'https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf';
+  const SRC2 = 'http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/branch-current-method';
+  const SRC4 = 'https://www.allaboutcircuits.com/textbook/direct-current/%20/chpt-10/mesh-current-method';
+
+  // ---------- the rule (pure) ----------
+  // A circuit is a list of branches. Each has a reference direction; `rings` lists the windows whose
+  // ring passes it, +1 where a clockwise ring runs along the reference and −1 where it runs against.
+  // emf: the source's rise met along the reference. cs: a current source's value along it.
+  const LADDER = { n: 3, br: [
+    { id: 'L', R: 0, emf: 24, rings: [[0, 1]] },            // left side, reference up: the 24 V source, − to +
+    { id: 'T1', R: 1, rings: [[0, 1]] },                    // top rail, reference right
+    { id: 'R1', R: 2, rings: [[0, 1], [1, -1]] },           // rung 1, reference down
+    { id: 'T2', R: 2, rings: [[1, 1]] },
+    { id: 'R2', R: 2, rings: [[1, 1], [2, -1]] },           // rung 2, reference down
+    { id: 'T3', R: 4, rings: [[2, 1]] },
+    { id: 'Rt', R: 0, emf: -12, cs: 2, rings: [[2, 1]] },   // right side, reference down: the 12 V met + first, or the 2 A source pushing down
+    { id: 'B1', R: 0, rings: [[0, 1]] }, { id: 'B2', R: 0, rings: [[1, 1]] }, { id: 'B3', R: 0, rings: [[2, 1]] }] };   // bottom rail, reference left
+  const PAIR = { n: 2, br: [
+    { id: 'L', R: 0, emf: 24, rings: [[0, 1]] },
+    { id: 'T1', R: 2, rings: [[0, 1]] },
+    { id: 'R1', R: 4, rings: [[0, 1], [1, -1]] },
+    { id: 'T2', R: 4, rings: [[1, 1]] },
+    { id: 'Rt', R: 0, emf: -12, rings: [[1, 1]] }] };
+  const BR = {};
+  LADDER.br.forEach((b) => { BR[b.id] = b; });
+  // How ring k, running the way s[k] says (+1 clockwise), meets branch b: +1 along, −1 against, 0 not at all.
+  function oOf(b, k, s) { for (let q = 0; q < b.rings.length; q++) if (b.rings[q][0] === k) return b.rings[q][1] * s[k]; return 0; }
+  function det(M) {
+    if (M.length === 2) return M[0][0] * M[1][1] - M[0][1] * M[1][0];
+    return M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+  }
+  function cramer(M, E) {
+    const D = det(M);
+    return M.map((z, k) => det(M.map((row, j) => row.map((v, c) => (c === k ? E[j] : v)))) / D);
+  }
+  // The grid straight from the drawing: each ring's own resistance on the diagonal, each shared one
+  // off it (signed by how the two rings meet it), each source's rise on the right; then solved.
+  // With the current source in, its ring's row is simply "that ring = the source's value".
+  function mesh(C, s, cs) {
+    const n = C.n, M = [], E = [];
+    for (let j = 0; j < n; j++) { M.push(new Array(n).fill(0)); E.push(0); }
+    C.br.forEach((b) => {
+      for (let j = 0; j < n; j++) {
+        const oj = oOf(b, j, s);
+        if (!oj) continue;
+        if (b.emf && !(cs && b.cs)) E[j] += b.emf * oj;
+        for (let k = 0; k < n; k++) M[j][k] += b.R * oj * oOf(b, k, s);
+      }
+    });
+    if (cs) {
+      const b = C.br.filter((x) => x.cs)[0], k = b.rings[0][0];
+      M[k] = M[k].map((z, c) => (c === k ? 1 : 0));
+      E[k] = b.cs * oOf(b, k, s);
+    }
+    const J = cramer(M, E), cur = {};
+    C.br.forEach((b) => { let v = 0; for (let k = 0; k < n; k++) v += oOf(b, k, s) * J[k]; cur[b.id] = v; });
+    return { s: s.slice(), cs: !!cs, M, E, D: det(M), J, cur };
+  }
+  // Power: a source gives its rise times the current along it; each resistor takes I² × R.
+  function power(m) {
+    const give = [BR.L.emf * m.cur.L, BR.Rt.emf * m.cur.Rt];
+    const res = ['T1', 'R1', 'T2', 'R2', 'T3'].map((id) => BR[id].R * m.cur[id] * m.cur[id]);
+    return { give, res, given: give[0] + give[1], taken: res.reduce((a, b) => a + b, 0) };
+  }
+  const CW = mesh(LADDER, [1, 1, 1], false), CS = mesh(LADDER, [1, 1, 1], true), PM = mesh(PAIR, [1, -1], false);
+  const RECALL = cramer([[6, -2], [-2, 6]], [12, 4]);
+  // A row written out: "3I₁ − 2I₂ = 24".
+  function rowStr(coefs, rhs) {
+    const parts = [];
+    coefs.forEach((c, j) => {
+      if (Math.abs(c) < 1e-12) return;
+      const t = (near(Math.abs(c), 1) ? '' : nm(Math.abs(c))) + Iof(j);
+      parts.push(parts.length ? (c < 0 ? ' − ' : ' + ') + t : (c < 0 ? MINUS : '') + t);
+    });
+    return (parts.join('') || '0') + ' = ' + rhs;
+  }
+  const rowText = (m, k) => rowStr(m.M[k], nm(m.E[k]));
+  // A rung's line: its current down is its two rings added with their directions.
+  function rungLine(b, m, j, label, how) {
+    const oj = oOf(b, j, m.s), ok = oOf(b, j + 1, m.s), down = m.cur[b.id];
+    const sym = (oj > 0 ? '' : MINUS) + Iof(j) + (ok > 0 ? ' + ' : ' − ') + Iof(j + 1);
+    if (how === 'sym') return label + ': ' + sym;
+    if (how === 'hide') return label + ': ' + sym + ' = ?';
+    const num = (oj > 0 ? nm(m.J[j]) : MINUS + par(m.J[j])) + (ok > 0 ? ' + ' : ' − ') + par(m.J[j + 1]);
+    return label + ': ' + sym + ' = ' + num + ' = ' + nm(down) + NB + 'A';
+  }
+  // Walking window k with its ring: each part met, as a rise (+) or a drop (−).
+  const X = [50, 130, 210, 290], YT = 70, YB = 184, CY = 127, RR = 20, CXW = [90, 170, 250], RUNGY = 155;
+  const LY = [214, 236, 262, 284];
+  const PART_AT = { L: [X[0], CY], T1: [CXW[0], YT], R1: [X[1], RUNGY], T2: [CXW[1], YT], R2: [X[2], RUNGY], T3: [CXW[2], YT], Rt: [X[3], CY] };
+  function fracOf(k, id) {
+    const p = PART_AT[id], x0 = X[k], h = YB - YT, w = X[k + 1] - x0, len = 2 * h + 2 * w;
+    if (p[0] === x0) return (YB - p[1]) / len;
+    if (p[1] === YT) return (h + p[0] - x0) / len;
+    return (h + w + p[1] - YT) / len;
+  }
+  function walkTerms(k, s) {
+    const ids = [k === 0 ? 'L' : 'R' + k, 'T' + (k + 1), k === 2 ? 'Rt' : 'R' + (k + 1)];
+    return ids.map((id) => {
+      const b = BR[id], o = oOf(b, k, s), f = fracOf(k, id);
+      let sign, body;
+      if (b.emf) { const rise = b.emf * o; sign = rise >= 0 ? 1 : -1; body = nm(Math.abs(rise)); }
+      else {
+        const others = b.rings.filter((r) => r[0] !== k).map((r) => (o * oOf(b, r[0], s) > 0 ? ' + ' : ' − ') + Iof(r[0]));
+        sign = -1; body = nm(b.R) + ' × ' + (others.length ? '(' + Iof(k) + others.join('') + ')' : Iof(k));
+      }
+      return { id, frac: s[k] > 0 ? f : 1 - f, sign, body };
+    }).sort((a, b) => a.frac - b.frac);
+  }
+  const termText = (t, first) => (first ? (t.sign > 0 ? '+' : MINUS) + t.body : (t.sign > 0 ? ' + ' : ' − ') + t.body);
+  function pointW(k, f, cw) {
+    const x0 = X[k], x1 = X[k + 1], h = YB - YT, w = x1 - x0, len = 2 * h + 2 * w;
+    let s = (cw ? f : 1 - f) * len;
+    s = ((s % len) + len) % len;
+    if (s <= h) return [x0, YB - s];
+    if (s <= h + w) return [x0 + (s - h), YT];
+    if (s <= 2 * h + w) return [x1, YT + (s - h - w)];
+    return [x1 - (s - 2 * h - w), YB];
+  }
+  const WIN_RES = [['T1', 'R1'], ['R1', 'T2', 'R2'], ['R2', 'T3']];
+  // Where each wire's arrow sits, and its reference direction.
+  const ARW = { L: [X[0], 92, 0, -1], T1: [CXW[0] + 28, YT, 1, 0], R1: [X[1], 98, 0, 1], T2: [CXW[1] + 28, YT, 1, 0], R2: [X[2], 98, 0, 1],
+    T3: [CXW[2] + 28, YT, 1, 0], Rt: [X[3], 92, 0, 1], B1: [CXW[0], YB, -1, 0], B2: [CXW[1], YB, -1, 0], B3: [CXW[2], YB, -1, 0] };
+  const TW = { t0: 0.1, dur: 2.0 }, WR = { t0: 0.1, dur: 1.4 }, CS_T = 1.0;
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // rowsAt: when each row of the grid fills in (−1 not yet, 0 from the start); lit / litSeq: the
+  // window lit; walk: a window walked with its ring; tally: the walk's sum under the drawing;
+  // numbers: the solved readings; hide: shown as ? until the puzzle is answered, then arriving at
+  // `after`; taps: 'win' (windows) or 'both' (windows and rings); switch: the current source is free.
+  const STEPS = [
+    { show: true, name: 'Rings in windows', pic: 'lad', dur: 3.8,
+      tl: { rings: [0.5, 1.1, 1.7], rungs: [2.4, 3.0] },
+      text: 'A ladder is fed from both ends, with 24 V on the left and 12 V on the right. Two rungs split it into three windows. Give each window its own *ring of current*. Call them I₁, I₂ and I₃, and draw them all clockwise. An outside wire carries one ring. A rung shared by two windows carries both rings, running opposite ways. So a rung\'s current is the difference of its two rings.' },
+    { kind: 'typed', name: 'A shared rung', pic: 'two', ans: 'shared', unit: 'A', decimals: 0, rdur: 1.2,
+      answer: 1, want: '1 A',
+      slips: [{ value: 4, hint: 'Clockwise rings run opposite ways through a shared rung. Take one from the other.' },
+        { value: 2.5, hint: 'That is ring 1 alone. Ring 2 runs through the rung too, the other way.' }],
+      task: 'Two windows share a 2 Ω rung, and both rings run clockwise. Solving `6I₁ − 2I₂ = 12` and `−2I₁ + 6I₂ = 4` gives I₁ = 2.5 A and I₂ = 1.5 A. What current flows in the shared rung?',
+      hint: 'A shared rung carries both rings, running opposite ways.',
+      why: 'Ring 1 runs down the rung and ring 2 runs up it. 2.5 − 1.5 = 1 A, flowing down.' },
+    { show: true, name: 'Walk window 1', pic: 'lad', dur: 4.2, rowsAt: [3.6, -1, -1], lit: 0, litT: 0.4, tally: true,
+      walk: { k: 0, t0: 0.6, dur: 2.8 },
+      text: 'Rings save work. Each ring flows into a node and straight out again. So the current law holds by itself. Only the voltage law is left, with one loop for each window. Walk window 1 with its ring. The 24 V source is a rise of 24 V. The 1 Ω drops `1 × I₁`. The shared 2 Ω carries `I₁ − I₂`, so it drops `2 × (I₁ − I₂)`. Gather the terms and row 1 reads `3I₁ − 2I₂ = 24`.' },
+    { kind: 'typed', name: 'Window 2', pic: 'lad', rowsAt: [0, -1, -1], lit: 1, tally: true, ask: { row: 1, col: 1, at: 1.7 },
+      ans: 'diag', unit: 'Ω', decimals: 0, rdur: 2.3, answer: 6, want: '6 Ω',
+      slips: [{ value: 2, hint: 'That is the top 2 Ω alone. Ring 2 flows through both rungs too.' },
+        { value: 4, hint: 'Count the top 2 Ω as well. Ring 2 flows through all three.' }],
+      task: 'Walk window 2 the same way. Its ring passes the 2 Ω rung on its left, the 2 Ω along its top and the 2 Ω rung on its right. What number multiplies I₂ in its row?',
+      hint: 'Add every resistor that ring 2 flows through.',
+      why: 'Ring 2 flows through every resistor round its window. That is 2 + 2 + 2 = 6 Ω. The two rungs also carry the neighbours\' rings. That gives −2I₁ and −2I₃.' },
+    { show: true, name: 'Every row', pic: 'lad', dur: 4.0, rowsAt: [0.8, 2.0, 3.2], tally: true, taps: 'win',
+      litSeq: [[0, 0.4, 1.2], [1, 1.6, 2.4], [2, 2.8, null]],
+      text: 'So you can write each row straight from the drawing. Tap a window and its row fills in. The window\'s total resistance goes on the diagonal. Minus each resistance it shares with a neighbour goes in that neighbour\'s column. Windows that do not touch get 0. On the right goes each source\'s rise, met going round with the ring.',
+      read: 'Each row comes straight from the drawing. Window 1 gives 3, −2, 0 = 24. Window 2 gives −2, 6, −2 = 0. Window 3 gives 0, −2, 6 = −12. The window\'s total sits on the diagonal. Minus each shared resistance sits off it.' },
+    { kind: 'typed', name: 'Window 3', pic: 'lad', rowsAt: [0, 0, 0], lit: 2, tally: true, ask: { row: 2, col: 'rhs', at: 1.7 },
+      ans: 'rhs3', unit: 'V', decimals: 0, rdur: 2.3, answer: -12, want: '−12 V',
+      slips: [{ value: 12, hint: 'Going round with the ring, you meet the + end first. That is a drop, so it counts as −12.' },
+        { value: 24, hint: 'Each row takes only the sources round its own window.' }],
+      task: 'Walk window 3 clockwise. Its ring goes down through the 12 V source and enters at its + end. What goes on the right side of row 3?',
+      hint: 'Going clockwise, you meet the 12 V source at its + end first.',
+      why: 'Going clockwise, you meet the 12 V source + first. That is a drop of 12 V. As a rise it is −12. So row 3 reads `−2I₂ + 6I₃ = −12`.' },
+    { show: true, name: 'Solve it', pic: 'lad', dur: 4.0, rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true, taps: 'win',
+      hideAlways: ['rung2'], tl: { det: 0.5, wires: 0.9, tiles: [1.3, 1.6, 1.9], rungs: [2.2, 2.6], ledger: [3.0, 3.4] },
+      text: 'Now solve the grid with your matrix tools. Its determinant is 72, not zero, so there is exactly one answer. The rings come out at 10 A, 3 A and −1 A. Ring 3\'s minus means it really flows anticlockwise. The rung between windows 1 and 2 carries 10 − 3 = 7 A. The power checks out. The sources give 252 W, and the resistors take 252 W.' },
+    { kind: 'typed', name: 'Rung 2', pic: 'lad', rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true,
+      hide: ['rung2'], after: { rung2: 0.3, ledger2: 0.9 },
+      ans: 'rung2', unit: 'A', decimals: 0, rdur: 1.5, answer: 4, want: '4 A',
+      slips: [{ value: 2, hint: 'I₃ is −1 A. Taking away a minus adds, so work out 3 − (−1).' },
+        { value: 3, hint: 'That is ring 2 alone. Ring 3 runs through this rung too.' }],
+      task: 'What current flows in the rung between windows 2 and 3?',
+      hint: 'Take ring 3 from ring 2, minding its sign.',
+      why: 'Ring 2 runs down this rung and ring 3 runs up it. 3 − (−1) = 4 A, flowing down.' },
+    { show: true, name: 'Turn a ring', pic: 'lad', dur: 3.0, rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true, taps: 'both',
+      flipAnim: { k: 2, t: CS_T }, open: { flip: [false, false, true] },
+      text: 'Must the rings run clockwise? Tap ring 3 to turn it round. It now runs down the shared rung alongside ring 2. So that rung\'s entries turn to +2. The 12 V source becomes a rise. So the right side turns to +12. Solve again and ring 3 reads +1 A. Rung 2\'s line turns from I₂ − I₃ into I₂ + I₃. It still reads 4 A. Each wire is still the rings added. The direction is your choice.',
+      read: 'With ring 3 turned anticlockwise, its shared entries become +2 and its right side +12. Ring 3 reads +1 A. Every wire carries what it did before.' },
+    { kind: 'pick', name: 'Turn ring 2', pic: 'lad', rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true, open: { flip: [false, true, false] },
+      hide: ['ring2', 'wires', 'ledger'], after: { ring2: 0.1, wires: 0.6, ledger: 1.1 }, rdur: 1.7,
+      task: 'You turn ring 2 to run anticlockwise and solve again. Which is true?',
+      opts: ['Ring 2 reads −3 A, and every wire\'s current is unchanged', 'The answers are now wrong, because rings must run clockwise', 'Ring 2 still reads 3 A, and the top 2 Ω\'s current reverses'],
+      want: 'Ring 2 reads −3 A, and every wire\'s current is unchanged',
+      hint: 'A turned ring changes the signs, not the wires.',
+      hints: { 'The answers are now wrong, because rings must run clockwise': 'Any direction works. The grid\'s signs change to match, and the wires come out the same.',
+        'Ring 2 still reads 3 A, and the top 2 Ω\'s current reverses': 'A turned ring reads with its sign flipped. The wires themselves do not change.' },
+      why: 'Ring 2 now reads −3 A. That is −3 A anticlockwise, the same flow as 3 A clockwise. Each wire is still the rings added, so none changes.' },
+    { show: true, name: 'A current source', pic: 'lad', dur: 3.0, rowsAt: [0, 0, 0], det: true, numbers: true, ledger: true, csnote: true, switch: true, taps: 'both',
+      text: 'Flip the switch to swap the 12 V source for a 2 A current source. A *current source* holds its current fixed, whatever voltage that takes. Its arrow points the way ring 3 runs. Only ring 3 passes that branch, so I₃ = 2 A. The source\'s voltage is unknown. So a loop round window 3 would add an unknown. Use I₃ = 2 A as row 3 instead. Two unknowns are left. The solver gives I₁ = 10.86 A and I₂ = 4.29 A.',
+      read: 'With a 2 A current source in place of the 12 V source, row 3 becomes I₃ = 2 A. Two unknowns are left. The solver gives I₁ = 10.86 A and I₂ = 4.29 A.',
+      still: () => { csCtl.set(true, true); lastSig = sig(); T = Infinity; mode = 'free'; K.refresh(); } },
+    { kind: 'typed', name: 'Move it across', pic: 'lad', rowsAt: [0, 0, 0], numbers: true, cs: true, csnote: true, reduced: true,
+      hide: ['tiles', 'wires', 'moved'], after: { moved: 0.1, tiles: 0.5, wires: 1.0 },
+      ans: 'move', unit: 'V', decimals: 0, rdur: 1.6, answer: 4, want: '4 V',
+      slips: [{ value: -4, hint: '−2 × 2 is −4 on the left. Moved across, it becomes +4.' },
+        { value: 0, hint: 'I₃ is known now, so −2I₃ is the number −4. Move it across.' }],
+      task: 'Row 2 reads `−2I₁ + 6I₂ − 2I₃ = 0`. With I₃ = 2 A known, it has a plain number on its left. Move it across. What is the right side now?',
+      hint: 'Work out −2 × 2, then move it to the other side.',
+      why: '−2 × 2 = −4 on the left. Moved to the right, it is +4. So row 2 reads `−2I₁ + 6I₂ = 4`.' },
+    { kind: 'typed', name: 'Two windows', pic: 'pair', closing: true,
+      ans: 'pair', unit: 'A', decimals: 2, rdur: 1.9, answer: 3.75, want: '3.75 A',
+      slips: [{ value: 5.25, hint: 'Both rings run down the rung, so add them. That is 4.5 + (−0.75).' },
+        { value: 4.5, hint: 'That is ring 1 alone. Ring 2 runs through the rung too.' }],
+      task: 'Two windows share a 4 Ω rung. Window 1 has a 24 V source on its left and a 2 Ω along its top. Window 2 has a 4 Ω along its top and a 12 V source on its right. Both sources have + at the top. Ring 1 runs clockwise and ring 2 anticlockwise. What current flows in the shared rung?',
+      hint: 'Check which way each ring runs through the rung.',
+      why: 'Both rings run down the rung, so its entries are +4. The grid is `6I₁ + 4I₂ = 24` and `4I₁ + 8I₂ = 12`. Solving gives I₁ = 4.5 A and I₂ = −0.75 A. The rung carries 4.5 + (−0.75) = 3.75 A, flowing down.' },
+  ];
+  const CLOSING = 'Give each window a ring and write its row from the drawing. Solve, then add the rings for every wire. Next, nodal analysis gives each junction a voltage instead of each window a ring.';
+  const FINISH = 'Each row comes from its window. Its total resistance goes on the diagonal, and minus each shared resistance goes off it. The sources\' rises go on the right. A ring\'s direction is your choice, and every wire is still the rings added.';
+  const PICK = 'Tap one of the answers.';
+
+  // ---------- each step's state ----------
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '', flip: [false, false, false], lit: null });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, mode = 'open';
+  let REC = null, latest = 0, earliest = Infinity;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const csCtl = K.toggle({ id: 'cs', label: 'A 2 A current source in window 3', value: false, into: '#c-cs' });
+  const sig = () => String(csCtl.get());
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; mode = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') { st.tries += 1; return; }
+    startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || finished) return;
+    applyOpen(i);
+    mode = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    csCtl.set(false, true); lastSig = sig();
+    stepper.set(0, true);
+  } });
+  // What a screen opens with: its rings' directions, no window lit, the switch off for its demonstration.
+  function applyOpen(i) {
+    const d = STEPS[i], st = S[i];
+    st.flip = (d.open && d.open.flip ? d.open.flip : [false, false, false]).slice();
+    st.lit = null;
+    if (d.switch) { csCtl.set(REDUCE || testing(), true); lastSig = sig(); }
+  }
+
+  // One animation plays each demonstration, a walk round a tapped window, and the motion after an
+  // answer; with reduced motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    const d = STEPS[at()];
+    if (d.switch && mode === 'open' && T >= CS_T + 0.4 && !csCtl.get()) { csCtl.set(true, true); lastSig = sig(); }
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    if (REDUCE || testing()) {
+      T = Infinity; anim.pause();
+      const d = STEPS[at()];
+      if (d.switch && mode === 'open') { csCtl.set(true, true); lastSig = sig(); }
+      paint(); return;
+    }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const svg = el('scene'), art = el('art'), ui = el('ui');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? K.SOFT : d; if (t0 + d > latest) latest = t0 + d; if (t0 < earliest) earliest = t0; return K.arrive(T, t0, d); }
+  const demo = (t, d) => (mode === 'open' ? arr(t, d) : 1);      // a demonstration's timetable
+  const after = (t, d) => (mode === 'run' ? arr(t, d) : 1);      // the motion after a right answer
+  function walkFrac(W) {
+    if (W.t0 + W.dur > latest) latest = W.t0 + W.dur;
+    if (W.t0 < earliest) earliest = W.t0;
+    return T === Infinity ? 1 : K.clamp((T - W.t0) / W.dur, 0, 1);
+  }
+  function part(a, rise, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, a, rise); const keep = into; into = g; draw(); into = keep; }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const rc = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  // A text whose "?" stands out.
+  function rich(x, y, s, cls, anchor) {
+    const t = add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }));
+    String(s).split('?').forEach((p, k) => { if (k) t.appendChild(K.svg('tspan', { class: 'qq' }, '?')); if (p) t.appendChild(document.createTextNode(p)); });
+    return t;
+  }
+  // A filled arrowhead centred on (x, y), pointing along (dx, dy): a wire's real current.
+  function tri(x, y, dx, dy) {
+    const px = -dy, py = dx;
+    pth('M' + r1(x + 5 * dx) + ' ' + r1(y + 5 * dy) + ' L' + r1(x - 5 * dx + 5 * px) + ' ' + r1(y - 5 * dy + 5 * py) + ' L' + r1(x - 5 * dx - 5 * px) + ' ' + r1(y - 5 * dy - 5 * py) + ' Z', 'ah');
+  }
+  // A ring of current: a round arrow, mirrored (sx = −1) when it runs anticlockwise.
+  function ringAt(cx, cy, r, sx, rot) {
+    const s = Math.abs(sx) < 0.03 ? (sx < 0 ? -0.03 : 0.03) : sx;
+    const g = add(K.svg('g', { transform: 'translate(' + cx + ' ' + cy + ') scale(' + (Math.round(s * 1000) / 1000) + ' 1) rotate(' + r1(rot) + ')' }));
+    const a0 = -10 * Math.PI / 180, a1 = 280 * Math.PI / 180;
+    const p0 = [r * Math.cos(a0), r * Math.sin(a0)], p1 = [r * Math.cos(a1), r * Math.sin(a1)];
+    g.appendChild(K.svg('path', { class: 'ring', d: 'M' + r1(p0[0]) + ' ' + r1(p0[1]) + ' A' + r + ' ' + r + ' 0 1 1 ' + r1(p1[0]) + ' ' + r1(p1[1]) }));
+    const t = [-Math.sin(a1), Math.cos(a1)], n = [-t[1], t[0]], tip = [p1[0] + 5 * t[0], p1[1] + 5 * t[1]], base = [p1[0] - 5 * t[0], p1[1] - 5 * t[1]];
+    g.appendChild(K.svg('path', { class: 'rhead', d: 'M' + r1(tip[0]) + ' ' + r1(tip[1]) + ' L' + r1(base[0] + 5.5 * n[0]) + ' ' + r1(base[1] + 5.5 * n[1]) + ' L' + r1(base[0] - 5.5 * n[0]) + ' ' + r1(base[1] - 5.5 * n[1]) + ' Z' }));
+  }
+  function vsrc(x, y) { circ(x, y, 15, 'src'); tx(x, y - 2, '+', 'pm'); tx(x, y + 11, MINUS, 'pm'); }
+  function isrc(x, y) {
+    circ(x, y, 15, 'src'); ln(x, y - 9, x, y + 1, 'wire');
+    pth('M' + x + ' ' + (y + 9) + ' L' + (x - 5) + ' ' + (y + 1) + ' L' + (x + 5) + ' ' + (y + 1) + ' Z', 'ah');
+  }
+  // A window's band, leaving a gap where it passes a source so it never runs through a sign.
+  function winPath(k) {
+    const x0 = X[k], x1 = X[k + 1];
+    if (k === 0) return 'M' + x0 + ' ' + (CY - 15) + ' V' + YT + ' H' + x1 + ' V' + YB + ' H' + x0 + ' V' + (CY + 15);
+    if (k === 2) return 'M' + x1 + ' ' + (CY + 15) + ' V' + YB + ' H' + x0 + ' V' + YT + ' H' + x1 + ' V' + (CY - 15);
+    return 'M' + x0 + ' ' + YB + ' V' + YT + ' H' + x1 + ' V' + YB + ' Z';
+  }
+  function resRect(id, cls) {
+    if (id.charAt(0) === 'T') { const k = +id.charAt(1) - 1; rc(CXW[k] - 17, YT - 6, 34, 12, cls, 2); }
+    else { const j = +id.charAt(1); rc(X[j] - 6, RUNGY - 17, 12, 34, cls, 2); }
+  }
+  // The rings' directions now: a demonstration may be turning one round.
+  function flipsNow(d, st) {
+    const base = st.flip.slice();
+    if (d.flipAnim && mode === 'open') {
+      const p = arr(d.flipAnim.t, 0.8);
+      if (p < 1) { const from = base.slice(); from[d.flipAnim.k] = !base[d.flipAnim.k]; return { from, to: base, p, k: d.flipAnim.k }; }
+    }
+    return { from: base, to: base, p: 1, k: -1 };
+  }
+  // The right-hand source now: the 12 V, the current source, or the switch's demonstration between.
+  function csNow(d) {
+    if (d.cs) return { from: true, to: true, p: 1 };
+    if (!d.switch) return { from: false, to: false, p: 1 };
+    if (mode === 'open') { const p = arr(CS_T, 0.8); if (T !== Infinity && p < 1) return { from: false, to: true, p }; }
+    const v = csCtl.get();
+    return { from: v, to: v, p: 1 };
+  }
+  // The windows lit now, each with how far it has arrived.
+  function litNow(d, st) {
+    if (st.lit != null) return [{ k: st.lit, a: 1 }];
+    if (d.litSeq) return d.litSeq.map((q) => ({ k: q[0], a: demo(q[1], 0.4) * (q[2] == null ? 1 : 1 - demo(q[2], 0.4)) })).filter((L) => L.a > 0.001);
+    if (d.lit != null) return [{ k: d.lit, a: d.litT != null ? demo(d.litT, 0.4) : 1 }];
+    return [];
+  }
+  // Everything written about one state of the ladder, with what is hidden shown as ?.
+  function viewOf(m, hid, numbers) {
+    const v = { cells: m.M.map((row) => row.map(nm)), rhs: m.E.map(nm), det: nm(m.D), wires: {}, led: ['', ''], red: ['', ''], csnote: '',
+      tiles: m.J.map((j, k) => (hid('tiles') || (k === 1 && hid('ring2')) ? '?' : nm(j) + NB + 'A')) };
+    v.rungs = [0, 1].map((r) => rungLine(BR['R' + (r + 1)], m, r, 'Rung ' + (r + 1), !numbers ? 'sym' : hid('wires') || (r === 1 && hid('rung2')) ? 'hide' : 'full'));
+    ['T1', 'T2', 'T3'].forEach((id) => { v.wires[id] = hid('wires') ? '?' : nm(Math.abs(m.cur[id])) + NB + 'A'; });
+    if (!m.cs) {
+      const P = power(m);
+      v.led = ['Sources give ' + P.give.map(nm).join(' + ') + ' = ' + nm(P.given) + NB + 'W',
+        'Resistors take ' + P.res.map((p, j) => (j === 3 && hid('rung2') ? '?' : nm(p))).join(' + ') + ' = ' + nm(P.taken) + NB + 'W'];
+    } else {
+      v.red = [0, 1].map((j) => rowStr([m.M[j][0], m.M[j][1]], j === 1 && hid('moved') ? '?' : nm(m.E[j] - m.M[j][2] * m.J[2])));
+      v.csnote = 'Row 3 now says I₃ = ' + nm(m.E[2]) + NB + 'A.';
+    }
+    return v;
+  }
+
+  // The ladder, its rings, its readings, and the grid beside it.
+  function drawLadder(i, d, st) {
+    const sv = solved(st), tl = d.tl || {};
+    const F = flipsNow(d, st), C = csNow(d);
+    const pp = F.p < 1 ? F.p : C.p < 1 ? C.p : 1;
+    const mA = mesh(LADDER, F.from.map(sgn), C.from), mB = mesh(LADDER, F.to.map(sgn), C.to);
+    const m = pp >= 0.5 ? mB : mA;
+    const sw = (a, b) => (a === b ? 1 : Math.abs(1 - 2 * pp));
+    const visOp = (a, b) => (a && b ? 1 : !a && !b ? 0 : a ? Math.max(0, 1 - 2 * pp) : Math.max(0, 2 * pp - 1));
+    const hideList = (d.hideAlways || []).concat(sv ? [] : d.hide || []);
+    const hid = (key) => hideList.indexOf(key) >= 0;
+    const late = (key) => (sv && d.after && d.after[key] != null ? after(d.after[key]) : 1);
+    const vA = viewOf(mA, hid, !!d.numbers), vB = viewOf(mB, hid, !!d.numbers), v = pp >= 0.5 ? vB : vA;
+    const lits = litNow(d, st);
+    REC.m = m;
+
+    // the lit window's band, under the wires
+    lits.forEach((L) => part(L.a, 0, () => pth(winPath(L.k), 'loop')));
+    // rails, sides and rungs
+    ln(X[0], YT, X[3], YT, 'wire'); ln(X[0], YB, X[3], YB, 'wire');
+    ln(X[0], YT, X[0], CY - 15, 'wire'); ln(X[0], CY + 15, X[0], YB, 'wire');
+    ln(X[3], YT, X[3], CY - 15, 'wire'); ln(X[3], CY + 15, X[3], YB, 'wire');
+    ln(X[1], YT, X[1], YB, 'wire'); ln(X[2], YT, X[2], YB, 'wire');
+    [1, 2].forEach((j) => { circ(X[j], YT, 3.5, 'dot'); circ(X[j], YB, 3.5, 'dot'); });
+    ['T1', 'T2', 'T3', 'R1', 'R2'].forEach((id) => resRect(id, 'res'));
+    lits.forEach((L) => part(L.a, 0, () => WIN_RES[L.k].forEach((id) => resRect(id, 'res lit'))));
+    ['T1', 'T2', 'T3'].forEach((id, k) => tx(CXW[k], YT - 13, nm(BR[id].R) + NB + 'Ω', 'val'));
+    tx(X[1] - 10, RUNGY + 5, nm(BR.R1.R) + NB + 'Ω', 'val', 'end');
+    tx(X[2] - 10, RUNGY + 5, nm(BR.R2.R) + NB + 'Ω', 'val', 'end');
+    vsrc(X[0], CY); tx(X[0] - 20, CY + 5, nm(BR.L.emf) + NB + 'V', 'val', 'end');
+    // the right-hand source: the 12 V, or the 2 A current source pushing down, crossfading on the switch
+    const vOn = C.p < 1 ? 1 - C.p : C.to ? 0 : 1;
+    if (vOn > 0.001) part(vOn, 0, () => { vsrc(X[3], CY); tx(X[3] + 20, CY + 5, nm(-BR.Rt.emf) + NB + 'V', 'val', 'start'); });
+    if (vOn < 0.999) part(1 - vOn, 0, () => { isrc(X[3], CY); tx(X[3] + 20, CY + 5, nm(BR.Rt.cs) + NB + 'A', 'val', 'start'); });
+
+    // each wire's real current: an arrow, and a reading on each top resistor
+    if (d.numbers) {
+      const aW = (tl.wires != null ? demo(tl.wires) : 1) * late('wires');
+      const key = (c) => (Math.abs(c) < 1e-9 ? '0' : (c > 0 ? '+' : '-') + nm(Math.abs(c)));
+      Object.keys(ARW).forEach((id) => {
+        if (hid('wires') || (id === 'R2' && hid('rung2'))) return;
+        const cur = m.cur[id], o = aW * (id === 'R2' ? late('rung2') : 1) * sw(key(mA.cur[id]), key(mB.cur[id]));
+        if (Math.abs(cur) < 1e-9) return;
+        const P = ARW[id], g = cur > 0 ? 1 : -1;
+        part(o, 0, () => tri(P[0], P[1], P[2] * g, P[3] * g));
+      });
+      ['T1', 'T2', 'T3'].forEach((id, k) => part(aW * sw(vA.wires[id], vB.wires[id]), 0, () => rich(CXW[k], 93, v.wires[id], 'val', 'middle')));
+    }
+    // the rings, swinging into place as they arrive and turning over when one is turned round
+    [0, 1, 2].forEach((k) => {
+      const a = tl.rings ? demo(tl.rings[k], 0.8) : 1;
+      const fromS = sgn(F.from[k]), toS = sgn(F.to[k]);
+      const sx = F.k === k ? fromS * Math.cos(Math.PI * F.p) : toS;
+      part(a, 0, () => { ringAt(CXW[k], CY, RR, sx, -120 * (1 - K.ease(a))); tx(CXW[k], CY + 5, Iof(k), 'wn'); });
+    });
+
+    // under the drawing: the walk's sum (on the walking screens), then one line per rung
+    REC.lines = [];
+    const base = d.tally ? 2 : 0;
+    if (d.tally) drawTally(d, st, sv, m, lits);
+    [0, 1].forEach((r) => {
+      const a = (tl.rungs ? demo(tl.rungs[r]) : 1) * (r === 1 ? late('rung2') : 1) * late('wires') * sw(vA.rungs[r], vB.rungs[r]);
+      REC.lines[base + r] = v.rungs[r];
+      part(a, 0, () => rich(16, LY[base + r], v.rungs[r], 'tl', 'start'));
+    });
+
+    REC.side = sideOf(d, st, sv, v, vA, vB, sw, visOp, C, lits, hid, late, mA, mB);
+    REC.said = 'A ladder fed by 24 volts on the left and ' + (m.cs ? 'a 2 amp current source' : '12 volts') + ' on the right, split by two 2 ohm rungs into three windows, with 1, 2 and 4 ohms along the top. ' +
+      [0, 1, 2].map((k) => 'Ring ' + (k + 1) + ' runs ' + (m.s[k] > 0 ? 'clockwise' : 'anticlockwise')).join(', ') + '. ' + REC.lines.filter(Boolean).join('. ').replace(/\?/g, 'to find');
+    return { y0: 40, H: LY[base + 1] + 12 };
+  }
+  // The walk round a lit window: each rise and drop as the walker passes it, then the row it gives.
+  function drawTally(d, st, sv, m, lits) {
+    lits.forEach((L) => {
+      const k = L.k;
+      let W = null;
+      if (mode === 'walk' && st.lit === k) W = TW;
+      else if (d.walk && d.walk.k === k && mode === 'open') W = d.walk;
+      else if (d.ask && d.ask.row === k && sv && mode === 'run') W = WR;
+      part(L.a, 0, () => {
+        if (d.ask && d.ask.row === k && !sv) {
+          const row = 'Row ' + (k + 1) + ': ' + (d.ask.col === 'rhs' ? rowStr(m.M[k], '?') : '?');
+          rich(16, LY[0], '…', 'tsum', 'start'); rich(16, LY[1], row, 'tb', 'start');
+          circ(X[k], YB, 6, 'walker');
+          REC.lines[0] = '…'; REC.lines[1] = row;
+          return;
+        }
+        const f = W ? walkFrac(W) : 1, terms = walkTerms(k, m.s);
+        const t = add(K.svg('text', { class: 'tsum', x: 16, y: LY[0] }));
+        const piece = (s, a) => { const sp = K.svg('tspan', {}, s); if (a < 1) sp.setAttribute('fill-opacity', Math.max(0, Math.round(a * 100) / 100)); t.appendChild(sp); };
+        let n = 0;
+        terms.forEach((it) => { if (f >= it.frac) { piece(termText(it, n === 0), W ? arr(W.t0 + it.frac * W.dur, 0.35) : 1); n++; } });
+        if (f >= 1) piece(' = 0', W ? arr(W.t0 + W.dur, 0.35) : 1); else piece(n ? ' …' : '…', 1);
+        const ra = f >= 1 ? (W ? arr(W.t0 + W.dur, 0.6) : 1) : 0, row = 'Row ' + (k + 1) + ': ' + rowText(m, k);
+        part(ra, 0, () => tx(16, LY[1], row, 'tb', 'start'));
+        if (W) { const p = pointW(k, f, m.s[k] > 0); circ(p[0], p[1], 6, 'walker'); }
+        REC.lines[0] = t.textContent; REC.lines[1] = ra > 0.001 ? row : '';
+      });
+    });
+  }
+  // The grid, the determinant, the solved rings and the power ledger, as words and opacities.
+  function sideOf(d, st, sv, v, vA, vB, sw, visOp, C, lits, hid, late, mA, mB) {
+    if (!d.rowsAt) return null;
+    const tl = d.tl || {};
+    const rows = [0, 1, 2].map((k) => {
+      const t0 = d.rowsAt[k], ask = d.ask && d.ask.row === k ? d.ask : null;
+      let a = t0 < 0 ? 0 : t0 === 0 ? 1 : demo(t0), md = t0 < 0 ? 'blank' : 'full', rhsA = 1;
+      if (ask && !sv) { md = ask.col === 'rhs' ? 'askr' : 'askc'; a = 1; }
+      else if (ask && ask.col === 'rhs') rhsA = after(ask.at);
+      else if (ask) { a = after(ask.at); md = 'full'; }
+      if (mode === 'walk' && st.lit === k) a *= arr(TW.t0 + TW.dur, 0.4);
+      const dotC = (o) => ({ text: '·', a: o, empty: true });
+      const val = (tA, tB, t, o) => ({ text: t, a: o * sw(tA, tB) });
+      const lit = lits.reduce((s, L) => (L.k === k ? Math.max(s, L.a) : s), 0);
+      let cells, rhs;
+      if (md === 'blank') { cells = [0, 1, 2].map(() => dotC(1)); rhs = dotC(1); }
+      else if (md === 'askc') { cells = [0, 1, 2].map((j) => (j === k ? { text: '?', a: 1, q: true } : dotC(1))); rhs = dotC(1); }
+      else {
+        const o = a < 0.5 ? 0 : 2 * a - 1;
+        cells = [0, 1, 2].map((j) => (a < 0.5 ? dotC(1 - 2 * a) : val(vA.cells[k][j], vB.cells[k][j], v.cells[k][j], o)));
+        if (md === 'askr') rhs = { text: '?', a: 1, q: true };
+        else if (a < 0.5) rhs = dotC(1 - 2 * a);
+        else if (rhsA < 0.5) rhs = { text: '?', a: 1 - 2 * rhsA, q: true };
+        else rhs = val(vA.rhs[k], vB.rhs[k], v.rhs[k], o * (rhsA < 1 ? 2 * rhsA - 1 : 1));
+      }
+      return { cells, rhs, lit };
+    });
+    const vc = !mA.cs ? vA : vB, cc = mB.cs ? vB : vA;
+    const legA = (j) => (tl.ledger ? demo(tl.ledger[j]) : 1) * late('ledger') * (j === 1 ? late('ledger2') : 1);
+    // With the current source settled in, the determinant and the ledger leave; during the switch they fade out whole.
+    const vsOn = !(C.from && C.to), vsA = visOp(!C.from, !C.to);
+    return {
+      rows,
+      det: { show: !!d.det && vsOn, text: v.det, a: (tl.det != null ? demo(tl.det) : 1) * vsA },
+      csnote: { show: !!d.csnote, text: cc.csnote, a: visOp(C.from, C.to) },
+      redShow: !!d.reduced, red: [0, 1].map((j) => ({ text: v.red[j], a: j === 1 ? late('moved') : 1 })),
+      tilesShow: !!d.numbers, tiles: [0, 1, 2].map((k) => ({ text: v.tiles[k], a: (tl.tiles ? demo(tl.tiles[k]) : 1) * (k === 1 ? late('ring2') : 1) * late('tiles') * sw(vA.tiles[k], vB.tiles[k]) })),
+      ledShow: !!d.ledger && vsOn, ledA: vsA, led: [0, 1].map((j) => ({ text: vc.led[j], a: legA(j) })),
+    };
+  }
+
+  // Two windows sharing a rung, for the puzzles: the recall (only the rung named) and the mixed one.
+  const PX = [60, 170, 280], PYT = 54, PYB = 164, PCY = 109, PCX = [115, 225], PR = 29;
+  function frame2() {
+    ln(PX[0], PYT, PX[2], PYT, 'wire'); ln(PX[0], PYB, PX[2], PYB, 'wire');
+    ln(PX[0], PYT, PX[0], PCY - 15, 'wire'); ln(PX[0], PCY + 15, PX[0], PYB, 'wire');
+    ln(PX[2], PYT, PX[2], PCY - 15, 'wire'); ln(PX[2], PCY + 15, PX[2], PYB, 'wire');
+    ln(PX[1], PYT, PX[1], PYB, 'wire');
+    circ(PX[1], PYT, 3.5, 'dot'); circ(PX[1], PYB, 3.5, 'dot');
+    rc(PCX[0] - 17, PYT - 6, 34, 12, 'res', 2); rc(PCX[1] - 17, PYT - 6, 34, 12, 'res', 2);
+    rc(PX[1] - 6, 128, 12, 34, 'res', 2);
+  }
+  function drawTwo(d, st) {
+    const sv = solved(st), J = RECALL;
+    frame2();
+    circ(PX[0], PCY, 15, 'src'); circ(PX[2], PCY, 15, 'src');
+    tx(PX[1] - 10, 150, '2' + NB + 'Ω', 'val', 'end');
+    [0, 1].forEach((k) => { ringAt(PCX[k], PCY, PR, 1, 0); tx(PCX[k], PCY - 2, Iof(k), 'wn'); tx(PCX[k], PCY + 13, nm(J[k]) + NB + 'A', 'val'); });
+    REC.lines = [];
+    if (sv) {
+      part(after(0.2), 0, () => tri(PX[1], 84, 0, 1));
+      const line = 'Rung: I₁ − I₂ = ' + nm(J[0]) + ' − ' + par(J[1]) + ' = ' + nm(J[0] - J[1]) + NB + 'A';
+      part(after(0.6), 0, () => rich(16, PYB + 30, line, 'tl', 'start'));
+      REC.lines[0] = line;
+    } else { rich(16, PYB + 30, 'Rung: ?', 'tl', 'start'); REC.lines[0] = 'Rung: ?'; }
+    REC.side = null;
+    REC.said = 'Two windows of a circuit share a 2 ohm rung. Both rings run clockwise: I₁ is ' + nm(J[0]) + ' amps and I₂ is ' + nm(J[1]) + ' amps. ' + (sv ? REC.lines[0] : 'The rung\'s current is to find.');
+    return { y0: 26, H: PYB + 42 };
+  }
+  function drawPair(d, st) {
+    const sv = solved(st), m = PM, b = PAIR.br;
+    frame2();
+    vsrc(PX[0], PCY); tx(PX[0] - 20, PCY + 5, nm(b[0].emf) + NB + 'V', 'val', 'end');
+    vsrc(PX[2], PCY); tx(PX[2] + 20, PCY + 5, nm(-b[4].emf) + NB + 'V', 'val', 'start');
+    tx(PCX[0], PYT - 13, nm(b[1].R) + NB + 'Ω', 'val'); tx(PCX[1], PYT - 13, nm(b[3].R) + NB + 'Ω', 'val');
+    tx(PX[1] - 10, 150, nm(b[2].R) + NB + 'Ω', 'val', 'end');
+    [0, 1].forEach((k) => {
+      ringAt(PCX[k], PCY, PR, m.s[k], 0); tx(PCX[k], PCY - 2, Iof(k), 'wn');
+      if (sv) part(after(0.1), 0, () => tx(PCX[k], PCY + 13, nm(m.J[k]) + NB + 'A', 'val'));
+    });
+    REC.lines = [];
+    if (sv) {
+      const lines = [rungLine(b[2], m, 0, 'Rung', 'full'), 'Row 1: ' + rowText(m, 0), 'Row 2: ' + rowText(m, 1)];
+      part(after(0.5), 0, () => tri(PX[1], 84, 0, m.cur.R1 > 0 ? 1 : -1));
+      lines.forEach((s, j) => part(after(0.5 + 0.4 * j), 0, () => rich(16, PYB + 30 + 22 * j, s, j ? 'tb' : 'tl', 'start')));
+      REC.lines = lines;
+    } else { rich(16, PYB + 30, 'Rung: ?', 'tl', 'start'); REC.lines = ['Rung: ?']; }
+    REC.side = null;
+    REC.said = 'Two windows share a 4 ohm rung. A 24 volt source on the left and a 12 volt source on the right, both with plus at the top, a 2 ohm along the top of window 1 and a 4 ohm along window 2. Ring 1 runs clockwise and ring 2 anticlockwise. ' + (sv ? REC.lines.join('. ') : 'The rung\'s current is to find.');
+    return { y0: 26, H: PYB + 86 };
+  }
+  // The picture for a step now; returns what it drew, for the checks.
+  function scene(i, st) {
+    const d = STEPS[i];
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], lines: [], said: '', side: null, m: null };
+    const box = d.pic === 'two' ? drawTwo(d, st) : d.pic === 'pair' ? drawPair(d, st) : drawLadder(i, d, st);
+    svg.setAttribute('viewBox', '0 ' + box.y0 + ' 340 ' + Math.ceil(box.H - box.y0));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent);
+    placeUi(d);
+    return REC;
+  }
+  function paint() { const r = scene(at(), S[at()]); applySide(r.side); }
+
+  // ---------- the grid's page: built once, filled from each state ----------
+  const CELL = [], RHS = [], TR = [];
+  (function buildGrid() {
+    const mx = el('mx');
+    const hv = (k) => K.el('th', { scope: 'col' }, K.el('span', { class: 'v' }, Iof(k)));
+    mx.appendChild(K.el('thead', {}, K.el('tr', {}, K.el('th', {}), hv(0), hv(1), hv(2), K.el('th', {}), K.el('th', { class: 'rs', scope: 'col' }, 'right side'))));
+    const body = K.el('tbody');
+    [0, 1, 2].forEach((k) => {
+      const mk = (cls) => { const span = K.el('span'); return { td: K.el('td', { class: cls }, span), span }; };
+      const cs = [0, 1, 2].map((j) => mk(j === k ? 'dg' : 'od')), rh = mk('rhs');
+      const tr = K.el('tr', {}, K.el('th', { scope: 'row' }, String(k + 1)), cs[0].td, cs[1].td, cs[2].td, K.el('td', { class: 'eq' }, '='), rh.td);
+      body.appendChild(tr); CELL.push(cs); RHS.push(rh); TR.push(tr);
+    });
+    mx.appendChild(body);
+  })();
+  const TILE = [0, 1, 2].map((k) => { const v = K.el('span', { class: 'tv' }); el('tiles').appendChild(K.el('div', { class: 'tile' }, K.el('span', { class: 'k-label' }, 'Ring ' + (k + 1)), v)); return v; });
+  const fadeEl = (n, a) => { n.style.opacity = a >= 0.999 ? '' : String(Math.max(0, Math.round(a * 1000) / 1000)); };
+  function setCell(c, v) { c.span.textContent = v.text; c.td.classList.toggle('q', !!v.q); c.td.classList.toggle('empty', !!v.empty); fadeEl(c.span, v.a); }
+  function applySide(sd) {
+    el('side').hidden = !sd;
+    if (!sd) return;
+    sd.rows.forEach((r, k) => {
+      TR[k].style.background = r.lit > 0.01 ? K.color('fill2', Math.min(1, r.lit)) : '';
+      TR[k].classList.toggle('lit', r.lit >= 0.5);
+      r.cells.forEach((c, j) => setCell(CELL[k][j], c));
+      setCell(RHS[k], r.rhs);
+    });
+    el('det').hidden = !sd.det.show; el('detv').textContent = sd.det.text; fadeEl(el('det'), sd.det.a);
+    el('csnote').hidden = !sd.csnote.show; write(el('csnote'), sd.csnote.text); fadeEl(el('csnote'), sd.csnote.a);
+    el('reduced').hidden = !sd.redShow;
+    sd.red.forEach((x, j) => { write(el('red' + j), x.text); fadeEl(el('red' + j), x.a); });
+    el('tiles').hidden = !sd.tilesShow;
+    sd.tiles.forEach((x, k) => { TILE[k].textContent = x.text; fadeEl(TILE[k], x.a); });
+    el('ledger').hidden = !sd.ledShow; fadeEl(el('ledger'), sd.ledA);
+    sd.led.forEach((x, j) => { el('led' + j).textContent = x.text; fadeEl(el('led' + j), x.a); });
+  }
+
+  // ---------- touching the picture: tap a window to walk it, tap a ring to turn it round ----------
+  function onTap(n, go) {
+    n.addEventListener('click', go);
+    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  }
+  const winTaps = [0, 1, 2].map((k) => {
+    const r = ui.appendChild(K.svg('rect', { class: 'tap', x: X[k] + 4, y: YT + 4, width: X[k + 1] - X[k] - 8, height: YB - YT - 8, rx: 6, role: 'button', tabindex: -1, 'aria-label': 'Walk window ' + (k + 1) + ' and fill in its row' }));
+    onTap(r, () => {
+      const i = at(), d = STEPS[i];
+      if (finished || !d.taps || d.pic !== 'lad') return;
+      S[i].lit = k; mode = 'walk'; K.reveal();
+      play(TW.t0 + TW.dur + 0.5);
+      K.refresh();
+    });
+    return r;
+  });
+  const ringTaps = [0, 1, 2].map((k) => {
+    const c = ui.appendChild(K.svg('circle', { class: 'tap', cx: CXW[k], cy: CY, r: 26, role: 'button', tabindex: -1, 'aria-label': 'Turn ring ' + (k + 1) + ' round' }));
+    onTap(c, () => {
+      const i = at(), d = STEPS[i];
+      if (finished || d.taps !== 'both') return;
+      if (anim.playing()) anim.pause();
+      T = Infinity; mode = 'free';
+      S[i].flip[k] = !S[i].flip[k];
+      K.reveal(); K.refresh();
+    });
+    return c;
+  });
+  function placeUi(d) {
+    const winOn = !!d.taps && d.pic === 'lad' && !finished, ringOn = d.taps === 'both' && !finished;
+    winTaps.forEach((r) => { r.style.display = winOn ? '' : 'none'; r.setAttribute('tabindex', winOn ? '0' : '-1'); });
+    ringTaps.forEach((r) => { r.style.display = ringOn ? '' : 'none'; r.setAttribute('tabindex', ringOn ? '0' : '-1'); });
+  }
+
+  // ---------- words: amber key terms, italic ring currents, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (A|V|W|Ω)(?![A-Za-z])/g;
+  const ITAL = /(I[₁₂₃])/;
+  function italics(node, s) {
+    String(s).split(ITAL).forEach((p, k) => { if (!p) return; node.appendChild(k % 2 ? K.el('span', { class: 'v' }, p) : document.createTextNode(p)); });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) { italics(node.appendChild(K.el('span', { class: 'nw' })), seg); return; }
+      const re = /\*([^*]+)\*/g;
+      let from = 0, mm;
+      while ((mm = re.exec(seg))) {
+        if (mm.index > from) italics(node, seg.slice(from, mm.index));
+        node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+        from = mm.index + mm[0].length;
+      }
+      if (from < seg.length) italics(node, seg.slice(from));
+    });
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); mode = 'open'; applyOpen(i); lastSig = sig();
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+    } else if (sig() !== lastSig) {
+      // Dan flipped the switch: whatever was playing settles at once.
+      lastSig = sig();
+      if (anim.playing()) anim.pause();
+      T = Infinity; mode = 'free';
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    el('ctl').hidden = !d.switch;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    const closing = el('closing');
+    closing.hidden = !(d.closing && sv);
+    write(closing, d.closing && sv ? CLOSING : '');
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const openSt = (i) => { const d = STEPS[i], st = blank(); st.flip = (d.open && d.open.flip ? d.open.flip : [false, false, false]).slice(); return st; };
+  const solvedSt = (i) => Object.assign(openSt(i), { res: 'right' });
+  const GUESSES = [0, 1, 2, 3, 4, 5, 6, 7].map((g) => [!!(g & 1), !!(g & 2), !!(g & 4)]);
+  // A step drawn in the state given, finished: what it shows.
+  function drawn(i, st) {
+    const keepS = S[i], keepT = T, keepM = mode;
+    S[i] = st; T = Infinity; mode = 'open';
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; mode = keepM; paint(); }
+  }
+  const rowsOf = (sd) => sd.rows.map((r) => r.cells.map((c) => c.text).join(',') + '=' + r.rhs.text).join('|');
+
+  K.check('Each diagonal term is the sum of the resistances in its mesh, and each off-diagonal term is the negative of the resistance common to the two meshes: with every ring clockwise the grid reads 3, 6 and 6 down its diagonal, −2 for each shared rung and 0 where windows do not touch, and the drawn grid shows those three rows', () => {
+    const M = CW.M;
+    const ok = M[0][0] === 1 + 2 && M[1][1] === 2 + 2 + 2 && M[2][2] === 2 + 4 && M[0][1] === -2 && M[1][0] === -2 && M[1][2] === -2 && M[2][1] === -2 && M[0][2] === 0 && M[2][0] === 0;
+    return ok && rowsOf(drawn(IX('Every row'), openSt(IX('Every row'))).side) === ['3,−2,0=24', '−2,6,−2=0', '0,−2,6=−12'].join('|');
+  }, { source: SRC1 });
+  K.check('A negative current simply means the current flows opposite to the initial guess: ring 3 reads −1 A clockwise and +1 A turned round, and under all eight choices of ring directions each ring only changes sign, the determinant stays 72 and every wire carries the same current; rung 2\'s line turns from I₂ − I₃ = 3 − (−1) to I₂ + I₃ = 3 + 1, still 4 A', () => {
+    const ok = GUESSES.every((fl) => {
+      const s = fl.map(sgn), m = mesh(LADDER, s, false);
+      return [0, 1, 2].every((k) => near(m.J[k], s[k] * CW.J[k], 1e-9)) && Object.keys(CW.cur).every((id) => near(m.cur[id], CW.cur[id], 1e-9)) && near(m.D, 72, 1e-9);
+    });
+    const t = drawn(IX('Turn a ring'), openSt(IX('Turn a ring'))), u = drawn(IX('Rung 2'), solvedSt(IX('Rung 2')));
+    return ok && near(CW.J[2], -1, 1e-9) && t.side.tiles[2].text === '1' + NB + 'A' && t.lines[1] === 'Rung 2: I₂ + I₃ = 3 + 1 = 4' + NB + 'A' &&
+      u.lines[1] === 'Rung 2: I₂ − I₃ = 3 − (−1) = 4' + NB + 'A' && rowsOf(t.side) === ['3,−2,0=24', '−2,6,2=0', '0,2,6=12'].join('|');
+  }, { source: SRC2 });
+  K.check('Mesh analysis usually needs fewer unknowns and fewer simultaneous equations: the ladder\'s wires carry 5 different currents, one per branch, but its 3 windows need only 3 rings', () => {
+    const sigs = {};
+    LADDER.br.forEach((b) => { sigs[b.rings.map((r) => r[0] + ':' + r[1]).join(',')] = true; });
+    return Object.keys(sigs).length === 5 && LADDER.n === 3;
+  }, { source: SRC4 });
+  K.check('The grid 3, −2, 0 = 24; −2, 6, −2 = 0; 0, −2, 6 = −12 has determinant 72 and solves to 10 A, 3 A and −1 A; the rungs carry 7 A and 4 A downwards; the sources give 240 + 12 = 252 W and the resistors take 100 + 98 + 18 + 32 + 4 = 252 W; and the solved screen draws those readings', () => {
+    const m = CW, P = power(m), t = drawn(IX('Rung 2'), solvedSt(IX('Rung 2')));
+    return near(m.D, 72, 1e-9) && near(m.J[0], 10, 1e-9) && near(m.J[1], 3, 1e-9) && near(m.J[2], -1, 1e-9) &&
+      near(m.cur.R1, 7, 1e-9) && near(m.cur.R2, 4, 1e-9) && P.give.map(nm).join() === '240,12' && nm(P.given) === '252' &&
+      P.res.map(nm).join() === '100,98,18,32,4' && nm(P.taken) === '252' &&
+      t.side.tiles.map((x) => x.text).join('|') === ['10', '3', MINUS + '1'].map((s) => s + NB + 'A').join('|') &&
+      t.lines[0] === 'Rung 1: I₁ − I₂ = 10 − 3 = 7' + NB + 'A' && t.side.led[1].text === 'Resistors take 100 + 98 + 18 + 32 + 4 = 252' + NB + 'W' &&
+      t.side.led[0].text === 'Sources give 240 + 12 = 252' + NB + 'W' && t.side.det.text === '72';
+  });
+  K.check('With the 2 A current source in window 3, row 3 becomes I₃ = 2 A and the solver gives I₁ = 10.86 A and I₂ = 4.29 A; row 2 with I₃ moved across reads −2I₁ + 6I₂ = 4; turning any ring leaves every wire unchanged', () => {
+    const ok = GUESSES.every((fl) => { const mm = mesh(LADDER, fl.map(sgn), true); return Object.keys(CS.cur).every((id) => near(mm.cur[id], CS.cur[id], 1e-9)); });
+    const t = drawn(IX('Move it across'), solvedSt(IX('Move it across')));
+    return ok && near(CS.J[2], 2, 1e-9) && near(CS.J[0], 152 / 14, 1e-9) && near(CS.J[1], 60 / 14, 1e-9) && nm(CS.J[0]) === '10.86' && nm(CS.J[1]) === '4.29' &&
+      t.side.red[1].text === '−2I₁ + 6I₂ = 4' && t.side.red[0].text === '3I₁ − 2I₂ = 24' && t.side.rows[2].cells.map((c) => c.text).join() === '0,0,1' && t.side.rows[2].rhs.text === '2';
+  });
+  K.check('The two-window puzzle with ring 2 anticlockwise: its grid is 6I₁ + 4I₂ = 24 and 4I₁ + 8I₂ = 12, solving to 4.5 A and −0.75 A, and its rung carries 4.5 + (−0.75) = 3.75 A downwards; the recall pair 6I₁ − 2I₂ = 12, −2I₁ + 6I₂ = 4 solves to 2.5 A and 1.5 A', () => {
+    const m = PM, t = drawn(IX('Two windows'), solvedSt(IX('Two windows')));
+    return m.M.map((r) => r.join()).join('|') === '6,4|4,8' && m.E.join() === '24,12' && near(m.J[0], 4.5, 1e-9) && near(m.J[1], -0.75, 1e-9) && near(m.cur.R1, 3.75, 1e-9) &&
+      t.lines[0] === 'Rung: I₁ + I₂ = 4.5 + (−0.75) = 3.75' + NB + 'A' && near(RECALL[0], 2.5, 1e-9) && near(RECALL[1], 1.5, 1e-9);
+  });
+  K.check('Every typed answer is worked from the rule and the figures on screen, is accepted with or without its unit, and each slip is refused with its own hint', () => {
+    const fromRule = { shared: RECALL[0] - RECALL[1], diag: CW.M[1][1], rhs3: CW.E[2], rung2: CW.cur.R2, move: CS.E[1] - CS.M[1][2] * CS.J[2], pair: PM.cur.R1 };
+    return STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return near(d.answer, fromRule[d.ans], 1e-9) && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    });
+  });
+  K.check('Before a puzzle is checked its picture never shows the answer, and once checked it does: the shared rung\'s 1 A, window 2\'s 6, row 3\'s −12, rung 2\'s 4 A, ring 2\'s −3 A, row 2\'s new 4 and the two-window rung\'s 3.75 A', () => {
+    const o = (n) => drawn(IX(n), openSt(IX(n))), s = (n) => drawn(IX(n), solvedSt(IX(n)));
+    const r2 = o('Rung 2');
+    return o('A shared rung').lines[0] === 'Rung: ?' && s('A shared rung').lines[0] === 'Rung: I₁ − I₂ = 2.5 − 1.5 = 1' + NB + 'A' &&
+      o('Window 2').side.rows[1].cells[1].text === '?' && s('Window 2').side.rows[1].cells[1].text === '6' &&
+      o('Window 3').side.rows[2].rhs.text === '?' && s('Window 3').side.rows[2].rhs.text === MINUS + '12' &&
+      r2.lines[1] === 'Rung 2: I₂ − I₃ = ?' && r2.side.led[1].text.indexOf('32') < 0 &&
+      o('Turn ring 2').side.tiles[1].text === '?' && s('Turn ring 2').side.tiles[1].text === MINUS + '3' + NB + 'A' &&
+      o('Move it across').side.red[1].text === '−2I₁ + 6I₂ = ?' && s('Move it across').side.red[1].text === '−2I₁ + 6I₂ = 4' &&
+      o('Two windows').lines[0] === 'Rung: ?' && !o('Two windows').texts.some((x) => x.indexOf('3.75') >= 0);
+  });
+  K.check('Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepMode = mode;
+    const timed = (i, st, md) => {
+      const keepS = S[i];
+      S[i] = st; mode = md; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, openSt(i), 'open'); return r.late > 0 && r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(i), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; mode = keepMode; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

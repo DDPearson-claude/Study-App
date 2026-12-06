@@ -1,0 +1,426 @@
+TASK: repair-interactive
+
+The interactive below, written for Dan's learning app, failed its automatic checks. Fix every problem listed and return the complete corrected body. Keep what already works.
+
+## The idea
+Topic: Circuit analysis
+Idea: Mesh analysis: loop currents as a matrix (Write a network's loop-current grid straight from the drawing, each loop's total resistance down the diagonal and its shared resistances off it, then solve it.)
+Kind: skill
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is a window's row of the grid filling in from the drawing when you tap that window. Its total resistance goes on the diagonal, and minus each shared rung goes off it.
+Title (the app shows it above the frame, so do not repeat it): Rings in a ladder
+The rule (the app shows it just above the frame, under "What you're looking at"): A short lesson in thirteen small screens on one live picture, the ladder. A ladder of resistors is fed from both ends. A 24 V source sits on the left and a 12 V source on the right. Each is drawn with its + end at the top. Along the top rail run a 1 Ω, a 2 Ω and a 4 Ω. Two 2 Ω rungs stand between the rails and split the ladder into three windows. The bottom rail is a plain wire. Inside each window is a ring of current, drawn as a round arrow. The rings are labelled I₁, I₂ and I₃, and all run clockwise at the start. Each wire carries a small arrow for its real current. That current is the rings through it, added with their directions. Under the drawing, one line per rung writes that sum out, such as "Rung 1: I₁ − I₂ = 10 − 3 = 7 A". Each line sits on its own, so it never crowds the windows. The grid sits beside the drawing, or under it on a phone. It has three rows of three numbers, one column per ring, and a right side.
+
+Tap a window and its resistors light up. Its row fills in from the drawing. The window's total resistance goes on the diagonal, because its own ring flows through every resistor round it. Minus each shared rung's resistance goes in the neighbour's column. That rung also carries the neighbour's ring the other way. Windows that do not touch get 0. On the right goes each source's rise, as met going round with the ring. The left source is met − first, so it gives + 24. The right source is met + first, so it gives − 12. The finished grid has rows 3, −2, 0 = 24, then −2, 6, −2 = 0, then 0, −2, 6 = −12. Its determinant, 72, shows under it. Under the grid, the solved rings sit in a row of three readouts: 10 A, 3 A and −1 A. The row wraps on a phone. The rung between windows 1 and 2 carries 10 − 3 = 7 A. The rung between windows 2 and 3 carries 3 − (−1) = 4 A. Both flow downwards. A power ledger under the readouts shows the sources giving 240 + 12 = 252 W. It shows the five resistors taking 100 + 98 + 18 + 32 + 4 = 252 W.
+
+Tap a ring to turn it round. Its arrow reverses. The signs off the diagonal in its row and column flip. The sign of its right side flips, and its answer changes sign. Every wire's arrow and reading stay exactly as they were. The rung lines show why. Turn ring 3 and "Rung 2: I₂ − I₃ = 3 − (−1) = 4 A" becomes "Rung 2: I₂ + I₃ = 3 + 1 = 4 A". A switch swaps the 12 V source for a 2 A current source. It is drawn as a circle with an arrow pointing down, so it pushes clockwise round window 3. Row 3 then becomes I₃ = 2 A. The solver gives I₁ = 10.86 A and I₂ = 4.29 A.
+
+Screen 1, show. The words: "A ladder is fed from both ends, with 24 V on the left and 12 V on the right. Two rungs split it into three windows. Give each window its own ring of current. Call them I₁, I₂ and I₃, and draw them all clockwise. An outside wire carries one ring. A rung shared by two windows carries both rings, running opposite ways. So a rung's current is the difference of its two rings." Read: the same words. Still: the opening picture, rings drawn, no grid yet.
+
+Screen 2, do, a typed answer. Two windows sharing a 2 Ω rung are drawn, both rings clockwise. "Two windows share a 2 Ω rung, and both rings run clockwise. Solving 6I₁ − 2I₂ = 12 and −2I₁ + 6I₂ = 4 gives I₁ = 2.5 A and I₂ = 1.5 A. What current flows in the shared rung?" Answer: 1 A. Slips: 4 A, hint "Clockwise rings run opposite ways through a shared rung. Take one from the other."; 2.5 A, hint "That is ring 1 alone. Ring 2 runs through the rung too, the other way." Why: "Ring 1 runs down the rung and ring 2 runs up it. 2.5 − 1.5 = 1 A, flowing down."
+
+Screen 3, show. Window 1 lights up and its ring is traced. The words: "Rings save work. Each ring flows into a node and straight out again. So the current law holds by itself. Only the voltage law is left, with one loop for each window. Walk window 1 with its ring. The 24 V source is a rise of 24 V. The 1 Ω drops 1 × I₁. The shared 2 Ω carries I₁ − I₂, so it drops 2 × (I₁ − I₂). Gather the terms and row 1 reads 3I₁ − 2I₂ = 24." Read: the same words. Still: window 1 lit, row 1 filled in.
+
+Screen 4, do, a typed answer. Window 2 lights up, with its row showing ? on the diagonal. "Walk window 2 the same way. Its ring passes the 2 Ω rung on its left, the 2 Ω along its top and the 2 Ω rung on its right. What number multiplies I₂ in its row?" Answer: 6 Ω. Slips: 2 Ω, hint "That is the top 2 Ω alone. Ring 2 flows through both rungs too."; 4 Ω, hint "Count the top 2 Ω as well. Ring 2 flows through all three." Why: "Ring 2 flows through every resistor round its window. That is 2 + 2 + 2 = 6 Ω. The two rungs also carry the neighbours' rings. That gives −2I₁ and −2I₃."
+
+Screen 5, show. The words: "So you can write each row straight from the drawing. Tap a window and its row fills in. The window's total resistance goes on the diagonal. Minus each resistance it shares with a neighbour goes in that neighbour's column.[^1] Windows that do not touch get 0. On the right goes each source's rise, met going round with the ring." Read: "Each row comes straight from the drawing. Window 1 gives 3, −2, 0 = 24. Window 2 gives −2, 6, −2 = 0. Window 3 gives 0, −2, 6 = −12. The window's total sits on the diagonal. Minus each shared resistance sits off it." Still: all three rows filled.
+
+Screen 6, do, a typed answer. Window 3 lights up, with its right side showing ?. "Walk window 3 clockwise. Its ring goes down through the 12 V source and enters at its + end. What goes on the right side of row 3?" Answer: −12 V. Slips: 12 V, hint "Going round with the ring, you meet the + end first. That is a drop, so it counts as −12."; 24 V, hint "Each row takes only the sources round its own window." Why: "Going clockwise, you meet the 12 V source + first. That is a drop of 12 V. As a rise it is −12. So row 3 reads −2I₂ + 6I₃ = −12."
+
+Screen 7, show. The readouts and ledger appear. The words: "Now solve the grid with your matrix tools. Its determinant is 72, not zero, so there is exactly one answer. The rings come out at 10 A, 3 A and −1 A. Ring 3's minus means it really flows anticlockwise.[^2] The rung between windows 1 and 2 carries 10 − 3 = 7 A. The power checks out. The sources give 252 W, and the resistors take 252 W." Read: the same words. Still: the solved picture, the second rung's reading hidden.
+
+Screen 8, do, a typed answer. The rung between windows 2 and 3 shows ?. "What current flows in the rung between windows 2 and 3?" Answer: 4 A. Slips: 2 A, hint "I₃ is −1 A. Taking away a minus adds, so work out 3 − (−1)."; 3 A, hint "That is ring 2 alone. Ring 3 runs through this rung too." Why: "Ring 2 runs down this rung and ring 3 runs up it. 3 − (−1) = 4 A, flowing down."
+
+Screen 9, show. The words: "Must the rings run clockwise? Tap ring 3 to turn it round. It now runs down the shared rung alongside ring 2. So that rung's entries turn to +2. The 12 V source becomes a rise. So the right side turns to +12. Solve again and ring 3 reads +1 A. Rung 2's line turns from I₂ − I₃ into I₂ + I₃. It still reads 4 A. Each wire is still the rings added. The direction is your choice." Read: "With ring 3 turned anticlockwise, its shared entries become +2 and its right side +12. Ring 3 reads +1 A. Every wire carries what it did before." Still: ring 3 turned.
+
+Screen 10, do, choices. "You turn ring 2 to run anticlockwise and solve again. Which is true?" Choices: "Ring 2 reads −3 A, and every wire's current is unchanged" (right); "The answers are now wrong, because rings must run clockwise"; "Ring 2 still reads 3 A, and the top 2 Ω's current reverses". Hint for the second: "Any direction works. The grid's signs change to match, and the wires come out the same." Hint for the third: "A turned ring reads with its sign flipped. The wires themselves do not change." Why: "Ring 2 now reads −3 A. That is −3 A anticlockwise, the same flow as 3 A clockwise. Each wire is still the rings added, so none changes."
+
+Screen 11, show. The switch is free. The words: "Flip the switch to swap the 12 V source for a 2 A current source. A current source holds its current fixed, whatever voltage that takes. Its arrow points the way ring 3 runs. Only ring 3 passes that branch, so I₃ = 2 A. The source's voltage is unknown. So a loop round window 3 would add an unknown. Use I₃ = 2 A as row 3 instead. Two unknowns are left. The solver gives I₁ = 10.86 A and I₂ = 4.29 A." Read: "With a 2 A current source in place of the 12 V source, row 3 becomes I₃ = 2 A. Two unknowns are left. The solver gives I₁ = 10.86 A and I₂ = 4.29 A." Still: the switch on.
+
+Screen 12, do, a typed answer, mixed. The current source is in, and row 2's right side shows ?. "Row 2 reads −2I₁ + 6I₂ − 2I₃ = 0. With I₃ = 2 A known, it has a plain number on its left. Move it across. What is the right side now?" Answer: 4 V. Slips: −4 V, hint "−2 × 2 is −4 on the left. Moved across, it becomes +4."; 0 V, hint "I₃ is known now, so −2I₃ is the number −4. Move it across." Why: "−2 × 2 = −4 on the left. Moved to the right, it is +4. So row 2 reads −2I₁ + 6I₂ = 4."
+
+Screen 13, do, a typed answer, mixed. A new circuit of two windows is drawn. "Two windows share a 4 Ω rung. Window 1 has a 24 V source on its left and a 2 Ω along its top. Window 2 has a 4 Ω along its top and a 12 V source on its right. Both sources have + at the top. Ring 1 runs clockwise and ring 2 anticlockwise. What current flows in the shared rung?" Answer: 3.75 A. Slips: 5.25 A, hint "Both rings run down the rung, so add them. That is 4.5 + (−0.75)."; 4.5 A, hint "That is ring 1 alone. Ring 2 runs through the rung too." Why: "Both rings run down the rung, so its entries are +4. The grid is 6I₁ + 4I₂ = 24 and 4I₁ + 8I₂ = 12. Solving gives I₁ = 4.5 A and I₂ = −0.75 A. The rung carries 4.5 + (−0.75) = 3.75 A, flowing down."
+
+Some screens show an idea and the rest ask you to try it. The closing line points to nodal analysis. It gives each junction a voltage instead of each window a ring.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The rings are bookkeeping. On an outside wire, a ring is the real current. On a shared rung, the two rings are not two flows passing each other. Only their sum, the wire's current, is real and could be measured. The sources are drawn as fixed voltages with no resistance inside them. The wires have no resistance at all. Real supplies sag under load, as the charger and battery did. The current source is ideal. A real one holds its current only over a limited range of voltage. Every figure is an example value.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 12 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Number of screens: 13 (assumed)
+- Left source voltage, in volts: 24 (assumed)
+- Right source voltage, in volts: 12 (assumed)
+- Top resistor in window 1, in ohms: 1 (assumed)
+- Top resistor in window 2, in ohms: 2 (assumed)
+- Top resistor in window 3, in ohms: 4 (assumed)
+- Each rung's resistance, in ohms: 2 (assumed)
+- Window 1 total, diagonal, in ohms: 3 (computed)
+- Window 2 total, diagonal, in ohms: 6 (computed)
+- Window 3 total, diagonal, in ohms: 6 (computed)
+- Shared entries off the diagonal, in ohms: -2 (computed)
+- Row 3 right side, in volts: -12 (computed)
+- Grid determinant: 72 (computed)
+- Ring 1 current, in amps: 10 (computed)
+- Ring 2 current, in amps: 3 (computed)
+- Ring 3 current, clockwise, in amps: -1 (computed)
+- Current in the rung between windows 1 and 2, in amps: 7 (computed)
+- Current in the rung between windows 2 and 3, in amps: 4 (computed)
+- Power given by the 24 V source, in watts: 240 (computed)
+- Power given by the 12 V source, in watts: 12 (computed)
+- Total power given and taken, in watts: 252 (computed)
+- Power taken by the 1 Ω, in watts: 100 (computed)
+- Power taken by the first rung, in watts: 98 (computed)
+- Power taken by the top 2 Ω, in watts: 18 (computed)
+- Power taken by the second rung, in watts: 32 (computed)
+- Power taken by the 4 Ω, in watts: 4 (computed)
+- Ring 3 current, turned anticlockwise, in amps: 1 (computed)
+- Shared entries with ring 3 turned, in ohms: 2 (computed)
+- Row 3 right side with ring 3 turned, in volts: 12 (computed)
+- Ring 2 current, turned anticlockwise, in amps: -3 (computed)
+- Current source value, in amps: 2 (assumed)
+- Ring 1 with the current source, in amps: 10.86 (computed)
+- Ring 2 with the current source, in amps: 4.29 (computed)
+- Row 2 right side with the current source, in volts: 4 (computed)
+- Row 2 slip, sign not changed, in volts: -4 (computed)
+- Row 2 slip, term left out, in volts: 0 (computed)
+- Recall grid right sides, in volts: 12 (assumed)
+- Recall grid diagonal, in ohms: 6 (assumed)
+- Recall shared rung, in ohms: 2 (assumed)
+- Recall ring 1, in amps: 2.5 (computed)
+- Recall ring 2, in amps: 1.5 (computed)
+- Recall rung current, in amps: 1 (computed)
+- Recall slip, rings added, in amps: 4 (computed)
+- Window 2 slip, top resistor only, in ohms: 2 (computed)
+- Window 2 slip, rungs only, in ohms: 4 (computed)
+- Row 3 slip, sign missed, in volts: 12 (computed)
+- Row 3 slip, other window's source, in volts: 24 (computed)
+- Second rung slip, minus dropped, in amps: 2 (computed)
+- Bus charger ring, in amps: 15.1 (computed)
+- Bus load ring, in amps: 10.2 (computed)
+- Bus battery current, the difference, in amps: 4.9 (computed)
+- Two-window puzzle, left source, in volts: 24 (assumed)
+- Two-window puzzle, top resistor in window 1, in ohms: 2 (assumed)
+- Two-window puzzle, shared rung, in ohms: 4 (assumed)
+- Two-window puzzle, top resistor in window 2, in ohms: 4 (assumed)
+- Two-window puzzle, right source, in volts: 12 (assumed)
+- Two-window puzzle, window 1 total, in ohms: 6 (computed)
+- Two-window puzzle, window 2 total, in ohms: 8 (computed)
+- Two-window puzzle, ring 1, in amps: 4.5 (computed)
+- Two-window puzzle, ring 2 anticlockwise, in amps: -0.75 (computed)
+- Two-window puzzle, rung current, in amps: 3.75 (computed)
+- Two-window slip, rings subtracted, in amps: 5.25 (computed)
+- Practice left source, in volts: 20 (assumed)
+- Practice top resistor in window 1, in ohms: 2 (assumed)
+- Practice shared rung, in ohms: 6 (assumed)
+- Practice top resistor in window 2, in ohms: 3 (assumed)
+- Practice right source, in volts: 6 (assumed)
+- Practice window 1 total, in ohms: 8 (computed)
+- Practice window 2 total, in ohms: 9 (computed)
+- Practice determinant: 36 (computed)
+- Practice determinant first product: 72 (computed)
+- Practice ring 1, in amps: 4 (computed)
+- Practice ring 2, in amps: 2 (computed)
+- Practice rung current, in amps: 2 (computed)
+- Practice power given by the 20 V source, in watts: 80 (computed)
+- Practice power taken by the 6 V source, in watts: 12 (computed)
+- Practice power taken by the 2 Ω, in watts: 32 (computed)
+- Practice power taken by the 6 Ω rung, in watts: 24 (computed)
+- Practice power taken by the 3 Ω, in watts: 12 (computed)
+- Branches in the ladder: 5 (computed)
+- Windows, so rings, in the ladder: 3 (computed)
+
+## What the checks found (at 340, 720 and 1040 px wide)
+- Error: Text cut off: "10.86 A" spills out of <span.tv> (it needs 78px and has 75px) (at step = step 11, and 1 more setting) [at 340 px wide]
+- Error: On the current-source screen (step 11) the power ledger's lines fade out but its "Power" label stays alone under the tiles, and the determinant leaves an empty gap above "Row 3 now says": once the current source is in, hide the whole ledger block and the determinant, fading them out together during the switch.
+- The page uses K.answer, but the self-test graded no typed answer: test it again with the current kit.
+
+## How to fix the usual problems
+- A thrown error (also from a K.button press or a K.anim step): go to the body line it names; check element ids, variable names and the kit call signatures.
+- NaN or Infinity: guard the maths at the ends of every control's range (division by zero, log of 0, square root of a negative), or start the range where the rule makes sense.
+- A model output that is a list or object: K.model returns single numbers or short strings; keep lists in your own variables.
+- Too wide at 340 px: let rows wrap (flex-wrap), use width:100% and max-width:100%, give SVG a viewBox with width 100%, no fixed widths over 300 px, shorter labels.
+- Text cut off: shorten it or let it wrap, or give it room (a wider box, a bigger viewBox); never cut it off or hide the overflow. SVG labels printed over each other, even by a letter or two: move one, or place them with K.labels. A plot's axis title too long for a phone: shorten it (about 30 characters). A word split across two lines (often at Text size XL): size its grid columns or tiles in rem, not px (minmax(6rem, 1fr)), so they reflow to fewer, wider columns; or use a shorter word.
+- SVG text too small on a phone: font-size 13-16 in a drawing about 340 wide. A line or arrowhead through a label: place the label with K.labels and pass that line in avoid, or stop the line short of it. More labels than room (K.labels says avoid cannot be honoured): label fewer things, or move the names into a key under the drawing or a list beside it.
+- A readout's value printed elsewhere (a label, an aria-label or a plot label that follows it): while Dan answers a check the app hides only the readout and the .say line, so show the number in the readout alone and name the thing elsewhere.
+- Text hard to read (contrast) or a colour name: ink, muted, accent2, accent, warn or good (on-accent2 on navy), as var(--k-…) or K.color set in K.update, so it follows the theme.
+- A blank hole before Dan moves: hide only the answer (a line, a mark, a sentence), never a whole figure.
+- The first control far below the main figure (phone layout): put the visual and its controls together with K.stage(visual, controls), secondary figures below.
+- K.sound: frequencies 20 to 20,000 Hz (200 to 2,000 for anything Dan must hear on a phone), dur above 0 and at most 10 s, gain 0 to 1, a listed type; play it from a K.button press.
+- Navigation, links out, connections or frames: everything stays on this page (no <a href> or forms, no location changes, no WebSocket, XMLHttpRequest or iframes); name sources in words.
+- A failing check: work the expected value out again by hand. Fix whichever is wrong, the model or the check. Never delete a correct check or change its expected answer to pass. A tolerance that was unrealistically tight (a millionth, where square roots or small steps meet rounding) may be widened to a sensible one (a thousandth of the size).
+- Slow updates: sample curves less densely and do not rebuild large parts of the page on every change.
+- Missing ids: use exactly the ids listed; an output must be a key of the object K.model returns.
+- An unlisted web address: delete it, and the {source} that held it.
+- A target out of reach: make the model follow the lesson's rule with the lesson's ranges and opening values, so moving that one control brings the output to the target.
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Fundamentals of Electric Circuits, sixth edition - Celka (https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf): "each of the diagonal terms is the sum of the resistances in the related mesh, while each of the off-diagonal terms is the negative of the resistance common to meshes 1 and 2."
+[2] Branch Current Method Analysis | DC Network Analysis | Electronics Textbook (http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/branch-current-method): "A negative current and resistance simply mean the current flows opposite to the direction of our initial guess."
+[3] Circuit analysis overview (article) | Khan Academy (https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-dc-circuit-analysis/a/ee-circuit-analysis-overview): "These are general-purpose step-by-step recipes to solve a circuit."
+[4] Mesh Current Method (Loop Current Method) | DC Network Analysis | Electronics Textbook (https://www.allaboutcircuits.com/textbook/direct-current/%20/chpt-10/mesh-current-method): "it is usually able to solve a circuit with fewer unknown variables and fewer simultaneous equations."
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## The body that failed
+The body you just wrote (build/electrical/circuit-analysis/i2.body1.x.html). You already have it; it is not repeated here. Return the complete corrected body.
+
+## Output
+Return ONLY the complete corrected body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.

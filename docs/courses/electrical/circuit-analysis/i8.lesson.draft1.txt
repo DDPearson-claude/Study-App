@@ -1,0 +1,483 @@
+{
+  "iid": "i8",
+  "title": "Switching transients: the first instant and after",
+  "predict": null,
+  "format": "steps",
+  "interactive": {
+    "brief": "The one thing you should see is the capacitor's voltage, or the coil's current, carrying straight across the freeze line while every other trace jumps, when you flip the switch.",
+    "title": "The first instant",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Screen",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Fifteen small screens share one picture, the first instant.\n\nThe first card, Switch on, holds one of two circuits, chosen by a toggle. The RC circuit is a 12 V supply, a switch and a 6 kΩ resistor in series, feeding a 3 kΩ resistor and a 100 µF capacitor side by side. The capacitor starts uncharged. The RL circuit is a 24 V supply and a switch feeding a contactor coil. The coil is drawn as its two parts inside one outline: its inductance, 1.2 H, and its winding resistance, 48 Ω. You tap the switch to close it. Under the circuit, traces run against time from just before the switch to five time constants after. The stored quantity, the capacitor's voltage or the coil's current, is a solid ink trace. The others are dashed: the capacitor's current and the 6 kΩ's voltage, or the voltage across the coil's inductance. A freeze line stands at the switching instant. The solid trace carries straight across it. Each dashed trace jumps, with a small arrow marking the jump. Three markers sit on the solid trace: the start, the end as a dashed level, and one τ, where it has covered 63% of the way. On the circuit, the resistance the capacitor or inductance sees is highlighted, with its value in a teal label.\n\nThe second card, Switch off, is the contactor coil carrying its steady 0.5 A, with a resistor across the coil. A slider sets that resistor: 10, 22, 47, 100, 220, 470, 1000, 2200, 4700 or 10 000 Ω. It opens at 100 Ω. You tap the switch to open it. The traces show the coil's current dying away and the voltage across the coil, which jumps at the freeze line. Three readouts sit under the card: the coil's voltage at the first instant, the voltage across the open contacts, and τ. At 360 px they wrap onto two rows, so no word splits. Both voltages turn red when the coil's voltage is bigger than the 24 V supply, a line chosen for the picture.\n\nThe rule. With a steady supply, every value moves from its start to its end as value = end + (start − end) × e^(−t ÷ τ). So it covers 1 − e⁻¹, which is 0.632, of the gap left in each τ. The start comes from what cannot jump. A capacitor's voltage just after the switch equals its voltage just before, and so does a coil's current. Everything else at the first instant is solved with that value held, by Ohm's law and Kirchhoff. The end comes from the circuit with the capacitor open and the inductance shorted. τ is R × C for a capacitor and L ÷ R for a coil. R is the resistance seen from the part's terminals with the supply turned off, which shorts it. On Switch off, the coil's current flows round through its winding and the resistor. So the coil's voltage at the first instant is 0.5 A × R, the reverse way round to before. The open contacts see that plus the 24 V supply. τ is 1.2 ÷ (48 + R).\n\nAt the opening settings, the RC circuit's capacitor starts at 0 V. At the first instant the 6 kΩ has the full 12 V across it, so 2 mA flows straight into the capacitor, and the 3 kΩ carries none. At the end the capacitor is open, so 12 V divides across 9 kΩ. The capacitor ends at 4 V, and 1.33 mA flows through both resistors. With the supply shorted, the capacitor sees 6 kΩ and 3 kΩ in parallel, 2 kΩ, so τ = 0.2 s. Seen from the capacitor, the circuit is 4 V behind 2 kΩ. After one τ the capacitor holds 2.53 V, and after five, at 1 s, it holds 3.97 V. The RL circuit's coil current starts at 0 A. At the first instant the full 24 V sits across the inductance. At the end the inductance is a short, so the 48 Ω winding alone sets 24 ÷ 48 = 0.5 A. τ = 1.2 ÷ 48 = 25 ms. After one τ the current is 0.316 A, and after five, at 125 ms, it is 0.497 A. On Switch off at 100 Ω, the coil's voltage starts at 50 V, the contacts see 74 V, and τ is 1.2 ÷ 148 = 8.1 ms. At 10 Ω: 5 V, 29 V and 20.7 ms. At 1 kΩ: 500 V, 524 V and 1.15 ms. At 10 kΩ: 5000 V, 5024 V and 0.119 ms.\n\nScreen 1, do, a typed answer, recall. \"A coil of 0.5 H sits in series with 10 Ω. What is its time constant?\" Answer: 0.05 s. Slips: 5 s, hint \"That multiplies L by R. For a coil, τ is L divided by R.\"; 20 s, hint \"That is R over L. Put the henrys on top.\" Why: \"τ = L ÷ R = 0.5 ÷ 10 = 0.05 s.[^2] That is the coil from Differential equations. Here you find the R to use on any circuit.\" Read: the question. Still: false.\n\nScreen 2, show. The words: \"Here is a capacitor circuit. A 12 V supply feeds 6 kΩ, then 3 kΩ and an uncharged 100 µF capacitor side by side. The switch closes. At the freeze line, the capacitor's voltage carries straight across at 0 V.[^8] The reason is its rule. A capacitor's current is C times how fast its voltage changes. A sudden jump in voltage would need an infinite current. So the held 0 V is where the whole circuit starts.\" Read: the same words. Still: the RC circuit, the switch closed, the traces drawn to 1 s, the freeze line, the capacitor's voltage carrying across at 0 V, the capacitor's current and the 6 kΩ's voltage drawn jumping.\n\nScreen 3, do, a typed answer. \"Same circuit, at the first instant. The capacitor still holds 0 V. What current flows through the 6 kΩ resistor?\" Answer: 2.0 mA. Slips: 1.33 mA, hint \"That treats the capacitor as open, which is the end. At the start it holds 0 V, like a short.\"; 0 mA, hint \"The capacitor's voltage holds, but its current is free to jump. The 6 kΩ has the full 12 V across it.\"; 4.0 mA, hint \"That is 12 V across the 3 kΩ. The 3 kΩ sits beside the capacitor, so it has 0 V across it.\" Why: \"The capacitor holds 0 V, so the 3 kΩ beside it has 0 V across it and carries nothing. The 6 kΩ has the full 12 V across it. 12 V ÷ 6 kΩ = 2.0 mA, all of it flowing into the capacitor.\" Read: the question. Still: false.\n\nScreen 4, show. The words: \"Now the contactor coil, 1.2 H with a 48 Ω winding, on 24 V. The switch closes. The coil's current carries straight across at 0 A. The voltage across its inductance jumps from 0 to the full 24 V. Capacitor current and coil voltage can both change instantly.[^9] What holds is the opposite pair. A coil's voltage is L times how fast its current changes. So a jump in its current would need an infinite voltage.\" Read: the same words. Still: the RL circuit, the switch closed, the traces drawn to 125 ms, the coil's current carrying across at 0 A, the inductance's voltage drawn jumping from 0 to 24 V.\n\nScreen 5, do, choices, the two rules mixed up. \"The RC circuit's switch closes on the uncharged capacitor. What does the capacitor's current do at that instant?\" Choices: \"It jumps straight to its largest value\" (right); \"It cannot change, so it starts at 0\"; \"It climbs slowly from 0\"; \"It waits until the voltage has built\". Hint for the second: \"That rule is for the capacitor's voltage. Its current is free to jump.\" Hint for the third: \"The slow climb is the capacitor's voltage. Its current starts at its biggest and dies away.\" Hint for the fourth: \"Current flows from the first instant. That is how the voltage builds at all.\" Why: \"The capacitor's voltage holds at 0 V, so the full 12 V sits across the 6 kΩ. 2 mA flows into the capacitor at once, then dies away as its voltage builds. Hold the capacitor's voltage and the coil's current, never the other two.\" Read: the question. Still: false.\n\nScreen 6, show. The words: \"Now the end. Long after the switch, nothing is changing any more. So no current flows into the capacitor, and no voltage sits across a coil's inductance. Treat the capacitor as an open circuit and the inductance as a short.[^5] The 12 V then divides across 6 kΩ and 3 kΩ in series. The capacitor ends at 12 × 3 ÷ 9 = 4 V.\" Read: the same words. Still: the RC circuit, the traces drawn to 1 s, the end marker at 4 V, the capacitor drawn as a gap labelled open.\n\nScreen 7, do, a typed answer. \"A 24 V supply feeds 1 kΩ, then 3 kΩ and a capacitor side by side. What voltage does the capacitor end at?\" Answer: 18 V. Slips: 24 V, hint \"That leaves out the divider. With the capacitor open, the 1 kΩ and 3 kΩ share the 24 V.\"; 6 V, hint \"That is the 1 kΩ's share. The capacitor sits across the 3 kΩ.\"; 0 V, hint \"That is where an uncharged capacitor starts. At the end it is an open circuit.\" Why: \"With the capacitor open, 24 V drives 6 mA through 4 kΩ. The 3 kΩ, and the capacitor across it, end at 6 mA × 3 kΩ = 18 V.\" Read: the question. Still: false.\n\nScreen 8, show. The words: \"The time constant is R times C.[^1] R is the Thevenin resistance seen by the capacitor, as in lesson 4.[^6] Turn the supply off, which shorts it. Then look in from the capacitor's terminals. The 6 kΩ and 3 kΩ sit in parallel, 2 kΩ. So τ = 2 kΩ × 100 µF = 0.2 s. After one τ it has covered about 63% of the way.[^3] That is 4 × 0.632 = 2.53 V. The 6 kΩ alone would give 0.6 s, three times too slow.\" Read: the same words. Still: the RC circuit with the 6 kΩ and 3 kΩ highlighted and labelled 2 kΩ, the one τ marker at 0.2 s and 2.53 V.\n\nScreen 9, do, a typed answer, the wrong resistance. \"The same 24 V circuit: 1 kΩ, then 3 kΩ beside a 50 µF capacitor. What is its time constant?\" Answer: 37.5 ms. Slips: 50 ms, hint \"That uses only the 1 kΩ. Short the supply, and the capacitor sees 1 kΩ and 3 kΩ in parallel.\"; 150 ms, hint \"That uses only the 3 kΩ. With the supply shorted, the 1 kΩ sits in parallel with it.\"; 200 ms, hint \"With the supply shorted, the two resistors sit in parallel across the capacitor, not in series.\" Why: \"Short the supply. The capacitor then sees 1 kΩ and 3 kΩ in parallel: 1 × 3 ÷ 4 = 0.75 kΩ. τ = 750 Ω × 50 µF = 37.5 ms.\" Read: the question. Still: false.\n\nScreen 10, show. The words: \"The coil follows the same three steps. Its current starts at 0 A, because it cannot jump. At the end the inductance acts as a short, so the winding alone limits it: 24 ÷ 48 = 0.5 A. With the supply shorted, the inductance sees only its own 48 Ω. So τ = 1.2 ÷ 48 = 25 ms.[^2] After about five time constants, 125 ms, the current is more than 99% of its final value.[^7]\" Read: the same words. Still: the RL circuit with the 48 Ω highlighted, the traces drawn to 125 ms, the end marker at 0.5 A, the one τ marker at 25 ms and 0.316 A.\n\nScreen 11, do, a typed answer. \"The contactor coil, 1.2 H with 48 Ω, is switched onto 24 V. What current flows after one time constant, 25 ms?\" Answer: 0.316 A. Slips: 0.5 A, hint \"That is the end. One time constant covers only 63% of the way.\"; 0.184 A, hint \"That is the gap still left. The current has covered 63% of the way to 0.5 A.\" Why: \"It starts at 0 A and ends at 0.5 A. After one τ it has covered 0.632 of the gap: 0.5 × 0.632 = 0.316 A.\" Read: the question. Still: false.\n\nScreen 12, show. The words: \"Now the switch opens, with a resistor across the coil. The coil's 0.5 A cannot stop at once. It carries on, round through the resistor. So the coil's voltage at the first instant is 0.5 A times that resistance. With 100 Ω it is 50 V, and τ = 1.2 ÷ 148 = 8.1 ms. With 10 kΩ the kick is 5 kV, and the open contacts see 5024 V. That is the spike a freewheel diode is there to stop.\" Read: the same words. Still: the Switch off card, the resistor at 10 kΩ, the switch open, the readouts at 5000 V, 5024 V and 0.119 ms in red.\n\nScreen 13, do, a typed answer. \"The coil carries 0.5 A. Its switch opens with 1 kΩ across the coil. What voltage appears across the coil at the first instant?\" Answer: 500 V. Slips: 24 V, hint \"That is the supply. With the switch open, the coil's 0.5 A carries on through the 1 kΩ.\"; 0 V, hint \"The coil's current cannot stop at once. It flows on through the resistor.\"; 524 V, hint \"That is across the open contacts: the coil's voltage plus the 24 V supply.\" Why: \"The coil's current holds at 0.5 A and flows on through the 1 kΩ. 0.5 A × 1 kΩ = 500 V, the reverse way round to the supply.\" Read: the question. Still: false.\n\nScreen 14, do, a typed answer, mixed. \"Same coil, 1.2 H with a 48 Ω winding, switched off with 1 kΩ across it. What is the time constant of its decay?\" Answer: 1.15 ms. Slips: 25 ms, hint \"That is the switch-on time constant. Now the current also flows through the 1 kΩ.\"; 1.2 ms, hint \"Include the coil's own 48 Ω. The current flows through both.\" Why: \"With the switch open, the current flows round the winding and the 1 kΩ. The inductance sees 48 + 1000 = 1048 Ω. τ = 1.2 ÷ 1048 = 1.15 ms. A bigger resistor kicks harder but dies faster.\" Read: the question. Still: false.\n\nScreen 15, do, a typed answer, mixed. \"A 24 V supply feeds 1 kΩ, then 3 kΩ and an uncharged 50 µF capacitor side by side. The switch closes. What does the capacitor hold after 37.5 ms?\" Answer: 11.4 V, and 11.3 V accepted, worked with 63%. Slips: 18 V, hint \"That is the end. 37.5 ms is one time constant, which covers only 63% of the way.\"; 15.2 V, hint \"The end is 18 V, not 24 V. Take 63% of 18 V.\"; 6.6 V, hint \"That is the gap still left. The capacitor has covered 63% of it.\" Why: \"It starts at 0 V and ends at 18 V, with τ = 37.5 ms. So 37.5 ms is one τ, which covers 0.632 of the gap: 18 × 0.632 = 11.4 V.\" Read: the question. Still: false.\n\nThe closing line looks back over the method, from Kirchhoff to the first instant. It points back to Differential equations for circuits with both a coil and a capacitor.",
+    "ignores": "The parts are ideal and the switch is instant. A real contact bounces and arcs as it opens, and a real coil has a little capacitance between its turns. Both shape the first microseconds, so a real spike stays below the full current-times-resistance figure. A real contactor's inductance also changes as its armature moves. The supplies are stiff, with no resistance of their own. The traces are drawn to five time constants, though in the model the curve never quite reaches its end. Every figure is an example value.",
+    "numbers": [
+      {
+        "label": "Number of screens",
+        "value": 15,
+        "kind": "assumed"
+      },
+      {
+        "label": "RC supply voltage, in volts",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "Resistor in series with the supply, in kilohms",
+        "value": 6,
+        "kind": "assumed"
+      },
+      {
+        "label": "Resistor beside the capacitor, in kilohms",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitor, in microfarads",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitor voltage before the switch, in volts",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Capacitor current at the first instant, in milliamps",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "6 kΩ voltage at the first instant, in volts",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor final voltage, in volts",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Final current through both resistors, in milliamps",
+        "value": 1.33,
+        "kind": "computed"
+      },
+      {
+        "label": "Thevenin resistance seen by the capacitor, in kilohms",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "RC time constant, in seconds",
+        "value": 0.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip time constant using the 6 kΩ alone, in seconds",
+        "value": 0.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Share of the gap covered in one time constant, percent",
+        "value": 63,
+        "kind": "constant",
+        "source": 3
+      },
+      {
+        "label": "1 − e⁻¹, the share covered in one τ",
+        "value": 0.632,
+        "kind": "constant"
+      },
+      {
+        "label": "Capacitor voltage after one time constant, in volts",
+        "value": 2.53,
+        "kind": "computed"
+      },
+      {
+        "label": "Five time constants for the RC circuit, in seconds",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Capacitor voltage after five time constants, in volts",
+        "value": 3.97,
+        "kind": "computed"
+      },
+      {
+        "label": "Time constants to pass 99% of the final value",
+        "value": 5,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Share of the final current after five time constants, percent",
+        "value": 99,
+        "kind": "constant",
+        "source": 7
+      },
+      {
+        "label": "Contactor supply voltage, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Contactor coil inductance, in henrys",
+        "value": 1.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Contactor coil winding resistance, in ohms",
+        "value": 48,
+        "kind": "assumed"
+      },
+      {
+        "label": "Coil current before switch-on, in amps",
+        "value": 0,
+        "kind": "assumed"
+      },
+      {
+        "label": "Inductance voltage at the first instant, in volts",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil final current, in amps",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "RL time constant, in milliseconds",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil current after one time constant, in amps",
+        "value": 0.316,
+        "kind": "computed"
+      },
+      {
+        "label": "Five time constants for the coil, in milliseconds",
+        "value": 125,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil current after five time constants, in amps",
+        "value": 0.497,
+        "kind": "computed"
+      },
+      {
+        "label": "Switch off resistor, lowest, in ohms",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Switch off resistor, highest, in ohms",
+        "value": 10000,
+        "kind": "assumed"
+      },
+      {
+        "label": "Switch off resistor, opening setting, in ohms",
+        "value": 100,
+        "kind": "control"
+      },
+      {
+        "label": "Red line for the coil voltage, the supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Coil voltage at first instant with 100 Ω, in volts",
+        "value": 50,
+        "kind": "computed"
+      },
+      {
+        "label": "Contact voltage with 100 Ω, in volts",
+        "value": 74,
+        "kind": "computed"
+      },
+      {
+        "label": "Decay time constant with 100 Ω, in milliseconds",
+        "value": 8.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil voltage at first instant with 10 Ω, in volts",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Contact voltage with 10 Ω, in volts",
+        "value": 29,
+        "kind": "computed"
+      },
+      {
+        "label": "Decay time constant with 10 Ω, in milliseconds",
+        "value": 20.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil voltage at first instant with 1 kΩ, in volts",
+        "value": 500,
+        "kind": "computed"
+      },
+      {
+        "label": "Contact voltage with 1 kΩ, in volts",
+        "value": 524,
+        "kind": "computed"
+      },
+      {
+        "label": "Decay time constant with 1 kΩ, in milliseconds",
+        "value": 1.15,
+        "kind": "computed"
+      },
+      {
+        "label": "Coil voltage at first instant with 10 kΩ, in volts",
+        "value": 5000,
+        "kind": "computed"
+      },
+      {
+        "label": "Contact voltage with 10 kΩ, in volts",
+        "value": 5024,
+        "kind": "computed"
+      },
+      {
+        "label": "Decay time constant with 10 kΩ, in milliseconds",
+        "value": 0.119,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 1 coil inductance, in henrys",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Screen 1 series resistance, in ohms",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Screen 1 time constant, in seconds",
+        "value": 0.05,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 1 slip, L times R, in seconds",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 1 slip, R over L, in seconds",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 3 slip, 12 V across 3 kΩ, in milliamps",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Screens 7, 9 and 15 supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Screens 7, 9 and 15 series resistor, in kilohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Screens 7, 9 and 15 resistor beside the capacitor, in kilohms",
+        "value": 3,
+        "kind": "assumed"
+      },
+      {
+        "label": "Screens 7, 9 and 15 current at the end, in milliamps",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 7 final capacitor voltage, in volts",
+        "value": 18,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 7 slip, the 1 kΩ share, in volts",
+        "value": 6,
+        "kind": "computed"
+      },
+      {
+        "label": "Screens 9 and 15 capacitor, in microfarads",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Screen 9 resistance seen, in kilohms",
+        "value": 0.75,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 9 time constant, in milliseconds",
+        "value": 37.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 9 slip, 1 kΩ alone, in milliseconds",
+        "value": 50,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 9 slip, 3 kΩ alone, in milliseconds",
+        "value": 150,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 9 slip, 4 kΩ in series, in milliseconds",
+        "value": 200,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 11 slip, the gap left, in amps",
+        "value": 0.184,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 14 resistance seen, in ohms",
+        "value": 1048,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 14 slip, ignoring the winding, in milliseconds",
+        "value": 1.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 15 capacitor voltage after one τ, in volts",
+        "value": 11.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 15 answer worked with 63%, in volts",
+        "value": 11.3,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 15 slip, 63% of 24 V, in volts",
+        "value": 15.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Screen 15 slip, the gap left, in volts",
+        "value": 6.6,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: capacitor left after five τ, percent",
+        "value": 0.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: discharge current at the first instant, in milliamps",
+        "value": 1.33,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: discharge time constant, in seconds",
+        "value": 0.3,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: e⁻¹, the share left after one τ",
+        "value": 0.368,
+        "kind": "constant"
+      },
+      {
+        "label": "Practice: voltage after one discharge τ, in volts",
+        "value": 1.47,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: five discharge time constants, in seconds",
+        "value": 1.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Practice: voltage after five discharge τ, in volts",
+        "value": 0.027,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "When a switch moves in a circuit with one capacitor or one coil, every value glides from a starting value to a final value. In each time constant it covers about 63% of the gap that is left.[^3] So the whole job is three numbers: where it starts, where it ends, and τ. Differential equations gave you the curve. Here you find the three numbers on any circuit.\n\nThe start comes from what cannot jump. A capacitor's voltage is the same just after the switch as just before.[^8] A coil's current holds in the same way. Each follows from the part's rule. A capacitor's current is C times how fast its voltage changes, so a jump in its voltage would need an infinite current. A coil's voltage is L times how fast its current changes, so a jump in its current would need an infinite voltage. The other two are free. Capacitor current and coil voltage can both change instantly.[^9] So freeze the circuit at the switching instant, put in the held value, and solve the rest with Ohm's law and Kirchhoff. Take 12 V feeding 6 kΩ, then 3 kΩ and an uncharged 100 µF capacitor side by side. These are example values. The capacitor holds 0 V, so the full 12 V sits across the 6 kΩ, and 2 mA flows into the capacitor at once.\n\nThe end comes from a circuit that has stopped changing. No current then flows into a capacitor, and no voltage sits across a coil's inductance. So treat the capacitor as an open circuit and the inductance as a short.[^5] Here the 12 V divides across 6 kΩ and 3 kΩ, leaving 4 V on the capacitor. The time constant is R times C for a capacitor.[^1] For a coil it is L divided by R.[^2] The R is the Thevenin resistance seen by the part, from lesson 4.[^6] Turn the supply off, which shorts it, and look in from the capacitor's terminals. The 6 kΩ and 3 kΩ sit in parallel, 2 kΩ, so τ = 2 kΩ × 100 µF = 0.2 s. Seen from the capacitor, the circuit is 4 V behind 2 kΩ: the end and τ in one picture. The resistor in series alone, 6 kΩ, would give 0.6 s, three times too slow.\n\nThe coil's rule also sizes the kick when a coil is switched off. Take a 24 V contactor coil of 1.2 H and 48 Ω, carrying 0.5 A. Open its switch with a resistor across it. The 0.5 A carries on through the resistor, so the coil's first-instant voltage is 0.5 A times that resistance. 100 Ω gives 50 V, and 10 kΩ gives 5 kV. In lesson 1's model the charger-and-battery bus is all resistance, so it settles at once, but put a contactor coil on it and these three steps say how its current gets there. **Find the start from what cannot jump, the end with capacitors open and inductances shorted, and τ from the resistance the part sees.**"
+  },
+  "analogy": {
+    "text": "A coil's current behaves like a big motor's speed. Throw the motor on and its torque jumps at once, but its speed starts from standstill and climbs. Cut the supply and it coasts on. Speed carries straight across the switching instant, and torque does not. How long the run-up takes depends on its inertia against the drag on it, as τ depends on L against R.",
+    "breaks": "The match is close only for a drag that grows in step with speed. A real motor's torque changes with its speed, so its run-up is rarely a clean exponential. And a coil hands its energy back as current into whatever path it finds, which is why its voltage can soar when that path is a high resistance."
+  },
+  "practice": {
+    "text": "**Safety first:** give a coil's current somewhere to go before you open its circuit, such as a freewheel diode or a resistor across it. Treat a charged capacitor as live after switch-off. Its voltage holds until it is discharged through a resistance, and after five time constants it is still about 0.7% of where it started.\n\n**Any switched circuit with one capacitor or coil, step by step**\n- Draw the circuit just before the switch moves. Find the capacitor's voltage or the coil's current there. If it has been on a long time, treat the capacitor as open and the inductance as a short.\n- Carry that value across the switching instant. Solve the rest of the circuit at the first instant with it held.\n- Draw the circuit long after the switch. Treat the capacitor as open and the inductance as a short. Find the final value.\n- Turn every source off: short each voltage source and open each current source. Find the resistance seen from the part's terminals.\n- Work out τ = R × C, or τ = L ÷ R.\n- Write value = end + (start − end) × e^(−t ÷ τ).\n- Check: after one τ it has covered 63% of the way, and after five it is within 1% of the end.\n\n**Rule of thumb:** a capacitor holds its voltage and a coil holds its current. Everything else may jump.\n\n**Rule of thumb:** switch a coil off into a resistance R and its first-instant voltage is its current times R. A bigger resistor kicks harder but dies faster.\n\n**Worked example:** take the charged RC circuit, its capacitor at 4 V. Now the switch cuts off the 12 V supply and its 6 kΩ, leaving the capacitor across the 3 kΩ alone. These are example values. The start is 4 V, because the capacitor's voltage holds. At the first instant the 3 kΩ carries 4 ÷ 3 kΩ = 1.33 mA, now drawn from the capacitor. The end is 0 V, with nothing left to drive it. The capacitor sees only the 3 kΩ, so τ = 3 kΩ × 100 µF = 0.3 s. After 0.3 s it holds 4 × 0.368 = 1.47 V. After 1.5 s it holds 0.027 V.\n\n**Common mistakes**\n- Holding the wrong pair across the switch: a capacitor's current or a coil's voltage.\n- Treating the capacitor as open at the first instant. Open is the end, not the start.\n- Using the resistor in series with the part for τ, instead of the resistance it sees with the sources off.\n- Leaving the coil's own winding resistance out of τ.\n- Opening a coil's circuit with no path for its current."
+  },
+  "say": null,
+  "checks": [],
+  "sources": [
+    {
+      "n": 1,
+      "title": "ANALOG ELECTRONICS",
+      "url": "https://aatalar.bilkent.edu.tr/wp-content/uploads/2022/12/EE211Short.pdf",
+      "quote": "Write the time constant as τ = R eq C"
+    },
+    {
+      "n": 2,
+      "title": "Voltage and Current Calculations | RC and L/R Time Constants | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/voltage-current-calculations/",
+      "quote": "For a series L/R circuit , it is the total inductance in henrys divided by the total resistance in ohms."
+    },
+    {
+      "n": 3,
+      "title": "Voltage and Current Calculations | RC and L/R Time Constants | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/voltage-current-calculations/",
+      "quote": "the amount of time it takes for voltage or current values to change approximately 63 percent from their starting values to their final values in a transient situation."
+    },
+    {
+      "n": 5,
+      "title": "Voltage and Current Calculations | RC and L/R Time Constants | Electronics Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/voltage-current-calculations/",
+      "quote": "This can be determined by analyzing a capacitive circuit as though the capacitor was an open-circuit, and an inductive circuit as though the inductor was a short-circuit"
+    },
+    {
+      "n": 6,
+      "title": "Response of First Order RL and RC Circuits",
+      "url": "https://courses.egr.uh.edu/ECE/ECE2202/Trombetta%20Lecture%20Notes/Notes.SingleTimeConstantCircuits.pdf",
+      "quote": "That resistance should be interpreted as the equivalent Thevenin equivalent resistance seen by the capacitor."
+    },
+    {
+      "n": 7,
+      "title": "RL Circuits – Introductory Physics for the Health and Life Sciences II",
+      "url": "https://openbooks.lib.msu.edu/collegephysics2/chapter/rl-circuits-2",
+      "quote": "after about five time constants it is more than 99% of the final current"
+    },
+    {
+      "n": 8,
+      "title": "Circuit Transients",
+      "url": "https://my.ece.utah.edu/~ece2210/ECE22xx_Week05_F20.pdf",
+      "quote": "Capacitor voltage cannot change instantaneously, vC(0+) = vC(0-)."
+    },
+    {
+      "n": 9,
+      "title": "Circuit Transients",
+      "url": "https://my.ece.utah.edu/~ece2210/ECE22xx_Week05_F20.pdf",
+      "quote": "Do not mix these two concepts up. Capacitor current and inductor voltage can both change instantly with no problem at all."
+    }
+  ],
+  "confidence": "settled",
+  "contested": null
+}

@@ -1,0 +1,876 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T13:51:45.391Z",
+ "startedAt": "2026-12-06T13:51:45.391Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i3",
+  "title": "Nodal analysis: node voltages and conductance",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is this. As you drag a node's post up and down, each branch's arrow resizes to conductance times height difference. The node's badge clears from red only at the balancing height.",
+   "title": "Find the node voltage",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 14,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "Fifteen small screens share one live picture of posts. The circuit is drawn as posts standing on a floor. The floor is the reference node, at 0 V. Every other node is a post, and its height is its node voltage, read on a scale up the left side. Each branch is a line between the tops of two posts, or from a post's top down to the floor. Each branch carries a current arrow pointing down the slope, from the higher end to the lower. The arrow's length is its current. Each branch's resistance and conductance sit stacked in a small tag beside its middle, \"0.1 Ω\" above \"10 S\". Each arrow's reading sits just past its tip, on the side away from the other branches. So no two labels overlap at 340 px. A post fixed by a source is drawn solid with a small lock. It cannot be dragged. A free post has a round handle on top and a badge above it. A short dashed line joins the badge down to its post.\n\nScene 1 is lesson 1's DC bus. The return bar is the floor. The charger's + end is a post locked at 27 V. The battery's + end is a post locked at 25 V. Node A, the bus, is a free post between them. The charger's 0.1 Ω joins its post to node A, and so does the battery's 0.1 Ω. Each is 10 S. The 2.5 Ω load runs from node A down to the floor, and it is 0.4 S. The scale has a zigzag break. So 23 to 28 V fills most of the height, and the small gaps between the posts show clearly. Node A drags from 24 to 28 V in steps of 0.01 V and opens at 26 V.\n\nScene 2 is lesson 2's ladder. The bottom rail is the floor. The left source's + end is a post locked at 24 V. The right source's + end is a post locked at 12 V. Nodes 1 and 2, the tops of the two rungs, are free posts. A 1 Ω, 1 S, joins the 24 V post to node 1. Each 2 Ω rung, 0.5 S, runs from its node down to the floor. The top 2 Ω, 0.5 S, joins node 1 to node 2. The 4 Ω, 0.25 S, joins node 2 to the 12 V post. The scale runs from 0 to 26 V with no break. The free posts drag in steps of 0.01 V and open at 16 V and 10 V. Under the picture sits the grid, two rows with a V₁ column, a V₂ column and a right side.\n\nThe rule: each branch's current is its conductance times the height difference of its two ends. Conductance is 1 ÷ R, in siemens. It reads as amps for each volt. The badge on a free post adds the currents arriving and takes away those leaving. It shows the sum in amps to two decimals. It stays red while the sum is not zero, and turns to plain ink at 0.00 A. That balancing height is the node voltage. At 25.49 V node A's badge reads 0.00 A. Tap a branch and its working shows on its own line under the picture, such as \"Charger: 10 S × (27 − 26) V = 10.00 A\". A Solve button settles every free post at once at its balancing height. A counter in the corner reads windows against free nodes. It shows 2 windows and 1 free node for the bus, and 3 windows and 2 free nodes for the ladder. On a phone the counter's two figures sit on separate lines.\n\nScreen 1, show. The words: \"Nodal analysis gives each junction a voltage, not each window a ring. Choose one node as the floor and call it 0 V. Here it is the return bar. This floor is the reference node. Every other node stands as a post. Its height is its voltage above the floor. The charger fixes its post at 27 V. The battery fixes its post at 25 V. Only the bus post, node A, is free. One free post means one equation.\" Read: the same words. Still: scene 1 with node A at 26 V, the arrows showing and the badge hidden.\n\nScreen 2, do, choices. An insulated DC bus is drawn: two poles 220 V apart, each with a leak to earth. \"A 220 V insulated DC bus has a leak from each pole to earth. The + pole's leak is 100 kΩ and the − pole's is 25 kΩ. Earth is a node between them. Which pole does earth sit nearer?\" Choices: \"The − pole, through the lower resistance\" (right); \"The + pole, through the higher resistance\"; \"Halfway, whatever the resistances\". Why: \"The same leak current flows through both resistances in turn. The 25 kΩ needs a quarter of the voltage the 100 kΩ needs. So earth sits nearer the − pole.\" Read: the question. Still: false.\n\nScreen 3, show. The words: \"Each branch carries current down the slope, from the higher post to the lower. Nodal measures each branch by its conductance, G = 1 ÷ R, in siemens.[^1] The charger's 0.1 Ω is 10 S. It passes 10 A for every volt across it. The 2.5 Ω load is 0.4 S. So a branch's current is its conductance times the height difference. Drag node A's post, and every arrow resizes to match.\" Read: \"Each branch's current is its conductance times the height difference across it. With node A at 26 V, the charger sends 10 × 1 = 10 A into it. The battery takes 10 × 1 = 10 A. The load takes 0.4 × 26 = 10.4 A.\" Still: scene 1 with node A at 26 V, the arrows and readings showing, the badge hidden.\n\nScreen 4, do, a typed answer. Scene 1, with node A at 25.8 V and the charger's reading hidden. \"Node A's post is dragged to 25.8 V. What current flows in the charger's branch?\" Answer: 12 A. Slips: 0.12 A; 258 A Why: \"10 S × (27 − 25.8) V = 10 × 1.2 = 12 A. It flows down the slope, from the charger's post into node A.\" Read: the question. Still: node A at 25.8 V.\n\nScreen 5, show. The words: \"The badge on node A adds the currents in and takes away the currents out. At 26 V the charger sends in 10 A. The battery and the load take out 10 A and 10.4 A. So the badge reads −10.40 A, in red. More leaves than arrives, so the post is too high. Drag it down. The charger's arrow grows, and the other two shrink. At one height only, the badge reads 0.00 A and turns from red to ink. That height is the node voltage.\" Read: \"With node A at 26 V, the badge reads −10.40 A, in red. More current leaves than arrives, so the post is too high. As the post comes down, the charger's current grows and the other two shrink. The badge reads 0.00 A at one height only, the node voltage.\" Still: node A at 26 V, the badge reading −10.40 A in red.\n\nScreen 6, do, a typed answer. Scene 1, node A at a hidden trial height of 26 V, its badge −10.40 A in red. A right answer settles it at 25.49 V. \"Find the height where node A's badge reads 0.00 A. Call node A's voltage V. Write in equals out, then solve.\" Answer: 25.49 V. Slips: 26 V; 26.53 V Why: \"In equals out: 10 × (27 − V) + 10 × (25 − V) = 0.4 × V. So 520 = 20.4 × V, and V = 25.49 V. These are lesson 1's currents, from one equation instead of three.\" Read: the question. Still: false.\n\nScreen 7, show. The words: \"You wrote no loop equation. Each post has one height, so any walk round a loop of posts ends where it began. The voltage law holds by itself. The balance also gives a shortcut for one node. Multiply each source's voltage by its branch's conductance and add them. Then divide by the node's total conductance. (27 × 10 + 25 × 10) ÷ (10 + 10 + 0.4) = 25.49 V. This is called Millman's theorem.\" Read: the same words. Still: node A balanced at 25.49 V, badge 0.00 A, the shortcut written under the picture.\n\nScreen 8, do, a typed answer. A new bus is drawn as posts: locked posts at 26 V and 24 V, a free bus post, and a load down to the floor. \"Two DC supplies feed one bus. One is 26 V behind 0.2 Ω. The other is 24 V behind 0.5 Ω. The bus feeds a 4 Ω load. What is the bus voltage?\" Answer: 24.55 V. Slips: 25 V; 25.43 V Why: \"The conductances are 5 S, 2 S and 0.25 S. (26 × 5 + 24 × 2) ÷ (5 + 2 + 0.25) = 178 ÷ 7.25 = 24.55 V.\" Read: the question. Still: the bus post shown as ?, at a hidden trial height of 25.2 V, its badge −4.70 A in red. A right answer settles it at 24.55 V.\n\nScreen 9, show. The words: \"Lesson 2's ladder has three windows. Its sources lock the end posts at 24 V and 12 V. Only the rung tops, nodes 1 and 2, are free, so write one row for each. Node 1 touches 1 + 0.5 + 0.5 = 2 S, and shares 0.5 S with node 2. So its row is 2V₁ − 0.5V₂ = 24. The diagonal holds every conductance touching the node. Off it goes minus each conductance shared with the other free node. On the right goes each locked post's voltage times its conductance, here 24 × 1.\" Read: the same words. Still: scene 2, posts at 16 V and 10 V, row 1 filled in and row 2 blank.\n\nScreen 10, do, a typed answer. Scene 2, node 2's branches lit and its diagonal showing ?. \"Node 2 touches the second rung, the top 2 Ω from node 1 and the 4 Ω to the 12 V post. What goes on the diagonal of its row?\" Answer: 1.25 S. Slips: 1 S; 8 S Why: \"0.5 + 0.5 + 0.25 = 1.25 S. Off the diagonal goes −0.5, shared with node 1. On the right goes 0.25 × 12 = 3 A. So row 2 is −0.5V₁ + 1.25V₂ = 3.\" Read: the question. Still: node 2's diagonal shown as ?.\n\nScreen 11, show. The words: \"Solve the two rows and the posts settle at 14 V and 8 V. Every current follows. The first rung carries 14 × 0.5 = 7 A and the second 8 × 0.5 = 4 A. Those match the rings from lesson 2. The counter shows why nodal was quicker here. The ladder has three windows but only two free nodes. Count both before you start. The method with fewer equations is usually quicker.\" Read: the same words. Still: scene 2 solved, posts at 14 V and 8 V, both badges 0.00 A, the counter at 3 windows and 2 free nodes.\n\nScreen 12, do, choices, mixed. Scene 2 at 14 V and 8 V, with no badges. \"The ladder has three windows, yet nodal wrote no voltage-law equation for any of them. Why not?\" Choices: \"Each post has one height, so a walk round any window ends where it began\" (right); \"The sources fix the voltages, so the windows need no equation\"; \"Nodal skips the voltage law, so its answers are only close\". Why: \"Each node has one voltage, like a post with one height. Round a window, the rises and drops are differences of those heights. They add to zero by themselves. So only the current law needs writing.\" After a right answer the middle window lights up and the working reads: Round the middle window: (14 − 8) + (8 − 0) + (0 − 14) = 0 V. Read: the question. Still: false.\n\nScreen 13, do, a typed answer, mixed. Two posts, a switchboard and a pump, are joined by two cable runs side by side, 30 m and 50 m. \"A pump's supply runs over two lengths of the same cable in parallel, 30 m and 50 m. Both join the same two nodes. What percentage of the current does the 30 m run carry?\" Answer: 62.5 %. Slips: 50 %; 37.5 % Why: \"Both runs join the same two posts, so they see the same voltage. Each carries its conductance times that voltage. A cable's resistance grows in step with its length. So its conductance goes as 1 ÷ length. 1/30 against 1/50 is 5 to 3. So the 30 m run carries 5 ÷ 8 = 62.5 %. Unequal runs do not share equally.\" Read: the question. Still: false.\n\nScreen 14, do, choices, mixed. A bridge is drawn: a supply and five resistors, with 4 nodes and 3 windows. \"This bridge has a supply and five resistors. It has 4 nodes and 3 windows. The supply joins two of the nodes directly. Which method needs fewer equations?\" Choices: \"Nodal, with 2 equations against mesh's 3\" (right); \"Mesh, with 3 equations against nodal's 4\"; \"Neither, as both need 3\". Why: \"Take one end of the supply as the reference. Its other end is then fixed. Of 4 nodes, only 2 are free, so nodal needs 2 equations. Mesh needs one for each window, so 3.\" Read: the question. Still: false.\n\nScreen 15, do, a typed answer, mixed. The insulated bus from screen 2, drawn as posts with the − pole as the floor. \"Back to the 220 V insulated DC bus. Take the − pole as the reference, so the + pole is a post locked at 220 V. Earth is one free node. It is joined through 100 kΩ to the + pole and 25 kΩ to the − pole. How far above the − pole does earth sit?\" Earth stands at a hidden trial height of 120 V, its badge −3.80 mA in red. A right answer settles it at 44 V. Answer: 44 V. Slips: 176 V; 110 V Why: \"The conductances are 10 µS and 40 µS. (220 × 10 + 0 × 40) ÷ (10 + 40) = 44 V. So earth sits 44 V above the − pole and 176 V below the + pole. Any node can be the reference.\" Read: the question. Still: false.\n\nSome screens show an idea and the rest ask you to try it. The closing line points to Thevenin and Norton. Seen from two terminals, a whole network acts like one source behind one resistance.",
+   "ignores": "A post's height is a picture of voltage, not a place. The posts' spacing means nothing. A red badge is only a wrong trial height on paper. In the real circuit, the currents at a junction always balance. The sources are fixed voltages behind small resistances. The wires and the bottom rail have no resistance. The loads are fixed resistances. A real battery's voltage drifts with its charge. Many real loads change their current as the voltage changes. Every figure is an example value.",
+   "numbers": [
+    {
+     "label": "Number of screens",
+     "value": 15,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger voltage, in volts",
+     "value": 27,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery voltage, in volts",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger and battery internal resistance, in ohms",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load resistance on the bus, in ohms",
+     "value": 2.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger and battery branch conductance, in siemens",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Load conductance on the bus, in siemens",
+     "value": 0.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Node A drag range, lowest, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Node A drag range, highest, in volts",
+     "value": 28,
+     "kind": "assumed"
+    },
+    {
+     "label": "Post drag step, in volts",
+     "value": 0.01,
+     "kind": "assumed"
+    },
+    {
+     "label": "Node A opening height, in volts",
+     "value": 26,
+     "kind": "assumed"
+    },
+    {
+     "label": "Scale break, lower end of the stretched part, in volts",
+     "value": 23,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger current with node A at 26 V, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery current with node A at 26 V, in amps",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current with node A at 26 V, in amps",
+     "value": 10.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Badge with node A at 26 V, in amps",
+     "value": -10.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Node A voltage, balanced, in volts",
+     "value": 25.49,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger current, balanced, in amps",
+     "value": 15.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery charging current, balanced, in amps",
+     "value": 4.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current, balanced, in amps",
+     "value": 10.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger gap above the bus, balanced, in volts",
+     "value": 1.51,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery gap below the bus, balanced, in volts",
+     "value": 0.49,
+     "kind": "computed"
+    },
+    {
+     "label": "Sum of source voltage times conductance, in amps",
+     "value": 520,
+     "kind": "computed"
+    },
+    {
+     "label": "Total conductance at node A, in siemens",
+     "value": 20.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Node A test height, in volts",
+     "value": 25.8,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger current with node A at 25.8 V, in amps",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger gap at 25.8 V, in volts",
+     "value": 1.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, resistance used as conductance, in amps",
+     "value": 0.12,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, height used for difference, in amps",
+     "value": 258,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, halfway with no load, in volts",
+     "value": 26,
+     "kind": "computed"
+    },
+    {
+     "label": "Slip, load counted in, in volts",
+     "value": 26.53,
+     "kind": "computed"
+    },
+    {
+     "label": "Windows in the bus",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Free nodes in the bus",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Equations lesson 1 used for the bus",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-supply bus, first supply, in volts",
+     "value": 26,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-supply bus, first supply resistance, in ohms",
+     "value": 0.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-supply bus, second supply, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-supply bus, second supply resistance, in ohms",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-supply bus, load, in ohms",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-supply bus, first conductance, in siemens",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-supply bus, second conductance, in siemens",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-supply bus, load conductance, in siemens",
+     "value": 0.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-supply bus, numerator, in amps",
+     "value": 178,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-supply bus, total conductance, in siemens",
+     "value": 7.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-supply bus voltage, in volts",
+     "value": 24.55,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-supply slip, equal weights, in volts",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-supply slip, load left out, in volts",
+     "value": 25.43,
+     "kind": "computed"
+    },
+    {
+     "label": "Ladder left source, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ladder right source, in volts",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ladder left top resistor, in ohms",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ladder rungs and middle top resistor, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ladder right top resistor, in ohms",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ladder left top conductance, in siemens",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Ladder 2 Ω conductance, in siemens",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Ladder 4 Ω conductance, in siemens",
+     "value": 0.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Ladder scale top, in volts",
+     "value": 26,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ladder node 1 opening height, in volts",
+     "value": 16,
+     "kind": "assumed"
+    },
+    {
+     "label": "Ladder node 2 opening height, in volts",
+     "value": 10,
+     "kind": "assumed"
+    },
+    {
+     "label": "Node 1 diagonal, in siemens",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Node 2 diagonal, in siemens",
+     "value": 1.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared entry, in siemens",
+     "value": -0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Node 1 right side, in amps",
+     "value": 24,
+     "kind": "computed"
+    },
+    {
+     "label": "Node 2 right side, in amps",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Node 1 voltage, in volts",
+     "value": 14,
+     "kind": "computed"
+    },
+    {
+     "label": "Node 2 voltage, in volts",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "First rung current, in amps",
+     "value": 7,
+     "kind": "computed"
+    },
+    {
+     "label": "Second rung current, in amps",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Windows in the ladder",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Free nodes in the ladder",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Node 2 slip, 4 Ω left out, in siemens",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Node 2 slip, ohms added, in siemens",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Insulated bus voltage, in volts",
+     "value": 220,
+     "kind": "assumed"
+    },
+    {
+     "label": "Leak from the + pole, in kilohms",
+     "value": 100,
+     "kind": "assumed"
+    },
+    {
+     "label": "Leak from the − pole, in kilohms",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Leak conductance from the + pole, in microsiemens",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Leak conductance from the − pole, in microsiemens",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Earth above the − pole, in volts",
+     "value": 44,
+     "kind": "computed"
+    },
+    {
+     "label": "Earth below the + pole, in volts",
+     "value": 176,
+     "kind": "computed"
+    },
+    {
+     "label": "Earth slip, halfway, in volts",
+     "value": 110,
+     "kind": "computed"
+    },
+    {
+     "label": "Cable run lengths, in metres",
+     "value": 30,
+     "kind": "assumed"
+    },
+    {
+     "label": "Longer cable run, in metres",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Share of the 30 m run, in percent",
+     "value": 62.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Share of the 50 m run, in percent",
+     "value": 37.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Equal-share slip, in percent",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Bridge nodes",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bridge windows",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Bridge resistors",
+     "value": 5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Bridge free nodes",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example supply, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example first cable, in ohms",
+     "value": 0.25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example first cable, in siemens",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example load 1, in ohms",
+     "value": 2.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example load 1, in siemens",
+     "value": 0.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example second cable, in ohms",
+     "value": 0.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example second cable, in siemens",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example load 2, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Worked example load 2, in siemens",
+     "value": 0.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example node 1 diagonal, in siemens",
+     "value": 6.4,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example node 2 diagonal, in siemens",
+     "value": 2.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example node 1 right side, in amps",
+     "value": 96,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example determinant",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example node 1 voltage, in volts",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example node 2 voltage, in volts",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example first cable current, in amps",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example load currents and second cable, in amps",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example supply power, in watts",
+     "value": 384,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example first cable power, in watts",
+     "value": 64,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example second cable power, in watts",
+     "value": 32,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example load 1 power, in watts",
+     "value": 160,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example load 2 power, in watts",
+     "value": 128,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-supply bus trial height, in volts",
+     "value": 25.2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-supply badge at the trial height, in amps",
+     "value": -4.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Earth trial height, in volts",
+     "value": 120,
+     "kind": "assumed"
+    },
+    {
+     "label": "Earth badge at the trial height, in milliamps",
+     "value": -3.8,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "Nodal analysis gives each junction a voltage, measured above one junction you choose as 0 V. Then it writes one current equation at each junction. The currents in equal the currents out. Solving that set of current-law equations gives the unknown node voltages.[^2] Every branch current then follows from the voltages.\n\nPick one node as the floor and call it 0 V. It is the [[reference node]]. Every other node's voltage above it is its [[node voltage]]. Picture each node as a post whose height is its node voltage. A branch joins two posts, and current flows down the slope from the higher to the lower. Its current is the height difference divided by its resistance. Nodal turns that divide into a multiply. It uses [[conductance]], G = 1 ÷ R, measured in siemens, S.[^1] A 0.1 Ω has a conductance of 10 S, so it passes 10 A for every volt across it. So each branch's current is its conductance times the height difference across it. With the reference chosen, a network of n nodes leaves n − 1 unknown node voltages.[^3] A voltage source from a node to the reference fixes that node. That removes another unknown. The voltage law needs no equation of its own. Each post has one height, so a walk round any loop of posts comes back to where it started. Only the current law is left, one equation at each free node. A source joining two free nodes is the exception. It ties their two voltages together. That tie replaces one of their current equations. The source's own current is unknown in advance.[^4] So the two nodes' current equations are added into one, and that current cancels.\n\nTake the charger and battery on the DC bus again. The return bar is the reference. Each source is drawn as a fixed voltage behind its 0.1 Ω. The point between the charger and its 0.1 Ω is a node fixed at 27 V. The battery's point is fixed at 25 V. Only the bus, node A, is free, so one equation does it. The two 0.1 Ω resistances are 10 S each, and the 2.5 Ω load is 0.4 S. At node A, in equals out: 10 × (27 − V) + 10 × (25 − V) = 0.4 × V. So 520 = 20.4 × V, and V = 25.49 V. The currents follow. The charger gives 10 × 1.51 = 15.10 A. The battery takes 10 × 0.49 = 4.90 A on charge. The load takes 0.4 × 25.49 = 10.20 A. Lesson 1 needed three equations for the same answers. One node gives a shortcut. Multiply each source's voltage by its branch's conductance and add them. Then divide by the node's total conductance. This is called Millman's theorem.\n\nWith more free nodes, write one row for each. Count every branch's current as leaving the node. Each leaving current is a conductance times the node's own voltage minus the other end's. So the node's own voltage is multiplied by every conductance that touches it. Their total goes on the diagonal. A neighbouring free node's voltage is multiplied by minus the conductance shared with it. A post fixed by a source has a known voltage. So its voltage times the conductance joining it moves to the right side. A current source feeding the node is a known current too. It goes straight onto the right side. Each shared conductance appears in both nodes' rows. So the grid mirrors across its diagonal, like the mesh grid. Lesson 2's ladder has three windows but only two free nodes. Its rows are 2V₁ − 0.5V₂ = 24 and −0.5V₁ + 1.25V₂ = 3. They give 14 V and 8 V. So the rungs carry 14 × 0.5 = 7 A and 8 × 0.5 = 4 A, as the rings did. Count windows and free nodes before you start. The method with fewer equations is usually quicker.\n\n**Choose a reference node and give every other node a voltage. Write in equals out at each free node. Each branch carries its conductance times the voltage across it, with G = 1 ÷ R in siemens.[^1]**"
+  },
+  "analogy": {
+   "text": "Clip your meter's black lead to the return bar and leave it there. Touch the red probe on each junction in turn. Each reading is that junction's node voltage. The voltage across any part is the difference of the readings at its two ends. Multiply it by the part's conductance and you have its current. Nodal analysis does the same on paper, with the black lead parked on the reference node.",
+   "breaks": "With a meter, the circuit gives you the readings. On paper the free node voltages are unknown. You find them by making the currents balance at each node. A real meter also draws a tiny current of its own. A node voltage on paper draws none."
+  },
+  "practice": {
+   "text": "**Safety first:** this is paper work. Work out a DC system's voltages on paper first. Before you touch it, isolate it and prove it dead. Measure only with meters and leads rated for the system.\n\n- Choose the reference node. The easiest is usually the node where most branches and most sources' − ends meet.\n- Mark every post a voltage source fixes. Its voltage is known.\n- Name each free node's voltage: V₁, V₂ and so on.\n- Turn every resistance into a conductance, G = 1 ÷ R, in siemens.\n- For each free node, put the total conductance touching it on the diagonal.\n- Off the diagonal, put minus each conductance it shares with another free node. Put 0 where free nodes do not touch.\n- On the right, put each fixed post's voltage times the conductance joining it. Add any current source feeding the node. Take away any that draws current out of it.\n- Check the grid mirrors across its diagonal. Then solve it with your matrix tools.\n- Get each branch current as its conductance times the voltage across it.\n- Check that the power given equals the power taken.\n\n**Rule of thumb:** a node joined only through resistances sits between the highest and lowest posts it is joined to. An answer outside that range points to a slip, often in the signs.\n\n**Rule of thumb:** count windows and free nodes first. Use the method with fewer equations.\n\n**Worked example:** say a 24 V supply feeds a radial run with two loads. These are example values, with a far bigger drop than a real design would allow. Each cable value includes its outgoing and return conductors. So the return bar can be the reference. The first cable runs to node 1. It is 0.25 Ω, which is 4 S. A 2.5 Ω load, 0.4 S, sits at node 1. The second cable runs from node 1 to node 2. It is 0.5 Ω, which is 2 S. A 2 Ω load, 0.5 S, sits at node 2. Node 1 touches 4 + 0.4 + 2 = 6.4 S. Its right side is 4 × 24 = 96 A. Node 2 touches 2 + 0.5 = 2.5 S, with nothing fixed beside it. The grid is 6.4V₁ − 2V₂ = 96 and −2V₁ + 2.5V₂ = 0. Its determinant is 16 − 4 = 12. Solving gives V₁ = 20 V and V₂ = 16 V. The first cable carries 4 × (24 − 20) = 16 A. Load 1 takes 0.4 × 20 = 8 A. The second cable carries 2 × (20 − 16) = 8 A. Load 2 takes 0.5 × 16 = 8 A. Node 1 balances, with 16 A in and 8 + 8 A out. The supply gives 24 × 16 = 384 W. The cables take 64 W and 32 W, and the loads take 160 W and 128 W. Together that is 384 W.\n\n**Common mistakes**\n- Adding ohms on the diagonal. Turn each resistance into siemens first.\n- Mixing signs, with some currents counted leaving and others arriving. Count them all one way.\n- Leaving out a branch at a node, often the load down to the reference.\n- Writing an equation for a post a voltage source already fixes. Its voltage is known.\n- Thinking parallel branches carry the same current. They share the same voltage. The current splits by conductance.\n- Thinking the reference must be earth. Any node will do."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "Node Voltage Method | DC Network Analysis | Electronics Textbook",
+    "url": "http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method",
+    "quote": "Additionally, resistor values in ohms are replaced by equivalent conductances (G = 1/R) with units of siemens (S)."
+   },
+   {
+    "n": 2,
+    "title": "Node Voltage Method | DC Network Analysis | Electronics Textbook",
+    "url": "http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method",
+    "quote": "The node voltage method of DC network analysis solves for unknown voltages at circuit nodes in terms of a system of Kirchhoff’s current law (KCL) equations."
+   },
+   {
+    "n": 3,
+    "title": "Title",
+    "url": "https://d1b10bmlvqabco.cloudfront.net/attach/icgvkl3p4x5m0/gyor3wfgyon205/if0gzqqzwtg7/ee16_electronics.pdf",
+    "quote": "This reduces the number of unknowns to n − 1, where n is the number of nodes."
+   },
+   {
+    "n": 4,
+    "title": "Fundamentals of Electric Circuits, sixth edition - Celka",
+    "url": "https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf",
+    "quote": "There is no way of knowing the current through a voltage source in advance. However, KCL must be satisfied at a supernode like any other node."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: skill -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 54rem; }\n  .lead, .caption, .task, .why, .fb, .closing, .done { max-width: 36rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  .pz .k-stepper { gap: 0; }\n  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .nw { white-space: nowrap; }\n  .v { font-style: italic; }\n  /* The posts, and the grid beside them (under them on a phone). */\n  .duo { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }\n  .scol { flex: 1 1 19rem; width: 100%; max-width: 30rem; min-width: 0; }\n  .scol > .ctl { margin-top: 10px; }\n  .scene { display: block; width: 100%; }\n  .side { flex: 1 1 15rem; min-width: 0; max-width: 24rem; }\n  .side > * + * { margin-top: 12px; }\n  .work { margin-top: 6px; }\n  /* Each working line keeps room for two lines, so nothing under it moves as a post moves. */\n  .work p { margin: 4px 0 0; line-height: 1.5; min-height: 3em; font-variant-numeric: tabular-nums; }\n  .taphint { margin: 6px 0 0; }\n  .scene .grid { stroke: var(--k-line); stroke-width: 1; }\n  .scene .axis { stroke: var(--k-muted); stroke-width: 1.5; fill: none; }\n  .scene .floor { fill: var(--k-sunk); }\n  .scene .floorL { stroke: var(--k-ink); stroke-width: 2; }\n  .scene .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }\n  .scene .litw { stroke: var(--k-amber-line); stroke-width: 9; fill: none; opacity: .55; stroke-linecap: round; stroke-linejoin: round; }\n  .scene .postL { fill: var(--k-ink); }\n  .scene .lock { fill: var(--k-ink); }\n  .scene .shk { fill: none; stroke: var(--k-ink); stroke-width: 1.8; }\n  .scene .postF { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }\n  .scene .hdl { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }\n  /* A branch's current is the main thing: navy. */\n  .scene .arw { stroke: var(--k-accent2); stroke-width: 3.5; stroke-linecap: butt; }\n  .scene .ahd { fill: var(--k-accent2); }\n  .scene .pill { fill: var(--k-bg); stroke: var(--k-line); stroke-width: 1; }\n  .scene .tg { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tgb { font-weight: 700; }\n  .scene .rd { font: 700 13px var(--k-font); fill: var(--k-accent2); }\n  .scene .bdgR { fill: var(--k-bg); stroke-width: 1.5; }\n  .scene .bdgR.bad { stroke: var(--k-warn); }\n  .scene .bdgR.ok { stroke: var(--k-strong); }\n  .scene .bdgT { font: 700 13px var(--k-font); }\n  .scene .bdgT.bad { fill: var(--k-warn); }\n  .scene .bdgT.ok { fill: var(--k-ink); }\n  .scene .kl { font: 700 13px var(--k-font); fill: var(--k-accent); }\n  .scene .cnt { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .scene .cntBg { fill: var(--k-fill2); }\n  .scene .nm { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .scene .fr { fill: var(--k-accent2); }\n  .scene .vl { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .scene .fl { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tl13 { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .scene .res { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .src { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .pm { font: 700 14px var(--k-font); fill: var(--k-ink); }\n  .scene .dot { fill: var(--k-ink); }\n  .scene .bar1 { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }\n  .scene .bar2 { fill: var(--k-fill3); stroke: var(--k-accent2); stroke-width: 1.5; }\n  .scene .qq { font-weight: 800; fill: var(--k-accent2); }\n  .scene #art * { pointer-events: none; }\n  .scene .tap { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: pointer; touch-action: manipulation; }\n  .scene .tap:focus { outline: none; }\n  .scene .tap:focus-visible { stroke: var(--k-accent); stroke-width: 2; }\n  .scene .grab { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: grab; }\n  /* The grid: one row per free node, one column per node voltage, then the right side. */\n  .mx { border-collapse: separate; border-spacing: 3px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }\n  .mx th, .mx td { padding: 6px 4px; text-align: center; border-radius: 6px; }\n  .mx thead th { font-size: 1rem; font-weight: 700; color: var(--k-accent2); }\n  .mx thead th.rs { font: 700 .75rem var(--k-font); letter-spacing: .04em; text-transform: uppercase; color: var(--k-accent); min-width: 4.2rem; }\n  .mx tbody th { font-size: .9rem; font-weight: 700; color: var(--k-accent); white-space: nowrap; }\n  .mx tr.lit th { color: var(--k-ink); }\n  .mx td { min-width: 2.8rem; }\n  .mx td.dg { background: var(--k-fill1); }\n  .mx td.eq { min-width: .8rem; color: var(--k-muted); }\n  .mx td.rhs { min-width: 3rem; font-weight: 700; }\n  .mx td.q { color: var(--k-accent2); font-weight: 800; }\n  .mx td.empty { color: var(--k-muted); }\n  .ctl > * + * { margin-top: 12px; }\n  /* The buttons keep to the text's width, so a wide screen stays balanced. */\n  .acts, .nav, .replay, .picks, .answers { max-width: 36rem; }\n  .scene .ldr { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 2 3; fill: none; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  /* Answer choices sit one under another, each label whole. */\n  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }\n  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .picks .k-btn[aria-pressed=\"true\"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }\n  .picks .k-btn[aria-pressed=\"true\"]::before { content: \"\\2713\"; margin-right: .45em; font-weight: 800; }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }\n  .fb.right { color: var(--k-good); }\n  .why, .done, .closing { line-height: 1.6; }\n  .closing { font-weight: 600; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<p class=\"lead\">Each circuit is drawn as posts standing on a floor. Every circuit and value is an example.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <div class=\"duo\">\n      <div class=\"scol\">\n        <svg class=\"scene\" id=\"scene\" viewBox=\"0 10 340 298\" width=\"100%\" role=\"img\" aria-label=\"\"><g id=\"art\"></g><g id=\"ui\"></g></svg>\n        <div class=\"work\" id=\"work\"></div>\n        <p class=\"small muted taphint\" id=\"taphint\">Tap any branch for its working.</p>\n        <div class=\"ctl\" id=\"ctl\"><div id=\"c-va\"></div><div id=\"c-v1\"></div><div id=\"c-v2\"></div><div class=\"row\" id=\"solve\"></div></div>\n      </div>\n      <div class=\"side\" id=\"side\">\n        <div>\n          <p class=\"k-label\">The grid, one row per free node</p>\n          <table class=\"mx\" id=\"mx\"></table>\n        </div>\n      </div>\n    </div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <div class=\"row picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n    <p class=\"closing\" id=\"closing\" hidden></p>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">Every number comes from one rule: each branch's current is its conductance times the height difference.</p>\n\n<script>\n  // ---------- helpers ----------\n  const el = (id) => document.getElementById(id);\n  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : tol);\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const FADE = 0.35;\n  // Sources the checks restate (the lesson's own).\n  const SRC_NODE = 'http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method';\n  const SRC_N1 = 'https://d1b10bmlvqabco.cloudfront.net/attach/icgvkl3p4x5m0/gyor3wfgyon205/if0gzqqzwtg7/ee16_electronics.pdf';\n\n  // ---------- the rule and the picture's geometry (pure) ----------\n  const MINUS = '−', NB = ' ';\n  // A number as the lesson writes it: at most two places, no trailing zeros, a true minus sign.\n  const nm = (v) => { const t = (Math.round(v * 100) / 100).toFixed(2).replace(/\\.?0+$/, ''); return t === '-0' ? '0' : t.replace('-', MINUS); };\n  // Two places always (\"10.00\"), a true minus sign, never \"−0.00\".\n  const f2 = (v) => { const r = Math.round(v * 100) / 100; return (Math.abs(r) < 0.005 ? 0 : r).toFixed(2).replace('-', MINUS); };\n  // Scales: volts -> height in the drawing. The bus scale is broken: 23 to 28 V fills most of it.\n  const FLOOR = 252;\n  const SCALES = {\n    brk: { y: (v) => (v >= 23 ? 226 - (v - 23) * 32 : FLOOR - (Math.max(0, v) / 23) * 16), v: (y) => 23 + (226 - y) / 32,\n      ticks: [23, 24, 25, 26, 27, 28], top: 28, brk: [228, 236] },\n    lin: { y: (v) => FLOOR - v * 7, v: (y) => (FLOOR - y) / 7, ticks: [5, 10, 15, 20, 25], top: 26 },\n    ins: { y: (v) => FLOOR - v * (150 / 220), v: (y) => (FLOOR - y) * (220 / 150), ticks: [50, 100, 150, 200], top: 220 },\n  };\n  // Circuits: posts (locked by a source, or free) and branches between posts or down to the floor ('F').\n  // fl: a branch down to the floor hangs just left (−1) or right (+1) of its post; tt: where its tag sits.\n  const BUS = { scale: 'brk', k: 1.6, windows: 2, floor: 'Return bar, 0 V', posts: [\n    { id: 'C', name: 'Charger', x: 48, v: 27 },\n    { id: 'A', name: 'Node A', x: 164, ctl: 'va' },\n    { id: 'B', name: 'Battery', x: 300, v: 25 }],\n  br: [\n    { id: 'ch', name: 'Charger', a: 'C', b: 'A', R: 0.1 },\n    { id: 'bt', name: 'Battery', a: 'A', b: 'B', R: 0.1, tt: 0.5 },\n    { id: 'ld', name: 'Load', a: 'A', b: 'F', fl: 1, R: 2.5 }] };\n  const TWO = { scale: 'brk', k: 1.6, windows: 2, floor: 'Return bar, 0 V', millMid: true, posts: [\n    { id: 'S1', name: 'Supply 1', x: 64, v: 26 },\n    { id: 'A', name: 'Bus', x: 184, ctl: 'bus' },\n    { id: 'S2', name: 'Supply 2', x: 306, v: 24 }],\n  br: [\n    { id: 's1', name: 'Supply 1', a: 'S1', b: 'A', R: 0.2 },\n    { id: 's2', name: 'Supply 2', a: 'A', b: 'S2', R: 0.5 },\n    { id: 'ld', name: 'Load', a: 'A', b: 'F', fl: -1, R: 4 }] };\n  const LAD = { scale: 'lin', k: 1.4, windows: 3, floor: 'Bottom rail, 0 V', posts: [\n    { id: 'L', name: 'Left source', x: 40, v: 24 },\n    { id: 'N1', name: 'Node 1', x: 120, ctl: 'v1' },\n    { id: 'N2', name: 'Node 2', x: 190, ctl: 'v2' },\n    { id: 'R', name: 'Right source', x: 318, v: 12 }],\n  br: [\n    { id: 'g1', name: 'The 1 Ω', a: 'L', b: 'N1', R: 1 },\n    { id: 'r1', name: 'Rung 1', a: 'N1', b: 'F', fl: -1, R: 2 },\n    { id: 'g2', name: 'Top 2 Ω', a: 'N1', b: 'N2', R: 2 },\n    { id: 'g3', name: 'The 4 Ω', a: 'N2', b: 'R', R: 4 },\n    { id: 'r2', name: 'Rung 2', a: 'N2', b: 'F', fl: 1, R: 2 }] };\n  // The insulated bus: the − pole is the floor; values in kΩ, so currents come out in mA, conductances in µS.\n  const INS = { scale: 'ins', k: 14, windows: 1, floor: MINUS + ' pole, 0 V', unitR: 'kΩ', unitG: 'µS', unitI: 'mA', gMul: 1000, noRead: true, zeroTerm: true, by: 90, posts: [\n    { id: 'P', name: '+ pole', x: 96, v: 220 },\n    { id: 'E', name: 'Earth', x: 214, ctl: 'earth' }],\n  br: [\n    { id: 'hi', name: '100 kΩ leak', a: 'P', b: 'E', R: 100 },\n    { id: 'lo', name: '25 kΩ leak', a: 'E', b: 'F', fl: 1, R: 25 }] };\n  const SC = { bus: BUS, two: TWO, lad: LAD, ins: INS };\n  // The bridge: a supply and five resistors, so 6 branches on 4 nodes; the supply fixes one node.\n  const BRIDGE = { nodes: 4, branches: 6, fixed: 1 };\n  const post = (C, id) => C.posts.filter((p) => p.id === id)[0];\n  const free = (C) => C.posts.filter((p) => p.ctl);\n  const G = (b) => 1 / b.R;\n  // Node voltages: locked posts at their source's voltage, free posts at the heights given.\n  function volts(C, h) { const V = { F: 0 }; C.posts.forEach((p) => { V[p.id] = p.ctl ? h[p.ctl] : p.v; }); return V; }\n  // Each branch's current, from its a end to its b end: conductance times the height difference.\n  const cur = (b, V) => G(b) * (V[b.a] - V[b.b]);\n  // A free node's badge: the currents arriving minus the currents leaving.\n  function badge(C, V, id) {\n    let s = 0;\n    C.br.forEach((b) => { if (b.a === id) s -= cur(b, V); if (b.b === id) s += cur(b, V); });\n    return s;\n  }\n  // The grid: one row per free node. Its total conductance on the diagonal, minus each conductance\n  // shared with another free node off it, each locked post's voltage times its conductance on the right.\n  function grid(C) {\n    const fr = free(C).map((p) => p.id), M = fr.map(() => fr.map(() => 0)), E = fr.map(() => 0);\n    C.br.forEach((b) => {\n      const g = G(b), ia = fr.indexOf(b.a), ib = fr.indexOf(b.b);\n      [[ia, b.b, ib], [ib, b.a, ia]].forEach((q) => {\n        const i = q[0], other = q[1], j = q[2];\n        if (i < 0) return;\n        M[i][i] += g;\n        if (j >= 0) M[i][j] -= g; else if (other !== 'F') E[i] += g * post(C, other).v;\n      });\n    });\n    return { fr, M, E };\n  }\n  function solve(C) {\n    const g = grid(C), M = g.M, E = g.E, out = {};\n    if (M.length === 1) out[free(C)[0].ctl] = E[0] / M[0][0];\n    else {\n      const D = M[0][0] * M[1][1] - M[0][1] * M[1][0];\n      out[free(C)[0].ctl] = (E[0] * M[1][1] - M[0][1] * E[1]) / D;\n      out[free(C)[1].ctl] = (M[0][0] * E[1] - E[0] * M[1][0]) / D;\n    }\n    return out;\n  }\n  // Text widths in drawing units (13 px labels), a little generous.\n  const twid = (s, px) => { let w = 0; for (const ch of String(s)) w += /[ .,:]/.test(ch) ? 0.3 : /[−×÷+=()]/.test(ch) ? 0.62 : /[mMWµΩ]/.test(ch) ? 0.82 : 0.6; return w * (px || 13); };\n  const unitG = (C) => C.unitG || 'S', unitR = (C) => C.unitR || 'Ω', unitI = (C) => C.unitI || 'A';\n  const gText = (C, b) => nm(G(b) * (C.gMul || 1)) + NB + unitG(C);\n  const rText = (C, b) => nm(b.R) + NB + unitR(C);\n  // Where everything sits for these heights: posts, branch ends, arrows, tags and readings. Each label\n  // takes the first place on its list that is clear of the posts, the lines and the labels already\n  // placed: a tag beside its branch, a reading just past its arrow's tip.\n  const ovl = (a, b, pad) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > -pad && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > -pad;\n  const rectOf = (c) => ({ x0: c.cx - c.w / 2, x1: c.cx + c.w / 2, y0: c.cy - c.h / 2, y1: c.cy + c.h / 2 });\n  function segIn(p, q, r) {\n    for (let k = 0; k <= 24; k++) { const t = k / 24, x = p.x + (q.x - p.x) * t, y = p.y + (q.y - p.y) * t; if (x > r.x0 - 2 && x < r.x1 + 2 && y > r.y0 - 2 && y < r.y1 + 2) return true; }\n    return false;\n  }\n  function layout(C, h, opt) {\n    opt = opt || {};\n    const S = SCALES[C.scale], V = volts(C, h), P = {};\n    C.posts.forEach((p) => { P[p.id] = { x: p.x, y: S.y(V[p.id]) }; });\n    const brs = C.br.map((b) => {\n      const top = P[b.a], fl = b.b === 'F' ? b.fl : 0;\n      const A = fl ? { x: top.x + 13 * fl, y: top.y } : top, B = fl ? { x: A.x, y: FLOOR } : P[b.b];\n      const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy), u = len > 0.5 ? { x: dx / len, y: dy / len } : { x: 0, y: 1 };\n      const I = cur(b, V), dir = I >= 0 ? 1 : -1;\n      const L = Math.min(C.k * Math.abs(I), (fl ? 0.4 : 0.44) * len), ta = fl ? 0.6 : 0.5;\n      const mid = { x: A.x + dx * ta, y: A.y + dy * ta };\n      const tail = { x: mid.x - u.x * dir * L / 2, y: mid.y - u.y * dir * L / 2 }, tip = { x: mid.x + u.x * dir * L / 2, y: mid.y + u.y * dir * L / 2 };\n      return { b, top, A, B, fl, len, u, I, L, ta, tail, tip, dir, show: Math.abs(I) >= 0.005 };\n    });\n    // What labels must keep clear of: posts, handles, locks, badges, the counter and the lines.\n    const solid = [];\n    C.posts.forEach((p) => {\n      const y = P[p.id].y;\n      solid.push({ x0: p.x - 7, x1: p.x + 7, y0: y - (p.ctl ? 11 : 24), y1: FLOOR });\n      if (p.ctl) solid.push({ x0: p.x - 11, x1: p.x + 11, y0: y - 11, y1: y + 11 });\n    });\n    (opt.keep || []).forEach((r) => solid.push(r));\n    solid.push({ x0: -50, x1: 32, y0: -50, y1: FLOOR + 50 }, { x0: 337, x1: 400, y0: -50, y1: 400 }, { x0: -50, x1: 400, y0: FLOOR - 2, y1: 400 }, { x0: -50, x1: 400, y0: -50, y1: (opt.ceil || 12) });\n    const placed = [];\n    const clash = (r, own, key) => {\n      let n = 0;\n      solid.forEach((s) => { if (ovl(r, s, 1)) n += 3; });\n      placed.forEach((s) => { if (ovl(r, s, 2)) n += 4; });\n      brs.forEach((x) => { if (x !== own && (segIn(x.A, x.B, r) || (x.fl && segIn(x.top, x.A, r)))) n += 2; });\n      // a tag may come closer to its own arrow than a reading, leaving the reading room at the tip\n      const pd = key === 'tag' ? 3 : 6;\n      if (own && own.show) { const ar = { x0: Math.min(own.tail.x, own.tip.x) - pd, x1: Math.max(own.tail.x, own.tip.x) + pd, y0: Math.min(own.tail.y, own.tip.y) - pd, y1: Math.max(own.tail.y, own.tip.y) + pd }; if (ovl(r, ar, 0)) n += 2; }\n      return n;\n    };\n    // While something moves on its own, each label keeps the place it will end in (opt.fixed), so\n    // nothing jumps; it slides with its branch.\n    const choose = (cands, own, key) => {\n      const fx = opt.fixed && opt.fixed[own.b.id] && opt.fixed[own.b.id][key];\n      let best = null, bc = Infinity, bk = 0;\n      if (fx != null && cands[fx]) { best = cands[fx]; bk = fx; }\n      else {\n        for (let k = 0; k < cands.length; k++) { const n = clash(rectOf(cands[k]), own, key) + k * 0.01; if (n < bc) { bc = n; best = cands[k]; bk = k; } if (n < 1) break; }\n      }\n      placed.push(rectOf(best));\n      return Object.assign({}, best, { k: bk });\n    };\n    // A label of size w × h beside the branch at t, on side s (+1 below or outward, −1 above or inward).\n    const beside = (x, t, s, w, hh, gap) => {\n      const p = { x: x.A.x + (x.B.x - x.A.x) * t, y: x.A.y + (x.B.y - x.A.y) * t };\n      let n = { x: -x.u.y, y: x.u.x };\n      if (x.fl) n = { x: x.fl, y: 0 }; else if (n.y < 0) n = { x: -n.x, y: -n.y };\n      const o = Math.abs(n.x) * w / 2 + Math.abs(n.y) * hh / 2 + gap;\n      return { cx: p.x + s * n.x * o, cy: p.y + s * n.y * o, w, h: hh };\n    };\n    const TT = [0.5, 0.42, 0.58, 0.34, 0.66, 0.62, 0.7, 0.74, 0.3, 0.26, 0.78];\n    // Branches down to the floor have the least room, so their labels go first, the reading before\n    // the tag so it stays just past its own tip; then each other reading; then the tags, which slide.\n    const tagOf = (x) => {\n      const tw = Math.max(twid(rText(C, x.b)), twid(gText(C, x.b))) + 8;\n      const sides = x.fl ? [1] : [1, -1], ts = x.fl ? [0.3, 0.2, 0.42, 0.55, 0.7, 0.85, 0.1] : TT, c = [];\n      sides.forEach((s) => ts.forEach((t) => c.push(Object.assign(beside(x, t, s, tw, 34, 4), { s, t }))));\n      x.tag = choose(c, x, 'tag');\n    };\n    const readOf = (x) => {\n      const rtext = f2(Math.abs(x.I)) + NB + unitI(C), rw = twid(rtext) + 8, c = [];\n      if (opt.noRead) { x.read = null; return; }\n      const t0 = x.ta + x.dir * (x.L / 2 + 10) / Math.max(1, x.len), ts = [0, 0.08, 0.16, -0.08, 0.24, -0.16, 0.32].map((d) => Math.max(0.12, Math.min(x.fl ? 0.96 : 0.88, t0 + x.dir * d)));\n      const sides = x.fl ? [1] : [-1, 1];\n      sides.forEach((s) => ts.forEach((t) => c.push(Object.assign(beside(x, t, s, rw, 20, 4), { s, t }))));\n      // A short branch down to the floor: the reading beside its tag, further out.\n      if (x.fl && x.tag) ts.forEach((t) => c.push(Object.assign(beside(x, t, 1, rw, 20, x.tag.w + 8), { s: 1, t })));\n      // Last of all, riding on the branch itself just past the tip (a label on a wire).\n      const tin = x.ta + x.dir * (x.L / 2 + 4 + (x.fl ? 10 : rw / 2 * Math.abs(x.u.x) + 10 * Math.abs(x.u.y))) / Math.max(1, x.len);\n      [0, 0.06, 0.12].forEach((d) => { const t = Math.max(0.08, Math.min(0.92, tin + x.dir * d)); c.push(Object.assign(beside(x, t, 0, rw, 20, 0), { s: 0, t })); });\n      x.read = Object.assign(choose(c, x, 'read'), { text: rtext });\n    };\n    const flo = brs.filter((x) => x.fl), lin = brs.filter((x) => !x.fl);\n    flo.forEach(tagOf); flo.forEach(readOf);\n    lin.forEach(readOf); lin.forEach(tagOf);\n    return { S, V, P, brs, fixed: brs.reduce((o, x) => { o[x.b.id] = { tag: x.tag.k, read: x.read ? x.read.k : null }; return o; }, {}) };\n  }\n  // What labels keep clear of on every post screen: the badges, the counter, \"in − out\" and the axis title.\n  const BYOF = (C) => C.by || (C.scale === 'brk' ? 30 : 34);\n  function keepOf(C) {\n    const BY = BYOF(C), fr = free(C);\n    return fr.map((p) => ({ x0: p.x - 36, x1: p.x + 36, y0: BY - 12, y1: BY + 12 })).concat([{ x0: 236, x1: 340, y0: 8, y1: 48 },\n      { x0: fr[0].x - 100, x1: fr[0].x - 36, y0: BY - 10, y1: BY + 8 }, { x0: 0, x1: 40, y0: 38, y1: 62 }]);\n  }\n  const optOf = (C) => ({ keep: keepOf(C), noRead: !!C.noRead });\n  // A branch's working, written from the higher end to the lower: \"Charger: 10 S × (27 − 26) V = 10.00 A\".\n  function brLine(C, b, V) {\n    const hi = Math.max(V[b.a], V[b.b]), lo = Math.min(V[b.a], V[b.b]);\n    return b.name + ': ' + gText(C, b) + ' × (' + nm(hi) + ' − ' + nm(lo) + ')' + NB + 'V = ' + f2(Math.abs(cur(b, V))) + NB + unitI(C);\n  }\n  // The shortcut for one free node: each locked neighbour's voltage times its conductance, over the total.\n  function millLine(C) {\n    const p = free(C)[0], gm = (b) => G(b) * (C.gMul || 1), num = [], den = [];\n    let N = 0, D = 0;\n    C.br.forEach((b) => {\n      if (b.a !== p.id && b.b !== p.id) return;\n      const o = b.a === p.id ? b.b : b.a, gv = gm(b), v = o === 'F' ? 0 : post(C, o).v;\n      den.push(nm(gv)); D += gv; N += v * gv;\n      if (o !== 'F' || C.zeroTerm) num.push(nm(v) + ' × ' + nm(gv));\n    });\n    return '(' + num.join(' + ') + ') ÷ (' + den.join(' + ') + ')' + (C.millMid ? ' = ' + nm(N) + ' ÷ ' + nm(D) : '') + ' = ' + nm(N / D) + NB + 'V';\n  }\n  // In equals out at one node, with the figures.\n  function balLine(C, V, id) {\n    const ins = [], outs = [], u = NB + unitI(C), sum = (a) => a.reduce((s, x) => s + x, 0);\n    C.br.forEach((b) => {\n      if (b.a !== id && b.b !== id) return;\n      const I = cur(b, V), into = (b.b === id && I > 0) || (b.a === id && I < 0);\n      (into ? ins : outs).push(Math.abs(I));\n    });\n    const side = (a) => a.map(f2).join(' + ') + (a.length > 1 ? ' = ' + f2(sum(a)) : '') + u;\n    return 'In: ' + side(ins) + '. Out: ' + side(outs) + '.';\n  }\n  // A walk round the ladder's middle window: node 1 to node 2, down rung 2, back up rung 1.\n  const loopLine = (V) => 'Round the middle window: (' + nm(V.N1) + ' − ' + nm(V.N2) + ') + (' + nm(V.N2) + ' − 0) + (0 − ' + nm(V.N1) + ') = ' + nm(V.N1 - V.N2 + V.N2 - V.N1) + NB + 'V';\n  const TWO_V = solve(TWO).bus, INS_V = solve(INS).earth;\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  // pic: which picture; h: fixed heights; drag: the free posts follow the sliders, opening at `open`;\n  // tl: when each part arrives in a demonstration; mot: posts moving on their own [t0, dur, from, to];\n  // hide: shown as ? until the puzzle is answered, then arriving at `after`; work: the lines under the picture;\n  // trial: where a puzzle's free post stands until it is answered, then it settles at `h`.\n  const STEPS = [\n    { show: true, name: 'Posts on a floor', pic: 'bus', h: { va: 26 }, gOff: true, noReads: true, dur: 3.6,\n      tl: { posts: [0.4, 1.0, 1.6], lines: 2.2, arrows: 2.8, cnt: 3.0 },\n      text: 'Nodal analysis gives each junction a voltage, not each window a ring. Choose one node as the floor and call it 0 V. Here it is the return bar. This floor is the *reference node*. Every other node stands as a post. Its height is its voltage above the floor. The charger fixes its post at 27 V. The battery fixes its post at 25 V. Only the bus post, node A, is free. One free post means one equation.',\n      read: 'Nodal analysis gives each junction a voltage, not each window a ring. One node becomes the floor, at 0 V. Here it is the return bar. This floor is the *reference node*. Every other node stands as a post. Its height is its voltage above the floor. The charger fixes its post at 27 V. The battery fixes its post at 25 V. Only the bus post, node A, is free. One free post means one equation.' },\n    { kind: 'pick', name: 'Which pole?', pic: 'leak', still: false, after: { bar: 0.2, shares: 0.7 }, rdur: 1.3,\n      task: 'A 220 V insulated DC bus has a leak from each pole to earth. The + pole\\'s leak is 100 kΩ and the − pole\\'s is 25 kΩ. Earth is a node between them. Which pole does earth sit nearer?',\n      opts: ['The + pole, through the higher resistance', 'The − pole, through the lower resistance', 'Halfway, whatever the resistances'],\n      want: 'The − pole, through the lower resistance',\n      hint: 'A lower resistance needs less voltage for the same current. Earth sits nearer that pole.',\n      hints: { 'The + pole, through the higher resistance': 'A lower resistance needs less voltage for the same current. Earth sits nearer that pole.',\n        'Halfway, whatever the resistances': 'Halfway only when both leaks are equal.' },\n      why: 'The same leak current flows through both resistances in turn. The 25 kΩ needs a quarter of the voltage the 100 kΩ needs. So earth sits nearer the − pole.' },\n    { show: true, name: 'Conductance', pic: 'bus', drag: true, taps: true, open: { va: 26 }, sel: 'ch', dur: 3.8,\n      tl: { gtag: 0.5, reads: 1.2, work: 1.2 }, mot: [[2.0, 0.8, { va: 26 }, { va: 25.7 }], [2.9, 0.8, { va: 25.7 }, { va: 26 }]], work: [['sel', 'work']],\n      text: 'Each branch carries current down the slope, from the higher post to the lower. Nodal measures each branch by its *conductance*, `G = 1 ÷ R`, in siemens.[^1] The charger\\'s 0.1 Ω is 10 S. It passes 10 A for every volt across it. The 2.5 Ω load is 0.4 S. So a branch\\'s current is its conductance times the height difference. Drag node A\\'s post, and every arrow resizes to match.',\n      read: 'Each branch\\'s current is its conductance times the height difference across it. With node A at 26 V, the charger sends 10 × 1 = 10 A into it. The battery takes 10 × 1 = 10 A. The load takes 0.4 × 26 = 10.4 A.' },\n    { kind: 'typed', name: 'Charger current', pic: 'bus', h: { va: 25.8 }, hide: ['read:ch'], after: { 'read:ch': 0.2, work: 0.6 }, work: [['ch', 'work']], workSolved: true, rdur: 1.2,\n      ans: 'chg', unit: 'A', decimals: 0, answer: 12, want: '12 A',\n      slips: [{ value: 0.12, hint: '0.1 Ω is the resistance. Its conductance is 1 ÷ 0.1 = 10 S.' },\n        { value: 258, hint: 'Use the height difference across the branch, 27 − 25.8 V.' }],\n      task: 'Node A\\'s post is dragged to 25.8 V. What current flows in the charger\\'s branch?',\n      hint: 'Multiply the conductance by the height difference across the branch.',\n      why: '10 S × (27 − 25.8) V = 10 × 1.2 = 12 A. It flows down the slope, from the charger\\'s post into node A.' },\n    { show: true, name: 'The badge', pic: 'bus', drag: true, taps: true, badge: true, open: { va: 26 }, sel: 'ch', dur: 3.8,\n      tl: { badge: 0.5 }, mot: [[1.4, 1.0, { va: 26 }, { va: 25.75 }], [2.6, 1.0, { va: 25.75 }, { va: 26 }]], work: [['sel', 'none']],\n      text: 'The badge on node A adds the currents in and takes away the currents out. At 26 V the charger sends in 10 A. The battery and the load take out 10 A and 10.4 A. So the badge reads −10.40 A, in red. More leaves than arrives, so the post is too high. Drag it down. The charger\\'s arrow grows, and the other two shrink. At one height only, the badge reads 0.00 A and turns from red to ink. That height is the *node voltage*.',\n      read: 'With node A at 26 V, the badge reads −10.40 A, in red. More current leaves than arrives, so the post is too high. As the post comes down, the charger\\'s current grows and the other two shrink. The badge reads 0.00 A at one height only, the node voltage.' },\n    { kind: 'typed', name: 'Balance', pic: 'bus', h: { va: 25.49 }, trial: { va: 26 }, badge: true, still: false, hide: ['ticks', 'volt', 'reads'],\n      after: { ticks: 0.1, volt: 0.5, reads: 0.9, work: 1.3 }, work: [['bal', 'work']], workSolved: true, rdur: 1.9,\n      ans: 'bal', unit: 'V', decimals: 2, answer: 25.49, want: '25.49 V',\n      slips: [{ value: 26, hint: 'That is halfway between the sources, as if there were no load. The load\\'s 0.4 S pulls the post down.' },\n        { value: 26.53, hint: 'The load\\'s current leaves node A. Count it with the currents out.' }],\n      task: 'Find the height where node A\\'s badge reads 0.00 A. Call node A\\'s voltage V. Write in equals out, then solve.',\n      hint: 'Write each current as a conductance times a height difference, with V for node A.',\n      why: 'In equals out: 10 × (27 − V) + 10 × (25 − V) = 0.4 × V. So 520 = 20.4 × V, and V = 25.49 V. These are lesson 1\\'s currents, from one equation instead of three.' },\n    { show: true, name: 'A shortcut', pic: 'bus', drag: true, taps: true, badge: true, solve: true, open: { va: 25.49 }, sel: 'ch', dur: 3.4,\n      tl: { mill: 2.6 }, mot: [[0.5, 1.8, { va: 26 }, { va: 25.49 }]], work: [['sel', 'none'], ['mill', 'mill']],\n      text: 'You wrote no loop equation. Each post has one height, so any walk round a loop of posts ends where it began. The voltage law holds by itself. The balance also gives a shortcut for one node. Multiply each source\\'s voltage by its branch\\'s conductance and add them. Then divide by the node\\'s total conductance. (27 × 10 + 25 × 10) ÷ (10 + 10 + 0.4) = 25.49 V. This is called *Millman\\'s theorem*.' },\n    { kind: 'typed', name: 'Two supplies', pic: 'two', h: { bus: TWO_V }, trial: { bus: 25.2 }, badge: true, hide: ['ticks', 'volt', 'reads'],\n      after: { ticks: 0.1, volt: 0.5, reads: 0.9, work: 1.3 }, work: [['mill', 'work']], workSolved: true, rdur: 1.9,\n      ans: 'two', unit: 'V', decimals: 2, answer: 24.55, want: '24.55 V',\n      slips: [{ value: 25, hint: 'Weight each supply by its conductance, 5 S and 2 S, not equally.' },\n        { value: 25.43, hint: 'The load\\'s 0.25 S joins the node too. Add it to the bottom.' }],\n      task: 'Two DC supplies feed one bus. One is 26 V behind 0.2 Ω. The other is 24 V behind 0.5 Ω. The bus feeds a 4 Ω load. What is the bus voltage?',\n      hint: 'Weight each supply\\'s voltage by its conductance, then divide by the total conductance.',\n      why: 'The conductances are 5 S, 2 S and 0.25 S. (26 × 5 + 24 × 2) ÷ (5 + 2 + 0.25) = 178 ÷ 7.25 = 24.55 V.' },\n    { show: true, name: 'The ladder', pic: 'lad', drag: true, taps: true, badge: true, open: { v1: 16, v2: 10 }, sel: 'g1', rows: ['full', 'blank'], litRow: 0,\n      lit: ['g1', 'r1', 'g2'], dur: 3.2, tl: { lit: 0.5, badge: 1.1, row1: 1.8, cnt: 2.4 }, work: [['sel', 'none']],\n      text: 'Lesson 2\\'s ladder has three windows. Its sources lock the end posts at 24 V and 12 V. Only the rung tops, nodes 1 and 2, are free, so write one row for each. Node 1 touches 1 + 0.5 + 0.5 = 2 S, and shares 0.5 S with node 2. So its row is 2V₁ − 0.5V₂ = 24. The diagonal holds every conductance touching the node. Off it goes minus each conductance shared with the other free node. On the right goes each locked post\\'s voltage times its conductance, here 24 × 1.' },\n    { kind: 'typed', name: 'Node 2 row', pic: 'lad', h: { v1: 16, v2: 10 }, badge: true, rows: ['full', 'ask'], litRow: 1, lit: ['g2', 'r2', 'g3'],\n      after: { row2: 0.2 }, rdur: 0.8,\n      ans: 'diag', unit: 'S', decimals: 2, answer: 1.25, want: '1.25 S',\n      slips: [{ value: 1, hint: 'The 4 Ω to the 12 V post touches node 2 too. Add its 0.25 S.' },\n        { value: 8, hint: 'Add conductances, not ohms. 2 Ω is 0.5 S and 4 Ω is 0.25 S.' }],\n      task: 'Node 2 touches the second rung, the top 2 Ω from node 1 and the 4 Ω to the 12 V post. What goes on the diagonal of its row?',\n      hint: 'Add the conductance of every branch touching node 2.',\n      why: '0.5 + 0.5 + 0.25 = 1.25 S. Off the diagonal goes −0.5, shared with node 1. On the right goes 0.25 × 12 = 3 A. So row 2 is −0.5V₁ + 1.25V₂ = 3.' },\n    { show: true, name: 'Solve the rows', pic: 'lad', drag: true, taps: true, badge: true, solve: true, open: { v1: 14, v2: 8 }, sel: 'r1', rows: ['full', 'full'],\n      cntHi: true, dur: 3.6, tl: { cntHi: 2.8 }, mot: [[0.6, 2.0, { v1: 16, v2: 10 }, { v1: 14, v2: 8 }]], work: [['sel', 'none']],\n      text: 'Solve the two rows and the posts settle at 14 V and 8 V. Every current follows. The first rung carries 14 × 0.5 = 7 A and the second 8 × 0.5 = 4 A. Those match the rings from lesson 2. The counter shows why nodal was quicker here. The ladder has three windows but only two free nodes. Count both before you start. The method with fewer equations is usually quicker.' },\n    { kind: 'pick', name: 'Why no loops?', pic: 'lad', h: { v1: 14, v2: 8 }, hide: ['lit'], lit: ['g2', 'r2', 'r1'], still: false,\n      after: { lit: 0.2, work: 0.7 }, work: [['loop', 'work']], workSolved: true, rdur: 1.3,\n      task: 'The ladder has three windows, yet nodal wrote no voltage-law equation for any of them. Why not?',\n      opts: ['The sources fix the voltages, so the windows need no equation', 'Each post has one height, so a walk round any window ends where it began', 'Nodal skips the voltage law, so its answers are only close'],\n      want: 'Each post has one height, so a walk round any window ends where it began',\n      hint: 'Walk round a window from post to post. Where does your height end up?',\n      hints: { 'The sources fix the voltages, so the windows need no equation': 'The sources fix only the end posts. Nodes 1 and 2 are free, and still no window needed an equation.',\n        'Nodal skips the voltage law, so its answers are only close': 'The answers are exact. They matched the rings from lesson 2.' },\n      why: 'Each node has one voltage, like a post with one height. Round a window, the rises and drops are differences of those heights. They add to zero by themselves. So only the current law needs writing.' },\n    { kind: 'typed', name: 'Cable runs', pic: 'cable', still: false, after: { arrows: 0.2, shares: 0.7 }, rdur: 1.3,\n      ans: 'cab', unit: '%', decimals: 1, answer: 62.5, want: '62.5 %',\n      slips: [{ value: 50, hint: 'Both runs see the same voltage, but the shorter one has more conductance.' },\n        { value: 37.5, hint: 'The shorter run has less resistance, so it carries the larger share.' }],\n      task: 'A pump\\'s supply runs over two lengths of the same cable in parallel, 30 m and 50 m. Both join the same two nodes. What percentage of the current does the 30 m run carry?',\n      hint: 'Each run\\'s conductance goes as 1 ÷ its length.',\n      why: 'Both runs join the same two posts, so they see the same voltage. Each carries its conductance times that voltage. A cable\\'s resistance grows in step with its length. So its conductance goes as 1 ÷ length. 1/30 against 1/50 is 5 to 3. So the 30 m run carries 5 ÷ 8 = 62.5 %. Unequal runs do not share equally.' },\n    { kind: 'pick', name: 'Which method?', pic: 'bridge', still: false, after: { ref: 0.1, lock: 0.5, free: 0.9, cnt: 1.3 }, rdur: 1.9,\n      task: 'This bridge has a supply and five resistors. It has 4 nodes and 3 windows. The supply joins two of the nodes directly. Which method needs fewer equations?',\n      opts: ['Mesh, with 3 equations against nodal\\'s 4', 'Nodal, with 2 equations against mesh\\'s 3', 'Neither, as both need 3'],\n      want: 'Nodal, with 2 equations against mesh\\'s 3',\n      hint: 'One node is the reference, and the supply fixes another. Only 2 are free.',\n      hints: { 'Mesh, with 3 equations against nodal\\'s 4': 'One node is the reference, and the supply fixes another. Only 2 are free.',\n        'Neither, as both need 3': 'The supply fixes one of the 3 nodes besides the reference. That leaves 2.' },\n      why: 'Take one end of the supply as the reference. Its other end is then fixed. Of 4 nodes, only 2 are free, so nodal needs 2 equations. Mesh needs one for each window, so 3.' },\n    { kind: 'typed', name: 'Earth', pic: 'ins', h: { earth: INS_V }, trial: { earth: 120 }, badge: true, still: false, closing: true, hide: ['ticks', 'volt'],\n      after: { ticks: 0.1, volt: 0.5, work: 0.9 }, work: [['hi', 'work'], ['lo', 'work'], ['mill', 'work']], workSolved: true, rdur: 1.5,\n      ans: 'earth', unit: 'V', decimals: 0, answer: 44, want: '44 V',\n      slips: [{ value: 176, hint: 'That is the gap to the + pole. Earth sits nearer the − pole, through the lower resistance.' },\n        { value: 110, hint: 'Weight each pole by its conductance, 10 µS and 40 µS.' }],\n      task: 'Back to the 220 V insulated DC bus. Take the − pole as the reference, so the + pole is a post locked at 220 V. Earth is one free node. It is joined through 100 kΩ to the + pole and 25 kΩ to the − pole. How far above the − pole does earth sit?',\n      hint: 'Each pole\\'s voltage times its conductance, added, then divided by the total conductance.',\n      why: 'The conductances are 10 µS and 40 µS. (220 × 10 + 0 × 40) ÷ (10 + 40) = 44 V. So earth sits 44 V above the − pole and 176 V below the + pole. Any node can be the reference.' },\n  ];\n  const CLOSING = 'Give each free node a height, then balance its currents. Next come Thevenin and Norton. Seen from two terminals, a whole network acts like one source behind one resistance.';\n  const FINISH = 'Choose a floor at 0 V and give every other node a height. Each branch carries its conductance times its height difference. A free node sits where its currents in equal its currents out. Count windows and free nodes first, then use the method with fewer equations.';\n  const PICK = 'Tap one of the answers.';\n\n  // ---------- each step's state ----------\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '', sel: null });\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let S = STEPS.map(blank);\n  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, mode = 'open';\n  let REC = null, latest = 0, earliest = Infinity, SET = null, HOVR = null;\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => stepper.get();\n  const vfmt = (v) => nm(v) + NB + 'V';\n  const CTL = {\n    va: K.control({ id: 'va', label: 'Node A', min: 24, max: 28, step: 0.01, value: 26, fmt: vfmt, into: '#c-va' }),\n    v1: K.control({ id: 'v1', label: 'Node 1', min: 0, max: 26, step: 0.01, value: 16, fmt: vfmt, snap: [14], into: '#c-v1' }),\n    v2: K.control({ id: 'v2', label: 'Node 2', min: 0, max: 26, step: 0.01, value: 10, fmt: vfmt, snap: [8], into: '#c-v2' }),\n  };\n  const sig = () => ['va', 'v1', 'v2'].map((k) => CTL[k].get()).join('|');\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  function startRun(i) { if (at() !== i) return; mode = 'run'; play(STEPS[i].rdur); }\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; startRun(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';\n        } else { st.res = null; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res !== 'right') { st.tries += 1; return; }\n    startRun(i);\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || (!solved(st) && st.tries === 0)) return;\n    st.why = !st.why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const i = at(), d = STEPS[i];\n    if (!d.show || finished) return;\n    applyOpen(i);\n    mode = 'open'; play(d.dur);\n  } });\n  // Solve: every free post settles at once at its balancing height.\n  K.button({ label: 'Solve', secondary: true, into: '#solve', press: () => {\n    const i = at(), d = STEPS[i];\n    if (finished || !d.solve) return;\n    const C = SC[d.pic], from = Object.assign({}, (REC && REC.h) || hFin(d)), to = solve(C);\n    SET = { from: {}, dur: 1.4 };\n    Object.keys(to).forEach((k) => { SET.from[k] = from[k]; CTL[k].set(Math.round(to[k] * 100) / 100, true); });\n    lastSig = sig(); mode = 'settle'; K.reveal();\n    play(1.6);\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; anim.pause(); T = Infinity;\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1; SET = null;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n  // What a screen opens with: its posts at their opening heights, the first branch's working.\n  function applyOpen(i) {\n    const d = STEPS[i];\n    S[i].sel = null; SET = null;\n    if (d.open) Object.keys(d.open).forEach((k) => CTL[k].set(d.open[k], true));\n    lastSig = sig();\n  }\n\n  // One animation plays each demonstration, a Solve, and the motion after an answer; with reduced\n  // motion (and while the self-test looks) everything opens finished.\n  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {\n    if (finished) return false;\n    T += dt;\n    paint();\n    return T < motionEnd;\n  } });\n  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });\n  function play(dur) {\n    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }\n    motionEnd = dur; T = 0; anim.play();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.offsetWidth;\n    box.classList.add('enter');\n  }\n\n  // ---------- the heights shown now ----------\n  function hFin(d, sv) {\n    if (HOVR) return Object.assign({}, HOVR);\n    if (d.drag) return { va: CTL.va.get(), v1: CTL.v1.get(), v2: CTL.v2.get() };\n    return Object.assign({}, (!sv && d.trial) || d.h || d.open);\n  }\n  // A demonstration moves the posts along its path, ending where the sliders stand; Solve eases them there.\n  function hNow(d, hF, sv) {\n    let h = hF;\n    // A puzzle's post stands at its trial height until answered, then settles where it balances.\n    if (d.trial && sv) {\n      const a = K.ease(after(0.1, 0.8));\n      h = Object.assign({}, hF);\n      Object.keys(d.trial).forEach((k) => { h[k] = d.trial[k] + (hF[k] - d.trial[k]) * a; });\n    }\n    if (d.mot) {\n      const g = Object.assign({}, d.mot[0][2]);\n      d.mot.forEach((m) => {\n        const p = mode === 'open' ? arr(m[0], m[1]) : 1;\n        if (p > 0) { const a = K.ease(p); Object.keys(m[3]).forEach((k) => { g[k] = m[2][k] + (m[3][k] - m[2][k]) * a; }); }\n      });\n      if (mode === 'open' && T !== Infinity) h = Object.assign({}, hF, g);\n    }\n    if (mode === 'settle' && SET && T !== Infinity) {\n      const a = K.ease(K.clamp(T / SET.dur, 0, 1));\n      h = Object.assign({}, hF);\n      Object.keys(SET.from).forEach((k) => { h[k] = SET.from[k] + (hF[k] - SET.from[k]) * a; });\n    }\n    return h;\n  }\n\n  // ---------- drawing ----------\n  const svg = el('scene'), art = el('art'), ui = el('ui');\n  let into = null;\n  const add = (n) => (into || art).appendChild(n);\n  // How far a part due at t0 has arrived, noting the timetable for the timing check.\n  function arr(t0, d) { if (t0 + d > latest) latest = t0 + d; if (t0 < earliest) earliest = t0; return K.arrive(T, t0, d); }\n  const demo = (t, d) => (mode === 'open' ? arr(t, d) : 1);      // a demonstration's timetable\n  const after = (t, d) => (mode === 'run' ? arr(t, d) : 1);      // the motion after a right answer\n  function part(a, rise, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, a, rise); const keep = into; into = g; draw(); into = keep; }\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));\n  const rc = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));\n  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));\n  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));\n  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));\n  // A text whose \"?\" stands out.\n  function rich(x, y, s, cls, anchor) {\n    const t = add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'start' }));\n    String(s).split('?').forEach((p, k) => { if (k) t.appendChild(K.svg('tspan', { class: 'qq' }, '?')); if (p) t.appendChild(document.createTextNode(p)); });\n    return t;\n  }\n  // A name under the floor, kept inside the drawing at either edge.\n  function label(x, y, s, cls) {\n    const w = twid(s) + 2;\n    if (x + w / 2 > 338) return rich(338, y, s, cls, 'end');\n    if (x - w / 2 < 2) return rich(2, y, s, cls, 'start');\n    return rich(x, y, s, cls, 'middle');\n  }\n  // A current arrow from t0 to t1: a navy shaft and a head at t1.\n  function arrowSeg(t0, t1) {\n    const dx = t1.x - t0.x, dy = t1.y - t0.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;\n    const hb = { x: t1.x - ux * 9, y: t1.y - uy * 9 };\n    if (L > 10) ln(t0.x, t0.y, hb.x + ux * 2, hb.y + uy * 2, 'arw');\n    pth('M' + r1(t1.x) + ' ' + r1(t1.y) + ' L' + r1(hb.x - uy * 5.5) + ' ' + r1(hb.y + ux * 5.5) + ' L' + r1(hb.x + uy * 5.5) + ' ' + r1(hb.y - ux * 5.5) + ' Z', 'ahd');\n  }\n  function arrowOf(x) {\n    const Lh = Math.max(x.L, 9), m = { x: (x.tail.x + x.tip.x) / 2, y: (x.tail.y + x.tip.y) / 2 }, ux = x.u.x * x.dir, uy = x.u.y * x.dir;\n    arrowSeg({ x: m.x - ux * Lh / 2, y: m.y - uy * Lh / 2 }, { x: m.x + ux * Lh / 2, y: m.y + uy * Lh / 2 });\n  }\n  const brPath = (x) => (x.fl ? 'M' + r1(x.top.x) + ' ' + r1(x.top.y) + ' L' : 'M') + r1(x.A.x) + ' ' + r1(x.A.y) + ' L' + r1(x.B.x) + ' ' + r1(x.B.y);\n  function lockAt(x, y) { rc(x - 5, y - 13, 10, 8, 'lock', 1.5); pth('M' + r1(x - 3) + ' ' + r1(y - 13) + ' v-3 a3 3 0 0 1 6 0 v3', 'shk'); }\n\n  // The posts: the scale, the floor, every branch with its arrow, tag and reading, the badges and the counter.\n  function drawPosts(i, d, st) {\n    const C = SC[d.pic], sv = solved(st), tl = d.tl || {}, hidL = sv ? [] : d.hide || [];\n    const hid = (k) => hidL.indexOf(k) >= 0;\n    const late = (k) => (sv && d.after && d.after[k] != null ? after(d.after[k], 0.6) : 1);\n    const aOf = (k) => (tl[k] != null ? demo(tl[k], 0.6) : 1) * late(k);\n    const hF = hFin(d, sv), hN = hNow(d, hF, sv), BY = BYOF(C), opt = optOf(C);\n    const moving = T !== Infinity && ((mode === 'open' && !!d.mot) || (mode === 'settle' && !!SET) || (mode === 'run' && !!d.trial && sv));\n    const Lo = layout(C, hN, moving ? Object.assign({ fixed: layout(C, hF, opt).fixed }, opt) : opt);\n    const SCL = Lo.S, V = Lo.V, P = Lo.P;\n    REC.Lo = Lo; REC.V = V; REC.h = hN;\n    // the scale up the left, with faint lines across at each mark\n    const top = SCL.y(SCL.top);\n    if (!hid('ticks')) part(aOf('ticks'), 0, () => SCL.ticks.forEach((t) => { const y = SCL.y(t); ln(32, y, 337, y, 'grid'); tx(26, y + 4.5, String(t), 'tk', 'end'); }));\n    if (SCL.brk) {\n      ln(30, FLOOR, 30, SCL.brk[1], 'axis');\n      pth('M30 ' + SCL.brk[1] + ' L25 ' + (SCL.brk[1] - 2) + ' L35 ' + (SCL.brk[1] - 5) + ' L30 ' + SCL.brk[0], 'axis');\n      ln(30, SCL.brk[0], 30, top - 4, 'axis');\n    } else ln(30, FLOOR, 30, top - 4, 'axis');\n    tx(30, top - 12, 'V', 'tk');\n    // the floor: the reference node at 0 V\n    rc(30, FLOOR, 307, 18, 'floor'); ln(30, FLOOR, 337, FLOOR, 'floorL'); tx(36, FLOOR + 13.5, C.floor, 'fl', 'start');\n    // the lit node's branches, under the lines\n    if (d.lit && !hid('lit')) part(aOf('lit'), 0, () => Lo.brs.forEach((x) => { if (d.lit.indexOf(x.b.id) >= 0) pth(brPath(x), 'litw'); }));\n    part(aOf('lines'), 0, () => Lo.brs.forEach((x) => pth(brPath(x), 'wire')));\n    // the posts: locked ones solid with a lock, free ones with a round handle; names and voltages under the floor\n    C.posts.forEach((p, j) => {\n      const y = P[p.id].y, a = tl.posts ? demo(tl.posts[j], 0.6) : 1;\n      part(a, 8, () => {\n        if (p.ctl) { rc(p.x - 7, y, 14, FLOOR - y, 'postF', 2); circ(p.x, y, 8, 'hdl'); }\n        else { rc(p.x - 7, y, 14, FLOOR - y, 'postL', 2); lockAt(p.x, y); }\n      });\n      // names and voltages under the floor fade in where they stand, never rising from below the edge\n      part(a, 0, () => {\n        label(p.x, FLOOR + 34, p.name, 'nm' + (p.ctl ? ' fr' : ''));\n        if (p.ctl && hid('volt')) label(p.x, FLOOR + 50, '?', 'vl');\n        else part(p.ctl ? late('volt') : 1, 0, () => label(p.x, FLOOR + 50, nm(V[p.id]) + NB + 'V', 'vl'));\n      });\n    });\n    // each branch's current: an arrow down the slope, as long as its current\n    part(aOf('arrows'), 0, () => Lo.brs.forEach((x) => { if (x.show) arrowOf(x); }));\n    // each branch's tag: resistance over conductance\n    part(aOf('lines'), 0, () => Lo.brs.forEach((x) => {\n      const t = x.tag;\n      if (d.gOff) { rc(t.cx - t.w / 2, t.cy - 10, t.w, 20, 'pill', 6); tx(t.cx, t.cy + 4.5, rText(C, x.b), 'tg'); return; }\n      rc(t.cx - t.w / 2, t.cy - 17, t.w, 34, 'pill', 6); tx(t.cx, t.cy - 3, rText(C, x.b), 'tg');\n      part(aOf('gtag'), 0, () => tx(t.cx, t.cy + 12, gText(C, x.b), 'tg tgb'));\n    }));\n    // each reading, just past its arrow's tip\n    if (!C.noRead && !d.noReads) part(aOf('reads'), 0, () => Lo.brs.forEach((x) => {\n      const r = x.read;\n      if (!r) return;\n      const q = hid('reads') || hid('read:' + x.b.id);\n      part(q ? 1 : late('read:' + x.b.id), 0, () => {\n        rc(r.cx - r.w / 2, r.cy - 10, r.w, 20, 'pill', 6);\n        if (q) rich(r.cx, r.cy + 4.5, '?', 'rd', 'middle'); else tx(r.cx, r.cy + 4.5, r.text, 'rd');\n      });\n    }));\n    // the badges: in − out at each free post, warning until it balances\n    const bd = {};\n    free(C).forEach((p) => { const s = badge(C, V, p.id); bd[p.id] = { s, ok: Math.abs(s) < 0.005, t: (s >= 0.005 ? '+' : '') + f2(s) + NB + unitI(C) }; });\n    if (d.badge) {\n      free(C).forEach((p) => { REC.badges[p.id] = bd[p.id].t; });\n      part(aOf('badge'), 0, () => free(C).forEach((p, j) => {\n        const b = bd[p.id], w = twid(b.t) + 14, k = b.ok ? 'ok' : 'bad', py = P[p.id].y;\n        // the leader from the badge down to its post, broken wherever a tag or reading sits across it\n        const cuts = [];\n        Lo.brs.forEach((x) => [x.tag, x.read].forEach((r) => { if (r && Math.abs(r.cx - p.x) < r.w / 2 + 2) cuts.push([r.cy - r.h / 2 - 3, r.cy + r.h / 2 + 3]); }));\n        cuts.sort((m, n) => m[0] - n[0]);\n        let y0 = BY + 11;\n        cuts.concat([[py - 10, Infinity]]).forEach((c) => { const y1 = Math.min(c[0], py - 10); if (y1 - y0 > 4) ln(p.x, y0, p.x, y1, 'ldr'); y0 = Math.max(y0, c[1]); });\n        rc(p.x - w / 2, BY - 11, w, 22, 'bdgR ' + k, 11);\n        tx(p.x, BY + 4.5, b.t, 'bdgT ' + k);\n        if (j === 0) tx(p.x - w / 2 - 6, BY + 4.5, 'in ' + MINUS + ' out', 'kl', 'end');\n      }));\n    }\n    // the counter: windows against free nodes\n    const nf = free(C).length;\n    part(aOf('cnt'), 0, () => {\n      if (d.cntHi) part(aOf('cntHi'), 0, () => rc(236, 11, 102, 38, 'cntBg', 8));\n      tx(332, 26, C.windows + ' window' + (C.windows > 1 ? 's' : ''), 'cnt', 'end');\n      tx(332, 42, nf + ' free node' + (nf > 1 ? 's' : ''), 'cnt', 'end');\n    });\n    // the working under the picture\n    REC.work = (d.work || []).map((w) => {\n      if (d.workSolved && !sv) return null;\n      let s;\n      if (w[0] === 'sel') s = brLine(C, C.br.filter((b) => b.id === (st.sel || d.sel))[0], V);\n      else if (w[0] === 'mill') s = millLine(C);\n      else if (w[0] === 'bal') s = balLine(C, V, free(C)[0].id);\n      else if (w[0] === 'loop') s = loopLine(V);\n      else s = brLine(C, C.br.filter((b) => b.id === w[0])[0], V);\n      return { s, a: aOf(w[1]) };\n    }).filter(Boolean);\n    if (d.rows) REC.side = sideOf(d, sv, aOf, late);\n    const vs = (p) => (p.ctl ? (hid('volt') ? 'free, at a height to find' : 'free, at ' + nm(V[p.id]) + ' volts') : 'locked at ' + nm(p.v) + ' volts');\n    REC.said = 'Posts standing on a floor at 0 volts. ' + C.posts.map((p) => p.name + ', ' + vs(p)).join('; ') + '. Each branch has an arrow down the slope, as long as its current.' +\n      (d.badge ? ' ' + free(C).map((p) => p.name + '\\'s badge reads ' + bd[p.id].t.replace(MINUS, 'minus ')).join('. ') + '.' : '');\n    return { y0: 10, y1: 308 };\n  }\n  // The ladder's grid, as words and opacities.\n  function sideOf(d, sv, aOf, late) {\n    const g = grid(LAD), dot = (o) => ({ text: '·', a: o, empty: true });\n    return { lit: d.litRow, rows: [0, 1].map((k) => {\n      const md = d.rows[k];\n      if (md === 'blank') return { cells: [dot(1), dot(1)], rhs: dot(1) };\n      if (md === 'ask' && !sv) return { cells: [dot(1), { text: '?', a: 1, q: true }], rhs: dot(1) };\n      const o = md === 'ask' ? late('row2') : k === 0 ? aOf('row1') : 1;\n      return { cells: g.M[k].map((v) => ({ text: nm(v), a: o })), rhs: { text: nm(g.E[k]), a: o } };\n    }) };\n  }\n  // The insulated bus as a circuit: two poles, a leak from each to earth; after the answer, how 220 V splits.\n  function drawLeak(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);\n    ln(90, 60, 300, 60, 'wire'); ln(90, 220, 300, 220, 'wire');\n    tx(84, 64.5, '+ pole', 'nm', 'end'); tx(84, 224.5, MINUS + ' pole', 'nm', 'end');\n    ln(66, 74, 66, 206, 'wire'); ln(60, 74, 72, 74, 'wire'); ln(60, 206, 72, 206, 'wire'); tx(60, 144.5, '220 V', 'tl13', 'end');\n    ln(220, 60, 220, 74, 'wire'); rc(214, 74, 12, 44, 'res', 2); ln(220, 118, 220, 162, 'wire'); rc(214, 162, 12, 44, 'res', 2); ln(220, 206, 220, 220, 'wire');\n    circ(220, 140, 4, 'dot');\n    tx(232, 100.5, '100 kΩ', 'tl13', 'start'); tx(232, 188.5, '25 kΩ', 'tl13', 'start');\n    ln(220, 140, 262, 140, 'wire'); ln(262, 140, 262, 150, 'wire'); ln(252, 150, 272, 150, 'wire'); ln(256, 154, 268, 154, 'wire'); ln(260, 158, 264, 158, 'wire');\n    tx(278, 156, 'Earth', 'nm', 'start');\n    part(late('bar'), 0, () => { rc(124, 60, 14, 128, 'bar1'); rc(124, 188, 14, 32, 'bar2'); tx(16, 252, 'Bar: the 220 V shared between the leaks', 'tl13', 'start'); });\n    part(late('shares'), 0, () => { tx(146, 128.5, '4 shares', 'tl13', 'start'); tx(146, 208.5, '1 share', 'tl13', 'start'); });\n    REC.said = 'A 220 volt insulated DC bus. The plus pole leaks to earth through 100 kilohms and the minus pole through 25 kilohms.' +\n      (sv ? ' The bar shows 4 shares of the voltage across the 100 kilohm leak and 1 share across the 25 kilohm leak.' : '');\n    return { y0: 40, y1: 262 };\n  }\n  // Two cable runs between the same two posts; after the answer, each run's current and share.\n  function drawCable(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);\n    const A = { x: 70, y: 96 }, B = { x: 270, y: 146 }, Q = { x: 170, y: 220 };\n    rc(30, 236, 307, 18, 'floor'); ln(30, 236, 337, 236, 'floorL');\n    ln(A.x, A.y, B.x, B.y, 'wire'); pth('M' + A.x + ' ' + A.y + ' Q' + Q.x + ' ' + Q.y + ' ' + B.x + ' ' + B.y, 'wire');\n    rc(A.x - 7, A.y, 14, 236 - A.y, 'postL', 2); rc(B.x - 7, B.y, 14, 236 - B.y, 'postL', 2);\n    rc(130, 90, 40, 20, 'pill', 6); tx(150, 104.5, '30' + NB + 'm', 'tl13');\n    rc(150, 182, 40, 20, 'pill', 6); tx(170, 196.5, '50' + NB + 'm', 'tl13');\n    label(A.x, 266, 'Switchboard', 'nm'); label(B.x, 266, 'Pump', 'nm');\n    const u = { x: 200 / Math.hypot(200, 50), y: 50 / Math.hypot(200, 50) }, seg = (m, L) => arrowSeg({ x: m.x - u.x * L / 2, y: m.y - u.y * L / 2 }, { x: m.x + u.x * L / 2, y: m.y + u.y * L / 2 });\n    const g30 = 1 / 30, g50 = 1 / 50, s30 = 100 * g30 / (g30 + g50);\n    part(late('arrows'), 0, () => { seg({ x: 170, y: 121 }, 8 * 5); seg({ x: 170, y: 170.5 }, 8 * 3); });\n    part(late('shares'), 0, () => {\n      rc(200, 96, 52, 20, 'pill', 6); tx(226, 110.5, nm(s30) + NB + '%', 'rd');\n      rc(200, 176, 52, 20, 'pill', 6); tx(226, 190.5, nm(100 - s30) + NB + '%', 'rd');\n    });\n    REC.said = 'A switchboard post and a pump post joined by two runs of the same cable, 30 metres and 50 metres.' +\n      (sv ? ' The 30 metre run carries ' + nm(s30) + ' percent of the current and the 50 metre run ' + nm(100 - s30) + ' percent.' : '');\n    return { y0: 70, y1: 280 };\n  }\n  // A bridge: a supply and five resistors; after the answer, the reference, the fixed node and the free ones.\n  function drawBridge(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);\n    const N = { T: [190, 60], L: [110, 140], R: [270, 140], B: [190, 220] };\n    ln(40, 60, 190, 60, 'wire'); ln(40, 220, 190, 220, 'wire'); ln(40, 60, 40, 125, 'wire'); ln(40, 155, 40, 220, 'wire');\n    circ(40, 140, 15, 'src'); tx(40, 138, '+', 'pm'); tx(40, 151, MINUS, 'pm');\n    const E = [['T', 'L'], ['T', 'R'], ['L', 'B'], ['R', 'B'], ['L', 'R']];\n    E.forEach((e) => ln(N[e[0]][0], N[e[0]][1], N[e[1]][0], N[e[1]][1], 'wire'));\n    E.forEach((e) => {\n      const p = N[e[0]], q = N[e[1]], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, deg = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;\n      add(K.svg('rect', { class: 'res', x: r1(mx - 16), y: r1(my - 6), width: 32, height: 12, rx: 2, transform: 'rotate(' + r1(deg) + ' ' + r1(mx) + ' ' + r1(my) + ')' }));\n    });\n    Object.keys(N).forEach((k) => circ(N[k][0], N[k][1], 4.5, 'dot'));\n    tx(332, 26, BRIDGE.nodes + ' nodes', 'cnt', 'end');\n    tx(332, 42, (BRIDGE.branches - BRIDGE.nodes + 1) + ' windows', 'cnt', 'end');\n    const nf = BRIDGE.nodes - 1 - BRIDGE.fixed;\n    part(late('ref'), 0, () => { ln(190, 220, 190, 230, 'wire'); ln(180, 230, 200, 230, 'wire'); ln(184, 234, 196, 234, 'wire'); ln(188, 238, 192, 238, 'wire'); tx(206, 240, 'reference, 0 V', 'tl13', 'start'); });\n    part(late('lock'), 0, () => { lockAt(190, 54); tx(202, 50, 'fixed', 'tl13', 'start'); });\n    part(late('free'), 0, () => { tx(96, 145, 'free', 'tl13 fr', 'end'); tx(284, 145, 'free', 'tl13 fr', 'start'); });\n    part(late('cnt'), 0, () => tx(332, 58, nf + ' free nodes', 'cnt', 'end'));\n    REC.said = 'A bridge: a supply and five resistors, with 4 nodes and 3 windows.' + (sv ? ' The supply\\'s lower end is the reference at 0 volts, its upper end is fixed, and the two side nodes are free: 2 free nodes.' : '');\n    return { y0: 10, y1: 252 };\n  }\n  // The picture for a step now; returns what it drew, for the checks.\n  function scene(i, st) {\n    const d = STEPS[i];\n    art.textContent = '';\n    into = null;\n    REC = { texts: [], work: [], said: '', side: null, badges: {}, V: null, h: null, Lo: null };\n    const box = d.pic === 'leak' ? drawLeak(d, st) : d.pic === 'cable' ? drawCable(d, st) : d.pic === 'bridge' ? drawBridge(d, st) : drawPosts(i, d, st);\n    svg.setAttribute('viewBox', '0 ' + box.y0 + ' 340 ' + (box.y1 - box.y0));\n    svg.setAttribute('aria-label', REC.said);\n    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent);\n    placeUi(d);\n    return REC;\n  }\n  function paint() { const r = scene(at(), S[at()]); applySide(r.side); applyWork(r.work); }\n\n  // ---------- the grid's page and the working: built once, filled from each state ----------\n  const CELL = [], RHS = [], TR = [];\n  (function buildGrid() {\n    const mx = el('mx');\n    const hv = (s) => K.el('th', { scope: 'col' }, K.el('span', { class: 'v' }, s));\n    mx.appendChild(K.el('thead', {}, K.el('tr', {}, K.el('th', {}), hv('V₁'), hv('V₂'), K.el('th', {}), K.el('th', { class: 'rs', scope: 'col' }, 'right side'))));\n    const body = K.el('tbody');\n    [0, 1].forEach((k) => {\n      const mk = (cls) => { const span = K.el('span'); return { td: K.el('td', { class: cls }, span), span }; };\n      const cs = [0, 1].map((j) => mk(j === k ? 'dg' : 'od')), rh = mk('rhs');\n      const tr = K.el('tr', {}, K.el('th', { scope: 'row' }, 'Node ' + (k + 1)), cs[0].td, cs[1].td, K.el('td', { class: 'eq' }, '='), rh.td);\n      body.appendChild(tr); CELL.push(cs); RHS.push(rh); TR.push(tr);\n    });\n    mx.appendChild(body);\n  })();\n  const fadeEl = (n, a) => { n.style.opacity = a >= 0.999 ? '' : String(Math.max(0, Math.round(a * 1000) / 1000)); n.style.visibility = a <= 0.001 ? 'hidden' : ''; };\n  function setCell(c, v) { c.span.textContent = v.text; c.td.classList.toggle('q', !!v.q); c.td.classList.toggle('empty', !!v.empty); fadeEl(c.span, v.a); }\n  function applySide(sd) {\n    el('side').hidden = !sd;\n    if (!sd) return;\n    sd.rows.forEach((r, k) => {\n      TR[k].style.background = sd.lit === k ? K.color('fill2') : '';\n      TR[k].classList.toggle('lit', sd.lit === k);\n      r.cells.forEach((c, j) => setCell(CELL[k][j], c));\n      setCell(RHS[k], r.rhs);\n    });\n  }\n  function applyWork(w) {\n    const box = el('work');\n    box.textContent = '';\n    (w || []).forEach((x) => { const p = box.appendChild(K.el('p', {})); write(p, x.s); fadeEl(p, x.a); });\n    box.hidden = !(w && w.length);\n  }\n\n  // ---------- touching the picture: drag a free post, tap a branch for its working ----------\n  function onTap(n, go) {\n    n.addEventListener('click', go);\n    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });\n  }\n  const TAPS = [0, 1, 2, 3, 4].map(() => {\n    const t = ui.appendChild(K.svg('polygon', { class: 'tap', points: '0,0 0,0 0,0', role: 'button', tabindex: -1, 'aria-label': 'Show this branch\\'s working' }));\n    onTap(t, () => {\n      const i = at(), d = STEPS[i], id = t.getAttribute('data-br');\n      if (finished || !d.taps || !id) return;\n      S[i].sel = id; K.reveal(); K.refresh();\n    });\n    return t;\n  });\n  const GRAB = {\n    va: ui.appendChild(K.svg('circle', { class: 'grab', cx: 164, cy: 130, r: 12 })),\n    v1: ui.appendChild(K.svg('circle', { class: 'grab', cx: 120, cy: 140, r: 12 })),\n    v2: ui.appendChild(K.svg('circle', { class: 'grab', cx: 190, cy: 182, r: 12 })),\n  };\n  const toV = (s, lo, hi) => (x, y) => Math.round(K.clamp(SCALES[s].v(y), lo, hi) * 100) / 100;\n  K.drag(GRAB.va, { control: 'va', toValue: toV('brk', 24, 28) });\n  K.drag(GRAB.v1, { control: 'v1', toValue: toV('lin', 0, 26) });\n  K.drag(GRAB.v2, { control: 'v2', toValue: toV('lin', 0, 26) });\n  function placeUi(d) {\n    const Lo = REC.Lo, C = Lo ? SC[d.pic] : null, on = !!Lo && !finished;\n    Object.keys(GRAB).forEach((k) => {\n      const p = on && d.drag ? free(C).filter((q) => q.ctl === k)[0] : null, c = GRAB[k];\n      c.style.display = p ? '' : 'none';\n      if (p) { c.setAttribute('cx', p.x); c.setAttribute('cy', r1(Lo.P[p.id].y)); }\n    });\n    TAPS.forEach((t, k) => {\n      const x = on && d.taps ? Lo.brs[k] : null;\n      t.style.display = x ? '' : 'none';\n      t.setAttribute('tabindex', x ? '0' : '-1');\n      t.setAttribute('data-br', x ? x.b.id : '');\n      if (!x) return;\n      t.setAttribute('aria-label', 'Show the working for ' + x.b.name);\n      const nx = -x.u.y * 12, ny = x.u.x * 12, A = x.A, B = x.B;\n      t.setAttribute('points', [[A.x + nx, A.y + ny], [B.x + nx, B.y + ny], [B.x - nx, B.y - ny], [A.x - nx, A.y - ny]].map((q) => r1(q[0]) + ',' + r1(q[1])).join(' '));\n    });\n  }\n\n  // ---------- words: amber key terms, italic node voltages, units kept with their numbers ----------\n  const UNIT_GAP = /(\\d) (A|V|W|Ω|S|%|m|kΩ|µS|mA)(?![A-Za-z])/g;\n  const ITAL = /(V[₁₂])/;\n  function italics(node, s) {\n    String(s).split(ITAL).forEach((p, k) => { if (!p) return; node.appendChild(k % 2 ? K.el('span', { class: 'v' }, p) : document.createTextNode(p)); });\n  }\n  function write(node, s) {\n    node.textContent = '';\n    String(s || '').replace(/\\[\\^\\d+\\]/g, '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {\n      if (!seg) return;\n      if (k % 2) { italics(node.appendChild(K.el('span', { class: 'nw' })), seg); return; }\n      const re = /\\*([^*]+)\\*/g;\n      let from = 0, mm;\n      while ((mm = re.exec(seg))) {\n        if (mm.index > from) italics(node, seg.slice(from, mm.index));\n        node.appendChild(K.el('span', { class: 'term' }, mm[1]));\n        from = mm.index + mm[0].length;\n      }\n      if (from < seg.length) italics(node, seg.slice(from));\n    });\n  }\n  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = Math.round(p.step), d = STEPS[i], st = S[i];\n    if (!anim.playing()) T = Infinity;\n    if (i !== lastStep) {\n      lastStep = i; enter('stepbox'); mode = 'open'; applyOpen(i);\n      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }\n    } else if (sig() !== lastSig) {\n      // Dan moved a post: whatever was playing settles at once.\n      lastSig = sig();\n      if (anim.playing()) anim.pause();\n      T = Infinity; mode = 'free';\n    }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const sv = solved(st);\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    paint();\n    const bus = !!d.drag && d.pic === 'bus', lad = !!d.drag && d.pic === 'lad';\n    el('c-va').hidden = !bus; el('c-v1').hidden = !lad; el('c-v2').hidden = !lad;\n    el('solve').hidden = !d.solve;\n    el('ctl').hidden = !(bus || lad || d.solve);\n    el('taphint').hidden = !d.taps;\n    replayBtn.el.hidden = !d.show || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      b.setLabel(opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });\n    el('answers').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sv;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    write(fb, d.show ? '' : st.res === 'right' ? 'That\\'s it.' : st.res === 'shown' ? 'Here is the working.' :\n      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sv && st.tries === 0;\n    const closing = el('closing');\n    closing.hidden = !(d.closing && sv);\n    write(closing, d.closing && sv ? CLOSING : '');\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sv);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const IX = (name) => STEPS.findIndex((d) => d.name === name);\n  const openSt = () => blank();\n  const solvedSt = () => Object.assign(blank(), { res: 'right' });\n  // A step drawn in the state given, finished, with its posts at their opening heights: what it shows.\n  function drawn(i, st) {\n    const d = STEPS[i], keepS = S[i], keepT = T, keepM = mode;\n    S[i] = st; T = Infinity; mode = 'open'; HOVR = d.drag ? Object.assign({}, d.open) : null;\n    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; mode = keepM; HOVR = null; paint(); }\n  }\n  const rowsOf = (sd) => sd.rows.map((r) => r.cells.map((c) => c.text).join(',') + '=' + r.rhs.text).join('|');\n  const allOf = (r) => r.texts.concat(r.work.map((w) => w.s)).join('|') + '|' + r.said + '|' + (r.side ? rowsOf(r.side) : '');\n\n  K.check('Resistor values in ohms are replaced by equivalent conductances, G = 1/R, in siemens: the 0.1 Ω branches are 10 S and the 2.5 Ω load is 0.4 S, the ladder\\'s 1 Ω, 2 Ω and 4 Ω are 1 S, 0.5 S and 0.25 S, the 100 kΩ and 25 kΩ leaks are 10 µS and 40 µS, and the bus screen\\'s tags show 10 S and 0.4 S', () => {\n    const t = drawn(IX('Conductance'), openSt()).texts;\n    return near(G(BUS.br[0]), 10, 1e-12) && near(G(BUS.br[1]), 10, 1e-12) && near(G(BUS.br[2]), 0.4, 1e-12) &&\n      LAD.br.map((b) => nm(G(b))).join() === '1,0.5,0.5,0.25,0.5' && gText(INS, INS.br[0]) === '10' + NB + 'µS' && gText(INS, INS.br[1]) === '40' + NB + 'µS' &&\n      t.indexOf('10' + NB + 'S') >= 0 && t.indexOf('0.4' + NB + 'S') >= 0;\n  }, { source: SRC_NODE });\n  K.check('The node voltage method solves for unknown voltages at circuit nodes from a system of current-law equations: at its solved height, every free node on every circuit here has its currents in equal to its currents out', () =>\n    [BUS, TWO, LAD, INS].every((C) => { const V = volts(C, solve(C)); return free(C).every((p) => near(badge(C, V, p.id), 0, 1e-9)); }), { source: SRC_NODE });\n  K.check('Taking one node as the reference reduces the unknowns to n − 1, where n is the number of nodes: the bus\\'s 4 nodes leave 3, and its two sources fix 2, so 1 is free; the ladder\\'s 5 leave 4, less 2 fixed, so 2; the bridge\\'s 4 leave 3, less the 1 its supply fixes, so 2; and the counters say so', () => {\n    const unk = (C) => C.posts.length + 1 - 1, fixed = (C) => C.posts.filter((p) => !p.ctl).length;\n    return unk(BUS) === 3 && unk(BUS) - fixed(BUS) === 1 && free(BUS).length === 1 && unk(LAD) === 4 && unk(LAD) - fixed(LAD) === 2 && free(LAD).length === 2 &&\n      BRIDGE.nodes - 1 - BRIDGE.fixed === 2 && BRIDGE.branches - BRIDGE.nodes + 1 === 3 &&\n      drawn(IX('Which method?'), solvedSt()).texts.indexOf('2 free nodes') >= 0 && drawn(IX('Solve the rows'), openSt()).texts.indexOf('2 free nodes') >= 0 &&\n      drawn(IX('Posts on a floor'), openSt()).texts.indexOf('1 free node') >= 0;\n  }, { source: SRC_N1 });\n  K.check('With node A at 26 V the charger sends in 10 A, the battery takes 10 A and the load 10.4 A, so the badge reads −10.40 A; at 25.49 V it reads 0.00 A, with 15.10 A in and 4.90 A and 10.20 A out, and no other 0.01 V step from 24 V to 28 V reads 0.00 A; at 25.8 V the charger carries 12 A', () => {\n    const V = volts(BUS, { va: 26 }), W = volts(BUS, { va: 25.49 }), c = (k, X) => cur(BUS.br[k], X);\n    let zeros = 0;\n    for (let n = 2400; n <= 2800; n++) if (f2(badge(BUS, volts(BUS, { va: n / 100 }), 'A')) === '0.00') zeros += n === 2549 ? 1 : 100;\n    const t = drawn(IX('The badge'), openSt()), s = drawn(IX('A shortcut'), openSt());\n    return near(c(0, V), 10, 1e-9) && near(c(1, V), 10, 1e-9) && near(c(2, V), 10.4, 1e-9) && t.badges.A === MINUS + '10.40' + NB + 'A' &&\n      f2(c(0, W)) === '15.10' && f2(c(1, W)) === '4.90' && f2(c(2, W)) === '10.20' && zeros === 1 && s.badges.A === '0.00' + NB + 'A' &&\n      near(c(0, volts(BUS, { va: 25.8 })), 12, 1e-9) && near(solve(BUS).va, 520 / 20.4, 1e-12) &&\n      t.work[0].s === 'Charger: 10' + NB + 'S × (27 − 26)' + NB + 'V = 10.00' + NB + 'A';\n  });\n  K.check('The ladder\\'s grid is 2, −0.5 = 24 and −0.5, 1.25 = 3; it solves to 14 V and 8 V, where both badges read 0.00 A and the rungs carry 7 A and 4 A; at 16 V and 10 V the badges read −3.00 A and −1.50 A; the solved screen shows both rows', () => {\n    const g = grid(LAD), s = solve(LAD), V = volts(LAD, s), O = volts(LAD, { v1: 16, v2: 10 }), t = drawn(IX('Solve the rows'), openSt());\n    return g.M.map((r) => r.map(nm).join()).join('|') === '2,' + MINUS + '0.5|' + MINUS + '0.5,1.25' && g.E.map(nm).join() === '24,3' &&\n      near(s.v1, 14, 1e-9) && near(s.v2, 8, 1e-9) && near(badge(LAD, V, 'N1'), 0, 1e-9) && near(badge(LAD, V, 'N2'), 0, 1e-9) &&\n      near(cur(LAD.br[1], V), 7, 1e-9) && near(cur(LAD.br[4], V), 4, 1e-9) && f2(badge(LAD, O, 'N1')) === MINUS + '3.00' && f2(badge(LAD, O, 'N2')) === MINUS + '1.50' &&\n      rowsOf(t.side) === '2,' + MINUS + '0.5=24|' + MINUS + '0.5,1.25=3' && t.badges.N1 === '0.00' + NB + 'A' && t.badges.N2 === '0.00' + NB + 'A';\n  });\n  K.check('The two-supply bus balances at 178 ÷ 7.25 = 24.55 V; the insulated bus\\'s earth at 44 V, 176 V below the + pole, with 1.76 mA in each leak; the 30 m run carries 5 ÷ 8 = 62.5 % of the current; each shortcut line reads as the lesson writes it', () => {\n    const VI = volts(INS, { earth: INS_V }), share = 100 * (1 / 30) / (1 / 30 + 1 / 50);\n    return near(TWO_V, 178 / 7.25, 1e-12) && nm(TWO_V) === '24.55' && near(INS_V, 44, 1e-9) && near(220 - INS_V, 176, 1e-9) &&\n      f2(cur(INS.br[0], VI)) === '1.76' && f2(cur(INS.br[1], VI)) === '1.76' && near(share, 62.5, 1e-9) &&\n      millLine(BUS) === '(27 × 10 + 25 × 10) ÷ (10 + 10 + 0.4) = 25.49' + NB + 'V' &&\n      millLine(TWO) === '(26 × 5 + 24 × 2) ÷ (5 + 2 + 0.25) = 178 ÷ 7.25 = 24.55' + NB + 'V' &&\n      millLine(INS) === '(220 × 10 + 0 × 40) ÷ (10 + 40) = 44' + NB + 'V';\n  });\n  K.check('Every typed answer is worked from the rule and the figures on screen, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint', () => {\n    const fromRule = { chg: cur(BUS.br[0], volts(BUS, { va: 25.8 })), bal: solve(BUS).va, two: TWO_V, diag: grid(LAD).M[1][1], cab: 100 * (1 / 30) / (1 / 30 + 1 / 50), earth: INS_V };\n    const slipRule = { chg: [0.1 * 1.2, 10 * 25.8], bal: [(27 + 25) / 2, 520 / (20 - 0.4)], two: [(26 + 24) / 2, 178 / 7], diag: [0.5 + 0.5, 2 + 2 + 4],\n      cab: [50, 100 * (1 / 50) / (1 / 30 + 1 / 50)], earth: [220 - 44, 220 / 2] };\n    return STEPS.every((d) => {\n      if (d.kind !== 'typed') return true;\n      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit }, half = 0.5 * Math.pow(10, -d.decimals);\n      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);\n      return Math.abs(d.answer - fromRule[d.ans]) <= half && r.state === 'right' && u.state === 'right' &&\n        d.slips.every((s, k) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint && Math.abs(s.value - slipRule[d.ans][k]) <= half; });\n    });\n  });\n  K.check('Before a puzzle is checked, its picture and the screen before it never show its answer, and once checked they do: 12 A, 25.49 V, 24.55 V, 1.25 S, 62.5 % and 44 V; the two choice puzzles show their shares and free nodes only after', () => {\n    const o = (n) => allOf(drawn(IX(n), openSt())), s = (n) => allOf(drawn(IX(n), solvedSt()));\n    const has = (txt, x) => txt.indexOf(x) >= 0;\n    return !has(o('Conductance'), '12.00') && !has(o('Charger current'), '12.00') && has(s('Charger current'), '12.00' + NB + 'A') &&\n      !has(o('The badge'), '25.49') && !has(o('Balance'), '25.49') && has(s('Balance'), '25.49' + NB + 'V') &&\n      !has(o('Two supplies'), '24.55') && has(s('Two supplies'), '24.55' + NB + 'V') &&\n      !has(o('The ladder'), '1.25') && !has(o('Node 2 row'), '1.25') && has(s('Node 2 row'), '1.25') &&\n      !has(o('Cable runs'), '62.5') && has(s('Cable runs'), '62.5' + NB + '%') &&\n      !has(o('Earth'), '44') && has(s('Earth'), '44' + NB + 'V') &&\n      !has(o('Which pole?'), 'share') && has(s('Which pole?'), '4 shares') && !has(o('Why no loops?'), 'Round') && has(s('Why no loops?'), 'Round the middle window: (14 − 8) + (8 − 0) + (0 − 14) = 0' + NB + 'V') && !has(o('Which method?'), 'free') && has(s('Which method?'), '2 free nodes');\n  });\n  K.check('On every post screen\\'s opening state, no tag, reading, badge or counter overlaps another, a post, the floor or the edge, and no other branch runs through a label', () => STEPS.every((d) => {\n    const C = SC[d.pic];\n    if (!C) return true;\n    const h = d.open || d.trial || d.h, Lo = layout(C, h, optOf(C)), bx = [], sol = [];\n    Lo.brs.forEach((x) => { bx.push([x.b.id, rectOf(x.tag)]); if (x.read && !d.noReads) bx.push([x.b.id, rectOf(x.read)]); });\n    C.posts.forEach((p) => { const y = Lo.P[p.id].y; sol.push({ x0: p.x - 7, x1: p.x + 7, y0: y - (p.ctl ? 9 : 20), y1: FLOOR }); });\n    sol.push({ x0: 0, x1: 400, y0: FLOOR, y1: 400 }, { x0: 338, x1: 400, y0: 0, y1: 400 }, { x0: 0, x1: 31, y0: 0, y1: 400 });\n    keepOf(C).forEach((r) => sol.push(r));\n    for (let a = 0; a < bx.length; a++) {\n      for (let b = a + 1; b < bx.length; b++) if (ovl(bx[a][1], bx[b][1], -0.5)) return false;\n      if (sol.some((s) => ovl(bx[a][1], s, -0.5))) return false;\n      const inner = { x0: bx[a][1].x0 + 3, x1: bx[a][1].x1 - 3, y0: bx[a][1].y0 + 3, y1: bx[a][1].y1 - 3 };\n      if (Lo.brs.some((x) => x.b.id !== bx[a][0] && segIn(x.A, x.B, inner))) return false;\n    }\n    return true;\n  }));\n  K.check('Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer\\'s motion within 2.5 s', () => {\n    const keepT = T, keepMode = mode;\n    const timed = (i, st, md) => {\n      const keepS = S[i], d = STEPS[i];\n      S[i] = st; mode = md; T = Infinity; latest = 0; earliest = Infinity; HOVR = d.drag ? Object.assign({}, d.open) : null;\n      try { scene(i, st); } finally { S[i] = keepS; HOVR = null; }\n      return { late: latest, early: earliest };\n    };\n    const ok = STEPS.every((d, i) => {\n      if (d.show) { const r = timed(i, openSt(), 'open'); return r.late > 0 && r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }\n      const r = timed(i, solvedSt(), 'run');\n      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;\n    });\n    T = keepT; mode = keepMode; paint();\n    return ok;\n  });\n\n  K.ready();\n</script>",
+  "title": "Find the node voltage",
+  "brief": "The one thing you should see is this. As you drag a node's post up and down, each branch's arrow resizes to conductance times height difference. The node's badge clears from red only at the balancing height.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Resistor values in ohms are replaced by equivalent conductances, G = 1/R, in siemens: the 0.1 Ω branches are 10 S and the 2.5 Ω load is 0.4 S, the ladder's 1 Ω, 2 Ω and 4 Ω are 1 S, 0.5 S and 0.25 S, the 100 kΩ and 25 kΩ leaks are 10 µS and 40 µS, and the bus screen's tags show 10 S and 0.4 S",
+     "ok": true,
+     "source": "http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method"
+    },
+    {
+     "label": "The node voltage method solves for unknown voltages at circuit nodes from a system of current-law equations: at its solved height, every free node on every circuit here has its currents in equal to its currents out",
+     "ok": true,
+     "source": "http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method"
+    },
+    {
+     "label": "Taking one node as the reference reduces the unknowns to n − 1, where n is the number of nodes: the bus's 4 nodes leave 3, and its two sources fix 2, so 1 is free; the ladder's 5 leave 4, less 2 fixed, so 2; the bridge's 4 leave 3, less the 1 its supply fixes, so 2; and the counters say so",
+     "ok": true,
+     "source": "https://d1b10bmlvqabco.cloudfront.net/attach/icgvkl3p4x5m0/gyor3wfgyon205/if0gzqqzwtg7/ee16_electronics.pdf"
+    },
+    {
+     "label": "With node A at 26 V the charger sends in 10 A, the battery takes 10 A and the load 10.4 A, so the badge reads −10.40 A; at 25.49 V it reads 0.00 A, with 15.10 A in and 4.90 A and 10.20 A out, and no other 0.01 V step from 24 V to 28 V reads 0.00 A; at 25.8 V the charger carries 12 A",
+     "ok": true
+    },
+    {
+     "label": "The ladder's grid is 2, −0.5 = 24 and −0.5, 1.25 = 3; it solves to 14 V and 8 V, where both badges read 0.00 A and the rungs carry 7 A and 4 A; at 16 V and 10 V the badges read −3.00 A and −1.50 A; the solved screen shows both rows",
+     "ok": true
+    },
+    {
+     "label": "The two-supply bus balances at 178 ÷ 7.25 = 24.55 V; the insulated bus's earth at 44 V, 176 V below the + pole, with 1.76 mA in each leak; the 30 m run carries 5 ÷ 8 = 62.5 % of the current; each shortcut line reads as the lesson writes it",
+     "ok": true
+    },
+    {
+     "label": "Every typed answer is worked from the rule and the figures on screen, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint",
+     "ok": true
+    },
+    {
+     "label": "Before a puzzle is checked, its picture and the screen before it never show its answer, and once checked they do: 12 A, 25.49 V, 24.55 V, 1.25 S, 62.5 % and 44 V; the two choice puzzles show their shares and free nodes only after",
+     "ok": true
+    },
+    {
+     "label": "On every post screen's opening state, no tag, reading, badge or counter overlaps another, a post, the floor or the edge, and no other branch runs through a label",
+     "ok": true
+    },
+    {
+     "label": "Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "va",
+    "v1",
+    "v2"
+   ],
+   "readouts": [],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 14,
+     "step": 1,
+     "steps": [
+      "Posts on a floor",
+      "Which pole?",
+      "Conductance",
+      "Charger current",
+      "The badge",
+      "Balance",
+      "A shortcut",
+      "Two supplies",
+      "The ladder",
+      "Node 2 row",
+      "Solve the rows",
+      "Why no loops?",
+      "Cable runs",
+      "Which method?",
+      "Earth"
+     ],
+     "value": 0
+    },
+    {
+     "id": "va",
+     "kind": "control",
+     "label": "Node A",
+     "min": 24,
+     "max": 28,
+     "step": 0.01,
+     "log": false,
+     "value": 26,
+     "shown": false
+    },
+    {
+     "id": "v1",
+     "kind": "control",
+     "label": "Node 1",
+     "min": 0,
+     "max": 26,
+     "step": 0.01,
+     "log": false,
+     "value": 16,
+     "shown": false,
+     "snap": [
+      14
+     ]
+    },
+    {
+     "id": "v2",
+     "kind": "control",
+     "label": "Node 2",
+     "min": 0,
+     "max": 26,
+     "step": 0.01,
+     "log": false,
+     "value": 10,
+     "shown": false,
+     "snap": [
+      8
+     ]
+    }
+   ],
+   "actions": [
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Solve",
+    "Back",
+    "Continue",
+    "Start again",
+    "Demonstration"
+   ],
+   "answers": [
+    {
+     "id": "a-chg",
+     "answer": 12,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-bal",
+     "answer": 25.49,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-two",
+     "answer": 24.55,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-diag",
+     "answer": 1.25,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-cab",
+     "answer": 62.5,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-earth",
+     "answer": 44,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T13:51:45.391Z",
+  "applied": [
+   {
+    "path": "explain.text",
+    "problem": "\"Only the current law is left, one equation at each free node\" fails when a voltage source joins two free nodes: their voltages are tied by the source, and that constraint replaces one current equation. A specialist would expect the exception named."
+   },
+   {
+    "path": "practice.text",
+    "problem": "The safety line \"Work out a DC system's voltages before you touch it\" reads as if a calculation makes touching safe; it must say isolate and prove dead first. The rule of thumb also says an out-of-range answer always \"has a sign slip\", when any slip can cause it."
+   }
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}

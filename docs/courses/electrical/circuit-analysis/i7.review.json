@@ -1,0 +1,80 @@
+{
+  "scores": { "lands": 4, "why": 4, "cause": 4, "trade": 4, "honest": 5, "pleasure": 4 },
+  "findings": [
+    {
+      "severity": "fix",
+      "where": "Screen 9, typed answer 150.6 V",
+      "what": "Screen 8, the screen just before, says the answer in words (\"The heaters see 150.6, 260.8 and 301.1 V\") and shows it on the corner tags, so Dan can type 150.6 from memory without doing the complex subtraction; ask for a voltage he has not seen yet, e.g. the 440 V case (corner 254.0 V, star point 90.7 − j31.4 V, answer 166.3 V, slips 254.0, 163.3 real part only and 158.0 = 254.0 − 96.0), which screen 10 then confirms."
+    },
+    {
+      "severity": "fix",
+      "where": "Screen 14, typed answer 26.5 A",
+      "what": "This is the same delta (22, 44 and 22 Ω on 440 V) whose line currents screen 12 gives in words (\"The lines carry 34.6, 26.5 and 26.5 A\"), and the 34.6 A slip's hint even names line L1, so 26.5 can be recalled rather than worked; use a delta he has not seen, e.g. an 11 Ω L2–L3 load taking 40 A at −90°, so that line L2 = −j40 − (17.32 + j10) = −17.32 − j50 A, which is 52.9 A (slips 20 and 60 A)."
+    },
+    {
+      "severity": "fix",
+      "where": "write() / NB constant, screen 8 text and the Whys at 360 px",
+      "what": "NB is a plain space (0x20), where i6 uses U+00A0, so UNIT_GAP changes nothing and units can wrap away from their numbers: I simulated the wrap in Inter, set to match the 360 px shots' 294 px column, and screen 8 breaks \"86.9 / V towards L1\" at every size that matches, and Whys such as screen 14's can break \"26.5 / A.\"; set NB to '\\u00a0'."
+    },
+    {
+      "severity": "polish",
+      "where": "Screen 8 text and screen 7 Why",
+      "what": "\"Moves 86.9 V towards L1\" and \"moves towards the heaviest heater's corner\" are only roughly true: the shift points along the neutral current, 19° below L1 towards L2 (82.1 − j28.5 V), so add one sentence saying the 10 Ω and 20 Ω heaters both pull, which is exactly why L3's corner, not L2's, ends furthest away."
+    },
+    {
+      "severity": "polish",
+      "where": "Screens 4, 8 and 10, the live controls",
+      "what": "No screen invites Dan to use the heater steppers, the neutral link or the supply choice, and the brief's key moment (\"when you drag the neutral link out\") is only played automatically, so add one read-safe line such as \"Set all three heaters alike and the mark lands on the total\" on screen 4 and \"Put the link back in and the dot snaps to N\" on screen 8."
+    },
+    {
+      "severity": "polish",
+      "where": "Screen 4 words beside the live steppers (moved shot)",
+      "what": "The words fix the figures at 10, 20 and 40 Ω (\"The bars stack to 9257.5 W\"), but after a move the tile reads 1984 W and no 10 Ω heater exists, so open with \"At 10, 20 and 40 Ω,\" so the words stay true while he plays."
+    },
+    {
+      "severity": "polish",
+      "where": "Screen 4 moved state, the tip-to-tail currents card",
+      "what": "With all three heaters at 80 Ω the 2.88 A chain shrinks to a blob of overlapping arrowheads with three labels crowded round it, so the arrows closing to zero cannot be seen; scale the chain to its largest current or give it a minimum size."
+    },
+    {
+      "severity": "polish",
+      "where": "Screen 12 text",
+      "what": "\"Each corner joins two loads. So each line carries the difference\" skips the reason: with the currents named round the ring, one load's current leaves the corner and the other's arrives, so the current law makes the line current leaving minus arriving."
+    },
+    {
+      "severity": "polish",
+      "where": "Screen 13 Why",
+      "what": "The Why gives 57.5 V, 172.5 V and 263.5 V with no reason, so add that the two 20 Ω heaters pull equally, so the star point slides straight towards the 10 Ω corner and both lighter heaters rise above 230 V."
+    },
+    {
+      "severity": "polish",
+      "where": "Screen 10 text",
+      "what": "In 84 words one screen carries four ideas (every voltage depends on all three, equal loads stay centred, the lightest goes over, ships' 440 V with its three new figures), and three unequal heaters in star on an insulated 440 V system is not a realistic load, so move the equal-loads point onto screen 8 and tie the 440 V case to a three-phase heater bank that loses an element, which is screen 11's case."
+    },
+    {
+      "severity": "polish",
+      "where": "Screens 6 and 10 (the analogy and safety note are in the JSON only)",
+      "what": "A steps lesson shows neither the analogy nor the practice text, so the screens never link to the shifting voltage triangle he met in Insulated systems and never say that a load-side neutral can sit 86.9 V from the supply's after a broken neutral; one sentence for each would build on what he knows and carry the safety point."
+    },
+    {
+      "severity": "polish",
+      "where": "Screen 11 task",
+      "what": "The task gives away the key insight (\"That leaves the 10 Ω and 20 Ω heaters in series across L1 and L2\"), which turns the puzzle into a plain divider, so leave that step for the hint and shorten the task to four sentences."
+    },
+    {
+      "severity": "polish",
+      "where": "Screen 1, the opening state",
+      "what": "The lesson opens on a still three-arrow star with nothing to move, and the voltage triangle, dot and neutral link only appear on screen 2, so drawing the balanced recall on the triangle with the dot on N would show the main picture from the first screen."
+    },
+    {
+      "severity": "polish",
+      "where": "Analogy, breaks text",
+      "what": "\"So the shift changes little but the voltage to earth\" reads garbled; say \"so the shift changes nothing but each line's voltage to earth\"."
+    },
+    {
+      "severity": "polish",
+      "where": "Lesson against the brief",
+      "what": "The brief promised the public 5 percent unbalance limit, but no screen has it, so either add it as one sentence on screen 10 or note that the brief changed."
+    }
+  ]
+}

@@ -1,0 +1,637 @@
+{
+  "iid": "i3",
+  "title": "Nodal analysis: node voltages and conductance",
+  "predict": null,
+  "interactive": {
+    "brief": "The one thing you should see is this. As you drag a node's post up and down, each branch's arrow resizes to conductance times height difference. The node's badge clears from red only at the balancing height.",
+    "title": "Find the node voltage",
+    "controls": [
+      {
+        "id": "step",
+        "label": "Screen",
+        "min": 0,
+        "max": 14,
+        "step": 1,
+        "value": 0,
+        "unit": ""
+      }
+    ],
+    "outputs": [],
+    "whatAmILookingAt": "Fifteen small screens share one live picture of posts. The circuit is drawn as posts standing on a floor. The floor is the reference node, at 0 V. Every other node is a post, and its height is its node voltage, read on a scale up the left side. Each branch is a line between the tops of two posts, or from a post's top down to the floor. Each branch carries a current arrow pointing down the slope, from the higher end to the lower. The arrow's length is its current. Each branch's resistance and conductance sit stacked in a small tag beside its middle, \"0.1 Ω\" above \"10 S\". Each arrow's reading sits just past its tip, on the side away from the other branches. So no two labels overlap at 340 px. A post fixed by a source is drawn solid with a small lock. It cannot be dragged. A free post has a round handle on top and a badge above it. A short dashed line joins the badge down to its post.\n\nScene 1 is lesson 1's DC bus. The return bar is the floor. The charger's + end is a post locked at 27 V. The battery's + end is a post locked at 25 V. Node A, the bus, is a free post between them. The charger's 0.1 Ω joins its post to node A, and so does the battery's 0.1 Ω. Each is 10 S. The 2.5 Ω load runs from node A down to the floor, and it is 0.4 S. The scale has a zigzag break. So 23 to 28 V fills most of the height, and the small gaps between the posts show clearly. Node A drags from 24 to 28 V in steps of 0.01 V and opens at 26 V.\n\nScene 2 is lesson 2's ladder. The bottom rail is the floor. The left source's + end is a post locked at 24 V. The right source's + end is a post locked at 12 V. Nodes 1 and 2, the tops of the two rungs, are free posts. A 1 Ω, 1 S, joins the 24 V post to node 1. Each 2 Ω rung, 0.5 S, runs from its node down to the floor. The top 2 Ω, 0.5 S, joins node 1 to node 2. The 4 Ω, 0.25 S, joins node 2 to the 12 V post. The scale runs from 0 to 26 V with no break. The free posts drag in steps of 0.01 V and open at 16 V and 10 V. Under the picture sits the grid, two rows with a V₁ column, a V₂ column and a right side.\n\nThe rule: each branch's current is its conductance times the height difference of its two ends. Conductance is 1 ÷ R, in siemens. It reads as amps for each volt. The badge on a free post adds the currents arriving and takes away those leaving. It shows the sum in amps to two decimals. It stays red while the sum is not zero, and turns to plain ink at 0.00 A. That balancing height is the node voltage. At 25.49 V node A's badge reads 0.00 A. Tap a branch and its working shows on its own line under the picture, such as \"Charger: 10 S × (27 − 26) V = 10.00 A\". A Solve button settles every free post at once at its balancing height. A counter in the corner reads windows against free nodes. It shows 2 windows and 1 free node for the bus, and 3 windows and 2 free nodes for the ladder. On a phone the counter's two figures sit on separate lines.\n\nScreen 1, show. The words: \"Nodal analysis gives each junction a voltage, not each window a ring. Choose one node as the floor and call it 0 V. Here it is the return bar. This floor is the reference node. Every other node stands as a post. Its height is its voltage above the floor. The charger fixes its post at 27 V. The battery fixes its post at 25 V. Only the bus post, node A, is free. One free post means one equation.\" Read: the same words. Still: scene 1 with node A at 26 V, the arrows showing and the badge hidden.\n\nScreen 2, do, choices. An insulated DC bus is drawn: two poles 220 V apart, each with a leak to earth. \"A 220 V insulated DC bus has a leak from each pole to earth. The + pole's leak is 100 kΩ and the − pole's is 25 kΩ. Earth is a node between them. Which pole does earth sit nearer?\" Choices: \"The − pole, through the lower resistance\" (right); \"The + pole, through the higher resistance\"; \"Halfway, whatever the resistances\". Why: \"The same leak current flows through both resistances in turn. The 25 kΩ needs a quarter of the voltage the 100 kΩ needs. So earth sits nearer the − pole.\" Read: the question. Still: false.\n\nScreen 3, show. The words: \"Each branch carries current down the slope, from the higher post to the lower. Nodal measures each branch by its conductance, G = 1 ÷ R, in siemens.[^1] The charger's 0.1 Ω is 10 S. It passes 10 A for every volt across it. The 2.5 Ω load is 0.4 S. So a branch's current is its conductance times the height difference. Drag node A's post, and every arrow resizes to match.\" Read: \"Each branch's current is its conductance times the height difference across it. With node A at 26 V, the charger sends 10 × 1 = 10 A into it. The battery takes 10 × 1 = 10 A. The load takes 0.4 × 26 = 10.4 A.\" Still: scene 1 with node A at 26 V, the arrows and readings showing, the badge hidden.\n\nScreen 4, do, a typed answer. Scene 1, with node A at 25.8 V and the charger's reading hidden. \"Node A's post is dragged to 25.8 V. What current flows in the charger's branch?\" Answer: 12 A. Slips: 0.12 A; 258 A Why: \"10 S × (27 − 25.8) V = 10 × 1.2 = 12 A. It flows down the slope, from the charger's post into node A.\" Read: the question. Still: node A at 25.8 V.\n\nScreen 5, show. The words: \"The badge on node A adds the currents in and takes away the currents out. At 26 V the charger sends in 10 A. The battery and the load take out 10 A and 10.4 A. So the badge reads −10.40 A, in red. More leaves than arrives, so the post is too high. Drag it down. The charger's arrow grows, and the other two shrink. At one height only, the badge reads 0.00 A and turns from red to ink. That height is the node voltage.\" Read: \"With node A at 26 V, the badge reads −10.40 A, in red. More current leaves than arrives, so the post is too high. As the post comes down, the charger's current grows and the other two shrink. The badge reads 0.00 A at one height only, the node voltage.\" Still: node A at 26 V, the badge reading −10.40 A in red.\n\nScreen 6, do, a typed answer. Scene 1, node A at a hidden trial height of 26 V, its badge −10.40 A in red. A right answer settles it at 25.49 V. \"Find the height where node A's badge reads 0.00 A. Call node A's voltage V. Write in equals out, then solve.\" Answer: 25.49 V. Slips: 26 V; 26.53 V Why: \"In equals out: 10 × (27 − V) + 10 × (25 − V) = 0.4 × V. So 520 = 20.4 × V, and V = 25.49 V. These are lesson 1's currents, from one equation instead of three.\" Read: the question. Still: false.\n\nScreen 7, show. The words: \"You wrote no loop equation. Each post has one height, so any walk round a loop of posts ends where it began. The voltage law holds by itself. The balance also gives a shortcut for one node. Multiply each source's voltage by its branch's conductance and add them. Then divide by the node's total conductance. (27 × 10 + 25 × 10) ÷ (10 + 10 + 0.4) = 25.49 V. This is called Millman's theorem.\" Read: the same words. Still: node A balanced at 25.49 V, badge 0.00 A, the shortcut written under the picture.\n\nScreen 8, do, a typed answer. A new bus is drawn as posts: locked posts at 26 V and 24 V, a free bus post, and a load down to the floor. \"Two DC supplies feed one bus. One is 26 V behind 0.2 Ω. The other is 24 V behind 0.5 Ω. The bus feeds a 4 Ω load. What is the bus voltage?\" Answer: 24.55 V. Slips: 25 V; 25.43 V Why: \"The conductances are 5 S, 2 S and 0.25 S. (26 × 5 + 24 × 2) ÷ (5 + 2 + 0.25) = 178 ÷ 7.25 = 24.55 V.\" Read: the question. Still: the bus post shown as ?, at a hidden trial height of 25.2 V, its badge −4.70 A in red. A right answer settles it at 24.55 V.\n\nScreen 9, show. The words: \"Lesson 2's ladder has three windows. Its sources lock the end posts at 24 V and 12 V. Only the rung tops, nodes 1 and 2, are free, so write one row for each. Node 1 touches 1 + 0.5 + 0.5 = 2 S, and shares 0.5 S with node 2. So its row is 2V₁ − 0.5V₂ = 24. The diagonal holds every conductance touching the node. Off it goes minus each conductance shared with the other free node. On the right goes each locked post's voltage times its conductance, here 24 × 1.\" Read: the same words. Still: scene 2, posts at 16 V and 10 V, row 1 filled in and row 2 blank.\n\nScreen 10, do, a typed answer. Scene 2, node 2's branches lit and its diagonal showing ?. \"Node 2 touches the second rung, the top 2 Ω from node 1 and the 4 Ω to the 12 V post. What goes on the diagonal of its row?\" Answer: 1.25 S. Slips: 1 S; 8 S Why: \"0.5 + 0.5 + 0.25 = 1.25 S. Off the diagonal goes −0.5, shared with node 1. On the right goes 0.25 × 12 = 3 A. So row 2 is −0.5V₁ + 1.25V₂ = 3.\" Read: the question. Still: node 2's diagonal shown as ?.\n\nScreen 11, show. The words: \"Solve the two rows and the posts settle at 14 V and 8 V. Every current follows. The first rung carries 14 × 0.5 = 7 A and the second 8 × 0.5 = 4 A. Those match the rings from lesson 2. The counter shows why nodal was quicker here. The ladder has three windows but only two free nodes. Count both before you start. The method with fewer equations is usually quicker.\" Read: the same words. Still: scene 2 solved, posts at 14 V and 8 V, both badges 0.00 A, the counter at 3 windows and 2 free nodes.\n\nScreen 12, do, choices, mixed. Scene 2 at 14 V and 8 V, with no badges. \"The ladder has three windows, yet nodal wrote no voltage-law equation for any of them. Why not?\" Choices: \"Each post has one height, so a walk round any window ends where it began\" (right); \"The sources fix the voltages, so the windows need no equation\"; \"Nodal skips the voltage law, so its answers are only close\". Why: \"Each node has one voltage, like a post with one height. Round a window, the rises and drops are differences of those heights. They add to zero by themselves. So only the current law needs writing.\" After a right answer the middle window lights up and the working reads: Round the middle window: (14 − 8) + (8 − 0) + (0 − 14) = 0 V. Read: the question. Still: false.\n\nScreen 13, do, a typed answer, mixed. Two posts, a switchboard and a pump, are joined by two cable runs side by side, 30 m and 50 m. \"A pump's supply runs over two lengths of the same cable in parallel, 30 m and 50 m. Both join the same two nodes. What percentage of the current does the 30 m run carry?\" Answer: 62.5 %. Slips: 50 %; 37.5 % Why: \"Both runs join the same two posts, so they see the same voltage. Each carries its conductance times that voltage. A cable's resistance grows in step with its length. So its conductance goes as 1 ÷ length. 1/30 against 1/50 is 5 to 3. So the 30 m run carries 5 ÷ 8 = 62.5 %. Unequal runs do not share equally.\" Read: the question. Still: false.\n\nScreen 14, do, choices, mixed. A bridge is drawn: a supply and five resistors, with 4 nodes and 3 windows. \"This bridge has a supply and five resistors. It has 4 nodes and 3 windows. The supply joins two of the nodes directly. Which method needs fewer equations?\" Choices: \"Nodal, with 2 equations against mesh's 3\" (right); \"Mesh, with 3 equations against nodal's 4\"; \"Neither, as both need 3\". Why: \"Take one end of the supply as the reference. Its other end is then fixed. Of 4 nodes, only 2 are free, so nodal needs 2 equations. Mesh needs one for each window, so 3.\" Read: the question. Still: false.\n\nScreen 15, do, a typed answer, mixed. The insulated bus from screen 2, drawn as posts with the − pole as the floor. \"Back to the 220 V insulated DC bus. Take the − pole as the reference, so the + pole is a post locked at 220 V. Earth is one free node. It is joined through 100 kΩ to the + pole and 25 kΩ to the − pole. How far above the − pole does earth sit?\" Earth stands at a hidden trial height of 120 V, its badge −3.80 mA in red. A right answer settles it at 44 V. Answer: 44 V. Slips: 176 V; 110 V Why: \"The conductances are 10 µS and 40 µS. (220 × 10 + 0 × 40) ÷ (10 + 40) = 44 V. So earth sits 44 V above the − pole and 176 V below the + pole. Any node can be the reference.\" Read: the question. Still: false.\n\nSome screens show an idea and the rest ask you to try it. The closing line points to Thevenin and Norton. Seen from two terminals, a whole network acts like one source behind one resistance.",
+    "ignores": "A post's height is a picture of voltage, not a place. The posts' spacing means nothing. A red badge is only a wrong trial height on paper. In the real circuit, the currents at a junction always balance. The sources are fixed voltages behind small resistances. The wires and the bottom rail have no resistance. The loads are fixed resistances. A real battery's voltage drifts with its charge. Many real loads change their current as the voltage changes. Every figure is an example value.",
+    "numbers": [
+      {
+        "label": "Number of screens",
+        "value": 15,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger voltage, in volts",
+        "value": 27,
+        "kind": "assumed"
+      },
+      {
+        "label": "Battery voltage, in volts",
+        "value": 25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger and battery internal resistance, in ohms",
+        "value": 0.1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Load resistance on the bus, in ohms",
+        "value": 2.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger and battery branch conductance, in siemens",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Load conductance on the bus, in siemens",
+        "value": 0.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Node A drag range, lowest, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Node A drag range, highest, in volts",
+        "value": 28,
+        "kind": "assumed"
+      },
+      {
+        "label": "Post drag step, in volts",
+        "value": 0.01,
+        "kind": "assumed"
+      },
+      {
+        "label": "Node A opening height, in volts",
+        "value": 26,
+        "kind": "assumed"
+      },
+      {
+        "label": "Scale break, lower end of the stretched part, in volts",
+        "value": 23,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger current with node A at 26 V, in amps",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery current with node A at 26 V, in amps",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current with node A at 26 V, in amps",
+        "value": 10.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Badge with node A at 26 V, in amps",
+        "value": -10.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Node A voltage, balanced, in volts",
+        "value": 25.49,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger current, balanced, in amps",
+        "value": 15.1,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery charging current, balanced, in amps",
+        "value": 4.9,
+        "kind": "computed"
+      },
+      {
+        "label": "Load current, balanced, in amps",
+        "value": 10.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger gap above the bus, balanced, in volts",
+        "value": 1.51,
+        "kind": "computed"
+      },
+      {
+        "label": "Battery gap below the bus, balanced, in volts",
+        "value": 0.49,
+        "kind": "computed"
+      },
+      {
+        "label": "Sum of source voltage times conductance, in amps",
+        "value": 520,
+        "kind": "computed"
+      },
+      {
+        "label": "Total conductance at node A, in siemens",
+        "value": 20.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Node A test height, in volts",
+        "value": 25.8,
+        "kind": "assumed"
+      },
+      {
+        "label": "Charger current with node A at 25.8 V, in amps",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Charger gap at 25.8 V, in volts",
+        "value": 1.2,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, resistance used as conductance, in amps",
+        "value": 0.12,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, height used for difference, in amps",
+        "value": 258,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, halfway with no load, in volts",
+        "value": 26,
+        "kind": "computed"
+      },
+      {
+        "label": "Slip, load counted in, in volts",
+        "value": 26.53,
+        "kind": "computed"
+      },
+      {
+        "label": "Windows in the bus",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Free nodes in the bus",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Equations lesson 1 used for the bus",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-supply bus, first supply, in volts",
+        "value": 26,
+        "kind": "assumed"
+      },
+      {
+        "label": "Two-supply bus, first supply resistance, in ohms",
+        "value": 0.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Two-supply bus, second supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Two-supply bus, second supply resistance, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Two-supply bus, load, in ohms",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Two-supply bus, first conductance, in siemens",
+        "value": 5,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-supply bus, second conductance, in siemens",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-supply bus, load conductance, in siemens",
+        "value": 0.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-supply bus, numerator, in amps",
+        "value": 178,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-supply bus, total conductance, in siemens",
+        "value": 7.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-supply bus voltage, in volts",
+        "value": 24.55,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-supply slip, equal weights, in volts",
+        "value": 25,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-supply slip, load left out, in volts",
+        "value": 25.43,
+        "kind": "computed"
+      },
+      {
+        "label": "Ladder left source, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ladder right source, in volts",
+        "value": 12,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ladder left top resistor, in ohms",
+        "value": 1,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ladder rungs and middle top resistor, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ladder right top resistor, in ohms",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ladder left top conductance, in siemens",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Ladder 2 Ω conductance, in siemens",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Ladder 4 Ω conductance, in siemens",
+        "value": 0.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Ladder scale top, in volts",
+        "value": 26,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ladder node 1 opening height, in volts",
+        "value": 16,
+        "kind": "assumed"
+      },
+      {
+        "label": "Ladder node 2 opening height, in volts",
+        "value": 10,
+        "kind": "assumed"
+      },
+      {
+        "label": "Node 1 diagonal, in siemens",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Node 2 diagonal, in siemens",
+        "value": 1.25,
+        "kind": "computed"
+      },
+      {
+        "label": "Shared entry, in siemens",
+        "value": -0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Node 1 right side, in amps",
+        "value": 24,
+        "kind": "computed"
+      },
+      {
+        "label": "Node 2 right side, in amps",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Node 1 voltage, in volts",
+        "value": 14,
+        "kind": "computed"
+      },
+      {
+        "label": "Node 2 voltage, in volts",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "First rung current, in amps",
+        "value": 7,
+        "kind": "computed"
+      },
+      {
+        "label": "Second rung current, in amps",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Windows in the ladder",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Free nodes in the ladder",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Node 2 slip, 4 Ω left out, in siemens",
+        "value": 1,
+        "kind": "computed"
+      },
+      {
+        "label": "Node 2 slip, ohms added, in siemens",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Insulated bus voltage, in volts",
+        "value": 220,
+        "kind": "assumed"
+      },
+      {
+        "label": "Leak from the + pole, in kilohms",
+        "value": 100,
+        "kind": "assumed"
+      },
+      {
+        "label": "Leak from the − pole, in kilohms",
+        "value": 25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Leak conductance from the + pole, in microsiemens",
+        "value": 10,
+        "kind": "computed"
+      },
+      {
+        "label": "Leak conductance from the − pole, in microsiemens",
+        "value": 40,
+        "kind": "computed"
+      },
+      {
+        "label": "Earth above the − pole, in volts",
+        "value": 44,
+        "kind": "computed"
+      },
+      {
+        "label": "Earth below the + pole, in volts",
+        "value": 176,
+        "kind": "computed"
+      },
+      {
+        "label": "Earth slip, halfway, in volts",
+        "value": 110,
+        "kind": "computed"
+      },
+      {
+        "label": "Cable run lengths, in metres",
+        "value": 30,
+        "kind": "assumed"
+      },
+      {
+        "label": "Longer cable run, in metres",
+        "value": 50,
+        "kind": "assumed"
+      },
+      {
+        "label": "Share of the 30 m run, in percent",
+        "value": 62.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Share of the 50 m run, in percent",
+        "value": 37.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Equal-share slip, in percent",
+        "value": 50,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge nodes",
+        "value": 4,
+        "kind": "assumed"
+      },
+      {
+        "label": "Bridge windows",
+        "value": 3,
+        "kind": "computed"
+      },
+      {
+        "label": "Bridge resistors",
+        "value": 5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Bridge free nodes",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example supply, in volts",
+        "value": 24,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example first cable, in ohms",
+        "value": 0.25,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example first cable, in siemens",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example load 1, in ohms",
+        "value": 2.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example load 1, in siemens",
+        "value": 0.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example second cable, in ohms",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example second cable, in siemens",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example load 2, in ohms",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Worked example load 2, in siemens",
+        "value": 0.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example node 1 diagonal, in siemens",
+        "value": 6.4,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example node 2 diagonal, in siemens",
+        "value": 2.5,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example node 1 right side, in amps",
+        "value": 96,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example determinant",
+        "value": 12,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example node 1 voltage, in volts",
+        "value": 20,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example node 2 voltage, in volts",
+        "value": 16,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example first cable current, in amps",
+        "value": 16,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example load currents and second cable, in amps",
+        "value": 8,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example supply power, in watts",
+        "value": 384,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example first cable power, in watts",
+        "value": 64,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example second cable power, in watts",
+        "value": 32,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example load 1 power, in watts",
+        "value": 160,
+        "kind": "computed"
+      },
+      {
+        "label": "Worked example load 2 power, in watts",
+        "value": 128,
+        "kind": "computed"
+      },
+      {
+        "label": "Two-supply bus trial height, in volts",
+        "value": 25.2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Two-supply badge at the trial height, in amps",
+        "value": -4.7,
+        "kind": "computed"
+      },
+      {
+        "label": "Earth trial height, in volts",
+        "value": 120,
+        "kind": "assumed"
+      },
+      {
+        "label": "Earth badge at the trial height, in milliamps",
+        "value": -3.8,
+        "kind": "computed"
+      }
+    ]
+  },
+  "explain": {
+    "text": "Nodal analysis gives each junction a voltage, measured above one junction you choose as 0 V. Then it writes one current equation at each junction. The currents in equal the currents out. Solving that set of current-law equations gives the unknown node voltages.[^2] Every branch current then follows from the voltages.\n\nPick one node as the floor and call it 0 V. It is the [[reference node]]. Every other node's voltage above it is its [[node voltage]]. Picture each node as a post whose height is its node voltage. A branch joins two posts, and current flows down the slope from the higher to the lower. Its current is the height difference divided by its resistance. Nodal turns that divide into a multiply. It uses [[conductance]], G = 1 ÷ R, measured in siemens, S.[^1] A 0.1 Ω has a conductance of 10 S, so it passes 10 A for every volt across it. So each branch's current is its conductance times the height difference across it. With the reference chosen, a network of n nodes leaves n − 1 unknown node voltages.[^3] A voltage source from a node to the reference fixes that node. That removes another unknown. The voltage law needs no equation of its own. Each post has one height, so a walk round any loop of posts comes back to where it started. Only the current law is left, one equation at each free node. A source joining two free nodes is the exception. It ties their two voltages together. That tie replaces one of their current equations. The source's own current is unknown in advance.[^4] So the two nodes' current equations are added into one, and that current cancels.\n\nTake the charger and battery on the DC bus again. The return bar is the reference. Each source is drawn as a fixed voltage behind its 0.1 Ω. The point between the charger and its 0.1 Ω is a node fixed at 27 V. The battery's point is fixed at 25 V. Only the bus, node A, is free, so one equation does it. The two 0.1 Ω resistances are 10 S each, and the 2.5 Ω load is 0.4 S. At node A, in equals out: 10 × (27 − V) + 10 × (25 − V) = 0.4 × V. So 520 = 20.4 × V, and V = 25.49 V. The currents follow. The charger gives 10 × 1.51 = 15.10 A. The battery takes 10 × 0.49 = 4.90 A on charge. The load takes 0.4 × 25.49 = 10.20 A. Lesson 1 needed three equations for the same answers. One node gives a shortcut. Multiply each source's voltage by its branch's conductance and add them. Then divide by the node's total conductance. This is called Millman's theorem.\n\nWith more free nodes, write one row for each. Count every branch's current as leaving the node. Each leaving current is a conductance times the node's own voltage minus the other end's. So the node's own voltage is multiplied by every conductance that touches it. Their total goes on the diagonal. A neighbouring free node's voltage is multiplied by minus the conductance shared with it. A post fixed by a source has a known voltage. So its voltage times the conductance joining it moves to the right side. A current source feeding the node is a known current too. It goes straight onto the right side. Each shared conductance appears in both nodes' rows. So the grid mirrors across its diagonal, like the mesh grid. Lesson 2's ladder has three windows but only two free nodes. Its rows are 2V₁ − 0.5V₂ = 24 and −0.5V₁ + 1.25V₂ = 3. They give 14 V and 8 V. So the rungs carry 14 × 0.5 = 7 A and 8 × 0.5 = 4 A, as the rings did. Count windows and free nodes before you start. The method with fewer equations is usually quicker.\n\n**Choose a reference node and give every other node a voltage. Write in equals out at each free node. Each branch carries its conductance times the voltage across it, with G = 1 ÷ R in siemens.[^1]**"
+  },
+  "analogy": {
+    "text": "Clip your meter's black lead to the return bar and leave it there. Touch the red probe on each junction in turn. Each reading is that junction's node voltage. The voltage across any part is the difference of the readings at its two ends. Multiply it by the part's conductance and you have its current. Nodal analysis does the same on paper, with the black lead parked on the reference node.",
+    "breaks": "With a meter, the circuit gives you the readings. On paper the free node voltages are unknown. You find them by making the currents balance at each node. A real meter also draws a tiny current of its own. A node voltage on paper draws none."
+  },
+  "practice": {
+    "text": "**Safety first:** this is paper work. Work out a DC system's voltages on paper first. Before you touch it, isolate it and prove it dead. Measure only with meters and leads rated for the system.\n\n- Choose the reference node. The easiest is usually the node where most branches and most sources' − ends meet.\n- Mark every post a voltage source fixes. Its voltage is known.\n- Name each free node's voltage: V₁, V₂ and so on.\n- Turn every resistance into a conductance, G = 1 ÷ R, in siemens.\n- For each free node, put the total conductance touching it on the diagonal.\n- Off the diagonal, put minus each conductance it shares with another free node. Put 0 where free nodes do not touch.\n- On the right, put each fixed post's voltage times the conductance joining it. Add any current source feeding the node. Take away any that draws current out of it.\n- Check the grid mirrors across its diagonal. Then solve it with your matrix tools.\n- Get each branch current as its conductance times the voltage across it.\n- Check that the power given equals the power taken.\n\n**Rule of thumb:** a node joined only through resistances sits between the highest and lowest posts it is joined to. An answer outside that range points to a slip, often in the signs.\n\n**Rule of thumb:** count windows and free nodes first. Use the method with fewer equations.\n\n**Worked example:** say a 24 V supply feeds a radial run with two loads. These are example values, with a far bigger drop than a real design would allow. Each cable value includes its outgoing and return conductors. So the return bar can be the reference. The first cable runs to node 1. It is 0.25 Ω, which is 4 S. A 2.5 Ω load, 0.4 S, sits at node 1. The second cable runs from node 1 to node 2. It is 0.5 Ω, which is 2 S. A 2 Ω load, 0.5 S, sits at node 2. Node 1 touches 4 + 0.4 + 2 = 6.4 S. Its right side is 4 × 24 = 96 A. Node 2 touches 2 + 0.5 = 2.5 S, with nothing fixed beside it. The grid is 6.4V₁ − 2V₂ = 96 and −2V₁ + 2.5V₂ = 0. Its determinant is 16 − 4 = 12. Solving gives V₁ = 20 V and V₂ = 16 V. The first cable carries 4 × (24 − 20) = 16 A. Load 1 takes 0.4 × 20 = 8 A. The second cable carries 2 × (20 − 16) = 8 A. Load 2 takes 0.5 × 16 = 8 A. Node 1 balances, with 16 A in and 8 + 8 A out. The supply gives 24 × 16 = 384 W. The cables take 64 W and 32 W, and the loads take 160 W and 128 W. Together that is 384 W.\n\n**Common mistakes**\n- Adding ohms on the diagonal. Turn each resistance into siemens first.\n- Mixing signs, with some currents counted leaving and others arriving. Count them all one way.\n- Leaving out a branch at a node, often the load down to the reference.\n- Writing an equation for a post a voltage source already fixes. Its voltage is known.\n- Thinking parallel branches carry the same current. They share the same voltage. The current splits by conductance.\n- Thinking the reference must be earth. Any node will do."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+    {
+      "n": 1,
+      "title": "Node Voltage Method | DC Network Analysis | Electronics Textbook",
+      "url": "http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method",
+      "quote": "Additionally, resistor values in ohms are replaced by equivalent conductances (G = 1/R) with units of siemens (S)."
+    },
+    {
+      "n": 2,
+      "title": "Node Voltage Method | DC Network Analysis | Electronics Textbook",
+      "url": "http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method",
+      "quote": "The node voltage method of DC network analysis solves for unknown voltages at circuit nodes in terms of a system of Kirchhoff’s current law (KCL) equations."
+    },
+    {
+      "n": 3,
+      "title": "Title",
+      "url": "https://d1b10bmlvqabco.cloudfront.net/attach/icgvkl3p4x5m0/gyor3wfgyon205/if0gzqqzwtg7/ee16_electronics.pdf",
+      "quote": "This reduces the number of unknowns to n − 1, where n is the number of nodes."
+    },
+    {
+      "n": 4,
+      "title": "Fundamentals of Electric Circuits, sixth edition - Celka",
+      "url": "https://celka.fr/ocw/electronic/bases-elec1/pdf/Fundamentals.pdf",
+      "quote": "There is no way of knowing the current through a voltage source in advance. However, KCL must be satisfied at a supernode like any other node."
+    }
+  ]
+}

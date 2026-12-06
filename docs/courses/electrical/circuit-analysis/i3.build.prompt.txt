@@ -1,0 +1,523 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Circuit analysis
+Idea: Nodal analysis: node voltages and conductance (Give each junction a voltage above one chosen reference junction, then write one current equation per junction using conductance, which is 1 ÷ R in siemens.)
+Kind: skill
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is this. As you drag a node's post up and down, each branch's arrow resizes to conductance times height difference. The node's badge clears from red only at the balancing height.
+Title (the app shows it above the frame, so do not repeat it): Find the node voltage
+The rule (the app shows it just above the frame, under "What you're looking at"): Fourteen small screens share one live picture of posts. The circuit is drawn as posts standing on a floor. The floor is the reference node, at 0 V. Every other node is a post, and its height is its node voltage, read on a scale up the left side. Each branch is a line between the tops of two posts, or from a post's top down to the floor. Each branch carries a current arrow pointing down the slope, from the higher end to the lower. The arrow's length is its current. Each branch's resistance and conductance sit stacked in a small tag beside its middle, "0.1 Ω" above "10 S". Each arrow's reading sits just past its tip, on the side away from the other branches. So no two labels overlap at 340 px. A post fixed by a source is drawn solid with a small lock. It cannot be dragged. A free post has a round handle on top and a badge above it.
+
+Scene 1 is lesson 1's DC bus. The return bar is the floor. The charger's + end is a post locked at 27 V. The battery's + end is a post locked at 25 V. Node A, the bus, is a free post between them. The charger's 0.1 Ω joins its post to node A, and so does the battery's 0.1 Ω. Each is 10 S. The 2.5 Ω load runs from node A down to the floor, and it is 0.4 S. The scale has a zigzag break. So 23 to 28 V fills most of the height, and the small gaps between the posts show clearly. Node A drags from 24 to 28 V in steps of 0.01 V and opens at 26 V.
+
+Scene 2 is lesson 2's ladder. The bottom rail is the floor. The left source's + end is a post locked at 24 V. The right source's + end is a post locked at 12 V. Nodes 1 and 2, the tops of the two rungs, are free posts. A 1 Ω, 1 S, joins the 24 V post to node 1. Each 2 Ω rung, 0.5 S, runs from its node down to the floor. The top 2 Ω, 0.5 S, joins node 1 to node 2. The 4 Ω, 0.25 S, joins node 2 to the 12 V post. The scale runs from 0 to 26 V with no break. The free posts drag in steps of 0.01 V and open at 16 V and 10 V. Under the picture sits the grid, two rows with a V₁ column, a V₂ column and a right side.
+
+The rule: each branch's current is its conductance times the height difference of its two ends. Conductance is 1 ÷ R, in siemens. It reads as amps for each volt. The badge on a free post adds the currents arriving and takes away those leaving. It shows the sum in amps to two decimals. It stays red while the sum is not zero, and turns to plain ink at 0.00 A. That balancing height is the node voltage. With node A at 26 V, the charger sends in 10 A. The battery takes 10 A and the load takes 10.4 A. So the badge reads −10.40 A. At 25.49 V it reads 0.00 A. The charger then gives 15.10 A, the battery takes 4.90 A on charge and the load takes 10.20 A. Tap a branch and its working shows on its own line under the picture, such as "Charger: 10 S × (27 − 26) V = 10.00 A". A Solve button settles every free post at once at its balancing height. A counter in the corner reads windows against free nodes. It shows 2 windows and 1 free node for the bus, and 3 windows and 2 free nodes for the ladder. On a phone the counter's two figures sit on separate lines.
+
+Screen 1, show. The words: "Nodal analysis gives each junction a voltage, not each window a ring. Choose one node as the floor and call it 0 V. Here it is the return bar. This floor is the reference node. Every other node stands as a post. Its height is its voltage above the floor. The charger fixes its post at 27 V. The battery fixes its post at 25 V. Only the bus post, node A, is free. One free post means one equation." Read: the same words. Still: scene 1 with node A at 26 V, the arrows showing and the badge hidden.
+
+Screen 2, do, choices. An insulated DC bus is drawn: two poles 220 V apart, each with a leak to earth. "A 220 V insulated DC bus has a leak from each pole to earth. The + pole's leak is 100 kΩ and the − pole's is 25 kΩ. Earth is a node between them. Which pole does earth sit nearer?" Choices: "The − pole, through the lower resistance" (right); "The + pole, through the higher resistance"; "Halfway, whatever the resistances". Hint for the second: "A lower resistance needs less voltage for the same current. Earth sits nearer that pole." Hint for the third: "Halfway only when both leaks are equal." Why: "The same leak current flows through both resistances in turn. The 25 kΩ needs a quarter of the voltage the 100 kΩ needs. So earth sits nearer the − pole." Read: the question. Still: false.
+
+Screen 3, show. The words: "Each branch carries current down the slope, from the higher post to the lower. Nodal measures each branch by its conductance, G = 1 ÷ R, in siemens.[^1] The charger's 0.1 Ω is 10 S. It passes 10 A for every volt across it. The 2.5 Ω load is 0.4 S. So a branch's current is its conductance times the height difference. Drag node A's post, and every arrow resizes to match." Read: "Each branch's current is its conductance times the height difference across it. With node A at 26 V, the charger sends 10 × 1 = 10 A into it. The battery takes 10 × 1 = 10 A. The load takes 0.4 × 26 = 10.4 A." Still: scene 1 with node A at 26 V, the arrows and readings showing, the badge hidden.
+
+Screen 4, do, a typed answer. Scene 1, with node A at 25.8 V and the charger's reading hidden. "Node A's post is dragged to 25.8 V. What current flows in the charger's branch?" Answer: 12 A. Slips: 0.12 A, hint "0.1 Ω is the resistance. Its conductance is 1 ÷ 0.1 = 10 S."; 258 A, hint "Use the height difference across the branch, 27 − 25.8 V." Why: "10 S × (27 − 25.8) V = 10 × 1.2 = 12 A. It flows down the slope, from the charger's post into node A." Read: the question. Still: node A at 25.8 V.
+
+Screen 5, show. The words: "The badge on node A adds the currents in and takes away the currents out. At 26 V the charger sends in 10 A. The battery and the load take out 10 A and 10.4 A. So the badge reads −10.40 A, in red. More leaves than arrives, so the post is too high. Drag it down. The charger's arrow grows, and the other two shrink. At one height only, the badge reads 0.00 A and turns from red to ink. That height is the node voltage." Read: "With node A at 26 V, the badge reads −10.40 A, in red. More current leaves than arrives, so the post is too high. As the post comes down, the charger's current grows and the other two shrink. The badge reads 0.00 A at one height only, the node voltage." Still: node A at 26 V, the badge reading −10.40 A in red.
+
+Screen 6, do, a typed answer. Scene 1, node A's height hidden. "Find the height where node A's badge reads 0.00 A. Call node A's voltage V. Write in equals out, then solve." Answer: 25.49 V. Slips: 26 V, hint "That is halfway between the sources, as if there were no load. The load's 0.4 S pulls the post down."; 26.53 V, hint "The load's current leaves node A. Count it with the currents out." Why: "In equals out: 10 × (27 − V) + 10 × (25 − V) = 0.4 × V. So 520 = 20.4 × V, and V = 25.49 V. These are lesson 1's currents, from one equation instead of three." Read: the question. Still: false.
+
+Screen 7, show. The words: "Rearranging that balance gives a shortcut for one node. Multiply each source's voltage by its branch's conductance and add them. Then divide by the node's total conductance. (27 × 10 + 25 × 10) ÷ (10 + 10 + 0.4) = 25.49 V. This is called Millman's theorem. You wrote no loop equation. Each post has one height, so any walk round a loop of posts ends where it began. The voltage law holds by itself." Read: the same words. Still: node A balanced at 25.49 V, badge 0.00 A, the shortcut written under the picture.
+
+Screen 8, do, a typed answer. A new bus is drawn as posts: locked posts at 26 V and 24 V, a free bus post, and a load down to the floor. "Two DC supplies feed one bus. One is 26 V behind 0.2 Ω. The other is 24 V behind 0.5 Ω. The bus feeds a 4 Ω load. What is the bus voltage?" Answer: 24.55 V. Slips: 25 V, hint "Weight each supply by its conductance, 5 S and 2 S, not equally."; 25.43 V, hint "The load's 0.25 S joins the node too. Add it to the bottom." Why: "The conductances are 5 S, 2 S and 0.25 S. (26 × 5 + 24 × 2) ÷ (5 + 2 + 0.25) = 178 ÷ 7.25 = 24.55 V." Read: the question. Still: the bus post shown as ?.
+
+Screen 9, show. The words: "Lesson 2's ladder has three windows. Its sources lock the end posts at 24 V and 12 V. Only the rung tops, nodes 1 and 2, are free. Write one row for each. Count every current as leaving. Each leaving current is a conductance times the node's own voltage minus the other end's. So the diagonal collects every conductance touching the node. Off the diagonal goes minus each conductance shared with the other free node. A locked post's voltage times its conductance goes on the right." Read: "Only the rung tops, nodes 1 and 2, are free. Each row has the node's total conductance on the diagonal and minus each shared conductance off it. A locked post's voltage times its conductance goes on the right. Node 1 touches 1 S, 0.5 S and 0.5 S, so its row is 2V₁ − 0.5V₂ = 1 × 24." Still: scene 2, posts at 16 V and 10 V, row 1 filled in and row 2 blank.
+
+Screen 10, do, a typed answer. Scene 2, node 2's branches lit and its diagonal showing ?. "Node 2 touches the second rung, the top 2 Ω from node 1 and the 4 Ω to the 12 V post. What goes on the diagonal of its row?" Answer: 1.25 S. Slips: 1 S, hint "The 4 Ω to the 12 V post touches node 2 too. Add its 0.25 S."; 8 S, hint "Add conductances, not ohms. 2 Ω is 0.5 S and 4 Ω is 0.25 S." Why: "0.5 + 0.5 + 0.25 = 1.25 S. Off the diagonal goes −0.5, shared with node 1. On the right goes 0.25 × 12 = 3 A. So row 2 is −0.5V₁ + 1.25V₂ = 3." Read: the question. Still: node 2's diagonal shown as ?.
+
+Screen 11, show. The words: "Solve the two rows and the posts settle at 14 V and 8 V. Every current follows. The first rung carries 14 × 0.5 = 7 A and the second 8 × 0.5 = 4 A. Those match the rings from lesson 2. The counter shows why nodal was quicker here. The ladder has three windows but only two free nodes. Count both before you start. The method with fewer equations is usually quicker." Read: the same words. Still: scene 2 solved, posts at 14 V and 8 V, both badges 0.00 A, the counter at 3 windows and 2 free nodes.
+
+Screen 12, do, a typed answer, mixed. Two posts, a switchboard and a pump, are joined by two cable runs side by side, 30 m and 50 m. "A pump's supply runs over two lengths of the same cable in parallel, 30 m and 50 m. Both join the same two nodes. What percentage of the current does the 30 m run carry?" Answer: 62.5 %. Slips: 50 %, hint "Both runs see the same voltage, but the shorter one has more conductance."; 37.5 %, hint "The shorter run has less resistance, so it carries the larger share." Why: "Both runs join the same two posts, so they see the same voltage. Each carries its conductance times that voltage. A cable's resistance grows in step with its length. So its conductance goes as 1 ÷ length. 1/30 against 1/50 is 5 to 3. So the 30 m run carries 5 ÷ 8 = 62.5 %. Unequal runs do not share equally." Read: the question. Still: false.
+
+Screen 13, do, choices, mixed. A bridge is drawn: a supply and five resistors, with 4 nodes and 3 windows. "This bridge has a supply and five resistors. It has 4 nodes and 3 windows. The supply joins two of the nodes directly. Which method needs fewer equations?" Choices: "Nodal, with 2 equations against 3" (right); "Mesh, with 3 equations against 4"; "Neither, as both need 3". Hint for the second: "One node is the reference, and the supply fixes another. Only 2 are free." Hint for the third: "The supply fixes one of the 3 nodes besides the reference. That leaves 2." Why: "Take one end of the supply as the reference. Its other end is then fixed. Of 4 nodes, only 2 are free, so nodal needs 2 equations. Mesh needs one for each window, so 3." Read: the question. Still: false.
+
+Screen 14, do, a typed answer, mixed. The insulated bus from screen 2, drawn as posts with the − pole as the floor. "Back to the 220 V insulated DC bus. Take the − pole as the reference, so the + pole is a post locked at 220 V. Earth is one free node. It is joined through 100 kΩ to the + pole and 25 kΩ to the − pole. How far above the − pole does earth sit?" Answer: 44 V. Slips: 176 V, hint "That is the gap to the + pole. Earth sits nearer the − pole, through the lower resistance."; 110 V, hint "Weight each pole by its conductance, 10 µS and 40 µS." Why: "The conductances are 10 µS and 40 µS. (220 × 10 + 0 × 40) ÷ (10 + 40) = 44 V. So earth sits 44 V above the − pole and 176 V below the + pole. Any node can be the reference." Read: the question. Still: false.
+
+Some screens show an idea and the rest ask you to try it. The closing line points to Thevenin and Norton. Seen from two terminals, a whole network acts like one source behind one resistance.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): A post's height is a picture of voltage, not a place. The posts' spacing means nothing. A red badge is only a wrong trial height on paper. In the real circuit, the currents at a junction always balance. The sources are fixed voltages behind small resistances. The wires and the bottom rail have no resistance. The loads are fixed resistances. A real battery's voltage drifts with its charge. Many real loads change their current as the voltage changes. Every figure is an example value.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 13 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Number of screens: 14 (assumed)
+- Charger voltage, in volts: 27 (assumed)
+- Battery voltage, in volts: 25 (assumed)
+- Charger and battery internal resistance, in ohms: 0.1 (assumed)
+- Load resistance on the bus, in ohms: 2.5 (assumed)
+- Charger and battery branch conductance, in siemens: 10 (computed)
+- Load conductance on the bus, in siemens: 0.4 (computed)
+- Node A drag range, lowest, in volts: 24 (assumed)
+- Node A drag range, highest, in volts: 28 (assumed)
+- Post drag step, in volts: 0.01 (assumed)
+- Node A opening height, in volts: 26 (assumed)
+- Scale break, lower end of the stretched part, in volts: 23 (assumed)
+- Charger current with node A at 26 V, in amps: 10 (computed)
+- Battery current with node A at 26 V, in amps: 10 (computed)
+- Load current with node A at 26 V, in amps: 10.4 (computed)
+- Badge with node A at 26 V, in amps: -10.4 (computed)
+- Node A voltage, balanced, in volts: 25.49 (computed)
+- Charger current, balanced, in amps: 15.1 (computed)
+- Battery charging current, balanced, in amps: 4.9 (computed)
+- Load current, balanced, in amps: 10.2 (computed)
+- Charger gap above the bus, balanced, in volts: 1.51 (computed)
+- Battery gap below the bus, balanced, in volts: 0.49 (computed)
+- Sum of source voltage times conductance, in amps: 520 (computed)
+- Total conductance at node A, in siemens: 20.4 (computed)
+- Node A test height, in volts: 25.8 (assumed)
+- Charger current with node A at 25.8 V, in amps: 12 (computed)
+- Charger gap at 25.8 V, in volts: 1.2 (computed)
+- Slip, resistance used as conductance, in amps: 0.12 (computed)
+- Slip, height used for difference, in amps: 258 (computed)
+- Slip, halfway with no load, in volts: 26 (computed)
+- Slip, load counted in, in volts: 26.53 (computed)
+- Windows in the bus: 2 (computed)
+- Free nodes in the bus: 1 (computed)
+- Equations lesson 1 used for the bus: 3 (computed)
+- Two-supply bus, first supply, in volts: 26 (assumed)
+- Two-supply bus, first supply resistance, in ohms: 0.2 (assumed)
+- Two-supply bus, second supply, in volts: 24 (assumed)
+- Two-supply bus, second supply resistance, in ohms: 0.5 (assumed)
+- Two-supply bus, load, in ohms: 4 (assumed)
+- Two-supply bus, first conductance, in siemens: 5 (computed)
+- Two-supply bus, second conductance, in siemens: 2 (computed)
+- Two-supply bus, load conductance, in siemens: 0.25 (computed)
+- Two-supply bus, numerator, in amps: 178 (computed)
+- Two-supply bus, total conductance, in siemens: 7.25 (computed)
+- Two-supply bus voltage, in volts: 24.55 (computed)
+- Two-supply slip, equal weights, in volts: 25 (computed)
+- Two-supply slip, load left out, in volts: 25.43 (computed)
+- Ladder left source, in volts: 24 (assumed)
+- Ladder right source, in volts: 12 (assumed)
+- Ladder left top resistor, in ohms: 1 (assumed)
+- Ladder rungs and middle top resistor, in ohms: 2 (assumed)
+- Ladder right top resistor, in ohms: 4 (assumed)
+- Ladder left top conductance, in siemens: 1 (computed)
+- Ladder 2 Ω conductance, in siemens: 0.5 (computed)
+- Ladder 4 Ω conductance, in siemens: 0.25 (computed)
+- Ladder scale top, in volts: 26 (assumed)
+- Ladder node 1 opening height, in volts: 16 (assumed)
+- Ladder node 2 opening height, in volts: 10 (assumed)
+- Node 1 diagonal, in siemens: 2 (computed)
+- Node 2 diagonal, in siemens: 1.25 (computed)
+- Shared entry, in siemens: -0.5 (computed)
+- Node 1 right side, in amps: 24 (computed)
+- Node 2 right side, in amps: 3 (computed)
+- Node 1 voltage, in volts: 14 (computed)
+- Node 2 voltage, in volts: 8 (computed)
+- First rung current, in amps: 7 (computed)
+- Second rung current, in amps: 4 (computed)
+- Windows in the ladder: 3 (computed)
+- Free nodes in the ladder: 2 (computed)
+- Node 2 slip, 4 Ω left out, in siemens: 1 (computed)
+- Node 2 slip, ohms added, in siemens: 8 (computed)
+- Insulated bus voltage, in volts: 220 (assumed)
+- Leak from the + pole, in kilohms: 100 (assumed)
+- Leak from the − pole, in kilohms: 25 (assumed)
+- Leak conductance from the + pole, in microsiemens: 10 (computed)
+- Leak conductance from the − pole, in microsiemens: 40 (computed)
+- Earth above the − pole, in volts: 44 (computed)
+- Earth below the + pole, in volts: 176 (computed)
+- Earth slip, halfway, in volts: 110 (computed)
+- Cable run lengths, in metres: 30 (assumed)
+- Longer cable run, in metres: 50 (assumed)
+- Share of the 30 m run, in percent: 62.5 (computed)
+- Share of the 50 m run, in percent: 37.5 (computed)
+- Equal-share slip, in percent: 50 (computed)
+- Bridge nodes: 4 (assumed)
+- Bridge windows: 3 (computed)
+- Bridge resistors: 5 (assumed)
+- Bridge free nodes: 2 (computed)
+- Worked example supply, in volts: 24 (assumed)
+- Worked example first cable, in ohms: 0.25 (assumed)
+- Worked example first cable, in siemens: 4 (computed)
+- Worked example load 1, in ohms: 2.5 (assumed)
+- Worked example load 1, in siemens: 0.4 (computed)
+- Worked example second cable, in ohms: 0.5 (assumed)
+- Worked example second cable, in siemens: 2 (computed)
+- Worked example load 2, in ohms: 2 (assumed)
+- Worked example load 2, in siemens: 0.5 (computed)
+- Worked example node 1 diagonal, in siemens: 6.4 (computed)
+- Worked example node 2 diagonal, in siemens: 2.5 (computed)
+- Worked example node 1 right side, in amps: 96 (computed)
+- Worked example determinant: 12 (computed)
+- Worked example node 1 voltage, in volts: 20 (computed)
+- Worked example node 2 voltage, in volts: 16 (computed)
+- Worked example first cable current, in amps: 16 (computed)
+- Worked example load currents and second cable, in amps: 8 (computed)
+- Worked example supply power, in watts: 384 (computed)
+- Worked example first cable power, in watts: 64 (computed)
+- Worked example second cable power, in watts: 32 (computed)
+- Worked example load 1 power, in watts: 160 (computed)
+- Worked example load 2 power, in watts: 128 (computed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+Nodal analysis gives each junction a voltage, measured above one junction you choose as 0 V. Then it writes one current equation at each junction. The currents in equal the currents out. Solving that set of current-law equations gives the unknown node voltages. Every branch current then follows from the voltages.
+
+Pick one node as the floor and call it 0 V. It is the reference node. Every other node's voltage above it is its node voltage. Picture each node as a post whose height is its node voltage. A branch joins two posts, and current flows down the slope from the higher to the lower. Its current is the height difference divided by its resistance. Nodal turns that divide into a multiply. It uses conductance, G = 1 ÷ R, measured in siemens, S. A 0.1 Ω has a conductance of 10 S, so it passes 10 A for every volt across it. So each branch's current is its conductance times the height difference across it. With the reference chosen, a network of n nodes leaves n − 1 unknown node voltages. A voltage source from a node to the reference fixes that node. That removes another unknown. The voltage law needs no equation of its own. Each post has one height, so a walk round any loop of posts comes back to where it started. Only the current law is left, one equation at each free node. A source joining two free nodes is the exception. It ties their voltages together. That tie takes the pla…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Node Voltage Method | DC Network Analysis | Electronics Textbook (http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method): "Additionally, resistor values in ohms are replaced by equivalent conductances (G = 1/R) with units of siemens (S)."
+[2] Node Voltage Method | DC Network Analysis | Electronics Textbook (http://www.allaboutcircuits.com/textbook/direct-current/chpt-10/node-voltage-method): "The node voltage method of DC network analysis solves for unknown voltages at circuit nodes in terms of a system of Kirchhoff’s current law (KCL) equations."
+[3] Title (https://d1b10bmlvqabco.cloudfront.net/attach/icgvkl3p4x5m0/gyor3wfgyon205/if0gzqqzwtg7/ee16_electronics.pdf): "This reduces the number of unknowns to n − 1, where n is the number of nodes."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

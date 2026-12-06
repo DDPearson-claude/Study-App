@@ -1,0 +1,522 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Circuit analysis
+Idea: AC networks with complex numbers (Turn every part into a complex impedance at the supply frequency, and Kirchhoff, mesh, nodal and Thevenin then work for AC as they do for DC.)
+Kind: skill
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the branch current arrows, at different angles, closing tip to tail on the supply current while their meter numbers fail to add up, when you drag the capacitor's size.
+Title (the app shows it above the frame, so do not repeat it): Kirchhoff with arrows
+The rule (the app shows it just above the frame, under "What you're looking at"): Fourteen small screens share one picture, Kirchhoff with arrows.
+
+On the left is the circuit. A 230 V, 50 Hz supply feeds a cable of 0.5 + j0.2 Ω. The cable runs to a motor of 8 + j6 Ω. A capacitor sits across the motor, at the motor's node. Each part carries a tag. The tag gives the part's impedance Z. On screens that ask for it, the tag gives its admittance Y too. The motor's tag reads Z = 8 + j6 Ω and Y = 0.08 − j0.06 S. The cable's reads Z = 0.5 + j0.2 Ω and Y = 1.72 − j0.69 S. Three ammeters read the supply, motor and capacitor currents as plain numbers, to one decimal place. Two voltmeters read the cable's drop and the motor's voltage. You drag a handle on the capacitor to set its size. It runs from off to +j0.10 S in steps of 0.01 S. It snaps to each step. The capacitor's tag shows its admittance, its impedance and its size at 50 Hz. At +j0.04 S it reads −j25 Ω and 127 µF.
+
+On the right is the phasor drawing. The supply voltage points right, along 0°. At the node, the motor current and the capacitor current are drawn tip to tail. They land on the supply current's arrow, and its tip is ringed. Round the loop, the cable's drop and the motor's voltage are drawn tip to tail. They land on the 230 V arrow. Under the drawing, a line adds the motor's and capacitor's ammeter numbers as plain numbers. The sum is crossed through, because the supply reads 18.2. So 22.0 + 8.8 = 30.8, not 18.2.
+
+A switch marked Thevenin folds the supply, cable and capacitor into one source behind one impedance. That is how the motor sees them. The circuit then shows a source of 231.8∠−1.16° V behind 0.51 + j0.19 Ω, feeding the same motor. The motor's current and voltage do not change.
+
+A small card, the mesh grid, can show the circuit's two-window grid. The solver's results sit under it.
+
+Four readouts sit under the drawing: supply current, motor voltage, motor current and capacitor current. At 360 px they wrap onto two rows, so no word splits.
+
+The rule: each part's admittance is 1 ÷ its impedance. The motor and capacitor are in parallel, so their admittances add. That sum is flipped back to an impedance. The cable's impedance is added, because it is in series. The supply current is 230 V ÷ that total. The motor's voltage is the supply current times the parallel pair's impedance. Each branch's current is the motor's voltage times that branch's admittance. A size is √(real part² + j part²), by Pythagoras. At +j0.04 S, the parallel pair is 0.08 − j0.02 S. That is 11.76 + j2.94 Ω. The total is 12.26 + j3.14 Ω, size 12.66 Ω. The supply takes 18.17∠−14.37° A. The motor sees 220.3∠−0.33° V and takes 22.03∠−37.20° A. The capacitor takes 8.81∠89.67° A. The cable drops 9.78∠7.44° V. With the capacitor off, the supply and motor both take 21.86∠−36.11° A. The motor then sees 218.6 V. The supply current is smallest near +j0.06 S, at about 17.7 A. There it is nearly in step with the voltage. At +j0.10 S it leads. It has grown back to 19.92 A. The motor's voltage rises the whole way, to 222.7 V.
+
+Screen 1, do, a typed answer, recall. "A motor of 10∠36.87° Ω sits on 230∠0° V. Its current is 230∠0° ÷ 10∠36.87°. By how many degrees does the current lag the voltage?" Answer: 36.87°. Slips: 23, hint "23 A is the current's size. The question asks for its angle."; 53.13°, hint "53.13° is the triangle's other angle. Dividing subtracts the angles, so work out 0° − 36.87°." Why: "Dividing phasors divides the sizes and subtracts the angles. So the current is 23∠−36.87° A, lagging by 36.87°. That is Ohm's law on AC, with complex numbers." Read: the question. Still: false.
+
+Screen 2, show. The words: "Write voltages, currents and impedances as complex numbers. Then Kirchhoff's laws and the methods built on them work on AC.[^1] Here a 230 V supply feeds a motor through a cable. A capacitor sits across the motor to correct its power factor. Each tag gives a part's impedance. The real part is resistance. The j part is reactance. It is plus for a coil and minus for a capacitor. The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. Hold on to those two numbers." Read: the same words. Still: the circuit, the capacitor at +j0.04 S, tags showing Z only, the supply's ammeter showing ?, the phasor drawing hidden.
+
+Screen 3, do, choices. "A 127.3 µF capacitor sits on a 50 Hz supply. So ω = 2π × 50 = 314.2 rad/s. What is its impedance?" Choices: "−j25 Ω" (right); "+j25 Ω"; "25 Ω". Hint for the second: "A capacitor's impedance is 1 ÷ jωC. Dividing by j turns +j into −j." Hint for the third: "25 Ω is the reactance's size. The impedance keeps the j and its sign." Why: "Z = 1 ÷ jωC, and 1 ÷ j = −j. Next, ωC = 314.2 × 0.0001273 = 0.04 S. And 1 ÷ 0.04 = 25. So Z = −j25 Ω. A coil goes the other way, to +jωL." Read: the question. Still: false.
+
+Screen 4, show. The words: "Series and parallel parts combine just as resistances do, with complex numbers.[^2] Parallel parts are easiest flipped over. One over an impedance is its [[admittance]], Y, in siemens. It is the AC form of conductance. Its j part is the [[susceptance]]. The motor's Y is 1 ÷ (8 + j6) = 0.08 − j0.06 S. The capacitor's is +j0.04 S. Parallel admittances add, giving 0.08 − j0.02 S. Flipped back, that is 11.76 + j2.94 Ω. Add the cable's 0.5 + j0.2 Ω. The total is 12.26 + j3.14 Ω." Read: the same words. Still: the circuit, tags showing Z and Y, the motor's and capacitor's tags outlined, the supply's ammeter showing ?.
+
+Screen 5, do, a typed answer, the meter mistake. "The motor's ammeter reads 22.0 A. The capacitor's reads 8.8 A. The total impedance is 12.26 + j3.14 Ω. What does the supply's ammeter read?" Answer: 18.2 A. Slips: 30.8 A, hint "That adds the meter readings. They are sizes only. These two currents peak at different moments."; 13.2 A, hint "Subtracting sizes works only for currents exactly opposite. Use 230 ÷ the total impedance's size."; 18.8 A, hint "Use the impedance's size, not its real part. That is √(12.26² + 3.14²) = 12.66 Ω." Why: "The size of 12.26 + j3.14 Ω is 12.66 Ω. So 230 ÷ 12.66 = 18.2 A. That is less than the motor alone takes. The capacitor's current cancels part of the motor's." Read: the question. Still: false.
+
+Screen 6, show. The words: "Kirchhoff's current law holds for the complex currents.[^1] Each current is a sine wave. The law holds at every instant. The motor's current lags its voltage by 36.9°. The capacitor's leads it by 90°. Drawn tip to tail, the two arrows land exactly on the supply's 18.2 A. Round the loop, the cable's drop and the motor's 220.3 V land tip to tail on the 230 V supply. A meter reading is only a size. Sizes add only when the currents are in step." Read: the same words. Still: the phasor drawing with the node's arrows and the loop's arrows closed, the crossed-through line 22.0 + 8.8 = 30.8 shown, the supply's ammeter reading 18.2 A.
+
+Screen 7, do, a typed answer. "The motor sees 220.3 V. Its admittance is 0.08 − j0.06 S. What current does it take?" Answer: 22.0 A. Slips: 17.6 A, hint "That uses only the real part. The size of 0.08 − j0.06 S is √(0.08² + 0.06²) = 0.1 S."; 30.8 A, hint "Sizes combine by Pythagoras, not by adding 0.08 and 0.06." Why: "Current is voltage times admittance. That is Ohm's law flipped over. The admittance's size is 0.1 S. So the motor takes 220.3 × 0.1 = 22.0 A. Its angle sits 36.9° behind the motor's voltage." Read: the question. Still: false.
+
+Screen 8, show. The words: "As the capacitor grows, its current arrow grows. That arrow leads the motor's voltage by 90°. So it cancels more of the motor current's lagging part. The supply current swings toward the voltage and shrinks. Less current means a smaller drop in the cable. So the motor's voltage rises. With the capacitor off, the supply takes 21.86 A and the motor sees 218.6 V. At +j0.04 S they are 18.17 A and 220.3 V. The motor's own current barely moves." Read: the same words. Still: the capacitor at +j0.04 S, with the supply current's arrow for the capacitor off drawn faint beside it.
+
+Screen 9, do, choices, a prediction. "Picture the capacitor growing past +j0.04 S, up to +j0.10 S. What does the supply current do?" Choices: "It keeps shrinking"; "It shrinks to a smallest value, then grows again" (right); "It stays at 18.2 A". Hint for the first: "Past a point, the capacitor's leading current outweighs the motor's lagging part." Hint for the third: "The capacitor's current keeps growing, so the sum at the node must move." Why: "The supply current is smallest near +j0.06 S, at about 17.7 A. There it is nearly in step with the voltage. Beyond that it leads. At +j0.10 S it is back up to 19.92 A. The motor's voltage still rises. A leading current through the cable's +j0.2 Ω lifts it." Read: the question. Still: false.
+
+Screen 10, show. The words: "The Thevenin fold works on AC too. Remove the motor, and the cable and capacitor share the 230 V. The capacitor's share is 230 × (−j25) ÷ (0.5 − j24.8) = 231.8∠−1.16° V. The cable's +j0.2 Ω cancels part of the capacitor's −j25 Ω. So the pair's total is smaller than the capacitor alone. The capacitor's share comes out a little more than 230 V. Set the supply to zero, and the cable and capacitor sit in parallel. Together they make 0.51 + j0.19 Ω." Read: the same words. Still: the Thevenin switch on, the circuit showing 231.8∠−1.16° V behind 0.51 + j0.19 Ω feeding the motor, the readouts unchanged.
+
+Screen 11, do, a typed answer. "The motor sees 231.8 V behind 0.51 + j0.19 Ω. The motor is 8 + j6 Ω. What current does it take?" Answer: 22.0 A. Slips: 15.8 A, hint "Add the real parts and the j parts separately. Then take the size of 8.51 + j6.19 Ω."; 27.2 A, hint "Use the size of 8.51 + j6.19 Ω, not its real part. That size is 10.52 Ω." Why: "The loop is 8.51 + j6.19 Ω, with a size of 10.52 Ω. So 231.8 ÷ 10.52 = 22.0 A. That matches the motor's ammeter, as it must. The fold copies what the motor sees." Read: the question. Still: false.
+
+Screen 12, show. The words: "The mesh and nodal grids work too, with complex entries. This circuit has two windows. One holds the supply, cable and capacitor. The other holds the capacitor and motor. Down the diagonal go each window's total impedance, 0.5 − j24.8 Ω and 8 − j19 Ω. Off the diagonal goes minus the shared capacitor, +j25 Ω. The right side is 230 V and 0. A solver does the slow complex division. The rings come out at 18.17 A and 22.03 A. The capacitor carries their complex difference, 8.81 A, not 22.03 − 18.17." Read: the same words. Still: the mesh grid card beside the circuit, the two rings drawn, the solver's results shown.
+
+Screen 13, do, a typed answer, mixed. "Two loads sit in parallel on 230 V. One is 6 + j8 Ω. The other is a capacitor of −j10 Ω. Each takes 23 A. What does the supply take?" Answer: 14.5 A. Slips: 46 A, hint "The two currents are not in step. Add the admittances as complex numbers first."; 4.6 A, hint "That uses only the j part. The sum is 0.06 + j0.02 S. Take its size." Why: "The first load's Y is 0.06 − j0.08 S. The capacitor's is +j0.1 S. They add to 0.06 + j0.02 S, with a size of 0.0632 S. So 230 × 0.0632 = 14.5 A." Read: the question. Still: false.
+
+Screen 14, do, a typed answer, mixed. "A source is 240 V behind 1 + j2 Ω. A load of 11 + j3 Ω connects to it. What current flows?" Answer: 18.5 A. Slips: 14.1 A, hint "Add the real parts and the j parts separately, to 12 + j5 Ω."; 20 A, hint "Use the size of 12 + j5 Ω, not its real part. That size is 13 Ω." Why: "The loop is 12 + j5 Ω. Its size is √(12² + 5²) = 13 Ω. So 240 ÷ 13 = 18.5 A." Read: the question. Still: false.
+
+The closing line points to unbalanced three-phase loads: the same tools, with three sources.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The phasor drawing stands still. Real phasors turn 50 times a second. The drawing shows one instant of them, at rms size. Every part has a fixed impedance at 50 Hz. A real motor's impedance changes with its load and speed. So 8 + j6 Ω is a snapshot. The supply is ideal, with nothing behind its 230 V. The capacitor has no losses. Drives and rectifiers add currents at other frequencies. Each frequency needs its own impedances. Every figure is an example value.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 13 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Number of screens: 14 (assumed)
+- Supply voltage, in volts: 230 (assumed)
+- Supply frequency, in hertz: 50 (assumed)
+- Angular frequency at 50 Hz, in rad/s: 314.2 (computed)
+- Cable resistance, in ohms: 0.5 (assumed)
+- Cable reactance, in ohms: 0.2 (assumed)
+- Motor resistance, in ohms: 8 (assumed)
+- Motor reactance, in ohms: 6 (assumed)
+- Capacitor reactance at the worked setting, in ohms: -25 (assumed)
+- Capacitor admittance at the worked setting, in siemens: 0.04 (computed)
+- Capacitor size at the worked setting, in microfarads: 127.3 (computed)
+- Capacitor slider lowest, off, in siemens: 0 (assumed)
+- Capacitor slider highest, in siemens: 0.1 (assumed)
+- Capacitor slider step, in siemens: 0.01 (assumed)
+- Motor admittance, real part, in siemens: 0.08 (computed)
+- Motor admittance, j part, in siemens: -0.06 (computed)
+- Motor admittance size, in siemens: 0.1 (computed)
+- Cable admittance, real part, in siemens: 1.72 (computed)
+- Cable admittance, j part, in siemens: -0.69 (computed)
+- Motor and capacitor admittance, real part, in siemens: 0.08 (computed)
+- Motor and capacitor admittance, j part, in siemens: -0.02 (computed)
+- Motor and capacitor impedance, real part, in ohms: 11.76 (computed)
+- Motor and capacitor impedance, j part, in ohms: 2.94 (computed)
+- Total impedance, real part, in ohms: 12.26 (computed)
+- Total impedance, j part, in ohms: 3.14 (computed)
+- Total impedance size, in ohms: 12.66 (computed)
+- Supply current, in amps: 18.17 (computed)
+- Supply current angle, in degrees: -14.37 (computed)
+- Supply ammeter reading, in amps: 18.2 (computed)
+- Motor voltage, in volts: 220.3 (computed)
+- Motor voltage angle, in degrees: -0.33 (computed)
+- Motor current, in amps: 22.03 (computed)
+- Motor current angle, in degrees: -37.2 (computed)
+- Motor ammeter reading, in amps: 22 (computed)
+- Motor current lag behind motor voltage, in degrees: 36.9 (computed)
+- Capacitor current, in amps: 8.81 (computed)
+- Capacitor current angle, in degrees: 89.67 (computed)
+- Capacitor ammeter reading, in amps: 8.8 (computed)
+- Capacitor current lead on motor voltage, in degrees: 90 (computed)
+- Meter readings added as plain numbers, in amps: 30.8 (computed)
+- Cable drop, in volts: 9.78 (computed)
+- Cable drop angle, in degrees: 7.44 (computed)
+- Supply and motor current, capacitor off, in amps: 21.86 (computed)
+- Supply current angle, capacitor off, in degrees: -36.11 (computed)
+- Motor voltage, capacitor off, in volts: 218.6 (computed)
+- Capacitor setting for the smallest supply current, in siemens: 0.06 (computed)
+- Smallest supply current, in amps: 17.7 (computed)
+- Supply current at the slider top, in amps: 19.92 (computed)
+- Motor voltage at the slider top, in volts: 222.7 (computed)
+- Thevenin voltage seen by the motor, in volts: 231.8 (computed)
+- Thevenin voltage angle, in degrees: -1.16 (computed)
+- Thevenin impedance, real part, in ohms: 0.51 (computed)
+- Thevenin impedance, j part, in ohms: 0.19 (computed)
+- Cable and capacitor loop, j part, in ohms: -24.8 (computed)
+- Motor loop with Thevenin impedance, real part, in ohms: 8.51 (computed)
+- Motor loop with Thevenin impedance, j part, in ohms: 6.19 (computed)
+- Motor loop with Thevenin impedance, size, in ohms: 10.52 (computed)
+- Mesh grid, second window j part, in ohms: -19 (computed)
+- Mesh grid, off-diagonal, in ohms: 25 (computed)
+- Phone width for wrapping, in pixels: 360 (constant)
+- Recall impedance size, in ohms: 10 (assumed)
+- Recall impedance angle, in degrees: 36.87 (assumed)
+- Recall current size, in amps: 23 (computed)
+- Recall current angle, in degrees: -36.87 (computed)
+- Recall slip, the triangle's other angle, in degrees: 53.13 (computed)
+- Screen 5 slip, sizes subtracted, in amps: 13.2 (computed)
+- Screen 5 slip, real part only, in amps: 18.8 (computed)
+- Screen 7 slip, real part only, in amps: 17.6 (computed)
+- Screen 11 wrong answer, all parts added, in amps: 15.8 (computed)
+- Screen 11 wrong answer, real part only, in amps: 27.2 (computed)
+- Mixed load resistance, in ohms: 6 (assumed)
+- Mixed load reactance, in ohms: 8 (assumed)
+- Mixed capacitor reactance, in ohms: -10 (assumed)
+- Mixed branch currents, each, in amps: 23 (computed)
+- Mixed load admittance, real part, in siemens: 0.06 (computed)
+- Mixed load admittance, j part, in siemens: -0.08 (computed)
+- Mixed capacitor admittance, in siemens: 0.1 (computed)
+- Mixed admittance sum, j part, in siemens: 0.02 (computed)
+- Mixed admittance sum size, in siemens: 0.0632 (computed)
+- Mixed supply current, in amps: 14.5 (computed)
+- Mixed slip, branch currents added, in amps: 46 (computed)
+- Mixed slip, j part only, in amps: 4.6 (computed)
+- Second mixed source voltage, in volts: 240 (assumed)
+- Second mixed source resistance, in ohms: 1 (assumed)
+- Second mixed source reactance, in ohms: 2 (assumed)
+- Second mixed load resistance, in ohms: 11 (assumed)
+- Second mixed load reactance, in ohms: 3 (assumed)
+- Second mixed loop, real part, in ohms: 12 (computed)
+- Second mixed loop, j part, in ohms: 5 (computed)
+- Second mixed loop size, in ohms: 13 (computed)
+- Second mixed current, in amps: 18.5 (computed)
+- Second mixed slip, all parts added, in amps: 14.1 (computed)
+- Second mixed slip, real part only, in amps: 20 (computed)
+- Nodal sum of admittances, real part, in siemens: 1.8 (computed)
+- Nodal sum of admittances, j part, in siemens: -0.71 (computed)
+- Analogy line current, each line, in amps: 10 (assumed)
+- Analogy three-phase line voltage, in volts: 400 (constant)
+- Analogy phase spacing, in degrees: 120 (constant)
+- Analogy currents added as plain numbers, in amps: 30 (computed)
+- Quarter turn of a reactance, in degrees: 90 (constant)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+Write each voltage, current and impedance as a complex number. Then Kirchhoff's laws, mesh, nodal and Thevenin all work on AC. So the first step on any AC network is to turn each part into its impedance at the supply frequency. After that, nothing is new except the arithmetic. Power is the one result that needs care, just as it did with superposition.
+
+A resistor stays as its resistance. A coil becomes jωL. A capacitor becomes 1 ÷ jωC, which is −j ÷ ωC. Here ω is 2π times the frequency. At 50 Hz it is 314.2 rad/s. The j marks the quarter turn you already know from AC circuits. Why do Kirchhoff's laws still hold? At every instant, the currents into a node add to zero. So do the voltages round a loop. Each one is a sine wave at the same frequency. Two sine waves at the same frequency add to another sine wave at that frequency. Its phasor is the complex sum of theirs. So the laws hold for the phasors. They fail for sizes alone, because a size throws the angle away.
+
+Take a 230 V supply feeding a motor of 8 + j6 Ω. It feeds it through a cable of 0.5 + j0.2 Ω. A −j25 Ω capacitor sits across the motor. These are example values. Series and parallel impedances combine just as resistances do. Parallel parts are easiest handled as 1 ÷ Z. This is the admittance, Y, measured in siemens. It is the AC form of conductance. Its j part is the susceptance. The motor's Y is 0.08 − j0.06 S. The c…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] R, L and C Summary | Reactance and Impedance—R, L, And C | Electronics Textbook (https://www.allaboutcircuits.com/textbook/alternating-current/chpt-5/r-l-and-c-summary): "Ohm’s Law , Kirchhoff’s Laws , and even the network theorems learned in DC still hold true for AC when voltage, current, and impedance are all expressed with complex numbers."
+[2] ECE220 Lesson 11 (https://engineering.louisville.edu/raise/EE220/L11.html): "The analysis for series/parallel combinations of impedances is the same as it is for resistances."
+[3] ECE220 Lesson 11 (https://engineering.louisville.edu/raise/EE220/L11.html): "Transform inductors by converting L to jωL."
+[4] ECE220 Lesson 11 (https://engineering.louisville.edu/raise/EE220/L11.html): "Transform capacitors by converting C to 1/jωC."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

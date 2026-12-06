@@ -1,0 +1,447 @@
+TASK: repair-interactive
+
+The interactive below, written for Dan's learning app, failed its automatic checks. Fix every problem listed and return the complete corrected body. Keep what already works.
+
+## The idea
+Topic: Circuit analysis
+Idea: Thevenin and Norton: any network seen from two terminals (Reduce a network of sources and resistors, seen from two terminals, to one source behind one resistance, by calculation or from two meter readings.)
+Kind: quantity
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is each load setting's dot landing on the same straight line, whether the box holds lesson 1's bus or one source behind 0.05 Ω, when you turn the load dial.
+Title (the app shows it above the frame, so do not repeat it): The box and its line
+The rule (the app shows it just above the frame, under "What you're looking at"): Fifteen small screens share one live picture, the box and its line. A sealed box stands with two terminals on its right side. A load dial sits across the terminals, with a voltmeter across them and an ammeter in one lead. The dial is a stepper with eight settings, in order: open, 10 Ω, 5 Ω, 2.5 Ω, 1.25 Ω, 0.5 Ω, 0.1 Ω and short. Under the box is a graph, with terminal volts up the side and amps along the bottom. Each dial setting drops a dot at the volts and amps it gives. Earlier dots stay. Only the current dot carries a label, above and right of it, because the first five dots fall within 20 A of the volts axis. A faint straight line joins the open-circuit voltage on the volts axis to the short-circuit current on the amps axis. Under the graph sit three readouts: dial setting, terminal volts and amps. At 360 px they wrap onto two lines, so no word splits.
+
+A lid switch opens the box to show what is inside. An inside switch has three named options: Network, Thevenin and Norton. Network is lesson 1's bus. The charger is 27 V behind 0.1 Ω, the battery is 25 V behind 0.1 Ω, and both feed the bus, which is the upper terminal. The return bar is the lower terminal. Thevenin is one 26 V source behind 0.05 Ω. Norton is one 520 A current source with 0.05 Ω across it. Switching the inside never moves a dot or the line. The equation line under the graph changes with it, to show why. Network shows "10 × (27 − V) + 10 × (25 − V) = I". Thevenin shows "V = 26 − 0.05 × I". Norton shows "I = 520 − V ÷ 0.05". Each ends on a second line in "V = 26 − 0.05 × I".
+
+The rule: with any of the three inside, the terminal voltage is V = 26 − 0.05 × I. For the bus it comes from writing in equals out at the bus node, as in lesson 3: 10 × (27 − V) + 10 × (25 − V) = I. Each setting's current is where the load's own V = R × I meets that line, so I = 26 ÷ (R + 0.05). So open gives 0 A at 26 V, 2.5 Ω gives 10.20 A at 25.49 V, 1.25 Ω gives 20.00 A at 25.00 V, and short gives 520 A at 0 V. The axes run from 0 to 28 V and 0 to 540 A. Under the readouts, the setting's working shows on two lines, such as "26 ÷ (2.5 + 0.05) = 10.20 A" and "26 − 0.05 × 10.20 = 25.49 V". The box holds a battery, so the line from the 0.1 Ω dot to the short is dashed red. The short dot is hollow and labelled "worked out, never tested".
+
+A mode switch has two named options, Dial and By test. In By test the box holds an industrial DC supply, and the dial gives way to two buttons, "Read open" and "Read on 10 Ω". Each drops one dot: 0 A at 200 V, then 13.3 A at 133 V. Once both are down, the line is drawn through them and on to the amps axis at 39.7 A. The working shows on three lines: "133 ÷ 10 = 13.3 A", "200 − 133 = 67 V" and "67 ÷ 13.3 = 5.04 Ω". The axes run from 0 to 210 V and 0 to 42 A. This supply holds no battery, so its line's end is solid ink, labelled "39.7 A, worked out".
+
+A third card, Stiffness, draws two lines on one graph. Up the side is terminal voltage as a percentage of the open-circuit voltage, from 0 to 100 %. Along the bottom is current, from 0 to 20 A. One line is a battery, 12.6 V behind 0.05 Ω. The other is the industrial supply, 200 V behind 5.04 Ω. A marker at 10 A reads 96.0 % on the battery's line, which is 12.1 V, and 74.8 % on the supply's, which is 149.6 V. A note at each line's right end gives its short end, off the graph: 252 A for the battery, worked out, and 39.7 A for the supply.
+
+Screen 1, show. The words: "Close a network in a box, with two terminals outside. Put a load dial across them, from open to short. Each setting gives one terminal voltage and one current. Plot each as a dot, volts up and amps along. The dots fall on a straight line. It starts at the voltage with nothing connected, where no current flows. It ends at the current with the terminals shorted, where the voltage is zero. That line is everything the terminals can tell you." Read: the same words. Still: Network inside, lid shut, dots for open, 10 Ω, 5 Ω and 2.5 Ω, the line drawn faint.
+
+Screen 2, do, a typed answer. "A 12.6 V battery block has 6.95 mΩ of internal resistance. A dead short across its terminals would meet only that resistance. What current would flow?" Answer: 1813 A. Slips: 1.813 A, hint "6.95 mΩ is 0.00695 Ω, not 6.95 Ω."; 87.57 A, hint "Current is volts divided by resistance, not times." Why: "12.6 ÷ 0.00695 = 1813 A. That is the far end of the battery's line, worked out on paper. You work it out rather than short a battery to read it." Read: the question. Still: false.
+
+Screen 3, show. The words: "Look inside the box. It holds lesson 1's bus: the charger at 27 V and the battery at 25 V, each behind 0.1 Ω. Draw a current I out of the terminals. Write in equals out at the bus. 10 × (27 − V) + 10 × (25 − V) = I. So V = 26 − 0.05 × I. Every resistance inside is fixed, so each extra amp costs the same 0.05 V. That is why the dots fall on a straight line." Read: the same words. Still: Network inside, lid open, the equation under the graph, dots for open to 2.5 Ω on the line.
+
+Screen 4, do, a typed answer. Network inside, lid shut, the 1.25 Ω dot hidden. "The dial goes from 2.5 Ω down to 1.25 Ω. The box still gives V = 26 − 0.05 × I. What current flows now?" Answer: 20 A. Slips: 10.2 A, hint "That is the current at 2.5 Ω. The box's voltage barely moves, so halving the load nearly doubles the current."; 20.8 A, hint "26 ÷ 1.25 leaves out the box's own 0.05 Ω. The terminals sag a little as the current grows." Why: "The load needs V = 1.25 × I, and the box gives V = 26 − 0.05 × I. They agree where 26 = 1.3 × I, so I = 20 A. The terminals then read 25 V. The load set the current. The box's voltage sagged." Read: the question. Still: the dial at 1.25 Ω, its dot shown as ?.
+
+Screen 5, show. The words: "Now the box holds one 26 V source behind 0.05 Ω. Its terminals give V = 26 − 0.05 × I too. So every dial setting drops its dot where it did before, and the line does not move. From the terminals alone, you could not tell the two boxes apart. Any network of fixed sources and fixed resistances acts at two terminals like one voltage source behind one resistance.[^1] The source is the voltage with nothing connected. The resistance is how many volts the line drops for each amp." Read: the same words. Still: Thevenin inside, lid open, all eight dots on the unmoved line.
+
+Screen 6, do, choices. The bus and its equivalent side by side, both open. "Lesson 1's bus and one 26 V source behind 0.05 Ω give the same line. What does the equivalent get right?" Choices: "The volts and amps at the terminals, for any load" (right); "The currents in the charger and the battery"; "The heat inside the box". Hint for the second: "With the terminals open, the real charger still pushes 10 A into the battery. The equivalent carries none." Hint for the third: "Heat goes with the currents inside, and those differ." Why: "The match is at the terminals only. Open, the equivalent carries no current. Inside the real box, the charger still sends (27 − 25) ÷ 0.2 = 10 A into the battery." Read: the question. Still: false.
+
+Screen 7, show. The words: "You can find both numbers on paper. Take the load off and find the terminal voltage. Two equal 0.1 Ω put it halfway between 27 V and 25 V, at 26 V. Then short the terminals and find the current. The charger gives 270 A and the battery 250 A. That makes 520 A. The resistance is the open-circuit voltage divided by the short-circuit current.[^2] 26 ÷ 520 = 0.05 Ω. Or replace each source with a plain wire and look in. Two 0.1 Ω in parallel give 0.05 Ω." Read: the same words. Still: Network inside, lid open, the dial at open reading 26 V, and the line's short end marked 520 A, dashed red, "worked out, never tested".
+
+Screen 8, do, a typed answer. A box is drawn open: a 24 V source behind 2 Ω, with 6 Ω across the terminals. "Inside a box, a 24 V source sits behind 2 Ω. A 6 Ω resistor joins the two terminals. What resistance sits behind the equivalent's source?" Answer: 1.5 Ω. Slips: 8 Ω, hint "Replace the 24 V with a wire. Then the 2 Ω and the 6 Ω both join the terminals, side by side."; 2 Ω, hint "The 6 Ω across the terminals counts too. It sits in parallel with the 2 Ω." Why: "With the source a plain wire, 2 Ω and 6 Ω are in parallel: 2 × 6 ÷ 8 = 1.5 Ω. Open, the terminals read 24 × 6 ÷ 8 = 18 V. So the box acts as 18 V behind 1.5 Ω." Read: the question. Still: false.
+
+Screen 9, show. The words: "The same line can come from its other end. Put a current source of the short-circuit current inside, with the same resistance across it. That is one current source in parallel with one resistor.[^3] Shorted, all 520 A comes out. Open, all 520 A flows through the 0.05 Ω. That makes 520 × 0.05 = 26 V. Every dot in between lands on the same line again. To swap between the two forms, use I = V ÷ R." Read: the same words. Still: Norton inside, lid open, all eight dots on the unmoved line.
+
+Screen 10, do, a typed answer. The box from screen 8, drawn open. "The box with 24 V behind 2 Ω and 6 Ω across it acts as 18 V behind 1.5 Ω. What current source does its Norton equivalent hold?" Answer: 12 A. Slips: 27 A, hint "Current is volts divided by ohms: 18 ÷ 1.5."; 9 A, hint "Use the equivalent's 1.5 Ω, not the 2 Ω inside." Why: "18 ÷ 1.5 = 12 A. Check it with a short on paper. The short bypasses the 6 Ω, so 24 ÷ 2 = 12 A flows. The same 12 A comes out either way." Read: the question. Still: false.
+
+Screen 11, show. The words: "On real equipment, two readings fix the line. Read the voltage with nothing connected. Then connect a known resistance and read again. The current is that loaded reading divided by the resistance. The volts lost inside are the first reading minus the second. Lost volts divided by current is the internal resistance. Two dots fix a straight line, so no dead short is needed. Do not try one on a battery. Work its short end out instead, as the dashed red end shows." Read: the same words. Still: By test, both dots down, the line drawn through them to 39.7 A, the working hidden.
+
+Screen 12, do, a typed answer. "An industrial DC supply reads 200 V open. On a 10 Ω load it reads 133 V.[^4] What is its internal resistance?" Answer: 5.04 Ω. Slips: 10 Ω, hint "That is the load. Divide the 67 V lost inside by the current."; 15.04 Ω, hint "200 ÷ 13.3 is the whole circuit, load included. Take away the 10 Ω." Why: "The current is 133 ÷ 10 = 13.3 A. The supply lost 200 − 133 = 67 V. 67 ÷ 13.3 = 5.04 Ω. So it acts as 200 V behind 5.04 Ω. Its line ends at 39.7 A." Read: the question. Still: By test with both dots down and the working hidden.
+
+Screen 13, show. The words: "A real battery acts as an ideal battery in series with a resistor.[^5] Say one is 12.6 V behind 0.05 Ω. At 10 A it loses 0.5 V. The 200 V supply loses 50.4 V at the same current. A stiff supply has a low internal resistance. It holds its voltage as the load changes. The battery's line is nearly flat. The supply's droops. Either way, the load picks the point on the line. The voltage sags as the current grows." Read: the same words. Still: the Stiffness card, with the marker at 10 A reading 96.0 % and 74.8 %.
+
+Screen 14, do, a typed answer, mixed. "A charger holds 14.4 V at its own terminals. The cables to the battery bank total 10 mΩ, there and back. At 50 A, what voltage reaches the battery?" Answer: 13.9 V. Slips: 14.4 V, hint "Seen from the battery, the cable is part of the source's resistance. It drops 50 × 0.01 V."; 9.4 V, hint "10 mΩ is 0.01 Ω, so the drop is 0.5 V, not 5 V." Why: "Seen from the battery, the charger and cables act as 14.4 V behind 0.01 Ω. The drop is 50 × 0.01 = 0.5 V. So 14.4 − 0.5 = 13.9 V reaches the battery." Read: the question. Still: false.
+
+Screen 15, do, a typed answer, mixed. "Lesson 1's bus: the charger behind 0.1 Ω, the battery 25 V behind 0.1 Ω, and the 2.5 Ω load. Seen from the battery, the charger and load act as one source behind one resistance. At what charger voltage does the battery stop taking charge?" Answer: 26 V. Slips: 25 V, hint "The load pulls the rest of the bus below the charger's voltage. The charger must sit above 25 V."; 24.04 V, hint "That divides the wrong way. The open-circuit voltage is less than the charger's. So the charger must be higher." Why: "With the battery taken off, the rest of the bus reads the charger's voltage × 2.5 ÷ 2.6. The battery takes no current when that equals its 25 V. So the charger is 25 × 2.6 ÷ 2.5 = 26 V. Check it. The bus sits at 25 V. All the charger's 10 A goes to the load. Below 26 V, the battery starts feeding the load." Read: the question. Still: false.
+
+The closing line points to superposition and maximum power: this line, with the load as a dot sliding along it.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The dial's settings are fixed resistances, and each dot appears at once. A real load bank warms and drifts. The sources are ideal voltages behind fixed resistances. A real battery's voltage falls as it discharges, and its internal resistance changes with temperature, age and state of charge. So its line is straight only over a short test. The short-circuit end is a calculation. A real short would also meet cable and connection resistance. It could damage the battery or start a fire. The equivalent copies the terminals only, not the currents or heat inside. The straight line needs parts whose resistance stays fixed. A diode, a lamp filament or a supply's current limit bends it. Every figure except the supply's 200 V and 133 V readings on its 10 Ω load is an example value or worked out from one.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 14 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Number of screens: 15 (assumed)
+- Charger voltage, in volts: 27 (assumed)
+- Battery voltage, in volts: 25 (assumed)
+- Charger and battery internal resistance, in ohms: 0.1 (assumed)
+- Charger and battery branch conductance, in siemens: 10 (computed)
+- Load resistance on the bus, in ohms: 2.5 (assumed)
+- Bus open-circuit voltage, in volts: 26 (computed)
+- Bus equivalent resistance, in ohms: 0.05 (computed)
+- Bus short-circuit current, in amps: 520 (computed)
+- Charger short-circuit current, in amps: 270 (computed)
+- Battery short-circuit current, in amps: 250 (computed)
+- Dial setting 10 ohms, in ohms: 10 (assumed)
+- Dial setting 5 ohms, in ohms: 5 (assumed)
+- Dial setting 1.25 ohms, in ohms: 1.25 (assumed)
+- Dial setting 0.5 ohms, in ohms: 0.5 (assumed)
+- Dial setting 0.1 ohms, in ohms: 0.1 (assumed)
+- Current on 10 ohms, in amps: 2.59 (computed)
+- Voltage on 10 ohms, in volts: 25.87 (computed)
+- Current on 5 ohms, in amps: 5.15 (computed)
+- Voltage on 5 ohms, in volts: 25.74 (computed)
+- Current on 2.5 ohms, in amps: 10.2 (computed)
+- Voltage on 2.5 ohms, in volts: 25.49 (computed)
+- Current on 1.25 ohms, in amps: 20 (computed)
+- Voltage on 1.25 ohms, in volts: 25 (computed)
+- Current on 0.5 ohms, in amps: 47.27 (computed)
+- Voltage on 0.5 ohms, in volts: 23.64 (computed)
+- Current on 0.1 ohms, in amps: 173.33 (computed)
+- Voltage on 0.1 ohms, in volts: 17.33 (computed)
+- Load plus equivalent resistance at 1.25 ohms, in ohms: 1.3 (computed)
+- Bus graph volts axis top, in volts: 28 (assumed)
+- Bus graph amps axis end, in amps: 540 (assumed)
+- Slip, 1.25 ohms without the box's resistance, in amps: 20.8 (computed)
+- Circulating current with the bus open, in amps: 10 (computed)
+- Charger and battery resistances in series, in ohms: 0.2 (computed)
+- Recall battery voltage, in volts: 12.6 (assumed)
+- Recall battery internal resistance, in milliohms: 6.95 (assumed)
+- Recall short-circuit current, in amps: 1813 (computed)
+- Recall slip, milliohms read as ohms, in amps: 1.813 (computed)
+- Recall slip, volts times resistance: 87.57 (computed)
+- Divider source, in volts: 24 (assumed)
+- Divider series resistor, in ohms: 2 (assumed)
+- Divider resistor across the terminals, in ohms: 6 (assumed)
+- Divider series and across resistors added, in ohms: 8 (computed)
+- Divider equivalent resistance, in ohms: 1.5 (computed)
+- Divider open-circuit voltage, in volts: 18 (computed)
+- Divider Norton current, in amps: 12 (computed)
+- Divider Norton slip, volts times ohms, in amps: 27 (computed)
+- Divider Norton slip, 2 ohms used, in amps: 9 (computed)
+- Supply open-circuit voltage, in volts: 200 (constant, source [4])
+- Supply voltage on the test load, in volts: 133 (constant, source [4])
+- Supply test load, in ohms: 10 (constant, source [4])
+- Supply test current, in amps: 13.3 (computed)
+- Supply volts lost inside, in volts: 67 (computed)
+- Supply internal resistance, in ohms: 5.04 (computed)
+- Supply short-circuit current, in amps: 39.7 (computed)
+- Supply slip, whole circuit resistance, in ohms: 15.04 (computed)
+- Supply graph volts axis top, in volts: 210 (assumed)
+- Supply graph amps axis end, in amps: 42 (assumed)
+- Stiffness battery voltage, in volts: 12.6 (assumed)
+- Stiffness battery internal resistance, in ohms: 0.05 (assumed)
+- Stiffness marker current, in amps: 10 (assumed)
+- Battery volts lost at 10 A, in volts: 0.5 (computed)
+- Battery voltage at 10 A, in volts: 12.1 (computed)
+- Battery voltage at 10 A, in percent of open: 96 (computed)
+- Supply volts lost at 10 A, in volts: 50.4 (computed)
+- Supply voltage at 10 A, in volts: 149.6 (computed)
+- Supply voltage at 10 A, in percent of open: 74.8 (computed)
+- Stiffness battery short-circuit current, in amps: 252 (computed)
+- Stiffness graph current axis end, in amps: 20 (assumed)
+- Stiffness graph percentage axis top, in percent: 100 (assumed)
+- Charger set voltage, in volts: 14.4 (assumed)
+- Charging cable resistance, there and back, in milliohms: 10 (assumed)
+- Charging current, in amps: 50 (assumed)
+- Charging cable drop, in volts: 0.5 (computed)
+- Voltage at the battery bank, in volts: 13.9 (computed)
+- Charging slip, 10 milliohms read as 0.1 ohms, in volts: 9.4 (computed)
+- Charger voltage where the battery stops charging, in volts: 26 (computed)
+- Bus charger and load resistances added, in ohms: 2.6 (computed)
+- Charger and load current at that point, in amps: 10 (computed)
+- Charger slip, divided the wrong way, in volts: 24.04 (computed)
+- Worked example open voltage, in volts: 25.6 (assumed)
+- Worked example load bank, in ohms: 0.5 (assumed)
+- Worked example loaded voltage, in volts: 25 (assumed)
+- Worked example current, in amps: 50 (computed)
+- Worked example volts lost inside, in volts: 0.6 (computed)
+- Worked example internal resistance, in milliohms: 12 (computed)
+- Worked example terminal voltage at 100 A, in volts: 24.4 (computed)
+- Worked example volts lost at 100 A, in volts: 1.2 (computed)
+- Worked example short-circuit current, in amps: 2133 (computed)
+- Worked example nominal bank voltage, in volts: 24 (assumed)
+
+## What the checks found (at 340, 720 and 1040 px wide)
+- Error: Check failed: "At every dial setting, the current dot's name stays clear of the short end's label, the 26 V label, the line's label and the axis title, and neither line runs through its label" (returned false)
+- Error: Text cut off: SVG text "One source, one resistor" runs outside its drawing (right by 24px) (at step = step 6, and 1 more setting) [at 340 px wide]
+- Error: Text cut off: SVG text "One source, one resistor" runs outside its drawing (right by 37px) (at step = step 6, and 1 more setting) [at 720 and 1040 px wide]
+- Error: Text cut off: SVG text "200 V" runs outside its drawing (left by 2px) (at step = step 11, and 4 more settings) [at 720 and 1040 px wide]
+- Error: Picture: during each dial demonstration (screens 1, 5, 7 and 9) the Load dial slider already shows the setting the demonstration ends on, while the readouts and the picture show the setting being turned, so the slider and the readouts disagree until it ends.
+- The page uses K.answer, but the self-test graded no typed answer: test it again with the current kit.
+
+## How to fix the usual problems
+- A thrown error (also from a K.button press or a K.anim step): go to the body line it names; check element ids, variable names and the kit call signatures.
+- NaN or Infinity: guard the maths at the ends of every control's range (division by zero, log of 0, square root of a negative), or start the range where the rule makes sense.
+- A model output that is a list or object: K.model returns single numbers or short strings; keep lists in your own variables.
+- Too wide at 340 px: let rows wrap (flex-wrap), use width:100% and max-width:100%, give SVG a viewBox with width 100%, no fixed widths over 300 px, shorter labels.
+- Text cut off: shorten it or let it wrap, or give it room (a wider box, a bigger viewBox); never cut it off or hide the overflow. SVG labels printed over each other, even by a letter or two: move one, or place them with K.labels. A plot's axis title too long for a phone: shorten it (about 30 characters). A word split across two lines (often at Text size XL): size its grid columns or tiles in rem, not px (minmax(6rem, 1fr)), so they reflow to fewer, wider columns; or use a shorter word.
+- SVG text too small on a phone: font-size 13-16 in a drawing about 340 wide. A line or arrowhead through a label: place the label with K.labels and pass that line in avoid, or stop the line short of it. More labels than room (K.labels says avoid cannot be honoured): label fewer things, or move the names into a key under the drawing or a list beside it.
+- A readout's value printed elsewhere (a label, an aria-label or a plot label that follows it): while Dan answers a check the app hides only the readout and the .say line, so show the number in the readout alone and name the thing elsewhere.
+- Text hard to read (contrast) or a colour name: ink, muted, accent2, accent, warn or good (on-accent2 on navy), as var(--k-…) or K.color set in K.update, so it follows the theme.
+- A blank hole before Dan moves: hide only the answer (a line, a mark, a sentence), never a whole figure.
+- The first control far below the main figure (phone layout): put the visual and its controls together with K.stage(visual, controls), secondary figures below.
+- K.sound: frequencies 20 to 20,000 Hz (200 to 2,000 for anything Dan must hear on a phone), dur above 0 and at most 10 s, gain 0 to 1, a listed type; play it from a K.button press.
+- Navigation, links out, connections or frames: everything stays on this page (no <a href> or forms, no location changes, no WebSocket, XMLHttpRequest or iframes); name sources in words.
+- A failing check: work the expected value out again by hand. Fix whichever is wrong, the model or the check. Never delete a correct check or change its expected answer to pass. A tolerance that was unrealistically tight (a millionth, where square roots or small steps meet rounding) may be widened to a sensible one (a thousandth of the size).
+- Slow updates: sample curves less densely and do not rebuild large parts of the page on every change.
+- Missing ids: use exactly the ids listed; an output must be a key of the object K.model returns.
+- An unlisted web address: delete it, and the {source} that held it.
+- A target out of reach: make the model follow the lesson's rule with the lesson's ranges and opening values, so moving that one control brings the output to the target.
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] How to Use Thevenin’s Theorem | DC Network Analysis | Electronics Textbook (https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem): "Thevenin’s theorem states that any linear circuit, no matter how complex, can be simplified to an equivalent circuit consisting of a single voltage source with a series resistance connected to a load."
+[2] Techniques of Circuit Analysis (https://webpages.charlotte.edu/~sherlock/elet3113/Nilsson3rdCh4.pdf): "Thus the Thévenin resistance is the ratio of the open-circuit voltage to the short-circuit current."
+[3] What is Norton’s Theorem and the Norton Equivalent Circuit? | DC Network Analysis | Electronics Textbook (https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/nortons-theorem): "Norton’s theorem states that all linear circuits can be simplified to an equivalent circuit with a single current source in parallel with a single resistor connected to a load."
+[4] 2.004 Dynamics and Control II (https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf): "Measurements on an industrial dc power supply showed it to have an open-circuit voltage of 200 v, but when 10 Ω resistor is connected, the voltage drops to 133v."
+[5] 3.5 Thevenin Equivalence – Applied Electrical Engineering Fundamentals (https://openbooks.library.umass.edu/funee/chapter/3-5): "We can model a real battery as an ideal battery in series with a resistor."
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## The body that failed
+The body you just wrote (build/electrical/circuit-analysis/i4.body1.x.html). You already have it; it is not repeated here. Return the complete corrected body.
+
+## Output
+Return ONLY the complete corrected body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.

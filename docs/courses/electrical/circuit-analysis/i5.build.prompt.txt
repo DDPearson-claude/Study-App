@@ -1,0 +1,520 @@
+TASK: build-interactive
+
+You are building one small interactive page for "My University", Dan's personal learning app. It lets him see one idea for himself by playing with it. It runs inside a sandboxed iframe on top of the house kit described below, and the app tests it automatically before Dan sees it.
+
+## The idea
+Topic: Circuit analysis
+Idea: Superposition and maximum power (Add each source's effect alone for currents and voltages, never power, and find the load taking most power: one matching the source's internal resistance.)
+Kind: quantity
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is the load's rectangle swell, peak halfway along the supply's line and shrink, while the loss strip above it keeps growing, when you slide the load's dot from open toward short.
+Title (the app shows it above the frame, so do not repeat it): The power rectangle
+The rule (the app shows it just above the frame, under "What you're looking at"): Fourteen small screens share two cards, the power rectangle and one source at a time.
+
+The power rectangle card is lesson 4's industrial supply, 200 V behind 5.04 Ω. A graph has terminal volts up the side, from 0 to 210 V, and amps along the bottom, from 0 to 42 A. The supply's straight line runs from 200 V on the volts axis to 39.7 A on the amps axis. Its end is solid ink, labelled "39.7 A, worked out". The load is a dot on the line. You drag it along the line. Three ticks on the line mark the 50 Ω, 10 Ω and 5.04 Ω loads, and the dot snaps to a tick when it comes near. Under the dot a rectangle is shaded, from the origin to the dot. Its height is the terminal voltage. Its width is the current. So its area is the load's power. Above it a hatched strip runs from the dot's height up to 200 V, over the same width. Its height is the volts lost inside, so its area is the power heating the source. Rectangle and strip together are 200 × I, everything the source gives. Under the graph, a small plot shows load power against current. It is a hill from 0 A to 39.7 A. A dot on it follows the main dot. Six readouts sit under that: load resistance, terminal volts, current, load power, lost inside and efficiency. At 360 px they wrap onto three rows, so no word splits.
+
+The rule: the current is I = 200 ÷ (R + 5.04), where R is the load. The terminal voltage is V = 200 − 5.04 × I. Load power is V × I. Lost inside is 5.04 × I². Efficiency is the load's share of everything given, which is V ÷ 200, or R ÷ (R + 5.04). On 10 Ω the dot sits at 13.30 A and 133.0 V: 1768 W in the load, 891 W lost and 66.5 % efficiency. On 5.04 Ω it sits halfway, at 19.84 A and 100 V: 1984 W in the load, 1984 W lost and 50 %. On 50 Ω it sits at 3.63 A and 181.7 V: 660 W in the load, 66.5 W lost and 90.8 %. The hill's top is at 19.84 A, under the 5.04 Ω tick.
+
+The one source at a time card is lesson 1's bus. The charger, 27 V behind 0.1 Ω, is on the left. The battery, 25 V behind 0.1 Ω, is on the right. The 2.5 Ω load is in the middle, between the bus on top and the return bar below. Each source has a switch, on or off. Off, the source's symbol is replaced by a plain wire, labelled "short in its place", and its 0.1 Ω stays. Three readouts sit under the drawing: bus voltage, load current and load power. They wrap at 360 px. Under them are two bar charts. Load current shows three bars: charger alone 5.294 A, battery alone 4.902 A and both on 10.196 A. The first two stack in one column, beside the both-on column. The stack reaches the same height. Load power shows charger alone 70.1 W and battery alone 60.1 W, stacked to 130.1 W, beside both on at 259.9 W. The gap above the stack is labelled "129.8 W, the 2ab part". The bar for the switches' present setting is outlined. Both off, every readout reads 0.
+
+The rule for that card: with one source off, the load and the other 0.1 Ω sit in parallel. Together they make 0.0962 Ω. The bus then sits at the source's voltage × 0.0962 ÷ 0.1962. That gives 13.24 V for the charger alone and 12.25 V for the battery alone. Load current is bus voltage ÷ 2.5. Load power is current² × 2.5. Both on, the bus sits at 25.49 V, as in lesson 1.
+
+Screen 1, do, a typed answer, recall. "The curve y = 40x − x² rises to a top and falls again. What is its slope at the top?" Answer: 0. Slips: 20, hint "20 is where the top sits. The question asks for the slope there."; 400, hint "400 is how high the top is. The slope is how steeply the curve climbs there." Why: "Still there. The slope is 40 − 2x, which is zero at x = 20. At a top the curve has stopped rising and not yet started to fall. The curve itself is zero at both x = 0 and x = 40, so its top sits halfway." Read: the question. Still: false.
+
+Screen 2, show. The words: "With two sources, take them one at a time and add.[^1] Switch a source off by putting a plain wire where it was. Keep its own 0.1 Ω. With the charger alone, 5.294 A flows through the load. With the battery alone, 4.902 A flows. Together that is 10.196 A, which is lesson 1's 10.20 A. The bus voltages add too: 13.24 V and 12.25 V make 25.49 V. It works because every resistance is fixed. Double a source and every current it drives doubles." Read: the same words. Still: the one source at a time card, charger on, battery off, the current bars shown and the power bars hidden.
+
+Screen 3, do, choices, a prediction. The one source at a time card, power bars hidden. "The charger alone gives the load 70.1 W. The battery alone gives it 60.1 W. With both on, what does the load take?" Choices: "Exactly 130.1 W, the sum"; "More than 130.1 W" (right); "Less than 130.1 W". Hint for the first: "The currents add to 10.196 A. Work out 10.196² × 2.5." Hint for the third: "Both currents flow the same way through the load, so they add rather than cancel." Why: "10.196² × 2.5 = 259.9 W. That is about twice the sum." Read: the question. Still: false.
+
+Screen 4, show. The words: "Powers do not stack. The two alone give 130.1 W. The load really takes 259.9 W. Power goes with current squared, P = I² × R. Squaring a sum does not just add the squares. (a + b)² = a² + 2ab + b². The missing 129.8 W is the 2ab part, 2 × 5.294 × 4.902 × 2.5. So add the currents or voltages first. Then work out the power." Read: the same words. Still: the one source at a time card, both on, both bar charts shown.
+
+Screen 5, do, a typed answer. "Two sources share a 4 Ω load. The first alone drives 3 A through it. The second alone drives 2 A, the same way. What power does the load take with both on?" Answer: 100 W. Slips: 52 W, hint "Powers do not add. Add the currents first, then square."; 25 W, hint "25 is 5². Multiply it by the load's 4 Ω." Why: "The currents add: 3 + 2 = 5 A. Then P = 5² × 4 = 100 W. Adding the powers gives only 36 + 16 = 52 W. That is far short." Read: the question. Still: false.
+
+Screen 6, show. The words: "Back to lesson 4's supply, 200 V behind 5.04 Ω. A load puts a dot on its line. The rectangle under the dot is terminal volts times amps. That is the load's power. The strip above it reaches 200 V. It is the volts lost inside times the same amps. That is the power heating the source. Together they make 200 × I, everything the source gives. On 10 Ω the load takes 1768 W, and 891 W is lost inside." Read: the same words. Still: the power rectangle card, the dot on the 10 Ω tick.
+
+Screen 7, do, choices, a prediction. The power rectangle card, the dot at 200 V. "Picture the dot sliding from open circuit toward short circuit. Where is the load's rectangle biggest?" Choices: "Near open circuit"; "Halfway along the line" (right); "Near short circuit". Hint for the first: "Near open the voltage is high, but almost no current flows." Hint for the third: "Near short the current is big, but almost no voltage is left." Why: "Area is height times width. At each end one of them is zero. The biggest rectangle under a straight line sits at its middle." Read: the question. Still: false.
+
+Screen 8, show. The words: "The rectangle peaks halfway, at 19.84 A and 100 V. The load then takes 1984 W. Its resistance is 100 ÷ 19.84 = 5.04 Ω, the same as the source's. A load takes the most power when its resistance equals the source's internal resistance.[^2] Why halfway? The area is I × (200 − 5.04 × I). That is a hill, zero at both ends. So its flat top sits in the middle. The strip above is just as big. Only half of what the source gives reaches the load.[^3]" Read: the same words. Still: the power rectangle card, the dot on the 5.04 Ω tick.
+
+Screen 9, do, a typed answer. "A source is 24 V behind 2 Ω. What is the most power it can give a load?" Answer: 72 W. Slips: 288 W, hint "That puts all 24 V across 2 Ω. At the best load, the load sees half: 12 V."; 144 W, hint "144 W is what the source gives at 6 A. Half of it is lost inside." Why: "The best load is 2 Ω. The current is 24 ÷ 4 = 6 A. The load sees 12 V. 12 × 6 = 72 W. Another 72 W heats the source's own 2 Ω." Read: the question. Still: false.
+
+Screen 10, show. The words: "The load and the source's resistance carry the same current. So power splits as the volts do. Efficiency is terminal volts over open-circuit volts, here R ÷ (R + 5.04). At the matched 5.04 Ω it is 50 %. On 10 Ω the load takes 1768 W at 66.5 %. On 50 Ω it takes 660 W at 90.8 %. Toward the open end you give up some power and cut the waste far more. Supplies and batteries are run there." Read: the same words. Still: the power rectangle card, the dot on the 50 Ω tick.
+
+Screen 11, do, choices. "You want a supply to waste as little as it can inside itself. Which load should it run on?" Choices: "Much larger than its internal resistance" (right); "Equal to its internal resistance"; "Smaller than its internal resistance". Hint for the second: "That gives the load the most power. But half of what the supply gives heats the supply itself." Hint for the third: "Past halfway, the load's power falls. The loss inside keeps growing." Why: "Efficiency is R ÷ (R + r). It climbs toward 100 % as the load grows past the internal resistance. Most power and least waste are different aims." Read: the question. Still: false.
+
+Screen 12, do, a typed answer, mixed. A drawing: source A, 12 V behind 2 Ω, and source B, 6 V behind 2 Ω, both feed a 2 Ω load from one node. "Switch source B off. What current flows through the load?" Answer: 2 A. Slips: 3 A, hint "A switched-off voltage source becomes a plain wire, not a gap. Its 2 Ω then sits across the load."; 4 A, hint "4 A leaves source A. It splits between the load and B's 2 Ω." Why: "With B a wire, its 2 Ω and the load sit in parallel. That makes 1 Ω. A drives 12 ÷ (2 + 1) = 4 A. It splits equally, so 2 A goes through the load. B alone gives 1 A the same way. So both on give 3 A." Read: the question. Still: false.
+
+Screen 13, do, a typed answer, mixed. "Lesson 1's bus acts at its load terminals as 26 V behind 0.05 Ω. What is the most power any load there could take?" Answer: 3380 W. Slips: 13520 W, hint "That puts all 26 V across 0.05 Ω. At the best load, the load sees 13 V."; 6760 W, hint "6760 W is what the equivalent gives at 260 A. Half of it is lost inside." Why: "The best load is 0.05 Ω. It takes 26 ÷ 0.1 = 260 A at 13 V. So 13 × 260 = 3380 W. The bus would never run there. Its 2.5 Ω load takes 259.9 W, far toward the open end." Read: the question. Still: false.
+
+Screen 14, do, a typed answer, mixed. "Two sources share a 4 Ω load. The first alone drives 3 A down through it. The second alone drives 1 A up through it. What power does the load take with both on?" Answer: 16 W. Slips: 40 W, hint "Powers do not add. Add the currents first, with their directions."; 64 W, hint "The second pushes the other way, so its 1 A counts as −1 A." Why: "Down is the first source's direction. So the currents add to 3 − 1 = 2 A. Then P = 2² × 4 = 16 W. A minus sign means what it meant in lesson 1. The current flows the other way." Read: the question. Still: false.
+
+The closing line points to AC networks: the same methods, with complex impedances.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): The supply is an ideal 200 V behind a fixed 5.04 Ω. The dot slides as if any load could be fitted. A real supply has a current limit. It warms as the current grows. So the far end of its line is not reached in normal use. A real battery's voltage and internal resistance change with charge, temperature and age. The bus card switches a source off by putting a perfect wire in its place. That is a step on paper, not something to do to a real charger or battery. Superposition and the matched load both need parts whose resistance stays fixed. A lamp filament, a diode or a regulated supply breaks them. Every figure except the supply's 200 V open and 133 V on 10 Ω, and what is worked out from them, is an example value.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 13 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Number of screens: 14 (assumed)
+- Recall curve's top, x value: 20 (computed)
+- Recall curve's top, height: 400 (computed)
+- Recall slope at the top: 0 (computed)
+- Recall curve's zeros, x values: 40 (computed)
+- Supply open-circuit voltage, in volts: 200 (constant, source [4])
+- Supply voltage on the test load, in volts: 133 (constant, source [4])
+- Supply test load, in ohms: 10 (constant, source [4])
+- Supply internal resistance, in ohms: 5.04 (computed)
+- Supply short-circuit current, in amps: 39.7 (computed)
+- Supply graph volts axis top, in volts: 210 (assumed)
+- Supply graph amps axis end, in amps: 42 (assumed)
+- Tick load 50 ohms, in ohms: 50 (assumed)
+- Current on 10 ohms, in amps: 13.3 (computed)
+- Voltage on 10 ohms, in volts: 133 (computed)
+- Load power on 10 ohms, in watts: 1768 (computed)
+- Lost inside on 10 ohms, in watts: 891 (computed)
+- Efficiency on 10 ohms, in percent: 66.5 (computed)
+- Matched current, in amps: 19.84 (computed)
+- Matched voltage, in volts: 100 (computed)
+- Matched load power, in watts: 1984 (computed)
+- Matched loss inside, in watts: 1984 (computed)
+- Matched efficiency, in percent: 50 (computed)
+- Current on 50 ohms, in amps: 3.63 (computed)
+- Voltage on 50 ohms, in volts: 181.7 (computed)
+- Load power on 50 ohms, in watts: 660 (computed)
+- Lost inside on 50 ohms, in watts: 66.5 (computed)
+- Efficiency on 50 ohms, in percent: 90.8 (computed)
+- Charger voltage, in volts: 27 (assumed)
+- Battery voltage, in volts: 25 (assumed)
+- Charger and battery internal resistance, in ohms: 0.1 (assumed)
+- Load resistance on the bus, in ohms: 2.5 (assumed)
+- Load and one 0.1 ohm in parallel, in ohms: 0.0962 (computed)
+- Parallel pair plus 0.1 ohm, in ohms: 0.1962 (computed)
+- Bus voltage, charger alone, in volts: 13.24 (computed)
+- Bus voltage, battery alone, in volts: 12.25 (computed)
+- Bus voltage, both on, in volts: 25.49 (computed)
+- Load current, charger alone, in amps: 5.294 (computed)
+- Load current, battery alone, in amps: 4.902 (computed)
+- Load current, both on, in amps: 10.196 (computed)
+- Load current, both on, lesson 1 rounding, in amps: 10.2 (computed)
+- Load power, charger alone, in watts: 70.1 (computed)
+- Load power, battery alone, in watts: 60.1 (computed)
+- Load powers alone added, in watts: 130.1 (computed)
+- Load power, both on, in watts: 259.9 (computed)
+- Missing power, the 2ab part, in watts: 129.8 (computed)
+- Shared-load example, load resistance, in ohms: 4 (assumed)
+- Shared-load example, first source's current, in amps: 3 (assumed)
+- Shared-load example, second source's current, in amps: 2 (assumed)
+- Shared-load example, current both on, in amps: 5 (computed)
+- Shared-load example, power both on, in watts: 100 (computed)
+- Shared-load slip, powers added, in watts: 52 (computed)
+- Shared-load slip, first source's power alone, in watts: 36 (computed)
+- Shared-load slip, second source's power alone, in watts: 16 (computed)
+- Shared-load slip, current squared only: 25 (computed)
+- Small source voltage, in volts: 24 (assumed)
+- Small source internal resistance, in ohms: 2 (assumed)
+- Small source matched current, in amps: 6 (computed)
+- Small source matched load voltage, in volts: 12 (computed)
+- Small source most power to a load, in watts: 72 (computed)
+- Small source slip, all volts across 2 ohms, in watts: 288 (computed)
+- Small source slip, everything the source gives, in watts: 144 (computed)
+- Two-source network, source A, in volts: 12 (assumed)
+- Two-source network, source B, in volts: 6 (assumed)
+- Two-source network, each source's resistance and the load, in ohms: 2 (assumed)
+- Two-source network, B's 2 ohms and load in parallel, in ohms: 1 (computed)
+- Two-source network, current from A alone, in amps: 4 (computed)
+- Two-source network, load current, A alone, in amps: 2 (computed)
+- Two-source network, load current, B alone, in amps: 1 (computed)
+- Two-source network, load current, both on, in amps: 3 (computed)
+- Bus equivalent source, in volts: 26 (computed)
+- Bus equivalent resistance, in ohms: 0.05 (computed)
+- Bus matched current, in amps: 260 (computed)
+- Bus matched load voltage, in volts: 13 (computed)
+- Bus most power to a load, in watts: 3380 (computed)
+- Bus slip, all volts across 0.05 ohms, in watts: 13520 (computed)
+- Bus slip, everything the equivalent gives, in watts: 6760 (computed)
+- Opposed sources example, first source's current, in amps: 3 (assumed)
+- Opposed sources example, second source's current, in amps: 1 (assumed)
+- Opposed sources example, current both on, in amps: 2 (computed)
+- Opposed sources example, power both on, in watts: 16 (computed)
+- Opposed sources slip, powers added, in watts: 40 (computed)
+- Opposed sources slip, currents added without direction, in watts: 64 (computed)
+- Battery bank open-circuit voltage, in volts: 25.6 (assumed)
+- Battery bank internal resistance, in milliohms: 12 (assumed)
+- Battery bank working current, in amps: 50 (assumed)
+- Battery bank voltage at 50 A, in volts: 25 (computed)
+- Battery bank loss at 50 A, in watts: 30 (computed)
+- Battery bank load power at 50 A, in watts: 1250 (computed)
+- Battery bank efficiency at 50 A, in percent: 97.7 (computed)
+- Battery bank matched current, in amps: 1067 (computed)
+- Battery bank matched voltage, in volts: 12.8 (computed)
+- Battery bank most power to a load, in watts: 13653 (computed)
+- Worked example, load power, A alone, in watts: 8 (computed)
+- Worked example, load power, B alone, in watts: 2 (computed)
+- Worked example, load power, both on, in watts: 18 (computed)
+- Worked example, powers alone added, in watts: 10 (computed)
+- Worked example, circuit resistance with one source off, in ohms: 3 (computed)
+- Battery bank nominal voltage, in volts: 24 (assumed)
+- Battery bank volts lost at 50 A, in volts: 0.6 (computed)
+- Small source matched circuit resistance, in ohms: 4 (computed)
+- Bus matched circuit resistance, in ohms: 0.1 (computed)
+
+## The explanation Dan reads after playing (use the same words for the same things)
+With several sources, take them one at a time. Add up what each one causes, and you have any current or voltage. Power is the exception: add first, then work it out. A separate rule tells you which load takes the most power from a source with its own resistance. It is the load whose resistance equals that internal resistance.
+
+Take lesson 1's bus. Switch the battery off by putting a plain wire where its 25 V was. Keep its 0.1 Ω. The charger alone then drives 5.294 A through the 2.5 Ω load. Now do the reverse. The battery alone drives 4.902 A. Added, that is 10.196 A, which is lesson 1's 10.20 A. This works because every resistance here is fixed. Each Kirchhoff equation then adds up fixed multiples of the currents and the source voltages. So doubling a source doubles every current it drives. Two sources' currents simply stack. This adding is called superposition. A current source is switched off by opening it instead, as in lesson 4. Power does not stack this way. The charger alone gives the load 70.1 W. The battery alone gives it 60.1 W. Together that is 130.1 W. The load really takes 259.9 W. Power goes with current squared, and (a + b)² is a² + 2ab + b². The missing 129.8 W is the 2ab part.
+
+Now take lesson 4's industrial supply. It read 200 V open and 133 V on 10 Ω. It acts as 200 V behind 5.04 Ω. A load sets a point on its line. Terminal volts times current is the load's p…
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Superposition Theorem | DC Network Analysis | Electronics Textbook (https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem/): "The superposition theorem states that any linear circuit with more than one power source can be analyzed by summing the currents and voltages from each individual power source."
+[2] Maximum Power Transfer Theorem | DC Network Analysis | Electronics Textbook (https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/maximum-power-transfer-theorem/): "the maximum amount of power will be dissipated by a load resistance when that load resistance is equal to the Thevenin / Norton resistance of the network supplying the power."
+[3] 6.6: Maximum Power Transfer Theorem (https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.6%3A_Maximum_Power_Transfer_Theorem): "Further, efficiency at maximum load power is only 50% (i.e., only half of all generated power goes to the load with the other half being wasted internally)."
+[4] 2.004 Dynamics and Control II (https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf): "Measurements on an industrial dc power supply showed it to have an open-circuit voltage of 200 v, but when 10 Ω resistor is connected, the voltage drops to 133v."
+
+## Dan and how he learns
+- He learns best by doing: something visual he can push and watch respond. Warm, plain words, first principles; no jargon unless explained.
+- He uses an Android phone (this frame is about 340 px wide there, touch only) and a laptop (about 1000 px, where K.stage puts the controls beside the visual). Design for the phone first.
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## A finished example (kind: quantity). Match its standard and structure, not its topic. Its SOURCE line and {source} addresses belong to that example's own lesson: never copy them
+<!-- kind: quantity -->
+<style>
+  .split { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--k-sunk); }
+  .split .work { background: var(--k-accent2); transition: width .2s ease; }
+  .split-key { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: .9rem; color: var(--k-muted); }
+  .nowrap { white-space: nowrap; }
+</style>
+
+<p class="lead">Squeeze the air harder before the fuel burns in it, and watch how much more of the fuel's heat turns into useful work.</p>
+
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+
+<div>
+  <span class="k-label">Of every 100 units of heat from the fuel</span>
+  <div class="split" role="img" id="split" aria-label=""><i class="work" id="work"></i></div>
+  <div class="split-key"><span>Becomes work</span><span>Leaves in the hot exhaust</span></div>
+</div>
+
+<p class="caption">The ideal Brayton cycle with γ = 1.4 for air (NASA Glenn Research Center), an upper limit for real engines.</p>
+
+<script>
+  // gamma: ratio of specific heats for air, the value NASA Glenn's Brayton page uses.
+  const GAMMA = 1.4;
+  const SOURCE = 'https://www.grc.nasa.gov/www/k-12/airplane/brayton.html';
+  const pct = (r) => 100 * (1 - Math.pow(r, -(GAMMA - 1) / GAMMA));
+
+  const r = K.control({ id: 'r', label: 'Pressure ratio', hint: 'Pressure after the compressor ÷ pressure before it', min: 1, max: 50, step: 1, value: 8, unit: ':1', into: '#controls' });
+  K.readout({ id: 'eff', label: 'Ideal efficiency', unit: '%', decimals: 1, big: true, into: '#outs' });
+
+  K.stage('#plot', '#controls');   // stacked on a phone, side by side on a laptop
+
+  const plot = K.plot('#plot', {
+    x: { min: 1, max: 50, label: 'Pressure ratio' },
+    y: { min: 0, max: 100, label: 'Ideal efficiency (%)' },
+    label: 'Ideal efficiency rises steeply at low pressure ratios, then flattens',
+  });
+
+  // The pure model: pressure ratio -> ideal efficiency in percent.
+  K.model((p) => ({ eff: pct(p.r) }));
+
+  K.update((p, o) => {
+    plot.draw({
+      series: [{ fn: pct, label: 'Ideal efficiency' }],
+      marks: [{ x: p.r, y: o.eff, guides: true }],   // its value is in the readout alone
+    });
+    document.getElementById('work').style.width = o.eff + '%';
+    document.getElementById('split').setAttribute('aria-label', 'The filled part becomes work: ' + (o.eff < 50 ? 'under' : 'over') + ' half the heat');
+
+    let s;
+    if (p.r === 1) {
+      s = 'With no squeeze at all (r = 1), the hot gas has no extra pressure to push the turbine with, so no work comes out: 0%.';
+    } else if (p.r * 2 <= 50) {
+      const more = pct(p.r * 2) - o.eff;
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Doubling the squeeze to ' +
+        p.r * 2 + ':1 would add ' + more.toFixed(1) + ' more points.';
+    } else {
+      const less = o.eff - pct(p.r / 2);
+      s = 'At ' + p.r + ':1 an ideal engine turns ' + o.eff.toFixed(1) + '% of the fuel\'s heat into work. Halving the squeeze would cost only ' +
+        less.toFixed(1) + ' points: the curve has flattened.';
+    }
+    // Until Dan moves the slider the sentence invites rather than answers his prediction.
+    document.getElementById('say').textContent = K.moved ? s : 'Does doubling the squeeze double the work you get? Move the pressure ratio and see.';
+  });
+
+  // Known answers, worked out by hand from the formula.
+  K.check('No squeeze (r = 1) gives 0% efficiency', () => K.near(K.at({ r: 1 }).eff, 0, 1e-9));
+  K.check('r = 10 gives 48.2%, from the ideal Brayton formula', () => K.near(K.at({ r: 10 }).eff, 48.205, 0.001), { source: SOURCE });
+  K.check('Efficiency rises with every step up in pressure ratio', () => {
+    for (let x = 1; x < 50; x++) if (!(K.at({ r: x + 1 }).eff > K.at({ r: x }).eff)) return false;
+    return true;
+  });
+  K.check('Diminishing returns: 1 → 2 adds 18.0 points, 20 → 40 adds only 7.6', () =>
+    K.near(K.at({ r: 2 }).eff - K.at({ r: 1 }).eff, 17.97, 0.01) && K.near(K.at({ r: 40 }).eff - K.at({ r: 20 }).eff, 7.63, 0.01));
+  K.check('Even at r = 50 the ideal stays below 100% (67.3%)', () => K.near(K.at({ r: 50 }).eff, 67.30, 0.01));
+
+  K.ready();
+</script>
+
+
+## Typed answers (every ready-made course from 28 Oct)
+
+Dan works each puzzle on paper, then types his answer (Dan, 27-28 Oct). So a DO puzzle whose answer
+is a figure (a number with at most a unit: "0.70 V", "24 m²", "9.26 V") is typed into a field,
+never picked from options. Options stay for answers in words, a direction, an expression
+("4i − 2j"), an order, or where choosing between named things is the skill being taught ("Which
+pole leaks?"). Never write "About" in a typed answer: give the figure to the places you want.
+
+```
+K.answer({id, label?, unit, answer, decimals?, tolerance?, accept?, slips?, into, onCheck?, onEnter?})
+    -> {el, input, check(), result, right(), missed(), reveal(), reset(), set(text)}
+K.answer.grade(text, spec) -> {state: 'right'|'wrong'|'empty'|'unreadable', value, accepted?, slip?, hint?}
+```
+
+- A decimal-keypad field with the unit beside it. `answer` is the lesson's figure, worked from the
+  rounded figures the lesson shows; it is accepted within half a unit in its last place
+  (`decimals`, default 2: give `decimals: 0` for a whole number, 1 for "0.7"). `accept: [13.32]`
+  adds the answer worked from unrounded figures. A unit typed after the number ("0.70 V") is fine.
+- The wrong options you would have offered become `slips`: `[{value: 0.07, hint: 'That is 7 mΩ
+  read as 0.7 Ω. Milli is a thousandth.'}]`, each with the hint that names the mistake.
+- Your Check button calls `a.check()` (Enter does too); never grade as he types (the app's
+  calculator can type its result into the field for him). Write the feedback from `a.result`:
+  right, "That's it." and Continue; wrong, the slip's hint (`r.hint`) or the step's one-line hint,
+  and the field kept for another go; after two wrong tries, the working (Why?) and `a.reveal()`,
+  then Continue. Continue only once `a.right()` (a revealed answer counts).
+- Give each field its own `id` (the step's name in a few letters is fine).
+- Nothing on screen gives the answer before it is checked: a readout that would show the figure
+  shows "?" until then.
+- STEPS: the typed step keeps `want`, the answer as printed with its unit ('0.70 V'). The lesson's
+  read-through, its Book chapter and its problem set (the app asks it again, typed) read it.
+- The self-test grades every field: its answer and each accepted one right (with the unit too),
+  a near miss and each slip refused, and the answer typed into the field and checked on its step.
+- A worked example of the field in use: docs/courses/electrical/design-and-verification/i2.body.final.html.
+
+## Output
+Return ONLY the body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.

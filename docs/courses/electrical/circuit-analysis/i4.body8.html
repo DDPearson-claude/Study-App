@@ -1,0 +1,1009 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 54rem; }
+  .lead, .caption, .task, .why, .fb, .closing, .done { max-width: 36rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  #prog { max-width: 36rem; }
+  #prog .k-stepper { gap: 0; }
+  #prog .k-stepper .k-label, #prog .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  /* The picture, and its controls and numbers beside it (under it on a phone). */
+  .duo { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }
+  .scol { flex: 1 1 19rem; width: 100%; max-width: 30rem; min-width: 0; }
+  .side { flex: 1 1 15rem; min-width: 0; max-width: 24rem; }
+  .side > * + * { margin-top: 12px; }
+  .scene { display: block; width: 100%; }
+  .ctl > * + * { margin-top: 12px; }
+  /* Three readouts wrap to two lines on a phone, so no word splits. */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }
+  .tile { background: var(--k-sunk); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .tile .k-label { display: block; }
+  .tile b { display: block; margin-top: 2px; font-size: 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: normal; word-break: normal; }
+  .work p, .eq p { margin: 4px 0 0; line-height: 1.5; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+  .eq p { font-weight: 600; }
+  .scene .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .shortw { stroke: var(--k-warn); stroke-width: 2.5; stroke-dasharray: 6 4; fill: none; }
+  .scene .boxF { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .lid { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .res, .scene .src, .scene .mtr { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .jn { fill: var(--k-ink); }
+  .scene .plL { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .plS { stroke: var(--k-ink); stroke-width: 4.5; }
+  .scene .ahd2 { fill: var(--k-ink); }
+  .scene .pm { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .ml { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tl { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .nm { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .kl { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .rd { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .scene .rb { font: 700 13px var(--k-font); fill: var(--k-accent2); }
+  .scene .rs { font: 700 13px var(--k-font); fill: var(--k-accent); }
+  .scene .wn { font: 600 13px var(--k-font); fill: var(--k-warn); }
+  .scene .qq { font-weight: 800; fill: var(--k-accent2); }
+  .scene .ax { stroke: var(--k-muted); stroke-width: 1.5; fill: none; }
+  /* The box's line: faint where the dial reaches, dashed red where it is only worked out. */
+  .scene .ln { stroke: var(--k-muted); stroke-width: 2; fill: none; }
+  .scene .lnr { stroke: var(--k-warn); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+  .scene .lnk { stroke: var(--k-ink); stroke-width: 2; fill: none; }
+  .scene .dt { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.2; }
+  .scene .dtc { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .hol { fill: var(--k-bg); stroke: var(--k-warn); stroke-width: 2; }
+  .scene .endk { fill: var(--k-ink); }
+  .scene .hlb { fill: var(--k-fill2); }
+  .scene .pill { fill: var(--k-bg); stroke: var(--k-line); stroke-width: 1; }
+  .scene .ldr { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 2 3; fill: none; }
+  .scene .arw { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: butt; }
+  .scene .ahd { fill: var(--k-accent2); }
+  .scene .dash { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .s1 { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; }
+  .scene .s2 { stroke: var(--k-accent); stroke-width: 2.5; fill: none; }
+  .scene .m1 { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .m2 { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .mk { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .acts, .nav, .replay, .picks, .answers { max-width: 36rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done, .closing { line-height: 1.6; }
+  .closing { font-weight: 600; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">The circuits and values are examples, except the DC supply's two readings.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="duo">
+      <div class="scol">
+        <svg class="scene" id="scene" viewBox="0 4 340 352" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+      </div>
+      <div class="side" id="side">
+        <div class="ctl" id="ctl"><div id="c-dial"></div><div id="c-lid"></div><div id="c-ins"></div><div id="c-mode"></div><div class="row" id="c-reads"></div><div id="c-mk"></div></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="work" id="work"></div>
+        <div class="eq" id="eq"><p class="k-label">Inside, and at the terminals</p><p id="eq0"></p><p id="eq1"></p></div>
+      </div>
+    </div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+    <p class="closing" id="closing" hidden></p>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every dot and line comes from one rule: terminal volts are the open voltage minus resistance times current.</p>
+
+<script>
+  // ---------- helpers ----------
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  // The lesson's own sources, each restated by a check.
+  const SRC1 = 'https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem';
+  const SRC2 = 'https://webpages.charlotte.edu/~sherlock/elet3113/Nilsson3rdCh4.pdf';
+  const SRC3 = 'https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/nortons-theorem';
+  const SRC4 = 'https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf';
+  const SRC5 = 'https://openbooks.library.umass.edu/funee/chapter/3-5';
+  const MINUS = '−', NB = ' ';
+  // A number to dp places, a true minus sign, never "−0.00".
+  const fx = (v, dp) => { const p = Math.pow(10, dp), r = Math.round(v * p) / p; return (Math.abs(r) < 0.5 / p ? 0 : r).toFixed(dp).replace('-', MINUS); };
+  const f2 = (v) => fx(v, 2), f1 = (v) => fx(v, 1);
+  // As the lesson writes it: at most two places, no trailing zeros.
+  const nm = (v) => fx(v, 2).replace(/\.?0+$/, '');
+
+  // ---------- the rule (pure) ----------
+  // Lesson 1's bus: a 27 V charger and a 25 V battery, each behind 0.1 Ω, both feeding the bus.
+  const VC = 27, VB = 25, RI = 0.1, GI = 1 / RI;
+  const VOC = (VC * GI + VB * GI) / (GI + GI);      // 26 V with nothing connected
+  const RTH = 1 / (GI + GI);                          // 0.05 Ω, the two 0.1 Ω side by side
+  const ISC = VC * GI + VB * GI;                      // 520 A with the terminals shorted
+  const DIAL = [['open', Infinity], ['10', 10], ['5', 5], ['2.5', 2.5], ['1.25', 1.25], ['0.5', 0.5], ['0.1', 0.1], ['short', 0]]
+    .map((x) => ({ name: x[1] === Infinity || x[1] === 0 ? x[0] : x[0] + NB + 'Ω', R: x[1] }));
+  // The page's one rule for the box: V = 26 − 0.05 × I, met by the load's own V = R × I.
+  function dialAt(k) { const R = DIAL[k].R, I = R === Infinity ? 0 : VOC / (R + RTH); return { I, V: VOC - RTH * I }; }
+  // Each inside worked its own way, for the checks: the bus by in equals out, the two equivalents directly.
+  function busAt(R) {
+    if (R === 0) return { V: 0, I: ISC };
+    const gl = R === Infinity ? 0 : 1 / R, V = (VC * GI + VB * GI) / (GI + GI + gl);
+    return { V, I: V * gl };
+  }
+  function thevAt(R) { if (R === Infinity) return { V: VOC, I: 0 }; const I = VOC / (R + RTH); return { I, V: I * R }; }
+  function nortAt(R) {
+    if (R === Infinity) return { V: ISC * RTH, I: 0 };
+    if (R === 0) return { V: 0, I: ISC };
+    const V = ISC * (RTH * R / (RTH + R));
+    return { V, I: V / R };
+  }
+  function dialWork(k) {
+    const R = DIAL[k].R, o = dialAt(k);
+    return [R === Infinity ? 'Open: no path for current, so 0.00' + NB + 'A' : nm(VOC) + ' ÷ (' + nm(R) + ' + ' + nm(RTH) + ') = ' + f2(o.I) + NB + 'A',
+      nm(VOC) + ' − ' + nm(RTH) + ' × ' + f2(o.I) + ' = ' + f2(o.V) + NB + 'V'];
+  }
+  const EQ_T = 'Terminals: V = ' + nm(VOC) + ' − ' + nm(RTH) + ' × I';
+  const EQ = {
+    net: ['Network: ' + nm(GI) + ' × (' + nm(VC) + ' − V) + ' + nm(GI) + ' × (' + nm(VB) + ' − V) = I', EQ_T],
+    thev: ['Thevenin: V = ' + nm(VOC) + ' − ' + nm(RTH) + ' × I', EQ_T],
+    nort: ['Norton: I = ' + nm(ISC) + ' − V ÷ ' + nm(RTH), EQ_T],
+  };
+  const PAPER = ['Open: halfway between ' + nm(VC) + ' V and ' + nm(VB) + ' V, at ' + nm(VOC) + NB + 'V',
+    'Shorted: ' + nm(VC / RI) + ' A + ' + nm(VB / RI) + ' A = ' + nm(ISC) + NB + 'A',
+    nm(VOC) + ' ÷ ' + nm(ISC) + ' = ' + nm(RTH) + NB + 'Ω'];
+  // The industrial DC supply, by test: 200 V open, 133 V on 10 Ω.
+  const SV0 = 200, SV1 = 133, SRL = 10;
+  const SI = SV1 / SRL, SLOST = SV0 - SV1, SR = SLOST / SI, SISC = SV0 / SR;
+  const TESTW = [nm(SV1) + ' ÷ ' + nm(SRL) + ' = ' + f1(SI) + NB + 'A', nm(SV0) + ' − ' + nm(SV1) + ' = ' + nm(SLOST) + NB + 'V',
+    nm(SLOST) + ' ÷ ' + f1(SI) + ' = ' + f2(SR) + NB + 'Ω'];
+  // Stiffness: a battery 12.6 V behind 0.05 Ω against the supply, 200 V behind 5.04 Ω.
+  const BV = 12.6, BRI = 0.05, PV = SV0, PRI = 5.04;
+  const pct = (V0, R, I) => 100 * (V0 - R * I) / V0;
+  // The puzzles' circuits.
+  const BLK = { V: 12.6, mR: 6.95 }, BLK_I = BLK.V / (BLK.mR / 1000);
+  const DIV = { V: 24, Rs: 2, Rp: 6 }, DIV_R = DIV.Rs * DIV.Rp / (DIV.Rs + DIV.Rp), DIV_V = DIV.V * DIV.Rp / (DIV.Rs + DIV.Rp), DIV_I = DIV_V / DIV_R;
+  const CHG = { V: 14.4, mR: 10, I: 50 }, CHG_VB = CHG.V - CHG.I * CHG.mR / 1000;
+  const RLOAD = 2.5, STOP_VC = VB * (RI + RLOAD) / RLOAD;
+
+  // ---------- the picture's geometry ----------
+  const BX = 8, BY = 12, BW = 152, BH = 124, RT = 28, RB = 100;
+  const GX0 = 50, GX1 = 326, GYT = 172, GYB = 318;
+  const CFG = {
+    dial: { amax: 540, vmax: 28, vt: [0, 10, 20], at: [100, 200, 300, 400, 500], voc: VOC, vocT: nm(VOC) + NB + 'V', isc: ISC },
+    test: { amax: 42, vmax: 210, vt: [0, 50, 100, 150], at: [10, 20, 30, 40], voc: SV0, vocT: nm(SV0) + NB + 'V', isc: SISC },
+  };
+  const gx = (c, a) => GX0 + a / c.amax * (GX1 - GX0), gy = (c, v) => GYB - v / c.vmax * (GYB - GYT);
+  const LINE_LAB = { x: 58, y: 266 };
+  const SX0 = 44, SX1 = 236, SYT = 64, SYB = 304;
+  // Text widths in drawing units (13 px labels), a little generous.
+  const twid = (s, px) => { let w = 0; for (const ch of String(s)) w += /[ .,:]/.test(ch) ? 0.3 : /[−×÷+=()]/.test(ch) ? 0.62 : /[mMWµΩ]/.test(ch) ? 0.82 : 0.6; return w * (px || 13); };
+  const ovl = (a, b, pad) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > -pad && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > -pad;
+  const tbox = (x, y, s, anchor) => { const w = twid(s), x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x; return { x0, x1: x0 + w, y0: y - 11, y1: y + 3 }; };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // open: the controls' values on arrival; ctl: the controls shown; dots: the dial settings already down;
+  // seq: the dial turned in a demonstration [time, setting, drops a dot?]; from: the state before the demonstration's change;
+  // reads/rseq: the readings by test; tl: when each part arrives; hide: shown as ? until answered; after: when it arrives then.
+  const ALL = [0, 1, 2, 3, 4, 5, 6, 7];
+  const STEPS = [
+    { show: true, name: 'The box and its line', pic: 'main', ctl: ['dial'], work: 'dial',
+      open: { mode: 'dial', lid: false, inside: 'net', dial: 3 }, dots: [0, 1, 2, 3],
+      seq: [[0.5, 0], [1.1, 1], [1.7, 2], [2.3, 3]], tl: { line: 2.9 }, dur: 3.5,
+      text: 'Close a network in a box, with two terminals outside. Put a load dial across them, from open to short. Each setting gives one terminal voltage and one current. Plot each as a dot, volts up and amps along. The dots fall on a straight line. It starts at the voltage with nothing connected, where no current flows. It ends at the current with the terminals shorted, where the voltage is zero. That line is everything the terminals can tell you.' },
+    { kind: 'typed', name: 'Short a battery', pic: 'blk', still: false, after: { isc: 0.2, never: 0.7 }, rdur: 1.3,
+      ans: 'blk', unit: 'A', decimals: 0, answer: 1813, want: '1813 A',
+      slips: [{ value: 1.813, hint: '6.95 mΩ is 0.00695 Ω, not 6.95 Ω.' }, { value: 87.57, hint: 'Current is volts divided by resistance, not times.' }],
+      task: 'A 12.6 V battery block has 6.95 mΩ of internal resistance. A dead short across its terminals would meet only that resistance. What current would flow?',
+      hint: 'Divide the voltage by the resistance, in ohms.',
+      why: '12.6 ÷ 0.00695 = 1813 A. That is the far end of the battery\'s line, worked out on paper. You work it out rather than short a battery to read it.' },
+    { show: true, name: 'Look inside', pic: 'main', ctl: ['dial', 'lid'], work: 'dial', eqBox: true,
+      open: { mode: 'dial', lid: true, inside: 'net', dial: 3 }, from: { lid: false }, dots: [0, 1, 2, 3],
+      tl: { lid: 0.5, eq: 1.6 }, dur: 3.0,
+      text: 'Inside is lesson 1\'s bus: the charger at 27 V and the battery at 25 V, each behind 0.1 Ω. Draw a current I out of the terminals. Write in equals out at the bus. Each 0.1 Ω passes 10 A for every volt across it. 10 × (27 − V) + 10 × (25 − V) = I. So V = 26 − 0.05 × I. Every resistance inside is fixed, so each extra amp costs the same 0.05 V. That is why the dots lie on a straight line.' },
+    { kind: 'typed', name: 'Halve the load', pic: 'main', work: 'dial', still: { dial: 4 },
+      open: { mode: 'dial', lid: false, inside: 'net', dial: 4 }, dots: [0, 1, 2, 3, 4], hide: ['dot', 'tiles', 'work'],
+      after: { dot: 0.2, work: 0.6 }, rdur: 1.2,
+      ans: 'half', unit: 'A', decimals: 1, answer: 20, want: '20 A',
+      slips: [{ value: 10.2, hint: 'That is the current at 2.5 Ω. The box\'s voltage barely moves, so halving the load nearly doubles the current.' },
+        { value: 20.8, hint: '26 ÷ 1.25 leaves out the box\'s own 0.05 Ω. The terminals sag a little as the current grows.' }],
+      task: 'The dial goes from 2.5 Ω down to 1.25 Ω. The box still gives V = 26 − 0.05 × I. What current flows now?',
+      hint: 'Find where the load\'s V = 1.25 × I meets the box\'s line.',
+      why: 'The load needs V = 1.25 × I, and the box gives V = 26 − 0.05 × I. They agree where 26 = 1.3 × I, so I = 20 A. The terminals then read 25 V. The load set the current. The box\'s voltage sagged.' },
+    { show: true, name: 'Swap the inside', pic: 'main', ctl: ['dial', 'lid', 'inside'], work: 'dial', eqBox: true,
+      open: { mode: 'dial', lid: true, inside: 'thev', dial: 7 }, from: { inside: 'net' }, dots: ALL, dialFrom: 3,
+      seq: [[1.6, 4], [2.1, 5], [2.6, 6], [3.1, 7]], tl: { inside: 0.5 }, dur: 3.6,
+      text: 'Now the box holds one 26 V source behind 0.05 Ω. Its terminals give V = 26 − 0.05 × I too. So every dot lands on the same line, and the line does not move. From the terminals alone, you could not tell the two boxes apart. Any network of fixed sources and fixed resistances acts at two terminals like one voltage source behind one resistance.[^1] The source is the voltage with nothing connected. The resistance is how many volts the line drops for each amp.' },
+    { kind: 'pick', name: 'What it copies', pic: 'pair', still: false, after: { circ: 0.2, zero: 0.6 }, rdur: 1.2,
+      task: 'Lesson 1\'s bus and one 26 V source behind 0.05 Ω give the same line. What does the equivalent get right?',
+      opts: ['The volts and amps at the terminals, for any load', 'The currents in the charger and the battery', 'The heat inside the box'],
+      want: 'The volts and amps at the terminals, for any load',
+      hint: 'The match is at the terminals only.',
+      hints: { 'The currents in the charger and the battery': 'With the terminals open, the real charger still pushes 10 A into the battery. The equivalent carries none.',
+        'The heat inside the box': 'Heat goes with the currents inside, and those differ.' },
+      why: 'The match is at the terminals only. Open, the equivalent carries no current. Inside the real box, the charger still sends (27 − 25) ÷ 0.2 = 10 A into the battery.' },
+    { show: true, name: 'Both numbers on paper', pic: 'main', ctl: ['dial', 'lid'], work: 'paper', eqBox: true, hl: true,
+      open: { mode: 'dial', lid: true, inside: 'net', dial: 0 }, dots: [0, 1, 2, 3], dialFrom: 3, seq: [[1.0, 0, false]],
+      tl: { hlV: 1.2, w0: 1.2, hlI: 2.0, w1: 2.0, w2: 2.8 }, dur: 3.6,
+      text: 'You can find both numbers on paper. With the load off, two equal 0.1 Ω put the terminals halfway between 27 V and 25 V, at 26 V. Shorted, the charger gives 270 A and the battery 250 A. That makes 520 A. The resistance is the *open-circuit voltage* divided by the *short-circuit current*.[^2] 26 ÷ 520 = 0.05 Ω. Or make each source a plain wire, keep its 0.1 Ω, and find the resistance between the terminals. Two 0.1 Ω in parallel give 0.05 Ω.' },
+    { kind: 'typed', name: 'Find the resistance', pic: 'div', still: false, after: { eqv: 0.2 }, rdur: 0.8,
+      ans: 'divR', unit: 'Ω', decimals: 1, answer: 1.5, want: '1.5 Ω',
+      slips: [{ value: 8, hint: 'Replace the 24 V with a wire. Then the 2 Ω and the 6 Ω both join the terminals, side by side.' },
+        { value: 2, hint: 'The 6 Ω across the terminals counts too. It sits in parallel with the 2 Ω.' }],
+      task: 'Inside a box, a 24 V source sits behind 2 Ω. A 6 Ω resistor joins the two terminals. What resistance sits behind the equivalent\'s source?',
+      hint: 'Replace the source with a plain wire. Then find the resistance between the terminals.',
+      why: 'With the source a plain wire, 2 Ω and 6 Ω are in parallel: 2 × 6 ÷ 8 = 1.5 Ω. Open, the terminals read 24 × 6 ÷ 8 = 18 V. So the box acts as 18 V behind 1.5 Ω.' },
+    { show: true, name: 'The other end', pic: 'main', ctl: ['dial', 'lid', 'inside'], work: 'dial', eqBox: true,
+      open: { mode: 'dial', lid: true, inside: 'nort', dial: 0 }, from: { inside: 'thev' }, dots: ALL, dialFrom: 3,
+      seq: [[2.0, 7, false], [2.8, 0, false]], tl: { inside: 0.5 }, dur: 3.4,
+      text: 'The same line can come from its other end. Put a current source of the short-circuit current inside, with the same resistance across it. That is one current source in parallel with one resistor. Shorted, all 520 A comes out. Open, all 520 A flows through the 0.05 Ω. That makes 520 × 0.05 = 26 V. Every dot in between lands on the same line again. To swap between the two forms, use I = V ÷ R.' },
+    { kind: 'typed', name: 'Its Norton current', pic: 'div', nort: true, still: false, after: { swap: 0.2 }, rdur: 0.8,
+      ans: 'divN', unit: 'A', decimals: 1, answer: 12, want: '12 A',
+      slips: [{ value: 27, hint: 'Current is volts divided by ohms: 18 ÷ 1.5.' }, { value: 9, hint: 'Use the equivalent\'s 1.5 Ω, not the 2 Ω inside.' }],
+      task: 'The box with 24 V behind 2 Ω and 6 Ω across it acts as 18 V behind 1.5 Ω. What current source does its Norton equivalent hold?',
+      hint: 'The current source is the open voltage divided by the resistance.',
+      why: '18 ÷ 1.5 = 12 A. Check it with a short on paper. The short bypasses the 6 Ω, so 24 ÷ 2 = 12 A flows. The same 12 A comes out either way.' },
+    { show: true, name: 'Two readings', pic: 'main', ctl: ['mode', 'reads', 'dial'],
+      open: { mode: 'test', lid: false, inside: 'net', dial: 3 }, dots: [0, 1, 2, 3], reads: ['open', 'ten'],
+      rseq: [[0.5, 'open'], [1.3, 'ten']], tl: { line: 2.1 }, dur: 3.4,
+      text: 'On real equipment, two readings fix the line. Read the voltage with nothing connected. Then connect a known resistance and read again. The current is that loaded reading divided by the resistance. The volts lost inside are the first reading minus the second. Lost volts divided by current is the internal resistance. Two dots fix a straight line, so no dead short is needed. Do not try one on a battery. Work its short end out instead, as with the battery block's 1813 A.' },
+    { kind: 'typed', name: 'The supply\'s resistance', pic: 'main', work: 'test',
+      open: { mode: 'test', lid: false, inside: 'net', dial: 3 }, reads: ['open', 'ten'], hide: ['isc', 'work'],
+      after: { w0: 0.2, w1: 0.6, w2: 1.0, isc: 1.4 }, rdur: 2.0,
+      ans: 'supR', unit: 'Ω', decimals: 2, answer: 5.04, want: '5.04 Ω',
+      slips: [{ value: 10, hint: 'That is the load. Divide the 67 V lost inside by the current.' },
+        { value: 15.04, hint: '200 ÷ 13.3 is the whole circuit, load included. Take away the 10 Ω.' }],
+      task: 'An industrial DC supply reads 200 V open. On a 10 Ω load it reads 133 V.[^3] What is its internal resistance?',
+      hint: 'Find the current first, then divide the volts lost by it.',
+      why: 'The current is 133 ÷ 10 = 13.3 A. The supply lost 200 − 133 = 67 V. 67 ÷ 13.3 = 5.04 Ω. So it acts as 200 V behind 5.04 Ω. Its line ends at 39.7 A.' },
+    { show: true, name: 'Stiff and soft', pic: 'stiff', ctl: ['mk'], open: { mk: 10 },
+      tl: { b: 0.4, bn: 1.2, s: 1.0, sn: 1.8, mk: 2.0 }, dur: 3.6,
+      text: 'A real battery acts roughly like an ideal battery in series with a resistor. Say one is 12.6 V behind 0.05 Ω. At 10 A it loses 0.5 V. The 200 V supply loses 50.4 V at the same current. A *stiff* supply has a low internal resistance. It holds its voltage as the load changes. The battery\'s line is nearly flat. The supply\'s droops. Either way, the load picks the point on the line. The voltage sags as the current grows.' },
+    { kind: 'typed', name: 'Charger cables', pic: 'chg', still: false, after: { vb: 0.2 }, rdur: 0.8,
+      ans: 'chg', unit: 'V', decimals: 1, answer: 13.9, want: '13.9 V',
+      slips: [{ value: 14.4, hint: 'Seen from the battery, the cable is part of the source\'s resistance. It drops 50 × 0.01 V.' },
+        { value: 9.4, hint: '10 mΩ is 0.01 Ω, so the drop is 0.5 V, not 5 V.' }],
+      task: 'A charger holds 14.4 V at its own terminals. The cables to the battery bank total 10 mΩ, there and back. At 50 A, what voltage reaches the battery?',
+      hint: 'The cables drop current times resistance, in ohms.',
+      why: 'Seen from the battery, the charger and cables act as 14.4 V behind 0.01 Ω. The drop is 50 × 0.01 = 0.5 V. So 14.4 − 0.5 = 13.9 V reaches the battery.' },
+    { kind: 'typed', name: 'Stop charging', pic: 'bus', still: false, closing: true, after: { vc: 0.2, arrows: 0.6, seen: 1.0 }, rdur: 1.6,
+      ans: 'stop', unit: 'V', decimals: 1, answer: 26, want: '26 V',
+      slips: [{ value: 25, hint: 'The load pulls the rest of the bus below the charger\'s voltage. The charger must sit above 25 V.' },
+        { value: 24.04, hint: 'That divides the wrong way. The open-circuit voltage is less than the charger\'s. So the charger must be higher.' }],
+      task: 'Lesson 1\'s bus: the charger behind 0.1 Ω, the battery 25 V behind 0.1 Ω, and the 2.5 Ω load. Seen from the battery, the charger and load act as one source behind one resistance. At what charger voltage does the battery stop taking charge?',
+      hint: 'Take the battery off, find the bus voltage, and set it to 25 V.',
+      why: 'With the battery taken off, the rest of the bus reads the charger\'s voltage × 2.5 ÷ 2.6. The battery takes no current when that equals its 25 V. So the charger is 25 × 2.6 ÷ 2.5 = 26 V. Check it. The bus sits at 25 V. All the charger\'s 10 A goes to the load. Below 26 V, the battery starts feeding the load.' },
+  ];
+  const CLOSING = 'Two terminals, one straight line. Next come superposition and maximum power, with the load as a dot sliding along this line.';
+  const FINISH = 'Seen from two terminals, any network of fixed sources and fixed resistances gives one straight line. It runs from the open-circuit voltage to the short-circuit current. One source behind one resistance draws the same line, and so does one current source with that resistance across it. Find it on paper, or from two readings. Never short a battery to find its end.';
+  const PICK = 'Tap one of the answers.';
+
+  // ---------- each step's state ----------
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, mode = 'open';
+  let REC = null, latest = 0, earliest = Infinity, FORCE = false, OVR = null;
+  let DOTS = new Set(), READS = new Set(), LAST = null;
+  const has = (d, k) => !!d.ctl && d.ctl.indexOf(k) >= 0;
+  const lastOf = (d) => { const r = d.reads || []; return r.indexOf('ten') >= 0 ? 'ten' : r.indexOf('open') >= 0 ? 'open' : null; };
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const CTL = {
+    dial: K.control({ id: 'dial', label: 'Load dial', min: 0, max: 7, step: 1, value: 3, fmt: (v) => DIAL[K.clamp(Math.round(v), 0, 7)].name, into: '#c-dial' }),
+    lid: K.toggle({ id: 'lid', label: 'Lid open', value: false, into: '#c-lid' }),
+    inside: K.choice({ id: 'inside', label: 'Inside the box', options: [{ value: 'net', label: 'Network' }, { value: 'thev', label: 'Thevenin' }, { value: 'nort', label: 'Norton' }], value: 'net', into: '#c-ins' }),
+    mode: K.choice({ id: 'mode', label: 'Mode', options: [{ value: 'dial', label: 'Dial' }, { value: 'test', label: 'By test' }], value: 'dial', into: '#c-mode' }),
+    mk: K.control({ id: 'mk', label: 'Marker current', min: 0, max: 20, step: 0.5, value: 10, unit: 'A', snap: [10], into: '#c-mk' }),
+  };
+  const sig = () => ['dial', 'lid', 'inside', 'mode', 'mk'].map((k) => String(CTL[k].get())).join('|');
+  // By test: each button takes one reading and drops its dot.
+  const takeRead = (key) => {
+    const d = STEPS[at()];
+    if (finished || !has(d, 'reads')) return;
+    if (key) { READS.add(key); LAST = key; } else { READS.clear(); LAST = null; }
+    anim.pause(); T = Infinity; mode = 'free'; waiting = false;
+    K.reveal();
+  };
+  K.button({ label: 'Read open', secondary: true, into: '#c-reads', press: () => takeRead('open') });
+  K.button({ label: 'Read on 10 Ω', secondary: true, into: '#c-reads', press: () => takeRead('ten') });
+  K.button({ label: 'Clear readings', secondary: true, into: '#c-reads', press: () => takeRead(null) });
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; mode = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') { st.tries += 1; return; }
+    startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const i = at(), d = STEPS[i];
+    if (!d.show || finished) return;
+    applyOpen(i);
+    mode = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; waiting = false; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+  // What a screen opens with: its controls where it says, its dots and readings down.
+  function applyOpen(i) {
+    const d = STEPS[i], o = d.open || {};
+    Object.keys(o).forEach((k) => { if (CTL[k]) CTL[k].set(o[k], true); });
+    DOTS = new Set(d.dots || []); READS = new Set(d.reads || []); LAST = lastOf(d);
+    lastSig = sig();
+  }
+  // The state a step's picture shows: its own controls where Dan has them, the rest as it opens.
+  function stateOf(d) {
+    const o = d.open || {};
+    const g = (k) => (OVR && OVR[k] !== undefined ? OVR[k] : !FORCE && has(d, k) ? CTL[k].get() : o[k]);
+    const dl = g('dial');
+    return { mode: g('mode') || 'dial', lid: !!g('lid'), inside: g('inside') || 'net', dial: K.clamp(Math.round(dl == null ? 3 : dl), 0, 7), mk: g('mk') == null ? 10 : +g('mk') };
+  }
+
+  // One animation plays each demonstration and the motion after an answer; with reduced motion
+  // (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && !waiting && T !== Infinity) { T = Infinity; paint(); } });
+  // A screen's demonstration waits until its picture is in view, so on a phone Dan sees the line form
+  // after reading the words above it. Play again starts at once.
+  let waiting = false, seen = true;
+  function play(dur, wait) {
+    waiting = false;
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }
+    motionEnd = dur; T = 0;
+    if (wait && !seen) { anim.pause(); waiting = true; return; }
+    anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const svg = el('scene'), art = el('art');
+  if (typeof IntersectionObserver === 'function') {
+    seen = false;
+    new IntersectionObserver((es) => {
+      const e = es[es.length - 1];
+      seen = e.isIntersecting && e.intersectionRatio >= 0.5;
+      if (seen && waiting && !finished) { waiting = false; anim.play(); }
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(svg);
+  }
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function arr(t0, d) { if (t0 + d > latest) latest = t0 + d; if (t0 < earliest) earliest = t0; return K.arrive(T, t0, d); }
+  const demo = (t, d) => (mode === 'open' ? arr(t, d) : 1);      // a demonstration's timetable
+  const after = (t, d) => (mode === 'run' ? arr(t, d) : 1);      // the motion after a right answer
+  function part(a, rise, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, a, rise); const keep = into; into = g; draw(); into = keep; }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const rc = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const W = (pts, cls) => pth('M' + pts.map((q) => r1(q[0]) + ' ' + r1(q[1])).join(' L'), cls || 'wire');
+  // A text whose "?" stands out.
+  function tx(x, y, s, cls, anchor) {
+    const t = add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }));
+    String(s).split('?').forEach((p, k) => { if (k) t.appendChild(K.svg('tspan', { class: 'qq' }, '?')); if (p) t.appendChild(document.createTextNode(p)); });
+    return t;
+  }
+  // A current arrow from t0 to t1: a navy shaft and a head at t1.
+  function arrowSeg(t0, t1) {
+    const dx = t1.x - t0.x, dy = t1.y - t0.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    const hb = { x: t1.x - ux * 9, y: t1.y - uy * 9 };
+    ln(t0.x, t0.y, hb.x + ux * 2, hb.y + uy * 2, 'arw');
+    pth('M' + r1(t1.x) + ' ' + r1(t1.y) + ' L' + r1(hb.x - uy * 5.5) + ' ' + r1(hb.y + ux * 5.5) + ' L' + r1(hb.x + uy * 5.5) + ' ' + r1(hb.y - ux * 5.5) + ' Z', 'ahd');
+  }
+  // Circuit symbols on a vertical branch: each part centred at c, wires between them.
+  function sym(p, x) {
+    const c = p.c;
+    if (p.t === 'res') { rc(x - 5, c - 12, 10, 24, 'res', 1.5); if (p.lab) tx(p.left ? x - 10 : x + 10, c + 4.5, p.lab, 'tl', p.left ? 'end' : 'start'); }
+    else if (p.t === 'src') { circ(x, c, 12, 'src'); tx(x, c - 1.5, '+', 'pm'); tx(x, c + 9.5, MINUS, 'pm'); if (p.lab) tx(x + 18, c + 4.5, p.lab, 'tl', 'start'); }
+    else if (p.t === 'isrc') { circ(x, c, 12, 'src'); ln(x, c + 7, x, c - 2, 'wire'); pth('M' + x + ' ' + r1(c - 8) + ' l-4.5 7 h9 Z', 'ahd2'); if (p.lab) tx(x + 18, c + 4.5, p.lab, 'tl', 'start'); }
+    else if (p.t === 'cell') { ln(x - 13, c - 4, x + 13, c - 4, 'plL'); ln(x - 6, c + 4, x + 6, c + 4, 'plS'); if (p.lab) tx(x + 18, c + 4.5, p.lab, 'tl', 'start'); }
+  }
+  const HALF = { res: 12, src: 12, isrc: 12, cell: 4 };
+  function branch(x, yT, yB, parts) {
+    let y = yT;
+    parts.forEach((p) => { W([[x, y], [x, p.c - HALF[p.t]]]); sym(p, x); y = p.c + HALF[p.t]; });
+    W([[x, y], [x, yB]]);
+  }
+  // What is inside a box whose corner is (bx, by): rails along the top and bottom to its two terminals.
+  function inside(kind, bx, by, o) {
+    const yT = by + RT, yB = by + RB, xT = bx + BW, top = yT + 18, bot = yB - 20, mid = (yT + yB) / 2, nameY = by + 116;
+    const rails = (x0) => { W([[x0, yT], [xT, yT]]); W([[x0, yB], [xT, yB]]); };
+    const jn = (x) => { circ(x, yT, 3, 'jn'); circ(x, yB, 3, 'jn'); };
+    if (kind === 'net') {
+      const a = bx + 28, b = bx + 96;
+      rails(a); jn(b);
+      branch(a, yT, yB, [{ t: 'res', lab: nm(RI) + NB + 'Ω', c: top }, { t: 'src', lab: nm(VC) + NB + 'V', c: bot }]);
+      branch(b, yT, yB, [{ t: 'res', lab: nm(RI) + NB + 'Ω', c: top }, { t: 'cell', lab: nm(VB) + NB + 'V', c: bot }]);
+      tx(a, nameY, 'Charger', 'nm'); tx(b, nameY, 'Battery', 'nm');
+    } else if (kind === 'thev') {
+      const a = bx + 48;
+      rails(a);
+      branch(a, yT, yB, [{ t: 'res', lab: o.R, c: top }, { t: 'src', lab: o.V, c: bot }]);
+      tx(bx + 76, nameY, 'Thevenin equivalent', 'nm');
+    } else if (kind === 'nort') {
+      const a = bx + 28, b = bx + 96;
+      rails(a); jn(b);
+      branch(a, yT, yB, [{ t: 'isrc', lab: o.I, c: mid }]);
+      branch(b, yT, yB, [{ t: 'res', lab: o.R, c: mid }]);
+      tx(bx + 76, nameY, 'Norton equivalent', 'nm');
+    } else if (kind === 'div') {
+      const a = bx + 24, b = bx + 124, hc = bx + 82;
+      W([[a, yT], [hc - 12, yT]]); rc(hc - 12, yT - 5, 24, 10, 'res', 1.5); W([[hc + 12, yT], [xT, yT]]);
+      tx(hc, yT - 10, nm(DIV.Rs) + NB + 'Ω', 'tl');
+      W([[a, yB], [xT, yB]]); jn(b);
+      branch(a, yT, yB, [{ t: 'src', lab: nm(DIV.V) + NB + 'V', c: mid }]);
+      branch(b, yT, yB, [{ t: 'res', lab: nm(DIV.Rp) + NB + 'Ω', c: mid, left: true }]);
+    } else if (kind === 'blk') {
+      const a = bx + 48;
+      rails(a);
+      branch(a, yT, yB, [{ t: 'res', lab: nm(BLK.mR) + NB + 'mΩ', c: top }, { t: 'cell', lab: nm(BLK.V) + NB + 'V', c: bot }]);
+      tx(bx + 76, nameY, 'Battery block', 'nm');
+    }
+  }
+  // A box: its frame, what is inside (cross-fading from one inside to another), the lid over it, the terminals.
+  function drawBox(bx, by, o) {
+    rc(bx, by, BW, BH, 'boxF', 8);
+    if (o.lidA < 0.999) part(1 - o.lidA, 0, () => {
+      if (o.from) part(1 - o.insA, 0, () => inside(o.from, bx, by, o));
+      part(o.insA, 0, () => inside(o.kind, bx, by, o));
+    });
+    if (o.lidA > 0.001) part(o.lidA, 0, () => {
+      rc(bx, by, BW, BH, 'lid', 8);
+      const n = o.cover.length;
+      o.cover.forEach((t, k) => tx(bx + BW / 2, by + BH / 2 + 4.5 + (k - (n - 1) / 2) * 20, t, 'nm'));
+    });
+    circ(bx + BW, by + RT, 4.5, 'term'); circ(bx + BW, by + RB, 4.5, 'term');
+  }
+  // Outside the main box: an ammeter in the top lead, a voltmeter across, and the load.
+  function outside(load, test) {
+    const yT = BY + RT, yB = BY + RB, xT = BX + BW + 4.5, xl = 266, m = (yT + yB) / 2;
+    W([[xT, yT], [175, yT]]); circ(186, yT, 11, 'mtr'); tx(186, yT + 4.5, 'A', 'ml'); W([[197, yT], [xl, yT]]);
+    circ(222, yT, 3, 'jn'); W([[222, yT], [222, m - 11]]); circ(222, m, 11, 'mtr'); tx(222, m + 4.5, 'V', 'ml'); W([[222, m + 11], [222, yB]]); circ(222, yB, 3, 'jn');
+    W([[xl, yB], [xT, yB]]);
+    const openLoad = () => { W([[xl, yT], [xl, yT + 14]]); circ(xl, yT + 17, 3, 'term'); circ(xl, yB - 17, 3, 'term'); W([[xl, yB - 14], [xl, yB]]); };
+    const fixedR = () => { W([[xl, yT], [xl, m - 12]]); rc(xl - 5, m - 12, 10, 24, 'res', 1.5); W([[xl, m + 12], [xl, yB]]); };
+    let name;
+    if (test) { name = load === 'ten' ? '10' + NB + 'Ω' : 'open'; if (load === 'ten') fixedR(); else openLoad(); }
+    else {
+      name = DIAL[load].name;
+      if (load === 7) W([[xl, yT], [xl, yB]]);
+      else if (load === 0) openLoad();
+      else {
+        fixedR();
+        ln(xl - 11, m + 13, xl + 6.5, m - 8.6, 'wire');
+        pth('M' + r1(xl + 11) + ' ' + r1(m - 14) + ' L' + r1(xl + 9.6) + ' ' + r1(m - 6) + ' L' + r1(xl + 3.4) + ' ' + r1(m - 11.2) + ' Z', 'ahd2');
+      }
+    }
+    tx(xl + 16, m - 10, 'Load', 'kl', 'start');
+    tx(xl + 16, m + 8, name, 'tb', 'start');
+  }
+  // The graph's axes, ticks and titles, and the open-circuit voltage marked on the volts axis.
+  function axes(c) {
+    const X = (a) => gx(c, a), Y = (v) => gy(c, v);
+    ln(GX0, GYB, GX0, GYT - 6, 'ax'); ln(GX0, GYB, GX1 + 8, GYB, 'ax');
+    c.vt.forEach((t) => { ln(GX0 - 4, Y(t), GX0, Y(t), 'ax'); tx(GX0 - 7, Y(t) + 4.5, String(t), 'tk', 'end'); });
+    c.at.forEach((t) => { ln(X(t), GYB, X(t), GYB + 4, 'ax'); tx(X(t), GYB + 18, String(t), 'tk'); });
+    ln(GX0 - 4, Y(c.voc), GX0, Y(c.voc), 'ax'); tx(GX0 - 7, Y(c.voc) + 4.5, c.vocT, 'rd', 'end');
+    tx(GX0 + 4, GYT - 18, 'Terminal volts', 'kl', 'start');
+    tx(GX1, GYB + 34, 'Amps', 'kl', 'end');
+  }
+  const INSIDE_SAID = { net: 'the charger and the battery, each behind 0.1 ohms', thev: 'one 26 volt source behind 0.05 ohms', nort: 'one 520 amp current source with 0.05 ohms across it' };
+
+  // The main picture: the box, its load and meters, and the graph of volts against amps.
+  function drawMain(i, d, st) {
+    const sv = solved(st), tl = d.tl || {}, hidL = sv ? [] : d.hide || [];
+    const hid = (k) => hidL.indexOf(k) >= 0;
+    const late = (k) => (sv && d.after && d.after[k] != null ? after(d.after[k], 0.6) : 1);
+    const aOf = (k) => (tl[k] != null ? demo(tl[k], 0.6) : 1) * late(k);
+    const s = stateOf(d), test = s.mode === 'test', c = test ? CFG.test : CFG.dial;
+    const run = mode === 'open' && T !== Infinity;
+    const X = (a) => gx(c, a), Y = (v) => gy(c, v);
+    // the lid opening, and the inside cross-fading from what it held before
+    let lidA = test ? 1 : s.lid ? 0 : 1, insA = 1, from = null;
+    if (!test && d.from && d.from.lid != null && d.from.lid !== s.lid) { const a = demo(tl.lid, 0.6); lidA = s.lid ? 1 - a : a; }
+    if (!test && d.from && d.from.inside && d.from.inside !== s.inside) { insA = demo(tl.inside, 0.8); if (insA < 0.999) from = d.from.inside; }
+    drawBox(BX, BY, { kind: test ? 'sup' : s.inside, from, insA, lidA, cover: test ? ['Industrial', 'DC supply'] : ['Sealed box'],
+      V: nm(VOC) + NB + 'V', R: nm(RTH) + NB + 'Ω', I: nm(ISC) + NB + 'A' });
+    // the load now: a demonstration turns the dial, or takes the readings, in turn
+    let dial = s.dial, last = LAST, curA = 1;
+    if (!test && d.seq) {
+      if (run) { dial = d.dialFrom != null ? d.dialFrom : d.seq[0][1]; d.seq.forEach((q) => { if (T >= q[0]) dial = q[1]; }); }
+      // the slider follows the demonstration's dial, so it always agrees with the readouts
+      if (run && !FORCE && has(d, 'dial') && Math.round(CTL.dial.get()) !== dial) { CTL.dial.set(dial, true); lastSig = sig(); }
+      const q = d.seq.filter((x) => x[1] === dial)[0];
+      if (q) curA = demo(q[0], q[2] === false ? 0.4 : 0.5);
+    }
+    if (test && d.rseq && run) { last = null; d.rseq.forEach((q) => { if (T >= q[0]) last = q[1]; }); }
+    outside(test ? last : dial, test);
+    // the graph
+    axes(c);
+    const lineOn = test ? READS.has('open') && READS.has('ten') : true;
+    if (d.hl) { part(aOf('hlV'), 0, () => circ(X(0), Y(c.voc), 9, 'hlb')); part(aOf('hlI'), 0, () => circ(X(c.isc), Y(0), 9, 'hlb')); }
+    if (lineOn) part(aOf('line'), 0, () => {
+      if (!test) {
+        const p6 = dialAt(6);
+        ln(X(0), Y(VOC), X(p6.I), Y(p6.V), 'ln'); ln(X(p6.I), Y(p6.V), X(ISC), Y(0), 'lnr');
+        tx(LINE_LAB.x, LINE_LAB.y, 'The box\'s line', 'tl', 'start');
+        circ(X(ISC), Y(0), 4.5, 'hol');
+        ln(X(ISC), 204, X(ISC), Y(0) - 7, 'ldr');
+        tx(334, 180, 'Short, ' + nm(ISC) + NB + 'A', 'tl', 'end');
+        tx(334, 197, 'worked out, never tested', 'wn', 'end');
+      } else {
+        // Two readings join; the short end runs on only once the supply's resistance puzzle is answered.
+        ln(X(0), Y(SV0), X(SI), Y(SV1), 'lnk');
+        tx(LINE_LAB.x, LINE_LAB.y, 'The supply\'s line', 'tl', 'start');
+        part(d.kind === 'typed' && sv ? late('isc') : 0, 0, () => {
+          ln(X(SI), Y(SV1), X(SISC), Y(0), 'lnk');
+          circ(X(SISC), Y(0), 4, 'endk');
+          ln(X(SISC), 204, X(SISC), Y(0) - 7, 'ldr');
+          tx(334, 180, 'Short, ' + f1(SISC) + NB + 'A,', 'tl', 'end');
+          tx(334, 197, 'worked out', 'tl', 'end');
+        });
+      }
+    });
+    // the dots already down, then the current one, larger, with its name above and right
+    REC.dots = [];
+    if (!test) {
+      DIAL.forEach((D, k) => {
+        if (!DOTS.has(k)) return;
+        const o = dialAt(k), q = d.seq && d.seq.filter((x) => x[1] === k && x[2] !== false)[0];
+        REC.dots.push(k + '@' + r1(X(o.I)) + ',' + r1(Y(o.V)));
+        if (k === 7 || (k === dial && hid('dot'))) return;
+        part((q ? demo(q[0], 0.5) : 1) * (k === dial ? late('dot') : 1), 0, () => circ(X(o.I), Y(o.V), 3.5, 'dt'));
+      });
+      const o = dialAt(dial), x = X(o.I), y = Y(o.V);
+      if (dial === 7) part(curA, 0, () => circ(x, y, 8.5, 'ring'));
+      else if (hid('dot')) tx(x + 7, y - 8, DIAL[dial].name + ': ?', 'tb', 'start');
+      else part(curA * late('dot'), 0, () => { circ(x, y, 5.5, 'dtc'); tx(x + 7, y - 8, DIAL[dial].name, 'tb', 'start'); });
+    } else {
+      [['open', 0, SV0], ['ten', SI, SV1]].forEach((q) => {
+        if (!READS.has(q[0])) return;
+        const r = d.rseq && d.rseq.filter((x) => x[1] === q[0])[0];
+        REC.dots.push(q[0] + '@' + r1(X(q[1])) + ',' + r1(Y(q[2])));
+        part(r ? demo(r[0], 0.5) : 1, 0, () => circ(X(q[1]), Y(q[2]), last === q[0] ? 5.5 : 3.5, last === q[0] ? 'dtc' : 'dt'));
+      });
+      if (last && READS.has(last)) { const v = last === 'ten' ? SV1 : SV0, cI = last === 'ten' ? SI : 0, r = d.rseq && d.rseq.filter((x) => x[1] === last)[0];
+        part(r ? demo(r[0], 0.5) : 1, 0, () => tx(X(cI) + 7, Y(v) - 8, last === 'ten' ? '10' + NB + 'Ω' : 'open', 'tb', 'start')); }
+    }
+    // the readouts, the working and the equation lines
+    if (!test) {
+      const o = dialAt(dial), q = hid('tiles');
+      REC.tileL = ['Dial', 'Terminal volts', 'Amps'];
+      REC.tiles = [DIAL[dial].name, q ? '?' : f2(o.V) + NB + 'V', q ? '?' : f2(o.I) + NB + 'A'];
+    } else {
+      REC.tileL = ['Reading', 'Terminal volts', 'Amps'];
+      REC.tiles = last === 'ten' && READS.has('ten') ? ['10' + NB + 'Ω', nm(SV1) + NB + 'V', f1(SI) + NB + 'A'] : last === 'open' && READS.has('open') ? ['open', nm(SV0) + NB + 'V', '0' + NB + 'A'] : ['none', 'not read', 'not read'];
+    }
+    if (d.work === 'dial' && !test) REC.work = dialWork(dial).map((t) => ({ s: hid('work') ? '' : t, a: late('work') }));
+    else if (d.work === 'paper' && !test) REC.work = PAPER.map((t, k) => ({ s: t, a: aOf('w' + k) }));
+    else if (d.work === 'test' && test && lineOn) REC.work = TESTW.map((t, k) => ({ s: hid('work') ? '' : t, a: late('w' + k) }));
+    if (d.eqBox && !test) { const ea = from ? Math.abs(2 * insA - 1) : 1; REC.eq = { lines: from && insA < 0.5 ? EQ[from] : EQ[s.inside], a: (1 - lidA) * aOf('eq') * ea }; }
+    const n = REC.dots.length;
+    REC.said = (test ? 'A sealed industrial DC supply with two terminals, its test load ' + (last === 'ten' ? 'at 10 ohms' : 'left open')
+      : 'A sealed box with two terminals, its lid ' + (lidA < 0.5 ? 'open, showing ' + INSIDE_SAID[s.inside] : 'shut') + ', and its load dial at ' + DIAL[dial].name.replace('Ω', 'ohms')) +
+      '. Below, a graph of terminal volts against amps with ' + n + ' dot' + (n === 1 ? '' : 's') + (lineOn ? ' on one straight line.' : '.');
+    return { y0: 4, y1: 356 };
+  }
+  // Two lines on one graph: the battery's nearly flat, the supply's drooping, and a marker across both.
+  function drawStiff(d, st) {
+    const tl = d.tl || {}, aOf = (k, du) => (tl[k] != null ? demo(tl[k], du || 0.8) : 1);
+    const X = (a) => SX0 + a / 20 * (SX1 - SX0), Y = (q) => SYB - q / 100 * (SYB - SYT);
+    const s = stateOf(d), m = s.mk * (tl.mk != null ? K.ease(aOf('mk', 1.2)) : 1);
+    ln(44, 13.5, 66, 13.5, 's1'); tx(72, 18, 'Battery, ' + nm(BV) + NB + 'V behind ' + nm(BRI) + NB + 'Ω', 'tl', 'start');
+    ln(44, 31.5, 66, 31.5, 's2'); tx(72, 36, 'Supply, ' + nm(PV) + NB + 'V behind ' + nm(PRI) + NB + 'Ω', 'tl', 'start');
+    ln(SX0, SYB, SX0, SYT - 6, 'ax'); ln(SX0, SYB, SX1 + 6, SYB, 'ax');
+    [0, 25, 50, 75, 100].forEach((t) => { ln(SX0 - 4, Y(t), SX0, Y(t), 'ax'); tx(SX0 - 7, Y(t) + 4.5, String(t), 'tk', 'end'); });
+    [5, 10, 15, 20].forEach((t) => { ln(X(t), SYB, X(t), SYB + 4, 'ax'); tx(X(t), SYB + 18, String(t), 'tk'); });
+    tx(SX0 + 4, SYT - 12, 'Terminal volts, % of open', 'kl', 'start');
+    tx(SX1, SYB + 34, 'Amps', 'kl', 'end');
+    // each line grows out from 100 % on the volts axis
+    const grow = (V0, R, a, cls) => { const e = 20 * K.ease(a); if (e > 0.01) ln(X(0), Y(100), X(e), Y(pct(V0, R, e)), cls); };
+    grow(BV, BRI, aOf('b'), 's1'); grow(PV, PRI, aOf('s'), 's2');
+    part(aOf('bn'), 0, () => { const y = Y(pct(BV, BRI, 20)); tx(SX1 + 8, y - 1, 'Short: ' + nm(BV / BRI) + NB + 'A,', 'rb', 'start'); tx(SX1 + 8, y + 15, 'worked out', 'rb', 'start'); });
+    part(aOf('sn'), 0, () => { const y = Y(pct(PV, PRI, 20)); tx(SX1 + 8, y + 4, 'Short: ' + f1(PV / PRI) + NB + 'A,', 'rs', 'start'); tx(SX1 + 8, y + 20, 'worked out', 'rs', 'start'); });
+    part(aOf('mk', 0.4), 0, () => {
+      ln(X(m), SYT, X(m), SYB, 'mk');
+      circ(X(m), Y(pct(BV, BRI, m)), 4.5, 'm1'); circ(X(m), Y(pct(PV, PRI, m)), 4.5, 'm2');
+      tx(X(m) + 5, SYB - 8, nm(m) + NB + 'A', 'tl', 'start');
+    });
+    REC.tileL = ['Battery at ' + nm(m) + NB + 'A', 'Supply at ' + nm(m) + NB + 'A'];
+    REC.tiles = [f1(pct(BV, BRI, m)) + NB + '%, ' + f1(BV - BRI * m) + NB + 'V', f1(pct(PV, PRI, m)) + NB + '%, ' + f1(PV - PRI * m) + NB + 'V'];
+    REC.said = 'Terminal volts as a percentage of open against amps. The battery\'s line stays nearly flat. The supply\'s line droops. A marker at ' + nm(m) + ' amps crosses both.';
+    return { y0: 4, y1: 342 };
+  }
+  // A battery block with a dead short across its terminals; after the answer, the current it would push.
+  function drawBlk(d, st) {
+    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);
+    drawBox(BX, BY, { kind: 'blk', lidA: 0, insA: 1 });
+    W([[BX + BW + 4.5, 40], [214, 40], [214, 112], [BX + BW + 4.5, 112]], 'shortw');
+    tx(226, 62, 'Dead short', 'wn', 'start');
+    if (!sv) { rc(224, 72, 30, 22, 'pill', 6); tx(239, 87.5, '?', 'rd'); }
+    else part(late('isc'), 0, () => { rc(224, 72, 60, 22, 'pill', 6); tx(254, 87.5, fx(BLK_I, 0) + NB + 'A', 'rd'); });
+    part(late('never'), 0, () => { tx(226, 114, 'worked out,', 'wn', 'start'); tx(226, 131, 'never tested', 'wn', 'start'); });
+    REC.said = 'A battery block, 12.6 volts behind 6.95 milliohms, with a dead short across its terminals.' + (sv ? ' The short would carry ' + fx(BLK_I, 0) + ' amps, worked out, never tested.' : '');
+    return { y0: 4, y1: 140 };
+  }
+  // A voltmeter across a box's open terminals, with its reading.
+  function meterOut(by, reading) {
+    const yT = by + RT, yB = by + RB, xm = 196, ym = by + 64, w = twid(reading) + 14;
+    W([[BX + BW + 4.5, yT], [xm, yT], [xm, ym - 11]]); circ(xm, ym, 11, 'mtr'); tx(xm, ym + 4.5, 'V', 'ml'); W([[xm, ym + 11], [xm, yB], [BX + BW + 4.5, yB]]);
+    rc(214, ym - 11, w, 22, 'pill', 6); tx(214 + w / 2, ym + 4.5, reading, 'rd');
+  }
+  // The bus and its equivalent, both open; after the answer, the current still going round inside the bus.
+  function drawPair(d, st) {
+    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0), eq = { V: nm(VOC) + NB + 'V', R: nm(RTH) + NB + 'Ω' };
+    [[12, 'net', 'Lesson 1\'s bus'], [156, 'thev', 'The equivalent']].forEach((b) => {
+      drawBox(BX, b[0], Object.assign({ kind: b[1], lidA: 0, insA: 1 }, eq));
+      meterOut(b[0], nm(VOC) + NB + 'V');
+      tx(212, b[0] + RB + 4.5, b[2], 'nm', 'start');
+    });
+    const circA = (VC - VB) / (RI + RI);
+    part(late('circ'), 0, () => { arrowSeg({ x: 48, y: 40 }, { x: 92, y: 40 }); arrowSeg({ x: 92, y: 112 }, { x: 48, y: 112 }); tx(70, 32, nm(circA) + NB + 'A', 'rd'); });
+    part(late('zero'), 0, () => tx(110, 177, '0' + NB + 'A', 'rd'));
+    REC.said = 'Lesson 1\'s bus and one 26 volt source behind 0.05 ohms, each with its terminals open and reading 26 volts.' + (sv ? ' Inside the bus, 10 amps still flows round from the charger into the battery. The equivalent carries none.' : '');
+    return { y0: 4, y1: 286 };
+  }
+  // A box holding 24 V behind 2 Ω with 6 Ω across; below it, its equivalent.
+  function drawDiv(d, st) {
+    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);
+    const eq = { V: nm(DIV_V) + NB + 'V', R: nm(DIV_R) + NB + 'Ω', I: nm(DIV_I) + NB + 'A' };
+    drawBox(BX, BY, { kind: 'div', lidA: 0, insA: 1 });
+    if (!d.nort) {
+      tx(176, 70, 'Looking in:', 'tl', 'start');
+      if (sv) part(late('eqv'), 0, () => tx(176, 90, eq.R, 'rd', 'start')); else tx(176, 90, '?' + NB + 'Ω', 'rd', 'start');
+      drawBox(BX, 156, Object.assign({ kind: 'thev', lidA: sv ? 1 - late('eqv') : 1, insA: 1, cover: ['Its equivalent', '? behind ?'] }, eq));
+    } else {
+      tx(176, 70, 'Open: ' + eq.V, 'tl', 'start');
+      tx(176, 90, 'Looking in: ' + eq.R, 'tl', 'start');
+      drawBox(BX, 156, Object.assign({ kind: 'nort', from: 'thev', insA: sv ? late('swap') : 0, lidA: 0 }, eq));
+    }
+    REC.said = 'A box holding a 24 volt source behind 2 ohms, with 6 ohms across its terminals. Below it, its equivalent' +
+      (d.nort ? (sv ? ': a 12 amp current source with 1.5 ohms across it.' : ': 18 volts behind 1.5 ohms.') : (sv ? ': 18 volts behind 1.5 ohms.' : ', still shut.'));
+    return { y0: 4, y1: 286 };
+  }
+  // A charger feeding a battery bank through cables; after the answer, the voltage at the bank.
+  function drawChg(d, st) {
+    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);
+    rc(16, 66, 74, 76, 'boxF', 8); tx(53, 99, 'Charger', 'nm'); tx(53, 119, nm(CHG.V) + NB + 'V', 'tb');
+    W([[94.5, 80], [112, 80]]); rc(112, 75, 32, 10, 'res', 1.5); W([[144, 80], [270, 80], [270, 100]]);
+    ln(257, 100, 283, 100, 'plL'); ln(264, 108, 276, 108, 'plS');
+    W([[270, 108], [270, 128], [94.5, 128]]);
+    circ(90, 80, 4.5, 'term'); circ(90, 128, 4.5, 'term');
+    tx(128, 42, 'Cables', 'nm'); tx(128, 58, nm(CHG.mR) + NB + 'mΩ, there and back', 'tl');
+    arrowSeg({ x: 166, y: 80 }, { x: 214, y: 80 }); tx(190, 98, nm(CHG.I) + NB + 'A', 'rd');
+    tx(270, 148, 'Battery bank', 'nm');
+    if (!sv) { rc(290, 93, 30, 22, 'pill', 6); tx(305, 108.5, '?', 'rd'); }
+    else part(late('vb'), 0, () => { rc(288, 93, 50, 22, 'pill', 6); tx(313, 108.5, f1(CHG_VB) + NB + 'V', 'rd'); });
+    REC.said = 'A charger at 14.4 volts feeding a battery bank at 50 amps through cables of 10 milliohms.' + (sv ? ' The bank gets ' + f1(CHG_VB) + ' volts.' : '');
+    return { y0: 26, y1: 156 };
+  }
+  // Lesson 1's bus seen from the battery; after the answer, the charger's voltage and the currents.
+  function drawBus(d, st) {
+    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);
+    const yT = 60, yB = 170, a = 56, b = 170, c = 284;
+    W([[a, yT], [c, yT]]); W([[a, yB], [c, yB]]);
+    circ(b, yT, 3, 'jn'); circ(b, yB, 3, 'jn');
+    branch(a, yT, yB, [{ t: 'res', lab: nm(RI) + NB + 'Ω', c: 82 }, { t: 'src', c: 140 }]);
+    branch(b, yT, yB, [{ t: 'res', lab: nm(RLOAD) + NB + 'Ω', c: 115 }]);
+    branch(c, yT, yB, [{ t: 'res', lab: nm(RI) + NB + 'Ω', c: 82 }, { t: 'cell', lab: nm(VB) + NB + 'V', c: 140 }]);
+    if (!sv) tx(a + 18, 144.5, '?' + NB + 'V', 'tl', 'start'); else part(late('vc'), 0, () => tx(a + 18, 144.5, nm(STOP_VC) + NB + 'V', 'rd', 'start'));
+    tx(a, 188, 'Charger', 'nm'); tx(b, 188, 'Load', 'nm'); tx(c, 188, 'Battery', 'nm');
+    tx(64, 52, 'Bus', 'tl', 'start');
+    const ic = (STOP_VC - VB) / RI, il = VB / RLOAD;
+    part(late('arrows'), 0, () => {
+      arrowSeg({ x: a, y: 124 }, { x: a, y: 100 }); tx(a - 10, 116.5, nm(ic) + NB + 'A', 'rd', 'end');
+      arrowSeg({ x: b, y: 134 }, { x: b, y: 160 }); tx(b - 10, 151.5, nm(il) + NB + 'A', 'rd', 'end');
+      tx(c - 10, 116.5, '0' + NB + 'A', 'rd', 'end'); tx(94, 52, nm(VB) + NB + 'V', 'rd', 'start');
+    });
+    part(late('seen'), 0, () => { rc(10, 34, 216, 162, 'dash', 10); tx(14, 28, 'Seen from the battery', 'kl', 'start'); });
+    REC.said = 'Lesson 1\'s bus: a charger behind 0.1 ohms, a 2.5 ohm load, and a 25 volt battery behind 0.1 ohms.' +
+      (sv ? ' With the charger at 26 volts, the bus sits at 25 volts, 10 amps goes from the charger to the load, and the battery takes none.' : '');
+    return { y0: 14, y1: 202 };
+  }
+  // The picture for a step now; returns what it drew, for the checks.
+  function scene(i, st) {
+    const d = STEPS[i];
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], work: null, tiles: null, tileL: null, eq: null, said: '', dots: [] };
+    const box = d.pic === 'main' ? drawMain(i, d, st) : d.pic === 'stiff' ? drawStiff(d, st) : d.pic === 'blk' ? drawBlk(d, st)
+      : d.pic === 'pair' ? drawPair(d, st) : d.pic === 'div' ? drawDiv(d, st) : d.pic === 'chg' ? drawChg(d, st) : drawBus(d, st);
+    svg.setAttribute('viewBox', '0 ' + box.y0 + ' 340 ' + (box.y1 - box.y0));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent);
+    return REC;
+  }
+  function paint() { const r = scene(at(), S[at()]); applyTiles(r); applyWork(r.work); applyEq(r.eq); el('side').hidden = sideEmpty(); }
+
+  // ---------- the readouts, the working and the equation lines: built once, filled from each state ----------
+  const TILE = [0, 1, 2].map(() => {
+    const l = K.el('span', { class: 'k-label' }), v = K.el('b'), t = K.el('div', { class: 'tile' }, l, v);
+    el('tiles').appendChild(t);
+    return { t, l, v };
+  });
+  const fadeEl = (n, a) => { n.style.opacity = a >= 0.999 ? '' : String(Math.max(0, Math.round(a * 1000) / 1000)); n.style.visibility = a <= 0.001 ? 'hidden' : ''; };
+  function applyTiles(r) {
+    el('tiles').hidden = !r.tiles;
+    if (!r.tiles) return;
+    TILE.forEach((x, k) => { const on = k < r.tiles.length; x.t.hidden = !on; if (!on) return; x.l.textContent = r.tileL[k]; x.v.textContent = r.tiles[k]; });
+  }
+  function applyWork(w) {
+    const box = el('work');
+    box.textContent = '';
+    (w || []).forEach((x) => { const p = box.appendChild(K.el('p', {})); write(p, x.s); fadeEl(p, x.s ? x.a : 0); });
+    box.hidden = !(w && w.length);
+  }
+  function applyEq(e) {
+    el('eq').hidden = !e;
+    if (!e) return;
+    [0, 1].forEach((k) => { const p = el('eq' + k); write(p, e.lines[k]); fadeEl(p, e.a); });
+  }
+  const sideEmpty = () => ['ctl', 'tiles', 'work', 'eq'].every((id) => el(id).hidden);
+
+  // ---------- words: amber key terms, units kept with their numbers, footnote marks left out ----------
+  const UNIT_GAP = /(\d) (A|V|W|Ω|mΩ|S|%)(?![A-Za-z])/g;
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(/\[\^\d+\]/g, '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }
+      const re = /\*([^*]+)\*/g;
+      let from = 0, mm;
+      while ((mm = re.exec(seg))) {
+        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));
+        node.appendChild(K.el('span', { class: 'term' }, mm[1]));
+        from = mm.index + mm[0].length;
+      }
+      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));
+    });
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing() && !waiting) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); mode = 'open'; applyOpen(i);
+      if (d.show && d.dur) play(d.dur, true); else { waiting = false; anim.pause(); T = Infinity; }
+    } else if (sig() !== lastSig) {
+      // Dan moved a control: a new dial setting drops its dot, and whatever was playing settles at once.
+      const was = lastSig.split('|')[0];
+      lastSig = sig();
+      if (has(d, 'dial') && String(CTL.dial.get()) !== was) DOTS.add(K.clamp(Math.round(CTL.dial.get()), 0, 7));
+      if (anim.playing()) anim.pause();
+      T = Infinity; mode = 'free'; waiting = false;
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    const test = d.pic === 'main' && stateOf(d).mode === 'test';
+    el('c-dial').hidden = !has(d, 'dial') || test;
+    el('c-lid').hidden = !has(d, 'lid') || test;
+    el('c-ins').hidden = !has(d, 'inside') || test;
+    el('c-mode').hidden = !has(d, 'mode');
+    el('c-reads').hidden = !has(d, 'reads') || !test;
+    el('c-mk').hidden = !has(d, 'mk');
+    el('ctl').hidden = ['c-dial', 'c-lid', 'c-ins', 'c-mode', 'c-reads', 'c-mk'].every((id) => el(id).hidden);
+    paint();
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    const closing = el('closing');
+    closing.hidden = !(d.closing && sv);
+    write(closing, d.closing && sv ? CLOSING : '');
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const openSt = () => blank();
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, finished, as it opens (or with some controls set): what it shows.
+  function drawn(i, st, over) {
+    const d = STEPS[i], keep = { s: S[i], T, mode, dots: DOTS, reads: READS, last: LAST };
+    S[i] = st; T = Infinity; mode = 'open'; FORCE = true; OVR = over || null;
+    DOTS = new Set(d.dots || []); READS = new Set(d.reads || []); LAST = lastOf(d);
+    try { return scene(i, st); } finally { S[i] = keep.s; T = keep.T; mode = keep.mode; DOTS = keep.dots; READS = keep.reads; LAST = keep.last; FORCE = false; OVR = null; paint(); }
+  }
+  const allOf = (r) => r.texts.concat((r.work || []).map((w) => w.s), r.tiles || [], r.eq ? r.eq.lines : []).join('|') + '|' + r.said;
+
+  K.check('Any linear circuit, no matter how complex, can be simplified to a single voltage source with a series resistance: lesson 1\'s bus and one 26 V source behind 0.05 Ω give the same terminal volts and amps at all eight dial settings, and swapping the inside moves no dot', () => {
+    const same = DIAL.every((D) => { const a = busAt(D.R), b = thevAt(D.R), r = dialAt(DIAL.indexOf(D)); return near(a.V, b.V, 1e-9) && near(a.I, b.I, 1e-6) && near(a.V, r.V, 1e-9) && near(a.I, r.I, 1e-6); });
+    const k = IX('Swap the inside'), dots = ['net', 'thev', 'nort'].map((x) => drawn(k, openSt(), { inside: x }).dots.join(';'));
+    return same && near(VOC, 26, 1e-12) && near(RTH, 0.05, 1e-12) && dots[0] === dots[1] && dots[1] === dots[2] && dots[0].split(';').length === 8;
+  }, { source: SRC1 });
+  K.check('All linear circuits can be simplified to a single current source in parallel with a single resistor: 520 A with 0.05 Ω across gives the bus\'s volts and amps at every dial setting, 26 V open and 520 A shorted', () =>
+    DIAL.every((D) => { const a = busAt(D.R), b = nortAt(D.R); return near(a.V, b.V, 1e-9) && near(a.I, b.I, 1e-6); }) &&
+    near(nortAt(Infinity).V, 26, 1e-9) && near(nortAt(0).I, 520, 1e-9) && near(ISC, VOC / RTH, 1e-9), { source: SRC3 });
+  K.check('The Thevenin resistance is the ratio of the open-circuit voltage to the short-circuit current: 26 ÷ (270 + 250) = 0.05 Ω, the same as two 0.1 Ω in parallel, and the supply\'s 200 V over its 39.7 A short end gives back 5.04 Ω', () =>
+    near(VC / RI, 270, 1e-9) && near(VB / RI, 250, 1e-9) && near(VOC / ISC, 0.05, 1e-12) && near(RI * RI / (RI + RI), 0.05, 1e-12) &&
+    f1(SISC) === '39.7' && near(SV0 / SISC, SR, 1e-12) && f2(SR) === '5.04', { source: SRC2 });
+  K.check('An industrial dc power supply showed 200 V open-circuit, dropping to 133 V when a 10 Ω resistor was connected: By test draws those two dots, at 0 A and 13.3 A, and its working reads 133 ÷ 10 = 13.3 A, 200 − 133 = 67 V and 67 ÷ 13.3 = 5.04 Ω', () => {
+    const r = drawn(IX('The supply\'s resistance'), solvedSt()), c = CFG.test;
+    return r.dots.join(';') === 'open@' + r1(gx(c, 0)) + ',' + r1(gy(c, 200)) + ';ten@' + r1(gx(c, 13.3)) + ',' + r1(gy(c, 133)) &&
+      r.work.map((w) => w.s).join('|') === ['133 ÷ 10 = 13.3' + NB + 'A', '200 − 133 = 67' + NB + 'V', '67 ÷ 13.3 = 5.04' + NB + 'Ω'].join('|') &&
+      r.texts.indexOf('Short, 39.7' + NB + 'A,') >= 0;
+  }, { source: SRC4 });
+  K.check('A real battery can be modelled as an ideal battery in series with a resistor: 12.6 V behind 0.05 Ω gives 12.1 V, 96.0 % of open, at 10 A and a 252 A short end; the 200 V supply behind 5.04 Ω gives 149.6 V, 74.8 %, and 39.7 A', () => {
+    const r = drawn(IX('Stiff and soft'), openSt());
+    return near(BV - BRI * 10, 12.1, 1e-9) && near(PV - PRI * 10, 149.6, 1e-9) &&
+      r.tiles[0] === '96.0' + NB + '%, 12.1' + NB + 'V' && r.tiles[1] === '74.8' + NB + '%, 149.6' + NB + 'V' &&
+      r.texts.indexOf('Short: 252' + NB + 'A,') >= 0 && r.texts.indexOf('Short: 39.7' + NB + 'A,') >= 0;
+  }, { source: SRC5 });
+  K.check('The eight dial settings give 0.00, 2.59, 5.15, 10.20, 20.00, 47.27, 173.33 and 520.00 A at 26.00, 25.87, 25.74, 25.49, 25.00, 23.64, 17.33 and 0.00 V; at 2.5 Ω the working reads 26 ÷ (2.5 + 0.05) = 10.20 A and 26 − 0.05 × 10.20 = 25.49 V; every inside\'s equation ends in V = 26 − 0.05 × I', () => {
+    const want = [[0, 26], [2.59, 25.87], [5.15, 25.74], [10.2, 25.49], [20, 25], [47.27, 23.64], [173.33, 17.33], [520, 0]];
+    const ok = DIAL.every((D, k) => { const o = dialAt(k); return f2(o.I) === f2(want[k][0]) && f2(o.V) === f2(want[k][1]); });
+    const r = drawn(IX('Look inside'), openSt());
+    return ok && r.work[0].s === '26 ÷ (2.5 + 0.05) = 10.20' + NB + 'A' && r.work[1].s === '26 − 0.05 × 10.20 = 25.49' + NB + 'V' &&
+      r.tiles.join('|') === ['2.5' + NB + 'Ω', '25.49' + NB + 'V', '10.20' + NB + 'A'].join('|') && r.eq.lines[0] === 'Network: 10 × (27 − V) + 10 × (25 − V) = I' &&
+      ['net', 'thev', 'nort'].every((k) => EQ[k][1] === 'Terminals: V = 26 − 0.05 × I') && EQ.nort[0] === 'Norton: I = 520 − V ÷ 0.05';
+  });
+  K.check('Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint', () => {
+    const fromRule = { blk: BLK_I, half: dialAt(4).I, divR: DIV_R, divN: DIV_I, supR: SR, chg: CHG_VB, stop: STOP_VC };
+    const slipRule = { blk: [BLK.V / BLK.mR, BLK.V * BLK.mR], half: [dialAt(3).I, VOC / 1.25], divR: [DIV.Rs + DIV.Rp, DIV.Rs], divN: [DIV_V * DIV_R, DIV_V / DIV.Rs],
+      supR: [SRL, SV0 / SI], chg: [CHG.V, CHG.V - CHG.I * CHG.mR / 100], stop: [VB, VB * RLOAD / (RLOAD + RI)] };
+    return STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit }, half = 0.5 * Math.pow(10, -d.decimals);
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return Math.abs(d.answer - fromRule[d.ans]) <= half && r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s, k) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint && Math.abs(s.value - slipRule[d.ans][k]) <= half; });
+    });
+  });
+  K.check('Before a puzzle is checked, its picture and readouts never show its answer, and once checked they do: 1813 A, 20.00 A, 1.5 Ω, 12 A, 5.04 Ω with its 39.7 A end, 13.9 V and 26 V; the pair shows its 10 A going round only after', () => {
+    const o = (n) => allOf(drawn(IX(n), openSt())), s = (n) => allOf(drawn(IX(n), solvedSt()));
+    const hasT = (t, x) => t.indexOf(x) >= 0, A = (v) => v + NB + 'A', V = (v) => v + NB + 'V', R = (v) => v + NB + 'Ω';
+    return !hasT(o('Short a battery'), '1813') && hasT(s('Short a battery'), A('1813')) &&
+      !hasT(o('Look inside'), '20.00') && !hasT(o('Halve the load'), '20.00') && !hasT(o('Halve the load'), '25.00') && hasT(s('Halve the load'), A('20.00')) &&
+      !hasT(o('Find the resistance'), '1.5') && hasT(s('Find the resistance'), R('1.5')) &&
+      !hasT(o('Its Norton current'), A('12')) && hasT(s('Its Norton current'), A('12')) &&
+      !hasT(o('The supply\'s resistance'), '5.04') && !hasT(o('The supply\'s resistance'), '39.7') && hasT(s('The supply\'s resistance'), R('5.04')) &&
+      !hasT(o('Charger cables'), '13.9') && hasT(s('Charger cables'), V('13.9')) &&
+      !hasT(o('Stop charging'), V('26')) && hasT(s('Stop charging'), V('26')) &&
+      !hasT(o('What it copies'), A('10')) && hasT(s('What it copies'), A('10'));
+  });
+  K.check('At every dial setting, the current dot\'s name stays clear of the short end\'s label, the 26 V label, the line\'s label and the axis title, and neither line runs through its label', () => {
+    const c = CFG.dial, fixed = [tbox(334, 180, 'Short, 520' + NB + 'A', 'end'), tbox(334, 197, 'worked out, never tested', 'end'), tbox(GX0 - 7, gy(c, VOC) + 4.5, '26 V', 'end'),
+      tbox(LINE_LAB.x, LINE_LAB.y, 'The box\'s line'), tbox(GX0 + 4, GYT - 18, 'Terminal volts')];
+    const labs = DIAL.every((D, k) => { if (k === 7) return true; const o = dialAt(k), b = tbox(gx(c, o.I) + 7, gy(c, o.V) - 8, D.name + ': ?'); return fixed.every((f) => !ovl(b, f, 1)); });
+    const clear = (cc, s, Vat) => { const b = tbox(LINE_LAB.x, LINE_LAB.y, s); for (let x = b.x0; x <= b.x1; x += 2) { const a = (x - GX0) / (GX1 - GX0) * cc.amax; if (!(gy(cc, Vat(a)) < b.y0 - 3)) return false; } return true; };
+    const t = CFG.test, tl = tbox(gx(t, SI) + 7, gy(t, SV1) - 8, '10 Ω');
+    return labs && clear(c, 'The box\'s line', (a) => VOC - RTH * a) && clear(t, 'The supply\'s line', (a) => SV0 - SR * a) &&
+      !ovl(tl, tbox(334, 180, 'Short, 39.7 A,', 'end'), 1) && !ovl(tbox(gx(t, 0) + 7, gy(t, SV0) - 8, 'open'), tbox(GX0 + 4, GYT - 18, 'Terminal volts'), 1);
+  });
+  K.check('Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepMode = mode, keep = { dots: DOTS, reads: READS, last: LAST };
+    const timed = (i, st, md) => {
+      const keepS = S[i], d = STEPS[i];
+      S[i] = st; mode = md; T = Infinity; latest = 0; earliest = Infinity; FORCE = true;
+      DOTS = new Set(d.dots || []); READS = new Set(d.reads || []); LAST = lastOf(d);
+      try { scene(i, st); } finally { S[i] = keepS; FORCE = false; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, openSt(), 'open'); return r.late > 0 && r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; mode = keepMode; DOTS = keep.dots; READS = keep.reads; LAST = keep.last; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

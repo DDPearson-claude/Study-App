@@ -1,0 +1,849 @@
+{
+ "status": "ready",
+ "updatedAt": "2026-12-06T13:51:45.391Z",
+ "startedAt": "2026-12-06T13:51:45.391Z",
+ "by": {
+  "device": "claude-code",
+  "tab": "course-build",
+  "page": "course-build",
+  "holder": "claude-code/course-build"
+ },
+ "lesson": {
+  "iid": "i5",
+  "title": "Superposition and maximum power",
+  "predict": null,
+  "interactive": {
+   "brief": "The one thing you should see is the load's rectangle swell, peak halfway along the supply's line and shrink, while the loss strip above it keeps growing, when you slide the load's dot from open toward short.",
+   "title": "The power rectangle",
+   "controls": [
+    {
+     "id": "step",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "value": 0,
+     "unit": ""
+    }
+   ],
+   "outputs": [],
+   "whatAmILookingAt": "Fourteen small screens share two cards, the power rectangle and one source at a time.\n\nThe power rectangle card is lesson 4's industrial supply, 200 V behind 5.04 Ω. A graph has terminal volts up the side, from 0 to 210 V, and amps along the bottom, from 0 to 42 A. The supply's straight line runs from 200 V on the volts axis to 39.7 A on the amps axis. Its end is solid ink, labelled \"39.7 A, worked out\". The load is a dot on the line. You drag it along the line. Three ticks on the line mark the 50 Ω, 10 Ω and 5.04 Ω loads, and the dot snaps to a tick when it comes near. Under the dot a rectangle is shaded, from the origin to the dot. Its height is the terminal voltage. Its width is the current. So its area is the load's power. Above it a hatched strip runs from the dot's height up to 200 V, over the same width. Its height is the volts lost inside, so its area is the power heating the source. Rectangle and strip together are 200 × I, everything the source gives. Under the graph, a small plot shows load power against current. It is a hill from 0 A to 39.7 A. A dot on it follows the main dot. Six readouts sit under that: load resistance, terminal volts, current, load power, lost inside and efficiency. At 360 px they wrap onto three rows, so no word splits.\n\nThe rule: the current is I = 200 ÷ (R + 5.04), where R is the load. The terminal voltage is V = 200 − 5.04 × I. Load power is V × I. Lost inside is 5.04 × I². Efficiency is the load's share of everything given, which is V ÷ 200, or R ÷ (R + 5.04). On 10 Ω the dot sits at 13.30 A and 133.0 V: 1768 W in the load, 891 W lost and 66.5 % efficiency. On 5.04 Ω it sits halfway, at 19.84 A and 100 V: 1984 W in the load, 1984 W lost and 50 %. On 50 Ω it sits at 3.63 A and 181.7 V: 660 W in the load, 66.5 W lost and 90.8 %. The hill's top is at 19.84 A, under the 5.04 Ω tick.\n\nThe one source at a time card is lesson 1's bus. The charger, 27 V behind 0.1 Ω, is on the left. The battery, 25 V behind 0.1 Ω, is on the right. The 2.5 Ω load is in the middle, between the bus on top and the return bar below. Each source has a switch, on or off. Off, the source's symbol is replaced by a plain wire, labelled \"short in its place\", and its 0.1 Ω stays. Three readouts sit under the drawing: bus voltage, load current and load power. They wrap at 360 px. Under them are two bar charts. Load current shows three bars: charger alone 5.294 A, battery alone 4.902 A and both on 10.196 A. The first two stack in one column, beside the both-on column. The stack reaches the same height. Load power shows charger alone 70.1 W and battery alone 60.1 W, stacked to 130.1 W, beside both on at 259.9 W. The gap above the stack is labelled \"129.8 W, the 2ab part\". The bar for the switches' present setting is outlined. Both off, every readout reads 0.\n\nThe rule for that card: with one source off, the load and the other 0.1 Ω sit in parallel. Together they make 0.0962 Ω. The bus then sits at the source's voltage × 0.0962 ÷ 0.1962. That gives 13.24 V for the charger alone and 12.25 V for the battery alone. Load current is bus voltage ÷ 2.5. Load power is current² × 2.5. Both on, the bus sits at 25.49 V, as in lesson 1.\n\nScreen 1, do, a typed answer, recall. \"The curve y = 40x − x² rises to a top and falls again. What is its slope at the top?\" Answer: 0. Slips: 20, hint \"20 is where the top sits. The question asks for the slope there.\"; 400, hint \"400 is how high the top is. The slope is how steeply the curve climbs there.\" Why: \"Zero. The slope is 40 − 2x, which is zero at x = 20. At a top the curve has stopped rising and not yet started to fall. The curve itself is zero at both x = 0 and x = 40, so its top sits halfway.\" Read: the question. Still: false.\n\nScreen 2, show. The words: \"*Superposition* takes the sources one at a time and adds what each causes.[^1] Switch a source off by putting a plain wire in its place. A source at zero volts has no voltage across it, whatever current flows, just like a wire. Keep its own 0.1 Ω. The charger alone drives 5.294 A through the load. The battery alone drives 4.902 A. Together that is 10.196 A, lesson 1's 10.20 A. Every resistance is fixed, so each current is a fixed share of each source's volts. Two sources' shares simply add.\" Read: the same words. Still: the one source at a time card, charger on, battery off, the current bars shown and the power bars hidden.\n\nScreen 3, do, choices, a prediction. The one source at a time card, power bars hidden. \"The charger alone gives the load 70.1 W. The battery alone gives it 60.1 W. With both on, what does the load take?\" Choices: \"Exactly 130.1 W, the sum\"; \"More than 130.1 W\" (right); \"Less than 130.1 W\". Hint for the first: \"The currents add to 10.196 A. Work out 10.196² × 2.5.\" Hint for the third: \"Both currents flow the same way through the load, so they add rather than cancel.\" Why: \"10.196² × 2.5 = 259.9 W. That is about twice the sum.\" Read: the question. Still: false.\n\nScreen 4, show. The words: \"Powers do not stack. The two alone give 130.1 W. The load really takes 259.9 W. Power goes with current squared, P = I² × R. Squaring a sum does not just add the squares. (a + b)² = a² + 2ab + b². The missing 129.8 W is the 2ab part, 2 × 5.294 × 4.902 × 2.5. So add the currents or voltages first. Then work out the power.\" Read: the same words. Still: the one source at a time card, both on, both bar charts shown.\n\nScreen 5, do, a typed answer. \"Two sources share a 4 Ω load. The first alone drives 3 A through it. The second alone drives 2 A, the same way. What power does the load take with both on?\" Answer: 100 W. Slips: 52 W, hint \"Powers do not add. Add the currents first, then square.\"; 25 W, hint \"25 is 5². Multiply it by the load's 4 Ω.\" Why: \"The currents add: 3 + 2 = 5 A. Then P = 5² × 4 = 100 W. Adding the powers gives only 36 + 16 = 52 W. That is far short.\" Read: the question. Still: false.\n\nScreen 6, show. The words: \"Back to lesson 4's supply, 200 V behind 5.04 Ω. A load puts a dot on its line. The rectangle under the dot is terminal volts times amps. That is the load's power. The strip above it reaches 200 V. It is the volts lost inside times the same amps. That is the power heating the source. Together they make 200 × I, everything the source gives. On 10 Ω the load takes 1768 W, and 891 W is lost inside.\" Read: the same words. Still: the power rectangle card, the dot on the 10 Ω tick.\n\nScreen 7, do, choices, a prediction. The power rectangle card, the dot at 200 V. \"Picture the dot sliding from open circuit toward short circuit. Where is the load's rectangle biggest?\" Choices: \"Near open circuit\"; \"Halfway along the line\" (right); \"Near short circuit\". Hint for the first: \"Near open the voltage is high, but almost no current flows.\" Hint for the third: \"Near short the current is big, but almost no voltage is left.\" Why: \"Area is height times width. At each end one of them is zero. The biggest rectangle under a straight line sits at its middle.\" Read: the question. Still: false.\n\nScreen 8, show. The words: \"The rectangle peaks halfway, at 19.84 A and 100 V. Its area is I × (200 − 5.04 × I), a hill that is zero at both ends. Halfway along any source's line, the load and the internal resistance each have half the volts. They carry the same current, so their resistances are equal. The strip above is then just as big as the rectangle. This is *maximum power transfer*: a load takes the most power when its resistance equals the source's internal resistance.[^2] Only half of what the source gives reaches the load.[^3]\" Read: the same words. Still: the power rectangle card, the dot on the 5.04 Ω tick.\n\nScreen 9, do, a typed answer. \"A source is 24 V behind 2 Ω. What is the most power it can give a load?\" Answer: 72 W. Slips: 288 W, hint \"That puts all 24 V across 2 Ω. At the best load, the load sees half: 12 V.\"; 144 W, hint \"144 W is what the source gives at 6 A. Half of it is lost inside.\" Why: \"The best load is 2 Ω. The current is 24 ÷ 4 = 6 A. The load sees 12 V. 12 × 6 = 72 W. Another 72 W heats the source's own 2 Ω.\" Read: the question. Still: false.\n\nScreen 10, show. The words: \"Efficiency is the share of what the source gives that reaches the load. The load and the source's resistance carry the same current, so power splits as the volts do. That share is terminal volts over open-circuit volts, R ÷ (R + 5.04). Matched, it is 50 %. On 10 Ω the load takes 1768 W at 66.5 %. On 50 Ω it takes 660 W at 90.8 %. Toward the open end you give up some power and cut the waste far more. Supplies and batteries are run there.\" Read: the same words. Still: the power rectangle card, the dot on the 50 Ω tick.\n\nScreen 11, do, choices. \"You want a supply to waste as little as it can inside itself. Which load should it run on?\" Choices: \"Much larger than its internal resistance\" (right); \"Equal to its internal resistance\"; \"Smaller than its internal resistance\". Hint for the second: \"That gives the load the most power. But half of what the supply gives heats the supply itself.\" Hint for the third: \"Past halfway, the load's power falls. The loss inside keeps growing.\" Why: \"Efficiency is R ÷ (R + r). It climbs toward 100 % as the load grows past the internal resistance. Most power and least waste are different aims. A radio transmitter is matched to its aerial, because there the most power is the aim. Supplies and batteries aim for least waste. History: until 1880 many took the two aims to be one. Then Edison or his colleague Francis Upton saw that maximum efficiency is not the same as maximum power transfer.[^5]\" Read: the question. Still: false.\n\nScreen 12, do, a typed answer, mixed. A drawing: source A, 12 V behind 2 Ω, and source B, 6 V behind 2 Ω, both feed a 2 Ω load from one node. \"With source B switched off, what current flows through the load?\" Answer: 2 A. Slips: 3 A, hint \"3 A is the current with both on, or with B left as a gap. Switched off, B becomes a plain wire, so its 2 Ω sits across the load.\"; 4 A, hint \"4 A leaves source A. It splits between the load and B's 2 Ω.\" Why: \"With B a wire, its 2 Ω and the load sit in parallel. That makes 1 Ω. A drives 12 ÷ (2 + 1) = 4 A. It splits equally, so 2 A goes through the load. B alone gives 1 A the same way. So both on give 3 A.\" Read: the question. Still: false.\n\nScreen 13, do, a typed answer, mixed. \"Lesson 1's bus acts at its load terminals as 26 V behind 0.05 Ω. What is the most power any load there could take?\" Answer: 3380 W. Slips: 13520 W, hint \"That puts all 26 V across 0.05 Ω. At the best load, the load sees 13 V.\"; 6760 W, hint \"6760 W is what the equivalent gives at 260 A. Only half of it reaches the load.\" Why: \"The best load is 0.05 Ω. It takes 26 ÷ 0.1 = 260 A at 13 V. So 13 × 260 = 3380 W. The bus would never run there. Its 2.5 Ω load takes 259.9 W, far toward the open end. The 3380 W heating the 0.05 Ω belongs to the equivalent only. It copies the terminals, not the heat inside. The real bus would pass 140 A and 120 A through its two 0.1 Ω, heating them by 3400 W.\" Read: the question. Still: false.\n\nScreen 14, do, a typed answer, mixed. \"Two sources share a 4 Ω load. The first alone drives 3 A down through it. The second alone drives 1 A up through it. What power does the load take with both on?\" Answer: 16 W. Slips: 40 W, hint \"Powers do not add. Add the currents first, with their directions.\"; 64 W, hint \"The second pushes the other way, so its 1 A counts as −1 A.\" Why: \"Down is the first source's direction. So the currents add to 3 − 1 = 2 A. Then P = 2² × 4 = 16 W. A minus sign means what it meant in lesson 1. The current flows the other way.\" Read: the question. Still: false.\n\nThe closing line points to AC networks: the same methods, with complex impedances.",
+   "ignores": "The supply is an ideal 200 V behind a fixed 5.04 Ω. The dot slides as if any load could be fitted. A real supply has a current limit. It warms as the current grows. So the far end of its line is not reached in normal use. A real battery's voltage and internal resistance change with charge, temperature and age. The bus card switches a source off by putting a perfect wire in its place. That is a step on paper, not something to do to a real charger or battery. Superposition and the matched load both need parts whose resistance stays fixed. A lamp filament, a diode or a regulated supply breaks them. Every figure except the supply's 200 V open and 133 V on 10 Ω, and what is worked out from them, is an example value.",
+   "numbers": [
+    {
+     "label": "Number of screens",
+     "value": 14,
+     "kind": "assumed"
+    },
+    {
+     "label": "Recall curve's top, x value",
+     "value": 20,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall curve's top, height",
+     "value": 400,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall slope at the top",
+     "value": 0,
+     "kind": "computed"
+    },
+    {
+     "label": "Recall curve's zeros, x values",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply open-circuit voltage, in volts",
+     "value": 200,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Supply voltage on the test load, in volts",
+     "value": 133,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Supply test load, in ohms",
+     "value": 10,
+     "kind": "constant",
+     "source": 4
+    },
+    {
+     "label": "Supply internal resistance, in ohms",
+     "value": 5.04,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply short-circuit current, in amps",
+     "value": 39.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Supply graph volts axis top, in volts",
+     "value": 210,
+     "kind": "assumed"
+    },
+    {
+     "label": "Supply graph amps axis end, in amps",
+     "value": 42,
+     "kind": "assumed"
+    },
+    {
+     "label": "Tick load 50 ohms, in ohms",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Current on 10 ohms, in amps",
+     "value": 13.3,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage on 10 ohms, in volts",
+     "value": 133,
+     "kind": "computed"
+    },
+    {
+     "label": "Load power on 10 ohms, in watts",
+     "value": 1768,
+     "kind": "computed"
+    },
+    {
+     "label": "Lost inside on 10 ohms, in watts",
+     "value": 891,
+     "kind": "computed"
+    },
+    {
+     "label": "Efficiency on 10 ohms, in percent",
+     "value": 66.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Matched current, in amps",
+     "value": 19.84,
+     "kind": "computed"
+    },
+    {
+     "label": "Matched voltage, in volts",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Matched load power, in watts",
+     "value": 1984,
+     "kind": "computed"
+    },
+    {
+     "label": "Matched loss inside, in watts",
+     "value": 1984,
+     "kind": "computed"
+    },
+    {
+     "label": "Matched efficiency, in percent",
+     "value": 50,
+     "kind": "computed"
+    },
+    {
+     "label": "Current on 50 ohms, in amps",
+     "value": 3.63,
+     "kind": "computed"
+    },
+    {
+     "label": "Voltage on 50 ohms, in volts",
+     "value": 181.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Load power on 50 ohms, in watts",
+     "value": 660,
+     "kind": "computed"
+    },
+    {
+     "label": "Lost inside on 50 ohms, in watts",
+     "value": 66.5,
+     "kind": "computed"
+    },
+    {
+     "label": "Efficiency on 50 ohms, in percent",
+     "value": 90.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Charger voltage, in volts",
+     "value": 27,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery voltage, in volts",
+     "value": 25,
+     "kind": "assumed"
+    },
+    {
+     "label": "Charger and battery internal resistance, in ohms",
+     "value": 0.1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load resistance on the bus, in ohms",
+     "value": 2.5,
+     "kind": "assumed"
+    },
+    {
+     "label": "Load and one 0.1 ohm in parallel, in ohms",
+     "value": 0.0962,
+     "kind": "computed"
+    },
+    {
+     "label": "Parallel pair plus 0.1 ohm, in ohms",
+     "value": 0.1962,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus voltage, charger alone, in volts",
+     "value": 13.24,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus voltage, battery alone, in volts",
+     "value": 12.25,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus voltage, both on, in volts",
+     "value": 25.49,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current, charger alone, in amps",
+     "value": 5.294,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current, battery alone, in amps",
+     "value": 4.902,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current, both on, in amps",
+     "value": 10.196,
+     "kind": "computed"
+    },
+    {
+     "label": "Load current, both on, lesson 1 rounding, in amps",
+     "value": 10.2,
+     "kind": "computed"
+    },
+    {
+     "label": "Load power, charger alone, in watts",
+     "value": 70.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Load power, battery alone, in watts",
+     "value": 60.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Load powers alone added, in watts",
+     "value": 130.1,
+     "kind": "computed"
+    },
+    {
+     "label": "Load power, both on, in watts",
+     "value": 259.9,
+     "kind": "computed"
+    },
+    {
+     "label": "Missing power, the 2ab part, in watts",
+     "value": 129.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared-load example, load resistance, in ohms",
+     "value": 4,
+     "kind": "assumed"
+    },
+    {
+     "label": "Shared-load example, first source's current, in amps",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Shared-load example, second source's current, in amps",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Shared-load example, current both on, in amps",
+     "value": 5,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared-load example, power both on, in watts",
+     "value": 100,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared-load slip, powers added, in watts",
+     "value": 52,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared-load slip, first source's power alone, in watts",
+     "value": 36,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared-load slip, second source's power alone, in watts",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Shared-load slip, current squared only",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Small source voltage, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Small source internal resistance, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Small source matched current, in amps",
+     "value": 6,
+     "kind": "computed"
+    },
+    {
+     "label": "Small source matched load voltage, in volts",
+     "value": 12,
+     "kind": "computed"
+    },
+    {
+     "label": "Small source most power to a load, in watts",
+     "value": 72,
+     "kind": "computed"
+    },
+    {
+     "label": "Small source slip, all volts across 2 ohms, in watts",
+     "value": 288,
+     "kind": "computed"
+    },
+    {
+     "label": "Small source slip, everything the source gives, in watts",
+     "value": 144,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-source network, source A, in volts",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-source network, source B, in volts",
+     "value": 6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-source network, each source's resistance and the load, in ohms",
+     "value": 2,
+     "kind": "assumed"
+    },
+    {
+     "label": "Two-source network, B's 2 ohms and load in parallel, in ohms",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-source network, current from A alone, in amps",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-source network, load current, A alone, in amps",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-source network, load current, B alone, in amps",
+     "value": 1,
+     "kind": "computed"
+    },
+    {
+     "label": "Two-source network, load current, both on, in amps",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus equivalent source, in volts",
+     "value": 26,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus equivalent resistance, in ohms",
+     "value": 0.05,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus matched current, in amps",
+     "value": 260,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus matched load voltage, in volts",
+     "value": 13,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus most power to a load, in watts",
+     "value": 3380,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus slip, all volts across 0.05 ohms, in watts",
+     "value": 13520,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus slip, everything the equivalent gives, in watts",
+     "value": 6760,
+     "kind": "computed"
+    },
+    {
+     "label": "Opposed sources example, first source's current, in amps",
+     "value": 3,
+     "kind": "assumed"
+    },
+    {
+     "label": "Opposed sources example, second source's current, in amps",
+     "value": 1,
+     "kind": "assumed"
+    },
+    {
+     "label": "Opposed sources example, current both on, in amps",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Opposed sources example, power both on, in watts",
+     "value": 16,
+     "kind": "computed"
+    },
+    {
+     "label": "Opposed sources slip, powers added, in watts",
+     "value": 40,
+     "kind": "computed"
+    },
+    {
+     "label": "Opposed sources slip, currents added without direction, in watts",
+     "value": 64,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery bank open-circuit voltage, in volts",
+     "value": 25.6,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery bank internal resistance, in milliohms",
+     "value": 12,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery bank working current, in amps",
+     "value": 50,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery bank voltage at 50 A, in volts",
+     "value": 25,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery bank loss at 50 A, in watts",
+     "value": 30,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery bank load power at 50 A, in watts",
+     "value": 1250,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery bank efficiency at 50 A, in percent",
+     "value": 97.7,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery bank matched current, in amps",
+     "value": 1067,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery bank matched voltage, in volts",
+     "value": 12.8,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery bank most power to a load, in watts",
+     "value": 13653,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example, load power, A alone, in watts",
+     "value": 8,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example, load power, B alone, in watts",
+     "value": 2,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example, load power, both on, in watts",
+     "value": 18,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example, powers alone added, in watts",
+     "value": 10,
+     "kind": "computed"
+    },
+    {
+     "label": "Worked example, circuit resistance with one source off, in ohms",
+     "value": 3,
+     "kind": "computed"
+    },
+    {
+     "label": "Battery bank nominal voltage, in volts",
+     "value": 24,
+     "kind": "assumed"
+    },
+    {
+     "label": "Battery bank volts lost at 50 A, in volts",
+     "value": 0.6,
+     "kind": "computed"
+    },
+    {
+     "label": "Small source matched circuit resistance, in ohms",
+     "value": 4,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus matched circuit resistance, in ohms",
+     "value": 0.1,
+     "kind": "computed"
+    },
+    {
+     "label": "History, year maximum efficiency was seen to differ from maximum power transfer",
+     "value": 1880,
+     "kind": "constant",
+     "source": 5
+    },
+    {
+     "label": "Bus at its matched load, charger current, in amps",
+     "value": 140,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus at its matched load, battery current, in amps",
+     "value": 120,
+     "kind": "computed"
+    },
+    {
+     "label": "Bus at its matched load, heat in its two 0.1 ohms, in watts",
+     "value": 3400,
+     "kind": "computed"
+    }
+   ]
+  },
+  "explain": {
+   "text": "With several sources, take them one at a time. Add up what each one causes, and you have any current or voltage.[^1] Power is the exception: add first, then work it out. A separate rule tells you which load takes the most power from a source with its own resistance. It is the load whose resistance equals that internal resistance.[^2]\n\nTake lesson 1's bus. Switch the battery off by putting a plain wire where its 25 V was. At zero volts it has no voltage across it, whatever the current, just like a wire. Keep its 0.1 Ω. The charger alone then drives 5.294 A through the 2.5 Ω load. Now do the reverse. The battery alone drives 4.902 A. Added, that is 10.196 A, which is lesson 1's 10.20 A. This works because every resistance here is fixed. Each Kirchhoff equation then adds up fixed multiples of the currents and the source voltages. So doubling a source doubles every current it drives. Two sources' currents simply stack. This adding is called [[superposition]]. A current source is switched off by opening it instead, as in lesson 4. Power does not stack this way. The charger alone gives the load 70.1 W. The battery alone gives it 60.1 W. Together that is 130.1 W. The load really takes 259.9 W. Power goes with current squared, and (a + b)² is a² + 2ab + b². The missing 129.8 W is the 2ab part.\n\nNow take lesson 4's industrial supply. It read 200 V open and 133 V on 10 Ω.[^4] It acts as 200 V behind 5.04 Ω. A load sets a point on its line. Terminal volts times current is the load's power. That is a rectangle under the point. Volts lost inside times the same current is the heat in the source. That is the strip above it. Near open, almost no current flows. Near short, almost no voltage is left. So the rectangle is biggest in between. Its area is I × (200 − 5.04 × I). That is a hill, zero at both ends. Its top is where the slope is zero. That is halfway, at 19.84 A and 100 V, so 1984 W. The load is then 100 ÷ 19.84 = 5.04 Ω, the source's own resistance. This is the [[matched load]]. The strip above it is the same size. So only half of what the source gives reaches the load.[^3]\n\nThe load and the source's resistance carry the same current. So the power splits between them as the volts do. Efficiency is then terminal volts over open-circuit volts, which is R ÷ (R + 5.04). On 10 Ω the load takes 1768 W at 66.5 %. On 50 Ω it takes 660 W at 90.8 %. Toward the open end you give up some power and cut the waste far more. Supplies and batteries are run there, with the load far above the internal resistance. For a whole network, the 50 % belongs to its equivalent only. The equivalent copies the terminals, not the heat inside. Both rules need fixed resistances. A lamp or a diode breaks them. On AC, reactance changes the matched load.\n\n**Add each source's currents and voltages, then work out power. A load takes the most power when its resistance equals the source's internal resistance.[^2]**"
+  },
+  "analogy": {
+   "text": "Think of a heater at the end of a long cable run. Seen from the heater, the supply and the cable act as one source behind the cable loop's resistance. If the heater's resistance equalled the cable loop's, the heater would get the most power the run could deliver. But the cable would heat just as much. Half the supply voltage would drop along it. Your voltage drop limits keep that drop to a few percent, far toward the open end.",
+   "breaks": "A real heater's resistance rises as it warms. So does the cable's. Neither stays fixed. On AC the cable has reactance too. Lesson 6 brings that in. The supply also has impedance of its own, so the source is more than the cable."
+  },
+  "practice": {
+   "text": "**Safety first:** never load a battery or supply to its matched point to see it. There it carries half its short-circuit current, often far past its rating. Work it out on paper.\n\n**Superposition, step by step**\n- Mark every current and polarity you will add. Give each one direction, as in lesson 1.\n- Keep one source. Replace every other voltage source with a plain wire and every other current source with a gap. Keep each source's own resistance. A voltage source at zero has no voltage across it, like a wire. A current source at zero passes no current, like a gap.\n- Solve the simpler circuit for the currents and voltages you need.\n- Repeat for each source in turn.\n- Add the results, with their signs.\n- Only now work out any power, from the added current or voltage.\n\n**Maximum power, step by step**\n- Find the Thevenin equivalent seen by the load, as in lesson 4.\n- With DC and resistors, the load takes most power when its resistance equals the equivalent's resistance. Reactance on AC changes this.\n- That load sees half the open-circuit voltage and carries half the short-circuit current.\n- The most power is the open-circuit voltage squared ÷ (4 × the resistance).\n\n**Rule of thumb:** superposition earns its keep when a network has several sources and you need one current. Mesh or nodal is quicker when you need them all.\n\n**Rule of thumb:** efficiency is R ÷ (R + r). Supplies run with the load well above the internal resistance, where the efficiency is high.\n\n**Worked example, superposition:** source A is 12 V behind 2 Ω. Source B is 6 V behind 2 Ω. Both feed a 2 Ω load. These are example values. With B a wire, its 2 Ω and the load make 1 Ω. A then drives 12 ÷ 3 = 4 A, and 2 A of it goes through the load. With A a wire, B drives 6 ÷ 3 = 2 A, and 1 A goes through the load. Both on, the load carries 3 A and takes 3² × 2 = 18 W. Adding the powers alone would give 8 W + 2 W = 10 W. That is wrong.\n\n**Worked example, maximum power:** lesson 4's 24 V battery bank reads 25.6 V open behind 12 mΩ. These are example values. At 50 A it loses 0.6 V, so its terminals read 25.0 V. The load takes 1250 W, and 30 W heats the bank. Efficiency is 25.0 ÷ 25.6 = 97.7 %. The matched load would be 12 mΩ. It would take 1067 A at 12.8 V, which is 13653 W. The same again would heat the bank. That is a figure for understanding, never a way to run.\n\n**Common mistakes**\n- Adding powers from each source. Add currents or voltages, then work out power.\n- Opening a voltage source to switch it off. At zero volts it acts as a plain wire.\n- Dropping a source's own resistance when you switch the source off.\n- Adding sizes and forgetting directions. A current the other way counts with a minus sign.\n- Using superposition on a lamp, a diode or anything whose resistance changes with current.\n- Thinking the matched load is the best way to run. It gives most power. But a simple source then wastes half of it inside."
+  },
+  "say": null,
+  "checks": [],
+  "confidence": "settled",
+  "contested": null,
+  "mode": "read",
+  "format": "steps",
+  "sources": [
+   {
+    "n": 1,
+    "title": "Superposition Theorem | DC Network Analysis | Electronics Textbook",
+    "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem/",
+    "quote": "The superposition theorem states that any linear circuit with more than one power source can be analyzed by summing the currents and voltages from each individual power source."
+   },
+   {
+    "n": 2,
+    "title": "Maximum Power Transfer Theorem | DC Network Analysis | Electronics Textbook",
+    "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/maximum-power-transfer-theorem/",
+    "quote": "the maximum amount of power will be dissipated by a load resistance when that load resistance is equal to the Thevenin / Norton resistance of the network supplying the power."
+   },
+   {
+    "n": 3,
+    "title": "6.6: Maximum Power Transfer Theorem",
+    "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.6%3A_Maximum_Power_Transfer_Theorem",
+    "quote": "Further, efficiency at maximum load power is only 50% (i.e., only half of all generated power goes to the load with the other half being wasted internally)."
+   },
+   {
+    "n": 4,
+    "title": "2.004 Dynamics and Control II",
+    "url": "https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf",
+    "quote": "Measurements on an industrial dc power supply showed it to have an open-circuit voltage of 200 v, but when 10 Ω resistor is connected, the voltage drops to 133v."
+   },
+   {
+    "n": 5,
+    "title": "Maximum power transfer theorem - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Maximum_power_transfer_theorem",
+    "quote": "In 1880 this assumption was shown to be false by either Edison or his colleague Francis Robbins Upton, who realized that maximum efficiency was not the same as maximum power transfer."
+   }
+  ]
+ },
+ "sourced": true,
+ "interactive": {
+  "html": "<!-- kind: quantity -->\n<style>\n  [hidden] { display: none !important; }\n  .pz { max-width: 54rem; }\n  .lead, .caption, .task, .why, .fb, .closing, .done { max-width: 36rem; }\n  .pz > * + *, #stepbox > * + * { margin-top: 14px; }\n  #prog { max-width: 36rem; }\n  #prog .k-stepper { gap: 0; }\n  #prog .k-stepper .k-label, #prog .k-stepper-nav { display: none; }\n  .pz .count { margin-top: 10px; }\n  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }\n  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }\n  .nw { white-space: nowrap; }\n  /* The picture, and its controls and numbers beside it (under it on a phone). */\n  .duo { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }\n  .scol { flex: 1 1 19rem; width: 100%; max-width: 27rem; min-width: 0; }\n  .side { flex: 1 1 15rem; min-width: 0; max-width: 24rem; }\n  .side > * + * { margin-top: 12px; }\n  .scene { display: block; width: 100%; }\n  .ctl > * + * { margin-top: 12px; }\n  .sw { display: flex; flex-wrap: wrap; gap: 10px 16px; }\n  .sw > div { flex: 1 1 9rem; min-width: 0; }\n  /* Six readouts wrap to three rows on a phone, so no word splits. */\n  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }\n  .tile { background: var(--k-sunk); border-radius: 10px; padding: 8px 10px; min-width: 0; }\n  .tile .k-label { display: block; }\n  .tile b { display: block; margin-top: 2px; font-size: 1.1rem; font-variant-numeric: tabular-nums; overflow-wrap: normal; word-break: normal; white-space: nowrap; }\n  .scene .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }\n  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .res, .scene .src { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }\n  .scene .jn { fill: var(--k-ink); }\n  .scene .plL { stroke: var(--k-ink); stroke-width: 2; }\n  .scene .plS { stroke: var(--k-ink); stroke-width: 4.5; }\n  .scene .ahd2 { fill: var(--k-ink); }\n  .scene .pm { font: 700 13px var(--k-font); fill: var(--k-ink); }\n  .scene .tl { font: 400 13px var(--k-font); fill: var(--k-ink); }\n  .scene .nm { font: 600 13px var(--k-font); fill: var(--k-ink); }\n  .scene .kl { font: 700 13px var(--k-font); fill: var(--k-accent); }\n  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }\n  .scene .rd { font: 700 13px var(--k-font); fill: var(--k-accent2); }\n  .scene .qq { font-weight: 800; fill: var(--k-accent2); }\n  .scene .ax { stroke: var(--k-muted); stroke-width: 1.5; fill: none; }\n  .scene .lnk { stroke: var(--k-ink); stroke-width: 2; fill: none; }\n  .scene .tickm { stroke: var(--k-ink); stroke-width: 2; }\n  .scene .endk { fill: var(--k-ink); }\n  .scene .dtc { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }\n  .scene .ring { fill: none; stroke: var(--k-accent2); stroke-width: 2; }\n  .scene .arw { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: butt; }\n  .scene .ahd { fill: var(--k-accent2); }\n  .scene .dash { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }\n  .scene .curve, .scene .hill { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; }\n  .scene .flat { stroke: var(--k-accent); stroke-width: 2; stroke-dasharray: 6 4; }\n  /* The load's power: shaded. What heats the source: hatched. */\n  .scene .rect1 { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }\n  .scene .strip { fill: url(#hatch); }\n  .scene .hbg { fill: var(--k-fill3); }\n  .scene .hln { stroke: var(--k-muted); stroke-width: 1.2; }\n  .scene .bc { fill: var(--k-cat1); fill-opacity: .3; }\n  .scene .bb { fill: var(--k-cat2); fill-opacity: .3; }\n  .scene .bo { fill: var(--k-accent2); fill-opacity: .2; }\n  .scene .sel { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; }\n  .scene .gapb { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }\n  .acts, .nav, .replay, .picks, .answers { max-width: 36rem; }\n  .row { display: flex; flex-wrap: wrap; gap: 10px; }\n  .row .k-btn { flex: 1 1 7rem; }\n  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }\n  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }\n  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }\n  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.02rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }\n  .picks .k-btn[aria-pressed=\"true\"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }\n  .picks .k-btn[aria-pressed=\"true\"]::before { content: \"\\2713\"; margin-right: .45em; font-weight: 800; }\n  .answers .k-answer { max-width: 20rem; }\n  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }\n  .fb.right { color: var(--k-good); }\n  .why, .done, .closing { line-height: 1.6; }\n  .closing { font-weight: 600; }\n  .done strong { color: var(--k-accent2); }\n  .done .row { margin-top: 14px; }\n  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }\n  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }\n  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }\n  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }\n</style>\n\n<p class=\"lead\">The circuits and values are examples, except the DC supply's two readings.</p>\n\n<div class=\"pz\" id=\"pz\">\n  <div id=\"prog\"></div>\n  <div id=\"stepbox\">\n    <p class=\"k-label count\" id=\"count\"></p>\n    <p class=\"task\" id=\"task\"></p>\n    <div class=\"duo\">\n      <div class=\"scol\">\n        <svg class=\"scene\" id=\"scene\" viewBox=\"0 0 340 374\" width=\"100%\" role=\"img\" aria-label=\"\">\n          <defs>\n            <pattern id=\"hatch\" patternUnits=\"userSpaceOnUse\" width=\"7\" height=\"7\" patternTransform=\"rotate(45)\">\n              <rect class=\"hbg\" x=\"0\" y=\"0\" width=\"7\" height=\"7\"></rect>\n              <line class=\"hln\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\"></line>\n            </pattern>\n          </defs>\n          <g id=\"art\"></g>\n          <circle id=\"hdl\" cx=\"50\" cy=\"48\" r=\"14\" fill=\"transparent\" display=\"none\"></circle>\n        </svg>\n      </div>\n      <div class=\"side\" id=\"side\">\n        <div class=\"ctl\" id=\"ctl\"><div id=\"c-pos\"></div><div class=\"sw\" id=\"c-sw\"><div id=\"c-chg\"></div><div id=\"c-bat\"></div></div></div>\n        <div class=\"tiles\" id=\"tiles\"></div>\n      </div>\n    </div>\n    <div class=\"replay\" id=\"replay\"></div>\n    <div class=\"row picks\" id=\"picks\"></div>\n    <div class=\"answers\" id=\"answers\"></div>\n    <div class=\"row acts\" id=\"acts\"></div>\n    <p class=\"fb\" id=\"fb\" aria-live=\"polite\"></p>\n    <div class=\"note why\" id=\"why\" hidden></div>\n    <p class=\"closing\" id=\"closing\" hidden></p>\n  </div>\n  <div class=\"panel done\" id=\"done\" hidden>\n    <p><strong id=\"finish\"></strong></p>\n    <div class=\"row\" id=\"again\"></div>\n  </div>\n  <div class=\"row nav\" id=\"nav\"></div>\n</div>\n\n<p class=\"caption\">Every bar, rectangle and readout is worked from fixed sources and fixed resistances, one setting at a time.</p>\n\n<script>\n  // ---------- helpers ----------\n  const el = (id) => document.getElementById(id);\n  const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)) : tol);\n  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);\n  const testing = () => document.documentElement.classList.contains('k-testing');\n  const FADE = 0.35;\n  // The lesson's own sources, each restated by a check.\n  const SRC1 = 'https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem/';\n  const SRC2 = 'https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/maximum-power-transfer-theorem/';\n  const SRC3 = 'https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.6%3A_Maximum_Power_Transfer_Theorem';\n  const SRC4 = 'https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf';\n  const SRC5 = 'https://en.wikipedia.org/wiki/Maximum_power_transfer_theorem';\n  const MINUS = '−', NB = '\\u00a0';\n  // A number to dp places, a true minus sign, never \"−0.00\".\n  const fx = (v, dp) => { const p = Math.pow(10, dp), r = Math.round(v * p) / p; return (Math.abs(r) < 0.5 / p ? 0 : r).toFixed(dp).replace('-', MINUS); };\n  const f0 = (v) => fx(v, 0), f1 = (v) => fx(v, 1), f2 = (v) => fx(v, 2), f3 = (v) => fx(v, 3);\n  // As the lesson writes it: at most two places, no trailing zeros.\n  const nm = (v) => fx(v, 2).replace(/\\.?0+$/, '');\n\n  // ---------- the rules (pure) ----------\n  // Lesson 4's industrial DC supply: 200 V behind 5.04 Ω. The dot's place runs 0 (open) to 1000 (short).\n  const E = 200, RS = 5.04, ISC = E / RS;\n  const posI = (p) => ISC * p / 1000;\n  function sup(p) {\n    const I = posI(p), V = E - RS * I;\n    return { I, V, R: p <= 0 ? Infinity : p >= 1000 ? 0 : V / I, P: V * I, L: RS * I * I, G: E * I, eff: 100 * V / E };\n  }\n  const posOfR = (R) => +(1000 * RS / (R + RS)).toPrecision(12);\n  const P50 = posOfR(50), P10 = posOfR(10), PM = posOfR(RS);\n  const TICKS = [{ p: P50, name: '50' + NB + 'Ω' }, { p: P10, name: '10' + NB + 'Ω' }, { p: PM, name: nm(RS) + NB + 'Ω' }];\n  const rName = (R) => (R === Infinity ? 'open' : R < 1e-9 ? 'short' : (R >= 100 ? f0(R) : nm(R)) + NB + 'Ω');\n  const pw = (v) => (Math.abs(v) >= 99.95 ? f0(v) : f1(v)) + NB + 'W';\n  // Lesson 1's bus: the charger 27 V and the battery 25 V, each behind 0.1 Ω, and a 2.5 Ω load.\n  // A source switched off is a plain wire; its 0.1 Ω stays. In equals out at the bus.\n  const VC = 27, VB = 25, RI = 0.1, RL = 2.5;\n  function bus(c, b) {\n    const g = 1 / RI, V = (g * VC * (c ? 1 : 0) + g * VB * (b ? 1 : 0)) / (g + g + 1 / RL), I = V / RL;\n    return { V, I, P: I * I * RL };\n  }\n  const B1 = bus(true, false), B2 = bus(false, true), B12 = bus(true, true), GAP = B12.P - B1.P - B2.P;\n  // The puzzles.\n  const HILL = (x) => 40 * x - x * x;\n  const SH = { R: 4, a: 3, b: 2 }, OP = { R: 4, a: 3, b: -1 };\n  const SRC24 = { V: 24, r: 2, title: 'The source' }, SRCBUS = { V: 26, r: 0.05, title: 'Lesson 1\\'s bus, seen from the load' };\n  const best = (s) => ({ R: s.r, I: s.V / (2 * s.r), Vl: s.V / 2, P: s.V * s.V / (4 * s.r) });\n  // Two sources on one node, each behind 2 Ω, and a 2 Ω load: the node by in equals out.\n  const TW = { A: 12, B: 6, R: 2 };\n  const twoNode = (a, b) => (TW.A * a / TW.R + TW.B * b / TW.R) / (3 / TW.R);\n  const TW_LOAD = twoNode(1, 0) / TW.R, TW_FROM_A = (TW.A - twoNode(1, 0)) / TW.R;\n\n  // ---------- the power card's geometry ----------\n  const GX0 = 50, GX1 = 320, GYT = 40, GYB = 210, HYT = 276, HYB = 336;\n  const X = (a) => GX0 + a / 42 * (GX1 - GX0), Y = (v) => GYB - v / 210 * (GYB - GYT), HY = (w) => HYB - w / 2000 * (HYB - HYT);\n  const LX0 = X(0), LY0 = Y(E), LX1 = X(ISC), LY1 = Y(0), LL = Math.hypot(LX1 - LX0, LY1 - LY0);\n  const NX = (LY1 - LY0) / LL, NY = -(LX1 - LX0) / LL;   // across the line, toward its upper right\n  const tickLab = (t) => { const q = sup(t.p); return { x: X(q.I) + 9, y: Y(q.V) - 7 }; };\n  // Text widths in drawing units (13 px labels), a little generous.\n  const twid = (s, px) => { let w = 0; for (const ch of String(s)) w += /[ .,:]/.test(ch) ? 0.3 : /[−×÷+=()]/.test(ch) ? 0.62 : /[mMWµΩ]/.test(ch) ? 0.82 : 0.6; return w * (px || 13); };\n  const ovl = (a, b, pad) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > -pad && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > -pad;\n  const tbox = (x, y, s, anchor) => { const w = twid(s), x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x; return { x0, x1: x0 + w, y0: y - 11, y1: y + 3 }; };\n\n  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------\n  // open: the controls on arrival; ctl: the controls shown; seq: the dot's moves in a demonstration\n  // [start, end, from, to]; rseq: its moves after a right answer; tl: when each part arrives;\n  // after: when each part arrives once answered; reach0: how much of the hill is traced on arrival.\n  const STEPS = [\n    { kind: 'typed', name: 'The top of a hill', pic: 'recall', still: false, after: { flat: 0.2 }, rdur: 0.8,\n      ans: 'top', unit: '', decimals: 1, answer: 0, want: '0',\n      slips: [{ value: 20, hint: '20 is where the top sits. The question asks for the slope there.' },\n        { value: 400, hint: '400 is how high the top is. The slope is how steeply the curve climbs there.' }],\n      task: 'The curve y = 40x − x² rises to a top and falls again. What is its slope at the top?',\n      hint: 'At the very top the curve is neither climbing nor falling.',\n      why: 'Zero. The slope is 40 − 2x, which is zero at x = 20. At a top the curve has stopped rising and not yet started to fall. The curve itself is zero at both x = 0 and x = 40, so its top sits halfway.' },\n    { show: true, name: 'One source at a time', pic: 'bus', ctl: ['chg', 'bat'], open: { chg: true, bat: false }, still: { chg: true, bat: false },\n      hidePow: 'always', tl: { flow: 0.5, short: 0.5, b0: 1.1, b1: 1.7, b2: 2.3 }, dur: 3.0,\n      text: \"*Superposition* takes the sources one at a time and adds what each causes.[^1] Switch a source off by putting a plain wire in its place. A source at zero volts has no voltage across it, whatever current flows, just like a wire. Keep its own 0.1 Ω. The charger alone drives 5.294 A through the load. The battery alone drives 4.902 A. Together that is 10.196 A, lesson 1's 10.20 A. Every resistance is fixed, so each current is a fixed share of each source's volts. Two sources' shares simply add.\" },\n    { kind: 'pick', name: 'Add the powers?', pic: 'bus', open: { chg: true, bat: true }, hidePow: true, still: false,\n      after: { p0: 0.2, p1: 0.6, p2: 1.0, gap: 1.4 }, rdur: 2.0,\n      task: 'The charger alone gives the load 70.1 W. The battery alone gives it 60.1 W. With both on, what does the load take?',\n      opts: ['Exactly 130.1 W, the sum', 'More than 130.1 W', 'Less than 130.1 W'], want: 'More than 130.1 W',\n      hint: 'Add the currents first, then work out the power.',\n      hints: { 'Exactly 130.1 W, the sum': 'The currents add to 10.196 A. Work out 10.196² × 2.5.', 'Less than 130.1 W': 'Both currents flow the same way through the load, so they add rather than cancel.' },\n      why: '10.196² × 2.5 = 259.9 W. That is about twice the sum.' },\n    { show: true, name: 'Powers do not stack', pic: 'bus', ctl: ['chg', 'bat'], open: { chg: true, bat: true }, still: { chg: true, bat: true },\n      tl: { p0: 0.5, p1: 1.1, p2: 1.7, gap: 2.5 }, dur: 3.2,\n      text: 'Powers do not stack. The two alone give 130.1 W. The load really takes 259.9 W. Power goes with current squared, P = I² × R. Squaring a sum does not just add the squares. (a + b)² = a² + 2ab + b². The missing 129.8 W is the 2ab part, 2 × 5.294 × 4.902 × 2.5. So add the currents or voltages first. Then work out the power.' },\n    { kind: 'typed', name: 'Two currents, one load', pic: 'share', pair: SH, still: false, after: { both: 0.2, pw: 0.6 }, rdur: 1.2,\n      ans: 'shr', unit: 'W', decimals: 0, answer: 100, want: '100 W',\n      slips: [{ value: 52, hint: 'Powers do not add. Add the currents first, then square.' }, { value: 25, hint: '25 is 5². Multiply it by the load\\'s 4 Ω.' }],\n      task: 'Two sources share a 4 Ω load. The first alone drives 3 A through it. The second alone drives 2 A, the same way. What power does the load take with both on?',\n      hint: 'Find the current with both on. Then use P = I² × R.',\n      why: 'The currents add: 3 + 2 = 5 A. Then P = 5² × 4 = 100 W. Adding the powers gives only 36 + 16 = 52 W. That is far short.' },\n    { show: true, name: 'The power rectangle', pic: 'power', ctl: ['pos'], open: { pos: P10 }, still: { pos: P10 }, reach0: 0,\n      seq: [[1.6, 2.9, 0, P10]], tl: { line: 0.5, ticks: 1.0, dot: 1.4 }, dur: 3.4,\n      text: \"Back to lesson 4's supply, 200 V behind 5.04 Ω. A load puts a dot on its line. The rectangle under the dot is terminal volts times amps. That is the load's power. The strip above it reaches 200 V. It is the volts lost inside times the same amps. That is the power heating the source. Together they make 200 × I, everything the source gives. On 10 Ω the load takes 1768 W, and 891 W is lost inside.\" },\n    { kind: 'pick', name: 'Where is it biggest?', pic: 'power', open: { pos: 0 }, reach0: 0, still: false,\n      rseq: [[0.1, 1.3, 0, 1000], [1.4, 2.3, 1000, PM]], rdur: 2.4,\n      task: \"Picture the dot sliding from open circuit toward short circuit. Where is the load's rectangle biggest?\",\n      opts: ['Near open circuit', 'Halfway along the line', 'Near short circuit'], want: 'Halfway along the line',\n      hint: 'Area is height times width.',\n      hints: { 'Near open circuit': 'Near open the voltage is high, but almost no current flows.', 'Near short circuit': 'Near short the current is big, but almost no voltage is left.' },\n      why: 'Area is height times width. At each end one of them is zero. The biggest rectangle under a straight line sits at its middle.' },\n    { show: true, name: 'The matched load', pic: 'power', ctl: ['pos'], open: { pos: PM }, still: { pos: PM },\n      seq: [[0.5, 1.9, 0, 1000], [2.1, 3.1, 1000, PM]], tl: { top: 3.2 }, dur: 3.8,\n      text: \"The rectangle peaks halfway, at 19.84 A and 100 V. Its area is I × (200 − 5.04 × I), a hill that is zero at both ends. Halfway along any source's line, the load and the internal resistance each have half the volts. They carry the same current, so their resistances are equal. The strip above is then just as big as the rectangle. This is *maximum power transfer*: a load takes the most power when its resistance equals the source's internal resistance.[^2] Only half of what the source gives reaches the load.[^3]\" },\n    { kind: 'typed', name: 'Most power from 24 V', pic: 'src', src: SRC24, still: false, after: { load: 0.2, flow: 0.6, pw: 1.0 }, rdur: 1.6,\n      ans: 'mp24', unit: 'W', decimals: 0, answer: 72, want: '72 W',\n      slips: [{ value: 288, hint: 'That puts all 24 V across 2 Ω. At the best load, the load sees half: 12 V.' }, { value: 144, hint: '144 W is what the source gives at 6 A. Half of it is lost inside.' }],\n      task: 'A source is 24 V behind 2 Ω. What is the most power it can give a load?',\n      hint: 'Use the load that matches the source\\'s own resistance.',\n      why: 'The best load is 2 Ω. The current is 24 ÷ 4 = 6 A. The load sees 12 V. 12 × 6 = 72 W. Another 72 W heats the source\\'s own 2 Ω.' },\n    { show: true, name: 'Power or efficiency', pic: 'power', ctl: ['pos'], open: { pos: P50 }, still: { pos: P50 },\n      seq: [[0.5, 1.4, PM, P10], [1.9, 2.8, P10, P50]], dur: 3.2,\n      text: \"Efficiency is the share of what the source gives that reaches the load. The load and the source's resistance carry the same current, so power splits as the volts do. That share is terminal volts over open-circuit volts, R ÷ (R + 5.04). Matched, it is 50 %. On 10 Ω the load takes 1768 W at 66.5 %. On 50 Ω it takes 660 W at 90.8 %. Toward the open end you give up some power and cut the waste far more. Supplies and batteries are run there.\" },\n    { kind: 'pick', name: 'Least waste', pic: 'power', open: { pos: PM }, still: false, rseq: [[0.2, 1.6, PM, P50]], rdur: 1.8,\n      task: 'You want a supply to waste as little as it can inside itself. Which load should it run on?',\n      opts: ['Smaller than its internal resistance', 'Equal to its internal resistance', 'Much larger than its internal resistance'], want: 'Much larger than its internal resistance',\n      hint: 'Watch the strip above the rectangle as the load grows.',\n      hints: { 'Equal to its internal resistance': 'That gives the load the most power. But half of what the supply gives heats the supply itself.', 'Smaller than its internal resistance': \"Past halfway, the load's power falls. The loss inside keeps growing.\" },\n      why: \"Efficiency is R ÷ (R + r). It climbs toward 100 % as the load grows past the internal resistance. Most power and least waste are different aims. A radio transmitter is matched to its aerial, because there the most power is the aim. Supplies and batteries aim for least waste. History: until 1880 many took the two aims to be one. Then Edison or his colleague Francis Upton saw that maximum efficiency is not the same as maximum power transfer.[^5]\" },\n    { kind: 'typed', name: 'B switched off', pic: 'two', still: false, after: { wire: 0.2, flow: 0.8 }, rdur: 1.4,\n      ans: 'two', unit: 'A', decimals: 1, answer: 2, want: '2 A',\n      slips: [{ value: 3, hint: '3 A is the current with both on, or with B left as a gap. Switched off, B becomes a plain wire, so its 2 Ω sits across the load.' }, { value: 4, hint: \"4 A leaves source A. It splits between the load and B's 2 Ω.\" }],\n      task: 'With source B switched off, what current flows through the load?',\n      read: 'Source A, 12 V behind 2 Ω, and source B, 6 V behind 2 Ω, both feed a 2 Ω load from one node. With source B switched off, what current flows through the load?',\n      hint: 'B at zero volts acts as a plain wire. Find the current from A, then how it splits.',\n      why: 'With B a wire, its 2 Ω and the load sit in parallel. That makes 1 Ω. A drives 12 ÷ (2 + 1) = 4 A. It splits equally, so 2 A goes through the load. B alone gives 1 A the same way. So both on give 3 A.' },\n    { kind: 'typed', name: 'The bus at its best', pic: 'src', src: SRCBUS, still: false, after: { load: 0.2, flow: 0.6, pw: 1.0 }, rdur: 1.6,\n      ans: 'bus', unit: 'W', decimals: 0, answer: 3380, want: '3380 W',\n      slips: [{ value: 13520, hint: 'That puts all 26 V across 0.05 Ω. At the best load, the load sees 13 V.' }, { value: 6760, hint: '6760 W is what the equivalent gives at 260 A. Only half of it reaches the load.' }],\n      task: \"Lesson 1's bus acts at its load terminals as 26 V behind 0.05 Ω. What is the most power any load there could take?\",\n      hint: 'The best load matches the 0.05 Ω. Find the current, then the load\\'s volts.',\n      why: 'The best load is 0.05 Ω. It takes 26 ÷ 0.1 = 260 A at 13 V. So 13 × 260 = 3380 W. The bus would never run there. Its 2.5 Ω load takes 259.9 W, far toward the open end. The 3380 W heating the 0.05 Ω belongs to the equivalent only. It copies the terminals, not the heat inside. The real bus would pass 140 A and 120 A through its two 0.1 Ω, heating them by 3400 W.' },\n    { kind: 'typed', name: 'Opposite ways', pic: 'share', pair: OP, still: false, closing: true, after: { both: 0.2, pw: 0.6 }, rdur: 1.2,\n      ans: 'opp', unit: 'W', decimals: 0, answer: 16, want: '16 W',\n      slips: [{ value: 40, hint: 'Powers do not add. Add the currents first, with their directions.' }, { value: 64, hint: 'The second pushes the other way, so its 1 A counts as −1 A.' }],\n      task: 'Two sources share a 4 Ω load. The first alone drives 3 A down through it. The second alone drives 1 A up through it. What power does the load take with both on?',\n      hint: 'Add the two currents with their directions, then use P = I² × R.',\n      why: \"Down is the first source's direction. So the currents add to 3 − 1 = 2 A. Then P = 2² × 4 = 16 W. A minus sign means what it meant in lesson 1. The current flows the other way.\" },\n  ];\n  const CLOSING = 'Next come AC networks. The same methods work there, with complex impedances.';\n  const FINISH = 'Add each source\\'s currents and voltages, then work out power. A load takes the most power when its resistance equals the source\\'s internal resistance. Half of what the source gives is then lost inside, so supplies run with the load far above it.';\n  const PICK = 'Tap one of the answers.';\n\n  // ---------- each step's state ----------\n  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });\n  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');\n  let S = STEPS.map(blank);\n  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, mode = 'open';\n  let REC = null, latest = 0, earliest = Infinity, FORCE = false, OVR = null, REACH = 0;\n  const has = (d, k) => !!d.ctl && d.ctl.indexOf(k) >= 0;\n\n  // ---------- controls ----------\n  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });\n  const at = () => stepper.get();\n  const CTL = {\n    pos: K.control({ id: 'pos', label: 'Load', min: 0, max: 1000, step: 1, value: PM, fmt: (v) => rName(sup(v).R), snap: [P50, P10, PM], into: '#c-pos' }),\n    chg: K.toggle({ id: 'chg', label: 'Charger on', value: true, into: '#c-chg' }),\n    bat: K.toggle({ id: 'bat', label: 'Battery on', value: true, into: '#c-bat' }),\n  };\n  const sig = () => ['pos', 'chg', 'bat'].map((k) => String(CTL[k].get())).join('|');\n  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;\n    st.pick = d.opts[k]; st.res = null;\n  } }));\n  function startRun(i) { if (at() !== i) return; mode = 'run'; play(STEPS[i].rdur); }\n  const ANS = {};\n  STEPS.forEach((d, i) => {\n    if (d.kind !== 'typed') return;\n    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));\n    const a = K.answer({ id: 'a-' + d.ans, unit: d.unit, answer: d.answer, decimals: d.decimals, slips: d.slips, into: '#ans-' + d.ans,\n      onCheck: (r) => {\n        const st = S[i];\n        if (solved(st)) return;\n        if (r.state === 'right') { st.res = 'right'; startRun(i); }\n        else if (r.state === 'wrong') {\n          st.tries += 1; st.hint = r.hint || d.hint;\n          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';\n        } else { st.res = null; st.hint = ''; }\n        K.refresh();\n      } });\n    ANS[d.ans] = a;\n  });\n  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {\n    const i = at(), d = STEPS[i], st = S[i];\n    if (finished || d.show || solved(st)) return;\n    if (d.kind === 'typed') { ANS[d.ans].check(); return; }\n    if (st.pick == null) { st.res = 'empty'; return; }\n    st.res = st.pick === d.want ? 'right' : 'wrong';\n    if (st.res !== 'right') { st.tries += 1; return; }\n    startRun(i);\n  } });\n  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {\n    const d = STEPS[at()], st = S[at()];\n    if (d.show || finished || (!solved(st) && st.tries === 0)) return;\n    st.why = !st.why;\n  } });\n  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {\n    const i = at(), d = STEPS[i];\n    if (!d.show || finished) return;\n    applyOpen(i);\n    mode = 'open'; play(d.dur);\n  } });\n  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {\n    if (finished) { finished = false; return; }\n    stepper.set(Math.max(0, at() - 1), true);\n  } });\n  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {\n    const i = at();\n    if (finished || (!STEPS[i].show && !solved(S[i]))) return;\n    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }\n    finished = true; waiting = false; anim.pause(); T = Infinity;\n    if (typeof K.complete === 'function') K.complete();\n  } });\n  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {\n    S = STEPS.map(blank); finished = false; lastStep = -1;\n    Object.keys(ANS).forEach((k) => ANS[k].reset());\n    stepper.set(0, true);\n  } });\n  // What a screen opens with: its controls where it says, none of the hill traced yet.\n  function applyOpen(i) {\n    const d = STEPS[i], o = d.open || {};\n    Object.keys(o).forEach((k) => { if (CTL[k]) CTL[k].set(o[k], true); });\n    REACH = 0;\n    lastSig = sig();\n  }\n  // The state a step's picture shows: its own controls where Dan has them, the rest as it opens.\n  function stateOf(d) {\n    const o = d.open || {};\n    const g = (k) => (OVR && OVR[k] !== undefined ? OVR[k] : !FORCE && has(d, k) ? CTL[k].get() : o[k]);\n    const p = g('pos'), c = g('chg'), b = g('bat');\n    return { pos: p == null ? PM : +p, chg: c == null ? true : !!c, bat: b == null ? true : !!b };\n  }\n  // The dot's place now: a demonstration's moves, the moves after a right answer, or the state.\n  function seqAt(seq, fn) { let p = seq[0][2]; seq.forEach((q) => { const a = fn(q[0], q[1] - q[0]); if (a > 0) p = a >= 1 ? q[3] : q[2] + (q[3] - q[2]) * a; }); return p; }\n  function posShown(d, st) {\n    if (d.seq && mode === 'open') return seqAt(d.seq, demo);\n    if (d.rseq && solved(st)) return mode === 'run' ? seqAt(d.rseq, after) : d.rseq[d.rseq.length - 1][3];\n    return stateOf(d).pos;\n  }\n  // How much of the hill is traced: as far as the dot has been on this screen, all of it once known.\n  function reachOf(d, st, pos) {\n    let base = d.reach0 == null ? 1000 : d.reach0;\n    if (solved(st) && !(mode === 'run' && T !== Infinity)) base = 1000;\n    if (FORCE) return Math.max(base, pos);\n    REACH = Math.max(REACH, base, pos);\n    return REACH;\n  }\n\n  // One animation plays each demonstration and the motion after an answer; with reduced motion\n  // (and while the self-test looks) everything opens finished.\n  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {\n    if (finished) return false;\n    T += dt;\n    paint();\n    return T < motionEnd;\n  } });\n  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && !waiting && T !== Infinity) { T = Infinity; paint(); } });\n  // A screen's demonstration waits until its picture is in view, so on a phone Dan sees it after\n  // reading the words above it. Play again starts at once.\n  let waiting = false, seen = true;\n  function play(dur, wait) {\n    waiting = false;\n    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }\n    motionEnd = dur; T = 0;\n    if (wait && !seen) { anim.pause(); waiting = true; return; }\n    anim.play();\n  }\n  function enter(id) {\n    if (REDUCE) return;\n    const box = el(id);\n    box.classList.remove('enter');\n    void box.offsetWidth;\n    box.classList.add('enter');\n  }\n\n  // ---------- drawing ----------\n  const svg = el('scene'), art = el('art'), hdl = el('hdl');\n  if (typeof IntersectionObserver === 'function') {\n    seen = false;\n    new IntersectionObserver((es) => {\n      const e = es[es.length - 1];\n      seen = e.isIntersecting && e.intersectionRatio >= 0.5;\n      if (seen && waiting && !finished) { waiting = false; anim.play(); }\n    }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(svg);\n  }\n  let into = null;\n  const add = (n) => (into || art).appendChild(n);\n  function arr(t0, d) { if (t0 + d > latest) latest = t0 + d; if (t0 < earliest) earliest = t0; return K.arrive(T, t0, d); }\n  const demo = (t, d) => (mode === 'open' ? arr(t, d) : 1);      // a demonstration's timetable\n  const after = (t, d) => (mode === 'run' ? arr(t, d) : 1);      // the motion after a right answer\n  function part(a, rise, draw) { if (a <= 0.001) return; const g = add(K.svg('g')); K.fade(g, a, rise); const keep = into; into = g; draw(); into = keep; }\n  const r1 = (v) => Math.round(v * 10) / 10;\n  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));\n  const rc = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));\n  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));\n  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));\n  const W = (pts, cls) => pth('M' + pts.map((q) => r1(q[0]) + ' ' + r1(q[1])).join(' L'), cls || 'wire');\n  // A text whose \"?\" stands out.\n  function tx(x, y, s, cls, anchor) {\n    const t = add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }));\n    String(s).split('?').forEach((p, k) => { if (k) t.appendChild(K.svg('tspan', { class: 'qq' }, '?')); if (p) t.appendChild(document.createTextNode(p)); });\n    return t;\n  }\n  // A current arrow from t0 to t1: a navy shaft and a head at t1.\n  function arrowSeg(t0, t1) {\n    const dx = t1.x - t0.x, dy = t1.y - t0.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;\n    const hb = { x: t1.x - ux * 9, y: t1.y - uy * 9 };\n    ln(t0.x, t0.y, hb.x + ux * 2, hb.y + uy * 2, 'arw');\n    pth('M' + r1(t1.x) + ' ' + r1(t1.y) + ' L' + r1(hb.x - uy * 5.5) + ' ' + r1(hb.y + ux * 5.5) + ' L' + r1(hb.x + uy * 5.5) + ' ' + r1(hb.y - ux * 5.5) + ' Z', 'ahd');\n  }\n  // Circuit symbols on a vertical branch: each part centred at c, wires between them.\n  function sym(p, x) {\n    const c = p.c;\n    if (p.t === 'res') rc(x - 5, c - 12, 10, 24, 'res', 1.5);\n    else if (p.t === 'src') { circ(x, c, 12, 'src'); tx(x, c - 1.5, '+', 'pm'); tx(x, c + 9.5, MINUS, 'pm'); }\n    else if (p.t === 'cell') { ln(x - 13, c - 4, x + 13, c - 4, 'plL'); ln(x - 6, c + 4, x + 6, c + 4, 'plS'); }\n  }\n  const HALF = { res: 12, src: 12, cell: 4 };\n  function branch(x, yT, yB, parts) {\n    let y = yT;\n    parts.forEach((p) => { W([[x, y], [x, p.c - HALF[p.t]]]); sym(p, x); y = p.c + HALF[p.t]; });\n    W([[x, y], [x, yB]]);\n  }\n\n  // The recall: the curve y = 40x − x², its top, and once answered the flat line touching it.\n  function drawRecall(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0);\n    const RX = (x) => 50 + x * 6.5, RY = (y) => 200 - y * 0.38;\n    ln(50, 200, 50, 26, 'ax'); ln(50, 200, 326, 200, 'ax');\n    [200, 400].forEach((t) => { ln(46, RY(t), 50, RY(t), 'ax'); tx(43, RY(t) + 4.5, String(t), 'tk', 'end'); });\n    tx(43, 204.5, '0', 'tk', 'end');\n    [20, 40].forEach((t) => { ln(RX(t), 200, RX(t), 204, 'ax'); tx(RX(t), 218, String(t), 'tk'); });\n    tx(334, 218, 'x', 'kl', 'end'); tx(56, 30, 'y', 'kl', 'start');\n    const pts = [];\n    for (let k = 0; k <= 80; k++) { const x = k / 2; pts.push([RX(x), RY(HILL(x))]); }\n    pth('M' + pts.map((q) => r1(q[0]) + ' ' + r1(q[1])).join(' L'), 'curve');\n    tx(334, 40, 'y = 40x ' + MINUS + ' x²', 'tl', 'end');\n    if (!sv) tx(168, 30, 'slope here: ?', 'tl', 'end');\n    else part(late('flat'), 0, () => { ln(RX(11), RY(400), RX(29), RY(400), 'flat'); tx(168, 30, 'slope here: 0', 'tl', 'end'); });\n    circ(RX(20), RY(400), 5, 'dtc');\n    REC.said = 'The curve y = 40x minus x squared, rising from zero at x = 0 to its top at x = 20 and falling to zero at x = 40.' + (sv ? ' A flat line touches the top: the slope there is 0.' : '');\n    return { y0: 10, y1: 226 };\n  }\n\n  // A source branch on the bus: its 0.1 Ω, then the source, or a plain wire in its place when off.\n  function srcBranch(x, on, kind, volts, sd, aS, yT, yB) {\n    const an = sd > 0 ? 'start' : 'end', lx = x + sd * 12;\n    branch(x, yT, yB, on ? [{ t: 'res', c: 64 }, { t: kind, c: 116 }] : [{ t: 'res', c: 64 }]);\n    tx(lx, 68.5, nm(RI) + NB + 'Ω', 'tl', an);\n    if (on) tx(x + sd * 18, 120.5, nm(volts) + NB + 'V', 'tl', an);\n    else part(aS, 0, () => { tx(lx, 110, 'short in', 'kl', an); tx(lx, 126, 'its place', 'kl', an); });\n  }\n  // One bar chart: each source alone, stacked, beside both on; the present setting outlined.\n  const BX0 = 96, BW = 228;\n  function chart(y0, title, v, fm, keys, aFn, which, hid, gap) {\n    tx(8, y0, title, 'kl', 'start');\n    const ya = y0 + 6, yb = gap == null ? y0 + 38 : y0 + 54, h = 24, k = BW / v[2];\n    tx(8, ya + 16.5, 'Each alone', 'tl', 'start'); tx(8, yb + 16.5, 'Both on', 'tl', 'start');\n    if (hid) { tx(BX0 + 6, ya + 16.5, '?', 'rd', 'start'); tx(BX0 + 6, yb + 16.5, '?', 'rd', 'start'); return; }\n    [[BX0, ya, v[0] * k, 'bc', 'c'], [BX0 + v[0] * k, ya, v[1] * k, 'bb', 'b'], [BX0, yb, v[2] * k, 'bo', 'both']].forEach((g, n) => {\n      const a = aFn(keys[n]);\n      part(a, 0, () => {\n        rc(g[0], g[1], g[2] * a, h, g[3]);\n        part(Math.min(1, Math.max(0, (a - 0.7) / 0.3)), 0, () => tx(g[0] + g[2] / 2, g[1] + 16.5, fm(v[n]), 'tl'));   // the label waits for its bar\n        if (which === g[4]) rc(g[0], g[1], g[2] * a, h, 'sel', 2);\n      });\n    });\n    if (gap != null) part(aFn('gap'), 0, () => {\n      const x0 = BX0 + (v[0] + v[1]) * k;\n      rc(x0, ya, BX0 + v[2] * k - x0, h, 'gapb', 2);\n      tx(BX0 + BW, ya + h + 16, f1(gap) + NB + 'W, the 2ab part', 'tl', 'end');\n    });\n  }\n  // The bus card: the charger, the load and the battery, each source on or replaced by a wire;\n  // under it, load current and load power for each source alone and for both on.\n  function drawBus(i, d, st) {\n    const sv = solved(st), tl = d.tl || {};\n    const aOf = (k) => (tl[k] != null ? demo(tl[k], 0.6) : 1);\n    const late = (k) => (sv && d.after && d.after[k] != null ? after(d.after[k], 0.6) : 1);\n    const s = stateOf(d), o = bus(s.chg, s.bat), yT = 36, yB = 148, xa = 50, xl = 170, xb = 290;\n    const powHid = d.hidePow === 'always' || (!!d.hidePow && !sv);\n    W([[xa, yT], [xb, yT]]); W([[xa, yB], [xb, yB]]);\n    circ(xl, yT, 3, 'jn'); circ(xl, yB, 3, 'jn');\n    tx(104, 28, 'Bus', 'tl', 'start');\n    srcBranch(xa, s.chg, 'src', VC, 1, aOf('short'), yT, yB);\n    srcBranch(xb, s.bat, 'cell', VB, -1, aOf('short'), yT, yB);\n    branch(xl, yT, yB, [{ t: 'res', c: 92 }]);\n    tx(xl + 12, 96.5, nm(RL) + NB + 'Ω', 'tl', 'start');\n    if (o.I > 1e-9) part(aOf('flow'), 0, () => arrowSeg({ x: 152, y: 74 }, { x: 152, y: 84 + 30 * o.I / B12.I }));\n    tx(xa, 166, 'Charger', 'nm'); tx(xl, 166, 'Load', 'nm'); tx(xb, 166, 'Battery', 'nm');\n    tx(xa, 182, s.chg ? 'on' : 'off', 'tl'); tx(xb, 182, s.bat ? 'on' : 'off', 'tl');\n    rc(8, 194, 12, 12, 'bc', 2); tx(25, 204.5, 'Charger alone', 'tl', 'start');\n    rc(132, 194, 12, 12, 'bb', 2); tx(149, 204.5, 'Battery alone', 'tl', 'start');\n    const which = s.chg && s.bat ? 'both' : s.chg ? 'c' : s.bat ? 'b' : null;\n    chart(228, 'Load current', [B1.I, B2.I, B12.I], (v) => f3(v) + NB + 'A', ['b0', 'b1', 'b2'], aOf, which, false, null);\n    chart(316, 'Load power', [B1.P, B2.P, B12.P], (v) => f1(v) + NB + 'W', ['p0', 'p1', 'p2', 'gap'], (k) => aOf(k) * late(k), which, powHid, GAP);\n    REC.tileL = ['Bus voltage', 'Load current', 'Load power'];\n    REC.tiles = [f2(o.V) + NB + 'V', f3(o.I) + NB + 'A', powHid ? '?' : f1(o.P) + NB + 'W'];\n    const said = (on, n) => n + (on ? ' on' : ' off, a plain wire in its place');\n    REC.said = 'Lesson 1\\'s bus: ' + said(s.chg, 'the charger') + ', ' + said(s.bat, 'the battery') + ', and the 2.5 ohm load between them. Below, bars of load current' +\n      (powHid ? '' : ' and load power') + ' for each source alone, stacked, beside both on.';\n    return { y0: 14, y1: 400 };\n  }\n\n  // The power card: the supply's line, the load's dot, the rectangle under it and the strip above;\n  // under it, the hill of load power against current.\n  function drawPower(i, d, st) {\n    const sv = solved(st), tl = d.tl || {};\n    const aOf = (k, du) => (tl[k] != null ? demo(tl[k], du || 0.6) : 1);\n    const pos = posShown(d, st), o = sup(pos), xd = X(o.I), yd = Y(o.V);\n    // the slider follows the demonstration, and rests on the screen's exact setting, so it always agrees with the readouts\n    if (!FORCE && has(d, 'pos') && mode === 'open' && CTL.pos.get() !== pos) { CTL.pos.set(pos, true); lastSig = sig(); }\n    // the key, inside the drawing\n    rc(8, 5, 14, 12, 'rect1', 2); tx(27, 15.5, 'Load\\'s power', 'tl', 'start');\n    rc(118, 5, 14, 12, 'strip', 2); tx(137, 15.5, 'Lost inside', 'tl', 'start');\n    ln(222, 11, 242, 11, 'lnk'); tx(247, 15.5, 'Supply\\'s line', 'tl', 'start');\n    // the axes\n    ln(GX0, GYB, GX0, GYT - 6, 'ax'); ln(GX0, GYB, GX1 + 6, GYB, 'ax');\n    [0, 50, 100, 150].forEach((t) => { ln(GX0 - 4, Y(t), GX0, Y(t), 'ax'); tx(GX0 - 7, Y(t) + 4.5, String(t), 'tk', 'end'); });\n    ln(GX0 - 4, Y(E), GX0, Y(E), 'ax'); tx(GX0 - 7, Y(E) + 4.5, nm(E) + NB + 'V', 'rd', 'end');\n    [10, 20, 30, 40].forEach((t) => { ln(X(t), GYB, X(t), GYB + 4, 'ax'); if (t < 40) tx(X(t), GYB + 16, String(t), 'tk'); });\n    tx(GX0 + 4, GYT - 6, 'Terminal volts', 'kl', 'start');\n    tx(185, GYB + 32, 'Amps', 'kl');\n    // under the dot: the load's power; above it, up to 200 V: the power heating the source\n    if (xd - GX0 > 0.2) { rc(GX0, Y(E), xd - GX0, yd - Y(E), 'strip'); rc(GX0, yd, xd - GX0, GYB - yd, 'rect1'); }\n    part(aOf('line'), 0, () => {\n      ln(LX0, LY0, LX1, LY1, 'lnk'); circ(LX1, LY1, 4, 'endk');\n      tx(300, GYB + 16, f1(ISC) + NB + 'A,', 'tl'); tx(300, GYB + 32, 'worked out', 'tl');\n    });\n    part(aOf('ticks'), 0, () => TICKS.forEach((t) => {\n      const q = sup(t.p), x = X(q.I), y = Y(q.V), lb = tickLab(t);\n      ln(x - NX * 6, y - NY * 6, x + NX * 6, y + NY * 6, 'tickm');\n      tx(lb.x, lb.y, t.name, 'tl', 'start');\n    }));\n    const dotA = aOf('dot', 0.4);\n    part(dotA, 0, () => circ(xd, yd, 6.5, 'dtc'));\n    // the hill, traced as far as the dot has been\n    const reach = reachOf(d, st, pos);\n    ln(GX0, HYB, GX0, HYT - 6, 'ax'); ln(GX0, HYB, GX1 + 6, HYB, 'ax');\n    [0, 1000, 2000].forEach((w) => { ln(GX0 - 4, HY(w), GX0, HY(w), 'ax'); tx(GX0 - 7, HY(w) + 4.5, String(w), 'tk', 'end'); });\n    [10, 20, 30, 40].forEach((t) => { ln(X(t), HYB, X(t), HYB + 4, 'ax'); tx(X(t), HYB + 16, String(t), 'tk'); });\n    tx(GX0 + 4, HYT - 10, 'Load power (W)', 'kl', 'start');\n    tx(GX1, HYB + 32, 'Amps', 'kl', 'end');\n    if (reach > 0.5) {\n      const Ir = posI(reach), n = Math.max(2, Math.ceil(Ir / 0.5)), pts = [];\n      for (let k = 0; k <= n; k++) { const I = Ir * k / n; pts.push([X(I), HY(I * (E - RS * I))]); }\n      pth('M' + pts.map((q) => r1(q[0]) + ' ' + r1(q[1])).join(' L'), 'hill');\n    } else if (d.kind === 'pick' && !sv) tx((GX0 + GX1) / 2, (HYT + HYB) / 2 + 4.5, '?', 'rd');\n    if (tl.top != null) part(aOf('top'), 0, () => circ(X(ISC / 2), HY(E * E / (4 * RS)), 9, 'ring'));\n    if (reach > 0.5) part(dotA, 0, () => circ(xd, HY(o.P), 5, 'dtc'));\n    // the drag handle sits on the dot when Dan may move it\n    if (!FORCE && has(d, 'pos')) { hdl.setAttribute('cx', r1(xd)); hdl.setAttribute('cy', r1(yd)); hdl.removeAttribute('display'); }\n    REC.tileL = ['Load resistance', 'Terminal volts', 'Current', 'Load power', 'Lost inside', 'Efficiency'];\n    REC.tiles = [rName(o.R), f1(o.V) + NB + 'V', f2(o.I) + NB + 'A', pw(o.P), pw(o.L), f1(o.eff) + NB + '%'];\n    REC.pos = pos;\n    REC.said = 'A graph of terminal volts against amps for a supply of 200 volts behind 5.04 ohms. The load\\'s dot sits ' +\n      (pos <= 0 ? 'at open circuit' : pos >= 1000 ? 'at short circuit' : 'on ' + rName(o.R).replace('Ω', 'ohms')) +\n      ', with the load\\'s power shaded under it and the loss inside hatched above it. Below, load power against current' + (reach > 0.5 ? ', traced as a hill.' : ', not drawn yet.');\n    return { y0: 0, y1: 374 };\n  }\n\n  // Two currents through one load, each from one source alone; once answered, both on.\n  function drawShare(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0), c = d.pair, x = 170;\n    circ(x, 40, 4.5, 'term'); W([[x, 44.5], [x, 85]]); rc(x - 5, 85, 10, 30, 'res', 1.5); W([[x, 115], [x, 155.5]]); circ(x, 160, 4.5, 'term');\n    tx(x + 12, 104.5, nm(c.R) + NB + 'Ω', 'tl', 'start'); tx(x, 184, 'Load', 'nm');\n    const arrow = (ax, down) => (down ? arrowSeg({ x: ax, y: 70 }, { x: ax, y: 130 }) : arrowSeg({ x: ax, y: 130 }, { x: ax, y: 70 }));\n    arrow(110, true); tx(98, 96, nm(c.a) + NB + 'A', 'rd', 'end'); tx(98, 113, 'first alone', 'tl', 'end');\n    arrow(240, c.b > 0); tx(252, 96, nm(Math.abs(c.b)) + NB + 'A', 'rd', 'start'); tx(252, 113, 'second alone', 'tl', 'start');\n    const tot = c.a + c.b, P = tot * tot * c.R;\n    part(late('both'), 0, () => tx(x, 210, 'Both on: ' + nm(tot) + NB + 'A down', 'rd'));\n    part(late('pw'), 0, () => tx(x, 228, f0(P) + NB + 'W in the load', 'rd'));\n    REC.said = 'A ' + nm(c.R) + ' ohm load. The first source alone drives ' + nm(c.a) + ' amps down through it. The second alone drives ' + nm(Math.abs(c.b)) +\n      ' amps ' + (c.b > 0 ? 'down' : 'up') + '.' + (sv ? ' Both on: ' + nm(tot) + ' amps down, so ' + f0(P) + ' watts in the load.' : '');\n    return { y0: 24, y1: 236 };\n  }\n\n  // A source behind its own resistance, feeding a load that can take any value; once answered, the best one.\n  function drawSrc(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0), c = d.src, b = best(c), yT = 44, yB = 156, xs = 50, xl = 250, m = 100;\n    rc(14, 28, 126, 146, 'dash', 10); tx(18, 20, c.title, 'kl', 'start');\n    W([[xs, yT], [xl, yT]]); W([[xs, yB], [xl, yB]]);\n    branch(xs, yT, yB, [{ t: 'res', c: 72 }, { t: 'src', c: 124 }]);\n    tx(xs + 12, 76.5, nm(c.r) + NB + 'Ω', 'tl', 'start'); tx(xs + 18, 128.5, nm(c.V) + NB + 'V', 'tl', 'start');\n    W([[xl, yT], [xl, m - 12]]); rc(xl - 5, m - 12, 10, 24, 'res', 1.5); W([[xl, m + 12], [xl, yB]]);\n    ln(xl - 11, m + 13, xl + 6.5, m - 8.6, 'wire');\n    pth('M' + r1(xl + 11) + ' ' + r1(m - 14) + ' L' + r1(xl + 9.6) + ' ' + r1(m - 6) + ' L' + r1(xl + 3.4) + ' ' + r1(m - 11.2) + ' Z', 'ahd2');\n    tx(xl + 16, 92, 'Load', 'kl', 'start');\n    if (!sv) tx(xl + 16, 110, '?', 'rd', 'start');\n    else part(late('load'), 0, () => tx(xl + 16, 110, nm(b.R) + NB + 'Ω', 'rd', 'start'));\n    part(late('flow'), 0, () => { arrowSeg({ x: 156, y: yT }, { x: 204, y: yT }); tx(180, yT - 9, nm(b.I) + NB + 'A', 'rd'); tx(xl + 16, 128, nm(b.Vl) + NB + 'V', 'rd', 'start'); });\n    part(late('pw'), 0, () => { tx(170, 196, f0(b.P) + NB + 'W in the load', 'rd'); tx(170, 214, f0(b.P) + NB + 'W heats the ' + nm(c.r) + NB + 'Ω', 'tl'); });\n    REC.said = 'A source of ' + nm(c.V) + ' volts behind ' + nm(c.r) + ' ohms, feeding a load that can be set to any value.' +\n      (sv ? ' The best load is ' + nm(b.R) + ' ohms: ' + nm(b.I) + ' amps at ' + nm(b.Vl) + ' volts, so ' + f0(b.P) + ' watts in the load and as much heating the source.' : '');\n    return { y0: 6, y1: 222 };\n  }\n\n  // Source A and source B on one node with a 2 Ω load; once answered, B becomes a wire and the currents show.\n  function drawTwo(d, st) {\n    const sv = solved(st), late = (k) => (sv ? after(d.after[k], 0.6) : 0), yT = 36, yB = 148, xa = 50, xl = 170, xb = 290;\n    W([[xa, yT], [xb, yT]]); W([[xa, yB], [xb, yB]]); circ(xl, yT, 3, 'jn'); circ(xl, yB, 3, 'jn');\n    branch(xa, yT, yB, [{ t: 'res', c: 64 }, { t: 'src', c: 116 }]);\n    tx(62, 68.5, nm(TW.R) + NB + 'Ω', 'tl', 'start'); tx(68, 120.5, nm(TW.A) + NB + 'V', 'tl', 'start');\n    branch(xl, yT, yB, [{ t: 'res', c: 92 }]); tx(182, 96.5, nm(TW.R) + NB + 'Ω', 'tl', 'start');\n    const aw = late('wire');\n    W([[xb, yT], [xb, 52]]); rc(xb - 5, 52, 10, 24, 'res', 1.5); tx(278, 68.5, nm(TW.R) + NB + 'Ω', 'tl', 'end');\n    part(1 - aw, 0, () => { W([[xb, 76], [xb, 104]]); sym({ t: 'src', c: 116 }, xb); W([[xb, 128], [xb, yB]]); tx(272, 120.5, nm(TW.B) + NB + 'V', 'tl', 'end'); });\n    part(aw, 0, () => { W([[xb, 76], [xb, yB]]); tx(278, 110, 'short in', 'kl', 'end'); tx(278, 126, 'its place', 'kl', 'end'); });\n    part(late('flow'), 0, () => {\n      arrowSeg({ x: 70, y: yT }, { x: 120, y: yT }); tx(95, 27, nm(TW_FROM_A) + NB + 'A', 'rd');\n      arrowSeg({ x: 152, y: 74 }, { x: 152, y: 112 }); tx(144, 97, nm(TW_LOAD) + NB + 'A', 'rd', 'end');\n      arrowSeg({ x: 220, y: yT }, { x: 270, y: yT }); tx(245, 27, nm(TW_FROM_A - TW_LOAD) + NB + 'A', 'rd');\n    });\n    tx(xa, 166, 'Source A', 'nm'); tx(xl, 166, 'Load', 'nm'); tx(xb, 166, 'Source B', 'nm');\n    REC.said = 'Source A, 12 volts behind 2 ohms, and source B, 6 volts behind 2 ohms, both feed a 2 ohm load from one node.' +\n      (sv ? ' With B replaced by a plain wire, 4 amps leaves A and splits, 2 amps through the load and 2 amps through B\\'s 2 ohms.' : '');\n    return { y0: 14, y1: 174 };\n  }\n\n  // The picture for a step now; returns what it drew, for the checks.\n  function scene(i, st) {\n    const d = STEPS[i];\n    art.textContent = '';\n    into = null;\n    hdl.setAttribute('display', 'none');\n    REC = { texts: [], tiles: null, tileL: null, said: '', pos: null };\n    const box = d.pic === 'power' ? drawPower(i, d, st) : d.pic === 'bus' ? drawBus(i, d, st) : d.pic === 'recall' ? drawRecall(d, st)\n      : d.pic === 'share' ? drawShare(d, st) : d.pic === 'src' ? drawSrc(d, st) : drawTwo(d, st);\n    svg.setAttribute('viewBox', '0 ' + box.y0 + ' 340 ' + (box.y1 - box.y0));\n    svg.setAttribute('aria-label', REC.said);\n    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent);\n    return REC;\n  }\n  function paint() { const r = scene(at(), S[at()]); applyTiles(r); el('side').hidden = sideEmpty(); }\n  K.drag(hdl, { control: 'pos', toValue: (x, y) => 1000 * K.clamp(((x - LX0) * (LX1 - LX0) + (y - LY0) * (LY1 - LY0)) / (LL * LL), 0, 1) });\n\n  // ---------- the readouts: built once, filled from each state ----------\n  const TILE = [0, 1, 2, 3, 4, 5].map(() => {\n    const l = K.el('span', { class: 'k-label' }), v = K.el('b'), t = K.el('div', { class: 'tile' }, l, v);\n    el('tiles').appendChild(t);\n    return { t, l, v };\n  });\n  function applyTiles(r) {\n    el('tiles').hidden = !r.tiles;\n    if (!r.tiles) return;\n    TILE.forEach((x, k) => { const on = k < r.tiles.length; x.t.hidden = !on; if (!on) return; x.l.textContent = r.tileL[k]; x.v.textContent = r.tiles[k]; });\n  }\n  const sideEmpty = () => ['ctl', 'tiles'].every((id) => el(id).hidden);\n\n  // ---------- words: amber key terms, units kept with their numbers, footnote marks left out ----------\n  const UNIT_GAP = /(\\d) (A|V|W|Ω|mΩ|S|%)(?![A-Za-z])/g;\n  function write(node, s) {\n    node.textContent = '';\n    String(s || '').replace(/\\[\\^\\d+\\]/g, '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {\n      if (!seg) return;\n      if (k % 2) { node.appendChild(K.el('span', { class: 'nw' }, seg)); return; }\n      const re = /\\*([^*]+)\\*/g;\n      let from = 0, mm;\n      while ((mm = re.exec(seg))) {\n        if (mm.index > from) node.appendChild(document.createTextNode(seg.slice(from, mm.index)));\n        node.appendChild(K.el('span', { class: 'term' }, mm[1]));\n        from = mm.index + mm[0].length;\n      }\n      if (from < seg.length) node.appendChild(document.createTextNode(seg.slice(from)));\n    });\n  }\n  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;\n\n  write(el('finish'), FINISH);\n  K.update((p) => {\n    const i = Math.round(p.step), d = STEPS[i], st = S[i];\n    if (!anim.playing() && !waiting) T = Infinity;\n    if (i !== lastStep) {\n      lastStep = i; enter('stepbox'); mode = 'open'; applyOpen(i);\n      if (d.show && d.dur) play(d.dur, true); else { waiting = false; anim.pause(); T = Infinity; }\n    } else if (sig() !== lastSig) {\n      // Dan moved a control: whatever was playing settles at once, and the picture follows him.\n      lastSig = sig();\n      if (anim.playing()) anim.pause();\n      T = Infinity; mode = 'free'; waiting = false;\n    }\n    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }\n    const sv = solved(st);\n    el('stepbox').hidden = finished;\n    el('done').hidden = !finished;\n    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;\n    const task = el('task');\n    task.className = 'task' + (d.show ? ' show' : '');\n    write(task, d.show ? d.text : d.task);\n    el('c-pos').hidden = !has(d, 'pos');\n    el('c-sw').hidden = !has(d, 'chg');\n    el('ctl').hidden = el('c-pos').hidden && el('c-sw').hidden;\n    paint();\n    replayBtn.el.hidden = !d.show || REDUCE;\n    el('replay').hidden = replayBtn.el.hidden;\n    const opts = d.kind === 'pick' ? d.opts : [];\n    el('picks').hidden = !opts.length;\n    pickBtns.forEach((b, k) => {\n      b.el.hidden = k >= opts.length;\n      if (k >= opts.length) return;\n      b.setLabel(opts[k]);\n      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');\n    });\n    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });\n    el('answers').hidden = d.kind !== 'typed';\n    el('acts').hidden = !!d.show;\n    checkBtn.el.hidden = sv;\n    const fb = el('fb');\n    fb.hidden = !!d.show;\n    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');\n    write(fb, d.show ? '' : st.res === 'right' ? 'That\\'s it.' : st.res === 'shown' ? 'Here is the working.' :\n      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');\n    const why = el('why');\n    why.hidden = !!d.show || !st.why;\n    write(why, d.show ? '' : d.why);\n    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');\n    whyBtn.el.hidden = !sv && st.tries === 0;\n    const closing = el('closing');\n    closing.hidden = !(d.closing && sv);\n    write(closing, d.closing && sv ? CLOSING : '');\n    backBtn.el.hidden = i === 0 && !finished;\n    nextBtn.el.hidden = finished || (!d.show && !sv);\n    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');\n    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;\n  });\n\n  // ---------- known answers, worked out by hand ----------\n  const IX = (name) => STEPS.findIndex((d) => d.name === name);\n  const openSt = () => blank();\n  const solvedSt = () => Object.assign(blank(), { res: 'right' });\n  // A step drawn in the state given, finished, as it opens (or with some controls set): what it shows.\n  function drawn(i, st, over) {\n    const keep = { s: S[i], T, mode, reach: REACH };\n    S[i] = st; T = Infinity; mode = over && over.pos != null ? 'free' : 'open'; FORCE = true; OVR = over || null;\n    try { return scene(i, st); } finally { S[i] = keep.s; T = keep.T; mode = keep.mode; REACH = keep.reach; FORCE = false; OVR = null; paint(); }\n  }\n  const allOf = (r) => r.texts.concat(r.tiles || []).join('|') + '|' + r.said;\n  const U = (v, u) => v + NB + u;\n\n  K.check('Any linear circuit with more than one power source can be analysed by summing the currents and voltages from each source alone: the charger alone gives 13.24 V and 5.294 A, the battery alone 12.25 V and 4.902 A, and both on give their sums, 25.49 V and 10.196 A', () => {\n    const t = (c, b) => drawn(IX('Powers do not stack'), openSt(), { chg: c, bat: b }).tiles;\n    const a = t(true, false), b = t(false, true), both = t(true, true), none = t(false, false);\n    const RP = RL * RI / (RL + RI), byPar = VC * RP / (RP + RI);\n    return near(B1.I + B2.I, B12.I, 1e-12) && near(B1.V + B2.V, B12.V, 1e-12) && near(byPar, B1.V, 1e-12) && fx(RP, 4) === '0.0962' &&\n      a[0] === U('13.24', 'V') && a[1] === U('5.294', 'A') && b[0] === U('12.25', 'V') && b[1] === U('4.902', 'A') &&\n      both[0] === U('25.49', 'V') && both[1] === U('10.196', 'A') && none.join('|') === [U('0.00', 'V'), U('0.000', 'A'), U('0.0', 'W')].join('|');\n  }, { source: SRC1 });\n  K.check('Powers do not add: alone, 70.1 W and 60.1 W make 130.1 W, but both on the load takes 259.9 W; the missing 129.8 W is the 2ab part, 2 × 5.294 × 4.902 × 2.5, and the power chart labels it so', () => {\n    const r = drawn(IX('Powers do not stack'), openSt());\n    return f1(B1.P) === '70.1' && f1(B2.P) === '60.1' && f1(B1.P + B2.P) === '130.1' && f1(B12.P) === '259.9' &&\n      near(GAP, 2 * B1.I * B2.I * RL, 1e-9) && f1(GAP) === '129.8' &&\n      ['70.1', '60.1', '259.9'].every((v) => r.texts.indexOf(U(v, 'W')) >= 0) && r.texts.indexOf(U('129.8', 'W, the 2ab part')) >= 0 && r.tiles[2] === U('259.9', 'W');\n  });\n  K.check('The maximum power is dissipated by a load resistance equal to the Thevenin resistance of the network supplying it: of the dot\\'s 1001 places along the line, load power peaks at the middle, 19.84 A and 100 V, where the load is 5.04 Ω and takes 1984 W', () => {\n    let top = -1, where = -1;\n    for (let q = 0; q <= 1000; q++) { const P = sup(q).P; if (P > top + 1e-9) { top = P; where = q; } }\n    const m = sup(where);\n    return where === 500 && PM === 500 && near(m.R, RS, 1e-9) && f2(m.I) === '19.84' && f1(m.V) === '100.0' && f0(m.P) === '1984';\n  }, { source: SRC2 });\n  K.check('Efficiency at maximum load power is only 50%, half of all generated power going to the load and half wasted internally: on the 5.04 Ω tick the readouts give 1984 W in the load, 1984 W lost inside and 50.0 %', () => {\n    const r = drawn(IX('The matched load'), openSt()), m = sup(PM);\n    return r.tiles.join('|') === [U('5.04', 'Ω'), U('100.0', 'V'), U('19.84', 'A'), U('1984', 'W'), U('1984', 'W'), U('50.0', '%')].join('|') &&\n      near(m.P, m.L, 1e-9) && near(m.P, m.G / 2, 1e-9);\n  }, { source: SRC3 });\n  K.check('An industrial dc power supply had an open-circuit voltage of 200 V, dropping to 133 V with a 10 Ω resistor connected: the line starts at 200 V, and on its 10 Ω tick the dot reads 133.0 V and 13.30 A, with 1768 W in the load, 891 W lost inside and 66.5 %', () => {\n    const r = drawn(IX('The power rectangle'), openSt()), t = sup(P10);\n    return near(sup(0).V, 200, 1e-12) && near(t.V, 133, 0.05) && near(t.R, 10, 1e-6) && r.texts.indexOf(U('200', 'V')) >= 0 &&\n      r.tiles.join('|') === [U('10', 'Ω'), U('133.0', 'V'), U('13.30', 'A'), U('1768', 'W'), U('891', 'W'), U('66.5', '%')].join('|');\n  }, { source: SRC4 });\n  K.check('In 1880 Edison or Upton saw that maximum efficiency was not the same as maximum power transfer: on 50 Ω the supply runs at 90.8 % but the load takes 660 W, while the matched 5.04 Ω takes 1984 W at only 50 %', () => {\n    const a = sup(P50), m = sup(PM);\n    return f1(a.eff) === '90.8' && f0(a.P) === '660' && f0(m.P) === '1984' && near(m.eff, 50, 1e-9) && a.eff > m.eff && a.P < m.P;\n  }, { source: SRC5 });\n  K.check('Seen from its load terminals the bus is 26 V behind 0.05 Ω: its best load takes 3380 W at 13 V, but the real bus then passes 140 A and 120 A through its two 0.1 Ω and heats them by 3400 W, not 3380 W', () => {\n    const b = best(SRCBUS), ic = (VC - b.Vl) / RI, ib = (VB - b.Vl) / RI;\n    return near((VC + VB) / 2, SRCBUS.V, 1e-12) && near(RI / 2, SRCBUS.r, 1e-12) && near(b.P, 3380, 1e-9) && near(ic, 140, 1e-9) && near(ib, 120, 1e-9) &&\n      near(ic + ib, b.I, 1e-9) && near((ic * ic + ib * ib) * RI, 3400, 1e-6);\n  });\n  K.check('On the 50 Ω tick the dot reads 3.63 A and 181.7 V, with 660 W in the load, 66.5 W lost and 90.8 %; from open to short the loss inside always grows, the efficiency always falls, and rectangle plus strip is always 200 × I; the line ends at 39.7 A', () => {\n    const r = drawn(IX('Power or efficiency'), openSt());\n    let ok = true;\n    for (let q = 1; q <= 1000; q++) { const a = sup(q - 1), b = sup(q); if (!(b.L > a.L && b.eff < a.eff && near(b.P + b.L, E * b.I, 1e-9))) ok = false; }\n    return ok && f1(ISC) === '39.7' && r.tiles.join('|') === [U('50', 'Ω'), U('181.7', 'V'), U('3.63', 'A'), U('660', 'W'), U('66.5', 'W'), U('90.8', '%')].join('|');\n  });\n  K.check('Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint', () => {\n    const slope = (HILL(20 + 1e-4) - HILL(20 - 1e-4)) / 2e-4, b24 = best(SRC24), bb = best(SRCBUS);\n    const fromRule = { top: slope, shr: Math.pow(SH.a + SH.b, 2) * SH.R, mp24: b24.P, two: TW_LOAD, bus: bb.P, opp: Math.pow(OP.a + OP.b, 2) * OP.R };\n    const slipRule = { top: [20, HILL(20)], shr: [SH.a * SH.a * SH.R + SH.b * SH.b * SH.R, Math.pow(SH.a + SH.b, 2)], mp24: [SRC24.V * SRC24.V / SRC24.r, SRC24.V * b24.I],\n      two: [TW.A / (TW.R + TW.R), TW.A / (TW.R + TW.R / 2)], bus: [SRCBUS.V * SRCBUS.V / SRCBUS.r, SRCBUS.V * bb.I], opp: [OP.a * OP.a * OP.R + OP.b * OP.b * OP.R, Math.pow(OP.a - OP.b, 2) * OP.R] };\n    return STEPS.every((d) => {\n      if (d.kind !== 'typed') return true;\n      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit }, half = 0.5 * Math.pow(10, -d.decimals);\n      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade((d.answer + ' ' + d.unit).trim(), sp);\n      return Math.abs(d.answer - fromRule[d.ans]) <= half && r.state === 'right' && u.state === 'right' &&\n        d.slips.every((s, k) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint && Math.abs(s.value - slipRule[d.ans][k]) <= half; });\n    });\n  });\n  K.check('Before a puzzle is checked, its picture and readouts never show its answer, and once checked they do: slope 0, 259.9 W, 100 W, 72 W, 2 A, 3380 W and 16 W; the hill stays hidden until the rectangle question is answered', () => {\n    const o = (n) => allOf(drawn(IX(n), openSt())), s = (n) => allOf(drawn(IX(n), solvedSt()));\n    const hasT = (t, x) => t.indexOf(x) >= 0;\n    const hillOpen = drawn(IX('Where is it biggest?'), openSt()), hillDone = drawn(IX('Where is it biggest?'), solvedSt());\n    return !hasT(o('The top of a hill'), 'slope here: 0') && hasT(s('The top of a hill'), 'slope here: 0') &&\n      !hasT(o('Add the powers?'), '259.9') && hasT(s('Add the powers?'), U('259.9', 'W')) &&\n      !hasT(o('Two currents, one load'), '100') && hasT(s('Two currents, one load'), U('100', 'W in the load')) &&\n      !hasT(o('Most power from 24 V'), '72') && hasT(s('Most power from 24 V'), U('72', 'W in the load')) &&\n      !hasT(o('B switched off'), U('2', 'A')) && hasT(s('B switched off'), U('2', 'A')) &&\n      !hasT(o('The bus at its best'), '3380') && hasT(s('The bus at its best'), U('3380', 'W in the load')) &&\n      !hasT(o('Opposite ways'), '16') && hasT(s('Opposite ways'), U('16', 'W in the load')) &&\n      hillOpen.texts.indexOf('?') >= 0 && hillOpen.pos === 0 && hillDone.pos === PM && hillDone.texts.indexOf('?') < 0;\n  });\n  K.check('The three tick labels stay clear of the supply\\'s line, of the dot wherever it sits, of each other and of the axis labels and key', () => {\n    const labs = TICKS.map((t) => { const q = tickLab(t); return tbox(q.x, q.y, t.name); });\n    const fixed = [tbox(GX0 + 4, GYT - 6, 'Terminal volts'), tbox(GX0 - 7, Y(E) + 4.5, '200 V', 'end'), tbox(27, 15.5, 'Load\\'s power'), tbox(137, 15.5, 'Lost inside'), tbox(247, 15.5, 'Supply\\'s line')];\n    const lineY = (x) => LY0 + (x - LX0) * (LY1 - LY0) / (LX1 - LX0);\n    const clearLine = labs.every((b) => { for (let x = b.x0; x <= b.x1; x += 1) if (!(lineY(x) > b.y1 + 3)) return false; return true; });\n    const clearDot = labs.every((b) => {\n      for (let q = 0; q <= 1000; q += 2) { const s = sup(q), cx = X(s.I), cy = Y(s.V), dx = Math.max(b.x0 - cx, 0, cx - b.x1), dy = Math.max(b.y0 - cy, 0, cy - b.y1); if (dx * dx + dy * dy < 6.5 * 6.5) return false; }\n      return true;\n    });\n    const apart = labs.every((a, i) => labs.every((b, j) => i === j || !ovl(a, b, 2)) && fixed.every((f) => !ovl(a, f, 2)));\n    return clearLine && clearDot && apart && tbox(300, GYB + 32, 'worked out', 'middle').x1 <= 338;\n  });\n  K.check('Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer\\'s motion within 2.5 s', () => {\n    const keepT = T, keepMode = mode, keepReach = REACH;\n    const timed = (i, st, md) => {\n      const keepS = S[i];\n      S[i] = st; mode = md; T = Infinity; latest = 0; earliest = Infinity; FORCE = true;\n      try { scene(i, st); } finally { S[i] = keepS; FORCE = false; }\n      return { late: latest, early: earliest };\n    };\n    const ok = STEPS.every((d, i) => {\n      if (d.show) { const r = timed(i, openSt(), 'open'); return r.late > 0 && r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }\n      const r = timed(i, solvedSt(), 'run');\n      return r.late > 0 && r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;\n    });\n    T = keepT; mode = keepMode; REACH = keepReach; paint();\n    return ok;\n  });\n\n  K.ready();\n</script>",
+  "title": "The power rectangle",
+  "brief": "The one thing you should see is the load's rectangle swell, peak halfway along the supply's line and shrink, while the loss strip above it keeps growing, when you slide the load's dot from open toward short.",
+  "selftest": {
+   "ok": true,
+   "errors": [],
+   "overflow": false,
+   "clipped": [],
+   "checks": [
+    {
+     "label": "Any linear circuit with more than one power source can be analysed by summing the currents and voltages from each source alone: the charger alone gives 13.24 V and 5.294 A, the battery alone 12.25 V and 4.902 A, and both on give their sums, 25.49 V and 10.196 A",
+     "ok": true,
+     "source": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/superposition-theorem/"
+    },
+    {
+     "label": "Powers do not add: alone, 70.1 W and 60.1 W make 130.1 W, but both on the load takes 259.9 W; the missing 129.8 W is the 2ab part, 2 × 5.294 × 4.902 × 2.5, and the power chart labels it so",
+     "ok": true
+    },
+    {
+     "label": "The maximum power is dissipated by a load resistance equal to the Thevenin resistance of the network supplying it: of the dot's 1001 places along the line, load power peaks at the middle, 19.84 A and 100 V, where the load is 5.04 Ω and takes 1984 W",
+     "ok": true,
+     "source": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/maximum-power-transfer-theorem/"
+    },
+    {
+     "label": "Efficiency at maximum load power is only 50%, half of all generated power going to the load and half wasted internally: on the 5.04 Ω tick the readouts give 1984 W in the load, 1984 W lost inside and 50.0 %",
+     "ok": true,
+     "source": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/06%3A_Analysis_Theorems_and_Techniques/6.6%3A_Maximum_Power_Transfer_Theorem"
+    },
+    {
+     "label": "An industrial dc power supply had an open-circuit voltage of 200 V, dropping to 133 V with a 10 Ω resistor connected: the line starts at 200 V, and on its 10 Ω tick the dot reads 133.0 V and 13.30 A, with 1768 W in the load, 891 W lost inside and 66.5 %",
+     "ok": true,
+     "source": "https://opencw.aprende.org/courses/mechanical-engineering/2-004-dynamics-and-control-ii-spring-2008/lecture-notes/lecture_08.pdf"
+    },
+    {
+     "label": "In 1880 Edison or Upton saw that maximum efficiency was not the same as maximum power transfer: on 50 Ω the supply runs at 90.8 % but the load takes 660 W, while the matched 5.04 Ω takes 1984 W at only 50 %",
+     "ok": true,
+     "source": "https://en.wikipedia.org/wiki/Maximum_power_transfer_theorem"
+    },
+    {
+     "label": "Seen from its load terminals the bus is 26 V behind 0.05 Ω: its best load takes 3380 W at 13 V, but the real bus then passes 140 A and 120 A through its two 0.1 Ω and heats them by 3400 W, not 3380 W",
+     "ok": true
+    },
+    {
+     "label": "On the 50 Ω tick the dot reads 3.63 A and 181.7 V, with 660 W in the load, 66.5 W lost and 90.8 %; from open to short the loss inside always grows, the efficiency always falls, and rectangle plus strip is always 200 × I; the line ends at 39.7 A",
+     "ok": true
+    },
+    {
+     "label": "Every typed answer is worked from the rule and the figures given, is accepted with or without its unit, and each slip is the figure its mistake gives, refused with its own hint",
+     "ok": true
+    },
+    {
+     "label": "Before a puzzle is checked, its picture and readouts never show its answer, and once checked they do: slope 0, 259.9 W, 100 W, 72 W, 2 A, 3380 W and 16 W; the hill stays hidden until the rectangle question is answered",
+     "ok": true
+    },
+    {
+     "label": "The three tick labels stay clear of the supply's line, of the dot wherever it sits, of each other and of the axis labels and key",
+     "ok": true
+    },
+    {
+     "label": "Every demonstration has finished arriving within its 3 to 4.5 s, none starting before the 0.35 s screen fade ends; every answer's motion within 2.5 s",
+     "ok": true
+    }
+   ],
+   "sweep": {
+    "ok": true,
+    "problems": []
+   },
+   "controls": [
+    "step",
+    "pos",
+    "chg",
+    "bat"
+   ],
+   "readouts": [],
+   "outputs": [],
+   "inputs": [
+    {
+     "id": "step",
+     "kind": "stepper",
+     "label": "Screen",
+     "min": 0,
+     "max": 13,
+     "step": 1,
+     "steps": [
+      "The top of a hill",
+      "One source at a time",
+      "Add the powers?",
+      "Powers do not stack",
+      "Two currents, one load",
+      "The power rectangle",
+      "Where is it biggest?",
+      "The matched load",
+      "Most power from 24 V",
+      "Power or efficiency",
+      "Least waste",
+      "B switched off",
+      "The bus at its best",
+      "Opposite ways"
+     ],
+     "value": 0
+    },
+    {
+     "id": "pos",
+     "kind": "control",
+     "label": "Load",
+     "min": 0,
+     "max": 1000,
+     "step": 1,
+     "log": false,
+     "value": 500,
+     "shown": false,
+     "snap": [
+      91.5697674419,
+      335.106382979,
+      500
+     ]
+    },
+    {
+     "id": "chg",
+     "kind": "toggle",
+     "label": "Charger on",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    },
+    {
+     "id": "bat",
+     "kind": "toggle",
+     "label": "Battery on",
+     "options": [
+      false,
+      true
+     ],
+     "value": true,
+     "shown": false
+    }
+   ],
+   "actions": [
+    "Answer 1",
+    "Answer 2",
+    "Answer 3",
+    "Check",
+    "Why?",
+    "Play again",
+    "Back",
+    "Continue",
+    "Start again",
+    "Demonstration"
+   ],
+   "answers": [
+    {
+     "id": "a-top",
+     "answer": 0,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-shr",
+     "answer": 100,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-mp24",
+     "answer": 72,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-two",
+     "answer": 2,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-bus",
+     "answer": 3380,
+     "accept": [],
+     "ok": true
+    },
+    {
+     "id": "a-opp",
+     "answer": 16,
+     "accept": [],
+     "ok": true
+    }
+   ],
+   "written": [],
+   "ready": true,
+   "warnings": [],
+   "widths": [
+    {
+     "width": 340,
+     "ok": true
+    },
+    {
+     "width": 720,
+     "ok": true
+    },
+    {
+     "width": 1040,
+     "ok": true
+    }
+   ],
+   "foreign": [],
+   "unreachable": []
+  },
+  "attempts": 2
+ },
+ "note": null,
+ "avoid": null,
+ "feedback": null,
+ "request": null,
+ "verified": {
+  "status": "done",
+  "at": "2026-12-06T13:51:45.391Z",
+  "applied": [
+   "interactive.whatAmILookingAt: Screen 1 why said \"It is also zero at both x = 0 and x = 40\" right after the slope, so \"it\" read as the slope (which is 40 and -40 there); now \"The curve itself is zero...\"",
+   "explain.text: \"give up a little power\" changed to \"some power\" (50 Ω takes 660 W against 1984 W matched); added \"On AC, reactance changes the matched load.\" so the equal-resistance rule stays true after lesson 6",
+   "practice.text: max-power step limited to DC and resistors, noting reactance on AC changes it; last common mistake no longer states 50 % flatly for any network (\"a simple source then wastes half of it inside\")",
+   "interactive.ignores: \"never reached\" narrowed to \"not reached in normal use\"; figures worked out from the measured 200 V and 133 V are no longer called example values"
+  ],
+  "notes": []
+ },
+ "error": null,
+ "flags": {}
+}
