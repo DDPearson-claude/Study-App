@@ -116,3 +116,5 @@ Progress:
   about 11.1M tokens. Switchboards, distribution and protection live (tid
   switchboards-distribution-and-protection-zdu3q), about 11.0M tokens.
 - 6 Dec: pair 2 building (Circuit analysis, Digital circuits).
+- 6 Dec, 09:00: the last three started alongside them, five at once (Measurement and test instruments,
+  Maintenance and condition monitoring, Electrical materials).
