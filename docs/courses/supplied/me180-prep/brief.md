@@ -281,3 +281,26 @@ Each gets a DO screen with its own hint, in the lesson that owns it:
 
 Twelve lessons, 12 to 14 screens each. About 1.2M tokens a lesson plus research: about 15M tokens in
 all. Models and effort per stage as CLAUDE.md's table.
+
+## 9. Borrowed from what is built (Dan, 6 Dec)
+
+"If there are parts you can borrow from whats already built, do that also." Each lesson's interactive
+starts from a built one that already passed its tests, and is changed to this lesson's numbers and
+steps. Puzzle shapes and hints may borrow too. Main picture first, then the others:
+
+| # | Lesson | Start from | Also from |
+|---|---|---|---|
+| 1 | Algebra | Straight-line graphs 6, fitting a line | Straight-line graphs 5; Powers and roots 1 and 4; Exponentials and logarithms 5; Linear systems 1 and 3; Quadratics 5 and 6 |
+| 2 | Trigonometry, circles and solids | Trigonometry 6, circle to wave | Trigonometry 1, 2, 4, 5 and 7; Geometry fundamentals 2 and 6 |
+| 3 | Statistics | Statistics for engineers 1, its style | None has a histogram, cumulative frequency or box plot: those are new |
+| 4 | Calculus | Calculus fundamentals 2, the tangent | Calculus fundamentals 4 and 8; Exponentials and logarithms 3 |
+| 5 | Forces, moments and stress | Mechanics and materials 1 | Trigonometry 2; Mechanics and materials 2 and 3 |
+| 6 | Motion, energy and power | Mechanics and materials 4 | Mechanics and materials 5 |
+| 7 | Liquids | Heat and fluids 5 | Heat and fluids 6 |
+| 8 | Heat and gases | Heat and fluids 3 | Heat and fluids 1 |
+| 9 | DC networks, Kirchhoff and diodes | Linear systems 5, two loops | Circuit analysis 1 and 2; Electronics 1 |
+| 10 | Capacitors | Exponentials and logarithms 3, the time constant | Circuit analysis 8; AC circuits 5 |
+| 11 | Magnetism, induction and machines | AC circuits 1, the turning coil | Transformers 1, 2 and 3 |
+| 12 | AC | Trigonometry 7, phasors | AC circuits 6; Electronics 2 and 3 |
+
+The files are `docs/courses/<shelf>/<course>/iN.body.final.html` and its `iN.lesson.verified.json`.
