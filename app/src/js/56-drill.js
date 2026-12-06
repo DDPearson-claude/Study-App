@@ -2553,7 +2553,7 @@
   skill('me-elec', 'me-flux', 'Flux density', { calc: true, hint: formula('B = Φ ' + DIV + ' A, with A in m².  1 cm² = 10^{' + MINUS + '4} m².  1 mm² = 10^{' + MINUS + '6} m²') }, function (L, R) {
     var phi, A, B;
     if (L === 1) {
-      do { phi = R.int(1, 30) / 10; A = R.pick([0.001, 0.002, 0.0025, 0.004, 0.005]); B = phi / 1000 / A; } while (B > 1.8);
+      do { phi = R.int(1, 30) / 10; A = R.pick([0.001, 0.002, 0.0025, 0.004, 0.005]); B = phi / 1000 / A; } while (B < 0.1 || B > 1.8);
       return number('A flux of ' + num(phi) + ' mWb passes through an area of ' + num(A) + ' m². Find the flux density.' + dpNote(2), B, { dp: 2, unit: 'T', v: 'm2', g: { phi: phi / 1000, A: A } },
         [num(phi) + ' mWb = ' + num(phi / 1000) + ' Wb.', 'B = Φ ' + DIV + ' A = ' + num(phi / 1000) + ' ' + DIV + ' ' + num(A) + ' = ' + num(B, 2) + ' T.']);
     }
