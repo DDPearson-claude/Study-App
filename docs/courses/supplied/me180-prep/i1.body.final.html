@@ -237,8 +237,10 @@
       why: '750 μA is 750 × 10⁻⁶ = 0.00075 A. Then R = V ÷ I = 1.8 ÷ 0.00075 = 2400 Ω. That is 2.4 kΩ.' },
     { show: true, pic: 'tiles', name: 'Multiplying adds', vb: 222, dur: 4.4,
       text: 'An *index* counts how many copies are multiplied together. So b⁷ is seven b\'s in a row. Multiply by b⁴ and the rows join into eleven. So multiplying adds the indices. Divide by b³ and three of them cancel. So dividing subtracts them. So b⁷ × b⁴ ÷ b³ = b⁸.' },
+    { show: true, pic: 'ladder', name: 'Zero, negative and half powers', vb: 230, dur: 3.4,
+      text: 'Go down the ladder one step at a time. Each step down divides by x once more. x² ÷ x is x¹, which is just x. x ÷ x is 1, so x⁰ is 1. One more step gives x⁻¹, which is 1 ÷ x. A half index is a square root. Two halves add to a whole, so x^{0.5} × x^{0.5} = x¹. So x^{0.5} is √x.' },
     { show: true, pic: 'neg', name: 'Roots and negative powers', vb: 206, dur: 3.6,
-      text: 'Each step down the index divides by x once more. So x⁰ is 1, and x⁻¹ is 1 ÷ x. A half index is a square root, because x^{0.5} × x^{0.5} = x¹. Take √x ÷ (x^{1.5} × x^{1.5}). Write √x as x^{0.5}. Underneath, decimal indices add like any others, so 1.5 + 1.5 = 3. Dividing subtracts the indices, and 0.5 − 3 = −2.5. So the answer is x^{−2.5}, which means 1 ÷ x^{2.5}.' },
+      text: 'Now use them together. Take √x ÷ (x^{1.5} × x^{1.5}). First write √x as x^{0.5}. Underneath, multiplying adds the indices. 1.5 + 1.5 = 3, so it is x³. Dividing subtracts the indices. 0.5 − 3 = −2.5. So the answer is x^{−2.5}. That means 1 ÷ x^{2.5}.' },
     { kind: 'typed', pic: 'idx', name: 'A root as an index', vb: 206, rdur: 2.2,
       ans: 'idx', alabel: 'Index', unit: '', answer: IDX, decimals: 0, want: '−3', mark: 'y⁻³',
       slips: [{ value: divI(0.5, powI(3, 0.5)), hint: 'y³ × y^{0.5} adds the indices to y^{3.5}. Multiplying them gives 1.5.' },
@@ -247,8 +249,12 @@
       task: 'Write √y ÷ (y³ × y^{0.5}) as a single power of y. What is its index?',
       hint: 'Write √y as a power first. Then add the indices underneath and subtract. More in Powers and roots, Zero and negative powers, then Fractional powers.',
       why: '√y is y^{0.5}. Underneath, y³ × y^{0.5} adds the indices to y^{3.5}. Dividing subtracts them, so 0.5 − 3.5 = −3. The answer is y⁻³, an index of −3.' },
-    { show: true, pic: 'logs', name: 'A log is an index', vb: 322, dur: 4.2,
-      text: 'A *logarithm* is an index. log₂ 8 = 3 because 2³ = 8. Both say the same thing in a new order. A number in front of a log moves up as a power. So 6 log p² = log p¹² = 12 log p, because a power of a power multiplies the indices. Take (6 log p² − 2 log p³) ÷ 4 log p. The top is 12 log p − 6 log p = 6 log p. log p cancels, leaving 6 ÷ 4 = 1.5.' },
+    { show: true, pic: 'logs', name: 'A log is an index', vb: 150, dur: 3.0,
+      text: 'A *logarithm* is a backwards way of asking: what power do I need? 2³ = 8 says 2 to the power 3 is 8. log₂ 8 = 3 asks: what power of 2 gives 8? The answer is 3. When no base is written, the base is 10. So log 100 asks what power of 10 gives 100. The answer is 2.' },
+    { show: true, pic: 'logpow', name: 'The power rule', vb: 232, dur: 3.6,
+      text: 'The *power rule*: a power inside a log drops down to the front and multiplies. So log p² = 2 log p, and log p³ = 3 log p. It works because a log is a power, and a power of a power multiplies. If a number is already in front, multiply the two. 6 log p² = 6 × 2 log p = 12 log p. 2 log p³ = 2 × 3 log p = 6 log p.' },
+    { show: true, pic: 'logwork', name: 'Logs worked to a number', vb: 334, dur: 3.6,
+      text: 'Now the whole question: (6 log p² − 2 log p³) ÷ 4 log p. First, drop each power to the front. The top becomes 12 log p − 6 log p. Next, combine the top. Treat log p like x: 12x − 6x = 6x. So the top is 6 log p. Last, log p is on the top and the bottom, so it cancels. That leaves 6 ÷ 4 = 1.5.' },
     { kind: 'typed', pic: 'logq', name: 'Logs to a number', vb: (sv) => (sv ? 204 : 98), rdur: 1.7,
       ans: 'logv', alabel: 'Value', unit: '', answer: +LOGV.toFixed(2), accept: [LOGV], decimals: 2, want: '2.33', mark: '2.33',
       slips: [{ value: +((powI(4, 5) + powI(2, 3)) / powI(3, 2)).toFixed(2), hint: 'The minus became a plus. 20 log m − 6 log m is 14 log m.' },
@@ -646,6 +652,23 @@
     REC.said = 'A line of indices from −4 to 1. √y is y⁰·⁵, marked at 0.5.' + (c.sv ? ' Dividing by y³ hops back 3 to −2.5, and dividing by y⁰·⁵ hops back 0.5 more, landing on −3: y⁻³.' : '');
   }
 
+  // The index ladder: each step down divides by x; x⁰ = 1, x⁻¹ = 1 ÷ x; and a half index is a root.
+  function drawLadder() {
+    const A = (t) => arr(t);
+    const rows = [['_x_²', '_x_ × _x_'], ['_x_¹', '_x_'], ['_x_⁰', '1'], ['_x_⁻¹', '1 ÷ _x_'], ['_x_⁻²', '1 ÷ _x_²']];
+    rows.forEach((r, k) => part(A(0.4 + 0.3 * k), 0, () => {
+      const y = 30 + 32 * k;
+      box(96, y - 19, 168, 26, 'rung', 6);
+      tx(130, y, r[0], 'big');
+      tx(210, y, '= ' + r[1], 't');
+      if (k > 0) { arrow(70, y - 32 + 2, 70, y - 8); tx(62, y - 12, '÷ _x_', 'mu', 'end'); }
+    }));
+    part(A(2.3), 0, () => {
+      tx(170, 196, '_x_⁰·⁵ × _x_⁰·⁵ = _x_¹', 'big');
+      tx(170, 220, 'so _x_⁰·⁵ = √_x_', 'big nv');
+    });
+    REC.said = 'A ladder of powers of x: x² = x × x, x¹ = x, x⁰ = 1, x⁻¹ = 1 ÷ x and x⁻² = 1 ÷ x², each step down dividing by x. Below: x⁰·⁵ × x⁰·⁵ = x¹, so x⁰·⁵ = √x.';
+  }
   // A root and a negative power on the same line of indices, worked on x.
   function drawNeg() {
     const A = (t) => arr(t), p = trav(1.5, 2.6), top = mulI(NEG_U[0], NEG_U[1]);
@@ -689,15 +712,40 @@
       let x = 170 - tot / 2;
       ROLE.forEach((s, k) => { box(x, 80, 16, 5, 'role r' + k, 2); tx(x + 21, 86, s, 'mu', 'start'); x += wk[k] + 18; });
     });
-    const Lp = (n) => n + ' log _p_', Lk = (n, k) => n + ' log _p_' + SUP(k);
-    part(A(1.6), 0, () => { tx(16, 122, 'A number in front moves up as a power', 'tl', 'start');
-      tx(16, 146, Lk(LG.a[0], LG.a[1]) + ' = log _p_' + SUP(LG_A) + ' = ' + Lp(LG_A), 't', 'start');
-      tx(330, 146, LG.a[0] + ' × ' + LG.a[1] + ' = ' + LG_A, 'mu', 'end'); });
-    part(A(2.1), 0, () => { tx(170, 186, Lk(LG.a[0], LG.a[1]) + ' − ' + Lk(LG.b[0], LG.b[1]), 'big'); ln(70, 198, 270, 198, 'fbar'); tx(170, 222, Lp(LG.d), 'big'); });
-    part(A(2.6), 0, () => tx(16, 256, 'top: ' + Lp(LG_A) + ' − ' + Lp(LG_B) + ' = ' + Lp(LG_A - LG_B), 't', 'start'));
-    part(A(3.0), 0, () => tx(16, 280, 'log _p_ cancels, leaving ' + (LG_A - LG_B) + ' ÷ ' + LG.d, 't', 'start'));
-    part(A(3.4), 0, () => tx(16, 310, '= ' + num(LG_V), 'big nv', 'start'));
-    REC.said = '2³ = 8 beside log₂ 8 = 3, with the base 2, the index 3 and the result 8 marked in both. A number in front moves up as a power: ' + LG.a[0] + ' log p² = log p' + SUP(LG_A) + ' = ' + LG_A + ' log p. (' + LG.a[0] + ' log p² − ' + LG.b[0] + ' log p³) ÷ ' + LG.d + ' log p: the top is ' + LG_A + ' log p − ' + LG_B + ' log p = ' + (LG_A - LG_B) + ' log p, log p cancels, and ' + (LG_A - LG_B) + ' ÷ ' + LG.d + ' = ' + num(LG_V) + '.';
+    part(A(1.8), 0, () => { tx(170, 118, 'no base written means base 10', 'tl'); tx(170, 140, 'log 100 = ' + num(Math.log10(100)) + ', because 10² = 100', 't'); });
+    REC.said = '2³ = 8 beside log₂ 8 = 3, with the base 2, the index 3 and the result 8 marked in both. With no base written, the base is 10: log 100 = 2, because 10² = 100.';
+  }
+  // The power rule: the power drops down to the front, then a number already there multiplies it.
+  function drawLogPow() {
+    const A = (t) => arr(t), Lk = (n, k) => (n === 1 ? '' : n + ' ') + 'log _p_' + SUP(k);
+    const y = 46, w1 = tw('log p²', 'big'), xa = 34, xb = 206;
+    part(A(0.4), 0, () => { tx(xa, y, 'log _p_²', 'big', 'start'); tx(xa + w1 + 22, y, '=', 'big'); });
+    // The ² hops down to the front of the right-hand side.
+    const hop = trav(0.9, 1.7);
+    if (hop > 0.001) {
+      const P0 = [xa + w1 - 3, y - 18], C = [(xa + w1 + xb) / 2, y - 44], P1 = [xb + 4, y - 18];
+      pth(hopPath([P0, C, P1], hop), 'hop');
+      if (hop >= 1) arrow(P1[0] - 5, P1[1] - 7, P1[0], P1[1] - 1);
+    }
+    part(A(1.7), 0, () => tx(xb, y, '2 log _p_', 'big nv', 'start'));
+    part(A(2.0), 0, () => { tx(170, 84, 'the power drops to the front and multiplies', 'mu'); tx(170, 116, Lk(1, 3) + ' = 3 log _p_', 't'); });
+    part(A(2.6), 0, () => tx(16, 164, 'a number already in front: multiply the two', 'tl', 'start'));
+    part(A(2.9), 0, () => { tx(16, 190, Lk(LG.a[0], LG.a[1]) + ' = ' + LG.a[0] + ' × ' + LG.a[1] + ' log _p_ = ' + LG_A + ' log _p_', 't', 'start');
+      tx(16, 216, Lk(LG.b[0], LG.b[1]) + ' = ' + LG.b[0] + ' × ' + LG.b[1] + ' log _p_ = ' + LG_B + ' log _p_', 't', 'start'); });
+    REC.said = 'log p² = 2 log p: the power 2 hops down to the front. The power drops to the front and multiplies, so log p³ = 3 log p. A number already in front multiplies it: ' + LG.a[0] + ' log p² = ' + LG.a[0] + ' × ' + LG.a[1] + ' log p = ' + LG_A + ' log p, and ' + LG.b[0] + ' log p³ = ' + LG.b[0] + ' × ' + LG.b[1] + ' log p = ' + LG_B + ' log p.';
+  }
+  // The worked question in three numbered steps, the fraction written again after each.
+  function frac(cx, y, top, bot, cls) {
+    const w = Math.max(tw(top, cls), tw(bot, cls)) + 16;
+    tx(cx, y, top, cls); ln(cx - w / 2, y + 11, cx + w / 2, y + 11, 'fbar'); tx(cx, y + 33, bot, cls);
+  }
+  function drawLogWork() {
+    const A = (t) => arr(t), Lp = (n) => n + ' log _p_', Lk = (n, k) => n + ' log _p_' + SUP(k), top = LG_A - LG_B;
+    part(A(0.4), 0, () => frac(170, 26, Lk(LG.a[0], LG.a[1]) + ' − ' + Lk(LG.b[0], LG.b[1]), Lp(LG.d), 'big'));
+    part(A(1.1), 0, () => { tx(16, 98, '1  drop each power to the front', 'tl', 'start'); frac(170, 122, Lp(LG_A) + ' − ' + Lp(LG_B), Lp(LG.d), 't'); });
+    part(A(1.9), 0, () => { tx(16, 184, '2  treat log _p_ like _x_: ' + LG_A + '_x_ − ' + LG_B + '_x_ = ' + top + '_x_', 'tl', 'start'); frac(170, 208, Lp(top), Lp(LG.d), 't'); });
+    part(A(2.7), 0, () => { tx(16, 270, '3  log _p_ cancels, leaving the numbers', 'tl', 'start'); frac(150, 296, String(top), String(LG.d), 'big'); tx(176, 307, '= ' + num(LG_V), 'big nv', 'start'); });
+    REC.said = 'The fraction ' + LG.a[0] + ' log p² − ' + LG.b[0] + ' log p³ over ' + LG.d + ' log p. Step 1, drop each power to the front: ' + LG_A + ' log p − ' + LG_B + ' log p over ' + LG.d + ' log p. Step 2, treat log p like x, ' + LG_A + 'x − ' + LG_B + 'x = ' + top + 'x: ' + top + ' log p over ' + LG.d + ' log p. Step 3, log p cancels: ' + top + ' over ' + LG.d + ' = ' + num(LG_V) + '.';
   }
   function drawLogq(d, st, c) {
     const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
@@ -988,7 +1036,7 @@
   }
 
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
-  const PIC = { pre: drawPre, rearr: drawRearr, res: drawRes, tiles: drawTiles, neg: drawNeg, idx: drawIdx, logs: drawLogs, logq: drawLogq, fit: drawFit, pulley: drawPulley,
+  const PIC = { pre: drawPre, rearr: drawRearr, res: drawRes, tiles: drawTiles, ladder: drawLadder, neg: drawNeg, idx: drawIdx, logs: drawLogs, logpow: drawLogPow, logwork: drawLogWork, logq: drawLogq, fit: drawFit, pulley: drawPulley,
     area: drawArea, common: drawCommon, factor: drawFactor, quad: drawQuad, formula: drawFormula, tank: drawTank, meet0: drawMeet0, meet: drawMeet, logadd: drawLogAdd, logpick: drawLogPick, slip: drawSlip };
   const strip = (s) => String(s).replace(/[`*_]/g, '').replace(/\^\{([^}]+)\}/g, '$1');
   function scene(i, st) {
