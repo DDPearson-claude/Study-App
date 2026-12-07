@@ -8,7 +8,7 @@
 // every computed number is the one Dan sees); the picture descriptions from the guides.
 //
 //   node tools/course/export.mjs --dir build/supplied/me180-prep --out <path without extension>
-//        [--app tests/out/kit.html] [--ideas i1,i2]
+//        [--app tests/out/kit.html] [--ideas i1,i2] [--md-only]
 // Writes <out>.md and <out>.pdf. Reads <dir>/out (assemble.mjs's output).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -28,6 +28,8 @@ const db = { ['topics/' + TID]: topic };
 const shelf = topic.readyMade && existsSync(join(ROOT, 'docs', 'shelves-' + topic.readyMade.shelf + '.json')) ? readJson('docs/shelves-' + topic.readyMade.shelf + '.json') : null;
 if (shelf) db['shelves/' + topic.readyMade.shelf] = shelf;
 const lessons = {}, guides = {};
+// A refresher course's case file (its lessons read it in the frame).
+if (existsSync(join(O, 'case.json'))) db[`topics/${TID}/case/file`] = J('case.json');
 for (const i of ideas) { lessons[i] = J(`lesson-${i}.json`); db[`topics/${TID}/lessons/${i}`] = lessons[i]; if (existsSync(join(O, `guide-${i}.json`))) { guides[i] = J(`guide-${i}.json`); db[`topics/${TID}/guide/${i}`] = guides[i]; } }
 const app = await openApp({ width: 360, height: 800, file: APP, config: { db } });
 const p = app.page;
@@ -41,10 +43,12 @@ for (const i of ideas) {
   const fr = p.frames().find((f) => f !== p.mainFrame());
   steps[i] = await fr.evaluate(() => (typeof STEPS === 'undefined' ? null : STEPS.map((s) => {
     const opt = (o) => (o && typeof o === 'object' ? { t: o.t != null ? o.t : o.label != null ? o.label : JSON.stringify(o), right: !!o.right, hint: o.hint || '' } : { t: String(o), right: false, hint: '' });
-    return { name: s.name || '', show: !!s.show, kind: s.kind || (s.show ? 'show' : ''), text: s.text || '', read: s.read || '', task: s.task || '',
-      opts: (s.opts || []).map(opt), want: s.want == null ? null : String(s.want), answer: s.answer == null ? null : String(s.answer), unit: s.unit || '',
-      alabel: s.alabel || '', mark: s.mark || '', accept: (s.accept || []).map(String), decimals: s.decimals, hint: s.hint || '', hints: s.hints || null,
-      slips: (s.slips || []).map((x) => ({ value: String(x.value), hint: x.hint || '' })), why: s.why || '', written: s.written || null, review: !!s.review };
+    return { name: s.name || s.title || '', show: !!s.show || s.kind === 'show', kind: s.kind || (s.show ? 'show' : ''), text: s.text || s.say || '', read: s.read || '', task: s.task || s.q || s.prompt || '',
+      opts: (Array.isArray(s.opts) ? s.opts : []).map(opt), want: s.want == null ? null : String(s.want), answer: s.answer == null ? null : String(s.answer), unit: s.unit || '',
+      alabel: s.alabel || '', mark: s.mark || '', accept: (Array.isArray(s.accept) ? s.accept : s.accept != null ? [s.accept] : []).map(String), decimals: s.decimals, hint: s.hint || '', hints: s.hints || null,
+      slips: (Array.isArray(s.slips) ? s.slips : s.slips && typeof s.slips === 'object' ? Object.keys(s.slips).map((k) => ({ value: k, hint: s.slips[k] })) : [])
+        .map((x) => (x && typeof x === 'object' ? { value: String(x.value), hint: typeof x.hint === 'string' ? x.hint : '' } : { value: String(x), hint: '' })),
+      why: s.why || '', written: s.written || null, review: !!s.review };
   })));
 }
 await app.close();
@@ -76,6 +80,21 @@ for (const [k, i] of ideas.entries()) {
       md.push(clean(s.text));
       const a = alt(s.name);
       if (a) md.push(`*Picture:* ${a}`);
+      return;
+    }
+    // A refresher's Keep this card and its written (Section B) questions, from the lesson itself.
+    if (s.kind === 'summary' && L.summary) {
+      const sm = L.summary;
+      md.push(`${head} (the Keep this card)`);
+      md.push([sm.title && `**${clean(sm.title)}**`, sm.for && clean(sm.for), sm.rule && `**Rule:** ${clean(sm.rule)}`, sm.where && `**Where it lives:** ${clean(sm.where)}`].filter(Boolean).join('\n\n'));
+      if ((sm.traps || []).length) md.push(sm.traps.map((t) => `- **Trap:** ${clean(typeof t === 'string' ? t : t.text)}`).join('\n'));
+      return;
+    }
+    const wq = s.written && L.written ? L.written[typeof s.written === 'string' ? s.written : s.written.id] : null;
+    if (wq) {
+      md.push(`${head} (question, written answer marked by Claude)`);
+      md.push(`**Question:** ${clean(wq.q)}`);
+      md.push((wq.points || []).map((x) => `- **A point the answer should make:** ${clean(x.text)}`).join('\n') + (wq.model ? `\n- **Model answer:** ${clean(wq.model)}` : ''));
       return;
     }
     const kind = s.review ? 'question, Spot the slip' : s.kind === 'typed' ? 'question, typed answer' : s.kind === 'pick' ? 'question, pick one' : 'question';
@@ -134,6 +153,7 @@ function md2(block) {
   else if (/\n- /.test(block)) { const [first, ...rest] = block.split('\n'); html.push('<p>' + inline(first) + '</p><ul>' + rest.map((l) => '<li>' + inline(l.replace(/^- /, '')) + '</li>').join('') + '</ul>'); }
   else html.push('<p>' + block.split('\n').map(inline).join('<br>') + '</p>');
 }
+if (process.argv.includes('--md-only')) { console.log(JSON.stringify({ md: OUT + '.md', lessons: ideas.length, screens: total, words: text.split(/\s+/).length })); process.exit(0); }
 const pdfApp = await openApp({ width: 900, height: 1200, file: APP, config: { db: {} } });
 await pdfApp.page.setContent(html.join('\n'), { waitUntil: 'load' });
 await pdfApp.page.pdf({ path: OUT + '.pdf', format: 'A4', margin: { top: '16mm', bottom: '16mm', left: '16mm', right: '16mm' }, printBackground: true });
