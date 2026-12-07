@@ -8,7 +8,7 @@
 // every computed number is the one Dan sees); the picture descriptions from the guides.
 //
 //   node tools/course/export.mjs --dir build/supplied/me180-prep --out <path without extension>
-//        [--app tests/out/kit.html] [--ideas i1,i2] [--md-only]
+//        [--app tests/out/kit.html] [--ideas i1,i2] [--md-only] [--fresh]
 // Writes <out>.md and <out>.pdf. Reads <dir>/out (assemble.mjs's output).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -30,7 +30,10 @@ if (shelf) db['shelves/' + topic.readyMade.shelf] = shelf;
 const lessons = {}, guides = {};
 // A refresher course's case file (its lessons read it in the frame).
 if (existsSync(join(O, 'case.json'))) db[`topics/${TID}/case/file`] = J('case.json');
-for (const i of ideas) { lessons[i] = J(`lesson-${i}.json`); db[`topics/${TID}/lessons/${i}`] = lessons[i]; if (existsSync(join(O, `guide-${i}.json`))) { guides[i] = J(`guide-${i}.json`); db[`topics/${TID}/guide/${i}`] = guides[i]; } }
+// --fresh: each lesson's working body (<iid>.body.final.html), so a reader sees an edit before it is assembled.
+const fresh = process.argv.includes('--fresh');
+const bodyOf = (i) => { const f = join(ROOT, DIR, `${i}.body.final.html`); return fresh && existsSync(f) ? readFileSync(f, 'utf8') : null; };
+for (const i of ideas) { lessons[i] = J(`lesson-${i}.json`); if (bodyOf(i)) lessons[i] = Object.assign({}, lessons[i], { interactive: Object.assign({}, lessons[i].interactive, { html: bodyOf(i) }) }); db[`topics/${TID}/lessons/${i}`] = lessons[i]; if (existsSync(join(O, `guide-${i}.json`))) { guides[i] = J(`guide-${i}.json`); db[`topics/${TID}/guide/${i}`] = guides[i]; } }
 const app = await openApp({ width: 360, height: 800, file: APP, config: { db } });
 const p = app.page;
 await p.goto(app.url('#/'));
