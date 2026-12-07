@@ -125,6 +125,13 @@ for (const [k, i] of ideas.entries()) {
     md.push(out.join('\n'));
   });
   if (L.practice && L.practice.text) { md.push('### Put it into practice'); md.push(String(L.practice.text).replace(/\*\*/g, '').trim()); }
+  // The lesson's own texts outside its screens (his how-to book prints the explanation; Ask Claude
+  // reads all of them), so a reader checks them against the screens too.
+  if (L.explain && L.explain.text) { md.push('### The lesson\'s explanation (in his how-to book)'); md.push(String(L.explain.text).replace(/\*\*/g, '').trim()); }
+  if (L.analogy && L.analogy.text) { md.push('### Think of it like this'); md.push(clean(L.analogy.text) + (L.analogy.breaks ? '\n\nWhere it breaks: ' + clean(L.analogy.breaks) : '')); }
+  const it = L.interactive || {};
+  if (it.whatAmILookingAt) { md.push('### What you\'re looking at'); md.push(String(it.whatAmILookingAt).replace(/\*\*/g, '').trim()); }
+  if (it.ignores) { md.push('### What the pictures leave out'); md.push(clean(it.ignores)); }
   const src = (L.sources || []).filter((x) => x && (x.title || x.url));
   if (src.length) { md.push('### Sources'); md.push(src.map((x) => `- ${clean(x.title)}${x.url ? ' (' + x.url + ')' : ''}`).join('\n')); }
 }
