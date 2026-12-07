@@ -12,8 +12,9 @@
 //   U.calc.closeBrackets(text) -> text with its open brackets closed at the end
 //   U.calc.ERR   the messages, in plain words
 //
-// What it reads: numbers with a point (4.7, .5), a power of ten written with E (2E3, 1.5E-7; the
-// EXP key types E; a lowercase e is always the constant, so 2e−3 is 2e − 3) and an SI prefix
+// What it reads: numbers with a point (4.7, .5), a power of ten written with E (2E3, 1.5E-7; a
+// lowercase e is always the constant, so 2e−3 is 2e − 3) or by the sheet's ×10ˣ key (4.7×10⁻³, its
+// ×10 marked by an invisible MARK, below) and an SI prefix
 // straight after a number (p n u µ m k M G T: 4.7k, 220u, 10m,
 // 2M; m is milli and M mega); π or pi, e, Ans; + − × ÷ (also * /), ^ (2^3^2 is 2^9), ² ³ ⁻¹ and
 // other superscript powers, % (divides by 100), brackets; sin cos tan, their inverses (sin⁻¹,
@@ -39,6 +40,7 @@
     TAN: 'tan has no value at this angle',
     BIG: 'Too big to work out',
     POWER: 'Missing the power of ten after E',
+    BOX: 'Put the power of ten in the box after ×10',
     POINTS: 'A number can only have one point',
     COMMA: 'Use a point for decimals, not a comma',
     PREFIX: 'Put a prefix straight after a number, like 4.7k',
@@ -55,6 +57,16 @@
   // {t:'ans'} {t:'pct'} {t:'sup', v: integer power}
   var PREFIX = { p: -12, n: -9, u: -6, 'µ': -6, 'μ': -6, m: -3, k: 3, M: 6, G: 9, T: 12 };
   var SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+  // The sheet's ×10ˣ key (Dan, 7 Dec: "like a casio ... put whatever power I want in that box"):
+  // MARK, an invisible times, then ×10 and the power in superscript (□ while the box is empty), so
+  // 4.7×10⁻³ shows as written and is one number, as E is: 1÷2×10³ is 0.0005. A ×10 typed as × 1 0
+  // (and a power after it) is plain multiplication. SEP ends the power where the x² key follows it.
+  var MARK = '\u2062', SEP = '\u2063', BOX = '□';
+  var BOXED = /^\u2062×10(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)/;
+  function boxPower(z) {
+    if (!z[2]) throw fail(ERR.BOX);
+    return Number(z[2].split('').map(function (c) { return SUP[c]; }).join('')) * (z[1] ? -1 : 1);
+  }
   // Names, longest first, so a run of letters splits greedily ("2sinpi" is 2·sin(π)).
   var NAMES = [
     ['arcsin', 'fn', 'asin'], ['arccos', 'fn', 'acos'], ['arctan', 'fn', 'atan'],
@@ -71,7 +83,7 @@
     var out = [], i = 0, n = s.length;
     while (i < n) {
       var c = s[i];
-      if (/\s/.test(c)) { i++; continue; }
+      if (/\s/.test(c) || c === SEP) { i++; continue; }
       // A number: digits with one point, then a power of ten (E and a whole number), then a prefix.
       // Only E (or ᴇ) is the power of ten. A lowercase e is always the constant, so the sheet's e key
       // means e wherever it goes: 2e−3 is 2e − 3, never 0.002 (a laptop's 1.5e3 is typed 1.5E3).
@@ -86,6 +98,10 @@
           if (x) { exp = Number(x[2]) * (x[1] && x[1] !== '+' ? -1 : 1); i += x[0].length; }
           else if (!isLetter(s[i + 1]) || s[i] === 'ᴇ') throw fail(ERR.POWER);
         }
+        if (s[i] === MARK) {
+          var z = BOXED.exec(s.slice(i));
+          if (z && s.substr(i + 1, 3) === '×10') { exp += boxPower(z); i += z[0].length; }
+        }
         var p = s[i];
         if (Object.prototype.hasOwnProperty.call(PREFIX, p) && !isLetter(s[i + 1])) { exp += PREFIX[p]; i++; }
         // Far past a double's range: too big, or as good as nothing.
@@ -93,6 +109,19 @@
         out.push({ t: 'num', v: exp < -400 ? 0 : Number(mant + 'e' + exp) });
         continue;
       }
+      // The ×10ˣ key's power of ten not straight after a number: on its own (pressed first) it is
+      // the number 10ⁿ; after Ans, π, a bracket or a power it multiplies (Ans×10³ is Ans × 1000).
+      if (c === MARK) {
+        var w = BOXED.exec(s.slice(i));
+        if (!w || s.substr(i + 1, 3) !== '×10') { i++; continue; }
+        var e2 = boxPower(w), prev = out[out.length - 1];
+        if (e2 > 400) throw fail(ERR.BIG);
+        if (prev && /^(num|rp|const|ans|pct|sup)$/.test(prev.t)) out.push({ t: 'op', v: '*' });
+        out.push({ t: 'num', v: e2 < -400 ? 0 : Number('1e' + e2) });
+        i += w[0].length;
+        continue;
+      }
+      if (c === BOX) throw fail(ERR.BOX);
       // The power of ten on its own (EXP pressed first): 1E3.
       if ((c === 'E' || c === 'ᴇ') && !isLetter(s[i + 1])) {
         var y = /^[Eᴇ]([+\-−]?)(\d+)/.exec(s.slice(i));
@@ -421,5 +450,5 @@
     return (value < 0 ? '-' : '') + s;
   }
 
-  U.calc = { evaluate: evaluate, format: format, plain: plain, closeBrackets: closeBrackets, tokenize: tokenize, ERR: ERR, MAX_LEN: MAX_LEN };
+  U.calc = { MARK: MARK, SEP: SEP, BOX: BOX, evaluate: evaluate, format: format, plain: plain, closeBrackets: closeBrackets, tokenize: tokenize, ERR: ERR, MAX_LEN: MAX_LEN };
 })();

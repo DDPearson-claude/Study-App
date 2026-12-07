@@ -54,7 +54,7 @@
   // ---------- keys ----------
   // Seven to a row, five rows: powers, roots, brackets and logs along the top; trig and the prefixes
   // down the left; then a school calculator's own block (7 8 9 DEL AC / 4 5 6 × ÷ / 1 2 3 + − /
-  // 0 . ×10ⁿ Ans =). op: after a result the key carries on from Ans ("Ans×"); the others start a new
+  // 0 . ×10ˣ Ans =). op: after a result the key carries on from Ans ("Ans×"); the others start a new
   // sum. alt: what the key does while 2nd (in the top row) is on; its label changes to say so.
   function key(id, label, aria, ins, kind, extra) { return Object.assign({ id: id, label: label, aria: aria, ins: ins, kind: kind || 'fn' }, extra || {}); }
   function digit(d) { return key('d' + d, d, null, d, 'num'); }
@@ -88,7 +88,7 @@
     key('pi', 'π', 'pi', 'π', 'fn', { alt: key('e', 'e', 'e, 2.718', 'e') }),
     key('u', 'µ', 'µ, micro', 'µ', 'pre', { alt: key('p', 'p', 'p, pico', 'p', 'pre') }),
     digit('0'), key('dot', '.', 'point', '.', 'num'),
-    key('exp', '×10ⁿ', '×10ⁿ, times ten to the power', 'E', 'fn'),
+    key('exp', '×10ˣ', '×10 to the power: type the power into its box', null, 'fn', { act: 'exp', op: true }),
     key('ans', 'Ans', 'Ans, the last answer', 'Ans', 'fn'),
     key('eq', '=', 'equals', null, 'eq', { act: 'equals' }),
   ];
@@ -228,8 +228,8 @@
     S.error = ''; S.value = null;
     render();
   }
-  // The name or symbol just before the caret goes as one (sin⁻¹(, Ans, ×10ⁿ's E), else one character.
-  var UNITS = /(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|log\(|ln\(|abs\(|10\^\(|e\^\(|√\(|∛\(|Ans|⁻¹)$/;
+  // The name or symbol just before the caret goes as one (sin⁻¹(, Ans, an empty ×10 box), else one character.
+  var UNITS = /(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|log\(|ln\(|abs\(|10\^\(|e\^\(|√\(|∛\(|Ans|\u2063?⁻¹|\u2063[²³]|\u2062×10⁻?□)$/;
   function backspace() {
     S.done = false; S.error = ''; S.value = null;
     var r = caretRange(), a = r[0], b = r[1];
@@ -241,6 +241,71 @@
     S.caret = a;
     render();
   }
+  // ---------- the ×10ˣ box (Dan, 7 Dec: "like a casio ... put whatever power I want in that box") ----------
+  // The key puts ×10 and an empty box (□) at the caret, the caret in the box. While the caret is in
+  // it, digits go in as the power (superscript), a minus first makes it negative, DEL takes the power
+  // back a digit at a time and then the box; any other key steps out of the box and goes in after it.
+  // In the sum it is U.calc.MARK + '×10' + the power, so it is one number, as on a Casio.
+  var SUPS = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+  var IN_BOX = /\u2062×10(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)$/;
+  function setCaret(c) {
+    S.caret = c;
+    if (el && document.activeElement === el.expr) try { el.expr.setSelectionRange(c, c); } catch (e) { /* fine */ }
+  }
+  // -> {at, start, sign, digits} when the caret is in a ×10 box, else null.
+  function inBox() {
+    if (S.done) return null;
+    var r = caretRange();
+    if (r[0] !== r[1]) return null;
+    var m = IN_BOX.exec(S.expr.slice(0, r[0]));
+    return m ? { at: r[0], start: r[0] - m[0].length, sign: !!m[1], digits: m[2] } : null;
+  }
+  function edit(text, caret) {
+    S.expr = text.slice(0, C.MAX_LEN); S.caret = Math.min(S.expr.length, caret);
+    S.done = false; S.error = ''; S.value = null;
+    render();
+  }
+  function typeExp() {
+    var start = S.done ? 'Ans' : null, r = start ? [3, 3] : caretRange();
+    var text = start || S.expr;
+    edit(text.slice(0, r[0]) + C.MARK + '×10' + C.BOX + text.slice(r[1]), r[0] + 4);
+  }
+  // A digit, or the power's minus, into the box (taking the place of □).
+  function typeSup(ch, bx) {
+    var t = S.expr, c = bx.at, after = t.slice(c);
+    if (after[0] === C.BOX) after = after.slice(1);
+    var keep = ch === '-' ? C.BOX : '';
+    edit(t.slice(0, c) + SUPS[ch] + keep + after, c + 1);
+  }
+  function backBox(bx) {
+    var t = S.expr, c = bx.at;
+    if (bx.digits || bx.sign) {
+      var before = t.slice(0, c - 1), after = t.slice(c);
+      // The box comes back once its power's digits are gone (none left after the caret either).
+      var gone = bx.digits.length === 1 || (!bx.digits && bx.sign);
+      if (gone && !/^[⁰¹²³⁴⁵⁶⁷⁸⁹□]/.test(after)) after = C.BOX + after;
+      edit(before + after, c - 1);
+    } else {
+      var rest = t.slice(c);
+      if (rest[0] === C.BOX) rest = rest.slice(1);
+      edit(t.slice(0, bx.start) + rest, bx.start);
+    }
+  }
+  // Out of the box: past it when it is still empty; a power key after a power is kept apart from it.
+  function leaveBox(bx, text) {
+    if (S.expr[bx.at] === C.BOX) setCaret(bx.at + 1);
+    return bx.digits && /^[²³⁻]/.test(text) ? C.SEP + text : text;
+  }
+  // A key or a typed character, with the box's rules first. -> true when the box took it.
+  function boxKey(ch, isBack) {
+    var bx = inBox();
+    if (!bx) return false;
+    if (isBack) { backBox(bx); return true; }
+    if (/^\d$/.test(ch)) { typeSup(ch, bx); return true; }
+    if ((ch === '−' || ch === '-') && !bx.sign && !bx.digits) { typeSup('-', bx); return true; }
+    if (ch === '.') { say('The power of ten is a whole number'); return true; }
+    return false;
+  }
   function clearAll() {
     S.expr = ''; S.caret = 0; S.done = false; S.value = null; S.error = '';
     render();
@@ -250,10 +315,13 @@
     var on = S.shift && k.alt ? k.alt : k;
     S.shift = false;
     if (S.view === 'hist') S.view = 'keys';
-    if (on.act === 'clear') clearAll();
-    else if (on.act === 'back') backspace();
-    else if (on.act === 'equals') equals();
-    else typeIn(on.ins, !!on.op);
+    if (on.act === 'clear') { clearAll(); return; }
+    if (on.act === 'equals') { equals(); return; }
+    if (on.act === 'exp') { typeExp(); return; }
+    if (boxKey(on.kind === 'num' ? on.ins : on.id === 'sub' ? '−' : '', on.act === 'back')) return;
+    if (on.act === 'back') { backspace(); return; }
+    var bx = inBox();
+    typeIn(bx ? leaveBox(bx, on.ins) : on.ins, !!on.op);
   }
   // Works the sum out. Brackets still open are closed at the end (as a school calculator does) and
   // shown so. -> true when there is a result.
@@ -289,6 +357,10 @@
   function onExprKey(e) {
     if (e.key === 'Enter') { e.preventDefault(); equals(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // In a ×10 box: digits and a first minus are the power, Backspace takes it back; anything else
+    // typed goes in after the box.
+    if ((e.key.length === 1 || e.key === 'Backspace') && boxKey(e.key, e.key === 'Backspace')) { e.preventDefault(); return; }
+    if (e.key.length === 1 && e.key !== ' ') { var bx = inBox(); if (bx) { e.preventDefault(); typeIn(leaveBox(bx, normal(e.key)), false); return; } }
     if (S.done && e.key.length === 1) { e.preventDefault(); typeIn(normal(e.key), OPS.test(e.key)); return; }
     if (S.done && /^(Backspace|Delete|Arrow|Home|End)/.test(e.key)) { S.done = false; S.value = null; drawResult(); }
   }
@@ -301,8 +373,10 @@
     if (e.key.length === 1 && e.key !== ' ') {
       e.preventDefault();
       focusSum();
-      typeIn(normal(e.key), S.done && OPS.test(e.key));
-    } else if (e.key === 'Backspace') { e.preventDefault(); focusSum(); backspace(); }
+      if (boxKey(e.key, false)) return;
+      var bx = inBox();
+      typeIn(bx ? leaveBox(bx, normal(e.key)) : normal(e.key), S.done && OPS.test(e.key));
+    } else if (e.key === 'Backspace') { e.preventDefault(); focusSum(); if (!boxKey('', true)) backspace(); }
   }
   function focusSum() { try { el.expr.focus({ preventScroll: true }); } catch (e) { /* fine */ } }
 

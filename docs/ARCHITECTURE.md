@@ -1580,7 +1580,7 @@ U.calc.evaluate(text, {angle: 'deg'|'rad', ans, close}) -> {ok: true, value} | {
    a lowercase e is always the constant, so the e key's 2e−3 is 2e − 3 and 2e3 asks for a sign), an SI prefix straight after a number (p n u µ m k M G T: 4.7k, 220u; m milli, M mega), π pi e
    Ans, + − × ÷ (* /), ^ (right to left; a minus after it is the power's), ² ³ ⁻¹ and other superscript
    powers, % (÷100), brackets, sin cos tan, sin⁻¹ (asin, arcsin, sin^-1) and the others, √ sqrt ∛ cbrt
-   ln log exp abs, 10^( and e^(. Multiplication without a sign (2π, 3(4+1), 2sin(30)) binds before × and
+   ln log exp abs, 10^( and e^(, and the ×10ˣ key's power of ten (below). Multiplication without a sign (2π, 3(4+1), 2sin(30)) binds before × and
    ÷ (1÷2π is 1÷(2π)), never before a bare number (2 3 is an error). angle: degrees by default; the
    angles with exact answers give them (sin 180° is 0, tan 90° an error). Each step in full double
    precision; a sum or difference kept to 15 significant figures of its larger part (0.1+0.2−0.3 is 0);
@@ -1590,7 +1590,13 @@ U.calc.evaluate(text, {angle: 'deg'|'rad', ans, close}) -> {ok: true, value} | {
    tan has no value at this angle, Too big to work out, Missing the power of ten after E, A number can
    only have one point, Use a point for decimals, not a comma, Put a prefix straight after a number,
    like 4.7k, Too many brackets inside each other, This sum is too long (300 characters), Can't read
-   "…", Can't use "…" in a sum. Never NaN or Infinity.
+   "…", Can't use "…" in a sum, Put the power of ten in the box after ×10. Never NaN or Infinity.
+   The ×10ˣ key (Dan, 7 Dec: "like a casio ... put whatever power I want in that box"): U.calc.MARK
+   (U+2062, invisible) then ×10 then the power in superscript (U.calc.BOX, □, while empty): one number
+   with the number before it, as E is (4.7×10⁻³ is 0.0047; 1÷2×10³ is 0.0005); pressed first it is 10ⁿ;
+   after Ans, π, a bracket or a power it multiplies (Ans×10³). A ×10 typed as × 1 0 and a power stays
+   plain multiplication (1÷2×10³ is 500). U.calc.SEP (U+2063, invisible) ends the power where x², x³ or
+   x⁻¹ follows it, so (4×10⁻³)² is 1.6×10⁻⁵.
 U.calc.format(value, {eng}) -> 10 significant figures, a true minus, ×10ⁿ under 0.0001 and from 10¹⁰
    ('1.5×10⁻⁷'); eng: powers of ten in threes as their prefix ('4.7k', '220µ', beyond T '1×10¹⁸')
 U.calc.plain(value) -> the value at 10 significant figures as digits, a point and a minus ('0.00000015')
@@ -1607,8 +1613,14 @@ U.calcSheet.open(opener?) / close() / toggle(opener?) / isOpen() / button(cls?) 
    new sum; * / - show as × ÷ −) over the answer (muted while typed, ink once worked out, red for an
    error; = closes open brackets and shows them), with Insert at its left while an answer box shows.
    Keys (7 × 5, 44 px or more): x² xʸ √ ( ) log ln / sin M 7 8 9 DEL AC / cos k 4 5 6 × ÷ /
-   tan m 1 2 3 + − / π µ 0 . ×10ⁿ Ans =; 2nd (one key, then off) gives x³ x⁻¹ ∛ abs( 10ˣ eˣ sin⁻¹ G
+   tan m 1 2 3 + − / π µ 0 . ×10ˣ Ans =; 2nd (one key, then off) gives x³ x⁻¹ ∛ abs( 10ˣ eˣ sin⁻¹ G
    cos⁻¹ tan⁻¹ n p e %, relabelling those keys. History lies over the keys: tap a sum to bring it back.
+   ×10ˣ puts ×10 and an empty box at the caret (after a result, Ans×10□), the caret in the box. While
+   the caret is in a box, digits go in as the power (superscript, in place of □), a minus first makes
+   it negative, . does nothing (a status line says the power is a whole number), DEL takes the power
+   back a digit at a time, the box coming back when it is empty, then ×10 and its box go as one; any
+   other key steps out of the box (past it while empty) and goes in after it. A laptop's keyboard
+   follows the same rules (digits and a first - into the box, Backspace, anything else after it).
    Results are said once in a polite status line ("equals 0.5"; an error's words).
    Insert: a puzzle card's own box (.qc-typed-input), else the frames on the page asked `field` every
    1.5 s while open (the focused field first); with none the button is hidden. A tap works the sum out

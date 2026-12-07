@@ -118,6 +118,8 @@ async function press(app, ...ids) {
 }
 const result = (app) => app.page.evaluate(() => { const r = document.querySelector('.calc-res'); return { text: r.textContent, cls: r.className }; });
 const expr = (app) => app.page.locator('.calc-expr').inputValue();
+// The ×10ˣ key's invisible mark before its ×10 (U.calc.MARK), so a test can read the sum as he sees it.
+const X = '\u2062×';
 // The sheet slides up for a quarter of a second: measure it once it has settled.
 const settle = (app) => app.page.waitForTimeout(400);
 const isOpen = (app) => app.page.evaluate(() => { const p = document.querySelector('.calc'); return !!p && !p.hidden && document.documentElement.classList.contains('calc-open'); });
@@ -211,9 +213,14 @@ for (const [width, dark] of [[360, false], [360, true], [1280, false]]) {
     await page.locator('.calc-shift').click();
     await press(app, 'pi', 'sub', 'd3', 'eq');
     eq([await expr(app), (await result(app)).text], ['2e−3', '2.436563657'], 'pressing 2, e, −, 3 is 2e − 3');
-    // ×10ⁿ is the power of ten: 2 ×10ⁿ − 3 = 0.002.
-    await press(app, 'd2', 'exp', 'sub', 'd3', 'eq');
-    eq([await expr(app), (await result(app)).text], ['2E−3', '0.002'], 'pressing 2, ×10ⁿ, −, 3 is 2×10⁻³');
+    // ×10ˣ opens a box for the power, as on a Casio (Dan, 7 Dec): 2 ×10ˣ − 3 = 0.002, shown 2×10⁻³.
+    await press(app, 'd2', 'exp');
+    eq((await expr(app)).replace(X, '×'), '2×10□', 'the key puts ×10 and an empty box');
+    await press(app, 'sub', 'd3');
+    eq((await expr(app)).replace(X, '×'), '2×10⁻³', 'the minus and the digit go into the box');
+    eq((await result(app)).text, '0.002', 'worked out as he types');
+    await press(app, 'eq');
+    eq((await result(app)).text, '0.002', 'pressing 2, ×10ˣ, −, 3 is 2×10⁻³');
     // An error in plain words, in red, said politely.
     await press(app, 'd1', 'div', 'd0', 'eq');
     const err = await result(app);
@@ -387,6 +394,50 @@ await test('history: the last 10 sums, tap one to use it again; DEG/RAD and hist
 });
 
 // ---------- the read-through's bar ----------
+await test('the ×10ˣ box: any power, negative or positive, by its keys and a keyboard', async () => {
+  const app = await open({ width: 360, hash: '#/today' });
+  const page = app.page;
+  await page.locator('#calc-btn').tap();
+  await settle(app);
+  const seen = async () => (await expr(app)).split(X).join('×');
+  // 1.6 ×10ˣ −19 ÷ 3 ×10ˣ 8 = : two numbers each with its own box; ÷ steps out of the first.
+  await press(app, 'd1', 'dot', 'd6', 'exp', 'sub', 'd1', 'd9', 'div', 'd3', 'exp', 'd8');
+  eq(await seen(), '1.6×10⁻¹⁹÷3×10⁸', 'each power in its box, ÷ outside them');
+  await press(app, 'eq');
+  eq((await result(app)).text, '5.333333333×10⁻²⁸', '1.6×10⁻¹⁹ ÷ 3×10⁸, each one number');
+  // 1 ÷ 2 ×10ˣ 3 is 1 ÷ 2000, as on a Casio.
+  await press(app, 'd1', 'div', 'd2', 'exp', 'd3', 'eq');
+  eq((await result(app)).text, '0.0005', '×10ˣ binds to its number');
+  // DEL takes the power back a digit at a time, then the box comes back, then ×10 goes.
+  await press(app, 'ac', 'd5', 'exp', 'd1', 'd2');
+  eq(await seen(), '5×10¹²', 'two digits in the box');
+  await press(app, 'del', 'del');
+  eq(await seen(), '5×10□', 'the box is back once its power is gone');
+  await press(app, 'del');
+  eq(await seen(), '5', 'then ×10 and the box go as one');
+  // An empty box when = is pressed says so; a point in the box does nothing.
+  await press(app, 'exp', 'dot', 'eq');
+  eq(await seen(), '5×10□', 'the point is not a power');
+  eq((await result(app)).text, 'Put the power of ten in the box after ×10', 'an empty box is said plainly');
+  // After a result, ×10ˣ carries on from Ans: 25 then ×10ˣ 3 is 25000.
+  await press(app, 'ac', 'd2', 'd5', 'eq', 'exp', 'd3', 'eq');
+  eq([await seen(), (await result(app)).text], ['Ans×10³', '25000'], 'Ans ×10³');
+  // x² after the power squares the number: (4×10⁻³)² = 1.6×10⁻⁵.
+  await press(app, 'ac', 'd4', 'exp', 'sub', 'd3', 'sq', 'eq');
+  eq((await result(app)).text, '1.6×10⁻⁵', 'x² squares the whole number');
+  // A laptop's keyboard: digits and a first minus go into the box, + steps out.
+  await press(app, 'ac');
+  await page.locator('.calc-expr').focus();
+  await page.keyboard.type('4.7');
+  await press(app, 'exp');
+  await page.keyboard.type('-3+1');
+  eq(await seen(), '4.7×10⁻³+1', 'typed into the box, then out of it');
+  await page.keyboard.press('Enter');
+  eq((await result(app)).text, '1.0047', 'and worked out');
+  await noSideways(app, 'box');
+  await page.screenshot({ path: join(SHOTS, 'box-360-light.png') });
+});
+
 await test('the read-through\'s bar has the icon', async () => {
   current.dark = false;
   const app = await open({ width: 360, hash: '#/t/pendulums/i1/read' });

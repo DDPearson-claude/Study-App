@@ -212,6 +212,28 @@ test('×10ⁿ: E (the EXP key) binds to its number', () => {
   assert.equal(err('1E500'), E.BIG);
 });
 
+test('the ×10ˣ key\'s box (Dan, 7 Dec: "like a casio"): its power is one number with what goes before it', () => {
+  const X = C.MARK + '×10', SEP = C.SEP, BOX = C.BOX;
+  assert.equal(v('4.7' + X + '⁻³'), 0.0047);
+  assert.equal(v('6.02' + X + '²³'), 6.02e23);
+  assert.equal(v('1÷2' + X + '³'), 0.0005, '1 ÷ (2×10³), as on a Casio');
+  near(v('1.6' + X + '⁻¹⁹÷3' + X + '⁸'), 1.6e-19 / 3e8, 1e-40);
+  assert.equal(v(X + '³'), 1000, 'pressed first, it is 10ⁿ');
+  assert.equal(v('Ans' + X + '²', { ans: 5 }), 500, 'after Ans it multiplies');
+  assert.equal(v('(2)' + X + '²'), 200, 'after a bracket too');
+  near(v('π' + X + '²'), Math.PI * 100, 1e-12);
+  assert.equal(v('3' + X + '³k'), 3e6, 'a prefix after the power');
+  near(v('4' + X + '⁻³' + SEP + '²'), 1.6e-5, 1e-20, 'x² after the power squares the number, not the power');
+  // Typed as × 1 0 and a power (no key): plain multiplication, as before.
+  assert.equal(v('1÷2×10³'), 500);
+  assert.equal(v('2^3×10²'), 800);
+  // An empty box says so.
+  assert.equal(err('4' + X + BOX), E.BOX);
+  assert.equal(err('4' + X + '⁻' + BOX), E.BOX);
+  assert.equal(err(X + BOX), E.BOX);
+  assert.equal(err('4' + X + '⁴⁰¹'), E.BIG);
+});
+
 test('Ans is the last answer (0 when there is none)', () => {
   assert.equal(v('Ans×2', { ans: 21 }), 42);
   assert.equal(v('ans+1', { ans: 21 }), 22);

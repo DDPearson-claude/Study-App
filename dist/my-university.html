@@ -3242,7 +3242,7 @@ h1 { font-weight: 700; }
 // ---- src/js/00-core.js ----
 // Core helpers shared by every module. See docs/ARCHITECTURE.md section 3.
 var U = (window.U = window.U || {});
-U.BUILD = "2026-12-07-f8c8d8a";
+U.BUILD = "2026-12-07-46ab148";
 // ---------- switches ----------
 // U.flags.puzzleBox: the puzzle box (60-today.js): Today's box, review sessions (#/review), the
 // Library's and a course page's puzzle rows, the finish screen's puzzle line, the daily review
@@ -12085,8 +12085,9 @@ U.interactive = (function () {
 //   U.calc.closeBrackets(text) -> text with its open brackets closed at the end
 //   U.calc.ERR   the messages, in plain words
 //
-// What it reads: numbers with a point (4.7, .5), a power of ten written with E (2E3, 1.5E-7; the
-// EXP key types E; a lowercase e is always the constant, so 2e−3 is 2e − 3) and an SI prefix
+// What it reads: numbers with a point (4.7, .5), a power of ten written with E (2E3, 1.5E-7; a
+// lowercase e is always the constant, so 2e−3 is 2e − 3) or by the sheet's ×10ˣ key (4.7×10⁻³, its
+// ×10 marked by an invisible MARK, below) and an SI prefix
 // straight after a number (p n u µ m k M G T: 4.7k, 220u, 10m,
 // 2M; m is milli and M mega); π or pi, e, Ans; + − × ÷ (also * /), ^ (2^3^2 is 2^9), ² ³ ⁻¹ and
 // other superscript powers, % (divides by 100), brackets; sin cos tan, their inverses (sin⁻¹,
@@ -12112,6 +12113,7 @@ U.interactive = (function () {
     TAN: 'tan has no value at this angle',
     BIG: 'Too big to work out',
     POWER: 'Missing the power of ten after E',
+    BOX: 'Put the power of ten in the box after ×10',
     POINTS: 'A number can only have one point',
     COMMA: 'Use a point for decimals, not a comma',
     PREFIX: 'Put a prefix straight after a number, like 4.7k',
@@ -12128,6 +12130,16 @@ U.interactive = (function () {
   // {t:'ans'} {t:'pct'} {t:'sup', v: integer power}
   var PREFIX = { p: -12, n: -9, u: -6, 'µ': -6, 'μ': -6, m: -3, k: 3, M: 6, G: 9, T: 12 };
   var SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+  // The sheet's ×10ˣ key (Dan, 7 Dec: "like a casio ... put whatever power I want in that box"):
+  // MARK, an invisible times, then ×10 and the power in superscript (□ while the box is empty), so
+  // 4.7×10⁻³ shows as written and is one number, as E is: 1÷2×10³ is 0.0005. A ×10 typed as × 1 0
+  // (and a power after it) is plain multiplication. SEP ends the power where the x² key follows it.
+  var MARK = '\u2062', SEP = '\u2063', BOX = '□';
+  var BOXED = /^\u2062×10(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)/;
+  function boxPower(z) {
+    if (!z[2]) throw fail(ERR.BOX);
+    return Number(z[2].split('').map(function (c) { return SUP[c]; }).join('')) * (z[1] ? -1 : 1);
+  }
   // Names, longest first, so a run of letters splits greedily ("2sinpi" is 2·sin(π)).
   var NAMES = [
     ['arcsin', 'fn', 'asin'], ['arccos', 'fn', 'acos'], ['arctan', 'fn', 'atan'],
@@ -12144,7 +12156,7 @@ U.interactive = (function () {
     var out = [], i = 0, n = s.length;
     while (i < n) {
       var c = s[i];
-      if (/\s/.test(c)) { i++; continue; }
+      if (/\s/.test(c) || c === SEP) { i++; continue; }
       // A number: digits with one point, then a power of ten (E and a whole number), then a prefix.
       // Only E (or ᴇ) is the power of ten. A lowercase e is always the constant, so the sheet's e key
       // means e wherever it goes: 2e−3 is 2e − 3, never 0.002 (a laptop's 1.5e3 is typed 1.5E3).
@@ -12159,6 +12171,10 @@ U.interactive = (function () {
           if (x) { exp = Number(x[2]) * (x[1] && x[1] !== '+' ? -1 : 1); i += x[0].length; }
           else if (!isLetter(s[i + 1]) || s[i] === 'ᴇ') throw fail(ERR.POWER);
         }
+        if (s[i] === MARK) {
+          var z = BOXED.exec(s.slice(i));
+          if (z && s.substr(i + 1, 3) === '×10') { exp += boxPower(z); i += z[0].length; }
+        }
         var p = s[i];
         if (Object.prototype.hasOwnProperty.call(PREFIX, p) && !isLetter(s[i + 1])) { exp += PREFIX[p]; i++; }
         // Far past a double's range: too big, or as good as nothing.
@@ -12166,6 +12182,19 @@ U.interactive = (function () {
         out.push({ t: 'num', v: exp < -400 ? 0 : Number(mant + 'e' + exp) });
         continue;
       }
+      // The ×10ˣ key's power of ten not straight after a number: on its own (pressed first) it is
+      // the number 10ⁿ; after Ans, π, a bracket or a power it multiplies (Ans×10³ is Ans × 1000).
+      if (c === MARK) {
+        var w = BOXED.exec(s.slice(i));
+        if (!w || s.substr(i + 1, 3) !== '×10') { i++; continue; }
+        var e2 = boxPower(w), prev = out[out.length - 1];
+        if (e2 > 400) throw fail(ERR.BIG);
+        if (prev && /^(num|rp|const|ans|pct|sup)$/.test(prev.t)) out.push({ t: 'op', v: '*' });
+        out.push({ t: 'num', v: e2 < -400 ? 0 : Number('1e' + e2) });
+        i += w[0].length;
+        continue;
+      }
+      if (c === BOX) throw fail(ERR.BOX);
       // The power of ten on its own (EXP pressed first): 1E3.
       if ((c === 'E' || c === 'ᴇ') && !isLetter(s[i + 1])) {
         var y = /^[Eᴇ]([+\-−]?)(\d+)/.exec(s.slice(i));
@@ -12494,7 +12523,7 @@ U.interactive = (function () {
     return (value < 0 ? '-' : '') + s;
   }
 
-  U.calc = { evaluate: evaluate, format: format, plain: plain, closeBrackets: closeBrackets, tokenize: tokenize, ERR: ERR, MAX_LEN: MAX_LEN };
+  U.calc = { MARK: MARK, SEP: SEP, BOX: BOX, evaluate: evaluate, format: format, plain: plain, closeBrackets: closeBrackets, tokenize: tokenize, ERR: ERR, MAX_LEN: MAX_LEN };
 })();
 
 // ---- src/js/46-calc-sheet.js ----
@@ -12554,7 +12583,7 @@ U.interactive = (function () {
   // ---------- keys ----------
   // Seven to a row, five rows: powers, roots, brackets and logs along the top; trig and the prefixes
   // down the left; then a school calculator's own block (7 8 9 DEL AC / 4 5 6 × ÷ / 1 2 3 + − /
-  // 0 . ×10ⁿ Ans =). op: after a result the key carries on from Ans ("Ans×"); the others start a new
+  // 0 . ×10ˣ Ans =). op: after a result the key carries on from Ans ("Ans×"); the others start a new
   // sum. alt: what the key does while 2nd (in the top row) is on; its label changes to say so.
   function key(id, label, aria, ins, kind, extra) { return Object.assign({ id: id, label: label, aria: aria, ins: ins, kind: kind || 'fn' }, extra || {}); }
   function digit(d) { return key('d' + d, d, null, d, 'num'); }
@@ -12588,7 +12617,7 @@ U.interactive = (function () {
     key('pi', 'π', 'pi', 'π', 'fn', { alt: key('e', 'e', 'e, 2.718', 'e') }),
     key('u', 'µ', 'µ, micro', 'µ', 'pre', { alt: key('p', 'p', 'p, pico', 'p', 'pre') }),
     digit('0'), key('dot', '.', 'point', '.', 'num'),
-    key('exp', '×10ⁿ', '×10ⁿ, times ten to the power', 'E', 'fn'),
+    key('exp', '×10ˣ', '×10 to the power: type the power into its box', null, 'fn', { act: 'exp', op: true }),
     key('ans', 'Ans', 'Ans, the last answer', 'Ans', 'fn'),
     key('eq', '=', 'equals', null, 'eq', { act: 'equals' }),
   ];
@@ -12728,8 +12757,8 @@ U.interactive = (function () {
     S.error = ''; S.value = null;
     render();
   }
-  // The name or symbol just before the caret goes as one (sin⁻¹(, Ans, ×10ⁿ's E), else one character.
-  var UNITS = /(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|log\(|ln\(|abs\(|10\^\(|e\^\(|√\(|∛\(|Ans|⁻¹)$/;
+  // The name or symbol just before the caret goes as one (sin⁻¹(, Ans, an empty ×10 box), else one character.
+  var UNITS = /(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|log\(|ln\(|abs\(|10\^\(|e\^\(|√\(|∛\(|Ans|\u2063?⁻¹|\u2063[²³]|\u2062×10⁻?□)$/;
   function backspace() {
     S.done = false; S.error = ''; S.value = null;
     var r = caretRange(), a = r[0], b = r[1];
@@ -12741,6 +12770,71 @@ U.interactive = (function () {
     S.caret = a;
     render();
   }
+  // ---------- the ×10ˣ box (Dan, 7 Dec: "like a casio ... put whatever power I want in that box") ----------
+  // The key puts ×10 and an empty box (□) at the caret, the caret in the box. While the caret is in
+  // it, digits go in as the power (superscript), a minus first makes it negative, DEL takes the power
+  // back a digit at a time and then the box; any other key steps out of the box and goes in after it.
+  // In the sum it is U.calc.MARK + '×10' + the power, so it is one number, as on a Casio.
+  var SUPS = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+  var IN_BOX = /\u2062×10(⁻?)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)$/;
+  function setCaret(c) {
+    S.caret = c;
+    if (el && document.activeElement === el.expr) try { el.expr.setSelectionRange(c, c); } catch (e) { /* fine */ }
+  }
+  // -> {at, start, sign, digits} when the caret is in a ×10 box, else null.
+  function inBox() {
+    if (S.done) return null;
+    var r = caretRange();
+    if (r[0] !== r[1]) return null;
+    var m = IN_BOX.exec(S.expr.slice(0, r[0]));
+    return m ? { at: r[0], start: r[0] - m[0].length, sign: !!m[1], digits: m[2] } : null;
+  }
+  function edit(text, caret) {
+    S.expr = text.slice(0, C.MAX_LEN); S.caret = Math.min(S.expr.length, caret);
+    S.done = false; S.error = ''; S.value = null;
+    render();
+  }
+  function typeExp() {
+    var start = S.done ? 'Ans' : null, r = start ? [3, 3] : caretRange();
+    var text = start || S.expr;
+    edit(text.slice(0, r[0]) + C.MARK + '×10' + C.BOX + text.slice(r[1]), r[0] + 4);
+  }
+  // A digit, or the power's minus, into the box (taking the place of □).
+  function typeSup(ch, bx) {
+    var t = S.expr, c = bx.at, after = t.slice(c);
+    if (after[0] === C.BOX) after = after.slice(1);
+    var keep = ch === '-' ? C.BOX : '';
+    edit(t.slice(0, c) + SUPS[ch] + keep + after, c + 1);
+  }
+  function backBox(bx) {
+    var t = S.expr, c = bx.at;
+    if (bx.digits || bx.sign) {
+      var before = t.slice(0, c - 1), after = t.slice(c);
+      // The box comes back once its power's digits are gone (none left after the caret either).
+      var gone = bx.digits.length === 1 || (!bx.digits && bx.sign);
+      if (gone && !/^[⁰¹²³⁴⁵⁶⁷⁸⁹□]/.test(after)) after = C.BOX + after;
+      edit(before + after, c - 1);
+    } else {
+      var rest = t.slice(c);
+      if (rest[0] === C.BOX) rest = rest.slice(1);
+      edit(t.slice(0, bx.start) + rest, bx.start);
+    }
+  }
+  // Out of the box: past it when it is still empty; a power key after a power is kept apart from it.
+  function leaveBox(bx, text) {
+    if (S.expr[bx.at] === C.BOX) setCaret(bx.at + 1);
+    return bx.digits && /^[²³⁻]/.test(text) ? C.SEP + text : text;
+  }
+  // A key or a typed character, with the box's rules first. -> true when the box took it.
+  function boxKey(ch, isBack) {
+    var bx = inBox();
+    if (!bx) return false;
+    if (isBack) { backBox(bx); return true; }
+    if (/^\d$/.test(ch)) { typeSup(ch, bx); return true; }
+    if ((ch === '−' || ch === '-') && !bx.sign && !bx.digits) { typeSup('-', bx); return true; }
+    if (ch === '.') { say('The power of ten is a whole number'); return true; }
+    return false;
+  }
   function clearAll() {
     S.expr = ''; S.caret = 0; S.done = false; S.value = null; S.error = '';
     render();
@@ -12750,10 +12844,13 @@ U.interactive = (function () {
     var on = S.shift && k.alt ? k.alt : k;
     S.shift = false;
     if (S.view === 'hist') S.view = 'keys';
-    if (on.act === 'clear') clearAll();
-    else if (on.act === 'back') backspace();
-    else if (on.act === 'equals') equals();
-    else typeIn(on.ins, !!on.op);
+    if (on.act === 'clear') { clearAll(); return; }
+    if (on.act === 'equals') { equals(); return; }
+    if (on.act === 'exp') { typeExp(); return; }
+    if (boxKey(on.kind === 'num' ? on.ins : on.id === 'sub' ? '−' : '', on.act === 'back')) return;
+    if (on.act === 'back') { backspace(); return; }
+    var bx = inBox();
+    typeIn(bx ? leaveBox(bx, on.ins) : on.ins, !!on.op);
   }
   // Works the sum out. Brackets still open are closed at the end (as a school calculator does) and
   // shown so. -> true when there is a result.
@@ -12789,6 +12886,10 @@ U.interactive = (function () {
   function onExprKey(e) {
     if (e.key === 'Enter') { e.preventDefault(); equals(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // In a ×10 box: digits and a first minus are the power, Backspace takes it back; anything else
+    // typed goes in after the box.
+    if ((e.key.length === 1 || e.key === 'Backspace') && boxKey(e.key, e.key === 'Backspace')) { e.preventDefault(); return; }
+    if (e.key.length === 1 && e.key !== ' ') { var bx = inBox(); if (bx) { e.preventDefault(); typeIn(leaveBox(bx, normal(e.key)), false); return; } }
     if (S.done && e.key.length === 1) { e.preventDefault(); typeIn(normal(e.key), OPS.test(e.key)); return; }
     if (S.done && /^(Backspace|Delete|Arrow|Home|End)/.test(e.key)) { S.done = false; S.value = null; drawResult(); }
   }
@@ -12801,8 +12902,10 @@ U.interactive = (function () {
     if (e.key.length === 1 && e.key !== ' ') {
       e.preventDefault();
       focusSum();
-      typeIn(normal(e.key), S.done && OPS.test(e.key));
-    } else if (e.key === 'Backspace') { e.preventDefault(); focusSum(); backspace(); }
+      if (boxKey(e.key, false)) return;
+      var bx = inBox();
+      typeIn(bx ? leaveBox(bx, normal(e.key)) : normal(e.key), S.done && OPS.test(e.key));
+    } else if (e.key === 'Backspace') { e.preventDefault(); focusSum(); if (!boxKey('', true)) backspace(); }
   }
   function focusSum() { try { el.expr.focus({ preventScroll: true }); } catch (e) { /* fine */ } }
 
