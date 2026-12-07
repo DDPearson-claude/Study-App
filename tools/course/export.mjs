@@ -32,8 +32,10 @@ const lessons = {}, guides = {};
 if (existsSync(join(O, 'case.json'))) db[`topics/${TID}/case/file`] = J('case.json');
 // --fresh: each lesson's working body (<iid>.body.final.html), so a reader sees an edit before it is assembled.
 const fresh = process.argv.includes('--fresh');
+// and its working texts (<iid>.lesson.verified.json, else .lesson.final.json: explanation, practice, what you're looking at).
+const textOf = (i) => { if (!fresh) return null; for (const f of [`${i}.lesson.verified.json`, `${i}.lesson.final.json`]) if (existsSync(join(ROOT, DIR, f))) return JSON.parse(readFileSync(join(ROOT, DIR, f), 'utf8')); return null; };
 const bodyOf = (i) => { const f = join(ROOT, DIR, `${i}.body.final.html`); return fresh && existsSync(f) ? readFileSync(f, 'utf8') : null; };
-for (const i of ideas) { lessons[i] = J(`lesson-${i}.json`); if (bodyOf(i)) lessons[i] = Object.assign({}, lessons[i], { interactive: Object.assign({}, lessons[i].interactive, { html: bodyOf(i) }) }); db[`topics/${TID}/lessons/${i}`] = lessons[i]; if (existsSync(join(O, `guide-${i}.json`))) { guides[i] = J(`guide-${i}.json`); db[`topics/${TID}/guide/${i}`] = guides[i]; } }
+for (const i of ideas) { lessons[i] = J(`lesson-${i}.json`); if (bodyOf(i)) lessons[i] = Object.assign({}, lessons[i], { interactive: Object.assign({}, lessons[i].interactive, { html: bodyOf(i) }) }); if (textOf(i)) lessons[i] = Object.assign({}, lessons[i], { lesson: textOf(i) }); db[`topics/${TID}/lessons/${i}`] = lessons[i]; if (existsSync(join(O, `guide-${i}.json`))) { guides[i] = J(`guide-${i}.json`); db[`topics/${TID}/guide/${i}`] = guides[i]; } }
 const app = await openApp({ width: 360, height: 800, file: APP, config: { db } });
 const p = app.page;
 await p.goto(app.url('#/'));

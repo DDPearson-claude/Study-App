@@ -48,7 +48,7 @@ const lessonOf = (x) => x && x.lesson && typeof x.lesson === 'object' && 'status
 
 const cmd = process.argv[2];
 const dir = arg('dir');
-if (!cmd || !dir) { console.error('usage: assemble.mjs finalise|docs --dir <build dir> [--idea iN] [--tid tid]'); process.exit(2); }
+if (!cmd || !dir) { console.error('usage: assemble.mjs finalise|check|docs --dir <build dir> [--idea iN] [--tid tid]'); process.exit(2); }
 const topic = read(join(dir, 'topic.json'));
 const research = existsSync(join(dir, 'research.json')) ? read(join(dir, 'research.json')) : null;
 const mode = U.prompts.modeOf(topic.mode);
@@ -75,6 +75,22 @@ if (cmd === 'finalise') {
   writeFileSync(join(dir, iid + '.lesson.final.json'), JSON.stringify(r.lesson, null, 2) + '\n');
   console.log(JSON.stringify({ ok: r.problems.length === 0, problems: r.problems, soft: r.soft, warnings: r.warnings, file: join(dir, iid + '.lesson.final.json') }, null, 2));
   process.exit(U.validate.hard(r.problems).length ? 1 : 0);
+}
+
+// check: validates one lesson as docs would (its .lesson.verified.json, else .lesson.final.json),
+// so an edit to a lesson's own text can be checked without assembling the whole course.
+if (cmd === 'check') {
+  const iid = arg('idea');
+  const idea = (topic.ideas || []).find((i) => i.id === iid);
+  if (!idea) { console.error('no idea ' + iid + ' in topic.json'); process.exit(2); }
+  const vf = join(dir, iid + '.lesson.verified.json'), ff = join(dir, iid + '.lesson.final.json');
+  const file = existsSync(vf) ? vf : ff;
+  const lesson = lessonOf(read(file));
+  const lr = research ? U.prompts.lessonResearch(research, iid, idea.deps, topic.ideas) : null;
+  const v = U.validate.lesson(lesson, { iid, sources: lr && lr.sources.length ? lr.sources : null, final: true, mode, kind: idea.kind, caseFile });
+  const problems = listOf(v), hard = U.validate.hard(problems);
+  console.log(JSON.stringify({ ok: hard.length === 0, file, hard, soft: Array.from(problems.soft || []), warnings: Array.from((v && v.warnings) || []) }, null, 2));
+  process.exit(hard.length ? 1 : 0);
 }
 
 if (cmd === 'docs') {
