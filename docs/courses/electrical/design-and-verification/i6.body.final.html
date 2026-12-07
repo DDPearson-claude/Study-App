@@ -21,7 +21,7 @@
   .scene .bolt { fill: none; stroke: var(--k-warn); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
   .scene .axis { stroke: var(--k-strong); stroke-width: 1.5; }
   .scene .b0 { fill: var(--k-warn); fill-opacity: .22; }
-  .scene .b1 { fill: var(--k-fill2); }
+  .scene .b1 { fill: var(--k-warn); fill-opacity: .09; }
   .scene .b2 { fill: var(--k-fill1); }
   .scene .ia { stroke: var(--k-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
   .scene .dot { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
@@ -56,10 +56,23 @@
   .fb .sl { font-size: .95rem; color: var(--k-muted); }
   .why { line-height: 1.6; }
   .debate > * + * { margin-top: 4px; }
-  #stepbox.enter, .wl .w.enter { animation: screen-in .35s ease-out both; }
+  .foot { font-size: .92rem; color: var(--k-muted); line-height: 1.5; }
+  /* The worked lines: a numbered step in small words, then the whole expression written again. */
+  .wl > * + * { margin-top: 6px; }
+  .wl .wt { display: block; font-size: .95rem; color: var(--k-muted); }
+  .wl .wh { font-weight: 700; }
+  .fb .ws { margin: 0; }
+  /* The VIR triangle (Dan, 7 Dec): V at the top, I and Zs side by side below; cover the one you want. */
+  .tri-box { display: grid; justify-items: center; gap: 4px; }
+  .tri-box svg { display: block; width: 150px; max-width: 48%; height: auto; }
+  .tri-box .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .tri-box .cover { fill: var(--k-accent2); }
+  .tri-box .tl { font: 700 17px var(--k-font); fill: var(--k-ink); }
+  .tri-box .tc { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.4; text-align: center; }
+  #stepbox.enter, .wl p.arrive { animation: screen-in .35s ease-out both; }
   @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  html.k-testing #stepbox.enter, html.k-testing .wl .w.enter { animation: none; }
-  @media (prefers-reduced-motion: reduce) { #stepbox.enter, .wl .w.enter { animation: none; } }
+  html.k-testing #stepbox.enter, html.k-testing .wl p.arrive { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, .wl p.arrive { animation: none; } }
 </style>
 
 <div class="pz" id="pz">
@@ -76,15 +89,13 @@
     <div class="ctl" id="ctl"></div>
     <p class="say" id="say"></p>
     <div class="wk" id="wk"></div>
-    <p class="sub" id="lim"></p>
-    <p class="sub" id="bands"></p>
-    <div class="note why" id="under"></div>
+    <div class="tri-box" id="tri"></div>
+    <div class="wl" id="wsteps"></div>
+    <div id="wnote"></div>
     <div class="rule1" id="rule1"></div>
     <div class="warn-note" id="warn2"></div>
     <div class="rows" id="cards"></div>
     <div class="note debate" id="debate"></div>
-    <div class="rows" id="worked"></div>
-    <div class="row" id="workedgo"></div>
     <div class="picks" id="picks"></div>
     <div id="ans-2a"></div>
     <div id="ans-2b"></div>
@@ -121,7 +132,7 @@
   const MPM = { '2.5': F('g.r1r2.2p5').value, '4': F('g.r1r2.4').value, '6': F('g.r1r2.6').value };
   const CMIN = 0.95, CMAX = 1.1, M70 = 1.2, IN = 25, IA = 10 * IN, ILO = 5 * IN, RUN = 11.4, IMAX = 750;   // the axis stops at 750 A: above it the dot waits at the top
   const RCD = { 30: 1667, 100: 500 };              // Table 41.5, ohms
-  const Z87 = ZMAX.toFixed(2), ZD = ZDB.toFixed(2);
+  const Z87 = ZMAX.toFixed(2), ZD = ZDB.toFixed(2), Z3 = ZDB.toFixed(3);
 
   // The rule: R1+R2 = mΩ/m × multiplier × length ÷ 1000; Zs = Zs at DBP2 + R1+R2; fault current = 230 × 0.95 ÷ Zs.
   // Each line is worked from the rounded figure before it.
@@ -154,8 +165,8 @@
   const ZR = 7.28;                                 // a 6 A type B's maximum Zs (Table 41.3)
   const RC = { right: r2(UO * CMIN / ZR), noC: r2(UO / ZR), cmax: r2(UO * CMAX / ZR) };
   const RECALL_WORK = UO + ' × ' + CMIN + ' ÷ ' + ZR + ' = ' + f2(RC.right) + ' A';
-  // The heater worked example: 3 kW on 15 m of 1.5 mm² 70 °C singles, Ze 0.21 Ω, a 16 A type B.
-  const WH = { mpm: 24.2, mult: 1.2, len: 15, ze: 0.21, zmax: 2.73, ia: 80 };
+  // The heater worked example: 3 kW on 15 m of 1.5 mm² 70 °C singles, Ze 0.21 Ω, a 16 A type B (Ia = 5 × In).
+  const WH = { mpm: 24.2, mult: 1.2, len: 15, ze: 0.21, zmax: 2.73, inr: 16, ia: 80 };
   const wR12 = r3(WH.mpm * WH.mult * WH.len / 1000), wZs = r3(WH.ze + wR12), wI = r2(UO * CMIN / wZs), oI = r2(UO * CMIN / ZE);
   // Section A: the starter-to-motor leg, and the changed-numbers circuit.
   const legR = r3(WH.mpm * M90 * LEG / 1000), atMotor = r3(A0.zs + legR);
@@ -164,59 +175,114 @@
   const chR = r3(MPM['4'] * M70 * CH.len / 1000), chZ = r3(CH.zb + chR);
   const chFixR = r3(MPM['6'] * M70 * CH.len / 1000), chFixZ = r3(CH.zb + chFixR);
 
+  // The worked screens' own lines: the lowest voltage, and the 50 m run worked cold, then warm, then one rung up.
+  const VLO = r2(UO * CMIN), VL = String(VLO);    // 230 × 0.95 = 218.5 V
+  const COLD50 = r2(MPM['2.5'] * 50), WARM50 = r2(COLD50 * M90), R50 = r3(WARM50 / 1000);
+  const I50 = r2(VLO / W50.zs);
+  const M25 = MPM['2.5'], M4 = MPM['4'];
+
+  // Every worked answer as First / Next / Last, each with its line of working.
+  const W_REC = ['First, take the lowest voltage: ' + UO + ' × ' + CMIN + ' = ' + VL + ' V.',
+    'Next, cover I in the VIR triangle: I = ' + VL + ' ÷ ' + ZR + '.',
+    'Last, divide: ' + f2(RC.right) + ' A. That is the breaker\'s Ia of 30 A.'];
+  const W_CHK = ['First, work R1+R2 hot: ' + M25 + ' × ' + M90 + ' × 40 ÷ 1000 = ' + f3(C40h.r12) + ' Ω.',
+    'Next, add the practice ' + ZD + ' Ω at DBP2: Zs = ' + Z3 + ' + ' + f3(C40h.r12) + ' = ' + f3(C40h.zs) + ' Ω.',
+    'Last, compare: ' + f3(C40h.zs) + ' Ω is over ' + Z87 + ' Ω, so the run fails.'];
+  const W_2A = ['First, work the cable: ' + M25 + ' × ' + M90 + ' × ' + f1(RUN) + ' ÷ 1000 = ' + f3(A0.r12) + ' Ω.',
+    'Next, start from DBP2: Zs = ' + Z3 + ' + ' + f3(A0.r12) + '.',
+    'Last, add: Zs = ' + f2a.text + '.'];
+  const W_2B = ['First, take the lowest voltage: ' + UO + ' × ' + CMIN + ' = ' + VL + ' V.',
+    'Next, cover I in the triangle: I = ' + VL + ' ÷ ' + f3(f2a.value) + '.',
+    'Last, divide: I = ' + f2b.text + '.'];
+  const W_CH = ['First, work the cable with the 70 °C multiplier: ' + M4 + ' × ' + M70.toFixed(2) + ' × ' + CH.len + ' ÷ 1000 = ' + f3(chR) + ' Ω.',
+    'Next, add the board: Zs = ' + CH.zb.toFixed(2) + ' + ' + f3(chR) + '.',
+    'Last, add: Zs = ' + fCh.text + '.'];
+
   // ---------- the lesson: SHOW steps teach, DO steps ask ----------
   const O_NOC = f2(RC.noC) + ' A: ' + UO + ' ÷ ' + ZR, O_RIGHT = f2(RC.right) + ' A: ' + UO + ' × ' + CMIN + ' ÷ ' + ZR, O_CMAX = f2(RC.cmax) + ' A: ' + UO + ' × ' + CMAX + ' ÷ ' + ZR;
   const O_HOT = f3(C40h.zs) + ' Ω: the limit assumes conductors at working temperature';
   const O_COLD = f3(C40c.zs) + ' Ω: the cable is installed at 20 °C';
   const O_EITHER = 'Either: the gap is only rounding';
-  const ASSUME_WHY = 'Assume the motor is fed from DBP2 through the 25 A type C breaker from lesson 3. The cable to the starter is a 2.5 mm² line with a 2.5 mm² cpc, 90 °C thermosetting singles in conduit. Take Zs at DBP2 as ' + ZD + ' Ω for practice. On a real job, measure it or work it out from the submain\'s design.';
-  const ASSUME_A = 'Assume these for the motor circuit. DBP2 to the starter is ' + f1(RUN) + ' m on plan. That is approximate. A real design adds the vertical runs. The cable is a 2.5 mm² line with a 2.5 mm² cpc, 90 °C thermosetting singles in conduit. Zs at DBP2 is the practice ' + ZD + ' Ω. Use ' + MPM['2.5'] + ' mΩ/m and a multiplier of ' + M90 + '.';
+  const ASSUME_A = 'Assume these for the motor circuit. DBP2 to the starter is ' + f1(RUN) + ' m on plan. That is approximate. A real design adds the vertical runs. The cable is a 2.5 mm² line with a 2.5 mm² cpc, 90 °C thermosetting singles in conduit. Zs at DBP2 is the practice ' + ZD + ' Ω. Use ' + M25 + ' mΩ/m and a multiplier of ' + M90 + '.';
   const Q2A = '(a) Determine, for the motor circuit, the total earth fault loop impedance (Zs) at the starter.';
   const Q2B = '(b) Determine if the value of earth fault loop impedance is acceptable.';
-  const CH_Q = 'A single-phase circuit is wired in 70 °C thermoplastic singles in conduit: a 4 mm² line and a 4 mm² cpc, ' + CH.len + ' m long. A 25 A type C breaker to BS EN 60898 protects it. Its maximum Zs is ' + Z87 + ' Ω. Zs at its board is ' + CH.zb.toFixed(2) + ' Ω. Use ' + MPM['4'] + ' mΩ/m for the 4 mm² pair. Determine the total earth fault loop impedance, and whether it is acceptable.';
-  const WK_TEXT = 'A 3 kW immersion heater on ' + WH.len + ' m of 1.5 mm² 70 °C thermoplastic singles in conduit. Ze is ' + WH.ze + ' Ω. A 16 A type B breaker protects it, on a TN-S supply. It is a final circuit under 32 A, so it has 0.4 s.';
-  const HIGH_TEXT = 'Stretch the motor\'s run to 50 m. Zs is ' + f3(W50.zs) + ' Ω, over ' + Z87 + ' Ω. The fault current is ' + f2(W50.ifl) + ' A, under ' + IA + ' A. Zs at DBP2 is still the practice ' + ZD + ' Ω. There are four ways out.';
+  const CH_Q = 'A single-phase circuit is wired in 70 °C thermoplastic singles in conduit: a 4 mm² line and a 4 mm² cpc, ' + CH.len + ' m long. A 25 A type C breaker to BS EN 60898 protects it. Its maximum Zs is ' + Z87 + ' Ω. Zs at its board is ' + CH.zb.toFixed(2) + ' Ω. Use ' + M4 + ' mΩ/m for the 4 mm² pair. Determine the total earth fault loop impedance, and whether it is acceptable.';
+
+  const T_FOR = 'Will this circuit switch off fast enough if a fault makes its metalwork live? The earlier lessons sized the cable to carry its load. Now check that it clears an *earth fault* within the time allowed. It must, to protect anyone touching that metalwork.';
+  const T_LOOP = 'Where does the fault current go? Round a loop. It goes out on the line conductor, back on the cpc, and home through the supply.\n\n' +
+    'The loop\'s impedance is *Zs = Ze + (R1+R2)*. Read it as: the whole loop, Zs, is the supply\'s part, Ze, plus the line, R1, plus the cpc, R2. The lower Zs is, the more current flows. A circuit fed from a sub-board starts from Zs at that board. For the motor on DBP2, take ' + ZD + ' Ω for practice: Zs = ' + ZD + ' + (R1+R2).';
+  const T_CABLE = 'How much does the cable add? *R1+R2 = mΩ/m × multiplier × length ÷ 1000.* Table I1\'s mΩ/m is for line and cpc together, at 20 °C. A fault comes on a working circuit, and warm copper has more resistance. The *multiplier* brings it up to working temperature. The ÷ 1000 is one rung up the prefix ladder, mΩ to Ω.\n\n' +
+    'Take 50 m of the motor\'s 2.5 mm². First, work it cold: ' + M25 + ' × 50 = ' + f2(COLD50) + ' mΩ. Next, warm it up: ' + f2(COLD50) + ' × ' + M90 + ' = ' + f2(WARM50) + ' mΩ. Last, one rung up: ' + f3(R50) + ' Ω.';
+  const T_CUR = 'How much current will the fault draw? Use the VIR triangle, with Zs as the R. V sits on top, I and Zs side by side below. Cover I: I = V ÷ Zs. For V, start from *Uo*, the ' + UO + ' V from line to earth. The supply can sag to ' + VL + ' V, so multiply Uo by *Cmin*, ' + CMIN + '. If the breaker opens on that, it opens on anything higher.\n\n' +
+    'On the 50 m run: First, Zs = ' + Z3 + ' + ' + f3(R50) + ' = ' + f3(W50.zs) + ' Ω. Next, ' + UO + ' × ' + CMIN + ' = ' + VL + ' V. Last, ' + VL + ' ÷ ' + f3(W50.zs) + ' = ' + f2(I50) + ' A.';
+  const T_MAX = 'How big may Zs be? A breaker is sure to open in time only once the current reaches its *Ia*. A type C trips instantly at 5 to 10 times its rating. Take the top, the worst case, as the tables do. Cover Zs in the triangle: maximum Zs = V ÷ Ia.\n\n' +
+    'For the motor\'s ' + IN + ' A type C: First, Ia = 10 × ' + IN + ' = ' + IA + ' A. Next, cover Zs and divide: ' + VL + ' ÷ ' + IA + ' = ' + f3(ZRULE) + ' Ω. Last, Table 41.3 prints it as ' + Z87 + ' Ω. Within that, at least ' + IA + ' A flows.';
+  const T_WHY = 'What does each extra metre do? It adds to R1+R2, so Zs grows and the fault current falls. Here is the motor\'s run from DBP2: a 2.5 mm² line and cpc in 90 °C thermosetting singles, on the ' + IN + ' A type C. Zs at DBP2 is ' + ZD + ' Ω for practice. On a real job, measure it or work it out from the submain\'s design.\n\n' +
+    'The dot is the fault current. From ' + IA + ' A the breaker opens within 0.1 s. From ' + ILO + ' A it may trip instantly. Below that, only its slow thermal part works.';
+  const T_HIGH = 'How do you rescue a run that fails? At 50 m, Zs is ' + f3(W50.zs) + ' Ω, over ' + Z87 + ' Ω, and only ' + f2(W50.ifl) + ' A flows. One way out: bring R1+R2 down. Use bigger conductors, a bigger cpc or a shorter run.\n\n' +
+    'Take a 4 mm² line and cpc, ' + M4 + ' mΩ/m. First, R1+R2 = ' + M4 + ' × ' + M90 + ' × 50 ÷ 1000 = ' + f3(W504.r12) + ' Ω. Next, add the practice ' + ZD + ' Ω at DBP2: Zs = ' + f3(W504.zs) + ' Ω. Last, compare: ' + f3(W504.zs) + ' Ω is within ' + Z87 + ' Ω, so it passes.';
+  const T_TYPEB = 'What if the cable has to stay? Use a breaker that trips instantly on less current. A type B trips instantly at 3 to 5 times its rating, In.\n\n' +
+    'For a ' + IN + ' A type B: First, Ia = 5 × ' + IN + ' = ' + ILO + ' A. Next, cover Zs and divide: ' + VL + ' ÷ ' + ILO + ' = ' + f3(ZB25) + ' Ω. Last, compare: far more room than the type C\'s ' + f3(ZRULE) + ' Ω. On a job, read the real figure from Table 41.3. A type B does not suit this motor, though. Type C was chosen so it rides through the starting current.';
+  const T_RCD = 'What if the cable and the breaker must both stay? There are two more ways out.';
+  const T_WK = 'Now a whole job. A 3 kW immersion heater runs on ' + WH.len + ' m of 1.5 mm² 70 °C thermoplastic singles in conduit, ' + WH.mpm + ' mΩ/m. Ze is ' + WH.ze + ' Ω, on a TN-S supply. A ' + WH.inr + ' A type B protects it, with a maximum Zs of ' + WH.zmax + ' Ω.\n\n' +
+    'These are 70 °C singles, so the multiplier is ' + WH.mult + ', not ' + M90 + '. First, work the cable: ' + WH.mpm + ' × ' + WH.mult + ' × ' + WH.len + ' ÷ 1000 = ' + f3(wR12) + ' Ω. Next, add Ze: Zs = ' + WH.ze + ' + ' + f3(wR12) + ' = ' + f3(wZs) + ' Ω. Last, compare: ' + f3(wZs) + ' Ω is within ' + WH.zmax + ' Ω, so it passes.';
+  const T_WK2 = 'Does it open in time? It is a final circuit under 32 A, so it has 0.4 s. Cover I in the triangle: I = V ÷ Zs.\n\n' +
+    'First, take the lowest voltage: ' + UO + ' × ' + CMIN + ' = ' + VL + ' V. Next, divide: ' + VL + ' ÷ ' + f3(wZs) + ' = ' + f2(wI) + ' A. Last, compare with Ia: 5 × ' + WH.inr + ' = ' + WH.ia + ' A, so it opens within 0.1 s, well inside the 0.4 s allowed.';
 
   const STEPS = [
     { name: 'Do you still have it?', label: 'Do you still have it?',
       task: 'A lighting circuit has a 6 A type B breaker. Its maximum Zs is ' + ZR + ' Ω. At that Zs, how much earth fault current does the design count on?',
-      opts: [O_NOC, O_RIGHT, O_CMAX], want: O_RIGHT, why: RECALL_WORK + ', the breaker\'s Ia of 30 A.',
-      read: RECALL_WORK + ', the breaker\'s Ia. The maximum Zs is the one that still lets Ia flow at the lowest supply voltage.' },
-    { show: true, name: 'What it is for', label: 'What it is for',
-      text: 'The earlier lessons sized the circuit to carry its load. Now ask whether it disconnects on an *earth fault*. It must do so fast enough to protect anyone touching metalwork that has gone live.\n\nThe fault current runs round a loop. It goes out on the line conductor, back on the cpc, and home through the supply. The loop\'s impedance is *Zs = Ze + (R1+R2)*. The lower Zs is, the more current flows. Enough current opens the device within the time allowed.',
-      read: 'Zs = Ze + (R1+R2) must not exceed the device\'s maximum. Then the fault current opens it within 0.4 s for final circuits up to 32 A, or 5 s for distribution circuits.' },
-    { show: true, name: 'The why', label: 'The why: the fault loop, metre by metre', text: ASSUME_WHY,
+      opts: [O_NOC, O_RIGHT, O_CMAX], want: O_RIGHT, why: W_REC.join(' '),
+      read: 'A 6 A type B breaker allows a Zs of up to ' + ZR + ' Ω. At that Zs, what earth fault current does the design count on?' },
+    { show: true, name: 'What it is for', label: 'What it is for', text: T_FOR,
+      read: 'An earth fault must open the device within the time allowed: 0.4 s for final circuits up to 32 A, or up to 5 s for distribution circuits.' },
+    { show: true, name: 'The fault loop', label: 'The fault loop', text: T_LOOP,
+      read: 'The fault loop as a ring: out on the line, R1, to the fault at the starter, back on the cpc, R2, and home through the supply side. Zs = Ze + (R1+R2). For the motor, Zs at DBP2, ' + ZD + ' Ω for practice, takes Ze\'s place.' },
+    { show: true, name: 'What the cable adds', label: 'What the cable adds', text: T_CABLE,
+      read: 'R1+R2 for 50 m of 2.5 mm² line and cpc: ' + M25 + ' × 50 = ' + f2(COLD50) + ' mΩ cold, × ' + M90 + ' = ' + f2(WARM50) + ' mΩ warm, ÷ 1000 = ' + f3(R50) + ' Ω.' },
+    { show: true, name: 'The fault current', label: 'The fault current', text: T_CUR,
+      read: 'The VIR triangle with I covered: I = V ÷ Zs. For the 50 m run, Zs = ' + f3(W50.zs) + ' Ω. At the lowest voltage, ' + VL + ' V, the fault current is ' + VL + ' ÷ ' + f3(W50.zs) + ' = ' + f2(I50) + ' A.' },
+    { show: true, name: 'Maximum Zs', label: 'Maximum Zs', text: T_MAX,
+      read: 'The VIR triangle with Zs covered: maximum Zs = V ÷ Ia. For a ' + IN + ' A type C, Ia = ' + IA + ' A, so ' + VL + ' ÷ ' + IA + ' = ' + f3(ZRULE) + ' Ω, printed as ' + Z87 + ' Ω.' },
+    { show: true, name: 'The why', label: 'The why: the fault loop, metre by metre', text: T_WHY,
       read: 'At ' + f1(RUN) + ' m, Zs is ' + f3(A0.zs) + ' Ω and the fault current ' + f2(A0.ifl) + ' A. Near ' + f1(MAX25) + ' m, Zs reaches ' + Z87 + ' Ω and the current falls to about ' + IA + ' A. At 50 m, 4 mm² brings Zs back to ' + f3(W504.zs) + ' Ω.' },
     { name: 'Check', label: 'Check',
       task: 'The same 2.5 mm² run is now 40 m long. Zs at DBP2 is still the practice ' + ZD + ' Ω. One designer works R1+R2 hot and gets Zs ' + f3(C40h.zs) + ' Ω, a fail. Another leaves out the multiplier and gets ' + f3(C40c.zs) + ' Ω, a pass. Which figure do you compare with ' + Z87 + ' Ω?',
       opts: [O_HOT, O_COLD, O_EITHER], want: O_HOT,
-      why: 'The milliohm figures are for copper at 20 °C. The maximum Zs values assume conductors at working temperature. The multiplier brings R1+R2 up to that.',
-      read: 'Compare the hot figure, ' + f3(C40h.zs) + ' Ω, with ' + Z87 + ' Ω. At 40 m the run fails.' },
-    { show: true, name: 'When Zs is too high', label: 'When Zs is too high', text: HIGH_TEXT,
-      read: 'At 50 m, Zs is ' + f3(W50.zs) + ' Ω and fails. 4 mm² brings it to ' + f3(W504.zs) + ' Ω. An RCD needs far less earth path. Supplementary bonding is the route where the time cannot be met.' },
-    { show: true, name: 'Worked example', label: 'Worked example', text: WK_TEXT,
-      read: 'R1+R2 is ' + f3(wR12) + ' Ω. Zs is ' + f3(wZs) + ' Ω, within ' + WH.zmax + ' Ω. The fault current is ' + f2(wI) + ' A, over the Ia of ' + WH.ia + ' A. So it opens within 0.1 s.' },
+      why: W_CHK.join(' ') + ' The milliohm figures are for copper at 20 °C. The maximum Zs values assume conductors at working temperature. The multiplier brings R1+R2 up to that.',
+      read: 'At 40 m, one designer gets Zs ' + f3(C40h.zs) + ' Ω worked hot, and another ' + f3(C40c.zs) + ' Ω without the multiplier. Which figure do you compare with ' + Z87 + ' Ω?' },
+    { show: true, name: 'When Zs is too high', label: 'When Zs is too high', text: T_HIGH,
+      read: 'At 50 m, Zs is ' + f3(W50.zs) + ' Ω and fails. A 4 mm² line and cpc gives R1+R2 ' + f3(W504.r12) + ' Ω and Zs ' + f3(W504.zs) + ' Ω, a pass.' },
+    { show: true, name: 'A breaker that trips on less', label: 'A breaker that trips on less', text: T_TYPEB,
+      read: 'The triangle with Zs covered: a ' + IN + ' A type B has Ia = 5 × ' + IN + ' = ' + ILO + ' A, so ' + VL + ' ÷ ' + ILO + ' = ' + f3(ZB25) + ' Ω, against the type C\'s ' + f3(ZRULE) + ' Ω.' },
+    { show: true, name: 'An RCD, or bonding', label: 'An RCD, or bonding', text: T_RCD,
+      read: 'An RCD needs far less earth path: Table 41.5 allows ' + RCD[30] + ' Ω at 30 mA. Supplementary bonding is the route where the time cannot be met.' },
+    { show: true, name: 'Worked example', label: 'Worked example: Zs', text: T_WK,
+      read: 'R1+R2 is ' + f3(wR12) + ' Ω. Zs is ' + WH.ze + ' + ' + f3(wR12) + ' = ' + f3(wZs) + ' Ω, within ' + WH.zmax + ' Ω.' },
+    { show: true, name: 'Worked example: the current', label: 'Worked example: the current', text: T_WK2,
+      read: 'With I covered: ' + VL + ' ÷ ' + f3(wZs) + ' = ' + f2(wI) + ' A, over the Ia of ' + WH.ia + ' A. So it opens within 0.1 s.' },
     { name: 'Section A 2(a)', label: 'Section A · Question 2', part: Q2A, task: ASSUME_A + ' ' + Q2A,
-      want: f2a.text, why: f2a.work,
-      read: 'The run from DBP2 to the starter is ' + f1(RUN) + ' m of 2.5 mm² line and cpc. Use ' + MPM['2.5'] + ' mΩ/m and a multiplier of ' + M90 + '. Zs at DBP2 is the practice ' + ZD + ' Ω. What is Zs at the starter?' },
+      want: f2a.text, why: W_2A.join(' '),
+      read: 'The run from DBP2 to the starter is ' + f1(RUN) + ' m of 2.5 mm² line and cpc. Use ' + M25 + ' mΩ/m and a multiplier of ' + M90 + '. Zs at DBP2 is the practice ' + ZD + ' Ω. What is Zs at the starter?' },
     { name: 'Section A 2(b)', label: 'Section A · Question 2', part: Q2B, task: Q2B,
-      want: f2b.text, why: f2b.work,
+      want: f2b.text, why: W_2B.join(' '),
       read: 'Zs at the starter is ' + f2a.text + '. What fault current flows at the lowest supply voltage? Is that Zs acceptable?',
       // The read-through's still: the call made, as the sentence ends.
       still: () => { S[iB].call = 'Acceptable'; K.refresh(); } },
     { kind: 'written', written: 'b1', name: 'Section B (1)', label: 'Section B · Short answer', task: 'A short written answer, in your own words.' },
     { kind: 'written', written: 'b2', name: 'Section B (2)', label: 'Section B · Short answer', task: 'A short written answer, in your own words.' },
     { name: 'Changed numbers', label: 'Section A · Changed numbers', part: CH_Q, task: CH_Q,
-      want: fCh.text, why: fCh.work,
-      read: 'A circuit runs ' + CH.len + ' m in 70 °C singles, a 4 mm² line and cpc at ' + MPM['4'] + ' mΩ/m. Zs at its board is ' + CH.zb.toFixed(2) + ' Ω. Its 25 A type C breaker allows up to ' + Z87 + ' Ω. What is Zs at the far end, and is it acceptable?',
+      want: fCh.text, why: W_CH.join(' '),
+      read: 'A circuit runs ' + CH.len + ' m in 70 °C singles, a 4 mm² line and cpc at ' + M4 + ' mΩ/m. Zs at its board is ' + CH.zb.toFixed(2) + ' Ω. Its 25 A type C breaker allows up to ' + Z87 + ' Ω. What is Zs at the far end, and is it acceptable?',
       // The read-through's still: the call made, as the sentence ends.
       still: () => { S[iCh].call = 'Too high'; K.refresh(); } },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iR = 0, iFor = 1, iWhy = 2, iChk = 3, iHigh = 4, iWk = 5, iA = 6, iB = 7, iB1 = 8, iB2 = 9, iCh = 10, iK = 11;
+  const iR = 0, iFor = 1, iLoop = 2, iCable = 3, iCur = 4, iMax = 5, iWhy = 6, iChk = 7, iHigh = 8, iTypeB = 9, iRcd = 10, iWk = 11, iWk2 = 12,
+    iA = 13, iB = 14, iB1 = 15, iB2 = 16, iCh = 17, iK = 18;
   const S = STEPS.map(() => ({ res: null, pick: null, tries: 0, shown: false, fb: null, call: null }));
-  const WORKING = [iWhy, iChk, iHigh, iWk, iA, iB, iCh];
-  let lastStep = -1, finished = false, lines = 0;
+  const WORKING = [iCable, iCur, iMax, iWhy, iChk, iHigh, iTypeB, iWk, iWk2, iA, iB, iCh];
+  let lastStep = -1, finished = false;
   const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // Text with key terms (*term*) highlighted in amber (the <mark> element), built with K.el, never innerHTML.
@@ -233,7 +299,6 @@
     node.textContent = '';
     String(s || '').split('\n\n').forEach((t) => { if (t) node.appendChild(write(K.el('p'), t)); });
   }
-  const workLines = (w) => String(w || '').split('; ');
 
   // ---------- controls ----------
   const stepper = K.stepper({ id: 'step', label: 'Lesson', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
@@ -263,22 +328,22 @@
       const slips = [f2(RC.noC) + ' A leaves out Cmin.', f2(RC.cmax) + ' A uses Cmax, ' + CMAX + ', in its place.'];
       if (st.pick === d.want) {
         st.res = 'right';
-        st.fb = { ok: true, v: 'Still there.', w: [RECALL_WORK],
-          p: 'That is the breaker\'s *Ia* of 30 A. The maximum Zs is simply the Zs that still lets Ia flow at the lowest supply voltage.', xs: slips };
+        st.fb = { ok: true, v: 'Still there.', w: W_REC,
+          p: 'The maximum Zs is simply the Zs that still lets *Ia* flow at the lowest supply voltage.', xs: slips };
       } else {
         st.res = 'wrong';
         st.fb = st.pick === O_NOC
-          ? { ok: false, v: 'You left out Cmin.', p0: 'The supply can sag to 218.5 V, so the fault current is worked at ' + CMIN + ' of ' + UO + ' V.',
-            w: ['The working: ' + RECALL_WORK], p: 'That is the breaker\'s *Ia* of 30 A. Continue, and the refresh starts from here.' }
+          ? { ok: false, v: 'You left out Cmin.', p0: 'The supply can sag to ' + VL + ' V, so the fault current is worked at ' + CMIN + ' of ' + UO + ' V.',
+            w: W_REC, p: 'That is the breaker\'s *Ia*. Continue, and the refresh starts from here.' }
           : { ok: false, v: 'That is Cmax, ' + CMAX + '.', p0: 'It gives the largest current. You need that for conductor heating, in lesson 7. Whether the breaker opens in time is judged on the smallest current.',
-            w: ['The working: ' + RECALL_WORK], p: 'That is the breaker\'s *Ia* of 30 A. Continue, and the refresh starts from here.' };
+            w: W_REC, p: 'That is the breaker\'s *Ia*. Continue, and the refresh starts from here.' };
       }
     } else if (i === iChk) {
       if (st.res === 'right') return;
       st.pick = d.opts[k];
-      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: 'That\'s it.', p0: d.why }; }
-      else if (st.pick === O_COLD) { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: 'A fault happens on a working, warm circuit. A cold reading is a verification job, checked against lower limits. That comes in lesson 9.' }; }
-      else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: 'The ' + f3(GAP) + ' Ω between them is the whole difference between a pass and a fail here.' }; }
+      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: 'That\'s it.', w: W_CHK, p: 'The milliohm figures are for copper at 20 °C. The maximum Zs values assume conductors at working temperature. The multiplier brings R1+R2 up to that.' }; }
+      else if (st.pick === O_COLD) { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: 'A fault comes on a working, warm circuit. A cold reading is a verification job, checked against lower limits. That comes in lesson 9.' }; }
+      else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: 'The ' + f3(GAP) + ' Ω between them is the whole gap between a pass and a fail here.' }; }
     }
   }
 
@@ -294,32 +359,32 @@
   // An accepted answer that is not the printed figure is told so.
   const differs = (r, f, dp) => r.value != null && Math.abs(r.value - f.value) > 0.5 * Math.pow(10, -dp) + 1e-9;
   const SPEC = {
-    [iA]: { id: '2a', fig: f2a, unit: 'Ω', dp: 3, accept: [ACC2A],
+    [iA]: { id: '2a', fig: f2a, unit: 'Ω', dp: 3, accept: [ACC2A], steps: W_2A,
       slips: [
         { value: f2a1.value, hint: 'You left out the multiplier. The table figures are for cold copper.' },
-        { value: f2a2.value, hint: 'You used Ze, ' + ZE + ' Ω. This circuit starts at DBP2, so start from Zs there.' },
+        { value: f2a2.value, hint: 'You started from Ze, ' + ZE + ' Ω. This circuit starts at DBP2, so start from Zs there.' },
         { value: f2a3.value, hint: M70.toFixed(2) + ' is for 70 °C cable. These singles are 90 °C thermosetting, so use ' + M90 + '.' },
       ],
-      hint: 'Not quite. Work R1+R2 as mΩ/m × multiplier × length ÷ 1000, then add Zs at DBP2.',
+      hint: 'Not quite. First work R1+R2: ' + M25 + ' × ' + M90 + ' × ' + f1(RUN) + ', then one rung up the ladder, ÷ 1000. Then add Zs at DBP2.',
       rightNote: (r) => (differs(r, f2a, 3) ? ACC2A.toFixed(2) + ' Ω is ' + f2a.text + ' rounded to two places. Part (b) starts from ' + f2a.text + '.' : ''),
       missNote: 'Part (b) starts from ' + f2a.text + '.',
       after: 'Take the starter-to-motor leg as ' + LEG.toFixed(1) + ' m, another practice value. In 1.5 mm² with a 1.5 mm² cpc it adds ' + WH.mpm + ' × ' + M90 + ' × ' + LEG + ' ÷ 1000 = ' + f3(legR) + ' Ω. Zs at the motor is ' + f3(atMotor) + ' Ω, still inside.' },
-    [iB]: { id: '2b', fig: f2b, unit: 'A', dp: 2, accept: [ACC2B],
+    [iB]: { id: '2b', fig: f2b, unit: 'A', dp: 2, accept: [ACC2B], steps: W_2B,
       slips: [
         { value: f2b1.value, hint: 'You left out Cmin.' },
         { value: f2b2.value, hint: 'That is Cmax. It is for conductor heating, in lesson 7.' },
       ],
-      hint: 'Not quite. The fault current is ' + UO + ' × ' + CMIN + ' ÷ Zs.',
+      hint: 'Not quite. Cover I in the triangle: the fault current is ' + UO + ' × ' + CMIN + ' ÷ Zs.',
       rightNote: (r) => (differs(r, f2b, 2) ? 'That comes from the unrounded Zs, ' + ZUN.toFixed(5) + ' Ω. Worked from the ' + f2a.text + ' shown, it is ' + f2b.text + '.' : ''),
       missNote: '',
       after: f2b.text + ' is well over the ' + IA + ' A that opens the breaker within 0.1 s. And ' + f2a.text + ' is within ' + Z87 + ' Ω. So it is acceptable. This rests on the practice ' + ZD + ' Ω at DBP2. The run could grow to near ' + fMax.text + ' before it failed.' },
-    [iCh]: { id: 'l6.A.changed', fig: fCh, unit: 'Ω', dp: 3, accept: [],
+    [iCh]: { id: 'l6.A.changed', fig: fCh, unit: 'Ω', dp: 3, accept: [], steps: W_CH,
       slips: [
         { value: fCh1.value, hint: 'You left out the multiplier. That turns a fail into a false pass.' },
         { value: fCh2.value, hint: M90 + ' is for 90 °C cable. These are 70 °C singles, so use ' + M70.toFixed(2) + '.' },
         { value: fCh3.value, hint: 'That is R1+R2 alone. Add the board\'s ' + CH.zb.toFixed(2) + ' Ω.' },
       ],
-      hint: 'Not quite. Work R1+R2 with the 70 °C multiplier, then add Zs at the board.',
+      hint: 'Not quite. First work R1+R2 with the 70 °C multiplier, ' + M70.toFixed(2) + '. Then add Zs at the board.',
       rightNote: () => '', missNote: '',
       after: 'That is over ' + Z87 + ' Ω, so it is too high. Go up to a 6 mm² line and cpc: ' + MPM['6'] + ' × ' + M70.toFixed(2) + ' × ' + CH.len + ' ÷ 1000 = ' + f3(chFixR) + ' Ω. Zs is then ' + f3(chFixZ) + ' Ω, inside. Or add an RCD.' },
   };
@@ -331,12 +396,12 @@
       onCheck: (r) => {
         const st = S[i];
         if (st.shown) return;
-        if (r.state === 'right') { st.res = 'right'; st.fb = { ok: true, v: 'Right.', w: workLines(sp.fig.work), p: sp.rightNote(r) }; }
+        if (r.state === 'right') { st.res = 'right'; st.fb = { ok: true, v: 'Right.', w: sp.steps, p: sp.rightNote(r) }; }
         else if (r.state === 'wrong') {
           st.tries += 1;
           if (st.tries >= 2) {
             st.shown = true; st.res = 'shown';
-            st.fb = { ok: false, v: 'Here is the working.', p0: r.hint || '', w: workLines(sp.fig.work), p: sp.missNote };
+            st.fb = { ok: false, v: 'Here is the working.', p0: r.hint || '', w: sp.steps, p: sp.missNote };
             a.reveal();
           } else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite. One more go.', p0: r.hint || sp.hint }; }
         } else { st.res = r.state; st.fb = null; }
@@ -376,28 +441,77 @@
     if (typeof K.complete === 'function') K.complete();
   } });
 
-  // ---------- the worked example, a line at each press ----------
-  const WLINES = [
-    'A 1.5 mm² line and cpc is ' + WH.mpm + ' mΩ/m, and the multiplier is ' + WH.mult + '.',
-    'R1+R2 = ' + WH.mpm + ' × ' + WH.mult + ' × ' + WH.len + ' ÷ 1000 = ' + f3(wR12) + ' Ω',
-    'Zs = ' + WH.ze + ' + ' + f3(wR12) + ' = ' + f3(wZs) + ' Ω, within the breaker\'s ' + WH.zmax + ' Ω',
-    'Fault current = ' + UO + ' × ' + CMIN + ' ÷ ' + f3(wZs) + ' = ' + f2(wI) + ' A',
-    'That is over its Ia of ' + WH.ia + ' A. So it opens within 0.1 s, well inside the 0.4 s allowed.',
-    'The same rule at the showroom\'s origin, where Ze is ' + ZE + ' Ω: ' + UO + ' × ' + CMIN + ' ÷ ' + ZE + ' = ' + f2(oI) + ' A',
-  ];
-  const wlines = [];
-  (function () {
-    const box = K.el('div', { class: 'wl' }, K.el('p', { class: 'k-label' }, 'The heater, a line at each press'));
-    WLINES.forEach((t) => { const w = K.el('p', { class: 'w' }, t); box.appendChild(w); wlines.push(w); });
-    el('worked').appendChild(box);
-  })();
-  const cutNote = K.el('p', { class: 'sub' }, 'You may have ' + fWr.value.toFixed(3).slice(0, 4) + ' Ω, ' + fWz.value.toFixed(3).slice(0, 4) + ' Ω and 341.4 A written down. Those figures were rounded down partway through. The pass is the same.');
-  el('worked').appendChild(cutNote);
-  const nextLine = K.button({ label: 'Show', into: '#workedgo', press: () => {
-    if (at() !== iWk || lines >= wlines.length) return;
-    const w = wlines[lines]; lines += 1;
-    w.classList.remove('enter'); void w.offsetWidth; w.classList.add('enter');
-  } });
+  // ---------- the worked screens: numbered lines, the whole expression written again after each ----------
+  // The VIR triangle (Dan, 7 Dec: "cover whichever one you want"): V at the top, I and Zs side by side below.
+  const TRI_I = { cover: 'I', say: 'Cover I: I = V ÷ Zs' };
+  const TRI_Z = { cover: 'Zs', say: 'Cover Zs: Zs = V ÷ I' };
+  function triSvg(t) {
+    const g = K.svg('svg', { viewBox: '0 0 160 100', role: 'img', 'aria-label': 'The VIR triangle: V at the top, I and Zs side by side below, ' + t.cover + ' covered. ' + t.say + '.' });
+    const add2 = (tag, a, s) => { const n = K.svg(tag, a); if (s != null) n.textContent = s; g.appendChild(n); return n; };
+    add2('path', { d: 'M80 6 L154 94 L6 94 Z', class: 'tri' });
+    add2('line', { x1: 43, y1: 50, x2: 117, y2: 50, class: 'tri' });
+    add2('line', { x1: 80, y1: 50, x2: 80, y2: 94, class: 'tri' });
+    [['V', 80, 40], ['I', 56, 82], ['Zs', 104, 82]].forEach((c) => {
+      if (c[0] === t.cover) add2('rect', { x: c[1] - 14, y: c[2] - 19, width: 28, height: 24, rx: 4, class: 'cover' });
+      else add2('text', { x: c[1], y: c[2], 'text-anchor': 'middle', class: 'tl' }, c[0]);
+    });
+    return g;
+  }
+  const WS = {
+    [iCable]: { h: '50 m of 2.5 mm² line and cpc: ' + M25 + ' mΩ/m, multiplier ' + M90, lines: [
+      ['', 'R1+R2 = ' + M25 + ' × ' + M90 + ' × 50 ÷ 1000'],
+      ['1  Work it cold: ' + M25 + ' × 50 = ' + f2(COLD50) + ' mΩ', 'R1+R2 = ' + f2(COLD50) + ' × ' + M90 + ' ÷ 1000'],
+      ['2  Warm it up: ' + f2(COLD50) + ' × ' + M90 + ' = ' + f2(WARM50) + ' mΩ', 'R1+R2 = ' + f2(WARM50) + ' ÷ 1000'],
+      ['3  One rung up the ladder, mΩ to Ω', 'R1+R2 = ' + f3(R50) + ' Ω']] },
+    [iCur]: { tri: TRI_I, h: '50 m of 2.5 mm², with the practice ' + ZD + ' Ω at DBP2', lines: [
+      ['', 'I = ' + UO + ' × ' + CMIN + ' ÷ (' + Z3 + ' + ' + f3(R50) + ')'],
+      ['1  Add up the loop: ' + Z3 + ' + ' + f3(R50) + ' = ' + f3(W50.zs) + ' Ω', 'I = ' + UO + ' × ' + CMIN + ' ÷ ' + f3(W50.zs)],
+      ['2  Take the lowest voltage: ' + UO + ' × ' + CMIN + ' = ' + VL + ' V', 'I = ' + VL + ' ÷ ' + f3(W50.zs)],
+      ['3  Divide', 'I = ' + f2(I50) + ' A']] },
+    [iMax]: { tri: TRI_Z, h: 'A ' + IN + ' A type C, at the lowest voltage, ' + VL + ' V', lines: [
+      ['', 'Maximum Zs = V ÷ Ia = ' + VL + ' ÷ Ia'],
+      ['1  Find Ia: 10 × ' + IN + ' = ' + IA + ' A', 'Maximum Zs = ' + VL + ' ÷ ' + IA],
+      ['2  Divide', 'Maximum Zs = ' + f3(ZRULE) + ' Ω'],
+      ['3  Read Table 41.3', 'Maximum Zs = ' + Z87 + ' Ω, as printed']] },
+    [iHigh]: { h: '50 m, now a 4 mm² line and cpc: ' + M4 + ' mΩ/m, multiplier ' + M90, lines: [
+      ['', 'Zs = ' + Z3 + ' + (' + M4 + ' × ' + M90 + ' × 50 ÷ 1000)'],
+      ['1  Work the cable: ' + M4 + ' × ' + M90 + ' × 50 ÷ 1000 = ' + f3(W504.r12) + ' Ω', 'Zs = ' + Z3 + ' + ' + f3(W504.r12)],
+      ['2  Add', 'Zs = ' + f3(W504.zs) + ' Ω'],
+      ['3  Compare with the limit', f3(W504.zs) + ' Ω ≤ ' + Z87 + ' Ω, a pass']] },
+    [iTypeB]: { tri: TRI_Z, h: 'A ' + IN + ' A type B, at the lowest voltage, ' + VL + ' V', lines: [
+      ['', 'Maximum Zs = V ÷ Ia = ' + VL + ' ÷ Ia'],
+      ['1  Find Ia: 5 × ' + IN + ' = ' + ILO + ' A', 'Maximum Zs = ' + VL + ' ÷ ' + ILO],
+      ['2  Divide', 'Maximum Zs = ' + f3(ZB25) + ' Ω'],
+      ['3  Compare with the type C', f3(ZB25) + ' Ω against ' + f3(ZRULE) + ' Ω']] },
+    [iWk]: { h: WH.len + ' m of 1.5 mm² line and cpc: ' + WH.mpm + ' mΩ/m, 70 °C multiplier ' + WH.mult, lines: [
+      ['', 'Zs = Ze + (R1+R2) = ' + WH.ze + ' + (' + WH.mpm + ' × ' + WH.mult + ' × ' + WH.len + ' ÷ 1000)'],
+      ['1  Work the cable: ' + WH.mpm + ' × ' + WH.mult + ' × ' + WH.len + ' ÷ 1000 = ' + f3(wR12) + ' Ω', 'Zs = ' + WH.ze + ' + ' + f3(wR12)],
+      ['2  Add', 'Zs = ' + f3(wZs) + ' Ω'],
+      ['3  Compare with the breaker\'s maximum', f3(wZs) + ' Ω ≤ ' + WH.zmax + ' Ω, a pass']] },
+    [iWk2]: { tri: TRI_I, h: 'The heater: Zs ' + f3(wZs) + ' Ω, on a ' + WH.inr + ' A type B', lines: [
+      ['', 'I = ' + UO + ' × ' + CMIN + ' ÷ ' + f3(wZs)],
+      ['1  Take the lowest voltage: ' + UO + ' × ' + CMIN + ' = ' + VL + ' V', 'I = ' + VL + ' ÷ ' + f3(wZs)],
+      ['2  Divide', 'I = ' + f2(wI) + ' A'],
+      ['3  Compare with Ia: 5 × ' + WH.inr + ' = ' + WH.ia + ' A', f2(wI) + ' A ≥ ' + WH.ia + ' A: opens in 0.1 s']],
+      note: ['You may have ' + fWr.value.toFixed(3).slice(0, 4) + ' Ω, ' + fWz.value.toFixed(3).slice(0, 4) + ' Ω and 341.4 A written down. Those figures were rounded down partway through. The pass is the same.'] },
+  };
+  // A number and its unit never part at a line end.
+  const keep = (t) => String(t).replace(/(\d) (mΩ|Ω|A|V|s|m)(?=$|[\s,.:;)])/g, '$1\u00a0$2');
+  // Built afresh each time the screen opens, so its lines arrive one after another.
+  function paintWork(i) {
+    const w = WS[i], tb = el('tri'), wsx = el('wsteps'), wn = el('wnote');
+    tb.textContent = ''; wsx.textContent = ''; wn.textContent = '';
+    if (!w) return;
+    if (w.tri) { tb.appendChild(triSvg(w.tri)); tb.appendChild(K.el('p', { class: 'tc' }, w.tri.say)); }
+    wsx.appendChild(K.el('p', { class: 'wh' }, w.h));
+    w.lines.forEach((t, k) => {
+      const p = K.el('p', { class: 'arrive', style: 'animation-delay: ' + (0.4 + 0.6 * k).toFixed(1) + 's' });
+      if (t[0]) p.appendChild(K.el('span', { class: 'wt' }, keep(t[0])));
+      p.appendChild(K.el('span', { class: 'w' }, keep(t[1])));
+      wsx.appendChild(p);
+    });
+    (w.note || []).forEach((t) => wn.appendChild(K.el('p', { class: 'foot' }, t)));
+  }
 
   // ---------- fixed words on their screens ----------
   (function fixed() {
@@ -407,15 +521,10 @@
     const wn = el('warn2');
     wn.appendChild(K.el('b', null, 'If it is skipped: '));
     wn.appendChild(document.createTextNode('A Zs over the device\'s maximum goes unnoticed. The fault current is then too small to be sure of opening the device in time.'));
-    write(el('bands'), 'A type C breaker trips instantly somewhere between 5 and 10 times its rating, so ' + ILO + ' to ' + IA + ' A here. Below that, only its slower thermal part works. Take *Ia* as ' + IA + ' A, the top of the band. That is the worst case, and the maximum Zs tables use it too.');
-    el('lim').textContent = 'The limit is ' + Z87 + ' Ω, the 25 A type C\'s maximum Zs. It comes from ' + UO + ' × ' + CMIN + ' ÷ ' + IA + ' = ' + f3(ZRULE) + ' Ω, printed as ' + Z87 + '.';
-    write(el('under'), 'Each metre adds resistance to the loop. A conductor that has been carrying current is warm, and warm copper has more resistance. The *multiplier* allows for that. The loop sets how much current the supply can push at its lowest voltage. The breaker is sure to open in time only once that current reaches Ia.');
     const cards = el('cards');
     const card = (head, rest) => { const p = K.el('p'); p.appendChild(K.el('b', null, head)); if (rest) p.appendChild(document.createTextNode(' ' + rest)); cards.appendChild(p); };
-    card('Bring R1+R2 down.', 'Use bigger conductors, a bigger cpc or a shorter run. A 4 mm² line and cpc gives ' + f3(W504.zs) + ' Ω.');
-    card('Use a breaker that trips instantly on less current.', 'A type B does so at 3 to 5 times In, so its maximum Zs is higher. For a 25 A type B the rule gives ' + UO + ' × ' + CMIN + ' ÷ ' + ILO + ' = ' + f3(ZB25) + ' Ω. On a job, read the real figure from Table 41.3. A type B does not suit this motor, though. In lesson 3 we chose type C so it rides through the starting current.');
     card('Add an RCD for fault protection.', 'It trips when line and neutral differ by its rating, 30 mA say. So even a poor earth path lets enough current flow to trip it. Table 41.5 allows ' + RCD[30] + ' Ω for 30 mA and ' + RCD[100] + ' Ω for 100 mA.');
-    const p4 = K.el('p'); p4.appendChild(K.el('b', null, 'Where the time cannot be met at all, add ')); p4.appendChild(K.el('mark', null, 'supplementary protective equipotential bonding')); p4.appendChild(document.createTextNode('.'));
+    const p4 = K.el('p'); p4.appendChild(K.el('b', null, 'Where the time cannot be met at all, add ')); p4.appendChild(K.el('mark', null, 'supplementary protective equipotential bonding')); p4.appendChild(document.createTextNode('. Bonding does not speed up the breaker. It holds down the voltage between metal parts you can touch at once.'));
     cards.appendChild(p4);
     const db = el('debate');
     db.appendChild(K.el('span', { class: 'k-label' }, 'Debated'));
@@ -438,6 +547,32 @@
   const yI = (i) => AY0 - K.clamp(i, 0, IMAX) / IMAX * (AY0 - AY1);
   const xrOf = (len) => 126 + 0.81 * K.clamp(+len || 0, 0, 100);
   const WID = { '2.5': 3, '4': 4.5, '6': 6 };
+  // The loop as a ring: line out along the top, the fault at the starter, the cpc back along the bottom, the supply side up the left.
+  function drawRing(xr, w, supply) {
+    add('path', { d: 'M' + LEFT + ' ' + BOT + ' V54', class: 'cond', 'stroke-width': 3 });
+    add('path', { d: 'M56 ' + TOP + ' H' + xr + ' V96 M' + xr + ' 140 V' + BOT + ' H' + LEFT, class: 'cond', 'stroke-width': w });
+    const fl = add('path', { d: 'M56 ' + TOP + ' H' + xr + ' V' + BOT + ' H' + LEFT + ' V54', class: 'flow', 'stroke-dashoffset': flowOff.toFixed(1) });
+    add('rect', { x: LEFT - 7, y: 132, width: 14, height: 44, rx: 3, class: 'box' });
+    add('rect', { x: 4, y: 28, width: 52, height: 26, rx: 5, class: 'box' });
+    txt(30, 46, 'DBP2', 'hd', 'middle');
+    add('rect', { x: xr - 13, y: 96, width: 26, height: 44, rx: 4, class: 'box' });
+    add('path', { d: 'M' + xr + ' 99 L' + (xr - 6) + ' 116 L' + (xr + 5) + ' 120 L' + (xr - 1) + ' 137', class: 'bolt' });
+    txt(((56 + xr) / 2).toFixed(1), 22, 'Line out (R1)', 'lb', 'middle');
+    txt(xr - 18, 112, 'Fault at', 'lb', 'end');
+    txt(xr - 18, 128, 'the starter', 'lb', 'end');
+    txt(34, 154, 'Supply side', 'lb');
+    txt(34, 171, supply, 'hd');
+    txt(((LEFT + xr) / 2).toFixed(1), 205, 'cpc back (R2)', 'lb', 'middle');
+    return fl;
+  }
+  // The fault loop on its own, with its rule under it.
+  function drawBare() {
+    svg.textContent = '';
+    flowEl = null;
+    drawRing(300, 3, 'Zs at DBP2, ' + ZD + ' Ω');
+    txt(170, 236, 'Zs = Zs at DBP2 + (R1+R2) = ' + ZD + ' + (R1+R2)', 'hd', 'middle');
+    svg.setAttribute('aria-label', 'The earth fault loop as a ring: DBP2, the line out, R1, to a fault at the starter, the cpc back, R2, and the supply side, Zs at DBP2, ' + ZD + ' Ω for practice. Under it, Zs = Zs at DBP2 + (R1+R2) = ' + ZD + ' + (R1+R2).');
+  }
   function drawLoop(p, o) {
     svg.textContent = '';
     const xr = +xrOf(p.len).toFixed(1), w = WID[String(p.size)] || 3, low = o.ifl < IA;
@@ -454,21 +589,7 @@
     txt(244, ((AY1 + yI(IA)) / 2 + 5).toFixed(1), 'Within 0.1 s', 'lb');
     txt(244, ((yI(IA) + yI(ILO)) / 2 + 5).toFixed(1), 'May trip', 'lb');
     txt(244, ((yI(ILO) + AY0) / 2 + 5).toFixed(1), 'Thermal: slow', 'lb');
-    // The loop: line out along the top, the fault at the starter, the cpc back along the bottom, the supply side up the left.
-    add('path', { d: 'M' + LEFT + ' ' + BOT + ' V54', class: 'cond', 'stroke-width': 3 });
-    add('path', { d: 'M56 ' + TOP + ' H' + xr + ' V96 M' + xr + ' 140 V' + BOT + ' H' + LEFT, class: 'cond', 'stroke-width': w });
-    flowEl = add('path', { d: 'M56 ' + TOP + ' H' + xr + ' V' + BOT + ' H' + LEFT + ' V54', class: 'flow', 'stroke-dashoffset': flowOff.toFixed(1) });
-    add('rect', { x: LEFT - 7, y: 132, width: 14, height: 44, rx: 3, class: 'box' });
-    add('rect', { x: 4, y: 28, width: 52, height: 26, rx: 5, class: 'box' });
-    txt(30, 46, 'DBP2', 'hd', 'middle');
-    add('rect', { x: xr - 13, y: 96, width: 26, height: 44, rx: 4, class: 'box' });
-    add('path', { d: 'M' + xr + ' 99 L' + (xr - 6) + ' 116 L' + (xr + 5) + ' 120 L' + (xr - 1) + ' 137', class: 'bolt' });
-    txt(((56 + xr) / 2).toFixed(1), 22, 'Line out (R1)', 'lb', 'middle');
-    txt(xr - 18, 112, 'Fault at', 'lb', 'end');
-    txt(xr - 18, 128, 'the starter', 'lb', 'end');
-    txt(34, 154, 'Supply side', 'lb');
-    txt(34, 171, ZD + ' Ω', 'hd');
-    txt(((LEFT + xr) / 2).toFixed(1), 205, 'cpc back (R2)', 'lb', 'middle');
+    flowEl = drawRing(xr, w, ZD + ' Ω');
     txt(4, 228, p.hot ? 'Worked hot, × ' + M90 : 'Worked cold, at 20 °C', 'tk');
     // The fault current: a dot on the axis.
     add('circle', { cx: AX + 5, cy: yI(o.ifl).toFixed(1), r: 7, class: 'dot' + (low ? ' low' : '') });
@@ -493,7 +614,7 @@
     WK[0].f.textContent = p.hot ? m + ' × ' + M90 + ' × ' + f1(p.len) + ' ÷ 1000' : m + ' × ' + f1(p.len) + ' ÷ 1000';
     WK[0].v.textContent = f3(o.r12) + ' Ω';
     WK[1].n.textContent = 'Zs = Zs at DBP2 + R1+R2';
-    WK[1].f.textContent = ZD + ' + ' + f3(o.r12) + (bad ? ', over the ' + Z87 + '\u00a0Ω limit' : ', within ' + Z87 + '\u00a0Ω');
+    WK[1].f.textContent = ZD + ' + ' + f3(o.r12) + (bad ? ', over the ' + Z87 + ' Ω limit' : ', within ' + Z87 + ' Ω');
     WK[1].v.textContent = f3(o.zs) + ' Ω';
     WK[1].r.classList.toggle('bad', bad);
     WK[2].n.textContent = 'Fault current = ' + UO + ' × Cmin ÷ Zs';
@@ -532,8 +653,9 @@
   K.model((p) => loop(p.len, p.size, p.hot));
 
   const ON = { scen: [iA, iB], carry1: [iA], carry2: [iB], assume: [iA],
-    wrap: [iWhy], ctl: [iWhy], say: [iWhy], wk: [iWhy], lim: [iWhy], bands: [iWhy], under: [iWhy],
-    rule1: [iFor], warn2: [iFor], cards: [iHigh], debate: [iHigh], worked: [iWk], workedgo: [iWk],
+    wrap: [iLoop, iWhy], ctl: [iWhy], say: [iWhy], wk: [iWhy],
+    tri: [iCur, iMax, iTypeB, iWk2], wsteps: [iCable, iCur, iMax, iHigh, iTypeB, iWk, iWk2], wnote: [iWk2],
+    rule1: [iFor], warn2: [iFor], cards: [iRcd], debate: [iRcd],
     picks: [iR, iChk], 'ans-2a': [iA], 'ans-2b': [iB], 'ans-ch': [iCh], wr1: [iB1], wr2: [iB2], keep: [iK], fin: [iK] };
 
   K.update((p, o) => {
@@ -541,6 +663,7 @@
     if (i !== lastStep) {
       if (lastStep !== -1) enter();
       lastStep = i;
+      paintWork(i);
     }
     Object.keys(ON).forEach((id) => { el(id).hidden = ON[id].indexOf(i) < 0; });
     el('cap').hidden = WORKING.indexOf(i) < 0;
@@ -553,22 +676,22 @@
     else write(task, d.part || (d.kind ? '' : d.task));
     task.hidden = !task.textContent;
     const sub = el('sub');
-    sub.className = 'sub' + (i === iWhy || i === iWk || i === iB ? ' ask' : '');
+    sub.className = 'sub' + (i === iWhy || i === iB ? ' ask' : '');
     sub.textContent = i === iWhy ? 'Drag the run longer and watch Zs and the dot.'
-      : i === iWk ? 'Work each step yourself first, then press Show.'
       : i === iB ? 'First, the fault current at Cmin.'
       : i === iB1 ? markLine('b1') : i === iB2 ? 'This one is 18th Edition ground: Section 722, EV charging on a PME supply. ' + markLine('b2')
       : i === iCh ? 'The same kind of question, with new numbers.'
       : i === iK ? 'One card to come back to on a real job.' : '';
     sub.hidden = !sub.textContent;
 
-    // The why: the loop, the working and the sentence, at the controls' settings.
+    // The pictures: the bare loop, or the loop with its working at the controls' settings.
     if (i === iWhy) {
       drawLoop(p, o);
       drawWorking(p, o);
       el('say').textContent = sayFor(p, o);
       if (!REDUCE && !flow.playing()) flow.play();
-    } else { svg.textContent = ''; flowEl = null; }
+    } else if (i === iLoop) drawBare();
+    else { svg.textContent = ''; flowEl = null; }
 
     // Picks.
     const opts = d.opts || [];
@@ -581,12 +704,6 @@
       b.el.classList.toggle('is-wrong', st.res === 'wrong' && opts[k] === st.pick);
       b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
     });
-
-    // The worked example's lines.
-    wlines.forEach((w, k) => { w.hidden = k >= lines; });
-    cutNote.hidden = lines < wlines.length;
-    nextLine.el.hidden = lines >= wlines.length;
-    if (i === iWk) el('workedgo').hidden = lines >= wlines.length;
 
     // Check, the feedback, and what follows a finished typed answer.
     const typed = !!ANS[i], typedDone = typed && (st.res === 'right' || st.shown);
@@ -672,6 +789,17 @@
     { source: 'https://www.elec-mate.com/guides/maximum-zs-values-bs-7671' });
   K.check('Table 41.5 gives 1667 Ω for a 30 mA device and 500 Ω for a 100 mA device', () => RCD[30] === 1667 && RCD[100] === 500,
     { source: 'https://www.elec-mate.com/guides/maximum-zs-values-bs-7671' });
+  K.check('The worked screens: 50 m cold 741.00 mΩ, warm 948.48 mΩ, 0.948 Ω; 218.5 V; 199.00 A; 125 A gives 1.748 Ω; the heater 338.24 A over 5 × 16 = 80 A', () =>
+    near(VLO, 218.5) && near(COLD50, 741) && near(WARM50, 948.48) && near(R50, W50.r12) && near(R50, 0.948) && near(I50, W50.ifl) && near(I50, 199) &&
+    near(r3(VLO / IA), ZRULE) && near(r3(VLO / ILO), ZB25) && near(r2(VLO / wZs), wI) && WH.ia === 5 * WH.inr && near(r2(VLO / ZE), oI) &&
+    near(r2(VLO / ZR), RC.right) && near(r2(VLO / f2a.value), f2b.value) && near(W504.zs, f504.value) && near(r3(ZDB + W504.r12), W504.zs));
+  K.check('Every worked answer reads First, Next, Last, and lands on its figure', () =>
+    [W_REC, W_CHK, W_2A, W_2B, W_CH].every((w) => w.length === 3 && /^First, /.test(w[0]) && /^Next, /.test(w[1]) && /^Last, /.test(w[2])) &&
+    W_2A[2].indexOf(f2a.text) >= 0 && W_2B[2].indexOf(f2b.text) >= 0 && W_CH[2].indexOf(fCh.text) >= 0 && W_REC[2].indexOf(f2(RC.right)) >= 0 &&
+    near(r3(ZDB + A0.r12), f2a.value) && near(r3(CH.zb + chR), fCh.value));
+  K.check('Each worked screen\'s words and picture land on the same figure', () =>
+    [[iCable, f3(R50)], [iCur, f2(I50)], [iMax, Z87], [iHigh, f3(W504.zs)], [iTypeB, f3(ZB25)], [iWk, f3(wZs)], [iWk2, f2(wI)]]
+      .every((c) => STEPS[c[0]].text.indexOf(c[1]) >= 0 && WS[c[0]].lines[3].join(' ').indexOf(c[1]) >= 0));
 
   K.ready();
 </script>

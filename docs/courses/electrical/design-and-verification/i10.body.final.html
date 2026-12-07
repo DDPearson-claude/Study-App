@@ -38,8 +38,6 @@
   .wl { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); line-height: 1.5; }
   .wl .w { margin-top: 6px; }
   .wl .sub { margin-top: 10px; }
-  .blk + .blk { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--k-line); }
-  .blk > p + p { margin-top: 6px; }
   .picks { display: flex; flex-direction: column; gap: 10px; }
   .picks .k-btn { width: 100%; min-height: 56px; height: auto; font-size: 1.02rem; line-height: 1.35; white-space: normal; text-align: left; justify-content: flex-start; padding: 10px 14px; }
   .picks .k-btn.is-right { border-color: var(--k-good); color: var(--k-good); box-shadow: inset 0 0 0 1px var(--k-good); }
@@ -53,10 +51,27 @@
   .fb .v { font-weight: 700; font-size: 1.05rem; }
   .fb.ok .v { color: var(--k-good); }
   .why { line-height: 1.6; }
-  #stepbox.enter, .blk.enter, .fade { animation: screen-in .35s ease-out both; }
+  .fb .ln { line-height: 1.5; }
+  .foot { font-size: .92rem; color: var(--k-muted); line-height: 1.5; }
+  #wnote > * + * { margin-top: 6px; }
+  /* The worked lines: a numbered step in small words, then the whole expression written again. */
+  #wsteps > * + * { margin-top: 6px; }
+  #wsteps p { margin: 0; }
+  #wsteps .wt { display: block; font-size: .95rem; color: var(--k-muted); }
+  #wsteps .w { display: block; }
+  #wsteps .wh { font-weight: 700; }
+  /* A formula triangle (Dan, 7 Dec): the product on top, its two parts side by side below; cover the one you want. */
+  .tri-box { display: grid; justify-items: center; gap: 4px; }
+  .tri-box svg { display: block; width: 150px; max-width: 48%; height: auto; }
+  .tri-box .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .tri-box .cover { fill: var(--k-accent2); }
+  .tri-box .tl { font: 700 17px var(--k-font); fill: var(--k-ink); }
+  .tri-box .tl.sm { font-size: 14px; }
+  .tri-box .tc { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.4; text-align: center; }
+  #stepbox.enter, #wsteps p.arrive, .fade { animation: screen-in .35s ease-out both; }
   @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  html.k-testing #stepbox.enter, html.k-testing .blk.enter, html.k-testing .fade { animation: none; }
-  @media (prefers-reduced-motion: reduce) { #stepbox.enter, .blk.enter, .fade { animation: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #wsteps p.arrive, html.k-testing .fade { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #wsteps p.arrive, .fade { animation: none; } }
 </style>
 
 <div class="pz" id="pz">
@@ -72,15 +87,15 @@
     <div class="assume" id="assume"></div>
     <div class="task" id="task"></div>
     <p class="sub" id="sub"></p>
+    <div class="tri-box" id="tri"></div>
+    <div id="wsteps"></div>
+    <div id="wnote"></div>
     <div class="warn-note" id="warn2"></div>
     <div id="wrap"><svg class="scene" id="scene" viewBox="0 0 340 296" width="100%" role="img" aria-label=""></svg></div>
     <div class="ctl" id="ctl"></div>
     <div class="k-readouts" id="outs"></div>
     <p class="say" id="say"></p>
-    <div class="note why" id="beside"></div>
     <div class="why" id="under"></div>
-    <div id="worked"></div>
-    <div class="row" id="workedgo"></div>
     <div class="picks" id="picks"></div>
     <div id="ans-5a"></div>
     <div id="ans-5c"></div>
@@ -162,6 +177,16 @@
   SW.needA = r2(K1 * 6 / K2); SW.needB = r2(K1 * 16 / K2);
   SW.r2 = r3(1 / (1 / RC + 1 / RA)); SW.r12 = r3((RC + SW.r2) * MULT * SW.run25 / 1000); SW.zs = r3(SW.ze + SW.r12);
   SW.imax = r2(VMAX / SW.zs); SW.sa = r2(Math.sqrt(SW.imax * SW.imax * TF) / K2); SW.sc = r2(Math.sqrt(SW.imax * SW.imax * TF) / K1);
+  // The same numbers worked one step at a time, for the worked screens.
+  SW.top6 = K1 * 6; SW.top16 = K1 * 16; SW.prod = r3(RC * RA); SW.sum = r3(RC + RA); SW.par = r3(SW.prod / SW.sum);
+  SW.per = r3(RC + SW.r2); SW.m = r2(SW.per * MULT * SW.run25); SW.root = r2(Math.sqrt(SW.imax * SW.imax * TF));
+  SW.sa2 = r2(SW.root / K2); SW.sc2 = r2(SW.root / K1);
+  // The loop, the heat and the longest run, shown on the lathe's 4 mm² cpc.
+  const ZLIM = r3(VMIN / IA);                                  // 218.5 ÷ 250 = 0.874 Ω
+  const L4 = { per: RPM['4'] };
+  L4.m = r2(L4.per * MULT * RUN); L4.r = r3(L4.m / 1000); L4.zs = r3(ZDB + L4.r);
+  L4.i = r2(VMAX / L4.zs); L4.root = r2(Math.sqrt(L4.i * L4.i * T01)); L4.s = r2(L4.root / K143);
+  L4.room = r2((ZMAX - ZDB) * 1000); L4.hot = r2(L4.per * MULT); L4.lmax = down1(L4.room / L4.hot);
 
   // Section A, question 5.
   const f5a = F('5a'), f5b = F('5b'), f5c = F('5c'), f5d = F('5d'), f5e = F('5e'), f5f = F('5f'), f5g = F('5g'), f5h = F('5h');
@@ -175,6 +200,7 @@
   A.vt217 = r2(A.up + r2(MV4.value * 21.7 * RUN / 1000)); A.vt2177 = r2(A.up + r2(MV4.value * A.ib173 * RUN / 1000));
   const LA = loopAt(2.5, RUN);
   A.r12 = LA.r12; A.zs = LA.zs; A.imin = LA.imin; A.imax = LA.imax; A.s = LA.s;
+  A.root = r2(Math.sqrt(A.imax * A.imax * T01)); A.s2 = r2(A.root / K143);       // 98.17 ÷ 143 = 0.69 mm²
   // Changed numbers: a 40 A distribution circuit.
   const fCh = F('l10.changed');
   const CH = { In: 40, board: 63, run: 26, load: 32, amb: 35, lim: 6 };
@@ -185,22 +211,44 @@
   // ---------- the lesson's words ----------
   const REC_TASK = 'A motor circuit runs ' + fRun.text + ' in 4 mm² singles with a 4 mm² cpc. Zs is ' + fZdb.text + ' at its board and ' + fRecZ.text + ' at the motor. The client wants the cpc cut to 2.5 mm². Which checks must you work again?';
   const O_RIGHT = "Zs against the breaker's maximum, and the heat check", O_HEAT = 'Only the heat check', O_RATE = 'The current rating and the voltage drop';
-  const REC_W = 'R1+R2 = ' + fR25.work;
-  const REC_P = 'So Zs rises from ' + fRecZ.text + ' to ' + f5g.text + ", which must stay within the breaker's maximum. The thinner cpc must still take the fault's heat. The cpc carries no load current, so the rating and the drop stay as they were.";
-  const FOR_TEXT = "One whole job in one pass, on a circuit unlike the showroom's. A lathe motor is fed from a board that sits below 400 V. Its cable shares trunking with two other circuits.\n\nThen a question every designer meets. Can the cpc be smaller than Table 54.7's size? Yes, if two checks still pass. Zs must stay within the breaker's maximum. And the cpc must take the fault's heat.";
-  const WHY_TEXT = "The lathe's circuit from DB2: a line conductor and a cpc running to the motor. The loop has two parts. Zs at DB2 is a fixed " + fZdb.text + ". The circuit's R1+R2 grows with the run, and with a thinner cpc.";
+  // Every worked answer as First / Next / Last, each with its line of working.
+  const W_REC = ['First, a thinner cpc has more resistance. Work R1+R2 with it: ' + fR25.work + '.',
+    'Next, add Zs at the board: ' + cut(f5g.work, ' ≤') + '. Zs rises from ' + fRecZ.text + ", so check it against the breaker's maximum.",
+    "Last, the thinner cpc must still take the fault's heat. It carries no load current, so the rating and the drop stay as they were."];
+  const FOR_TEXT = "What does one whole job look like, start to finish? Here it is on a lathe motor. Its board gets less than 400 V, because the cable feeding it drops " + UPf.text + ". Its cable shares trunking with two other circuits.\n\nThen a question every designer meets. Can the cpc be smaller than Table 54.7's size? Yes, if two checks still pass: the loop and the heat.";
+  const T_LOOP = 'How big can the loop get before the breaker is too slow? A 25 A type C opens within ' + T01 + ' s once ' + IA + ' A flows. At Cmin the supply can sag to ' + U0 + ' × ' + CMIN + ' = ' + VMIN + " V. Use the VIR triangle with Zs in R's place. Cover Zs: " + VMIN + ' ÷ ' + IA + ' = ' + f3(ZLIM) + ' Ω.\n\n'
+    + 'The rule: Zs must stay within ' + ZMAX_T + '.\n\n'
+    + "On the lathe's 4 mm² cpc: first work the cable, next go one rung up the ladder to Ω, last add Zs at DB2.";
+  const T_HEAT = 'How much copper does the cpc need? Enough to carry the fault until the breaker opens.\n\n'
+    + 'The rule: S = √(I² × t) ÷ k. Say it as "the fault current squared, times the time, square-rooted, over k". k is ' + K143 + ' for this copper cpc.\n\n'
+    + 'Use the Cmax voltage, ' + U0 + ' × ' + CMAX + ' = ' + VMAX + ' V, over Zs. The breaker opens within ' + T01 + ' s either way, so more current means more heat. First cover I, next square, times ' + T01 + ' and root, last divide by k.';
+  const WHY_TEXT = "Which check runs out first as the cpc gets thinner? The picture shows the lathe's circuit from DB2. The loop has two parts. Zs at DB2 is a fixed " + fZdb.text + '. R1+R2 grows with the run, and with a thinner cpc.\n\n'
+    + 'The top bar is the loop, against the ' + ZMAX_T + ' line. The lower bar is the copper the heat needs, against the cpc fitted.';
   const WHY_READ = 'At ' + fRun.text + ' the 2.5 mm² cpc gives Zs ' + f5g.text + ', within ' + ZMAX_T + '. It needs only ' + f5h.text + ' for the heat. The 1.5 mm² cpc gives ' + fWhy15.text + ' and fails on Zs.';
-  const BESIDE = 'Zs = ' + ZDB + ' + mΩ/m × ' + f2(MULT) + ' × length ÷ 1000. It must stay within ' + ZMAX_T + '.\n\n'
-    + 'Least cpc = √(I² × ' + T01 + ') ÷ ' + K143 + ', with I = ' + VMAX + ' ÷ Zs, the fault current at Cmax.';
-  const UNDER = 'A thinner cpc raises Zs. That eases the heat but tightens the loop. On the lathe the loop, not the heat, sets the smallest cpc.';
+  const UNDER = 'A thinner cpc raises Zs. That eases the heat but tightens the loop. On the lathe, the loop, not the heat, sets the smallest cpc.';
+  const T_LONG = 'How long can the run be before the loop fails? Zs at DB2 already uses ' + fZdb.text + ' of the ' + ZMAX_T + '. The cable may have the rest.\n\n'
+    + "The rule: longest run = the room left in mΩ ÷ the cable's hot mΩ per metre. Times 1000 takes the room left one rung down the ladder, Ω to mΩ.\n\n"
+    + 'On the 4 mm² cpc: first the room left, next the cable per metre, last divide and round down.';
   const CHK_TASK = 'Keep the 2.5 mm² cpc. The lathe moves, and the run becomes ' + CKL + ' m. Is the circuit still acceptable?';
   const C_RIGHT = 'No: Zs is ' + f3(CK.zs) + ' Ω, over ' + ZMAX_T, C_HEAT = 'Yes: the cpc needs only ' + f2(CK.s) + ' mm² for the heat', C_R12 = 'Yes: R1+R2 is ' + f3(CK.r12) + ' Ω, within ' + ZMAX_T;
-  const CHK_WHY = 'R1+R2 = ' + RPM['2.5'] + ' × ' + f2(MULT) + ' × ' + CKL + ' ÷ 1000 = ' + f3(CK.r12) + ' Ω. Zs = ' + ZDB + ' + ' + f3(CK.r12) + ' = ' + f3(CK.zs) + ' Ω, over ' + ZMAX_T + '. The longest run with 2.5 mm² is ' + fL25.text + '. Go back to the 4 mm² cpc, good to ' + fL4.text + '.';
-  const WK_TEXT = "Steel armour can be the cpc if it is big enough, by Table 54.7's ratio or by the adiabatic. Steel's k is far lower than copper's, so it needs more area.";
-  const WK_READ = 'Both four-core cables have more armour than Table 54.7 asks. With the core and the armour in parallel, Zs is ' + f3(SW.zs) + ' Ω. Each path alone takes the heat.';
+  const W_CHK = ['First, work R1+R2 at ' + CKL + ' m: ' + RPM['2.5'] + ' × ' + f2(MULT) + ' × ' + CKL + ' ÷ 1000 = ' + f3(CK.r12) + ' Ω.',
+    'Next, add Zs at DB2: ' + ZDB + ' + ' + f3(CK.r12) + ' = ' + f3(CK.zs) + ' Ω.',
+    'Last, ' + f3(CK.zs) + ' Ω is over ' + ZMAX_T + ', so no. With 2.5 mm² the run can be at most ' + fL25.text + '. Go back to the 4 mm² cpc, good to ' + fL4.text + '.'];
+  const CHK_WHY = W_CHK.join(' ');
+  const T_ARM = "Can the steel armour be the cpc? Yes, if it has enough area. Steel's k is far lower than copper's. The same fault heats it further, so it needs more area.\n\n"
+    + "The rule: the armour needs at least k1 ÷ k2 × S. Say it as \"copper's k over steel's k, times the line's size\". k1 is " + K1 + '. k2 is ' + K2 + ', a practice value. On a real job, check it in Table 54.4.\n\n'
+    + 'First multiply the top, next divide, last compare.';
+  const T_A16 = 'What about a bigger cable? Above 16 mm², up to 35 mm², Table 54.7 uses 16 in place of S. So a 25 mm² four-core works the same way, with 16.\n\n'
+    + "First multiply, next divide, last compare. Take armour areas from the maker's sheet for the cable you buy.";
+  const T_PAR = "On a 25 mm² five-core SWA, what if the spare fifth core and the armour share the cpc's job? They are two paths side by side, so they act in parallel. It is just two resistors in parallel.\n\n"
+    + 'The rule: product over sum. Multiply the two, then divide by the two added. So R2 = core × armour ÷ (core + armour).\n\n'
+    + 'First multiply, next add, last divide.';
+  const T_5L = 'What is the loop on this cable? It runs ' + SW.run25 + ' m on a 40 A BS 88-2 fuse. Take Ze as ' + SW.ze + ' Ω. Take ' + f2(MULT) + ' on the armour too. The armour runs cooler than the cores, so ' + f2(MULT) + ' on it errs safe for the loop.\n\n'
+    + 'First add the line and the cpc per metre. Next work the run, one rung up the ladder to Ω. Last add Ze.';
+  const T_5H = 'Does each path take the heat on its own? Work the heat at Cmax. It gives the larger area. Take ' + TF + ' s for the fuse here, as a practice value. On a real job, read the time from Figure 3A3.\n\n'
+    + "First cover I in the triangle. Next square, times t, and root. Then divide by the armour's k. Last divide by the core's k.";
   const SCEN_TITLE = 'The lathe at DB2';
-  const SCEN_TEXT = 'A workshop on a 400 V three-phase TN-C-S supply, Ze ' + fZe.text + ', prospective fault current ' + fIpf.text + ' at the origin. DB2 is fed by a distribution circuit that drops ' + UPf.text + '. Zs at DB2 is ' + fZdb.text + '. From DB2, a circuit feeds a ' + P.text + ' three-phase lathe motor, power factor ' + PF.text + ' and efficiency ' + EFF.text + ' at full load. It runs ' + fRun.text + ' in 90 °C thermosetting singles in trunking on a wall, with two other loaded circuits, at ' + AMB.text + '. Protection is a type C circuit-breaker to BS EN 60898.';
-  const AS_5A = 'Use ' + fZdb.text + ' for Zs at DB2, even if you have 0.97 Ω written down. At 0.97 Ω no 25 A type C could pass.';
+  const SCEN_TEXT = nb('A workshop on a 400 V three-phase TN-C-S supply, Ze ' + fZe.text + ', prospective fault current ' + fIpf.text + ' at the origin. DB2 is fed by a distribution circuit that drops ' + UPf.text + '. Zs at DB2 is ' + fZdb.text + '. From DB2, a circuit feeds a ' + P.text + ' three-phase lathe motor, power factor ' + PF.text + ' and efficiency ' + EFF.text + ' at full load. It runs ' + fRun.text + ' in 90' + NB + '°C thermosetting singles in trunking on a wall, with two other loaded circuits, at ' + AMB.text + '. Protection is a type C circuit-breaker to BS EN 60898.');
   const Q5A = '(a) Determine the design current of the lathe circuit.';
   const SHOWN_B = '(b) The next standard rating above ' + f5a.text + ' is ' + f5b.text + ', type C.';
   const AS_5C = "Assume the lathe's terminals and the breaker allow the cable to run at 90 °C.\n\nTable 4B1 gives Ca " + CA.text + ' for 90 °C thermosetting cable at ' + AMB.text + '. It is above 1 because the tables are set at 30 °C. A cooler room takes heat away faster.\n\nTable 4C1 gives Cg ' + CG.text + ' for three circuits in the trunking.';
@@ -215,40 +263,54 @@
   const AS_CH = 'A ' + CH.In + ' A BS 88-2 fuse-switch feeds a ' + CH.board + ' A TP&N workshop board through a ' + CH.run + ' m distribution circuit. After diversity it carries ' + CH.load + ' A per phase. It is 70 °C thermoplastic singles in trunking with two other circuits, at ' + CH.amb + ' °C. The drop must not exceed ' + CH.lim + ' V. Table 4B1 gives Ca ' + CH.ca + ' at ' + CH.amb + ' °C. Table 4C1 gives Cg ' + CG.text + ' for three circuits.';
   const Q_CH = 'Determine the minimum tabulated current-carrying capacity, It.';
 
-  const W5A = ['U at DB2 = ' + fU.work].concat(seg(f5a).map((t, k, a) => (k === a.length - 1 ? 'Ib = ' : '') + t));
-  const W5C = ['Factors together = ' + fFac.work, 'It = ' + f5c.work];
-  const W5E = ['Upstream = ' + seg(f5e)[0], 'The lathe circuit, at ' + MV4.text + ' for 4 mm² three-phase: ' + fVd.work, 'Total = ' + cut(seg(f5e)[1], ' ≤')];
-  const W5G = ['R1+R2 = ' + fR25.work, 'Zs = ' + cut(f5g.work, ' ≤')];
-  const W5H = ['Fault current at Cmax = ' + U0 + ' × ' + CMAX + ' ÷ ' + f3(A.zs) + ' = ' + f2(A.imax) + ' A', 'That is past ' + IA + ' A, so the breaker opens within ' + T01 + ' s. Take t = ' + T01 + ' s.',
-    'k = ' + K143 + ' for a copper cpc bunched with 90 °C thermosetting cables.', 'S = ' + cut(f5h.work, ' ≤')];
-  const WCH = ['Ca = ' + CH.ca + ' at ' + CH.amb + ' °C, Cg = ' + CG.text, 'Factors together = ' + CH.ca + ' × ' + CG.text + ' = ' + f3(CH.f), 'It = ' + CH.In + ' ÷ ' + f3(CH.f) + ' = ' + f2(CH.it) + ' A'];
+  const W5A = ["First, take DB2's own voltage: " + fU.work + '.',
+    'Next, read P = √3 × U × I × pf × eff like the VIR triangle. Cover I, so divide P by the rest. Multiply the rest in turn: ' + seg(f5a).slice(0, 3).join(', ') + '.',
+    'Last, divide: Ib = ' + seg(f5a)[3] + '.'];
+  const W5C = ['First, multiply the factors together: ' + fFac.work + '.', 'Last, divide In by them: It = ' + f5c.work + '.'];
+  const W5E = ['First, the drop up to DB2: ' + seg(f5e)[0] + '.',
+    'Next, the lathe circuit, at ' + MV4.text + ': ' + fVd.work + '. The ÷ 1000 is one rung up the ladder, mV to V.',
+    'Last, add them: ' + cut(seg(f5e)[1], ' ≤') + '.'];
+  const W5G = ['First, work the cable hot: ' + fR25.work + '. The ÷ 1000 is one rung up the ladder, mΩ to Ω.', 'Last, add Zs at DB2: ' + cut(f5g.work, ' ≤') + '.'];
+  const W5H = ['First, cover I in the triangle for the Cmax current: ' + U0 + ' × ' + CMAX + ' ÷ ' + f3(A.zs) + ' = ' + f2(A.imax) + ' A. That is past ' + IA + ' A, so the breaker opens within ' + T01 + ' s. Take t = ' + T01 + ' s.',
+    'Next, take k = ' + K143 + ' for a copper cpc bunched with 90 °C thermosetting cables. Square, times ' + T01 + ', and root: S = ' + f2(A.root) + ' ÷ ' + K143 + '.',
+    'Last, divide: S = ' + f5h.text + ', well under 2.5 mm², so it is adequate.'];
+  const WCH = ['First, the factors: Ca = ' + CH.ca + ' at ' + CH.amb + ' °C, and Cg = ' + CG.text + '.', 'Next, multiply them: ' + CH.ca + ' × ' + CG.text + ' = ' + f3(CH.f) + '.',
+    'Last, divide In by them: It = ' + CH.In + ' ÷ ' + f3(CH.f) + ' = ' + f2(CH.it) + ' A.'];
 
   const STEPS = [
     { name: 'Do you still have it?', label: 'Do you still have it?', task: REC_TASK,
-      opts: [O_HEAT, O_RIGHT, O_RATE], want: O_RIGHT, why: REC_W + '. ' + REC_P },
+      opts: [O_HEAT, O_RIGHT, O_RATE], want: O_RIGHT, why: W_REC.join(' ') },
     { show: true, name: 'What it is for', label: 'What it is for', text: FOR_TEXT },
+    { show: true, name: 'The loop check', label: 'The loop check', text: T_LOOP },
+    { show: true, name: 'The heat check', label: 'The heat check', text: T_HEAT },
     { show: true, name: 'The why', label: 'The why: which check sets the smallest cpc', text: WHY_TEXT, read: WHY_READ, still: { cpc: 2.5, len: RUN } },
+    { show: true, name: 'The longest run', label: 'The longest run', text: T_LONG },
     { name: 'Check', label: 'Check', task: CHK_TASK, opts: [C_HEAT, C_R12, C_RIGHT], want: C_RIGHT, why: CHK_WHY },
-    { show: true, name: 'Worked example', label: 'Worked example: steel armour as the cpc', text: WK_TEXT, read: WK_READ,
-      still: () => { lines = WCOUNT; K.refresh(); } },
-    { name: 'Section A 5(a)', label: 'Section A · Question 5', assume: AS_5A, part: Q5A,
-      task: AS_5A.split('\n\n').join(' ') + ' ' + Q5A, want: f5a.text, why: W5A.join('. ') },
+    { show: true, name: 'Worked example', label: 'Worked example: steel armour as the cpc', text: T_ARM },
+    { show: true, name: 'A bigger cable', label: 'Worked example: a bigger cable', text: T_A16 },
+    { show: true, name: 'Two paths in parallel', label: 'Worked example: two paths in parallel', text: T_PAR },
+    { show: true, name: "The five-core's loop", label: "Worked example: the five-core's loop", text: T_5L },
+    { show: true, name: "The five-core's heat", label: "Worked example: the five-core's heat", text: T_5H },
+    { name: 'Section A 5(a)', label: 'Section A · Question 5', part: Q5A,
+      task: Q5A, want: f5a.text, why: W5A.join(' ') },
     { name: 'Section A 5(b) and (c)', label: 'Section A · Question 5', shown: SHOWN_B, assume: AS_5C, part: Q5C,
-      task: SHOWN_B + ' ' + AS_5C.split('\n\n').join(' ') + ' ' + Q5C, want: f5c.text, why: W5C.join('. ') },
-    { name: 'Section A 5(e)', label: 'Section A · Question 5', assume: AS_5E, part: Q5E, task: AS_5E + ' ' + Q5E, want: f5e.text, why: W5E.join('. ') },
+      task: SHOWN_B + ' ' + AS_5C.split('\n\n').join(' ') + ' ' + Q5C, want: f5c.text, why: W5C.join(' ') },
+    { name: 'Section A 5(e)', label: 'Section A · Question 5', assume: AS_5E, part: Q5E, task: AS_5E + ' ' + Q5E, want: f5e.text, why: W5E.join(' ') },
     { name: 'Section A 5(f) and (g)', label: 'Section A · Question 5', shown: SHOWN_F, assume: AS_5G, part: Q5G,
-      task: SHOWN_F + ' ' + AS_5G.split('\n\n').join(' ') + ' ' + Q5G, want: f5g.text, why: W5G.join('. ') },
+      task: SHOWN_F + ' ' + AS_5G.split('\n\n').join(' ') + ' ' + Q5G, want: f5g.text, why: W5G.join(' ') },
     { name: 'Section A 5(h)', label: 'Section A · Question 5', assume: AS_5H, part: Q5H, task: AS_5H + ' ' + Q5H, want: f5h.text, why: W5H.join(' ') },
     { kind: 'written', written: 'b1', name: 'Section B', label: 'Section B · Short answer', task: 'A short written answer, in your own words.' },
     { name: 'Changed numbers', label: 'Section A · Changed numbers', assume: AS_CH, part: Q_CH,
-      task: AS_CH + ' ' + Q_CH, want: fCh.text, why: WCH.join('. ') },
+      task: AS_CH + ' ' + Q_CH, want: fCh.text, why: WCH.join(' ') },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iR = 0, iFor = 1, iWhy = 2, iChk = 3, iWk = 4, i5A = 5, i5C = 6, i5E = 7, i5G = 8, i5H = 9, iB1 = 10, iCh = 11, iK = 12;
+  const iR = 0, iFor = 1, iLoop = 2, iHeat = 3, iWhy = 4, iLong = 5, iChk = 6, iWk = 7, iA16 = 8, iPar = 9, i5L = 10, i5W = 11,
+    i5A = 12, i5C = 13, i5E = 14, i5G = 15, i5H = 16, iB1 = 17, iCh = 18, iK = 19;
   const S = STEPS.map(() => ({ res: null, pick: null, tries: 0, shown: false, fb: null }));
-  const WORKING = [iWhy, iChk, iWk, i5A, i5C, i5E, i5G, i5H, iCh];
-  const TERMS = { [iFor]: ['two checks'], [iWhy]: ['two parts'], [iWk]: ['far lower'] };
-  let lastStep = -1, finished = false, lines = 0;
+  const WORKING = [iLoop, iHeat, iWhy, iLong, iChk, iWk, iA16, iPar, i5L, i5W, i5A, i5C, i5E, i5G, i5H, iCh];
+  const TERMS = { [iFor]: ['two checks'], [iLoop]: ['Zs must stay within ' + ZMAX_T], [iHeat]: ['S = √(I² × t) ÷ k'], [iWhy]: ['two parts'],
+    [iLong]: ['longest run'], [iWk]: ['far lower'], [iPar]: ['product over sum'] };
+  let lastStep = -1, finished = false;
 
   // Words with key terms in amber (the <mark> element), built with K.el, never innerHTML.
   function write(node, s, terms) {
@@ -289,18 +351,18 @@
       st.pick = d.opts[k];
       if (st.pick === d.want) {
         st.res = 'right';
-        st.fb = { ok: true, v: 'Still there.', w: [REC_W], p: REC_P };
+        st.fb = { ok: true, v: 'Still there.', ls: W_REC };
       } else {
         st.res = 'wrong';
         st.fb = { ok: false, v: 'Not quite.',
           p0: st.pick === O_HEAT ? "A thinner cpc has more resistance, so Zs rises too. Check it against the breaker's maximum."
             : 'The cpc carries no load current, so neither changes. Its size changes Zs and the heat it can take.',
-          w: [REC_W], p: REC_P };
+          ls: W_REC };
       }
     } else if (i === iChk) {
       if (st.res === 'right') return;
       st.pick = d.opts[k];
-      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: "That's it.", p0: CHK_WHY }; }
+      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: "That's it.", ls: W_CHK }; }
       else if (st.pick === C_HEAT) { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: 'The heat check does pass. But Zs is over the maximum, so the breaker may not open in time.' }; }
       else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: 'Add Zs at DB2, ' + fZdb.text + '. The breaker sees the whole loop.' }; }
     }
@@ -325,7 +387,7 @@
         { value: F('5a.slip3').value, hint: 'Divide by the power factor too.' },
         { value: F('5a.slip4').value, hint: 'It is three-phase: divide by √3 as well.' },
       ],
-      hint: "Not quite. Work at DB2's own voltage, then divide by √3, the power factor and the efficiency.",
+      hint: "First take DB2's own voltage: 400 V less its " + UPf.text + ' drop. Then read P = √3 × U × I × pf × eff like the VIR triangle: cover I and divide P by the rest.',
       rightNote: (r) => (near2(r.value, A.ib173) ? 'That takes √3 as 1.73. With √3 in full, it is ' + f5a.text + '.'
         : near2(r.value, 21.7) ? 'That is the same figure, to one place. To two places it is ' + f5a.text + '.' : ''),
       after: '' },
@@ -335,14 +397,14 @@
         { value: F('5c.slip2').value, hint: 'Divide by Cg too. Three circuits share the trunking.' },
         { value: F('5c.slip3').value, hint: 'Work It from In, ' + f5b.text + ', not Ib.' },
       ],
-      hint: 'Not quite. Divide In by both factors together.',
+      hint: 'First multiply Ca and Cg together. Then divide In, ' + f5b.text + ', by the result.',
       after: '(d) In Table 4E1A, column 5, for three loaded singles, 2.5 mm² gives ' + IT25.text + '. That is too small. 4 mm² gives ' + IT4.text + '. Iz = ' + IT4.value + ' × ' + f3(A.f) + ' = ' + f2(A.iz) + ' A, at least ' + f5b.text + '. So ' + f5d.text + '.' },
     [i5E]: { id: '5e', fig: f5e, unit: 'V', decimals: 2, accept: [A.vt217, A.vt2177], work: W5E,
       slips: [
         { value: F('5e.slip1').value, hint: "That is the lathe circuit alone. Add DB2's " + UPf.text + ', ' + f2(A.up) + ' V.' },
         { value: F('5e.slip2').value, hint: 'The whole path is three-phase, so add the ' + f2(A.up) + ' V as it is.' },
       ],
-      hint: "Not quite. Add DB2's " + UPf.text + " to the lathe circuit's own drop.",
+      hint: 'First work the drop up to DB2, ' + UPf.text + " of 400 V. Then add the lathe circuit's own drop, one rung up the ladder from mV to V.",
       rightNote: (r) => (near2(r.value, A.vt217) ? 'That comes from Ib as 21.7 A. From ' + f5a.text + ' it is ' + f5e.text + '.'
         : near2(r.value, A.vt2177) ? 'That comes from Ib as ' + f2(A.ib173) + ' A. From ' + f5a.text + ' it is ' + f5e.text + '.' : ''),
       after: 'The limit for a power circuit is 5% of 400 V, ' + f2(A.vlim) + ' V, so it complies.' },
@@ -352,26 +414,26 @@
         { value: F('5g.slip2').value, hint: 'Start from Zs at DB2, ' + fZdb.text + ', not Ze at the origin.' },
         { value: F('5g.slip3').value, hint: 'That is with the 4 mm² cpc. Use ' + RPM['2.5'] + ' mΩ/m, for 4 mm² with 2.5 mm².' },
       ],
-      hint: 'Not quite. Work R1+R2 for 4 mm² with 2.5 mm², hot, then add Zs at DB2.',
+      hint: 'First work R1+R2 for 4 mm² with 2.5 mm², hot, and go one rung up the ladder to Ω. Then add Zs at DB2.',
       rightNote: (r) => (near3(r.value, 0.82) ? 'That is the same figure, rounded to two places. To three it is ' + f5g.text + '.'
         : near3(r.value, 0.81) ? 'That is the figure cut short. Rounded to two places it is 0.82 Ω. To three, ' + f5g.text + '.' : ''),
-      after: f5g.text + ' is within ' + ZMAX_T + '. At Cmin, ' + cut(seg(fImin)[1], ' ≥') + '. That is past the ' + IA + ' A that opens the breaker within ' + T01 + ' s. So it complies.' },
+      after: f5g.text + ' is within ' + ZMAX_T + '. Cover I in the triangle at Cmin: ' + cut(seg(fImin)[1], ' ≥') + '. That is past the ' + IA + ' A that opens the breaker within ' + T01 + ' s. So it complies.' },
     [i5H]: { id: '5h', fig: f5h, unit: 'mm²', decimals: 2, accept: [], work: W5H,
       slips: [
         { value: F('5h.slip1').value, hint: 'Work the heat at Cmax, ' + f2(A.imax) + ' A. It gives the larger area.' },
         { value: F('5h.slip2').value, hint: 'The breaker opens within ' + T01 + ' s at this current. 0.4 s is the limit, not the time.' },
         { value: F('5h.slip3').value, hint: '115 is for 70 °C thermoplastic. These cables are 90 °C thermosetting, so ' + K143 + '.' },
       ],
-      hint: 'Not quite. Work the fault current at Cmax, then S = √(I² × t) ÷ k.',
+      hint: 'First cover I in the VIR triangle for the Cmax current: ' + VMAX + ' V ÷ Zs. Then S = √(I² × t) ÷ k.',
       terms: ['The loop is the closer one'],
-      after: f5h.text + ' is well under 2.5 mm², so it is adequate. Both checks pass. The loop is the closer one, at ' + f5g.text + ' against ' + ZMAX_T + '.' },
+      after: 'Both checks pass. The loop is the closer one, at ' + f5g.text + ' against ' + ZMAX_T + '.' },
     [iCh]: { id: 'l10.changed', fig: fCh, unit: 'A', decimals: 2, accept: [], work: WCH,
       slips: [
         { value: F('l10.changed.slip1').value, hint: 'Divide by Cg too.' },
         { value: F('l10.changed.slip2').value, hint: 'Divide by Ca too.' },
         { value: F('l10.changed.slip3').value, hint: 'Work It from In, ' + CH.In + ' A, not the ' + CH.load + ' A load.' },
       ],
-      hint: 'Not quite. Divide In by Ca and Cg together.',
+      hint: 'First multiply Ca and Cg together. Then divide In, ' + CH.In + ' A, by the result.',
       after: 'In Table 4D1A, column 5, 10 mm² gives ' + CH.t10 + ' A. That is too small, so 16 mm² at ' + CH.t16 + ' A. Its drop is ' + CH.mv + ' × ' + CH.load + ' × ' + CH.run + ' ÷ 1000 = ' + f2(CH.vd) + ' V, inside ' + CH.lim + ' V.\n\n'
         + "The board's " + CH.board + ' A rating is at least the ' + CH.In + ' A fuse ahead of it, as Regulation 536.4.202 asks.' },
   };
@@ -385,12 +447,12 @@
         if (st.shown) return;
         if (r.state === 'right') {
           st.res = 'right';
-          st.fb = { ok: true, v: 'Right.', w: sp.work, p: sp.rightNote ? sp.rightNote(r) : '' };
+          st.fb = { ok: true, v: 'Right.', ls: sp.work, p: sp.rightNote ? sp.rightNote(r) : '' };
         } else if (r.state === 'wrong') {
           st.tries += 1;
           if (st.tries >= 2) {
             st.shown = true; st.res = 'shown';
-            st.fb = { ok: false, v: 'Here is the working.', p0: r.hint || '', w: sp.work };
+            st.fb = { ok: false, v: 'Here is the working.', p0: r.hint || '', ls: sp.work };
             a.reveal();
           } else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite. One more go.', p0: r.hint || sp.hint }; }
         } else { st.res = r.state; st.fb = null; }
@@ -425,46 +487,95 @@
     K.refresh();
   } });
 
-  // ---------- the worked example, a block at each press ----------
-  const BLOCKS = [
-    { p: ['A 6 mm² four-core 90 °C SWA. Table 54.7 asks for k1 ÷ k2 × S of armour. Take k1 = ' + K1 + ' for the copper and k2 = ' + K2 + ' for the steel. ' + K2 + ' is a practice value. On a real job, check it in Table 54.4.'],
-      w: ['Armour needed = ' + K1 + ' × 6 ÷ ' + K2 + ' = ' + f2(SW.needA) + ' mm²'], end: 'The cable has ' + A6 + ' mm² of armour. Enough.' },
-    { p: ['A 25 mm² four-core. Above 16 mm², up to 35 mm², Table 54.7 uses 16 in place of S.'],
-      w: ['Armour needed = ' + K1 + ' × 16 ÷ ' + K2 + ' = ' + f2(SW.needB) + ' mm²'], end: "The cable has " + A25_4 + " mm². Enough. Take armour areas from the maker's sheet for the cable you buy." },
-    { p: ['If it had fallen short, choose a cable with an extra core, or run a separate cpc alongside. A separate cpc must be sized for the whole fault current.'], w: [] },
-    { p: ['A 25 mm² five-core, ' + SW.run25 + " m, on a 40 A BS 88-2 fuse. Take Ze as " + SW.ze + " Ω. The fifth core and the armour share the cpc's job. Take " + f2(MULT) + ' on the armour too. It runs cooler, so this errs safe.'],
-      w: ['R2 = 1 ÷ (1 ÷ ' + RC + ' + 1 ÷ ' + RA + ') = ' + f3(SW.r2) + ' mΩ/m',
-        'R1+R2 = (' + RC + ' + ' + f3(SW.r2) + ') × ' + f2(MULT) + ' × ' + SW.run25 + ' ÷ 1000 = ' + f3(SW.r12) + ' Ω',
-        'Zs = ' + SW.ze + ' + ' + f3(SW.r12) + ' = ' + f3(SW.zs) + ' Ω',
-        'Fault current at Cmax = ' + VMAX + ' ÷ ' + f3(SW.zs) + ' = ' + f2(SW.imax) + ' A'] },
-    { p: ['Work the heat at Cmax. It gives the larger area. Take ' + TF + ' s for the fuse here, as a practice value. On a real job, read the time from Figure 3A3.'],
-      w: ['Armour alone: √(' + f2(SW.imax) + '² × ' + TF + ') ÷ ' + K2 + ' = ' + f2(SW.sa) + ' mm², within its ' + A25_5 + ' mm²',
-        'Core alone: √(' + f2(SW.imax) + '² × ' + TF + ') ÷ ' + K1 + ' = ' + f2(SW.sc) + ' mm², within 25 mm²'], end: 'Both pass.' },
-  ];
-  const wbox = K.el('div', { class: 'wl' }, K.el('p', { class: 'k-label' }, 'Steel armour as the cpc'));
-  const wblocks = BLOCKS.map((b) => {
-    const d = K.el('div', { class: 'blk' });
-    b.p.forEach((t) => d.appendChild(K.el('p', null, nb(t))));
-    b.w.forEach((t) => d.appendChild(K.el('p', { class: 'w' }, nb(t))));
-    if (b.end) d.appendChild(K.el('p', null, nb(b.end)));
-    wbox.appendChild(d);
-    return d;
-  });
-  const WCOUNT = wblocks.length;
-  el('worked').appendChild(wbox);
-  const nextLine = K.button({ label: 'Show', into: '#workedgo', press: () => {
-    if (at() !== iWk || lines >= WCOUNT) return;
-    const w = wblocks[lines]; lines += 1;
-    w.classList.remove('enter'); void w.offsetWidth; w.classList.add('enter');
-    K.refresh();
-  } });
+  // ---------- the worked screens: numbered lines, the whole expression written again after each ----------
+  // A formula triangle (Dan, 7 Dec: "cover whichever one you want"): V on top, I and Zs side by side below.
+  const TRI_Z = { labels: ['V', 'I', 'Zs'], cover: 'Zs', say: 'Cover Zs: Zs = V ÷ I', name: 'The VIR triangle, with Zs for R',
+    res: 'Zs = ' + VMIN + ' ÷ ' + IA + ' = ' + f3(ZLIM) + ' Ω, rounded down to ' + ZMAX_T };
+  const TRI_I = { labels: ['V', 'I', 'Zs'], cover: 'I', say: 'Cover I: I = V ÷ Zs', name: 'The VIR triangle, with Zs for R' };
+  function triSvg(t) {
+    const g = K.svg('svg', { viewBox: '0 0 160 100', role: 'img', 'aria-label': t.name + ': ' + t.labels[0] + ' at the top, ' + t.labels[1] + ' and ' + t.labels[2] + ' side by side below, ' + t.cover + ' covered. ' + t.say + '.' });
+    const add2 = (tag, a, x) => { const n = K.svg(tag, a); if (x != null) n.textContent = x; g.appendChild(n); return n; };
+    add2('path', { d: 'M80 6 L154 94 L6 94 Z', class: 'tri' });
+    add2('line', { x1: 43, y1: 50, x2: 117, y2: 50, class: 'tri' });
+    add2('line', { x1: 80, y1: 50, x2: 80, y2: 94, class: 'tri' });
+    [[t.labels[0], 80, 42], [t.labels[1], 56, 82], [t.labels[2], 104, 82]].forEach((c) => {
+      if (c[0] === t.cover) add2('rect', { x: c[1] - 16, y: c[2] - 19, width: 32, height: 24, rx: 4, class: 'cover' });
+      else add2('text', { x: c[1], y: c[2], 'text-anchor': 'middle', class: 'tl' + (c[0].length > 2 ? ' sm' : '') }, c[0]);
+    });
+    return g;
+  }
+  const M2 = f2(MULT);
+  const WS = {
+    [iFor]: { h: 'The lathe, in five steps', lines: [
+      ['1  Design current', "At the board's own voltage, not 400 V"],
+      ['2  Device', 'The next standard rating at or above Ib'],
+      ['3  Cable', 'It = In ÷ the factors, then the table'],
+      ['4  Voltage drop', 'Every drop from the intake, added up'],
+      ['5  cpc', "Table 54.7's size, or smaller if two checks pass"]] },
+    [iLoop]: { tri: TRI_Z, h: '4 mm² line with a 4 mm² cpc, ' + RUN + ' m', lines: [
+      ['', 'Zs = ' + ZDB + ' + ' + L4.per + ' × ' + M2 + ' × ' + RUN + ' ÷ 1000'],
+      ['1  Work the cable: ' + L4.per + ' × ' + M2 + ' × ' + RUN + ' = ' + f2(L4.m) + ' mΩ', 'Zs = ' + ZDB + ' + ' + f2(L4.m) + ' mΩ'],
+      ['2  One rung up: ' + f2(L4.m) + ' mΩ = ' + f3(L4.r) + ' Ω', 'Zs = ' + ZDB + ' + ' + f3(L4.r)],
+      ['3  Add', 'Zs = ' + f3(L4.zs) + ' Ω, within ' + ZMAX_T]] },
+    [iHeat]: { tri: TRI_I, h: 'The same cpc: Zs ' + f3(L4.zs) + ' Ω, t ' + T01 + ' s', lines: [
+      ['', 'S = √(I² × ' + T01 + ') ÷ ' + K143],
+      ['1  Cover I: ' + VMAX + ' ÷ ' + f3(L4.zs) + ' = ' + f2(L4.i) + ' A', 'S = √(' + f2(L4.i) + '² × ' + T01 + ') ÷ ' + K143],
+      ['2  Square, times ' + T01 + ', then root', 'S = ' + f2(L4.root) + ' ÷ ' + K143],
+      ['3  Divide by k', 'S = ' + f2(L4.s) + ' mm², far under the 4 mm² fitted']] },
+    [iLong]: { h: '4 mm² line with a 4 mm² cpc, ' + L4.per + ' mΩ/m', lines: [
+      ['', 'Longest run = (' + ZMAX_T.replace(' Ω', '') + ' − ' + ZDB + ') × 1000 ÷ (' + L4.per + ' × ' + M2 + ')'],
+      ['1  Room left: (' + ZMAX_T.replace(' Ω', '') + ' − ' + ZDB + ') × 1000 = ' + L4.room + ' mΩ', 'Longest run = ' + L4.room + ' ÷ (' + L4.per + ' × ' + M2 + ')'],
+      ['2  Cable per metre, hot: ' + L4.per + ' × ' + M2 + ' = ' + f2(L4.hot) + ' mΩ/m', 'Longest run = ' + L4.room + ' ÷ ' + f2(L4.hot)],
+      ['3  Divide, rounding down', 'Longest run = ' + L4.lmax.toFixed(1) + ' m']] },
+    [iWk]: { h: 'A 6 mm² four-core 90 °C SWA, with ' + A6 + ' mm² of armour', lines: [
+      ['', 'Armour needed = ' + K1 + ' × 6 ÷ ' + K2],
+      ['1  Multiply the top: ' + K1 + ' × 6 = ' + SW.top6, 'Armour needed = ' + SW.top6 + ' ÷ ' + K2],
+      ['2  Divide', 'Armour needed = ' + f2(SW.needA) + ' mm²'],
+      ['3  Compare with the ' + A6 + ' mm² it has', f2(SW.needA) + ' mm² is less, so it is enough']] },
+    [iA16]: { h: 'A 25 mm² four-core, with ' + A25_4 + ' mm² of armour', lines: [
+      ['', 'Armour needed = ' + K1 + ' × 16 ÷ ' + K2],
+      ['1  Multiply, with 16 for S: ' + K1 + ' × 16 = ' + SW.top16, 'Armour needed = ' + SW.top16 + ' ÷ ' + K2],
+      ['2  Divide', 'Armour needed = ' + f2(SW.needB) + ' mm²'],
+      ['3  Compare with the ' + A25_4 + ' mm² it has', f2(SW.needB) + ' mm² is less, so it is enough']],
+      note: ['If the armour falls short, choose a cable with an extra core, or run a separate cpc alongside.', 'A separate cpc must be sized for the whole fault current.'] },
+    [iPar]: { h: '25 mm² five-core: core ' + RC + ' mΩ/m, armour ' + RA + ' mΩ/m', lines: [
+      ['', 'R2 = ' + RC + ' × ' + RA + ' ÷ (' + RC + ' + ' + RA + ')'],
+      ['1  Multiply the top: ' + RC + ' × ' + RA + ' = ' + f3(SW.prod), 'R2 = ' + f3(SW.prod) + ' ÷ (' + RC + ' + ' + RA + ')'],
+      ['2  Add the bottom: ' + RC + ' + ' + RA + ' = ' + f3(SW.sum), 'R2 = ' + f3(SW.prod) + ' ÷ ' + f3(SW.sum)],
+      ['3  Divide', 'R2 = ' + f3(SW.par) + ' mΩ/m, less than either path']] },
+    [i5L]: { h: 'The five-core: ' + SW.run25 + ' m, Ze ' + SW.ze + ' Ω', lines: [
+      ['', 'Zs = ' + SW.ze + ' + (' + RC + ' + ' + f3(SW.r2) + ') × ' + M2 + ' × ' + SW.run25 + ' ÷ 1000'],
+      ['1  Add line and cpc: ' + RC + ' + ' + f3(SW.r2) + ' = ' + f3(SW.per) + ' mΩ/m', 'Zs = ' + SW.ze + ' + ' + f3(SW.per) + ' × ' + M2 + ' × ' + SW.run25 + ' ÷ 1000'],
+      ['2  Work the run: ' + f3(SW.per) + ' × ' + M2 + ' × ' + SW.run25 + ' = ' + f2(SW.m) + ' mΩ, then one rung up', 'Zs = ' + SW.ze + ' + ' + f3(SW.r12)],
+      ['3  Add Ze', 'Zs = ' + f3(SW.zs) + ' Ω']] },
+    [i5W]: { tri: TRI_I, h: 'The five-core: Zs ' + f3(SW.zs) + ' Ω, t ' + TF + ' s', lines: [
+      ['', 'S = √(I² × ' + TF + ') ÷ k'],
+      ['1  Cover I: ' + VMAX + ' ÷ ' + f3(SW.zs) + ' = ' + f2(SW.imax) + ' A', 'S = √(' + f2(SW.imax) + '² × ' + TF + ') ÷ k'],
+      ['2  Square, times ' + TF + ', then root', 'S = ' + f2(SW.root) + ' ÷ k'],
+      ["3  Divide by the armour's k, " + K2, 'S = ' + f2(SW.root) + ' ÷ ' + K2 + ' = ' + f2(SW.sa2) + ' mm², within its ' + A25_5 + ' mm²'],
+      ["4  Divide by the core's k, " + K1, 'S = ' + f2(SW.root) + ' ÷ ' + K1 + ' = ' + f2(SW.sc2) + ' mm², within its 25 mm². Both pass.']] },
+  };
+  // Built afresh each time the screen opens, so its lines arrive one after another.
+  function paintWork(i) {
+    const w = WS[i], tb = el('tri'), wsx = el('wsteps'), wn = el('wnote');
+    tb.textContent = ''; wsx.textContent = ''; wn.textContent = '';
+    if (!w) return;
+    if (w.tri) { tb.appendChild(triSvg(w.tri)); tb.appendChild(K.el('p', { class: 'tc' }, nb(w.tri.say))); if (w.tri.res) tb.appendChild(K.el('p', { class: 'tc' }, nb(w.tri.res))); }
+    wsx.appendChild(K.el('p', { class: 'wh' }, nb(w.h)));
+    w.lines.forEach((t, k) => {
+      const p = K.el('p', { class: 'arrive', style: 'animation-delay: ' + (0.4 + 0.45 * k).toFixed(2) + 's' });
+      if (t[0]) p.appendChild(K.el('span', { class: 'wt' }, nb(t[0])));
+      p.appendChild(K.el('span', { class: 'w' }, nb(t[1])));
+      wsx.appendChild(p);
+    });
+    (w.note || []).forEach((t) => wn.appendChild(K.el('p', { class: 'foot' }, nb(t))));
+  }
 
   // ---------- fixed words on their screens ----------
   (function fixed() {
     const wn = el('warn2');
     wn.appendChild(K.el('b', null, 'If Zs is not rechecked: '));
     wn.appendChild(document.createTextNode(nb('Cut the cpc on the heat check alone and Zs can rise past the maximum. Then the breaker may not open in time.')));
-    paras(el('beside'), BESIDE);
     paras(el('under'), UNDER, ['the loop, not the heat, sets the smallest cpc']);
   })();
 
@@ -571,6 +682,7 @@
     fb.appendChild(K.el('p', { class: 'v' }, f.v));
     if (f.p0) fb.appendChild(K.el('p', null, nb(f.p0)));
     (f.w || []).forEach((t) => fb.appendChild(K.el('p', { class: 'w' }, nb(t))));
+    (f.ls || []).forEach((t) => fb.appendChild(K.el('p', { class: 'ln' }, nb(t))));
     if (f.p) fb.appendChild(K.el('p', null, nb(f.p)));
   }
 
@@ -592,14 +704,14 @@
     return { imin: w.imin, lmax: w.lmax, zs: w.zs, r12: w.r12, imax: w.imax, worked: w.worked, s: w.s };
   });
 
-  const ON = { scen: [i5A, i5C, i5E, i5G, i5H], carry1: [i5C], carry2: [i5E], carry3: [i5G], carry4: [i5H], shown: [i5C, i5G], assume: [i5A, i5C, i5E, i5G, i5H, iCh],
-    warn2: [iFor], wrap: [iWhy], ctl: [iWhy], outs: [iWhy], say: [iWhy], beside: [iWhy], under: [iWhy],
-    worked: [iWk], workedgo: [iWk], picks: [iR, iChk],
+  const ON = { scen: [i5A, i5C, i5E, i5G, i5H], carry1: [i5C], carry2: [i5E], carry3: [i5G], carry4: [i5H], shown: [i5C, i5G], assume: [i5C, i5E, i5G, i5H, iCh],
+    warn2: [iFor], wrap: [iWhy], ctl: [iWhy], outs: [iWhy], say: [iWhy], under: [iWhy],
+    tri: [iLoop, iHeat, i5W], wsteps: [iFor, iLoop, iHeat, iLong, iWk, iA16, iPar, i5L, i5W], wnote: [iA16], picks: [iR, iChk],
     'ans-5a': [i5A], 'ans-5c': [i5C], 'ans-5e': [i5E], 'ans-5g': [i5G], 'ans-5h': [i5H], 'ans-ch': [iCh], wr1: [iB1], keep: [iK], fin: [iK] };
 
   K.update((p, o) => {
     const i = at(), d = STEPS[i], st = S[i];
-    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; if (i >= i5A && i <= i5H) scen.el.open = i === i5A; }
+    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; paintWork(i); if (i >= i5A && i <= i5H) scen.el.open = i === i5A; }
     Object.keys(ON).forEach((id) => { el(id).hidden = ON[id].indexOf(i) < 0; });
     el('cap').hidden = WORKING.indexOf(i) < 0;
 
@@ -614,10 +726,9 @@
     else write(task, d.part || (d.kind ? '' : d.task));
     task.hidden = !task.textContent;
     const sub = el('sub');
-    const asks = i === iWhy || i === iWk;
+    const asks = i === iWhy;
     sub.className = 'sub' + (asks ? ' ask' : '');
-    sub.textContent = i === iWhy ? 'Pick a thinner cpc, then drag the length.'
-      : i === iWk ? 'Work each step yourself first, then press Show.'
+    sub.textContent = i === iWhy ? 'Choose a thinner cpc, then drag the length.'
       : i === i5C ? nb('Give It in A, to two places.')
       : i === i5E ? nb('Give the drop in V, to two places. Whether it complies follows.')
       : i === i5G ? nb('Give Zs in Ω. Whether it complies follows.')
@@ -640,11 +751,6 @@
       b.el.classList.toggle('is-wrong', st.res === 'wrong' && opts[k] === st.pick);
       b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
     });
-
-    // The worked example's blocks, and the note once they are all shown.
-    wblocks.forEach((w, k) => { w.hidden = k >= lines; });
-    nextLine.el.hidden = lines >= WCOUNT;
-    if (i === iWk) el('workedgo').hidden = lines >= WCOUNT;
 
     // Check, the feedback, and what follows a finished typed answer.
     const typed = !!ANS[i], typedDone = typed && (st.res === 'right' || st.shown);
@@ -705,7 +811,11 @@
     near(A.it, f5c.value) && near(A.iz, 26.42) && A.iz >= IN && IT25.value < A.it && IT4.value >= A.it &&
     near(A.vd, fVd.value) && near(A.vt, f5e.value) && near(A.vt217, 17.86) && near(A.vt2177, 17.88) && A.vt <= A.vlim);
   K.check('Parts 5g and 5h: Zs 0.815 Ω, 268.10 A at Cmin, 310.43 A at Cmax, 0.69 mm² for the heat', () =>
-    near(A.zs, f5g.value) && near(A.imin, fImin.value) && near(A.imax, fImax.value) && near(A.s, f5h.value) && A.imin >= IA);
+    near(A.zs, f5g.value) && near(A.imin, fImin.value) && near(A.imax, fImax.value) && near(A.s, f5h.value) && near(A.root, 98.17) && near(A.s2, f5h.value) && A.imin >= IA);
+  K.check('The worked screens: 318.64 mΩ, 0.319 and 0.719 Ω, 351.88 A to 0.78 mm², 470 ÷ 11.80 = 39.8 m, 218.5 ÷ 250 = 0.874 Ω; 858 and 2288; 1.309 ÷ 2.527 = 0.518 mΩ/m; 41.43 mΩ; 792.13 to 17.22 and 5.54 mm²', () =>
+    near(L4.m, 318.64) && near(L4.r, fRecR.value) && near(L4.zs, fRecZ.value) && near(L4.i, 351.88) && near(L4.s, fWhy4.value) && near(L4.room, 470) && near(L4.hot, 11.8)
+    && near(L4.lmax, fL4.value) && near(ZLIM, 0.874) && SW.top6 === 858 && SW.top16 === 2288 && near(SW.prod, 1.309) && near(SW.sum, 2.527) && near(SW.par, SW.r2)
+    && near(SW.per, 1.245) && near(SW.m, 41.43) && near(r3(SW.m / 1000), SW.r12) && near(SW.root, 792.13) && near(SW.sa2, SW.sa) && near(SW.sc2, SW.sc));
   K.check('Changed numbers: 0.658, It 60.79 A, 16 mm² at 68 A, drop 2.00 V within 6 V', () =>
     near(CH.f, 0.658) && near(CH.it, fCh.value) && CH.t10 < CH.it && CH.t16 >= CH.it && near(CH.vd, 2) && CH.vd <= CH.lim);
   K.check('Every slip lies outside its answer\'s accepted figures', () => Object.keys(SPEC).every((k) => {

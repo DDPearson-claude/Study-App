@@ -16,20 +16,24 @@
   .scene .wv { fill: none; stroke-width: 2; stroke-linejoin: round; }
   .scene .key { stroke-width: 3; stroke-linecap: round; }
   .scene .rp { fill: none; stroke-width: 2.6; stroke-dasharray: 6 12; }
-  .scene .c1 { stroke: var(--k-cat1); }
-  .scene .c2 { stroke: var(--k-cat2); }
-  .scene .c3 { stroke: var(--k-cat3); }
+  /* The BS 7671 colours: L1 brown, L2 black, L3 grey, the neutral blue. Black is drawn in ink so it shows in dark mode. */
+  .scene { --wl1: #8B5A2B; --wl2: var(--k-ink); --wl3: #8C8C8C; --wn: #1F63C6; }
+  :root[data-theme="dark"] .scene { --wl1: #C8925C; --wl3: #A3A3A3; --wn: #6FA8F2; }
+  .scene .c1 { stroke: var(--wl1); }
+  .scene .c2 { stroke: var(--wl2); }
+  .scene .c3 { stroke: var(--wl3); }
   .scene .br { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
   .scene .gd { stroke: var(--k-muted); stroke-width: 1; stroke-dasharray: 2 3; }
-  .scene .nw { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linejoin: round; }
+  .scene .nw { fill: none; stroke: var(--wn); stroke-width: 3; stroke-linejoin: round; }
   .scene .track, .strip .track { fill: var(--k-sunk); }
   .scene .bl { fill: var(--k-strong); stroke: var(--k-strong); stroke-width: 1; }
-  .scene .bn { fill: var(--k-fill1); stroke: var(--k-strong); stroke-width: 1; }
+  .scene .bn { fill: var(--wn); stroke: var(--wn); stroke-width: 1; }
   .scene .bn.hot { fill: var(--k-warn); stroke: var(--k-warn); }
   .strip .seg { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }
   .strip .seg.on { fill: var(--k-strong); }
-  .strip .mk { stroke: var(--k-accent2); stroke-width: 3; }
-  .strip .mkh { fill: var(--k-accent2); }
+  .strip .edge { stroke: var(--k-accent2); stroke-width: 3; }
+  .strip .br { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  .strip .lbb { font: 700 13px var(--k-font); fill: var(--k-ink); }
   .ctl { display: grid; gap: 8px; }
   .replay { display: flex; justify-content: flex-end; }
   .replay .k-btn { min-height: 44px; padding-inline: 16px; white-space: nowrap; }
@@ -62,10 +66,32 @@
   .fb.ok .v { color: var(--k-good); }
   .why { line-height: 1.6; }
   .foot { font-size: .92rem; color: var(--k-muted); line-height: 1.5; }
-  #stepbox.enter, .wl .w.enter { animation: screen-in .35s ease-out both; }
+  .fb .ws { margin: 0; }
+  /* The worked lines: a numbered step in small words, then the whole expression written again. */
+  .wl > * + * { margin-top: 6px; }
+  .wl .wt { display: block; font-size: .95rem; color: var(--k-muted); }
+  .wl .wh { font-weight: 700; }
+  /* The rating triangle (Dan, 7 Dec): Iz at the top, It and C side by side below; cover the one you want. */
+  .tri-box { display: grid; justify-items: center; gap: 4px; }
+  .tri-box svg { display: block; width: 150px; max-width: 48%; height: auto; }
+  .tri-box .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .tri-box .cover { fill: var(--k-accent2); }
+  .tri-box .tl { font: 700 17px var(--k-font); fill: var(--k-ink); }
+  .tri-box .tc { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.4; text-align: center; }
+  /* Two four-core cables in section: a loaded core filled, a lightly loaded one pale, the busy neutral ringed in red. */
+  .cab { display: block; width: 100%; }
+  .cab .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .cab .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .cab .cl { font: 600 12px var(--k-font); fill: var(--k-ink); }
+  .cab .sheath { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .cab .core { stroke: var(--k-accent2); stroke-width: 1.5; }
+  .cab .core.on { fill: var(--k-fill1); }
+  .cab .core.part { fill: var(--k-bg); stroke-dasharray: 4 3; }
+  .cab .core.hot { fill: var(--k-fill1); stroke: var(--k-warn); stroke-width: 3; }
+  #stepbox.enter, .wl p.arrive { animation: screen-in .35s ease-out both; }
   @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  html.k-testing #stepbox.enter, html.k-testing .wl .w.enter { animation: none; }
-  @media (prefers-reduced-motion: reduce) { #stepbox.enter, .wl .w.enter { animation: none; } }
+  html.k-testing #stepbox.enter, html.k-testing .wl p.arrive { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, .wl p.arrive { animation: none; } }
 </style>
 
 <div class="pz" id="pz">
@@ -79,18 +105,21 @@
     <p class="note" id="givenNote"></p>
     <p class="task" id="task"></p>
     <p class="sub" id="sub"></p>
-    <div id="wrap"><svg class="scene" id="scene" viewBox="0 0 340 334" width="100%" role="img" aria-label=""></svg></div>
+    <div id="wrap"><svg class="scene" id="scene" viewBox="0 0 340 344" width="100%" role="img" aria-label=""></svg></div>
     <div class="ctl" id="ctl"></div>
     <div class="replay" id="replay"></div>
     <div class="say" id="say"></div>
     <div class="k-readouts" id="outs"></div>
     <div class="warn-note" id="warn1"></div>
+    <p class="note" id="maker"></p>
+    <div id="cablewrap"><svg class="cab" id="cable" viewBox="0 0 340 176" width="100%" role="img" aria-label=""></svg></div>
+    <div id="rowstrip"></div>
     <div class="rows4" id="rows4"></div>
     <p class="rowwhy" id="rowwhy"></p>
     <div class="rule1" id="rule1"></div>
-    <p class="note" id="maker"></p>
-    <div id="worked"></div>
-    <div class="row" id="workedgo"></div>
+    <div class="tri-box" id="tri"></div>
+    <div class="wl" id="wsteps"></div>
+    <div id="wnote"></div>
     <div class="picks" id="picks"></div>
     <div id="ans-3d"></div>
     <div id="ans-3e"></div>
@@ -157,6 +186,27 @@
   const PROD = Math.round(CACG * 0.86 * 1e5) / 1e5;          // 0.52546
   const IT = r2(IN / PROD), IZ = r2(TAB * PROD), IBN_W = ibnOf(35, IL);
 
+  // ---------- the worked lines: First / Next / Last, every step with its numbers ----------
+  // 3 × h is written first, so each line is worked from the figure before it and lands on the case file's.
+  const SH = (hp) => (hp / 100).toFixed(2);          // 35% as a share: 0.35
+  const X3 = (hp) => r2(3 * hp / 100);               // 3 × h: the neutral as a multiple of the line
+  const x3t = (hp) => X3(hp).toFixed(2);
+  const RC_N = ibnOf(RC.h, RC.il), RC_D = designOf(RC.h, RC.il);   // 60 A at 35%: 63.00 A, then ÷ 0.86
+  const ROWNAME = ['0 to 15%', '15 to 33%', '33 to 45%', 'over 45%'];
+  const W_REC = ['First, write ' + RC.h + '% as a share: ' + SH(RC.h) + '.', 'Next, times 3: 3 × ' + SH(RC.h) + ' = ' + x3t(RC.h) + '.',
+    'Last, times the line: ' + x3t(RC.h) + ' × ' + RC.il + ' = ' + f2(RC_N) + ' A, more than the ' + RC.il + ' A line.'];
+  const W_CHK = ['First, find the row: ' + CHK.h + '% is over 45%, so the neutral sets the cable, with a factor of 1.0.',
+    'Next, work the neutral: 3 × ' + SH(CHK.h) + ' × ' + CHK.il + ' = ' + fC.text + '.',
+    'Last, divide: ' + fC.text.replace(' A', '') + ' ÷ 1.0 = ' + fC.text + '.'];
+  const W_3D = ['First, write ' + H_SR + '% as a share: ' + SH(H_SR) + '.', 'Next, times 3: 3 × ' + SH(H_SR) + ' = ' + x3t(H_SR) + '.',
+    'Last, times the heaviest line: ' + x3t(H_SR) + ' × ' + f3b.text.replace(' A', '') + ' = ' + f3d.text + '. That is less than the ' + f3b.text + ' line.'];
+  const W_3E = ['First, find the row: ' + H_SR + '% is in the ' + ROWNAME[rowOf(H_SR)] + ' row.',
+    'Next, that row uses the line current, ' + f3b.text + ', with a factor of ' + FAC_T[rowOf(H_SR)] + '.',
+    'Last, divide: ' + f3b.text.replace(' A', '') + ' ÷ ' + FAC_T[rowOf(H_SR)] + ' = ' + f3e.text + '.'];
+  const W_CH = ['First, find the row: ' + CH.h + '% is in the ' + ROWNAME[rowOf(CH.h)] + ' row, so the neutral sets the cable, with ' + FAC_T[rowOf(CH.h)] + '.',
+    'Next, work the neutral: 3 × ' + SH(CH.h) + ' = ' + x3t(CH.h) + ', and ' + x3t(CH.h) + ' × ' + CH.il + ' = ' + fChN.text + '.',
+    'Last, divide: ' + fChN.text.replace(' A', '') + ' ÷ ' + FAC_T[rowOf(CH.h)] + ' = ' + fCh.text + '.'];
+
   // ---------- the lesson: SHOW steps teach, DO steps ask ----------
   const CH_Q = 'A three-phase four-wire circuit carries ' + CH.il + ' A in each line. The maker\'s data gives a third harmonic of ' + CH.h + '%. Determine the current its cable must be chosen to carry once Table 4Aa\'s factor is applied.';
   const Q3D = '(d) Using the heaviest line current, determine the neutral current of DBL2\'s submain.';
@@ -164,42 +214,51 @@
   const STEPS = [
     { name: 'Do you still have it?', label: 'Do you still have it?',
       task: 'A balanced three-phase load on a four-wire supply draws ' + RC.il + ' A in each line. Its maker states a third harmonic of ' + RC.h + '% of the line current. What current flows in the neutral?',
-      opts: [fR1.text, fR2.text, fR.text], want: fR.text, why: fR.work },
+      opts: [fR1.text, fR2.text, fR.text], want: fR.text, why: W_REC.join(' ') },
     { show: true, name: 'What it is for', label: 'What it is for',
-      text: 'A three-phase circuit is normally sized on its line current. Rectifiers, variable-speed drives and fluorescent lighting banks are different. They draw currents that are not sinusoidal. Then the *neutral current*, not the line current, may have to set the cable. A discharge-lighting circuit must also carry its *harmonic currents*, not just the lamps\' current.' },
+      text: 'Which current do you size a three-phase cable on? Normally the line current. Some loads change that. Rectifiers, variable-speed drives and fluorescent lighting banks draw current that is not a clean sine wave. Then the *neutral current* may have to set the cable instead.' },
     { show: true, name: 'The why', label: 'The why',
-      text: 'Each line current is drawn as two parts. One is a wave at the supply frequency, the *fundamental*. The other is a smaller wave at three times that frequency, the *third harmonic*.',
-      read: 'With no third harmonic the neutral carries ' + fR1.text + '. Once the third harmonic passes about a third, the neutral carries more than the ' + IL + ' A line. At 35% it carries ' + fW.work + '.',
+      text: 'Why can the neutral carry more than a line? Picture each line current as two waves added together. One runs at the supply frequency: the *fundamental*. A smaller one runs three times as fast: the *third harmonic*. The three fundamentals sit 120° apart, so they cancel in the neutral. But 120° is one whole cycle of a wave three times as fast. So the three third harmonics line up and add.',
+      read: 'With no third harmonic, the three plain waves cancel and the neutral carries ' + fR1.text + '. As the third harmonic grows, the three ripples rise and fall together and add. Past about a third, the neutral carries more than the ' + IL + ' A line. At 35% it carries ' + fW.work + '.',
       // The read-through's still: the third harmonic at 35%, where the sentence ends.
       still: { h: 35 } },
+    { show: true, name: 'The neutral rule', label: 'The neutral rule',
+      text: 'How much does the neutral carry? Three times one line\'s third harmonic: *Ibn = 3 × h × IL*. Read it as: the neutral current is 3, times h, the third harmonic as a share, times IL, the line current. Take ' + IL + ' A at 35%. First, write 35% as a share: ' + SH(35) + '. Next, times 3: 3 × ' + SH(35) + ' = ' + x3t(35) + '. Last, times the line: ' + x3t(35) + ' × ' + IL + ' = ' + fW.text + '. So once h passes about a third, 3 × h passes 1 and the neutral carries more than the line.' },
+    { show: true, name: 'A fourth loaded conductor', label: 'A fourth loaded conductor',
+      text: 'Why does a busy neutral change the cable? The current tables assume three loaded conductors. A neutral carrying harmonic current is a fourth *loaded conductor*, heating the same cable. BS 7671 Regulation 523.6.1 counts it once the third harmonic and its multiples pass 15%. Imbalance current is different. When the neutral carries it, a line carries less, so the heat is offset. Harmonic current gets no such offset.' },
     { show: true, name: 'Which current, which factor', label: 'Which current, which factor',
-      text: 'The current tables assume three loaded conductors. A neutral carrying harmonic current is a *fourth loaded conductor* in the same cable. BS 7671 Regulation 523.6.1 counts it as one once the third harmonic and its multiples pass 15%. Imbalance current is different. When the neutral carries it, a line carries less, so the extra heat is offset. Harmonic current in the neutral gets no such offset.',
+      text: 'Which current sets the cable, and what factor goes with it? Table 4Aa answers both from the third harmonic. Remember one edge and one band: 33% picks the current, and 15 to 45% takes the 0.86. Up to 33%, size on the line current. Over 33%, size on the neutral current. From 15% to 45%, apply a *rating factor* of 0.86. Outside that band, the factor is 1.0.',
       read: 'Up to 33%, the line current sets the cable, with a factor of 1.0 up to 15% and 0.86 above. Over 33%, the neutral current sets it, with 0.86 up to 45% and 1.0 above.' },
+    { show: true, name: 'The design load', label: 'The design load',
+      text: 'What current must the cable be chosen to carry? Divide the current that sets it by Table 4Aa\'s factor. That gives the *design load*. Rating factors divide, just as Ca and Cg do. Find the row first, because it says which current to work out. Take ' + RC.il + ' A in each line at ' + RC.h + '%, as at the start. First, find the row: ' + RC.h + '% is row ' + (rowOf(RC.h) + 1) + ', the neutral with ' + FAC_T[rowOf(RC.h)] + '. Next, work the neutral: 3 × ' + SH(RC.h) + ' × ' + RC.il + ' = ' + f2(RC_N) + ' A. Last, divide: ' + f2(RC_N) + ' ÷ ' + FAC_T[rowOf(RC.h)] + ' = ' + f2(RC_D) + ' A.' },
     { name: 'Check', label: 'Check',
       task: 'A three-phase four-wire circuit carries ' + CHK.il + ' A in each line. The maker\'s data gives a third harmonic of ' + CHK.h + '%. What current must its cable be chosen to carry? That is the current that sets it, divided by Table 4Aa\'s factor.',
       opts: [fC2.text, fC.text, fC1.text], want: fC.text,
-      why: 'Ibn = 3 × 0.50 × ' + CHK.il + ' = ' + fC.text + '. A third harmonic of 50% is over 45%, so use the neutral current with a factor of 1.0: ' + fC.text + '.',
-      hints: { [fC1.text]: 'Not quite: ' + fC1.work + ' keeps the 0.86 of the 33 to 45% row. Above 45% the lines are not fully loaded, so the factor is 1.0.',
-        [fC2.text]: 'Not quite: ' + fC2.work + ' uses the 15 to 33% row. At 50% the neutral carries ' + pcOf(CHK.h) + '% of the line, so the cable is sized on the neutral.' } },
-    { show: true, name: 'Worked example', label: 'Worked example',
-      text: 'Each press shows one more step. Work each step yourself first. Then press Show the next step and check yours against it.',
-      read: 'The neutral current, ' + fW.text + ', is Ib. In is ' + IN + ' A. It ≥ ' + fIt.work + '. That needs 240 mm², with Iz ' + fIz.text + '.' },
+      why: W_CHK.join(' '),
+      hints: { [fC1.text]: 'Not quite: ' + fC1.work + ' keeps the 0.86 of the 33 to 45% row. Over 45%, the lines are not fully loaded, so the factor is 1.0.',
+        [fC2.text]: 'Not quite: ' + fC2.work + ' uses the 15 to 33% row. Find the row first: ' + CHK.h + '% is over 45%, so the neutral sets the cable. It carries ' + pcOf(CHK.h) + '% of the line.' } },
+    { show: true, name: 'Worked example', label: 'Worked example: the fuse',
+      text: 'Now a whole job: ' + IL + ' A in each line at 35%, protected by a BS 88-2 fuse. You know the chain Ib ≤ In ≤ Iz. Fill it in from the left. First, find the row: 35% is row ' + (rowOf(35) + 1) + ', so size on the neutral. Next, work it: 3 × ' + SH(35) + ' × ' + IL + ' = ' + fW.text + '. That beats the ' + IL + ' A line, so Ib = ' + fW.text + '. Last, choose a fuse of at least Ib: In = ' + IN + ' A.' },
+    { show: true, name: 'Size the cable', label: 'Worked example: the cable',
+      text: 'How big must the cable be? Use the *rating triangle*. Iz, what the cable carries once installed, sits at the top. It, its table rating, and C, the rating factors multiplied, sit side by side below. Cover It: It = Iz ÷ C. Iz must reach In, so It ≥ In ÷ C. First, multiply: ' + CA + ' × ' + CG + ' × 0.86 = ' + PROD.toFixed(5) + '. Next, divide: ' + IN + ' ÷ ' + PROD.toFixed(5) + ' = ' + fIt.text + '. Last, read Table 4D1A, column 5: 240 mm², rated ' + TAB + ' A.' },
+    { show: true, name: 'Check the cable', label: 'Worked example: the check',
+      text: 'Does 240 mm² pass? Cover Iz in the triangle. It and C sit side by side, so multiply: Iz = It × C. First, multiply: ' + TAB + ' × ' + PROD.toFixed(5) + ' = ' + fIz.text + '. Next, fill in the chain: ' + f2(IBN_W) + ' ≤ ' + IN + ' ≤ ' + f2(IZ) + '. Last, read it from the left. Each figure is no bigger than the next, so the cable passes.' },
     { name: 'Section A (d)', label: 'Section A · Question 3', part: Q3D,
       task: 'Your showroom\'s DBL2 submain is three-phase and four-wire. Take its third harmonic as ' + H_SR + '%, a practice value. ' + Q3D,
-      want: f3d.text, why: f3d.work },
+      want: f3d.text, why: W_3D.join(' ') },
     { name: 'Section A (e)', label: 'Section A · Question 3', part: Q3E,
       task: 'The same submain, with a neutral current of ' + f3d.text + ' from part (d). ' + Q3E,
-      want: f3e.text, why: f3e.work },
+      want: f3e.text, why: W_3E.join(' ') },
     { kind: 'written', written: 'b1', name: 'Section B', label: 'Section B · Short answer',
       task: 'A short written answer, in your own words.' },
     { name: 'Changed numbers', label: 'Section A · Changed numbers', part: CH_Q, task: CH_Q,
-      want: fCh.text, why: fCh.work },
+      want: fCh.text, why: W_CH.join(' ') },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
   const S = STEPS.map(() => ({ res: null, pick: null, tries: 0, shown: false, why: false, fb: null }));
-  const iWhy = 2, iRows = 3, iChk = 4, iWk = 5, iD = 6, iE = 7, iW = 8, iCh = 9, iK = 10;
-  const WORKING = [iWhy, iRows, iChk, iWk, iD, iE, iCh];   // the screens with working, where the caption belongs
-  let lastStep = -1, finished = false, lines = 0, selRow = 0, rowTapped = false;
+  const iWhy = 2, iRule = 3, iHot = 4, iRows = 5, iDes = 6, iChk = 7, iWk = 8, iSize = 9, iFit = 10, iD = 11, iE = 12, iW = 13, iCh = 14, iK = 15;
+  const WORKING = [iWhy, iRule, iDes, iChk, iWk, iSize, iFit, iD, iE, iCh];   // the screens with working, where the caption belongs
+  let lastStep = -1, finished = false, selRow = 0, rowTapped = false;
   const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // Text with key terms (*term*) highlighted in amber (the <mark> element), built with K.el, never innerHTML.
@@ -228,8 +287,9 @@
   const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
   const ctlH = K.control({ id: 'h', label: 'Third harmonic', hint: 'As a share of the line current', min: 0, max: 50, step: 1, value: 0,
     fmt: (v) => Math.round(v) + '%', snap: [15, 20, 33, 34, 35, 45], into: '#ctl' });
-  const strip = K.svg('svg', { class: 'strip', viewBox: '0 0 340 64', width: '100%', role: 'img', 'aria-label': '' });
-  el('ctl').appendChild(strip);
+  // Table 4Aa's rows along the third harmonic, drawn on Which current, which factor.
+  const strip = K.svg('svg', { class: 'strip', viewBox: '0 0 340 98', width: '100%', role: 'img', 'aria-label': '' });
+  el('rowstrip').appendChild(strip);
   let shownH = ctlH.get();
 
   // The demonstration on The why: the third harmonic glides up from 0% to your slides' 35%,
@@ -253,8 +313,6 @@
   const replayBtn = K.button({ label: 'Replay', secondary: true, into: '#replay', press: () => { if (at() === iWhy) startDemo(); } });
 
   K.readout({ id: 'ibn', label: 'Neutral current, Ibn', unit: 'A', decimals: 2, into: '#outs' });
-  K.readout({ id: 'sets', label: 'Current that sets the cable', into: '#outs' });
-  K.readout({ id: 'fac', label: 'Table 4Aa factor', into: '#outs' });
 
   // Picks: one tap answers.
   const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => pick(k) }));
@@ -290,43 +348,43 @@
   const ROW_LABELS = ['0 to 15%: line current, factor 1.0', '15 to 33%: line current, factor 0.86', '33 to 45%: neutral current, factor 0.86', 'Over 45%: neutral current, factor 1.0'];
   const ROW_WHY = [
     'Row 1, 0 to 15%: BS 7671 Regulation 523.6.1 does not yet count the neutral as a *loaded conductor*. So the line current and a factor of 1.0 stand.',
-    'Row 2, 15 to 33%: the neutral is now a loaded conductor, but the line is still the larger. So the line current is Ib. The 0.86 is a *rating factor*, like those in lesson 3. It allows for the fourth loaded conductor\'s heat, which the table leaves out.',
+    'Row 2, 15 to 33%: the neutral is now a loaded conductor, but the line is still the larger. So the line current is Ib. The 0.86 is a *rating factor*, like Ca and Cg. It allows for the fourth loaded conductor\'s heat, which the table leaves out.',
     'Row 3, 33 to 45%: the neutral is now the larger, so the cable is selected on the *neutral current*. The factor is still 0.86. At exactly 33%, the line still sets the cable.',
     'Row 4, over 45%: by 45% the neutral carries ' + pcOf(45) + '% of the line. With the cable sized on it, the three lines are not fully loaded. So the factor goes back to 1.0.',
   ];
   const rowBtns = ROW_LABELS.map((t, k) => K.button({ label: t, secondary: true, into: '#rows4', press: () => { if (at() === iRows) { selRow = k; rowTapped = true; } } }));
 
   // ---------- Section A: typed answers on the course's figures ----------
-  const scen = K.scenario({ into: '#scen', open: true });
+  const scen = K.scenario({ into: '#scen', open: true, title: 'Your showroom' });
   K.carried({ parts: ['3a', '3b', '3c'], into: '#carryD' });
   K.carried({ parts: ['3a', '3b', '3c', '3d'], into: '#carryE' });
   const differs = (r, f) => r.value != null && Math.abs(r.value - f.value) > 0.004;
   const GUIDE = 'Rounded to one place it is 51.6 A, and that is accepted too.';
   const SPEC = {
-    [iD]: { id: '3d', fig: f3d, accept: [], lead: '',
+    [iD]: { id: '3d', fig: f3d, accept: [], steps: W_3D,
       slips: [
-        { value: r2(H_SR / 100 * f3b.value), hint: 'That is one line\'s third harmonic, 0.20 × ' + f3b.text + '. The three lines\' third harmonics add in the neutral.' },
+        { value: r2(H_SR / 100 * f3b.value), hint: 'That is one line\'s third harmonic, ' + SH(H_SR) + ' × ' + f3b.text + '. The three lines\' third harmonics add in the neutral.' },
         { value: 0, hint: 'The fundamentals cancel in the neutral. The third harmonics do not.' },
         { value: r2(3 * f3b.value), hint: 'That leaves out the share. Only the ' + H_SR + '% third harmonic adds in the neutral.' },
         { value: f3b.value, hint: 'That is the line current. The neutral carries the three lines\' third harmonics added together.' },
       ],
-      hint: 'Not quite. The neutral carries three times one line\'s third harmonic.',
+      hint: 'Not quite. Use the neutral rule, Ibn = 3 × h × IL. First write ' + H_SR + '% as a share, ' + SH(H_SR) + '.',
       rightNote: () => '', missNote: 'Part (e) starts from ' + f3d.text + '.' },
-    [iE]: { id: '3e', fig: f3e, accept: [], lead: H_SR + '% is the 15 to 33% row: the line current, with 0.86. ',
+    [iE]: { id: '3e', fig: f3e, accept: [], steps: W_3E,
       slips: [
         { value: f3b.value, hint: 'That leaves out the factor. At ' + H_SR + '% the neutral is a loaded conductor, so Table 4Aa\'s 0.86 applies.' },
         { value: r2(f3d.value / 0.86), hint: 'That divides the neutral current, which is the smaller here. The neutral sets the cable only above 33%.' },
         { value: r2(f3b.value * 0.86), hint: 'That multiplies by 0.86. Rating factors divide.' },
       ],
-      hint: 'Not quite. Find ' + H_SR + '% in Table 4Aa. Which current does its row use, and what factor?',
+      hint: 'Not quite. First find ' + H_SR + '% in Table 4Aa. Its row gives the current to use and the factor to divide by.',
       rightNote: () => '', missNote: '' },
-    [iCh]: { id: 'l4.A.changed', fig: fCh, accept: [51.6], lead: '',
+    [iCh]: { id: 'l4.A.changed', fig: fCh, accept: [51.6], steps: W_CH,
       slips: [
         { value: fChN.value, hint: 'That leaves out the 0.86. ' + CH.h + '% is in the 33 to 45% row.' },
         { value: r2(CH.il / 0.86), hint: 'That divides the line current. Over 33% the neutral current sets the cable.' },
         { value: r2(fChN.value * 0.86), hint: 'That multiplies by 0.86. Rating factors divide.' },
       ],
-      hint: 'Not quite. Work the neutral current first, then find ' + CH.h + '% in Table 4Aa.',
+      hint: 'Not quite. First find ' + CH.h + '% in Table 4Aa. Its row says which current to work out. Then work it, and divide by the row\'s factor.',
       rightNote: () => GUIDE, missNote: GUIDE },
   };
   const BOX = { [iD]: '#ans-3d', [iE]: '#ans-3e', [iCh]: '#ans-ch' };
@@ -340,12 +398,12 @@
         if (r.state === 'right') {
           st.res = 'right';
           const p = (differs(r, sp.fig) ? 'That is within rounding of ' + sp.fig.text + '. ' : '') + sp.rightNote(r);
-          st.fb = { ok: true, v: 'Right.', w: sp.lead + sp.fig.work, p };
+          st.fb = { ok: true, v: 'Right.', ws: sp.steps, p };
         } else if (r.state === 'wrong') {
           st.tries += 1;
           if (st.tries >= 2) {
             st.shown = true; st.res = 'shown';
-            st.fb = { ok: false, v: 'Here is the working.', p0: r.hint || '', w: sp.lead + sp.fig.work, p: sp.missNote };
+            st.fb = { ok: false, v: 'Here is the working.', p0: r.hint || '', ws: sp.steps, p: sp.missNote };
             a.reveal();
           } else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite. One more go.', p0: r.hint || sp.hint }; }
         } else { st.res = r.state; st.fb = null; }
@@ -365,27 +423,66 @@
     if (typeof K.complete === 'function') K.complete();
   } });
 
-  // ---------- the worked example, a line at each press ----------
-  const WLINES = [
-    '35% is row ' + (rowOf(35) + 1) + ' of Table 4Aa, so the cable is sized on the neutral current',
-    'Ibn = ' + fW.work + ', more than ' + IL + ' A, so Ibn is Ib',
-    'In: ' + IN + ' A, from Fig 3A3(b)',
-    'Ca ' + CA + ' at 35 °C. Cg ' + CG + ' for four circuits bunched, from Table 4C1. Table 4Aa: 0.86',
-    CA + ' × ' + CG + ' = ' + CACG.toFixed(3) + '; ' + CACG.toFixed(3) + ' × 0.86 = ' + PROD.toFixed(5),
-    'It ≥ ' + IN + ' ÷ ' + PROD.toFixed(5) + ' = ' + f2(IT) + ' A',
-    'Table 4D1A, column 5: 240 mm², at ' + TAB + ' A',
-    'Iz = ' + TAB + ' × ' + PROD.toFixed(5) + ' = ' + f2(IZ) + ' A, so ' + f2(IBN_W) + ' ≤ ' + IN + ' ≤ ' + f2(IZ),
-  ];
-  const wbox = K.el('div', { class: 'wl' }, K.el('p', null, 'A three-phase circuit with a harmonic content of 35% and a load of ' + IL + ' A. It runs in single-core 70 °C thermoplastic cable on Reference Method B. It is grouped with three other circuits at an ambient of 35 °C. A BS 88-2 fuse protects it.'));
-  const wlines = WLINES.map((t) => { const w = K.el('p', { class: 'w' }, t); wbox.appendChild(w); return w; });
-  el('worked').appendChild(wbox);
-  const cutNote = K.el('p', { class: 'foot' }, 'You may see 304.4 A. That is the same sum cut short instead of rounded, and it gives the same cable.');
-  el('worked').appendChild(cutNote);
-  const nextLine = K.button({ label: 'Show the next step', into: '#workedgo', press: () => {
-    if (at() !== iWk || lines >= wlines.length) return;
-    const w = wlines[lines]; lines += 1;
-    w.classList.remove('enter'); void w.offsetWidth; w.classList.add('enter');
-  } });
+  // ---------- the worked screens: numbered lines, the whole expression written again after each ----------
+  // The rating triangle (Dan, 7 Dec: "cover whichever one you want"): Iz at the top, It and C side by side below.
+  const TRI_IT = { cover: 'It', say: 'Cover It: It = Iz ÷ C' };
+  const TRI_IZ = { cover: 'Iz', say: 'Cover Iz: Iz = It × C' };
+  function triSvg(t) {
+    const g = K.svg('svg', { viewBox: '0 0 160 100', role: 'img', 'aria-label': 'The rating triangle: Iz at the top, It and C side by side below, ' + t.cover + ' covered. ' + t.say + '.' });
+    const add2 = (tag, a, s) => { const n = K.svg(tag, a); if (s != null) n.textContent = s; g.appendChild(n); return n; };
+    add2('path', { d: 'M80 6 L154 94 L6 94 Z', class: 'tri' });
+    add2('line', { x1: 43, y1: 50, x2: 117, y2: 50, class: 'tri' });
+    add2('line', { x1: 80, y1: 50, x2: 80, y2: 94, class: 'tri' });
+    [['Iz', 80, 40], ['It', 56, 82], ['C', 104, 82]].forEach((c) => {
+      if (c[0] === t.cover) add2('rect', { x: c[1] - 13, y: c[2] - 19, width: 26, height: 24, rx: 4, class: 'cover' });
+      else add2('text', { x: c[1], y: c[2], 'text-anchor': 'middle', class: 'tl' }, c[0]);
+    });
+    return g;
+  }
+  const PS = PROD.toFixed(5);
+  const WK = {
+    [iRule]: { h: IL + ' A in each line, third harmonic 35%', lines: [
+      ['', 'Ibn = 3 × h × IL = 3 × 35% × ' + IL],
+      ['1  Write 35% as a share: ' + SH(35), 'Ibn = 3 × ' + SH(35) + ' × ' + IL],
+      ['2  Times 3: 3 × ' + SH(35) + ' = ' + x3t(35), 'Ibn = ' + x3t(35) + ' × ' + IL],
+      ['3  Times the line current', 'Ibn = ' + fW.text + ', more than the ' + IL + ' A line']] },
+    [iDes]: { h: RC.il + ' A in each line, third harmonic ' + RC.h + '%', lines: [
+      ['', 'Design load = the current that sets the cable ÷ factor'],
+      ['1  Find the row: ' + RC.h + '% is row ' + (rowOf(RC.h) + 1) + ', the neutral with ' + FAC_T[rowOf(RC.h)], 'Design load = Ibn ÷ ' + FAC_T[rowOf(RC.h)]],
+      ['2  Work the neutral: 3 × ' + SH(RC.h) + ' × ' + RC.il + ' = ' + f2(RC_N) + ' A', 'Design load = ' + f2(RC_N) + ' ÷ ' + FAC_T[rowOf(RC.h)]],
+      ['3  Divide', 'Design load = ' + f2(RC_D) + ' A']] },
+    [iWk]: { h: IL + ' A in each line, a harmonic content of 35%. Single-core 70 °C thermoplastic cable on Reference Method B, grouped with three other circuits at an ambient of 35 °C. A BS 88-2 fuse protects it.', lines: [
+      ['', 'Ib ≤ In ≤ Iz'],
+      ['1  Find the row: 35% is row ' + (rowOf(35) + 1) + ', so size on the neutral', 'Ibn ≤ In ≤ Iz'],
+      ['2  Work the neutral: 3 × ' + SH(35) + ' × ' + IL + ' = ' + fW.text, f2(IBN_W) + ' ≤ In ≤ Iz'],
+      ['3  Choose the fuse, at least Ib, from Fig 3A3(b)', f2(IBN_W) + ' ≤ ' + IN + ' ≤ Iz']] },
+    [iSize]: { tri: TRI_IT, h: 'Ca ' + CA + ' at 35 °C. Cg ' + CG + ' for four circuits bunched, from Table 4C1. Table 4Aa: 0.86.', lines: [
+      ['', 'It ≥ In ÷ C = ' + IN + ' ÷ (' + CA + ' × ' + CG + ' × 0.86)'],
+      ['1  Multiply the factors: ' + CA + ' × ' + CG + ' = ' + CACG.toFixed(3) + ', then ' + CACG.toFixed(3) + ' × 0.86 = ' + PS, 'It ≥ ' + IN + ' ÷ ' + PS],
+      ['2  Divide', 'It ≥ ' + fIt.text],
+      ['3  Read Table 4D1A, column 5', '240 mm²: It = ' + TAB + ' A, at least ' + fIt.text]],
+      note: ['You may see 304.4 A. That is the same sum cut short instead of rounded. It gives the same cable.'] },
+    [iFit]: { tri: TRI_IZ, h: '240 mm², It ' + TAB + ' A, C = ' + PS, lines: [
+      ['', 'Iz = It × C = ' + TAB + ' × ' + PS],
+      ['1  Multiply', 'Iz = ' + fIz.text],
+      ['2  Fill in the chain Ib ≤ In ≤ Iz', f2(IBN_W) + ' ≤ ' + IN + ' ≤ ' + f2(IZ)],
+      ['3  Read it from the left: each is no more than the next', 'The chain holds, so 240 mm² passes']] },
+  };
+  // Built afresh each time the screen opens, so its lines arrive one after another.
+  function paintWork(i) {
+    const w = WK[i], tb = el('tri'), wsx = el('wsteps'), wn = el('wnote');
+    tb.textContent = ''; wsx.textContent = ''; wn.textContent = '';
+    if (!w) return;
+    if (w.tri) { tb.appendChild(triSvg(w.tri)); tb.appendChild(K.el('p', { class: 'tc' }, w.tri.say)); }
+    wsx.appendChild(K.el('p', { class: 'wh' }, w.h));
+    w.lines.forEach((t, k) => {
+      const p = K.el('p', { class: 'arrive', style: 'animation-delay: ' + (0.4 + 0.6 * k).toFixed(1) + 's' });
+      if (t[0]) p.appendChild(K.el('span', { class: 'wt' }, t[0]));
+      p.appendChild(K.el('span', { class: 'w' }, t[1]));
+      wsx.appendChild(p);
+    });
+    (w.note || []).forEach((t) => wn.appendChild(K.el('p', { class: 'foot' }, t)));
+  }
 
   // ---------- fixed words on their screens ----------
   (function fixed() {
@@ -394,23 +491,43 @@
     wn.appendChild(document.createTextNode('the neutral current adds heat to the cables. The line currents do not fall to make up for it. So a cable sized on the line current alone does not allow for that heat.'));
     const r = el('rule1');
     r.appendChild(K.el('span', { class: 'k-label' }, 'The rule'));
-    r.appendChild(K.el('p', { class: 'eq' }, 'It ≥ In ÷ (Ca × Cg × the Table 4Aa factor)'));
-    r.appendChild(K.el('p', { class: 'sub' }, 'The factor goes in with the others. Before a device is chosen, divide the current that sets the cable by it. That gives the design load.'));
+    r.appendChild(K.el('p', { class: 'eq' }, 'Design load = the current that sets the cable ÷ the Table 4Aa factor'));
+    r.appendChild(K.el('p', { class: 'sub' }, 'Once a device is chosen, In takes its place, with Ca and Cg: It ≥ In ÷ (Ca × Cg × the Table 4Aa factor).'));
     write(el('maker'), 'No neutral, no neutral current. A three-phase motor often has no neutral connected.');
-    write(el('given'), 'DBL2\'s submain is fed three-phase and four-wire. It has to be, because lesson 2 split its lighting circuits across L1 to L3. Most of its load is fluorescent: the modular and twin fittings in the drawing\'s key. Take their *third harmonic as ' + H_SR + '%* here; use the maker\'s figure on a real job.');
-    write(el('givenNote'), 'Allow for harmonics only when the maker\'s data gives a figure. Then put that percentage into these sums. There is no datasheet for the drawing\'s own fittings. On a real job, with no maker\'s figure you apply none. So this part shows the method on a practice value. Makers often print *total harmonic distortion*, THD, instead. THD counts every harmonic, not the third alone. One luminaire datasheet, for example, gives a THD of 15.00%. Read which figure the datasheet gives, and say which you used. For scale, IEC 61000-3-2 limits the third harmonic of Class C lighting equipment to 30 × the circuit power factor, in percent. Here the ' + H_SR + '% goes on the whole of L1, the heaviest line, even though an LED circuit shares it. That errs on the safe side.');
+    write(el('given'), 'DBL2\'s submain is fed three-phase and four-wire. It has to be: its lighting circuits are split across L1 to L3. Most of its load is fluorescent: the modular and twin fittings in the drawing\'s key. Take their *third harmonic as ' + H_SR + '%* here; use the maker\'s figure on a real job.');
+    write(el('givenNote'), 'Allow for harmonics only when the maker\'s data gives a figure. Makers often print THD, which counts every harmonic, so say which you used. Here the ' + H_SR + '% goes on all of L1, which errs on the safe side.');
     write(el('whatif'), f3e.work + ' is the *design load*. Once a device is chosen, In takes Ib\'s place: It ≥ In ÷ (Ca × Cg × 0.86). Lesson 8 does that for this submain. So ' + f3e.text + ' is a floor. The cable is finally chosen on It. Now suppose the maker\'s figure were 35%, as in the worked example. Then Ibn = ' + fI35.work + '. The design load would be ' + fE35.work + '.');
+  })();
+
+  // ---------- a fourth loaded conductor: two four-core cables in section ----------
+  (function drawCable() {
+    const cv = el('cable');
+    const put = (tag, a, s) => { const n = K.svg(tag, a); if (s != null) n.textContent = s; cv.appendChild(n); return n; };
+    const POS = { L1: [-20, -20], L2: [20, -20], L3: [-20, 20], N: [20, 20] };
+    [{ cx: 85, t: 'Imbalance', load: { L1: 'on', L2: 'on', L3: 'part', N: 'part' }, c: ['N gains, L3 loses:', 'the heat is offset'] },
+      { cx: 255, t: 'Third harmonics', load: { L1: 'on', L2: 'on', L3: 'on', N: 'hot' }, c: ['N adds, no line loses:', 'a fourth loaded conductor'] }].forEach((g) => {
+      put('text', { x: g.cx, y: 16, class: 'lb', 'text-anchor': 'middle' }, g.t);
+      put('circle', { cx: g.cx, cy: 80, r: 52, class: 'sheath' });
+      Object.keys(POS).forEach((k) => {
+        const x = g.cx + POS[k][0], y = 80 + POS[k][1];
+        put('circle', { cx: x, cy: y, r: 17, class: 'core ' + g.load[k] });
+        put('text', { x, y: y + 4, class: 'cl', 'text-anchor': 'middle' }, k);
+      });
+      put('text', { x: g.cx, y: 152, class: 'tk', 'text-anchor': 'middle' }, g.c[0]);
+      put('text', { x: g.cx, y: 169, class: 'tk', 'text-anchor': 'middle' }, g.c[1]);
+    });
+    cv.setAttribute('aria-label', 'Two four-core cables in section, L1, L2, L3 and N. Imbalance: L3 lightly loaded and N partly loaded, so the heat is offset. Third harmonics: all three lines fully loaded and N loaded too, ringed red, a fourth loaded conductor adding heat.');
   })();
 
   // ---------- the pictures ----------
   const svg = el('scene');
   function add(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; svg.appendChild(n); return n; }
   function txt(x, y, s, cls, anchor) { return add('text', { x, y, class: cls, 'text-anchor': anchor || 'start' }, s); }
-  const X0 = 30, XW = 306, KA = 0.1, YL = 56, YR = 140, YN = 214, BW = 336 / 240;
+  const X0 = 30, XW = 306, KA = 0.1, YL = 56, YR = 150, YN = 224, BW = 336 / 240;
   const xOf = (deg) => X0 + deg / 360 * XW;
   function wave(fn, y0) { let d = ''; for (let g = 0; g <= 360; g += 3) d += (g ? ' L' : 'M') + xOf(g).toFixed(1) + ' ' + (y0 - fn(g) * KA).toFixed(1); return d; }
   function drawWhy(hp) {
-    svg.setAttribute('viewBox', '0 0 340 334');
+    svg.setAttribute('viewBox', '0 0 340 344');
     txt(2, 14, 'Line currents over one cycle', 'lb');
     [0, 1, 2].forEach((k) => { const x = 226 + k * 38; add('line', { x1: x, y1: 10, x2: x + 12, y2: 10, class: 'key c' + (k + 1) }); txt(x + 16, 14, 'L' + (k + 1), 'lb'); });
     [YL, YR, YN].forEach((y) => { add('line', { x1: X0, y1: y, x2: 336, y2: y, class: 'zero' }); txt(26, y + 4, '0 A', 'tk', 'end'); });
@@ -420,34 +537,40 @@
     [bx1, bx2].forEach((x) => add('line', { x1: x.toFixed(1), y1: YL, x2: x.toFixed(1), y2: by - 5, class: 'gd' }));
     add('path', { d: 'M' + bx1.toFixed(1) + ' ' + (by - 5) + ' L' + bx1.toFixed(1) + ' ' + by + ' L' + bx2.toFixed(1) + ' ' + by + ' L' + bx2.toFixed(1) + ' ' + (by - 5), class: 'br' });
     txt((bx1 + bx2) / 2, by + 12, hp > 0 ? '120° = one ripple cycle' : '120° between L1 and L2', 'tk', 'middle');
-    txt(2, 120, hp > 0 ? 'Each line\'s ripple: all three lie on one wave' : 'Each line\'s ripple: none at 0%', 'lb');
+    txt(2, 130, hp > 0 ? 'Each line\'s ripple: all three lie on one wave' : 'Each line\'s ripple: none at 0%', 'lb');
     [0, 1, 2].forEach((k) => add('path', { d: wave((g) => rippleAt(k, g, hp), YR), class: 'rp c' + (k + 1), style: 'stroke-dashoffset:' + k * 6 }));
-    txt(2, 176, 'Neutral: the three lines added at each instant', 'lb');
+    txt(2, 186, 'Neutral: the three lines added at each instant', 'lb');
     add('path', { d: wave((g) => neutralAt(g, hp), YN), class: 'nw' });
     const n = ibnOf(hp, IL), over = n > IL;
-    txt(2, 268, 'Line, each: ' + IL + ' A', 'lb');
-    add('rect', { x: 2, y: 274, width: 336, height: 14, rx: 3, class: 'track' });
-    add('rect', { x: 2, y: 274, width: (IL * BW).toFixed(1), height: 14, rx: 3, class: 'bl' });
-    txt(2, 308, 'Neutral', 'lb');
-    if (over) txt(338, 308, 'more than a line', 'over', 'end');
-    add('rect', { x: 2, y: 314, width: 336, height: 14, rx: 3, class: 'track' });
-    if (n > 0) add('rect', { x: 2, y: 314, width: Math.max(2, n * BW).toFixed(1), height: 14, rx: 3, class: 'bn' + (over ? ' hot' : '') });
+    txt(2, 278, 'Line, each: ' + IL + ' A', 'lb');
+    add('rect', { x: 2, y: 284, width: 336, height: 14, rx: 3, class: 'track' });
+    add('rect', { x: 2, y: 284, width: (IL * BW).toFixed(1), height: 14, rx: 3, class: 'bl' });
+    txt(2, 318, 'Neutral', 'lb');
+    if (over) txt(338, 318, 'more than a line', 'over', 'end');
+    add('rect', { x: 2, y: 324, width: 336, height: 14, rx: 3, class: 'track' });
+    if (n > 0) add('rect', { x: 2, y: 324, width: Math.max(2, n * BW).toFixed(1), height: 14, rx: 3, class: 'bn' + (over ? ' hot' : '') });
     svg.setAttribute('aria-label', 'Three line currents over one cycle, ' + (hp > 0 ? 'each with a ripple at three times the frequency, the three ripples in step; a bracket marks the 120° between L1 and L2 as one whole ripple cycle' : 'plain waves a third of a cycle apart') +
       '; below, the neutral, their sum at each instant; bars compare the neutral with the ' + IL + ' A line: the neutral is ' + (over ? 'larger' : n === 0 ? 'empty' : 'smaller'));
   }
   function sAdd(tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; strip.appendChild(n); return n; }
-  function drawStrip(hp) {
+  // One edge and one band: 33% picks the current, and 15 to 45% takes the 0.86. The chosen row is filled.
+  function drawRows(r) {
     strip.textContent = '';
-    const xs = (p) => 10 + p * 6.4, r = rowOf(hp);
+    const xs = (p) => 10 + p * 6.4;
     sAdd('text', { x: 2, y: 13, class: 'lb' }, 'Table 4Aa\'s rows, by third harmonic (%)');
-    for (let k = 0; k < 4; k++) sAdd('rect', { x: xs(EDGES[k]).toFixed(1), y: 20, width: (xs(EDGES[k + 1]) - xs(EDGES[k])).toFixed(1), height: 14, class: 'seg' + (k === r ? ' on' : '') });
-    const x = xs(hp);
-    sAdd('line', { x1: x.toFixed(1), y1: 18, x2: x.toFixed(1), y2: 36, class: 'mk' });
-    sAdd('path', { d: 'M' + x.toFixed(1) + ' 36 L' + (x - 6).toFixed(1) + ' 46 L' + (x + 6).toFixed(1) + ' 46 Z', class: 'mkh' });
-    sAdd('text', { x: 10, y: 60, class: 'tk', 'text-anchor': 'start' }, '0');
-    [15, 33, 45].forEach((p) => sAdd('text', { x: xs(p).toFixed(1), y: 60, class: 'tk', 'text-anchor': 'middle' }, String(p)));
-    sAdd('text', { x: 330, y: 60, class: 'tk', 'text-anchor': 'end' }, '50');
-    strip.setAttribute('aria-label', 'Table 4Aa\'s four rows along the third harmonic, edges at 15, 33 and 45%; the setting is in row ' + (r + 1));
+    sAdd('text', { x: ((xs(0) + xs(33)) / 2).toFixed(1), y: 32, class: 'lbb', 'text-anchor': 'middle' }, 'Line current');
+    sAdd('text', { x: ((xs(33) + xs(50)) / 2).toFixed(1), y: 32, class: 'lbb', 'text-anchor': 'middle' }, 'Neutral current');
+    for (let k = 0; k < 4; k++) sAdd('rect', { x: xs(EDGES[k]).toFixed(1), y: 38, width: (xs(EDGES[k + 1]) - xs(EDGES[k])).toFixed(1), height: 14, class: 'seg' + (k === r ? ' on' : '') });
+    sAdd('line', { x1: xs(33).toFixed(1), y1: 20, x2: xs(33).toFixed(1), y2: 56, class: 'edge' });
+    sAdd('text', { x: xs(0), y: 66, class: 'tk', 'text-anchor': 'start' }, '0');
+    [15, 33, 45].forEach((p) => sAdd('text', { x: xs(p).toFixed(1), y: 66, class: 'tk', 'text-anchor': 'middle' }, String(p)));
+    sAdd('text', { x: xs(50), y: 66, class: 'tk', 'text-anchor': 'end' }, '50');
+    const b1 = xs(15), b2 = xs(45);
+    sAdd('path', { d: 'M' + b1.toFixed(1) + ' 70 L' + b1.toFixed(1) + ' 76 L' + b2.toFixed(1) + ' 76 L' + b2.toFixed(1) + ' 70', class: 'br' });
+    sAdd('text', { x: ((b1 + b2) / 2).toFixed(1), y: 92, class: 'lbb', 'text-anchor': 'middle' }, 'Factor ' + FAC_T[1]);
+    sAdd('text', { x: ((xs(0) + b1) / 2).toFixed(1), y: 92, class: 'tk', 'text-anchor': 'middle' }, FAC_T[0]);
+    sAdd('text', { x: ((b2 + xs(50)) / 2).toFixed(1), y: 92, class: 'tk', 'text-anchor': 'middle' }, FAC_T[3]);
+    strip.setAttribute('aria-label', 'Table 4Aa\'s four rows along the third harmonic, edges at 15, 33 and 45%. One edge, at 33%, picks the current: the line current below it, the neutral current above. One band, 15 to 45%, takes the factor 0.86; outside it the factor is 1.0. Row ' + (r + 1) + ' is chosen.');
   }
 
   function enter() { const b = el('stepbox'); b.classList.remove('enter'); void b.offsetWidth; b.classList.add('enter'); }
@@ -460,6 +583,7 @@
     fb.appendChild(K.el('p', { class: 'v' }, f.v));
     if (f.p0) { const p = K.el('p'); write(p, f.p0); fb.appendChild(p); }
     if (f.w) fb.appendChild(K.el('p', { class: 'w' }, f.w));
+    (f.ws || []).forEach((t) => fb.appendChild(K.el('p', { class: 'ws' }, t)));
     if (f.p) { const p = K.el('p'); write(p, f.p); fb.appendChild(p); }
   }
 
@@ -479,7 +603,7 @@
   K.model((p) => { const r = rowOf(p.h); return { ibn: ibnOf(p.h, IL), sets: r >= 2 ? 'Neutral current' : 'Line current', fac: FAC_T[r] + ', row ' + (r + 1), row: r + 1 }; });
 
   const ON = { scen: [iD, iE], carryD: [iD], carryE: [iE], given: [iD, iE], givenNote: [iD], wrap: [iWhy], ctl: [iWhy], replay: [iWhy], say: [iWhy], outs: [iWhy],
-    warn1: [1], rows4: [iRows], rowwhy: [iRows], rule1: [iRows], maker: [iRows], worked: [iWk], workedgo: [iWk], picks: [0, iChk],
+    warn1: [1], maker: [1], cablewrap: [iHot], rowstrip: [iRows], rows4: [iRows], rowwhy: [iRows], rule1: [iDes], tri: [iSize, iFit], wsteps: [iRule, iDes, iWk, iSize, iFit], wnote: [iSize], picks: [0, iChk],
     'ans-3d': [iD], 'ans-3e': [iE], 'ans-ch': [iCh], wr: [iW], keep: [iK], fin: [iK] };
 
   K.update(() => {
@@ -490,6 +614,7 @@
       if (i === iWhy) { if (!demoSeen) { demoSeen = true; startDemo(); } } else stopDemo();
       if (i === iRows && !rowTapped) selRow = rowOf(ctlH.get());
       if (scen && scen.el) scen.el.open = i === iD;
+      paintWork(i);
     } else if (i === iWhy) {
       const ph = ctlH.get();
       if (ph !== shownH) { stopDemo(); shownH = ph; }
@@ -505,7 +630,7 @@
     task.hidden = !task.textContent;
     const sub = el('sub');
     sub.textContent = i === iWhy ? IL + ' A in each line, held there as the third harmonic grows. ' + (REDUCE ? 'Drag the third harmonic.' : 'Drag the third harmonic, or Replay.')
-      : i === iRows ? 'Table 4Aa. Tap a row to read why.'
+      : i === iRows ? 'Table 4Aa. Each row gives its reason when you choose it.'
       : i === iCh ? 'An exam-style question with new numbers.' : i === iK ? 'One card to come back to on a real job.' : '';
     sub.hidden = !sub.textContent;
 
@@ -514,16 +639,14 @@
     if (i === iWhy) {
       const hp = ctlH.get();
       drawWhy(hp);
-      drawStrip(hp);
-      const n = ibnOf(hp, IL), r = rowOf(hp), nt = f2(n) + ' A';
+      const n = ibnOf(hp, IL), nt = f2(n) + ' A';
       held(el('say'), [
         ['No third harmonic: plain waves a third of a cycle apart, adding to nothing at every instant. The neutral carries ' + f2(0) + ' A.'],
-        ['Each line gains a ripple at three times the frequency. The three rise and fall together and add: ' + nt + ' in the neutral. That is under the ' + IL + ' A line, which sets the cable.'],
-        ['The ripples add to ' + nt + ' in the neutral. That is under the ' + IL + ' A line, which still sets the cable. The neutral\'s own heat now counts too.'],
-        ['The ripples add to ' + nt + ' in the neutral, more than the ' + IL + ' A line. Now the neutral current sets the cable.'],
-        ['The ripples add to ' + nt + ' in the neutral, ' + pcOf(hp) + '% of the line. The neutral sets the cable, and the lines are no longer fully loaded.'],
-      ], hp === 0 ? 0 : r + 1);
+        ['Each line gains a ripple at three times the frequency. The three rise and fall together and add: ' + nt + ' in the neutral. That is under the ' + IL + ' A line.'],
+        ['The ripples add to ' + nt + ' in the neutral, more than the ' + IL + ' A line.'],
+      ], hp === 0 ? 0 : n > IL ? 2 : 1);
     }
+    if (i === iRows) drawRows(selRow);
     replayBtn.el.hidden = REDUCE;
     if (REDUCE) el('replay').hidden = true;
 
@@ -543,11 +666,6 @@
       b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
     });
 
-    // The worked example's lines.
-    wlines.forEach((w, k) => { w.hidden = k >= lines; });
-    cutNote.hidden = lines < wlines.length;
-    nextLine.el.hidden = lines >= wlines.length;
-    if (i === iWk) el('workedgo').hidden = lines >= wlines.length;
 
     // Check and Why?
     const typed = !!ANS[i], typedDone = typed && (st.res === 'right' || st.shown);
@@ -564,8 +682,8 @@
 
     el('donefb').textContent = finished && i === iK ? 'Lesson finished. Back is there whenever you want another look.' : '';
     el('donefb').hidden = !el('donefb').textContent;
-    el('foot').textContent = i === iWhy ? 'The other triple harmonics, the 9th and the 15th, add the same way. How high a real neutral goes depends on the load. Neutral currents of up to 173% of the phase current are reported. Some reports go as high as three times the phase current at the fundamental frequency.'
-      : i === iD || i === iE ? 'Set like a Section A exam question, on your assignment\'s DBL2 lighting from lesson 2.' : '';
+    el('foot').textContent = i === iWhy ? 'The other triple harmonics, the 9th and the 15th, add the same way.'
+      : i === iD || i === iE ? 'Set like a Section A exam question, on your showroom\'s DBL2 lighting.' : '';
     el('foot').hidden = !el('foot').textContent;
 
     backBtn.el.hidden = i === 0;
@@ -616,6 +734,12 @@
     near(ibnOf(CH.h, CH.il), fChN.value) && near(designOf(CH.h, CH.il), fCh.value) && near(r2(CH.il / 0.86), F('l4.A.changed.slip2').value) &&
     near(r2(fChN.value * 0.86), F('l4.A.changed.slip3').value));
   K.check('The demonstration opens at 0% and settles on 35%', () => demoAt(0) === 0 && demoAt(DEMO_END) === 35);
+  K.check('The design load from the start\'s 60 A at 35%: 63.00 ÷ 0.86 = 73.26 A', () =>
+    near(RC_N, fR.value) && near(RC_D, 73.26) && near(r2(RC_N / FAC[rowOf(RC.h)]), RC_D) && rowOf(RC.h) === 2);
+  K.check('Each worked answer splits into its First, Next and Last lines, and 3 × h first lands on the case file\'s figures', () =>
+    [W_REC, W_CHK, W_3D, W_3E, W_CH].every((w) => w.length === 3 && /^First, /.test(w[0]) && /^Next, /.test(w[1]) && /^Last, /.test(w[2])) &&
+    near(r2(X3(35) * IL), fW.value) && near(r2(X3(RC.h) * RC.il), fR.value) && near(r2(X3(H_SR) * f3b.value), f3d.value) &&
+    near(r2(X3(CH.h) * CH.il), fChN.value) && near(r2(X3(CHK.h) * CHK.il), fC.value) && FAC[rowOf(CHK.h)] === 1 && rowOf(H_SR) === 1 && rowOf(CH.h) === 2);
   K.check('Every slip lies outside its answer\'s accepted range', () => Object.keys(SPEC).every((k) => {
     const sp = SPEC[k];
     return sp.slips.every((s) => Math.abs(s.value - sp.fig.value) > 0.01 && sp.accept.every((x) => Math.abs(s.value - x) > 0.01));
