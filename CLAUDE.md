@@ -42,6 +42,17 @@ answers, Ask Claude replies, and these chats. Its breakdown of a crammed logs sc
    expression again after every step**, so nothing happens off the page.
 8. **Tie each step to something he already knows**: "treat log p like an x, so 12x − 6x = 6x".
 9. **End on the result, then offer a similar problem to try.**
+**Shortcuts he loves** (Dan, 7 Dec: "I love that method its so simple"): teach a well-known memory shortcut
+wherever one makes a method simpler, then use it in the worked steps. **Ohm's law is always the VIR
+triangle**: V at the top, I and R side by side at the bottom; cover the one you want, then side by side
+means multiply and one over the other means divide (never "do the same to both sides" for V = IR). The
+same triangle serves any three-letter product (P = IV, Q = It, Q = CV, F = ma, W = Fd, E = Pt, F = pA,
+m = ρV), and the idea extends to longer products (B over μ0, μr and H). Others to use where they fit:
+SOH CAH TOA as three triangles, CIVIL for phase (in a C, I leads V; V leads I in an L), Fleming's left
+hand for motors and right hand for generators, product over sum for two in parallel, the prefix ladder
+(each rung × 1000), the log laws in one line (× becomes +, ÷ becomes −, a power drops to the front),
+"add 273" for kelvin, the power triangle (kW and kVAr as the sides, kVA the slope), and "star: the volts
+get √3; delta: the amps do".
 Tone: warm, direct and confident, talking to him as "you"; short sentences; "just" where a thing
 really is simple; no hedging and no showing off. "First principles" (above) means starting from what
 he knows, not proving every rule. In a lesson, one screen holds one of these parts; the picture
