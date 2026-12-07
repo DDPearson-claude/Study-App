@@ -221,8 +221,15 @@
       if (recent.length > 6) recent.shift();
       return p;
     }
+    // The topic a skill sits in within the open set, for the answer log (58-answers.js).
+    function groupOf(id) {
+      var set = (D.sets || []).filter(function (x) { return x.id === setId; })[0];
+      var g = set ? set.groups.filter(function (x) { return x.skills.some(function (k) { return k.id === id; }); })[0] : null;
+      return g ? g.id : null;
+    }
     function problem() {
       var p = fresh(), s = D.skill(skillId), tries = 0, locked = false;
+      var log = U.answers ? U.answers.begin({ src: 'gen', set: setId, grp: groupOf(skillId), skill: skillId, lv: level, q: p.q }) : null;
       U.setTitle(s.name + ' · Problem generator');
       showCalc(s.calc);
       U.clear(body);
@@ -273,7 +280,7 @@
         if (locked) return;
         var r = D.grade(input.value, p);
         if (r.state === 'empty') { msg.textContent = 'Type your answer first.'; return; }
-        if (r.state === 'decimal') { say('Give it as a fraction, like 3/4.'); return; }
+        if (r.state === 'decimal') { if (log) log.near('decimal'); say('Give it as a fraction, like 3/4.'); return; }
         if (r.state === 'unreadable') {
           say(algebra ? (withH ? 'Type it with x, h, numbers, brackets and powers, like 2xh + h².' : 'Type it with x, numbers, brackets and powers, like 2x² ' + MINUS + ' 3x.')
             : p.kind === 'fraction' ? 'Type a fraction like 3/4, or a mixed number like 1 3/4.'
@@ -281,11 +288,12 @@
           return;
         }
         // Right in value but not finished, or right in another prefix: said, and not counted as a go.
-        if (r.state === 'lowest') { say('That is the right amount. Now give it in its lowest terms.'); return; }
-        if (r.state === 'form') { say(r.say); return; }
-        if (r.prefix) { say('Check the prefix: this answer is in ' + p.unit + '.'); return; }
+        if (r.state === 'lowest') { if (log) log.near('lowest'); say('That is the right amount. Now give it in its lowest terms.'); return; }
+        if (r.state === 'form') { if (log) log.near('form'); say(r.say); return; }
+        if (r.prefix) { if (log) log.near('prefix'); say('Check the prefix: this answer is in ' + p.unit + '.'); return; }
         tries++;
         if (r.state === 'wrong' && tries < 2) {
+          if (log) log.go(false);
           box.classList.add('is-retry');
           say('Not quite. Check your working and have one more go.');
           return;
@@ -299,6 +307,7 @@
       }
       function finish(correct) {
         locked = true;
+        if (log) log.go(correct, { final: true });
         box.classList.remove('is-retry');
         box.classList.add(correct ? 'is-right' : 'is-wrong');
         input.readOnly = true;

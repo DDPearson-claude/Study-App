@@ -1118,7 +1118,8 @@
       var m = null;
       try {
         m = U.sandbox.mount(panel, { html: built.html, title: title, minHeight: reserve, onError: function (msg) { trouble({ message: msg }); }, onComplete: finished,
-          kase: st.kase, lesson: st.lesson, onWritten: markWritten, onTicked: tickedWritten });
+          kase: st.kase, lesson: st.lesson, onWritten: markWritten, onTicked: tickedWritten,
+          onAnswer: U.answers ? U.answers.frame({ tid: tid, iid: iid }) : null });
       } catch (e) { trouble(e); return null; }
       st.mounts.push(m);
       st.liveMount = m;
@@ -1565,7 +1566,8 @@
         list.appendChild(host);
         var once = false, el;
         try {
-          el = U.cards.render({ id: c.id, tid: tid, iid: iid, type: c.type, spec: c }, { mode: 'lesson', lesson: st.doc, ask: openTutor, onDone: function (r) {
+          var hooks = U.answers ? U.answers.cardHooks({ src: 'check', tid: tid, iid: iid, qid: c.id, q: c.q }) : {};
+          el = U.cards.render({ id: c.id, tid: tid, iid: iid, type: c.type, spec: c }, { mode: 'lesson', lesson: st.doc, ask: openTutor, onAnswer: hooks.onAnswer, onNear: hooks.onNear, onDone: function (r) {
             if (once || !alive()) return;
             once = true;
             r = r || {};

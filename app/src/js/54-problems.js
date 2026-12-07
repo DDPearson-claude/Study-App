@@ -63,7 +63,7 @@
   }
 
   // The runner both sets share. o = {body, head() -> Element, items: [{card, guide, title, where}],
-  // backHref, backLabel, onEnd(score)}.
+  // backHref, backLabel, onEnd(score), src: 'mix' for mixed problems (the answer log's name for them)}.
   function runner(ctx, o) {
     var st = { items: o.items, run: [], at: 0, done: [], card: null, slot: null, fresh: false, busy: false };
     function intro(note) {
@@ -119,7 +119,9 @@
       var r = st.run[st.at], fresh = !!r.spec.fresh;
       var card = { id: r.card.id + (fresh ? '-n' : ''), type: 'puzzle', spec: r.spec };
       var kind = 'Problem ' + (st.at + 1) + ' of ' + st.run.length + (r.where ? ' · ' + r.where : '') + (fresh ? ' · new numbers' : '');
-      var el = U.cards.render(card, { mode: 'lesson', kind: kind, retries: 1, page: fresh ? null : pageOf(r.guide, r.card),
+      // Each problem's goes go into his answer log (58-answers.js).
+      var hooks = U.answers ? U.answers.cardHooks({ src: o.src === 'mix' ? 'mix' : 'problem', tid: r.card.tid, iid: r.card.iid, qid: r.card.id, q: r.spec.q, fresh: fresh }) : {};
+      var el = U.cards.render(card, { mode: 'lesson', kind: kind, retries: 1, page: fresh ? null : pageOf(r.guide, r.card), onAnswer: hooks.onAnswer, onNear: hooks.onNear,
         afterAnswer: function (x) {
           return U.h('div', { class: 'pb-after' }, askRow(r, x, st.at),
             U.practice ? U.practice.photoPanel({ title: r.title, task: x.spec.q, answer: x.spec.answer, why: x.spec.why, said: x.said, correct: x.correct }) : null);
@@ -321,7 +323,7 @@
         var items = pick(pools, count);
         if (!items.length) { picker('Those lessons have no problems with a figure to type. Choose other courses.'); return; }
         run = runner(ctx, {
-          body: body, backHref: back, backLabel: only ? 'Back to the course' : 'Back to Today',
+          src: 'mix', body: body, backHref: back, backLabel: only ? 'Back to the course' : 'Back to Today',
           head: function () {
             return U.h('header', { class: 'lsn-head rd-head' },
               U.h('p', { class: 'eyebrow lsn-eb is-filled' }, U.h('span', { class: 'lsn-eb-topic' }, 'Mixed problems'), U.h('span', { class: 'lsn-eb-n' }, items.length + ' problems')),

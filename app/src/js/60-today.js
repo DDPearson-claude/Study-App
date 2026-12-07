@@ -969,6 +969,12 @@
           h('span', { class: 'today-text' }, h('strong', null, 'Mixed problems'), h('span', { class: 'muted small' }, 'From the lessons you have finished, to work on paper')),
           U.icon('arrow', 'today-go')));
       }
+      if (U.strengths) {
+        root.appendChild(h('a', { class: 'today-row td-weak', href: U.strengths.href() },
+          h('span', { class: 'today-ico', 'aria-hidden': 'true' }, U.icon('chart')),
+          h('span', { class: 'today-text' }, h('strong', null, 'Strengths and weak spots'), h('span', { class: 'muted small' }, 'From every answer you give, updated as you go')),
+          U.icon('arrow', 'today-go')));
+      }
       root.appendChild(weekStrip((r[3] && r[3].days) || {}, day, []));
     });
   }
@@ -1196,7 +1202,8 @@
             return showCard();
           }
           where.textContent = topicTitle(S.topics, card.tid) + ' · ' + ideaTitle(S.topics, card.tid, card.iid);
-          var el = U.cards.render(card, { mode: 'review', lesson: l.doc, page: l.page || null, ask: function (text, o) { askAbout(card, text, o); }, onDone: function (r) { answered(card, r); } });
+          var hooks = U.answers ? U.answers.cardHooks({ src: 'card', tid: card.tid, iid: card.iid, qid: card.id, q: card.spec && (card.spec.q || card.spec.prompt) }) : {};
+          var el = U.cards.render(card, { mode: 'review', lesson: l.doc, page: l.page || null, ask: function (text, o) { askAbout(card, text, o); }, onAnswer: hooks.onAnswer, onNear: hooks.onNear, onDone: function (r) { answered(card, r); } });
           S.el = el;
           U.clear(stage).appendChild(el);
           window.scrollTo(0, 0);

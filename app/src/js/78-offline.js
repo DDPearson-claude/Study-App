@@ -1,7 +1,7 @@
 // Offline copy, the live side (Dan, 6 Dec: "Turn this into an offline ready file as well as being
 // online"; Android phone or laptop, no compression). Settings' "Save an offline copy" reads every
 // document the app reads (shelves, course pictures, topics with their lessons, guides, research,
-// case files and formula sheets, and Dan's own profile, progress, review cards and dossiers) and
+// case files and formula sheets, and Dan's own profile, progress, review cards, dossiers and answer log) and
 // saves one HTML file: this page's own shell, styles and script with those documents inside, which
 // 05-offline.js runs from the file with no connection. "Bring in offline progress" takes the file
 // an offline copy's "Save my progress" wrote and merges it into the db (merge3, below), so study
@@ -84,7 +84,7 @@ U.offlineCopy = (function () {
       return Promise.all(lanes);
     }
     return Promise.all([coll('shelves'), coll('art'), coll('topics'), one(me + '/profile'), coll(me + '/profile/progress'),
-      coll(me + '/profile/cards'), coll(me + '/profile/dossiers')]).then(function (r) {
+      coll(me + '/profile/cards'), coll(me + '/profile/dossiers'), coll(me + '/profile/answers')]).then(function (r) {
       var tids = r[2], done = 0;
       var jobs = tids.map(function (tid) {
         return function () {

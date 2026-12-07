@@ -13,7 +13,7 @@
 //
 //   U.sandbox.srcdoc(body, {theme, token, quiz, kase, lesson}) -> string
 //   U.sandbox.mount(container, {html, title, onReady, onError, onChange, onComplete, minHeight, loading, quiz, theme,
-//                               kase, lesson, onWritten, onTicked}) ->
+//                               kase, lesson, onWritten, onTicked, onAnswer}) ->
 //     { el, frame, ready, selftest(), get(), set(id, value), press(label?), inputs(), reach(spec), theme(t),
 //       quiz(hide), reveal(), destroy() }
 //       set() counts as a move (it reveals the body's .k-after-move parts), and takes a slider value,
@@ -30,6 +30,9 @@
 //       Dan's written answer (K.written); the reply goes back to it as {type:'marked', id, …}. Without
 //       onWritten the page is told {error:'unavailable'} at once (it shows the self-tick list).
 //       onTicked({id, met}): Dan ticked the points himself (no Claude).
+//       onAnswer({id, state:'right'|'wrong'|'shown', slip, step, title}): a typed answer (K.answer) he
+//       checked, or one shown; for the answer log (58-answers.js). title is the screen's, from the
+//       frame: used only to find the guide page of that name, never shown.
 //       field() -> Promise<{id, unit, focused, y, h} | null>: the typed answer (K.answer) Dan's calculator
 //       would fill: the one with focus, else the one showing on the current step; y and h place it in
 //       the frame. insert(text) -> Promise<{id, unit, y, h}>: plain digits into that field, as if typed,
@@ -347,6 +350,15 @@ U.sandbox = (function () {
         if (o.onComplete) try { o.onComplete(); } catch (e) { console.error(e); }
       } else if (d.type === 'written') {
         written(d);
+      } else if (d.type === 'answer') {
+        // A typed answer Dan checked (K.answer), for his answer log (58-answers.js). Only the id, the
+        // state, a slip flag and the screen's number and title (to find the guide page of that name;
+        // never shown) are passed on.
+        var aid = cleanId(d.id), ast = d.state === 'right' || d.state === 'wrong' || d.state === 'shown' ? d.state : '';
+        if (aid && ast && o.onAnswer) try {
+          o.onAnswer({ id: aid, state: ast, slip: d.slip === true, step: typeof d.step === 'number' && d.step >= 0 && d.step < 1000 ? Math.floor(d.step) : null,
+            title: typeof d.title === 'string' ? d.title.slice(0, 200) : '' });
+        } catch (e) { console.error(e); }
       } else if (d.type === 'ticked') {
         var tk = cleanId(d.id);
         if (tk && Array.isArray(d.met) && o.onTicked) try { o.onTicked({ id: tk, met: d.met.slice(0, 5).map(function (x) { return x === true; }) }); } catch (e) { console.error(e); }

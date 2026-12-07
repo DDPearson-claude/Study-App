@@ -57,7 +57,8 @@ and `"@@BUILD@@"` (date + short git sha) are required; `"@@KIT_MD@@"` and `"@@KI
   `mu-layout`, `mu.device` (device id), `mu.minutes` (today's study minutes on this device, shared
   by its tabs), `mu.outbox.<uid>.<page>` (held writes to private docs), `mu.puzzleBox` ('1' shows the
   puzzle box: `U.flags.puzzleBox`, below), `mu.calc` (the calculator's DEG/RAD, ENG and last 10 sums,
-  section 9), `mu.drill` (the Problem generator's set, each set's ticked skills and the level, section 9); sessionStorage `mu.tab` (tab id)
+  section 9), `mu.drill` (the Problem generator's set, each set's ticked skills and the level, section 9), `mu.strengths`
+  (Strengths and weak spots' time filter, `{range}`, section 9); sessionStorage `mu.tab` (tab id)
   and `mu.tab.open` (the page of this tab that is open now).
 
 ### Core API (`00-core.js`)
@@ -186,6 +187,7 @@ U.store.research.get(tid, key) / set(tid, key, doc)
 U.store.progress.get(tid) / watch(tid, fn, onError) / patch(tid, patch) / all() -> {tid: doc}       private
 U.store.cards.get(tid) / patch(tid, patch) / update(tid, cardId, fn(card) -> fields|null) / all() / dropOrphan(tid)
 U.store.profile.defaults() / get() / watch(fn, onError) / patch(patch)          defaults merged in
+U.store.answers.put(docId, key, record) / list() / watch(fn(docs), onError)       private: the answer log (section 4)
 U.store.dossier.get(tid) / watch(tid, fn, onError) / list() / patch(tid, patch) / chapters(tid) -> [doc]
     / chapter.get(tid, iid) / chapter.set(tid, iid, doc) / remove(tid)          private (section 4, Dossiers)
 U.store.getDoc / setDoc / patchDoc / watchDoc(path, …)    persistent() (db and uid present)
@@ -478,6 +480,28 @@ written spec = { qid, q, points:[{ text, cite }], need?, model, title?, mine? }
 ```
 `hist` keeps the newest 40. `retired`: unusable (its interactive is gone, or it was skipped in
 review); learning the idea again clears it.
+
+`profile/answers/{day}-{n}` (the answer log, 58-answers.js; Dan, 7 Dec: "which questions I get wrong
+from which categories and how often"), one doc per six hours of a study day (`U.studyDay`; n 0-3 from
+4 am, `U.answers.docId`), so a long day of practice never fills one past 256 KiB; written only by
+patches, each record its own `U.key()`, so two devices' answers merge; never tied to a topic's
+existence. The page reads them all (a year of daily practice is a few MB):
+```
+{ day, items:{ [key]: { at, src:'lesson'|'problem'|'mix'|'gen'|'check'|'card', tid?, iid?, set?, grp?, skill?, lv?,
+  qid?, step?, q?, qx?, first: bool, ok: true|false|null, tries, shown?, slip?, near?:{ lowest|form|prefix|decimal: n }, fresh? } } }
+```
+`first`: right at the first counted go. `ok`: right in the end (a second go included); false when the
+last go was wrong or the answer was shown; null when he left after a wrong go (counted as missed). A
+record is written at the first counted go and again under the same key as the question goes on.
+`near`: the right amount not finished (lowest terms, another form, a prefix, a decimal for a fraction),
+said and not a go. `slip`: a wrong answer the lesson names as a usual slip. `q`/`qx` are the app's own
+or the lesson's stored words (a guide page's name and task, a card's question, the generator's
+problem), never words a frame sent. Where they come from: `lesson`, a ready-made steps lesson's typed
+answers (K.answer reports itself to the host, section 6; the screen's title only finds the guide page of
+that name); `problem` and `mix`, the problem sets; `gen`, the problem generator (with `set`, its topic
+`grp`, `skill`, `lv`); `check`, a lesson's quick checks; `card`, review cards (while the box is shown).
+Choices tapped inside a lesson's frame are its own and are not counted. Cleaned by `U.answers.clean`
+(known fields only, safe ids, `q` at most 120 characters, `qx` 160).
 
 **Puzzles** (phase 6, Dan's yes 20 Oct; 60-today.js, 41-cards.js). A ready-made steps lesson is a read
 lesson and has no checks, so its review cards come from its guide (`topics/{tid}/guide/{iid}`, Dossiers
@@ -1001,6 +1025,12 @@ kit -> host  {type:'height', px}  {type:'ready', checks:[{label, ok, source?, er
                  lessons). The host marks them (onWritten; one at a time per id, at most 4 per mount, text
                  clipped to 3000) and answers with 'marked'; without onWritten it answers {error:'unavailable'}
              {type:'ticked', id, met:[bool]}       Claude could not mark it, and Dan ticked the points himself
+             {type:'answer', id, state:'right'|'wrong'|'shown', slip, step, title}   a K.answer he checked (right or
+                 wrong), or one shown (reveal): for the answer log (58-answers.js, section 4). slip: a named
+                 slip; step and title: the first K.stepper with id 'step' (else the first stepper), its value
+                 and its step's title. Never while the self-test runs. The host passes on only a clean id, the
+                 state, the flag and the step (U.sandbox.mount's onAnswer); the title only finds the guide page
+                 of that name and is never shown
 host -> kit  ping                    -> {type:'pong'}         the heartbeat
              quiz {hide}  reveal     (no reply)               quiz mode, below
              selftest {throwaway?}   -> {type:'report', report}
@@ -1743,6 +1773,53 @@ U.practice.photoPanel({title, task, answer, why, said, correct}) -> Element   hi
 U.practice.variants(cards) -> Promise<{[cardId]: spec}>   U.practice.makeVariant(card, entry) -> spec | null (pure)
 U.practice.sheetHref(tid) -> '#/sheet/<tid>'   U.store.sheet.get(tid) / set(tid, doc)
 ```
+**Strengths and weak spots** (58-answers.js, the log and its figures, pure; 79-strengths.js, the
+page; Dan, 7 Dec: "a weaknesses chart so I can see where I'm generally pretty good and where I need
+work ... updating in real time ... its own page"). `#/strengths` (`?topic=<tid>`: that course),
+linked from the Library home (a `.today-row`, its tile teal), Today (with the box hidden) and a
+course page's Practise on paper ("Your strengths and weak spots in this course"). It watches the
+log (`U.store.answers.watch`), so an answer saved on any device redraws it at once (the live line,
+"Live · n answers counted", pulses; new strip cells grow in; reduced motion: neither). From the top:
+the filters (one row: 7 days, 30 days, All time, kept in `mu.strengths`; then a chip per course
+with answers, "Everything" first, shown when there are two or more); the figures (right first time
+on the ink tile, with the change on the period before, or the last 7 days beside All time; answers
+and study days; right in the end; areas to work on, on a red-edged tile when there are any);
+Practise next (the weakest area with enough answers, amber edge: what is due; Fresh problems in the
+generator, its problem set, the lesson); By area, weakest first (the weakness chart: a row per
+area, its number and title, its score, its band in words; its last 20 answers as a strip, oldest
+first: ink right first time, an ink ring right on a later go, red missed; "n of m right first time ·
+k missed · N in all"; a row opens to its questions, missed most first, "Missed first time 2 of 3
+times", with a link to practise each, how much better it got, and the same three ways to practise);
+Right first time day by day (7 or 30 days) or week by week (all time, at most 26): a 2 px ink line,
+broken where there were no answers, over a faint wash, dots ringed in the surface colour (every
+point up to 14, else the last), the last value at its end, a crosshair and a tooltip on pointer and
+arrow keys, and "Show the numbers" (a table); Questions you miss most (six); Nearly there (the near
+misses and named slips) beside Strongest (three, and the area getting better most); How this works.
+An empty log says "Nothing counted yet" with the ways to start (the generator on a course's set,
+and the generator); a filter with no answers says so, with Show everything.
+Rules (`U.answers.model`, pure): an area is a lesson of a course (its lesson, problem set, mixed,
+check and card answers, and the generator's in the course's own `drillSet`, whose topics run in
+lesson order: topic k is lesson k when the counts match), or a generator topic of its own
+(`g|set|grp`, "Problem generator" or "Problem generator · <set>"). Its score is right first time over
+its last 20 answers in the time shown (`RECENT`); Strong 80% or more, Getting there 60-79%, Needs
+work under 60%, too few to tell under 5 answers (`STRONG`, `THERE`, `FEW`). Areas sort by band, then
+score, then misses. Getting better: an area with 10 or more answers, its first half against its
+second, 15 points or more. Study days turn over at 4 am. Every figure is counted from the records;
+nothing is estimated. Colours keep their meaning (ink progress, red mistakes, amber what to practise
+next), and every band is said in words beside it; the ink and red marks were checked for colour
+blindness against both surfaces (amber is never a mark: it is too close to the dark red).
+```
+U.answers.begin(base) -> {go(ok, {final}), shown(), near(kind), slip(), rec}   one question's record
+U.answers.cardHooks(base) -> {onAnswer, onNear}   for U.cards.render (41-cards.js: onAnswer({correct, tries, final})
+    each counted go on a card the app marks, never a recall or written card; onNear('prefix'))
+U.answers.frame({tid, iid}) -> onAnswer(msg)   for U.sandbox.mount, a steps lesson's typed answers
+U.answers.records(docs) -> [record]   flat, oldest first, each with its key      U.answers.clean(record) -> record
+U.answers.docId(date) -> 'YYYY-MM-DD-n'   the study day and its six hours (n 0-3 from 4 am)
+U.answers.model(records, {topics, sets, range, course, now}) -> {total, first, ok, rate, okRate, prev, week, days,
+    areas: [{key, course, courseTitle, title, num, n, recent, rate, firstRecent, missed, band, subs, change, slips, …}],
+    series, missed, near, slips, work, strong, better, next, courses, bySrc}   pure
+U.strengths.href(tid?) -> '#/strengths[?topic=]'
+```
 The course page never reads guides (100-240 KB each) to decide: in a ready-made course every built
 steps lesson has one (assemble.mjs), so a lesson can be read through when `topic.readyMade` and it
 is built: done, before the current lesson, or the current lesson with its lesson ready (not
@@ -1894,6 +1971,7 @@ topics started here are not source-checked); "Not connected." with the steps to 
 #/problems/mix         lesson   focus        54-problems.js   mixed problems from finished lessons across chosen courses (?topic=: one course)
 #/sheet/:tid           lesson   focus        55-practice.js   a course's formula sheet (not #/t/:tid/sheet: that is a lesson's address)
 #/generator            lesson   focus        57-generator.js  the Problem generator: a set, ticked topics, a level, one problem after another (?set=calculus or ?set=me180 opens that set; ?skills=a+b&level=, or an older ?skill=: straight to a problem)
+#/strengths            strengths tab today  79-strengths.js  Strengths and weak spots: the answer log as a weakness chart, live (?topic=<tid>: that course); the 720 px column
 #/today                today    tab today    60-today.js   the puzzle box; while it is hidden, today's study (section 4, Puzzles)
 #/review               review   focus        60-today.js   while the box is hidden it (and /more, ?topic=) opens #/ in its place
 #/review/more          review   focus        one batch beyond the daily cap
@@ -2153,7 +2231,7 @@ HTML file the live app writes on his device, with everything in it.
 reads every document the app reads, straight from the db: `shelves/*`, `art/*`, `topics/*` and, for
 each topic, `lessons/*`, `guide/*`, `research/*`, `case/file` and `sheet/main`; and Dan's own
 `data/users/{uid}/profile`, `profile/progress/*`, `profile/cards/*`, `profile/dossiers/*` with each
-dossier's `chapters/*`. A new collection the app reads must be added here too. `O.parts` writes the
+dossier's `chapters/*`, and `profile/answers/*` (the answer log). A new collection the app reads must be added here too. `O.parts` writes the
 page as Blob parts: a doctype with charset and viewport, the shell (`U.SHELL`: head.html and
 body.html, filled by tools/build.mjs as `"@@SHELL@@"`), the styles (`#mu-css`), the documents as
 JSON in `<script type="application/json" id="mu-offline">` (one part per document, every `<`

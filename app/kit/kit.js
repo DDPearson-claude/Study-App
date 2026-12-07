@@ -2245,6 +2245,7 @@
       if (r.state === 'wrong') a.wrongOnce = true;
       if (r.state === 'right') a.rightOnce = true;
       paint();
+      if (r.state === 'right' || r.state === 'wrong') told(a, r.state, r.slip != null);
       if (o.onCheck) { try { o.onCheck(r); } catch (e) { fault(who + ' onCheck', e); } }
       refreshCarried();
       return r;
@@ -2252,7 +2253,7 @@
     a.right = function () { return !!a.result && a.result.state === 'right'; };
     // Got wrong and never right, or the answer shown: the next part carries the course's figure.
     a.missed = function () { return a.shown || (a.wrongOnce && !a.rightOnce); };
-    a.reveal = function () { input.value = fmt(sp.answer, { dp: sp.decimals }).replace(/^−/, '-'); a.shown = true; a.result = { state: 'right', value: sp.answer, shown: true }; paint(); refreshCarried(); return a; };
+    a.reveal = function () { var was = a.shown; input.value = fmt(sp.answer, { dp: sp.decimals }).replace(/^−/, '-'); a.shown = true; a.result = { state: 'right', value: sp.answer, shown: true }; paint(); refreshCarried(); if (!was) told(a, 'shown', false); return a; };
     a.reset = function () { input.value = ''; a.result = null; a.shown = false; a.wrongOnce = false; a.rightOnce = false; paint(); refreshCarried(); return a; };
     a.set = function (t) { input.value = String(t == null ? '' : t); a.result = null; paint(); return a; };
     input.addEventListener('input', function () { markMoved(); if (a.result && !a.shown) { a.result = null; paint(); } });
@@ -2267,6 +2268,16 @@
     place(el, o.into, who);
     return a;
   };
+  // Each typed answer Dan checks, and each answer shown, is told to the app for his answer log
+  // (58-answers.js): the field's id, right / wrong / shown, whether it was a named slip, and the
+  // screen it is on (a K.stepper's step: the first one with id 'step', else the first stepper).
+  // Never while the self-test runs.
+  function told(a, state, slip) {
+    if (testing) return;
+    var st = byId.step && byId.step.kind === 'stepper' ? byId.step : controls.filter(function (c) { return c.kind === 'stepper'; })[0];
+    var at = st ? st.info() : null;
+    post({ type: 'answer', id: a.id, state: state, slip: !!slip, step: at ? at.value : null, title: at ? String(at.steps[at.value] || '').slice(0, 200) : '' });
+  }
   K.answer.grade = gradeTyped;
   K.answer.read = readTyped;
 

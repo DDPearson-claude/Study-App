@@ -310,7 +310,8 @@ await test('mixed problems: from Today, across his finished lessons; one course 
   await app.page.evaluate(() => U.go('#/t/pendulums'));
   await app.page.locator('.tp-practise').waitFor({ timeout: 20000 });
   eq(await app.page.evaluate(() => [...document.querySelectorAll('.tp-practise a')].map((a) => [a.textContent, a.getAttribute('href')])),
-    [['Formula sheet', '#/sheet/pendulums'], ['Mixed problems', '#/problems/mix?topic=pendulums'], ['Fresh problems for every lesson', '#/generator?set=me180']], 'the course page\'s row, and its set in the problem generator');
+    [['Formula sheet', '#/sheet/pendulums'], ['Mixed problems', '#/problems/mix?topic=pendulums'], ['Fresh problems for every lesson', '#/generator?set=me180'],
+      ['Your strengths and weak spots in this course', '#/strengths?topic=pendulums']], 'the course page\'s row, its set in the problem generator, and its weak spots');
   await app.page.locator('.tp-practise a', { hasText: 'Mixed problems' }).click();
   await app.page.locator('.pb-start .btn', { hasText: 'Make the set' }).waitFor({ timeout: 20000 });
   eq(await app.page.evaluate(() => document.querySelectorAll('.pb-course').length), 0, 'one course: no picker');

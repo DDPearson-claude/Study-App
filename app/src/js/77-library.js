@@ -172,7 +172,12 @@
       U.h('span', { class: 'today-ico', 'aria-hidden': 'true' }, U.icon('dice')),
       U.h('span', { class: 'today-text' }, U.h('strong', null, 'Problem generator'), U.h('span', { class: 'muted small' }, 'Tick your topics, a fresh problem every tap')),
       U.icon('arrow', 'today-go')));
-    var rows = U.h('div', { class: 'lib-rows' }, openBox, boxBox, genBox);
+    // Strengths and weak spots (79-strengths.js): every answer he gives, as a chart of where to work.
+    var weakBox = U.strengths ? U.h('div', { class: 'lib-row-weak' }, U.h('a', { class: 'today-row lib-weak', href: U.strengths.href() },
+      U.h('span', { class: 'today-ico', 'aria-hidden': 'true' }, U.icon('chart')),
+      U.h('span', { class: 'today-text' }, U.h('strong', null, 'Strengths and weak spots'), U.h('span', { class: 'muted small' }, 'Where you\'re strong, and where to work')),
+      U.icon('arrow', 'today-go'))) : null;
+    var rows = U.h('div', { class: 'lib-rows' }, openBox, boxBox, genBox, weakBox);
     var liveBox = U.h('div', { class: 'lib-live' });
     var shelvesBox = U.h('div', { class: 'shelf-grid' }, U.h('div', { class: 'skeleton', style: 'height:96px;border-radius:18px' }));
     var laterBox = U.h('div', { class: 'lib-later' });

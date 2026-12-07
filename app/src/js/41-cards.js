@@ -15,6 +15,8 @@
 //   optional) or picked from the lesson's own options. A written card (a refresher lesson's
 //   Section B question) is marked by Claude against its points (U.gen.markWritten); when Claude
 //   cannot be reached Dan ticks the points his answer covers.
+//     onAnswer({correct, tries, final}) each counted go on a card the app marks (the answer log);
+//     onNear('prefix') a typed answer right but for its prefix (said, not a go)
 //     onDone(result) once Dan taps Continue:
 //            {correct: bool|null, grade: 1-4|null, answer, ms}
 //            + auto (review, the grade the app picked), verdict (recall), skipped (card unusable),
@@ -157,7 +159,16 @@
 
   // The panel that slides up after an answer.
   //   o = {correct, title, parts:[Element], grade (the auto grade in review, else null), result}
+  // opts.onAnswer({correct, tries, final}) (the answer log, 58-answers.js): each counted go on a
+  // card marked right or wrong by the app (never a recall or written card, which Claude marks).
+  // A wrong go he may take back (opts.retries) is told with final false; the verdict with final true.
+  function tellAnswer(c, correct, tries, final) {
+    if (typeof c.opts.onAnswer !== 'function' || c.type === 'recall' || c.type === 'written' || (final && c.toldFinal)) return;
+    if (final) c.toldFinal = true;
+    try { c.opts.onAnswer({ correct: correct, tries: tries || 1, final: final }); } catch (e) { console.error(e); }
+  }
   function feedback(c, o) {
+    if (o.correct === true || o.correct === false) tellAnswer(c, o.correct, o.result && o.result.tries, true);
     var right = o.correct === true, wrong = o.correct === false, titleId = U.id('qcfb'), review = c.mode === 'review';
     var panel = h('div', { class: 'qc-fb ' + (right ? 'is-right' : wrong ? 'is-wrong' : 'is-neutral'), role: 'status' });
     // D4: the explanation under the verdict is Claude's (written when it built the lesson), so it
@@ -993,9 +1004,15 @@
       if (r.state === 'empty') { msg.textContent = 'Type your answer first.'; return; }
       if (r.state === 'unreadable') { msg.textContent = r.unit ? (unit ? 'Type the number in ' + unit + '.' : 'Type just the number.') : 'Type a number, like ' + (f.value < 0 ? '−' : '') + '12.5' + (unit ? ' ' + unit : '') + '.'; return; }
       // Right in another prefix: said, and not counted as a try.
-      if (r.prefix) { msg.textContent = 'Check the prefix: this answer is in ' + unit + '.'; try { input.select(); } catch (e) { /* not focusable */ } return; }
+      if (r.prefix) {
+        msg.textContent = 'Check the prefix: this answer is in ' + unit + '.';
+        if (typeof c.opts.onNear === 'function') try { c.opts.onNear('prefix'); } catch (e) { console.error(e); }
+        try { input.select(); } catch (e) { /* not focusable */ }
+        return;
+      }
       tries++;
       if (r.state === 'wrong' && tries <= retries) {
+        tellAnswer(c, false, tries, false);
         before.push(input.value.trim());
         box.classList.add('is-retry');
         msg.textContent = 'Not quite: ' + input.value.trim() + ' is not it. Check your working and try again.';

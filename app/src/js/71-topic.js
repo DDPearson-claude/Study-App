@@ -404,7 +404,8 @@
             U.h('div', { class: 'tp-practise-row' },
               U.practice ? U.h('a', { class: 'btn secondary small', href: U.practice.sheetHref(tid), 'data-key': 'sheet' }, 'Formula sheet') : null,
               U.problems && s.done > 0 ? U.h('a', { class: 'btn secondary small', href: U.problems.mixHref(tid), 'data-key': 'mix' }, 'Mixed problems') : null),
-            drillSet ? U.h('a', { class: 'linkish tp-drill', href: U.generator.href(null, null, drillSet), 'data-key': 'drill' }, 'Fresh problems for every lesson') : null);
+            drillSet ? U.h('a', { class: 'linkish tp-drill', href: U.generator.href(null, null, drillSet), 'data-key': 'drill' }, 'Fresh problems for every lesson') : null,
+            U.strengths ? U.h('a', { class: 'linkish tp-drill tp-weak', href: U.strengths.href(tid), 'data-key': 'weak' }, 'Your strengths and weak spots in this course') : null);
         }] : null,
         U.tutor && U.tutor.open ? ['ask', 'ask', function () {
           return U.h('button', { class: 'btn secondary wide tp-ask', type: 'button', 'data-key': 'ask', on: { click: function () { U.tutor.open({ topic: topic, tid: tid }); } } }, U.icon('chat'), 'Ask Claude about this topic');

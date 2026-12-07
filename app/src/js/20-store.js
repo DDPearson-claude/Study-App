@@ -640,6 +640,8 @@ U.store = (function () {
       progress: function (tid) { return priv('profile/progress/' + tid); },
       cards: function (tid) { return priv('profile/cards/' + tid); },
       // A course's dossier (75-dossier.js): a small index doc, and one doc per bound chapter.
+      // Every answer Dan gives (58-answers.js): a doc per six hours of a study day, records keyed by U.key().
+      answers: function (doc) { return priv('profile/answers/' + doc); },
       dossier: function (tid) { return priv('profile/dossiers/' + tid); },
       chapter: function (tid, iid) { return priv('profile/dossiers/' + tid + '/chapters/' + iid); },
       // A course's cover picture (35-art.js): shared like the topic, but its own doc, so the topic
@@ -858,6 +860,20 @@ U.store = (function () {
     list: function () { return listColl('shelves'); },
     get: function (sid) { return getDoc('shelves/' + sid); },
   };
+  // The answer log (58-answers.js): private, one doc per six hours of a study day (id 'YYYY-MM-DD-n',
+  // {day, items: {key: record}}), written only by patches (each record its own key, so two devices'
+  // answers merge), never tied to a topic's existence. watch(fn) gets every doc, oldest first, whenever
+  // any changes. (A year of daily practice is a few MB: the page reads it all.)
+  S.answers = {
+    put: function (doc, key, rec) { var items = {}; items[key] = rec; return whenKnown(function () { return patchDoc(S.paths.answers(doc), { items: items, day: String(doc).slice(0, 10) }); }); },
+    list: function () { return listColl(priv('profile/answers')).then(sortDays); },
+    watch: function (fn, onError) {
+      return subscribe(function () { return C(priv('profile/answers')); }, function (q) {
+        fn(sortDays(q.docs.map(function (d) { var x = U.clone(d.data()) || {}; x.__id = d.id; return x; })));
+      }, onError);
+    },
+  };
+  function sortDays(l) { return l.sort(function (a, b) { return String(a.__id).localeCompare(String(b.__id)); }); }
   S.profile = {
     defaults: function () { return { prefs: { size: 'm', easy: false, theme: 'light', cap: 15, light: false }, days: {}, createdAt: U.now() }; },
     get: function () { return getDoc(S.paths.profile()).then(function (d) { return d ? deepMerge(S.profile.defaults(), d) : S.profile.defaults(); }); },
