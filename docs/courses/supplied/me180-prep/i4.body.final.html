@@ -50,6 +50,9 @@
   .scene .big.nv { fill: var(--k-accent2); }
   .scene .t { font: 400 14px var(--k-font); fill: var(--k-ink); }
   .scene .hop { stroke: var(--k-accent2); stroke-width: 2; fill: none; }
+  /* The formula triangle (as lesson 1's VIR triangle): its outline, and the box that covers the letter wanted. */
+  .scene .ftri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
   /* Spot the slip: the numbered working, the slipped line in red and struck through once found. */
   .scene .wl { font: 400 14px var(--k-font); fill: var(--k-ink); }
   .scene .wbad { font: 400 14px var(--k-font); fill: var(--k-warn); }
@@ -200,6 +203,8 @@
   const FE = (x) => EI.a * E(EI.k * x), CE = 4 - EI.a / EI.k * E(0), WE = (x) => EI.a / EI.k * E(EI.k * x) + CE;               // C = 2, 8.64 J at 0.4 m
   // An exponential's gradient at a negative x: y = 2e^(−4x) at x = −0.25.
   const YN = (x) => 2 * E(-4 * x), dYN = (x) => -8 * E(-4 * x), XN = -0.25;                        // −8e = −21.75
+  // Power from work: the 56 J of that force, done in 8 s, so P = W ÷ t = 7 W.
+  const PT = { t: 8 }, PTP = WD / PT.t;                                                             // 7 W
   // Spot the slip: a test rig's ram pushes a load from 1 m to 3 m in 4 s with F = 40 + 9x² newtons.
   // The working finds the average power. Line 3 slips: it leaves out the value at the lower limit.
   const SR = { a: 40, b: 9, x0: 1, x1: 3, t: 4 };
@@ -224,7 +229,7 @@
       text: 'How fast is a capacitor charging at one instant? Its voltage follows V = ' + VF8 + '(1 − e^{−t}), said "' + VF8 + ' times one minus e to the minus t". The rate at an instant is the gradient of the *tangent*, the line that just touches the curve there. It is what a speedometer shows. At 1 s the tangent climbs ' + f1(T1.rise) + ' V in 2 s. So the rate is ' + f1(T1.rise) + ' ÷ 2 = ' + f2(T1.g) + ' V/s. Slide the point to 3 s: the tangent flattens.',
       read: 'At 1 s the tangent climbs ' + f1(T1.rise) + ' V in 2 s, a rate of ' + f2(T1.g) + ' V/s. As the curve levels off, its tangent flattens. At 3 s it climbs only ' + f1(T3.g) + ' V/s.' },
     { show: true, pic: 'riserun', name: 'Rise over run', dur: 4.0,
-      text: 'How steep is a line? Its gradient is rise ÷ run, read from left to right. A falling line has a negative rise, so a negative gradient. Take the tangent to y = 8e^{−x} at x = ' + num(XR) + '. First, find the run: x goes from 0 to 2, so the run is 2. Next, find the rise: the right height minus the left, ' + f1(TRB) + ' − ' + f1(TRA) + ' = ' + f1(TRR) + '. Last, divide: ' + f1(TRR) + ' ÷ 2 = ' + f2(TRG) + '.' },
+      text: 'How steep is a line? Its gradient is rise ÷ run, read from left to right. A falling line has a negative rise, so a negative gradient. Take the tangent to y = 8e^{−x} at x = ' + num(XR) + '. First, find the run: x goes from 0 to 2, so the run is 2 − 0 = 2. Next, find the rise: the right height minus the left, ' + f1(TRB) + ' − ' + f1(TRA) + ' = ' + f1(TRR) + '. Last, divide: ' + f1(TRR) + ' ÷ 2 = ' + f2(TRG) + '.' },
     { kind: 'typed', pic: 'tan2', name: 'Read a tangent', rdur: 1.7,
       ans: 'tg', alabel: 'Gradient', unit: '', answer: ANS2, decimals: 1, want: '−6.7', mark: '−6.7',
       slips: [{ value: -ANS2, hint: 'The tangent falls from left to right, so its gradient is negative.' },
@@ -232,11 +237,11 @@
         { value: clean(Math.abs(T2B) - T2A), hint: 'That takes −1.1 as 1.1. The tangent ends below zero, so it falls further than that.' }],
       task: 'The curve y = 0.5e^{−3x} has a tangent at x = −0.5. The tangent passes through y = 5.6 at x = −1 and y = −1.1 at x = 0. What is its gradient?',
       hint: 'Start with the run, from x = −1 to x = 0. Then the rise is the right height minus the left. More in Calculus fundamentals, lesson 2, The rate at an instant.',
-      why: 'First, find the run: x goes from −1 to 0, so the run is 1. Next, find the rise: the right height minus the left, ' + f1(T2B) + ' − ' + f1(T2A) + ' = ' + f1(T2G) + '. Last, divide: ' + f1(T2G) + ' ÷ 1 = ' + f1(ANS2) + '. The line falls from left to right, so its gradient is negative.' },
+      why: 'First, find the run: x goes from −1 to 0, so the run is 0 − (−1) = 1. Next, find the rise: the right height minus the left, ' + f1(T2B) + ' − ' + f1(T2A) + ' = ' + f1(T2G) + '. Last, divide: ' + f1(T2G) + ' ÷ 1 = ' + f1(ANS2) + '. The line falls from left to right, so its gradient is negative.' },
     { show: true, pic: 'powrule', name: 'The power rule', dur: 3.6,
       text: 'Can you get a gradient without drawing a tangent? Yes: you *differentiate* the formula. The *power rule* is the one to remember: bring the power down in front and take one off it. So t³ becomes 3t². A number in front just multiplies, so 2t³ becomes ' + (PR.a * PR.n) + 't². 5t is 5t¹, so it becomes 5t⁰, which is just 5. A number on its own, like ' + VF8 + ', has a gradient of 0. You do not need to know why the rule works.' },
     { show: true, pic: 'power', name: 'The power rule worked', dur: 3.8,
-      text: 'Now use it on a distance. Take s = 2t³ + 5t metres after t seconds. The gradient of a distance is the velocity, v. First, differentiate each term: v = ' + (PR.a * PR.n) + 't² + ' + PR.b + '. Next, put in t = 2: v = ' + (PR.a * PR.n) + ' × ' + (2 ** (PR.n - 1)) + ' + ' + PR.b + '. Last, work it out: v = ' + num(V3(2)) + ' m/s. The tangent in the picture agrees. It climbs ' + num(V3(2)) + ' m in 1 s.' },
+      text: 'Now use it on a distance. Take s = 2t³ + 5t metres after t seconds. The gradient of a distance is the velocity, v. First, differentiate each term: v = ' + PR.a + ' × ' + PR.n + 't² + ' + PR.b + ' = ' + (PR.a * PR.n) + 't² + ' + PR.b + '. Next, put in t = 2: v = ' + (PR.a * PR.n) + ' × ' + (2 ** (PR.n - 1)) + ' + ' + PR.b + '. Last, work it out: v = ' + (PR.a * PR.n * 2 ** (PR.n - 1)) + ' + ' + PR.b + ' = ' + num(V3(2)) + ' m/s. The tangent in the picture agrees. It climbs ' + num(V3(2)) + ' m in 1 s.' },
     { kind: 'typed', pic: 'pow2', name: 'Velocity at 3 s', rdur: 1.9,
       ans: 'vel', alabel: 'Velocity', unit: 'm/s', answer: ANS4, decimals: 0, want: '48 m/s', mark: '48 m/s',
       slips: [{ value: S4(3), hint: 'That is s itself at 3 s. Differentiate first, then put in t = 3.' },
@@ -260,7 +265,7 @@
     { show: true, pic: 'sinerule', name: 'The sine rule', dur: 3.6,
       text: 'How fast does a wave rise and fall? Take y = ' + SN.a + ' sin ' + SN.k + 't millimetres, said "' + SN.a + ' times the sine of ' + SN.k + 't". The rule: sin kt becomes k cos kt. The k comes down in front, as it did for e^{kt}. Here k = ' + SN.k + ', and the ' + SN.a + ' in front multiplies. So ' + SN.a + ' sin ' + SN.k + 't becomes ' + (SN.a * SN.k) + ' cos ' + SN.k + 't. That is dy/dt, the rate y changes with t. You do not need to differentiate cos here.' },
     { show: true, pic: 'sine', name: 'Radians, not degrees', dur: 3.5, ctl: ['deg'], still: { deg: true },
-      text: 'Now put a time in. The rule works only with the angle in *radians*. One radian is about 57.3°. Take dy/dt = ' + (SN.a * SN.k) + ' cos ' + SN.k + 't at ' + num(SN.t) + ' s. First, find the angle: ' + SN.k + 't = ' + num(SN.k * SN.t) + ' rad. Next, put it in: dy/dt = ' + (SN.a * SN.k) + ' cos ' + num(SN.k * SN.t) + '. Last, work it out in radians mode: ' + f2(dY7(SN.t)) + ' mm/s. Degrees mode gives ' + f1(dY7deg(SN.t)) + ' mm/s, the red line, far too steep.' },
+      text: 'Now put a time in. The rule works only with the angle in *radians*. One radian is about 57.3°. Take dy/dt = ' + (SN.a * SN.k) + ' cos ' + SN.k + 't at ' + num(SN.t) + ' s. First, find the angle: ' + SN.k + 't = ' + SN.k + ' × ' + num(SN.t) + ' = ' + num(SN.k * SN.t) + ' rad. Next, put it in: dy/dt = ' + (SN.a * SN.k) + ' cos ' + num(SN.k * SN.t) + '. Last, work it out in radians mode: ' + (SN.a * SN.k) + ' cos ' + num(SN.k * SN.t) + ' = ' + f2(dY7(SN.t)) + ' mm/s. Degrees mode gives ' + f1(dY7deg(SN.t)) + ' mm/s, the red line, far too steep.' },
     { kind: 'typed', pic: 'sine2', name: 'A fast wave', rdur: 1.7,
       ans: 'dp', alabel: 'dp/dt', unit: 'm/s', answer: ANS8, decimals: 0, want: '−305 m/s', mark: '−305 m/s',
       slips: [{ value: Math.round(320 * Math.cos(60 * Math.PI / 180)), hint: 'That is cos 60°. Put the calculator in radians, because 40t = 60 rad.' },
@@ -268,11 +273,11 @@
         { value: +P8(1.5).toFixed(2), hint: 'That is p itself at 1.5 s. Differentiate first, then put in t = 1.5.' }],
       task: 'A point moves p = 8 sin 40t metres after t seconds. What is dp/dt at t = 1.5 s, to the nearest whole number?',
       hint: 'First differentiate: the 40 comes down in front. Then work out cos 60 with the calculator in radians. More in Trigonometry, lesson 5, Radians: angle as arc over radius.',
-      why: 'First, differentiate: sin 40t gives 40 cos 40t, so dp/dt = 8 × 40 cos 40t = 320 cos 40t. Next, find the angle: at 1.5 s, 40t = 60 rad. Last, work it out in radians: cos 60 = ' + num(Math.cos(60), 3) + ', so dp/dt = 320 × ' + num(Math.cos(60), 3) + ' = ' + num(ANS8) + ' m/s.' },
+      why: 'First, differentiate: sin 40t gives 40 cos 40t, so dp/dt = 8 × 40 cos 40t = 320 cos 40t. Next, find the angle: at 1.5 s, 40t = 40 × 1.5 = 60 rad. Last, work it out in radians: cos 60 = ' + num(Math.cos(60), 3) + ', so dp/dt = 320 × ' + num(Math.cos(60), 3) + ' = ' + num(ANS8) + ' m/s.' },
     { show: true, pic: 'intrule', name: 'Integrating', dur: 3.6,
       text: 'Can you run the power rule backwards? Yes, and that is *integrating*. It takes you from a gradient back to its formula. It undoes differentiating, the way dividing undoes multiplying. The rule: add one to the power, then divide by the new power. Take v = ' + IR.a + 't + ' + IR.b + 't². ' + IR.a + 't is ' + IR.a + 't¹, so it becomes ' + IR.a + 't² ÷ 2 = ' + num(IR.a / 2) + 't². ' + IR.b + 't² becomes ' + IR.b + 't³ ÷ 3 = t³. Check it: differentiate ' + num(IR.a / 2) + 't² + t³ and you get ' + IR.a + 't + ' + IR.b + 't² back.' },
     { show: true, pic: 'consts', name: 'Find the constant', dur: 3.8,
-      text: 'A speed tells you how fast, not where it began. Shift a curve up or down and its gradient stays the same. So integrating adds + C, a constant, for the shift. Take v = ' + IR.a + 't + ' + IR.b + 't², with s = 10 m at t = 0. First, integrate: s = ' + num(IR.a / 2) + 't² + t³ + C. Next, put in t = 0: 10 = 0 + C, so C = ' + num(10 - S9(0, 0)) + '. Last, put in t = 2: s = ' + num(S9(2, 10)) + ' m.' },
+      text: 'A speed tells you how fast, not where it began. Shift a curve up or down and its gradient stays the same. So integrating adds + C, a constant, for the shift. Take v = ' + IR.a + 't + ' + IR.b + 't², with s = 10 m at t = 0. First, integrate: s = ' + num(IR.a / 2) + 't² + t³ + C. Next, put in t = 0: 10 = 0 + C, so C = ' + num(10 - S9(0, 0)) + '. Last, put in t = 2: s = ' + num(IR.a / 2 * 4) + ' + ' + num(IR.b / 3 * 8) + ' + 10 = ' + num(S9(2, 10)) + ' m.' },
     { kind: 'typed', pic: 'consts2', name: 'Fix the constant', rdur: 1.9,
       ans: 'sp', alabel: 'Position s', unit: 'm', answer: ANS10, decimals: 0, want: '58 m', mark: '58 m',
       slips: [{ value: S10(2, 0), hint: 'That drops C. Put in s = 4 m at t = 0 to find it.' },
@@ -328,15 +333,17 @@
       task: 'Back to the curve y = 0.5e^{−3x}. By calculus, what is its gradient at x = −0.5, to two decimal places?',
       hint: 'First differentiate: the −3 comes down in front. Then put x = −0.5 into −3x with care. More in Differential equations, lesson 2, Decay: separate and integrate.',
       why: 'First, differentiate: dy/dx = 0.5 × −3 × e^{−3x} = −1.5e^{−3x}. Next, find the power: −3 × −0.5 = +1.5. Last, work it out: dy/dx = −1.5e^{1.5} = ' + f2(ANS14) + '. The tangent read off the grid gave ' + f1(T2G) + ', because its ends were read only to a tenth.' },
+    { show: true, pic: 'powtri', name: 'Power from work', dur: 3.9,
+      text: 'How fast is the work done? That is the power, P. W = P × t, just as kWh = kW × hours. So use the triangle, as for V = IR. W sits on top, with P and t side by side below. Cover P and W is over t, so P = W ÷ t. Take ' + num(WD) + ' J of work done in ' + num(PT.t) + ' s. First, cover P: P = W ÷ t. Next, put in the numbers: P = ' + num(WD) + ' ÷ ' + num(PT.t) + '. Last, divide: P = ' + num(PTP) + ' W.' },
     { kind: 'pick', pic: 'slip', name: 'Spot the slip', rdur: 1.2,
       task: 'A test rig\'s ram pushes a load from x = ' + num(SR.x0) + ' m to x = ' + num(SR.x1) + ' m in ' + num(SR.t) + ' s. Its push is F = ' + num(SR.a) + ' + ' + num(SR.b) + 'x² newtons. Here is the working for its average power. Which line holds the slip?',
       read: 'Which line holds the slip?',
       opts: SLINES, want: SLINES[SLIP_AT],
       hints: { 'Line 1': 'Line 1 is right. Add one to each power and divide by the new power. ' + num(SR.a) + ' gives ' + num(SR.a) + 'x, and ' + num(SR.b) + 'x² gives ' + num(SR.b) + 'x³ ÷ 3 = ' + num(SR.b / 3) + 'x³.',
         'Line 2': 'Line 2 is right. At ' + num(SR.x1) + ' m, ' + num(SR.a) + ' × ' + num(SR.x1) + ' = ' + num(SR.a * SR.x1) + ' and ' + num(SR.b / 3) + ' × ' + num(SR.x1) + '³ = ' + num(SR.b / 3 * SR.x1 ** 3) + '. Together that is ' + num(SW(SR.x1)) + '.',
-        'Line 4': 'Line 4 is right. Power is work done ÷ time, and ' + num(SLIP_W) + ' ÷ ' + num(SR.t) + ' = ' + num(SLIP_W / SR.t) + '. It carries a slip from a line above.' },
-      hint: 'Check each line against its rule, starting with line 1.',
-      why: 'Line 3 forgets the value at the lower limit. First, see where the push starts: at ' + num(SR.x0) + ' m, not 0 m. Next, work out the value there: ' + num(SR.a) + ' × ' + num(SR.x0) + ' + ' + num(SR.b / 3) + ' × ' + num(SR.x0) + '³ = ' + num(SW(SR.x0)) + '. So line 3 should read ' + SLIP_FIX + '. Last, divide by the time: ' + num(SWORK) + ' ÷ ' + num(SR.t) + ' = ' + num(SPOW) + ' W.' },
+        'Line 4': 'Line 4 is right. Cover P in the triangle: P = W ÷ t = ' + num(SLIP_W) + ' ÷ ' + num(SR.t) + ' = ' + num(SLIP_W / SR.t) + '. It carries a slip from a line above.' },
+      hint: 'Check each line against its rule, starting with line 1. For the power, cover P in the triangle: P = W ÷ t.',
+      why: 'Line 3 forgets the value at the lower limit. First, see where the push starts: at ' + num(SR.x0) + ' m, not 0 m. Next, work out the value there: ' + num(SR.a) + ' × ' + num(SR.x0) + ' + ' + num(SR.b / 3) + ' × ' + num(SR.x0) + '³ = ' + num(SW(SR.x0)) + '. So line 3 should read ' + SLIP_FIX + '. Last, cover P in the triangle, P = W ÷ t, and divide: ' + num(SWORK) + ' ÷ ' + num(SR.t) + ' = ' + num(SPOW) + ' W.' },
   ];
   const FINISH = 'Differentiate for the rate at an instant. Integrate for the total. Fix C from a known value, or let it cancel between two limits.';
 
@@ -705,12 +712,12 @@
     lab(1, [{ x: Pr[0] + 8, y: Pr[1] + 5, s: num(T2B, 1), anchor: 'start', cls: 'nv' }]);
     if (c.sv) lab(B(0.5), [{ x: (Pl[0] + Pr[0]) / 2, y: Pl[1] - 9, s: num(0 - (-1)), cls: 'nv' },
       { x: Pr[0] + 8, y: (Pl[1] + Pr[1]) / 2 + 5, s: num(T2G, 1), anchor: 'start', cls: 'nv' }]);
-    if (c.sv && !exact) REC.rows = [{ n: 1, s: 'Find the run: gradient = rise ÷ 1', a: B(0.3) },
+    if (c.sv && !exact) REC.rows = [{ n: 1, s: 'Find the run: 0 − (−1) = 1, so gradient = rise ÷ 1', a: B(0.3) },
       { n: 2, s: 'Find the rise: gradient = (' + num(T2B, 1) + ' − ' + num(T2A, 1) + ') ÷ 1 = ' + num(T2G, 1) + ' ÷ 1', a: B(0.7) },
-      { n: 3, s: 'Divide: gradient = ' + num(ANS2, 1), a: B(1.1), end: true }];
+      { n: 3, s: 'Divide: gradient = ' + num(T2G, 1) + ' ÷ 1 = ' + num(ANS2, 1), a: B(1.1), end: true }];
     if (c.sv && exact) REC.rows = [{ n: 1, s: 'Differentiate: d_y_/d_x_ = 0.5 × −3 × e^{−3x} = −1.5e^{−3x}', a: B(0.3) },
       { n: 2, s: 'Find the power: −3 × −0.5 = +1.5, so d_y_/d_x_ = −1.5e^{1.5}', a: B(0.7) },
-      { n: 3, s: 'Work it out: d_y_/d_x_ = ' + num(ANS14, 2) + '. The grid gave ' + num(T2G, 1) + '.', a: B(1.1), end: true }];
+      { n: 3, s: 'Work it out: d_y_/d_x_ = −1.5e^{1.5} = ' + num(ANS14, 2) + '. The grid gave ' + num(T2G, 1) + '.', a: B(1.1), end: true }];
     KEY.push({ cls: 'cv', text: '_y_ = 0.5e^{−3_x_}', a: 1 }, { cls: 'tan', text: 'tangent at _x_ = −0.5', a: 1 });
     REC.said = 'The curve y = 0.5e^(−3x) falls from left to right. Its tangent at x = −0.5 passes through 5.6 at x = −1 and −1.1 at x = 0.' +
       (c.sv ? ' The rise is −6.7 over a run of 1.' + (exact ? ' Calculus gives −6.72.' : '') : '');
@@ -730,9 +737,9 @@
     lab(A(3.0), [{ x: (P[0] + Q[0]) / 2, y: P[1] + 18, s: num(t1 - t0) + ' s', cls: 'nv' },
       { x: Q[0] + 7, y: (P[1] + Q[1]) / 2 + 5, s: num(m * (t1 - t0)) + ' m', anchor: 'start', cls: 'nv' }]);
     const c6 = PR.a * PR.n, sq = t0 ** (PR.n - 1);
-    REC.rows = [{ n: 1, s: 'Differentiate: _v_ = ' + c6 + '_t_² + ' + PR.b, a: A(1.7) },
+    REC.rows = [{ n: 1, s: 'Differentiate: _v_ = ' + PR.a + ' × ' + PR.n + '_t_² + ' + PR.b + ' = ' + c6 + '_t_² + ' + PR.b, a: A(1.7) },
       { n: 2, s: 'Put in _t_ = ' + t0 + ': _v_ = ' + c6 + ' × ' + sq + ' + ' + PR.b, a: A(2.4) },
-      { n: 3, s: 'Work it out: _v_ = ' + num(V3(t0)) + ' m/s', a: A(3.2), end: true }];
+      { n: 3, s: 'Work it out: _v_ = ' + (c6 * sq) + ' + ' + PR.b + ' = ' + num(V3(t0)) + ' m/s', a: A(3.2), end: true }];
     KEY.push({ cls: 'cv', text: '_s_ = 2_t_³ + 5_t_', a: A(0.4) }, { cls: 'tan', text: 'tangent at 2 s', a: A(1.9) });
     REC.said = 'The distance s = 2t³ + 5t from 0 to 3 s, with its tangent at 2 s rising 29 m over 1 s.';
     return G;
@@ -774,7 +781,7 @@
       lab(B(0.9), [{ x: G.px(t0 + 0.3) - 6, y: G.py(v0 + 0.3 * m) - 8, s: num(ANS6, 1) + ' V/s', anchor: 'end', cls: 'nv' }]);
       REC.rows = [{ n: 1, s: 'Differentiate: d_V_/d_t_ = 0 − 20 × −2 × e^{−2t} = 40e^{−2t}', a: B(0.2) },
         { n: 2, s: 'Put in _t_ = 0.5: d_V_/d_t_ = 40e^{−1}', a: B(0.6) },
-        { n: 3, s: 'Work it out: d_V_/d_t_ = ' + num(ANS6, 1) + ' V/s', a: B(1.0), end: true }];
+        { n: 3, s: 'Work it out: d_V_/d_t_ = 40e^{−1} = ' + num(ANS6, 1) + ' V/s', a: B(1.0), end: true }];
     }
     KEY.push({ cls: 'cv', text: '_V_ = 20 − 20e^{−2_t_}', a: 1 }, { cls: 'tan', text: 'tangent at 0.5 s', a: c.sv ? B(0.1) : 0 });
     REC.said = 'The charging curve V = 20 − 20e^(−2t), levelling off at 20 V, with a point at t = 0.5 s.' + (c.sv ? ' Its tangent climbs at 14.7 V/s.' : '');
@@ -794,7 +801,7 @@
     const ang = num(SN.k * t0), cf = SN.a * SN.k;
     REC.rows = [{ n: 1, s: 'Find the angle: ' + SN.k + '_t_ = ' + SN.k + ' × ' + num(t0) + ' = ' + ang + ' rad', a: A(0.9) },
       { n: 2, s: 'Put it in: d_y_/d_t_ = ' + cf + ' cos ' + ang, a: A(1.5) },
-      { n: 3, s: 'Work it out in radians: d_y_/d_t_ = ' + num(dY7(t0), 2) + ' mm/s', a: A(2.3), end: true }];
+      { n: 3, s: 'Work it out in radians: d_y_/d_t_ = ' + cf + ' cos ' + ang + ' = ' + num(dY7(t0), 2) + ' mm/s', a: A(2.3), end: true }];
     if (on) REC.rows.push({ s: 'In degrees, ' + cf + ' cos ' + ang + '° = ' + num(dY7deg(t0), 1) + ' mm/s, far too steep.', a: aD, cls: 'bad' });
     KEY.push({ cls: 'cv', text: '_y_ = 5 sin 3_t_', a: A(0.4) }, { cls: 'tan', text: 'tangent, radians', a: A(1.7) },
       { cls: 'tan bad', text: 'line from degrees mode', a: aD });
@@ -969,9 +976,9 @@
     part(A(2.4), 0, () => riseRun(Pl, Pr));
     lab(A(2.8), [{ x: (Pl[0] + Pr[0]) / 2, y: Pl[1] - 9, s: num(2 - 0), cls: 'nv' },
       { x: Pr[0] + 8, y: (Pl[1] + Pr[1]) / 2 + 5, s: num(TRR, 1), anchor: 'start', cls: 'nv' }]);
-    REC.rows = [{ n: 1, s: 'Find the run: gradient = rise ÷ ' + num(2 - 0), a: A(2.4) },
+    REC.rows = [{ n: 1, s: 'Find the run: 2 − 0 = ' + num(2 - 0) + ', so gradient = rise ÷ ' + num(2 - 0), a: A(2.4) },
       { n: 2, s: 'Find the rise: gradient = (' + num(TRB, 1) + ' − ' + num(TRA, 1) + ') ÷ 2 = ' + num(TRR, 1) + ' ÷ 2', a: A(2.9) },
-      { n: 3, s: 'Divide: gradient = ' + num(TRG, 2), a: A(3.4), end: true }];
+      { n: 3, s: 'Divide: gradient = ' + num(TRR, 1) + ' ÷ 2 = ' + num(TRG, 2), a: A(3.4), end: true }];
     KEY.push({ cls: 'cv', text: '_y_ = 8e^{−_x_}', a: A(0.4) }, { cls: 'tan', text: 'tangent at _x_ = ' + num(XR), a: A(1.4) });
     REC.said = 'The curve y = 8e^(−x) falls from left to right. Its tangent at x = ' + num(XR) + ' passes through ' + num(TRA, 1) + ' at x = 0 and ' +
       num(TRB, 1) + ' at x = 2. The rise is ' + num(TRR, 1) + ' over a run of 2, a gradient of ' + num(TRG, 2) + '.';
@@ -1030,7 +1037,7 @@
     lab(A(3.0), [{ x: G.px(s[2]) + 8, y: G.py(s[3]) + 5, s: 'gradient ' + num(m, 2), anchor: 'start', cls: 'nv' }]);
     REC.rows = [{ n: 1, s: 'Differentiate: d_y_/d_x_ = 2 × −4 × e^{−4x} = −8e^{−4x}', a: A(1.6) },
       { n: 2, s: 'Find the power: −4 × ' + num(XN) + ' = +' + num(-4 * XN) + ', so d_y_/d_x_ = −8e^{' + num(-4 * XN) + '}', a: A(2.3) },
-      { n: 3, s: 'Work it out: d_y_/d_x_ = ' + num(m, 2), a: A(3.0), end: true }];
+      { n: 3, s: 'Work it out: d_y_/d_x_ = −8e^{' + num(-4 * XN) + '} = ' + num(m, 2), a: A(3.0), end: true }];
     KEY.push({ cls: 'cv', text: '_y_ = 2e^{−4_x_}', a: A(0.4) }, { cls: 'tan', text: 'tangent at _x_ = ' + num(XN), a: A(1.5) });
     REC.said = 'The curve y = 2e^(−4x) falls from left to right. Its tangent at x = ' + num(XN) + ' falls steeply, with a gradient of ' + num(m, 2) + '.';
     return G;
@@ -1118,6 +1125,38 @@
     return G;
   }
 
+  // ---------- the formula triangle (lesson 1's VIR triangle, for any three-letter product) ----------
+  // L: the letters [top, bottom left, bottom right]; cover: the letter under the box, or null.
+  function triangle(cx, top, w, h, L, cover, big) {
+    const Lx = cx - w / 2, Rx = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 't';
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rx) + ' ' + r1(bot) + ' L' + r1(Lx) + ' ' + r1(bot) + ' Z', 'ftri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'ftri');
+    ln(cx, mid, cx, bot, 'ftri');
+    const spot = [[cx, mid - h * 0.08], [cx - w * 0.16, bot - h * 0.14], [cx + w * 0.16, bot - h * 0.14]];
+    L.forEach((k, j) => {
+      const p = spot[j];
+      if (k === cover) box(p[0] - (big ? 14 : 11), p[1] - (big ? 20 : 15), big ? 28 : 22, big ? 26 : 20, 'cover', 4);
+      else tx(p[0], p[1], '_' + k + '_', f);
+    });
+  }
+  // Power from work: W at the top, P and t side by side; cover P and W is over t.
+  function drawPowTri() {
+    const A = (t) => arr(t), L = ['W', 'P', 't'];
+    part(A(0.4), 0, () => {
+      triangle(100, 10, 150, 104, L, null, true);
+      tx(196, 46, 'one over the other:', 'mu', 'start'); tx(196, 64, 'divide', 'tb', 'start');
+      tx(196, 90, 'side by side:', 'mu', 'start'); tx(196, 108, 'multiply', 'tb', 'start');
+    });
+    part(A(1.3), 0, () => { triangle(70, 136, 88, 62, L, 'P', false); tx(136, 160, 'cover _P_', 'mu', 'start'); });
+    part(A(1.8), 0, () => tx(136, 186, '_P_ = _W_ ÷ _t_', 'tb nv', 'start'));
+    REC.rows = [{ n: 1, s: 'Cover _P_: _P_ = _W_ ÷ _t_', a: A(2.3) },
+      { n: 2, s: 'Put in the numbers: _P_ = ' + num(WD) + ' J ÷ ' + num(PT.t) + ' s', a: A(2.8) },
+      { n: 3, s: 'Divide: _P_ = ' + num(WD) + ' ÷ ' + num(PT.t) + ' = ' + num(PTP) + ' W', a: A(3.3), end: true }];
+    REC.said = 'A formula triangle: W, the work done, at the top; P, the power, and t, the time, side by side at the bottom. One over the other means divide; side by side means multiply. Cover P and W is over t: P = W ÷ t. ' +
+      num(WD) + ' J of work done in ' + num(PT.t) + ' s: P = ' + num(WD) + ' ÷ ' + num(PT.t) + ' = ' + num(PTP) + ' W.';
+    return { B: 140 };
+  }
+
   // ---------- the last screen: spot the slip, the working one numbered line per row ----------
   const VSL = { x0: 0, x1: 3, xg: 0.5, xl: 1, y0: 0, y1: 140, yg: 20, yl: 40 };
   function drawSlip(d, st, c) {
@@ -1155,7 +1194,7 @@
   const PIC = { charge: drawCharge, tan2: drawTan2, power: drawPower, pow2: drawPow2, expd: drawExpd, exp2: drawExp2, sine: drawSine, sine2: drawSine2,
     consts: drawConsts, consts2: drawConsts2, area: drawArea, area2: drawArea, force: drawForce, work: drawWork, exp3: drawTan2,
     riserun: drawRiseRun, workarea: drawWorkArea, expint: drawExpInt, expneg: drawExpNeg, slip: drawSlip,
-    powrule: drawPowRule, exprule: drawExpRule, sinerule: drawSinRule, intrule: drawIntRule, expintrule: drawExpIntRule, strips: drawStrips };
+    powrule: drawPowRule, exprule: drawExpRule, sinerule: drawSinRule, intrule: drawIntRule, expintrule: drawExpIntRule, strips: drawStrips, powtri: drawPowTri };
   const strip = (s) => String(s).replace(/[`*_]/g, '').replace(/\^\{([^}]+)\}/g, '$1');
   const VB = {};
   function scene(i, st) {
@@ -1363,6 +1402,11 @@
       near(w, 56, 1e-5) && WD === 56 && [0.5, 1.5].every((x) => near(slope(FDW, x), FD(x), 1e-5)) &&
       [0, 0.2, 0.4].every((x) => near(slope(WE, x), FE(x), 1e-5)) && WE(0) === 4 && num(WE(0.4), 2) === '8.64' &&
       near(slope(YN, XN), dYN(XN), 1e-5) && num(dYN(XN), 2) === '−21.75';
+  });
+  K.check('Power is work done ÷ time, P = W ÷ t, the W, P, t triangle with P covered: 56 J in 8 s is 7 W, straight before Spot the slip, and it names none of the slip\'s numbers (158 J, 39.5 W)', () => {
+    const i = IX('powtri'), r = drawn(i, blank()), seen = r.texts.join(' | ') + ' | ' + strip(STEPS[i].text);
+    return WD === 56 && PTP === 7 && near(PTP * PT.t, WD, 1e-12) && STEPS[i + 1].pic === 'slip' && STEPS[i].show &&
+      r.texts.indexOf('P = W ÷ t') >= 0 && seen.indexOf(num(SWORK)) < 0 && seen.indexOf(num(SPOW)) < 0;
   });
   // The last number in a line of working, as a value: 'Work done = 201 J' -> 201.
   const lastNum = (s) => { const m = strip(s).replace(/,/g, '').replace(/−/g, '-').match(/-?\d+(\.\d+)?/g); return m ? +m[m.length - 1] : null; };

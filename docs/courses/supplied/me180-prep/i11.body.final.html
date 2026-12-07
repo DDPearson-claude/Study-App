@@ -98,6 +98,12 @@
   .scene .ta { font: 600 13px var(--k-font); fill: var(--k-accent); }
   .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
   .scene .pl { font: 700 16px var(--k-font); fill: var(--k-ink); }
+  /* Formula triangles, as lesson 1's VIR triangle: the outline, and the box over the covered letter. */
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  /* The B-H curve's climbs: the step along in H (dashed), the rise in B; the torque's side opposite θ. */
+  .scene .run { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .rise, .scene .opp { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
   .scene .grip { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: grab; touch-action: none; }
   .scene .grip:focus { outline: none; }
   .scene .grip:focus-visible { stroke: var(--k-accent); stroke-width: 3; }
@@ -214,7 +220,7 @@
   const A_E40 = +emfAt(40).toFixed(1);                           // 86.8 V
   const A_T40 = +torqueAt(40).toFixed(2);                        // 3.46 N m
   const A_PHI = +(PHI0 * 1000).toFixed(1);                       // 13.4 mWb
-  const MU_SLIPS = (B, H) => [{ value: +(B / H).toPrecision(3), hint: 'That is B ÷ H. Divide by μ0 too.' },
+  const MU_SLIPS = (B, H) => [{ value: +(B / H).toPrecision(3), hint: 'That is B ÷ H. In the triangle μ0 sits under B too, so divide by μ0 as well.' },
     { value: Math.round(B / (1e-7 * H)), hint: 'μ0 is 4π × 10⁻⁷, not 10⁻⁷.' }];
   // Spot the slip: a test rig's generator coil, 15 cm by 6 cm, 40 turns, 0.6 T, 1800 rev/min.
   // The working finds its EMF at θ = 50°. Slipped, line 4 takes θ from the face along the field,
@@ -239,37 +245,61 @@
   const RG = { B: 1.0, H: 800 }, RG_MH = MU0 * RG.H, RG_MU = Math.round(muR(RG.B, RG.H));
   const WX = { B: 0.5, I: 8, l: 0.3 };
   const EX = { N: 100, a: 0.10, b: 0.05, B: 0.5, rpm: 3000 }, EX_N = EX.rpm / 60, EX_A = EX.a * EX.b;
+  // A practice coil on the steel ring: 200 turns × 2 A = 400 ampere-turns over a 0.5 m path, H = NI ÷ l = 800 A/m.
+  const HX = { N: 200, I: 2, l: 0.5 }, HX_NI = HX.N * HX.I, HX_H = HX_NI / HX.l, AIR_B = MU0 * 1 * RG.H;
+  // The table's two climbs: low down, 200 to 500 A/m; high up, 5000 to 7000 A/m.
+  const CL = [[TAB[0], TAB[1]], [TAB[4], TAB[5]]].map((q) => ({ h0: q[0][0], h1: q[1][0], b0: q[0][1], b1: q[1][1], dh: q[1][0] - q[0][0], db: q[1][1] - q[0][1] }));
+  const B2 = (v) => v.toFixed(2);
+  const climb = (k) => 'H goes ' + CL[k].h0 + ' to ' + CL[k].h1 + ' A/m: ' + CL[k].h1 + ' − ' + CL[k].h0 + ' = ' + CL[k].dh + ' A/m more. B climbs ' + B2(CL[k].b1) + ' − ' + B2(CL[k].b0) + ' = ' + num(CL[k].db) + ' T';
+  // The slopes at 500 and 7000 A/m, worked with the triangle: μr = B ÷ (μ0H).
+  const MUW = (q) => B2(q[1]) + ' ÷ (4π × 10⁻⁷ × ' + q[0] + ') = ' + B2(q[1]) + ' ÷ ' + num(MU0 * q[0], 6) + ' = ' + Math.round(muR(q[1], q[0]));
+  // The gap by SOH at 60°, on the 8 cm coil.
+  const SOH_TH = 60, SOH_GAP = SS * 100 * sinD(SOH_TH);
   const STEPS = [
     { show: true, pic: 'face', name: 'Flux and flux density', dur: 3.0,
       text: 'How crowded is a magnetic field? The total field crossing the pole face is the *flux*, Φ, said "fye". It is measured in webers, Wb. The *flux density*, B, is the flux through each square metre. So the rule is B = Φ ÷ A: flux divided by area. Its unit is the tesla, T. One tesla is one weber on each square metre. It works like amps per mm² in a cable: a total shared over an area.' },
+    { show: true, pic: 'phitri', name: 'The flux triangle', dur: 3.6,
+      text: 'B = Φ ÷ A has three letters, so it gets a triangle, just like VIR. Φ sits at the top. B and A sit side by side at the bottom. Cover the one you want and read what is left. Side by side means multiply. One over the other means divide. Cover B and Φ sits over A, so B = Φ ÷ A. Cover Φ and B sits beside A, so Φ = B × A. Cover A and Φ sits over B, so A = Φ ÷ B.' },
     { show: true, pic: 'face', inset: true, name: 'From cm² to m²', dur: 3.2,
-      text: 'The rule needs the area in m². A square metre is 100 cm by 100 cm, so it holds 10,000 cm², not 100. Take this ' + FX.a + ' cm by ' + FX.b + ' cm face carrying ' + num(FX.phi) + ' mWb. First, find the area: ' + FX.a + ' × ' + FX.b + ' = ' + FX_CM2 + ' cm², which is ' + num(FX_M2) + ' m². Next, write ' + num(FX.phi) + ' mWb as ' + num(FX_WB) + ' Wb. Last, divide: B = ' + num(FX_WB) + ' ÷ ' + num(FX_M2) + ' = ' + num(FX_B) + ' T, or ' + num(FX_B * 1000) + ' mT.',
-      rows: ['1. Find the area: ' + FX.a + ' × ' + FX.b + ' = ' + FX_CM2 + ' cm², and ' + FX_CM2 + ' ÷ 10,000 = ' + num(FX_M2) + ' m²', '2. Turn mWb into Wb: ' + num(FX.phi) + ' mWb = ' + num(FX_WB) + ' Wb',
-        { s: '3. Divide: B = ' + num(FX_WB) + ' ÷ ' + num(FX_M2) + ' = ' + num(FX_B) + ' T, or ' + num(FX_B * 1000) + ' mT', end: true },
+      text: 'The rule needs the area in m². A square metre is 100 cm by 100 cm, so it holds 10,000 cm², not 100. Take this ' + FX.a + ' cm by ' + FX.b + ' cm face carrying ' + num(FX.phi) + ' mWb. First, cover B in the triangle: B = Φ ÷ A. Next, find the area: ' + FX.a + ' × ' + FX.b + ' = ' + FX_CM2 + ' cm², and ' + FX_CM2 + ' ÷ 10,000 = ' + num(FX_M2) + ' m². Then Wb is one rung up from mWb: ' + num(FX.phi) + ' ÷ 1000 = ' + num(FX_WB) + ' Wb. Last, divide: B = ' + num(FX_WB) + ' ÷ ' + num(FX_M2) + ' = ' + num(FX_B) + ' T.',
+      rows: ['1. Cover B in the triangle: B = Φ ÷ A', '2. Find the area: ' + FX.a + ' × ' + FX.b + ' = ' + FX_CM2 + ' cm², and ' + FX_CM2 + ' ÷ 10,000 = ' + num(FX_M2) + ' m²', '3. Wb is one rung up from mWb: ' + num(FX.phi) + ' ÷ 1000 = ' + num(FX_WB) + ' Wb',
+        { s: '4. Divide: B = ' + num(FX_WB) + ' ÷ ' + num(FX_M2) + ' = ' + num(FX_B) + ' T. mT is one rung down: ' + num(FX_B) + ' × 1000 = ' + num(FX_B * 1000) + ' mT', end: true },
         { s: '~Divide by 100 instead: ' + FX_CM2 + ' ÷ 100 = ' + num(FX_CM2 / 100) + ' m², so B = ' + num(FX_WB / (FX_CM2 / 100) * 1000) + ' mT~. That is a hundred times too small.', bad: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'face2', name: 'A bigger pole face', rdur: 0.8,
       ans: 'b2', alabel: 'Flux density', unit: 'mT', answer: A_B2, decimals: 1, want: '7.5 mT', mark: '7.5 mT',
       slips: [{ value: +(0.15 / 1000 / (200 / 100) * 1000).toFixed(3), hint: '1 m² is 10,000 cm², not 100. Divide 200 cm² by 10,000.' },
-        { value: Math.round(0.15 / (200 / CM2) * 1000), hint: '0.15 mWb is 0.00015 Wb. Milli is a thousandth.' },
-        { value: +(A_B2 / 1000).toFixed(4), hint: 'That is in teslas. Multiply by 1,000 for mT.' }],
+        { value: Math.round(0.15 / (200 / CM2) * 1000), hint: 'Wb is one rung up from mWb: 0.15 ÷ 1000 = 0.00015 Wb.' },
+        { value: +(A_B2 / 1000).toFixed(4), hint: 'That is in teslas. mT is one rung down, so multiply by 1,000.' }],
       task: 'A pole face 20 cm by 10 cm carries 0.15 mWb. What is the flux density, in mT to one place?',
-      hint: 'First find the area and turn it into m². 1 m² is 10,000 cm². More in Transformers and magnetism, lesson 1, Current makes a field.',
-      why: 'First, find the area in m²: 20 × 10 = 200 cm², and 200 ÷ 10,000 = 0.02 m². Next, write the flux in webers: 0.15 mWb = 0.00015 Wb. Last, divide: B = 0.00015 ÷ 0.02 = 0.0075 T, which is 7.5 mT.' },
-    { show: true, pic: 'ring', name: 'Iron carries more flux', dur: 3.0, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H), rule: 'B = μ0μrH' },
-      text: 'Why wind a coil on iron? Iron carries far more flux than air. The coil\'s push is the *magnetising force*, H. It is the coil\'s ampere-turns for each metre round the ring, in A/m. How well the iron carries flux is its *relative permeability*, μr, said "mew r". It counts how many times more flux the iron carries than empty space would. The rule is B = μ0μrH. μ0 is a fixed number for empty space, 4π × 10⁻⁷ H/m.' },
-    { show: true, pic: 'ring', name: 'Find μr', dur: 3.0, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H) },
-      text: 'Now find μr for this steel: ' + RG.B.toFixed(1) + ' T at ' + RG.H + ' A/m. First, rearrange the rule for μr. It works like the VIR triangle: B sits on top, with μ0, μr and H side by side underneath. Cover μr and B sits over μ0H, so μr = B ÷ (μ0H). Next, work out μ0H: 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6) + '. Last, divide: ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU + '. The steel carries ' + RG_MU + ' times the flux empty space would. μr has no unit.',
-      rows: ['1. Rearrange: μr = B ÷ (μ0H)', '2. Work out μ0H: 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6), { s: '3. Divide: μr = ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU, end: true }],
+      hint: 'Cover B in the triangle: B = Φ ÷ A. Then turn the area into m². 1 m² is 10,000 cm². More in Transformers and magnetism, lesson 1, Current makes a field.',
+      why: 'First, cover B in the triangle: B = Φ ÷ A. Next, find the area in m²: 20 × 10 = 200 cm², and 200 ÷ 10,000 = 0.02 m². Then Wb is one rung up from mWb: 0.15 ÷ 1000 = 0.00015 Wb. Last, divide: B = 0.00015 ÷ 0.02 = 0.0075 T. mT is one rung down: 0.0075 × 1000 = 7.5 mT.' },
+    { show: true, pic: 'ring', name: 'How hard the coil pushes', dur: 3.0, ring: { name: 'steel', H: String(RG.H), rule: 'H = NI ÷ l', coil: HX.N + ' turns × ' + HX.I + ' A, on a ' + num(HX.l) + ' m path' },
+      text: 'Why wind a coil on iron? Start with the coil\'s push. The *magnetising force*, H, asks: how hard does the coil push on each metre of iron? It is the coil\'s ampere-turns shared over the path round the ring: H = NI ÷ l, in A/m. Say this coil has ' + HX.N + ' turns carrying ' + HX.I + ' A, on a ' + num(HX.l) + ' m path. First, count the ampere-turns: ' + HX.N + ' × ' + HX.I + ' = ' + HX_NI + '. Next, share them over the path: H = ' + HX_NI + ' ÷ ' + num(HX.l) + ' = ' + HX_H + ' A/m.',
+      rows: ['1. Count the ampere-turns: NI = ' + HX.N + ' × ' + HX.I + ' = ' + HX_NI + ' A', { s: '2. Share them over the path: H = ' + HX_NI + ' ÷ ' + num(HX.l) + ' = ' + HX_H + ' A/m', end: true }],
+      still: () => stillWork() },
+    { show: true, pic: 'ring', name: 'How much better than air', dur: 3.6, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H), rule: 'B = μ0μrH', tri: 'B', triLab: 'cover B: B = μ0 × μr × H' },
+      text: 'How much better than air does this iron carry flux? Its *relative permeability*, μr, said "mew r", counts the times. Air\'s μr is 1, near enough. The rule is B = μ0μrH, where μ0 is a fixed number, 4π × 10⁻⁷ H/m. Read it like the VIR triangle: B on top, μ0, μr and H side by side below. Cover B and all three multiply. Air at ' + RG.H + ' A/m gives B = 4π × 10⁻⁷ × 1 × ' + RG.H + ' = ' + num(AIR_B, 6) + ' T. This steel carries ' + RG.B.toFixed(1) + ' T: nearly 1000 times more.',
+      rows: ['1. Cover B: B = μ0 × μr × H', '2. Air, μr = 1: B = 4π × 10⁻⁷ × 1 × ' + RG.H + ' = ' + num(AIR_B, 6) + ' T', { s: '3. The steel at the same H: ' + RG.B.toFixed(1) + ' T, nearly 1000 times more', end: true }],
+      still: () => stillWork() },
+    { show: true, pic: 'ring', name: 'Find μr', dur: 3.6, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H), tri: 'μr', triLab: 'cover μr: μr = B ÷ (μ0H)' },
+      text: 'Now find μr for this steel exactly: ' + RG.B.toFixed(1) + ' T at ' + RG.H + ' A/m. First, cover μr in the triangle. B sits over μ0 and H, so μr = B ÷ (μ0H). Next, work out μ0H: 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6) + '. That is just what air would carry. Last, divide: ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU + '. The steel carries ' + RG_MU + ' times the flux air would. μr has no unit.',
+      rows: ['1. Cover μr: μr = B ÷ (μ0H)', '2. Work out μ0H: 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6), { s: '3. Divide: μr = ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU, end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'ring', name: 'Cast iron at 1500 A/m', rdur: 0.8, ring: { name: 'cast iron', B: '0.42', H: '1500' },
       ans: 'mu1', alabel: 'μr', unit: '', answer: A_MU1, decimals: 0, want: '223', mark: '223',
       slips: MU_SLIPS(0.42, 1500),
       task: 'Cast iron carries 0.42 T at H = 1500 A/m. What is its μr, to the nearest whole number?',
-      hint: 'First rearrange B = μ0μrH for μr. More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
-      why: 'First, rearrange the rule: μr = B ÷ (μ0H). Next, work out μ0H: 4π × 10⁻⁷ × 1500 = 0.001885. Last, divide: μr = 0.42 ÷ 0.001885 = 223.' },
-    { show: true, pic: 'curve', name: 'Iron fills up', dur: 3.0,
-      text: 'Does iron keep taking more flux as H rises? Here a cast-iron table is plotted as B against H. A line from the origin to a point has slope B ÷ H. That slope is μ0μr. It is steepest at 500 A/m. After that each line leans less, so μr falls. The curve flattens out. That is *saturation*. Picture the iron\'s tiny magnets. Nearly all have lined up, so more H has little left to turn.' },
+      hint: 'Cover μr in the triangle: μr = B ÷ (μ0H). More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
+      why: 'First, cover μr in the triangle: μr = B ÷ (μ0H). Next, work out μ0H: 4π × 10⁻⁷ × 1500 = 0.001885. Last, divide: μr = 0.42 ÷ 0.001885 = 223.' },
+    { show: true, pic: 'curve', name: 'Iron fills up', dur: 3.2,
+      text: 'Does iron keep taking more flux as H rises? No. It fills up, and that is *saturation*: past a point, more H adds very little B. Here a cast-iron table is plotted as B against H. Low down, ' + climb(0) + '. High up, ' + climb(1) + ', for nearly seven times the push. Picture the iron\'s tiny magnets. Nearly all have lined up, so more H has little left to turn.',
+      rows: ['1. Low down: ' + climb(0), { s: '2. High up: ' + climb(1), end: true }],
+      still: () => stillWork() },
+    { show: true, pic: 'curve', mu: true, name: 'So μr falls', dur: 3.0,
+      text: 'As the iron fills, μr falls too. A line from the origin to a point has slope B ÷ H, which is μ0μr. It is steepest at 500 A/m. After that each line leans less. Put numbers on it with the triangle. First, cover μr: μr = B ÷ (μ0H). At 500 A/m, μr = ' + MUW(TAB[1]) + '. At 7000 A/m, μr = ' + MUW(TAB[5]) + '. Once the iron is full, each extra A/m buys far less flux.',
+      rows: ['1. Cover μr: μr = B ÷ (μ0H)', '2. At 500 A/m: μr = ' + MUW(TAB[1]), { s: '3. At 7000 A/m: μr = ' + MUW(TAB[5]), end: true }],
+      still: () => stillWork() },
     { show: true, pic: 'bh', name: 'What the iron keeps', dur: 3.0,
       text: 'What happens when you take H away again? B does not fall back to zero. The flux left at H = 0 is the *remanence*. To clear it, you push the other way. The reverse H that brings B to zero is the *coercive force*. Soft iron\'s loop is narrow, so it lets its flux go. Hard steel\'s loop is wide, so it holds on. Take H back runs the pen round both loops.',
       read: 'What happens when you take H away again? B does not fall back to zero. The flux left at H = 0 is the remanence. To clear it, you push the other way. The reverse H that brings B to zero is the coercive force. Soft iron\'s loop is narrow, so it lets its flux go. Hard steel\'s loop is wide, so it holds on. On each loop the filled dot marks the remanence and the open dot the coercive force.',
@@ -304,9 +334,9 @@
       slips: [{ value: Math.round(BF * IM * 12), hint: '12 cm is 0.12 m.' }, { value: +(BF * IM * SS).toFixed(2), hint: 'That uses the 8 cm side. The long side is 12 cm.' }],
       task: 'One long side of a coil is 12 cm, carries 5 A and lies at right angles across 1.4 T. What force acts on that wire, in N to two places?',
       hint: 'First turn the 12 cm into metres. Then use F = BIl.',
-      why: 'First, turn the length into metres: 12 cm = 0.12 m. Next, write the rule: F = BIl. Last, multiply: F = 1.4 × 5 × 0.12 = 0.84 N. Only the 12 cm of wire across the field counts.' },
+      why: 'First, turn the length into metres: 12 ÷ 100 = 0.12 m. Next, write the rule: F = BIl. Last, multiply: F = 1.4 × 5 × 0.12 = 0.84 N. Only the 12 cm of wire across the field counts.' },
     { show: true, pic: 'wire', hand: true, name: 'Which way? Your left hand', dur: 3.0,
-      text: 'Which way does the push go? Use *Fleming\'s left-hand rule*. Hold the thumb and first two fingers of your left hand at right angles. The first finger points along the field, north to south. The second finger points along the current. The thumb then points along the force. Here the field runs left to right, and the current comes out of the page. So your thumb, and the force, point up.' },
+      text: 'Which way does the push go? Use *Fleming\'s left-hand rule*. Hold the thumb and first two fingers of your left hand at right angles. The first finger points along the field, north to south. The second finger points along the current. The thumb then points along the force. Here the field runs left to right, and the current comes out of the page. So your thumb, and the force, point up. Left hand for motors. For a generator, use your right hand.' },
     { kind: 'pick', pic: 'wire2', name: 'Which way?', rdur: 0.8,
       task: 'The same field runs left to right and the current flows into the page. Which way is the force?',
       opts: ['Up the screen', 'Down the screen', 'Left to right, along the field', 'Into the page'], want: 'Down the screen',
@@ -315,14 +345,23 @@
         'Into the page': 'The force is at right angles to both the field and the current.' },
       hint: 'First point your left hand\'s first finger along the field. Then point the second finger along the current.',
       why: 'First, point your left hand\'s first finger right, along the field. Next, point the second finger into the page, along the current. Last, read your thumb: it points down the screen. So the force is down.' },
-    { show: true, pic: 'torque', name: 'Torque on a coil', dur: 4.0, spin: 90,
-      text: 'Put a coil in the field and it turns. Here you see it end on. One side carries current into the page, the other out. So one side is pushed down and the other up, like two hands on a wheel. Each push keeps its size. What changes is the gap between their lines. That gap is b sin θ, where b is the coil\'s width. θ, said "theta", is its angle from face square to the field. Drag the coil to watch the gap.',
-      read: 'Put a coil in the field and it turns. Here you see it end on. One side carries current into the page, the other out. So one side is pushed down and the other up, like two hands on a wheel. Each push keeps its size. What changes is the gap between their lines. That gap is b sin θ, where b is the coil\'s width. θ, said "theta", is its angle from face square to the field. At 90°, as drawn, the face lies along the field and the gap is the full width b.',
+    { show: true, pic: 'torque', name: 'Torque on a coil', dur: 4.0, spin: 90, gapLab: 'gap',
+      text: 'Put a coil in the field and it turns. Here you see it end on. One side carries current into the page, the other out. So one side is pushed down and the other up, like two hands on a wheel. Each push keeps its size. What changes is the gap between their lines. θ, said "theta", is the coil\'s angle from face square to the field. Drag the coil to watch the gap.',
+      read: 'Put a coil in the field and it turns. Here you see it end on. One side carries current into the page, the other out. So one side is pushed down and the other up, like two hands on a wheel. Each push keeps its size. What changes is the gap between their lines. θ, said "theta", is the coil\'s angle from face square to the field. At 90°, as drawn, the face lies along the field and the gap is the coil\'s full width.',
+      still: () => stillWork(90) },
+    { show: true, pic: 'torque', soh: true, name: 'The gap: SOH', dur: 3.6, spin: SOH_TH, workTh: SOH_TH,
+      text: 'How big is the gap? Use SOH, from SOH CAH TOA. The coil\'s width, b, is the hypotenuse. The gap is the side opposite θ. The SOH triangle puts O on top, with S and H side by side below. Cover O and S sits beside H, so opposite = sin θ × hypotenuse. So the gap is b sin θ. This coil is ' + num(SS * 100) + ' cm wide. At ' + SOH_TH + '°, the gap is sin ' + SOH_TH + '° × ' + num(SS * 100) + ' = ' + num(sinD(SOH_TH), 3) + ' × ' + num(SS * 100) + ' = ' + num(SOH_GAP, 2) + ' cm.',
+      rows: ['1. Cover O in the SOH triangle: O = S × H', '2. Here O is the gap and H is b: gap = sin θ × b', { s: '3. At ' + SOH_TH + '°: sin ' + SOH_TH + '° × ' + num(SS * 100) + ' = ' + num(sinD(SOH_TH), 3) + ' × ' + num(SS * 100) + ' = ' + num(SOH_GAP, 2) + ' cm', end: true }],
+      still: () => stillWork(SOH_TH) },
+    { show: true, pic: 'torque', name: 'Force times gap', dur: 4.0, spin: 90, workTh: 90,
+      text: 'Torque is force times the gap between the forces\' lines. Take this coil: ' + num(LS * 100) + ' cm by ' + num(SS * 100) + ' cm, ' + NT + ' turns, ' + IM + ' A, in ' + num(BF) + ' T, at 90°. First, find one turn\'s force. Its ' + num(LS * 100) + ' cm side feels F = BIl = ' + num(BF) + ' × ' + IM + ' × ' + num(LS) + ' = ' + num(F1) + ' N. Next, add up the ' + NT + ' turns: ' + NT + ' × ' + num(F1) + ' = ' + num(FN) + ' N. Then find the gap: at 90°, ' + num(SS) + ' × sin 90° = ' + num(SS) + ' m. Last, multiply: T = ' + num(FN) + ' × ' + num(SS) + ' = ' + num(TPK, 2) + ' N m.',
+      rows: ['1. One turn\'s side: F = BIl = ' + num(BF) + ' × ' + IM + ' × ' + num(LS) + ' = ' + num(F1) + ' N', '2. All ' + NT + ' turns: ' + NT + ' × ' + num(F1) + ' = ' + num(FN) + ' N',
+        '3. The gap at 90°: ' + num(SS) + ' × sin 90° = ' + num(SS) + ' m', { s: '4. Multiply: T = ' + num(FN) + ' × ' + num(SS) + ' = ' + num(TPK, 2) + ' N m', end: true }],
       still: () => stillWork(90) },
     { show: true, pic: 'torque', name: 'The torque rule', dur: 4.0, spin: 90, workTh: 90,
-      text: 'Torque is one side\'s force times the gap. For N turns of area A, that comes to T = BIAN sin θ. Take this coil: ' + num(LS * 100) + ' cm by ' + num(SS * 100) + ' cm, ' + NT + ' turns, ' + IM + ' A, in ' + num(BF) + ' T. At 90°, sin θ = 1. First, find the area: ' + num(LS) + ' × ' + num(SS) + ' = ' + num(AR) + ' m². Next, multiply: ' + num(BF) + ' × ' + IM + ' × ' + num(AR) + ' × ' + NT + ' = ' + num(TPK, 2) + ' N m. Last, check it with the forces. Each side feels ' + NT + ' × ' + num(F1) + ' = ' + num(FN) + ' N, and ' + num(FN) + ' × ' + num(SS) + ' = ' + num(TPK, 2) + ' N m.',
-      rows: ['1. Find the area: A = ' + num(LS) + ' × ' + num(SS) + ' = ' + num(AR) + ' m²', '2. Multiply: T = ' + num(BF) + ' × ' + IM + ' × ' + num(AR) + ' × ' + NT + ' = ' + num(TPK, 2) + ' N m',
-        { s: '3. Check with the forces: ' + NT + ' × ' + num(F1) + ' = ' + num(FN) + ' N, and ' + num(FN) + ' × ' + num(SS) + ' = ' + num(TPK, 2) + ' N m', end: true }],
+      text: 'Now put that into one rule. The force on a side is N × BIl. The gap is b sin θ. So T = N × BIl × b sin θ. The side l times the width b is just the coil\'s area, A. So the rule is T = BIAN sin θ. Check it on the same coil. First, find the area: ' + num(LS) + ' × ' + num(SS) + ' = ' + num(AR) + ' m². Next, multiply: ' + num(BF) + ' × ' + IM + ' × ' + num(AR) + ' × ' + NT + ' × sin 90° = ' + num(TPK, 2) + ' N m, as before.',
+      rows: ['1. Force times gap: T = N × BIl × b sin θ', '2. l × b is the area A: T = BIAN sin θ', '3. Find the area: A = ' + num(LS) + ' × ' + num(SS) + ' = ' + num(AR) + ' m²',
+        { s: '4. Multiply: T = ' + num(BF) + ' × ' + IM + ' × ' + num(AR) + ' × ' + NT + ' × 1 = ' + num(TPK, 2) + ' N m', end: true }],
       still: () => stillWork(90) },
     { kind: 'typed', pic: 'fcoil', name: 'A square coil', rdur: 0.8,
       face: { w: 20, h: 20, U: 6, y0: 44, hLab: '20 cm', wLab: '20 cm', iLab: '10 A', line: '100 turns in 1 T, seen face on', q: 'greatest torque: ? N m', a: 'greatest torque: 40 N m' },
@@ -332,10 +371,10 @@
         { value: 0, hint: 'That is the coil\'s dead position. The greatest torque comes with its face along the field.' }],
       task: 'A square coil of 100 turns, 20 cm a side, carries 10 A in a 1 T field. What is its greatest torque, in N m?',
       hint: 'First turn the area into m². The greatest torque is BIAN. More in Mechanics and materials, lesson 2, Moments and beams.',
-      why: 'First, find the area: 20 cm × 20 cm = 400 cm², which is 0.04 m². Next, take the greatest torque, at 90°, where sin θ = 1. So T = BIAN. Last, multiply: T = 1 × 10 × 0.04 × 100 = 40 N m.' },
+      why: 'First, find the area: 20 × 20 = 400 cm², and 400 ÷ 10,000 = 0.04 m². Next, take the greatest torque, at 90°, where sin 90° = 1. So T = BIAN × 1. Last, multiply: T = 1 × 10 × 0.04 × 100 = 40 N m.' },
     { show: true, pic: 'vel', name: 'A turning coil makes an EMF', dur: 3.2, spin: 60,
-      text: 'Spin the same coil and it becomes a generator. A wire moving across a field makes an EMF, E = Blv: flux density times length times speed. Only motion across the field counts. So each side\'s velocity arrow splits in two. The bold part runs across the field and cuts flux. It is v sin θ. The other part runs along the field and cuts none. Drag the coil to watch the split.',
-      read: 'Spin the same coil and it becomes a generator. A wire moving across a field makes an EMF, E = Blv: flux density times length times speed. Only motion across the field counts. So each side\'s velocity arrow splits in two. The bold part runs across the field and cuts flux. It is v sin θ. The other part runs along the field and cuts none. At 60°, as drawn, the bold part is v sin 60°, ' + num(sinD(60), 2) + ' of the speed.',
+      text: 'Spin the same coil and it becomes a generator. A wire moving across a field makes an EMF, E = Blv: flux density times length times speed. Only motion across the field counts. So each side\'s velocity arrow splits in two. The bold part runs across the field and cuts flux. It is the side opposite θ, so SOH makes it v sin θ. The other part runs along the field and cuts none. Drag the coil to watch the split.',
+      read: 'Spin the same coil and it becomes a generator. A wire moving across a field makes an EMF, E = Blv: flux density times length times speed. Only motion across the field counts. So each side\'s velocity arrow splits in two. The bold part runs across the field and cuts flux. It is the side opposite θ, so SOH makes it v sin θ. The other part runs along the field and cuts none. At 60°, as drawn, the bold part is v sin 60°, ' + num(sinD(60), 2) + ' of the speed.',
       still: () => stillWork(60) },
     { show: true, pic: 'emax', name: 'The peak EMF', dur: 3.0,
       text: 'The EMF peaks at 90°, where both sides cut straight across. The peak is Emax = 2πnNBA: 2π, times revs a second, times turns, times flux density, times area. Take ' + EX.N + ' turns, ' + num(EX.a * 100) + ' cm by ' + num(EX.b * 100) + ' cm, in ' + num(EX.B) + ' T at ' + EX.rpm + ' rev/min. First, turn rev/min into rev/s: ' + EX.rpm + ' ÷ 60 = ' + num(EX_N) + '. Next, turn the area into m²: ' + num(EX.a, 2) + ' × ' + num(EX.b, 2) + ' = ' + num(EX_A) + ' m². Last, multiply: 2π × ' + num(EX_N) + ' × ' + EX.N + ' × ' + num(EX.B) + ' × ' + num(EX_A) + ' = ' + num(EEX, 1) + ' V.',
@@ -355,21 +394,21 @@
       still: () => stillWork(45) },
     { kind: 'typed', pic: 'wave', wave: 'E', name: 'The EMF at 40°', rdur: 0.8,
       ans: 'e40', alabel: 'EMF', unit: 'V', answer: A_E40, decimals: 1, want: '86.8 V', mark: '86.8 V',
-      slips: [{ value: +(EPK * cosD(40)).toFixed(1), hint: 'θ is 0 when the face is square to the field, so use sin.' },
+      slips: [{ value: +(EPK * cosD(40)).toFixed(1), hint: 'The cutting part of the speed is opposite θ, so SOH gives sin, not cos.' },
         { value: +(EPK * Math.sin(40)).toFixed(1), hint: 'Your calculator is in radians. Switch it to degrees.' },
         { value: +(EPK * 40 / 90).toFixed(1), hint: 'The EMF follows a sine, not a straight line.' }],
       task: 'At θ = 40°, what EMF does the coil make, in V to one place?',
       hint: 'Use E = 135.1 sin θ, with the calculator in degrees. More in Trigonometry, lesson 3, Round the circle: any angle.',
-      why: 'First, write the rule: E = Emax sin θ. Next, find sin 40° with the calculator in degrees: 0.6428. Last, multiply: E = 135.1 × 0.6428 = 86.8 V.' },
+      why: 'First, write the rule: E = Emax sin θ. It is sin because the cutting part of the speed is opposite θ, and SOH gives v sin θ. Next, find sin 40° with the calculator in degrees: 0.6428. Last, multiply: E = 135.1 × 0.6428 = 86.8 V.' },
     { show: true, pic: 'flux', name: 'Most flux, no EMF', dur: 3.0,
       text: 'How much flux passes through the coil? Face square to the field, at 0°, all of it does: Φ = B × A. Face along the field, at 90°, none does. The EMF is the other way round. At 0° the flux is greatest but, for that moment, not changing. So the EMF is zero. At 90° the flux is passing zero and changing fastest. So the EMF peaks. The EMF comes from changing flux, just as in a transformer.' },
     { kind: 'typed', pic: 'flux0', name: 'Flux at 0°', rdur: 0.8,
       ans: 'phi', alabel: 'Flux', unit: 'mWb', answer: A_PHI, decimals: 1, tolerance: 0.006, accept: [+(PHI0 * 1000).toFixed(2)], want: '13.4 mWb', mark: '13.4 mWb',
       slips: [{ value: 0, hint: 'At 0° all the flux passes through. It is the EMF that is zero there.' }, { value: Math.round(BF * 0.96 * 1000), hint: '96 cm² is 0.0096 m².' },
-        { value: +PHI0.toFixed(4), hint: 'Multiply by 1,000 for mWb.' }],
+        { value: +PHI0.toFixed(4), hint: 'That is in webers. mWb is one rung down, so multiply by 1,000.' }],
       task: 'How much flux passes through the coil at θ = 0°, face square to the field, in mWb to one place?',
-      hint: 'First turn the area into m². Then use Φ = B × A. More in AC circuits, lesson 1, AC from a turning coil.',
-      why: 'First, face square to the field, all the flux crosses the coil, so Φ = B × A. Next, turn the area into m²: 0.12 × 0.08 = 0.0096 m². Last, multiply: Φ = 1.4 × 0.0096 = 0.01344 Wb, which is 13.4 mWb.' },
+      hint: 'Cover Φ in the triangle: Φ = B × A. First turn the area into m². More in AC circuits, lesson 1, AC from a turning coil.',
+      why: 'First, face square to the field, all the flux crosses the coil. Cover Φ in the triangle: Φ = B × A. Next, turn the area into m²: 0.12 × 0.08 = 0.0096 m². Then multiply: Φ = 1.4 × 0.0096 = 0.01344 Wb. Last, mWb is one rung down: 0.01344 × 1000 = 13.44, which is 13.4 mWb.' },
     { kind: 'pick', id: 'spot', pic: 'spot', name: 'Spot the slip', rdur: 0.8,
       task: 'A test rig\'s generator coil, ' + SP.a + ' cm by ' + SP.b + ' cm with ' + SP.N + ' turns, spins at ' + SP.rpm + ' rev/min in ' + num(SP.B) + ' T. The working finds its EMF at θ = ' + SP.th + '°. Which line holds the slip?',
       read: 'Which line holds the slip?',
@@ -380,7 +419,7 @@
         'Line 2': 'Line 2 is right. 1 m² is 10,000 cm², so ' + SPB.cm2 + ' cm² is ' + num(SPB.A) + ' m².',
         'Line 3': 'Line 3 is right. It puts n in rev/s and A in m² into Emax = 2πnNBA, and that comes to ' + num(SPB.em, 1) + ' V.',
       },
-      why: 'First, check lines 1 to 3: each follows its rule. Next, check line 4. It uses cos, but θ is 0 when the face is square to the field, so the EMF follows sin θ. Last, put it right: ' + SPK.lines[SP_AT - 1] + '. So the coil makes ' + num(SPK.e, 1) + ' V at ' + SP.th + '°, not ' + num(SPB.e, 1) + ' V.' },
+      why: 'First, check lines 1 to 3: each follows its rule. Next, check line 4. It uses cos, but θ is 0 when the face is square to the field. The cutting part of the speed is opposite θ, so SOH gives sin θ, not cos θ. Last, put it right: ' + SPK.lines[SP_AT - 1] + '. So the coil makes ' + num(SPK.e, 1) + ' V at ' + SP.th + '°, not ' + num(SPB.e, 1) + ' V.' },
   ];
   const FINISH = 'Flux density is flux per square metre, B = Φ ÷ A. A current across a field feels a force, F = BIl, so a coil feels T = BIAN sin θ. Turned, the same coil makes E = 2πnNBA sin θ. Both peak at 90°, when the sides cut straight across the flux.';
   const PICK = 'Choose one of the answers.';
@@ -656,6 +695,19 @@
     REC.h = keyRows([{ w: 14, sw: (x, y) => fluxDot(x + 7, y, 5.5), label: 'flux coming out of the face' }], 214, A(0.9)) + 4;
     REC.said = 'A pole face 5 cm by 4 cm, ruled into 20 square centimetres, each with a dot of flux coming out of it, 0.06 milliwebers in all.' + (d.inset ? ' Beside it, a square metre 100 cm a side, ruled into 10 cm squares, with the pole face drawn to its scale in one corner.' : ' Beside it, the rule B = Φ ÷ A, flux divided by area, and one tesla is one weber on each square metre.');
   }
+  // The flux triangle, as lesson 1's VIR triangle: the big triangle, then the three covers in turn.
+  function drawPhiTri() {
+    const A = (t) => (phase === 'open' ? arr(t) : 1);
+    part(A(0.4), 0, () => { triangle(110, 12, 150, 104, null, true, PHT); tx(206, 56, 'one over the other:', 'mu', 'start'); tx(206, 74, 'divide', 'lb', 'start'); tx(206, 100, 'side by side:', 'mu', 'start'); tx(206, 118, 'multiply', 'lb', 'start'); });
+    [['B', 'B = Φ ÷ A', 1.2], ['Φ', 'Φ = B × A', 1.9], ['A', 'A = Φ ÷ B', 2.6]].forEach((q, k) => part(A(q[2]), 0, () => {
+      const cx = 58 + k * 112;
+      triangle(cx, 140, 88, 62, q[0], false, PHT);
+      tx(cx, 222, 'cover ' + q[0], 'mu');
+      tx(cx, 244, q[1], k === 0 ? 'nv' : 'tb');
+    }));
+    REC.h = 256;
+    REC.said = 'The flux triangle: Φ at the top, B and A side by side at the bottom. One over the other means divide; side by side means multiply. Cover B and Φ is over A: B = Φ ÷ A. Cover Φ and B and A are left: Φ = B × A. Cover A and Φ is over B: A = Φ ÷ B.';
+  }
   function drawFace2(d, st, c) {
     const X0 = 60, Y0 = 32, U = 12;
     tx(180, 20, 'Φ = 0.15 mWb', 'tb');
@@ -686,14 +738,33 @@
     });
     part(A(1.9), 0, () => {
       tx(hx, 92, m.name, 'tb');
-      tx(hx, 112, 'B = ' + m.B + ' T', 't');
-      tx(hx, 200, 'H = ' + m.H + ' A/m round the mean path', 't');
+      if (m.B) tx(hx, 112, 'B = ' + m.B + ' T', 't');
+      tx(hx, 200, m.coil || 'H = ' + m.H + ' A/m round the mean path', 't');
     });
     if (sh && m.rule) part(A(2.4), 0, () => tx(hx, 138, m.rule, 'nv'));
     if (!sh) swap(c, hx, 135, 'μr = ?', 'μr = ' + d.answer, 'nv');
-    REC.h = keyRows([kLine('mpath', 'mean path'), { w: 12, sw: (x, y) => chev(x + 6, y, 'r', 'fch'), label: 'flux' }], 224, A(1.4)) + 4;
-    REC.said = 'A coil wound on one side of a square ring of ' + m.name + ', driving flux round it: ' + m.B + ' tesla at H = ' + m.H + ' amperes per metre round the mean path.' +
+    // The long triangle: B over μ0, μr and H, with the letter wanted covered.
+    let ky = 224;
+    if (m.tri) { part(A(2.9), 0, () => { triangle(hx, 214, 168, 78, m.tri, false, MUT); tx(hx, 314, m.triLab, 'nv'); }); ky = 340; }
+    REC.h = keyRows([kLine('mpath', 'mean path'), { w: 12, sw: (x, y) => chev(x + 6, y, 'r', 'fch'), label: 'flux' }], ky, A(1.4)) + 4;
+    REC.said = 'A coil wound on one side of a square ring of ' + m.name + ', driving flux round it' + (m.coil ? ': ' + m.coil + ', so H = NI ÷ l.' : ': ' + m.B + ' tesla at H = ' + m.H + ' amperes per metre round the mean path.') +
+      (m.tri ? ' Below, the triangle with B on top and μ0, μr and H side by side, ' + m.tri + ' covered: ' + m.triLab.replace(/^cover [^:]+: /, '') + '.' : '') +
       (sh ? '' : c.sv ? ' Its relative permeability is ' + d.answer + '.' : ' Its relative permeability is unknown.');
+  }
+  // A formula triangle, as lesson 1's VIR triangle: the top letter over the bottom ones, side by side;
+  // the letter wanted is covered by a filled box.
+  const MUT = { t: 'B', b: ['μ0', 'μr', 'H'] }, PHT = { t: 'Φ', b: ['B', 'A'] }, SOHT = { t: 'O', b: ['S', 'H'] };
+  function triangle(cx, top, w, h, cover, big, L) {
+    const Lx = cx - w / 2, Rx = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'pl' : 'tb', n = L.b.length, sp = w * (n === 2 ? 0.32 : 0.27);
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rx) + ' ' + r1(bot) + ' L' + r1(Lx) + ' ' + r1(bot) + ' Z', 'tri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    for (let k = 0; k < n - 1; k++) { const x = cx + (k + 0.5 - (n - 1) / 2) * sp; ln(x, mid, x, bot, 'tri'); }
+    const spots = [[L.t, cx, mid - h * 0.08]].concat(L.b.map((s, k) => [s, cx + (k - (n - 1) / 2) * sp, bot - h * 0.14]));
+    spots.forEach((p) => {
+      const hw = (big ? 14 : 11) + (p[0].length > 1 ? 5 : 0), hh = big ? 26 : 20;
+      if (p[0] === cover) box(p[1] - hw, p[2] - hh + (big ? 6 : 5), 2 * hw, hh, 'cover', 4);
+      else tx(p[1], p[2], p[0], f);
+    });
   }
 
   // ---------- screens 5 and 6: the B-H curve and the loops ----------
@@ -739,20 +810,32 @@
       [0, 2000, 4000, 6000].forEach((h) => { ln(bx(h), BY0, bx(h), BY0 + 5, 'ax'); tx(bx(h), BY0 + 19, String(h), 'tk'); });
       tx(6, 16, 'B (T)', 'mu', 'start'); tx(BX1, BY0 + 36, 'H (A/m)', 'mu', 'end');
     });
-    part(A(1.6), 0, () => TAB.forEach((q, k) => ln(bx(0), by(0), bx(q[0]), by(q[1]), k === 1 ? 'steep' : 'chord')));
+    const mu = !!d.mu;
+    if (mu) part(A(1.6), 0, () => TAB.forEach((q, k) => ln(bx(0), by(0), bx(q[0]), by(q[1]), k === 1 ? 'steep' : 'chord')));
     if (G > 0.001) { const n = Math.max(2, Math.round(CURVE.length * G)); pth(poly(CURVE.slice(0, n).map((q) => [bx(q[0]), by(q[1])])), 'cv'); }
     part(A(1.2), 0, () => TAB.forEach((q) => circ(bx(q[0]), by(q[1]), 4.5, 'dc')));
-    // The table, with each point's μr worked out.
+    // Saturation: the climb in B low down and high up, each as a step along in H and a rise in B.
+    if (!mu) part(A(2.4), 0, () => {
+      const lo = CL[0], hi = CL[1];
+      ln(bx(lo.h0), by(lo.b0), bx(lo.h1), by(lo.b0), 'run'); ln(bx(lo.h1), by(lo.b0), bx(lo.h1), by(lo.b1), 'rise');
+      tx(bx(lo.h1) + 9, by((lo.b0 + lo.b1) / 2) + 9, '+' + num(lo.db) + ' T for ' + lo.dh + ' A/m', 'lb', 'start');
+      ln(bx(hi.h0), by(hi.b0), bx(hi.h1), by(hi.b0), 'run'); ln(bx(hi.h1), by(hi.b0), bx(hi.h1), by(hi.b1), 'rise');
+      tx(bx(hi.h1), by(hi.b1) - 12, '+' + num(hi.db) + ' T for ' + hi.dh + ' A/m', 'lb', 'end');
+    });
+    // The table; with μr worked out for each point once the slopes are read.
     part(A(2.0), 0, () => {
-      box(117, 249, 42, 18, 'cell', 3);
-      [['H (A/m)', TAB.map((q) => String(q[0]))], ['B (T)', TAB.map((q) => q[1].toFixed(2))], ['μr', MUS.map(String)]].forEach((r, j) => {
+      if (mu) box(117, 249, 42, 18, 'cell', 3);
+      [['H (A/m)', TAB.map((q) => String(q[0]))], ['B (T)', TAB.map((q) => q[1].toFixed(2))]].concat(mu ? [['μr', MUS.map(String)]] : []).forEach((r, j) => {
         const y = 222 + 20 * j;
         tx(8, y, r[0], 'mu', 'start');
         r[1].forEach((v, k) => tx(92 + 46 * k, y, v, 't'));
       });
     });
-    REC.h = keyRows([kLine('chord', 'line from the origin: slope μ0μr'), kLine('steep', 'the steepest, at 500 A/m')], 286, A(2.0)) + 4;
-    REC.said = 'The example cast-iron table plotted as flux density against H, its six points joined into a curve that flattens past 1500 amperes per metre. Lines from the origin to each point, the steepest to the point at 500. Below, a table of each point with its relative permeability: 199, 286, 223, 164, 119 and 91.';
+    REC.h = (mu ? keyRows([kLine('chord', 'line from the origin: slope μ0μr'), kLine('steep', 'the steepest, at 500 A/m')], 286, A(2.0))
+      : keyRows([kLine('run', 'more H'), kLine('rise', 'the rise in B it buys')], 266, A(2.4))) + 4;
+    REC.said = 'The example cast-iron table plotted as flux density against H, its six points joined into a curve that flattens past 1500 amperes per metre.' + (mu
+      ? ' Lines from the origin to each point, the steepest to the point at 500. Below, a table of each point with its relative permeability: 199, 286, 223, 164, 119 and 91.'
+      : ' Low down, 300 more amperes per metre lift B by 0.13 tesla. High up, 2000 more lift it by only 0.05 tesla. Below, the table of H and B.');
   }
   // The two loops alone: Take H back runs the pen round each, marking where it passes the remanence and the coercive force.
   function drawBH(d, st, c) {
@@ -956,13 +1039,25 @@
       tx(pa[0] + (ra ? 9 : -9), pa[1] + 32, 'F', 'nv', ra ? 'start' : 'end');
       tx(pb[0] + (rb ? 9 : -9), pb[1] - 22, 'F', 'nv', rb ? 'start' : 'end');
     });
-    part(A(1.9), 0, () => { pth('M' + r1(xl) + ' 194V200H' + r1(xr) + 'V194', 'brk'); tx(CX, 216, 'b sin θ', 'lb'); });
+    part(A(1.9), 0, () => { pth('M' + r1(xl) + ' 194V200H' + r1(xr) + 'V194', 'brk'); tx(CX, 216, d.gapLab || 'b sin θ', 'lb'); });
+    // SOH: the coil's width b is the hypotenuse; the gap is the side opposite θ, drawn level from side B
+    // to side A's force line. Beside it, the SOH triangle with O covered.
+    REC.opp = null;
+    if (d.soh) {
+      part(A(2.4), 0, () => { ln(pb[0], pb[1], pa[0], pb[1], 'opp'); REC.opp = Math.abs(pa[0] - pb[0]); });
+      part(A(2.4), 0, () => {
+        tx(282, 30, 'SOH', 'tb');
+        triangle(282, 40, 96, 62, 'O', false, SOHT);
+        tx(282, 124, 'cover O:', 'mu'); tx(282, 142, 'O = S × H', 'tb'); tx(282, 166, 'gap = sin θ × b', 'nv');
+      });
+    }
     REC.geo = { sep: xr - xl };
     REC.h = keyRows([
       { w: 34, sw: (x, y) => { wireEnd([x + 7, y], 'in'); wireEnd([x + 27, y], 'out'); }, label: 'current into, out of the page' },
       kArrow('frc', 'frch', 'force on a side'), kLine('fline', 'line of each force'), kLine('ref', 'θ = 0: face square to the field'),
-    ], 240, A(1.9)) + 6;
-    REC.said = 'The coil seen end on between a north and a south pole, turned ' + Math.round(th) + ' degrees from face square to the field. One side carries current into the page and is pushed down, the other out of it and is pushed up. The lines of the two forces are b sin theta apart.';
+    ].concat(d.soh ? [kLine('opp', 'the side opposite θ: the gap')] : []), 240, A(1.9)) + 6;
+    REC.said = 'The coil seen end on between a north and a south pole, turned ' + Math.round(th) + ' degrees from face square to the field. One side carries current into the page and is pushed down, the other out of it and is pushed up. The lines of the two forces are ' + (d.gapLab ? 'a gap' : 'b sin theta') + ' apart.' +
+      (d.soh ? ' A right-angled triangle: the coil\'s width b is its hypotenuse, a force line one side, and the side opposite theta, the gap, is drawn level. Beside it the SOH triangle, O on top and S and H side by side, with O covered: O = S × H, so the gap = sin θ × b.' : '');
   }
   function drawVel(d, st, c) {
     const th = thNow(), A = (t) => (phase === 'open' ? arr(t) : 1);
@@ -1117,7 +1212,7 @@
   }
 
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
-  const PIC = { face: drawFace, face2: drawFace2, ring: drawRing, bh: drawBH, loops: drawLoops, link: drawLink, xf: drawXf, wire: drawWire, wire2: drawWire,
+  const PIC = { face: drawFace, phitri: drawPhiTri, face2: drawFace2, ring: drawRing, bh: drawBH, loops: drawLoops, link: drawLink, xf: drawXf, wire: drawWire, wire2: drawWire,
     fcoil: drawFaceCoil, curve: drawCurve, xfm: drawXfm, emax: drawEmax, flux: drawFluxShow, torque: drawTorque, vel: drawVel, coilq: drawCoilQ, main: drawMain, wave: drawWave, flux0: drawFlux0, spot: drawSpot };
   function scene(i, st) {
     const d = STEPS[i], sv = solved(st);
@@ -1308,6 +1403,18 @@
   K.check('B = μH, where μ = μ0μr: the permeability of free space, 4π × 10⁻⁷ H/m, times the relative permeability. Each table point\'s μr times μ0H gives back its B, and steel at 1.0 T and 800 A/m has μr 995', () =>
     near(MU0, 1.2566370614e-6, 1e-15) && TAB.every((q) => near(muR(q[1], q[0]) * MU0 * q[0], q[1], 1e-12)) && Math.round(muR(1.0, 800)) === 995 &&
     MUS.join() === '199,286,223,164,119,91' && A_MU1 === 223 && A_MU2 === 91, { source: SRC_IEEE });
+  K.check('H is ampere-turns per metre of path, H = NI ÷ l: the practice coil\'s 200 turns × 2 A over 0.5 m is 800 A/m, the steel\'s H; air (μr 1) at 800 A/m carries 4π × 10⁻⁷ × 800 = 0.001005 T, which is μ0H, and the steel\'s 1.0 T is 995 times it', () =>
+    HX_NI === 400 && HX_H === RG.H && num(AIR_B, 6) === '0.001005' && near(AIR_B, RG_MH, 1e-15) && RG_MU === 995 && Math.round(RG.B / AIR_B) === 995, { source: SRC_LIB });
+  K.check('Saturation: low down 300 more A/m lift B by 0.13 T, high up 2000 more lift it by only 0.05 T; worked with the triangle, μr = 0.18 ÷ 0.000628 = 286 at 500 A/m and 0.80 ÷ 0.008796 = 91 at 7000 A/m', () =>
+    CL[0].dh === 300 && num(CL[0].db) === '0.13' && CL[1].dh === 2000 && num(CL[1].db) === '0.05' &&
+    MUW(TAB[1]) === '0.18 ÷ (4π × 10⁻⁷ × 500) = 0.18 ÷ 0.000628 = 286' && MUW(TAB[5]) === '0.80 ÷ (4π × 10⁻⁷ × 7000) = 0.80 ÷ 0.008796 = 91', { source: SRC_LIB });
+  K.check('SOH: the gap between the force lines is the side opposite θ with the coil\'s width b as hypotenuse, so it is b sin θ; on the drawing the level side opposite θ matches the gap at every slider angle, and at 60° the 8 cm coil\'s gap is 0.866 × 8 = 6.93 cm', () => {
+    const i = STEPS.findIndex((d) => d.soh);
+    return i > 0 && ANGLES.every((a) => { const r = drawn(i, blank(), { th: a }); return r.opp != null && near(r.opp, r.geo.sep, 1e-6) && near(r.opp, 2 * RC * Math.abs(sinD(a)), 1e-6); }) &&
+      num(sinD(60), 3) === '0.866' && num(SOH_GAP, 2) === '6.93';
+  });
+  K.check('Flux, flux density and area form a triangle: Φ = B × A, so B = Φ ÷ A and A = Φ ÷ B, as each worked example uses (0.00006 ÷ 0.002 = 0.03 T; 1.4 × 0.0096 = 0.01344 Wb)', () =>
+    near(FX_WB / FX_M2, FX_B, 1e-12) && near(FX_B * FX_M2, FX_WB, 1e-15) && near(FX_WB / FX_B, FX_M2, 1e-12) && near(BF * AR, PHI0, 1e-15));
   K.check('One tesla equals one weber per square metre: 0.00006 Wb over 0.002 m² is 0.03 T, 0.00015 Wb over 0.02 m² is 7.5 mT, and dividing cm² by 100 makes the answer a hundred times too small', () =>
     near(bT(0.06, 5, 4), 0.03, 1e-12) && A_B2 === 7.5 && near(bT(0.06, 5, 4) / (0.06 / 1000 / (20 / 100)), 100, 1e-9), { source: SRC_IEEE });
   K.check('The B-H curve\'s flattening corresponds to saturation: past 500 A/m each point\'s line from the origin leans less than the one before, so μr falls from 286 to 91', () => {

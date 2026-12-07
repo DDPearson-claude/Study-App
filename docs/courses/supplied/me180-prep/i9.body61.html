@@ -1,0 +1,1235 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Labels carry a halo of the page colour, so a wire passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene text.k-nohalo { stroke: none; }
+  /* Circuits: wires, resistors, cells, the dashed inside of each source, junctions. */
+  .scene .w { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .res { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .pl { stroke: var(--k-ink); stroke-width: 2.5; stroke-linecap: round; }
+  .scene .ps { stroke: var(--k-ink); stroke-width: 5; }
+  .scene .src { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .sg { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
+  .scene .inside { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .jd { fill: var(--k-ink); }
+  /* Currents: arrowheads on wires and arrows (navy); the battery's own current bold; loop arrows teal. */
+  .scene .ch { fill: var(--k-accent2); }
+  .scene .sh { stroke: var(--k-accent2); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  .scene .hd { fill: var(--k-accent2); }
+  .scene .bold { stroke: var(--k-accent2); stroke-width: 5; stroke-linecap: round; }
+  .scene .loop { fill: none; stroke: var(--k-accent); stroke-width: 2.5; stroke-linecap: round; }
+  .scene .looph { fill: var(--k-accent); }
+  .scene .glow { fill: var(--k-accent2); fill-opacity: .14; stroke: none; }
+  .scene .tr { fill: var(--k-fill1); fill-opacity: .5; stroke: var(--k-accent2); stroke-width: 2.5; }
+  /* Bars: a share of a voltage, the track behind it, a reference line. */
+  .scene .seg { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .track { fill: var(--k-sunk); stroke: none; }
+  .scene .ref { stroke: var(--k-ink); stroke-width: 2; stroke-dasharray: 5 3; }
+  .scene .brk { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  /* The diode graph: axes, two curves told apart by colour and dash, a dot riding each. */
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .si { fill: none; stroke: var(--k-cat1); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .ge { fill: none; stroke: var(--k-cat2); stroke-width: 2.5; stroke-dasharray: 7 4; stroke-linejoin: round; }
+  .scene .da { fill: none; stroke: var(--k-cat3); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .db { fill: none; stroke: var(--k-cat4); stroke-width: 2.5; stroke-dasharray: 7 4; stroke-linejoin: round; }
+  .scene .dsi { fill: var(--k-cat1); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .dge { fill: var(--k-cat2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .bsi { fill: var(--k-cat1); }
+  .scene .bge { fill: var(--k-cat2); }
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .tl { font: 700 14px var(--k-font); fill: var(--k-accent); }
+  .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
+  .scene .pm { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  /* Spot the slip: the red outline that marks the slipped line once it is found. */
+  .scene .slipbox { fill: none; stroke: var(--k-warn); stroke-width: 1.8; }
+  /* The VIR triangle (lesson 1): its outline and the box that covers the letter you want. */
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  /* The working under a picture, row by row, with a bar down its left. */
+  .ro { position: relative; padding: 4px 0 4px 15px; }
+  .ro .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--k-accent2); }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .end { font-weight: 700; color: var(--k-accent2); }
+  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 8px; }
+  .ctl > * + * { margin-top: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .tools { align-items: center; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  /* Answer choices sit one under another, each label whole. */
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.05rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  /* Spot the slip: one short button per line of the working, side by side where they fit. */
+  .row.picks.lines { flex-direction: row; flex-wrap: wrap; }
+  .picks.lines .k-btn { flex: 1 1 5.5rem; width: auto; justify-content: center; text-align: center; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">Each method is worked first on an example of its own. The questions then use a resistor network on a 12&nbsp;V supply, a 12&nbsp;V battery with 1&nbsp;Ω inside driving a 47&nbsp;Ω drill, a 50&nbsp;V charger with 5&nbsp;Ω inside, and two diodes.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 300" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="ctl" id="ctl"><div id="c-emf"></div></div>
+    <div class="row tools" id="tools"><div id="c-col"></div><div id="c-drill"></div></div>
+    <p class="say" id="say"></p>
+    <div class="k-readouts" id="outs"></div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every value is an example, and the diode curves sketch their shape only.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  const grp = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const fV = (v) => v.toPrecision(3).replace('-', '−');                    // a voltage to three figures: 9.83, 18.0
+  // The lesson's sources (all from one summary page); each check that cites it restates its quote.
+  const SRC = 'https://openstax.org/books/college-physics/pages/21-section-summary';
+
+  // ---------- the rules (pure) ----------
+  // The network: R1, then R2 and R3 in parallel, then R4, across a 12 V supply (ohms, volts, amps).
+  const VS = 12, R1 = 2200, R2 = 4700, R3 = 1500, R4 = 1000;
+  const series = (...r) => r.reduce((a, b) => a + b, 0);
+  const parallel = (a, b) => a * b / (a + b);                               // product over sum
+  const RP = parallel(R2, R3);                                              // 1,137 Ω
+  const RT = series(R1, RP, R4);                                            // 4.34 kΩ
+  const IT = VS / RT;                                                       // 2.77 mA
+  const VR1 = IT * R1, VP = IT * RP, VR4 = IT * R4;                         // V = IR: 6.09 V, 3.15 V, 2.77 V
+  const IR2 = VP / R2, IR3 = VP / R3;                                       // 0.67 mA and 2.10 mA
+  const mA = (i) => i * 1000;
+  // A source is an EMF behind its internal resistance.
+  const EB = 12, RB = 1, RD = 47, RC = 5, EC = 50;
+  const IDR = EB / (RB + RD);                                               // the drill alone: 0.25 A
+  const VTERM = EB - IDR * RB;                                              // 11.75 V at the terminals
+  const PDR = IDR * IDR * RD;                                               // 2.94 W
+  // Two loop currents. Loop 1 (battery and drill): 48 I1 + 47 I2 = 12. Loop 2 (charger and drill):
+  // 47 I1 + 52 I2 = E. Solved together; the drill carries I1 + I2 and the shared voltage is 47 times that.
+  function loops(E) {
+    const a = RB + RD, b = RD, c = EB, d = RD, e = RC + RD, det = a * e - b * d;
+    const I1 = (c * e - b * E) / det, I2 = (a * E - d * c) / det, Id = I1 + I2;
+    return { I1, I2, Id, V: Id * RD };
+  }
+  const DET = (RB + RD) * (RC + RD) - RD * RD;                              // 287
+  const TOP = (RB + RD) * EC - RD * EB;                                     // 1,836
+  const L50 = loops(EC);
+  const E0 = EB * (RC + RD) / RD;                                           // the battery's current is zero at 624 ÷ 47
+  const battWord = (I) => (Math.abs(I) < 1e-9 ? 'no current' : I > 0 ? 'discharging' : 'charging');
+  const arcFrac = (I) => (Math.abs(I) < 0.005 ? 0 : 0.12 + 0.88 * K.clamp(Math.abs(I) / 6.4, 0, 1));
+  // A swap of two labels in one place: the old one fades out fully before the new one fades in.
+  const xf = (b) => [K.clamp(1 - 2 * b, 0, 1), K.clamp(2 * b - 1, 0, 1)];
+  // The diode sketch: forward, nearly no current until the knee, then a steep climb (1 = the top of
+  // the graph); reversed, a small leakage, drawn on a stretched scale (in drawing units).
+  const DI = { si: { top: 0.78, leak: 14 }, ge: { top: 0.38, leak: 34 },
+    p: { top: 0.835, leak: 12 }, q: { top: 0.435, leak: 30 } };                // the worked reading: P turns up near 0.7 V, Q near 0.3 V
+  const fwd = (k, v) => (Math.exp(v / 0.045) - 1) / (Math.exp(DI[k].top / 0.045) - 1);
+  const rev = (k, v) => DI[k].leak * (1 - Math.exp(v / 0.04));
+
+  // The typed answers, worked from the rules, and the slips that become hints.
+  const A_IT = +mA(IT).toFixed(2), A_IT4 = +(VS / +(RT / 1000).toFixed(2)).toFixed(2);   // 2.77 mA (2.76 from the rounded 4.34 kΩ)
+  const A_IR3 = +mA(IR3).toFixed(2);                                        // 2.10 mA
+  const A_PDR = +PDR.toFixed(2);                                            // 2.94 W
+  const A_I1 = +L50.I1.toFixed(2);                                          // −6.01 A
+  const A_ID = +L50.Id.toFixed(3);                                          // 0.383 A
+  const A_P50 = +(L50.Id * L50.Id * RD).toFixed(2), A_P50R = +(A_ID * A_ID * RD).toFixed(2);   // 6.90 W, 6.89 W from 0.383 A
+
+  // The worked examples on the SHOW screens: their own numbers, never the questions'.
+  const kf = (r) => num(+(r / 1000).toFixed(3));                            // ohms as kΩ: 2.2, 1.137, 6
+  const nt = (x) => num(+x.toFixed(2));                                     // two places, trailing zeros dropped
+  // A network: R1, then R2 and R3 in parallel, then R4. QN is the question's; EXN the example's, on 15 V.
+  const QN = { vs: VS, r1: R1, r2: R2, r3: R3, r4: R4, k: false };
+  const EXN = { vs: 15, r1: 1200, r2: 6000, r3: 3000, r4: 1800, k: true };
+  function netOf(v) {
+    const rp = parallel(v.r2, v.r3), rt = series(v.r1, rp, v.r4), it = v.vs / rt, vp = it * rp;
+    return { rp, rt, it, v1: it * v.r1, vp, v4: it * v.r4, i2: vp / v.r2, i3: vp / v.r3 };
+  }
+  const NX = netOf(EXN);                                                    // 2 kΩ, 5 kΩ, 3 mA; 3.6, 6, 5.4 V; 1 and 2 mA
+  // A 9 V battery with 2 Ω inside lighting a 16 Ω lamp.
+  const EXB = { eb: 9, rb: 2, rd: 16 };
+  const BX = { i: EXB.eb / (EXB.rb + EXB.rd) };
+  BX.p = BX.i * BX.i * EXB.rd; BX.lost = BX.i * BX.i * EXB.rb; BX.out = EXB.eb * BX.i;        // 4 W, 0.5 W, 4.5 W
+  // A 6 V battery with 1 Ω inside and a 16 V charger with 2 Ω inside, sharing a 4 Ω load.
+  const EXL = { eb: 6, rb: 1, rd: 4, rc: 2, ec: 16 };
+  function solve2(v) {
+    const a = v.rb + v.rd, b = v.rd, c = v.eb, d = v.rd, e = v.rc + v.rd, f = v.ec, det = a * e - b * d, top = a * f - d * c;
+    const I2 = top / det, I1 = (c - b * I2) / a, Id = I1 + I2;
+    return { a, b, c, d, e, f, det, top, I1, I2, Id, V: Id * v.rd };
+  }
+  const LX = solve2(EXL);                                                   // I1 = −2 A, I2 = 4 A, load 2 A at 8 V
+  // 10 V across 1 kΩ, measured by an ammeter with 20 Ω inside.
+  const EXM = { vs: 10, r: 1000, ra: 20 };
+  const MX = { i0: EXM.vs / EXM.r, i1: EXM.vs / (EXM.r + EXM.ra) };         // 10 mA by the sums, 9.80 mA read
+  // Spot the slip: a 24 V battery with 2 Ω inside and a 54 V charger with 3 Ω inside share a 6 Ω pump motor.
+  const EXS = { eb: 24, rb: 2, rd: 6, rc: 3, ec: 54 };
+  const SX = solve2(EXS);                                                   // 8I₁ + 6I₂ = 24 and 6I₁ + 9I₂ = 54: I₂ = 8 A, I₁ = −3 A, the pump 5 A
+  const SLIP = 4;
+  // The five lines of working. Slipped, line 4 drops I₁'s minus, as if a negative loop current were a
+  // mistake; line 5 then adds the lines above it as they are written.
+  function spot(slip) {
+    const v = EXS, s = SX, rhs = s.c - s.b * s.I2, i1 = slip ? Math.abs(rhs / s.a) : rhs / s.a;
+    return { i1, id: i1 + s.I2, lines: [
+      num(v.eb) + ' = ' + num(v.rb) + 'I₁ + ' + num(v.rd) + '(I₁ + I₂), so ' + s.a + 'I₁ + ' + s.b + 'I₂ = ' + s.c,
+      num(v.ec) + ' = ' + num(v.rc) + 'I₂ + ' + num(v.rd) + '(I₁ + I₂), so ' + s.d + 'I₁ + ' + s.e + 'I₂ = ' + s.f,
+      s.det + 'I₂ = ' + s.a + ' × ' + s.f + ' − ' + s.d + ' × ' + s.c + ' = ' + s.top + ', so I₂ = ' + num(s.I2) + ' A',
+      s.a + 'I₁ = ' + s.c + ' − ' + s.b + ' × ' + num(s.I2) + ' = ' + num(rhs) + ', so I₁ = ' + num(i1) + ' A',
+      'Pump: I₁ + I₂ = ' + num(i1) + ' + ' + num(s.I2) + ' = ' + num(i1 + s.I2) + ' A',
+    ] };
+  }
+  const SPOT = spot(true), SPOT_OK = spot(false);
+  const SPOT_FIX = 'Right line ' + SLIP + ': I₁ = ' + num(SPOT_OK.i1) + ' A, so the pump carries ' + num(SPOT_OK.id) + ' A';
+
+  const EQ1 = '48I₁ + 47I₂ = 12', EQ2 = '47I₁ + 52I₂ = 50';
+  // Each loop as Kirchhoff's voltage law first writes it, before the bracket is opened.
+  const KV1 = '12 = 1 × I₁ + 47 × (I₁ + I₂)', KV2 = '50 = 5 × I₂ + 47 × (I₁ + I₂)';
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // The demonstrations' words, built from the examples' own numbers.
+  const kO = (r) => kf(r) + ' kΩ';
+  const NX_PROD = kf(EXN.r2 * EXN.r3 / 1000), NX_SUM = kf(EXN.r2 + EXN.r3), NX_I = nt(mA(NX.it)) + ' mA';
+  const COL_A = `How do you turn a whole network into one resistor? Just a step at a time. Resistors in *series* sit one after another, and they simply add. Here ${kO(EXN.r1)} leads into the pair of ${kO(EXN.r2)} and ${kO(EXN.r3)}, then ${kO(EXN.r4)}. So R = ${kf(EXN.r1)} + pair + ${kf(EXN.r4)}. First, merge the pair, product over sum: ${kf(EXN.r2)} × ${kf(EXN.r3)} ÷ (${kf(EXN.r2)} + ${kf(EXN.r3)}) = ${kO(NX.rp)}. Last, add the chain: R = ${kf(EXN.r1)} + ${kf(NX.rp)} + ${kf(EXN.r4)} = ${kO(NX.rt)}.`;
+  const BX_VT = nt(EXB.eb - BX.i * EXB.rb), BX_DROP = nt(BX.i * EXB.rb), BX_R = num(EXB.rb + EXB.rd);
+  const BAT_A = `What does a battery read with nothing switched on? Its full *EMF*, the voltage it makes inside. But every battery has a little resistance inside too, its *internal resistance*. Here a ${num(EXB.eb)} V battery has ${num(EXB.rb)} Ω inside. With the lamp off, no current flows, so the terminals read the full ${num(EXB.eb)} V.`;
+  const L0 = loops(0);
+  const MAIN_A = `When does the charger start charging the battery? When the shared voltage passes the battery's ${num(EB)} V. The battery's ${num(RB)} Ω has ${num(EB)} V minus the shared voltage across it. So cover I in the VIR triangle: I₁ = (${num(EB)} − shared voltage) ÷ ${num(RB)} Ω.`;
+  const MAIN_B = `First, with the charger at 0 V the shared voltage is ${fV(L0.V)} V: I₁ = (${num(EB)} − ${fV(L0.V)}) ÷ ${num(RB)} = ${num(L0.I1, 2)} A. Next, at ${num(E0, 1)} V it is ${num(EB)} V: I₁ = (${num(EB)} − ${num(EB)}) ÷ ${num(RB)} = 0 A. Last, at ${num(EC)} V it is ${num(L50.V, 2)} V: I₁ = (${num(EB)} − ${num(L50.V, 2)}) ÷ ${num(RB)} = ${num(L50.I1, 2)} A.`;
+  const LXr = num(LX.c - LX.b * LX.I2);
+  // The example's equations scaled so both start 20I₁: 4 × the first and 5 × the second.
+  const LXS1 = `${LX.d * LX.a}I₁ + ${LX.d * LX.b}I₂ = ${LX.d * LX.c}`, LXS2 = `${LX.a * LX.d}I₁ + ${LX.a * LX.e}I₂ = ${LX.a * LX.f}`;
+  // The question's back-substitution, from the rounded I₂ it shows: 47 × 6.397 = 300.66.
+  const Q_I2 = +L50.I2.toFixed(3), Q_47 = +(RD * Q_I2).toFixed(2), Q_R = +(EB - Q_47).toFixed(2);
+  const STEPS = [
+    { show: true, pic: 'pair', name: 'Two in parallel', vb: 206, dur: 3.0,
+      text: `What one resistor does the same job as two side by side? Two resistors in *parallel* join the same two points. Current has two paths, so together they pass more than either alone. The shortcut to remember: *product over sum*. Multiply them, add them, then divide. Take ${kO(EXN.r2)} and ${kO(EXN.r3)}. First, multiply: ${kf(EXN.r2)} × ${kf(EXN.r3)} = ${NX_PROD}. Next, add: ${kf(EXN.r2)} + ${kf(EXN.r3)} = ${NX_SUM}. Last, divide: ${NX_PROD} ÷ ${NX_SUM} = ${kO(NX.rp)}. That is less than the smaller one.` },
+    { show: true, pic: 'net', name: 'Collapse the network', vb: 200, dur: 3.0,
+      text: COL_A + ' Press Collapse to watch each step.',
+      read: COL_A + ` The picture shows the network collapsed into one ${kO(NX.rt)} resistor.`,
+      still: () => { NET = 2; netFrom = 2; phase = 'free'; T = Infinity; } },
+    { show: true, pic: 'net', cur: true, name: 'Current from the total', vb: 290, dur: 3.6,
+      text: `Now the network is one resistor, so Ohm's law gives the supply current. Cover I in the VIR triangle: V sits over R, so I = V ÷ R. First, put in the numbers: I = ${num(EXN.vs)} V ÷ ${kO(NX.rt)}. Next, divide: ${num(EXN.vs)} ÷ ${kf(NX.rt)} = ${NX_I}, because volts over kilohms give milliamps. Last, write it in amps if you need to. A is one rung up the prefix ladder from mA, so divide by 1000: ${nt(mA(NX.it))} ÷ 1000 = ${num(NX.it)} A.` },
+    { kind: 'typed', pic: 'net', name: 'The supply current', vb: 200, rdur: 2.2,
+      ans: 'sup', alabel: 'Supply current', unit: 'mA', answer: A_IT, accept: [A_IT4], decimals: 2, want: '2.77 mA', mark: '2.77 mA',
+      slips: [{ value: +mA(VS / series(R1, R2, R3, R4)).toFixed(2), hint: 'That adds R₂ and R₃ in series. In parallel they make 1,137 Ω, less than either.' },
+        { value: +mA(VS / series(R1, R4)).toFixed(2), hint: 'That leaves the pair out. Its 1,137 Ω is in the chain too.' },
+        { value: +IT.toFixed(5), hint: 'That is the answer in amps. mA is one rung down the prefix ladder, so multiply by 1,000.' }],
+      task: 'The 12 V supply drives this whole network. What current does it send, in mA?',
+      hint: 'First collapse the network: product over sum for the pair, then add the chain. Then cover I in the VIR triangle: I = 12 V ÷ R.',
+      why: 'First, merge the pair, product over sum: 4.7 × 1.5 ÷ (4.7 + 1.5) = 7.05 ÷ 6.2 = 1.137 kΩ. Next, add the chain: 2.2 + 1.137 + 1 = 4.337 kΩ. Last, cover I in the VIR triangle: I = V ÷ R = 12 V ÷ 4.337 kΩ = 2.77 mA, since volts over kilohms give milliamps. The rounded 4.34 kΩ gives 2.76 mA, which is also accepted.' },
+    { show: true, pic: 'split', ex: 'v', name: 'Share out the voltage', vb: 270, dur: 3.0,
+      text: `Where does the ${num(EXN.vs)} V go? Each part of the chain takes a share. Cover V in the triangle: I and R sit side by side, so V = I × R. The same ${NX_I} flows through each part. First, R₁: ${NX_I} × ${kO(EXN.r1)} = ${nt(NX.v1)} V. Next, the pair: ${NX_I} × ${kO(NX.rp)} = ${nt(NX.vp)} V. Last, R₄: ${NX_I} × ${kO(EXN.r4)} = ${nt(NX.v4)} V. The shares add back: ${nt(NX.v1)} + ${nt(NX.vp)} + ${nt(NX.v4)} = ${num(EXN.vs)} V, just like volt drops round a circuit.` },
+    { show: true, pic: 'split', name: 'Splitting the current', vb: 270, dur: 3.0,
+      text: `Now look inside the pair. R₂ and R₃ join the same two points, so both get the pair's ${nt(NX.vp)} V. Cover I in the triangle: I = V ÷ R. First, R₂: ${nt(NX.vp)} V ÷ ${kO(EXN.r2)} = ${nt(mA(NX.i2))} mA. Next, R₃: ${nt(NX.vp)} V ÷ ${kO(EXN.r3)} = ${nt(mA(NX.i3))} mA. The smaller resistor takes more. Last, check the join: ${nt(mA(NX.i2))} + ${nt(mA(NX.i3))} = ${NX_I}. That is *Kirchhoff's current law*: what flows into a junction flows out.` },
+    { kind: 'typed', pic: 'split', name: 'R₃\'s current', vb: 270, rdur: 1.2,
+      ans: 'r3', alabel: 'Current in R₃', unit: 'mA', answer: A_IR3, decimals: 2, want: '2.10 mA', mark: '2.10 mA',
+      slips: [{ value: mA(VS / R3), hint: 'That puts the full 12 V across R₃. It only gets the pair\'s 3.15 V.' },
+        { value: A_IT, hint: 'That is the whole supply current. It splits between R₂ and R₃.' },
+        { value: +mA(IR2).toFixed(2), hint: 'That is R₂\'s current. R₃ is the smaller resistor, so it takes more.' }],
+      task: 'What current flows through R₃, in mA?',
+      hint: 'First cover V in the VIR triangle for the pair\'s own voltage, not the supply\'s: V = I × R. Then cover I for R₃: I = V ÷ R.',
+      why: 'First, cover V in the VIR triangle: the pair takes V = I × R = 2.77 mA × 1.137 kΩ = 3.15 V. Next, R₃ gets that same 3.15 V, as both branches do. Last, cover I: I = V ÷ R = 3.15 V ÷ 1.5 kΩ = 2.10 mA. R₂ takes the other 0.67 mA, and together they make 0.67 + 2.10 = 2.77 mA.' },
+    { show: true, pic: 'batt', vals: EXB, sw: true, name: 'A battery\'s inside', vb: 236, dur: 3.0,
+      text: BAT_A + ` Turn the lamp on. Current now flows through the ${num(EXB.rb)} Ω too, and the terminals read only ${BX_VT} V.`,
+      read: BAT_A + ` With the lamp on, current flows through the ${num(EXB.rb)} Ω too, and the terminals read only ${BX_VT} V.`,
+      still: { drill: true } },
+    { show: true, pic: 'batt', vals: EXB, ex: 'drop', name: 'Volts lost inside', vb: 236, dur: 3.0,
+      text: `Where did the missing ${BX_DROP} V go? The battery's own ${num(EXB.rb)} Ω dropped it, just like volt drop in a long cable. First, add the resistances: ${num(EXB.rb)} + ${num(EXB.rd)} = ${BX_R} Ω. Next, cover I in the triangle: I = V ÷ R = ${num(EXB.eb)} V ÷ ${BX_R} Ω = ${nt(BX.i)} A. Last, take off the drop inside, V = I × R: ${num(EXB.eb)} − ${nt(BX.i)} × ${num(EXB.rb)} = ${num(EXB.eb)} − ${BX_DROP} = ${BX_VT} V. So the lamp sees ${BX_VT} V, not ${num(EXB.eb)} V.` },
+    { show: true, pic: 'batt', vals: EXB, ex: 'pow', name: 'Power in a resistance', vb: 236, dur: 3.0,
+      text: `How much power does the lamp take? Power in a resistance is P = I² × R: the current squared, times the resistance. It is the same I²R that heats a cable. First, square the current: ${nt(BX.i)}² = ${nt(BX.i * BX.i)}. Next, multiply by the lamp's ${num(EXB.rd)} Ω: ${nt(BX.i * BX.i)} × ${num(EXB.rd)} = ${nt(BX.p)} W.` },
+    { kind: 'typed', pic: 'batt', name: 'The drill\'s power', vb: 236, rdur: 0.8,
+      ans: 'pd', alabel: 'Drill power', unit: 'W', answer: A_PDR, decimals: 2, want: '2.94 W', mark: '2.94 W',
+      slips: [{ value: +(EB * EB / RD).toFixed(2), hint: 'That puts the full 12 V across the drill. The 1 Ω inside takes 0.25 V first.' },
+        { value: EB * IDR, hint: 'That is the battery\'s whole output, 12 V × 0.25 A. Some of it heats the 1 Ω inside.' }],
+      task: 'With the drill on, 0.25 A flows through its 47 Ω. What power does the drill take, in W?',
+      hint: 'First square the drill\'s current. Then multiply by its 47 Ω.',
+      why: 'First, square the current: 0.25² = 0.0625. Next, multiply by the drill\'s 47 Ω: 0.0625 × 47 = 2.94 W. Last, check the battery: it makes 12 V × 0.25 A = 3 W, and its own 1 Ω heats with the rest, 3 − 2.94 = 0.06 W.' },
+    { show: true, pic: 'loops', name: 'Two loops', vb: 286, dur: 3.0,
+      text: `Now a ${num(EC)} V charger with ${num(RC)} Ω inside joins the drill. Battery, drill and charger stand side by side between two rails. With two sources, give each loop its own *loop current*. I₁ runs round the battery and the drill. I₂ runs round the charger and the drill. Both run down through the drill, so it carries I₁ + I₂.` },
+    { show: true, pic: 'loops', ex: 'kvl', name: 'Round a loop', vb: 286, dur: 4.0,
+      text: `How do you turn a loop into an equation? Use *Kirchhoff's voltage law*: round any loop, the rises equal the drops. Each drop is V = I × R, from the triangle. Walk round loop 1, as the tracer does. First, the battery rises ${num(EB)} V. Next, its ${num(RB)} Ω drops ${num(RB)} × I₁. Last, the drill drops ${num(RD)} × (I₁ + I₂). So ${KV1}. Loop 2 gives ${KV2} the same way.` },
+    { show: true, pic: 'loops', ex: 'collect', name: 'Collect the terms', vb: 286, dur: 3.4,
+      text: `How do you tidy a loop equation? Open the bracket, then collect like terms. Take loop 1: ${KV1}. First, open the bracket: ${num(RD)} × (I₁ + I₂) = ${num(RD)}I₁ + ${num(RD)}I₂. So ${num(EB)} = I₁ + ${num(RD)}I₁ + ${num(RD)}I₂. Next, collect the I₁ terms, just as x + ${num(RD)}x = ${num(RB + RD)}x: ${num(EB)} = ${num(RB + RD)}I₁ + ${num(RD)}I₂. Loop 2 opens the same way: ${num(EC)} = ${num(RC)}I₂ + ${num(RD)}I₁ + ${num(RD)}I₂. Collect the I₂ terms, ${num(RC)}I₂ + ${num(RD)}I₂ = ${num(RC + RD)}I₂: ${num(EC)} = ${num(RD)}I₁ + ${num(RC + RD)}I₂.` },
+    { show: true, pic: 'ex', ex: 'solve', name: 'Solve two equations', vb: 286, dur: 3.6,
+      text: `How do you solve two loop equations? Make one unknown cancel. It is the same move as with two readings on a straight line: take one from the other. Take ${LX.a}I₁ + ${LX.b}I₂ = ${LX.c} and ${LX.d}I₁ + ${LX.e}I₂ = ${LX.f}. First, scale so both start ${LX.a * LX.d}I₁. ${LX.d} × the first: ${LXS1}. ${LX.a} × the second: ${LXS2}. Next, take one from the other: ${LX.a * LX.e}I₂ − ${LX.d * LX.b}I₂ = ${LX.a * LX.f} − ${LX.d * LX.c}, so ${LX.det}I₂ = ${LX.top}. Last, divide: I₂ = ${LX.top} ÷ ${LX.det} = ${num(LX.I2)} A.` },
+    { show: true, pic: 'ex', ex: 'back', name: 'Put I₂ back', vb: 286, dur: 4.0,
+      text: `Now put I₂ = ${num(LX.I2)} A back into the first equation. First, write it in: ${LX.a}I₁ + ${LX.b} × ${num(LX.I2)} = ${LX.c}, so ${LX.a}I₁ + ${LX.b * LX.I2} = ${LX.c}. Next, take ${LX.b * LX.I2} from both sides: ${LX.a}I₁ = ${LX.c} − ${LX.b * LX.I2} = ${LXr}. Last, divide: I₁ = ${LXr} ÷ ${LX.a} = ${num(LX.I1)} A. The minus is not a mistake. It means I₁ runs against its arrow, so the arrow turns round.` },
+    { kind: 'typed', pic: 'loops', name: 'Solve for I₁', vb: 286, rdur: 2.4,
+      ans: 'i1', alabel: 'I₁', unit: 'A', answer: A_I1, decimals: 2, want: '−6.01 A', mark: '−6.01 A',
+      slips: [{ value: -A_I1, hint: 'Keep the minus. It says I₁ flows the other way round its loop.' },
+        { value: +L50.I2.toFixed(2), hint: 'That is I₂. Put it back into loop 1 to find I₁.' }],
+      task: 'Solve the two loop equations together. What is I₁, in A, to two decimal places?',
+      hint: 'First scale so both start 2256I₁: 47 × loop 1 and 48 × loop 2. Take one from the other, so I₁ cancels. Then put I₂ back in loop 1.',
+      why: 'First, scale so both start 2256I₁. 47 × loop 1: 2256I₁ + 2209I₂ = 564. 48 × loop 2: 2256I₁ + 2496I₂ = 2400. Next, take one from the other: 2496I₂ − 2209I₂ = 2400 − 564, so 287I₂ = 1,836 and I₂ = 1,836 ÷ 287 = 6.397 A. Last, put I₂ back in loop 1: 48I₁ = 12 − 47 × 6.397 = 12 − 300.66 = −288.66, so I₁ = −288.66 ÷ 48 = −6.01 A. The minus says I₁ really flows the other way round its loop, into the battery.' },
+    { show: true, pic: 'main', name: 'Turn up the charger', vb: 352, dur: 3.0,
+      text: MAIN_A + ' Drag the charger\'s EMF up from 0 V. ' + MAIN_B + ` ${num(EB)} minus a bigger number is negative, so the current turns round: the charger now charges the battery.`,
+      read: MAIN_A + ' ' + MAIN_B + ` ${num(EB)} minus a bigger number is negative, so the current turns round. At ${num(EC)} V the charger pushes ${num(-L50.I1, 2)} A into the battery.`,
+      still: { emf: 50 } },
+    { show: true, pic: 'ex', ex: 'sum', name: 'A shared branch', vb: 286, dur: 3.0,
+      text: `Which current flows in a branch both loops share? Both loop currents, added. Keep each sign, so a minus takes away. In the ${num(EXL.eb)} V example, I₁ = ${num(LX.I1)} A and I₂ = ${num(LX.I2)} A. First, write the sum: I₁ + I₂ = ${num(LX.I1)} + ${num(LX.I2)}. Next, add, keeping the minus: ${num(LX.I1)} + ${num(LX.I2)} = ${num(LX.Id)} A through the load. Last, cover V in the triangle for its voltage: V = I × R = ${num(LX.Id)} A × ${num(EXL.rd)} Ω = ${nt(LX.V)} V. Keep three places when they nearly cancel.` },
+    { kind: 'typed', pic: 'main', fixed: 50, name: 'The drill at 50 V', vb: 352, rdur: 0.8,
+      ans: 'id', alabel: 'Drill current', unit: 'A', answer: A_ID, decimals: 3, want: '0.383 A', mark: '0.383 A',
+      slips: [{ value: +(+L50.I1.toFixed(2) + +L50.I2.toFixed(2)).toFixed(2), hint: 'That rounds I₁ and I₂ to two places first. When two currents nearly cancel, keep three.' },
+        { value: +(Math.abs(L50.I1) + L50.I2).toFixed(1), hint: 'That lost the minus. Adding −6.014 takes 6.014 away.' },
+        { value: +L50.I2.toFixed(1), hint: 'That is I₂ alone. The drill carries I₁ + I₂.' },
+        { value: IDR, hint: 'That is the drill on the battery alone. The charger changes it.' }],
+      task: 'At 50 V, I₁ = −6.014 A and I₂ = 6.397 A. What current does the drill carry, in A, to three decimal places?',
+      hint: 'First write the drill\'s current as I₁ + I₂, and keep I₁\'s minus.',
+      why: 'First, both loop currents run down through the drill, so it carries I₁ + I₂. Next, put them in with their signs: −6.014 + 6.397. Last, add: −6.014 + 6.397 = 0.383 A. The two nearly cancel, so keep three places. Rounded to two places first, the same sum gives 0.39 A.' },
+    { show: true, pic: 'diode', ex: 'fwd', name: 'Two diodes', vb: 290, dur: 3.6,
+      text: 'A *diode* is a one-way valve for current. Push current forward, and almost nothing flows at first. Then, at its *knee*, the current climbs steeply for a small rise in voltage. A silicon diode\'s knee sits near 0.6 to 0.7 V. A germanium diode\'s knee sits lower, near 0.2 to 0.3 V. The dots ride each curve as the voltage rises.' },
+    { show: true, pic: 'diode', ex: 'rev', name: 'A tiny leak backwards', vb: 290, dur: 4.0,
+      text: 'What happens if you turn a diode round? It blocks. Only a tiny *leakage* current creeps through, a little more in germanium. That leak is far too small to see at the forward scale. So the reverse side, left of zero, is drawn stretched. The sweep runs from −1 V to 1 V, so you see both sides.' },
+    { show: true, pic: 'diode', ex: 'read', name: 'Reading a diode curve', vb: 290, dur: 3.2,
+      text: 'To name a diode from its curve, read where it leaves the axis. First, find that point. Diode P stays flat until about 0.7 V, then climbs. Diode Q turns up at about 0.3 V. Next, match each to a knee. 0.7 V is silicon\'s, so P is silicon. 0.3 V is germanium\'s, so Q is germanium. Last, check the leak. Q leaks more in reverse, just as germanium does.' },
+    { kind: 'pick', pic: 'diode', name: 'Which is silicon?', vb: 290, rdur: 0.8,
+      task: 'Read where each drawn curve turns up, and which one leaks more in reverse. Which diode is silicon?',
+      opts: ['Diode A', 'Diode B'], want: 'Diode B',
+      hint: 'First find where each curve leaves the axis. Then compare that with the two knees.',
+      hints: { 'Diode A': 'Diode A turns up near 0.25 V and leaks more. That marks germanium. Silicon waits until about 0.6 to 0.7 V.' },
+      why: 'First, diode A turns up near 0.25 V and leaks more in reverse, like germanium. Next, diode B turns up near 0.65 V. Last, silicon passes almost no current until about 0.6 to 0.7 V, so diode B is silicon.' },
+    { show: true, pic: 'ex', ex: 'pow', name: 'Power with two sources', vb: 286, dur: 3.0,
+      text: `Does a second source change how you find power? No. Use the part's own current and resistance: P = I² × R. The ${num(EXL.eb)} V example's ${num(EXL.rd)} Ω load carries ${num(LX.Id)} A. First, square it: ${num(LX.Id)}² = ${num(LX.Id * LX.Id)}. Next, multiply by ${num(EXL.rd)} Ω: ${num(LX.Id * LX.Id)} × ${num(EXL.rd)} = ${nt(LX.Id * LX.Id * EXL.rd)} W. Last, check with its own ${nt(LX.V)} V: ${nt(LX.V)} V × ${num(LX.Id)} A = ${nt(LX.V * LX.Id)} W. Never use the charger's ${num(EXL.ec)} V: it gives too much.` },
+    { kind: 'typed', pic: 'main', fixed: 50, name: 'The drill\'s power at 50 V', vb: 352, rdur: 0.8,
+      ans: 'p50', alabel: 'Drill power', unit: 'W', answer: A_P50R, accept: [A_P50], decimals: 2, want: '6.89 W', mark: '6.89 W',
+      slips: [{ value: Math.round(EC * A_ID * 10) / 10, hint: 'That uses the charger\'s 50 V. The drill only sees the shared voltage.' },
+        { value: Math.round(EB * A_ID * 10) / 10, hint: 'That uses the battery\'s 12 V. The drill sees the shared voltage, 18.0 V.' },
+        { value: A_PDR, hint: 'That is the drill on the battery alone. With the charger on, it carries 0.383 A.' }],
+      task: 'With the charger at 50 V, the drill carries 0.383 A. What power does it take, in W, to two decimal places?',
+      hint: 'First square the drill\'s 0.383 A. Then multiply by its 47 Ω.',
+      why: 'First, square the current: 0.383² = 0.1467. Next, multiply by the drill\'s 47 Ω: 0.1467 × 47 = 6.89 W. Last, check with the shared voltage: 18.0 V × 0.383 A = 6.89 W, the same. From the unrounded current it is 6.90 W, which is also accepted.' },
+    { show: true, pic: 'amm', name: 'A meter\'s own resistance', vb: 236, dur: 3.0,
+      text: `Does a meter change what it measures? A little. An ammeter goes in series, so its own resistance adds to the path. Take ${num(EXM.vs)} V across ${kO(EXM.r)}. First, by the sums, cover I in the triangle: I = V ÷ R = ${num(EXM.vs)} V ÷ ${kO(EXM.r)} = ${num(mA(MX.i0))} mA. Next, add the meter's ${num(EXM.ra)} Ω: ${grp(EXM.r)} + ${num(EXM.ra)} = ${grp(EXM.r + EXM.ra)} Ω. Last, divide again: ${num(EXM.vs)} V ÷ ${grp(EXM.r + EXM.ra)} Ω = ${num(mA(MX.i1), 2)} mA. A bigger R under the V gives a smaller I, so the meter reads a little low.` },
+    { kind: 'pick', pic: 'meter', name: 'A meter in the branch', vb: 200, rdur: 0.8,
+      task: 'Resistor tolerance and the supply\'s real setting nudge bench readings off the sums. A meter has a little resistance of its own. An ammeter goes in series with R₃, where the sums give 2.10 mA. What does it read?',
+      opts: ['A little lower than 2.10 mA', 'A little higher than 2.10 mA', 'Exactly 2.10 mA'], want: 'A little lower than 2.10 mA',
+      hint: 'First ask what the meter adds to R₃\'s branch.',
+      hints: { 'A little higher than 2.10 mA': 'The meter adds resistance to R₃\'s branch. More resistance lets less current through.',
+        'Exactly 2.10 mA': 'A real meter has some resistance. It changes the circuit it measures.' },
+      why: 'First, the meter adds its own resistance to R₃\'s branch. Next, cover I in the VIR triangle: I = V ÷ R, so a bigger R under the same V gives a smaller I. Last, read the meter: a little under 2.10 mA.' },
+    { kind: 'pick', id: 'spot', pic: 'spot', name: 'Spot the slip', vb: (sv) => (sv ? 462 : 434), rdur: 0.8,
+      task: 'Which line holds the slip?', read: 'Which line holds the slip?',
+      opts: SPOT.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SLIP,
+      hint: 'Check each line against its rule, and watch every sign.',
+      hints: {
+        'Line 1': `Line 1 is right. Round loop 1, the battery's ${num(EXS.eb)} V rise equals ${num(EXS.rb)} × I₁ in its own ${num(EXS.rb)} Ω plus ${num(EXS.rd)} × (I₁ + I₂) in the pump. That collects to ${SX.a}I₁ + ${SX.b}I₂ = ${SX.c}.`,
+        'Line 2': `Line 2 is right. Round loop 2, the charger's ${num(EXS.ec)} V rise equals ${num(EXS.rc)} × I₂ in its own ${num(EXS.rc)} Ω plus ${num(EXS.rd)} × (I₁ + I₂) in the pump. That collects to ${SX.d}I₁ + ${SX.e}I₂ = ${SX.f}.`,
+        'Line 3': `Line 3 is right. Take ${SX.d} × line 1 from ${SX.a} × line 2, and I₁ cancels. That leaves ${SX.a * SX.e} − ${SX.d * SX.b} = ${SX.det} lots of I₂, and ${SX.a * SX.f} − ${SX.d * SX.c} = ${SX.top}. So I₂ = ${num(SX.I2)} A.`,
+        'Line 5': `Line 5 is right as a rule. The pump carries I₁ + I₂, and ${num(SPOT.i1)} + ${num(SX.I2)} is ${num(SPOT.id)}. The slip is in one of the currents it adds.`,
+      },
+      why: `First, line ${SLIP} works out ${SX.c} − ${SX.b * SX.I2} = ${num(SX.c - SX.b * SX.I2)}. Next, divide by ${SX.a}: ${num(SX.c - SX.b * SX.I2)} ÷ ${SX.a} = ${num(SX.I1)}, so I₁ = ${num(SX.I1)} A. Line ${SLIP} dropped that minus. A negative loop current is not a mistake. It flows the other way, into the battery, so the charger is charging it at ${num(-SX.I1)} A. Last, the pump carries ${num(SX.I1)} + ${num(SX.I2)} = ${num(SPOT_OK.id)} A, not ${num(SPOT.id)} A.` },
+  ];
+  const FINISH = 'Collapse what is series or parallel: series adds, and a parallel pair is product over sum. Where sources sit in more than one branch, write one loop equation per loop and solve them together. A negative loop current is not a mistake. It flows the other way.';
+  const PICK = 'Tap one of the answers.';
+  const REPLAY = ['pair', 'split', 'loops', 'ex', 'diode', 'amm'];      // demonstrations that can play again
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity;
+  let NET = 0, netFrom = 0, emfOver = null;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const emfCtl = K.control({ id: 'emf', label: 'Charger\'s EMF', min: 0, max: 50, step: 1, value: 0, unit: 'V', snap: [50], into: '#c-emf' });
+  const drillCtl = K.toggle({ id: 'drill', label: 'Lamp switch', value: false, into: '#c-drill' });
+  let lastDrill = !!drillCtl.get();
+  K.model((p) => { const o = loops(p.emf); return { I1: o.I1, I2: o.I2, Id: o.Id, V: o.V }; });
+  K.readout({ id: 'I1', label: 'Loop current I₁', unit: 'A', decimals: 2, into: '#outs' });
+  K.readout({ id: 'I2', label: 'Loop current I₂', unit: 'A', decimals: 2, into: '#outs' });
+  // At 50 V, the slider's snap point, the shared voltage shows ? : it would give away the drill's current, asked next.
+  K.readout({ id: 'V', label: 'Shared voltage', fmt: (v) => (near(v, L50.V, 1e-9) ? '?' : fV(v)) + NB + 'V', into: '#outs' });
+
+  const colBtn = K.button({ label: 'Collapse', into: '#c-col', press: () => {
+    const d = STEPS[at()];
+    if (finished || d.pic !== 'net' || !d.show || d.cur) return;
+    netFrom = netNow(); NET = NET >= 2 ? 0 : NET + 1; phase = 'col'; play(1.4);
+  } });
+  const pickBtns = [0, 1, 2, 3, 4].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right') startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished || REPLAY.indexOf(d.pic) < 0) return;
+    phase = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1; NET = 0; netFrom = 0;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration, each collapse or switch, and the motion after an
+  // answer; with reduced motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const bx = el(id);
+    bx.classList.remove('enter');
+    void bx.getBoundingClientRect();
+    bx.classList.add('enter');
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, dd) { dd = dd == null ? 0.5 : dd; reg(t0, t0 + dd); return K.arrive(T, t0, dd); }
+  // Eased travel from a to b seconds.
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function part(a, rise, draw) {
+    if (a <= 0.001) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  // An arrow: a shaft and a filled head with its tip at (x2, y2).
+  function arrow(x1, y1, x2, y2, cls, hcls, hw) {
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 2) return;
+    hw = hw || 5.5;
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hl = Math.min(hw * 1.8, L * 0.7), bx = x2 - ux * hl, by = y2 - uy * hl;
+    ln(x1, y1, x2 - ux * hl * 0.6, y2 - uy * hl * 0.6, cls || 'sh');
+    pth('M' + r1(x2) + ' ' + r1(y2) + ' L' + r1(bx - uy * hw) + ' ' + r1(by + ux * hw) + ' L' + r1(bx + uy * hw) + ' ' + r1(by - ux * hw) + ' Z', hcls || 'hd');
+  }
+  // A small arrowhead on a wire, pointing up, down, left or right.
+  function chev(x, y, dir) {
+    const a = 5, b = 4.5;
+    const P = { u: [[x, y - a], [x - b, y + a], [x + b, y + a]], d: [[x, y + a], [x - b, y - a], [x + b, y - a]],
+      l: [[x - a, y], [x + a, y - b], [x + a, y + b]], r: [[x + a, y], [x - a, y - b], [x - a, y + b]] }[dir];
+    add(K.svg('polygon', { class: 'ch', points: P.map((q) => q.map(r1).join(',')).join(' ') }));
+  }
+  // A loop arrow round (cx, cy): an arc of up to three quarters of a turn, centred on the top,
+  // clockwise when dir > 0, anticlockwise when dir < 0; frac sets its length.
+  function loopArc(cx, cy, r, frac, dir) {
+    if (frac < 0.02 || !dir) return;
+    const span = frac * 1.5 * Math.PI, c0 = -Math.PI / 2, a1 = c0 - dir * span / 2, a2 = c0 + dir * span / 2;
+    const P = (a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const back = dir * Math.min(0.35, span * 0.4), p1 = P(a1), p2 = P(a2 - back);
+    pth('M' + r1(p1[0]) + ' ' + r1(p1[1]) + ' A' + r + ' ' + r + ' 0 ' + (span - Math.abs(back) > Math.PI ? 1 : 0) + ' ' + (dir > 0 ? 1 : 0) + ' ' + r1(p2[0]) + ' ' + r1(p2[1]), 'loop');
+    const tip = P(a2), ux = -Math.sin(a2) * dir, uy = Math.cos(a2) * dir, bx = tip[0] - ux * 10, by = tip[1] - uy * 10;
+    pth('M' + r1(tip[0] + ux * 2) + ' ' + r1(tip[1] + uy * 2) + ' L' + r1(bx - uy * 6) + ' ' + r1(by + ux * 6) + ' L' + r1(bx + uy * 6) + ' ' + r1(by - ux * 6) + ' Z', 'looph');
+  }
+  function resBox(cx, cy, w, lab, la) {
+    box(cx - w / 2, cy - 11, w, 22, 'res', 2);
+    if (la > 0.001) part(la, 0, () => tx(cx, cy + 4.5, lab, 'tb k-nohalo'));
+  }
+
+  // The VIR triangle (lesson 1): V at the top, I and R side by side at the bottom; the covered letter
+  // is a filled box, so what is left reads as the formula.
+  function triangle(cx, top, w, h, cover) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rt) + ' ' + r1(bot) + ' L' + r1(L) + ' ' + r1(bot) + ' Z', 'tri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    ln(cx, mid, cx, bot, 'tri');
+    const spot = { V: [cx, mid - h * 0.08], I: [cx - w * 0.16, bot - h * 0.14], R: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const p = spot[k];
+      if (k === cover) box(p[0] - 11, p[1] - 15, 22, 20, 'cover', 4);
+      else tx(p[0], p[1], k, 'tb');
+    });
+  }
+
+  // ---------- screens 1 to 4 and 14: the network ----------
+  // R1 on the top wire, R2 over R3 between two junctions, then R4; the 12 V supply on the left.
+  // s1 merges the pair (its branches fold onto the top wire), s2 adds the chain into one box.
+  function network(o) {
+    const s1 = o.s1 || 0, s2 = o.s2 || 0, A = o.A || (() => 1), v = o.v || QN, n = netOf(v);
+    const rpLab = v.k ? kf(n.rp) + ' kΩ' : grp(Math.round(n.rp)) + ' Ω', rtLab = num(+(n.rt / 1000).toFixed(2)) + ' kΩ';
+    const uy = K.lerp(34, 70, s1), ly = K.lerp(106, 70, s1);
+    const fo1 = 1 - K.clamp((s1 - 0.25) / 0.4, 0, 1), fi1 = K.clamp((s1 - 0.65) / 0.35, 0, 1);
+    const fo2 = 1 - K.clamp((s2 - 0.25) / 0.4, 0, 1), fi2 = K.clamp((s2 - 0.65) / 0.35, 0, 1);
+    const cx1 = K.lerp(78, 178, s2), cx4 = K.lerp(278, 178, s2);
+    pth('M28 126V70H122M234 70H322V186H28V136', 'w');
+    ln(15, 126, 41, 126, 'pl'); ln(21, 136, 35, 136, 'ps');
+    tx(8, 131, '+', 'pm'); tx(46, 137, num(v.vs) + ' V', 't', 'start');
+    part(A(1), 0, () => resBox(cx1, 70, 56, kf(v.r1) + ' kΩ', fo2));
+    part(A(3), 0, () => resBox(cx4, 70, 56, kf(v.r4) + ' kΩ', fo2));
+    part(A(2), 0, () => {
+      pth('M122 70V' + r1(uy) + 'H234V70', 'w'); pth('M122 70V' + r1(ly) + 'H234V70', 'w');
+      if (1 - s1 > 0.001) part(1 - s1, 0, () => { circ(122, 70, 3.5, 'jd'); circ(234, 70, 3.5, 'jd'); });
+      resBox(178, uy, 56, kf(v.r2) + ' kΩ', fo1); resBox(178, ly, 56, kf(v.r3) + ' kΩ', fo1);
+      if (o.meter) { circ(220, ly, 10, 'src'); tx(220, ly + 4.5, 'A', 'tb k-nohalo'); }
+      if (fi1 > 0.001) part(fi1, 0, () => resBox(178, 70, 56, rpLab, fo2));
+    });
+    if (fi2 > 0.001) part(fi2, 0, () => resBox(178, 70, 84, rtLab, 1));
+    part(A(4), 0, () => {
+      if (fo2 > 0.001) part(fo2, 0, () => { tx(cx1, 51, 'R₁', 'tb'); tx(cx4, 51, 'R₄', 'tb'); });
+      if (!o.hide23 && fo1 > 0.001) part(fo1, 0, () => { tx(178, uy - 19, 'R₂', 'tb'); tx(178, ly + 29, 'R₃', 'tb'); });
+      if (fi1 * fo2 > 0.001) part(fi1 * fo2, 0, () => tx(178, 51, 'pair', 'tb'));
+      if (fi2 > 0.001) part(fi2, 0, () => tx(178, 51, 'whole network', 'tb'));
+    });
+    if (o.sup) o.sup.forEach((q) => { if (q[1] > 0.001) part(q[1], 0, () => { chev(28, 100, 'u'); tx(38, 104, q[0], 'nv', 'start'); }); });
+    if (o.br) part(o.br, 0, () => { chev(140, 34, 'r'); chev(140, 106, 'r'); });
+    if (o.out) part(o.out[1], 0, () => { chev(322, 128, 'd'); tx(314, 132, o.out[0], 'nv', 'end'); });
+    if (o.rows) {
+      const ra = (s) => K.clamp((s - 0.5) * 2, 0, 1);
+      const pr = v.k ? kf(v.r2) + ' × ' + kf(v.r3) + ' ÷ ' + kf(v.r2 + v.r3) : grp(v.r2) + ' × ' + grp(v.r3) + ' ÷ ' + grp(v.r2 + v.r3);
+      const chain = kf(v.r1) + ' + ' + kf(n.rp) + ' + ' + kf(v.r4), ex = o.rows === 'ex';
+      if (ex) REC.rows.push({ s: 'R = ' + kf(v.r1) + ' + pair + ' + kf(v.r4) + ' kΩ', a: A(4), out: true });
+      REC.rows.push({ s: '1. Merge the pair, product over sum: ' + pr + ' = ' + rpLab + (ex ? ', so R = ' + chain + ' kΩ' : ''), a: ra(s1), out: true },
+        { s: '2. Add the chain: ' + (ex ? 'R = ' : '') + chain + ' = ' + rtLab, a: ra(s2), out: true });
+    }
+  }
+  function netNow() { return phase === 'col' && T !== Infinity ? K.lerp(netFrom, NET, trav(0, 1.4)) : NET; }
+  function drawNet(d, st, c) {
+    const it = num(mA(IT), 2) + ' mA';
+    if (d.show) {
+      const ix = nt(mA(NX.it)) + ' mA';
+      if (d.cur) {
+        const A = (k) => (phase === 'open' ? arr(0.2 + 0.2 * k) : 1), R = (t) => (phase === 'open' ? arr(t) : 1), ia = R(2.4);
+        network({ v: EXN, s1: 1, s2: 1, A, sup: [[ix, ia]] });
+        part(R(0.9), 0, () => { triangle(70, 206, 88, 62, 'I'); tx(134, 230, 'cover I:', 'mu', 'start'); tx(134, 254, 'I = V ÷ R', 'tb', 'start'); });
+        REC.rows.push({ s: 'Cover I in the VIR triangle: I = V ÷ R', a: R(1.4), out: true },
+          { s: '1. Put in the numbers: I = ' + num(EXN.vs) + ' V ÷ ' + kf(NX.rt) + ' kΩ', a: R(1.9), out: true },
+          { s: '2. Divide: I = ' + num(EXN.vs) + ' ÷ ' + kf(NX.rt) + ' = ' + ix + ', since V ÷ kΩ gives mA', a: ia, out: true, end: true },
+          { s: '3. In amps, one rung up: I = ' + nt(mA(NX.it)) + ' ÷ 1000 = ' + num(NX.it) + ' A', a: R(2.9), out: true });
+        REC.said = 'The 15 V example network collapsed into one 5 kΩ resistor. Below it, the VIR triangle with I covered, leaving V over R: I = V ÷ R. 15 V ÷ 5 kΩ = 3 mA flows from the supply.';
+        return;
+      }
+      const n = netNow(), A = (k) => (phase === 'open' ? arr(0.1 + 0.3 * k) : 1);
+      network({ v: EXN, s1: K.clamp(n, 0, 1), s2: K.clamp(n - 1, 0, 1), A, rows: 'ex' });
+      REC.said = 'An example network: R₁ 1.2 kΩ, then R₂ 6 kΩ in parallel with R₃ 3 kΩ, then R₄ 1.8 kΩ, on a 15 V supply.' +
+        (n >= 2 ? ' Collapsed, the whole network is one 5 kΩ resistor.' : n >= 1 ? ' The pair is collapsed into one 2 kΩ resistor.' : '');
+      return;
+    }
+    const s = c.sv ? (c.run ? 2 * trav(0.1, 1.5) : 2) : 0, lab = c.sv ? (c.run ? arr(1.6, 0.4) : 1) : 0;
+    network({ s1: K.clamp(s, 0, 1), s2: K.clamp(s - 1, 0, 1), rows: c.sv, sup: [['? mA', xf(lab)[0]], [it, xf(lab)[1]]] });
+    if (c.sv) REC.rows.push({ s: '3. Divide: 12 V ÷ ' + num(RT / 1000, 3) + ' kΩ = ' + it, a: lab, end: true }, { s: 'With 4.34 kΩ rounded first: ' + num(A_IT4, 2) + ' mA, also accepted', a: lab });
+    REC.said = 'A 12 V supply drives a network: R₁ 2.2 kΩ, then R₂ 4.7 kΩ in parallel with R₃ 1.5 kΩ, then R₄ 1 kΩ.' +
+      (c.sv ? ' Collapsed to 4.34 kΩ, it takes ' + it + ' from the supply.' : ' The supply current is unknown.');
+  }
+  // The 12 V shared along the chain, as a bar: one share each from V = IR.
+  function splitBar(a, v) {
+    v = v || QN;
+    const n = netOf(v), sc = 284 / v.vs, segs = [[n.v1, 'R₁'], [n.vp, 'pair'], [n.v4, 'R₄']], fv = (x) => (v.k ? nt(x) : num(x, 2));
+    let x = 28;
+    segs.forEach((g, k) => {
+      const w = g[0] * sc, x0 = x;
+      part(a[k], 4, () => { box(x0, 220, w - 2, 22, 'seg', 2); tx(x0 + (w - 2) / 2, 236, fv(g[0]) + ' V', 'tb k-nohalo'); tx(x0 + (w - 2) / 2, 260, g[1], 'mu'); });
+      x += w;
+    });
+    part(a[0], 0, () => tx(28, 210, 'how the ' + num(v.vs) + ' V splits', 'mu', 'start'));
+  }
+  function drawSplit(d, st, c) {
+    const it = num(mA(IT), 2) + ' mA', i2 = 'R₂: ' + num(mA(IR2), 2) + ' mA', i3 = 'R₃: ' + num(mA(IR3), 2) + ' mA';
+    if (d.show) {
+      const A = (t) => (phase === 'open' ? arr(t) : 1), v = EXN, n = NX, m = (x) => nt(mA(x)) + ' mA';
+      if (d.ex === 'v') {
+        network({ v, sup: [[m(n.it), A(0.4)]] });
+        splitBar([A(0.9), A(1.4), A(1.9)], v);
+        REC.rows.push({ s: 'Cover V in the VIR triangle: V = I × R', a: A(0.6), out: true },
+          { s: '1. R₁: V = ' + m(n.it) + ' × ' + kf(v.r1) + ' kΩ = ' + nt(n.v1) + ' V', a: A(0.9), out: true },
+          { s: '2. Pair: V = ' + m(n.it) + ' × ' + kf(n.rp) + ' kΩ = ' + nt(n.vp) + ' V', a: A(1.4), out: true },
+          { s: '3. R₄: V = ' + m(n.it) + ' × ' + kf(v.r4) + ' kΩ = ' + nt(n.v4) + ' V', a: A(1.9), out: true },
+          { s: 'Check: V = ' + nt(n.v1) + ' + ' + nt(n.vp) + ' + ' + nt(n.v4) + ' = ' + num(v.vs) + ' V', a: A(2.5), out: true, end: true });
+        REC.said = 'The 15 V example network, with ' + m(n.it) + ' flowing along the chain. A bar shows its 15 V split into 3.6 V across R₁, 6 V across the pair and 5.4 V across R₄.';
+        return;
+      }
+      network({ v, hide23: true, sup: [[m(n.it), 1]], br: A(0.6), out: [m(n.it), A(2.0)] });
+      splitBar([1, 1, 1], v);
+      part(A(0.8), 0, () => tx(178, 15, 'R₂: ' + m(n.i2), 'nv'));
+      part(A(1.4), 0, () => tx(178, 135, 'R₃: ' + m(n.i3), 'nv'));
+      REC.rows.push({ s: 'Pair: ' + nt(n.vp) + ' V across both branches', a: A(0.5), out: true },
+        { s: 'Cover I in the VIR triangle: I = V ÷ R', a: A(0.6), out: true },
+        { s: '1. R₂: I = ' + nt(n.vp) + ' V ÷ ' + kf(v.r2) + ' kΩ = ' + m(n.i2), a: A(0.8), out: true },
+        { s: '2. R₃: I = ' + nt(n.vp) + ' V ÷ ' + kf(v.r3) + ' kΩ = ' + m(n.i3), a: A(1.4), out: true },
+        { s: '3. Join back: ' + nt(mA(n.i2)) + ' + ' + nt(mA(n.i3)) + ' = ' + m(n.it), a: A(2.0), out: true, end: true });
+      REC.said = 'The 15 V example network. The pair\'s 6 V drives 1 mA through R₂ and 2 mA through R₃, and they join back into 3 mA.';
+      return;
+    }
+    const B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
+    network({ hide23: true, sup: [[it, 1]], br: 1, out: [it, 1] });
+    splitBar([1, 1, 1]);
+    tx(178, 15, i2, 'nv');
+    part(xf(B)[0], 0, () => tx(178, 135, 'R₃: ? mA', 'nv'));
+    part(xf(B)[1], 0, () => tx(178, 135, i3, 'nv'));
+    REC.said = 'The network with its 12 V split into 6.09 V across R₁, 3.15 V across the pair and 2.77 V across R₄, and 2.77 mA from the supply. R₂ takes 0.67 mA.' +
+      (c.sv ? ' R₃ takes 2.10 mA.' : ' The current in R₃ is unknown.');
+  }
+  function drawMeter(d, st, c) {
+    const B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
+    network({ meter: true });
+    tx(220, 152, 'ammeter', 'mu');
+    part(xf(B)[0], 0, () => tx(178, 174, 'reads ? mA', 'nv'));
+    part(xf(B)[1], 0, () => tx(178, 174, 'reads a little under ' + num(mA(IR3), 2) + ' mA', 'nv'));
+    REC.said = 'The same network with an ammeter in series with R₃.' + (c.sv ? ' It reads a little under 2.10 mA.' : '');
+  }
+
+  // ---------- screens 5 and 6: a battery's inside ----------
+  function drillOn(d) {
+    if (!d.show) return 1;
+    const v = !!drillCtl.get(), p = phase === 'sw' && T !== Infinity ? trav(0, 0.8) : 1;
+    return v ? p : 1 - p;
+  }
+  function drawBatt(d, st, c) {
+    const pw = d.ex === 'pow', drop = d.ex === 'drop', v = d.vals || { eb: EB, rb: RB, rd: RD }, i0 = v.eb / (v.rb + v.rd), vt = v.eb - i0 * v.rb;
+    const fa = (x) => (d.vals ? nt(x) : num(x, 2)), term = !!d.show;
+    const on = pw || drop ? 1 : drillOn(d), A = (t) => (d.show && phase === 'open' ? arr(t) : 1), so = xf(on);
+    pth('M78 24H262M78 212H262M78 24V60M78 96V134M78 144V212M262 24V84M262 144V212', 'w');
+    box(71, 60, 14, 36, 'res', 1.5); ln(65, 134, 91, 134, 'pl'); ln(71, 144, 85, 144, 'ps');
+    tx(56, 131, '+', 'pm'); tx(56, 158, '−', 'pm'); tx(98, 145, num(v.eb) + ' V', 't', 'start');
+    box(244, 84, 36, 60, 'res', 2); tx(262, 119, num(v.rd) + ' Ω', 'tb k-nohalo');
+    part(A(0.4), 0, () => box(30, 46, 104, 144, 'inside', 4));
+    part(A(0.8), 0, () => tx(92, 83, num(v.rb) + ' Ω', 't', 'start'));
+    part(so[0], 0, () => tx(170, 14, 'no current', 'mu'));
+    part(so[1], 0, () => { chev(170, 24, 'r'); chev(170, 212, 'l'); tx(170, 14, fa(i0) + ' A', 'nv'); });
+    if (term) {
+      part(A(1.3), 0, () => { pth('M140 46H146V190H140', 'brk'); tx(154, 104, 'terminals', 'mu', 'start'); });
+      part(A(1.7) * so[0], 0, () => tx(154, 124, num(v.eb) + ' V', 'tb', 'start'));
+      part(A(1.7) * so[1], 0, () => { tx(154, 124, fa(vt) + ' V', 'tb', 'start'); tx(154, 152, fa(i0 * v.rb) + ' V lost', 'mu', 'start'); tx(154, 168, 'inside', 'mu', 'start'); });
+    }
+    tx(78, 230, 'battery', 'mu'); tx(262, 230, d.vals ? 'lamp' : 'drill', 'mu');
+    if (pw) {
+      const pa = A(1.6);
+      part(pa, 0, () => tx(286, 119, nt(BX.p) + ' W', 'nv', 'start'));
+      REC.rows.push({ s: 'P = I² × R', a: A(0.6), out: true },
+        { s: '1. Square the current: P = ' + nt(i0) + '² × ' + num(v.rd) + ' = ' + nt(i0 * i0) + ' × ' + num(v.rd), a: A(1.1), out: true },
+        { s: '2. Multiply: P = ' + nt(BX.p) + ' W', a: pa, out: true, end: true });
+      REC.said = 'A 9 V battery with 2 Ω inside its dashed box, lighting a 16 Ω lamp. 0.5 A flows, and the lamp takes 4 W.';
+      return;
+    }
+    if (drop) {
+      REC.rows.push({ s: '1. Add the resistances: R = ' + num(v.rb) + ' Ω + ' + num(v.rd) + ' Ω = ' + num(v.rb + v.rd) + ' Ω', a: A(0.6), out: true },
+        { s: '2. Cover I: I = V ÷ R = ' + num(v.eb) + ' V ÷ ' + num(v.rb + v.rd) + ' Ω = ' + nt(i0) + ' A', a: A(1.2), out: true },
+        { s: '3. Take off the drop, V = I × R: V = ' + num(v.eb) + ' − ' + nt(i0) + ' × ' + num(v.rb) + ' = ' + num(v.eb) + ' − ' + nt(i0 * v.rb) + ' = ' + nt(vt) + ' V', a: A(1.8), out: true, end: true });
+      REC.said = 'A 9 V battery with 2 Ω inside its dashed box, lighting a 16 Ω lamp. 18 Ω in all carries 0.5 A. The 2 Ω inside drops 1 V, so the terminals read 8 V.';
+      return;
+    }
+    if (d.show) {
+      REC.rows.push({ s: 'Lamp off: no current flows, so the terminals read the full ' + num(v.eb) + ' V', a: so[0], out: true },
+        { s: 'Lamp on: ' + nt(i0 * v.rb) + ' V is lost inside, so the terminals read ' + nt(vt) + ' V', a: so[1], out: true, end: true });
+      REC.said = 'A 9 V battery with 2 Ω inside its dashed box, wired to a 16 Ω lamp. ' + (on >= 0.5 ? 'The lamp is on: 0.5 A flows, 1 V is lost inside, and the terminals read 8 V.' : 'The lamp is off: no current flows, and the terminals read 9 V.');
+      return;
+    } else {
+      const B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
+      part(xf(B)[0], 0, () => tx(286, 119, '? W', 'nv', 'start'));
+      part(xf(B)[1], 0, () => tx(286, 119, num(A_PDR, 2) + ' W', 'nv', 'start'));
+    }
+    REC.said = 'A 12 V battery with 1 Ω inside its dashed box, wired to a 47 Ω drill. The drill is on and 0.25 A flows.' +
+      (c.sv ? ' The drill takes 2.94 W.' : ' The drill\'s power is unknown.');
+  }
+
+  // ---------- screens 7 to 10 and 13: battery, drill and charger between two rails ----------
+  const X1 = 66, XM = 172, X2 = 278, YT = 40, YB = 236;
+  function battArrow(I) {
+    if (Math.abs(I) < 0.005) return;
+    const L = 12 + 24 * K.clamp(Math.abs(I) / 6.1, 0, 1), cy = 63, up = I > 0;
+    arrow(X1, up ? cy + L / 2 : cy - L / 2, X1, up ? cy - L / 2 : cy + L / 2, 'bold', 'hd', 7.5);
+  }
+  function circuit(o) {
+    if (o.glow) {
+      const G = [[X1 - 17, 150, 34, 30], [X1 - 12, 93, 24, 38], [XM - 23, 107, 46, 66]];
+      o.glow.forEach((a, k) => { if (a > 0.001) part(a, 0, () => box(G[k][0], G[k][1], G[k][2], G[k][3], 'glow', 6)); });
+    }
+    pth('M' + X1 + ' ' + YT + 'H' + X2 + 'M' + X1 + ' ' + YB + 'H' + X2, 'w');
+    pth('M66 40V98M66 126V160M66 170V236M278 40V98M278 126V151M278 181V236M172 40V112M172 168V236', 'w');
+    box(42, 86, 48, 124, 'inside', 4); box(254, 86, 48, 124, 'inside', 4);
+    box(59, 98, 14, 28, 'res', 1.5); box(271, 98, 14, 28, 'res', 1.5);
+    ln(53, 160, 79, 160, 'pl'); ln(59, 170, 73, 170, 'ps');
+    circ(X2, 166, 15, 'src'); ln(273, 160, 283, 160, 'sg'); ln(278, 155, 278, 165, 'sg'); ln(273, 174, 283, 174, 'sg');
+    const v = o.v || { eb: EB, rb: RB, rd: RD, rc: RC };
+    box(154, 112, 36, 56, 'res', 2); tx(XM, 145, num(v.rd) + ' Ω', 'tb k-nohalo');
+    circ(XM, YT, 3.5, 'jd'); circ(XM, YB, 3.5, 'jd');
+    tx(36, 117, num(v.rb) + ' Ω', 't', 'end'); tx(36, 170, num(v.eb) + ' V', 't', 'end');
+    tx(82, 156, '+', 'pm'); tx(82, 187, '−', 'pm');
+    tx(306, 117, num(v.rc) + ' Ω', 't', 'start'); tx(306, 171, o.eLab, 't', 'start');
+    // The two loop currents, each a turning arrow in its own window.
+    const C = [[122, 150, 'I₁'], [222, 150, 'I₂']];
+    o.arcs.forEach((q, k) => part(q[2], 0, () => { loopArc(C[k][0], C[k][1], 22, q[0], q[1]); tx(C[k][0], C[k][1] + 5, C[k][2], 'tl'); }));
+    // The drill's current, down through it.
+    arrow(XM, 50, XM, 104); tx(182, 70, 'I₁ + I₂', 'tb', 'start');
+    (o.drill || []).forEach((q) => { if (q[1] > 0.001) part(q[1], 0, () => tx(182, 88, q[0], 'nv', 'start')); });
+    (o.below || []).forEach((q) => { if (q[1] > 0.001) part(q[1], 0, () => tx(182, 198, q[0], 'nv', 'start')); });
+    // The battery's own current: up out of its positive terminal while it discharges, down into it while it charges.
+    if (o.batt && o.batt.a > 0.001) {
+      const I = o.batt.I1, word = battWord(I);
+      part(o.batt.a, 0, () => { battArrow(I); tx(X1, 26, word, 'nv'); });
+      REC.batt = word; REC.dir = Math.abs(I) < 0.005 ? 0 : I > 0 ? 1 : -1;
+    }
+    tx(X1, 256, 'battery', 'mu'); tx(XM, 256, o.mid || 'drill', 'mu'); tx(X2, 256, 'charger', 'mu');
+    ln(20, 274, 44, 274, 'inside'); tx(50, 278, 'inside each source', 'mu', 'start');
+    if (o.tracer) { circ(o.tracer[0], o.tracer[1], 8, 'tr'); circ(206, 274, 7, 'tr'); tx(218, 278, 'tracer', 'mu', 'start'); }
+    if (o.bar) {
+      const V = o.bar.V;
+      part(o.bar.a, 0, () => { tx(20, 300, 'shared voltage across the drill', 'mu', 'start'); box(20, 310, 300, 14, 'track', 3); box(20, 310, Math.max(1, V * 15), 14, 'seg', 3); });
+      part(o.bar.b, 0, () => { ln(200, 307, 200, 330, 'ref'); tx(200, 346, 'battery\'s 12 V', 'mu'); });
+    }
+  }
+  // The tracer's walk round loop 1: up through the battery, along the top, down through the drill, back.
+  const VB_ = YB - YT, HZ = XM - X1, LEN = 2 * VB_ + 2 * HZ;
+  const POS = [YB - 165, YB - 112, VB_ + HZ + (140 - YT)];                  // the cell, its 1 Ω, the drill
+  function ptAt(s) {
+    s = K.clamp(s, 0, LEN);
+    if (s <= VB_) return [X1, YB - s];
+    if (s <= VB_ + HZ) return [X1 + (s - VB_), YT];
+    if (s <= 2 * VB_ + HZ) return [XM, YT + (s - VB_ - HZ)];
+    return [XM - (s - 2 * VB_ - HZ), YB];
+  }
+  function invEase(y) { let a = 0, b = 1; for (let n = 0; n < 30; n++) { const m = (a + b) / 2; if (K.ease(m) < y) a = m; else b = m; } return (a + b) / 2; }
+  function walker(t0, dur) {
+    reg(t0, t0 + dur);
+    const q = T <= t0 ? 0 : T >= t0 + dur ? 1 : K.ease((T - t0) / dur);
+    return { s: LEN * q, pass: POS.map((p) => t0 + dur * invEase(p / LEN)), end: t0 + dur };
+  }
+  function drawLoops(d, st, c) {
+    const L = L50;
+    if (d.show && d.ex === 'collect') {
+      const A = (t) => (phase === 'open' ? arr(t) : 1), aa = A(0.4);
+      circuit({ eLab: num(EC) + ' V', arcs: [[0.75, 1, aa], [0.75, -1, aa]], glow: [0, 0, A(0.8)] });
+      REC.rows.push({ s: 'Loop 1: ' + KV1, a: aa, out: true },
+        { s: '1. Open the bracket: 12 = I₁ + 47I₁ + 47I₂', a: A(1.0), out: true },
+        { s: '2. Collect the I₁ terms, I₁ + 47I₁ = 48I₁: ' + EQ1.split(' = ').reverse().join(' = '), a: A(1.6), out: true, end: true },
+        { s: 'Loop 2 opens to 50 = 5I₂ + 47I₁ + 47I₂', a: A(2.2), out: true },
+        { s: '3. Collect the I₂ terms, 5I₂ + 47I₂ = 52I₂: 50 = 47I₁ + 52I₂', a: A(2.8), out: true, end: true });
+      REC.said = 'The battery, the drill and the 50 V charger between two rails, with loop arrows I₁ and I₂, and the drill picked out. Loop 1, ' + KV1 + ', opens to 12 = I₁ + 47I₁ + 47I₂ and collects to 12 = 48I₁ + 47I₂. Loop 2 collects to ' + EQ2 + '.';
+      return;
+    }
+    if (d.show && d.ex !== 'kvl') {
+      const a1 = arr(0.4), a2 = arr(1.0);
+      circuit({ eLab: num(EC) + ' V', arcs: [[0.75, 1, a1], [0.75, -1, a2]] });
+      REC.rows.push({ s: 'I₁: round the battery and the drill', a: a1, out: true },
+        { s: 'I₂: round the charger and the drill', a: a2, out: true },
+        { s: 'Drill: I₁ + I₂, as both run down through it', a: arr(1.8), out: true, end: true });
+      REC.said = 'A 12 V battery with 1 Ω inside, a 47 Ω drill and a 50 V charger with 5 Ω inside, side by side between two rails. Loop arrow I₁ runs round the battery and the drill, I₂ round the charger and the drill, both down through the drill, which carries I₁ + I₂.';
+      return;
+    }
+    if (d.show) {
+      const W = walker(0.6, 2.4), g = W.pass.map((t) => arr(t, 0.3)), aa = arr(0.4);
+      circuit({ eLab: num(EC) + ' V', arcs: [[0.75, 1, aa], [0.75, -1, aa]], glow: g, tracer: ptAt(W.s) });
+      REC.rows.push({ s: 'Rises = drops, and each drop is V = I × R', a: aa, out: true },
+        { s: '1. Rise through the battery: 12 V', a: g[0] }, { s: '2. Drop in its 1 Ω: V = 1 × I₁', a: g[1] },
+        { s: '3. Drop in the drill: V = 47 × (I₁ + I₂)', a: g[2] },
+        { s: 'Loop 1: ' + KV1, a: arr(W.end + 0.1, 0.4), end: true },
+        { s: 'Loop 2: ' + KV2, a: arr(3.5, 0.4), end: true });
+      REC.said = 'A 12 V battery with 1 Ω inside, a 47 Ω drill and a 50 V charger with 5 Ω inside, side by side between two rails. Loop arrow I₁ runs round the battery and the drill, I₂ round the charger and the drill, both down through the drill. A tracer walks loop 1: 12 V rise, 1 × I₁ drop, 47 × (I₁ + I₂) drop, so ' + KV1 + '. Loop 2 gives ' + KV2 + '.';
+      return;
+    }
+    const run = c.run, flip = c.sv ? (run ? trav(0.9, 1.7) : 1) : 0;
+    const B = (t) => (c.sv ? (run ? arr(t, 0.4) : 1) : 0);
+    const f1 = flip < 0.5 ? 0.75 * (1 - 2 * flip) : arcFrac(L.I1) * (2 * flip - 1), d1 = flip < 0.5 ? 1 : -1;
+    const f2 = K.lerp(0.75, arcFrac(L.I2), flip);
+    circuit({ eLab: num(EC) + ' V', arcs: [[f1, d1, 1], [f2, -1, 1]], batt: c.sv ? { I1: L.I1, a: B(1.8) } : null });
+    REC.rows.push({ s: 'Loop 1: ' + EQ1, a: 1 }, { s: 'Loop 2: ' + EQ2, a: 1 });
+    if (c.sv) REC.rows.push({ s: '48 × loop 2 − 47 × loop 1: ' + DET + 'I₂ = ' + grp(TOP) + ', so I₂ = ' + num(L.I2, 3) + ' A', a: B(0.2) },
+      { s: 'Back in loop 1: 48I₁ = 12 − 47 × ' + num(Q_I2, 3) + ' = 12 − ' + num(Q_47, 2) + ' = ' + num(Q_R, 2) + ', so I₁ = ' + num(Q_R, 2) + ' ÷ 48 = ' + num(A_I1, 2) + ' A', a: B(0.5), end: true });
+    REC.said = 'The battery, the drill and the 50 V charger between two rails, with loop arrows I₁ and I₂. Loop 1 gives 48I₁ + 47I₂ = 12 and loop 2 gives 47I₁ + 52I₂ = 50.' +
+      (c.sv ? ' I₁ comes out at −6.01 A, so its arrow turns round: the battery is charging.' : ' I₁ is unknown.');
+  }
+  function drawMain(d, st, c) {
+    const E = d.fixed != null ? d.fixed : emfOver != null ? emfOver : emfCtl.get();
+    const o = loops(E), A = (t) => (d.show && phase === 'open' ? arr(t) : 1);
+    const b = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0, drill = [], below = [];
+    if (d.ans === 'id') drill.push(['= ? A', xf(b)[0]], ['= ' + num(A_ID, 3) + ' A', xf(b)[1]]);
+    if (d.ans === 'p50') { drill.push(['= ' + num(A_ID, 3) + ' A', 1]); below.push(['? W', xf(b)[0]], [num(A_P50R, 2) + ' W', xf(b)[1]]); }
+    circuit({ eLab: num(E) + ' V', arcs: [[arcFrac(o.I1), Math.sign(o.I1), A(0.4)], [arcFrac(o.I2), -Math.sign(o.I2), A(0.4)]],
+      batt: { I1: o.I1, a: A(1.0) }, drill, below, bar: { V: o.V, a: A(2.0), b: A(2.4) } });
+    if (d.show) REC.rows.push({ s: 'Cover I: I₁ = (' + num(EB) + ' − shared V) ÷ ' + num(RB) + ' Ω', a: A(0.6), out: true },
+      { s: '1. At 0 V: I₁ = (' + num(EB) + ' − ' + fV(L0.V) + ') ÷ ' + num(RB) + ' = ' + num(L0.I1, 2) + ' A, discharging', a: A(1.2), out: true },
+      { s: '2. At ' + num(E0, 1) + ' V: I₁ = (' + num(EB) + ' − ' + num(EB) + ') ÷ ' + num(RB) + ' = 0 A', a: A(1.8), out: true },
+      { s: '3. At ' + num(EC) + ' V: I₁ = (' + num(EB) + ' − ' + num(L50.V, 2) + ') ÷ ' + num(RB) + ' = ' + num(L50.I1, 2) + ' A, charging', a: A(2.4), out: true, end: true });
+    REC.said = 'A 12 V battery, a 47 Ω drill and a charger at ' + num(E) + ' V, side by side between two rails. Loop arrow I₁ turns ' + (o.I1 > 0 ? 'clockwise' : 'anticlockwise') +
+      ' and I₂ turns ' + (o.I2 > 0 ? 'anticlockwise' : 'clockwise') + '. The battery is ' + battWord(o.I1) + '. The shared voltage bar ends ' + (o.V < 12 ? 'below' : 'above') + ' the battery\'s 12 V line.' +
+      (d.ans === 'id' ? (c.sv ? ' The drill carries 0.383 A.' : ' The drill\'s current is unknown.') : d.ans === 'p50' ? (c.sv ? ' The drill carries 0.383 A and takes 6.89 W.' : ' The drill carries 0.383 A; its power is unknown.') : '');
+  }
+  function sayMain(E) {
+    const o = loops(E), V = fV(o.V) + ' V', I = num(Math.abs(o.I1), 2) + ' A';
+    if (E === 0) return 'At 0 V the charger is just a 5 Ω path. The bar stops short of the 12 V line, and the battery\'s arrow points up, out of it.';
+    if (E === EC) return 'At 50 V the bar is far past the 12 V line. So ' + I + ' is pushed back into the battery, and the charger is charging it.';
+    if (Math.abs(o.I1) < 0.1) return 'The shared voltage is ' + V + ', almost exactly the battery\'s 12 V. So hardly any current flows through the battery, just ' + I + ' out of it.';
+    if (o.I1 > 0) return 'The shared voltage is ' + V + ', still below the battery\'s 12 V. So current still flows out of the battery, ' + I + ' of it.';
+    return 'The shared voltage is ' + V + ', above the battery\'s 12 V. So ' + I + ' is pushed back into the battery, and the charger is charging it.';
+  }
+
+  // ---------- screens 11 and 12: two diodes ----------
+  const DXp = (v) => 175 + v * 140, DY0 = 200, DH = 160;
+  function dCurve(k, cls) {
+    let dd = '';
+    for (let n = 0; n <= 160; n++) {
+      const v = -1 + 2 * n / 160;
+      if (v >= 0 && fwd(k, v) > 1) { dd += ' L' + r1(DXp(DI[k].top)) + ' ' + (DY0 - DH); break; }
+      dd += (n ? ' L' : 'M') + r1(DXp(v)) + ' ' + r1(v < 0 ? DY0 + rev(k, v) : DY0 - DH * fwd(k, v));
+    }
+    pth(dd, cls);
+  }
+  function dDot(k, v, cls) {
+    const top = DI[k].top;
+    if (v >= top) { circ(DXp(top), DY0 - DH, 6, cls); chev(DXp(top), DY0 - DH - 13, 'u'); return; }
+    circ(DXp(v), v < 0 ? DY0 + rev(k, v) : DY0 - DH * fwd(k, v), 6, cls);
+  }
+  function keyRow(y, cls, name, sub, sa) {
+    ln(20, y, 44, y, cls); tx(50, y + 5, name, 'tb', 'start');
+    if (sub && sa > 0.001) part(sa, 0, () => tx(50, y + 21, sub, 'mu', 'start'));
+  }
+  function drawDiode(d, st, c) {
+    const sh = !!d.show, A = (t) => (sh && phase === 'open' ? arr(t) : 1), B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
+    ln(30, DY0, 322, DY0, 'ax'); ln(175, 34, 175, 252, 'ax');
+    [-1, 0, 0.5, 1].forEach((v) => ln(DXp(v), DY0, DXp(v), DY0 + 5, 'ax'));
+    tx(DXp(-1), 192, '−1', 'mu'); tx(168, 192, '0', 'mu', 'end'); if (d.ex !== 'read') tx(DXp(0.5), 220, '0.5', 'mu'); tx(DXp(1), 220, '1', 'mu');
+    tx(169, 32, 'current', 'mu', 'end'); tx(322, 238, 'voltage (V)', 'mu', 'end');
+    tx(20, 282, 'reverse side, scale stretched', 'mu', 'start');
+    if (sh && d.ex === 'read') {
+      part(A(0.4), 0, () => { dCurve('p', 'si'); dCurve('q', 'ge'); keyRow(50, 'si', 'diode P', 'silicon', A(2.2)); keyRow(96, 'ge', 'diode Q', 'germanium', A(2.2)); });
+      part(A(1.2), 0, () => { ln(DXp(0.7), DY0, DXp(0.7), DY0 + 9, 'ref'); tx(DXp(0.7), 222, '0.7 V', 'nv'); });
+      part(A(1.7), 0, () => { ln(DXp(0.3), DY0, DXp(0.3), DY0 + 9, 'ref'); tx(DXp(0.3), 222, '0.3 V', 'nv'); });
+      REC.rows.push({ s: '1. Find the turn: P leaves the axis near 0.7 V, Q near 0.3 V', a: A(1.7), out: true },
+        { s: '2. Match the knee: P is silicon, Q is germanium', a: A(2.2), out: true, end: true },
+        { s: '3. Check the leak: Q leaks more in reverse, like germanium', a: A(2.6), out: true });
+      REC.said = 'Two example diode curves. Diode P, solid, stays near zero until about 0.7 V, then climbs, so it is silicon. Diode Q, dashed, turns up near 0.3 V and leaks more in reverse, so it is germanium.';
+      return;
+    }
+    if (sh) {
+      part(A(1.0), 0, () => { box(DXp(0.6), 201, DXp(0.7) - DXp(0.6), 6, 'bsi'); box(DXp(0.2), 201, DXp(0.3) - DXp(0.2), 6, 'bge'); });
+      part(A(0.4), 0, () => { dCurve('si', 'si'); dCurve('ge', 'ge'); keyRow(50, 'si', 'silicon', 'knee 0.6 to 0.7 V', 1); keyRow(96, 'ge', 'germanium', 'knee 0.2 to 0.3 V', 1); });
+      const rv = d.ex === 'rev', v = rv ? -1 + 2 * trav(0.8, 3.8) : trav(0.8, 3.4);
+      part(A(0.8), 0, () => { dDot('si', v, 'dsi'); dDot('ge', v, 'dge'); });
+      if (rv) part(A(1.4), 0, () => tx(100, 256, 'a tiny leak', 'nv'));
+      REC.said = rv ? 'Current against voltage for a silicon diode, solid, and a germanium one, dashed. Reversed, left of zero, each passes only a tiny leak, germanium more, drawn on a stretched scale.'
+        : 'Current against voltage for a silicon diode, solid, and a germanium one, dashed. Forward, each stays near zero until its knee, near 0.6 to 0.7 V for silicon and 0.2 to 0.3 V for germanium, then climbs steeply.';
+      return;
+    }
+    dCurve('ge', 'da'); dCurve('si', 'db');
+    keyRow(50, 'da', 'diode A', 'germanium', B); keyRow(96, 'db', 'diode B', 'silicon', B);
+    REC.said = 'Two diode curves. Diode A, solid, starts to climb near 0.25 V and leaks more in reverse. Diode B, dashed, starts near 0.65 V.' + (c.sv ? ' Diode B is silicon and diode A germanium.' : '');
+  }
+
+  // ---------- the worked examples: a parallel pair, the 6 V loops, a meter's own resistance ----------
+  function drawPair(d, st, c) {
+    const v = EXN, rp = parallel(v.r2, v.r3), A = (t) => (phase === 'open' ? arr(t) : 1);
+    pth('M40 80H100M240 80H300', 'w'); circ(40, 80, 3.5, 'jd'); circ(300, 80, 3.5, 'jd');
+    part(A(0.4), 0, () => {
+      pth('M100 80V40H240V80', 'w'); pth('M100 80V120H240V80', 'w'); circ(100, 80, 3.5, 'jd'); circ(240, 80, 3.5, 'jd');
+      resBox(170, 40, 56, kf(v.r2) + ' kΩ', 1); resBox(170, 120, 56, kf(v.r3) + ' kΩ', 1);
+    });
+    part(A(0.8), 0, () => tx(170, 14, 'product over sum', 'tl'));
+    part(A(2.0), 0, () => { tx(170, 160, 'acts as one', 'mu'); pth('M40 186H300', 'w'); circ(40, 186, 3.5, 'jd'); circ(300, 186, 3.5, 'jd'); resBox(170, 186, 56, kf(rp) + ' kΩ', 1); });
+    const P = kf(v.r2 * v.r3 / 1000), sum = '(' + kf(v.r2) + ' + ' + kf(v.r3) + ')';
+    REC.rows.push({ s: 'R = ' + kf(v.r2) + ' × ' + kf(v.r3) + ' ÷ ' + sum, a: A(0.8), out: true },
+      { s: '1. Multiply: ' + kf(v.r2) + ' × ' + kf(v.r3) + ' = ' + P + ', so R = ' + P + ' ÷ ' + sum, a: A(1.2), out: true },
+      { s: '2. Add: ' + kf(v.r2) + ' + ' + kf(v.r3) + ' = ' + kf(v.r2 + v.r3) + ', so R = ' + P + ' ÷ ' + kf(v.r2 + v.r3), a: A(1.6), out: true },
+      { s: '3. Divide: R = ' + P + ' ÷ ' + kf(v.r2 + v.r3) + ' = ' + kf(rp) + ' kΩ, less than the smaller ' + kf(v.r3) + ' kΩ', a: A(2.0), out: true, end: true });
+    REC.said = 'A 6 kΩ and a 3 kΩ resistor in parallel between two junctions. Below, the single 2 kΩ resistor that acts the same.';
+  }
+  function drawEx(d, st, c) {
+    const v = EXL, s = LX, A = (t) => (phase === 'open' ? arr(t) : 1), eLab = num(v.ec) + ' V', cur = (x) => num(x) + ' A';
+    const eq1 = s.a + 'I₁ + ' + s.b + 'I₂ = ' + s.c, eq2 = s.d + 'I₁ + ' + s.e + 'I₂ = ' + s.f;
+    const solvedArcs = (a) => [[arcFrac(s.I1), Math.sign(s.I1), a], [arcFrac(s.I2), -Math.sign(s.I2), a]];
+    if (d.ex === 'solve') {
+      circuit({ v, mid: 'load', eLab, arcs: [[0.75, 1, A(0.4)], [0.75, -1, A(0.4)]] });
+      REC.rows.push({ s: 'Loop 1: ' + eq1, a: A(0.4), out: true }, { s: 'Loop 2: ' + eq2, a: A(0.4), out: true },
+        { s: '1. Scale: ' + s.d + ' × loop 1 is ' + LXS1, a: A(1.0), out: true },
+        { s: 'and ' + s.a + ' × loop 2 is ' + LXS2, a: A(1.5), out: true },
+        { s: '2. Take one from the other: ' + s.a * s.e + 'I₂ − ' + s.d * s.b + 'I₂ = ' + s.a * s.f + ' − ' + s.d * s.c + ', so ' + s.det + 'I₂ = ' + s.top, a: A(2.0), out: true },
+        { s: '3. Divide: I₂ = ' + s.top + ' ÷ ' + s.det + ' = ' + cur(s.I2), a: A(2.6), out: true, end: true });
+      REC.said = 'A 6 V battery with 1 Ω inside, a 4 Ω load and a 16 V charger with 2 Ω inside, between two rails, with loop arrows I₁ and I₂. Loop 1 gives 5I₁ + 4I₂ = 6 and loop 2 gives 4I₁ + 6I₂ = 16. Scaled, 20I₁ + 16I₂ = 24 and 20I₁ + 30I₂ = 80. Taking one from the other leaves 14I₂ = 56, so I₂ = 4 A.';
+      return;
+    }
+    if (d.ex === 'back') {
+      const flip = phase === 'open' ? trav(2.6, 3.4) : 1;
+      const f1 = flip < 0.5 ? 0.75 * (1 - 2 * flip) : arcFrac(s.I1) * (2 * flip - 1), d1 = flip < 0.5 ? 1 : -1;
+      circuit({ v, mid: 'load', eLab, arcs: [[f1, d1, A(0.4)], [arcFrac(s.I2), -1, A(0.4)]] });
+      const bI = s.b * s.I2, rhs = s.c - bI;
+      REC.rows.push({ s: 'Loop 1: ' + eq1 + ', with I₂ = ' + cur(s.I2), a: A(0.4), out: true },
+        { s: '1. Put I₂ in: ' + s.a + 'I₁ + ' + s.b + ' × ' + num(s.I2) + ' = ' + s.c + ', so ' + s.a + 'I₁ + ' + num(bI) + ' = ' + s.c, a: A(1.0), out: true },
+        { s: '2. Take ' + num(bI) + ' from both sides: ' + s.a + 'I₁ = ' + s.c + ' − ' + num(bI) + ' = ' + num(rhs), a: A(1.6), out: true },
+        { s: '3. Divide: I₁ = ' + num(rhs) + ' ÷ ' + s.a + ' = ' + cur(s.I1), a: A(2.2), out: true, end: true },
+        { s: 'The minus: I₁ runs against its arrow', a: A(3.0), out: true });
+      REC.said = 'The 6 V example between two rails, with loop arrows I₁ and I₂. With I₂ = 4 A, loop 1 gives 5I₁ + 16 = 6, so 5I₁ = −10 and I₁ = −2 A. The I₁ arrow turns round.';
+      return;
+    }
+    if (d.ex === 'sum') {
+      circuit({ v, mid: 'load', eLab, arcs: solvedArcs(A(0.4)), batt: { I1: s.I1, a: A(2.4) },
+        drill: [['= ' + cur(s.Id), A(1.4)]], below: [[nt(s.V) + ' V', A(2.0)]] });
+      REC.rows.push({ s: 'I₁ = ' + cur(s.I1) + ' and I₂ = ' + cur(s.I2), a: A(0.4), out: true },
+        { s: '1. Write the sum: I = I₁ + I₂ = ' + num(s.I1) + ' + ' + num(s.I2), a: A(0.9), out: true },
+        { s: '2. Add with signs: I = ' + num(s.I1) + ' + ' + num(s.I2) + ' = ' + cur(s.Id), a: A(1.4), out: true, end: true },
+        { s: '3. Cover V for its voltage: V = I × R = ' + cur(s.Id) + ' × ' + num(v.rd) + ' Ω = ' + nt(s.V) + ' V, above the battery\'s ' + num(v.eb) + ' V', a: A(2.0), out: true });
+      REC.said = 'The 6 V example with its loop currents solved: I₁ = −2 A turns against its first arrow and I₂ = 4 A. The 4 Ω load carries −2 + 4 = 2 A at 8 V, and the battery is charging.';
+      return;
+    }
+    const P = s.Id * s.Id * v.rd;
+    circuit({ v, mid: 'load', eLab, arcs: solvedArcs(1), drill: [['= ' + cur(s.Id), 1]], below: [[nt(P) + ' W', A(1.0)]] });
+    REC.rows.push({ s: 'P = I² × R', a: A(0.4), out: true },
+      { s: '1. Square the current: P = ' + num(s.Id) + '² × ' + num(v.rd) + ' = ' + num(s.Id * s.Id) + ' × ' + num(v.rd), a: A(0.7), out: true },
+      { s: '2. Multiply: P = ' + nt(P) + ' W', a: A(1.0), out: true, end: true },
+      { s: '3. Check with its own voltage: ' + nt(s.V) + ' V × ' + cur(s.Id) + ' = ' + nt(s.V * s.Id) + ' W', a: A(1.7), out: true },
+      { s: 'Not the charger\'s EMF: ' + num(v.ec) + ' V × ' + cur(s.Id) + ' = ' + nt(v.ec * s.Id) + ' W, too much', a: A(2.4), out: true });
+    REC.said = 'The 6 V example: the 4 Ω load carries 2 A and takes 16 W.';
+  }
+  function drawAmm(d, st, c) {
+    const v = EXM, A = (t) => (phase === 'open' ? arr(t) : 1), m = (x) => num(mA(x), 2) + ' mA';
+    pth('M60 104V40H280V96M280 124V180H60V114', 'w');
+    ln(47, 104, 73, 104, 'pl'); ln(53, 114, 67, 114, 'ps');
+    tx(38, 109, '+', 'pm'); tx(80, 115, num(v.vs) + ' V', 't', 'start');
+    resBox(170, 40, 60, kf(v.r) + ' kΩ', 1);
+    part(A(0.4), 0, () => { circ(280, 110, 14, 'src'); tx(280, 115, 'A', 'tb k-nohalo'); tx(268, 146, num(v.ra) + ' Ω inside', 'mu', 'end'); chev(170, 180, 'l'); });
+    part(A(1.0), 0, () => tx(170, 206, 'by the sums: ' + num(mA(MX.i0)) + ' mA', 'mu'));
+    part(A(2.2), 0, () => tx(170, 226, 'the meter reads ' + m(MX.i1), 'nv'));
+    REC.rows.push({ s: '1. By the sums, cover I: I = V ÷ R = ' + num(v.vs) + ' V ÷ ' + kf(v.r) + ' kΩ = ' + num(mA(MX.i0)) + ' mA', a: A(1.0), out: true },
+      { s: '2. Add the meter: R = ' + grp(v.r) + ' + ' + num(v.ra) + ' = ' + grp(v.r + v.ra) + ' Ω', a: A(1.6), out: true },
+      { s: '3. Divide again: I = ' + num(v.vs) + ' V ÷ ' + grp(v.r + v.ra) + ' Ω = ' + m(MX.i1) + ', a little low', a: A(2.2), out: true, end: true });
+    REC.said = 'A 10 V supply, a 1 kΩ resistor and an ammeter with 20 Ω inside, in series. By the sums 10 mA flows; the meter reads 9.80 mA.';
+  }
+
+  // ---------- the last screen: spot the slip in a pump's worked answer ----------
+  const SY0 = 324, SDY = 25;
+  function drawSpot(d, st, c) {
+    const v = EXS, B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
+    circuit({ v, mid: 'pump motor', eLab: num(v.ec) + ' V', arcs: [[0.75, 1, 1], [0.75, -1, 1]] });
+    tx(14, SY0 - 26, 'the working for the pump\'s current, with one slip', 'mu', 'start');
+    SPOT.lines.forEach((s, k) => { const y = SY0 + k * SDY; tx(14, y, (k + 1) + '.', 'tb', 'start'); tx(34, y, s, 't', 'start'); });
+    REC.slipBox = false;
+    if (B > 0.001) part(B, 0, () => {
+      box(6, SY0 + (SLIP - 1) * SDY - 17, 328, 25, 'slipbox', 6);
+      tx(14, SY0 + SPOT.lines.length * SDY + 10, SPOT_FIX, 'nv', 'start');
+      REC.slipBox = true;
+    });
+    REC.lines = SPOT.lines.slice();
+    REC.said = 'A ' + num(v.eb) + ' V battery with ' + num(v.rb) + ' Ω inside, a ' + num(v.rd) + ' Ω pump motor and a ' + num(v.ec) + ' V charger with ' + num(v.rc) + ' Ω inside, side by side between two rails, with loop arrows I₁ and I₂. Below, five numbered lines work out the pump\'s current. ' +
+      SPOT.lines.map((s, k) => (k + 1) + ': ' + s + '.').join(' ') + (c.sv ? ' Line ' + SLIP + ' is outlined in red. It holds the slip. ' + SPOT_FIX + '.' : ' One line holds a slip.');
+  }
+
+  // ---------- the picture for a step now; returns what it drew, for the checks ----------
+  const PIC = { spot: drawSpot, net: drawNet, split: drawSplit, batt: drawBatt, loops: drawLoops, main: drawMain, diode: drawDiode, meter: drawMeter, pair: drawPair, ex: drawEx, amm: drawAmm };
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], rows: [], said: '', batt: null, dir: 0 };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    svg.setAttribute('viewBox', '0 0 340 ' + (typeof d.vb === 'function' ? d.vb(sv) : d.vb));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '))
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => r.s));
+    return REC;
+  }
+  function paint() {
+    const i = at();
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    const vis = REC.rows.filter((r) => !(r.out && r.a <= 0.001));
+    let top = 0;
+    vis.forEach((r) => { const p = K.el('p', { class: r.end ? 'end' : '' }); write(p, r.s); rows.appendChild(p); K.fade(p, K.clamp(r.a, 0, 1), 4); top = Math.max(top, r.a); });
+    if (vis.length) K.fade(rows.appendChild(K.el('i', { class: 'bar', 'aria-hidden': 'true' })), K.clamp(top, 0, 1), 0);
+    el('ro').hidden = !vis.length || finished;
+  }
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (kΩ|Ω|mA|A|V|W)(?![A-Za-z0-9²])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) inline(node.appendChild(K.el('span', { class: 'nw' })), seg);
+      else inline(node, seg);
+    });
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (!!p.drill !== lastDrill) {
+      lastDrill = !!p.drill;
+      if (i === lastStep && d.pic === 'batt' && d.show && d.sw && !finished) { phase = 'sw'; play(0.8); }
+    }
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open';
+      if (d.pic === 'net' && d.show) { NET = 0; netFrom = 0; }
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    const live = d.pic === 'main' && !!d.show && !finished;
+    el('ctl').hidden = !live;
+    el('say').hidden = !live;
+    el('outs').hidden = !live;
+    if (live) write(el('say'), sayMain(p.emf));
+    el('c-col').hidden = !(d.pic === 'net' && d.show && !d.cur);
+    el('c-drill').hidden = !(d.pic === 'batt' && d.show && d.sw);
+    el('tools').hidden = finished || (el('c-col').hidden && el('c-drill').hidden);
+    colBtn.setLabel(NET >= 2 ? 'Pull apart' : 'Collapse');
+    const rp = !!d.show && REPLAY.indexOf(d.pic) >= 0;
+    replayBtn.setLabel(d.pic === 'diode' && (d.ex === 'fwd' || d.ex === 'rev') ? 'Sweep' : 'Play again');
+    replayBtn.el.hidden = !rp || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    el('picks').classList.toggle('lines', d.id === 'spot');
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, emf) {
+    const keepS = S[i], keepT = T, keepP = phase, keepE = emfOver;
+    S[i] = st; T = Infinity; phase = 'free'; emfOver = emf == null ? null : emf;
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; emfOver = keepE; paint(); }
+  }
+
+  K.check('The sum of all currents entering a junction equals the sum leaving: 0.67 mA and 2.10 mA join back into 2.77 mA, and the drill carries I₁ + I₂', () =>
+    near(IR2 + IR3, IT, 1e-12) && num(mA(IR2), 2) === '0.67' && num(mA(IR3), 2) === '2.10' && num(mA(IT), 2) === '2.77' &&
+    [0, 13, 30, 50].every((E) => { const o = loops(E); return near(o.Id, o.I1 + o.I2, 1e-12); }), { source: SRC });
+  K.check('The changes in potential round any closed loop add to zero: 12 − 1 × I₁ − 47 × (I₁ + I₂) = 0 round loop 1, and the charger\'s EMF − 5 × I₂ − 47 × (I₁ + I₂) = 0 round loop 2', () =>
+    [0, 13, 30, 50].every((E) => { const o = loops(E); return near(EB - RB * o.I1 - RD * o.Id, 0, 1e-9) && near(E - RC * o.I2 - RD * o.Id, 0, 1e-9); }) &&
+    near(VS - VR1 - VP - VR4, 0, 1e-9), { source: SRC });
+  K.check('Resistors in parallel make less than the lowest of them: 4.7 kΩ and 1.5 kΩ make 1,137 Ω', () =>
+    RP < Math.min(R2, R3) && Math.round(RP) === 1137, { source: SRC });
+  K.check('Resistors in series add: 2.2 kΩ + 1.137 kΩ + 1 kΩ = 4.34 kΩ, and 12 V across it drives 2.77 mA', () =>
+    near(RT, R1 + RP + R4, 1e-9) && num(RT / 1000, 2) === '4.34' && A_IT === 2.77 && A_IT4 === 2.76, { source: SRC });
+  K.check('The EMF is the voltage with no current flowing, and the internal resistance lowers the output once current flows: the example\'s 9 V with the lamp off, 8 V with 0.5 A flowing', () =>
+    near(EXB.eb - 0 * EXB.rb, 9) && near(BX.i, 0.5, 1e-12) && near(EXB.eb - BX.i * EXB.rb, 8, 1e-12) && near(IDR, 0.25, 1e-12) && near(VTERM, 11.75, 1e-12), { source: SRC });
+  K.check('Collapse merges the example\'s 6 kΩ and 3 kΩ into one 2 kΩ box, then the chain into one 5 kΩ box that draws 3 mA from 15 V; pulled apart, the four resistors are back', () => {
+    const i = IX('Collapse the network'), keep = NET, keepF = netFrom;
+    NET = 1; const a = drawn(i, blank()); NET = 2; const b = drawn(i, blank()); NET = 0; const z = drawn(i, blank());
+    NET = keep; netFrom = keepF; paint();
+    const c = drawn(IX('Current from the total'), blank());
+    return a.texts.indexOf('2 kΩ') >= 0 && b.texts.indexOf('5 kΩ') >= 0 && b.texts.indexOf('3 mA') < 0 && z.texts.indexOf('6 kΩ') >= 0 && z.texts.indexOf('2 kΩ') < 0 &&
+      c.texts.indexOf('5 kΩ') >= 0 && c.texts.indexOf('3 mA') >= 0;
+  });
+  K.check('The worked diode reading names its own curves: diode P turns up near 0.7 V, inside silicon\'s knee, and diode Q near 0.3 V, leaking more, like germanium', () =>
+    fwd('p', 0.6) < 0.02 && fwd('p', 0.75) > 0.1 && fwd('q', 0.2) < 0.02 && fwd('q', 0.35) > 0.1 && rev('q', -1) > rev('p', -1) &&
+    drawn(IX('Reading a diode curve'), blank()).texts.indexOf('0.7 V') >= 0);
+  K.check('Each worked example comes from its rule, on numbers no question uses: 6 kΩ and 3 kΩ make 2 kΩ; 15 V across 5 kΩ drives 3 mA, split 3.6 V, 6 V and 5.4 V, with 1 mA and 2 mA in the branches; 0.5 A in 16 Ω is 4 W; 5I₁ + 4I₂ = 6 and 4I₁ + 6I₂ = 16 give I₂ = 4 A and I₁ = −2 A, so the load carries 2 A at 8 V and takes 16 W; a 20 Ω ammeter in a 1 kΩ path on 10 V reads 9.80 mA', () => {
+    const s = LX, v = EXL;
+    return near(NX.rp, 2000, 1e-9) && near(NX.rt, 5000, 1e-9) && near(mA(NX.it), 3, 1e-9) && nt(NX.v1) === '3.6' && nt(NX.vp) === '6' && nt(NX.v4) === '5.4' &&
+      near(NX.v1 + NX.vp + NX.v4, EXN.vs, 1e-9) && near(mA(NX.i2), 1, 1e-9) && near(mA(NX.i3), 2, 1e-9) && near(NX.i2 + NX.i3, NX.it, 1e-12) &&
+      near(BX.i, 0.5, 1e-12) && near(BX.p, 4, 1e-9) && near(BX.p + BX.lost, BX.out, 1e-9) &&
+      s.a === 5 && s.b === 4 && s.e === 6 && s.det === 14 && s.top === 56 && near(s.I2, 4, 1e-12) && near(s.I1, -2, 1e-12) &&
+      near(v.eb - v.rb * s.I1 - v.rd * s.Id, 0, 1e-9) && near(v.ec - v.rc * s.I2 - v.rd * s.Id, 0, 1e-9) && near(s.Id, 2, 1e-12) && near(s.V, 8, 1e-12) &&
+      near(s.Id * s.Id * v.rd, s.V * s.Id, 1e-9) && num(mA(MX.i1), 2) === '9.80' && MX.i1 < MX.i0;
+  });
+  K.check('Every question has a demonstration just before it that works its method on other numbers; the closing spot-the-slip looks back over the loop method', () =>
+    STEPS.every((d, i) => d.show || (d.id === 'spot' && i === STEPS.length - 1) || (i > 0 && !!STEPS[i - 1].show)) && STEPS.filter((d) => d.show).length === 20 && STEPS.length === 29);
+  K.check('With the charger at 0 V, I₁ = 2.17 A, I₂ = −1.97 A, the drill carries 0.209 A and the shared voltage is 9.83 V; at 50 V, I₁ = −6.01 A, I₂ = 6.40 A and the drill carries 0.383 A at 18.0 V; the battery\'s current is zero at 624 ÷ 47 = 13.3 V', () => {
+    const a = K.at({ emf: 0 }), b = K.at({ emf: 50 });
+    return num(a.I1, 2) === '2.17' && num(a.I2, 2) === '−1.97' && num(a.Id, 3) === '0.209' && fV(a.V) === '9.83' &&
+      num(b.I1, 2) === '−6.01' && num(b.I2, 2) === '6.40' && num(b.Id, 3) === '0.383' && fV(b.V) === '18.0' &&
+      near(loops(E0).I1, 0, 1e-12) && num(E0, 1) === '13.3' && DET === 287 && TOP === 1836;
+  });
+  K.check('The battery\'s current is 12 V minus the shared voltage, over its 1 Ω: it falls every time the charger rises, and its arrow turns round from discharging at 13 V to charging at 14 V', () => {
+    const i = IX('Turn up the charger');
+    const rule = [0, 10, 13, 14, 30, 50].every((E) => near(loops(E).I1, (EB - loops(E).V) / RB, 1e-9));
+    let falls = true;
+    for (let E = 1; E <= 50; E++) if (!(loops(E).I1 < loops(E - 1).I1)) falls = false;
+    const a = drawn(i, blank(), 13), b = drawn(i, blank(), 14), z = drawn(i, blank(), 0);
+    return rule && falls && a.batt === 'discharging' && a.dir > 0 && b.batt === 'charging' && b.dir < 0 && z.batt === 'discharging';
+  });
+  K.check('The worked figures come from their rules: drops of 6.09 V, 3.15 V and 2.77 V; 0.67 mA in R₂; 2.94 W in the drill alone; I₂ = 6.397 A and I₁ = −6.014 A at 50 V; at a 30 V charger, I₂ = 3.05 A and I₁ = −2.74 A', () => {
+    const p = loops(30);
+    return num(VR1, 2) === '6.09' && num(VP, 2) === '3.15' && num(VR4, 2) === '2.77' && num(mA(IR2), 2) === '0.67' && num(PDR, 2) === '2.94' &&
+      num(L50.I2, 3) === '6.397' && num(L50.I1, 3) === '−6.014' && num(p.I2, 2) === '3.05' && num(p.I1, 2) === '−2.74' && A_P50 === 6.9 && A_P50R === 6.89;
+  });
+  K.check('The diode sketch: silicon stays near zero until its knee at 0.6 to 0.7 V and germanium until 0.2 to 0.3 V; past each knee the current climbs steeply; reversed, germanium leaks more', () =>
+    fwd('si', 0.55) < 0.02 && fwd('si', 0.7) > 0.1 && fwd('ge', 0.15) < 0.02 && fwd('ge', 0.3) > 0.1 && fwd('si', 0.76) > 2 * fwd('si', 0.72) &&
+    near(fwd('si', 0), 0, 1e-12) && rev('ge', -1) > rev('si', -1) && rev('si', -1) > 0);
+  K.check('Every typed answer is worked from its rule (2.77 mA, 2.10 mA, 2.94 W, −6.01 A, 0.383 A, 6.89 W); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade(d.answer + ' ' + d.unit, sp);
+      return r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '2.77,2.1,2.94,-6.01,0.383,6.89');
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('Each puzzle with choices has its answer among two or three choices, or one per line of the working when spotting the slip, and a hint for each wrong one', () =>
+    STEPS.every((d) => d.kind !== 'pick' || (d.opts.length >= 2 && (d.id === 'spot' ? d.opts.length === SPOT.lines.length : d.opts.length <= 3) && d.opts.indexOf(d.want) >= 0 && d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o])))));
+  K.check('Spot the slip: line 4 drops I₁\'s minus, so it ends I₁ = 3 A where the rule gives −3 A; lines 1 to 3 match their rules (8I₁ + 6I₂ = 24, 6I₁ + 9I₂ = 54, 36I₂ = 288 so I₂ = 8 A), and line 5 adds I₁ + I₂ as written, 3 + 8 = 11 A, where the right sum is −3 + 8 = 5 A', () => {
+    const v = EXS, s = SX, bad = SPOT.lines, okL = SPOT_OK.lines, val = (t) => +t.split('=').pop().replace(/[^0-9.−]/g, '').replace('−', '-');
+    return bad.length === 5 && bad[SLIP - 1] !== okL[SLIP - 1] && [0, 1, 2].every((k) => bad[k] === okL[k]) &&
+      s.a === v.rb + v.rd && s.b === v.rd && s.d === v.rd && s.e === v.rc + v.rd && s.c === v.eb && s.f === v.ec &&
+      s.det === s.a * s.e - s.b * s.d && s.det === 36 && s.top === 288 && near(s.I2, 8, 1e-12) && near(s.I1, -3, 1e-12) &&
+      near(v.eb - v.rb * s.I1 - v.rd * s.Id, 0, 1e-9) && near(v.ec - v.rc * s.I2 - v.rd * s.Id, 0, 1e-9) &&
+      bad[0] === '24 = 2I₁ + 6(I₁ + I₂), so 8I₁ + 6I₂ = 24' && bad[1] === '54 = 3I₂ + 6(I₁ + I₂), so 6I₁ + 9I₂ = 54' && val(bad[2]) === 8 &&
+      val(okL[3]) === -3 && val(bad[3]) === 3 && near(SPOT.i1, -SX.I1, 1e-12) &&
+      val(bad[4]) === SPOT.i1 + s.I2 && val(bad[4]) === 11 && val(okL[4]) === 5 && near(SPOT_OK.id, s.Id, 1e-12) && SPOT_FIX.indexOf('5 A') > 0;
+  });
+  K.check('Spot the slip is one pick among the five lines, the slipped line its answer, with a hint for every other line; the picture draws all five lines, and only once it is answered outlines the slip and writes the right result', () => {
+    const i = IX('Spot the slip'), d = STEPS[i], a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return i === STEPS.length - 1 && d.kind === 'pick' && d.opts.length === SPOT.lines.length && d.want === 'Line ' + SLIP &&
+      d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o])) && d.read === d.task && d.task === 'Which line holds the slip?' &&
+      SPOT.lines.every((s) => a.texts.indexOf(s) >= 0) && !a.slipBox && b.slipBox && a.texts.indexOf(SPOT_FIX) < 0 && b.texts.indexOf(SPOT_FIX) >= 0;
+  });
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

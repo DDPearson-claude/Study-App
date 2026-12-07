@@ -213,6 +213,8 @@
   // x² + 5x − 36: its bracket numbers (9 and −4) and the formula's b² − 4ac (169, root 13).
   const sg = (v) => (v < 0 ? '− ' : '+ ') + num(Math.abs(v));
   const QA_D = QA[1] * QA[1] - 4 * QA[0] * QA[2], QA_S = Math.sqrt(QA_D), QA_R = roots(QA[0], QA[1], QA[2]), QA_P = QA_R.map((r) => -r);
+  const QA_PAIRS = [];
+  for (let k = 1; k * k <= Math.abs(QA[2]); k++) if (Math.abs(QA[2]) % k === 0) QA_PAIRS.push([k, Math.abs(QA[2]) / k]);
   const QPOLY = '_x_² ' + sg(QA[1]) + '_x_ ' + sg(QA[2]), QBR = '(_x_ ' + sg(QA_P[0]) + ')(_x_ ' + sg(QA_P[1]) + ')';
   // The strip's first and last readings fix its law.
   const ST_L = law2(PTS[0], PTS[PTS.length - 1]);
@@ -238,18 +240,18 @@
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   const STEPS = [
     { show: true, pic: 'pre', name: 'Prefixes', vb: 292, dur: 3.6,
-      text: 'You know these from your meter. A prefix is just a power of ten. M is 10⁶, k is 10³, m is 10⁻³ and μ is 10⁻⁶. Each rung of the ladder is 1000 times the one below. So swap each prefix for its power of ten before you calculate. Take 2.4 mA through a 4.7 kΩ resistor. First, 2.4 mA is ' + num(si(2.4, 'm')) + ' A. Next, 4.7 kΩ is ' + num(si(4.7, 'k')) + ' Ω. Last, V = IR = ' + num(si(2.4, 'm')) + ' × ' + num(si(4.7, 'k')) + ' = ' + num(vEx()) + ' V.' },
+      text: 'You know these from your meter. A prefix is just a power of ten. M is 10⁶, k is 10³, m is 10⁻³ and μ is 10⁻⁶. Each rung is 1000 times the one below. So count the rungs. Each rung up divides the number by 1000. Each rung down multiplies it by 1000. Take 2.4 mA through 4.7 kΩ. First, A is one rung up from mA: 2.4 ÷ 1000 = ' + num(si(2.4, 'm')) + ' A. Next, Ω is one rung down from kΩ: 4.7 × 1000 = ' + num(si(4.7, 'k')) + ' Ω. Last, V = IR = ' + num(si(2.4, 'm')) + ' × ' + num(si(4.7, 'k')) + ' = ' + num(vEx()) + ' V.' },
     { show: true, pic: 'tri', name: 'The VIR triangle', vb: 250, dur: 3.6,
       text: 'How do you get R on its own in V = IR? Use the triangle. V sits at the top. I and R sit side by side at the bottom. Cover the one you want and read what is left. Side by side means multiply. One over the other means divide. Cover V and you see I and R, so V = I × R. Cover I and you see V over R, so I = V ÷ R. Cover R and you see V over I, so R = V ÷ I.' },
-    { show: true, pic: 'rearr', name: 'Use the triangle', vb: 290, dur: 3.6,
-      text: 'Now use it with numbers. Take ' + num(RE_V) + ' V across a resistor with 600 μA through it. First, cover R in the triangle. That leaves V over I, so R = V ÷ I. Next, write 600 μA as ' + num(RE_I) + ' A. Last, divide: ' + num(RE_V) + ' ÷ ' + num(RE_I) + ' = ' + num(RE_R, 0) + ' Ω. That is ' + num(RE_R / 1000) + ' kΩ.' },
+    { show: true, pic: 'rearr', name: 'Use the triangle', vb: 312, dur: 3.6,
+      text: 'Now use it with numbers. Take ' + num(RE_V) + ' V across a resistor with 600 μA through it. First, cover R in the triangle. That leaves V over I, so R = V ÷ I. Next, A is two rungs up from μA, so divide by 1000 twice: 600 ÷ 1000 ÷ 1000 = ' + num(RE_I) + ' A. Last, divide: ' + num(RE_V) + ' ÷ ' + num(RE_I) + ' = ' + num(RE_R, 0) + ' Ω. kΩ is one rung up: ' + num(RE_R, 0) + ' ÷ 1000 = ' + num(RE_R / 1000) + ' kΩ.' },
     { kind: 'typed', pic: 'res', name: 'Find the resistor', vb: 270, rdur: 1.9,
       ans: 'res', alabel: 'Resistance', unit: 'kΩ', answer: RES, decimals: 1, want: '2.4 kΩ', mark: '2.4 kΩ',
       slips: [{ value: +(1.8 / 0.75 / 1000).toFixed(4), hint: 'That takes μ as milli. 750 μA is 0.00075 A, not 0.75 A.' },
         { value: Math.round(ohm(1.8, si(750, 'μ'))), hint: 'That is the answer in ohms. Divide by 1000 for kΩ.' }],
       task: 'A resistor drops 1.8 V while 750 μA flows through it. What is its resistance in kΩ?',
-      hint: 'First turn 750 μA into amps. μ means 10⁻⁶. More in Powers and roots, Powers of ten and prefixes.',
-      why: 'First, cover R in the VIR triangle: R = V ÷ I. Next, write 750 μA as 750 × 10⁻⁶ = 0.00075 A. Last, divide: R = 1.8 ÷ 0.00075 = 2400 Ω. That is 2.4 kΩ.' },
+      hint: 'Cover R in the triangle: R = V ÷ I. Then put 750 μA into amps. A is two rungs up from μA, so divide by 1000 twice. More in Powers and roots, Powers of ten and prefixes.',
+      why: 'First, cover R in the VIR triangle: R = V ÷ I. Next, A is two rungs up from μA: 750 ÷ 1000 ÷ 1000 = 0.00075 A. Last, divide: R = 1.8 ÷ 0.00075 = 2400 Ω. kΩ is one rung up: 2400 ÷ 1000 = 2.4 kΩ.' },
     { show: true, pic: 'mul', name: 'Multiplying adds', vb: 196, dur: 3.6,
       text: 'An *index* is the small raised number. It counts how many copies are multiplied together. So b' + SUP(TL[0]) + ', read "b to the power ' + TL[0] + '", is just ' + TL[0] + ' b\'s multiplied in a row. Multiply by b' + SUP(TL[1]) + ' and ' + TL[1] + ' more join the row. Now there are ' + mulI(TL[0], TL[1]) + '. So the rule is: multiplying adds the indices. b' + SUP(TL[0]) + ' × b' + SUP(TL[1]) + ' = b' + SUP(mulI(TL[0], TL[1])) + ', because ' + TL[0] + ' + ' + TL[1] + ' = ' + mulI(TL[0], TL[1]) + '.' },
     { show: true, pic: 'div', name: 'Dividing takes away', vb: 196, dur: 3.6,
@@ -273,7 +275,7 @@
     { show: true, pic: 'logpow', name: 'The power rule', vb: 232, dur: 3.6,
       text: 'The *power rule*: a power inside a log drops down to the front and multiplies. So log p² = 2 log p, and log p³ = 3 log p. It works because a log is a power, and a power of a power multiplies. If a number is already in front, multiply the two. 6 log p² = 6 × 2 log p = 12 log p. 2 log p³ = 2 × 3 log p = 6 log p.' },
     { show: true, pic: 'logwork', name: 'Logs worked to a number', vb: 334, dur: 3.6,
-      text: 'Now the whole question: (6 log p² − 2 log p³) ÷ 4 log p. First, drop each power to the front. The top becomes 12 log p − 6 log p. Next, combine the top. Treat log p like x: 12x − 6x = 6x. So the top is 6 log p. Last, log p is on the top and the bottom, so it cancels. That leaves 6 ÷ 4 = 1.5.' },
+      text: 'Now the whole question: (6 log p² − 2 log p³) ÷ 4 log p. First, drop each power to the front: 6 log p² − 2 log p³ = 12 log p − 6 log p. Next, combine the top. Treat log p like x: 12x − 6x = 6x. So the top is 6 log p. Last, log p is on the top and the bottom, so it cancels. That leaves 6 ÷ 4 = 1.5.' },
     { kind: 'typed', pic: 'logq', name: 'Logs to a number', vb: (sv) => (sv ? 204 : 98), rdur: 1.7,
       ans: 'logv', alabel: 'Value', unit: '', answer: +LOGV.toFixed(2), accept: [LOGV], decimals: 2, want: '2.33', mark: '2.33',
       slips: [{ value: +((powI(4, 5) + powI(2, 3)) / powI(3, 2)).toFixed(2), hint: 'The minus became a plus. 20 log m − 6 log m is 14 log m.' },
@@ -288,7 +290,7 @@
       read: 'A composite strip stretches as it is loaded from 4 N to 28 N. Its seven readings lie on a straight line, l = mF + c. The gradient m tilts the line. It is the stretch in cm for each newton. The intercept c lifts it. It is the length with no load. Set to l = 2.25F + 36, the line passes through all seven points.',
       still: { grad: 2.25, icpt: 36 } },
     { show: true, pic: 'two', name: 'Two readings fix it', vb: 304, dur: 3.6,
-      text: 'You do not need the graph. Any two readings fix a straight line, just as two points fix a ruler. Take the first and the last: ' + PTS[0][1] + ' cm at ' + PTS[0][0] + ' N and ' + PTS[6][1] + ' cm at ' + PTS[6][0] + ' N. First, put each into `l = mF + c`. Next, take one from the other, so c cancels: `' + (PTS[6][1] - PTS[0][1]) + ' = ' + (PTS[6][0] - PTS[0][0]) + 'm`, and `m = ' + num(ST_L.a) + '`. Last, put m back: `' + PTS[0][1] + ' = ' + num(ST_L.a * PTS[0][0]) + ' + c`, so `c = ' + num(ST_L.b) + '`. The law is `l = ' + num(ST_L.a) + 'F + ' + num(ST_L.b) + '`.' },
+      text: 'You do not need the graph. Any two readings fix a straight line, just as two points fix a ruler. Take the first and the last: ' + PTS[0][1] + ' cm at ' + PTS[0][0] + ' N and ' + PTS[6][1] + ' cm at ' + PTS[6][0] + ' N. First, put each into `l = mF + c`: `' + PTS[6][1] + ' = ' + PTS[6][0] + 'm + c` and `' + PTS[0][1] + ' = ' + PTS[0][0] + 'm + c`. Next, take one from the other, so c cancels: `' + (PTS[6][1] - PTS[0][1]) + ' = ' + (PTS[6][0] - PTS[0][0]) + 'm`, so `m = ' + (PTS[6][1] - PTS[0][1]) + ' ÷ ' + (PTS[6][0] - PTS[0][0]) + ' = ' + num(ST_L.a) + '`. Last, put m back: `' + PTS[0][1] + ' = ' + num(ST_L.a * PTS[0][0]) + ' + c`, so `c = ' + num(ST_L.b) + '`. The law is `l = ' + num(ST_L.a) + 'F + ' + num(ST_L.b) + '`.' },
     { kind: 'typed', pic: 'pulley', name: 'Two readings', vb: 324, rdur: 2.0,
       ans: 'pa', alabel: 'Gradient a', unit: '', answer: +PUL_L.a.toFixed(2), decimals: 2, want: '0.6', mark: '= 0.6',
       slips: [{ value: +(30 / 18).toFixed(2), hint: 'That is the change in W ÷ the change in P, upside down. Divide the change in P by the change in W.' },
@@ -308,11 +310,11 @@
     { show: true, pic: 'area', name: 'Grouping', vb: 318, dur: 3.6,
       text: 'Sometimes no factor is shared by every term. Then pair the terms up. Take 2ax + 6ay + bx + 3by. First, pair them: (2ax + 6ay) + (bx + 3by). Next, take each pair\'s factor out, as you just did: 2a(x + 3y) + b(x + 3y). Last, both parts now share (x + 3y), so take that out too. That gives (2a + b)(x + 3y). The four parts fit one rectangle, 2a + b tall and x + 3y wide.' },
     { show: true, pic: 'factq', name: 'Factorise a quadratic', vb: 262, dur: 3.8,
-      text: 'A *quadratic* has an x² in it, read "x squared". Take ' + strip(QPOLY) + '. To factorise it, ask: which two numbers multiply to ' + num(QA[2]) + ' and add to ' + num(QA[1]) + '? First, list the pairs that multiply to ' + num(-QA[2]) + '. Next, pick the pair that adds to ' + num(QA[1]) + ' when one is negative: ' + num(QA_P[0]) + ' and ' + num(QA_P[1]) + '. Last, put them in brackets: ' + strip(QBR) + '. Expand it to check.' },
+      text: 'A *quadratic* has an x² in it, read "x squared". Take ' + strip(QPOLY) + '. To factorise it, ask: which two numbers multiply to ' + num(QA[2]) + ' and add to ' + num(QA[1]) + '? First, list the pairs that multiply to ' + num(-QA[2]) + ': ' + QA_PAIRS.map((r) => r[0] + ' × ' + r[1]).join(', ') + '. Next, pick the pair that adds to ' + num(QA[1]) + ' when one is negative: ' + num(QA_P[0]) + ' + (' + num(QA_P[1]) + ') = ' + num(QA_P[0] + QA_P[1]) + '. Last, put them in brackets: ' + strip(QBR) + '. Expand it to check.' },
     { show: true, pic: 'quad', name: 'Where the curve crosses zero', vb: 324, dur: 3.8,
       text: 'Now solve ' + strip(QPOLY) + ' = 0. One fact does it: if two numbers multiply to zero, one of them is zero. First, write it as ' + strip(QBR) + ' = 0. Next, set each bracket to zero: x ' + sg(QA_P[0]) + ' = 0 or x ' + sg(QA_P[1]) + ' = 0. Last, solve each: x = ' + num(QA_R[0]) + ' or x = ' + num(QA_R[1]) + '. These are the *roots*. On the graph, they are where the curve crosses the x-axis.' },
     { show: true, pic: 'qform', name: 'The quadratic formula', vb: 282, dur: 3.6,
-      text: 'What if a quadratic will not factorise? The *quadratic formula* solves any one that has roots. Write it as ax² + bx + c = 0. Then `x = (−b ± √(b² − 4ac)) ÷ 2a`. Read ± as "plus or minus": it gives both roots. Here it is on ' + strip(QPOLY) + ' = 0. First, read off a = ' + QA[0] + ', b = ' + QA[1] + ' and c = ' + num(QA[2]) + '. Next, b² − 4ac = ' + QA_D + ', whose root is ' + num(QA_S) + '. Last, x = (' + num(-QA[1]) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * QA[0] + ', so ' + num(QA_R[1]) + ' or ' + num(QA_R[0]) + '. Just what the brackets gave.' },
+      text: 'What if a quadratic will not factorise? The *quadratic formula* solves any one that has roots. Write it as ax² + bx + c = 0. Then `x = (−b ± √(b² − 4ac)) ÷ 2a`. Read ± as "plus or minus": it gives both roots. Here it is on ' + strip(QPOLY) + ' = 0. First, read off a = ' + QA[0] + ', b = ' + QA[1] + ' and c = ' + num(QA[2]) + '. Next, b² − 4ac = ' + QA[1] * QA[1] + ' ' + sg(-4 * QA[0] * QA[2]) + ' = ' + QA_D + ', whose root is ' + num(QA_S) + '. Last, x = (' + num(-QA[1]) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * QA[0] + ', so ' + num(QA_R[1]) + ' or ' + num(QA_R[0]) + '. Just what the brackets gave.' },
     { show: true, pic: 'formula', name: 'The formula worked', vb: 324, dur: 3.6,
       text: 'Now use it on a real problem. Say a radius r gives ' + FQ[0] + 'r² + ' + FQ[1] + 'r = ' + -FQ[2] + '. First, take ' + -FQ[2] + ' from both sides: ' + FQ[0] + 'r² + ' + FQ[1] + 'r − ' + -FQ[2] + ' = 0. So a = ' + FQ[0] + ', b = ' + FQ[1] + ' and c = ' + num(FQ[2]) + '. Next, b² − 4ac = ' + FQ[1] * FQ[1] + ' + ' + -4 * FQ[0] * FQ[2] + ' = ' + FQ_D + ', whose root is ' + num(Math.sqrt(FQ_D), 2) + '. Last, r = (' + num(-FQ[1]) + ' + ' + num(Math.sqrt(FQ_D), 2) + ') ÷ ' + 2 * FQ[0] + ' = ' + num(sig3(FQ_R[1])) + '. The minus root gives ' + num(sig3(FQ_R[0])) + '. No radius is negative, so reject it.' },
     { kind: 'typed', pic: 'tank', name: 'The tank', vb: 324, rdur: 2.3,
@@ -334,18 +336,18 @@
       hint: 'First set the two right-hand sides equal: x² + 6x − 5 = 2x − 5. More in Linear systems, Where two lines meet.',
       why: 'First, set them equal: x² + 6x − 5 = 2x − 5. Next, take 2x − 5 from both sides: x² + 4x = 0, so x(x + 4) = 0. Last, x = 0 or x = −4. At x = −4 the line gives y = 2 × −4 − 5 = −13.' },
     { show: true, pic: 'logadd', name: 'Adding logs', vb: 240, dur: 3.6,
-      text: 'A log is an index, so the index laws carry over. Multiplying adds indices, so adding logs multiplies inside. The rule: log a + log b = log(ab). Read log(ab) as "log of a times b". Take log ' + LA[0] + ' + log ' + LA[1] + '. First, multiply inside: log(' + LA[0] + ' × ' + LA[1] + '). Next, work it out: log ' + LA_P + '. Last, check it with numbers: ' + LGS(LA[0]) + ' + ' + LGS(LA[1]) + ' = ' + LGS(LA_P) + ', and log ' + LA_P + ' is ' + LGS(LA_P) + ' too.' },
-    { show: true, pic: 'logsub', name: 'Taking a log away', vb: 240, dur: 3.6,
-      text: 'Dividing subtracts indices, so taking a log away divides inside. The rule: log a − log b = log(a ÷ b). Take log ' + LA_P + ' − log ' + LA[2] + '. First, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Next, work it out: log ' + LA_Q + '. Last, ask what power of 10 gives ' + LA_Q + '. The answer is ' + num(Math.log10(LA_Q)) + '.' },
+      text: 'A log is an index, so the index laws carry over. Multiplying adds indices, so adding logs multiplies inside. The rule: log a + log b = log(ab). Read log(ab) as "log of a times b". Take log ' + LA[0] + ' + log ' + LA[1] + '. First, multiply inside: log(' + LA[0] + ' × ' + LA[1] + '). Next, work it out: ' + LA[0] + ' × ' + LA[1] + ' = ' + LA_P + ', so log ' + LA_P + '. Last, check it with numbers: ' + LGS(LA[0]) + ' + ' + LGS(LA[1]) + ' = ' + LGS(LA_P) + ', and log ' + LA_P + ' is ' + LGS(LA_P) + ' too.' },
+    { show: true, pic: 'logsub', name: 'Taking a log away', vb: 340, dur: 4.3,
+      text: 'Dividing subtracts indices, so taking a log away divides inside. The rule: log a − log b = log(a ÷ b). Take log ' + LA_P + ' − log ' + LA[2] + '. First, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Next, work it out: ' + LA_P + ' ÷ ' + LA[2] + ' = ' + LA_Q + ', so log ' + LA_Q + '. Last, ask what power of 10 gives ' + LA_Q + '. The answer is ' + num(Math.log10(LA_Q)) + '. Now all three log laws fit in one line. A × inside the log becomes a + outside, a ÷ becomes a −, and a power drops to the front.' },
     { show: true, pic: 'logsum', name: 'No law for a sum', vb: 180, dur: 3.6,
       text: 'Watch for one trap. There is no law for the log of a sum. log(' + LA[0] + ' + ' + LA[1] + ') does not split into log ' + LA[0] + ' + log ' + LA[1] + '. Check it with numbers. log(' + LA[0] + ' + ' + LA[1] + ') is log ' + (LA[0] + LA[1]) + ', about ' + num(Math.log10(LA[0] + LA[1]), 3) + '. log ' + LA[0] + ' + log ' + LA[1] + ' is log ' + LA_P + ', about ' + num(Math.log10(LA_P), 3) + '. They are not equal. So a log of a sum stays whole.' },
     { kind: 'pick', pic: 'logpick', name: 'Simplest form', vb: (sv) => (sv ? 190 : 84), rdur: 1.9,
       task: 'Write log a + log b − log(a + b) as simply as you can.',
       opts: ['log(ab ÷ (a + b))', 'log(ab − a − b)', '0'], want: 'log(ab ÷ (a + b))',
-      hint: 'First join log a + log b into one log. More in Exponentials and logarithms, The log laws and decibels.',
-      hints: { 'log(ab − a − b)': 'Taking away a log divides inside. It does not subtract.',
+      hint: 'Read the one line backwards: a + outside becomes a × inside, and a − becomes a ÷. So first join log a + log b into one log. More in Exponentials and logarithms, The log laws and decibels.',
+      hints: { 'log(ab − a − b)': 'A − outside becomes a ÷ inside. It does not subtract inside.',
         '0': 'That splits log(a + b) into log a + log b. Only the log of a product splits into a sum.' },
-      why: 'First, add: log a + log b = log(ab), because adding logs multiplies inside. Next, take away log(a + b). Taking a log away divides inside. Last, write it as one log: log(ab ÷ (a + b)). log(a + b) is the log of a sum, so it stays whole.' },
+      why: 'First, a + outside becomes a × inside: log a + log b = log(ab). Next, a − outside becomes a ÷ inside: log(ab) − log(a + b) = log(ab ÷ (a + b)). Last, leave a + b whole. It is a sum inside a log, and no law splits a sum.' },
     { kind: 'pick', pic: 'slip', review: true, name: 'Spot the slip', vb: 258, rdur: 1.8,
       task: 'A winch needs ' + SLIP_R[0][1] + ' N of effort to raise ' + SLIP_R[0][0] + ' N, and ' + SLIP_R[1][1] + ' N to raise ' + SLIP_R[1][0] + ' N. Its law is P = aW + b. The working finds the effort to raise ' + SLIP_W + ' N. Which line holds the slip?',
       read: 'The question is which line of the working holds the slip.',
@@ -598,11 +600,11 @@
     const A = (t) => arr(t), I = si(2.4, 'm'), R = si(4.7, 'k'), V = vEx();
     ladder((k) => A(k < 5 ? 0.4 + 0.12 * k : 1.0), [{ k: 3, a: A(1.5) }, { k: 1, a: A(2.1) }]);
     part(A(1.0), 0, () => resistor('_I_ = 2.4 mA', '4.7 kΩ', '_V_', 1));
-    [[136, '1  write mA as A', 'tl', 1.3], [158, '2.4 mA = ' + num(I) + ' A', 't', 1.5],
-      [186, '2  write kΩ as Ω', 'tl', 1.9], [208, '4.7 kΩ = ' + num(R) + ' Ω', 't', 2.1],
+    [[136, '1  mA to A: up one rung', 'tl', 1.3], [158, '2.4 ÷ 1000 = ' + num(I) + ' A', 't', 1.5],
+      [186, '2  kΩ to Ω: down one rung', 'tl', 1.9], [208, '4.7 × 1000 = ' + num(R) + ' Ω', 't', 2.1],
       [236, '3  multiply: _V_ = _IR_', 'tl', 2.5], [258, '= ' + num(I) + ' A × ' + num(R) + ' Ω', 't', 2.7], [282, '= ' + num(V) + ' V', 'nv', 3.0]]
       .forEach((r) => part(A(r[3]), 0, () => tx(124, r[0], r[1], r[2], 'start')));
-    REC.said = 'A ladder of prefixes, each a power of ten: M 10⁶, k 10³, no prefix 1, m 10⁻³, μ 10⁻⁶. Beside it a 4.7 kΩ resistor carrying 2.4 mA. Step 1, write mA as A: 2.4 mA = ' + num(I) + ' A. Step 2, write kΩ as Ω: 4.7 kΩ = ' + num(R) + ' Ω. Step 3, multiply: V = IR = ' + num(I) + ' A × ' + num(R) + ' Ω = ' + num(V) + ' V.';
+    REC.said = 'A ladder of prefixes, each a power of ten: M 10⁶, k 10³, no prefix 1, m 10⁻³, μ 10⁻⁶. Beside it a 4.7 kΩ resistor carrying 2.4 mA. Each rung up divides the number by 1000, each rung down multiplies it. Step 1, mA to A is one rung up: 2.4 ÷ 1000 = ' + num(I) + ' A. Step 2, kΩ to Ω is one rung down: 4.7 × 1000 = ' + num(R) + ' Ω. Step 3, multiply: V = IR = ' + num(I) + ' A × ' + num(R) + ' Ω = ' + num(V) + ' V.';
   }
   // The VIR triangle (Dan, 7 Dec: "V at the top, I and R at the bottom. Cover whichever one you want"):
   // the big triangle, then the three covers in turn, each with what is left and its formula.
@@ -633,12 +635,13 @@
   function drawRearr() {
     const A = (t) => arr(t);
     ladder((k) => A(k < 5 ? 0.4 + 0.1 * k : 0.9), [{ k: 4, a: A(1.9) }]);
-    part(A(0.9), 0, () => resistor('_I_ = 600 μA', num(RE_R / 1000) + ' kΩ', '_V_ = ' + num(RE_V) + ' V', A(2.8)));
+    part(A(0.9), 0, () => resistor('_I_ = 600 μA', num(RE_R / 1000) + ' kΩ', '_V_ = ' + num(RE_V) + ' V', A(2.9)));
     [[136, '1  cover _R_ in the triangle', 'tl', 1.0], [160, '_V_ over _I_ is left', 'tb', 1.2], [182, '_R_ = _V_ ÷ _I_', 'tb', 1.5],
-      [208, '2  write μA as A', 'tl', 1.9], [230, '_R_ = ' + num(RE_V) + ' V ÷ ' + num(RE_I) + ' A', 't', 2.1],
-      [256, '3  divide, then write it in kΩ', 'tl', 2.5], [278, '= ' + num(RE_R, 0) + ' Ω = ' + num(RE_R / 1000) + ' kΩ', 'nv', 2.8]]
+      [208, '2  μA to A: up two rungs', 'tl', 1.9], [230, '600 ÷ 1000 ÷ 1000 = ' + num(RE_I) + ' A', 't', 2.1],
+      [252, '_R_ = ' + num(RE_V) + ' V ÷ ' + num(RE_I) + ' A', 't', 2.3],
+      [278, '3  divide, then one rung up', 'tl', 2.6], [300, '= ' + num(RE_R, 0) + ' Ω = ' + num(RE_R / 1000) + ' kΩ', 'nv', 2.9]]
       .forEach((r) => part(A(r[3]), 0, () => tx(124, r[0], r[1], r[2], 'start')));
-    REC.said = 'The prefix ladder with μ, 10⁻⁶, marked. A resistor with ' + num(RE_V) + ' V across it and 600 μA through it. Step 1, cover R in the VIR triangle, leaving V over I: R = V ÷ I. Step 2, write μA as A: R = ' + num(RE_V) + ' V ÷ ' + num(RE_I) + ' A. Step 3, divide: ' + num(RE_R, 0) + ' Ω, which is ' + num(RE_R / 1000) + ' kΩ.';
+    REC.said = 'The prefix ladder with μ, 10⁻⁶, marked. A resistor with ' + num(RE_V) + ' V across it and 600 μA through it. Step 1, cover R in the VIR triangle, leaving V over I: R = V ÷ I. Step 2, μA to A is two rungs up: 600 ÷ 1000 ÷ 1000 = ' + num(RE_I) + ' A, so R = ' + num(RE_V) + ' V ÷ ' + num(RE_I) + ' A. Step 3, divide: ' + num(RE_R, 0) + ' Ω, and one rung up to kΩ gives ' + num(RE_R / 1000) + ' kΩ.';
   }
   function drawRes(d, st, c) {
     const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
@@ -1119,7 +1122,7 @@
   function drawLogAdd() {
     const A = (t) => arr(t);
     logTiles(A, 'log ' + LA[0], '+', 'log ' + LA[1]);
-    logSteps(A, [['multiply inside', 'log ' + LA[0] + ' + log ' + LA[1] + ' = log(' + LA[0] + ' × ' + LA[1] + ')'], ['work it out', 'log(' + LA[0] + ' × ' + LA[1] + ') = log ' + LA_P],
+    logSteps(A, [['multiply inside', 'log ' + LA[0] + ' + log ' + LA[1] + ' = log(' + LA[0] + ' × ' + LA[1] + ')'], ['work it out: ' + LA[0] + ' × ' + LA[1] + ' = ' + LA_P, 'log(' + LA[0] + ' × ' + LA[1] + ') = log ' + LA_P],
       ['check it with numbers', LGS(LA[0]) + ' + ' + LGS(LA[1]) + ' = ' + LGS(LA_P) + ' = log ' + LA_P]]);
     REC.said = 'Two tiles: log ' + LA[0] + ' plus log ' + LA[1] + '. Step 1, multiply inside: log(' + LA[0] + ' × ' + LA[1] + '). Step 2, work it out: log ' + LA_P + '. Step 3, check it with numbers: ' + LGS(LA[0]) + ' + ' + LGS(LA[1]) + ' = ' + LGS(LA_P) + ', which is log ' + LA_P + '.';
   }
@@ -1127,9 +1130,13 @@
   function drawLogSub() {
     const A = (t) => arr(t), one = Math.log10(LA_Q);
     logTiles(A, 'log ' + LA_P, '−', 'log ' + LA[2]);
-    logSteps(A, [['divide inside', 'log ' + LA_P + ' − log ' + LA[2] + ' = log(' + LA_P + ' ÷ ' + LA[2] + ')'], ['work it out', 'log(' + LA_P + ' ÷ ' + LA[2] + ') = log ' + LA_Q],
+    logSteps(A, [['divide inside', 'log ' + LA_P + ' − log ' + LA[2] + ' = log(' + LA_P + ' ÷ ' + LA[2] + ')'], ['work it out: ' + LA_P + ' ÷ ' + LA[2] + ' = ' + LA_Q, 'log(' + LA_P + ' ÷ ' + LA[2] + ') = log ' + LA_Q],
       ['ask what power of 10 gives ' + LA_Q, 'log ' + LA_Q + ' = ' + num(one) + ', because 10' + SUP(one) + ' = ' + LA_Q]]);
-    REC.said = 'Two tiles: log ' + LA_P + ' minus log ' + LA[2] + '. Step 1, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Step 2, work it out: log ' + LA_Q + '. Step 3, log ' + LA_Q + ' = ' + num(one) + ', because 10' + SUP(one) + ' = ' + LA_Q + '.';
+    // The log laws in one line: what a ×, a ÷ and a power inside the log become outside it.
+    part(A(3.1), 0, () => { box(28, 250, 284, 82, 'band', 8); tx(170, 272, 'the log laws in one line', 'tl k-nohalo'); });
+    [['× inside becomes + outside', 3.3], ['÷ inside becomes − outside', 3.5], ['a power drops to the front', 3.7]]
+      .forEach((r, k) => part(A(r[1]), 0, () => tx(170, 294 + 18 * k, r[0], 't k-nohalo')));
+    REC.said = 'Two tiles: log ' + LA_P + ' minus log ' + LA[2] + '. Step 1, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Step 2, work it out: log ' + LA_Q + '. Step 3, log ' + LA_Q + ' = ' + num(one) + ', because 10' + SUP(one) + ' = ' + LA_Q + '. The log laws in one line: a × inside becomes a + outside, a ÷ inside becomes a − outside, and a power drops to the front.';
   }
   // The trap: a log of a sum does not split.
   function drawLogSum() {

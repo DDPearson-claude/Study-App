@@ -1,0 +1,1432 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .v { font-style: italic; }
+  sup { font-size: .72em; line-height: 0; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Labels carry a halo of the page colour, so a line passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene .v { font-style: italic; }
+  /* Axes, the circle's edge and the angle's small arc. */
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .ax2 { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .scene .edge { fill: none; stroke: var(--k-muted); stroke-width: 1.6; }
+  .scene .edge2 { fill: none; stroke: var(--k-muted); stroke-width: 1.6; stroke-dasharray: 6 5; }
+  .scene .wg { fill: none; stroke: var(--k-ink); stroke-width: 1.5; }
+  /* The arrow (ink), the arc it sweeps (amber), a tick for each radius of arc. */
+  .scene .arm { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .scene .arm2 { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
+  .scene .hd { fill: var(--k-ink); stroke: none; }
+  .scene .tipd { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .sw { fill: none; stroke: var(--k-amber-line); stroke-width: 4.5; stroke-linecap: round; }
+  .scene .rt { stroke: var(--k-ink); stroke-width: 2.2; stroke-linecap: round; }
+  /* The tip's height (navy) and width (teal), and the waves they draw. */
+  .scene .ht { stroke: var(--k-accent2); stroke-width: 3.5; stroke-linecap: round; }
+  .scene .wd { stroke: var(--k-accent); stroke-width: 4; stroke-linecap: round; }
+  .scene .cl { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .scene .tr1 { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .tr2 { fill: none; stroke: var(--k-accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .tr3 { fill: none; stroke: var(--k-ink); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .hd3 { fill: var(--k-ink); stroke: none; }
+  .scene .asy { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .scene .pen1 { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .pen2 { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .pen3 { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .grip { fill: transparent; stroke: var(--k-accent2); stroke-width: 2.5; cursor: grab; }
+  /* The plate and its sector, the wheel and the road. */
+  .scene .plate { fill: var(--k-sunk); stroke: var(--k-muted); stroke-width: 1.6; }
+  .scene .sec { fill: var(--k-fill2); stroke: none; }
+  .scene .road { stroke: var(--k-strong); stroke-width: 2.5; }
+  .scene .lay { stroke: var(--k-amber-line); stroke-width: 5; stroke-linecap: butt; }
+  .scene .tyre { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 4; }
+  .scene .spoke { stroke: var(--k-muted); stroke-width: 2; stroke-linecap: round; }
+  .scene .hub { fill: var(--k-ink); stroke: none; }
+  .scene .mk { fill: var(--k-amber-line); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .brk { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .ext { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .scene .ldr { stroke: var(--k-muted); stroke-width: 1.2; }
+  .scene .turn { fill: none; stroke: var(--k-muted); stroke-width: 2; }
+  .scene .hdm { fill: var(--k-muted); stroke: none; }
+  /* Triangles: sides in ink, the side asked for dashed amber, a side found in navy. */
+  .scene .side { stroke: var(--k-ink); stroke-width: 2.5; stroke-linecap: round; }
+  .scene .side2 { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+  .scene .ask { stroke: var(--k-amber-line); stroke-width: 3; stroke-dasharray: 7 5; stroke-linecap: round; }
+  .scene .dr { stroke: var(--k-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .sq { fill: none; stroke: var(--k-ink); stroke-width: 1.4; }
+  /* Formula triangles (SOH CAH TOA, s = rθ): the outline, and the letter covered. */
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  /* Phasors: the two drawn tip to tail (ink), the resultant (navy). */
+  .scene .ph { stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .scene .res { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+  .scene .resq { stroke: var(--k-accent2); stroke-width: 2.5; stroke-dasharray: 7 5; }
+  .scene .hdr { fill: var(--k-accent2); stroke: none; }
+  /* Solids: faces, the end face in the highlight colour, the end face carried along the bar. */
+  .scene .fc { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .tp { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .en0 { fill: var(--k-sunk); stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .endf { fill: var(--k-fill2); stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .ghost { fill: var(--k-fill2); stroke: var(--k-accent2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .dia { stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .ball { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2.5; }
+  .scene .eq { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  .scene .eqb { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  /* Spot the slip: the slipped line in red, struck through once found. */
+  .scene .bad { font: 400 14px var(--k-font); fill: var(--k-warn); }
+  .scene .strk { stroke: var(--k-warn); stroke-width: 2; stroke-linecap: round; }
+  .scene .t { font: 400 14px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .at { font: 600 13px var(--k-font); fill: var(--k-muted); }
+  .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
+  .scene .big { font: 700 18px var(--k-font); fill: var(--k-ink); }
+  .scene .big.nv { fill: var(--k-accent2); }
+  /* The three readouts wrap onto two rows on a phone, each word whole. */
+  .outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }
+  .outs > * { min-width: 0; }
+  /* The working under a picture, row by row. */
+  .ro { border-left: 3px solid var(--k-accent2); padding: 4px 0 4px 12px; }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .end { font-weight: 700; color: var(--k-accent2); }
+  .ctl > * + * { margin-top: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .answers .k-answer { max-width: 20rem; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.05rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">An arrow turning on a circle, then each method worked on a real question.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 238" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g></svg>
+    <div class="k-readouts outs" id="outs"></div>
+    <div class="ctl" id="ctl">
+      <div id="c-ang"></div>
+      <div id="c-tan"></div>
+    </div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every value is an example. The bar and the shaft are sketches, not to scale.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = '\u00A0';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  // Thousands grouped with commas: 3375 -> 3,375.
+  const grp = (v) => num(Math.round(v), 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const SUPS = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  // Standard form to s significant figures: 0.00081 -> 8.10 × 10⁻⁴.
+  function sci(v, s) {
+    const e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e);
+    return m.toFixed(s - 1) + ' × 10' + String(e).split('').map((ch) => SUPS[ch]).join('');
+  }
+  // Sources the checks restate (the lesson's own).
+  const SRC_ANG = 'https://openstax.org/books/precalculus-2e/pages/5-1-angles';
+  const SRC_CALC = 'https://openstax.org/books/calculus-volume-3/pages/c-review-of-pre-calculus';
+
+  // ---------- the rules (pure) ----------
+  const PI = Math.PI, TAU = 2 * Math.PI, RAD = Math.PI / 180, DEG = 180 / Math.PI;
+  const cosD = (a) => Math.cos(a * RAD), sinD = (a) => Math.sin(a * RAD);
+  const toRad = (d) => d * PI / 180, toDeg = (r) => r * 180 / PI;
+  const arcLen = (r, th) => r * th;                 // s = rθ, θ in radians
+  const secArea = (r, th) => 0.5 * r * r * th;      // ½r²θ, θ in radians
+  // Tan is height ÷ width; it has no value where the width is zero.
+  const tanOf = (a) => (Math.abs(cosD(a)) < 1e-9 ? null : sinD(a) / cosD(a));
+  const R_MM = 75;                                  // the arrow on screen 1, mm
+  // Screen 2: 42° in radians.
+  const D42 = 42, A42 = toRad(D42);
+  // Screens 3 and 4: a 75 mm plate cut to a 1.2 rad sector.
+  const PLATE = 75, SEC = 1.2, SEC_DEG = toDeg(SEC);
+  const ARC90 = arcLen(PLATE, SEC), AREA = secArea(PLATE, SEC);
+  // Screens 5 and 6: a road wheel of 300 mm rolling radius at 45 km/h.
+  const RR = 0.3, CIRC = TAU * RR, PER_KM = 1000 / CIRC, V_MS = 45000 / 3600, REVS = V_MS / CIRC;
+  const REVS2 = +REVS.toFixed(2), OMEGA = TAU * REVS2, OMEGA_VR = V_MS / RR;
+  // Screen 7: a hypotenuse of 8 m at 38°.
+  const HYP = 8, A38 = 38, OPP38 = HYP * sinD(A38), ADJ38 = HYP * cosD(A38);
+  // Screen 8: an adjacent side of 90 m and 25°.
+  const ADJ25 = 90, A25 = 25, OPP25 = ADJ25 * Math.tan(A25 * RAD);
+  // Screen 9: the cosine rule with 6 m and 3.5 m at 125°, then the sine rule.
+  const SB = 6, SC = 3.5, SA = 125;
+  const A2 = SB * SB + SC * SC - 2 * SB * SC * cosD(SA), SIDE_A = Math.sqrt(A2);
+  const ANG_C = Math.asin(SC * sinD(SA) / SIDE_A) * DEG, ANG_B = 180 - SA - ANG_C;
+  // Screens 10 and 14: phasors of 80 V and 200 V with 140° at the join.
+  const P1 = 80, P2 = 200, PJ = 140;
+  const RES2 = P1 * P1 + P2 * P2 - 2 * P1 * P2 * cosD(PJ), RES = Math.sqrt(RES2);
+  const RES1 = +RES.toFixed(1), RES_ANG = Math.asin(P2 * sinD(PJ) / RES1) * DEG;
+  // Screens 11 and 12: a bar, a shaft and a ball bearing (lengths in metres, then mm for the ball).
+  const BAR = [0.9, 0.06, 0.015], BAR_V = BAR[0] * BAR[1] * BAR[2];
+  const BAR_S = 2 * (BAR[0] * BAR[1] + BAR[0] * BAR[2] + BAR[1] * BAR[2]);
+  const SH_R = 0.025, SH_L = 0.4, SHAFT_V = PI * SH_R * SH_R * SH_L, SHAFT_SIDE = TAU * SH_R * SH_L;
+  const SHAFT_S = SHAFT_SIDE + 2 * PI * SH_R * SH_R;
+  const BALL_D = 30, BALL_R = BALL_D / 2, BALL_V = 4 / 3 * PI * Math.pow(BALL_R, 3), BALL_S = 4 * PI * BALL_R * BALL_R;
+  // Screen 13: an isosceles frame, base angles 0.7 rad, height 60 mm (ISO_A is the same angle in degrees, for drawing).
+  const ISO_T = 0.7, ISO_A = toDeg(ISO_T), ISO_H = 60, ISO_SIDE = ISO_H / Math.sin(ISO_T);
+  // The worked examples on the SHOW screens, each on numbers of its own (never a question's).
+  const D150 = 150, A150 = toRad(D150);                                     // degrees into radians
+  const DR = 40, DTH = 0.9, DTH_DEG = toDeg(DTH), DSHARE = DTH / TAU, DAREA = secArea(DR, DTH); // a sector's area
+  const F25 = 25, OM25 = TAU * F25;                                         // turns a second into rad/s
+  const ADJ40 = 12, A40 = 40, OPP40 = ADJ40 * Math.tan(A40 * RAD);          // tan finds the opposite side
+  const FL_D = 50, FL_R = FL_D / 2, FL_V = 4 / 3 * PI * Math.pow(FL_R, 3);  // a sphere's volume
+  const HY_T = 0.9, HY_A = toDeg(HY_T), HY_H = 40, HY_SIDE = HY_H / Math.sin(HY_T); // the hypotenuse from the opposite side
+  const SIN_C = SC * sinD(SA) / SIDE_A;                                     // the sine rule on the frame
+  // Spot the slip: a winch drum 320 mm across turns 210°. Line 3 slips: it puts θ into s = rθ in degrees.
+  const SD_D = 320, SD_DEG = 210, SD_R = SD_D / 2, SD_TH = toRad(SD_DEG), SD_TH3 = +SD_TH.toFixed(3);
+  const SD_S = arcLen(SD_R, SD_TH), SD_TURN = TAU * SD_R, SD_SLIPV = arcLen(SD_R, SD_DEG);
+  // Each line: what it shows, worked by the rule it shows, and the rule it should follow.
+  const SLIP_AT = 2;
+  const SLIP_LINES = [
+    { s: '_r_ = ' + SD_D + ' ÷ 2 = ' + num(SD_R, 0) + ' mm', right: () => SD_D / 2, dp: 0 },
+    { s: '_θ_ = ' + SD_DEG + ' × π ÷ 180 = ' + num(SD_TH, 3) + ' rad', right: () => toRad(SD_DEG), dp: 3 },
+    { s: '_s_ = _rθ_ = ' + num(SD_R, 0) + ' × ' + SD_DEG + ' = ' + grp(SD_SLIPV) + ' mm', right: () => arcLen(SD_R, SD_TH3), slipped: () => arcLen(SD_R, SD_DEG), dp: 0 },
+    { s: 'One turn: 2π × ' + num(SD_R, 0) + ' = ' + grp(SD_TURN) + ' mm', right: () => TAU * SD_R, dp: 0 },
+  ];
+  const SLIP_FIX = '_s_ = _rθ_ = ' + num(SD_R, 0) + ' × ' + num(SD_TH3, 3) + ' = ' + num(SD_S, 0) + ' mm';
+  const LINES = SLIP_LINES.map((l, k) => 'Line ' + (k + 1));
+
+  // The circle screens' still: the arrow at 120°.
+  const STILL_A = 120;
+  // The shaft's two end discs, for its surface.
+  const SHAFT_ENDS = 2 * PI * SH_R * SH_R;
+  const TAN40 = Math.tan(A40 * RAD), TAN25 = Math.tan(A25 * RAD);
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const STEPS = [
+    { show: true, pic: 'circle', name: 'Turn the arrow', vb: () => (tanCtl.get() ? 346 : 238), dur: 4.2, still: { ang: STILL_A },
+      text: `How far round has the arrow turned? You can count it in degrees, or in radii of arc. One *radian* is the turn whose arc is one radius long. This arrow is ${R_MM} mm long. At ${Math.round(toDeg(1))}° its arc reads ${R_MM} mm, one radius. Each tick marks one more radius. A full turn holds 2π of them, about ${num(TAU, 2)}. So 360° is 2π rad. Turn the arrow and count the ticks.`,
+      read: `How far round has the arrow turned? You can count it in degrees, or in radii of arc. One radian is the turn whose arc is one radius long. This arrow is ${R_MM} mm long. At ${Math.round(toDeg(1))}° its arc reads ${R_MM} mm, one radius. Each tick marks one more radius. A full turn holds 2π of them, about ${num(TAU, 2)}. So 360° is 2π rad. Here the arrow has turned ${STILL_A}°. Its arc has passed ${Math.floor(toRad(STILL_A))} ticks, so the turn is ${num(toRad(STILL_A), 2)} rad.` },
+    { show: true, pic: 'deg150', name: 'Degrees into radians', vb: 192, dur: 3.8,
+      text: `How many radians is ${D150}°? Half a turn is 180°, and it is also π rad. So the rule is: multiply by π, then divide by 180. First, multiply by π: ${D150} × π = ${num(D150 * PI, 2)}. Next, divide by 180: ${num(D150 * PI, 2)} ÷ 180 = ${num(A150, 3)} rad. Last, check it on the ticks. Each tick is one radian. ${D150}° passes two ticks but not a third, so ${num(A150, 3)} rad is right.` },
+    { kind: 'typed', pic: 'deg42', name: 'Degrees to radians', vb: 180, rdur: 1.7,
+      ans: 'rad42', alabel: 'Angle', unit: 'rad', answer: +A42.toFixed(3), decimals: 3, want: '0.733 rad', mark: '0.733 rad',
+      slips: [{ value: +(D42 * DEG).toFixed(3), hint: 'That multiplies by 180 ÷ π, which turns radians into degrees. Use π ÷ 180.' },
+        { value: +(D42 * DEG).toFixed(1), hint: 'That multiplies by 180 ÷ π, which turns radians into degrees. Use π ÷ 180.' },
+        { value: +(D42 / 180).toFixed(3), hint: 'π went missing. Work out 42 × π, then divide by 180.' }],
+      task: 'Turn 42° into radians, to three decimal places.',
+      hint: 'Multiply by π first. Then divide by 180. More in Trigonometry, lesson 5.',
+      why: `First, multiply by π: 42 × π = ${num(D42 * PI, 2)}. Next, divide by 180: ${num(D42 * PI, 2)} ÷ 180 = ${num(A42, 3)} rad. Last, check it. 42° is a bit under ${num(toDeg(1), 1)}°, so the answer is a bit under one radian.` },
+    { show: true, pic: 'sector', name: 'Length of an arc', vb: 214, dur: 4.1,
+      text: `How long is the curved edge of a slice of plate? The rule is s = rθ. Read it as: arc length equals radius times angle, with the angle in radians. It is a triangle like VIR: s on top, r and θ below. This plate has a ${PLATE} mm radius, cut to ${SEC} rad. First, cover s. Then r and θ sit side by side, so s = r × θ. Next, put in the numbers: s = ${PLATE} × ${SEC} = ${num(ARC90, 0)} mm. In degrees it fails: ${num(SEC_DEG, 2)}° gives an arc longer than the whole rim.` },
+    { show: true, pic: 'secrule', name: 'Area of a sector', vb: 204, dur: 4.0,
+      text: `How much plate is in the slice? Its area is ½r²θ, with θ in radians. Read it as: half of r squared, times θ. It works because the slice is θ ÷ 2π of the whole disc, πr². Take a disc of ${DR} mm radius and a ${DTH} rad sector. First, square the radius: ${DR}² = ${grp(DR * DR)}. Next, halve it: ${grp(DR * DR / 2)}. Last, multiply by θ: ${grp(DR * DR / 2)} × ${DTH} = ${grp(DAREA)} mm².` },
+    { kind: 'typed', pic: 'secarea', name: 'The sector\'s area', vb: 214, rdur: 1.6,
+      ans: 'area', alabel: 'Area', unit: 'mm²', answer: Math.round(AREA), decimals: 0, want: '3,375 mm²', mark: '3,375 mm²',
+      slips: [{ value: Math.round(2 * AREA), hint: 'The half is missing. Area is ½r²θ.' },
+        { value: Math.round(0.5 * PLATE * SEC), hint: 'The radius needs squaring. 75² is 5,625.' },
+        { value: Math.round(secArea(PLATE, SEC_DEG)), hint: 'That puts in 68.75°, so the area is far bigger than the whole plate. Keep θ in radians.' },
+        { value: Math.round(secArea(PLATE, +SEC_DEG.toFixed(2))), hint: 'That puts in 68.75°, so the area is far bigger than the whole plate. Keep θ in radians.' }],
+      task: 'The plate has a 75 mm radius. What is the area of its 1.2 rad sector, in mm²?',
+      hint: 'Area is ½r²θ, with θ in radians. Start by squaring the 75.',
+      why: `First, square the radius: 75² = ${grp(PLATE * PLATE)}. Next, halve it: ${grp(PLATE * PLATE)} ÷ 2 = ${(PLATE * PLATE / 2).toLocaleString('en-GB')}. Last, multiply by θ: ${(PLATE * PLATE / 2).toLocaleString('en-GB')} × ${SEC} = ${grp(AREA)} mm².` },
+    { show: true, pic: 'wheel', name: 'A rolling wheel', vb: 158, dur: 4.4,
+      text: `How many times a second does a wheel turn? Each turn lays one circumference on the road. This wheel has a 300 mm rolling radius and runs at 45 km/h. First, find one turn: 2π × ${RR} = ${num(CIRC, 3)} m. Next, put the speed in m/s: 45,000 ÷ 3,600 = ${num(V_MS, 1)} m/s. Last, divide the speed by one turn: ${num(V_MS, 1)} ÷ ${num(CIRC, 3)} = ${num(REVS, 2)} turns a second. A kilometre is 1,000 ÷ ${num(CIRC, 3)} = ${num(PER_KM, 1)} turns.` },
+    { show: true, pic: 'omrule', name: 'Turns into rad/s', vb: 172, dur: 3.6,
+      text: `How fast is a shaft turning, in radians? That is its *angular velocity*, ω, read "omega". It is the angle turned each second. The rule is ω = 2πf, where f is the turns a second. Each turn is 2π radians, so you multiply by 2π. You know 2πf from reactance, X = 2πfL. That 2πf is ω. Take a pump shaft turning ${F25} times a second. First, f = ${F25}. Next, ω = 2π × ${F25} = ${num(OM25, 1)} rad/s.` },
+    { kind: 'typed', pic: 'omega', name: 'Angular velocity', vb: 172, rdur: 2.1,
+      ans: 'omega', alabel: 'Angular velocity', unit: 'rad/s', answer: +OMEGA.toFixed(1), decimals: 1, want: '41.7 rad/s', mark: '41.7 rad/s',
+      slips: [{ value: REVS2, hint: 'That is the turns a second. Each turn is 2π radians, so multiply by 2π.' },
+        { value: 45 / RR, hint: 'That divides 45 km/h by 0.3 m. Turn the speed into 12.5 m/s first.' },
+        { value: +(V_MS / 300).toFixed(4), hint: 'That uses 300 for the radius. Put it in metres, 0.3 m.' }],
+      task: 'The wheel turns 6.63 times a second. What is its angular velocity in rad/s?',
+      hint: 'Each turn is 2π radians. Multiply the 6.63 turns a second by 2π.',
+      why: `First, each turn is 2π rad, so ω = 2π × ${REVS2}. Next, work it out: ${num(TAU, 3)} × ${REVS2} = ${num(OMEGA, 1)} rad/s. Last, check it from the speed: ω = v ÷ r = ${num(V_MS, 1)} ÷ ${RR} = ${num(OMEGA_VR, 1)} rad/s.` },
+    { show: true, pic: 'circle', waves: true, name: 'Height and width', vb: () => (tanCtl.get() ? 346 : 238), dur: 4.2, still: { ang: STILL_A },
+      text: `Go back to the turning arrow. This time, watch its tip, not the arc. Its height above the centre line draws one wave. Height ÷ ${R_MM} mm is the *sine* of the angle, sin θ. Its width draws the other wave. Width ÷ ${R_MM} mm is the *cosine*, cos θ. Past 90° the tip moves left, so cos θ turns negative. *Tan* is height ÷ width. Switch on Show tan to see it.`,
+      read: `Go back to the turning arrow. This time, watch its tip, not the arc. Its height above the centre line draws one wave. Height ÷ ${R_MM} mm is the sine of the angle, sin θ. Its width draws the other wave. Width ÷ ${R_MM} mm is the cosine, cos θ. Past 90° the tip moves left, so cos θ turns negative. Tan is height ÷ width. Here the arrow is at ${STILL_A}°. Its tip is ${num(R_MM * sinD(STILL_A), 0)} mm high and ${num(-R_MM * cosD(STILL_A), 0)} mm left of centre. So sin ${STILL_A}° = ${num(sinD(STILL_A), 2)} and cos ${STILL_A}° = ${num(cosD(STILL_A), 2)}.` },
+    { show: true, pic: 'sides', name: 'Drop a line', vb: 222, dur: 3.4,
+      text: 'Drop a line from the arrow\'s tip straight down. You get a right-angled triangle. Each side has a name, read from the angle θ. The *hypotenuse* is the longest side, across from the right angle. Here it is the arrow. The *opposite* side faces θ. The *adjacent* side runs from θ to the right angle. Name the sides first, every time.' },
+    { show: true, pic: 'soh', name: 'SOH CAH TOA', vb: 246, dur: 4.3,
+      text: 'Three ratios, one shortcut: *SOH CAH TOA*. S, C and T are sin, cos and tan. O, A and H are opposite, adjacent and hypotenuse. So SOH says sin θ = O ÷ H. Each part is a triangle, just like VIR, with its middle letter on top. Pick the one holding the side you have and the side you want. Cover the one you want. Side by side means multiply. One over the other means divide.' },
+    { show: true, pic: 'right', name: 'Sin and cos find sides', vb: 250, dur: 4.3,
+      text: `On the circle, height ÷ arrow was sin θ. In the triangle that is opposite ÷ hypotenuse, just as SOH says. Take a hypotenuse of ${HYP} m at ${A38}°. First, the opposite side. Cover O in SOH: O = sin θ × H = sin ${A38}° × ${HYP} = ${num(sinD(A38), 3)} × ${HYP} = ${num(OPP38, 2)} m. Next, the adjacent side. Cover A in CAH: A = cos θ × H = cos ${A38}° × ${HYP} = ${num(cosD(A38), 3)} × ${HYP} = ${num(ADJ38, 2)} m.` },
+    { show: true, pic: 'tanrule', name: 'Tan finds a side', vb: 240, dur: 3.2,
+      text: `What if you know the adjacent side, not the hypotenuse? Use TOA: tan θ = opposite ÷ adjacent. It is the circle's height ÷ width again. Take a ramp ${ADJ40} m along the ground, rising at ${A40}°. First, name the sides from the ${A40}°: ${ADJ40} m is adjacent, and the rise is opposite. Next, cover O in TOA: O = tan θ × A = tan ${A40}° × ${ADJ40}. Last, work it out: ${num(TAN40, 4)} × ${ADJ40} = ${num(OPP40, 1)} m.` },
+    { kind: 'typed', pic: 'tan25', name: 'Find the opposite', vb: 214, rdur: 1.6,
+      ans: 'opp', alabel: 'Opposite side', unit: 'm', answer: +OPP25.toFixed(1), decimals: 1, want: '42.0 m', mark: '42.0 m',
+      slips: [{ value: +(ADJ25 / Math.tan(A25 * RAD)).toFixed(1), hint: 'That divides by tan 25°. Cover O in TOA: tan and A sit side by side, so multiply. More in Trigonometry, lesson 1.' },
+        { value: +(ADJ25 * sinD(A25)).toFixed(1), hint: 'That uses sin. SOH needs the hypotenuse, which you do not have.' },
+        { value: +(ADJ25 * cosD(A25)).toFixed(1), hint: 'That uses cos. CAH needs the hypotenuse, which you do not have.' },
+        { value: +(ADJ25 * Math.tan(A25)).toFixed(1), hint: 'The calculator is in radians. Switch it to degrees.' }],
+      task: 'A right-angled triangle has a 25° angle. The side between it and the right angle is 90 m long. How long is the side opposite the angle?',
+      hint: 'Name the sides from the 25° angle first. You have A and want O, so cover O in TOA. More in Trigonometry, lesson 1.',
+      why: `First, name the sides from the 25° angle. The 90 m side is adjacent. The side you want is opposite. Next, A and O are both in TOA, so cover O: O = tan θ × A = tan 25° × 90. Last, work it out: ${num(TAN25, 4)} × 90 = ${num(OPP25, 1)} m.` },
+    { show: true, pic: 'cosrule', name: 'The cosine rule', vb: 200, dur: 4.3,
+      text: `No right angle, but two sides and the angle between them? Use the *cosine rule*: a² = b² + c² − 2bc cos A. In words: the far side squared is the other two squared, less 2bc cos A. Take ${SB} m and ${SC} m, with ${SA}° between. First, square the sides: a² = ${num(SB * SB)} + ${num(SC * SC)} − ${num(2 * SB * SC)} × cos ${SA}°. Next, put in cos ${SA}° = ${num(cosD(SA), 3)}. Taking away a negative adds: a² = ${num(SB * SB + SC * SC)} + ${num(-2 * SB * SC * cosD(SA), 2)} = ${num(A2, 2)}. Last, take the square root: a = ${num(SIDE_A, 2)} m.` },
+    { show: true, pic: 'phtri', name: 'Phasors tip to tail', vb: 222, dur: 3.6,
+      text: `Phasors add tip to tail, just like forces. The ${P1} V phasor goes first. The ${P2} V phasor starts from its tip. The *resultant* runs from the start to the last tip. That closes a triangle. You know two of its sides. The ${PJ}° at the join is the angle between them. So the cosine rule finds the resultant.` },
+    { kind: 'typed', pic: 'phasor', name: 'Two phasors', vb: 222, rdur: 1.7,
+      ans: 'res', alabel: 'Resultant', unit: 'V', answer: RES1, decimals: 1, want: '266.3 V', mark: '266.3 V',
+      slips: [{ value: +Math.sqrt(P1 * P1 + P2 * P2 + 2 * P1 * P2 * cosD(PJ)).toFixed(1), hint: 'cos 140° is negative, so the last term adds on. More in Trigonometry, lesson 3.' },
+        { value: P1 + P2, hint: 'Phasors at an angle do not simply add. Use the cosine rule. More in Trigonometry, lesson 4.' },
+        { value: +Math.sqrt(P1 * P1 + P2 * P2).toFixed(1), hint: 'That is Pythagoras, which needs a right angle. Add the cosine rule\'s last term.' }],
+      task: 'Two phasors of 80 V and 200 V are drawn tip to tail, with 140° between them at the join. How long is the resultant?',
+      hint: 'You know two sides and the angle between them, so use the cosine rule. Watch the sign of cos 140°. More in Trigonometry, lesson 4.',
+      why: `First, square the sides: 80² + 200² = ${grp(P1 * P1)} + ${grp(P2 * P2)} = ${grp(P1 * P1 + P2 * P2)}. Next, the last term: 2 × 80 × 200 × cos 140° = ${grp(2 * P1 * P2)} × ${num(cosD(PJ), 5)} = −${grp(-2 * P1 * P2 * cosD(PJ))}. Taking it away adds it, so R² = ${grp(P1 * P1 + P2 * P2)} + ${grp(-2 * P1 * P2 * cosD(PJ))} = ${grp(RES2)}. Last, take the square root: R = ${num(RES, 1)} V.` },
+    { show: true, pic: 'solids', name: 'End area times length', vb: 214, dur: 4.3,
+      text: `How much metal is in a bar? A solid with the same end all along holds its end area times its length. It is like the copper in a cable: its cross-section times its length. First, the bar, in metres: ${num(BAR[1] * 1000)} mm is ${BAR[1]} m and ${num(BAR[2] * 1000)} mm is ${BAR[2]} m. So ${BAR[1]} × ${BAR[2]} × ${BAR[0]} = ${sci(BAR_V, 3)} m³. Next, the shaft: its end is a disc, πr², with r = ${SH_R} m. So π × ${SH_R}² × ${SH_L} = ${sci(SHAFT_V, 3)} m³.` },
+    { show: true, pic: 'surf', name: 'Surface area', vb: 200, dur: 4.2,
+      text: `How much paint covers the shaft? Add up the area of every face. The curved side unrolls into a flat rectangle. It is one circumference, 2πr, wide and one length long. First, the side: 2π × ${SH_R} × ${SH_L} = ${num(SHAFT_SIDE, 5)} m². Next, the two end discs: 2 × π × ${SH_R}² = ${num(SHAFT_ENDS, 5)} m². Last, add them: ${num(SHAFT_SIDE, 5)} + ${num(SHAFT_ENDS, 5)} = ${num(SHAFT_S, 4)} m². The bar is six rectangles in three pairs: 2 × (${num(BAR[0] * BAR[1], 4)} + ${num(BAR[0] * BAR[2], 4)} + ${num(BAR[1] * BAR[2], 4)}) = ${num(BAR_S, 3)} m².` },
+    { show: true, pic: 'sphere', name: 'Volume of a sphere', vb: 208, dur: 3.7,
+      text: `How much does a ball hold? V = (4/3)πr³. Read it as: four thirds, times π, times the radius cubed. A size given across a ball is its diameter, so halve it first. Take a float ${FL_D} mm across. First, halve it: r = ${FL_R} mm. Next, cube it: ${FL_R}³ = ${grp(Math.pow(FL_R, 3))}. Last, multiply by 4/3 and by π: (4/3) × π × ${grp(Math.pow(FL_R, 3))} = ${grp(FL_V)} mm³. Its surface is a different sum, 4πr².` },
+    { kind: 'typed', pic: 'ball', name: 'A ball bearing', vb: 208, rdur: 1.6,
+      ans: 'ball', alabel: 'Volume', unit: 'mm³', answer: Math.round(BALL_V), decimals: 0, want: '14,137 mm³', mark: '14,137 mm³',
+      slips: [{ value: Math.round(4 / 3 * PI * Math.pow(BALL_D, 3)), hint: 'That uses 30 mm as the radius. The radius is half of it, 15 mm. More in Geometry fundamentals, lesson 6.' },
+        { value: Math.round(BALL_S), hint: 'That is the surface area, 4πr². Volume is (4/3)πr³.' },
+        { value: Math.round(PI * Math.pow(BALL_R, 3)), hint: 'The 4/3 is missing. Multiply π × 15³ by 4/3.' }],
+      task: 'A ball bearing is 30 mm across. What is its volume in mm³?',
+      hint: 'Halve the 30 mm first to get the radius. Then use V = (4/3)πr³.',
+      why: `First, halve the diameter: r = 30 ÷ 2 = ${BALL_R} mm. Next, cube it: ${BALL_R}³ = ${grp(Math.pow(BALL_R, 3))}. Last, multiply by 4/3 and by π: (4/3) × π × ${grp(Math.pow(BALL_R, 3))} = ${grp(BALL_V)} mm³.` },
+    { show: true, pic: 'hyprule', name: 'Find the hypotenuse', vb: 214, dur: 3.6,
+      text: `What if you know the opposite side and want the hypotenuse? Cover H in SOH. O sits over sin θ, so H = O ÷ sin θ. Take a frame with base angles of ${HY_T} rad and a ${HY_H} mm height. First, the ${HY_H} mm height splits it into two right-angled triangles. Next, name the sides: ${HY_H} mm is opposite the ${HY_T} rad, and the sloping side is the hypotenuse. Last, divide, with the calculator in radians: H = ${HY_H} ÷ sin ${HY_T} = ${HY_H} ÷ ${num(Math.sin(HY_T), 3)} = ${num(HY_SIDE, 1)} mm.` },
+    { kind: 'typed', pic: 'iso', name: 'A sloping side', vb: 212, rdur: 1.6,
+      ans: 'iso', alabel: 'Sloping side', unit: 'mm', answer: +ISO_SIDE.toFixed(1), decimals: 1, want: '93.1 mm', mark: '93.1 mm',
+      slips: [{ value: +(ISO_H * Math.sin(ISO_T)).toFixed(1), hint: 'That multiplies by sin 0.7. Cover H in SOH: O sits over S, so divide.' },
+        { value: +(ISO_H / Math.cos(ISO_T)).toFixed(1), hint: 'That uses cos. The height is opposite the 0.7 rad angle, so use SOH.' },
+        { value: +(ISO_H / sinD(ISO_T)).toFixed(1), hint: 'The calculator is in degrees, but 0.7 is in radians. Switch it to radians.' }],
+      task: 'An isosceles frame has base angles of 0.7 rad and a height of 60 mm. How long is each sloping side?',
+      hint: 'Split the frame with its height first. You have O and want H, so cover H in SOH. More in Trigonometry, lesson 1.',
+      why: `First, the 60 mm height splits the frame into two right-angled triangles. Next, name the sides. The 60 mm height is opposite the 0.7 rad angle, and the sloping side is the hypotenuse. Then cover H in SOH: H = O ÷ sin θ = 60 ÷ sin 0.7. Last, work it out with the calculator in radians: 60 ÷ ${num(Math.sin(ISO_T), 4)} = ${num(ISO_SIDE, 1)} mm.` },
+    { show: true, pic: 'sinrule', name: 'The sine rule', vb: 200, dur: 3.8,
+      text: `What if a known side faces a known angle? Use the *sine rule*: a ÷ sin A = c ÷ sin C. In words: each side over the sine of the angle facing it gives the same number. First, pair them: ${num(SIDE_A, 2)} m faces ${SA}°, and ${SC} m faces angle C. Next, rearrange: sin C = ${SC} × sin ${SA}° ÷ ${num(SIDE_A, 2)} = ${num(SIN_C, 3)}. Last, undo the sin: C = sin⁻¹ ${num(SIN_C, 3)} = ${num(ANG_C, 1)}°.` },
+    { kind: 'typed', pic: 'phangle', name: 'The resultant\'s angle', vb: 222, rdur: 1.6,
+      ans: 'rang', alabel: 'Angle', unit: '°', answer: +RES_ANG.toFixed(1), decimals: 1, want: '28.9°', mark: '28.9°',
+      slips: [{ value: +(Math.asin(P1 * sinD(PJ) / RES1) * DEG).toFixed(1), hint: 'That uses the 80 V side. The angle you want faces the 200 V side.' },
+        { value: +(RES_ANG * RAD).toFixed(3), hint: 'That is the angle in radians. Give it in degrees.' }],
+      task: 'Back to the two phasors. The resultant is 266.3 V. What angle does it make with the 80 V phasor?',
+      hint: 'Use the sine rule, a ÷ sin A = b ÷ sin B. Start by pairing each angle with the side it faces. More in Trigonometry, lesson 4.',
+      why: `First, pair them. The angle you want faces the 200 V side. The 140° faces the 266.3 V resultant. Next, rearrange: sin θ = 200 × sin 140° ÷ 266.3 = ${num(P2 * sinD(PJ) / RES1, 3)}. Last, undo the sin: θ = sin⁻¹ ${num(P2 * sinD(PJ) / RES1, 3)} = ${num(RES_ANG, 1)}°. It faces a shorter side than the resultant, so it is acute.` },
+    { kind: 'pick', pic: 'slip', name: 'Spot the slip', vb: (sv) => (sv ? 300 : 262), rdur: 1.2,
+      task: 'A winch drum ' + SD_D + ' mm across turns through ' + SD_DEG + '°. Here is the working for the cable it pays off. Which line holds the slip?',
+      read: 'The question is which line of the working holds the slip.',
+      opts: LINES, want: LINES[SLIP_AT],
+      hints: { 'Line 1': 'Line 1 is right. ' + SD_D + ' mm across is the diameter, so the radius is half of it, ' + num(SD_R, 0) + ' mm.',
+        'Line 2': 'Line 2 is right. Multiplying by π ÷ 180 turns ' + SD_DEG + '° into ' + num(SD_TH, 3) + ' rad.',
+        'Line 4': 'Line 4 is right. One whole turn pays off one circumference, 2π × ' + num(SD_R, 0) + ' = ' + grp(SD_TURN) + ' mm.' },
+      hint: 'Check each line against its rule, starting at line 1.',
+      why: `First, find the slip. Line 3 puts ${SD_DEG}, in degrees, into s = rθ. That rule needs θ in radians. Next, put it right: s = ${num(SD_R, 0)} × ${num(SD_TH3, 3)} = ${num(SD_S, 0)} mm. Last, check it. That is just over half of one turn's ${grp(SD_TURN)} mm, as ${SD_DEG}° is just over half a turn.` },
+  ];
+  const FINISH = 'Work arcs, sectors and turning speeds in radians. Find a side of a right-angled triangle with SOH CAH TOA: cover the side you want. Use the *cosine rule* when the known angle sits between two known sides. Use the *sine rule* when a known side faces a known angle. A bar or a shaft holds its end area times its length.';
+  const DEMO_END = 360, TURN = 3.4;
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const PICK = 'Choose one of the answers.';
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const angCtl = K.control({ id: 'ang', label: 'Angle turned', min: 0, max: 360, step: 1, value: 0, snap: [57, 90, 180, 270, 360], fmt: (v) => num(v, 0) + '°', into: '#c-ang' });
+  const tanCtl = K.toggle({ id: 'tan', label: 'Show tan', hint: 'Height ÷ width', value: false, into: '#c-tan' });
+  const sig = () => angCtl.get() + '|' + tanCtl.get();
+  function setAng(v) { angCtl.set(v, true); lastSig = sig(); }
+
+  K.readout({ id: 'deg', label: 'Angle in degrees', fmt: (v) => num(v, 0) + '°', into: '#outs' });
+  K.readout({ id: 'rad', label: 'Angle in radians', unit: 'rad', decimals: 2, into: '#outs' });
+  K.readout({ id: 's', label: 'Arc length s', unit: 'mm', decimals: 0, into: '#outs' });
+  K.model((p) => ({ deg: p.ang, rad: toRad(p.ang), s: arcLen(R_MM, toRad(p.ang)) }));
+
+  const pickBtns = [0, 1, 2, 3].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right') startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    if (d.pic === 'circle') setAng(0);
+    phase = 'open'; play(d.dur);
+    K.refresh();
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration and the motion after an answer; with reduced motion
+  // (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    if (phase === 'open' && STEPS[at()].pic === 'circle') demoTurn();
+    paint();
+    return T < motionEnd;
+  } });
+  // The first demonstration turns the arrow one whole turn at a steady speed; the slider follows.
+  const angAt = (t) => DEMO_END * K.clamp((t - 0.5) / TURN, 0, 1);
+  function demoTurn() {
+    const v = Math.round(angAt(T));
+    if (angCtl.get() !== v) { setAng(v); K.refresh(); }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    const d = STEPS[at()];
+    if (REDUCE || testing()) {
+      T = Infinity; anim.pause();
+      if (phase === 'open' && d.pic === 'circle') setAng(DEMO_END);
+      paint(); return;
+    }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art'), ui = el('ui');
+  let into = null, VH = 238;
+  const VOID = K.svg('g');
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? 0.5 : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  // Eased travel from a to b seconds, and a steady one (a wheel rolls at a steady speed).
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function lin(a, b) { reg(a, b); return T === Infinity ? 1 : K.clamp((T - a) / (b - a), 0, 1); }
+  // A part fades in at arrival a. One not yet arrived is still laid out (off the page), so the labels
+  // placed around it never jump when it arrives.
+  function part(a, rise, draw) {
+    const shown = a > 0.001;
+    const g = shown ? add(K.svg('g')) : VOID;
+    if (shown) K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; if (!shown) VOID.textContent = ''; }
+  }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const pt = (q) => r1(q[0]) + ' ' + r1(q[1]);
+  const pol = (C, r, a) => [C[0] + r * cosD(a), C[1] - r * sinD(a)];
+  // Lines and paths, noted (with half their width) so placed labels keep off them.
+  function seg(p, q, cls, pad) {
+    add(K.svg('line', { class: cls, x1: r1(p[0]), y1: r1(p[1]), x2: r1(q[0]), y2: r1(q[1]) }));
+    if (pad != null) REC.segs.push({ p, q, pad });
+  }
+  function poly(ps, cls, pad, close) {
+    add(K.svg('path', { class: cls, d: 'M' + ps.map(pt).join(' L') + (close ? ' Z' : '') }));
+    if (pad != null) for (let k = 1; k < ps.length; k++) REC.segs.push({ p: ps[k - 1], q: ps[k], pad });
+  }
+  function dotAt(p, cls, r) { add(K.svg('circle', { class: cls, cx: r1(p[0]), cy: r1(p[1]), r })); REC.segs.push({ p, q: p, pad: r + 1 }); }
+  function head(q, u, cls, hl, hw) {
+    hl = hl || 10; hw = hw || 5;
+    const b = [q[0] - u[0] * hl, q[1] - u[1] * hl], n = [-u[1], u[0]];
+    add(K.svg('path', { class: cls, d: 'M' + pt(q) + ' L' + pt([b[0] + n[0] * hw, b[1] + n[1] * hw]) + ' L' + pt([b[0] - n[0] * hw, b[1] - n[1] * hw]) + ' Z' }));
+    REC.segs.push({ p: b, q, pad: hw });
+  }
+  // An arrow from p to q: a shaft and a filled head with its tip at q.
+  function arrowTo(p, q, cls, hcls, pad, hl0) {
+    const L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (L < 2) return;
+    const u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], hl = Math.min(hl0 || 11, L * 0.6);
+    seg(p, [q[0] - u[0] * hl * 0.6, q[1] - u[1] * hl * 0.6], cls, pad == null ? 1.5 : pad);
+    head(q, u, hcls, hl, hl * 0.48);
+  }
+  // An arc of radius r about C from a0 to a1 degrees, anticlockwise; a whole circle at a full turn.
+  function arcD(C, r, a0, a1) {
+    return 'M' + pt(pol(C, r, a0)) + ' A' + r1(r) + ' ' + r1(r) + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 0 ' + pt(pol(C, r, a1));
+  }
+  function arcLine(C, r, a0, a1, cls, pad) {
+    if (a1 - a0 < 0.3) return;
+    if (a1 - a0 >= 359.95) add(K.svg('circle', { class: cls, cx: r1(C[0]), cy: r1(C[1]), r: r1(r) }));
+    else add(K.svg('path', { class: cls, d: arcD(C, r, a0, a1) }));
+    if (pad == null) return;
+    const n = Math.max(2, Math.ceil((a1 - a0) / 6));
+    for (let k = 0; k < n; k++) REC.segs.push({ p: pol(C, r, a0 + (a1 - a0) * k / n), q: pol(C, r, a0 + (a1 - a0) * (k + 1) / n), pad });
+  }
+  function sector(C, r, a0, a1, cls) {
+    if (a1 - a0 < 0.3) return;
+    add(K.svg('path', { class: cls, d: 'M' + pt(C) + ' L' + arcD(C, r, a0, a1).slice(1) + ' Z' }));
+  }
+  // A small square at a right angle, its corner at V, along unit directions u and w.
+  function square(V, u, w, s) {
+    s = s || 10;
+    poly([[V[0] + u[0] * s, V[1] + u[1] * s], [V[0] + u[0] * s + w[0] * s, V[1] + u[1] * s + w[1] * s], [V[0] + w[0] * s, V[1] + w[1] * s]], 'sq', 1);
+  }
+  // SVG text: _x_ is an italic letter.
+  function tx(x, y, s, cls, anchor) {
+    const t = K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' });
+    String(s).split(/(_[^_]+_)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '_' && p[p.length - 1] === '_') t.appendChild(K.svg('tspan', { class: 'v' }, p.slice(1, -1)));
+      else t.appendChild(document.createTextNode(p));
+    });
+    add(t);
+    return t;
+  }
+  const widths = {};
+  function tw(s, cls) {
+    const plain = String(s).replace(/_/g, ''), k = cls + '|' + plain;
+    if (widths[k]) return widths[k];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, plain));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[k] = w; return w; }
+    return plain.length * 7.6;
+  }
+  // A label at a fixed place (y is its baseline), its box noted so placed labels keep clear.
+  function fixed(x, y, s, cls, anchor) {
+    const w = tw(s, cls), x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2;
+    REC.boxes.push({ x: x0, y: y - 11, w, h: 14 });
+    return tx(x, y, s, cls, anchor);
+  }
+
+  // ---------- labels placed clear of everything drawn (screen 1's moving labels) ----------
+  function segHits(p, q, b) {
+    let t0 = 0, t1 = 1;
+    const dx = q[0] - p[0], dy = q[1] - p[1];
+    const clip = (pp, qq) => {
+      if (pp === 0) return qq >= 0;
+      const r = qq / pp;
+      if (pp < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; }
+      return true;
+    };
+    return clip(-dx, p[0] - b.x) && clip(dx, b.x + b.w - p[0]) && clip(-dy, p[1] - b.y) && clip(dy, b.y + b.h - p[1]) && t0 <= t1;
+  }
+  function fits(b) {
+    if (b.x < 3 || b.x + b.w > 337 || b.y < 2 || b.y + b.h > VH - 2) return false;
+    if (REC.boxes.some((o) => o.x < b.x + b.w + 5 && b.x < o.x + o.w + 5 && o.y < b.y + b.h + 2 && b.y < o.y + o.h + 2)) return false;
+    return !REC.segs.some((g) => segHits(g.p, g.q, { x: b.x - g.pad - 1.5, y: b.y - g.pad - 1.5, w: b.w + 2 * g.pad + 3, h: b.h + 2 * g.pad + 3 }));
+  }
+  // A label at the first candidate centre clear of everything; none when there is no room.
+  function lab(s, cls, cands, inside) {
+    const w = tw(s, cls), h = 14;
+    const c = cands.find((q) => { const b = { x: q[0] - w / 2, y: q[1] - h / 2, w, h }; return (!inside || inside(b)) && fits(b); });
+    if (!c) return null;
+    REC.boxes.push({ x: c[0] - w / 2, y: c[1] - h / 2, w, h });
+    tx(c[0], c[1] + 5, s, cls);
+    return c;
+  }
+  // A label beside a segment, either side, nearest the middle first.
+  function segLab(p, q, s, cls) {
+    const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, n = [-dy / L, dx / L], w = tw(s, cls), out = [];
+    [n, [-n[0], -n[1]]].forEach((nn) => [0.5, 0.4, 0.6, 0.3, 0.7].forEach((f) => [6, 14, 24].forEach((e) => {
+      const d = e + Math.abs(nn[0]) * w / 2 + Math.abs(nn[1]) * 7;
+      out.push([p[0] + dx * f + nn[0] * d, p[1] + dy * f + nn[1] * d]);
+    })));
+    return lab(s, cls, out);
+  }
+  // Is a box inside the wedge at V from a0 to a1 degrees, clear of its arms by pad?
+  function inWedge(V, a0, a1, pad) {
+    return (b) => [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].every((q) => {
+      const dx = q[0] - V[0], dy = V[1] - q[1], r = Math.hypot(dx, dy);
+      if (r < pad + 1) return false;
+      let p = Math.atan2(dy, dx) * DEG;
+      while (p < a0) p += 360;
+      while (p >= a0 + 360) p -= 360;
+      const m = Math.asin(Math.min(1, pad / r)) * DEG;
+      return p >= a0 + m && p <= a1 - m;
+    });
+  }
+
+  // ---------- screen 1: the arrow on its circle, and the waves its tip draws ----------
+  const C1 = [80, 118], R1 = 54, GX0 = 172, GX1 = 314, KMM = R1 / R_MM;
+  const gx = (a) => GX0 + (GX1 - GX0) * a / 360, gy = (v) => C1[1] - v * KMM;
+  const TY = 296, TH = 38, ty = (v) => TY - v * TH / 4;
+  function wave(f, a0, a1, map) {
+    const n = Math.max(2, Math.ceil((a1 - a0) / 2)), ps = [];
+    for (let k = 0; k <= n; k++) { const a = a0 + (a1 - a0) * k / n; ps.push([gx(a), map(f(a))]); }
+    return ps;
+  }
+  const sinW = (a) => R_MM * sinD(a), cosW = (a) => R_MM * cosD(a);
+  function drawCircle(d) {
+    const th = angCtl.get(), tanOn = !!tanCtl.get(), C = C1;
+    if (phase === 'open') reg(0.5, 0.5 + TURN);
+    const tip = pol(C, R1, th), foot = [tip[0], C[1]];
+    // The key: the tip's height and width, and the wave each draws.
+    seg([10, 16], [26, 16], 'ht'); fixed(32, 21, 'height, sine wave', 'mu', 'start');
+    seg([178, 16], [194, 16], 'wd'); fixed(200, 21, 'width, cosine wave', 'mu', 'start');
+    // The circle, the arc swept so far, and a tick at each whole radius of arc.
+    seg([C[0] - R1 - 7, C[1]], [C[0] + R1 + 7, C[1]], 'ax', 1);
+    seg([C[0], C[1] - R1 - 7], [C[0], C[1] + R1 + 7], 'ax', 1);
+    arcLine(C, R1, 0, 360, 'edge', 1);
+    arcLine(C, R1, 0, th, 'sw', 2.5);
+    const nt = Math.floor(toRad(th) + 1e-9);
+    for (let k = 1; k <= nt; k++) seg(pol(C, R1 - 6, k * DEG), pol(C, R1 + 6, k * DEG), 'rt', 1);
+    if (Math.abs(foot[0] - C[0]) > 0.6) seg(C, foot, 'wd', 2);
+    if (Math.abs(tip[1] - C[1]) > 0.6) seg(foot, tip, 'ht', 2);
+    if (th > 1) arcLine(C, 15, 0, Math.min(th, 359.9), 'wg', 1);
+    arrowTo(C, tip, 'arm', 'hd', 1.5);
+    REC.segs.push({ p: tip, q: tip, pad: 12 });
+    // The graph: the height and the width against the angle, on the circle's own scale.
+    seg([GX0, C[1]], [GX1 + 4, C[1]], 'ax', 1);
+    seg([GX0, C[1] - R1 - 6], [GX0, C[1] + R1 + 6], 'ax', 1);
+    seg([GX0 - 4, C[1] - R1], [GX0, C[1] - R1], 'ax'); seg([GX0 - 4, C[1] + R1], [GX0, C[1] + R1], 'ax');
+    fixed(GX0 - 6, C[1] - R1 - 10, '75', 'tk', 'end');
+    fixed(GX0 - 6, C[1] + R1 + 16, '−75', 'tk', 'end');
+    fixed(GX0 + 6, C[1] - R1 - 10, 'mm', 'tk', 'start');
+    [[90, '90°', 'π/2'], [180, '180°', 'π'], [270, '270°', '3π/2'], [360, '360°', '2π']].forEach((q) => {
+      const x = gx(q[0]);
+      seg([x, C[1] - 3], [x, C[1] + 3], 'ax');
+      fixed(Math.min(x, 336 - tw(q[1], 'tk') / 2), 196, q[1], 'tk');
+      fixed(Math.min(x, 336 - tw(q[2], 'tl') / 2), 212, q[2], 'tl');
+    });
+    fixed(8, 214, 'each tick: one radius of arc', 'mu', 'start');
+    fixed(336, 231, 'angle _θ_', 'at', 'end');
+    if (th > 0.2) { poly(wave(cosW, 0, th, gy), 'tr2', 1.5); poly(wave(sinW, 0, th, gy), 'tr1', 1.5); }
+    const pS = [gx(th), gy(sinW(th))], pC = [gx(th), gy(cosW(th))];
+    if (pS[0] - tip[0] > 1) seg(tip, pS, 'cl', 1);
+    dotAt(pC, 'pen2', 4.5); dotAt(pS, 'pen1', 4.5);
+    // Tan, on request: height ÷ width, cut off at 4 and −4, with no value at 90° and 270°.
+    REC.tanOn = tanOn; REC.tanPts = 0;
+    if (tanOn) {
+      seg([GX0, TY], [GX1 + 4, TY], 'ax', 1); seg([GX0, ty(4) - 4], [GX0, ty(-4) + 4], 'ax', 1);
+      seg([GX0 - 4, ty(4)], [GX0, ty(4)], 'ax'); seg([GX0 - 4, ty(-4)], [GX0, ty(-4)], 'ax');
+      [90, 180, 270, 360].forEach((a) => seg([gx(a), TY - 3], [gx(a), TY + 3], 'ax'));
+      fixed(GX0 - 6, ty(4) + 5, '4', 'tk', 'end'); fixed(GX0 - 6, ty(-4) + 5, '−4', 'tk', 'end');
+      fixed(GX0 - 30, TY - 3, 'tan _θ_ =', 'tb', 'end'); fixed(GX0 - 30, TY + 15, 'height ÷ width', 'mu', 'end');
+      [90, 270].forEach((a) => { const x = gx(a); seg([x, ty(4)], [x, ty(-4)], 'asy', 1); fixed(x, ty(4) - 8, 'no value', 'tk'); });
+      const AT = Math.atan(4) * DEG;
+      [[0, AT], [180 - AT, 180 + AT], [360 - AT, 360]].forEach((rg, j) => {
+        const e = Math.min(rg[1], th);
+        if (e <= rg[0] + 1e-9) return;
+        const ps = wave((a) => Math.tan(a * RAD), rg[0], e, ty);
+        poly(ps, 'tr3', 1.5); REC.tanPts += ps.length;
+        if (j < 2 && th >= rg[1] - 1e-9) head([gx(rg[1]), ty(4) - 1], [0, -1], 'hd3', 8, 4);
+        if (j > 0) head([gx(rg[0]), ty(-4) + 1], [0, 1], 'hd3', 8, 4);
+      });
+      const tv = tanOf(th);
+      if (tv != null && Math.abs(tv) <= 4) dotAt([gx(th), ty(tv)], 'pen3', 4.5);
+    }
+    // Labels that move with the arrow, each placed clear of everything drawn.
+    if (th >= 22) {
+      const cands = [];
+      for (let dd = 25; dd <= 46; dd += 3) [0.5, 0.38, 0.62, 0.26, 0.74].forEach((f) => cands.push(pol(C, dd, th * f)));
+      lab('_θ_', 'nv', cands, inWedge(C, 0, th, 3));
+    }
+    if (th >= 10) {
+      const w = tw('arc s', 'tb'), cands = [];
+      [0, 10, -10, 20, -20, 32, -32].forEach((dm) => [4, 10, 16].forEach((e) => {
+        const a = th / 2 + dm;
+        if (a < 0 || a > th) return;
+        cands.push(pol(C, R1 + e + Math.abs(cosD(a)) * w / 2 + Math.abs(sinD(a)) * 7, a));
+      }));
+      lab('arc _s_', 'tb', cands);
+    }
+    segLab(C, tip, '75 mm', 'tb');
+    REC.ticks = nt; REC.trace = th > 0.2; REC.height = sinW(th); REC.width = cosW(th); REC.tip = tip;
+    REC.rows = d && d.waves ? [{ s: 'sin _θ_ = height ÷ ' + R_MM + ' = ' + num(sinD(th), 2), a: 1 }, { s: 'cos _θ_ = width ÷ ' + R_MM + ' = ' + num(cosD(th), 2), a: 1 }]
+      : [{ s: 'A full turn: 2π × 75 = ' + num(TAU * R_MM, 0) + ' mm of arc, which is 2π radii', a: 1 },
+        { s: 'So 360° = 2π rad, and 1 rad = 360 ÷ 2π = ' + num(toDeg(1), 1) + '°', a: 1 }];
+    REC.said = 'An arrow 75 mm long on a circle. The arc its tip has swept is ticked at each radius of arc, and beside it the sine wave its height has drawn and the cosine wave its width has drawn so far.' +
+      (tanOn ? ' Below, tan, height ÷ width, with no value at 90° and 270°.' : '');
+  }
+
+  // ---------- screen 2: 42° against one radian ----------
+  function bOf(c) { return (t) => (c.sv ? (c.run ? arr(t) : 1) : 0); }
+  function drawDeg42(d, st, c) {
+    const C = [54, 166], R = 140, B = bOf(c);
+    seg(C, [C[0] + R + 12, C[1]], 'ax', 1);
+    arcLine(C, R, 0, 90, 'edge2', 1);
+    arcLine(C, R, 0, D42, 'sw', 2.5);
+    seg(pol(C, R - 7, DEG), pol(C, R + 7, DEG), 'rt', 1);
+    fixed(pol(C, R + 13, DEG)[0], pol(C, R + 13, DEG)[1] + 2, '1 rad = 57.3°', 'tb', 'start');
+    arcLine(C, 30, 0, D42, 'wg', 1);
+    fixed(pol(C, 50, 21)[0], pol(C, 50, 21)[1] + 5, '42°', 'tb');
+    arrowTo(C, pol(C, R, D42), 'arm', 'hd');
+    const q = pol(C, R + 10, 21);
+    if (!c.sv) fixed(q[0], q[1] + 5, '? rad', 'tb', 'start');
+    else part(B(0.6), 0, () => fixed(q[0], q[1] + 5, num(A42, 3) + ' rad', 'nv', 'start'));
+    REC.rows = c.sv ? [{ s: '42 × π ÷ 180 = ' + num(A42, 3) + ' rad', a: B(0.9) }, { s: 'A bit under 1 rad, as 42° is under 57.3°.', a: B(1.2) }] : [];
+    REC.said = 'An arrow turned 42° from the horizontal, with the arc it sweeps. A tick further round marks one radian, 57.3°.' + (c.sv ? ' The arc is 0.733 rad.' : ' The arc in radians is asked for.');
+  }
+
+  function drawDeg150() {
+    const A = (t) => arr(t), C = [178, 158], R = 112, sw = D150 * trav(0.5, 1.9);
+    seg([C[0] - R - 12, C[1]], [C[0] + R + 12, C[1]], 'ax', 1);
+    arcLine(C, R, 0, 180, 'edge2', 1);
+    arcLine(C, R, 0, sw, 'sw', 2.5);
+    for (let k = 1; k * DEG <= sw + 1e-9; k++) {
+      seg(pol(C, R - 7, k * DEG), pol(C, R + 7, k * DEG), 'rt', 1);
+      const q = pol(C, R + 20, k * DEG);
+      fixed(q[0], q[1] + 5, k + ' rad', 'tb');
+    }
+    if (sw > 1) arcLine(C, 24, 0, sw, 'wg');
+    arrowTo(C, pol(C, R, sw), 'arm', 'hd');
+    part(A(2.0), 0, () => { const q = pol(C, 46, 70); fixed(q[0], q[1] + 5, D150 + '°', 'tb'); });
+    part(A(2.3), 0, () => fixed(C[0], C[1] + 26, D150 + '° = ' + num(A150, 3) + ' rad', 'nv'));
+    REC.rows = [{ s: '1. Multiply by π: ' + D150 + ' × π = ' + num(D150 * PI, 2), a: A(2.6) },
+      { s: '2. Divide by 180: ' + num(D150 * PI, 2) + ' ÷ 180 = ' + num(A150, 3) + ' rad', a: A(2.9) },
+      { s: '3. Check on the ticks: between ' + Math.floor(A150) + ' and ' + Math.ceil(A150) + ' rad', a: A(3.2) }];
+    REC.said = 'An arrow turned 150° from the horizontal, with a tick at each radian of arc. It passes two ticks but not a third. 150° is 2.618 rad.';
+  }
+
+  // ---------- screens 3 and 4: the plate and its sector ----------
+  const CP = [100, 114], RP = 92;
+  function plate(sweep, aTh) {
+    add(K.svg('circle', { class: 'plate', cx: CP[0], cy: CP[1], r: RP }));
+    sector(CP, RP, 0, sweep, 'sec');
+    arcLine(CP, RP, 0, sweep, 'sw');
+    seg(CP, pol(CP, RP, 0), 'arm2');
+    if (sweep > 0.3) seg(CP, pol(CP, RP, sweep), 'arm2');
+    dotAt(CP, 'hub', 3);
+    fixed(CP[0] + RP / 2, CP[1] + 20, '_r_ = 75 mm', 'tb');
+    if (sweep > 0.3) arcLine(CP, 22, 0, sweep, 'wg');
+    part(aTh, 0, () => fixed(148, 97, '_θ_ = 1.2 rad', 't'));
+  }
+  function drawSector() {
+    const A = (t) => arr(t), sweep = SEC_DEG * trav(0.5, 1.9);
+    plate(sweep, A(2.0));
+    part(A(2.4), 0, () => { const q = pol(CP, RP + 10, SEC_DEG / 2); fixed(q[0], q[1] + 5, 'arc ' + num(ARC90, 0) + ' mm', 'tb', 'start'); });
+    part(A(2.0), 0, () => { triangle(282, 102, 84, 58, ['_s_', '_r_', '_θ_'], 0, false); fixed(282, 182, 'cover _s_', 'mu'); fixed(282, 202, '_s_ = _r_ × _θ_', 'tb'); });
+    REC.rows = [{ s: '1. Cover _s_: _s_ = _r_ × _θ_', a: A(2.6) },
+      { s: '2. Put in the numbers: _s_ = ' + PLATE + ' × ' + SEC + ' = ' + num(ARC90, 0) + ' mm', a: A(2.9) },
+      { s: 'In degrees it fails: ' + PLATE + ' × ' + num(SEC_DEG, 2) + ' = ' + grp(PLATE * +SEC_DEG.toFixed(2)) + ' mm, but the whole rim is only ' + num(TAU * PLATE, 0) + ' mm', a: A(3.2) }];
+    REC.said = 'A plate of radius 75 mm with a sector of 1.2 rad shaded. Its arc is 90 mm. Beside it the s, r, θ triangle with s covered: s = r × θ.';
+  }
+  function drawSecArea(d, st, c) {
+    const B = bOf(c);
+    plate(SEC_DEG, 1);
+    seg([208, 108], [166, 102], 'ldr');
+    fixed(212, 96, 'sector area', 'mu', 'start');
+    if (!c.sv) fixed(212, 122, '? mm²', 'big', 'start');
+    else part(B(0.6), 0, () => fixed(212, 122, grp(AREA) + ' mm²', 'big nv', 'start'));
+    REC.rows = c.sv ? [{ s: '½ × 75² × 1.2', a: B(0.8) }, { s: '= ½ × 5,625 × 1.2 = ' + grp(AREA) + ' mm²', a: B(1.1) }] : [];
+    REC.said = 'The 75 mm plate with its 1.2 rad sector shaded.' + (c.sv ? ' The sector\'s area is 3,375 mm².' : ' The sector\'s area is asked for.');
+  }
+
+  function drawSecRule() {
+    const A = (t) => arr(t), C = [96, 110], R = 84, sw = DTH_DEG * trav(0.5, 1.6);
+    add(K.svg('circle', { class: 'plate', cx: C[0], cy: C[1], r: R }));
+    sector(C, R, 0, sw, 'sec');
+    arcLine(C, R, 0, sw, 'sw');
+    seg(C, pol(C, R, 0), 'arm2');
+    if (sw > 0.3) seg(C, pol(C, R, sw), 'arm2');
+    dotAt(C, 'hub', 3);
+    fixed(C[0] + R / 2, C[1] + 20, '_r_ = ' + DR + ' mm', 'tb');
+    if (sw > 0.3) arcLine(C, 20, 0, sw, 'wg');
+    part(A(1.7), 0, () => fixed(C[0] + 46, C[1] - 15, '_θ_ = ' + DTH + ' rad', 't'));
+    fixed(200, 64, 'share of the disc', 'mu', 'start');
+    part(A(2.0), 0, () => fixed(200, 86, DTH + ' ÷ 2π = ' + num(DSHARE, 3), 'tb', 'start'));
+    fixed(200, 120, 'sector area', 'mu', 'start');
+    part(A(2.3), 0, () => fixed(200, 146, grp(DAREA) + ' mm²', 'big nv', 'start'));
+    REC.rows = [{ s: 'Area = ½ × ' + DR + '² × ' + DTH, a: A(2.4) },
+      { s: '1. Square the radius: ½ × ' + grp(DR * DR) + ' × ' + DTH, a: A(2.7) },
+      { s: '2. Halve it: ' + grp(DR * DR / 2) + ' × ' + DTH, a: A(3.0) },
+      { s: '3. Multiply by _θ_: ' + grp(DAREA) + ' mm²', a: A(3.3) }];
+    REC.said = 'A disc of 40 mm radius with a 0.9 rad sector shaded. The sector is 0.143 of the disc, and its area is 720 mm².';
+  }
+
+  // ---------- screens 5 and 6: a wheel ----------
+  function wheelAt(cx, cy, r, rot) {
+    add(K.svg('circle', { class: 'tyre', cx: r1(cx), cy: r1(cy), r }));
+    for (let k = 0; k < 4; k++) seg(pol([cx, cy], 5, rot + 45 + k * 90), pol([cx, cy], r - 4, rot + 45 + k * 90), 'spoke');
+    add(K.svg('circle', { class: 'hub', cx: r1(cx), cy: r1(cy), r: 4 }));
+  }
+  const RY = 120, WR = 28, WY = RY - WR, X0 = 36, WL = TAU * WR;
+  function drawWheel() {
+    const A = (t) => arr(t), p = lin(0.5, 3.1), cx = X0 + WL * p, rot = -p * 360;
+    seg([8, RY], [332, RY], 'road');
+    if (p > 0.002) seg([X0, RY], [cx, RY], 'lay');
+    wheelAt(cx, WY, WR, rot);
+    dotAt(pol([cx, WY], WR, rot - 90), 'mk', 5);
+    // The rolling radius: axle to road, dimensioned beside the wheel.
+    const xd = cx + WR + 9;
+    seg([cx, WY], [xd + 4, WY], 'ext'); seg([xd - 4, RY], [xd + 4, RY], 'ext');
+    seg([xd, WY], [xd, RY], 'dia');
+    head([xd, WY], [0, -1], 'hd', 6, 3); head([xd, RY], [0, 1], 'hd', 6, 3);
+    fixed(xd + 6, (WY + RY) / 2 + 5, '300 mm', 'tb', 'start');
+    part(A(3.1), 0, () => {
+      add(K.svg('path', { class: 'brk', d: 'M' + X0 + ' ' + (RY + 8) + ' V' + (RY + 14) + ' H' + r1(X0 + WL) + ' V' + (RY + 8) }));
+      fixed(X0 + WL / 2, RY + 32, 'one turn: ' + num(CIRC, 3) + ' m', 'tb');
+    });
+    REC.rows = [{ s: '1. One turn: 2π × ' + RR + ' = ' + num(CIRC, 3) + ' m', a: A(3.1) },
+      { s: '2. Speed in m/s: 45,000 ÷ 3,600 = ' + num(V_MS, 1) + ' m/s', a: A(3.3) },
+      { s: '3. Turns a second: ' + num(V_MS, 1) + ' ÷ ' + num(CIRC, 3) + ' = ' + num(REVS, 2), a: A(3.5) },
+      { s: 'A kilometre: 1,000 ÷ ' + num(CIRC, 3) + ' = ' + num(PER_KM, 1) + ' turns', a: A(3.7) }];
+    REC.said = 'A wheel of 300 mm rolling radius rolls one turn along a road and lays 1.885 m on it.';
+  }
+  function drawOmega(d, st, c) {
+    const B = bOf(c), C = [86, 92], R = 58, rot = c.sv && c.run ? -360 * lin(0.1, 1.5) : 0;
+    wheelAt(C[0], C[1], R, rot);
+    arcLine(C, R + 10, 40, 330, 'turn');
+    const a0 = 40, u = [sinD(a0), cosD(a0)];
+    head(pol(C, R + 10, a0), u, 'hdm', 10, 5);
+    fixed(172, 62, REVS2 + ' turns a second', 't', 'start');
+    fixed(172, 88, 'each turn: 2π rad', 't', 'start');
+    if (!c.sv) fixed(172, 126, '_ω_ = ? rad/s', 'big', 'start');
+    else part(B(1.2), 0, () => fixed(172, 126, '_ω_ = ' + num(OMEGA, 1) + ' rad/s', 'big nv', 'start'));
+    REC.rows = c.sv ? [{ s: 'ω = 2π × 6.63 = ' + num(OMEGA, 1) + ' rad/s', a: B(1.4) }, { s: 'ω = v ÷ r = 12.5 ÷ 0.3 = ' + num(OMEGA_VR, 1) + ' rad/s', a: B(1.6) }] : [];
+    REC.said = 'The wheel, turning 6.63 times a second, each turn 2π radians.' + (c.sv ? ' Its angular velocity is 41.7 rad/s.' : ' Its angular velocity is asked for.');
+  }
+
+  function drawOmRule() {
+    const A = (t) => arr(t), C = [86, 92], R = 58, rot = -360 * lin(0.5, 2.0);
+    wheelAt(C[0], C[1], R, rot);
+    dotAt(pol(C, R, rot + 90), 'mk', 5);
+    arcLine(C, R + 10, 40, 330, 'turn');
+    head(pol(C, R + 10, 40), [sinD(40), cosD(40)], 'hdm', 10, 5);
+    part(A(0.6), 0, () => fixed(172, 62, F25 + ' turns a second', 't', 'start'));
+    part(A(1.2), 0, () => fixed(172, 88, 'each turn: 2π rad', 't', 'start'));
+    part(A(2.2), 0, () => fixed(172, 126, '_ω_ = ' + num(OM25, 1) + ' rad/s', 'big nv', 'start'));
+    REC.rows = [{ s: '1. Turns a second: _f_ = ' + F25, a: A(2.4) },
+      { s: '2. Times 2π: _ω_ = ' + num(TAU, 3) + ' × ' + F25 + ' = ' + num(OM25, 1) + ' rad/s', a: A(2.8) }];
+    REC.said = 'A pump shaft turning 25 times a second, each turn 2π radians. Its angular velocity is 157.1 rad/s.';
+  }
+
+  // ---------- screens 7 and 8: right-angled triangles ----------
+  function drawRight() {
+    const A = (t) => arr(t), P0 = [36, 204], H = 240, a = A38 * trav(0.5, 1.6);
+    const tip = pol(P0, H, a), foot = [tip[0], P0[1]], q = trav(1.8, 2.3);
+    seg(P0, [P0[0] + 252, P0[1]], 'ax');
+    part(A(2.3), 0, () => seg(P0, foot, 'wd'));
+    if (q > 0.001) seg(tip, [tip[0], tip[1] + (P0[1] - tip[1]) * q], 'ht');
+    part(A(2.4), 0, () => square(foot, [-1, 0], [0, -1], 10));
+    arcLine(P0, 36, 0, a, 'wg');
+    arrowTo(P0, tip, 'arm', 'hd');
+    part(A(1.7), 0, () => fixed(87, 192, '38°', 'tb'));
+    part(A(2.5), 0, () => { fixed(118, 108, 'hypotenuse', 'mu', 'end'); fixed(118, 125, '8 m', 'tb', 'end'); });
+    part(A(2.8), 0, () => { fixed(tip[0] + 9, 126, 'opposite', 'mu', 'start'); fixed(tip[0] + 9, 143, num(OPP38, 2) + ' m', 'tb', 'start'); });
+    part(A(3.0), 0, () => { fixed((P0[0] + foot[0]) / 2, 224, 'adjacent', 'mu'); fixed((P0[0] + foot[0]) / 2, 241, num(ADJ38, 2) + ' m', 'tb'); });
+    REC.rows = [{ s: '1. Cover O in SOH: O = sin ' + A38 + '° × ' + HYP + ' = ' + num(sinD(A38), 3) + ' × ' + HYP + ' = ' + num(OPP38, 2) + ' m', a: A(3.2) },
+      { s: '2. Cover A in CAH: A = cos ' + A38 + '° × ' + HYP + ' = ' + num(cosD(A38), 3) + ' × ' + HYP + ' = ' + num(ADJ38, 2) + ' m', a: A(3.5) }];
+    REC.said = 'An arrow 8 m long turned 38° from the horizontal, with a line dropped from its tip: a right-angled triangle with the arrow as its hypotenuse, an opposite side of 4.93 m and an adjacent side of 6.30 m.';
+  }
+  function drawTan25(d, st, c) {
+    const B = bOf(c), P0 = [22, 186], Bp = [262, 186], top = [262, 186 - 240 * Math.tan(A25 * RAD)];
+    seg(P0, Bp, 'side', 1.5); seg(P0, top, 'side', 1.5);
+    seg(Bp, top, c.sv ? 'side2' : 'ask', 1.5);
+    square(Bp, [-1, 0], [0, -1], 11);
+    arcLine(P0, 46, 0, A25, 'wg');
+    fixed(92, 179, '25°', 'tb');
+    fixed((P0[0] + Bp[0]) / 2, 206, '90 m', 'tb');
+    const ym = (Bp[1] + top[1]) / 2 + 5;
+    if (!c.sv) fixed(Bp[0] + 9, ym, '? m', 'tb', 'start');
+    else part(B(0.5), 0, () => fixed(Bp[0] + 9, ym, num(OPP25, 1) + ' m', 'nv', 'start'));
+    REC.rows = c.sv ? [{ s: 'Cover O in TOA: O = tan 25° × 90', a: B(0.8) }, { s: '= ' + num(Math.tan(A25 * RAD), 4) + ' × 90 = ' + num(OPP25, 1) + ' m', a: B(1.1) }] : [];
+    REC.said = 'A right-angled triangle with a 25° angle and the 90 m side next to it along the bottom.' + (c.sv ? ' The side opposite the angle is 42.0 m.' : ' The side opposite the angle is asked for.');
+  }
+
+  function drawTanRule() {
+    const A = (t) => arr(t), P0 = [40, 196], Bp = [240, 196], top = [240, 196 - 200 * Math.tan(A40 * RAD)], q = trav(0.5, 1.6);
+    seg(P0, Bp, 'side', 1.5); seg(P0, top, 'side', 1.5);
+    if (q > 0.001) seg(Bp, [Bp[0], Bp[1] + (top[1] - Bp[1]) * q], 'side2', 1.5);
+    square(Bp, [-1, 0], [0, -1], 11);
+    arcLine(P0, 46, 0, A40, 'wg');
+    fixed(106, 180, A40 + '°', 'tb');
+    fixed(126, 100, 'hypotenuse', 'mu', 'end');
+    fixed((P0[0] + Bp[0]) / 2, 216, 'adjacent', 'mu');
+    fixed((P0[0] + Bp[0]) / 2, 233, ADJ40 + ' m', 'tb');
+    fixed(Bp[0] + 9, 108, 'opposite', 'mu', 'start');
+    part(A(2.5), 0, () => fixed(Bp[0] + 9, 126, num(OPP40, 1) + ' m', 'nv', 'start'));
+    part(A(2.0), 0, () => { triangle(294, 140, 66, 46, ['O', 'T', 'A'], 0, false); fixed(294, 204, 'cover O', 'mu'); });
+    REC.rows = [{ s: '1. Name the sides: ' + ADJ40 + ' m is adjacent, the rise is opposite', a: A(1.9) },
+      { s: '2. Cover O in TOA: O = tan ' + A40 + '° × ' + ADJ40, a: A(2.2) },
+      { s: '3. Work it out: ' + num(TAN40, 4) + ' × ' + ADJ40 + ' = ' + num(OPP40, 1) + ' m', a: A(2.5) }];
+    REC.said = 'A ramp 12 m along the ground rising at 40°, a right-angled triangle. Beside it the TOA triangle with O covered. Its rise, the side opposite the angle, is 10.1 m.';
+  }
+  function drawHypRule() {
+    const A = (t) => arr(t), Lb = [60, 196], Rb = [280, 196], Fo = [170, 196], Ap = [170, 196 - 110 * Math.tan(HY_A * RAD)], q = trav(0.5, 1.4);
+    seg(Lb, Rb, 'side'); seg(Rb, Ap, 'side'); seg(Lb, Ap, 'side');
+    if (q > 0.001) seg(Ap, [Ap[0], Ap[1] + (Fo[1] - Ap[1]) * q], 'dr');
+    part(A(1.5), 0, () => { square(Fo, [1, 0], [0, -1], 10); fixed(178, 142, HY_H + ' mm', 'tb', 'start'); });
+    arcLine(Lb, 30, 0, HY_A, 'wg'); arcLine(Rb, 30, 180 - HY_A, 180, 'wg');
+    fixed(pol(Lb, 56, 12)[0], pol(Lb, 56, 12)[1] + 5, HY_T + ' rad', 'tb');
+    fixed(pol(Rb, 56, 168)[0], pol(Rb, 56, 168)[1] + 5, HY_T + ' rad', 'tb');
+    part(A(1.9), 0, () => seg(Lb, Ap, 'side2'));
+    const m = [(Lb[0] + Ap[0]) / 2, (Lb[1] + Ap[1]) / 2], L = Math.hypot(Ap[0] - Lb[0], Ap[1] - Lb[1]);
+    const nrm = [(Ap[1] - Lb[1]) / L, -(Ap[0] - Lb[0]) / L], lq = [m[0] + nrm[0] * 32, m[1] + nrm[1] * 32];
+    part(A(2.9), 0, () => fixed(lq[0], lq[1] + 5, num(HY_SIDE, 1) + ' mm', 'nv'));
+    part(A(0.6), 0, () => { triangle(52, 10, 72, 50, ['O', 'S', 'H'], 2, false); fixed(52, 80, 'cover H in SOH', 'mu'); });
+    REC.rows = [{ s: '1. Split: the ' + HY_H + ' mm height makes two right-angled triangles', a: A(2.3) },
+      { s: '2. Name the sides: ' + HY_H + ' mm is opposite, the sloping side is the hypotenuse', a: A(2.6) },
+      { s: '3. Cover H in SOH: H = ' + HY_H + ' ÷ sin ' + HY_T + ' = ' + HY_H + ' ÷ ' + num(Math.sin(HY_T), 3) + ' = ' + num(HY_SIDE, 1) + ' mm', a: A(2.9) }];
+    REC.said = 'An isosceles frame with base angles of 0.9 rad and a height of 40 mm dropped from its top. Beside it the SOH triangle with H covered: H = O ÷ sin θ. The height is opposite the base angle, and each sloping side is 51.1 mm.';
+  }
+
+  // ---------- screen 9: the cosine rule ----------
+  function drawCosRule() {
+    const A = (t) => arr(t), Av = [150, 168], Cv = [Av[0] + 30 * SB, 168], Bv = pol(Av, 30 * SC, SA);
+    const ang = SA * trav(1.0, 2.2), end = pol(Av, 30 * SC, ang), foot = [end[0], Av[1]];
+    seg([70, Av[1]], Av, 'ax2');
+    part(A(0.5), 0, () => seg(Av, Cv, 'side'));
+    part(A(0.8), 0, () => fixed(240, 189, '_b_ = 6 m', 'tb'));
+    if (Math.abs(foot[0] - Av[0]) > 0.6) seg(Av, foot, 'wd');
+    seg(Av, end, 'side'); dotAt(end, 'tipd', 3.5);
+    arcLine(Av, 20, 0, ang, 'wg');
+    part(A(2.3), 0, () => fixed(168, 141, '_A_ = 125°', 'tb'));
+    part(A(2.4), 0, () => fixed(90, 151, '_c_ = 3.5 m', 'tb'));
+    part(A(2.6), 0, () => fixed(120, 189, 'cos 125° = ' + num(cosD(SA), 3), 'tb'));
+    part(A(2.9), 0, () => seg(Bv, Cv, 'side2'));
+    part(A(3.7), 0, () => fixed(214, 112, '_a_ = ' + num(SIDE_A, 2) + ' m', 'nv', 'start'));
+    // Each found angle gets an arc in its own corner and a label hugging that corner.
+    const dirTo = (p, q) => Math.atan2(p[1] - q[1], q[0] - p[0]) * DEG;
+    REC.rows = [{ s: '_a_² = ' + SB + '² + ' + SC + '² − 2 × ' + SB + ' × ' + SC + ' × cos ' + SA + '°', a: A(2.8) },
+      { s: '1. Square the sides: _a_² = ' + num(SB * SB) + ' + ' + num(SC * SC) + ' − ' + num(2 * SB * SC) + ' × cos ' + SA + '°', a: A(3.1) },
+      { s: '2. Put in cos ' + SA + '° = ' + num(cosD(SA), 3) + ': _a_² = ' + num(SB * SB + SC * SC) + ' + ' + num(-2 * SB * SC * cosD(SA), 2) + ' = ' + num(A2, 2), a: A(3.4) },
+      { s: '3. Square root: _a_ = ' + num(SIDE_A, 2) + ' m', a: A(3.7), end: true }];
+    REC.said = 'A frame triangle with sides of 6 m and 3.5 m and 125° between them. The 3.5 m side points left of centre, so its width is negative. The third side is 8.51 m.';
+  }
+  // The sine rule on the same frame: the 3.5 m side faces angle C, the 8.51 m side faces the 125°.
+  function drawSinRule() {
+    const A = (t) => arr(t), Av = [150, 168], Cv = [Av[0] + 30 * SB, 168], Bv = pol(Av, 30 * SC, SA);
+    const dirTo = (p, q) => Math.atan2(p[1] - q[1], q[0] - p[0]) * DEG;
+    seg(Av, Cv, 'side'); seg(Av, Bv, 'side'); seg(Bv, Cv, 'side');
+    arcLine(Av, 20, 0, SA, 'wg');
+    fixed(168, 141, '_A_ = ' + SA + '°', 'tb');
+    fixed(222, 189, '_b_ = ' + SB + ' m', 'tb');
+    fixed(214, 112, '_a_ = ' + num(SIDE_A, 2) + ' m', 'tb', 'start');
+    fixed(90, 151, '_c_ = ' + SC + ' m', 'tb');
+    part(A(0.6), 0, () => seg(Av, Bv, 'side2'));
+    part(A(2.6), 0, () => { arcLine(Cv, 30, 180 - ANG_C, 180, 'wg'); fixed(Cv[0] + 4, Cv[1] + 20, '_C_ = ' + num(ANG_C, 1) + '°', 'nv', 'end'); });
+    part(A(3.2), 0, () => { arcLine(Bv, 22, dirTo(Bv, Av), dirTo(Bv, Cv), 'wg'); fixed(Bv[0] - 8, Bv[1] + 4, num(ANG_B, 1) + '°', 'tb', 'end'); });
+    REC.rows = [{ s: '1. Pair them: ' + num(SIDE_A, 2) + ' m faces ' + SA + '°, ' + SC + ' m faces _C_', a: A(2.0) },
+      { s: '2. Rearrange: sin _C_ = ' + SC + ' × sin ' + SA + '° ÷ ' + num(SIDE_A, 2) + ' = ' + num(SIN_C, 3), a: A(2.3) },
+      { s: '3. Undo the sin: _C_ = sin⁻¹ ' + num(SIN_C, 3) + ' = ' + num(ANG_C, 1) + '°', a: A(2.6) },
+      { s: 'The last angle: 180 − ' + SA + ' − ' + num(ANG_C, 1) + ' = ' + num(ANG_B, 1) + '°', a: A(3.2) }];
+    REC.said = 'The frame triangle again, with its 8.51 m side facing the 125° angle and its 3.5 m side facing angle C. The sine rule finds C, 19.7°, and the last angle is 35.3°.';
+  }
+
+  // ---------- screens 10 and 14: two phasors tip to tail ----------
+  const PO = [22, 196], PP = [22 + 1.15 * P1, 196], PQ = pol(PP, 1.15 * P2, 180 - PJ);
+  function phasors(solvedRes, B) {
+    arrowTo(PO, PP, 'ph', 'hd'); arrowTo(PP, PQ, 'ph', 'hd');
+    if (solvedRes) arrowTo(PO, PQ, 'res', 'hdr'); else seg(PO, PQ, 'resq');
+    fixed((PO[0] + PP[0]) / 2, 216, '80 V', 'tb');
+    const m = [(PP[0] + PQ[0]) / 2, (PP[1] + PQ[1]) / 2];
+    fixed(m[0] + 14, m[1] + 22, '200 V', 'tb');
+    arcLine(PP, 20, 180 - PJ, 180, 'wg');
+    fixed(123, 168, PJ + '°', 't');
+  }
+  const RLAB = [142.6, 102.5];
+  function drawPhasor(d, st, c) {
+    const B = bOf(c);
+    phasors(c.sv, B);
+    if (!c.sv) fixed(RLAB[0], RLAB[1], '? V', 'nv');
+    else part(B(0.5), 0, () => fixed(RLAB[0], RLAB[1], num(RES, 1) + ' V', 'nv'));
+    REC.rows = c.sv ? [{ s: 'R² = 80² + 200² − 2 × 80 × 200 × cos 140°', a: B(0.8) },
+      { s: '= 6,400 + 40,000 + ' + grp(-2 * P1 * P2 * cosD(PJ)) + ' = ' + grp(RES2) + '', a: B(1.0) },
+      { s: 'R = ' + num(RES, 1) + ' V', a: B(1.2), end: true }] : [];
+    REC.said = 'A phasor of 80 V, then one of 200 V from its tip, with 140° between them at the join, and the resultant from start to end.' + (c.sv ? ' The resultant is 266.3 V.' : ' Its length is asked for.');
+  }
+  function drawPhAngle(d, st, c) {
+    const B = bOf(c), th = Math.atan2(PO[1] - PQ[1], PQ[0] - PO[0]) * DEG;
+    phasors(true, B);
+    fixed(RLAB[0], RLAB[1], num(RES1, 1) + ' V', 'nv');
+    arcLine(PO, 32, 0, th, 'wg');
+    const q = pol(PO, 50, 12);
+    if (!c.sv) fixed(q[0], q[1] + 5, '?', 'big');
+    else part(B(0.5), 0, () => fixed(q[0], q[1] + 5, num(RES_ANG, 1) + '°', 'nv'));
+    REC.rows = c.sv ? [{ s: 'sin θ ÷ 200 = sin 140° ÷ 266.3', a: B(0.8) },
+      { s: 'sin θ = ' + num(P2 * sinD(PJ) / RES1, 3) + ', so θ = ' + num(RES_ANG, 1) + '°', a: B(1.1) }] : [];
+    REC.said = 'The two phasors and their 266.3 V resultant.' + (c.sv ? ' The resultant makes 28.9° with the 80 V phasor.' : ' The angle between the resultant and the 80 V phasor is asked for.');
+  }
+
+  // ---------- screen 11: a bar and a shaft; screen 12: a ball ----------
+  const BX = 20, BY = 62, BL = 232, BH = 30, DV = [16, -12];
+  const endFace = (x) => [[x, BY], [x, BY + BH], [x + DV[0], BY + BH + DV[1]], [x + DV[0], BY + DV[1]]];
+  const SX0 = 40, SX1 = 230, SY = 166, SR = 22, ERX = 8;
+  function drawSolids() {
+    const A = (t) => arr(t), p = trav(1.2, 2.2);
+    part(A(0.4), 0, () => {
+      poly([[BX, BY], [BX + BL, BY], [BX + BL + DV[0], BY + DV[1]], [BX + DV[0], BY + DV[1]]], 'tp', 1, true);
+      add(K.svg('rect', { class: 'fc', x: BX, y: BY, width: BL, height: BH }));
+      poly(endFace(BX + BL), 'en0', 1, true);
+    });
+    part(A(0.8), 0, () => {
+      fixed(BX + BL / 2, BY + BH + 18, '0.9 m', 'tb');
+      fixed(BX + BL + DV[0] + 7, BY + BH / 2 + 2, '60 mm', 'tb', 'start');
+      fixed(BX + BL - 2, BY + DV[1] - 7, '15 mm', 'tb');
+    });
+    part(A(1.1) * (1 - A(2.3)), 0, () => poly(endFace(BX + BL * p), 'ghost', 1, true));
+    part(A(2.3), 0, () => poly(endFace(BX + BL), 'endf', 1, true));
+    part(A(2.5), 0, () => {
+      add(K.svg('path', { class: 'fc', d: 'M' + SX0 + ' ' + (SY - SR) + ' H' + SX1 + ' V' + (SY + SR) + ' H' + SX0 + ' A' + ERX + ' ' + SR + ' 0 0 1 ' + SX0 + ' ' + (SY - SR) + ' Z' }));
+      add(K.svg('ellipse', { class: 'en0', cx: SX1, cy: SY, rx: ERX, ry: SR }));
+    });
+    part(A(2.8), 0, () => {
+      fixed((SX0 + SX1) / 2, SY + SR + 18, '400 mm', 'tb');
+      seg([SX1, SY - SR], [SX1, SY + SR], 'dia');
+      fixed(SX1 + ERX + 8, SY + 5, '50 mm', 'tb', 'start');
+    });
+    part(A(3.1), 0, () => { add(K.svg('ellipse', { class: 'endf', cx: SX1, cy: SY, rx: ERX, ry: SR })); seg([SX1, SY - SR], [SX1, SY + SR], 'dia'); });
+    REC.rows = [{ s: '1. Bar, in metres: ' + BAR[1] + ' × ' + BAR[2] + ' × ' + BAR[0] + ' = ' + sci(BAR_V, 3) + ' m³', a: A(3.2) },
+      { s: '2. Shaft: π × ' + SH_R + '² × ' + SH_L + ' = ' + sci(SHAFT_V, 3) + ' m³', a: A(3.5) }];
+    REC.said = 'A bar 0.9 m long, 60 mm by 15 mm, with its end face carried along its length, and a shaft 400 mm long and 50 mm across with its end disc shaded.';
+  }
+  function ballPic(C, R, dlab) {
+    add(K.svg('circle', { class: 'ball', cx: C[0], cy: C[1], r: R }));
+    add(K.svg('path', { class: 'eqb', d: 'M' + (C[0] - R) + ' ' + C[1] + ' A' + R + ' 14 0 0 1 ' + (C[0] + R) + ' ' + C[1] }));
+    add(K.svg('path', { class: 'eq', d: 'M' + (C[0] - R) + ' ' + C[1] + ' A' + R + ' 14 0 0 0 ' + (C[0] + R) + ' ' + C[1] }));
+    seg([C[0] - R, C[1] + 4], [C[0] - R, 190], 'ext'); seg([C[0] + R, C[1] + 4], [C[0] + R, 190], 'ext');
+    seg([C[0] - R + 2, 182], [C[0] + R - 2, 182], 'dia');
+    head([C[0] - R, 182], [-1, 0], 'hd', 7, 3.5); head([C[0] + R, 182], [1, 0], 'hd', 7, 3.5);
+    fixed(C[0], 202, dlab, 'tb');
+  }
+  function drawSphere() {
+    const A = (t) => arr(t), C = [96, 96], R = 72;
+    ballPic(C, R, FL_D + ' mm');
+    part(A(0.6), 0, () => { seg(C, [C[0] + R, C[1]], 'dia'); dotAt(C, 'hub', 3); fixed(C[0] + R / 2, C[1] - 8, '_r_ = ' + FL_R + ' mm', 'tb'); });
+    fixed(196, 88, 'volume', 'mu', 'start');
+    part(A(2.2), 0, () => fixed(196, 114, grp(FL_V) + ' mm³', 'big nv', 'start'));
+    REC.rows = [{ s: '1. Halve it: _r_ = ' + FL_D + ' ÷ 2 = ' + FL_R + ' mm', a: A(2.5) },
+      { s: '2. Cube it: ' + FL_R + '³ = ' + grp(Math.pow(FL_R, 3)), a: A(2.8) },
+      { s: '3. Times 4/3 and π: (4/3) × π × ' + grp(Math.pow(FL_R, 3)) + ' = ' + grp(FL_V) + ' mm³', a: A(3.1) }];
+    REC.said = 'A ball float 50 mm across, its radius of 25 mm drawn from the centre. Its volume is 65,450 mm³.';
+  }
+  function drawBall(d, st, c) {
+    const B = bOf(c), C = [96, 96], R = 72;
+    ballPic(C, R, BALL_D + ' mm');
+    fixed(196, 88, 'volume', 'mu', 'start');
+    if (!c.sv) fixed(196, 114, '? mm³', 'big', 'start');
+    else part(B(0.5), 0, () => fixed(196, 114, grp(BALL_V) + ' mm³', 'big nv', 'start'));
+    REC.rows = c.sv ? [{ s: 'r = 30 ÷ 2 = 15 mm', a: B(0.8) }, { s: '(4/3) × π × 15³ = ' + grp(BALL_V) + ' mm³', a: B(1.1) }] : [];
+    REC.said = 'A ball bearing 30 mm across.' + (c.sv ? ' Its volume is 14,137 mm³.' : ' Its volume is asked for.');
+  }
+
+  // ---------- screen 13: an isosceles frame ----------
+  function drawIso(d, st, c) {
+    const B = bOf(c), Lb = [26, 196], Rb = [314, 196], Ap = [170, 196 - 144 * Math.tan(ISO_A * RAD)], Fo = [170, 196];
+    seg(Lb, Rb, 'side'); seg(Rb, Ap, 'side');
+    seg(Lb, Ap, c.sv ? 'side2' : 'ask');
+    seg(Ap, Fo, 'dr');
+    square(Fo, [1, 0], [0, -1], 10);
+    fixed(178, 142, ISO_H + ' mm', 'tb', 'start');
+    arcLine(Lb, 30, 0, ISO_A, 'wg'); arcLine(Rb, 30, 180 - ISO_A, 180, 'wg');
+    fixed(pol(Lb, 56, 12)[0], pol(Lb, 56, 12)[1] + 5, '0.7 rad', 'tb');
+    fixed(pol(Rb, 56, 168)[0], pol(Rb, 56, 168)[1] + 5, '0.7 rad', 'tb');
+    const m = [(Lb[0] + Ap[0]) / 2, (Lb[1] + Ap[1]) / 2], q = [m[0] - 0.643 * 32, m[1] - 0.766 * 32];
+    if (!c.sv) fixed(q[0], q[1] + 5, '? mm', 'tb');
+    else part(B(0.5), 0, () => fixed(q[0], q[1] + 5, num(ISO_SIDE, 1) + ' mm', 'nv'));
+    REC.rows = c.sv ? [{ s: 'Cover H in SOH: H = O ÷ sin _θ_', a: B(0.8) }, { s: 'H = 60 ÷ sin 0.7 = ' + num(ISO_SIDE, 1) + ' mm, in radians', a: B(1.1) }] : [];
+    REC.said = 'An isosceles frame with base angles of 0.7 rad and a height of 60 mm dropped from its top to the middle of its base.' + (c.sv ? ' Each sloping side is 93.1 mm.' : ' A sloping side is asked for.');
+  }
+
+  // ---------- the last screen: a worked solution with one slip in it ----------
+  function drawSlip(d, st, c) {
+    const B = bOf(c), C = [72, 68], R = 48, y0 = 156, dy = 30;
+    // The drum, the 210° it turns, and the arc of cable that turn pays off.
+    add(K.svg('circle', { class: 'plate', cx: C[0], cy: C[1], r: R }));
+    sector(C, R, 0, SD_DEG, 'sec');
+    arcLine(C, R, 0, SD_DEG, 'sw', 2.5);
+    seg(C, pol(C, R, 0), 'arm2', 1); seg(C, pol(C, R, SD_DEG), 'arm2', 1);
+    arcLine(C, 14, 0, SD_DEG, 'wg', 1);
+    dotAt(C, 'hub', 3);
+    const qa = pol(C, 28, SD_DEG / 2);
+    fixed(qa[0], qa[1] + 5, SD_DEG + '°', 'tb');
+    fixed(138, 52, 'drum ' + SD_D + ' mm across', 'tb', 'start');
+    fixed(138, 74, 'turns through ' + SD_DEG + '°', 'tb', 'start');
+    fixed(138, 96, 'cable paid off?', 'mu', 'start');
+    // The working, one numbered line to a row.
+    seg([28, y0 - 18], [28, y0 + dy * (SLIP_LINES.length - 1) + 8], 'ldr');
+    SLIP_LINES.forEach((l, k) => {
+      const y = y0 + dy * k, found = c.sv && k === SLIP_AT;
+      fixed(14, y, String(k + 1), 'at');
+      fixed(38, y, l.s, found ? 'bad' : 't', 'start');
+      if (found) part(B(0.2), 0, () => seg([36, y - 5], [40 + tw(l.s, 'bad'), y - 5], 'strk'));
+    });
+    // Once found: the line put right, under the working.
+    const yf = y0 + dy * SLIP_LINES.length + 10;
+    if (c.sv) part(B(0.5), 0, () => { fixed(14, yf, String(SLIP_AT + 1), 'nv'); fixed(38, yf, SLIP_FIX, 'nv', 'start'); });
+    REC.rows = [];
+    REC.slipLines = SLIP_LINES.length;
+    REC.said = 'A winch drum ' + SD_D + ' mm across turned through ' + SD_DEG + '°, and four numbered lines of working for the cable it pays off.' +
+      (c.sv ? ' Line 3 is struck through in red, and the right line 3 is written below: ' + strip(SLIP_FIX) + '.' : ' One line holds a slip.');
+  }
+
+  // Drop a line: the right-angled triangle under the arrow, each side named from θ.
+  // A formula triangle (lesson 1's VIR triangle): ks = [top, bottom left, bottom right]; cover is the index hidden.
+  function triangle(cx, top, w, h, ks, cover, big) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 'tb';
+    add(K.svg('path', { class: 'tri', d: 'M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rt) + ' ' + r1(bot) + ' L' + r1(L) + ' ' + r1(bot) + ' Z' }));
+    seg([cx - w / 4, mid], [cx + w / 4, mid], 'tri');
+    seg([cx, mid], [cx, bot], 'tri');
+    const spot = [[cx, mid - h * 0.08], [cx - w * 0.17, bot - h * 0.14], [cx + w * 0.17, bot - h * 0.14]];
+    ks.forEach((k, j) => {
+      const p = spot[j], bw = big ? 28 : 22, bh = big ? 26 : 20;
+      if (j === cover) add(K.svg('rect', { class: 'cover', x: r1(p[0] - bw / 2), y: r1(p[1] - (big ? 20 : 15)), width: bw, height: bh, rx: 4 }));
+      else tx(p[0], p[1], k, f);
+    });
+  }
+  // SOH CAH TOA: three triangles, then the SOH triangle's three covers.
+  function drawSoh() {
+    const A = (t) => arr(t);
+    [['SOH', ['O', 'S', 'H'], 'sin _θ_ = O ÷ H', 0.4], ['CAH', ['A', 'C', 'H'], 'cos _θ_ = A ÷ H', 0.8], ['TOA', ['O', 'T', 'A'], 'tan _θ_ = O ÷ A', 1.2]].forEach((c, k) => part(A(c[3]), 0, () => {
+      const cx = 58 + k * 112;
+      triangle(cx, 8, 96, 66, c[1], null, true);
+      tx(cx, 94, c[0], 'tb');
+      tx(cx, 113, c[2], 't');
+    }));
+    part(A(1.7), 0, () => tx(170, 140, 'side by side: multiply · one over the other: divide', 'mu'));
+    [[0, 'cover O', 'O = sin _θ_ × H', 2.1], [2, 'cover H', 'H = O ÷ sin _θ_', 2.6], [1, 'cover S', 'sin _θ_ = O ÷ H', 3.1]].forEach((c, k) => part(A(c[3]), 0, () => {
+      const cx = 58 + k * 112;
+      triangle(cx, 152, 70, 48, ['O', 'S', 'H'], c[0], false);
+      tx(cx, 218, c[1], 'mu');
+      tx(cx, 237, c[2], 'tb');
+    }));
+    REC.rows = [{ s: '1. Name the sides from _θ_', a: A(3.3) },
+      { s: '2. Pick the triangle with the side you have and the side you want', a: A(3.5) },
+      { s: '3. Cover the side you want, and read what is left', a: A(3.7) }];
+    REC.said = 'SOH CAH TOA as three triangles. SOH: O on top, S and H below, so sin θ = O ÷ H. CAH: A on top, C and H below, so cos θ = A ÷ H. TOA: O on top, T and A below, so tan θ = O ÷ A. Side by side means multiply; one over the other means divide. In SOH, cover O: O = sin θ × H. Cover H: H = O ÷ sin θ. Cover S: sin θ = O ÷ H.';
+  }
+  function drawSides() {
+    const A = (t) => arr(t), P0 = [36, 190], H = 236, tip = pol(P0, H, A38), foot = [tip[0], P0[1]], q = trav(0.5, 1.2);
+    seg(P0, [P0[0] + 262, P0[1]], 'ax');
+    arcLine(P0, 36, 0, A38, 'wg');
+    arrowTo(P0, tip, 'arm', 'hd');
+    const qa = pol(P0, 54, A38 / 2);
+    fixed(qa[0], qa[1] + 5, '_θ_', 'tb');
+    if (q > 0.001) seg(tip, [tip[0], tip[1] + (P0[1] - tip[1]) * q], 'ht');
+    part(A(1.2), 0, () => square(foot, [-1, 0], [0, -1], 10));
+    part(A(1.6), 0, () => fixed(116, 100, 'hypotenuse', 'tb', 'end'));
+    part(A(2.1), 0, () => fixed(tip[0] + 9, (tip[1] + P0[1]) / 2 + 5, 'opposite', 'tb', 'start'));
+    part(A(2.6), 0, () => { seg(P0, foot, 'wd'); fixed((P0[0] + foot[0]) / 2, P0[1] + 22, 'adjacent', 'tb'); });
+    REC.rows = [{ s: 'Hypotenuse: the longest side, across from the right angle', a: A(1.6) },
+      { s: 'Opposite: the side facing _θ_', a: A(2.1) },
+      { s: 'Adjacent: the side from _θ_ to the right angle', a: A(2.6) }];
+    REC.said = 'An arrow turned through an angle θ, with a line dropped from its tip to make a right-angled triangle. The arrow is the hypotenuse, the dropped line is the side opposite θ, and the base is the side adjacent to θ.';
+  }
+
+  // Two phasors tip to tail close a triangle; the resultant is its third side.
+  function drawPhTri() {
+    const A = (t) => arr(t);
+    part(A(0.4), 0, () => { arrowTo(PO, PP, 'ph', 'hd'); fixed((PO[0] + PP[0]) / 2, 216, P1 + ' V', 'tb'); });
+    part(A(0.9), 0, () => { arrowTo(PP, PQ, 'ph', 'hd'); const m = [(PP[0] + PQ[0]) / 2, (PP[1] + PQ[1]) / 2]; fixed(m[0] + 14, m[1] + 22, P2 + ' V', 'tb'); });
+    part(A(1.5), 0, () => { arcLine(PP, 20, 180 - PJ, 180, 'wg'); fixed(123, 168, PJ + '°', 't'); });
+    part(A(2.1), 0, () => { seg(PO, PQ, 'resq'); fixed(RLAB[0], RLAB[1], 'resultant', 'nv'); });
+    REC.rows = [{ s: 'Two sides known: ' + P1 + ' V and ' + P2 + ' V', a: A(2.4) },
+      { s: 'The angle between them: ' + PJ + '° at the join', a: A(2.7) },
+      { s: 'So the cosine rule finds the resultant', a: A(3.0) }];
+    REC.said = 'A phasor of ' + P1 + ' V, then one of ' + P2 + ' V drawn from its tip, with ' + PJ + '° between them at the join. The resultant runs from the start to the last tip and closes the triangle.';
+  }
+
+  // The shaft's surface: its curved side unrolled into a rectangle, plus two end discs.
+  function drawSurf() {
+    const A = (t) => arr(t), Y = 56, q = trav(0.9, 1.8), RX0 = 40, RX1 = 230, RY0 = 108, RH = 56;
+    part(A(0.4), 0, () => {
+      add(K.svg('path', { class: 'fc', d: 'M' + SX0 + ' ' + (Y - SR) + ' H' + SX1 + ' V' + (Y + SR) + ' H' + SX0 + ' A' + ERX + ' ' + SR + ' 0 0 1 ' + SX0 + ' ' + (Y - SR) + ' Z' }));
+      add(K.svg('ellipse', { class: 'en0', cx: SX1, cy: Y, rx: ERX, ry: SR }));
+      fixed((SX0 + SX1) / 2, Y - SR - 8, num(SH_L * 1000) + ' mm', 'tb');
+      fixed(SX1 + ERX + 8, Y + 5, num(SH_R * 2000) + ' mm', 'tb', 'start');
+    });
+    if (q > 0.001) add(K.svg('rect', { class: 'fc', x: RX0, y: RY0, width: RX1 - RX0, height: r1(RH * q) }));
+    part(A(1.8), 0, () => { fixed((RX0 + RX1) / 2, RY0 + RH / 2 - 4, 'curved side, unrolled', 'mu'); fixed((RX0 + RX1) / 2, RY0 + RH / 2 + 15, '2π_r_ wide, ' + SH_L + ' m long', 'tb'); });
+    part(A(2.2), 0, () => { [272, 312].forEach((x) => add(K.svg('circle', { class: 'endf', cx: x, cy: RY0 + RH / 2, r: 17 }))); fixed(292, RY0 + RH + 20, 'two ends', 'mu'); });
+    REC.rows = [{ s: '1. Side: 2π × ' + SH_R + ' × ' + SH_L + ' = ' + num(SHAFT_SIDE, 5) + ' m²', a: A(2.6) },
+      { s: '2. Two ends: 2 × π × ' + SH_R + '² = ' + num(SHAFT_ENDS, 5) + ' m²', a: A(2.9) },
+      { s: '3. Add them: ' + num(SHAFT_SIDE, 5) + ' + ' + num(SHAFT_ENDS, 5) + ' = ' + num(SHAFT_S, 4) + ' m²', a: A(3.2) },
+      { s: 'The bar, six rectangles: 2 × (' + num(BAR[0] * BAR[1], 4) + ' + ' + num(BAR[0] * BAR[2], 4) + ' + ' + num(BAR[1] * BAR[2], 4) + ') = ' + num(BAR_S, 3) + ' m²', a: A(3.5) }];
+    REC.said = 'The shaft, ' + num(SH_L * 1000) + ' mm long and ' + num(SH_R * 2000) + ' mm across, with its curved side unrolled below into a rectangle 2πr wide and ' + SH_L + ' m long, and its two end discs beside it. Its whole surface is ' + num(SHAFT_S, 4) + ' m².';
+  }
+
+  // ---------- the picture for a step now; returns what it drew, for the checks ----------
+  const PIC = { circle: drawCircle, deg42: drawDeg42, sector: drawSector, secarea: drawSecArea, wheel: drawWheel, omega: drawOmega,
+    right: drawRight, tan25: drawTan25, cosrule: drawCosRule, phasor: drawPhasor, solids: drawSolids, ball: drawBall, iso: drawIso, phangle: drawPhAngle,
+    deg150: drawDeg150, sides: drawSides, soh: drawSoh, phtri: drawPhTri, surf: drawSurf, secrule: drawSecRule, omrule: drawOmRule, tanrule: drawTanRule, sphere: drawSphere, hyprule: drawHypRule, sinrule: drawSinRule, slip: drawSlip };
+  const strip = (s) => String(s).replace(/[`*_]/g, '').replace(/\^\{([^}]+)\}/g, '$1');
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    VH = typeof d.vb === 'function' ? d.vb(sv) : d.vb;
+    REC = { texts: [], rows: [], said: '', segs: [], boxes: [] };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    svg.setAttribute('viewBox', '0 0 340 ' + VH);
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '))
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => strip(r.s)));
+    return REC;
+  }
+  // The grip on the arrow's tip: made once, moved to the tip as it turns.
+  const grip = ui.appendChild(K.svg('circle', { class: 'grip', cx: -60, cy: -60, r: 11 }));
+  function placeGrip() {
+    const on = !finished && STEPS[at()].pic === 'circle' && REC && REC.tip;
+    grip.style.display = on ? '' : 'none';
+    if (on) { grip.setAttribute('cx', r1(REC.tip[0])); grip.setAttribute('cy', r1(REC.tip[1])); }
+  }
+  K.drag(grip, { control: 'ang', toValue: (x, y) => {
+    let a = Math.atan2(C1[1] - y, x - C1[0]) * DEG;
+    if (a < 0) a += 360;
+    const cur = angCtl.get();
+    let best = a;
+    [a - 360, a + 360].forEach((v) => { if (Math.abs(v - cur) < Math.abs(best - cur)) best = v; });
+    return K.clamp(Math.round(best), 0, 360);
+  } });
+  function paint() {
+    const i = at();
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    REC.rows.forEach((r) => { const p = K.el('p', { class: r.end ? 'end' : '' }); write(p, r.s); rows.appendChild(p); K.fade(p, K.clamp(r.a, 0, 1), 4); });
+    el('ro').hidden = !REC.rows.length || finished;
+    if (REC.rows.length) K.fade(el('ro'), K.clamp(REC.rows[0].a, 0, 1), 0);
+    placeGrip();
+  }
+
+  // ---------- words: amber key terms, italic letters, raised indices, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (mm²|mm³|mm|m²|m³|rad\/s|rad|km\/h|m\/s|m|V)(?![A-Za-z0-9²³])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*|_[^_]+_|\^\{[^}]+\})/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else if (p.length > 2 && p[0] === '_' && p[p.length - 1] === '_') parent.appendChild(K.el('span', { class: 'v' }, p.slice(1, -1)));
+      else if (p.length > 3 && p[0] === '^' && p[1] === '{') parent.appendChild(K.el('sup', {}, p.slice(2, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) inline(node.appendChild(K.el('span', { class: 'nw' })), seg);
+      else inline(node, seg);
+    });
+  }
+
+  write(el('finish'), FINISH);
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open';
+      if (d.pic === 'circle') setAng(0);
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (sig() !== lastSig) {
+      // Dan has turned the arrow or switched tan on: the demonstration stops where it is and the arrow follows him.
+      lastSig = sig();
+      if (d.pic === 'circle' && phase === 'open' && anim.playing()) { anim.pause(); T = Infinity; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    el('ctl').hidden = d.pic !== 'circle' || finished;
+    el('outs').hidden = d.pic !== 'circle' || finished;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' && !finished ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('One radian is approximately 57.3°', () => near(toDeg(1), 57.2958, 1e-4), { source: SRC_ANG });
+  K.check('One radian is the angle whose arc is equal to the radius: at 1 rad the 75 mm arrow sweeps 75 mm of arc, and at 57° the arc reads 75 mm', () =>
+    near(arcLen(R_MM, 1), 75) && Math.round(K.at({ ang: 57 }).s) === 75 && Math.round(K.at({ ang: 56 }).s) !== 75, { source: SRC_ANG });
+  K.check('Sector length s = rθ and area A = ½r²θ, θ in radians: the 75 mm plate cut to 1.2 rad has a 90 mm arc and 3,375 mm² of area', () =>
+    near(ARC90, 90, 1e-9) && near(AREA, 3375, 1e-9), { source: SRC_CALC });
+  K.check('ω = 2πf: a wheel turning 6.63 times a second turns at 41.7 rad/s, the same as v ÷ r = 12.5 ÷ 0.3', () =>
+    num(TAU * 6.63, 1) === '41.7' && num(OMEGA_VR, 1) === '41.7');
+  K.check('A cylinder holds V = πr²h with a side of S = 2πrh: the shaft holds 7.85 × 10⁻⁴ m³ and its curved side is 0.0628 m²', () =>
+    sci(SHAFT_V, 3) === '7.85 × 10⁻⁴' && num(SHAFT_SIDE, 4) === '0.0628', { source: SRC_CALC });
+  K.check('A sphere holds V = (4/3)πr³ with a surface of S = 4πr²: the 30 mm ball holds 14,137 mm³ and has 2,827 mm² of surface', () =>
+    grp(BALL_V) === '14,137' && grp(BALL_S) === '2,827', { source: SRC_CALC });
+  K.check('The worked figures come from their rules: 2.1 rad is 120.3°; 1.885 m a turn, 530.5 turns a km, 12.5 m/s, 6.63 turns a second; 4.93 m and 6.30 m; cos 125° = −0.574, a² = 72.34, a = 8.51 m, then 19.7° and 35.3°; the bar 8.10 × 10⁻⁴ m³ and 0.137 m²; the shaft 0.0668 m² in all', () =>
+    num(toDeg(2.1), 1) === '120.3' && num(CIRC, 3) === '1.885' && num(PER_KM, 1) === '530.5' && near(V_MS, 12.5) && num(REVS, 2) === '6.63' &&
+    num(OPP38, 2) === '4.93' && num(ADJ38, 2) === '6.30' && num(cosD(SA), 3) === '−0.574' && num(A2, 2) === '72.34' &&
+    num(SIDE_A, 2) === '8.51' && num(ANG_C, 1) === '19.7' && num(ANG_B, 1) === '35.3' && near(ANG_B + ANG_C + SA, 180, 1e-9) &&
+    sci(BAR_V, 3) === '8.10 × 10⁻⁴' && num(BAR_S, 3) === '0.137' && num(SHAFT_S, 4) === '0.0668');
+  K.check('The SHOW screens\' worked examples come from their rules: 150° is 471.24 ÷ 180 = 2.618 rad; a 0.9 rad sector of a 40 mm disc is 0.143 of it and 720 mm²; 25 turns a second is 157.1 rad/s; 12 × tan 40° = 10.1 m; a 50 mm ball holds 65,450 mm³; 40 ÷ sin 0.9 = 51.1 mm; sin C = 0.337, so C = 19.7°', () =>
+    num(D150 * PI, 2) === '471.24' && num(A150, 3) === '2.618' && num(DSHARE, 3) === '0.143' && near(DAREA, 720, 1e-9) && near(DAREA, DSHARE * PI * DR * DR, 1e-9) &&
+    num(OM25, 1) === '157.1' && num(OPP40, 1) === '10.1' && grp(FL_V) === '65,450' && num(Math.sin(HY_T), 3) === '0.783' && num(HY_SIDE, 1) === '51.1' &&
+    num(SIN_C, 3) === '0.337' && num(ANG_C, 1) === '19.7');
+  K.check('Every typed answer is worked from its rule (0.733 rad, 3,375 mm², 41.7 rad/s, 42.0 m, 266.3 V, 14,137 mm³, 93.1 mm, 28.9°); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = d.unit ? K.answer.grade(d.answer + ' ' + d.unit, sp) : r;
+      return r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '0.733,3375,41.7,42,266.3,14137,93.1,28.9');
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('The main picture follows the angle: at 0° no arc, no tick and no wave; at 90° the width is zero and the height is the whole 75 mm; at 360° six ticks and an arc of 471 mm', () => {
+    const keepA = angCtl.get(), keepT = tanCtl.get(), i = IX('Turn the arrow');
+    tanCtl.set(false, true);
+    setAng(0); const a = drawn(i, blank());
+    setAng(90); const b = drawn(i, blank());
+    setAng(360); const c = drawn(i, blank());
+    setAng(keepA); tanCtl.set(keepT, true); lastSig = sig(); paint();
+    return a.ticks === 0 && !a.trace && b.ticks === 1 && near(b.width, 0, 1e-9) && near(b.height, 75, 1e-9) && c.ticks === 6 &&
+      Math.round(K.at({ ang: 360 }).s) === 471 && near(K.at({ ang: 180 }).rad, PI, 1e-12);
+  });
+  K.check('Tan is height ÷ width: 1 at 45°, no value at 90° and 270°, the same every half turn, and drawn only when switched on', () => {
+    const keepA = angCtl.get(), keepT = tanCtl.get(), i = IX('Turn the arrow');
+    setAng(360); tanCtl.set(true, true); const on = drawn(i, blank());
+    tanCtl.set(false, true); const off = drawn(i, blank());
+    setAng(keepA); tanCtl.set(keepT, true); lastSig = sig(); paint();
+    return near(tanOf(45), 1, 1e-12) && tanOf(90) === null && tanOf(270) === null && near(tanOf(30), tanOf(210), 1e-12) &&
+      on.tanOn && on.tanPts > 0 && on.texts.filter((t) => t === 'no value').length === 2 && !off.tanOn && off.texts.indexOf('no value') < 0;
+  });
+  // The last number in a line of working, as a value: '33,600 mm' -> 33600.
+  const lastNum = (s) => { const m = strip(s).replace(/,/g, '').replace(/−/g, '-').match(/-?\d+(\.\d+)?/g); return m ? +m[m.length - 1] : null; };
+  K.check('Spot the slip: line 3 is worked by the slipped rule, s = rθ with θ in degrees (160 × 210 = 33,600 mm), so it differs from the right line (160 × 3.665 = 586 mm); lines 1, 2 and 4 each match their own rules (160 mm, 3.665 rad, 1,005 mm)', () =>
+    SLIP_LINES.every((l, k) => {
+      const shown = lastNum(l.s), dpOk = (v) => near(shown, +v.toFixed(l.dp), 1e-9);
+      if (k !== SLIP_AT) return !l.slipped && dpOk(l.right());
+      return dpOk(l.slipped()) && !near(l.slipped(), l.right(), 1) && strip(l.s) !== strip(SLIP_FIX) && lastNum(SLIP_FIX) === +SD_S.toFixed(0);
+    }) && SLIP_LINES.filter((l) => l.slipped).length === 1 && lastNum(SLIP_FIX) === 586 && lastNum(SLIP_LINES[SLIP_AT].s) === 33600);
+  K.check('Every pick step offers two to four answers holding its answer, and each wrong answer has its own hint saying why that line is right', () =>
+    STEPS.every((d) => d.kind !== 'pick' || (d.opts.length >= 2 && d.opts.length <= 4 && d.opts.indexOf(d.want) >= 0 &&
+      d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o] && d.hints[o].indexOf(o + ' is right') === 0)))));
+  K.check('Spot the slip: before the slip is found the picture draws every line plainly and no corrected line; once found it strikes line 3 and draws the right one', () => {
+    const i = IX('Spot the slip'), a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return i === STEPS.length - 1 && a.slipLines === 4 && !a.texts.some((t) => t.indexOf(num(SD_S, 0) + ' mm') >= 0) &&
+      b.texts.some((t) => t.indexOf(num(SD_S, 0) + ' mm') >= 0) && STEPS[i].task.split('?').length === 2;
+  });
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>
