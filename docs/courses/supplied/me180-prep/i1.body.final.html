@@ -59,6 +59,8 @@
   .scene .part.fa { fill: var(--k-fill1); }
   .scene .part.fb { fill: var(--k-fill3); }
   .scene .fbar { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
   /* The base, the index and the result: one bar colour each, with a key. */
   .scene .role { stroke: none; }
   .scene .role.r0 { fill: var(--k-cat1); }
@@ -237,17 +239,17 @@
   const STEPS = [
     { show: true, pic: 'pre', name: 'Prefixes', vb: 292, dur: 3.6,
       text: 'You know these from your meter. A prefix is just a power of ten. M is 10⁶, k is 10³, m is 10⁻³ and μ is 10⁻⁶. Each rung of the ladder is 1000 times the one below. So swap each prefix for its power of ten before you calculate. Take 2.4 mA through a 4.7 kΩ resistor. First, 2.4 mA is ' + num(si(2.4, 'm')) + ' A. Next, 4.7 kΩ is ' + num(si(4.7, 'k')) + ' Ω. Last, V = IR = ' + num(si(2.4, 'm')) + ' × ' + num(si(4.7, 'k')) + ' = ' + num(vEx()) + ' V.' },
-    { show: true, pic: 'bal', name: 'Rearrange first', vb: 238, dur: 3.6,
-      text: 'How do you get R on its own in V = IR? The rule: whatever you do to one side, do to the other. That keeps the two sides equal. R is multiplied by I. So undo that: divide both sides by I. On the right, the I\'s cancel and leave R. So R = V ÷ I. You know that from Ohm\'s law. Now you can do it to any formula.' },
-    { show: true, pic: 'rearr', name: 'Rearrange, then work it', vb: 290, dur: 3.6,
-      text: 'Now use it with numbers. Take ' + num(RE_V) + ' V across a resistor with 600 μA through it. First, rearrange V = IR to R = V ÷ I. Next, write 600 μA as ' + num(RE_I) + ' A. Last, divide: ' + num(RE_V) + ' ÷ ' + num(RE_I) + ' = ' + num(RE_R, 0) + ' Ω. That is ' + num(RE_R / 1000) + ' kΩ.' },
+    { show: true, pic: 'tri', name: 'The VIR triangle', vb: 250, dur: 3.6,
+      text: 'How do you get R on its own in V = IR? Use the triangle. V sits at the top. I and R sit side by side at the bottom. Cover the one you want and read what is left. Side by side means multiply. One over the other means divide. Cover V and you see I and R, so V = I × R. Cover I and you see V over R, so I = V ÷ R. Cover R and you see V over I, so R = V ÷ I.' },
+    { show: true, pic: 'rearr', name: 'Use the triangle', vb: 290, dur: 3.6,
+      text: 'Now use it with numbers. Take ' + num(RE_V) + ' V across a resistor with 600 μA through it. First, cover R in the triangle. That leaves V over I, so R = V ÷ I. Next, write 600 μA as ' + num(RE_I) + ' A. Last, divide: ' + num(RE_V) + ' ÷ ' + num(RE_I) + ' = ' + num(RE_R, 0) + ' Ω. That is ' + num(RE_R / 1000) + ' kΩ.' },
     { kind: 'typed', pic: 'res', name: 'Find the resistor', vb: 270, rdur: 1.9,
       ans: 'res', alabel: 'Resistance', unit: 'kΩ', answer: RES, decimals: 1, want: '2.4 kΩ', mark: '2.4 kΩ',
       slips: [{ value: +(1.8 / 0.75 / 1000).toFixed(4), hint: 'That takes μ as milli. 750 μA is 0.00075 A, not 0.75 A.' },
         { value: Math.round(ohm(1.8, si(750, 'μ'))), hint: 'That is the answer in ohms. Divide by 1000 for kΩ.' }],
       task: 'A resistor drops 1.8 V while 750 μA flows through it. What is its resistance in kΩ?',
       hint: 'First turn 750 μA into amps. μ means 10⁻⁶. More in Powers and roots, Powers of ten and prefixes.',
-      why: 'First, rearrange V = IR to R = V ÷ I. Next, write 750 μA as 750 × 10⁻⁶ = 0.00075 A. Last, divide: R = 1.8 ÷ 0.00075 = 2400 Ω. That is 2.4 kΩ.' },
+      why: 'First, cover R in the VIR triangle: R = V ÷ I. Next, write 750 μA as 750 × 10⁻⁶ = 0.00075 A. Last, divide: R = 1.8 ÷ 0.00075 = 2400 Ω. That is 2.4 kΩ.' },
     { show: true, pic: 'mul', name: 'Multiplying adds', vb: 196, dur: 3.6,
       text: 'An *index* is the small raised number. It counts how many copies are multiplied together. So b' + SUP(TL[0]) + ', read "b to the power ' + TL[0] + '", is just ' + TL[0] + ' b\'s multiplied in a row. Multiply by b' + SUP(TL[1]) + ' and ' + TL[1] + ' more join the row. Now there are ' + mulI(TL[0], TL[1]) + '. So the rule is: multiplying adds the indices. b' + SUP(TL[0]) + ' × b' + SUP(TL[1]) + ' = b' + SUP(mulI(TL[0], TL[1])) + ', because ' + TL[0] + ' + ' + TL[1] + ' = ' + mulI(TL[0], TL[1]) + '.' },
     { show: true, pic: 'div', name: 'Dividing takes away', vb: 196, dur: 3.6,
@@ -602,28 +604,41 @@
       .forEach((r) => part(A(r[3]), 0, () => tx(124, r[0], r[1], r[2], 'start')));
     REC.said = 'A ladder of prefixes, each a power of ten: M 10⁶, k 10³, no prefix 1, m 10⁻³, μ 10⁻⁶. Beside it a 4.7 kΩ resistor carrying 2.4 mA. Step 1, write mA as A: 2.4 mA = ' + num(I) + ' A. Step 2, write kΩ as Ω: 4.7 kΩ = ' + num(R) + ' Ω. Step 3, multiply: V = IR = ' + num(I) + ' A × ' + num(R) + ' Ω = ' + num(V) + ' V.';
   }
-  // Rearranging V = IR for R: the same done to both sides.
-  function drawBal() {
+  // The VIR triangle (Dan, 7 Dec: "V at the top, I and R at the bottom. Cover whichever one you want"):
+  // the big triangle, then the three covers in turn, each with what is left and its formula.
+  function triangle(cx, top, w, h, cover, big) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 't';
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rt) + ' ' + r1(bot) + ' L' + r1(L) + ' ' + r1(bot) + ' Z', 'tri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    ln(cx, mid, cx, bot, 'tri');
+    const spot = { V: [cx, mid - h * 0.08], I: [cx - w * 0.16, bot - h * 0.14], R: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const p = spot[k];
+      if (k === cover) box(p[0] - (big ? 14 : 11), p[1] - (big ? 20 : 15), big ? 28 : 22, big ? 26 : 20, 'cover', 4);
+      else tx(p[0], p[1], '_' + k + '_', f);
+    });
+  }
+  function drawTri() {
     const A = (t) => arr(t);
-    part(A(0.4), 0, () => tx(170, 34, '_V_ = _IR_', 'big'));
-    part(A(0.9), 0, () => tx(16, 70, '1  divide both sides by _I_', 'tl', 'start'));
-    part(A(1.1), 0, () => tx(170, 98, '_V_ ÷ _I_ = _IR_ ÷ _I_', 'big'));
-    part(A(1.7), 0, () => tx(16, 134, '2  cancel the _I_\'s on the right', 'tl', 'start'));
-    part(A(1.9), 0, () => tx(170, 162, '_V_ ÷ _I_ = _R_', 'big'));
-    part(A(2.5), 0, () => tx(16, 198, '3  turn it round', 'tl', 'start'));
-    part(A(2.7), 0, () => tx(170, 226, '_R_ = _V_ ÷ _I_', 'big nv'));
-    REC.said = 'V = IR. Step 1, divide both sides by I: V ÷ I = IR ÷ I. Step 2, cancel the I\'s on the right: V ÷ I = R. Step 3, turn it round: R = V ÷ I.';
+    part(A(0.4), 0, () => { triangle(110, 12, 150, 104, null, true); tx(206, 56, 'one over the other:', 'mu', 'start'); tx(206, 74, 'divide', 'tl', 'start'); tx(206, 100, 'side by side:', 'mu', 'start'); tx(206, 118, 'multiply', 'tl', 'start'); });
+    [['V', '_V_ = _I_ × _R_', 1.2], ['I', '_I_ = _V_ ÷ _R_', 1.9], ['R', '_R_ = _V_ ÷ _I_', 2.6]].forEach((c, k) => part(A(c[2]), 0, () => {
+      const cx = 58 + k * 112;
+      triangle(cx, 140, 88, 62, c[0], false);
+      tx(cx, 222, 'cover _' + c[0] + '_', 'mu');
+      tx(cx, 244, c[1], k === 2 ? 'tb nv' : 'tb');
+    }));
+    REC.said = 'The VIR triangle: V at the top, I and R side by side at the bottom. One over the other means divide; side by side means multiply. Cover V and I and R are left: V = I × R. Cover I and V is over R: I = V ÷ R. Cover R and V is over I: R = V ÷ I.';
   }
   // Rearranging V = IR for R, worked on an example resistor of its own.
   function drawRearr() {
     const A = (t) => arr(t);
     ladder((k) => A(k < 5 ? 0.4 + 0.1 * k : 0.9), [{ k: 4, a: A(1.9) }]);
     part(A(0.9), 0, () => resistor('_I_ = 600 μA', num(RE_R / 1000) + ' kΩ', '_V_ = ' + num(RE_V) + ' V', A(2.8)));
-    [[136, '1  rearrange', 'tl', 1.0], [160, '_V_ = _IR_', 'tb', 1.2], [182, '_R_ = _V_ ÷ _I_', 'tb', 1.5],
+    [[136, '1  cover _R_ in the triangle', 'tl', 1.0], [160, '_V_ over _I_ is left', 'tb', 1.2], [182, '_R_ = _V_ ÷ _I_', 'tb', 1.5],
       [208, '2  write μA as A', 'tl', 1.9], [230, '_R_ = ' + num(RE_V) + ' V ÷ ' + num(RE_I) + ' A', 't', 2.1],
       [256, '3  divide, then write it in kΩ', 'tl', 2.5], [278, '= ' + num(RE_R, 0) + ' Ω = ' + num(RE_R / 1000) + ' kΩ', 'nv', 2.8]]
       .forEach((r) => part(A(r[3]), 0, () => tx(124, r[0], r[1], r[2], 'start')));
-    REC.said = 'The prefix ladder with μ, 10⁻⁶, marked. A resistor with ' + num(RE_V) + ' V across it and 600 μA through it. Step 1, rearrange V = IR to R = V ÷ I. Step 2, write μA as A: R = ' + num(RE_V) + ' V ÷ ' + num(RE_I) + ' A. Step 3, divide: ' + num(RE_R, 0) + ' Ω, which is ' + num(RE_R / 1000) + ' kΩ.';
+    REC.said = 'The prefix ladder with μ, 10⁻⁶, marked. A resistor with ' + num(RE_V) + ' V across it and 600 μA through it. Step 1, cover R in the VIR triangle, leaving V over I: R = V ÷ I. Step 2, write μA as A: R = ' + num(RE_V) + ' V ÷ ' + num(RE_I) + ' A. Step 3, divide: ' + num(RE_R, 0) + ' Ω, which is ' + num(RE_R / 1000) + ' kΩ.';
   }
   function drawRes(d, st, c) {
     const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
@@ -1165,7 +1180,7 @@
   }
 
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
-  const PIC = { pre: drawPre, bal: drawBal, rearr: drawRearr, res: drawRes, mul: drawMul, div: drawDiv, powpow: drawPowPow, ladder: drawLadder, neg: drawNeg, idx: drawIdx, logs: drawLogs, logpow: drawLogPow, logwork: drawLogWork, logq: drawLogq, fit: drawFit, two: drawTwo, pulley: drawPulley,
+  const PIC = { pre: drawPre, tri: drawTri, rearr: drawRearr, res: drawRes, mul: drawMul, div: drawDiv, powpow: drawPowPow, ladder: drawLadder, neg: drawNeg, idx: drawIdx, logs: drawLogs, logpow: drawLogPow, logwork: drawLogWork, logq: drawLogq, fit: drawFit, two: drawTwo, pulley: drawPulley,
     common: drawCommon, factor: drawFactor, area: drawArea, factq: drawFactQ, quad: drawQuad, qform: drawQForm, formula: drawFormula, tank: drawTank, meet0: drawMeet0, meet: drawMeet, logadd: drawLogAdd, logsub: drawLogSub, logsum: drawLogSum, logpick: drawLogPick, slip: drawSlip };
   function scene(i, st) {
     const d = STEPS[i], sv = solved(st);
