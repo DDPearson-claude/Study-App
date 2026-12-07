@@ -234,11 +234,19 @@
   const SPB = spotLines(true), SPK = spotLines(false);
 
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // The demonstrations' worked examples, each number worked from these.
+  const FX = { a: 5, b: 4, phi: 0.06 }, FX_CM2 = FX.a * FX.b, FX_M2 = FX_CM2 / CM2, FX_WB = FX.phi / 1000, FX_B = bT(FX.phi, FX.a, FX.b);
+  const RG = { B: 1.0, H: 800 }, RG_MH = MU0 * RG.H, RG_MU = Math.round(muR(RG.B, RG.H));
+  const WX = { B: 0.5, I: 8, l: 0.3 };
+  const EX = { N: 100, a: 0.10, b: 0.05, B: 0.5, rpm: 3000 }, EX_N = EX.rpm / 60, EX_A = EX.a * EX.b;
   const STEPS = [
-    { show: true, pic: 'face', name: 'Flux and flux density', dur: 3.2,
-      text: '*Flux*, Φ, in webers, is the total field crossing an area. The dots stand for flux coming straight out of this pole face. *Flux density*, B, is the flux through each square metre. So B = Φ ÷ A, in teslas, and the other way round Φ = B × A. One tesla is one weber per square metre. Areas often come in cm². The inset square is 100 cm a side, so 1 m² is 10,000 cm².',
-      rows: ['5 × 4 = 20 cm²', '20 ÷ 10,000 = 0.002 m²', '0.06 mWb = 0.00006 Wb', { s: 'B = 0.00006 ÷ 0.002 = 0.03 T, or 30 mT', end: true },
-        { s: '~Divide by 100 instead: 20 ÷ 100 = 0.2 m², so B = 0.3 mT~. That is a hundred times too small.', bad: true }],
+    { show: true, pic: 'face', name: 'Flux and flux density', dur: 3.0,
+      text: 'How crowded is a magnetic field? The total field crossing the pole face is the *flux*, Φ, said "fye". It is measured in webers, Wb. The *flux density*, B, is the flux through each square metre. So the rule is B = Φ ÷ A: flux divided by area. Its unit is the tesla, T. One tesla is one weber on each square metre. It works like amps per mm² in a cable: a total shared over an area.' },
+    { show: true, pic: 'face', inset: true, name: 'From cm² to m²', dur: 3.2,
+      text: 'The rule needs the area in m². A square metre is 100 cm by 100 cm, so it holds 10,000 cm², not 100. Take this ' + FX.a + ' cm by ' + FX.b + ' cm face carrying ' + num(FX.phi) + ' mWb. First, find the area: ' + FX.a + ' × ' + FX.b + ' = ' + FX_CM2 + ' cm², which is ' + num(FX_M2) + ' m². Next, write ' + num(FX.phi) + ' mWb as ' + num(FX_WB) + ' Wb. Last, divide: B = ' + num(FX_WB) + ' ÷ ' + num(FX_M2) + ' = ' + num(FX_B) + ' T, or ' + num(FX_B * 1000) + ' mT.',
+      rows: ['1. Find the area: ' + FX.a + ' × ' + FX.b + ' = ' + FX_CM2 + ' cm², and ' + FX_CM2 + ' ÷ 10,000 = ' + num(FX_M2) + ' m²', '2. Turn mWb into Wb: ' + num(FX.phi) + ' mWb = ' + num(FX_WB) + ' Wb',
+        { s: '3. Divide: B = ' + num(FX_WB) + ' ÷ ' + num(FX_M2) + ' = ' + num(FX_B) + ' T, or ' + num(FX_B * 1000) + ' mT', end: true },
+        { s: '~Divide by 100 instead: ' + FX_CM2 + ' ÷ 100 = ' + num(FX_CM2 / 100) + ' m², so B = ' + num(FX_WB / (FX_CM2 / 100) * 1000) + ' mT~. That is a hundred times too small.', bad: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'face2', name: 'A bigger pole face', rdur: 0.8,
       ans: 'b2', alabel: 'Flux density', unit: 'mT', answer: A_B2, decimals: 1, want: '7.5 mT', mark: '7.5 mT',
@@ -246,60 +254,75 @@
         { value: Math.round(0.15 / (200 / CM2) * 1000), hint: '0.15 mWb is 0.00015 Wb. Milli is a thousandth.' },
         { value: +(A_B2 / 1000).toFixed(4), hint: 'That is in teslas. Multiply by 1,000 for mT.' }],
       task: 'A pole face 20 cm by 10 cm carries 0.15 mWb. What is the flux density, in mT to one place?',
-      hint: 'Turn cm² into m² and mWb into Wb first. More in Transformers and magnetism, lesson 1, Current makes a field.',
-      why: '20 × 10 = 200 cm², and 200 ÷ 10,000 = 0.02 m². 0.15 mWb is 0.00015 Wb. So B = 0.00015 ÷ 0.02 = 0.0075 T, which is 7.5 mT.' },
-    { show: true, pic: 'ring', name: 'Iron carries more flux', dur: 3.0, ring: { name: 'steel', B: '1.0', H: '800' },
-      text: 'A coil wound on a ring of steel drives flux round it. H, the *magnetising force*, is the coil\'s ampere-turns for each metre of the ring, in A/m. The rule is B = μ0μrH. Here μ0 = 4π × 10⁻⁷ H/m belongs to empty space. μr, the *relative permeability*, says how many times more flux the steel carries at the same H. So μr = B ÷ (μ0H), and it has no unit.',
-      rows: ['μ0H = 4π × 10⁻⁷ × 800 = 0.001005', { s: 'μr = 1.0 ÷ 0.001005 = 995', end: true }, 'The steel carries 995 times the flux empty space would at 800 A/m.'],
+      hint: 'First find the area and turn it into m². 1 m² is 10,000 cm². More in Transformers and magnetism, lesson 1, Current makes a field.',
+      why: 'First, find the area in m²: 20 × 10 = 200 cm², and 200 ÷ 10,000 = 0.02 m². Next, write the flux in webers: 0.15 mWb = 0.00015 Wb. Last, divide: B = 0.00015 ÷ 0.02 = 0.0075 T, which is 7.5 mT.' },
+    { show: true, pic: 'ring', name: 'Iron carries more flux', dur: 3.0, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H), rule: 'B = μ0μrH' },
+      text: 'Why wind a coil on iron? Iron carries far more flux than air. The coil\'s push is the *magnetising force*, H. It is the coil\'s ampere-turns for each metre round the ring, in A/m. How well the iron carries flux is its *relative permeability*, μr, said "mew r". It counts how many times more flux the iron carries than empty space would. The rule is B = μ0μrH. μ0 is a fixed number for empty space, 4π × 10⁻⁷ H/m.' },
+    { show: true, pic: 'ring', name: 'Find μr', dur: 3.0, ring: { name: 'steel', B: RG.B.toFixed(1), H: String(RG.H) },
+      text: 'Now find μr for this steel: ' + RG.B.toFixed(1) + ' T at ' + RG.H + ' A/m. First, rearrange the rule for μr. Divide both sides by μ0H, just as V = IR gives R = V ÷ I. So μr = B ÷ (μ0H). Next, work out μ0H: 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6) + '. Last, divide: ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU + '. The steel carries ' + RG_MU + ' times the flux empty space would. μr has no unit.',
+      rows: ['1. Rearrange: μr = B ÷ (μ0H)', '2. Work out μ0H: 4π × 10⁻⁷ × ' + RG.H + ' = ' + num(RG_MH, 6), { s: '3. Divide: μr = ' + RG.B.toFixed(1) + ' ÷ ' + num(RG_MH, 6) + ' = ' + RG_MU, end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'ring', name: 'Cast iron at 1500 A/m', rdur: 0.8, ring: { name: 'cast iron', B: '0.42', H: '1500' },
       ans: 'mu1', alabel: 'μr', unit: '', answer: A_MU1, decimals: 0, want: '223', mark: '223',
       slips: MU_SLIPS(0.42, 1500),
       task: 'Cast iron carries 0.42 T at H = 1500 A/m. What is its μr, to the nearest whole number?',
-      hint: 'Work out μ0H first, then divide B by it. More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
-      why: 'μ0H = 4π × 10⁻⁷ × 1500 = 0.001885. Then μr = 0.42 ÷ 0.001885 = 223.' },
-    { show: true, pic: 'bh', name: 'The B-H curve and its loop', dur: 3.2,
-      text: 'This example cast-iron table is plotted as B against H. A line from the origin to a point has slope μ0μr. It is steepest at 500 A/m, then gets shallower as the curve flattens. That flattening is *saturation*. Picture the iron\'s own tiny magnets. Nearly all have lined up, so more H has little left to turn. With H back at zero, B stays at the *remanence*. A reverse H, the *coercive force*, brings B to zero. Soft iron\'s loop is narrow. Hard steel\'s is wide.',
+      hint: 'First rearrange B = μ0μrH for μr. More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
+      why: 'First, rearrange the rule: μr = B ÷ (μ0H). Next, work out μ0H: 4π × 10⁻⁷ × 1500 = 0.001885. Last, divide: μr = 0.42 ÷ 0.001885 = 223.' },
+    { show: true, pic: 'curve', name: 'Iron fills up', dur: 3.0,
+      text: 'Does iron keep taking more flux as H rises? Here a cast-iron table is plotted as B against H. A line from the origin to a point has slope B ÷ H. That slope is μ0μr. It is steepest at 500 A/m. After that each line leans less, so μr falls. The curve flattens out. That is *saturation*. Picture the iron\'s tiny magnets. Nearly all have lined up, so more H has little left to turn.' },
+    { show: true, pic: 'bh', name: 'What the iron keeps', dur: 3.0,
+      text: 'What happens when you take H away again? B does not fall back to zero. The flux left at H = 0 is the *remanence*. To clear it, you push the other way. The reverse H that brings B to zero is the *coercive force*. Soft iron\'s loop is narrow, so it lets its flux go. Hard steel\'s loop is wide, so it holds on. Take H back runs the pen round both loops.',
+      read: 'What happens when you take H away again? B does not fall back to zero. The flux left at H = 0 is the remanence. To clear it, you push the other way. The reverse H that brings B to zero is the coercive force. Soft iron\'s loop is narrow, so it lets its flux go. Hard steel\'s loop is wide, so it holds on. On each loop the filled dot marks the remanence and the open dot the coercive force.',
       still: () => { LOOP = 1; settle(); } },
     { kind: 'pick', pic: 'loops', name: 'A permanent magnet', rdur: 0.8,
       task: 'Which material suits a permanent magnet?',
       opts: ['Soft iron: a narrow loop and low remanence', 'Hard steel: a wide loop and high remanence', 'Either: the loop makes no difference'], want: 'Hard steel: a wide loop and high remanence',
       hints: { 'Soft iron: a narrow loop and low remanence': 'A narrow loop lets go of its flux when H is removed. A magnet must keep it.',
         'Either: the loop makes no difference': 'The loop\'s width sets how much flux it keeps.' },
-      hint: 'Think what a magnet must do once H is removed. More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
-      why: 'A permanent magnet must keep its flux once H is removed. Hard steel\'s wide loop holds a high remanence. It takes a large coercive force to clear it. Soft iron\'s narrow loop lets its flux go.' },
-    { show: true, pic: 'link', name: 'Both ways: relay and transformer', dur: 3.6,
-      text: 'Current and field work both ways. In a relay, current round the coil makes the core a magnet. It pulls the armature and closes the contacts. With the current off, the spring opens them. In a transformer on AC, the primary\'s flux keeps changing. So the secondary has an EMF, a sine like the supply. On DC the flux builds once at switch-on, then holds steady. The secondary gives one brief kick, then nothing.',
+      hint: 'First ask what a magnet must do once H is removed. More in Transformers and magnetism, lesson 2, The magnetic circuit: iron, saturation and loss.',
+      why: 'First, ask what a magnet must do: keep its flux once H is removed. Next, find the loop that keeps the most. Hard steel\'s wide loop holds a high remanence, and only a large coercive force clears it. Last, rule out soft iron: its narrow loop lets the flux go. So hard steel makes the magnet.' },
+    { show: true, pic: 'link', name: 'Current makes a field', dur: 3.0,
+      text: 'Current and field work both ways. The first way: current makes a field. You fit relays and contactors all the time. Here is the inside of one. Current round the coil turns the iron core into a magnet. The core pulls the armature down, and the contacts close. Switch off, and the spring pulls the armature back up. The contacts open. Energise switches it either way.',
+      read: 'Current and field work both ways. The first way: current makes a field. You fit relays and contactors all the time. Here is the inside of one. Current round the coil turns the iron core into a magnet. The core pulls the armature down, and the contacts close. Switch off, and the spring pulls the armature back up. The contacts open. Energised, as drawn, the core is a magnet and the contacts are closed.',
       still: () => { RELAY = 1; relayFrom = 1; settle(); } },
+    { show: true, pic: 'xfm', name: 'Changing flux makes an EMF', dur: 3.2,
+      text: 'Now the other way: a changing field makes a voltage. In a transformer, the primary\'s current drives flux round the iron and through the secondary. The secondary has an EMF, a voltage of its own, only while that flux is changing. On AC the flux never stops changing, so the secondary gives a sine like the supply. On DC the flux builds once at switch-on, then holds steady. So the secondary gives one brief kick, then nothing.' },
     { kind: 'pick', pic: 'xf', name: 'A transformer on DC', rdur: 0.8,
       task: 'A transformer\'s primary is switched onto a steady 24 V DC supply. Once the switch-on has passed, what EMF does the secondary give?',
       opts: ['24 V scaled by the turns ratio', 'None: the flux has stopped changing', 'A steady DC voltage of its own'], want: 'None: the flux has stopped changing',
       hints: { '24 V scaled by the turns ratio': 'The turns ratio scales an EMF made by changing flux. Steady DC makes steady flux.',
         'A steady DC voltage of its own': 'An EMF needs the flux to change.' },
-      hint: 'Ask whether the flux is still changing. More in Transformers and magnetism, lesson 3, Changing flux makes a voltage.',
-      why: 'Once switched on, the DC current is steady, so the flux in the core is steady. An EMF needs the flux to change. So after its brief kick at switch-on, the secondary gives none.' },
-    { show: true, pic: 'wire', name: 'The force on a wire', dur: 3.0, out: true,
-      text: 'Here the field runs from the north pole on the left to the south pole on the right. A wire carrying a current I at right angles to a field feels a force, F = BIl. Here l is the length of wire in the field. Fleming\'s left hand gives the direction. The first finger points along the field, the second finger along the current and the thumb along the force. With the current out of the page, the force points up.',
-      rows: ['F = B × I × l', 'F = 0.5 × 8 × 0.3', { s: 'F = 1.2 N, up the screen', end: true }],
+      hint: 'First ask whether the flux is still changing. More in Transformers and magnetism, lesson 3, Changing flux makes a voltage.',
+      why: 'First, the DC current settles to a steady value, so the flux in the core is steady. Next, remember that an EMF needs the flux to change. Last, put them together: steady flux makes no EMF. So after its brief kick at switch-on, the secondary gives none.' },
+    { show: true, pic: 'wire', name: 'The force on a wire', dur: 3.0,
+      text: 'Why does a motor turn? A wire carrying current across a field feels a push. The rule is F = BIl: force equals flux density times current times length. Here l is the length of wire inside the field, in metres. Take ' + num(WX.B) + ' T, ' + WX.I + ' A and ' + num(WX.l) + ' m of wire. First, write the rule. Next, put in the numbers: F = ' + num(WX.B) + ' × ' + WX.I + ' × ' + num(WX.l) + '. Last, multiply: F = ' + num(WX.B * WX.I * WX.l) + ' N.',
+      rows: ['1. Write the rule: F = B × I × l', '2. Put in the numbers: F = ' + num(WX.B) + ' × ' + WX.I + ' × ' + num(WX.l), { s: '3. Multiply: F = ' + num(WX.B * WX.I * WX.l) + ' N', end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'fcoil', name: 'One long side', rdur: 0.8,
       face: { w: 8, h: 12, U: 11, y0: 38, hLab: '12 cm', wLab: '8 cm', iLab: '5 A', line: 'seen face on, field 1.4 T left to right', q: 'force on a long side: ? N', a: 'force on a long side: 0.84 N' },
       ans: 'f12', alabel: 'Force', unit: 'N', answer: A_F, decimals: 2, want: '0.84 N', mark: '0.84 N',
       slips: [{ value: Math.round(BF * IM * 12), hint: '12 cm is 0.12 m.' }, { value: +(BF * IM * SS).toFixed(2), hint: 'That uses the 8 cm side. The long side is 12 cm.' }],
       task: 'One long side of a coil is 12 cm, carries 5 A and lies at right angles across 1.4 T. What force acts on that wire, in N to two places?',
-      hint: 'Use F = BIl, with l in metres.',
-      why: 'F = BIl = 1.4 × 5 × 0.12 = 0.84 N. Only the 12 cm of wire across the field counts.' },
+      hint: 'First turn the 12 cm into metres. Then use F = BIl.',
+      why: 'First, turn the length into metres: 12 cm = 0.12 m. Next, write the rule: F = BIl. Last, multiply: F = 1.4 × 5 × 0.12 = 0.84 N. Only the 12 cm of wire across the field counts.' },
+    { show: true, pic: 'wire', hand: true, name: 'Which way? Your left hand', dur: 3.0,
+      text: 'Which way does the push go? Use *Fleming\'s left-hand rule*. Hold the thumb and first two fingers of your left hand at right angles. The first finger points along the field, north to south. The second finger points along the current. The thumb then points along the force. Here the field runs left to right, and the current comes out of the page. So your thumb, and the force, point up.' },
     { kind: 'pick', pic: 'wire2', name: 'Which way?', rdur: 0.8,
       task: 'The same field runs left to right and the current flows into the page. Which way is the force?',
       opts: ['Up the screen', 'Down the screen', 'Left to right, along the field', 'Into the page'], want: 'Down the screen',
       hints: { 'Up the screen': 'Check the current. It flows into the page here, so your thumb points the other way from before.',
         'Left to right, along the field': 'The force is at right angles to both the field and the current.',
         'Into the page': 'The force is at right angles to both the field and the current.' },
-      hint: 'Use your left hand: first finger along the field, second finger along the current.',
-      why: 'Point your left hand\'s first finger right, along the field. Point the second finger into the page, along the current. Your thumb then points down the screen.' },
-    { show: true, pic: 'torque', name: 'Torque on a coil', dur: 4.0, spin: 90, workTh: 90,
-      text: 'Here the coil is seen end on. One long side carries current into the page and the other out of it. Each side\'s force keeps its size and direction, always across the field. So only the part of the coil\'s width that lies along the field holds the two forces\' lines apart. That part is the width times sin θ. θ is 0 when the coil\'s face is square to the field. So T = BIAN sin θ.',
-      rows: ['Each side\'s force: 80 × 0.84 = 67.2 N', 'With the face along the field, the sides are 8 cm apart', 'T = 67.2 × 0.08 = 5.38 N m', 'l × b = 0.12 × 0.08 = 0.0096 m², which is A', { s: 'That is BIAN = 1.4 × 5 × 0.0096 × 80 = 5.38 N m', end: true }],
+      hint: 'First point your left hand\'s first finger along the field. Then point the second finger along the current.',
+      why: 'First, point your left hand\'s first finger right, along the field. Next, point the second finger into the page, along the current. Last, read your thumb: it points down the screen. So the force is down.' },
+    { show: true, pic: 'torque', name: 'Torque on a coil', dur: 4.0, spin: 90,
+      text: 'Put a coil in the field and it turns. Here you see it end on. One side carries current into the page, the other out. So one side is pushed down and the other up, like two hands on a wheel. Each push keeps its size. What changes is the gap between their lines. That gap is b sin θ, where b is the coil\'s width. θ, said "theta", is its angle from face square to the field. Drag the coil to watch the gap.',
+      read: 'Put a coil in the field and it turns. Here you see it end on. One side carries current into the page, the other out. So one side is pushed down and the other up, like two hands on a wheel. Each push keeps its size. What changes is the gap between their lines. That gap is b sin θ, where b is the coil\'s width. θ, said "theta", is its angle from face square to the field. At 90°, as drawn, the face lies along the field and the gap is the full width b.',
+      still: () => stillWork(90) },
+    { show: true, pic: 'torque', name: 'The torque rule', dur: 4.0, spin: 90, workTh: 90,
+      text: 'Torque is one side\'s force times the gap. For N turns of area A, that comes to T = BIAN sin θ. Take this coil: ' + num(LS * 100) + ' cm by ' + num(SS * 100) + ' cm, ' + NT + ' turns, ' + IM + ' A, in ' + num(BF) + ' T. At 90°, sin θ = 1. First, find the area: ' + num(LS) + ' × ' + num(SS) + ' = ' + num(AR) + ' m². Next, multiply: ' + num(BF) + ' × ' + IM + ' × ' + num(AR) + ' × ' + NT + ' = ' + num(TPK, 2) + ' N m. Last, check it with the forces. Each side feels ' + NT + ' × ' + num(F1) + ' = ' + num(FN) + ' N, and ' + num(FN) + ' × ' + num(SS) + ' = ' + num(TPK, 2) + ' N m.',
+      rows: ['1. Find the area: A = ' + num(LS) + ' × ' + num(SS) + ' = ' + num(AR) + ' m²', '2. Multiply: T = ' + num(BF) + ' × ' + IM + ' × ' + num(AR) + ' × ' + NT + ' = ' + num(TPK, 2) + ' N m',
+        { s: '3. Check with the forces: ' + NT + ' × ' + num(F1) + ' = ' + num(FN) + ' N, and ' + num(FN) + ' × ' + num(SS) + ' = ' + num(TPK, 2) + ' N m', end: true }],
       still: () => stillWork(90) },
     { kind: 'typed', pic: 'fcoil', name: 'A square coil', rdur: 0.8,
       face: { w: 20, h: 20, U: 6, y0: 44, hLab: '20 cm', wLab: '20 cm', iLab: '10 A', line: '100 turns in 1 T, seen face on', q: 'greatest torque: ? N m', a: 'greatest torque: 40 N m' },
@@ -308,22 +331,27 @@
         { value: 200, hint: 'That is the force on one side, in N. Multiply by the 0.2 m between the sides.' },
         { value: 0, hint: 'That is the coil\'s dead position. The greatest torque comes with its face along the field.' }],
       task: 'A square coil of 100 turns, 20 cm a side, carries 10 A in a 1 T field. What is its greatest torque, in N m?',
-      hint: 'The greatest torque is BIAN, with A in m². More in Mechanics and materials, lesson 2, Moments and beams.',
-      why: '20 cm by 20 cm is 400 cm², which is 0.04 m². So T = BIAN = 1 × 10 × 0.04 × 100 = 40 N m. As forces, each side feels 100 × 1 × 10 × 0.2 = 200 N, and 200 N × 0.2 m = 40 N m.' },
-    { show: true, pic: 'vel', name: 'The EMF of a turning coil', dur: 3.2, spin: 60,
-      text: 'Spun round, the same coil is a generator. A wire cutting straight across a field at speed v has an EMF, E = Blv. Each side\'s velocity arrow splits in two. The bold part runs straight across the field and cuts flux. The other part runs along the field and cuts none. The peak comes when both sides cut straight across: Emax = 2πnNBA, with n in rev/s. The reason is drawn under the coil.',
-      rows: ['100 turns, 10 cm by 5 cm, in 0.5 T at 3000 rev/min', 'n = 3000 ÷ 60 = 50 rev/s', 'A = 0.10 × 0.05 = 0.005 m²', { s: 'Emax = 2π × 50 × 100 × 0.5 × 0.005 = 78.5 V', end: true }],
+      hint: 'First turn the area into m². The greatest torque is BIAN. More in Mechanics and materials, lesson 2, Moments and beams.',
+      why: 'First, find the area: 20 cm × 20 cm = 400 cm², which is 0.04 m². Next, take the greatest torque, at 90°, where sin θ = 1. So T = BIAN. Last, multiply: T = 1 × 10 × 0.04 × 100 = 40 N m.' },
+    { show: true, pic: 'vel', name: 'A turning coil makes an EMF', dur: 3.2, spin: 60,
+      text: 'Spin the same coil and it becomes a generator. A wire moving across a field makes an EMF, E = Blv: flux density times length times speed. Only motion across the field counts. So each side\'s velocity arrow splits in two. The bold part runs across the field and cuts flux. It is v sin θ. The other part runs along the field and cuts none. Drag the coil to watch the split.',
+      read: 'Spin the same coil and it becomes a generator. A wire moving across a field makes an EMF, E = Blv: flux density times length times speed. Only motion across the field counts. So each side\'s velocity arrow splits in two. The bold part runs across the field and cuts flux. It is v sin θ. The other part runs along the field and cuts none. At 60°, as drawn, the bold part is v sin 60°, ' + num(sinD(60), 2) + ' of the speed.',
       still: () => stillWork(60) },
+    { show: true, pic: 'emax', name: 'The peak EMF', dur: 3.0,
+      text: 'The EMF peaks at 90°, where both sides cut straight across. The peak is Emax = 2πnNBA: 2π, times revs a second, times turns, times flux density, times area. Take ' + EX.N + ' turns, ' + num(EX.a * 100) + ' cm by ' + num(EX.b * 100) + ' cm, in ' + num(EX.B) + ' T at ' + EX.rpm + ' rev/min. First, turn rev/min into rev/s: ' + EX.rpm + ' ÷ 60 = ' + num(EX_N) + '. Next, turn the area into m²: ' + num(EX.a, 2) + ' × ' + num(EX.b, 2) + ' = ' + num(EX_A) + ' m². Last, multiply: 2π × ' + num(EX_N) + ' × ' + EX.N + ' × ' + num(EX.B) + ' × ' + num(EX_A) + ' = ' + num(EEX, 1) + ' V.',
+      rows: ['1. Turn rev/min into rev/s: n = ' + EX.rpm + ' ÷ 60 = ' + num(EX_N) + ' rev/s', '2. Turn the area into m²: A = ' + num(EX.a, 2) + ' × ' + num(EX.b, 2) + ' = ' + num(EX_A) + ' m²',
+        { s: '3. Multiply: Emax = 2π × ' + num(EX_N) + ' × ' + EX.N + ' × ' + num(EX.B) + ' × ' + num(EX_A) + ' = ' + num(EEX, 1) + ' V', end: true }],
+      still: () => stillWork() },
     { kind: 'typed', pic: 'coilq', name: 'The greatest EMF', rdur: 0.8,
       ans: 'em', alabel: 'Greatest EMF', unit: 'V', answer: A_EM, decimals: 1, want: '135.1 V', mark: '135.1 V',
       slips: [{ value: +(E0 * 60).toFixed(1), hint: '1200 rev/min is 20 rev/s.' }, { value: +(E0 / (2 * Math.PI)).toFixed(1), hint: '2π turns rev/s into rad/s.' },
         { value: +(E0 * 100).toFixed(1), hint: '96 cm² is 0.0096 m².' }, { value: +(E0 / 2).toFixed(1), hint: 'Both long sides cut the flux, and their EMFs add.' }],
       task: 'A coil 12 cm by 8 cm, 80 turns, spins at 1200 rev/min in 1.4 T. What is its greatest EMF, in V to one place?',
-      hint: 'Turn rev/min into rev/s and cm² into m² first. More in AC circuits, lesson 1, AC from a turning coil.',
-      why: 'n = 1200 ÷ 60 = 20 rev/s. A = 0.12 × 0.08 = 0.0096 m². So Emax = 2π × 20 × 80 × 1.4 × 0.0096 = 135.1 V.' },
-    { show: true, pic: 'main', name: 'The coil turning', dur: 4.0, spin: 90, workTh: 45,
-      text: 'Each side moves at right angles to the coil\'s face. So its velocity makes the angle θ with the field. Only the bold part, v sin θ, cuts flux. So the EMF follows sin θ, just as the torque does. Both are zero at 0° and greatest at 90°. Past 180° the sides cut the other way and the EMF reverses.',
-      rows: ['E = 135.1 × sin 45° = 95.5 V', { s: 'T = 5.38 × sin 45° = 3.80 N m', end: true }],
+      hint: 'First turn rev/min into rev/s. More in AC circuits, lesson 1, AC from a turning coil.',
+      why: 'First, turn rev/min into rev/s: n = 1200 ÷ 60 = 20 rev/s. Next, turn the area into m²: A = 0.12 × 0.08 = 0.0096 m². Last, multiply: Emax = 2π × 20 × 80 × 1.4 × 0.0096 = 135.1 V.' },
+    { show: true, pic: 'main', name: 'The EMF follows sin θ', dur: 4.0, spin: 90, workTh: 45,
+      text: 'Round a whole turn, the cutting part of each side\'s speed is v sin θ. So the EMF follows sin θ, and so does the torque. Both are zero at 0° and greatest at 90°. Past 180° the sides cut the other way, so the EMF reverses. That is AC, straight from a turning coil. For any angle, multiply the peak by sin θ. At 45°, E = ' + num(EPK, 1) + ' × sin 45° = ' + num(emfAt(45), 1) + ' V.',
+      rows: ['1. EMF at 45°: E = ' + num(EPK, 1) + ' × sin 45° = ' + num(emfAt(45), 1) + ' V', { s: '2. Torque at 45°: T = ' + num(TPK, 2) + ' × sin 45° = ' + num(torqueAt(45), 2) + ' N m', end: true }],
       still: () => stillWork(45) },
     { kind: 'typed', pic: 'wave', wave: 'E', name: 'The EMF at 40°', rdur: 0.8,
       ans: 'e40', alabel: 'EMF', unit: 'V', answer: A_E40, decimals: 1, want: '86.8 V', mark: '86.8 V',
@@ -332,25 +360,27 @@
         { value: +(EPK * 40 / 90).toFixed(1), hint: 'The EMF follows a sine, not a straight line.' }],
       task: 'At θ = 40°, what EMF does the coil make, in V to one place?',
       hint: 'Use E = 135.1 sin θ, with the calculator in degrees. More in Trigonometry, lesson 3, Round the circle: any angle.',
-      why: 'E = Emax sin θ = 135.1 × sin 40° = 135.1 × 0.6428 = 86.8 V.' },
+      why: 'First, write the rule: E = Emax sin θ. Next, find sin 40° with the calculator in degrees: 0.6428. Last, multiply: E = 135.1 × 0.6428 = 86.8 V.' },
+    { show: true, pic: 'flux', name: 'Most flux, no EMF', dur: 3.0,
+      text: 'How much flux passes through the coil? Face square to the field, at 0°, all of it does: Φ = B × A. Face along the field, at 90°, none does. The EMF is the other way round. At 0° the flux is greatest but, for that moment, not changing. So the EMF is zero. At 90° the flux is passing zero and changing fastest. So the EMF peaks. The EMF comes from changing flux, just as in a transformer.' },
     { kind: 'typed', pic: 'flux0', name: 'Flux at 0°', rdur: 0.8,
       ans: 'phi', alabel: 'Flux', unit: 'mWb', answer: A_PHI, decimals: 1, tolerance: 0.006, accept: [+(PHI0 * 1000).toFixed(2)], want: '13.4 mWb', mark: '13.4 mWb',
       slips: [{ value: 0, hint: 'At 0° all the flux passes through. It is the EMF that is zero there.' }, { value: Math.round(BF * 0.96 * 1000), hint: '96 cm² is 0.0096 m².' },
         { value: +PHI0.toFixed(4), hint: 'Multiply by 1,000 for mWb.' }],
       task: 'How much flux passes through the coil at θ = 0°, face square to the field, in mWb to one place?',
-      hint: 'Use Φ = B × A, with A in m². More in AC circuits, lesson 1, AC from a turning coil.',
-      why: 'Face square to the field, all of it crosses the coil. Φ = B × A = 1.4 × 0.0096 = 0.01344 Wb, which is 13.4 mWb.' },
+      hint: 'First turn the area into m². Then use Φ = B × A. More in AC circuits, lesson 1, AC from a turning coil.',
+      why: 'First, face square to the field, all the flux crosses the coil, so Φ = B × A. Next, turn the area into m²: 0.12 × 0.08 = 0.0096 m². Last, multiply: Φ = 1.4 × 0.0096 = 0.01344 Wb, which is 13.4 mWb.' },
     { kind: 'pick', id: 'spot', pic: 'spot', name: 'Spot the slip', rdur: 0.8,
       task: 'A test rig\'s generator coil, ' + SP.a + ' cm by ' + SP.b + ' cm with ' + SP.N + ' turns, spins at ' + SP.rpm + ' rev/min in ' + num(SP.B) + ' T. The working finds its EMF at θ = ' + SP.th + '°. Which line holds the slip?',
       read: 'Which line holds the slip?',
       opts: SPB.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SP_AT,
-      hint: 'Check each line against its rule.',
+      hint: 'Check each line against its rule, one at a time.',
       hints: {
         'Line 1': 'Line 1 is right. A minute is 60 seconds, so ' + SP.rpm + ' rev/min is ' + num(SPB.n) + ' rev/s.',
         'Line 2': 'Line 2 is right. 1 m² is 10,000 cm², so ' + SPB.cm2 + ' cm² is ' + num(SPB.A) + ' m².',
         'Line 3': 'Line 3 is right. It puts n in rev/s and A in m² into Emax = 2πnNBA, and that comes to ' + num(SPB.em, 1) + ' V.',
       },
-      why: 'Line 4 uses cos. θ is 0 when the face is square to the field, so the EMF follows sin θ. Line 4 should read ' + SPK.lines[SP_AT - 1] + '. So the coil makes ' + num(SPK.e, 1) + ' V at ' + SP.th + '°, not ' + num(SPB.e, 1) + ' V.' },
+      why: 'First, check lines 1 to 3: each follows its rule. Next, check line 4. It uses cos, but θ is 0 when the face is square to the field, so the EMF follows sin θ. Last, put it right: ' + SPK.lines[SP_AT - 1] + '. So the coil makes ' + num(SPK.e, 1) + ' V at ' + SP.th + '°, not ' + num(SPB.e, 1) + ' V.' },
   ];
   const FINISH = 'Flux density is flux per square metre, B = Φ ÷ A. A current across a field feels a force, F = BIl, so a coil feels T = BIAN sin θ. Turned, the same coil makes E = 2πnNBA sin θ. Both peak at 90°, when the sides cut straight across the flux.';
   const PICK = 'Choose one of the answers.';
@@ -398,7 +428,7 @@
     relayFrom = relayNow(); RELAY = RELAY ? 0 : 1; phase = 'relay'; play(0.7);
   } });
   const swBtn = K.button({ label: 'Switch on', secondary: true, into: '#tools', press: () => {
-    if (finished || STEPS[at()].pic !== 'link') return;
+    if (finished || STEPS[at()].pic !== 'xfm') return;
     phase = 'sw'; play(2.2);
   } });
   const turnBtn = K.button({ label: 'Turn', into: '#tools', press: () => {
@@ -612,16 +642,19 @@
     });
     // The inset: a square metre, 100 cm a side, ruled in 10 cm squares, with the pole face to its scale.
     const IX0 = 205, IY0 = 32, IU = 1.2;
-    part(A(2.0), 0, () => {
+    if (!d.inset) {
+      part(A(2.0), 0, () => { tx(265, 84, 'B = Φ ÷ A', 'nv'); tx(265, 106, 'flux ÷ area', 'mu'); });
+      part(A(2.4), 0, () => { tx(265, 146, '1 T = 1 Wb', 't'); tx(265, 164, 'on each m²', 't'); });
+    } else part(A(2.0), 0, () => {
       tx(265, 20, 'one square metre', 'tb');
       box(IX0, IY0, 100 * IU, 100 * IU, 'inset', 0);
       for (let k = 1; k < 10; k++) { ln(IX0 + k * 12, IY0, IX0 + k * 12, IY0 + 120, 'grid'); ln(IX0, IY0 + k * 12, IX0 + 120, IY0 + k * 12, 'grid'); }
       tx(265, 172, '100 cm by 100 cm', 't');
       tx(265, 190, '= 10,000 cm²', 't');
     });
-    part(A(2.6), 0, () => { box(IX0 + 1, IY0 + 1, 5 * IU, 4 * IU, 'tiny', 0); box(IX0 + 9, IY0 + 4, 70, 18, 'lbg', 3); tx(IX0 + 12, IY0 + 17, 'pole face', 'lb', 'start'); });
+    if (d.inset) part(A(2.6), 0, () => { box(IX0 + 1, IY0 + 1, 5 * IU, 4 * IU, 'tiny', 0); box(IX0 + 9, IY0 + 4, 70, 18, 'lbg', 3); tx(IX0 + 12, IY0 + 17, 'pole face', 'lb', 'start'); });
     REC.h = keyRows([{ w: 14, sw: (x, y) => fluxDot(x + 7, y, 5.5), label: 'flux coming out of the face' }], 214, A(0.9)) + 4;
-    REC.said = 'A pole face 5 cm by 4 cm, ruled into 20 square centimetres, each with a dot of flux coming out of it, 0.06 milliwebers in all. Beside it, a square metre 100 cm a side, ruled into 10 cm squares, with the pole face drawn to its scale in one corner.';
+    REC.said = 'A pole face 5 cm by 4 cm, ruled into 20 square centimetres, each with a dot of flux coming out of it, 0.06 milliwebers in all.' + (d.inset ? ' Beside it, a square metre 100 cm a side, ruled into 10 cm squares, with the pole face drawn to its scale in one corner.' : ' Beside it, the rule B = Φ ÷ A, flux divided by area, and one tesla is one weber on each square metre.');
   }
   function drawFace2(d, st, c) {
     const X0 = 60, Y0 = 32, U = 12;
@@ -656,6 +689,7 @@
       tx(hx, 112, 'B = ' + m.B + ' T', 't');
       tx(hx, 200, 'H = ' + m.H + ' A/m round the mean path', 't');
     });
+    if (sh && m.rule) part(A(2.4), 0, () => tx(hx, 138, m.rule, 'nv'));
     if (!sh) swap(c, hx, 135, 'μr = ?', 'μr = ' + d.answer, 'nv');
     REC.h = keyRows([kLine('mpath', 'mean path'), { w: 12, sw: (x, y) => chev(x + 6, y, 'r', 'fch'), label: 'flux' }], 224, A(1.4)) + 4;
     REC.said = 'A coil wound on one side of a square ring of ' + m.name + ', driving flux round it: ' + m.B + ' tesla at H = ' + m.H + ' amperes per metre round the mean path.' +
@@ -697,7 +731,7 @@
     if (marks.c > 0.001) part(marks.c, 0, () => circ(cf[0], cf[1], 4.5, 'mko'));
     if (pen) { const q = loopAt(L, u), p = P(q[0], q[1]); circ(p[0], p[1], 5, 'pen'); }
   }
-  function drawBH(d, st, c) {
+  function drawCurve(d, st, c) {
     const A = (t) => (phase === 'open' ? arr(t) : 1), G = phase === 'open' ? trav(0.9, 2.2) : 1;
     part(A(0.4), 0, () => {
       ln(BX0, BY1 - 8, BX0, BY0, 'ax'); ln(BX0, BY0, BX1 + 6, BY0, 'ax');
@@ -717,18 +751,19 @@
         r[1].forEach((v, k) => tx(92 + 46 * k, y, v, 't'));
       });
     });
-    const k1 = keyRows([kLine('chord', 'line from the origin: slope μ0μr'), kLine('steep', 'the steepest, at 500 A/m')], 286, A(2.0));
-    // The two loops: Take H back runs the pen round each, marking where it passes the remanence and the coercive force.
-    const u = phase === 'loop' && T !== Infinity ? lin(0.1, 3.1) : LOOP ? 1 : 0, CY2 = k1 + 60;
-    part(A(2.6), 0, () => LOOPS.forEach((L, k) => {
-      const cx = k ? 255 : 85;
-      loopDraw(L, cx, CY2, 62, 36, u, true, { r: ramp(u, 0.25), c: ramp(u, (1 + L.hc) / 4) });
-      tx(cx, CY2 + 56, L.name, 't');
-    }));
+    REC.h = keyRows([kLine('chord', 'line from the origin: slope μ0μr'), kLine('steep', 'the steepest, at 500 A/m')], 286, A(2.0)) + 4;
+    REC.said = 'The example cast-iron table plotted as flux density against H, its six points joined into a curve that flattens past 1500 amperes per metre. Lines from the origin to each point, the steepest to the point at 500. Below, a table of each point with its relative permeability: 199, 286, 223, 164, 119 and 91.';
+  }
+  // The two loops alone: Take H back runs the pen round each, marking where it passes the remanence and the coercive force.
+  function drawBH(d, st, c) {
+    const A = (t) => (phase === 'open' ? arr(t) : 1), CY2 = 78;
+    const u = phase === 'loop' && T !== Infinity ? lin(0.1, 3.1) : LOOP ? 1 : 0;
+    part(A(0.4), 0, () => LOOPS.forEach((L, k) => loopDraw(L, k ? 255 : 85, CY2, 64, 46, u, true, { r: ramp(u, 0.25), c: ramp(u, (1 + L.hc) / 4) })));
+    part(A(1.0), 0, () => LOOPS.forEach((L, k) => tx(k ? 255 : 85, CY2 + 74, L.name, 't')));
     REC.loopU = u;
-    REC.h = keyRows([{ w: 10, sw: (x, y) => circ(x + 5, y, 4.5, 'mk'), label: 'remanence' }, { w: 10, sw: (x, y) => circ(x + 5, y, 4.5, 'mko'), label: 'coercive force' }], CY2 + 78, A(2.6)) + 4;
-    REC.said = 'The example cast-iron table plotted as flux density against H, its six points joined into a curve that flattens past 1500 amperes per metre. Lines from the origin to each point, the steepest to the point at 500. Below, a table of each point with its relative permeability: 199, 286, 223, 164, 119 and 91. Under it, two sketched loops side by side: soft iron\'s narrow, hard steel\'s wide.' +
-      (u >= 1 ? ' Their remanence and coercive force are marked.' : '');
+    REC.h = keyRows([{ w: 10, sw: (x, y) => circ(x + 5, y, 4.5, 'mk'), label: 'remanence' }, { w: 10, sw: (x, y) => circ(x + 5, y, 4.5, 'mko'), label: 'coercive force' }], CY2 + 98, A(1.0)) + 4;
+    REC.said = 'Two sketched loops of flux density against H side by side: soft iron\'s narrow, hard steel\'s wide, a pen at the top of each.' +
+      (u >= 1 ? ' The pen has run round each loop, marking its remanence, where H is zero, and its coercive force, where B is zero.' : '');
   }
   function drawLoops(d, st, c) {
     const B = c.sv ? (c.run ? arr(0.2, 0.5) : 1) : 0;
@@ -770,33 +805,41 @@
       part(xf(s)[1], 0, () => tx(72, 142, 'core, now a magnet', 't'));
       part(s, 0, () => { chev(72, 72, 'u', 'fch'); chev(72, 100, 'u', 'fch'); chev(99, 64, 'l', 'cch'); chev(99, 111, 'r', 'cch'); });
     });
-    // The transformer: an iron ring, the primary on its supply, the secondary's two ends.
-    part(A(1.2), 0, () => {
-      box(54, 166, 96, 96, 'iron', 12); box(74, 186, 56, 56, 'hole', 4);
-      pth('M48 193.5H24V202.5M48 233.5H24V224.5', 'lead'); circ(24, 213.5, 11, 'dev');
-      for (let k = 0; k < 6; k++) box(48, 191 + k * 8, 32, 5, 'turn', 2.5);
-      for (let k = 0; k < 5; k++) box(124, 195 + k * 9, 32, 5, 'turn', 2.5);
-      pth('M156 197.5H172M156 233.5H172', 'lead'); circ(175, 197.5, 3, 'term'); circ(175, 233.5, 3, 'term');
-      tx(24, 186, 'supply', 't'); tx(64, 280, 'primary', 't'); tx(140, 280, 'secondary', 't');
-      tx(263, 158, 'secondary EMF', 'mu');
-      tx(330, 174, 'on AC', 'tb', 'end'); tx(330, 230, 'on DC', 'tb', 'end');
-      ln(196, 196, 330, 196, 'zero'); ln(196, 252, 330, 252, 'zero');
-      ln(204, 176, 204, 268, 'sw0'); tx(204, 284, 'switch-on', 'mu', 'start');
-    });
-    const g = phase === 'open' ? trav(1.6, 3.2) : phase === 'sw' && T !== Infinity ? trav(0.1, 2.0) : 1;
-    if (g > 0.001) {
-      const xe = 196 + 134 * g, ac = [], dc = [];
-      for (let x = 196; x <= xe + 0.01; x += 2) {
-        ac.push([x, 196 - (x < 204 ? 0 : 16 * Math.sin(2 * Math.PI * (x - 204) / 52))]);
-        if (x < 204) dc.push([x, 252]); else { if (x === 204) dc.push([204, 252]); dc.push([x, 252 - 16 * Math.exp(-(x - 204) / 7)]); }
-      }
-      if (ac.length > 1) { pth(poly(ac), 'cv'); pth(poly(dc), 'cv'); }
-    }
-    part(phase === 'open' ? arr(3.0) : phase === 'sw' && T !== Infinity ? arr(1.6) : 1, 0, () => { tx(214, 240, 'brief kick', 'lb', 'start'); tx(330, 270, 'then nothing', 'lb', 'end'); });
     REC.contacts = s >= 1 ? 'closed' : s <= 0 ? 'open' : 'moving';
-    REC.h = 292;
-    REC.said = 'A relay: a coil on an iron core, an armature on a hinge held up by a spring, and a pair of contacts, ' + (s >= 0.5 ? 'energised, the armature pulled down and the contacts closed.' : 'released, the armature up and the contacts open.') +
-      ' Below, a transformer and its secondary EMF from switch-on: on AC a steady sine, on DC one brief kick, then nothing.';
+    REC.h = 154;
+    REC.said = 'A relay: a coil on an iron core, an armature on a hinge held up by a spring, and a pair of contacts, ' + (s >= 0.5 ? 'energised, the armature pulled down and the contacts closed.' : 'released, the armature up and the contacts open.');
+  }
+  // The transformer alone, drawn 140 higher: its secondary EMF from switch-on, on AC and on DC.
+  function drawXfm(d, st, c) {
+    const A = (t) => (phase === 'open' ? arr(t) : 1), keep = into;
+    into = add(K.svg('g', { transform: 'translate(0 -140)' }));
+    try {
+      // The transformer: an iron ring, the primary on its supply, the secondary's two ends.
+      part(A(0.4), 0, () => {
+        box(54, 166, 96, 96, 'iron', 12); box(74, 186, 56, 56, 'hole', 4);
+        pth('M48 193.5H24V202.5M48 233.5H24V224.5', 'lead'); circ(24, 213.5, 11, 'dev');
+        for (let k = 0; k < 6; k++) box(48, 191 + k * 8, 32, 5, 'turn', 2.5);
+        for (let k = 0; k < 5; k++) box(124, 195 + k * 9, 32, 5, 'turn', 2.5);
+        pth('M156 197.5H172M156 233.5H172', 'lead'); circ(175, 197.5, 3, 'term'); circ(175, 233.5, 3, 'term');
+        tx(24, 186, 'supply', 't'); tx(64, 280, 'primary', 't'); tx(140, 280, 'secondary', 't');
+        tx(263, 158, 'secondary EMF', 'mu');
+        tx(330, 174, 'on AC', 'tb', 'end'); tx(330, 230, 'on DC', 'tb', 'end');
+        ln(196, 196, 330, 196, 'zero'); ln(196, 252, 330, 252, 'zero');
+        ln(204, 176, 204, 268, 'sw0'); tx(204, 284, 'switch-on', 'mu', 'start');
+      });
+      const g = phase === 'open' ? trav(1.0, 2.6) : phase === 'sw' && T !== Infinity ? trav(0.1, 2.0) : 1;
+      if (g > 0.001) {
+        const xe = 196 + 134 * g, ac = [], dc = [];
+        for (let x = 196; x <= xe + 0.01; x += 2) {
+          ac.push([x, 196 - (x < 204 ? 0 : 16 * Math.sin(2 * Math.PI * (x - 204) / 52))]);
+          if (x < 204) dc.push([x, 252]); else { if (x === 204) dc.push([204, 252]); dc.push([x, 252 - 16 * Math.exp(-(x - 204) / 7)]); }
+        }
+        if (ac.length > 1) { pth(poly(ac), 'cv'); pth(poly(dc), 'cv'); }
+      }
+      part(phase === 'open' ? arr(2.4) : phase === 'sw' && T !== Infinity ? arr(1.6) : 1, 0, () => { tx(214, 240, 'brief kick', 'lb', 'start'); tx(330, 270, 'then nothing', 'lb', 'end'); });
+    } finally { into = keep; }
+    REC.h = 152;
+    REC.said = 'A transformer: a primary coil on its supply and a secondary coil on one iron ring. Beside it, the secondary EMF from switch-on: on AC a steady sine, on DC one brief kick, then nothing.';
   }
   function drawXf(d, st, c) {
     const B = c.sv ? (c.run ? arr(0.2, 0.5) : 1) : 0;
@@ -829,7 +872,7 @@
       part(A(0.9), 0, () => wireEnd(W, 'out', 10));
       part(A(1.9), 0, () => { tx(170, 192, 'I = 8 A, out of the page', 't'); tx(170, 210, 'l = 0.3 m of wire in the field', 't'); });
       // Fleming's left hand, drawn as three arrows at right angles.
-      part(A(2.4), 0, () => {
+      if (d.hand) part(A(2.4), 0, () => {
         tx(332, 240, 'your left hand', 'tb', 'end');
         box(68, 252, 46, 40, 'palm', 10);
         arrow([91, 252], [91, 222], 'frc', 'frch', 9); tx(100, 230, 'thumb: force', 'lb', 'start');
@@ -838,8 +881,8 @@
         tx(8, 312, 'second finger: current, out of the page', 'lb', 'start');
       });
       REC.fdir = -1;
-      REC.h = 322;
-      REC.said = 'A north pole on the left and a south pole on the right, the field running across between them. A wire seen end on carries current out of the page, and the force on it points up. Below, a left hand drawn as three arrows: thumb up for the force, first finger right along the field, second finger out of the page along the current.';
+      REC.h = d.hand ? 322 : 222;
+      REC.said = 'A north pole on the left and a south pole on the right, the field running across between them. A wire seen end on carries current out of the page, and the force on it points up.' + (d.hand ? ' Below, a left hand drawn as three arrows: thumb up for the force, first finger right along the field, second finger out of the page along the current.' : ' It carries 8 amperes, with 0.3 m of wire in the field.');
       return;
     }
     const B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
@@ -931,14 +974,10 @@
       const pa = sideA(th), pb = sideB(th), mx = (CX + pb[0]) / 2, my = (CY + pb[1]) / 2, nx = cosD(th), ny = sinD(th);
       tx(mx - nx * 12, my - ny * 12 + 4.5, 'b', 'lb');
     });
-    part(A(1.9), 0, () => {
-      tx(8, 198, 'each side: E = Blv, l its length into the page', 't', 'start');
-      tx(8, 216, 'each side moves at v = ωb/2, where ω = 2πn', 't', 'start');
-      tx(8, 234, '2 sides × N turns: Emax = 2NBl × ωb/2 = 2πnNBA', 't', 'start');
-    });
+    part(A(1.9), 0, () => tx(8, 198, 'only the bold part cuts flux: v sin θ', 't', 'start'));
     REC.geo = g || velGeo(th);
-    REC.h = keyRows([kArrow('vel', 'velh', 'velocity v'), kArrow('acr', 'acrh', 'v sin θ, across the field'), kArrow('alg', 'algh', 'along the field')], 256, A(1.9)) + 4;
-    REC.said = 'The coil seen end on, turned ' + Math.round(th) + ' degrees from face square to the field, its width b between its two sides. Each side\'s velocity is split into a bold part across the field, v sin theta, and a part along it. Below, the EMF worked up from E = Blv for each side to Emax = 2 pi n N B A.';
+    REC.h = keyRows([kArrow('vel', 'velh', 'velocity v'), kArrow('acr', 'acrh', 'v sin θ, across the field'), kArrow('alg', 'algh', 'along the field')], 220, A(1.9)) + 4;
+    REC.said = 'The coil seen end on, turned ' + Math.round(th) + ' degrees from face square to the field, its width b between its two sides. Each side\'s velocity is split into a bold part across the field, v sin theta, and a part along it.';
   }
   const velGeo = (th) => ({ across: Math.abs(sinD(th) * VL), along: Math.abs(cosD(th) * VL) });
   const TX0 = 52, TXS = 280 / 360, TXp = (a) => TX0 + a * TXS, AMP = 34;
@@ -1043,9 +1082,43 @@
     REC.said = (isE ? 'The EMF of the turning coil, 135.1 sin theta,' : 'The torque on the coil with 5 A through it, 5.38 sin theta,') + ' traced from 0 to 360 degrees, with a dot at 40 degrees.' + (c.sv ? ' There it is ' + d.want + '.' : ' Its value there is unknown.');
   }
 
+  // The coil at 90°, both sides cutting straight across, with Emax = 2πnNBA read out symbol by symbol.
+  function drawEmax(d, st, c) {
+    const A = (t) => (phase === 'open' ? arr(t) : 1);
+    poles(A(0.4), 28, 192, 24, 176, ELINES);
+    part(A(0.9), 0, () => { circ(CX, CY, RC, 'orbit'); velArrows(90); coilEnd(90); });
+    part(A(1.4), 0, () => { tx(280, 72, 'at 90°', 'tb'); tx(280, 92, 'both sides', 't'); tx(280, 110, 'cut straight', 't'); tx(280, 128, 'across', 't'); });
+    part(A(1.9), 0, () => tx(8, 206, 'Emax = 2πnNBA', 'nv', 'start'));
+    part(A(2.4), 0, () => [['n', 'revs a second', 8, 232], ['N', 'turns of wire', 176, 232], ['B', 'flux density, T', 8, 256], ['A', 'coil area, m²', 176, 256]]
+      .forEach((q) => { tx(q[2], q[3], q[0], 'tb', 'start'); tx(q[2] + 16, q[3], q[1], 't', 'start'); }));
+    REC.h = 268;
+    REC.said = 'The coil seen end on between a north and a south pole, its face along the field, each side moving straight across the field. Below, Emax = 2 pi n N B A, with n revs a second, N turns of wire, B the flux density in tesla and A the coil area in square metres.';
+  }
+  // The coil at 0° and at 90° side by side: most flux and no EMF, then no flux and the peak EMF.
+  function drawFluxShow(d, st, c) {
+    const A = (t) => (phase === 'open' ? arr(t) : 1), R = 40, CYF = 90;
+    [[0, 4], [90, 176]].forEach((q, k) => {
+      const th = q[0], x0 = q[1], cx = x0 + 80;
+      part(A(0.4 + 0.5 * k), 0, () => {
+        box(x0, 24, 18, 132, 'pole', 3); box(x0 + 142, 24, 18, 132, 'pole', 3);
+        tx(x0 + 9, CYF + 6, 'N', 'pl'); tx(x0 + 151, CYF + 6, 'S', 'pl');
+        for (let y = 34; y <= 146; y += 14) {
+          const o = th === 0 && Math.abs(y - CYF) < R - 0.5 ? ' on' : '';
+          ln(x0 + 18, y, x0 + 134, y, 'fl' + o); pth('M' + (x0 + 142) + ' ' + y + 'l-9 -4v8z', 'flh' + o);
+        }
+        const pa = [cx + R * sinD(th), CYF - R * cosD(th)], pb = [cx - R * sinD(th), CYF + R * cosD(th)];
+        ln(pa[0], pa[1], pb[0], pb[1], 'coil'); circ(cx, CYF, 3, 'axle'); wireEnd(pa, ''); wireEnd(pb, '');
+      });
+      part(A(1.4), 0, () => { tx(cx, 178, 'θ = ' + th + '°', 'tb'); tx(cx, 198, th ? 'face along the field' : 'face square to the field', 't'); tx(cx, 216, th ? 'flux through: none' : 'flux through: B × A', 't'); });
+      part(A(2.0), 0, () => { tx(cx, 240, th ? 'changing fastest' : 'not changing', 'lb'); tx(cx, 260, th ? 'EMF at its peak' : 'EMF zero', 'nv'); });
+    });
+    REC.h = 272;
+    REC.said = 'The coil seen end on twice, between a north and a south pole. At 0 degrees its face is square to the field, every field line between its sides passes through it, and the flux, B × A, is not changing, so the EMF is zero. At 90 degrees its face lies along the field, no flux passes through it, and the flux is changing fastest, so the EMF is at its peak.';
+  }
+
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
   const PIC = { face: drawFace, face2: drawFace2, ring: drawRing, bh: drawBH, loops: drawLoops, link: drawLink, xf: drawXf, wire: drawWire, wire2: drawWire,
-    fcoil: drawFaceCoil, torque: drawTorque, vel: drawVel, coilq: drawCoilQ, main: drawMain, wave: drawWave, flux0: drawFlux0, spot: drawSpot };
+    fcoil: drawFaceCoil, curve: drawCurve, xfm: drawXfm, emax: drawEmax, flux: drawFluxShow, torque: drawTorque, vel: drawVel, coilq: drawCoilQ, main: drawMain, wave: drawWave, flux0: drawFlux0, spot: drawSpot };
   function scene(i, st) {
     const d = STEPS[i], sv = solved(st);
     art.textContent = '';
@@ -1190,7 +1263,7 @@
     workBtn.el.hidden = !(live && d.rows); workBtn.setLabel(WK[i] ? 'Work it again' : 'Work it');
     loopBtn.el.hidden = !(live && d.pic === 'bh'); loopBtn.setLabel(LOOP ? 'Take H back again' : 'Take H back');
     relayBtn.el.hidden = !(live && d.pic === 'link'); relayBtn.setLabel(RELAY ? 'Release' : 'Energise');
-    swBtn.el.hidden = !(live && d.pic === 'link');
+    swBtn.el.hidden = !(live && d.pic === 'xfm');
     turnBtn.el.hidden = !(live && d.pic === 'main'); turnBtn.setLabel(phase === 'spin' && SPIN && anim.playing() ? 'Stop' : 'Turn');
     el('tools').hidden = [workBtn, loopBtn, relayBtn, swBtn, turnBtn].every((b) => b.el.hidden);
     const opts = d.kind === 'pick' && !finished ? d.opts : [];

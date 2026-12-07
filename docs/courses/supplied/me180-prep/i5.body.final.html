@@ -235,8 +235,13 @@
   };
 
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
-  const T2 = 'Each force can be swapped for its two parts. Together they push the bracket exactly as the force does. Add every x part to get one total, ΣFx. Add every y part to get ΣFy. Laid tip to tail, the two totals make the sides of a right-angled triangle. Its long side is the *resultant*, one force with the same push as all four. You already add AC phasors this way.';
-  const T6 = 'A beam on two supports stays still. So its moments about either support balance. The supports push up with RA and RB, and RA + RB equals the total load. A spread load acts as one load at its middle. Here 2 kN/m over 2 m makes 4 kN, 1 m from A. Alone, it gives RB = 4 × 1 ÷ 4 = 1.00 kN and RA = 3.00 kN.';
+  // A spread load on the main beam: 2 kN/m over its first 2 m, acting as one load at its middle.
+  const UDL = { w: 2, len: 2 }, UW = UDL.w * UDL.len, UMID = UDL.len / 2;
+  const R1 = reac({ udl: 1 }), R2 = reac({ udl: 1, p3: 1 });
+  const C30 = num(Math.cos(30 * D2R), 3);
+  const SQ = { x0: num(XT[0] * XT[0], 2), y0: num(XT[1] * XT[1], 2), s0: num(XR * XR, 2), x: num(SUM[0] * SUM[0], 2), y: num(SUM[1] * SUM[1], 2), s: num(RES * RES, 2) };
+  const T2 = 'Which single force would do the same job as all four? Swap each force for its two parts. Add every x part: that total is ΣFx. Σ means "the sum of". Add every y part to get ΣFy. Lay the two totals tip to tail. The arrow from start to end is the *resultant*. You add AC phasors the same way.';
+  const T6 = 'What does each support push up with? Call the pushes RA and RB, the *reactions*. The beam stays still, so two balances find them. The turns about A balance. RA turns nothing there, so this gives RB. Then up equals down: RA + RB is the total load.';
   const MOR = 'More in Mechanics and materials, in the lesson ';
   const KINDS = ['same', 'right', 'atA', 'sameA'];
   const OPTS = [
@@ -246,8 +251,8 @@
     `${N.R} kN, ${N.ang}° above the horizontal to the left, acting at A`,
   ];
   const STEPS = [
-    { show: true, pic: 'split', name: 'Split a force', vb: 244, dur: 3.2,
-      text: `To add forces, split each into a sideways *x part* and an upright *y part*. The force is the long side of a right-angled triangle. With θ from the horizontal, its x part is F cos θ and its y part F sin θ. Right and up count as positive. A part pointing left or down takes a minus sign. The 6 kN leans up and to the left at 45°. Its x part is 6 cos 45° = ${N.c45} kN to the left, so −${N.c45} kN.` },
+    { show: true, pic: 'split', name: 'Split a force', vb: 244, dur: 3.6,
+      text: `How much of a slanted pull acts sideways, and how much up? Split it into an *x part* and a *y part*, the sides of a right-angled triangle. With θ from the horizontal, x part = F cos θ and y part = F sin θ. Take the 6 kN at 45°. First, 6 cos 45° = ${N.c45} kN. Next, 6 sin 45° = ${N.c45} kN. Last, add the signs: left is minus, up is plus. So x part = −${N.c45} kN, y part = +${N.c45} kN.` },
     { kind: 'typed', id: 'x2', pic: 'x2', name: 'The 2 kN\'s x part', vb: 384, rdur: 0.9,
       ans: 'x2', alabel: 'x part', unit: 'kN', answer: +N.x2, decimals: 2, want: N.x2 + ' kN', mark: N.x2,
       slips: [{ value: 1, hint: 'That is 2 sin 30°, the y part. The x part sits next to the angle, so use cos.' },
@@ -255,15 +260,15 @@
         { value: 2 * Math.cos(30), hint: 'Your calculator is in radians. Set it to degrees, and 2 cos 30° gives ' + N.x2 + '.' },
         { value: -BR[3].v[0], hint: 'It points right, and right counts as positive.' }],
       task: 'The 2 kN pulls up and to the right at 30° to the horizontal. What is its x part, in kN?',
-      hint: 'The x part sits next to the 30° angle. More in Trigonometry, in the lesson Finding angles, and splitting a force.',
-      why: `The x part sits next to the 30° angle, so it is F cos θ. 2 cos 30° = 2 × 0.866 = ${N.x2} kN. It points right, so it counts as positive. The y part is 2 sin 30° = ${N.y2} kN, up.` },
+      hint: 'Start with the side next to the 30° angle. That side is the x part, F cos θ. More in Trigonometry, in the lesson Finding angles, and splitting a force.',
+      why: `First, pick the rule. The x part sits next to the 30° angle, so it is F cos θ. Next, work it: 2 cos 30° = 2 × ${C30} = ${N.x2} kN. Last, give it a sign. It points right, so it is +${N.x2} kN.` },
     { show: true, id: 'sums', pic: 'sums', name: 'Add the parts', vb: 392, dur: 4.1, tog: FK, sched: [[0.6, 'f6'], [1.5, 'f5'], [2.4, 'f1'], [3.3, 'f2']],
       outs: ['rSx', 'rSy', 'rR'], say: true,
       text: T2 + ' Switch each force into parts and watch the totals build it.',
       read: T2 + ` With all four forces in parts, ΣFx is ${N.sx} kN and ΣFy is +${N.sy} kN. So the resultant points up and to the left.`,
       still: { f6: true, f5: true, f1: true, f2: true } },
     { show: true, id: 'tsize', pic: 'tri', name: 'Size from the totals', vb: 186, dur: 3.9,
-      text: `The two totals sit at right angles. So the resultant is the long side of a right-angled triangle, and Pythagoras gives its size. R = √(ΣFx² + ΣFy²). Squaring drops the minus signs, so only the sizes matter. Take ΣFx = ${X.t0} kN and ΣFy = +${X.t1} kN. Then R = √(${X.t0s}² + ${X.t1}²) = ${X.tR} kN. Keep every figure unrounded in the calculator until the end.` },
+      text: `How big is the resultant? The two totals meet at a right angle. So the resultant is the long side of a right-angled triangle, and Pythagoras gives it: R = √(ΣFx² + ΣFy²). Squaring drops the minus signs. Take ΣFx = ${X.t0} kN and ΣFy = +${X.t1} kN. First, square each: ${X.t0s}² = ${SQ.x0} and ${X.t1}² = ${SQ.y0}. Next, add them: ${SQ.s0}. Last, take the square root: R = ${X.tR} kN.` },
     { kind: 'typed', id: 'res', pic: 'sums', name: 'The resultant\'s size', vb: 392, rdur: 1.0, outs: ['rSx', 'rSy', 'rR'],
       ans: 'res', alabel: 'Resultant', unit: 'kN', answer: +N.R, accept: [8.62], decimals: 2, want: N.R + ' kN', mark: N.R,
       slips: [{ value: 14, hint: 'That adds the four sizes. Forces at angles do not add like plain numbers, so add their parts.' },
@@ -271,10 +276,10 @@
         { value: Math.hypot(SUM[0] - BR[3].v[0] + BR[3].v[1], SUM[1] - BR[3].v[1] + BR[3].v[0]), hint: 'That swaps sin and cos on the 2 kN. Its x part is 2 cos 30° = ' + N.x2 + ' kN.' },
         { value: 11.75, hint: 'That adds the two totals. They sit at right angles, so use Pythagoras.' }],
       task: `With all four forces in parts, ΣFx = ${N.sx} kN and ΣFy = +${N.sy} kN. How big is the resultant, in kN?`,
-      hint: 'The two totals sit at right angles, so use Pythagoras. ' + MOR + 'Forces in balance.',
-      why: `The two totals sit at right angles, so the resultant is √(ΣFx² + ΣFy²). Kept unrounded in the calculator, that is ${N.R} kN. Worked from 7.51 and 4.24, it comes to 8.62, which also counts. ΣFx is negative and ΣFy positive, so it points up and to the left.` },
+      hint: 'The two totals meet at a right angle. Square each, add them, then take the square root. ' + MOR + 'Forces in balance.',
+      why: `First, square each total, kept unrounded in the calculator: ΣFx² = ${SQ.x} and ΣFy² = ${SQ.y}. Next, add them: ${SQ.s}. Last, take the square root: √${SQ.s} = ${N.R} kN. Worked from 7.51 and 4.24, it comes to 8.62, which also counts.` },
     { show: true, id: 'tang', pic: 'tri', name: 'Angle from the totals', vb: 186, dur: 3.9,
-      text: `Next comes the angle between the resultant and the horizontal. ΣFy is the side opposite it. ΣFx is the side next to it. So the angle is tan⁻¹(ΣFy ÷ ΣFx), worked from their sizes. Then the signs give the direction. With the same totals, tan⁻¹(${X.t1} ÷ ${X.t0s}) = ${X.tAng}°. ΣFx is negative and ΣFy positive. So the resultant points ${X.tAng}° above the horizontal, to the left. Set the calculator to degrees first.` },
+      text: `Which way does the resultant point? Give its angle from the horizontal. ΣFy is the side opposite that angle and ΣFx the side next to it. So angle = tan⁻¹(ΣFy ÷ ΣFx), using their sizes. tan⁻¹ means "the angle whose tan is". Set your calculator to degrees. First, divide: ${X.t1} ÷ ${X.t0s} = ${num(XT[1] / -XT[0], 3)}. Next, take tan⁻¹: ${X.tAng}°. Last, read the signs. ΣFx is minus and ΣFy plus, so it points ${X.tAng}° above the horizontal, to the left.` },
     { kind: 'typed', id: 'ang', pic: 'sums', name: 'The resultant\'s angle', vb: 392, rdur: 1.0, outs: ['rSx', 'rSy', 'rR'],
       ans: 'ang', alabel: 'Angle', unit: '°', answer: +N.ang, accept: [29.4], decimals: 1, want: N.ang + '°', mark: N.ang,
       slips: [{ value: 90 - ANG, hint: 'That is tan⁻¹(7.51 ÷ 4.24), the ratio upside down. Use tan⁻¹(ΣFy ÷ ΣFx): the side opposite the angle over the side next to it.' },
@@ -282,12 +287,12 @@
         { value: 180 - ANG, hint: 'That is measured round from the horizontal on the right. Measure from the horizontal on the left, where the resultant points.' },
         { value: ANG * D2R, hint: 'Your calculator is in radians. Set it to degrees.' }],
       task: `The resultant points up and to the left. What angle does it make with the horizontal, in degrees?`,
-      hint: 'Take tan⁻¹ of ΣFy over ΣFx, using their sizes. More in Trigonometry, in the lesson Finding angles, and splitting a force.',
-      why: `The angle sits between the resultant and the horizontal. ΣFy is the side opposite it, and ΣFx the side next to it. So the angle is tan⁻¹(ΣFy ÷ ΣFx), from their sizes. Kept unrounded, that is ${N.ang}°. Worked from 4.24 and 7.51, it comes to 29.4°, which also counts. ΣFx is negative and ΣFy positive, so the resultant points ${N.ang}° above the horizontal, to the left.` },
-    { show: true, pic: 'mom', name: 'Moments about A', vb: 282, dur: 4.3,
-      text: 'The totals give the resultant\'s size, not where it acts. So take *moments* about A, with anticlockwise positive. A force\'s turn is the force times its perpendicular distance from A. A part whose line runs through A has no distance, so it turns nothing. The 6 kN\'s x part acts 0.5 m above A. Its turn is 4.24 × 0.5 = 2.12 kN m, anticlockwise. Only that part is square to the 0.5 m, so 6 × 0.5 would overstate it.' },
+      hint: 'Divide the sizes, ΣFy by ΣFx, then take tan⁻¹. More in Trigonometry, in the lesson Finding angles, and splitting a force.',
+      why: `First, divide the sizes, kept unrounded: ΣFy ÷ ΣFx = ${num(SUM[1] / -SUM[0], 3)}. Next, take tan⁻¹: ${N.ang}°. Worked from 4.24 and 7.51, it comes to 29.4°, which also counts. Last, read the signs. ΣFx is minus and ΣFy plus, so the resultant points ${N.ang}° above the horizontal, to the left.` },
+    { show: true, id: 'mom', pic: 'mom', name: 'Moments about A', vb: 282, dur: 4.3,
+      text: `How hard does a force turn the bracket about A? That turn is its *moment*: force × perpendicular distance from A. Perpendicular means square to the force's line. First, drop the four parts whose lines run through A. With no distance, they turn nothing. Next, take the 6 kN's x part: ${N.c45} × 0.5 = ${N.m6} kN m, kilonewton metres. Last, take the 2 kN's y part: ${N.y2} × 0.25 = ${N.m2} kN m. Both turn the bracket anticlockwise.` },
     { show: true, id: 'where', pic: 'plate', name: 'Where its line runs', vb: 262, dur: 4.0,
-      text: `The resultant must turn the part about A as much as all the forces do. So add every turn about A, with its sign, and divide by the resultant. That gives its line's perpendicular distance from A. Here 4 kN pushes up, 0.5 m right of A, turning +${num(momOf(PLF[0]), 2)} kN m. 3 kN pushes right, 0.3 m above A, turning ${num(momOf(PLF[1]), 2)} kN m, clockwise. The total is ${X.pM} kN m. The resultant is ${X.pR} kN, so its line is ${X.pM} ÷ ${X.pR} = ${X.pArm} m from A.` },
+      text: `Where does the resultant act? It must turn the plate as much as the forces do. So its line sits at turn ÷ resultant from A. Anticlockwise counts plus, clockwise minus. Here ${num(PLF[0].v[1])} kN pushes up, ${num(PLF[0].at[0])} m right of A, and ${num(PLF[1].v[0])} kN right, ${num(PLF[1].at[1])} m above A. First, add the turns: ${num(PLF[0].v[1])} × ${num(PLF[0].at[0])} − ${num(PLF[1].v[0])} × ${num(PLF[1].at[1])} = +${X.pM} kN m. Next, find the resultant: √(${num(PLS[0])}² + ${num(PLS[1])}²) = ${X.pR} kN. Last, divide: ${X.pM} ÷ ${X.pR} = ${X.pArm} m from A.` },
     { kind: 'typed', id: 'arm', pic: 'line', name: 'Where it acts', vb: 212, rdur: 2.1, outs: ['rR', 'rM'],
       ans: 'arm', alabel: 'Distance from A', unit: 'm', answer: +N.arm, decimals: 3, want: N.arm + ' m', mark: N.arm,
       slips: [{ value: 3.5 / RES, hint: 'That takes whole forces times distances, 6 × 0.5 + 2 × 0.25. Only the part square to each distance turns.' },
@@ -296,36 +301,38 @@
         { value: (momOf(BR[0]) - momOf(BR[3])) / RES, hint: 'Both turns are anticlockwise, so both count as positive. The 6 kN\'s x part pulls left above A, and the 2 kN\'s y part pulls up to the right of A.' },
         { value: momOf(BR[0]) / RES, hint: 'That leaves out the 2 kN\'s turn. Its y part adds 1.00 × 0.25 = 0.25 kN m.' }],
       task: 'The resultant must turn the bracket as much as all four forces do. How far from A is its line, in m?',
-      hint: 'Add every part\'s turn about A, then divide by the resultant. ' + MOR + 'Moments and beams.',
-      why: `Add the turns: ${N.m6} + ${N.m2} = ${N.M} kN m, anticlockwise. The resultant must give the same turn. So its line is ${N.M} ÷ ${N.R} = ${N.arm} m from A.` },
+      hint: 'Add the two turns about A first. Then divide by the resultant. ' + MOR + 'Moments and beams.',
+      why: `First, add the turns: ${N.m6} + ${N.m2} = ${N.M} kN m, both anticlockwise. Next, the resultant must give that same turn. Last, divide by it: ${N.M} ÷ ${N.R} = ${N.arm} m from A.` },
+    { show: true, id: 'udl', pic: 'udl', name: 'A spread load', vb: 248, dur: 3.4,
+      text: `Some loads spread along a beam, like a tank resting on it. They come in kN/m, kilonewtons on each metre. For moments, treat a spread load as one load at its middle. Take ${num(UDL.w)} kN/m over the first ${num(UDL.len)} m. First, find its total: ${num(UDL.w)} × ${num(UDL.len)} = ${num(UW)} kN. Next, find its middle: halfway along ${num(UDL.len)} m is ${num(UMID)} m from A. Last, swap it for one ${num(UW)} kN load, ${num(UMID)} m from A.` },
     { show: true, pic: 'beam', name: 'A beam\'s reactions', vb: 248, dur: 3.4, tog: ['udl', 'p3'], sched: [[0.6, 'udl'], [2.2, 'p3']], outs: ['rRA', 'rRB'], say: true,
       text: T6 + ' Switch the loads on, then slide the 3 kN to watch the share move.',
-      read: T6 + ' With the 3 kN at 3 m too, RB = 13 ÷ 4 = 3.25 kN and RA = 3.75 kN. Moved nearer B, the 3 kN puts more of itself on B. Past B, it lifts some load off A.',
+      read: T6 + ` With both loads on, RB = ${num(R2.M)} ÷ ${SPAN} = ${num(R2.rb, 2)} kN and RA = ${num(R2.ra, 2)} kN. The 3 kN sits nearer B, so B carries more of it.`,
       still: { udl: true, p3: true } },
     { show: true, id: 'past', pic: 'beam2', name: 'A load past B', vb: 262, dur: 3.6,
-      text: 'To find RB, take moments about A, where RA turns nothing. RB times the span balances every load times its distance from A. A load past B turns the beam the same way, so its turn adds too. Here B is 5 m from A, with 3 kN at 2 m and 2 kN on the end at 7 m. RB × 5 = 3 × 2 + 2 × 7 = 20, so RB = 4.00 kN. Up equals down: RA = 5 − 4.00 = 1.00 kN.' },
+      text: `What if a load hangs past B? Take moments about A as before. Its turn adds to the others, since it turns the beam the same way. Here B is ${num(B2.span)} m from A, with ${num(B2.loads[0][0])} kN at ${num(B2.loads[0][1])} m and ${num(B2.loads[1][0])} kN on the end at ${num(B2.loads[1][1])} m. First, RB × ${num(B2.span)} = ${B2.loads.map((l) => num(l[0]) + ' × ' + num(l[1])).join(' + ')} = ${num(B2M)}. Next, divide: RB = ${num(B2M)} ÷ ${num(B2.span)} = ${X.bRB} kN. Last, up equals down: RA = ${num(B2W)} − ${X.bRB} = ${X.bRA} kN.` },
     { kind: 'typed', id: 'rb', pic: 'beam', name: 'Add the end load', vb: 248, rdur: 1.8, outs: ['rRA', 'rRB'],
       ans: 'rb', alabel: 'RB', unit: 'kN', answer: +N.rb, decimals: 2, want: N.rb + ' kN', mark: N.rb,
       slips: [{ value: (4 * 2 + 3 * 3 + 6 * 5) / 4, hint: 'That puts the spread load at its end, 2 m from A. It acts at its middle, 1 m from A.' },
         { value: (2 * 1 + 3 * 3 + 6 * 5) / 4, hint: 'The spread load is 2 kN/m over 2 m, so it totals 4 kN, not 2 kN.' },
         { value: (4 * 1 + 3 * 3) / 4, hint: 'That leaves out the 6 kN on the end.' }],
       task: 'Now the 6 kN hangs on the end, 5 m from A and past B. What is RB, in kN?',
-      hint: 'Take moments about A, then divide by the 4 m to B. ' + MOR + 'Moments and beams.',
-      why: `Moments about A: RB × 4 = 4 × 1 + 3 × 3 + 6 × 5 = 43. So RB = 43 ÷ 4 = ${N.rb} kN. The loads total 13 kN, so RA = 13 − ${N.rb} = ${N.ra} kN. Check about B: RA × 4 = 4 × 3 + 3 × 1 − 6 × 1 = 9, so RA = ${N.ra} kN again.` },
+      hint: 'Take moments about A, the 6 kN on the end included. Then divide by the 4 m to B. ' + MOR + 'Moments and beams.',
+      why: `First, take moments about A: RB × ${SPAN} = ${Object.keys(LOADS).map((k) => num(LOADS[k][0]) + ' × ' + num(LOADS[k][1])).join(' + ')} = ${num(BEAM.M)}. Next, divide by the ${SPAN} m span: RB = ${num(BEAM.M)} ÷ ${SPAN} = ${N.rb} kN. Last, up equals down. The loads total ${num(BEAM.W)} kN, so RA = ${num(BEAM.W)} − ${N.rb} = ${N.ra} kN.` },
     { show: true, id: 'sst', pic: 'bar', bar: EXB, name: 'Stress', vb: 300, dur: 4.3,
-      text: `*Stress* is force divided by the area that carries it. Work in newtons and square metres. A square metre is 1000 mm by 1000 mm, so 1 mm² is 10⁻⁶ m². One newton per square metre is a pascal, and 1 MPa is 10⁶ Pa. Take a steel bar ${EXB.dia} mm across, pulled by ${EXB.kN} kN. Its face is π × ${EXB.dia / 2}² = ${X.sArea} mm², or ${X.sM2} m². So its stress is ${grp(EXB.kN * 1000)} ÷ (${X.sM2}) = ${X.sSt} MPa.` },
+      text: `How hard is each bit of a pulled bar working? That is its *stress*: force ÷ the area that carries it. Take a steel bar ${EXB.dia} mm across, pulled by ${grp(EXB.kN * 1000)} N. First, find its face: π × ${EXB.dia / 2}² = ${X.sArea} mm². Next, turn it into m²: ${X.sArea} × 10⁻⁶ = ${X.sM2} m². Last, divide: ${grp(EXB.kN * 1000)} ÷ (${X.sM2}) = ${X.sSt} × 10⁶ pascals. A pascal, Pa, is one newton on a square metre. 10⁶ Pa is a megapascal, so that is ${X.sSt} MPa.` },
     { kind: 'typed', id: 'st', pic: 'bar', name: 'The bar\'s stress', vb: 300, rdur: 1.2,
       ans: 'st', alabel: 'Stress', unit: 'MPa', answer: +N.st, decimals: 1, want: N.st + ' MPa', mark: N.st,
       slips: [{ value: stressOf(PULL, Math.PI * 40 * 40), hint: 'That uses the 40 mm diameter as the radius. The radius is 20 mm.' },
         { value: PULL / (AREA * 1e-3) / 1e6, hint: 'That turns mm² into m² by 10⁻³. 1 mm² is 10⁻⁶ m².' },
         { value: PULL / 400, hint: 'That leaves out π. The face is π × 20², not 20².' }],
       task: 'The 40 mm bar carries 30 kN. What is its stress, in MPa?',
-      hint: 'Divide the force in N by the face area in m². ' + MOR + 'Stress, strain and how materials fail.',
-      why: `The face is π × 20² = ${N.area} mm², which is 1.257 × 10⁻³ m². So the stress is 30 000 ÷ (1.257 × 10⁻³) = 23.9 × 10⁶ Pa. That is ${N.st} MPa.` },
+      hint: 'Find the face in mm² first. Turn it into m² before you divide. ' + MOR + 'Stress, strain and how materials fail.',
+      why: `First, find the face: π × 20² = ${N.area} mm². Next, turn it into m²: ${N.area} × 10⁻⁶ = ${sci(AREA * 1e-6, 3)} m². Last, divide: ${grp(PULL)} ÷ (${sci(AREA * 1e-6, 3)}) = ${N.st} × 10⁶ Pa, which is ${N.st} MPa.` },
     { show: true, id: 'shr', pic: 'joint', joint: EXJ, name: 'Shear stress', vb: 302, dur: 4.4,
-      text: `A rivet in a lap joint is pushed sideways across one face. That is *shear*. Its shear stress is the load over that face's area, averaged across it. When several rivets share a load, add all their faces. A double strap joint shears each rivet across two faces, so the area doubles. Take ${WORD[EXJ.n]} ${EXJ.dia} mm rivets sharing ${EXJ.kN} kN. Each face is π × ${EXJ.dia / 2}² = ${X.jA1} mm², so ${WORD[EXJ.n]} give ${X.jAN} mm². The shear stress is ${grp(EXJ.kN * 1000)} ÷ (${X.jAN} × 10⁻⁶) = ${X.jTau} MPa.` },
-    { show: true, id: 'sfos', pic: 'joint', joint: Object.assign({ bars: true }, EXJ), name: 'Failing over working', vb: 388, dur: 3.2,
-      text: `The *factor of safety* compares the stress at which a part would fail with the stress it carries. Divide the failing stress by the working stress. Both are in MPa, so the answer has no unit. The bigger it is, the more margin the part has. The ${WORD[EXJ.n]} rivets carry ${X.jTau} MPa. Say they fail in shear at ${EXJ.ult} MPa. Then the factor of safety is ${EXJ.ult} ÷ ${X.jTau} = ${X.jFos}.` },
+      text: `A rivet in a lap joint is pushed sideways across its face, where the plates meet. That is *shear*, the way scissors cut. Shear stress = load ÷ total face area. Take ${WORD[EXJ.n]} ${EXJ.dia} mm rivets sharing ${EXJ.kN} kN. First, find one face: π × ${EXJ.dia / 2}² = ${X.jA1} mm². Next, add every face: ${WORD[EXJ.n]} give ${X.jAN} mm². Last, divide: ${grp(EXJ.kN * 1000)} ÷ (${X.jAN} × 10⁻⁶) = ${X.jTau} MPa. A double strap joint shears each rivet across two faces, so the area doubles.` },
+    { show: true, id: 'sfos', pic: 'joint', joint: Object.assign({ bars: true }, EXJ), name: 'Failing over working', vb: 388, dur: 3.4,
+      text: `How much margin does a part have before it fails? The *factor of safety* tells you. Divide the failing stress by the working stress. Both are in MPa, so the units cancel and it has none. The bigger it is, the more margin. Take the ${WORD[EXJ.n]} rivets. First, their working stress: ${X.jTau} MPa, as you just found. Next, their failing stress: say they fail in shear at ${EXJ.ult} MPa. Last, divide: ${EXJ.ult} ÷ ${X.jTau} = ${X.jFos}.` },
     { kind: 'typed', id: 'fos', pic: 'joint', name: 'Factor of safety', vb: 388, rdur: 1.8,
       ans: 'fos', alabel: 'Factor of safety', unit: '', answer: +N.fos, accept: [9.55], decimals: 2, want: N.fos, mark: N.fos,
       slips: [{ value: +N.tau, hint: 'That is the working shear stress. Now divide 300 MPa by it.' },
@@ -336,9 +343,11 @@
         { value: TAU / ULT, hint: 'That is the ratio upside down. Divide the failing stress by the working stress.' }],
       task: 'Ten 9 mm rivets share 20 kN, and they fail in shear at 300 MPa. What is the factor of safety?',
       hint: 'Find the shear stress over all ten faces first. ' + MOR + 'Stress, strain and how materials fail.',
-      why: `Ten faces give 10 × ${N.a1} = ${N.a10} mm², which is ${N.a10} × 10⁻⁶ m². So the shear stress is 20 000 ÷ (${N.a10} × 10⁻⁶) = ${N.tau} MPa. The factor of safety is 300 ÷ ${N.tau}. Kept unrounded, that is ${N.fos}. Worked from ${N.tau}, it comes to ${num(ULT / +N.tau, 2)}, which also counts.` },
+      why: `First, add the faces: 10 × ${N.a1} = ${N.a10} mm², which is ${N.a10} × 10⁻⁶ m². Next, find the shear stress: ${grp(LOADJ)} ÷ (${N.a10} × 10⁻⁶) = ${N.tau} MPa. Last, divide ${num(ULT)} MPa by it. Kept unrounded, that gives ${N.fos}. Worked from ${N.tau}, it comes to ${num(ULT / +N.tau, 2)}, which also counts.` },
+    { show: true, id: 'syoung', pic: 'bar', bar: EXB, name: 'Young\'s modulus', vb: 300, dur: 3.8,
+      text: 'Pull a bar and it stretches a little. How much, for its length? That is its *strain*: stretch ÷ original length. It is a length over a length, so it has no unit. In metals at small stresses, stress and strain rise in step. Their ratio is *Young\'s modulus*, E. So E = stress ÷ strain. Each metal has its own E.' },
     { show: true, id: 'sstr', pic: 'bar', bar: EXB, name: 'Strain and stretch', vb: 300, dur: 4.3,
-      text: `*Strain* is the stretch divided by the starting length, so it has no unit. In metals, stress and strain rise in step for small stresses. Their ratio is *Young's modulus*, E. So strain = stress ÷ E, both in pascals, and 1 GPa is 10⁹ Pa. Then stretch = strain × length. The ${EXB.dia} mm steel bar is ${X.sLen} m long and carries ${X.sSt} MPa. Take E as ${X.sE} GPa. Its strain is ${X.sStrain}, so it stretches ${X.sDl} mm.` },
+      text: `How far does the steel bar stretch? Turn E round: strain = stress ÷ E. E is in GPa, gigapascals: 1 GPa is 10⁹ Pa. The bar is ${X.sLen} m long and carries ${X.sSt} MPa, with E = ${X.sE} GPa. First, find the strain, with both in pascals: ${X.sSt} × 10⁶ ÷ (${X.sE} × 10⁹) = ${X.sStrain}. Next, write the length in mm: ${X.sLen} m is ${num(EXB.len)} mm. Last, multiply: stretch = strain × length = ${X.sStrain} × ${num(EXB.len)} mm = ${X.sDl} mm.` },
     { kind: 'typed', id: 'dl', pic: 'bar', name: 'How far it stretches', vb: 300, rdur: 1.0,
       ans: 'dl', alabel: 'Stretch', unit: 'mm', answer: +N.dl, decimals: 3, want: N.dl + ' mm', mark: N.dl,
       slips: [{ value: 398, hint: 'That leaves E as 90. 90 GPa is 90 × 10⁹ Pa.' },
@@ -346,17 +355,17 @@
         { value: STRETCH / 1000, hint: 'That is the stretch in metres. Times it by 1000 for mm.' },
         { value: STRETCH / 4, hint: 'That uses the diameter as the radius, so the stress came out four times too small.' }],
       task: `The same aluminium bar is 1.5 m long and carries ${N.st} MPa, with E = 90 GPa. How far does it stretch, in mm?`,
-      hint: 'Strain is stress ÷ E, both in Pa. Stretch is strain × length. ' + MOR + 'Stress, strain and how materials fail.',
-      why: `Strain = ${N.st} × 10⁶ ÷ (90 × 10⁹) = ${NS} × 10⁻⁴, with no unit. Stretch = strain × length = ${NS} × 10⁻⁴ × 1500 mm = ${N.dl} mm.` },
+      hint: 'Find the strain first: stress ÷ E, both in pascals. ' + MOR + 'Stress, strain and how materials fail.',
+      why: `First, find the strain: ${N.st} × 10⁶ ÷ (90 × 10⁹) = ${NS} × 10⁻⁴, with no unit. Next, write the length in mm: ${num(LEN / 1000)} m is ${num(LEN)} mm. Last, multiply: ${NS} × 10⁻⁴ × ${num(LEN)} mm = ${N.dl} mm.` },
     { show: true, id: 'equil', pic: 'plate', name: 'Equal and opposite', vb: 262, dur: 3.3,
-      text: `The single force that holds a part still is the *equilibrant*. It must cancel the push and the turn together. So it has the resultant's size and acts along the resultant's line. It points the opposite way. Acting anywhere else, it would leave a turn. The plate's resultant is ${X.pR} kN, ${X.pAng}° above the horizontal to the right, ${X.pArm} m from A. So its equilibrant is ${X.pR} kN, ${X.pAng}° below the horizontal to the left, on that same line.` },
+      text: `What single force would hold a part still? It must cancel the push and the turn together. That force is the *equilibrant*. It has the resultant's size and sits on the resultant's line, but points the opposite way. Take the plate. First, its resultant: ${X.pR} kN, ${X.pAng}° above the horizontal to the right, ${X.pArm} m from A. Next, keep that size and that line. Last, reverse it: ${X.pR} kN, ${X.pAng}° below the horizontal to the left.` },
     { kind: 'pick', id: 'hold', pic: 'hold', name: 'Hold it still', vb: 218, rdur: 0.9, kinds: KINDS,
       opts: OPTS, want: OPTS[1],
       hints: { [OPTS[0]]: 'That is the resultant itself, so it would double the push. The holding force points the opposite way.',
         [OPTS[2]]: `At A it turns nothing about A, so the ${N.M} kN m turn is left over. It must act on the resultant's line. ` + MOR + 'Moments and beams.',
         [OPTS[3]]: `That points the same way as the resultant, so it doubles the push. At A it also leaves the ${N.M} kN m turn over.` },
       task: 'Which single force would hold the bracket still?',
-      why: `The force that holds a part still is the *equilibrant*. It has the resultant's size and line, but points the opposite way. So it cancels the push and the turn together. Here that is ${N.R} kN, ${N.ang}° below the horizontal to the right, ${N.arm} m from A.` },
+      why: `The holding force is the *equilibrant*. First, it takes the resultant's size: ${N.R} kN. Next, it sits on the resultant's line, ${N.arm} m from A, so it cancels the turn. Last, it points the opposite way: ${N.ang}° below the horizontal, to the right.` },
     { kind: 'pick', id: 'slip', pic: 'slip', name: 'Spot the slip', vb: (sv) => (sv ? 300 : 274), rdur: 1.2,
       opts: SBOPTS, want: SBOPTS[SBLINE],
       hints: { [SBOPTS[0]]: `Line 1 is right. ${num(SB.w)} kN/m over ${num(SB.len)} m makes ${num(SB.w)} × ${num(SB.len)} = ${num(SBOK.W1)} kN in all.`,
@@ -364,9 +373,9 @@
         [SBOPTS[3]]: `Line 4 is right. Up equals down, so RA is the ${num(SBOK.W1 + SB.winch[0])} kN of load less RB.` },
       task: `A test rig's beam rests on supports A and B, ${num(SB.span)} m apart. A tank spreads ${num(SB.w)} kN/m over its first ${num(SB.len)} m. A ${num(SB.winch[0])} kN winch hangs ${num(SB.winch[1])} m from A. Which line holds the slip?`,
       read: 'Which line holds the slip?',
-      why: `Line 2 puts the tank's ${num(SBOK.W1)} kN at the end of its spread, ${num(SB.len)} m from A. A spread load acts at its middle, ${num(SBOK.at)} m from A. So line 2 should be RB × ${num(SB.span)} = ${num(SBOK.W1)} × ${num(SBOK.at)} + ${num(SB.winch[0])} × ${num(SB.winch[1])} = ${num(SBOK.M)}. Then RB = ${num(SBOK.M)} ÷ ${num(SB.span)} = ${num(SBOK.rb, 2)} kN, and RA = ${num(SBOK.W1 + SB.winch[0])} − ${num(SBOK.rb, 2)} = ${num(SBOK.ra, 2)} kN.` },
+      why: `First, find the slip. Line 2 puts the tank's ${num(SBOK.W1)} kN at the end of its spread, ${num(SB.len)} m from A. A spread load acts at its middle, ${num(SBOK.at)} m from A. Next, put line 2 right: ${SBOK.rows[SBLINE].replace(/^About A: /, '')}. Last, carry it through: RB = ${num(SBOK.M)} ÷ ${num(SB.span)} = ${num(SBOK.rb, 2)} kN, and RA = ${num(SBOK.W1 + SB.winch[0])} − ${num(SBOK.rb, 2)} = ${num(SBOK.ra, 2)} kN.` },
   ];
-  const FINISH = 'Split each force into x and y parts and add each set. Pythagoras and tan⁻¹ give the resultant. Moments about one point give its line, and a beam\'s reactions. Stress is force over area in m², and stress over E gives the strain.';
+  const FINISH = 'Split each force into x and y parts, and add each set. Pythagoras gives the resultant\'s size, and tan⁻¹ its angle. Moments about one point give its line and a beam\'s reactions. Stress is force over area in m². Strain is stress over E.';
   const PICK = 'Tap one of the answers.';
 
   // ---------- each step's state ----------
@@ -604,7 +613,8 @@
     if (gy > 0.02) arrow(cn[0], cn[1], cn[0], cn[1] + (e[1] - cn[1]) * gy, 'nv');
     part(aX, 0, () => tx(160, 104, N.c45 + ' kN', 'nv'));
     part(aY, 0, () => tx(122, 56, N.c45 + ' kN', 'nv', 'end'));
-    REC.rows = [{ s: 'x part: 6 cos 45° = ' + N.c45 + ' kN to the left, so −' + N.c45 + ' kN', a: aX }, { s: 'y part: 6 sin 45° = ' + N.c45 + ' kN up, so +' + N.c45 + ' kN', a: aY }];
+    REC.rows = [{ s: '1. Find the x part: 6 cos 45° = ' + N.c45 + ' kN', a: aX }, { s: '2. Find the y part: 6 sin 45° = ' + N.c45 + ' kN', a: aY },
+      { s: '3. Give each a sign: x part −' + N.c45 + ' kN, to the left; y part +' + N.c45 + ' kN, up', a: arr(3.0) }];
     REC.said = 'A T-shaped bracket. At A, 1 kN pulls straight down, and 5 kN pulls left along A\'s line. 6 kN pulls up and to the left at 45° from a hole 500 mm above A. 2 kN pulls up and to the right from a hole 250 mm right of A. The 6 kN is split into ' + N.c45 + ' kN to the left and ' + N.c45 + ' kN up, the short sides of a right-angled triangle.';
   }
 
@@ -698,9 +708,9 @@
       arrow(12, 272, 44, 272, 'nv'); tx(50, 276, 'turns the bracket about A', 'mu', 'start');
     });
     REC.rows = [
-      { s: `6 kN's x part: ${N.c45} × 0.5 = ${N.m6} kN m, anticlockwise`, a: arr(2.6) },
-      { s: `2 kN's y part: ${N.y2} × 0.25 = ${N.m2} kN m, anticlockwise`, a: arr(3.2) },
-      { s: 'Every other part runs through A, so it turns nothing.', a: arr(3.8) },
+      { s: '1. Drop the parts through A: they turn nothing', a: arr(2.6) },
+      { s: `2. Take the 6 kN's x part: ${N.c45} × 0.5 = ${N.m6} kN m, anticlockwise`, a: arr(3.2) },
+      { s: `3. Take the 2 kN's y part: ${N.y2} × 0.25 = ${N.m2} kN m, anticlockwise`, a: arr(3.8) },
     ];
     REC.said = 'The bracket with every force drawn as parts at its own hole, and A ringed. The 6 kN\'s x part, ' + N.c45 + ' kN, acts 0.5 m above A, and the 2 kN\'s y part, ' + N.y2 + ' kN, acts 0.25 m right of A: both turn the bracket anticlockwise. The other parts run through A and turn nothing.';
   }
@@ -775,7 +785,7 @@
 
   // ---------- screens 9, 10 and 13: the aluminium bar ----------
   function drawBar(d, st, c) {
-    const show = !!d.show, q = d.id, B = d.bar || BAR0, strain = q === 'sstr', r = B.dia / 2;
+    const show = !!d.show, q = d.id, B = d.bar || BAR0, strain = q === 'sstr' || q === 'syoung', def = q === 'syoung', r = B.dia / 2;
     const pull = show ? trav(0.5, 1.3) : 1, dl = 14 * (show ? trav(0.8, 1.8) : 1);
     const a2 = show ? arr(1.8) : 1, aF = show ? arr(1.2) : 1, aS = show ? arr(1.8) : 1;
     box(10, 30, 12, 60, 'wall');
@@ -790,13 +800,13 @@
       tx(12, 122, 'the stretch is drawn far bigger than real', 'mu', 'start');
     });
     if (q === 'dl') { if (!c.sv) tx(229, 26, 'stretch ?', 'nv'); else part(arr(0.2), 0, () => tx(229, 26, N.dl + ' mm', 'nv')); }
-    else if (strain) { const aV = arr(3.8); part(a2 * (1 - aV), 0, () => tx(229, 26, 'stretch', 'tl')); part(aV, 0, () => tx(229, 26, num(B.dl, 3) + ' mm', 'nv')); }
+    else if (q === 'sstr') { const aV = arr(3.8); part(a2 * (1 - aV), 0, () => tx(229, 26, 'stretch', 'tl')); part(aV, 0, () => tx(229, 26, num(B.dl, 3) + ' mm', 'nv')); }
     else part(a2, 0, () => tx(229, 26, 'stretch', 'tl'));
     part(aF, 0, () => {
       tx(12, 150, 'end face, drawn larger', 'ttl', 'start');
       circ(70, 196, 34, 'face');
       ln(70, 196, 104, 196, 'dim'); tx(110, 200, num(r) + ' mm', 'tl', 'start');
-      tx(70, 250, 'π × ' + num(r) + '² = ' + num(B.area, 0) + ' mm²', 't'); tx(70, 268, '= ' + sci(B.area * 1e-6, B.sd) + ' m²', 't');
+      if (!def) { tx(70, 250, 'π × ' + num(r) + '² = ' + num(B.area, 0) + ' mm²', 't'); tx(70, 268, '= ' + sci(B.area * 1e-6, B.sd) + ' m²', 't'); }
     });
     const dots = () => { for (let gx = -24; gx <= 24; gx += 12) for (let gy = -24; gy <= 24; gy += 12) if (Math.hypot(gx, gy) <= 28 && !(gy === 0 && gx > 0)) circ(70 + gx, 196 + gy, 2, 'dot'); };
     if (q === 'st') {
@@ -805,7 +815,7 @@
     }
     if (q === 'dl') { dots(); tx(110, 224, N.st + ' MPa', 'nv', 'start'); }
     if (q === 'sst') part(arr(3.6), 0, () => { dots(); tx(110, 224, num(B.st, 1) + ' MPa', 'nv', 'start'); });
-    if (strain) { dots(); tx(110, 224, num(B.st, 1) + ' MPa', 'nv', 'start'); }
+    if (strain) part(aF, 0, () => { dots(); tx(110, 224, num(B.st, 1) + ' MPa', 'nv', 'start'); });
     if (strain) part(aS, 0, () => { tx(231, 186, 'E taken as', 'mu'); tx(231, 208, num(B.E / 1e9) + ' GPa', 'big'); tx(231, 228, '= ' + num(B.E / 1e9) + ' × 10⁹ Pa', 't'); });
     else part(aS, 0, () => {
       box(186, 160, 90, 90, 'sqm');
@@ -814,15 +824,18 @@
       tx(231, 272, '1 mm² = 10⁻⁶ m²', 'nv'); tx(231, 290, 'not to scale', 'mu');
     });
     const m2 = sci(B.area * 1e-6, B.sd);
-    if (q === 'sst') REC.rows = [{ s: 'Stress = force ÷ area', a: arr(2.6) },
-      { s: `Area: π × ${num(r)}² = ${num(B.area, 0)} mm², or ${m2} m²`, a: arr(3.1) },
-      { s: `Stress = ${grp(B.kN * 1000)} N ÷ (${m2} m²) = ${num(B.st, 1)} × 10⁶ Pa, or ${num(B.st, 1)} MPa`, a: arr(3.6) }];
-    if (strain) REC.rows = [{ s: `Strain = stress ÷ E = ${num(B.st, 1)} × 10⁶ ÷ (${num(B.E / 1e9)} × 10⁹)`, a: arr(2.0) },
-      { s: `= ${sci(B.strain, 2)}, with no unit`, a: arr(2.6) },
-      { s: `Stretch = strain × length = ${sci(B.strain, 2)} × ${num(B.len)} mm`, a: arr(3.2) },
-      { s: `= ${num(B.dl, 3)} mm`, a: arr(3.8) }];
-    REC.said = 'A round ' + B.mat + ' bar, ' + num(B.dia) + ' mm across and ' + num(B.len / 1000) + ' m long, fixed to a wall and pulled by ' + num(B.kN) + ' kN. Its stretch is drawn far bigger than real. Its end face, π × ' + num(r) + '² = ' + num(B.area, 0) + ' mm², ' +
-      (strain ? 'carries ' + num(B.st, 1) + ' MPa, with E taken as ' + num(B.E / 1e9) + ' GPa. It stretches ' + num(B.dl, 3) + ' mm.' : 'sits beside a square metre drawn as 1000 mm by 1000 mm, so 1 mm² is 10⁻⁶ m².') +
+    if (q === 'sst') REC.rows = [{ s: 'Stress = force ÷ area', a: arr(1.9) }, { s: `1. Find the face: π × ${num(r)}² = ${num(B.area, 0)} mm²`, a: arr(2.2) },
+      { s: `2. Turn it into m²: ${num(B.area, 0)} × 10⁻⁶ = ${m2} m²`, a: arr(2.8) },
+      { s: `3. Divide: ${grp(B.kN * 1000)} N ÷ (${m2} m²) = ${num(B.st, 1)} × 10⁶ Pa, or ${num(B.st, 1)} MPa`, a: arr(3.4) }];
+    if (q === 'syoung') REC.rows = [{ s: 'Strain = stretch ÷ length, with no unit', a: arr(2.0) },
+      { s: 'E = stress ÷ strain', a: arr(2.6) }];
+    if (q === 'sstr') REC.rows = [{ s: 'Strain = stress ÷ E', a: arr(1.4) }, { s: `1. Find the strain: ${num(B.st, 1)} × 10⁶ ÷ (${num(B.E / 1e9)} × 10⁹) = ${sci(B.strain, 2)}`, a: arr(2.0) },
+      { s: `2. Write the length in mm: ${num(B.len / 1000)} m = ${num(B.len)} mm`, a: arr(2.6) },
+      { s: `3. Multiply: ${sci(B.strain, 2)} × ${num(B.len)} mm = ${num(B.dl, 3)} mm`, a: arr(3.2) }];
+    REC.said = 'A round ' + B.mat + ' bar, ' + num(B.dia) + ' mm across and ' + num(B.len / 1000) + ' m long, fixed to a wall and pulled by ' + num(B.kN) + ' kN. Its stretch is drawn far bigger than real. ' +
+      (q === 'syoung' ? 'Its end face carries ' + num(B.st, 1) + ' MPa, with E taken as ' + num(B.E / 1e9) + ' GPa. Strain is stretch over length, and E is stress over strain.'
+        : 'Its end face, π × ' + num(r) + '² = ' + num(B.area, 0) + ' mm², ' +
+      (strain ? 'carries ' + num(B.st, 1) + ' MPa, with E taken as ' + num(B.E / 1e9) + ' GPa. It stretches ' + num(B.dl, 3) + ' mm.' : 'sits beside a square metre drawn as 1000 mm by 1000 mm, so 1 mm² is 10⁻⁶ m².')) +
       (q === 'sst' ? ' Its stress is ' + num(B.st, 1) + ' MPa.' : '') +
       (q === 'st' ? (c.sv ? ' The stress, ' + N.st + ' MPa, is spread evenly over the face.' : ' The stress is the question.') : '') +
       (q === 'dl' ? (c.sv ? ' The bar stretches ' + N.dl + ' mm.' : ' The stretch is the question.') : '');
@@ -857,15 +870,16 @@
       });
       part(a1, 0, () => tx(172, 380, 'factor of safety ' + (sfos ? num(J.fos, 1) : N.fos), 'nv'));
     };
-    const Wd = WORD[J.n].charAt(0).toUpperCase() + WORD[J.n].slice(1);
     if (show) REC.rows = [{ s: 'Shear stress = load ÷ total face area', a: arr(3.0) },
-      { s: `One face: π × ${num(J.dia / 2)}² = ${num(J.a1, 1)} mm²`, a: arr(3.3) },
-      { s: `${Wd} faces: ${J.n} × ${num(J.a1, 1)} = ${num(J.aN, 1)} mm², or ${num(J.aN, 1)} × 10⁻⁶ m²`, a: arr(3.6) },
-      { s: `Shear stress = ${grp(J.kN * 1000)} N ÷ (${num(J.aN, 1)} × 10⁻⁶ m²) = ${num(J.tau, 1)} MPa`, a: arr(3.9) }];
+      { s: `1. Find one face: π × ${num(J.dia / 2)}² = ${num(J.a1, 1)} mm²`, a: arr(3.3) },
+      { s: `2. Add every face: ${J.n} × ${num(J.a1, 1)} = ${num(J.aN, 1)} mm², or ${num(J.aN, 1)} × 10⁻⁶ m²`, a: arr(3.6) },
+      { s: `3. Divide: ${grp(J.kN * 1000)} N ÷ (${num(J.aN, 1)} × 10⁻⁶ m²) = ${num(J.tau, 1)} MPa`, a: arr(3.9) }];
     else if (sfos) {
       bars(trav(0.4, 1.4), arr(0.4), arr(1.4));
-      REC.rows = [{ s: 'Factor of safety = failing stress ÷ working stress', a: arr(1.9) },
-        { s: `= ${num(J.ult)} ÷ ${num(J.tau, 1)} = ${num(J.fos, 1)}, with no unit`, a: arr(2.5) }];
+      REC.rows = [{ s: 'Factor of safety = failing stress ÷ working stress', a: arr(1.5) },
+        { s: `1. Take the working stress: ${num(J.tau, 1)} MPa`, a: arr(1.9) },
+        { s: `2. Take the failing stress: ${num(J.ult)} MPa`, a: arr(2.3) },
+        { s: `3. Divide: ${num(J.ult)} ÷ ${num(J.tau, 1)} = ${num(J.fos, 1)}, with no unit`, a: arr(2.7) }];
     }
     else if (!c.sv) tx(172, 330, 'factor of safety ?', 'nv');
     else bars(c.run ? trav(0.2, 1.2) : 1, c.run ? arr(0.2) : 1, c.run ? arr(1.2) : 1);
@@ -877,7 +891,7 @@
   // ---------- worked example: two totals, the resultant's size and its angle ----------
   function drawTri(d) {
     const ang = d.id === 'tang', SC = 30, O = [300, 150], P = [O[0] + SC * XT[0], O[1]], Q = [P[0], O[1] - SC * XT[1]];
-    const gx = trav(0.4, 1.0), gy = trav(1.0, 1.5), aR = arr(1.5), aW = arr(3.1);
+    const gx = trav(0.4, 1.0), gy = trav(1.0, 1.5), aR = arr(1.5), aW = arr(3.4);
     tx(12, 24, 'the totals, tip to tail', 'ttl', 'start');
     circ(O[0], O[1], 3, 'odot');
     if (gx > 0.02) arrow(O[0], O[1], O[0] + (P[0] - O[0]) * gx, O[1], 'tot');
@@ -890,12 +904,15 @@
     if (ang) part(aR, 0, () => tx(lab[0], lab[1], 'R = ' + X.tR + ' kN', 'nv', 'start'));
     else { part(aR * (1 - aW), 0, () => tx(lab[0], lab[1], 'R = ?', 'nv', 'start')); part(aW, 0, () => tx(lab[0], lab[1], 'R = ' + X.tR + ' kN', 'nv', 'start')); }
     if (ang) part(arr(2.5), 0, () => { arcAt(O, 180, 180 + XANG, 46); tx(O[0] - 50, O[1] - 7, X.tAng + '°', 'tl', 'end'); });
-    REC.rows = ang ? [{ s: 'Angle = tan⁻¹(ΣFy ÷ ΣFx), worked from their sizes', a: arr(1.9) },
-      { s: `= tan⁻¹(${X.t1} ÷ ${X.t0s}) = tan⁻¹(${num(XT[1] / -XT[0], 3)}) = ${X.tAng}°`, a: arr(2.5) },
-      { s: `ΣFx is negative and ΣFy positive, so ${X.tAng}° above the horizontal, to the left`, a: arr(3.1) }]
-      : [{ s: 'R = √(ΣFx² + ΣFy²)', a: arr(1.9) },
-        { s: `= √(${X.t0s}² + ${X.t1}²) = √(${num(XT[0] * XT[0], 2)} + ${num(XT[1] * XT[1], 2)})`, a: arr(2.5) },
-        { s: `= √${num(XR * XR, 2)} = ${X.tR} kN`, a: arr(3.1) }];
+    const r3 = num(XT[1] / -XT[0], 3), q0 = num(XT[0] * XT[0], 2), q1 = num(XT[1] * XT[1], 2), qs = num(XR * XR, 2);
+    REC.rows = ang ? [{ s: 'Angle = tan⁻¹(ΣFy ÷ ΣFx), from their sizes', a: arr(1.6) },
+      { s: `1. Divide the sizes: ${X.t1} ÷ ${X.t0s} = ${r3}`, a: arr(2.0) },
+      { s: `2. Take tan⁻¹: tan⁻¹(${r3}) = ${X.tAng}°`, a: arr(2.6) },
+      { s: `3. Read the signs: left and up, so ${X.tAng}° above the horizontal, to the left`, a: arr(3.2) }]
+      : [{ s: 'R = √(ΣFx² + ΣFy²)', a: arr(1.6) },
+        { s: `1. Square each: ${X.t0s}² = ${q0} and ${X.t1}² = ${q1}`, a: arr(2.2) },
+        { s: `2. Add them: R = √(${q0} + ${q1}) = √${qs}`, a: arr(2.8) },
+        { s: `3. Take the root: R = ${X.tR} kN`, a: arr(3.4) }];
     REC.said = 'Two totals drawn tip to tail: ΣFx = ' + X.t0 + ' kN to the left, then ΣFy = +' + X.t1 + ' kN up, at a right angle. The resultant runs from the start to the end, up and to the left. ' +
       (ang ? 'It makes ' + X.tAng + '° with the horizontal.' : 'Its size is ' + X.tR + ' kN.');
   }
@@ -926,14 +943,12 @@
     });
     part(aL * (1 - aE), 0, () => { arrow(t0[0], t0[1], t1[0], t1[1], 'nv'); tx(t0[0] - 6, t0[1] - 4, 'resultant', 'nv', 'end'); });
     if (eq) part(aE, 0, () => { arrow(t1[0], t1[1], t0[0], t0[1], 'nv'); tx(t0[0] - 6, t0[1] - 4, 'equilibrant', 'nv', 'end'); });
-    REC.rows = eq ? [{ s: `Resultant: ${X.pR} kN, at tan⁻¹(${num(PLS[1])} ÷ ${num(PLS[0])}) = ${X.pAng}° above the horizontal, to the right`, a: arr(0.6) },
-      { s: 'Equilibrant: the same size and the same line, pointing the opposite way', a: arr(1.6) },
-      { s: `So ${X.pR} kN, ${X.pAng}° below the horizontal, to the left, ${X.pArm} m from A`, a: arr(2.4) }]
-      : [{ s: `${num(PLF[0].v[1])} kN up, ${num(PLF[0].at[0])} m right of A: ${num(PLF[0].v[1])} × ${num(PLF[0].at[0])} = +${num(momOf(PLF[0]), 2)} kN m, anticlockwise`, a: arr(1.0) },
-        { s: `${num(PLF[1].v[0])} kN right, ${num(PLF[1].at[1])} m above A: ${num(PLF[1].v[0])} × ${num(PLF[1].at[1])} = ${num(-momOf(PLF[1]), 2)} kN m, clockwise, so ${num(momOf(PLF[1]), 2)}`, a: arr(1.6) },
-        { s: `Total turn: ${num(momOf(PLF[0]), 2)} − ${num(-momOf(PLF[1]), 2)} = +${X.pM} kN m`, a: arr(2.2) },
-        { s: `Resultant: √(${num(PLS[0])}² + ${num(PLS[1])}²) = ${X.pR} kN`, a: arr(2.8) },
-        { s: `Its line: ${X.pM} ÷ ${X.pR} = ${X.pArm} m from A`, a: arr(3.4) }];
+    REC.rows = eq ? [{ s: `1. Find the resultant: ${X.pR} kN, tan⁻¹(${num(PLS[1])} ÷ ${num(PLS[0])}) = ${X.pAng}° above the horizontal, to the right`, a: arr(0.6) },
+      { s: `2. Keep its size and its line, ${X.pArm} m from A`, a: arr(1.6) },
+      { s: `3. Reverse it: ${X.pR} kN, ${X.pAng}° below the horizontal, to the left`, a: arr(2.4) }]
+      : [{ s: `1. Add the turns: ${num(PLF[0].v[1])} × ${num(PLF[0].at[0])} − ${num(PLF[1].v[0])} × ${num(PLF[1].at[1])} = ${num(momOf(PLF[0]), 2)} − ${num(-momOf(PLF[1]), 2)} = +${X.pM} kN m`, a: arr(1.2) },
+        { s: `2. Find the resultant: √(${num(PLS[0])}² + ${num(PLS[1])}²) = ${X.pR} kN`, a: arr(2.0) },
+        { s: `3. Divide: ${X.pM} ÷ ${X.pR} = ${X.pArm} m from A`, a: arr(2.8) }];
     REC.said = 'A plate with A at its lower left corner. 4 kN pushes up, 0.5 m right of A. 3 kN pushes right, 0.3 m above A. ' +
       (eq ? 'The resultant\'s line runs up and to the right, ' + X.pArm + ' m from A. The equilibrant, ' + X.pR + ' kN, lies on that line, pointing down and to the left.'
         : 'The resultant, ' + X.pR + ' kN, sits on its own line, up and to the right, ' + X.pArm + ' m from A, measured square to the line.');
@@ -967,9 +982,9 @@
       tx(x + 8, y0 + Math.max(len, 12) / 2 + 8, q[2] + ' = ' + num(q[0], 2) + ' kN', 'nv', 'start');
     }));
     const terms = B2.loads.map((l) => num(l[0]) + ' × ' + num(l[1])).join(' + '), loads = B2.loads.map((l) => num(l[0])).join(' + ');
-    REC.rows = [{ s: `About A: RB × ${num(B2.span)} = ${terms} = ${num(B2M)}`, a: arr(1.6) },
-      { s: `RB = ${num(B2M)} ÷ ${num(B2.span)} = ${X.bRB} kN`, a: arr(2.3) },
-      { s: `Up equals down: RA = ${loads} − ${X.bRB} = ${X.bRA} kN`, a: arr(3.0) }];
+    REC.rows = [{ s: `1. Take moments about A: RB × ${num(B2.span)} = ${terms} = ${num(B2M)}`, a: arr(1.6) },
+      { s: `2. Divide by ${num(B2.span)}: RB = ${num(B2M)} ÷ ${num(B2.span)} = ${X.bRB} kN`, a: arr(2.3) },
+      { s: `3. Up equals down: RA = ${loads} − ${X.bRB} = ${X.bRA} kN`, a: arr(3.0) }];
     REC.said = 'A beam on supports A and B, ' + num(B2.span) + ' m apart, running on to ' + num(run) + ' m. ' + num(B2.loads[0][0]) + ' kN acts ' + num(B2.loads[0][1]) + ' m from A, and ' + num(B2.loads[1][0]) + ' kN hangs on the end, past B. Arrows show RB = ' + X.bRB + ' kN and RA = ' + X.bRA + ' kN pushing up.';
   }
 
@@ -1027,7 +1042,31 @@
       (sv ? `The slip in line ${SBLINE + 1} is marked, with the tank's ${num(SBOK.W1)} kN drawn at its middle and the line put right.` : 'One line holds a slip.');
   }
 
-  const PIC = { slip: drawSlip, split: drawSplit, x2: drawX2, sums: drawSums, tri: drawTri, mom: drawMom, plate: drawPlate, line: drawLine, beam: drawBeam, beam2: drawBeam2, bar: drawBar, joint: drawJoint, hold: drawHold };
+  // ---------- worked example: a spread load swapped for one load at its middle ----------
+  function drawUdl() {
+    box(XB(0) - 6, BY - 6, PPM * 5 + 12, 12, 'beam', 2);
+    [[0, 'A', -14, 'end'], [SPAN, 'B', 14, 'start']].forEach((q) => {
+      const x = XB(q[0]);
+      pth('M' + x + ' ' + (BY + 6) + 'L' + (x - 12) + ' ' + (BY + 24) + 'H' + (x + 12) + 'Z', 'sup');
+      tx(x + q[2], BY + 22, q[1], 'tb', q[3]);
+    });
+    ln(XB(0), 226, XB(5), 226, 'tick');
+    for (let m = 0; m <= 5; m++) { ln(XB(m), 222, XB(m), 230, 'tick'); tx(XB(m), 244, m === 5 ? '5 m' : String(m), 'mu'); }
+    part(arr(0.5), 0, () => {
+      box(XB(0), 80, PPM * UDL.len, 6, 'band');
+      for (let j = 0; j < UDL.len * 4; j++) { const x = XB((j + 0.5) / 4); arrow(x, 86, x, BY - 7, 'sm'); }
+      tx(XB(UDL.len) + 8, 88, num(UDL.w) + ' kN/m', 'tb', 'start');
+    });
+    part(arr(1.2), 0, () => dimH(XB(0), XB(UDL.len), 162, num(UDL.len) + ' m'));
+    part(arr(1.8), 0, () => dimH(XB(0), XB(UMID), 192, num(UMID) + ' m, its middle'));
+    part(arr(2.4), 0, () => { arrow(XB(UMID), 26, XB(UMID), 76, 'dsh'); tx(XB(UMID) + 8, 42, num(UW) + ' kN, one load', 'nv', 'start'); });
+    REC.rows = [{ s: `1. Total it: ${num(UDL.w)} kN/m × ${num(UDL.len)} m = ${num(UW)} kN`, a: arr(1.4) },
+      { s: `2. Find its middle: ${num(UDL.len)} m ÷ 2 = ${num(UMID)} m from A`, a: arr(2.0) },
+      { s: `3. Swap it for one load: ${num(UW)} kN, ${num(UMID)} m from A`, a: arr(2.6) }];
+    REC.said = 'A beam on supports A and B, ' + SPAN + ' m apart, running on to 5 m. A spread load of ' + num(UDL.w) + ' kN/m covers the first ' + num(UDL.len) + ' m. A dashed arrow swaps it for one ' + num(UW) + ' kN load at its middle, ' + num(UMID) + ' m from A.';
+  }
+
+  const PIC = { udl: drawUdl, slip: drawSlip, split: drawSplit, x2: drawX2, sums: drawSums, tri: drawTri, mom: drawMom, plate: drawPlate, line: drawLine, beam: drawBeam, beam2: drawBeam2, bar: drawBar, joint: drawJoint, hold: drawHold };
   const strip = (s) => String(s).replace(/[`*]/g, '');
   function scene(i, st) {
     const d = STEPS[i], sv = solved(st);

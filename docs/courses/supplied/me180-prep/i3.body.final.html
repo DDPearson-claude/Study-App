@@ -183,103 +183,131 @@
   const SLIP_FIX = 'Median = ' + num(PEDGE) + ' + ' + PINTO + ' ÷ ' + PUMP[PK] + ' = ' + num(PMED, 1) + ' kg';
   const LINES = SLIP_LINES.map((l, k) => 'Line ' + (k + 1));
 
+  // ---------- the words' numbers, all worked from the counts above ----------
+  const listOf = (a) => a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const RA = running(SETS.A), K86 = MASS.indexOf(86), K88 = MASS.indexOf(88);
+  // Working inside a bar: the bar a running total falls in, what is counted by its lower edge, and how far in.
+  function rd(key, lv) {
+    const c = SETS[key], R = running(c), k = R.findIndex((t) => t >= lv), before = k ? R[k - 1] : 0;
+    return { k, m: MASS[k], edge: MASS[k] - 0.5, before, into: lv - before, cnt: c[k], v: d1(readAt(c, lv)) };
+  }
+  const MA = rd('A', 20), Q1A = rd('A', 10), Q3A = rd('A', 30), MB = rd('B', 20), Q1B = rd('B', 10);
+  const f1 = (v) => num(v, 1), f2 = (v) => num(v, 2);
+  const AQ1 = d1(ST.A.q1), AMD = d1(ST.A.med), AQ3 = d1(ST.A.q3), BQ1 = d1(ST.B.q1), BQ3 = d1(ST.B.q3);
+  const CQ1 = d1(ST.C.q1), CMD = d1(ST.C.med), CQ3 = d1(ST.C.q3), CL = d1(CMD - CQ1), CR = d1(CQ3 - CMD);
+  const CSD = +ST.C.sd.toFixed(2), CMN = d1(ST.C.mean), CDF = d1(CMN - ST.C.mode), CPC = +(CDF / CSD).toFixed(2);
+  const SHARE_N = RA[K86], SHARE_F = SHARE_N / ST.A.n, SHARE_P = Math.round(SHARE_F * 100);
+  const inBar = (r, lv) => [r.before + ' by ' + num(r.edge) + ' kg', lv + ' − ' + r.before + ' = ' + r.into + ', the ' + ord(r.into) + ' of ' + r.cnt, num(r.edge) + ' + ' + r.into + ' ÷ ' + r.cnt + ' = ' + f1(r.v) + ' kg'];
+
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   const STEPS = [
+    { show: true, pic: 'count', name: 'A frequency table', dur: 3.0,
+      text: `How do you see the shape of a batch? Count it first. Two suppliers each send ${ST.A.n} castings, weighed to the nearest kilogram. A *frequency table* counts how many came out at each mass. Set A has ${SETS.A[K86]} castings at ${MASS[K86]} kg. A *histogram* then draws each count as a bar. The taller the bar, the more castings at that mass.` },
     { show: true, pic: 'table', name: 'Bars that touch', dur: 3.0,
-      text: 'Two suppliers each send 40 castings, weighed to the nearest kilogram. A *frequency table* counts how many came out at each mass. Set A\'s castings run from 84 to 91 kg. A *histogram* draws each count as a bar. Its bars touch, because mass does not jump in whole kilograms. A casting logged as 86 kg weighed somewhere from 85.5 to 86.5 kg. So the 86 kg bar fills that whole width.' },
+      text: `Why do a histogram's bars touch? Mass does not jump in whole kilograms. A casting logged as ${MASS[K86]} kg weighed anything from ${num(MASS[K86] - 0.5)} to ${num(MASS[K86] + 0.5)} kg. It is like a meter that shows whole volts. A reading of ${MASS[K86]} V could be anything from ${num(MASS[K86] - 0.5)} to ${num(MASS[K86] + 0.5)} V. So the ${MASS[K86]} kg bar fills that whole width. The next bar starts where it stops, so there are no gaps.` },
     { kind: 'pick', pic: 'three', name: 'Which is a histogram?', rdur: 0.5,
       task: 'Here are three drawings of Set A\'s counts. Which one is a correct histogram?',
       opts: ['Drawing A', 'Drawing B', 'Drawing C'], want: 'Drawing B',
-      hint: 'Look at where each bar starts and stops.',
-      hints: { 'Drawing A': 'Those gaps say no casting weighed 86.5 kg. Mass runs on without gaps, so the bars touch.',
-        'Drawing C': 'Those bars start at the whole kilograms. The 86 kg bar should run from 85.5 to 86.5 kg.' },
-      why: 'Each bar covers every mass that rounds to its kilogram. So the 86 kg bar runs from 85.5 to 86.5 kg, and the 87 kg bar starts where it stops. Drawing B has touching bars centred on each mass.' },
+      hint: 'First, find where the 86 kg bar should start and stop.',
+      hints: { 'Drawing A': 'Those gaps say no casting weighed 86.5 kg. Mass runs on without gaps, so the bars must touch.',
+        'Drawing C': 'Those bars start at the whole kilograms. The 86 kg bar should run from 85.5 to 86.5 kg, centred on 86.' },
+      why: 'First, find where the 86 kg bar should run: from 85.5 to 86.5 kg, centred on its mass. Next, check the join: the 87 kg bar should start at 86.5 kg, with no gap. Last, pick the drawing that does both. That is Drawing B.' },
     { show: true, pic: 'mode', name: 'The mode', dur: 3.0,
-      text: 'The *mode* is the value that turned up most often. On a histogram, it is the tallest bar. For Set A, the 86 kg bar is the tallest. It holds 12 castings, more than any other mass. So Set A\'s mode is 86 kg.' },
+      text: `Which mass turned up most often? That is the *mode*. On a histogram, it is just the tallest bar. Set A's tallest bar is at ${ST.A.mode} kg, with ${Math.max.apply(null, SETS.A)} castings. No other mass has as many. So Set A's mode is ${ST.A.mode} kg.` },
     { show: true, pic: 'mean', name: 'The mean', dur: 3.8,
-      text: 'The *mean* shares the total mass out equally between the castings. Step 1: multiply each mass by its count. Twelve castings at 86 kg give 12 × 86 = 1,032. Step 2: add all eight products. Set A\'s add to 3,486 kg. Step 3: divide by the number of castings. So Set A\'s mean is 3,486 ÷ 40 = 87.15 kg.' },
+      text: `What would each casting weigh if the total mass were shared out equally? That is the *mean*. The rule: mean = total mass ÷ number of castings. The table gives counts, not a total, so build the total first. First, multiply each mass by its count: ${SETS.A[K86]} × ${MASS[K86]} = ${th(prods(SETS.A)[K86])}. Do the same for every row. Next, add the eight products: ${prods(SETS.A).map(th).join(' + ')} = ${th(ST.A.sum)} kg. Last, divide by ${ST.A.n}: ${th(ST.A.sum)} ÷ ${ST.A.n} = ${f2(ST.A.mean)} kg.` },
     { kind: 'typed', pic: 'meanB', name: 'Set B\'s mean', rdur: 2.1,
       ans: 'mean', alabel: 'Mean', unit: 'kg', answer: ANS_MEAN, decimals: 2, want: '87.85 kg', mark: '87.85',
       slips: [{ value: sum(MASS) / MASS.length, hint: 'That averages the eight masses as if each turned up once. Weight each mass by its count.' },
         { value: ST.B.sum, hint: 'That is the total mass. Share it between the 40 castings.' }],
       task: 'Set B\'s counts from 84 to 91 kg are 1, 3, 4, 6, 10, 12, 3 and 1. What is its mean, to two decimal places?',
-      hint: 'Multiply each mass by its count, add the products, then divide by 40.',
-      why: 'The products are 84, 255, 344, 522, 880, 1,068, 270 and 91. They add to 3,514 kg. Shared between 40 castings, that is 3,514 ÷ 40 = 87.85 kg.' },
-    { show: true, pic: 'cfBuild', name: 'Running totals', dur: 3.6,
-      text: 'A *running total* adds up the counts as the mass rises. Set A starts with 1 casting at 84 kg. Add the 3 at 85 kg to make 4. Add the 12 at 86 kg to make 16. Carry on to 26, 32, 36, 39 and 40. Each total counts every casting up to its bar\'s top edge. So 16 is plotted at 86.5 kg, not at 86 kg. Start from 0 at 83.5 kg and join the points. That line is the *cumulative frequency curve*.' },
-    { show: true, pic: 'cf', name: 'Reading the median', dur: 3.2,
-      text: 'The *median* is the middle casting. Half of 40 is 20, so look for the 20th. Read across from 20 to the curve, then down. By 86.5 kg, 16 castings are counted. The 87 kg bar holds the next 10. So the 20th is the 4th of those 10. The curve spreads them evenly across the bar. So go 4 ÷ 10 = 0.4 of the way across. Set A\'s median is 86.5 + 0.4 = 86.9 kg.' },
+      hint: 'Work it as for Set A. First, multiply each mass by its count.',
+      why: `First, multiply each mass by its count: ${listOf(prods(SETS.B).map(th))}. Next, add the products: ${th(ST.B.sum)} kg. Last, divide by ${ST.B.n}: ${th(ST.B.sum)} ÷ ${ST.B.n} = ${f2(ST.B.mean)} kg.` },
+    { show: true, pic: 'run', name: 'Running totals', dur: 3.2,
+      text: `How many castings weigh ${MASS[K86]} kg or less? Add up the counts as you go. That is a *running total*. First, start with the ${RA[0]} casting at ${MASS[0]} kg. Next, add the ${SETS.A[1]} at ${MASS[1]} kg: ${RA[0]} + ${SETS.A[1]} = ${RA[1]}. Last, keep adding each count in turn: ${listOf(RA.slice(2))}. So ${RA[K86]} castings weigh ${MASS[K86]} kg or less. The last total is the whole batch.` },
+    { show: true, pic: 'cfBuild', name: 'The cumulative frequency curve', dur: 3.6,
+      text: `How do you see all the running totals at once? Draw them as a graph. First, start from 0 at ${num(LO)} kg, since no casting is lighter. Next, plot each total at its bar's top edge, where its count ends. So ${RA[K86]} goes at ${num(MASS[K86] + 0.5)} kg, not at ${MASS[K86]} kg. Last, join the points with straight lines. That line is the *cumulative frequency curve*. Cumulative just means added up.` },
+    { show: true, pic: 'cfRead', name: 'Reading the median', dur: 3.0,
+      text: `Which casting sits in the middle of the batch? That one is the *median*. Half of ${ST.A.n} is ${ST.A.n / 2}, so you want the ${ord(ST.A.n / 2)}. The curve finds it for you. First, go up the side to ${ST.A.n / 2}. Next, read across to the curve. Last, read straight down to the mass. Set A's median is ${f1(MA.v)} kg.` },
+    { show: true, pic: 'cf', name: 'The median worked out', dur: 3.0,
+      text: `How do you get ${f1(MA.v)} kg exactly, without a ruler? Work inside the bar. The curve runs straight across each bar, so its castings are spread evenly. It is like reading a needle between two scale marks. First, count to the bar's lower edge: ${inBar(MA, 20)[0]}. Next, find the ${ord(20)}'s place in the bar: ${inBar(MA, 20)[1]}. Last, go that far across: ${inBar(MA, 20)[2]}.` },
     { kind: 'typed', pic: 'cfB', name: 'Set B\'s median', rdur: 1.8,
       ans: 'med', alabel: 'Median', unit: 'kg', answer: ANS_MED, decimals: 1, want: '88.1 kg', mark: '88.1',
       slips: [{ value: (LO + HI) / 2, hint: 'That is the middle of the scale. Read across from 20 to the curve instead.' },
         { value: 88, hint: 'The 20th casting is in the 88 kg bar. Now find how far across it sits.' },
         { value: ST.B.mode, hint: 'That is the mode, the tallest bar. The median is the 20th casting.' }],
       task: 'Set B\'s running totals are 1, 4, 8, 14, 24, 36, 39 and 40. What is its median, to one decimal place?',
-      hint: 'By 87.5 kg, 14 castings are counted. How far into the next bar is the 20th?',
-      why: 'Half of 40 is 20. By 87.5 kg, 14 castings are counted. The 88 kg bar holds the next 10, so the 20th is the 6th of them. That puts the median at 87.5 + 6 ÷ 10 = 88.1 kg.' },
+      hint: `First, count to the ${MB.m} kg bar's lower edge. By ${num(MB.edge)} kg, ${MB.before} castings are counted.`,
+      why: `First, count to the bar's lower edge: ${inBar(MB, 20)[0]}. Next, find the ${ord(20)}'s place in the ${MB.m} kg bar: ${inBar(MB, 20)[1]}. Last, go that far across: ${inBar(MB, 20)[2]}.` },
     { show: true, pic: 'quart', name: 'Quartiles', dur: 3.0,
-      text: 'The *quartiles* cut the castings into quarters. Q1, the *lower quartile*, is read across from 10. Q3, the *upper quartile*, is read across from 30. For Set A, 4 are counted by 85.5 kg, so the 10th is the 6th of the 12 in the 86 kg bar. So Q1 is 85.5 + 6 ÷ 12 = 86.0 kg. Q3 is 87.5 + 4 ÷ 6 = 88.2 kg.' },
+      text: `Where does the lightest quarter of the batch end? That point is the *lower quartile*, Q1, said "Q one". A quarter of ${ST.A.n} is ${ST.A.n / 4}, so read across from ${ST.A.n / 4}, then down. The *upper quartile*, Q3, is three quarters of the way up. So read across from ${ST.A.n * 3 / 4}, then down. Set A's Q1 is ${f1(AQ1)} kg and its Q3 is ${f1(AQ3)} kg.` },
+    { show: true, pic: 'quartW', name: 'Quartiles worked out', dur: 3.0,
+      text: `How do you get a quartile exactly? Just as you got the median. Only the casting you look for changes. For Q1 it is the ${ord(10)}. First, count to the bar's lower edge: ${inBar(Q1A, 10)[0]}. Next, find the ${ord(10)}'s place in the bar: ${inBar(Q1A, 10)[1]}. Last, go that far across: ${inBar(Q1A, 10)[2]}.` },
     { kind: 'typed', pic: 'quartB', name: 'Set B\'s quartiles', rdur: 2.4,
       ans: 'q1b', alabel: 'Lower quartile', unit: 'kg', answer: ANS_Q1B, decimals: 1, accept: [ST.B.q1], want: '86.8 kg', mark: '86.8',
       slips: [{ value: d1(ST.A.q1), hint: 'That is Set A\'s lower quartile. Read across from 10 on Set B\'s curve.' },
         { value: 87, hint: 'The 10th casting is in the 87 kg bar. Now find how far across it sits.' },
         { value: d1(ST.B.q3), hint: 'That is Q3, across from 30. Q1 is across from 10.' }],
       task: 'Read Set B\'s curve across from 10. What is its lower quartile, Q1, to one decimal place?',
-      hint: 'By 86.5 kg, 8 are counted. The 87 kg bar holds the next 6.',
-      why: 'Q1 is the 10th casting. By 86.5 kg, 8 are counted, so it is the 2nd of the 6 in the 87 kg bar. That gives 86.5 + 2 ÷ 6 = 86.8 kg. Q3, across from 30, is 89.0 kg. So Set B\'s interquartile range is 89.0 − 86.8 = 2.2 kg, the same as Set A\'s.' },
+      hint: `Q1 is the ${ord(10)} casting. First, count to the ${Q1B.m} kg bar's lower edge: by ${num(Q1B.edge)} kg, ${Q1B.before} are counted.`,
+      why: `First, count to the bar's lower edge: ${inBar(Q1B, 10)[0]}. Next, find the ${ord(10)}'s place in the ${Q1B.m} kg bar: ${inBar(Q1B, 10)[1]}. Last, go that far across: ${inBar(Q1B, 10)[2]}.` },
+    { show: true, pic: 'iqr', name: 'Interquartile range', dur: 3.0,
+      text: `How spread out is the batch? One odd casting can stretch the full range. So measure the middle half instead. The *interquartile range* is just Q3 minus Q1. Half the castings lie inside it. For Set A, that is ${f1(AQ3)} − ${f1(AQ1)} = ${f1(IQR('A'))} kg. Set B's comes out the same: ${f1(BQ3)} − ${f1(BQ1)} = ${f1(IQR('B'))} kg.` },
+    { show: true, pic: 'boxA', name: 'A box plot', dur: 3.2,
+      text: `Can you see all that at a glance? A *box plot* puts five numbers on one line. The box runs from Q1 to Q3, so it holds the middle half. A line inside it marks the median. The *whiskers* run out to the lightest and heaviest castings. For Set A, the five are ${listOf([ST.A.lo, f1(AQ1), f1(AMD), f1(AQ3), ST.A.hi])} kg.` },
     { show: true, pic: 'two', name: 'Two suppliers', dur: 3.5,
-      text: 'Here are both sets on one mass scale, Set A above Set B. Each histogram has its mode, median and mean marked. Switch to Curves to read each set\'s quartiles and median off its cumulative frequency curve. Switch to Box plots and those three readings drop into a *box plot*. The box holds the middle half of the castings, with a line at the median. The whiskers run out to the lightest and heaviest castings, 84 and 91 kg.',
-      read: 'Both sets on one mass scale, Set A above Set B. Each set\'s quartiles and median are read off its cumulative frequency curve. Those three readings drop into a box plot under each curve. The box holds the middle half of the castings, with a line at the median. The whiskers run out to the lightest and heaviest castings, 84 and 91 kg. Set A\'s box runs from 86.0 to 88.2 kg. Set B\'s runs from 86.8 to 89.0 kg.',
+      text: `Now put the two suppliers side by side, Set A above Set B. Switch between Histograms, Curves and Box plots. Each view shows the same two batches another way. On the box plots, Set B's box sits further right, so its castings run heavier. Both boxes are ${f1(IQR('A'))} kg long, so their middle halves are just as spread.`,
+      read: `Both sets on one mass scale, Set A above Set B, as box plots. Set A's box runs from ${f1(AQ1)} to ${f1(AQ3)} kg. Set B's runs from ${f1(BQ1)} to ${f1(BQ3)} kg. So Set B's box sits further right, and its castings run heavier. Both boxes are ${f1(IQR('A'))} kg long, so their middle halves are just as spread.`,
       still: { view: 'box' } },
     { show: true, pic: 'whisk', name: 'Lengths on a box plot', dur: 3.0,
-      text: 'The median line splits a box into two sides. The left side runs from Q1 to the median, so its length is median minus Q1. The right side is Q3 minus median. Find both and keep the bigger. Take Set C, an example batch. Its Q1 is 85.5 kg, its median 86.3 kg and its Q3 87.5 kg. The left side is 86.3 − 85.5 = 0.8 kg. The right side is 87.5 − 86.3 = 1.2 kg. So the right side is the longer, at 1.2 kg.' },
+      text: `How long is each side of a box? The median line splits the box in two. Just subtract each side's ends, as for any length on a scale. Take Set C, an example batch. Its Q1 is ${f1(CQ1)} kg, its median ${f1(CMD)} kg and its Q3 ${f1(CQ3)} kg. First, the left side: ${f1(CMD)} − ${f1(CQ1)} = ${f1(CL)} kg. Next, the right side: ${f1(CQ3)} − ${f1(CMD)} = ${f1(CR)} kg. Last, compare them. The ${CL > CR ? 'left' : 'right'} side is longer, at ${f1(Math.max(CL, CR))} kg.` },
     { kind: 'typed', pic: 'gap', name: 'Inside the box', rdur: 1.0,
       ans: 'gap', alabel: 'Distance', unit: 'kg', answer: ANS_GAP, decimals: 1, want: '1.3 kg', mark: '1.3 kg',
       slips: [{ value: d1(d1(ST.A.med) - d1(ST.A.q1)), hint: 'That is the shorter, light side, from Q1 to the median. Measure the other side.' },
         { value: IQR('A'), hint: 'That is the whole box. Measure from the median line to one end only.' },
         { value: d1(ANS_GAP - d1(d1(ST.A.med) - d1(ST.A.q1))), hint: 'That is how much longer one side is. Give the longer side\'s own length.' }],
       task: 'Read Set A\'s box plot. Its median line splits the box into two sides. How long is the longer side, to one decimal place?',
-      hint: 'Find each side: median minus Q1, and Q3 minus median. Keep the bigger.',
-      why: 'The box runs from Q1, 86.0 kg, to Q3, 88.2 kg, with its median line at 86.9 kg. The light side is 86.9 − 86.0 = 0.9 kg. The heavy side is 88.2 − 86.9 = 1.3 kg. So the box is longer on the heavy side, by 0.4 kg.' },
+      hint: 'Work out each side first: median minus Q1, then Q3 minus median.',
+      why: `First, the light side: ${f1(AMD)} − ${f1(AQ1)} = ${f1(d1(AMD - AQ1))} kg. Next, the heavy side: ${f1(AQ3)} − ${f1(AMD)} = ${f1(ANS_GAP)} kg. Last, compare them. The heavy side is longer, at ${f1(ANS_GAP)} kg.` },
     { show: true, pic: 'skew', name: 'Which way it leans', dur: 3.0,
-      text: 'Line up Set A\'s mode, median and mean. They read 86, 86.9 and 87.15 kg, from left to right. A few heavy castings make a thin tail on the right. They pull the mean towards them, past the median. Skew takes its name from the side of the thin tail. So Set A is *skewed* to the right.' },
+      text: `Which way does a batch lean? Look for the thin tail. Set A has a few heavy castings strung out on the right. They make a thin tail on that side. Skew is named after the thin tail, so Set A is *skewed* to the right. The tail also drags the mean towards it. So the three run mode, median, mean: ${ST.A.mode}, ${f1(AMD)} and ${f2(ST.A.mean)} kg. A tail on the right puts the mean above the mode.` },
     { kind: 'pick', pic: 'skewB', name: 'Set B\'s lean', rdur: 1.2,
       task: 'Which way is Set B skewed?',
       opts: ['To the right, a thin tail of heavy castings', 'To the left, a thin tail of light castings', 'Neither, both sides match'],
       want: 'To the left, a thin tail of light castings',
-      hint: 'Find where the thin tail is.',
+      hint: 'First, find the side where the bars tail off thinly. Then name the skew after it.',
       hints: { 'To the right, a thin tail of heavy castings': 'That is Set A. Set B\'s mean sits left of its mode, so its tail is on the light side.',
-        'Neither, both sides match': 'Then its mean, median and mode would sit together. Set B\'s mean is 1.15 kg below its mode.' },
-      why: 'Set B\'s mean, 87.85 kg, sits below its median, 88.1 kg, and its mode, 89 kg. A few light castings make a thin tail on the left and pull the mean down. So Set B is skewed to the left.' },
+        'Neither, both sides match': `Then its mean, median and mode would sit together. Set B's mean is ${f2(ST.B.mode - ST.B.mean)} kg below its mode.` },
+      why: `First, find the thin tail. Set B's bars tail off slowly on the light side. Next, check the three: mean ${f2(ST.B.mean)}, median ${f1(d1(ST.B.med))} and mode ${ST.B.mode} kg. The tail has dragged the mean down. Last, name it after the tail. Set B is skewed to the left.` },
     { show: true, pic: 'pearC', name: 'Putting a number on skew', dur: 3.2,
-      text: '*Pearson\'s coefficient* puts a number on skew. Take the mean, subtract the mode, then divide by the *standard deviation*. The standard deviation measures how far readings typically sit from the mean. Take Set C again. Its mean is 86.6 kg, its mode 86 kg and its standard deviation 1.56 kg. Mean minus mode is 86.6 − 86 = 0.6 kg. Then 0.6 ÷ 1.56 = 0.38. A plus sign means the tail is on the right. A minus sign means it is on the left.' },
+      text: `How strongly does a batch lean? *Pearson's coefficient* gives it a number. The rule: (mean − mode) ÷ standard deviation. You are given the standard deviation. It is just how far castings typically sit from the mean. Take Set C, an example batch. First, mean minus mode: ${f1(CMN)} − ${ST.C.mode} = ${f1(CDF)} kg. Next, divide by the standard deviation: ${f1(CDF)} ÷ ${f2(CSD)} = ${f2(CPC)}. Last, read the sign. Plus means the mean sits above the mode, so the tail is on the right.` },
     { kind: 'typed', pic: 'pear', name: 'Pearson coefficient', rdur: 1.1,
       ans: 'pear', alabel: 'Coefficient', unit: '', answer: ANS_PEAR, decimals: 2, accept: [(ST.B.mean - ST.B.mode) / ST.B.sd], want: '−0.74', mark: '−0.74',
       slips: [{ value: -ANS_PEAR, hint: 'The sign flipped. Take the mode from the mean, and 87.85 − 89 is negative.' },
         { value: +(ST.B.mean - ST.B.mode).toFixed(2), hint: 'That is mean − mode in kilograms. Divide it by the standard deviation.' }],
       task: 'Each set\'s standard deviation is 1.56 kg. It measures how far castings typically sit from the mean. What is Set B\'s Pearson coefficient, (mean − mode) ÷ standard deviation, to two decimal places?',
-      hint: 'Set B\'s mean is 87.85 kg and its mode is 89 kg.',
-      why: 'The standard deviation is the square root of the average squared distance of a casting from the mean. Here (mean − mode) ÷ standard deviation is (87.85 − 89) ÷ 1.56 = −1.15 ÷ 1.56 = −0.74. The minus sign says skewed left. Set A gives +0.74, skewed right by the same amount.' },
+      hint: `First, take mean minus mode. Set B's mean is ${f2(ST.B.mean)} kg and its mode is ${ST.B.mode} kg.`,
+      why: `First, mean minus mode: ${f2(ST.B.mean)} − ${ST.B.mode} = ${f2(ST.B.mean - ST.B.mode)} kg. Next, divide by the standard deviation: ${f2(ST.B.mean - ST.B.mode)} ÷ ${f2(SD)} = ${f2(ANS_PEAR)}. Last, read the sign. Minus means the tail is on the left, so Set B is skewed left.` },
     { show: true, pic: 'shareA', name: 'A share of the batch', dur: 3.0,
-      text: 'A running total also gives the share of a batch at or below a mass. Divide the running total by the total count. Then multiply by 100 for a percentage. Take Set A at 86 kg or less. Its running total at 86 kg is 1 + 3 + 12 = 16. So 16 ÷ 40 = 0.4. That is 40% of the batch.' },
+      text: `What share of a batch weighs a given mass or less? The running total tells you. The rule: running total ÷ whole batch, then × 100 for a percentage. Take Set A at ${MASS[K86]} kg or less. First, read the running total at ${MASS[K86]} kg: ${SETS.A.slice(0, K86 + 1).join(' + ')} = ${SHARE_N}. Next, divide by the batch: ${SHARE_N} ÷ ${ST.A.n} = ${num(SHARE_F)}. Last, multiply by 100: ${SHARE_P}%.` },
     { kind: 'typed', pic: 'share', name: '88 kg or less', rdur: 1.6,
       ans: 'pct', alabel: 'Share', unit: '%', answer: ANS_PCT, decimals: 0, want: '80%', mark: '80%',
       slips: [{ value: Math.round(running(SETS.A)[MASS.indexOf(87)] / 40 * 100), hint: 'That stops at 87 kg. Include the 6 castings at 88 kg.' },
         { value: Math.round(running(SETS.B)[MASS.indexOf(88)] / 40 * 100), hint: 'That is Set B\'s share. Use Set A\'s counts.' }],
       task: 'What percentage of Set A\'s castings are logged at 88 kg or less?',
-      hint: 'Add Set A\'s counts up to 88 kg, then divide by 40.',
-      why: 'Set A\'s running total at 88 kg is 1 + 3 + 12 + 10 + 6 = 32. On the curve, that is the point at 88.5 kg, the top edge of the 88 kg bar. So 32 ÷ 40 = 0.8, which is 80%.' },
+      hint: 'First, read Set A\'s running total at 88 kg.',
+      why: `First, read the running total at ${MASS[K88]} kg: ${SETS.A.slice(0, K88 + 1).join(' + ')} = ${UPTO88}. Next, divide by the batch: ${UPTO88} ÷ ${ST.A.n} = ${num(UPTO88 / ST.A.n)}. Last, multiply by 100: ${ANS_PCT}%.` },
     { kind: 'pick', pic: 'slip', name: 'Spot the slip', rdur: 1.2,
       task: 'A test rig weighs ' + PN + ' pump casings, each to the nearest kilogram. Here is the working for their median. Which line holds the slip?',
       read: 'Which line holds the slip?',
       opts: LINES, want: LINES[SLIP_AT],
-      hint: 'Check each line against the steps for reading a median.',
+      hint: 'Check each line against the steps for a median, one at a time.',
       hints: { 'Line 1': 'Line 1 is right. The median is the middle casting, and half of ' + PN + ' is ' + PPOS + '.',
         'Line 2': 'Line 2 is right. The ' + PBEFORE + ' castings logged at ' + MASS[PK - 1] + ' kg or less are all counted by ' + num(PEDGE) + ' kg, the top edge of that bar.',
         'Line 3': 'Line 3 is right. ' + PBEFORE + ' are counted before the ' + MASS[PK] + ' kg bar, so the ' + ord(PPOS) + ' is the ' + ord(PINTO) + ' of its ' + PUMP[PK] + '.' },
-      why: 'Line 4 takes the bar the ' + ord(PPOS) + ' casting is in as the median. That bar runs from ' + num(PEDGE) + ' to ' + num(PEDGE + 1) + ' kg. The ' + ord(PPOS) + ' is ' + PINTO + ' of its ' + PUMP[PK] + ' castings across it. So line 4 should read: median = ' + num(PEDGE) + ' + ' + PINTO + ' ÷ ' + PUMP[PK] + ' = ' + num(PMED, 1) + ' kg. The pump casings\' median is ' + num(PMED, 1) + ' kg.' },
+      why: 'Line 4 skips the last step. It takes the bar the ' + ord(PPOS) + ' casting is in, ' + MASS[PK] + ' kg, as the median. First, that bar runs from ' + num(PEDGE) + ' to ' + num(PEDGE + 1) + ' kg. Next, the ' + ord(PPOS) + ' is the ' + ord(PINTO) + ' of its ' + PUMP[PK] + ' castings. Last, go that far across: median = ' + num(PEDGE) + ' + ' + PINTO + ' ÷ ' + PUMP[PK] + ' = ' + num(PMED, 1) + ' kg.' },
   ];
-  const FINISH = 'A histogram shows the shape of a batch. The mode, median and mean mark its centre. The cumulative frequency curve gives the median and quartiles, and a box plot shows them at a glance. The interquartile range measures spread, and the thin tail shows the skew. Side by side, Set B sits 0.7 kg heavier than Set A by the mean and 1.2 kg by the median. Both have the same 2.2 kg interquartile range, but they lean opposite ways.';
+  const FINISH = `You can now read a batch three ways. A histogram shows its shape. The mode, median and mean mark its centre. The interquartile range measures its spread, and the thin tail shows its skew. Side by side, Set B runs ${num(d1(ST.B.mean - ST.A.mean), 1)} kg heavier than Set A by the mean, and ${num(d1(d1(ST.B.med) - d1(ST.A.med)), 1)} kg by the median. Both have the same ${f1(IQR('A'))} kg spread, but they lean opposite ways.`;
   const PICK = 'Tap one of the answers.';
   const VIEWS = ['hist', 'curve', 'box'], ORD = { hist: 0, curve: 1, box: 2 };
 
@@ -540,10 +568,11 @@
     part(aL, 0, () => { tx(xc, y - 9, right ? 'skewed right' : 'skewed left', 'tb'); tx(xc, y - 25, 'thin tail', 't'); });
   }
   // Under the mass scale: the bar the 20th casting falls in, and how far into it.
-  function ofBar(key, P, a, aL) {
-    const c = SETS[key], R = running(c), k = R.findIndex((t) => t >= 20), before = k ? R[k - 1] : 0, xa = hx(MASS[k] - 0.5), xb = hx(MASS[k] + 0.5);
+  function ofBar(key, P, a, aL, lv) {
+    lv = lv || 20;
+    const c = SETS[key], R = running(c), k = R.findIndex((t) => t >= lv), before = k ? R[k - 1] : 0, xa = hx(MASS[k] - 0.5), xb = hx(MASS[k] + 0.5);
     part(a, 0, () => span(xa, xb, P.PB + 30));
-    part(aL, 0, () => tx(K.clamp((xa + xb) / 2, 105, 235), P.PB + 48, 'the 20th is the ' + ord(20 - before) + ' of these ' + c[k], 't'));
+    part(aL, 0, () => tx(K.clamp((xa + xb) / 2, 105, 235), P.PB + 48, 'the ' + ord(lv) + ' is the ' + ord(lv - before) + ' of these ' + c[k], 't'));
   }
   // Under the mass scale: the interquartile range as a dimension line between the quartiles.
   function iqrDim(key, P, a, aL) {
@@ -558,7 +587,6 @@
     axes(P, 0, 1);
     cfl(key, P, o);
   }
-  const listOf = (a) => a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 
   // ---------- screens 1 and 2: the table, the histogram and three drawings ----------
   function drawTable() {
@@ -573,6 +601,17 @@
     part(A(1.8), 0, () => words(hx(86), P.PB + 48, [['85.5', 'n'], [' to ', 'w'], ['86.5', 'n'], [' kg', 'u']], 'middle'));
     REC.h = P.PB + 54;
     REC.said = 'Set A\'s frequency table above its histogram. Counts ' + listOf(SETS.A) + ' for 84 to 91 kg. The bars touch. The 86 kg bar is picked out, spanning 85.5 to 86.5 kg.';
+  }
+  // The counts arrive in the table, then each bar rises to its count.
+  function drawCount() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(false), tk = (k) => 0.4 + 0.15 * k;
+    title(P, 'Set A');
+    table(SETS.A, { ca: (k) => A(tk(k), 0.3) });
+    axes(P, 1, 0);
+    hist('A', P, { rise: (k) => trav(tk(k) + 0.4, tk(k) + 0.9) });
+    part(A(2.3), 0, () => words(hx(MASS[K86]), P.cy(SETS.A[K86]) - 8, [[SETS.A[K86], 'n'], [' at ', 'w'], [MASS[K86], 'n'], [' kg', 'u']], 'middle'));
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s frequency table, counts ' + listOf(SETS.A) + ' for 84 to 91 kg, and below it the histogram, one bar for each count. The ' + MASS[K86] + ' kg bar is the tallest, with ' + SETS.A[K86] + ' castings.';
   }
   const MX0 = 40, MKW = 32, mx = (m) => MX0 + (m - 83) * MKW;
   function drawThree() {
@@ -616,8 +655,9 @@
     axes(P, 1, 0);
     hist('A', P, {});
     marks('A', P, { mode: 0, mean: A(3.1), med: 0, withMed: false });
-    REC.rows = [{ s: 'The products add to ' + th(s.sum) + ' kg.', a: A(2.4) },
-      { s: 'Mean: `' + th(s.sum) + ' ÷ ' + s.n + ' = ' + num(s.mean, 2) + ' kg`', a: A(3.1), end: true }];
+    REC.rows = [{ s: '1. Multiply each mass by its count: `' + SETS.A[K86] + ' × ' + MASS[K86] + ' = ' + th(pr[K86]) + '`', a: A(1.0) },
+      { s: '2. Add the products: ' + pr.map((v) => '`' + th(v) + '`').join(' + ') + ' = `' + th(s.sum) + ' kg`', a: A(2.4) },
+      { s: '3. Divide by the count: `' + th(s.sum) + ' ÷ ' + s.n + ' = ' + num(s.mean, 2) + ' kg`', a: A(3.1), end: true }];
     REC.h = P.PB + 26;
     REC.said = 'Set A\'s table with a row of each mass times its count: ' + listOf(pr) + '. They add to ' + th(s.sum) + ' kg. The mean, 87.15 kg, is marked on the histogram.';
   }
@@ -635,24 +675,48 @@
   }
 
   // ---------- screens 5 to 8: running totals, the median and the quartiles ----------
+  // The running total fills in along the table while the bars counted so far shade.
+  function drawRun() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true), tk = (k) => 0.5 + 0.3 * k;
+    title(P, 'Set A');
+    table(SETS.A, { third: { lab: ['running', 'total'], vals: (k) => String(RA[k]), a: (k) => A(tk(k), 0.3), q: true } });
+    axes(P, 1, 0);
+    hist('A', P, { hl: (k) => A(tk(k), 0.3) });
+    REC.rows = [{ s: '1. Start with the first count: `' + RA[0] + '`', a: A(0.5) },
+      { s: '2. Add the next count: `' + RA[0] + ' + ' + SETS.A[1] + ' = ' + RA[1] + '`', a: A(0.9) },
+      { s: '3. Keep adding: `' + RA[1] + ' + ' + SETS.A[2] + ' = ' + RA[2] + '`, and on to ' + RA[7], a: A(1.4), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s table with a running total row, ' + listOf(RA) + ', filling in from left to right, while the histogram shades every bar counted so far.';
+  }
   function drawCfBuild() {
     const A = (t, dd) => arr(t, dd), P = bigGeo(true), tk = (k) => 0.5 + 0.3 * k, R = running(SETS.A), k86 = MASS.indexOf(86);
     let end = LO;
     for (let k = 0; k < 8; k++) end += trav(tk(k), tk(k) + 0.3);
-    cfPic('A', P, { ta: (k) => A(tk(k), 0.3), end });
+    cfPic('A', P, { end });
     part(A(3.0, 0.4), 0, () => words(hx(86.5) + 9, P.ty(R[k86]) + 4, [[R[k86], 'n'], [' by ', 'w'], [num(MASS[k86] + 0.5), 'n'], [' kg', 'u']], 'start'));
-    REC.rows = [{ s: '`' + R[0] + ' + ' + SETS.A[1] + ' = ' + R[1] + '`, then `' + R[1] + ' + ' + SETS.A[2] + ' = ' + R[2] + '`, and on to ' + R[7] + '.', a: A(1.4) },
-      { s: 'Each total sits at its bar\'s top edge.', a: A(3.0), end: true }];
+    REC.rows = [{ s: '1. Start at `0` at ' + num(LO) + ' kg', a: A(0.5) },
+      { s: '2. Plot each total at its bar\'s top edge: `' + R[k86] + '` at ' + num(MASS[k86] + 0.5) + ' kg', a: A(1.5) },
+      { s: '3. Join the points with straight lines', a: A(2.4), end: true }];
     REC.h = P.PB + 26;
     REC.said = 'Set A\'s running totals, ' + listOf(R) + ', added up in the table and plotted at each bar\'s top edge from 84.5 to 91.5 kg, then joined into the cumulative frequency curve. The point for 16 sits at 86.5 kg.';
   }
+  // The median read off the curve: up the side to 20, across, then down.
+  function drawCfRead() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true);
+    cfPic('A', P, { g: { 20: trav(0.9, 1.4) + trav(1.6, 2.1) }, lab: { 20: A(2.1, 0.4) } });
+    REC.rows = [{ s: '1. Go up the side to `20`', a: A(0.5) },
+      { s: '2. Read across to the curve', a: A(0.9) },
+      { s: '3. Read down to the mass: `' + num(MA.v, 1) + ' kg`', a: A(2.1), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s cumulative frequency curve. Up the side to 20, across to the curve, then down to the mass: the median, ' + num(MA.v, 1) + ' kg.';
+  }
   function drawCf() {
     const A = (t, dd) => arr(t, dd), P = bigGeo(true), c = SETS.A, R = running(c), k = R.findIndex((t) => t >= 20), before = R[k - 1], edge = MASS[k] - 0.5, into20 = 20 - before;
-    cfPic('A', P, { g: { 20: trav(0.5, 0.85) + trav(0.85, 1.2) }, lab: { 20: A(1.15, 0.4) } });
-    ofBar('A', P, A(1.5, 0.4), A(1.7, 0.4));
-    REC.rows = [{ s: 'By ' + num(edge) + ' kg, ' + before + ' are counted. The ' + MASS[k] + ' kg bar holds the next ' + c[k] + '.', a: A(2.0) },
-      { s: '`20 − ' + before + ' = ' + into20 + '`, so the 20th is the ' + ord(into20) + ' of ' + c[k] + '.', a: A(2.3) },
-      { s: 'Median: `' + num(edge) + ' + ' + into20 + ' ÷ ' + c[k] + ' = ' + num(d1(ST.A.med), 1) + ' kg`', a: A(2.6), end: true }];
+    cfPic('A', P, { g: { 20: 2 }, lab: { 20: 1 } });
+    ofBar('A', P, A(0.5, 0.4), A(0.7, 0.4));
+    REC.rows = [{ s: '1. Count to the lower edge: `' + before + '` by ' + num(edge) + ' kg', a: A(1.0) },
+      { s: '2. Find its place in the bar: `20 − ' + before + ' = ' + into20 + '`, the ' + ord(into20) + ' of ' + c[k], a: A(1.5) },
+      { s: '3. Go that far across: `' + num(edge) + ' + ' + into20 + ' ÷ ' + c[k] + ' = ' + num(d1(ST.A.med), 1) + ' kg`', a: A(2.0), end: true }];
     REC.h = P.PB + 54;
     REC.said = 'Set A\'s cumulative frequency curve. Across from 20 and down gives the median, 86.9 kg, four tenths of the way across the 87 kg bar.';
   }
@@ -666,8 +730,21 @@
   function drawQuart() {
     const A = (t, dd) => arr(t, dd), P = bigGeo(true);
     cfPic('A', P, { g: { 10: trav(0.5, 0.85) + trav(0.85, 1.2), 30: trav(1.5, 1.85) + trav(1.85, 2.2) }, lab: { 10: A(1.15, 0.4), 30: A(2.15, 0.4) } });
+    REC.rows = [{ s: 'Q1: across from `10`, then down: `' + num(AQ1, 1) + ' kg`', a: A(1.3) },
+      { s: 'Q3: across from `30`, then down: `' + num(AQ3, 1) + ' kg`', a: A(2.3), end: true }];
     REC.h = P.PB + 26;
     REC.said = 'Set A\'s cumulative frequency curve read across from 10 and 30. Q1 is 86.0 kg and Q3 is 88.2 kg.';
+  }
+  // Q1 worked inside its bar, the same three steps as the median.
+  function drawQuartW() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true);
+    cfPic('A', P, { g: { 10: 2, 30: 2 }, lab: { 10: 1, 30: 1 } });
+    ofBar('A', P, A(0.5, 0.4), A(0.7, 0.4), 10);
+    REC.rows = [{ s: '1. Count to the lower edge: `' + Q1A.before + '` by ' + num(Q1A.edge) + ' kg', a: A(1.0) },
+      { s: '2. Find its place in the bar: `10 − ' + Q1A.before + ' = ' + Q1A.into + '`, the ' + ord(Q1A.into) + ' of ' + Q1A.cnt, a: A(1.5) },
+      { s: '3. Go that far across: `' + inBar(Q1A, 10)[2] + '`', a: A(2.0), end: true }];
+    REC.h = P.PB + 54;
+    REC.said = 'Set A\'s cumulative frequency curve read across from 10 and 30. Under the scale, the 10th is marked as the ' + ord(Q1A.into) + ' of the ' + Q1A.cnt + ' castings in the ' + Q1A.m + ' kg bar. Q1 = ' + inBar(Q1A, 10)[2] + '.';
   }
   function drawQuartB(d, st, c) {
     const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), R2 = (a, b) => (c.sv ? (c.run ? trav(a, b) : 1) : 0), P = bigGeo(true);
@@ -677,7 +754,31 @@
     REC.said = 'Set B\'s running totals and cumulative frequency curve.' + (c.sv ? ' Across from 10 and 30, Q1 is 86.8 kg and Q3 is 89.0 kg, so the interquartile range is 2.2 kg.' : ' Its quartiles are still to read.');
   }
 
-  // ---------- screen 9: both suppliers, and the switch ----------
+  // The middle half shaded between the quartiles, and its width measured.
+  function drawIqr() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true);
+    cfPic('A', P, { g: { 10: 2, 30: 2 }, lab: { 10: 1, 30: 1 }, band: A(0.5) });
+    iqrDim('A', P, A(1.0), A(1.3));
+    REC.rows = [{ s: 'Interquartile range = Q3 − Q1', a: A(1.6) },
+      { s: '`' + num(AQ3, 1) + ' − ' + num(AQ1, 1) + ' = ' + num(IQR('A'), 1) + ' kg`', a: A(2.0), end: true }];
+    REC.h = P.PB + 54;
+    REC.said = 'Set A\'s cumulative frequency curve with Q1 ' + num(AQ1, 1) + ' kg and Q3 ' + num(AQ3, 1) + ' kg. The middle half between them is shaded and measured: ' + num(AQ3, 1) + ' − ' + num(AQ1, 1) + ' = ' + num(IQR('A'), 1) + ' kg.';
+  }
+  // Set A's box plot built under its curve: the readings drop, the box fills, the whiskers run out.
+  function drawBoxA() {
+    const A = (t, dd) => arr(t, dd), P = soloGeo();
+    title(P, 'Set A');
+    axes(P, 0, 1);
+    cfl('A', P, { g: { 10: 2, 20: 2, 30: 2 }, lab: { 10: 1, 20: 1, 30: 1 } });
+    boxl('A', P, { drop: [0, 1, 2].map((j) => trav(0.5 + 0.2 * j, 1.2 + 0.2 * j)), boxF: A(1.6, 0.4), whisk: trav(2.1, 2.7) });
+    REC.rows = [{ s: '1. Drop Q1, the median and Q3 straight down', a: A(0.5) },
+      { s: '2. Draw the box from Q1 to Q3', a: A(1.6) },
+      { s: '3. Run the whiskers out to ' + ST.A.lo + ' and ' + ST.A.hi + ' kg', a: A(2.1), end: true }];
+    REC.h = P.PB + 54;
+    REC.said = 'Set A\'s cumulative frequency curve with Q1 ' + num(AQ1, 1) + ' kg, median ' + num(AMD, 1) + ' kg and Q3 ' + num(AQ3, 1) + ' kg. Below it, its box plot: the box from Q1 to Q3 with a line at the median, and whiskers out to ' + ST.A.lo + ' and ' + ST.A.hi + ' kg.';
+  }
+
+  // ---------- both suppliers, and the switch ----------
   function finalL(v) { const cu = v !== 'hist', bx = v === 'box'; return { hA: cu ? 0 : 1, mk: [1, 1, 1], rise: null, cA: cu ? 1 : 0, cP: 1, g: 2, lab: 1, bxA: bx ? 1 : 0, drop: [1, 1, 1], boxF: 1, whisk: 1 }; }
   function flipDur(pv, v) { return ORD[v] > ORD[pv] ? (v === 'box' ? (pv === 'hist' ? 1.8 : 1.4) : 0.42) : (v === 'hist' ? 0.7 : 0.3); }
   // Flipping on: the bars give way to the curve, the readings run across and down, then drop into the box plot.
@@ -736,9 +837,9 @@
     part(A(0.8), 0, () => words(hx(md) - 5, y + 18, [[num(L, 1), 'n'], [' kg', 'u']], 'end'));
     part(A(1.2), 0, () => dimH(hx(md), hx(q3), y));
     part(A(1.5), 0, () => words(hx(md) + 5, y + 18, [[num(R, 1), 'n'], [' kg', 'u']], 'start'));
-    REC.rows = [{ s: 'Left side: `' + num(md, 1) + ' − ' + num(q1, 1) + ' = ' + num(L, 1) + ' kg`', a: A(1.8) },
-      { s: 'Right side: `' + num(q3, 1) + ' − ' + num(md, 1) + ' = ' + num(R, 1) + ' kg`', a: A(2.1) },
-      { s: (L > R ? 'The left' : 'The right') + ' side is the longer: ' + num(Math.max(L, R), 1) + ' kg', a: A(2.4), end: true }];
+    REC.rows = [{ s: '1. Left side: `' + num(md, 1) + ' − ' + num(q1, 1) + ' = ' + num(L, 1) + ' kg`', a: A(1.8) },
+      { s: '2. Right side: `' + num(q3, 1) + ' − ' + num(md, 1) + ' = ' + num(R, 1) + ' kg`', a: A(2.1) },
+      { s: '3. Compare: the ' + (L > R ? 'left' : 'right') + ' side is longer, `' + num(Math.max(L, R), 1) + ' kg`', a: A(2.4), end: true }];
     REC.h = P.PB + 82;
     REC.said = 'Set C, an example batch: its cumulative frequency curve with Q1 85.5 kg, median 86.3 kg and Q3 87.5 kg, and its box plot below. The left side of the box, 85.5 to 86.3 kg, is measured as 0.8 kg. The right side, 86.3 to 87.5 kg, is measured as 1.2 kg.';
   }
@@ -795,9 +896,9 @@
     part(A(0.5), 0, () => words(hx(s.mode + 0.5), P.PT - 6, [['mode ', 'w'], [s.mode, 'n'], [' kg', 'u']], 'end'));
     part(A(0.9), 0, () => { ln(xm, P.PB, xm, P.PT - 18, 'bd-mean'); words(xm + 5, P.PT - 22, [['mean ', 'w'], [num(mn, 1), 'n'], [' kg', 'u']], 'start'); });
     tail('C', P, trav(1.2, 1.7), A(1.6));
-    REC.rows = [{ s: 'Standard deviation: ' + num(sd, 2) + ' kg', a: A(1.9) },
-      { s: '`' + num(mn, 1) + ' − ' + s.mode + ' = ' + num(diff, 1) + ' kg`', a: A(2.1) },
-      { s: '`' + num(diff, 1) + ' ÷ ' + num(sd, 2) + ' = ' + num(pc, 2) + '`', a: A(2.4), end: true }];
+    REC.rows = [{ s: '1. Mean minus mode: `' + num(mn, 1) + ' − ' + s.mode + ' = ' + num(diff, 1) + ' kg`', a: A(1.9) },
+      { s: '2. Divide by the standard deviation: `' + num(diff, 1) + ' ÷ ' + num(sd, 2) + ' = ' + num(pc, 2) + '`', a: A(2.2) },
+      { s: '3. Read the sign: ' + (pc > 0 ? 'plus, so the tail is on the right' : 'minus, so the tail is on the left'), a: A(2.5), end: true }];
     REC.h = P.PB + 24;
     REC.said = 'Set C, an example batch, counts ' + listOf(SETS.C) + ' for 84 to 91 kg. Its mode is 86 kg and its mean 86.6 kg, with a thin tail on the heavy side. (86.6 − 86) ÷ 1.56 = 0.38.';
   }
@@ -808,9 +909,9 @@
     axes(P, 1, 0);
     hist('A', P, { hl: (k) => (k <= kc ? A(0.5 + 0.15 * k, 0.4) : 0) });
     part(A(1.2), 0, () => { span(xa, xb, y, true); words((xa + xb) / 2, y - 6, [[n, 'n'], [' of ', 'w'], [ST.A.n, 'n'], [', ', 'w'], [pct + '%', 'n']], 'middle'); });
-    REC.rows = [{ s: 'Running total at ' + cut + ' kg: `' + SETS.A.slice(0, kc + 1).join(' + ') + ' = ' + n + '`', a: A(1.6) },
-      { s: '`' + n + ' ÷ ' + ST.A.n + ' = ' + num(f) + '`', a: A(1.9) },
-      { s: '`' + num(f) + ' × 100 = ' + pct + '%`', a: A(2.2), end: true }];
+    REC.rows = [{ s: '1. Read the running total at ' + cut + ' kg: `' + SETS.A.slice(0, kc + 1).join(' + ') + ' = ' + n + '`', a: A(1.6) },
+      { s: '2. Divide by the batch: `' + n + ' ÷ ' + ST.A.n + ' = ' + num(f) + '`', a: A(1.9) },
+      { s: '3. Multiply by 100: `' + num(f) + ' × 100 = ' + pct + '%`', a: A(2.2), end: true }];
     REC.h = P.PB + 26;
     REC.said = 'Set A\'s table with running totals, and its histogram with the bars up to 86 kg shaded: 16 of 40 castings, 40%.';
   }
@@ -856,7 +957,7 @@
   }
 
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
-  const PIC = { table: drawTable, three: drawThree, mode: drawMode, mean: drawMean, meanB: drawMeanB, cfBuild: drawCfBuild, cf: drawCf, cfB: drawCfB, quart: drawQuart, quartB: drawQuartB,
+  const PIC = { count: drawCount, run: drawRun, cfRead: drawCfRead, quartW: drawQuartW, iqr: drawIqr, boxA: drawBoxA, table: drawTable, three: drawThree, mode: drawMode, mean: drawMean, meanB: drawMeanB, cfBuild: drawCfBuild, cf: drawCf, cfB: drawCfB, quart: drawQuart, quartB: drawQuartB,
     two: drawTwo, whisk: drawWhisk, gap: drawGap, skew: drawSkew, skewB: drawSkewB, pearC: drawPearC, pear: drawPear, shareA: drawShareA, share: drawShare, slip: drawSlip };
   const strip = (s) => String(s).replace(/[`*_]/g, '');
   function scene(i, st) {

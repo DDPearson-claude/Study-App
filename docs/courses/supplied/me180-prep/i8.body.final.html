@@ -63,6 +63,11 @@
   .scene .ta { font: 600 13px var(--k-font); fill: var(--k-accent); }
   .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
   .scene .rs { font: 700 15px var(--k-font); fill: var(--k-accent2); }
+  /* Worked steps and rules: the whole expression large, each step's line bold, the result navy, a slip red. */
+  .scene .big { font: 700 19px var(--k-font); fill: var(--k-ink); }
+  .scene .wl { font: 600 15px var(--k-font); fill: var(--k-ink); }
+  .scene .wlr { font: 700 15px var(--k-font); fill: var(--k-accent2); }
+  .scene .wn { font: 600 13px var(--k-font); fill: var(--k-warn); }
   /* The working under a picture, row by row, with a bar down its left. */
   .ro { position: relative; padding: 4px 0 4px 15px; }
   .ro .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--k-accent2); }
@@ -83,6 +88,7 @@
   .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
   .fb.right { color: var(--k-good); }
   .why, .done { line-height: 1.6; }
+  .why { white-space: pre-line; }
   .done strong { color: var(--k-accent2); }
   .done .row { margin-top: 14px; }
   /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
@@ -217,74 +223,93 @@
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   const STEPS = [
     { show: true, pic: 'bus', name: 'A bar grows as it warms', vy: 38, vb: 118, dur: 3.6, act: 'Heat again',
-      note: 'Heat again warms the busbar from 20 °C to 70 °C once more. Work it writes out the sum.',
-      text: 'A solid grows by the same small fraction of its length for each degree it warms. Picture its atoms jiggling harder and sitting a little further apart. That fraction per degree is its *linear expansivity*, α. So the growth is ΔL = αLΔT. The new length is L + ΔL. A change of 1 °C is the same size as a change of 1 K. So α is the same per °C or per K. A 2 m copper busbar warms from 20 °C to 70 °C.',
-      rows: ["Take copper's α as 17 × 10⁻⁶ per °C", 'ΔT = ' + BUS_T1 + ' − ' + BUS_T0 + ' = ' + BUS_DT + ' °C',
-        'ΔL = 17 × 10⁻⁶ × ' + BUS_L + ' × ' + BUS_DT + ' = ' + num(BUS_G, 1) + ' mm',
-        { s: 'The new length is ' + BUS_L + ' + ' + num(BUS_G, 1) + ' = ' + num(BUS_L + BUS_G, 1) + ' mm', end: true }],
-      still: () => stillWork() },
+      text: 'How much longer does a bar get as it warms? Its atoms jiggle harder and sit a little further apart. So every part of the bar stretches a little. A longer bar grows more, and a bigger rise in temperature grows it more. Here a 2 m copper busbar warms from ' + BUS_T0 + ' °C to ' + BUS_T1 + ' °C. It grows ' + num(BUS_G, 1) + ' mm, drawn many times larger.' },
+    { show: true, pic: 'rule', name: 'The expansion rule', vb: 222, dur: 3.4,
+      rule: { eq: 'ΔL = α × L × ΔT', sym: [['ΔL', 'growth in length'], ['α', 'growth per metre, per °C'], ['L', 'length to start with'], ['ΔT', 'temperature rise']],
+        foot: ["copper's α is 17 × 10⁻⁶ per °C", 'so each metre grows ' + num(A_CU * 1000) + ' mm per °C'] },
+      text: 'So the growth goes up with the length and with the rise. The rule is ΔL = αLΔT. Read it as: growth equals alpha, times length, times temperature rise. α, said "alpha", is the *linear expansivity*. It is how much each metre grows for each degree. The sum is shaped like a voltage drop: a figure per metre, times the length.' },
+    { show: true, pic: 'steps', name: 'The busbar worked', vb: 232, dur: 3.6, act: 'Play again',
+      work: { sub: 'a 2 m copper busbar, ' + BUS_T0 + ' °C to ' + BUS_T1 + ' °C', head: 'ΔL = α × L × ΔT',
+        steps: [['Put the numbers in', 'ΔL = 17 × 10⁻⁶ × ' + BUS_L + ' × ' + BUS_DT],
+          ['Multiply out', 'ΔL = ' + num(BUS_G, 1) + ' mm'],
+          ['Add it to the length', BUS_L + ' + ' + num(BUS_G, 1) + ' = ' + num(BUS_L + BUS_G, 1) + ' mm']] },
+      text: "Now work the busbar out. Take copper's α as 17 × 10⁻⁶ per °C. First, put the numbers in. The rise is " + BUS_T1 + ' − ' + BUS_T0 + ' = ' + BUS_DT + ' °C. Keep the length in millimetres, so the growth comes out in millimetres too. Next, multiply out: ΔL = ' + num(BUS_G, 1) + ' mm. Last, add that to the length: ' + num(BUS_L + BUS_G, 1) + ' mm.' },
     typed({ pic: 'brass', name: 'A brass strip', vb: 156, rdur: 1.6, ans: 'brass', alabel: 'Length at 100 °C', unit: 'cm', answer: A_BRASS, decimals: 4,
       slips: [{ value: BR_G, hint: 'That is how much it grows. Add it to the 3 cm.' },
         { value: 3 + 19e-4 * 3 * 100, hint: '10⁻⁶ is a millionth, so the growth is tiny.' },
         { value: 3 + A_BR * 100, hint: 'Multiply αΔT by the length, 3 cm, to get the growth.' }],
       task: "A brass strip is 3 cm long at 0 °C. Brass's α is 19 × 10⁻⁶ per °C. How long is it at 100 °C, in cm to four decimal places?",
-      hint: 'The growth is αLΔT. Add it to the 3 cm.',
-      why: 'The growth is αLΔT = 19 × 10⁻⁶ × 3 × 100 = 0.0057 cm. So the strip is 3 + 0.0057 = 3.0057 cm long.' }),
-    { show: true, pic: 'melt', name: 'Warm it and melt it', vb: 262, dur: 3.8, ice: ICE1, act: 'Heat again',
-      note: 'Heat again runs the heat in from the start. Work it writes out the sum.',
-      text: 'To warm a substance, Q = mcΔT, with c its *specific heat capacity* in J/kg K. To melt it, Q = mL, with L its *specific latent heat* in J/kg. While it melts, the heat goes into pulling the solid apart. So its temperature stays put. Take the stages in order and add them. The graph follows 2 kg of ice at 0 °C. Its line runs flat while the ice melts, then climbs as the water warms to 20 °C.',
-      rows: ["Take water's c as 4190 J/kg K and ice's L as 335 kJ/kg", 'Melt: 2 × 335,000 = ' + grp(ICE1.melt) + ' J',
-        'Warm: 2 × 4190 × 20 = ' + grp(ICE1.warm) + ' J', { s: 'Total: ' + grp(ICE1.tot) + ' J, or ' + num(ICE1.tot / 1e6, 3) + ' MJ', end: true },
-        { s: '~Warming alone gives ' + num(ICE1.warm / 1e6, 3) + ' MJ~. That skips the melting, and is about a fifth of the real figure.', bad: true }],
-      still: () => stillWork() },
+      hint: 'First find the growth with αLΔT, keeping the length in cm. Then add it to the 3 cm.',
+      why: 'First, find the rise: ΔT = 100 − 0 = 100 °C.\nNext, find the growth: ΔL = 19 × 10⁻⁶ × 3 × 100 = ' + num(BR_G) + ' cm.\nLast, add it to the length: 3 + ' + num(BR_G) + ' = ' + num(A_BRASS, 4) + ' cm.' }),
+    { show: true, pic: 'rule', name: 'Heat to warm', vb: 224, dur: 3.4,
+      rule: { eq: 'Q = m × c × ΔT', sym: [['Q', 'heat put in, in J'], ['m', 'mass, in kg'], ['c', 'heat to warm 1 kg by 1 K'], ['ΔT', 'temperature rise, in K or °C']],
+        foot: ['2 kg of water warmed by 20 °C:', 'Q = 2 × 4190 × 20 = ' + grp(ICE1.warm) + ' J'] },
+      text: 'How much heat warms something up? That depends on how much there is, what it is made of, and how far it warms. The rule is Q = mcΔT. Read it as: heat equals mass, times specific heat capacity, times temperature rise. The *specific heat capacity*, c, is the heat that warms 1 kg by 1 K. A rise of 1 K equals a rise of 1 °C. Water\'s c is about 4190 J/kg K.' },
+    { show: true, pic: 'melt', name: 'Heat to melt', vb: 262, dur: 3.8, ice: ICE1, act: 'Heat again',
+      text: 'Where does the heat go while ice melts? Into pulling the solid apart, not into warming it. So the temperature sits at 0 °C until the ice has gone. The rule is Q = mL. Read it as: heat equals mass times *specific latent heat*. L is the heat that melts 1 kg: 335 kJ/kg for ice. Here 2 kg of ice at 0 °C melts, then warms to 20 °C. The graph runs flat, then climbs.' },
+    { show: true, pic: 'steps', name: 'Ice to water, worked', vb: 262, dur: 4.0, act: 'Play again',
+      work: { sub: '2 kg of ice at 0 °C to water at 20 °C', head: 'Q = mL + mcΔT',
+        steps: [['Melt the ice', 'Q = 2 × 335,000 + mcΔT'],
+          ['Warm the water', 'Q = ' + grp(ICE1.melt) + ' + 2 × 4190 × 20'],
+          ['Add the two', 'Q = ' + grp(ICE1.melt) + ' + ' + grp(ICE1.warm) + ' = ' + grp(ICE1.tot) + ' J']],
+        warn: 'Warming alone gives ' + num(ICE1.warm / 1e6, 3) + ' MJ, about a fifth.' },
+      text: 'Take the stages in order and add them. First, melt the ice: 2 × 335,000 = ' + grp(ICE1.melt) + ' J. Next, warm the water with mcΔT: 2 × 4190 × 20 = ' + grp(ICE1.warm) + ' J. Last, add the two: ' + grp(ICE1.tot) + ' J, or ' + num(ICE1.tot / 1e6, 3) + ' MJ. Leave out the melting and you get ' + num(ICE1.warm / 1e6, 3) + ' MJ. That is about a fifth of the real figure.' },
     typed({ pic: 'melt', name: 'Ice to warm water', vb: 272, rdur: 1.8, ice: ICE2, ans: 'ice', alabel: 'Heat needed', unit: 'MJ', answer: A_ICE, decimals: 2,
       slips: [{ value: ICE2.warm / 1e6, hint: 'At 0 °C the ice must melt first. Add mL.' },
         { value: ICE2.melt / 1e6, hint: 'Then warm the water from 0 °C to 30 °C with mcΔT.' },
         { value: ICE2.tot / 1000, hint: 'That is in kJ. Divide by 1,000 for MJ.' }],
       task: "3 kg of ice sits at 0 °C. How much heat turns it into water at 30 °C, in MJ to two decimal places? Water's c is 4190 J/kg K and ice's latent heat is 335 kJ/kg.",
-      hint: 'Melt it first with mL, then warm it with mcΔT.' + MORE1,
-      why: 'Melt: 3 × 335,000 = 1,005,000 J. Warm: 3 × 4190 × 30 = 377,100 J. The total is 1,382,100 J, which is 1.38 MJ.' }),
-    { show: true, pic: 'freeze', name: 'An ice maker', vb: 228, dur: 3.8, frz: FZ1, act: 'Play again',
-      note: 'Play again grows the bars once more. Work it writes out the sum.',
-      text: "Taking heat out follows the same rules as putting it in. Each bar is heat taken from 0.5 kg of water at 20 °C. It cools to 0 °C, freezes, then cools as ice to −10 °C. So the third bar uses ice's c, 2100 J/kg K. One batch takes 2 minutes. A power is energy per second. *Efficiency* here is the useful heat removed per second ÷ the power put in. A real refrigerator pumps heat out, so this ratio can top 100%.",
-      rows: ["Water's c here is 4187 J/kg K. Either value is fine: use the one the question gives", 'Cool the water: 0.5 × 4187 × 20 = ' + grp(FZ1.q1) + ' J', 'Freeze it: 0.5 × 335,000 = ' + grp(FZ1.q2) + ' J',
-        'Cool the ice: 0.5 × 2100 × 10 = ' + grp(FZ1.q3) + ' J', 'One batch: ' + grp(FZ1.tot) + ' J',
-        'Each second: 2 minutes is 120 s, so ' + grp(FZ1.tot) + ' ÷ 120 = ' + num(FZ1.W, 0) + ' W, or ' + num(FZ1.W / 1000, 2) + ' kW',
-        { s: 'Efficiency: ' + num(FZ1.W, 0) + ' ÷ 2500 = ' + num(FZ1.W / 2500, 3) + ', or ' + num(100 * FZ1.W / 2500, 1) + '%', end: true }],
-      still: () => stillWork() },
+      hint: 'First melt the ice with mL. Then warm the water with mcΔT and add the two.' + MORE1,
+      why: 'First, melt the ice: 3 × 335,000 = ' + grp(ICE2.melt) + ' J.\nNext, warm the water: 3 × 4190 × 30 = ' + grp(ICE2.warm) + ' J.\nLast, add the two: ' + grp(ICE2.tot) + ' J, which is ' + num(A_ICE, 2) + ' MJ.' }),
+    { show: true, pic: 'freeze', name: 'An ice maker', vb: 190, dur: 3.6, frz: FZ1, act: 'Play again',
+      text: "An ice maker uses the same rules, but takes heat out. Freezing water has three stages. The water cools to 0 °C. It freezes, giving up its latent heat. Then the ice cools below 0 °C. Each bar is one stage, for 0.5 kg of water at 20 °C made into ice at −10 °C. Below 0 °C it is ice, so the third bar uses ice's c, 2100 J/kg K. Freezing is by far the biggest bar." },
+    { show: true, pic: 'steps', name: 'The ice maker worked', vb: 290, dur: 4.0, act: 'Play again',
+      work: { sub: '0.5 kg, 20 °C to −10 °C, every 2 minutes', head: 'Q = cool + freeze + cool',
+        steps: [['Cool the water: 0.5 × 4187 × 20', 'Q = ' + grp(FZ1.q1) + ' J'],
+          ['Freeze it: 0.5 × 335,000', 'Q = ' + grp(FZ1.q1) + ' + ' + grp(FZ1.q2) + ' J'],
+          ['Cool the ice: 0.5 × 2100 × 10', 'Q = ' + grp(FZ1.q1) + ' + ' + grp(FZ1.q2) + ' + ' + grp(FZ1.q3) + ' J'],
+          ['Share it over the time', grp(FZ1.tot) + ' ÷ 120 = ' + num(FZ1.W, 0) + ' W']] },
+      text: 'Add the heat for one batch, then share it over the time. Water\'s c here is 4187 J/kg K: use the value the question gives. First, cool the water: ' + grp(FZ1.q1) + ' J. Next, freeze it: ' + grp(FZ1.q2) + ' J. Then cool the ice: ' + grp(FZ1.q3) + ' J. That makes ' + grp(FZ1.tot) + ' J. Last, divide by the 120 s a batch takes. A watt is a joule each second, so that is ' + num(FZ1.W, 0) + ' W.' },
     typed({ pic: 'freeze', name: 'Heat out each second', vb: 232, rdur: 1.0, frz: FZ2, ans: 'fz', alabel: 'Useful heat removed', unit: 'kW', answer: A_FZ, decimals: 2,
       slips: [{ value: (FZ2.q1 + FZ2.q3) / 300 / 1000, hint: 'The water must freeze at 0 °C. Add mL.' },
         { value: (FZ2.q1 + FZ2.q2 + 1 * C_W2 * 5) / 300 / 1000, hint: "Below 0 °C it is ice. Use ice's 2100 J/kg K." },
         { value: FZ2.tot / 5 / 1000, hint: '5 minutes is 300 seconds.' },
         { value: FZ2.tot / 1000, hint: 'That is the heat for each kilogram. Divide by the 300 s it takes.' }],
       task: 'An ice maker takes in water at 15 °C, 1 kg every 5 minutes, and makes ice at −5 °C. What useful heat does it remove each second, in kW to two decimal places?',
-      hint: 'Add the three stages for 1 kg, then divide by 300 s.' + MORE1,
-      why: 'Cool the water: 1 × 4187 × 15 = 62,805 J. Freeze it: 1 × 335,000 = 335,000 J. Cool the ice: 1 × 2100 × 5 = 10,500 J. That is 408,305 J every 300 s. So 408,305 ÷ 300 = 1361 W, or 1.36 kW.' }),
+      hint: 'First add the three stages for 1 kg. Then divide by the 300 s it takes.' + MORE1,
+      why: 'First, cool the water: 1 × 4187 × 15 = ' + grp(FZ2.q1) + ' J.\nNext, freeze it: 1 × 335,000 = ' + grp(FZ2.q2) + ' J.\nThen cool the ice: 1 × 2100 × 5 = ' + grp(FZ2.q3) + ' J. That makes ' + grp(FZ2.tot) + ' J.\nLast, divide by 300 s: ' + grp(FZ2.tot) + ' ÷ 300 = ' + num(FZ2.W, 0) + ' W, or ' + num(A_FZ, 2) + ' kW.' }),
+    { show: true, pic: 'effshow', name: 'Efficiency', vb: 150, dur: 3.2,
+      text: 'How much of the power going in does useful work? That share is the *efficiency*. The rule: efficiency = useful power out ÷ power in. Use the same unit top and bottom, then times 100 for a percentage. The 0.5 kg ice maker removes ' + num(FZ1.W, 0) + ' W and draws 2.5 kW, which is 2500 W. So ' + num(FZ1.W, 0) + ' ÷ 2500 = ' + num(FZ1.W / 2500, 3) + ', or ' + num(100 * FZ1.W / 2500, 1) + '%.' },
     typed({ pic: 'eff', name: 'Its efficiency', vb: 152, rdur: 1.6, ans: 'eff', alabel: 'Efficiency', unit: '%', answer: A_EFF, decimals: 0,
       slips: [{ value: 100 * 3000 / FZ2.W, hint: 'Useful heat out over power in: 1.36 kW ÷ 3 kW.' },
         { value: 100 * (FZ2.q1 + FZ2.q3) / 300 / 3000, hint: 'Freezing takes most of the heat. Use the full 1.36 kW.' },
         { value: FZ2.W / 3000, hint: 'That is the fraction. Multiply by 100 for a percentage.' }],
       task: 'The same machine draws 3 kW. What is its efficiency, as a percentage to the nearest whole number?',
-      hint: 'Divide the useful heat out by the power in, then multiply by 100.',
-      why: '1361 W ÷ 3000 W = 0.454. As a percentage that is 45%.' }),
+      hint: 'Put both powers in watts. Then divide the useful heat out by the power in.',
+      why: 'First, put both in watts: ' + num(FZ2.W, 0) + ' W out and 3000 W in.\nNext, divide: ' + num(FZ2.W, 0) + ' ÷ 3000 = ' + num(FZ2.W / 3000, 3) + '.\nLast, times 100: ' + A_EFF + '%.' }),
     { show: true, pic: 'boyle', name: "Boyle's law", vb: 360, dur: 3.6, act: 'Squeeze',
-      note: 'Squeeze pushes the piston in from 0.08 m³ once more. Work it writes out the sum.',
-      text: "The piston moves in slowly, so the gas stays at 300 K (27 °C). The volume falls and the pressure climbs. But p × V stays at 16 kJ. A kPa times a cubic metre is a kJ. This is *Boyle's law*. At a fixed temperature, a fixed mass of gas keeps pV the same. So p₁V₁ = p₂V₂. In half the space, the molecules hit each bit of wall twice as often. Pressures here are *absolute*, counted from a perfect vacuum.",
-      rows: ['0.08 m³ at 200 kPa is squeezed to 500 kPa at a fixed temperature', 'p₁V₁ = p₂V₂, so V₂ = p₁V₁ ÷ p₂', { s: 'V₂ = 0.08 × 200 ÷ 500 = ' + num(V_B2) + ' m³', end: true }],
-      still: () => stillWork() },
+      text: "Squeeze a gas into less room. What happens to its pressure? It climbs, because its molecules hit each bit of wall more often. Half the room, twice the pressure. This is *Boyle's law*: at a fixed temperature, p × V stays the same. So p₁V₁ = p₂V₂. Read it as: pressure times volume before equals pressure times volume after. Here the piston moves in slowly, so the gas stays at 300 K." },
+    { show: true, pic: 'steps', name: "Boyle's law worked", vb: 232, dur: 3.6, act: 'Play again',
+      work: { sub: '0.08 m³ at 200 kPa, squeezed to 500 kPa', head: 'p₁V₁ = p₂V₂',
+        steps: [['Get V₂ on its own', 'V₂ = p₁V₁ ÷ p₂'], ['Put the numbers in', 'V₂ = 200 × 0.08 ÷ 500'], ['Work it out', 'V₂ = ' + num(V_B2) + ' m³']] },
+      text: 'Find the new volume when 0.08 m³ at 200 kPa is squeezed to 500 kPa. First, get V₂ on its own, just as you rearrange V = IR to find I: V₂ = p₁V₁ ÷ p₂. Next, put the numbers in: 200 × 0.08 ÷ 500. Last, work it out: ' + num(V_B2) + ' m³. Both pressures must be in the same unit.' },
     typed({ pic: 'gas', name: 'Squeezed to 1 MPa', vb: 232, rdur: 1.6, ans: 'v9', alabel: 'New volume', unit: 'm³', answer: A_V9, decimals: 2,
       gas: { held: 'Held: the temperature', vmax: 0.06, pmax: 1200, from: { V: 0.05, p: 400 }, to: { V: A_V9, p: 1000 },
         vT: ['0.05 m³', num(A_V9, 2) + ' m³'], pT: ['400 kPa', '1 MPa'], tT: ['temperature steady', 'temperature steady'], res: ['New volume: ', ' m³'] },
       slips: [{ value: 0.05 * 1000 / 400, hint: 'Squeezed harder, it must get smaller.' }, { value: 0.05 * 400 / 1, hint: '1 MPa is 1,000 kPa.' }],
       task: 'Gas fills 0.05 m³ at 400 kPa. It is squeezed at a fixed temperature until its pressure is 1 MPa. What is its new volume, in m³ to two decimal places?',
-      hint: 'p₁V₁ = p₂V₂, with both pressures in kPa.' + MORE3,
-      why: '1 MPa is 1000 kPa. So V₂ = p₁V₁ ÷ p₂ = 0.05 × 400 ÷ 1000 = 0.02 m³.' }),
+      hint: 'First put both pressures in kPa. Then use p₁V₁ = p₂V₂.' + MORE3,
+      why: 'First, make the units match: 1 MPa is 1000 kPa.\nNext, get V₂ on its own: V₂ = p₁V₁ ÷ p₂.\nLast, put the numbers in: 400 × 0.05 ÷ 1000 = ' + num(A_V9, 2) + ' m³.' }),
     { show: true, pic: 'charles', name: "Charles' law", vb: 374, dur: 3.6, act: 'Heat again',
-      note: 'Heat again warms the gas from 290 K (17 °C) once more. Work it writes out the sum.',
-      text: "The piston is free to rise, so the pressure stays fixed. As the gas warms, its volume grows in step with the kelvin reading. Hotter molecules move faster and hit the piston harder, so the gas spreads until the pressure is back. This is *Charles' law*. At a fixed pressure, V ÷ T stays the same, with T in kelvin. Kelvin counts from *absolute zero*, −273 °C, so add 273 to °C. The line would reach zero volume at 0 K.",
-      rows: ['0.04 m³ at 17 °C is heated at a fixed pressure until it fills 0.05 m³', 'T₁ = 17 + 273 = ' + CH_T1 + ' K', { s: 'T₂ = ' + CH_T1 + ' × 0.05 ÷ 0.04 = ' + num(CH_T2) + ' K, or ' + num(CH_T2 - ABS) + ' °C', end: true },
-        { s: '~In Celsius, 17 × 1.25 = ' + num(CH_BAD) + ' °C~. That is far too cool.', bad: true }],
-      still: () => stillWork() },
+      text: "Now let the piston rise freely, so the pressure stays fixed. Warm the gas: what happens to its volume? Hotter molecules hit harder, so the gas spreads out until the pressure is back. Its volume grows in step with its kelvin temperature. This is *Charles' law*: at a fixed pressure, V ÷ T stays the same. Read it as: volume over temperature before equals volume over temperature after." },
+    { show: true, pic: 'kelvin', name: 'Temperatures in kelvin', vb: 206, dur: 3.4,
+      text: 'Why kelvin? Kelvin counts from *absolute zero*, −273 °C, the coldest anything can be. Carry the gas\'s line back and it reaches zero volume there. Celsius starts at melting ice instead, so a ratio of Celsius readings means nothing for a gas. To turn °C into kelvin, just add 273. So 17 °C is ' + kel(17) + ' K. A step of 1 °C is the same size as a step of 1 K.' },
+    { show: true, pic: 'steps', name: "Charles' law worked", vb: 314, dur: 4.2, act: 'Play again',
+      work: { sub: '0.04 m³ at 17 °C, heated until it fills 0.05 m³', head: 'V₁ ÷ T₁ = V₂ ÷ T₂',
+        steps: [['Turn °C into kelvin', 'T₁ = 17 + 273 = ' + CH_T1 + ' K'], ['Get T₂ on its own', 'T₂ = T₁ × V₂ ÷ V₁'],
+          ['Put the numbers in', 'T₂ = ' + CH_T1 + ' × 0.05 ÷ 0.04 = ' + num(CH_T2) + ' K'], ['Take off 273 for °C', 'T₂ = ' + num(CH_T2 - ABS) + ' °C']],
+        warn: 'In °C: 17 × 1.25 = ' + num(CH_BAD) + ' °C, far too cool.' },
+      text: "Find the gas's new temperature. First, turn 17 °C into kelvin: " + CH_T1 + ' K. Next, get T₂ on its own: T₂ = T₁ × V₂ ÷ V₁. Then put the numbers in: ' + CH_T1 + ' × 0.05 ÷ 0.04 = ' + num(CH_T2) + ' K. Last, take off 273 to get back to Celsius: ' + num(CH_T2 - ABS) + ' °C. Skip the kelvin and you get ' + num(CH_BAD) + ' °C, far too cool.' },
     typed({ pic: 'gas', name: 'Heated at 1 MPa', vb: 232, rdur: 1.6, ans: 'c11', alabel: 'Final temperature', unit: '°C', answer: A_C11, decimals: 0,
       gas: { held: 'Held: the pressure', mode: 'float', heat: true, vmax: 0.04, pmax: 1200, tlo: 250, thi: 500,
         from: { V: 0.02, p: 1000, T: kel(27) }, to: { V: 0.03, p: 1000, T: T_11 },
@@ -293,23 +318,33 @@
         { value: kel(27) * 0.03 / 0.05 - ABS, hint: 'Start from the volume after the squeeze, 0.02 m³.' },
         { value: kel(27) * 0.02 / 0.03 - ABS, hint: 'It grew at a fixed pressure, so it got hotter.' }],
       task: 'That gas, now 0.02 m³ at 1 MPa and 27 °C, is heated at that fixed pressure until it fills 0.03 m³. What is its final temperature, in °C to the nearest degree?',
-      hint: 'V ÷ T stays the same, with T in kelvin.' + MORE3,
-      why: 'T₁ = 27 + 273 = 300 K. T₂ = 300 × 0.03 ÷ 0.02 = 450 K. Take off 273, and that is 177 °C.' }),
+      hint: 'First turn 27 °C into kelvin. Then V ÷ T stays the same.' + MORE3,
+      why: 'First, turn °C into kelvin: T₁ = 27 + 273 = ' + kel(27) + ' K.\nNext, put the numbers into T₂ = T₁ × V₂ ÷ V₁: ' + kel(27) + ' × 0.03 ÷ 0.02 = ' + num(T_11) + ' K.\nLast, take off 273: ' + A_C11 + ' °C.' }),
     { show: true, pic: 'main', name: 'pV ÷ T stays fixed', vb: 378, dur: 4.0, act: 'Play again',
-      note: 'Play again squeezes the air to 0.3 m³, then heats it to 418 K. Work it writes out three checks.',
-      text: "Together, Boyle's and Charles' laws fix pV ÷ T for a fixed mass of gas. With the volume held, p ÷ T is fixed, so the pressure follows the kelvin temperature. The fixed value is mR, the mass times the gas's *characteristic gas constant*. So pV = mRT. Air's R is 287 J/kg K. That makes a good check on any working for air. Set any volume and temperature: pV ÷ T stays at 287 J/K.",
-      read: "Together, Boyle's and Charles' laws fix pV ÷ T for a fixed mass of gas. With the volume held, p ÷ T is fixed, so the pressure follows the kelvin temperature. The fixed value is mR, the mass times the gas's *characteristic gas constant*. So pV = mRT. Air's R is 287 J/kg K. Here 1 kg of air at 0.861 m³ and 300 K (27 °C) reads 100.0 kPa. Squeezed to 0.3 m³ and heated to 418 K (145 °C), its pV ÷ T is still 287 J/K.",
-      rows: ['R = 100,000 × 0.861 ÷ (1 × 300) = ' + num(R_FROM, 0) + ' J/kg K',
-        'Squeezed to 0.3 m³ at 400 kPa, T₂ = 400,000 × 0.3 ÷ (1 × 287) = ' + num(T_SQ, 1) + ' K, or ' + C_SQ + ' °C',
-        { s: 'Held at 0.861 m³ and heated to 360 K, p₂ = 100 × 360 ÷ 300 = ' + num(P_HT) + ' kPa', end: true }, 'The sliders read the same.'],
+      text: 'What if pressure, volume and temperature all change at once? Boyle and Charles each hold one thing fixed. Put them together, and for a fixed mass of gas pV ÷ T stays the same. So p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂. Read it as: pressure times volume over temperature, before and after. Here 1 kg of air at 0.861 m³ and 300 K is squeezed to 0.3 m³ and heated to 418 K. Its pV ÷ T stays at ' + num(M_AIR * R_AIR) + ' J/K, wherever you set the sliders.',
+      read: 'What if pressure, volume and temperature all change at once? Boyle and Charles each hold one thing fixed. Put them together, and for a fixed mass of gas pV ÷ T stays the same. So p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂. Read it as: pressure times volume over temperature, before and after. Here 1 kg of air at 0.861 m³ and ' + tK(300) + ' is squeezed to 0.3 m³ and heated to ' + tK(418) + '. Its pV ÷ T stays at ' + num(M_AIR * R_AIR) + ' J/K.',
       still: () => stillWork({ vol: 0.3, temp: 418 }) },
+    { show: true, pic: 'steps', name: 'All three change, worked', vb: 290, dur: 4.0, act: 'Play again',
+      work: { sub: '100 kPa, 0.861 m³, 300 K to 0.3 m³, 418 K', head: 'p₁V₁ ÷ T₁ = p₂V₂ ÷ T₂',
+        steps: [['Get p₂ on its own', 'p₂ = p₁ × V₁ ÷ V₂ × T₂ ÷ T₁'], ['Work out the volume ratio', 'p₂ = 100 × ' + num(0.861 / 0.3) + ' × T₂ ÷ T₁'],
+          ['Put the kelvin temperatures in', 'p₂ = 100 × ' + num(0.861 / 0.3) + ' × 418 ÷ 300'], ['Work it out', 'p₂ = ' + num(pAir(0.3, 418) / 1000, 1) + ' kPa']] },
+      text: 'Now put the rule to work. The air starts at 100 kPa, 0.861 m³ and 300 K. It is squeezed to 0.3 m³ and heated to 418 K. Find its new pressure. First, get p₂ on its own. Next, work out the volume ratio: ' + num(0.861 / 0.3) + '. Less room raises the pressure by that much. Then put the kelvin temperatures in. Last, work it out: ' + num(pAir(0.3, 418) / 1000, 1) + ' kPa.' },
+    { show: true, pic: 'rule', name: 'The gas equation', vb: 270, dur: 3.6,
+      rule: { eq: 'pV = mRT', sym: [['p', 'absolute pressure, in Pa'], ['V', 'volume, in m³'], ['m', 'mass, in kg'], ['R', 'gas constant, in J/kg K'], ['T', 'temperature, in K']],
+        foot: ['1 kg of air at 100 kPa, 0.861 m³ and 300 K:', 'R = 100,000 × 0.861 ÷ (1 × 300)', '= ' + num(R_FROM, 0) + ' J/kg K'] },
+      text: "What is that fixed value of pV ÷ T? It is the mass times a number that belongs to the gas: R, its *characteristic gas constant*. So pV = mRT. Read it as: pressure times volume equals mass, times R, times temperature. Air's R is 287 J/kg K. Use pascals, cubic metres, kilograms and kelvin. Pressures are *absolute*, counted from a perfect vacuum." },
+    { show: true, pic: 'steps', name: 'The gas equation worked', vb: 290, dur: 4.0, act: 'Play again',
+      work: { sub: '1 kg of air squeezed to 0.3 m³ at 400 kPa', head: 'pV = mRT',
+        steps: [['Put p in pascals', 'p = 400 kPa = 400,000 Pa'], ['Get T on its own', 'T = pV ÷ mR'],
+          ['Put the numbers in', 'T = 400,000 × 0.3 ÷ (1 × 287)'], ['Work it out', 'T = ' + num(T_SQ, 1) + ' K, or ' + C_SQ + ' °C']] },
+      text: "Find the air's temperature after a squeeze. First, put the pressure in pascals: 400,000 Pa. Next, get T on its own, as you get I from P = VI: T = pV ÷ mR. Then put the numbers in: 400,000 × 0.3 ÷ (1 × 287). Last, work it out: " + num(T_SQ, 1) + ' K, which is ' + C_SQ + ' °C.' },
     typed({ pic: 'gas', name: 'A gas constant', vb: 232, rdur: 1.6, taught: true, ans: 'r13', alabel: 'Gas constant R', unit: 'J/kg K', answer: A_R, decimals: 0,
       gas: { held: '5 kg of gas', vmax: 4.5, pmax: 600, tlo: 250, thi: 400, from: { V: 3.87, p: 101.325, T: kel(0) }, to: { V: 3.87, p: 101.325, T: kel(0) },
         vT: ['3.87 m³', '3.87 m³'], pT: ['101.325 kPa', '101.325 kPa'], tT: [tK(kel(0)), tK(kel(0))], res: ['R = ', ' J/kg K'] },
       slips: [{ value: 101.325 * 3.87 / (5 * kel(0)), hint: 'Use pascals: 101,325 Pa.' }, { value: 101325 * 3.87 / kel(0), hint: 'pV ÷ T is mR. Divide by the 5 kg too.' }],
       task: '5 kg of a gas fills 3.87 m³ at 0 °C and 101.325 kPa. What is its characteristic gas constant, in J/kg K to the nearest whole number?',
-      hint: 'R = pV ÷ mT, with p in pascals and T in kelvin.' + MORE3,
-      why: "T = 0 + 273 = 273 K. So R = 101,325 × 3.87 ÷ (5 × 273) = 287 J/kg K. That is air's R, so the gas is air." }),
+      hint: 'First put p in pascals and T in kelvin. Then R = pV ÷ mT.' + MORE3,
+      why: 'First, use pascals and kelvin: p = 101,325 Pa and T = 0 + 273 = ' + kel(0) + ' K.\nNext, get R on its own: R = pV ÷ mT.\nLast, put the numbers in: 101,325 × 3.87 ÷ (5 × ' + kel(0) + ') = ' + A_R + " J/kg K. That is air's R, so the gas is air." }),
     typed({ pic: 'gas', name: 'Squeezed air', vb: 232, rdur: 1.6, ans: 't14', alabel: 'Final temperature', unit: 'K', answer: A_T14, decimals: 0, accept: [ACC_T14],
       gas: { held: 'Held: the mass, 5 kg of air', vmax: 4.5, pmax: 600, tlo: 250, thi: 400, from: { V: 3.87, p: 101.325, T: kel(0) }, to: { V: 1.5, p: 350, T: A_T14 },
         vT: ['3.87 m³', '1.5 m³'], pT: ['101.325 kPa', '350 kPa'], tT: [tK(kel(0)), tK(A_T14)], res: ['Final temperature: ', ' K'] },
@@ -317,27 +352,25 @@
         { value: kel(0) * (101.325 * 3.87) / (350 * 1.5), hint: 'pV has grown, so the temperature has risen.' },
         { value: 350 * 1.5 / (5 * R_AIR), hint: 'Use pascals: 350,000 Pa.' }],
       task: 'The same air is squeezed until it fills 1.5 m³ at 350 kPa. What is its final temperature, in K to the nearest whole number?',
-      hint: 'T = pV ÷ mR, with p in pascals.' + MORE3,
-      why: 'T₂ = 350,000 × 1.5 ÷ (5 × 287) = 366 K, which is 93 °C. Working from pV ÷ T with the unrounded R gives 365.5 K, which counts too.' }),
-    { show: true, pic: 'cp', name: 'Two specific heats', vb: 282, dur: 3.0, act: 'Heat again',
-      note: 'Heat again warms both cylinders by 1 K once more. Work it writes out the sum.',
-      text: 'Both cylinders hold the same gas, warmed by 1 K. The left one is locked, so its volume is fixed. It needs only *cv* joules for each kilogram, its specific heat capacity at fixed volume. The right one has a free piston, so its pressure is fixed. It needs more, called *cp*. Its gas pushes the piston up, a force pA over a distance ΔV ÷ A. That work is pΔV, which is mRΔT. So it costs R more joules per kilogram per kelvin, and cp = cv + R.',
-      rows: ['cv = 650 J/kg K and R = 260 J/kg K', { s: 'cp = cv + R = 650 + 260 = ' + CP_EX + ' J/kg K', end: true }],
-      still: () => stillWork() },
+      hint: 'First put p in pascals. Then T = pV ÷ mR.' + MORE3,
+      why: 'First, put p in pascals: 350,000 Pa.\nNext, get T on its own: T = pV ÷ mR.\nLast, put the numbers in: 350,000 × 1.5 ÷ (5 × 287) = ' + A_T14 + ' K, which is ' + Math.round(T_14 - ABS) + ' °C. Working with the unrounded R gives ' + num(ACC_T14) + ' K, which counts too.' }),
+    { show: true, pic: 'cp', name: 'Two specific heats', vb: 308, dur: 3.0, act: 'Heat again',
+      text: 'Does a gas need more heat to warm when its piston is free? Yes, and the rule is cp = cv + R. Read it as: the fixed-pressure figure is the fixed-volume one plus R. *cv* is the heat that warms 1 kg by 1 K with the piston locked. *cp* is the heat for the same rise with the piston free, so the pressure stays fixed. The extra R pays for the work of lifting the piston.' },
     typed({ pic: 'cpdo', name: "Air's cp", vb: 156, rdur: 0.8, ans: 'cp', alabel: 'cp', unit: 'J/kg K', answer: A_CP, decimals: 0,
       slips: [{ value: 715 - R_AIR, hint: 'At a fixed pressure the gas also does work. Add R.' }, { value: 715 * R_AIR, hint: 'Add R to cv.' }],
       task: 'Air has cv = 715 J/kg K and R = 287 J/kg K. What is its cp, in J/kg K to the nearest whole number?',
-      hint: 'At a fixed pressure the gas also pushes the piston. So cp = cv + R.',
-      why: 'cp = cv + R = 715 + 287 = 1002 J/kg K.' }),
+      hint: 'At a fixed pressure the gas also lifts the piston. So add R to cv.',
+      why: 'First, write the rule: cp = cv + R.\nNext, put the numbers in: cp = 715 + 287.\nLast, add them: ' + A_CP + ' J/kg K.' }),
     { show: true, pic: 'clamp', name: 'Stress locked in', vb: 180, dur: 3.6, act: 'Cool again',
-      note: 'Cool again takes the bar from 70 °C to 20 °C once more. Work it writes out the sum.',
-      text: "A round copper bar, 2 m long and 20 mm across, is fixed tight between two rigid walls at 70 °C. It cools to 20 °C. Free, it would shrink 1.7 mm. The walls stop it, so the bar stays stretched and pulls on them. The strain it is denied is αΔT. Stress is *Young's modulus*, E, times strain. So σ = EαΔT, and the force is σ × A. The length cancels out. This assumes the bar stays elastic.",
-      rows: ["Take copper's E as 120 GPa and α as 17 × 10⁻⁶ per °C", 'Strain = 17 × 10⁻⁶ × 50 = ' + num(CL_STRAIN),
-        'σ = 120 × 10⁹ × ' + num(CL_STRAIN) + ' = ' + num(CL_SIG / 1e6, 0) + ' × 10⁶ Pa, or ' + num(CL_SIG / 1e6, 0) + ' MPa',
-        'A = π × 0.02² ÷ 4 = ' + num(CL_A / 1e-4, 4) + ' × 10⁻⁴ m²',
-        { s: 'F = ' + num(CL_SIG / 1e6, 0) + ' × 10⁶ × ' + num(CL_A / 1e-4, 4) + ' × 10⁻⁴ = ' + grp(CL_F, 0) + ' N, or ' + num(CL_F / 1000, 1) + ' kN', end: true },
-        { s: '~The answer is ' + num(BUS_G, 1) + ' mm~. A length is not a force.', bad: true }],
-      still: () => stillWork() },
+      text: "What happens when a bar wants to shrink but can't? It stays stretched and pulls on whatever holds it. The rule is σ = EαΔT. Read it as: the stress, sigma, equals *Young's modulus* times the strain it is denied, αΔT. This copper bar is fixed tight between two walls at 70 °C, then cools to 20 °C. Free, it would shrink " + num(BUS_G, 1) + ' mm. The walls stop it.' },
+    { show: true, pic: 'steps', name: 'Stress worked', vb: 314, dur: 4.2, act: 'Play again',
+      work: { sub: 'copper, 20 mm across, cooled by 50 °C', head: 'F = EαΔT × A',
+        steps: [['Find the strain the walls deny', 'αΔT = 17 × 10⁻⁶ × 50 = ' + num(CL_STRAIN)],
+          ['Times E for the stress', 'σ = 120 GPa × ' + num(CL_STRAIN) + ' = ' + num(CL_SIG / 1e6, 0) + ' MPa'],
+          ["Find the bar's area", 'A = π × 20² ÷ 4 = ' + num(CL_A * 1e6, 2) + ' mm²'],
+          ['Times the area for the force', 'F = ' + num(CL_SIG / 1e6, 0) + ' × ' + num(CL_A * 1e6, 2) + ' = ' + grp(CL_F, 0) + ' N']],
+        warn: 'Not ' + num(BUS_G, 1) + ' mm: a length is not a force.' },
+      text: "Now find the pull on the walls. Take copper's E as 120 GPa. You don't need the bar's length. First, find the strain the walls deny: αΔT = " + num(CL_STRAIN) + '. Next, multiply by E for the stress: ' + num(CL_SIG / 1e6, 0) + ' MPa. Then find the area in mm², as for a cable: ' + num(CL_A * 1e6, 2) + ' mm². A MPa is a newton on each mm². Last, multiply: ' + grp(CL_F, 0) + ' N, or ' + num(CL_F / 1000, 1) + ' kN. This holds while the bar stays elastic.' },
     typed({ pic: 'rod', name: 'A tie rod', vb: 172, rdur: 0.8, ans: 'rod', alabel: 'Pull on the plates', unit: 'kN', answer: A_TR, decimals: 1,
       slips: [{ value: A_ST * 200 * TR_DT, hint: 'That is how far it would shrink if free, 0.324 mm. The pull is σ = EαΔT times the area.' },
         { value: TR_SIG / 1e6, hint: 'That is the stress. Multiply by the area in m².' },
@@ -345,35 +378,39 @@
         { value: E_ST * A_ST * 150 * TR_A / 1000, hint: 'The change is 150 − 15 = 135 °C.' },
         { value: Math.round(TR_F), hint: 'That is in newtons. Divide by 1,000 for kN.' }],
       task: "A steel tie rod is 10 mm in diameter and 200 mm long. It is heated from 15 °C to 150 °C and fixed between two rigid plates. Then it cools back to 15 °C. Steel's α is 12 × 10⁻⁶ per °C and its E is 200 GPa. What is the pull on the plates, in kN to one decimal place?",
-      hint: 'σ = EαΔT, then the pull is σ × A. More in Mechanics and materials, lesson 3.',
-      why: 'ΔT = 150 − 15 = 135 °C. σ = 200 × 10⁹ × 12 × 10⁻⁶ × 135 = 324 × 10⁶ Pa. A = π × 0.01² ÷ 4 = 7.854 × 10⁻⁵ m². F = 324 × 10⁶ × 7.854 × 10⁻⁵ = 25,447 N, or 25.4 kN.' }),
+      hint: 'First find the stress with σ = EαΔT. Then multiply by the area. More in Mechanics and materials, lesson 3.',
+      why: 'First, find the fall: ΔT = 150 − 15 = ' + TR_DT + ' °C.\nNext, find the stress: σ = 200 × 10⁹ × 12 × 10⁻⁶ × ' + TR_DT + ' = ' + num(TR_SIG / 1e6, 0) + ' MPa.\nThen find the area: A = π × 10² ÷ 4 = ' + num(TR_A * 1e6, 2) + ' mm².\nLast, multiply: ' + num(TR_SIG / 1e6, 0) + ' × ' + num(TR_A * 1e6, 2) + ' = ' + grp(TR_F, 0) + ' N, or ' + num(A_TR, 1) + ' kN.' }),
     typed({ pic: 'gas', name: 'Mixed: squeezed gas', vb: 232, rdur: 1.6, ans: 'p19', alabel: 'New pressure', unit: 'bar', answer: A_P19, decimals: 2,
       gas: { held: 'Held: the temperature', vmax: 2.5, pmax: 9, from: { V: 2.2, p: 1.75 }, to: { V: 0.625, p: A_P19 },
         vT: ['2.2 m³', '0.625 m³'], pT: ['1.75 bar', num(A_P19, 2) + ' bar'], tT: ['temperature steady', 'temperature steady'], res: ['New pressure: ', ' bar'] },
       slips: [{ value: 1.75 * 0.625 / 2.2, hint: 'Squeezed smaller, its pressure must rise.' }, { value: 1.75 * 2.2, hint: 'p₂ = p₁V₁ ÷ V₂.' }],
       task: '2.2 m³ of gas at 1.75 bar is squeezed at a fixed temperature until it fills 0.625 m³. What is its new pressure, in bar to two decimal places?',
-      hint: 'p₂ = p₁V₁ ÷ V₂.' + MORE3,
-      why: 'p₂ = p₁V₁ ÷ V₂ = 1.75 × 2.2 ÷ 0.625 = 6.16 bar. Less room means more pressure.' }),
+      hint: "It is Boyle's law. Get p₂ on its own: p₂ = p₁V₁ ÷ V₂." + MORE3,
+      why: "First, write Boyle's law: p₁V₁ = p₂V₂.\nNext, get p₂ on its own: p₂ = p₁V₁ ÷ V₂.\nLast, put the numbers in: 1.75 × 2.2 ÷ 0.625 = " + num(A_P19, 2) + ' bar. Less room means more pressure.' }),
+    { show: true, pic: 'steps', name: 'A held volume, worked', vb: 232, dur: 3.6, act: 'Play again',
+      work: { sub: 'held at 0.861 m³, heated from 300 K to 360 K', head: 'p₁ ÷ T₁ = p₂ ÷ T₂',
+        steps: [['Get p₂ on its own', 'p₂ = p₁ × T₂ ÷ T₁'], ['Put the numbers in', 'p₂ = 100 × 360 ÷ 300'], ['Work it out', 'p₂ = ' + num(P_HT) + ' kPa']] },
+      text: 'In a rigid receiver the volume cannot change. So V drops out of the rule, and p ÷ T stays the same. Hotter gas in the same space presses harder. Take the air held at 0.861 m³ and heated from 300 K to 360 K. First, get p₂ on its own: p₂ = p₁ × T₂ ÷ T₁. Next, put the numbers in: 100 × 360 ÷ 300. Last, work it out: ' + num(P_HT) + ' kPa.' },
     typed({ pic: 'gas', name: 'Mixed: a warm receiver', vb: 232, rdur: 1.6, ans: 'p20', alabel: 'New pressure', unit: 'kPa', answer: A_P20, decimals: 0,
       gas: { held: 'Held: the volume', mode: 'tank', vmax: 1, pmax: 900, tlo: 250, thi: 400, from: { p: 600, T: kel(15) }, to: { p: A_P20, T: kel(75) },
         pT: ['600 kPa', A_P20 + ' kPa'], tT: [tK(kel(15)), tK(kel(75))], res: ['New pressure: ', ' kPa'] },
       slips: [{ value: 600 * 75 / 15, hint: 'Gas ratios need kelvin: 15 °C is 288 K and 75 °C is 348 K.' },
         { value: 600 * kel(15) / kel(75), hint: 'Hotter gas in the same space presses harder.' }],
       task: 'A rigid air receiver holds air at 600 kPa absolute and 15 °C. It warms to 75 °C. What is its new pressure, in kPa to the nearest whole number?',
-      hint: 'With the volume fixed, p ÷ T stays the same, in kelvin.' + MORE3,
-      why: 'T₁ = 15 + 273 = 288 K and T₂ = 75 + 273 = 348 K. So p₂ = 600 × 348 ÷ 288 = 725 kPa.' }),
+      hint: 'First turn both temperatures into kelvin. With the volume fixed, p ÷ T stays the same.' + MORE3,
+      why: 'First, turn °C into kelvin: T₁ = 15 + 273 = ' + kel(15) + ' K and T₂ = 75 + 273 = ' + kel(75) + ' K.\nNext, get p₂ on its own: p₂ = p₁ × T₂ ÷ T₁.\nLast, put the numbers in: 600 × ' + kel(75) + ' ÷ ' + kel(15) + ' = ' + A_P20 + ' kPa.' }),
     { kind: 'pick', pic: 'spot', name: 'Spot the slip', vb: (sv) => (sv ? 404 : 364), rdur: 0.8,
       task: 'Which line holds the slip?', read: 'Which line holds the slip?',
       opts: SPOT.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SLIP,
-      hint: 'Check each line against its rule.' + MORE3,
+      hint: 'Start at line 1 and check each line against its rule. Watch the units.' + MORE3,
       hints: {
         'Line 1': 'Line 1 is right. pV ÷ T stays the same, so p₂ is p₁ times V₁ ÷ V₂ times T₂ ÷ T₁.',
         'Line 2': 'Line 2 is right. Squeezed into less room, the pressure rises by V₁ ÷ V₂, and ' + num(SP_V1) + ' ÷ ' + num(SP_V2) + ' is ' + num(SP_VR) + '.',
         'Line 4': 'Line 4 is right. It multiplies the figures above it as written, and ' + SP_P1 + ' × ' + num(SP_VR) + ' × ' + num(SPOT.tr) + ' is ' + grp(SPOT.p2) + '. The slip is in one of the figures it uses.',
       },
-      why: 'Line 3 uses Celsius. Gas ratios need kelvin. ' + SP_C1 + ' °C is ' + kel(SP_C1) + ' K and ' + SP_C2 + ' °C is ' + kel(SP_C2) + ' K. So line 3 should read T₂ ÷ T₁ = ' +
-        kel(SP_C2) + ' ÷ ' + kel(SP_C1) + ' = ' + num(SPOT_OK.tr) + '. Then p₂ = ' + SP_P1 + ' × ' + num(SP_VR) + ' × ' + num(SPOT_OK.tr) + ' = ' + grp(SPOT_OK.p2) +
-        ' kPa. The Celsius slip gave ' + grp(SPOT.p2) + ' kPa, seven and a half times too high.' },
+      why: 'First, spot the slip: line 3 uses Celsius, but gas ratios need kelvin.\nNext, fix it: ' + SP_C1 + ' °C is ' + kel(SP_C1) + ' K and ' + SP_C2 + ' °C is ' + kel(SP_C2) + ' K, so T₂ ÷ T₁ = ' +
+        kel(SP_C2) + ' ÷ ' + kel(SP_C1) + ' = ' + num(SPOT_OK.tr) + '.\nLast, redo line 4: p₂ = ' + SP_P1 + ' × ' + num(SP_VR) + ' × ' + num(SPOT_OK.tr) + ' = ' + grp(SPOT_OK.p2) +
+        ' kPa. The Celsius slip gave ' + grp(SPOT.p2) + ' kPa, ' + num(SPOT.p2 / SPOT_OK.p2) + ' times too high.' },
   ];
   const FINISH = 'A solid grows by αLΔT, and held tight it locks in σ = EαΔT. Heat warms by mcΔT and melts by mL. A gas keeps pV ÷ T fixed, with T in kelvin, so pV = mRT. And cp = cv + R.';
 
@@ -761,12 +798,8 @@
       part(va, 0, () => tx(20 + r[0] * k + 6, y + 21, grp(r[0]) + ' J', 't', 'start'));
     });
     if (show) {
-      const pa = demo(2.9, 3.6), share = F.W / 2500;
-      tx(8, 176, 'Each second, against the 2.5 kW put in', 'ta', 'start');
-      box(20, 184, 300, 16, 'track', 3);
-      if (pa > 0.001) box(20, 184, 300 * share * pa, 16, 'seg', 3);
-      part(pa, 0, () => { tx(20, 218, num(F.W / 1000, 2) + ' kW removed, ' + num(100 * share, 1) + '%', 't', 'start'); tx(320, 218, '2.5 kW', 't', 'end'); });
-      REC.said = 'Three bars of heat taken out of each half kilogram of water: cooling the water, freezing it, and cooling the ice. Freezing is by far the biggest. Below, the heat removed each second against the 2.5 kW put in.';
+      tx(8, 180, 'one batch: ' + num(F.m) + ' kg of water every ' + num(F.secs / 60) + ' minutes', 'mu', 'start');
+      REC.said = 'Three bars of heat taken out of each half kilogram of water: cooling the water from ' + F.tin + ' degrees, freezing it, and cooling the ice to minus ' + num(-F.tout) + '. Freezing is by far the biggest. One batch takes ' + num(F.secs / 60) + ' minutes.';
     } else {
       tx(20, 176, 'c: water 4187, ice 2100 J/kg K', 'mu', 'start');
       tx(20, 196, 'L: 335 kJ/kg, 1 kg every 5 minutes', 'mu', 'start');
@@ -850,22 +883,23 @@
   }
   function drawCp() {
     const a = demo(0.5, 2.8), kB = 0.15;
-    tx(70, 22, 'fixed volume', 'tb'); tx(250, 22, 'fixed pressure', 'tb');
-    miniCyl(30, 80, 150, 62, 'lock', 300 + a);
-    const top = miniCyl(210, 80, 150, 62 + 12 * a, 'load', 300 + a);
-    tx(250, 38, 'rise drawn larger', 'mu');
+    tx(170, 24, 'cp = cv + R', 'big');
+    tx(70, 48, 'fixed volume', 'tb'); tx(250, 48, 'fixed pressure', 'tb');
+    miniCyl(30, 80, 176, 62, 'lock', 300 + a);
+    const top = miniCyl(210, 80, 176, 62 + 12 * a, 'load', 300 + a);
+    tx(250, 64, 'rise drawn larger', 'mu');
     if (a > 0.1) arrow(302, top + 4, 302, top - 16);
-    swapT(70, 186, tK(300), tK(301), a, 'tb'); swapT(250, 186, tK(300), tK(301), a, 'tb');
+    swapT(70, 212, tK(300), tK(301), a, 'tb'); swapT(250, 212, tK(300), tK(301), a, 'tb');
     REC.temps.push(tK(300), tK(301));
-    tx(8, 212, 'heat for each kg, to warm it by 1 K', 'ta', 'start');
-    box(20, 220, Math.max(0.5, 650 * kB * a), 16, 'seg', 2);
-    box(180, 220, Math.max(0.5, 650 * kB * a), 16, 'seg', 2);
-    if (a > 0.005) box(180 + 650 * kB * a, 220, 260 * kB * a, 16, 'segR', 2);
-    tx(20, 254, 'cv = 650 J', 't', 'start');
-    tx(180, 254, 'cv 650 J + R 260 J', 't', 'start');
-    tx(180, 272, 'cp = ' + CP_EX + ' J', 'tb', 'start');
+    tx(8, 238, 'heat for each kg, to warm it by 1 K', 'ta', 'start');
+    box(20, 246, Math.max(0.5, 650 * kB * a), 16, 'seg', 2);
+    box(180, 246, Math.max(0.5, 650 * kB * a), 16, 'seg', 2);
+    if (a > 0.005) box(180 + 650 * kB * a, 246, 260 * kB * a, 16, 'segR', 2);
+    tx(20, 280, 'cv = 650 J', 't', 'start');
+    tx(180, 280, 'cv 650 J + R 260 J', 't', 'start');
+    tx(180, 298, 'cp = ' + CP_EX + ' J', 'tb', 'start');
     REC.bars = { left: 650, right: 650 + 260 };
-    REC.said = 'Two cylinders of the same gas over heaters, each warmed by 1 K. The left piston is pinned; the right one carries a load and rises. Below, the heat for each kilogram: 650 J on the left, and 650 J plus R, 260 J, on the right.';
+    REC.said = 'The rule cp = cv + R at the top. Two cylinders of the same gas over heaters, each warmed by 1 K. The left piston is pinned; the right one carries a load and rises. Below, the heat for each kilogram: 650 J on the left, and 650 J plus R, 260 J, on the right.';
   }
   function drawCpDo() {
     const k = 0.2;
@@ -924,9 +958,57 @@
       (sv ? ' Line ' + SLIP + ' is outlined in red. It holds the slip. The right new pressure is ' + grp(SPOT_OK.p2) + ' kPa.' : ' One line holds a slip.');
   }
 
+  // ---------- rules and worked steps ----------
+  // A rule: the formula large, each symbol read out in words, then the rule used at once on an example.
+  function drawRule(d) {
+    const R = d.rule, n = R.sym.length;
+    part(arr(0.4), 0, () => tx(170, 36, R.eq, 'big'));
+    R.sym.forEach((s, k) => part(arr(1.0 + 0.3 * k), 0, () => { tx(112, 74 + 24 * k, s[0], 'tb', 'end'); tx(124, 74 + 24 * k, s[1], 't', 'start'); }));
+    const y0 = 74 + 24 * n + 16, tf = 1.0 + 0.3 * n + 0.3;
+    part(arr(tf), 0, () => R.foot.forEach((s, k) => tx(170, y0 + 22 * k, s, k === 0 ? 'mu' : k === R.foot.length - 1 ? 'nv' : 't')));
+    REC.said = 'The rule ' + R.eq + '. ' + R.sym.map((s) => s[0] + ' is ' + s[1]).join('; ') + '. ' + R.foot.join(' ');
+  }
+  // A worked example as numbered steps, each a short imperative label and the whole expression written again.
+  function drawSteps(d) {
+    const W = d.work, n = W.steps.length, slots = n + (W.warn ? 1 : 0), gap = (d.dur - 0.95) / slots, at0 = (k) => 0.4 + gap * k;
+    part(arr(at0(0)), 0, () => { tx(170, 20, W.sub, 'mu'); tx(170, 52, W.head, 'big'); });
+    W.steps.forEach((s, j) => {
+      const y = 92 + 52 * j;
+      part(arr(at0(j + 1)), 0, () => { tx(16, y, (j + 1) + '   ' + s[0], 'ta', 'start'); tx(34, y + 24, s[1], j === n - 1 ? 'wlr' : 'wl', 'start'); });
+    });
+    if (W.warn) part(arr(at0(slots)), 0, () => tx(16, 92 + 52 * n - 4, W.warn, 'wn', 'start'));
+    REC.said = W.sub + '. ' + W.head + '. ' + W.steps.map((s, j) => 'Step ' + (j + 1) + ', ' + s[0] + ': ' + s[1] + '.').join(' ') + (W.warn ? ' ' + W.warn : '');
+  }
+  // Kelvin and Celsius on one scale: the same steps, with kelvin starting 273 lower.
+  function drawKelvin() {
+    const X = (k) => 40 + k / 400 * 250, Y = 80;
+    part(arr(0.4), 0, () => {
+      ln(X(0), Y, X(400), Y, 'ax');
+      [0, 100, 200, 300, 400].forEach((k) => { ln(X(k), Y - 6, X(k), Y + 6, 'tick'); tx(X(k), Y - 14, num(k), 'tk'); tx(X(k), Y + 24, num(k - ABS), 'tk'); });
+      tx(304, Y - 14, 'K', 'tb', 'start'); tx(304, Y + 24, '°C', 'tb', 'start');
+    });
+    part(arr(1.1), 0, () => { brkH(X(0), X(ABS), 40, false); tx((X(0) + X(ABS)) / 2, 32, 'add ' + ABS, 'ta'); circ(X(0), Y, 5, 'dot'); circ(X(ABS), Y, 5, 'dot'); });
+    part(arr(1.7), 0, () => tx(16, 136, 'absolute zero: 0 K is ' + num(-ABS) + ' °C', 't', 'start'));
+    part(arr(2.1), 0, () => tx(16, 158, 'ice melts: ' + ABS + ' K is 0 °C', 't', 'start'));
+    part(arr(2.6), 0, () => tx(16, 192, '17 °C + ' + ABS + ' = ' + kel(17) + ' K', 'wlr', 'start'));
+    REC.said = 'One scale marked in kelvin above and Celsius below. 0 K sits at ' + num(-ABS) + ' °C, absolute zero, and ' + ABS + ' K at 0 °C, where ice melts: add ' + ABS + ' to go from Celsius to kelvin. So 17 °C is ' + kel(17) + ' K.';
+  }
+  // Efficiency: the useful heat taken out each second against the power put in.
+  function drawEffShow() {
+    const F = FZ1, share = F.W / 2500, g = demo(0.6, 2.0);
+    tx(8, 20, 'useful heat out ÷ power in', 'ta', 'start');
+    box(20, 32, 300, 18, 'track', 3);
+    if (g > 0.001) box(20, 32, 300 * share * g, 18, 'seg', 3);
+    tx(20, 72, num(F.W, 0) + ' W out', 't', 'start'); tx(320, 72, '2500 W in', 't', 'end');
+    part(arr(2.0), 0, () => tx(20, 106, num(F.W, 0) + ' ÷ 2500 = ' + num(share, 3), 'wl', 'start'));
+    part(arr(2.6), 0, () => tx(20, 136, num(share, 3) + ' × 100 = ' + num(100 * share, 1) + '%', 'wlr', 'start'));
+    REC.said = 'A bar for the 2500 W put in, filled to the ' + num(F.W, 0) + ' W of useful heat taken out. ' + num(F.W, 0) + ' ÷ 2500 = ' + num(share, 3) + ', which is ' + num(100 * share, 1) + ' percent.';
+  }
+
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
   const PIC = { bus: drawBus, brass: drawBrass, melt: drawMelt, freeze: drawFreeze, eff: drawEff, boyle: drawBoyle, charles: drawCharles,
-    main: drawMain, gas: drawGas, cp: drawCp, cpdo: drawCpDo, clamp: drawClamp, rod: drawRod, spot: drawSpot };
+    main: drawMain, gas: drawGas, cp: drawCp, cpdo: drawCpDo, clamp: drawClamp, rod: drawRod, spot: drawSpot,
+    rule: drawRule, steps: drawSteps, kelvin: drawKelvin, effshow: drawEffShow };
   function scene(i, st) {
     const d = STEPS[i];
     art.textContent = '';

@@ -201,39 +201,57 @@
   }
   const BL = bleed(true), BOK = bleed(false);
 
+  // ---------- the words, worked from the same constants ----------
+  const uF = (c) => num(c / 1e6);                                 // μF written in farads
+  const EM1 = num(E_1, 3);                                        // e^(−1) on a calculator: 0.368
+  const RSER = CS.reduce((a, c) => a + 1 / c, 0);                 // 1/C for the series chain
+  const QSU = num(QSER * 1000, 0);                                // its charge in μC: 600
+  const QMU = grp(Math.round(QMIX * 1000));                       // the network's charge in μC: 8,000
+  const SW = wkSer(), NW = wkNet();
+  const PT = WK_P.C[0] + WK_P.C[1], PQ = PT * WK_P.V;             // the parallel example: 80 μF, 1,920 μC
+  const FILL = { R: 1, C: C0 }, TAU0 = tauOf(FILL.R, FILL.C);     // the charging and discharging pair: 100 s
+  const TD2 = 2 * TAU0;                                           // the discharge screen's still: two time constants
+
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   const STEPS = [
-    { show: true, pic: 'cap', name: 'A capacitor stores charge', vb: 310, dur: 3.0,
-      text: 'A capacitor is two metal plates with an insulator between them. The *capacitance* C is the charge held for each volt, so Q = CV. Here C is 100 μF, or 0.0001 F, so 10 V puts 1.0 mC on it. Each bit of charge costs its charge times the voltage already there. That cost is a thin strip under the line. The strips fill the shaded triangle, ½QV = ½CV². At 10 V that is 5.0 mJ.',
-      still: { V: 10 } },
+    { show: true, pic: 'capq', name: 'A capacitor stores charge', vb: 310, dur: 4.0,
+      text: `A capacitor is two metal plates with an insulator between them. How much charge does it hold? The rule: Q = CV, charge equals capacitance times voltage. The *capacitance* C is just the charge it holds for each volt. Take ${C0} μF on ${VS} V. First, turn μF into F: ${uF(C0)} F. Next, multiply by the volts: Q = ${uF(C0)} × ${VS} = ${num(C0 / 1e6 * VS)} C. Last, write it in mC: ${num(qOf(C0, VS), 1)} mC.` },
+    { show: true, pic: 'cap', name: 'The energy it stores', vb: 310, dur: 3.0,
+      text: `How much energy does it store? The rule: W = ½CV², read "half C V squared". It is half because each bit of charge goes on against a voltage still rising, the shaded triangle. Take the ${C0} μF on ${VS} V. W = ½ × ${uF(C0)} × ${VS}² = ${num(EJ(C0, VS))} J, or ${fE(wOf(C0, VS))} mJ. Drag the voltage: twice the volts store four times the energy.`,
+      read: `How much energy does it store? The rule: W = ½CV², read "half C V squared". It is half because each bit of charge goes on against a voltage still rising, the shaded triangle. At ${VS} V the ${C0} μF stores ½ × ${uF(C0)} × ${VS}² = ${num(EJ(C0, VS))} J, or ${fE(wOf(C0, VS))} mJ. Twice the volts store four times the energy.`,
+      still: { V: VS } },
     { show: true, pic: 'capw', name: 'Working out the energy', vb: 310, dur: 4.2, wk: WK_E,
-      text: 'To find the energy, put C in farads into ½CV². Then turn joules into mJ. Take a 220 μF capacitor on 10 V. First, 220 μF is 0.00022 F. Next, square the voltage: 10² is 100. Then ½ × 0.00022 × 100 = 0.011 J. Last, multiply by 1,000 to get mJ. It stores 11.0 mJ.' },
+      text: `To find the energy, put C in farads into ½CV². Take a ${WK_E.C} μF capacitor on ${WK_E.V} V. First, turn μF into F: ${WK_E.C} μF = ${uF(WK_E.C)} F. Next, put it in the rule: W = ½ × ${uF(WK_E.C)} × ${WK_E.V}² = ${num(EJ(WK_E.C, WK_E.V))} J. Last, multiply by 1,000 for mJ. It stores ${num(wOf(WK_E.C, WK_E.V), 1)} mJ.` },
     { kind: 'typed', pic: 'cap', name: 'Energy in 470 μF', vb: 310, rdur: 0.8,
       ans: 'e470', alabel: 'Energy stored', unit: 'mJ', answer: A_E470, decimals: 1, want: '23.5 mJ', mark: '23.5 mJ',
       slips: [{ value: +(2 * wOf(CA, VS)).toFixed(1), hint: 'The charge goes on against a rising voltage, so it is half of CV².' },
         { value: +(wOf(CA, VS) / 1000).toFixed(4), hint: 'That is in joules. Multiply by 1,000 for mJ.' },
         { value: qOf(CA, VS), hint: 'That is the charge, CV. The energy is ½CV².' }],
       task: 'A 470 μF capacitor sits on 10 V. How much energy does it store, in mJ to one decimal place?',
-      hint: 'Use ½CV², with C in farads. Then turn joules into mJ.',
-      why: '470 μF is 0.00047 F. So ½ × 0.00047 × 10² = 0.0235 J. Multiply by 1,000 and that is 23.5 mJ.' },
+      hint: 'First turn 470 μF into farads. Then put C and V into ½CV².',
+      why: `First, turn μF into F: C = ${CA} μF = ${uF(CA)} F. Next, put it in the rule: W = ½ × ${uF(CA)} × ${VS}² = ${num(EJ(CA, VS))} J. Last, write it in mJ: W = ${num(EJ(CA, VS))} × 1,000 = ${num(A_E470, 1)} mJ.` },
     { show: true, pic: 'par', name: 'Capacitors in parallel', vb: 236, dur: 3.0,
-      text: 'Capacitors swap the resistor rules. Here 100, 220 and 470 μF sit side by side across 10 V. Each has the full 10 V across it, so each holds its own charge, Q = CV. The bars show those charges, longest for the biggest capacitor. The charges add because the voltage is the same. So the capacitances add too. The three act as one capacitor, all three added together.',
+      text: `What do capacitors side by side make? One bigger capacitor. The rule: in parallel, the capacitances add, C = C₁ + C₂ + C₃. It is the series rule for resistors, swapped over. It works because each has the full ${VS} V, so each holds its own charge, and the charges add. Here ${CS[0]}, ${CS[1]} and ${CS[2]} μF sit across ${VS} V. The bars show each charge. Press Combine to make the three one.`,
+      read: `What do capacitors side by side make? One bigger capacitor. In parallel, the capacitances add, C = C₁ + C₂ + C₃. It is the series rule for resistors, swapped over. Each has the full ${VS} V, so each holds its own charge, and the charges add. Here ${CS[0]}, ${CS[1]} and ${CS[2]} μF across ${VS} V combine into one capacitor, all three added, their charge bars end to end.`,
       still: () => { PAR = 1; parFrom = 1; phase = 'free'; T = Infinity; } },
     { show: true, pic: 'parw', name: 'A parallel total', vb: 206, dur: 4.0,
-      text: 'In parallel, add the capacitances first. Then Q = CV gives the total charge. Take 47 μF and 33 μF side by side on 24 V. Add them: 47 + 33 = 80 μF. Multiply by the voltage: 80 μF × 24 V = 1,920 μC. Microfarads times volts gives microcoulombs. Divide by 1,000 to get mC. Together they hold 1.92 mC.' },
+      text: `In parallel, add the capacitances, then use Q = CV. Take ${WK_P.C[0]} μF and ${WK_P.C[1]} μF side by side on ${WK_P.V} V. First, add them: ${WK_P.C[0]} + ${WK_P.C[1]} = ${PT} μF. Next, multiply by the volts: ${PT} × ${WK_P.V} = ${grp(PQ)} μC. Microfarads times volts give microcoulombs. Last, divide by 1,000 for mC. Together they hold ${num(PQ / 1000, 2)} mC.` },
     { kind: 'typed', pic: 'par', name: 'The total charge', vb: 170, rdur: 0.8,
       ans: 'qpar', alabel: 'Total charge', unit: 'mC', answer: A_QPAR, decimals: 1, want: '7.9 mC', mark: '7.9 mC',
       slips: [{ value: +qOf(CSER, VS).toFixed(1), hint: 'That uses reciprocals, the series rule. In parallel, capacitances add.' },
         { value: Math.round(CPAR * VS), hint: 'That is in μC. Divide by 1,000 for mC.' },
         { value: QP[2], hint: 'That is the 470 μF alone. Each capacitor holds its own charge, so add all three.' }],
       task: 'The three capacitors sit in parallel across 10 V. What total charge do they hold, in mC to one decimal place?',
-      hint: 'In parallel the capacitances add. Then use Q = CV.',
-      why: 'In parallel each has the full 10 V. So the capacitances add, 100 + 220 + 470 = 790 μF. Then 790 μF × 10 V = 7,900 μC, which is 7.9 mC.' },
+      hint: 'In parallel the capacitances just add. Add all three first, then use Q = CV.',
+      why: `First, add the capacitances: C = ${CS.join(' + ')} = ${CPAR} μF. Next, multiply by the volts: Q = ${CPAR} × ${VS} = ${grp(CPAR * VS)} μC. Last, write it in mC: Q = ${grp(CPAR * VS)} ÷ 1,000 = ${num(A_QPAR, 1)} mC.` },
     { show: true, pic: 'ser', name: 'Capacitors in series', vb: 236, dur: 3.2,
-      text: 'In series, each capacitor carries the same charge. The charge that leaves one plate lands on the next, so each holds 0.600 mC. Each voltage is that charge ÷ its capacitance, and the voltages add to 10 V. The supply ÷ the one charge is 1 ÷ the chain\'s capacitance, so 10 V ÷ 0.600 mC = 1 ÷ 60.0 μF. Each share ÷ the charge is 1 ÷ its own C. So the reciprocals add.',
+      text: `What do capacitors in a row make? A smaller capacitor. The rule: in series, the reciprocals add, 1/C = 1/C₁ + 1/C₂ + 1/C₃. Read it as "one over the total is one over each, added". It is the parallel rule for resistors, swapped over. First, add the reciprocals: ${CS.map((c) => '1/' + c).join(' + ')} = ${num(RSER, 5)}. Next, turn it over: C = ${num(CSER, 1)} μF. Press Combine to see the one capacitor.`,
+      read: `What do capacitors in a row make? A smaller capacitor. In series, the reciprocals add, 1/C = 1/C₁ + 1/C₂ + 1/C₃: one over the total is one over each, added. It is the parallel rule for resistors, swapped over. Here ${CS.map((c) => '1/' + c).join(' + ')} = ${num(RSER, 5)}, so C = ${num(CSER, 1)} μF. Combined, the three become that one ${num(CSER, 1)} μF capacitor.`,
       still: () => { SER = 1; serFrom = 1; phase = 'free'; T = Infinity; } },
+    { show: true, pic: 'serq', name: 'The same charge on each', vb: 236, dur: 3.2,
+      text: `Now open the chain out again. What does each capacitor hold? The charge that leaves one plate lands on the next. So each carries the same ${num(QSER, 3)} mC. Each voltage is V = Q ÷ C, its charge over its own capacitance. So the smallest capacitor takes the biggest share: ${QSU} μC ÷ ${CS[0]} μF = ${num(VSER[0], 2)} V. The shares add back to the ${VS} V, just like volt drops round a series circuit.` },
     { show: true, pic: 'serw', name: 'One capacitor\'s voltage', vb: 236, dur: 4.2,
-      text: 'In series, every capacitor carries the same charge. Each one\'s voltage is that charge ÷ its own capacitance. Put the charge in μC, so μC ÷ μF gives volts. Take 10 μF and 40 μF in series on 25 V, each carrying 0.200 mC. That is 200 μC. The 10 μF takes 200 ÷ 10 = 20.0 V. The 40 μF takes 200 ÷ 40 = 5.00 V. They add to 25 V, the supply. The smaller capacitor takes the larger share.' },
+      text: `To find one capacitor's voltage, divide its charge by its own capacitance. Take ${WK_S.C[0]} μF and ${WK_S.C[1]} μF in series on ${WK_S.V} V, each carrying ${num(SW.q / 1000, 3)} mC. First, write the charge in μC: ${num(SW.q)} μC. Next, the ${WK_S.C[0]} μF: ${num(SW.q)} ÷ ${WK_S.C[0]} = ${s3(SW.v[0])} V. Last, the ${WK_S.C[1]} μF: ${num(SW.q)} ÷ ${WK_S.C[1]} = ${s3(SW.v[1])} V. They add to ${WK_S.V} V, the supply. The smaller capacitor takes the larger share.` },
     { kind: 'typed', pic: 'ser', name: 'The 220 μF\'s voltage', vb: 142, rdur: 0.8,
       ans: 'v220', alabel: 'Voltage', unit: 'V', answer: A_V220, decimals: 2, want: '2.73 V', mark: '2.73 V',
       slips: [{ value: VS, hint: 'That is the parallel case. In series the 10 V is shared out.' },
@@ -241,13 +259,16 @@
         { value: +(VS * 220 / CPAR).toFixed(2), hint: 'That is the resistor habit. In series the smaller capacitor takes the larger voltage.' },
         { value: +VSER[0].toFixed(2), hint: 'That is the 100 μF\'s share. Use 220 μF.' }],
       task: 'In the series chain each capacitor carries 0.600 mC. What voltage is across the 220 μF, in V to two decimal places?',
-      hint: 'Each capacitor\'s voltage is its charge ÷ its capacitance. More in AC circuits, lesson 5.',
-      why: '0.600 mC is 600 μC. So 600 μC ÷ 220 μF = 2.73 V. The 100 μF takes 6.00 V and the 470 μF takes 1.28 V.' },
+      hint: 'First write 0.600 mC in μC. Then divide by the 220 μF.',
+      why: `First, write the charge in μC: Q = ${num(QSER, 3)} mC = ${QSU} μC. Next, divide by its capacitance: V = ${QSU} ÷ ${CS[1]} = ${num(A_V220, 2)} V. Last, check the shares: the smaller ${CS[0]} μF takes more, ${num(VSER[0], 2)} V, and the bigger ${CS[2]} μF less, ${num(VSER[2], 2)} V.` },
     { show: true, pic: 'mix', name: 'A mixed network', vb: 196, dur: 3.0,
-      text: 'Collapse a mixed network one group at a time. C₁, 20 μF, sits in parallel with C₂, 30 μF. In parallel they add, so the pair is 50 μF. The resistor way would give 12 μF, the slip to watch for. The pair is in series with C₃, 100 μF. For two in series, take product over sum, 50 × 100 ÷ 150 = 33.3 μF. On 240 V that holds 8.0 mC. C₃ and the pair are in series, so each carries the full 8.0 mC.',
+      text: `How do you find one capacitor for a whole network? Collapse it one group at a time. First, C₁ and C₂ are in parallel, so add them: ${C1} + ${C2} = ${CPAIR} μF. Next, that pair is in series with C₃. For two in series, multiply them and divide by their sum: ${CPAIR} × ${C3} ÷ ${CPAIR + C3} = ${num(CMIX, 1)} μF. Last, Q = CV = ${num(CMIX, 1)} × ${VM} = ${QMU} μC, or ${num(QMIX, 1)} mC. Press Collapse to take each step.`,
+      read: `How do you find one capacitor for a whole network? Collapse it one group at a time. C₁ and C₂, ${C1} and ${C2} μF in parallel, add to ${CPAIR} μF, not the ${CRES} μF the resistor rule gives. That pair in series with C₃, ${C3} μF, makes ${CPAIR} × ${C3} ÷ ${CPAIR + C3} = ${num(CMIX, 1)} μF. On ${VM} V it holds ${num(QMIX, 1)} mC. Opened out, C₃ and the pair each carry that ${num(QMIX, 1)} mC.`,
       still: () => { MIX = 3; mixFrom = [0, 0, 1]; mixSeen = 3; phase = 'free'; T = Infinity; } },
+    { show: true, pic: 'mixq', name: 'Each part carries the charge', vb: 196, dur: 3.6,
+      text: `Now open the network out again. Where does that ${num(QMIX, 1)} mC go? C₃ and the pair sit in series. Parts in series carry the same charge, just as the three in a row did. So C₃ carries the whole ${num(QMIX, 1)} mC, and so does the pair. That is the charge you divide by a part's own capacitance to find its voltage.` },
     { show: true, pic: 'netv', name: 'The voltage across one part', vb: 214, dur: 4.4,
-      text: 'To find the voltage across one part of a network, find that part\'s capacitance. Then divide its charge by it. Take 10 μF in parallel with 50 μF, in series with 30 μF, on 300 V. The network holds 6.0 mC, and each series part carries all of it. The pair is 10 + 50 = 60 μF. 6.0 mC is 6,000 μC. So the pair takes 6,000 ÷ 60 = 100 V. The 30 μF takes 6,000 ÷ 30 = 200 V. The two add to 300 V.' },
+      text: `To find the voltage across one part, use V = Q ÷ C for that part. Take ${WK_N.a} μF and ${WK_N.b} μF in parallel, in series with ${WK_N.c} μF, on ${WK_N.V} V. The network holds ${num(NW.q / 1000, 1)} mC, and each series part carries all of it. First, find the pair: ${WK_N.a} + ${WK_N.b} = ${NW.pair} μF. Next, write the charge in μC: ${grp(NW.q)} μC. Last, divide: the pair takes ${grp(NW.q)} ÷ ${NW.pair} = ${NW.vp} V. The ${WK_N.c} μF takes ${grp(NW.q)} ÷ ${WK_N.c} = ${NW.vc} V.` },
     { kind: 'typed', pic: 'mix', name: 'The pair\'s voltage', vb: 196, rdur: 0.8,
       ans: 'vpair', alabel: 'Voltage across the pair', unit: 'V', answer: A_VPAIR, decimals: 0, want: '160 V', mark: '160 V',
       slips: [{ value: VC3, hint: 'That is C₃\'s share. The pair is 50 μF, so 8.0 mC ÷ 50 μF.' },
@@ -255,64 +276,69 @@
         { value: VM, hint: 'The pair shares the 240 V with C₃.' },
         { value: Math.round(VM * C3 / (CRES + C3)), hint: 'That takes the pair as 12 μF, the resistor way. In parallel the pair is 20 + 30 = 50 μF.' }],
       task: 'C₃ and the pair each carry 8.0 mC. What voltage is across the pair, in V?',
-      hint: 'The pair is 20 + 30 = 50 μF. Its voltage is its charge ÷ 50 μF.',
-      why: 'The pair is 50 μF and carries 8.0 mC, which is 8,000 μC. So 8,000 μC ÷ 50 μF = 160 V. C₃ takes 8,000 ÷ 100 = 80 V, and the two add back to 240 V.' },
-    { show: true, pic: 'rc', name: 'The charging curve', vb: 314, dur: 3.6,
-      text: 'At switch-on all 10 V is across R, so 10 V ÷ R flows. That current ÷ C sets the first rise, 10 ÷ RC volts a second. The dashed tangent keeps that rate. It reaches 10 V in RC seconds. But the rise slows as the capacitor fills, along v = 10(1 − e^(−t/RC)). At t = RC that is 1 − e^(−1) = 0.632, or 63%. That time is the *time constant*. A bigger R or C stretches it all.',
-      read: 'At switch-on all 10 V is across R, so 10 V ÷ R flows. That current ÷ C sets the first rise, 10 ÷ RC volts a second. The dashed tangent keeps that rate and reaches 10 V at t = RC. That time is the time constant. The rise slows along v = 10(1 − e^(−t/RC)), to 0.632 or 63% at t = RC. At 1 MΩ and 100 μF that is 100 s and 6.32 V. A bigger R or C stretches both together.',
-      still: { R: 1, C: 100, t: 100 } },
+      hint: 'First find the pair\'s capacitance: in parallel, just add. Then divide its charge by it.',
+      why: `First, find the pair: C = ${C1} + ${C2} = ${CPAIR} μF. Next, write the charge in μC: ${num(QMIX, 1)} mC = ${QMU} μC. Last, divide: V = ${QMU} ÷ ${CPAIR} = ${A_VPAIR} V. C₃ takes ${QMU} ÷ ${C3} = ${num(VC3)} V, and the two add back to ${VM} V.` },
+    { show: true, pic: 'fill', name: 'Charging through a resistor', vb: 218, dur: 3.4,
+      text: `How fast does a capacitor fill through a resistor? At switch-on it is empty, so all ${VS} V sits across R. The most current flows: ${VS} V ÷ ${num(FILL.R)} MΩ = ${num(VS / FILL.R)} μA. As it fills, its own voltage pushes back. Less voltage is left across R, so less current flows, and the rise slows. So the curve starts steep and flattens out. It creeps towards ${VS} V but never quite gets there.` },
+    { show: true, pic: 'rc', name: 'The time constant', vb: 314, dur: 3.6,
+      text: `How long does the filling take? The *time constant* tells you. It is just R × C. The rule: in one time constant, the capacitor reaches 63% of the supply. Take ${num(FILL.R)} MΩ and ${FILL.C} μF. First, RC = ${num(FILL.R)} × ${FILL.C} = ${TAU0} s. Next, 63% of ${VS} V is ${num(vUpT(TAU0, TAU0), 2)} V. Drag R or C: the curve stretches, and 63% stays at t = RC.`,
+      read: `How long does the filling take? The time constant tells you. It is just R × C. In one time constant, the capacitor reaches 63% of the supply. At ${num(FILL.R)} MΩ and ${FILL.C} μF, RC = ${TAU0} s, and the voltage then is ${num(vUpT(TAU0, TAU0), 2)} V. A bigger R or C stretches the curve, and 63% stays at t = RC.`,
+      still: { R: FILL.R, C: FILL.C, t: TAU0 } },
     { show: true, pic: 'circw', name: 'Working out RC', vb: 120, dur: 3.8,
-      text: 'The time constant is R × C, with R in ohms and C in farads. The answer comes out in seconds. Take 2.0 MΩ charging 47 μF. 2.0 MΩ is 2,000,000 Ω. 47 μF is 0.000047 F. So RC = 2,000,000 × 0.000047 = 94 s. The million and the millionth cancel. So megohms times microfarads gives seconds straight away: 2.0 × 47 = 94 s.' },
+      text: `The time constant is R × C, with R in ohms and C in farads, giving seconds. Take ${num(WK_T.R, 1)} MΩ charging ${WK_T.C} μF. First, turn MΩ into Ω: ${grp(WK_T.R * 1e6)} Ω. Next, turn μF into F: ${uF(WK_T.C)} F. Last, multiply: RC = ${grp(WK_T.R * 1e6)} × ${uF(WK_T.C)} = ${num(WK_T.R * WK_T.C)} s. The million and the millionth cancel, as they do when mA × kΩ gives volts. So MΩ × μF gives seconds straight away: ${num(WK_T.R, 1)} × ${WK_T.C} = ${num(WK_T.R * WK_T.C)} s.` },
     { kind: 'typed', pic: 'circ', name: 'The time constant', vb: 120, rdur: 0.8,
       ans: 'tau', alabel: 'Time constant', unit: 's', answer: A_TAU, decimals: 0, want: '330 s', mark: '330 s',
       slips: [{ value: 1.5 * 220 * 1e6, hint: '220 μF is 0.00022 F, not 220 F.' },
         { value: +(1.5 * 220e-6).toFixed(5), hint: '1.5 MΩ is 1,500,000 Ω.' },
         { value: Math.round(A_TAU * (1 - E_1)), hint: 'That is 63% of the time constant. The time constant itself is R × C in seconds.' }],
       task: 'A 1.5 MΩ resistor charges a 220 μF capacitor. What is the time constant, in s?',
-      hint: 'Multiply R in ohms by C in farads.',
-      why: '1.5 MΩ is 1,500,000 Ω and 220 μF is 0.00022 F. So RC = 1,500,000 × 0.00022 = 330 s. Megohms times microfarads gives seconds straight away.' },
-    { show: true, pic: 'dis', name: 'Discharging', vb: 336, dur: 3.6,
-      text: 'Now the full capacitor, at 10 V, is switched across the 1 MΩ alone. Its own voltage drives the current, v ÷ R. So it empties fastest at first, then slows, along v = 10e^(−t/RC). At t = RC, e^(−1) = 0.368 of the voltage is left, or 37%. The current plot shows both currents. Each starts at 10 μA and falls the same way. The discharge current flows the other way, so it sits below the axis.',
-      still: { td: 200 } },
+      hint: 'First turn R into ohms and C into farads. Then multiply.',
+      why: `First, turn R into ohms: 1.5 MΩ = ${grp(1.5e6)} Ω. Next, turn C into farads: 220 μF = ${uF(220)} F. Last, multiply: RC = ${grp(1.5e6)} × ${uF(220)} = ${A_TAU} s. The shortcut agrees: 1.5 × 220 = ${A_TAU} s.` },
+    { show: true, pic: 'disq', name: 'Discharging', vb: 206, dur: 3.8,
+      text: `Now switch the full capacitor across the ${num(FILL.R)} MΩ alone. Its own voltage drives the current, v ÷ R. As it empties, that push drops, so it slows down. The rule: in one time constant, the voltage falls to 37% of its start. That is the 63% turned round: 100% − 63% = 37%. The exact share is e^(−1), read "e to the minus one". On a calculator it is ${EM1}. Here RC = ${num(FILL.R)} × ${FILL.C} = ${TAU0} s.` },
+    { show: true, pic: 'dis', name: 'The current dies away', vb: 336, dur: 3.6,
+      text: `The current dies away along the same curve. Both currents start at ${VS} V ÷ ${num(FILL.R)} MΩ = ${num(VS / FILL.R)} μA. Both fall to 37% in one time constant. Charging, the current flows into the capacitor. Discharging, it flows out the other way, so it sits below the axis. Drag the time and watch all three dots fall together.`,
+      read: `The current dies away along the same curve. Both currents start at ${VS} V ÷ ${num(FILL.R)} MΩ = ${num(VS / FILL.R)} μA and fall to 37% in one time constant, ${TAU0} s. Discharging, the current flows out the other way, so it sits below the axis. At ${TD2} s, two time constants in, the voltage and both currents are down to ${num(100 * Math.exp(-2), 0)}% of their start.`,
+      still: { td: TD2 } },
     { show: true, pic: 'disw', name: 'A discharge, worked', vb: 182, dur: 4.0,
-      text: 'Discharging, the voltage left is the starting voltage × e^(−t/RC). First find RC, then t ÷ RC. Take 50 μF charged to 20 V, discharging through 4 MΩ. RC = 4 × 50 = 200 s. After 200 s, t ÷ RC = 200 ÷ 200 = 1. On a calculator, e^(−1) = 0.368. So v = 20 × 0.368 = 7.36 V. That is 37% of the 20 V left.' },
+      text: `Discharging, the voltage left is the starting voltage × e^(−t/RC). Read it as "the start times e to the minus t over RC". Take ${WK_X.C} μF charged to ${WK_X.V} V, discharging through ${WK_X.R} MΩ. First, find RC: ${WK_X.R} × ${WK_X.C} = ${WK_X.R * WK_X.C} s. Next, at ${WK_X.R * WK_X.C} s, t ÷ RC = 1. Last, multiply: v = ${WK_X.V} × e^(−1) = ${WK_X.V} × ${EM1} = ${num(WK_X.V * E_1, 2)} V. That is 37% of the ${WK_X.V} V left.` },
     { kind: 'typed', pic: 'disv', name: 'Voltage after 100 s', vb: 182, rdur: 0.8,
       ans: 'vdis', alabel: 'Voltage', unit: 'V', answer: A_VDIS, decimals: 2, want: '3.68 V', mark: '3.68 V',
       slips: [{ value: +vUp(1, 100, 100).toFixed(2), hint: 'That is the charging value. Discharging, 37% is left.' },
         { value: 0, hint: 'It never empties in one time constant. 37% is left.' },
         { value: VS / 2, hint: 'The curve is not a straight line. Use e^(−t/RC).' }],
       task: 'The 100 μF capacitor discharges from 10 V through the 1 MΩ. What is its voltage 100 s in, in V to two decimal places?',
-      hint: '100 s is one time constant. Use 10 × e^(−t/RC). More in Exponentials and logarithms, lesson 3.',
-      why: 'RC is 100 s, so 100 s is one time constant. Then v = 10 × e^(−1) = 10 × 0.368 = 3.68 V. So 37% is left.' },
+      hint: 'First find RC, so you know how many time constants 100 s is.',
+      why: `First, find RC: 1 × 100 = ${tauOf(1, 100)} s. Next, find t ÷ RC: 100 ÷ ${tauOf(1, 100)} = 1. Last, multiply: v = ${VS} × e^(−1) = ${VS} × ${EM1} = ${num(A_VDIS, 2)} V. So 37% is left.` },
     { show: true, pic: 'curw', name: 'A charging current, worked', vb: 182, dur: 4.0,
-      text: 'While charging, the current starts at the supply ÷ R. Volts ÷ megohms gives microamps. Then the current dies away along e^(−t/RC), just as the discharge voltage does. Take a 20 V supply charging 50 μF through 4 MΩ. At switch-on, 20 V ÷ 4 MΩ = 5 μA. RC = 4 × 50 = 200 s, so after 200 s, t ÷ RC = 1. So i = 5 × 0.368 = 1.84 μA.' },
+      text: `While charging, the current starts at the supply ÷ R. It dies away along e^(−t/RC), like the discharge voltage. Take a ${WK_X.V} V supply charging ${WK_X.C} μF through ${WK_X.R} MΩ. First, find the start: ${WK_X.V} V ÷ ${WK_X.R} MΩ = ${num(WK_X.V / WK_X.R)} μA. Next, find RC: ${WK_X.R} × ${WK_X.C} = ${WK_X.R * WK_X.C} s. Then, find t ÷ RC: ${WK_X.R * WK_X.C} ÷ ${WK_X.R * WK_X.C} = 1. Last, multiply: i = ${num(WK_X.V / WK_X.R)} × ${EM1} = ${num(WK_X.V / WK_X.R * E_1, 2)} μA.` },
     { kind: 'typed', pic: 'cur', name: 'Current after 100 s', vb: 182, rdur: 0.8,
       ans: 'idis', alabel: 'Current', unit: 'μA', answer: A_IDIS, decimals: 2, want: '3.68 μA', mark: '3.68 μA',
       slips: [{ value: iOf(1, 100, 0), hint: 'That is the current at switch-on. It has fallen since.' },
         { value: +(iOf(1, 100, 0) * (1 - E_1)).toFixed(2), hint: 'The current falls as the capacitor fills. 37% of it is left.' }],
       task: 'The same capacitor charges from a 10 V supply through the 1 MΩ. What current flows 100 s in, in μA to two decimal places?',
-      hint: 'The current starts at 10 V ÷ R. It is multiplied by e^(−t/RC). More in Exponentials and logarithms, lesson 3.',
-      why: 'At switch-on, 10 V ÷ 1 MΩ = 10 μA. 100 s is one time constant, so the current has fallen to 37% of that. 10 × e^(−1) = 3.68 μA.' },
+      hint: 'First find the current at switch-on, 10 V ÷ R. Then multiply by e^(−t/RC).',
+      why: `First, find the start: i = ${VS} V ÷ 1 MΩ = ${num(iOf(1, 100, 0))} μA. Next, find t ÷ RC: 100 ÷ ${tauOf(1, 100)} = 1, one time constant. Last, multiply: i = ${num(iOf(1, 100, 0))} × e^(−1) = ${num(iOf(1, 100, 0))} × ${EM1} = ${num(A_IDIS, 2)} μA.` },
     { show: true, pic: 'nete', name: 'Energy in one part', vb: 214, dur: 4.0,
-      text: 'Capacitors in parallel share one voltage. So to find the energy in one of them, find its group\'s voltage first. Then use ½CV² with C in farads. Take the 10 μF and 50 μF pair, in series with 30 μF, on 300 V again. The pair takes 6,000 μC ÷ 60 μF = 100 V. So the 10 μF has 100 V across it. 10 μF is 0.00001 F. So ½ × 0.00001 × 100² = 0.05 J. To three decimal places, that is 0.050 J.' },
+      text: `Capacitors in parallel share one voltage. So to find the energy in one of them, find its group's voltage first. Take the ${WK_N.a} μF and ${WK_N.b} μF pair, in series with ${WK_N.c} μF, on ${WK_N.V} V again. First, find the pair's voltage: ${grp(NW.q)} μC ÷ ${NW.pair} μF = ${NW.vp} V. Next, the ${WK_N.a} μF sits in the pair, so it has that ${NW.vp} V too. Last, use ½CV²: ½ × ${uF(WK_N.a)} × ${NW.vp}² = ${num(NW.ea, 3)} J.` },
     { kind: 'typed', pic: 'mix', name: 'Energy in C₁', vb: 196, rdur: 0.8,
       ans: 'ec1', alabel: 'Energy in C₁', unit: 'J', answer: A_EC1, decimals: 3, want: '0.256 J', mark: '0.256 J',
       slips: [{ value: +(2 * E1).toFixed(3), hint: 'Energy is ½CV².' },
         { value: +EJ(C1, VC3).toFixed(3), hint: 'C₁ sits in the pair, at 160 V.' },
         { value: +EJ(C1, VM).toFixed(3), hint: 'C₁ has only the pair\'s 160 V.' }],
       task: 'Back to the network on 240 V. How much energy does C₁ store, in J to three decimal places?',
-      hint: 'Find the pair\'s voltage first. C₁ has that voltage. Then use ½CV².',
-      why: 'C₁ sits in the pair, so it has the pair\'s voltage, 8.0 mC ÷ 50 μF = 160 V. Then ½ × 0.00002 × 160² = 0.256 J. C₂ holds 0.384 J and C₃ holds 0.320 J.' },
+      hint: 'First find the pair\'s voltage. C₁ sits in the pair, so it has that voltage.',
+      why: `First, find the pair's voltage: V = ${QMU} μC ÷ ${CPAIR} μF = ${A_VPAIR} V. Next, turn C₁ into farads: ${C1} μF = ${uF(C1)} F. Last, use ½CV²: W = ½ × ${uF(C1)} × ${A_VPAIR}² = ${num(A_EC1, 3)} J. C₂ holds ${num(E2, 3)} J and C₃ holds ${num(E3, 3)} J.` },
     { kind: 'pick', id: 'spot', pic: 'spot', name: 'Spot the slip', vb: 266, rdur: 0.8,
       task: 'Which line holds the slip?', read: 'Which line holds the slip?',
       opts: BL.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SLIP,
-      hint: 'Check each line against its rule. In parallel, capacitances add. RC is R in ohms times C in farads.',
+      hint: 'Read each line\'s rule aloud, then check the one it uses.',
       hints: {
         'Line 1': 'Line 1 is right. A megohm is a million ohms, so ' + num(BR) + ' MΩ is ' + grp(BL.ohm) + ' Ω.',
         'Line 3': 'Line 3 is right. A microfarad is a millionth of a farad, so ' + grp(BL.c) + ' μF is ' + num(BL.F) + ' F.',
         'Line 4': 'Line 4 is right. It multiplies the R and C above it, in ohms and farads, and ' + grp(BL.ohm) + ' × ' + num(BL.F) + ' is ' + grp(num(BL.rc)) + '. The slip is in a line it uses.',
       },
-      why: 'Line 2 takes product over sum, the rule for resistors in parallel. Capacitors swap the resistor rules, so in parallel the capacitances add. Line 2 should read C = ' + BC[0] + ' + ' + BC[1] + ' = ' + grp(BOK.c) + ' μF. Then ' + grp(BOK.c) + ' μF is ' + num(BOK.F) + ' F. So RC = ' + grp(BOK.ohm) + ' × ' + num(BOK.F) + ' = ' + grp(num(BOK.rc)) + ' s. The slip made the time constant far too short, and the capacitors would stay live longer than it says.' },
+      why: `First, line ${SLIP} takes product over sum, the rule for resistors in parallel. Next, capacitors swap the resistor rules, so in parallel they add: ${BOK.lines[SLIP - 1]}. Last, carry it through: ${grp(BOK.c)} μF is ${num(BOK.F)} F, so RC = ${grp(BOK.ohm)} × ${num(BOK.F)} = ${grp(num(BOK.rc))} s. The slip made the time constant far too short, so the capacitors would stay live longer than it says.` },
   ];
   const FINISH = 'In parallel, capacitances add. In series, their reciprocals add: the resistor rules swapped. The energy stored is ½CV². Charging through a resistor, a capacitor reaches 63% in one time constant, RC. Discharging, 37% is left.';
 
@@ -500,8 +526,8 @@
   // ---------- screens 1 to 3: one capacitor and its line of voltage against charge ----------
   const QX0 = 60, QX1 = 316, QY0 = 268, QY1 = 160;
   function drawCap(d, st, c) {
-    const wk = d.wk || null, sh = !!d.show && !wk;
-    const Cv = wk ? wk.C : sh ? C0 : CA, V = wk ? wk.V : sh ? Math.round(over && over.V != null ? over.V : vCtl.get()) : VS;
+    const wk = d.wk || null, sh = !!d.show && !wk, qo = d.pic === 'capq';
+    const Cv = wk ? wk.C : sh ? C0 : CA, V = wk ? wk.V : qo ? VS : sh ? Math.round(over && over.V != null ? over.V : vCtl.get()) : VS;
     const A = (t) => (d.show && phase === 'open' ? arr(t) : 1);
     const Qm = qOf(Cv, VS), Q = qOf(Cv, V);
     pth('M40 64V20H170V36M170 104V122H40V74', 'w');
@@ -522,18 +548,28 @@
       tx(6, 146, 'voltage V (V)', 'mu', 'start');
       tx(QX1 + 8, 304, 'charge Q (mC)', 'mu', 'end');
     });
-    part(A(2.3), 0, () => { if (Q > 0) pth('M' + r1(X(0)) + ' ' + r1(Y(0)) + 'L' + r1(X(Q)) + ' ' + r1(Y(V)) + 'L' + r1(X(Q)) + ' ' + r1(Y(0)) + 'Z', 'tri'); });
+    if (!qo) part(A(2.3), 0, () => { if (Q > 0) pth('M' + r1(X(0)) + ' ' + r1(Y(0)) + 'L' + r1(X(Q)) + ' ' + r1(Y(V)) + 'L' + r1(X(Q)) + ' ' + r1(Y(0)) + 'Z', 'tri'); });
     part(A(1.8), 0, () => ln(X(0), Y(0), X(Qm), Y(VS), 'cv'));
     part(A(2.3), 0, () => {
       if (V > 0) { ln(QX0, Y(V), X(Q), Y(V), 'guide'); ln(X(Q), Y(V), X(Q), QY0, 'guide'); }
       circ(X(Q), Y(V), 6, 'dc');
-      if (sh && V >= 6) tx(X(2 * Q / 3), Y(V / 3) + 4.5, 'energy', 'tb k-nohalo');
+      if (sh && !qo && V >= 6) tx(X(2 * Q / 3), Y(V / 3) + 4.5, 'energy', 'tb k-nohalo');
     });
+    if (qo) {
+      const F = num(Cv / 1e6), Cq = num(Cv / 1e6 * V), mC = num(Q, 1) + ' mC';
+      part(A(3.2), 0, () => tx(X(Q) - 12, Y(V) - 10, 'Q = ' + mC, 'nv', 'end'));
+      REC.rows.push({ s: '1. Turn μF into F: C = ' + Cv + ' μF = ' + F + ' F', a: A(2.4), out: true },
+        { s: '2. Multiply by the volts: Q = ' + F + ' × ' + V + ' = ' + Cq + ' C', a: A(2.8), out: true },
+        { s: '3. Write it in mC: Q = ' + Cq + ' C = ' + mC, a: A(3.2), out: true, end: true });
+      REC.said = 'A ' + Cv + ' microfarad capacitor, two plates with an insulator between them, across ' + V + ' V, with ' + V + ' plus signs on one plate and as many minus signs on the other. Below, a straight line of voltage against charge, reaching ' + mC + ' at ' + V + ' V.';
+      return;
+    }
     if (wk) {
       const F = num(Cv / 1e6), J = num(EJ(Cv, V)), mJ = num(wOf(Cv, V), 1) + ' mJ';
       part(A(3.5), 0, () => tx(X(2 * Qm / 3), Y(VS / 3) + 5, mJ, 'nv k-nohalo'));
-      REC.rows.push({ s: Cv + ' μF = ' + F + ' F', a: A(2.6), out: true }, { s: V + '² = ' + V * V, a: A(2.9), out: true },
-        { s: '½ × ' + F + ' × ' + V * V + ' = ' + J + ' J', a: A(3.2), out: true }, { s: J + ' J × 1,000 = ' + mJ, a: A(3.5), out: true, end: true });
+      REC.rows.push({ s: '1. Turn μF into F: C = ' + Cv + ' μF = ' + F + ' F', a: A(2.6), out: true },
+        { s: '2. Put it in the rule: W = ½ × ' + F + ' × ' + V + '² = ' + J + ' J', a: A(3.0), out: true },
+        { s: '3. Write it in mJ: W = ' + J + ' × 1,000 = ' + mJ, a: A(3.5), out: true, end: true });
       REC.said = 'A ' + Cv + ' microfarad capacitor across ' + V + ' V. Below, its line of voltage against charge, with the triangle under it shaded up to ' + num(Qm, 1) + ' mC. The triangle stores ' + mJ + '.';
       return;
     }
@@ -579,7 +615,7 @@
 
   // ---------- screens 7 and 9: three in series ----------
   function drawSer(d, st, c) {
-    const sh = !!d.show, s = sh ? serNow() : 0;
+    const sh = !!d.show, live = sh && d.pic === 'ser', s = live ? serNow() : 0;
     const A = (t) => (sh && phase === 'open' ? arr(t) : 1);
     const fo = 1 - K.clamp((s - 0.15) / 0.4, 0, 1), fi = K.clamp((s - 0.6) / 0.4, 0, 1);
     const xs = PX.map((x) => K.lerp(x, 190, s));
@@ -603,7 +639,10 @@
       });
       if (fi > 0.001) part(fi, 0, () => { box(28, 168, 278, 22, 'seg', 2); tx(167, 208, '10 V', 'tb'); tx(167, 226, num(CSER, 1) + ' μF', 'mu'); });
       const ra = K.clamp((s - 0.5) * 2, 0, 1);
-      REC.rows.push({ s: '1 ÷ (1/100 + 1/220 + 1/470) = 60.0 μF', a: ra, out: true }, { s: '60.0 μF × 10 V = 600 μC, or 0.600 mC on each', a: ra, out: true, end: true });
+      if (live) REC.rows.push({ s: '1. Add the reciprocals: 1/C = ' + CS.map((x) => '1/' + x).join(' + ') + ' = ' + num(RSER, 5), a: ra, out: true },
+        { s: '2. Turn it over: C = 1 ÷ ' + num(RSER, 5) + ' = ' + num(CSER, 1) + ' μF', a: ra, out: true, end: true });
+      else REC.rows.push({ s: 'Each voltage: V = Q ÷ C', a: A(1.5), out: true },
+        { s: 'The ' + CS[0] + ' μF: V = ' + QSU + ' ÷ ' + CS[0] + ' = ' + num(VSER[0], 2) + ' V', a: A(2.5), out: true, end: true });
       REC.said = s >= 0.5 ? 'The three capacitors combined into one 60.0 microfarad capacitor across 10 V, holding 0.600 mC, with the whole 10 V across it.'
         : 'Capacitors of 100, 220 and 470 microfarads in series across 10 V, each with 0.600 mC. The 10 V splits three ways, with 6.00 V across the 100 microfarad, the largest share.';
       return;
@@ -614,8 +653,8 @@
 
   // ---------- screens 10, 12 and 22: the mixed network ----------
   function drawMix(d, st, c) {
-    const sh = !!d.show, P = sh ? mixNow() : [0, 0, 1], s1 = P[0], s2 = P[1], q = P[2];
-    const A = (t) => (sh && phase === 'open' ? arr(t) : 1);
+    const sh = !!d.show && d.pic === 'mix', oq = d.pic === 'mixq', P = sh ? mixNow() : [0, 0, 1], s1 = P[0], s2 = P[1];
+    const A = (t) => (d.show && phase === 'open' ? arr(t) : 1), q = oq ? A(2.2) : P[2];
     const uy = K.lerp(38, 78, s1), ly = K.lerp(118, 78, s1);
     const fo1 = 1 - K.clamp((s1 - 0.25) / 0.4, 0, 1), fi1 = K.clamp((s1 - 0.65) / 0.35, 0, 1);
     const fo2 = 1 - K.clamp((s2 - 0.25) / 0.4, 0, 1), fi2 = K.clamp((s2 - 0.65) / 0.35, 0, 1);
@@ -653,11 +692,16 @@
     if (sh) {
       const ramp = phase === 'col' && T !== Infinity ? trav(0.7, 1.4) : 1;
       const ra = (k) => (k <= mixSeen ? 1 : k <= MIX ? ramp : 0);
-      REC.rows.push({ s: 'C₁ and C₂ in parallel: 20 + 30 = 50 μF', a: ra(1), out: true },
-        { s: 'With C₃ in series: 50 × 100 ÷ 150 = 33.3 μF', a: ra(2), out: true },
-        { s: 'Charge: 33.3 μF × 240 V = 8,000 μC, or 8.0 mC', a: ra(2), out: true },
-        { s: 'In series, C₃ and the pair each carry 8.0 mC', a: ra(3), out: true, end: true });
+      REC.rows.push({ s: '1. Add the parallel pair: C = ' + C1 + ' + ' + C2 + ' = ' + CPAIR + ' μF', a: ra(1), out: true },
+        { s: '2. Combine it with C₃: C = ' + CPAIR + ' × ' + C3 + ' ÷ ' + (CPAIR + C3) + ' = ' + num(CMIX, 1) + ' μF', a: ra(2), out: true },
+        { s: '3. Find the charge: Q = ' + num(CMIX, 1) + ' × ' + VM + ' = ' + QMU + ' μC = ' + qm, a: ra(2), out: true },
+        { s: 'In series, C₃ and the pair each carry ' + qm, a: ra(3), out: true, end: true });
       REC.said = base + (MIX === 1 ? ' The pair is collapsed into 50 microfarads; the resistor way, 12, is crossed out.' : MIX === 2 ? ' The whole network is collapsed into 33.3 microfarads, drawing 8.0 mC.' : MIX === 3 ? ' Opened out again, with 8.0 mC on C₃ and 8.0 mC on the pair.' : '');
+      return;
+    }
+    if (oq) {
+      REC.rows.push({ s: 'C₃ is in series with the pair', a: A(2.2), out: true }, { s: 'So each carries the whole ' + qm, a: A(2.8), out: true, end: true });
+      REC.said = base + ' Opened out, C₃ and the pair are in series, so each carries the full ' + qm + '.';
       return;
     }
     REC.said = base + ' C₃ and the pair each carry 8.0 mC.' + (d.ans === 'vpair' ? (c.sv ? ' The pair has 160 V across it.' : ' The voltage across the pair is unknown.') : (c.sv ? ' C₁ stores 0.256 J.' : ' The energy in C₁ is unknown.'));
@@ -726,9 +770,10 @@
     if (wk) {
       const ohm = grp(R * 1e6), F = num(C / 1e6), rc = num(R * 1e6 * (C / 1e6));
       part(A(3.0), 0, () => tx(150, 88, 'RC = ' + rc + ' s', 'nv'));
-      REC.rows.push({ s: num(R, 1) + ' MΩ = ' + ohm + ' Ω', a: A(1.4), out: true }, { s: C + ' μF = ' + F + ' F', a: A(1.9), out: true },
-        { s: 'RC = ' + ohm + ' × ' + F + ' = ' + rc + ' s', a: A(2.6), out: true },
-        { s: 'Or straight away: ' + num(R, 1) + ' × ' + C + ' = ' + num(R * C) + ' s', a: A(3.0), out: true, end: true });
+      REC.rows.push({ s: '1. Turn MΩ into Ω: R = ' + num(R, 1) + ' MΩ = ' + ohm + ' Ω', a: A(1.4), out: true },
+        { s: '2. Turn μF into F: C = ' + C + ' μF = ' + F + ' F', a: A(1.9), out: true },
+        { s: '3. Multiply: RC = ' + ohm + ' × ' + F + ' = ' + rc + ' s', a: A(2.6), out: true },
+        { s: 'Shortcut: ' + num(R, 1) + ' × ' + C + ' = ' + num(R * C) + ' s', a: A(3.0), out: true, end: true });
       REC.said = 'A 10 V supply charging a ' + C + ' microfarad capacitor through a ' + num(R, 1) + ' megohm resistor. The time constant is ' + rc + ' s.';
       return;
     }
@@ -736,7 +781,7 @@
     REC.said = 'A 10 V supply charging a 220 microfarad capacitor through a 1.5 megohm resistor.' + (c.sv ? ' The time constant is 330 s.' : ' The time constant is unknown.');
   }
   function drawDis(d, st, c) {
-    const t = Math.round(over && over.td != null ? over.td : tdCtl.get()), tau = tauOf(1, 100);
+    const vo = d.pic === 'disq', tau = TAU0, t = vo ? tau : Math.round(over && over.td != null ? over.td : tdCtl.get());
     const A = (x) => (phase === 'open' ? arr(x) : 1), G = (a, b) => (phase === 'open' ? trav(a, b) : 1);
     // The circuit: the charged capacitor on the left, switched across the 1 MΩ alone.
     pth('M40 23V10H290V46H40V33', 'w');
@@ -749,6 +794,17 @@
     const g1 = G(0.4, 2.0);
     if (g1 > 0.001) pth(curvePath((x) => vDownT(tau, x), Yv, g1), 'cd');
     part(A(2.2), 0, () => { ln(TX0, Yv(v37), TX1, Yv(v37), 'ref'); tx(302, Yv(v37) + 4.5, '37%', 'mu', 'start'); });
+    if (vo) {
+      part(A(2.6), 0, () => { ln(gx, Yv(v37), gx, 150, 'rcg'); tx(gx - 6, 140, 't = RC', 'tb', 'end'); });
+      timeTicks(150);
+      part(A(3.0), 0, () => circ(TXp(t), Yv(vDownT(tau, t)), 5.5, 'dd'));
+      key(196, [['cd', 'discharging'], ['ref', '37% mark']]);
+      REC.rows.push({ s: 'RC = ' + num(FILL.R) + ' × ' + FILL.C + ' = ' + tau + ' s', a: A(1.2), out: true },
+        { s: 'At t = RC: e^(−1) = ' + EM1 + ', so 37% is left', a: A(2.6), out: true, end: true });
+      REC.gx = gx;
+      REC.said = 'A ' + FILL.C + ' microfarad capacitor, charged to ' + VS + ' V, discharging through ' + num(FILL.R) + ' megohm. Its voltage falls fast at first, then slower, and crosses the 37% line at t = RC, ' + tau + ' s.';
+      return;
+    }
     part(A(2.6), 0, () => { ln(gx, Yv(v37), gx, 150, 'rcg'); ln(gx, Yi(i37), gx, Yi(-i37), 'rcg'); tx(gx, 166, 't = RC', 'tb'); });
     // The two currents: charging above the axis, discharging below it.
     tx(6, 184, 'current i (μA)', 'mu', 'start');
@@ -807,9 +863,9 @@
       x += w;
     });
     part(AO(2.6), 0, () => tx(40 + W + 6, 173.5, num(qt / 1000, 2) + ' mC', 'nv', 'start'));
-    REC.rows.push({ s: cs.join(' + ') + ' = ' + ct + ' μF', a: AO(2.6), out: true },
-      { s: ct + ' μF × ' + V + ' V = ' + grp(qt) + ' μC', a: AO(3.0), out: true },
-      { s: grp(qt) + ' μC ÷ 1,000 = ' + num(qt / 1000, 2) + ' mC', a: AO(3.4), out: true, end: true });
+    REC.rows.push({ s: '1. Add the capacitances: C = ' + cs.join(' + ') + ' = ' + ct + ' μF', a: AO(2.6), out: true },
+      { s: '2. Multiply by the volts: Q = ' + ct + ' × ' + V + ' = ' + grp(qt) + ' μC', a: AO(3.0), out: true },
+      { s: '3. Write it in mC: Q = ' + grp(qt) + ' ÷ 1,000 = ' + num(qt / 1000, 2) + ' mC', a: AO(3.4), out: true, end: true });
     REC.said = 'Capacitors of ' + cs[0] + ' and ' + cs[1] + ' microfarads side by side across ' + V + ' V. Their charges stack into one bar of ' + num(qt / 1000, 2) + ' mC.';
   }
   function drawSerW(d) {
@@ -829,10 +885,10 @@
       part(AO(1.8 + 0.6 * k), 4, () => { box(x0, 168, bw - 2, 22, 'seg', 2); tx(x0 + (bw - 2) / 2, 208, s3(v) + ' V', 'tb'); tx(x0 + (bw - 2) / 2, 226, cs[k] + ' μF', 'mu'); });
       x += bw;
     });
-    REC.rows.push({ s: num(q / 1000, 3) + ' mC = ' + num(q) + ' μC', a: AO(2.0), out: true },
-      { s: cs[0] + ' μF: ' + num(q) + ' ÷ ' + cs[0] + ' = ' + s3(w.v[0]) + ' V', a: AO(2.6), out: true },
-      { s: cs[1] + ' μF: ' + num(q) + ' ÷ ' + cs[1] + ' = ' + s3(w.v[1]) + ' V', a: AO(3.0), out: true },
-      { s: s3(w.v[0]) + ' + ' + s3(w.v[1]) + ' = ' + num(w.v[0] + w.v[1]) + ' V, the supply', a: AO(3.5), out: true, end: true });
+    REC.rows.push({ s: '1. Write Q in μC: Q = ' + num(q / 1000, 3) + ' mC = ' + num(q) + ' μC', a: AO(2.0), out: true },
+      { s: '2. The ' + cs[0] + ' μF: V = ' + num(q) + ' ÷ ' + cs[0] + ' = ' + s3(w.v[0]) + ' V', a: AO(2.6), out: true },
+      { s: '3. The ' + cs[1] + ' μF: V = ' + num(q) + ' ÷ ' + cs[1] + ' = ' + s3(w.v[1]) + ' V', a: AO(3.0), out: true },
+      { s: 'Check: ' + s3(w.v[0]) + ' + ' + s3(w.v[1]) + ' = ' + num(w.v[0] + w.v[1]) + ' V, the supply', a: AO(3.5), out: true, end: true });
     REC.said = 'Capacitors of ' + cs[0] + ' and ' + cs[1] + ' microfarads in series across ' + V + ' V, each with ' + num(q / 1000, 3) + ' mC. The ' + V + ' V splits into ' + s3(w.v[0]) + ' V and ' + s3(w.v[1]) + ' V.';
   }
   function drawNet(d) {
@@ -848,14 +904,14 @@
     if (!en) part(AO(3.0), 0, () => tx(250, 202, n.vc + ' V', 'nv'));
     else part(AO(3.2), 0, () => tx(242, 18, WK_N.a + ' μF: ' + num(n.ea, 3) + ' J', 'nv', 'start'));
     const F = num(WK_N.a / 1e6);
-    if (en) REC.rows.push({ s: 'The pair: ' + grp(n.q) + ' μC ÷ ' + n.pair + ' μF = ' + n.vp + ' V', a: AO(1.4), out: true },
-      { s: 'The ' + WK_N.a + ' μF shares the pair\'s ' + n.vp + ' V', a: AO(2.2), out: true },
-      { s: '½ × ' + F + ' × ' + n.vp + '² = ' + num(n.ea, 3) + ' J', a: AO(3.2), out: true, end: true });
-    else REC.rows.push({ s: 'The pair: ' + WK_N.a + ' + ' + WK_N.b + ' = ' + n.pair + ' μF', a: AO(1.2), out: true },
-      { s: qm + ' = ' + grp(n.q) + ' μC', a: AO(1.8), out: true },
-      { s: 'The pair: ' + grp(n.q) + ' ÷ ' + n.pair + ' = ' + n.vp + ' V', a: AO(2.4), out: true },
-      { s: 'The ' + WK_N.c + ' μF: ' + grp(n.q) + ' ÷ ' + WK_N.c + ' = ' + n.vc + ' V', a: AO(3.0), out: true },
-      { s: n.vp + ' + ' + n.vc + ' = ' + WK_N.V + ' V, the supply', a: AO(3.5), out: true, end: true });
+    if (en) REC.rows.push({ s: '1. Find the pair\'s voltage: V = ' + grp(n.q) + ' μC ÷ ' + n.pair + ' μF = ' + n.vp + ' V', a: AO(1.4), out: true },
+      { s: '2. The ' + WK_N.a + ' μF shares the pair\'s ' + n.vp + ' V', a: AO(2.2), out: true },
+      { s: '3. Use ½CV²: W = ½ × ' + F + ' × ' + n.vp + '² = ' + num(n.ea, 3) + ' J', a: AO(3.2), out: true, end: true });
+    else REC.rows.push({ s: '1. Find the pair: C = ' + WK_N.a + ' + ' + WK_N.b + ' = ' + n.pair + ' μF', a: AO(1.2), out: true },
+      { s: '2. Write Q in μC: Q = ' + qm + ' = ' + grp(n.q) + ' μC', a: AO(1.8), out: true },
+      { s: '3. Divide: the pair\'s V = ' + grp(n.q) + ' ÷ ' + n.pair + ' = ' + n.vp + ' V', a: AO(2.4), out: true },
+      { s: 'The ' + WK_N.c + ' μF: V = ' + grp(n.q) + ' ÷ ' + WK_N.c + ' = ' + n.vc + ' V', a: AO(3.0), out: true },
+      { s: 'Check: ' + n.vp + ' + ' + n.vc + ' = ' + WK_N.V + ' V, the supply', a: AO(3.5), out: true, end: true });
     REC.said = 'A ' + WK_N.V + ' V supply across ' + WK_N.a + ' microfarads in parallel with ' + WK_N.b + ' microfarads, that pair in series with ' + WK_N.c + ' microfarads, each part carrying ' + qm + '. The pair has ' + n.vp + ' V across it' +
       (en ? ', so the ' + WK_N.a + ' microfarad stores ' + num(n.ea, 3) + ' J.' : ' and the ' + WK_N.c + ' microfarad ' + n.vc + ' V.');
   }
@@ -871,12 +927,36 @@
     part(AO(2.2), 0, () => { ln(TX0, y, x, y, 'guide'); ln(x, y, x, bot, 'guide'); circ(x, y, 6, dis ? 'dd' : 'dc'); });
     part(AO(3.0), 0, () => tx(x + 12, y - 8, end + u, 'nv', 'start'));
     const rcRow = 'RC = ' + WK_X.R + ' × ' + WK_X.C + ' = ' + tau + ' s';
-    if (dis) REC.rows.push({ s: rcRow, a: AO(1.0), out: true }, { s: 't ÷ RC = ' + tau + ' ÷ ' + tau + ' = 1', a: AO(1.6), out: true },
-      { s: 'e^(−1) = ' + e, a: AO(2.2), out: true }, { s: 'v = ' + f0 + ' × ' + e + ' = ' + end + ' V', a: AO(3.0), out: true, end: true });
-    else REC.rows.push({ s: 'At switch-on: ' + WK_X.V + ' V ÷ ' + WK_X.R + ' MΩ = ' + num(f0) + ' μA', a: AO(1.0), out: true },
-      { s: rcRow + ', so t ÷ RC = 1', a: AO(1.8), out: true }, { s: 'i = ' + num(f0) + ' × ' + e + ' = ' + end + ' μA', a: AO(3.0), out: true, end: true });
+    if (dis) REC.rows.push({ s: '1. Find RC: ' + rcRow, a: AO(1.0), out: true }, { s: '2. Find t ÷ RC: ' + tau + ' ÷ ' + tau + ' = 1', a: AO(1.8), out: true },
+      { s: '3. Multiply: v = ' + f0 + ' × e^(−1) = ' + f0 + ' × ' + e + ' = ' + end + ' V', a: AO(3.0), out: true, end: true });
+    else REC.rows.push({ s: '1. Find the start: i = ' + WK_X.V + ' V ÷ ' + WK_X.R + ' MΩ = ' + num(f0) + ' μA', a: AO(1.0), out: true },
+      { s: '2. Find RC: ' + rcRow, a: AO(1.6), out: true },
+      { s: '3. Find t ÷ RC: ' + tau + ' ÷ ' + tau + ' = 1', a: AO(2.2), out: true },
+      { s: '4. Multiply: i = ' + num(f0) + ' × e^(−1) = ' + num(f0) + ' × ' + e + ' = ' + end + ' μA', a: AO(3.0), out: true, end: true });
     REC.said = dis ? 'A ' + WK_X.C + ' microfarad capacitor discharging from ' + WK_X.V + ' V through ' + WK_X.R + ' megohms. Its voltage falls along the curve, with a dot at ' + tau + ' s reading ' + end + ' V.'
       : 'The charging current of ' + WK_X.C + ' microfarads through ' + WK_X.R + ' megohms from ' + WK_X.V + ' V, falling from ' + num(f0) + ' microamps, with a dot at ' + tau + ' s reading ' + end + ' microamps.';
+  }
+
+  // Charging through a resistor: one curve, steep while all the supply sits across R, flat as it fills.
+  function drawFill(d) {
+    const R = FILL.R, C = FILL.C, tau = TAU0, Yc = plotV(76, 190);
+    pth('M24 24V10H210V23M210 33V46H24V34', 'w');
+    cell(24, 24); capV(210, 28, 26);
+    box(88, 3, 44, 14, 'res', 2); chev(160, 10, 'r');
+    tx(40, 33, VS + ' V', 't', 'start');
+    tx(110, 36, 'R = ' + num(R) + ' MΩ', 't');
+    tx(228, 33, 'C = ' + C + ' μF', 't', 'start');
+    tx(6, 66, 'voltage v (V), charging', 'mu', 'start');
+    axes(76, 190);
+    part(AO(0.4), 0, () => { ln(TX0, Yc(VS), TX1, Yc(VS), 'full'); tx(302, Yc(VS) + 4.5, VS + ' V', 'mu', 'start'); });
+    const g = phase === 'open' ? trav(0.6, 2.4) : 1;
+    if (g > 0.001) pth(curvePath((x) => vUpT(tau, x), Yc, g), 'cv');
+    part(AO(1.2), 0, () => tx(92, 142, 'steep: all ' + VS + ' V across R', 'tb', 'start'));
+    part(AO(2.6), 0, () => tx(296, 106, 'flat: nearly full', 'tb', 'end'));
+    timeTicks(190);
+    REC.rows.push({ s: 'At switch-on: i = ' + VS + ' V ÷ ' + num(R) + ' MΩ = ' + num(VS / R) + ' μA', a: AO(1.2), out: true },
+      { s: 'As it fills, less voltage is left across R, so less current flows', a: AO(2.6), out: true, end: true });
+    REC.said = 'A ' + VS + ' V supply charging a ' + C + ' microfarad capacitor through ' + num(R) + ' megohm. Its voltage rises steeply at first, while all ' + VS + ' V is across R, then flattens as it fills, creeping towards ' + VS + ' V.';
   }
 
   // ---------- the last screen: spot the slip in a bleed resistor's worked time constant ----------
@@ -897,7 +977,7 @@
   }
 
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
-  const PIC = { cap: drawCap, capw: drawCap, par: drawPar, parw: drawParW, ser: drawSer, serw: drawSerW, mix: drawMix, netv: drawNet, nete: drawNet,
+  const PIC = { cap: drawCap, capq: drawCap, capw: drawCap, serq: drawSer, mixq: drawMix, fill: drawFill, disq: drawDis, par: drawPar, parw: drawParW, ser: drawSer, serw: drawSerW, mix: drawMix, netv: drawNet, nete: drawNet,
     rc: drawRC, circ: drawCirc, circw: drawCirc, dis: drawDis, disv: drawDisV, disw: drawExp, cur: drawCur, curw: drawExp, spot: drawSpot };
   function scene(i, st) {
     const d = STEPS[i], sv = solved(st);

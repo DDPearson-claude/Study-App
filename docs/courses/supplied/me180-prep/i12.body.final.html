@@ -51,6 +51,8 @@
   .scene .vc { stroke: var(--k-accent2); stroke-width: 2.8; }
   .scene .vs { stroke: var(--k-ink); stroke-width: 3; }
   .scene .zl { stroke: var(--k-ink); stroke-width: 2; }
+  /* The sum arrow's up and across parts: dashed navy, like the sum they make. */
+  .scene .cmp { stroke: var(--k-accent2); stroke-width: 2; stroke-dasharray: 5 3; }
   /* Circuits. */
   .scene .wire2 { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
   .scene .wire1 { stroke: var(--k-ink); stroke-width: 1.6; }
@@ -244,104 +246,131 @@
 
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   const STEPS = [
-    { show: true, pic: 'w1', name: 'Reading the equation', dur: 3.6,
-      text: 'An AC voltage is written v = Vm sin(ωt + φ). Vm is the number in front of sin. It is the *amplitude*: the peak, in volts. An AC meter reads the *rms*. For a sine wave, that is the peak ÷ √2. So the peak is the rms × √2. ω is the number in front of t, in radians per second. It is 2πf, so f = ω ÷ 2π. The period is T = 1 ÷ f.',
-      rows: ['ω = 100π = 314.2 rad/s', 'f = 314.2 ÷ 2π = 50 Hz', 'T = 1 ÷ 50 = 0.02 s = 20 ms', { s: 'rms = 80 ÷ √2 = 56.6 V', end: true }],
+    { show: true, pic: 'w1', part: 'pk', name: 'The peak and the rms', dur: 3.4,
+      text: 'An AC voltage is written v = Vm sin(ωt + φ). Say it as "v equals V m sine omega t plus phi". The first question is how big the wave is. Vm, the number in front of sin, is the *amplitude*. It is the peak, in volts. A meter reads the *rms* instead. The rule: rms = peak ÷ √2. Your 230 V mains is an rms figure, so it peaks at ' + num(230 * SQ2, 1) + ' V.',
+      rows: ['1. Read the peak: Vm = ' + W1.vm + ' V', { s: '2. Divide by √2: rms = ' + W1.vm + ' ÷ √2 = ' + num(W1.vm / SQ2, 1) + ' V', end: true }],
+      still: () => stillWork() },
+    { show: true, pic: 'w1', part: 'per', name: 'How fast it repeats', dur: 3.6,
+      text: 'Next, how often does it repeat? ω, said "omega", is the number in front of t. It is how fast the wave turns, in radians a second. One full cycle is 2π radians. So the rule is f = ω ÷ 2π. The period T is the time for one cycle: T = 1 ÷ f. First, read ω. Next, divide by 2π: ' + num(fOf(W1), 0) + ' Hz, your mains frequency. Last, turn it over.',
+      rows: ['1. Read ω: ω = 100π = ' + num(W1.w, 1) + ' rad/s', '2. Divide by 2π: f = ' + num(W1.w, 1) + ' ÷ 2π = ' + num(fOf(W1), 0) + ' Hz',
+        { s: '3. Turn it over: T = 1 ÷ ' + num(fOf(W1), 0) + ' = ' + num(TmsOf(W1) / 1000, 2) + ' s = ' + num(TmsOf(W1), 0) + ' ms', end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'w2', name: 'Its period', rdur: 0.8,
       ans: 'per', alabel: 'Period', unit: 'ms', answer: A_T, decimals: 0, want: '40 ms', mark: 'T = 40 ms',
       slips: [{ value: 20, hint: '50π is ω. Divide by 2π: f = 25 Hz.' }, { value: 6.4, hint: 'Find f = ω ÷ 2π first, then T = 1 ÷ f.' },
         { value: 0.04, hint: 'That is in seconds. Multiply by 1,000 for ms.' }, { value: 25, hint: 'That is f, in Hz. The period is 1 ÷ f.' }],
       task: 'v = 100 sin(50πt − 0.523). What is its period, in ms?',
-      hint: 'Find f = ω ÷ 2π, then T = 1 ÷ f, then turn seconds into ms. More in AC circuits, lesson 1, AC from a turning coil.',
-      why: 'ω = 50π = 157.1 rad/s. f = 157.1 ÷ 2π = 25 Hz. T = 1 ÷ 25 = 0.04 s, which is 40 ms.' },
+      hint: 'First find f from ω: f = ω ÷ 2π. More in AC circuits, lesson 1, AC from a turning coil.',
+      why: 'First, read ω: 50π = ' + num(W2.w, 1) + ' rad/s. Next, divide by 2π: f = ' + num(W2.w, 1) + ' ÷ 2π = ' + num(fOf(W2), 0) + ' Hz. Last, turn it over: T = 1 ÷ ' + num(fOf(W2), 0) + ' = ' + num(TmsOf(W2) / 1000, 2) + ' s, which is ' + A_T + ' ms.' },
     { show: true, pic: 'ph', name: 'The phase angle', dur: 3.4,
-      text: 'The bracket is an angle in radians. φ, the number added at the end, is the *phase angle*. Multiply it by 180 ÷ π to turn it into degrees. A plus sign means the wave peaks earlier than the reference, so it *leads*. A minus sign means it peaks later, so it *lags*.',
-      rows: ['φ = 0.785 × 180 ÷ π = 45.0°', { s: 'The sign is plus, so it leads by 45.0°.', end: true }],
+      text: 'Does this wave peak before or after a plain sine? φ, said "phi", tells you. It is the number at the end of the bracket, the *phase angle*, in radians. The rule: degrees = radians × 180 ÷ π. A plus sign means the wave peaks early, so it *leads*. A minus sign means it *lags*. It is the same lag you know from a motor\'s current. First, read φ. Next, turn it into degrees. Last, read the sign.',
+      rows: ['1. Read φ: φ = +' + W1.ph + ' rad', '2. Turn it into degrees: ' + W1.ph + ' × 180 ÷ π = ' + num(toDeg(W1.ph), 1) + '°',
+        { s: '3. Read the sign: plus, so it leads by ' + num(toDeg(W1.ph), 1) + '°', end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'phq', name: 'Its phase', rdur: 0.8,
       ans: 'pha', alabel: 'Phase angle', unit: '°', answer: -A_PH, decimals: 1, want: '−30.0°', mark: '−30.0°',
       slips: [{ value: 30, hint: 'Keep the sign. A minus sign means the wave lags.' }, { value: 0.5, hint: 'That is radians. Multiply by 180 ÷ π.' }, { value: -0.5, hint: 'That is radians. Multiply by 180 ÷ π.' },
         { value: 94.1, hint: 'Divide by π as well: × 180 ÷ π.' }, { value: -94.1, hint: 'Divide by π as well: × 180 ÷ π.' }],
       task: 'For v = 100 sin(50πt − 0.523), what is the phase angle in degrees, to one place? Keep its sign.',
-      hint: 'Multiply by 180 ÷ π. More in Trigonometry, lesson 5, Radians: angle as arc over radius.',
-      why: '−0.523 × 180 ÷ π = −30.0°. The sign is minus, so the wave lags the reference by 30.0°.' },
+      hint: 'First pick out φ, the number at the end of the bracket. Then multiply by 180 ÷ π. More in Trigonometry, lesson 5, Radians: angle as arc over radius.',
+      why: 'First, read φ: −0.523 rad. Next, turn it into degrees: −0.523 × 180 ÷ π = ' + num(-A_PH, 1) + '°. Last, read the sign: minus, so the wave lags the reference by ' + num(A_PH, 1) + '°.' },
     { show: true, pic: 'inst', name: 'The value at an instant', dur: 3.2,
-      text: 'To find v at an instant, put t into the bracket and work it out. The bracket is in radians, so set the calculator to radians. Then take sin and multiply by the peak.',
-      rows: ['At t = 0, the bracket is 0.785, so v = 80 sin(0.785) = 56.5 V', 'At t = 2 ms, the bracket is 100π × 0.002 + 0.785 = 1.413', { s: 'So v = 80 sin(1.413) = 79.0 V', end: true },
-        { s: '~In degrees mode, 80 sin(0.785) = 1.1 V~', bad: true }],
+      text: 'What is the voltage at one instant? Just put that time into the equation. The bracket is in radians, so set your calculator to radians first. Take t = 2 ms. First, work out the bracket. Next, take its sine. Last, multiply by the ' + W1.vm + ' V peak. In degrees mode, the same keys give nonsense.',
+      rows: ['1. Work out the bracket: 100π × 0.002 + ' + W1.ph + ' = ' + num(W1.w * 0.002 + W1.ph, 3), '2. Take its sine, in radians: sin(' + num(W1.w * 0.002 + W1.ph, 3) + ') = ' + num(Math.sin(W1.w * 0.002 + W1.ph), 3),
+        { s: '3. Multiply by the peak: v = ' + W1.vm + ' × ' + num(Math.sin(W1.w * 0.002 + W1.ph), 3) + ' = ' + num(vAt(W1, 2), 1) + ' V', end: true },
+        { s: '~In degrees mode, at t = 0, ' + W1.vm + ' sin(' + W1.ph + ') = ' + num(W1.vm * sinD(W1.ph), 1) + ' V~', bad: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'instq', name: 'Its value at t = 0', rdur: 0.8,
       ans: 'v0', alabel: 'v at t = 0', unit: 'V', answer: A_V0, decimals: 1, accept: [-50], want: '−49.9 V', mark: '−49.9 V',
       slips: [{ value: -0.9, hint: 'Your calculator is in degrees. The bracket is in radians.' }, { value: 49.9, hint: 'The sine of a negative angle is negative.' },
         { value: 50, hint: 'The sine of a negative angle is negative.' }, { value: 0, hint: 'At t = 0 the bracket is −0.523, not zero.' }],
       task: 'What is v = 100 sin(50πt − 0.523) at t = 0, in V to one place?',
-      hint: 'Put t = 0 into the bracket, with the calculator in radians. More in Trigonometry, lesson 3, Round the circle: any angle.',
-      why: 'At t = 0 the bracket is −0.523. So v = 100 sin(−0.523) = 100 × −0.499 = −49.9 V.' },
+      hint: 'First put t = 0 into the bracket, with your calculator in radians. More in Trigonometry, lesson 3, Round the circle: any angle.',
+      why: 'First, put t = 0 in the bracket: 50π × 0 − 0.523 = −0.523. Next, take its sine, in radians: sin(−0.523) = ' + num(Math.sin(-0.523), 3) + '. Last, multiply by the peak: 100 × ' + num(Math.sin(-0.523), 3) + ' = ' + num(A_V0, 1) + ' V.' },
     { show: true, pic: 'xc', name: "A capacitor's reactance", dur: 3.2,
-      text: 'A capacitor opposes AC by its *reactance*, XC, in ohms. XC = 1 ÷ (2πfC), with C in farads, and 1 μF is 10⁻⁶ F. XC falls as f or C rises. That is because more charge flows in and out each second for the same voltage.',
-      rows: ['2π × 50 × 4.7 × 10⁻⁶ = 0.0014765', { s: 'XC = 1 ÷ 0.0014765 = 677.3 Ω', end: true }],
+      text: 'How hard does a capacitor push back against AC? That push-back is its *reactance*, XC, in ohms. Treat it like a resistance: Ohm\'s law still works. The rule: XC = 1 ÷ (2πfC), with C in farads. Say it as "one over two pi f C". It falls as f or C rises, because more charge flows each second. First, turn μF into farads. Next, multiply out the bottom. Last, turn it over.',
+      rows: ['1. Turn μF into farads: 4.7 μF = 4.7 × 10⁻⁶ F', '2. Multiply out the bottom: 2π × 50 × 4.7 × 10⁻⁶ = ' + num(2 * Math.PI * 50 * 4.7e-6, 7),
+        { s: '3. Turn it over: XC = 1 ÷ ' + num(2 * Math.PI * 50 * 4.7e-6, 7) + ' = ' + num(X47, 1) + ' Ω', end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'xcq', name: 'A 10 μF capacitor', rdur: 0.8,
       ans: 'xc', alabel: 'Reactance', unit: 'Ω', answer: X10, decimals: 1, want: '318.3 Ω', mark: '318.3 Ω',
       slips: [{ value: 2000, hint: 'XC = 1 ÷ (2πfC). The 2π is missing.' }, { value: 0.3, hint: 'Micro is 10⁻⁶, not 10⁻³.' }],
       task: 'A 10 μF capacitor sits on a 50 Hz supply. What is its reactance, in Ω to one place?',
-      hint: 'Use XC = 1 ÷ (2πfC), with C in farads. More in AC circuits, lesson 6, Series RL and RC: impedance you can measure.',
-      why: '10 μF is 10 × 10⁻⁶ F. 2π × 50 × 10 × 10⁻⁶ = 0.003142. So XC = 1 ÷ 0.003142 = 318.3 Ω.' },
+      hint: 'First turn 10 μF into farads. Then use XC = 1 ÷ (2πfC). More in AC circuits, lesson 6, Series RL and RC: impedance you can measure.',
+      why: 'First, turn μF into farads: 10 μF = 10 × 10⁻⁶ F. Next, multiply out the bottom: 2π × 50 × 10 × 10⁻⁶ = ' + num(2 * Math.PI * 50 * 10e-6, 6) + '. Last, turn it over: XC = 1 ÷ ' + num(2 * Math.PI * 50 * 10e-6, 6) + ' = ' + num(X10, 1) + ' Ω.' },
     { show: true, pic: 'rc', name: 'R and C in series', dur: 3.0,
-      text: "R and C carry the same current. The voltage across R is in step with it. The voltage across C lags it by 90°. The current is greatest while C's voltage changes fastest, as it crosses zero. C's voltage peaks a quarter cycle later, as the current falls to zero. So the voltages add like vectors, and the *impedance* is Z = √(R² + XC²). Then I = V ÷ Z, and the output is VC = I × XC.",
-      rows: ['Z = √(1000² + 677.3²) = 1207.8 Ω', 'I = 10 ÷ 1207.8 = 8.28 mA', { s: 'VC = 0.00828 × 677.3 = 5.61 V peak', end: true },
-        { s: '~1000 + 677.3 = 1677.3 Ω~. Added as plain numbers, it is too big.', bad: true }],
+      text: 'Why can\'t you just add the voltages across R and C? Because they peak at different times. R and C carry the same current. The voltage across R is in step with it. The voltage across C lags it by 90°, a quarter cycle, because the charge has to pile up first. So the two voltages add at right angles, like the sides of a right-angled triangle. The supply is the long side.',
+      still: () => settle() },
+    { show: true, pic: 'rc', part: 'z', name: 'Impedance and the output', dur: 3.0,
+      text: 'So how much current flows? R and XC add at right angles too. Together they make the *impedance*, Z, in ohms. The rule: Z = √(R² + XC²). That is just Pythagoras on the triangle. Then use Ohm\'s law twice. First, find Z. Next, find the current: I = V ÷ Z. Last, find the output across C: VC = I × XC. Add R and XC as plain numbers and you get too much.',
+      rows: ['1. Find Z: √(1000² + ' + num(X47, 1) + '²) = ' + num(Z1, 1) + ' Ω', '2. Find the current: I = 10 ÷ ' + num(Z1, 1) + ' = ' + num(I1, 2) + ' mA',
+        { s: '3. Find the output: VC = ' + num(I1 / 1000, 5) + ' × ' + num(X47, 1) + ' = ' + num(VC1, 2) + ' V peak', end: true },
+        { s: '~1000 + ' + num(X47, 1) + ' = ' + num(1000 + X47, 1) + ' Ω~. Added as plain numbers, it is too big.', bad: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'rcq', ask: 'vc', name: 'The output across C', rdur: 0.8,
       ans: 'vc', alabel: 'Output peak', unit: 'V', answer: A_VC, decimals: 1, want: '10.7 V', mark: '10.7 V',
       slips: [{ value: 16.9, hint: 'That is the voltage across R. The output is across C.' }, { value: 7.8, hint: 'R and XC are 90° apart, so Z = √(R² + XC²), not R + XC.' },
         { value: 12.7, hint: 'Use Z for the current, not R alone.' }, { value: 20, hint: 'C takes only part of the supply.' }],
       task: "20 V peak at 50 Hz feeds 500 Ω in series with 10 μF. What is the output's peak across C, in V to one place?",
-      hint: 'Find Z = √(R² + XC²) with XC = 318.3 Ω. Then I = V ÷ Z and VC = I × XC. More in AC circuits, lesson 6, Series RL and RC: impedance you can measure.',
-      why: 'XC = 318.3 Ω, as before. Z = √(500² + 318.3²) = 592.7 Ω. I = 20 ÷ 592.7 = 33.7 mA. VC = 0.0337 × 318.3 = 10.7 V peak.' },
+      hint: 'First find Z = √(R² + XC²), with XC = 318.3 Ω. Then use Ohm\'s law twice. More in AC circuits, lesson 6, Series RL and RC: impedance you can measure.',
+      why: 'First, find Z: √(500² + ' + num(X10, 1) + '²) = ' + num(A_Z, 1) + ' Ω. Next, find the current: I = 20 ÷ ' + num(A_Z, 1) + ' = ' + num(I2, 1) + ' mA. Last, find the output: VC = ' + num(I2 / 1000, 4) + ' × ' + num(X10, 1) + ' = ' + num(A_VC, 1) + ' V peak.' },
     { show: true, pic: 'lag', name: 'The output lags', dur: 3.4,
-      text: 'The output across C peaks later than the supply. In the triangle, the angle between the supply and VC is that lag. Its tangent is VR ÷ VC. Both carry the same current, so that is R ÷ XC. So the lag = tan⁻¹(R ÷ XC). As a time, it is the lag ÷ 360 × T. The output keeps the supply\'s frequency. Only its size and timing change.',
-      rows: ['tan⁻¹(1000 ÷ 677.3) = tan⁻¹(1.476) = 55.9°', { s: '55.9 ÷ 360 × 20 ms = 3.1 ms', end: true }],
+      text: 'How much later does the output peak? The lag is the angle in the triangle between the supply and VC. The rule: lag = tan⁻¹(R ÷ XC). It is the tan you know, opposite over adjacent: VR over VC, with the same current through both. First, divide R by XC. Next, take tan⁻¹, in degrees. Last, turn the angle into time. The output keeps the supply\'s frequency. Only its size and timing change.',
+      rows: ['1. Divide R by XC: 1000 ÷ ' + num(X47, 1) + ' = ' + num(1000 / X47, 3), '2. Take tan⁻¹, in degrees: tan⁻¹(' + num(1000 / X47, 3) + ') = ' + num(LAG1, 1) + '°',
+        { s: '3. Turn it into time: ' + num(LAG1, 1) + ' ÷ 360 × 20 ms = ' + num(LAGT1, 1) + ' ms', end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'lagq', name: 'Its lag', rdur: 0.8,
       ans: 'lag', alabel: 'Lag', unit: '°', answer: A_LAG, decimals: 1, want: '57.5°', mark: '57.5°',
       slips: [{ value: 32.5, hint: "That is the current's lead. The output across C lags by tan⁻¹(R ÷ XC)." }, { value: 1.0, hint: 'Set your calculator to degrees.' },
         { value: 90, hint: "C's voltage lags the current by 90°, not the supply." }, { value: -57.5, hint: 'The question asks how many degrees, so give a positive number.' }],
       task: 'By how many degrees does the output across C lag the supply, to one place?',
-      hint: 'Use tan⁻¹(R ÷ XC) with 500 Ω and 318.3 Ω, the calculator in degrees.',
-      why: 'tan⁻¹(500 ÷ 318.3) = tan⁻¹(1.571) = 57.5°. As a time, that is 57.5 ÷ 360 × 20 ms = 3.2 ms. Both traces keep the supply\'s 20 ms period and 50 Hz.' },
-    { show: true, pic: 'main', name: 'Adding two waves', dur: 3.6, work: { a1: 60, p1: 0, a2: 80, p2: -60, sub: false },
-      text: "Each arrow is a *phasor*, as long as its wave's peak and turned through its phase angle. Lags turn clockwise. The arrows spin together at ω, and each wave is its arrow's height. Their angle stays fixed, so the heights always add like the arrows. With 0° between them, the sum reaches the peaks added. As the angle opens, it falls short. Split each into x = V cos φ and y = V sin φ. Add the parts. Then size = √(x² + y²) and angle = tan⁻¹(y ÷ x).",
-      rows: ['x = 60 + 80 cos(−60°) = 100', 'y = 80 sin(−60°) = −69.28', 'size = √(100² + 69.28²) = 121.7 V', { s: 'angle = tan⁻¹(−69.28 ÷ 100) = −34.7°, so the sum lags v1 by 34.7°', end: true }],
+      hint: 'First divide R by XC: 500 ÷ 318.3. Then take tan⁻¹, with your calculator in degrees.',
+      why: 'First, divide R by XC: 500 ÷ ' + num(X10, 1) + ' = ' + num(500 / X10, 3) + '. Next, take tan⁻¹, in degrees: tan⁻¹(' + num(500 / X10, 3) + ') = ' + num(A_LAG, 1) + '°. Last, as a time: ' + num(A_LAG, 1) + ' ÷ 360 × 20 ms = ' + num(LAGT2, 1) + ' ms. Both traces keep the supply\'s 20 ms period and 50 Hz.' },
+    { show: true, pic: 'main', name: 'A wave as an arrow', dur: 3.6, work: { a1: 60, p1: 0, a2: 80, p2: -60, sub: false },
+      text: "How do you add two waves of the same frequency? Draw each one as an arrow. A *phasor* is an arrow as long as its wave's peak, turned through its phase angle. Lags turn clockwise. The arrows spin together, and each wave's height is its arrow's height. So the waves add just as the arrows add: tip to tail. In step, the sum is the two peaks added. Out of step, it falls short.",
+      still: () => stillWork() },
+    { show: true, pic: 'main', part: 'xy', name: 'Adding by parts', dur: 3.6, work: { a1: 60, p1: 0, a2: 80, p2: -60, sub: false },
+      text: 'How do you get the sum without a ruler? Split each arrow into an across part, x, and an up part, y. The rule: x = V cos φ and y = V sin φ. Add the x parts, then the y parts. Then put them back together with Pythagoras, just as for Z. First, add the across parts. Next, add the up parts. Then find the size. Last, find the angle with tan⁻¹(y ÷ x).',
+      rows: ['1. Add the across parts: x = 60 + 80 cos(−60°) = ' + num(EX_ADD.x, 0), '2. Add the up parts: y = 0 + 80 sin(−60°) = ' + num(EX_ADD.y, 2),
+        '3. Find the size: √(' + num(EX_ADD.x, 0) + '² + ' + num(Math.abs(EX_ADD.y), 2) + '²) = ' + num(EX_ADD.L, 1) + ' V',
+        { s: '4. Find the angle: tan⁻¹(' + num(EX_ADD.y, 2) + ' ÷ ' + num(EX_ADD.x, 0) + ') = ' + num(EX_ADD.phi, 1) + '°, so the sum lags v1 by ' + num(-EX_ADD.phi, 1) + '°', end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'sumq', name: 'The peak of the sum', rdur: 0.8, asks: 'S', qv: { S: null, A: null },
       ans: 'ss', alabel: 'Peak of v1 + v2', unit: 'V', answer: A_S, decimals: 1, want: '145.5 V', mark: '145.5 V',
       slips: [{ value: 150, hint: 'Peaks add as plain numbers only when the waves are in step.' }, { value: 111.8, hint: 'They are 30° apart, not 90°. Split each into x and y.' }],
       task: 'v1 = 50 sin ωt and v2 = 100 sin(ωt − π/6). What is the peak of v1 + v2, in V to one place?',
-      hint: 'π/6 is 30°. Split each arrow into x and y, add them, then recombine. More in Trigonometry, lesson 7, Adding waves with phasors.',
-      why: 'π/6 is 30°. x = 50 + 100 cos(−30°) = 136.6. y = 100 sin(−30°) = −50. √(136.6² + 50²) = 145.5 V.' },
+      hint: 'First turn π/6 into degrees. Then split each arrow into its x and y parts. More in Trigonometry, lesson 7, Adding waves with phasors.',
+      why: 'First, turn π/6 into degrees: 30°. Next, add the parts: x = 50 + 100 cos(−30°) = ' + num(SQ.x, 1) + ' and y = 100 sin(−30°) = ' + num(SQ.y, 0) + '. Last, find the size: √(' + num(SQ.x, 1) + '² + ' + num(-SQ.y, 0) + '²) = ' + num(A_S, 1) + ' V.' },
     { kind: 'typed', pic: 'sumq', name: 'The phase of the sum', rdur: 0.8, asks: 'A', qv: { S: '145.5 V', A: null },
       ans: 'sa', alabel: 'Phase of v1 + v2', unit: '°', answer: A_SA, decimals: 1, want: '−20.1°', mark: '−20.1°',
       slips: [{ value: 20.1, hint: 'y is negative, so the sum lags: give the angle its sign.' }, { value: -0.351, hint: 'That is radians. Set the calculator to degrees.' },
         { value: -30, hint: "That is v2's own angle. The sum sits between v1 and v2." }, { value: -69.9, hint: 'The angle is tan⁻¹(y ÷ x), not x ÷ y.' }],
       task: 'What is the phase angle of v1 + v2, in degrees to one place?',
-      hint: 'Use tan⁻¹(y ÷ x) with the x and y parts from before.',
-      why: 'tan⁻¹(−50 ÷ 136.6) = −20.1°. So v1 + v2 = 145.5 sin(ωt − 0.351), lagging v1 by 20.1°.' },
+      hint: 'Use tan⁻¹(y ÷ x) with the x and y parts from before. Keep the sign.',
+      why: 'First, take the parts from before: x = ' + num(SQ.x, 1) + ' and y = ' + num(SQ.y, 0) + '. Next, take tan⁻¹(' + num(SQ.y, 0) + ' ÷ ' + num(SQ.x, 1) + ') = ' + num(A_SA, 1) + '°. Last, check x: it is positive, so the angle stands. So v1 + v2 = ' + num(A_S, 1) + ' sin(ωt − ' + num(-SQ.phi * RAD, 3) + '), lagging v1 by ' + num(-A_SA, 1) + '°.' },
     { show: true, pic: 'main', name: 'Taking a wave away', dur: 4.0, work: { a1: 40, p1: 0, a2: 90, p2: -40, sub: true },
-      text: "To take v2 away, turn its arrow round. Add 180° to its angle, then add as before. Then check the quadrant. An angle and that angle plus 180° have the same tangent. So a calculator's tan⁻¹ cannot tell left from right. It only answers between −90° and 90°. When x is negative the arrow points left, so add 180°.",
-      rows: ['Turned round, v2 is 90 V at 140°', 'x = 40 + 90 cos 140° = −28.94', 'y = 90 sin 140° = 57.85', 'size = √(28.94² + 57.85²) = 64.7 V', 'tan⁻¹(57.85 ÷ −28.94) = −63.4°',
-        { s: 'x is negative, so the angle is −63.4° + 180° = 116.6°, leading', end: true }],
+      text: "What about v1 − v2? Taking a wave away is just adding it turned round. It is like swapping a meter's leads: the reading flips. The rule: add 180° to v2's angle, then add as before. First, turn v2 round. Next, add the across parts. Then add the up parts. Last, find the size.",
+      rows: ['1. Turn v2 round: −40° + 180° = 140°, so v2 is 90 V at 140°', '2. Add the across parts: x = 40 + 90 cos 140° = ' + num(EX_SUB.x, 2),
+        '3. Add the up parts: y = 90 sin 140° = ' + num(EX_SUB.y, 2), { s: '4. Find the size: √(' + num(-EX_SUB.x, 2) + '² + ' + num(EX_SUB.y, 2) + '²) = ' + num(EX_SUB.L, 1) + ' V', end: true }],
+      still: () => stillWork() },
+    { show: true, pic: 'main', part: 'xy', name: 'Which way it points', dur: 4.0, work: { a1: 40, p1: 0, a2: 90, p2: -40, sub: true },
+      text: "Now the angle, and a trap. tan⁻¹ cannot tell left from right. An angle and that angle plus 180° have the same tangent. So a calculator only answers between −90° and 90°. The rule: when x is negative, the arrow points left, so add 180°. First, take tan⁻¹. Next, check the sign of x. Last, add 180° if x is negative.",
+      rows: ['1. Take tan⁻¹: tan⁻¹(' + num(EX_SUB.y, 2) + ' ÷ ' + num(EX_SUB.x, 2) + ') = ' + num(Math.atan(EX_SUB.y / EX_SUB.x) * DEG, 1) + '°',
+        '2. Check x: ' + num(EX_SUB.x, 2) + ' is negative, so the arrow points left',
+        { s: '3. Add 180°: ' + num(Math.atan(EX_SUB.y / EX_SUB.x) * DEG, 1) + '° + 180° = ' + num(EX_SUB.phi, 1) + '°, leading v1', end: true }],
       still: () => stillWork() },
     { kind: 'typed', pic: 'subq', name: 'The phase of a difference', rdur: 0.8, asks: 'A', qv: { S: null, A: null },
       ans: 'da', alabel: 'Phase of v1 − v2', unit: '°', answer: A_DA, decimals: 1, want: '98.6°', mark: '98.6°',
       slips: [{ value: -81.4, hint: 'x is negative, so add 180°.' }, { value: 81.4, hint: 'x is negative, so add 180°.' },
         { value: -28.4, hint: 'That adds v2. Turn its arrow round first.' }, { value: 1.7, hint: 'That is radians. Set the calculator to degrees.' }],
       task: 'v1 = 120 sin ωt and v2 = 200 sin(ωt − π/4). What is the phase angle of v1 − v2, in degrees to one place?',
-      hint: 'Turn v2 round first: add 180° to its angle. More in Trigonometry, lesson 7, Adding waves with phasors.',
-      why: 'Turned round, v2 is 200 V at 135°. x = 120 + 200 cos 135° = −21.42. y = 200 sin 135° = 141.42. tan⁻¹(141.42 ÷ −21.42) = −81.4°. x is negative, so add 180°: 98.6°, leading.' },
-    { show: true, pic: 'dc', name: 'A DC power supply', dur: 3.2,
-      text: 'The transformer steps the mains down. The *bridge* steers both halves of each cycle the same way through the load. One diode passes only one half of each cycle. The capacitor charges to each peak and feeds the load between peaks. So the output dips a little, and that dip is the *ripple*. A heavier load drains it further. A bigger capacitor dips less for the same charge, since V = Q ÷ C.',
+      hint: 'First turn v2 round: add 180° to its angle. More in Trigonometry, lesson 7, Adding waves with phasors.',
+      why: 'First, turn v2 round: π/4 is 45°, and −45° + 180° = 135°, so v2 is 200 V at 135°. Next, add the parts: x = 120 + 200 cos 135° = ' + num(DQ.x, 2) + ' and y = 200 sin 135° = ' + num(DQ.y, 2) + '. Then tan⁻¹(' + num(DQ.y, 2) + ' ÷ ' + num(DQ.x, 2) + ') = ' + num(Math.atan(DQ.y / DQ.x) * DEG, 1) + '°. Last, x is negative, so add 180°: ' + num(A_DA, 1) + '°, leading.' },
+    { show: true, pic: 'dcr', name: 'From AC to humps', dur: 3.0,
+      text: 'How does a power supply make DC from AC? In stages. You know the first: the transformer steps 230 V down to 12 V rms, a peak of ' + num(TF_PK, 1) + ' V. Next comes the *bridge*, four diodes. It steers both halves of each cycle the same way through the load. The negative halves flip up. So you get 100 humps a second, all one way. One diode alone passes only one half: 50 humps, with gaps.',
+      still: () => settle() },
+    { show: true, pic: 'dc', name: 'Smoothing and ripple', dur: 3.2,
+      text: 'Humps are not steady DC yet. The *smoothing capacitor* fixes that. It charges to each peak, then feeds the load until the next one. So its voltage dips a little between peaks. That dip is the *ripple*. A heavier load draws more charge, so it dips further. A bigger capacitor dips less for the same charge, because V = Q ÷ C.',
       still: () => { cHalf.set(false, true); cLoad.set('light', true); settle(); } },
     { kind: 'pick', pic: 'dcq', name: 'One diode instead', rdur: 0.8,
       task: 'The bridge is swapped for one diode, with the same capacitor and load. What happens to the ripple?',
@@ -350,31 +379,31 @@
       hints: { 'It shrinks: one diode drops less voltage': 'The ripple depends on how long the capacitor feeds the load between peaks.',
         'It stays the same: the peaks are just as high': 'The peaks are as high, but they come half as often.',
         'The output becomes AC': 'One diode still blocks one half of each cycle, so the output keeps one polarity.' },
-      hint: 'Think how long the capacitor feeds the load between peaks. More in Electronics and power electronics, lesson 3, Smoothing and the DC link.',
-      why: 'One diode passes only one half of each cycle, so the peaks come half as often. The capacitor feeds the load for a whole cycle between them, so it sags further. The ripple grows.' },
+      hint: 'First count how often the peaks come. Then think how long the capacitor feeds the load between them. More in Electronics and power electronics, lesson 3, Smoothing and the DC link.',
+      why: 'First, one diode passes only one half of each cycle. Next, that means the peaks come half as often, 50 a second instead of 100. Last, the capacitor feeds the load for a whole cycle between them, so it sags further. The ripple grows.' },
     { kind: 'typed', pic: 'subq', name: 'The size of a difference', rdur: 0.8, asks: 'S', qv: { S: null, A: '98.6°' },
       ans: 'ds', alabel: 'Peak of v1 − v2', unit: 'V', answer: A_DS, decimals: 1, want: '143.0 V', mark: '143.0 V',
       slips: [{ value: 297.2, hint: 'That adds v2. Turn its arrow round first.' }, { value: 80, hint: 'Peaks take away as plain numbers only when the waves are in step.' }],
       task: 'v1 = 120 sin ωt and v2 = 200 sin(ωt − π/4). What is the peak of v1 − v2, in V to one place?',
-      hint: 'Turn v2 round, add the x and y parts, then recombine.',
-      why: 'Turned round, v2 is 200 V at 135°, so x = −21.42 and y = 141.42. √(21.42² + 141.42²) = 143.0 V. So v1 − v2 = 143.0 sin(ωt + 1.721).' },
+      hint: 'First turn v2 round and add the x and y parts. Then put them back together with Pythagoras.',
+      why: 'First, turn v2 round: 200 V at 135°. Next, add the parts: x = ' + num(DQ.x, 2) + ' and y = ' + num(DQ.y, 2) + '. Last, find the size: √(' + num(-DQ.x, 2) + '² + ' + num(DQ.y, 2) + '²) = ' + num(A_DS, 1) + ' V. So v1 − v2 = ' + num(A_DS, 1) + ' sin(ωt + ' + num(DQ.phi * RAD, 3) + ').' },
     { kind: 'typed', pic: 'meter', name: 'What the meter reads', rdur: 0.8,
       ans: 'rms', alabel: 'Meter reading', unit: 'V', answer: A_RMS, decimals: 1, want: '7.6 V', mark: '7.6 V',
       slips: [{ value: 10.7, hint: 'A meter reads rms: divide the peak by √2.' }, { value: 15.1, hint: 'rms is smaller than the peak: divide by √2.' },
         { value: 14.1, hint: 'That is the supply. The question is across C.' }],
       task: 'A meter across C in the 500 Ω and 10 μF circuit reads rms. What does it show, in V to one place?',
-      hint: 'Divide the peak across C by √2. More in AC circuits, lesson 2, Rms: the number on the label.',
-      why: 'The peak across C is 10.7 V. A meter reads rms, so it shows 10.7 ÷ √2 = 7.6 V.' },
+      hint: 'A meter reads rms. Divide the peak across C by √2. More in AC circuits, lesson 2, Rms: the number on the label.',
+      why: 'First, take the peak across C: ' + num(A_VC, 1) + ' V. Next, remember a meter reads rms. Last, divide by √2: ' + num(A_VC, 1) + ' ÷ √2 = ' + num(A_RMS, 1) + ' V.' },
     { kind: 'pick', id: 'spot', pic: 'spot', name: 'Spot the slip', rdur: 0.8,
       task: 'Which line holds the slip?', read: 'Which line holds the slip?',
       opts: SPL.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SLIP,
-      hint: 'Check each line against its rule, and look at where the sum arrow points.',
+      hint: 'Check each line against its rule. Then look at which way the sum arrow points.',
       hints: {
         'Line 1': 'Line 1 is right. Each x part is V cos φ. cos ' + SP.p + '° is negative, so ' + SP.a + ' + ' + SP.b + ' cos ' + SP.p + '° = ' + num(SPL.x, 2) + '.',
         'Line 2': 'Line 2 is right. v1 lies along the reference, so it has no y part. v2 gives ' + SP.b + ' sin ' + SP.p + '° = ' + num(SPL.y, 2) + '.',
         'Line 4': 'Line 4 is right. The size squares x and y, so their signs drop out. √(' + num(Math.abs(SPL.x), 2) + '² + ' + num(SPL.y, 2) + '²) = ' + num(SPL.L, 1) + ' V.',
       },
-      why: "Line 3 leaves tan⁻¹'s answer in the wrong quadrant. x is negative, so the sum arrow points left. A calculator's tan⁻¹ cannot see that, so add 180°. Line 3 should read " + SPOK.lines[2] + '. So v1 + v2 = ' + num(SPOK.L, 1) + ' sin(ωt + ' + num(SPOK.ang, 1) + '°), leading v1 by ' + num(SPOK.ang, 1) + '°.' },
+      why: "First, look at line 1: x is negative, so the sum arrow points left. Next, look at line 3: a calculator's tan⁻¹ cannot see that, so its answer is in the wrong quadrant. Last, add 180°. Line 3 should read " + SPOK.lines[2] + '. So v1 + v2 = ' + num(SPOK.L, 1) + ' sin(ωt + ' + num(SPOK.ang, 1) + '°), leading v1 by ' + num(SPOK.ang, 1) + '°.' },
   ];
   const FINISH = "A sine wave's equation gives its peak, its frequency and its phase. A capacitor's reactance falls as f rises, and in series with R the two voltages add at right angles. Any two waves of one frequency add as phasors, tip to tail. A supply's bridge and capacitor turn AC into DC with a little ripple.";
   const PICK = 'Choose one of the answers.';
@@ -687,16 +716,19 @@
     const f = (ms) => vAt(W1, ms), p1 = peakMs(W1, 0), p2 = peakMs(W1, 1), rms = 80 / SQ2;
     part(A(0.4), 0, () => { waveAxes(o, g); tx(8, 14, 'v = 80 sin(100πt + 0.785)', 'mu', 'start'); });
     if (G > 0.001) trace(samp(g, f, 40 * G, Math.max(2, Math.round(200 * G))), 'cv');
-    part(A(2.4), 0, () => { ln(o.x0, g.Y(rms), o.x1, g.Y(rms), 'rmsl'); tx(g.X(12.5), g.Y(rms) - 6, 'rms ' + num(rms, 1) + ' V', 't'); });
-    part(A(2.8), 0, () => { circ(g.X(p1), g.Y(80), 4.5, 'dc'); circ(g.X(p2), g.Y(80), 4.5, 'dc'); tx(g.X(p2), g.Y(80) - 9, 'peak 80 V', 't'); });
+    const pkOn = d.part !== 'per', perOn = d.part !== 'pk';
+    if (pkOn) part(A(2.4), 0, () => { ln(o.x0, g.Y(rms), o.x1, g.Y(rms), 'rmsl'); tx(g.X(12.5), g.Y(rms) - 6, 'rms ' + num(rms, 1) + ' V', 't'); });
+    part(A(2.8), 0, () => { circ(g.X(p1), g.Y(80), 4.5, 'dc'); circ(g.X(p2), g.Y(80), 4.5, 'dc'); if (pkOn) tx(g.X(p2), g.Y(80) - 9, 'peak 80 V', 't'); });
     const yb = o.yc + o.h + 34, x1 = g.X(p1), x2 = g.X(p2);
-    part(A(3.0), 0, () => {
+    if (perOn) part(A(3.0), 0, () => {
       ln(x1, g.Y(80) + 6, x1, yb - 6, 'guide'); ln(x2, g.Y(80) + 6, x2, yb - 6, 'guide');
       pth('M' + r1(x1) + ' ' + (yb - 6) + 'V' + yb + 'H' + r1(x2) + 'V' + (yb - 6), 'brk');
       tx((x1 + x2) / 2, yb + 18, 'one period, T = ' + num(TmsOf(W1), 0) + ' ms', 't');
     });
-    REC.h = yb + 28;
-    REC.said = 'The wave v = 80 sin(100πt + 0.785) drawn over 40 milliseconds, two cycles. Its peaks reach 80 volts, a dashed line marks the rms at 56.6 volts, and a bracket between two peaks marks one period of 20 milliseconds.';
+    REC.h = perOn ? yb + 28 : o.yc + o.h + 30;
+    REC.said = 'The wave v = 80 sin(100πt + 0.785) drawn over 40 milliseconds, two cycles. ' + (d.part === 'pk' ? 'Its peaks reach 80 volts, and a dashed line marks the rms at ' + num(rms, 1) + ' volts.'
+      : d.part === 'per' ? 'A bracket between two peaks marks one period of ' + num(TmsOf(W1), 0) + ' milliseconds.'
+      : 'Its peaks reach 80 volts, a dashed line marks the rms at 56.6 volts, and a bracket between two peaks marks one period of 20 milliseconds.');
   }
   // Screen 2: the puzzles' wave and its period, unknown.
   function drawW2(d, st, c) {
@@ -815,6 +847,17 @@
     const A = opening();
     circuit({ src: '10 V peak, 50 Hz', R: 'R = 1 kΩ', C: 'C = 4.7 μF', right: 'out' }, A(0.4));
     part(A(0.4), 0, () => { tx(262, 72, 'output', 't', 'start'); tx(262, 88, 'across C', 't', 'start'); });
+    if (d.part === 'z') {
+      // The impedance triangle: R along the top, XC down, Z the long side.
+      const Tz = { x0: 56, y0: 186, a: 1000 * 0.11, b: X47 * 0.11 }, Pz = triPts(Tz);
+      part(A(1.2), 0, () => { ln(Pz.P0[0], Pz.P0[1], Pz.P1[0], Pz.P1[1], 'zl'); tx(Tz.x0 + Tz.a / 2, Tz.y0 - 10, 'R = 1 kΩ', 't'); });
+      part(A(1.6), 0, () => { ln(Pz.P1[0], Pz.P1[1], Pz.P2[0], Pz.P2[1], 'zl'); rightMark(Pz); tx(Pz.P1[0] + 8, Tz.y0 + Tz.b / 2 + 4.5, 'XC = ' + num(X47, 1) + ' Ω', 't', 'start'); });
+      part(A(2.0), 0, () => { ln(Pz.P0[0], Pz.P0[1], Pz.P2[0], Pz.P2[1], 'zl'); const hz = hypPos(Pz); tx(hz[0], hz[1], 'Z = ' + num(Z1, 1) + ' Ω', 'nv', 'end'); });
+      REC.geo = { lag: Math.atan(Tz.a / Tz.b) * DEG };
+      REC.h = Tz.y0 + Tz.b + 22;
+      REC.said = 'A 10 volt peak, 50 hertz supply feeding a 1 kilohm resistor in series with a 4.7 microfarad capacitor. Below, the impedance triangle: R, 1 kilohm, along the top, XC, ' + num(X47, 1) + ' ohms, down the side at right angles, and Z, ' + num(Z1, 1) + ' ohms, along the long side.';
+      return;
+    }
     const T = { x0: 56, y0: 186, a: VR1 * 14, b: VC1 * 14 }, P = triPts(T);
     part(A(1.2), 0, () => arrow(P.P0, P.P1, 'vr', 'hdA'));
     part(A(1.6), 0, () => { arrow(P.P1, P.P2, 'vc', 'hdS'); rightMark(P); });
@@ -927,11 +970,15 @@
       arrow(pA, pS, 'arB', 'hdA');
     });
     if (showArc) arcAt(pA, lo, hi, 15, A(1.4));
-    const aL = A(late);
+    const aL = A(late), xy = d.part === 'xy' && s.L * kp > 12, K2 = [C[0], pS[1]];
+    // The sum's parts: its up part, y, along the upright axis, then its across part, x, to its tip.
+    if (xy) part(aL, 0, () => { ln(C[0], C[1], K2[0], K2[1], 'cmp', 2); ln(K2[0], K2[1], pS[0], pS[1], 'cmp', 2); });
     if (aL > 0.001) {
       segLab(C, pA, 'v1', pS, aL);
       segLab(pA, pS, turned ? '−v2' : 'v2', C, aL);
       if (s.L * kp > 12) segLab(C, pS, 'sum', pA, aL);
+      if (xy && Math.abs(K2[1] - C[1]) > 14) segLab(C, K2, 'y', pS, aL);
+      if (xy && Math.abs(pS[0] - K2[0]) > 14) segLab(K2, pS, 'x', C, aL);
       if (showArc && Math.abs(rel) >= 20) wedgeLab(pA, lo, hi, num(Math.abs(rel), 0) + '°', aL, 15, 110);
       ringLab(C, rr, 'peaks added, ' + num(pk, 0) + ' V', aL);
     }
@@ -958,7 +1005,9 @@
     REC.h = PCY + PR + 28;
     REC.geo = { C, pA, pS, kp, rr, M, pk, f1, f2, fS, s };
     REC.said = 'Arrow v1, ' + P.a1 + ' volts at ' + angF(P.p1) + ', and arrow ' + (turned ? 'v2 turned round' : 'v2') + ', ' + P.a2 + ' volts, laid tip to tail, with the bold sum arrow from the start to its tip. ' +
-      'A dashed ring marks the peaks added, ' + pk + ' volts, which the sum ' + (Math.abs(rel) < 0.5 ? 'reaches, the arrows pointing the same way.' : 'falls short of.') + ' Above them, the two waves and their sum against ωt, each with a dot at its peak.';
+      'A dashed ring marks the peaks added, ' + pk + ' volts, which the sum ' + (Math.abs(rel) < 0.5 ? 'reaches, the arrows pointing the same way.' : 'falls short of.') +
+      (d.part === 'xy' && s.L * kp > 12 ? ' Dashed lines split the sum into its up part, y, along the upright axis, and its across part, x, which points ' + (s.x < 0 ? 'left.' : 'right.') : '') +
+      ' Above them, the two waves and their sum against ωt, each with a dot at its peak.';
   }
   // Screens 15 and 16: the puzzle's two arrows and their sum.
   function drawSumQ(d, st, c) {
@@ -999,9 +1048,9 @@
     g.appendChild(K.svg('line', { x1: 5, y1: -5, x2: 5, y2: 5 }));
   }
   function drawDC(d, st, c) {
-    const q = d.pic === 'dcq', A = opening();
-    const half = over && over.dc ? over.dc.half : q ? true : !!cHalf.get();
-    const load = over && over.dc ? over.dc.load : q ? 'light' : cLoad.get();
+    const q = d.pic === 'dcq', two = d.pic === 'dcr', A = opening();
+    const half = over && over.dc ? over.dc.half : q ? true : two ? false : !!cHalf.get();
+    const load = over && over.dc ? over.dc.load : q || two ? 'light' : cLoad.get();
     const tr = dcTrace(half, load), X = (ms) => DX0 + (DX1 - DX0) * ms / 40, top = (k) => 6 + k * RH;
     const B = q ? (c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0) : 1;
     const stage = (k) => { box(4, top(k), 332, RH - 10, 'stage', 8); if (k) chev(32, top(k) - 5, 'chv'); };
@@ -1031,6 +1080,12 @@
       ln(DX0, yb(1), DX1, yb(1), 'zero');
       pth(poly(tr.pts.map((p) => [X(p[0]), yb(1) - AM * p[1]])), 'sup');
     });
+    if (two) {
+      REC.h = top(2) - 4;
+      REC.geo = { half, load, rip: tr.rip };
+      REC.said = 'The first two stages of a DC supply, top to bottom. A transformer takes 230 volts rms down to 12, a sine of ' + num(TF_PK, 1) + ' volts peak. A bridge of four diodes flips each negative half up, 100 humps a second, all one way.';
+      return;
+    }
     part(A(1.6), 0, () => {
       const y = top(2);
       stage(2);
@@ -1096,7 +1151,7 @@
 
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
   const PIC = { w1: drawW1, w2: drawW2, ph: drawPh, phq: drawPhQ, inst: drawInst, instq: drawInstQ, xc: drawXC, xcq: drawXCQ, rc: drawRC, rcq: drawRCQ,
-    lag: drawLag, lagq: drawLagQ, main: drawMain, sumq: drawSumQ, subq: drawSubQ, dc: drawDC, dcq: drawDC, meter: drawMeter, spot: drawSpot };
+    lag: drawLag, lagq: drawLagQ, main: drawMain, sumq: drawSumQ, subq: drawSubQ, dc: drawDC, dcr: drawDC, dcq: drawDC, meter: drawMeter, spot: drawSpot };
   // The puzzles' readouts: the asked one "?" until the answer is in; the other as known so far.
   function quizVals(d, sv) {
     const f = (k) => (d.asks === k ? (sv ? d.want : '?') : (d.qv[k] || '?'));
