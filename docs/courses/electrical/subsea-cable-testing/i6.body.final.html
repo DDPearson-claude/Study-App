@@ -37,12 +37,34 @@
   .scene .br { stroke: var(--k-muted); stroke-width: 1.2; fill: none; }
   .scene .pulse { fill: var(--k-accent2); }
   .scene .fmark { fill: var(--k-bg); stroke: var(--k-warn); stroke-width: 2.5; }
-  .shapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 10px; }
-  .shape { padding: 8px 10px; border: 1px solid var(--k-line); border-radius: 10px; background: var(--k-panel); }
-  .shape svg { display: block; width: 100%; height: auto; }
-  .shape p { font-size: .92rem; line-height: 1.4; margin-top: 4px; }
-  .shape .bl { stroke: var(--k-line); stroke-width: 1; fill: none; }
-  .shape .sh { stroke: var(--k-accent2); stroke-width: 2; fill: none; stroke-linejoin: round; }
+  /* The timed pictures: each part arrives in turn. Labels carry a halo of the page colour. */
+  #pic text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  #pic .v { font-style: italic; }
+  #pic .t { font: 400 14px var(--k-font); fill: var(--k-ink); }
+  #pic .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  #pic .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  #pic .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  #pic .big { font: 700 18px var(--k-font); fill: var(--k-ink); }
+  #pic .nv { fill: var(--k-accent2); }
+  #pic .wt2 { font: 600 13px var(--k-font); fill: var(--k-warn); }
+  #pic .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  #pic .cover { fill: var(--k-accent2); }
+  #pic .stp { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }
+  #pic .stp.on { stroke: var(--k-accent2); stroke-width: 2; }
+  #pic .sh { stroke: var(--k-accent2); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  #pic .shw { stroke: var(--k-warn); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  #pic .hd { fill: var(--k-accent2); stroke: none; }
+  #pic .hdw { fill: var(--k-warn); stroke: none; }
+  #pic .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; }
+  #pic .base { stroke: var(--k-line); stroke-width: 1.2; fill: none; }
+  #pic .zline { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linejoin: round; }
+  #pic .res { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  #pic .zl { fill: var(--k-fill3); stroke: var(--k-strong); stroke-width: 1; }
+  #pic .trk { fill: var(--k-sunk); stroke: var(--k-line); stroke-width: 1; }
+  #pic .fil { fill: var(--k-accent2); }
+  #pic .lim { stroke: var(--k-warn); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+  .replay { display: flex; justify-content: flex-end; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
   .wl { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); line-height: 1.5; }
   .wl .line + .line { margin-top: 10px; }
   .wl .line { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 4px; }
@@ -71,24 +93,22 @@
   <p class="k-label count" id="count"></p>
   <div id="stepbox">
     <div id="scen"></div>
-    <div class="carry" id="carry6a"></div>
     <div class="carry" id="carry6b"></div>
     <div class="carry" id="carry6c"></div>
     <div class="pre" id="pre"></div>
     <div class="task" id="task"></div>
     <p class="sub" id="sub"></p>
+    <div id="picwrap"><svg class="scene" id="pic" viewBox="0 0 340 240" width="100%" role="img" aria-label=""><g id="art"></g></svg></div>
+    <div class="replay" id="replay"></div>
 
     <div id="wrapM"><svg class="scene" id="msvg" viewBox="0 0 340 156" width="100%" role="img" aria-label=""></svg></div>
     <div class="warn-note" id="warnFor"></div>
     <p class="caption" id="capM"></p>
 
     <div id="wrapR"><p class="k-label" id="titR"></p><svg class="scene" id="rsvg" viewBox="0 0 340 194" width="100%" role="img" aria-label=""></svg></div>
-    <div class="why" id="whyF"></div>
     <div class="ctl" id="ctlR"></div>
     <div class="k-readouts" id="outsR"></div>
     <p class="say" id="sayR"></p>
-    <div id="shapes"></div>
-    <div class="why" id="limNote"></div>
     <p class="caption" id="capR"></p>
 
     <div id="wrapV"><p class="k-label" id="titV"></p><svg class="scene" id="vsvg" viewBox="0 0 340 256" width="100%" role="img" aria-label=""></svg></div>
@@ -98,8 +118,6 @@
     <p class="say" id="sayV"></p>
     <p class="caption" id="capV"></p>
 
-    <div id="worked"></div>
-    <div class="row" id="workedgo"></div>
     <div class="picks" id="picks"></div>
     <div id="ans-6a"></div>
     <div id="ans-6b"></div>
@@ -188,135 +206,146 @@
   const fmtM = (v) => f1(v) + ' m';
 
   // ---------- the lesson's words ----------
+  const lhs = (w) => String(w).slice(0, String(w).lastIndexOf(' = '));
   const O1 = fRs2.text, O2 = fRec.text, O3 = fRs1.text;
   const R_TASK = 'A reflection comes back after ' + R_T + ' µs. The velocity is set at ' + R_V + ' m/µs. How far away is the reflection?';
-  const R_WORK = 'L = t × v ÷ 2 = ' + fRec.work + '.';
+  const R_WL = ['First, cover 2L on the triangle and multiply: 2L = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text + '.', 'Last, halve the round trip: ' + fRs1.value + ' ÷ 2 = ' + fRec.text + '.'];
   const R_HALF = 'The time covers the trip there and back, so you halve it.';
-  const R_SLIPS = 'The ' + O3 + ' answer leaves out the ÷ 2. The ' + O1 + ' answer puts in half the velocity and then halves again.';
-  const R_W1 = 'That uses ' + R_VH + ', half the velocity, and then halves again. Some sets ask for the velocity as v/2. The formula takes the whole v.';
+  const R_SLIPS = 'The ' + O3 + ' answer leaves out the ÷ 2. The ' + O1 + ' answer puts in half the velocity, then halves again.';
+  const R_W1 = 'That uses ' + R_VH + ', half the velocity, and then halves again. Some sets ask for the velocity as v/2. The rule takes the whole v.';
   const R_W3 = 'That leaves out the ÷ 2. The pulse goes out and comes back, so the time covers the distance twice.';
 
-  const FOR_TEXT = "A TDR sends a short pulse down a core and its screen, and times what comes back. It needs two conductors running side by side. "
-    + "Here they are the core and its own screen. From the echoes it gives the cable's length, where its joints are, and where a low-resistance fault, "
-    + 'a break or water is. It draws a map of the cable.\n\n'
-    + "The map recorded at commissioning is the cable's fingerprint. Later traces are compared with it. "
-    + 'A joint shows on a trace much like a small fault, so its place must be known in advance.\n\n'
-    + 'The TDR goes on a dead cable only. The cable is isolated, discharged and earthed at both ends, as for every test. '
-    + 'There is a technician at each end. The pulse is low voltage, a fixed ' + PULSE_V + ' V on some sets.';
+  const FOR_TEXT = 'What does a TDR do? It sends a short, low-voltage pulse down a core and its own screen. Then it times every echo that comes back.\n\n'
+    + "From the echoes you get the cable's length and where its joints are. You also find a low-resistance fault, a break or water. "
+    + "A trace recorded at commissioning is the cable's fingerprint. Later traces are compared with it.\n\n"
+    + 'A TDR goes on a dead cable only, with a technician at each end.';
   const WARN_FOR = 'Skip it, and all you know is that L2 has a fault somewhere in ' + fLen.text + ' of cable on the seabed.';
 
-  const WHY_R = 'The pulse sees the cable as an impedance of its own. The cable\'s inductance and capacitance per metre set it. '
-    + 'That is the characteristic impedance, Z0. While Z0 stays the same, the pulse runs on and nothing comes back. '
-    + 'Where the impedance changes, part of the pulse reflects. The share that comes back is ρ = (Z load − Z0) ÷ (Z load + Z0). '
-    + 'An open end is an infinite impedance, so ρ = +1. The whole pulse comes back the right way up. '
-    + 'A short is zero impedance, so ρ = −1. The whole pulse comes back upside down.\n\n'
-    + 'So a reflection pointing up means the impedance rose. One pointing down means it fell. '
-    + "At a joint the cable's build changes for a short length. The impedance changes and then changes back. "
-    + 'So a joint shows as a small up then a small down.';
-  // Under the trace, beside the fault resistance it explains.
-  const V_B_S = V_B.toFixed(1);
-  const WHY_F = 'A fault from core to screen sits across the line. At the fault the pulse sees two paths in parallel: the fault, and the cable beyond it. '
-    + 'Two resistances in parallel give less than either. So the impedance falls, and the reflection points down.\n\n'
-    + 'For String B, Z0 = 1 ÷ (v × C) = 1 ÷ (' + V_B_S + ' × 10⁶ × ' + CKM + ' × 10⁻⁹) = ' + fZ0.text + '. '
-    + V_B_S + " m/µs is String B's velocity, found in part (a). " + CKM + ' µF/km is a typical figure. '
-    + 'So take ' + fZ0.text + " as a practice value. On a real cable, use the maker's figure.\n\n"
-    + "Call the fault's resistance Rf. The load at the fault is Rf in parallel with Z0: Z load = Rf × Z0 ÷ (Rf + Z0). "
-    + 'At ' + RF0 + ' Ω that is ' + RF0 + ' × ' + Z0 + ' ÷ ' + f1(RF0 + Z0) + ' = ' + fmtZ(zAt(RF0)) + '. '
-    + 'Put that into the rule, and it becomes ρ = −Z0 ÷ (2 Rf + Z0). '
-    + 'The higher Rf, the less it pulls the impedance down. So the dip is smaller.';
+  const BUMP_TEXT = 'What makes a pulse come back? The cable has an impedance of its own, set by its inductance and capacitance per metre. '
+    + 'That is its characteristic impedance, Z0, read "zed nought". While Z0 stays the same, the pulse just runs on.\n\n'
+    + 'Where the impedance changes, part of the pulse bounces back. Call what the pulse meets there Z load. '
+    + 'The share that bounces back is ρ, read "rho": ρ = (Z load − Z0) ÷ (Z load + Z0).';
+  const ENDS_TEXT = 'What comes back from the end of the cable? Put the two kinds of end into the rule.\n\n'
+    + 'First, an open end. Z load is endless, so the top and bottom of ρ are all but equal: ρ = +1. The whole pulse comes back the right way up. '
+    + 'Next, a short. Z load is 0, so ρ = (0 − Z0) ÷ (0 + Z0) = −1. The whole pulse comes back upside down.\n\n'
+    + 'So the rule to remember: up means the impedance rose. Down means it fell.';
+  const JOINT_TEXT = "What does a joint look like on a trace? At a joint, the cable's build changes for a short length. "
+    + 'So the impedance changes, then changes back. Each change sends back a little of the pulse. So a joint shows as a small up, then a small down.\n\n'
+    + 'On a trace it looks much like a small fault. That is why its place must be known in advance.';
+  const PROD = r1(RF0 * Z0), SUM = r1(RF0 + Z0), ZL = r1(zAt(RF0)), RHO_ZL = r2((ZL - Z0) / (ZL + Z0));
+  const PAR_TEXT = 'Why does a fault point down? A fault from core to screen sits across the line. '
+    + 'The pulse meets two paths in parallel: the fault, Rf, and the cable beyond it, Z0. Two in parallel give less than either.\n\n'
+    + "Use product over sum. Take L2's " + RF0 + " Ω fault and String B's " + Z0 + ' Ω, both practice values. '
+    + 'First, multiply: ' + RF0 + ' × ' + Z0 + ' = ' + PROD + '. Next, add: ' + RF0 + ' + ' + Z0 + ' = ' + SUM + '. '
+    + 'Then divide: ' + PROD + ' ÷ ' + SUM + ' = ' + fmtZ(ZL) + '. '
+    + 'Last, put it into ρ: (' + ZL + ' − ' + Z0 + ') ÷ (' + ZL + ' + ' + Z0 + ') = ' + sg2(RHO_ZL) + '. It is below Z0, so the reflection points down.';
+  const TRACE_TEXT = "Now read L2's trace from the OSS. It is tested twice: far end linked, then open. "
+    + 'A linked end is a short, so it points down. An open end points up. The reflection that flips is the end. '
+    + "The fault's dip stays down both times.\n\n"
+    + "The higher the fault's resistance, the less it pulls the impedance down. So its dip shrinks.";
   const READ_R = 'With the far end linked, the end of the cable shows as a downward peak, like a short. Open it, and the end flips to an upward peak. '
     + "The fault's dip at " + fTFault.text + ' points down either way. So the reflection that flips is the end. '
     + "As the fault resistance rises, the impedance at the fault climbs back towards the cable's " + fZ0.text + '. So its dip shrinks. '
     + 'It is ' + f2(-rhoAt(RF0)) + ' of the pulse at ' + RF0 + ' Ω, ' + f2(-rhoAt(LIMIT)) + ' at ' + LIMIT + ' Ω and ' + f2(-rhoAt(RF_MAX)) + ' at ' + RF_MAX + ' Ω. '
     + 'At ' + RF_MAX + ' Ω the trace looks like healthy cable.';
   const SHAPES = [
-    { d: 'M6 26H40L46 40L52 26C64 26 66 12 80 12C94 12 96 26 108 26H134', t: 'Down then a broad hump: a T joint.' },
-    { d: 'M6 26H36L42 10L48 26H70L76 42L82 26H134', t: 'Up then a dip: a bridge tap.' },
-    { d: 'M6 26H58L62 6L66 46L70 26H134', t: 'A sharp up-down spike: a wet splice.' },
+    { d: 'M6 26H40L46 40L52 26C64 26 66 12 80 12C94 12 96 26 108 26H134', n: 'T joint', s: 'down, then a broad hump', t: 'Down, then a broad hump, is a T joint.' },
+    { d: 'M6 26H36L42 10L48 26H70L76 42L82 26H134', n: 'Bridge tap', s: 'up, then a dip', t: 'Up, then a dip, is a bridge tap.' },
+    { d: 'M6 26H58L62 6L66 46L70 26H134', n: 'Wet splice', s: 'a sharp up-down spike', t: 'A sharp up-down spike is a wet splice.' },
     { d: 'M6 26H50L54 22L58 31L62 19L66 33L70 21L74 30L78 18L82 34L86 23L90 29L94 20L98 32L102 24L106 30L110 22L114 31L118 25L122 29L126 24L130 28L134 26',
-      t: 'A ragged, noisy tail: water getting in.' },
+      n: 'Water getting in', s: 'a ragged, noisy tail', t: 'A ragged, noisy tail is water getting in.' },
   ];
+  const SHP_TEXT = 'What other shapes can a trace show? Four more are worth knowing.\n\n' + SHAPES.map((q) => q.t).join(' ');
   const LIMIT_SET = str(F('n.tdrLimit').text, /\(([\d.]+) Ω/);
-  const LIM_TEXT = 'TDR finds faults under about ' + LIMIT + ' Ω. Above that, a low-voltage pulse will likely not see the fault. '
-    + (LIMIT_SET ? 'Some sets reach about ' + LIMIT_SET + ' Ω. ' : '')
+  const LIM_TEXT = "Can a TDR see every fault? No. The higher the fault's resistance, the closer the impedance stays to Z0. So the dip gets smaller. "
+    + 'A TDR finds faults under about ' + LIMIT + ' Ω. Above that, a low-voltage pulse will likely not see the fault.'
+    + (LIMIT_SET ? ' Some sets reach about ' + LIMIT_SET + ' Ω.' : '') + '\n\n'
     + 'A high-resistance fault needs other methods. One is arc reflection. A high-voltage surge strikes an arc at the fault. '
     + 'The arc shows on the trace like a short. That is HV work, with its own kit and procedure.';
 
-  const WHY_V = 'The TDR measures time. It turns time into distance with the velocity you give it. '
-    + 'The pulse goes out and comes back. So the time covers the distance twice: L = t × v ÷ 2.\n\n'
-    + 'The velocity is often given as a velocity factor, VF = v ÷ c. Here c is the speed of light, ' + C_S + ' m/µs. '
-    + "The velocity factor is roughly 1 ÷ the square root of the insulation's relative permittivity. So the insulation sets the velocity, not the copper. "
-    + 'Power XLPE typically runs at ' + VF_LO + ' to ' + VF_HI + ', which is ' + V_LO + ' to ' + V_HI + ' m/µs. '
-    + 'Cables differ. So a typical figure is only a starting point.\n\n'
-    + 'Every distance is its time × v ÷ 2. So a wrong velocity stretches all of them by the same fraction. '
-    + 'It never moves one reflection past another. So set the velocity on a length you know. '
-    + "Open the far end, read the end's time, and move the velocity until the end reads the known length.";
-  const READ_V = 'At the default ' + V_DEF + ' m/µs, the end reads ' + fmtM(distAt(T_END, V_DEF)) + '. That is short of the known ' + LEN_M + ' m. '
-    + 'The fault reads ' + fmtM(distAt(T_FAULT, V_DEF)) + '. The whole trace stretches as the velocity rises. '
-    + 'At ' + V_B + ' m/µs the end reads ' + fmtM(distAt(T_END, V_B)) + '. That is the known length, to within the rounding of ' + fTEnd.text + '. '
-    + 'The fault then reads ' + fmtM(distAt(T_FAULT, V_B)) + '. It stays ' + fRatio.text + ' of the way along at every setting.';
+  const TRIP_TEXT = 'How far away is an echo? The set measures time, and the pulse goes there and back. So the time covers the distance twice. '
+    + 'Halve the round trip: L = t × v ÷ 2. L is the distance, t the time in µs and v the velocity in m/µs.\n\n'
+    + 'The speed triangle does it: 2L on top, v and t side by side. '
+    + 'It works just like the VIR triangle: cover what you want; side by side means multiply. Take ' + R_T + ' µs at ' + R_V + ' m/µs again. '
+    + 'First, cover 2L: 2L = v × t. Next, put in the numbers: 2L = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text + '. '
+    + 'Last, halve the round trip: L = ' + fRs1.value + ' ÷ 2 = ' + fRec.text + '.';
+  const SETV_TEXT = 'Which velocity do you set? The insulation sets it, not the copper, so cables differ. '
+    + 'Every distance is its time × v ÷ 2. So a wrong v stretches every distance by the same fraction.\n\n'
+    + "So set v on a length you know. Open the far end and read the end's time. Then cover v in the triangle: v = 2L ÷ t. "
+    + 'On the set, you move v until the end reads the known length.';
+  const READ_V = 'The finished picture has the velocity at ' + V_MAX + ' m/µs. The end reads ' + fmtM(distAt(T_END, V_MAX)) + ', past the known ' + LEN_M + ' m. '
+    + 'At the default ' + V_DEF + ' m/µs it read ' + fmtM(distAt(T_END, V_DEF)) + ', short of it. The whole trace stretches as the velocity rises. '
+    + 'The fault stays ' + fRatio.text + ' of the way along at every setting. One velocity in between puts the end on ' + LEN_M + ' m.';
 
   const C_TASK = "From the OSS, L2's trace shows a downward peak at " + fTFault.text + '. It stays down when the far end is opened. What is it?';
   const C_O1 = 'The end of the cable', C_O2 = 'A low-resistance fault from core to screen', C_O3 = 'The field joint';
-  const C_RIGHT = 'It points down, so the impedance fell there. It did not flip when the far end opened, so it is not the end. '
-    + 'The joint at ' + fJoint.text + ' would show at ' + fJt.work + ', as a small up then down.';
-  const C_W1 = 'The end flips when you open the far end. This peak stayed down, so it is somewhere along the cable.';
+  const C_RIGHT = 'First, the direction: it points down, so the impedance fell there. '
+    + 'Next, the flip test: it stayed down with the far end open, so it is not the end. '
+    + 'Last, the joint. The joint at ' + fJoint.text + ' shows at ' + fJt.text + ' on the trace, as a small up then a small down. So it is a low-resistance fault.';
+  const C_W1 = 'The end flips when the far end is opened. This peak stayed down, so it sits somewhere along the cable.';
   const C_W3 = "A joint shows as a small up then a small down, not a deep dip. String B's joint is at " + fJoint.text + ', so it would show at ' + fJt.text + '.';
 
-  const WK_HEAD = 'Setting up, and what a ' + WEX_PCT + '% velocity error costs. Take a ' + WEX_KM + ' km cable with the velocity set ' + WEX_PCT + '% too high.';
-  const WL = [
-    { w: 'Set up on the dead cable. It is isolated, discharged and earthed at both ends. Lift the earth from the core under test at your end, under control. '
-      + 'Red lead to the conductor, black to the screen.' },
-    { w: 'First test with the far end linked, conductor to screen or to earth. Then the far end lifts the link, under control. '
-      + 'Test again with it open. The reflection that flips is the end.' },
-    { w: 'The rule: L = t × v ÷ 2. Each distance goes up in step with v.', calc: true },
-    { w: 'So a velocity ' + WEX_PCT + '% high makes every distance read ' + WEX_PCT + '% long.', calc: true },
-    { w: 'At the far end of a ' + WEX_KM + ' km cable: ' + fWex.work + ' out.', calc: true },
-    { w: 'The cure: set v on the known length. With the far end open, v = 2L ÷ t.', calc: true },
-    { w: 'When you finish, put the earths back on at both ends.' },
-  ];
-  const WK_READ = 'On a ' + WEX_KM + ' km cable, a velocity set ' + WEX_PCT + '% high puts the far end ' + fWex.work + ' out. '
-    + 'Every other distance is ' + WEX_PCT + '% out too. Setting v on the known length removes the error, using v = 2L ÷ t.';
+  const WK1_TEXT = 'Here is the set-up, in order. First, make the cable dead: isolated, discharged and earthed at both ends. '
+    + 'Next, lift the earth from the core under test at your end, under control. '
+    + 'Then connect the leads: red to the conductor, black to the screen. '
+    + 'After that, test with the far end linked, then again with it open. The reflection that flips is the end. '
+    + 'Last, when you finish, put the earths back on at both ends.';
+  const WK2_TEXT = 'What does a ' + WEX_PCT + '% velocity error cost? Take a ' + WEX_KM + ' km cable with v set ' + WEX_PCT + '% too high. '
+    + 'First, the rule: L = t × v ÷ 2, so each distance moves in step with v. Next, every distance reads ' + WEX_PCT + '% long. '
+    + 'Then work it at the far end: ' + fWex.work + ' out. Last, cure it: set v on the known length, v = 2L ÷ t.';
 
   const PRE_6A = 'L2 broke down in the VLF test and now reads ' + fRf.text + ' from core to screen. Every core is discharged and earthed at both ends. '
     + 'You connect a TDR at the OSS end. On L1, a healthy core, with the far end at B01 open, the end shows at ' + fTEnd.text + '. '
     + 'The route record gives the length as ' + fLen.text + '. These are practice values.';
   const Q6A = '(a) Determine the velocity of the pulse in String B.';
+  const W6A = ['First, cover v on the triangle: 2L sits over t, so v = 2L ÷ t.', 'Next, put in the numbers: v = ' + lhs(f6a.work) + '.', 'Last, v = ' + f6a.text + '.'];
   const PRE_6B = 'Back on L2, test with the far end linked and then open. A downward peak stays at ' + fTFault.text + '.';
   const Q6B = '(b) Determine the distance to the fault from the OSS.';
+  const W6B = ['First, cover 2L on the triangle: 2L = v × t.', 'Next, multiply: ' + V_B.toFixed(1) + ' × ' + T_FAULT + ' = ' + F('6b.slip2').text + '.',
+    'Last, halve the round trip: ' + f1(F('6b.slip2').value) + ' ÷ 2 = ' + f6b.text + '.'];
   const Q6C = '(c) Determine the distance to the fault from B01.';
+  const W6C = ['First, start from the length: ' + LEN_M + ' m.', 'Next, take away the distance from the OSS: ' + lhs(f6c.work) + '.', 'Last, from B01 = ' + f6c.text + '.'];
   const Q_CH = 'Another cable. Its velocity is ' + CH_V + ' m/µs, found on a known length. A downward peak shows at ' + CH_T + ' µs. Determine the distance to it.';
+  const WCH = ['First, cover 2L on the triangle: 2L = v × t.', 'Next, multiply: ' + CH_V + ' × ' + CH_T + ' = ' + F('l6.changed.slip').text + '.',
+    'Last, halve the round trip: ' + f1(F('l6.changed.slip').value) + ' ÷ 2 = ' + fChg.text + '.'];
   const AFTER_6C = 'Now test from B01. The dip should show at ' + fB01.text + ', which is ' + f6c.text + '. '
     + 'Add the distance you measure from B01 to the ' + f6b.text + ' from the OSS. The two should make ' + LEN_M + " m. "
     + "If they don't, the velocity is most likely wrong.\n\n"
     + 'When the tests are done, put the earths back on at both ends. Record L2: a low-resistance fault from core to screen, ' + f6b.text + ' from the OSS. '
     + 'The next test, LIRA, checks it from both ends.';
 
-  let lines = 0, lastStep = -1, finished = false, pulseT = 0, pulseKey = '';
+  let lastStep = -1, finished = false, pulseT = 0, pulseKey = '';
   const STEPS = [
-    { name: 'Do you still have it?', label: 'Do you still have it?', task: R_TASK, opts: [O1, O2, O3], want: O2, why: R_WORK + ' ' + R_HALF + ' ' + R_SLIPS },
+    { name: 'Do you still have it?', label: 'Do you still have it?', task: R_TASK, opts: [O1, O2, O3], want: O2, why: R_WL.join(' ') + ' ' + R_SLIPS },
     { show: true, name: 'What it is for', label: 'What it is for', text: FOR_TEXT, terms: ['fingerprint'],
       still: () => { pulseT = PULSE_END; drawPulse(); } },
-    { show: true, name: 'The why: up and down', label: 'The why: up and down', text: WHY_R, terms: ['characteristic impedance'],
-      read: WHY_R.split('\n\n').join(' ') + ' ' + WHY_F.split('\n\n').join(' ') + ' ' + READ_R + ' ' + SHAPES.map((s) => s.t).join(' ') + ' ' + LIM_TEXT,
+    { show: true, pic: 'bump', vb: 244, dur: 3.8, name: 'What the pulse bumps into', label: 'What the pulse bumps into', text: BUMP_TEXT, terms: ['characteristic impedance'] },
+    { show: true, pic: 'ends', vb: 252, dur: 3.6, name: 'Open and short', label: 'Open and short', text: ENDS_TEXT, terms: ['up means the impedance rose'] },
+    { show: true, pic: 'joint', vb: 220, dur: 3.2, name: 'A joint', label: 'A joint', text: JOINT_TEXT, terms: ['a small up, then a small down'] },
+    { show: true, pic: 'shapes', vb: 262, dur: 3.4, name: 'Other shapes on a trace', label: 'Other shapes on a trace', text: SHP_TEXT, terms: ['Four more are worth knowing.'] },
+    { show: true, pic: 'par', vb: 282, dur: 3.8, name: 'A fault: two paths in parallel', label: 'A fault: two paths in parallel', text: PAR_TEXT, terms: ['product over sum'] },
+    { show: true, name: "Read L2's trace", label: "Read L2's trace", text: TRACE_TEXT, terms: ['The reflection that flips is the end.'],
+      read: TRACE_TEXT.replace('\n\n', ' ') + ' ' + READ_R,
       still: () => { farCtl.set('open'); rfCtl.set(RF0); K.refresh(); } },
-    { show: true, name: 'The why: time into distance', label: 'The why: time into distance', text: WHY_V, terms: ['velocity factor'],
-      read: WHY_V.split('\n\n').join(' ') + ' ' + READ_V, still: { v: V_B } },
     { name: 'Check', label: 'Check', task: C_TASK, opts: [C_O1, C_O2, C_O3], want: C_O2, why: C_RIGHT },
-    { show: true, name: 'Worked example', label: 'Worked example', text: WK_HEAD, read: WK_HEAD + ' ' + WK_READ, still: () => { lines = WL.length; K.refresh(); } },
-    { name: 'Section A 6(a)', label: 'Section A · Question 6', pre: PRE_6A, part: Q6A, task: PRE_6A + ' ' + Q6A, want: f6a.text,
-      why: 'v = 2L ÷ t = ' + f6a.work + '.' },
-    { name: 'Section A 6(b)', label: 'Section A · Question 6', pre: PRE_6B, part: Q6B, task: PRE_6B + ' ' + Q6B, want: f6b.text,
-      why: 'L = t × v ÷ 2 = ' + f6b.work + '.' },
-    { name: 'Section A 6(c)', label: 'Section A · Question 6', part: Q6C, task: Q6C, want: f6c.text,
-      why: 'From B01 = ' + f6c.work + '. ' + AFTER_6C.replace('\n\n', ' ') },
+    { show: true, pic: 'lim', vb: 232, dur: 3.4, name: 'What a TDR cannot see', label: 'What a TDR cannot see', text: LIM_TEXT, terms: ['arc reflection'] },
+    { show: true, pic: 'trip', vb: 284, dur: 3.8, name: 'Halve the round trip', label: 'Halve the round trip', text: TRIP_TEXT, terms: ['L = t × v ÷ 2', 'speed triangle'] },
+    { show: true, name: 'Set the velocity on a known length', label: 'Set the velocity on a known length', text: SETV_TEXT, terms: ['a length you know'],
+      read: SETV_TEXT.replace('\n\n', ' ') + ' ' + READ_V, still: { v: V_MAX } },
+    { show: true, pic: 'wsetup', vb: 282, dur: 3.8, name: 'Worked example: set it up', label: 'Worked example: set it up', text: WK1_TEXT },
+    { show: true, pic: 'werr', vb: 262, dur: 3.8, name: 'Worked example: a velocity error', label: 'Worked example: a velocity error', text: WK2_TEXT },
+    { name: 'Section A 6(a)', label: 'Section A · Question 6', pre: PRE_6A, part: Q6A, task: PRE_6A + ' ' + Q6A, want: f6a.text, why: W6A.join(' ') },
+    { name: 'Section A 6(b)', label: 'Section A · Question 6', pre: PRE_6B, part: Q6B, task: PRE_6B + ' ' + Q6B, want: f6b.text, why: W6B.join(' ') },
+    { name: 'Section A 6(c)', label: 'Section A · Question 6', part: Q6C, task: Q6C, want: f6c.text, why: W6C.join(' ') + ' ' + AFTER_6C.replace('\n\n', ' ') },
     { kind: 'written', written: 'b1', name: 'Section B', label: 'Section B · Short answer', task: 'A short written answer, in your own words.' },
-    { name: 'Changed numbers', label: 'Section A · Changed numbers', part: Q_CH, task: Q_CH, want: fChg.text, why: 'L = t × v ÷ 2 = ' + fChg.work + '.' },
+    { name: 'Changed numbers', label: 'Section A · Changed numbers', part: Q_CH, task: Q_CH, want: fChg.text, why: WCH.join(' ') },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iR = 0, iFor = 1, iUp = 2, iV = 3, iChk = 4, iWk = 5, i6A = 6, i6B = 7, i6C = 8, iB1 = 9, iCh = 10, iK = 11;
+  const iR = 0, iFor = 1, iBump = 2, iEnds = 3, iJoint = 4, iShp = 5, iPar = 6, iUp = 7, iChk = 8, iLim = 9, iTrip = 10, iV = 11, iWk = 12, iWe = 13,
+    i6A = 14, i6B = 15, i6C = 16, iB1 = 17, iCh = 18, iK = 19;
+  const PICS = [iBump, iEnds, iJoint, iShp, iPar, iLim, iTrip, iWk, iWe];
   const S = STEPS.map(() => ({ res: null, pick: null, tries: 0, shown: false, fb: null }));
-  const WORKING = [iWk, i6A, i6B, i6C, iCh];
+  const WORKING = [iWe, i6A, i6B, i6C, iCh];
 
   // Words with key terms in amber (the <mark> element), built with K.el, never innerHTML.
   function write(node, s, terms) {
@@ -346,11 +375,9 @@
   const rfCtl = K.control({ id: 'rf', label: 'Fault resistance', min: 1, max: RF_MAX, step: 1, value: RF0, unit: 'Ω', log: true, snap: [RF0, LIMIT, RF_MAX], into: '#ctlR' });
   K.readout({ id: 'zf', label: 'Impedance at the fault', fmt: fmtZ, into: '#outsR' });
   K.readout({ id: 'rho', label: 'Fault reflection, ρ', fmt: sg2, into: '#outsR' });
-  K.readout({ id: 'pass', label: 'Pulse past the fault', fmt: f2, into: '#outsR' });
   K.control({ id: 'v', label: 'Velocity', min: V_MIN, max: V_MAX, step: 2, value: V_DEF, unit: 'm/µs', snap: [V_DEF, V_B], into: '#ctlV' });
   K.readout({ id: 'Lend', label: 'End reads at', fmt: fmtM, into: '#outsV' });
   K.readout({ id: 'Lfault', label: 'Fault reads at', fmt: fmtM, into: '#outsV' });
-  K.readout({ id: 'vf', label: 'Velocity factor', fmt: f2, into: '#outsV' });
 
   K.model((p) => {
     const rf = +p.rf, v = +p.v;
@@ -428,13 +455,13 @@
     endTime.setAttribute('y', up ? RYC + 32 : RYC - 10);
     rEl.setAttribute('aria-label', "L2's trace from the OSS over " + T_AX + ' µs. The pulse sent at 0 points up. A dip at ' + fTFault.text + ' is the fault. '
       + 'A small up then down at ' + fJt.text + ' is the joint. At ' + fTEnd.text + ' the end points ' + (up ? 'up' : 'down') + '.');
-    const back = f2(Math.abs(o.rho)), past = f2(o.pass);
-    const s1 = up ? "With the far end open, the end shows as an upward peak. The fault's dip at " + fTFault.text + ' still points down. So the reflection that flips is the end.'
-      : "With the far end linked, the end shows as a downward peak, like a short. The fault's dip at " + fTFault.text + ' points down too.';
+    const back = f2(Math.abs(o.rho));
+    const s1 = up ? "With the far end open, the end flips up. The fault's dip stays down."
+      : 'With the far end linked, the end points down, like a short.';
     let s2;
     if (r2(Math.abs(o.rho)) <= 0.01) s2 = 'At ' + rf + ' Ω the fault sends back only ' + back + ' of the pulse. The trace looks like healthy cable.';
     else if (rf > LIMIT) s2 = 'At ' + rf + ' Ω the fault sends back only ' + back + ' of the pulse. Above about ' + LIMIT + ' Ω, a low-voltage pulse will likely not see it.';
-    else s2 = 'At ' + rf + ' Ω the fault sends back ' + back + ' of the pulse, and ' + past + ' gets past it.';
+    else s2 = 'At ' + rf + ' Ω the fault sends back ' + back + ' of the pulse.';
     el('sayR').textContent = nb(s1 + ' ' + s2);
   }
 
@@ -506,21 +533,6 @@
     g.setAttribute('aria-label', 'The route from the OSS to B01. L2\'s fault is ' + f6b.text + ' from the OSS and ' + f6c.text + ' from B01. The joint at ' + fJoint.text + ' is beyond it.');
   })();
 
-  // ---------- the other shapes, and what a TDR cannot see ----------
-  (function shapes() {
-    const box = el('shapes');
-    box.appendChild(K.el('p', { class: 'k-label' }, 'Other shapes worth knowing'));
-    const grid = box.appendChild(K.el('div', { class: 'shapes' }));
-    SHAPES.forEach((s) => {
-      const tile = grid.appendChild(K.el('div', { class: 'shape' }));
-      const svg = tile.appendChild(K.svg('svg', { viewBox: '0 0 140 50', width: '100%', role: 'img', 'aria-label': s.t }));
-      svg.appendChild(K.svg('path', { class: 'bl', d: 'M6 26H134' }));
-      svg.appendChild(K.svg('path', { class: 'sh', d: s.d }));
-      tile.appendChild(K.el('p', null, s.t));
-    });
-    el('limNote').appendChild(write(K.el('p'), LIM_TEXT, ['arc reflection']));
-  })();
-
   // ---------- one animation: the pulse runs out and back on arrival ----------
   const anim = K.anim({ button: false, label: 'Pulse', step: (dt) => {
     if (at() !== iFor) return false;
@@ -537,8 +549,8 @@
     if (i === iR) {
       if (st.res) return;
       st.pick = d.opts[k];
-      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: 'Still there.', w: [R_WORK], p: R_HALF + ' ' + R_SLIPS }; }
-      else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: st.pick === O1 ? R_W1 : R_W3, w: [R_WORK], p: R_HALF }; }
+      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: 'Still there.', w: R_WL, p: R_SLIPS }; }
+      else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: st.pick === O1 ? R_W1 : R_W3, w: R_WL, p: R_HALF }; }
     } else if (i === iChk) {
       if (st.res === 'right') return;
       st.pick = d.opts[k];
@@ -552,34 +564,33 @@
 
   // ---------- Section A: typed answers on the course's figures ----------
   const scen = K.scenario({ into: '#scen', open: true });
-  const car6a = K.carried({ parts: ['5a'], into: '#carry6a' });
   const car6b = K.carried({ parts: ['6a'], into: '#carry6b' });
   const car6c = K.carried({ parts: ['6a', '6b'], into: '#carry6c' });
   const NO_HALF = 'The ÷ 2 is missing. The time covers the trip there and back.';
   // The answer worked from unrounded figures, where it differs from the course's figure.
   const vRaw = 2 * LEN_M / T_END, raw6b = r1(T_FAULT * vRaw / 2), raw6c = r1(LEN_M - T_FAULT * vRaw / 2);
   const SPEC = {
-    [i6A]: { id: '6a', fig: f6a, dec: 1, accept: [r1(vRaw)].filter((x) => x !== f6a.value), work: () => ['v = 2L ÷ t', '= ' + f6a.work],
-      slips: [{ value: F('6a.slip').value, hint: 'That is L ÷ t. The pulse covered the ' + LEN_M + ' m twice: v = 2L ÷ t.' },
+    [i6A]: { id: '6a', fig: f6a, dec: 1, accept: [r1(vRaw)].filter((x) => x !== f6a.value), work: () => W6A,
+      slips: [{ value: F('6a.slip').value, hint: 'That is L ÷ t. The pulse covered the ' + LEN_M + ' m twice, so v = 2L ÷ t.' },
         { value: F('6a.slip2').value, hint: 'That is in km per µs. Work in metres: 2 × ' + LEN_M + ' ÷ ' + T_END_S + '.' }],
-      hint: 'Not quite. The pulse goes to the open end and back: v = 2L ÷ t, with L in metres.',
+      hint: 'Not quite. Cover v on the speed triangle: v = 2L ÷ t, with L in metres. The pulse went to the open end and back.',
       after: 'VF = ' + fVF.work + '. That is inside the typical ' + VF_LO + ' to ' + VF_HI + ' for XLPE. A set that asks for v/2 takes ' + fV2.work + '.' },
-    [i6B]: { id: '6b', fig: f6b, dec: 1, accept: [raw6b].filter((x) => x !== f6b.value), work: () => ['L = t × v ÷ 2', '= ' + f6b.work],
+    [i6B]: { id: '6b', fig: f6b, dec: 1, accept: [raw6b].filter((x) => x !== f6b.value), work: () => W6B,
       slips: [{ value: fS6b.value, hint: 'That uses ' + V_DEF + ' m/µs, a default left set. Use the velocity from (a), ' + f6a.text + '.' },
         { value: F('6b.slip2').value, hint: NO_HALF },
-        { value: F('6b.slip3').value, hint: 'That uses v/2 and then halves again. The formula takes the whole v.' }],
-      hint: 'Not quite. Use L = t × v ÷ 2, with the velocity from (a).',
+        { value: F('6b.slip3').value, hint: 'That uses v/2 and then halves again. The rule takes the whole v.' }],
+      hint: 'Not quite. Cover 2L on the speed triangle and multiply, with the velocity from (a). Then halve the round trip.',
       after: 'The joint at ' + fJoint.text + ' would show at ' + fJt.text + '. So this is not the joint. Treat ' + f6b.text + ' as the middle of a search zone. '
         + "A TDR is generally accurate to within " + Math.round(ZONE * 100) + "% of the cable's length. On String B that is " + fAcc.work + ' either side of ' + f6b.text + '.' },
-    [i6C]: { id: '6c', fig: f6c, dec: 1, accept: [raw6c].filter((x) => x !== f6c.value), work: () => ['From B01 = length − distance from the OSS', '= ' + f6c.work],
+    [i6C]: { id: '6c', fig: f6c, dec: 1, accept: [raw6c].filter((x) => x !== f6c.value), work: () => W6C,
       slips: [{ value: f6b.value, hint: 'That is the distance from the OSS. Take it from the length.' },
         { value: F('6c.slip').value, hint: 'That starts from ' + fS6b.text + ", the default velocity's distance. Use " + f6b.text + ' from (b).' }],
       hint: 'Not quite. Take the distance from the OSS away from the length.',
       after: AFTER_6C },
-    [iCh]: { id: 'l6.changed', fig: fChg, dec: 1, accept: [], work: () => ['L = t × v ÷ 2', '= ' + fChg.work],
+    [iCh]: { id: 'l6.changed', fig: fChg, dec: 1, accept: [], work: () => WCH,
       slips: [{ value: F('l6.changed.slip').value, hint: NO_HALF },
         { value: F('l6.changed.slip2').value, hint: 'That uses ' + V_DEF + " m/µs. Use this cable's " + CH_V + ' m/µs.' }],
-      hint: "Not quite. Use L = t × v ÷ 2, with this cable's velocity.",
+      hint: "Not quite. Cover 2L on the speed triangle and multiply, with this cable's velocity. Then halve it.",
       after: CH_V + ' m/µs is a velocity factor of ' + CH_V + ' ÷ ' + C_S + ' = ' + f2(+CH_V / C_LIGHT) + '. That is inside the typical range for XLPE.' },
   };
   const BOX = { [i6A]: '#ans-6a', [i6B]: '#ans-6b', [i6C]: '#ans-6c', [iCh]: '#ans-ch' };
@@ -629,34 +640,231 @@
     K.refresh();
   } });
 
-  // ---------- the worked example, a line at each press ----------
-  const wbox = K.el('div', { class: 'wl' });
-  const wl = WL.map((x, k) => {
-    const box = K.el('div', { class: 'line' });
-    box.appendChild(K.el('span', { class: 'n' }, String(k + 1)));
-    box.appendChild(write(K.el('p', { class: x.calc ? 'w' : '' }), x.w));
-    wbox.appendChild(box);
-    return box;
-  });
-  el('worked').appendChild(wbox);
-  const nextLine = K.button({ label: 'Show', into: '#workedgo', press: () => {
-    if (at() !== iWk || lines >= wl.length) return;
-    const w = wl[lines]; lines += 1;
-    w.classList.remove('enter'); void w.offsetWidth; w.classList.add('enter');
-    K.refresh();
+  // ---------- the timed pictures: each part arrives in turn, after 0.35 s and by its step's dur ----------
+  // With reduced motion (and while the self-test looks) each opens finished.
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const picSvg = el('pic'), art = el('art');
+  let T = Infinity, motionEnd = 0, into = null, latest = 0, earliest = Infinity;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? 0.5 : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  function part(a, draw) {
+    if (a <= 0.001) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), 4);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx || 0 }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  // SVG text: _x_ is an italic letter.
+  function tx(x, y, s, cls, anchor) {
+    const t = K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' });
+    String(s).split(/(_[^_]+_)/).forEach((q) => {
+      if (!q) return;
+      if (q.length > 2 && q[0] === '_' && q[q.length - 1] === '_') t.appendChild(K.svg('tspan', { class: 'v' }, q.slice(1, -1)));
+      else t.appendChild(document.createTextNode(q));
+    });
+    add(t);
+    return t;
+  }
+  // An arrow from (x1, y1) to (x2, y2), with its head at the end.
+  function arrow(x1, y1, x2, y2, cls, hcls) {
+    ln(x1, y1, x2, y2, cls || 'sh');
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 8;
+    const p = (q) => r1(x2 - s * Math.cos(a + q)) + ' ' + r1(y2 - s * Math.sin(a + q));
+    pth('M' + r1(x2) + ' ' + r1(y2) + ' L' + p(0.45) + ' L' + p(-0.45) + ' Z', hcls || 'hd');
+  }
+  // A pulse on a trace: a hump of width w from x0, rising h above the line at yb (h below 0 dips).
+  const bump = (x0, yb, w, h, cls) => pth('M' + r1(x0) + ' ' + r1(yb) + ' Q' + r1(x0 + w / 2) + ' ' + r1(yb - 2 * h) + ' ' + r1(x0 + w) + ' ' + r1(yb), cls || 'sh');
+  // The speed triangle, read like the VIR triangle: 2L at the top, v and t side by side at the bottom.
+  // The covered letter is a block; side by side means multiply, one over the other means divide.
+  function triangle(cx, top, w, h, cover, big) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 't';
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rt) + ' ' + r1(bot) + ' L' + r1(L) + ' ' + r1(bot) + ' Z', 'tri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    ln(cx, mid, cx, bot, 'tri');
+    const spot = { '2L': [cx, mid - h * 0.08, '2_L_'], v: [cx - w * 0.16, bot - h * 0.14, '_v_'], t: [cx + w * 0.16, bot - h * 0.14, '_t_'] };
+    Object.keys(spot).forEach((k) => {
+      const q = spot[k];
+      if (k === cover) box(q[0] - (big ? 15 : 12), q[1] - (big ? 20 : 15), big ? 30 : 24, big ? 26 : 20, 'cover', 4);
+      else tx(q[0], q[1], q[2], f);
+    });
+  }
+
+  // What the pulse bumps into: the same Z0 lets it run on; a change sends part of it back; the rule.
+  function drawBump() {
+    const A = (t) => arr(t);
+    part(A(0.4), () => tx(14, 20, '1  the same _Z_0 all along: the pulse runs on', 'tl', 'start'));
+    part(A(0.7), () => { ln(14, 58, 326, 58, 'wire'); ln(14, 72, 326, 72, 'wire'); tx(300, 50, '_Z_0', 'tb'); });
+    part(A(1.0), () => { bump(96, 58, 40, 12); arrow(150, 42, 226, 42); });
+    part(A(1.5), () => tx(14, 104, '2  the impedance changes: part bounces back', 'tl', 'start'));
+    part(A(1.8), () => { ln(14, 140, 206, 140, 'wire'); ln(14, 154, 206, 154, 'wire'); box(206, 132, 120, 30, 'zl', 4);
+      tx(266, 152, '_Z_ load', 'tb'); tx(40, 132, '_Z_0', 'mu'); });
+    part(A(2.1), () => { bump(110, 140, 34, 10); arrow(154, 124, 198, 124); });
+    part(A(2.5), () => { arrow(198, 174, 132, 174); tx(124, 179, 'part comes back', 'mu', 'end'); });
+    part(A(2.9), () => tx(14, 206, '3  the share that comes back is ρ, "rho"', 'tl', 'start'));
+    part(A(3.2), () => tx(14, 232, 'ρ = (_Z_ load − _Z_0) ÷ (_Z_ load + _Z_0)', 'tb nv', 'start'));
+    picSvg.setAttribute('aria-label', 'Step 1, the same Z0 all along: a pulse runs along a pair of conductors and nothing comes back. '
+      + 'Step 2, the impedance changes: where the line meets a block marked Z load, part of the pulse comes back. '
+      + 'Step 3, the share that comes back is rho: ρ = (Z load − Z0) ÷ (Z load + Z0).');
+  }
+  // A small trace: the pulse sent, then the reflection from the end, up or down.
+  function miniTrace(yb, up, a0) {
+    part(arr(a0), () => { ln(14, yb, 326, yb, 'base'); bump(22, yb, 26, 11); tx(35, yb + 18, 'sent', 'mu'); });
+    part(arr(a0 + 0.3), () => { bump(240, yb, 26, up ? 11 : -11); tx(up ? 326 : 232, yb + 18, up ? 'back, the right way up' : 'back, upside down', 'mu', 'end'); });
+  }
+  // Open and short: the two ends worked on the rule.
+  function drawEnds() {
+    const A = (t) => arr(t);
+    part(A(0.4), () => tx(14, 20, '1  open end: _Z_ load is endless', 'tl', 'start'));
+    part(A(0.7), () => tx(14, 44, 'ρ = (∞ − _Z_0) ÷ (∞ + _Z_0) = +1', 't', 'start'));
+    miniTrace(86, true, 1.0);
+    part(A(1.7), () => tx(14, 132, '2  short: _Z_ load is 0', 'tl', 'start'));
+    part(A(2.0), () => tx(14, 156, 'ρ = (0 − _Z_0) ÷ (0 + _Z_0) = −1', 't', 'start'));
+    miniTrace(196, false, 2.3);
+    part(A(2.9), () => tx(14, 246, 'up: the impedance rose. down: it fell.', 'tb nv', 'start'));
+    picSvg.setAttribute('aria-label', 'Step 1, an open end: Z load is endless, so ρ = (∞ − Z0) ÷ (∞ + Z0) = +1. On a small trace the pulse sent and its reflection both point up. '
+      + 'Step 2, a short: Z load is 0, so ρ = (0 − Z0) ÷ (0 + Z0) = −1. The reflection comes back upside down. '
+      + 'Up: the impedance rose. Down: it fell.');
+  }
+  // A joint: the build changes, the impedance changes and changes back, a small up then a small down.
+  function drawJoint() {
+    const A = (t) => arr(t), XJ0 = 160, XJ1 = 184;
+    part(A(0.4), () => tx(14, 20, '1  the build changes for a short length', 'tl', 'start'));
+    part(A(0.7), () => { box(14, 38, 312, 20, 'scr'); ln(14, 48, 326, 48, 'cond'); box(XJ0, 32, XJ1 - XJ0, 32, 'jt', 4); tx((XJ0 + XJ1) / 2, 82, 'joint', 'mu'); });
+    part(A(1.2), () => tx(14, 112, '2  the impedance changes, then changes back', 'tl', 'start'));
+    part(A(1.5), () => { pth('M14 146H' + XJ0 + 'V132H' + XJ1 + 'V146H326', 'zline'); tx(40, 138, '_Z_0', 'mu'); });
+    part(A(2.0), () => tx(14, 178, '3  the trace: a small up, then a small down', 'tl', 'start'));
+    part(A(2.3), () => { ln(14, 206, 326, 206, 'base'); bump(XJ0 - 4, 206, 16, 8); bump(XJ1 - 12, 206, 16, -8); });
+    picSvg.setAttribute('aria-label', 'Step 1, the build changes for a short length: a cable with a joint marked on it. '
+      + 'Step 2, the impedance changes, then changes back: a line at Z0 steps up across the joint and back down. '
+      + 'Step 3, the trace: a small up, then a small down, at the joint.');
+  }
+  // Other shapes on a trace: four sketches, one a row, each named with its shape.
+  function drawShapes() {
+    part(arr(0.4), () => tx(14, 18, 'four more shapes worth knowing', 'mu', 'start'));
+    SHAPES.forEach((q, k) => part(arr(0.8 + 0.6 * k), () => {
+      const y = 34 + 58 * k, g = add(K.svg('g', { transform: 'translate(10 ' + y + ')' }));
+      g.appendChild(K.svg('path', { class: 'base', d: 'M6 26H134' }));
+      g.appendChild(K.svg('path', { class: 'sh', d: q.d }));
+      tx(162, y + 22, q.n, 'tb', 'start');
+      tx(162, y + 40, q.s, 'mu', 'start');
+    }));
+    picSvg.setAttribute('aria-label', 'Four small trace sketches, one a row. ' + SHAPES.map((q) => q.t).join(' '));
+  }
+  // A fault: Rf across the line, in parallel with the cable beyond; product over sum; then rho.
+  function drawPar() {
+    const A = (t) => arr(t), row = (y, a, b) => { tx(14, y, a, 'tl', 'start'); tx(124, y, b, 't', 'start'); };
+    part(A(0.4), () => { tx(14, 16, 'at the fault, the pulse meets two paths', 'mu', 'start'); ln(14, 34, 326, 34, 'wire'); ln(14, 90, 326, 90, 'wire'); });
+    part(A(0.8), () => { ln(130, 34, 130, 46, 'wire'); box(120, 46, 20, 32, 'res', 2); ln(130, 78, 130, 90, 'wire'); tx(148, 67, '_R_f ' + RF0 + ' Ω', 'tb', 'start');
+      tx(268, 56, 'the cable beyond', 'mu'); tx(268, 76, '_Z_0 ' + Z0 + ' Ω', 'tb'); });
+    part(A(1.2), () => row(124, '1  multiply', RF0 + ' × ' + Z0 + ' = ' + PROD));
+    part(A(1.6), () => row(152, '2  add', RF0 + ' + ' + Z0 + ' = ' + SUM));
+    part(A(2.0), () => { tx(14, 180, '3  divide', 'tl', 'start'); tx(124, 180, PROD + ' ÷ ' + SUM + ' = ' + fmtZ(ZL), 'tb nv', 'start'); });
+    part(A(2.5), () => tx(14, 214, '4  put it into ρ', 'tl', 'start'));
+    part(A(2.8), () => tx(14, 238, '(' + ZL + ' − ' + Z0 + ') ÷ (' + ZL + ' + ' + Z0 + ') = ' + sg2(RHO_ZL), 't', 'start'));
+    part(A(3.2), () => tx(14, 270, 'below _Z_0, so the reflection points down', 'tb nv', 'start'));
+    picSvg.setAttribute('aria-label', 'A pair of conductors with a fault resistor Rf of ' + RF0 + ' Ω across them, and the cable beyond it, Z0 ' + Z0 + ' Ω. '
+      + 'Step 1, multiply: ' + RF0 + ' × ' + Z0 + ' = ' + PROD + '. Step 2, add: ' + RF0 + ' + ' + Z0 + ' = ' + SUM + '. Step 3, divide: ' + PROD + ' ÷ ' + SUM + ' = ' + fmtZ(ZL) + '. '
+      + 'Step 4, put it into ρ: (' + ZL + ' − ' + Z0 + ') ÷ (' + ZL + ' + ' + Z0 + ') = ' + sg2(RHO_ZL) + '. It is below Z0, so the reflection points down.');
+  }
+  // What a TDR cannot see: the dip at three fault resistances, each from product over sum.
+  const LIM_RF = [RF0, LIMIT, RF_MAX];
+  function drawLim() {
+    const A = (t) => arr(t), PX = 312 / 0.3;
+    part(A(0.4), () => tx(14, 18, 'the share that comes back, at three faults', 'mu', 'start'));
+    LIM_RF.forEach((rf, k) => part(A(0.8 + 0.6 * k), () => {
+      const y = 48 + 60 * k;
+      tx(14, y, '_R_f ' + rf + ' Ω', 'tl', 'start');
+      tx(326, y, '_Z_ load ' + fmtZ(zAt(rf)) + ', back ' + f2(-rhoAt(rf)), 't', 'end');
+      box(14, y + 10, 312, 12, 'trk', 3);
+      box(14, y + 10, Math.max(3, -rhoAt(rf) * PX), 12, 'fil', 3);
+    }));
+    part(A(2.7), () => tx(14, 222, 'above about ' + LIMIT + ' Ω: likely not seen', 'wt2', 'start'));
+    picSvg.setAttribute('aria-label', 'Three bars show the share of the pulse that comes back. '
+      + LIM_RF.map((rf) => 'Rf ' + rf + ' Ω: Z load ' + fmtZ(zAt(rf)) + ', back ' + f2(-rhoAt(rf)) + '.').join(' ')
+      + ' In red: above about ' + LIMIT + ' Ω, likely not seen.');
+  }
+  // Halve the round trip: there and back, then the speed triangle on the recall's numbers.
+  function drawTrip() {
+    const A = (t) => arr(t);
+    part(A(0.4), () => { box(14, 22, 40, 22, 'tdr', 4); tx(34, 37, 'TDR', 'mu'); ln(54, 33, 326, 33, 'wire'); });
+    part(A(0.7), () => { arrow(64, 20, 300, 20); tx(182, 13, 'there: _L_', 'mu'); });
+    part(A(1.0), () => { arrow(300, 46, 64, 46); tx(182, 64, 'back: _L_ again', 'mu'); });
+    part(A(1.4), () => triangle(62, 84, 104, 76, '2L', true));
+    part(A(1.8), () => { tx(132, 102, '1  cover 2_L_: multiply', 'tl', 'start'); tx(132, 124, '2_L_ = _v_ × _t_', 'tb', 'start'); tx(132, 146, 'the distance there and back', 'mu', 'start'); });
+    part(A(2.3), () => tx(14, 192, '2  put in the numbers', 'tl', 'start'));
+    part(A(2.5), () => tx(14, 214, '2_L_ = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text, 't', 'start'));
+    part(A(2.9), () => tx(14, 246, '3  halve the round trip', 'tl', 'start'));
+    part(A(3.2), () => tx(14, 272, '_L_ = ' + fRs1.value + ' ÷ 2 = ' + fRec.text, 'big nv', 'start'));
+    picSvg.setAttribute('aria-label', 'A TDR sends a pulse there, a distance L, and it comes back, L again. The speed triangle: 2L at the top, v and t side by side. '
+      + 'Step 1, cover 2L and multiply: 2L = v × t, the distance there and back. Step 2, put in the numbers: 2L = ' + R_V + ' × ' + R_T + ' = ' + fRs1.text + '. '
+      + 'Step 3, halve the round trip: L = ' + fRs1.value + ' ÷ 2 = ' + fRec.text + '.');
+  }
+  // Four numbered boxes, one action each, with a short line under each title.
+  function boxes(list, y0, gap, a0) {
+    list.forEach((q, k) => part(arr(a0 + 0.55 * k), () => {
+      const y = y0 + gap * k;
+      box(14, y, 312, 42, k === list.length - 1 ? 'stp on' : 'stp', 7);
+      tx(28, y + 18, (k + 1) + '  ' + q[0], 'tb', 'start');
+      tx(46, y + 35, q[1], 'mu', 'start');
+    }));
+  }
+  const SETUP = [['Make it dead', 'isolated, discharged, earthed at both ends'], ['Lift the earth', 'the core under test, under control'],
+    ['Connect the leads', 'red to the conductor, black to the screen'], ['Test linked, then open', 'the reflection that flips is the end'],
+    ['Put the earths back', 'on at both ends, when you finish']];
+  function drawWSetup() {
+    part(arr(0.4), () => tx(14, 18, 'the TDR at your end of the cable', 'mu', 'start'));
+    boxes(SETUP, 30, 50, 0.8);
+    picSvg.setAttribute('aria-label', 'The TDR at your end of the cable. Five numbered steps. ' + SETUP.map((q, k) => (k + 1) + ', ' + q[0] + ': ' + q[1] + '.').join(' '));
+  }
+  // The worked example: a velocity set 5% high on a 2 km cable, and the cure.
+  function drawWErr() {
+    const A = (t) => arr(t);
+    part(A(0.4), () => tx(14, 18, 'a ' + WEX_KM + ' km cable, _v_ set ' + WEX_PCT + '% too high', 'mu', 'start'));
+    part(A(0.7), () => { tx(14, 46, '1  write the rule', 'tl', 'start'); tx(14, 68, '_L_ = _t_ × _v_ ÷ 2', 't', 'start'); });
+    part(A(1.2), () => { tx(14, 100, '2  scale it', 'tl', 'start'); tx(14, 122, '_v_ ' + WEX_PCT + '% high: every _L_ ' + WEX_PCT + '% long', 't', 'start'); });
+    part(A(1.7), () => { tx(14, 154, '3  work the error at the far end', 'tl', 'start'); tx(14, 176, fWex.work + ' out', 'tb nv', 'start'); });
+    part(A(2.2), () => { tx(14, 208, '4  cure it: cover _v_', 'tl', 'start'); tx(14, 230, '_v_ = 2_L_ ÷ _t_', 't', 'start'); tx(14, 250, 'on the known length', 'mu', 'start'); });
+    part(A(2.5), () => triangle(278, 192, 76, 56, 'v', false));
+    picSvg.setAttribute('aria-label', 'A ' + WEX_KM + ' km cable with v set ' + WEX_PCT + '% too high. Step 1, write the rule: L = t × v ÷ 2. '
+      + 'Step 2, scale it: v ' + WEX_PCT + '% high makes every L ' + WEX_PCT + '% long. Step 3, work the error at the far end: ' + fWex.work + ' out. '
+      + 'Step 4, cure it: cover v in the speed triangle, v = 2L ÷ t, on the known length.');
+  }
+  const PIC = { bump: drawBump, ends: drawEnds, joint: drawJoint, shapes: drawShapes, par: drawPar, lim: drawLim, trip: drawTrip, wsetup: drawWSetup, werr: drawWErr };
+  function paintPic() {
+    const d = STEPS[at()];
+    art.textContent = '';
+    if (!d.pic) return;
+    picSvg.setAttribute('viewBox', '0 0 340 ' + d.vb);
+    PIC[d.pic]();
+  }
+  const picAnim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (!STEPS[at()].pic) { T = Infinity; return false; }
+    T += Math.min(dt, 0.1);
+    paintPic();
+    return T < motionEnd;
   } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !picAnim.playing() && T !== Infinity) { T = Infinity; paintPic(); } });
+  function playPic(dur) {
+    if (REDUCE || testing()) { T = Infinity; picAnim.pause(); paintPic(); return; }
+    motionEnd = dur; T = 0; paintPic(); picAnim.play();
+  }
+  K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => { const d = STEPS[at()]; if (d.pic) playPic(d.dur); } });
 
   // ---------- fixed words on their screens ----------
   el('warnFor').appendChild(K.el('p', { class: 'wh' }, 'If it is skipped'));
   el('warnFor').appendChild(K.el('p', null, nb(WARN_FOR)));
-  el('capM').textContent = nb("String B's " + fLen.text + ' and its joint at ' + fJoint.text + ' are practice values.');
+  el('capM').textContent = nb("String B's " + fLen.text + ' and its joint at ' + fJoint.text + ' are practice values. Some sets fix the pulse at ' + PULSE_V + ' V.');
   el('titR').textContent = "L2's trace from the OSS";
-  el('capR').textContent = nb("String B's " + fZ0.text + " and L2's " + fRf.text + " are practice values. The joint's ripple size is chosen for the picture. "
-    + 'Real traces are rounder, and far echoes come back fainter. The picture leaves that loss out.');
-  paras(el('whyF'), WHY_F);
+  el('capR').textContent = nb("String B's " + fZ0.text + " and L2's " + fRf.text + " are practice values. The joint's ripple size is chosen for the picture.");
   el('titV').textContent = "L2's trace, far end open, against distance";
   el('ratioV').textContent = nb('The fault always sits ' + fRatio.text + ' of the way to the end: ' + fRatio.work + '.');
-  el('capV').textContent = nb("String B's times and length are practice values. " + V_DEF + ' m/µs stands for a default left set.');
+  el('capV').textContent = nb("String B's times and length are practice values. " + V_DEF + ' m/µs is a default someone left set.');
 
   function enter() { const b = el('stepbox'); b.classList.remove('enter'); void b.offsetWidth; b.classList.add('enter'); }
   const faded = {};
@@ -691,22 +899,22 @@
     return false;
   }
 
-  const ON = { scen: [i6A], carry6a: [i6A], carry6b: [i6B], carry6c: [i6C], pre: [i6A, i6B],
+  const ON = { scen: [i6A], carry6b: [i6B], carry6c: [i6C], pre: [i6A, i6B],
     wrapM: [iFor], warnFor: [iFor], capM: [iFor],
-    wrapR: [iUp], whyF: [iUp], ctlR: [iUp], outsR: [iUp], sayR: [iUp], shapes: [iUp], limNote: [iUp], capR: [iUp],
+    wrapR: [iUp], ctlR: [iUp], outsR: [iUp], sayR: [iUp], capR: [iUp],
     wrapV: [iV], ctlV: [iV], outsV: [iV], ratioV: [iV], sayV: [iV], capV: [iV],
-    worked: [iWk], workedgo: [iWk], picks: [iR, iChk],
+    picwrap: PICS, replay: PICS, picks: [iR, iChk],
     'ans-6a': [i6A], 'ans-6b': [i6B], 'ans-6c': [i6C], 'ans-ch': [iCh], wr1: [iB1], keep: [iK], fin: [iK] };
   const ASK = {
     [iUp]: 'Switch the far end from linked to open. Then drag the fault resistance from ' + RF0 + ' Ω up to ' + RF_MAX + ' Ω.',
-    [iV]: 'Drag the velocity until the end lands on the known ' + LEN_M + ' m.',
-    [iWk]: 'Think each line through first, then press Show.',
+    [iV]: 'Drag the velocity from ' + V_DEF + ' up to ' + V_MAX + ' m/µs. Watch every distance stretch.',
   };
-  const CARRY = { [i6A]: car6a, [i6B]: car6b, [i6C]: car6c };
+  const CARRY = { [i6B]: car6b, [i6C]: car6c };
 
   K.update((p, o) => {
     const i = at(), d = STEPS[i], st = S[i];
-    if (i !== lastStep) {
+    const arrived = i !== lastStep;
+    if (arrived) {
       if (lastStep !== -1) enter();
       lastStep = i;
       if (i === i6A) scen.el.open = true;
@@ -735,6 +943,8 @@
 
     drawTrace(p, o);
     drawVel(p, o);
+    if (arrived) { if (d.pic) playPic(d.dur); else { T = Infinity; picAnim.pause(); paintPic(); } }
+    else if (!picAnim.playing()) paintPic();
     const pk = i === iFor ? 'P' : '';
     if (pk && pk !== pulseKey) { pulseT = 0; drawPulse(); if (!anim.playing()) anim.play(); }
     pulseKey = pk;
@@ -749,10 +959,6 @@
       b.el.classList.toggle('is-wrong', st.res === 'wrong' && opts[k] === st.pick);
       b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
     });
-
-    wl.forEach((w, k) => { w.hidden = k >= lines; });
-    nextLine.el.hidden = lines >= wl.length;
-    if (i === iWk) el('workedgo').hidden = lines >= wl.length;
 
     const typed = !!ANS[i], typedDone = typed && (st.res === 'right' || st.shown);
     checkBtn.el.hidden = !typed || typedDone;
@@ -821,6 +1027,17 @@
     { source: 'https://portalvhds963slh4m3fqg2.blob.core.windows.net/megger-products/TDR_AN58_EN_V02.pdf' });
   K.check('Measured from both ends, the combined answer should equal the expected length of the cable', () => near(f6b.value + f6c.value, LEN_M, 1e-6),
     { source: 'https://www.instrumart.com/assets/Megger-TDR500-3-Manual.pdf' });
+  K.check('Each picture\'s parts arrive after 0.35 s and are all in place by its step\'s dur (3 to 4.5 s)', () => STEPS.every((d) => {
+    if (!d.pic) return true;
+    const keepT = T, keepInto = into;
+    latest = 0; earliest = Infinity; T = Infinity; into = K.svg('g');
+    try { PIC[d.pic](); } finally { into = keepInto; T = keepT; }
+    return earliest >= 0.35 && latest <= d.dur && d.dur >= 3 && d.dur <= 4.5;
+  }));
+  K.check('Product over sum: 35 × 27.1 = 948.5, 35 + 27.1 = 62.1, 948.5 ÷ 62.1 = 15.3 Ω; (15.3 − 27.1) ÷ (15.3 + 27.1) = −0.28, as the rule gives', () =>
+    near(PROD, 948.5) && near(SUM, 62.1) && near(r1(PROD / SUM), ZL) && near(ZL, 15.3) && near(RHO_ZL, F('l6.rho35').value) && near(r2(rhoAt(RF0)), RHO_ZL));
+  K.check('Speed triangle: 160 × 20.0 = 3200 m, halved 1600 m; 168.0 × 11.43 = 1920.2 m, halved 960.1 m; 172 × 15.00 = 2580.0 m, halved 1290.0 m', () =>
+    near(fRs1.value / 2, fRec.value) && near(r1(F('6b.slip2').value / 2), f6b.value) && near(r1(F('l6.changed.slip').value / 2), fChg.value));
   K.check("Every slip lies outside its answer's accepted figures", () => Object.keys(SPEC).every((k) => {
     const sp = SPEC[k], tol = 0.05;
     return sp.slips.every((s) => Math.abs(s.value - sp.fig.value) > tol && sp.accept.every((x) => Math.abs(s.value - x) > tol));

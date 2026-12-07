@@ -53,6 +53,14 @@
   .scene .tube { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
   .scene .merc { fill: var(--k-accent2); }
   .scene .axis { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  .scene .tv { font: italic 700 17px var(--k-font); fill: var(--k-ink); }
+  .scene .big { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .lk { stroke: var(--k-accent2); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .wl .wlab { font-weight: 700; font-size: .92rem; color: var(--k-accent); }
+  .wl > .w + .line, .wl > .k-label + .w, .wl > .line + .sub { margin-top: 10px; }
   .forms { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); }
   .forms p { font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.6; }
   .forms .lt { padding: 0 3px; border-radius: 4px; }
@@ -90,8 +98,9 @@
     <div class="task" id="task"></div>
     <div class="warn-note" id="warnFor"></div>
     <p class="k-label" id="phHead">Phase ID</p>
-    <div class="assume" id="assume"></div>
     <p class="sub" id="sub"></p>
+
+    <div id="wrapF"><svg class="scene" id="purpose" viewBox="0 0 340 216" width="100%" role="img" aria-label="The cable from the OSS to B01, three cores through a joint. Test 1, phase ID: red at one end is red at the other end. Test 2, core resistance: each core end to end, joint included, within 2% of factory, corrected to 20 °C."></svg></div>
 
     <div id="wrapP"><svg class="scene" id="phase" viewBox="0 0 340 200" width="100%" role="img" aria-label=""></svg></div>
     <div class="ctl" id="ctlP"></div>
@@ -142,13 +151,19 @@
     <div class="ctl" id="ctlW"></div>
     <div class="k-readouts" id="outsW"></div>
     <p class="say" id="sayW"></p>
-    <p class="why" id="underW"></p>
+    <div id="wrapTri"><svg class="scene" id="vir" viewBox="0 0 340 96" width="100%" role="img" aria-label="The VIR triangle with R covered: V over I, so R = V ÷ I. V is the voltage the meter sees and I the current it sends."></svg></div>
+    <div id="twoSum"></div>
 
     <div id="wrapL"><svg class="scene" id="loops" viewBox="0 0 340 248" width="100%" role="img" aria-label=""></svg></div>
     <p class="sub" id="noteL"></p>
     <div class="ctl" id="ctlL"></div>
     <div class="forms" id="forms"></div>
     <p class="say" id="sayL"></p>
+    <div id="wrapR"><svg class="scene" id="rule" viewBox="0 0 340 200" width="100%" role="img" aria-label=""></svg></div>
+    <div id="wk1"></div>
+    <div id="wk2"></div>
+    <div id="wrapCmp"><svg class="scene" id="cmp" viewBox="0 0 340 180" width="100%" role="img" aria-label=""></svg></div>
+    <div id="wrapLk"><svg class="scene" id="linkp" viewBox="0 0 340 216" width="100%" role="img" aria-label=""></svg></div>
 
     <div id="wrapT"><svg class="scene" id="cold" viewBox="0 0 340 192" width="100%" role="img" aria-label=""></svg></div>
     <p class="sub" id="noteT"></p>
@@ -157,9 +172,8 @@
     <p class="say" id="sayT"></p>
     <div class="warn-note" id="warnT"></div>
     <p class="corr" id="corrT"></p>
+    <div id="wkC"></div>
 
-    <div id="worked"></div>
-    <div class="row" id="workedgo"></div>
     <div class="picks" id="picks"></div>
     <div id="ans-2a"></div>
     <div id="ans-2b"></div>
@@ -204,7 +218,7 @@
   const fLA = F('p.loopA'), fLB = F('p.loopB'), fLC = F('p.loopC');
   const LOOP = fLA.value, LEAD = F('p.leadR').value, CONT = F('p.contactR').value;
   const fTwo = F('l2.twoWire'), fTwoP = F('l2.twoWire.pct'), fOn = F('l2.onClamps'), fOnP = F('l2.onClamps.pct');
-  const LOWR = F('n.lowR').value, TOL = F('n.tol').value, fLen = F('p.len');
+  const LOWR = F('n.lowR').value, TOL = F('n.tol').value;
   const fF1 = F('p.fac1'), fF2 = F('p.fac2'), fF3 = F('p.fac3'), TEMP = F('p.temp').value, FAC1 = fF1.value;
   const fK = F('l2.k'), fCold = F('l2.cold.L1'), fColdP = F('l2.cold.pct'), fBand = F('l2.band');
   const f2a = F('2a'), f2b = F('2b'), f2c = F('2c'), fL1 = F('l2.L1'), fL3 = F('l2.L3');
@@ -229,55 +243,79 @@
   const contAt = (far, core) => far === core;
 
   // ---------- the lesson's words ----------
-  const R_TASK = 'Three loop readings on one cable: L1 to L2, A = ' + fA.text + '. L2 to L3, B = ' + fB.text + '. L3 to L1, C = ' + fC.text + '. What is L1?';
+  const R_TASK = 'Three loop readings on one cable: L1 to L2, A = ' + fA.text + '. L2 to L3, B = ' + fB.text + '. L3 to L1, C = ' + fC.text + '. These are practice values. What is L1?';
   const R_WORK = 'L1 = (A + C − B) ÷ 2 = ' + fRec.work;
+  const RW = fRec.work.split(' = ');
   const R_SLIPS = fS1.text + " comes from L2's formula, and " + fS2.text + ' is half of loop A.';
+  const R_WHY = 'First, L1 sits in loops A and C, not B: L1 = (A + C − B) ÷ 2. Next, put in the loops: ' + RW[0] + ' = ' + RW[1] + '. Last, halve: ' + RW[2] + '. ' + R_SLIPS;
   const R_W1 = "That comes from L2's formula, (B + A − C) ÷ 2. For L1, add A and C, the two loops that hold L1, then take away B.";
   const R_W3 = 'That is half of loop A. It is right only if L1 and L2 are equal. Use all three loops.';
-  const FOR_TEXT = 'Phase ID makes sure L1, L2 and L3 are identified, labelled and terminated in the right order. Core resistance proves each conductor end to end, its joints and terminations included. Corrected to 20 °C, each core should be within ' + TOL + '% of its factory value.';
-  const ASSUME = 'Assume this order. Every core starts earthed at both ends, with a technician at each end. Each core is tested in turn to the screen, from both ends.\n\n'
-    + 'The far end keeps one core joined to the screen. Under control, it lifts the other two earths. Your end lifts its earths and tests each core to the screen. Only the joined core reads continuity. Then the earths go back on. The two ends then swap jobs and repeat.\n\n'
-    + 'The colours are red L1, yellow L2 and blue L3.';
+  const FOR_TEXT = 'What do these two tests prove? Phase ID proves L1, L2 and L3 are identified, labelled and terminated in the right order. '
+    + 'Core resistance proves each conductor end to end, its joints and terminations included. The rule: corrected to 20 °C, each core should be within ' + TOL + '% of its factory value.';
   const WARN_FOR = 'Phases terminated in the wrong order can give a short when the cable is energised. A poor joint or termination goes unseen.';
+  const PH_TEXT = 'How do you prove red at your end is red at the far end? Every core starts earthed at both ends, with a technician at each end.\n\n'
+    + 'First, the far end joins one core to its screen. Under control, it lifts the other two earths. Next, you lift your earths and test each core to the screen. '
+    + 'Only the joined core reads continuity. Last, the earths go back on, and the two ends swap jobs.';
   const PCOL = ['red', 'yellow', 'blue'];
-  const PH_READ = 'With L1 joined to the screen at B01, only L1 reads continuity at the OSS. So the core marked red at one end is the core marked red at the other.';
-  const WHY_TEXT = 'Low resistance usually means under ' + LOWR + ' Ω. Down there, the test leads and their contacts can add a big share of what you read.\n\n'
-    + "A meter works out resistance as the voltage it sees divided by the current it sends. On two wires, the same leads do both jobs. The current runs through each lead and each contact, and each drops a little voltage. The meter adds those drops to the core's own.\n\n"
-    + 'Four wires split the jobs. The C leads carry the current, but the meter does not measure across them. The meter measures the voltage on the P leads, but almost no current flows in them. So neither the P leads nor their contacts drop any voltage worth counting. The reading is whatever carries the current between the two P points.';
+  const PH_READ = 'Each core is tested in turn to the screen, from both ends. With L1 joined to the screen at B01, only L1 reads continuity at the OSS. So the core marked red at one end is the core marked red at the other.';
+  const TWO_SUM = f2(LOOP) + ' + 2 × ' + LEAD + ' + 2 × ' + CONT, TWO_MUL = f2(LOOP) + ' + ' + 2 * LEAD + ' + ' + 2 * CONT;
+  const TWO_TEXT = 'Why does a two-wire meter read high on a core? It finds resistance with the VIR triangle. Cover R, and V sits over I, so R = V ÷ I. '
+    + 'On two wires, the test current runs through both leads and both contacts. Each drops a little voltage, and the meter counts it all as core.\n\n'
+    + 'Take loop A, ' + fLA.text + ', with ' + LEAD + ' mΩ leads and ' + CONT + ' mΩ contacts: the reading is loop + 2 × lead + 2 × contact. '
+    + 'First, put in the values: ' + TWO_SUM + '. Next, multiply: ' + TWO_MUL + '. Last, add: ' + fTwo.text + ', ' + fTwoP.text + ' high.';
+  const TWO_READ = 'A meter finds resistance as R = V ÷ I: the voltage it sees over the current it sends. On two wires, both leads and both contacts carry the current, so their drops join the reading. '
+    + 'Loop A reads ' + TWO_SUM + ' = ' + TWO_MUL + ' = ' + fTwo.text + ', ' + fTwoP.text + ' high.';
+  const WHY_TEXT = 'Below ' + LOWR + ' Ω, the leads and contacts can swamp the core. How do four wires leave them out? They split the jobs. '
+    + 'The C leads carry the current, but the meter does not measure across them. The P leads measure the voltage, but almost no current flows in them. So they drop almost nothing.\n\n'
+    + 'The rule: the meter reads only what lies between the two P points. So the P probes go inside the C clamps, facing each other.';
   const NOTE_W = 'Loop A of String B is two cores linked at B01, drawn as one resistor. The loop, lead and contact values are practice values.';
-  const UNDER_W = 'P on the C clamps still reads ' + fOnP.text + ' high. That is far more than the ' + TOL + '% a core is allowed.';
   const WHY_READ = 'Two wires read ' + fTwo.text + ', ' + fTwoP.text + ' high. Both leads and both contacts carry the current inside the measured stretch. '
     + 'P probes clipped on the C clamps leave the leads out, but the contacts still add ' + fOnP.text + '. P probes inside the C clamps, facing each other, read the loop alone: ' + fLA.text + '.';
   const C_TASK = 'You measure loop A, ' + fLA.text + ', with four wires. Then you swap all four ' + P_SHORT + ' m leads for ' + P_LONG + ' m ones, so the meter can sit further back. What does the reading do?';
   const C_O1 = 'It rises by the extra lead resistance', C_O2 = 'It stays at ' + fLA.text, C_O3 = 'It rises by the extra C lead resistance only';
-  const C_RIGHT = 'Almost no current flows in the P leads, so ' + P_LONG + ' m of P lead drops almost no voltage. The C leads carry the current, but the meter does not measure across them. So the reading holds.';
+  const C_RIGHT = 'First, the P leads: almost no current flows in them, so ' + P_LONG + ' m of P lead drops almost no voltage. '
+    + 'Next, the C leads: they carry the current, but the meter does not measure across them. Last, the reading: it stays at ' + fLA.text + '.';
   const C_W1 = 'That is a two-wire meter. The P leads carry almost no current, and the meter does not measure across the C leads.';
   const C_W3 = 'The C leads carry the current, but the meter does not measure across them. So their extra length does not join the reading.';
-  const LOOP_TEXT = 'Your leads cannot reach both ends of a ' + fLen.text + ' core. So the far end links two cores, and you read the loop they make. Each loop is two cores in series: A = L1 + L2, B = L2 + L3 and C = L1 + L3.\n\n'
-    + 'Add A and C, and you have L1 twice, plus L2 and L3 once each. Take B away, and L2 and L3 cancel. So L1 = (A + C − B) ÷ 2. L2 = (B + A − C) ÷ 2 and L3 = (C + B − A) ÷ 2 follow the same way.\n\n'
-    + 'Add all three loops and every core appears twice. So A + B + C = 2 × (L1 + L2 + L3), a quick check on your sums.\n\n'
-    + 'The link at B01 and its contacts sit between your P points in every loop. Four wires at the OSS cannot leave them out. So each core you work out carries half the link. Fit it short, firm and clean.';
-  const NOTE_L = "String B's " + fLen.text + ' is a practice value.';
-  const LOOP_READ = 'Loop A links L1 and L2 at B01, so it reads L1 + L2. Loop B reads L2 + L3, and loop C reads L1 + L3. So L1 = (A + C − B) ÷ 2, L2 = (B + A − C) ÷ 2 and L3 = (C + B − A) ÷ 2. With the worked example\'s readings, A + B + C = ' + f2(fA.value + fB.value + fC.value) + ' ' + fA.unit + ', twice the three cores together.';
+  const LOOP_TEXT = 'How do you read a core whose far end is kilometres away? Your leads cannot reach both ends. So the far end links two cores, and you read the loop they make. '
+    + 'It is just your R1 + R2 test: link at one end, read at the other.\n\n'
+    + 'Each loop is two cores in series. So A = L1 + L2, B = L2 + L3 and C = L1 + L3.';
+  const NOTE_L = 'These loop readings are practice values.';
+  const LOOP_READ = 'Loop A links L1 and L2 at the far end, so it reads L1 + L2. Loop B reads L2 + L3, and loop C reads L1 + L3. Each core sits in two of the three loops.';
+  const RULE_TEXT = "Which loops leave you with just L1? The rule: add the two loops that hold the core, take away the one that doesn't, then halve. So L1 = (A + C − B) ÷ 2.\n\n"
+    + 'It works because B takes away the L2 and L3 that A and C carry, leaving L1 twice. The same rule gives L2 = (B + A − C) ÷ 2 and L3 = (C + B − A) ÷ 2.';
   const wkLoops = 'A = ' + f2(fA.value) + ', B = ' + f2(fB.value) + ' and C = ' + f2(fC.value) + ' ' + fA.unit;
-  const chkAt = fWk.work.indexOf(fWk.text);
-  const WK4a = fWk.work.slice(0, chkAt + fWk.text.length);
-  const WK4b = fWk.work.slice(chkAt + fWk.text.length).replace(/^\s*=\s*/, '') + ' = ' + fWk.text;
-  const WL = [
-    { w: 'L1 = ' + fRec.work + '.' },
-    { w: 'L2 = ' + fW2.work + '.' },
-    { w: 'L3 = ' + fW3.work + '.' },
-    { w: 'Check: ' + WK4a + '.', w2: 'And ' + WK4b + '.' },
-  ];
+  const W2P = fW2.work.split(' = '), W3P = fW3.work.split(' = '), WKP = fWk.work.split(' = ');
+  const SUM3 = f2(fA.value + fB.value + fC.value);
+  const WK1_TEXT = 'Now use it on the loops ' + wkLoops + '. Find L1, just as you did at the start. '
+    + 'First, put in the loops: ' + RW[0] + '. Next, add A and C, then take away B: ' + RW[1] + '. Last, halve: L1 = ' + RW[2] + '.';
+  const ADD3 = f2(fA.value) + ' + ' + f2(fB.value) + ' + ' + f2(fC.value);
+  const WK2_TEXT = 'Now L2 and L3, then a check. First, L2 sits in A and B: L2 = ' + W2P.join(' = ') + '. '
+    + 'Next, L3 sits in B and C: L3 = ' + W3P.join(' = ') + '.\n\n'
+    + 'Last, check the sum. Each core sits in two loops, so A + B + C = 2 × (L1 + L2 + L3). '
+    + 'A + B + C = ' + ADD3 + ' = ' + SUM3 + ', and half of it is ' + fWk.text + '. The three cores add to ' + WKP[3] + ' = ' + fWk.text + ' too.';
   const WK_NOTE = 'Name each result by its core, never by a loop letter.';
-  const WK_GAP = 'L3 reads ' + fG1.text + ' above L1 and ' + fG2.text + ' above L2. Three cores of one cable have the same size and length, so they should read close together. Find out why before you submit a gap like this.';
-  const WK_READ = 'The loops read ' + wkLoops + '. L1 = ' + fRec.text + ', L2 = ' + fW2.text + ' and L3 = ' + fW3.text + '. They add to ' + fWk.text + ', half of A + B + C. '
-    + 'L3 sits ' + fG1.text + ' above L1 and ' + fG2.text + ' above L2. Explain a gap like that before you submit.';
-  const COLD_TEXT = "Copper's resistance rises as it warms, by " + ALPHA + ' of its 20 °C value for each degree. That is about ' + (ALPHA_ROUND * 100) + '% per °C. Factory values are given at 20 °C. So a cable on the seabed at ' + TEMP + ' °C reads low, even when it is sound.\n\n'
-    + 'Correct the reading to 20 °C before you compare it: R20 = R_t ÷ (1 + ' + ALPHA + ' × (t − 20)).';
+  const GAP1 = r2(fW3.value - fRec.value), GAP2 = r2(fW3.value - fW2.value);
+  const CMP_TEXT = 'Do the three cores agree? They should. Three cores of one cable have the same size and length, so they read close together. '
+    + 'Here L3 reads ' + fG1.text + ' above L1 and ' + fG2.text + ' above L2. Find out why before you submit a gap like this.';
+  const CMP_READ = 'L1 = ' + fRec.text + ', L2 = ' + fW2.text + ' and L3 = ' + fW3.text + '. L3 sits ' + fG1.text + ' above L1 and ' + fG2.text + ' above L2. '
+    + 'Three cores of one cable should read close together, so find out why before you submit a gap like that.';
+  const LINK_TEXT = 'Does the link at B01 join the reading? Yes. The link and its contacts sit between your P points in every loop. Four wires at the OSS cannot leave them out.\n\n'
+    + 'So each core you work out carries half the link: (A + C − B) ÷ 2 gives L1 plus half a link. Fit the link short, firm and clean.';
+  const COLD_TEXT = "What does a cold seabed do to your reading? Copper's resistance falls as it cools, by " + ALPHA + ' of its 20 °C value for each degree. That is about ' + (ALPHA_ROUND * 100) + '% per °C. '
+    + 'Factory values are given at 20 °C. So a sound core on the seabed at ' + TEMP + ' °C reads low.\n\n'
+    + 'A rule of thumb: ' + TOL + ' ÷ ' + (ALPHA_ROUND * 100) + ' = ' + Math.round(fBand.value) + ', so about ' + Math.round(fBand.value) + ' °C away from 20 °C uses up the whole ' + TOL + '%.';
   const NOTE_T = "L1's certificate value, " + fF1.text + ', is a practice value.';
   const COLD_READ = "L1's factory value is " + fF1.text + ' at 20 °C. At ' + TEMP + ' °C the same sound core reads ' + fCold.text + ', ' + f2(Math.abs(fColdP.value)) + '% low and outside ' + TOL + '%. '
-    + 'Divide by 1 + ' + ALPHA + ' × (' + TEMP + ' − 20) = ' + fK.text + ' and it is back to ' + fF1.text + '. About ' + Math.round(fBand.value) + ' °C either side of 20 °C uses up the whole ' + TOL + '%.';
+    + 'About ' + Math.round(fBand.value) + ' °C either side of 20 °C uses up the whole ' + TOL + '%.';
+  const fL1_20 = F('l2.L1.20'), fL1dev = F('l2.L1.dev');
+  const KP = fK.work.split(' = ');
+  const CORR_TEXT = 'How do you set a cold reading against a 20 °C certificate? Correct it first. The rule: R20 = R_t ÷ (1 + ' + ALPHA + ' × (t − 20)). '
+    + 'In words, the 20 °C value is the reading divided by the temperature factor.\n\n'
+    + 'Take L1, read at ' + fCold.text + ' at ' + TEMP + ' °C. First, work out the factor: ' + KP[0] + ' = ' + fK.text + '. Next, divide: ' + fL1_20.work + '.\n\n'
+    + 'Last, compare. The rule: deviation = (R20 − factory) ÷ factory × 100, the corrected value first. So ' + fL1dev.work + '.';
+  const CORR_READ = 'Correct a cold reading before you compare it: divide it by 1 + ' + ALPHA + ' × (t − 20). For L1 at ' + TEMP + ' °C the factor is ' + fK.text + ', and '
+    + fL1_20.work + '. Then compare, the corrected value first: deviation = (R20 − factory) ÷ factory × 100. Against its certificate of ' + fF1.text + ' that is ' + fL1dev.work + '.';
   const TEST_TEXT = 'String B is at ' + TEMP + ' °C. Your end is the OSS. Each pair is linked at B01 in turn, and the DLRO reads: L1 to L2, A = ' + fLA.text + '. L2 to L3, B = ' + fLB.text + '. L1 to L3, C = ' + fLC.text + '. These are practice values, kept to 0.01 mΩ for the working.';
   const Q2A = '(a) Determine the resistance of core L2 at ' + TEMP + ' °C.';
   const CERT_TEXT = 'The factory certificate gives each core at 20 °C: L1 ' + f2(fF1.value) + ', L2 ' + f2(fF2.value) + ' and L3 ' + f2(fF3.value) + ' ' + fF1.unit + '. These are practice values. '
@@ -289,29 +327,41 @@
   const CH_WORK = 'L3 = (C + B − A) ÷ 2 = (' + f2(CH.C) + ' + ' + f2(CH.B) + ' − ' + f2(CH.A) + ') ÷ 2 = ' + f2(CH_SUM) + ' ÷ 2 = ' + fChg.text;
   const CH_L2 = r2(L2of(CH.A, CH.B, CH.C));
   const W2C = f2c.work.split(', ')[0];
+  const A2P = f2a.work.split(' = '), B2P = f2b.work.split(' = ');
+  const DIF2 = r2(f2b.value - fF2.value), FR2 = (DIF2 / fF2.value).toFixed(4);
+  const WHY_2A = 'First, L2 sits in loops A and B, so L2 = (B + A − C) ÷ 2. Next, put in the loops: ' + A2P[0] + ' = ' + A2P[1] + '. Last, halve: ' + A2P[2] + '.';
+  const WHY_2B = 'First, work out the factor: ' + fK.work + '. Next, divide the ' + TEMP + ' °C reading by it: R20 = ' + B2P[0] + '. Last, work it out: R20 = ' + B2P[1] + '.';
+  const WHY_2C = 'First, take the factory value away: ' + f2(f2b.value) + ' − ' + f2(fF2.value) + ' = ' + f2(DIF2) + ' mΩ. Next, divide by the factory value: ' + f2(DIF2) + ' ÷ ' + f2(fF2.value) + ' = ' + FR2 + '. '
+    + 'Last, times 100: ' + f2c.text + '. That is inside ' + TOL + '%, so it is acceptable.';
+  const WHY_CH = 'First, L3 sits in loops B and C, so L3 = (C + B − A) ÷ 2. Next, put in the loops: (' + f2(CH.C) + ' + ' + f2(CH.B) + ' − ' + f2(CH.A) + ') ÷ 2 = ' + f2(CH_SUM) + ' ÷ 2. Last, halve: ' + fChg.text + '.';
 
-  let lines = 0, lastStep = -1, finished = false;
+  let lastStep = -1, finished = false;
   const STEPS = [
-    { name: 'Do you still have it?', label: 'Do you still have it?', task: R_TASK, opts: [fS1.text, fRec.text, fS2.text], want: fRec.text,
-      why: 'Each loop is two cores in series. ' + R_WORK + '. ' + R_SLIPS },
-    { show: true, name: 'What it is for', label: 'What it is for', text: FOR_TEXT, terms: ['Phase ID', 'Core resistance'], read: FOR_TEXT + ' ' + PH_READ,
-      still: { far: 'L1' } },
-    { show: true, name: 'The why', label: 'The why: four wires', text: WHY_TEXT, terms: ['C leads', 'P leads'], read: WHY_READ, still: { meas: 2 } },
+    { name: 'Do you still have it?', label: 'Do you still have it?', task: R_TASK, opts: [fS1.text, fRec.text, fS2.text], want: fRec.text, why: R_WHY },
+    { show: true, name: 'What it is for', label: 'What it is for', text: FOR_TEXT, terms: ['Phase ID', 'Core resistance'] },
+    { show: true, name: 'Phase ID', label: 'Phase ID', text: PH_TEXT, terms: ['Only the joined core reads continuity'], read: PH_READ, still: { far: 'L1' } },
+    { show: true, name: 'Two wires read high', label: 'Two wires read high', text: TWO_TEXT, terms: ['VIR triangle'], read: TWO_READ },
+    { show: true, name: 'The why', label: 'The why: four wires', text: WHY_TEXT, terms: ['C leads', 'P leads', 'the meter reads only what lies between the two P points'], read: WHY_READ, still: { meas: 2 } },
     { name: 'Check', label: 'Check', task: C_TASK, opts: [C_O1, C_O2, C_O3], want: C_O2, why: C_RIGHT },
-    { show: true, name: 'Three loops, three cores', label: 'Three loops, three cores', text: LOOP_TEXT, terms: ['two cores in series'], read: LOOP_READ, still: { loop: 3 } },
-    { show: true, name: 'Worked example', label: 'Worked example: three loops', text: '', read: WK_READ,
-      still: () => { lines = WL.length; K.refresh(); } },
-    { show: true, name: 'A cold cable reads low', label: 'A cold cable reads low', text: COLD_TEXT, terms: ['Correct the reading to 20 °C'], read: COLD_READ, still: { temp: TEMP } },
-    { name: 'Section A 2(a)', label: 'Section A · Question 2', pre: TEST_TEXT, part: Q2A, task: TEST_TEXT + ' ' + Q2A, want: f2a.text, why: 'L2 = (B + A − C) ÷ 2 = ' + f2a.work + '.' },
-    { name: 'Section A 2(b)', label: 'Section A · Question 2', pre: CERT_TEXT, part: Q2B, task: CERT_TEXT + ' ' + Q2B, want: f2b.text, why: fK.work + '. R20 = ' + f2b.work + '.' },
-    { name: 'Section A 2(c)', label: 'Section A · Question 2', part: Q2C, task: Q2C, want: f2c.text, why: W2C + '. That is inside ' + TOL + '%, so it is acceptable.' },
+    { show: true, name: 'Three loops, three cores', label: 'Each loop is two cores', text: LOOP_TEXT, terms: ['two cores in series'], read: LOOP_READ, still: { loop: 3 } },
+    { show: true, name: 'One core from three loops', label: 'One core from three loops', text: RULE_TEXT, terms: ["add the two loops that hold the core, take away the one that doesn't, then halve"] },
+    { show: true, name: 'Worked example', label: 'Worked example: L1', text: WK1_TEXT },
+    { show: true, name: 'L2, L3 and the check', label: 'Worked example: L2, L3 and the check', text: WK2_TEXT, terms: ['A + B + C = 2 × (L1 + L2 + L3)'] },
+    { show: true, name: 'Compare the three cores', label: 'Compare the three cores', text: CMP_TEXT, read: CMP_READ },
+    { show: true, name: 'The link counts too', label: 'The link counts too', text: LINK_TEXT, terms: ['half the link'] },
+    { show: true, name: 'A cold cable reads low', label: 'A cold cable reads low', text: COLD_TEXT, terms: ['about ' + (ALPHA_ROUND * 100) + '% per °C'], read: COLD_READ, still: { temp: TEMP } },
+    { show: true, name: 'Correct it to 20 °C', label: 'Correct it to 20 °C', text: CORR_TEXT, terms: ['Correct it first'], read: CORR_READ },
+    { name: 'Section A 2(a)', label: 'Section A · Question 2', pre: TEST_TEXT, part: Q2A, task: TEST_TEXT + ' ' + Q2A, want: f2a.text, why: WHY_2A },
+    { name: 'Section A 2(b)', label: 'Section A · Question 2', pre: CERT_TEXT, part: Q2B, task: CERT_TEXT + ' ' + Q2B, want: f2b.text, why: WHY_2B },
+    { name: 'Section A 2(c)', label: 'Section A · Question 2', part: Q2C, task: Q2C, want: f2c.text, why: WHY_2C },
     { kind: 'written', written: 'b1', name: 'Section B', label: 'Section B · Short answer', task: 'A short written answer, in your own words.' },
-    { name: 'Changed numbers', label: 'Section A · Changed numbers', part: Q_CH, task: Q_CH, want: fChg.text, why: CH_WORK + '.' },
+    { name: 'Changed numbers', label: 'Section A · Changed numbers', part: Q_CH, task: Q_CH, want: fChg.text, why: WHY_CH },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iR = 0, iFor = 1, iWhy = 2, iChk = 3, iLp = 4, iWk = 5, iCold = 6, i2A = 7, i2B = 8, i2C = 9, iB1 = 10, iCh = 11, iK = 12;
+  const iR = 0, iFor = 1, iPh = 2, iTwo = 3, iWhy = 4, iChk = 5, iLp = 6, iRule = 7, iWk = 8, iWk2 = 9, iCmp = 10, iLink = 11, iCold = 12, iCorr = 13,
+    i2A = 14, i2B = 15, i2C = 16, iB1 = 17, iCh = 18, iK = 19;
   const S = STEPS.map(() => ({ res: null, pick: null, tries: 0, shown: false, fb: null }));
-  const WORKING = [iWk, i2A, i2B, i2C, iCh];
+  const WORKING = [iWk, iWk2, iCorr, i2A, i2B, i2C, iCh];
 
   // Words with key terms in amber (the <mark> element) and R20 / R_t with subscripts, built with
   // K.el, never innerHTML.
@@ -444,7 +494,7 @@
   // Where the P probes touch: on the C clamps, or on the core inside them.
   const P_AT = [null, [[70, 140], [270, 140]], [[110, 147], [230, 147]]];
   function drawWires(p) {
-    const m = mi(p.meas);
+    const m = at() === iTwo ? 0 : mi(p.meas);
     vis(el('pleads'), m > 0);
     let x1 = 14, x2 = 326;
     if (m > 0) {
@@ -460,7 +510,7 @@
     const rd = f2(meterAt(m)) + ' mΩ', up = f2(aboveAt(m)) + '%';
     el('sayW').textContent = nb(m === 0
       ? 'On two wires, both leads and both contacts carry the current inside the measured stretch. So the meter reads ' + rd + ', ' + up + ' above the loop.'
-      : m === 1 ? 'With the P probes on the C clamps, the leads drop out. The two contacts still carry the current inside the measured stretch, so it reads ' + rd + ', ' + up + ' high.'
+      : m === 1 ? 'With the P probes on the C clamps, the leads drop out. The two contacts still carry the current inside the measured stretch, so it reads ' + rd + ', ' + up + ' high. That is far more than the ' + TOL + '% a core is allowed.'
       : 'With the P probes inside the C clamps, facing each other, only the loop carries current between them. The meter reads the loop alone, ' + rd + '.');
     wiresEl.setAttribute('aria-label', 'A DLRO with terminals C1, P1, P2 and C2. The test current runs from C1 through a C lead, a C clamp and its contact, the loop, then the other contact, clamp and lead to C2. '
       + (m === 0 ? 'Two wires: the meter measures across both leads, both contacts and the loop.'
@@ -471,8 +521,8 @@
   // ---------- three loops, three cores ----------
   const LOOPS = [[0, 1], [1, 2], [0, 2]], LNAME = [['A', 'L1 + L2', fA], ['B', 'L2 + L3', fB], ['C', 'L1 + L3', fC]].map((x) => nb('Loop ' + x[0] + ': ' + x[1] + ' = ' + x[2].text)), LETTER = ['A', 'B', 'C'];
   const lpEl = el('loops');
-  txt(lpEl, 48, 14, 'OSS', 'lb', 'middle');
-  txt(lpEl, 297, 14, 'B01', 'lb', 'middle');
+  txt(lpEl, 48, 14, 'your end', 'lb', 'middle');
+  txt(lpEl, 297, 14, 'far end', 'lb', 'middle');
   const LR = LOOPS.map((pair, r) => {
     const top = 24 + r * 76, ys = [top + 28, top + 44, top + 60];
     const g = lpEl.appendChild(K.svg('g', { class: 'lrow' }));
@@ -492,15 +542,11 @@
     const ch = g.appendChild(K.svg('g'));
     return { g, name, ch, pool: [], pts: [[48, ya], [290, ya], [304, ya], [304, yb], [290, yb], [48, yb]] };
   });
-  const FORMS = ['L1 = (A + C − B) ÷ 2', 'L2 = (B + A − C) ÷ 2', 'L3 = (C + B − A) ÷ 2'];
-  const formLetters = [];
-  FORMS.forEach((f) => {
-    const p = K.el('p');
-    f.split(/\b([ABC])\b/).forEach((part) => {
-      if (part === 'A' || part === 'B' || part === 'C') { const s = K.el('span', { class: 'lt' }, part); s.dataset.l = part; formLetters.push(s); p.appendChild(s); }
-      else if (part) p.appendChild(document.createTextNode(nb(part)));
-    });
-    el('forms').appendChild(p);
+  const SUMS = ['A = L1 + L2', 'B = L2 + L3', 'C = L1 + L3'];
+  const sumRows = SUMS.map((f) => {
+    const sp = K.el('span', { class: 'lt' }, nb(f));
+    el('forms').appendChild(K.el('p', null, sp));
+    return sp;
   });
   function drawLoops(p) {
     const s = K.clamp(Math.round(+p.loop || 0), 0, 3);
@@ -510,16 +556,16 @@
       r.name.setAttribute('class', lit ? 'lb' : 'tk');
       if (lit) chevrons(r.pool, r.ch, r.pts, flowT * FLOW_V); else r.pool.forEach((c) => vis(c, false));
     });
-    formLetters.forEach((sp) => sp.classList.toggle('on', s === 3 || sp.dataset.l === LETTER[s]));
+    sumRows.forEach((sp, k) => sp.classList.toggle('on', s === 3 || k === s));
     const SAY = [
-      'Loop A: the far end links L1 and L2 at B01. The current goes out on L1 and back on L2, so the meter reads L1 + L2. L3 stays earthed at both ends.',
-      'Loop B: the far end links L2 and L3 at B01. The current goes out on L2 and back on L3, so the meter reads L2 + L3. L1 stays earthed at both ends.',
-      'Loop C: the far end links L1 and L3 at B01. The current goes out on L1 and back on L3, so the meter reads L1 + L3. L2 stays earthed at both ends.',
-      'Each loop holds two cores, and each core sits in two loops. So A + B + C counts every core twice: ' + f2(fA.value + fB.value + fC.value) + ' ' + fA.unit + ' is twice the three cores together.',
+      'Loop A: the far end links L1 and L2. The current goes out on L1 and back on L2, so the meter reads L1 + L2. L3 stays earthed at both ends.',
+      'Loop B: the far end links L2 and L3. The current goes out on L2 and back on L3, so the meter reads L2 + L3. L1 stays earthed at both ends.',
+      'Loop C: the far end links L1 and L3. The current goes out on L1 and back on L3, so the meter reads L1 + L3. L2 stays earthed at both ends.',
+      'All three: each loop holds two cores, and each core sits in two loops.',
     ];
     el('sayL').textContent = nb(SAY[s]);
-    lpEl.setAttribute('aria-label', 'Three loop tests, one row each, with the cores running from the OSS on the left to B01 on the right. '
-      + (s === 3 ? 'All three loops are lit: A is L1 + L2, B is L2 + L3 and C is L1 + L3.' : LNAME[s] + ' is lit, its two cores linked at B01 and the third core earthed at both ends.'));
+    lpEl.setAttribute('aria-label', 'Three loop tests, one row each, with the cores running from your end on the left to the far end on the right. '
+      + (s === 3 ? 'All three loops are lit: A is L1 + L2, B is L2 + L3 and C is L1 + L3.' : LNAME[s] + ' is lit, its two cores linked at the far end and the third core earthed at both ends.'));
   }
 
   // ---------- a cold cable reads low ----------
@@ -570,20 +616,117 @@
       const back = r2(rd / k5(t));
       c.textContent = nb('Corrected: ' + f2(rd) + ' ÷ ' + k5(t).toFixed(5) + ' = ' + f2(back) + ' mΩ, ' + (back === FAC1 ? 'right on its certificate.' : 'on its certificate once rounding is allowed for.'));
     }
-    c.hidden = !here || !c.textContent;
+    c.hidden = true;
     coldEl.setAttribute('aria-label', 'A thermometer at ' + t + ' °C, and two bars on a resistance scale: the certificate value at 20 °C, and what the DLRO reads now. A band marks '
       + TOL + '% either side of the certificate. The reading is ' + (out ? 'outside' : 'inside') + ' the band.');
   }
 
+  // ---------- what the two tests are for ----------
+  (function purpose() {
+    const g = el('purpose');
+    txt(g, 8, 16, 'OSS, your end');
+    txt(g, 332, 16, 'B01, far end', 'lb', 'end');
+    [0, 1, 2].forEach((k) => {
+      const y = 36 + k * 20;
+      txt(g, 8, y + 4.5, 'L' + (k + 1) + ', ' + PCOL[k], 'tk');
+      g.appendChild(K.svg('line', { class: 'core', x1: 100, y1: y, x2: 300, y2: y }));
+    });
+    g.appendChild(K.svg('rect', { class: 'res', x: 188, y: 26, width: 24, height: 60, rx: 4 }));
+    txt(g, 200, 102, 'joint', 'tk', 'middle');
+    [0, 1, 2].forEach((k) => { [100, 300].forEach((x) => g.appendChild(K.svg('circle', { class: 'node', cx: x, cy: 36 + k * 20, r: 3.5 }))); });
+    txt(g, 8, 130, '1  Phase ID', 'tl');
+    txt(g, 24, 148, 'red at one end is red at the other end', 'tk');
+    txt(g, 8, 174, '2  Core resistance', 'tl');
+    txt(g, 24, 192, 'each core end to end, joint included', 'tk');
+    txt(g, 24, 210, 'within ' + TOL + '% of factory, corrected to 20 °C', 'tk');
+  })();
+
+  // ---------- the VIR triangle (V at the top, I and R side by side), one letter covered ----------
+  function triangle(svg, cx, top, w, h, cover) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    svg.appendChild(K.svg('path', { class: 'tri', d: 'M' + cx + ' ' + top + 'L' + Rt + ' ' + bot + 'L' + L + ' ' + bot + 'Z' }));
+    svg.appendChild(K.svg('line', { class: 'tri', x1: cx - w / 4, y1: mid, x2: cx + w / 4, y2: mid }));
+    svg.appendChild(K.svg('line', { class: 'tri', x1: cx, y1: mid, x2: cx, y2: bot }));
+    const spot = { V: [cx, mid - h * 0.08], I: [cx - w * 0.16, bot - h * 0.14], R: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const q = spot[k];
+      if (k === cover) svg.appendChild(K.svg('rect', { class: 'cover', x: q[0] - 11, y: q[1] - 15, width: 22, height: 20, rx: 4 }));
+      else txt(svg, q[0], q[1], k, 'tv', 'middle');
+    });
+  }
+  (function vir() {
+    const g = el('vir');
+    triangle(g, 56, 6, 96, 68, 'R');
+    txt(g, 56, 92, 'cover R', 'tk', 'middle');
+    txt(g, 122, 22, 'V over I is left', 'tl');
+    txt(g, 122, 46, 'R = V ÷ I', 'big');
+    txt(g, 122, 68, 'V: the voltage the meter sees', 'tk');
+    txt(g, 122, 88, 'I: the current it sends', 'tk');
+  })();
+
+  // ---------- one core from three loops ----------
+  (function rule() {
+    const g = el('rule'), X = [8, 44, 118, 196];
+    ['core', 'sits in', 'take away', 'rule'].forEach((h, k) => txt(g, X[k], 16, h, 'tk'));
+    g.appendChild(K.svg('path', { class: 'axis', d: 'M8 24H332' }));
+    [['L1', 'A and C', 'B', '(A + C − B) ÷ 2'], ['L2', 'A and B', 'C', '(B + A − C) ÷ 2'], ['L3', 'B and C', 'A', '(C + B − A) ÷ 2']].forEach((r, j) => {
+      r.forEach((c, k) => txt(g, X[k], 46 + j * 26, nb(c), k === 3 ? 'lbA' : 'lb'));
+    });
+    txt(g, 8, 132, 'Why it works, for L1', 'tl');
+    txt(g, 8, 154, 'A + C − B', 'lb');
+    txt(g, 8, 174, nb('= (L1 + L2) + (L1 + L3) − (L2 + L3)'), 'lb');
+    txt(g, 8, 194, nb('= 2 × L1, so halve it'), 'lb');
+    g.setAttribute('aria-label', 'A table. L1 sits in A and C, take away B: (A + C − B) ÷ 2. L2 sits in A and B, take away C: (B + A − C) ÷ 2. '
+      + 'L3 sits in B and C, take away A: (C + B − A) ÷ 2. Why it works for L1: A + C − B = (L1 + L2) + (L1 + L3) − (L2 + L3) = 2 × L1, so halve it.');
+  })();
+
+  // ---------- compare the three cores ----------
+  (function cmp() {
+    const g = el('cmp'), sx = (v) => 8 + v * 320 / 45;
+    [[fRec, 'L1', 'bar1'], [fW2, 'L2', 'bar1'], [fW3, 'L3', 'bar2 out']].forEach((r, k) => {
+      const y = 16 + k * 42;
+      txt(g, 8, y, nb(r[1] + '  ' + r[0].text), k === 2 ? 'lbA' : 'lb');
+      g.appendChild(K.svg('rect', { class: r[2], x: 8, y: y + 6, width: (sx(r[0].value) - 8).toFixed(1), height: 18 }));
+    });
+    txt(g, 8, 152, nb('L3 − L1 = ' + f2(GAP1) + ' mΩ, ' + fG1.text + ' of L1'), 'lb');
+    txt(g, 8, 172, nb('L3 − L2 = ' + f2(GAP2) + ' mΩ, ' + fG2.text + ' of L2'), 'lb');
+    g.setAttribute('aria-label', 'Three bars from zero: L1 ' + fRec.text + ', L2 ' + fW2.text + ' and L3 ' + fW3.text + ', with L3 marked. L3 − L1 = ' + f2(GAP1) + ' mΩ, '
+      + fG1.text + ' of L1. L3 − L2 = ' + f2(GAP2) + ' mΩ, ' + fG2.text + ' of L2.');
+  })();
+
+  // ---------- the link sits in every loop ----------
+  (function link() {
+    const g = el('linkp');
+    txt(g, 8, 14, 'OSS', 'lb');
+    txt(g, 332, 14, 'B01', 'lb', 'end');
+    [[44, 'L1'], [92, 'L2']].forEach((r) => {
+      txt(g, 8, r[0] + 4.5, r[1], 'tk');
+      g.appendChild(K.svg('line', { class: 'core', x1: 56, y1: r[0], x2: 272, y2: r[0] }));
+    });
+    g.appendChild(K.svg('path', { class: 'lk', d: 'M276 44H302V92H276' }));
+    g.appendChild(K.svg('rect', { class: 'clamp', x: 270, y: 37, width: 8, height: 14, rx: 1.5 }));
+    g.appendChild(K.svg('rect', { class: 'clamp', x: 270, y: 85, width: 8, height: 14, rx: 1.5 }));
+    g.appendChild(K.svg('circle', { class: 'node', cx: 56, cy: 44, r: 4 }));
+    g.appendChild(K.svg('circle', { class: 'node', cx: 56, cy: 92, r: 4 }));
+    txt(g, 56, 116, 'your P points', 'tk', 'start');
+    txt(g, 332, 116, 'link and contacts', 'lbA', 'end');
+    txt(g, 8, 146, nb('A = L1 + link + L2'), 'lb');
+    txt(g, 8, 166, nb('B = L2 + link + L3'), 'lb');
+    txt(g, 8, 186, nb('C = L1 + link + L3'), 'lb');
+    txt(g, 8, 208, nb('(A + C − B) ÷ 2 = L1 + half a link'), 'tl');
+    g.setAttribute('aria-label', 'Loop A: L1 and L2 run from your P points at the OSS to B01, where a link and its contacts join them. Every loop holds the link: A = L1 + link + L2, '
+      + 'B = L2 + link + L3 and C = L1 + link + L3. So (A + C − B) ÷ 2 = L1 + half a link.');
+  })();
+
   function drawFlows() {
     const i = at(), p = K.params();
-    if (i === iFor) drawPhase(p);
-    else if (i === iWhy) chevrons(wPool, el('wchev'), W_PTS, flowT * FLOW_V, wSkip);
+    if (i === iPh) drawPhase(p);
+    else if (i === iWhy || i === iTwo) chevrons(wPool, el('wchev'), W_PTS, flowT * FLOW_V, wSkip);
     else if (i === iLp) drawLoops(p);
   }
   const flowAnim = K.anim({ button: false, label: 'Test current', step: (dt) => {
     const i = at();
-    if (i !== iFor && i !== iWhy && i !== iLp) return false;
+    if (i !== iPh && i !== iWhy && i !== iTwo && i !== iLp) return false;
     const d = Math.min(dt, 0.1);
     flowT += d; flowLeft -= d;
     drawFlows();
@@ -624,7 +767,7 @@
         { value: fL1.value, hint: "That comes from L1's formula. For L2, add A and B, the two loops that hold L2, then take away C." },
         { value: F('2a.slip2').value, hint: 'That is half of loop A. It assumes L1 and L2 are equal.' },
       ],
-      hint: 'Not quite. L2 sits in loops A and B. Add those two, take away C, then halve.',
+      hint: 'Not quite. Start with the two loops that hold L2, A and B. Add them, take away C, then halve.',
       after: 'L1 and L3 work out the same way, at ' + f2(fL1.value) + ' and ' + f2(fL3.value) + ' ' + UNIT_R + '.' },
     [i2B]: { id: '2b', fig: f2b, accept: [F('2b.alt').value],
       work: () => [fK.work, 'R20 = ' + f2b.work],
@@ -633,7 +776,7 @@
         { value: F('2b.slip').value, hint: 'You multiplied by ' + fK.text + '. A cold core reads low, so its 20 °C value is higher. Divide.' },
         { value: f2a.value, hint: 'That is the reading at ' + TEMP + ' °C. Correct it to 20 °C first.' },
       ],
-      hint: 'Not quite. Work out 1 + ' + ALPHA + ' × (' + TEMP + ' − 20), then divide the ' + TEMP + ' °C reading by it.',
+      hint: 'Not quite. First work out the factor, 1 + ' + ALPHA + ' × (' + TEMP + ' − 20). Then divide the ' + TEMP + ' °C reading by it.',
       after: '' },
     [i2C]: { id: '2c', fig: f2c, accept: [F('2c.alt').value],
       work: () => ['Deviation = (R20 − factory) ÷ factory × 100', '= ' + W2C],
@@ -643,7 +786,7 @@
         { value: F('2c.slip').value, hint: 'That sets the ' + TEMP + ' °C reading against a 20 °C value. Use the corrected ' + f2b.text + '.' },
         { value: F('2c.slip2').value, hint: 'That is the factory value minus the reading. Take the reading minus the factory value.' },
       ],
-      hint: 'Not quite. Take the corrected value minus the factory value, divide by the factory value, then times 100.',
+      hint: 'Not quite. First take the factory value away from the corrected value. Then divide by the factory value and times 100.',
       after: 'Uncorrected, L2 looks ' + f2(Math.abs(F('2c.slip').value)) + '% low, a false fail. Corrected, it is ' + f2(f2c.value) + '% high and passes. '
         + "L1 and L3 match their certificates exactly. So L2's conductor passes, joints and all. This test does not look at its insulation." },
     [iCh]: { id: 'l2.changed', fig: fChg, accept: [],
@@ -652,7 +795,7 @@
         { value: F('l2.changed.slip').value, hint: 'Halve it. Each loop holds two cores.' },
         { value: F('l2.changed.slip2').value, hint: "That comes from L1's formula. For L3, add B and C, then take away A." },
       ],
-      hint: 'Not quite. L3 sits in loops B and C. Add those two, take away A, then halve.',
+      hint: 'Not quite. Start with the two loops that hold L3, B and C. Add them, take away A, then halve.',
       after: 'Check: ' + fChgK.work + '. The three cores, ' + f2(F('l2.changed.slip2').value) + ', ' + f2(CH_L2) + ' and ' + f2(fChg.value) + ' mΩ, add to the same.' },
   };
   const BOX = { [i2A]: '#ans-2a', [i2B]: '#ans-2b', [i2C]: '#ans-2c', [iCh]: '#ans-ch' };
@@ -703,34 +846,40 @@
     K.refresh();
   } });
 
-  // ---------- the worked example, a line at each press ----------
-  const wbox = K.el('div', { class: 'wl' }, K.el('p', { class: 'k-label' }, nb('The loops: ' + wkLoops)));
-  const wl = WL.map((x) => {
-    const box = K.el('div', { class: 'line' });
-    box.appendChild(K.el('p', { class: 'w' }, nb(x.w)));
-    if (x.w2) box.appendChild(K.el('p', { class: 'w' }, nb(x.w2)));
-    wbox.appendChild(box);
+  // ---------- the worked examples: numbered steps, the expression written again after each ----------
+  function workBox(head, rows, tail) {
+    const box = K.el('div', { class: 'wl' });
+    head.forEach((h) => box.appendChild(write(K.el('p', { class: h[0] }), h[1])));
+    rows.forEach((r) => {
+      const ln = K.el('div', { class: 'line' });
+      ln.appendChild(K.el('p', { class: 'wlab' }, nb(r[0])));
+      r.slice(1).forEach((t) => ln.appendChild(write(K.el('p', { class: 'w' }), t)));
+      box.appendChild(ln);
+    });
+    (tail || []).forEach((t) => box.appendChild(write(K.el('p', { class: 'sub' }), t)));
     return box;
-  });
-  const wnote = K.el('p', { class: 'sub' }, nb(WK_NOTE));
-  const wgap = K.el('p', { class: 'sub ask' }, nb(WK_GAP));
-  wbox.appendChild(wnote);
-  wbox.appendChild(wgap);
-  el('worked').appendChild(wbox);
-  const nextLine = K.button({ label: 'Show', into: '#workedgo', press: () => {
-    if (at() !== iWk || lines >= wl.length) return;
-    const w = wl[lines]; lines += 1;
-    w.classList.remove('enter'); void w.offsetWidth; w.classList.add('enter');
-    K.refresh();
-  } });
+  }
+  el('twoSum').appendChild(workBox([['w', 'reading = loop + 2 × lead + 2 × contact']],
+    [['1  Put in the values', '= ' + TWO_SUM], ['2  Multiply', '= ' + TWO_MUL], ['3  Add', '= ' + fTwo.text + ', ' + fTwoP.text + ' above the loop']]));
+  el('wk1').appendChild(workBox([['k-label', 'The loops'], ['w', wkLoops], ['w', 'L1 = (A + C − B) ÷ 2']],
+    [['1  Put in the loops', '= ' + RW[0]], ['2  Add A and C, take away B', '= ' + RW[1]], ['3  Halve', '= ' + RW[2]]],
+    ['These are practice values.']));
+  el('wk2').appendChild(workBox([['k-label', 'The loops'], ['w', wkLoops]],
+    [['1  Work out L2', 'L2 = (B + A − C) ÷ 2', '= ' + W2P[0], '= ' + W2P[1] + ' = ' + W2P[2]],
+      ['2  Work out L3', 'L3 = (C + B − A) ÷ 2', '= ' + W3P[0], '= ' + W3P[1] + ' = ' + W3P[2]],
+      ['3  Check the sum', 'A + B + C = ' + ADD3 + ' = ' + SUM3, '(A + B + C) ÷ 2 = ' + WKP[0], '= ' + WKP[1] + ' = ' + WKP[2], 'L1 + L2 + L3 = ' + WKP[3] + ' = ' + fWk.text]],
+    [WK_NOTE]));
+  el('wkC').appendChild(workBox([['w', 'R20 = R_t ÷ (1 + ' + ALPHA + ' × (t − 20))'], ['w', 'R20 = ' + fCold.text.replace(/ mΩ$/, '') + ' ÷ (' + KP[0] + ')']],
+    [['1  Work out the factor', KP[0] + ' = ' + KP.slice(1).join(' = '), 'R20 = ' + fL1_20.work.split(' = ')[0]],
+      ['2  Divide', 'R20 = ' + fL1_20.text],
+      ['3  Compare with the certificate', 'Deviation = (R20 − factory) ÷ factory × 100', '= ' + fL1dev.work + ', right on it']],
+    ['In the deviation, the corrected value goes first.', 'Dividing by a factor below 1 lifts a cold reading back up.']));
 
   // ---------- fixed words on their screens ----------
   (function fixed() {
     el('warnFor').appendChild(K.el('p', { class: 'wh' }, 'If it is skipped'));
     el('warnFor').appendChild(K.el('p', null, nb(WARN_FOR)));
-    paras(el('assume'), ASSUME);
     el('noteW').textContent = nb(NOTE_W);
-    write(el('underW'), UNDER_W);
     el('noteL').textContent = nb(NOTE_L);
     el('noteT').textContent = nb(NOTE_T);
     el('warnT').appendChild(K.el('p', { class: 'wh' }, 'A sound core that looks like a fail.'));
@@ -770,17 +919,16 @@
   }
 
   const ON = { scen: [i2A, i2B, i2C], carry2b: [i2B], carry2c: [i2C], pre: [i2A, i2B],
-    warnFor: [iFor], phHead: [iFor], assume: [iFor], wrapP: [iFor], ctlP: [iFor], sayP: [iFor],
-    wrapW: [iWhy], noteW: [iWhy], ctlW: [iWhy], outsW: [iWhy], sayW: [iWhy], underW: [iWhy],
-    wrapL: [iLp], noteL: [iLp], ctlL: [iLp], forms: [iLp], sayL: [iLp],
-    wrapT: [iCold], noteT: [iCold], ctlT: [iCold], outsT: [iCold], sayT: [iCold],
-    worked: [iWk], workedgo: [iWk], picks: [iR, iChk],
+    warnFor: [iFor], wrapF: [iFor], phHead: [iPh], wrapP: [iPh], ctlP: [iPh], sayP: [iPh],
+    wrapW: [iTwo, iWhy], noteW: [iTwo, iWhy], wrapTri: [iTwo], twoSum: [iTwo], ctlW: [iWhy], outsW: [iWhy], sayW: [iWhy],
+    wrapL: [iLp], noteL: [iLp], ctlL: [iLp], forms: [iLp], sayL: [iLp], wrapR: [iRule], wk1: [iWk], wk2: [iWk2], wrapCmp: [iCmp], wrapLk: [iLink],
+    wrapT: [iCold], noteT: [iCold, iCorr], ctlT: [iCold], outsT: [iCold], sayT: [iCold], wkC: [iCorr],
+    picks: [iR, iChk],
     'ans-2a': [i2A], 'ans-2b': [i2B], 'ans-2c': [i2C], 'ans-ch': [iCh], wr1: [iB1], keep: [iK], fin: [iK] };
   const ASK = {
-    [iFor]: 'Pick which core the far end joins to the screen.',
+    [iPh]: 'Join a different core at the far end, and watch which one reads.',
     [iWhy]: 'Step from two wires to four, then move the P probes inside the C clamps.',
     [iLp]: 'Step through the three loops.',
-    [iWk]: 'Work each line yourself first, then press Show.',
     [iCold]: 'Drag the temperature down to ' + TEMP + ' °C.',
   };
 
@@ -811,11 +959,10 @@
     drawWires(p);
     drawLoops(p);
     drawCold(p);
-    const fk = i === iFor ? 'P' + p.far : i === iWhy ? 'W' + mi(p.meas) : i === iLp ? 'L' + p.loop : '';
+    const fk = i === iPh ? 'P' + p.far : i === iWhy ? 'W' + mi(p.meas) : i === iTwo ? 'T' : i === iLp ? 'L' + p.loop : '';
     if (fk && fk !== flowKey) { flowLeft = FLOW_RUN; if (!flowAnim.playing()) flowAnim.play(); }
     flowKey = fk;
     fade(el('warnT'), String(el('warnT').hidden));
-    fade(el('corrT'), el('corrT').textContent);
 
     // Picks.
     const opts = d.opts || [];
@@ -828,13 +975,6 @@
       b.el.classList.toggle('is-wrong', st.res === 'wrong' && opts[k] === st.pick);
       b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
     });
-
-    // The worked example's lines, and the notes once they are all shown.
-    wl.forEach((w, k) => { w.hidden = k >= lines; });
-    wnote.hidden = wgap.hidden = lines < wl.length;
-    nextLine.el.hidden = lines >= wl.length;
-    if (i === iWk) el('workedgo').hidden = lines >= wl.length;
-    fade(wgap, String(wgap.hidden));
 
     // Check, the feedback, and what follows a finished typed answer.
     const typed = !!ANS[i], typedDone = typed && (st.res === 'right' || st.shown);

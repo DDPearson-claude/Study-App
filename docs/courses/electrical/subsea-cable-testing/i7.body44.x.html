@@ -1,0 +1,1207 @@
+<!-- kind: mechanism -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .caption { max-width: 30rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  #prog .k-label, #prog .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.45; }
+  .task.show { font-size: 1.06rem; font-weight: 400; line-height: 1.6; }
+  .task > p + p, .why > p + p, .pre > p + p { margin-top: 10px; }
+  .sub { font-size: .95rem; color: var(--k-muted); line-height: 1.5; }
+  .sub.ask { font-size: 1rem; font-weight: 700; color: var(--k-ink); }
+  .why, .pre { line-height: 1.6; }
+  .warn-note .wh { font-weight: 700; }
+  .warn-note p + p { margin-top: 6px; }
+  .ctl { display: grid; gap: 12px; }
+  .carry .k-cr { grid-template-columns: 2.9rem minmax(0, 1fr) 24px; }
+  .carry .k-cr-value { grid-column: 2; grid-row: 2; }
+  .scene { display: block; width: 100%; }
+  .scene text { paint-order: stroke fill; stroke: var(--k-bg); stroke-width: 3px; stroke-linejoin: round; }
+  .scene .lb { font: 600 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; fill: none; }
+  .scene .cur { stroke: var(--k-accent2); stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+  .scene .cur.thin { stroke-width: 1.1; }
+  .scene .res { stroke: var(--k-muted); stroke-width: 1; fill: none; stroke-linejoin: round; }
+  .scene .ghost { stroke: var(--k-muted); stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+  .scene .rip { stroke: var(--k-accent2); stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+  .scene .cu { fill: var(--k-accent); fill-opacity: .16; }
+  .scene .br { stroke: var(--k-muted); stroke-width: 1.2; fill: none; }
+  .scene .brk { stroke: var(--k-accent2); stroke-width: 1.6; fill: none; }
+  .scene .guide { stroke: var(--k-muted); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
+  .scene .ddot { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .scr { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }
+  .scene .cond { stroke: var(--k-ink); stroke-width: 3; fill: none; }
+  .scene .jt { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.2; }
+  .scene .set { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }
+  .scene .lead { stroke: var(--k-ink); stroke-width: 1.6; fill: none; }
+  .scene .ldot { fill: var(--k-ink); }
+  .scene .term { fill: var(--k-accent); stroke: var(--k-strong); stroke-width: 1; }
+  .scene .wave { stroke: var(--k-accent2); stroke-width: 2.2; fill: none; }
+  .scene .fmark { fill: var(--k-bg); stroke: var(--k-warn); stroke-width: 2.5; }
+  .scene .trip { stroke: var(--k-accent2); stroke-width: 1.8; fill: none; }
+  .scene .head { fill: var(--k-accent2); }
+  .scene .hnd { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; cursor: grab; }
+  .scene .endl { stroke: var(--k-ink); stroke-width: 2.5; }
+  .scene .jline { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .bg-g { fill: var(--k-good); fill-opacity: .12; }
+  .scene .bg-a { fill: var(--k-amber-line); fill-opacity: .16; }
+  .scene .bg-r { fill: var(--k-warn); fill-opacity: .1; }
+  .scene .base { stroke: var(--k-strong); stroke-width: 1; }
+  .scene .mk-l { stroke: var(--k-warn); stroke-width: 2.5; }
+  .scene .mk-t { stroke: var(--k-accent2); stroke-width: 2.5; }
+  /* The timed pictures: each part arrives in turn. Labels carry a halo of the page colour. */
+  :is(#pic, #csvg) text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  :is(#pic, #csvg) .v { font-style: italic; }
+  :is(#pic, #csvg) .t { font: 400 14px var(--k-font); fill: var(--k-ink); }
+  :is(#pic, #csvg) .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  :is(#pic, #csvg) .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  :is(#pic, #csvg) .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  :is(#pic, #csvg) .big { font: 700 18px var(--k-font); fill: var(--k-ink); }
+  :is(#pic, #csvg) .nv { fill: var(--k-accent2); }
+  :is(#pic, #csvg) .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  :is(#pic, #csvg) .cover { fill: var(--k-accent2); }
+  :is(#pic, #csvg) .stp { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }
+  :is(#pic, #csvg) .stp.on { stroke: var(--k-accent2); stroke-width: 2; }
+  :is(#pic, #csvg) .sh { stroke: var(--k-accent2); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  :is(#pic, #csvg) .hd { fill: var(--k-accent2); stroke: none; }
+  :is(#pic, #csvg) .wire { stroke: var(--k-ink); stroke-width: 2; fill: none; }
+  :is(#pic, #csvg) .base { stroke: var(--k-strong); stroke-width: 1.2; fill: none; }
+  :is(#pic, #csvg) .zline { stroke: var(--k-ink); stroke-width: 2; fill: none; stroke-linejoin: round; }
+  :is(#pic, #csvg) .wet { fill: var(--k-fill3); stroke: var(--k-strong); stroke-width: 1; }
+  :is(#pic, #csvg) .set { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.4; }
+  :is(#pic, #csvg) .brk { stroke: var(--k-accent2); stroke-width: 1.6; fill: none; }
+  .replay { display: flex; justify-content: flex-end; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .jobs { display: grid; gap: 8px; }
+  .jr { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--k-line); border-radius: 10px; background: var(--k-panel); line-height: 1.45; }
+  .jr b, .jr span { min-width: 0; }
+  #job .jobs + .why { margin-top: 14px; }
+  .wl { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); line-height: 1.5; }
+  .wl .line + .line { margin-top: 10px; }
+  .wl .line { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 4px; }
+  .wl .n { color: var(--k-muted); font-variant-numeric: tabular-nums; }
+  .w { font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.5; }
+  .picks { display: flex; flex-direction: column; gap: 10px; }
+  .picks .k-btn { width: 100%; min-height: 56px; height: auto; font-size: 1.02rem; line-height: 1.35; white-space: normal; text-align: left; justify-content: flex-start; padding: 10px 14px; }
+  .picks .k-btn.is-right { border-color: var(--k-good); color: var(--k-good); box-shadow: inset 0 0 0 1px var(--k-good); }
+  .picks .k-btn.is-wrong { border-color: var(--k-warn); color: var(--k-warn); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 9rem; min-height: 48px; }
+  .fb { padding: 12px 14px; border-radius: 12px; background: var(--k-panel); border: 1.5px solid var(--k-line); line-height: 1.5; }
+  .fb.ok { box-shadow: inset 4px 0 0 var(--k-good); }
+  .fb.bad { box-shadow: inset 4px 0 0 var(--k-warn); }
+  .fb > * + * { margin-top: 6px; }
+  .fb .v { font-weight: 700; font-size: 1.05rem; }
+  .fb.ok .v { color: var(--k-good); }
+  #stepbox.enter, .wl .line.enter, .fade { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing .wl .line.enter, html.k-testing .fade { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, .wl .line.enter, .fade { animation: none; } }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <p class="k-label count" id="count"></p>
+  <div id="stepbox">
+    <div id="scen"></div>
+    <div class="carry" id="carry7a"></div>
+    <div class="carry" id="carry7b"></div>
+    <div class="pre" id="pre"></div>
+    <div class="task" id="task"></div>
+    <p class="sub" id="sub"></p>
+    <div id="picwrap"><svg class="scene" id="pic" viewBox="0 0 340 240" width="100%" role="img" aria-label=""><g id="art"></g></svg></div>
+    <div class="replay" id="replay"></div>
+
+    <div id="wrapM"><svg class="scene" id="msvg" viewBox="0 0 340 156" width="100%" role="img" aria-label=""></svg></div>
+    <div class="warn-note" id="warnFor"></div>
+    <p class="caption" id="capM"></p>
+
+    <div id="wrapS"><p class="k-label" id="titS"></p><svg class="scene" id="ssvg" viewBox="0 0 340 380" width="100%" role="img" aria-label=""></svg></div>
+    <div class="ctl" id="ctlS"></div>
+    <div class="k-readouts" id="outsS"></div>
+    <p class="say" id="sayS"></p>
+    <p class="caption" id="capS"></p>
+
+    <div id="wrapP"><p class="k-label" id="titP"></p><svg class="scene" id="psvg" viewBox="0 0 340 440" width="100%" role="img" aria-label=""></svg></div>
+    <div class="ctl" id="ctlP"></div>
+    <div class="k-readouts" id="outsP"></div>
+    <p class="say" id="sayP"></p>
+    <p class="caption" id="capP"></p>
+
+    <div class="picks" id="picks"></div>
+    <div id="ans-7a"></div>
+    <div id="ans-7b"></div>
+    <div id="ans-ch"></div>
+    <div class="row" id="acts"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div class="note why" id="after"></div>
+    <div id="wrapF"><svg class="scene" id="fsvg" viewBox="0 0 340 142" width="100%" role="img" aria-label=""></svg></div>
+    <div id="wrapC"><svg class="scene" id="csvg" viewBox="0 0 340 210" width="100%" role="img" aria-label=""></svg></div>
+    <div class="row" id="go"></div>
+    <div id="job"></div>
+    <div id="wr1"></div>
+    <div id="keep"></div>
+    <div class="row" id="fin"></div>
+    <p class="say" id="donefb"></p>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption" id="cap">Each line is worked from the rounded figures shown before it.</p>
+
+<script>
+  // ---------- rounding, helpers and the course's figures ----------
+  const rnd = (x, d) => { const k = Math.pow(10, d); return Math.sign(x) * Math.round(Math.abs(x) * k + 1e-7) / k; };
+  const r1 = (x) => rnd(x, 1), r2 = (x) => rnd(x, 2);
+  const f1 = (x) => r1(x).toFixed(1);
+  const f2 = (x) => r2(x).toFixed(2);
+  const F = (id) => K.figure(id);
+  const el = (id) => document.getElementById(id);
+  const NB = ' ';
+  // Non-breaking spaces: before an operator, inside a number's thousands, and between a number and its unit.
+  const nb = (s) => String(s == null ? '' : s)
+    .replace(/ ([×÷+=−]) /g, NB + '$1 ')
+    .replace(/(\d) (?=\d{3}\b)/g, '$1' + NB)
+    .replace(/(\d) (?=(?:m\/µs|µs|µF|kV|km|kHz|MHz|Hz|GΩ|Ω|dB|°C|m|V)(?![A-Za-z]))/g, '$1' + NB);
+  const str = (s, re) => { const m = re.exec(String(s || '')); return m ? m[1] : ''; };
+  const fx = (v) => (+v).toFixed(1);
+  function txt(parent, x, y, s, cls, anchor) {
+    const t = parent.appendChild(K.svg('text', { x: fx(x), y: fx(y), class: cls || 'lb', 'text-anchor': anchor || 'start' }));
+    t.textContent = s;
+    return t;
+  }
+  const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+  const kHz1 = (v) => (typeof v === 'number' && isFinite(v) ? f1(v) + ' kHz' : '—');
+
+  // String B, L2 and its tests, from the case file.
+  const fLen = F('p.len'), LEN_KM = fLen.value, LEN_M = Math.round(LEN_KM * 1000);
+  const fJoint = F('p.joint'), JOINT = fJoint.value;
+  const fTF = F('p.tFault');
+  const fZ0 = F('p.Z0'), Z0 = fZ0.value;
+  const f6b = F('6b'), V_B = F('6a').value, V_B_S = V_B.toFixed(1), VS = V_B * 1e6;
+  const fOSS = F('p.liraOSS'), SPOT_OSS = fOSS.value, SPOT_B01 = F('p.liraB01').value;
+  const DNS = F('p.dnormScale').text;
+  const DN = +String(str(DNS, /reads ([−-]?\d+) dB/)).replace('−', '-');
+  const G_LO = +str(DNS, /under (\d+) dB/), R_HI = +str(DNS, /above (\d+) dB/);
+  const F_MAX_S = str(F('p.liraSweep').text, /to ([\d.]+) MHz/), F_MAX = +F_MAX_S * 1e6;
+  const ONLINE = F('n.liraOnline').value;
+  const ACC_PCT = +str(F('t.liraAcc').text, /([\d.]+)%/);
+  const f7a = F('7a'), f7b = F('7b'), fLenChk = F('l7.lenCheck'), fSpread = F('l7.spread'), fAcc = F('l7.accuracy');
+  const fRipO = F('l7.rippleOSS'), fWt = F('l7.wex.t'), fWx = F('l7.wex.x'), fWd = F('l7.wex.diff');
+  const fChg = F('l7.changed'), CH_V = +str(fChg.work, /^([\d.]+)/), CH_DF_HZ = +str(fChg.work, /\(2 × ([\d ]+)\)/).replace(/ /g, '');
+  const CH_DF = (CH_DF_HZ / 1000).toFixed(1);
+  const V_DEF = +str(F('7a.slip2').work, /^([\d.]+)/);
+  const ABOUT = Math.round(f6b.value / 10) * 10;
+  // The picture's ranges, from the lesson: 1.20 to 4.80 km, a change from 100 to 2300 m, a close-up of 0 to 150 kHz.
+  const L_MIN = 1.2, L_MAX = 4.8, X_MIN = 100, X_MAX = 2300, CU_MAX = 150e3;
+
+  // ---------- the rule ----------
+  // Resonances of a line open at the far end: dips every v ÷ 2L, the first where a quarter wavelength fits.
+  const spacing = (Lm) => VS / (2 * Lm) / 1000;
+  const firstDip = (Lm) => VS / (4 * Lm) / 1000;
+  // A change x metres along: an echo after 2x ÷ v, which ripples the spectrum every v ÷ 2x.
+  const roundTrip = (x) => 2 * x / V_B;
+  const ripple = (x) => VS / (2 * x) / 1000;
+  // The drawn spectrum: |Z0 coth(γL)| with a little loss growing as √f to round it off (a sketch).
+  const KL = 0.03, RIPA = 0.4;
+  function zOpen(f, Lm) {
+    if (!(f > 0)) return 1e6;
+    const b = 2 * Math.PI * f * Lm / VS, a = KL * Math.sqrt(b);
+    const den = Math.cosh(2 * a) - Math.cos(2 * b), num = Math.hypot(Math.sinh(2 * a), Math.sin(2 * b));
+    return den > 1e-12 ? Z0 * num / den : 1e6;
+  }
+  const zMatched = () => Z0;
+  const band = (dn) => (Math.abs(dn) < G_LO ? 'g' : Math.abs(dn) <= R_HI ? 'a' : 'r');
+  const BAND_WORD = { g: 'mild', a: 'intermediate', r: 'significant' };
+  const BAND_FILL = { g: 'var(--k-good)', a: 'var(--k-amber-line)', r: 'var(--k-warn)' };
+  const dnTxt = (v) => (v > 0 ? '+' : '−') + Math.abs(v) + ' dB';
+
+  // ---------- the lesson's words ----------
+  const R_TASK = 'A LIRA spot signature shows a spot with a negative DNORM, in red. What could it be?';
+  const O1 = 'A bend, or a break in the shield', O2 = 'Water getting in, or heat or mechanical damage: significant', O3 = 'Water getting in, or heat or mechanical damage: mild';
+  const R_WL = ['First, the sign gives the type: negative means water, heat or mechanical damage.',
+    'Next, the colour gives the severity: red means significant.',
+    'Last, so it is water getting in, or heat or mechanical damage: significant.'];
+  const R_WORK = R_WL.join(' ');
+  const R_W1 = 'A bend or a shield break gives a positive DNORM. A negative one points to water, heat or mechanical damage.';
+  const R_W3 = 'The type is right. But red means significant. Green is mild and amber intermediate.';
+
+  // Thousands with a space from five figures up, as the case file writes them: 36522 -> "36 522", 6720 -> "6720".
+  const grp = (n) => { const t = String(Math.round(n)); return t.length < 5 ? t : t.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+  // "a × b = c = d" -> its parts.
+  const parts = (w) => String(w).split(' = ');
+
+  const FOR_TEXT = "What does LIRA do? It finds where a cable's impedance changes, working from one end. "
+    + 'LIRA is short for line resonance analysis. '
+    + 'It sends a sweep of small sine waves into one pair of conductors, such as a core and its screen. '
+    + "It records the impedance at each frequency. That record is the cable's impedance spectrum.\n\n"
+    + 'From that record it gives the length, the joints, and where water or dirt has got in. '
+    + 'Each wave runs to the far end and back to the set. So it needs only one end.';
+  const WARN_FOR = "Skip it, and there is no baseline to compare with in later years. And L2's fault rests on one test, from one end.";
+
+  const USE_TEXT = "When do you run it? At four points in a cable's life: loadout, installation, commissioning, and in service at set intervals. "
+    + "The commissioning record is the cable's baseline. LIRA gives no pass or fail. You compare each later test with the baseline. "
+    + 'So always keep the raw trace data.\n\n'
+    + 'Some systems monitor energised cables, up to ' + ONLINE + ' kV. String B runs at 66 kV, above that. '
+    + 'So you test it dead, with both ends earthed and discharged first.';
+
+  const WHY_TEXT = "Why does a cable's impedance swing up and down as the frequency climbs? Take a core and its screen, with the far end open. "
+    + 'First, at low frequency the pair is just a capacitor. So the impedance starts high and falls. '
+    + 'Next, say a quarter wavelength fits. There and back is half a wavelength, so it arrives upside down. '
+    + 'It cancels the wave going in, so the impedance dips. '
+    + 'Last, say half a wavelength fits. There and back is a whole wavelength, so it arrives in step. It adds, so the impedance peaks.';
+
+  const W7A_P = parts(f7a.work);
+  const RULE_TEXT = 'The rule to remember: the dips come every v ÷ 2L. Δf, said "delta f", is the gap between dips. '
+    + 'v is the speed along the cable, and L is its length. The 2 is there because each wave goes there and back. '
+    + 'In the triangle, v sits on top, with 2L and Δf side by side. '
+    + 'Take String B, ' + LEN_M + ' m at ' + V_B_S + ' m/µs. First, cover Δf: Δf = v ÷ 2L. '
+    + 'Next, put in metres per second: Δf = ' + W7A_P[0] + '. Last, divide, then go up a rung to kHz: ' + W7A_P.slice(1).join(' = ') + '.';
+
+  const RING_TEXT = 'Now change the length. A longer cable fits more half wavelengths into the same band. So its dips crowd together. '
+    + 'A shorter cable spreads them out.\n\n'
+    + 'An end matched exactly to the cable soaks up every wave. Nothing comes back, so there are no dips at all.';
+  const READ_S = 'At ' + LEN_KM.toFixed(2) + ' km the dips sit ' + kHz1(spacing(LEN_M)) + ' apart. The first sits at half the gap, v ÷ 4L = ' + kHz1(firstDip(LEN_M)) + '. '
+    + 'At ' + L_MIN.toFixed(2) + ' km they spread to ' + F('l7.pic.df12').text + ' apart. At ' + L_MAX.toFixed(2) + ' km they crowd to ' + F('l7.pic.df48').text + '. '
+    + 'With the end matched, no wave comes back. So the line goes flat at ' + fZ0.text + '.';
+
+  const WET_TEXT = 'What does water in the insulation do to a wave? First, water raises the permittivity of that short length. '
+    + 'Permittivity is just how much charge the insulation lets the core and screen store. So the capacitance there rises. '
+    + 'Next, more C means less impedance, just as Xc falls when C rises. So the impedance dips at that spot. '
+    + 'Last, any change of impedance sends part of each wave back. A joint does the same to a TDR pulse.';
+
+  const fR23 = F('l7.pic.r2300'), X2 = 2 * X_MAX, RIP2_HZ = grp(VS / X2);
+  const RIP_TEXT = 'The rule: a spot x metres away puts a ripple on the spectrum every v ÷ 2x. Here x is the distance from the set to the spot. '
+    + 'The 2 is there because the echo goes there and back.\n\n'
+    + 'Why a ripple? The echo is late by its round trip. So it drifts in and out of step as the frequency climbs. In step it adds. Out of step it takes away. '
+    + 'It is the same triangle as the dips, with 2x in place of 2L.';
+  const RIPW_TEXT = 'Take a spot ' + X_MAX + ' m away. In the triangle, v sits on top, with 2x and the ripple side by side. '
+    + 'First, cover the ripple: ripple = v ÷ 2x. '
+    + 'Next, put in the numbers: 2x = 2 × ' + X_MAX + ' = ' + X2 + ' m, so ripple = ' + V_B_S + ' × 10⁶ ÷ ' + X2 + '. '
+    + 'Last, divide, then go up a rung to kHz: ' + RIP2_HZ + ' Hz = ' + fR23.text + '.';
+
+  const SPOT_TEXT = "LIRA's software runs the rule backwards. It turns each ripple into a round trip. "
+    + "The round trip is just 1 ÷ the ripple's gap: the ripple is v ÷ 2x and the round trip is 2x ÷ v, the same thing flipped. "
+    + 'Then it turns each round trip into a place, with the TDR rule: distance = t × v ÷ 2. '
+    + 'The result is the spot signature. It lays the cable out by distance, with its end, its joints and any spots.\n\n'
+    + 'The real software reads the phase of the impedance. The phase can show small changes better.';
+  const READ_P = 'At ' + SPOT_OSS + ' m the round trip is ' + F('l7.pic.t961').text + ". That is close to TDR's " + fTF.text + '. '
+    + 'The ripple repeats every ' + fRipO.text + '. At ' + X_MIN + ' m the arrow is short. The ripple is wide, every ' + F('l7.pic.r100').text + '. '
+    + 'At ' + X_MAX + ' m it tightens to every ' + F('l7.pic.r2300').text + '. The spot follows the change along the cable. '
+    + 'Switched to a shield break, the bar flips above the line in the same place.';
+
+  const C_TASK = "From the OSS, a second spot shows nearer the set than L2's spot at " + SPOT_OSS + ' m. How does its ripple in the spectrum compare?';
+  const C_O1 = 'Wider: more kHz between its crests', C_O2 = 'Tighter: fewer kHz between its crests', C_O3 = "The same: the cable's length sets it";
+  const C_RIGHT = 'First, a nearer spot has a smaller x. Next, the ripple repeats every v ÷ 2x, so a smaller 2x gives more kHz. '
+    + 'Last, at ' + X_MIN + ' m it repeats every ' + F('l7.pic.r100').text + ', against ' + fRipO.text + ' at ' + SPOT_OSS + ' m.';
+  const C_W2 = "That is a spot farther away. A nearer spot's echo comes back sooner. So its ripple is wider.";
+  const C_W3 = "The length sets the dips, every v ÷ 2L. Each spot adds its own ripple, every v ÷ 2x. So the spot's own distance sets it.";
+
+  const DN_TEXT = 'What is DNORM? Just a number, in dB, for how big the change at that spot is. Its sign gives the type of change. '
+    + 'Negative, below the line, means water, heat or mechanical damage. Positive, above the line, means a bend or a break in the shield.\n\n'
+    + 'Its colour gives the severity. Green is mild, amber intermediate and red significant. '
+    + 'The bands here are practice values. On a real job they are a software or client setting.';
+
+  const WK1_TEXT = 'LIRA runs from the OSS on L2. First, make the cable dead: earthed and discharged at both ends. '
+    + 'Next, connect the leads core to screen, as the test specification says, with the earths still on. '
+    + "Then lift L2's earth at your end, under control. Last, the B01 technician lifts L2's earth at that end. So the far end is open.\n\n"
+    + 'A cable gets 18 LIRA tests in all, typically core to screen and core to core.';
+
+  const RIP_HZ = str(fWt.work, /÷ ([\d ]+) =/), RIP_N = +RIP_HZ.replace(/ /g, '');
+  const W2X = r1(V_B * fWt.value), W2X_S = W2X.toFixed(1);
+  const WK2_TEXT = 'Take these practice values. The software finds a ripple every ' + fRipO.text + '. Where is the change? '
+    + "First, turn the ripple into a round trip. The round trip is just 1 ÷ the ripple's gap. "
+    + 't = 1 ÷ ' + RIP_HZ + ' Hz = ' + fWt.text + '. '
+    + 'Next, cover 2x in the speed triangle: 2x = v × t = ' + V_B_S + ' × ' + fWt.value.toFixed(2) + ' = ' + W2X_S + ' m. '
+    + 'Then halve it: x = ' + W2X_S + ' ÷ 2 = ' + fWx.text + ' from the OSS. Last, check it against TDR: ' + fWd.work + '.';
+  const WK_READ = 'A ripple every ' + fRipO.text + ' means an echo with a round trip of ' + fWt.text + '. At ' + V_B_S + ' m/µs, that is '
+    + fWx.work + ' from the OSS. That is within ' + fWd.text + " of TDR's " + f6b.text + '.';
+
+  const PRE_7A = 'String B is earthed and discharged at both ends. At the OSS, the leads go on L2, core to screen, with the earths still on. '
+    + "Then you lift L2's earth at the OSS under control. The B01 technician lifts L2's earth there, so its far end is open. "
+    + 'The sweep runs from 0 to ' + F_MAX_S + ' MHz.';
+  const Q7A = "(a) Determine the spacing of the resonances in L2's impedance spectrum.";
+  const PRE_7B = "From the OSS, L2's spot signature shows one spot at " + SPOT_OSS + ' m, DNORM negative and red. '
+    + 'The B01 team then tests L2 from their end. Their spot is at ' + SPOT_B01 + ' m, also negative and red.';
+  const Q7B = '(b) Determine where the B01 reading puts the spot, measured from the OSS.';
+  const W7A = ['First, cover Δf in the triangle: Δf = v ÷ 2L.', 'Next, put in metres per second: Δf = ' + W7A_P[0] + '.',
+    'Last, divide, then go up a rung to kHz: ' + W7A_P.slice(1).join(' = ') + '.'];
+  const W7B = ['First, the B01 reading runs back from the far end.', 'Next, take it from the length: ' + parts(f7b.work.split(';')[0])[0] + '.',
+    'Last, that is ' + f7b.text + ' from the OSS.'];
+  const Q_CH = 'Another cable, open at the far end. Its velocity is ' + CH_V + ' m/µs, and its resonances are ' + CH_DF + ' kHz apart. Determine its length.';
+  const CH_2L = grp(CH_V * 1e6 / CH_DF_HZ);
+  const WCH = ['First, cover 2L in the triangle: 2L = v ÷ Δf.', 'Next, divide in hertz: 2L = ' + CH_V + ' × 10⁶ ÷ ' + grp(CH_DF_HZ) + ' = ' + CH_2L + ' m.',
+    'Last, halve it: L = ' + CH_2L + ' ÷ 2 = ' + fChg.text + '.'];
+  const AFTER_7B = 'Three readings point to one place: ' + SPOT_OSS + ' m, ' + f7b.text + " and TDR's " + f6b.text + '. '
+    + 'The two LIRA readings are ' + fSpread.text + ' apart. LIRA can place a spot within ' + ACC_PCT + '% of the length. On String B, that is ' + fAcc.work + '. '
+    + 'Testing from both ends gives the best sensitivity. Two ends that agree confirm the place.\n\n'
+    + 'Negative and red means a significant change, the kind that water, heat or mechanical damage makes. '
+    + 'L1 and L3 show the end and the joint, but no spots. Keep their traces as their baseline. '
+    + 'Record L2: one significant negative spot about ' + ABOUT + ' m from the OSS.';
+
+  const JOB = [
+    ['Core resistance', F('2c').text + ' at 20 °C, inside ' + F('n.tol').value + '%.'],
+    ['IR at ' + F('p.irV').value + ' kV', F('p.ir2.1m').text + " at 1 minute passes the client's " + F('p.irCrit').value + ' GΩ. But PI ' + F('3b').text + ' and DAR ' + F('l3.L2.DAR').text + ' show a flat curve.'],
+    ['Sheath', 'Tripped at ' + str(F('p.sheathL2').text, /at ([\d.]+ kV)/) + ', where L1 and L3 held ' + F('4a').text + '.'],
+    ['VLF at ' + F('5a').text + ', ' + str(F('n.vlfF').text, /^([\d.]+ Hz)/), 'Broke down at minute ' + str(F('p.vlfL2').text, /minute (\d+)/) + ', then read ' + F('p.Rf').text + ' core to screen.'],
+    ['TDR from the OSS', 'A downward peak at ' + f6b.text + '.'],
+    ['LIRA from both ends', 'One negative red spot, ' + SPOT_OSS + ' m and ' + f7b.text + ' from the OSS.'],
+  ];
+  const JOB_TEXT = 'Gentle, low-voltage checks come first. The withstand test, which can break a weak cable down, comes near the end. '
+    + 'The LIRA baseline comes last, so it records each healthy core as it goes into service. '
+    + 'On a real job you would stop and report after the sheath failed. Here the VLF test ran anyway, so one fault shows in five tests.';
+
+  let lastStep = -1, finished = false, waveT = 0, waveKey = '', extL = 0;
+  const STEPS = [
+    { name: 'Do you still have it?', label: 'Do you still have it?', task: R_TASK, opts: [O1, O2, O3], want: O2, why: R_WORK },
+    { show: true, name: 'What LIRA does', label: 'What LIRA does', text: FOR_TEXT, terms: ['impedance spectrum', 'only one end'],
+      still: () => { waveT = WAVE_END; drawWave(); } },
+    { show: true, pic: 'use', vb: 290, dur: 3.8, name: 'When you use it', label: 'When you use it', text: USE_TEXT, terms: ['baseline'] },
+    { show: true, pic: 'ring', vb: 352, dur: 4.0, name: 'Why a cable rings', label: 'Why a cable rings', text: WHY_TEXT, terms: ['upside down'] },
+    { show: true, pic: 'rule', vb: 296, dur: 3.6, name: 'The dips come every v ÷ 2L', label: 'The dips come every v ÷ 2L', text: RULE_TEXT, terms: ['the dips come every v ÷ 2L'] },
+    { show: true, name: 'Length moves the dips', label: 'Length moves the dips', text: RING_TEXT, terms: ['crowd together'],
+      read: RING_TEXT.split('\n\n').join(' ') + ' ' + READ_S,
+      still: () => { extL = Math.round(L_MAX * 1000); farCtl.set('open'); lenCtl.set(LEN_KM); K.refresh(); } },
+    { show: true, pic: 'wet', vb: 282, dur: 3.2, name: 'What a damaged spot does', label: 'What a damaged spot does', text: WET_TEXT, terms: ['the impedance dips at that spot'] },
+    { show: true, pic: 'rip', vb: 296, dur: 3.6, name: 'The echo makes a ripple', label: 'The echo makes a ripple', text: RIP_TEXT, terms: ['every v ÷ 2x'] },
+    { show: true, pic: 'ripw', vb: 300, dur: 3.6, name: 'The ripple rule, worked', label: 'The ripple rule, worked', text: RIPW_TEXT, terms: ['cover the ripple'] },
+    { show: true, name: 'From ripple to spot', label: 'From ripple to spot', text: SPOT_TEXT, terms: ['spot signature'],
+      read: SPOT_TEXT.split('\n\n').join(' ') + ' ' + READ_P, still: { x: SPOT_OSS, kind: 'water' } },
+    { name: 'Check', label: 'Check', task: C_TASK, opts: [C_O1, C_O2, C_O3], want: C_O1, why: C_RIGHT },
+    { show: true, pic: 'dn', vb: 270, dur: 3.8, name: "What a spot's DNORM says", label: "What a spot's DNORM says", text: DN_TEXT, terms: ['DNORM'] },
+    { show: true, pic: 'wsetup', vb: 262, dur: 3.6, name: 'Worked example: set it up', label: 'Worked example: set it up', text: WK1_TEXT },
+    { show: true, pic: 'wplace', vb: 304, dur: 4.0, name: 'Worked example: ripple to place', label: 'Worked example: ripple to place', text: WK2_TEXT },
+    { name: 'Section A 7(a)', label: 'Section A · Question 7', pre: PRE_7A, part: Q7A, task: PRE_7A + ' ' + Q7A, want: f7a.text, why: W7A.join(' ') },
+    { name: 'Section A 7(b)', label: 'Section A · Question 7', pre: PRE_7B, part: Q7B, task: PRE_7B + ' ' + Q7B, want: f7b.text,
+      why: W7B.join(' ') + ' ' + AFTER_7B.replace('\n\n', ' ') },
+    { kind: 'written', written: 'b1', name: 'Section B', label: 'Section B · Short answer', task: 'A short written answer, in your own words.' },
+    { name: 'Changed numbers', label: 'Section A · Changed numbers', part: Q_CH, task: Q_CH, want: fChg.text, why: WCH.join(' ') },
+    { show: true, name: 'The job, end to end', label: 'The job, end to end', text: "String B's tests on L2, in the order they ran." },
+    { kind: 'summary', name: 'Keep this', label: 'Keep this' },
+  ];
+  const iR = 0, iFor = 1, iUse = 2, iWhy = 3, iRule = 4, iRing = 5, iWet = 6, iRip = 7, iRipW = 8, iSpot = 9, iChk = 10, iDn = 11, iWk = 12, iWp = 13,
+    i7A = 14, i7B = 15, iB1 = 16, iCh = 17, iJob = 18, iK = 19;
+  const PICS = [iUse, iWhy, iRule, iWet, iRip, iRipW, iDn, iWk, iWp];
+  const S = STEPS.map(() => ({ res: null, pick: null, tries: 0, shown: false, fb: null }));
+  const WORKING = [iWp, i7A, i7B, iCh];
+
+  // Words with key terms in amber (the <mark> element), built with K.el, never innerHTML.
+  function write(node, s, terms) {
+    node.textContent = '';
+    let rest = String(s || '');
+    const list = (terms || []).slice();
+    while (rest) {
+      let at0 = -1, hit = null;
+      list.forEach((t) => { const k = rest.indexOf(t); if (k >= 0 && (at0 < 0 || k < at0)) { at0 = k; hit = t; } });
+      if (at0 < 0) { node.appendChild(document.createTextNode(nb(rest))); break; }
+      if (at0 > 0) node.appendChild(document.createTextNode(nb(rest.slice(0, at0))));
+      node.appendChild(K.el('mark', null, nb(hit)));
+      list.splice(list.indexOf(hit), 1);
+      rest = rest.slice(at0 + hit.length);
+    }
+    return node;
+  }
+  function paras(node, s, terms) {
+    node.textContent = '';
+    String(s || '').split('\n\n').forEach((t) => { if (t) node.appendChild(write(K.el('p'), t, terms)); });
+  }
+
+  // ---------- controls, readouts and the model ----------
+  const stepper = K.stepper({ id: 'step', label: 'Lesson', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const lenCtl = K.control({ id: 'L', label: 'Length', min: L_MIN, max: L_MAX, step: 0.1, value: LEN_KM, fmt: (v) => (+v).toFixed(2) + ' km', snap: [L_MIN, LEN_KM, L_MAX], into: '#ctlS' });
+  const farCtl = K.choice({ id: 'far', label: 'Far end', options: [{ value: 'open', label: 'Open' }, { value: 'matched', label: 'Matched' }], value: 'open', into: '#ctlS' });
+  K.readout({ id: 'sp', label: 'Resonance spacing', fmt: kHz1, into: '#outsS' });
+  K.readout({ id: 'dip', label: 'First dip', fmt: kHz1, into: '#outsS' });
+  K.control({ id: 'x', label: 'Change at', min: X_MIN, max: X_MAX, step: 1, value: SPOT_OSS, fmt: (v) => Math.round(v) + ' m', snap: [X_MIN, SPOT_OSS, SPOT_B01, X_MAX], into: '#ctlP' });
+  K.choice({ id: 'kind', label: 'Type of change', options: [{ value: 'water', label: 'Water or damage' }, { value: 'break', label: 'Shield break or bend' }], value: 'water', into: '#ctlP' });
+  K.readout({ id: 'rt', label: 'Round trip', fmt: (v) => f2(v) + ' µs', into: '#outsP' });
+  K.readout({ id: 'rip', label: 'Ripple repeats every', fmt: kHz1, into: '#outsP' });
+  K.readout({ id: 'dn', label: 'DNORM', fmt: dnTxt, into: '#outsP' });
+
+  K.model((p) => {
+    const Lm = Math.round(+p.L * 1000), open = p.far !== 'matched', x = Math.round(+p.x);
+    return { sp: open ? spacing(Lm) : '—', dip: open ? firstDip(Lm) : '—', rt: roundTrip(x), rip: ripple(x), dn: p.kind === 'break' ? -DN : DN };
+  });
+
+  // ---------- what it is for: String B's L2, the LIRA set at the OSS, TDR's fault ----------
+  const mEl = el('msvg');
+  const M_ = (tag, a) => mEl.appendChild(K.svg(tag, a));
+  const CX0 = 100, CX1 = 330, XJ = CX0 + JOINT / LEN_M * (CX1 - CX0), XF = CX0 + f6b.value / LEN_M * (CX1 - CX0);
+  txt(mEl, 6, 14, 'on L2: core to screen', 'tk');
+  txt(mEl, XF, 30, 'TDR: fault', 'lb', 'middle');
+  txt(mEl, XF, 44, f6b.text, 'tk', 'middle');
+  M_('rect', { class: 'set', x: 6, y: 50, width: 46, height: 30, rx: 6 });
+  txt(mEl, 29, 70, 'LIRA', 'lb', 'middle');
+  M_('rect', { class: 'scr', x: CX0, y: 52, width: CX1 - CX0, height: 24 });
+  M_('rect', { class: 'jt', x: fx(XJ - 7), y: 47, width: 14, height: 34, rx: 4 });
+  M_('path', { class: 'cond', d: 'M86 64H' + CX1 });
+  M_('path', { class: 'lead', d: 'M52 58C70 58 72 64 86 64' });
+  M_('path', { class: 'lead', d: 'M52 74C72 74 82 72 100 72' });
+  M_('circle', { class: 'ldot', cx: 86, cy: 64, r: 2.5 });
+  M_('circle', { class: 'ldot', cx: 100, cy: 72, r: 2.5 });
+  M_('circle', { class: 'fmark', cx: fx(XF), cy: 64, r: 6 });
+  const waveP = M_('path', { class: 'wave', d: 'M-12 0q3 -7 6 0t6 0t6 0t6 0', opacity: 0, transform: 'translate(112 64)' });
+  txt(mEl, 29, 98, 'OSS', 'lb', 'middle');
+  txt(mEl, CX1, 98, 'B01', 'lb', 'end');
+  txt(mEl, XJ, 98, 'field joint', 'lb', 'middle');
+  txt(mEl, XJ, 114, fJoint.text, 'tk', 'middle');
+  M_('path', { class: 'br', d: 'M' + CX0 + ' 126V132H' + CX1 + 'V126' });
+  txt(mEl, (CX0 + CX1) / 2, 148, fLen.text, 'lb', 'middle');
+  mEl.setAttribute('aria-label', "String B's L2 from the OSS to B01, " + fLen.text + '. A LIRA set at the OSS end, its leads on the core and the screen. '
+    + 'The field joint at ' + fJoint.text + ". A mark at " + f6b.text + " shows TDR's fault. A small sine wave runs out to B01 and back.");
+  const WAVE_END = 4;
+  function drawWave() {
+    const t = K.clamp(waveT, 0, WAVE_END), half = WAVE_END / 2;
+    const u = t <= half ? t / half : (WAVE_END - t) / half;
+    const a = t >= WAVE_END ? 0 : Math.max(0, Math.min(1, t / 0.4, (WAVE_END - t) / 0.4));
+    waveP.setAttribute('transform', 'translate(' + fx(K.lerp(CX0 + 12, CX1 - 12, u)) + ' 64)');
+    waveP.setAttribute('opacity', a.toFixed(2));
+  }
+  drawWave();
+
+  // ---------- the why: the cable rings. The cable, its whole sweep and a close-up ----------
+  const XA = 54, XB = 326, XW = XB - XA;
+  const yLog = (z, top, h) => top + (3 - Math.log10(K.clamp(z, 1, 1000))) / 3 * h;
+  const xW = (f) => XA + f / F_MAX * XW, yW = (z) => yLog(z, 86, 72);
+  const xC = (f) => XA + f / CU_MAX * XW, yC = (z) => yLog(z, 228, 92);
+  function specPath(n, fmax, xOf, yOf, zf) {
+    let d = '';
+    for (let k = 0; k <= n; k++) { const f = k * fmax / n; d += (k ? 'L' : 'M') + fx(xOf(f)) + ' ' + fx(yOf(zf(f))); }
+    return d;
+  }
+  const sEl = el('ssvg');
+  const S_ = (tag, a) => sEl.appendChild(K.svg(tag, a));
+  const cabX = (Lm) => 54 + Lm / (L_MAX * 1000) * 240;
+  S_('rect', { class: 'set', x: 4, y: 22, width: 42, height: 24, rx: 5 });
+  txt(sEl, 25, 38.5, 'LIRA', 'lb', 'middle');
+  txt(sEl, 25, 62, 'OSS', 'lb', 'middle');
+  const sBr = S_('path', { class: 'br', d: 'M0 0' });
+  const sLenT = txt(sEl, 114, 12, '', 'lb', 'middle');
+  const sScr = S_('rect', { class: 'scr', x: 54, y: 26, width: 120, height: 16 });
+  const sCore = S_('path', { class: 'cond', d: 'M46 34H174' });
+  const sTerm = S_('rect', { class: 'term', x: 0, y: 24, width: 10, height: 20, rx: 2 });
+  const sFarT = txt(sEl, 0, 62, '', 'tk', 'middle');
+  // The whole sweep.
+  S_('rect', { class: 'cu', x: XA, y: 86, width: fx(xW(CU_MAX) - XA), height: 72 });
+  txt(sEl, XA, 80, 'close-up', 'tk');
+  txt(sEl, XB, 80, 'whole sweep, 0 to ' + F_MAX_S + ' MHz', 'tk', 'end');
+  let axW = 'M' + XA + ' 86V158H' + XB;
+  [10, 100, 1000].forEach((z) => { const y = yW(z); axW += 'M' + (XA - 4) + ' ' + fx(y) + 'H' + XA; txt(sEl, XA - 6, y + 4.5, z === 1000 ? '1000 Ω' : String(z), 'tk', 'end'); });
+  [0, 0.5, 1].forEach((m) => { const x = xW(m * 1e6); axW += 'M' + fx(x) + ' 158V162'; txt(sEl, x, 176, m === 1 ? F_MAX_S + ' MHz' : String(m), 'tk', m === 1 ? 'end' : 'middle'); });
+  S_('path', { class: 'ax', d: axW });
+  const sWhole = S_('path', { class: 'cur thin', d: 'M0 0' });
+  // The close-up.
+  txt(sEl, XA, 196, 'close-up, 0 to 150 kHz', 'tk');
+  let axC = 'M' + XA + ' 228V320H' + XB;
+  [10, 100, 1000].forEach((z) => { const y = yC(z); axC += 'M' + (XA - 4) + ' ' + fx(y) + 'H' + XA; txt(sEl, XA - 6, y + 4.5, z === 1000 ? '1000 Ω' : String(z), 'tk', 'end'); });
+  [0, 50, 100, 150].forEach((k) => { const x = xC(k * 1000); axC += 'M' + fx(x) + ' 320V324'; txt(sEl, x, 338, k === 150 ? '150 kHz' : String(k), 'tk', k === 150 ? 'end' : 'middle'); });
+  S_('path', { class: 'ax', d: axC });
+  const sGhost = S_('path', { class: 'ghost', d: 'M0 0' });
+  const sClose = S_('path', { class: 'cur', d: 'M0 0' });
+  const sBrk = S_('path', { class: 'brk', d: 'M0 0' });
+  const sSpT = txt(sEl, 0, 214, 'spacing', 'lb', 'middle');
+  const sGuide = S_('path', { class: 'guide', d: 'M0 0' });
+  const sDot = S_('circle', { class: 'ddot', cx: 0, cy: 0, r: 4 });
+  const sDipT = txt(sEl, 0, 356, 'first dip', 'lb', 'middle');
+  const sFlatT = txt(sEl, XB, 0, 'flat at ' + fZ0.text, 'lb', 'end');
+  const sKey = S_('g', {});
+  sKey.appendChild(K.svg('path', { class: 'cur', d: 'M54 369H74' }));
+  const sKeyNow = txt(sKey, 80, 374, '', 'tk');
+  sKey.appendChild(K.svg('path', { class: 'ghost', d: 'M170 369H190' }));
+  const sKeyOld = txt(sKey, 196, 374, '', 'tk');
+  let ringKey = '';
+  function drawRing(p) {
+    const Lm = Math.round(+p.L * 1000), open = p.far !== 'matched';
+    if (Lm === Math.round(L_MIN * 1000) || Lm === Math.round(L_MAX * 1000)) extL = Lm;
+    const ghost = open && extL && extL !== Lm;
+    const key = Lm + '|' + open + '|' + (ghost ? extL : 0);
+    if (key === ringKey) return;
+    ringKey = key;
+    const c1 = cabX(Lm);
+    sScr.setAttribute('width', fx(c1 - 54));
+    sCore.setAttribute('d', 'M46 34H' + fx(open ? c1 - 3 : c1 + 3));
+    sBr.setAttribute('d', 'M54 22V16H' + fx(c1) + 'V22');
+    sLenT.setAttribute('x', fx((54 + c1) / 2));
+    sLenT.textContent = (Lm / 1000).toFixed(2) + ' km';
+    sTerm.setAttribute('x', fx(c1 + 3));
+    sTerm.setAttribute('display', open ? 'none' : 'inline');
+    sFarT.setAttribute('x', fx(K.clamp(c1 + 5, 100, 270)));
+    sFarT.textContent = open ? 'far end open' : 'matched, ' + fZ0.text;
+    const zf = open ? (f) => zOpen(f, Lm) : zMatched;
+    sWhole.setAttribute('d', specPath(1400, F_MAX, xW, yW, zf));
+    sClose.setAttribute('d', specPath(600, CU_MAX, xC, yC, zf));
+    sGhost.setAttribute('d', ghost ? specPath(600, CU_MAX, xC, yC, (f) => zOpen(f, extL)) : 'M0 0');
+    sKey.setAttribute('display', ghost ? 'inline' : 'none');
+    sKeyNow.textContent = (Lm / 1000).toFixed(2) + ' km';
+    sKeyOld.textContent = (extL / 1000).toFixed(2) + ' km';
+    [sBrk, sSpT, sGuide, sDot, sDipT].forEach((n) => n.setAttribute('display', open ? 'inline' : 'none'));
+    sFlatT.setAttribute('display', open ? 'none' : 'inline');
+    sFlatT.setAttribute('y', fx(yC(Z0) - 8));
+    if (open) {
+      const fd = VS / (4 * Lm), fd2 = fd + VS / (2 * Lm), xd = xC(fd), xd2 = xC(fd2), yd = yC(zOpen(fd, Lm));
+      sBrk.setAttribute('d', 'M' + fx(xd) + ' 224V218H' + fx(xd2) + 'V224');
+      sSpT.setAttribute('x', fx((xd + xd2) / 2));
+      sDot.setAttribute('cx', fx(xd)); sDot.setAttribute('cy', fx(yd));
+      sGuide.setAttribute('d', 'M' + fx(xd) + ' ' + fx(yd + 6) + 'V342');
+      sDipT.setAttribute('x', fx(K.clamp(xd, 40, 300)));
+    }
+    sEl.setAttribute('aria-label', 'A LIRA set at the OSS end of a ' + (Lm / 1000).toFixed(2) + ' km cable with its far end ' + (open ? 'open' : 'matched') + '. '
+      + 'Below, its impedance against frequency on a log scale: the whole sweep from 0 to ' + F_MAX_S + ' MHz, and a close-up of the first 150 kHz. '
+      + (open ? 'The impedance starts high, then swings between deep dips and tall peaks. A bracket marks the spacing between two dips, and a dot the first dip.'
+        + (ghost ? ' The ' + (extL / 1000).toFixed(2) + ' km curve shows faint and dashed behind.' : '')
+        : 'The line is flat at ' + fZ0.text + ', with no dips or peaks.'));
+  }
+  function sayRing(p, o) {
+    const Lm = Math.round(+p.L * 1000), open = p.far !== 'matched';
+    let s;
+    if (!open) s = "With the far end matched to the cable's " + fZ0.text + ', each wave soaks into the end. Nothing comes back, so the line is flat, with no dips or peaks.';
+    else s = 'On ' + (Lm / 1000).toFixed(2) + ' km of cable, the first dip sits at half the gap, v ÷ 4L = ' + kHz1(o.dip) + ', where a quarter wavelength fits. After that a dip comes every ' + kHz1(o.sp) + '.'
+      + (Lm === Math.round(L_MAX * 1000) ? ' This is the longest cable here, so its dips crowd closest.' : Lm === Math.round(L_MIN * 1000) ? ' This is the shortest here, so its dips spread widest.' : '');
+    el('sayS').textContent = nb(s);
+  }
+
+  // ---------- the why: a change becomes a spot. Cable, spectrum and spot signature ----------
+  const pEl = el('psvg');
+  const P_ = (tag, a) => pEl.appendChild(K.svg(tag, a));
+  const xs = (m) => XA + m / LEN_M * XW;
+  const yR = (z) => yLog(z, 104, 66);
+  const BASE = 306, DBU = 2;
+  // The cable, with the change on it and the round trip under it.
+  txt(pEl, 25, 12, 'OSS', 'lb', 'middle');
+  P_('rect', { class: 'set', x: 4, y: 16, width: 42, height: 42, rx: 5 });
+  txt(pEl, 25, 41.5, 'LIRA', 'lb', 'middle');
+  P_('rect', { class: 'scr', x: XA, y: 18, width: XW, height: 16 });
+  P_('path', { class: 'cond', d: 'M46 26H' + XB });
+  P_('rect', { class: 'jt', x: fx(xs(JOINT) - 5), y: 14, width: 10, height: 24, rx: 3 });
+  const pChg = P_('rect', { x: 0, y: 15, width: 8, height: 22, rx: 2 });
+  const pHnd = P_('circle', { class: 'hnd', cx: 0, cy: 26, r: 7 });
+  const pChgT = txt(pEl, 0, 11, 'change', 'lb', 'middle');
+  const pTrip = P_('path', { class: 'trip', d: 'M0 0' });
+  P_('path', { class: 'head', d: 'M46 52l9 -5v10z' });
+  const pMid = P_('path', { class: 'head', d: 'M0 0' });
+  const pTripT = txt(pEl, 0, 72, 'round trip', 'lb', 'middle');
+  txt(pEl, XB, 72, 'B01', 'lb', 'end');
+  // L2's spectrum at 2.40 km: the resonances faint, the change's ripple bold.
+  const pRBr = P_('path', { class: 'brk', d: 'M0 0' });
+  txt(pEl, XA, 93, 'ripple repeats every', 'tk');
+  txt(pEl, XB, 93, "L2's spectrum", 'tk', 'end');
+  let axP = 'M' + XA + ' 104V170H' + XB;
+  [10, 100, 1000].forEach((z) => { const y = yR(z); axP += 'M' + (XA - 4) + ' ' + fx(y) + 'H' + XA; txt(pEl, XA - 6, y + 4.5, z === 1000 ? '1000 Ω' : String(z), 'tk', 'end'); });
+  [0, 0.5, 1].forEach((m) => { const x = xW(m * 1e6); axP += 'M' + fx(x) + ' 170V174'; txt(pEl, x, 186, m === 1 ? F_MAX_S + ' MHz' : String(m), 'tk', m === 1 ? 'end' : 'middle'); });
+  P_('path', { class: 'ax', d: axP });
+  P_('path', { class: 'res', d: specPath(1400, F_MAX, xW, yR, (f) => zOpen(f, LEN_M)) });
+  const pRip = P_('path', { class: 'rip', d: 'M0 0' });
+  P_('path', { class: 'res', d: 'M54 199H74' });
+  txt(pEl, 80, 204, 'resonances, from the length', 'tk');
+  P_('path', { class: 'rip', d: 'M54 215H74' });
+  txt(pEl, 80, 220, 'ripple from the change, drawn bigger', 'tk');
+  // The spot signature, by distance from the OSS.
+  txt(pEl, XA, 240, 'spot signature, DNORM in dB', 'tk');
+  [['r', R_HI, 22], ['a', G_LO, R_HI], ['g', 0, G_LO]].forEach(([b, lo, top]) => {
+    P_('rect', { class: 'bg-' + b, x: XA, y: BASE - top * DBU, width: XW, height: (top - lo) * DBU });
+    P_('rect', { class: 'bg-' + b, x: XA, y: BASE + lo * DBU, width: XW, height: (top - lo) * DBU });
+  });
+  P_('path', { class: 'base', d: 'M' + XA + ' ' + BASE + 'H' + XB });
+  txt(pEl, XA - 6, BASE - R_HI * DBU + 4.5, '+' + R_HI, 'tk', 'end');
+  txt(pEl, XA - 6, BASE + 4.5, '0', 'tk', 'end');
+  txt(pEl, XA - 6, BASE + R_HI * DBU + 4.5, '−' + R_HI, 'tk', 'end');
+  P_('path', { class: 'jline', d: 'M' + fx(xs(JOINT)) + ' 262V350' });
+  txt(pEl, xs(JOINT), 256, 'joint', 'lb', 'middle');
+  P_('path', { class: 'endl', d: 'M' + XB + ' 262V350' });
+  txt(pEl, XB, 256, 'end, B01', 'lb', 'end');
+  let axS = 'M' + XA + ' 350H' + XB;
+  [0, 1000, 2000].forEach((m) => { axS += 'M' + fx(xs(m)) + ' 350V354'; txt(pEl, xs(m), 366, String(m), 'tk', 'middle'); });
+  P_('path', { class: 'ax', d: axS });
+  txt(pEl, XB, 382, 'distance from the OSS (m)', 'tk', 'end');
+  const pBar = P_('rect', { x: 0, y: BASE, width: 8, height: 1 });
+  [['g', 'under ' + G_LO + ' dB: mild'], ['a', G_LO + ' to ' + R_HI + ' dB: intermediate'], ['r', 'above ' + R_HI + ' dB: significant']].forEach(([b, t], k) => {
+    P_('rect', { x: XA, y: 393 + k * 16, width: 14, height: 10, rx: 2, style: 'fill:' + BAND_FILL[b] });
+    txt(pEl, XA + 20, 402 + k * 16, t, 'tk');
+  });
+  K.drag(pHnd, { control: 'x', toValue: (x) => K.clamp(Math.round((x - XA) / XW * LEN_M), X_MIN, X_MAX) });
+  let spotKey = '';
+  function drawSpot(p, o) {
+    const x = Math.round(+p.x), water = p.kind !== 'break', key = x + '|' + water;
+    if (key === spotKey) return;
+    spotKey = key;
+    const xc = xs(x), dn = water ? DN : -DN, b = band(dn), h = Math.abs(dn) * DBU;
+    pChg.setAttribute('x', fx(xc - 4)); pChg.setAttribute('style', 'fill:' + BAND_FILL[b]);
+    pHnd.setAttribute('cx', fx(xc));
+    pChgT.setAttribute('x', fx(K.clamp(xc, 80, 300)));
+    pTrip.setAttribute('d', 'M46 44H' + fx(xc) + 'V52H55');
+    if (xc - 46 > 30) { const m = (46 + xc) / 2; pMid.setAttribute('d', 'M' + fx(m - 4) + ' 39.5l9 4.5l-9 4.5z'); } else pMid.setAttribute('d', 'M0 0');
+    pTripT.setAttribute('x', fx(K.clamp((46 + xc) / 2, 90, 250)));
+    const tau = 2 * x / VS, sg = water ? -1 : 1;
+    pRip.setAttribute('d', specPath(800, F_MAX, xW, yR, (f) => Z0 * Math.pow(10, RIPA * sg * Math.cos(2 * Math.PI * f * tau))));
+    pRBr.setAttribute('d', 'M' + XA + ' 104V98H' + fx(xW(1 / tau)) + 'V104');
+    pBar.setAttribute('x', fx(xc - 4));
+    pBar.setAttribute('y', fx(dn < 0 ? BASE : BASE - h));
+    pBar.setAttribute('height', fx(h));
+    pBar.setAttribute('style', 'fill:' + BAND_FILL[b]);
+    pEl.setAttribute('aria-label', 'String B, ' + fLen.text + ', with a change ' + x + ' m from the OSS. An arrow runs from the LIRA set to the change and back. '
+      + "Below, L2's spectrum: the resonances drawn faint, and the change's ripple drawn bold and many times bigger, with a bracket over one ripple. "
+      + 'Below that, the spot signature from 0 to ' + LEN_M + ' m: the end at ' + LEN_M + ' m, the joint at ' + fJoint.text + ', and the spot at '
+      + x + ' m, ' + (dn < 0 ? 'below' : 'above') + ' the line in the ' + BAND_WORD[b] + ' band.');
+  }
+  function saySpot(p, o) {
+    const x = Math.round(+p.x), water = p.kind !== 'break', b = band(o.dn);
+    el('sayP').textContent = nb('The change is ' + x + ' m from the OSS. Its echo comes back after ' + f2(o.rt) + ' µs, so the ripple repeats every ' + kHz1(o.rip) + '. '
+      + (water ? 'Water or damage lowers the impedance there, so the spot sits below the line, at ' : 'A shield break or bend raises it, so the spot sits above the line, at ')
+      + dnTxt(o.dn) + ': ' + BAND_WORD[b] + '.');
+  }
+
+  // ---------- String B's result: three readings in one place ----------
+  (function result() {
+    const g = el('fsvg'), G_ = (tag, a) => g.appendChild(K.svg(tag, a));
+    const X0 = 40, X1 = 320, xm = (m) => X0 + m / LEN_M * (X1 - X0), xj = xm(JOINT), xf = xm(f6b.value);
+    const Z0m = 950, zx = (m) => 60 + (m - Z0m) * 12;
+    txt(g, X0, 12, 'OSS', 'lb');
+    txt(g, X1, 12, 'B01', 'lb', 'end');
+    txt(g, xj, 12, 'joint, ' + fJoint.text, 'tk', 'middle');
+    G_('rect', { class: 'scr', x: X0, y: 20, width: X1 - X0, height: 12 });
+    G_('path', { class: 'cond', d: 'M' + X0 + ' 26H' + X1 });
+    G_('rect', { class: 'jt', x: fx(xj - 5), y: 16, width: 10, height: 20, rx: 3 });
+    G_('circle', { class: 'fmark', cx: fx(xf), cy: 26, r: 6 });
+    G_('path', { class: 'guide', d: 'M' + fx(xf) + ' 34L60 80M' + fx(xf) + ' 34L300 80' });
+    G_('rect', { class: 'scr', x: 60, y: 80, width: 240, height: 14 });
+    const rB = f7b.value, rT = f6b.value, rO = SPOT_OSS;
+    G_('path', { class: 'mk-l', d: 'M' + fx(zx(rB)) + ' 76V98M' + fx(zx(rO)) + ' 76V98' });
+    G_('path', { class: 'mk-t', d: 'M' + fx(zx(rT)) + ' 76V98' });
+    txt(g, zx(rB) - 4, 114, 'LIRA from B01: ' + f7b.text, 'tk', 'end');
+    txt(g, zx(rO) + 4, 114, 'LIRA from OSS: ' + rO + ' m', 'tk');
+    txt(g, zx(rT), 132, 'TDR: ' + f6b.text, 'lb', 'middle');
+    g.setAttribute('aria-label', 'The route from the OSS to B01, with the joint at ' + fJoint.text + '. Near ' + ABOUT + ' m, a close-up shows three readings side by side: '
+      + 'LIRA from B01 at ' + f7b.text + ", TDR at " + f6b.text + ' and LIRA from the OSS at ' + rO + ' m.');
+  })();
+
+  // ---------- one animation: a wave runs out and back on arrival ----------
+  const anim = K.anim({ button: false, label: 'Wave', step: (dt) => {
+    if (at() !== iFor) return false;
+    waveT = Math.min(WAVE_END, waveT + Math.min(dt, 0.1));
+    drawWave();
+    return waveT < WAVE_END;
+  } });
+
+  // ---------- picks: one tap answers ----------
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => pick(k) }));
+  function pick(k) {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (!d.opts || k >= d.opts.length) return;
+    if (i === iR) {
+      if (st.res) return;
+      st.pick = d.opts[k];
+      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: 'Still there.', w: R_WL }; }
+      else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: st.pick === O1 ? R_W1 : R_W3, w: R_WL }; }
+    } else if (i === iChk) {
+      if (st.res === 'right') return;
+      st.pick = d.opts[k];
+      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: "That's it.", p0: C_RIGHT }; }
+      else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: st.pick === C_O2 ? C_W2 : C_W3 }; }
+    }
+    K.refresh();
+  }
+  K.button({ label: 'Refresh the why', into: '#go', press: () => { if (at() === iR && S[iR].res === 'right') stepper.set(iFor); } });
+  K.button({ label: 'Skip to the practice', secondary: true, into: '#go', press: () => { if (at() === iR && S[iR].res === 'right') stepper.set(i7A); } });
+
+  // ---------- Section A: typed answers on the course's figures ----------
+  const scen = K.scenario({ into: '#scen', open: true });
+  // Each carried row named by its whole part, "6(a)", so it never reads as this question's own (a) or (b).
+  function fullParts(c, ids) {
+    const base = c.refresh;
+    c.refresh = function () {
+      const r = base.apply(c, arguments);
+      c.el.querySelectorAll('.k-cr-part').forEach((n, k) => { const m = /^(\d+)([a-z]+)$/.exec(ids[k] || ''); if (m) n.textContent = m[1] + '(' + m[2] + ')'; });
+      return r;
+    };
+    c.refresh();
+    return c;
+  }
+  const car7a = fullParts(K.carried({ parts: ['6a', '6b'], into: '#carry7a' }), ['6a', '6b']);
+  const car7b = fullParts(K.carried({ parts: ['6b', '7a'], into: '#carry7b' }), ['6b', '7a']);
+  const SPEC = {
+    [i7A]: { id: '7a', fig: f7a, dec: 1, accept: [], work: () => W7A,
+      slips: [{ value: F('7a.slip').value, hint: 'That is v ÷ L. Each wave goes there and back, so the dips come every v ÷ 2L.' },
+        { value: F('7a.slip3').value, hint: 'That is the first dip, where a quarter wavelength fits. The gap between dips is v ÷ 2L.' },
+        { value: F('7a.slip2').value, hint: 'That uses ' + V_DEF + " m/µs, a default. Use String B's " + V_B_S + ' m/µs from 6(a).' }],
+      hint: 'Cover Δf in the triangle: Δf = v ÷ 2L. Put v in metres per second and L in metres.',
+      after: 'Turned round, the rule gives the length: L = v ÷ 2Δf = ' + fLenChk.work + ". With v from the cable's data, that checks the route record." },
+    [i7B]: { id: '7b', fig: f7b, dec: 0, accept: [], work: () => W7B,
+      slips: [{ value: F('7b.slip').value, hint: 'That is from B01. Take it from the length, ' + LEN_M + ' − ' + SPOT_B01 + '.' },
+        { value: F('7b.slip2').value, hint: 'That adds the two. The B01 distance runs back from the far end. So take it from the length.' }],
+      hint: 'The B01 reading runs back from the far end. So start from the length, ' + LEN_M + ' m.',
+      after: AFTER_7B },
+    [iCh]: { id: 'l7.changed', fig: fChg, dec: 0, accept: [], work: () => WCH,
+      slips: [{ value: F('l7.changed.slip').value, hint: 'That is v ÷ Δf, which gives 2L, there and back. Halve it for L.' },
+        { value: F('l7.changed.slip2').value, hint: 'That divides by 4. Cover 2L: 2L = v ÷ Δf. Then halve it once.' }],
+      hint: 'Cover 2L in the triangle: 2L = v ÷ Δf, with Δf in hertz. Then halve it.',
+      after: 'It is longer than String B. So its resonances sit closer together, ' + CH_DF + ' kHz apart against ' + f7a.text + '.' },
+  };
+  const BOX = { [i7A]: '#ans-7a', [i7B]: '#ans-7b', [iCh]: '#ans-ch' };
+  const ANS = {};
+  Object.keys(SPEC).forEach((key) => {
+    const i = +key, sp = SPEC[i];
+    const a = K.answer({ id: sp.id, unit: sp.fig.unit || '', answer: sp.fig.value, decimals: sp.dec, accept: sp.accept, slips: sp.slips, into: BOX[i],
+      onCheck: (r) => {
+        const st = S[i];
+        if (st.shown) return;
+        if (r.state === 'right') {
+          st.res = 'right';
+          st.fb = { ok: true, v: 'Right.', w: sp.work() };
+        } else if (r.state === 'wrong') {
+          st.tries += 1;
+          if (st.tries >= 2) {
+            st.shown = true; st.res = 'shown';
+            st.fb = { ok: false, v: 'Here is the working.', p0: r.hint || '', w: sp.work() };
+            a.reveal();
+          } else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite. One more go.', p0: r.hint || sp.hint }; }
+        } else { st.res = r.state; st.fb = null; }
+        K.refresh();
+      } });
+    ANS[i] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => { const a = ANS[at()]; if (a) a.check(); } });
+
+  // ---------- Section B, the job and Keep this ----------
+  function markLine(id) {
+    const w = K.lesson && K.lesson.written && K.lesson.written[id];
+    const n = w && Array.isArray(w.points) ? w.points.length : 0, need = w ? +w.need : 0;
+    return n && need ? 'You write the answer. It is marked against ' + (WORDS[n] || n) + ' points, and ' + (need >= n ? 'a full answer makes all ' + (WORDS[n] || n) : 'any ' + (WORDS[need] || need) + ' make a full answer') + '. You get one more go, then the model answer.'
+      : 'You write the answer, in your own words. You get one more go, then the model answer.';
+  }
+  const wB1 = K.written({ id: 'b1', into: '#wr1', onMark: () => K.refresh() });
+  el('wr1').addEventListener('click', () => K.refresh());
+  (function job() {
+    const box = el('job'), list = box.appendChild(K.el('div', { class: 'jobs' }));
+    JOB.forEach((r) => list.appendChild(K.el('div', { class: 'jr' }, K.el('b', null, nb(r[0])), K.el('span', null, nb(r[1])))));
+    box.appendChild(write(K.el('p', { class: 'why' }), JOB_TEXT));
+  })();
+  K.summary({ into: '#keep' });
+  // Once the card has rendered: bind numbers to units, and a short term after × or ÷ to its operator ("v ÷ 2x").
+  function bindKeep() {
+    const tw = document.createTreeWalker(el('keep'), NodeFilter.SHOW_TEXT), ns = [];
+    while (tw.nextNode()) ns.push(tw.currentNode);
+    ns.forEach((n) => {
+      const v = nb(n.nodeValue).replace(/([×÷]) (\S{1,3})(?=[\s,.;]|$)/g, '$1' + NB + '$2');
+      if (v !== n.nodeValue) n.nodeValue = v;
+    });
+  }
+  bindKeep();
+  K.button({ label: 'Finish the lesson', into: '#fin', press: () => {
+    if (at() !== iK) return;
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+
+  // ---------- the timed pictures: each part arrives in turn, after 0.35 s and by its step's dur ----------
+  // With reduced motion (and while the self-test looks) each opens finished.
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const picSvg = el('pic'), art = el('art');
+  let T = Infinity, motionEnd = 0, into = null, latest = 0, earliest = Infinity;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? 0.5 : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  function part(a, draw) {
+    if (a <= 0.001) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), 4);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx, style) => add(K.svg('rect', Object.assign({ class: cls, x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx || 0 }, style ? { style } : {})));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  // SVG text: _x_ is an italic letter.
+  function tx(x, y, s, cls, anchor) {
+    const t = K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' });
+    String(s).split(/(_[^_]+_)/).forEach((q) => {
+      if (!q) return;
+      if (q.length > 2 && q[0] === '_' && q[q.length - 1] === '_') t.appendChild(K.svg('tspan', { class: 'v' }, q.slice(1, -1)));
+      else t.appendChild(document.createTextNode(q));
+    });
+    add(t);
+    return t;
+  }
+  // An arrow from (x1, y1) to (x2, y2), with its head at the end.
+  function arrow(x1, y1, x2, y2) {
+    ln(x1, y1, x2, y2, 'sh');
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 8;
+    const p = (q) => r1(x2 - s * Math.cos(a + q)) + ' ' + r1(y2 - s * Math.sin(a + q));
+    pth('M' + r1(x2) + ' ' + r1(y2) + ' L' + p(0.45) + ' L' + p(-0.45) + ' Z', 'hd');
+  }
+  // A formula triangle, read like the VIR triangle: one quantity on top, two side by side below.
+  // The covered one is a block; side by side means multiply, one over the other means divide.
+  function triangle(cx, top, w, h, lab, cover, big) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 't';
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rt) + ' ' + r1(bot) + ' L' + r1(L) + ' ' + r1(bot) + ' Z', 'tri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    ln(cx, mid, cx, bot, 'tri');
+    const spot = { top: [cx, mid - h * 0.08], l: [cx - w * 0.17, bot - h * 0.14], r: [cx + w * 0.17, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const q = spot[k];
+      if (k === cover) box(q[0] - (big ? 16 : 12), q[1] - (big ? 20 : 15), big ? 32 : 24, big ? 26 : 20, 'cover', 4);
+      else tx(q[0], q[1], lab[k], f);
+    });
+  }
+  // Numbered boxes, one action each, with a short line under each title.
+  function boxes(list, y0, gap, a0) {
+    list.forEach((q, k) => part(arr(a0 + 0.55 * k), () => {
+      const y = y0 + gap * k;
+      box(14, y, 312, 42, k === list.length - 1 ? 'stp on' : 'stp', 7);
+      tx(28, y + 18, (k + 1) + '  ' + q[0], 'tb', 'start');
+      tx(46, y + 35, q[1], 'mu', 'start');
+    }));
+  }
+  // A short length of cable from the set: a sine of `quarters` quarter waves drawn along it.
+  function waveOn(y, quarters) {
+    let d = '';
+    for (let k = 0; k <= 48; k++) { const u = k / 48, x = 52 + u * 218; d += (k ? 'L' : 'M') + r1(x) + ' ' + r1(y - 22 * Math.sin(u * quarters * Math.PI / 2)); }
+    pth(d, 'sh');
+  }
+  function setBox(y) { box(14, y - 12, 34, 24, 'set', 5); }
+
+  // When you use it: four points in a cable's life, the baseline set at commissioning.
+  const USES = [['Loadout', 'a test around loadout'], ['Installation', 'a test during installation'],
+    ['Commissioning', 'this record is the baseline'], ['In service', 'at set intervals: compare with the baseline']];
+  function drawUse() {
+    boxes(USES, 8, 50, 0.4);
+    part(arr(2.6), () => tx(14, 234, 'no pass or fail: keep the raw trace', 'tl', 'start'));
+    part(arr(3.0), () => { tx(14, 258, 'online monitoring: up to ' + ONLINE + ' kV', 'mu', 'start'); tx(14, 278, 'String B, 66 kV: tested dead', 'tb', 'start'); });
+    picSvg.setAttribute('aria-label', 'Four numbered points in a cable\'s life. ' + USES.map((q, k) => (k + 1) + ', ' + q[0] + ': ' + q[1] + '.').join(' ')
+      + ' No pass or fail: keep the raw trace. Online monitoring goes up to ' + ONLINE + ' kV. String B, at 66 kV, is tested dead.');
+  }
+  // Why a cable rings: a capacitor at low frequency, a dip where a quarter wave fits, a peak where a half fits.
+  function drawWhy() {
+    const A = (t) => arr(t);
+    part(A(0.4), () => tx(14, 18, '1  low frequency: just a capacitor', 'tl', 'start'));
+    part(A(0.7), () => { setBox(46); ln(48, 40, 270, 40, 'wire'); ln(48, 52, 270, 52, 'wire'); tx(276, 44, 'core', 'mu', 'start'); tx(276, 57, 'screen', 'mu', 'start'); });
+    part(A(1.0), () => tx(14, 80, 'the impedance starts high and falls', 'mu', 'start'));
+    part(A(1.5), () => tx(14, 112, '2  a quarter wavelength fits: a dip', 'tl', 'start'));
+    part(A(1.8), () => { setBox(150); ln(48, 150, 270, 150, 'wire'); waveOn(150, 1); });
+    part(A(2.1), () => { arrow(266, 168, 60, 168); tx(14, 192, 'there and back is half a wavelength', 'mu', 'start'); tx(14, 210, 'so it arrives upside down: it cancels, _Z_ dips', 'mu', 'start'); });
+    part(A(2.6), () => tx(14, 244, '3  half a wavelength fits: a peak', 'tl', 'start'));
+    part(A(2.9), () => { setBox(282); ln(48, 282, 270, 282, 'wire'); waveOn(282, 2); });
+    part(A(3.3), () => { arrow(266, 300, 60, 300); tx(14, 324, 'there and back is a whole wavelength', 'mu', 'start'); tx(14, 342, 'so it arrives in step: it adds, _Z_ peaks', 'mu', 'start'); });
+    picSvg.setAttribute('aria-label', 'Step 1, low frequency: the core and screen are just a capacitor, so the impedance starts high and falls. '
+      + 'Step 2, a quarter wavelength fits the cable: there and back is half a wavelength, so the wave arrives upside down and cancels, so the impedance dips. '
+      + 'Step 3, half a wavelength fits: there and back is a whole wavelength, so the wave arrives in step and adds, so the impedance peaks.');
+  }
+  // The rule, its symbols read out, then the triangle worked on String B.
+  const DF_LAB = { top: '_v_', l: '2_L_', r: 'Δ_f_' };
+  function drawRule() {
+    const A = (t) => arr(t);
+    part(A(0.4), () => tx(170, 28, 'Δ_f_ = _v_ ÷ 2_L_', 'big'));
+    part(A(0.8), () => { tx(170, 52, 'Δ_f_, "delta _f_": the gap between dips', 'mu'); tx(170, 72, '_v_: the speed, _L_: the length', 'mu'); });
+    part(A(1.3), () => triangle(66, 92, 108, 78, DF_LAB, 'r', true));
+    part(A(1.6), () => { tx(140, 110, '1  cover Δ_f_', 'tl', 'start'); tx(140, 132, '_v_ over 2_L_ is left', 't', 'start'); tx(140, 156, 'Δ_f_ = _v_ ÷ 2_L_', 'tb', 'start'); });
+    part(A(2.2), () => { tx(14, 200, '2  m/µs to m/s: × 10⁶', 'tl', 'start'); tx(14, 222, 'Δ_f_ = ' + W7A_P[0], 't', 'start'); });
+    part(A(2.8), () => { tx(14, 256, '3  divide, then up a rung to kHz', 'tl', 'start'); tx(14, 282, '= ' + W7A_P.slice(1).join(' = '), 'big nv', 'start'); });
+    picSvg.setAttribute('aria-label', 'The rule: Δf = v ÷ 2L. Δf, delta f, is the gap between dips; v is the speed and L the length. '
+      + 'The triangle has v on top, 2L and Δf side by side. Step 1, cover Δf: v over 2L is left, so Δf = v ÷ 2L. '
+      + 'Step 2, m/µs to m/s is × 10⁶: Δf = ' + W7A_P[0] + '. Step 3, divide, then up a rung to kHz: ' + W7A_P.slice(1).join(' = ') + '.');
+  }
+  // A wet length: more capacitance, a dip in the impedance, part of each wave back.
+  function drawWet() {
+    const A = (t) => arr(t), W0 = 170, W1 = 202;
+    part(A(0.4), () => { tx(14, 18, '1  water raises the permittivity', 'tl', 'start'); tx(14, 38, 'how much charge the core and screen store', 'mu', 'start'); });
+    part(A(0.7), () => { setBox(70); ln(48, 64, 318, 64, 'wire'); ln(48, 76, 318, 76, 'wire'); box(W0, 58, W1 - W0, 24, 'wet', 3); tx((W0 + W1) / 2, 100, 'wet length: more _C_', 'mu'); });
+    part(A(1.2), () => { tx(14, 132, '2  more _C_, so _Z_ dips there', 'tl', 'start'); tx(14, 152, 'just as _X_c falls when _C_ rises', 'mu', 'start'); });
+    part(A(1.5), () => { pth('M48 172H' + W0 + 'V194H' + W1 + 'V172H318', 'zline'); tx(40, 177, '_Z_', 'mu', 'end'); });
+    part(A(2.1), () => tx(14, 228, '3  part of each wave comes back', 'tl', 'start'));
+    part(A(2.4), () => { arrow(58, 246, W0 - 6, 246); arrow(W0 - 6, 266, 88, 266); tx(W0 + 4, 271, 'an echo', 'mu', 'start'); });
+    picSvg.setAttribute('aria-label', 'Step 1, water raises the permittivity, how much charge the core and screen store: a cable with a short wet length, which has more capacitance. '
+      + 'Step 2, more C, so Z dips there, just as Xc falls when C rises: the impedance line steps down across the wet length and back up. '
+      + 'Step 3, part of each wave comes back: an arrow runs in to the wet length and a smaller one runs back, an echo.');
+  }
+  // The ripple rule: x read out, the echo late by its round trip, in and out of step.
+  function drawRip() {
+    const A = (t) => arr(t), y0 = 240, per = 74, S0 = 214;
+    part(A(0.4), () => tx(170, 28, 'ripple every _v_ ÷ 2_x_', 'big'));
+    part(A(0.8), () => { tx(170, 52, '_x_: the distance from the set to the spot', 'mu'); tx(170, 72, '2_x_: there and back', 'mu'); });
+    part(A(1.3), () => {
+      setBox(108); ln(48, 104, 318, 104, 'wire'); ln(48, 112, 318, 112, 'wire'); box(S0, 96, 12, 24, 'wet', 3);
+      arrow(58, 132, S0 - 6, 132); arrow(S0 - 6, 150, 70, 150); tx(170, 172, 'the echo is late by its round trip', 'mu');
+    });
+    part(A(2.0), () => {
+      let d = '';
+      for (let k = 0; k <= 96; k++) { const x = 30 + k * 280 / 96; d += (k ? 'L' : 'M') + r1(x) + ' ' + r1(y0 - 12 * Math.cos(2 * Math.PI * (x - 30) / per)); }
+      pth(d, 'sh');
+      pth('M' + (30 + 2 * per) + ' 222V216H' + (30 + 3 * per) + 'V222', 'brk');
+      tx(30 + 2.5 * per, 208, 'one ripple', 'mu');
+    });
+    part(A(2.6), () => { tx(30 + per, 220, 'in step: it adds', 't'); tx(30 + 1.5 * per, 274, 'out of step: it takes away', 't'); });
+    picSvg.setAttribute('aria-label', 'The rule: a ripple every v ÷ 2x. x is the distance from the set to the spot, and 2x is there and back. '
+      + 'A cable with a spot on it: an arrow runs out to the spot and a smaller one runs back, the echo, late by its round trip. '
+      + 'Below, a small wave with one ripple bracketed: at a crest the echo is in step and adds; at a trough it is out of step and takes away.');
+  }
+  // The ripple rule worked on a spot 2300 m away, in the triangle: v on top, 2x and the ripple side by side.
+  const RIP_LAB = { top: '_v_', l: '2_x_', r: 'ripple' };
+  function drawRipW() {
+    const A = (t) => arr(t);
+    part(A(0.4), () => tx(170, 28, 'a spot ' + X_MAX + ' m away', 'big'));
+    part(A(0.8), () => tx(170, 52, '_v_ on top, 2_x_ and the ripple side by side', 'mu'));
+    part(A(1.3), () => triangle(66, 70, 108, 78, RIP_LAB, 'r', true));
+    part(A(1.6), () => { tx(140, 88, '1  cover the ripple', 'tl', 'start'); tx(140, 110, '_v_ over 2_x_ is left', 't', 'start'); tx(140, 134, 'ripple = _v_ ÷ 2_x_', 'tb', 'start'); });
+    part(A(2.2), () => { tx(14, 180, '2  put in the numbers', 'tl', 'start'); tx(14, 202, '2_x_ = 2 × ' + X_MAX + ' = ' + X2 + ' m', 't', 'start'); tx(14, 224, 'ripple = ' + V_B_S + ' × 10⁶ ÷ ' + X2, 't', 'start'); });
+    part(A(2.8), () => { tx(14, 258, '3  divide, then up a rung to kHz', 'tl', 'start'); tx(14, 284, '= ' + RIP2_HZ + ' Hz = ' + fR23.text, 'big nv', 'start'); });
+    picSvg.setAttribute('aria-label', 'A spot ' + X_MAX + ' m away. The triangle has v on top, 2x and the ripple side by side. '
+      + 'Step 1, cover the ripple: v over 2x is left, so ripple = v ÷ 2x. Step 2, put in the numbers: 2x = 2 × ' + X_MAX + ' = ' + X2 + ' m, so ripple = ' + V_B_S + ' × 10⁶ ÷ ' + X2 + '. '
+      + 'Step 3, divide, then up a rung to kHz: ' + RIP2_HZ + ' Hz = ' + fR23.text + '.');
+  }
+  // DNORM: the sign gives the type, the colour the severity.
+  function drawDn() {
+    const A = (t) => arr(t), yb = 122, h = Math.abs(DN) * DBU;
+    part(A(0.4), () => tx(14, 18, 'DNORM: how big the change is, in dB', 'tb', 'start'));
+    part(A(0.8), () => tx(14, 44, '1  the sign gives the type', 'tl', 'start'));
+    part(A(1.0), () => ln(40, yb, 320, yb, 'base'));
+    part(A(1.3), () => { box(250, yb - h, 10, h, '', 2, 'fill:' + BAND_FILL[band(-DN)]); tx(240, yb - 22, 'positive, above:', 'mu', 'end'); tx(240, yb - 6, 'a bend or shield break', 'mu', 'end'); });
+    part(A(1.6), () => { box(60, yb, 10, h, '', 2, 'fill:' + BAND_FILL[band(DN)]); tx(80, yb + 18, 'negative, below: water,', 'mu', 'start'); tx(80, yb + 34, 'heat or mechanical damage', 'mu', 'start'); });
+    part(A(2.1), () => tx(14, 198, '2  the colour gives the severity', 'tl', 'start'));
+    [['g', 'under ' + G_LO + ' dB: mild'], ['a', G_LO + ' to ' + R_HI + ' dB: intermediate'], ['r', 'above ' + R_HI + ' dB: significant']].forEach(([b, t], k) =>
+      part(A(2.4 + 0.3 * k), () => { box(14, 210 + k * 20, 16, 12, '', 2, 'fill:' + BAND_FILL[b]); tx(38, 221 + k * 20, t, 't', 'start'); }));
+    picSvg.setAttribute('aria-label', 'DNORM is a number in dB for how big the change is. Step 1, the sign gives the type: a bar above the line is positive, a bend or shield break; a bar below is negative, water, heat or mechanical damage. '
+      + 'Step 2, the colour gives the severity: green under ' + G_LO + ' dB is mild, amber ' + G_LO + ' to ' + R_HI + ' dB intermediate, red above ' + R_HI + ' dB significant.');
+  }
+  // The worked example: set it up, then from the ripple to a place.
+  const SETUP = [['Make it dead', 'earthed and discharged at both ends'], ['Connect the leads', 'core to screen, with the earths still on'],
+    ['Lift the earth', 'L2 at your end, under control'], ['Open the far end', "B01 lifts L2's earth there"]];
+  function drawWSetup() {
+    part(arr(0.4), () => tx(14, 18, 'LIRA at the OSS, on L2', 'mu', 'start'));
+    boxes(SETUP, 30, 50, 0.8);
+    part(arr(2.9), () => { tx(14, 236, '18 LIRA tests a cable, typically', 'mu', 'start'); tx(14, 254, 'core to screen and core to core', 'mu', 'start'); });
+    picSvg.setAttribute('aria-label', 'LIRA at the OSS, on L2. Four numbered steps. ' + SETUP.map((q, k) => (k + 1) + ', ' + q[0] + ': ' + q[1] + '.').join(' ')
+      + ' Under them: 18 LIRA tests a cable, typically core to screen and core to core.');
+  }
+  const SPEED_LAB = { top: '2_x_', l: '_v_', r: '_t_' };
+  function drawWPlace() {
+    const A = (t) => arr(t), tS = fWt.value.toFixed(2);
+    part(A(0.4), () => tx(14, 18, 'a ripple every ' + fRipO.text + ', from the OSS', 'mu', 'start'));
+    part(A(0.8), () => { tx(14, 48, '1  turn the ripple into a round trip', 'tl', 'start'); tx(14, 70, '_t_ = 1 ÷ ' + RIP_HZ + ' Hz = ' + fWt.text, 't', 'start'); });
+    part(A(1.4), () => triangle(274, 92, 84, 62, SPEED_LAB, 'top', false));
+    part(A(1.6), () => { tx(14, 104, '2  cover 2_x_: multiply', 'tl', 'start'); tx(14, 126, '2_x_ = _v_ × _t_', 't', 'start'); tx(14, 148, '= ' + V_B_S + ' × ' + tS + ' = ' + W2X_S + ' m', 't', 'start'); });
+    part(A(2.2), () => { tx(14, 184, '3  halve it', 'tl', 'start'); tx(14, 210, '_x_ = ' + W2X_S + ' ÷ 2 = ' + fWx.text, 'big nv', 'start'); });
+    part(A(2.8), () => { tx(14, 244, '4  check it against TDR', 'tl', 'start'); tx(14, 266, fWd.work, 't', 'start'); });
+    part(A(3.3), () => tx(14, 296, 'then put the earths back on at both ends', 'mu', 'start'));
+    picSvg.setAttribute('aria-label', 'A ripple every ' + fRipO.text + ', from the OSS. Step 1, turn the ripple into a round trip: t = 1 ÷ ' + RIP_HZ + ' Hz = ' + fWt.text + '. '
+      + 'Step 2, cover 2x in the speed triangle and multiply: 2x = v × t = ' + V_B_S + ' × ' + tS + ' = ' + W2X_S + ' m. '
+      + 'Step 3, halve it: x = ' + W2X_S + ' ÷ 2 = ' + fWx.text + '. Step 4, check it against TDR: ' + fWd.work + '. Then put the earths back on at both ends.');
+  }
+  const PIC = { use: drawUse, ring: drawWhy, rule: drawRule, wet: drawWet, rip: drawRip, ripw: drawRipW, dn: drawDn, wsetup: drawWSetup, wplace: drawWPlace };
+  // Changed numbers, once solved: the same two steps as its working, in the triangle with 2L covered.
+  (function solvedChanged() {
+    const c = el('csvg'), keep = into;
+    into = c.appendChild(K.svg('g'));
+    try {
+      triangle(66, 12, 108, 78, DF_LAB, 'l', true);
+      tx(140, 32, '1  cover 2_L_', 'tl', 'start'); tx(140, 54, '_v_ over Δ_f_ is left', 't', 'start'); tx(140, 78, '2_L_ = _v_ ÷ Δ_f_', 'tb', 'start');
+      tx(14, 118, '2  divide in hertz', 'tl', 'start'); tx(14, 140, '2_L_ = ' + CH_V + ' × 10⁶ ÷ ' + grp(CH_DF_HZ) + ' = ' + CH_2L + ' m', 't', 'start');
+      tx(14, 172, '3  halve it', 'tl', 'start'); tx(14, 198, '_L_ = ' + CH_2L + ' ÷ 2 = ' + fChg.text, 'big nv', 'start');
+    } finally { into = keep; }
+    c.setAttribute('aria-label', 'The triangle with v on top, 2L and Δf side by side. Step 1, cover 2L: v over Δf is left, so 2L = v ÷ Δf. '
+      + 'Step 2, divide in hertz: 2L = ' + CH_V + ' × 10⁶ ÷ ' + grp(CH_DF_HZ) + ' = ' + CH_2L + ' m. Step 3, halve it: L = ' + CH_2L + ' ÷ 2 = ' + fChg.text + '.');
+  })();
+  function paintPic() {
+    const d = STEPS[at()];
+    art.textContent = '';
+    if (!d.pic) return;
+    picSvg.setAttribute('viewBox', '0 0 340 ' + d.vb);
+    PIC[d.pic]();
+  }
+  const picAnim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (!STEPS[at()].pic) { T = Infinity; return false; }
+    T += Math.min(dt, 0.1);
+    paintPic();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !picAnim.playing() && T !== Infinity) { T = Infinity; paintPic(); } });
+  function playPic(dur) {
+    if (REDUCE || testing()) { T = Infinity; picAnim.pause(); paintPic(); return; }
+    motionEnd = dur; T = 0; paintPic(); picAnim.play();
+  }
+  K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => { const d = STEPS[at()]; if (d.pic) playPic(d.dur); } });
+
+  // ---------- fixed words on their screens ----------
+  el('warnFor').appendChild(K.el('p', { class: 'wh' }, 'If it is skipped'));
+  el('warnFor').appendChild(K.el('p', null, nb(WARN_FOR)));
+  el('capM').textContent = nb("String B's " + fLen.text + ' and its joint at ' + fJoint.text + ' are practice values.');
+  el('titS').textContent = 'The cable and its impedance spectrum';
+  el('capS').textContent = nb('A sketch: the dips sit where the rule puts them. ' + V_B_S + ' m/µs and ' + fZ0.text + ' are practice values.');
+  el('titP').textContent = 'A change, its ripple and its spot';
+  el('capP').textContent = nb('The ripple is drawn many times bigger than real. The DNORM values are practice values.');
+
+  function enter() { const b = el('stepbox'); b.classList.remove('enter'); void b.offsetWidth; b.classList.add('enter'); }
+  const faded = {};
+  function fade(node, key) {
+    if (node.hidden) { faded[node.id] = ''; return; }
+    if (faded[node.id] === key) return;
+    faded[node.id] = key;
+    node.classList.remove('fade'); void node.offsetWidth; node.classList.add('fade');
+  }
+  function paintFb(f) {
+    const fb = el('fb');
+    fb.textContent = '';
+    fb.hidden = !f;
+    if (!f) return;
+    fb.className = 'fb ' + (f.ok ? 'ok' : 'bad');
+    fb.appendChild(K.el('p', { class: 'v' }, f.v));
+    if (f.p0) fb.appendChild(write(K.el('p'), f.p0));
+    (f.w || []).forEach((t) => fb.appendChild(write(K.el('p', { class: 'w' }), t)));
+    if (f.p) fb.appendChild(write(K.el('p'), f.p));
+  }
+
+  // ---------- nav ----------
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => { if (at() > 0) stepper.set(at() - 1); } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => { const i = at(); if (canGo(i) && i < iK) stepper.set(i + 1); } });
+  function canGo(i) {
+    const d = STEPS[i], st = S[i];
+    if (d.show) return true;
+    if (i === iR) return st.res === 'wrong';
+    if (i === iChk) return st.res === 'right';
+    if (ANS[i]) return st.res === 'right' || st.shown;
+    if (i === iB1) return !!(wB1 && wB1.answered && wB1.answered());
+    return false;
+  }
+
+  const ON = { scen: [i7A], carry7a: [i7A], carry7b: [i7B], pre: [i7A, i7B],
+    wrapM: [iFor], warnFor: [iFor], capM: [iFor],
+    wrapS: [iRing], ctlS: [iRing], outsS: [iRing], sayS: [iRing], capS: [iRing],
+    wrapP: [iSpot], ctlP: [iSpot], outsP: [iSpot], sayP: [iSpot], capP: [iSpot],
+    picwrap: PICS, replay: PICS, picks: [iR, iChk],
+    'ans-7a': [i7A], 'ans-7b': [i7B], 'ans-ch': [iCh], job: [iJob], wr1: [iB1], keep: [iK], fin: [iK] };
+  const ASK = {
+    [iRing]: 'Drag the length down to ' + L_MIN.toFixed(2) + ' km, then up to ' + L_MAX.toFixed(2) + ' km. Then switch the far end to Matched.',
+    [iSpot]: 'Drag the change towards the OSS, then out towards B01. Then switch its type.',
+  };
+  const CARRY = { [i7A]: car7a, [i7B]: car7b };
+
+  K.update((p, o) => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (i === iK) bindKeep();
+    const arrived = i !== lastStep;
+    if (arrived) {
+      if (lastStep !== -1) enter();
+      lastStep = i;
+      if (i === i7A) scen.el.open = true;
+      if (CARRY[i] && typeof CARRY[i].refresh === 'function') { try { CARRY[i].refresh(); } catch (e) { /* the panel keeps its last state */ } }
+    }
+    Object.keys(ON).forEach((id) => { el(id).hidden = ON[id].indexOf(i) < 0; });
+    el('cap').hidden = WORKING.indexOf(i) < 0;
+
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length + ' · ' + d.label;
+    paras(el('pre'), d.pre || '');
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    if (d.show) paras(task, d.text, d.terms);
+    else write(task, d.part || (d.kind ? '' : d.task));
+    task.hidden = !task.textContent;
+    const sub = el('sub');
+    sub.className = 'sub' + (ASK[i] ? ' ask' : '');
+    sub.textContent = nb(ASK[i] ? ASK[i]
+      : i === iChk ? "String B's figures are practice values."
+      : i === i7A ? 'Give it in kHz, to 1 place.'
+      : i === i7B ? 'Give it in m, to the nearest metre.'
+      : i === iCh ? 'Same method, new numbers. These are practice values. Give it in m, to the nearest metre.'
+      : i === iB1 ? markLine('b1')
+      : i === iJob ? "String B's results are practice values."
+      : i === iK ? 'One card to come back to on a real job.' : '');
+    sub.hidden = !sub.textContent;
+
+    drawRing(p);
+    sayRing(p, o);
+    drawSpot(p, o);
+    saySpot(p, o);
+    if (arrived) { if (d.pic) playPic(d.dur); else { T = Infinity; picAnim.pause(); paintPic(); } }
+    else if (!picAnim.playing()) paintPic();
+    const wk = i === iFor ? 'W' : '';
+    if (wk && wk !== waveKey) { waveT = 0; drawWave(); if (!anim.playing()) anim.play(); }
+    waveKey = wk;
+
+    const opts = d.opts || [];
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(nb(opts[k]));
+      const done = st.res === 'right' || (i === iR && st.res === 'wrong');
+      b.el.classList.toggle('is-right', done && opts[k] === d.want);
+      b.el.classList.toggle('is-wrong', st.res === 'wrong' && opts[k] === st.pick);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+
+    const typed = !!ANS[i], typedDone = typed && (st.res === 'right' || st.shown);
+    checkBtn.el.hidden = !typed || typedDone;
+    el('acts').hidden = checkBtn.el.hidden;
+    paintFb(st.fb);
+    const after = el('after');
+    paras(after, typedDone ? SPEC[i].after : '');
+    after.hidden = !after.textContent;
+    el('wrapF').hidden = !(i === i7B && typedDone);
+    el('wrapC').hidden = !(i === iCh && typedDone);
+    el('go').hidden = !(i === iR && st.res === 'right');
+    [['fb', JSON.stringify(st.fb)], ['after', i + after.textContent], ['wrapF', String(i)], ['wrapC', String(i)], ['go', String(i)]].forEach(([id, key]) => fade(el(id), key));
+
+    el('donefb').textContent = finished && i === iK ? 'Lesson finished. Back is there whenever you want another look.' : '';
+    el('donefb').hidden = !el('donefb').textContent;
+
+    backBtn.el.hidden = i === 0;
+    nextBtn.el.hidden = i === iK || !canGo(i) || (i === iR && st.res === 'right');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const near = (a, b, t) => K.near(a, b, t == null ? 1e-6 : t);
+  const AL = (L, far) => K.at({ L: L, far: far || 'open' }), AX = (x, kind) => K.at({ x: x, kind: kind || 'water' });
+  K.check('Spacing and first dip at 1.20, 2.40 and 4.80 km: 70.0 and 35.0, 35.0 and 17.5, 17.5 and 8.8 kHz', () =>
+    near(r1(AL(1.2).sp), F('l7.pic.df12').value) && near(r1(AL(1.2).dip), F('l7.pic.dip12').value)
+    && near(r1(AL(2.4).sp), f7a.value) && near(r1(AL(2.4).dip), F('7a.slip3').value)
+    && near(r1(AL(4.8).sp), F('l7.pic.df48').value) && near(r1(AL(4.8).dip), F('l7.pic.dip48').value) && kHz1(AL(4.8).dip) === '8.8 kHz');
+  K.check('v = 2L(f(k+1) − f(k)): 2 × 2400 m × 35 000 Hz gives back 168.0 m/µs', () => near(2 * LEN_M * AL(2.4).sp * 1000 / 1e6, V_B, 1e-9),
+    { source: 'https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/20090228222' });
+  K.check('A far end matched exactly to the cable sends nothing back, so the spectrum has no resonances', () =>
+    AL(2.4, 'matched').sp === '—' && AL(2.4, 'matched').dip === '—' && [1e3, 17.5e3, 35e3, 5e5].every((f) => zMatched(f) === Z0),
+    { source: 'https://lwrs.inl.gov/content/uploads/11/2024/03/Physics-Based_Modeling_of_Cable_Insulation_Conditions_for_Frequency_Domain_Reflectometry_FDR.pdf' });
+  K.check('The dips sit where a quarter wavelength fits, the peaks where a half fits, and at low frequency the impedance falls like a capacitor', () =>
+    [1200, 2400, 4800].every((Lm) => {
+      const fd = VS / (4 * Lm), fp = VS / (2 * Lm), d = 500, xc = 1 / (2 * Math.PI * 1000 * (Lm / (VS * Z0)));
+      return zOpen(fd, Lm) < zOpen(fd - d, Lm) && zOpen(fd, Lm) < zOpen(fd + d, Lm) && zOpen(fp, Lm) > zOpen(fp - d, Lm) && zOpen(fp, Lm) > zOpen(fp + d, Lm)
+        && zOpen(fd, Lm) < Z0 && zOpen(fp, Lm) > Z0 && near(zOpen(1000, Lm) / xc, 1, 0.03) && zOpen(1000, Lm) > zOpen(2000, Lm);
+    }));
+  K.check('Round trip and ripple at 100, 961, 1441 and 2300 m: 1.19, 11.44, 17.15 and 27.38 µs; 840.0, 87.4, 58.3 and 36.5 kHz', () =>
+    near(r2(AX(100).rt), F('l7.pic.t100').value) && near(r2(AX(961).rt), F('l7.pic.t961').value) && near(r2(AX(1441).rt), F('l7.pic.t1441').value)
+    && near(r2(AX(2300).rt), F('l7.pic.t2300').value) && near(r1(AX(100).rip), F('l7.pic.r100').value) && near(r1(AX(961).rip), fRipO.value)
+    && near(r1(AX(1441).rip), F('l7.rippleB01').value) && near(r1(AX(2300).rip), F('l7.pic.r2300').value));
+  K.check('A nearer change gives a wider ripple; the spot flips side with its type and sits in the significant band', () => {
+    for (let x = X_MIN; x < X_MAX; x += 50) if (!(AX(x).rip > AX(x + 50).rip && AX(x).rt < AX(x + 50).rt)) return false;
+    return AX(961, 'water').dn === DN && DN < 0 && AX(961, 'break').dn === -DN && band(DN) === 'r' && band(-DN) === 'r' && band(G_LO - 1) === 'g' && band(R_HI) === 'a';
+  });
+  K.check("Worked example: 1 ÷ 87 400 Hz = 11.44 µs; 11.44 × 168.0 ÷ 2 = 961.0 m, 0.9 m from TDR's 960.1 m", () =>
+    near(r2(1e6 / RIP_N), fWt.value) && near(r1(fWt.value * V_B / 2), fWx.value) && near(r1(fWx.value - f6b.value), fWd.value) && near(RIP_N / 1000, fRipO.value));
+  K.check('7(a) 35.0 kHz and back to 2400 m; 7(b) 2400 − 1441 = 959 m, 2 m from 961 m; changed numbers 3360 m', () =>
+    near(r1(VS / (2 * LEN_M) / 1000), f7a.value) && near(VS / (2 * f7a.value * 1000), fLenChk.value) && near(LEN_M - SPOT_B01, f7b.value)
+    && near(SPOT_OSS - f7b.value, fSpread.value) && near(CH_V * 1e6 / (2 * CH_DF_HZ), fChg.value));
+  K.check('Each slip is its own working: 70.0, 17.5 and 33.3 kHz; 1441 and 3841 m; 6720 and 1680 m', () =>
+    near(r1(VS / LEN_M / 1000), F('7a.slip').value) && near(r1(VS / (4 * LEN_M) / 1000), F('7a.slip3').value) && near(r1(V_DEF * 1e6 / (2 * LEN_M) / 1000), F('7a.slip2').value)
+    && near(SPOT_B01, F('7b.slip').value) && near(LEN_M + SPOT_B01, F('7b.slip2').value)
+    && near(CH_V * 1e6 / CH_DF_HZ, F('l7.changed.slip').value) && near(CH_V * 1e6 / (4 * CH_DF_HZ), F('l7.changed.slip2').value));
+  K.check('Within 0.5% of the length is 12 m on String B', () => near(ACC_PCT / 100 * LEN_M, fAcc.value));
+  K.check('Each picture\'s parts arrive after 0.35 s and are all in place by its step\'s dur (3 to 4.5 s)', () => STEPS.every((d) => {
+    if (!d.pic) return true;
+    const keepT = T, keepInto = into;
+    latest = 0; earliest = Infinity; T = Infinity; into = K.svg('g');
+    try { PIC[d.pic](); } finally { into = keepInto; T = keepT; }
+    return earliest >= 0.35 && latest <= d.dur && d.dur >= 3 && d.dur <= 4.5;
+  }));
+  K.check('Triangles: Δf = 168.0 × 10⁶ ÷ (2 × 2400) = 35 000 Hz; 2x = 4600 m gives 36 522 Hz; 2x = 168.0 × 11.44 = 1921.9 m, halved 961.0 m; 2L = 168 × 10⁶ ÷ 25 000 = 6720 m, halved 3360 m', () =>
+    Math.round(VS / (2 * LEN_M)) === 35000 && near(f7a.value, 35.0) && RIP2_HZ === '36 522' && near(r1(VS / X2 / 1000), fR23.value)
+    && near(W2X, 1921.9) && near(r1(W2X / 2), fWx.value) && near(CH_V * 1e6 / CH_DF_HZ, 2 * fChg.value) && CH_2L === '6720' && near(r1(RIP_N / 1000), fRipO.value));
+  K.check("Every slip lies outside its answer's accepted figures", () => Object.keys(SPEC).every((k) => {
+    const sp = SPEC[k], tol = 0.5;
+    return sp.slips.every((s) => Math.abs(s.value - sp.fig.value) > tol && sp.accept.every((x) => Math.abs(s.value - x) > tol));
+  }));
+
+  K.ready();
+</script>

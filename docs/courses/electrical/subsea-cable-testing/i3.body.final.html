@@ -46,6 +46,16 @@
   .scene .tOn { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
   .scene .tE { fill: var(--k-fill3); stroke: var(--k-accent); stroke-width: 1.5; }
   .scene .tD { stroke: var(--k-accent); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  .scene .tv { font: italic 700 17px var(--k-font); fill: var(--k-ink); }
+  .scene .big { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .bn { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .bA { fill: var(--k-fill1); stroke: var(--k-line); stroke-width: 1; }
+  .scene .bB { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1; }
+  .scene .sb { fill: var(--k-fill1); stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .sbX { fill: var(--k-fill3); stroke: var(--k-accent); stroke-width: 1.5; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: 8px; }
   .card { border: 1px solid var(--k-line); border-radius: 10px; background: var(--k-panel); padding: 8px; }
   .card svg { display: block; width: 100%; max-width: 6rem; margin: 4px auto; }
@@ -56,6 +66,8 @@
   .card .icA { stroke: var(--k-accent2); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .wl { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); line-height: 1.5; }
   .wl .line + .line, .wl .line + .sub, .wl .sub + .sub { margin-top: 10px; }
+  .wl .wlab { font-weight: 700; font-size: .92rem; color: var(--k-accent); }
+  .wl > .w + .line, .wl > .k-label + .w, .wl > .w + .w, .wl > .k-label + .line, .wl > .w + .k-label { margin-top: 10px; }
   .w { font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.5; }
   .picks { display: flex; flex-direction: column; gap: 10px; }
   .picks .k-btn { width: 100%; min-height: 56px; height: auto; font-size: 1.02rem; line-height: 1.35; white-space: normal; text-align: left; justify-content: flex-start; padding: 10px 14px; }
@@ -94,31 +106,38 @@
 
     <div id="wrapX"><svg class="scene" id="xsec" viewBox="0 0 340 196" width="100%" role="img" aria-label=""></svg></div>
     <div class="warn-note" id="warnFor"></div>
+    <div id="wrapP"><svg class="scene" id="parts" viewBox="0 0 340 208" width="100%" role="img" aria-label=""></svg></div>
+    <div id="wrapTri"><svg class="scene" id="vir" viewBox="0 0 340 96" width="100%" role="img" aria-label=""></svg></div>
+    <div id="climb"></div>
+    <div id="ratio"></div>
 
     <p class="sub" id="noteC"></p>
     <div id="wrapC"><svg class="scene" id="curves" viewBox="0 0 340 336" width="100%" role="img" aria-label=""></svg></div>
     <div class="ctl" id="ctlC"></div>
     <div class="k-readouts" id="outsC"></div>
-    <div class="k-readouts" id="outsC2"></div>
-    <p class="sub" id="bandC"></p>
     <p class="sub" id="refC"></p>
     <p class="say" id="sayC"></p>
     <p class="caption" id="capC">A sketch, from one simple rule and practice values.</p>
+    <div id="wrapB"><svg class="scene" id="bands" viewBox="0 0 340 214" width="100%" role="img" aria-label=""></svg></div>
 
     <p class="sub" id="noteT"></p>
     <div id="wrapT"><svg class="scene" id="therm" viewBox="0 0 340 192" width="100%" role="img" aria-label=""></svg></div>
     <div class="ctl" id="ctlT"></div>
     <div class="k-readouts" id="outsT"></div>
     <p class="say" id="sayT"></p>
+    <div id="cancel"></div>
 
     <div id="disc">
       <p class="k-label">The discharge order</p>
       <div class="cards" id="cards"></div>
+    </div>
+    <div id="earth">
       <svg class="scene" id="tline" viewBox="0 0 340 60" width="100%" role="img" aria-label=""></svg>
+      <div id="earthW"></div>
     </div>
 
     <div id="worked"></div>
-    <div class="row" id="workedgo"></div>
+    <div id="wrapS"><svg class="scene" id="sis" viewBox="0 0 340 160" width="100%" role="img" aria-label=""></svg></div>
     <div class="picks" id="picks"></div>
     <div id="ans-3a"></div>
     <div id="ans-3b"></div>
@@ -208,58 +227,71 @@
   // ---------- the lesson's words ----------
   const O1 = fS1.text + ', ' + piBand(fS1.value), O2 = fRec.text + ', ' + piBand(fRec.value), O3 = fS2.value.toFixed(1) + ', ' + piBand(fS2.value);
   const R_TASK = 'One core reads ' + f1(RC.r1) + ' GΩ at 1 minute and ' + f1(RC.r10) + ' GΩ at 10 minutes. What is its PI, and how does it rate?';
-  const R_WORK = 'PI = R10 ÷ R1 = ' + fRec.work.split(',')[0] + '. That sits in the ' + piRange(fRec.value) + ' band, ' + piBand(fRec.value) + '.';
+  const RP = fRec.work.split(',')[0], RPP = RP.split(' = ');
+  const R_LINES = ['PI = R10 ÷ R1', '= ' + RPP[0], '= ' + RPP[1] + ', which sits in ' + piRange(fRec.value) + ': ' + piBand(fRec.value)];
   const R_SLIPS = fS1.text + ' is the ratio upside down, and ' + fS2.value.toFixed(1) + ' is how far the reading rose.';
+  const R_WHY = 'First, put the 10-minute reading on top: PI = R10 ÷ R1. Next, put in the readings: PI = ' + RPP[0] + '. Last, divide and read the band: '
+    + RPP[1] + ' sits in ' + piRange(fRec.value) + ', ' + piBand(fRec.value) + '. ' + R_SLIPS;
   const R_W1 = 'That is the ratio upside down, ' + fS1.work.split(' = ')[0] + ". Put the 10-minute reading on top. A healthy core's PI comes out above 1.";
   const R_W3 = 'That is the rise, ' + fS2.work.split(' = ')[0] + ' GΩ. PI is a ratio. Divide the 10-minute reading by the 1-minute reading.';
-  const FOR_TEXT = 'The IR test puts a steady d.c. voltage between a core and its screen. It is the same test you do on an installation, read over 10 minutes instead of once. '
-    + 'The tester measures the tiny current that gets through the XLPE and shows it as a resistance. '
-    + 'It answers one question: is the insulation dry and clean, at low stress? It runs after core resistance and before the sheath test. '
-    + 'On String B it runs at ' + fV.text + ". That is the client's choice, and a practice value here.";
+  const FOR_TEXT = 'What does the IR test tell you? Whether the insulation is dry and clean, at low stress. It is the insulation resistance test you already do on an installation, read over 10 minutes instead of once.\n\n'
+    + 'The tester puts a steady d.c. voltage between the core and its screen. It measures the tiny current through the XLPE and shows it as a resistance. '
+    + 'It runs after core resistance and before the sheath test. On String B it runs at ' + fV.text + ', a practice value.';
   const WARN_FOR = 'Damp or dirty insulation goes on to the high-voltage tests unseen. So does a core that passes on one reading but leaks steadily.';
-  const WHY_TEXT = 'The current the tester sees has three parts. A charging current fills the cable\'s capacitance and dies away in seconds. '
-    + 'An absorption current flows while the insulation slowly polarises. Charge inside the plastic shifts into line with the field, and that slow shift is a current. It dies away over minutes. '
-    + 'A leakage current runs through the insulation and stays.\n\n'
-    + 'The tester shows voltage ÷ current. So as the first two die away, the reading climbs. Water or dirt adds leakage, and leakage does not die away. It swamps the absorption, so the reading hardly climbs.';
+  const CUR_TEXT = 'What current does the tester actually see? Three currents, added together.\n\n'
+    + "A charging current fills the cable's capacitance, just as a capacitor charges. It dies away in seconds. "
+    + 'An absorption current flows while the insulation slowly polarises. Charge inside the plastic shifts into line with the field. It dies away over minutes. '
+    + 'A leakage current runs through the insulation. It stays.';
+  // The dry core's reading, worked by the VIR triangle from the sketch's own currents at 1 and 10 minutes.
+  const LK1 = r1(DRY.leak), AB1 = r1(absOf(60)), I1 = r1(LK1 + AB1), R1W = f1(VOLTS / I1), R10W = f1(VOLTS / LK1);
+  const CLIMB_TEXT = 'Why does the reading climb? The tester finds R with the VIR triangle. Cover R, and V sits over I, so R = V ÷ I. V stays put, so as I falls, R climbs. '
+    + 'Volts over nanoamps gives gigohms: nano is three rungs down the prefix ladder, giga three up.\n\n'
+    + "First, add the dry core's leakage and absorption at 1 minute: " + f1(LK1) + ' + ' + f1(AB1) + ' = ' + f1(I1) + ' nA. Next, divide: ' + VOLTS + ' ÷ ' + f1(I1) + ' = ' + R1W + ' GΩ. '
+    + 'Last, at 10 minutes only the leakage is left: ' + VOLTS + ' ÷ ' + f1(LK1) + ' = ' + R10W + ' GΩ.';
+  const WHY_TEXT = 'What does water or dirt do to the climb? It adds leakage, and leakage never fades. In the wet core, a steady ' + Math.round(WET.leak) + ' nA swamps the fading absorption. '
+    + 'So the reading hardly climbs.\n\n'
+    + "The rule: a flat curve means steady leakage. A wet core can still clear the client's " + CRIT + ' GΩ at 1 minute. Only the climb gives it away.';
   const NOTE_C = 'One core at ' + KV + ' kV for 10 minutes. On both graphs, each mark up the side is ten times the last.';
-  const WHY_READ = 'The dry core climbs from ' + fmtR(DRY.a) + ' GΩ at 30 s to ' + fmtR(DRY.c) + ' GΩ at 10 minutes, a PI of ' + f2(DRY.pi) + '. '
-    + 'In the wet core, a steady ' + Math.round(WET.leak) + ' nA of leakage swamps the absorption. It reads ' + fmtR(WET.a) + ', ' + fmtR(WET.b) + ' and ' + fmtR(WET.c) + ' GΩ, a PI of ' + f2(WET.pi) + '. '
-    + 'Both clear ' + CRIT + " GΩ at 1 minute. Against the client's " + CRIT + ' GΩ alone, only the climb tells them apart.';
-  const TEMP_TEXT = 'A single reading swings with temperature. As a rule of thumb, insulation resistance halves for every 10 °C rise and doubles for every 10 °C fall. '
-    + "So a reading on a warm day can look worse than last month's, with nothing wrong. "
-    + 'PI and DAR take two readings close together, on the same cable, at the same temperature. Warmth pulls both down together, so the ratio barely moves.';
-  const NOTE_T = 'The dry core from the last screen. Assume it was read at 20 °C, where it reads ' + f1(R20_1) + ' and ' + f1(R20_10) + ' GΩ. '
-    + 'The sketch assumes both readings fall alike. Each mark along the bottom is ten times the last.';
+  const WHY_READ = 'The finished picture shows the wet core. It reads ' + fmtR(WET.a) + ', ' + fmtR(WET.b) + ' and ' + fmtR(WET.c) + ' GΩ, where the dry core climbs from '
+    + fmtR(DRY.a) + ' to ' + fmtR(DRY.c) + ' GΩ.';
+  const RAT_TEXT = 'How do you put a number on the climb? Divide a late reading by an early one. The polarisation index is PI = R10 ÷ R1, the 10-minute reading over the 1-minute one. '
+    + 'The dielectric absorption ratio is DAR = R60s ÷ R30s, the 60-second reading over the 30-second one. A DAR takes 1 minute, so it is the quick check.\n\n'
+    + "First, the dry core's PI: " + fmtR(DRY.c) + ' ÷ ' + fmtR(DRY.b) + ' = ' + f2(DRY.pi) + '. Next, its DAR: ' + fmtR(DRY.b) + ' ÷ ' + fmtR(DRY.a) + ' = ' + f2(DRY.dar) + '. '
+    + "Last, the wet core's PI: " + fmtR(WET.c) + ' ÷ ' + fmtR(WET.b) + ' = ' + f2(WET.pi) + ', near 1.';
+  const BAND_TEXT = 'How good is a PI of ' + f2(DRY.pi) + '? Read it against the bands. PI: below 1 poor, 1 to 2 questionable, 2 to 4 okay, above 4 good. '
+    + 'DAR: below 1.25 inadequate, 1.25 to 1.6 satisfactory, above 1.6 excellent.\n\n'
+    + 'So the dry core is ' + piBand(DRY.pi) + ' on its PI and ' + darBand(DRY.dar) + ' on its DAR. The wet core is ' + piBand(WET.pi) + ' on its PI and ' + darBand(WET.dar) + ' on its DAR. Near 1 is the bad end of both. '
+    + 'Some makers call a PI of ' + MAKER_PI.toFixed(1) + ' or more good, and a DAR of ' + MAKER_DAR.toFixed(1) + " or more. The client's test spec decides.";
+  const TEMP_TEXT = 'Why might a sound core read lower this month? Often it is just warmer. The rule of thumb: insulation resistance halves for every 10 °C rise, and doubles for every 10 °C fall.\n\n'
+    + 'Take the dry core, read at 20 °C: ' + f1(R20_1) + ' GΩ at 1 minute. At 30 °C it halves: ' + f1(R20_1) + ' ÷ 2 = ' + f1(R20_1 * factorAt(30)) + ' GΩ. '
+    + 'At 40 °C it has halved twice: ' + f1(R20_1) + ' ÷ 4 = ' + f1(R20_1 * factorAt(40)) + ' GΩ. Nothing is wrong with it.';
+  const NOTE_T = 'The dry core again, assumed read at 20 °C. The sketch assumes both readings fall alike. Each mark along the bottom is ten times the last.';
   const TEMP_READ = 'At 20 °C the core reads ' + f1(R20_1) + ' GΩ at 1 minute. At 40 °C the same sound core reads ' + f1(R20_1 * factorAt(40)) + ' GΩ, a quarter as much. '
     + 'Both bars slide down together, and the gap between their ends stays the same. Its PI stays at ' + f2(R20_10 / R20_1) + ' the whole way.';
+  const CAN_TEXT = 'So how do you judge a core whatever the weather? Use a ratio. Its two readings are minutes apart, at the same temperature. '
+    + 'Warmth divides both by about the same number, so it cancels, just as in a fraction.\n\n'
+    + 'Take the dry core at 40 °C. First, count the 10 °C steps: 20 to 40 °C is two, so each reading is divided by 2 × 2 = 4. '
+    + 'Next, write the PI: (' + f1(R20_10) + ' ÷ 4) ÷ (' + f1(R20_1) + ' ÷ 4). Last, cancel the 4s: ' + f1(R20_10) + ' ÷ ' + f1(R20_1) + ' = ' + f2(R20_10 / R20_1) + ', the same as at 20 °C.';
   const C_TASK = 'Two cores of one cable both read ' + f2(CX.r1) + " GΩ at 1 minute, well over the client's " + CRIT + ' GΩ. At 10 minutes, core X reads ' + f2(CX.x10)
     + ' GΩ and core Y reads ' + f2(CX.y10) + ' GΩ. Which core has a steady leakage, such as moisture?';
   const C_O1 = 'Core X', C_O2 = 'Core Y', C_O3 = 'Neither: both pass ' + CRIT + ' GΩ';
-  const C_RIGHT = "X's reading hardly climbs. PI = " + fX.work + ". Most of X's current is steady leakage, and leakage does not die away. "
-    + 'Y climbs to a PI of ' + fY.work + ', as its absorption current dies.';
+  const C_RIGHT = 'First, core X: PI = ' + fX.work + '. Next, core Y: PI = ' + fY.work + '. '
+    + "Last, X's reading hardly climbs. Most of its current is steady leakage, and leakage does not die away.";
   const C_W2 = "Y's reading changed the most, and that is the healthy sign. Its absorption current died away and left only a small leakage.";
   const C_W3 = "Both pass on one reading. But X's flat curve points to a steady leakage that one reading cannot show.";
-  const DIS_TEXT = 'When the test stops, the core is a charged capacitor. One core of String B has ' + fC1.text + '. At ' + KV + ' kV it holds Q = C × V = ' + fQ.work + '. '
-    + 'Its energy is E = ½ × C × V² = ' + fE.work + '. Part of the charge has soaked into the insulation. It seeps back out after the core has been discharged, and can bring the voltage back.\n\n'
-    + "Never improvise the order. Check the tester's display shows discharged. Then the discharge stick, then the hook stick, then the hand earth. Earth the core and the screen at both ends.\n\n"
-    + 'Keep it discharging and earthed for at least ' + WORDS[FIVE] + ' times as long as the test voltage was on. After a 1-minute spot reading, that is at least ' + (FIVE * 1) + ' minutes. '
-    + 'Some older guidance says ' + WORDS[OLD] + ' times. Use ' + WORDS[FIVE] + '. Then leave the earths on until the next test needs them.';
-  const WK_HEAD = 'L3 at ' + KV + ' kV reads ' + IR[3][0].text + ' at 30 s, ' + IR[3][1].text + ' at 1 minute and ' + IR[3][2].text + ' at 10 minutes. These are practice values.';
-  const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-  const WL = [
-    { w: 'DAR = R60s ÷ R30s = ' + fL3D.work + '. ' + cap1(darBand(fL3D.value)) + ': 1.25 to 1.6.' },
-    { w: 'PI = R10 ÷ R1 = ' + fL3P.work + '. ' + cap1(piBand(fL3P.value)) + ': ' + piRange(fL3P.value) + '.' },
-    { w: 'The voltage held for the full ' + PIMIN + ' minutes, and ' + IR[3][1].text + " beats the client's " + CRIT + ' GΩ. L3 passes.' },
-  ];
-  const WK_NOTES = [
-    'A DAR is done in 1 minute, where a PI takes 10. That makes it the quick check. It comes out lower than the PI. Its two readings are only 30 s apart, so it sees less of the climb.',
-    'Makers draw the bands in other places. Some call a PI of ' + MAKER_PI.toFixed(1) + ' or more good, and a DAR of ' + MAKER_DAR.toFixed(1) + " or more. On those bands, L3's PI counts as good, but its DAR of "
-      + fL3D.text + " falls short. The client's test spec decides pass or fail.",
-    "One more caution. Some insulation shows very little absorption, so its reading barely climbs even when it is sound. So read each core's PI beside its sister cores. "
-      + 'The core that stands apart is the one to question.',
-  ];
-  const WK_READ = "L3's DAR is " + fL3D.work + ', ' + darBand(fL3D.value) + '. Its PI is ' + fL3P.work + ', ' + piBand(fL3P.value) + '. It held the voltage for ' + PIMIN
-    + " minutes and beats the client's " + CRIT + ' GΩ. So it passes.';
+  const DIS_TEXT = 'What do you do the moment the test stops? The core is now a charged capacitor, so discharge it in order. Never improvise the order.\n\n'
+    + "First, check the tester's display reads discharged. Second, apply the discharge stick. Third, connect the hook stick. Fourth, fit the hand earth. "
+    + 'Last, earth the core and the screen at both ends.';
+  const EARTH_TEXT = 'How long must it stay earthed? The rule: at least five times as long as the test voltage was on. '
+    + 'Part of the charge soaks into the insulation. It seeps back out after you discharge, and can bring the voltage back.\n\n'
+    + 'Take a ' + PIMIN + '-minute PI test. First, put in the time on: ' + FIVE + ' × ' + PIMIN + ' minutes. Last, multiply: ' + (FIVE * PIMIN) + ' minutes. '
+    + 'Then leave the earths on until the next test needs them.';
+  const L3R = IR[3].map((f) => f.text.replace(/\s*GΩ$/, ''));
+  const WK_TEXT = 'Now a whole core. L3 at ' + KV + ' kV reads ' + IR[3][0].text + ' at 30 s, ' + IR[3][1].text + ' at 1 minute and ' + IR[3][2].text + ' at 10 minutes. These are practice values.\n\n'
+    + 'First, the DAR: ' + L3R[1] + ' ÷ ' + L3R[0] + ' = ' + fL3D.text + ', ' + darBand(fL3D.value) + '. Next, the PI: ' + L3R[2] + ' ÷ ' + L3R[1] + ' = ' + fL3P.text + ', ' + piBand(fL3P.value) + '. '
+    + 'Last, the pass: the voltage held for ' + PIMIN + ' minutes, and ' + IR[3][1].text + " beats the client's " + CRIT + ' GΩ. So L3 passes.';
+  const SIS_TEXT = 'Does a flat curve always mean water? Not always. Some insulation shows very little absorption, so its reading barely climbs even when it is sound.\n\n'
+    + "So read each core's PI beside its sister cores in the same cable. The core that stands apart is the one to question.";
   const TEST_TEXT = 'Each core of String B is tested in turn at ' + fV.text + ', core to screen, for ' + PIMIN + ' minutes. The client asks for ' + fCrit.text + '. These are practice values. '
     + 'L1 reads ' + IR[1][0].text + ' at 30 s, ' + IR[1][1].text + ' at 1 minute and ' + IR[1][2].text + ' at 10 minutes.';
   const Q3A = '(a) Determine the polarisation index of core L1.';
@@ -269,29 +301,45 @@
   const Q3C = '(c) Determine the least time L2 must then stay discharged and earthed.';
   const Q_CH = "Another cable's core reads " + f1(CH.r1) + ' GΩ at 1 minute and ' + f1(CH.r10) + ' GΩ at 10 minutes. Determine its PI.';
   const CH_WORK = 'PI = R10 ÷ R1 = ' + fChg.work.split(',')[0];
+  // Each PI part, worked as three steps on its own readings.
+  const piWhy = (who, r10, r1, fig) => 'First, put the 10-minute reading on top: PI = R10 ÷ R1. Next, put in ' + who + ' readings: PI = ' + r10 + ' ÷ ' + r1 + '. Last, divide: PI = ' + fig.text + '.';
+  const piWork = (r10, r1, fig) => ['PI = R10 ÷ R1', '= ' + r10 + ' ÷ ' + r1, '= ' + fig.text];
+  const L1R = IR[1].map((f) => f.text.replace(/\s*GΩ$/, '')), L2R = IR[2].map((f) => f.text.replace(/\s*GΩ$/, ''));
+  const WHY_3A = piWhy("L1's", L1R[2], L1R[1], f3a), WHY_3B = piWhy("L2's", L2R[2], L2R[1], f3b);
+  const WHY_3C = 'First, the rule: earthed for at least five times as long as the voltage was on. Next, the voltage was on for ' + PIMIN + ' minutes: ' + FIVE + ' × ' + PIMIN + '. Last, multiply: ' + f3c.text + '.';
+  const CHR = [f1(CH.r10), f1(CH.r1)];
+  const WHY_CH = piWhy('the', CHR[0], CHR[1], fChg);
 
-  let lines = 0, lastStep = -1, finished = false, stillMode = false;
+  let lastStep = -1, finished = false, stillMode = false;
   const STEPS = [
-    { name: 'Do you still have it?', label: 'Do you still have it?', task: R_TASK, opts: [O1, O2, O3], want: O2, why: R_WORK + ' ' + R_SLIPS },
+    { name: 'Do you still have it?', label: 'Do you still have it?', task: R_TASK, opts: [O1, O2, O3], want: O2, why: R_WHY },
     { show: true, name: 'What it is for', label: 'What it is for', text: FOR_TEXT, terms: ['IR test'] },
-    { show: true, name: 'The why: three currents', label: 'The why: three currents', text: WHY_TEXT, terms: ['charging current', 'absorption current', 'leakage current'],
+    { show: true, name: 'Three currents', label: 'The why: three currents', text: CUR_TEXT, terms: ['charging current', 'absorption current', 'leakage current'] },
+    { show: true, name: 'The reading climbs', label: 'The why: the reading climbs', text: CLIMB_TEXT, terms: ['VIR triangle'] },
+    { show: true, name: 'Water flattens the climb', label: 'The why: water flattens the climb', text: WHY_TEXT, terms: ['a flat curve means steady leakage'],
       read: WHY_TEXT.replace('\n\n', ' ') + ' ' + WHY_READ, still: () => { stillMode = true; insCtl.set(2); K.refresh(); endMotion(); } },
-    { show: true, name: 'A ratio ignores the weather', label: 'The why: a ratio ignores the weather', text: TEMP_TEXT, terms: ['halves for every 10 °C rise'],
-      read: TEMP_TEXT + ' ' + TEMP_READ, still: { temp: 40 } },
+    { show: true, name: 'Two ratios', label: 'Two ratios: PI and DAR', text: RAT_TEXT, terms: ['polarisation index', 'dielectric absorption ratio'] },
+    { show: true, name: 'Read the bands', label: 'Read the bands', text: BAND_TEXT, terms: ['Near 1 is the bad end'] },
+    { show: true, name: 'Warmth pulls a reading down', label: 'Warmth pulls a reading down', text: TEMP_TEXT, terms: ['halves for every 10 °C rise'],
+      read: TEMP_TEXT.replace('\n\n', ' ') + ' ' + TEMP_READ, still: { temp: 40 } },
+    { show: true, name: 'A ratio cancels it', label: 'A ratio cancels the weather', text: CAN_TEXT, terms: ['Use a ratio'] },
     { name: 'Check', label: 'Check', task: C_TASK, opts: [C_O1, C_O2, C_O3], want: C_O1, why: C_RIGHT },
-    { show: true, name: 'After the test: discharge', label: 'After the test: discharge', text: DIS_TEXT, terms: ['charged capacitor'] },
-    { show: true, name: 'Worked example', label: 'Worked example: L3', text: WK_HEAD, read: WK_HEAD + ' ' + WK_READ, still: () => { lines = WL.length; K.refresh(); } },
-    { name: 'Section A 3(a)', label: 'Section A · Question 3', pre: TEST_TEXT, part: Q3A, task: TEST_TEXT + ' ' + Q3A, want: f3a.text, why: 'PI = R10 ÷ R1 = ' + f3a.work + '.' },
-    { name: 'Section A 3(b)', label: 'Section A · Question 3', pre: L2_TEXT, part: Q3B, task: L2_TEXT + ' ' + Q3B, want: f3b.text, why: 'PI = R10 ÷ R1 = ' + f3b.work + '.',
+    { show: true, name: 'After the test: discharge', label: 'After the test: discharge in order', text: DIS_TEXT, terms: ['charged capacitor'] },
+    { show: true, name: 'Earth it five times as long', label: 'Earth it five times as long', text: EARTH_TEXT, terms: ['five times as long as the test voltage was on'] },
+    { show: true, name: 'Worked example', label: 'Worked example: L3', text: WK_TEXT },
+    { show: true, name: 'Read it beside its sisters', label: 'Read it beside its sisters', text: SIS_TEXT, terms: ['The core that stands apart is the one to question'] },
+    { name: 'Section A 3(a)', label: 'Section A · Question 3', pre: TEST_TEXT, part: Q3A, task: TEST_TEXT + ' ' + Q3A, want: f3a.text, why: WHY_3A },
+    { name: 'Section A 3(b)', label: 'Section A · Question 3', pre: L2_TEXT, part: Q3B, task: L2_TEXT + ' ' + Q3B, want: f3b.text, why: WHY_3B,
       still: () => { const st = S[i3B]; if (!(st.res === 'right' || st.shown)) { st.res = 'right'; st.fb = { ok: true, v: 'Right.', w: SPEC[i3B].work() }; ANS[i3B].reveal(); } ratePick(1); } },
-    { name: 'Section A 3(c)', label: 'Section A · Question 3', pre: C3_PRE, part: Q3C, task: C3_PRE + ' ' + Q3C, want: f3c.text, why: f3c.work + '.' },
+    { name: 'Section A 3(c)', label: 'Section A · Question 3', pre: C3_PRE, part: Q3C, task: C3_PRE + ' ' + Q3C, want: f3c.text, why: WHY_3C },
     { kind: 'written', written: 'b1', name: 'Section B', label: 'Section B · Short answer', task: 'A short written answer, in your own words.' },
-    { name: 'Changed numbers', label: 'Section A · Changed numbers', part: Q_CH, task: Q_CH, want: fChg.text, why: CH_WORK + '.' },
+    { name: 'Changed numbers', label: 'Section A · Changed numbers', part: Q_CH, task: Q_CH, want: fChg.text, why: WHY_CH },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iR = 0, iFor = 1, iWhy = 2, iTemp = 3, iChk = 4, iDis = 5, iWk = 6, i3A = 7, i3B = 8, i3C = 9, iB1 = 10, iCh = 11, iK = 12;
+  const iR = 0, iFor = 1, iCur = 2, iClimb = 3, iWhy = 4, iRat = 5, iBand = 6, iTemp = 7, iCan = 8, iChk = 9, iDis = 10, iEarth = 11, iWk = 12, iSis = 13,
+    i3A = 14, i3B = 15, i3C = 16, iB1 = 17, iCh = 18, iK = 19;
   const S = STEPS.map(() => ({ res: null, pick: null, tries: 0, shown: false, fb: null }));
-  const WORKING = [iDis, iWk, i3A, i3B, i3C, iCh];
+  const WORKING = [iClimb, iRat, iCan, iEarth, iWk, i3A, i3B, i3C, iCh];
 
   // Words with key terms in amber (the <mark> element) and R10, R1, R60s, R30s with subscripts,
   // built with K.el, never innerHTML.
@@ -329,8 +377,6 @@
   K.readout({ id: 'r30', label: 'At 30 s', fmt: (v) => fmtR(v) + ' GΩ', into: '#outsC' });
   K.readout({ id: 'r60', label: 'At 1 minute', fmt: (v) => fmtR(v) + ' GΩ', into: '#outsC' });
   K.readout({ id: 'r600', label: 'At 10 minutes', fmt: (v) => fmtR(v) + ' GΩ', into: '#outsC' });
-  K.readout({ id: 'dar', label: 'DAR', decimals: 2, into: '#outsC2' });
-  K.readout({ id: 'pi', label: 'PI', decimals: 2, into: '#outsC2' });
   K.control({ id: 'temp', label: 'Cable temperature', min: 0, max: 40, step: 1, value: 20, unit: '°C', fmt: (v) => Math.round(v) + NB + '°C', snap: [TEMP, 40], into: '#ctlT' });
   K.readout({ id: 'r1t', label: 'At 1 minute', unit: 'GΩ', decimals: 1, into: '#outsT' });
   K.readout({ id: 'r10t', label: 'At 10 minutes', unit: 'GΩ', decimals: 1, into: '#outsT' });
@@ -379,6 +425,100 @@
   drawArrows();
   xEl.setAttribute('aria-label', 'One core in cross-section: the copper core in the middle, XLPE round it and the wire screen outside. An IR tester at ' + fV.text
     + ' has its red lead on the screen and its black lead on the core. Small arrows cross the XLPE from the screen to the core: a current of nanoamps.');
+
+  // ---------- the three currents, each a small sketch against time ----------
+  (function parts() {
+    const g = el('parts');
+    [['1  Charging current', 'fills the capacitance', 'gone in seconds', 14], ['2  Absorption current', 'the plastic polarises', 'gone in minutes', 3],
+      ['3  Leakage current', 'through the insulation', 'stays', 0]].forEach((r, k) => {
+      const y0 = 8 + k * 62, x0 = 14, w = 100, h = 46;
+      g.appendChild(K.svg('path', { class: 'ax', d: 'M' + x0 + ' ' + y0 + 'V' + (y0 + h) + 'H' + (x0 + w) }));
+      let d = '';
+      for (let j = 0; j <= 40; j++) {
+        const t = j / 40, v = r[3] ? Math.exp(-t * r[3]) : 0.3;
+        d += (j ? 'L' : 'M') + (x0 + 3 + t * (w - 6)).toFixed(1) + ' ' + (y0 + h - 3 - v * (h - 8)).toFixed(1);
+      }
+      g.appendChild(K.svg('path', { class: 'cur', d }));
+      txt(g, 130, y0 + 14, r[0], 'tl');
+      txt(g, 130, y0 + 32, r[1], 'tk');
+      txt(g, 130, y0 + 48, r[2], 'tk');
+    });
+    txt(g, 14, 200, 'The tester sees all three, added together.', 'lb');
+    g.setAttribute('aria-label', 'Three small sketches of current against time. 1, the charging current: it fills the capacitance and is gone in seconds. '
+      + '2, the absorption current: the plastic polarises, and it is gone in minutes. 3, the leakage current: through the insulation, and it stays. The tester sees all three, added together.');
+  })();
+
+  // ---------- the VIR triangle (V at the top, I and R side by side), one letter covered ----------
+  function triangle(svg, cx, top, w, h, cover) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    svg.appendChild(K.svg('path', { class: 'tri', d: 'M' + cx + ' ' + top + 'L' + Rt + ' ' + bot + 'L' + L + ' ' + bot + 'Z' }));
+    svg.appendChild(K.svg('line', { class: 'tri', x1: cx - w / 4, y1: mid, x2: cx + w / 4, y2: mid }));
+    svg.appendChild(K.svg('line', { class: 'tri', x1: cx, y1: mid, x2: cx, y2: bot }));
+    const spot = { V: [cx, mid - h * 0.08], I: [cx - w * 0.16, bot - h * 0.14], R: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const q = spot[k];
+      if (k === cover) svg.appendChild(K.svg('rect', { class: 'cover', x: q[0] - 11, y: q[1] - 15, width: 22, height: 20, rx: 4 }));
+      else txt(svg, q[0], q[1], k, 'tv', 'middle');
+    });
+  }
+  (function vir() {
+    const g = el('vir');
+    triangle(g, 56, 6, 96, 68, 'R');
+    txt(g, 56, 92, 'cover R', 'tk', 'middle');
+    txt(g, 122, 22, 'V over I is left', 'tl');
+    txt(g, 122, 46, 'R = V ÷ I', 'big');
+    txt(g, 122, 68, nb('V: the tester\'s ' + VOLTS + ' V, steady'), 'tk');
+    txt(g, 122, 88, 'I: the current, falling', 'tk');
+    g.setAttribute('aria-label', 'The VIR triangle with R covered: V over I is left, so R = V ÷ I. V is the tester\'s steady ' + VOLTS + ' V, and I is the current, falling.');
+  })();
+
+  // ---------- the bands, each core placed on them ----------
+  (function bands() {
+    // Each segment is as wide as its band name needs, so every name has room on a phone.
+    const g = el('bands'), X0 = 8, PW = [66, 108, 82, 68], DW = [108, 112, 104];
+    const starts = (ws) => ws.map((w, k) => X0 + ws.slice(0, k).reduce((a, b) => a + b, 0));
+    const PS = starts(PW), DS = starts(DW);
+    const piX = (v) => v < PI_EDGE[0] ? PS[0] + PW[0] * Math.max(v, 0) / PI_EDGE[0] : v < PI_EDGE[1] ? PS[1] + PW[1] * (v - PI_EDGE[0]) / (PI_EDGE[1] - PI_EDGE[0])
+      : v <= PI_EDGE[2] ? PS[2] + PW[2] * (v - PI_EDGE[1]) / (PI_EDGE[2] - PI_EDGE[1]) : PS[3] + PW[3] * Math.min(1, (v - PI_EDGE[2]) / 2);
+    const darX = (v) => v < DAR_EDGE[0] ? DS[0] + DW[0] * K.clamp((v - 1) / (DAR_EDGE[0] - 1), 0, 1) : v <= DAR_EDGE[1] ? DS[1] + DW[1] * (v - DAR_EDGE[0]) / (DAR_EDGE[1] - DAR_EDGE[0])
+      : DS[2] + DW[2] * Math.min(1, (v - DAR_EDGE[1]) / 0.4);
+    function scale(y, title, names, ws, edges, marks) {
+      const st = starts(ws);
+      txt(g, X0, y, title, 'lb');
+      names.forEach((n, k) => {
+        g.appendChild(K.svg('rect', { class: k % 2 ? 'bB' : 'bA', x: st[k].toFixed(1), y: y + 22, width: ws[k].toFixed(1), height: 22 }));
+        txt(g, (st[k] + ws[k] / 2).toFixed(1), y + 37, n, 'bn', 'middle');
+      });
+      edges.forEach((e, k) => txt(g, st[k + 1].toFixed(1), y + 17, String(e), 'tk', 'middle'));
+      marks.forEach((m) => {
+        g.appendChild(K.svg('circle', { class: 'dot', cx: m[1].toFixed(1), cy: y + 51, r: 4 }));
+        const x = Math.max(4, m[1] - 28);
+        txt(g, x.toFixed(1), y + 67, nb(m[0]), m[2], 'start');
+      });
+    }
+    scale(14, 'PI = R10 ÷ R1', ['poor', 'questionable', 'okay', 'good'], PW, PI_EDGE,
+      [['wet ' + f2(WET.pi), piX(WET.pi), 'tk'], ['dry ' + f2(DRY.pi), piX(DRY.pi), 'tk']]);
+    scale(104, 'DAR = R60s ÷ R30s', ['inadequate', 'satisfactory', 'excellent'], DW, DAR_EDGE,
+      [['wet ' + f2(WET.dar), darX(WET.dar), 'tk'], ['dry ' + f2(DRY.dar), darX(DRY.dar), 'tk']]);
+    txt(g, X0, 206, 'Near 1 is the bad end of both.', 'lbA');
+    g.setAttribute('aria-label', 'Two scales. PI: below 1 poor, 1 to 2 questionable, 2 to 4 okay, above 4 good. The wet core sits at ' + f2(WET.pi) + ', questionable, and the dry core at '
+      + f2(DRY.pi) + ', okay. DAR: below 1.25 inadequate, 1.25 to 1.6 satisfactory, above 1.6 excellent. The wet core sits at ' + f2(WET.dar) + ', inadequate, and the dry core at '
+      + f2(DRY.dar) + ', satisfactory. Near 1 is the bad end of both.');
+  })();
+
+  // ---------- sister cores: the one that stands apart ----------
+  (function sisters() {
+    const g = el('sis'), BASE = 132;
+    txt(g, 10, 14, 'PI of three sister cores', 'lb');
+    [[30, 84, 'sb'], [110, 80, 'sb'], [190, 28, 'sbX']].forEach((b, k) => {
+      g.appendChild(K.svg('rect', { class: b[2], x: b[0], y: BASE - b[1], width: 50, height: b[1] }));
+      txt(g, b[0] + 25, BASE + 18, 'core ' + (k + 1), 'tk', 'middle');
+    });
+    g.appendChild(K.svg('path', { class: 'ax', d: 'M14 ' + BASE + 'H330' }));
+    txt(g, 252, BASE - 34, 'stands apart:', 'lbA');
+    txt(g, 252, BASE - 16, 'question it', 'tk');
+    g.setAttribute('aria-label', 'Three bars, the PI of three sister cores in one cable. Two stand close together. The third stands apart, far lower: question that one.');
+  })();
 
   // ---------- the why: the reading and the current over ten minutes ----------
   const cEl = el('curves');
@@ -455,17 +595,15 @@
     dots.forEach((d) => { d.el.setAttribute('cx', xT(d.t).toFixed(1)); d.el.setAttribute('cy', yR(Rof(d.t, ri)).toFixed(1)); });
     lkA.setAttribute('d', P.lkA); lkL.setAttribute('d', P.lkL); abA.setAttribute('d', P.ab); chA.setAttribute('d', P.ch); totL.setAttribute('d', P.tot);
     drawCursor(p);
-    const lk = Math.round(st.leak), a30 = Math.round(absOf(30)), a60 = Math.round(absOf(60));
+    const lk = Math.round(st.leak), a60 = Math.round(absOf(60));
     const SAY = [
-      'The dry core leaks only ' + lk + ' nA. The absorption current fades from ' + a30 + ' nA at 30 s to ' + a60 + ' nA at 1 minute. In this sketch, it is all but gone by 10 minutes. '
-        + 'So the reading climbs from ' + fmtR(st.a) + ' GΩ to ' + fmtR(st.c) + ' GΩ.',
+      'The dry core leaks only ' + lk + ' nA, so its reading climbs from ' + fmtR(st.a) + ' GΩ to ' + fmtR(st.c) + ' GΩ as the absorption fades.',
       'The damp core leaks a steady ' + lk + ' nA, so the fading absorption is a smaller share of the current. The reading climbs only from ' + fmtR(st.a) + ' GΩ to ' + fmtR(st.c) + ' GΩ.',
       'The wet core leaks a steady ' + lk + ' nA. The ' + a60 + ' nA of absorption at 1 minute is lost under it, so the reading barely climbs, from ' + fmtR(st.a) + ' GΩ to '
         + fmtR(st.c) + " GΩ. It still clears the client's " + CRIT + ' GΩ at 1 minute.',
     ];
     el('sayC').textContent = nb(SAY[s]);
-    el('bandC').textContent = 'DAR: ' + darBand(st.dar) + '. PI: ' + piBand(st.pi) + '.';
-    el('refC').textContent = s === 0 ? '' : nb('Dry, for comparison: ' + fmtR(DRY.a) + ', ' + fmtR(DRY.b) + ' and ' + fmtR(DRY.c) + ' GΩ. DAR ' + f2(DRY.dar) + ', PI ' + f2(DRY.pi) + '.');
+    el('refC').textContent = s === 0 ? '' : nb('Dry, for comparison: ' + fmtR(DRY.a) + ', ' + fmtR(DRY.b) + ' and ' + fmtR(DRY.c) + ' GΩ.');
     cEl.setAttribute('aria-label', 'Two graphs of one core over 10 minutes, ' + NAMES[s].toLowerCase() + '. Top: the reading, climbing ' + (s === 0 ? 'steeply' : s === 1 ? 'a little' : 'hardly at all')
       + ', above the dashed line for the client\'s figure' + (s === 0 ? '.' : ', with the dry curve dashed for comparison.') + ' Underneath: the current, a flat band of leakage with the absorption current fading above it, and a charging spike off the top in the first seconds.');
   }
@@ -520,13 +658,13 @@
 
   // ---------- after the test: the discharge order, and the time ----------
   const CARDS = [
-    ['The display reads discharged', [['rect', { class: 'ic', x: 12, y: 4, width: 56, height: 40, rx: 5 }], ['rect', { class: 'icF', x: 19, y: 10, width: 42, height: 18, rx: 2 }],
+    ['Check the display reads discharged', [['rect', { class: 'ic', x: 12, y: 4, width: 56, height: 40, rx: 5 }], ['rect', { class: 'icF', x: 19, y: 10, width: 42, height: 18, rx: 2 }],
       ['path', { class: 'icA', d: 'M31 19l5 5 10-10' }], ['circle', { class: 'ic', cx: 26, cy: 37, r: 3 }], ['circle', { class: 'ic', cx: 54, cy: 37, r: 3 }]]],
-    ['Discharge stick', [['path', { class: 'icS', d: 'M10 42L48 15' }], ['path', { class: 'ic', d: 'M48 15L56 9' }], ['circle', { class: 'icF', cx: 59, cy: 8, r: 3.5 }],
+    ['Apply the discharge stick', [['path', { class: 'icS', d: 'M10 42L48 15' }], ['path', { class: 'ic', d: 'M48 15L56 9' }], ['circle', { class: 'icF', cx: 59, cy: 8, r: 3.5 }],
       ['path', { class: 'ic', d: 'M61 11C71 16 70 25 66 31' }], ['path', { class: 'ic', d: 'M58 31H74M61 36H71M64 41H68' }]]],
-    ['Hook stick', [['path', { class: 'icS', d: 'M10 42L48 15' }], ['path', { class: 'ic', d: 'M48 15L55 10C60 5 69 8 66 15C64 19 59 19 57 16' }]]],
-    ['Hand earth', [['path', { class: 'ic', d: 'M14 10H34V16H22V24H34V30H14Z' }], ['path', { class: 'ic', d: 'M34 20C46 20 54 24 56 30' }], ['path', { class: 'ic', d: 'M48 30H64M51 35H61M54 40H58' }]]],
-    ['Core and screen earthed, both ends', [['path', { class: 'icS', d: 'M16 12H64' }], ['path', { class: 'ic', d: 'M16 20H64' }],
+    ['Connect the hook stick', [['path', { class: 'icS', d: 'M10 42L48 15' }], ['path', { class: 'ic', d: 'M48 15L55 10C60 5 69 8 66 15C64 19 59 19 57 16' }]]],
+    ['Fit the hand earth', [['path', { class: 'ic', d: 'M14 10H34V16H22V24H34V30H14Z' }], ['path', { class: 'ic', d: 'M34 20C46 20 54 24 56 30' }], ['path', { class: 'ic', d: 'M48 30H64M51 35H61M54 40H58' }]]],
+    ['Earth core and screen at both ends', [['path', { class: 'icS', d: 'M16 12H64' }], ['path', { class: 'ic', d: 'M16 20H64' }],
       ['path', { class: 'ic', d: 'M16 12V30M8 30H24M11 35H21M14 40H18M64 12V30M56 30H72M59 35H69M62 40H66' }]]],
   ];
   CARDS.forEach((c, k) => {
@@ -535,14 +673,14 @@
     el('cards').appendChild(K.el('div', { class: 'card' }, K.el('p', { class: 'k-label' }, String(k + 1)), svg, K.el('p', null, c[0])));
   });
   (function timeline() {
-    const g = el('tline'), TEST_MIN = 1, EARTH_MIN = FIVE * TEST_MIN, X = (m) => 12 + m * 42;
+    const g = el('tline'), TEST_MIN = PIMIN, EARTH_MIN = FIVE * TEST_MIN, X = (m) => 12 + m * 4.6;
     g.appendChild(K.svg('rect', { class: 'tOn', x: X(0), y: 22, width: X(TEST_MIN) - X(0), height: 14 }));
     g.appendChild(K.svg('rect', { class: 'tE', x: X(TEST_MIN), y: 22, width: X(TEST_MIN + EARTH_MIN) - X(TEST_MIN), height: 14 }));
     g.appendChild(K.svg('path', { class: 'tD', d: 'M' + X(TEST_MIN + EARTH_MIN) + ' 29H322' }));
     txt(g, (X(TEST_MIN) + X(TEST_MIN + EARTH_MIN)) / 2, 15, 'Earthed, at least ' + EARTH_MIN + ' min', 'lb', 'middle');
-    txt(g, X(0), 53, 'Spot reading, ' + TEST_MIN + ' min', 'tk');
+    txt(g, X(0), 53, 'PI test, ' + TEST_MIN + ' min', 'tk');
     txt(g, 328, 53, 'earths stay on', 'tk', 'end');
-    g.setAttribute('aria-label', 'A timeline drawn to scale: a spot reading with the test voltage on for ' + TEST_MIN + ' minute, then discharged and earthed for at least ' + EARTH_MIN
+    g.setAttribute('aria-label', 'A timeline drawn to scale: a PI test with the test voltage on for ' + TEST_MIN + ' minutes, then discharged and earthed for at least ' + EARTH_MIN
       + ' minutes, then the earths stay on.');
   })();
 
@@ -567,8 +705,8 @@
     if (i === iR) {
       if (st.res) return;     // a recall gets one go
       st.pick = d.opts[k];
-      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: 'Still there.', w: [R_WORK], p: R_SLIPS }; }
-      else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: st.pick === O1 ? R_W1 : R_W3, w: [R_WORK] }; }
+      if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: 'Still there.', w: R_LINES, p: R_SLIPS }; }
+      else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: st.pick === O1 ? R_W1 : R_W3, w: R_LINES }; }
     } else if (i === iChk) {
       if (st.res === 'right') return;
       st.pick = d.opts[k];
@@ -587,22 +725,22 @@
   const UPSIDE = 'That is the ratio upside down. Put the 10-minute reading on top.', RISE = 'That is the rise in GΩ. PI is a ratio, so divide.';
   const DARSLIP = (who, f) => 'That is ' + who + "'s DAR, " + f.work.split(' = ')[0] + '. PI uses the 1-minute and 10-minute readings.';
   const SPEC = {
-    [i3A]: { id: '3a', fig: f3a, dec: 2, accept: [], work: () => ['PI = R10 ÷ R1', '= ' + f3a.work],
+    [i3A]: { id: '3a', fig: f3a, dec: 2, accept: [], work: () => piWork(L1R[2], L1R[1], f3a),
       slips: [{ value: F('3a.slip').value, hint: UPSIDE }, { value: fL1D.value, hint: DARSLIP('L1', fL1D) }, { value: F('3a.slip2').value, hint: RISE }],
-      hint: "Not quite. Divide L1's 10-minute reading by its 1-minute reading.",
+      hint: "Not quite. Start by putting L1's 10-minute reading on top: PI = R10 ÷ R1.",
       after: f3a.text + ' sits in ' + piRange(f3a.value) + ', ' + piBand(f3a.value) + ". L1's DAR is " + fL1D.work + ', ' + darBand(fL1D.value) + '. L3 works out at a PI of ' + fL3P.text + '.' },
-    [i3B]: { id: '3b', fig: f3b, dec: 2, accept: [], work: () => ['PI = R10 ÷ R1', '= ' + f3b.work],
+    [i3B]: { id: '3b', fig: f3b, dec: 2, accept: [], work: () => piWork(L2R[2], L2R[1], f3b),
       slips: [{ value: F('3b.slip').value, hint: UPSIDE }, { value: fL2D.value, hint: DARSLIP('L2', fL2D) }, { value: F('3b.slip2').value, hint: RISE }],
-      hint: "Not quite. Divide L2's 10-minute reading by its 1-minute reading.",
+      hint: "Not quite. Start by putting L2's 10-minute reading on top: PI = R10 ÷ R1.",
       after: "L2's DAR is " + fL2D.work + ', ' + darBand(fL2D.value) + ". Set beside L1's " + f3a.text + " and L3's " + fL3P.text + ", L2's PI stands out. Most of L2's current is steady leakage. "
         + 'Record it, and find out why before you submit. The sheath test comes next.' },
-    [i3C]: { id: '3c', fig: f3c, dec: 0, accept: [], work: () => ['Discharge time = ' + FIVE + ' × the time the voltage was on', '= ' + f3c.work],
+    [i3C]: { id: '3c', fig: f3c, dec: 0, accept: [], work: () => ['Time earthed = ' + FIVE + ' × time on', '= ' + FIVE + ' × ' + PIMIN + ' min', '= ' + f3c.text],
       slips: [{ value: F('3c.slip').value, hint: 'That is how long the test ran. Allow five times that.' }, { value: F('3c.slip2').value, hint: 'That is four times, an older rule. Allow five times.' }],
-      hint: 'Not quite. Allow five times as long as the voltage was on.',
+      hint: 'Not quite. Start with how long the voltage was on. Then allow five times that.',
       after: "Keep the earths on L2's core and screen at both ends for at least " + f3c.value + ' minutes. Leave them on until the next test needs them.' },
-    [iCh]: { id: 'l3.changed', fig: fChg, dec: 2, accept: [], work: () => [CH_WORK],
+    [iCh]: { id: 'l3.changed', fig: fChg, dec: 2, accept: [], work: () => piWork(CHR[0], CHR[1], fChg),
       slips: [{ value: F('l3.changed.slip').value, hint: UPSIDE }, { value: F('l3.changed.slip2').value, hint: RISE }],
-      hint: 'Not quite. Divide the 10-minute reading by the 1-minute reading.',
+      hint: 'Not quite. Start by putting the 10-minute reading on top: PI = R10 ÷ R1.',
       after: fChg.text + ' sits in ' + piRange(fChg.value) + ', ' + piBand(fChg.value) + '. Find out why before you submit it.' },
   };
   const BOX = { [i3A]: '#ans-3a', [i3B]: '#ans-3b', [i3C]: '#ans-3c', [iCh]: '#ans-ch' };
@@ -692,17 +830,40 @@
     K.refresh();
   } });
 
-  // ---------- the worked example, a line at each press ----------
-  const wbox = K.el('div', { class: 'wl' });
-  const wl = WL.map((x) => { const box = K.el('div', { class: 'line' }); box.appendChild(write(K.el('p', { class: 'w' }), x.w)); wbox.appendChild(box); return box; });
-  const wnotes = WK_NOTES.map((t) => wbox.appendChild(K.el('p', { class: 'sub' }, nb(t))));
-  el('worked').appendChild(wbox);
-  const nextLine = K.button({ label: 'Show', into: '#workedgo', press: () => {
-    if (at() !== iWk || lines >= wl.length) return;
-    const w = wl[lines]; lines += 1;
-    w.classList.remove('enter'); void w.offsetWidth; w.classList.add('enter');
-    K.refresh();
-  } });
+  // ---------- worked boxes: numbered steps, the whole expression written again after each ----------
+  function workBox(head, rows, tail) {
+    const box = K.el('div', { class: 'wl' });
+    head.forEach((h) => box.appendChild(write(K.el('p', { class: h[0] }), h[1])));
+    rows.forEach((r) => {
+      const ln = K.el('div', { class: 'line' });
+      ln.appendChild(K.el('p', { class: 'wlab' }, nb(r[0])));
+      r.slice(1).forEach((t) => ln.appendChild(write(K.el('p', { class: 'w' }), t)));
+      box.appendChild(ln);
+    });
+    (tail || []).forEach((t) => box.appendChild(write(K.el('p', { class: 'sub' }), t)));
+    return box;
+  }
+  el('climb').appendChild(workBox([['w', 'R = V ÷ I'], ['k-label', 'The dry core at 1 minute']],
+    [['1  Add leakage and absorption', 'R = ' + VOLTS + ' V ÷ (' + f1(LK1) + ' + ' + f1(AB1) + ') nA', '= ' + VOLTS + ' V ÷ ' + f1(I1) + ' nA'],
+      ['2  Divide: volts over nanoamps is GΩ', '= ' + R1W + ' GΩ'],
+      ['3  At 10 minutes, leakage only', 'R = ' + VOLTS + ' V ÷ ' + f1(LK1) + ' nA', '= ' + R10W + ' GΩ']],
+    ['Same voltage, less current: a higher reading.']));
+  el('ratio').appendChild(workBox([['w', 'PI = R10 ÷ R1'], ['w', 'DAR = R60s ÷ R30s']],
+    [["1  The dry core's PI", 'PI = ' + fmtR(DRY.c) + ' ÷ ' + fmtR(DRY.b), '= ' + f2(DRY.pi)],
+      ["2  The dry core's DAR", 'DAR = ' + fmtR(DRY.b) + ' ÷ ' + fmtR(DRY.a), '= ' + f2(DRY.dar)],
+      ["3  The wet core's PI", 'PI = ' + fmtR(WET.c) + ' ÷ ' + fmtR(WET.b), '= ' + f2(WET.pi) + ', near 1']],
+    ['Near 1 means a flat curve.']));
+  el('cancel').appendChild(workBox([['k-label', 'The dry core at 40 °C'], ['w', 'PI = R10 ÷ R1']],
+    [['1  Count the 10 °C steps', '20 to 40 °C is 2 steps: 2 × 2 = 4'.replace(/ /g, NB)],
+      ['2  Write the PI', 'PI = (' + f1(R20_10) + ' ÷ 4) ÷ (' + f1(R20_1) + ' ÷ 4)'],
+      ['3  Cancel the 4s', 'PI = ' + f1(R20_10) + ' ÷ ' + f1(R20_1), '= ' + f2(R20_10 / R20_1)]],
+    ['The same ' + f2(R20_10 / R20_1) + ' as at 20 °C.']));
+  el('earthW').appendChild(workBox([['w', 'Time earthed = ' + FIVE + ' × time on']],
+    [['1  Put in the time on', '= ' + FIVE + ' × ' + PIMIN + ' min'], ['2  Multiply', '= ' + (FIVE * PIMIN) + ' min']]));
+  el('worked').appendChild(workBox([['k-label', 'L3 at ' + KV + ' kV: ' + L3R[0] + ', ' + L3R[1] + ' and ' + L3R[2] + ' GΩ']],
+    [['1  Work out the DAR', 'DAR = R60s ÷ R30s', '= ' + L3R[1] + ' ÷ ' + L3R[0], '= ' + fL3D.text + ', ' + darBand(fL3D.value)],
+      ['2  Work out the PI', 'PI = R10 ÷ R1', '= ' + L3R[2] + ' ÷ ' + L3R[1], '= ' + fL3P.text + ', ' + piBand(fL3P.value)],
+      ['3  Check the pass', PIMIN + ' minutes held, and ' + IR[3][1].text + ' beats ' + CRIT + ' GΩ', 'L3 passes']]));
 
   // ---------- fixed words on their screens ----------
   el('warnFor').appendChild(K.el('p', { class: 'wh' }, 'If it is skipped'));
@@ -745,14 +906,14 @@
 
   const ON = { scen: [i3A, i3B, i3C], carry3b: [i3B], carry3c: [i3C], pre: [i3A, i3B, i3C],
     wrapX: [iFor], warnFor: [iFor],
-    noteC: [iWhy], wrapC: [iWhy], ctlC: [iWhy], outsC: [iWhy], outsC2: [iWhy], bandC: [iWhy], refC: [iWhy], sayC: [iWhy], capC: [iWhy],
+    wrapP: [iCur], wrapTri: [iClimb], climb: [iClimb], ratio: [iRat], wrapB: [iBand], cancel: [iCan], earth: [iEarth], wrapS: [iSis],
+    noteC: [iWhy], wrapC: [iWhy], ctlC: [iWhy], outsC: [iWhy], refC: [iWhy], sayC: [iWhy], capC: [iClimb, iWhy, iRat],
     noteT: [iTemp], wrapT: [iTemp], ctlT: [iTemp], outsT: [iTemp], sayT: [iTemp], disc: [iDis],
-    worked: [iWk], workedgo: [iWk], picks: [iR, iChk],
+    worked: [iWk], picks: [iR, iChk],
     'ans-3a': [i3A], 'ans-3b': [i3B], 'ans-3c': [i3C], 'ans-ch': [iCh], rec: [i3A, i3B, i3C], wr1: [iB1], keep: [iK], fin: [iK] };
   const ASK = {
     [iWhy]: 'Step from Dry to Wet.',
     [iTemp]: 'Drag the temperature from 20 °C up to 40 °C.',
-    [iWk]: 'Work each line yourself first, then press Show.',
   };
 
   K.update((p) => {
@@ -773,7 +934,6 @@
     sub.textContent = nb(ASK[i] ? ASK[i]
       : i === i3A || i === i3B || i === iCh ? (i === iCh ? 'Same method, new numbers. These are practice values. ' : '') + 'Give it to 2 places. A ratio has no unit.'
       : i === i3C ? 'Give it in minutes.'
-      : i === iDis ? KV + ' kV and ' + fC1.text + ' are practice values.'
       : i === iB1 ? markLine('b1')
       : i === iK ? 'One card to come back to on a real job.' : '');
     sub.hidden = !sub.textContent;
@@ -799,12 +959,6 @@
       b.el.classList.toggle('is-wrong', st.res === 'wrong' && opts[k] === st.pick);
       b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
     });
-
-    // The worked example's lines, and the notes once they are all shown.
-    wl.forEach((w, k) => { w.hidden = k >= lines; });
-    wnotes.forEach((n) => { n.hidden = lines < wl.length; });
-    nextLine.el.hidden = lines >= wl.length;
-    if (i === iWk) el('workedgo').hidden = lines >= wl.length;
 
     // Check, the feedback, and what follows a finished typed answer.
     const typed = !!ANS[i], typedDone = typed && (st.res === 'right' || st.shown);
@@ -864,6 +1018,11 @@
   K.check('One core of 0.528 µF at 5 kV holds 2.64 mC and 6.60 J; 3(c) is 5 × 10 = 50 min, with slips 10 and 40 min', () =>
     near(fC1.value * 1e-6 * VOLTS * 1000, fQ.value) && near(0.5 * fC1.value * 1e-6 * VOLTS * VOLTS, fE.value)
     && near(FIVE * PIMIN, f3c.value) && near(PIMIN, F('3c.slip').value) && near(OLD * PIMIN, F('3c.slip2').value));
+  K.check('The dry core by R = V ÷ I: 78.1 + 129.4 = 207.5 nA, 5000 ÷ 207.5 = 24.1 GΩ at 1 minute; 5000 ÷ 78.1 = 64.0 GΩ at 10 minutes, as the sketch reads', () =>
+    f1(LK1) === '78.1' && f1(AB1) === '129.4' && f1(I1) === '207.5' && R1W === fmtR(DRY.b) && R10W === fmtR(DRY.c) && chgOf(60) < 0.01);
+  K.check('A ratio cancels the weather: at 40 °C both readings are divided by 4, 24.1 ÷ 4 = 6.0 GΩ, and 64.0 ÷ 24.1 = 2.66 as at 20 °C', () =>
+    near(factorAt(40), 0.25) && f1(R20_1 / 4) === f1(K.at({ temp: 40 }).r1t) && f2(R20_10 / R20_1) === f2(DRY.pi) && near(K.at({ temp: 40 }).piT, DRY.pi)
+    && f1(R20_1 * factorAt(30)) === '12.1' && f1(R20_1 * factorAt(40)) === '6.0');
   K.check('The charging current falls under 10 000 nA within 15 s, long before the first reading at 30 s', () => chgOf(15) < 10000 && chgOf(0) > 10000);
   K.check('Every slip lies outside its answer\'s accepted figures', () => Object.keys(SPEC).every((k) => {
     const sp = SPEC[k], tol = sp.dec ? 0.005 : 0.5;

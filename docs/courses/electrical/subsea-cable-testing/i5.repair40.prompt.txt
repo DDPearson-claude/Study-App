@@ -1,0 +1,387 @@
+TASK: repair-interactive
+
+The interactive below, written for Dan's learning app, failed its automatic checks. Fix every problem listed and return the complete corrected body. Keep what already works.
+
+## The idea
+Topic: HV Subsea Cable Testing
+Idea: VLF withstand: why 0.1 Hz (A long cable is a big capacitor, so a 50 Hz withstand needs a huge charging current; at 0.1 Hz the reactance is 500 times higher and a portable set can hold 1.5 to 2.5 U0 for 30 or 60 minutes, driving any severe defect to fail now.)
+Kind: quantity
+Dan knows a little about this topic. Show an equation on the page only if every symbol in it is labelled on the picture; otherwise say the rule in words.
+
+## What the interactive must show
+Brief: The one thing you should see is one String B core's charging current at 76 kV falling 500 times, from 12.61 A to 25.21 mA, when you step the frequency from 50 Hz down to 0.1 Hz.
+Title (the app shows it above the frame, so do not repeat it): Charging a core at 0.1 Hz
+The rule (the app shows it just above the frame, under "What you're looking at"): Twelve screens cover the VLF withstand test, with Back and Continue. They show what it is for, why it runs at 0.1 Hz, how the voltage and time are set, and String B's result.
+
+Screen 1, Do you still have it? The question: "What VLF test voltage range applies to a 12/20 kV cable?" Three choices, in this order: "12 to 20 kV"; "18 to 30 kV"; "30 to 50 kV". Right, the second: "Still there." Then the working: "The range is 1.5 to 2.5 U0. U0 is the voltage from each core to earth, the first number in 12/20 kV. 1.5 × 12 = 18.0 kV, and 2.5 × 12 = 30.0 kV." A last line names the two slips. The 30 to 50 kV answer uses 20 kV, the voltage between cores. The 12 to 20 kV answer is the rating itself, with no overvoltage. Then come two buttons. Refresh the why goes to screen 2. Skip to the practice goes to screen 7. Wrong, the first: "That is the cable's own rating. The test goes above it, to 1.5 to 2.5 times U0." Wrong, the third: "That uses 20 kV, the voltage between cores. U0 is the voltage to earth, 12 kV. 1.5 × 12 = 18.0 kV, and 2.5 × 12 = 30.0 kV." Then the right working, and on to screen 2.
+
+Screen 2, What it is for. "The VLF test is a pressure test. It holds an AC overvoltage on the insulation for a set time. The IR test checked the XLPE at 5 kV d.c. This test stresses it above its working voltage. It runs before the cable is energised." Then: "Take a defect bad enough to spark at the test voltage. The small discharges inside it are partial discharges. They start an electrical tree. That is a set of fine breakdown channels that branch out through the XLPE. The tree grows until the core breaks down, during the test. Smaller defects are not affected. So a pass means the core held the voltage for the full time with no breakdown. That gives a high chance the insulation is sound. It does not prove there are no defects at all." Then: "Not every spec uses VLF. On a submarine cable rated above 36 kV, the spec may ask for an AC test at 10 to 500 Hz, from a resonant test set.[^1] The client's spec decides." The picture shows one core in long section: conductor, XLPE and screen. A void sits in the XLPE near the conductor. Fine branching lines grow from it across the XLPE towards the screen, labelled "electrical tree: grows during the test". A smaller void further along stays as it is, labelled "smaller defect: not affected". A red line says what goes wrong if the test is skipped: "Skip it, and a defect the test would have found stays in the cable. It is still there when the cable is switched on."
+
+Screen 3, The why: 0.1 Hz. "Each core is a capacitor, as in lesson 1. Conductor and screen are the plates. String B's core is 0.528 µF. To hold an AC voltage on it, the test set fills it with charge, empties it, and fills it the other way, every cycle. That flow of charge is the charging current. The charge in each cycle is set by the capacitance and the voltage. The frequency sets how often it flows. One cycle at 0.1 Hz takes 10 s. In those 10 s, 50 Hz runs 50 × 10 = 500 cycles. So at 50 Hz the set moves the same charge 500 times as often, and the current is 500 times bigger." The top of the picture plots the voltage across one core of String B against time, from 0 to 10 s. It is always 76 kV rms, with its 107.5 kV peak marked. At 0.1 Hz one slow cycle fills the 10 s. At 1 Hz there are 10 cycles. At 10 Hz there are 100, drawn as a dense band. At 50 Hz the 500 cycles merge into a solid band, labelled "500 cycles in 10 s". Below, a bar shows the charging current on a scale up to 12.61 A, with its value written beside it. A Frequency stepper is a named control with four settings, in this order: 0.1 Hz; 1 Hz; 10 Hz; 50 Hz. It opens on 50 Hz. There are two readouts. Charging current = 2π × f × 0.528 × 10⁻⁶ × 76 000, shown in A from 1 A up and in mA below. Set supplies, in kVA, = 76 × the current in A. At 50 Hz: 12.61 A and 958.4 kVA. At 10 Hz: 2.52 A and 191.5 kVA. At 1 Hz: 252.13 mA and 19.16 kVA. At 0.1 Hz: 25.21 mA and 1.92 kVA. The prompt: "Step the frequency down from 50 Hz to 0.1 Hz." Read: at 50 Hz one core of String B needs 12.61 A at 76 kV. The set supplies 958.4 kVA. Each step down cuts the current in proportion. At 0.1 Hz the same voltage needs 25.21 mA and 1.92 kVA. That is 500 times less, because the core goes through 500 times fewer cycles. Still: 0.1 Hz, with the 50 Hz bar kept faint beside it for scale. Under the readouts, a second paragraph: "That is the reactance at work. Xc = 1 ÷ 2πfC, so dropping f from 50 Hz to 0.1 Hz raises Xc 50 ÷ 0.1 = 500 times. The current is I = V ÷ Xc = 2πfCV, so it falls 500 times. The power the set supplies, V × I, falls with it." Each formula stays on one line.
+
+Screen 4, The why: long cables and the set. "A VLF set is rated by the capacitance it can drive at each frequency. Take a set that drives 0.75 µF at 0.1 Hz, 1.5 µF at 0.05 Hz and 3.75 µF at 0.02 Hz, up to 200 kV peak. It is a practice set, modelled on a real one.[^2] Use the rating of the set in front of you. The set can only supply so much current. Halve the frequency and each microfarad takes half the current. So the same set drives twice the capacitance. A core's capacitance grows with its length. So a long cable may need a lower frequency, a lower voltage, or both. 0.1 Hz is the standard. Go lower only when the cable is too big a load for the set at 0.1 Hz. The recommended test times are for 0.1 Hz." The picture shows a bar for one core's capacitance, 0.22 µF per km × the length. Three dashed lines mark the set's rating: 0.75 µF at 0.1 Hz, 1.5 µF at 0.05 Hz and 3.75 µF at 0.02 Hz. String B's 2.40 km is marked on the length scale. A Cable length slider runs from 0.5 to 8.0 km in steps of 0.1 km, opening at 2.40 km. There are two readouts. Core capacitance, in µF to 3 places, = 0.22 × length. Frequency the set can use is the highest of 0.1, 0.05 and 0.02 Hz whose rating covers the core. At 0.5 km: 0.110 µF, 0.1 Hz. At 2.40 km: 0.528 µF, 0.1 Hz. At 5.0 km: 1.100 µF, 0.05 Hz. At 8.0 km: 1.760 µF, 0.02 Hz. The set reaches its 0.1 Hz rating near 3.41 km, from 0.75 ÷ 0.22. It reaches its 0.05 Hz rating near 6.82 km, from 1.5 ÷ 0.22. The prompt: "Drag the length from 2.40 km out to 8.0 km." Read: String B's 2.40 km core is 0.528 µF. That is inside the set's 0.75 µF, so it tests at 0.1 Hz. Past about 3.41 km a core is too big for the set at 0.1 Hz, so it drops to 0.05 Hz. Past about 6.82 km it drops to 0.02 Hz. At 8.0 km the core is 1.760 µF. Still: the slider at 8.0 km, with String B's 2.40 km marked. Then, under the picture: "Why not DC? Once a cable is charged, DC needs almost no current. But DC can leave space charge in XLPE. That is charge trapped in the insulation itself. This trapped charge can speed up water trees in healthy XLPE. Standards now discourage DC withstand tests on XLPE.[^3] VLF reverses the polarity every cycle. That cuts the build-up. It is still a compromise. 0.1 Hz does not stress the XLPE exactly as 50 Hz will in service."
+
+Screen 5, Check. "You test String B's core at the same 76 kV, but drop the set from 0.1 Hz to 0.05 Hz. What does the charging current do?" Choices: "It halves, to 12.61 mA"; "It doubles, to 50.42 mA"; "It stays at 25.21 mA". Right, the first: "Half the frequency doubles Xc. The current is V ÷ Xc, so it halves: 25.21 ÷ 2 = 12.61 mA. That is why the set drives twice the capacitance at 0.05 Hz." Wrong, the second: "A lower frequency gives a higher reactance, not a lower one. The core goes through half as many cycles, so it takes half the current." Wrong, the third: "The charge in each cycle stays the same, but the cycles come half as often. So the current halves."
+
+Screen 6, Worked example. Each press shows one more line. "A new cable rated 12/20 kV, tested for installation." The prompt: "Work each line yourself first, then press Show." Line 1: "Before you start: identify, isolate, prove dead, secure and earth. Disconnect the circuit, with no monitoring equipment left on it. Restrict access at both ends. Use only the maker's test leads." Line 2: "U0 is the rated voltage from each core to earth or screen. In 12/20 kV it is the first number: U0 = 12 kV." Line 3: "Lowest level: 1.5 × U0 = 1.5 × 12 = 18.0 kV." Line 4: "Highest level: 2.5 × U0 = 2.5 × 12 = 30.0 kV. So the range is 18.0 to 30.0 kV rms. The client's spec picks the level." Line 5: "A new cable on installation: 0.1 Hz for 60 minutes.[^4] A simple withstand on aged cable would run 30 minutes." Line 6: "It passes if the core holds the voltage for the full 60 minutes with no breakdown." Line 7: "End of test: wait for the display to show discharged. Then apply the discharge stick, then the hook straight after it, then the hand earth. Earths go on core and screen at both ends, and stay on. Charge held in the XLPE can bring the voltage back for minutes or hours after the first discharge. Prove there is no voltage before anyone touches the cable." A note under the lines: "Specs differ on the range. One range in use is 1.5 to 2.5 U0.[^5] IEEE puts installation and acceptance from under 2 U0 up to 3 U0.[^6] IEEE maintenance tests run at about 75% of that. The client's spec sets the level on the job. String B is 38/66 kV, so U0 = 38 kV. For String B, 1.5 to 2.5 U0 is 57.0 to 95.0 kV." Read: on a 12/20 kV cable, U0 is 12 kV. So 1.5 to 2.5 U0 is 18.0 to 30.0 kV rms. A new cable holds the spec's level at 0.1 Hz for 60 minutes. It passes if there is no breakdown. Then discharge it in order: display, discharge stick, hook, hand earth. Earths then go on core and screen at both ends, and stay on. Still: all seven lines shown, with the note.
+
+Screen 7, Section A, question 5 (a). The scenario panel comes first. Parts 4a and 4b carry forward: the sheath test voltage, 8.8 kV, and L2's sheath stress when it tripped, 1.45 kV/mm. Then the test is set out once: "Assume the client asks for the VLF test on all three cores, despite L2's failed sheath test. On a real job you would stop and report L2 first. String B is rated 38/66 kV. That is above 36 kV, so a real spec may ask for a resonant test. This one asks for VLF: 2 U0 as a sine wave at 0.1 Hz, for 60 minutes on each core in turn. These are practice values." The question: "(a) Determine the VLF test voltage for String B's cores." A typed answer, part 5a, in kV: 2 × 38 = 76.0 kV rms. Slips: 132.0, "That uses 66 kV, the voltage between cores. U0 is the voltage to earth, 38 kV."; 38.0, "That is U0 itself. The spec asks for 2 U0."; 107.5, "That is 76 kV as a peak. The test voltage is given in rms." After two misses, the working shows. Then: "76.0 kV rms is 2 U0, which sits inside 57.0 to 95.0 kV. Sets are rated in kV peak. Peak = rms × 1.4142. So the set must reach 76 × 1.4142 = 107.5 kV peak. The practice set's 200 kV peak covers it. On a cable rated above 35 kV, the ends may need terminations fitted to stop flashover.[^7]"
+
+Screen 8, Section A, question 5 (b). Parts 1a and 5a carry forward: one core's capacitance, 0.528 µF, and the test voltage, 76.0 kV. "(b) Determine the charging current one core draws at 0.1 Hz." A typed answer, part 5b, in mA: 2π × 0.1 × 0.528 × 10⁻⁶ × 76 000 = 0.02521 A = 25.21 mA. Slips: 4.01, "The 2π is missing. I = 2πfCV."; 35.66, "That uses the peak voltage. Use the rms test voltage, 76 kV."; 75.63, "That is three cores. Each core is tested on its own." After two misses, the working shows. Then: "At 76 kV the set supplies 76 × 0.02521 = 1.92 kVA."
+
+Screen 9, Section A, question 5 (c). Parts 1a, 5a and 5b carry forward. "(c) Determine the charging current the same core would draw in a 50 Hz test at 76 kV." A typed answer, part 5c, in A: 2π × 50 × 0.528 × 10⁻⁶ × 76 000 = 12.61 A. Slips: 2.01, "The 2π is missing. I = 2πfCV."; 6.30, "That is the core's charging current in service, at U0 = 38 kV. The test runs at 76 kV."; 25.21, "That is the 0.1 Hz current, in mA. At 50 Hz it is 500 times bigger." After two misses, the working shows. Then: "12.61 A is 500 times 25.21 mA. The set would supply 76 × 12.61 = 958.4 kVA, against 1.92 kVA at 0.1 Hz." Then String B's results: "L1 and L3 hold 76 kV for the full 60 minutes. L2 breaks down at minute 12. These are practice values. Each core is discharged and earthed after its test. Afterwards L2 reads 35 Ω from core to screen. It is the same core that had the flat PI. Its sheath would not hold either. Record it. The next job is to find where the fault is." The picture shows three bars along a 60 minute time line. L1 and L3 run the full 60 minutes, each labelled "held". L2 stops at minute 12, in red, labelled "broke down", with "35 Ω core to screen after" beside it.
+
+Screen 10, Section B: "Explain why VLF is used rather than a 50 Hz test on a long cable." A written answer is marked against four points. Any three make a full answer. After one more go, the model answer shows.
+
+Screen 11, Section A, changed numbers. "Another core of the same cable type runs 3.10 km. It is tested at 76 kV and 0.1 Hz. Determine its charging current." A typed answer, in mA: C = 0.22 × 3.10 = 0.682 µF, then 2π × 0.1 × 0.682 × 10⁻⁶ × 76 000 = 32.57 mA. Slips: 25.21, "That is String B's 2.40 km core. Work out this core's capacitance first: 0.22 × 3.10."; 5.18, "The 2π is missing. I = 2πfCV." After two misses, the working shows. Then: "0.682 µF is inside the practice set's 0.75 µF at 0.1 Hz, so 0.1 Hz still works."
+
+Screen 12, Keep this: the summary card, then Finish the lesson.
+
+On the screens with working, a caption says each line is worked from the rounded figures shown before it. Each screen that uses a practice value says so.
+What the model leaves out (the app shows this in its own panel; do not repeat it on the page): Each core is drawn as a pure capacitance. The small leakage current through the XLPE is left out, so the current shown is the charging current alone. At 50 Hz the 500 cycles are drawn as a solid band. They are too many to draw one by one in 10 s. The test set is a practice set modelled on a real one. Real sets differ. String B's figures are practice values.
+Controls (use these ids, ranges and opening values exactly; when the prediction or a check names a setting of a slider, add it to that slider's snap):
+- id "step": Screen, from 0 to 11 in steps of 1, opening at 0
+Outputs: none. No rule computes a number here, so show no readouts beyond plain counts of what is on screen ("4 of 7 at war"): the picture, its labels and the .say line do the teaching.
+Numbers it may show (control = Dan sets it; computed = from the rule; constant = a fixed real value; assumed = an example value, said once as an example in the lead line or a caption, then drawn as a plain value; date = a historical date or fact):
+- Screen, 1 to 12 (the stepper): 0 (control)
+- Recall: the cable's rating, U0, kV: 12 (assumed)
+- Recall: the cable's rating, between cores, kV: 20 (assumed)
+- Low multiple of U0: 1.5 (constant, source [5])
+- High multiple of U0: 2.5 (constant, source [5])
+- Recall: lowest level, kV: 18 (computed)
+- Recall: highest level, kV: 30 (computed)
+- Recall slip: low end with 20 kV, kV: 30 (computed)
+- Recall slip: high end with 20 kV, kV: 50 (computed)
+- IR test voltage from lesson 3, kV d.c.: 5 (assumed)
+- Resonant test frequency, from, Hz: 10 (constant, source [1])
+- Resonant test frequency, to, Hz: 500 (constant, source [1])
+- Above this rating a resonant test may be asked, kV: 36 (constant, source [1])
+- String B's core capacitance (practice value), µF: 0.528 (computed)
+- String B's capacitance per km (typical, as in lesson 1), µF/km: 0.22 (assumed)
+- String B's test voltage, kV rms: 76 (computed)
+- String B's test voltage as a peak, kV: 107.5 (computed)
+- One cycle at 0.1 Hz, s: 10 (computed)
+- Cycles of 50 Hz in 10 s: 500 (computed)
+- Frequency ratio, 50 ÷ 0.1: 500 (computed)
+- Stepper: frequency settings, Hz: 0.1, 1, 10, 50 (control)
+- At 50 Hz: charging current, A: 12.61 (computed)
+- At 50 Hz: set supplies, kVA: 958.4 (computed)
+- At 10 Hz: charging current, A: 2.52 (computed)
+- At 10 Hz: set supplies, kVA: 191.5 (computed)
+- At 1 Hz: charging current, mA: 252.13 (computed)
+- At 1 Hz: set supplies, kVA: 19.16 (computed)
+- At 0.1 Hz: charging current, mA: 25.21 (computed)
+- At 0.1 Hz: set supplies, kVA: 1.92 (computed)
+- Practice set: rating at 0.1 Hz, µF: 0.75 (constant, source [2])
+- Practice set: rating at 0.05 Hz, µF: 1.5 (constant, source [2])
+- Practice set: rating at 0.02 Hz, µF: 3.75 (constant, source [2])
+- Practice set: highest output, kV peak: 200 (constant, source [2])
+- Slider: from, km: 0.5 (assumed)
+- Slider: to, km: 8 (assumed)
+- Slider: step, km: 0.1 (assumed)
+- Slider opens at String B's length (practice value), km: 2.4 (control)
+- At 0.5 km: core capacitance, µF: 0.11 (computed)
+- At 5.0 km: core capacitance, µF: 1.1 (computed)
+- At 8.0 km: core capacitance, µF: 1.76 (computed)
+- Longest core at 0.1 Hz on the practice set, km: 3.41 (computed)
+- Longest core at 0.05 Hz on the practice set, km: 6.82 (computed)
+- Check: lower frequency, Hz: 0.05 (assumed)
+- Check: current at 0.05 Hz, mA: 12.61 (computed)
+- Check slip: current doubled, mA: 50.42 (computed)
+- Installation or acceptance test time, min: 60 (constant, source [4])
+- Simple withstand on aged cable, min: 30 (constant)
+- IEEE: from under, times U0: 2 (constant, source [6])
+- IEEE: up to, times U0: 3 (constant, source [6])
+- IEEE: maintenance, % of acceptance: 75 (constant, source [6])
+- Lines in the worked example: 7 (assumed)
+- String B's rating, U0, kV (practice value): 38 (assumed)
+- String B's rating, between cores, kV (practice value): 66 (assumed)
+- String B: 1.5 U0, kV: 57 (computed)
+- String B: 2.5 U0, kV: 95 (computed)
+- Spec multiple of U0 (practice value): 2 (assumed)
+- Spec test time (practice value), min: 60 (assumed)
+- Carried: sheath test voltage, kV: 8.8 (computed)
+- Carried: L2 sheath stress at the trip, kV/mm: 1.45 (computed)
+- Part 5a slip: 66 kV taken as U0, kV: 132 (computed)
+- Part 5a slip: U0 alone, kV: 38 (computed)
+- Peak to rms factor: 1.4142 (constant)
+- Terminations may be needed above, kV: 35 (constant, source [7])
+- Part 5b: charging current at 0.1 Hz, A: 0.02521 (computed)
+- Part 5b slip: 2π left out, mA: 4.01 (computed)
+- Part 5b slip: peak voltage, mA: 35.66 (computed)
+- Part 5b slip: three cores, mA: 75.63 (computed)
+- Part 5c slip: 2π left out, A: 2.01 (computed)
+- Part 5c slip: in-service current at U0, A: 6.3 (computed)
+- String B: L2 breaks down at (practice value), min: 12 (assumed)
+- String B: L2 core to screen afterwards (practice value), Ω: 35 (assumed)
+- Changed numbers: core length (practice value), km: 3.1 (assumed)
+- Changed numbers: core capacitance, µF: 0.682 (computed)
+- Changed numbers: charging current, mA: 32.57 (computed)
+- Changed numbers slip: 2π left out, mA: 5.18 (computed)
+- Section B: points, of which any make a full answer: 5, any 3 (constant)
+
+## What the checks found (at 340, 720 and 1040 px wide)
+- Error: Uncaught ReferenceError: fRs2 is not defined (body line 200)
+- Error: K.ready() was never called: call it once at the end of the script.
+- Error: There are no K.check(...) assertions: add 3-5 known-answer checks.
+- The page uses K.answer, but the self-test graded no typed answer: test it again with the current kit.
+- The lesson has the written question "b1", but the page never shows it: add K.written({ id: 'b1', into: … }) on its Section B step.
+- Advice: No K.control / K.choice / K.toggle / K.stepper / K.button: the self-test could not exercise the model.
+
+## How to fix the usual problems
+- A thrown error (also from a K.button press or a K.anim step): go to the body line it names; check element ids, variable names and the kit call signatures.
+- NaN or Infinity: guard the maths at the ends of every control's range (division by zero, log of 0, square root of a negative), or start the range where the rule makes sense.
+- A model output that is a list or object: K.model returns single numbers or short strings; keep lists in your own variables.
+- Too wide at 340 px: let rows wrap (flex-wrap), use width:100% and max-width:100%, give SVG a viewBox with width 100%, no fixed widths over 300 px, shorter labels.
+- Text cut off: shorten it or let it wrap, or give it room (a wider box, a bigger viewBox); never cut it off or hide the overflow. SVG labels printed over each other, even by a letter or two: move one, or place them with K.labels. A plot's axis title too long for a phone: shorten it (about 30 characters). A word split across two lines (often at Text size XL): size its grid columns or tiles in rem, not px (minmax(6rem, 1fr)), so they reflow to fewer, wider columns; or use a shorter word.
+- SVG text too small on a phone: font-size 13-16 in a drawing about 340 wide. A line or arrowhead through a label: place the label with K.labels and pass that line in avoid, or stop the line short of it. More labels than room (K.labels says avoid cannot be honoured): label fewer things, or move the names into a key under the drawing or a list beside it.
+- A readout's value printed elsewhere (a label, an aria-label or a plot label that follows it): while Dan answers a check the app hides only the readout and the .say line, so show the number in the readout alone and name the thing elsewhere.
+- Text hard to read (contrast) or a colour name: ink, muted, accent2, accent, warn or good (on-accent2 on navy), as var(--k-…) or K.color set in K.update, so it follows the theme.
+- A blank hole before Dan moves: hide only the answer (a line, a mark, a sentence), never a whole figure.
+- The first control far below the main figure (phone layout): put the visual and its controls together with K.stage(visual, controls), secondary figures below.
+- K.sound: frequencies 20 to 20,000 Hz (200 to 2,000 for anything Dan must hear on a phone), dur above 0 and at most 10 s, gain 0 to 1, a listed type; play it from a K.button press.
+- Navigation, links out, connections or frames: everything stays on this page (no <a href> or forms, no location changes, no WebSocket, XMLHttpRequest or iframes); name sources in words.
+- A failing check: work the expected value out again by hand. Fix whichever is wrong, the model or the check. Never delete a correct check or change its expected answer to pass. A tolerance that was unrealistically tight (a millionth, where square roots or small steps meet rounding) may be widened to a sensible one (a thousandth of the size).
+- Slow updates: sample curves less densely and do not rebuild large parts of the page on every change.
+- Missing ids: use exactly the ids listed; an output must be a key of the object K.model returns.
+- An unlisted web address: delete it, and the {source} that held it.
+- A target out of reach: make the model follow the lesson's rule with the lesson's ranges and opening values, so moving that one control brings the output to the target.
+
+## Sources
+The only web addresses this page may contain, each only as a K.check {source} on a check whose label restates what that source's quote says (a result of your rule, or a fact about your drawing, takes no source; the caption names a source in words). The app rejects any other:
+[1] Offshore resonant test system for 66 kV inter-array cables :: www.hvuk.co.uk (https://www.hvuk.co.uk/l/offshore-resonant-test-system-for-66-kv-inter-array-cables): "IEC 63026 was published in January 2020 and for cables greater than 36 kV stipulates that a test frequency of 10-500 Hz must be used for commissioning."
+[2] VLF TESTING HIGH VOLTAGE CABLES? (https://hvinc.com/wp-content/uploads/2024/05/HV-Cable-Testing-VLF-Models-11.23-revA-May-2024.pdf): "VLF-200CMF 0 - 200 kVac peak 0.75 µF @ 0.10 Hz. – 3.75 µF @ 0.02 Hz."
+[3] INMR: Overview of Cable Testing: State-of-the-Art, Standards & ... (https://www.inmr.com/overview-of-cable-testing-state-of-the-art-standards-technologies): "Use of DC voltage on extruded cable systems for withstand testing has been discouraged by IEEE 400.1, ICEA S-94-649-2004 and IEC 60502-2."
+[4] VLF Series 2023.pdf (https://hvinc.com/wp-content/uploads/2024/02/IEEE-test-voltages.pdf): "The recommended minimum testing time for an installation and/or acceptance withstand test on new cable circuits is 60 min at 0.1 Hz."
+[5] Your subsea cable testing course notes (material:notes#p7): "Installation, acceptance and maintenance tests range from 1.5 – 2.5 U₀"
+[6] VLF Cable Test Voltage IEEE Standard - High Voltage Inc (https://hvinc.com/vlf-cable-test-voltage-ieee-standard): "The voltage levels (installation and acceptance) are based on the most used, worldwide practices of from less than 2 U0 to 3U0, where U0 is the rated rms phase to ground voltage"
+[7] VLF Series 2023.pdf (https://hvinc.com/wp-content/uploads/2024/02/IEEE-test-voltages.pdf): "It should be noted that terminations may need to be added to avoid flashover for installation tests on cables rated above 35 kV."
+
+## Rules for this page
+- There is no guess to protect: show everything from the start (no k-after-move), curves and results included.
+- The lead line says what is drawn, plainly ("Water from a 5 m drop hits the blades of a wheel"), not what to do: the app gives the action above the frame. Example values are said once there ("an example stream: a 5 m drop, 20 kg of water each second"), then the drawing labels them plainly ("5 m"), never "for example" on the drawing.
+- Every label and arrow sits on, or starts from, the thing it is about: a force arrow starts on the part it pushes; a speed arrow on the part that moves. Anything the rule says turns or flows does so (K.anim), at a speed that follows its control.
+- The .say sentence must make sense on its own to someone who has just read the explanation: what is happening on screen now, cause then effect, in everyday words; no term, threshold or comparison the page or the explanation has not named; a number as part of its whole ("353 W of the stream's 981 W is carried off by the water"). Bad: "The buckets move slower than half the jet speed, so the water still leaves going backwards, taking 353 W away with it." Good: "The buckets are moving slowly, so the water bounces off them still moving fast, and carries 353 W of its 981 W away downstream."
+- A key for the main drawing sits inside the drawing; show each quantity once (a bar, a readout or a curve, not all three); every number drawn that is worked out (a speed from a drop) is explained in "What you're looking at", or is left off.
+- Draw the cause the explanation gives, not only its effect, and let Dan cause it (a drag, a push, a switch); include the setting where the effect does not happen.
+- Mark the brief's one quantity on the picture itself, with a label saying what it is and its value (a bracket between the two heights reading "2.4 m"); an output with a readout is marked without its number, which the readout alone shows (the app hides it while Dan answers a check).
+- A shaded band states something true of the axis it spans: inputs across x, outputs across y. To show many inputs giving nearly the same output, shade the narrow output band (regions {y0, y1}).
+- Draw every comparison the explanation makes the same way, in the same place, on the axis where the effect happens. A time period is a bracket or thin band along the time axis, not a tall block.
+- Give each reference line its own look and a label beside it; every styled line is in the key or labelled on the drawing.
+- Draw only what the brief, the rule or the explanation names, with the same names. An extra figure says on itself how to read it: what its line stands for and which way is which.
+- Show only the numbers listed above or computed from the rule, each written the way the explanation writes it (the same rounding).
+- Any example cases you choose are fair and representative, never picked to exaggerate the effect.
+- Money, health and law: show how it works, never advice, and never a guaranteed outcome.
+
+## The house kit (complete API reference)
+You write the BODY of one page: HTML, an optional `<style>`, then one inline `<script>` ending
+with `K.ready()`. It runs in a sandboxed iframe on Dan's phone (about 340 px wide, touch) and
+laptop, with the global `K` and the kit's stylesheet. No network or storage: no web
+addresses, `fetch`, `localStorage`, `alert` or `prompt`.
+
+### Page shape that works
+1. `<p class="lead">`: one line saying what is drawn (the app adds title and action).
+2. The main visual with its controls right under it: `K.stage('#scene', '#controls')` keeps the
+   pair on one phone screen. A choice that re-sorts the picture may sit above it.
+3. `<p class="say">`: one sentence that changes with the state and says why. Then
+   `<div class="k-readouts">` for numbers the drawing does not label.
+4. Secondary figures and anything that grows go below.
+5. `<p class="caption">`: one short sentence, at most 20 words: where the numbers come from ("A
+   sketch, not measured data") or the rule in the explanation's words. No new claim, no law or
+   term the explanation does not teach. The app shows what the model leaves out.
+
+### Keep the answer hidden until Dan moves
+Dan predicts before he plays: open on a setting the question is not about, and hide whatever
+gives the answer away until his first move:
+- class `k-after-move` on any element (a mark, an arrow, a sentence): hidden, its space kept.
+  Hide the answer, not the controls or a whole figure (a blank hole fails the test).
+- `K.readout({..., afterMove: true})` shows "?" until then; plot series and marks take `afterMove: true` too.
+- `K.moved` is true from then on: in `K.update`, write `K.moved ? answer : question`.
+- `K.afterMove(fn)` runs `fn` once at that moment; `K.reveal()` marks it from your handlers.
+
+### The pipeline
+Controls register themselves; their values form `params` = `{id: value}`.
+```
+K.model(fn)        fn(params) -> outputs {name: number | string}. Pure: no DOM, no lists or objects.
+K.update(fn)       fn(params, outputs): draw everything here. More than one is allowed.
+K.at(over)         -> outputs of the model at those params (others take each control's starting value)
+K.check(label, fn, {source?})   fn() must return exactly true
+K.ready()          call once, last: draws the opening state and runs the checks
+K.complete()       at the lesson's end
+K.params()  K.outputs()  K.refresh()   (refresh reruns the pipeline after you change your own state)
+```
+A readout whose id is an output key updates itself.
+
+### Controls
+Every control takes `into` (a selector or element). Ids are unique; use the lesson's ids exactly.
+```
+K.control({id, label, min, max, step, value, unit?, prefix?, fmt?, log?, snap?, hint?, into}) -> {el, get(), set(v)}
+K.choice({id, label, options: [value | {value, label}], value, hint?, into}) -> {el, get, set}
+K.toggle({id, label, value: false, hint?, into}) -> {el, get, set}
+K.stepper({id, steps: [title | {title, text}], value: 0, compact?, label?, into}) -> {el, get, set, setSteps(list)}
+K.button({label, press, secondary?, into}) -> {el, press(), setLabel(text)}
+K.drag(el, {control, toValue(x, y)}) -> {el}
+```
+`control` is a big slider with − / + buttons. Keep `unit` short; `fmt(v)` returns the whole text;
+`log: true` spans decades; `snap: [values]` lands a drag exactly on a setting the prediction or a
+check names. `choice`: 2-8 short named options; `value` is an option's value or its 0-based
+index. `stepper` walks a process with Back / Next (`compact: true` when your diagram shows the
+content). `button` is an action (Send it in): use it, not plain buttons. `drag` lets Dan move
+the thing itself: `toValue` maps the pointer (viewBox units; px from `el`'s top-left for HTML)
+to the control's value; the first touch counts as his move.
+
+### Outputs
+```
+K.readout({id, label, unit?, prefix?, decimals?, fmt?, big?, hint?, afterMove?, into}) -> {el, set(v), get(), text()}
+```
+One rounding everywhere a number appears: `decimals` matching the lesson text, and the `.say`
+sentence built with `K.fmt(v, {decimals})` or `readout.text()`. Labels under 30 characters.
+While Dan answers a lesson check, the app hides that output's readout and the `.say` lines:
+never repeat a readout's value elsewhere (a label, an aria-label).
+```
+K.plot(target, opts) -> {draw(opts), x(v), y(v), invert(px, py), el, canvas}
+```
+- `x`, `y`: `{min, max, label, log?, prefix?, unit?, fmt?, ticks?}`. Leave out `y.min`/`y.max` to fit the data.
+- `series`: `[{fn: x => y | points: [[x, y], ...], label?, color?, dash?, width?, fill?, dots?, gaps?, afterMove?}]`
+- `shade`: `[{between: [a, b], label?, color?, x0?, x1?}]`: fills between two series (by label), a
+  series and a constant, or two functions.
+- `marks`: `[{x, y, label?, color?, guides?, afterMove?}]`: a dot with a label pill; `guides` adds dashed lines to the axes.
+- `regions`: `[{x0, x1, label?} | {y0, y1, label?}]` (a band); `lines`: `[{x | y, label?}]` (a dashed line).
+- `label`: the text alternative; `height`; `after(ctx, plot)` draws extras using `plot.x()`, `plot.y()`.
+
+`draw(opts)` redraws with `opts` over the creation options: call it in `K.update`. Values must be
+finite (`gaps: true` only where a gap is real). Series are navy, then teal; `color: 'muted',
+dash: true` for a baseline.
+```
+K.bars(target, {max?, unit?, prefix?, decimals?, fmt?}) -> {draw(items)}      items: [{label, value, color?}], values >= 0
+K.anim({step(dt, t), reset?, label?, autoplay?, button?, into}) -> {el, play, pause, toggle, reset, playing()}
+```
+`anim` adds a Play button (text `label`); `reset` adds Reset. When a switch, button or drag
+already starts the motion, pass `button: false` and call `play()` from that control: one control
+per action. In `step` advance your state (`dt` in seconds) and redraw; return `false` to stop. To
+drive a slider, keep the exact value yourself (the slider moves in whole steps).
+
+### Sound
+```
+K.sound.tone(hz, {dur?, type?, gain?})   K.sound.chord([hz, ...], {dur?, stagger?})   K.sound.stop()   K.sound.mute(on)
+K.sound.hold(hz, {type?, gain?, max?}) -> {set({hz?, gain?}), stop(), playing()}
+```
+`dur` in seconds (at most 10). Sound plays only from a `K.button` press, never `K.update`; show
+what is sounding. `hold` keeps a tone going while `set()` follows a slider. Phones can't play
+below about 150 Hz: use 200 to 2,000 Hz.
+
+### Drawings and helpers
+```
+K.el(tag, attrs?, ...children)    attrs: class, style, on: {click: fn}, text, html, dataset, any attribute
+K.svg(tag, attrs?, ...children)   the same in the SVG namespace
+K.labels(group, [{x, y, text, anchor?, size?, class?, color?}], {avoid?}) -> [<text>]
+K.stage(visual, controls, {max?, beside?}) -> {el}
+K.fmt(v, {decimals?, sig?, prefix?, unit?, percent?, sign?, compact?}) -> '1,234.5', '−3', '2.5 × 10⁶'
+K.near(a, b, tol)   K.clamp(v, lo, hi)   K.lerp(a, b, t)   K.linspace(a, b, n)   K.color(role, alpha?)
+K.ease(p)   K.arrive(T, t0, dur?)   K.fade(el, a, rise?)
+```
+Give an `<svg>` a viewBox about 340 wide, `width="100%"`, `role="img"` and an `aria-label` that
+follows the state. Text 13-16 units, never under 12 (a phone shows 340 units at about 0.9x). A
+row of N labels gets about 300/N units each; label only what differs. Every label sits on, or
+points to, something drawn. `K.labels` places labels (13 units unless `size`) clear of other
+text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
+Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
+`K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+
+Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
+Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical
+icons joined by a line; whatever the rule says happens (slides, grips, multiplies) happens on screen.
+
+### Colour
+Colour carries meaning. Use these roles as `var(--k-…)` or `K.color('fill2')` (`K.color('accent2',
+0.3)` is see-through); a colour name fails the test.
+- Lines and text: `ink`, `muted` (secondary, comparisons), `accent2` (navy: the main thing,
+  controls), `accent` (teal: small labels, a second series), `warn` (red: warnings and mistakes
+  only), `good` (green: "done" only), `amber-line` (amber lines that must stand out).
+- Fills: `bg` (page), `panel`, `sunk`, `amber` (note box), `hl` (key-term highlighter), `fill1`
+  (area of the main thing), `fill2` (highlighted area, amber), `fill3` (area of a second thing).
+- `cat1`-`cat4` (blue, orange, magenta, aqua): telling equal things apart, never meaning; with a
+  key or labels; cat1 and cat2 first. A thing with a familiar colour (water, fire) never gets
+  another thing's colour: use the nearest role and label it. What is still there stays solid:
+  mark a state such as unused with a label, not by fading it, and key any dashed style.
+- Also `--k-line`, `--k-strong` (borders), `--k-on-accent2` (text on navy), `--k-font`, `--k-r` (radius).
+
+Never describe colours by lightness or hue in words Dan reads ("the dark square"): dark mode
+changes them.
+
+Classes: `muted`, `small`, `k-label` (small teal caps), `term` (key term), `note` (amber box),
+`warn-note`, `panel`, `row`, `grid2`, `big`, `k-btn` (`secondary`), and a legend:
+`<div class="key"><span><i class="swatch" style="background:var(--k-accent2)"></i>Your push</span>
+<span><i class="swatch line dash" style="color:var(--k-muted)"></i>The limit</span></div>`.
+
+### Rules for a great interactive
+- One idea. The answer to Dan's prediction shows within about 3 seconds of his first move (add
+  a K.check that it does). Include something Dan causes and a case that surprises. One or two
+  controls, three at most.
+- Phone first: nothing wider than 340 px, no fixed widths over 300 px, rows wrap, no hover-only
+  information, tap targets at least 44 px. Size tiles and grid columns in rem (`minmax(6rem,
+  1fr)`): text grows a quarter at Text size XL, and no word may split across two lines.
+- Every number shown is a control, computed by the rule shown, a constant from the lesson, an
+  example value named once in the lead, or a date from the lesson. Never invent data, rates or chances.
+- The `.say` sentence describes what is on screen now, plainly and warmly, and reads right at the
+  extremes ("none of the 100"). Never claim Dan did something ("When you slid it to 20"):
+  describe the state, or write conditionally ("Push it past 20 and…").
+- 3-5 `K.check` known answers worked out by hand: an edge case, a shape fact (rises, halves,
+  always last), and one answer from outside your formula. `source` may ONLY be a URL from the
+  lesson's own sources, and only on a check whose label restates what that source's quote says;
+  a result of your rule, or a fact about your drawing, takes none. Compare numbers with
+  `K.near(a, b, tol)`: tolerance about a millionth of the size, a thousandth where rounding meets roots.
+- `K.anim` for motion, never timers: soft, unhurried, nothing popping in. Parts arrive about 0.6
+  s apart by `K.fade(el, K.arrive(T, t0))`; travel and growth use `K.ease`; a demonstration takes
+  3-5 s. No `vh` units, `position: fixed` or `height: 100%`.
+- Ideas without numbers (mechanism, process, structure, history, concept): prefer a timeline
+  slider, a named choice, a sorter or a drag; use `K.stepper` only when every step changes the
+  drawing. Checks assert order and structure facts.
+- A timeline runs forward: a slider rising left to right, its `fmt` showing the date (−500 as
+  "500 BC"), or a stepper of named events in order. A lesson's calendar-year control keeps its
+  range, its `fmt` showing the year; years after the first date are for new controls. Each dated
+  event appears as he reaches its date.
+
+### The self-test
+Before Dan sees it, the app loads your body 340, 720 and 1040 px wide, runs every check, moves
+every control, button, animation and drag, reveals the after-move parts, and looks again at Text
+size XL and in the other theme. It fails on an exception, NaN or undefined on the page, an update
+over 150 ms, sideways overflow, text cut off or over other text, SVG text under 11 px on a phone,
+a line or arrowhead through a label, text under 3:1 contrast with what is behind it, a colour
+name, a blank hole until a move, or no `K.ready()`.
+
+### Example
+```html
+<p class="lead">Lengthen the string and watch each swing take longer.</p>
+<div id="plot"></div>
+<div class="k-controls" id="controls"></div>
+<p class="say" id="say"></p>
+<div class="k-readouts" id="outs"></div>
+<p class="caption">Small swings only; g = 9.81 m/s² is gravity at the Earth's surface.</p>
+<script>
+  const g = 9.81;
+  const period = (L) => 2 * Math.PI * Math.sqrt(L / g);
+  K.control({ id: 'L', label: 'String length', min: 0.1, max: 3, step: 0.05, value: 1, unit: 'm', snap: [2], into: '#controls' });
+  K.stage('#plot', '#controls');
+  K.readout({ id: 'T', label: 'One full swing takes', unit: 's', decimals: 2, into: '#outs' });
+  const plot = K.plot('#plot', { x: { min: 0, max: 3, label: 'Length (m)' }, y: { min: 0, max: 4, label: 'Period (s)' } });
+  K.model((p) => ({ T: period(p.L) }));
+  K.update((p, o) => {
+    plot.draw({ series: [{ fn: period }], marks: [{ x: p.L, y: o.T, guides: true }] });
+    document.getElementById('say').textContent = !K.moved ? 'Make the string four times longer: how much longer is each swing?'
+      : 'A ' + K.fmt(p.L, { decimals: 2 }) + ' m string swings there and back every ' + K.fmt(o.T, { decimals: 2 }) + ' s. Four times the length only doubles that.';
+  });
+  K.check('No length, no swing time', () => K.near(period(0), 0));
+  K.check('A seconds pendulum (2 s per swing) is 0.994 m long', () => K.near(period(0.994), 2, 0.002),
+    { source: 'https://en.wikipedia.org/wiki/Seconds_pendulum' });
+  K.check('Four times the length doubles the period', () => K.near(K.at({ L: 2 }).T / K.at({ L: 0.5 }).T, 2, 1e-9));
+  K.ready();
+</script>
+```
+
+
+## The body that failed
+The body you just wrote (/home/user/Study-App/build/electrical/subsea-cable-testing/i5.body40.x.html). You already have it; it is not repeated here. Return the complete corrected body.
+
+## Output
+Return ONLY the complete corrected body: HTML elements, an optional <style>, then one inline <script> that ends with K.ready(). No <html>, <head> or <body> tags, no markdown fences, no commentary before or after. Keep it under 40 KB.
