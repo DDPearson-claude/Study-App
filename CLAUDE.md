@@ -20,6 +20,33 @@ changing code; it is the contract between modules.
 - Light mode by default; dark mode and text size live in reading settings. Phone first (360 px), desktop equally good.
 - Nothing ever gets in the way: today's study is one tap away; no guilt mechanics.
 
+## How to explain: copy this breakdown (Dan, 7 Dec 2026)
+Dan found a lesson screen hard to follow ("written very poorly") and preferred how Gemini broke the
+same topic down. Use its tone and process for every explanation: lesson screens, hints, worked
+answers, Ask Claude replies, and these chats. Its breakdown of a crammed logs screen went like this:
+1. **Say plainly what was wrong first**, then fix it: "this jams two separate ideas together and
+   explains the main rule in a needlessly roundabout way."
+2. **Split the topic into a few numbered parts, one idea each, with a plain heading** that says what
+   the part is for: "1. What a logarithm is", "2. The power rule (the rule the example actually
+   uses)", "3. The worked example, step by step".
+3. **Define a new idea as an everyday question**, then read each symbol out in words: "A logarithm is
+   just a backwards way of asking: what power do I need?" "2³ = 8 says 2 to the power of 3 equals 8."
+   "log₂ 8 = 3 asks: what power of 2 gives me 8? The answer is 3."
+4. **Say what is needed and what is not**: flag background the question does not use.
+5. **State the rule directly, as a rule to remember**, in one line and its general form
+   (log(pᵃ) = a log p: "any exponent inside a log can drop down to the front and multiply"). No
+   detours or proofs by substitution; at most one short sentence of why.
+6. **Show the rule straight away on the example's own terms**: 6 log p² = 6 × 2 log p = 12 log p.
+7. **Work an example as numbered steps, each one action with a short imperative name** ("Drop the
+   powers to the front", "Combine like terms on the top", "Cancel log p"), and **write the whole
+   expression again after every step**, so nothing happens off the page.
+8. **Tie each step to something he already knows**: "treat log p like an x, so 12x − 6x = 6x".
+9. **End on the result, then offer a similar problem to try.**
+Tone: warm, direct and confident, talking to him as "you"; short sentences; "just" where a thing
+really is simple; no hedging and no showing off. "First principles" (above) means starting from what
+he knows, not proving every rule. In a lesson, one screen holds one of these parts; the picture
+carries the numbered steps and the rewritten expression, and the words say the same in order.
+
 ## Dan's background (Dan, 18 Oct 2026)
 Every course brief starts from this: never re-teach what these cover, pitch above it, and use it for examples.
 - A submariner (Dan, 24 Oct: "Remember I'm a submariner"): "at sea" means a submarine, not a surface ship. Pick

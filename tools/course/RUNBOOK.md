@@ -257,7 +257,10 @@ A reader who wrote none of it reads `$D/I.lesson.verified.json` with the passing
 film) and
 scores the lesson 1-5 on: the idea lands (he could say it back); the why is complete (no skipped
 step); the interactive shows the cause; the trade comparison is honest (its "breaks" is true);
-nothing invented or absolute; it reads as a pleasure. Below 4 on any count, one more rewrite
+nothing invented or absolute; it reads as a pleasure; it is broken down the way CLAUDE.md's "How to
+explain" says (Dan, 7 Dec: one idea a screen, a new idea as an everyday question, the rule stated
+plainly with no detour, worked examples as numbered steps with the expression written again after
+each, tied to what he knows). Below 4 on any count, one more rewrite
 round (steps 3-5 for what changed). Saved as `$D/I.review.json`.
 
 ## 6b. The dossier's still guide (steps lessons)
