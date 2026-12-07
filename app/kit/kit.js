@@ -834,8 +834,10 @@
     c.setSteps = function (list) { steps = norm(list); value = clamp(value, 0, steps.length - 1); paint(); return c; };
     c.sweep = function () {
       var n = steps.length;
-      if (n <= 24) return K.linspace(0, n - 1, Math.max(n, 2)).map(Math.round).filter(function (v, i, a) { return a.indexOf(v) === i; });
-      return K.linspace(0, n - 1, 24).map(Math.round);
+      // Every step, so the self-test sees every screen of a long steps lesson (a typed answer on a
+      // step the sweep skipped would read as on no step); a very long run is sampled at 64.
+      if (n <= 64) return K.linspace(0, n - 1, Math.max(n, 2)).map(Math.round).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      return K.linspace(0, n - 1, 64).map(Math.round);
     };
     c.values = function () { return steps.map(function (s, i) { return i; }); };
     c.info = function () { return { id: c.id, kind: 'stepper', label: o.label || c.id, min: 0, max: steps.length - 1, step: 1, steps: steps.map(function (s) { return s.title; }), value: value }; };
