@@ -1,0 +1,1557 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  /* The progress dots stay on one row, each the same width. */
+  .pz .k-dots { flex-wrap: nowrap; gap: 4px; }
+  .pz .k-dots i { min-width: 0; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.06rem; font-weight: 400; line-height: 1.6; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; touch-action: pan-y; }
+  /* Labels carry a halo of what is behind them, so a line passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene text.onp { stroke: var(--k-panel); }
+  .scene * { pointer-events: none; }
+  /* Waves against time. */
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .axis { stroke: var(--k-muted); stroke-width: 1.3; }
+  .scene .zero { stroke: var(--k-muted); stroke-width: 1; }
+  .scene .cv { fill: none; stroke: var(--k-accent2); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .sup { fill: none; stroke: var(--k-ink); stroke-width: 1.8; stroke-linejoin: round; }
+  .scene .refw { fill: none; stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 6 4; }
+  .scene .hump { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .rmsl { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 7 4; }
+  .scene .guide { stroke: var(--k-muted); stroke-width: 1.3; stroke-dasharray: 3 4; }
+  .scene .brk { fill: none; stroke: var(--k-ink); stroke-width: 1.4; }
+  .scene .arc { fill: none; stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .dc { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .dk { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .dh { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .dm { fill: var(--k-bg); stroke: var(--k-muted); stroke-width: 2; }
+  /* Phasors: v1 solid, v2 dashed, the sum bold navy; v2 as it was, before turning, faint. */
+  .scene .arA { stroke: var(--k-ink); stroke-width: 3; }
+  .scene .arB { stroke: var(--k-ink); stroke-width: 2.6; stroke-dasharray: 6 4; }
+  .scene .arS { stroke: var(--k-accent2); stroke-width: 4.5; }
+  .scene .arG { stroke: var(--k-muted); stroke-width: 1.8; stroke-dasharray: 3 4; }
+  .scene .hdA { fill: var(--k-ink); }
+  .scene .hdS { fill: var(--k-accent2); }
+  .scene .hdG { fill: var(--k-muted); }
+  .scene .ext { stroke: var(--k-muted); stroke-width: 1.4; stroke-dasharray: 3 3; }
+  .scene .ring0 { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .wA { fill: none; stroke: var(--k-ink); stroke-width: 1.8; stroke-linejoin: round; }
+  .scene .wB { fill: none; stroke: var(--k-ink); stroke-width: 1.8; stroke-dasharray: 6 4; }
+  .scene .wS { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  /* The voltage triangle: VR and the supply in ink, the output VC in navy. */
+  .scene .vr { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .vc { stroke: var(--k-accent2); stroke-width: 2.8; }
+  .scene .vs { stroke: var(--k-ink); stroke-width: 3; }
+  .scene .zl { stroke: var(--k-ink); stroke-width: 2; }
+  /* The sum arrow's up and across parts: dashed navy, like the sum they make. */
+  .scene .cmp { stroke: var(--k-accent2); stroke-width: 2; stroke-dasharray: 5 3; }
+  /* Circuits. */
+  .scene .wire2 { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .wire1 { stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .res { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .plate { stroke: var(--k-ink); stroke-width: 3; }
+  .scene .src, .scene .meter, .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .sinei { fill: none; stroke: var(--k-ink); stroke-width: 1.6; }
+  .scene .coil { fill: none; stroke: var(--k-ink); stroke-width: 2; }
+  .scene .core { stroke: var(--k-ink); stroke-width: 1.5; }
+  .scene .dio path { fill: var(--k-ink); stroke: var(--k-ink); stroke-width: 1; }
+  .scene .dio line { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .stage { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1; }
+  .scene .chv { fill: var(--k-muted); }
+  /* Text. */
+  .scene .t { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .al { font: 600 14px var(--k-font); fill: var(--k-ink); }
+  .scene .mu, .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .ky { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
+  .scene .big { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  /* Formula triangles (VIR with Z, rms, ω = 2πf, SOH CAH TOA): the outline, and the part covered. */
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  /* The red outline that marks the slipped line once it is found. */
+  .scene .slipbox { fill: none; stroke: var(--k-warn); stroke-width: 1.8; }
+  /* The working under a picture, row by row, with a bar down its left. */
+  .ro { position: relative; padding: 4px 0 4px 15px; }
+  .ro .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--k-accent2); }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .end { font-weight: 700; color: var(--k-accent2); }
+  .ro .bad { color: var(--k-warn); }
+  .outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 8px; }
+  .ctl { display: grid; gap: 12px; }
+  /* The four steppers sit two by two under the readouts, so the arrows stay in view while he turns them. */
+  .ctl.ph { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; row-gap: 4px; }
+  .ctl.ph .k-field-label { flex-basis: 4em; }
+  .ctl.ph .k-slide { gap: 4px; }
+  .ctl.ph .k-nudge { width: 30px; height: 30px; }
+  .ctl.ph > :last-child { grid-column: 1 / -1; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.05rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">Sine waves, phasors and a DC supply.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 300" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="k-readouts outs" id="outs"></div>
+    <div class="ctl ph" id="c-ph"></div>
+    <div class="ctl" id="c-dc"></div>
+    <p class="say" id="say"></p>
+    <div class="row" id="tools"></div>
+    <div class="k-readouts outs" id="qouts"></div>
+    <div class="k-readouts outs" id="douts"></div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="answers" id="answers"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every value is an example. The parts are ideal, and the supply's traces are sketches of their shape.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  const RAD = Math.PI / 180, DEG = 180 / Math.PI, SQ2 = Math.SQRT2;
+  const sinD = (d) => Math.sin(d * RAD), cosD = (d) => Math.cos(d * RAD);
+  // An angle in degrees brought into (−180°, 180°].
+  function norm(a) { let x = (((a + 180) % 360) + 360) % 360 - 180; if (x <= -180 + 1e-9) x += 360; return x; }
+  const angF = (v) => (v > 0 ? '+' : '') + num(v, 0) + '°';
+  // The lesson's sources; each check that cites one restates its quote.
+  const SRC_UNSW = 'https://www.animations.physics.unsw.edu.au/jw/AC.html';
+  const SRC_BAS = 'https://un.uobasrah.edu.iq/lectures/6906.pdf';
+  const SRC_ADI = 'https://wiki.analog.com/university/courses/electronics/text/chapter-6';
+
+  // ---------- the rules (pure) ----------
+  // v = Vm sin(ωt + φ), t in ms here.
+  const W1 = { vm: 80, w: 100 * Math.PI, ph: 0.785 };            // the example wave
+  const W2 = { vm: 100, w: 50 * Math.PI, ph: -0.523 };           // the puzzles' wave
+  const vAt = (W, ms) => W.vm * Math.sin(W.w * ms / 1000 + W.ph);
+  const fOf = (W) => W.w / (2 * Math.PI);                         // f = ω ÷ 2π
+  const TmsOf = (W) => 1000 / fOf(W);                             // T = 1 ÷ f, in ms
+  const peakMs = (W, k) => ((((Math.PI / 2 - W.ph) / W.w * 1000) % TmsOf(W)) + TmsOf(W)) % TmsOf(W) + k * TmsOf(W);
+  const toDeg = (r) => r * DEG;                                   // × 180 ÷ π
+  const xcOf = (f, uF) => 1 / (2 * Math.PI * f * uF * 1e-6);     // XC = 1 ÷ (2πfC)
+  const zOf = (R, X) => Math.hypot(R, X);                         // Z = √(R² + XC²)
+  const lagOf = (R, X) => Math.atan(R / X) * DEG;                 // the lag across C = tan⁻¹(R ÷ XC)
+  // Two phasors added: x and y parts, then size and angle (the angle put in its own quadrant).
+  function sumOf(a, pa, b, pb) {
+    const x = a * cosD(pa) + b * cosD(pb), y = a * sinD(pa) + b * sinD(pb), L = Math.hypot(x, y);
+    let phi = Math.atan2(y, x) * DEG;
+    if (phi <= -180 + 1e-9) phi += 360;
+    return { x, y, L, phi };
+  }
+  // The example figures, as the lesson rounds them.
+  const grp = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');   // 458735 -> 458,735
+  const X47 = +xcOf(50, 4.7).toFixed(1);            // 677.3 Ω
+  const Z1 = +zOf(1000, X47).toFixed(1);            // 1207.8 Ω
+  const I1 = +(10 / Z1 * 1000).toFixed(2);          // 8.28 mA
+  const VC1 = +(I1 / 1000 * X47).toFixed(2);        // 5.61 V peak
+  const VR1 = I1 / 1000 * 1000;                     // 8.28 V across R, for the triangle's shape
+  const LAG1 = +lagOf(1000, X47).toFixed(1);        // 55.9°
+  const LAGT1 = +(LAG1 / 360 * 20).toFixed(1);      // 3.1 ms
+  const EX_ADD = sumOf(60, 0, 80, -60);             // 121.7 V at −34.7°
+  const EX_SUB = sumOf(40, 0, 90, 140);             // 64.7 V at 116.6°
+  const TF_PK = +(12 * SQ2).toFixed(1);             // 17.0 V
+  // The typed answers, worked from the rules.
+  const A_T = +TmsOf(W2).toFixed(0);                // 40 ms
+  const A_PH = +toDeg(0.523).toFixed(1);            // 30.0°
+  const A_V0 = +vAt(W2, 0).toFixed(1);              // −49.9 V
+  const X10 = +xcOf(50, 10).toFixed(1);             // 318.3 Ω
+  const A_Z = +zOf(500, X10).toFixed(1);            // 592.7 Ω
+  const I2 = +(20 / A_Z * 1000).toFixed(1);         // 33.7 mA
+  const A_VC = +(I2 / 1000 * X10).toFixed(1);       // 10.7 V peak
+  const VR2 = I2 / 1000 * 500;                      // 16.85 V across R
+  const A_LAG = +lagOf(500, X10).toFixed(1);        // 57.5°
+  const LAGT2 = +(A_LAG / 360 * 20).toFixed(1);     // 3.2 ms
+  const SQ = sumOf(50, 0, 100, -30), A_S = +SQ.L.toFixed(1), A_SA = +SQ.phi.toFixed(1);     // 145.5 V, −20.1°
+  const DQ = sumOf(120, 0, 200, 135), A_DS = +DQ.L.toFixed(1), A_DA = +DQ.phi.toFixed(1);   // 143.0 V, 98.6°
+  const A_RMS = +(A_VC / SQ2).toFixed(1);           // 7.6 V
+  // Spot the slip: a test rig puts 35 sin ωt and 60 sin(ωt + 140°) in series. The working finds
+  // v1 + v2. Slipped, line 3 leaves tan⁻¹'s answer where the calculator puts it, though x is
+  // negative; the other lines follow their rules on the lines above, as written.
+  const SP = { a: 35, b: 60, p: 140 }, SLIP = 3;
+  function spotWork(slip) {
+    const x = +(SP.a + SP.b * cosD(SP.p)).toFixed(2), y = +(SP.b * sinD(SP.p)).toFixed(2);   // as the lines show them
+    const raw = Math.atan(y / x) * DEG, ang = +(slip ? raw : raw + (x < 0 ? 180 : 0)).toFixed(1), L = +Math.hypot(x, y).toFixed(1);
+    return { x, y, ang, L, lines: [
+      'x = ' + SP.a + ' + ' + SP.b + ' cos ' + SP.p + '° = ' + num(x, 2),
+      'y = ' + SP.b + ' sin ' + SP.p + '° = ' + num(y, 2),
+      'angle = tan⁻¹(' + num(y, 2) + ' ÷ ' + num(x, 2) + ')' + (slip ? '' : ' + 180°') + ' = ' + num(ang, 1) + '°',
+      'size = √(' + num(Math.abs(x), 2) + '² + ' + num(Math.abs(y), 2) + '²) = ' + num(L, 1) + ' V',
+    ] };
+  }
+  const SPL = spotWork(true), SPOK = spotWork(false);
+  // The main screen's steppers.
+  const PH = { vmin: 10, vmax: 100, vstep: 10, amin: -180, amax: 180, astep: 20 };
+  // The supply's sketch: humps from the rectifier, and the capacitor charging to each peak and
+  // draining into the load between them (a light load drains slowly, a heavy one fast).
+  const DCM = {};
+  function dcTrace(half, load) {
+    const key = (half ? 'h' : 'b') + load;
+    if (DCM[key]) return DCM[key];
+    const tau = load === 'heavy' ? 0.025 : 0.08, dt = 0.0002, pts = [];
+    const hump = (t) => { const s = Math.sin(2 * Math.PI * 50 * t); return half ? Math.max(0, s) : Math.abs(s); };
+    let v = 0;
+    for (let k = -200; k <= 200; k++) {
+      const t = k * dt, h = hump(t);
+      v = Math.max(h, v * Math.exp(-dt / tau));
+      if (k >= 0) pts.push([t * 1000, h, v]);
+    }
+    let lo = Infinity, hi = -Infinity;
+    pts.forEach((q) => { if (q[2] < lo) lo = q[2]; if (q[2] > hi) hi = q[2]; });
+    DCM[key] = { pts, lo, hi, rip: hi - lo };
+    return DCM[key];
+  }
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const STEPS = [
+    { show: true, pic: 'w1', part: 'eq', name: 'Reading the equation', dur: 3.8,
+      text: 'What does a sine wave\'s equation tell you? Read it one symbol at a time: v = Vm sin(ωt + φ). v is the voltage at time t. Vm, the number in front of sin, is the *amplitude*: the peak, in volts. ω, said "omega", is the number in front of t. It says how fast the wave turns. φ, said "phi", is the number at the end of the bracket. It says where the wave starts. Here, Vm = ' + W1.vm + ' V, ω = 100π rad/s and φ = ' + W1.ph + ' rad.',
+      still: () => settle() },
+    { show: true, pic: 'w1', part: 'pk', name: 'The peak and the rms', dur: 4.0,
+      text: 'How big is this wave? Its peak is ' + W1.vm + ' V, but a meter reads the *rms* instead. The rule: rms = peak ÷ √2. As a triangle, peak sits on top, with rms and √2 side by side below. Cover rms: rms = peak ÷ √2 = ' + W1.vm + ' ÷ √2 = ' + num(W1.vm / SQ2, 1) + ' V. Cover peak to go back: peak = rms × √2. Your 230 V mains is an rms figure, so it peaks at 230 × √2 = ' + num(230 * SQ2, 1) + ' V.',
+      rows: ['1. Cover rms: rms = peak ÷ √2', '2. Divide: ' + W1.vm + ' ÷ √2 = ' + num(W1.vm / SQ2, 1) + ' V',
+        { s: '3. For your mains, cover peak: 230 × √2 = ' + num(230 * SQ2, 1) + ' V', end: true }],
+      still: () => stillWork() },
+    { show: true, pic: 'w1', part: 'per', name: 'How fast it repeats', dur: 4.0,
+      text: 'Next, how often does it repeat? ω is in radians a second. One full cycle is 2π radians, so ω = 2πf. As a triangle, ω sits on top, with 2π and f side by side below. The period T is the time for one cycle: T = 1 ÷ f. First, read ω: 100π rad/s. Next, cover f: f = 100π ÷ 2π = ' + num(fOf(W1), 0) + ' Hz, your mains frequency. Last, turn it over: T = 1 ÷ ' + num(fOf(W1), 0) + ' = ' + num(TmsOf(W1) / 1000, 2) + ' s = ' + num(TmsOf(W1), 0) + ' ms.',
+      rows: ['1. Read ω: ω = 100π = ' + num(W1.w, 1) + ' rad/s', '2. Cover f: f = ω ÷ 2π = 100π ÷ 2π = ' + num(fOf(W1), 0) + ' Hz',
+        { s: '3. Turn it over: T = 1 ÷ ' + num(fOf(W1), 0) + ' = ' + num(TmsOf(W1) / 1000, 2) + ' s = ' + num(TmsOf(W1), 0) + ' ms', end: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'w2', name: 'Its period', rdur: 0.8,
+      ans: 'per', alabel: 'Period', unit: 'ms', answer: A_T, decimals: 0, want: '40 ms', mark: 'T = 40 ms',
+      slips: [{ value: 20, hint: '50π is ω. Divide by 2π: f = 25 Hz.' }, { value: 6.4, hint: 'Find f = ω ÷ 2π first, then T = 1 ÷ f.' },
+        { value: 0.04, hint: 'That is in seconds. Multiply by 1,000 for ms.' }, { value: 25, hint: 'That is f, in Hz. The period is 1 ÷ f.' }],
+      task: 'v = 100 sin(50πt − 0.523). What is its period, in ms?',
+      hint: 'First cover f in the ω = 2πf triangle: f = ω ÷ 2π. Then turn it over: T = 1 ÷ f. More in AC circuits, lesson 1, AC from a turning coil.',
+      why: 'First, read ω: 50π = ' + num(W2.w, 1) + ' rad/s. Next, cover f in the triangle: f = ω ÷ 2π = 50π ÷ 2π = ' + num(fOf(W2), 0) + ' Hz. Then turn it over: T = 1 ÷ ' + num(fOf(W2), 0) + ' = ' + num(TmsOf(W2) / 1000, 2) + ' s. Last, ms is one rung down the prefix ladder: ' + num(TmsOf(W2) / 1000, 2) + ' × 1000 = ' + A_T + ' ms.' },
+    { show: true, pic: 'ph', name: 'The phase angle', dur: 3.4,
+      text: 'Does this wave peak before or after a plain sine? φ tells you. It is the *phase angle*, in radians. The rule: degrees = radians × 180 ÷ π. A plus sign means the wave peaks early, so it *leads*. A minus sign means it *lags*. First, read φ: +' + W1.ph + ' rad. Next, turn it into degrees: ' + W1.ph + ' × 180 ÷ π = ' + num(toDeg(W1.ph), 1) + '°. Last, read the sign: plus, so it leads by ' + num(toDeg(W1.ph), 1) + '°.',
+      rows: ['1. Read φ: φ = +' + W1.ph + ' rad', '2. Turn it into degrees: ' + W1.ph + ' × 180 ÷ π = ' + num(toDeg(W1.ph), 1) + '°',
+        { s: '3. Read the sign: plus, so it leads by ' + num(toDeg(W1.ph), 1) + '°', end: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'phq', name: 'Its phase', rdur: 0.8,
+      ans: 'pha', alabel: 'Phase angle', unit: '°', answer: -A_PH, decimals: 1, want: '−30.0°', mark: '−30.0°',
+      slips: [{ value: 30, hint: 'Keep the sign. A minus sign means the wave lags.' }, { value: 0.5, hint: 'That is radians. Multiply by 180 ÷ π.' }, { value: -0.5, hint: 'That is radians. Multiply by 180 ÷ π.' },
+        { value: 94.1, hint: 'Divide by π as well: × 180 ÷ π.' }, { value: -94.1, hint: 'Divide by π as well: × 180 ÷ π.' }],
+      task: 'For v = 100 sin(50πt − 0.523), what is the phase angle in degrees, to one place? Keep its sign.',
+      hint: 'First pick out φ, the number at the end of the bracket. Then multiply by 180 ÷ π. More in Trigonometry, lesson 5, Radians: angle as arc over radius.',
+      why: 'First, read φ: −0.523 rad. Next, turn it into degrees: −0.523 × 180 ÷ π = ' + num(-A_PH, 1) + '°. Last, read the sign: minus, so the wave lags the reference by ' + num(A_PH, 1) + '°.' },
+    { show: true, pic: 'inst', name: 'The value at an instant', dur: 3.2,
+      text: 'What is the voltage at one instant? Just put that time into the equation. The bracket is in radians, so set your calculator to radians first. Take t = 2 ms. Seconds are one rung up the prefix ladder: 2 ÷ 1000 = 0.002 s. First, work out the bracket: 100π × 0.002 + ' + W1.ph + ' = ' + num(W1.w * 0.002 + W1.ph, 3) + ' rad. Next, take its sine: sin ' + num(W1.w * 0.002 + W1.ph, 3) + ' = ' + num(Math.sin(W1.w * 0.002 + W1.ph), 3) + '. Last, multiply by the ' + W1.vm + ' V peak: ' + W1.vm + ' × ' + num(Math.sin(W1.w * 0.002 + W1.ph), 3) + ' = ' + num(vAt(W1, 2), 1) + ' V. In degrees mode, the same keys give ' + W1.vm + ' × sin ' + num(W1.w * 0.002 + W1.ph, 3) + '° = ' + num(W1.vm * sinD(+(W1.w * 0.002 + W1.ph).toFixed(3)), 1) + ' V, which is wrong.',
+      rows: ['1. One rung up, ms to s: 2 ÷ 1000 = 0.002 s', '2. Work out the bracket: 100π × 0.002 + ' + W1.ph + ' = ' + num(W1.w * 0.002 + W1.ph, 3), '3. Take its sine, in radians: sin(' + num(W1.w * 0.002 + W1.ph, 3) + ') = ' + num(Math.sin(W1.w * 0.002 + W1.ph), 3),
+        { s: '4. Multiply by the peak: v = ' + W1.vm + ' × ' + num(Math.sin(W1.w * 0.002 + W1.ph), 3) + ' = ' + num(vAt(W1, 2), 1) + ' V', end: true },
+        { s: '~In degrees mode: ' + W1.vm + ' × sin(' + num(W1.w * 0.002 + W1.ph, 3) + '°) = ' + num(W1.vm * sinD(+(W1.w * 0.002 + W1.ph).toFixed(3)), 1) + ' V~', bad: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'instq', name: 'Its value at t = 0', rdur: 0.8,
+      ans: 'v0', alabel: 'v at t = 0', unit: 'V', answer: A_V0, decimals: 1, accept: [-50], want: '−49.9 V', mark: '−49.9 V',
+      slips: [{ value: -0.9, hint: 'Your calculator is in degrees. The bracket is in radians.' }, { value: 49.9, hint: 'The sine of a negative angle is negative.' },
+        { value: 50, hint: 'The sine of a negative angle is negative.' }, { value: 0, hint: 'At t = 0 the bracket is −0.523, not zero.' }],
+      task: 'What is v = 100 sin(50πt − 0.523) at t = 0, in V to one place?',
+      hint: 'First put t = 0 into the bracket, with your calculator in radians. More in Trigonometry, lesson 3, Round the circle: any angle.',
+      why: 'First, put t = 0 in the bracket: 50π × 0 − 0.523 = −0.523. Next, take its sine, in radians: sin(−0.523) = ' + num(Math.sin(-0.523), 3) + '. Last, multiply by the peak: 100 × ' + num(Math.sin(-0.523), 3) + ' = ' + num(A_V0, 1) + ' V.' },
+    { show: true, pic: 'xc', name: "A capacitor's reactance", dur: 3.2,
+      text: 'How hard does a capacitor push back against AC? That push-back is its *reactance*, XC, in ohms. Treat it like a resistance. The rule: XC = 1 ÷ (2πfC). So a bigger f or C gives a smaller XC. Take 4.7 μF at 50 Hz. First, F is two rungs up the prefix ladder from μF: 4.7 ÷ 1000 ÷ 1000 = 4.7 × 10⁻⁶ F. Next, multiply out the bottom: 2π × 50 × 4.7 × 10⁻⁶ = ' + num(2 * Math.PI * 50 * 4.7e-6, 7) + '. Last, turn it over: XC = 1 ÷ ' + num(2 * Math.PI * 50 * 4.7e-6, 7) + ' = ' + num(X47, 1) + ' Ω.',
+      rows: ['1. Two rungs up, μF to F: 4.7 ÷ 1000 ÷ 1000 = 4.7 × 10⁻⁶ F', '2. Multiply out the bottom: 2π × 50 × 4.7 × 10⁻⁶ = ' + num(2 * Math.PI * 50 * 4.7e-6, 7),
+        { s: '3. Turn it over: XC = 1 ÷ ' + num(2 * Math.PI * 50 * 4.7e-6, 7) + ' = ' + num(X47, 1) + ' Ω', end: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'xcq', name: 'A 10 μF capacitor', rdur: 0.8,
+      ans: 'xc', alabel: 'Reactance', unit: 'Ω', answer: X10, decimals: 1, want: '318.3 Ω', mark: '318.3 Ω',
+      slips: [{ value: 2000, hint: 'XC = 1 ÷ (2πfC). The 2π is missing.' }, { value: 0.3, hint: 'Micro is 10⁻⁶, not 10⁻³.' }],
+      task: 'A 10 μF capacitor sits on a 50 Hz supply. What is its reactance, in Ω to one place?',
+      hint: 'First go two rungs up the prefix ladder: 10 μF = 10 ÷ 1000 ÷ 1000 F. Then use XC = 1 ÷ (2πfC). More in AC circuits, lesson 6, Series RL and RC: impedance you can measure.',
+      why: 'First, F is two rungs up from μF: 10 ÷ 1000 ÷ 1000 = 10 × 10⁻⁶ F. Next, multiply out the bottom: 2π × 50 × 10 × 10⁻⁶ = ' + num(2 * Math.PI * 50 * 10e-6, 6) + '. Last, turn it over: XC = 1 ÷ ' + num(2 * Math.PI * 50 * 10e-6, 6) + ' = ' + num(X10, 1) + ' Ω.' },
+    { show: true, pic: 'rc', name: 'R and C in series', dur: 3.4,
+      text: 'Why can\'t you just add the voltages across R and C? Because they peak at different times. R and C carry the same current. The voltage across R is in step with it. The voltage across C lags it by 90°, because the charge has to pile up first. Remember it with *CIVIL*: in a C, I leads V. The L end is for coils, where V leads I. So the two voltages add at right angles, like the sides of a right-angled triangle. The supply is the long side.',
+      still: () => settle() },
+    { show: true, pic: 'rc', part: 'z', name: 'Impedance', dur: 3.0,
+      text: 'So how much current flows? First you need the *impedance*, Z, in ohms. R and XC add at right angles too, so the rule is Z = √(R² + XC²). That is just Pythagoras on the triangle. First, square both: 1000² = ' + grp(1e6) + ' and ' + num(X47, 1) + '² = ' + grp(X47 * X47) + '. Next, add them: ' + grp(1e6 + X47 * X47) + '. Last, take the root: √' + grp(1e6 + X47 * X47) + ' = ' + num(Z1, 1) + ' Ω. Add R and XC as plain numbers and you get ' + num(1000 + X47, 1) + ' Ω, too much.',
+      rows: ['1. Square both: 1000² = ' + grp(1e6) + ' and ' + num(X47, 1) + '² = ' + grp(X47 * X47), '2. Add them: ' + grp(1e6) + ' + ' + grp(X47 * X47) + ' = ' + grp(1e6 + X47 * X47),
+        { s: '3. Take the root: Z = √' + grp(1e6 + X47 * X47) + ' = ' + num(Z1, 1) + ' Ω', end: true },
+        { s: '~1000 + ' + num(X47, 1) + ' = ' + num(1000 + X47, 1) + ' Ω~. Added as plain numbers, it is too big.', bad: true }],
+      still: () => stillWork() },
+    { show: true, pic: 'rc', part: 'ohm', name: "Ohm's law with Z", dur: 3.4,
+      text: 'Now use Ohm\'s law. It works with Z just as with R, so use the VIR triangle with Z in R\'s place. Cover I: I = V ÷ Z. For the output across C, put XC in R\'s place. Cover V: VC = I × XC. First, cover I: I = 10 ÷ ' + num(Z1, 1) + ' = ' + num(I1 / 1000, 5) + ' A. Next, mA is one rung down: ' + num(I1 / 1000, 5) + ' × 1000 = ' + num(I1, 2) + ' mA. Last, cover V: VC = ' + num(I1 / 1000, 5) + ' × ' + num(X47, 1) + ' = ' + num(VC1, 2) + ' V peak.',
+      rows: ['1. Cover I: I = V ÷ Z = 10 ÷ ' + num(Z1, 1) + ' = ' + num(I1 / 1000, 5) + ' A', '2. One rung down to mA: ' + num(I1 / 1000, 5) + ' × 1000 = ' + num(I1, 2) + ' mA',
+        { s: '3. Cover V: VC = I × XC = ' + num(I1 / 1000, 5) + ' × ' + num(X47, 1) + ' = ' + num(VC1, 2) + ' V peak', end: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'rcq', ask: 'vc', name: 'The output across C', rdur: 0.8,
+      ans: 'vc', alabel: 'Output peak', unit: 'V', answer: A_VC, decimals: 1, want: '10.7 V', mark: '10.7 V',
+      slips: [{ value: 16.9, hint: 'That is the voltage across R. The output is across C.' }, { value: 7.8, hint: 'R and XC are 90° apart, so Z = √(R² + XC²), not R + XC.' },
+        { value: 12.7, hint: 'Use Z for the current, not R alone.' }, { value: 20, hint: 'C takes only part of the supply.' }],
+      task: "20 V peak at 50 Hz feeds 500 Ω in series with 10 μF. What is the output's peak across C, in V to one place?",
+      hint: 'First find Z = √(R² + XC²), with XC = 318.3 Ω. Then cover I in the VIR triangle, with Z for R: I = V ÷ Z. More in AC circuits, lesson 6, Series RL and RC: impedance you can measure.',
+      why: 'First, find Z: √(500² + ' + num(X10, 1) + '²) = √(' + grp(250000) + ' + ' + grp(X10 * X10) + ') = ' + num(A_Z, 1) + ' Ω. Next, cover I in the VIR triangle: I = V ÷ Z = 20 ÷ ' + num(A_Z, 1) + ' = ' + num(20 / A_Z, 4) + ' A, which is ' + num(I2, 1) + ' mA. Last, cover V, with XC for R: VC = I × XC = ' + num(I2 / 1000, 4) + ' × ' + num(X10, 1) + ' = ' + num(A_VC, 1) + ' V peak.' },
+    { show: true, pic: 'soh', name: 'SOH CAH TOA', dur: 4.0,
+      text: 'The next jobs need a right-angled triangle: the output\'s lag, and splitting an arrow into parts. To pick sin, cos or tan, use *SOH CAH TOA*. S, C and T are sin, cos and tan of the angle θ. O is the side opposite θ. A, adjacent, is next to it. H, the hypotenuse, is the long side. Each part is a triangle, just like VIR. Cover the one you want. Side by side means multiply. One over the other means divide.',
+      still: () => settle() },
+    { show: true, pic: 'lag', name: 'The output lags', dur: 3.4,
+      text: 'How much later does the output peak? The lag is the angle in the triangle between the supply and VC. VR is opposite it and VC is next to it. So cover T in TOA: tan = VR ÷ VC. The same current flows through both, so that is R ÷ XC. The rule: lag = tan⁻¹(R ÷ XC). First, divide: 1000 ÷ ' + num(X47, 1) + ' = ' + num(1000 / X47, 3) + '. Next, take tan⁻¹, in degrees: tan⁻¹ ' + num(1000 / X47, 3) + ' = ' + num(LAG1, 1) + '°. Last, turn it into time: ' + num(LAG1, 1) + ' ÷ 360 × 20 ms = ' + num(LAGT1, 1) + ' ms.',
+      rows: ['1. Cover T in TOA, then divide R by XC: 1000 ÷ ' + num(X47, 1) + ' = ' + num(1000 / X47, 3), '2. Take tan⁻¹, in degrees: tan⁻¹(' + num(1000 / X47, 3) + ') = ' + num(LAG1, 1) + '°',
+        { s: '3. Turn it into time: ' + num(LAG1, 1) + ' ÷ 360 × 20 ms = ' + num(LAGT1, 1) + ' ms', end: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'lagq', name: 'Its lag', rdur: 0.8,
+      ans: 'lag', alabel: 'Lag', unit: '°', answer: A_LAG, decimals: 1, want: '57.5°', mark: '57.5°',
+      slips: [{ value: 32.5, hint: "That is the current's lead. The output across C lags by tan⁻¹(R ÷ XC)." }, { value: 1.0, hint: 'Set your calculator to degrees.' },
+        { value: 90, hint: "C's voltage lags the current by 90°, not the supply." }, { value: -57.5, hint: 'The question asks how many degrees, so give a positive number.' }],
+      task: 'By how many degrees does the output across C lag the supply, to one place?',
+      hint: 'Cover T in TOA: tan = R ÷ XC. So first divide: 500 ÷ 318.3. Then take tan⁻¹, with your calculator in degrees.',
+      why: 'First, cover T in TOA and divide R by XC: 500 ÷ ' + num(X10, 1) + ' = ' + num(500 / X10, 3) + '. Last, take tan⁻¹, in degrees: tan⁻¹(' + num(500 / X10, 3) + ') = ' + num(A_LAG, 1) + '°, so the output lags the supply by ' + num(A_LAG, 1) + '°.' },
+    { show: true, pic: 'main', name: 'A wave as an arrow', dur: 3.6, work: { a1: 60, p1: 0, a2: 80, p2: -60, sub: false },
+      text: "How do you add two waves of the same frequency? Draw each one as an arrow. A *phasor* is an arrow as long as its wave's peak, turned through its phase angle. Lags turn clockwise. The arrows spin together, and each wave's height is its arrow's height. So the waves add just as the arrows add: tip to tail. In step, the sum is the two peaks added. Out of step, it falls short.",
+      still: () => stillWork() },
+    { show: true, pic: 'main', part: 'xy', name: 'Adding by parts', dur: 3.6, work: { a1: 60, p1: 0, a2: 80, p2: -60, sub: false },
+      text: 'How do you get the sum without a ruler? Split each arrow into an across part, x, and an up part, y. The arrow is the long side, H, at its angle φ. So cover A in CAH: x = V cos φ. Cover O in SOH: y = V sin φ. Then add the x parts, and add the y parts. First, the across parts: x = 60 + 80 cos(−60°) = ' + num(EX_ADD.x, 0) + '. Next, the up parts: y = 0 + 80 sin(−60°) = ' + num(EX_ADD.y, 2) + '.',
+      rows: ['1. Cover A in CAH, add the across parts: x = 60 + 80 cos(−60°) = ' + num(EX_ADD.x, 0),
+        { s: '2. Cover O in SOH, add the up parts: y = 0 + 80 sin(−60°) = ' + num(EX_ADD.y, 2), end: true }],
+      still: () => stillWork() },
+    { show: true, pic: 'main', part: 'xy', name: 'Put them back together', dur: 3.6, work: { a1: 60, p1: 0, a2: 80, p2: -60, sub: false },
+      text: 'Now put the parts back together. x and y sit at right angles, so the size is just Pythagoras, as for Z. For the angle, cover T in TOA: tan φ = y ÷ x. First, find the size: √(' + num(EX_ADD.x, 0) + '² + ' + num(Math.abs(EX_ADD.y), 2) + '²) = ' + num(EX_ADD.L, 1) + ' V. Next, find the angle: tan⁻¹(' + num(EX_ADD.y, 2) + ' ÷ ' + num(EX_ADD.x, 0) + ') = ' + num(EX_ADD.phi, 1) + '°. Last, read the sign: minus, so the sum lags v1 by ' + num(-EX_ADD.phi, 1) + '°.',
+      rows: ['1. Find the size: √(' + num(EX_ADD.x, 0) + '² + ' + num(Math.abs(EX_ADD.y), 2) + '²) = ' + num(EX_ADD.L, 1) + ' V', '2. Cover T in TOA, find the angle: tan⁻¹(' + num(EX_ADD.y, 2) + ' ÷ ' + num(EX_ADD.x, 0) + ') = ' + num(EX_ADD.phi, 1) + '°',
+        { s: '3. Read the sign: minus, so the sum lags v1 by ' + num(-EX_ADD.phi, 1) + '°', end: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'sumq', name: 'The peak of the sum', rdur: 0.8, asks: 'S', qv: { S: null, A: null },
+      ans: 'ss', alabel: 'Peak of v1 + v2', unit: 'V', answer: A_S, decimals: 1, want: '145.5 V', mark: '145.5 V',
+      slips: [{ value: 150, hint: 'Peaks add as plain numbers only when the waves are in step.' }, { value: 111.8, hint: 'They are 30° apart, not 90°. Split each into x and y.' }],
+      task: 'v1 = 50 sin ωt and v2 = 100 sin(ωt − π/6). What is the peak of v1 + v2, in V to one place?',
+      hint: 'First turn π/6 into degrees. Then split each arrow: cover A in CAH for x = V cos φ, and O in SOH for y = V sin φ. More in Trigonometry, lesson 7, Adding waves with phasors.',
+      why: 'First, turn π/6 into degrees: 180 ÷ 6 = 30°. Next, cover A in CAH and O in SOH, and add the parts: x = 50 + 100 cos(−30°) = ' + num(SQ.x, 1) + ' and y = 0 + 100 sin(−30°) = ' + num(SQ.y, 0) + '. Last, find the size: √(' + num(SQ.x, 1) + '² + ' + num(-SQ.y, 0) + '²) = ' + num(A_S, 1) + ' V.' },
+    { kind: 'typed', pic: 'sumq', name: 'The phase of the sum', rdur: 0.8, asks: 'A', qv: { S: '145.5 V', A: null },
+      ans: 'sa', alabel: 'Phase of v1 + v2', unit: '°', answer: A_SA, decimals: 1, want: '−20.1°', mark: '−20.1°',
+      slips: [{ value: 20.1, hint: 'y is negative, so the sum lags: give the angle its sign.' }, { value: -0.351, hint: 'That is radians. Set the calculator to degrees.' },
+        { value: -30, hint: "That is v2's own angle. The sum sits between v1 and v2." }, { value: -69.9, hint: 'The angle is tan⁻¹(y ÷ x), not x ÷ y.' }],
+      task: 'What is the phase angle of v1 + v2, in degrees to one place?',
+      hint: 'First take the x and y parts from before. Then cover T in TOA: tan⁻¹(y ÷ x), and keep its sign.',
+      why: 'First, take the parts from before: x = ' + num(SQ.x, 1) + ' and y = ' + num(SQ.y, 0) + '. Next, cover T in TOA: tan⁻¹(' + num(SQ.y, 0) + ' ÷ ' + num(SQ.x, 1) + ') = ' + num(A_SA, 1) + '°. Last, check x: it is positive, so the angle stands. So v1 + v2 = ' + num(A_S, 1) + ' sin(ωt − ' + num(-SQ.phi * RAD, 3) + '), lagging v1 by ' + num(-A_SA, 1) + '°.' },
+    { show: true, pic: 'main', name: 'Taking a wave away', dur: 4.0, work: { a1: 40, p1: 0, a2: 90, p2: -40, sub: true },
+      text: "What about v1 − v2? Taking a wave away is just adding it turned round. It is like swapping a meter's leads: the reading flips. The rule: add 180° to v2's angle, then add as before. First, turn v2 round: −40° + 180° = 140°. Next, cover A in CAH for the across parts: x = 40 + 90 cos 140° = " + num(EX_SUB.x, 2) + '. Then cover O in SOH for the up parts: y = 90 sin 140° = ' + num(EX_SUB.y, 2) + '. Last, find the size: √(' + num(-EX_SUB.x, 2) + '² + ' + num(EX_SUB.y, 2) + '²) = ' + num(EX_SUB.L, 1) + ' V.',
+      rows: ['1. Turn v2 round: −40° + 180° = 140°, so v2 is 90 V at 140°', '2. Add the across parts: x = 40 + 90 cos 140° = ' + num(EX_SUB.x, 2),
+        '3. Add the up parts: y = 90 sin 140° = ' + num(EX_SUB.y, 2), { s: '4. Find the size: √(' + num(-EX_SUB.x, 2) + '² + ' + num(EX_SUB.y, 2) + '²) = ' + num(EX_SUB.L, 1) + ' V', end: true }],
+      still: () => stillWork() },
+    { show: true, pic: 'main', part: 'xy', name: 'Which way it points', dur: 4.0, work: { a1: 40, p1: 0, a2: 90, p2: -40, sub: true },
+      text: 'Now the angle, and a trap. tan⁻¹ cannot tell left from right. An angle and that angle plus 180° have the same tangent. So a calculator only answers between −90° and 90°. The rule: when x is negative, the arrow points left, so add 180°. First, cover T in TOA: tan⁻¹(' + num(EX_SUB.y, 2) + ' ÷ ' + num(EX_SUB.x, 2) + ') = ' + num(Math.atan(EX_SUB.y / EX_SUB.x) * DEG, 1) + '°. Next, check x: ' + num(EX_SUB.x, 2) + ' is negative, so the arrow points left. Last, add 180°: ' + num(Math.atan(EX_SUB.y / EX_SUB.x) * DEG, 1) + '° + 180° = ' + num(EX_SUB.phi, 1) + '°.',
+      rows: ['1. Take tan⁻¹: tan⁻¹(' + num(EX_SUB.y, 2) + ' ÷ ' + num(EX_SUB.x, 2) + ') = ' + num(Math.atan(EX_SUB.y / EX_SUB.x) * DEG, 1) + '°',
+        '2. Check x: ' + num(EX_SUB.x, 2) + ' is negative, so the arrow points left',
+        { s: '3. Add 180°: ' + num(Math.atan(EX_SUB.y / EX_SUB.x) * DEG, 1) + '° + 180° = ' + num(EX_SUB.phi, 1) + '°, leading v1', end: true }],
+      still: () => stillWork() },
+    { kind: 'typed', pic: 'subq', name: 'The phase of a difference', rdur: 0.8, asks: 'A', qv: { S: null, A: null },
+      ans: 'da', alabel: 'Phase of v1 − v2', unit: '°', answer: A_DA, decimals: 1, want: '98.6°', mark: '98.6°',
+      slips: [{ value: -81.4, hint: 'x is negative, so add 180°.' }, { value: 81.4, hint: 'x is negative, so add 180°.' },
+        { value: -28.4, hint: 'That adds v2. Turn its arrow round first.' }, { value: 1.7, hint: 'That is radians. Set the calculator to degrees.' }],
+      task: 'v1 = 120 sin ωt and v2 = 200 sin(ωt − π/4). What is the phase angle of v1 − v2, in degrees to one place?',
+      hint: 'First turn v2 round: add 180° to its angle. More in Trigonometry, lesson 7, Adding waves with phasors.',
+      why: 'First, turn v2 round: π/4 is 45°, and −45° + 180° = 135°, so v2 is 200 V at 135°. Next, cover A in CAH and O in SOH, and add the parts: x = 120 + 200 cos 135° = ' + num(DQ.x, 2) + ' and y = 200 sin 135° = ' + num(DQ.y, 2) + '. Then cover T in TOA: tan⁻¹(' + num(DQ.y, 2) + ' ÷ ' + num(DQ.x, 2) + ') = ' + num(Math.atan(DQ.y / DQ.x) * DEG, 1) + '°. Last, x is negative, so add 180°: ' + num(Math.atan(DQ.y / DQ.x) * DEG, 1) + '° + 180° = ' + num(A_DA, 1) + '°, leading.' },
+    { show: true, pic: 'dcr', name: 'From AC to humps', dur: 3.0,
+      text: 'How does a power supply make DC from AC? In stages. You know the first: the transformer steps 230 V down to 12 V rms. Cover peak in the rms triangle: 12 × √2 = ' + num(TF_PK, 1) + ' V peak. Next comes the *bridge*, four diodes. It steers both halves of each cycle the same way through the load. The negative halves flip up. So you get two humps a cycle: 2 × 50 = 100 humps a second, all one way. One diode alone passes only one half: 50 humps, with gaps.',
+      still: () => settle() },
+    { show: true, pic: 'dc', name: 'Smoothing and ripple', dur: 3.6,
+      text: 'How do you turn humps into steady DC? Add a *smoothing capacitor*. It charges to each peak, then feeds the load until the next one. So its voltage dips a little between peaks. That dip is the *ripple*. Use the Q = CV triangle: Q on top, C and V side by side below. Cover V: V = Q ÷ C. A heavier load draws more charge, so it dips further. A bigger capacitor dips less for the same charge.',
+      still: () => { cHalf.set(false, true); cLoad.set('light', true); settle(); } },
+    { kind: 'pick', pic: 'dcq', name: 'One diode instead', rdur: 0.8,
+      task: 'The bridge is swapped for one diode, with the same capacitor and load. What happens to the ripple?',
+      opts: ['It grows: the capacitor feeds the load for a whole cycle between peaks', 'It shrinks: one diode drops less voltage', 'It stays the same: the peaks are just as high', 'The output becomes AC'],
+      want: 'It grows: the capacitor feeds the load for a whole cycle between peaks',
+      hints: { 'It shrinks: one diode drops less voltage': 'The ripple depends on how long the capacitor feeds the load between peaks.',
+        'It stays the same: the peaks are just as high': 'The peaks are as high, but they come half as often.',
+        'The output becomes AC': 'One diode still blocks one half of each cycle, so the output keeps one polarity.' },
+      hint: 'First count how often the peaks come. Then think how long the capacitor feeds the load between them. More in Electronics and power electronics, lesson 3, Smoothing and the DC link.',
+      why: 'First, one diode passes only one half of each cycle. Next, that means the peaks come half as often, 50 a second instead of 100. Last, the capacitor feeds the load for a whole cycle between them, so it sags further. The ripple grows.' },
+    { kind: 'typed', pic: 'subq', name: 'The size of a difference', rdur: 0.8, asks: 'S', qv: { S: null, A: '98.6°' },
+      ans: 'ds', alabel: 'Peak of v1 − v2', unit: 'V', answer: A_DS, decimals: 1, want: '143.0 V', mark: '143.0 V',
+      slips: [{ value: 297.2, hint: 'That adds v2. Turn its arrow round first.' }, { value: 80, hint: 'Peaks take away as plain numbers only when the waves are in step.' }],
+      task: 'v1 = 120 sin ωt and v2 = 200 sin(ωt − π/4). What is the peak of v1 − v2, in V to one place?',
+      hint: 'First turn v2 round and add the x and y parts. Then put them back together with Pythagoras.',
+      why: 'First, turn v2 round: −45° + 180° = 135°, so v2 is 200 V at 135°. Next, cover A in CAH and O in SOH, and add the parts: x = 120 + 200 cos 135° = ' + num(DQ.x, 2) + ' and y = 200 sin 135° = ' + num(DQ.y, 2) + '. Last, find the size: √(' + num(-DQ.x, 2) + '² + ' + num(DQ.y, 2) + '²) = ' + num(A_DS, 1) + ' V. So v1 − v2 = ' + num(A_DS, 1) + ' sin(ωt + ' + num(DQ.phi * RAD, 3) + ').' },
+    { kind: 'typed', pic: 'meter', name: 'What the meter reads', rdur: 0.8,
+      ans: 'rms', alabel: 'Meter reading', unit: 'V', answer: A_RMS, decimals: 1, want: '7.6 V', mark: '7.6 V',
+      slips: [{ value: 10.7, hint: 'A meter reads rms: divide the peak by √2.' }, { value: 15.1, hint: 'rms is smaller than the peak: divide by √2.' },
+        { value: 14.1, hint: 'That is the supply. The question is across C.' }],
+      task: 'A meter across C in the 500 Ω and 10 μF circuit reads rms. What does it show, in V to one place?',
+      hint: 'First take the peak across C. A meter reads rms, so then cover rms in the triangle: rms = peak ÷ √2. More in AC circuits, lesson 2, Rms: the number on the label.',
+      why: 'First, take the peak across C: ' + num(A_VC, 1) + ' V. Next, a meter reads rms, so cover rms in the triangle: rms = peak ÷ √2. Last, divide: ' + num(A_VC, 1) + ' ÷ √2 = ' + num(A_RMS, 1) + ' V.' },
+    { kind: 'pick', id: 'spot', pic: 'spot', name: 'Spot the slip', rdur: 0.8,
+      task: 'Which line holds the slip?', read: 'Which line holds the slip?',
+      opts: SPL.lines.map((x, k) => 'Line ' + (k + 1)), want: 'Line ' + SLIP,
+      hint: 'First check each line against its rule. Then check the sign of x.',
+      hints: {
+        'Line 1': 'Line 1 is right. Each x part is V cos φ, from CAH. cos ' + SP.p + '° is negative, so ' + SP.a + ' + ' + SP.b + ' cos ' + SP.p + '° = ' + num(SPL.x, 2) + '.',
+        'Line 2': 'Line 2 is right. Each y part is V sin φ, from SOH. v1 lies along the reference, so it has none. v2 gives ' + SP.b + ' sin ' + SP.p + '° = ' + num(SPL.y, 2) + '.',
+        'Line 4': 'Line 4 is right. The size squares x and y, so their signs drop out. √(' + num(Math.abs(SPL.x), 2) + '² + ' + num(SPL.y, 2) + '²) = ' + num(SPL.L, 1) + ' V.',
+      },
+      why: "First, look at line 1: x is negative, so the sum arrow points left. Next, look at line 3: a calculator's tan⁻¹ cannot see that, so its answer is in the wrong quadrant. Last, add 180°. Line 3 should read " + SPOK.lines[2] + '. So v1 + v2 = ' + num(SPOK.L, 1) + ' sin(ωt + ' + num(SPOK.ang, 1) + '°), leading v1 by ' + num(SPOK.ang, 1) + '°.' },
+  ];
+  const FINISH = "A sine wave's equation gives its peak, its frequency and its phase: cover rms or f in their triangles. A capacitor's reactance falls as f rises. In series with R, C's voltage lags by 90° (CIVIL), so the two add at right angles, and Ohm's law works with Z in the VIR triangle. Any two waves of one frequency add as phasors, tip to tail, split and joined with SOH CAH TOA. A supply's bridge and capacitor turn AC into DC with a little ripple.";
+  const PICK = 'Choose one of the answers.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries), 'empty' or null.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank), WK = STEPS.map(() => 0);
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity, over = null, TURN = null, lastSub = false;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const vF = (v) => num(v, 0) + NB + 'V';
+  const cA1 = K.control({ id: 'a1', label: 'v1 size', min: PH.vmin, max: PH.vmax, step: PH.vstep, value: 60, fmt: vF, into: '#c-ph' });
+  const cP1 = K.control({ id: 'p1', label: 'v1 angle', min: PH.amin, max: PH.amax, step: PH.astep, value: 0, fmt: angF, into: '#c-ph' });
+  const cA2 = K.control({ id: 'a2', label: 'v2 size', min: PH.vmin, max: PH.vmax, step: PH.vstep, value: 80, fmt: vF, into: '#c-ph' });
+  const cP2 = K.control({ id: 'p2', label: 'v2 angle', min: PH.amin, max: PH.amax, step: PH.astep, value: -60, fmt: angF, into: '#c-ph' });
+  const cSub = K.toggle({ id: 'sub', label: 'Take v2 away', value: false, into: '#c-ph' });
+  const cHalf = K.toggle({ id: 'half', label: 'One diode', value: false, into: '#c-dc' });
+  const cLoad = K.choice({ id: 'load', label: 'Load', options: [{ value: 'light', label: 'Light load' }, { value: 'heavy', label: 'Heavy load' }], value: 'light', into: '#c-dc' });
+
+  // The sum of the two phasors on the main screen, as drawn: it follows v2 while it turns round (set in paint).
+  const rS = K.readout({ id: 'S', label: "Sum's size", into: '#outs' });
+  const rA = K.readout({ id: 'A', label: "Sum's angle", into: '#outs' });
+  // The puzzles' readouts: "?" until the answer is in.
+  const qS = K.readout({ id: 'qS', label: "Sum's size", into: '#qouts' });
+  const qA = K.readout({ id: 'qA', label: "Sum's angle", into: '#qouts' });
+  const dS = K.readout({ id: 'dS', label: 'Size of v1 − v2', into: '#douts' });
+  const dA = K.readout({ id: 'dA', label: 'Angle of v1 − v2', into: '#douts' });
+
+  function setPh(w) { cA1.set(w.a1, true); cP1.set(w.p1, true); cA2.set(w.a2, true); cP2.set(w.p2, true); cSub.set(w.sub, true); lastSub = !!w.sub; TURN = null; }
+  function settle() { phase = 'free'; T = Infinity; TURN = null; anim.pause(); K.refresh(); }
+  // A demonstration's still: the working all written (and the main screen set to its example).
+  function stillWork() {
+    const i = at(), d = STEPS[i];
+    if (d.work) setPh(d.work);
+    WK[i] = 1; settle();
+  }
+  const workBtn = K.button({ label: 'Work it', into: '#tools', press: () => {
+    const i = at(), d = STEPS[i];
+    if (finished || !d.show || !d.rows) return;
+    if (d.work) setPh(d.work);
+    WK[i] = 1; phase = 'work'; play(0.35 + 0.55 * d.rows.length);
+  } });
+  const pickBtns = [0, 1, 2, 3].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const spec = { id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } };
+    const a = K.answer(spec);
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right') startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity; TURN = null;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); WK = STEPS.map(() => 0); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration, the working, v2 turning round and the motion after an
+  // answer; with reduced motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; TURN = null; paint(); } });
+  function play(dur) {
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const bx = el(id);
+    bx.classList.remove('enter');
+    void bx.getBoundingClientRect();
+    bx.classList.add('enter');
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, dd) { dd = dd == null ? 0.5 : dd; reg(t0, t0 + dd); return K.arrive(T, t0, dd); }
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function part(a, rise, draw) {
+    if (!(a > 0.001)) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const xf = (b) => [K.clamp(1 - 2 * b, 0, 1), K.clamp(2 * b - 1, 0, 1)];   // a label swap: the old fades out before the new fades in
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const poly = (pts) => 'M' + pts.map((q) => r1(q[0]) + ' ' + r1(q[1])).join('L');
+  // Lines noted (with half their width) so placed labels keep off them.
+  function seg(p, q, pad) { if (pad != null && REC) REC.segs.push({ p, q, pad }); }
+  function ln(x1, y1, x2, y2, cls, pad) { seg([x1, y1], [x2, y2], pad); return add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) })); }
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => { seg([cx, cy], [cx, cy], r + 1); return add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r })); };
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  function trace(pts, cls, pad) { for (let k = 1; k < pts.length; k++) seg(pts[k - 1], pts[k], pad == null ? 1.5 : pad); return pth(poly(pts), cls); }
+  const widths = {};
+  function tw(s, cls) {
+    const k = cls + '|' + s;
+    if (widths[k]) return widths[k];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, s));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[k] = w; return w; }
+    return String(s).length * 7.5;
+  }
+  // A label at a fixed place, its box noted so placed labels keep clear of it.
+  function tx(x, y, s, cls, anchor) {
+    s = String(s);
+    const w = tw(s, cls), x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+    if (REC) REC.boxes.push({ x: x0, y: y - 11, w, h: 14 });
+    return add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, s));
+  }
+  // An arrow from p to q with a filled head; a plain line when too short for one.
+  function arrow(p, q, cls, hcls, head) {
+    const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), h = head || 8;
+    if (L < 0.5) return null;
+    if (L < h + 2) return ln(p[0], p[1], q[0], q[1], cls, 2);
+    const ux = dx / L, uy = dy / L, bx = q[0] - ux * h, by = q[1] - uy * h, w = h * 0.55;
+    const l = ln(p[0], p[1], bx + ux, by + uy, cls, h > 9 ? 2.5 : 2);
+    pth('M' + r1(q[0]) + ' ' + r1(q[1]) + 'L' + r1(bx - uy * w) + ' ' + r1(by + ux * w) + 'L' + r1(bx + uy * w) + ' ' + r1(by - ux * w) + 'Z', hcls);
+    seg([bx, by], q, w);
+    return l;
+  }
+  function chev(x, y, cls) { add(K.svg('polygon', { class: cls, points: [[x, y + 5], [x - 5, y - 4], [x + 5, y - 4]].map((q) => q.map(r1).join(',')).join(' ') })); }
+  // Each DO step's label: a question mark until the answer is in, then the answer.
+  function swap(c, x, y, q, a, cls, anchor) {
+    const B = c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0;
+    part(xf(B)[0], 0, () => tx(x, y, q, cls, anchor));
+    part(xf(B)[1], 0, () => tx(x, y, a, cls, anchor));
+  }
+  // A key inside the drawing, in rows: each item a swatch and its name. Returns the bottom.
+  function keyRows(items, y, a) {
+    let x = 8, row = 0;
+    items.forEach((it) => {
+      const w = it.w + 6 + tw(it.label, 'ky');
+      if (x > 8 && x + w > 334) { x = 8; row++; }
+      const yy = y + row * 22, x0 = x;
+      part(a == null ? 1 : a, 0, () => { it.sw(x0, yy); tx(x0 + it.w + 6, yy + 4.5, it.label, 'ky', 'start'); });
+      x += w + 16;
+    });
+    return y + row * 22 + 12;
+  }
+  const kLine = (cls, label) => ({ w: 22, sw: (x, y) => ln(x, y, x + 22, y, cls), label });
+
+  // ---------- labels placed clear of everything drawn (from the phasor lesson) ----------
+  function segHits(p, q, b) {
+    let t0 = 0, t1 = 1;
+    const dx = q[0] - p[0], dy = q[1] - p[1];
+    const clip = (pp, qq) => {
+      if (pp === 0) return qq >= 0;
+      const r = qq / pp;
+      if (pp < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; }
+      return true;
+    };
+    return clip(-dx, p[0] - b.x) && clip(dx, b.x + b.w - p[0]) && clip(-dy, p[1] - b.y) && clip(dy, b.y + b.h - p[1]) && t0 <= t1;
+  }
+  function fits(b) {
+    if (b.x < 3 || b.x + b.w > 337 || b.y < Math.max(2, REC.ymin || 0) || b.y + b.h > REC.ymax - 2) return false;
+    if (REC.boxes.some((o) => o.x < b.x + b.w + 6 && b.x < o.x + o.w + 6 && o.y < b.y + b.h + 2 && b.y < o.y + o.h + 2)) return false;
+    return !REC.segs.some((g) => segHits(g.p, g.q, { x: b.x - g.pad - 1.5, y: b.y - g.pad - 1.5, w: b.w + 2 * g.pad + 3, h: b.h + 2 * g.pad + 3 }));
+  }
+  function putText(cc, s, cls, a) { if (a > 0.001) part(a, 0, () => add(K.svg('text', { class: cls, x: r1(cc[0]), y: r1(cc[1] + 5), 'text-anchor': 'middle' }, s))); }
+  function plainLab(s, cls, candsOf, a, inside) {
+    const w = tw(s, cls), h = 14, cands = candsOf(w, h);
+    const cc = cands.find((q) => { const b = { x: q[0] - w / 2, y: q[1] - h / 2, w, h }; return (!inside || inside(b)) && fits(b); }) || null;
+    if (!cc) return null;
+    REC.boxes.push({ x: cc[0] - w / 2, y: cc[1] - h / 2, w, h });
+    putText(cc, s, cls, a == null ? 1 : a);
+    return cc;
+  }
+  // A label beside a segment, on the side away from a point when it can.
+  function segLab(p, q, s, away, a, cls, inside) {
+    cls = cls || 'al';
+    const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1;
+    let n = [-dy / L, dx / L];
+    if (away) { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; if ((away[0] - m[0]) * n[0] + (away[1] - m[1]) * n[1] > 0) n = [-n[0], -n[1]]; }
+    return plainLab(s, cls, (w, h) => {
+      const out = [];
+      [n, [-n[0], -n[1]]].forEach((nn) => [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8].forEach((f) => [6, 14, 24].forEach((e) => {
+        const d = e + Math.abs(nn[0]) * w / 2 + Math.abs(nn[1]) * h / 2;
+        out.push([p[0] + dx * f + nn[0] * d, p[1] + dy * f + nn[1] * d]);
+      })));
+      return out;
+    }, a, inside);
+  }
+  // An angle's arc at corner V from a0 to a1 (degrees, anticlockwise), its label inside the wedge
+  // beyond the arc, left off when the wedge has no room for it.
+  function inWedgeAt(V, a0, a1, pad) {
+    return (b) => [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].every((q) => {
+      const dx = q[0] - V[0], dy = V[1] - q[1], r = Math.hypot(dx, dy);
+      if (r < pad + 1) return false;
+      let p = Math.atan2(dy, dx) / RAD;
+      while (p < a0) p += 360;
+      while (p >= a0 + 360) p -= 360;
+      const m = Math.asin(Math.min(1, pad / r)) / RAD;
+      return p >= a0 + m && p <= a1 - m;
+    });
+  }
+  function arcAt(V, a0, a1, ra, a) {
+    if (!(a1 - a0 > 0.5)) return;
+    const n = Math.max(2, Math.ceil((a1 - a0) / 8));
+    for (let k = 0; k < n; k++) {
+      const t0 = a0 + (a1 - a0) * k / n, t1 = a0 + (a1 - a0) * (k + 1) / n;
+      seg([V[0] + ra * cosD(t0), V[1] - ra * sinD(t0)], [V[0] + ra * cosD(t1), V[1] - ra * sinD(t1)], 1);
+    }
+    const p0 = [V[0] + ra * cosD(a0), V[1] - ra * sinD(a0)], p1 = [V[0] + ra * cosD(a1), V[1] - ra * sinD(a1)];
+    part(a == null ? 1 : a, 0, () => pth('M' + r1(p0[0]) + ' ' + r1(p0[1]) + ' A' + ra + ' ' + ra + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 0 ' + r1(p1[0]) + ' ' + r1(p1[1]), 'arc'));
+  }
+  function wedgeAt(V, a0, a1, s, cls, ra, maxD) {
+    if (!(a1 - a0 > 0.5) || !s) return null;
+    const w = tw(s, cls), span = a1 - a0, cands = [], top = maxD || 120, h = 14, inside = inWedgeAt(V, a0, a1, 3);
+    for (let dd = ra + Math.hypot(w / 2, 7) + 4; dd < top; dd += 3) [0.5, 0.36, 0.64, 0.24, 0.76].forEach((f) => { const t = a0 + span * f; cands.push([V[0] + cosD(t) * dd, V[1] - sinD(t) * dd]); });
+    const cc = cands.find((q) => { const b = { x: q[0] - w / 2, y: q[1] - h / 2, w, h }; return inside(b) && fits(b); });
+    if (!cc) return null;
+    REC.boxes.push({ x: cc[0] - w / 2, y: cc[1] - h / 2, w, h });
+    return cc;
+  }
+  function wedgeLab(V, a0, a1, s, a, ra, maxD, cls) {
+    cls = cls || 'al';
+    const cc = wedgeAt(V, a0, a1, s, cls, ra, maxD);
+    if (cc) putText(cc, s, cls, a);
+    return cc;
+  }
+  function ring(C, r) {
+    add(K.svg('circle', { class: 'ring0', cx: r1(C[0]), cy: r1(C[1]), r: r1(r) }));
+    for (let k = 0; k < 48; k++) { const a0 = k * 7.5, a1 = a0 + 7.5; seg([C[0] + r * cosD(a0), C[1] - r * sinD(a0)], [C[0] + r * cosD(a1), C[1] - r * sinD(a1)], 1); }
+  }
+  function ringLab(C, rr, s, a) {
+    return plainLab(s, 'mu', (w, h) => [90, 270, 60, 120, 240, 300, 30, 150, 210, 330, 0, 180].map((t) => {
+      const u = [cosD(t), -sinD(t)], dd = rr + 5 + Math.abs(u[0]) * w / 2 + Math.abs(u[1]) * h / 2;
+      return [C[0] + u[0] * dd, C[1] + u[1] * dd];
+    }), a);
+  }
+
+  // ---------- waves against time ----------
+  function wmap(o) { return { X: (ms) => o.x0 + (o.x1 - o.x0) * ms / o.tmax, Y: (v) => o.yc - v * o.h / o.vmax }; }
+  function waveAxes(o, g) {
+    ln(o.x0, o.yc - o.h - 8, o.x0, o.yc + o.h + 4, 'ax');
+    ln(o.x0, o.yc, o.x1 + 4, o.yc, 'zero');
+    [o.vmax, -o.vmax].forEach((v) => ln(o.x0 - 4, g.Y(v), o.x0, g.Y(v), 'ax'));
+    tx(o.x0 - 6, g.Y(o.vmax) + 4.5, o.ytk, 'tk', 'end'); tx(o.x0 - 6, o.yc + 4.5, '0', 'tk', 'end'); tx(o.x0 - 6, g.Y(-o.vmax) + 4.5, '−' + o.ytk, 'tk', 'end');
+    const tk = o.ticks || [];
+    tk.forEach((ms, k) => {
+      if (ms > 0) ln(g.X(ms), o.yc - 3, g.X(ms), o.yc + 3, 'ax');
+      const last = k === tk.length - 1 && tk.length > 1;
+      tx(last ? o.x1 + 4 : g.X(ms), o.yc + o.h + 20, last && o.unit ? ms + ' ' + o.unit : String(ms), 'tk', last ? 'end' : 'middle');
+    });
+  }
+  const samp = (g, fn, t1, n) => { const o = []; n = n || 160; for (let k = 0; k <= n; k++) { const t = t1 * k / n; o.push([g.X(t), g.Y(fn(t))]); } return o; };
+  const opening = () => (t) => (phase === 'open' ? arr(t) : 1);
+
+  // Screen 1: the example wave, its peak, its rms and one period.
+  function drawW1(d, st, c) {
+    const A = opening(), G = phase === 'open' ? trav(0.8, 2.2) : 1;
+    const o = { x0: 44, x1: 322, yc: 104, h: 66, vmax: 80, tmax: 40, ticks: [0, 10, 20, 30, 40], unit: 'ms', ytk: '80' }, g = wmap(o);
+    const f = (ms) => vAt(W1, ms), p1 = peakMs(W1, 0), p2 = peakMs(W1, 1), rms = 80 / SQ2;
+    part(A(0.4), 0, () => { waveAxes(o, g); tx(8, 14, 'v = 80 sin(100πt + 0.785)', 'mu', 'start'); });
+    if (G > 0.001) trace(samp(g, f, 40 * G, Math.max(2, Math.round(200 * G))), 'cv');
+    const rmsOn = d.part === 'pk', perOn = d.part === 'per', pkLab = d.part !== 'per';
+    if (rmsOn) part(A(2.4), 0, () => { ln(o.x0, g.Y(rms), o.x1, g.Y(rms), 'rmsl'); tx(g.X(12.5), g.Y(rms) - 6, 'rms ' + num(rms, 1) + ' V', 't'); });
+    part(A(2.8), 0, () => { circ(g.X(p1), g.Y(80), 4.5, 'dc'); circ(g.X(p2), g.Y(80), 4.5, 'dc'); if (pkLab) tx(g.X(p2), g.Y(80) - 9, 'peak 80 V', 't'); });
+    const yb = o.yc + o.h + 34, x1 = g.X(p1), x2 = g.X(p2);
+    let h = o.yc + o.h + 30;
+    if (perOn) {
+      part(A(3.0), 0, () => {
+        ln(x1, g.Y(80) + 6, x1, yb - 6, 'guide'); ln(x2, g.Y(80) + 6, x2, yb - 6, 'guide');
+        pth('M' + r1(x1) + ' ' + (yb - 6) + 'V' + yb + 'H' + r1(x2) + 'V' + (yb - 6), 'brk');
+        tx((x1 + x2) / 2, yb + 18, 'one period, T = ' + num(TmsOf(W1), 0) + ' ms', 't');
+      });
+      h = yb + 28;
+      // The ω = 2πf triangle, f covered.
+      const top = h + 12;
+      part(A(3.4), 0, () => {
+        tri3(80, top, 110, 66, ['ω', '2π', 'f'], 2, 'tb', { off: 0.2 });
+        tx(160, top + 18, 'ω = 2πf', 't', 'start'); tx(160, top + 40, 'cover f:', 'mu', 'start'); tx(160, top + 60, 'f = ω ÷ 2π', 'tb', 'start');
+      });
+      h = top + 78;
+    }
+    if (d.part === 'eq') {
+      // The equation read symbol by symbol.
+      [['Vm = 80 V', 'the peak'], ['ω = 100π rad/s', 'how fast it turns'], ['φ = 0.785 rad', 'where it starts']].forEach((r, k) => part(A(2.9 + 0.2 * k), 0, () => {
+        const y = h + 22 + 24 * k;
+        tx(44, y, r[0], 'tb', 'start'); tx(168, y, r[1], 't', 'start');
+      }));
+      h += 22 + 48 + 14;
+    }
+    if (rmsOn) {
+      // The rms triangle: peak over rms and √2; rms covered, then peak covered.
+      const top = h + 12;
+      [[1, 'cover rms', 'rms = peak ÷ √2', 3.1], [0, 'cover peak', 'peak = rms × √2', 3.5]].forEach((q, k) => part(A(q[3]), 0, () => {
+        const cx = 90 + 160 * k;
+        tri3(cx, top, 130, 70, ['peak', 'rms', '√2'], q[0], 'tb', { off: 0.2, ty: 0.43 });
+        tx(cx, top + 90, q[1], 'mu'); tx(cx, top + 110, q[2], 'tb');
+      }));
+      h = top + 120;
+    }
+    REC.h = h;
+    REC.said = 'The wave v = 80 sin(100πt + 0.785) drawn over 40 milliseconds, two cycles. ' + (d.part === 'pk' ? 'Its peaks reach 80 volts, and a dashed line marks the rms at ' + num(rms, 1) + ' volts. Below, two triangles with peak on top and rms and √2 side by side under it. Cover rms: rms = peak ÷ √2. Cover peak: peak = rms × √2.'
+      : d.part === 'per' ? 'A bracket between two peaks marks one period of ' + num(TmsOf(W1), 0) + ' milliseconds. Below, a triangle with ω on top and 2π and f side by side under it, f covered: f = ω ÷ 2π.'
+      : d.part === 'eq' ? 'Its peaks reach 80 volts. Below, the equation read symbol by symbol: Vm = 80 V, the peak; ω = 100π rad/s, how fast it turns; φ = 0.785 rad, where it starts.'
+      : 'Its peaks reach 80 volts, a dashed line marks the rms at 56.6 volts, and a bracket between two peaks marks one period of 20 milliseconds.');
+  }
+  // Screen 2: the puzzles' wave and its period, unknown.
+  function drawW2(d, st, c) {
+    const o = { x0: 44, x1: 322, yc: 98, h: 62, vmax: 100, tmax: 80, ticks: [0], ytk: '100' }, g = wmap(o);
+    const p1 = peakMs(W2, 0), p2 = peakMs(W2, 1), x1 = g.X(p1), x2 = g.X(p2), yb = o.yc + o.h + 30;
+    waveAxes(o, g);
+    tx(8, 14, 'v = 100 sin(50πt − 0.523)', 'mu', 'start');
+    tx(o.x1 + 4, o.yc - 8, 't', 'mu', 'end');
+    trace(samp(g, (ms) => vAt(W2, ms), 80, 240), 'cv');
+    circ(x1, g.Y(100), 4.5, 'dc'); circ(x2, g.Y(100), 4.5, 'dc');
+    ln(x1, g.Y(100) + 6, x1, yb - 6, 'guide'); ln(x2, g.Y(100) + 6, x2, yb - 6, 'guide');
+    pth('M' + r1(x1) + ' ' + (yb - 6) + 'V' + yb + 'H' + r1(x2) + 'V' + (yb - 6), 'brk');
+    swap(c, (x1 + x2) / 2, yb + 20, 'T = ? ms', 'T = ' + A_T + ' ms', 'nv');
+    REC.h = yb + 32;
+    REC.said = 'The wave v = 100 sin(50πt − 0.523) over two cycles, with a bracket between two peaks marking one period.' + (c.sv ? ' The period is 40 milliseconds.' : ' Its length is unknown.');
+  }
+  // Screens 3 and 4: a wave beside its dashed reference, and how much earlier or later it peaks.
+  function phasePic(W, ref, refPk, tmax, ticks, key, A, lab) {
+    const o = { x0: 44, x1: 322, yc: 100, h: 66, vmax: W.vm, tmax, ticks, unit: 'ms', ytk: String(W.vm) }, g = wmap(o);
+    const pw = peakMs(W, 0), xw = g.X(pw), xr = g.X(refPk), top = g.Y(W.vm);
+    part(A(0.4), 0, () => waveAxes(o, g));
+    part(A(0.9), 0, () => trace(samp(g, ref, tmax, 200), 'refw'));
+    part(A(1.4), 0, () => trace(samp(g, (ms) => vAt(W, ms), tmax, 200), 'cv'));
+    part(A(1.9), 0, () => { circ(xw, top, 4.5, 'dc'); circ(xr, top, 4.5, 'dm'); });
+    part(A(2.4), 0, () => pth('M' + r1(xw) + ' ' + (top - 6) + 'V' + (top - 10) + 'H' + r1(xr) + 'V' + (top - 6), 'brk'));
+    lab((xw + xr) / 2, top - 18, A(2.4));
+    REC.h = keyRows(key, o.yc + o.h + 40, A(1.4)) + 4;
+    return { pw };
+  }
+  function drawPh(d, st, c) {
+    const A = opening();
+    phasePic(W1, (ms) => 80 * Math.sin(W1.w * ms / 1000), 5, 20, [0, 5, 10, 15, 20],
+      [kLine('cv', 'v = 80 sin(100πt + 0.785)'), kLine('refw', 'reference, 80 sin(100πt)')], A,
+      (x, y, a) => part(a, 0, () => tx(x, y, num(toDeg(W1.ph), 1) + '° earlier', 't')));
+    REC.said = 'The wave v = 80 sin(100πt + 0.785) beside a dashed reference, 80 sin(100πt). Its peak comes ' + num(toDeg(W1.ph), 1) + ' degrees earlier than the reference peak.';
+  }
+  function drawPhQ(d, st, c) {
+    phasePic(W2, (ms) => 100 * Math.sin(W2.w * ms / 1000), 10, 40, [0, 10, 20, 30, 40],
+      [kLine('cv', 'v = 100 sin(50πt − 0.523)'), kLine('refw', 'reference, 100 sin(50πt)')], () => 1,
+      (x, y) => swap(c, x, y, 'φ = ?°', 'φ = ' + num(-A_PH, 1) + '°', 'nv'));
+    REC.said = 'The wave v = 100 sin(50πt − 0.523) beside a dashed reference, 100 sin(50πt). Its peak comes later than the reference peak' + (c.sv ? ', by 30.0 degrees, so φ is −30.0 degrees.' : '. Its phase angle is unknown.');
+  }
+  // Screens 5 and 6: the value at an instant, a dot on the wave.
+  function drawInst(d, st, c) {
+    const A = opening(), G = phase === 'open' ? trav(0.8, 2.0) : 1, i = STEPS.indexOf(d);
+    const o = { x0: 44, x1: 322, yc: 104, h: 66, vmax: 80, tmax: 20, ticks: [0, 5, 10, 15, 20], unit: 'ms', ytk: '80' }, g = wmap(o);
+    part(A(0.4), 0, () => waveAxes(o, g));
+    if (G > 0.001) trace(samp(g, (ms) => vAt(W1, ms), 20 * G, Math.max(2, Math.round(160 * G))), 'cv');
+    part(A(2.2), 0, () => { circ(g.X(0), g.Y(vAt(W1, 0)), 5, 'dc'); tx(54, 80, num(vAt(W1, 0), 1) + ' V', 'tb', 'start'); tx(54, 96, 'at t = 0', 't', 'start'); });
+    const on = (over && over.work) || WK[i];
+    const a2 = !on ? 0 : phase === 'work' && T !== Infinity && !over ? arr(0.2 + 0.55 * 3, 0.35) : 1;
+    part(a2, 0, () => { circ(g.X(2), g.Y(vAt(W1, 2)), 5, 'dc'); tx(82, 30, num(vAt(W1, 2), 1) + ' V at 2 ms', 't', 'start'); });
+    REC.h = keyRows([kLine('cv', 'v = 80 sin(100πt + 0.785)')], o.yc + o.h + 40, A(2.2)) + 4;
+    REC.said = 'The wave v = 80 sin(100πt + 0.785) over one cycle, with a dot at t = 0, where it is at 56.5 volts.' + (on ? ' A second dot at 2 milliseconds sits at 79.0 volts.' : '');
+  }
+  function drawInstQ(d, st, c) {
+    const o = { x0: 44, x1: 322, yc: 96, h: 62, vmax: 100, tmax: 40, ticks: [0, 10, 20, 30, 40], unit: 'ms', ytk: '100' }, g = wmap(o);
+    waveAxes(o, g);
+    trace(samp(g, (ms) => vAt(W2, ms), 40, 200), 'cv');
+    circ(g.X(0), g.Y(vAt(W2, 0)), 5, 'dc');
+    swap(c, 54, 150, '? V at t = 0', num(A_V0, 1) + ' V at t = 0', 'nv', 'start');
+    REC.h = keyRows([kLine('cv', 'v = 100 sin(50πt − 0.523)')], o.yc + o.h + 42) + 4;
+    REC.said = 'The wave v = 100 sin(50πt − 0.523) over one cycle, with a dot at t = 0.' + (c.sv ? ' There it is at −49.9 volts.' : ' Its value there is unknown.');
+  }
+  // Screen 7: reactance falling with frequency.
+  function drawXC(d, st, c) {
+    const A = opening(), G = phase === 'open' ? trav(0.8, 2.0) : 1;
+    const X = (f) => 56 + 266 * f / 200, Y = (x) => 196 - 156 * x / 3500;
+    part(A(0.4), 0, () => {
+      ln(56, 196, 326, 196, 'ax'); ln(56, 34, 56, 196, 'ax');
+      [1000, 2000, 3000].forEach((v) => ln(52, Y(v), 56, Y(v), 'ax'));
+      [0, 1000, 2000, 3000].forEach((v) => tx(50, Y(v) + 4.5, String(v), 'tk', 'end'));
+      [50, 100, 150, 200].forEach((f) => ln(X(f), 196, X(f), 200, 'ax'));
+      [0, 50, 100, 150].forEach((f) => tx(X(f), 214, String(f), 'tk')); tx(326, 214, '200 Hz', 'tk', 'end');
+      tx(8, 22, 'reactance XC (Ω)', 'mu', 'start');
+    });
+    if (G > 0.001) { const pts = [], fe = 10 + 190 * G; for (let f = 10; f < fe; f += 2) pts.push([X(f), Y(xcOf(f, 4.7))]); pts.push([X(fe), Y(xcOf(fe, 4.7))]); trace(pts, 'cv'); }
+    part(A(2.2), 0, () => { ln(X(50), Y(X47) + 5, X(50), 196, 'guide'); ln(56, Y(X47), X(50) - 5, Y(X47), 'guide'); circ(X(50), Y(X47), 5, 'dc'); });
+    part(A(2.6), 0, () => { tx(132, 150, num(X47, 1) + ' Ω at 50 Hz', 't', 'start'); tx(98, 92, '4.7 μF', 'tb', 'start'); });
+    REC.h = 224;
+    REC.said = 'The reactance of a 4.7 microfarad capacitor against frequency, from 10 to 200 hertz, falling steeply then levelling. A marker at 50 hertz reads 677.3 ohms.';
+  }
+  // Circuits: a supply, R on the top wire, C down the right-hand side.
+  function srcSym(x, y) { circ(x, y, 16, 'src'); pth('M' + (x - 9) + ' ' + y + ' q4.5 -9 9 0 t9 0', 'sinei'); }
+  function circuit(o, a) {
+    part(a == null ? 1 : a, 0, () => {
+      pth('M40 60V26H96 M140 26H196V72 M196 80V126H40V92', 'wire2');
+      box(96, 19, 44, 14, 'res', 2);
+      ln(182, 72, 210, 72, 'plate'); ln(182, 80, 210, 80, 'plate');
+      srcSym(40, 76);
+      tx(118, 12, o.R, 't'); tx(176, 80.5, o.C, 't', 'end'); tx(8, 148, o.src, 't', 'start');
+      if (o.right === 'out') { pth('M196 26H250 M196 126H250', 'wire2'); circ(254, 26, 4, 'term'); circ(254, 126, 4, 'term'); }
+      if (o.right === 'meter') { pth('M196 26H250V61 M250 91V126H196', 'wire2'); circ(250, 76, 15, 'meter'); tx(250, 81, 'V', 'tb'); }
+    });
+  }
+  // A right-angled triangle: a along the top from P0, b straight down from its end, and the long side.
+  const triPts = (T) => ({ P0: [T.x0, T.y0], P1: [T.x0 + T.a, T.y0], P2: [T.x0 + T.a, T.y0 + T.b] });
+  function rightMark(P) { pth('M' + r1(P.P1[0] - 8) + ' ' + r1(P.P1[1]) + 'V' + r1(P.P1[1] + 8) + 'H' + r1(P.P1[0]), 'brk'); }
+  // Where a label goes beside the long side, out from the triangle: [x, baseline], anchored at its end.
+  function hypPos(P) {
+    const a = P.P2[0] - P.P0[0], b = P.P2[1] - P.P0[1], L = Math.hypot(a, b), n = [-b / L, a / L];
+    return [(P.P0[0] + P.P2[0]) / 2 + n[0] * 12, (P.P0[1] + P.P2[1]) / 2 + n[1] * 12 + 4.5];
+  }
+  // Screen 8: one capacitor on the supply.
+  function drawXCQ(d, st, c) {
+    pth('M70 51V24H210V63 M210 71V110H70V83', 'wire2');
+    ln(196, 63, 224, 63, 'plate'); ln(196, 71, 224, 71, 'plate');
+    srcSym(70, 67);
+    tx(94, 72, '50 Hz', 't', 'start'); tx(232, 71.5, 'C = 10 μF', 't', 'start');
+    swap(c, 170, 146, 'XC = ? Ω', 'XC = ' + num(X10, 1) + ' Ω', 'nv');
+    REC.h = 158;
+    REC.said = 'A 10 microfarad capacitor across a 50 hertz supply.' + (c.sv ? ' Its reactance is 318.3 ohms.' : ' Its reactance is unknown.');
+  }
+  // Screen 9: R and C in series, and the voltage triangle.
+  function drawRC(d, st, c) {
+    const A = opening();
+    circuit({ src: '10 V peak, 50 Hz', R: 'R = 1 kΩ', C: 'C = 4.7 μF', right: 'out' }, A(0.4));
+    part(A(0.4), 0, () => { tx(262, 72, 'output', 't', 'start'); tx(262, 88, 'across C', 't', 'start'); });
+    if (d.part === 'ohm') {
+      // Two VIR triangles: Z in R's place with I covered, then XC in R's place with V covered.
+      [[['V', 'I', 'Z'], 1, 'cover I', 'I = V ÷ Z', 1.2], [['VC', 'I', 'XC'], 0, 'cover VC', 'VC = I × XC', 2.0]].forEach((q, k) => part(A(q[4]), 0, () => {
+        const cx = 90 + 160 * k;
+        tri3(cx, 168, 110, 66, q[0], q[1], 'tb', { off: 0.2 });
+        tx(cx, 254, q[2], 'mu'); tx(cx, 274, q[3], 'tb');
+      }));
+      REC.h = 286;
+      REC.said = 'A 10 volt peak, 50 hertz supply feeding a 1 kilohm resistor in series with a 4.7 microfarad capacitor. Below, two VIR triangles. In the first, Z takes R\'s place and I is covered, leaving V over Z: I = V ÷ Z. In the second, XC takes R\'s place and VC is covered, leaving I beside XC: VC = I × XC.';
+      return;
+    }
+    if (d.part === 'z') {
+      // The impedance triangle: R along the top, XC down, Z the long side.
+      const Tz = { x0: 56, y0: 186, a: 1000 * 0.11, b: X47 * 0.11 }, Pz = triPts(Tz);
+      part(A(1.2), 0, () => { ln(Pz.P0[0], Pz.P0[1], Pz.P1[0], Pz.P1[1], 'zl'); tx(Tz.x0 + Tz.a / 2, Tz.y0 - 10, 'R = 1 kΩ', 't'); });
+      part(A(1.6), 0, () => { ln(Pz.P1[0], Pz.P1[1], Pz.P2[0], Pz.P2[1], 'zl'); rightMark(Pz); tx(Pz.P1[0] + 8, Tz.y0 + Tz.b / 2 + 4.5, 'XC = ' + num(X47, 1) + ' Ω', 't', 'start'); });
+      part(A(2.0), 0, () => { ln(Pz.P0[0], Pz.P0[1], Pz.P2[0], Pz.P2[1], 'zl'); const hz = hypPos(Pz); tx(hz[0], hz[1], 'Z = ' + num(Z1, 1) + ' Ω', 'nv', 'end'); });
+      REC.geo = { lag: Math.atan(Tz.a / Tz.b) * DEG };
+      REC.h = Tz.y0 + Tz.b + 22;
+      REC.said = 'A 10 volt peak, 50 hertz supply feeding a 1 kilohm resistor in series with a 4.7 microfarad capacitor. Below, the impedance triangle: R, 1 kilohm, along the top, XC, ' + num(X47, 1) + ' ohms, down the side at right angles, and Z, ' + num(Z1, 1) + ' ohms, along the long side.';
+      return;
+    }
+    const T = { x0: 56, y0: 186, a: VR1 * 14, b: VC1 * 14 }, P = triPts(T);
+    part(A(1.2), 0, () => arrow(P.P0, P.P1, 'vr', 'hdA'));
+    part(A(1.6), 0, () => { arrow(P.P1, P.P2, 'vc', 'hdS'); rightMark(P); });
+    part(A(2.0), 0, () => arrow(P.P0, P.P2, 'vs', 'hdA'));
+    part(A(2.4), 0, () => {
+      tx(T.x0 + T.a / 2, T.y0 - 10, 'VR, in step with I', 't');
+      tx(P.P1[0] + 8, T.y0 + T.b / 2 + 4.5, 'VC, 90° behind I', 't', 'start');
+      const h = hypPos(P); tx(h[0], h[1], 'supply, 10 V', 't', 'end');
+    });
+    part(A(2.8), 0, () => tx(T.x0, T.y0 + T.b + 30, 'CIVIL: in a C, I leads V', 'tb', 'start'));
+    REC.geo = { lag: Math.atan(T.a / T.b) * DEG };
+    REC.h = T.y0 + T.b + 42;
+    REC.said = 'A 10 volt peak, 50 hertz supply feeding a 1 kilohm resistor in series with a 4.7 microfarad capacitor, the output taken across the capacitor. Below, the voltage triangle: VR along the current, VC at right angles below it, and the supply along the long side. Under it: CIVIL, in a C, I leads V.';
+  }
+  // Screens 10 and 11: the puzzles' circuit and its impedance triangle.
+  function drawRCQ(d, st, c) {
+    const vc = d.ask === 'vc';
+    circuit({ src: '20 V peak, 50 Hz', R: 'R = 500 Ω', C: 'C = 10 μF', right: 'out' });
+    if (vc) { tx(262, 72, 'VC peak', 't', 'start'); swap(c, 262, 92, '? V', num(A_VC, 1) + ' V', 'nv', 'start'); }
+    else { tx(262, 72, 'output', 't', 'start'); tx(262, 88, 'across C', 't', 'start'); }
+    const T = { x0: 56, y0: 186, a: 500 * 0.22, b: X10 * 0.22 }, P = triPts(T);
+    ln(P.P0[0], P.P0[1], P.P1[0], P.P1[1], 'zl'); ln(P.P1[0], P.P1[1], P.P2[0], P.P2[1], 'zl'); ln(P.P0[0], P.P0[1], P.P2[0], P.P2[1], 'zl');
+    rightMark(P);
+    tx(T.x0 + T.a / 2, T.y0 - 10, 'R = 500 Ω', 't');
+    tx(P.P1[0] + 8, T.y0 + T.b / 2 + 4.5, 'XC = ' + num(X10, 1) + ' Ω', 't', 'start');
+    const h = hypPos(P);
+    swap(c, h[0], h[1], 'Z = ? Ω', 'Z = ' + num(A_Z, 1) + ' Ω', 'nv', 'end');
+    REC.h = T.y0 + T.b + 22;
+    REC.said = 'A 20 volt peak, 50 hertz supply feeding 500 ohms in series with 10 microfarads. Below, a triangle with R, 500 ohms, along the top, XC, 318.3 ohms, down the side, and Z along the long side.' +
+      (c.sv ? ' Z is 592.7 ohms' + (vc ? ', and the output across C is 10.7 volts peak.' : '.') : ' Z is unknown' + (vc ? ', and so is the output across C.' : '.'));
+  }
+  // Screens 12 and 13: the supply and the output against time, and the angle in the triangle.
+  function lagTraces(Vs, Vo, lagDeg, A) {
+    const o = { x0: 44, x1: 322, yc: 90, h: 52, vmax: Vs, tmax: 20, ticks: [0, 5, 10, 15, 20], unit: 'ms', ytk: String(Vs) }, g = wmap(o);
+    const sup = (ms) => Vs * Math.sin(2 * Math.PI * ms / 20), out = (ms) => Vo * Math.sin(2 * Math.PI * ms / 20 - lagDeg * RAD);
+    const x1 = g.X(5), x2 = g.X(5 + lagDeg / 360 * 20);
+    part(A(0.4), 0, () => waveAxes(o, g));
+    part(A(0.9), 0, () => trace(samp(g, sup, 20, 160), 'sup'));
+    part(A(1.4), 0, () => trace(samp(g, out, 20, 160), 'cv'));
+    part(A(1.9), 0, () => {
+      circ(x1, g.Y(Vs), 4, 'dk'); circ(x2, g.Y(Vo), 4, 'dc');
+      ln(x2, g.Y(Vo) - 6, x2, 30, 'guide');
+      pth('M' + r1(x1) + ' 30V24H' + r1(x2) + 'V30', 'brk');
+    });
+    return { x1, x2 };
+  }
+  function triVolts(T, P, A) {
+    part(A(2.3), 0, () => {
+      arrow(P.P0, P.P1, 'vr', 'hdA'); arrow(P.P1, P.P2, 'vc', 'hdS'); arrow(P.P0, P.P2, 'vs', 'hdA'); rightMark(P);
+      tx(T.x0 + T.a / 2, T.y0 - 10, 'VR', 't'); tx(P.P1[0] + 8, T.y0 + T.b / 2 + 4.5, 'VC', 't', 'start');
+      const h = hypPos(P); tx(h[0], h[1], 'supply', 't', 'end');
+    });
+  }
+  function drawLag(d, st, c) {
+    const A = opening(), L = lagTraces(10, VC1, LAG1, A);
+    part(A(1.9), 0, () => tx((L.x1 + L.x2) / 2, 16, num(LAGT1, 1) + ' ms later', 't'));
+    keyRows([kLine('sup', 'supply, 10 V peak'), kLine('cv', 'output across C')], 184, A(1.4));
+    const T = { x0: 60, y0: 222, a: VR1 * 11, b: VC1 * 11 }, P = triPts(T), lg = Math.atan(T.a / T.b) * DEG;
+    triVolts(T, P, A);
+    arcAt(P.P2, 90, 90 + lg, 20, A(2.8));
+    wedgeLab(P.P2, 90, 90 + lg, num(LAG1, 1) + '°', A(2.8), 20, 100);
+    part(A(2.8), 0, () => { tx(196, 238, 'cover T in TOA:', 'mu', 'start'); tx(196, 258, 'tan = O ÷ A', 'tb', 'start'); tx(196, 278, '= VR ÷ VC = R ÷ XC', 't', 'start'); });
+    REC.geo = { lag: lg };
+    REC.h = T.y0 + T.b + 16;
+    REC.said = 'The 10 volt supply and the 5.61 volt output across C over one cycle. The output peaks 3.1 milliseconds later. Below, the voltage triangle, with the 55.9 degree angle between the supply and VC marked. Beside it: cover T in TOA, tan = O ÷ A = VR ÷ VC = R ÷ XC.';
+  }
+  function drawLagQ(d, st, c) {
+    const one = () => 1, L = lagTraces(20, A_VC, A_LAG, one);
+    swap(c, (L.x1 + L.x2) / 2, 16, 'lag ?°', 'lag ' + num(A_LAG, 1) + '°', 'nv');
+    keyRows([kLine('sup', 'supply, 20 V peak'), kLine('cv', 'output across C')], 184);
+    const T = { x0: 60, y0: 222, a: VR2 * 5.4, b: A_VC * 5.4 }, P = triPts(T), lg = Math.atan(T.a / T.b) * DEG;
+    triVolts(T, P, one);
+    arcAt(P.P2, 90, 90 + lg, 20, 1);
+    const w = wedgeAt(P.P2, 90, 90 + lg, num(A_LAG, 1) + '°', 'nv', 20, 100);
+    if (w) swap(c, w[0], w[1] + 5, '?', num(A_LAG, 1) + '°', 'nv');
+    REC.h = T.y0 + T.b + 16;
+    REC.said = 'The 20 volt supply and the 10.7 volt output across C over one cycle, the output peaking later. Below, the voltage triangle with the angle between the supply and VC marked.' + (c.sv ? ' The lag is 57.5 degrees.' : ' The lag is unknown.');
+  }
+
+  // ---------- the main picture: two phasors tip to tail, and their waves ----------
+  const PCX = 170, PCY = 296, PR = 110, PMAX = 432, PMIN = 172, GX0 = 40, GX1 = 330, GCY = 76, GH = 42;
+  function phNow() {
+    if (over && over.ph) return over.ph;
+    return { a1: cA1.get(), p1: cP1.get(), a2: cA2.get(), p2: cP2.get(), sub: !!cSub.get() };
+  }
+  // How far v2 has turned round: 0 or 180°, or on its way while it turns.
+  function turnNow(P) {
+    if (over && over.ph) return P.sub ? 180 : 0;
+    if (TURN) return K.lerp(TURN.from, TURN.to, trav(TURN.t0, TURN.t0 + TURN.dur));
+    return P.sub ? 180 : 0;
+  }
+  // The same, for the readouts and the say line: nothing noted for the timing check.
+  function turnVal(P) {
+    if (TURN && !(over && over.ph)) return K.lerp(TURN.from, TURN.to, T === Infinity ? 1 : K.ease(K.clamp((T - TURN.t0) / TURN.dur, 0, 1)));
+    return P.sub ? 180 : 0;
+  }
+  function drawMain(d, st, c) {
+    const P = phNow(), A = opening(), late = d.work && d.work.sub ? 3.4 : 3.0;
+    const turn = turnNow(P), q2 = P.p2 + turn, turned = turn > 90, pk = P.a1 + P.a2;
+    const M = Math.max(50, 50 * Math.ceil(pk / 50 - 1e-9)), kp = PR / M, C = [PCX, PCY];
+    const pt = (v) => [C[0] + v[0] * kp, C[1] - v[1] * kp];
+    const v1 = [P.a1 * cosD(P.p1), P.a1 * sinD(P.p1)], v2 = [P.a2 * cosD(q2), P.a2 * sinD(q2)], sv = [v1[0] + v2[0], v1[1] + v2[1]];
+    const pA = pt(v1), pS = pt(sv), rr = pk * kp, s = sumOf(P.a1, P.p1, P.a2, q2), rel = norm(q2 - P.p1);
+    const lo = Math.min(P.p1, P.p1 + rel), hi = Math.max(P.p1, P.p1 + rel), showArc = Math.abs(rel) >= 1 && P.a2 * kp >= 14 && P.a1 * kp >= 8;
+    REC.ymax = PMAX; REC.ymin = PMIN;
+    part(A(0.4), 0, () => { ln(C[0] - PR - 6, C[1], C[0] + PR + 6, C[1], 'axis', 1); ln(C[0], C[1] - PR - 6, C[0], C[1] + PR + 6, 'axis', 1); });
+    part(A(2.4), 0, () => ring(C, rr));
+    part(A(1.9), 0, () => arrow(C, pS, 'arS', 'hdS', 11));
+    part(A(0.9), 0, () => arrow(C, pA, 'arA', 'hdA'));
+    part(A(1.4), 0, () => {
+      if (showArc) ln(pA[0], pA[1], pA[0] + cosD(P.p1) * 26, pA[1] - sinD(P.p1) * 26, 'ext', 1);
+      arrow(pA, pS, 'arB', 'hdA');
+    });
+    if (showArc) arcAt(pA, lo, hi, 15, A(1.4));
+    const aL = A(late), xy = d.part === 'xy' && s.L * kp > 12, K2 = [C[0], pS[1]];
+    // The sum's parts: its up part, y, along the upright axis, then its across part, x, to its tip.
+    if (xy) part(aL, 0, () => { ln(C[0], C[1], K2[0], K2[1], 'cmp', 2); ln(K2[0], K2[1], pS[0], pS[1], 'cmp', 2); });
+    if (aL > 0.001) {
+      segLab(C, pA, 'v1', pS, aL);
+      // With the parts shown and v2 turned round, keep −v2's label well right of the upright axis,
+      // so it stays clear of the y label tucked in on the axis's left.
+      const clearY = xy && turned ? (b) => b.x >= C[0] + 14 : null;
+      if (!(clearY && segLab(pA, pS, '−v2', C, aL, null, clearY))) segLab(pA, pS, turned ? '−v2' : 'v2', C, aL);
+      if (s.L * kp > 12) segLab(C, pS, 'sum', pA, aL);
+      if (xy && Math.abs(K2[1] - C[1]) > 14 && !segLab(C, K2, 'y', pS, aL)) {
+        // No room beside the up part: tuck y in on the left of the axis, just under the across part.
+        const yy = K2[1] + (K2[1] < C[1] ? 15 : -6);
+        part(aL, 0, () => tx(C[0] - 3, yy, 'y', 'al', 'end'));
+      }
+      if (xy && Math.abs(pS[0] - K2[0]) > 14) segLab(K2, pS, 'x', C, aL);
+      if (showArc && Math.abs(rel) >= 20) wedgeLab(pA, lo, hi, num(Math.abs(rel), 0) + '°', aL, 15, 110);
+      ringLab(C, rr, 'peaks added, ' + num(pk, 0) + ' V', aL);
+    }
+    REC.ymax = 9999; REC.ymin = 0;
+    // Above: the two waves and their sum against ωt, to the same scale.
+    const gx = (th) => GX0 + (GX1 - GX0) * th / 360, gy = (v) => GCY - v * GH / M;
+    const f1 = (th) => P.a1 * sinD(th + P.p1), f2 = (th) => P.a2 * sinD(th + q2), fS = (th) => f1(th) + f2(th);
+    const pts = (fn) => { const o = []; for (let k = 0; k <= 90; k++) o.push([gx(4 * k), gy(fn(4 * k))]); return o; };
+    part(A(0.4), 0, () => {
+      tx(8, GCY - GH - 20, 'heights (V) against ωt', 'mu', 'start');
+      ln(GX0, GCY - GH - 6, GX0, GCY + GH + 4, 'axis'); ln(GX0, GCY, GX1 + 4, GCY, 'axis');
+      [90, 180, 270, 360].forEach((t) => ln(gx(t), GCY - 3, gx(t), GCY + 3, 'axis'));
+      tx(GX0, GCY + GH + 18, '0', 'tk'); tx(gx(180), GCY + GH + 18, '180°', 'tk'); tx(gx(360), GCY + GH + 18, '360°', 'tk', 'end');
+    });
+    part(A(2.4), 0, () => { ln(GX0, gy(pk), GX1, gy(pk), 'ring0'); tx(GX0 - 4, gy(pk) + 4.5, num(pk, 0), 'tk', 'end'); });
+    part(A(2.6), 0, () => { trace(pts(f1), 'wA'); trace(pts(f2), 'wB'); trace(pts(fS), 'wS'); });
+    const pkTh = (ph) => (((90 - ph) % 360) + 360) % 360;
+    part(A(2.9), 0, () => {
+      circ(gx(pkTh(q2)), gy(P.a2), 4, 'dh');
+      circ(gx(pkTh(P.p1)), gy(P.a1), 4, 'dk');
+      if (s.L > 0.05) circ(gx(pkTh(s.phi)), gy(s.L), 4.5, 'dc');
+    });
+    keyRows([kLine('wA', 'v1'), kLine('wB', turned ? '−v2' : 'v2'), kLine('wS', 'sum'), kLine('ring0', 'peaks added')], GCY + GH + 38, A(2.9));
+    REC.h = PCY + PR + 28;
+    REC.geo = { C, pA, pS, kp, rr, M, pk, f1, f2, fS, s };
+    REC.said = 'Arrow v1, ' + P.a1 + ' volts at ' + angF(P.p1) + ', and arrow ' + (turned ? 'v2 turned round' : 'v2') + ', ' + P.a2 + ' volts, laid tip to tail, with the bold sum arrow from the start to its tip. ' +
+      'A dashed ring marks the peaks added, ' + pk + ' volts, which the sum ' + (Math.abs(rel) < 0.5 ? 'reaches, the arrows pointing the same way.' : 'falls short of.') +
+      (d.part === 'xy' && s.L * kp > 12 ? ' Dashed lines split the sum into its up part, y, along the upright axis, and its across part, x, which points ' + (s.x < 0 ? 'left.' : 'right.') : '') +
+      ' Above them, the two waves and their sum against ωt, each with a dot at its peak.';
+  }
+  // Screens 15 and 16: the puzzle's two arrows and their sum.
+  function drawSumQ(d, st, c) {
+    const C = [52, 58], kp = 1.05, pt = (v) => [C[0] + v[0] * kp, C[1] - v[1] * kp];
+    const v2 = [100 * cosD(-30), 100 * sinD(-30)], pA = pt([50, 0]), pS = pt([50 + v2[0], v2[1]]);
+    REC.ymax = 150;
+    ln(30, C[1], 320, C[1], 'axis', 1);
+    arrow(C, pS, 'arS', 'hdS', 11); arrow(C, pA, 'arA', 'hdA'); arrow(pA, pS, 'arB', 'hdA');
+    arcAt(pA, -30, 0, 24, 1);
+    if (d.asks === 'A') arcAt(C, SQ.phi, 0, 44, 1);
+    segLab(C, pA, 'v1, 50 V', pS, 1); wedgeLab(pA, -30, 0, 'π/6', 1, 24, 120);
+    // v2's name sits below the reference line, beside its dashed arrow, so it never reads as the line's name.
+    // Only on the far side of v2 from the sum, and only below the line.
+    const du = [(pS[0] - pA[0]), (pS[1] - pA[1])], dl = Math.hypot(du[0], du[1]), nn = [du[1] / dl, -du[0] / dl];
+    plainLab('v2, 100 V', 'al', (w, h) => {
+      const out = [];
+      [0.8, 0.7, 0.9, 0.6].forEach((f) => [6, 12, 18].forEach((e) => {
+        const dd = e + Math.abs(nn[0]) * w / 2 + Math.abs(nn[1]) * h / 2;
+        out.push([pA[0] + du[0] * f + nn[0] * dd, pA[1] + du[1] * f + nn[1] * dd]);
+      }));
+      return out;
+    }, 1, (bx) => bx.y > C[1] + 4);
+    segLab(C, pS, 'v1 + v2', pA, 1);
+    REC.ymax = 9999;
+    REC.h = 146;
+    REC.said = 'Arrow v1, 50 volts along the reference line, and arrow v2, 100 volts turned π/6 clockwise, laid tip to tail, with the bold arrow v1 + v2 from the start to the tip of v2.';
+  }
+  // Screens 18 and 21: v2 turned round, and the difference.
+  function drawSubQ(d, st, c) {
+    const C = [92, 120], kp = 0.6, pt = (v) => [C[0] + v[0] * kp, C[1] - v[1] * kp];
+    const g2 = [200 * cosD(-45), 200 * sinD(-45)], pA = pt([120, 0]), pG = [pA[0] + g2[0] * kp, pA[1] - g2[1] * kp], pS = pt([120 - g2[0], -g2[1]]);
+    REC.ymax = 232;
+    ln(30, C[1], 320, C[1], 'axis', 1);
+    arrow(pA, pG, 'arG', 'hdG');
+    arrow(C, pS, 'arS', 'hdS', 11); arrow(C, pA, 'arA', 'hdA'); arrow(pA, pS, 'arB', 'hdA');
+    arcAt(pA, -45, 0, 22, 1);
+    if (d.asks === 'A') arcAt(C, 0, DQ.phi, 22, 1);
+    segLab(C, pA, 'v1, 120 V', pS, 1); segLab(pA, pS, '−v2', C, 1); segLab(pA, pG, 'v2, 200 V', C, 1); segLab(C, pS, 'v1 − v2', pA, 1);
+    wedgeLab(pA, -45, 0, 'π/4', 1, 22, 120);
+    REC.ymax = 9999;
+    REC.h = 228;
+    REC.said = 'Arrow v1, 120 volts along the reference line. From its tip, v2, 200 volts turned π/4 clockwise, drawn faint, and v2 turned round, pointing the opposite way. The bold arrow v1 − v2 runs from the start to the tip of the turned arrow.';
+  }
+  // Screens 19 and 20: a DC supply in four stages, each with its trace.
+  const DX0 = 166, DX1 = 284, RH = 80;
+  function diode(x, y, ang) {
+    const g = add(K.svg('g', { class: 'dio', transform: 'translate(' + r1(x) + ' ' + r1(y) + ') rotate(' + ang + ')' }));
+    g.appendChild(K.svg('path', { d: 'M-5 -5 L-5 5 L5 0 Z' }));
+    g.appendChild(K.svg('line', { x1: 5, y1: -5, x2: 5, y2: 5 }));
+  }
+  function drawDC(d, st, c) {
+    const q = d.pic === 'dcq', two = d.pic === 'dcr', A = opening();
+    const half = over && over.dc ? over.dc.half : q ? true : two ? false : !!cHalf.get();
+    const load = over && over.dc ? over.dc.load : q || two ? 'light' : cLoad.get();
+    const tr = dcTrace(half, load), X = (ms) => DX0 + (DX1 - DX0) * ms / 40, top = (k) => 6 + k * RH;
+    const B = q ? (c.sv ? (c.run ? arr(0.2, 0.4) : 1) : 0) : 1;
+    const stage = (k) => { box(4, top(k), 332, RH - 10, 'stage', 8); if (k) chev(32, top(k) - 5, 'chv'); };
+    part(A(0.4), 0, () => {
+      const y = top(0), yc = y + 42, pts = [];
+      stage(0);
+      let d1 = 'M18 ' + (y + 17), d2 = 'M46 ' + (y + 17);
+      for (let k = 0; k < 4; k++) { d1 += ' a5 5 0 0 1 0 10'; d2 += ' a5 5 0 0 0 0 10'; }
+      pth(d1, 'coil'); pth(d2, 'coil'); ln(30, y + 14, 30, y + 60, 'core'); ln(34, y + 14, 34, y + 60, 'core');
+      tx(62, y + 20, 'transformer', 'tb onp', 'start'); tx(62, y + 37, '230 V rms in', 't onp', 'start'); tx(62, y + 54, '12 V rms out', 't onp', 'start');
+      ln(DX0, yc, DX1, yc, 'zero');
+      for (let k = 0; k <= 160; k++) { const ms = k / 4; pts.push([X(ms), yc - 20 * Math.sin(2 * Math.PI * ms / 20)]); }
+      pth(poly(pts), 'sup');
+      tx(X(5), y + 15, num(TF_PK, 1) + ' V peak', 't onp');
+    });
+    const yb = (k) => top(k) + 62, AM = 42;
+    part(A(1.0), 0, () => {
+      const y = top(1);
+      stage(1);
+      if (half) { ln(10, y + 37, 54, y + 37, 'wire1'); diode(32, y + 37, 0); }
+      else {
+        const L = [12, y + 37], Tp = [32, y + 17], R = [52, y + 37], Bt = [32, y + 57];
+        pth(poly([L, Tp, R, Bt]) + 'Z', 'wire2');
+        diode(22, y + 27, -45); diode(42, y + 27, -135); diode(22, y + 47, -135); diode(42, y + 47, -45);
+      }
+      (half ? ['one diode:', '50 humps', 'a second'] : ['bridge of', 'four diodes:', '100 humps', 'a second']).forEach((s, k) => tx(62, y + 17 + 15 * k, s, (k === 0 ? 'tb' : 't') + ' onp', 'start'));
+      ln(DX0, yb(1), DX1, yb(1), 'zero');
+      pth(poly(tr.pts.map((p) => [X(p[0]), yb(1) - AM * p[1]])), 'sup');
+    });
+    if (two) {
+      REC.h = top(2) - 4;
+      REC.geo = { half, load, rip: tr.rip };
+      REC.said = 'The first two stages of a DC supply, top to bottom. A transformer takes 230 volts rms down to 12, a sine of ' + num(TF_PK, 1) + ' volts peak. A bridge of four diodes flips each negative half up, 100 humps a second, all one way.';
+      return;
+    }
+    part(A(1.6), 0, () => {
+      const y = top(2);
+      stage(2);
+      ln(32, y + 14, 32, y + 33, 'wire1'); ln(20, y + 33, 44, y + 33, 'plate'); ln(20, y + 41, 44, y + 41, 'plate'); ln(32, y + 41, 32, y + 60, 'wire1');
+      tx(62, y + 24, 'smoothing', 'tb onp', 'start'); tx(62, y + 40, 'capacitor', 't onp', 'start');
+      ln(DX0, yb(2), DX1, yb(2), 'zero');
+      pth(poly(tr.pts.map((p) => [X(p[0]), yb(2) - AM * p[1]])), 'hump');
+      part(xf(B)[1], 0, () => pth(poly(tr.pts.map((p) => [X(p[0]), yb(2) - AM * p[2]])), 'cv'));
+      if (q) part(xf(B)[0], 0, () => tx(X(15), y + 48, '?', 'nv onp'));
+    });
+    part(A(2.2), 0, () => {
+      const y = top(3);
+      // One dip of the load's voltage, its lowest point in the second half of the trace.
+      let dip = null;
+      tr.pts.forEach((p) => { if (p[0] >= 20 && p[0] < 38 && (!dip || p[2] < dip[2])) dip = p; });
+      const xd = X(dip[0]), yd = yb(3) - AM * dip[2], ly = Math.min(yb(3) - 4, yd + 26);
+      stage(3);
+      ln(32, y + 12, 32, y + 22, 'wire1'); box(25, y + 22, 14, 30, 'res', 2); ln(32, y + 52, 32, y + 62, 'wire1');
+      tx(62, y + 24, 'load', 'tb onp', 'start'); tx(62, y + 40, load === 'heavy' ? 'heavy' : 'light', 't onp', 'start');
+      ln(DX0, yb(3), DX1, yb(3), 'zero');
+      part(xf(B)[1], 0, () => {
+        pth(poly(tr.pts.map((p) => [X(p[0]), yb(3) - AM * p[2]])), 'cv');
+        // The ripple named below the trace, a leader line up to one dip.
+        ln(xd, yd + 4, xd, ly - 13, 'brk'); circ(xd, yd, 3, 'dk');
+        tx(xd, ly, 'ripple', 't onp');
+      });
+      if (q) part(xf(B)[0], 0, () => tx(X(15), y + 48, '?', 'nv onp'));
+    });
+    REC.h = keyRows([kLine('hump', 'humps before smoothing'), kLine('cv', 'capacitor voltage')], top(4) + 6, A(2.6)) + 4;
+    if (d.pic === 'dc') {
+      // The Q = CV triangle, V covered: what the capacitor's voltage does as charge leaves it.
+      const tt = REC.h + 10;
+      part(A(2.9), 0, () => {
+        tri3(80, tt, 110, 66, ['Q', 'C', 'V'], 2, 'tb', { off: 0.2 });
+        tx(160, tt + 18, 'Q = CV', 't', 'start'); tx(160, tt + 40, 'cover V:', 'mu', 'start'); tx(160, tt + 60, 'V = Q ÷ C', 'tb', 'start');
+      });
+      REC.h = tt + 78;
+    }
+    REC.geo = { half, load, rip: tr.rip };
+    REC.said = 'A DC supply in four stages, top to bottom. A transformer takes 230 volts rms down to 12, a sine of 17.0 volts peak. ' +
+      (half ? 'One diode passes one half of each cycle, leaving gaps. ' : 'A bridge of four diodes flips each negative half up, 100 humps a second. ') +
+      (q && !c.sv ? 'The smoothing capacitor and the load follow, their traces still to come.' : 'The smoothing capacitor charges to each peak and sags between them, and the ' + load + ' load gets that voltage, with one dip of its ripple marked.' + (d.pic === 'dc' ? ' Below, a triangle with Q on top and C and V side by side under it, V covered: V = Q ÷ C.' : ''));
+  }
+  // Screen 22: a meter across C.
+  function drawMeter(d, st, c) {
+    circuit({ src: '20 V peak, 50 Hz', R: 'R = 500 Ω', C: 'C = 10 μF', right: 'meter' });
+    tx(176, 99, 'peak ' + num(A_VC, 1) + ' V', 't', 'end');
+    tx(272, 72, 'reads rms', 't', 'start');
+    swap(c, 272, 92, '? V', num(A_RMS, 1) + ' V', 'nv', 'start');
+    REC.h = 160;
+    REC.said = 'The 500 ohm and 10 microfarad circuit on 20 volts peak, with a meter across C, where the peak is 10.7 volts.' + (c.sv ? ' The meter reads 7.6 volts rms.' : ' Its reading is unknown.');
+  }
+
+  // The last screen: spot the slip in a test rig's worked sum. The two arrows tip to tail above,
+  // the four numbered lines below; once answered, the slipped line is outlined in red.
+  const SY0 = 192, SDY = 28;
+  function drawSpot(d, st, c) {
+    const C = [150, 124], kp = 1.4, pt = (v) => [C[0] + v[0] * kp, C[1] - v[1] * kp];
+    const v2 = [SP.b * cosD(SP.p), SP.b * sinD(SP.p)], pA = pt([SP.a, 0]), pS = pt([SP.a + v2[0], v2[1]]);
+    tx(14, 16, 'A test rig puts two 50 Hz supplies in series', 't', 'start');
+    tx(14, 34, 'v1 = ' + SP.a + ' sin ωt and v2 = ' + SP.b + ' sin(ωt + ' + SP.p + '°)', 'mu', 'start');
+    REC.ymin = 44; REC.ymax = 156;
+    ln(30, C[1], 320, C[1], 'axis', 1);
+    arrow(C, pS, 'arS', 'hdS', 11); arrow(C, pA, 'arA', 'hdA'); arrow(pA, pS, 'arB', 'hdA');
+    arcAt(pA, 0, SP.p, 16, 1);
+    segLab(C, pA, 'v1', pS, 1); segLab(pA, pS, 'v2', C, 1); segLab(C, pS, 'v1 + v2', pA, 1);
+    wedgeLab(pA, 0, SP.p, SP.p + '°', 1, 16, 60);
+    REC.ymin = 0; REC.ymax = 9999;
+    tx(14, 166, 'the working for v1 + v2, with one slip', 'mu', 'start');
+    SPL.lines.forEach((s, k) => { const y = SY0 + k * SDY; tx(14, y, (k + 1) + '.', 'tb', 'start'); tx(34, y, s, 't', 'start'); });
+    REC.slipBox = false;
+    part(c.sv ? (c.run ? arr(0.2) : 1) : 0, 0, () => { box(6, SY0 + (SLIP - 1) * SDY - 19, 328, 28, 'slipbox', 6); REC.slipBox = true; });
+    REC.h = SY0 + 3 * SDY + 16;
+    REC.said = 'A test rig with two 50 hertz supplies in series, v1 = ' + SP.a + ' sin ωt and v2 = ' + SP.b + ' sin(ωt + ' + SP.p + '°), drawn as arrows tip to tail, with the bold arrow v1 + v2 from the start to the tip of v2. Below, four numbered lines work out v1 + v2. ' +
+      SPL.lines.map((s, k) => (k + 1) + ': ' + s + '.').join(' ') + (c.sv ? ' Line ' + SLIP + ' is outlined in red. It holds the slip.' : '');
+  }
+
+  // ---------- the picture for a step now; returns what it drew, for the checks ----------
+  // ---------- the shortcut triangles (Dan, 7 Dec: "I love that method its so simple") ----------
+  // A formula triangle, as for V = IR: the top part over the two side by side. `cover` hides one part (-1 none);
+  // o.off sets how far the bottom parts sit from the middle, o.ty how far down the top part sits (word labels need room).
+  function tri3(cx, top, w, h, ks, cover, cls, o) {
+    o = o || {};
+    const mid = top + h * 0.5, bot = top + h, off = w * (o.off || 0.17), ty = top + h * (o.ty || 0.42);
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(cx + w / 2) + ' ' + r1(bot) + ' L' + r1(cx - w / 2) + ' ' + r1(bot) + ' Z', 'tri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    ln(cx, mid, cx, bot, 'tri');
+    const sz = cls === 'big' ? [9, 8, 28, 26, 20] : [7.5, 6, 22, 20, 15];
+    [[cx, ty], [cx - off, bot - h * 0.14], [cx + off, bot - h * 0.14]].forEach((p, j) => {
+      const k = ks[j], bw = Math.max(sz[2], k.length * sz[0] + sz[1]);
+      if (j === cover) box(p[0] - bw / 2, p[1] - sz[4], bw, sz[3], 'cover', 4);
+      else tx(p[0], p[1], k, cls);
+    });
+  }
+  // SOH CAH TOA: three triangles, then the three covers this lesson uses.
+  function drawSoh() {
+    const A = (t) => arr(t);
+    [['SOH', ['O', 'S', 'H'], 'sin θ = O ÷ H', 0.4], ['CAH', ['A', 'C', 'H'], 'cos θ = A ÷ H', 0.8], ['TOA', ['O', 'T', 'A'], 'tan θ = O ÷ A', 1.2]].forEach((c, k) => part(A(c[3]), 0, () => {
+      const cx = 58 + k * 112;
+      tri3(cx, 8, 96, 66, c[1], -1, 'big');
+      tx(cx, 94, c[0], 'tb');
+      tx(cx, 113, c[2], 't');
+    }));
+    part(A(1.7), 0, () => tx(170, 140, 'side by side: multiply · one over the other: divide', 'mu'));
+    [[['A', 'C', 'H'], 0, 'cover A in CAH', 'A = cos θ × H', 'the x part', 2.1], [['O', 'S', 'H'], 0, 'cover O in SOH', 'O = sin θ × H', 'the y part', 2.6],
+      [['O', 'T', 'A'], 1, 'cover T in TOA', 'tan θ = O ÷ A', 'the angle', 3.1]].forEach((c, k) => part(A(c[5]), 0, () => {
+      const cx = 58 + k * 112;
+      tri3(cx, 152, 88, 48, c[0], c[1], 'tb');
+      tx(cx, 218, c[2], 'mu');
+      tx(cx, 237, c[3], 'tb');
+      tx(cx, 256, c[4], 'tl');
+    }));
+    REC.h = 266;
+    REC.said = 'SOH CAH TOA as three triangles. SOH: O on top, S and H below, so sin θ = O ÷ H. CAH: A on top, C and H below, so cos θ = A ÷ H. TOA: O on top, T and A below, so tan θ = O ÷ A. Side by side means multiply; one over the other means divide. Cover A in CAH for an arrow\'s x part: A = cos θ × H. Cover O in SOH for its y part: O = sin θ × H. Cover T in TOA for an angle: tan θ = O ÷ A.';
+  }
+
+  const PIC = { w1: drawW1, w2: drawW2, ph: drawPh, phq: drawPhQ, inst: drawInst, instq: drawInstQ, xc: drawXC, xcq: drawXCQ, rc: drawRC, rcq: drawRCQ,
+    lag: drawLag, lagq: drawLagQ, main: drawMain, sumq: drawSumQ, subq: drawSubQ, dc: drawDC, dcr: drawDC, dcq: drawDC, meter: drawMeter, spot: drawSpot, soh: drawSoh };
+  // The puzzles' readouts: the asked one "?" until the answer is in; the other as known so far.
+  function quizVals(d, sv) {
+    const f = (k) => (d.asks === k ? (sv ? d.want : '?') : (d.qv[k] || '?'));
+    return { S: f('S'), A: f('A') };
+  }
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], rows: [], said: '', h: 300, geo: null, segs: [], boxes: [], ymax: 9999, q: null };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    // The working, row by row: hidden until Work it, then written one line at a time.
+    if (d.rows) {
+      const on = (over && over.work) || WK[i];
+      d.rows.forEach((r, k) => {
+        const row = typeof r === 'string' ? { s: r } : r;
+        const a = !on ? 0 : phase === 'work' && T !== Infinity && !over ? arr(0.2 + 0.55 * k, 0.35) : 1;
+        REC.rows.push({ s: row.s, end: !!row.end, bad: !!row.bad, a });
+      });
+    }
+    if (d.qv) REC.q = quizVals(d, sv);
+    svg.setAttribute('viewBox', '0 0 340 ' + Math.round(REC.h));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '))
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => r.s.replace(/~/g, '')))
+      .concat(REC.q ? [REC.q.S, REC.q.A] : []);
+    return REC;
+  }
+  function paint() {
+    const i = at();
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    const vis = REC.rows.filter((r) => r.a > 0.001);
+    let top = 0;
+    vis.forEach((r) => { const p = K.el('p', { class: r.end ? 'end' : r.bad ? 'bad' : '' }); write(p, r.s); rows.appendChild(p); K.fade(p, K.clamp(r.a, 0, 1), 4); top = Math.max(top, r.a); });
+    if (vis.length) K.fade(rows.appendChild(K.el('i', { class: 'bar', 'aria-hidden': 'true' })), K.clamp(top, 0, 1), 0);
+    el('ro').hidden = !vis.length || finished;
+    // The main screen's readouts and say line follow the arrows as drawn, v2's turn included.
+    if (STEPS[i].pic === 'main') {
+      const P = phNow(), q2 = P.p2 + turnVal(P), s = sumOf(P.a1, P.p1, P.a2, q2);
+      rS.set(num(s.L, 1) + NB + 'V'); rA.set(s.L < 0.05 ? 'none' : num(s.phi, 1) + '°');
+      write(el('say'), sayMain(P, q2));
+    }
+  }
+
+  // ---------- words: amber key terms, crossed-out slips, units kept with their numbers ----------
+  const UNIT_GAP = /([\d⁶]) (V|Hz|ms|s|Ω|kΩ|μF|F|mA|rad\/s)(?![A-Za-z0-9²\/])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*|~[^~]+~)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else if (p.length > 2 && p[0] === '~' && p[p.length - 1] === '~') parent.appendChild(K.el('s', {}, p.slice(1, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    inline(node, String(s || '').replace(UNIT_GAP, '$1' + NB + '$2'));
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+  // Said of the arrows as drawn (q2 is v2's angle, turned as far as it has got); the readouts carry the figures.
+  function sayMain(P, q2) {
+    const s = sumOf(P.a1, P.p1, P.a2, q2), rel = Math.abs(norm(q2 - P.p1)), pk = num(P.a1 + P.a2, 0) + ' V';
+    if (s.L < 0.05) return 'The two arrows are the same size and point opposite ways, so they cancel. The two waves cancel at every instant too.';
+    if (rel < 0.5) return 'The two arrows point the same way, so the sum reaches the ' + pk + ' peaks added. The waves peak together.';
+    if (rel > 179.5) return 'The two arrows point opposite ways, so the sum is only their difference. It follows the bigger wave.';
+    const dv = norm(s.phi - P.p1), how = Math.abs(dv) < 0.05 ? 'in step with v1' : (dv < 0 ? 'lagging' : 'leading') + ' v1';
+    return 'The arrows are ' + num(rel, 0) + '° apart, so the sum falls short of the ' + pk + ' peaks added. Its wave peaks between theirs, ' + how + '.';
+  }
+  function sayDC(half, load) {
+    const heavy = load === 'heavy';
+    if (!half) return heavy ? 'The bridge gives 100 humps a second. The heavy load drains the capacitor faster between them, so it sags further and the ripple is bigger.'
+      : 'The bridge gives 100 humps a second. The light load drains the capacitor only a little between them, so the ripple is small.';
+    return heavy ? 'One diode gives only 50 humps a second, with gaps. The heavy load drains the capacitor for a whole cycle between them, so the ripple is at its deepest.'
+      : 'One diode gives only 50 humps a second, with gaps. The capacitor feeds the load for a whole cycle between them, so the ripple grows.';
+  }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) { T = Infinity; TURN = null; }
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open'; WK[i] = 0; TURN = null;
+      if (d.pic === 'main') { setPh(d.work); if (d.work.sub) TURN = { from: 0, to: 180, t0: 2.0, dur: 1.2 }; }
+      if (d.pic === 'dc') { cHalf.set(false, true); cLoad.set('light', true); }
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (d.pic === 'main' && !!p.sub !== lastSub && !finished) {
+      TURN = { from: lastSub ? 180 : 0, to: p.sub ? 180 : 0, t0: 0, dur: 1.0 }; phase = 'turn'; play(1.1);
+    }
+    lastSub = !!p.sub;
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st), live = !!d.show && !finished;
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    const ph = live && d.pic === 'main', dc = live && d.pic === 'dc';
+    el('c-ph').hidden = !ph;
+    el('c-dc').hidden = !dc;
+    el('say').hidden = !(ph || dc);
+    if (dc) write(el('say'), sayDC(!!p.half, p.load));
+    el('outs').hidden = !ph;
+    const qv = !finished && d.qv ? quizVals(d, sv) : null;
+    el('qouts').hidden = !(qv && d.pic === 'sumq');
+    el('douts').hidden = !(qv && d.pic === 'subq');
+    if (qv) { const sS = qv.S.replace(' ', NB), sA = qv.A; if (d.pic === 'sumq') { qS.set(sS); qA.set(sA); } else { dS.set(sS); dA.set(sA); } }
+    workBtn.el.hidden = !(live && d.rows); workBtn.setLabel(WK[i] ? 'Work it again' : 'Work it');
+    el('tools').hidden = workBtn.el.hidden;
+    const opts = d.kind === 'pick' && !finished ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (pic) => STEPS.findIndex((d) => d.pic === pic && d.show);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st, o) {
+    const keepS = S[i], keepT = T, keepP = phase, keepO = over, keepTurn = TURN;
+    S[i] = st; T = Infinity; phase = 'free'; over = o || {}; TURN = null;
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; over = keepO; TURN = keepTurn; paint(); }
+  }
+
+  K.check('RMS values are the peak ÷ √2: 80 V peak is 56.6 V rms, 12 V rms is 17.0 V peak, and 230 V rms is 325.3 V peak', () =>
+    num(80 / SQ2, 1) === '56.6' && TF_PK === 17 && num(230 * SQ2, 1) === '325.3', { source: SRC_UNSW });
+  K.check('ω = 2πf: 100π rad/s is 50 Hz with a period of 20 ms, and 50π rad/s is 25 Hz with a period of 40 ms', () =>
+    near(fOf(W1), 50, 1e-9) && near(TmsOf(W1), 20, 1e-9) && near(fOf(W2), 25, 1e-9) && A_T === 40 && num(W1.w, 1) === '314.2' && num(W2.w, 1) === '157.1', { source: SRC_BAS });
+  K.check('Phase and instants: 0.785 rad is 45.0° and 0.523 rad is 30.0°; 80 sin(0.785) is 56.5 V at t = 0 and 79.0 V at 2 ms, and 1.1 V in degrees mode, and 80 × sin 1.413° is 2.0 V in degrees mode at 2 ms; 100 sin(−0.523) is −49.9 V; the wave peaks 2.5 ms before its reference', () =>
+    num(toDeg(0.785), 1) === '45.0' && A_PH === 30 && num(vAt(W1, 0), 1) === '56.5' && num(vAt(W1, 2), 1) === '79.0' && num(80 * sinD(0.785), 1) === '1.1' && num(W1.vm * sinD(+(W1.w * 0.002 + W1.ph).toFixed(3)), 1) === '2.0' &&
+    num(W1.w * 0.002 + W1.ph, 3) === '1.413' && A_V0 === -49.9 && num(5 - peakMs(W1, 0), 1) === '2.5' && near(peakMs(W2, 1) - peakMs(W2, 0), 40, 1e-9));
+  K.check('XC = 1 ÷ (2πfC): 677.3 Ω for 4.7 μF and 318.3 Ω for 10 μF at 50 Hz, falling at every step up in frequency; Z = √(R² + XC²) gives 1207.8 Ω, 8.28 mA and 5.61 V across C for 1 kΩ on 10 V, and 592.7 Ω and 10.7 V for 500 Ω on 20 V', () => {
+    for (let f = 10; f < 200; f++) if (!(xcOf(f + 1, 4.7) < xcOf(f, 4.7))) return false;
+    return X47 === 677.3 && X10 === 318.3 && num(2 * Math.PI * 50 * 4.7e-6, 7) === '0.0014765' && Z1 === 1207.8 && I1 === 8.28 && VC1 === 5.61 &&
+      num(1000 + X47, 1) === '1677.3' && A_Z === 592.7 && I2 === 33.7 && A_VC === 10.7 && A_RMS === 7.6;
+  });
+  K.check('The output across C lags the supply by tan⁻¹(R ÷ XC): 55.9°, or 3.1 ms, for 1 kΩ and 4.7 μF, and 57.5°, or 3.2 ms, for 500 Ω and 10 μF; on the drawn triangle the angle between the supply and VC has tangent VR ÷ VC', () => {
+    const g1 = drawn(IX('rc'), blank()).geo, g2 = drawn(IX('lag'), blank()).geo;
+    return LAG1 === 55.9 && LAGT1 === 3.1 && A_LAG === 57.5 && LAGT2 === 3.2 && num(1000 / X47, 3) === '1.476' &&
+      num(g1.lag, 1) === '55.9' && num(g2.lag, 1) === '55.9' && near(g2.lag, lagOf(1000, X47), 0.05);
+  });
+  K.check('Out of step, the amplitudes do not add up in a simple arithmetical way but like vectors: on the main drawing, at every setting tried, the sum arrow ends at the tip of the second arrow laid on the first, the sum wave is the two waves stacked with its peak the sum arrow\'s length, and it reaches the peaks added only when the arrows point the same way', () => {
+    const i = IX('main');
+    const sets = [[60, 0, 80, -60, false], [40, 0, 90, -40, true], [100, 40, 50, 40, false], [70, -100, 30, 160, false], [50, 20, 50, 20, true], [10, 180, 100, -180, false], [90, 60, 90, -120, false], [30, 0, 40, -80, true]];
+    return sets.every((q) => {
+      const P = { a1: q[0], p1: q[1], a2: q[2], p2: q[3], sub: q[4] }, g = drawn(i, blank(), { ph: P }).geo, q2 = P.p2 + (P.sub ? 180 : 0);
+      const tipOK = near(g.pS[0], g.pA[0] + P.a2 * cosD(q2) * g.kp, 1e-6) && near(g.pS[1], g.pA[1] - P.a2 * sinD(q2) * g.kp, 1e-6);
+      let mx = 0, stack = true;
+      for (let th = 0; th < 360; th++) {
+        const v = g.fS(th);
+        if (!near(v, g.f1(th) + g.f2(th), 1e-9) || !near(v, g.s.L * sinD(th + g.s.phi), 1e-6)) stack = false;
+        if (v > mx) mx = v;
+      }
+      const rel = Math.abs(norm(q2 - P.p1)), reach = near(g.s.L, P.a1 + P.a2, 1e-9);
+      return tipOK && stack && near(mx, g.s.L, g.s.L * 2e-4 + 1e-9) && g.s.L <= P.a1 + P.a2 + 1e-9 && reach === (rel < 1e-9);
+    });
+  }, { source: SRC_UNSW });
+  K.check('The worked sums: 60 sin ωt + 80 sin(ωt − 60°) is 121.7 V lagging 34.7°, not 140 V; 40 sin ωt − 90 sin(ωt − 40°) is 64.7 V at 116.6°, where tan⁻¹ alone gives −63.4°; the puzzles give 145.5 V at −20.1° and 143.0 V at 98.6°', () =>
+    num(EX_ADD.x, 0) === '100' && num(EX_ADD.y, 2) === '−69.28' && num(EX_ADD.L, 1) === '121.7' && num(EX_ADD.phi, 1) === '−34.7' &&
+    num(EX_SUB.x, 2) === '−28.94' && num(EX_SUB.y, 2) === '57.85' && num(EX_SUB.L, 1) === '64.7' && num(EX_SUB.phi, 1) === '116.6' && num(Math.atan(EX_SUB.y / EX_SUB.x) * DEG, 1) === '−63.4' &&
+    A_S === 145.5 && A_SA === -20.1 && A_DS === 143 && A_DA === 98.6 && num(Math.atan(DQ.y / DQ.x) * DEG, 1) === '−81.4');
+  K.check('Four diodes are required for a bridge instead of the one needed for half-wave rectification: the drawn bridge passes both halves of each cycle, its humps coming twice as often, and one diode leaves gaps where the output is zero', () => {
+    const humps = (tr) => { let n = 0; for (let k = 1; k < tr.pts.length - 1; k++) { const h = tr.pts[k][1]; if (h > 0.5 && h > tr.pts[k - 1][1] && h >= tr.pts[k + 1][1]) n++; } return n; };
+    const b = dcTrace(false, 'light'), h = dcTrace(true, 'light');
+    return humps(b) === 2 * humps(h) && humps(h) >= 1 && h.pts.some((q) => q[1] === 0) && b.pts.every((q) => q[1] >= 0);
+  }, { source: SRC_ADI });
+  K.check('The amplitude of the remaining ripple depends on how much the load discharges the capacitor between the peaks: a heavy load sags further than a light one, and one diode, feeding the load for a whole cycle between peaks, sags further than the bridge', () => {
+    const r = (half, load) => dcTrace(half, load).rip, ok = (tr) => tr.pts.every((q) => q[2] >= q[1] - 1e-12 && q[2] <= 1 + 1e-12);
+    const shown = [[false, 'light'], [true, 'heavy']].every((q) => near(drawn(IX('dc'), blank(), { dc: { half: q[0], load: q[1] } }).geo.rip, r(q[0], q[1]), 1e-12));
+    return r(false, 'light') < r(false, 'heavy') && r(true, 'light') > r(false, 'light') && r(true, 'heavy') > r(true, 'light') && r(true, 'heavy') > r(false, 'heavy') &&
+      ok(dcTrace(false, 'light')) && ok(dcTrace(true, 'heavy')) && shown;
+  }, { source: SRC_ADI });
+  K.check('Every typed answer is worked from its rule (40 ms, −30.0°, −49.9 V, 318.3 Ω, 10.7 V, 57.5°, 145.5 V, −20.1°, 98.6°, 143.0 V, 7.6 V); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = K.answer.grade((d.answer + ' ' + d.unit).trim(), sp);
+      return r.state === 'right' && u.state === 'right' && (d.accept || []).every((x) => K.answer.grade(String(x), sp).state === 'right') &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '40,-30,-49.9,318.3,10.7,57.5,145.5,-20.1,98.6,143,7.6');
+  K.check('Every choice puzzle has its answer among two to four options, and every other option has its own hint', () =>
+    STEPS.every((d) => d.kind !== 'pick' || (d.opts.length >= 2 && d.opts.length <= 4 && d.opts.indexOf(d.want) >= 0 && d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o])))));
+  K.check('Before a typed answer is checked, nothing drawn or read out names it; once checked, the drawing or its readout shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('No demonstration gives away a later puzzle\'s answer, in its words, its working or its picture, and the main screen\'s steppers cannot reach a puzzle\'s arrows', () => {
+    const seen = {};
+    STEPS.forEach((e, j) => {
+      if (!e.show) return;
+      const out = [];
+      if (e.pic === 'main') [e.work, Object.assign({}, e.work, { sub: !e.work.sub })].forEach((w) => out.push(drawn(j, blank(), { ph: w, work: 1 }).texts.join(' | ')));
+      else if (e.pic === 'dc') [[false, 'light'], [false, 'heavy'], [true, 'light'], [true, 'heavy']].forEach((q) => out.push(drawn(j, blank(), { dc: { half: q[0], load: q[1] }, work: 1 }).texts.join(' | ')));
+      else out.push(drawn(j, blank(), { work: 1 }).texts.join(' | '));
+      seen[j] = out.join(' || ') + ' || ' + (e.text || '') + ' ' + (e.rows || []).map((r) => (typeof r === 'string' ? r : r.s)).join(' ');
+    });
+    const ok = STEPS.every((d, i) => d.kind !== 'typed' || STEPS.every((e, j) => !e.show || j > i || seen[j].indexOf(d.mark) < 0));
+    const grid = [];
+    for (let v = PH.amin; v <= PH.amax; v += PH.astep) grid.push(v);
+    return ok && grid.indexOf(-30) < 0 && grid.indexOf(-45) < 0 && 120 > PH.vmax && 200 > PH.vmax;
+  });
+  K.check('Every demonstration has finished arriving within its time, at most 4.5 s after its screen opens, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase, keepTurn = TURN, keepO = over;
+    const timed = (i, st, ph) => {
+      const keepS = S[i], d = STEPS[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity; over = null;
+      TURN = ph === 'open' && d.pic === 'main' && d.work.sub ? { from: 0, to: 180, t0: 2.0, dur: 1.2 } : null;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; TURN = keepTurn; over = keepO; paint();
+    return ok;
+  });
+  K.check('Spot the slip: line 3 leaves tan⁻¹(38.57 ÷ −10.96) at −74.1°, so it differs from the right line, which adds 180° because x is negative, 105.9°; lines 1, 2 and 4 match their rules, −10.96, 38.57 and 40.1 V, the same as the phasor sum worked from the rule', () => {
+    const val = (s) => +s.split('=').pop().replace(/−/g, '-').replace(/[^0-9.\-]/g, '');
+    const bad = SPL.lines, okL = SPOK.lines, R = sumOf(SP.a, 0, SP.b, SP.p);
+    return bad.length === 4 && bad[SLIP - 1] !== okL[SLIP - 1] && bad.every((s, k) => k === SLIP - 1 || s === okL[k]) &&
+      val(bad[0]) === +(SP.a + SP.b * cosD(SP.p)).toFixed(2) && val(bad[1]) === +(SP.b * sinD(SP.p)).toFixed(2) &&
+      val(bad[2]) === +(Math.atan(val(bad[1]) / val(bad[0])) * DEG).toFixed(1) && val(okL[2]) === +(val(bad[2]) + 180).toFixed(1) && val(bad[0]) < 0 &&
+      val(bad[3]) === +Math.hypot(val(bad[0]), val(bad[1])).toFixed(1) &&
+      num(R.x, 2) === '−10.96' && num(R.y, 2) === '38.57' && num(R.L, 1) === '40.1' && num(R.phi, 1) === '105.9' && num(val(bad[2]), 1) === '−74.1' &&
+      STEPS[STEPS.length - 1].why.indexOf(okL[SLIP - 1]) >= 0 && STEPS[STEPS.length - 1].why.indexOf('40.1 sin(ωt + 105.9°)') >= 0;
+  });
+  K.check('Spot the slip is one pick among the four lines, the slipped line its answer, with a hint for every other line; the picture draws all four lines, and only once it is answered outlines the slip', () => {
+    const i = STEPS.findIndex((x) => x.id === 'spot'), d = STEPS[i], a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return i === STEPS.length - 1 && d.kind === 'pick' && d.opts.length === SPL.lines.length && d.want === 'Line ' + SLIP && d.opts.indexOf(d.want) >= 0 &&
+      d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o])) && d.read === d.task &&
+      SPL.lines.every((s) => a.texts.indexOf(s) >= 0) && !a.slipBox && b.slipBox && !a.texts.some((t) => t.indexOf(d.want) >= 0);
+  });
+
+  K.ready();
+</script>

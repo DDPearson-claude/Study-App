@@ -1,0 +1,1183 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  /* Beads, the look of the statistics lessons: muted axes and ticks, ink dashes for the mean, teal dots for the median,
+     one amber curve, light bands. Labels carry a halo of the page colour, so a line behind one never strikes it. */
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; }
+  .scene text { font-family: var(--k-font); font-size: 13px; paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene .bd-axis { stroke: var(--k-muted); stroke-width: 1.3; }
+  .scene .bd-tick { stroke: var(--k-muted); stroke-width: 1.2; }
+  .scene .bd-grid, .scene .cell { stroke: var(--k-line); stroke-width: 1; }
+  .scene .bd-mean { stroke: var(--k-ink); stroke-width: 1.7; stroke-dasharray: 4 3; }
+  .scene .bd-medl { stroke: var(--k-accent); stroke-width: 1.8; stroke-dasharray: 1.5 3; stroke-linecap: round; }
+  .scene .bd-q { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .bd-curve { fill: none; stroke: var(--k-amber-line); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .bd-band { fill: var(--k-fill1); stroke: none; }
+  .scene .bd-span { fill: none; stroke: var(--k-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .bd-ext { stroke: var(--k-accent); stroke-width: 1; stroke-dasharray: 1.5 2.5; }
+  .scene .bd-dim { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linecap: round; }
+  /* Bars, a picked-out bar, highlighted bars; the curve's points; the box plot's box, ends, median line and whiskers; the tail arrow. */
+  .scene .bar { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.2; }
+  .scene .bar.hl { fill: var(--k-fill2); }
+  .scene .bar.on { fill: none; stroke-width: 3; }
+  .scene .rd { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .bx { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.4; }
+  .scene .bxe { stroke: var(--k-accent2); stroke-width: 2.6; stroke-linecap: round; }
+  .scene .bxm { stroke: var(--k-accent); stroke-width: 3; stroke-linecap: round; }
+  .scene .whk { stroke: var(--k-ink); stroke-width: 1.6; stroke-linecap: round; }
+  .scene .tsh { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; fill: none; }
+  .scene .thd { fill: var(--k-ink); stroke: none; }
+  /* Words: muted names and scale numbers, bold counts, navy worked figures, teal small labels. */
+  .scene .tk { font-weight: 400; fill: var(--k-muted); }
+  .scene .at { font-weight: 600; fill: var(--k-muted); }
+  .scene .tv { font-weight: 700; fill: var(--k-ink); }
+  .scene .tvn { font-weight: 700; fill: var(--k-accent2); }
+  .scene .t { font-size: 14px; fill: var(--k-ink); }
+  .scene .tb { font-size: 14px; font-weight: 700; fill: var(--k-ink); }
+  .scene .tl { font-weight: 600; fill: var(--k-accent); }
+  .scene .big { font-size: 18px; font-weight: 700; fill: var(--k-ink); }
+  .scene .bd-w, .scene .bd-u { fill: var(--k-muted); }
+  .scene .bd-n { fill: var(--k-ink); font-weight: 700; }
+  /* Spot the slip: the slipped line in red, struck through once found; the line put right in navy. */
+  .scene .bad { font-size: 14px; fill: var(--k-warn); }
+  .scene .strk { stroke: var(--k-warn); stroke-width: 2; stroke-linecap: round; }
+  .scene .ldr { stroke: var(--k-line); stroke-width: 1.5; }
+  .scene .fix { font-size: 14px; font-weight: 700; fill: var(--k-accent2); }
+  /* The working under a picture, row by row. */
+  .ro { border-left: 3px solid var(--k-accent2); padding: 4px 0 4px 12px; }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .end { font-weight: 700; color: var(--k-accent2); }
+  .ctl > * + * { margin-top: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  /* Answer choices sit one under another, each label whole. */
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.05rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">Centre, spread and skew, worked on two batches of castings.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <div class="ctl" id="ctl"><div id="c-view"></div></div>
+    <svg class="scene" id="scene" viewBox="0 0 340 340" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Example counts. Each bar is 1 kg wide, centred on its logged mass.</p>
+
+<script>
+  // ---------- helpers ----------
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  const th = (v) => K.fmt(v, { decimals: 0 });
+  const d1 = (v) => Math.round(v * 10) / 10;
+  const ord = (n) => n + (n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th');
+  // The lesson's own source, restated by the checks that carry it.
+  const SRC = 'https://openstax.org/books/statistics/pages/2-chapter-review';
+
+  // ---------- the castings and the rules (pure) ----------
+  const MASS = [84, 85, 86, 87, 88, 89, 90, 91], LO = 83.5, HI = 91.5;
+  const SETS = { A: [1, 3, 12, 10, 6, 4, 3, 1], B: [1, 3, 4, 6, 10, 12, 3, 1], C: [2, 8, 12, 8, 5, 3, 1, 1] };   // C: an example batch for the box-side and Pearson worked examples
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const prods = (c) => MASS.map((m, k) => m * c[k]);                  // each mass times its count
+  const meanOf = (c) => sum(prods(c)) / sum(c);
+  const modeOf = (c) => MASS[c.indexOf(Math.max.apply(null, c))];
+  const running = (c) => { let t = 0; return c.map((v) => (t += v)); };
+  // The curve's points: 0 at the scale's start, then each running total at its bar's top edge.
+  const cfPts = (c) => [[LO, 0]].concat(running(c).map((t, k) => [MASS[k] + 0.5, t]));
+  // Read across from a running total to the straight-line curve, then down to the mass.
+  function readAt(c, level) {
+    const P = cfPts(c);
+    for (let k = 1; k < P.length; k++) if (P[k][1] >= level) return P[k - 1][0] + (level - P[k - 1][1]) / (P[k][1] - P[k - 1][1]) * (P[k][0] - P[k - 1][0]);
+    return HI;
+  }
+  // The curve's height at a mass.
+  function cfAt(c, x) {
+    const P = cfPts(c);
+    if (x <= LO) return 0;
+    for (let k = 1; k < P.length; k++) if (x <= P[k][0]) return P[k - 1][1] + (x - P[k - 1][0]) / (P[k][0] - P[k - 1][0]) * (P[k][1] - P[k - 1][1]);
+    return sum(c);
+  }
+  const ST = {};
+  ['A', 'B', 'C'].forEach((k) => {
+    const c = SETS[k], m = meanOf(c);
+    ST[k] = { n: sum(c), sum: sum(prods(c)), mean: m, mode: modeOf(c), q1: readAt(c, 10), med: readAt(c, 20), q3: readAt(c, 30),
+      sd: Math.sqrt(sum(MASS.map((x, j) => c[j] * (x - m) * (x - m))) / sum(c)),
+      lo: MASS[c.findIndex((v) => v > 0)], hi: MASS[MASS.length - 1 - c.slice().reverse().findIndex((v) => v > 0)] };
+    ST[k].read = { 10: ST[k].q1, 20: ST[k].med, 30: ST[k].q3 };
+  });
+  const LEVELS = [10, 20, 30], RNAME = { 10: 'Q1', 20: 'median', 30: 'Q3' };
+  const SD = +ST.A.sd.toFixed(2);                                    // 1.56 kg, the same for both sets
+  const IQR = (k) => d1(d1(ST[k].q3) - d1(ST[k].q1));                // 2.2 kg, the same for both sets
+  const PEAR = (k) => +((ST[k].mean - ST[k].mode) / SD).toFixed(2);  // +0.74 and −0.74
+  // The typed answers, worked from the rules.
+  const ANS_MEAN = +ST.B.mean.toFixed(2);                            // 87.85 kg
+  const ANS_MED = d1(ST.B.med);                                      // 88.1 kg
+  const ANS_Q1B = d1(ST.B.q1);                                       // 86.8 kg
+  const ANS_GAP = d1(d1(ST.A.q3) - d1(ST.A.med));                    // 1.3 kg
+  const ANS_PEAR = PEAR('B');                                        // −0.74
+  const UPTO88 = running(SETS.A)[MASS.indexOf(88)];                  // 32 castings
+  const ANS_PCT = Math.round(UPTO88 / ST.A.n * 100);                 // 80%
+  // Spot the slip: a test rig weighs 60 pump casings, 84 to 91 kg. The median is the 30th casting, 11 of the 12 into the
+  // 87 kg bar, so 86.5 + 11 ÷ 12 = 87.4 kg. Line 4 slips: it takes the bar the 30th casting is in, 87 kg, as the median.
+  const PUMP = [3, 6, 10, 12, 15, 8, 4, 2];
+  const PN = sum(PUMP), PPOS = PN / 2, PR = running(PUMP), PK = PR.findIndex((t) => t >= PPOS);
+  const PBEFORE = PR[PK - 1], PINTO = PPOS - PBEFORE, PEDGE = MASS[PK] - 0.5, PMED = d1(readAt(PUMP, PPOS));
+  // Each line: what it shows, the value it shows, and the rule that value should follow (the slipped line also its slipped rule).
+  const SLIP_AT = 3;
+  const SLIP_LINES = [
+    { s: 'Half of ' + PN + ' = ' + PPOS + ', so find the ' + ord(PPOS), v: PPOS, right: () => sum(PUMP) / 2 },
+    { s: 'By ' + num(PEDGE) + ' kg: ' + PUMP.slice(0, PK).join(' + ') + ' = ' + PBEFORE + ' counted', v: PBEFORE, right: () => cfAt(PUMP, PEDGE) },
+    { s: PPOS + ' − ' + PBEFORE + ' = ' + PINTO + ': the ' + ord(PINTO) + ' of ' + PUMP[PK] + ' at ' + MASS[PK] + ' kg', v: PINTO, right: () => PPOS - cfAt(PUMP, PEDGE) },
+    { s: 'So the median is ' + MASS[PK] + ' kg', v: MASS[PK], right: () => d1(PEDGE + PINTO / PUMP[PK]), slipped: () => MASS[PR.findIndex((t) => t >= PPOS)] },
+  ];
+  const SLIP_FIX = 'Median = ' + num(PEDGE) + ' + ' + PINTO + ' ÷ ' + PUMP[PK] + ' = ' + num(PMED, 1) + ' kg';
+  const LINES = SLIP_LINES.map((l, k) => 'Line ' + (k + 1));
+
+  // ---------- the words' numbers, all worked from the counts above ----------
+  const listOf = (a) => a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const RA = running(SETS.A), K86 = MASS.indexOf(86), K88 = MASS.indexOf(88);
+  // Working inside a bar: the bar a running total falls in, what is counted by its lower edge, and how far in.
+  function rd(key, lv) {
+    const c = SETS[key], R = running(c), k = R.findIndex((t) => t >= lv), before = k ? R[k - 1] : 0;
+    return { k, m: MASS[k], edge: MASS[k] - 0.5, before, after: R[k], into: lv - before, cnt: c[k], v: d1(readAt(c, lv)) };
+  }
+  const MA = rd('A', 20), Q1A = rd('A', 10), Q3A = rd('A', 30), MB = rd('B', 20), Q1B = rd('B', 10);
+  const f1 = (v) => num(v, 1), f2 = (v) => num(v, 2);
+  const AQ1 = d1(ST.A.q1), AMD = d1(ST.A.med), AQ3 = d1(ST.A.q3), BQ1 = d1(ST.B.q1), BQ3 = d1(ST.B.q3);
+  const CQ1 = d1(ST.C.q1), CMD = d1(ST.C.med), CQ3 = d1(ST.C.q3), CL = d1(CMD - CQ1), CR = d1(CQ3 - CMD);
+  const CSD = +ST.C.sd.toFixed(2), CMN = d1(ST.C.mean), CDF = d1(CMN - ST.C.mode), CPC = +(CDF / CSD).toFixed(2);
+  const SHARE_N = RA[K86], SHARE_F = SHARE_N / ST.A.n, SHARE_P = Math.round(SHARE_F * 100);
+  // Finding the bar: what is counted by its lower and upper edges, and how many it holds.
+  const findBar = (r, lv) => `${r.before} are counted by ${num(r.edge)} kg and ${r.after} by ${num(r.edge + 1)} kg, so the ${ord(lv)} is in the ${r.m} kg bar, which holds ${r.cnt}`;
+  const inBar = (r, lv) => [r.before + ' by ' + num(r.edge) + ' kg', lv + ' − ' + r.before + ' = ' + r.into + ', the ' + ord(r.into) + ' of ' + r.cnt, num(r.edge) + ' + ' + r.into + ' ÷ ' + r.cnt + ' = ' + f1(r.v) + ' kg'];
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const STEPS = [
+    { show: true, pic: 'count', name: 'A frequency table', dur: 3.0,
+      text: `How do you see the shape of a batch? Count it first. Two suppliers each send ${ST.A.n} castings, weighed to the nearest kilogram. A *frequency table* counts how many came out at each mass. Set A has ${SETS.A[K86]} castings at ${MASS[K86]} kg. A *histogram* then draws each count as a bar. The taller the bar, the more castings at that mass.` },
+    { show: true, pic: 'table', name: 'Bars that touch', dur: 3.0,
+      text: `Why do a histogram's bars touch? Mass does not jump in whole kilograms. A casting logged as ${MASS[K86]} kg weighed anything from ${num(MASS[K86] - 0.5)} to ${num(MASS[K86] + 0.5)} kg. It is like a meter that shows whole volts. A reading of ${MASS[K86]} V could be anything from ${num(MASS[K86] - 0.5)} to ${num(MASS[K86] + 0.5)} V. So the ${MASS[K86]} kg bar fills that whole width. The next bar starts where it stops, so there are no gaps.` },
+    { kind: 'pick', pic: 'three', name: 'Which is a histogram?', rdur: 0.5,
+      task: 'Here are three drawings of Set A\'s counts. Which one is a correct histogram?',
+      opts: ['Drawing A', 'Drawing B', 'Drawing C'], want: 'Drawing B',
+      hint: 'First, find where the 86 kg bar should start and stop.',
+      hints: { 'Drawing A': 'Those gaps say no casting weighed 86.5 kg. Mass runs on without gaps, so the bars must touch.',
+        'Drawing C': 'Those bars start at the whole kilograms. The 86 kg bar should run from 85.5 to 86.5 kg, centred on 86.' },
+      why: 'First, find where the 86 kg bar should run: from 85.5 to 86.5 kg, centred on its mass. Next, check the join: the 87 kg bar should start at 86.5 kg, with no gap. Last, pick the drawing that does both. That is Drawing B.' },
+    { show: true, pic: 'mode', name: 'The mode', dur: 3.0,
+      text: `Which mass turned up most often? That is the *mode*. On a histogram, it is just the tallest bar. Set A's tallest bar is at ${ST.A.mode} kg, with ${Math.max.apply(null, SETS.A)} castings. No other mass has as many. So Set A's mode is ${ST.A.mode} kg.` },
+    { show: true, pic: 'mean', name: 'The mean', dur: 3.8,
+      text: `What would each casting weigh if the total mass were shared out equally? That is the *mean*. The rule: mean = total mass ÷ number of castings. The table gives counts, not a total, so build the total first. First, multiply each mass by its count: ${SETS.A[K86]} × ${MASS[K86]} = ${th(prods(SETS.A)[K86])}. Do the same for every mass. Next, add the eight products: ${prods(SETS.A).map(th).join(' + ')} = ${th(ST.A.sum)} kg. Last, divide by ${ST.A.n}: ${th(ST.A.sum)} ÷ ${ST.A.n} = ${f2(ST.A.mean)} kg.` },
+    { kind: 'typed', pic: 'meanB', name: 'Set B\'s mean', rdur: 2.1,
+      ans: 'mean', alabel: 'Mean', unit: 'kg', answer: ANS_MEAN, decimals: 2, want: '87.85 kg', mark: '87.85',
+      slips: [{ value: sum(MASS) / MASS.length, hint: 'That averages the eight masses as if each turned up once. Weight each mass by its count.' },
+        { value: ST.B.sum, hint: 'That is the total mass. Share it between the 40 castings.' }],
+      task: 'Set B\'s counts from 84 to 91 kg are 1, 3, 4, 6, 10, 12, 3 and 1. What is its mean, to two decimal places?',
+      hint: 'Work it as for Set A. First, multiply each mass by its count.',
+      why: `First, multiply each mass by its count: ${listOf(MASS.map((m, j) => SETS.B[j] + ' × ' + m + ' = ' + th(prods(SETS.B)[j])))}. Next, add the products: ${prods(SETS.B).map(th).join(' + ')} = ${th(ST.B.sum)} kg. Last, divide by ${ST.B.n}: ${th(ST.B.sum)} ÷ ${ST.B.n} = ${f2(ST.B.mean)} kg.` },
+    { show: true, pic: 'run', name: 'Running totals', dur: 3.2,
+      text: `How many castings are logged at ${MASS[K86]} kg or less? Add up the counts as you go. That is a *running total*. First, start with the ${RA[0]} casting at ${MASS[0]} kg. Next, add the ${SETS.A[1]} at ${MASS[1]} kg: ${RA[0]} + ${SETS.A[1]} = ${RA[1]}. Last, add the ${SETS.A[K86]} at ${MASS[K86]} kg: ${RA[1]} + ${SETS.A[K86]} = ${RA[K86]}. So ${RA[K86]} castings are logged at ${MASS[K86]} kg or less. Keep going the same way: ${listOf(RA.slice(K86 + 1))}. The last total is the whole batch.` },
+    { show: true, pic: 'cfBuild', name: 'The cumulative frequency curve', dur: 3.6,
+      text: `How do you see all the running totals at once? Draw them as a graph. First, start from 0 at ${num(LO)} kg, since no casting is lighter. Next, plot each total at its bar's top edge, where its count ends. So ${RA[K86]} goes at ${num(MASS[K86] + 0.5)} kg, not at ${MASS[K86]} kg. Last, join the points with straight lines. That line is the *cumulative frequency curve*. Cumulative just means added up.` },
+    { show: true, pic: 'cfRead', name: 'Reading the median', dur: 3.0,
+      text: `Which casting sits in the middle of the batch? That one is the *median*. Half of ${ST.A.n} is ${ST.A.n / 2}, so you want the ${ord(ST.A.n / 2)}. The curve finds it for you. First, go up the side to ${ST.A.n / 2}. Next, read across to the curve. Last, read straight down to the mass. Set A's median is ${f1(MA.v)} kg.` },
+    { show: true, pic: 'cf', name: 'The median worked out', dur: 3.0,
+      text: `How do you get ${f1(MA.v)} kg exactly? Work inside the bar. The rule: median = bar's lower edge + place in the bar ÷ count in the bar. It takes the castings in a bar as spread evenly, like a needle between two scale marks. First, find the bar: ${findBar(MA, 20)}. Next, find its place: ${inBar(MA, 20)[1]}. Last, go that far across: ${inBar(MA, 20)[2]}.` },
+    { kind: 'typed', pic: 'cfB', name: 'Set B\'s median', rdur: 1.8,
+      ans: 'med', alabel: 'Median', unit: 'kg', answer: ANS_MED, decimals: 1, want: '88.1 kg', mark: '88.1',
+      slips: [{ value: (LO + HI) / 2, hint: 'That is the middle of the scale. Read across from 20 to the curve instead.' },
+        { value: 88, hint: 'The 20th casting is in the 88 kg bar. Now find how far across it sits.' },
+        { value: ST.B.mode, hint: 'That is the mode, the tallest bar. The median is the 20th casting.' }],
+      task: 'Set B\'s running totals are 1, 4, 8, 14, 24, 36, 39 and 40. What is its median, to one decimal place?',
+      hint: `First, count to the ${MB.m} kg bar's lower edge. By ${num(MB.edge)} kg, ${MB.before} castings are counted.`,
+      why: `First, count to the bar's lower edge: ${inBar(MB, 20)[0]}. Next, find the ${ord(20)}'s place in the ${MB.m} kg bar: ${inBar(MB, 20)[1]}. Last, go that far across: ${inBar(MB, 20)[2]}.` },
+    { show: true, pic: 'quart', name: 'Quartiles', dur: 3.0,
+      text: `Where does the lightest quarter of the batch end? That point is the *lower quartile*, Q1, said "Q one". A quarter of ${ST.A.n} is ${ST.A.n / 4}, so read across from ${ST.A.n / 4}, then down. The *upper quartile*, Q3, is three quarters of the way up. So read across from ${ST.A.n * 3 / 4}, then down. Set A's Q1 is ${f1(AQ1)} kg and its Q3 is ${f1(AQ3)} kg.` },
+    { show: true, pic: 'quartW', name: 'Quartiles worked out', dur: 3.0,
+      text: `How do you get a quartile exactly? Just as you got the median. Only the casting you look for changes. For Q1 it is the ${ord(10)}. First, find the bar: ${findBar(Q1A, 10)}. Next, find the ${ord(10)}'s place in the bar: ${inBar(Q1A, 10)[1]}. Last, go that far across: ${inBar(Q1A, 10)[2]}.` },
+    { kind: 'typed', pic: 'quartB', name: 'Set B\'s quartiles', rdur: 2.4,
+      ans: 'q1b', alabel: 'Lower quartile', unit: 'kg', answer: ANS_Q1B, decimals: 1, accept: [ST.B.q1], want: '86.8 kg', mark: '86.8',
+      slips: [{ value: d1(ST.A.q1), hint: 'That is Set A\'s lower quartile. Read across from 10 on Set B\'s curve.' },
+        { value: 87, hint: 'The 10th casting is in the 87 kg bar. Now find how far across it sits.' },
+        { value: d1(ST.B.q3), hint: 'That is Q3, across from 30. Q1 is across from 10.' }],
+      task: 'Read Set B\'s curve across from 10. What is its lower quartile, Q1, to one decimal place?',
+      hint: `Q1 is the ${ord(10)} casting. First, count to the ${Q1B.m} kg bar's lower edge: by ${num(Q1B.edge)} kg, ${Q1B.before} are counted.`,
+      why: `First, count to the bar's lower edge: ${inBar(Q1B, 10)[0]}. Next, find the ${ord(10)}'s place in the ${Q1B.m} kg bar: ${inBar(Q1B, 10)[1]}. Last, go that far across: ${inBar(Q1B, 10)[2]}.` },
+    { show: true, pic: 'iqr', name: 'Interquartile range', dur: 3.0,
+      text: `How spread out is the batch? One odd casting can stretch the full range. So measure the middle half instead. The *interquartile range* is just Q3 minus Q1. Half the castings lie inside it. For Set A, that is ${f1(AQ3)} − ${f1(AQ1)} = ${f1(IQR('A'))} kg. Set B's comes out the same: ${f1(BQ3)} − ${f1(BQ1)} = ${f1(IQR('B'))} kg.` },
+    { show: true, pic: 'boxA', name: 'A box plot', dur: 3.2,
+      text: `Can you see all that at a glance? A *box plot* puts five numbers on one line. The box runs from Q1 to Q3, so it holds the middle half. A line inside it marks the median. The *whiskers* run out to the lightest and heaviest castings. For Set A, the five are ${listOf([ST.A.lo, f1(AQ1), f1(AMD), f1(AQ3), ST.A.hi])} kg.` },
+    { show: true, pic: 'two', name: 'Two suppliers', dur: 3.5,
+      text: `Now put the two suppliers side by side, Set A above Set B, as box plots. Set B's box sits further right, so its castings run heavier. Both boxes are ${f1(IQR('A'))} kg long, so their middle halves are just as spread. Switch to Histograms or Curves. Each view shows the same two batches another way.`,
+      read: `Both sets on one mass scale, Set A above Set B, as box plots. Set A's box runs from ${f1(AQ1)} to ${f1(AQ3)} kg. Set B's runs from ${f1(BQ1)} to ${f1(BQ3)} kg. So Set B's box sits further right, and its castings run heavier. Both boxes are ${f1(IQR('A'))} kg long, so their middle halves are just as spread.`,
+      still: { view: 'box' } },
+    { show: true, pic: 'whisk', name: 'Lengths on a box plot', dur: 3.0,
+      text: `How long is each side of a box? The median line splits the box in two. Just subtract each side's ends, as for any length on a scale. Take Set C, an example batch. Its Q1 is ${f1(CQ1)} kg, its median ${f1(CMD)} kg and its Q3 ${f1(CQ3)} kg. First, the left side: ${f1(CMD)} − ${f1(CQ1)} = ${f1(CL)} kg. Next, the right side: ${f1(CQ3)} − ${f1(CMD)} = ${f1(CR)} kg. Last, compare them: ${f1(Math.max(CL, CR))} kg is more than ${f1(Math.min(CL, CR))} kg. So the ${CL > CR ? 'left' : 'right'} side is longer.` },
+    { kind: 'typed', pic: 'gap', name: 'Inside the box', rdur: 1.0,
+      ans: 'gap', alabel: 'Distance', unit: 'kg', answer: ANS_GAP, decimals: 1, want: '1.3 kg', mark: '1.3 kg',
+      slips: [{ value: d1(d1(ST.A.med) - d1(ST.A.q1)), hint: 'That is the shorter, light side, from Q1 to the median. Measure the other side.' },
+        { value: IQR('A'), hint: 'That is the whole box. Measure from the median line to one end only.' },
+        { value: d1(ANS_GAP - d1(d1(ST.A.med) - d1(ST.A.q1))), hint: 'That is how much longer one side is. Give the longer side\'s own length.' }],
+      task: 'Read Set A\'s box plot. Its median line splits the box into two sides. How long is the longer side, to one decimal place?',
+      hint: 'Work out each side first: median minus Q1, then Q3 minus median.',
+      why: `First, the light side: ${f1(AMD)} − ${f1(AQ1)} = ${f1(d1(AMD - AQ1))} kg. Next, the heavy side: ${f1(AQ3)} − ${f1(AMD)} = ${f1(ANS_GAP)} kg. Last, compare them: ${f1(ANS_GAP)} kg is more than ${f1(d1(AMD - AQ1))} kg. So the heavy side is longer, at ${f1(ANS_GAP)} kg.` },
+    { show: true, pic: 'skew', name: 'Which way it leans', dur: 3.0,
+      text: `Which way does a batch lean? Look for the thin tail. Set A has a few heavy castings strung out on the right. They make a thin tail on that side. Skew is named after the thin tail, so Set A is *skewed* to the right. The tail also drags the mean towards it. From the tail inwards they come in alphabetical order: mean ${f2(ST.A.mean)}, median ${f1(AMD)}, mode ${ST.A.mode} kg. Here the tail has pulled the mean above the mode.` },
+    { kind: 'pick', pic: 'skewB', name: 'Set B\'s lean', rdur: 1.2,
+      task: 'Which way is Set B skewed?',
+      opts: ['To the right, a thin tail of heavy castings', 'To the left, a thin tail of light castings', 'Neither, both sides match'],
+      want: 'To the left, a thin tail of light castings',
+      hint: 'First, find the side where the bars tail off thinly. Then name the skew after it.',
+      hints: { 'To the right, a thin tail of heavy castings': 'That is Set A. Set B\'s mean sits left of its mode, so its tail is on the light side.',
+        'Neither, both sides match': `Then its mean, median and mode would sit together. Set B's mean is ${f2(ST.B.mode - ST.B.mean)} kg below its mode.` },
+      why: `First, find the thin tail. Set B's bars tail off slowly on the light side. Next, check the three. From the tail inwards they come in alphabetical order: mean ${f2(ST.B.mean)}, median ${f1(d1(ST.B.med))}, mode ${ST.B.mode} kg. The tail has dragged the mean down. Last, name it after the tail. Set B is skewed to the left.` },
+    { show: true, pic: 'pearC', name: 'Putting a number on skew', dur: 3.2,
+      text: `How strongly does a batch lean? *Pearson's coefficient* gives it a number. The rule: (mean − mode) ÷ standard deviation. You are given the standard deviation. It is just how far castings typically sit from the mean. Take Set C, an example batch. Set C's standard deviation is ${f2(CSD)} kg. First, mean minus mode: ${f1(CMN)} − ${ST.C.mode} = ${f1(CDF)} kg. Next, divide by the standard deviation: ${f1(CDF)} ÷ ${f2(CSD)} = ${f2(CPC)}. Last, read the sign. Plus means the mean sits above the mode, so the tail is usually on the right.` },
+    { kind: 'typed', pic: 'pear', name: 'Pearson coefficient', rdur: 1.1,
+      ans: 'pear', alabel: 'Coefficient', unit: '', answer: ANS_PEAR, decimals: 2, accept: [(ST.B.mean - ST.B.mode) / ST.B.sd], want: '−0.74', mark: '−0.74',
+      slips: [{ value: -ANS_PEAR, hint: 'The sign flipped. Take the mode from the mean, and 87.85 − 89 is negative.' },
+        { value: +(ST.B.mean - ST.B.mode).toFixed(2), hint: 'That is mean − mode in kilograms. Divide it by the standard deviation.' }],
+      task: 'Each set\'s standard deviation is 1.56 kg. It measures how far castings typically sit from the mean. What is Set B\'s Pearson coefficient, (mean − mode) ÷ standard deviation, to two decimal places?',
+      hint: `First, take mean minus mode. Set B's mean is ${f2(ST.B.mean)} kg and its mode is ${ST.B.mode} kg.`,
+      why: `First, mean minus mode: ${f2(ST.B.mean)} − ${ST.B.mode} = ${f2(ST.B.mean - ST.B.mode)} kg. Next, divide by the standard deviation: ${f2(ST.B.mean - ST.B.mode)} ÷ ${f2(SD)} = ${f2(ANS_PEAR)}. Last, read the sign. Minus means the mean sits below the mode, so the tail is usually on the left. Set B is skewed left.` },
+    { show: true, pic: 'shareA', name: 'A share of the batch', dur: 3.0,
+      text: `What share of a batch is logged at a given mass or less? The running total tells you. The rule: running total ÷ whole batch, then × 100 for a percentage. Take Set A's castings logged at ${MASS[K86]} kg or less. First, read the running total at ${MASS[K86]} kg: ${SETS.A.slice(0, K86 + 1).join(' + ')} = ${SHARE_N}. Next, divide by the batch: ${SHARE_N} ÷ ${ST.A.n} = ${num(SHARE_F)}. Last, multiply by 100: ${SHARE_P}%.` },
+    { kind: 'typed', pic: 'share', name: '88 kg or less', rdur: 1.6,
+      ans: 'pct', alabel: 'Share', unit: '%', answer: ANS_PCT, decimals: 0, want: '80%', mark: '80%',
+      slips: [{ value: Math.round(running(SETS.A)[MASS.indexOf(87)] / 40 * 100), hint: 'That stops at 87 kg. Include the 6 castings at 88 kg.' },
+        { value: Math.round(running(SETS.B)[MASS.indexOf(88)] / 40 * 100), hint: 'That is Set B\'s share. Use Set A\'s counts.' }],
+      task: 'What percentage of Set A\'s castings are logged at 88 kg or less?',
+      hint: 'First, read Set A\'s running total at 88 kg.',
+      why: `First, read the running total at ${MASS[K88]} kg: ${SETS.A.slice(0, K88 + 1).join(' + ')} = ${UPTO88}. Next, divide by the batch: ${UPTO88} ÷ ${ST.A.n} = ${num(UPTO88 / ST.A.n)}. Last, multiply by 100: ${ANS_PCT}%.` },
+    { kind: 'pick', pic: 'slip', name: 'Spot the slip', rdur: 1.2,
+      task: 'A test rig weighs ' + PN + ' pump casings, each to the nearest kilogram. Here is the working for their median. Which line holds the slip?',
+      read: 'Which line holds the slip?',
+      opts: LINES, want: LINES[SLIP_AT],
+      hint: 'Check each line against the steps for a median, one at a time.',
+      hints: { 'Line 1': 'Line 1 is right. The median is the middle casting, and half of ' + PN + ' is ' + PPOS + '.',
+        'Line 2': 'Line 2 is right. The ' + PBEFORE + ' castings logged at ' + MASS[PK - 1] + ' kg or less are all counted by ' + num(PEDGE) + ' kg, the top edge of that bar.',
+        'Line 3': 'Line 3 is right. ' + PBEFORE + ' are counted before the ' + MASS[PK] + ' kg bar, so the ' + ord(PPOS) + ' is the ' + ord(PINTO) + ' of its ' + PUMP[PK] + '.' },
+      why: 'Line 4 skips the last step. It takes the bar the ' + ord(PPOS) + ' casting is in, ' + MASS[PK] + ' kg, as the median. First, that bar runs from ' + num(PEDGE) + ' to ' + num(PEDGE + 1) + ' kg. Next, the ' + ord(PPOS) + ' is the ' + ord(PINTO) + ' of its ' + PUMP[PK] + ' castings. Last, go that far across: median = ' + num(PEDGE) + ' + ' + PINTO + ' ÷ ' + PUMP[PK] + ' = ' + num(PMED, 1) + ' kg.' },
+  ];
+  const FINISH = `You can now read a batch three ways. A histogram shows its shape. The mode, median and mean mark its centre. The interquartile range measures its spread, and the thin tail shows its skew. Side by side, Set B runs ${num(d1(ST.B.mean - ST.A.mean), 1)} kg heavier than Set A by the mean, and ${num(d1(d1(ST.B.med) - d1(ST.A.med)), 1)} kg by the median. Both have the same ${f1(IQR('A'))} kg spread, but they lean opposite ways.`;
+  const PICK = 'Tap one of the answers.';
+  const VIEWS = ['hist', 'curve', 'box'], ORD = { hist: 0, curve: 1, box: 2 };
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastView = 'box', flipFrom = 'box', T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const viewCtl = K.choice({ id: 'view', label: 'Show', options: [{ value: 'hist', label: 'Histograms' }, { value: 'curve', label: 'Curves' }, { value: 'box', label: 'Box plots' }], value: 'box', into: '#c-view' });
+
+  K.model((p) => ({ screen: Math.round(p.step) + 1 }));
+
+  const NPICK = Math.max.apply(null, STEPS.map((d) => (d.kind === 'pick' ? d.opts.length : 0)));
+  const pickBtns = Array.from({ length: NPICK }, (x, k) => k).map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right') startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    phase = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration, each flip of the switch and the motion after an answer;
+  // with reduced motion (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const bx = el(id);
+    bx.classList.remove('enter');
+    void bx.getBoundingClientRect();
+    bx.classList.add('enter');
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? 0.5 : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  // Eased travel from a to b seconds.
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function part(a, rise, draw) {
+    if (!(a > 0.001)) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(Math.max(0, w)), height: r1(Math.max(0, h)) }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const tx = (x, y, s, cls, anchor) => add(K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' }, String(s)));
+  // A label in parts: muted words, bold figures, muted units (the statistics lessons' value labels).
+  function words(x, y, parts, anchor) {
+    const t = K.svg('text', { x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' });
+    parts.forEach((p) => t.appendChild(K.svg('tspan', { class: 'bd-' + p[1] }, String(p[0]))));
+    return add(t);
+  }
+  // An arrow: a shaft and a filled head with its tip at (x2, y2).
+  function arrow(x1, y1, x2, y2, sc, hc) {
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 2) return;
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hl = Math.min(10, L * 0.7), hw = 5.5, bx = x2 - ux * hl, by = y2 - uy * hl;
+    ln(x1, y1, x2 - ux * hl * 0.6, y2 - uy * hl * 0.6, sc);
+    pth('M' + r1(x2) + ' ' + r1(y2) + ' L' + r1(bx - uy * hw) + ' ' + r1(by + ux * hw) + ' L' + r1(bx + uy * hw) + ' ' + r1(by - ux * hw) + ' Z', hc);
+  }
+  // A teal bracket along the mass scale (ends up towards the axis), and an ink dimension line.
+  const span = (xa, xb, y, down) => pth('M' + r1(xa) + ' ' + (down ? y + 6 : y - 6) + ' V' + y + ' H' + r1(xb) + ' V' + (down ? y + 6 : y - 6), 'bd-span');
+  const dimH = (xa, xb, y) => pth('M' + r1(xa) + ' ' + (y - 6) + ' V' + (y + 6) + ' M' + r1(xa) + ' ' + y + ' H' + r1(xb) + ' M' + r1(xb) + ' ' + (y - 6) + ' V' + (y + 6), 'bd-dim');
+
+  // ---------- geometry: one mass scale, 83.5 to 91.5 kg, under every picture ----------
+  const X0 = 56, X1 = 334, KW = (X1 - X0) / (HI - LO), hx = (m) => X0 + (m - LO) * KW;
+  const TAB2 = 48, TAB3 = 82;
+  // A plot from PT to PB: counts up to 13 (cy) or running totals up to 44 (ty).
+  function geo(PT, PH) { const PB = PT + PH; return { PT, PB, PH, cy: (n) => PB - n / 13 * PH, ty: (n) => PB - n / 44 * PH }; }
+  const bigGeo = (rows3) => geo((rows3 ? TAB3 : TAB2) + 38, 150);
+  const soloGeo = () => geo(36, 150);
+  const twoGeo = (withBox) => { const H = withBox ? 196 : 168; return { A: geo(36, 108), B: geo(36 + H, 108), h: 2 * H }; };
+  const title = (P, s) => tx(3, P.PT - 22, s, 'tb', 'start');
+
+  // The frequency table: a column over each bar, rows of masses and counts, and one more row when a screen needs it.
+  function table(c, o) {
+    o = o || {};
+    const t3 = o.third, bot = t3 ? TAB3 : TAB2;
+    [4, 26, 48].concat(t3 ? [bot] : []).forEach((y) => ln(X0, y, X1, y, 'cell'));
+    for (let k = 0; k <= 8; k++) ln(hx(LO + k), 4, hx(LO + k), bot, 'cell');
+    tx(3, 19, 'kg', 'at', 'start');
+    tx(3, 41, 'count', 'at', 'start');
+    MASS.forEach((m, k) => {
+      tx(hx(m), 19, m, 'tk');
+      part(o.ca ? o.ca(k) : 1, 0, () => tx(hx(m), 41, c[k], 'tv'));
+    });
+    if (!t3) return;
+    tx(3, 62, t3.lab[0], 'tk', 'start');
+    tx(3, 77, t3.lab[1], 'tk', 'start');
+    MASS.forEach((m, k) => {
+      const a = t3.a ? t3.a(k) : 1;
+      if (t3.q) part(1 - a, 0, () => tx(hx(m), 70, '?', 'tk'));
+      part(a, 0, () => tx(hx(m), 70, t3.vals(k), 'tvn'));
+    });
+  }
+  // Both axes: the mass scale with its numbers, and counts (aC) or running totals (aT) up the side.
+  function axes(P, aC, aT) {
+    ln(X0, P.PB, X1, P.PB, 'bd-axis');
+    ln(X0, P.PT, X0, P.PB, 'bd-axis');
+    MASS.forEach((m) => { ln(hx(m), P.PB, hx(m), P.PB + 4, 'bd-tick'); tx(hx(m), P.PB + 18, m, 'tk'); });
+    tx(3, P.PB + 18, 'mass, kg', 'tk', 'start');
+    part(aC, 0, () => {
+      [4, 8, 12].forEach((n) => ln(X0, P.cy(n), X1, P.cy(n), 'bd-grid'));
+      [0, 4, 8, 12].forEach((n) => tx(X0 - 6, P.cy(n) + 4.5, n, 'tk', 'end'));
+      tx(3, P.PT - 6, 'count', 'at', 'start');
+    });
+    part(aT, 0, () => {
+      [10, 20, 30, 40].forEach((n) => ln(X0, P.ty(n), X1, P.ty(n), 'bd-grid'));
+      [0, 10, 20, 30, 40].forEach((n) => tx(X0 - 6, P.ty(n) + 4.5, n, 'tk', 'end'));
+      tx(3, P.PT - 6, 'running total', 'at', 'start');
+    });
+  }
+  // A histogram: each count a bar from half a kilogram below its mass to half above, so the bars touch.
+  function hist(key, P, o) {
+    o = o || {};
+    const c = SETS[key];
+    c.forEach((n, k) => {
+      const r = o.rise ? o.rise(k) : 1;
+      if (!(r > 0.001) || n === 0) return;
+      const x = hx(MASS[k] - 0.5), y = P.cy(n * r);
+      box(x, y, KW, P.PB - y, 'bar');
+      if (o.hl) part(o.hl(k), 0, () => box(x, y, KW, P.PB - y, 'bar hl'));
+      REC.bars.push([MASS[k] - 0.5, MASS[k] + 0.5, n * r]);
+    });
+    if (o.on != null) part(o.onA, 0, () => { const k = o.on, y = P.cy(c[k]); box(hx(MASS[k] - 0.5), y, KW, P.PB - y, 'bar on'); });
+  }
+  // Mean (ink dashes) and median (teal dots) as lines up to their values; the mode named over the tallest bar,
+  // on the side away from the other two lines.
+  function marks(key, P, a) {
+    const s = ST[key], top = P.PT - 18, xm = hx(s.mean), xd = hx(s.med);
+    const meanLeft = a.withMed ? s.mean < s.med : s.mode > s.mean;
+    part(a.mean, 0, () => { ln(xm, P.PB, xm, top, 'bd-mean'); words(meanLeft ? xm - 5 : xm + 5, P.PT - 22, [['mean ', 'w'], [num(s.mean, 2), 'n'], [' kg', 'u']], meanLeft ? 'end' : 'start'); });
+    if (a.withMed) part(a.med, 0, () => { ln(xd, P.PB, xd, top, 'bd-medl'); words(meanLeft ? xd + 5 : xd - 5, P.PT - 22, [['median ', 'w'], [num(d1(s.med), 1), 'n'], [' kg', 'u']], meanLeft ? 'start' : 'end'); });
+    part(a.mode, 0, () => {
+      const left = s.mode < Math.min(s.mean, s.med);
+      words(left ? hx(s.mode + 0.5) : hx(s.mode - 0.5), P.PT - 6, [['mode ', 'w'], [s.mode, 'n'], [' kg', 'u']], left ? 'end' : 'start');
+    });
+  }
+  // The cumulative frequency curve (amber), drawn up to a mass; its points; the readings across from 10, 20 and 30 and down.
+  function cfl(key, P, o) {
+    o = o || {};
+    const c = SETS[key], s = ST[key], pts = cfPts(c), end = o.end == null ? HI : o.end;
+    for (let k = 1; k <= 8; k++) ln(hx(LO + k), P.PT, hx(LO + k), P.PB, 'bd-grid');
+    part(o.band || 0, 0, () => box(hx(s.q1), P.PT, hx(s.q3) - hx(s.q1), P.PH, 'bd-band'));
+    let dd = '', n = 0;
+    for (let k = 0; k < pts.length; k++) {
+      const p = pts[k];
+      if (p[0] <= end + 1e-9) { dd += (n++ ? ' L' : 'M') + r1(hx(p[0])) + ' ' + r1(P.ty(p[1])); continue; }
+      if (k > 0 && end > pts[k - 1][0]) { const f = (end - pts[k - 1][0]) / (p[0] - pts[k - 1][0]); dd += ' L' + r1(hx(end)) + ' ' + r1(P.ty(K.lerp(pts[k - 1][1], p[1], f))); }
+      break;
+    }
+    if (n > 1 || dd.indexOf(' L') > 0) pth(dd, 'bd-curve');
+    LEVELS.forEach((lv) => {
+      const g = o.g ? o.g[lv] || 0 : 0;
+      if (!(g > 0.001)) return;
+      const xr = hx(s.read[lv]), y = P.ty(lv), cls = lv === 20 ? 'bd-medl' : 'bd-q';
+      ln(X0, y, K.lerp(X0, xr, Math.min(1, g)), y, cls);
+      if (g > 1.001) ln(xr, y, xr, K.lerp(y, P.PB, Math.min(1, g - 1)), cls);
+    });
+    pts.forEach((p) => { if (p[0] <= end + 1e-9) circ(hx(p[0]), P.ty(p[1]), 3.5, 'rd'); });
+    // Each reading named just left of where it drops; a name that would reach the side axis starts just right of it instead.
+    LEVELS.forEach((lv) => part(o.lab ? o.lab[lv] || 0 : 0, 0, () => {
+      const lab = [[RNAME[lv] + ' ', 'w'], [num(d1(s.read[lv]), 1), 'n'], [' kg', 'u']], xe = hx(s.read[lv]) - 8;
+      const fits = xe - textW(lab.map((q) => q[0]).join(''), 'tv') >= X0 + 4;
+      words(fits ? xe : X0 + 6, P.ty(lv) - 6, lab, fits ? 'end' : 'start');
+    }));
+  }
+  // The box plot under a curve: each reading drops from the curve to the strip, the box fills between the quartiles,
+  // then the whiskers run out to the lightest and heaviest castings.
+  function boxl(key, P, o) {
+    const s = ST[key], y0 = P.PB + 25, y1 = P.PB + 45, ym = P.PB + 35, xa = hx(s.q1), xb = hx(s.q3), w = o.whisk;
+    if (w > 0.001) { ln(xa, ym, K.lerp(xa, hx(s.lo), w), ym, 'whk'); ln(xb, ym, K.lerp(xb, hx(s.hi), w), ym, 'whk'); }
+    part(K.clamp((w - 0.75) / 0.25, 0, 1), 0, () => { ln(hx(s.lo), ym - 7, hx(s.lo), ym + 7, 'whk'); ln(hx(s.hi), ym - 7, hx(s.hi), ym + 7, 'whk'); });
+    part(o.boxF, 0, () => { box(xa, y0, xb - xa, y1 - y0, 'bx'); tx(3, ym + 4.5, 'box plot', 'tl', 'start'); });
+    LEVELS.forEach((lv, j) => {
+      const p = o.drop[j];
+      if (!(p > 0.001)) return;
+      const x = hx(s.read[lv]), yy = K.lerp(P.ty(lv) - 10, y0, p);
+      part(Math.min(1, p * 5), 0, () => ln(x, yy, x, yy + 20, lv === 20 ? 'bxm' : 'bxe'));
+    });
+    if (o.boxF >= 0.5 && w >= 1 && o.drop.every((p) => p >= 1)) REC.box[key] = { x0: xa, x1: xb, xm: hx(s.med), w0: hx(s.lo), w1: hx(s.hi), drops: LEVELS.map((lv) => hx(s.read[lv])), y0, y1 };
+  }
+  // The thin tail: an arrow over the short bars on the skewed side, named.
+  function tail(key, P, a, aL) {
+    const right = ST[key].mean > ST[key].mode, y = P.cy(8), xa = hx(right ? 88.7 : 86.3), xb = hx(right ? 91.4 : 83.6), xc = (xa + xb) / 2;
+    if (a > 0.001) arrow(xa, y, K.lerp(xa, xb, a), y, 'tsh', 'thd');
+    part(aL, 0, () => { tx(xc, y - 9, right ? 'skewed right' : 'skewed left', 'tb'); tx(xc, y - 25, 'thin tail', 't'); });
+  }
+  // Under the mass scale: the bar the 20th casting falls in, and how far into it.
+  function ofBar(key, P, a, aL, lv) {
+    lv = lv || 20;
+    const c = SETS[key], R = running(c), k = R.findIndex((t) => t >= lv), before = k ? R[k - 1] : 0, xa = hx(MASS[k] - 0.5), xb = hx(MASS[k] + 0.5);
+    part(a, 0, () => span(xa, xb, P.PB + 30));
+    part(aL, 0, () => tx(K.clamp((xa + xb) / 2, 105, 235), P.PB + 48, 'the ' + ord(lv) + ' is the ' + ord(lv - before) + ' of these ' + c[k], 't'));
+  }
+  // Under the mass scale: the interquartile range as a dimension line between the quartiles.
+  function iqrDim(key, P, a, aL) {
+    const xa = hx(ST[key].q1), xb = hx(ST[key].q3), y = P.PB + 30;
+    part(a, 0, () => dimH(xa, xb, y));
+    part(aL, 0, () => words(K.clamp((xa + xb) / 2, 95, 245), y + 18, [['interquartile range ', 'w'], [num(IQR(key), 1), 'n'], [' kg', 'u']], 'middle'));
+  }
+  function cfPic(key, P, o) {
+    const R = running(SETS[key]);
+    title(P, 'Set ' + key);
+    table(SETS[key], { third: { lab: ['running', 'total'], vals: (k) => String(R[k]), a: o.ta } });
+    axes(P, 0, 1);
+    cfl(key, P, o);
+  }
+
+  // ---------- screens 1 and 2: the table, the histogram and three drawings ----------
+  function drawTable() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(false), xa = hx(85.5), xb = hx(86.5), k86 = MASS.indexOf(86), wide = trav(0.4, 1.4);
+    title(P, 'Set A');
+    table(SETS.A);
+    axes(P, 1, 0);
+    hist('A', P, {});
+    // The 86 kg bar's outline opens out from 86 kg to the bar's edges: every casting from 85.5 to 86.5 kg was logged as 86 kg.
+    if (wide > 0.001) { const y = P.cy(SETS.A[k86]), h = (xb - xa) / 2 * wide; box(hx(86) - h, y, 2 * h, P.PB - y, 'bar on'); }
+    part(A(1.5), 0, () => { ln(xa, P.PB + 2, xa, P.PB + 24, 'bd-ext'); ln(xb, P.PB + 2, xb, P.PB + 24, 'bd-ext'); span(xa, xb, P.PB + 30); });
+    part(A(1.8), 0, () => words(hx(86), P.PB + 48, [['85.5', 'n'], [' to ', 'w'], ['86.5', 'n'], [' kg', 'u']], 'middle'));
+    REC.h = P.PB + 54;
+    REC.said = 'Set A\'s frequency table above its histogram. Counts ' + listOf(SETS.A) + ' for 84 to 91 kg. The bars touch. The 86 kg bar is picked out, spanning 85.5 to 86.5 kg.';
+  }
+  // The counts arrive in the table, then each bar rises to its count.
+  function drawCount() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(false), tk = (k) => 0.4 + 0.15 * k;
+    title(P, 'Set A');
+    table(SETS.A, { ca: (k) => A(tk(k), 0.3) });
+    axes(P, 1, 0);
+    hist('A', P, { rise: (k) => trav(tk(k) + 0.4, tk(k) + 0.9) });
+    part(A(2.3), 0, () => words(hx(MASS[K86]), P.cy(SETS.A[K86]) - 8, [[SETS.A[K86], 'n'], [' at ', 'w'], [MASS[K86], 'n'], [' kg', 'u']], 'middle'));
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s frequency table, counts ' + listOf(SETS.A) + ' for 84 to 91 kg, and below it the histogram, one bar for each count. The ' + MASS[K86] + ' kg bar is the tallest, with ' + SETS.A[K86] + ' castings.';
+  }
+  const MX0 = 40, MKW = 32, mx = (m) => MX0 + (m - 83) * MKW;
+  function drawThree() {
+    [['A', 'gaps'], ['B', 'right'], ['C', 'shift']].forEach((q, j) => {
+      const top = 6 + j * 88, base = top + 58, hy = (n) => base - n / 13 * 54, edges = [];
+      tx(14, top + 36, q[0], 'big');
+      ln(mx(83.2), base, mx(92.1), base, 'bd-axis');
+      SETS.A.forEach((n, k) => {
+        const m = MASS[k];
+        let x0 = m - 0.5, x1 = m + 0.5;
+        if (q[1] === 'gaps') { x0 = m - 0.3; x1 = m + 0.3; }
+        if (q[1] === 'shift') { x0 = m; x1 = m + 1; }
+        box(mx(x0), hy(n), mx(x1) - mx(x0), base - hy(n), 'bar');
+        edges.push([x0, x1]);
+      });
+      MASS.forEach((m) => { ln(mx(m), base, mx(m), base + 4, 'bd-tick'); tx(mx(m), base + 18, m, 'tk'); });
+      if (j === 2) tx(3, base + 18, 'mass, kg', 'tk', 'start');
+      REC.minis.push({ L: q[0], touching: edges.every((e, k) => !k || near(e[0], edges[k - 1][1])), centred: edges.every((e, k) => near((e[0] + e[1]) / 2, MASS[k])) });
+    });
+    REC.h = 266;
+    REC.said = 'Three drawings of Set A\'s counts. Drawing A has gaps between its bars. Drawing B has touching bars centred on each mass. Drawing C has touching bars that start at each whole kilogram.';
+  }
+
+  // ---------- the mode, the mean and Set B's mean ----------
+  function drawMode() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(false), s = ST.A, k = MASS.indexOf(s.mode);
+    title(P, 'Set A');
+    table(SETS.A);
+    axes(P, 1, 0);
+    hist('A', P, { on: k, onA: A(0.5) });
+    marks('A', P, { mode: A(1.1), mean: 0, med: 0, withMed: false });
+    REC.rows = [{ s: 'Tallest bar: ' + s.mode + ' kg, with ' + SETS.A[k] + ' castings.', a: A(1.6) },
+      { s: 'Mode: `' + s.mode + ' kg`', a: A(2.1), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s table and histogram. The tallest bar, ' + s.mode + ' kg with ' + SETS.A[k] + ' castings, is picked out and named the mode.';
+  }
+  function drawMean() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true), s = ST.A, pr = prods(SETS.A);
+    title(P, 'Set A');
+    table(SETS.A, { third: { lab: ['mass ×', 'count'], vals: (k) => String(pr[k]), a: (k) => A(0.5 + 0.2 * k, 0.4) } });
+    axes(P, 1, 0);
+    hist('A', P, {});
+    marks('A', P, { mode: 0, mean: A(3.1), med: 0, withMed: false });
+    REC.rows = [{ s: '1. Multiply each mass by its count: `' + SETS.A[K86] + ' × ' + MASS[K86] + ' = ' + th(pr[K86]) + '`', a: A(1.0) },
+      { s: '2. Add the products: ' + pr.map((v) => '`' + th(v) + '`').join(' + ') + ' = `' + th(s.sum) + ' kg`', a: A(2.4) },
+      { s: '3. Divide by the count: `' + th(s.sum) + ' ÷ ' + s.n + ' = ' + num(s.mean, 2) + ' kg`', a: A(3.1), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s table with a row of each mass times its count: ' + listOf(pr) + '. They add to ' + th(s.sum) + ' kg. The mean, 87.15 kg, is marked on the histogram.';
+  }
+  function drawMeanB(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), P = bigGeo(true), s = ST.B, pr = prods(SETS.B);
+    title(P, 'Set B');
+    table(SETS.B, { third: { lab: ['mass ×', 'count'], vals: (k) => String(pr[k]), a: (k) => B(0.1 + 0.1 * k), q: true } });
+    axes(P, 1, 0);
+    hist('B', P, {});
+    marks('B', P, { mode: 1, mean: B(1.5), med: 0, withMed: false });
+    if (c.sv) REC.rows = [{ s: 'The products add to ' + th(s.sum) + ' kg.', a: B(1.0) },
+      { s: 'Mean: `' + th(s.sum) + ' ÷ ' + s.n + ' = ' + num(s.mean, 2) + ' kg`', a: B(1.5), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set B\'s table and histogram, counts ' + listOf(SETS.B) + ', with its mode, 89 kg, over the tallest bar.' + (c.sv ? ' Each mass times its count: ' + listOf(pr) + '. They add to 3,514 kg, so the mean is 87.85 kg.' : ' Its mean is still to find.');
+  }
+
+  // ---------- screens 5 to 8: running totals, the median and the quartiles ----------
+  // The running total fills in along the table while the bars counted so far shade.
+  function drawRun() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true), tk = (k) => 0.5 + 0.3 * k;
+    title(P, 'Set A');
+    table(SETS.A, { third: { lab: ['running', 'total'], vals: (k) => String(RA[k]), a: (k) => A(tk(k), 0.3), q: true } });
+    axes(P, 1, 0);
+    hist('A', P, { hl: (k) => A(tk(k), 0.3) });
+    REC.rows = [{ s: '1. Start with the first count: `' + RA[0] + '`', a: A(0.5) },
+      { s: '2. Add the next count: `' + RA[0] + ' + ' + SETS.A[1] + ' = ' + RA[1] + '`', a: A(0.9) },
+      { s: '3. Add the ' + SETS.A[2] + ' at ' + MASS[2] + ' kg: `' + RA[1] + ' + ' + SETS.A[2] + ' = ' + RA[2] + '`', a: A(1.4) },
+      { s: '4. Keep going the same way: ' + listOf(RA.slice(3)), a: A(2.6), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s table with a running total row, ' + listOf(RA) + ', filling in from left to right, while the histogram shades every bar counted so far.';
+  }
+  function drawCfBuild() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true), tk = (k) => 0.5 + 0.3 * k, R = running(SETS.A), k86 = MASS.indexOf(86);
+    let end = LO;
+    for (let k = 0; k < 8; k++) end += trav(tk(k), tk(k) + 0.3);
+    cfPic('A', P, { end });
+    part(A(3.0, 0.4), 0, () => words(hx(86.5) + 9, P.ty(R[k86]) + 4, [[R[k86], 'n'], [' by ', 'w'], [num(MASS[k86] + 0.5), 'n'], [' kg', 'u']], 'start'));
+    REC.rows = [{ s: '1. Start at `0` at ' + num(LO) + ' kg', a: A(0.5) },
+      { s: '2. Plot each total at its bar\'s top edge: `' + R[k86] + '` at ' + num(MASS[k86] + 0.5) + ' kg', a: A(1.5) },
+      { s: '3. Join the points with straight lines', a: A(2.4), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s running totals, ' + listOf(R) + ', added up in the table and plotted at each bar\'s top edge from 84.5 to 91.5 kg, then joined into the cumulative frequency curve. The point for 16 sits at 86.5 kg.';
+  }
+  // The median read off the curve: up the side to 20, across, then down.
+  function drawCfRead() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true);
+    cfPic('A', P, { g: { 20: trav(0.9, 1.4) + trav(1.6, 2.1) }, lab: { 20: A(2.1, 0.4) } });
+    REC.rows = [{ s: '1. Go up the side to `20`', a: A(0.5) },
+      { s: '2. Read across to the curve', a: A(0.9) },
+      { s: '3. Read down to the mass: `' + num(MA.v, 1) + ' kg`', a: A(2.1), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s cumulative frequency curve. Up the side to 20, across to the curve, then down to the mass: the median, ' + num(MA.v, 1) + ' kg.';
+  }
+  function drawCf() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true), c = SETS.A, R = running(c), k = R.findIndex((t) => t >= 20), before = R[k - 1], edge = MASS[k] - 0.5, into20 = 20 - before;
+    cfPic('A', P, { g: { 20: 2 }, lab: { 20: 1 } });
+    ofBar('A', P, A(0.5, 0.4), A(0.7, 0.4));
+    REC.rows = [{ s: 'Median = lower edge + place in the bar ÷ count in the bar', a: A(0.9) },
+      { s: '1. Find the bar: `' + before + '` by ' + num(edge) + ' kg and `' + R[k] + '` by ' + num(edge + 1) + ' kg, so the ' + MASS[k] + ' kg bar, which holds `' + c[k] + '`', a: A(1.4) },
+      { s: '2. Find its place in the bar: `20 − ' + before + ' = ' + into20 + '`, the ' + ord(into20) + ' of ' + c[k], a: A(1.9) },
+      { s: '3. Go that far across: `' + num(edge) + ' + ' + into20 + ' ÷ ' + c[k] + ' = ' + num(d1(ST.A.med), 1) + ' kg`', a: A(2.4), end: true }];
+    REC.h = P.PB + 54;
+    REC.said = 'Set A\'s cumulative frequency curve. Across from 20 and down gives the median, 86.9 kg, four tenths of the way across the 87 kg bar.';
+  }
+  function drawCfB(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), R2 = (a, b) => (c.sv ? (c.run ? trav(a, b) : 1) : 0), P = bigGeo(true);
+    cfPic('B', P, { g: { 20: R2(0.1, 0.45) + R2(0.45, 0.8) }, lab: { 20: B(0.75) } });
+    ofBar('B', P, B(1.0), B(1.2));
+    REC.h = P.PB + 54;
+    REC.said = 'Set B\'s running totals, ' + listOf(running(SETS.B)) + ', and its cumulative frequency curve.' + (c.sv ? ' Across from 20 and down gives the median, 88.1 kg, the 6th of the 10 in the 88 kg bar.' : ' Its median is still to read.');
+  }
+  function drawQuart() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true);
+    cfPic('A', P, { g: { 10: trav(0.5, 0.85) + trav(0.85, 1.2), 30: trav(1.5, 1.85) + trav(1.85, 2.2) }, lab: { 10: A(1.15, 0.4), 30: A(2.15, 0.4) } });
+    REC.rows = [{ s: 'Q1: across from `10`, then down: `' + num(AQ1, 1) + ' kg`', a: A(1.3) },
+      { s: 'Q3: across from `30`, then down: `' + num(AQ3, 1) + ' kg`', a: A(2.3), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s cumulative frequency curve read across from 10 and 30. Q1 is 86.0 kg and Q3 is 88.2 kg.';
+  }
+  // Q1 worked inside its bar, the same three steps as the median.
+  function drawQuartW() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true);
+    cfPic('A', P, { g: { 10: 2, 30: 2 }, lab: { 10: 1, 30: 1 } });
+    ofBar('A', P, A(0.5, 0.4), A(0.7, 0.4), 10);
+    REC.rows = [{ s: '1. Find the bar: `' + Q1A.before + '` by ' + num(Q1A.edge) + ' kg and `' + Q1A.after + '` by ' + num(Q1A.edge + 1) + ' kg, so the ' + Q1A.m + ' kg bar, which holds `' + Q1A.cnt + '`', a: A(1.0) },
+      { s: '2. Find its place in the bar: `10 − ' + Q1A.before + ' = ' + Q1A.into + '`, the ' + ord(Q1A.into) + ' of ' + Q1A.cnt, a: A(1.5) },
+      { s: '3. Go that far across: `' + inBar(Q1A, 10)[2] + '`', a: A(2.0), end: true }];
+    REC.h = P.PB + 54;
+    REC.said = 'Set A\'s cumulative frequency curve read across from 10 and 30. Under the scale, the 10th is marked as the ' + ord(Q1A.into) + ' of the ' + Q1A.cnt + ' castings in the ' + Q1A.m + ' kg bar. Q1 = ' + inBar(Q1A, 10)[2] + '.';
+  }
+  function drawQuartB(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), R2 = (a, b) => (c.sv ? (c.run ? trav(a, b) : 1) : 0), P = bigGeo(true);
+    cfPic('B', P, { g: { 10: R2(0.1, 0.4) + R2(0.4, 0.7), 30: R2(0.8, 1.1) + R2(1.1, 1.4) }, lab: { 10: B(0.6), 30: B(1.3) }, band: B(1.5) });
+    iqrDim('B', P, B(1.7), B(1.8));
+    REC.h = P.PB + 54;
+    REC.said = 'Set B\'s running totals and cumulative frequency curve.' + (c.sv ? ' Across from 10 and 30, Q1 is 86.8 kg and Q3 is 89.0 kg, so the interquartile range is 2.2 kg.' : ' Its quartiles are still to read.');
+  }
+
+  // The middle half shaded between the quartiles, and its width measured.
+  function drawIqr() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true);
+    cfPic('A', P, { g: { 10: 2, 30: 2 }, lab: { 10: 1, 30: 1 }, band: A(0.5) });
+    iqrDim('A', P, A(1.0), A(1.3));
+    REC.rows = [{ s: 'Interquartile range = Q3 − Q1', a: A(1.6) },
+      { s: '`' + num(AQ3, 1) + ' − ' + num(AQ1, 1) + ' = ' + num(IQR('A'), 1) + ' kg`', a: A(2.0), end: true }];
+    REC.h = P.PB + 54;
+    REC.said = 'Set A\'s cumulative frequency curve with Q1 ' + num(AQ1, 1) + ' kg and Q3 ' + num(AQ3, 1) + ' kg. The middle half between them is shaded and measured: ' + num(AQ3, 1) + ' − ' + num(AQ1, 1) + ' = ' + num(IQR('A'), 1) + ' kg.';
+  }
+  // Set A's box plot built under its curve: the readings drop, the box fills, the whiskers run out.
+  function drawBoxA() {
+    const A = (t, dd) => arr(t, dd), P = soloGeo();
+    title(P, 'Set A');
+    axes(P, 0, 1);
+    cfl('A', P, { g: { 10: 2, 20: 2, 30: 2 }, lab: { 10: 1, 20: 1, 30: 1 } });
+    boxl('A', P, { drop: [0, 1, 2].map((j) => trav(0.5 + 0.2 * j, 1.2 + 0.2 * j)), boxF: A(1.6, 0.4), whisk: trav(2.1, 2.7) });
+    REC.rows = [{ s: '1. Drop Q1, the median and Q3 straight down', a: A(0.5) },
+      { s: '2. Draw the box from Q1 to Q3', a: A(1.6) },
+      { s: '3. Run the whiskers out to ' + ST.A.lo + ' and ' + ST.A.hi + ' kg', a: A(2.1), end: true }];
+    REC.h = P.PB + 54;
+    REC.said = 'Set A\'s cumulative frequency curve with Q1 ' + num(AQ1, 1) + ' kg, median ' + num(AMD, 1) + ' kg and Q3 ' + num(AQ3, 1) + ' kg. Below it, its box plot: the box from Q1 to Q3 with a line at the median, and whiskers out to ' + ST.A.lo + ' and ' + ST.A.hi + ' kg.';
+  }
+
+  // ---------- both suppliers, and the switch ----------
+  function finalL(v) { const cu = v !== 'hist', bx = v === 'box'; return { hA: cu ? 0 : 1, mk: [1, 1, 1], rise: null, cA: cu ? 1 : 0, cP: 1, g: 2, lab: 1, bxA: bx ? 1 : 0, drop: [1, 1, 1], boxF: 1, whisk: 1 }; }
+  function flipDur(pv, v) { return ORD[v] > ORD[pv] ? (v === 'box' ? (pv === 'hist' ? 1.8 : 1.4) : 0.42) : (v === 'hist' ? 0.7 : 0.3); }
+  // Flipping on: the bars give way to the curve, the readings run across and down, then drop into the box plot.
+  // Flipping back: what goes fades out, what comes fades in.
+  function flipL(pv, v) {
+    const L = finalL(v);
+    if (pv == null || pv === v) return L;
+    if (ORD[v] > ORD[pv]) {
+      if (pv === 'hist') { L.hA = 1 - arr(0, 0.2); L.cA = arr(0, 0.15); L.cP = trav(0, 0.25); L.g = trav(0.2, 0.3) + trav(0.3, 0.4); L.lab = arr(0.3, 0.12); }
+      if (v === 'box') {
+        const d0 = pv === 'hist' ? 0.45 : 0.05;
+        L.drop = [0, 1, 2].map((j) => trav(d0 + 0.12 * j, d0 + 0.6 + 0.12 * j));
+        L.boxF = arr(d0 + 0.75, 0.35);
+        L.whisk = trav(d0 + 0.9, d0 + 1.35);
+      }
+    } else {
+      const out = 1 - arr(0, 0.3);
+      if (v === 'hist') { const inn = arr(0.25, 0.45); L.hA = inn; L.cA = out; L.bxA = pv === 'box' ? out : 0; } else L.bxA = out;
+    }
+    return L;
+  }
+  function layers(v, j) {
+    if (phase === 'flip') return flipL(flipFrom, v);
+    const L = finalL(v);
+    if (phase !== 'open') return L;
+    if (v === 'hist') {
+      const t0 = j ? 1.6 : 0.4;
+      L.rise = (k) => trav(t0 + 0.06 * k, t0 + 0.45 + 0.06 * k);
+      L.mk = [arr(t0 + 0.9), arr(t0 + 1.1), arr(t0 + 1.3)];
+    } else if (v === 'box') {
+      // Each set's curve fades in with its readings, which then drop into its box plot and the whiskers run out.
+      const t0 = j ? 1.6 : 0.4, a = arr(t0, 0.4);
+      L.cA = a; L.bxA = a;
+      L.drop = [0, 1, 2].map((k) => trav(t0 + 0.4 + 0.12 * k, t0 + 0.9 + 0.12 * k));
+      L.boxF = arr(t0 + 1.0, 0.3);
+      L.whisk = trav(t0 + 1.1, t0 + 1.5);
+    } else { const a = arr(j ? 1.0 : 0.4, 0.6); L.cA = a; L.bxA = 0; }
+    return L;
+  }
+  function drawTwo() {
+    const v = viewCtl.get(), G = twoGeo(true);
+    ['A', 'B'].forEach((key, j) => {
+      const P = G[key], L = layers(v, j);
+      title(P, 'Set ' + key);
+      axes(P, L.hA, L.cA);
+      part(L.hA, 0, () => { hist(key, P, { rise: L.rise }); marks(key, P, { mode: L.mk[0], med: L.mk[1], mean: L.mk[2], withMed: true }); });
+      part(L.cA, 0, () => cfl(key, P, { end: LO + L.cP * (HI - LO), g: { 10: L.g, 20: L.g, 30: L.g }, lab: { 10: L.lab, 20: L.lab, 30: L.lab } }));
+      part(L.bxA, 0, () => boxl(key, P, { drop: L.drop, boxF: L.boxF, whisk: L.whisk }));
+    });
+    REC.h = G.h;
+    REC.said = 'Set A above Set B on one mass scale, 84 to 91 kg. ' + (v === 'hist'
+      ? 'Their histograms. Set A: mode 86 kg, median 86.9 kg, mean 87.15 kg. Set B: mean 87.85 kg, median 88.1 kg, mode 89 kg.'
+      : 'Their cumulative frequency curves, read across from 10, 20 and 30. Set A: Q1 86.0 kg, median 86.9 kg, Q3 88.2 kg. Set B: Q1 86.8 kg, median 88.1 kg, Q3 89.0 kg.' +
+        (v === 'box' ? ' Under each curve those readings make a box plot, with whiskers out to 84 and 91 kg.' : ''));
+  }
+  function drawWhisk() {
+    const A = (t, dd) => arr(t, dd), P = soloGeo(), s = ST.C, q1 = d1(s.q1), md = d1(s.med), q3 = d1(s.q3), L = d1(md - q1), R = d1(q3 - md), y = P.PB + 57;
+    title(P, 'Set C, an example');
+    axes(P, 0, 1);
+    cfl('C', P, { g: { 10: 2, 20: 2, 30: 2 }, lab: { 10: 1, 20: 1, 30: 1 } });
+    boxl('C', P, { drop: [1, 1, 1], boxF: 1, whisk: 1 });
+    part(A(0.5), 0, () => dimH(hx(q1), hx(md), y));
+    part(A(0.8), 0, () => words(hx(md) - 5, y + 18, [[num(L, 1), 'n'], [' kg', 'u']], 'end'));
+    part(A(1.2), 0, () => dimH(hx(md), hx(q3), y));
+    part(A(1.5), 0, () => words(hx(md) + 5, y + 18, [[num(R, 1), 'n'], [' kg', 'u']], 'start'));
+    REC.rows = [{ s: '1. Left side: `' + num(md, 1) + ' − ' + num(q1, 1) + ' = ' + num(L, 1) + ' kg`', a: A(1.8) },
+      { s: '2. Right side: `' + num(q3, 1) + ' − ' + num(md, 1) + ' = ' + num(R, 1) + ' kg`', a: A(2.1) },
+      { s: '3. Compare: the ' + (L > R ? 'left' : 'right') + ' side is longer, `' + num(Math.max(L, R), 1) + ' kg`', a: A(2.4), end: true }];
+    REC.h = P.PB + 82;
+    REC.said = 'Set C, an example batch: its cumulative frequency curve with Q1 85.5 kg, median 86.3 kg and Q3 87.5 kg, and its box plot below. The left side of the box, 85.5 to 86.3 kg, is measured as 0.8 kg. The right side, 86.3 to 87.5 kg, is measured as 1.2 kg.';
+  }
+  function drawGap(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), P = soloGeo(), xa = hx(ST.A.med), xb = hx(ST.A.q3), y = P.PB + 57;
+    title(P, 'Set A');
+    axes(P, 0, 1);
+    cfl('A', P, { g: { 10: 2, 20: 2, 30: 2 }, lab: { 10: 1, 20: 1, 30: 1 } });
+    boxl('A', P, { drop: [1, 1, 1], boxF: 1, whisk: 1 });
+    part(B(0.1), 0, () => dimH(xa, xb, y));
+    part(B(0.4), 0, () => words((xa + xb) / 2, y + 18, [[num(ANS_GAP, 1), 'n'], [' kg', 'u']], 'middle'));
+    REC.h = P.PB + 82;
+    REC.said = 'Set A\'s cumulative frequency curve with Q1 86.0 kg, median 86.9 kg and Q3 88.2 kg, and its box plot below.' + (c.sv ? ' The median line sits 1.3 kg from the right-hand end of the box.' : '');
+  }
+
+  // ---------- screens 11 to 14: skew, and the mixed puzzles ----------
+  function drawSkew() {
+    const A = (t, dd) => arr(t, dd), P = soloGeo();
+    title(P, 'Set A');
+    axes(P, 1, 0);
+    hist('A', P, {});
+    marks('A', P, { mode: A(0.5), med: A(0.7), mean: A(0.9), withMed: true });
+    tail('A', P, trav(1.5, 2.1), A(2.0));
+    REC.h = P.PB + 24;
+    REC.said = 'Set A\'s histogram with mode, median and mean marked: 86, 86.9 and 87.15 kg from left to right, with a thin tail on the heavy side, skewed right.';
+  }
+  function drawSkewB(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), R2 = (a, b) => (c.sv ? (c.run ? trav(a, b) : 1) : 0), P = soloGeo();
+    title(P, 'Set B');
+    axes(P, 1, 0);
+    hist('B', P, {});
+    marks('B', P, { mode: 1, med: 1, mean: 1, withMed: true });
+    tail('B', P, R2(0.1, 0.7), B(0.6));
+    REC.h = P.PB + 24;
+    REC.said = 'Set B\'s histogram with its mean 87.85 kg, median 88.1 kg and mode 89 kg marked.' + (c.sv ? ' Its thin tail is on the light side, so it is skewed left.' : '');
+  }
+  function drawPear(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), P = soloGeo(), s = ST.B;
+    title(P, 'Set B');
+    axes(P, 1, 0);
+    hist('B', P, {});
+    marks('B', P, { mode: 1, med: 1, mean: 1, withMed: true });
+    tail('B', P, 1, 1);
+    if (c.sv) REC.rows = [{ s: '`(' + num(s.mean, 2) + ' − ' + s.mode + ') ÷ ' + num(SD, 2) + '` = `' + num(s.mean - s.mode, 2) + ' ÷ ' + num(SD, 2) + '`', a: B(0.1) },
+      { s: '= ' + num(ANS_PEAR, 2), a: B(0.5), end: true }];
+    REC.h = P.PB + 24;
+    REC.said = 'Set B\'s histogram, skewed left, with its mean 87.85 kg, median 88.1 kg and mode 89 kg marked.' + (c.sv ? ' (87.85 − 89) ÷ 1.56 = −0.74.' : '');
+  }
+  function drawPearC() {
+    const A = (t, dd) => arr(t, dd), P = soloGeo(), s = ST.C, sd = +s.sd.toFixed(2), mn = d1(s.mean), diff = d1(mn - s.mode), pc = +(diff / sd).toFixed(2), xm = hx(s.mean);
+    title(P, 'Set C, an example');
+    axes(P, 1, 0);
+    hist('C', P, {});
+    // The mode's name ends just past its bar's centre, well left of the mean line; the mean's name sits straight over its line.
+    part(A(0.5), 0, () => words(hx(s.mode) + 4, P.PT - 6, [['mode ', 'w'], [s.mode, 'n'], [' kg', 'u']], 'end'));
+    part(A(0.9), 0, () => { ln(xm, P.PB, xm, P.PT - 18, 'bd-mean'); words(xm, P.PT - 22, [['mean ', 'w'], [num(mn, 1), 'n'], [' kg', 'u']], 'middle'); });
+    tail('C', P, trav(1.2, 1.7), A(1.6));
+    REC.rows = [{ s: '1. Mean minus mode: `' + num(mn, 1) + ' − ' + s.mode + ' = ' + num(diff, 1) + ' kg`', a: A(1.9) },
+      { s: '2. Divide by the standard deviation: `' + num(diff, 1) + ' ÷ ' + num(sd, 2) + ' = ' + num(pc, 2) + '`', a: A(2.2) },
+      { s: '3. Read the sign: ' + (pc > 0 ? 'plus, so the tail is usually on the right' : 'minus, so the tail is usually on the left'), a: A(2.5), end: true }];
+    REC.h = P.PB + 24;
+    REC.said = 'Set C, an example batch, counts ' + listOf(SETS.C) + ' for 84 to 91 kg. Its mode is 86 kg and its mean 86.6 kg, with a thin tail on the heavy side. (86.6 − 86) ÷ 1.56 = 0.38.';
+  }
+  function drawShareA() {
+    const A = (t, dd) => arr(t, dd), P = bigGeo(true), R = running(SETS.A), cut = 86, kc = MASS.indexOf(cut), n = R[kc], f = n / ST.A.n, pct = Math.round(f * 100), xa = hx(LO), xb = hx(cut + 0.5), y = P.PT - 8;
+    title(P, 'Set A');
+    table(SETS.A, { third: { lab: ['running', 'total'], vals: (k) => String(R[k]) } });
+    axes(P, 1, 0);
+    hist('A', P, { hl: (k) => (k <= kc ? A(0.5 + 0.15 * k, 0.4) : 0) });
+    part(A(1.2), 0, () => { span(xa, xb, y, true); words((xa + xb) / 2, y - 6, [[n, 'n'], [' of ', 'w'], [ST.A.n, 'n'], [', ', 'w'], [pct + '%', 'n']], 'middle'); });
+    REC.rows = [{ s: '1. Read the running total at ' + cut + ' kg: `' + SETS.A.slice(0, kc + 1).join(' + ') + ' = ' + n + '`', a: A(1.6) },
+      { s: '2. Divide by the batch: `' + n + ' ÷ ' + ST.A.n + ' = ' + num(f) + '`', a: A(1.9) },
+      { s: '3. Multiply by 100: `' + num(f) + ' × 100 = ' + pct + '%`', a: A(2.2), end: true }];
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s table with running totals, and its histogram with the bars up to 86 kg shaded: 16 of 40 castings, 40%.';
+  }
+  function drawShare(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), P = bigGeo(false), k88 = MASS.indexOf(88), xa = hx(LO), xb = hx(88.5), y = P.PT - 8;
+    title(P, 'Set A');
+    table(SETS.A);
+    axes(P, 1, 0);
+    hist('A', P, { hl: (k) => (k <= k88 ? B(0.1 + 0.1 * k) : 0) });
+    part(B(1.0), 0, () => { span(xa, xb, y, true); words((xa + xb) / 2, y - 6, [[UPTO88, 'n'], [' of ', 'w'], [ST.A.n, 'n'], [', ', 'w'], [ANS_PCT + '%', 'n']], 'middle'); });
+    REC.h = P.PB + 26;
+    REC.said = 'Set A\'s table and histogram, counts ' + listOf(SETS.A) + ' for 84 to 91 kg.' + (c.sv ? ' The bars up to 88 kg are shaded: 32 of 40 castings, 80%.' : '');
+  }
+
+  // ---------- the last screen: a worked solution with one slip in it ----------
+  function textW(s, cls) {
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, String(s)));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    return w > 0 ? w : String(s).length * 7.2;
+  }
+  function drawSlip(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), y0 = 136, dy = 28, yEnd = y0 + dy * (SLIP_LINES.length - 1);
+    table(PUMP, { third: { lab: ['running', 'total'], vals: (k) => String(PR[k]) } });
+    tx(3, 108, PN + ' pump casings: the median', 'tb', 'start');
+    // The working, one numbered line to a row.
+    ln(28, y0 - 16, 28, yEnd + 8, 'ldr');
+    SLIP_LINES.forEach((l, k) => {
+      const y = y0 + dy * k, found = c.sv && k === SLIP_AT;
+      tx(14, y, k + 1, 'at');
+      tx(38, y, l.s, found ? 'bad' : 't', 'start');
+      if (found) part(B(0.2), 0, () => ln(36, y - 5, 40 + textW(l.s, 'bad'), y - 5, 'strk'));
+    });
+    // Once found: the line put right, under the working.
+    const yf = yEnd + dy + 8;
+    if (c.sv) part(B(0.5), 0, () => { tx(14, yf, SLIP_AT + 1, 'fix'); tx(38, yf, SLIP_FIX, 'fix', 'start'); });
+    REC.rows = [];
+    REC.slipLines = SLIP_LINES.length;
+    REC.h = c.sv ? yf + 14 : yEnd + 18;
+    REC.said = 'The frequency table for ' + PN + ' pump casings, counts ' + listOf(PUMP) + ' for 84 to 91 kg, with running totals ' + listOf(PR) + '. Below it, four numbered lines of working for their median: ' +
+      SLIP_LINES.map((l, k) => (k + 1) + ', ' + l.s).join('. ') + '.' + (c.sv ? ' Line 4 is struck through in red, and the right line 4 is written below: ' + SLIP_FIX + '.' : ' One line holds a slip.');
+  }
+
+  // ---------- the picture for a step now; returns what it drew, for the checks ----------
+  const PIC = { count: drawCount, run: drawRun, cfRead: drawCfRead, quartW: drawQuartW, iqr: drawIqr, boxA: drawBoxA, table: drawTable, three: drawThree, mode: drawMode, mean: drawMean, meanB: drawMeanB, cfBuild: drawCfBuild, cf: drawCf, cfB: drawCfB, quart: drawQuart, quartB: drawQuartB,
+    two: drawTwo, whisk: drawWhisk, gap: drawGap, skew: drawSkew, skewB: drawSkewB, pearC: drawPearC, pear: drawPear, shareA: drawShareA, share: drawShare, slip: drawSlip };
+  const strip = (s) => String(s).replace(/[`*_]/g, '');
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], rows: [], said: '', h: 300, bars: [], box: {}, minis: [] };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    svg.setAttribute('viewBox', '0 0 340 ' + Math.ceil(REC.h));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent)
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => strip(r.s)));
+    return REC;
+  }
+  function paint() {
+    const i = at();
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    REC.rows.forEach((r) => { const p = K.el('p', { class: r.end ? 'end' : '' }); write(p, r.s); rows.appendChild(p); K.fade(p, K.clamp(r.a, 0, 1), 4); });
+    el('ro').hidden = !REC.rows.length || finished;
+  }
+
+  // ---------- words: amber key terms, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (kg)(?![A-Za-z0-9])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1 $2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) inline(node.appendChild(K.el('span', { class: 'nw' })), seg);
+      else inline(node, seg);
+    });
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i], v = p.view;
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; lastView = v; enter('stepbox'); phase = 'open';
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (v !== lastView) {
+      // Dan has flipped the switch: the picture moves from the old view to the new one.
+      flipFrom = lastView; lastView = v;
+      if (d.pic === 'two' && !finished) { phase = 'flip'; play(flipDur(flipFrom, v)); }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    el('ctl').hidden = d.pic !== 'two' || finished;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('A histogram is a graphic version of a frequency distribution, its bars of equal width drawn adjacent to each other', () =>
+    MASS.every((m, k) => near((m + 0.5) - (m - 0.5), 1) && (k === 0 || near(m - 0.5, MASS[k - 1] + 0.5))), { source: SRC });
+  K.check('The grouped mean takes each interval\'s midpoint, its lower boundary plus its upper boundary divided by two: the 86 kg bar\'s is (85.5 + 86.5) ÷ 2 = 86, so Set A\'s mean is 3,486 ÷ 40 = 87.15 kg and Set B\'s is 3,514 ÷ 40 = 87.85 kg', () =>
+    near((85.5 + 86.5) / 2, 86) && ST.A.sum === 3486 && ST.B.sum === 3514 &&
+    near(sum(MASS.map((m, k) => ((m - 0.5) + (m + 0.5)) / 2 * SETS.A[k])) / 40, 87.15, 1e-9) && near(ST.A.mean, 87.15, 1e-9) && near(ST.B.mean, 87.85, 1e-9));
+  K.check('The interquartile range spans the middle half: 20 of each set\'s 40 castings lie between its quartiles, 2.2 kg apart in both sets', () =>
+    ['A', 'B'].every((k) => near(cfAt(SETS[k], ST[k].q3) - cfAt(SETS[k], ST[k].q1), 20, 1e-9) && IQR(k) === 2.2));
+  K.check('Each box plot\'s five numbers, lightest, Q1, median, Q3 and heaviest: 84, 86.0, 86.9, 88.2 and 91 kg for Set A, and 84, 86.8, 88.1, 89.0 and 91 kg for Set B', () => {
+    const f = (k) => [ST[k].lo, d1(ST[k].q1), d1(ST[k].med), d1(ST[k].q3), ST[k].hi].join();
+    return f('A') === '84,86,86.9,88.2,91' && f('B') === '84,86.8,88.1,89,91';
+  });
+  K.check('Each running total sits at its bar\'s top edge, from 0 at 83.5 kg: Set A\'s 1, 4, 16, 26, 32, 36, 39, 40 and Set B\'s 1, 4, 8, 14, 24, 36, 39, 40 at 84.5 to 91.5 kg; across from 10, 20 and 30, Set A reads 86.0, 86.9 and 88.2 kg (85.5 + 6 ÷ 12, 86.5 + 4 ÷ 10, 87.5 + 4 ÷ 6) and Set B 86.8, 88.1 and 89.0 kg', () =>
+    running(SETS.A).join() === '1,4,16,26,32,36,39,40' && running(SETS.B).join() === '1,4,8,14,24,36,39,40' && cfPts(SETS.B).every((p, k) => near(p[0], 83.5 + k)) &&
+    near(ST.A.q1, 85.5 + 6 / 12) && near(ST.A.med, 86.5 + 4 / 10) && near(ST.A.q3, 87.5 + 4 / 6) && near(ST.B.q1, 86.5 + 2 / 6) && near(ST.B.med, 87.5 + 6 / 10) && near(ST.B.q3, 88.5 + 6 / 12));
+  K.check('Centre, spread, skew and share from the rules: Set A reads mode 86, median 86.9, mean 87.15 kg from left to right and Set B mean 87.85, median 88.1, mode 89 kg; each set\'s standard deviation, the square root of the average squared distance from the mean, is 1.56 kg; the Pearson coefficients are +0.74 and −0.74; 32 of Set A\'s 40 castings, 80%, are logged at 88 kg or less', () =>
+    ST.A.mode === 86 && ST.A.mode < ST.A.med && ST.A.med < ST.A.mean && ST.B.mode === 89 && ST.B.mean < ST.B.med && ST.B.med < ST.B.mode &&
+    near(ST.A.sd, 1.558, 0.001) && near(ST.B.sd, ST.A.sd, 1e-9) && SD === 1.56 && PEAR('A') === 0.74 && PEAR('B') === -0.74 && UPTO88 === 32 && ANS_PCT === 80);
+  K.check('Every typed answer is worked from its rule (87.85 kg, 88.1 kg, 86.8 kg, 1.3 kg, −0.74, 80%); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = d.unit ? K.answer.grade(d.answer + ' ' + d.unit, sp) : r;
+      return r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '87.85,88.1,86.8,1.3,-0.74,80' && d1(ST.B.mean - ST.A.mean) === 0.7 && d1(d1(ST.B.med) - d1(ST.A.med)) === 1.2);
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('Each puzzle with choices has its answer among two to four choices and a hint for each wrong one, each of Spot the slip\'s saying why that line is right; of the three drawings only B has touching bars centred on each mass; Set B\'s mean sits below its median and mode, so its tail is on the light side', () => {
+    const okP = STEPS.every((d) => d.kind !== 'pick' || (d.opts.length >= 2 && d.opts.length <= 4 && d.opts.length <= pickBtns.length && d.opts.indexOf(d.want) >= 0 &&
+      d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o] && (d.pic !== 'slip' || d.hints[o].indexOf(o + ' is right') === 0)))));
+    const m = drawn(IX('Which is a histogram?'), blank()).minis;
+    return okP && m.length === 3 && m.filter((x) => x.touching && x.centred).map((x) => x.L).join() === 'B' &&
+      ST.B.mean < ST.B.med && ST.B.med < ST.B.mode && STEPS[IX('Set B\'s lean')].want.indexOf('left') >= 0;
+  });
+  K.check('Set A\'s histogram is drawn as eight touching bars, each 1 kg wide and as tall as its count; flipped to box plots, each set\'s box spans its quartiles with its line at the median and whiskers out to 84 and 91 kg, each reading dropped straight down from where its curve crosses 10, 20 or 30', () => {
+    const b = drawn(IX('Bars that touch'), blank()).bars;
+    const okB = b.length === 8 && b.every((x, k) => near(x[1] - x[0], 1) && near(x[2], SETS.A[k]) && (k === 0 || near(x[0], b[k - 1][1])));
+    const keep = viewCtl.get();
+    viewCtl.set('box', true);
+    const r = drawn(IX('Two suppliers'), blank());
+    viewCtl.set(keep, true); paint();
+    return okB && ['A', 'B'].every((k) => {
+      const x = r.box[k], s = ST[k];
+      return !!x && near(x.x0, hx(s.q1), 1e-6) && near(x.x1, hx(s.q3), 1e-6) && near(x.xm, hx(s.med), 1e-6) && near(x.w0, hx(84), 1e-6) && near(x.w1, hx(91), 1e-6) &&
+        LEVELS.every((lv, j) => near(x.drops[j], hx(s.read[lv]), 1e-6) && near(cfAt(SETS[k], s.read[lv]), lv, 1e-9));
+    });
+  });
+  K.check('Each worked example comes from its rule: Set A\'s mode is 86 kg, the tallest bar with 12 castings; Set C, counts 2, 8, 12, 8, 5, 3, 1 and 1, has box sides 86.3 − 85.5 = 0.8 kg and 87.5 − 86.3 = 1.2 kg, and mean 3,464 ÷ 40 = 86.6 kg, mode 86 kg and standard deviation 1.56 kg, so (86.6 − 86) ÷ 1.56 = 0.38; 16 of Set A\'s 40 castings, 40%, are logged at 86 kg or less', () =>
+    ST.A.mode === 86 && Math.max.apply(null, SETS.A) === 12 && d1(ST.C.q1) === 85.5 && d1(ST.C.med) === 86.3 && d1(ST.C.q3) === 87.5 && d1(d1(ST.C.med) - d1(ST.C.q1)) === 0.8 && d1(d1(ST.C.q3) - d1(ST.C.med)) === 1.2 &&
+    ST.C.n === 40 && ST.C.sum === 3464 && near(ST.C.mean, 86.6, 1e-9) && ST.C.mode === 86 && +ST.C.sd.toFixed(2) === 1.56 && +((d1(ST.C.mean) - ST.C.mode) / 1.56).toFixed(2) === 0.38 &&
+    running(SETS.A)[MASS.indexOf(86)] === 16 && Math.round(16 / 40 * 100) === 40 &&
+    ['0.38', '1.2 kg', '40%'].every((m) => STEPS.every((d) => d.show || d.task.indexOf(m) < 0)));
+  K.check('Spot the slip: line 4 is worked by the slipped rule, the bar the 30th casting is in, 87 kg, so it differs from the right line, 86.5 + 11 ÷ 12 = 87.4 kg; lines 1, 2 and 3 each match their own rules (30th, 19 counted by 86.5 kg, the 11th of 12); the pump casings\' 60 are fresh numbers', () =>
+    SLIP_LINES.every((l, k) => {
+      const shows = l.s.indexOf(String(l.v)) >= 0;
+      if (k !== SLIP_AT) return shows && !l.slipped && near(l.v, l.right());
+      return shows && near(l.v, l.slipped()) && !near(l.slipped(), l.right(), 0.05) && l.s !== SLIP_FIX;
+    }) && SLIP_LINES.filter((l) => l.slipped).length === 1 && PN === 60 && PPOS === 30 && PBEFORE === 19 && PINTO === 11 && PMED === 87.4 &&
+    near(readAt(PUMP, PPOS), 86.5 + 11 / 12) && SLIP_LINES[SLIP_AT].v === 87 && SLIP_FIX.indexOf('87.4 kg') > 0 &&
+    ['A', 'B', 'C'].every((k) => SETS[k].join() !== PUMP.join() && ST[k].n !== PN));
+  K.check('Spot the slip is the last screen, asks one question, and before the slip is found draws every line plainly and no corrected line; once found it strikes line 4 and draws the right one', () => {
+    const i = IX('Spot the slip'), d = STEPS[i], a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return i === STEPS.length - 1 && d.kind === 'pick' && d.want === 'Line ' + (SLIP_AT + 1) && d.opts.length === SLIP_LINES.length && a.slipLines === 4 &&
+      !a.texts.some((t) => t.indexOf(num(PMED, 1) + ' kg') >= 0) && b.texts.some((t) => t === SLIP_FIX) && d.task.split('?').length === 2 && d.read === 'Which line holds the slip?';
+  });
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion and every flip of the switch settles within 2.5 s', () => {
+    const keepT = T, keepP = phase, keepV = viewCtl.get(), keepF = flipFrom;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    let ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    const i9 = IX('Two suppliers'), d9 = STEPS[i9];
+    VIEWS.forEach((v) => {
+      viewCtl.set(v, true);
+      const r = timed(i9, blank(), 'open');
+      if (!(r.late <= d9.dur + 1e-9 && r.early >= FADE)) ok = false;
+      VIEWS.forEach((pv) => {
+        if (pv === v) return;
+        flipFrom = pv;
+        const f = timed(i9, blank(), 'flip');
+        if (!(f.late <= flipDur(pv, v) + 1e-9 && flipDur(pv, v) <= 2.5)) ok = false;
+      });
+    });
+    viewCtl.set(keepV, true); flipFrom = keepF; T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

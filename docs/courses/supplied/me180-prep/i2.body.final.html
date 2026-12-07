@@ -150,7 +150,7 @@
   <div class="row nav" id="nav"></div>
 </div>
 
-<p class="caption">Every value is an example. The bar and the shaft are sketches, not to scale.</p>
+<p class="caption">Every value is an example. The pictures are sketches, not to scale.</p>
 
 <script>
   // ---------- helpers ----------
@@ -240,6 +240,8 @@
   const STILL_A = 120;
   // The shaft's two end discs, for its surface.
   const SHAFT_ENDS = 2 * PI * SH_R * SH_R;
+  // One end of each: the bar's rectangle and the shaft's disc.
+  const BAR_END = BAR[1] * BAR[2], SHAFT_END = PI * SH_R * SH_R;
   const TAN40 = Math.tan(A40 * RAD), TAN25 = Math.tan(A25 * RAD);
 
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
@@ -258,7 +260,7 @@
       hint: 'Multiply by π first. Then divide by 180. More in Trigonometry, lesson 5.',
       why: `First, multiply by π: 42 × π = ${num(D42 * PI, 2)}. Next, divide by 180: ${num(D42 * PI, 2)} ÷ 180 = ${num(A42, 3)} rad. Last, check it. 42° is a bit under ${num(toDeg(1), 1)}°, so the answer is a bit under one radian.` },
     { show: true, pic: 'sector', name: 'Length of an arc', vb: 214, dur: 4.1,
-      text: `How long is the curved edge of a slice of plate? The rule is s = rθ. Read it as: arc length equals radius times angle, with the angle in radians. It is a triangle like VIR: s on top, r and θ below. This plate has a ${PLATE} mm radius, cut to ${SEC} rad. First, cover s. Then r and θ sit side by side, so s = r × θ. Next, put in the numbers: s = ${PLATE} × ${SEC} = ${num(ARC90, 0)} mm. In degrees it fails: ${num(SEC_DEG, 2)}° gives an arc longer than the whole rim.` },
+      text: `How long is the curved edge of a slice of plate? The rule is s = rθ: arc length is radius times angle, in radians. It is a triangle like VIR: s on top, r and θ below. This plate has a ${PLATE} mm radius, cut to ${SEC} rad. First, cover s: r and θ sit side by side, so multiply. Next, put in the numbers: s = ${PLATE} × ${SEC} = ${num(ARC90, 0)} mm. In degrees it fails: ${num(SEC_DEG, 2)}° gives an arc longer than the whole rim.` },
     { show: true, pic: 'secrule', name: 'Area of a sector', vb: 204, dur: 4.0,
       text: `How much plate is in the slice? Its area is ½r²θ, with θ in radians. Read it as: half of r squared, times θ. It works because the slice is θ ÷ 2π of the whole disc, πr². Take a disc of ${DR} mm radius and a ${DTH} rad sector. First, square the radius: ${DR}² = ${grp(DR * DR)}. Next, halve it: ${grp(DR * DR / 2)}. Last, multiply by θ: ${grp(DR * DR / 2)} × ${DTH} = ${grp(DAREA)} mm².` },
     { kind: 'typed', pic: 'secarea', name: 'The sector\'s area', vb: 214, rdur: 1.6,
@@ -271,9 +273,9 @@
       hint: 'Area is ½r²θ, with θ in radians. Start by squaring the 75.',
       why: `First, square the radius: 75² = ${grp(PLATE * PLATE)}. Next, halve it: ${grp(PLATE * PLATE)} ÷ 2 = ${(PLATE * PLATE / 2).toLocaleString('en-GB')}. Last, multiply by θ: ${(PLATE * PLATE / 2).toLocaleString('en-GB')} × ${SEC} = ${grp(AREA)} mm².` },
     { show: true, pic: 'wheel', name: 'A rolling wheel', vb: 158, dur: 4.4,
-      text: `How many times a second does a wheel turn? Each turn lays one circumference on the road. This wheel has a 300 mm rolling radius and runs at 45 km/h. First, find one turn: 2π × ${RR} = ${num(CIRC, 3)} m. Next, put the speed in m/s: 45,000 ÷ 3,600 = ${num(V_MS, 1)} m/s. Last, divide the speed by one turn: ${num(V_MS, 1)} ÷ ${num(CIRC, 3)} = ${num(REVS, 2)} turns a second. A kilometre is 1,000 ÷ ${num(CIRC, 3)} = ${num(PER_KM, 1)} turns.` },
+      text: `How many times a second does a wheel turn? Each turn lays one circumference on the road. This wheel has a 300 mm rolling radius and runs at 45 km/h. First, put the radius in metres: 300 mm = ${RR} m. Next, find one turn: 2π × ${RR} = ${num(CIRC, 3)} m. Then put the speed in m/s. The shortcut is just km/h ÷ 3.6: 45 ÷ 3.6 = ${num(V_MS, 1)} m/s. Last, divide the speed by one turn: ${num(V_MS, 1)} ÷ ${num(CIRC, 3)} = ${num(REVS, 2)} turns a second.` },
     { show: true, pic: 'omrule', name: 'Turns into rad/s', vb: 172, dur: 3.6,
-      text: `How fast is a shaft turning, in radians? That is its *angular velocity*, ω, read "omega". It is the angle turned each second. The rule is ω = 2πf, where f is the turns a second. Each turn is 2π radians, so you multiply by 2π. You know 2πf from reactance, X = 2πfL. That 2πf is ω. Take a pump shaft turning ${F25} times a second. First, f = ${F25}. Next, ω = 2π × ${F25} = ${num(OM25, 1)} rad/s.` },
+      text: `How fast is a shaft turning, in radians a second? That is its *angular velocity*, ω, read "omega". The rule is ω = 2πf, where f is the turns a second. Each turn is 2π radians. You know 2πf from reactance, X = 2πfL. That 2πf is ω. Take a pump shaft turning ${F25} times a second. First, f = ${F25}. Next, ω = 2π × ${F25} = ${num(OM25, 1)} rad/s. A wheel gives a second route: rim speed ÷ radius, ω = v ÷ r.` },
     { kind: 'typed', pic: 'omega', name: 'Angular velocity', vb: 172, rdur: 2.1,
       ans: 'omega', alabel: 'Angular velocity', unit: 'rad/s', answer: +OMEGA.toFixed(1), decimals: 1, want: '41.7 rad/s', mark: '41.7 rad/s',
       slips: [{ value: REVS2, hint: 'That is the turns a second. Each turn is 2π radians, so multiply by 2π.' },
@@ -281,16 +283,19 @@
         { value: +(V_MS / 300).toFixed(4), hint: 'That uses 300 for the radius. Put it in metres, 0.3 m.' }],
       task: 'The wheel turns 6.63 times a second. What is its angular velocity in rad/s?',
       hint: 'Each turn is 2π radians. Multiply the 6.63 turns a second by 2π.',
-      why: `First, each turn is 2π rad, so ω = 2π × ${REVS2}. Next, work it out: ${num(TAU, 3)} × ${REVS2} = ${num(OMEGA, 1)} rad/s. Last, check it from the speed: ω = v ÷ r = ${num(V_MS, 1)} ÷ ${RR} = ${num(OMEGA_VR, 1)} rad/s.` },
-    { show: true, pic: 'circle', waves: true, name: 'Height and width', vb: () => (tanCtl.get() ? 346 : 238), dur: 4.2, still: { ang: STILL_A },
-      text: `Go back to the turning arrow. This time, watch its tip, not the arc. Its height above the centre line draws one wave. Height ÷ ${R_MM} mm is the *sine* of the angle, sin θ. Its width draws the other wave. Width ÷ ${R_MM} mm is the *cosine*, cos θ. Past 90° the tip moves left, so cos θ turns negative. *Tan* is height ÷ width. Switch on Show tan to see it.`,
-      read: `Go back to the turning arrow. This time, watch its tip, not the arc. Its height above the centre line draws one wave. Height ÷ ${R_MM} mm is the sine of the angle, sin θ. Its width draws the other wave. Width ÷ ${R_MM} mm is the cosine, cos θ. Past 90° the tip moves left, so cos θ turns negative. Tan is height ÷ width. Here the arrow is at ${STILL_A}°. Its tip is ${num(R_MM * sinD(STILL_A), 0)} mm high and ${num(-R_MM * cosD(STILL_A), 0)} mm left of centre. So sin ${STILL_A}° = ${num(sinD(STILL_A), 2)} and cos ${STILL_A}° = ${num(cosD(STILL_A), 2)}.` },
+      why: `First, each turn is 2π rad, so ω = 2π × ${REVS2}. Next, work it out: ${num(TAU, 3)} × ${REVS2} = ${num(OMEGA, 1)} rad/s. Last, check it the second way, rim speed ÷ radius: ω = v ÷ r = ${num(V_MS, 1)} ÷ ${RR} = ${num(OMEGA_VR, 1)} rad/s.` },
+    { show: true, pic: 'circle', waves: true, name: 'Height and width', vb: 238, dur: 4.2, still: { ang: STILL_A },
+      text: `How high is the tip, for each mm of arrow? Go back to the turning arrow and watch its tip. Its height above the centre line draws one wave. Height ÷ ${R_MM} mm is the *sine* of the angle, sin θ. How far across is the tip, for each mm of arrow? Its width draws the other wave. Width ÷ ${R_MM} mm is the *cosine*, cos θ. Past 90° the tip moves left, so cos θ turns negative. Turn the arrow and watch both waves.`,
+      read: `How high is the tip, for each mm of arrow? Its height above the centre line draws one wave. Height ÷ ${R_MM} mm is the sine of the angle, sin θ. How far across is the tip, for each mm of arrow? Its width draws the other wave. Width ÷ ${R_MM} mm is the cosine, cos θ. Past 90° the tip moves left, so cos θ turns negative. Here the arrow is at ${STILL_A}°. Its tip is ${num(R_MM * sinD(STILL_A), 0)} mm high and ${num(-R_MM * cosD(STILL_A), 0)} mm left of centre. So sin ${STILL_A}° = ${num(sinD(STILL_A), 2)} and cos ${STILL_A}° = ${num(cosD(STILL_A), 2)}.` },
     { show: true, pic: 'sides', name: 'Drop a line', vb: 222, dur: 3.4,
       text: 'Drop a line from the arrow\'s tip straight down. You get a right-angled triangle. Each side has a name, read from the angle θ. The *hypotenuse* is the longest side, across from the right angle. Here it is the arrow. The *opposite* side faces θ. The *adjacent* side runs from θ to the right angle. Name the sides first, every time.' },
     { show: true, pic: 'soh', name: 'SOH CAH TOA', vb: 246, dur: 4.3,
       text: 'Three ratios, one shortcut: *SOH CAH TOA*. S, C and T are sin, cos and tan. O, A and H are opposite, adjacent and hypotenuse. So SOH says sin θ = O ÷ H. Each part is a triangle, just like VIR, with its middle letter on top. Use the one holding the side you have and the side you want. Cover the one you want. Side by side means multiply. One over the other means divide.' },
     { show: true, pic: 'right', name: 'Sin and cos find sides', vb: 250, dur: 4.3,
       text: `On the circle, height ÷ arrow was sin θ. In the triangle that is opposite ÷ hypotenuse, just as SOH says. Take a hypotenuse of ${HYP} m at ${A38}°. First, the opposite side. Cover O in SOH: O = sin θ × H = sin ${A38}° × ${HYP} = ${num(sinD(A38), 3)} × ${HYP} = ${num(OPP38, 2)} m. Next, the adjacent side. Cover A in CAH: A = cos θ × H = cos ${A38}° × ${HYP} = ${num(cosD(A38), 3)} × ${HYP} = ${num(ADJ38, 2)} m.` },
+    { show: true, pic: 'circle', waves: true, tan: true, name: 'Tan on the circle', vb: () => (tanCtl.get() ? 346 : 238), dur: 4.2, still: { ang: STILL_A, tan: true },
+      text: `How high is the tip for each mm it is across? That is *tan θ*, height ÷ width. The bottom graph draws it as the arrow turns. At 45° height and width match, so tan is 1. Near 90° the width shrinks to nothing, so tan shoots up. At 90° it has no value. Past 90° the tip moves left, so tan turns negative. It repeats every half turn. Turn the arrow and watch the bottom graph.`,
+      read: `How high is the tip for each mm it is across? That is tan θ, height ÷ width. The bottom graph draws it as the arrow turns. At 45° height and width match, so tan is 1. Near 90° the width shrinks to nothing, so tan shoots up. At 90° it has no value. Past 90° the tip moves left, so tan turns negative. It repeats every half turn. Here the arrow is at ${STILL_A}°, up and to the left, so tan ${STILL_A}° = ${num(tanOf(STILL_A), 2)}.` },
     { show: true, pic: 'tanrule', name: 'Tan finds a side', vb: 240, dur: 3.2,
       text: `What if you know the adjacent side, not the hypotenuse? Use TOA: tan θ = opposite ÷ adjacent. It is the circle's height ÷ width again. Take a ramp ${ADJ40} m along the ground, rising at ${A40}°. First, name the sides from the ${A40}°: ${ADJ40} m is adjacent, and the rise is opposite. Next, cover O in TOA: O = tan θ × A = tan ${A40}° × ${ADJ40}. Last, work it out: ${num(TAN40, 4)} × ${ADJ40} = ${num(OPP40, 1)} m.` },
     { kind: 'typed', pic: 'tan25', name: 'Find the opposite', vb: 214, rdur: 1.6,
@@ -302,8 +307,10 @@
       task: 'A right-angled triangle has a 25° angle. The side between it and the right angle is 90 m long. How long is the side opposite the angle?',
       hint: 'Name the sides from the 25° angle first. You have A and want O, so cover O in TOA. More in Trigonometry, lesson 1.',
       why: `First, name the sides from the 25° angle. The 90 m side is adjacent. The side you want is opposite. Next, A and O are both in TOA, so cover O: O = tan θ × A = tan 25° × 90. Last, work it out: ${num(TAN25, 4)} × 90 = ${num(OPP25, 1)} m.` },
-    { show: true, pic: 'cosrule', name: 'The cosine rule', vb: 200, dur: 4.3,
-      text: `No right angle, but two sides and the angle between them? Use the *cosine rule*: a² = b² + c² − 2bc cos A. In words: the far side squared is the other two squared, less 2bc cos A. Take ${SB} m and ${SC} m, with ${SA}° between. First, square the sides: a² = ${num(SB * SB)} + ${num(SC * SC)} − ${num(2 * SB * SC)} × cos ${SA}°. Next, put in cos ${SA}° = ${num(cosD(SA), 3)}. Taking away a negative adds: a² = ${num(SB * SB + SC * SC)} + ${num(-2 * SB * SC * cosD(SA), 2)} = ${num(A2, 2)}. Last, take the square root: a = ${num(SIDE_A, 2)} m.` },
+    { show: true, pic: 'coslaw', name: 'The cosine rule', vb: 208, dur: 4.2,
+      text: `No right angle, but two sides and the angle between them? Use the *cosine rule*: a² = b² + c² − 2bc cos A. In words: the far side squared is the other two squared, less 2bc cos A. You already know its simplest case. At 90° cos is 0, so the last term goes. Then it is just Pythagoras: a² = b² + c². Past 90° cos A is negative. Taking away a negative adds, so the far side grows.` },
+    { show: true, pic: 'cosrule', name: 'The cosine rule, worked', vb: 214, dur: 4.3,
+      text: `Take a frame: ${SB} m and ${SC} m, with ${SA}° between, so a² = ${SB}² + ${SC}² − 2 × ${SB} × ${SC} × cos ${SA}°. First, square and multiply: ${num(SB * SB)} + ${num(SC * SC)} = ${num(SB * SB + SC * SC)}, and 2 × ${SB} × ${SC} = ${num(2 * SB * SC)}. So a² = ${num(SB * SB + SC * SC)} − ${num(2 * SB * SC)} × cos ${SA}°. Next, put in cos ${SA}° = ${num(cosD(SA), 4)}: a² = ${num(SB * SB + SC * SC)} − ${num(2 * SB * SC)} × (${num(cosD(SA), 4)}). Taking away a negative adds: a² = ${num(SB * SB + SC * SC)} + ${num(-2 * SB * SC * cosD(SA), 2)} = ${num(A2, 2)}. Last, take the square root: a = ${num(SIDE_A, 2)} m.` },
     { show: true, pic: 'phtri', name: 'Phasors tip to tail', vb: 222, dur: 3.6,
       text: `Phasors add tip to tail, just like forces. The ${P1} V phasor goes first. The ${P2} V phasor starts from its tip. The *resultant* runs from the start to the last tip. That closes a triangle. You know two of its sides. The ${PJ}° at the join is the angle between them. So the cosine rule finds the resultant.` },
     { kind: 'typed', pic: 'phasor', name: 'Two phasors', vb: 222, rdur: 1.7,
@@ -314,10 +321,12 @@
       task: 'Two phasors of 80 V and 200 V are drawn tip to tail, with 140° between them at the join. How long is the resultant?',
       hint: 'You know two sides and the angle between them, so use the cosine rule. Watch the sign of cos 140°. More in Trigonometry, lesson 4.',
       why: `First, square the sides: 80² + 200² = ${grp(P1 * P1)} + ${grp(P2 * P2)} = ${grp(P1 * P1 + P2 * P2)}. Next, the last term: 2 × 80 × 200 × cos 140° = ${grp(2 * P1 * P2)} × ${num(cosD(PJ), 5)} = −${grp(-2 * P1 * P2 * cosD(PJ))}. Taking it away adds it, so R² = ${grp(P1 * P1 + P2 * P2)} + ${grp(-2 * P1 * P2 * cosD(PJ))} = ${grp(RES2)}. Last, take the square root: R = ${num(RES, 1)} V.` },
-    { show: true, pic: 'solids', name: 'End area times length', vb: 214, dur: 4.3,
-      text: `How much metal is in a bar? A solid with the same end all along holds its end area times its length. It is like the copper in a cable: its cross-section times its length. First, the bar, in metres: ${num(BAR[1] * 1000)} mm is ${BAR[1]} m and ${num(BAR[2] * 1000)} mm is ${BAR[2]} m. So ${BAR[1]} × ${BAR[2]} × ${BAR[0]} = ${sci(BAR_V, 3)} m³. Next, the shaft: its end is a disc, πr², with r = ${SH_R} m. So π × ${SH_R}² × ${SH_L} = ${sci(SHAFT_V, 3)} m³.` },
+    { show: true, pic: 'bar', name: 'End area times length', vb: 124, dur: 3.6,
+      text: `How much metal is in a bar? A solid with the same end all along holds its end area times its length. A cable's copper works the same way: cross-section times length. Take a bar ${num(BAR[1] * 1000)} mm by ${num(BAR[2] * 1000)} mm and ${BAR[0]} m long. First, put it in metres: ${num(BAR[1] * 1000)} mm = ${BAR[1]} m and ${num(BAR[2] * 1000)} mm = ${BAR[2]} m. Next, the end area: ${BAR[1]} × ${BAR[2]} = ${num(BAR_END)} m². Last, times the length: ${num(BAR_END)} × ${BAR[0]} = ${sci(BAR_V, 3)} m³.` },
+    { show: true, pic: 'shaft', name: 'A round shaft', vb: 120, dur: 3.6,
+      text: `What about a round shaft? Its end is a disc, so its end area is πr². This shaft is ${num(SH_R * 2000)} mm across and ${num(SH_L * 1000)} mm long. First, halve the diameter: r = ${num(SH_R * 1000)} mm = ${SH_R} m. The length is ${SH_L} m. Next, the end area: π × ${SH_R}² = ${num(SHAFT_END, 6)} m². Last, times the length: ${num(SHAFT_END, 6)} × ${SH_L} = ${sci(SHAFT_V, 3)} m³.` },
     { show: true, pic: 'surf', name: 'Surface area', vb: 200, dur: 4.2,
-      text: `How much paint covers the shaft? Add up the area of every face. The curved side unrolls into a flat rectangle. It is one circumference, 2πr, wide and one length long. First, the side: 2π × ${SH_R} × ${SH_L} = ${num(SHAFT_SIDE, 5)} m². Next, the two end discs: 2 × π × ${SH_R}² = ${num(SHAFT_ENDS, 5)} m². Last, add them: ${num(SHAFT_SIDE, 5)} + ${num(SHAFT_ENDS, 5)} = ${num(SHAFT_S, 4)} m². The bar is six rectangles in three pairs: 2 × (${num(BAR[0] * BAR[1], 4)} + ${num(BAR[0] * BAR[2], 4)} + ${num(BAR[1] * BAR[2], 4)}) = ${num(BAR_S, 3)} m².` },
+      text: `How much paint covers the shaft? Add up the area of every face. The curved side unrolls into a flat rectangle. It is one circumference, 2πr, wide and one length long. First, the side: 2π × ${SH_R} × ${SH_L} = ${num(SHAFT_SIDE, 5)} m². Next, the two end discs: 2 × π × ${SH_R}² = ${num(SHAFT_ENDS, 5)} m². Last, add them: ${num(SHAFT_SIDE, 5)} + ${num(SHAFT_ENDS, 5)} = ${num(SHAFT_S, 4)} m².` },
     { show: true, pic: 'sphere', name: 'Volume of a sphere', vb: 208, dur: 3.7,
       text: `How much does a ball hold? V = (4/3)πr³. Read it as: four thirds, times π, times the radius cubed. A size given across a ball is its diameter, so halve it first. Take a float ${FL_D} mm across. First, halve it: r = ${FL_R} mm. Next, cube it: ${FL_R}³ = ${grp(Math.pow(FL_R, 3))}. Last, multiply by 4/3 and by π: (4/3) × π × ${grp(Math.pow(FL_R, 3))} = ${grp(FL_V)} mm³. Its surface is a different sum, 4πr².` },
     { kind: 'typed', pic: 'ball', name: 'A ball bearing', vb: 208, rdur: 1.6,
@@ -339,14 +348,14 @@
       hint: 'Split the frame with its height first. You have O and want H, so cover H in SOH. More in Trigonometry, lesson 1.',
       why: `First, the 60 mm height splits the frame into two right-angled triangles. Next, name the sides. The 60 mm height is opposite the 0.7 rad angle, and the sloping side is the hypotenuse. Then cover H in SOH: H = O ÷ sin θ = 60 ÷ sin 0.7. Last, work it out with the calculator in radians: 60 ÷ ${num(Math.sin(ISO_T), 4)} = ${num(ISO_SIDE, 1)} mm.` },
     { show: true, pic: 'sinrule', name: 'The sine rule', vb: 200, dur: 3.8,
-      text: `What if a known side faces a known angle? Use the *sine rule*: a ÷ sin A = c ÷ sin C. In words: each side over the sine of the angle facing it gives the same number. First, pair them: ${num(SIDE_A, 2)} m faces ${SA}°, and ${SC} m faces angle C. Next, rearrange: sin C = ${SC} × sin ${SA}° ÷ ${num(SIDE_A, 2)} = ${num(SIN_C, 3)}. Last, undo the sin: C = sin⁻¹ ${num(SIN_C, 3)} = ${num(ANG_C, 1)}°.` },
+      text: `What if a known side faces a known angle? Use the *sine rule*: a ÷ sin A = b ÷ sin B = c ÷ sin C. Each side over the sine of its facing angle is the same. So the longest side always faces the largest angle. First, pair them: ${num(SIDE_A, 2)} m faces ${SA}°, and ${SC} m faces C. Next, to find an angle, write it upside down: sin C ÷ ${SC} = sin ${SA}° ÷ ${num(SIDE_A, 2)}. Then multiply both sides by ${SC}: sin C = ${SC} × sin ${SA}° ÷ ${num(SIDE_A, 2)} = ${num(SIN_C, 3)}. Last, undo the sin: C = sin⁻¹ ${num(SIN_C, 3)} = ${num(ANG_C, 1)}°.` },
     { kind: 'typed', pic: 'phangle', name: 'The resultant\'s angle', vb: 222, rdur: 1.6,
       ans: 'rang', alabel: 'Angle', unit: '°', answer: +RES_ANG.toFixed(1), decimals: 1, want: '28.9°', mark: '28.9°',
       slips: [{ value: +(Math.asin(P1 * sinD(PJ) / RES1) * DEG).toFixed(1), hint: 'That uses the 80 V side. The angle you want faces the 200 V side.' },
         { value: +(RES_ANG * RAD).toFixed(3), hint: 'That is the angle in radians. Give it in degrees.' }],
       task: 'Back to the two phasors. The resultant is 266.3 V. What angle does it make with the 80 V phasor?',
-      hint: 'Use the sine rule, a ÷ sin A = b ÷ sin B. Start by pairing each angle with the side it faces. More in Trigonometry, lesson 4.',
-      why: `First, pair them. The angle you want faces the 200 V side. The 140° faces the 266.3 V resultant. Next, rearrange: sin θ = 200 × sin 140° ÷ 266.3 = ${num(P2 * sinD(PJ) / RES1, 3)}. Last, undo the sin: θ = sin⁻¹ ${num(P2 * sinD(PJ) / RES1, 3)} = ${num(RES_ANG, 1)}°. It faces a shorter side than the resultant, so it is acute.` },
+      hint: 'Use the sine rule, a ÷ sin A = b ÷ sin B = c ÷ sin C. Start by pairing each angle with the side it faces. More in Trigonometry, lesson 4.',
+      why: `First, pair them. The angle you want faces the 200 V side. The 140° faces the 266.3 V resultant. Next, write it upside down: sin θ ÷ 200 = sin 140° ÷ 266.3. Then multiply both sides by 200: sin θ = 200 × sin 140° ÷ 266.3 = ${num(P2 * sinD(PJ) / RES1, 3)}. Last, undo the sin: θ = sin⁻¹ ${num(P2 * sinD(PJ) / RES1, 3)} = ${num(RES_ANG, 1)}°. It faces a shorter side than the resultant, so it is acute.` },
     { kind: 'pick', pic: 'slip', name: 'Spot the slip', vb: (sv) => (sv ? 300 : 262), rdur: 1.2,
       task: 'A winch drum ' + SD_D + ' mm across turns through ' + SD_DEG + '°. Here is the working for the cable it pays off. Which line holds the slip?',
       read: 'The question is which line of the working holds the slip.',
@@ -710,6 +719,7 @@
     REC.rows = d && d.waves ? [{ s: 'sin _θ_ = height ÷ ' + R_MM + ' = ' + num(sinD(th), 2), a: 1 }, { s: 'cos _θ_ = width ÷ ' + R_MM + ' = ' + num(cosD(th), 2), a: 1 }]
       : [{ s: 'A full turn: 2π × 75 = ' + num(TAU * R_MM, 0) + ' mm of arc, which is 2π radii', a: 1 },
         { s: 'So 360° = 2π rad, and 1 rad = 360 ÷ 2π = ' + num(toDeg(1), 1) + '°', a: 1 }];
+    if (d && d.tan && tanOn) { const tv = tanOf(th); REC.rows.push({ s: 'tan _θ_ = height ÷ width = ' + (tv == null ? 'no value' : num(tv, 2)), a: 1 }); }
     REC.said = 'An arrow 75 mm long on a circle. The arc its tip has swept is ticked at each radius of arc, and beside it the sine wave its height has drawn and the cosine wave its width has drawn so far.' +
       (tanOn ? ' Below, tan, height ÷ width, with no value at 90° and 270°.' : '');
   }
@@ -764,7 +774,7 @@
     dotAt(CP, 'hub', 3);
     fixed(CP[0] + RP / 2, CP[1] + 20, '_r_ = 75 mm', 'tb');
     if (sweep > 0.3) arcLine(CP, 22, 0, sweep, 'wg');
-    part(aTh, 0, () => fixed(148, 97, '_θ_ = 1.2 rad', 't'));
+    part(aTh, 0, () => { const q = pol(CP, 48, SEC_DEG / 2); fixed(q[0], q[1] + 5, '_θ_', 'tb'); fixed(142, 153, '_θ_ = ' + SEC + ' rad', 't'); });
   }
   function drawSector() {
     const A = (t) => arr(t), sweep = SEC_DEG * trav(0.5, 1.9);
@@ -797,7 +807,7 @@
     dotAt(C, 'hub', 3);
     fixed(C[0] + R / 2, C[1] + 20, '_r_ = ' + DR + ' mm', 'tb');
     if (sw > 0.3) arcLine(C, 20, 0, sw, 'wg');
-    part(A(1.7), 0, () => fixed(C[0] + 46, C[1] - 15, '_θ_ = ' + DTH + ' rad', 't'));
+    part(A(1.7), 0, () => { const q = pol(C, 52, DTH_DEG / 2); fixed(q[0], q[1] + 5, '_θ_', 'tb'); fixed(128, 148, '_θ_ = ' + DTH + ' rad', 't'); });
     fixed(200, 64, 'share of the disc', 'mu', 'start');
     part(A(2.0), 0, () => fixed(200, 86, DTH + ' ÷ 2π = ' + num(DSHARE, 3), 'tb', 'start'));
     fixed(200, 120, 'sector area', 'mu', 'start');
@@ -832,10 +842,10 @@
       add(K.svg('path', { class: 'brk', d: 'M' + X0 + ' ' + (RY + 8) + ' V' + (RY + 14) + ' H' + r1(X0 + WL) + ' V' + (RY + 8) }));
       fixed(X0 + WL / 2, RY + 32, 'one turn: ' + num(CIRC, 3) + ' m', 'tb');
     });
-    REC.rows = [{ s: '1. One turn: 2π × ' + RR + ' = ' + num(CIRC, 3) + ' m', a: A(3.1) },
-      { s: '2. Speed in m/s: 45,000 ÷ 3,600 = ' + num(V_MS, 1) + ' m/s', a: A(3.3) },
-      { s: '3. Turns a second: ' + num(V_MS, 1) + ' ÷ ' + num(CIRC, 3) + ' = ' + num(REVS, 2), a: A(3.5) },
-      { s: 'A kilometre: 1,000 ÷ ' + num(CIRC, 3) + ' = ' + num(PER_KM, 1) + ' turns', a: A(3.7) }];
+    REC.rows = [{ s: '1. Radius in metres: 300 mm = ' + RR + ' m', a: A(3.1) },
+      { s: '2. One turn: 2π × ' + RR + ' = ' + num(CIRC, 3) + ' m', a: A(3.3) },
+      { s: '3. Speed, km/h ÷ 3.6: 45 ÷ 3.6 = ' + num(V_MS, 1) + ' m/s', a: A(3.5) },
+      { s: '4. Turns a second: ' + num(V_MS, 1) + ' ÷ ' + num(CIRC, 3) + ' = ' + num(REVS, 2), a: A(3.7) }];
     REC.said = 'A wheel of 300 mm rolling radius rolls one turn along a road and lays 1.885 m on it.';
   }
   function drawOmega(d, st, c) {
@@ -862,8 +872,9 @@
     part(A(1.2), 0, () => fixed(172, 88, 'each turn: 2π rad', 't', 'start'));
     part(A(2.2), 0, () => fixed(172, 126, '_ω_ = ' + num(OM25, 1) + ' rad/s', 'big nv', 'start'));
     REC.rows = [{ s: '1. Turns a second: _f_ = ' + F25, a: A(2.4) },
-      { s: '2. Times 2π: _ω_ = ' + num(TAU, 3) + ' × ' + F25 + ' = ' + num(OM25, 1) + ' rad/s', a: A(2.8) }];
-    REC.said = 'A pump shaft turning 25 times a second, each turn 2π radians. Its angular velocity is 157.1 rad/s.';
+      { s: '2. Times 2π: _ω_ = ' + num(TAU, 3) + ' × ' + F25 + ' = ' + num(OM25, 1) + ' rad/s', a: A(2.8) },
+      { s: 'For a wheel, a second route: _ω_ = rim speed ÷ radius = _v_ ÷ _r_', a: A(3.0) }];
+    REC.said = 'A pump shaft turning 25 times a second, each turn 2π radians. Its angular velocity is 157.1 rad/s. For a wheel, ω is also rim speed ÷ radius.';
   }
 
   // ---------- screens 7 and 8: right-angled triangles ----------
@@ -923,8 +934,8 @@
     if (q > 0.001) seg(Ap, [Ap[0], Ap[1] + (Fo[1] - Ap[1]) * q], 'dr');
     part(A(1.5), 0, () => { square(Fo, [1, 0], [0, -1], 10); fixed(178, 142, HY_H + ' mm', 'tb', 'start'); });
     arcLine(Lb, 30, 0, HY_A, 'wg'); arcLine(Rb, 30, 180 - HY_A, 180, 'wg');
-    fixed(pol(Lb, 56, 12)[0], pol(Lb, 56, 12)[1] + 5, HY_T + ' rad', 'tb');
-    fixed(pol(Rb, 56, 168)[0], pol(Rb, 56, 168)[1] + 5, HY_T + ' rad', 'tb');
+    fixed(pol(Lb, 66, 14)[0], pol(Lb, 66, 14)[1] + 5, HY_T + ' rad', 'tb');
+    fixed(pol(Rb, 66, 166)[0], pol(Rb, 66, 166)[1] + 5, HY_T + ' rad', 'tb');
     part(A(1.9), 0, () => seg(Lb, Ap, 'side2'));
     const m = [(Lb[0] + Ap[0]) / 2, (Lb[1] + Ap[1]) / 2], L = Math.hypot(Ap[0] - Lb[0], Ap[1] - Lb[1]);
     const nrm = [(Ap[1] - Lb[1]) / L, -(Ap[0] - Lb[0]) / L], lq = [m[0] + nrm[0] * 32, m[1] + nrm[1] * 32];
@@ -940,7 +951,6 @@
   function drawCosRule() {
     const A = (t) => arr(t), Av = [150, 168], Cv = [Av[0] + 30 * SB, 168], Bv = pol(Av, 30 * SC, SA);
     const ang = SA * trav(1.0, 2.2), end = pol(Av, 30 * SC, ang), foot = [end[0], Av[1]];
-    seg([70, Av[1]], Av, 'ax2');
     part(A(0.5), 0, () => seg(Av, Cv, 'side'));
     part(A(0.8), 0, () => fixed(240, 189, '_b_ = 6 m', 'tb'));
     if (Math.abs(foot[0] - Av[0]) > 0.6) seg(Av, foot, 'wd');
@@ -948,16 +958,44 @@
     arcLine(Av, 20, 0, ang, 'wg');
     part(A(2.3), 0, () => fixed(168, 141, '_A_ = 125°', 'tb'));
     part(A(2.4), 0, () => fixed(90, 151, '_c_ = 3.5 m', 'tb'));
-    part(A(2.6), 0, () => fixed(120, 189, 'cos 125° = ' + num(cosD(SA), 3), 'tb'));
+    part(A(2.6), 0, () => { fixed(120, 189, 'width ' + num(SC * cosD(SA), 2) + ' m', 'tl'); fixed(120, 206, '= ' + SC + ' × cos ' + SA + '°', 'tl'); });
     part(A(2.9), 0, () => seg(Bv, Cv, 'side2'));
     part(A(3.7), 0, () => fixed(214, 112, '_a_ = ' + num(SIDE_A, 2) + ' m', 'nv', 'start'));
     // Each found angle gets an arc in its own corner and a label hugging that corner.
     const dirTo = (p, q) => Math.atan2(p[1] - q[1], q[0] - p[0]) * DEG;
-    REC.rows = [{ s: '_a_² = ' + SB + '² + ' + SC + '² − 2 × ' + SB + ' × ' + SC + ' × cos ' + SA + '°', a: A(2.8) },
-      { s: '1. Square the sides: _a_² = ' + num(SB * SB) + ' + ' + num(SC * SC) + ' − ' + num(2 * SB * SC) + ' × cos ' + SA + '°', a: A(3.1) },
-      { s: '2. Put in cos ' + SA + '° = ' + num(cosD(SA), 3) + ': _a_² = ' + num(SB * SB + SC * SC) + ' + ' + num(-2 * SB * SC * cosD(SA), 2) + ' = ' + num(A2, 2), a: A(3.4) },
-      { s: '3. Square root: _a_ = ' + num(SIDE_A, 2) + ' m', a: A(3.7), end: true }];
-    REC.said = 'A frame triangle with sides of 6 m and 3.5 m and 125° between them. The 3.5 m side points left of centre, so its width is negative. The third side is 8.51 m.';
+    const S2 = num(SB * SB + SC * SC), K2 = num(2 * SB * SC), CA = num(cosD(SA), 4);
+    REC.rows = [{ s: '_a_² = ' + SB + '² + ' + SC + '² − 2 × ' + SB + ' × ' + SC + ' × cos ' + SA + '°', a: A(2.0) },
+      { s: '1. Square and multiply: ' + num(SB * SB) + ' + ' + num(SC * SC) + ' = ' + S2 + ' and 2 × ' + SB + ' × ' + SC + ' = ' + K2 + ', so _a_² = ' + S2 + ' − ' + K2 + ' × cos ' + SA + '°', a: A(2.4) },
+      { s: '2. Put in cos ' + SA + '° = ' + CA + ': _a_² = ' + S2 + ' − ' + K2 + ' × (' + CA + ')', a: A(2.8) },
+      { s: '3. Taking away a negative adds: _a_² = ' + S2 + ' + ' + num(-2 * SB * SC * cosD(SA), 2) + ' = ' + num(A2, 2), a: A(3.2) },
+      { s: '4. Square root: _a_ = ' + num(SIDE_A, 2) + ' m', a: A(3.6), end: true }];
+    REC.said = 'A frame triangle with sides of 6 m and 3.5 m and 125° between them. The 3.5 m side points left of the corner, so its width is negative, −2.01 m. The third side is 8.51 m.';
+  }
+  // The cosine rule: at 90° it is just Pythagoras; past 90° cos A is negative and the far side grows.
+  function drawCosLaw() {
+    const A = (t) => arr(t), L = [40, 140], LC = [140, 140], LB = [40, 66], R0 = [220, 140], RC = [320, 140];
+    const ang = 90 + (SA - 90) * trav(1.9, 2.9), RB = pol(R0, 74, ang);
+    part(A(0.4), 0, () => fixed(170, 24, '_a_² = _b_² + _c_² − 2_bc_ cos _A_', 'tb'));
+    part(A(0.7), 0, () => {
+      seg(L, LC, 'side', 1.5); seg(L, LB, 'side', 1.5); seg(LB, LC, 'side2', 1.5);
+      square(L, [1, 0], [0, -1], 10);
+      fixed(L[0], L[1] + 18, '_A_', 'tb'); fixed((L[0] + LC[0]) / 2, L[1] + 18, '_b_', 'tb');
+      fixed(L[0] - 9, (L[1] + LB[1]) / 2 + 5, '_c_', 'tb', 'end'); fixed(98, 99, '_a_', 'nv');
+    });
+    part(A(1.3), 0, () => { fixed(90, 182, '90°: cos _A_ = 0', 'mu'); fixed(90, 200, 'just Pythagoras', 'tb'); });
+    part(A(1.6), 0, () => {
+      seg(R0, RC, 'side', 1.5); seg(R0, RB, 'side', 1.5); seg(RB, RC, 'side2', 1.5);
+      arcLine(R0, 14, 0, ang, 'wg');
+      fixed(R0[0], R0[1] + 18, '_A_', 'tb'); fixed((R0[0] + RC[0]) / 2, R0[1] + 18, '_b_', 'tb');
+      const mc = [(R0[0] + RB[0]) / 2, (R0[1] + RB[1]) / 2], u = [(RB[0] - R0[0]) / 74, (RB[1] - R0[1]) / 74];
+      fixed(mc[0] + u[1] * 13, mc[1] - u[0] * 13 + 5, '_c_', 'tb');
+      const ma = [(RB[0] + RC[0]) / 2, (RB[1] + RC[1]) / 2], La = Math.hypot(RC[0] - RB[0], RC[1] - RB[1]), v = [(RC[0] - RB[0]) / La, (RC[1] - RB[1]) / La];
+      fixed(ma[0] + v[1] * 13, ma[1] - v[0] * 13 + 5, '_a_', 'nv');
+    });
+    part(A(3.0), 0, () => { fixed(266, 182, 'past 90°: cos _A_ < 0', 'mu'); fixed(266, 200, 'so _a_ grows', 'tb'); });
+    REC.rows = [{ s: 'At 90°, cos _A_ = 0, so _a_² = _b_² + _c_²: just Pythagoras', a: A(3.3) },
+      { s: 'Past 90°, cos _A_ is negative, so taking away 2_bc_ cos _A_ adds and _a_ grows', a: A(3.6) }];
+    REC.said = 'The cosine rule, a² = b² + c² − 2bc cos A, over two triangles. On the left the angle A is 90°, so cos A is 0 and the rule is just Pythagoras. On the right A opens past 90° to ' + SA + '°, cos A turns negative, and the far side a grows.';
   }
   // The sine rule on the same frame: the 3.5 m side faces angle C, the 8.51 m side faces the 125°.
   function drawSinRule() {
@@ -970,13 +1008,12 @@
     fixed(214, 112, '_a_ = ' + num(SIDE_A, 2) + ' m', 'tb', 'start');
     fixed(90, 151, '_c_ = ' + SC + ' m', 'tb');
     part(A(0.6), 0, () => seg(Av, Bv, 'side2'));
-    part(A(2.6), 0, () => { arcLine(Cv, 30, 180 - ANG_C, 180, 'wg'); fixed(Cv[0] + 4, Cv[1] + 20, '_C_ = ' + num(ANG_C, 1) + '°', 'nv', 'end'); });
-    part(A(3.2), 0, () => { arcLine(Bv, 22, dirTo(Bv, Av), dirTo(Bv, Cv), 'wg'); fixed(Bv[0] - 8, Bv[1] + 4, num(ANG_B, 1) + '°', 'tb', 'end'); });
+    part(A(2.9), 0, () => { arcLine(Cv, 30, 180 - ANG_C, 180, 'wg'); fixed(Cv[0] + 4, Cv[1] + 20, '_C_ = ' + num(ANG_C, 1) + '°', 'nv', 'end'); });
     REC.rows = [{ s: '1. Pair them: ' + num(SIDE_A, 2) + ' m faces ' + SA + '°, ' + SC + ' m faces _C_', a: A(2.0) },
-      { s: '2. Rearrange: sin _C_ = ' + SC + ' × sin ' + SA + '° ÷ ' + num(SIDE_A, 2) + ' = ' + num(SIN_C, 3), a: A(2.3) },
-      { s: '3. Undo the sin: _C_ = sin⁻¹ ' + num(SIN_C, 3) + ' = ' + num(ANG_C, 1) + '°', a: A(2.6) },
-      { s: 'The last angle: 180 − ' + SA + ' − ' + num(ANG_C, 1) + ' = ' + num(ANG_B, 1) + '°', a: A(3.2) }];
-    REC.said = 'The frame triangle again, with its 8.51 m side facing the 125° angle and its 3.5 m side facing angle C. The sine rule finds C, 19.7°, and the last angle is 35.3°.';
+      { s: '2. Write it upside down: sin _C_ ÷ ' + SC + ' = sin ' + SA + '° ÷ ' + num(SIDE_A, 2), a: A(2.3) },
+      { s: '3. Multiply both sides by ' + SC + ': sin _C_ = ' + SC + ' × sin ' + SA + '° ÷ ' + num(SIDE_A, 2) + ' = ' + num(SIN_C, 3), a: A(2.6) },
+      { s: '4. Undo the sin: _C_ = sin⁻¹ ' + num(SIN_C, 3) + ' = ' + num(ANG_C, 1) + '°', a: A(2.9), end: true }];
+    REC.said = 'The frame triangle again, with its 8.51 m side facing the 125° angle and its 3.5 m side facing angle C. The sine rule, written upside down, finds C, 19.7°.';
   }
 
   // ---------- screens 10 and 14: two phasors tip to tail ----------
@@ -1018,7 +1055,7 @@
   const BX = 20, BY = 62, BL = 232, BH = 30, DV = [16, -12];
   const endFace = (x) => [[x, BY], [x, BY + BH], [x + DV[0], BY + BH + DV[1]], [x + DV[0], BY + DV[1]]];
   const SX0 = 40, SX1 = 230, SY = 166, SR = 22, ERX = 8;
-  function drawSolids() {
+  function drawBar() {
     const A = (t) => arr(t), p = trav(1.2, 2.2);
     part(A(0.4), 0, () => {
       poly([[BX, BY], [BX + BL, BY], [BX + BL + DV[0], BY + DV[1]], [BX + DV[0], BY + DV[1]]], 'tp', 1, true);
@@ -1026,25 +1063,36 @@
       poly(endFace(BX + BL), 'en0', 1, true);
     });
     part(A(0.8), 0, () => {
-      fixed(BX + BL / 2, BY + BH + 18, '0.9 m', 'tb');
-      fixed(BX + BL + DV[0] + 7, BY + BH / 2 + 2, '60 mm', 'tb', 'start');
-      fixed(BX + BL - 2, BY + DV[1] - 7, '15 mm', 'tb');
+      fixed(BX + BL / 2, BY + BH + 18, BAR[0] + ' m', 'tb');
+      fixed(BX + BL + DV[0] + 7, BY + BH / 2 + 2, num(BAR[1] * 1000) + ' mm', 'tb', 'start');
+      fixed(BX + BL - 2, BY + DV[1] - 7, num(BAR[2] * 1000) + ' mm', 'tb');
     });
     part(A(1.1) * (1 - A(2.3)), 0, () => poly(endFace(BX + BL * p), 'ghost', 1, true));
     part(A(2.3), 0, () => poly(endFace(BX + BL), 'endf', 1, true));
-    part(A(2.5), 0, () => {
-      add(K.svg('path', { class: 'fc', d: 'M' + SX0 + ' ' + (SY - SR) + ' H' + SX1 + ' V' + (SY + SR) + ' H' + SX0 + ' A' + ERX + ' ' + SR + ' 0 0 1 ' + SX0 + ' ' + (SY - SR) + ' Z' }));
-      add(K.svg('ellipse', { class: 'en0', cx: SX1, cy: SY, rx: ERX, ry: SR }));
+    REC.rows = [{ s: '1. In metres: ' + num(BAR[1] * 1000) + ' mm = ' + BAR[1] + ' m, ' + num(BAR[2] * 1000) + ' mm = ' + BAR[2] + ' m', a: A(2.5) },
+      { s: '2. End area: ' + BAR[1] + ' × ' + BAR[2] + ' = ' + num(BAR_END) + ' m²', a: A(2.8) },
+      { s: '3. Times the length: ' + num(BAR_END) + ' × ' + BAR[0] + ' = ' + sci(BAR_V, 3) + ' m³', a: A(3.1), end: true }];
+    REC.said = 'A bar ' + BAR[0] + ' m long, 60 mm by 15 mm, with its end face carried along its length. It holds ' + sci(BAR_V, 3) + ' m³.';
+  }
+  // The shaft on its own: its end disc carried along its length.
+  const HY = 58;
+  function drawShaft() {
+    const A = (t) => arr(t), p = trav(1.2, 2.2);
+    part(A(0.4), 0, () => {
+      add(K.svg('path', { class: 'fc', d: 'M' + SX0 + ' ' + (HY - SR) + ' H' + SX1 + ' V' + (HY + SR) + ' H' + SX0 + ' A' + ERX + ' ' + SR + ' 0 0 1 ' + SX0 + ' ' + (HY - SR) + ' Z' }));
+      add(K.svg('ellipse', { class: 'en0', cx: SX1, cy: HY, rx: ERX, ry: SR }));
     });
-    part(A(2.8), 0, () => {
-      fixed((SX0 + SX1) / 2, SY + SR + 18, '400 mm', 'tb');
-      seg([SX1, SY - SR], [SX1, SY + SR], 'dia');
-      fixed(SX1 + ERX + 8, SY + 5, '50 mm', 'tb', 'start');
+    part(A(0.8), 0, () => {
+      fixed((SX0 + SX1) / 2, HY + SR + 18, num(SH_L * 1000) + ' mm', 'tb');
+      seg([SX1, HY - SR], [SX1, HY + SR], 'dia');
+      fixed(SX1 + ERX + 8, HY + 5, num(SH_R * 2000) + ' mm', 'tb', 'start');
     });
-    part(A(3.1), 0, () => { add(K.svg('ellipse', { class: 'endf', cx: SX1, cy: SY, rx: ERX, ry: SR })); seg([SX1, SY - SR], [SX1, SY + SR], 'dia'); });
-    REC.rows = [{ s: '1. Bar, in metres: ' + BAR[1] + ' × ' + BAR[2] + ' × ' + BAR[0] + ' = ' + sci(BAR_V, 3) + ' m³', a: A(3.2) },
-      { s: '2. Shaft: π × ' + SH_R + '² × ' + SH_L + ' = ' + sci(SHAFT_V, 3) + ' m³', a: A(3.5) }];
-    REC.said = 'A bar 0.9 m long, 60 mm by 15 mm, with its end face carried along its length, and a shaft 400 mm long and 50 mm across with its end disc shaded.';
+    part(A(1.1) * (1 - A(2.3)), 0, () => add(K.svg('ellipse', { class: 'ghost', cx: r1(SX0 + (SX1 - SX0) * p), cy: HY, rx: ERX, ry: SR })));
+    part(A(2.3), 0, () => { add(K.svg('ellipse', { class: 'endf', cx: SX1, cy: HY, rx: ERX, ry: SR })); seg([SX1, HY - SR], [SX1, HY + SR], 'dia'); });
+    REC.rows = [{ s: '1. Halve the diameter: _r_ = ' + num(SH_R * 2000) + ' ÷ 2 = ' + num(SH_R * 1000) + ' mm = ' + SH_R + ' m', a: A(2.5) },
+      { s: '2. End area: π × ' + SH_R + '² = ' + num(SHAFT_END, 6) + ' m²', a: A(2.8) },
+      { s: '3. Times the length: ' + num(SHAFT_END, 6) + ' × ' + SH_L + ' = ' + sci(SHAFT_V, 3) + ' m³', a: A(3.1), end: true }];
+    REC.said = 'A shaft ' + num(SH_L * 1000) + ' mm long and ' + num(SH_R * 2000) + ' mm across, with its end disc carried along its length. It holds ' + sci(SHAFT_V, 3) + ' m³.';
   }
   function ballPic(C, R, dlab) {
     add(K.svg('circle', { class: 'ball', cx: C[0], cy: C[1], r: R }));
@@ -1058,7 +1106,7 @@
   function drawSphere() {
     const A = (t) => arr(t), C = [96, 96], R = 72;
     ballPic(C, R, FL_D + ' mm');
-    part(A(0.6), 0, () => { seg(C, [C[0] + R, C[1]], 'dia'); dotAt(C, 'hub', 3); fixed(C[0] + R / 2, C[1] - 8, '_r_ = ' + FL_R + ' mm', 'tb'); });
+    part(A(0.6), 0, () => { seg(C, [C[0] + R, C[1]], 'dia'); dotAt(C, 'hub', 3); fixed(C[0] + 20, C[1] + 31, '_r_ = ' + FL_R + ' mm', 'tb'); });
     fixed(196, 88, 'volume', 'mu', 'start');
     part(A(2.2), 0, () => fixed(196, 114, grp(FL_V) + ' mm³', 'big nv', 'start'));
     REC.rows = [{ s: '1. Halve it: _r_ = ' + FL_D + ' ÷ 2 = ' + FL_R + ' mm', a: A(2.5) },
@@ -1085,8 +1133,8 @@
     square(Fo, [1, 0], [0, -1], 10);
     fixed(178, 142, ISO_H + ' mm', 'tb', 'start');
     arcLine(Lb, 30, 0, ISO_A, 'wg'); arcLine(Rb, 30, 180 - ISO_A, 180, 'wg');
-    fixed(pol(Lb, 56, 12)[0], pol(Lb, 56, 12)[1] + 5, '0.7 rad', 'tb');
-    fixed(pol(Rb, 56, 168)[0], pol(Rb, 56, 168)[1] + 5, '0.7 rad', 'tb');
+    fixed(pol(Lb, 66, 14)[0], pol(Lb, 66, 14)[1] + 5, '0.7 rad', 'tb');
+    fixed(pol(Rb, 66, 166)[0], pol(Rb, 66, 166)[1] + 5, '0.7 rad', 'tb');
     const m = [(Lb[0] + Ap[0]) / 2, (Lb[1] + Ap[1]) / 2], q = [m[0] - 0.643 * 32, m[1] - 0.766 * 32];
     if (!c.sv) fixed(q[0], q[1] + 5, '? mm', 'tb');
     else part(B(0.5), 0, () => fixed(q[0], q[1] + 5, num(ISO_SIDE, 1) + ' mm', 'nv'));
@@ -1206,14 +1254,13 @@
     part(A(2.2), 0, () => { [272, 312].forEach((x) => add(K.svg('circle', { class: 'endf', cx: x, cy: RY0 + RH / 2, r: 17 }))); fixed(292, RY0 + RH + 20, 'two ends', 'mu'); });
     REC.rows = [{ s: '1. Side: 2π × ' + SH_R + ' × ' + SH_L + ' = ' + num(SHAFT_SIDE, 5) + ' m²', a: A(2.6) },
       { s: '2. Two ends: 2 × π × ' + SH_R + '² = ' + num(SHAFT_ENDS, 5) + ' m²', a: A(2.9) },
-      { s: '3. Add them: ' + num(SHAFT_SIDE, 5) + ' + ' + num(SHAFT_ENDS, 5) + ' = ' + num(SHAFT_S, 4) + ' m²', a: A(3.2) },
-      { s: 'The bar, six rectangles: 2 × (' + num(BAR[0] * BAR[1], 4) + ' + ' + num(BAR[0] * BAR[2], 4) + ' + ' + num(BAR[1] * BAR[2], 4) + ') = ' + num(BAR_S, 3) + ' m²', a: A(3.5) }];
+      { s: '3. Add them: ' + num(SHAFT_SIDE, 5) + ' + ' + num(SHAFT_ENDS, 5) + ' = ' + num(SHAFT_S, 4) + ' m²', a: A(3.2), end: true }];
     REC.said = 'The shaft, ' + num(SH_L * 1000) + ' mm long and ' + num(SH_R * 2000) + ' mm across, with its curved side unrolled below into a rectangle 2πr wide and ' + SH_L + ' m long, and its two end discs beside it. Its whole surface is ' + num(SHAFT_S, 4) + ' m².';
   }
 
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
   const PIC = { circle: drawCircle, deg42: drawDeg42, sector: drawSector, secarea: drawSecArea, wheel: drawWheel, omega: drawOmega,
-    right: drawRight, tan25: drawTan25, cosrule: drawCosRule, phasor: drawPhasor, solids: drawSolids, ball: drawBall, iso: drawIso, phangle: drawPhAngle,
+    right: drawRight, tan25: drawTan25, cosrule: drawCosRule, coslaw: drawCosLaw, phasor: drawPhasor, bar: drawBar, shaft: drawShaft, ball: drawBall, iso: drawIso, phangle: drawPhAngle,
     deg150: drawDeg150, sides: drawSides, soh: drawSoh, phtri: drawPhTri, surf: drawSurf, secrule: drawSecRule, omrule: drawOmRule, tanrule: drawTanRule, sphere: drawSphere, hyprule: drawHypRule, sinrule: drawSinRule, slip: drawSlip };
   const strip = (s) => String(s).replace(/[`*_]/g, '').replace(/\^\{([^}]+)\}/g, '$1');
   function scene(i, st) {
@@ -1282,7 +1329,7 @@
     if (!anim.playing()) T = Infinity;
     if (i !== lastStep) {
       lastStep = i; enter('stepbox'); phase = 'open';
-      if (d.pic === 'circle') setAng(0);
+      if (d.pic === 'circle') { tanCtl.set(!!d.tan, true); setAng(0); }
       if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
       K.refresh();
       return;
@@ -1302,6 +1349,7 @@
     write(task, d.show ? d.text : d.task);
     paint();
     el('ctl').hidden = d.pic !== 'circle' || finished;
+    el('c-tan').hidden = !d.tan;
     el('outs').hidden = d.pic !== 'circle' || finished;
     replayBtn.el.hidden = !d.show || REDUCE;
     el('replay').hidden = replayBtn.el.hidden;

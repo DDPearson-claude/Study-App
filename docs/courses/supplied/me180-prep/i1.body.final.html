@@ -140,7 +140,7 @@
   <div class="row nav" id="nav"></div>
 </div>
 
-<p class="caption">Every value is an example. The strip's seven test points sit exactly on its law.</p>
+<p class="caption">Every value is an example.</p>
 
 <script>
   // ---------- helpers ----------
@@ -207,6 +207,7 @@
   const FQ = [3, 5, -10], FQ_D = FQ[1] * FQ[1] - 4 * FQ[0] * FQ[2], FQ_R = roots(FQ[0], FQ[1], FQ[2]);   // 145; −2.84 and 1.17
   const C0 = [1, 3, 1], L0 = [1, 1];                                         // y = x² + 3x + 1 and y = x + 1
   const M0 = roots(1, C0[1] - L0[0], C0[2] - L0[1]), M0Y = M0.map((x) => L0[0] * x + L0[1]);   // (−2, −1) and (0, 1)
+  const HALF = 9, HALF_R = Math.sqrt(HALF);                                // 9^0.5 = √9 = 3
   const LA = [4, 5, 2], LA_P = LA[0] * LA[1], LA_Q = LA_P / LA[2];            // log 4 + log 5 − log 2 = log 10
   // The tiles' indices (b⁷ × b⁴ = b¹¹, then b¹¹ ÷ b³ = b⁸) and a power of a power, (b²)³ = b⁶.
   const TL = [7, 4, 3], TL_S = mulI(TL[0], TL[1]), PP = [2, 3];
@@ -240,7 +241,7 @@
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   const STEPS = [
     { show: true, pic: 'pre', name: 'Prefixes', vb: 292, dur: 3.6,
-      text: 'You know these from your meter. A prefix is just a power of ten. M is 10⁶, k is 10³, m is 10⁻³ and μ is 10⁻⁶. Each rung is 1000 times the one below. So count the rungs. Each rung up divides the number by 1000. Each rung down multiplies it by 1000. Take 2.4 mA through 4.7 kΩ. First, A is one rung up from mA: 2.4 ÷ 1000 = ' + num(si(2.4, 'm')) + ' A. Next, Ω is one rung down from kΩ: 4.7 × 1000 = ' + num(si(4.7, 'k')) + ' Ω. Last, V = IR = ' + num(si(2.4, 'm')) + ' × ' + num(si(4.7, 'k')) + ' = ' + num(vEx()) + ' V.' },
+      text: 'You know these from your meter. A prefix is a power of ten. M is 10⁶, k is 10³, m is 10⁻³ and μ is 10⁻⁶. Up a rung the unit is 1000 times bigger, so divide the number by 1000; down a rung, multiply. Take 2.4 mA through 4.7 kΩ. First, A is one rung up from mA: 2.4 ÷ 1000 = ' + num(si(2.4, 'm')) + ' A. Next, Ω is one rung down from kΩ: 4.7 × 1000 = ' + num(si(4.7, 'k')) + ' Ω. Last, V = IR = ' + num(si(2.4, 'm')) + ' × ' + num(si(4.7, 'k')) + ' = ' + num(vEx()) + ' V.' },
     { show: true, pic: 'tri', name: 'The VIR triangle', vb: 250, dur: 3.6,
       text: 'How do you get R on its own in V = IR? Use the triangle. V sits at the top. I and R sit side by side at the bottom. Cover the one you want and read what is left. Side by side means multiply. One over the other means divide. Cover V and you see I and R, so V = I × R. Cover I and you see V over R, so I = V ÷ R. Cover R and you see V over I, so R = V ÷ I.' },
     { show: true, pic: 'rearr', name: 'Use the triangle', vb: 312, dur: 3.6,
@@ -258,10 +259,12 @@
       text: 'Dividing undoes multiplying. So each b underneath cancels one b on top, just as you cancel a fraction. Take b' + SUP(TL_S) + ' ÷ b' + SUP(TL[2]) + '. ' + TL[2] + ' of the ' + TL_S + ' b\'s cancel, and ' + divI(TL_S, TL[2]) + ' are left. So the rule is: dividing subtracts the indices. b' + SUP(TL_S) + ' ÷ b' + SUP(TL[2]) + ' = b' + SUP(divI(TL_S, TL[2])) + ', because ' + TL_S + ' − ' + TL[2] + ' = ' + divI(TL_S, TL[2]) + '.' },
     { show: true, pic: 'powpow', name: 'A power of a power', vb: 196, dur: 3.8,
       text: 'Read (b' + SUP(PP[0]) + ')' + SUP(PP[1]) + ' as "b squared, all cubed". It means b' + SUP(PP[0]) + ' three times over: ' + Array(PP[1]).fill('b' + SUP(PP[0])).join(' × ') + '. Multiplying adds the indices, so that is b to the power ' + Array(PP[1]).fill(PP[0]).join(' + ') + '. Adding ' + PP[0] + ' three times is just ' + PP[0] + ' × ' + PP[1] + '. So the rule is: a power of a power multiplies the indices. (b' + SUP(PP[0]) + ')' + SUP(PP[1]) + ' = b' + SUP(powI(PP[0], PP[1])) + '.' },
-    { show: true, pic: 'ladder', name: 'Zero, negative and half powers', vb: 230, dur: 3.4,
-      text: 'Go down the ladder one step at a time. Each step down divides by x once more. x² ÷ x is x¹, which is just x. x ÷ x is 1, so x⁰ is 1. One more step gives x⁻¹, which is 1 ÷ x. A half index is a square root. Two halves add to a whole, so x^{0.5} × x^{0.5} = x¹. So x^{0.5} is √x.' },
-    { show: true, pic: 'neg', name: 'Roots and negative powers', vb: 206, dur: 3.6,
-      text: 'Now use them together. Take √x ÷ (x^{1.5} × x^{1.5}). First write √x as x^{0.5}. Underneath, multiplying adds the indices. 1.5 + 1.5 = 3, so it is x³. Dividing subtracts the indices. 0.5 − 3 = −2.5. So the answer is x^{−2.5}. That means 1 ÷ x^{2.5}.' },
+    { show: true, pic: 'ladder', name: 'Zero and negative powers', vb: 232, dur: 3.4,
+      text: 'Go down the ladder one step at a time. Each step down divides by x once more. x² ÷ x is x¹, which is just x. x ÷ x is 1, so x⁰ is 1. One more step gives x⁻¹, which is 1 ÷ x. So the rule is: a minus index means 1 over that power. You know one already. m is 10' + SUP(PRE.m) + ', which is 1 ÷ 10' + SUP(-PRE.m) + ', or 1 ÷ ' + Math.pow(10, -PRE.m) + '.' },
+    { show: true, pic: 'half', name: 'Half powers', vb: 348, dur: 3.6,
+      text: 'What does x^{0.5} mean? Ask a plain question: what times itself gives x? That number is the square root of x, written √x. Now use the adding rule. Two halves make a whole, so x^{0.5} × x^{0.5} = x^{0.5 + 0.5} = x¹. So x^{0.5} times itself gives x. That makes it the square root: x^{0.5} = √x. Take ' + HALF + '. ' + HALF_R + ' × ' + HALF_R + ' = ' + HALF + ', so ' + HALF + '^{0.5} = √' + HALF + ' = ' + HALF_R + '.' },
+    { show: true, pic: 'neg', name: 'Roots and negative powers', vb: 304, dur: 3.6,
+      text: 'Now use them together. Take √x ÷ (x^{1.5} × x^{1.5}). First, write √x as x^{0.5}: x^{0.5} ÷ (x^{1.5} × x^{1.5}). Next, multiplying adds the indices underneath: 1.5 + 1.5 = 3. That gives x^{0.5} ÷ x³. Last, dividing subtracts the indices: 0.5 − 3 = −2.5. So the answer is x^{−2.5}, which is 1 ÷ x^{2.5}.' },
     { kind: 'typed', pic: 'idx', name: 'A root as an index', vb: 206, rdur: 2.2,
       ans: 'idx', alabel: 'Index', unit: '', answer: IDX, decimals: 0, want: '−3', mark: 'y⁻³',
       slips: [{ value: divI(0.5, powI(3, 0.5)), hint: 'y³ × y^{0.5} adds the indices to y^{3.5}. Multiplying them gives 1.5.' },
@@ -276,7 +279,7 @@
       text: 'The *power rule*: a power inside a log drops down to the front and multiplies. So log p² = 2 log p, and log p³ = 3 log p. It works because a log is a power, and a power of a power multiplies. If a number is already in front, multiply the two. 6 log p² = 6 × 2 log p = 12 log p. 2 log p³ = 2 × 3 log p = 6 log p.' },
     { show: true, pic: 'logwork', name: 'Logs worked to a number', vb: 334, dur: 3.6,
       text: 'Now the whole question: (6 log p² − 2 log p³) ÷ 4 log p. First, drop each power to the front: 6 log p² − 2 log p³ = 12 log p − 6 log p. Next, combine the top. Treat log p like x: 12x − 6x = 6x. So the top is 6 log p. Last, log p is on the top and the bottom, so it cancels. That leaves 6 ÷ 4 = 1.5.' },
-    { kind: 'typed', pic: 'logq', name: 'Logs to a number', vb: (sv) => (sv ? 204 : 98), rdur: 1.7,
+    { kind: 'typed', pic: 'logq', name: 'Logs to a number', vb: (sv) => (sv ? 334 : 98), rdur: 1.7,
       ans: 'logv', alabel: 'Value', unit: '', answer: +LOGV.toFixed(2), accept: [LOGV], decimals: 2, want: '2.33', mark: '2.33',
       slips: [{ value: +((powI(4, 5) + powI(2, 3)) / powI(3, 2)).toFixed(2), hint: 'The minus became a plus. 20 log m − 6 log m is 14 log m.' },
         { value: +(((5 + 4) - (3 + 2)) / (2 + 3)).toFixed(2), hint: 'The number in front and the power multiply. 5 log m⁴ is 5 × 4 = 20 log m, not 9 log m.' },
@@ -286,11 +289,11 @@
       hint: 'First drop each power to the front, so every term is a number times log m. More in Exponentials and logarithms, The log laws and decibels.',
       why: 'First, drop each power to the front: 5 log m⁴ = 20 log m, 3 log m² = 6 log m and 2 log m³ = 6 log m. Next, combine the top: 20 log m − 6 log m = 14 log m. Last, log m cancels: 14 ÷ 6 = 7/3, which is 2.33.' },
     { show: true, pic: 'fit', name: 'Fit a straight line', vb: 324, dur: 3.9,
-      text: 'A composite strip stretches as you load it from 4 N to 28 N. Its seven readings lie on a straight line, `l = mF + c`. Read it as "length equals gradient times load, plus intercept". The *gradient* m tilts the line. It is the stretch in cm for each newton. The *intercept* c lifts it. It is the length with no load, where F = 0. Tilt and lift the line until it passes through all seven points.',
-      read: 'A composite strip stretches as it is loaded from 4 N to 28 N. Its seven readings lie on a straight line, l = mF + c. The gradient m tilts the line. It is the stretch in cm for each newton. The intercept c lifts it. It is the length with no load. Set to l = 2.25F + 36, the line passes through all seven points.',
+      text: 'A composite strip stretches as you load it from 4 N to 28 N. Its seven readings lie on a straight line, `L = mF + c`. Read it as "length equals gradient times load, plus intercept". The *gradient* m tilts the line. It is the stretch in cm for each newton. The *intercept* c lifts it. It is the length with no load, where F = 0. Tilt and lift the line until it passes through all seven points.',
+      read: 'A composite strip stretches as it is loaded from 4 N to 28 N. Its seven readings lie on a straight line, L = mF + c. The gradient m tilts the line. It is the stretch in cm for each newton. The intercept c lifts it. It is the length with no load. Set to L = 2.25F + 36, the line passes through all seven points.',
       still: { grad: 2.25, icpt: 36 } },
     { show: true, pic: 'two', name: 'Two readings fix it', vb: 304, dur: 3.6,
-      text: 'You do not need the graph. Any two readings fix a straight line, just as two points fix a ruler. Take the first and the last: ' + PTS[0][1] + ' cm at ' + PTS[0][0] + ' N and ' + PTS[6][1] + ' cm at ' + PTS[6][0] + ' N. First, put each into `l = mF + c`: `' + PTS[6][1] + ' = ' + PTS[6][0] + 'm + c` and `' + PTS[0][1] + ' = ' + PTS[0][0] + 'm + c`. Next, take one from the other, so c cancels: `' + (PTS[6][1] - PTS[0][1]) + ' = ' + (PTS[6][0] - PTS[0][0]) + 'm`, so `m = ' + (PTS[6][1] - PTS[0][1]) + ' ÷ ' + (PTS[6][0] - PTS[0][0]) + ' = ' + num(ST_L.a) + '`. Last, put m back: `' + PTS[0][1] + ' = ' + num(ST_L.a * PTS[0][0]) + ' + c`, so `c = ' + num(ST_L.b) + '`. The law is `l = ' + num(ST_L.a) + 'F + ' + num(ST_L.b) + '`.' },
+      text: 'Two readings fix a straight line, just as two points fix a ruler. First, put ' + PTS[6][1] + ' cm at ' + PTS[6][0] + ' N and ' + PTS[0][1] + ' cm at ' + PTS[0][0] + ' N into `L = mF + c`: `' + PTS[6][1] + ' = ' + PTS[6][0] + 'm + c` and `' + PTS[0][1] + ' = ' + PTS[0][0] + 'm + c`. Next, take one from the other, so c cancels: `' + (PTS[6][1] - PTS[0][1]) + ' = ' + (PTS[6][0] - PTS[0][0]) + 'm`, so `m = ' + (PTS[6][1] - PTS[0][1]) + ' ÷ ' + (PTS[6][0] - PTS[0][0]) + ' = ' + num(ST_L.a) + '`. Last, put m back: `' + PTS[0][1] + ' = ' + num(ST_L.a) + ' × ' + PTS[0][0] + ' + c` `= ' + num(ST_L.a * PTS[0][0]) + ' + c`, so `c = ' + num(ST_L.b) + '`. The law is `L = ' + num(ST_L.a) + 'F + ' + num(ST_L.b) + '`.' },
     { kind: 'typed', pic: 'pulley', name: 'Two readings', vb: 324, rdur: 2.0,
       ans: 'pa', alabel: 'Gradient a', unit: '', answer: +PUL_L.a.toFixed(2), decimals: 2, want: '0.6', mark: '= 0.6',
       slips: [{ value: +(30 / 18).toFixed(2), hint: 'That is the change in W ÷ the change in P, upside down. Divide the change in P by the change in W.' },
@@ -313,10 +316,10 @@
       text: 'A *quadratic* has an x² in it, read "x squared". Take ' + strip(QPOLY) + '. To factorise it, ask: which two numbers multiply to ' + num(QA[2]) + ' and add to ' + num(QA[1]) + '? First, list the pairs that multiply to ' + num(-QA[2]) + ': ' + QA_PAIRS.map((r) => r[0] + ' × ' + r[1]).join(', ') + '. Next, pick the pair that adds to ' + num(QA[1]) + ' when one is negative: ' + num(QA_P[0]) + ' + (' + num(QA_P[1]) + ') = ' + num(QA_P[0] + QA_P[1]) + '. Last, put them in brackets: ' + strip(QBR) + '. Expand it to check.' },
     { show: true, pic: 'quad', name: 'Where the curve crosses zero', vb: 324, dur: 3.8,
       text: 'Now solve ' + strip(QPOLY) + ' = 0. One fact does it: if two numbers multiply to zero, one of them is zero. First, write it as ' + strip(QBR) + ' = 0. Next, set each bracket to zero: x ' + sg(QA_P[0]) + ' = 0 or x ' + sg(QA_P[1]) + ' = 0. Last, solve each: x = ' + num(QA_R[0]) + ' or x = ' + num(QA_R[1]) + '. These are the *roots*. On the graph, they are where the curve crosses the x-axis.' },
-    { show: true, pic: 'qform', name: 'The quadratic formula', vb: 282, dur: 3.6,
-      text: 'What if a quadratic will not factorise? The *quadratic formula* solves any one that has roots. Write it as ax² + bx + c = 0. Then `x = (−b ± √(b² − 4ac)) ÷ 2a`. Read ± as "plus or minus": it gives both roots. Here it is on ' + strip(QPOLY) + ' = 0. First, read off a = ' + QA[0] + ', b = ' + QA[1] + ' and c = ' + num(QA[2]) + '. Next, b² − 4ac = ' + QA[1] * QA[1] + ' ' + sg(-4 * QA[0] * QA[2]) + ' = ' + QA_D + ', whose root is ' + num(QA_S) + '. Last, x = (' + num(-QA[1]) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * QA[0] + ', so ' + num(QA_R[1]) + ' or ' + num(QA_R[0]) + '. Just what the brackets gave.' },
+    { show: true, pic: 'qform', name: 'The quadratic formula', vb: 304, dur: 3.6,
+      text: 'What if a quadratic will not factorise? Use the *quadratic formula*. For ax² + bx + c = 0, `x = (−b ± √(b² − 4ac)) ÷ 2a`. Read ± as "plus or minus". Take ' + strip(QPOLY) + ' = 0. First, read off a = ' + QA[0] + ', b = ' + QA[1] + ' and c = ' + num(QA[2]) + '. Next, `b² − 4ac` `= ' + QA[1] + '² − 4 × ' + QA[0] + ' × (' + num(QA[2]) + ')` `= ' + QA[1] * QA[1] + ' ' + sg(-4 * QA[0] * QA[2]) + ' = ' + QA_D + '`. Its root is ' + num(QA_S) + '. Last, x = (' + num(-QA[1]) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * QA[0] + ', so ' + num(QA_R[1]) + ' or ' + num(QA_R[0]) + '.' },
     { show: true, pic: 'formula', name: 'The formula worked', vb: 324, dur: 3.6,
-      text: 'Now use it on a real problem. Say a radius r gives ' + FQ[0] + 'r² + ' + FQ[1] + 'r = ' + -FQ[2] + '. First, take ' + -FQ[2] + ' from both sides: ' + FQ[0] + 'r² + ' + FQ[1] + 'r − ' + -FQ[2] + ' = 0. So a = ' + FQ[0] + ', b = ' + FQ[1] + ' and c = ' + num(FQ[2]) + '. Next, b² − 4ac = ' + FQ[1] * FQ[1] + ' + ' + -4 * FQ[0] * FQ[2] + ' = ' + FQ_D + ', whose root is ' + num(Math.sqrt(FQ_D), 2) + '. Last, r = (' + num(-FQ[1]) + ' + ' + num(Math.sqrt(FQ_D), 2) + ') ÷ ' + 2 * FQ[0] + ' = ' + num(sig3(FQ_R[1])) + '. The minus root gives ' + num(sig3(FQ_R[0])) + '. No radius is negative, so reject it.' },
+      text: 'A small tank\'s sheet area is ' + FQ[0] + 'r² + ' + FQ[1] + 'r m², for a radius r in metres. What radius gives ' + -FQ[2] + ' m²? First, take ' + -FQ[2] + ' from both sides: ' + FQ[0] + 'r² + ' + FQ[1] + 'r − ' + -FQ[2] + ' = 0. So a = ' + FQ[0] + ', b = ' + FQ[1] + ' and c = ' + num(FQ[2]) + '. Next, `b² − 4ac` `= ' + FQ[1] + '² − 4 × ' + FQ[0] + ' × (' + num(FQ[2]) + ')` `= ' + FQ[1] * FQ[1] + ' ' + sg(-4 * FQ[0] * FQ[2]) + ' = ' + FQ_D + '`. Its root is ' + num(Math.sqrt(FQ_D), 2) + '. Last, r = (' + num(-FQ[1]) + ' + ' + num(Math.sqrt(FQ_D), 2) + ') ÷ ' + 2 * FQ[0] + ' = ' + num(sig3(FQ_R[1])) + '. The minus root gives ' + num(sig3(FQ_R[0])) + '. No radius is negative, so reject it.' },
     { kind: 'typed', pic: 'tank', name: 'The tank', vb: 324, rdur: 2.3,
       ans: 'rad', alabel: 'Radius r', unit: 'm', answer: +TANK_R[1].toFixed(2), decimals: 2, want: '1.09 m', mark: '1.09 m',
       slips: [{ value: +((TANK[1] + Math.sqrt(TANK_D)) / (2 * TANK[0])).toFixed(2), hint: 'That lost the minus in front of b. The top starts −14.2.' },
@@ -326,7 +329,7 @@
       hint: 'First set it to zero: 5.4r² + 14.2r − 22 = 0. More in Quadratics and polynomials, The quadratic formula.',
       why: 'First, set it to zero: 5.4r² + 14.2r − 22 = 0. So a = 5.4, b = 14.2 and c = −22. Next, b² − 4ac = 14.2² + 4 × 5.4 × 22 = 676.84, whose root is 26.02. Last, r = (−14.2 + 26.02) ÷ 10.8 = 1.09 m. The minus gives −3.72 m. No radius can be negative, so reject it.' },
     { show: true, pic: 'meet0', name: 'Where a line meets a curve', vb: 324, dur: 3.6,
-      text: 'Where a line crosses a curve, both give the same y. Take y = x² + ' + C0[1] + 'x + ' + C0[2] + ' and y = x + ' + L0[1] + '. First, set them equal: x² + ' + C0[1] + 'x + ' + C0[2] + ' = x + ' + L0[1] + '. Next, take x + ' + L0[1] + ' from both sides: x² + ' + (C0[1] - L0[0]) + 'x = 0. Then take out x: x(x + ' + (C0[1] - L0[0]) + ') = 0, so x = ' + num(M0[1]) + ' or x = ' + num(M0[0]) + '. Last, put each into the line: they meet at (' + num(M0[1]) + ', ' + num(M0Y[1]) + ') and (' + num(M0[0]) + ', ' + num(M0Y[0]) + ').' },
+      text: 'Where a line crosses a curve, both give the same y. First, set y = x² + ' + C0[1] + 'x + ' + C0[2] + ' equal to y = x + ' + L0[1] + ': x² + ' + C0[1] + 'x + ' + C0[2] + ' = x + ' + L0[1] + '. Next, take x + ' + L0[1] + ' away: x² + ' + (C0[1] - L0[0]) + 'x = 0. Then take out x: x(x + ' + (C0[1] - L0[0]) + ') = 0, so x = ' + num(M0[1]) + ' or ' + num(M0[0]) + '. Last, put each into y = x + ' + L0[1] + ': ' + num(M0[1]) + ' + ' + L0[1] + ' = ' + num(M0Y[1]) + ' and ' + num(M0[0]) + ' + ' + L0[1] + ' = ' + num(M0Y[0]) + '. They meet at (' + num(M0[1]) + ', ' + num(M0Y[1]) + ') and (' + num(M0[0]) + ', ' + num(M0Y[0]) + ').' },
     { kind: 'typed', pic: 'meet', name: 'Line meets curve', vb: 324, rdur: 1.8,
       ans: 'my', alabel: 'y at the second crossing', unit: '', answer: MEET_Y, decimals: 0, want: '−13', mark: '(−4, −13)',
       slips: [{ value: LINE[0] * -MEET_X + LINE[1], hint: 'That takes x as +4. x² + 4x = 0 gives x = 0 or −4.' },
@@ -337,17 +340,17 @@
       why: 'First, set them equal: x² + 6x − 5 = 2x − 5. Next, take 2x − 5 from both sides: x² + 4x = 0, so x(x + 4) = 0. Last, x = 0 or x = −4. At x = −4 the line gives y = 2 × −4 − 5 = −13.' },
     { show: true, pic: 'logadd', name: 'Adding logs', vb: 240, dur: 3.6,
       text: 'A log is an index, so the index laws carry over. Multiplying adds indices, so adding logs multiplies inside. The rule: log a + log b = log(ab). Read log(ab) as "log of a times b". Take log ' + LA[0] + ' + log ' + LA[1] + '. First, multiply inside: log(' + LA[0] + ' × ' + LA[1] + '). Next, work it out: ' + LA[0] + ' × ' + LA[1] + ' = ' + LA_P + ', so log ' + LA_P + '. Last, check it with numbers: ' + LGS(LA[0]) + ' + ' + LGS(LA[1]) + ' = ' + LGS(LA_P) + ', and log ' + LA_P + ' is ' + LGS(LA_P) + ' too.' },
-    { show: true, pic: 'logsub', name: 'Taking a log away', vb: 340, dur: 4.3,
-      text: 'Dividing subtracts indices, so taking a log away divides inside. The rule: log a − log b = log(a ÷ b). Take log ' + LA_P + ' − log ' + LA[2] + '. First, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Next, work it out: ' + LA_P + ' ÷ ' + LA[2] + ' = ' + LA_Q + ', so log ' + LA_Q + '. Last, ask what power of 10 gives ' + LA_Q + '. The answer is ' + num(Math.log10(LA_Q)) + '. Now all three log laws fit in one line. A × inside the log becomes a + outside, a ÷ becomes a −, and a power drops to the front.' },
+    { show: true, pic: 'logsub', name: 'Taking a log away', vb: 350, dur: 4.3,
+      text: 'Dividing subtracts indices, so taking a log away divides inside. The rule: log a − log b = log(a ÷ b). Take log ' + LA_P + ' − log ' + LA[2] + '. First, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Next, work it out: ' + LA_P + ' ÷ ' + LA[2] + ' = ' + LA_Q + ', so log ' + LA_Q + '. Last, ask what power of 10 gives ' + LA_Q + '. The answer is ' + num(Math.log10(LA_Q)) + '. Now all three log laws fit in one line: × inside becomes + outside, ÷ becomes −, and a power drops to the front.' },
     { show: true, pic: 'logsum', name: 'No law for a sum', vb: 180, dur: 3.6,
       text: 'Watch for one trap. There is no law for the log of a sum. log(' + LA[0] + ' + ' + LA[1] + ') does not split into log ' + LA[0] + ' + log ' + LA[1] + '. Check it with numbers. log(' + LA[0] + ' + ' + LA[1] + ') is log ' + (LA[0] + LA[1]) + ', about ' + num(Math.log10(LA[0] + LA[1]), 3) + '. log ' + LA[0] + ' + log ' + LA[1] + ' is log ' + LA_P + ', about ' + num(Math.log10(LA_P), 3) + '. They are not equal. So a log of a sum stays whole.' },
     { kind: 'pick', pic: 'logpick', name: 'Simplest form', vb: (sv) => (sv ? 190 : 84), rdur: 1.9,
       task: 'Write log a + log b − log(a + b) as simply as you can.',
       opts: ['log(ab ÷ (a + b))', 'log(ab − a − b)', '0'], want: 'log(ab ÷ (a + b))',
-      hint: 'Read the one line backwards: a + outside becomes a × inside, and a − becomes a ÷. So first join log a + log b into one log. More in Exponentials and logarithms, The log laws and decibels.',
-      hints: { 'log(ab − a − b)': 'A − outside becomes a ÷ inside. It does not subtract inside.',
+      hint: 'Read the one line backwards: + outside becomes × inside, and − outside becomes ÷ inside. So first join log a + log b into one log. More in Exponentials and logarithms, The log laws and decibels.',
+      hints: { 'log(ab − a − b)': '− outside becomes ÷ inside. It does not subtract inside.',
         '0': 'That splits log(a + b) into log a + log b. Only the log of a product splits into a sum.' },
-      why: 'First, a + outside becomes a × inside: log a + log b = log(ab). Next, a − outside becomes a ÷ inside: log(ab) − log(a + b) = log(ab ÷ (a + b)). Last, leave a + b whole. It is a sum inside a log, and no law splits a sum.' },
+      why: 'First, + outside becomes × inside: log a + log b = log(ab). Next, − outside becomes ÷ inside: log(ab) − log(a + b) = log(ab ÷ (a + b)). Last, leave a + b whole. It is a sum inside a log, and no law splits a sum.' },
     { kind: 'pick', pic: 'slip', review: true, name: 'Spot the slip', vb: 258, rdur: 1.8,
       task: 'A winch needs ' + SLIP_R[0][1] + ' N of effort to raise ' + SLIP_R[0][0] + ' N, and ' + SLIP_R[1][1] + ' N to raise ' + SLIP_R[1][0] + ' N. Its law is P = aW + b. The working finds the effort to raise ' + SLIP_W + ' N. Which line holds the slip?',
       read: 'The question is which line of the working holds the slip.',
@@ -604,7 +607,7 @@
       [186, '2  kΩ to Ω: down one rung', 'tl', 1.9], [208, '4.7 × 1000 = ' + num(R) + ' Ω', 't', 2.1],
       [236, '3  multiply: _V_ = _IR_', 'tl', 2.5], [258, '= ' + num(I) + ' A × ' + num(R) + ' Ω', 't', 2.7], [282, '= ' + num(V) + ' V', 'nv', 3.0]]
       .forEach((r) => part(A(r[3]), 0, () => tx(124, r[0], r[1], r[2], 'start')));
-    REC.said = 'A ladder of prefixes, each a power of ten: M 10⁶, k 10³, no prefix 1, m 10⁻³, μ 10⁻⁶. Beside it a 4.7 kΩ resistor carrying 2.4 mA. Each rung up divides the number by 1000, each rung down multiplies it. Step 1, mA to A is one rung up: 2.4 ÷ 1000 = ' + num(I) + ' A. Step 2, kΩ to Ω is one rung down: 4.7 × 1000 = ' + num(R) + ' Ω. Step 3, multiply: V = IR = ' + num(I) + ' A × ' + num(R) + ' Ω = ' + num(V) + ' V.';
+    REC.said = 'A ladder of prefixes, each a power of ten: M 10⁶, k 10³, no prefix 1, m 10⁻³, μ 10⁻⁶. Beside it a 4.7 kΩ resistor carrying 2.4 mA. Up a rung the unit is 1000 times bigger, so the number divides by 1000; down a rung, it multiplies. Step 1, mA to A is one rung up: 2.4 ÷ 1000 = ' + num(I) + ' A. Step 2, kΩ to Ω is one rung down: 4.7 × 1000 = ' + num(R) + ' Ω. Step 3, multiply: V = IR = ' + num(I) + ' A × ' + num(R) + ' Ω = ' + num(V) + ' V.';
   }
   // The VIR triangle (Dan, 7 Dec: "V at the top, I and R at the bottom. Cover whichever one you want"):
   // the big triangle, then the three covers in turn, each with what is left and its formula.
@@ -702,7 +705,7 @@
   }
   function drawIdx(d, st, c) {
     const run = c.sv && c.run;
-    const p1 = c.sv ? (run ? trav(0.1, 1.0) : 1) : 0, p2 = c.sv ? (run ? trav(1.1, 1.6) : 1) : 0;
+    const p1 = c.sv ? (run ? trav(0.1, 1.4) : 1) : 0, under = mulI(3, 0.5);
     const B = (t) => (c.sv ? (run ? arr(t) : 1) : 0);
     tx(170, 40, '√_y_ ÷ (_y_³ × _y_⁰·⁵)', 'big');
     ln(IXP(-4) - 8, 130, IXP(1) + 8, 130, 'ax');
@@ -713,22 +716,20 @@
     }
     tx(IXP(-4) - 8, 198, 'index of _y_', 'at', 'start');
     tx(IXP(0.5), 176, '√_y_ = _y_⁰·⁵', 'tb');
-    const H1 = [[IXP(0.5), 130], [IXP(-1), 64], [IXP(-2.5), 130]], H2 = [[IXP(-2.5), 130], [IXP(-2.75), 104], [IXP(-3), 130]];
+    const H1 = [[IXP(0.5), 130], [IXP((0.5 + IDX) / 2), 56], [IXP(IDX), 130]];
     if (p1 > 0.001) pth(hopPath(H1, p1), 'hop');
-    if (p2 > 0.001) pth(hopPath(H2, p2), 'hop');
-    part(B(0.5), 0, () => tx(IXP(-1), 88, '÷ _y_³', 'nv'));
-    part(B(1.2), 0, () => tx(IXP(-2.75), 104, '÷ _y_⁰·⁵', 'nv'));
+    part(B(0.6), 0, () => tx(IXP((0.5 + IDX) / 2), 86, '÷ _y_' + SUP(under) + ' (3 + 0.5)', 'nv'));
     let pos = [IXP(0.5), 130];
-    if (c.sv) pos = p1 < 1 ? bez(H1[0], H1[1], H1[2], p1) : p2 < 1 ? bez(H2[0], H2[1], H2[2], p2) : [IXP(IDX), 130];
+    if (c.sv) pos = p1 < 1 ? bez(H1[0], H1[1], H1[2], p1) : [IXP(IDX), 130];
     if (c.sv) circ(IXP(0.5), 130, 5, 'pt');
     circ(pos[0], pos[1], 6, 'rd');
-    part(B(1.6), 0, () => tx(IXP(IDX), 176, '_y_⁻³', 'big nv'));
-    REC.said = 'A line of indices from −4 to 1. √y is y⁰·⁵, marked at 0.5.' + (c.sv ? ' Dividing by y³ hops back 3 to −2.5, and dividing by y⁰·⁵ hops back 0.5 more, landing on −3: y⁻³.' : '');
+    part(B(1.4), 0, () => tx(IXP(IDX), 176, '_y_⁻³', 'big nv'));
+    REC.said = 'A line of indices from −4 to 1. √y is y⁰·⁵, marked at 0.5.' + (c.sv ? ' Underneath, y³ × y⁰·⁵ is y³·⁵, because 3 + 0.5 = 3.5. Dividing by y³·⁵ hops back 3.5 in one go, from 0.5 to −3: y⁻³.' : '');
   }
 
-  // The index ladder: each step down divides by x; x⁰ = 1, x⁻¹ = 1 ÷ x; and a half index is a root.
+  // The index ladder: each step down divides by x, so x⁰ = 1 and x⁻¹ = 1 ÷ x; the prefix m is the same idea.
   function drawLadder() {
-    const A = (t) => arr(t);
+    const A = (t) => arr(t), e = -PRE.m;
     const rows = [['_x_²', '_x_ × _x_'], ['_x_¹', '_x_'], ['_x_⁰', '1'], ['_x_⁻¹', '1 ÷ _x_'], ['_x_⁻²', '1 ÷ _x_²']];
     rows.forEach((r, k) => part(A(0.4 + 0.3 * k), 0, () => {
       const y = 30 + 32 * k;
@@ -737,35 +738,54 @@
       tx(210, y, '= ' + r[1], 't');
       if (k > 0) { arrow(70, y - 32 + 2, 70, y - 8); tx(62, y - 12, '÷ _x_', 'mu', 'end'); }
     }));
-    part(A(2.3), 0, () => {
-      tx(170, 196, '_x_⁰·⁵ × _x_⁰·⁵ = _x_¹', 'big');
-      tx(170, 220, 'so _x_⁰·⁵ = √_x_', 'big nv');
-    });
-    REC.said = 'A ladder of powers of x: x² = x × x, x¹ = x, x⁰ = 1, x⁻¹ = 1 ÷ x and x⁻² = 1 ÷ x², each step down dividing by x. Below: x⁰·⁵ × x⁰·⁵ = x¹, so x⁰·⁵ = √x.';
+    part(A(2.2), 0, () => tx(16, 196, 'you know one already: the prefix m', 'tl', 'start'));
+    part(A(2.5), 0, () => tx(170, 222, '10' + SUP(-e) + ' = 1 ÷ 10' + SUP(e) + ' = 1 ÷ ' + Math.pow(10, e), 'big nv'));
+    REC.said = 'A ladder of powers of x: x² = x × x, x¹ = x, x⁰ = 1, x⁻¹ = 1 ÷ x and x⁻² = 1 ÷ x², each step down dividing by x. Below, the prefix m you already know: 10' + SUP(-e) + ' = 1 ÷ 10' + SUP(e) + ' = 1 ÷ ' + Math.pow(10, e) + '.';
   }
-  // A root and a negative power on the same line of indices, worked on x.
+  // A half power, in three numbered steps: what times itself gives x? Two halves add to a whole, so x^0.5 = √x.
+  // Then 9^0.5 = 3, shown as a square of nine tiles with sides of three.
+  function drawHalf() {
+    const A = (t) => arr(t), h = '_x_' + SUP(0.5), n = HALF_R, TT = 26, X0 = 52, Y0 = 244;
+    part(A(0.4), 0, () => tx(16, 24, '1  ask: what times itself gives _x_?', 'tl', 'start'));
+    part(A(0.6), 0, () => { tx(170, 52, '? × ? = _x_', 'big'); tx(170, 74, 'that number is √_x_, the square root', 'mu'); });
+    part(A(1.1), 0, () => tx(16, 108, '2  add the indices: two halves make a whole', 'tl', 'start'));
+    part(A(1.3), 0, () => { tx(170, 134, h + ' × ' + h + ' = _x_' + SUP(0.5 + 0.5), 'big'); tx(170, 156, num(0.5) + ' + ' + num(0.5) + ' = ' + num(0.5 + 0.5), 'mu'); });
+    part(A(1.8), 0, () => tx(16, 190, '3  so ' + h + ' is the square root', 'tl', 'start'));
+    part(A(2.0), 0, () => tx(170, 216, h + ' = √_x_', 'big nv'));
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) part(A(2.4 + 0.04 * (r * n + k), 0.4), 0, () => box(X0 + k * TT, Y0 + r * TT, TT - 3, TT - 3, 'tile', 4));
+    part(A(2.8), 0, () => { tx(X0 + n * TT / 2 - 1.5, Y0 + n * TT + 18, String(n), 'tb'); tx(X0 - 10, Y0 + n * TT / 2 + 5, String(n), 'tb', 'end'); });
+    part(A(3.0), 0, () => { tx(236, Y0 + 32, HALF + SUP(0.5) + ' = √' + HALF + ' = ' + n, 'big nv'); tx(236, Y0 + 56, 'because ' + n + ' × ' + n + ' = ' + HALF, 'mu'); });
+    REC.said = 'Step 1, ask what times itself gives x: that number is √x, the square root. Step 2, add the indices: x⁰·⁵ × x⁰·⁵ = x¹, because 0.5 + 0.5 = 1. Step 3, so x⁰·⁵ is the square root: x⁰·⁵ = √x. Below, a square of ' + HALF + ' tiles with sides of ' + n + ': ' + HALF + '⁰·⁵ = √' + HALF + ' = ' + n + ', because ' + n + ' × ' + n + ' = ' + HALF + '.';
+  }
+  // A root and a negative power, worked on x in three numbered steps, the expression written again
+  // after each; then the one hop on the line of indices, from 0.5 back to −2.5.
   function drawNeg() {
-    const A = (t) => arr(t), p = trav(1.5, 2.6), top = mulI(NEG_U[0], NEG_U[1]);
-    part(A(0.4), 0, () => tx(170, 36, '√_x_ ÷ (_x_' + SUP(NEG_U[0]) + ' × _x_' + SUP(NEG_U[1]) + ')', 'big'));
-    ln(IXP(-4) - 8, 130, IXP(1) + 8, 130, 'ax');
+    const A = (t) => arr(t), p = trav(2.2, 3.0), top = mulI(NEG_U[0], NEG_U[1]), Y = 250;
+    const under = '(_x_' + SUP(NEG_U[0]) + ' × _x_' + SUP(NEG_U[1]) + ')';
+    part(A(0.4), 0, () => tx(170, 30, '√_x_ ÷ ' + under, 'big'));
+    part(A(0.8), 0, () => tx(16, 62, '1  write √_x_ as _x_' + SUP(0.5), 'tl', 'start'));
+    part(A(1.0), 0, () => tx(170, 86, '_x_' + SUP(0.5) + ' ÷ ' + under, 'big'));
+    part(A(1.4), 0, () => tx(16, 118, '2  add underneath: ' + num(NEG_U[0]) + ' + ' + num(NEG_U[1]) + ' = ' + num(top), 'tl', 'start'));
+    part(A(1.6), 0, () => tx(170, 142, '_x_' + SUP(0.5) + ' ÷ _x_' + SUP(top), 'big'));
+    part(A(2.0), 0, () => tx(16, 174, '3  subtract: ' + num(0.5) + ' − ' + num(top) + ' = ' + num(NEG_I), 'tl', 'start'));
+    part(A(2.9), 0, () => tx(170, 198, '_x_' + SUP(NEG_I) + ' = 1 ÷ _x_' + SUP(-NEG_I), 'big nv'));
+    ln(IXP(-4) - 8, Y, IXP(1) + 8, Y, 'ax');
     for (let k = 0; k <= 10; k++) {
       const v = -4 + k / 2, w = k % 2 === 0;
-      ln(IXP(v), 130 - (w ? 6 : 3), IXP(v), 130 + (w ? 6 : 3), 'ax');
-      if (w) tx(IXP(v), 152, num(v), 'tk');
+      ln(IXP(v), Y - (w ? 6 : 3), IXP(v), Y + (w ? 6 : 3), 'ax');
+      if (w) tx(IXP(v), Y + 22, num(v), 'tk');
     }
-    tx(IXP(-4) - 8, 198, 'index of _x_', 'at', 'start');
-    part(A(1.1), 0, () => tx(170, 62, 'underneath: _x_' + SUP(NEG_U[0]) + ' × _x_' + SUP(NEG_U[1]) + ' = _x_' + SUP(top) + ', as ' + num(NEG_U[0]) + ' + ' + num(NEG_U[1]) + ' = ' + num(top), 't'));
-    const H = [[IXP(0.5), 130], [IXP(0.5 - top / 2), 64], [IXP(NEG_I), 130]];
+    tx(IXP(1) + 8, Y + 46, 'index of _x_', 'at', 'end');
+    const H = [[IXP(0.5), Y], [IXP(0.5 - top / 2), Y - 54], [IXP(NEG_I), Y]];
     if (p > 0.001) pth(hopPath(H, p), 'hop');
-    part(A(1.9), 0, () => tx(IXP(0.5 - top / 2), 90, '÷ _x_' + SUP(top), 'nv'));
-    part(A(0.8), 0, () => {
-      tx(IXP(0.5), 176, '√_x_ = _x_' + SUP(0.5), 'tb');
-      if (p > 0.001) circ(IXP(0.5), 130, 5, 'pt');
-      const pos = p <= 0.001 ? [IXP(0.5), 130] : p < 1 ? bez(H[0], H[1], H[2], p) : [IXP(NEG_I), 130];
+    part(A(2.4), 0, () => tx(IXP(0.5 - top / 2), Y - 31, '÷ _x_' + SUP(top), 'nv'));
+    part(A(1.0), 0, () => {
+      if (p > 0.001) circ(IXP(0.5), Y, 5, 'pt');
+      const pos = p <= 0.001 ? [IXP(0.5), Y] : p < 1 ? bez(H[0], H[1], H[2], p) : [IXP(NEG_I), Y];
       circ(pos[0], pos[1], 6, 'rd');
     });
-    part(A(2.8), 0, () => tx(IXP(NEG_I), 176, '_x_' + SUP(NEG_I) + ' = 1 ÷ _x_' + SUP(-NEG_I), 'big nv'));
-    REC.said = 'A line of indices from −4 to 1. √x is x⁰·⁵, marked at 0.5. Underneath, x' + SUP(NEG_U[0]) + ' × x' + SUP(NEG_U[1]) + ' adds to x' + SUP(top) + ', because ' + num(NEG_U[0]) + ' + ' + num(NEG_U[1]) + ' = ' + num(top) + '. Dividing by x' + SUP(top) + ' hops back ' + num(top) + ', landing on ' + num(NEG_I) + ': x' + SUP(NEG_I) + ', which is 1 ÷ x' + SUP(-NEG_I) + '.';
+    part(A(2.9), 0, () => tx(IXP(NEG_I), Y + 46, '_x_' + SUP(NEG_I), 'tb'));
+    REC.said = 'Step 1, write √x as x⁰·⁵: x⁰·⁵ ÷ (x' + SUP(NEG_U[0]) + ' × x' + SUP(NEG_U[1]) + '). Step 2, add the indices underneath, ' + num(NEG_U[0]) + ' + ' + num(NEG_U[1]) + ' = ' + num(top) + ': x⁰·⁵ ÷ x' + SUP(top) + '. Step 3, subtract, 0.5 − ' + num(top) + ' = ' + num(NEG_I) + ': x' + SUP(NEG_I) + ' = 1 ÷ x' + SUP(-NEG_I) + '. Below, a line of indices from −4 to 1: dividing by x' + SUP(top) + ' hops back ' + num(top) + ' from 0.5 to ' + num(NEG_I) + '.';
   }
 
   // ---------- screen 5: a log is an index ----------
@@ -773,9 +793,18 @@
   function eqn(list, cx, y, aBars) {
     const ws = list.map((t) => tw(t.s, 'eq')), tot = ws.reduce((s, w, k) => s + w + (list[k].g || 0), 0);
     let x = cx - tot / 2;
-    const bars = [];
-    list.forEach((t, k) => { x += t.g || 0; tx(x, y, t.s, 'eq', 'start'); if (t.r != null) bars.push([x, ws[k], t.r]); x += ws[k]; });
-    part(aBars, 0, () => bars.forEach((b) => box(b[0], y + 8, b[1], 5, 'role r' + b[2], 2)));
+    const bars = [], runs = [];
+    // A token with no gap before it joins the label before it, so 2³ and log₂ each read as one label.
+    let run = null;
+    list.forEach((t, k) => {
+      x += t.g || 0;
+      if (run && !t.g) run.s += t.s; else { run = { x, s: t.s }; runs.push(run); }
+      if (t.r != null) bars.push([x, ws[k], t.r]);
+      x += ws[k];
+    });
+    runs.forEach((r) => tx(r.x, y, r.s, 'eq', 'start'));
+    // Each marker sits 1 px inside its symbol, so two markers side by side stay apart.
+    part(aBars, 0, () => bars.forEach((b) => box(b[0] + 1, y + 8, b[1] - 2, 5, 'role r' + b[2], 2)));
   }
   function drawLogs() {
     const A = (t) => arr(t), aB = A(1.2);
@@ -826,11 +855,16 @@
     tx(170, 40, '5 log _m_⁴ − 3 log _m_²', 'big');
     ln(70, 54, 270, 54, 'fbar');
     tx(170, 80, '2 log _m_³', 'big');
+    const a = powI(4, 5), b = powI(2, 3), dn = powI(3, 2), top = a - b, Lm = (n) => n + ' log _m_';
     if (c.sv) {
-      [[118, '5 log _m_⁴ = ' + powI(4, 5) + ' log _m_', 't', 0.1], [140, '3 log _m_² = ' + powI(2, 3) + ' log _m_', 't', 0.4], [162, '2 log _m_³ = ' + powI(3, 2) + ' log _m_', 't', 0.7],
-        [192, '(20 − 6) ÷ 6 = 7/3 = ' + num(LOGV, 2), 'big nv', 1.1]].forEach((r) => part(B(r[3]), 0, () => tx(170, r[0], r[1], r[2])));
+      part(B(0.1), 0, () => tx(16, 112, '1  drop each power to the front', 'tl', 'start'));
+      part(B(0.3), 0, () => frac(170, 136, Lm(a) + ' − ' + Lm(b), Lm(dn), 't'));
+      part(B(0.6), 0, () => tx(16, 194, '2  combine the top: ' + Lm(top) + ' over ' + Lm(dn), 'tl', 'start'));
+      part(B(0.8), 0, () => frac(170, 218, Lm(top), Lm(dn), 't'));
+      part(B(1.0), 0, () => tx(16, 276, '3  log _m_ cancels: ' + top + ' ÷ ' + dn + ' = ' + num(LOGV, 2), 'tl', 'start'));
+      part(B(1.2), 0, () => { frac(150, 298, String(top), String(dn), 'big'); tx(176, 309, '= ' + num(LOGV, 2), 'big nv', 'start'); });
     }
-    REC.said = 'The fraction 5 log m⁴ − 3 log m² over 2 log m³.' + (c.sv ? ' Each multiplier goes into the index: 20 log m, 6 log m and 6 log m. (20 − 6) ÷ 6 = 7/3 = 2.33.' : '');
+    REC.said = 'The fraction 5 log m⁴ − 3 log m² over 2 log m³.' + (c.sv ? ' Step 1, drop each power to the front: ' + a + ' log m − ' + b + ' log m over ' + dn + ' log m. Step 2, combine the top: ' + top + ' log m over ' + dn + ' log m. Step 3, log m cancels: ' + top + ' ÷ ' + dn + ' = ' + num(LOGV, 2) + '.' : '');
   }
 
   // ---------- screen 7: the strip's test points and the line l = mF + c ----------
@@ -841,7 +875,7 @@
   }
   function drawFit() {
     const G = geo(VF), s = fitNow(), t = tally(s.m, s.c, 0.05);
-    grid(G, 'Load _F_ (N)', 'Length _l_ (cm)');
+    grid(G, 'Load _F_ (N)', 'Length _L_ (cm)');
     PTS.forEach((p) => {
       const r = p[1] - lineAt(s.m, s.c, p[0]);
       if (Math.abs(r) <= 0.05) return;
@@ -901,20 +935,20 @@
     REC.fit = s;
     const p = K.params();
     // The law under the graph, as the sliders set it.
-    REC.rows = [{ s: 'Law: `_l_ = ' + num(p.grad) + '_F_ + ' + num(p.icpt) + '`' + (t.on === PTS.length ? ', through all seven points' : ''), a: 1, end: true }];
-    REC.said = 'The strip\'s seven test points, from 45 cm at 4 N to 99 cm at 28 N, and the line l = ' + num(p.grad) + 'F + ' + num(p.icpt) + '. ' + t.on + ' of the 7 points sit on it, ' + t.up + ' above it and ' + t.dn + ' below it.';
+    REC.rows = [{ s: 'Law: `_L_ = ' + num(p.grad) + '_F_ + ' + num(p.icpt) + '`' + (t.on === PTS.length ? ', through all seven points' : ''), a: 1, end: true }];
+    REC.said = 'The strip\'s seven test points, from 45 cm at 4 N to 99 cm at 28 N, and the line L = ' + num(p.grad) + 'F + ' + num(p.icpt) + '. ' + t.on + ' of the 7 points sit on it, ' + t.up + ' above it and ' + t.dn + ' below it.';
   }
   // Two readings fix the strip's law: take one from the other, then put m back.
   function drawTwo() {
     const A = (t) => arr(t), P0 = PTS[0], P1 = PTS[PTS.length - 1], L = ST_L, dl = P1[1] - P0[1], dF = P1[0] - P0[0], mc = clean(L.a * P0[0]);
-    part(A(0.4), 0, () => tx(16, 24, '1  put each reading into _l_ = _mF_ + _c_', 'tl', 'start'));
+    part(A(0.4), 0, () => tx(16, 24, '1  put each reading into _L_ = _mF_ + _c_', 'tl', 'start'));
     part(A(0.6), 0, () => { tx(170, 52, P1[1] + ' = ' + P1[0] + '_m_ + _c_', 'big'); tx(170, 80, P0[1] + ' = ' + P0[0] + '_m_ + _c_', 'big'); });
     part(A(1.2), 0, () => tx(16, 118, '2  take one from the other: _c_ cancels', 'tl', 'start'));
     part(A(1.4), 0, () => { tx(170, 146, dl + ' = ' + dF + '_m_', 'big'); tx(170, 170, 'so _m_ = ' + dl + ' ÷ ' + dF + ' = ' + num(L.a), 't'); });
     part(A(2.0), 0, () => tx(16, 206, '3  put _m_ back into ' + P0[1] + ' = ' + P0[0] + '_m_ + _c_', 'tl', 'start'));
     part(A(2.2), 0, () => { tx(170, 232, P0[1] + ' = ' + num(L.a) + ' × ' + P0[0] + ' + _c_ = ' + num(mc) + ' + _c_', 't'); tx(170, 256, 'so _c_ = ' + P0[1] + ' − ' + num(mc) + ' = ' + num(L.b) + ' cm', 't'); });
-    part(A(2.8), 0, () => tx(170, 292, '_l_ = ' + num(L.a) + '_F_ + ' + num(L.b), 'big nv'));
-    REC.said = 'Step 1, put each reading into l = mF + c: ' + P1[1] + ' = ' + P1[0] + 'm + c and ' + P0[1] + ' = ' + P0[0] + 'm + c. Step 2, take one from the other and c cancels: ' + dl + ' = ' + dF + 'm, so m = ' + num(L.a) + '. Step 3, put m back: ' + P0[1] + ' = ' + num(mc) + ' + c, so c = ' + num(L.b) + ' cm. The law is l = ' + num(L.a) + 'F + ' + num(L.b) + '.';
+    part(A(2.8), 0, () => tx(170, 292, '_L_ = ' + num(L.a) + '_F_ + ' + num(L.b), 'big nv'));
+    REC.said = 'Step 1, put each reading into L = mF + c: ' + P1[1] + ' = ' + P1[0] + 'm + c and ' + P0[1] + ' = ' + P0[0] + 'm + c. Step 2, take one from the other and c cancels: ' + dl + ' = ' + dF + 'm, so m = ' + num(L.a) + '. Step 3, put m back: ' + P0[1] + ' = ' + num(L.a) + ' × ' + P0[0] + ' + c = ' + num(mc) + ' + c, so c = ' + num(L.b) + ' cm. The law is L = ' + num(L.a) + 'F + ' + num(L.b) + '.';
   }
   function drawPulley(d, st, c) {
     const VP = { x0: 0, x1: 80, xg: 10, xl: 10, y0: 0, y1: 50, yg: 10, yl: 10 }, G = geo(VP), L = PUL_L;
@@ -1012,10 +1046,10 @@
     part(A(1.3), 0, () => tx(16, 134, '1  read off _a_, _b_ and _c_', 'tl', 'start'));
     part(A(1.5), 0, () => tx(170, 158, '_a_ = ' + a + ', _b_ = ' + b + ', _c_ = ' + num(c), 't'));
     part(A(1.9), 0, () => tx(16, 190, '2  work out _b_² − 4_ac_', 'tl', 'start'));
-    part(A(2.1), 0, () => tx(170, 214, b * b + ' ' + sg(-4 * a * c) + ' = ' + num(QA_D) + ', and √' + num(QA_D) + ' = ' + num(QA_S), 't'));
-    part(A(2.6), 0, () => tx(16, 246, '3  put them into the formula', 'tl', 'start'));
-    part(A(2.8), 0, () => tx(170, 270, '_x_ = (' + num(-b) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * a + ' = ' + num(r[1]) + ' or ' + num(r[0]), 'nv'));
-    REC.said = 'The quadratic formula: x = (−b ± √(b² − 4ac)) ÷ 2a. ± means plus or minus, giving both roots. On ' + strip(QPOLY) + ' = 0: step 1, a = ' + a + ', b = ' + b + ', c = ' + num(c) + '. Step 2, b² − 4ac = ' + num(QA_D) + ', and its root is ' + num(QA_S) + '. Step 3, x = (' + num(-b) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * a + ' = ' + num(r[1]) + ' or ' + num(r[0]) + '.';
+    part(A(2.1), 0, () => { tx(170, 214, b + '² − 4 × ' + a + ' × (' + num(c) + ') = ' + b * b + ' ' + sg(-4 * a * c) + ' = ' + num(QA_D), 't'); tx(170, 236, '√' + num(QA_D) + ' = ' + num(QA_S), 't'); });
+    part(A(2.6), 0, () => tx(16, 268, '3  put them into the formula', 'tl', 'start'));
+    part(A(2.8), 0, () => tx(170, 292, '_x_ = (' + num(-b) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * a + ' = ' + num(r[1]) + ' or ' + num(r[0]), 'nv'));
+    REC.said = 'The quadratic formula: x = (−b ± √(b² − 4ac)) ÷ 2a. ± means plus or minus, giving both roots. On ' + strip(QPOLY) + ' = 0: step 1, a = ' + a + ', b = ' + b + ', c = ' + num(c) + '. Step 2, b² − 4ac = ' + b + '² − 4 × ' + a + ' × (' + num(c) + ') = ' + b * b + ' ' + sg(-4 * a * c) + ' = ' + num(QA_D) + ', and its root is ' + num(QA_S) + '. Step 3, x = (' + num(-b) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * a + ' = ' + num(r[1]) + ' or ' + num(r[0]) + '.';
   }
 
   // ---------- screens 11 to 13: curves ----------
@@ -1045,7 +1079,7 @@
     part(A(3.0), 0, () => { circ(G.px(FQ_R[0]), G.py(0), 5.5, 'mute'); tx(G.px(FQ_R[0]) - 7, G.py(0) + 19, num(sig3(FQ_R[0])) + ' m', 'mu', 'end'); tx(G.px(FQ_R[0]) - 7, G.py(0) + 35, 'rejected', 'mu', 'end'); });
     REC.rows = [
       { s: '1  Set it to zero: `' + strip(poly) + ' = 0`', a: A(1.0) },
-      { s: '2  Work out `b² − 4ac = ' + num(FQ_D) + '`, root ' + num(sq, 2), a: A(1.5) },
+      { s: '2  Work out `b² − 4ac` `= ' + FQ[1] + '² − 4 × ' + FQ[0] + ' × (' + num(FQ[2]) + ')` `= ' + FQ[1] * FQ[1] + ' ' + sg(-4 * FQ[0] * FQ[2]) + ' = ' + num(FQ_D) + '`, root ' + num(sq, 2), a: A(1.5) },
       { s: '3  Put them in: `r = (−' + FQ[1] + ' + ' + num(sq, 2) + ') ÷ ' + 2 * FQ[0] + ' = ' + num(sig3(FQ_R[1])) + ' m`', a: A(2.0), end: true }];
     REC.said = 'The curve ' + strip(poly) + ' against the radius r, crossing zero twice. Radii below zero are shaded, because a radius cannot be negative. The formula gives r = ' + num(sig3(FQ_R[1])) + ' m, and ' + num(sig3(FQ_R[0])) + ' m, which is rejected.';
   }
@@ -1064,7 +1098,7 @@
       { s: '1  Set them equal: `' + strip(cv).slice(4) + ' = ' + strip(li).slice(4) + '`', a: A(1.4) },
       { s: '2  Take `' + strip(li).slice(4) + '` from both sides: `x² + ' + k1 + 'x = 0`', a: A(1.7) },
       { s: '3  Take out _x_: `x(x + ' + k1 + ') = 0`, so `x = ' + num(M0[1]) + '` or `x = ' + num(M0[0]) + '`', a: A(2.0) },
-      { s: '4  Use the line for each _y_: ' + pt(1) + ' and ' + pt(0), a: A(2.3), end: true }];
+      { s: '4  Put each into `' + strip(li) + '`: `' + num(M0[1]) + ' + ' + L0[1] + ' = ' + num(M0Y[1]) + '` and `' + num(M0[0]) + ' + ' + L0[1] + ' = ' + num(M0Y[0]) + '`, so they meet at ' + pt(1) + ' and ' + pt(0), a: A(2.3), end: true }];
     REC.said = 'The curve ' + strip(cv) + ' and the line ' + strip(li) + ' cross at ' + pt(1) + ' and ' + pt(0) + '.';
   }
   function drawTank(d, st, c) {
@@ -1133,10 +1167,10 @@
     logSteps(A, [['divide inside', 'log ' + LA_P + ' − log ' + LA[2] + ' = log(' + LA_P + ' ÷ ' + LA[2] + ')'], ['work it out: ' + LA_P + ' ÷ ' + LA[2] + ' = ' + LA_Q, 'log(' + LA_P + ' ÷ ' + LA[2] + ') = log ' + LA_Q],
       ['ask what power of 10 gives ' + LA_Q, 'log ' + LA_Q + ' = ' + num(one) + ', because 10' + SUP(one) + ' = ' + LA_Q]]);
     // The log laws in one line: what a ×, a ÷ and a power inside the log become outside it.
-    part(A(3.1), 0, () => { box(28, 250, 284, 82, 'band', 8); tx(170, 272, 'the log laws in one line', 'tl k-nohalo'); });
+    part(A(3.1), 0, () => { box(28, 250, 284, 92, 'band', 8); tx(170, 272, 'the log laws in one line', 'tl k-nohalo'); });
     [['× inside becomes + outside', 3.3], ['÷ inside becomes − outside', 3.5], ['a power drops to the front', 3.7]]
       .forEach((r, k) => part(A(r[1]), 0, () => tx(170, 294 + 18 * k, r[0], 't k-nohalo')));
-    REC.said = 'Two tiles: log ' + LA_P + ' minus log ' + LA[2] + '. Step 1, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Step 2, work it out: log ' + LA_Q + '. Step 3, log ' + LA_Q + ' = ' + num(one) + ', because 10' + SUP(one) + ' = ' + LA_Q + '. The log laws in one line: a × inside becomes a + outside, a ÷ inside becomes a − outside, and a power drops to the front.';
+    REC.said = 'Two tiles: log ' + LA_P + ' minus log ' + LA[2] + '. Step 1, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Step 2, work it out: log ' + LA_Q + '. Step 3, log ' + LA_Q + ' = ' + num(one) + ', because 10' + SUP(one) + ' = ' + LA_Q + '. The log laws in one line: × inside becomes + outside, ÷ inside becomes − outside, and a power drops to the front.';
   }
   // The trap: a log of a sum does not split.
   function drawLogSum() {
@@ -1187,7 +1221,7 @@
   }
 
   // ---------- the picture for a step now; returns what it drew, for the checks ----------
-  const PIC = { pre: drawPre, tri: drawTri, rearr: drawRearr, res: drawRes, mul: drawMul, div: drawDiv, powpow: drawPowPow, ladder: drawLadder, neg: drawNeg, idx: drawIdx, logs: drawLogs, logpow: drawLogPow, logwork: drawLogWork, logq: drawLogq, fit: drawFit, two: drawTwo, pulley: drawPulley,
+  const PIC = { pre: drawPre, tri: drawTri, rearr: drawRearr, res: drawRes, mul: drawMul, div: drawDiv, powpow: drawPowPow, ladder: drawLadder, half: drawHalf, neg: drawNeg, idx: drawIdx, logs: drawLogs, logpow: drawLogPow, logwork: drawLogWork, logq: drawLogq, fit: drawFit, two: drawTwo, pulley: drawPulley,
     common: drawCommon, factor: drawFactor, area: drawArea, factq: drawFactQ, quad: drawQuad, qform: drawQForm, formula: drawFormula, tank: drawTank, meet0: drawMeet0, meet: drawMeet, logadd: drawLogAdd, logsub: drawLogSub, logsum: drawLogSum, logpick: drawLogPick, slip: drawSlip };
   function scene(i, st) {
     const d = STEPS[i], sv = solved(st);

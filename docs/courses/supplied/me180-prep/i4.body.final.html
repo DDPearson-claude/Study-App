@@ -90,7 +90,7 @@
   @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
 </style>
 
-<p class="lead">An example capacitor charging towards 8 V, its curve and a tangent, then each calculus rule on a real question.</p>
+<p class="lead">A capacitor charging towards 8 V shows what a rate is; then each calculus rule gets a real question.</p>
 
 <div class="pz" id="pz">
   <div id="prog"></div>
@@ -225,7 +225,7 @@
   const T1 = tanRead(1), T3 = tanRead(3);
   const f1 = (v) => num(v, 1), f2 = (v) => num(v, 2);
   const STEPS = [
-    { show: true, pic: 'charge', name: 'The tangent', dur: 4.0, ctl: ['tp'], outs: ['rt', 'rtan', 'rcalc'],
+    { show: true, pic: 'charge', name: 'The tangent', dur: 4.0, ctl: ['tp'], outs: ['rt', 'rtan'],
       text: 'How fast is a capacitor charging at one instant? Its voltage follows V = ' + VF8 + '(1 − e^{−t}), said "' + VF8 + ' times one minus e to the minus t". The rate at an instant is the gradient of the *tangent*, the line that just touches the curve there. It is what a speedometer shows. At 1 s the tangent climbs ' + f1(T1.rise) + ' V in 2 s. So the rate is ' + f1(T1.rise) + ' ÷ 2 = ' + f2(T1.g) + ' V/s. Slide the point to 3 s: the tangent flattens.',
       read: 'At 1 s the tangent climbs ' + f1(T1.rise) + ' V in 2 s, a rate of ' + f2(T1.g) + ' V/s. As the curve levels off, its tangent flattens. At 3 s it climbs only ' + f1(T3.g) + ' V/s.' },
     { show: true, pic: 'riserun', name: 'Rise over run', dur: 4.0,
@@ -253,14 +253,14 @@
     { show: true, pic: 'exprule', name: 'The exponential rule', dur: 3.6,
       text: 'What about e to a power? The curve e^{t}, said "e to the t", is its own gradient. For e^{kt} there is one rule: the k comes down in front. So e^{kt} becomes ke^{kt}. That is because kt changes k times as fast as t does. Take k = −1. Then e^{−t} becomes −1 × e^{−t}, which is −e^{−t}. A number in front multiplies, as before. So ' + VF8 + 'e^{−t} becomes −' + VF8 + 'e^{−t}.' },
     { show: true, pic: 'expd', name: 'The charging curve\'s gradient', dur: 3.6,
-      text: 'Now the charging curve, V = ' + VF8 + '(1 − e^{−t}). Its gradient is dV/dt, said "d V by d t": the rate V changes with t. First, multiply out the bracket: V = ' + VF8 + ' − ' + VF8 + 'e^{−t}. Next, differentiate each term. The ' + VF8 + ' gives 0, and −' + VF8 + 'e^{−t} gives +' + VF8 + 'e^{−t}. Last, put in t = 1: dV/dt = ' + VF8 + 'e^{−1} = ' + f2(dVc(1)) + ' V/s. The tangent gave ' + f2(T1.g) + ' only because its ends are read to a tenth of a volt.' },
+      text: 'Now the charging curve, V = ' + VF8 + '(1 − e^{−t}). Its gradient is dV/dt, said "d V by d t": the rate V changes with t. First, multiply out the bracket: V = ' + VF8 + ' − ' + VF8 + 'e^{−t}. Next, differentiate each term. The ' + VF8 + ' gives 0. Then −' + VF8 + 'e^{−t} gives −' + VF8 + ' × −1 × e^{−t} = +' + VF8 + 'e^{−t}: minus times minus is plus. Last, put in t = 1: dV/dt = ' + VF8 + 'e^{−1} = ' + f2(dVc(1)) + ' V/s. The tangent gave ' + f2(T1.g) + ' only because its ends are read to a tenth of a volt.' },
     { kind: 'typed', pic: 'exp2', name: 'A faster charge', rdur: 1.7,
       ans: 'dv', alabel: 'dV/dt', unit: 'V/s', answer: ANS6, decimals: 1, want: '14.7 V/s', mark: '14.7 V/s',
       slips: [{ value: -ANS6, hint: 'Minus times minus is plus. −20 × −2 = +40, so the gradient is positive.' },
         { value: +(20 * E(-1)).toFixed(2), hint: 'Bring the −2 out in front too. e^{−2t} gives −2e^{−2t}.' },
         { value: +V6(0.5).toFixed(1), hint: 'That is V itself at 0.5 s. Differentiate first, then put in t = 0.5.' }],
       task: 'A capacitor charges along V = 20 − 20e^{−2t} volts. What is dV/dt at t = 0.5 s, to one decimal place?',
-      hint: 'First differentiate each term. The 20 on its own gives 0, and the −2 comes down in front. More in Differential equations, lesson 2, Decay: separate and integrate.',
+      hint: 'First differentiate each term. The 20 on its own gives 0, and the −2 comes down in front.',
       why: 'First, differentiate each term. The 20 gives 0, and e^{−2t} gives −2e^{−2t}. So dV/dt = −20 × −2 × e^{−2t} = 40e^{−2t}. Next, put in t = 0.5: 2t = 1, so dV/dt = 40e^{−1}. Last, work it out: 40e^{−1} = ' + f1(ANS6) + ' V/s.' },
     { show: true, pic: 'sinerule', name: 'The sine rule', dur: 3.6,
       text: 'How fast does a wave rise and fall? Take y = ' + SN.a + ' sin ' + SN.k + 't millimetres, said "' + SN.a + ' times the sine of ' + SN.k + 't". The rule: sin kt becomes k cos kt. The k comes down in front, as it did for e^{kt}. Here k = ' + SN.k + ', and the ' + SN.a + ' in front multiplies. So ' + SN.a + ' sin ' + SN.k + 't becomes ' + (SN.a * SN.k) + ' cos ' + SN.k + 't. That is dy/dt, the rate y changes with t. You do not need to differentiate cos here.' },
@@ -290,18 +290,18 @@
     { show: true, pic: 'expintrule', name: 'Integrating e to a power', dur: 3.6,
       text: 'What undoes differentiating e^{kx}? Differentiating brings a k down in front. So integrating divides by k. The rule: ae^{kx} integrates to (a ÷ k)e^{kx} + C. Take ' + EI.a + 'e^{' + EI.k + 'x}. Here a = ' + EI.a + ' and k = ' + EI.k + '. So it integrates to (' + EI.a + ' ÷ ' + EI.k + ')e^{' + EI.k + 'x} = ' + num(EI.a / EI.k) + 'e^{' + EI.k + 'x}. Check it: differentiate ' + num(EI.a / EI.k) + 'e^{' + EI.k + 'x} and you get ' + num(EI.a / EI.k) + ' × ' + EI.k + 'e^{' + EI.k + 'x} = ' + EI.a + 'e^{' + EI.k + 'x} back.' },
     { show: true, pic: 'strips', name: 'Distance is an area', dur: 3.6,
-      text: 'How far does something go when its speed keeps changing? Over a very short time the speed hardly changes. So the distance is just speed × time, a thin strip under the speed curve. Add up all the strips and you get the area under the curve. So distance is the area under a speed graph. Your energy meter does the same: power × time, added up, is the kWh. This area is called a *definite integral*.' },
+      text: 'How far does something go when its speed keeps changing? Over a very short time the speed hardly changes. So the distance is just speed × time, a thin strip under the speed curve. Add up all the strips between two times and you get the area under the curve. Here, from 2 s to 3 s. So distance is the area under a speed graph. Your energy meter does the same: power × time, added up, is the kWh. This area is called a *definite integral*.' },
     { show: true, pic: 'area', name: 'Work out the area', dur: 3.5, ctl: ['ta', 'tb'], outs: ['rfb', 'rfa', 'rdist'],
-      text: 'Integrate the speed to get F, the *antiderivative*. Distance is F at the end minus F at the start. Take v = 3t³ + 6t + 2 from 2 s to 3 s. First, integrate: F = 0.75t⁴ + 3t² + 2t. Next, put in 3 s: F(3) = ' + FSUB(3) + '. Then put in 2 s: F(2) = ' + FSUB(2) + '. Last, subtract: ' + num(F11(3)) + ' − ' + num(F11(2)) + ' = ' + num(F11(3) - F11(2)) + ' m.',
-      read: 'From 2 s to 3 s the shaded area is ' + num(F11(3)) + ' − ' + num(F11(2)) + ' = ' + num(F11(3) - F11(2)) + ' m. From 0 s, F(0) is 0, so the whole distance is ' + num(F11(3)) + ' m.' },
+      text: 'Integrate the speed v and you get s, the distance rule, as when you fixed the constant. The distance gone is s at the end minus s at the start. It is like reading the mileometer at the end and at the start, then taking one from the other. Leave out C: it cancels when you subtract. Take v = 3t³ + 6t + 2 from 2 s to 3 s. First, integrate: s = 0.75t⁴ + 3t² + 2t. Next, put in 3 s: s(3) = ' + FSUB(3) + '. Then put in 2 s: s(2) = ' + FSUB(2) + '. Last, subtract: ' + num(F11(3)) + ' − ' + num(F11(2)) + ' = ' + num(F11(3) - F11(2)) + ' m.',
+      read: 'From 2 s to 3 s the shaded area is ' + num(F11(3)) + ' − ' + num(F11(2)) + ' = ' + num(F11(3) - F11(2)) + ' m. From 0 s, s(0) is 0, so the whole distance is ' + num(F11(3)) + ' m.' },
     { kind: 'typed', pic: 'area2', name: 'From 1 s to 3 s', rdur: 1.7, outs: ['rfb', 'rfa', 'rdist'],
       ans: 'dist', alabel: 'Distance', unit: 'm', answer: ANS12, decimals: 0, want: '88 m', mark: '88 m',
-      slips: [{ value: F11(3), hint: 'That is the whole distance from 0 s. Take off F(1).' },
-        { value: V11(3) - V11(1), hint: 'That takes away the speeds at 3 s and 1 s. Use the antiderivative F instead.' },
+      slips: [{ value: F11(3), hint: 'That is the whole distance from 0 s. Take off s(1).' },
+        { value: V11(3) - V11(1), hint: 'That takes away the speeds at 3 s and 1 s. Integrate first, then take s(1) from s(3).' },
         { value: (0.75 * 81 + 6 * 9 + 6) - (0.75 + 6 + 2), hint: '6t integrates to 3t², not 6t². Divide by the new power, 2.' }],
       task: 'The same speed, v = 3t³ + 6t + 2 m/s. How far does it go from t = 1 s to t = 3 s?',
-      hint: 'First work out F(3) and F(1), with F(t) = 0.75t⁴ + 3t² + 2t. Then subtract. More in Calculus fundamentals, lesson 8, Adding up: the definite integral.',
-      why: 'First, integrate: F(t) = 0.75t⁴ + 3t² + 2t. Next, put in both times: F(3) = 60.75 + 27 + 6 = ' + num(F11(3)) + ', and F(1) = 0.75 + 3 + 2 = ' + num(F11(1)) + '. Last, subtract: ' + num(F11(3)) + ' − ' + num(F11(1)) + ' = ' + num(ANS12) + ' m.' },
+      hint: 'First work out s(3) and s(1), with s = 0.75t⁴ + 3t² + 2t. Then subtract. More in Calculus fundamentals, lesson 8, Adding up: the definite integral.',
+      why: 'First, integrate: s = 0.75t⁴ + 3t² + 2t. Next, put in both times: s(3) = 60.75 + 27 + 6 = ' + num(F11(3)) + ', and s(1) = 0.75 + 3 + 2 = ' + num(F11(1)) + '. Last, subtract: ' + num(F11(3)) + ' − ' + num(F11(1)) + ' = ' + num(ANS12) + ' m.' },
     { show: true, pic: 'workarea', name: 'Work is an area', dur: 3.9,
       text: 'What if a force keeps changing? Work done is force × distance. Each thin strip under the graph is force × a short distance. Add them up: work is the area under the graph. Take F = 20 + 6x² newtons from 0 to 2 m. First, integrate: 20x + 2x³. Next, put in 2 m: 20 × 2 + 2 × 2³ = ' + num(FDW(2)) + '. At 0 m it is ' + num(FDW(0)) + '. Last, subtract: ' + num(FDW(2)) + ' − ' + num(FDW(0)) + ' = ' + num(WD) + ' J.' },
     { kind: 'typed', pic: 'force', name: 'Area is work', rdur: 1.7,
@@ -312,15 +312,15 @@
       hint: 'First integrate the force. Then take its value at 0 m from its value at 3 m. More in Calculus fundamentals, lesson 8, Adding up: the definite integral.',
       why: 'First, integrate: 12 + 5x² gives 12x + 5x³ ÷ 3. Next, put in both ends: at 3 m that is 36 + 45 = ' + num(FW(3)) + ', and at 0 m it is ' + num(FW(0)) + '. Last, subtract: ' + num(FW(3)) + ' − ' + num(FW(0)) + ' = ' + num(ANSF) + ' J.' },
     { show: true, pic: 'expint', name: 'Fix C for an exponential', dur: 3.8,
-      text: 'Why is e^{0} not 0? Any number to the power 0 is 1, just as x⁰ = 1. That fixes C. Take a force F = ' + EI.a + 'e^{' + EI.k + 'x} newtons. The work done W is its integral, with W = ' + num(WE(0)) + ' J at x = 0. First, integrate: W = ' + num(EI.a / EI.k) + 'e^{' + EI.k + 'x} + C. Next, put in x = 0: ' + num(WE(0)) + ' = ' + num(EI.a / EI.k) + ' × 1 + C, so C = ' + num(CE) + '. Last, put in x = 0.4: W = ' + num(EI.a / EI.k) + 'e^{' + num(EI.k * 0.4) + '} + ' + num(CE) + ' = ' + f2(WE(0.4)) + ' J.' },
+      text: 'Why is e^{0} not 0? Any number to the power 0 is 1, just as x⁰ = 1. That fixes C. Take a force F = ' + EI.a + 'e^{' + EI.k + 'x} newtons. The work done W is its integral. ' + num(WE(0)) + ' J of work was already done before x = 0, so W = ' + num(WE(0)) + ' J at x = 0. First, integrate: W = ' + num(EI.a / EI.k) + 'e^{' + EI.k + 'x} + C. Next, put in x = 0: ' + num(WE(0)) + ' = ' + num(EI.a / EI.k) + ' × 1 + C, so C = ' + num(CE) + '. Last, put in x = 0.4: W = ' + num(EI.a / EI.k) + 'e^{' + num(EI.k * 0.4) + '} + ' + num(CE) + ' = ' + f2(WE(0.4)) + ' J.' },
     { kind: 'typed', pic: 'work', name: 'Work done', rdur: 1.7,
       ans: 'wk', alabel: 'Work done W', unit: 'J', answer: ANS13, decimals: 2, want: '9.79 J', mark: '9.79 J',
       slips: [{ value: +(0.75 * E(2)).toFixed(2), hint: 'That drops C. Put in W = 5 at x = 0 to find it.' },
         { value: +(0.75 * E(2) + 5).toFixed(2), hint: 'C is not 5. At x = 0, 0.75e^{0} is 0.75, so C = 5 − 0.75.' },
         { value: +(3 * E(2) + 2).toFixed(2), hint: 'Divide by the 4 too. 3e^{4x} integrates to (3 ÷ 4)e^{4x}.' },
         { value: +(3 * E(2) + 2).toFixed(1), hint: 'Divide by the 4 too. 3e^{4x} integrates to (3 ÷ 4)e^{4x}.' }],
-      task: 'A force F = 3e^{4x} newtons pushes a load x metres. Over a short stretch, work is force times distance. So the work done W climbs at F joules per metre. At x = 0, W = 5 J. What is W at x = 0.5 m, to two decimal places?',
-      hint: 'First integrate F: divide by the 4. Then use W = 5 at x = 0 to find C. More in Differential equations, lesson 2, Decay: separate and integrate.',
+      task: 'A force F = 3e^{4x} newtons pushes a load x metres. Over a short stretch, work is force times distance. So the work done W climbs at F joules per metre. 5 J of work was already done before x = 0, so W = 5 J at x = 0. What is W at x = 0.5 m, to two decimal places?',
+      hint: 'First integrate F: divide by the 4, so 3e^{4x} gives 0.75e^{4x} + C. Then put in W = 5 at x = 0 to find C.',
       why: 'First, integrate: 3e^{4x} gives (3 ÷ 4)e^{4x} = 0.75e^{4x}. So W = 0.75e^{4x} + C. Next, put in x = 0. e^{0} is 1, so 5 = 0.75 + C, and C = ' + num(C13) + '. Last, put in x = 0.5: W = 0.75e² + ' + num(C13) + ' = ' + f2(ANS13) + ' J.' },
     { show: true, pic: 'expneg', name: 'Exponentials at negative x', dur: 3.8,
       text: 'What is the gradient where x is negative? Use the rule, then put the point in. Watch the signs: a negative times a negative is positive. Take y = 2e^{−4x} at x = ' + num(XN) + '. Its gradient is dy/dx, the rate y changes with x. First, differentiate: dy/dx = 2 × −4 × e^{−4x} = −8e^{−4x}. Next, find the power: −4x = −4 × ' + num(XN) + ' = +' + num(-4 * XN) + '. Last, work it out: dy/dx = −8e^{' + num(-4 * XN) + '} = ' + f2(dYN(XN)) + '.' },
@@ -331,7 +331,7 @@
         { value: +Y2(X2).toFixed(2), hint: 'That is y itself at x = −0.5. Differentiate first.' },
         { value: ANS2, hint: 'That is the tangent read off the grid. Work it from the rule with calculus.' }],
       task: 'Back to the curve y = 0.5e^{−3x}. By calculus, what is its gradient at x = −0.5, to two decimal places?',
-      hint: 'First differentiate: the −3 comes down in front. Then put x = −0.5 into −3x with care. More in Differential equations, lesson 2, Decay: separate and integrate.',
+      hint: 'First differentiate: the −3 comes down in front. Then put x = −0.5 into −3x with care.',
       why: 'First, differentiate: dy/dx = 0.5 × −3 × e^{−3x} = −1.5e^{−3x}. Next, find the power: −3 × −0.5 = +1.5. Last, work it out: dy/dx = −1.5e^{1.5} = ' + f2(ANS14) + '. The tangent read off the grid gave ' + f1(T2G) + ', because its ends were read only to a tenth.' },
     { show: true, pic: 'powtri', name: 'Power from work', dur: 3.9,
       text: 'How fast is the work done? That is the power, P. W = P × t, just as kWh = kW × hours. So use the triangle, as for V = IR. W sits on top, with P and t side by side below. Cover P and W is over t, so P = W ÷ t. Take ' + num(WD) + ' J of work done in ' + num(PT.t) + ' s. First, cover P: P = W ÷ t. Next, put in the numbers: P = ' + num(WD) + ' ÷ ' + num(PT.t) + '. Last, divide: P = ' + num(PTP) + ' W.' },
@@ -341,11 +341,11 @@
       opts: SLINES, want: SLINES[SLIP_AT],
       hints: { 'Line 1': 'Line 1 is right. Add one to each power and divide by the new power. ' + num(SR.a) + ' gives ' + num(SR.a) + 'x, and ' + num(SR.b) + 'x² gives ' + num(SR.b) + 'x³ ÷ 3 = ' + num(SR.b / 3) + 'x³.',
         'Line 2': 'Line 2 is right. At ' + num(SR.x1) + ' m, ' + num(SR.a) + ' × ' + num(SR.x1) + ' = ' + num(SR.a * SR.x1) + ' and ' + num(SR.b / 3) + ' × ' + num(SR.x1) + '³ = ' + num(SR.b / 3 * SR.x1 ** 3) + '. Together that is ' + num(SW(SR.x1)) + '.',
-        'Line 4': 'Line 4 is right. Cover P in the triangle: P = W ÷ t = ' + num(SLIP_W) + ' ÷ ' + num(SR.t) + ' = ' + num(SLIP_W / SR.t) + '. It carries a slip from a line above.' },
+        'Line 4': 'Line 4 is right to divide: P = W ÷ t. Its number is wrong only because it uses line 3\'s total, ' + num(SLIP_W) + ' J.' },
       hint: 'Check each line against its rule, starting with line 1. For the power, cover P in the triangle: P = W ÷ t.',
-      why: 'Line 3 forgets the value at the lower limit. First, see where the push starts: at ' + num(SR.x0) + ' m, not 0 m. Next, work out the value there: ' + num(SR.a) + ' × ' + num(SR.x0) + ' + ' + num(SR.b / 3) + ' × ' + num(SR.x0) + '³ = ' + num(SW(SR.x0)) + '. So line 3 should read ' + SLIP_FIX + '. Last, cover P in the triangle, P = W ÷ t, and divide: ' + num(SWORK) + ' ÷ ' + num(SR.t) + ' = ' + num(SPOW) + ' W.' },
+      why: 'Line 3 forgets to take off the value at the start, ' + num(SR.x0) + ' m. First, see where the push starts: at ' + num(SR.x0) + ' m, not 0 m. Next, work out the value there: ' + num(SR.a) + ' × ' + num(SR.x0) + ' + ' + num(SR.b / 3) + ' × ' + num(SR.x0) + '³ = ' + num(SW(SR.x0)) + '. So line 3 should read ' + SLIP_FIX + '. Last, cover P in the triangle, P = W ÷ t, and divide: ' + num(SWORK) + ' ÷ ' + num(SR.t) + ' = ' + num(SPOW) + ' W.' },
   ];
-  const FINISH = 'Differentiate for the rate at an instant. Integrate for the total. Fix C from a known value, or let it cancel between two limits.';
+  const FINISH = 'Differentiate for the rate at an instant. Integrate for the total. Fix C from a known value, or let it cancel when you take one value from another.';
 
   // ---------- each step's state ----------
   // res: 'right', 'wrong', 'shown' (worked after two tries) or null.
@@ -385,8 +385,8 @@
     rt: K.readout({ id: 'rt', label: 'Time t', fmt: fS, into: '#outs' }),
     rtan: K.readout({ id: 'rtan', label: 'Tangent\'s gradient', fmt: fVs, into: '#outs' }),
     rcalc: K.readout({ id: 'rcalc', label: 'By calculus', fmt: fVs, into: '#outs' }),
-    rfb: K.readout({ id: 'rfb', label: 'F at the end', fmt: fM, into: '#outs' }),
-    rfa: K.readout({ id: 'rfa', label: 'F at the start', fmt: fM, into: '#outs' }),
+    rfb: K.readout({ id: 'rfb', label: 's at the end', fmt: fM, into: '#outs' }),
+    rfa: K.readout({ id: 'rfa', label: 's at the start', fmt: fM, into: '#outs' }),
     rdist: K.readout({ id: 'rdist', label: 'Distance', fmt: fM, into: '#outs' }),
   };
   const roLast = {};
@@ -690,7 +690,7 @@
     part(A(1.7), 0, () => AV.push(circ(G.px(t0), G.py(y0), 6, 'pt')));
     lab(A(2.8), [{ x: G.px(t0 + 0.6) - 6, y: G.py(y0 + 0.6 * m) - 8, s: num(m, 2) + ' V/s', anchor: 'end', cls: 'nv' }]);
     REC.rows = [{ n: 1, s: 'Multiply out: _V_ = ' + VF8 + ' − ' + VF8 + 'e^{−t}', a: A(1.5) },
-      { n: 2, s: 'Differentiate: d_V_/d_t_ = 0 + ' + VF8 + 'e^{−t} = ' + VF8 + 'e^{−t}', a: A(2.3) },
+      { n: 2, s: 'Differentiate: d_V_/d_t_ = 0 − ' + VF8 + ' × −1 × e^{−t} = +' + VF8 + 'e^{−t}', a: A(2.3) },
       { n: 3, s: 'Put in _t_ = 1: d_V_/d_t_ = ' + VF8 + 'e^{−1} = ' + num(m, 2) + ' V/s', a: A(3.0), end: true }];
     KEY.push({ cls: 'cv', text: 'charging curve', a: A(0.4) }, { cls: 'tan', text: 'tangent at 1 s', a: A(2.0) });
     REC.said = 'The charging curve V = 8 − 8e^(−t), with the flat line of the 8 on its own, and the tangent at 1 s climbing at 2.94 V/s.';
@@ -829,23 +829,25 @@
   }
 
   // ---------- screens 9 and 10: a family of curves, one fixed by a known value ----------
-  const V9W = { x0: 0, x1: 2.2, xg: 0.5, xl: 0.5, y0: 0, y1: 60, yg: 10, yl: 10 };
+  const V9W = { x0: 0, x1: 2.8, xg: 0.5, xl: 0.5, y0: 0, y1: 70, yg: 10, yl: 10 };
   const CS = [0, 10, 20, 30];
   function drawConsts() {
     const G = geo(V9W), A = (t) => arr(t);
-    grid(G, 'Time _t_ (s)', 'Position _s_ (m)');
+    // The two positions at 2 s are read across to the scale, so no label sits among the four tangents.
+    grid(G, 'Time _t_ (s)', 'Position _s_ (m)', [S9(2, 10), S9(2, 0)], A(2.9));
     CS.forEach((C, k) => {
       const a = A(0.4 + 0.2 * k);
-      part(a, 0, () => curveIn(G, (t) => S9(t, C), 0, 2.2, 'cv fam'));
+      part(a, 0, () => curveIn(G, (t) => S9(t, C), 0, 2.8, 'cv fam'));
       lab(a, [{ x: G.L + 8, y: G.py(C) - 7, s: '_C_ = ' + C, anchor: 'start', cls: 'mu' }]);
     });
-    part(A(1.6), 0, () => CS.forEach((C) => tanLine(G, 2, S9(2, C), V9(2), 1.92, 2.08, 1, 'tan')));
-    part(A(2.2), 0, () => curveIn(G, (t) => S9(t, 10), 0, 2.2, 'cv'));
+    // Each tangent at 2 s runs 0.6 s either side, long enough to stand clear of its curve, so the four are seen parallel.
+    part(A(1.6), 0, () => CS.forEach((C) => tanLine(G, 2, S9(2, C), V9(2), 1.4, 2.6, 1, 'tan')));
+    part(A(2.2), 0, () => curveIn(G, (t) => S9(t, 10), 0, 2.8, 'cv'));
     part(A(2.4), 0, () => AV.push(circ(G.px(0), G.py(10), 5.5, 'rd')));
     part(A(2.8), 0, () => AV.push(circ(G.px(2), G.py(S9(2, 10)), 5.5, 'rd')));
-    lab(A(2.9), [{ x: G.px(2) - 9, y: G.py(S9(2, 10)), s: num(S9(2, 10)) + ' m', anchor: 'end', cls: 'nv' }]);
+    part(A(2.9), 0, () => { AV.push(ln(G.L, G.py(S9(2, 10)), G.px(2), G.py(S9(2, 10)), 'gd')); tx(G.L - 7, G.py(S9(2, 10)) + 5, num(S9(2, 10)), 'nv', 'end'); });
     part(A(3.2), 0, () => AV.push(circ(G.px(2), G.py(S9(2, 0)), 5.5, 'mute')));
-    lab(A(3.3), [{ x: G.px(2) - 9, y: G.py(S9(2, 0)), s: num(S9(2, 0)) + ' m', anchor: 'end', cls: 'mu' }]);
+    part(A(3.3), 0, () => { AV.push(ln(G.L, G.py(S9(2, 0)), G.px(2), G.py(S9(2, 0)), 'gd')); tx(G.L - 7, G.py(S9(2, 0)) + 5, num(S9(2, 0)), 'mu', 'end'); });
     const h2 = num(IR.a / 2);
     REC.rows = [{ n: 1, s: 'Integrate: _s_ = ' + h2 + '_t_² + _t_³ + _C_', a: A(1.0) },
       { n: 2, s: 'Put in _t_ = 0: 10 = 0 + _C_, so _C_ = ' + num(10 - S9(0, 0)), a: A(2.4) },
@@ -898,15 +900,15 @@
     });
     if (live) {
       REC.outs = { rfb: F11(b), rfa: F11(a), rdist: F11(b) - F11(a) };
-      REC.rows = [{ n: 1, s: 'Integrate: _F_ = 0.75_t_⁴ + 3_t_² + 2_t_', a: A(1.0) },
-        { n: 2, s: 'Put in ' + num(b) + ' s: _F_(' + num(b) + ') = ' + FSUB(b), a: A(2.0) },
-        { n: 3, s: 'Put in ' + num(a) + ' s: _F_(' + num(a) + ') = ' + FSUB(a), a: A(2.4) },
+      REC.rows = [{ n: 1, s: 'Integrate: _s_ = 0.75_t_⁴ + 3_t_² + 2_t_', a: A(1.0) },
+        { n: 2, s: 'Put in ' + num(b) + ' s: _s_(' + num(b) + ') = ' + FSUB(b), a: A(2.0) },
+        { n: 3, s: 'Put in ' + num(a) + ' s: _s_(' + num(a) + ') = ' + FSUB(a), a: A(2.4) },
         { n: 4, s: 'Subtract: distance = ' + num(F11(b)) + ' − ' + num(F11(a)) + ' = ' + num(F11(b) - F11(a)) + ' m', a: A(2.9), end: true }];
     } else {
       REC.outs = c.sv ? { rfb: F11(3), rfa: F11(1), rdist: ANS12 } : { rfb: '?', rfa: '?', rdist: '?' };
-      if (c.sv) REC.rows = [{ n: 1, s: 'Integrate: _F_ = 0.75_t_⁴ + 3_t_² + 2_t_', a: B(0.2) },
-        { n: 2, s: 'Put in 3 s: _F_(3) = ' + FSUB(3), a: B(0.5) },
-        { n: 3, s: 'Put in 1 s: _F_(1) = ' + FSUB(1), a: B(0.7) },
+      if (c.sv) REC.rows = [{ n: 1, s: 'Integrate: _s_ = 0.75_t_⁴ + 3_t_² + 2_t_', a: B(0.2) },
+        { n: 2, s: 'Put in 3 s: _s_(3) = ' + FSUB(3), a: B(0.5) },
+        { n: 3, s: 'Put in 1 s: _s_(1) = ' + FSUB(1), a: B(0.7) },
         { n: 4, s: 'Subtract: distance = ' + num(F11(3)) + ' − ' + num(F11(1)) + ' = ' + num(ANS12) + ' m', a: B(1.0), end: true }];
     }
     KEY.push({ fill: true, cls: 'area', text: 'area under the curve = distance', a: aE }, { cls: 'cv', text: '_v_ = 3_t_³ + 6_t_ + 2', a: live ? A(0.4) : 1 });
@@ -1028,13 +1030,14 @@
   // An exponential's exact gradient at a negative x.
   const VN = { x0: -0.5, x1: 0.25, xg: 0.125, xl: 0.25, y0: 0, y1: 16, yg: 2, yl: 4 };
   function drawExpNeg() {
-    const G = geo(VN), A = (t) => arr(t), sw = trav(0.4, 1.2), y0 = YN(XN), m = dYN(XN), s = clipSeg(G, XN, y0, m, XN - 0.12, XN + 0.12);
+    const G = geo(VN, { H: 250 }), A = (t) => arr(t), sw = trav(0.4, 1.2), y0 = YN(XN), m = dYN(XN);
     grid(G, '_x_', '_y_');
     curveIn(G, YN, -0.5, K.lerp(-0.5, 0.25, sw), 'cv');
     part(A(1.3), 0, () => AV.push(circ(G.px(XN), G.py(y0), 6, 'pt')));
     lab(A(1.3), [{ x: G.px(XN) - 12, y: G.py(y0) + 5, s: '_x_ = ' + num(XN), anchor: 'end', cls: 'tb' }]);
     tanLine(G, XN, y0, m, XN - 0.12, XN + 0.12, trav(1.5, 2.0), 'tan');
-    lab(A(3.0), [{ x: G.px(s[2]) + 8, y: G.py(s[3]) + 5, s: 'gradient ' + num(m, 2), anchor: 'start', cls: 'nv' }]);
+    // The gradient sits on two lines just below and right of the point, under the dashed tangent and clear of the y-axis.
+    part(A(3.0), 0, () => { tx(G.px(XN) + 7, G.py(y0) + 61, 'gradient', 'nv', 'start'); tx(G.px(XN) + 7, G.py(y0) + 77, num(m, 2), 'nv', 'start'); });
     REC.rows = [{ n: 1, s: 'Differentiate: d_y_/d_x_ = 2 × −4 × e^{−4x} = −8e^{−4x}', a: A(1.6) },
       { n: 2, s: 'Find the power: −4 × ' + num(XN) + ' = +' + num(-4 * XN) + ', so d_y_/d_x_ = −8e^{' + num(-4 * XN) + '}', a: A(2.3) },
       { n: 3, s: 'Work it out: d_y_/d_x_ = −8e^{' + num(-4 * XN) + '} = ' + num(m, 2), a: A(3.0), end: true }];
@@ -1110,7 +1113,7 @@
   }
   // Distance as the area under a speed curve: one thin strip, then the area from 2 s to 3 s.
   function drawStrips() {
-    const G = geo(V11W), A = (t) => arr(t), sw = trav(0.4, 1.2), sa = trav(1.9, 2.8), a = 2, b = 3, bb = K.lerp(a, b, sa), xs = 1.2, ws = 0.1;
+    const G = geo(V11W), A = (t) => arr(t), sw = trav(0.4, 1.2), sa = trav(1.9, 2.8), a = 2, b = 3, bb = K.lerp(a, b, sa), xs = 2.45, ws = 0.1;
     grid(G, 'Time _t_ (s)', 'Speed _v_ (m/s)');
     if (bb - a > 1e-6) pth(areaPath(G, V11, a, bb), 'area');
     curveIn(G, V11, 0, K.lerp(0, 3, sw), 'cv');
@@ -1121,7 +1124,7 @@
     });
     KEY.push({ cls: 'cv', text: '_v_ = 3_t_³ + 6_t_ + 2', a: A(0.4) }, { fill: true, cls: 'strip', text: 'one strip: speed × a short time', a: A(1.3) },
       { fill: true, cls: 'area', text: 'all the strips: area = distance', a: A(1.9) });
-    REC.said = 'The speed v = 3t³ + 6t + 2 from 0 to 3 s. One thin strip under it, at 1.2 s, is speed times a short time. The area under the curve from 2 s to 3 s is shaded: the distance gone.';
+    REC.said = 'The speed v = 3t³ + 6t + 2 from 0 to 3 s. One thin strip under it, at 2.5 s, is speed times a short time. The area under the curve from 2 s to 3 s is shaded: the distance gone.';
     return G;
   }
 

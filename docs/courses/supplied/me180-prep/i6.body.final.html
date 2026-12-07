@@ -183,6 +183,12 @@
     te2: num(TE2 / 1000, 2), de: num(DE, 1), df: num(DF / 1000, 1), dfN: grp(DF),
   };
   const COS8 = Math.sqrt(1 - 1 / 64), COS7 = Math.sqrt(1 - 1 / 49);
+  // The worked answers use the numbers on the page: the force from 1.72 m/s²; ma from 1.51 m/s²,
+  // so the tractive effort is 1737 + 1410 + 1200 N; the work and power from that and 399.3 m.
+  const FQ = VM * +N.acc, MA8 = Math.round(CM * +N.ca), TE8R = MA8 + Math.round(C8.wp) + CF;
+  const CVH = num(CV / 2, 2), W8R = Math.round(TE8R * +N.cs), P8R = Math.round(W8R / CT);
+  // The second car's speeds squared, from the speeds as written to two places.
+  const V2S = +num(V2, 2), U2S = +num(U2, 2), V2Q = num(V2S * V2S, 0), U2Q = num(U2S * U2S, 1), D2Q = num(+V2Q - +U2Q, 1);
   // Spot the slip: a winch hauls an 800 kg cart up a 1 in 12 ramp, from rest to 5.4 km/h in 3 s,
   // against 350 N. The rope's pull plays the tractive effort: ma + mg sin θ + friction.
   const WM = 800, WKV = 5.4, WT = 3, WN = 12, WF = 350;
@@ -234,7 +240,7 @@
       text: `Speeds often come in km/h, but the rules of motion need metres per second, m/s. So how many metres a second is 1 km/h? A kilometre is 1000 m and an hour is 3600 s. 1000 ÷ 3600 is just 1 ÷ 3.6. So divide km/h by 3.6 to get m/s. Take a heavy vehicle going from 100 km/h to 190 km/h. 100 ÷ 3.6 = ${N.u} m/s, and 190 ÷ 3.6 = ${N.v} m/s.` },
     { show: true, id: 'exa', pic: 'graphEx', name: 'Finding acceleration', vb: 222, dur: 3.2,
       text: `How fast is it speeding up? Read the steepness of its speed–time line: the rise in speed over the time. That is the *acceleration*, a = (v − u) ÷ t. Read it as final speed take away starting speed, over the time. Say a van goes from ${XKU} to ${XKV} km/h in ${XT} s. First, in m/s: ${XKU} ÷ 3.6 = ${EXN.u} and ${XKV} ÷ 3.6 = ${EXN.v}. Next, take away: ${EXN.v} − ${EXN.u} = ${EXN.du}. Last, divide: a = ${EXN.du} ÷ ${XT} = ${EXN.a} m/s².` },
-    { kind: 'typed', id: 'acc', pic: 'graph', name: 'The acceleration', vb: 222, rdur: 1.0, outs: ['rA', 'rS'],
+    { kind: 'typed', id: 'acc', pic: 'graph', name: 'The acceleration', vb: 222, rdur: 1.0, outs: ['rA'],
       ans: 'acc', alabel: 'Acceleration', unit: 'm/s²', answer: +N.acc, decimals: 2, want: N.acc + ' m/s²', mark: N.acc,
       slips: [].concat(
         sl([90 / VT], 'That uses the speeds in km/h. Divide each by 3.6 first, to get m/s.'),
@@ -255,7 +261,7 @@
         sl([7879, Math.round(FORCE * 10) / 10, 7880, 7860], 'That is the force in newtons. kN is one rung up the prefix ladder, so divide by 1000.')),
       task: `The 4570 kg vehicle speeds up at ${N.acc} m/s². What force does that take, in kN?`,
       hint: 'Multiply the mass by the acceleration to get newtons. Then kN is one rung up the prefix ladder, so divide by 1000. ' + MN,
-      why: `First, multiply: F = ma = 4570 × 1.724 = ${N.FN} N. Last, kN is one rung up, so divide by 1000: F = ${N.FN} ÷ 1000 = ${N.F} kN. 7.86 kN also counts. The inertia force is the same size, pointing backwards.` },
+      why: `First, multiply: F = ma = 4570 × ${N.acc} = ${grp(FQ)} N. Last, kN is one rung up, so divide by 1000: F = ${grp(FQ)} ÷ 1000 = ${num(FQ / 1000, 2)} kN. With the acceleration kept unrounded, you get ${N.F} kN. Both count. The inertia force is the same size, pointing backwards.` },
     { show: true, id: 'mom', pic: 'momentum', name: 'Momentum', vb: 222, dur: 3.0,
       text: `How hard is a moving thing to stop? Its *momentum* tells you: mass times velocity, p = mv. Velocity has a direction, so right counts as plus and left as minus. A ${QMA} kg trolley moving right at ${QUA} m/s carries ${QMA} × ${QUA} = ${EXN.pa} kg m/s. A ${QMB} kg trolley moving left at ${-QUB} m/s carries ${QMB} × ${num(QUB)} = ${EXN.pb} kg m/s. p = mv makes a triangle, just like VIR: p on top, m and v side by side.` },
     { show: true, id: 'exm', pic: 'momentum', name: 'Momentum is kept', vb: 222, dur: 4.2,
@@ -270,10 +276,10 @@
       hint: 'Add the two momenta, with their signs. Then cover v in the triangle: v = p ÷ m, with m the joined mass. ' + MN,
       why: `First, find each momentum: 120 × 7 = ${N.pa} and 175 × −4 = ${N.pb} kg m/s. Next, add them: ${N.pa} + (${N.pb}) = ${N.pt} kg m/s. Then add the masses: 120 + 175 = 295 kg. Last, cover v in the triangle: v = p ÷ m = 140 ÷ 295 = +${N.vj} m/s. It is positive, so the pair rolls slowly to the right.` },
     { show: true, id: 'up', pic: 'slopeEx', name: 'Weight down a slope', vb: 236, dur: 3.2,
-      text: `How much of a car's weight pulls it back down a hill? Only a part, mg sin θ. *1 in ${EN}* means the road rises 1 m for every ${EN} m along it. Use SOH from SOH CAH TOA: Sin is Opposite over Hypotenuse. The rise is opposite θ, the road is the hypotenuse, so sin θ = 1 ÷ ${EN}. For a ${EM} kg car, first the weight: mg = ${EM} × ${G} = ${EXN.ew} N. Next, its part down the slope: ${EXN.ew} ÷ ${EN} = ${EXN.ewp} N.` },
-    { show: true, id: 'ext', pic: 'slopeEx', name: 'Adding the forces', vb: 310, dur: 4.2,
+      text: `How much of a car's weight pulls it downhill? Only a part: the weight, mg, times sin θ, where θ is the slope's angle. *1 in ${EN}* means it rises 1 m in every ${EN} m of road. SOH says sin is opposite over hypotenuse. The rise is opposite θ and the road is the hypotenuse, so sin θ = 1 ÷ ${EN}. Take a ${EM} kg car. First, the weight: mg = ${EM} × ${G} = ${EXN.ew} N. Next, its part downhill: ${EXN.ew} ÷ ${EN} = ${EXN.ewp} N.` },
+    { show: true, id: 'ext', pic: 'slopeEx', name: 'Adding the forces', vb: 318, dur: 4.2,
       text: `What does the push at the wheels have to beat? That push is the *tractive effort*. The rule: tractive effort = ma + mg sin θ + friction. Take the ${EM} kg car: rest to ${EKV} km/h in ${ET} s, up 1 in ${EN}, against ${EF} N. First, ${EKV} ÷ 3.6 = ${EXN.ev} m/s, so a = ${EXN.ev} ÷ ${ET} = ${EXN.ea} m/s². Next, ma = ${EM} × ${EXN.ea} = ${EXN.ei} N, and mg sin θ = ${EXN.ewp} N. Last, add: ${EXN.ei} + ${EXN.ewp} + ${EF} = ${EXN.ete} N.` },
-    { kind: 'typed', id: 'te', pic: 'slope', name: 'Tractive effort', vb: 310, rdur: 0.9, outs: ['tractive'],
+    { kind: 'typed', id: 'te', pic: 'slope', name: 'Tractive effort', vb: 318, rdur: 0.9, outs: ['tractive'],
       ans: 'te', alabel: 'Tractive effort', unit: 'kN', answer: +N.te8, accept: [4.34], decimals: 2, want: N.te8 + ' kN', mark: N.te8,
       slips: [].concat(
         sl([(C8.inert + CF) / 1000], `That leaves out the weight down the slope, mg sin θ = ${N.wp8} N.`),
@@ -282,28 +288,28 @@
         sl([(C8.inert + C8.wp) / 1000], 'That leaves out friction, 1200 N.')),
       task: 'The 1150 kg car speeds up from rest to 125 km/h in 23 s. It climbs the 1 in 8 slope against 1200 N of friction. What tractive effort does it need, in kN?',
       hint: 'Find the acceleration first. Then add ma, mg sin θ and friction, all in newtons. SOH gives sin θ = 1 ÷ 8. ' + MN,
-      why: `First, find a: 125 ÷ 3.6 = ${N.cv} m/s, and ${N.cv} ÷ 23 = ${N.ca} m/s². Next, work out each force. ma = 1150 × ${N.cv} ÷ 23 = ${N.inert} N. SOH gives sin θ = 1 ÷ 8, so mg sin θ = 1150 × 9.81 ÷ 8 = ${N.W} ÷ 8 = ${N.wp8} N. Last, add them: ${N.inert} + ${N.wp8} + 1200 = ${N.te8N} N. kN is one rung up: ${N.te8N} ÷ 1000 = ${N.te8} kN. 4.34 kN also counts.` },
-    { show: true, id: 'tilt', pic: 'slope', live: true, name: 'Tilt the slope', vb: 310, dur: 3.2, outs: ['tractive', 'work', 'power'], say: true,
+      why: `First, find a: 125 ÷ 3.6 = ${N.cv} m/s, and ${N.cv} ÷ 23 = ${N.ca} m/s². Next, work out each force. ma = 1150 × ${N.ca} = ${MA8} N. SOH gives sin θ = 1 ÷ 8, so mg sin θ = 1150 × 9.81 ÷ 8 = ${N.W} ÷ 8 = ${N.wp8} N. Last, add them: ${MA8} + ${N.wp8} + 1200 = ${TE8R} N. kN is one rung up: ${TE8R} ÷ 1000 = ${N.te8} kN. 4.34 kN also counts.` },
+    { show: true, id: 'tilt', pic: 'slope', live: true, name: 'Tilt the slope', vb: 318, dur: 3.2, outs: ['tractive'], say: true,
       sched: [[0.6, '1 in 7'], [1.5, '1 in 6'], [2.4, '1 in 5']],
-      text: 'What changes when the hill gets steeper? Watch the bar as the road tilts from 1 in 8 to 1 in 5. ' + T8 + ' Tap each slope to compare.',
+      text: 'What changes when the hill gets steeper? Watch the bar as the road tilts from 1 in 8 to 1 in 5. ' + T8 + ' Then set each slope yourself to compare.',
       read: 'As the road tilts from 1 in 8 to 1 in 5, the bar grows. ' + T8 + ` On 1 in 5, the tractive effort is ${N.te5} kN.`,
       still: { gradient: '1 in 5' } },
     { show: true, id: 'wtri', pic: 'wtri', name: 'Work', vb: 250, dur: 3.4,
       text: `How much energy does a push hand over? That is the *work*: the force times the distance it moves, W = F × d. One newton pushing through one metre is one joule, J. W = F × d makes a triangle, just like VIR. W sits on top, with F and d side by side. Cover the one you want. Cover W: W = F × d. Cover F: F = W ÷ d. Cover d: d = W ÷ F.` },
     { show: true, id: 'exw', pic: 'powerEx', name: 'Work, worked', vb: 296, dur: 3.6,
-      text: `Take the ${EM} kg car again, pushed by its tractive effort of ${EXN.ete} N from rest to ${EXN.ev} m/s in ${ET} s. How much work does the push do? First, find the distance. It averages ${EXN.ev} ÷ 2 = ${EXN.eh} m/s, so in ${ET} s it covers ${EXN.eh} × ${ET} = ${EXN.es} m. Next, cover W in the triangle: W = F × d. Last, multiply: W = ${EXN.ete} × ${EXN.es} = ${EXN.ewk} J.` },
+      text: `Take the ${EM} kg car again, pushed by its tractive effort of ${EXN.ete} N from rest to ${EXN.ev} m/s in ${ET} s. How much work does the push do? First, find the distance. With a steady speed-up, the average speed sits halfway between the two speeds. Here that is ${EXN.ev} ÷ 2 = ${EXN.eh} m/s, so it covers ${EXN.eh} × ${ET} = ${EXN.es} m. Next, cover W in the triangle: W = F × d. Last, multiply: W = ${EXN.ete} × ${EXN.es} = ${EXN.ewk} J.` },
     { show: true, id: 'exp', pic: 'powerEx', name: 'Power', vb: 296, dur: 3.0,
       text: `How fast is that work done? That is the *power*: work divided by time. One joule each second is one watt. W = P × t makes a triangle too: W on top, P and t side by side. The car did ${EXN.ewk} J in ${ET} s. First, cover P: P = W ÷ t = ${EXN.ewk} ÷ ${ET} = ${EXN.ep} W. Last, kW is one rung up the prefix ladder: ${EXN.ep} ÷ 1000 = ${EXN.epk} kW. That is its average over the run.` },
-    { kind: 'typed', id: 'pw', pic: 'slope', name: 'Average power', vb: 310, rdur: 0.6, outs: ['tractive', 'work', 'power'],
+    { kind: 'typed', id: 'pw', pic: 'slope', name: 'Average power', vb: 318, rdur: 0.6, outs: ['tractive', 'work', 'power'],
       ans: 'pw', alabel: 'Average power', unit: 'kW', answer: +N.p8, accept: [75.7], decimals: 1, want: N.p8 + ' kW', mark: N.p8,
       slips: [].concat(
         sl([C8.te * CV / 1000, 151], `That is the tractive effort times the top speed, ${N.cv} m/s. The car averages half that, so cover P in the triangle: P = W ÷ t.`),
         sl([C8.power / 1e6, 0.0755], 'That is the power in MW. kW is one rung down the prefix ladder, so times it by 1000.')),
       task: 'On the 1 in 8 slope, the tractive effort does its work in 23 s. What is the average power, in kW?',
-      hint: 'Cover P in the W, P, t triangle: P = W ÷ t, with the work in joules and the time in seconds. That gives watts. kW is one rung up the prefix ladder, so divide by 1000. ' + WE,
-      why: `First, find the work: W = F × d = ${N.te8N} N × ${N.cs} m. Kept unrounded, that is ${N.wJ} J. Next, cover P in the triangle: P = W ÷ t = ${N.wJ} ÷ 23 = ${N.pW} W. Last, kW is one rung up: ${N.pW} ÷ 1000 = ${N.p8} kW. 75.7 kW also counts. It is an average, as the car is faster late in the run.` },
+      hint: `First find the work. The distance is the average speed, ${N.cv} ÷ 2, times 23 s. Then W = F × d. Next, cover P in the W, P, t triangle: P = W ÷ t, which gives watts. kW is one rung up the prefix ladder, so divide by 1000. ` + WE,
+      why: `First, the distance: ${N.cv} ÷ 2 = ${CVH} m/s, and ${CVH} × 23 = ${N.cs} m. Next, the work: W = F × d = ${TE8R} × ${N.cs} = ${grp(W8R)} J. Then cover P in the triangle: P = W ÷ t = ${grp(W8R)} ÷ 23 = ${grp(P8R)} W. Last, kW is one rung up: ${grp(P8R)} ÷ 1000 = ${N.p8} kW. 75.7 kW also counts. It is an average, as the car is faster late in the run.` },
     { show: true, id: 'ke', pic: 'energy', name: 'Kinetic energy', vb: 300, dur: 3.4,
-      text: `Sometimes you know the distance but not the time. Then count energy instead. Some of the push's work makes the car faster: the *kinetic energy* gained, ½m(v² − u²). Read it as half the mass, times the final speed squared take away the starting speed squared. Take the ${EM} kg car from ${EXN.ru} to ${EXN.rv} m/s. First, square each speed: ${EXN.rv}² − ${EXN.ru}² = ${num(RV * RV)} − ${num(RU * RU)} = ${num(RV * RV - RU * RU)}. Last, multiply: ½ × ${EM} × ${num(RV * RV - RU * RU)} = ${EXN.ke} kJ.` },
+      text: `Know the distance but not the time? Count energy. Part of the work makes the car faster: the *kinetic energy* gained, ½m(v² − u²). Read it as half the mass, times v squared take away u squared. Now the ${EM} kg car goes from ${RKU} to ${RKV} km/h over the same ${RS} m. First, in m/s: ${RKU} ÷ 3.6 = ${EXN.ru} and ${RKV} ÷ 3.6 = ${EXN.rv}. Next, square each speed: ${EXN.rv}² − ${EXN.ru}² = ${num(RV * RV)} − ${num(RU * RU)} = ${num(RV * RV - RU * RU)}. Last, multiply: ½ × ${EM} × ${num(RV * RV - RU * RU)} = ${EXN.ke} kJ.` },
     { show: true, id: 'pe', pic: 'energy', name: 'Potential energy', vb: 300, dur: 3.2,
       text: `Some of the work lifts the car. That is the *potential energy* gained, mgh, with h the height it rises. On 1 in ${EN}, the road rises 1 m in every ${EN} m. The car drives ${RS} m. First, the height: h = ${RS} ÷ ${EN} = ${EXN.h} m. Last, multiply: mgh = ${EM} × ${G} × ${EXN.h} = ${grp(RPE)} J, or ${EXN.pe} kJ.` },
     { show: true, id: 'fw', pic: 'energy', name: 'Friction\'s share', vb: 300, dur: 3.4,
@@ -320,7 +326,7 @@
         sl([(M2 * A2 + M2 * G * COS7 + F2) / 1000, 19.5], 'That uses cos θ for the weight part. On 1 in 7, SOH gives sin θ = 1 ÷ 7. ' + TRIG)),
       task: 'A 1750 kg car speeds up from 40 km/h to 120 km/h over 500 m. It climbs a 1 in 7 slope against 0.8 kN of friction. What tractive effort does it need, in kN?',
       hint: 'The distance is given, so count energy. Add the kinetic energy gained, mgh and friction × distance for the work, W. Then cover F in the triangle: F = W ÷ d, with d = 500 m. ' + WE,
-      why: `First, turn the speeds into m/s: 40 ÷ 3.6 = 11.11 and 120 ÷ 3.6 = 33.33. Next, the kinetic energy gained: ½ × 1750 × (33.33² − 11.11²) = 864 kJ. Then the height: 500 ÷ 7 = 71.4 m, so mgh = 1750 × 9.81 × 71.4 = 1226 kJ. Friction takes 800 × 500 = 400 kJ. Add them: W = 864 + 1226 + 400 = 2490 kJ. Last, cover F in the triangle: F = W ÷ d = 2490 ÷ 500 = ${N.te2} kN.` },
+      why: `First, turn the speeds into m/s: 40 ÷ 3.6 = 11.11 and 120 ÷ 3.6 = 33.33. Next, square each speed: ${num(V2S)}² − ${num(U2S)}² = ${V2Q} − ${U2Q} = ${D2Q}. So the kinetic energy gained is ½ × 1750 × ${D2Q} = ${num(0.5 * M2 * +D2Q / 1000, 0)} kJ. Then the height: 500 ÷ 7 = 71.4 m, so mgh = 1750 × 9.81 × 71.4 = 1226 kJ. 0.8 kN is 800 N, so friction takes 800 × 500 = 400 kJ. Add them: W = 864 + 1226 + 400 = 2490 kJ. Last, cover F in the triangle: F = W ÷ d = 2490 ÷ 500 = ${N.te2} kN.` },
     { show: true, id: 'exd', pic: 'forgeEx', name: 'Energy into a dent', vb: 222, dur: 3.0,
       text: `How hard does a falling die hit? All its potential energy goes into the dent. That energy does the work, W = F × d, so cover F: F = W ÷ d. A ${HM} kg die falls ${HH} m and dents a block ${HMM} mm. First, the energy: W = mgh = ${HM} × ${G} × ${HH} = ${EXN.he} J. Next, m is one rung up from mm: ${HMM} ÷ 1000 = ${EXN.hd} m. Last, divide: F = ${EXN.he} ÷ ${EXN.hd} = ${EXN.hf} N, or ${EXN.hfk} kN.` },
     { kind: 'typed', id: 'df', pic: 'forge', name: 'The drop forge', vb: 222, rdur: 2.0,
@@ -334,7 +340,7 @@
       why: `First, find the energy: W = mgh = 35 × 9.81 × 2 = ${N.de} J. Next, m is one rung up from mm: 10 ÷ 1000 = 0.01 m. Then cover F in the triangle: F = W ÷ d = ${N.de} ÷ 0.01 = ${N.dfN} N. Last, kN is one rung up: ${N.dfN} ÷ 1000 = ${N.df} kN. Counting the last 10 mm of fall as well gives 69.0 kN, which also counts.` },
     { show: true, id: 'exs', pic: 'graphEx', name: 'Distance from speeds', vb: 222, dur: 3.8,
       text: `How far does it go while it speeds up? Use the area under the speed–time line. With a steady acceleration, the average speed sits halfway between the two speeds. So distance = (u + v) ÷ 2 × t. Take the van again: ${EXN.u} m/s to ${EXN.v} m/s in ${XT} s. First, add the speeds and halve: (${EXN.u} + ${EXN.v}) ÷ 2 = ${EXN.av} m/s. Last, multiply by the time: ${EXN.av} × ${XT} = ${EXN.s} m.` },
-    { kind: 'typed', id: 'dist', pic: 'graph', name: 'How far it goes', vb: 222, rdur: 1.6, outs: ['rA', 'rS'],
+    { kind: 'typed', id: 'dist', pic: 'graph', name: 'How far it goes', vb: 222, rdur: 1.6, outs: ['rS'],
       ans: 'dist', alabel: 'Distance', unit: 'm', answer: +N.D, decimals: 0, want: N.D + ' m', mark: N.D,
       slips: [].concat(
         sl([145 * VT], 'That uses the speeds in km/h, 145 × 14.5. Turn them into m/s first.'),
@@ -547,36 +553,32 @@
   // ---------- screens 1, 2 and 14: the speed-time graph ----------
   const GX0 = 52, GX1 = 322, GT = 48, GB = 192;
   const gX = (t) => GX0 + t / 15 * (GX1 - GX0), gY = (v) => GB - v / 60 * (GB - GT);
+  // Screen 'acc' shows the slope triangle only; screen 'dist' shows the shaded area only.
   function drawGraph(d, st, c) {
-    const live = !!d.show, run = c.run && !live;
-    pth('M52 18V7H63', 'tri'); tx(68, 17, 'steepness: acceleration', 'mu', 'start');
-    box(222, 7, 11, 11, 'area keysw', 1); tx(238, 17, 'area: distance', 'mu', 'start');
+    const run = c.run, dist = d.id === 'dist';
+    if (dist) { box(52, 7, 11, 11, 'area keysw', 1); tx(68, 17, 'area: distance', 'mu', 'start'); }
+    else { pth('M52 18V7H63', 'tri'); tx(68, 17, 'steepness: acceleration', 'mu', 'start'); }
     tx(GX0 + 6, 38, 'speed (m/s)', 'mu', 'start');
     [20, 40].forEach((v) => ln(GX0, gY(v), GX1, gY(v), 'grid'));
     [0, 20, 40, 60].forEach((v) => tx(GX0 - 7, gY(v) + 4.5, v, 'mu', 'end'));
     ln(GX0, GT - 4, GX0, GB, 'axis'); ln(GX0, GB, GX1, GB, 'axis');
     [0, 5, 10, VT].forEach((t) => ln(gX(t), GB, gX(t), GB + 4, 'tick'));
     [[0, '0'], [5, '5'], [10, '10'], [VT, '14.5 s']].forEach((q) => tx(gX(q[0]), GB + 17, q[1], 'mu'));
-    const g = live ? trav(0.5, 2.0) : 1;
-    const ga = live ? g : run && d.id === 'dist' ? trav(0.2, 1.4) : 1;
-    const ta = VT * ga, te = VT * g;
+    const ga = !dist ? 0 : run ? trav(0.2, 1.4) : 1, ta = VT * ga;
     if (ga > 0.001) poly([[gX(0), gY(0)], [gX(0), gY(VU)], [gX(ta), gY(VU + ACC * ta)], [gX(ta), gY(0)]], 'area');
-    const aT = live ? arr(2.2) : run && d.id === 'acc' ? arr(0.2, 0.6) : 1;
-    part(aT, 0, () => { pth(`M${r1(gX(0))} ${r1(gY(VU))}H${r1(gX(VT))}V${r1(gY(VV))}`, 'tri'); tx(gX(VT) - 7, 112, '25 m/s', 'tb', 'end'); });
-    if (g > 0.001) ln(gX(0), gY(VU), gX(te), gY(VU + ACC * te), 'vline');
+    if (!dist) part(run ? arr(0.2, 0.6) : 1, 0, () => { pth(`M${r1(gX(0))} ${r1(gY(VU))}H${r1(gX(VT))}V${r1(gY(VV))}`, 'tri'); tx(gX(VT) - 7, 112, '25 m/s', 'tb', 'end'); });
+    ln(gX(0), gY(VU), gX(VT), gY(VV), 'vline');
     circ(gX(0), gY(VU), 4, 'vdot');
-    part(live ? arr(0.5) : 1, 0, () => tx(GX0 + 6, 140, N.u + ' m/s', 't', 'start'));
-    part(live ? arr(2.0) : 1, 0, () => { circ(gX(VT), gY(VV), 4, 'vdot'); tx(gX(VT) - 7, gY(VV) - 12, N.v + ' m/s', 't', 'end'); });
+    tx(GX0 + 6, 140, N.u + ' m/s', 't', 'start');
+    circ(gX(VT), gY(VV), 4, 'vdot'); tx(gX(VT) - 7, gY(VV) - 12, N.v + ' m/s', 't', 'end');
     tx(gX(VT) - 7, GB - 10, '4570 kg vehicle', 't', 'end');
-    REC.rows = live ? [
-      { s: 'Steepness: the rise in speed ÷ the time = acceleration', a: arr(2.3) },
-      { s: 'Area under the line: speed × time = distance', a: arr(2.7) },
-    ] : [
+    REC.rows = [
       { s: `100 km/h ÷ 3.6 = ${N.u} m/s`, a: 1 },
       { s: `190 km/h ÷ 3.6 = ${N.v} m/s`, a: 1 },
     ];
-    REC.outs = { rA: known('acc', d, c) ? ACC : '?', rS: known('dist', d, c) ? DIST : '?' };
-    REC.said = `A speed-time graph for a 4570 kg vehicle. Its speed climbs in a straight line from ${N.u} m/s at 0 s to ${N.v} m/s at 14.5 s. A slope triangle rises 25 m/s over the 14.5 s, and the area under the line is shaded.`;
+    REC.outs = dist ? { rS: known('dist', d, c) ? DIST : '?' } : { rA: known('acc', d, c) ? ACC : '?' };
+    REC.said = `A speed-time graph for a 4570 kg vehicle. Its speed climbs in a straight line from ${N.u} m/s at 0 s to ${N.v} m/s at 14.5 s. ` +
+      (dist ? 'The area under the line is shaded: that area is the distance.' : 'A slope triangle rises 25 m/s over the 14.5 s.');
   }
 
   // ---------- screens 3 and 4: the driving force and the inertia force ----------
@@ -708,7 +710,7 @@
     ln(g.o[0], g.o[1], e[0], e[1], 'road');
   }
   function theta(g) {
-    ln(g.o[0], g.o[1], g.o[0] + 130, g.o[1], 'ref');
+    ln(g.o[0], g.o[1], g.o[0] + 90, g.o[1], 'ref');
     arcAt(g.o, -g.deg, 0, 44);
     const h = g.deg / 2 * D2R;
     tx(g.o[0] + 60 * Math.cos(h), g.o[1] - 60 * Math.sin(h) + 4.5, 'θ', 'tl');
@@ -718,6 +720,14 @@
     poly([g.at(dist - 26, 6), g.at(dist + 26, 6), g.at(dist + 26, 25), g.at(dist - 26, 25)], ghost ? 'ghost' : 'body');
   }
   const teK = (n) => climb(n).te / 1000;
+  // The weight's part down the slope: an arrow along the road behind the car, outside it, its
+  // length growing with sin θ, and a label running along the road above it.
+  function downSlope(g, sinR, lab, k, ka) {
+    const s0 = SDC - 32, L = 400 * sinR * k;
+    if (L > 2) { const a0 = g.at(s0, 15), a1 = g.at(s0 - L, 15); arrow(a0[0], a0[1], a1[0], a1[1], 'c2'); }
+    part(ka, 0, () => { const p = g.at(s0 - 4, 26); tx(p[0], p[1], lab, 'tb', 'end').setAttribute('transform', 'rotate(' + r1(-g.deg) + ' ' + r1(p[0]) + ' ' + r1(p[1]) + ')'); });
+    return L;
+  }
   function drawSlope(d, st, c) {
     const live = !!d.live, up = d.id === 'up', isTe = d.id === 'te';
     const nT = live ? nOf(gradCtl.get()) : 8, sNow = live ? SV : 1 / 8;
@@ -728,7 +738,7 @@
     const gT = up ? trav(3.5, 4.1) : 1, aTl = up ? arr(3.7, 0.4) : 1;
     if (live) d.sched.forEach((e) => reg(e[0], e[0] + TWEEN));
     tx(14, 16, '1150 kg car: rest to 125 km/h in 23 s', 't', 'start');
-    const line2 = isTe && c.sv ? `a = ${N.cv} ÷ 23 = ${N.ca} m/s²` : up || isTe ? '' : `it covers ${N.cs} m in that time`;
+    const line2 = isTe && c.sv ? `a = ${N.cv} ÷ 23 = ${N.ca} m/s²` : d.id === 'pw' ? `it covers ${N.cs} m in that time` : '';
     if (line2) part(isTe && c.run ? arr(0.2) : 1, 0, () => tx(14, 34, line2, 'mu', 'start'));
     road(g); theta(g); car(g, SDC); steep(g, 250, -20);
     const C = g.at(SDC, 15);
@@ -737,41 +747,37 @@
       tx(C[0] - 7, C[1] + SLW - 12, 'weight', 't', 'end'); tx(C[0] - 7, C[1] + SLW + 4, N.W + ' N', 't', 'end');
     });
     REC.along = 0;
-    if (gP > 0.02) {
-      const La = SLW * g.sd * gP, Lp = SLW * g.cs * gP;
-      arrow(C[0], C[1], C[0] - g.u[0] * La, C[1] - g.u[1] * La, 'c2');
-      arrow(C[0], C[1], C[0] - g.nr[0] * Lp, C[1] - g.nr[1] * Lp, 'dm');
-      REC.along = La;
-    }
+    if (gP > 0.02) { const Lp = SLW * g.cs * gP; arrow(C[0], C[1], C[0] - g.nr[0] * Lp, C[1] - g.nr[1] * Lp, 'dm'); }
+    REC.along = downSlope(g, sNow, isTe && !c.sv ? 'mg sin θ' : 'mg sin θ = ' + grp(now.wp) + ' N', gP, 1);
     const pq = [C[0] - g.nr[0] * SLW * g.cs, C[1] - g.nr[1] * SLW * g.cs];
     part(up ? arr(1.7) : 1, 0, () => { tx(pq[0] + 6, pq[1] - 2, 'square to', 'mu', 'start'); tx(pq[0] + 6, pq[1] + 14, 'the slope', 'mu', 'start'); });
     if (gT > 0.02) { const a0 = g.at(SDC + 28, 15), a1 = g.at(SDC + 28 + 64 * gT, 15); arrow(a0[0], a0[1], a1[0], a1[1], 'nv'); }
     part(aTl, 0, () => { const q = g.at(SDC + 66, 36); tx(q[0], q[1], 'tractive effort', 'nv'); });
     // the bar: the three forces the tractive effort must match
-    part(up ? arr(1.6) : 1, 0, () => tx(BX, 237, 'the forces the car must beat', 'ttl', 'start'));
+    part(up ? arr(1.6) : 1, 0, () => tx(BX, 245, 'the forces the car must beat', 'ttl', 'start'));
     let x = BX;
     REC.bar = [];
     const BL = ['ma', 'mg sin θ', 'friction'];
     [['b1', now.inert], ['b2', now.wp], ['b3', now.fr]].forEach((s, k) => {
       const w = s[1] * SC * gB[k], x0 = x;
-      if (w > 0.3) box(x, 255, w, 18, s[0]);
-      part(gB[k], 0, () => tx(x0 + s[1] * SC / 2, 251, BL[k], 'mu'));
+      if (w > 0.3) box(x, 263, w, 18, s[0]);
+      part(gB[k], 0, () => tx(x0 + s[1] * SC / 2, 259, BL[k], 'mu'));
       REC.bar.push(w); x += w;
     });
     REC.barEnd = x;
-    if (gT > 0.02) arrow(BX, 287, BX + now.te * SC * gT, 287, 'nv');
+    if (gT > 0.02) arrow(BX, 295, BX + now.te * SC * gT, 295, 'nv');
     REC.tePx = now.te * SC * gT;
-    part(aTl, 0, () => tx(BX + now.te * SC / 2, 305, 'tractive effort matches the whole bar', 'nv'));
+    part(aTl, 0, () => tx(BX + now.te * SC / 2, 313, 'tractive effort matches the whole bar', 'nv'));
     const rv = !isTe || c.sv, ri = !up && rv, ra = (t0) => (up ? arr(t0) : 1);
     REC.rows = [
       { s: `1 in ${nT}: up 1 m for every ${nT} m of road, so sin θ = 1/${nT}`, a: ra(0.6) },
-      { s: ri ? `Inertia force, ma = 1150 × ${N.cv} ÷ 23 = ${N.inert} N` : up ? 'Inertia force, ma = ?' : 'Inertia force, ma', a: ra(1.9), sw: 'c1' },
+      { s: ri ? `Inertia force, ma = 1150 × ${N.ca} = ${MA8} N` : up ? 'Inertia force, ma = ?' : 'Inertia force, ma', a: ra(1.9), sw: 'c1' },
       { s: rv ? `Weight down the slope, mg sin θ = ${N.W} ÷ ${nT} = ${grp(cc.wp)} N` : 'Weight down the slope, mg sin θ', a: ra(2.5), sw: 'c2' },
       { s: 'Friction: 1200 N', a: ra(3.1), sw: 'c3' },
     ];
     if (up) REC.outs = { tractive: solved(S[IX('te')]) ? teK(8) : '?' };
     else if (isTe) REC.outs = { tractive: c.sv ? teK(8) : '?' };
-    else if (live) REC.outs = { tractive: cc.te / 1000, work: cc.work / 1e6, power: solved(S[IX('pw')]) ? cc.power / 1000 : '?' };
+    else if (live) REC.outs = { tractive: cc.te / 1000 };
     else REC.outs = { tractive: teK(8), work: C8.work / 1e6, power: c.sv ? C8.power / 1000 : '?' };
     if (live) REC.say = `On 1 in ${nT}, sin θ = 1/${nT}, so the weight down the slope is ${grp(cc.wp)} N. ` +
       (cc.wp > cc.inert ? 'That is now the biggest part of the bar.' : 'The inertia force and friction have not changed.');
@@ -1005,11 +1011,8 @@
       tx(C[0] - 7, C[1] + SLW - 12, 'weight', 't', 'end'); tx(C[0] - 7, C[1] + SLW + 4, EXN.ew + ' N', 't', 'end');
     });
     const gP = trav(0.9, 1.5);
-    REC.along = 0;
-    if (gP > 0.02) {
-      const La = SLW * g.sd * gP; arrow(C[0], C[1], C[0] - g.u[0] * La, C[1] - g.u[1] * La, 'c2'); REC.along = La;
-      if (up) { const Lp = SLW * g.cs * gP; arrow(C[0], C[1], C[0] - g.nr[0] * Lp, C[1] - g.nr[1] * Lp, 'dm'); }
-    }
+    if (up && gP > 0.02) { const Lp = SLW * g.cs * gP; arrow(C[0], C[1], C[0] - g.nr[0] * Lp, C[1] - g.nr[1] * Lp, 'dm'); }
+    REC.along = downSlope(g, 1 / EN, 'mg sin θ = ' + EXN.ewp + ' N', gP, arr(2.0));
     if (up) {
       const pq = [C[0] - g.nr[0] * SLW * g.cs, C[1] - g.nr[1] * SLW * g.cs];
       part(arr(1.5), 0, () => { tx(pq[0] + 6, pq[1] - 14, 'square to', 'mu', 'start'); tx(pq[0] + 6, pq[1] + 2, 'the slope', 'mu', 'start'); });
@@ -1025,25 +1028,25 @@
         { n: 1, s: 'Find the weight', ex: `mg = ${EM} × ${G} = ${EXN.ew} N`, a: arr(1.4) },
         { n: 2, s: 'Take its part down the slope', ex: `mg sin θ = ${EXN.ew} ÷ ${EN} = ${EXN.ewp} N`, a: arr(2.0), sw: 'c2' },
       ];
-      REC.said = `A ${EM} kg car on a 1 in ${EN} slope, drawn steeper than real. Its weight, ${EXN.ew} N, points straight down and splits into a part down the slope, ${EXN.ewp} N, and a part square to it. Top right, the SOH triangle with S covered: sin θ = O ÷ H = 1 ÷ ${EN}.`;
+      REC.said = `A ${EM} kg car on a 1 in ${EN} slope, drawn steeper than real. Its weight, ${EXN.ew} N, points straight down. A part square to the slope points into the road, and an arrow behind the car, along the road, shows the part down the slope, mg sin θ = ${EXN.ewp} N. Top right, the SOH triangle with S covered: sin θ = O ÷ H = 1 ÷ ${EN}.`;
       return;
     }
     const gT = trav(3.0, 3.6);
     if (gT > 0.02) { const a0 = g.at(SDC + 28, 15), a1 = g.at(SDC + 28 + 64 * gT, 15); arrow(a0[0], a0[1], a1[0], a1[1], 'nv'); }
     part(arr(3.2, 0.4), 0, () => { const q = g.at(SDC + 66, 36); tx(q[0], q[1], 'tractive effort', 'nv'); });
-    part(arr(1.0), 0, () => tx(BX, 237, 'the forces the car must beat', 'ttl', 'start'));
+    part(arr(1.0), 0, () => tx(BX, 245, 'the forces the car must beat', 'ttl', 'start'));
     const gB = [trav(1.5, 2.0), trav(2.0, 2.5), trav(2.5, 3.0)];
     let x = BX;
     [['b1', EI], ['b2', EWP], ['b3', EF]].forEach((s, k) => {
       const w = s[1] * SCX * gB[k], x0 = x;
-      if (w > 0.3) box(x, 255, w, 18, s[0]);
-      part(gB[k], 0, () => tx(x0 + s[1] * SCX / 2, 251, BLX[k], 'mu'));
+      if (w > 0.3) box(x, 263, w, 18, s[0]);
+      part(gB[k], 0, () => tx(x0 + s[1] * SCX / 2, 259, BLX[k], 'mu'));
       x += w;
     });
     REC.barEnd = x;
-    if (gT > 0.02) arrow(BX, 287, BX + ETE * SCX * gT, 287, 'nv');
+    if (gT > 0.02) arrow(BX, 295, BX + ETE * SCX * gT, 295, 'nv');
     REC.tePx = ETE * SCX * gT;
-    part(arr(3.6, 0.4), 0, () => tx(BX + ETE * SCX / 2, 305, 'tractive effort ' + EXN.ete + ' N', 'nv'));
+    part(arr(3.6, 0.4), 0, () => tx(BX + ETE * SCX / 2, 313, 'tractive effort ' + EXN.ete + ' N', 'nv'));
     REC.rows = [
       { s: 'tractive effort = ma + mg sin θ + friction', a: arr(0.5), rule: true },
       { n: 1, s: `Find a: ${EKV} ÷ 3.6 = ${EXN.ev} m/s, and a = ${EXN.ev} ÷ ${ET} = ${EXN.ea} m/s²`, ex: `tractive effort = ${EM} × ${EXN.ea} + ${EM} × ${G} ÷ ${EN} + ${EF}`, a: arr(1.0) },
@@ -1082,7 +1085,7 @@
       { n: 2, s: 'kW is one rung up the prefix ladder: divide by 1000', ex: `power = ${EXN.ep} ÷ 1000 = ${EXN.epk} kW`, a: arr(2.0) },
     ] : [
       { s: 'work = force × distance', a: arr(0.5), rule: true },
-      { n: 1, s: `Find the distance: from rest to ${EXN.ev} m/s averages ${EXN.ev} ÷ 2 = ${EXN.eh} m/s`, ex: `distance = ${EXN.eh} × ${ET} = ${EXN.es} m`, a: arr(2.3) },
+      { n: 1, s: `Find the distance: the average speed is halfway, ${EXN.ev} ÷ 2 = ${EXN.eh} m/s`, ex: `distance = ${EXN.eh} × ${ET} = ${EXN.es} m`, a: arr(2.3) },
       { n: 2, s: 'Cover W in the triangle: W = F × d', ex: `work = ${EXN.ete} × ${EXN.es} = ${EXN.ewk} J`, a: arr(2.7) },
     ];
     REC.said = `The ${EM} kg car drives ${EXN.es} m up the slope in ${ET} s, pushed by a tractive effort of ${EXN.ete} N. The work is ${EXN.ewk} J` + (pw ? `, and over ${ET} s the average power is ${EXN.epk} kW. Bottom right, the triangle W over P and t, with P covered: P = W ÷ t.` : '. Bottom right, the triangle W over F and d, with W covered: W = F × d.');
@@ -1097,11 +1100,11 @@
     if (hit) pth('M136 160H146V172H194V160H204V186H136Z', 'steel');
     else { box(136, 160, 68, 26, 'steel'); box(146, 160, 48, 12, 'ref'); }
     box(146, yb - 26, 48, 26, 'die', 3);
-    tx(164, yb - 9, HM + ' kg', 'tb');
+    tx(170, yb - 9, HM + ' kg', 'tb');
     ln(124, 72, 124, 160, 'dim'); ln(119, 72, 129, 72, 'dim'); ln(119, 160, 129, 160, 'dim');
     tx(117, 120, HH + ' m', 'tl', 'end');
     tx(130, 180, HMM + ' mm dent', 'mu', 'end');
-    part(arr(1.6), 0, () => { arrow(186, yb - 50, 186, yb, 'nv'); tx(194, yb - 42, 'stamping force', 'nv', 'start'); });
+    part(arr(1.6), 0, () => { arrow(170, yb - 72, 170, yb - 28, 'nv'); tx(178, yb - 60, 'stamping force', 'nv', 'start'); });
     part(arr(0.6), 0, () => { triangle(292, 142, 76, 52, WFD, 'F', false); tx(292, 214, 'F = W ÷ d', 'tb'); });
     REC.yb = yb;
     REC.rows = [
@@ -1123,7 +1126,7 @@
     car(g, 268, true);
     const q1 = g.at(268, 36); tx(q1[0], q1[1], '120 km/h', 'mu');
     car(g, 60);
-    const q0 = g.at(40, 34); tx(q0[0], q0[1], '40 km/h', 'mu');
+    const q0 = g.at(34, 25); tx(Math.max(14, q0[0] - 30), q0[1] - 14, '40 km/h', 'mu', 'start');
     const d0 = g.at(60, -14), d1 = g.at(268, -14);
     ln(d0[0], d0[1], d1[0], d1[1], 'dim');
     [d0, d1].forEach((p) => ln(p[0] - g.nr[0] * 5, p[1] - g.nr[1] * 5, p[0] + g.nr[0] * 5, p[1] + g.nr[1] * 5, 'dim'));
@@ -1150,11 +1153,11 @@
     if (hit) pth('M136 160H146V168H194V160H204V186H136Z', 'steel');
     else { box(136, 160, 68, 26, 'steel'); box(146, 160, 48, 8, 'ref'); }
     box(146, yb - 26, 48, 26, 'die', 3);
-    tx(164, yb - 9, '35 kg', 'tb');
+    tx(170, yb - 9, '35 kg', 'tb');
     ln(124, 72, 124, 160, 'dim'); ln(119, 72, 129, 72, 'dim'); ln(119, 160, 129, 160, 'dim');
     tx(117, 120, '2 m', 'tl', 'end');
     tx(130, 180, '10 mm dent', 'mu', 'end');
-    part(run ? arr(1.0) : sv ? 1 : 0, 0, () => { arrow(186, yb - 50, 186, yb, 'nv'); tx(194, yb - 42, 'stamping force', 'nv', 'start'); });
+    part(run ? arr(1.0) : sv ? 1 : 0, 0, () => { arrow(170, yb - 72, 170, yb - 28, 'nv'); tx(178, yb - 60, 'stamping force', 'nv', 'start'); });
     REC.yb = yb;
     REC.said = 'A 35 kg die ' + (hit ? 'has fallen 2 m and dented a steel block on an anvil by 10 mm. A navy arrow shows the stamping force, ' + N.df + ' kN on average.' : 'hangs 2 m above a steel block on an anvil. A dashed outline marks the 10 mm dent it will make. The average stamping force is the question.');
   }

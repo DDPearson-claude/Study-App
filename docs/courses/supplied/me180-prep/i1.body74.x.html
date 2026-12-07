@@ -1,0 +1,1450 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .v { font-style: italic; }
+  sup { font-size: .72em; line-height: 0; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Labels carry a halo of the page colour, so a line passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene text.k-nohalo { stroke: none; }
+  .scene .v { font-style: italic; }
+  .scene .hl { fill: var(--k-accent2); font-weight: 700; font-style: italic; }
+  /* Graphs: grid, axes, scale numbers and axis names. */
+  .scene .gl { stroke: var(--k-line); stroke-width: 1; }
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .at { font: 600 13px var(--k-font); fill: var(--k-muted); }
+  /* The main line or curve (navy), a second line (teal), the sticks from each reading to the line. */
+  .scene .ln, .scene .cv { stroke: var(--k-accent2); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  .scene .cv2 { stroke: var(--k-accent); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  .scene .stk { stroke-width: 2.5; fill: none; }
+  .scene .stk.up { stroke: var(--k-cat1); }
+  .scene .stk.dn { stroke: var(--k-cat2); }
+  /* Points: readings (navy), points read off a graph (ink), a rejected root (muted), a ring for "on the line". */
+  .scene .rd { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .rd2 { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .mute { fill: var(--k-muted); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .onr { fill: none; stroke: var(--k-accent2); stroke-width: 2; }
+  .scene .pt { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .ptc { fill: var(--k-accent2); stroke: none; }
+  /* The step triangle: its area, then the run and the rise as arrows. */
+  .scene .tri { fill: var(--k-accent2); fill-opacity: .08; stroke: none; }
+  .scene .sh { stroke: var(--k-accent2); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  .scene .hd { fill: var(--k-accent2); stroke: none; }
+  .scene .band { fill: var(--k-sunk); stroke: none; }
+  .scene .ldr { stroke: var(--k-muted); stroke-width: 1.2; }
+  .scene .hop { stroke: var(--k-accent2); stroke-width: 2; fill: none; }
+  /* The prefix ladder and the resistor. */
+  .scene .rail { stroke: var(--k-strong); stroke-width: 2; }
+  .scene .rung { fill: var(--k-panel); stroke: var(--k-line); stroke-width: 1.5; }
+  .scene .rung-on { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; }
+  .scene .wire { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .brk { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  /* Tiles: one copy of b each; the second power's tiles in the second area colour; a cancelled tile is dashed and struck through. */
+  .scene .tile { fill: var(--k-fill1); stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .tile.two { fill: var(--k-fill3); }
+  .scene .tile.gone { fill: var(--k-bg); stroke: var(--k-muted); stroke-dasharray: 4 3; }
+  .scene .xo { stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
+  .scene .part { stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .part.fa { fill: var(--k-fill1); }
+  .scene .part.fb { fill: var(--k-fill3); }
+  .scene .fbar { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  /* The base, the index and the result: one bar colour each, with a key. */
+  .scene .role { stroke: none; }
+  .scene .role.r0 { fill: var(--k-cat1); }
+  .scene .role.r1 { fill: var(--k-cat2); }
+  .scene .role.r2 { fill: var(--k-cat3); }
+  .scene .t { font: 400 14px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .tl2 { font: 700 14px var(--k-font); fill: var(--k-accent); }
+  .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
+  .scene .big { font: 700 18px var(--k-font); fill: var(--k-ink); }
+  .scene .big.nv { font-size: 18px; fill: var(--k-accent2); }
+  .scene .eq { font: 700 24px var(--k-font); fill: var(--k-ink); }
+  .scene .tn { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .tn.gone { fill: var(--k-muted); }
+  /* The count over the strip's graph: points on the line, above it and below it. */
+  .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-weight: 700; min-height: 1.6em; }
+  .tally span { white-space: nowrap; }
+  .tally .sw { display: inline-block; width: 4px; height: 1.05em; border-radius: 2px; margin-right: 7px; vertical-align: -0.15em; }
+  .tally .on .sw { width: .8em; height: .8em; border-radius: 50%; border: 2px solid var(--k-accent2); box-sizing: border-box; vertical-align: -0.05em; }
+  .tally .up .sw { background: var(--k-cat1); }
+  .tally .dn .sw { background: var(--k-cat2); }
+  /* The working under a graph, row by row. */
+  .ro { border-left: 3px solid var(--k-accent2); padding: 4px 0 4px 12px; }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .end { font-weight: 700; color: var(--k-accent2); }
+  .ctl > * + * { margin-top: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  /* Answer choices sit one under another, each label whole. */
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.05rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .answers .k-answer { max-width: 20rem; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">Each algebra method shown once, then worked on a real question.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <p class="tally" id="tally"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 340" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="ctl" id="ctl">
+      <div id="c-grad"></div>
+      <div id="c-icpt"></div>
+    </div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every value is an example.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  const clean = (v) => +v.toPrecision(10);
+  // Sources the checks restate (the lesson's own).
+  const SRC_POW = 'https://train.rse.ox.ac.uk/material/HPCu/scientific_computing/essential_maths/02_indices_and_logs';
+  const SRC_QF = 'https://openstax.org/books/intermediate-algebra-2e/pages/9-3-solve-quadratic-equations-using-the-quadratic-formula';
+
+  // ---------- the rules (pure) ----------
+  // Prefixes: each one a power of ten.
+  const PRE = { M: 6, k: 3, '': 0, m: -3, 'μ': -6 };
+  const si = (v, p) => clean(v * Math.pow(10, PRE[p]));
+  const ohm = (V, I) => V / I;                                   // R = V ÷ I
+  const vEx = () => clean(si(2.4, 'm') * si(4.7, 'k'));          // V = IR: 0.0024 A × 4700 Ω
+  const sig3 = (v) => +v.toPrecision(3);
+  // Indices: multiplying adds them, dividing subtracts them, a power of a power multiplies them.
+  const mulI = (a, b) => a + b, divI = (a, b) => a - b, powI = (a, n) => a * n;
+  // The strip's test points (load F in N, length l in cm) and the line l = mF + c.
+  const LOADS = [4, 8, 12, 16, 20, 24, 28], LENS = [45, 54, 63, 72, 81, 90, 99];
+  const PTS = LOADS.map((F, k) => [F, LENS[k]]);
+  const lineAt = (m, c, F) => m * F + c;
+  function tally(m, c, tol) {
+    const t = { on: 0, up: 0, dn: 0 };
+    PTS.forEach((p) => { const r = p[1] - lineAt(m, c, p[0]); if (Math.abs(r) <= (tol || 1e-6)) t.on++; else if (r > 0) t.up++; else t.dn++; });
+    return t;
+  }
+  // Two readings fix a straight-line law: take one from the other and the intercept cancels.
+  const PUL = [[40, 25], [70, 43]];
+  function law2(p, q) { const a = (q[1] - p[1]) / (q[0] - p[0]); return { a, b: clean(p[1] - a * p[0]) }; }
+  // The quadratic formula: x = (−b ± √(b² − 4ac)) ÷ 2a.
+  function roots(a, b, c) { const D = b * b - 4 * a * c; if (D < 0) return []; const s = Math.sqrt(D); return [(-b - s) / (2 * a), (-b + s) / (2 * a)]; }
+  const quad = (q) => (x) => q[0] * x * x + q[1] * x + q[2];
+  const QA = [1, 5, -36], TANK = [5.4, 14.2, -22], CURVE = [1, 6, -5], LINE = [2, -5];
+
+  // The typed answers, worked from the rules, and the slips that become hints.
+  const RES = +(ohm(1.8, si(750, 'μ')) / 1000).toFixed(1);                // 2.4 kΩ
+  const IDX = divI(0.5, mulI(3, 0.5));                                       // y^0.5 ÷ y^3.5 = y⁻³
+  const LOGV = (powI(4, 5) - powI(2, 3)) / powI(3, 2);                       // (20 − 6) ÷ 6 = 7/3
+  const PUL_L = law2(PUL[0], PUL[1]);                                        // a = 0.6, b = 1 N
+  const TANK_D = TANK[1] * TANK[1] - 4 * TANK[0] * TANK[2];                  // 676.84
+  const TANK_R = roots(TANK[0], TANK[1], TANK[2]);                           // −3.72 m and 1.09 m
+  const MEET_X = roots(1, CURVE[1] - LINE[0], CURVE[2] - LINE[1]).filter((x) => Math.abs(x) > 1e-9)[0];   // −4
+  const MEET_Y = LINE[0] * MEET_X + LINE[1];                                 // −13
+
+  // The worked examples on the demonstration screens, on numbers of their own (never a puzzle's).
+  const SUP = (v) => num(v).replace(/[0-9.−]/g, (ch) => ({ '.': '·', '−': '⁻' })[ch] || '⁰¹²³⁴⁵⁶⁷⁸⁹'[+ch]);
+  const RE_V = 2.7, RE_I = si(600, 'μ'), RE_R = ohm(RE_V, RE_I);            // R = 2.7 ÷ 0.0006 = 4500 Ω = 4.5 kΩ
+  const NEG_U = [1.5, 1.5], NEG_I = divI(0.5, mulI(NEG_U[0], NEG_U[1]));     // √x ÷ (x^1.5 × x^1.5) = x^−2.5
+  const LG = { a: [6, 2], b: [2, 3], d: 4 };                                 // (6 log p² − 2 log p³) ÷ 4 log p
+  const LG_A = powI(LG.a[1], LG.a[0]), LG_B = powI(LG.b[1], LG.b[0]);        // 12 log p and 6 log p
+  const LG_V = (LG_A - LG_B) / LG.d;                                         // 6 ÷ 4 = 1.5
+  const CF = [5, 15, 2];                                                     // 5x + 15xy − 2xz = x(5 + 15y − 2z)
+  const FQ = [3, 5, -10], FQ_D = FQ[1] * FQ[1] - 4 * FQ[0] * FQ[2], FQ_R = roots(FQ[0], FQ[1], FQ[2]);   // 145; −2.84 and 1.17
+  const C0 = [1, 3, 1], L0 = [1, 1];                                         // y = x² + 3x + 1 and y = x + 1
+  const M0 = roots(1, C0[1] - L0[0], C0[2] - L0[1]), M0Y = M0.map((x) => L0[0] * x + L0[1]);   // (−2, −1) and (0, 1)
+  const HALF = 9, HALF_R = Math.sqrt(HALF);                                // 9^0.5 = √9 = 3
+  const LA = [4, 5, 2], LA_P = LA[0] * LA[1], LA_Q = LA_P / LA[2];            // log 4 + log 5 − log 2 = log 10
+  // The tiles' indices (b⁷ × b⁴ = b¹¹, then b¹¹ ÷ b³ = b⁸) and a power of a power, (b²)³ = b⁶.
+  const TL = [7, 4, 3], TL_S = mulI(TL[0], TL[1]), PP = [2, 3];
+  // x² + 5x − 36: its bracket numbers (9 and −4) and the formula's b² − 4ac (169, root 13).
+  const sg = (v) => (v < 0 ? '− ' : '+ ') + num(Math.abs(v));
+  const QA_D = QA[1] * QA[1] - 4 * QA[0] * QA[2], QA_S = Math.sqrt(QA_D), QA_R = roots(QA[0], QA[1], QA[2]), QA_P = QA_R.map((r) => -r);
+  const QA_PAIRS = [];
+  for (let k = 1; k * k <= Math.abs(QA[2]); k++) if (Math.abs(QA[2]) % k === 0) QA_PAIRS.push([k, Math.abs(QA[2]) / k]);
+  const QPOLY = '_x_² ' + sg(QA[1]) + '_x_ ' + sg(QA[2]), QBR = '(_x_ ' + sg(QA_P[0]) + ')(_x_ ' + sg(QA_P[1]) + ')';
+  // The strip's first and last readings fix its law.
+  const ST_L = law2(PTS[0], PTS[PTS.length - 1]);
+  // A log to three places, for checking a log law with numbers.
+  const LGS = (v) => num(Math.log10(v), 3);
+  const strip = (s) => String(s).replace(/[`*_]/g, '').replace(/\^\{([^}]+)\}/g, '$1');
+
+  // Spot the slip: a winch's two readings (load W, effort P, in N) fix P = aW + b, then the law gives
+  // the effort at 350 N. The working is computed from the rules; the slipped one carries 0.14 × 200
+  // across the equals sign without its minus, and every line after it follows its rule faithfully.
+  const SLIP_R = [[200, 34], [500, 76]], SLIP_W = 350, SLIP_AT = 2;
+  function slipWork(slipped) {
+    const p = SLIP_R[0], q = SLIP_R[1], dP = q[1] - p[1], dW = q[0] - p[0], a = clean(dP / dW), aw = clean(a * p[0]);
+    const b = slipped ? clean(p[1] + aw) : clean(p[1] - aw), aW = clean(a * SLIP_W), P = clean(aW + b);
+    return { a, aw, b, aW, P, dP, dW, lines: [
+      [q[1] + ' = ' + q[0] + '_a_ + _b_', p[1] + ' = ' + p[0] + '_a_ + _b_'],
+      [q[1] + ' − ' + p[1] + ' = ' + q[0] + '_a_ − ' + p[0] + '_a_', dP + ' = ' + dW + '_a_, so _a_ = ' + num(a)],
+      [p[1] + ' = ' + num(a) + ' × ' + p[0] + ' + _b_ = ' + num(aw) + ' + _b_', '_b_ = ' + p[1] + (slipped ? ' + ' : ' − ') + num(aw) + ' = ' + num(b) + ' N'],
+      ['at ' + SLIP_W + ' N, _P_ = ' + num(a) + ' × ' + SLIP_W + ' + ' + num(b), '= ' + num(aW) + ' + ' + num(b) + ' = ' + num(P) + ' N']] };
+  }
+  const SLIP = slipWork(true), SLIP_OK = slipWork(false), SLIP_LINES = SLIP.lines.map((L, k) => 'Line ' + (k + 1));
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const STEPS = [
+    { show: true, pic: 'pre', name: 'Prefixes', vb: 292, dur: 3.6,
+      text: 'You know these from your meter. A prefix is a power of ten. M is 10⁶, k is 10³, m is 10⁻³ and μ is 10⁻⁶. Up a rung the unit is 1000 times bigger, so divide the number by 1000; down a rung, multiply. Take 2.4 mA through 4.7 kΩ. First, A is one rung up from mA: 2.4 ÷ 1000 = ' + num(si(2.4, 'm')) + ' A. Next, Ω is one rung down from kΩ: 4.7 × 1000 = ' + num(si(4.7, 'k')) + ' Ω. Last, V = IR = ' + num(si(2.4, 'm')) + ' × ' + num(si(4.7, 'k')) + ' = ' + num(vEx()) + ' V.' },
+    { show: true, pic: 'tri', name: 'The VIR triangle', vb: 250, dur: 3.6,
+      text: 'How do you get R on its own in V = IR? Use the triangle. V sits at the top. I and R sit side by side at the bottom. Cover the one you want and read what is left. Side by side means multiply. One over the other means divide. Cover V and you see I and R, so V = I × R. Cover I and you see V over R, so I = V ÷ R. Cover R and you see V over I, so R = V ÷ I.' },
+    { show: true, pic: 'rearr', name: 'Use the triangle', vb: 312, dur: 3.6,
+      text: 'Now use it with numbers. Take ' + num(RE_V) + ' V across a resistor with 600 μA through it. First, cover R in the triangle. That leaves V over I, so R = V ÷ I. Next, A is two rungs up from μA, so divide by 1000 twice: 600 ÷ 1000 ÷ 1000 = ' + num(RE_I) + ' A. Last, divide: ' + num(RE_V) + ' ÷ ' + num(RE_I) + ' = ' + num(RE_R, 0) + ' Ω. kΩ is one rung up: ' + num(RE_R, 0) + ' ÷ 1000 = ' + num(RE_R / 1000) + ' kΩ.' },
+    { kind: 'typed', pic: 'res', name: 'Find the resistor', vb: 270, rdur: 1.9,
+      ans: 'res', alabel: 'Resistance', unit: 'kΩ', answer: RES, decimals: 1, want: '2.4 kΩ', mark: '2.4 kΩ',
+      slips: [{ value: +(1.8 / 0.75 / 1000).toFixed(4), hint: 'That takes μ as milli. 750 μA is 0.00075 A, not 0.75 A.' },
+        { value: Math.round(ohm(1.8, si(750, 'μ'))), hint: 'That is the answer in ohms. Divide by 1000 for kΩ.' }],
+      task: 'A resistor drops 1.8 V while 750 μA flows through it. What is its resistance in kΩ?',
+      hint: 'Cover R in the triangle: R = V ÷ I. Then put 750 μA into amps. A is two rungs up from μA, so divide by 1000 twice. More in Powers and roots, Powers of ten and prefixes.',
+      why: 'First, cover R in the VIR triangle: R = V ÷ I. Next, A is two rungs up from μA: 750 ÷ 1000 ÷ 1000 = 0.00075 A. Last, divide: R = 1.8 ÷ 0.00075 = 2400 Ω. kΩ is one rung up: 2400 ÷ 1000 = 2.4 kΩ.' },
+    { show: true, pic: 'mul', name: 'Multiplying adds', vb: 196, dur: 3.6,
+      text: 'An *index* is the small raised number. It counts how many copies are multiplied together. So b' + SUP(TL[0]) + ', read "b to the power ' + TL[0] + '", is just ' + TL[0] + ' b\'s multiplied in a row. Multiply by b' + SUP(TL[1]) + ' and ' + TL[1] + ' more join the row. Now there are ' + mulI(TL[0], TL[1]) + '. So the rule is: multiplying adds the indices. b' + SUP(TL[0]) + ' × b' + SUP(TL[1]) + ' = b' + SUP(mulI(TL[0], TL[1])) + ', because ' + TL[0] + ' + ' + TL[1] + ' = ' + mulI(TL[0], TL[1]) + '.' },
+    { show: true, pic: 'div', name: 'Dividing takes away', vb: 196, dur: 3.6,
+      text: 'Dividing undoes multiplying. So each b underneath cancels one b on top, just as you cancel a fraction. Take b' + SUP(TL_S) + ' ÷ b' + SUP(TL[2]) + '. ' + TL[2] + ' of the ' + TL_S + ' b\'s cancel, and ' + divI(TL_S, TL[2]) + ' are left. So the rule is: dividing subtracts the indices. b' + SUP(TL_S) + ' ÷ b' + SUP(TL[2]) + ' = b' + SUP(divI(TL_S, TL[2])) + ', because ' + TL_S + ' − ' + TL[2] + ' = ' + divI(TL_S, TL[2]) + '.' },
+    { show: true, pic: 'powpow', name: 'A power of a power', vb: 196, dur: 3.8,
+      text: 'Read (b' + SUP(PP[0]) + ')' + SUP(PP[1]) + ' as "b squared, all cubed". It means b' + SUP(PP[0]) + ' three times over: ' + Array(PP[1]).fill('b' + SUP(PP[0])).join(' × ') + '. Multiplying adds the indices, so that is b to the power ' + Array(PP[1]).fill(PP[0]).join(' + ') + '. Adding ' + PP[0] + ' three times is just ' + PP[0] + ' × ' + PP[1] + '. So the rule is: a power of a power multiplies the indices. (b' + SUP(PP[0]) + ')' + SUP(PP[1]) + ' = b' + SUP(powI(PP[0], PP[1])) + '.' },
+    { show: true, pic: 'ladder', name: 'Zero and negative powers', vb: 232, dur: 3.4,
+      text: 'Go down the ladder one step at a time. Each step down divides by x once more. x² ÷ x is x¹, which is just x. x ÷ x is 1, so x⁰ is 1. One more step gives x⁻¹, which is 1 ÷ x. So the rule is: a minus index means 1 over that power. You know one already. m is 10' + SUP(PRE.m) + ', which is 1 ÷ 10' + SUP(-PRE.m) + ', or 1 ÷ ' + Math.pow(10, -PRE.m) + '.' },
+    { show: true, pic: 'half', name: 'Half powers', vb: 348, dur: 3.6,
+      text: 'What does x^{0.5} mean? Ask a plain question: what times itself gives x? That number is the square root of x, written √x. Now use the adding rule. Two halves make a whole, so x^{0.5} × x^{0.5} = x^{0.5 + 0.5} = x¹. So x^{0.5} times itself gives x. That makes it the square root: x^{0.5} = √x. Take ' + HALF + '. ' + HALF_R + ' × ' + HALF_R + ' = ' + HALF + ', so ' + HALF + '^{0.5} = √' + HALF + ' = ' + HALF_R + '.' },
+    { show: true, pic: 'neg', name: 'Roots and negative powers', vb: 304, dur: 3.6,
+      text: 'Now use them together. Take √x ÷ (x^{1.5} × x^{1.5}). First, write √x as x^{0.5}: x^{0.5} ÷ (x^{1.5} × x^{1.5}). Next, multiplying adds the indices underneath: 1.5 + 1.5 = 3. That gives x^{0.5} ÷ x³. Last, dividing subtracts the indices: 0.5 − 3 = −2.5. So the answer is x^{−2.5}, which is 1 ÷ x^{2.5}.' },
+    { kind: 'typed', pic: 'idx', name: 'A root as an index', vb: 206, rdur: 2.2,
+      ans: 'idx', alabel: 'Index', unit: '', answer: IDX, decimals: 0, want: '−3', mark: 'y⁻³',
+      slips: [{ value: divI(0.5, powI(3, 0.5)), hint: 'y³ × y^{0.5} adds the indices to y^{3.5}. Multiplying them gives 1.5.' },
+        { value: -IDX, hint: 'You divide by the bigger power, so the index ends up negative.' },
+        { value: 0.5 - 3 + 0.5, hint: 'Both y³ and y^{0.5} are underneath. Divide by each of them.' }],
+      task: 'Write √y ÷ (y³ × y^{0.5}) as a single power of y. What is its index?',
+      hint: 'First write √y as a power of y. More in Powers and roots, Zero and negative powers, then Fractional powers.',
+      why: 'First, write √y as y^{0.5}. Next, add the indices underneath: y³ × y^{0.5} = y^{3.5}. Last, dividing subtracts them: 0.5 − 3.5 = −3. So the answer is y⁻³, an index of −3.' },
+    { show: true, pic: 'logs', name: 'A log is an index', vb: 150, dur: 3.0,
+      text: 'A *logarithm* is a backwards way of asking: what power do I need? 2³ = 8 says 2 to the power 3 is 8. log₂ 8 = 3 asks: what power of 2 gives 8? The answer is 3. When no base is written, the base is 10. So log 100 asks what power of 10 gives 100. The answer is 2.' },
+    { show: true, pic: 'logpow', name: 'The power rule', vb: 232, dur: 3.6,
+      text: 'The *power rule*: a power inside a log drops down to the front and multiplies. So log p² = 2 log p, and log p³ = 3 log p. It works because a log is a power, and a power of a power multiplies. If a number is already in front, multiply the two. 6 log p² = 6 × 2 log p = 12 log p. 2 log p³ = 2 × 3 log p = 6 log p.' },
+    { show: true, pic: 'logwork', name: 'Logs worked to a number', vb: 334, dur: 3.6,
+      text: 'Now the whole question: (6 log p² − 2 log p³) ÷ 4 log p. First, drop each power to the front: 6 log p² − 2 log p³ = 12 log p − 6 log p. Next, combine the top. Treat log p like x: 12x − 6x = 6x. So the top is 6 log p. Last, log p is on the top and the bottom, so it cancels. That leaves 6 ÷ 4 = 1.5.' },
+    { kind: 'typed', pic: 'logq', name: 'Logs to a number', vb: (sv) => (sv ? 334 : 98), rdur: 1.7,
+      ans: 'logv', alabel: 'Value', unit: '', answer: +LOGV.toFixed(2), accept: [LOGV], decimals: 2, want: '2.33', mark: '2.33',
+      slips: [{ value: +((powI(4, 5) + powI(2, 3)) / powI(3, 2)).toFixed(2), hint: 'The minus became a plus. 20 log m − 6 log m is 14 log m.' },
+        { value: +(((5 + 4) - (3 + 2)) / (2 + 3)).toFixed(2), hint: 'The number in front and the power multiply. 5 log m⁴ is 5 × 4 = 20 log m, not 9 log m.' },
+        { value: (powI(4, 5) - powI(2, 3)) - powI(3, 2), hint: 'The bar means divide. Take 14 log m ÷ 6 log m.' }],
+      task: 'Work out (5 log m⁴ − 3 log m²) ÷ (2 log m³) as a number, to two decimal places.',
+      read: 'The question is the value of (5 log m⁴ − 3 log m²) ÷ (2 log m³), as a number to two decimal places.',
+      hint: 'First drop each power to the front, so every term is a number times log m. More in Exponentials and logarithms, The log laws and decibels.',
+      why: 'First, drop each power to the front: 5 log m⁴ = 20 log m, 3 log m² = 6 log m and 2 log m³ = 6 log m. Next, combine the top: 20 log m − 6 log m = 14 log m. Last, log m cancels: 14 ÷ 6 = 7/3, which is 2.33.' },
+    { show: true, pic: 'fit', name: 'Fit a straight line', vb: 324, dur: 3.9,
+      text: 'A composite strip stretches as you load it from 4 N to 28 N. Its seven readings lie on a straight line, `L = mF + c`. Read it as "length equals gradient times load, plus intercept". The *gradient* m tilts the line. It is the stretch in cm for each newton. The *intercept* c lifts it. It is the length with no load, where F = 0. Tilt and lift the line until it passes through all seven points.',
+      read: 'A composite strip stretches as it is loaded from 4 N to 28 N. Its seven readings lie on a straight line, L = mF + c. The gradient m tilts the line. It is the stretch in cm for each newton. The intercept c lifts it. It is the length with no load. Set to L = 2.25F + 36, the line passes through all seven points.',
+      still: { grad: 2.25, icpt: 36 } },
+    { show: true, pic: 'two', name: 'Two readings fix it', vb: 304, dur: 3.6,
+      text: 'Two readings fix a straight line, just as two points fix a ruler. First, put ' + PTS[6][1] + ' cm at ' + PTS[6][0] + ' N and ' + PTS[0][1] + ' cm at ' + PTS[0][0] + ' N into `L = mF + c`: `' + PTS[6][1] + ' = ' + PTS[6][0] + 'm + c` and `' + PTS[0][1] + ' = ' + PTS[0][0] + 'm + c`. Next, take one from the other, so c cancels: `' + (PTS[6][1] - PTS[0][1]) + ' = ' + (PTS[6][0] - PTS[0][0]) + 'm`, so `m = ' + (PTS[6][1] - PTS[0][1]) + ' ÷ ' + (PTS[6][0] - PTS[0][0]) + ' = ' + num(ST_L.a) + '`. Last, put m back: `' + PTS[0][1] + ' = ' + num(ST_L.a) + ' × ' + PTS[0][0] + ' + c` `= ' + num(ST_L.a * PTS[0][0]) + ' + c`, so `c = ' + num(ST_L.b) + '`. The law is `L = ' + num(ST_L.a) + 'F + ' + num(ST_L.b) + '`.' },
+    { kind: 'typed', pic: 'pulley', name: 'Two readings', vb: 324, rdur: 2.0,
+      ans: 'pa', alabel: 'Gradient a', unit: '', answer: +PUL_L.a.toFixed(2), decimals: 2, want: '0.6', mark: '= 0.6',
+      slips: [{ value: +(30 / 18).toFixed(2), hint: 'That is the change in W ÷ the change in P, upside down. Divide the change in P by the change in W.' },
+        { value: PUL[0][1] / PUL[0][0], hint: '25 ÷ 40 forces the line through zero. Use the change between the two readings.' }],
+      task: 'A lifting pulley needs 25 N of effort to raise 40 N, and 43 N to raise 70 N. Its law is P = aW + b. What is a?',
+      hint: 'First put each reading into P = aW + b. More in Linear systems, Elimination.',
+      why: 'First, put each reading into P = aW + b: 43 = 70a + b and 25 = 40a + b. Next, take one from the other, so b cancels: 18 = 30a. Last, divide: a = 18 ÷ 30 = 0.6. Put it back and b = 25 − 0.6 × 40 = 1 N.' },
+    { show: true, pic: 'common', name: 'A common factor', vb: 284, dur: 3.8,
+      text: '*Factorising* is just expanding in reverse. You pull out what every term shares and put it in front of a bracket. Take ' + CF[0] + 'x + ' + CF[1] + 'xy − ' + CF[2] + 'xz. First, find what every term shares. Each has an x, and ' + CF[0] + ' does not go into ' + CF[2] + '. So x is all they share. Next, divide each term by x. That leaves ' + CF[0] + ', ' + CF[1] + 'y and ' + CF[2] + 'z. Last, write x in front of a bracket: x(' + CF[0] + ' + ' + CF[1] + 'y − ' + CF[2] + 'z). Expand it to check.' },
+    { kind: 'pick', pic: 'factor', name: 'Take out the factor', vb: (sv) => (sv ? 190 : 92), rdur: 1.8,
+      task: 'Factorise 7c + 14ac − 3cd.',
+      opts: ['c(7 + 14ac − 3d)', 'c(7 + 14a − 3d)', '7c(1 + 2a − 3d)'], want: 'c(7 + 14a − 3d)',
+      hint: 'First find what all three terms share. More in Linear equations, Factorising.',
+      hints: { 'c(7 + 14ac − 3d)': 'That leaves a c inside. It expands to 14ac², not 14ac.',
+        '7c(1 + 2a − 3d)': '7 does not go into 3cd. 7c × 3d would be 21cd.' },
+      why: 'First, find what every term shares: a c, and only a c. Next, divide each term by c: 7c ÷ c = 7, 14ac ÷ c = 14a and 3cd ÷ c = 3d. Last, write c in front of a bracket: c(7 + 14a − 3d). Expand it and you get 7c + 14ac − 3cd back.' },
+    { show: true, pic: 'area', name: 'Grouping', vb: 318, dur: 3.6,
+      text: 'Sometimes no factor is shared by every term. Then pair the terms up. Take 2ax + 6ay + bx + 3by. First, pair them: (2ax + 6ay) + (bx + 3by). Next, take each pair\'s factor out, as you just did: 2a(x + 3y) + b(x + 3y). Last, both parts now share (x + 3y), so take that out too. That gives (2a + b)(x + 3y). The four parts fit one rectangle, 2a + b tall and x + 3y wide.' },
+    { show: true, pic: 'factq', name: 'Factorise a quadratic', vb: 262, dur: 3.8,
+      text: 'A *quadratic* has an x² in it, read "x squared". Take ' + strip(QPOLY) + '. To factorise it, ask: which two numbers multiply to ' + num(QA[2]) + ' and add to ' + num(QA[1]) + '? First, list the pairs that multiply to ' + num(-QA[2]) + ': ' + QA_PAIRS.map((r) => r[0] + ' × ' + r[1]).join(', ') + '. Next, pick the pair that adds to ' + num(QA[1]) + ' when one is negative: ' + num(QA_P[0]) + ' + (' + num(QA_P[1]) + ') = ' + num(QA_P[0] + QA_P[1]) + '. Last, put them in brackets: ' + strip(QBR) + '. Expand it to check.' },
+    { show: true, pic: 'quad', name: 'Where the curve crosses zero', vb: 324, dur: 3.8,
+      text: 'Now solve ' + strip(QPOLY) + ' = 0. One fact does it: if two numbers multiply to zero, one of them is zero. First, write it as ' + strip(QBR) + ' = 0. Next, set each bracket to zero: x ' + sg(QA_P[0]) + ' = 0 or x ' + sg(QA_P[1]) + ' = 0. Last, solve each: x = ' + num(QA_R[0]) + ' or x = ' + num(QA_R[1]) + '. These are the *roots*. On the graph, they are where the curve crosses the x-axis.' },
+    { show: true, pic: 'qform', name: 'The quadratic formula', vb: 304, dur: 3.6,
+      text: 'What if a quadratic will not factorise? Use the *quadratic formula*. For ax² + bx + c = 0, `x = (−b ± √(b² − 4ac)) ÷ 2a`. Read ± as "plus or minus". Take ' + strip(QPOLY) + ' = 0. First, read off a = ' + QA[0] + ', b = ' + QA[1] + ' and c = ' + num(QA[2]) + '. Next, `b² − 4ac` `= ' + QA[1] + '² − 4 × ' + QA[0] + ' × (' + num(QA[2]) + ')` `= ' + QA[1] * QA[1] + ' ' + sg(-4 * QA[0] * QA[2]) + ' = ' + QA_D + '`. Its root is ' + num(QA_S) + '. Last, x = (' + num(-QA[1]) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * QA[0] + ', so ' + num(QA_R[1]) + ' or ' + num(QA_R[0]) + '.' },
+    { show: true, pic: 'formula', name: 'The formula worked', vb: 324, dur: 3.6,
+      text: 'A small tank\'s sheet area is ' + FQ[0] + 'r² + ' + FQ[1] + 'r m², for a radius r in metres. What radius gives ' + -FQ[2] + ' m²? First, take ' + -FQ[2] + ' from both sides: ' + FQ[0] + 'r² + ' + FQ[1] + 'r − ' + -FQ[2] + ' = 0. So a = ' + FQ[0] + ', b = ' + FQ[1] + ' and c = ' + num(FQ[2]) + '. Next, `b² − 4ac` `= ' + FQ[1] + '² − 4 × ' + FQ[0] + ' × (' + num(FQ[2]) + ')` `= ' + FQ[1] * FQ[1] + ' ' + sg(-4 * FQ[0] * FQ[2]) + ' = ' + FQ_D + '`. Its root is ' + num(Math.sqrt(FQ_D), 2) + '. Last, r = (' + num(-FQ[1]) + ' + ' + num(Math.sqrt(FQ_D), 2) + ') ÷ ' + 2 * FQ[0] + ' = ' + num(sig3(FQ_R[1])) + '. The minus root gives ' + num(sig3(FQ_R[0])) + '. No radius is negative, so reject it.' },
+    { kind: 'typed', pic: 'tank', name: 'The tank', vb: 324, rdur: 2.3,
+      ans: 'rad', alabel: 'Radius r', unit: 'm', answer: +TANK_R[1].toFixed(2), decimals: 2, want: '1.09 m', mark: '1.09 m',
+      slips: [{ value: +((TANK[1] + Math.sqrt(TANK_D)) / (2 * TANK[0])).toFixed(2), hint: 'That lost the minus in front of b. The top starts −14.2.' },
+        { value: +((-TANK[1] + Math.sqrt(TANK_D)) / TANK[0]).toFixed(2), hint: 'Divide by 2a, which is 10.8, not by 5.4.' },
+        { value: +TANK_R[0].toFixed(2), hint: 'That root is negative, and no radius can be. Take the other one.' }],
+      task: 'A tank\'s sheet area is A = 5.4r² + 14.2r, in m² for a radius r in metres. What radius gives 22 m², to three significant figures?',
+      hint: 'First set it to zero: 5.4r² + 14.2r − 22 = 0. More in Quadratics and polynomials, The quadratic formula.',
+      why: 'First, set it to zero: 5.4r² + 14.2r − 22 = 0. So a = 5.4, b = 14.2 and c = −22. Next, b² − 4ac = 14.2² + 4 × 5.4 × 22 = 676.84, whose root is 26.02. Last, r = (−14.2 + 26.02) ÷ 10.8 = 1.09 m. The minus gives −3.72 m. No radius can be negative, so reject it.' },
+    { show: true, pic: 'meet0', name: 'Where a line meets a curve', vb: 324, dur: 3.6,
+      text: 'Where a line crosses a curve, both give the same y. First, set y = x² + ' + C0[1] + 'x + ' + C0[2] + ' equal to y = x + ' + L0[1] + ': x² + ' + C0[1] + 'x + ' + C0[2] + ' = x + ' + L0[1] + '. Next, take x + ' + L0[1] + ' away: x² + ' + (C0[1] - L0[0]) + 'x = 0. Then take out x: x(x + ' + (C0[1] - L0[0]) + ') = 0, so x = ' + num(M0[1]) + ' or ' + num(M0[0]) + '. Last, put each into y = x + ' + L0[1] + ': ' + num(M0[1]) + ' + ' + L0[1] + ' = ' + num(M0Y[1]) + ' and ' + num(M0[0]) + ' + ' + L0[1] + ' = ' + num(M0Y[0]) + '. They meet at (' + num(M0[1]) + ', ' + num(M0Y[1]) + ') and (' + num(M0[0]) + ', ' + num(M0Y[0]) + ').' },
+    { kind: 'typed', pic: 'meet', name: 'Line meets curve', vb: 324, rdur: 1.8,
+      ans: 'my', alabel: 'y at the second crossing', unit: '', answer: MEET_Y, decimals: 0, want: '−13', mark: '(−4, −13)',
+      slips: [{ value: LINE[0] * -MEET_X + LINE[1], hint: 'That takes x as +4. x² + 4x = 0 gives x = 0 or −4.' },
+        { value: -(MEET_X * MEET_X) + CURVE[1] * MEET_X + CURVE[2], hint: '(−4)² is +16, not −16.' },
+        { value: LINE[1], hint: 'That is the crossing at x = 0. Find the other one.' }],
+      task: 'The curve y = x² + 6x − 5 and the line y = 2x − 5 cross at (0, −5) and at one more point. What is y at that point?',
+      hint: 'First set the two right-hand sides equal: x² + 6x − 5 = 2x − 5. More in Linear systems, Where two lines meet.',
+      why: 'First, set them equal: x² + 6x − 5 = 2x − 5. Next, take 2x − 5 from both sides: x² + 4x = 0, so x(x + 4) = 0. Last, x = 0 or x = −4. At x = −4 the line gives y = 2 × −4 − 5 = −13.' },
+    { show: true, pic: 'logadd', name: 'Adding logs', vb: 240, dur: 3.6,
+      text: 'A log is an index, so the index laws carry over. Multiplying adds indices, so adding logs multiplies inside. The rule: log a + log b = log(ab). Read log(ab) as "log of a times b". Take log ' + LA[0] + ' + log ' + LA[1] + '. First, multiply inside: log(' + LA[0] + ' × ' + LA[1] + '). Next, work it out: ' + LA[0] + ' × ' + LA[1] + ' = ' + LA_P + ', so log ' + LA_P + '. Last, check it with numbers: ' + LGS(LA[0]) + ' + ' + LGS(LA[1]) + ' = ' + LGS(LA_P) + ', and log ' + LA_P + ' is ' + LGS(LA_P) + ' too.' },
+    { show: true, pic: 'logsub', name: 'Taking a log away', vb: 340, dur: 4.3,
+      text: 'Dividing subtracts indices, so taking a log away divides inside. The rule: log a − log b = log(a ÷ b). Take log ' + LA_P + ' − log ' + LA[2] + '. First, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Next, work it out: ' + LA_P + ' ÷ ' + LA[2] + ' = ' + LA_Q + ', so log ' + LA_Q + '. Last, ask what power of 10 gives ' + LA_Q + '. The answer is ' + num(Math.log10(LA_Q)) + '. Now all three log laws fit in one line: × inside becomes + outside, ÷ becomes −, and a power drops to the front.' },
+    { show: true, pic: 'logsum', name: 'No law for a sum', vb: 180, dur: 3.6,
+      text: 'Watch for one trap. There is no law for the log of a sum. log(' + LA[0] + ' + ' + LA[1] + ') does not split into log ' + LA[0] + ' + log ' + LA[1] + '. Check it with numbers. log(' + LA[0] + ' + ' + LA[1] + ') is log ' + (LA[0] + LA[1]) + ', about ' + num(Math.log10(LA[0] + LA[1]), 3) + '. log ' + LA[0] + ' + log ' + LA[1] + ' is log ' + LA_P + ', about ' + num(Math.log10(LA_P), 3) + '. They are not equal. So a log of a sum stays whole.' },
+    { kind: 'pick', pic: 'logpick', name: 'Simplest form', vb: (sv) => (sv ? 190 : 84), rdur: 1.9,
+      task: 'Write log a + log b − log(a + b) as simply as you can.',
+      opts: ['log(ab ÷ (a + b))', 'log(ab − a − b)', '0'], want: 'log(ab ÷ (a + b))',
+      hint: 'Read the one line backwards: + outside becomes × inside, and − outside becomes ÷ inside. So first join log a + log b into one log. More in Exponentials and logarithms, The log laws and decibels.',
+      hints: { 'log(ab − a − b)': '− outside becomes ÷ inside. It does not subtract inside.',
+        '0': 'That splits log(a + b) into log a + log b. Only the log of a product splits into a sum.' },
+      why: 'First, + outside becomes × inside: log a + log b = log(ab). Next, − outside becomes ÷ inside: log(ab) − log(a + b) = log(ab ÷ (a + b)). Last, leave a + b whole. It is a sum inside a log, and no law splits a sum.' },
+    { kind: 'pick', pic: 'slip', review: true, name: 'Spot the slip', vb: 258, rdur: 1.8,
+      task: 'A winch needs ' + SLIP_R[0][1] + ' N of effort to raise ' + SLIP_R[0][0] + ' N, and ' + SLIP_R[1][1] + ' N to raise ' + SLIP_R[1][0] + ' N. Its law is P = aW + b. The working finds the effort to raise ' + SLIP_W + ' N. Which line holds the slip?',
+      read: 'The question is which line of the working holds the slip.',
+      opts: SLIP_LINES, want: SLIP_LINES[SLIP_AT],
+      hint: 'Check that each line follows from the one above it. More in Linear systems, Elimination.',
+      hints: {
+        'Line 1': 'Line 1 is right. Each reading goes into P = aW + b: ' + SLIP_R[1][1] + ' N of effort at ' + SLIP_R[1][0] + ' N, and ' + SLIP_R[0][1] + ' N at ' + SLIP_R[0][0] + ' N.',
+        'Line 2': 'Line 2 is right. Taking one equation from the other cancels b. ' + SLIP_R[1][1] + ' − ' + SLIP_R[0][1] + ' = ' + SLIP.dP + ' and ' + SLIP_R[1][0] + ' − ' + SLIP_R[0][0] + ' = ' + SLIP.dW + ', so a = ' + SLIP.dP + ' ÷ ' + SLIP.dW + ' = ' + num(SLIP.a) + '.',
+        'Line 4': 'Line 4 adds up for the b it was given: ' + num(SLIP.a) + ' × ' + SLIP_W + ' + ' + num(SLIP.b) + ' = ' + num(SLIP.P) + '. But ' + num(SLIP.P) + ' N to raise ' + SLIP_W + ' N is more than the ' + SLIP_R[1][1] + ' N that raises ' + SLIP_R[1][0] + ' N. Look further up.' },
+      why: 'Line 3 lost a minus sign. First, from ' + SLIP_R[0][1] + ' = ' + num(SLIP.aw) + ' + b, take ' + num(SLIP.aw) + ' from both sides. Next, that gives b = ' + SLIP_R[0][1] + ' − ' + num(SLIP.aw) + ' = ' + num(SLIP_OK.b) + ' N, not ' + num(SLIP.b) + ' N. Last, line 4 becomes P = ' + num(SLIP_OK.a) + ' × ' + SLIP_W + ' + ' + num(SLIP_OK.b) + ' = ' + num(SLIP_OK.P) + ' N.' },
+  ];
+  const FINISH = 'Multiplying powers adds their indices. A log is an index, so the log laws follow. Two readings fix a straight-line law. For a quadratic, factorise first and use the formula when that fails.';
+  const PICK = 'Tap one of the answers.';
+  const FIT0 = { m: 1, c: 20 }, FIT1 = { m: 2.25, c: 36 }, FITD = { m: 2.25, c: 28 };
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or 'empty'.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const gradCtl = K.control({ id: 'grad', label: 'Gradient m', min: 0, max: 4, step: 0.25, value: 1, snap: [2.25], fmt: (v) => num(v) + ' cm/N', into: '#c-grad' });
+  const icptCtl = K.control({ id: 'icpt', label: 'Intercept c', min: 0, max: 60, step: 2, value: 20, snap: [36], fmt: (v) => num(v) + ' cm', into: '#c-icpt' });
+  const sig = () => gradCtl.get() + '|' + icptCtl.get();
+  function setFit(s) { gradCtl.set(s.m, true); icptCtl.set(s.c, true); lastSig = sig(); }
+
+  K.model((p) => ({ onLine: tally(p.grad, p.icpt).on }));
+
+  const pickBtns = [0, 1, 2, 3].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    if (st.res === 'right') startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    if (d.pic === 'fit') setFit(FIT0);
+    phase = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration and the motion after an answer; with reduced motion
+  // (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    if (phase === 'open' && STEPS[at()].pic === 'fit') demoFit();
+    paint();
+    return T < motionEnd;
+  } });
+  // The strip's demonstration tilts the line, then lifts it part way and stops short of the fit,
+  // leaving the last lift to Dan; the sliders follow.
+  function fitAt(t) {
+    return { m: K.lerp(FIT0.m, FITD.m, K.ease(K.clamp((t - 0.8) / 1.4, 0, 1))), c: K.lerp(FIT0.c, FITD.c, K.ease(K.clamp((t - 2.4) / 1.2, 0, 1))) };
+  }
+  function demoFit() {
+    const s = fitAt(T), g = Math.round(s.m * 4) / 4, c = Math.round(s.c / 2) * 2;
+    if (gradCtl.get() !== g || icptCtl.get() !== c) { setFit({ m: g, c }); K.refresh(); }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    const d = STEPS[at()];
+    if (REDUCE || testing()) {
+      T = Infinity; anim.pause();
+      if (phase === 'open' && d.pic === 'fit') setFit(FITD);
+      paint(); return;
+    }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null;
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? 0.5 : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  // Eased travel from a to b seconds.
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function part(a, rise, draw) {
+    if (a <= 0.001) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  // SVG text: _x_ is an italic letter; [c] is a highlighted letter.
+  function tx(x, y, s, cls, anchor) {
+    const t = K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' });
+    String(s).split(/(_[^_]+_|\[[^\]]+\])/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '_' && p[p.length - 1] === '_') t.appendChild(K.svg('tspan', { class: 'v' }, p.slice(1, -1)));
+      else if (p.length > 2 && p[0] === '[' && p[p.length - 1] === ']') t.appendChild(K.svg('tspan', { class: 'hl' }, p.slice(1, -1)));
+      else t.appendChild(document.createTextNode(p));
+    });
+    add(t);
+    return t;
+  }
+  const widths = {};
+  function tw(s, cls) {
+    const plain = String(s).replace(/[_\[\]]/g, ''), k = cls + '|' + plain;
+    if (widths[k]) return widths[k];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, plain));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[k] = w; return w; }
+    return plain.length * 7.6;
+  }
+  // An arrow: a shaft and a filled head with its tip at (x2, y2).
+  function arrow(x1, y1, x2, y2) {
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 2) return;
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hl = Math.min(10, L * 0.7), hw = 5.5, bx = x2 - ux * hl, by = y2 - uy * hl;
+    ln(x1, y1, x2 - ux * hl * 0.6, y2 - uy * hl * 0.6, 'sh');
+    pth('M' + r1(x2) + ' ' + r1(y2) + ' L' + r1(bx - uy * hw) + ' ' + r1(by + ux * hw) + ' L' + r1(bx + uy * hw) + ' ' + r1(by - ux * hw) + ' Z', 'hd');
+  }
+  const bracketU = (xa, xb, y) => pth('M' + r1(xa) + ' ' + y + ' V' + (y + 6) + ' H' + r1(xb) + ' V' + y, 'brk');
+  const bracketO = (xa, xb, y) => pth('M' + r1(xa) + ' ' + y + ' V' + (y - 6) + ' H' + r1(xb) + ' V' + y, 'brk');
+
+  // ---------- graphs ----------
+  const ML = 44, MR = 12, MT = 28, PW = 340 - ML - MR, PH = 250;
+  function geo(v) { return { v, px: (x) => ML + (x - v.x0) / (v.x1 - v.x0) * PW, py: (y) => MT + PH - (y - v.y0) / (v.y1 - v.y0) * PH }; }
+  function marks(a, b, s) { const o = []; for (let k = Math.ceil(a / s - 1e-9); k * s <= b + 1e-9; k++) o.push(Math.round(k * s * 1e6) / 1e6); return o; }
+  // The grid, both axes (through zero where zero is on the graph), the scale numbers and the axis names.
+  function grid(G, xn, yn) {
+    const v = G.v;
+    marks(v.x0, v.x1, v.xg).forEach((x) => ln(G.px(x), MT, G.px(x), MT + PH, 'gl'));
+    marks(v.y0, v.y1, v.yg).forEach((y) => ln(ML, G.py(y), ML + PW, G.py(y), 'gl'));
+    const ya = v.y0 < 0 && v.y1 > 0 ? G.py(0) : MT + PH, xa = v.x0 < 0 && v.x1 > 0 ? G.px(0) : ML;
+    ln(ML, ya, ML + PW, ya, 'ax');
+    ln(xa, MT, xa, MT + PH, 'ax');
+    marks(v.x0, v.x1, v.xl).forEach((x) => { const s = num(x), w = tw(s, 'tk'); tx(K.clamp(G.px(x), w / 2 + 2, 338 - w / 2), MT + PH + 19, s, 'tk'); });
+    marks(v.y0, v.y1, v.yl).forEach((y) => tx(ML - 7, G.py(y) + 4.5, num(y), 'tk', 'end'));
+    tx(8, MT - 12, yn, 'at', 'start');
+    tx(ML + PW, MT + PH + 38, xn, 'at', 'end');
+  }
+  // A curve y = f(x) from xa to xb, lifted where it leaves the graph.
+  function curve(G, f, xa, xb, cls) {
+    if (xb - xa < 1e-6) return;
+    const v = G.v, n = 96;
+    let d = '', pen = false;
+    for (let k = 0; k <= n; k++) {
+      const x = xa + (xb - xa) * k / n, y = f(x);
+      if (!isFinite(y) || y < v.y0 - 1e-9 || y > v.y1 + 1e-9) { pen = false; continue; }
+      d += (pen ? ' L' : ' M') + r1(G.px(x)) + ' ' + r1(G.py(y));
+      pen = true;
+    }
+    if (d) pth(d.trim(), cls);
+  }
+  // The part of the line y = mx + c inside the graph, in data units, or null.
+  function clipLine(L, v) {
+    let x0 = v.x0, x1 = v.x1;
+    if (Math.abs(L.m) > 1e-12) {
+      const p = (v.y0 - L.c) / L.m, q = (v.y1 - L.c) / L.m;
+      x0 = Math.max(x0, Math.min(p, q)); x1 = Math.min(x1, Math.max(p, q));
+    } else if (L.c < v.y0 || L.c > v.y1) return null;
+    if (x1 - x0 < 1e-9) return null;
+    return [x0, L.m * x0 + L.c, x1, L.m * x1 + L.c];
+  }
+
+  // ---------- screens 1 and 2: the prefix ladder and a resistor ----------
+  const RUNGS = [['M', '10⁶'], ['k', '10³'], ['', '1'], ['m', '10⁻³'], ['μ', '10⁻⁶']];
+  function ladder(a, use) {
+    ln(14, 14, 14, 222, 'rail'); ln(96, 14, 96, 222, 'rail');
+    RUNGS.forEach((r, k) => part(a(k), 0, () => {
+      const y = 22 + k * 40;
+      box(10, y, 90, 32, 'rung', 6);
+      if (r[0]) tx(22, y + 23, r[0], 'big', 'start'); else tx(20, y + 21, 'none', 'mu', 'start');
+      tx(91, y + 22, r[1], 'tb', 'end');
+    }));
+    use.forEach((u) => part(u.a, 0, () => box(10, 22 + u.k * 40, 90, 32, 'rung-on', 6)));
+    part(a(5), 0, () => { tx(55, 244, 'each rung', 'mu'); tx(55, 260, 'is × 1000', 'mu'); });
+  }
+  function resistor(I, R, V, aR) {
+    ln(120, 64, 200, 64, 'wire'); ln(274, 64, 332, 64, 'wire');
+    box(200, 50, 74, 28, 'res', 3);
+    tx(237, 42, '_R_', 'tb');
+    part(aR, 0, () => tx(237, 69, R, 'tb k-nohalo'));
+    arrow(126, 64, 186, 64);
+    tx(122, 50, I, 'tb', 'start');
+    bracketU(200, 274, 86);
+    tx(237, 110, V, 'tb');
+  }
+  function drawPre() {
+    const A = (t) => arr(t), I = si(2.4, 'm'), R = si(4.7, 'k'), V = vEx();
+    ladder((k) => A(k < 5 ? 0.4 + 0.12 * k : 1.0), [{ k: 3, a: A(1.5) }, { k: 1, a: A(2.1) }]);
+    part(A(1.0), 0, () => resistor('_I_ = 2.4 mA', '4.7 kΩ', '_V_', 1));
+    [[136, '1  mA to A: up one rung', 'tl', 1.3], [158, '2.4 ÷ 1000 = ' + num(I) + ' A', 't', 1.5],
+      [186, '2  kΩ to Ω: down one rung', 'tl', 1.9], [208, '4.7 × 1000 = ' + num(R) + ' Ω', 't', 2.1],
+      [236, '3  multiply: _V_ = _IR_', 'tl', 2.5], [258, '= ' + num(I) + ' A × ' + num(R) + ' Ω', 't', 2.7], [282, '= ' + num(V) + ' V', 'nv', 3.0]]
+      .forEach((r) => part(A(r[3]), 0, () => tx(124, r[0], r[1], r[2], 'start')));
+    REC.said = 'A ladder of prefixes, each a power of ten: M 10⁶, k 10³, no prefix 1, m 10⁻³, μ 10⁻⁶. Beside it a 4.7 kΩ resistor carrying 2.4 mA. Up a rung the unit is 1000 times bigger, so the number divides by 1000; down a rung, it multiplies. Step 1, mA to A is one rung up: 2.4 ÷ 1000 = ' + num(I) + ' A. Step 2, kΩ to Ω is one rung down: 4.7 × 1000 = ' + num(R) + ' Ω. Step 3, multiply: V = IR = ' + num(I) + ' A × ' + num(R) + ' Ω = ' + num(V) + ' V.';
+  }
+  // The VIR triangle (Dan, 7 Dec: "V at the top, I and R at the bottom. Cover whichever one you want"):
+  // the big triangle, then the three covers in turn, each with what is left and its formula.
+  function triangle(cx, top, w, h, cover, big) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 't';
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rt) + ' ' + r1(bot) + ' L' + r1(L) + ' ' + r1(bot) + ' Z', 'tri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'tri');
+    ln(cx, mid, cx, bot, 'tri');
+    const spot = { V: [cx, mid - h * 0.08], I: [cx - w * 0.16, bot - h * 0.14], R: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const p = spot[k];
+      if (k === cover) box(p[0] - (big ? 14 : 11), p[1] - (big ? 20 : 15), big ? 28 : 22, big ? 26 : 20, 'cover', 4);
+      else tx(p[0], p[1], '_' + k + '_', f);
+    });
+  }
+  function drawTri() {
+    const A = (t) => arr(t);
+    part(A(0.4), 0, () => { triangle(110, 12, 150, 104, null, true); tx(206, 56, 'one over the other:', 'mu', 'start'); tx(206, 74, 'divide', 'tl', 'start'); tx(206, 100, 'side by side:', 'mu', 'start'); tx(206, 118, 'multiply', 'tl', 'start'); });
+    [['V', '_V_ = _I_ × _R_', 1.2], ['I', '_I_ = _V_ ÷ _R_', 1.9], ['R', '_R_ = _V_ ÷ _I_', 2.6]].forEach((c, k) => part(A(c[2]), 0, () => {
+      const cx = 58 + k * 112;
+      triangle(cx, 140, 88, 62, c[0], false);
+      tx(cx, 222, 'cover _' + c[0] + '_', 'mu');
+      tx(cx, 244, c[1], k === 2 ? 'tb nv' : 'tb');
+    }));
+    REC.said = 'The VIR triangle: V at the top, I and R side by side at the bottom. One over the other means divide; side by side means multiply. Cover V and I and R are left: V = I × R. Cover I and V is over R: I = V ÷ R. Cover R and V is over I: R = V ÷ I.';
+  }
+  // Rearranging V = IR for R, worked on an example resistor of its own.
+  function drawRearr() {
+    const A = (t) => arr(t);
+    ladder((k) => A(k < 5 ? 0.4 + 0.1 * k : 0.9), [{ k: 4, a: A(1.9) }]);
+    part(A(0.9), 0, () => resistor('_I_ = 600 μA', num(RE_R / 1000) + ' kΩ', '_V_ = ' + num(RE_V) + ' V', A(2.9)));
+    [[136, '1  cover _R_ in the triangle', 'tl', 1.0], [160, '_V_ over _I_ is left', 'tb', 1.2], [182, '_R_ = _V_ ÷ _I_', 'tb', 1.5],
+      [208, '2  μA to A: up two rungs', 'tl', 1.9], [230, '600 ÷ 1000 ÷ 1000 = ' + num(RE_I) + ' A', 't', 2.1],
+      [252, '_R_ = ' + num(RE_V) + ' V ÷ ' + num(RE_I) + ' A', 't', 2.3],
+      [278, '3  divide, then one rung up', 'tl', 2.6], [300, '= ' + num(RE_R, 0) + ' Ω = ' + num(RE_R / 1000) + ' kΩ', 'nv', 2.9]]
+      .forEach((r) => part(A(r[3]), 0, () => tx(124, r[0], r[1], r[2], 'start')));
+    REC.said = 'The prefix ladder with μ, 10⁻⁶, marked. A resistor with ' + num(RE_V) + ' V across it and 600 μA through it. Step 1, cover R in the VIR triangle, leaving V over I: R = V ÷ I. Step 2, μA to A is two rungs up: 600 ÷ 1000 ÷ 1000 = ' + num(RE_I) + ' A, so R = ' + num(RE_V) + ' V ÷ ' + num(RE_I) + ' A. Step 3, divide: ' + num(RE_R, 0) + ' Ω, and one rung up to kΩ gives ' + num(RE_R / 1000) + ' kΩ.';
+  }
+  function drawRes(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    ladder(() => 1, [{ k: 4, a: 1 }]);
+    resistor('_I_ = 750 μA', c.sv ? num(RES) + ' kΩ' : '?', '_V_ = 1.8 V', c.sv ? B(1.3) : 1);
+    tx(124, 136, '_R_ = _V_ ÷ _I_', 'tb', 'start');
+    [[160, '750 μA = ' + num(si(750, 'μ')) + ' A', 't', 0.1], [184, '_R_ = 1.8 V ÷ ' + num(si(750, 'μ')) + ' A', 't', 0.5],
+      [208, '= ' + num(ohm(1.8, si(750, 'μ')), 0) + ' Ω', 't', 0.9], [232, '= ' + num(RES) + ' kΩ', 'nv', 1.3]]
+      .forEach((r) => part(B(r[3]), 0, () => tx(124, r[0], r[1], r[2], 'start')));
+    REC.said = 'The prefix ladder with μ, 10⁻⁶, marked. A resistor drops 1.8 V with 750 μA flowing through it.' + (c.sv ? ' 750 μA is 0.00075 A, so R = 1.8 ÷ 0.00075 = 2400 Ω, which is 2.4 kΩ.' : ' Its resistance is unknown.');
+  }
+
+  // ---------- rows of b tiles: multiplying adds, dividing takes away, a power of a power ----------
+  const TS = 24, TX = (k) => 18 + k * 28, TMID = (a, b) => (TX(a) + TX(b) + TS) / 2;
+  function tile(x, y, two, gone) {
+    if (gone < 1) { box(x, y, TS, TS, 'tile' + (two ? ' two' : ''), 4); tx(x + TS / 2, y + 17, '_b_', 'tn k-nohalo'); }
+    if (gone > 0) part(gone, 0, () => { box(x, y, TS, TS, 'tile gone', 4); ln(x + 4, y + TS - 4, x + TS - 4, y + 4, 'xo'); });
+  }
+  function drawMul() {
+    const A = (t, dd) => arr(t, dd), m = TL[0], n = TL[1], s = mulI(m, n);
+    const out = 1 - A(1.2, 0.2), sl = trav(1.4, 2.3);
+    for (let k = 0; k < m; k++) part(A(0.4 + 0.06 * k, 0.4), 0, () => tile(TX(k), 46, false, 0));
+    for (let j = 0; j < n; j++) part(A(0.7 + 0.06 * j, 0.4), 0, () => tile(K.lerp(TX(j), TX(m + j), sl), K.lerp(132, 46, sl), true, 0));
+    part(A(0.6) * out, 0, () => { bracketU(TX(0), TX(m - 1) + TS, 76); tx(TMID(0, m - 1), 100, '_b_' + SUP(m), 'big'); tx(TMID(0, m - 1), 118, m + ' copies of _b_', 'mu'); });
+    part(A(0.8) * out, 0, () => { bracketU(TX(0), TX(n - 1) + TS, 162); tx(TMID(0, n - 1), 186, '_b_' + SUP(n), 'big'); });
+    part(A(2.4), 0, () => { bracketU(TX(0), TX(s - 1) + TS, 76); tx(TMID(0, s - 1), 100, '_b_' + SUP(m) + ' × _b_' + SUP(n) + ' = _b_' + SUP(s), 'big'); tx(TMID(0, s - 1), 118, m + ' + ' + n + ' = ' + s, 'mu'); });
+    part(A(2.9), 0, () => { tx(170, 160, 'multiplying adds the indices', 'tl'); tx(170, 184, '_b_' + SUP(m) + ' × _b_' + SUP(n) + ' = _b_' + SUP(s), 'big nv'); });
+    REC.said = 'A row of ' + m + ' b tiles, b' + SUP(m) + ', and a row of ' + n + ', b' + SUP(n) + '. The ' + n + ' slide up and join the row, making ' + s + ': b' + SUP(m) + ' × b' + SUP(n) + ' = b' + SUP(s) + ', because ' + m + ' + ' + n + ' = ' + s + '. Multiplying adds the indices.';
+  }
+  function drawDiv() {
+    const A = (t, dd) => arr(t, dd), s = TL_S, d = TL[2], left = divI(s, d);
+    const gone = A(1.8, 0.4), out = 1 - A(2.3, 0.3);
+    for (let k = 0; k < s; k++) part(A(0.4 + 0.04 * k, 0.4), 0, () => tile(TX(k), 46, false, k >= left ? gone : 0));
+    part(A(0.9) * out, 0, () => { bracketU(TX(0), TX(s - 1) + TS, 76); tx(TMID(0, s - 1), 100, '_b_' + SUP(s), 'big'); });
+    part(A(1.3), 0, () => { bracketO(TX(left), TX(s - 1) + TS, 38); tx(TMID(left, s - 1), 26, '÷ _b_' + SUP(d), 'tb'); });
+    part(A(2.6), 0, () => { bracketU(TX(0), TX(left - 1) + TS, 76); tx(TMID(0, left - 1), 100, '_b_' + SUP(left), 'big'); tx(TMID(0, left - 1), 118, s + ' − ' + d + ' = ' + left, 'mu'); });
+    part(A(3.0), 0, () => { tx(170, 160, 'dividing subtracts the indices', 'tl'); tx(170, 184, '_b_' + SUP(s) + ' ÷ _b_' + SUP(d) + ' = _b_' + SUP(left), 'big nv'); });
+    REC.said = 'A row of ' + s + ' b tiles, b' + SUP(s) + '. Dividing by b' + SUP(d) + ' crosses out ' + d + ' of them, leaving ' + left + ': b' + SUP(s) + ' ÷ b' + SUP(d) + ' = b' + SUP(left) + ', because ' + s + ' − ' + d + ' = ' + left + '. Dividing subtracts the indices.';
+  }
+  function drawPowPow() {
+    const A = (t, dd) => arr(t, dd), p = PP[0], q = PP[1], n = powI(p, q), gx = (g, j) => 18 + g * 112 + j * 28;
+    const out = 1 - A(1.8, 0.2), sl = trav(2.0, 2.7), bp = '_b_' + SUP(p);
+    part(A(1.0), 0, () => tx(170, 28, '(' + bp + ')' + SUP(q) + ' = ' + Array(q).fill(bp).join(' × '), 'big'));
+    for (let g = 0; g < q; g++) for (let j = 0; j < p; j++) part(A(0.4 + 0.15 * g, 0.4), 0, () => tile(K.lerp(gx(g, j), TX(g * p + j), sl), 50, g % 2 === 1, 0));
+    for (let g = 0; g < q; g++) part(A(0.5 + 0.15 * g) * out, 0, () => { bracketU(gx(g, 0), gx(g, p - 1) + TS, 80); tx((gx(g, 0) + gx(g, p - 1) + TS) / 2, 104, bp, 'big'); });
+    part(A(2.7), 0, () => { bracketU(TX(0), TX(n - 1) + TS, 80); tx(TMID(0, n - 1), 104, '_b_' + SUP(n), 'big'); tx(TMID(0, n - 1), 122, Array(q).fill(p).join(' + ') + ' = ' + p + ' × ' + q + ' = ' + n, 'mu'); });
+    part(A(3.1), 0, () => { tx(170, 160, 'a power of a power multiplies the indices', 'tl'); tx(170, 184, '(' + bp + ')' + SUP(q) + ' = _b_' + SUP(n), 'big nv'); });
+    REC.said = '(b' + SUP(p) + ')' + SUP(q) + ' as ' + q + ' groups of ' + p + ' b tiles, one group for each b' + SUP(p) + '. They join into a row of ' + n + ': ' + Array(q).fill(p).join(' + ') + ' = ' + p + ' × ' + q + ' = ' + n + '. So (b' + SUP(p) + ')' + SUP(q) + ' = b' + SUP(n) + '. A power of a power multiplies the indices.';
+  }
+
+  // ---------- screen 4: a line of indices ----------
+  const IXP = (v) => 30 + (v + 4) * 56;
+  function bez(P0, C, P1, t) { const u = 1 - t; return [u * u * P0[0] + 2 * u * t * C[0] + t * t * P1[0], u * u * P0[1] + 2 * u * t * C[1] + t * t * P1[1]]; }
+  function hopPath(H, p) {
+    let d = 'M' + r1(H[0][0]) + ' ' + r1(H[0][1]);
+    for (let k = 1; k <= 24; k++) { const q = bez(H[0], H[1], H[2], p * k / 24); d += ' L' + r1(q[0]) + ' ' + r1(q[1]); }
+    return d;
+  }
+  function drawIdx(d, st, c) {
+    const run = c.sv && c.run;
+    const p1 = c.sv ? (run ? trav(0.1, 1.4) : 1) : 0, under = mulI(3, 0.5);
+    const B = (t) => (c.sv ? (run ? arr(t) : 1) : 0);
+    tx(170, 40, '√_y_ ÷ (_y_³ × _y_⁰·⁵)', 'big');
+    ln(IXP(-4) - 8, 130, IXP(1) + 8, 130, 'ax');
+    for (let k = 0; k <= 10; k++) {
+      const v = -4 + k / 2, w = k % 2 === 0;
+      ln(IXP(v), 130 - (w ? 6 : 3), IXP(v), 130 + (w ? 6 : 3), 'ax');
+      if (w) tx(IXP(v), 152, num(v), 'tk');
+    }
+    tx(IXP(-4) - 8, 198, 'index of _y_', 'at', 'start');
+    tx(IXP(0.5), 176, '√_y_ = _y_⁰·⁵', 'tb');
+    const H1 = [[IXP(0.5), 130], [IXP((0.5 + IDX) / 2), 56], [IXP(IDX), 130]];
+    if (p1 > 0.001) pth(hopPath(H1, p1), 'hop');
+    part(B(0.6), 0, () => tx(IXP((0.5 + IDX) / 2), 86, '÷ _y_' + SUP(under) + ' (3 + 0.5)', 'nv'));
+    let pos = [IXP(0.5), 130];
+    if (c.sv) pos = p1 < 1 ? bez(H1[0], H1[1], H1[2], p1) : [IXP(IDX), 130];
+    if (c.sv) circ(IXP(0.5), 130, 5, 'pt');
+    circ(pos[0], pos[1], 6, 'rd');
+    part(B(1.4), 0, () => tx(IXP(IDX), 176, '_y_⁻³', 'big nv'));
+    REC.said = 'A line of indices from −4 to 1. √y is y⁰·⁵, marked at 0.5.' + (c.sv ? ' Underneath, y³ × y⁰·⁵ is y³·⁵, because 3 + 0.5 = 3.5. Dividing by y³·⁵ hops back 3.5 in one go, from 0.5 to −3: y⁻³.' : '');
+  }
+
+  // The index ladder: each step down divides by x, so x⁰ = 1 and x⁻¹ = 1 ÷ x; the prefix m is the same idea.
+  function drawLadder() {
+    const A = (t) => arr(t), e = -PRE.m;
+    const rows = [['_x_²', '_x_ × _x_'], ['_x_¹', '_x_'], ['_x_⁰', '1'], ['_x_⁻¹', '1 ÷ _x_'], ['_x_⁻²', '1 ÷ _x_²']];
+    rows.forEach((r, k) => part(A(0.4 + 0.3 * k), 0, () => {
+      const y = 30 + 32 * k;
+      box(96, y - 19, 168, 26, 'rung', 6);
+      tx(130, y, r[0], 'big');
+      tx(210, y, '= ' + r[1], 't');
+      if (k > 0) { arrow(70, y - 32 + 2, 70, y - 8); tx(62, y - 12, '÷ _x_', 'mu', 'end'); }
+    }));
+    part(A(2.2), 0, () => tx(16, 196, 'you know one already: the prefix m', 'tl', 'start'));
+    part(A(2.5), 0, () => tx(170, 222, '10' + SUP(-e) + ' = 1 ÷ 10' + SUP(e) + ' = 1 ÷ ' + Math.pow(10, e), 'big nv'));
+    REC.said = 'A ladder of powers of x: x² = x × x, x¹ = x, x⁰ = 1, x⁻¹ = 1 ÷ x and x⁻² = 1 ÷ x², each step down dividing by x. Below, the prefix m you already know: 10' + SUP(-e) + ' = 1 ÷ 10' + SUP(e) + ' = 1 ÷ ' + Math.pow(10, e) + '.';
+  }
+  // A half power, in three numbered steps: what times itself gives x? Two halves add to a whole, so x^0.5 = √x.
+  // Then 9^0.5 = 3, shown as a square of nine tiles with sides of three.
+  function drawHalf() {
+    const A = (t) => arr(t), h = '_x_' + SUP(0.5), n = HALF_R, TT = 26, X0 = 52, Y0 = 244;
+    part(A(0.4), 0, () => tx(16, 24, '1  ask: what times itself gives _x_?', 'tl', 'start'));
+    part(A(0.6), 0, () => { tx(170, 52, '? × ? = _x_', 'big'); tx(170, 74, 'that number is √_x_, the square root', 'mu'); });
+    part(A(1.1), 0, () => tx(16, 108, '2  add the indices: two halves make a whole', 'tl', 'start'));
+    part(A(1.3), 0, () => { tx(170, 134, h + ' × ' + h + ' = _x_' + SUP(0.5 + 0.5), 'big'); tx(170, 156, num(0.5) + ' + ' + num(0.5) + ' = ' + num(0.5 + 0.5), 'mu'); });
+    part(A(1.8), 0, () => tx(16, 190, '3  so ' + h + ' is the square root', 'tl', 'start'));
+    part(A(2.0), 0, () => tx(170, 216, h + ' = √_x_', 'big nv'));
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) part(A(2.4 + 0.04 * (r * n + k), 0.4), 0, () => box(X0 + k * TT, Y0 + r * TT, TT - 3, TT - 3, 'tile', 4));
+    part(A(2.8), 0, () => { tx(X0 + n * TT / 2 - 1.5, Y0 + n * TT + 18, String(n), 'tb'); tx(X0 - 10, Y0 + n * TT / 2 + 5, String(n), 'tb', 'end'); });
+    part(A(3.0), 0, () => { tx(236, Y0 + 32, HALF + SUP(0.5) + ' = √' + HALF + ' = ' + n, 'big nv'); tx(236, Y0 + 56, 'because ' + n + ' × ' + n + ' = ' + HALF, 'mu'); });
+    REC.said = 'Step 1, ask what times itself gives x: that number is √x, the square root. Step 2, add the indices: x⁰·⁵ × x⁰·⁵ = x¹, because 0.5 + 0.5 = 1. Step 3, so x⁰·⁵ is the square root: x⁰·⁵ = √x. Below, a square of ' + HALF + ' tiles with sides of ' + n + ': ' + HALF + '⁰·⁵ = √' + HALF + ' = ' + n + ', because ' + n + ' × ' + n + ' = ' + HALF + '.';
+  }
+  // A root and a negative power, worked on x in three numbered steps, the expression written again
+  // after each; then the one hop on the line of indices, from 0.5 back to −2.5.
+  function drawNeg() {
+    const A = (t) => arr(t), p = trav(2.2, 3.0), top = mulI(NEG_U[0], NEG_U[1]), Y = 250;
+    const under = '(_x_' + SUP(NEG_U[0]) + ' × _x_' + SUP(NEG_U[1]) + ')';
+    part(A(0.4), 0, () => tx(170, 30, '√_x_ ÷ ' + under, 'big'));
+    part(A(0.8), 0, () => tx(16, 62, '1  write √_x_ as _x_' + SUP(0.5), 'tl', 'start'));
+    part(A(1.0), 0, () => tx(170, 86, '_x_' + SUP(0.5) + ' ÷ ' + under, 'big'));
+    part(A(1.4), 0, () => tx(16, 118, '2  add underneath: ' + num(NEG_U[0]) + ' + ' + num(NEG_U[1]) + ' = ' + num(top), 'tl', 'start'));
+    part(A(1.6), 0, () => tx(170, 142, '_x_' + SUP(0.5) + ' ÷ _x_' + SUP(top), 'big'));
+    part(A(2.0), 0, () => tx(16, 174, '3  subtract: ' + num(0.5) + ' − ' + num(top) + ' = ' + num(NEG_I), 'tl', 'start'));
+    part(A(2.9), 0, () => tx(170, 198, '_x_' + SUP(NEG_I) + ' = 1 ÷ _x_' + SUP(-NEG_I), 'big nv'));
+    ln(IXP(-4) - 8, Y, IXP(1) + 8, Y, 'ax');
+    for (let k = 0; k <= 10; k++) {
+      const v = -4 + k / 2, w = k % 2 === 0;
+      ln(IXP(v), Y - (w ? 6 : 3), IXP(v), Y + (w ? 6 : 3), 'ax');
+      if (w) tx(IXP(v), Y + 22, num(v), 'tk');
+    }
+    tx(IXP(1) + 8, Y + 46, 'index of _x_', 'at', 'end');
+    const H = [[IXP(0.5), Y], [IXP(0.5 - top / 2), Y - 54], [IXP(NEG_I), Y]];
+    if (p > 0.001) pth(hopPath(H, p), 'hop');
+    part(A(2.4), 0, () => tx(IXP(0.5 - top / 2), Y - 31, '÷ _x_' + SUP(top), 'nv'));
+    part(A(1.0), 0, () => {
+      if (p > 0.001) circ(IXP(0.5), Y, 5, 'pt');
+      const pos = p <= 0.001 ? [IXP(0.5), Y] : p < 1 ? bez(H[0], H[1], H[2], p) : [IXP(NEG_I), Y];
+      circ(pos[0], pos[1], 6, 'rd');
+    });
+    part(A(2.9), 0, () => tx(IXP(NEG_I), Y + 46, '_x_' + SUP(NEG_I), 'tb'));
+    REC.said = 'Step 1, write √x as x⁰·⁵: x⁰·⁵ ÷ (x' + SUP(NEG_U[0]) + ' × x' + SUP(NEG_U[1]) + '). Step 2, add the indices underneath, ' + num(NEG_U[0]) + ' + ' + num(NEG_U[1]) + ' = ' + num(top) + ': x⁰·⁵ ÷ x' + SUP(top) + '. Step 3, subtract, 0.5 − ' + num(top) + ' = ' + num(NEG_I) + ': x' + SUP(NEG_I) + ' = 1 ÷ x' + SUP(-NEG_I) + '. Below, a line of indices from −4 to 1: dividing by x' + SUP(top) + ' hops back ' + num(top) + ' from 0.5 to ' + num(NEG_I) + '.';
+  }
+
+  // ---------- screen 5: a log is an index ----------
+  const ROLE = ['base', 'index', 'result'];
+  function eqn(list, cx, y, aBars) {
+    const ws = list.map((t) => tw(t.s, 'eq')), tot = ws.reduce((s, w, k) => s + w + (list[k].g || 0), 0);
+    let x = cx - tot / 2;
+    const bars = [];
+    list.forEach((t, k) => { x += t.g || 0; tx(x, y, t.s, 'eq', 'start'); if (t.r != null) bars.push([x, ws[k], t.r]); x += ws[k]; });
+    part(aBars, 0, () => bars.forEach((b) => box(b[0], y + 8, b[1], 5, 'role r' + b[2], 2)));
+  }
+  function drawLogs() {
+    const A = (t) => arr(t), aB = A(1.2);
+    part(A(0.4), 0, () => eqn([{ s: '2', r: 0 }, { s: '³', r: 1 }, { s: '=', g: 10 }, { s: '8', g: 10, r: 2 }], 78, 46, aB));
+    part(A(0.8), 0, () => { eqn([{ s: 'log' }, { s: '₂', r: 0 }, { s: '8', g: 8, r: 2 }, { s: '=', g: 10 }, { s: '3', g: 10, r: 1 }], 252, 46, aB); tx(153, 42, 'same as', 'mu'); });
+    part(aB, 0, () => {
+      const wk = ROLE.map((s) => 21 + tw(s, 'mu')), tot = wk.reduce((s, w) => s + w, 0) + 18 * (ROLE.length - 1);
+      let x = 170 - tot / 2;
+      ROLE.forEach((s, k) => { box(x, 80, 16, 5, 'role r' + k, 2); tx(x + 21, 86, s, 'mu', 'start'); x += wk[k] + 18; });
+    });
+    part(A(1.8), 0, () => { tx(170, 118, 'no base written means base 10', 'tl'); tx(170, 140, 'log 100 = ' + num(Math.log10(100)) + ', because 10² = 100', 't'); });
+    REC.said = '2³ = 8 beside log₂ 8 = 3, with the base 2, the index 3 and the result 8 marked in both. With no base written, the base is 10: log 100 = 2, because 10² = 100.';
+  }
+  // The power rule: the power drops down to the front, then a number already there multiplies it.
+  function drawLogPow() {
+    const A = (t) => arr(t), Lk = (n, k) => (n === 1 ? '' : n + ' ') + 'log _p_' + SUP(k);
+    const y = 46, w1 = tw('log p²', 'big'), xa = 34, xb = 206;
+    part(A(0.4), 0, () => { tx(xa, y, 'log _p_²', 'big', 'start'); tx(xa + w1 + 22, y, '=', 'big'); });
+    // The ² hops down to the front of the right-hand side.
+    const hop = trav(0.9, 1.7);
+    if (hop > 0.001) {
+      const P0 = [xa + w1 - 3, y - 18], C = [(xa + w1 + xb) / 2, y - 44], P1 = [xb + 4, y - 18];
+      pth(hopPath([P0, C, P1], hop), 'hop');
+      if (hop >= 1) arrow(P1[0] - 5, P1[1] - 7, P1[0], P1[1] - 1);
+    }
+    part(A(1.7), 0, () => tx(xb, y, '2 log _p_', 'big nv', 'start'));
+    part(A(2.0), 0, () => { tx(170, 84, 'the power drops to the front and multiplies', 'mu'); tx(170, 116, Lk(1, 3) + ' = 3 log _p_', 't'); });
+    part(A(2.6), 0, () => tx(16, 164, 'a number already in front: multiply the two', 'tl', 'start'));
+    part(A(2.9), 0, () => { tx(16, 190, Lk(LG.a[0], LG.a[1]) + ' = ' + LG.a[0] + ' × ' + LG.a[1] + ' log _p_ = ' + LG_A + ' log _p_', 't', 'start');
+      tx(16, 216, Lk(LG.b[0], LG.b[1]) + ' = ' + LG.b[0] + ' × ' + LG.b[1] + ' log _p_ = ' + LG_B + ' log _p_', 't', 'start'); });
+    REC.said = 'log p² = 2 log p: the power 2 hops down to the front. The power drops to the front and multiplies, so log p³ = 3 log p. A number already in front multiplies it: ' + LG.a[0] + ' log p² = ' + LG.a[0] + ' × ' + LG.a[1] + ' log p = ' + LG_A + ' log p, and ' + LG.b[0] + ' log p³ = ' + LG.b[0] + ' × ' + LG.b[1] + ' log p = ' + LG_B + ' log p.';
+  }
+  // The worked question in three numbered steps, the fraction written again after each.
+  function frac(cx, y, top, bot, cls) {
+    const w = Math.max(tw(top, cls), tw(bot, cls)) + 16;
+    tx(cx, y, top, cls); ln(cx - w / 2, y + 11, cx + w / 2, y + 11, 'fbar'); tx(cx, y + 33, bot, cls);
+  }
+  function drawLogWork() {
+    const A = (t) => arr(t), Lp = (n) => n + ' log _p_', Lk = (n, k) => n + ' log _p_' + SUP(k), top = LG_A - LG_B;
+    part(A(0.4), 0, () => frac(170, 26, Lk(LG.a[0], LG.a[1]) + ' − ' + Lk(LG.b[0], LG.b[1]), Lp(LG.d), 'big'));
+    part(A(1.1), 0, () => { tx(16, 98, '1  drop each power to the front', 'tl', 'start'); frac(170, 122, Lp(LG_A) + ' − ' + Lp(LG_B), Lp(LG.d), 't'); });
+    part(A(1.9), 0, () => { tx(16, 184, '2  treat log _p_ like _x_: ' + LG_A + '_x_ − ' + LG_B + '_x_ = ' + top + '_x_', 'tl', 'start'); frac(170, 208, Lp(top), Lp(LG.d), 't'); });
+    part(A(2.7), 0, () => { tx(16, 270, '3  log _p_ cancels, leaving the numbers', 'tl', 'start'); frac(150, 296, String(top), String(LG.d), 'big'); tx(176, 307, '= ' + num(LG_V), 'big nv', 'start'); });
+    REC.said = 'The fraction ' + LG.a[0] + ' log p² − ' + LG.b[0] + ' log p³ over ' + LG.d + ' log p. Step 1, drop each power to the front: ' + LG_A + ' log p − ' + LG_B + ' log p over ' + LG.d + ' log p. Step 2, treat log p like x, ' + LG_A + 'x − ' + LG_B + 'x = ' + top + 'x: ' + top + ' log p over ' + LG.d + ' log p. Step 3, log p cancels: ' + top + ' over ' + LG.d + ' = ' + num(LG_V) + '.';
+  }
+  function drawLogq(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    tx(170, 40, '5 log _m_⁴ − 3 log _m_²', 'big');
+    ln(70, 54, 270, 54, 'fbar');
+    tx(170, 80, '2 log _m_³', 'big');
+    const a = powI(4, 5), b = powI(2, 3), dn = powI(3, 2), top = a - b, Lm = (n) => n + ' log _m_';
+    if (c.sv) {
+      part(B(0.1), 0, () => tx(16, 112, '1  drop each power to the front', 'tl', 'start'));
+      part(B(0.3), 0, () => frac(170, 136, Lm(a) + ' − ' + Lm(b), Lm(dn), 't'));
+      part(B(0.6), 0, () => tx(16, 194, '2  combine the top: ' + Lm(top) + ' over ' + Lm(dn), 'tl', 'start'));
+      part(B(0.8), 0, () => frac(170, 218, Lm(top), Lm(dn), 't'));
+      part(B(1.0), 0, () => tx(16, 276, '3  log _m_ cancels: ' + top + ' ÷ ' + dn + ' = ' + num(LOGV, 2), 'tl', 'start'));
+      part(B(1.2), 0, () => { frac(150, 298, String(top), String(dn), 'big'); tx(176, 309, '= ' + num(LOGV, 2), 'big nv', 'start'); });
+    }
+    REC.said = 'The fraction 5 log m⁴ − 3 log m² over 2 log m³.' + (c.sv ? ' Step 1, drop each power to the front: ' + a + ' log m − ' + b + ' log m over ' + dn + ' log m. Step 2, combine the top: ' + top + ' log m over ' + dn + ' log m. Step 3, log m cancels: ' + top + ' ÷ ' + dn + ' = ' + num(LOGV, 2) + '.' : '');
+  }
+
+  // ---------- screen 7: the strip's test points and the line l = mF + c ----------
+  const VF = { x0: 0, x1: 32, xg: 4, xl: 4, y0: 0, y1: 120, yg: 20, yl: 20 };
+  function fitNow() {
+    if (phase === 'open') { reg(0.8, 3.6); if (T !== Infinity) return fitAt(T); }
+    return { m: gradCtl.get(), c: icptCtl.get() };
+  }
+  function drawFit() {
+    const G = geo(VF), s = fitNow(), t = tally(s.m, s.c, 0.05);
+    grid(G, 'Load _F_ (N)', 'Length _L_ (cm)');
+    PTS.forEach((p) => {
+      const r = p[1] - lineAt(s.m, s.c, p[0]);
+      if (Math.abs(r) <= 0.05) return;
+      ln(G.px(p[0]), G.py(p[1]), G.px(p[0]), G.py(K.clamp(lineAt(s.m, s.c, p[0]), VF.y0, VF.y1)), 'stk ' + (r > 0 ? 'up' : 'dn'));
+    });
+    const cl = clipLine(s, VF);
+    if (cl) ln(G.px(cl[0]), G.py(cl[1]), G.px(cl[2]), G.py(cl[3]), 'ln');
+    // The step triangle: a run of 4 N and the rise the gradient gives. It sits from 4 N to 8 N under the
+    // line; when the readings hang below the line, their sticks fill that space, so it moves above the
+    // line from 8 N to 12 N, rise first, where no stick reaches.
+    if (s.m >= 0.5) {
+      const flip = t.on < PTS.length && PTS[1][1] - lineAt(s.m, s.c, 8) < -0.05;
+      const Fa = flip ? 8 : 4, ya = lineAt(s.m, s.c, Fa), yb = lineAt(s.m, s.c, Fa + 4);
+      const O = [G.px(Fa), G.py(ya)], Cn = flip ? [G.px(Fa), G.py(yb)] : [G.px(Fa + 4), G.py(ya)], Tp = [G.px(Fa + 4), G.py(yb)];
+      pth('M' + r1(O[0]) + ' ' + r1(O[1]) + ' L' + r1(Cn[0]) + ' ' + r1(Cn[1]) + ' L' + r1(Tp[0]) + ' ' + r1(Tp[1]) + ' Z', 'tri');
+      if (flip) { arrow(O[0], O[1], O[0], Cn[1] + 2); arrow(Cn[0], Cn[1], Tp[0] - 2, Cn[1]); }
+      else { arrow(O[0], O[1], Cn[0], O[1]); arrow(Cn[0], Cn[1], Cn[0], Tp[1] + 2); }
+      // Each label takes the first place clear of every stick, point, the line and the label before it.
+      const cols = PTS.map((q) => { const yp = G.py(q[1]), yl = G.py(K.clamp(lineAt(s.m, s.c, q[0]), VF.y0, VF.y1)); return { x: G.px(q[0]), y0: Math.min(yp, yl) - 7, y1: Math.max(yp, yl) + 7 }; });
+      const lineY = (x) => G.py(lineAt(s.m, s.c, VF.x0 + (x - ML) / PW * (VF.x1 - VF.x0)));
+      const taken = [];
+      const clear = (x0, x1, yb0) => {
+        const top = yb0 - 12, bot = yb0 + 4;
+        if (top < MT || bot > MT + PH || x0 < ML + 2 || x1 > ML + PW) return false;
+        if (cols.some((k) => k.x >= x0 - 4 && k.x <= x1 + 4 && k.y1 >= top && k.y0 <= bot)) return false;
+        if (taken.some((b) => b[0] <= x1 + 4 && b[1] >= x0 - 4 && b[2] <= bot + 2 && b[3] >= top - 2)) return false;
+        const la = lineY(x0), lb = lineY(x1);
+        return !(Math.max(la, lb) >= top - 3 && Math.min(la, lb) <= bot + 3);
+      };
+      const label = (str, cands) => {
+        const w = tw(str, 'nv'), from = (c) => (c[2] === 'end' ? c[0] - w : c[2] === 'middle' ? c[0] - w / 2 : c[0]);
+        const c = cands.find((k) => clear(from(k), from(k) + w, k[1])) || cands[0];
+        taken.push([from(c), from(c) + w, c[1] - 12, c[1] + 4]);
+        tx(c[0], c[1], str, 'nv', c[2]);
+      };
+      const rise = num(Math.round(4 * s.m * 10) / 10) + ' cm';
+      if (flip) {
+        const h = O[1] - Cn[1], mid = (Cn[0] + Tp[0]) / 2;
+        label(rise, [[O[0] - 8, h > 26 ? (O[1] + Cn[1]) / 2 + 5 : Cn[1] - 6, 'end'], [O[0] - 8, Cn[1] - 6, 'end'], [O[0] - 8, Cn[1] - 22, 'end']]);
+        label('4 N', [[mid, Cn[1] - 8, 'middle'], [mid, Cn[1] - 24, 'middle']]);
+      } else {
+        const h = Cn[1] - Tp[1], mid = (O[0] + Cn[0]) / 2;
+        label(rise, [[Cn[0] + 8, h > 26 ? (Cn[1] + Tp[1]) / 2 + 5 : Tp[1] - 6, 'start'], [Cn[0] + 8, Tp[1] - 6, 'start'], [Cn[0] + 8, Cn[1] + 18, 'start']]);
+        const low = O[1] + 21 > MT + PH - 4;
+        label('4 N', [[mid, low ? O[1] - 8 : O[1] + 19, 'middle'], [mid, O[1] + 34, 'middle']]);
+      }
+    }
+    // The intercept: where the line meets F = 0.
+    const yc = G.py(s.c);
+    circ(ML, yc, 6, 'pt'); circ(ML, yc, 2.5, 'ptc');
+    tx(ML + 9, yc + 18 <= MT + PH - 4 ? yc + 18 : yc - 9, '_c_', 'nv', 'start');
+    PTS.forEach((p) => {
+      circ(G.px(p[0]), G.py(p[1]), 5, 'rd');
+      if (Math.abs(p[1] - lineAt(s.m, s.c, p[0])) <= 0.05) circ(G.px(p[0]), G.py(p[1]), 9, 'onr');
+    });
+    REC.tally = t;
+    REC.fit = s;
+    const p = K.params();
+    // The law under the graph, as the sliders set it.
+    REC.rows = [{ s: 'Law: `_L_ = ' + num(p.grad) + '_F_ + ' + num(p.icpt) + '`' + (t.on === PTS.length ? ', through all seven points' : ''), a: 1, end: true }];
+    REC.said = 'The strip\'s seven test points, from 45 cm at 4 N to 99 cm at 28 N, and the line L = ' + num(p.grad) + 'F + ' + num(p.icpt) + '. ' + t.on + ' of the 7 points sit on it, ' + t.up + ' above it and ' + t.dn + ' below it.';
+  }
+  // Two readings fix the strip's law: take one from the other, then put m back.
+  function drawTwo() {
+    const A = (t) => arr(t), P0 = PTS[0], P1 = PTS[PTS.length - 1], L = ST_L, dl = P1[1] - P0[1], dF = P1[0] - P0[0], mc = clean(L.a * P0[0]);
+    part(A(0.4), 0, () => tx(16, 24, '1  put each reading into _L_ = _mF_ + _c_', 'tl', 'start'));
+    part(A(0.6), 0, () => { tx(170, 52, P1[1] + ' = ' + P1[0] + '_m_ + _c_', 'big'); tx(170, 80, P0[1] + ' = ' + P0[0] + '_m_ + _c_', 'big'); });
+    part(A(1.2), 0, () => tx(16, 118, '2  take one from the other: _c_ cancels', 'tl', 'start'));
+    part(A(1.4), 0, () => { tx(170, 146, dl + ' = ' + dF + '_m_', 'big'); tx(170, 170, 'so _m_ = ' + dl + ' ÷ ' + dF + ' = ' + num(L.a), 't'); });
+    part(A(2.0), 0, () => tx(16, 206, '3  put _m_ back into ' + P0[1] + ' = ' + P0[0] + '_m_ + _c_', 'tl', 'start'));
+    part(A(2.2), 0, () => { tx(170, 232, P0[1] + ' = ' + num(L.a) + ' × ' + P0[0] + ' + _c_ = ' + num(mc) + ' + _c_', 't'); tx(170, 256, 'so _c_ = ' + P0[1] + ' − ' + num(mc) + ' = ' + num(L.b) + ' cm', 't'); });
+    part(A(2.8), 0, () => tx(170, 292, '_L_ = ' + num(L.a) + '_F_ + ' + num(L.b), 'big nv'));
+    REC.said = 'Step 1, put each reading into L = mF + c: ' + P1[1] + ' = ' + P1[0] + 'm + c and ' + P0[1] + ' = ' + P0[0] + 'm + c. Step 2, take one from the other and c cancels: ' + dl + ' = ' + dF + 'm, so m = ' + num(L.a) + '. Step 3, put m back: ' + P0[1] + ' = ' + num(L.a) + ' × ' + P0[0] + ' + c = ' + num(mc) + ' + c, so c = ' + num(L.b) + ' cm. The law is L = ' + num(L.a) + 'F + ' + num(L.b) + '.';
+  }
+  function drawPulley(d, st, c) {
+    const VP = { x0: 0, x1: 80, xg: 10, xl: 10, y0: 0, y1: 50, yg: 10, yl: 10 }, G = geo(VP), L = PUL_L;
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    grid(G, 'Load _W_ (N)', 'Effort _P_ (N)');
+    const cl = clipLine({ m: L.a, c: L.b }, VP);
+    if (cl) ln(G.px(cl[0]), G.py(cl[1]), G.px(cl[2]), G.py(cl[3]), 'ln');
+    const P = PUL[0], Q = PUL[1], O = [G.px(P[0]), G.py(P[1])], Cn = [G.px(Q[0]), G.py(P[1])], Tp = [G.px(Q[0]), G.py(Q[1])];
+    if (c.sv) {
+      part(B(0.1), 0, () => {
+        pth('M' + r1(O[0]) + ' ' + r1(O[1]) + ' L' + r1(Cn[0]) + ' ' + r1(Cn[1]) + ' L' + r1(Tp[0]) + ' ' + r1(Tp[1]) + ' Z', 'tri');
+        arrow(O[0], O[1], Cn[0] - 6, O[1]);
+        tx((O[0] + Cn[0]) / 2, O[1] + 19, num(Q[0] - P[0]) + ' N', 'nv');
+      });
+      part(B(0.5), 0, () => { arrow(Cn[0], Cn[1], Cn[0], Tp[1] + 8); tx(Cn[0] + 9, (Cn[1] + Tp[1]) / 2 + 5, num(Q[1] - P[1]) + ' N', 'nv', 'start'); });
+      part(B(1.0), 0, () => tx(ML + 8, MT + 20, '_a_ = ' + num(Q[1] - P[1]) + ' ÷ ' + num(Q[0] - P[0]) + ' = ' + num(L.a), 'nv', 'start'));
+      part(B(1.4), 0, () => {
+        circ(ML, G.py(L.b), 6, 'pt'); circ(ML, G.py(L.b), 2.5, 'ptc');
+        ln(47, G.py(L.b) - 7, 56, 220, 'ldr');
+        tx(54, 214, '_b_ = ' + num(L.b) + ' N', 'nv', 'start');
+      });
+    }
+    PUL.forEach((p) => circ(G.px(p[0]), G.py(p[1]), 5.5, 'rd'));
+    tx(O[0] - 8, O[1] - 9, '(40, 25)', 'tb', 'end');
+    tx(Tp[0] - 8, Tp[1] - 9, '(70, 43)', 'tb', 'end');
+    REC.said = 'A lifting pulley\'s two readings, 25 N of effort at 40 N of load and 43 N at 70 N, with the straight line through them.' + (c.sv ? ' The rise is 18 N over a run of 30 N, so a = 18 ÷ 30 = 0.6. Carried back to no load, the line gives b = 1 N.' : '');
+  }
+
+  // ---------- grouping as an area, in three numbered steps ----------
+  function drawArea() {
+    const A = (t) => arr(t), sl = trav(1.9, 2.7);
+    const X = [80, 180, 320], Y = [44, 104, 144];
+    [[0, 0, '2_ax_', 'fa'], [1, 0, '6_ay_', 'fa'], [0, 1, '_bx_', 'fb'], [1, 1, '3_by_', 'fb']].forEach((p, k) => part(A(0.4 + 0.15 * k), 0, () => {
+      const dx = (p[0] ? 16 : -16) * (1 - sl), dy = (p[1] ? 10 : -10) * (1 - sl);
+      const x = X[p[0]] + dx, y = Y[p[1]] + dy, w = X[p[0] + 1] - X[p[0]], h = Y[p[1] + 1] - Y[p[1]];
+      box(x, y, w, h, 'part ' + p[3], 4);
+      tx(x + w / 2, y + h / 2 + 6, p[2], 'big k-nohalo');
+    }));
+    part(A(2.8), 0, () => { tx(130, 28, '_x_', 'tb'); tx(250, 28, '3_y_', 'tb'); tx(70, 79, '2_a_', 'tb', 'end'); tx(70, 129, '_b_', 'tb', 'end'); });
+    [[178, '1  pair them up', 'tl', 'start', 1.0], [200, '(2_ax_ + 6_ay_) + (_bx_ + 3_by_)', 't', 'middle', 1.2],
+      [230, '2  take out each pair\'s factor', 'tl', 'start', 1.7], [252, '2_a_(_x_ + 3_y_) + _b_(_x_ + 3_y_)', 't', 'middle', 1.9],
+      [282, '3  take out the shared bracket', 'tl', 'start', 2.6], [306, '(2_a_ + _b_)(_x_ + 3_y_)', 'big nv', 'middle', 2.9]]
+      .forEach((r) => part(A(r[4]), 0, () => tx(r[3] === 'start' ? 16 : 170, r[0], r[1], r[2], r[3])));
+    REC.said = 'Four parts, 2ax, 6ay, bx and 3by. Step 1, pair them up: (2ax + 6ay) + (bx + 3by). Step 2, take out each pair\'s factor: 2a(x + 3y) + b(x + 3y). Step 3, take out the shared bracket: (2a + b)(x + 3y). The parts slide together into one rectangle, 2a + b tall and x + 3y wide.';
+  }
+  function drawFactor(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    const T3 = [[14, '7_c_', '[c] × 7'], [130, '14_ac_', '[c] × 14_a_'], [246, '3_cd_', '[c] × 3_d_']];
+    T3.forEach((t) => { box(t[0], 22, 80, 52, 'part fa', 6); tx(t[0] + 40, 55, t[1], 'big k-nohalo'); });
+    tx(112, 55, '+', 'big'); tx(228, 55, '−', 'big');
+    if (c.sv) {
+      T3.forEach((t, k) => part(B(0.1 + 0.25 * k), 0, () => tx(t[0] + 40, 106, t[2], 't')));
+      part(B(0.9), 0, () => tx(170, 150, '[c](7 + 14_a_ − 3_d_)', 'big'));
+      part(B(1.2), 0, () => tx(170, 176, 'expands back to 7_c_ + 14_ac_ − 3_cd_', 'mu'));
+    }
+    REC.said = 'Three terms as tiles: 7c, plus 14ac, minus 3cd.' + (c.sv ? ' Each is c times something: c × 7, c × 14a and c × 3d. So the whole is c(7 + 14a − 3d).' : '');
+  }
+
+  // A common factor taken out, worked on x in three numbered steps.
+  function drawCommon() {
+    const A = (t) => arr(t), XC = [54, 170, 286];
+    const T3 = [[14, CF[0] + '_x_', '[x] × ' + CF[0], String(CF[0])], [130, CF[1] + '_xy_', '[x] × ' + CF[1] + '_y_', CF[1] + '_y_'], [246, CF[2] + '_xz_', '[x] × ' + CF[2] + '_z_', CF[2] + '_z_']];
+    const signs = (y) => { tx(112, y, '+', 't'); tx(228, y, '−', 't'); };
+    T3.forEach((t, k) => part(A(0.4 + 0.15 * k), 0, () => { box(t[0], 22, 80, 52, 'part fa', 6); tx(t[0] + 40, 55, t[1], 'big k-nohalo'); }));
+    part(A(0.8), 0, () => { tx(112, 55, '+', 'big'); tx(228, 55, '−', 'big'); });
+    part(A(1.1), 0, () => tx(16, 104, '1  find what every term shares', 'tl', 'start'));
+    part(A(1.3), 0, () => { T3.forEach((t, k) => tx(XC[k], 128, t[2], 't')); signs(128); });
+    part(A(1.9), 0, () => tx(16, 162, '2  divide each term by _x_', 'tl', 'start'));
+    part(A(2.1), 0, () => { T3.forEach((t, k) => tx(XC[k], 186, t[3], 't')); signs(186); });
+    part(A(2.6), 0, () => tx(16, 220, '3  write _x_ in front of a bracket', 'tl', 'start'));
+    part(A(2.8), 0, () => tx(170, 248, '[x](' + CF[0] + ' + ' + CF[1] + '_y_ − ' + CF[2] + '_z_)', 'big'));
+    part(A(3.2), 0, () => tx(170, 272, 'expands back to ' + CF[0] + '_x_ + ' + CF[1] + '_xy_ − ' + CF[2] + '_xz_', 'mu'));
+    REC.said = 'Three terms as tiles: ' + CF[0] + 'x, plus ' + CF[1] + 'xy, minus ' + CF[2] + 'xz. Step 1, find what every term shares: x × ' + CF[0] + ', x × ' + CF[1] + 'y and x × ' + CF[2] + 'z. Step 2, divide each term by x: ' + CF[0] + ', ' + CF[1] + 'y and ' + CF[2] + 'z. Step 3, write x in front of a bracket: x(' + CF[0] + ' + ' + CF[1] + 'y − ' + CF[2] + 'z).';
+  }
+  // Factorising x² + 5x − 36: the pairs that make 36, the one that adds to 5, the brackets.
+  function drawFactQ() {
+    const A = (t) => arr(t), c = Math.abs(QA[2]), p = QA_P[0], q = QA_P[1], pairs = [];
+    for (let k = 1; k * k <= c; k++) if (c % k === 0) pairs.push([k, c / k]);
+    const w = 60, gap = 6, x0 = (340 - pairs.length * w - (pairs.length - 1) * gap) / 2, hk = pairs.findIndex((r) => r[0] === Math.min(Math.abs(p), Math.abs(q)));
+    part(A(0.4), 0, () => tx(170, 30, QPOLY, 'big'));
+    part(A(0.8), 0, () => tx(16, 64, '1  list the pairs that multiply to ' + c, 'tl', 'start'));
+    pairs.forEach((r, k) => part(A(0.9 + 0.1 * k), 0, () => { box(x0 + k * (w + gap), 74, w, 30, 'rung', 6); tx(x0 + k * (w + gap) + w / 2, 94, r[0] + ' × ' + r[1], 't k-nohalo'); }));
+    part(A(1.6), 0, () => tx(16, 138, '2  pick the pair that adds to ' + num(QA[1]), 'tl', 'start'));
+    part(A(1.9), 0, () => { box(x0 + hk * (w + gap), 74, w, 30, 'rung-on', 6); tx(170, 162, num(p) + ' × ' + num(q) + ' = ' + num(p * q) + ' and ' + num(p) + ' + (' + num(q) + ') = ' + num(p + q), 't'); });
+    part(A(2.5), 0, () => tx(16, 196, '3  put them in brackets', 'tl', 'start'));
+    part(A(2.7), 0, () => tx(170, 224, QBR, 'big nv'));
+    part(A(3.1), 0, () => tx(170, 250, 'expands back to ' + QPOLY, 'mu'));
+    REC.said = strip(QPOLY) + '. Step 1, list the pairs that multiply to ' + c + ': ' + pairs.map((r) => r[0] + ' × ' + r[1]).join(', ') + '. Step 2, pick the pair that adds to ' + num(QA[1]) + ': ' + num(p) + ' × ' + num(q) + ' = ' + num(p * q) + ' and ' + num(p) + ' + (' + num(q) + ') = ' + num(p + q) + '. Step 3, put them in brackets: ' + strip(QBR) + '.';
+  }
+  // The quadratic formula, stated, then shown on x² + 5x − 36 = 0.
+  function drawQForm() {
+    const A = (t) => arr(t), a = QA[0], b = QA[1], c = QA[2], r = QA_R;
+    part(A(0.4), 0, () => { tx(104, 54, '_x_ =', 'big', 'end'); frac(204, 36, '−_b_ ± √(_b_² − 4_ac_)', '2_a_', 'big'); });
+    part(A(0.9), 0, () => tx(170, 100, '± means plus or minus: it gives both roots', 'mu'));
+    part(A(1.3), 0, () => tx(16, 134, '1  read off _a_, _b_ and _c_', 'tl', 'start'));
+    part(A(1.5), 0, () => tx(170, 158, '_a_ = ' + a + ', _b_ = ' + b + ', _c_ = ' + num(c), 't'));
+    part(A(1.9), 0, () => tx(16, 190, '2  work out _b_² − 4_ac_', 'tl', 'start'));
+    part(A(2.1), 0, () => { tx(170, 214, b + '² − 4 × ' + a + ' × (' + num(c) + ') = ' + b * b + ' ' + sg(-4 * a * c) + ' = ' + num(QA_D), 't'); tx(170, 236, '√' + num(QA_D) + ' = ' + num(QA_S), 't'); });
+    part(A(2.6), 0, () => tx(16, 268, '3  put them into the formula', 'tl', 'start'));
+    part(A(2.8), 0, () => tx(170, 292, '_x_ = (' + num(-b) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * a + ' = ' + num(r[1]) + ' or ' + num(r[0]), 'nv'));
+    REC.said = 'The quadratic formula: x = (−b ± √(b² − 4ac)) ÷ 2a. ± means plus or minus, giving both roots. On ' + strip(QPOLY) + ' = 0: step 1, a = ' + a + ', b = ' + b + ', c = ' + num(c) + '. Step 2, b² − 4ac = ' + b + '² − 4 × ' + a + ' × (' + num(c) + ') = ' + b * b + ' ' + sg(-4 * a * c) + ' = ' + num(QA_D) + ', and its root is ' + num(QA_S) + '. Step 3, x = (' + num(-b) + ' ± ' + num(QA_S) + ') ÷ ' + 2 * a + ' = ' + num(r[1]) + ' or ' + num(r[0]) + '.';
+  }
+
+  // ---------- screens 11 to 13: curves ----------
+  function drawQuad() {
+    const VQ = { x0: -11, x1: 6, xg: 1, xl: 3, y0: -45, y1: 30, yg: 15, yl: 15 }, G = geo(VQ), A = (t) => arr(t), f = quad(QA), sw = trav(0.4, 1.8);
+    grid(G, '_x_', '_y_');
+    curve(G, f, VQ.x0, K.lerp(VQ.x0, VQ.x1, sw), 'cv');
+    part(A(1.6), 0, () => tx(G.px(-2.5), MT + 20, '_y_ = _x_² + 5_x_ − 36', 'nv'));
+    const rt = roots(QA[0], QA[1], QA[2]);
+    part(A(2.0), 0, () => { circ(G.px(rt[0]), G.py(0), 5.5, 'rd'); tx(G.px(rt[0]) + 8, G.py(0) - 9, '_x_ = ' + num(rt[0]), 'nv', 'start'); });
+    part(A(2.3), 0, () => { circ(G.px(rt[1]), G.py(0), 5.5, 'rd'); tx(G.px(rt[1]) - 8, G.py(0) - 9, '_x_ = ' + num(rt[1]), 'nv', 'end'); });
+    REC.rows = [
+      { s: '1  Write it as brackets: `' + strip(QBR) + ' = 0`', a: A(2.4) },
+      { s: '2  Set each bracket to zero: `x ' + sg(QA_P[0]) + ' = 0` or `x ' + sg(QA_P[1]) + ' = 0`', a: A(2.8) },
+      { s: '3  Solve each: `x = ' + num(rt[0]) + '` or `x = ' + num(rt[1]) + '`', a: A(3.2), end: true }];
+    REC.said = 'The curve ' + strip(QPOLY) + ', crossing the x-axis at x = ' + num(rt[0]) + ' and x = ' + num(rt[1]) + '. Step 1, write it as brackets: ' + strip(QBR) + ' = 0. Step 2, set each bracket to zero. Step 3, solve each: x = ' + num(rt[0]) + ' or x = ' + num(rt[1]) + '.';
+  }
+  // The quadratic formula, worked on an example of its own with a root to reject.
+  function drawFormula() {
+    const VQ = { x0: -4, x1: 2, xg: 0.5, xl: 1, y0: -20, y1: 30, yg: 5, yl: 10 }, G = geo(VQ), A = (t) => arr(t), f = quad(FQ), sw = trav(0.4, 1.4);
+    const sq = Math.sqrt(FQ_D), poly = FQ[0] + '_r_² + ' + FQ[1] + '_r_ − ' + -FQ[2];
+    box(G.px(-4), MT, G.px(0) - G.px(-4), PH, 'band');
+    grid(G, 'Radius _r_ (m)', poly);
+    tx((G.px(-4) + G.px(0)) / 2, MT + 18, 'a radius cannot be negative', 't');
+    curve(G, f, VQ.x0, K.lerp(VQ.x0, VQ.x1, sw), 'cv');
+    part(A(2.6), 0, () => { circ(G.px(FQ_R[1]), G.py(0), 5.5, 'rd'); tx(G.px(FQ_R[1]) - 8, G.py(0) - 9, '_r_ = ' + num(sig3(FQ_R[1])) + ' m', 'nv', 'end'); });
+    part(A(3.0), 0, () => { circ(G.px(FQ_R[0]), G.py(0), 5.5, 'mute'); tx(G.px(FQ_R[0]) - 7, G.py(0) + 19, num(sig3(FQ_R[0])) + ' m', 'mu', 'end'); tx(G.px(FQ_R[0]) - 7, G.py(0) + 35, 'rejected', 'mu', 'end'); });
+    REC.rows = [
+      { s: '1  Set it to zero: `' + strip(poly) + ' = 0`', a: A(1.0) },
+      { s: '2  Work out `b² − 4ac` `= ' + FQ[1] + '² − 4 × ' + FQ[0] + ' × (' + num(FQ[2]) + ')` `= ' + FQ[1] * FQ[1] + ' ' + sg(-4 * FQ[0] * FQ[2]) + ' = ' + num(FQ_D) + '`, root ' + num(sq, 2), a: A(1.5) },
+      { s: '3  Put them in: `r = (−' + FQ[1] + ' + ' + num(sq, 2) + ') ÷ ' + 2 * FQ[0] + ' = ' + num(sig3(FQ_R[1])) + ' m`', a: A(2.0), end: true }];
+    REC.said = 'The curve ' + strip(poly) + ' against the radius r, crossing zero twice. Radii below zero are shaded, because a radius cannot be negative. The formula gives r = ' + num(sig3(FQ_R[1])) + ' m, and ' + num(sig3(FQ_R[0])) + ' m, which is rejected.';
+  }
+  // A line and a curve solved together, worked on an example of its own.
+  function drawMeet0() {
+    const VM = { x0: -4, x1: 2, xg: 1, xl: 1, y0: -4, y1: 12, yg: 2, yl: 4 }, G = geo(VM), A = (t) => arr(t), sw = trav(0.4, 1.4);
+    const cv = '_y_ = _x_² + ' + C0[1] + '_x_ + ' + C0[2], li = '_y_ = _x_ + ' + L0[1], pt = (k) => '(' + num(M0[k]) + ', ' + num(M0Y[k]) + ')';
+    grid(G, '_x_', '_y_');
+    curve(G, quad(C0), VM.x0, K.lerp(VM.x0, VM.x1, sw), 'cv');
+    part(A(1.0), 0, () => tx(G.px(-3.9), G.py(10.5), cv, 'nv', 'start'));
+    part(A(1.2), 0, () => { curve(G, (x) => L0[0] * x + L0[1], VM.x0, VM.x1, 'cv2'); tx(G.px(1.95), G.py(0.3), li, 'tl2', 'end'); });
+    part(A(2.6), 0, () => { circ(G.px(M0[1]), G.py(M0Y[1]), 5.5, 'rd2'); tx(G.px(M0[1]) - 8, G.py(M0Y[1]) - 8, pt(1), 'tb', 'end'); });
+    part(A(3.0), 0, () => { circ(G.px(M0[0]), G.py(M0Y[0]), 5.5, 'rd2'); tx(G.px(M0[0]) + 8, G.py(M0Y[0]) + 24, pt(0), 'tb', 'start'); });
+    const k1 = C0[1] - L0[0];
+    REC.rows = [
+      { s: '1  Set them equal: `' + strip(cv).slice(4) + ' = ' + strip(li).slice(4) + '`', a: A(1.4) },
+      { s: '2  Take `' + strip(li).slice(4) + '` from both sides: `x² + ' + k1 + 'x = 0`', a: A(1.7) },
+      { s: '3  Take out _x_: `x(x + ' + k1 + ') = 0`, so `x = ' + num(M0[1]) + '` or `x = ' + num(M0[0]) + '`', a: A(2.0) },
+      { s: '4  Put each into `' + strip(li) + '`: `' + num(M0[1]) + ' + ' + L0[1] + ' = ' + num(M0Y[1]) + '` and `' + num(M0[0]) + ' + ' + L0[1] + ' = ' + num(M0Y[0]) + '`, so they meet at ' + pt(1) + ' and ' + pt(0), a: A(2.3), end: true }];
+    REC.said = 'The curve ' + strip(cv) + ' and the line ' + strip(li) + ' cross at ' + pt(1) + ' and ' + pt(0) + '.';
+  }
+  function drawTank(d, st, c) {
+    const VT = { x0: -5, x1: 2.5, xg: 0.5, xl: 1, y0: -40, y1: 60, yg: 10, yl: 20 }, G = geo(VT), f = quad(TANK);
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    box(G.px(-5), MT, G.px(0) - G.px(-5), PH, 'band');
+    grid(G, 'Radius _r_ (m)', '5.4_r_² + 14.2_r_ − 22 (m²)');
+    tx((G.px(-5) + G.px(0)) / 2, MT + 18, 'a radius cannot be negative', 't');
+    curve(G, f, VT.x0, VT.x1, 'cv');
+    if (c.sv) {
+      part(B(0.1), 0, () => { circ(G.px(TANK_R[1]), G.py(0), 5.5, 'rd'); tx(G.px(TANK_R[1]) - 8, G.py(0) - 9, '_r_ = ' + num(TANK_R[1], 2) + ' m', 'nv', 'end'); });
+      part(B(0.5), 0, () => { circ(G.px(TANK_R[0]), G.py(0), 5.5, 'mute'); tx(G.px(TANK_R[0]) - 7, G.py(0) + 19, num(TANK_R[0], 2) + ' m', 'mu', 'end'); tx(G.px(TANK_R[0]) - 7, G.py(0) + 35, 'rejected', 'mu', 'end'); });
+      REC.rows = [
+        { s: '`a = 5.4`, `b = 14.2` and `c = −22`', a: B(0.9) },
+        { s: '`b² − 4ac = ' + num(TANK_D, 2) + '`, and its root is ' + num(Math.sqrt(TANK_D), 2), a: B(1.3) },
+        { s: '`r = (−14.2 + ' + num(Math.sqrt(TANK_D), 2) + ') ÷ 10.8 = ' + num(TANK_R[1], 2) + ' m`', a: B(1.7), end: true }];
+    }
+    REC.said = 'The curve 5.4r² + 14.2r − 22 against the radius r, crossing zero twice. Radii below zero are shaded, because a radius cannot be negative.' + (c.sv ? ' It crosses at r = 1.09 m, and at −3.72 m, which is rejected.' : '');
+  }
+  function drawMeet(d, st, c) {
+    // Before Check the view stops at x = −3, so the second crossing lies off its left edge and cannot be read.
+    const VM = { x0: c.sv ? -7 : -3, x1: 2, xg: 1, xl: 1, y0: -20, y1: 15, yg: 5, yl: 5 }, G = geo(VM);
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    grid(G, '_x_', '_y_');
+    curve(G, quad(CURVE), VM.x0, VM.x1, 'cv');
+    curve(G, (x) => LINE[0] * x + LINE[1], VM.x0, VM.x1, 'cv2');
+    tx(G.px(VM.x0 + 0.1), G.py(12), '_y_ = _x_² + 6_x_ − 5', 'nv', 'start');
+    tx(G.px(1.95), G.py(-10), '_y_ = 2_x_ − 5', 'tl2', 'end');
+    circ(G.px(0), G.py(LINE[1]), 5.5, 'rd2');
+    tx(G.px(0) - 8, G.py(LINE[1]) - 8, '(0, −5)', 'tb', 'end');
+    const X = G.px(MEET_X), Y = G.py(MEET_Y);
+    if (!c.sv) { arrow(ML + 40, G.py(-17), ML + 6, G.py(-17)); tx(ML + 48, G.py(-17) + 5, 'they cross again off to the left', 'mu', 'start'); }
+    else {
+      part(B(1.2), 0, () => { circ(X, Y, 5.5, 'rd2'); tx(X + 8, Y + 24, '(' + num(MEET_X) + ', ' + num(MEET_Y) + ')', 'tb', 'start'); });
+      REC.rows = [
+        { s: '`x² + 6x − 5 = 2x − 5`', a: B(0.1) },
+        { s: '`x² + 4x = 0`, so `x(x + 4) = 0`', a: B(0.5) },
+        { s: '`x = 0` or `x = −4`. At `x = −4`, `y = 2 × −4 − 5 = −13`.', a: B(0.9), end: true }];
+    }
+    REC.said = 'The curve y = x² + 6x − 5 and the line y = 2x − 5 cross at (0, −5) and at one more point' + (c.sv ? ', (−4, −13).' : ', off the left edge of this view.');
+  }
+  // Two log tiles joined by a sign, then three numbered steps under them.
+  function logTiles(A, a, sign, b) {
+    part(A(0.4), 0, () => { box(40, 24, 110, 46, 'part fa', 6); tx(95, 53, a, 'big k-nohalo'); });
+    part(A(0.6), 0, () => { box(190, 24, 110, 46, 'part fa', 6); tx(245, 53, b, 'big k-nohalo'); });
+    part(A(0.8), 0, () => tx(170, 53, sign, 'big'));
+  }
+  function logSteps(A, rows) {
+    rows.forEach((r, k) => {
+      part(A(1.1 + 0.7 * k), 0, () => tx(16, 102 + 50 * k, (k + 1) + '  ' + r[0], 'tl', 'start'));
+      part(A(1.3 + 0.7 * k), 0, () => tx(170, 126 + 50 * k, r[1], k === rows.length - 1 ? 'nv' : 't'));
+    });
+  }
+  // Adding logs multiplies inside, worked on log 4 + log 5 and checked with numbers.
+  function drawLogAdd() {
+    const A = (t) => arr(t);
+    logTiles(A, 'log ' + LA[0], '+', 'log ' + LA[1]);
+    logSteps(A, [['multiply inside', 'log ' + LA[0] + ' + log ' + LA[1] + ' = log(' + LA[0] + ' × ' + LA[1] + ')'], ['work it out: ' + LA[0] + ' × ' + LA[1] + ' = ' + LA_P, 'log(' + LA[0] + ' × ' + LA[1] + ') = log ' + LA_P],
+      ['check it with numbers', LGS(LA[0]) + ' + ' + LGS(LA[1]) + ' = ' + LGS(LA_P) + ' = log ' + LA_P]]);
+    REC.said = 'Two tiles: log ' + LA[0] + ' plus log ' + LA[1] + '. Step 1, multiply inside: log(' + LA[0] + ' × ' + LA[1] + '). Step 2, work it out: log ' + LA_P + '. Step 3, check it with numbers: ' + LGS(LA[0]) + ' + ' + LGS(LA[1]) + ' = ' + LGS(LA_P) + ', which is log ' + LA_P + '.';
+  }
+  // Taking a log away divides inside, worked on log 20 − log 2.
+  function drawLogSub() {
+    const A = (t) => arr(t), one = Math.log10(LA_Q);
+    logTiles(A, 'log ' + LA_P, '−', 'log ' + LA[2]);
+    logSteps(A, [['divide inside', 'log ' + LA_P + ' − log ' + LA[2] + ' = log(' + LA_P + ' ÷ ' + LA[2] + ')'], ['work it out: ' + LA_P + ' ÷ ' + LA[2] + ' = ' + LA_Q, 'log(' + LA_P + ' ÷ ' + LA[2] + ') = log ' + LA_Q],
+      ['ask what power of 10 gives ' + LA_Q, 'log ' + LA_Q + ' = ' + num(one) + ', because 10' + SUP(one) + ' = ' + LA_Q]]);
+    // The log laws in one line: what a ×, a ÷ and a power inside the log become outside it.
+    part(A(3.1), 0, () => { box(28, 250, 284, 82, 'band', 8); tx(170, 272, 'the log laws in one line', 'tl k-nohalo'); });
+    [['× inside becomes + outside', 3.3], ['÷ inside becomes − outside', 3.5], ['a power drops to the front', 3.7]]
+      .forEach((r, k) => part(A(r[1]), 0, () => tx(170, 294 + 18 * k, r[0], 't k-nohalo')));
+    REC.said = 'Two tiles: log ' + LA_P + ' minus log ' + LA[2] + '. Step 1, divide inside: log(' + LA_P + ' ÷ ' + LA[2] + '). Step 2, work it out: log ' + LA_Q + '. Step 3, log ' + LA_Q + ' = ' + num(one) + ', because 10' + SUP(one) + ' = ' + LA_Q + '. The log laws in one line: × inside becomes + outside, ÷ inside becomes − outside, and a power drops to the front.';
+  }
+  // The trap: a log of a sum does not split.
+  function drawLogSum() {
+    const A = (t) => arr(t), lg = (v) => num(Math.log10(v), 3), s = LA[0] + LA[1];
+    part(A(0.4), 0, () => { box(14, 22, 146, 46, 'part fa', 6); tx(87, 52, 'log(' + LA[0] + ' + ' + LA[1] + ')', 'big k-nohalo'); });
+    part(A(0.7), 0, () => { box(180, 22, 146, 46, 'part fb', 6); tx(253, 52, 'log ' + LA[0] + ' + log ' + LA[1], 'big k-nohalo'); });
+    part(A(1.2), 0, () => tx(87, 98, '= log ' + s, 't'));
+    part(A(1.5), 0, () => tx(87, 126, '= ' + lg(s), 'big'));
+    part(A(1.9), 0, () => tx(253, 98, '= log ' + LA_P, 't'));
+    part(A(2.2), 0, () => tx(253, 126, '= ' + lg(LA_P), 'big'));
+    part(A(2.6), 0, () => tx(170, 126, '≠', 'big'));
+    part(A(3.0), 0, () => tx(170, 166, 'a log of a sum stays whole', 'tl'));
+    REC.said = 'Side by side: log(' + LA[0] + ' + ' + LA[1] + ') = log ' + s + ' = ' + lg(s) + ', and log ' + LA[0] + ' + log ' + LA[1] + ' = log ' + LA_P + ' = ' + lg(LA_P) + '. They are not equal. A log of a sum stays whole.';
+  }
+  function drawLogPick(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    [[12, 72, 'log _a_'], [112, 72, 'log _b_'], [212, 124, 'log(_a_ + _b_)']].forEach((t) => { box(t[0], 24, t[1], 46, 'part fa', 6); tx(t[0] + t[1] / 2, 53, t[2], 'big k-nohalo'); });
+    tx(98, 53, '+', 'big'); tx(198, 53, '−', 'big');
+    if (c.sv) {
+      part(B(0.1), 0, () => { bracketU(12, 184, 80); tx(98, 106, 'log _a_ + log _b_ = log(_ab_)', 't'); });
+      part(B(0.5), 0, () => tx(274, 106, 'stays whole', 'mu'));
+      part(B(0.9), 0, () => tx(170, 148, 'log(_ab_) − log(_a_ + _b_)', 'big'));
+      part(B(1.3), 0, () => tx(170, 176, '= log(_ab_ ÷ (_a_ + _b_))', 'big nv'));
+    }
+    REC.said = 'Three tiles: log a, plus log b, minus log(a + b).' + (c.sv ? ' log a + log b joins into log(ab). log(a + b) stays whole. So the whole is log(ab ÷ (a + b)).' : '');
+  }
+
+  // ---------- screen 21: spot the slip, the working one numbered line per row ----------
+  const SLIP_Y = (k) => 6 + k * 62, SLIP_TX = 56;
+  function drawSlip(d, st, c) {
+    const B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    SLIP.lines.forEach((L, k) => {
+      const y = SLIP_Y(k);
+      box(8, y, 324, 54, 'rung', 6);
+      tx(29, y + 33, String(k + 1), 'big k-nohalo');
+      ln(46, y + 10, 46, y + 44, 'gl');
+      tx(SLIP_TX, y + 23, L[0], 't k-nohalo', 'start');
+      tx(SLIP_TX, y + 44, L[1], 't k-nohalo', 'start');
+    });
+    if (c.sv) {
+      part(B(0.1), 0, () => box(8, SLIP_Y(SLIP_AT), 324, 54, 'rung-on', 6));
+      REC.rows = [
+        { s: 'Line ' + (SLIP_AT + 1) + ' lost the minus: `' + strip(SLIP_OK.lines[SLIP_AT][1]) + '`', a: B(0.5) },
+        { s: 'So `' + strip(SLIP_OK.lines[3][0]).replace(/^at [^,]+, /, '') + ' ' + strip(SLIP_OK.lines[3][1]) + '`', a: B(0.9), end: true }];
+    }
+    REC.said = 'A winch\'s working in four numbered lines. ' + SLIP.lines.map((L, k) => (k + 1) + ': ' + strip(L[0]) + '; ' + strip(L[1]) + '.').join(' ') +
+      (c.sv ? ' Line ' + (SLIP_AT + 1) + ' is ringed. It should be ' + strip(SLIP_OK.lines[SLIP_AT][1]) + ', so the effort is ' + num(SLIP_OK.P) + ' N.' : '');
+  }
+
+  // ---------- the picture for a step now; returns what it drew, for the checks ----------
+  const PIC = { pre: drawPre, tri: drawTri, rearr: drawRearr, res: drawRes, mul: drawMul, div: drawDiv, powpow: drawPowPow, ladder: drawLadder, half: drawHalf, neg: drawNeg, idx: drawIdx, logs: drawLogs, logpow: drawLogPow, logwork: drawLogWork, logq: drawLogq, fit: drawFit, two: drawTwo, pulley: drawPulley,
+    common: drawCommon, factor: drawFactor, area: drawArea, factq: drawFactQ, quad: drawQuad, qform: drawQForm, formula: drawFormula, tank: drawTank, meet0: drawMeet0, meet: drawMeet, logadd: drawLogAdd, logsub: drawLogSub, logsum: drawLogSum, logpick: drawLogPick, slip: drawSlip };
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null;
+    REC = { texts: [], rows: [], said: '', tally: null, fit: null };
+    PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    svg.setAttribute('viewBox', '0 0 340 ' + (typeof d.vb === 'function' ? d.vb(sv) : d.vb));
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '))
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => strip(r.s)));
+    return REC;
+  }
+  function paint() {
+    const i = at();
+    scene(i, S[i]);
+    const rows = el('rows');
+    rows.textContent = '';
+    REC.rows.forEach((r) => { const p = K.el('p', { class: r.end ? 'end' : '' }); write(p, r.s); rows.appendChild(p); K.fade(p, K.clamp(r.a, 0, 1), 4); });
+    el('ro').hidden = !REC.rows.length || finished;
+    const tl = el('tally');
+    tl.textContent = '';
+    if (REC.tally) {
+      const t = REC.tally;
+      tl.appendChild(K.el('span', { class: 'on' }, K.el('i', { class: 'sw' }), t.on + ' of 7 on the line'));
+      tl.appendChild(K.el('span', { class: 'up' }, K.el('i', { class: 'sw' }), t.up + ' above'));
+      tl.appendChild(K.el('span', { class: 'dn' }, K.el('i', { class: 'sw' }), t.dn + ' below'));
+    }
+    tl.hidden = !REC.tally || finished;
+  }
+
+  // ---------- words: amber key terms, italic letters, raised indices, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (kΩ|Ω|mA|μA|A|V|N|cm\/N|cm|m²|m)(?![A-Za-z0-9²])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*|_[^_]+_|\^\{[^}]+\})/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else if (p.length > 2 && p[0] === '_' && p[p.length - 1] === '_') parent.appendChild(K.el('span', { class: 'v' }, p.slice(1, -1)));
+      else if (p.length > 3 && p[0] === '^' && p[1] === '{') parent.appendChild(K.el('sup', {}, p.slice(2, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) inline(node.appendChild(K.el('span', { class: 'nw' })), seg);
+      else inline(node, seg);
+    });
+  }
+  const hintFor = (d, st) => (d.hints && d.hints[st.pick]) || d.hint;
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open';
+      if (d.pic === 'fit') setFit(FIT0);
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (sig() !== lastSig) {
+      // Dan has moved a slider: the demonstration stops where it is and the line follows him.
+      lastSig = sig();
+      if (d.pic === 'fit' && phase === 'open' && anim.playing()) { anim.pause(); T = Infinity; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    el('ctl').hidden = d.pic !== 'fit' || finished;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'typed' ? st.hint : hintFor(d, st)) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (name) => STEPS.findIndex((d) => d.name === name);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('When we raise an expression containing a power to another power, we multiply the powers: (b²)⁴ = b⁸ and (a²)³ = a⁶', () =>
+    powI(2, 4) === 8 && powI(2, 3) === 6, { source: SRC_POW });
+  K.check('A logarithm of a product can be rewritten as a sum of individual logarithms: log 2 + log 4 = log 8, and log 2 + log 3 − log 5 = log(6 ÷ 5)', () =>
+    near(Math.log10(2) + Math.log10(4), Math.log10(8), 1e-12) && near(Math.log10(2) + Math.log10(3) - Math.log10(5), Math.log10(6 / 5), 1e-12));
+  K.check('You can solve any quadratic equation by using the Quadratic Formula: x² + 5x − 36 = 0 gives −9 and 4, the same roots as (x + 9)(x − 4)', () => {
+    const r = roots(QA[0], QA[1], QA[2]);
+    return near(r[0], -9) && near(r[1], 4) && [-3, 0, 2.5, 7].every((x) => near(quad(QA)(x), (x + 9) * (x - 4)));
+  }, { source: SRC_QF });
+  K.check('The strip\'s seven points sit on l = 2.25F + 36: it grows 9 cm every 4 N, the gradient is 54 ÷ 24 = 2.25 cm/N, the intercept 45 − 2.25 × 4 = 36 cm, and 16 N gives 72 cm', () => {
+    const L = law2(PTS[0], PTS[6]);
+    return near(L.a, 2.25) && near(L.b, 36) && tally(2.25, 36).on === 7 && near(lineAt(2.25, 36, 16), 72) &&
+      K.at({ grad: 2.25, icpt: 36 }).onLine === 7 && LENS.every((l, k) => k === 0 || l - LENS[k - 1] === 9);
+  });
+  K.check('No other setting of the two sliders passes through all seven points, and the opening line l = 1F + 20 passes through none of them', () => {
+    for (let m = 0; m <= 4; m += 0.25) for (let c = 0; c <= 60; c += 2) if (tally(m, c).on === 7 && !(m === 2.25 && c === 36)) return false;
+    return tally(FIT0.m, FIT0.c).on === 0 && K.at({}).onLine === 0;
+  });
+  K.check('The worked figures come from their rules: 0.0024 A × 4700 Ω = 11.28 V, which is 11.3 V to three significant figures; the pulley\'s b is 1 N; the tank\'s b² − 4ac is 676.84 with root 26.02; the line meets the curve at x = 0 and −4', () => {
+    const m = roots(1, CURVE[1] - LINE[0], CURVE[2] - LINE[1]);
+    return near(vEx(), 11.28, 1e-9) && sig3(vEx()) === 11.3 && near(PUL_L.b, 1, 1e-9) && near(TANK_D, 676.84, 1e-9) &&
+      num(Math.sqrt(TANK_D), 2) === '26.02' && near(m[0], -4) && near(m[1], 0);
+  });
+  K.check('Every typed answer is worked from its rule (2.4 kΩ, index −3, 7/3 = 2.33, a = 0.6, r = 1.09 m, y = −13); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = d.unit ? K.answer.grade(d.answer + ' ' + d.unit, sp) : r;
+      return r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '2.4,-3,2.33,0.6,1.09,-13');
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('c(7 + 14a − 3d) expands back to 7c + 14ac − 3cd and the other two choices do not; 2ax + 6ay + bx + 3by = (2a + b)(x + 3y); log a + log b − log(a + b) = log(ab ÷ (a + b)) and neither other choice', () => {
+    const a = 2, b = 3, c = 3, dd = 5, x = 7, y = 11;
+    const whole = 7 * c + 14 * a * c - 3 * c * dd, lg = Math.log10(a) + Math.log10(b) - Math.log10(a + b);
+    return c * (7 + 14 * a - 3 * dd) === whole && c * (7 + 14 * a * c - 3 * dd) !== whole && 7 * c * (1 + 2 * a - 3 * dd) !== whole &&
+      2 * a * x + 6 * a * y + b * x + 3 * b * y === (2 * a + b) * (x + 3 * y) &&
+      near(lg, Math.log10(a * b / (a + b)), 1e-12) && !near(lg, Math.log10(a * b - a - b), 1e-6) && !near(lg, 0, 1e-6);
+  });
+  K.check('The demonstrations\' own examples come from their rules: 2.7 V ÷ 0.0006 A = 4500 Ω = 4.5 kΩ; √x ÷ (x^1.5 × x^1.5) has index 0.5 − (1.5 + 1.5) = −2.5; (12 log p − 6 log p) ÷ 4 log p = 1.5; x(5 + 15y − 2z) expands to 5x + 15xy − 2xz; 3r² + 5r − 10 = 0 gives 1.17 and −2.84; y = x² + 3x + 1 meets y = x + 1 at (0, 1) and (−2, −1); log 4 + log 5 − log 2 = log 10 = 1, while log 9 is 0.954', () => {
+    const x = 1.7, y = 2.3, z = 0.9, ex = [-3, 0.5, 4];
+    return near(RE_R, 4500, 1e-6) && near(RE_R / 1000, 4.5, 1e-9) && near(Math.pow(x, 0.5) / (Math.pow(x, 1.5) * Math.pow(x, 1.5)), Math.pow(x, NEG_I), 1e-12) && NEG_I === -2.5 &&
+      LG_A === 12 && LG_B === 6 && LG_V === 1.5 && near((6 * Math.log10(x * x) - 2 * Math.log10(x * x * x)) / (4 * Math.log10(x)), LG_V, 1e-12) &&
+      near(x * (5 + 15 * y - 2 * z), 5 * x + 15 * x * y - 2 * x * z, 1e-12) &&
+      FQ_D === 145 && sig3(FQ_R[1]) === 1.17 && sig3(FQ_R[0]) === -2.84 && near(quad(FQ)(FQ_R[1]), 0, 1e-9) &&
+      near(M0[0], -2) && near(M0[1], 0) && near(M0Y[0], -1) && near(M0Y[1], 1) && ex.every((t) => !near(quad(C0)(t), t + 1) || M0.some((m) => near(m, t))) &&
+      near(Math.log10(4) + Math.log10(5) - Math.log10(2), 1, 1e-12) && Math.log10(LA_Q) === 1 && num(Math.log10(9), 3) === '0.954';
+  });
+  K.check('The worked figures added on 7 Dec come from their rules: b⁷ × b⁴ = b¹¹, b¹¹ ÷ b³ = b⁸ and (b²)³ = b⁶; 9 × −4 = −36 and 9 + (−4) = 5, so x² + 5x − 36 = (x + 9)(x − 4); the formula gives b² − 4ac = 169, root 13, and x = 4 or −9; the strip\'s first and last readings give m = 2.25 and c = 36; log 9 = 0.954 and log 20 = 1.301, while log 4 + log 5 = 0.602 + 0.699 = 1.301', () => {
+    const x = 1.3;
+    return TL_S === 11 && near(Math.pow(x, TL[0]) * Math.pow(x, TL[1]), Math.pow(x, TL_S), 1e-9) && divI(TL_S, TL[2]) === 8 && near(Math.pow(x, TL_S) / Math.pow(x, TL[2]), Math.pow(x, 8), 1e-9) &&
+      powI(PP[0], PP[1]) === 6 && near(Math.pow(Math.pow(x, PP[0]), PP[1]), Math.pow(x, 6), 1e-9) &&
+      QA_P[0] * QA_P[1] === QA[2] && QA_P[0] + QA_P[1] === QA[1] && [-3, 0, 2.5, 7].every((t) => near(quad(QA)(t), (t + QA_P[0]) * (t + QA_P[1]))) &&
+      QA_D === 169 && QA_S === 13 && near(QA_R[0], -9) && near(QA_R[1], 4) && near(ST_L.a, 2.25) && near(ST_L.b, 36) &&
+      num(Math.log10(LA[0] + LA[1]), 3) === '0.954' && num(Math.log10(LA_P), 3) === '1.301' &&
+      num(+LGS(LA[0]) + +LGS(LA[1]), 3) === LGS(LA_P);
+  });
+  K.check('Every puzzle but the closing Spot the slip comes straight after a demonstration of its method, and no demonstration names the answer of the puzzle after it', () =>
+    STEPS.every((d, i) => {
+      if (d.show || d.review) return true;
+      if (i === 0) return false;
+      const k = i - 1;
+      if (!STEPS[k].show) return false;
+      const seen = drawn(k, blank()).texts.join(' | ') + ' | ' + strip(STEPS[k].text);
+      return seen.indexOf(d.kind === 'typed' ? d.mark : d.want) < 0;
+    }));
+  K.check('Each puzzle with choices has its answer among its choices, three or one per line of the working, and a hint for each wrong one', () =>
+    STEPS.every((d) => d.kind !== 'pick' || (d.opts.length === (d.review ? SLIP.lines.length : 3) && d.opts.length <= pickBtns.length && d.opts.indexOf(d.want) >= 0 && d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o])))));
+  K.check('Spot the slip: line 3 differs from the right line, b = 34 + 28 = 62 N against 34 − 28 = 6 N, and only the right law passes through both readings; lines 1 and 2 match their rules exactly; line 4 follows its rule, 0.14 × 350 + 62 = 111 N, and corrected gives 55 N', () => {
+    const p = SLIP_R[0], q = SLIP_R[1], a = (q[1] - p[1]) / (q[0] - p[0]), ok = SLIP_OK, sl = SLIP;
+    const same = (k) => sl.lines[k][0] === ok.lines[k][0] && sl.lines[k][1] === ok.lines[k][1];
+    const i = IX('Spot the slip'), d = STEPS[i], before = drawn(i, blank()), after = drawn(i, solvedSt());
+    const seen = (r, s) => r.texts.indexOf(strip(s)) >= 0;
+    return i === STEPS.length - 1 && near(sl.a, a, 1e-12) && sl.a === 0.14 && near(sl.aw, a * p[0], 1e-9) &&
+      same(0) && same(1) && !same(SLIP_AT) && sl.lines[SLIP_AT][0] === ok.lines[SLIP_AT][0] &&
+      near(sl.b, p[1] + a * p[0], 1e-9) && near(ok.b, p[1] - a * p[0], 1e-9) && sl.b !== ok.b &&
+      near(ok.a * p[0] + ok.b, p[1], 1e-9) && near(ok.a * q[0] + ok.b, q[1], 1e-9) && !near(sl.a * p[0] + sl.b, p[1], 1e-6) &&
+      near(sl.P, sl.a * SLIP_W + sl.b, 1e-9) && near(ok.P, ok.a * SLIP_W + ok.b, 1e-9) && sl.P === 111 && ok.P === 55 &&
+      sl.P > q[1] && ok.P > p[1] && ok.P < q[1] && SLIP_W > p[0] && SLIP_W < q[0] &&
+      !SLIP_R.some((r) => [40, 70, 25, 43, 4, 28, 45, 99].indexOf(r[0]) >= 0 || [40, 70, 25, 43, 4, 28, 45, 99].indexOf(r[1]) >= 0) &&
+      d.want === 'Line ' + (SLIP_AT + 1) && d.opts.every((o, k) => o === 'Line ' + (k + 1)) &&
+      sl.lines.every((L) => seen(before, L[0]) && seen(before, L[1])) && !before.texts.some((t) => t.indexOf(num(ok.P) + ' N') >= 0) &&
+      after.texts.some((t) => t.indexOf(strip(ok.lines[SLIP_AT][1])) >= 0) && after.texts.some((t) => t.indexOf(num(ok.P) + ' N') >= 0);
+  });
+  K.check('Spot the slip: every row of the working fits inside its box', () =>
+    SLIP.lines.every((L) => L.every((s) => SLIP_TX + tw(s, 't') <= 326)));
+  K.check('The strip\'s picture follows the sliders: at l = 2.25F + 36 all seven points sit on the line with a 9 cm rise over 4 N; at the opening line none do', () => {
+    const keep = sig(), i = IX('Fit a straight line');
+    setFit(FIT1); const a = drawn(i, blank());
+    setFit(FIT0); const b = drawn(i, blank());
+    const g = +keep.split('|')[0], c = +keep.split('|')[1];
+    setFit({ m: g, c }); paint();
+    return a.tally.on === 7 && a.texts.indexOf('9 cm') >= 0 && a.texts.indexOf('4 N') >= 0 && b.tally.on === 0 && b.tally.up + b.tally.dn === 7;
+  });
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>

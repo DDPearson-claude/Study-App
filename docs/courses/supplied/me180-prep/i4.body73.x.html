@@ -1,0 +1,1455 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 34rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .v { font-style: italic; }
+  sup { font-size: .72em; line-height: 0; }
+  .scene { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+  /* Labels carry a halo of the page colour, so a line passing behind one never strikes through it. */
+  .scene text { paint-order: stroke; stroke: var(--k-bg); stroke-width: 4px; stroke-linejoin: round; }
+  .scene .v { font-style: italic; }
+  /* Graphs: grid, axes, scale numbers and axis names. */
+  .scene .gl { stroke: var(--k-line); stroke-width: 1; }
+  .scene .ax { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .tk { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .at { font: 600 13px var(--k-font); fill: var(--k-muted); }
+  /* The curve (navy, solid), other curves of the same family (muted), the tangent (ink, long dashes), a slip (red, short dashes). */
+  .scene .cv { stroke: var(--k-accent2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .scene .cv.fam { stroke: var(--k-muted); stroke-width: 2; fill: none; }
+  .scene .tan { stroke: var(--k-ink); stroke-width: 2; stroke-dasharray: 10 5; stroke-linecap: butt; fill: none; }
+  .scene .tan.bad { stroke: var(--k-warn); stroke-dasharray: 3 4; stroke-linecap: butt; }
+  /* A level the curve settles at, and the dotted lines that carry a reading across to the scale. */
+  .scene .ref { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .scene .gd { stroke: var(--k-muted); stroke-width: 1.2; stroke-dasharray: 3 4; }
+  /* Points: the point of contact (a ring), the tangent's ends (ink), a marked value (navy or muted). */
+  .scene .pt { fill: var(--k-bg); stroke: var(--k-accent2); stroke-width: 3; }
+  .scene .rd { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .rd2 { fill: var(--k-ink); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .mute { fill: var(--k-muted); stroke: var(--k-bg); stroke-width: 1.5; }
+  /* The rise-over-run triangle: its area, then the run and the rise as arrows. */
+  .scene .tri { fill: var(--k-accent2); fill-opacity: .08; stroke: none; }
+  .scene .sh { stroke: var(--k-accent2); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+  .scene .hd { fill: var(--k-accent2); stroke: none; }
+  /* The area under a speed curve, with its two edges. */
+  .scene .area { fill: var(--k-fill1); stroke: none; }
+  .scene .strip { fill: var(--k-accent2); fill-opacity: .3; stroke: var(--k-accent2); stroke-width: 1.2; }
+  .scene .edge { stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .nv { font: 700 14px var(--k-font); fill: var(--k-accent2); }
+  /* The rule screens: the rule in one big line, its words, then the rule on the example's own terms. */
+  .scene .big { font: 700 18px var(--k-font); fill: var(--k-ink); }
+  .scene .big.nv { fill: var(--k-accent2); }
+  .scene .t { font: 400 14px var(--k-font); fill: var(--k-ink); }
+  .scene .hop { stroke: var(--k-accent2); stroke-width: 2; fill: none; }
+  /* The formula triangle (as lesson 1's VIR triangle): its outline, and the box that covers the letter wanted. */
+  .scene .ftri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  /* Spot the slip: the numbered working, the slipped line in red and struck through once found. */
+  .scene .wl { font: 400 14px var(--k-font); fill: var(--k-ink); }
+  .scene .wbad { font: 400 14px var(--k-font); fill: var(--k-warn); }
+  .scene .strk { stroke: var(--k-warn); stroke-width: 2; stroke-linecap: round; }
+  .scene .ldr { stroke: var(--k-line); stroke-width: 1.5; }
+  /* The working under a graph, row by row. */
+  .ro { border-left: 3px solid var(--k-accent2); padding: 4px 0 4px 12px; }
+  .ro p { margin: 0; line-height: 1.55; }
+  .ro p + p { margin-top: 4px; }
+  .ro .end { font-weight: 700; color: var(--k-accent2); }
+  /* A worked step's number, before its short imperative label. */
+  .ro .sn { display: inline-block; min-width: 1.3em; font-weight: 700; color: var(--k-accent); }
+  .ro .bad { font-weight: 700; color: var(--k-warn); }
+  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 10px; }
+  .ctl > * + * { margin-top: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-inline: 16px; font-size: .95rem; white-space: nowrap; }
+  .answers .k-answer { max-width: 20rem; }
+  /* Spot the slip: one button per line of the working; the chosen one carries a tick. */
+  .row.picks { flex-direction: column; flex-wrap: nowrap; gap: 8px; }
+  .picks .k-btn { flex: 0 0 auto; width: 100%; justify-content: flex-start; min-height: 48px; font-size: 1.05rem; text-align: left; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; }
+  .picks .k-btn[aria-pressed="true"] { border-color: var(--k-accent2); box-shadow: inset 0 0 0 1.5px var(--k-accent2), 0 2px 0 var(--k-line); }
+  .picks .k-btn[aria-pressed="true"]::before { content: "\2713"; margin-right: .45em; font-weight: 800; }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #done.enter { animation: none; } }
+</style>
+
+<p class="lead">A capacitor charging towards 8 V shows what a rate is; then each calculus rule gets a real question.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 332" width="100%" role="img" aria-label=""><g id="art"></g></svg>
+    <div class="ctl" id="ctl">
+      <div id="c-tp"></div>
+      <div id="c-deg"></div>
+      <div id="c-ta"></div>
+      <div id="c-tb"></div>
+    </div>
+    <div class="k-readouts" id="outs"></div>
+    <div class="ro" id="ro"><div id="rows"></div></div>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="answers" id="answers"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every curve is an example rule, drawn exactly from its formula.</p>
+
+<script>
+  // ---------- helpers ----------
+  const NB = ' ';
+  const el = (id) => document.getElementById(id);
+  const near = (a, b, tol) => a != null && b != null && Math.abs(a - b) <= (tol == null ? 1e-9 : tol);
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  const FADE = 0.35;
+  function num(v, dp) {
+    let s = dp == null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(dp);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  const clean = (v) => +v.toPrecision(10);
+  const r1d = (v) => Math.round(v * 10) / 10;
+  const round2 = (v) => Math.round(v * 100) / 100;
+  // A gradient worked numerically, to check each calculus rule against its curve.
+  const slope = (f, x, h) => { h = h || 1e-4; return (f(x + h) - f(x - h)) / (2 * h); };
+  // Sources the checks restate (the lesson's own).
+  const SRC_USU = 'https://artsci.usu.edu/math-stats/amlc/files/Calculus-Derivatives-Integrals-Identities-240422.pdf';
+  const SRC_RAD = 'https://openstax.org/books/precalculus-2e/pages/5-1-angles';
+  const SRC_CALC1 = 'https://assets.openstax.org/oscms-prodcms/media/documents/CalculusVolume1-OP.pdf';
+  const SRC_DEF = 'https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral';
+
+  // ---------- the rules (pure) ----------
+  const E = Math.exp;
+  // The charging curve and its gradient by calculus.
+  const VF8 = 8;   // the level it charges to, and the 8 on its own once the bracket is multiplied out
+  const Vc = (t) => VF8 * (1 - E(-t)), dVc = (t) => VF8 * E(-t);
+  // The tangent at t runs a second either side; its two ends are read to a tenth of a volt.
+  function tanRead(t) {
+    const lo = r1d(Vc(t) - dVc(t)), hi = r1d(Vc(t) + dVc(t));
+    return { lo, hi, rise: clean(hi - lo), g: clean((hi - lo) / 2) };
+  }
+  // Screen 2's curve, its tangent at x = −0.5, and the readings at x = −1 and x = 0.
+  const Y2 = (x) => 0.5 * E(-3 * x), dY2 = (x) => -1.5 * E(-3 * x), X2 = -0.5;
+  const T2A = r1d(Y2(X2) + dY2(X2) * (-1 - X2)), T2B = r1d(Y2(X2) + dY2(X2) * (0 - X2));
+  const T2G = clean((T2B - T2A) / (0 - (-1)));
+  // The power rule's example: s = 2t³ + 5t.
+  const PR = { a: 2, n: 3, b: 5 };
+  const S3 = (t) => PR.a * t ** PR.n + PR.b * t, V3 = (t) => PR.a * PR.n * t ** (PR.n - 1) + PR.b;
+  const S4 = (t) => 4 + 12 * t + 6 * t * t, V4 = (t) => 12 + 12 * t;
+  const V6 = (t) => 20 - 20 * E(-2 * t), dV6 = (t) => 40 * E(-2 * t);
+  // The sine rule's example: y = 5 sin 3t millimetres, worked at 0.4 s.
+  const SN = { a: 5, k: 3, t: 0.4 };
+  const Y7 = (t) => SN.a * Math.sin(SN.k * t), dY7 = (t) => SN.a * SN.k * Math.cos(SN.k * t);
+  const dY7deg = (t) => SN.a * SN.k * Math.cos(SN.k * t * Math.PI / 180);   // the same sum with the calculator in degrees
+  const P8 = (t) => 8 * Math.sin(40 * t), dP8 = (t) => 320 * Math.cos(40 * t);
+  // Integrating's example: v = 4t + 3t².
+  const IR = { a: 4, b: 3 };
+  const S9 = (t, C) => IR.a / 2 * t * t + IR.b / 3 * t * t * t + C, V9 = (t) => IR.a * t + IR.b * t * t;
+  const S10 = (t, C) => 7.5 * t * t + 3 * t * t * t + C, V10 = (t) => 15 * t + 9 * t * t;
+  const V11 = (t) => 3 * t * t * t + 6 * t + 2, F11 = (t) => 0.75 * t * t * t * t + 3 * t * t + 2 * t;
+  // F(t) worked on the page: 0.75 × t⁴ + 3 × t² + 2t, then its value.
+  const FSUB = (t) => '0.75 × ' + num(t ** 4) + ' + 3 × ' + num(t * t) + ' + ' + num(2 * t) + ' = ' + num(F11(t));
+  const FF = (x) => 12 + 5 * x * x, FW = (x) => 12 * x + 5 * x * x * x / 3;
+  const F13 = (x) => 3 * E(4 * x), C13 = 5 - 0.75 * E(0), W13 = (x) => 0.75 * E(4 * x) + C13;
+
+  // The typed answers, worked from the rules.
+  const ANS2 = T2G;                          // −6.7
+  const ANS4 = V4(3);                        // 48 m/s
+  const ANS6 = +dV6(0.5).toFixed(1);         // 14.7 V/s
+  const ANS8 = Math.round(dP8(1.5));         // −305 m/s
+  const ANS10 = S10(2, 4);                   // 58 m
+  const ANS12 = F11(3) - F11(1);             // 88 m
+  const ANSF = FW(3) - FW(0);                // 81 J
+  const ANS13 = +W13(0.5).toFixed(2);        // 9.79 J
+  const ANS14 = +dY2(X2).toFixed(2);         // −6.72
+
+  // The worked examples on the screens that teach a method before its question (different numbers from the question).
+  // Rise over run: the tangent to y = 8e^(−x) at x = 0.5, read at x = 0 and x = 2.
+  const YR = (x) => 8 * E(-x), dYR = (x) => -8 * E(-x), XR = 0.5;
+  const TRA = r1d(YR(XR) + dYR(XR) * (0 - XR)), TRB = r1d(YR(XR) + dYR(XR) * (2 - XR));
+  const TRR = clean(TRB - TRA), TRG = clean(TRR / 2);                       // −9.7 over 2, so −4.85
+  // Work as the area under a force graph: F = 20 + 6x² from 0 to 2 m.
+  const FD = (x) => 20 + 6 * x * x, FDW = (x) => 20 * x + 2 * x * x * x, WD = FDW(2) - FDW(0);   // 56 J
+  // Integrating an exponential: W climbs at 6e^(3x), with W = 4 J at x = 0.
+  const EI = { a: 6, k: 3 };
+  const FE = (x) => EI.a * E(EI.k * x), CE = 4 - EI.a / EI.k * E(0), WE = (x) => EI.a / EI.k * E(EI.k * x) + CE;               // C = 2, 8.64 J at 0.4 m
+  // An exponential's gradient at a negative x: y = 2e^(−4x) at x = −0.25.
+  const YN = (x) => 2 * E(-4 * x), dYN = (x) => -8 * E(-4 * x), XN = -0.25;                        // −8e = −21.75
+  // Power from work: the 56 J of that force, done in 8 s, so P = W ÷ t = 7 W.
+  const PT = { t: 8 }, PTP = WD / PT.t;                                                             // 7 W
+  // Spot the slip: a test rig's ram pushes a load from 1 m to 3 m in 4 s with F = 40 + 9x² newtons.
+  // The working finds the average power. Line 3 slips: it leaves out the value at the lower limit.
+  const SR = { a: 40, b: 9, x0: 1, x1: 3, t: 4 };
+  const SF = (x) => SR.a + SR.b * x * x, SW = (x) => SR.a * x + SR.b / 3 * x * x * x;
+  const SWORK = SW(SR.x1) - SW(SR.x0), SPOW = SWORK / SR.t;                                         // 201 − 43 = 158 J, 39.5 W
+  const SLIP_AT = 2, SLIP_W = SW(SR.x1);                                                             // the slipped line's 201 J
+  // Each line: what it shows, the rule it is worked by, and (for the slipped line only) the rule it should follow.
+  const SL = [
+    { s: num(SR.a) + ' + ' + num(SR.b) + '_x_² integrates to ' + num(SR.a) + '_x_ + ' + num(SR.b / 3) + '_x_³.', rule: () => SR.b / 3, dp: 0 },
+    { s: 'At ' + num(SR.x1) + ' m: ' + num(SR.a) + ' × ' + num(SR.x1) + ' + ' + num(SR.b / 3) + ' × ' + num(SR.x1 ** 3) + ' = ' + num(SW(SR.x1)), rule: () => SW(SR.x1), dp: 0 },
+    { s: 'Work done = ' + num(SLIP_W) + ' J', rule: () => SW(SR.x1), right: () => SW(SR.x1) - SW(SR.x0), dp: 0 },
+    { s: 'Average power = ' + num(SLIP_W) + ' ÷ ' + num(SR.t) + ' = ' + num(SLIP_W / SR.t) + ' W', rule: () => SLIP_W / SR.t, dp: 2 },
+  ];
+  const SLIP_FIX = 'Work done = ' + num(SW(SR.x1)) + ' − ' + num(SW(SR.x0)) + ' = ' + num(SWORK) + ' J';
+  const SLINES = SL.map((l, k) => 'Line ' + (k + 1));
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  const T1 = tanRead(1), T3 = tanRead(3);
+  const f1 = (v) => num(v, 1), f2 = (v) => num(v, 2);
+  const STEPS = [
+    { show: true, pic: 'charge', name: 'The tangent', dur: 4.0, ctl: ['tp'], outs: ['rt', 'rtan'],
+      text: 'How fast is a capacitor charging at one instant? Its voltage follows V = ' + VF8 + '(1 − e^{−t}), said "' + VF8 + ' times one minus e to the minus t". The rate at an instant is the gradient of the *tangent*, the line that just touches the curve there. It is what a speedometer shows. At 1 s the tangent climbs ' + f1(T1.rise) + ' V in 2 s. So the rate is ' + f1(T1.rise) + ' ÷ 2 = ' + f2(T1.g) + ' V/s. Slide the point to 3 s: the tangent flattens.',
+      read: 'At 1 s the tangent climbs ' + f1(T1.rise) + ' V in 2 s, a rate of ' + f2(T1.g) + ' V/s. As the curve levels off, its tangent flattens. At 3 s it climbs only ' + f1(T3.g) + ' V/s.' },
+    { show: true, pic: 'riserun', name: 'Rise over run', dur: 4.0,
+      text: 'How steep is a line? Its gradient is rise ÷ run, read from left to right. A falling line has a negative rise, so a negative gradient. Take the tangent to y = 8e^{−x} at x = ' + num(XR) + '. First, find the run: x goes from 0 to 2, so the run is 2 − 0 = 2. Next, find the rise: the right height minus the left, ' + f1(TRB) + ' − ' + f1(TRA) + ' = ' + f1(TRR) + '. Last, divide: ' + f1(TRR) + ' ÷ 2 = ' + f2(TRG) + '.' },
+    { kind: 'typed', pic: 'tan2', name: 'Read a tangent', rdur: 1.7,
+      ans: 'tg', alabel: 'Gradient', unit: '', answer: ANS2, decimals: 1, want: '−6.7', mark: '−6.7',
+      slips: [{ value: -ANS2, hint: 'The tangent falls from left to right, so its gradient is negative.' },
+        { value: +(1 / ANS2).toFixed(2), hint: 'That is the run ÷ the rise. A gradient is the rise ÷ the run.' },
+        { value: clean(Math.abs(T2B) - T2A), hint: 'That takes −1.1 as 1.1. The tangent ends below zero, so it falls further than that.' }],
+      task: 'The curve y = 0.5e^{−3x} has a tangent at x = −0.5. The tangent passes through y = 5.6 at x = −1 and y = −1.1 at x = 0. What is its gradient?',
+      hint: 'Start with the run, from x = −1 to x = 0. Then the rise is the right height minus the left. More in Calculus fundamentals, lesson 2, The rate at an instant.',
+      why: 'First, find the run: x goes from −1 to 0, so the run is 0 − (−1) = 1. Next, find the rise: the right height minus the left, ' + f1(T2B) + ' − ' + f1(T2A) + ' = ' + f1(T2G) + '. Last, divide: ' + f1(T2G) + ' ÷ 1 = ' + f1(ANS2) + '. The line falls from left to right, so its gradient is negative.' },
+    { show: true, pic: 'powrule', name: 'The power rule', dur: 3.6,
+      text: 'Can you get a gradient without drawing a tangent? Yes: you *differentiate* the formula. The *power rule* is the one to remember: bring the power down in front and take one off it. So t³ becomes 3t². A number in front just multiplies, so 2t³ becomes ' + (PR.a * PR.n) + 't². 5t is 5t¹, so it becomes 5t⁰, which is just 5. A number on its own, like ' + VF8 + ', has a gradient of 0. You do not need to know why the rule works.' },
+    { show: true, pic: 'power', name: 'The power rule worked', dur: 3.8,
+      text: 'Now use it on a distance. Take s = 2t³ + 5t metres after t seconds. The gradient of a distance is the velocity, v. First, differentiate each term: v = ' + PR.a + ' × ' + PR.n + 't² + ' + PR.b + ' = ' + (PR.a * PR.n) + 't² + ' + PR.b + '. Next, put in t = 2: v = ' + (PR.a * PR.n) + ' × ' + (2 ** (PR.n - 1)) + ' + ' + PR.b + '. Last, work it out: v = ' + (PR.a * PR.n * 2 ** (PR.n - 1)) + ' + ' + PR.b + ' = ' + num(V3(2)) + ' m/s. The tangent in the picture agrees. It climbs ' + num(V3(2)) + ' m in 1 s.' },
+    { kind: 'typed', pic: 'pow2', name: 'Velocity at 3 s', rdur: 1.9,
+      ans: 'vel', alabel: 'Velocity', unit: 'm/s', answer: ANS4, decimals: 0, want: '48 m/s', mark: '48 m/s',
+      slips: [{ value: S4(3), hint: 'That is s itself at 3 s. Differentiate first, then put in t = 3.' },
+        { value: 12 + 6 * 3, hint: '6t² gives 12t, not 6t. The power 2 comes down and multiplies the 6.' },
+        { value: 4 + 12 + 12 * 3, hint: 'The 4 on its own has a gradient of 0, so it drops out.' }],
+      task: 'A distance is s = 4 + 12t + 6t² metres after t seconds. What is the velocity at t = 3 s?',
+      hint: 'First differentiate each term with the power rule. Then put in t = 3. More in Calculus fundamentals, lesson 4, The power rule.',
+      why: 'First, differentiate each term. The 4 on its own gives 0, 12t gives 12, and 6t² gives 2 × 6t = 12t. So v = 12 + 12t. Next, put in t = 3: v = 12 + 12 × 3. Last, work it out: v = 12 + 36 = ' + num(ANS4) + ' m/s.' },
+    { show: true, pic: 'exprule', name: 'The exponential rule', dur: 3.6,
+      text: 'What about e to a power? The curve e^{t}, said "e to the t", is its own gradient. For e^{kt} there is one rule: the k comes down in front. So e^{kt} becomes ke^{kt}. That is because kt changes k times as fast as t does. Take k = −1. Then e^{−t} becomes −1 × e^{−t}, which is −e^{−t}. A number in front multiplies, as before. So ' + VF8 + 'e^{−t} becomes −' + VF8 + 'e^{−t}.' },
+    { show: true, pic: 'expd', name: 'The charging curve\'s gradient', dur: 3.6,
+      text: 'Now the charging curve, V = ' + VF8 + '(1 − e^{−t}). Its gradient is dV/dt, said "d V by d t": the rate V changes with t. First, multiply out the bracket: V = ' + VF8 + ' − ' + VF8 + 'e^{−t}. Next, differentiate each term. The ' + VF8 + ' gives 0. Then −' + VF8 + 'e^{−t} gives −' + VF8 + ' × −1 × e^{−t} = +' + VF8 + 'e^{−t}: minus times minus is plus. Last, put in t = 1: dV/dt = ' + VF8 + 'e^{−1} = ' + f2(dVc(1)) + ' V/s. The tangent gave ' + f2(T1.g) + ' only because its ends are read to a tenth of a volt.' },
+    { kind: 'typed', pic: 'exp2', name: 'A faster charge', rdur: 1.7,
+      ans: 'dv', alabel: 'dV/dt', unit: 'V/s', answer: ANS6, decimals: 1, want: '14.7 V/s', mark: '14.7 V/s',
+      slips: [{ value: -ANS6, hint: 'Minus times minus is plus. −20 × −2 = +40, so the gradient is positive.' },
+        { value: +(20 * E(-1)).toFixed(2), hint: 'Bring the −2 out in front too. e^{−2t} gives −2e^{−2t}.' },
+        { value: +V6(0.5).toFixed(1), hint: 'That is V itself at 0.5 s. Differentiate first, then put in t = 0.5.' }],
+      task: 'A capacitor charges along V = 20 − 20e^{−2t} volts. What is dV/dt at t = 0.5 s, to one decimal place?',
+      hint: 'First differentiate each term. The 20 on its own gives 0, and the −2 comes down in front.',
+      why: 'First, differentiate each term. The 20 gives 0, and e^{−2t} gives −2e^{−2t}. So dV/dt = −20 × −2 × e^{−2t} = 40e^{−2t}. Next, put in t = 0.5: 2t = 1, so dV/dt = 40e^{−1}. Last, work it out: 40e^{−1} = ' + f1(ANS6) + ' V/s.' },
+    { show: true, pic: 'sinerule', name: 'The sine rule', dur: 3.6,
+      text: 'How fast does a wave rise and fall? Take y = ' + SN.a + ' sin ' + SN.k + 't millimetres, said "' + SN.a + ' times the sine of ' + SN.k + 't". The rule: sin kt becomes k cos kt. The k comes down in front, as it did for e^{kt}. Here k = ' + SN.k + ', and the ' + SN.a + ' in front multiplies. So ' + SN.a + ' sin ' + SN.k + 't becomes ' + (SN.a * SN.k) + ' cos ' + SN.k + 't. That is dy/dt, the rate y changes with t. You do not need to differentiate cos here.' },
+    { show: true, pic: 'sine', name: 'Radians, not degrees', dur: 3.5, ctl: ['deg'], still: { deg: true },
+      text: 'Now put a time in. The rule works only with the angle in *radians*. One radian is about 57.3°. Take dy/dt = ' + (SN.a * SN.k) + ' cos ' + SN.k + 't at ' + num(SN.t) + ' s. First, find the angle: ' + SN.k + 't = ' + SN.k + ' × ' + num(SN.t) + ' = ' + num(SN.k * SN.t) + ' rad. Next, put it in: dy/dt = ' + (SN.a * SN.k) + ' cos ' + num(SN.k * SN.t) + '. Last, work it out in radians mode: ' + (SN.a * SN.k) + ' cos ' + num(SN.k * SN.t) + ' = ' + f2(dY7(SN.t)) + ' mm/s. Degrees mode gives ' + f1(dY7deg(SN.t)) + ' mm/s, the red line, far too steep.' },
+    { kind: 'typed', pic: 'sine2', name: 'A fast wave', rdur: 1.7,
+      ans: 'dp', alabel: 'dp/dt', unit: 'm/s', answer: ANS8, decimals: 0, want: '−305 m/s', mark: '−305 m/s',
+      slips: [{ value: Math.round(320 * Math.cos(60 * Math.PI / 180)), hint: 'That is cos 60°. Put the calculator in radians, because 40t = 60 rad.' },
+        { value: +(8 * Math.cos(60)).toFixed(2), hint: 'Bring the 40 out in front. sin 40t gives 40 cos 40t.' },
+        { value: +P8(1.5).toFixed(2), hint: 'That is p itself at 1.5 s. Differentiate first, then put in t = 1.5.' }],
+      task: 'A point moves p = 8 sin 40t metres after t seconds. What is dp/dt at t = 1.5 s, to the nearest whole number?',
+      hint: 'First differentiate: the 40 comes down in front. Then work out cos 60 with the calculator in radians. More in Trigonometry, lesson 5, Radians: angle as arc over radius.',
+      why: 'First, differentiate: sin 40t gives 40 cos 40t, so dp/dt = 8 × 40 cos 40t = 320 cos 40t. Next, find the angle: at 1.5 s, 40t = 40 × 1.5 = 60 rad. Last, work it out in radians: cos 60 = ' + num(Math.cos(60), 3) + ', so dp/dt = 320 × ' + num(Math.cos(60), 3) + ' = ' + num(ANS8) + ' m/s.' },
+    { show: true, pic: 'intrule', name: 'Integrating', dur: 3.6,
+      text: 'Can you run the power rule backwards? Yes, and that is *integrating*. It takes you from a gradient back to its formula. It undoes differentiating, the way dividing undoes multiplying. The rule: add one to the power, then divide by the new power. Take v = ' + IR.a + 't + ' + IR.b + 't². ' + IR.a + 't is ' + IR.a + 't¹, so it becomes ' + IR.a + 't² ÷ 2 = ' + num(IR.a / 2) + 't². ' + IR.b + 't² becomes ' + IR.b + 't³ ÷ 3 = t³. Check it: differentiate ' + num(IR.a / 2) + 't² + t³ and you get ' + IR.a + 't + ' + IR.b + 't² back.' },
+    { show: true, pic: 'consts', name: 'Find the constant', dur: 3.8,
+      text: 'A speed tells you how fast, not where it began. Shift a curve up or down and its gradient stays the same. So integrating adds + C, a constant, for the shift. Take v = ' + IR.a + 't + ' + IR.b + 't², with s = 10 m at t = 0. First, integrate: s = ' + num(IR.a / 2) + 't² + t³ + C. Next, put in t = 0: 10 = 0 + C, so C = ' + num(10 - S9(0, 0)) + '. Last, put in t = 2: s = ' + num(IR.a / 2 * 4) + ' + ' + num(IR.b / 3 * 8) + ' + 10 = ' + num(S9(2, 10)) + ' m.' },
+    { kind: 'typed', pic: 'consts2', name: 'Fix the constant', rdur: 1.9,
+      ans: 'sp', alabel: 'Position s', unit: 'm', answer: ANS10, decimals: 0, want: '58 m', mark: '58 m',
+      slips: [{ value: S10(2, 0), hint: 'That drops C. Put in s = 4 m at t = 0 to find it.' },
+        { value: V10(2), hint: 'That is v at 2 s. Integrate v to get s first.' },
+        { value: 15 + 18 * 2, hint: 'That differentiates v. Integrating adds one to each power.' },
+        { value: 7.5 * 4 + 9 * 8 + 4, hint: '9t² integrates to 3t³, not 9t³. Divide by the new power, 3.' }],
+      task: 'A velocity is v = 15t + 9t² m/s, and s = 4 m at t = 0. What is s at t = 2 s?',
+      hint: 'First integrate each term and add C. Then put in s = 4 at t = 0. More in Calculus fundamentals, lesson 7, Integration, the reverse.',
+      why: 'First, integrate: 15t gives 7.5t², and 9t² gives 3t³. So s = 7.5t² + 3t³ + C. Next, put in t = 0: 4 = 0 + C, so C = ' + num(4 - S10(0, 0)) + '. Last, put in t = 2: s = 30 + 24 + 4 = ' + num(ANS10) + ' m.' },
+    { show: true, pic: 'expintrule', name: 'Integrating e to a power', dur: 3.6,
+      text: 'What undoes differentiating e^{kx}? Differentiating brings a k down in front. So integrating divides by k. The rule: ae^{kx} integrates to (a ÷ k)e^{kx} + C. Take ' + EI.a + 'e^{' + EI.k + 'x}. Here a = ' + EI.a + ' and k = ' + EI.k + '. So it integrates to (' + EI.a + ' ÷ ' + EI.k + ')e^{' + EI.k + 'x} = ' + num(EI.a / EI.k) + 'e^{' + EI.k + 'x}. Check it: differentiate ' + num(EI.a / EI.k) + 'e^{' + EI.k + 'x} and you get ' + num(EI.a / EI.k) + ' × ' + EI.k + 'e^{' + EI.k + 'x} = ' + EI.a + 'e^{' + EI.k + 'x} back.' },
+    { show: true, pic: 'strips', name: 'Distance is an area', dur: 3.6,
+      text: 'How far does something go when its speed keeps changing? Over a very short time the speed hardly changes. So the distance is just speed × time, a thin strip under the speed curve. Add up all the strips between two times and you get the area under the curve. Here, from 2 s to 3 s. So distance is the area under a speed graph. Your energy meter does the same: power × time, added up, is the kWh. This area is called a *definite integral*.' },
+    { show: true, pic: 'area', name: 'Work out the area', dur: 3.5, ctl: ['ta', 'tb'], outs: ['rfb', 'rfa', 'rdist'],
+      text: 'Integrate the speed v and you get s, the distance rule, as when you fixed the constant. The distance gone is s at the end minus s at the start. It is like reading the mileometer at the end and at the start, then taking one from the other. Leave out C: it cancels when you subtract. Take v = 3t³ + 6t + 2 from 2 s to 3 s. First, integrate: s = 0.75t⁴ + 3t² + 2t. Next, put in 3 s: s(3) = ' + FSUB(3) + '. Then put in 2 s: s(2) = ' + FSUB(2) + '. Last, subtract: ' + num(F11(3)) + ' − ' + num(F11(2)) + ' = ' + num(F11(3) - F11(2)) + ' m.',
+      read: 'From 2 s to 3 s the shaded area is ' + num(F11(3)) + ' − ' + num(F11(2)) + ' = ' + num(F11(3) - F11(2)) + ' m. From 0 s, s(0) is 0, so the whole distance is ' + num(F11(3)) + ' m.' },
+    { kind: 'typed', pic: 'area2', name: 'From 1 s to 3 s', rdur: 1.7, outs: ['rfb', 'rfa', 'rdist'],
+      ans: 'dist', alabel: 'Distance', unit: 'm', answer: ANS12, decimals: 0, want: '88 m', mark: '88 m',
+      slips: [{ value: F11(3), hint: 'That is the whole distance from 0 s. Take off s(1).' },
+        { value: V11(3) - V11(1), hint: 'That takes away the speeds at 3 s and 1 s. Integrate first, then take s(1) from s(3).' },
+        { value: (0.75 * 81 + 6 * 9 + 6) - (0.75 + 6 + 2), hint: '6t integrates to 3t², not 6t². Divide by the new power, 2.' }],
+      task: 'The same speed, v = 3t³ + 6t + 2 m/s. How far does it go from t = 1 s to t = 3 s?',
+      hint: 'First work out s(3) and s(1), with s = 0.75t⁴ + 3t² + 2t. Then subtract. More in Calculus fundamentals, lesson 8, Adding up: the definite integral.',
+      why: 'First, integrate: s = 0.75t⁴ + 3t² + 2t. Next, put in both times: s(3) = 60.75 + 27 + 6 = ' + num(F11(3)) + ', and s(1) = 0.75 + 3 + 2 = ' + num(F11(1)) + '. Last, subtract: ' + num(F11(3)) + ' − ' + num(F11(1)) + ' = ' + num(ANS12) + ' m.' },
+    { show: true, pic: 'workarea', name: 'Work is an area', dur: 3.9,
+      text: 'What if a force keeps changing? Work done is force × distance. Each thin strip under the graph is force × a short distance. Add them up: work is the area under the graph. Take F = 20 + 6x² newtons from 0 to 2 m. First, integrate: 20x + 2x³. Next, put in 2 m: 20 × 2 + 2 × 2³ = ' + num(FDW(2)) + '. At 0 m it is ' + num(FDW(0)) + '. Last, subtract: ' + num(FDW(2)) + ' − ' + num(FDW(0)) + ' = ' + num(WD) + ' J.' },
+    { kind: 'typed', pic: 'force', name: 'Area is work', rdur: 1.7,
+      ans: 'wa', alabel: 'Work done', unit: 'J', answer: ANSF, decimals: 0, want: '81 J', mark: '81 J',
+      slips: [{ value: 12 * 3 + 5 * 27, hint: '5x² integrates to 5x³ ÷ 3. Divide by the new power, 3.' },
+        { value: FF(3), hint: 'That is the force at 3 m. The work is the whole area under the graph.' }],
+      task: 'A force F = 12 + 5x² newtons moves a load from x = 0 to x = 3 m. The work done is the area under the force graph. How much work is done?',
+      hint: 'First integrate the force. Then take its value at 0 m from its value at 3 m. More in Calculus fundamentals, lesson 8, Adding up: the definite integral.',
+      why: 'First, integrate: 12 + 5x² gives 12x + 5x³ ÷ 3. Next, put in both ends: at 3 m that is 36 + 45 = ' + num(FW(3)) + ', and at 0 m it is ' + num(FW(0)) + '. Last, subtract: ' + num(FW(3)) + ' − ' + num(FW(0)) + ' = ' + num(ANSF) + ' J.' },
+    { show: true, pic: 'expint', name: 'Fix C for an exponential', dur: 3.8,
+      text: 'Why is e^{0} not 0? Any number to the power 0 is 1, just as x⁰ = 1. That fixes C. Take a force F = ' + EI.a + 'e^{' + EI.k + 'x} newtons. The work done W is its integral. ' + num(WE(0)) + ' J of work was already done before x = 0, so W = ' + num(WE(0)) + ' J at x = 0. First, integrate: W = ' + num(EI.a / EI.k) + 'e^{' + EI.k + 'x} + C. Next, put in x = 0: ' + num(WE(0)) + ' = ' + num(EI.a / EI.k) + ' × 1 + C, so C = ' + num(CE) + '. Last, put in x = 0.4: W = ' + num(EI.a / EI.k) + 'e^{' + num(EI.k * 0.4) + '} + ' + num(CE) + ' = ' + f2(WE(0.4)) + ' J.' },
+    { kind: 'typed', pic: 'work', name: 'Work done', rdur: 1.7,
+      ans: 'wk', alabel: 'Work done W', unit: 'J', answer: ANS13, decimals: 2, want: '9.79 J', mark: '9.79 J',
+      slips: [{ value: +(0.75 * E(2)).toFixed(2), hint: 'That drops C. Put in W = 5 at x = 0 to find it.' },
+        { value: +(0.75 * E(2) + 5).toFixed(2), hint: 'C is not 5. At x = 0, 0.75e^{0} is 0.75, so C = 5 − 0.75.' },
+        { value: +(3 * E(2) + 2).toFixed(2), hint: 'Divide by the 4 too. 3e^{4x} integrates to (3 ÷ 4)e^{4x}.' },
+        { value: +(3 * E(2) + 2).toFixed(1), hint: 'Divide by the 4 too. 3e^{4x} integrates to (3 ÷ 4)e^{4x}.' }],
+      task: 'A force F = 3e^{4x} newtons pushes a load x metres. Over a short stretch, work is force times distance. So the work done W climbs at F joules per metre. 5 J of work was already done before x = 0, so W = 5 J at x = 0. What is W at x = 0.5 m, to two decimal places?',
+      hint: 'First integrate F: divide by the 4. Then use W = 5 at x = 0 to find C. More in Differential equations, lesson 2, Decay: separate and integrate.',
+      why: 'First, integrate: 3e^{4x} gives (3 ÷ 4)e^{4x} = 0.75e^{4x}. So W = 0.75e^{4x} + C. Next, put in x = 0. e^{0} is 1, so 5 = 0.75 + C, and C = ' + num(C13) + '. Last, put in x = 0.5: W = 0.75e² + ' + num(C13) + ' = ' + f2(ANS13) + ' J.' },
+    { show: true, pic: 'expneg', name: 'Exponentials at negative x', dur: 3.8,
+      text: 'What is the gradient where x is negative? Use the rule, then put the point in. Watch the signs: a negative times a negative is positive. Take y = 2e^{−4x} at x = ' + num(XN) + '. Its gradient is dy/dx, the rate y changes with x. First, differentiate: dy/dx = 2 × −4 × e^{−4x} = −8e^{−4x}. Next, find the power: −4x = −4 × ' + num(XN) + ' = +' + num(-4 * XN) + '. Last, work it out: dy/dx = −8e^{' + num(-4 * XN) + '} = ' + f2(dYN(XN)) + '.' },
+    { kind: 'typed', pic: 'exp3', name: 'The exact gradient', rdur: 1.7,
+      ans: 'ex', alabel: 'Gradient', unit: '', answer: ANS14, decimals: 2, want: '−6.72', mark: '−6.72',
+      slips: [{ value: -ANS14, hint: 'The curve falls, so its gradient is negative. Keep the sign of the −3.' },
+        { value: +(-1.5 * E(-1.5)).toFixed(2), hint: 'Put x = −0.5 into −3x with care. −3 × −0.5 = +1.5.' },
+        { value: +Y2(X2).toFixed(2), hint: 'That is y itself at x = −0.5. Differentiate first.' },
+        { value: ANS2, hint: 'That is the tangent read off the grid. Work it from the rule with calculus.' }],
+      task: 'Back to the curve y = 0.5e^{−3x}. By calculus, what is its gradient at x = −0.5, to two decimal places?',
+      hint: 'First differentiate: the −3 comes down in front. Then put x = −0.5 into −3x with care.',
+      why: 'First, differentiate: dy/dx = 0.5 × −3 × e^{−3x} = −1.5e^{−3x}. Next, find the power: −3 × −0.5 = +1.5. Last, work it out: dy/dx = −1.5e^{1.5} = ' + f2(ANS14) + '. The tangent read off the grid gave ' + f1(T2G) + ', because its ends were read only to a tenth.' },
+    { show: true, pic: 'powtri', name: 'Power from work', dur: 3.9,
+      text: 'How fast is the work done? That is the power, P. W = P × t, just as kWh = kW × hours. So use the triangle, as for V = IR. W sits on top, with P and t side by side below. Cover P and W is over t, so P = W ÷ t. Take ' + num(WD) + ' J of work done in ' + num(PT.t) + ' s. First, cover P: P = W ÷ t. Next, put in the numbers: P = ' + num(WD) + ' ÷ ' + num(PT.t) + '. Last, divide: P = ' + num(PTP) + ' W.' },
+    { kind: 'pick', pic: 'slip', name: 'Spot the slip', rdur: 1.2,
+      task: 'A test rig\'s ram pushes a load from x = ' + num(SR.x0) + ' m to x = ' + num(SR.x1) + ' m in ' + num(SR.t) + ' s. Its push is F = ' + num(SR.a) + ' + ' + num(SR.b) + 'x² newtons. Here is the working for its average power. Which line holds the slip?',
+      read: 'Which line holds the slip?',
+      opts: SLINES, want: SLINES[SLIP_AT],
+      hints: { 'Line 1': 'Line 1 is right. Add one to each power and divide by the new power. ' + num(SR.a) + ' gives ' + num(SR.a) + 'x, and ' + num(SR.b) + 'x² gives ' + num(SR.b) + 'x³ ÷ 3 = ' + num(SR.b / 3) + 'x³.',
+        'Line 2': 'Line 2 is right. At ' + num(SR.x1) + ' m, ' + num(SR.a) + ' × ' + num(SR.x1) + ' = ' + num(SR.a * SR.x1) + ' and ' + num(SR.b / 3) + ' × ' + num(SR.x1) + '³ = ' + num(SR.b / 3 * SR.x1 ** 3) + '. Together that is ' + num(SW(SR.x1)) + '.',
+        'Line 4': 'Line 4 is right to divide: P = W ÷ t. Its number is wrong only because it uses line 3\'s total, ' + num(SLIP_W) + ' J.' },
+      hint: 'Check each line against its rule, starting with line 1. For the power, cover P in the triangle: P = W ÷ t.',
+      why: 'Line 3 forgets to take off the value at the start, ' + num(SR.x0) + ' m. First, see where the push starts: at ' + num(SR.x0) + ' m, not 0 m. Next, work out the value there: ' + num(SR.a) + ' × ' + num(SR.x0) + ' + ' + num(SR.b / 3) + ' × ' + num(SR.x0) + '³ = ' + num(SW(SR.x0)) + '. So line 3 should read ' + SLIP_FIX + '. Last, cover P in the triangle, P = W ÷ t, and divide: ' + num(SWORK) + ' ÷ ' + num(SR.t) + ' = ' + num(SPOW) + ' W.' },
+  ];
+  const FINISH = 'Differentiate for the rate at an instant. Integrate for the total. Fix C from a known value, or let it cancel when you take one value from another.';
+
+  // ---------- each step's state ----------
+  // res: 'right', 'wrong', 'shown' (worked after two tries) or null.
+  const blank = () => ({ pick: null, res: null, why: false, tries: 0, hint: '' });
+  const PICK = 'Choose one of the lines.';
+  const solved = (st) => !!st && (st.res === 'right' || st.res === 'shown');
+  let S = STEPS.map(blank);
+  let finished = false, lastStep = -1, lastDone = false, lastSig = '', T = Infinity, motionEnd = 0, phase = 'open';
+  let REC = null, latest = 0, earliest = Infinity, lastTa = 2, lastTb = 3;
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Screen', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => stepper.get();
+  const tpC = K.control({ id: 'tp', label: 'Point\'s time', min: 1, max: 3, step: 0.1, value: 1, snap: [1, 2, 3], fmt: (v) => num(v, 1) + NB + 's', into: '#c-tp' });
+  const degC = K.toggle({ id: 'deg', label: 'Calculator in degrees', value: false, into: '#c-deg' });
+  const taC = K.control({ id: 'ta', label: 'Start time', min: 0, max: 3, step: 0.5, value: 2, fmt: (v) => num(v) + NB + 's', into: '#c-ta' });
+  const tbC = K.control({ id: 'tb', label: 'End time', min: 0, max: 3, step: 0.5, value: 3, fmt: (v) => num(v) + NB + 's', into: '#c-tb' });
+  const CTL_IDS = ['tp', 'deg', 'ta', 'tb'];
+  const pointT = () => Math.round(tpC.get() * 10) / 10;
+  const sig = () => [tpC.get(), degC.get(), taC.get(), tbC.get()].join('|');
+  // The start never passes the end: whichever slider moved pushes the other along.
+  function fixRange() {
+    const a = taC.get(), b = tbC.get();
+    if (a > b) { if (a !== lastTa) tbC.set(a, true); else taC.set(b, true); }
+    lastTa = taC.get(); lastTb = tbC.get();
+  }
+  function openCtl(d) {
+    if (d.pic === 'charge') tpC.set(1, true);
+    if (d.pic === 'sine') degC.set(false, true);
+    if (d.pic === 'area') { taC.set(2, true); tbC.set(3, true); }
+    fixRange();
+    lastSig = sig();
+  }
+
+  const fS = (v) => num(v, 1) + NB + 's', fVs = (v) => num(v, 2) + NB + 'V/s', fM = (v) => num(round2(v)) + NB + 'm';
+  const RO = {
+    rt: K.readout({ id: 'rt', label: 'Time t', fmt: fS, into: '#outs' }),
+    rtan: K.readout({ id: 'rtan', label: 'Tangent\'s gradient', fmt: fVs, into: '#outs' }),
+    rcalc: K.readout({ id: 'rcalc', label: 'By calculus', fmt: fVs, into: '#outs' }),
+    rfb: K.readout({ id: 'rfb', label: 's at the end', fmt: fM, into: '#outs' }),
+    rfa: K.readout({ id: 'rfa', label: 's at the start', fmt: fM, into: '#outs' }),
+    rdist: K.readout({ id: 'rdist', label: 'Distance', fmt: fM, into: '#outs' }),
+  };
+  const roLast = {};
+
+  // The pure model: the tangent's reading and the calculus value at the point, and the distance between the two times.
+  K.model((p) => ({ tan: tanRead(Math.round(p.tp * 10) / 10).g, calc: dVc(p.tp), dist: F11(p.tb) - F11(p.ta) }));
+
+  const NPICK = Math.max(0, ...STEPS.map((d) => (d.kind === 'pick' ? d.opts.length : 0)));
+  const pickBtns = Array.from({ length: NPICK }, (_, k) => K.button({ label: 'Line ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.kind !== 'pick' || k >= d.opts.length || solved(st)) return;
+    st.pick = d.opts[k]; st.res = null;
+  } }));
+  function startRun(i) { if (at() !== i) return; phase = 'run'; play(STEPS[i].rdur); }
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    el('answers').appendChild(K.el('div', { id: 'ans-' + d.ans }));
+    const a = K.answer({ id: 'a-' + d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ans-' + d.ans,
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; startRun(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1; st.hint = r.hint || d.hint;
+          if (st.tries >= 2) { st.res = 'shown'; st.why = true; a.reveal(); startRun(i); } else st.res = 'wrong';
+        } else { st.res = null; st.hint = ''; }
+        K.refresh();
+      } });
+    ANS[d.ans] = a;
+  });
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || solved(st)) return;
+    if (d.kind === 'typed') { ANS[d.ans].check(); return; }
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === d.want ? 'right' : 'wrong';
+    if (st.res !== 'right') st.tries += 1;
+    else startRun(i);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    const d = STEPS[at()], st = S[at()];
+    if (d.show || finished || (!solved(st) && st.tries === 0)) return;
+    st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    openCtl(d);
+    phase = 'open'; play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && !solved(S[i]))) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true; anim.pause(); T = Infinity;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(blank); finished = false; lastStep = -1;
+    Object.keys(ANS).forEach((k) => ANS[k].reset());
+    stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration and the motion after an answer; with reduced motion
+  // (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    // The sine demonstration turns degrees mode on part way, so the steep line arrives after the tangent.
+    if (phase === 'open' && STEPS[at()].pic === 'sine' && T >= 2.8 && !degC.get()) { degC.set(true, true); lastSig = sig(); }
+    // The tangent demonstration slides the point; its slider follows, to the tenth of a second it shows.
+    if (gliding()) { const r = Math.round(glideAt(T) * 10) / 10; if (Math.abs(tpC.get() - r) > 1e-9) { tpC.set(r, true); lastSig = sig(); } }
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    const d = STEPS[at()];
+    if (REDUCE || testing()) {
+      T = Infinity; anim.pause();
+      if (phase === 'open' && d.pic === 'sine') { degC.set(true, true); lastSig = sig(); }
+      paint(); return;
+    }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = el(id);
+    box.classList.remove('enter');
+    void box.getBoundingClientRect();
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing helpers ----------
+  const svg = el('scene'), art = el('art');
+  let into = null, AV = [], LQ = [], KEY = [];   // AV: lines and shapes labels keep clear of; LQ: labels waiting; KEY: the key's entries
+  const add = (n) => (into || art).appendChild(n);
+  function reg(a, b) { if (b > latest) latest = b; if (a < earliest) earliest = a; }
+  // How far a part due at t0 has arrived, noting the timetable for the timing check.
+  function arr(t0, d) { d = d == null ? 0.5 : d; reg(t0, t0 + d); return K.arrive(T, t0, d); }
+  // Eased travel from a to b seconds.
+  function trav(a, b) { reg(a, b); return T === Infinity ? 1 : K.ease(K.clamp((T - a) / (b - a), 0, 1)); }
+  function part(a, rise, draw) {
+    if (a <= 0.001) return;
+    const g = add(K.svg('g'));
+    K.fade(g, Math.min(1, a), rise);
+    const keep = into; into = g;
+    try { draw(); } finally { into = keep; }
+  }
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const ln = (x1, y1, x2, y2, cls) => add(K.svg('line', { class: cls, x1: r1(x1), y1: r1(y1), x2: r1(x2), y2: r1(y2) }));
+  const box = (x, y, w, h, cls, rx) => add(K.svg('rect', { class: cls, x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: rx || 0 }));
+  const circ = (cx, cy, r, cls) => add(K.svg('circle', { class: cls, cx: r1(cx), cy: r1(cy), r }));
+  const pth = (d, cls) => add(K.svg('path', { class: cls, d }));
+  const plain = (s) => String(s).replace(/\^\{([^}]*)\}/g, '$1').replace(/_/g, '');
+  // SVG text: _x_ is an italic letter, ^{...} a raised power (raised, kept full size so it stays readable on a phone).
+  function fill(t, s) {
+    t.textContent = '';
+    const put = (node, str) => String(str).split(/(_[^_]+_)/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '_' && p[p.length - 1] === '_') node.appendChild(K.svg('tspan', { class: 'v' }, p.slice(1, -1)));
+      else node.appendChild(document.createTextNode(p));
+    });
+    String(s).split(/(\^\{[^}]+\})/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 3 && p[0] === '^' && p[1] === '{') put(t.appendChild(K.svg('tspan', { 'baseline-shift': '35%' })), p.slice(2, -1));
+      else put(t, p);
+    });
+  }
+  function tx(x, y, s, cls, anchor) {
+    const t = K.svg('text', { class: cls, x: r1(x), y: r1(y), 'text-anchor': anchor || 'middle' });
+    fill(t, s);
+    add(t);
+    return t;
+  }
+  const widths = {};
+  function tw(s, cls) {
+    const p = plain(s), k = cls + '|' + p;
+    if (widths[k]) return widths[k];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, p));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[k] = w; return w; }
+    return p.length * 7.6;
+  }
+  // An arrow: a shaft and a filled head with its tip at (x2, y2).
+  function arrow(x1, y1, x2, y2) {
+    const L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 2) return;
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, hl = Math.min(10, L * 0.7), hw = 5.5, bx = x2 - ux * hl, by = y2 - uy * hl;
+    AV.push(ln(x1, y1, x2 - ux * hl * 0.6, y2 - uy * hl * 0.6, 'sh'));
+    AV.push(pth('M' + r1(x2) + ' ' + r1(y2) + ' L' + r1(bx - uy * hw) + ' ' + r1(by + ux * hw) + ' L' + r1(bx + uy * hw) + ' ' + r1(by - ux * hw) + ' Z', 'hd'));
+  }
+  // Labels wait in LQ and are placed last (K.labels), clear of every line, point and label drawn.
+  function lab(a, items) { items = items.filter((it) => it && it.s); if (a > 0.001 && items.length) LQ.push({ a, items }); }
+  function flushLabels() {
+    const list = LQ; LQ = [];
+    list.forEach((q) => part(q.a, 0, () => {
+      const ts = K.labels(into, q.items.map((it) => ({ x: r1(it.x), y: r1(it.y), text: plain(it.s), anchor: it.anchor || 'middle', class: it.cls || 'tb' })), { avoid: AV });
+      ts.forEach((t, k) => fill(t, q.items[k].s));
+    }));
+  }
+
+  // ---------- graphs ----------
+  function geo(v, o) {
+    o = o || {};
+    const L = o.L || 44, R = o.R || 328, Tp = o.T || 28, H = o.H || 230;
+    return { v, L, R, T: Tp, H, B: Tp + H, px: (x) => L + (x - v.x0) / (v.x1 - v.x0) * (R - L), py: (y) => Tp + H - (y - v.y0) / (v.y1 - v.y0) * H };
+  }
+  function marks(a, b, s) { const o = []; for (let k = Math.ceil(a / s - 1e-9); k * s <= b + 1e-9; k++) o.push(Math.round(k * s * 1e6) / 1e6); return o; }
+  // The grid, both axes (through zero where zero is on the graph), the scale numbers and the axis names.
+  // A scale number close to a reading (hide) fades out as the reading arrives (aHide).
+  function grid(G, xn, yn, hide, aHide) {
+    const v = G.v;
+    marks(v.x0, v.x1, v.xg).forEach((x) => ln(G.px(x), G.T, G.px(x), G.B, 'gl'));
+    marks(v.y0, v.y1, v.yg).forEach((y) => ln(G.L, G.py(y), G.R, G.py(y), 'gl'));
+    const ya = v.y0 < 0 && v.y1 > 0 ? G.py(0) : G.B, xa = v.x0 < 0 && v.x1 > 0 ? G.px(0) : G.L;
+    AV.push(ln(G.L, ya, G.R, ya, 'ax'), ln(xa, G.T, xa, G.B, 'ax'));
+    marks(v.x0, v.x1, v.xl).forEach((x) => { const s = num(x), w = tw(s, 'tk'); tx(K.clamp(G.px(x), w / 2 + 2, 338 - w / 2), G.B + 19, s, 'tk'); });
+    marks(v.y0, v.y1, v.yl).forEach((y) => {
+      const close = (hide || []).some((h) => Math.abs(G.py(h) - G.py(y)) < 15);
+      const a = close ? 1 - (aHide == null ? 1 : aHide) : 1;
+      if (a > 0.001) part(a, 0, () => tx(G.L - 7, G.py(y) + 4.5, num(y), 'tk', 'end'));
+    });
+    tx(8, G.T - 12, yn, 'at', 'start');
+    tx(G.R, G.B + 38, xn, 'at', 'end');
+  }
+  // A curve y = f(x) from xa to xb, lifted where it leaves the graph.
+  function curveIn(G, f, xa, xb, cls) {
+    if (xb - xa < 1e-6) return null;
+    const v = G.v, n = 120;
+    let d = '', pen = false;
+    for (let k = 0; k <= n; k++) {
+      const x = xa + (xb - xa) * k / n, y = f(x);
+      if (!isFinite(y) || y < v.y0 - 1e-9 || y > v.y1 + 1e-9) { pen = false; continue; }
+      d += (pen ? ' L' : ' M') + r1(G.px(x)) + ' ' + r1(G.py(y));
+      pen = true;
+    }
+    if (!d) return null;
+    const p = pth(d.trim(), cls);
+    AV.push(p);
+    return p;
+  }
+  // The stretch of the line through (x0, y0) with slope m, from xa to xb, that lies inside the graph.
+  function clipSeg(G, x0, y0, m, xa, xb) {
+    const v = G.v;
+    let a = Math.max(xa, v.x0), b = Math.min(xb, v.x1);
+    if (Math.abs(m) > 1e-12) { const u = x0 + (v.y0 - y0) / m, w = x0 + (v.y1 - y0) / m; a = Math.max(a, Math.min(u, w)); b = Math.min(b, Math.max(u, w)); }
+    return b > a ? [a, y0 + m * (a - x0), b, y0 + m * (b - x0)] : null;
+  }
+  // A tangent drawn out from its point of contact, g of the way to its ends.
+  function tanLine(G, x0, y0, m, xa, xb, g, cls) {
+    const s = clipSeg(G, x0, y0, m, xa, xb);
+    if (!s || g <= 0.001) return null;
+    const px = G.px(x0), py = G.py(y0);
+    const n = ln(K.lerp(px, G.px(s[0]), g), K.lerp(py, G.py(s[1]), g), K.lerp(px, G.px(s[2]), g), K.lerp(py, G.py(s[3]), g), cls);
+    AV.push(n);
+    return n;
+  }
+  // The rise-over-run triangle under a line from P (left) to Q (right): the run along, then the rise up or down.
+  function riseRun(P, Q) {
+    pth('M' + r1(P[0]) + ' ' + r1(P[1]) + ' L' + r1(Q[0]) + ' ' + r1(P[1]) + ' L' + r1(Q[0]) + ' ' + r1(Q[1]) + ' Z', 'tri');
+    arrow(P[0], P[1], Q[0] - 2, P[1]);
+    arrow(Q[0], P[1], Q[0], Q[1] + (Q[1] < P[1] ? 7 : -7));
+  }
+  function areaPath(G, f, a, b) {
+    let d = 'M' + r1(G.px(a)) + ' ' + r1(G.py(0));
+    for (let k = 0; k <= 60; k++) { const t = a + (b - a) * k / 60; d += ' L' + r1(G.px(t)) + ' ' + r1(G.py(f(t))); }
+    return d + ' L' + r1(G.px(b)) + ' ' + r1(G.py(0)) + ' Z';
+  }
+  // The key under the graph: every entry keeps its place, and each is drawn once it has arrived.
+  function drawKey(G, list) {
+    let x = 12, y = G.B + 62;
+    list.forEach((k) => {
+      const w = 28 + tw(k.text, 'mu');
+      if (x > 12 && x + w > 334) { x = 12; y += 21; }
+      const x0 = x, y0 = y;
+      if (k.a > 0.001) part(k.a, 0, () => {
+        if (k.fill) box(x0, y0 - 10, 22, 11, k.cls, 2); else ln(x0, y0 - 4.5, x0 + 22, y0 - 4.5, k.cls);
+        tx(x0 + 28, y0, k.text, 'mu', 'start');
+      });
+      x += w + 18;
+    });
+    return y;
+  }
+
+  // ---------- screens 1 and 5: the charging curve ----------
+  const VC = { x0: 0, x1: 4, xg: 0.5, xl: 1, y0: 0, y1: 9, yg: 1, yl: 1 };
+  // The demonstration slides the point from 1 s to 2 s and back, so the tangent is seen flattening.
+  function glideAt(t) {
+    if (t <= 1.6 || t >= 3.9) return 1;
+    if (t <= 2.6) return K.lerp(1, 2, K.ease((t - 1.6) / 1.0));
+    if (t <= 2.9) return 2;
+    return K.lerp(2, 1, K.ease((t - 2.9) / 1.0));
+  }
+  const gliding = () => phase === 'open' && T !== Infinity && STEPS[at()].pic === 'charge';
+  function drawCharge() {
+    const G = geo(VC, { R: 288 }), A = (t) => arr(t);
+    if (phase === 'open') reg(1.6, 3.9);
+    // The point and tangent move smoothly; every number is read at the tenth of a second the slider shows.
+    const tp = gliding() ? glideAt(T) : pointT(), tR = Math.round(tp * 10) / 10, R = tanRead(tR);
+    const x0 = tp - 1, x1 = tp + 1, ya = Vc(tp) - dVc(tp), yb = Vc(tp) + dVc(tp);
+    const aP = 1, gT = 1, aTri = A(0.4), aRd = A(0.8), aLab = A(1.1);
+    grid(G, 'Time _t_ (s)', 'Voltage _V_ (V)', [R.lo, R.hi], aRd);
+    AV.push(ln(G.L, G.py(8), G.R, G.py(8), 'ref'));
+    tx(G.L + 6, G.py(8) - 8, 'levels off at 8 V', 'mu', 'start');
+    curveIn(G, Vc, VC.x0, VC.x1, 'cv');
+    const Pl = [G.px(x0), G.py(ya)], Pr = [G.px(x1), G.py(yb)];
+    part(aTri, 0, () => {
+      if (Pl[0] - G.L > 2) AV.push(ln(G.L, Pl[1], Pl[0], Pl[1], 'gd'));
+      AV.push(ln(G.L, Pr[1], Pr[0], Pr[1], 'gd'));
+      riseRun(Pl, Pr);
+    });
+    tanLine(G, tp, Vc(tp), dVc(tp), x0, x1, gT, 'tan');
+    part(aRd, 0, () => {
+      AV.push(circ(Pl[0], Pl[1], 4.5, 'rd2'), circ(Pr[0], Pr[1], 4.5, 'rd2'));
+      tx(G.L - 7, G.py(R.lo) + 5, num(R.lo, 1), 'nv', 'end');
+      tx(G.L - 7, G.py(R.hi) + 5, num(R.hi, 1), 'nv', 'end');
+    });
+    part(aP, 0, () => AV.push(circ(G.px(tp), G.py(Vc(tp)), 6, 'pt')));
+    lab(aLab, [{ x: Pr[0] + 7, y: (Pl[1] + Pr[1]) / 2 + 5, s: num(R.rise, 1) + ' V', anchor: 'start', cls: 'nv' },
+      { x: G.px(tp), y: Pl[1] + 18, s: num(x1 - x0) + ' s', cls: 'nv' }]);
+    KEY.push({ cls: 'cv', text: 'charging curve', a: 1 }, { cls: 'tan', text: 'tangent', a: 1 });
+    REC.outs = { rt: tR, rtan: R.g, rcalc: dVc(tR) };
+    REC.said = 'The charging curve V = 8(1 − e^(−t)) rising towards 8 V. The point sits at t = ' + num(tR, 1) + ' s, and its tangent runs from ' +
+      num(R.lo, 1) + ' V to ' + num(R.hi, 1) + ' V over 2 s, a rise of ' + num(R.rise, 1) + ' V.';
+    return G;
+  }
+  function drawExpd() {
+    const G = geo(VC, { R: 288 }), A = (t) => arr(t), sw = trav(0.4, 1.4), t0 = 1, y0 = Vc(t0), m = dVc(t0);
+    grid(G, 'Time _t_ (s)', 'Voltage _V_ (V)');
+    curveIn(G, Vc, 0, K.lerp(0, 4, sw), 'cv');
+    part(A(1.2), 0, () => { AV.push(ln(G.L, G.py(8), G.R, G.py(8), 'ref')); tx(G.L + 6, G.py(8) - 8, 'the 8 on its own: flat, gradient 0', 'mu', 'start'); });
+    tanLine(G, t0, y0, m, t0 - 0.6, t0 + 0.6, trav(2.0, 2.6), 'tan');
+    part(A(1.7), 0, () => AV.push(circ(G.px(t0), G.py(y0), 6, 'pt')));
+    lab(A(2.8), [{ x: G.px(t0 + 0.6) - 6, y: G.py(y0 + 0.6 * m) - 8, s: num(m, 2) + ' V/s', anchor: 'end', cls: 'nv' }]);
+    REC.rows = [{ n: 1, s: 'Multiply out: _V_ = ' + VF8 + ' − ' + VF8 + 'e^{−t}', a: A(1.5) },
+      { n: 2, s: 'Differentiate: d_V_/d_t_ = 0 − ' + VF8 + ' × −1 × e^{−t} = +' + VF8 + 'e^{−t}', a: A(2.3) },
+      { n: 3, s: 'Put in _t_ = 1: d_V_/d_t_ = ' + VF8 + 'e^{−1} = ' + num(m, 2) + ' V/s', a: A(3.0), end: true }];
+    KEY.push({ cls: 'cv', text: 'charging curve', a: A(0.4) }, { cls: 'tan', text: 'tangent at 1 s', a: A(2.0) });
+    REC.said = 'The charging curve V = 8 − 8e^(−t), with the flat line of the 8 on its own, and the tangent at 1 s climbing at 2.94 V/s.';
+    return G;
+  }
+
+  // ---------- screens 2 and 14: a falling exponential and its tangent ----------
+  const VE = { x0: -1, x1: 0.5, xg: 0.25, xl: 0.5, y0: -2, y1: 11, yg: 1, yl: 2 };
+  function drawTan2(d, st, c) {
+    const G = geo(VE), B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), exact = d.pic === 'exp3';
+    const ya = Y2(X2) + dY2(X2) * (-1 - X2), yb = Y2(X2) + dY2(X2) * (0 - X2);
+    grid(G, '_x_', '_y_', [T2A], 1);
+    curveIn(G, Y2, -1, 0.5, 'cv');
+    const Pl = [G.px(-1), G.py(ya)], Pr = [G.px(0), G.py(yb)];
+    AV.push(ln(Pl[0], Pl[1], Pr[0], Pr[1], 'tan'));
+    if (c.sv) part(B(0.1), 0, () => riseRun(Pl, Pr));
+    AV.push(circ(Pl[0], Pl[1], 4.5, 'rd2'), circ(Pr[0], Pr[1], 4.5, 'rd2'), circ(G.px(X2), G.py(Y2(X2)), 6, 'pt'));
+    tx(G.L - 7, G.py(T2A) + 5, num(T2A, 1), 'nv', 'end');
+    lab(1, [{ x: Pr[0] + 8, y: Pr[1] + 5, s: num(T2B, 1), anchor: 'start', cls: 'nv' }]);
+    if (c.sv) lab(B(0.5), [{ x: (Pl[0] + Pr[0]) / 2, y: Pl[1] - 9, s: num(0 - (-1)), cls: 'nv' },
+      { x: Pr[0] + 8, y: (Pl[1] + Pr[1]) / 2 + 5, s: num(T2G, 1), anchor: 'start', cls: 'nv' }]);
+    if (c.sv && !exact) REC.rows = [{ n: 1, s: 'Find the run: 0 − (−1) = 1, so gradient = rise ÷ 1', a: B(0.3) },
+      { n: 2, s: 'Find the rise: gradient = (' + num(T2B, 1) + ' − ' + num(T2A, 1) + ') ÷ 1 = ' + num(T2G, 1) + ' ÷ 1', a: B(0.7) },
+      { n: 3, s: 'Divide: gradient = ' + num(T2G, 1) + ' ÷ 1 = ' + num(ANS2, 1), a: B(1.1), end: true }];
+    if (c.sv && exact) REC.rows = [{ n: 1, s: 'Differentiate: d_y_/d_x_ = 0.5 × −3 × e^{−3x} = −1.5e^{−3x}', a: B(0.3) },
+      { n: 2, s: 'Find the power: −3 × −0.5 = +1.5, so d_y_/d_x_ = −1.5e^{1.5}', a: B(0.7) },
+      { n: 3, s: 'Work it out: d_y_/d_x_ = −1.5e^{1.5} = ' + num(ANS14, 2) + '. The grid gave ' + num(T2G, 1) + '.', a: B(1.1), end: true }];
+    KEY.push({ cls: 'cv', text: '_y_ = 0.5e^{−3_x_}', a: 1 }, { cls: 'tan', text: 'tangent at _x_ = −0.5', a: 1 });
+    REC.said = 'The curve y = 0.5e^(−3x) falls from left to right. Its tangent at x = −0.5 passes through 5.6 at x = −1 and −1.1 at x = 0.' +
+      (c.sv ? ' The rise is −6.7 over a run of 1.' + (exact ? ' Calculus gives −6.72.' : '') : '');
+    return G;
+  }
+
+  // ---------- screens 3 and 4: the power rule ----------
+  const VP = { x0: 0, x1: 3, xg: 0.5, xl: 1, y0: 0, y1: 70, yg: 10, yl: 10 };
+  function drawPower() {
+    const G = geo(VP, { R: 288 }), A = (t) => arr(t), sw = trav(0.4, 1.4), t0 = 2, s0 = S3(t0), m = V3(t0), t1 = 3;
+    grid(G, 'Time _t_ (s)', 'Distance _s_ (m)');
+    curveIn(G, S3, 0, K.lerp(0, 3, sw), 'cv');
+    const P = [G.px(t0), G.py(s0)], Q = [G.px(t1), G.py(s0 + m * (t1 - t0))];
+    tanLine(G, t0, s0, m, 1.2, t1, trav(1.9, 2.5), 'tan');
+    part(A(2.7), 0, () => riseRun(P, Q));
+    part(A(1.7), 0, () => AV.push(circ(P[0], P[1], 6, 'pt')));
+    lab(A(3.0), [{ x: (P[0] + Q[0]) / 2, y: P[1] + 18, s: num(t1 - t0) + ' s', cls: 'nv' },
+      { x: Q[0] + 7, y: (P[1] + Q[1]) / 2 + 5, s: num(m * (t1 - t0)) + ' m', anchor: 'start', cls: 'nv' }]);
+    const c6 = PR.a * PR.n, sq = t0 ** (PR.n - 1);
+    REC.rows = [{ n: 1, s: 'Differentiate: _v_ = ' + PR.a + ' × ' + PR.n + '_t_² + ' + PR.b + ' = ' + c6 + '_t_² + ' + PR.b, a: A(1.7) },
+      { n: 2, s: 'Put in _t_ = ' + t0 + ': _v_ = ' + c6 + ' × ' + sq + ' + ' + PR.b, a: A(2.4) },
+      { n: 3, s: 'Work it out: _v_ = ' + (c6 * sq) + ' + ' + PR.b + ' = ' + num(V3(t0)) + ' m/s', a: A(3.2), end: true }];
+    KEY.push({ cls: 'cv', text: '_s_ = 2_t_³ + 5_t_', a: A(0.4) }, { cls: 'tan', text: 'tangent at 2 s', a: A(1.9) });
+    REC.said = 'The distance s = 2t³ + 5t from 0 to 3 s, with its tangent at 2 s rising 29 m over 1 s.';
+    return G;
+  }
+  const VQ = { x0: 0, x1: 4, xg: 0.5, xl: 1, y0: 0, y1: 160, yg: 20, yl: 40 };
+  function drawPow2(d, st, c) {
+    const G = geo(VQ, { R: 288 }), B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), t0 = 3, s0 = S4(t0), m = V4(t0), t1 = 4;
+    grid(G, 'Time _t_ (s)', 'Distance _s_ (m)');
+    curveIn(G, S4, 0, 4, 'cv');
+    const P = [G.px(t0), G.py(s0)], Q = [G.px(t1), G.py(s0 + m * (t1 - t0))];
+    tanLine(G, t0, s0, m, 2, t1, c.sv ? (c.run ? trav(0.1, 0.7) : 1) : 0, 'tan');
+    if (c.sv) part(B(0.9), 0, () => riseRun(P, Q));
+    AV.push(circ(P[0], P[1], 6, 'pt'));
+    lab(1, [{ x: P[0] - 10, y: P[1] - 10, s: '_t_ = 3 s', anchor: 'end', cls: 'tb' }]);
+    if (c.sv) {
+      lab(B(1.1), [{ x: (P[0] + Q[0]) / 2, y: P[1] + 18, s: num(t1 - t0) + ' s', cls: 'nv' },
+        { x: Q[0] + 7, y: (P[1] + Q[1]) / 2 + 5, s: num(m * (t1 - t0)) + ' m', anchor: 'start', cls: 'nv' }]);
+      REC.rows = [{ n: 1, s: 'Differentiate: _v_ = 0 + 12 + 12_t_ = 12 + 12_t_', a: B(0.3) },
+        { n: 2, s: 'Put in _t_ = 3: _v_ = 12 + 12 × 3', a: B(0.8) },
+        { n: 3, s: 'Work it out: _v_ = 12 + 36 = ' + num(ANS4) + ' m/s', a: B(1.3), end: true }];
+    }
+    KEY.push({ cls: 'cv', text: '_s_ = 4 + 12_t_ + 6_t_²', a: 1 }, { cls: 'tan', text: 'tangent at 3 s', a: c.sv ? B(0.1) : 0 });
+    REC.said = 'The distance s = 4 + 12t + 6t² from 0 to 4 s, with a point at t = 3 s.' + (c.sv ? ' Its tangent rises 48 m in 1 s, so the velocity is 48 m/s.' : '');
+    return G;
+  }
+
+  // ---------- screen 6: a faster charge ----------
+  const V6W = { x0: 0, x1: 3, xg: 0.5, xl: 1, y0: 0, y1: 22, yg: 2, yl: 4 };
+  function drawExp2(d, st, c) {
+    const G = geo(V6W), B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), t0 = 0.5, v0 = V6(t0), m = dV6(t0);
+    grid(G, 'Time _t_ (s)', 'Voltage _V_ (V)');
+    AV.push(ln(G.L, G.py(20), G.R, G.py(20), 'ref'));
+    tx(G.R - 4, G.py(20) - 8, 'levels off at 20 V', 'mu', 'end');
+    curveIn(G, V6, 0, 3, 'cv');
+    tanLine(G, t0, v0, m, t0 - 0.3, t0 + 0.3, c.sv ? (c.run ? trav(0.1, 0.7) : 1) : 0, 'tan');
+    AV.push(circ(G.px(t0), G.py(v0), 6, 'pt'));
+    lab(1, [{ x: G.px(t0) + 10, y: G.py(v0) + 20, s: '_t_ = 0.5 s', anchor: 'start', cls: 'tb' }]);
+    if (c.sv) {
+      lab(B(0.9), [{ x: G.px(t0 + 0.3) - 6, y: G.py(v0 + 0.3 * m) - 8, s: num(ANS6, 1) + ' V/s', anchor: 'end', cls: 'nv' }]);
+      REC.rows = [{ n: 1, s: 'Differentiate: d_V_/d_t_ = 0 − 20 × −2 × e^{−2t} = 40e^{−2t}', a: B(0.2) },
+        { n: 2, s: 'Put in _t_ = 0.5: d_V_/d_t_ = 40e^{−1}', a: B(0.6) },
+        { n: 3, s: 'Work it out: d_V_/d_t_ = 40e^{−1} = ' + num(ANS6, 1) + ' V/s', a: B(1.0), end: true }];
+    }
+    KEY.push({ cls: 'cv', text: '_V_ = 20 − 20e^{−2_t_}', a: 1 }, { cls: 'tan', text: 'tangent at 0.5 s', a: c.sv ? B(0.1) : 0 });
+    REC.said = 'The charging curve V = 20 − 20e^(−2t), levelling off at 20 V, with a point at t = 0.5 s.' + (c.sv ? ' Its tangent climbs at 14.7 V/s.' : '');
+    return G;
+  }
+
+  // ---------- screens 7 and 8: sine waves ----------
+  const VS = { x0: 0, x1: 2, xg: 0.25, xl: 0.5, y0: -6, y1: 6, yg: 1, yl: 2 };
+  function drawSine() {
+    const G = geo(VS, { H: 220 }), A = (t) => arr(t), sw = trav(0.4, 1.4), t0 = SN.t, y0 = Y7(t0);
+    grid(G, 'Time _t_ (s)', 'Height _y_ (mm)');
+    curveIn(G, Y7, 0, K.lerp(0, 2, sw), 'cv');
+    const on = degC.get(), aD = on ? (phase === 'open' ? arr(2.8) : 1) : 0;
+    tanLine(G, t0, y0, dY7(t0), t0 - 0.3, t0 + 0.3, trav(1.7, 2.2), 'tan');
+    part(aD, 0, () => tanLine(G, t0, y0, dY7deg(t0), t0 - 0.5, t0 + 0.5, 1, 'tan bad'));
+    part(A(1.5), 0, () => AV.push(circ(G.px(t0), G.py(y0), 6, 'pt')));
+    const ang = num(SN.k * t0), cf = SN.a * SN.k;
+    REC.rows = [{ n: 1, s: 'Find the angle: ' + SN.k + '_t_ = ' + SN.k + ' × ' + num(t0) + ' = ' + ang + ' rad', a: A(0.9) },
+      { n: 2, s: 'Put it in: d_y_/d_t_ = ' + cf + ' cos ' + ang, a: A(1.5) },
+      { n: 3, s: 'Work it out in radians: d_y_/d_t_ = ' + cf + ' cos ' + ang + ' = ' + num(dY7(t0), 2) + ' mm/s', a: A(2.3), end: true }];
+    if (on) REC.rows.push({ s: 'In degrees, ' + cf + ' cos ' + ang + '° = ' + num(dY7deg(t0), 1) + ' mm/s, far too steep.', a: aD, cls: 'bad' });
+    KEY.push({ cls: 'cv', text: '_y_ = 5 sin 3_t_', a: A(0.4) }, { cls: 'tan', text: 'tangent, radians', a: A(1.7) },
+      { cls: 'tan bad', text: 'line from degrees mode', a: aD });
+    REC.said = 'The wave y = 5 sin 3t, with its tangent at 0.4 s lying along the curve at 5.44 mm/s.' + (on ? ' A line from degrees mode, at 15.0 mm/s, cuts steeply across it.' : '');
+    return G;
+  }
+  const VS8 = { x0: 1.425, x1: 1.575, xg: 0.025, xl: 0.05, y0: -10, y1: 10, yg: 2, yl: 4 };
+  function drawSine2(d, st, c) {
+    const G = geo(VS8), B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0), t0 = 1.5, y0 = P8(t0), m = dP8(t0);
+    grid(G, 'Time _t_ (s)', 'Position _p_ (m)');
+    curveIn(G, P8, VS8.x0, VS8.x1, 'cv');
+    const s = clipSeg(G, t0, y0, m, t0 - 0.012, t0 + 0.012);
+    tanLine(G, t0, y0, m, t0 - 0.012, t0 + 0.012, c.sv ? (c.run ? trav(0.1, 0.7) : 1) : 0, 'tan');
+    AV.push(circ(G.px(t0), G.py(y0), 6, 'pt'));
+    lab(1, [{ x: G.px(t0) - 12, y: G.py(y0) + 5, s: '_t_ = 1.5 s', anchor: 'end', cls: 'tb' }]);
+    if (c.sv) {
+      lab(B(0.9), [{ x: G.px(s[2]) + 8, y: G.py(s[3]) + 5, s: num(ANS8) + ' m/s', anchor: 'start', cls: 'nv' }]);
+      REC.rows = [{ n: 1, s: 'Differentiate: d_p_/d_t_ = 8 × 40 cos 40_t_ = 320 cos 40_t_', a: B(0.2) },
+        { n: 2, s: 'Find the angle: 40 × 1.5 = 60 rad, so d_p_/d_t_ = 320 cos 60', a: B(0.6) },
+        { n: 3, s: 'Work it out in radians: d_p_/d_t_ = 320 × ' + num(Math.cos(60), 3) + ' = ' + num(ANS8) + ' m/s', a: B(1.0), end: true }];
+    }
+    KEY.push({ cls: 'cv', text: '_p_ = 8 sin 40_t_', a: 1 }, { cls: 'tan', text: 'tangent at 1.5 s', a: c.sv ? B(0.1) : 0 });
+    REC.said = 'The wave p = 8 sin 40t near t = 1.5 s, with a point at 1.5 s.' + (c.sv ? ' Its tangent falls steeply, at 305 m/s downwards.' : '');
+    return G;
+  }
+
+  // ---------- screens 9 and 10: a family of curves, one fixed by a known value ----------
+  const V9W = { x0: 0, x1: 2.8, xg: 0.5, xl: 0.5, y0: 0, y1: 70, yg: 10, yl: 10 };
+  const CS = [0, 10, 20, 30];
+  function drawConsts() {
+    const G = geo(V9W), A = (t) => arr(t);
+    grid(G, 'Time _t_ (s)', 'Position _s_ (m)');
+    CS.forEach((C, k) => {
+      const a = A(0.4 + 0.2 * k);
+      part(a, 0, () => curveIn(G, (t) => S9(t, C), 0, 2.8, 'cv fam'));
+      lab(a, [{ x: G.L + 8, y: G.py(C) - 7, s: '_C_ = ' + C, anchor: 'start', cls: 'mu' }]);
+    });
+    // Each tangent at 2 s runs 0.6 s either side, long enough to stand clear of its curve, so the four are seen parallel.
+    part(A(1.6), 0, () => CS.forEach((C) => tanLine(G, 2, S9(2, C), V9(2), 1.4, 2.6, 1, 'tan')));
+    part(A(2.2), 0, () => curveIn(G, (t) => S9(t, 10), 0, 2.8, 'cv'));
+    part(A(2.4), 0, () => AV.push(circ(G.px(0), G.py(10), 5.5, 'rd')));
+    part(A(2.8), 0, () => AV.push(circ(G.px(2), G.py(S9(2, 10)), 5.5, 'rd')));
+    lab(A(2.9), [{ x: G.px(2) - 9, y: G.py(S9(2, 10)), s: num(S9(2, 10)) + ' m', anchor: 'end', cls: 'nv' }]);
+    part(A(3.2), 0, () => AV.push(circ(G.px(2), G.py(S9(2, 0)), 5.5, 'mute')));
+    lab(A(3.3), [{ x: G.px(2) - 9, y: G.py(S9(2, 0)), s: num(S9(2, 0)) + ' m', anchor: 'end', cls: 'mu' }]);
+    const h2 = num(IR.a / 2);
+    REC.rows = [{ n: 1, s: 'Integrate: _s_ = ' + h2 + '_t_² + _t_³ + _C_', a: A(1.0) },
+      { n: 2, s: 'Put in _t_ = 0: 10 = 0 + _C_, so _C_ = ' + num(10 - S9(0, 0)), a: A(2.4) },
+      { n: 3, s: 'Put in _t_ = 2: _s_ = ' + num(IR.a / 2 * 4) + ' + ' + num(IR.b / 3 * 8) + ' + 10 = ' + num(S9(2, 10)) + ' m', a: A(2.9), end: true },
+      { s: 'Without _C_ it is ' + num(S9(2, 0)) + ' m, the distance since 0 s.', a: A(3.2) }];
+    KEY.push({ cls: 'cv', text: 'the curve with _C_ = 10', a: A(2.2) }, { cls: 'cv fam', text: 'other values of _C_', a: A(0.4) },
+      { cls: 'tan', text: 'same gradient at 2 s', a: A(1.6) });
+    REC.said = 'Four curves s = 2t² + t³ + C, for C = 0, 10, 20 and 30, the same shape shifted up and down. At 2 s their tangents are parallel. The one through 10 m at t = 0 reaches 26 m at 2 s; the one with no C reaches 16 m.';
+    return G;
+  }
+  const V10W = { x0: 0, x1: 2.5, xg: 0.5, xl: 0.5, y0: 0, y1: 100, yg: 10, yl: 20 };
+  const CS10 = [30, 50, 70];
+  function drawConsts2(d, st, c) {
+    const G = geo(V10W), B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    grid(G, 'Time _t_ (s)', 'Position _s_ (m)');
+    CS10.forEach((C) => {
+      curveIn(G, (t) => S10(t, C), 0, 2.5, 'cv fam');
+      // Fixed places, measured clear: each name sits just above the flat start of its own curve.
+      tx(G.L + 8, G.py(C) - 11, '_C_ = ' + C, 'mu', 'start');
+    });
+    AV.push(ln(G.px(2), G.T, G.px(2), G.B, 'gd'));
+    if (c.sv) part(B(0.1), 0, () => curveIn(G, (t) => S10(t, 4), 0, K.lerp(0, 2.5, c.run ? trav(0.1, 0.9) : 1), 'cv'));
+    AV.push(circ(G.px(0), G.py(4), 5.5, 'rd'));
+    tx(G.L + 6, G.py(4) - 29, '4 m at _t_ = 0', 'tb', 'start');
+    if (!c.sv) lab(1, [{ x: G.px(2) + 8, y: G.B - 10, s: '_s_ = ?', anchor: 'start', cls: 'tb' }]);
+    else {
+      part(B(1.0), 0, () => AV.push(circ(G.px(2), G.py(ANS10), 5.5, 'rd')));
+      lab(B(1.1), [{ x: G.px(2) + 9, y: G.py(ANS10) + 14, s: num(ANS10) + ' m', anchor: 'start', cls: 'nv' }]);
+      REC.rows = [{ n: 1, s: 'Integrate: _s_ = 7.5_t_² + 3_t_³ + _C_', a: B(0.3) },
+        { n: 2, s: 'Put in _t_ = 0: 4 = 0 + _C_, so _C_ = ' + num(4 - S10(0, 0)), a: B(0.8) },
+        { n: 3, s: 'Put in _t_ = 2: _s_ = 30 + 24 + 4 = ' + num(ANS10) + ' m', a: B(1.3), end: true }];
+    }
+    KEY.push({ cls: 'cv fam', text: 'other values of _C_', a: 1 }, { cls: 'cv', text: '_C_ = 4', a: c.sv ? B(0.1) : 0 });
+    REC.said = 'Curves s = 7.5t² + 3t³ + C for C = 30, 50 and 70, the same shape shifted. The start, 4 m at t = 0, is marked, and a dotted line stands at 2 s.' + (c.sv ? ' The curve through 4 m reaches 58 m at 2 s.' : '');
+    return G;
+  }
+
+  // ---------- screens 11 and 12: the area under a speed curve ----------
+  const V11W = { x0: 0, x1: 3, xg: 0.5, xl: 0.5, y0: 0, y1: 110, yg: 10, yl: 20 };
+  function drawArea(d, st, c) {
+    const G = geo(V11W), live = d.pic === 'area', A = (t) => arr(t), B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    const a = live ? taC.get() : 1, b = live ? tbC.get() : 3;
+    grid(G, 'Time _t_ (s)', 'Speed _v_ (m/s)');
+    const sw = live ? trav(0.4, 1.4) : 1, sa = live ? trav(1.6, 2.8) : 1, bb = K.lerp(a, b, sa), aE = live ? A(1.6) : 1;
+    if (bb - a > 1e-6 && aE > 0.001) part(aE, 0, () => pth(areaPath(G, V11, a, bb), 'area'));
+    curveIn(G, V11, 0, K.lerp(0, 3, sw), 'cv');
+    part(aE, 0, () => {
+      AV.push(ln(G.px(a), G.py(0), G.px(a), G.py(V11(a)), 'edge'));
+      if (bb - a > 1e-6) AV.push(ln(G.px(bb), G.py(0), G.px(bb), G.py(V11(bb)), 'edge'));
+    });
+    if (live) {
+      REC.outs = { rfb: F11(b), rfa: F11(a), rdist: F11(b) - F11(a) };
+      REC.rows = [{ n: 1, s: 'Integrate: _s_ = 0.75_t_⁴ + 3_t_² + 2_t_', a: A(1.0) },
+        { n: 2, s: 'Put in ' + num(b) + ' s: _s_(' + num(b) + ') = ' + FSUB(b), a: A(2.0) },
+        { n: 3, s: 'Put in ' + num(a) + ' s: _s_(' + num(a) + ') = ' + FSUB(a), a: A(2.4) },
+        { n: 4, s: 'Subtract: distance = ' + num(F11(b)) + ' − ' + num(F11(a)) + ' = ' + num(F11(b) - F11(a)) + ' m', a: A(2.9), end: true }];
+    } else {
+      REC.outs = c.sv ? { rfb: F11(3), rfa: F11(1), rdist: ANS12 } : { rfb: '?', rfa: '?', rdist: '?' };
+      if (c.sv) REC.rows = [{ n: 1, s: 'Integrate: _s_ = 0.75_t_⁴ + 3_t_² + 2_t_', a: B(0.2) },
+        { n: 2, s: 'Put in 3 s: _s_(3) = ' + FSUB(3), a: B(0.5) },
+        { n: 3, s: 'Put in 1 s: _s_(1) = ' + FSUB(1), a: B(0.7) },
+        { n: 4, s: 'Subtract: distance = ' + num(F11(3)) + ' − ' + num(F11(1)) + ' = ' + num(ANS12) + ' m', a: B(1.0), end: true }];
+    }
+    KEY.push({ fill: true, cls: 'area', text: 'area under the curve = distance', a: aE }, { cls: 'cv', text: '_v_ = 3_t_³ + 6_t_ + 2', a: live ? A(0.4) : 1 });
+    REC.said = 'The speed v = 3t³ + 6t + 2 from 0 to 3 s, with the area under it shaded from ' + num(a) + ' s to ' + num(b) + ' s.' +
+      (a === b ? ' The two times are the same, so there is no area and no distance.' : '');
+    return G;
+  }
+
+  // ---------- screen 13: work as the area under a force graph ----------
+  const VFW = { x0: 0, x1: 3, xg: 0.5, xl: 0.5, y0: 0, y1: 60, yg: 10, yl: 10 };
+  function drawForce(d, st, c) {
+    const G = geo(VFW), B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    grid(G, 'Distance _x_ (m)', 'Force _F_ (N)');
+    pth(areaPath(G, FF, 0, 3), 'area');
+    curveIn(G, FF, 0, 3, 'cv');
+    AV.push(ln(G.px(3), G.py(0), G.px(3), G.py(FF(3)), 'edge'));
+    if (!c.sv) lab(1, [{ x: G.px(1.8), y: G.py(8), s: '_W_ = ?', cls: 'tb' }]);
+    else {
+      lab(B(1.1), [{ x: G.px(1.8), y: G.py(8), s: num(ANSF) + ' J', cls: 'nv' }]);
+      REC.rows = [{ n: 1, s: 'Integrate: 12_x_ + 5_x_³ ÷ 3', a: B(0.2) },
+        { n: 2, s: 'Put in both ends: 36 + 45 = ' + num(FW(3)) + ' at 3 m, ' + num(FW(0)) + ' at 0 m', a: B(0.6) },
+        { n: 3, s: 'Subtract: work done = ' + num(FW(3)) + ' − ' + num(FW(0)) + ' = ' + num(ANSF) + ' J', a: B(1.0), end: true }];
+    }
+    KEY.push({ fill: true, cls: 'area', text: 'area under the curve = work done', a: 1 }, { cls: 'cv', text: '_F_ = 12 + 5_x_²', a: 1 });
+    REC.said = 'The force F = 12 + 5x² newtons against the distance x from 0 to 3 m, with the area under it shaded.' + (c.sv ? ' The area, the work done, is 81 J.' : '');
+    return G;
+  }
+
+  // ---------- screen 14: work done ----------
+  const V13W = { x0: 0, x1: 0.5, xg: 0.05, xl: 0.1, y0: 0, y1: 12, yg: 1, yl: 2 };
+  function drawWork(d, st, c) {
+    const G = geo(V13W), B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    grid(G, 'Distance _x_ (m)', 'Work done _W_ (J)');
+    AV.push(ln(G.px(0.5), G.T, G.px(0.5), G.B, 'gd'));
+    if (c.sv) part(B(0.1), 0, () => curveIn(G, W13, 0, K.lerp(0, 0.5, c.run ? trav(0.1, 0.9) : 1), 'cv'));
+    AV.push(circ(G.px(0), G.py(5), 5.5, 'rd'));
+    lab(1, [{ x: G.px(0) + 10, y: G.py(5) + 20, s: '5 J at _x_ = 0', anchor: 'start', cls: 'tb' }]);
+    if (!c.sv) lab(1, [{ x: G.px(0.5) - 8, y: G.T + 18, s: '_W_ = ?', anchor: 'end', cls: 'tb' }]);
+    else {
+      part(B(1.0), 0, () => AV.push(circ(G.px(0.5), G.py(W13(0.5)), 5.5, 'rd')));
+      lab(B(1.1), [{ x: G.px(0.5) - 10, y: G.py(W13(0.5)) - 10, s: num(ANS13, 2) + ' J', anchor: 'end', cls: 'nv' }]);
+      REC.rows = [{ n: 1, s: 'Integrate: _W_ = (3 ÷ 4)e^{4x} + _C_ = 0.75e^{4x} + _C_', a: B(0.2) },
+        { n: 2, s: 'Put in _x_ = 0: 5 = 0.75 + _C_, so _C_ = ' + num(C13), a: B(0.6) },
+        { n: 3, s: 'Put in _x_ = 0.5: _W_ = 0.75e² + ' + num(C13) + ' = ' + num(ANS13, 2) + ' J', a: B(1.0), end: true }];
+    }
+    KEY.push({ cls: 'cv', text: '_W_ = 0.75e^{4_x_} + 4.25', a: c.sv ? B(0.1) : 0 });
+    REC.said = 'The work done W against the distance x from 0 to 0.5 m. It starts at 5 J at x = 0, and a dotted line stands at 0.5 m.' + (c.sv ? ' The curve W = 0.75e^(4x) + 4.25 reaches 9.79 J there.' : '');
+    return G;
+  }
+
+  // ---------- the screens that teach a method on other numbers ----------
+  // Rise over run on a falling tangent, the right end below zero.
+  const VR = { x0: 0, x1: 2.5, xg: 0.25, xl: 0.5, y0: -4, y1: 9, yg: 1, yl: 2 };
+  function drawRiseRun() {
+    const G = geo(VR), A = (t) => arr(t), sw = trav(0.4, 1.2);
+    const ya = YR(XR) + dYR(XR) * (0 - XR), yb = YR(XR) + dYR(XR) * (2 - XR);
+    grid(G, '_x_', '_y_', [TRA], A(1.9));
+    curveIn(G, YR, 0, K.lerp(0, 2.5, sw), 'cv');
+    const Pl = [G.px(0), G.py(ya)], Pr = [G.px(2), G.py(yb)];
+    tanLine(G, XR, YR(XR), dYR(XR), 0, 2, trav(1.4, 1.9), 'tan');
+    part(A(1.3), 0, () => AV.push(circ(G.px(XR), G.py(YR(XR)), 6, 'pt')));
+    part(A(1.9), 0, () => {
+      AV.push(circ(Pl[0], Pl[1], 4.5, 'rd2'), circ(Pr[0], Pr[1], 4.5, 'rd2'));
+      tx(G.L - 7, G.py(TRA) + 5, num(TRA, 1), 'nv', 'end');
+    });
+    lab(A(2.0), [{ x: Pr[0] + 8, y: Pr[1] + 5, s: num(TRB, 1), anchor: 'start', cls: 'nv' }]);
+    part(A(2.4), 0, () => riseRun(Pl, Pr));
+    lab(A(2.8), [{ x: (Pl[0] + Pr[0]) / 2, y: Pl[1] - 9, s: num(2 - 0), cls: 'nv' },
+      { x: Pr[0] + 8, y: (Pl[1] + Pr[1]) / 2 + 5, s: num(TRR, 1), anchor: 'start', cls: 'nv' }]);
+    REC.rows = [{ n: 1, s: 'Find the run: 2 − 0 = ' + num(2 - 0) + ', so gradient = rise ÷ ' + num(2 - 0), a: A(2.4) },
+      { n: 2, s: 'Find the rise: gradient = (' + num(TRB, 1) + ' − ' + num(TRA, 1) + ') ÷ 2 = ' + num(TRR, 1) + ' ÷ 2', a: A(2.9) },
+      { n: 3, s: 'Divide: gradient = ' + num(TRR, 1) + ' ÷ 2 = ' + num(TRG, 2), a: A(3.4), end: true }];
+    KEY.push({ cls: 'cv', text: '_y_ = 8e^{−_x_}', a: A(0.4) }, { cls: 'tan', text: 'tangent at _x_ = ' + num(XR), a: A(1.4) });
+    REC.said = 'The curve y = 8e^(−x) falls from left to right. Its tangent at x = ' + num(XR) + ' passes through ' + num(TRA, 1) + ' at x = 0 and ' +
+      num(TRB, 1) + ' at x = 2. The rise is ' + num(TRR, 1) + ' over a run of 2, a gradient of ' + num(TRG, 2) + '.';
+    return G;
+  }
+
+  // Work as the area under a force graph: one thin strip, then the whole area.
+  const VFD = { x0: 0, x1: 2.5, xg: 0.5, xl: 0.5, y0: 0, y1: 60, yg: 10, yl: 10 };
+  function drawWorkArea() {
+    const G = geo(VFD), A = (t) => arr(t), sw = trav(0.4, 1.2), sa = trav(1.6, 2.4), bb = K.lerp(0, 2, sa), xs = 1;
+    grid(G, 'Distance _x_ (m)', 'Force _F_ (N)');
+    if (bb > 1e-6) pth(areaPath(G, FD, 0, bb), 'area');
+    curveIn(G, FD, 0, K.lerp(0, 2.5, sw), 'cv');
+    part(A(1.2), 0, () => AV.push(box(G.px(xs), G.py(FD(xs)), G.px(xs + 0.1) - G.px(xs), G.py(0) - G.py(FD(xs)), 'strip')));
+    part(A(2.3), 0, () => AV.push(ln(G.px(2), G.py(0), G.px(2), G.py(FD(2)), 'edge')));
+    lab(A(3.3), [{ x: G.px(0.55), y: G.py(8), s: num(WD) + ' J', cls: 'nv' }]);
+    REC.rows = [{ n: 1, s: 'Integrate: 20_x_ + 6_x_³ ÷ 3 = 20_x_ + 2_x_³', a: A(1.7) },
+      { n: 2, s: 'Put in both ends: 20 × 2 + 2 × 2³ = ' + num(FDW(2)) + ' at 2 m, ' + num(FDW(0)) + ' at 0 m', a: A(2.6) },
+      { n: 3, s: 'Subtract: work done = ' + num(FDW(2)) + ' − ' + num(FDW(0)) + ' = ' + num(WD) + ' J', a: A(3.3), end: true }];
+    KEY.push({ cls: 'cv', text: '_F_ = 20 + 6_x_²', a: A(0.4) }, { fill: true, cls: 'strip', text: 'one strip: force × a short distance', a: A(1.2) },
+      { fill: true, cls: 'area', text: 'area under the curve = work done', a: A(1.6) });
+    REC.said = 'The force F = 20 + 6x² newtons against the distance x from 0 to 2.5 m. One thin strip under it is force times a short distance. The area from 0 to 2 m is shaded: ' + num(WD) + ' J of work.';
+    return G;
+  }
+
+  // Integrating an exponential, with C fixed from the value at x = 0.
+  const VEW = { x0: 0, x1: 0.5, xg: 0.05, xl: 0.1, y0: 0, y1: 12, yg: 1, yl: 2 };
+  function drawExpInt() {
+    const G = geo(VEW), A = (t) => arr(t), x1 = 0.4;
+    grid(G, 'Distance _x_ (m)', 'Work done _W_ (J)');
+    AV.push(ln(G.px(x1), G.T, G.px(x1), G.B, 'gd'));
+    part(A(0.5), 0, () => AV.push(circ(G.px(0), G.py(WE(0)), 5.5, 'rd')));
+    lab(A(0.6), [{ x: G.px(0) + 10, y: G.py(WE(0)) + 20, s: num(WE(0)) + ' J at _x_ = 0', anchor: 'start', cls: 'tb' }]);
+    const sw = trav(1.6, 2.6);
+    if (sw > 0.001) curveIn(G, WE, 0, K.lerp(0, 0.5, sw), 'cv');
+    part(A(2.9), 0, () => AV.push(circ(G.px(x1), G.py(WE(x1)), 5.5, 'rd')));
+    lab(A(3.0), [{ x: G.px(x1) - 10, y: G.py(WE(x1)) - 10, s: num(WE(x1), 2) + ' J', anchor: 'end', cls: 'nv' }]);
+    const q = num(EI.a / EI.k);
+    REC.rows = [{ n: 1, s: 'Integrate: _W_ = ' + q + 'e^{' + EI.k + 'x} + _C_', a: A(1.0) },
+      { n: 2, s: 'Put in _x_ = 0: ' + num(WE(0)) + ' = ' + q + ' × 1 + _C_, so _C_ = ' + num(CE), a: A(1.8) },
+      { n: 3, s: 'Put in _x_ = ' + num(x1) + ': _W_ = ' + q + 'e^{' + num(EI.k * x1) + '} + ' + num(CE) + ' = ' + num(WE(x1), 2) + ' J', a: A(3.0), end: true }];
+    KEY.push({ cls: 'cv', text: '_W_ = ' + q + 'e^{' + EI.k + '_x_} + ' + num(CE), a: A(1.6) });
+    REC.said = 'The work done W against the distance x from 0 to 0.5 m. It starts at ' + num(WE(0)) + ' J at x = 0. The curve W = 2e^(3x) + ' + num(CE) + ' reaches ' + num(WE(x1), 2) + ' J at ' + num(x1) + ' m.';
+    return G;
+  }
+
+  // An exponential's exact gradient at a negative x.
+  const VN = { x0: -0.5, x1: 0.25, xg: 0.125, xl: 0.25, y0: 0, y1: 16, yg: 2, yl: 4 };
+  function drawExpNeg() {
+    const G = geo(VN, { H: 250 }), A = (t) => arr(t), sw = trav(0.4, 1.2), y0 = YN(XN), m = dYN(XN);
+    grid(G, '_x_', '_y_');
+    curveIn(G, YN, -0.5, K.lerp(-0.5, 0.25, sw), 'cv');
+    part(A(1.3), 0, () => AV.push(circ(G.px(XN), G.py(y0), 6, 'pt')));
+    lab(A(1.3), [{ x: G.px(XN) - 12, y: G.py(y0) + 5, s: '_x_ = ' + num(XN), anchor: 'end', cls: 'tb' }]);
+    tanLine(G, XN, y0, m, XN - 0.12, XN + 0.12, trav(1.5, 2.0), 'tan');
+    // The gradient sits on two lines just below and right of the point, under the dashed tangent and clear of the y-axis.
+    lab(A(3.0), [{ x: G.px(XN) + 7, y: G.py(y0) + 61, s: 'gradient', anchor: 'start', cls: 'nv' },
+      { x: G.px(XN) + 7, y: G.py(y0) + 77, s: num(m, 2), anchor: 'start', cls: 'nv' }]);
+    REC.rows = [{ n: 1, s: 'Differentiate: d_y_/d_x_ = 2 × −4 × e^{−4x} = −8e^{−4x}', a: A(1.6) },
+      { n: 2, s: 'Find the power: −4 × ' + num(XN) + ' = +' + num(-4 * XN) + ', so d_y_/d_x_ = −8e^{' + num(-4 * XN) + '}', a: A(2.3) },
+      { n: 3, s: 'Work it out: d_y_/d_x_ = −8e^{' + num(-4 * XN) + '} = ' + num(m, 2), a: A(3.0), end: true }];
+    KEY.push({ cls: 'cv', text: '_y_ = 2e^{−4_x_}', a: A(0.4) }, { cls: 'tan', text: 'tangent at _x_ = ' + num(XN), a: A(1.5) });
+    REC.said = 'The curve y = 2e^(−4x) falls from left to right. Its tangent at x = ' + num(XN) + ' falls steeply, with a gradient of ' + num(m, 2) + '.';
+    return G;
+  }
+
+  // ---------- the rule screens: the rule in one line, then the rule shown on the example's own terms ----------
+  // R.left becomes R.right; with R.from (the text before the number that moves), that number hops to the front.
+  function ruleArt(R) {
+    const A = (t) => arr(t), y = 50, gap = 60, wl = tw(R.left, 'big'), wr = tw(R.right, 'big');
+    const xa = 170 - (wl + gap + wr) / 2, xb = xa + wl + gap;
+    part(A(0.4), 0, () => tx(xa, y, R.left, 'big', 'start'));
+    if (R.from != null) {
+      const p = trav(0.9, 1.6), P0 = [xa + tw(R.from, 'big') + 5, y - 20], P1 = [xb + 5, y - 20], C = [(P0[0] + P1[0]) / 2, y - 46];
+      if (p > 0.001) {
+        let dd = 'M' + r1(P0[0]) + ' ' + r1(P0[1]);
+        for (let k = 1; k <= 24; k++) {
+          const u = p * k / 24, v = 1 - u;
+          dd += ' L' + r1(v * v * P0[0] + 2 * v * u * C[0] + u * u * P1[0]) + ' ' + r1(v * v * P0[1] + 2 * v * u * C[1] + u * u * P1[1]);
+        }
+        pth(dd, 'hop');
+        if (p >= 1) arrow(P1[0] - 5, P1[1] - 7, P1[0], P1[1] - 1);
+      }
+    }
+    part(A(R.from != null ? 1.6 : 1.0), 0, () => { tx(xa + wl + gap / 2, y, '→', 'big'); tx(xb, y, R.right, 'big nv', 'start'); });
+    part(A(1.9), 0, () => tx(170, 86, R.words, 'mu'));
+    let yy = 86;
+    R.rows.forEach((s, k) => {
+      yy = 128 + 32 * k;
+      const yk = yy, last = k === R.rows.length - 1;
+      part(A(2.2 + 0.3 * k), 0, () => tx(16, yk, s, last ? 'tb' : 't', 'start'));
+    });
+    REC.said = R.said;
+    return { B: yy - 46 };
+  }
+  // The power rule, on the terms of s = 2t³ + 5t and on a number on its own.
+  function drawPowRule() {
+    const c6 = PR.a * PR.n;
+    return ruleArt({ left: '_t_^{_n_}', from: '_t_', right: '_n_ _t_^{_n_ − 1}', words: 'bring the power down in front, then take one off it',
+      rows: ['_t_³ → 3_t_²', PR.a + '_t_³ → ' + PR.a + ' × 3_t_² = ' + c6 + '_t_²', PR.b + '_t_ = ' + PR.b + '_t_¹ → ' + PR.b + ' × _t_⁰ = ' + PR.b,
+        'a number on its own: ' + VF8 + ' → 0'],
+      said: 'The power rule: t to the n becomes n t to the n minus 1, the power hopping down to the front. So t³ becomes 3t², ' + PR.a + 't³ becomes ' + c6 + 't², ' + PR.b + 't becomes ' + PR.b + ', and a number on its own, ' + VF8 + ', becomes 0.' });
+  }
+  // The exponential rule: the k comes down in front.
+  function drawExpRule() {
+    return ruleArt({ left: 'e^{_kt_}', from: 'e', right: '_k_e^{_kt_}', words: 'the _k_ comes down in front',
+      rows: ['_k_ = 1:  e^{_t_} → e^{_t_}', '_k_ = −1:  e^{−_t_} → −1 × e^{−_t_} = −e^{−_t_}', VF8 + 'e^{−_t_} → ' + VF8 + ' × −1 × e^{−_t_} = −' + VF8 + 'e^{−_t_}'],
+      said: 'The exponential rule: e to the kt becomes k e to the kt, the k hopping down to the front. With k = 1, e^t is its own gradient. With k = −1, e^(−t) becomes −e^(−t), and ' + VF8 + 'e^(−t) becomes −' + VF8 + 'e^(−t).' });
+  }
+  // The sine rule: the k comes down in front, as it did for e to the kt.
+  function drawSinRule() {
+    const cf = SN.a * SN.k;
+    return ruleArt({ left: 'sin _kt_', from: 'sin ', right: '_k_ cos _kt_', words: 'the _k_ comes down in front, as for e^{_kt_}',
+      rows: ['_k_ = 1:  sin _t_ → cos _t_', '_k_ = ' + SN.k + ':  sin ' + SN.k + '_t_ → ' + SN.k + ' cos ' + SN.k + '_t_',
+        SN.a + ' sin ' + SN.k + '_t_ → ' + SN.a + ' × ' + SN.k + ' cos ' + SN.k + '_t_ = ' + cf + ' cos ' + SN.k + '_t_'],
+      said: 'The sine rule: sin kt becomes k cos kt, the k hopping down to the front. So sin t becomes cos t, sin ' + SN.k + 't becomes ' + SN.k + ' cos ' + SN.k + 't, and ' + SN.a + ' sin ' + SN.k + 't becomes ' + cf + ' cos ' + SN.k + 't.' });
+  }
+  // Integrating a power: add one to the power, divide by the new power; checked by differentiating back.
+  function drawIntRule() {
+    const h = num(IR.a / 2);
+    return ruleArt({ left: '_t_^{_n_}', right: '_t_^{_n_ + 1} ÷ (_n_ + 1)', words: 'add one to the power, then divide by the new power',
+      rows: [IR.a + '_t_ → ' + IR.a + '_t_² ÷ 2 = ' + h + '_t_²', IR.b + '_t_² → ' + IR.b + '_t_³ ÷ 3 = _t_³', 'check: ' + h + '_t_² + _t_³ differentiates to ' + IR.a + '_t_ + ' + IR.b + '_t_²'],
+      said: 'Integrating: t to the n becomes t to the n plus 1, divided by n plus 1. So ' + IR.a + 't becomes ' + h + 't², and ' + IR.b + 't² becomes t³. Differentiating ' + h + 't² + t³ gives ' + IR.a + 't + ' + IR.b + 't² back.' });
+  }
+  // Integrating e to a power: divide by the k.
+  function drawExpIntRule() {
+    const q = num(EI.a / EI.k), e = 'e^{' + EI.k + '_x_}';
+    return ruleArt({ left: '_a_e^{_kx_}', right: '(_a_ ÷ _k_)e^{_kx_} + _C_', words: 'divide by the _k_ that differentiating brings down',
+      rows: ['_a_ = ' + EI.a + ', _k_ = ' + EI.k + ':  ' + EI.a + e + ' → (' + EI.a + ' ÷ ' + EI.k + ')' + e + ' = ' + q + e, 'check: ' + q + e + ' differentiates to ' + q + ' × ' + EI.k + e + ' = ' + EI.a + e],
+      said: 'Integrating e to a power: a e^(kx) becomes (a ÷ k) e^(kx) + C. So ' + EI.a + 'e^(' + EI.k + 'x) becomes ' + q + 'e^(' + EI.k + 'x), and differentiating that gives ' + EI.a + 'e^(' + EI.k + 'x) back.' });
+  }
+  // Distance as the area under a speed curve: one thin strip, then the area from 2 s to 3 s.
+  function drawStrips() {
+    const G = geo(V11W), A = (t) => arr(t), sw = trav(0.4, 1.2), sa = trav(1.9, 2.8), a = 2, b = 3, bb = K.lerp(a, b, sa), xs = 2.45, ws = 0.1;
+    grid(G, 'Time _t_ (s)', 'Speed _v_ (m/s)');
+    if (bb - a > 1e-6) pth(areaPath(G, V11, a, bb), 'area');
+    curveIn(G, V11, 0, K.lerp(0, 3, sw), 'cv');
+    part(A(1.3), 0, () => AV.push(box(G.px(xs), G.py(V11(xs)), G.px(xs + ws) - G.px(xs), G.py(0) - G.py(V11(xs)), 'strip')));
+    part(A(1.9), 0, () => {
+      AV.push(ln(G.px(a), G.py(0), G.px(a), G.py(V11(a)), 'edge'));
+      if (bb - a > 1e-6) AV.push(ln(G.px(bb), G.py(0), G.px(bb), G.py(V11(bb)), 'edge'));
+    });
+    KEY.push({ cls: 'cv', text: '_v_ = 3_t_³ + 6_t_ + 2', a: A(0.4) }, { fill: true, cls: 'strip', text: 'one strip: speed × a short time', a: A(1.3) },
+      { fill: true, cls: 'area', text: 'all the strips: area = distance', a: A(1.9) });
+    REC.said = 'The speed v = 3t³ + 6t + 2 from 0 to 3 s. One thin strip under it, at 2.5 s, is speed times a short time. The area under the curve from 2 s to 3 s is shaded: the distance gone.';
+    return G;
+  }
+
+  // ---------- the formula triangle (lesson 1's VIR triangle, for any three-letter product) ----------
+  // L: the letters [top, bottom left, bottom right]; cover: the letter under the box, or null.
+  function triangle(cx, top, w, h, L, cover, big) {
+    const Lx = cx - w / 2, Rx = cx + w / 2, mid = top + h * 0.5, bot = top + h, f = big ? 'big' : 't';
+    pth('M' + r1(cx) + ' ' + r1(top) + ' L' + r1(Rx) + ' ' + r1(bot) + ' L' + r1(Lx) + ' ' + r1(bot) + ' Z', 'ftri');
+    ln(cx - w / 4, mid, cx + w / 4, mid, 'ftri');
+    ln(cx, mid, cx, bot, 'ftri');
+    const spot = [[cx, mid - h * 0.08], [cx - w * 0.16, bot - h * 0.14], [cx + w * 0.16, bot - h * 0.14]];
+    L.forEach((k, j) => {
+      const p = spot[j];
+      if (k === cover) box(p[0] - (big ? 14 : 11), p[1] - (big ? 20 : 15), big ? 28 : 22, big ? 26 : 20, 'cover', 4);
+      else tx(p[0], p[1], '_' + k + '_', f);
+    });
+  }
+  // Power from work: W at the top, P and t side by side; cover P and W is over t.
+  function drawPowTri() {
+    const A = (t) => arr(t), L = ['W', 'P', 't'];
+    part(A(0.4), 0, () => {
+      triangle(100, 10, 150, 104, L, null, true);
+      tx(196, 46, 'one over the other:', 'mu', 'start'); tx(196, 64, 'divide', 'tb', 'start');
+      tx(196, 90, 'side by side:', 'mu', 'start'); tx(196, 108, 'multiply', 'tb', 'start');
+    });
+    part(A(1.3), 0, () => { triangle(70, 136, 88, 62, L, 'P', false); tx(136, 160, 'cover _P_', 'mu', 'start'); });
+    part(A(1.8), 0, () => tx(136, 186, '_P_ = _W_ ÷ _t_', 'tb nv', 'start'));
+    REC.rows = [{ n: 1, s: 'Cover _P_: _P_ = _W_ ÷ _t_', a: A(2.3) },
+      { n: 2, s: 'Put in the numbers: _P_ = ' + num(WD) + ' J ÷ ' + num(PT.t) + ' s', a: A(2.8) },
+      { n: 3, s: 'Divide: _P_ = ' + num(WD) + ' ÷ ' + num(PT.t) + ' = ' + num(PTP) + ' W', a: A(3.3), end: true }];
+    REC.said = 'A formula triangle: W, the work done, at the top; P, the power, and t, the time, side by side at the bottom. One over the other means divide; side by side means multiply. Cover P and W is over t: P = W ÷ t. ' +
+      num(WD) + ' J of work done in ' + num(PT.t) + ' s: P = ' + num(WD) + ' ÷ ' + num(PT.t) + ' = ' + num(PTP) + ' W.';
+    return { B: 140 };
+  }
+
+  // ---------- the last screen: spot the slip, the working one numbered line per row ----------
+  const VSL = { x0: 0, x1: 3, xg: 0.5, xl: 1, y0: 0, y1: 140, yg: 20, yl: 40 };
+  function drawSlip(d, st, c) {
+    const G = geo(VSL, { H: 100 }), B = (t) => (c.sv ? (c.run ? arr(t) : 1) : 0);
+    grid(G, 'Distance _x_ (m)', 'Push _F_ (N)');
+    pth(areaPath(G, SF, SR.x0, SR.x1), 'area');
+    curveIn(G, SF, VSL.x0, VSL.x1, 'cv');
+    AV.push(ln(G.px(SR.x0), G.py(0), G.px(SR.x0), G.py(SF(SR.x0)), 'edge'), ln(G.px(SR.x1), G.py(0), G.px(SR.x1), G.py(SF(SR.x1)), 'edge'));
+    if (c.sv) lab(B(0.5), [{ x: G.px(2.1), y: G.py(18), s: num(SWORK) + ' J', cls: 'nv' }]);
+    // The key sits under the graph, and the working under the key.
+    const ky = drawKey(G, [{ cls: 'cv', text: '_F_ = ' + num(SR.a) + ' + ' + num(SR.b) + '_x_²', a: 1 }, { fill: true, cls: 'area', text: 'area = work done', a: 1 }]);
+    const y0 = ky + 34, dy = 28;
+    AV.push(ln(28, y0 - 18, 28, y0 + dy * (SL.length - 1) + 8, 'ldr'));
+    SL.forEach((l, k) => {
+      const y = y0 + dy * k, found = c.sv && k === SLIP_AT;
+      tx(14, y, String(k + 1), 'at');
+      tx(38, y, l.s, found ? 'wbad' : 'wl', 'start');
+      if (found) part(B(0.2), 0, () => ln(36, y - 5, 40 + tw(l.s, 'wbad'), y - 5, 'strk'));
+    });
+    let yl = y0 + dy * (SL.length - 1);
+    if (c.sv) {
+      yl += dy + 6;
+      const yf = yl;
+      part(B(0.5), 0, () => { tx(14, yf, String(SLIP_AT + 1), 'nv'); tx(38, yf, SLIP_FIX, 'nv', 'start'); });
+    }
+    REC.slipLines = SL.length;
+    REC.struck = c.sv;
+    REC.said = 'The push of a test rig\'s ram, F = 40 + 9x² newtons, against the distance x from 0 to 3 m, with the area under it shaded from 1 m to 3 m. Below it, ' +
+      SL.length + ' numbered lines of working for the average power.' + (c.sv ? ' Line ' + (SLIP_AT + 1) + ' is struck through in red, and the right line is written below: ' + strip(SLIP_FIX) + '. The shaded area is ' + num(SWORK) + ' J.' : ' One line holds a slip.');
+    // The picture ends under the last line of working (the scene sizes itself from the key's place).
+    return { B: yl - 50 };
+  }
+
+  // ---------- the picture for a step now; returns what it drew, for the checks ----------
+  const PIC = { charge: drawCharge, tan2: drawTan2, power: drawPower, pow2: drawPow2, expd: drawExpd, exp2: drawExp2, sine: drawSine, sine2: drawSine2,
+    consts: drawConsts, consts2: drawConsts2, area: drawArea, area2: drawArea, force: drawForce, work: drawWork, exp3: drawTan2,
+    riserun: drawRiseRun, workarea: drawWorkArea, expint: drawExpInt, expneg: drawExpNeg, slip: drawSlip,
+    powrule: drawPowRule, exprule: drawExpRule, sinerule: drawSinRule, intrule: drawIntRule, expintrule: drawExpIntRule, strips: drawStrips, powtri: drawPowTri };
+  const strip = (s) => String(s).replace(/[`*_]/g, '').replace(/\^\{([^}]+)\}/g, '$1');
+  const VB = {};
+  function scene(i, st) {
+    const d = STEPS[i], sv = solved(st);
+    art.textContent = '';
+    into = null; AV = []; LQ = []; KEY = [];
+    REC = { texts: [], rows: [], outs: {}, said: '' };
+    if (VB[i]) svg.setAttribute('viewBox', '0 0 340 ' + VB[i]);
+    const G = PIC[d.pic](d, st, { sv, run: phase === 'run' });
+    const h = Math.ceil(drawKey(G, KEY) + 12);
+    if (VB[i] !== h) VB[i] = h;
+    svg.setAttribute('viewBox', '0 0 340 ' + h);
+    flushLabels();
+    svg.setAttribute('aria-label', REC.said);
+    REC.texts = Array.from(art.querySelectorAll('text')).map((n) => n.textContent.replace(/ /g, ' '))
+      .concat(REC.rows.filter((r) => r.a >= 0.5).map((r) => strip(r.s)));
+    return REC;
+  }
+  function paint() {
+    const i = at(), d = STEPS[i];
+    scene(i, S[i]);
+    const rows = el('rows'), ro = el('ro');
+    rows.textContent = '';
+    REC.rows.forEach((r) => { const p = K.el('p', { class: r.end ? 'end' : r.cls || '' }); write(p, r.s); if (r.n) p.insertBefore(K.el('span', { class: 'sn' }, String(r.n)), p.firstChild); rows.appendChild(p); K.fade(p, K.clamp(r.a, 0, 1), 4); });
+    ro.hidden = !REC.rows.length || finished;
+    // The box and its bar arrive with the first row, never empty before it.
+    if (REC.rows.length) K.fade(ro, K.clamp(REC.rows[0].a, 0, 1), 0);
+    const outs = finished ? [] : d.outs || [];
+    el('outs').hidden = !outs.length;
+    Object.keys(RO).forEach((id) => {
+      const show = outs.indexOf(id) >= 0;
+      RO[id].el.hidden = !show;
+      if (!show) { roLast[id] = undefined; return; }
+      if (roLast[id] !== REC.outs[id]) { roLast[id] = REC.outs[id]; RO[id].set(REC.outs[id]); }
+    });
+  }
+
+  // ---------- words: amber key terms, italic letters, raised powers, units kept with their numbers ----------
+  const UNIT_GAP = /(\d) (mm\/s|m\/s|V\/s|mm|rad|V|s|m|J|N)(?![A-Za-z0-9²\/])/g;
+  function inline(parent, s) {
+    String(s).split(/(\*[^*]+\*|_[^_]+_|\^\{[^}]+\})/).forEach((p) => {
+      if (!p) return;
+      if (p.length > 2 && p[0] === '*' && p[p.length - 1] === '*') parent.appendChild(K.el('span', { class: 'term' }, p.slice(1, -1)));
+      else if (p.length > 2 && p[0] === '_' && p[p.length - 1] === '_') parent.appendChild(K.el('span', { class: 'v' }, p.slice(1, -1)));
+      else if (p.length > 3 && p[0] === '^' && p[1] === '{') parent.appendChild(K.el('sup', {}, p.slice(2, -1)));
+      else parent.appendChild(document.createTextNode(p));
+    });
+  }
+  function write(node, s) {
+    node.textContent = '';
+    String(s || '').replace(UNIT_GAP, '$1' + NB + '$2').split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) inline(node.appendChild(K.el('span', { class: 'nw' })), seg);
+      else inline(node, seg);
+    });
+  }
+
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox'); phase = 'open';
+      openCtl(d);
+      if (d.show && d.dur) play(d.dur); else { anim.pause(); T = Infinity; }
+      K.refresh();
+      return;
+    }
+    if (sig() !== lastSig) {
+      // Dan has moved a control: the demonstration stops where it is and the picture follows him.
+      fixRange();
+      lastSig = sig();
+      if (d.show && phase === 'open' && anim.playing()) { anim.pause(); T = Infinity; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const sv = solved(st);
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint();
+    const cs = finished ? [] : d.ctl || [];
+    CTL_IDS.forEach((id) => { el('c-' + id).hidden = cs.indexOf(id) < 0; });
+    el('ctl').hidden = !cs.length;
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.kind === 'pick' && !finished ? d.opts : [];
+    el('picks').hidden = !opts.length;
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    STEPS.forEach((x, k) => { if (x.kind === 'typed') el('ans-' + x.ans).hidden = finished || k !== i; });
+    el('answers').hidden = d.kind !== 'typed';
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = sv;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (st.res === 'right' ? ' right' : '');
+    write(fb, d.show ? '' : st.res === 'right' ? 'That\'s it.' : st.res === 'shown' ? 'Here is the working.' :
+      st.res === 'wrong' ? (d.kind === 'pick' ? (d.hints && d.hints[st.pick]) || d.hint : st.hint) : st.res === 'empty' ? PICK : '');
+    const why = el('why');
+    why.hidden = !!d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+    whyBtn.el.hidden = !sv && st.tries === 0;
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !sv);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const IX = (pic) => STEPS.findIndex((d) => d.pic === pic);
+  const solvedSt = () => Object.assign(blank(), { res: 'right' });
+  // A step drawn in the state given, settled: what it shows.
+  function drawn(i, st) {
+    const keepS = S[i], keepT = T, keepP = phase;
+    S[i] = st; T = Infinity; phase = 'free';
+    try { return scene(i, st); } finally { S[i] = keepS; T = keepT; phase = keepP; paint(); }
+  }
+
+  K.check('Power Rule: d/dx xⁿ = nxⁿ⁻¹, so s = 2t³ + 5t gives v = 6t² + 5, 29 m/s at 2 s, and s = 4 + 12t + 6t² gives v = 12 + 12t, 48 m/s at 3 s', () =>
+    near(slope(S3, 2), V3(2), 1e-5) && V3(2) === 29 && near(slope(S4, 3), V4(3), 1e-5) && V4(3) === 48, { source: SRC_USU });
+  K.check('The derivative of a composite function is the derivative of the outer function at the inner function times the derivative of the inner function: 8 − 8e^(−t) climbs at 8e^(−t), 2.94 V/s at 1 s, and 20 − 20e^(−2t) at 40e^(−2t), 14.7 V/s at 0.5 s', () =>
+    [0.5, 1, 2.5].every((t) => near(slope(Vc, t), dVc(t), 1e-6) && near(slope(V6, t), dV6(t), 1e-6)) && num(dVc(1), 2) === '2.94' && ANS6 === 14.7 &&
+    near(slope(Y2, X2), dY2(X2), 1e-5), { source: SRC_CALC1 });
+  K.check('A measure of 1 radian is approximately 57.3°: 15 cos 3t at 0.4 s is 15 cos 1.2 rad = 5.44 mm/s, while a calculator in degrees gives 15 cos 1.2° = 15.0 mm/s', () =>
+    near(180 / Math.PI, 57.3, 0.01) && num(dY7(0.4), 2) === '5.44' && num(dY7deg(0.4), 1) === '15.0' && near(slope(Y7, 0.4), dY7(0.4), 1e-6), { source: SRC_RAD });
+  K.check('The definite integral generalizes the area under a curve: 6000 thin strips under v = 3t³ + 6t + 2 from 2 s to 3 s add up to 65.75 m, the same as F(3) − F(2) = 93.75 − 28', () => {
+    const n = 6000, h = 1 / n;
+    let s = 0;
+    for (let k = 0; k < n; k++) s += V11(2 + (k + 0.5) * h) * h;
+    return near(s, 65.75, 1e-5) && near(F11(3), 93.75, 1e-12) && near(F11(2), 28, 1e-12) && near(K.at({ ta: 2, tb: 3 }).dist, 65.75, 1e-9) &&
+      [0.5, 1.5, 2.5].every((t) => near(slope(F11, t), V11(t), 1e-5));
+  }, { source: SRC_DEF });
+  K.check('The tangent at 1 s reads 2.1 V and 8.0 V a second either side, so 5.9 ÷ 2 = 2.95 V/s beside 8e^(−1) = 2.94 V/s; from 1 s to 3 s both fall, and they never differ by more than 0.03 V/s', () => {
+    const r = tanRead(1);
+    if (!(r.lo === 2.1 && r.hi === 8 && r.rise === 5.9 && r.g === 2.95 && K.at({ tp: 1 }).tan === 2.95)) return false;
+    for (let k = 10; k < 30; k++) { const a = k / 10, b = (k + 1) / 10; if (!(tanRead(b).g <= tanRead(a).g && dVc(b) < dVc(a))) return false; }
+    for (let k = 10; k <= 30; k++) if (Math.abs(tanRead(k / 10).g - dVc(k / 10)) > 0.03) return false;
+    return K.at({ tp: 3 }).calc < K.at({ tp: 1 }).calc / 5;
+  });
+  K.check('Read off the grid, the tangent to y = 0.5e^(−3x) at x = −0.5 passes 5.6 at x = −1 and −1.1 at x = 0, a gradient of −6.7; calculus gives −1.5e^(1.5) = −6.72', () =>
+    T2A === 5.6 && T2B === -1.1 && T2G === -6.7 && ANS14 === -6.72 && near(dY2(X2), -1.5 * E(1.5), 1e-12));
+  K.check('Curves shifted up or down share one gradient: s = 2t² + t³ + C climbs at 4t + 3t² whatever C is; 10 m at t = 0 fixes C = 10 and 26 m at 2 s, or 16 m with C dropped; s = 7.5t² + 3t³ + 4 gives 58 m at 2 s', () =>
+    CS.every((C) => near(slope((t) => S9(t, C), 1.3), V9(1.3), 1e-6)) && S9(0, 10) === 10 && S9(2, 10) === 26 && S9(2, 0) === 16 &&
+    near(slope((t) => S10(t, 4), 1.1), V10(1.1), 1e-6) && S10(0, 4) === 4 && ANS10 === 58);
+  K.check('Work done has the force as its gradient: W = 0.75e^(4x) + 4.25 climbs at 3e^(4x), starts at 5 J and reaches 9.79 J at 0.5 m; 8 sin 40t climbs at 320 cos 40t, and 320 cos 60 rad = −305 m/s', () =>
+    [0, 0.2, 0.5].every((x) => near(slope(W13, x), F13(x), 1e-5)) && near(W13(0), 5, 1e-12) && ANS13 === 9.79 &&
+    near(slope(P8, 1.5, 1e-5), dP8(1.5), 1e-3) && ANS8 === -305);
+  K.check('If a force F(x) moves an object from a to b, the work done is its integral: 6000 thin strips under F = 12 + 5x² from 0 to 3 m add up to 81 J, the same as 36 + 45', () => {
+    const n = 6000, h = 3 / n;
+    let s = 0;
+    for (let k = 0; k < n; k++) s += FF((k + 0.5) * h) * h;
+    return near(s, 81, 1e-5) && ANSF === 81 && [0.5, 1.5, 2.5].every((x) => near(slope(FW, x), FF(x), 1e-5)) && FF(3) === 57 && 12 * 3 + 5 * 27 === 171;
+  }, { source: SRC_USU });
+  K.check('Every typed answer is worked from its rule (−6.7, 48 m/s, 14.7 V/s, −305 m/s, 58 m, 88 m, 81 J, 9.79 J, −6.72); each is accepted with or without its unit, and each slip is refused with its own hint', () =>
+    STEPS.every((d) => {
+      if (d.kind !== 'typed') return true;
+      const sp = { answer: d.answer, decimals: d.decimals, slips: d.slips, unit: d.unit, accept: d.accept || [] };
+      const r = K.answer.grade(String(d.answer), sp), u = d.unit ? K.answer.grade(d.answer + ' ' + d.unit, sp) : r;
+      return r.state === 'right' && u.state === 'right' &&
+        d.slips.every((s) => { const g = K.answer.grade(String(s.value), sp); return g.state === 'wrong' && g.hint === s.hint; });
+    }) && STEPS.filter((d) => d.kind === 'typed').map((d) => d.answer).join() === '-6.7,48,14.7,-305,58,88,81,9.79,-6.72');
+  K.check('Before a typed answer is checked, nothing drawn names it; once checked, the drawing shows it', () =>
+    STEPS.every((d, i) => {
+      if (d.kind !== 'typed') return true;
+      const a = drawn(i, blank()), b = drawn(i, solvedSt());
+      return !a.texts.some((t) => t.indexOf(d.mark) >= 0) && b.texts.some((t) => t.indexOf(d.mark) >= 0);
+    }));
+  K.check('The tangent picture follows its slider: at 1 s it marks 2.1 and 8.0 on the voltage scale, a 5.9 V rise over 2 s; at 3 s, 7.2 and 8.0, a 0.8 V rise', () => {
+    const keep = tpC.get(), i = IX('charge');
+    tpC.set(1, true); const a = drawn(i, blank());
+    tpC.set(3, true); const b = drawn(i, blank());
+    tpC.set(keep, true); lastSig = sig(); paint();
+    const has = (r, s) => r.texts.indexOf(s) >= 0;
+    return has(a, '2.1') && has(a, '8.0') && has(a, '5.9 V') && has(a, '2 s') && has(b, '7.2') && has(b, '8.0') && has(b, '0.8 V') &&
+      near(a.outs.rtan, 2.95) && near(b.outs.rtan, 0.4) && near(a.outs.rcalc, dVc(1));
+  });
+  K.check('The area picture follows its sliders: from 2 s to 3 s it reads F = 93.75 and 28, a distance of 65.75 m; from 0 s to 3 s, 93.75 m; with both at 1.5 s, 0 m; from 1 s to 3 s, 88 m', () => {
+    const keep = [taC.get(), tbC.get()], i = IX('area');
+    const set2 = (a, b) => { taC.set(a, true); tbC.set(b, true); lastTa = a; lastTb = b; return drawn(i, blank()).outs; };
+    const o1 = set2(2, 3), o2 = set2(0, 3), o3 = set2(1.5, 1.5);
+    taC.set(keep[0], true); tbC.set(keep[1], true); lastTa = keep[0]; lastTb = keep[1]; lastSig = sig(); paint();
+    return near(o1.rfb, 93.75) && near(o1.rfa, 28) && near(o1.rdist, 65.75) && near(o2.rdist, 93.75) && near(o3.rdist, 0) &&
+      near(K.at({ ta: 1, tb: 3 }).dist, 88);
+  });
+  K.check('Every puzzle but the closing Spot the slip comes straight after a demonstration of its method, and no demonstration names the answer of the puzzle after it', () =>
+    STEPS.every((d, i) => {
+      if (d.show || (d.kind === 'pick' && i === STEPS.length - 1)) return true;
+      if (i === 0 || !STEPS[i - 1].show) return false;
+      const seen = drawn(i - 1, blank()).texts.join(' | ') + ' | ' + strip(STEPS[i - 1].text);
+      return seen.indexOf(d.mark) < 0;
+    }));
+  K.check('The worked examples hold to their rules: the tangent to 8e^(−x) at 0.5 reads 7.3 and −2.4, a gradient of −9.7 ÷ 2 = −4.85; 20 + 6x² from 0 to 2 m is 56 J; 2e^(3x) + 2 climbs at 6e^(3x), starts at 4 J and reaches 8.64 J at 0.4 m; 2e^(−4x) at −0.25 falls at −8e = −21.75', () => {
+    const n = 6000, h = 2 / n;
+    let w = 0;
+    for (let k = 0; k < n; k++) w += FD((k + 0.5) * h) * h;
+    return near(slope(YR, XR), dYR(XR), 1e-6) && TRA === 7.3 && TRB === -2.4 && TRR === -9.7 && TRG === -4.85 &&
+      near(w, 56, 1e-5) && WD === 56 && [0.5, 1.5].every((x) => near(slope(FDW, x), FD(x), 1e-5)) &&
+      [0, 0.2, 0.4].every((x) => near(slope(WE, x), FE(x), 1e-5)) && WE(0) === 4 && num(WE(0.4), 2) === '8.64' &&
+      near(slope(YN, XN), dYN(XN), 1e-5) && num(dYN(XN), 2) === '−21.75';
+  });
+  K.check('Power is work done ÷ time, P = W ÷ t, the W, P, t triangle with P covered: 56 J in 8 s is 7 W, straight before Spot the slip, and it names none of the slip\'s numbers (158 J, 39.5 W)', () => {
+    const i = IX('powtri'), r = drawn(i, blank()), seen = r.texts.join(' | ') + ' | ' + strip(STEPS[i].text);
+    return WD === 56 && PTP === 7 && near(PTP * PT.t, WD, 1e-12) && STEPS[i + 1].pic === 'slip' && STEPS[i].show &&
+      r.texts.indexOf('P = W ÷ t') >= 0 && seen.indexOf(num(SWORK)) < 0 && seen.indexOf(num(SPOW)) < 0;
+  });
+  // The last number in a line of working, as a value: 'Work done = 201 J' -> 201.
+  const lastNum = (s) => { const m = strip(s).replace(/,/g, '').replace(/−/g, '-').match(/-?\d+(\.\d+)?/g); return m ? +m[m.length - 1] : null; };
+  K.check('Spot the slip: line 3 is worked by the slipped rule, the value at 3 m with the lower limit not taken off (201 J), so it differs from the right line, 201 − 43 = 158 J; line 1 integrates 40 + 9x² to 40x + 3x³, whose gradient is the push; line 2 is its value at 3 m, 201; line 4 divides line 3 by 4 s; put right, the average power is 39.5 W', () => {
+    const n = 6000, h = (SR.x1 - SR.x0) / n;
+    let w = 0;
+    for (let k = 0; k < n; k++) w += SF(SR.x0 + (k + 0.5) * h) * h;
+    const lines = SL.every((l, k) => {
+      const ok = near(lastNum(l.s), +l.rule().toFixed(l.dp), 1e-9);
+      if (k !== SLIP_AT) return ok && !l.right;
+      return ok && !near(l.rule(), l.right(), 1) && strip(l.s) !== strip(SLIP_FIX) && lastNum(SLIP_FIX) === +l.right().toFixed(l.dp);
+    });
+    return lines && SL.filter((l) => l.right).length === 1 && [0.5, 1.5, 2.5].every((x) => near(slope(SW, x), SF(x), 1e-5)) &&
+      near(w, 158, 1e-5) && SW(3) === 201 && SW(1) === 43 && SWORK === 158 && SPOW === 39.5 && lastNum(SL[3].s) === 50.25 &&
+      near(lastNum(SL[3].s), lastNum(SL[SLIP_AT].s) / SR.t, 1e-9);
+  });
+  K.check('Spot the slip is one pick among the four lines, the slipped line its answer, with a hint for every other line saying why it is right; before it is answered the picture draws every line plainly and no corrected line; once answered it strikes line 3 and draws the right one', () => {
+    const i = IX('slip'), d = STEPS[i], a = drawn(i, blank()), b = drawn(i, solvedSt());
+    return i === STEPS.length - 1 && d.kind === 'pick' && d.opts.length === SL.length && d.opts.length <= pickBtns.length && d.want === 'Line ' + (SLIP_AT + 1) &&
+      d.opts.every((o) => o === d.want || !!(d.hints && d.hints[o] && d.hints[o].indexOf(o + ' is right') === 0)) &&
+      d.task.split('?').length === 2 && d.read === 'Which line holds the slip?' &&
+      a.slipLines === SL.length && !a.struck && SL.every((l) => a.texts.indexOf(strip(l.s)) >= 0) && !a.texts.some((t) => t.indexOf(num(SWORK) + ' J') >= 0) &&
+      b.struck && b.texts.indexOf(strip(SLIP_FIX)) >= 0;
+  });
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion within 2.5 s', () => {
+    const keepT = T, keepP = phase;
+    const timed = (i, st, ph) => {
+      const keepS = S[i];
+      S[i] = st; phase = ph; T = Infinity; latest = 0; earliest = Infinity;
+      try { scene(i, st); } finally { S[i] = keepS; }
+      return { late: latest, early: earliest };
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), 'open'); return r.late <= d.dur + 1e-9 && d.dur >= 3 && d.dur <= 4.5 && r.early >= FADE; }
+      const r = timed(i, solvedSt(), 'run');
+      return r.late <= d.rdur + 1e-9 && d.rdur <= 2.5;
+    });
+    T = keepT; phase = keepP; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>
