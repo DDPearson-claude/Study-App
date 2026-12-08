@@ -228,6 +228,9 @@ if (cmd === 'docs') {
     status: 'ready', error: null, hook: plan.hook, oneBreath: plan.oneBreath,
     level: topic.level || 'new', hue: U.hash(plan.title) % 360, mode, intake: topic.intake || null,
     ideas: plan.ideas, calibration: plan.calibration,
+    // The Problem generator's set made for this course (56-drill.js U.drill.sets, e.g. 'me180'), from
+    // <dir>/topic.json: Strengths and weak spots and Today offer fresh problems from it.
+    drillSet: typeof topic.drillSet === 'string' && topic.drillSet ? topic.drillSet : undefined,
     readyMade: existsSync(join(dir, 'shelf.json')) ? read(join(dir, 'shelf.json')) : undefined,
     // The hook and In one breath, checked by a fresh reader against the research and the verified
     // lessons (RUNBOOK section 4, <dir>/overview.check.json): the topic page then says they were
