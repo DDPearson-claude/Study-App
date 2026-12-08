@@ -113,6 +113,9 @@ points to, something drawn. `K.labels` places labels (13 units unless `size`) cl
 text, the edges and the lines or shapes in `avoid`: use it for labels that move or appear later.
 Put an angle's label inside its wedge, beyond the arc, hidden while the wedge is too narrow.
 `K.stage` fits the pair in `max` px (600) on a phone; `beside: false` keeps it stacked.
+Wide mode: in a frame 700 px or wider, a steps lesson's drawings, `.k-controls`, `.k-readouts`
+and a drawing's `.key` or `.replay` row, as direct children of `#stepbox`, move to a column
+right of the words; a screen showing no drawing keeps one column, 46rem wide.
 
 Draw the mechanism as it physically works. If the explanation gives a reason (X because Y), draw
 Y so Dan can watch it; parts that fit are drawn fitting (teeth in teeth), never two identical

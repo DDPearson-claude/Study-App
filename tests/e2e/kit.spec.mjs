@@ -39,7 +39,8 @@ const kitJs = readFileSync(join(ROOT, 'app', 'kit', 'kit.js'), 'utf8');
 const kitMd = readFileSync(join(ROOT, 'app', 'kit', 'KIT.md'), 'utf8');
 expect('kit.js has no closing script tag or HTML comment opener', !/<\/script|<!--/i.test(kitJs));
 const words = kitMd.split(/\s+/).filter(Boolean).length;
-expect('KIT.md is at most 2200 words (' + words + ')', words <= 2200);
+// 2250: room for the short wide-mode note (two columns on a laptop, 8 Dec).
+expect('KIT.md is at most 2250 words (' + words + ')', words <= 2250);
 const exDir = join(ROOT, 'app', 'kit', 'examples');
 const examples = readdirSync(exDir).filter((f) => f.endsWith('.html')).sort().map((f) => {
   const body = readFileSync(join(exDir, f), 'utf8');

@@ -450,7 +450,7 @@
       try { updates[i](p, out); } catch (e) { fault('K.update', e); }
     }
     if (drags.length) syncDrags();
-    if (readyCalled) figures();
+    if (readyCalled) { figures(); wideLayout(); }
     heightSoon();
   }
   K.refresh = function () { run(); return K; };
@@ -1907,6 +1907,7 @@
   // and stages. Runs after K.ready(), when the frame changes width, and on a theme change.
   function relayout() {
     if (!document.body) return;
+    wideLayout(true);   // the columns first: every width below depends on them
     figures();
     controls.forEach(function (c) { if (c.fit) try { c.fit(); } catch (e) {} });
     readoutList.forEach(function (r) { try { r.layout(); } catch (e) {} });
@@ -1914,6 +1915,290 @@
     syncDrags();
     try { halos(); } catch (e) {}
     heightSoon();
+  }
+
+  // ---------- wide mode: a steps lesson in two columns on a laptop ----------
+  // A ready-made lesson is one narrow column built for a phone: .pz > #prog, #stepbox (the
+  // screen: its words, pictures, controls and answers) and #nav. In a frame at least WIDE_MIN px
+  // wide the kit lays #stepbox out in two columns: the pictures, with the controls and readouts
+  // that work them, in a column on the right (.k-figcol, first in #stepbox), the words and answers
+  // on the left. A screen with no picture showing keeps one column, its text at a calm measure
+  // (46rem, or the body's own wider cap). In a narrower frame everything is back exactly where the
+  // body put it. Set up once the body's script has run and K.ready() was called; kept up to date
+  // as screens change (after each update, on DOM changes, on resize). Never on a page without
+  // #stepbox, or one laid out with K.stage. The body never has to know: a comment keeps each moved
+  // element's place, and the DOM calls a body makes relative to a moved element (insertBefore,
+  // removeChild, replaceChild, after, before, replaceWith, next/previousElementSibling) act on
+  // that place, so a body that moves its own pieces between screens still works.
+  var WIDE_MIN = 700, WIDE_MEASURE = 46;   // px; rem
+  var wide = null;                          // null: not tried yet; false: not a steps lesson
+  var nativeInsert = Node.prototype.insertBefore, nativeRemove = Node.prototype.removeChild;
+  var nativeReplace = Node.prototype.replaceChild, nativeAppend = Node.prototype.appendChild;
+  var nativeNextEl = Object.getOwnPropertyDescriptor(Element.prototype, 'nextElementSibling');
+  var nativePrevEl = Object.getOwnPropertyDescriptor(Element.prototype, 'previousElementSibling');
+  var WIDE_PIC_NAME = /(^|\s)(scene|figs?|[\w-]+-fig|pics?|picture|stage|plot|k-plot|diagram|drawing)(\s|$)/;
+  var WIDE_CTL_NAME = /(^|\s)(k-controls|k-readouts|ctls?)(\s|$)/;
+  var WIDE_CTL_ID = /^(ctls?\d*|ctl[A-Z]\w*|controls|switches)$/;
+  var WIDE_KEY_NAME = /(^|\s)(key|keys|legend|k-legend|k-key)(\s|$)/;
+  // The drawings an element shows (itself, or the top-level ones inside it), not a button's icon.
+  function wideDrawings(el) {
+    if (/^(svg|canvas|img|video)$/i.test(el.tagName)) return [el];
+    return Array.prototype.filter.call(el.querySelectorAll('svg, canvas, img, video'), function (d) {
+      return !d.ownerSVGElement && !d.closest('button, .k-btn, .k-field, .k-legend, .k-readout');
+    });
+  }
+  // How many characters of words an element holds outside its drawings.
+  function wideWords(el) {
+    var n = 0, w = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: function (x) {
+      if (x.nodeType === 1) return /^(svg|canvas|script|style)$/i.test(x.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+      return NodeFilter.FILTER_ACCEPT;
+    } });
+    for (var t = w.nextNode(); t; t = w.nextNode()) n += t.nodeValue.trim().length;
+    return n;
+  }
+  // What a child of #stepbox is: 'pic' (a drawing, or a box holding drawings and at most a short
+  // caption), 'ctl' (the controls or readouts that work the picture), 'key' (a picture's key or its
+  // Play again row, right after it), or null (words, answers and everything else: the left column).
+  function wideKind(el, prev) {
+    var tag = el.tagName.toLowerCase(), c = el.getAttribute('class') || '', id = el.id || '';
+    if (el === wide.col || /^(script|style|template|link|meta|noscript)$/.test(tag)) return null;
+    if (/(^|\s)count(\s|$)/.test(c) || id === 'count' || id === 'prog' || el.querySelector('.k-stepper, .k-answer, .k-written, textarea')) return null;
+    if (/^(svg|canvas|img|video)$/.test(tag)) return 'pic';
+    if (WIDE_CTL_NAME.test(c) || WIDE_CTL_ID.test(id)) return 'ctl';
+    if (tag === 'figure') return wideDrawings(el).length && wideWords(el) <= 200 ? 'pic' : null;
+    if (el.children.length && Array.prototype.every.call(el.children, function (k) { return k.classList.contains('k-readout'); })) return 'ctl';
+    // A picture's key, and the Play again row of a picture's animation, stay with it.
+    if (WIDE_KEY_NAME.test(c) && prev && prev.kind === 'pic' && wideWords(el) <= 200) return 'key';
+    if ((id === 'replay' || /(^|\s)replay(\s|$)/.test(c)) && prev && wideWords(el) <= 40) return 'key';
+    if (!wideDrawings(el).length) return null;
+    var words = wideWords(el);
+    if (!words) return 'pic';
+    return (WIDE_PIC_NAME.test(c) || /^(wrap|fig|scene|pic|plot)/i.test(id)) && words <= 200 ? 'pic' : null;
+  }
+  function wideTrack(el, kind) {
+    var it = { el: el, kind: kind, ph: document.createComment(' k-figcol ') };
+    wide.items.push(it); wide.byEl.set(el, it); wide.byPh.set(it.ph, it);
+    return it;
+  }
+  function wideForget(it) {
+    var p = it.ph.parentNode;
+    if (p) nativeRemove.call(p, it.ph);
+    wide.items.splice(wide.items.indexOf(it), 1);
+    wide.byEl.delete(it.el); wide.byPh.delete(it.ph);
+  }
+  // A moved element sitting in the picture column, its place kept among the words.
+  function wideHeld(n) {
+    var it = wide && wide.mode === 'two' && n && wide.byEl.get(n);
+    return it && apply(parentOf, n, []) === wide.col && it.ph.parentNode === wide.box ? it : null;
+  }
+  // The next (or previous) element of #stepbox in the body's own order: a moved element counts at
+  // its place, and the picture column itself is not there.
+  function wideStep(n, back) {
+    for (n = back ? n.previousSibling : n.nextSibling; n; n = back ? n.previousSibling : n.nextSibling) {
+      if (n === wide.col) continue;
+      var it = wide.byPh.get(n);
+      if (it) return it.el;
+      if (n.nodeType === 1) return n;
+    }
+    return null;
+  }
+  function widePatch() {
+    var NP = Node.prototype, EP = Element.prototype;
+    NP.insertBefore = function (node, ref) {
+      var it = ref && wide && this === wide.box && wideHeld(ref);
+      return nativeInsert.call(this, node, it ? it.ph : ref);
+    };
+    NP.removeChild = function (child) {
+      var it = wide && this === wide.box && wideHeld(child);
+      if (!it) return nativeRemove.call(this, child);
+      nativeRemove.call(wide.col, child);
+      wideForget(it);
+      return child;
+    };
+    NP.replaceChild = function (node, child) {
+      var it = wide && this === wide.box && wideHeld(child);
+      if (!it) return nativeReplace.call(this, node, child);
+      nativeInsert.call(wide.box, node, it.ph);
+      if (apply(parentOf, child, []) === wide.col) nativeRemove.call(wide.col, child);
+      wideForget(it);
+      return child;
+    };
+    ['after', 'before', 'replaceWith'].forEach(function (k) {
+      var f = EP[k];
+      if (typeof f !== 'function') return;
+      EP[k] = function () {
+        var it = wideHeld(this);
+        if (!it) return f.apply(this, arguments);
+        var r = it.ph[k].apply(it.ph, arguments);
+        if (k === 'replaceWith') {
+          if (apply(parentOf, this, []) === wide.col) nativeRemove.call(wide.col, this);
+          wideForget(it);
+        }
+        return r;
+      };
+    });
+    [['nextElementSibling', nativeNextEl, false], ['previousElementSibling', nativePrevEl, true]].forEach(function (p) {
+      if (!p[1] || !p[1].get) return;
+      Object.defineProperty(EP, p[0], { configurable: true, enumerable: p[1].enumerable, get: function () {
+        if (wide && wide.mode === 'two') {
+          var it = wideHeld(this);
+          if (it) return wideStep(it.ph, p[2]);
+          if (apply(parentOf, this, []) === wide.box) return wideStep(this, p[2]);
+        }
+        return apply(p[1].get, this, []);
+      } });
+    });
+  }
+  // Called after K.ready() once the document has loaded (the body's script has run).
+  function wideInit() {
+    if (wide !== null || !readyCalled || !document.body || document.readyState === 'loading') return;
+    wide = false;
+    var box = document.getElementById('stepbox');
+    if (!box || stages.length || box === document.body || !box.parentNode) return;
+    try {
+      var pz = box.closest('.pz') || box.parentNode, root = document.documentElement;
+      // The body's own cap, so a page already laid out for a wide frame keeps its width alone.
+      var own = parseFloat(getComputedStyle(pz).maxWidth) / (parseFloat(getComputedStyle(root).fontSize) || 16);
+      root.style.setProperty('--k-wide-measure', isFinite(own) && own > WIDE_MEASURE ? own + 'rem' : WIDE_MEASURE + 'rem');
+      wide = { box: box, col: K.el('div', { class: 'k-figcol' }), items: [], byEl: new Map(), byPh: new Map(), dirty: new Set(), mode: 'off', busy: false, mo: null };
+      Array.prototype.forEach.call(box.children, function (el) { wide.dirty.add(el); });
+      widePatch();
+      if (window.MutationObserver) {
+        wide.mo = new MutationObserver(wideSeen);
+        wide.mo.observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
+      }
+      wideLayout();
+    } catch (e) { wideStop(e); }
+  }
+  // Something changed in #stepbox: a new screen, a box shown or hidden, a piece the body moved.
+  // Changes inside a drawing (redrawn on every update) are not looked at.
+  function wideSeen(recs) {
+    if (!wide || wide.busy) return;
+    var any = false;
+    for (var i = 0; i < recs.length; i++) {
+      var r = recs[i], t = r.target;
+      if (r.type === 'attributes') { if (!t.ownerSVGElement) any = true; continue; }
+      if (t === wide.box || t === wide.col) { any = true; continue; }
+      if (t instanceof SVGElement) continue;
+      var top = t;
+      while (top && top.parentNode !== wide.box && top.parentNode !== wide.col) top = top.parentNode;
+      if (top && !wide.byEl.has(top)) wide.dirty.add(top);
+      any = true;
+    }
+    if (any) wideLayout();
+  }
+  // Put the DOM right after the body changed it: elements it removed or took elsewhere are no
+  // longer ours, anything it put into the picture column goes back among the words at the place it
+  // meant, and boxes that have become pictures (filled in later, or added) are taken in.
+  function wideSync() {
+    var box = wide.box, col = wide.col;
+    wide.items.slice().forEach(function (it) {
+      var p = apply(parentOf, it.el, []);
+      if (p !== box && p !== col) wideForget(it);
+    });
+    if (apply(parentOf, col, []) === box) {
+      var after = new Map();
+      Array.prototype.slice.call(col.childNodes).forEach(function (n) {
+        if (wide.byEl.has(n)) return;
+        var nx = n.nextSibling, pv = n.previousSibling;
+        while (nx && !wide.byEl.has(nx)) nx = nx.nextSibling;
+        while (pv && !wide.byEl.has(pv)) pv = pv.previousSibling;
+        var nit = nx && wide.byEl.get(nx), pit = pv && wide.byEl.get(pv);
+        if (nit && nit.ph.parentNode === box) nativeInsert.call(box, n, nit.ph);
+        else if (pit && pit.ph.parentNode === box) { var a = after.get(pit) || pit.ph; nativeInsert.call(box, n, a.nextSibling); after.set(pit, n); }
+        else nativeAppend.call(box, n);
+      });
+    }
+    if (wide.dirty.size) {
+      var prev = null;
+      Array.prototype.forEach.call(box.children, function (el) {
+        var it = wide.byEl.get(el);
+        if (!it && el !== col && wide.dirty.has(el)) {
+          var kind = wideKind(el, prev);
+          if (kind) it = wideTrack(el, kind);
+        }
+        if (el !== col) prev = it || null;
+      });
+      wide.dirty.clear();
+    }
+  }
+  // Is a picture showing on this screen? (Its space reserved while hidden until a move counts.)
+  function wideShows() {
+    return wide.items.some(function (it) {
+      if (it.kind !== 'pic') return false;
+      var d = wideDrawings(it.el);
+      if (!d.length) d = [it.el];
+      return d.some(function (x) { var r = x.getBoundingClientRect(); return r.width >= 24 && r.height >= 24; });
+    });
+  }
+  // Two columns: each element among the words leaves a comment at its place and goes into the
+  // column, which keeps the words' order. Only what is out of place moves.
+  function wideApply() {
+    var box = wide.box, col = wide.col, moved = false;
+    if (apply(parentOf, col, []) !== box) { nativeInsert.call(box, col, box.firstChild); moved = true; }
+    wide.items.forEach(function (it) {
+      if (apply(parentOf, it.el, []) !== box) return;
+      if (it.ph.parentNode) nativeRemove.call(it.ph.parentNode, it.ph);
+      nativeInsert.call(box, it.ph, it.el);
+    });
+    var order = [];
+    for (var n = box.firstChild; n; n = n.nextSibling) { var it = wide.byPh.get(n); if (it) order.push(it.el); }
+    order.forEach(function (el, i) {
+      var at = col.children[i];
+      if (at !== el) { nativeInsert.call(col, el, at || null); moved = true; }
+    });
+    // The rows the words take (the picture column spans them all, and a last 1fr row for its own
+    // extra height); a count line first spans both columns.
+    var first = null;
+    for (var k = box.firstElementChild; k; k = apply(nativeNextEl.get, k, [])) if (k !== col) { first = k; break; }
+    var root = document.documentElement;
+    root.style.setProperty('--k-wide-rows', String(box.children.length + 1));
+    root.classList.toggle('k-wide-head', !!first && (first.id === 'count' || first.classList.contains('count')));
+    return moved;
+  }
+  // One column: everything back where the body put it.
+  function wideRestore() {
+    var box = wide.box;
+    wide.items.forEach(function (it) {
+      if (it.ph.parentNode === box) { nativeInsert.call(box, it.el, it.ph); nativeRemove.call(box, it.ph); }
+      else if (apply(parentOf, it.el, []) === wide.col) nativeAppend.call(box, it.el);
+    });
+    var p = apply(parentOf, wide.col, []);
+    if (p) nativeRemove.call(p, wide.col);
+    document.documentElement.classList.remove('k-wide-head');
+  }
+  // Decide the layout for the frame's width and this screen, and make it so. Never throws.
+  function wideLayout(fromRelayout) {
+    if (!wide || wide.busy) return;
+    var focus = document.activeElement, before = wide.mode, changed = false;
+    wide.busy = true;
+    try {
+      wideSync();
+      var mode = document.documentElement.clientWidth < WIDE_MIN ? 'off' : wideShows() ? 'two' : 'solo';
+      if (mode === 'two') changed = wideApply();
+      else if (before === 'two') wideRestore();
+      wide.mode = mode;
+      changed = changed || mode !== before;
+      var root = document.documentElement;
+      root.classList.toggle('k-wide', mode !== 'off');
+      root.classList.toggle('k-wide-solo', mode === 'solo');
+    } catch (e) {
+      wide.busy = false;
+      wideStop(e);
+      return;
+    }
+    if (wide.mo) wide.mo.takeRecords();
+    wide.busy = false;
+    if (focus && focus !== document.activeElement && focus.isConnected && typeof focus.focus === 'function') try { focus.focus({ preventScroll: true }); } catch (e) {}
+    if (changed && !fromRelayout && readyCalled) relayout();
+  }
+  // Something went wrong: put the body's own layout back and stay out of the way.
+  function wideStop(e) {
+    try { if (wide) { wide.mode = 'two'; wideRestore(); if (wide.mo) wide.mo.disconnect(); } } catch (x) {}
+    wide = false;
+    var root = document.documentElement;
+    ['k-wide', 'k-wide-solo', 'k-wide-head'].forEach(function (c) { root.classList.remove(c); });
+    addUnique(warnings, 'The kit\'s two-column layout stopped (' + errText(e) + '); the page keeps its one column.');
   }
 
   // ---------- animation ----------
@@ -2646,6 +2931,7 @@
     sendHeight();
     [60, 250, 800, 2000].forEach(function (ms) { setTimeout(sendHeight, ms); });
     anims.forEach(function (a) { if (a.autoplay) a.api.play(); });
+    wideInit();   // the two-column layout, once the document has loaded (else from boot)
     return K;
   };
   // Call when Dan has finished the page (its last puzzle solved): the app marks the lesson done
@@ -3403,6 +3689,9 @@
   }
   async function selftestRun(opt) {
     var t0 = now();
+    // Judge the page as Dan sees it: in a wide frame, the two-column layout (set up once loaded).
+    if (document.readyState === 'loading') await new Promise(function (r) { document.addEventListener('DOMContentLoaded', r, { once: true }); });
+    wideInit();
     scanExternal();
     if (!readyCalled) addUnique(errors, 'K.ready() was never called: call it once at the end of the script.');
     if (!checks.length) addUnique(errors, 'There are no K.check(...) assertions: add 3-5 known-answer checks.');
@@ -3594,6 +3883,7 @@
     }
     // Labels drawn or redrawn later (in K.update) get their halo too.
     if (window.MutationObserver && document.body) new MutationObserver(halosSoon).observe(document.body, { childList: true, subtree: true });
+    wideInit();   // the body's script has run: two columns in a wide frame
     sendHeight();
     [120, 600].forEach(function (ms) { setTimeout(sendHeight, ms); });
   }
