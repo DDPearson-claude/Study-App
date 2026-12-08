@@ -1957,10 +1957,11 @@
       return !d.ownerSVGElement && !d.closest('button, .k-btn, .k-field, .k-legend, .k-readout');
     });
   }
-  // How many characters of words an element holds outside its drawings.
-  function wideWords(el) {
+  // How many characters of words an element holds outside its drawings (and outside the kit's
+  // controls, with skip).
+  function wideWords(el, skip) {
     var n = 0, w = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: function (x) {
-      if (x.nodeType === 1) return /^(svg|canvas|script|style)$/i.test(x.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+      if (x.nodeType === 1) return /^(svg|canvas|script|style)$/i.test(x.tagName) || skip && x.matches(skip) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
       return NodeFilter.FILTER_ACCEPT;
     } });
     for (var t = w.nextNode(); t; t = w.nextNode()) n += t.nodeValue.trim().length;
@@ -1977,8 +1978,10 @@
     if (WIDE_CTL_NAME.test(c) || WIDE_CTL_ID.test(id)) return 'ctl';
     if (tag === 'figure') return wideDrawings(el).length && wideWords(el) <= 200 ? 'pic' : null;
     if (el.children.length && Array.prototype.every.call(el.children, function (k) { return k.classList.contains('k-readout'); })) return 'ctl';
-    // The page's own box of readings, right after the picture or its controls, goes with them.
+    // The page's own box of readings, or a box of nothing but kit controls, right after the
+    // picture or its controls, goes with them.
     if ((WIDE_READS.test(c) || WIDE_READS.test(id)) && prev && wideWords(el) <= 300) return 'ctl';
+    if (prev && el.querySelector('.k-field, .k-anim') && !wideWords(el, '.k-field, .k-anim')) return 'ctl';
     // A picture's key, and the Play again row of a picture's animation, stay with it.
     if (WIDE_KEY_NAME.test(c) && prev && prev.kind === 'pic' && wideWords(el) <= 200) return 'key';
     if ((id === 'replay' || /(^|\s)replay(\s|$)/.test(c)) && prev && wideWords(el) <= 40) return 'key';
