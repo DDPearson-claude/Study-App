@@ -159,13 +159,17 @@ await test('auto: a laptop gets the laptop layout and uses the width', async () 
   const lib = await rect(app, '#view');
   assert(lib.width > 720 && lib.width <= 1200, 'the dossiers use the wide screens\' width: ' + lib.width);
   await shot(app, 'laptop-dossiers');
-  for (const [hash, ready, name] of [['#/book/words', '.view h1', 'book'], ['#/today', '.view h1', 'today']]) {
-    await go(app, hash, ready);
-    const v = await rect(app, '#view');
-    assert(v.width <= 720, name + ' keeps the reading column: ' + v.width);
-    await noSideways(app, name);
-    await shot(app, 'laptop-' + name);
-  }
+  // The Book's own words keep the reading column (its content box, inside the laptop padding);
+  // Today uses the width since the laptop layout (8 Dec): the study, and This week beside it.
+  const inner = () => app.page.evaluate(() => { const v = document.getElementById('view'), cs = getComputedStyle(v); return v.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); });
+  await go(app, '#/book/words', '.view h1');
+  assert(await inner() <= 720, 'book keeps the reading column: ' + await inner());
+  await noSideways(app, 'book');
+  await shot(app, 'laptop-book');
+  await go(app, '#/today', '.view h1');
+  assert(await inner() > 720, 'Today uses the width: ' + await inner());
+  await noSideways(app, 'today');
+  await shot(app, 'laptop-today');
 });
 
 await test('auto: the layout follows the window as it is resized', async () => {
