@@ -1005,10 +1005,11 @@
       val.style.whiteSpace = '';
       if (need <= w + 1) return;
       // Words may wrap, so they shrink less; a value the page keeps on one line (white-space:
-      // nowrap) can't, so it shrinks as far as a number before it would spill out of its tile.
-      var cs = getComputedStyle(val), px = parseFloat(cs.fontSize);
-      var least = typeof r.value === 'number' || /^(nowrap|pre)$/.test(cs.whiteSpace) ? 0.55 : 0.75;
-      val.style.fontSize = Math.max(px * least, Math.floor(px * w / need * 10) / 10) + 'px';
+      // nowrap, its size perhaps set by the frame's width) can't, so it shrinks further (to 12 px)
+      // before it would spill out of its tile.
+      var cs = getComputedStyle(val), px = parseFloat(cs.fontSize), line = /^(nowrap|pre)$/.test(cs.whiteSpace);
+      var least = line ? Math.min(px, Math.max(12, px * 0.4)) : px * (typeof r.value === 'number' ? 0.55 : 0.75);
+      val.style.fontSize = Math.max(least, Math.floor(px * w / need * 10) / 10) + 'px';
     }
     // A word value's tile widens to fit the widest word it has shown, at the smallest size fit()
     // gives words, so no word splits (a tile sized for its label alone can be too narrow).
@@ -1942,7 +1943,7 @@
   var nativeNextEl = Object.getOwnPropertyDescriptor(Element.prototype, 'nextElementSibling');
   var nativePrevEl = Object.getOwnPropertyDescriptor(Element.prototype, 'previousElementSibling');
   var WIDE_PIC_NAME = /(^|\s)(scene|figs?|[\w-]+-fig|pics?|picture|stage|plot|k-plot|diagram|drawing|gallery)(\s|$)/;
-  var WIDE_READS = /(^|\s)(reads|readings|ro)(\s|$)/;
+  var WIDE_READS = /(^|\s)(reads|readings)(\s|$)/;
   var WIDE_CTL_NAME = /(^|\s)(k-controls|k-readouts|ctls?)(\s|$)/;
   var WIDE_CTL_ID = /^(ctls?\d*|ctl[A-Z]\w*|controls|switches)$/;
   var WIDE_KEY_NAME = /(^|\s)(key|keys|legend|k-legend|k-key)(\s|$)/;

@@ -126,7 +126,9 @@ let s = await look(fr);
 expect('at 800 px the page is in wide mode with a picture column first in #stepbox', s.wide && !s.solo && s.col && s.kids[0] === 'k-figcol', s);
 expect('the picture, its Play again row, its controls and its readouts are in the column, in the body\'s order', s.colIds.join() === 'scene,replay,ctl,outs', s.colIds);
 expect('the words sit left of the picture, the picture in the right half, level with the words', s.task.r <= s.colBox.l - 20 && s.colBox.l > s.sb.l + s.sb.w * 0.4 && Math.abs(s.scene.t - s.task.t) <= 30, s);
-expect('the progress bar, the count line and Back/Continue span the full width', s.prog.w >= s.cw - 60 && s.count.w >= s.sb.w - 2 && s.nav.w >= s.cw - 60 && s.sb.w >= s.cw - 60, s);
+expect('the progress bar and Back/Continue span the full width, the count line sits above both columns', s.prog.w >= s.cw - 60 && s.nav.w >= s.cw - 60 && s.sb.w >= s.cw - 60 &&
+  s.count.l === s.sb.l && s.count.t < s.colBox.t && s.count.t < s.task.t, s);
+expect('the picture column is as wide as a phone\'s column (308 px), the words get the rest', s.colBox.w === 308 && s.task.w >= 380, s);
 expect('nothing overflows sideways', s.sw <= s.cw, s);
 
 console.log('\na body that moves its own pieces');
@@ -170,6 +172,9 @@ await setStep(1);
 await resize(800);
 s = await look(fr);
 expect('a frame that widens past 700 px gets the two columns', s.wide && !s.solo && s.col && s.colIds.includes('scene'), s);
+await resize(1040);
+s = await look(fr);
+expect('at 1040 px, with room beside it, the picture column is as wide as the page\'s own column (30rem)', s.colBox.w === 480 && s.task.w >= 340 && s.task.r <= s.colBox.l - 20, s);
 await resize(340);
 s = await look(fr);
 expect('...and loses them again when it narrows', !s.wide && !s.col && s.kids.join() === frN.want.kids.join(), s.kids);
