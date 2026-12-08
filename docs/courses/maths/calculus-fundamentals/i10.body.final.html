@@ -48,6 +48,7 @@
   .scene .lab { font: 600 14px var(--k-font); fill: var(--k-ink); }
   .scene .lab.soft { font-weight: 400; fill: var(--k-muted); }
   .scene .lab.bad { fill: var(--k-warn); }
+  .scene .labbg { fill: var(--k-bg); }
   .scene .row { font: 600 14px var(--k-font); fill: var(--k-ink); }
   .scene .row.big { font-weight: 700; fill: var(--k-accent2); }
   .scene .row.soft { font-weight: 400; }
@@ -58,6 +59,11 @@
   .scene .sw.hatch { fill: url(#hatch) var(--k-strong); stroke: var(--k-accent2); }
   .scene .sw.hump { fill: var(--k-fill2); stroke: var(--k-amber-line); }
   .scene .keyt { font: 400 13px var(--k-font); fill: var(--k-ink); }
+  /* A formula triangle: one value in each corner; the one you want is covered. */
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  .scene .trl { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .scene .trl.big { font-size: 16px; }
   .scene #art * { pointer-events: none; }
   .row { display: flex; flex-wrap: wrap; gap: 10px; }
   .row .k-btn { flex: 1 1 7rem; }
@@ -84,7 +90,7 @@
   }
 </style>
 
-<p class="lead">Graphs of a changing current against time, each drawn from a rule, with bars or a flat rectangle laid over them.</p>
+<p class="lead">Graphs of a changing current or voltage, each drawn from its rule, and formula triangles for the working.</p>
 
 <div class="pz" id="pz">
   <div id="prog"></div>
@@ -177,19 +183,28 @@
   const G6a = TOP(CYC, [-10, 10, 10], AMP), G6b = BOT(CYC, [0, 100, 50], '`i²` in A²');
 
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // The triangle screen's wave: its RMS, worked back to its peak with √2 as 1.414.
+  const PK_RMS = fix(Math.sqrt(50), 2), PK_PEAK = fix(1.414 * +PK_RMS, 0);
+  // The form-factor question carries the 12 A ramp's RMS, √48, to 3 places so its division checks by hand.
+  const R48 = fix(Math.sqrt(48), 3), FF12 = fix(+R48 / 6, 2), FF12F = fix(6 / +R48, 2), FF12P = fix(+R48 / 12, 2);
   const TXT = {
-    mean: 'Lesson 8’s current is `i = 3t²` amps from 0 s to 2 s. The reverse rule turns `3t²` into `t³`, so it moves 2³ = 8 C of charge: the area under it. A steady current moving the same 8 C in the same 2 s would be 8 ÷ 2 = 4 A, a flat rectangle with the same area. That height is the *mean value*, the area under a graph ÷ the length of the stretch. Where the curve rises above the rectangle, the extra exactly fills the gap below it. The mean is not the ends’ average, (0 + 12) ÷ 2 = 6 A, as this curve spends most of the 2 s low down.',
-    ac: 'An a.c. current flows one way, then back. A generator’s a.c. follows the shape of a sine wave, drawn here with a 10 A peak, an example. Area below the axis counts as minus, so over a whole cycle the backward half cancels the forward half and the mean is 0 A. A mean of 0 A says nothing about how big the current is, so for its size take the mean over half a cycle, where it flows one way. With equal bars that is the average of their heights: 4 bars give 6.53 A, 8 give 6.41 A and 100 give 6.37 A, 0.637 of the peak.',
-    ramp: 'A heater’s heat goes with the current squared, so a backward current heats just as well. A steady current `I` gives a heater of resistance R the power `I²R`, so it heats the same as a changing current when `I²` equals the mean of `i²`. That steady current is the *RMS value*, root mean square: square the graph, find its mean, then take the square root. Here a ramp, `i = 3t` amps, an example, rises to 6 A in 2 s and drops back. Its square’s mean is 12 A², so its RMS value is √12 = 3.46 A, more than its 3 A mean, as squaring makes the big currents count for more. Any ramp gives its peak ÷ √3.',
-    fold: 'The sine wave’s square runs between 0 and 100 A², and its humps above 50 A² are its dips turned upside down. As the fold slides across, each hump moves a quarter cycle along, turns over and drops exactly into the dip there, leaving a flat band at 50 A², the mean square. Its root, √50 = 7.07 A, is the RMS value, the peak ÷ √2. One way to picture why it fits: a sine wave is the height of a point going steadily round a circle of radius 10. A quarter turn later its height is what its sideways distance was, and by Pythagoras height² + sideways distance² = 100, so the square now and the square a quarter cycle on always add up to 100.',
-    form: 'Three waves side by side: half a cycle of a square wave of ±10 A, an example, and of the sine wave with its 10 A peak, and the ramp rising to 6 A. Under each are its mean and its RMS value, and RMS ÷ mean is called the *form factor*. The square wave’s size is always 10 A, so its mean and its RMS value are both 10 A: 10 ÷ 10 = 1. The sine wave’s is 7.07 ÷ 6.37 = 1.11 and the ramp’s 3.46 ÷ 3 = 1.15. The other way round, a sine wave’s peak is 1.414 × its RMS value.',
+    meanq: 'What steady current would move the same charge in the same time? That current is the *mean value*. The rule: mean = area under the graph ÷ its length. Take `i = 3t²` amps from 0 s to 2 s. Read it as: the current is 3 times the time squared. The area under a current graph is the charge.',
+    mean: 'Now work it out. First, find the area. The reverse rule turns `3t²` into `t³`, so 2³ = 8 C. Next, cover I in the Q = It triangle. Q sits at the top, with I and `t` side by side below. So I = Q ÷ `t`. Last, divide: 8 ÷ 2 = 4 A. It is not the ends’ average, (0 + 12) ÷ 2 = 6 A. This curve spends most of the 2 s low down.',
+    whole: 'What is the mean of a.c. over a whole cycle? An a.c. current flows one way, then back. A generator’s a.c. follows a sine wave, here with a 10 A peak, an example. Area below the axis counts as minus. First, the forward half adds its area. Next, the backward half adds the same area as minus. Last, the two cancel, so the mean is 0 A. That tells you nothing about the current’s size.',
+    ac: 'So for its size, take the mean over half a cycle, where the current flows one way. Split the hump into equal bars and average their heights. First, 4 bars give 6.53 A. Next, 8 bars give 6.41 A. Last, 100 bars give 6.37 A. Thinner bars hug the curve closer. The rule to remember: over half a cycle, the mean is 0.637 of the peak.',
+    heat: 'What steady current heats a heater the same as this changing one? That steady current is the *RMS value*. A heater’s power is `I²R`, so heat follows the current squared. ' + fmtN(SIN10(0.75)) + ' squared is ' + fmtN(SQ10(0.75)) + ', the same as ' + fmtN(SIN10(0.25)) + ' squared. So a backward current heats just as well. RMS stands for root mean square. Read it backwards for the method: square, mean, root. First, square the current. Next, find the mean of the square. Last, take the square root to get back to amps.',
+    ramp: 'Now work it on a ramp. The current `i = 3t` amps, an example, rises to 6 A in 2 s, then drops back. First, square it: `i² = 9t²`. Next, add it up: the reverse rule turns `9t²` into `3t³`, so 3 × 2³ = 24. Then find the mean: 24 ÷ 2 = 12 A². Last, take the root: √12 = 3.46 A. Its plain mean is half the peak: 6 ÷ 2 = 3 A. 3.46 A is bigger than the 3 A mean, because squaring makes big currents count more. The rule for any ramp from zero: RMS = peak ÷ √3. Check it: 6 ÷ 1.732 = 3.46 A.',
+    fold: 'You already use RMS = 0.707 × peak for a sine wave. Here is where it comes from. Take a 10 A peak. First, square it: the square runs from 0 up to 100 A². Next, find its mean. Each hump above 50 A² is the next dip turned upside down. So the humps fold into the dips and leave a flat band at 50 A². Last, take the root: √50 = 7.07 A. That is 10 ÷ 1.414, or 0.707 × 10. So RMS = peak ÷ √2 = 0.707 × peak.',
+    form: 'How does the RMS compare with the mean? Divide them: RMS ÷ mean is the *form factor*. For an a.c. wave, take the mean over half a cycle. First, take a square wave that flips between +10 A and −10 A, an example. It is always 10 A in size. So its mean and its RMS are both 10 A: 10 ÷ 10 = 1. Next, the sine wave with its 10 A peak: 7.07 ÷ 6.37 = 1.11. Last, the ramp to 6 A: 3.46 ÷ 3 = 1.15.',
+    peak: 'How do you get from the RMS back to the peak? Use a triangle. Peak sits at the top, with √2 and RMS side by side below. Cover RMS and you see peak over √2: RMS = peak ÷ √2. Cover peak and you see √2 beside RMS: peak = √2 × RMS. √2 is 1.414. Take the 10 A sine wave. First, cover peak: peak = 1.414 × RMS. Next, put in its RMS: 1.414 × ' + PK_RMS + '. Last, multiply: 1.414 × ' + PK_RMS + ' = ' + PK_PEAK + ' A.',
   };
   const STEPS = [
-    { show: true, kind: 'mean', name: 'The mean value', who: '`i = 3t²`, from 0 s to 2 s', g: ONE(SEC(2, 0.5), [0, 12, 4], AMP), dur: 4.4, rows: 3, text: TXT.mean },
+    { show: true, kind: 'meanq', name: 'What the mean is', who: '`i = 3t²`, from 0 s to 2 s: the area under it', g: ONE(SEC(2, 0.5), [0, 12, 4], AMP), dur: 3.4, rows: 3, text: TXT.meanq },
+    { show: true, kind: 'mean', name: 'The mean value', who: '`i = 3t²`, from 0 s to 2 s: worked', g: ONE(SEC(2, 0.5), [0, 12, 4], AMP), dur: 4.4, rows: 4, text: TXT.mean },
     { name: 'A mean current', who: '`i = t²`, from 0 s to 3 s', g: ONE(SEC(3, 1), [0, 10, 2], AMP), opts: ['ends', 'right', 'nodiv'],
       task: 'The current `i = t²` amps, an example, flows from 0 s to 3 s. The reverse rule turns `t²` into `t³ ÷ 3`, so it moves 3³ ÷ 3 = 9 C. What is its mean current?',
-      why: 'Spread the 9 C over the 3 s: 9 ÷ 3 = 3 A, the height of the flat rectangle with the same area. (0 + 9) ÷ 2 = 4.5 A is the ends’ average, too high, as the curve spends most of the 3 s low down. 9 A forgets to divide by the 3 s.',
-      hint: 'Not quite. Divide the charge by the time.',
+      why: 'First, the area is the charge: 3³ ÷ 3 = 9 C. Next, cover I in the Q = It triangle: I = Q ÷ `t`. Last, divide: 9 ÷ 3 = 3 A, the height of the flat rectangle with the same area. (0 + 9) ÷ 2 = 4.5 A is the ends’ average. It is too high, because the curve spends most of the 3 s low down. 9 A forgets to divide by the 3 s.',
+      hint: 'Not quite. Cover I in the Q = It triangle: divide the charge by the time.',
       hints: { ends: 'Not quite. The curve is not straight. Divide the charge by the time.', nodiv: 'Not quite. 9 C is the charge. Divide it by the 3 s.' },
       pre: ['`i = t²` from 0 s to 3 s: 9 C', 'Mean current = ?'], right: ['9 C spread over 3 s', '9 ÷ 3 = 3 A, the same area'],
       o: {
@@ -206,8 +221,9 @@
         queue(1, [{ x: X(2.3), y: Y(1.4), text: '9 C' }]);
         if (s.pk) pickLine(0, 3, s.pv, s.pt, s.pa, { x: X(0.05), y: Y(s.pv) - 7, anchor: 'start' });
       } },
-    { show: true, kind: 'ac', name: 'Mean of a sine wave', cid: 'bars', who: 'A sine-wave current, peak 10 A', g: ONE(CYC, [-10, 10, 5], AMP), dur: 4.8, rows: 3,
-      ctour: { v0: 4, log: true, legs: [{ to: 8, t: 2.6, len: 0.6 }, { to: 100, t: 3.4, len: 0.9 }] },
+    { show: true, kind: 'whole', name: 'A whole cycle', who: 'A sine-wave current, peak 10 A', g: ONE(CYC, [-10, 10, 5], AMP), dur: 3.6, rows: 3, text: TXT.whole },
+    { show: true, kind: 'ac', name: 'Mean of a sine wave', cid: 'bars', who: 'A sine-wave current, peak 10 A', g: ONE(CYC, [-10, 10, 5], AMP), dur: 4.4, rows: 3,
+      ctour: { v0: 4, log: true, legs: [{ to: 8, t: 2.6, len: 0.6 }, { to: 100, t: 3.3, len: 0.6 }] },
       rowsAt: (n) => {
         const m = meanH(barsOf(SIN10, 0, 0.5, n));
         return [{ s: n + ' bars over half a cycle: mean ' + fix(m, 2) + ' A', big: true },
@@ -216,8 +232,8 @@
       text: TXT.ac },
     { name: 'Half a cycle', who: 'A sine-wave current, peak 20 A', g: ONE(CYC, [-20, 20, 10], AMP), opts: ['half', 'whole', 'right'],
       task: 'A sine-wave current peaks at 20 A, an example. What is its mean over half a cycle?',
-      why: 'Over half a cycle a sine wave’s mean is 0.637 of its peak: 0.637 × 20 = 12.7 A, the height of the rectangle with the same area as the hump. 10 A, half the peak, leaves too little area. 0 A is the mean over a whole cycle, where the backward half cancels the forward half.',
-      hint: 'Not quite. Take 0.637 of the peak.',
+      why: 'First, take half a cycle, where the current flows one way. Next, use the rule: half-cycle mean = 0.637 × peak. Last, multiply: 0.637 × 20 = 12.7 A, the height of the rectangle with the same area as the hump. 10 A, half the peak, leaves too little area. 0 A is the mean over a whole cycle, where the two halves cancel.',
+      hint: 'Not quite. Over half a cycle, the mean is 0.637 of the peak.',
       hints: { half: 'Not quite. Half the peak leaves too little area. Take 0.637 of it.', whole: 'Not quite. That is a whole cycle. Take half a cycle.' },
       pre: ['Peak 20 A, over half a cycle', 'Mean = ?'], right: ['Half-cycle mean: 0.637 of the peak', '0.637 × 20 = 12.7 A, the same area'],
       o: {
@@ -239,13 +255,15 @@
         tbr(0, 0.5, -3, 'half a cycle', 1);
         if (s.pk) pickLine(0, 0.5, s.pv, s.pt, s.pa, { x: X(0.5) + 6, y: Y(s.pv) + (s.pv > 0 ? 5 : -6), anchor: 'start' });
       } },
-    { show: true, kind: 'ramp', name: 'Square, mean, root', who: 'A ramp, `i = 3t`, and its square', g1: G4a, g2: G4b, dur: 4.8, rows: 5, text: TXT.ramp },
+    { show: true, kind: 'heat', name: 'What RMS means', who: 'A sine-wave current, peak 10 A, and its square', g1: G6a, g2: G6b, dur: 4.0, rows: 3, text: TXT.heat },
+    { show: true, kind: 'ramp', name: 'Square, mean, root', who: 'A ramp, `i = 3t`, and its square', g1: G4a, g2: G4b, dur: 4.5, rows: 6, text: TXT.ramp },
     { name: 'A steeper ramp', who: 'A ramp, `i = 6t`, and its square', g1: G5a, g2: G5b, opts: ['right', 'mean', 'noroot'],
       task: 'A ramp current, `i = 6t` amps, rises from 0 to 12 A in 2 s, an example, then drops back. Its square, `36t²`, adds up to 12 × 2³ = 96 over the 2 s. What is its RMS value?',
-      why: 'The mean of the square is 96 ÷ 2 = 48 A², so the RMS value is √48 = 6.93 A, the same as the peak ÷ √3, 12 ÷ 1.732. 6 A is the plain mean, with no squaring. 48 is the mean square, in A², still waiting for its square root.',
-      hint: 'Not quite. Find the mean of the square, then its square root.',
+      why: 'First, square it: `i² = 36t²`. Next, add it up: the reverse rule turns `36t²` into `12t³`, so 12 × 2³ = 96. Then find the mean: 96 ÷ 2 = 48 A². Last, take the root: √48 = 6.93 A. The ramp rule agrees: 12 ÷ 1.732 = 6.93 A. 6 A is the plain mean, with no squaring. 48 is the mean square, still in A² and waiting for its root.',
+      hint: 'Not quite. Read RMS backwards: square, mean, root. The square adds up to 96, so find its mean first.',
       hints: { mean: 'Not quite. That is the plain mean. Square first, then mean, then root.', noroot: 'Not quite. 48 is in A². Take its square root.' },
-      pre: ['Square `36t²` adds up to 96 over 2 s', 'RMS = ?'], right: ['Mean square: 96 ÷ 2 = 48 A²', 'RMS: √48 = 6.93 A'],
+      pre: ['1  Square: `i² = 36t²`', '2  Add up: `12t³` gives 12 × 2³ = 96', 'RMS = ?'],
+      right: ['1  Square: `i² = 36t²`', '2  Add up: `12t³` gives 12 × 2³ = 96', '3  Mean: 96 ÷ 2 = 48 A²', '4  Root: √48 = 6.93 A'],
       o: {
         right: { t: '6.93 A', v: Math.sqrt(48) },
         mean: { t: '6 A', v: RAMP6(2) / 2, rows: ['6 A is the plain mean, 12 ÷ 2', 'Square, mean, then root'] },
@@ -269,8 +287,8 @@
       ftour: { v0: 0, legs: [{ to: 1, t: 0.6, len: 3.0 }] }, text: TXT.fold },
     { name: 'A sine voltage', who: 'A sine-wave voltage, peak 100 V', g: ONE(CYC, [-100, 100, 50], VOLT), opts: ['mean', 'half', 'right'],
       task: 'A sine-wave voltage peaks at 100 V, an example. What is its RMS value?',
-      why: 'For a sine wave the RMS value is the peak ÷ √2, 0.707 of the peak: 100 × 0.707 = 70.7 V. 63.7 V is its mean over half a cycle, 0.637 × 100, not the RMS. 50 V divides the peak by 2 instead of by √2.',
-      hint: 'Not quite. Take 0.707 of the peak.',
+      why: 'First, spot the shape: it is a sine wave, so RMS = 0.707 × peak. Next, put in the peak: 100 × 0.707. Last, multiply: 100 × 0.707 = 70.7 V. 63.7 V is the half-cycle mean, 0.637 × 100, not the RMS. 50 V divides the peak by 2 instead of by √2.',
+      hint: 'Not quite. For a sine wave, RMS = 0.707 × peak.',
       hints: { mean: 'Not quite. That is the half-cycle mean. The RMS is 0.707 of the peak.', half: 'Not quite. Divide the peak by √2, not by 2.' },
       pre: ['Peak 100 V', 'RMS = ?'], right: ['RMS: 0.707 of the peak', '100 × 0.707 = 70.7 V'],
       o: {
@@ -287,29 +305,30 @@
       } },
     { show: true, kind: 'form', name: 'Form factor', who: 'Three waves: mean, RMS and form factor', dur: 4.2, vh: 344, rows: 0, text: TXT.form },
     { name: 'Its form factor', who: 'The ramp `i = 6t`: its mean and RMS', g: ONE(SEC(2, 0.5), [0, 12, 4], AMP), opts: ['flip', 'right', 'peak'],
-      task: 'The ramp `i = 6t`, rising to 12 A in 2 s, has a mean of 6 A and an RMS value of 6.93 A. What is its form factor?',
-      why: 'The form factor is the RMS value ÷ the mean value: 6.93 ÷ 6 = 1.15, the same as the 6 A ramp’s. 0.87 is 6 ÷ 6.93, the division upside down. 0.58 is 6.93 ÷ 12, the RMS value ÷ the peak.',
-      hint: 'Not quite. Divide the RMS value by the mean value.',
+      task: 'The ramp `i = 6t`, rising to 12 A in 2 s, has a mean of 6 A and an RMS value of √48 = ' + R48 + ' A. What is its form factor?',
+      why: 'First, write the rule: form factor = RMS ÷ mean. Next, put in the numbers: ' + R48 + ' ÷ 6. Last, divide: ' + R48 + ' ÷ 6 = ' + FF12 + ', the same as the 6 A ramp’s. ' + FF12F + ' is 6 ÷ ' + R48 + ', the division upside down. ' + FF12P + ' is ' + R48 + ' ÷ 12, the RMS ÷ the peak.',
+      hint: 'Not quite. Form factor = RMS ÷ mean.',
       hints: { flip: 'Not quite. Turn it round: RMS ÷ mean.', peak: 'Not quite. 12 A is the peak. Divide by the mean, 6 A.' },
-      pre: ['Mean 6 A, RMS 6.93 A', 'Form factor = ?'], right: ['Form factor: RMS ÷ mean', '6.93 ÷ 6 = 1.15'],
+      pre: ['Mean 6 A, RMS ' + R48 + ' A', 'Form factor = ?'], right: ['Form factor: RMS ÷ mean', R48 + ' ÷ 6 = ' + FF12],
       o: {
-        flip: { t: '0.87', v: 6 / Math.sqrt(48), rows: ['6 ÷ 6.93 = 0.87 is mean ÷ RMS', 'Turn it round: RMS ÷ mean'] },
+        flip: { t: '0.87', v: 6 / Math.sqrt(48), rows: ['6 ÷ ' + R48 + ' = ' + FF12F + ' is mean ÷ RMS', 'Turn it round: RMS ÷ mean'] },
         right: { t: '1.15', v: Math.sqrt(48) / 6 },
-        peak: { t: '0.58', v: Math.sqrt(48) / 12, rows: ['6.93 ÷ 12 = 0.58 uses the peak', 'Divide by the mean, 6 A'] },
+        peak: { t: '0.58', v: Math.sqrt(48) / 12, rows: [R48 + ' ÷ 12 = ' + FF12P + ' uses the peak', 'Divide by the mean, 6 A'] },
       },
       scene: (s) => {
         const rms = Math.sqrt(48);
         meanRect(0, 2, 6, 1, { x: X(0.05), y: Y(6) + 17, text: 'mean 6 A', anchor: 'start' });
         curve(RAMP6, 0, 2, '', 1); drop(2, 12, 1);
-        rmsLine(0, 2, rms, 1, { x: X(0.05), y: Y(rms) - 7, text: 'RMS 6.93 A', anchor: 'start' });
-        if (s.k === 'right') queue(s.a, [{ x: X(0.05), y: Y(10.6), text: 'RMS ÷ mean = 1.15', anchor: 'start' }]);
+        rmsLine(0, 2, rms, 1, { x: X(0.05), y: Y(rms) - 7, text: 'RMS ' + R48 + ' A', anchor: 'start' });
+        if (s.k === 'right') queue(s.a, [{ x: X(0.05), y: Y(10.6), text: 'RMS ÷ mean = ' + FF12, anchor: 'start' }]);
         if (s.k === 'flip') queue(s.a, [{ x: X(0.05), y: Y(10.6), text: 'mean ÷ RMS: upside down', anchor: 'start', cls: 'bad' }]);
         if (s.k === 'peak') { vbr(2, 0, 12, '', true, s.a, 'left'); queue(s.a, [{ x: X(2), y: g.top - 8, text: '÷ 12 A, the peak', anchor: 'end', cls: 'bad' }]); }
       } },
+    { show: true, kind: 'peak', name: 'Back to the peak', who: 'The 10 A sine wave: from its RMS to its peak', dur: 3.8, vh: 392, rows: 0, text: TXT.peak },
     { name: 'From RMS to peak', who: 'A sine-wave current with an RMS of 5 A', g: ONE(CYC, [-10, 10, 5], AMP), opts: ['right', 'div', 'dbl'],
       task: 'A sine-wave current has an RMS value of 5 A, an example. What is its peak?',
-      why: 'A sine wave’s peak is 1.414 × its RMS value: 5 × 1.414 = 7.07 A. 3.54 A is 5 ÷ 1.414, which goes from a peak to an RMS value, the wrong way. 10 A doubles it, and a 10 A peak has an RMS value of 7.07 A, not 5 A.',
-      hint: 'Not quite. Multiply the RMS value by 1.414.',
+      why: 'First, cover peak in the triangle: peak = √2 × RMS. Next, √2 is 1.414, so peak = 1.414 × 5. Last, multiply: 5 × 1.414 = 7.07 A. 3.54 A is 5 ÷ 1.414, which goes from a peak to an RMS, the wrong way. 10 A doubles it, and a 10 A peak has an RMS of 7.07 A, not 5 A.',
+      hint: 'Not quite. Cover peak in the triangle: peak = 1.414 × RMS.',
       hints: { div: 'Not quite. The peak is bigger than the RMS. Multiply by 1.414.', dbl: 'Not quite. Multiply by 1.414, not by 2.' },
       pre: ['RMS 5 A', 'Peak = ?'], right: ['Peak: 1.414 × the RMS value', '5 × 1.414 = 7.07 A'],
       o: {
@@ -332,8 +351,8 @@
     { name: 'A sawtooth', who: 'A sawtooth voltage, 0 V to 30 V', g: ONE({ x: [0, 1, 0.5], xf: (v) => (v === 0 ? '0' : v === 0.5 ? '½`T`' : '`T`'), xn: '`t`, time' }, [0, 30, 10], VOLT),
       opts: ['sine', 'mean', 'right'],
       task: 'A sawtooth voltage rises steadily from 0 V to 30 V in a time `T`, drops back at once and repeats, an example. What is its RMS value?',
-      why: 'Each tooth is a ramp from 0 to its peak, so its RMS value is the peak ÷ √3: 30 ÷ 1.732 = 17.3 V. 21.2 V is 30 ÷ 1.414, the sine wave’s rule, used on a wave that is not a sine wave. 15 V is the plain mean, 30 ÷ 2, with no squaring.',
-      hint: 'Not quite. A ramp’s RMS value is its peak ÷ √3.',
+      why: 'First, spot the shape: each tooth is a ramp from 0 to its peak. Next, use the ramp rule: RMS = peak ÷ √3. Last, divide: 30 ÷ 1.732 = 17.3 V. 21.2 V is 30 ÷ 1.414, the sine wave’s rule on a wave that is not a sine wave. 15 V is the plain mean, 30 ÷ 2, with no squaring.',
+      hint: 'Not quite. Each tooth is a ramp, so use peak ÷ √3.',
       hints: { sine: 'Not quite. ÷ √2 is for sine waves. A ramp’s is its peak ÷ √3.', mean: 'Not quite. That is the plain mean. Square, mean, then root.' },
       pre: ['One tooth: 0 V to 30 V in a time `T`', 'RMS = ?'], right: ['A ramp: RMS = peak ÷ √3', '30 ÷ 1.732 = 17.3 V'],
       o: {
@@ -349,7 +368,7 @@
         if (s.pk) pickLine(0, 1, s.pv, s.pt, s.pa, { x: X(0.02), y: Y(s.pv) - 7, anchor: 'start' });
       } },
   ];
-  STEPS.forEach((d) => { if (!d.show) d.rows = Math.max(d.pre.length, d.right.length, 1 + Math.max.apply(null, d.opts.filter((k) => k !== 'right').map((k) => d.o[k].rows.length))); });
+  STEPS.forEach((d) => { if (!d.show) d.rows = Math.max(d.pre.length, d.right.length, d.pre.length - 1 + Math.max.apply(null, d.opts.filter((k) => k !== 'right').map((k) => d.o[k].rows.length))); });
   const FINISH = 'The mean value is the area under a graph ÷ its length; the RMS value is the square root of the mean of the squared graph, which for a sine wave is its peak ÷ √2.';
   // The lesson's sources the checks restate.
   const SRC = {
@@ -504,7 +523,9 @@
       ts.forEach((t, j) => {
         const raw = String(q.items[j].text);
         if (raw.indexOf('`') >= 0) { t.textContent = ''; raw.split('`').forEach((seg, k) => { if (!seg) return; if (k % 2) italics(t, seg, true); else t.appendChild(document.createTextNode(seg)); }); }
-        REC.labs.push(t.textContent); if (/\bbad\b/.test(t.getAttribute('class') || '')) REC.bad++; });
+        REC.labs.push(t.textContent); if (/\bbad\b/.test(t.getAttribute('class') || '')) REC.bad++;
+        // A label that sits on hatching gets a light card behind it, so it reads cleanly.
+        if (q.items[j].back) { try { const b = t.getBBox(); t.parentNode.insertBefore(K.svg('rect', { class: 'labbg', x: r3(b.x - 4), y: r3(b.y - 1), width: r3(b.width + 8), height: r3(b.height + 2), rx: 4 }), t); } catch (e) { /* drawn again next paint */ } } });
     }));
   }
 
@@ -668,13 +689,38 @@
     });
   }
 
+  // ---------- a formula triangle (Dan, 7 Dec) ----------
+  // One value in each corner: top, bottom left, bottom right. The one you want is covered;
+  // side by side means multiply, one over the other means divide.
+  function triangle(cx, top, w, h, labs, cover, big) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.56, bot = top + h, hw = w / 2 * 0.56, f = 'trl' + (big ? ' big' : '');
+    AV.push(path('tri', 'M' + r3(cx) + ' ' + r3(top) + ' L' + r3(Rt) + ' ' + r3(bot) + ' L' + r3(L) + ' ' + r3(bot) + ' Z'));
+    AV.push(line('tri', cx - hw, mid, cx + hw, mid), line('tri', cx, mid, cx, bot));
+    const spot = { top: [cx, mid - h * 0.1], l: [cx - w * 0.2, bot - h * 0.14], r: [cx + w * 0.2, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const p = spot[k], bh = big ? 22 : 18, bw = Math.max(20, labs[k].length * (big ? 10 : 8) + 8);
+      if (k === cover) rect('cover', p[0] - bw / 2, p[1] - bh + 4, bw, bh).setAttribute('rx', 4);
+      else text(p[0], p[1], labs[k], f);
+    });
+  }
+
   // ---------- the SHOW screens ----------
+  // i = 3t²: the area under it grows behind the dot; that area is the charge.
+  function drawMeanQ(d, st, RW) {
+    const tt = 2 * sweep(0.4, 1.6);
+    if (tt > 1e-9) areaOf(R3, 0, tt, '', 1);
+    curve(R3, 0, 2, '', 1);
+    dotAt(tt, R3(tt), 1);
+    queue(arr(2.0), [{ x: X(1.62), y: Y(1.6) + 5, text: 'area = charge' }]);
+    RW.push({ s: 'Mean = area under the graph ÷ its length', big: true, t: 0.4 }, { s: '`i = 3t²`: 3 times the time squared', t: 1.2 },
+      { s: 'Area under a current graph = the charge', t: 2.0 });
+  }
   // i = 3t²: the area grows behind the dot, then a rectangle with the same area rises to 4 A.
   function drawMean(d, st, RW) {
     const tt = 2 * sweep(0.2, 1.6);
     if (tt > 1e-9) areaOf(R3, 0, tt, '', 1);
-    meanRect(0, 2, 4 * sweep(2.1, 1.0), 1, null);
-    const la = arr(3.1), ea = arr(3.6);
+    meanRect(0, 2, 4 * sweep(2.1, 0.9), 1, null);
+    const la = arr(3.0), ea = arr(3.6);
     // The gap under the mean line and the extra above it, outlined alike: the one fills the other.
     const tc = 2 / Math.sqrt(3), run = (a, b) => K.linspace(a, b, 41).map((v) => ' L' + r3(X(v)) + ' ' + r3(Y(R3(v)))).join('');
     part(la, 0, () => {
@@ -687,8 +733,22 @@
     queue(la, [{ x: X(0.05), y: Y(4) - 7, text: 'mean 4 A', anchor: 'start' }, { x: X(1.85), y: Y(6.5), text: 'extra' }, { x: X(0.55), y: Y(2.4), text: 'gap' }]);
     hline('lvl', 0, 2, 6, ea, { x: X(0.05), y: Y(6) - 7, text: 'ends’ average', anchor: 'start', cls: 'soft' });
     REC.avg = ea > 0 ? (0 + R3(2)) / 2 : null;
-    RW.push({ s: 'Area under the curve: 2³ = 8 C', soft: true, a: 1 }, { s: 'Mean: 8 C ÷ 2 s = 4 A, the same area', big: true, a: Math.max(0.3, arr(3.0)) },
-      { s: 'Not (0 + 12) ÷ 2 = 6 A, the ends’ average', soft: true, a: Math.max(0.3, arr(3.6)) });
+    // The Q = It triangle with I covered, beside the working.
+    part(arr(2.3), 0, () => triangle(282, rowTop(d) - 16, 84, 62, { top: 'Q', l: 'I', r: 't' }, 'l', false));
+    RW.push({ s: '1  Area: 2³ = 8 C', t: 1.9 }, { s: '2  Cover I: I = Q ÷ `t`', t: 2.3 },
+      { s: '3  Mean: 8 C ÷ 2 s = 4 A', big: true, t: 3.0 }, { s: 'Not (0 + 12) ÷ 2 = 6 A, the ends’ average', soft: true, t: 3.6 });
+  }
+  // A whole cycle: the forward half's area, then the backward half's, hatched; the two cancel.
+  function drawWhole(d, st, RW) {
+    const fa = sweep(0.4, 1.0), ba = sweep(1.5, 1.0), za = arr(2.7);
+    if (fa > 1e-9) areaOf(SIN10, 0, 0.5 * fa, '', 1);
+    if (ba > 1e-9) areaOf(SIN10, 0.5, 0.5 + 0.5 * ba, 'neg', 1);
+    curve(SIN10, 0, 1, '', 1);
+    part(arr(1.6), 0, () => drawKey({ x: X(0.56), y: Y(8.4), items: [{ sw: 'hatch', text: 'counts as minus' }] }));
+    hline('meanedge', 0, 1, 0, za, { x: X(1) - 4, y: Y(0) - 8, text: 'mean 0 A', anchor: 'end' });
+    REC.whole = za > 0 ? tidy(areaBy(SIN10, 0, 1)) : null;
+    RW.push({ s: '1  Forward half: area above the axis', t: 1.4 }, { s: '2  Backward half: the same area, as minus', t: 2.3 },
+      { s: '3  Whole cycle: they cancel, mean 0 A', big: true, t: 2.8 });
   }
   // A sine wave: bars across the whole cycle arrive in time order (the backward half hatched),
   // then the half-cycle mean rises, then the bars thin from 4 to 8 to 100 for each half.
@@ -696,36 +756,52 @@
     const own = st.c != null, s = own ? { x: st.c, rx: st.c, la: 1 } : tourAt(d.ctour), N = Math.round(s.x), rn = Math.round(s.rx);
     REC.n = N;
     const half = barsOf(SIN10, 0, 0.5, N), all = half.concat(barsOf(SIN10, 0.5, 1, N));
-    all.forEach((q, k) => drawBar(q, '', own ? 1 : arr(tAt((k + 0.5) / all.length, 0.2, 1.6), 0.35)));
+    all.forEach((q, k) => drawBar(q, '', own ? 1 : arr(tAt((k + 0.5) / all.length, 0.4, 1.3), 0.35)));
     curve(SIN10, 0, 1, '', 1);
     drawKey({ x: X(0.56), y: Y(8.4), items: [{ sw: 'hatch', text: 'counts as minus' }] });
-    const ma = own ? 1 : arr(2.2), la = own ? 1 : Math.min(s.la, ma), m = meanH(barsOf(SIN10, 0, 0.5, rn));
+    const ma = own ? 1 : arr(2.0), la = own ? 1 : Math.min(s.la, ma), m = meanH(barsOf(SIN10, 0, 0.5, rn));
     meanRect(0, 0.5, meanH(half), ma, null);
     queue(la, [{ x: X(0.5) + 6, y: Y(m) + 5, text: 'mean ' + fix(m, 2) + ' A', anchor: 'start' }]);
     REC.whole = tidy(all.reduce((t, q) => t + q.h, 0));
-    RW.push({ s: 'Whole cycle: mean 0 A, the minus half cancels', soft: true, a: own ? 1 : arr(2.0) });
+    RW.push({ s: 'Whole cycle: mean 0 A, the minus half cancels', soft: true, a: own ? 1 : arr(1.8) });
     d.rowsAt(rn).forEach((r) => RW.push({ s: r.s, big: r.big, soft: r.soft, a: la }));
   }
-  // A ramp and its square: both areas grow behind their dots; the mean and the mean square rise
-  // as flat rectangles; the RMS level, the root of the mean square, arrives on the current's graph.
+  // The current and its square: the backward half, hatched below the axis, squares to a hump above it.
+  function drawHeat(d, st, RW) {
+    const ca = arr(0.4), sq = sweep(1.0, 1.4), hi = SIN10(0.25), lo = SIN10(0.75), a1 = arr(tAt(0.25, 1.0, 1.4)), a2 = arr(tAt(0.75, 1.0, 1.4));
+    use(d.g1); frame();
+    areaOf(SIN10, 0, 0.5, '', ca); areaOf(SIN10, 0.5, 1, 'neg', ca);
+    curve(SIN10, 0, 1, '', 1);
+    dotAt(0.25, hi, ca); dotAt(0.75, lo, ca);
+    queue(ca, [{ x: X(0.25) + 10, y: Y(hi) + 16, text: fmtN(hi) + ' A', anchor: 'start' }, { x: X(0.75), y: Y(lo) - 12, text: fmtN(lo) + ' A', back: true }]);
+    use(d.g2); frame();
+    if (sq > 1e-9) { areaOf(SQ10, 0, sq, '', 1); curve(SQ10, 0, sq, '', 1); }
+    dotAt(0.25, SQ10(0.25), a1); dotAt(0.75, SQ10(0.75), a2);
+    queue(a1, [{ x: X(0.25) + 10, y: Y(SQ10(0.25)) + 16, text: fmtN(SQ10(0.25)) + ' A²', anchor: 'start' }]);
+    queue(a2, [{ x: X(0.75) + 10, y: Y(SQ10(0.75)) + 16, text: fmtN(SQ10(0.75)) + ' A²', anchor: 'start' }]);
+    RW.push({ s: '1  Square: ' + fmtN(lo) + ' and ' + fmtN(hi) + ' both give ' + fmtN(SQ10(0.75)) + ' A²', t: 2.5 },
+      { s: '2  Mean: the mean of the squared wave, in A²', t: 2.9 }, { s: '3  Root: its square root, back in A', big: true, t: 3.3 });
+  }
+  // A ramp and its square: both areas grow behind their dots; then square, mean, root in order:
+  // the mean square rises as a flat band, its root arrives on the current's graph, then the plain mean.
   function drawRamp(d, st, RW) {
     const tt = 2 * sweep(0.2, 1.6), rms = Math.sqrt(12), f2 = SQR(RAMP3);
     use(d.g1); frame();
     if (tt > 1e-9) areaOf(RAMP3, 0, tt, '', 1);
-    meanRect(0, 2, 3 * sweep(2.0, 0.8), 1, null);
+    meanRect(0, 2, 3 * sweep(3.3, 0.5), 1, null);
     curve(RAMP3, 0, 2, '', 1); drop(2, 6, 1);
     dotAt(tt, RAMP3(tt), 1);
-    queue(arr(2.8), [{ x: X(0.05), y: Y(3) + 17, text: 'mean 3 A', anchor: 'start' }]);
-    rmsLine(0, 2, rms, arr(3.6), { x: X(0.05), y: Y(rms) - 7, text: 'RMS 3.46 A', anchor: 'start' });
+    queue(arr(3.6), [{ x: X(0.05), y: Y(3) + 17, text: 'mean 3 A', anchor: 'start' }]);
+    rmsLine(0, 2, rms, arr(2.9), { x: X(0.05), y: Y(rms) - 7, text: 'RMS 3.46 A', anchor: 'start' });
     use(d.g2); frame();
     if (tt > 1e-9) areaOf(f2, 0, tt, '', 1);
-    meanRect(0, 2, 12 * sweep(2.6, 0.8), 1, null, true);
+    meanRect(0, 2, 12 * sweep(2.0, 0.7), 1, null, true);
     curve(f2, 0, 2, '', 1); drop(2, 36, 1);
     dotAt(tt, f2(tt), 1);
-    queue(arr(3.3), [{ x: X(0.05), y: Y(12) - 7, text: 'mean 12 A²', anchor: 'start' }]);
-    RW.push({ s: 'Mean: ½ × 2 × 6 = 6 C, ÷ 2 s = 3 A', soft: true, t: 2.8 }, { s: 'Square `9t²` adds up to 3 × 2³ = 24', soft: true, t: 3.0 },
-      { s: 'Mean square: 24 ÷ 2 = 12 A²', soft: true, t: 3.4 }, { s: 'RMS: √12 = 3.46 A, or 6 ÷ 1.732', big: true, t: 3.7 },
-      { s: 'Any ramp `i = A × t ÷ T`: mean square A² ÷ 3', soft: true, t: 4.0 });
+    queue(arr(2.5), [{ x: X(0.05), y: Y(12) - 7, text: 'mean 12 A²', anchor: 'start' }]);
+    RW.push({ s: '1  Square: `i² = 9t²`', t: 0.6 }, { s: '2  Add up: `3t³` gives 3 × 2³ = 24', t: 1.9 }, { s: '3  Mean: 24 ÷ 2 = 12 A²', t: 2.5 },
+      { s: '4  Root: √12 = 3.46 A', big: true, t: 3.0 }, { s: 'Plain mean: half the peak, 6 ÷ 2 = 3 A', soft: true, t: 3.5 },
+      { s: 'Ramp rule: peak ÷ √3 = 6 ÷ 1.732 = 3.46 A', soft: true, t: 3.8 });
   }
   // The sine wave and its square; the square's humps fold into its dips, leaving a band at 50 A².
   function drawFold(d, st, RW) {
@@ -748,9 +824,9 @@
     queue(1, [{ x: X(0.5), y: Y(50) - 8, text: '50 A²' }]);
     drawKey({ x: 186, y: g.top - 22, items: [{ sw: 'hump', text: 'humps above 50 A²' }] });
     if (u >= 1 - 1e-9) REC.band = 50;
-    RW.push({ s: 'Square now + square a quarter cycle on = 100', soft: true, a: 1 },
-      { s: 'Folded: a flat band at 50 A², the mean', soft: true, a: ca },
-      { s: 'RMS: √50 = 7.07 A, the peak ÷ √2', big: true, a: ca },
+    RW.push({ s: '1  Square: from 0 up to 100 A²', a: own ? 1 : arr(0.4) },
+      { s: '2  Mean: the humps fill the dips, 50 A²', a: own ? 1 : arr(3.6) },
+      { s: '3  Root: √50 = 7.07 A, the peak ÷ √2', big: true, a: ca },
       { s: '10 ÷ 1.414 = 7.07 A: 0.707 of the peak', soft: true, a: ca });
   }
   // Three waves on one current scale, each with its mean and RMS level, then a table of the two and their ratio.
@@ -782,15 +858,34 @@
       if (r.a >= 0.5) REC.rows.push(r.name + ': ' + REC.form.map((f) => f[n]).join(', '));
     });
   }
-  const DRAW = { mean: drawMean, ac: drawAC, ramp: drawRamp, fold: drawFold, form: drawForm };
+  // The peak and RMS triangle: peak on top, √2 and RMS side by side; then the 10 A wave worked back to its peak.
+  function drawPeak(d, st, RW) {
+    const TL = { top: 'peak', l: '√2', r: 'RMS' };
+    part(arr(0.4), 0, () => {
+      triangle(96, 34, 160, 112, TL, null, true);
+      text(190, 72, 'one over the other:', 'lab soft', 'start'); text(190, 90, 'divide', 'lab', 'start');
+      text(190, 114, 'side by side:', 'lab soft', 'start'); text(190, 132, 'multiply', 'lab', 'start');
+    });
+    [['r', 'cover RMS', 'RMS = peak ÷ √2', 1.2], ['top', 'cover peak', 'peak = √2 × RMS', 1.8]].forEach((c, k) => part(arr(c[3]), 0, () => {
+      const cx = 86 + k * 168;
+      triangle(cx, 164, 124, 84, TL, c[0], false);
+      text(cx, 268, c[1], 'lab soft');
+      text(cx, 290, c[2], 'lab');
+    }));
+    REC.peak = +PK_PEAK;
+    RW.push({ s: '1  Cover peak: peak = 1.414 × RMS', t: 2.4 }, { s: '2  Put in its RMS: 1.414 × ' + PK_RMS + ' A', t: 2.7 },
+      { s: '3  Multiply: 1.414 × ' + PK_RMS + ' = ' + PK_PEAK + ' A, the peak', big: true, t: 3.0 });
+    drawRows(RW, 326);
+  }
+  const DRAW = { meanq: drawMeanQ, mean: drawMean, whole: drawWhole, ac: drawAC, heat: drawHeat, ramp: drawRamp, fold: drawFold, form: drawForm, peak: drawPeak };
 
   // ---------- the puzzles ----------
   // Before an answer is picked the working ends in a question mark; a pick marks its own value
   // on the graph; Check draws the answer that fits, or shows the slip in red on the graph.
   function puzzleRows(d, k, o, RW) {
     if (!k) d.pre.forEach((s, n) => RW.push({ s, soft: n < d.pre.length - 1 }));
-    else if (k === 'right') d.right.forEach((s, n) => RW.push(n === 0 ? { s, soft: true } : { s, big: n === d.right.length - 1, t: 0.2 + 0.2 * n }));
-    else { RW.push({ s: d.pre[0], soft: true }); o.rows.forEach((s, n) => RW.push({ s, bad: true, soft: n === 1, t: 0.2 + 0.2 * n })); }
+    else if (k === 'right') { let m = 0; d.right.forEach((s, n) => { if (n === 0 || d.pre.indexOf(s) >= 0) RW.push({ s, soft: true }); else { m++; RW.push({ s, big: n === d.right.length - 1, t: 0.2 + 0.2 * m }); } }); }
+    else { d.pre.slice(0, -1).forEach((s) => RW.push({ s, soft: true })); o.rows.forEach((s, n) => RW.push({ s, bad: true, soft: n === 1, t: 0.2 + 0.2 * n })); }
   }
   function drawPuzzle(d, st, RW) {
     const k = st.res === 'right' ? 'right' : st.res === 'wrong' ? st.pick : null, pk = k ? null : st.pick, a = arr(0.1), pa = pk ? arr(0.05) : 0;
@@ -948,7 +1043,7 @@
     const f = drawn(idx('The fold'), foldAt(1)), r = drawn(idx('Square, mean, root'), blank());
     return close(f.rms * f.rms, meanOf(SQ10, 0, 1), 1e-8) && close(f.rms * f.rms, f.band, 1e-8) && close(r.rms * r.rms, r.band, 1e-8) && close(r.band, meanOf(SQR(RAMP3), 0, 2), 1e-6);
   }, { source: SRC.wave });
-  K.check('Calculates the rms value, mean value and form factor of sinusoidal and non-sinusoidal wave forms: the three-wave screen shows the square wave 10 A, 10 A and 1, the sine wave 6.37 A, 7.07 A and 1.11, and the ramp 3 A, 3.46 A and 1.15, each worked out from its wave by 20,000 bars with the means over half a cycle for the two a.c. waves; the 12 A ramp’s form factor is 6.93 ÷ 6 = 1.15', () => {
+  K.check('Calculates the rms value, mean value and form factor of sinusoidal and non-sinusoidal wave forms: the three-wave screen shows the square wave 10 A, 10 A and 1, the sine wave 6.37 A, 7.07 A and 1.11, and the ramp 3 A, 3.46 A and 1.15, each worked out from its wave by 20,000 bars with the means over half a cycle for the two a.c. waves; the 12 A ramp’s form factor is √48 ÷ 6 = 6.928 ÷ 6 = 1.15', () => {
     const h = drawn(idx('Form factor'), blank()), want = [['10 A', '10 A', '1'], ['6.37 A', '7.07 A', '1.11'], ['3 A', '3.46 A', '1.15']];
     const shown = h.form && want.every((w, j) => h.form[j].join('|') === w.join('|'));
     const vals = close(FORM[0].ff, 1, 1e-9) && close(FORM[1].mean, 20 / Math.PI, 1e-6) && close(FORM[1].rms, Math.sqrt(50), 1e-9) && close(FORM[2].mean, 3, 1e-9) && close(FORM[2].rms, Math.sqrt(12), 1e-6);
@@ -965,24 +1060,31 @@
     const keep = close(ar(h.pieces), 2 * 100 / (4 * Math.PI), 1e-3) && close(ar(z.pieces), 2 * 100 / (4 * Math.PI), 1e-3);
     return fits && sits && cover && keep && h.fold === 1 && z.fold === 0 && h.band === 50 && z.band === null;
   });
-  K.check('From the rules, by hand: 2³ = 8 C, 8 ÷ 2 = 4 A, (0 + 12) ÷ 2 = 6 A; 3³ ÷ 3 = 9 C, 9 ÷ 3 = 3 A, (0 + 9) ÷ 2 = 4.5 A; 0.637 × 20 = 12.7 A; ½ × 2 × 6 = 6 C, 6 ÷ 2 = 3 A, 3 × 2³ = 24, 24 ÷ 2 = 12 A², √12 = 3.46 A = 6 ÷ 1.732; 12 × 2³ = 96, 96 ÷ 2 = 48 A², √48 = 6.93 A; √50 = 7.07 A = 10 ÷ 1.414; 100 × 0.707 = 70.7 V, 0.637 × 100 = 63.7 V; 7.07 ÷ 6.37 = 1.11, 3.46 ÷ 3 = 1.15, 6.93 ÷ 6 = 1.15, 6 ÷ 6.93 = 0.87, 6.93 ÷ 12 = 0.58; 5 × 1.414 = 7.07 A, 5 ÷ 1.414 = 3.54 A; 30 ÷ 1.732 = 17.3 V, 30 ÷ 1.414 = 21.2 V; and the screens’ words quote these values', () => {
+  K.check('From the rules, by hand: 2³ = 8 C, 8 ÷ 2 = 4 A, (0 + 12) ÷ 2 = 6 A; 3³ ÷ 3 = 9 C, 9 ÷ 3 = 3 A, (0 + 9) ÷ 2 = 4.5 A; 0.637 × 20 = 12.7 A; ½ × 2 × 6 = 6 C, 6 ÷ 2 = 3 A, 3 × 2³ = 24, 24 ÷ 2 = 12 A², √12 = 3.46 A = 6 ÷ 1.732; 12 × 2³ = 96, 96 ÷ 2 = 48 A², √48 = 6.93 A; √50 = 7.07 A = 10 ÷ 1.414; 100 × 0.707 = 70.7 V, 0.637 × 100 = 63.7 V; 7.07 ÷ 6.37 = 1.11, 3.46 ÷ 3 = 1.15, √48 = 6.928, 6.928 ÷ 6 = 1.15, 6 ÷ 6.928 = 0.87, 6.928 ÷ 12 = 0.58; 6 ÷ 2 = 3 A; 5 × 1.414 = 7.07 A, 5 ÷ 1.414 = 3.54 A; 30 ÷ 1.732 = 17.3 V, 30 ÷ 1.414 = 21.2 V; and the screens’ words quote these values', () => {
     const sums = [[Math.pow(2, 3), 0, '8'], [8 / 2, 0, '4'], [(0 + R3(2)) / 2, 0, '6'], [Math.pow(3, 3) / 3, 0, '9'], [9 / 3, 0, '3'], [(0 + T2(3)) / 2, 1, '4.5'],
       [0.637 * 20, 1, '12.7'], [0.5 * 2 * RAMP3(2), 0, '6'], [6 / 2, 0, '3'], [3 * 8, 0, '24'], [24 / 2, 0, '12'], [Math.sqrt(12), 2, '3.46'], [6 / 1.732, 2, '3.46'],
       [12 * 8, 0, '96'], [96 / 2, 0, '48'], [Math.sqrt(48), 2, '6.93'], [12 / 1.732, 2, '6.93'], [Math.sqrt(50), 2, '7.07'], [10 / 1.414, 2, '7.07'], [100 * 0.707, 1, '70.7'], [0.637 * 100, 1, '63.7'],
-      [7.07 / 6.37, 2, '1.11'], [3.46 / 3, 2, '1.15'], [Math.sqrt(48) / 6, 2, '1.15'], [6 / 6.93, 2, '0.87'], [6.93 / 12, 2, '0.58'], [5 * 1.414, 2, '7.07'], [5 / 1.414, 2, '3.54'],
+      [7.07 / 6.37, 2, '1.11'], [3.46 / 3, 2, '1.15'], [Math.sqrt(48) / 6, 2, '1.15'], [6 / 6.93, 2, '0.87'], [6.93 / 12, 2, '0.58'], [Math.sqrt(48), 3, '6.928'], [6.928 / 6, 2, '1.15'], [6 / 6.928, 2, '0.87'], [6.928 / 12, 2, '0.58'], [RAMP3(2) / 2, 0, '3'], [5 * 1.414, 2, '7.07'], [5 / 1.414, 2, '3.54'],
       [30 / 1.732, 1, '17.3'], [30 / 1.414, 1, '21.2'], [Math.sqrt(3), 3, '1.732'], [Math.SQRT2, 3, '1.414'], [RAMP3(2) * RAMP3(2), 0, '36'], [SQ10(0.25), 0, '100']];
     const nums = sums.every((q) => fix(q[0], q[1]) === q[2]) && areaBy(R3, 0, 2) > 7.999999 && R3(2) === 12 && RAMP6(2) === 12;
     const has = (name, key, bits) => { const v = STEPS[idx(name)][key]; return bits.every((b) => v.indexOf(b) >= 0); };
     const words = has('The mean value', 'text', ['2³ = 8 C', '8 ÷ 2 = 4 A', '(0 + 12) ÷ 2 = 6 A']) && has('Mean of a sine wave', 'text', ['6.53 A', '6.41 A', '6.37 A', '0.637 of the peak']) &&
       has('Square, mean, root', 'text', ['12 A²', '√12 = 3.46 A', '3 A mean', 'peak ÷ √3']) && has('The fold', 'text', ['√50 = 7.07 A', '100 A²', '50 A²']) &&
-      has('Form factor', 'text', ['10 ÷ 10 = 1', '7.07 ÷ 6.37 = 1.11', '3.46 ÷ 3 = 1.15', '1.414 ×']) && has('A mean current', 'task', ['3³ ÷ 3 = 9 C']) &&
+      has('Form factor', 'text', ['10 ÷ 10 = 1', '7.07 ÷ 6.37 = 1.11', '3.46 ÷ 3 = 1.15']) && has('Back to the peak', 'text', ['1.414 ×', '1.414 × 7.07 = 10 A']) && has('A mean current', 'task', ['3³ ÷ 3 = 9 C']) &&
       has('A mean current', 'why', ['9 ÷ 3 = 3 A', '(0 + 9) ÷ 2 = 4.5 A']) && has('Half a cycle', 'why', ['0.637 × 20 = 12.7 A']) && has('A steeper ramp', 'task', ['12 × 2³ = 96']) &&
       has('A steeper ramp', 'why', ['96 ÷ 2 = 48 A²', '√48 = 6.93 A', '12 ÷ 1.732']) && has('A sine voltage', 'why', ['100 × 0.707 = 70.7 V', '0.637 × 100']) &&
-      has('Its form factor', 'why', ['6.93 ÷ 6 = 1.15', '6 ÷ 6.93', '6.93 ÷ 12']) && has('From RMS to peak', 'why', ['5 × 1.414 = 7.07 A', '5 ÷ 1.414']) &&
+      has('Its form factor', 'why', ['6.928 ÷ 6 = 1.15', '6 ÷ 6.928', '6.928 ÷ 12']) && has('Its form factor', 'task', ['√48 = 6.928 A']) && has('From RMS to peak', 'why', ['5 × 1.414 = 7.07 A', '5 ÷ 1.414']) &&
       has('A sawtooth', 'why', ['30 ÷ 1.732 = 17.3 V', '30 ÷ 1.414', '30 ÷ 2']) &&
       STEPS[idx('Mean of a sine wave')].rowsAt(4)[0].s === '4 bars over half a cycle: mean 6.53 A' && STEPS[idx('Mean of a sine wave')].rowsAt(100)[0].s === '100 bars over half a cycle: mean 6.37 A';
     return nums && words;
   });
+  K.check('A whole cycle cancels, squaring turns minus into plus, and the triangle goes back to the peak: on the whole-cycle screen the hatched half has the same area as the forward half and the mean drawn is 0 A; on the heating screen −10 A and 10 A both square to 100 A²; on the triangle screen √2 × 7.07 A comes back to the 10 A peak', () => {
+    const w = drawn(idx('A whole cycle'), blank()), h = drawn(idx('What RMS means'), blank()), p = drawn(idx('Back to the peak'), blank());
+    return w.whole === 0 && w.hatched === 1 && close(areaBy(SIN10, 0, 0.5), -areaBy(SIN10, 0.5, 1), 1e-9) &&
+      close(SQ10(0.25), 100, 1e-12) && close(SQ10(0.75), 100, 1e-12) && h.rows.some((r) => r.indexOf('−10 and 10 both give 100 A²') >= 0) &&
+      p.peak === 10 && close(Math.SQRT2 * Math.sqrt(50), 10, 1e-12) && p.rows.some((r) => r.indexOf('1.414 × 7.07 A') >= 0) &&
+      STEPS[idx('What RMS means')].text.indexOf('−10 squared is 100, the same as 10 squared') >= 0;
+  }, { source: SRC.wave });
   K.check('Every puzzle offers three different answers and accepts only the right one; each answer’s number is the value its slip gives, rounded as shown', () => {
     const want = {
       'A mean current': ['4.5 A', '3 A', '9 A'], 'Half a cycle': ['10 A', '0 A', '12.7 A'], 'A steeper ramp': ['6.93 A', '6 A', '48 A'], 'A sine voltage': ['63.7 V', '50 V', '70.7 V'],

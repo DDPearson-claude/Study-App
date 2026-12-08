@@ -51,6 +51,13 @@
   .scene .row { font: 600 15px var(--k-font); fill: var(--k-ink); }
   .scene .row.big { font-weight: 700; fill: var(--k-accent2); }
   .scene .row.soft { font-weight: 400; }
+  /* Worked steps on the rule screens: a numbered label, then the whole expression written again. */
+  .scene .stp { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .ex { font: 400 15px var(--k-font); fill: var(--k-ink); }
+  .scene .ex.big { font: 700 18px var(--k-font); }
+  .scene .ex.nv { font-weight: 700; fill: var(--k-accent2); }
+  .scene .ex.bad { fill: var(--k-warn); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
   .scene .lab.bad, .scene .row.bad { fill: var(--k-warn); }
   .scene .v { font-style: italic; }
   .scene #art * { pointer-events: none; }
@@ -153,7 +160,7 @@
   // A sum written out, leaving out zeros after the first: 24 + 20 − 3.
   const sumStr = (vs) => vs.filter((v, k) => k === 0 || v !== 0).map((v, k) => (k === 0 ? fmtN(v) : (v < 0 ? '− ' + fmtN(-v) : '+ ' + fmtN(v)))).join(' ');
   const say = (s) => String(s == null ? '' : s).replace(/′/g, ' dash').replace(/÷/g, ' divided by ').replace(/×/g, ' times ').replace(/−/g, ' minus ')
-    .replace(/ⁿ⁻¹/g, ' to the n minus 1').replace(/ⁿ/g, ' to the n').replace(/²/g, ' squared').replace(/³/g, ' cubed').replace(/⁴/g, ' to the 4th')
+    .replace(/ⁿ⁻¹/g, ' to the n minus 1').replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹])⁻¹/g, (m, c) => ' to the ' + '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c) + ' minus 1').replace(/ⁿ/g, ' to the n').replace(/²/g, ' squared').replace(/³/g, ' cubed').replace(/⁴/g, ' to the 4th')
     .replace(/⁵/g, ' to the 5th').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/\s+/g, ' ').trim();
   const halvesIn = (lo, hi) => { const out = []; for (let k = Math.ceil(lo * 2 - 1e-9); k <= Math.floor(hi * 2 + 1e-9); k++) out.push(k / 2); return out; };
 
@@ -196,24 +203,39 @@
   const BS = 300 / (cubeGrow(2, 1) / 1);   // the bar: units of new volume ÷ h to px, the h = 1 bar 300 px long
   const SQ = { x: 2, scale: 28, sx: 40, sy: 84 };
   const CU = { x: 2, scale: 34, ox: 180, oy: 172, unit: '' };
+  const CUG = Object.assign({}, CU, { ox: 112 });   // the divide screen's cube, centred without the square
   const CU4 = { x: 4, scale: 22, ox: 104, oy: 180, unit: ' cm', fixedW: 14 };
   // The cube is drawn with its depth at half length, slanting up to the right; its pieces are pulled
   // apart (GX across and up, GD towards you) so each one shows; never thinner than MINW.
   const KD = 0.354, GX = 10, GD = 7, MINW = 8;
 
+  // The worked examples on the rule screens, every number from its rule.
+  const xp = (k) => 'x' + (k === 1 ? '' : sup(k));   // x⁴, x³, x
+  const P4 = { n: 4, x: 2 }, P4p = Math.pow(P4.x, P4.n - 1), P4s = prv([[1, P4.n]], P4.x);   // x⁴ at 2: 2³ = 8, slope 32
+  const F5 = { k: 5, n: 3, x: 2 }, F5c = F5.k * F5.n, F5p = Math.pow(F5.x, F5.n - 1), F5s = prv([[F5.k, F5.n]], F5.x), F5slip = F5c * Math.pow(F5.x, F5.n);   // 15, 2² = 4, 60, 120
+  const LIFT = 5;   // how far the lifting screen lifts y = x²
+  const POR = rule(po.terms);   // 4x³ − 2x² + 7x − 9 gives 12x² − 4x + 7
+  const T_POW = 'Does the rule match the curve? Here is `y = x⁴`. P tours the curve and stops at `x = ' + fmtN(P4.x) + '`. The tangent there climbs ' + fmtN(rate(PW[4], P4.x)) + ' for every 1 across. The rule gave `' + P4.n + ' × ' + pw(P4.x, P4.n - 1) + ' = ' + fmtN(P4s) + '`, the same.';
+  const T_FIVE = 'What happens to a number in front, as in `5x³`? It just stays and multiplies. So `5x³` gives `' + F5.k + ' × ' + F5.n + 'x² = ' + fmtN(F5c) + 'x²`. Why? `5x³` is `x³` stretched 5 times taller, so every slope is 5 times as steep. At `x = 2` the heights are ' + fmtN(GR.x3.fn(2)) + ' and ' + fmtN(stretched(5).fn(2)) + ', and the tangents climb at ' + fmtN(rate(GR.x3, 2)) + ' and ' + fmtN(rate(stretched(5), 2)) + '.';
+  // The chain rule worked at x = 1: the inside's value there, its climb, the outside's climb.
+  const CH = { x: 1 }, CHu = INNER.fn(CH.x), CHin = slope(INNER, 0, 1), CHout = rate(SQR, CHu), CHp = SQR.terms[0][1];
+
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   // A puzzle's o lists its answers: right, and each slip with the working it shows (rows) and what
   // it draws: a line through P at the wrong slope (line), a guide to P's height (height), or a
-  // mark on the cube (cu).
+  // mark on the cube (cu). A SHOW step with vb draws worked steps only, on a picture vb tall.
   const STEPS = [
-    { show: true, kind: 'cube', name: 'Why 3x²: a growing cube', tag: 'Side x = 2, every edge grown by h', slider: true, dur: 4.0, rows: 3, draw: drawGrow,
+    { show: true, kind: 'cube', name: 'The cube\'s new pieces', tag: 'Side x = 2, every edge grown by h', pieces: true, dur: 3.6, rows: 5, draw: drawPieces,
+      rowT: [0.5, 1.1, 1.7, 2.3, 3.0],
+      text: 'How fast does a cube\'s volume grow as its edges grow? Last lesson the square grew two strips and a corner, so `x²` gave `2x`. A cube grows the same way. Grow every edge of a cube of side `x` by `h`. Its volume, `x³`, gains three slabs, each `x` by `x` by `h`. It gains three thin rods, each `x` by `h` by `h`. And it gains a tiny cube, `h` by `h` by `h`. Add them: the new volume is `3x²h + 3xh² + h³`.' },
+    { show: true, kind: 'cube', name: 'Why 3x²: a growing cube', tag: 'Side x = 2, every edge grown by h', slider: true, dur: 4.0, rows: 4, draw: drawGrow,
       gl: [{ t: 0.8, len: 0.5 }, { t: 1.8, len: 0.5 }, { t: 2.8, len: 0.5 }],
-      text: 'Last lesson\'s square grew two strips and a corner, which gave `2x`. A cube grows the same way: grow every edge of a cube of side `x` by `h` and its volume, `x³`, gains three slabs, each `x` by `x` by `h`, three thin rods, each `x` by `h` by `h`, and a tiny cube. The new volume ÷ `h` is the chord\'s slope on `y = x³`: each slab leaves `x²`, each rod `xh` and the tiny cube `h²`. Shrink `h` and the table settles on `3 × 2² = 12` at `x = 2`: only the slabs are left, `3x²`.' },
+      text: 'Now divide the new volume by `h`. That gives the growth per unit of edge, the chord slope in the table. First, divide each piece by `h`. So `3x²h + 3xh² + h³` becomes `3x² + 3xh + h²`. Next, shrink `h`. The rods\' `3xh` and the tiny cube\'s `h²` shrink away. Last, only `3x²` is left. At `x = 2` the table settles on `3 × 2² = ' + fmtN(rate(CUBE, 2)) + '`. So `x³` gives `3x²`.' },
     { kind: 'cube', name: 'A cube of side 4 cm', tag: 'A cube of side 4 cm, every edge grown by h', cu: CU4, rows: 3, opts: ['vol', 'right', 'one'],
       task: 'An example cube has edges 4 cm long, and every edge is growing. How fast is its volume growing, per cm of edge?',
-      why: 'Each small step `h` adds three slabs, each 4 cm by 4 cm by `h`, plus rods and a tiny cube that shrink away, so the volume grows at `3 × 4² = 48` cm³ per cm: `3x²` at `x = 4`. 64 cm³ is the volume itself, and 16 counts one slab.',
-      hint: 'Not quite. How much do the slabs add for each cm of edge?',
-      hints: { vol: 'Not quite. `4 × 4 × 4 = 64` cm³ is the volume itself, not how fast it grows.', one: 'Not quite. Growing every edge adds three slabs, each 4 cm by 4 cm.' },
+      why: 'First, grow every edge: three slabs appear, each 4 cm by 4 cm. Next, each slab adds `4² = ' + fmtN(rate(CUBE, 4) / 3) + '` cm³ for each cm of edge. Last, add the three slabs: `3 × 4² = ' + fmtN(rate(CUBE, 4)) + '` cm³ per cm. That is `3x²` at `x = 4`. ' + fmtN(CUBE.fn(4)) + ' cm³ is the volume itself, and ' + fmtN(rate(CUBE, 4) / 3) + ' counts one slab.',
+      hint: 'Not quite. Count the slabs first. Each one is 4 cm by 4 cm.',
+      hints: { vol: 'Not quite. `4 × 4 × 4 = ' + fmtN(CUBE.fn(4)) + '` cm³ is the volume itself, not how fast it grows.', one: 'Not quite. Growing every edge adds three slabs, each 4 cm by 4 cm.' },
       pre: ['Side x = 4 cm', 'Rate of growth = ?'],
       right: ['Side x = 4 cm', 'Three slabs, each 4 cm by 4 cm by h', 'Rate = 3 × 4² = ' + fmtN(rate(CUBE, 4)) + ' cm³ per cm'],
       o: {
@@ -221,14 +243,17 @@
         vol: { t: fmtN(CUBE.fn(4)) + ' cm³', cu: 'vol', rows: ['4 × 4 × 4 = ' + fmtN(CUBE.fn(4)) + ' cm³ is the volume', 'Not how fast it grows'] },
         one: { t: fmtN(rate(CUBE, 4) / 3) + ' cm³ per cm', cu: 'one', rows: ['4 × 4 = ' + fmtN(rate(CUBE, 4) / 3) + ' counts one slab', 'Each step adds three slabs'] },
       } },
+    { show: true, kind: 'work', name: 'The power rule', tag: 'The power rule: x⁴ at x = 2', vb: 266, dur: 3.6, draw: drawRule,
+      text: 'Is there a quicker way than growing cubes? Use the *power rule*. Read `xⁿ` as x to the power n. The rule: bring the power down in front, then take one off it. So `xⁿ` becomes `nxⁿ⁻¹`, n times x to the n minus 1. It is the pattern you have seen: `x²` gave `2x`, and `x³` gave `3x²`. Take `x⁴` at `x = 2`. First, bring the ' + P4.n + ' down: `' + P4.n + xp(P4.n) + '⁻¹`. Next, take one off: `' + P4.n + ' − 1 = ' + (P4.n - 1) + '`, so `' + P4.n + xp(P4.n - 1) + '`. Last, put in 2: `' + P4.n + ' × ' + pw(P4.x, P4.n - 1) + ' = ' + P4.n + ' × ' + fmtN(P4p) + ' = ' + fmtN(P4s) + '`.' },
     { show: true, kind: 'graph', name: 'Any power of x', power: true, drag: true, range: [-1.5, 2], p0: 2, dur: 4.4, rows: 3, draw: drawPower,
       tour: { x0: 1, legs: [{ to: -1, t: 0.8, len: 1.0 }, { to: 2, t: 2.6, len: 1.2 }] },
-      text: 'Side by side: `x` gives 1, `x²` gives `2x`, `x³` gives `3x²`. The power comes down in front and one comes off it; for `x` nothing is left on `x`, so just 1. Grow `x` by `h` and `xⁿ` becomes `n` brackets of `(x + h)` multiplied. A piece with a single `h` takes `h` from one bracket and `x` from all the rest, so there are `n` of them, each `xⁿ⁻¹ × h`; the rest shrink away. So `xⁿ` gives `n × xⁿ⁻¹`, the *power rule*. Change the power or drag P: on `x⁴` at `x = 2`, both read `4 × 2³ = 32`.' },
+      text: T_POW + ' Change the power or drag P along the curve. The tangent and the rule agree every time.',
+      read: T_POW + ' The picture shows the tangent at P beside the rule\'s value, and the two always agree.' },
     { kind: 'graph', name: 'x⁵ at x = 2', g: 'x5', p: 2, rows: 3, opts: ['nomult', 'right', 'nolower'],
       task: 'This is `y = x⁵`, and P sits at `x = 2`, where `y = 32`. By the power rule, what is the slope of the tangent at P?',
-      why: 'Bring the 5 down in front and take one off the power: `5x⁴`. At `x = 2` that is `5 × 2⁴ = 5 × 16 = 80`. 160 is `5 × 2⁵`, which keeps the power at 5, and 16 is `2⁴`, which leaves out the 5 in front.',
-      hint: 'Not quite. Bring the power down in front, then take one off it.',
-      hints: { nolower: 'Not quite. `5 × 2⁵ = 160` keeps the power at 5. Take one off it.', nomult: 'Not quite. `2⁴ = 16` leaves out the 5 that comes down in front.' },
+      why: 'First, bring the 5 down in front: `5x⁵⁻¹`. Next, take one off the power: `5 − 1 = 4`, so `5x⁴`. Last, put in `x = 2`: `5 × 2⁴ = 5 × ' + fmtN(Math.pow(2, 4)) + ' = ' + fmtN(prv(x5.terms, 2)) + '`. ' + fmtN(5 * x5.fn(2)) + ' keeps the power at 5, and ' + fmtN(Math.pow(2, 4)) + ' leaves out the 5 in front.',
+      hint: 'Not quite. Use the power rule. First bring the 5 down in front of `x`.',
+      hints: { nolower: 'Not quite. `5 × 2⁵ = ' + fmtN(5 * x5.fn(2)) + '` keeps the power at 5. Take one off it.', nomult: 'Not quite. `2⁴ = ' + fmtN(Math.pow(2, 4)) + '` leaves out the 5 that comes down in front.' },
       pre: ['P ' + coord(x5, 2), 'Slope at x = 2 = ?'],
       right: ['P ' + coord(x5, 2), 'x⁵ gives 5x⁴', 'Slope = 5 × 2⁴ = ' + fmtN(prv(x5.terms, 2))],
       o: {
@@ -237,12 +262,15 @@
         nomult: { t: fmtN(Math.pow(2, 4)), line: Math.pow(2, 4), rows: ['2⁴ = ' + fmtN(Math.pow(2, 4)) + ' leaves out the 5 in front', 'Too shallow: the line cuts across the curve'] },
       } },
     { show: true, kind: 'graph', name: 'A number in front', g: 'x3', drag: true, range: [0.5, 2.5], p0: 2, dur: 3.6, rows: 3, draw: drawFive, stretchT: 0.6, stretchLen: 1.8, rowT: 2.6,
-      text: 'A number in front stays. Stretch `y = x³` until every height is 5 times bigger and you get `y = 5x³`. Every rise between two points is then 5 times bigger over the same step across, so every slope is 5 times as steep: at `x = 2` the heights are 8 and 40, and the tangents climb at 12 and 60. Drag P: the second stays 5 times as steep everywhere. So `5x³` gives `5 × 3x² = 15x²`. Forgetting to take one off the power would give `15x³`, which is 120 at `x = 2`, twice what the tangent shows.' },
+      text: T_FIVE + ' Drag P: the steeper one stays 5 times as steep everywhere.',
+      read: T_FIVE + ' The picture shows both curves at x = 2, each with its tangent.' },
+    { show: true, kind: 'work', name: '5x³ step by step', tag: '5x³ at x = 2, step by step', vb: 284, dur: 3.8, draw: drawFiveWork,
+      text: 'Now work `5x³` at `x = 2` with the rule. First, use the power rule on `x³` and keep the 5: `5 × 3x²`. Next, multiply the numbers: `5 × 3 = ' + fmtN(F5c) + '`, so `' + fmtN(F5c) + 'x²`. Last, put in `x = 2`: `' + fmtN(F5c) + ' × 2² = ' + fmtN(F5c) + ' × ' + fmtN(F5p) + ' = ' + fmtN(F5s) + '`, the steeper tangent\'s slope. Watch the power. Leaving it at 3 gives `' + fmtN(F5c) + 'x³`, which is ' + fmtN(F5slip) + ' at `x = 2`, twice too steep.' },
     { kind: 'graph', name: '4x³ at x = 2', g: 'c4', p: 2, rows: 3, opts: ['right', 'nomult', 'nolower'],
       task: 'This is `y = 4x³`, and P sits at `x = 2`, where `y = 32`. What is the slope of the tangent at P?',
-      why: 'The 4 stays and multiplies: `4 × 3x² = 12x²`. At `x = 2` that is `12 × 2² = 48`. 96 is `12 × 2³`, which forgets to take one off the power, and 16 is `4 × 2²`, which forgets to bring the 3 down.',
-      hint: 'Not quite. Keep the 4, bring the 3 down in front, and take one off the power.',
-      hints: { nolower: 'Not quite. `12 × 2³ = 96` keeps the power at 3. Take one off it.', nomult: 'Not quite. `4 × 2² = 16` takes one off the power but leaves out the 3 that comes down.' },
+      why: 'First, keep the 4 and bring the 3 down: `4 × 3 = 12`. Next, take one off the power: `3 − 1 = 2`, so `12x²`. Last, put in `x = 2`: `12 × 2² = ' + fmtN(prv(c4.terms, 2)) + '`. ' + fmtN(12 * Math.pow(2, 3)) + ' keeps the power at 3, and ' + fmtN(4 * Math.pow(2, 2)) + ' leaves out the 3 that comes down.',
+      hint: 'Not quite. Keep the 4 and bring the 3 down in front. Then take one off the power.',
+      hints: { nolower: 'Not quite. `12 × 2³ = ' + fmtN(12 * Math.pow(2, 3)) + '` keeps the power at 3. Take one off it.', nomult: 'Not quite. `4 × 2² = ' + fmtN(4 * Math.pow(2, 2)) + '` takes one off the power but leaves out the 3 that comes down.' },
       pre: ['P ' + coord(c4, 2), 'Slope at x = 2 = ?'],
       right: ['P ' + coord(c4, 2), '4x³ gives 4 × 3x² = 12x²', 'Slope = 12 × 2² = ' + fmtN(prv(c4.terms, 2))],
       o: {
@@ -250,13 +278,13 @@
         nomult: { t: fmtN(4 * Math.pow(2, 2)), line: 4 * Math.pow(2, 2), rows: ['4 × 2² = ' + fmtN(4 * Math.pow(2, 2)) + ' leaves out the 3', 'Too shallow: the line cuts across the curve'] },
         nolower: { t: fmtN(12 * Math.pow(2, 3)), line: 12 * Math.pow(2, 3), rows: ['12 × 2³ = ' + fmtN(12 * Math.pow(2, 3)) + ' keeps the power at 3', 'Too steep: the line cuts across the curve'] },
       } },
-    { show: true, kind: 'graph', name: 'Lifting a curve', lift: true, dur: 3.8, rows: 3, draw: drawLift, liftT: 0.6, liftLen: 2.2,
-      text: 'A number on its own, a *constant*, draws a flat line, like the faint one here, so its slope is 0. Adding one to a formula lifts every point of its graph by the same amount, which changes no slope. Lift `y = x²` and the tangent at `x = 2` rides up with it, still climbing 4 for every 1 across. So a constant gives 0.' },
+    { show: true, kind: 'graph', name: 'Lifting a curve', lift: true, dur: 3.8, rows: 4, draw: drawLift, liftT: 0.6, liftLen: 2.2,
+      text: 'What does a plain number on its own do to a slope? Nothing. A *constant* gives 0. It draws a flat line, like the flat amber line at ' + LIFT + ' here. Adding it lifts every point by the same amount, so nothing tilts. Lift `y = x²` by ' + LIFT + '. First, `x²` gives `2x`, which is ' + fmtN(rate(LIFT0, 2)) + ' at `x = 2`. Next, the ' + LIFT + ' gives 0. Last, add them: `' + fmtN(rate(LIFT0, 2)) + ' + 0 = ' + fmtN(rate(lifted(LIFT), 2)) + '`. The tangent rides up, still climbing ' + fmtN(rate(LIFT0, 2)) + ' for every 1 across.' },
     { kind: 'graph', name: 'x² + 9 at x = 3', g: 'sq9', p: 3, rows: 3, opts: ['right', 'add', 'height'],
       task: 'This is `y = x² + 9`, and P sits at `x = 3`. What is the slope of the tangent at P?',
-      why: '`x²` gives `2x` and the constant 9 gives 0, so the slope at `x = 3` is `2 × 3 + 0 = 6`. The 9 lifts every point, which tilts nothing. 15 adds the lift to the slope, `6 + 9`, and 18 is P\'s height, `9 + 9`.',
-      hint: 'Not quite. Do each term on its own. What does the 9 give?',
-      hints: { add: 'Not quite. `6 + 9 = 15` adds the lift to the slope. A constant gives 0, because lifting tilts nothing.', height: 'Not quite. `9 + 9 = 18` is P\'s height, not how steeply it climbs.' },
+      why: 'First, `x²` gives `2x`. Next, the 9 is a constant, so it gives 0. Last, put in `x = 3`: `2 × 3 + 0 = ' + fmtN(s9r) + '`. ' + fmtN(s9r + 9) + ' adds the lift to the slope, `' + fmtN(s9r) + ' + 9`, and ' + fmtN(s9.fn(3)) + ' is P\'s height, `9 + 9`.',
+      hint: 'Not quite. Do each term on its own. A constant gives 0.',
+      hints: { add: 'Not quite. `6 + 9 = ' + fmtN(s9r + 9) + '` adds the lift to the slope. A constant gives 0, because lifting tilts nothing.', height: 'Not quite. `9 + 9 = ' + fmtN(s9.fn(3)) + '` is P\'s height, not how steeply it climbs.' },
       pre: ['P ' + coord(s9, 3), 'Slope at x = 3 = ?'],
       right: ['P ' + coord(s9, 3), 'x² + 9 gives 2x + 0', 'Slope = 2 × 3 + 0 = ' + fmtN(prv(s9.terms, 3))],
       o: {
@@ -264,13 +292,13 @@
         add: { t: fmtN(s9r + 9), line: s9r + 9, rows: [fmtN(s9r) + ' + 9 = ' + fmtN(s9r + 9) + ' adds the lift to the slope', 'Too steep: the line cuts across the curve'] },
         height: { t: fmtN(s9.fn(3)), height: true, rows: ['9 + 9 = ' + fmtN(s9.fn(3)) + ' is P\'s height', 'Not how steeply it climbs'] },
       } },
-    { show: true, kind: 'graph', name: 'One term at a time', g: 'poly', table: true, dur: 4.8, rows: 6, draw: drawTerms, termT: [0, 1.0, 2.0, 3.0], termLen: 0.6, sumT: 4.0,
-      text: 'Formulas are built from terms added and taken away, and each term can be done on its own: heights add, so rises over the same step add, and the slope of a sum is the slopes added. Here `4x³ − 2x² + 7x − 9` is built a term at a time. `4x³` gives `12x²`, `− 2x²` gives `− 4x`, `7x` gives 7, as straight lines did last lesson, and `− 9` gives 0. At `x = 1` the curve is at height 0 but climbing at `12 − 4 + 7 = 15`.' },
+    { show: true, kind: 'graph', name: 'One term at a time', g: 'poly', table: true, dur: 4.2, rows: 6, draw: drawTerms, termT: [0, 0.9, 1.8, 2.7], termLen: 0.6, sumT: 3.5,
+      text: 'What about a formula with several terms, like `' + polyStr(po.terms) + '`? Do each term on its own, then add. Slopes add, because heights add. First, `' + termStr(po.terms[0], true) + '` gives `' + termWork(po.terms[0]) + '`. Next, `' + termStr(po.terms[1], true) + '` gives `' + termWork(po.terms[1]) + '`. The minus is a number in front, so it stays. Then `' + termStr(po.terms[2], true) + '` gives ' + termWork(po.terms[2]) + ', its straight-line slope, and `' + termStr(po.terms[3], true) + '` gives ' + termWork(po.terms[3]) + '. So the slope is `' + polyStr(POR) + '`. Last, put in `x = 1`: `' + sumStr(termsAt(po, 1)) + ' = ' + fmtN(rate(po, 1)) + '`. The curve is at height ' + fmtN(po.fn(1)) + ' there, but climbing at ' + fmtN(rate(po, 1)) + '.' },
     { kind: 'graph', name: 'Four terms at x = 2', g: 'four', p: 2, rows: 3, opts: ['nolower', 'keep8', 'right'],
       task: 'This is `y = 2x³ + 5x² − 3x + 8`. Term by term, what is its derivative, the slope of the tangent at any `x`? P at `x = 2` tests your answer.',
-      why: '`2x³` gives `6x²`, `5x²` gives `10x`, `− 3x` gives `− 3` and the 8 gives 0, so the derivative is `6x² + 10x − 3`. At P, `x = 2`, that is `24 + 20 − 3 = 41`, the tangent\'s slope. `' + FR_NL + '` keeps every power, `48 + 40 − 6` at P, and `' + FR_K8 + '` keeps the 8.',
-      hint: 'Not quite. Do each term on its own, then add them.',
-      hints: { nolower: 'Not quite. `' + FR_NL + '` keeps every power: at P, `48 + 40 − 6 = 82`. Take one off each.', keep8: 'Not quite. `' + FR_K8 + '` keeps the 8: at P, `24 + 20 − 3 + 8 = 49`. A constant gives 0.' },
+      why: 'First, do each term: `2x³` gives `6x²`, `5x²` gives `10x`, `− 3x` gives `− 3` and the 8 gives 0. Next, write them together: `' + polyStr(rule(fr.terms)) + '`. Last, check at P, `x = 2`: `' + sumStr(termsAt(fr, 2)) + ' = ' + fmtN(rate(fr, 2)) + '`, the tangent\'s slope. `' + FR_NL + '` keeps every power, `' + sumStr(keepPow(fr, 2)) + '` at P, and `' + FR_K8 + '` keeps the 8.',
+      hint: 'Not quite. Take one term at a time: bring each power down, take one off it, and let the 8 give 0.',
+      hints: { nolower: 'Not quite. `' + FR_NL + '` keeps every power: at P, `' + sumStr(keepPow(fr, 2)) + ' = ' + fmtN(sum(keepPow(fr, 2))) + '`. Take one off each.', keep8: 'Not quite. `' + FR_K8 + '` keeps the 8: at P, `' + sumStr(keepConst(fr, 2)) + ' = ' + fmtN(sum(keepConst(fr, 2))) + '`. A constant gives 0.' },
       pre: ['P ' + coord(fr, 2), 'Derivative = ?'],
       right: ['P ' + coord(fr, 2), polyStr(rule(fr.terms)) + ', and the 8 gives 0', 'Slope at P = ' + sumStr(termsAt(fr, 2)) + ' = ' + fmtN(prv(fr.terms, 2))],
       o: {
@@ -280,9 +308,9 @@
       } },
     { kind: 'graph', name: 'The boat at 2 s', g: 'boat', p: 2, rows: 3, opts: ['height', 'right', 'keepx'],
       task: 'An example boat has gone `f(x) = x³ + 2x` metres after `x` seconds. How fast is it going at 2 s, the slope of the tangent at P?',
-      why: '`x³` gives `3x²` and `2x` gives 2, so `f′(x) = 3x² + 2`, and at 2 s that is `3 × 2² + 2 = 14` m per s. 12 m is how far it has gone, `8 + 4`, and 16 keeps the `x` on `2x`.',
-      hint: 'Not quite. Do each term on its own, then put in 2.',
-      hints: { height: 'Not quite. `8 + 4 = 12` m is how far it has gone, f(2). Its speed is the slope.', keepx: 'Not quite. `2x` is a straight line of slope 2, so it gives 2, not `2x`.' },
+      why: 'First, `x³` gives `3x²`. Next, `2x` is a straight line of slope 2, so it gives 2. That makes `f′(x) = ' + polyStr(rule(bt.terms)) + '`. Last, put in 2 s: `3 × 2² + 2 = ' + fmtN(rate(bt, 2)) + '` m per s. ' + amt(bt, bt.fn(2)) + ' is how far it has gone, `8 + 4`, and ' + fmtN(keepX) + ' keeps the `x` on `2x`.',
+      hint: 'Not quite. Do each term on its own, `x³` first. Then put in 2.',
+      hints: { height: 'Not quite. `8 + 4 = ' + fmtN(bt.fn(2)) + '` m is how far it has gone, f(2). Its speed is the slope.', keepx: 'Not quite. `2x` is a straight line of slope 2, so it gives 2, not `2x`.' },
       pre: ['P ' + coord(bt, 2), 'Speed at 2 s = ?'],
       right: ['P ' + coord(bt, 2), 'f′(x) = ' + polyStr(rule(bt.terms)), 'f′(2) = 3 × 2² + 2 = ' + rateS(bt, prv(bt.terms, 2))],
       o: {
@@ -291,7 +319,7 @@
         keepx: { t: rateS(bt, keepX), line: keepX, rows: ['3x² + 2x gives 12 + 4 = ' + fmtN(keepX), 'But 2x gives 2, not 2x'] },
       } },
     { show: true, kind: 'graph', name: 'Optional: the chain rule', g: 'chain', chain: true, opt: true, dur: 3.0, rows: 3, draw: drawChain,
-      text: 'Optional: the *chain rule*, for one rule inside another, as in `y = (3x + 1)²`. The inside, `3x + 1`, climbs 3 for every 1 across; the outside squares it, so it climbs `2 × (3x + 1)` for every 1 its inside climbs, 8 at `x = 1`. The chain rule multiplies the two rates, like two gearboxes in line: `2(3x + 1) × 3 = 18x + 6`, 24 at `x = 1`. To check, split the side into `3x` and 1, like last lesson\'s square: `9x²`, two strips of `3x` and a corner of 1 make `9x² + 6x + 1`, which gives the same `18x + 6`.' },
+      text: 'What if one formula sits inside another, as in `y = (3x + 1)²`? Use the *chain rule*: multiply the two rates, like two gearboxes in line. Take `x = ' + CH.x + '`, where the inside is `3 × ' + CH.x + ' + 1 = ' + fmtN(CHu) + '`. First, the inside climbs ' + fmtN(CHin) + ' for every 1 across. Next, the outside squares it. By the power rule it climbs `' + CHp + ' × ' + fmtN(CHu) + '` for every 1 its inside climbs. That is ' + fmtN(CHout) + ' at `x = 1`. Last, multiply: `' + fmtN(CHout) + ' × ' + fmtN(CHin) + '` gives a slope of ' + fmtN(rate(ch, CH.x)) + ' at `x = 1`. For any `x` that is `2(3x + 1) × 3 = 18x + 6`, and multiplying out to `9x² + 6x + 1` gives the same.' },
   ];
   const FINISH = 'To differentiate a formula in powers of `x`, take each term on its own, multiply its number by its power and take one off the power, and let any constant give 0.';
   // The lesson's sources the checks restate.
@@ -552,7 +580,7 @@
   }
 
   // ---------- the SHOW screens on graphs ----------
-  // Screen 3: y = xⁿ for the power chosen, P touring (or where Dan drags it), the tangent's slope from
+  // The powers screen: y = xⁿ for the power chosen, P touring (or where Dan drags it), the tangent's slope from
   // the chords beside the power rule's n × xⁿ⁻¹.
   const powWork = (n, x) => (n === 1 ? 'x gives 1' : n + ' × ' + pw(x, n - 1) + ' = ' + fmtN(prv([[1, n]], x)));
   function drawPower(d, st, Gm, RW, g) {
@@ -567,7 +595,7 @@
       { s: 'Power rule: ' + powWork(n, rx), big: true, a: la });
     return [[X(g, x), Y(g, g.fn(x)), x]];
   }
-  // Screen 5: y = x³ stretches into a curve 5 times as tall; at the same x its tangent is 5 times as steep.
+  // The number in front: y = x³ stretches into a curve 5 times as tall; at the same x its tangent is 5 times as steep.
   function drawFive(d, st, Gm, RW, g) {
     const own = st.p != null, x = own ? st.p : d.p0, g5full = stretched(5);
     const e = own ? 1 : arr(d.stretchT, d.stretchLen), g5 = stretched(K.lerp(1, 5, e)), a2 = own ? 1 : vis(0.4);
@@ -586,7 +614,7 @@
       { s: '5x³ gives 5 × 3x² = 15x²', soft: true, a: post });
     return [[X(g, x), Y(g, h1), x]];
   }
-  // Screen 7: y = x² lifted; equal arrows show every point rising the same, and the tangent at 2 keeps its slope.
+  // The lifting screen: y = x² lifted; equal arrows show every point rising the same, and the tangent at 2 keeps its slope.
   function liftArrow(xa, c) {
     const x = X(LIFT0, xa), yb = Y(LIFT0, LIFT0.fn(xa)), yt = Y(LIFT0, LIFT0.fn(xa) + c);
     if (yb - yt < 4) return;
@@ -594,7 +622,7 @@
     if (yb - yt > 12) AV.push(path('lift', 'M' + r3(x - 5) + ' ' + r3(yt + 7) + ' L' + r3(x) + ' ' + r3(yt) + ' L' + r3(x + 5) + ' ' + r3(yt + 7)));
   }
   function drawLift(d, st, Gm, RW, g) {
-    const own = st.lift != null, e = own ? 1 : arr(d.liftT, d.liftLen), c = own ? st.lift : 5 * e, gl = lifted(c), x = 2;
+    const own = st.lift != null, e = own ? 1 : arr(d.liftT, d.liftLen), c = own ? st.lift : LIFT * e, gl = lifted(c), x = 2;
     if (c > 0.05) {
       AV.push(path('ref', curveD(LIFT0)));
       KEY.push({ cls: 'ref', text: 'not lifted', a: 1 }, { cls: 'lift', text: 'the lift', a: 1 });
@@ -609,16 +637,17 @@
     if (own) { rc = c; la = 1; }
     else if (T < d.liftT) { rc = 0; la = 1; }
     else if (T < d.liftT + d.liftLen) { rc = 0; la = 1 - K.arrive(T, d.liftT, 0.3); }
-    else { rc = 5; la = arr(d.liftT + d.liftLen, 0.5); }
+    else { rc = LIFT; la = arr(d.liftT + d.liftLen, 0.5); }
     const s0 = rate(lifted(rc), x);
     if (rc === 0) RW.push({ s: 'y = x², not lifted', soft: true, a: la }, { s: 'Slope at x = 2 = ' + fmtN(s0), big: true, a: la });
     else RW.push({ s: 'y = x² + ' + fmtN(rc) + ': every point ' + fmtN(rc) + ' higher', soft: true, a: la },
-      { s: 'The ' + fmtN(rc) + ' alone is a flat line, slope ' + fmtN(rate(flat(rc), x)), soft: true, a: la },
-      { s: 'Slope at x = 2 = ' + fmtN(rate(LIFT0, x)) + ' + ' + fmtN(rate(flat(rc), x)) + ' = ' + fmtN(s0), big: true, a: la });
+      { s: '1  x² gives 2x: 2 × ' + fmtN(x) + ' = ' + fmtN(rate(LIFT0, x)), a: la },
+      { s: '2  The ' + fmtN(rc) + ' gives ' + fmtN(rate(flat(rc), x)) + ': a flat line', a: la },
+      { s: '3  Add them: ' + fmtN(rate(LIFT0, x)) + ' + ' + fmtN(rate(flat(rc), x)) + ' = ' + fmtN(s0), big: true, a: la });
     REC.lift = c;
     if (!checking && STEPS[at()] === d) { const v = Math.round(c); if (Math.round(lCtl.get()) !== v) lCtl.set(v, true); lShown = v; }
   }
-  // Screen 9: the formula built a term at a time; each term's row lights up with what it gives at x = 1.
+  // The term table: the formula built a term at a time; each term's row lights up with what it gives at x = 1.
   function drawTerms(d, st, Gm, RW, g) {
     const TS = g.terms, n = TS.length;
     const e = TS.map((t, k) => (k === 0 ? 1 : arr(d.termT[k], d.termLen)));
@@ -642,7 +671,7 @@
     if (sa >= 0.5) REC.rows.push('In all ' + polyStr(rule(TS)) + ', ' + fmtN(rate(g, 1)) + ' at x = 1');
     REC.terms = { parts: TS.map((t) => prv([t], 1)), total: rate(gp, 1) };
   }
-  // Screen 12: y = (3x + 1)², and two gearboxes in line: the inside's rate, then the outside's.
+  // The chain rule: y = (3x + 1)², and two gearboxes in line: the inside's rate, then the outside's.
   function drawChain(d, st, Gm, RW, g) {
     AV.push(path('curve', curveD(g)));
     drawTangent(g, 1, 1);
@@ -661,9 +690,33 @@
       text(173, cy + 34, '3x + 1', 'lab');
       text(300, cy + 34, 'y', 'lab');
     });
-    RW.push({ s: 'Inside: 3x + 1 climbs ' + fmtN(inner) + ' per 1 across', soft: true },
-      { s: 'Outside: 2 × ' + fmtN(u) + ' = ' + fmtN(outer) + ' per 1 of inside', soft: true, t: 0.8 },
-      { s: 'Slope = ' + fmtN(outer) + ' × ' + fmtN(inner) + ' = ' + fmtN(rate(g, 1)) + ' = 18 × 1 + 6', big: true, t: 1.6 });
+    RW.push({ s: '1  Inside: 3x + 1 climbs ' + fmtN(inner) + ' per 1 across' },
+      { s: '2  Outside: 2 × ' + fmtN(u) + ' = ' + fmtN(outer) + ' per 1 of inside', t: 0.8 },
+      { s: '3  Multiply: ' + fmtN(outer) + ' × ' + fmtN(inner) + ' = ' + fmtN(rate(g, 1)), big: true, t: 1.6 });
+  }
+
+  // ---------- the worked-steps screens: the rule, then each step's label and the expression again ----------
+  // lines: [y, words, class, t]; a step's label (stp) sits above the expression it leaves.
+  function workLines(lines) {
+    lines.forEach((r) => part(arr(r[3]), 3, () => text(r[2] === 'ex big' || r[2] === 'mu' ? 170 : 16, r[0], r[1], r[2], r[2] === 'ex big' || r[2] === 'mu' ? 'middle' : 'start')));
+    lines.forEach((r) => REC.rows.push(r[1]));
+  }
+  // The power rule, then x⁴ at x = 2 in three numbered steps.
+  function drawRule() {
+    const n = P4.n, x = P4.x, lo = n - 1;
+    workLines([[54, 'xⁿ  becomes  nxⁿ⁻¹', 'ex big', 0.4], [78, 'bring the power down, then take one off it', 'mu', 0.6],
+      [112, '1  Bring the ' + n + ' down in front', 'stp', 1.0], [136, xp(n) + '  becomes  ' + n + xp(n) + '⁻¹', 'ex', 1.2],
+      [166, '2  Take one off the power: ' + n + ' − 1 = ' + lo, 'stp', 1.7], [190, n + xp(n) + '⁻¹ = ' + n + xp(lo), 'ex', 1.9],
+      [220, '3  Put in x = ' + fmtN(x), 'stp', 2.4], [244, n + xp(lo) + ' = ' + n + ' × ' + pw(x, lo) + ' = ' + n + ' × ' + fmtN(P4p) + ' = ' + fmtN(P4s), 'ex nv', 2.6]]);
+  }
+  // 5x³ at x = 2 in three numbered steps, then the slip that keeps the power, in red.
+  function drawFiveWork() {
+    const k = F5.k, n = F5.n, x = F5.x;
+    workLines([[54, 'y = ' + k + xp(n), 'ex big', 0.4],
+      [90, '1  Power rule on ' + xp(n) + ', keep the ' + k, 'stp', 0.9], [114, k + xp(n) + '  becomes  ' + k + ' × ' + n + xp(n - 1), 'ex', 1.1],
+      [146, '2  Multiply the numbers: ' + k + ' × ' + n + ' = ' + fmtN(F5c), 'stp', 1.6], [170, k + ' × ' + n + xp(n - 1) + ' = ' + fmtN(F5c) + xp(n - 1), 'ex', 1.8],
+      [202, '3  Put in x = ' + fmtN(x), 'stp', 2.3], [226, fmtN(F5c) + ' × ' + pw(x, n - 1) + ' = ' + fmtN(F5c) + ' × ' + fmtN(F5p) + ' = ' + fmtN(F5s), 'ex nv', 2.5],
+      [264, 'Not ' + fmtN(F5c) + xp(n) + ': ' + fmtN(F5c) + ' × ' + pw(x, n) + ' = ' + fmtN(F5slip) + ', twice too steep', 'ex bad', 3.0]]);
   }
 
   // ---------- the square and the cube ----------
@@ -719,7 +772,7 @@
   function drawCubeKey(Gm, items, note) {
     let x = 12, row = 0;
     items.forEach((it, n) => {
-      if (Gm.slider && n === 2) { x = 12; row = 1; }
+      if ((Gm.slider || Gm.wrap) && n === 2) { x = 12; row = 1; }
       const y = Gm.keyY + 20 * row;
       rect(it[0], x, y - 11, 13, 13, 2); rect('edge', x, y - 11, 13, 13, 2);
       text(x + 19, y, it[1], 'key', 'start');
@@ -765,16 +818,27 @@
     }
     return { gap: gaps[k], stop: k, la: k === 0 ? vis(t0) : arr(gl[k - 1].t + gl[k - 1].len, 0.5) };
   }
-  // Screen 1: the square and the cube open grown by h = 1, with every piece, the bar, the table's first slope
+  // The pieces screen: the square with its strips beside the cube grown by h = 1, each piece's size and
+  // the new volume written out row by row; the three slabs are outlined when their row arrives.
+  function drawPieces(d, st, Gm, RW) {
+    drawSq(SQ, SQ.scale * HS[0], 1);
+    drawCube(CU, CU.scale * HS[0], 1, 1, { ok: true, sa: arr(d.rowT[1], 0.5) });
+    drawCubeKey(Gm, [['pA', 'old square and cube'], ['pB', 'strips and slabs'], ['pC', 'corner, rods, tiny cube']], 'Cube drawn apart, to show its pieces');
+    RW.push({ s: 'Square: 2 strips x by h, so x² gave 2x', soft: true, t: d.rowT[0] },
+      { s: '3 slabs, each x by x by h: 3x²h', t: d.rowT[1] },
+      { s: '3 rods, each x by h by h: 3xh²', t: d.rowT[2] },
+      { s: 'Tiny cube, h by h by h: h³', t: d.rowT[3] },
+      { s: 'New volume = 3x²h + 3xh² + h³', big: true, t: d.rowT[4] });
+  }
+  // The divide screen: the cube alone, opening grown by h = 1, with every piece, the bar, the table's first slope
   // and the working there from the first frame; then the slider shrinks h and the bar and table follow.
   function drawGrow(d, st, Gm, RW) {
     const own = st.h != null;
     const s = own ? { gap: HS[st.h], stop: st.h, la: 1 } : glide(HS, d.gl, null);
     const h = HS[s.stop], gf = 1;
-    const wc = Math.max(s.gap * CU.scale, MINW) * gf, ws = Math.max(s.gap * SQ.scale, MINW) * gf;
-    drawSq(SQ, ws, s.la);
-    drawCube(CU, wc, gf, s.la, {});
-    drawCubeKey(Gm, [['pA', 'old square and cube'], ['pB', 'strips and slabs'], ['pC', 'corner, rods, tiny cube']],
+    const wc = Math.max(s.gap * CU.scale, MINW) * gf;
+    drawCube(CUG, wc, gf, s.la, {});
+    drawCubeKey(Gm, [['pA', 'old cube'], ['pB', 'slabs'], ['pC', 'rods and tiny cube']],
       s.gap * CU.scale < MINW - 1e-9 ? 'Cube drawn apart, pieces thicker than h' : 'Cube drawn apart, to show its pieces');
     drawBar(Gm, CU.x, s.gap, h, 1, s.la);
     const ca = (k) => (own || k === 0 ? 1 : vis(d.gl[k - 1].t + d.gl[k - 1].len));
@@ -782,7 +846,8 @@
       row: HS.map((hh, k) => ({ s: fmt2(cubeGrow(CU.x, hh) / hh), a: ca(k) })) });
     RW.push({ s: '3 slabs ÷ h: 3 × 2² = ' + fmtN(slabs(CU.x, h) / h), a: s.la },
       { s: '3 rods ÷ h: 3 × 2 × ' + fmtN(h) + ' = ' + fmtN(rods(CU.x, h) / h), a: s.la },
-      { s: 'Tiny cube ÷ h: ' + fmtN(h) + ' × ' + fmtN(h) + ' = ' + fmtN(tiny(h) / h), a: s.la });
+      { s: 'Tiny cube ÷ h: ' + fmtN(h) + ' × ' + fmtN(h) + ' = ' + fmtN(tiny(h) / h), a: s.la },
+      { s: 'Shrink h: only 3 × 2² = ' + fmtN(slabs(CU.x, 1)) + ' is left', big: true, a: s.stop === HS.length - 1 ? s.la : 0 });
     REC.h = h;
     if (!checking && STEPS[at()] === d) { if (Math.round(hCtl.get()) !== s.stop) hCtl.set(s.stop, true); hShown = s.stop; }
   }
@@ -831,7 +896,9 @@
     if (d.kind === 'graph') {
       const rowsY = d.chain ? B1 + 118 : B1 + 40;
       Gm = { rowsY, chainY: B1 + 50, H: Math.ceil(rowsY + (d.table ? 24 * 6 + 14 : 26 * d.rows + 12)) };
-    } else if (d.slider) Gm = { slider: true, keyY: 236, barY: 292, tabY: 356, rowsY: 420, H: 420 + 26 * d.rows + 12 };
+    } else if (d.vb) Gm = { rowsY: d.vb, H: d.vb };
+    else if (d.pieces) Gm = { wrap: true, keyY: 236, rowsY: 290, H: 290 + 26 * d.rows + 12 };
+    else if (d.slider) Gm = { slider: true, keyY: 236, barY: 292, tabY: 356, rowsY: 420, H: 420 + 26 * d.rows + 12 };
     else Gm = { keyY: 232, rowsY: 262, H: 262 + 26 * d.rows + 12 };
     GEO.set(d, Gm);
     return Gm;
@@ -1069,7 +1136,9 @@
       has('Any power of x', 'text', ['4 × 2³ = ' + fmtN(rate(PW[4], 2))]) &&
       has('x⁵ at x = 2', 'task', ['y = ' + fmtN(x5.fn(2))]) && has('x⁵ at x = 2', 'why', ['5 × 2⁴ = 5 × 16 = ' + fmtN(rate(x5, 2))]) &&
       has('x⁵ at x = 2', 'hints.nolower', ['5 × 2⁵ = ' + fmtN(5 * x5.fn(2))]) && has('x⁵ at x = 2', 'hints.nomult', ['2⁴ = ' + fmtN(Math.pow(2, 4))]) &&
-      has('A number in front', 'text', ['heights are ' + fmtN(GR.x3.fn(2)) + ' and ' + fmtN(stretched(5).fn(2)), 'climb at ' + fmtN(rate(GR.x3, 2)) + ' and ' + fmtN(rate(stretched(5), 2)), 'which is ' + fmtN(15 * GR.x3.fn(2))]) &&
+      has('A number in front', 'text', ['heights are ' + fmtN(GR.x3.fn(2)) + ' and ' + fmtN(stretched(5).fn(2)), 'climb at ' + fmtN(rate(GR.x3, 2)) + ' and ' + fmtN(rate(stretched(5), 2))]) &&
+      has('5x³ step by step', 'text', ['which is ' + fmtN(15 * GR.x3.fn(2)), '15 × 2² = 15 × 4 = ' + fmtN(rate(stretched(5), 2))]) &&
+      has('The power rule', 'text', ['4 × 2³ = 4 × 8 = ' + fmtN(rate(PW[4], 2))]) &&
       has('4x³ at x = 2', 'task', ['y = ' + fmtN(c4.fn(2))]) && has('4x³ at x = 2', 'why', ['12 × 2² = ' + fmtN(rate(c4, 2))]) &&
       has('4x³ at x = 2', 'hints.nolower', ['12 × 2³ = ' + fmtN(12 * Math.pow(2, 3))]) && has('4x³ at x = 2', 'hints.nomult', ['4 × 2² = ' + fmtN(4 * Math.pow(2, 2))]) &&
       has('Lifting a curve', 'text', ['climbing ' + fmtN(rate(LIFT0, 2)) + ' for every 1 across']) &&

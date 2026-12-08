@@ -98,13 +98,18 @@
 <script>
   // ---------- the graphs: an example rule f(x), or a table of example readings ----------
   // x, y: [from, to, tick step]; xu, yu: units; xn, yn: the axes' names; th: a table's row names.
+  // BV: the steady boat's example speed, metres a second; HEAD: the second boat's head start, metres.
+  // KM, HRS: an everyday trip, KM kilometres in HRS hours, to tie rise over run to speed.
+  const BV = 4, HEAD = 10, KM = 120, HRS = 2;
+  const fmtN = (v) => { let r = Math.round(v * 100) / 100; if (r === 0) r = 0; return String(r).replace('-', '−'); };
+  const fmtS = (v) => (v > 0 ? '+' : '') + fmtN(v);
   const GR = {
-    boat: { fn: (x) => 4 * x, rule: 'f(x) = 4x', x: [0, 6, 1], y: [0, 24, 4], xu: 's', yu: 'm', xn: 'x in seconds', yn: 'f(x) in metres' },
-    head100: { fn: (x) => 10 + 4 * x, rule: 'f(x) = 10 + 4x', x: [0, 6, 1], y: [0, 100, 20], xu: 's', yu: 'm', xn: 'x in seconds', yn: 'f(x) in metres' },
-    head: { fn: (x) => 10 + 4 * x, rule: 'f(x) = 10 + 4x', x: [0, 6, 1], y: [0, 40, 10], xu: 's', yu: 'm', xn: 'x in seconds', yn: 'f(x) in metres' },
+    boat: { fn: (x) => BV * x, rule: 'f(x) = ' + BV + 'x', x: [0, 6, 1], y: [0, 24, 4], xu: 's', yu: 'm', xn: 'x in seconds', yn: 'f(x) in metres' },
+    head100: { fn: (x) => HEAD + BV * x, rule: 'f(x) = ' + HEAD + ' + ' + BV + 'x', x: [0, 6, 1], y: [0, 100, 20], xu: 's', yu: 'm', xn: 'x in seconds', yn: 'f(x) in metres' },
+    head: { fn: (x) => HEAD + BV * x, rule: 'f(x) = ' + HEAD + ' + ' + BV + 'x', x: [0, 6, 1], y: [0, 40, 10], xu: 's', yu: 'm', xn: 'x in seconds', yn: 'f(x) in metres' },
     sq: { fn: (x) => x * x, rule: 'f(x) = x²', x: [0, 5, 1], y: [0, 25, 5], xu: 's', yu: 'm', xn: 'x in seconds', yn: 'f(x) in metres' },
     tank: { fn: (x) => 2 * (10 - x) * (10 - x), rule: 'f(x) = 2(10 − x)²', x: [0, 10, 2], minor: 1, y: [0, 200, 50], xu: 'min', yu: 'L', xn: 'x in minutes', yn: 'f(x) in litres' },
-    motor: { table: [[0, 15], [10, 30], [20, 44], [30, 56], [40, 66]], th: ['minutes', '°C'], x: [0, 40, 10], y: [0, 80, 20], xu: 'min', yu: '°C', xn: 'time in minutes', yn: 'winding temperature in °C' },
+    motor: { table: [[0, 15], [10, 30], [20, 44], [30, 56], [40, 66]], th: ['minutes', '°C'], x: [0, 60, 10], y: [0, 80, 20], xu: 'min', yu: '°C', xn: 'time in minutes', yn: 'winding temperature in °C' },
     cap: { table: [[2, 6], [6, 12]], th: ['seconds', 'volts'], x: [0, 8, 2], y: [0, 15, 5], xu: 's', yu: 'V', xn: 'time in seconds', yn: 'capacitor voltage in V' },
   };
   const val = (g, x) => (g.table ? g.table.find((r) => r[0] === x)[1] : g.fn(x));
@@ -112,63 +117,87 @@
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   // A SHOW step's tl is its timetable in seconds from when the screen opens. pts: where P and Q
   // open; glide: where they move to in the demonstration; one: a single point; drag: Dan can drag
-  // the points along the graph. A puzzle's opts are kinds of answer, worked from its own points:
+  // the points along the graph; steps: the working under the graph goes as numbered steps.
+  // A puzzle's opts are kinds of answer, worked from its own points:
   // right, origin (y ÷ x), flip (Δx ÷ Δy), level (the two readings averaged), sign (the minus
   // lost), nodiv (Δy not divided); for f(5), bracket ((10 + 4) × 5) and add (10 + 4 + 5).
+  // Every number in the words is worked here from the graphs above.
+  const CN = (g, p, q) => { const yp = val(g, p), yq = val(g, q); return { p: fmtN(p), q: fmtN(q), yp: fmtN(yp), yq: fmtN(yq), dy: fmtN(yq - yp), dx: fmtN(q - p), r: fmtN((yq - yp) / (q - p)), xu: g.xu, yu: g.yu }; };
+  // First / Next / Last for one chord, as the words say it.
+  const FNL = (c) => 'First, find the rise: `Δy = ' + c.yq + ' − ' + c.yp + ' = ' + c.dy + '` ' + c.yu + '. Next, find the run: `Δx = ' + c.q + ' − ' + c.p + ' = ' + c.dx + '` ' + c.xu +
+    '. Last, divide: `' + c.dy + ' ' + c.yu + ' ÷ ' + c.dx + ' ' + c.xu + ' = ' + c.r + '` ' + c.yu + ' per ' + c.xu + '.';
+  const F3 = GR.boat.fn(3), C13 = CN(GR.boat, 1, 3), C25 = CN(GR.boat, 2, 5), H15 = CN(GR.head, 1, 5), Q04 = CN(GR.sq, 0, 4), Q34 = CN(GR.sq, 3, 4), Q24 = CN(GR.sq, 2, 4);
+  const T05 = CN(GR.tank, 0, 5), T26 = CN(GR.tank, 2, 6), T510 = CN(GR.tank, 5, 10), M14 = CN(GR.motor, 10, 40), C26 = CN(GR.cap, 2, 6), Q12 = CN(GR.sq, 1, 2);
+  const SQV = [1, 2, 3, 4].map((x) => fmtN(GR.sq.fn(x)));
   const STEPS = [
     { show: true, name: 'A rule and its graph', g: 'boat', one: 3, drag: true, dur: 3.4,
       tl: { pts: 0.4, travel: [0.7, 1.3], guides: 2.0, labs: 2.2, rows: [2.4, 2.7] },
-      text: 'A boat leaves a buoy at a steady 4 metres a second, so after `x` seconds it is `4x` metres away. A rule like this, which takes one number and gives back one, is a *function*, written `f(x) = 4x` and read "f of `x`". `f(3)` means the rule applied to 3, so `f(3) = 4 × 3 = 12` m. Its graph plots each point `(x, f(x))`. Drag the point along it.' },
-    { kind: 'pick', name: 'A head start', g: 'head100', at: 5, ab: [10, 4], opts: ['bracket', 'add', 'right'],
-      task: 'A second boat starts 10 m out and adds the same 4 m every second, so `f(x) = 10 + 4x`. How far out is it after 5 s? Find `f(5)`.',
-      why: '`f(5)` means the rule with 5 in place of `x`. Multiply first, `4 × 5 = 20`, then add the 10 m it started with, `10 + 20 = 30` m. The point (5 s, 30 m) sits on its graph.',
-      hint: 'Not quite. Put 5 in place of `x`, multiply, then add.',
-      hints: { bracket: 'Not quite. That adds 10 and 4 first. Multiply `4 × 5` first, then add the 10.', add: 'Not quite. `4x` means 4 times `x`, so multiply 4 by 5.' } },
-    { show: true, name: 'A chord and its slope', g: 'boat', pts: [1, 3], glide: { to: [2, 5], t: 2.6, len: 1.0 }, drag: true, dur: 4.2,
-      tl: { pts: 0.4, chord: [0.7, 0.5], legs: 1.1, labs: 1.4, rows: [1.7, 2.0] },
-      read: 'Take two points on the graph, P at 1 s and Q at 3 s, and join them with a straight line, a *chord*. Δ, the Greek letter delta, means "change in". From P to Q, `Δx = 3 − 1 = 2` s and `Δy = 12 − 4 = 8` m, so `Δy ÷ Δx = 8 m ÷ 2 s = 4` m per s. That is the chord\'s *slope*. The picture has them moved on to 2 s and 5 s. That is 12 m over 3 s, still 4 m per s, because each second adds the same 4 m.',
-      text: 'Pick two points on the graph, P at 1 s and Q at 3 s, and join them with a straight line, a *chord*. Δ, the Greek letter delta, means "change in". From P to Q, `Δx = 3 − 1 = 2` s and `Δy = 12 − 4 = 8` m, so `Δy ÷ Δx = 8 m ÷ 2 s = 4` m per s. That is the chord\'s *slope*. Moved to 2 s and 5 s it is 12 m over 3 s, still 4 m per s, because each second adds the same 4 m. Drag P or Q to try others.' },
+      text: 'What is a *function*? It is a rule that answers one question: put a number in, what comes out? A boat leaves a buoy at a steady ' + BV + ' metres a second. After `x` seconds it is `' + BV + 'x` metres out. We write that as `f(x) = ' + BV + 'x`. Read it as "f of x equals ' + BV + ' times x". The graph plots each answer as a point, `(x, f(x))`. Drag the point along the line.',
+      read: 'What is a *function*? It is a rule that answers one question: put a number in, what comes out? A boat leaves a buoy at a steady ' + BV + ' metres a second. After `x` seconds it is `' + BV + 'x` metres out. We write that as `f(x) = ' + BV + 'x`. Read it as "f of x equals ' + BV + ' times x". The graph plots each answer as a point, `(x, f(x))`. The picture shows the point at 3 s, ' + fmtN(F3) + ' m out.' },
+    { show: true, name: 'Work out f(3)', g: 'boat', one: 3, steps: true, dur: 3.8,
+      tl: { pts: 0.4, guides: 0.7, labs: 0.9, rows: [1.4, 2.2, 3.0] },
+      text: 'How do you work out `f(3)`? Just put 3 in place of `x`. First, write the rule: `f(x) = ' + BV + 'x`. Next, put in 3. Since `' + BV + 'x` means ' + BV + ' times `x`, `f(3) = ' + BV + ' × 3`. Last, multiply: `f(3) = ' + fmtN(F3) + '` m. That is just ' + BV + ' m a second for 3 seconds. So the point (3 s, ' + fmtN(F3) + ' m) sits on the graph.' },
+    { kind: 'pick', name: 'A head start', g: 'head100', at: 5, ab: [HEAD, BV], opts: ['bracket', 'add', 'right'],
+      task: 'A second boat starts ' + HEAD + ' m out and adds the same ' + BV + ' m every second, so `f(x) = ' + HEAD + ' + ' + BV + 'x`. How far out is it after 5 s? Find `f(5)`.',
+      why: 'First, put 5 in place of `x`: `f(5) = ' + HEAD + ' + ' + BV + ' × 5`. Next, multiply, because BODMAS puts multiplying before adding: `f(5) = ' + HEAD + ' + ' + BV * 5 + '`. Last, add: `f(5) = ' + fmtN(GR.head.fn(5)) + '` m. The point (5 s, ' + fmtN(GR.head.fn(5)) + ' m) sits on its graph.',
+      hint: 'Not quite. Put 5 in place of `x`. Then multiply before you add, as BODMAS says.',
+      hints: { bracket: 'Not quite. That adds ' + HEAD + ' and ' + BV + ' first. Multiply `' + BV + ' × 5` first, then add the ' + HEAD + '.', add: 'Not quite. `' + BV + 'x` means ' + BV + ' times `x`, so multiply ' + BV + ' by 5.' } },
+    { show: true, name: 'What a chord is', g: 'boat', pts: [1, 3], terms: true, dur: 3.6,
+      tl: { pts: 0.4, chord: [0.7, 0.5], legs: 1.3, labs: 1.6, rows: [2.0, 2.5, 3.0] },
+      text: 'How steep is the line between two points? First, join them. Take P at ' + C13.p + ' s and Q at ' + C13.q + ' s on the boat\'s line. The straight line between them is a *chord*. Under it sits a right-angled triangle. Δ is delta. Read it as "change in". Δy reads "change in y". It is the rise, the change in distance. Δx reads "change in x". It is the run, the change in time.' },
+    { show: true, name: 'A chord and its slope', g: 'boat', pts: [1, 3], steps: true, dur: 4.2,
+      tl: { pts: 0.4, chord: [0.7, 0.5], legs: 1.1, labs: 1.4, rows: [1.8, 2.4, 3.0, 3.5] },
+      text: 'So how steep is the chord? Its *slope* is just rise over run: `slope = Δy ÷ Δx`. ' + FNL(C13) + ' That is just the boat\'s ' + BV + ' m a second: distance over time, like ' + KM + ' km in ' + HRS + ' hours is ' + fmtN(KM / HRS) + ' km per hour.' },
+    { show: true, name: 'Every chord agrees', g: 'boat', pts: [1, 3], glide: { to: [2, 5], t: 2.6, len: 1.0 }, steps: true, drag: true, dur: 4.2,
+      tl: { pts: 0.4, chord: [0.7, 0.4], legs: 1.0, labs: 1.2, rows: [1.4, 1.7, 2.0, 2.3] },
+      text: 'Does it matter which two points you take? On a straight line, no. Move P to ' + C25.p + ' s and Q to ' + C25.q + ' s. Now `Δy = ' + C25.yq + ' − ' + C25.yp + ' = ' + C25.dy + '` m and `Δx = ' + C25.q + ' − ' + C25.p + ' = ' + C25.dx + '` s. Rise over run is `' + C25.dy + ' m ÷ ' + C25.dx + ' s = ' + C25.r + '` m per s, the same as before. Each second adds the same ' + BV + ' m, so every chord agrees. Drag P or Q to see it hold.',
+      read: 'Does it matter which two points you take? On a straight line, no. Move P to ' + C25.p + ' s and Q to ' + C25.q + ' s. Now `Δy = ' + C25.yq + ' − ' + C25.yp + ' = ' + C25.dy + '` m and `Δx = ' + C25.q + ' − ' + C25.p + ' = ' + C25.dx + '` s. Rise over run is `' + C25.dy + ' m ÷ ' + C25.dx + ' s = ' + C25.r + '` m per s, the same as before. Each second adds the same ' + BV + ' m, so every chord agrees. The picture shows P at ' + C25.p + ' s and Q at ' + C25.q + ' s, still ' + C25.r + ' m per s.' },
     { kind: 'pick', name: 'Not from zero', g: 'head', pts: [1, 5], opts: ['origin', 'right', 'flip'],
-      task: 'The boat that started 10 m out is at 14 m after 1 s and 30 m after 5 s. What is `Δy ÷ Δx` from P to Q?',
-      why: 'From P to Q, `Δy = 30 − 14 = 16` m and `Δx = 5 − 1 = 4` s, so `Δy ÷ Δx = 16 m ÷ 4 s = 4` m per s, the same as the first boat. The 10 m head start lifts the whole line but leaves its slope alone.',
-      hint: 'Not quite. Subtract to find Δy and Δx, then divide.',
-      hints: { origin: 'Not quite. `30 ÷ 5` divides `y` by `x`. The 30 m includes the 10 m it had at the start.', flip: 'Not quite. That is `Δx ÷ Δy`, upside down. The unit, s per m, gives it away.' } },
-    { show: true, name: 'The line bends', g: 'sq', pts: [0, 4], morph: [0.5, 1.7], glide: { to: [3, 4], t: 2.5, len: 1.0 }, drag: true, dur: 4.1,
-      tl: { ref: 1.8 },
-      text: 'A boat pulling away from the quay speeds up. Say it covers `f(x) = x²` metres in `x` seconds, where `x²` means `x × x`, so its graph curves. From 0 s to 4 s it still gives 4 m per s, like the steady boat, but from 3 s to 4 s it gives `16 − 9 = 7` m per s. `Δy ÷ Δx` is the *average rate of change*, and on a curve it depends on which two points you pick.' },
+      task: 'The boat that started ' + HEAD + ' m out is at ' + H15.yp + ' m after ' + H15.p + ' s and ' + H15.yq + ' m after ' + H15.q + ' s. What is `Δy ÷ Δx` from P to Q?',
+      why: FNL(H15) + ' That is the same as the first boat. The ' + HEAD + ' m head start lifts the whole line but leaves its slope alone.',
+      hint: 'Not quite. Rise over run: subtract to find Δy and Δx from P, then divide.',
+      hints: { origin: 'Not quite. `' + H15.yq + ' ÷ 5` divides `y` by `x`. The ' + H15.yq + ' m includes the ' + HEAD + ' m it had at the start.', flip: 'Not quite. That is `Δx ÷ Δy`, run over rise. The unit, s per m, gives it away.' } },
+    { show: true, name: 'The line bends', g: 'sq', pts: [0, 4], morph: [0.5, 1.7], dur: 3.5,
+      tl: { ref: 1.8, labs: 2.2, rows: [2.5, 2.8] },
+      text: 'What if the boat speeds up? Say it covers `f(x) = x²` metres in `x` seconds. Read `x²` as "x squared". It just means `x × x`. After 1, 2, 3 and 4 s it is ' + SQV.slice(0, 3).join(', ') + ' and ' + SQV[3] + ' m out. It gains more each second, so the line bends into a curve. Yet from 0 s to 4 s it still goes ' + Q04.dy + ' m in ' + Q04.dx + ' s. That is ' + Q04.r + ' m per s, just like the steady boat.' },
+    { show: true, name: 'Chords differ', g: 'sq', pts: [3, 4], steps: true, drag: true, dur: 4.2,
+      tl: { pts: 0.4, chord: [0.7, 0.5], legs: 1.1, labs: 1.4, rows: [1.8, 2.4, 3.0, 3.5] },
+      text: 'What steady rate makes the same change between two points? That is the *average rate of change*, `Δy ÷ Δx`, the slope of their chord. Take ' + Q34.p + ' s to ' + Q34.q + ' s. ' + FNL(Q34) + ' From 0 s to 4 s it was ' + Q04.r + ' m per s. So on a curve, the answer depends on the two points. Drag P or Q.',
+      read: 'What steady rate makes the same change between two points? That is the *average rate of change*, `Δy ÷ Δx`, the slope of their chord. Take ' + Q34.p + ' s to ' + Q34.q + ' s. ' + FNL(Q34) + ' From 0 s to 4 s it was ' + Q04.r + ' m per s. So on a curve, the answer depends on the two points. The picture shows the chord from ' + Q34.p + ' s to ' + Q34.q + ' s, ' + Q34.r + ' m per s.' },
     { kind: 'pick', name: 'A chord on the curve', g: 'sq', pts: [2, 4], opts: ['right', 'level', 'origin'],
       task: 'On the speeding boat\'s curve, P is at 2 s and Q at 4 s. What is its average rate of change from P to Q?',
-      why: '`Δy = 16 − 4 = 12` m and `Δx = 4 − 2 = 2` s, so `Δy ÷ Δx = 12 m ÷ 2 s = 6` m per s. A boat going a steady 6 m per s would cover the same 12 m in those 2 s.',
-      hint: 'Not quite. Subtract to find Δy and Δx, then divide.',
-      hints: { origin: 'Not quite. `16 ÷ 4` divides Q\'s `y` by its `x`. Take both changes from P.', level: 'Not quite. That averages the two distances. It is an amount in metres, not a rate.' } },
-    { show: true, name: 'A falling graph', g: 'tank', pts: [0, 5], drag: true, dur: 3.6,
-      tl: { curve: [0.4, 1.0], pts: 1.4, chord: [1.7, 0.5], legs: 2.0, labs: 2.3, rows: [2.6, 2.9] },
-      text: 'A tank drains, so its graph falls. It holds 200 L at 0 min and 50 L at 5 min, so `Δy = 50 − 200 = −150` L, a minus because the later amount is the smaller. Then `Δy ÷ Δx = −150 L ÷ 5 min = −30` L per min, and the minus says it is emptying. Take both changes in the same order, later minus earlier. Drag P or Q.' },
+      why: FNL(Q24) + ' A boat going a steady ' + Q24.r + ' m per s would cover the same ' + Q24.dy + ' m in those ' + Q24.dx + ' s.',
+      hint: 'Not quite. Rise over run: subtract to find Δy and Δx, then divide.',
+      hints: { origin: 'Not quite. `' + Q24.yq + ' ÷ 4` divides Q\'s `y` by its `x`. Take both changes from P.', level: 'Not quite. That averages the two distances. It is an amount in metres, not a rate.' } },
+    { show: true, name: 'A falling graph', g: 'tank', pts: [0, 5], steps: true, drag: true, dur: 4.4,
+      tl: { curve: [0.4, 0.8], pts: 1.2, chord: [1.4, 0.4], legs: 1.7, labs: 1.9, rows: [2.2, 2.7, 3.2, 3.7] },
+      text: 'What if the graph falls? A tank drains from ' + T05.yp + ' L at 0 min to ' + T05.yq + ' L at 5 min. Take later minus earlier for both. ' + FNL(T05).replace('` L. Next', '` L. The later amount is smaller, so the rise has a minus. Next') + ' The minus says it is emptying. Drag P or Q.',
+      read: 'What if the graph falls? A tank drains from ' + T05.yp + ' L at 0 min to ' + T05.yq + ' L at 5 min. Take later minus earlier for both. ' + FNL(T05).replace('` L. Next', '` L. The later amount is smaller, so the rise has a minus. Next') + ' The minus says it is emptying. The picture shows that chord, ' + T05.r + ' L per min.' },
     { kind: 'pick', name: 'Emptying', g: 'tank', pts: [2, 6], opts: ['sign', 'nodiv', 'right'],
-      task: 'The tank holds 128 L at 2 min and 32 L at 6 min. What is its average rate of change from P to Q?',
-      why: 'Later minus earlier, `Δy = 32 − 128 = −96` L and `Δx = 6 − 2 = 4` min. So `Δy ÷ Δx = −96 L ÷ 4 min = −24` L per min, and the minus says the tank is emptying.',
+      task: 'The tank holds ' + T26.yp + ' L at 2 min and ' + T26.yq + ' L at 6 min. What is its average rate of change from P to Q?',
+      why: FNL(T26) + ' The minus says the tank is emptying.',
       hint: 'Not quite. Later minus earlier for both, then divide.',
-      hints: { sign: 'Not quite. Later minus earlier is `32 − 128`, a minus. A plus would mean filling.', nodiv: 'Not quite. −96 L is the change in the tank. Divide it by Δx, 4 min.' } },
-    { show: true, name: 'Readings in a table', g: 'motor', pts: [10, 40], dur: 3.9,
-      tl: { dots: [0.4, 0.25], hl: 1.6, pts: 1.8, chord: [2.0, 0.5], legs: 2.3, labs: 2.6, rows: [2.9, 3.2] },
-      text: 'Rates also come from readings. These are example temperatures of a motor winding as it warms up, plotted as dots. Take two rows, 30 °C at 10 min and 66 °C at 40 min. `Δy = 66 − 30 = 36` °C over `Δx = 40 − 10 = 30` min, so the average rate is `36 ÷ 30 = 1.2` °C per min. The chord joins the two rows used.' },
+      hints: { sign: 'Not quite. Later minus earlier is `' + T26.yq + ' − ' + T26.yp + '`, a minus. A plus would mean filling.', nodiv: 'Not quite. ' + T26.dy + ' L is the change in the tank. Divide it by Δx, ' + T26.dx + ' min.' } },
+    { show: true, name: 'Readings in a table', g: 'motor', pts: [10, 40], steps: true, dur: 4.5,
+      tl: { dots: [0.4, 0.2], hl: 1.4, pts: 1.6, chord: [1.8, 0.4], legs: 2.1, labs: 2.3, rows: [2.6, 3.0, 3.4, 3.8] },
+      text: 'Can you get a rate from readings, with no rule? Yes, just the same way. These are example temperatures of a motor winding as it warms up, plotted as dots. Take two readings, ' + M14.yp + ' °C at ' + M14.p + ' min and ' + M14.yq + ' °C at ' + M14.q + ' min. ' + FNL(M14) },
     { kind: 'pick', name: 'From two readings', g: 'cap', pts: [2, 6], opts: ['flip', 'right', 'origin'],
-      task: 'An example capacitor charging up reads 6 V at 2 s and 12 V at 6 s. What is its average rate of change between the two readings?',
-      why: '`Δy = 12 − 6 = 6` V and `Δx = 6 − 2 = 4` s, so `Δy ÷ Δx = 6 V ÷ 4 s = 1.5` V per s. Check it. 1.5 V per s for 4 s gives back the 6 V.',
-      hint: 'Not quite. Subtract to find Δy and Δx, then divide.',
-      hints: { origin: 'Not quite. `12 ÷ 6` divides a reading by its time. Subtract first, then divide.', flip: 'Not quite. That is `Δx ÷ Δy`, upside down. The rate is volts per second.' } },
+      task: 'An example capacitor charging up reads ' + C26.yp + ' V at 2 s and ' + C26.yq + ' V at 6 s. What is its average rate of change between the two readings?',
+      why: FNL(C26) + ' Check it: ' + C26.r + ' V per s for ' + C26.dx + ' s gives back the ' + C26.dy + ' V.',
+      hint: 'Not quite. Rise over run: subtract the readings and the times, then divide.',
+      hints: { origin: 'Not quite. `' + C26.yq + ' ÷ 6` divides a reading by its time. Subtract first, then divide.', flip: 'Not quite. That is `Δx ÷ Δy`, run over rise. The rate is volts per second.' } },
     { kind: 'pick', name: 'Two chords', g: 'sq', two: [[1, 2], [3, 4]], opts: ['early', 'agree', 'right'],
       task: 'On the speeding boat\'s curve, which chord is steeper, from 1 s to 2 s or from 3 s to 4 s?',
-      why: 'From 1 s to 2 s, `Δy = 4 − 1 = 3` m in 1 s, so 3 m per s. From 3 s to 4 s, `Δy = 16 − 9 = 7` m in 1 s, so 7 m per s. The boat covers more each second, so a chord further along is steeper.',
-      hint: 'Not quite. Find Δy for each chord.',
+      why: 'First, from 1 s to 2 s: `Δy = ' + Q12.yq + ' − ' + Q12.yp + ' = ' + Q12.dy + '` m in ' + Q12.dx + ' s, so ' + Q12.r + ' m per s. Next, from 3 s to 4 s: `Δy = ' + Q34.yq + ' − ' + Q34.yp + ' = ' + Q34.dy + '` m in ' + Q34.dx + ' s, so ' + Q34.r + ' m per s. Last, compare: ' + Q34.r + ' is more than ' + Q12.r + ', so the chord from 3 s to 4 s is steeper. The boat covers more each second.',
+      hint: 'Not quite. Both runs are ' + Q12.dx + ' s, so find the rise, Δy, for each chord.',
       hints: { early: 'Not quite. Both take 1 s. Find Δy for each and compare.', agree: 'Not quite. On a straight line they would, but this is a curve. Find Δy for each.' } },
     { kind: 'pick', name: 'Empty at last', g: 'tank', pts: [5, 10], opts: ['right', 'origin', 'sign'],
-      task: 'The tank holds 50 L at 5 min and is empty at 10 min. What is its average rate of change over those 5 minutes?',
-      why: '`Δy = 0 − 50 = −50` L and `Δx = 10 − 5 = 5` min, so `Δy ÷ Δx = −50 L ÷ 5 min = −10` L per min. The minus says it is emptying.',
+      task: 'The tank holds ' + T510.yp + ' L at 5 min and is empty at 10 min. What is its average rate of change over those 5 minutes?',
+      why: FNL(T510) + ' The minus says it is emptying.',
       hint: 'Not quite. Later minus earlier for both, then divide.',
-      hints: { sign: 'Not quite. Later minus earlier is `0 − 50`, a minus, because it is emptying.', origin: 'Not quite. `0 ÷ 10` divides the last reading by the clock time. Subtract first.' } },
+      hints: { sign: 'Not quite. Later minus earlier is `' + T510.yq + ' − ' + T510.yp + '`, a minus, because it is emptying.', origin: 'Not quite. `' + T510.yq + ' ÷ 10` divides the last reading by the clock time. Subtract first.' } },
   ];
-  const FINISH = 'The average rate of change between two points is `Δy ÷ Δx`, the change in `y` divided by the change in `x`. It is the slope of the chord joining them, in units of `y` per unit of `x`. On a straight line every chord agrees; on a curve, chords in different places generally differ; and a falling graph gives a minus.';
+  const FINISH = 'The average rate of change between two points is `Δy ÷ Δx`: rise over run. It is the slope of the chord joining them, in units of `y` per unit of `x`. On a straight line every chord agrees. On a curve, chords in different places can differ. A falling graph gives a minus.';
   // Sources the checks restate (the lesson's own).
   const OPENSTAX = 'https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change';
   const MCA = 'https://www.gov.uk/government/publications/second-engineer-written-examination-syllabuses/mathematics-written-examination-syllabus';
@@ -179,8 +208,6 @@
   const testing = () => document.documentElement.classList.contains('k-testing');
 
   // ---------- numbers and words ----------
-  const fmtN = (v) => { let r = Math.round(v * 100) / 100; if (r === 0) r = 0; return String(r).replace('-', '−'); };
-  const fmtS = (v) => (v > 0 ? '+' : '') + fmtN(v);
   const coord = (g, x, y) => '(' + fmtN(x) + ' ' + g.xu + ', ' + fmtN(y) + ' ' + g.yu + ')';
   const per = (g) => ' ' + g.yu + ' per ' + g.xu;
   const WORD = { m: 'metres', L: 'litres', V: 'volts', '°C': 'degrees' };
@@ -383,7 +410,7 @@
     if (GEO.has(d)) return GEO.get(d);
     const g = GR[d.g], G = { g, tagY: 20 };
     G.nameY = (g.table ? 66 : 30) + 12; G.PT = G.nameY + 30; G.PB = G.PT + PH; G.rowsY = G.PB + 42;
-    G.H = Math.ceil(G.rowsY + 26 * (d.two || !(g.table || d.one != null || d.at != null) ? 3 : 2) + 10);
+    G.H = Math.ceil(G.rowsY + 26 * (d.steps ? (d.one != null ? 3 : 4) : d.two || !(g.table || d.one != null || d.at != null) ? 3 : 2) + 10);
     GEO.set(d, G);
     return G;
   }
@@ -404,7 +431,7 @@
     text(12, G.nameY, g.yn, 'aname', 'start');
     text(PR + 8, G.PB + 38, g.xn, 'aname', 'end');
   }
-  // A table of readings over the graph, the two rows used highlighted.
+  // A table of readings over the graph, the two readings used highlighted.
   function drawTable(d, G, used, a) {
     const g = G.g, n = g.table.length, x0 = 80, w = Math.min(68, (332 - x0) / n);
     used.forEach((xv) => { const k = g.table.findIndex((r) => r[0] === xv); part(a, 0, () => rect('thl', x0 + k * w + 3, 4, w - 6, 56, 6)); });
@@ -429,7 +456,8 @@
     });
     if (a.pts > 0) { part(a.pts, 0, () => { if (o.halo) AV.push(circle('halo', px, py, 13), circle('halo', qx, qy, 13)); AV.push(circle('pt', px, py, 7), circle('pt', qx, qy, 7)); }); REC.pts.push([px, py], [qx, qy]); }
     if (o.names) {
-      queue(Math.min(a.pts, a.ptLab), up ? [{ x: px - 11, y: py + 5, text: 'P', anchor: 'end' }, { x: qx - 9, y: qy - 9, text: 'Q', anchor: 'end' }]
+      // On the y axis, P's name sits above and left of its dot, clear of the axis numbers.
+      queue(Math.min(a.pts, a.ptLab), up ? [px - PL < 4 ? { x: px - 5, y: py - 12, text: 'P', anchor: 'end' } : { x: px - 11, y: py + 5, text: 'P', anchor: 'end' }, { x: qx - 9, y: qy - 9, text: 'Q', anchor: 'end' }]
         : [px - PL > 24 ? { x: px - 10, y: py - 8, text: 'P', anchor: 'end' } : { x: px + 9, y: py - 9, text: 'P', anchor: 'start' }, { x: qx + 9, y: qy - 9, text: 'Q', anchor: 'start' }]);
     }
     if (o.legText) {
@@ -492,8 +520,10 @@
     part(vis(tl.pts), 0, () => { if (d.drag && !finished) AV.push(circle('halo', px, py, 13)); AV.push(circle('pt', px, py, 7)); });
     REC.pts.push([px, py]);
     queue(vis(tl.labs), [{ x: px - 10, y: py - 9, text: coord(g, xv, yv), anchor: 'end' }]);
-    RW.push({ s: 'f(' + xv + ') = 4 × ' + xv + ' = ' + fmtN(yv) + ' ' + g.yu, big: true, t: tl.rows[0] },
-      { s: xv === 0 ? 'At 0 s it is still at the buoy' : 'After ' + xv + ' s it is ' + fmtN(yv) + ' m from the buoy', soft: true, t: tl.rows[1] });
+    // Screen 1 asks the rule a question, in and out; screen 2 works f(x) out as numbered steps.
+    if (d.steps) RW.push({ s: '1  Write the rule: ' + g.rule, t: tl.rows[0] }, { s: '2  Put in ' + xv + ': f(' + xv + ') = ' + BV + ' × ' + xv, t: tl.rows[1] },
+      { s: '3  Multiply: f(' + xv + ') = ' + fmtN(yv) + ' ' + g.yu, big: true, t: tl.rows[2] });
+    else RW.push({ s: 'Put in x = ' + xv + ' ' + g.xu, soft: true, t: tl.rows[0] }, { s: 'Out comes f(' + xv + ') = ' + fmtN(yv) + ' ' + g.yu, big: true, t: tl.rows[1] });
     return [[px, py, xv]];
   }
   // A demonstration with a chord: the points arrive, the chord grows, the triangle and working follow.
@@ -504,11 +534,23 @@
     if (g.table) g.table.forEach((r, k) => part(vis(tl.dots ? tl.dots[0] + k * tl.dots[1] : null), 0, () => AV.push(circle('dot', X(G, r[0]), Y(G, r[1]), 5))));
     const ch = tl.chord;
     drawChord(G, c, lv, { pts: vis(tl.pts), chord: vis(ch ? ch[0] : null), grow: ch ? arr(ch[0], ch[1]) : 1, legs: vis(tl.legs), ptLab: gs.la(tl.labs), legLab: gs.la(tl.labs) },
-      { names: true, coords: !g.table, legText: legValues(g, lv), halo: !!d.drag && !finished });
+      { names: true, coords: !g.table, legText: d.terms ? ['Δx, the run', 'Δy, the rise'] : legValues(g, lv), halo: !!d.drag && !finished });
     const cr = chordRows(g, lv.xp, lv.yp, lv.xq, lv.yq), rt = tl.rows || [null, null];
+    // The chord's sides named, read out in words; the slope comes on the next screen.
+    if (d.terms) {
+      ['Δ reads "change in"', 'Δy: the rise, the change in distance', 'Δx: the run, the change in time'].forEach((s, k) => RW.push({ s, t: rt[k], a: gs.la(rt[k]) }));
+      return [];
+    }
     REC.rate = cr.rate;
-    if (!g.table) RW.push({ s: ptsRow(g, lv), soft: true, t: tl.labs, a: gs.la(tl.labs) });
-    cr.rows.forEach((r, k) => RW.push(Object.assign({ t: rt[k], a: gs.la(rt[k]) }, r)));
+    // A worked example goes as numbered steps: the rise, the run, then divide.
+    if (d.steps) {
+      [{ s: '1  Find the rise: Δy = ' + fmtN(lv.yq) + ' − ' + fmtN(lv.yp) + ' = ' + fmtN(lv.yq - lv.yp) + ' ' + g.yu },
+        { s: '2  Find the run: Δx = ' + fmtN(lv.xq) + ' − ' + fmtN(lv.xp) + ' = ' + fmtN(lv.xq - lv.xp) + ' ' + g.xu },
+        { s: '3  Divide: ' + cr.rows[0].s }, cr.rows[1]].forEach((r, k) => RW.push(Object.assign({ t: rt[k], a: gs.la(rt[k]) }, r)));
+    } else {
+      if (!g.table) RW.push({ s: ptsRow(g, lv), soft: true, t: tl.labs, a: gs.la(tl.labs) });
+      cr.rows.forEach((r, k) => RW.push(Object.assign({ t: rt[k], a: gs.la(rt[k]) }, r)));
+    }
     const cp = curPts(d, st);
     return d.drag ? [[X(G, c.xp), Y(G, c.yp), cp[0]], [X(G, c.xq), Y(G, c.yq), cp[1]]] : [];
   }
@@ -553,7 +595,8 @@
   // Two chords on the curve, drawn once the answer is checked.
   function drawTwo(d, st, G, fn, RW) {
     const g = G.g, done = st.res === 'right' || st.res === 'wrong', xs = [].concat(...d.two);
-    queue(1, xs.map((x) => ({ x: X(G, x) - 10, y: Y(G, fn(x)) + 5, text: fmtN(fn(x)) + ' ' + g.yu, anchor: 'end' })));
+    // Each value sits above and left of its dot, where the rising curve leaves room.
+    queue(1, xs.map((x) => ({ x: X(G, x) - 9, y: Y(G, fn(x)) - 12, text: fmtN(fn(x)) + ' ' + g.yu, anchor: 'end' })));
     const rs = d.two.map(([p, q]) => { const dy = fn(q) - fn(p), dx = q - p; return { p, q, r: dy / dx, s: p + ' ' + g.xu + ' to ' + q + ' ' + g.xu + ': ' + fmtN(dy) + ' ' + g.yu + ' ÷ ' + fmtN(dx) + ' ' + g.xu + ' = ' + fmtN(dy / dx) + per(g) }; });
     const early = st.res === 'wrong' && st.pick === 'early', agree = st.res === 'wrong' && st.pick === 'agree';
     if (done) d.two.forEach(([p, q], n) => {
@@ -708,7 +751,7 @@
 
   // ---------- known answers, worked out by hand ----------
   const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
-  const CH = STEPS.map((d, i) => i).filter((i) => STEPS[i].show && STEPS[i].pts);
+  const CH = STEPS.map((d, i) => i).filter((i) => STEPS[i].show && STEPS[i].pts && !STEPS[i].terms);
   const solvedSt = (i) => Object.assign(blank(), { pick: 'right', res: 'right' });
   const wrongSt = (i, o) => Object.assign(blank(), { pick: o, res: 'wrong' });
   const close = (a, b, tol) => Math.abs(a - b) <= (tol || 1e-9) * Math.max(1, Math.abs(a), Math.abs(b));
@@ -756,7 +799,7 @@
   });
   K.check('The example readings give 66 − 30 = 36 °C over 40 − 10 = 30 min, 1.2 °C per min, and 12 − 6 = 6 V over 4 s, 1.5 V per s, as the working under each table\'s graph says', () => {
     const a = drawn(idx('Readings in a table'), blank()), b = drawn(idx('From two readings'), solvedSt(idx('From two readings')));
-    return rate(GR.motor, 10, 40) === 1.2 && rate(GR.cap, 2, 6) === 1.5 && a.rows.join('|') === 'Δy ÷ Δx = 36 °C ÷ 30 min|Slope of the chord = 1.2 °C per min' &&
+    return rate(GR.motor, 10, 40) === 1.2 && rate(GR.cap, 2, 6) === 1.5 && a.rows.join('|') === '1  Find the rise: Δy = 66 − 30 = 36 °C|2  Find the run: Δx = 40 − 10 = 30 min|3  Divide: Δy ÷ Δx = 36 °C ÷ 30 min|Slope of the chord = 1.2 °C per min' &&
       b.rows.join('|') === 'Δy ÷ Δx = 6 V ÷ 4 s|Slope of the chord = 1.5 V per s';
   });
   K.check('Every puzzle offers three different answers and accepts only the right one; each wrong answer is the slip it stands for, worked from the same points: 70 m and 19 m against 30 m; 6 m per s and 0.25 s per m against 4 m per s; 10 m and 4 m per s against 6 m per s; +24 L per min and −96 L against −24 L per min; 0.67 s per V and 2 V per s against 1.5 V per s; and 0 and +10 L per min against −10 L per min', () => {
@@ -776,6 +819,12 @@
       const rightOk = ok.bad === 0 && ok.rows.some((r) => r.slice(-end.length) === end);
       return preOk && rightOk && d.opts.filter((k) => k !== 'right').every((k) => drawn(i, wrongSt(i, k)).bad > 0);
     }));
+  K.check('The screen that names a chord draws it as a straight line from P to Q with its triangle, its sides read only "Δx, the run" and "Δy, the rise" with no values and no slope, and the next screen works the slope of that same chord', () => {
+    const i = idx('What a chord is'), d = STEPS[i], h = drawn(i, blank()), c = h.chord, nx = STEPS[i + 1];
+    return !!c && h.pts.length === 2 && close(c.px, h.pts[0][0], 1e-6) && close(c.qy, h.pts[1][1], 1e-6) && h.labs.indexOf('Δx, the run') >= 0 && h.labs.indexOf('Δy, the rise') >= 0 &&
+      h.labs.every((s) => !/Δ[xy] =/.test(s) && s.indexOf(' per ') < 0) && h.rate === null && h.rows.every((r) => r.indexOf('÷') < 0) &&
+      nx.name === 'A chord and its slope' && nx.pts.join() === d.pts.join() && CH.indexOf(i + 1) >= 0;
+  });
   K.check('Dragging keeps each point on a whole number inside the axes, with P always left of Q', () => {
     const b = GR.boat;
     return clampPt([1, 3], 0, 5, b).join() === '2,3' && clampPt([1, 3], 1, 0, b).join() === '1,2' && clampPt([1, 3], 1, 9, b).join() === '1,6' &&

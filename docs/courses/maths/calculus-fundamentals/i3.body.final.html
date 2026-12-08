@@ -31,7 +31,7 @@
   .scene .dot { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.5; }
   .scene .dot.now { stroke: var(--k-ink); stroke-width: 2; }
   .scene .drop { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 2 4; }
-  .scene .ref { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-dasharray: 7 5; }
+  .scene .ref { fill: none; stroke: var(--k-accent); stroke-opacity: .3; stroke-width: 2.5; stroke-linecap: round; }
   .scene .tri { stroke: var(--k-amber-line); stroke-width: 2.5; stroke-linecap: round; }
   /* The growing square: the old square, two strips and a corner. */
   .scene .sqA { fill: var(--k-fill1); stroke: var(--k-strong); stroke-width: 1.5; }
@@ -81,7 +81,7 @@
   }
 </style>
 
-<p class="lead">Two graphs sharing one x: above, an example speeding boat, f(x) = x² metres after x seconds; below, its slope at each moment.</p>
+<p class="lead">A curve above and its slope at each point below, and a growing square that shows why.</p>
 
 <div class="pz" id="pz">
   <div id="prog"></div>
@@ -121,6 +121,8 @@
   const sqr = { fn: (x) => x * x };
   const HS = [1, 0.5, 0.1, 0.01];
   const SQ3 = { x: 3, scale: 42, unit: '' }, SQ5 = { x: 5, scale: 34, unit: '' }, PLATE = { x: 20, scale: 8.5, unit: ' cm', fixedW: 16 };
+  // The square drawn with letters (sym), and an example square hatch of side 1.5 m.
+  const SQX = { x: 3, scale: 42, unit: '', fixedW: 30, sym: true }, HATCH = { x: 1.5, scale: 80, unit: ' m', fixedW: 16 };
   const sqGrow = (x, h) => (x + h) * (x + h) - x * x;   // the new square minus the old
   const strips = (x, h) => 2 * x * h;
   const corner = (h) => h * h;
@@ -152,21 +154,33 @@
   }
   const lineName = (g) => 'f′(x) = ' + fmtN(K2(g)) + 'x' + (rate(g, 0) ? ' − ' + fmtN(-rate(g, 0)) : '');
 
+  // The words of the demonstrations, worked from the rules above. A screen Dan can drag on has a
+  // read-through sentence (read) that says what its finished picture shows instead of asking him to drag.
+  const N = fmtN;
+  const lst = (vs) => vs.slice(0, -1).map(N).join(', ') + ' and ' + N(vs[vs.length - 1]);
+  const W_STOPS = `How fast is the boat going at each moment? Last time you found ${N(rate(bo, 3))} m per s at 3 s. The boat is still \`f(x) = x²\` metres after \`x\` seconds. P sits on its graph with the dashed tangent. Its slope is the number the chords settle on: ${N(rate(bo, 1))} m per s at 1 s, ${N(rate(bo, 2))} at 2 s and ${N(rate(bo, 3))} at 3 s. Each slope drops a dot on the graph below, as high as the slope.`;
+  const W_RULE = `Its dots line up on a straight line through zero. Rise over run, that line rises ${N(K2(bo))} for every 1 across. So each dot is just ${N(K2(bo))} times its \`x\`. At \`x\` seconds the boat is doing \`2x\` metres per second. That rule is written \`f′(x) = 2x\`, read 'f dash of x equals 2x'.`;
+  const W_SHRINK = `What happens as \`h\` shrinks? The slope is \`2x + h\`, so the leftover \`h\` shrinks with it. Take \`x = ${N(SQ3.x)}\`, where the slope is \`${N(2 * SQ3.x)} + h\`. Steps of ${lst(HS)} give slopes of ${lst(HS.map((h) => sqGrow(SQ3.x, h) / h))}, settling on ${N(rate(sqr, SQ3.x))}. That is just \`2 × ${N(SQ3.x)}\`. So the slope of \`x²\` at \`x\` is \`2x\`.`;
+  const W_LEFT = `The boat has no time before 0 s, so take the plain curve \`y = x²\`. What happens left of zero? There the curve falls as \`x\` grows, so its slopes are below zero. The rule \`2x\` still holds, because \`(x + h)² = x² + 2xh + h²\` for any \`x\`. Take \`x = −2\`. A plus times a minus gives a minus, so \`f′(−2) = 2 × −2 = ${N(rate(pl, -2))}\`. Its dot sits below the axis, though the curve itself is at ${N(pl.fn(-2))}.`;
+  const W_LINE = `What is the slope of a straight line? It is the same everywhere. So its derivative is just that slope, at every \`x\`. Take an example steady boat, \`f(x) = 4x\` metres after \`x\` seconds. It gains ${N(rate(sd, 1))} m every second. Its tangent lies along the line itself, so every dot sits at ${N(rate(sd, 1))}. So \`f′(x) = ${N(rate(sd, 2))}\`, a flat line on the graph below.`;
+
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   // A SHOW step on the graphs draws a tour: P travels (legs) and its slope drops onto the graph
-  // below, at each stop (stops) or all the way (sweep). A puzzle's o lists its answers: right, and
-  // each slip with the working it shows (rows) and what it draws: a guide to P's height (height), a
-  // dot at the wrong slope (dot), a wrong line of slopes (line), or a mark on the square (sq).
+  // below, at each stop (stops) or all the way (sweep); or (drawUse) it puts one x into the rule as
+  // numbered steps. A puzzle's o lists its answers: right, and each slip with the working it shows
+  // (rows) and what it draws: a guide to P's height (height), a dot at the wrong slope (dot), a
+  // wrong line of slopes (line), or a mark on the square (sq).
   const STEPS = [
     { show: true, kind: 'graph', name: 'Slopes at 1, 2 and 3 s', g: 'boat', dn: 'slope of the tangent, m per s', drag: true, dur: 4.0, rows: 2, draw: drawTour,
       tour: { mode: 'stops', x0: 1, legs: [{ to: 2, t: 1.3, len: 0.6 }, { to: 3, t: 2.7, len: 0.6 }], drops: [0.6, 2.0, 3.4] },
       rowsAt: (x) => [{ s: 'P ' + coord(bo, x), soft: true }, { s: 'Slope of the tangent at P = ' + rateS(bo, rate(bo, x)), big: true }],
-      text: 'The speeding boat again: `f(x) = x²` metres after `x` seconds. P sits on its graph with the dashed tangent, whose slope is the number the chords from P settle on: 2 m per s at 1 s, 4 at 2 s and 6 at 3 s. Each slope drops a dot on the graph below, at the same `x` and as high as the slope. Drag P along the curve to drop more.' },
+      text: W_STOPS + ' Drag P along the curve to drop more.',
+      read: W_STOPS + ` The picture shows dots at ${lst([1, 2, 3].map((x) => rate(bo, x)))} below 1, 2 and 3 s.` },
     { kind: 'graph', name: 'The slope at 4 s', g: 'boat', dn: 'slope of the tangent, m per s', p: 4, rows: 3, known: { dots: [1, 2, 3] }, opts: ['height', 'right', 'last'],
       task: 'P is now at `4 s`, where `f(4) = 16 m`. Chords from P read `0.81 ÷ 0.1 = 8.1 m per s` over `0.1 s`, and `0.0801 ÷ 0.01 = 8.01` over `0.01 s`. How high will P\'s dot sit on the graph below?',
-      why: 'The chords read 8.1 and 8.01, each above 8 by its gap, so they settle on 8. The slope at 4 s is 8 m per s, and P\'s dot sits at 8, in line with 2, 4 and 6. The 16 m is how far the boat has gone.',
-      hint: 'Not quite. Where are the chords settling?',
-      hints: { height: 'Not quite. 16 m is how far the boat has gone, the height of P itself. Its dot shows how fast it is going.', last: 'Not quite. 8.01 m per s is still a chord over 0.01 s. Where are the chords settling?' },
+      why: `Each chord sits above the slope by just its gap. First, take the gap off the first chord: \`${N(slope(bo, 4, 4.1))} − 0.1 = ${N(slope(bo, 4, 4.1) - 0.1)}\`. Next, take the gap off the second: \`${N(slope(bo, 4, 4.01))} − 0.01 = ${N(slope(bo, 4, 4.01) - 0.01)}\`. Last, both give ${N(rate(bo, 4))}, so the slope at 4 s is ${N(rate(bo, 4))} m per s. P's dot sits at ${N(rate(bo, 4))}, in line with ${lst([1, 2, 3].map((x) => rate(bo, x)))}. The ${N(bo.fn(4))} m is how far the boat has gone.`,
+      hint: 'Not quite. Each chord sits above the slope by its gap. Take 0.1 off 8.1 first.',
+      hints: { height: 'Not quite. 16 m is how far the boat has gone, the height of P itself. Its dot shows how fast it is going.', last: 'Not quite. 8.01 m per s is still a chord, 0.01 s wide. Take its gap off to see where the chords settle.' },
       pre: ['P ' + coord(bo, 4), 'Chords from P: ' + fmtN(slope(bo, 4, 4.1)) + ' and ' + rateS(bo, slope(bo, 4, 4.01)), 'Slope at 4 s = ?'],
       right: ['P ' + coord(bo, 4), 'The chords settle on ' + rateS(bo, rate(bo, 4)), 'Slope at 4 s = ' + rateS(bo, rate(bo, 4))],
       o: {
@@ -178,11 +192,16 @@
       tour: { mode: 'sweep', x0: 0, legs: [{ to: 5, t: 0.8, len: 2.0 }], labT: 3.0, labAt: [3.55, 8.7, 'end'], triT: 3.3 }, lineLab: () => lineName(bo),
       rowsAt: (x, end) => (end ? [{ s: 'The dots rise ' + fmtN(K2(bo)) + ' for every 1 across', soft: true }, { s: lineName(bo), big: true }]
         : [{ s: 'P ' + coord(bo, x), soft: true }, { s: fdash(bo, x), big: true }]),
-      text: 'Sweep P along the whole graph and its dots line up on a straight line through zero that rises 2 for every 1 across. So at `x` seconds the boat is doing `2x` metres per second. That rule is a function in its own right, the *derivative* of f, written `f′(x)` and read \'f dash of x\' or \'f prime\'. Put in a time, `x`, and it gives back the slope there.' },
+      text: 'Is there one rule for every moment? Watch P sweep the whole graph. ' + W_RULE + ' Drag P to test it anywhere.',
+      read: 'Is there one rule for every moment? P sweeps the whole graph. ' + W_RULE + ' The picture shows the dots on that line, rising 2 for every 1 across.' },
+    { show: true, kind: 'graph', name: 'Put a number in', g: 'boat', at: 3, trail: [0, 4], labAt: [2.8, 7.4, 'end'], dur: 3.6, rows: 3, draw: drawUse,
+      tl: { trail: 0.4, tan: 0.8, drop: 1.1, dot: 1.5, rows: [1.9, 2.4, 2.9] },
+      steps: (g, x) => ['1  Write the rule: ' + lineName(g), '2  Put in ' + N(x) + ': f′(' + N(x) + ') = ' + N(K2(g)) + ' × ' + N(x), '3  Multiply: f′(' + N(x) + ') = ' + rateS(g, rate(g, x))],
+      text: `What is the *derivative*? It is just a rule that answers: how steep is f here? You write it \`f′(x)\`. Put in an \`x\` and it gives back the slope there. Take 3 s. First, write the rule: \`f′(x) = 2x\`. Next, put in 3: \`f′(3) = 2 × 3\`. Last, multiply: \`f′(3) = ${N(rate(bo, 3))}\` m per s. The curve is at ${N(bo.fn(3))} m there. The ${N(rate(bo, 3))} is how steeply it climbs.` },
     { kind: 'graph', name: 'At 5 s', g: 'boat', p: 5, rows: 3, known: { trail: [0, 4], lab: lineName(bo), labAt: [2.8, 7.4, 'end'] }, opts: ['height', 'right', 'add'],
       task: 'The dots follow `f′(x) = 2x`. P is at 5 s. How fast is the boat going at that moment, the height of P\'s dot below?',
-      why: '`f′(5) = 2 × 5 = 10` m per s, so P\'s dot sits at 10, on the line. 25 m is f(5), how far the boat has gone, and `5 + 2 = 7` adds where `2x` multiplies.',
-      hint: 'Not quite. Put 5 into the rule for the slope.',
+      why: `First, write the rule: \`f′(x) = 2x\`. Next, put in 5: \`f′(5) = 2 × 5\`. Last, multiply: \`2 × 5 = ${N(rate(bo, 5))}\` m per s. P's dot sits at ${N(rate(bo, 5))}, on the line. ${N(bo.fn(5))} m is f(5), how far the boat has gone. And \`5 + 2 = ${N(5 + K2(bo))}\` adds where \`2x\` multiplies.`,
+      hint: 'Not quite. Write the rule, `f′(x) = 2x`, then put 5 in for `x`.',
       hints: { height: 'Not quite. `5 × 5 = 25` m is f(5), how far it has gone. Put 5 into f′ instead.', add: 'Not quite. `2x` means 2 × `x`, not 2 + `x`.' },
       pre: ['P ' + coord(bo, 5), 'f′(5) = ?'],
       right: ['P ' + coord(bo, 5), fdash(bo, 5)],
@@ -191,13 +210,22 @@
         height: { t: amt(bo, bo.fn(5)), mark: { height: true }, rows: ['5 × 5 = ' + amt(bo, bo.fn(5)) + ' is f(5), the distance', 'Not the slope, f′(5)'] },
         add: { t: rateS(bo, 5 + K2(bo)), mark: { dot: { v: 5 + K2(bo), text: '5 + ' + fmtN(K2(bo)) } }, rows: ['5 + ' + fmtN(K2(bo)) + ' = ' + rateS(bo, 5 + K2(bo)) + ' adds', 'But 2x means 2 × x'] },
       } },
-    { show: true, kind: 'square', name: 'Why 2x: a growing square', tag: 'A square of side x, grown by h', sq: SQ3, slider: true, dur: 4.7, rows: 3, draw: drawS5,
-      growT: 0.7, rowT: 1.2, gl: [{ t: 1.8, len: 0.45 }, { t: 2.7, len: 0.45 }, { t: 3.6, len: 0.45 }],
-      text: 'Why `2x`? `x²` is `x × x`, the area of a square of side `x`. Grow the side by a small step `h` and the new square is the old one plus two strips, each `x` by `h`, and a corner `h` by `h`: a growth of `2xh + h²`. That is how far `y = x²` climbs from `x` to `x + h`, so the chord\'s slope is the growth ÷ `h`. Each strip, `x` by `h`, divided by `h` leaves `x`, and the corner, `h` by `h`, divided by `h` leaves `h`, so the slope is `2x + h`. Shrink `h`: at `x = 3` it reads 7, 6.5, 6.1 and 6.01, settling on 6.' },
+    { show: true, kind: 'square', name: 'Grow the square', tag: 'A square of side x, grown by h', sq: SQX, dur: 3.6, rows: 3, draw: drawSq,
+      tl: { grow: 0.5, pieces: 1.1, rows: [1.5, 2.2, 2.9] },
+      lines: ['1  Two strips: 2 × x × h = 2xh', '2  The corner: h × h = h²', '3  Add them: growth = 2xh + h²'],
+      text: 'Why is the rule `2x`? Think of `x²` as a square. It is `x × x`, the area of a square of side `x`. Grow the side by a small step `h`. It is the same box you use to multiply out brackets. First, two strips appear, each `x` by `h`: together `2xh`. Next, a small corner, `h` by `h`: that is `h²`. Last, add them: the area grows by `2xh + h²`.' },
+    { show: true, kind: 'square', name: 'Divide by h', tag: 'Rise over run: the growth ÷ h', sq: SQX, dur: 3.6, rows: 5, draw: drawSq,
+      tl: { grow: null, pieces: 0.4, ok: 1.3, rows: [0.6, 1.2, 1.6, 2.4, 2.9] },
+      lines: ['Slope = (2xh + h²) ÷ h', '1  Strips ÷ h: 2xh ÷ h = 2x', 'Slope = 2x + h² ÷ h', '2  Corner ÷ h: h² ÷ h = h', 'Slope = 2x + h'],
+      text: 'How steep is `y = x²` from `x` to `x + h`? Use rise over run. `y` is the square\'s area, so `y` climbs by just the growth. The rise is the growth, `2xh + h²`. The run is the step, `h`. Dividing an area by its width leaves its length. First, the strips: `2xh ÷ h = 2x`. Last, the corner: `h² ÷ h = h`. So the chord\'s slope is `2x + h`.' },
+    { show: true, kind: 'square', name: 'Why 2x: a growing square', tag: 'A square of side x, grown by h', sq: SQ3, slider: true, dur: 4.2, rows: 4, draw: drawS5,
+      growT: 0.7, rowT: 1.0, gl: [{ t: 1.5, len: 0.45 }, { t: 2.3, len: 0.45 }, { t: 3.1, len: 0.45 }],
+      text: W_SHRINK + ' Move the slider to try each step.',
+      read: W_SHRINK + ` The picture shows the table filled in, settling on ${N(rate(sqr, SQ3.x))}.` },
     { kind: 'square', name: 'A side of 5', tag: 'A square of side 5, grown by 0.1', sq: SQ5, h: 0.1, rows: 3, opts: ['nodiv', 'right', 'nocorner'],
       task: 'A square of side 5 grows by `h = 0.1`. Its two strips add `2 × 5 × 0.1 = 1` and its corner `0.1 × 0.1 = 0.01`. What is the slope of the chord on `y = x²` from 5 to 5.1, the growth ÷ `h`?',
-      why: 'The growth is `1 + 0.01 = 1.01`, and `1.01 ÷ 0.1 = 10.1`. That is `2x + h` at `x = 5`: 10 plus the step itself, so it settles on 10 as `h` shrinks.',
-      hint: 'Not quite. Add the strips and the corner, then divide by `h`.',
+      why: `Use rise over run. First, add the strips and the corner: \`${N(strips(5, 0.1))} + ${N(corner(0.1))} = ${N(sqGrow(5, 0.1))}\`. That is the rise. Next, the run is the step, \`h = 0.1\`. Last, divide: \`${N(sqGrow(5, 0.1))} ÷ 0.1 = ${N(sqGrow(5, 0.1) / 0.1)}\`. That is \`2x + h\` at \`x = 5\`: ${N(rate(sqr, 5))} plus the step itself.`,
+      hint: 'Not quite. Rise over run. First add the strips and the corner to get the rise.',
       hints: { nodiv: 'Not quite. 1.01 is the growth, an area. Divide it by `h`.', nocorner: 'Not quite. `1 ÷ 0.1` leaves out the corner. Add it to the strips first.' },
       pre: ['Side x = 5, h = 0.1', 'Growth ÷ h = ?'],
       right: ['Side x = 5, h = 0.1', 'Growth = ' + fmtN(strips(5, 0.1)) + ' + ' + fmtN(corner(0.1)) + ' = ' + fmtN(sqGrow(5, 0.1)), 'Slope = ' + fmtN(sqGrow(5, 0.1)) + ' ÷ 0.1 = ' + fmtN(sqGrow(5, 0.1) / 0.1)],
@@ -209,12 +237,13 @@
     { show: true, kind: 'graph', name: 'Left of zero', g: 'plain', drag: true, dur: 3.8, rows: 2, draw: drawTour, ref: true, refAt: [0.25, 4.6, 'start'],
       tour: { mode: 'sweep', x0: 3, pre: [0, 3], legs: [{ to: 0, t: 0.8, len: 1.0 }, { to: -2, t: 2.4, len: 0.9 }] },
       rowsAt: (x) => [{ s: 'P ' + coord(pl, x), soft: true }, { s: fdash(pl, x), big: true }],
-      text: 'Now the plain curve `y = x²`, from −3 to 3. Left of zero it falls as `x` grows, so its slopes there are below zero, and the dots carry on along the same line, below the axis: `f′(−2) = 2 × −2 = −4`, though the curve itself is at 4. At 0 it is flat at the bottom, and `f′(0) = 0`. The square needed a side above zero, but `(x + h)² = x² + 2xh + h²` holds for any `x`.' },
+      text: W_LEFT + ' Drag P to see more.',
+      read: W_LEFT + ` The picture shows the dots carrying on along the same line, below the axis. At 0 the curve is flat at the bottom, so \`f′(0) = ${N(rate(pl, 0))}\`.` },
     { kind: 'graph', name: 'The slope at −1', g: 'plain', p: -1, rows: 3, known: { trail: [0, 3] }, opts: ['point', 'right', 'sign'],
       task: 'On the plain curve, P sits at `x = −1`, where the curve is at 1. The dots follow `f′(x) = 2x`. What is `f′(−1)`?',
-      why: '`f′(−1) = 2 × −1 = −2`. The curve is falling there, so P\'s dot sits below the axis, on the line. That does not put the curve, or its tangent, through (−1, −2): the curve is at (−1, 1), and −2 is how steeply it falls.',
-      hint: 'Not quite. Put −1 into the rule for the slope.',
-      hints: { point: 'Not quite. −2 is a slope, not a place: the curve is at (−1, 1), and neither it nor its tangent passes through (−1, −2).', sign: 'Not quite. 2 is the slope at `x = 1`, where the curve climbs. At −1 it is falling.' },
+      why: `First, write the rule: \`f′(x) = 2x\`. Next, put in −1: \`f′(−1) = 2 × −1\`. Last, multiply: a plus times a minus gives a minus, so \`f′(−1) = 2 × −1 = ${N(rate(pl, -1))}\`. So the curve falls ${N(-rate(pl, -1))} for every 1 across there. P's dot sits below the axis, on the line. ${N(rate(pl, -1))} is a slope, not a place. The curve is at (−1, ${N(pl.fn(-1))}) there.`,
+      hint: 'Not quite. Put −1 into the rule, `f′(x) = 2x`.',
+      hints: { point: `Not quite. ${N(rate(pl, -1))} is a slope, not a place. The curve is at (−1, ${N(pl.fn(-1))}) there.`, sign: 'Not quite. 2 is the slope at `x = 1`, where the curve climbs. At −1 it is falling.' },
       pre: ['P ' + coord(pl, -1), 'f′(−1) = ?'],
       right: ['P ' + coord(pl, -1), fdash(pl, -1), 'A slope of ' + fmtN(rate(pl, -1)) + ' at x = −1'],
       o: {
@@ -225,11 +254,12 @@
     { show: true, kind: 'graph', name: 'A straight line', g: 'steady', drag: true, dur: 3.6, rows: 2, draw: drawTour,
       tour: { mode: 'sweep', x0: 0, legs: [{ to: 5, t: 0.8, len: 2.0 }], labT: 3.0, labAt: [1.5, 5.6, 'middle'] }, lineLab: () => 'f′(x) = ' + fmtN(rate(sd, 1)),
       rowsAt: (x) => [{ s: 'P ' + coord(sd, x), soft: true }, { s: 'f′(' + fmtN(x) + ') = ' + rateS(sd, rate(sd, x)) + ', as at every x', big: true }],
-      text: 'A straight line has the same slope everywhere. An example steady boat, `f(x) = 4x` metres after `x` seconds, gains 4 m every second, so its tangent lies along the line itself and every dot sits at 4. Its derivative is the flat line `f′(x) = 4`: 4 m per s at every moment.' },
+      text: W_LINE + ' Drag P along the line.',
+      read: W_LINE + ` The picture shows every dot at ${N(rate(sd, 1))}, on a flat line.` },
     { kind: 'graph', name: 'The cable drum', g: 'drum', p: 2, rows: 3, opts: ['same', 'right', 'zero'],
       task: 'An example cable drum pays out `f(x) = 3x` metres of cable after `x` seconds. Which rule gives the slope of its graph at every `x`?',
-      why: 'The graph is a straight line climbing 3 m every second, so the tangent at every point is the line itself, with slope 3. The derivative is the flat line `f′(x) = 3`: 3 m per s at every moment, not `3x`, which is f itself.',
-      hint: 'Not quite. How steep is a straight line at each point?',
+      why: `First, read the rule: \`f(x) = 3x\` pays out ${N(dr.fn(1))} m of cable every second. Next, its graph is a straight line, so it climbs the same at every point: a slope of ${N(rate(dr, 2))}. Last, the derivative is just that slope: \`f′(x) = ${N(rate(dr, 2))}\`, a flat line at ${N(rate(dr, 2))}. \`3x\` is f itself, the cable paid out.`,
+      hint: 'Not quite. A straight line\'s derivative is just its slope. How many metres does it pay out each second?',
       hints: { same: 'Not quite. `3x` is f itself, the cable paid out. Its slope is the same at every `x`.', zero: 'Not quite. A straight line still climbs, 3 m every second. Only a flat one has slope 0.' },
       pre: ['P ' + coord(dr, 2), 'f′(x) = ?'],
       right: ['P ' + coord(dr, 2), 'Slope ' + rateS(dr, rate(dr, 2)) + ' at every x', 'f′(x) = ' + fmtN(rate(dr, 2))],
@@ -238,10 +268,14 @@
         same: { t: 'f′(x) = ' + fmtN(dr.fn(1)) + 'x', mark: { line: { fn: dr.fn, text: fmtN(dr.fn(1)) + 'x is f itself', at: [3.2, 7.2, 'start'] } }, rows: [fmtN(dr.fn(1)) + 'x is f itself, the cable paid out', 'Its slope is the same at every x'] },
         zero: { t: 'f′(x) = 0', mark: { line: { fn: () => 0, text: 'slope 0', at: [4, 0.7, 'middle'] } }, rows: ['A straight line still climbs', fmtN(dr.fn(1)) + ' m every second, not 0'] },
       } },
+    { show: true, kind: 'square', name: 'How fast an area grows', tag: 'An example square hatch, its side growing', sq: HATCH, dur: 3.6, rows: 4, draw: drawSq,
+      tl: { grow: null, ok: 0.9, rows: [0.4, 1.4, 2.1, 2.8] },
+      lines: ['Side x = ' + N(HATCH.x) + ' m', '1  Write the rule: rate = 2x', '2  Put in the side: 2 × ' + N(HATCH.x), '3  Multiply: 2 × ' + N(HATCH.x) + ' = ' + N(rate(sqr, HATCH.x)) + ' m² per m of side'],
+      text: `How fast does a square's area grow as its side grows? The rule \`2x\` answers it. Each small step adds two strips, each \`x\` long, and the corner shrinks away. Take an example square hatch of side ${N(HATCH.x)} m. First, write the rule: the area grows at \`2x\`. Next, put in the side: \`2 × ${N(HATCH.x)}\`. Last, multiply: \`2 × ${N(HATCH.x)} = ${N(rate(sqr, HATCH.x))}\` m² per metre of side.` },
     { kind: 'square', name: 'A growing plate', tag: 'A square plate, its side growing', sq: PLATE, rows: 3, opts: ['area', 'right', 'one'],
       task: 'An example square plate has a side of 20 cm, and the side is growing. How fast is its area growing, per cm of side?',
-      why: 'Each small step `h` adds two strips, each 20 cm by `h`, plus a corner that shrinks away, so the area grows at `2 × 20 = 40` cm² per cm of side: `f′(x) = 2x` at `x = 20`. 400 cm² is the area itself, and 20 counts one strip.',
-      hint: 'Not quite. How much do the strips add for each cm of side?',
+      why: `First, write the rule: the area grows at \`2x\` per unit of side. Next, put in the side: \`2 × 20\`. Last, multiply: \`2 × 20 = ${N(rate(sqr, 20))}\` cm² per cm. That is two strips, each 20 cm long. ${N(sqr.fn(20))} cm² is the area itself, and 20 counts one strip.`,
+      hint: 'Not quite. Use the square\'s rule: its area grows at `2x` per unit of side. Put in 20.',
       hints: { area: 'Not quite. `20 × 20 = 400` cm² is the area itself, not how fast it grows.', one: 'Not quite. Growing the side adds two strips, each 20 cm long.' },
       pre: ['Side x = 20 cm', 'Rate of growth = ?'],
       right: ['Side x = 20 cm', 'Two strips, each 20 cm by h', 'Rate = 2 × 20 = ' + fmtN(rate(sqr, 20)) + ' cm² per cm'],
@@ -250,10 +284,16 @@
         area: { t: fmtN(sqr.fn(20)) + ' cm²', sq: 'area', rows: ['20 × 20 = ' + fmtN(sqr.fn(20)) + ' cm² is the area', 'Not how fast it grows'] },
         one: { t: fmtN(rate(sqr, 20) / 2) + ' cm² per cm', sq: 'one', rows: [fmtN(rate(sqr, 20) / 2) + ' cm² per cm counts one strip', 'Each step adds two strips'] },
       } },
+    { show: true, kind: 'graph', name: 'Each curve, its own rule', g: 'dip', at: 1, trail: [-1, 2], labAt: [2.3, -2.6, 'start'], dur: 3.6, rows: 4, draw: drawUse,
+      tl: { trail: 0.4, tan: 0.8, drop: 1.1, dot: 1.4, rows: [1.7, 2.2, 2.6, 3.0] },
+      steps: (g, x) => ['1  Write the rule: ' + lineName(g), '2  Put in ' + N(x) + ': f′(' + N(x) + ') = ' + N(K2(g)) + ' × ' + N(x) + ' − ' + N(-rate(g, 0)),
+        '3  Multiply first: ' + N(K2(g)) + ' × ' + N(x) + ' = ' + N(K2(g) * x) + ', so f′(' + N(x) + ') = ' + N(K2(g) * x) + ' − ' + N(-rate(g, 0)),
+        '4  Then subtract: ' + N(K2(g) * x) + ' − ' + N(-rate(g, 0)) + ' = ' + N(rate(g, x)) + ', so f′(' + N(x) + ') = ' + N(rate(g, x))],
+      text: `Does every curve have the rule \`2x\`? No. Each function has its own derivative. For \`y = x² − 2x\` it is \`f′(x) = 2x − 2\`. The \`x²\` part gives \`${N(K2(bo))}x\`. The \`−2x\` part is a straight line, slope ${N(rate(dp, 0))}. Together, \`2x − 2\`. You use it the same way. Take \`x = 1\`. First, write the rule: \`f′(x) = 2x − 2\`. Next, put in 1: \`f′(1) = 2 × 1 − 2\`. Last, multiply before you subtract: \`2 × 1 = ${N(K2(dp))}\`, then \`${N(K2(dp))} − 2 = ${N(rate(dp, 1))}\`, so \`f′(1) = ${N(rate(dp, 1))}\`. A slope of 0 means flat. This is the curve's lowest point.` },
     { kind: 'graph', name: 'A new curve', g: 'dip', p: 3, rows: 3, known: { trail: [-1, 2], lab: lineName(dp), labAt: [0.3, -3.2, 'start'] }, opts: ['height', 'right', 'drop'],
       task: 'This curve is `y = x² − 2x`, and its derivative is `f′(x) = 2x − 2`. P sits at `x = 3`. What is the slope there, the height of P\'s dot below?',
-      why: '`f′(3) = 2 × 3 − 2 = 4`, so the tangent at P climbs 4 for every 1 across, and P\'s dot sits at 4, on the line `2x − 2`. 3 is where the curve is, and 6 forgets the − 2.',
-      hint: 'Not quite. Put 3 into `2x − 2`.',
+      why: `First, write the rule: \`f′(x) = 2x − 2\`. Next, put in 3: \`f′(3) = 2 × 3 − 2\`. Last, multiply before you subtract: \`2 × 3 = ${N(K2(dp) * 3)}\`, then \`${N(K2(dp) * 3)} − 2 = ${N(rate(dp, 3))}\`. So \`f′(3) = 2 × 3 − 2 = ${N(rate(dp, 3))}\`. The tangent at P climbs ${N(rate(dp, 3))} for every 1 across, and P's dot sits at ${N(rate(dp, 3))}. ${N(dp.fn(3))} is the curve's height there, and 6 forgets the − 2.`,
+      hint: 'Not quite. Put 3 into `f′(x) = 2x − 2`. Multiply before you subtract.',
       hints: { height: 'Not quite. `9 − 6 = 3` is the curve\'s height at 3, f(3). Use f′.', drop: 'Not quite. `2 × 3 = 6` leaves out the − 2.' },
       pre: ['P ' + coord(dp, 3), 'f′(3) = ?'],
       right: ['P ' + coord(dp, 3), 'f′(3) = 2 × 3 − 2 = ' + fmtN(rate(dp, 3))],
@@ -457,7 +497,9 @@
     REC.P = [px, py]; REC.p = x;
     if (a <= 0) return;
     part(a, 0, () => { if (halo) AV.push(circle('halo', px, py, 13)); AV.push(circle('pt', px, py, 7)); });
-    queue(a, [{ x: px - 10, y: py - 10, text: 'P', anchor: 'end' }]);
+    // P's name sits up and away from the way the curve climbs: up-left where it rises, up-right where it falls.
+    const fall = rate(g, x) < 0;
+    queue(a, [fall ? { x: px + 14, y: py - 14, text: 'P', anchor: 'start' } : { x: px - 10, y: py - 10, text: 'P', anchor: 'end' }]);
   }
   // The tangent at P: the line through P with the slope the chords settle on.
   function drawTangent(g, x, a) {
@@ -577,11 +619,13 @@
     part(a, 0, () => {
       AV.push(rect('sqA', SX, SY, s, s));
       text(SX + s / 2, SY + s / 2 + 6, 'x²', 'lab');
-      text(SX + s / 2, SY - 9, 'x = ' + fmtN(c.x) + c.unit, 'lab');
+      text(SX + s / 2, SY - 9, c.sym ? 'x' : 'x = ' + fmtN(c.x) + c.unit, 'lab');
       text(SX - 9, SY + s / 2 + 5, 'x', 'lab', 'end');
     });
     if (gw > 0.3) part(a, 0, () => AV.push(rect('sqB', SX + s, SY, gw, s), rect('sqB', SX, SY + s, s, gw), rect('sqC', SX + s, SY + s, gw, gw)));
     if (gw > 0.3) part(la, 0, () => { text(SX + s + gw / 2, SY - 9, hl == null ? 'h' : 'h = ' + fmtN(hl), 'lab'); text(SX - 9, SY + s + gw / 2 + 5, 'h', 'lab', 'end'); });
+    // Each piece's area named inside it: the strips x by h, the corner h by h.
+    if (o.pieces > 0 && gw > 0.3) part(o.pieces, 0, () => { text(SX + s + gw / 2, SY + s / 2 + 5, 'xh', 'lab'); text(SX + s / 2, SY + s + gw / 2 + 5, 'xh', 'lab'); text(SX + s + gw / 2, SY + s + gw / 2 + 5, 'h²', 'lab'); });
     if (o.slip === 'growth') { part(sa, 0, () => { rect('sqbad', SX + s, SY, gw, s); rect('sqbad', SX, SY + s, s, gw); rect('sqbad', SX + s, SY + s, gw, gw); }); REC.bad++; }
     if (o.slip === 'corner') { part(sa, 0, () => AV.push(rect('sqbad', SX + s, SY + s, gw, gw))); queue(sa, [{ x: SX + s + gw / 2, y: SY + s + gw + 20, text: 'corner left out', cls: 'bad' }]); REC.bad++; }
     if (o.slip === 'area') { part(sa, 0, () => { rect('sqbad', SX, SY, s, s); text(SX + s / 2, SY + s / 2 + 30, fmtN(sqr.fn(c.x)) + c.unit + '², the area', 'lab bad'); }); REC.bad++; }
@@ -717,8 +761,31 @@
       row: HS.map((hh, k) => ({ s: fmtN(sqGrow(c.x, hh) / hh), a: ca(k) })) });
     RW.push({ s: 'Strips 2 × ' + fmtN(c.x) + ' × ' + fmtN(h) + ' = ' + fmtN(strips(c.x, h)), soft: true, a: s.la },
       { s: 'Corner ' + fmtN(h) + ' × ' + fmtN(h) + ' = ' + fmtN(corner(h)), soft: true, a: s.la },
+      { s: 'Growth = ' + fmtN(strips(c.x, h)) + ' + ' + fmtN(corner(h)) + ' = ' + fmtN(sqGrow(c.x, h)), soft: true, a: s.la },
       { s: 'Growth ÷ h = ' + fmtN(sqGrow(c.x, h)) + ' ÷ ' + fmtN(h) + ' = ' + fmtN(sqGrow(c.x, h) / h), big: true, a: s.la });
     if (!checking && STEPS[at()] === d) { if (Math.round(hCtl.get()) !== s.stop) hCtl.set(s.stop, true); hShown = s.stop; }
+  }
+
+  // A rule put to work at one x, as numbered steps: the known line of slopes, P with its tangent,
+  // its dot dropping onto the graph below, and the working.
+  function drawUse(d, st, G, RW) {
+    const g = G.g, x = d.at, tl = d.tl, ta = vis(tl.trail), da = vis(tl.dot);
+    drawTrail(g, [d.trail], halvesIn(d.trail[0], d.trail[1]), ta);
+    lineLabel(g, d.labAt, lineName(g), ta);
+    drawTangent(g, x, vis(tl.tan));
+    drawGuide(g, x, rate(g, x), arr(tl.drop, 0.4), 1);
+    drawLive(g, x, da);
+    slopeLabel(g, x, da);
+    drawP(g, x, 1, false);
+    d.steps(g, x).forEach((s, n, all) => RW.push({ s, big: n === all.length - 1, a: vis(tl.rows[n]) }));
+    return [];
+  }
+  // A square shown, not slid: its strips (grown in, or there from the start), the pieces named,
+  // the strips outlined, and the working as numbered steps.
+  function drawSq(d, st, G, RW) {
+    const tl = d.tl;
+    drawSquare(G, d.sq, null, 1, { grow: tl.grow == null ? 1 : arr(tl.grow, 0.6), pieces: tl.pieces == null ? 0 : vis(tl.pieces), ok: tl.ok != null, sa: tl.ok == null ? 1 : vis(tl.ok) });
+    d.lines.forEach((s, n, all) => RW.push({ s, big: n === all.length - 1, soft: /^[A-Z]/.test(s) && n < all.length - 1, a: vis(tl.rows[n]) }));
   }
 
   // ---------- the puzzles ----------
@@ -1004,7 +1071,7 @@
       has('Why 2x: a growing square', 'text', [list(HS.map((h) => sqGrow(3, h) / h)) + ', settling on ' + fmtN(rate(sqr, 3))]) &&
       has('A side of 5', 'task', ['2 × 5 × 0.1 = ' + fmtN(strips(5, 0.1)), '0.1 × 0.1 = ' + fmtN(corner(0.1))]) &&
       has('A side of 5', 'why', ['1 + 0.01 = ' + fmtN(sqGrow(5, 0.1)), '1.01 ÷ 0.1 = ' + fmtN(sqGrow(5, 0.1) / 0.1)]) &&
-      has('Left of zero', 'text', ['f′(−2) = 2 × −2 = ' + fmtN(rate(pl, -2)), 'the curve itself is at ' + fmtN(pl.fn(-2)), 'f′(0) = ' + fmtN(rate(pl, 0))]) &&
+      has('Left of zero', 'text', ['f′(−2) = 2 × −2 = ' + fmtN(rate(pl, -2)), 'the curve itself is at ' + fmtN(pl.fn(-2))]) && has('Left of zero', 'read', ['f′(0) = ' + fmtN(rate(pl, 0))]) &&
       has('The slope at −1', 'why', ['f′(−1) = 2 × −1 = ' + fmtN(rate(pl, -1)), '(−1, ' + fmtN(pl.fn(-1)) + ')']) &&
       has('A straight line', 'text', ['f′(x) = ' + fmtN(rate(sd, 2))]) &&
       has('The cable drum', 'why', ['f′(x) = ' + fmtN(rate(dr, 2))]) &&
@@ -1022,7 +1089,8 @@
     return HS.every((h, k) => {
       const s = drawn(i, Object.assign(blank(), { h: k })), gr = sqGrow(3, h), v = gr / h;
       return close(s.sq.s, 3 * SQ3.scale) && close(s.sq.gw, Math.max(h * SQ3.scale, MINW)) && s.tab[0][k] === fmtN(v) &&
-        s.rows[2] === 'Growth ÷ h = ' + fmtN(gr) + ' ÷ ' + fmtN(h) + ' = ' + fmtN(v) && close(gr, strips(3, h) + corner(h)) && close(v - 6, h);
+        s.rows[2] === 'Growth = ' + fmtN(strips(3, h)) + ' + ' + fmtN(corner(h)) + ' = ' + fmtN(gr) &&
+        s.rows[3] === 'Growth ÷ h = ' + fmtN(gr) + ' ÷ ' + fmtN(h) + ' = ' + fmtN(v) && close(gr, strips(3, h) + corner(h)) && close(v - 6, h);
     });
   });
   K.check('Every puzzle offers three different answers and accepts only the right one; each wrong answer is the slip it stands for: 16 m and 8.01 m per s against 8 m per s; 25 m and 7 m per s against 10 m per s; 1.01 and 10 against 10.1; the point (−1, −2) and a slope of 2 against a slope of −2; 3x and 0 against 3; 400 cm² and 20 cm² per cm against 40 cm² per cm; 3 and 6 against 4', () => {

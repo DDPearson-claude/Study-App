@@ -49,6 +49,14 @@
   .scene .row.soft { font-weight: 400; }
   .scene .row.bad { fill: var(--k-warn); }
   .scene .v { font-style: italic; }
+  /* The Q = It triangle: Q at the top, I and t side by side below; the letter covered is filled. */
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  .scene .tl { font: 700 17px var(--k-font); fill: var(--k-ink); }
+  /* The integral sign with its two ends. */
+  .scene .isign { font: 400 64px var(--k-font); fill: var(--k-ink); }
+  .scene .lim { font: 700 20px var(--k-font); fill: var(--k-accent2); }
+  .scene .expr { font: 600 30px var(--k-font); fill: var(--k-ink); }
   /* The key, inside the graph. */
   .scene .sw { stroke: var(--k-strong); stroke-width: 1; }
   .scene .sw.sliver { fill: var(--k-fill2); }
@@ -94,7 +102,7 @@
   }
 </style>
 
-<p class="lead">A rate graph, current or speed against time, with bars standing under it; above it, the running total of the bars.</p>
+<p class="lead">Rate graphs and the totals they add up to, one step at a time.</p>
 
 <div class="pz" id="pz">
   <div id="prog"></div>
@@ -170,24 +178,53 @@
   const GG = (o, ax) => Object.assign({}, ax, o);
   const RT = { lab: 'Running total of the bars', unit: 'C', min: 0, max: 10, dec: 2 };
   const SQ = GG({ who: 'A rising current, `i = 3t²` amps', x: [0, 2, 0.5], y: [0, 12, 3] }, AI);
-  const TXT = {
-    steady: 'A current is a rate: how fast charge flows. One amp is one coulomb each second, so a steady 3 A moves 3 C every second, and in 4 s it moves 3 × 4 = 12 C. On a graph of current against time, that charge is the rectangle under the flat line, 3 A high and 4 s wide. Its area is amps times seconds, which is coulombs. The *running total* above adds it up, second by second.',
-    bars: 'Now the current rises, `i = 3t²` amps from 0 s to 2 s, an example. No single rectangle fits, so cut the time into bars of equal width, each as tall as the current at its start. Each bar is a current times a time, a charge. Four bars 0.5 s wide stand 0, 0.75, 3 and 6.75 A high and give 5.25 C: short, because each flat top misses a thin sliver under the rising curve. Adding up many thin pieces is what an *integral* is. Watch the bars thin, then drag the slider yourself.',
-    rule: 'Now the reverse rule from the last lesson: the charge is `q = t³ + c`; call it F. The charge that flows is F at the end b take away F at the start a, F(b) − F(a): here (8 + `c`) − (0 + `c`) = 8 C, the number the bars settle on, whatever `c` is. Each step up the curve is one bar’s charge, so the bars climb nearly the whole rise. This is a *definite integral*, an integral with two ends.',
-    mid: 'Taking each bar’s height at its middle gets close much sooner. Each top then crosses the curve: on the bar’s left half it pokes above the curve, and on its right half the curve rises above it. The extra and the missed slivers nearly cancel, so 4 bars give 7.875 C. On a straight line the two slivers are the same size, so mid-height bars give the exact total. This is called the *mid-ordinate rule*.',
-    back: 'A current can flow back. Take `i = 4 − 2t` amps from 0 s to 3 s: it flows forwards until 2 s, then turns negative, and its graph dips below the axis. A negative current times a time is charge taken away, so those bars hang below the axis, hatched, and count as minus: 4 C forwards, then 1 C back, 3 C in all. Count the 1 C back as plus and you get 5 C, more than ever arrived. The reverse rule does the minus for you: `4t − t²` is 12 − 9 = 3 at 3 s and 0 at 0 s.',
-  };
+  // The four bars at their starts under 3t², and what they add to.
   const sb4 = barsOf(R.sq3.f, 0, 2, 4, 0);
+  const SB4H = sb4.map((q) => dec(q.h, 2)), SB4W = tidy(sb4[0].t1 - sb4[0].t0), SB4S = tidy(sb4.reduce((s, q) => s + q.h, 0));
+  // A reverse rule's terms at one time, written as a sum: 4t − t² at 3 s is "12 − 9".
+  const Fparts = (r, t) => r.terms.map((q) => { const v = rev(q[0], q[1]); return tidy(v.k * Math.pow(t, v.n)); });
+  const sumTxt = (parts) => parts.map((v, k) => (k === 0 ? fmtN(v) : (v < 0 ? ' − ' : ' + ') + fmtN(Math.abs(v)))).join('');
+  const posOf = (L) => tidy(L.filter((q) => q.amt > 0).reduce((s, q) => s + q.amt, 0)), negOf = (L) => tidy(-L.filter((q) => q.amt < 0).reduce((s, q) => s + q.amt, 0));
+  const I0 = R.amp3.f(0), T0 = 4, Q0 = barSum(R.amp3.f, 0, T0, 1, 0);
+  const BK = barsOf(R.back.f, 0, 3, 6, 0.5), BKP = posOf(BK), BKN = negOf(BK);
+  // Each start time put into 3t², written out: "3 × 0.5² = 0.75".
+  const K3 = R.sq3.terms[0][0], P3 = R.sq3.terms[0][1], RV3 = rev(K3, P3);
+  const SQV = sb4.slice(1).map((q) => fmtN(K3) + ' × ' + fmtN(q.t0) + SUPS[P3] + ' = ' + fmtN(q.h));
+  // Reversing 3t²: add one to the power, then divide by the new power, 3t³ ÷ 3 = t³.
+  const REV3 = '`' + fmtN(K3) + 't' + SUPS[RV3.n] + '` ÷ ' + RV3.n + ' = `' + (RV3.k === 1 ? '' : fmtN(RV3.k)) + 't' + SUPS[RV3.n] + '`';
+  // The number c the reverse-rule picture lifts its curve by.
+  const CPIC = 3;
+  // Four mid-height bars under 3t²: their heights, what the heights add to, and the bars' total.
+  const MB4 = barsOf(R.sq3.f, 0, 2, 4, 0.5), MB4H = MB4.map((q) => fmtN(q.h)), MB4S = tidy(MB4.reduce((s, q) => s + q.h, 0)), MB4W = tidy(MB4[0].t1 - MB4[0].t0);
+  // A reverse rule written out, term by term in the rate's order: 3 − t gives 3t − 0.5t².
+  const termTxt = (k, n) => { const a = Math.abs(k); return (a === 1 && n > 0 ? '' : fmtN(a)) + (n === 0 ? '' : 't' + (n === 1 ? '' : SUPS[n])); };
+  const Ftxt = (r) => r.terms.map((q) => rev(q[0], q[1])).map((v, k) => (k === 0 ? (v.k < 0 ? '−' : '') : (v.k < 0 ? ' − ' : ' + ')) + termTxt(v.k, v.n)).join('');
+  // Where a straight-line rate crosses the axis, and the triangles either side: half the base times the height.
+  const rootOf = (r) => tidy(-r.f(0) / (r.f(1) - r.f(0)));
+  const triOf = (r, a, b) => { const z = rootOf(r); return [{ base: tidy(z - a), h: tidy(Math.abs(r.f(a))) }, { base: tidy(b - z), h: tidy(Math.abs(r.f(b))) }].map((q) => Object.assign(q, { area: tidy(0.5 * q.base * q.h) })); };
+  const triTxt = (q, u) => '½ × ' + fmtN(q.base) + (u ? ' s × ' : ' × ') + fmtN(q.h) + (u ? ' ' + u : '') + ' = ' + fmtN(q.area) + ' C';
+  const BKT = triOf(R.back, 0, 3), EVT = triOf(R.even, 0, 6), RVT = triOf(R.rev4, 0, 5);
+  const SP5 = R.ms5.f(0), ST6 = 6;
+  const TXT = {
+    steady: `How much charge does a steady current move? One amp is just one coulomb each second. So use the triangle for Q = I${'`t`'}: charge, current, time. Q sits at the top, with I and ${'`t`'} side by side below. Side by side means multiply. First, cover Q: Q = I × ${'`t`'}. Next, put in ${fmtN(I0)} A for ${fmtN(T0)} s. Last, multiply: ${fmtN(I0)} × ${fmtN(T0)} = ${fmtN(Q0)} C. On the graph, that is the rectangle under the flat line.`,
+    cut: `What if the current changes? Take ${'`i = 3t²`'} amps from 0 s to 2 s: 3 times the time squared. No single rectangle fits, so cut it into bars. First, cut 2 s into 4 bars: 2 ÷ 4 = ${fmtN(SB4W)} s wide. Next, put each start time into ${'`3t²`'}: ${SQV.join(', ')}. The first is 0. Then add them: ${fmtN(SB4S)}. Last, each bar is a small Q = I${'`t`'}: ${fmtN(SB4W)} × ${fmtN(SB4S)} = ${fmtN(sumOf(sb4))} C.`,
+    bars: `Four bars, at ${SB4H.slice(0, 3).join(', ')} and ${SB4H[3]} A, gave ${fmtN(sumOf(sb4))} C. Why is that too low? The current keeps rising across each bar, but its top stays flat. So each bar misses a thin sliver under the curve. Thinner bars miss thinner slivers: 8 bars give ${dec(barSum(R.sq3.f, 0, 2, 8, 0), 2)} C, and 100 give ${dec(barSum(R.sq3.f, 0, 2, 100, 0), 2)} C. The total settles on ${fmtN(exact(R.sq3, 0, 2))} C. Adding up thin pieces like this is called an *integral*.`,
+    rule: `Can you get the ${fmtN(exact(R.sq3, 0, 2))} C without bars? Use last lesson’s reverse rule. First, reverse ${'`3t²`'}: add one to the power, then divide by the new power, ${REV3}. Call the charge F = ${'`t³ + c`'}, where ${'`c`'} is any number. The rule: F at the end minus F at the start, written F(b) − F(a). Next, F(2) = ${fmtN(R.sq3.F(2))} + ${'`c`'} and F(0) = ${fmtN(R.sq3.F(0))} + ${'`c`'}. Last, subtract: (${fmtN(R.sq3.F(2))} + ${'`c`'}) − (${fmtN(R.sq3.F(0))} + ${'`c`'}) = ${fmtN(exact(R.sq3, 0, 2))} C. The picture takes ${'`c`'} = ${fmtN(CPIC)}: ${fmtN(R.sq3.F(2) + CPIC)} − ${fmtN(R.sq3.F(0) + CPIC)} is still ${fmtN(exact(R.sq3, 0, 2))} C.`,
+    ends: `How do you write “add it up from 0 s to 2 s”? Put the two ends on the ∫ sign: ${'`∫₀² 3t² dt`'}. Read it as “the integral from 0 to 2 of ${'`3t²`'} dt”. The 0 at the bottom is the start. The 2 at the top is the end. ${'`dt`'} says ${'`t`'}, the time, is what changes. With two ends it is a *definite integral*. First, reverse, with no ${'`c`'}: ${'`3t²`'} becomes ${'`t³`'}. Next, put in both ends: 2³ − 0³. Last, subtract: ${fmtN(R.sq3.F(2))} − ${fmtN(R.sq3.F(0))} = ${fmtN(exact(R.sq3, 0, 2))} C.`,
+    mid: `Can four bars get close without going thin? Yes: read each bar’s height at its middle. That is the *mid-ordinate rule*. Mid-ordinate just means middle height. Each top now pokes above the curve on its left half and sits below it on its right. The extra and missed slivers nearly cancel. The middle heights are ${MB4H.slice(0, 3).join(', ')} and ${MB4H[3]} A. Add them and times by the width: ${fmtN(MB4W)} × ${fmtN(MB4S)} = ${dec(sumOf(MB4), 3)} C. That is only ${dec(exact(R.sq3, 0, 2) - sumOf(MB4), 3)} C short. On a straight line the slivers match exactly.`,
+    back: `What if the current turns round? Take ${'`i = 4 − 2t`'} amps from 0 s to 3 s. After ${fmtN(rootOf(R.back))} s it dips below the axis, and charge flowing back counts as minus. Each part is a triangle: half base times height. First, forwards: ${triTxt(BKT[0], 'A')}. Next, back: ${triTxt(BKT[1], 'A')}. Last, net: ${fmtN(BKT[0].area)} − ${fmtN(BKT[1].area)} = ${fmtN(sumOf(BK))} C. Add them and you get ${fmtN(BKP + BKN)} C, wrong for the net. The reverse rule agrees: ${'`' + Ftxt(R.back) + '`'} gives ${sumTxt(Fparts(R.back, 3))} = ${fmtN(exact(R.back, 0, 3))}.`,
+  };
   const STEPS = [
     { show: true, kind: 'steady', name: 'A steady current', g: GG({ who: 'A steady current, `i` = 3 A, for 4 s', x: [0, 4, 1], y: [0, 4, 1] }, AI), r: R.amp3,
-      gauge: { lab: 'Charge so far', unit: 'C', min: 0, max: 16, dec: 2 }, dur: 4.2, rows: 2, text: TXT.steady },
+      gauge: { lab: 'Charge so far', unit: 'C', min: 0, max: 16, dec: 2 }, dur: 3.6, rows: 3, text: TXT.steady },
     { name: 'A steady speed', g: GG({ who: 'A steady speed, `v` = 5 m/s, for 6 s', x: [0, 6, 1], y: [0, 6, 1] }, AS),
       gauge: { lab: 'Distance', unit: 'm', min: 0, max: 36, dec: 2 }, opts: ['height', 'right', 'add'],
-      task: 'A boat holds a steady 5 m/s for 6 s, an example. How far does it go?',
-      why: 'A steady speed times the time it lasts gives the distance: 5 m/s for 6 s is 5 × 6 = 30 m, the area of the rectangle under the flat graph. The height alone, 5, is a speed: how fast, not how far. Adding 5 + 6 adds metres per second to seconds, which gives nothing you can measure.',
-      hint: 'Not quite. Multiply the speed by the time.',
-      hints: { height: 'Not quite. 5 m/s is how fast it goes. Multiply it by the 6 s.', add: 'Not quite. Multiply the speed by the time; do not add them.' },
-      pre: ['5 m/s for 6 s', 'Distance = ?'], right: ['5 m/s for 6 s', '5 × 6 = 30 m, the rectangle’s area'],
+      task: 'Say a boat holds a steady ' + fmtN(SP5) + ' m/s for ' + fmtN(ST6) + ' s. How far does it go?',
+      why: 'First, cover distance in the triangle: distance = speed × time. Next, put in ' + fmtN(SP5) + ' m/s for ' + fmtN(ST6) + ' s. Last, multiply: ' + fmtN(SP5) + ' × ' + fmtN(ST6) + ' = ' + fmtN(SP5 * ST6) + ' m, the rectangle’s area. ' + fmtN(SP5) + ' alone is how fast, not how far. ' + fmtN(SP5) + ' + ' + fmtN(ST6) + ' adds a speed to a time, which means nothing.',
+      hint: 'Not quite. Use the triangle: distance on top, speed and time side by side. Side by side means multiply.',
+      hints: { height: 'Not quite. 5 m/s is how fast it goes. Multiply it by the 6 s.', add: 'Not quite. Side by side in the triangle means multiply, not add.' },
+      pre: ['5 m/s for 6 s', 'Distance = ?'],
+      right: ['1  cover distance: speed × time', '2  put in ' + fmtN(SP5) + ' m/s for ' + fmtN(ST6) + ' s', '3  multiply: ' + fmtN(SP5) + ' × ' + fmtN(ST6) + ' = ' + fmtN(SP5 * ST6) + ' m'],
       amounts: () => [barSum(R.ms5.f, 0, 6, 1, 0)],
       o: {
         height: { t: '5 m', v: R.ms5.f(3), rows: ['5 is the speed: how fast, not how far', 'Multiply it by the time, 6 s'] },
@@ -202,21 +239,12 @@
         if (s.k === 'height' || s.k === 'add') vbr(6, 0, 5, s.k === 'height' ? '5 m/s: a speed' : '5', true, s.a, 'left');
         if (s.k === 'add') { hbr(0, 6, 0.6, '6 s', true, s.a); queue(s.a, [{ x: X(3), y: Y(3), text: '5 + 6 adds a speed to a time', cls: 'bad' }]); }
       } },
-    { show: true, kind: 'bars', name: 'Thinner bars', g: SQ, r: R.sq3, a: 0, b: 2, cid: 'n', gauge: RT,
-      key: { items: [{ sw: 'sliver', text: 'missed slivers' }], x: 60, v: 11 }, dur: 4.6, rows: 3,
-      ctour: { v0: 4, log: true, legs: [{ to: 8, t: 0.9, len: 0.8 }, { to: 100, t: 2.4, len: 1.6 }] },
-      rowsAt: (n) => {
-        const list = barsOf(R.sq3.f, 0, 2, n, 0);
-        return [{ s: n + ' bars, each 2 ÷ ' + n + ' = ' + dec(2 / n, 3) + ' s wide', soft: true },
-          n === 4 ? { s: 'Heights at their starts: ' + list.map((q) => dec(q.h, 2)).join(', ') + ' A', soft: true } : { s: 'Thinner bars miss thinner slivers', soft: true },
-          { s: n === 4 ? 'Each bar misses a sliver: the total falls short' : n >= 100 ? 'The slivers have all but gone' : 'The total closes in on 8 C', big: true }];
-      },
-      text: TXT.bars },
+    { show: true, kind: 'cut', name: 'Cut it into bars', g: SQ, r: R.sq3, a: 0, b: 2, gauge: RT, dur: 3.6, rows: 5, text: TXT.cut },
     { name: 'One bar', g: SQ, gauge: { lab: 'Charge in that bar', unit: 'C', min: 0, max: 4, dec: 2 }, opts: ['height', 'add', 'right'],
       task: 'Each bar stands for a current times a time. The bar from 1 s to 1.5 s is 3 A high. How much charge does it stand for?',
-      why: 'A bar is a current held for a short time, so its charge is its height times its width: 3 A for 0.5 s is 3 × 0.5 = 1.5 C, the bar’s area. Its height alone, 3 A, is how fast charge flows at that moment, not how much has flowed. Adding 3 + 0.5 mixes amps and seconds.',
-      hint: 'Not quite. Multiply the bar’s height by its width.',
-      hints: { height: 'Not quite. 3 A is how fast the charge flows. Multiply it by the 0.5 s.', add: 'Not quite. Multiply the height by the width; do not add them.' },
+      why: 'First, read the bar: 3 A high and 0.5 s wide. Next, cover Q in the triangle: Q = I × `t`. Last, multiply: 3 × 0.5 = 1.5 C, the bar’s area. 3 A alone is how fast charge flows, not how much. 3 + 0.5 mixes amps and seconds.',
+      hint: 'Not quite. Each bar is a small Q = I`t`. Cover Q, then multiply the height by the width.',
+      hints: { height: 'Not quite. 3 A is how fast the charge flows. Multiply it by the 0.5 s.', add: 'Not quite. Side by side in the triangle means multiply, not add.' },
       pre: ['3 A high, 0.5 s wide', 'Its charge = ?'], right: ['3 A high, 0.5 s wide', '3 × 0.5 = 1.5 C, the bar’s area'],
       amounts: () => [sb4[2].amt],
       o: {
@@ -227,18 +255,31 @@
       scene: (s) => {
         sb4.forEach((q, j) => drawBar(q, j === 2 ? 'hi' : 'soft', 1));
         curve(R.sq3.f, '', 1);
-        vbr(1, 0, 3, '3 A', s.k === 'height' || s.k === 'add', 1, 'left');
+        hgt(sb4[2].t1, 0, sb4[2].h, fmtN(sb4[2].h) + ' A', s.k === 'height' || s.k === 'add', 1);
         hbr(1, 1.5, 0.9, '0.5 s', s.k === 'add', 1);
         if (s.k === 'height') queue(s.a, [{ x: X(0.05), y: Y(10), text: '3 A is a current, not a charge', cls: 'bad', anchor: 'start' }]);
         if (s.k === 'add') queue(s.a, [{ x: X(0.05), y: Y(10), text: '3 + 0.5 adds amps to seconds', cls: 'bad', anchor: 'start' }]);
       } },
+    { show: true, kind: 'bars', name: 'Thinner bars', g: SQ, r: R.sq3, a: 0, b: 2, cid: 'n', gauge: RT,
+      key: { items: [{ sw: 'sliver', text: 'missed slivers' }], x: 60, v: 11 }, dur: 4.5, rows: 3,
+      ctour: { v0: 4, log: true, legs: [{ to: 8, t: 0.9, len: 0.8 }, { to: 100, t: 2.4, len: 1.6 }] },
+      rowsAt: (n) => {
+        const list = barsOf(R.sq3.f, 0, 2, n, 0);
+        return [{ s: n + ' bars, each 2 ÷ ' + n + ' = ' + dec(2 / n, 3) + ' s wide', soft: true },
+          n === 4 ? { s: 'Heights at their starts: ' + list.map((q) => dec(q.h, 2)).join(', ') + ' A', soft: true } : { s: 'Thinner bars miss thinner slivers', soft: true },
+          { s: n === 4 ? 'Each bar misses a sliver: the total falls short' : n >= 100 ? 'The slivers have all but gone' : 'The total closes in on 8 C', big: true }];
+      },
+      text: TXT.bars + ' Drag the slider to try any number.',
+      read: TXT.bars + ' The picture shows 100 thin bars giving ' + dec(barSum(R.sq3.f, 0, 2, 100, 0), 2) + ' C, the slivers all but gone.' },
     { show: true, kind: 'rule', name: 'The reverse rule', g: GG({ who: 'The reverse rule, F: `q = t³ + c` coulombs', x: [0, 2, 0.5], y: [0, 12, 3] }, AQ), r: R.sq3,
-      dur: 3.6, rows: 5, ctour: { v0: 0, legs: [{ to: 3, t: 1.2, len: 1.4 }] }, text: TXT.rule },
+      dur: 3.6, rows: 5, ctour: { v0: 0, legs: [{ to: CPIC, t: 1.4, len: 1.4 }] }, text: TXT.rule },
+    { show: true, kind: 'ends', name: 'Write it with two ends', g: { who: 'The charge from 0 s to 2 s, written with ∫' }, bare: true, row0: 240, r: R.sq3, a: 0, b: 2,
+      dur: 3.6, rows: 3, text: TXT.ends },
     { name: 'From 1 s to 2 s', g: GG({ who: 'The current `i = 3t²` amps, from 1 s to 2 s', x: [0, 2, 0.5], y: [0, 12, 3] }, AI),
       gauge: { lab: 'Charge from 1 s to 2 s', unit: 'C', min: 0, max: 10, dec: 2 }, opts: ['right', 'nostart', 'rate'],
       task: 'The same current, `i = 3t²` amps, with the reverse rule `q = t³ + c`. How much charge flows from 1 s to 2 s, `∫₁² 3t² dt`?',
-      why: 'Put the end time, then the start time, into the reverse rule and subtract: F(2) − F(1) = 8 − 1 = 7 C. 8 C is the charge from 0 s, which counts the first second too. 12 − 3 = 9 puts the times into the current, `3t²`, instead of its reverse rule, `t³`.',
-      hint: 'Not quite. Put both times into `t³` and take the start from the end.',
+      why: 'First, put the end into the reverse rule: F(2) = 2³ = 8. Next, put in the start: F(1) = 1³ = 1. Last, subtract: 8 − 1 = 7 C. 8 C alone counts from 0 s, so it adds the first second. 12 − 3 = 9 puts the times into the current, `3t²`, not into `t³`.',
+      hint: 'Not quite. Start with the end: put 2 s into `t³`. Then take away its value at 1 s.',
       hints: { nostart: 'Not quite. 8 C counts from 0 s. Take away F(1), the charge by 1 s.', rate: 'Not quite. 12 and 3 are currents. Put the times into `t³` instead.' },
       pre: ['From 1 s to 2 s, under `3t²`', 'The charge = ?'], right: ['F = `t³`: F(2) = 8, F(1) = 1', 'F(2) − F(1) = 8 − 1 = 7 C'],
       amounts: () => [exact(R.sq3, 1, 2)],
@@ -258,21 +299,22 @@
       } },
     { show: true, kind: 'mid', name: 'Mid-height bars', g: SQ, r: R.sq3, a: 0, b: 2, gauge: Object.assign({}, RT, { dec: 3 }),
       key: { items: [{ sw: 'extra', text: 'extra: above the curve' }, { sw: 'sliver', text: 'missed: under the curve' }], x: 60, v: 11 },
-      dur: 3.4, rows: 3, utour: { v0: 0, legs: [{ to: 0.5, t: 0.8, len: 1.8 }] },
+      dur: 3.4, rows: 4, utour: { v0: 0, legs: [{ to: 0.5, t: 0.8, len: 1.8 }] },
       rowsAt: (u) => {
         if (u < 0.25) return [{ s: 'Heights read at the bars’ starts', soft: true }, { s: 'Each bar misses a sliver under the curve', soft: true }];
         const list = barsOf(R.sq3.f, 0, 2, 4, 0.5);
         return [{ s: 'Heights read at ' + list.map((q) => fmtN(q.t0 + 0.5 * (q.t1 - q.t0))).join(', ') + ' s', soft: true },
-          { s: 'Extra and missed slivers nearly cancel', soft: true },
+          { s: list.map((q) => fmtN(q.h)).join(' + ') + ' = ' + fmtN(tidy(list.reduce((s, q) => s + q.h, 0))), soft: true },
+          { s: 'times the width: ' + fmtN(tidy(list[0].t1 - list[0].t0)) + ' × ' + fmtN(tidy(list.reduce((s, q) => s + q.h, 0))) + ' = ' + dec(sumOf(list), 3) + ' C', soft: true },
           { s: 'Short of 8 C by only ' + dec(exact(R.sq3, 0, 2) - sumOf(list), 3) + ' C', big: true }];
       },
       text: TXT.mid },
     { name: 'Three mid-height bars', g: GG({ who: 'A speed, `v = t²` m/s, from 0 s to 6 s', x: [0, 6, 1], y: [0, 40, 10] }, AS),
       gauge: { lab: 'Running total of the bars', unit: 'm', min: 0, max: 160, dec: 2 }, opts: ['nowidth', 'tall', 'right'],
       goal: [exact(R.tsq, 0, 6), 'exact: 72 m'],
-      task: 'Three mid-height bars, each 2 s wide, stand under an example speed, `v = t²` m/s, from 0 s to 6 s. How far do the bars say the sports car goes?',
-      why: 'Each bar is its mid-height times its width, 2 s, so the bars give 2 × (1 + 9 + 25) = 70 m. The reverse rule gives the exact distance, `t³ ÷ 3` at 6 s take away at 0 s, 216 ÷ 3 = 72 m, so three wide bars already land close. Adding the heights alone forgets the width; the tallest bar for all 6 s counts the car at its later speed the whole way.',
-      hint: 'Not quite. Multiply each height by the bar’s width, then add.',
+      task: 'Say a car’s speed is `v = t²` m/s from 0 s to 6 s. Three mid-height bars, each 2 s wide, stand under it. How far do the bars say it goes?',
+      why: 'First, read each bar at its middle, 1, 3 and 5 s: 1, 9 and 25 m/s. Next, each bar is height × 2 s, so add and multiply: 2 × (1 + 9 + 25) = 70 m. Last, check with the reverse rule: `t³ ÷ 3` at 6 s gives 216 ÷ 3 = 72 m. Three wide bars land close. 35 m forgets the width. 150 m runs the tallest bar for all 6 s.',
+      hint: 'Not quite. Each bar is its height × 2 s. Add the three heights, then multiply by 2.',
       hints: { nowidth: 'Not quite. Those are speeds. Multiply each by the bar’s width, 2 s.', tall: 'Not quite. The car is slower before 4 s. Add the three bars.' },
       pre: ['Bars 2 s wide, middles at 1, 3, 5 s', 'Mid-heights 1, 9, 25 m/s', 'Distance = ?'],
       right: ['Each bar: its height × 2 s', '2 × (1 + 9 + 25) = 70 m', 'Exact, by the reverse rule: 216 ÷ 3 = 72 m'],
@@ -292,14 +334,14 @@
       } },
     { show: true, kind: 'back', name: 'Below the axis', g: GG({ who: 'A current that turns back, `i = 4 − 2t` amps', x: [0, 3, 0.5], y: [-3, 5, 1] }, AI), r: R.back, a: 0, b: 3,
       gauge: { lab: 'Running total of the bars', unit: 'C', min: 0, max: 5, dec: 2, neg: true }, key: { items: [{ sw: 'hatch', text: 'counts as minus' }], x: 60, v: -1.6 },
-      dur: 4.8, rows: 3, text: TXT.back },
+      dur: 4.5, rows: 4, text: TXT.back },
     { name: 'Back to nothing', g: GG({ who: 'The current `i = 3 − t` amps, from 0 s to 6 s', x: [0, 6, 1], y: [-4, 4, 2] }, AI),
       gauge: { lab: 'Net charge', unit: 'C', min: 0, max: 10, dec: 2, neg: true }, key: { items: [{ sw: 'hatch', text: 'counts as minus' }], x: 60, v: -2.2 }, opts: ['right', 'allplus', 'above'],
       task: 'An example current, `i = 3 − t` amps, flows forwards for 3 s, then back for 3 s. What is the net charge from 0 s to 6 s?',
-      why: 'The bars above the axis add 4.5 C and the bars below take 4.5 C away, so the net charge is 0 C: as much flowed back as flowed forwards. The reverse rule agrees: `3t − t² ÷ 2` is 18 − 18 = 0 at 6 s, and 0 at 0 s. 9 C counts the charge going back as plus; 4.5 C leaves it out.',
-      hint: 'Not quite. Count the bars below the axis as minus.',
+      why: 'First, the part above is a triangle: ' + triTxt(EVT[0], 'A') + ' forwards. Next, the part below is the same: ' + fmtN(EVT[1].area) + ' C back, as minus. Last, net: ' + fmtN(EVT[0].area) + ' − ' + fmtN(EVT[1].area) + ' = ' + fmtN(exact(R.even, 0, 6)) + ' C. The reverse rule agrees: `' + Ftxt(R.even) + '` gives ' + sumTxt(Fparts(R.even, 6)) + ' = 0 at 6 s, and 0 at 0 s. 9 C counts the charge going back as plus. 4.5 C leaves it out.',
+      hint: 'Not quite. Below the axis counts as minus. Add the bars above, then take away the bars below.',
       hints: { allplus: 'Not quite. The charge going back counts as minus, not plus.', above: 'Not quite. The bars below the axis count too, as minus.' },
-      pre: ['Forwards for 3 s, then back for 3 s', 'Net charge = ?'], right: ['Forwards 4.5 C; back 4.5 C, as minus', 'Reverse rule `3t − t² ÷ 2`: 18 − 18 = 0 C'],
+      pre: ['Forwards for 3 s, then back for 3 s', 'Net charge = ?'], right: ['Each triangle: ' + triTxt(EVT[0], 'A'), 'Check: `' + Ftxt(R.even) + '` gives ' + sumTxt(Fparts(R.even, 6)) + ' = 0', 'Net: ' + fmtN(EVT[0].area) + ' − ' + fmtN(EVT[1].area) + ' = ' + fmtN(exact(R.even, 0, 6)) + ' C'],
       amounts: () => barsOf(R.even.f, 0, 6, 6, 0.5).map((q) => q.amt),
       o: {
         right: { t: '0 C', v: barSum(R.even.f, 0, 6, 6, 0.5) },
@@ -317,8 +359,8 @@
     { name: 'From 1 s to 4 s', g: GG({ who: 'A speed, `v = 2t + 3` m/s, from 1 s to 4 s', x: [0, 4, 1], y: [0, 12, 3] }, AS),
       gauge: { lab: 'Distance from 1 s to 4 s', unit: 'm', min: 0, max: 30, dec: 2 }, opts: ['nostart', 'rate', 'right'],
       task: 'An example speed, `v = 2t + 3` m/s. How far does the boat go from 1 s to 4 s?',
-      why: 'Reverse the speed term by term: `2t + 3` becomes `t² + 3t`. At 4 s that is 16 + 12 = 28, and at 1 s it is 1 + 3 = 4, so the boat goes 28 − 4 = 24 m. 28 m is the distance from 0 s, which counts the first second too. 11 − 5 = 6 puts the times into the speed instead of its reverse rule.',
-      hint: 'Not quite. Reverse the speed, then take its start value from its end value.',
+      why: 'First, reverse the speed term by term: `2t + 3` becomes `t² + 3t`. Next, put in both ends: at 4 s, 16 + 12 = 28, and at 1 s, 1 + 3 = 4. Last, subtract: 28 − 4 = 24 m. 28 m alone counts from 0 s. 11 − 5 = 6 puts the times into the speed, not its reverse rule.',
+      hint: 'Not quite. First reverse the speed: add one to each power, then divide by the new power. Then do end minus start.',
       hints: { nostart: 'Not quite. 28 m counts from 0 s. Take away the rule’s value at 1 s.', rate: 'Not quite. 11 and 5 are speeds. Put the times into `t² + 3t`.' },
       pre: ['From 1 s to 4 s, under `2t + 3`', 'Distance = ?'], right: ['Reverse rule: `t² + 3t`', 'At 4 s: 28; at 1 s: 4', '28 − 4 = 24 m'],
       amounts: () => [exact(R.boat, 1, 4)],
@@ -339,8 +381,8 @@
     { name: 'Net charge, 0 s to 5 s', g: GG({ who: 'The current `i = 2t − 4` amps, from 0 s to 5 s', x: [0, 5, 1], y: [-6, 6, 2] }, AI),
       gauge: { lab: 'Net charge', unit: 'C', min: -6, max: 14, dec: 2, neg: true }, key: { items: [{ sw: 'hatch', text: 'counts as minus' }], x: X0(2.4, [0, 5]), v: -3.5 }, opts: ['allplus', 'right', 'flip'],
       task: 'An example current, `i = 2t − 4` amps, flows back until 2 s, then forwards. What is the net charge from 0 s to 5 s?',
-      why: 'The part below the axis, from 0 s to 2 s, is 4 C back; the part above, from 2 s to 5 s, is 9 C forwards; net, 9 − 4 = 5 C. The reverse rule does it at once: `t² − 4t` is 25 − 20 = 5 at 5 s and 0 at 0 s. 13 C counts the charge going back as plus. −5 C takes the end from the start, which flips the sign.',
-      hint: 'Not quite. Reverse the current, then take its start value from its end value.',
+      why: 'First, reverse the current: `2t − 4` becomes `t² − 4t`. Next, put in both ends: at 5 s, 25 − 20 = 5, and at 0 s, 0. Last, subtract: 5 − 0 = 5 C. The two triangles agree: ' + triTxt(RVT[0]) + ' back, ' + triTxt(RVT[1]) + ' forwards, ' + fmtN(RVT[1].area) + ' − ' + fmtN(RVT[0].area) + ' = ' + fmtN(exact(R.rev4, 0, 5)) + ' C. 13 C counts the charge going back as plus. −5 C takes the end from the start.',
+      hint: 'Not quite. First reverse the current: add one to each power, then divide by the new power. Then do end minus start.',
       hints: { allplus: 'Not quite. The part below the axis counts as minus.', flip: 'Not quite. Take the start from the end, not the end from the start.' },
       pre: ['Back until 2 s, then forwards', 'Net charge = ?'], right: ['Back 4 C, then forwards 9 C', 'Reverse rule `t² − 4t`: 25 − 20 = 5 C'],
       amounts: () => [exact(R.rev4, 0, 2), exact(R.rev4, 2, 5)],
@@ -359,7 +401,7 @@
   // Where a time sits across the graph, before any graph is drawn (for a key's position).
   function X0(v, xr) { return 52 + (v - xr[0]) / (xr[1] - xr[0]) * 266; }
   STEPS.forEach((d) => { if (!d.show) d.rows = Math.max(d.pre.length, d.right.length, 1 + Math.max.apply(null, d.opts.filter((k) => k !== 'right').map((k) => d.o[k].rows.length))); });
-  const FINISH = 'Bars under a rate graph add up rate × time, bar by bar; as they thin, their total settles on F(b) − F(a), the reverse rule at the end minus at the start, with bars below the axis counting as minus.';
+  const FINISH = 'Bars under a rate graph add up rate × time, bar by bar. As they thin, their total settles on end minus start, F(b) − F(a). Bars below the axis count as minus.';
   // The lesson's sources the checks restate.
   const SRC = {
     area: 'https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral',
@@ -625,6 +667,14 @@
     if (label) queue(a, [{ x: px + (right ? 8 : -8), y: (y0 + y1) / 2 + 5, text: label, anchor: right ? 'start' : 'end', cls: bad ? 'bad' : '' }]);
     if (bad) REC.bad++;
   }
+  // A height marked beside a bar's edge at time x: a plain line with a tick at each end, its label beside its middle.
+  function hgt(x, v0, v1, label, bad, a) {
+    if (a <= 0) return;
+    const px = X(x) + 10, y0 = Y(v0), y1 = Y(v1);
+    part(a, 0, () => AV.push(path('brk' + (bad ? ' bad' : ''), 'M' + r3(px) + ' ' + r3(y0) + ' V' + r3(y1) + ' M' + r3(px - 4) + ' ' + r3(y0) + ' H' + r3(px + 4) + ' M' + r3(px - 4) + ' ' + r3(y1) + ' H' + r3(px + 4))));
+    if (label) queue(a, [{ x: px + 8, y: (y0 + y1) / 2 + 5, text: label, anchor: 'start', cls: bad ? 'bad' : '' }]);
+    if (bad) REC.bad++;
+  }
   // A bracket along a stretch of time, just above height v, its label above it.
   function hbr(x0, x1, v, label, bad, a) {
     if (a <= 0) return;
@@ -697,7 +747,7 @@
   function drawRows(RW) {
     RW.forEach((r, n) => {
       const a = r.a != null ? r.a : r.t != null ? arr(r.t) : 1;
-      part(a, 4, () => fit(text(12, ROW0 + 26 * n, r.s, 'row' + (r.big ? ' big' : '') + (r.soft ? ' soft' : '') + (r.bad ? ' bad' : ''), 'start'), 316, 15));
+      part(a, 4, () => fit(text(12, ROW0 + 26 * n, r.s, 'row' + (r.big ? ' big' : '') + (r.soft ? ' soft' : '') + (r.bad ? ' bad' : ''), 'start'), r.room || 316, 15));
       if (a >= 0.5) REC.rows.push(r.s);
       if (r.bad && a > 0) REC.bad++;
     });
@@ -726,7 +776,7 @@
   function drawSteady(d, st, RW) {
     const got = [];
     for (let k = 0; k < 4; k++) {
-      const a = arr(0.5 + 0.6 * k);
+      const a = arr(0.4 + 0.45 * k);
       if (a <= 0) continue;
       const q = { t0: k, t1: k + 1, h: d.r.f(k + 0.5), amt: d.r.f(k + 0.5) * 1 };
       drawBar(q, '', a);
@@ -735,7 +785,9 @@
     }
     curve(d.r.f, '', 1);
     queue(1, [{ x: X(4) - 4, y: Y(3) - 10, text: '`i` = 3 A', anchor: 'end' }]);
-    RW.push({ s: 'Each second: 3 A × 1 s = ' + fmtN(d.r.f(0) * 1) + ' C', soft: true, t: 3.0 }, { s: 'In 4 s: 3 × 4 = ' + fmtN(barSum(d.r.f, 0, 4, 4, 0)) + ' C', big: true, t: 3.4 });
+    part(arr(0.6), 0, () => { triangle(284, ROW0 - 14, 84, 60, 'Q'); text(284, ROW0 + 62, 'cover Q', 'lab soft'); });
+    RW.push({ s: '1  cover Q: Q = I × `t`', soft: true, t: 1.0, room: 220 }, { s: '2  put in ' + fmtN(I0) + ' A for ' + fmtN(T0) + ' s', soft: true, t: 1.9, room: 220 },
+      { s: '3  multiply: ' + fmtN(I0) + ' × ' + fmtN(T0) + ' = ' + fmtN(barSum(d.r.f, 0, T0, 4, 0)) + ' C', big: true, t: 2.8, room: 220 });
     return { amounts: got, value: fmtN(sumOf(got)) + ' C' };
   }
   // The rising current with n bars at their starts; the demonstration thins them from 4 to 100.
@@ -764,12 +816,12 @@
     dotAt(0, bot, 1); dotAt(2, top, 1);
     queue(1, [{ x: X(0) + 12, y: Y(bot) - 12, text: 'F(0) = ' + fmtN(d.r.F(0)) + ' + `c`', anchor: 'start' },
       { x: X(2) - 12, y: Y(top) + 5, text: 'F(2) = ' + fmtN(d.r.F(2)) + ' + `c`', anchor: 'end' },
-      { x: X(2) - 10, y: Y(bot + 1.6), text: 'rise: ' + fmtN(REC.rise) + ' C', anchor: 'end' },
+      { x: X(1.65), y: Y(bot) - 7, text: 'rise: ' + fmtN(REC.rise) + ' C' },
       { x: X(0.05), y: Y(bot + 5), text: 'each step: one bar’s charge', anchor: 'start' }]);
-    RW.push({ s: 'At 2 s: F = ' + fmtN(d.r.F(2)) + ' + `c`', soft: true, t: 0.3 }, { s: 'At 0 s: F = ' + fmtN(d.r.F(0)) + ' + `c`', soft: true, t: 0.7 },
-      { s: 'F(2) − F(0) = (8 + `c`) − (0 + `c`) = ' + fmtN(exact(d.r, 0, 2)) + ' C', big: true, t: 2.8 },
-      { s: '`c` = ' + fmtN(rc) + ' here: ' + fmtN(d.r.F(2) + rc) + ' − ' + fmtN(d.r.F(0) + rc) + ' = ' + fmtN(tidy(d.r.F(2) + rc - d.r.F(0) - rc)) + ' C', soft: true, a: s.la },
-      { s: 'Written `∫₀² 3t² dt` = 8 C, a definite integral', soft: true, t: 2.9 });
+    RW.push({ s: '1  reverse `3t²`: ' + REV3, soft: true, t: 0.4 },
+      { s: '2  at 2 s: F = ' + fmtN(d.r.F(2)) + ' + `c`', soft: true, t: 0.7 }, { s: '3  at 0 s: F = ' + fmtN(d.r.F(0)) + ' + `c`', soft: true, t: 1.0 },
+      { s: '4  F(b) − F(a): (' + fmtN(d.r.F(2)) + ' + `c`) − (' + fmtN(d.r.F(0)) + ' + `c`) = ' + fmtN(exact(d.r, 0, 2)) + ' C', big: true, t: 1.3 },
+      { s: 'with `c` = ' + fmtN(rc) + ': ' + fmtN(d.r.F(2) + rc) + ' − ' + fmtN(d.r.F(0) + rc) + ' = ' + fmtN(tidy(d.r.F(2) + rc - d.r.F(0) - rc)) + ' C', soft: true, a: s.la });
     return null;
   }
   // Four bars whose heights move from their starts to their middles.
@@ -786,15 +838,62 @@
   // A current that turns back: six mid-height bars arrive in time order, the total following them.
   function drawBack(d, st, RW) {
     const list = barsOf(d.r.f, d.a, d.b, 6, 0.5), got = [];
-    list.forEach((q, k) => { const a = arr(0.4 + 0.42 * k); if (a > 0) { drawBar(q, '', a); got.push({ amt: q.amt, a }); } });
+    list.forEach((q, k) => { const a = arr(0.4 + 0.36 * k); if (a > 0) { drawBar(q, '', a); got.push({ amt: q.amt, a }); } });
     curve(d.r.f, '', 1);
     const pos = tidy(list.filter((q) => q.amt > 0).reduce((s, q) => s + q.amt, 0)), neg = tidy(-list.filter((q) => q.amt < 0).reduce((s, q) => s + q.amt, 0));
-    RW.push({ s: 'Forwards to 2 s: ' + fmtN(pos) + ' C; back after it: ' + fmtN(neg) + ' C', soft: true, t: 3.3 },
-      { s: 'Below the axis counts as minus: ' + fmtN(pos) + ' − ' + fmtN(neg) + ' = ' + fmtN(sumOf(list)) + ' C', soft: true, t: 3.7 },
-      { s: 'Reverse rule `4t − t²`: 12 − 9 = ' + fmtN(exact(d.r, d.a, d.b)) + ' C', big: true, t: 4.1 });
-    return { amounts: got, value: got.length ? dec(sumOf(got), 2) + ' C' : '0 C', goal: [exact(d.r, d.a, d.b), 'reverse rule: 3 C', arr(3.1)] };
+    const tr = triOf(d.r, d.a, d.b);
+    RW.push({ s: '1  forwards: ' + triTxt(tr[0], 'A'), soft: true, t: 2.4 },
+      { s: '2  back: ' + triTxt(tr[1], 'A') + ', as minus', soft: true, t: 2.8 },
+      { s: '3  net: ' + fmtN(tr[0].area) + ' − ' + fmtN(tr[1].area) + ' = ' + fmtN(sumOf(list)) + ' C', big: true, t: 3.2 },
+      { s: 'check: `' + Ftxt(d.r) + '` gives ' + sumTxt(Fparts(d.r, d.b)) + ' = ' + fmtN(exact(d.r, d.a, d.b)) + ' C', soft: true, t: 3.6 });
+    return { amounts: got, value: got.length ? dec(sumOf(got), 2) + ' C' : '0 C', goal: [exact(d.r, d.a, d.b), 'reverse rule: ' + fmtN(exact(d.r, d.a, d.b)) + ' C', arr(3.6)] };
   }
-  const DRAW = { steady: drawSteady, bars: drawThin, rule: drawRule, mid: drawMid, back: drawBack };
+  // The Q = It triangle (Dan, 7 Dec: cover the one you want): Q at the top, I and t side by side below.
+  function triangle(cx, top, w, h, cover) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    AV.push(path('tri', 'M' + r3(cx) + ' ' + r3(top) + ' L' + r3(Rt) + ' ' + r3(bot) + ' L' + r3(L) + ' ' + r3(bot) + ' Z'));
+    line('tri', cx - w / 4, mid, cx + w / 4, mid);
+    line('tri', cx, mid, cx, bot);
+    const spot = { Q: [cx, mid - h * 0.08], I: [cx - w * 0.16, bot - h * 0.14], t: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const p = spot[k];
+      if (k === cover) rect('cover', p[0] - 11, p[1] - 15, 22, 20).setAttribute('rx', 4);
+      else text(p[0], p[1], k === 't' ? '`t`' : k, 'tl');
+    });
+  }
+  // The rising current cut into four bars, each as tall as the current at its start, arriving in turn.
+  function drawCut(d, st, RW) {
+    const got = [];
+    sb4.forEach((q, k) => {
+      const a = arr(0.9 + 0.3 * k);
+      if (a <= 0) return;
+      drawBar(q, '', a);
+      dotAt(q.t0, q.h, a);
+      got.push({ amt: q.amt, a });
+    });
+    curve(d.r.f, '', 1);
+    RW.push({ s: '1  cut 2 s into 4 bars: 2 ÷ 4 = ' + fmtN(SB4W) + ' s wide', soft: true, t: 0.4 },
+      { s: '2  put each start time into `3t²`:', soft: true, t: 1.0 },
+      { s: SQV.join(', '), soft: true, t: 1.3 },
+      { s: '3  add: ' + SB4H.join(' + ') + ' = ' + fmtN(SB4S), soft: true, t: 2.2 },
+      { s: '4  times the width: ' + fmtN(SB4W) + ' × ' + fmtN(SB4S) + ' = ' + fmtN(sumOf(sb4)) + ' C', big: true, t: 2.8 });
+    return { amounts: got, value: got.length ? dec(sumOf(got), 2) + ' C' : '0 C' };
+  }
+  // The integral sign with its two ends named, then the three steps that give its number.
+  function drawEnds(d, st, RW) {
+    const A = (t) => arr(t), F = d.r.F;
+    part(A(0.4), 0, () => { text(150, 118, '∫', 'isign'); text(180, 104, '`3t²` dt', 'expr', 'start'); });
+    part(A(0.9), 4, () => {
+      text(170, 60, fmtN(d.b), 'lim'); line('drop', 132, 54, 158, 54); text(126, 59, 'the end, ' + fmtN(d.b) + ' s', 'lab', 'end');
+      text(172, 152, fmtN(d.a), 'lim'); line('drop', 132, 146, 162, 146); text(126, 151, 'the start, ' + fmtN(d.a) + ' s', 'lab', 'end');
+    });
+    part(A(1.2), 4, () => { text(170, 182, 'the current `3t²`, added up over time', 'lab soft'); text(170, 206, '`dt`: `t`, the time, is what changes', 'lab soft'); });
+    RW.push({ s: '1  reverse: `3t²` becomes `t³`', soft: true, t: 1.6 },
+      { s: '2  put in both ends: ' + fmtN(d.b) + '³ − ' + fmtN(d.a) + '³', soft: true, t: 2.1 },
+      { s: '3  subtract: ' + fmtN(F(d.b)) + ' − ' + fmtN(F(d.a)) + ' = ' + fmtN(exact(d.r, d.a, d.b)) + ' C', big: true, t: 2.6 });
+    return null;
+  }
+  const DRAW = { steady: drawSteady, cut: drawCut, bars: drawThin, rule: drawRule, ends: drawEnds, mid: drawMid, back: drawBack };
 
   // ---------- the puzzles ----------
   // Before an answer is picked, the total reads ?; a pick marks its own value on the total; Check
@@ -818,14 +917,14 @@
   }
 
   // ---------- each step's picture ----------
-  function layout(d) { g = d.g; GT = d.gauge ? 140 : 64; GB = GT + GH; ROW0 = GB + 62; }
+  function layout(d) { g = d.g; GT = d.gauge ? 140 : 64; GB = GT + GH; ROW0 = d.row0 || GB + 62; }
   function drawScene(d, st) {
     layout(d);
     const RW = [];
     REC = { rows: [], labs: [], bad: 0, bars: [], segs: [], net: null, goal: null, mark: null, value: null, sliv: null, hatched: 0, n: null, c: null, u: null, rise: null, stair: null };
     AV = []; LQ = [];
     fit(text(12, 18, g.who, 'tag', 'start'), 318, 15);
-    frame();
+    if (!d.bare) frame();
     const gs = (d.kind ? DRAW[d.kind] : drawPuzzle)(d, st, RW);
     if (d.gauge) drawGauge(d.gauge, gs || { value: '?' });
     if (d.key) drawKey(d.key);
@@ -1001,12 +1100,15 @@
     const has = (name, key, bits) => { const v = STEPS[idx(name)][key]; return bits.every((b) => v.indexOf(b) >= 0); };
     const words = has('A steady current', 'text', ['3 × 4 = 12 C']) && has('Thinner bars', 'text', ['0, 0.75, 3 and 6.75 A', '5.25 C']) &&
       has('The reverse rule', 'text', ['(8 + `c`) − (0 + `c`) = 8 C']) && has('Mid-height bars', 'text', ['7.875 C']) &&
-      has('Below the axis', 'text', ['4 C forwards, then 1 C back, 3 C in all', 'you get 5 C', '12 − 9 = 3']) &&
+      has('Below the axis', 'text', ['½ × 2 s × 4 A = 4 C', '½ × 1 s × 2 A = 1 C', 'Last, net: 4 − 1 = 3 C', 'you get 5 C', '12 − 9 = 3']) &&
       has('A steady speed', 'why', ['5 × 6 = 30 m']) && has('One bar', 'why', ['3 × 0.5 = 1.5 C']) && has('From 1 s to 2 s', 'why', ['8 − 1 = 7 C', '12 − 3 = 9']) &&
       has('Three mid-height bars', 'why', ['2 × (1 + 9 + 25) = 70 m', '216 ÷ 3 = 72 m']) && has('Back to nothing', 'why', ['18 − 18 = 0']) &&
       has('From 1 s to 4 s', 'why', ['28 − 4 = 24 m', '11 − 5 = 6']) && has('Net charge, 0 s to 5 s', 'why', ['25 − 20 = 5', '9 − 4 = 5 C']) &&
       STEPS[idx('Thinner bars')].rowsAt(4)[1].s === 'Heights at their starts: 0, 0.75, 3, 6.75 A' && STEPS[idx('Thinner bars')].rowsAt(4)[0].s === '4 bars, each 2 ÷ 4 = 0.5 s wide' &&
-      STEPS[idx('Mid-height bars')].rowsAt(0.5)[0].s === 'Heights read at 0.25, 0.75, 1.25, 1.75 s' && STEPS[idx('Mid-height bars')].rowsAt(0.5)[2].s === 'Short of 8 C by only 0.125 C';
+      STEPS[idx('Mid-height bars')].rowsAt(0.5)[0].s === 'Heights read at 0.25, 0.75, 1.25, 1.75 s' && STEPS[idx('Mid-height bars')].rowsAt(0.5)[3].s === 'Short of 8 C by only 0.125 C' &&
+      STEPS[idx('Mid-height bars')].rowsAt(0.5)[1].s === '0.1875 + 1.6875 + 4.6875 + 9.1875 = 15.75' && has('Mid-height bars', 'text', ['0.5 × 15.75 = 7.875 C']) &&
+      has('Cut it into bars', 'text', ['3 × 0.5² = 0.75, 3 × 1² = 3, 3 × 1.5² = 6.75']) && has('The reverse rule', 'text', ['`3t³` ÷ 3 = `t³`', 'F(b) − F(a)']) &&
+      has('Back to nothing', 'why', ['½ × 3 s × 3 A = 4.5 C', '`3t − 0.5t²`']) && has('Net charge, 0 s to 5 s', 'why', ['½ × 2 × 4 = 4 C back, ½ × 3 × 6 = 9 C forwards']);
     return nums && words;
   });
   K.check('Every puzzle offers three different answers and accepts only the right one; each answer’s number is the value its slip gives', () => {

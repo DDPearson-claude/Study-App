@@ -136,6 +136,19 @@
   // A row of chord slopes at p: forward to p + h (side 1), or ending at p from p − h (side −1).
   const sideRow = (g, p, hs, side, a) => hs.map((h) => cell(fmtN(side < 0 ? slope(g, p - h, p) : slope(g, p, p + h)), a));
   const R3 = rate(sq, 3);
+  const N = fmtN, B = sq.fn;
+  // How many times closer the lens zooms on the zoom screen.
+  const ZOOM = [1, 10, 100];
+  // A list read out: "7, 6.5, 6.1 and 6.01".
+  const lst = (vs) => vs.slice(0, -1).map(N).join(', ') + ' and ' + N(vs[vs.length - 1]);
+  // A chord worked as numbered steps: the rise, the run, rise over run, then the result.
+  function stepRows(g, a, b) {
+    const e = Math.min(a, b), l = Math.max(a, b), dy = g.fn(l) - g.fn(e);
+    return ['1  Rise: Δy = ' + N(g.fn(l)) + ' − ' + N(g.fn(e)) + ' = ' + amt(g, dy), '2  Run: Δx = ' + N(l) + ' − ' + N(e) + ' = ' + atS(g, l - e),
+      '3  Rise over run: ' + amt(g, dy) + ' ÷ ' + atS(g, l - e), '= ' + rateS(g, slope(g, a, b))];
+  }
+  // The opening screen's words (its read-through leaves out the drag).
+  const T0 = `The boat from the last lesson is \`x²\` metres out after \`x\` seconds. How fast is it going at exactly 3 s? Start with an average. P sits at 3 s and ${N(B(3))} m. Q sits at 4 s and ${N(B(4))} m. A slope is just *rise over run*. First, the rise: \`Δy = ${N(B(4))} − ${N(B(3))} = ${N(B(4) - B(3))}\` m. Next, the run: \`Δx = 4 − 3 = ${N(4 - 3)}\` s. Last, rise over run: \`${N(B(4) - B(3))} ÷ ${N(4 - 3)} = ${N(slope(sq, 3, 4))}\` m per s. The boat speeds up all through that second. So ${N(slope(sq, 3, 4))} m per s is too fast for 3 s.`;
 
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
   // A SHOW step draws itself (draw) from T, the seconds since it opened. A puzzle's o lists its
@@ -143,14 +156,15 @@
   // (0, 0) (origin), a guide to the y-axis (height), a red chord (chord), a ring for a zero gap
   // (zero), Δy in red (leg) or a red cell in the table (cell).
   const STEPS = [
-    { show: true, name: 'A chord over one second', g: 'sq', p: 3, q: 4, drag: true, dur: 3.0, rows: 3, draw: drawS1,
-      tl: { chord: [0.4, 0.6], legs: 1.0, labs: 1.3, rows: [1.6, 2.0] },
-      text: 'Back to the speeding boat, `f(x) = x²` metres after `x` seconds. P sits on its graph at 3 s and 9 m. The chord from P to Q at 4 s climbs `16 − 9 = 7` m in 1 s, a slope of 7 m per s. That is an average over a whole second, and the boat was speeding up all through it, so as the clock passed 3 s it was going slower than 7 m per s. Drag Q to try other chords.' },
+    { show: true, name: 'A chord over one second', g: 'sq', p: 3, q: 4, drag: true, dur: 3.2, rows: 5, draw: drawS1,
+      tl: { chord: [0.4, 0.6], legs: 1.0, labs: 1.3, rows: [1.5, 1.8, 2.1, 2.4] },
+      text: T0,
+      read: T0 + ' The picture shows the chord from P to Q, its rise of ' + amt(sq, B(4) - B(3)) + ' and its run of ' + atS(sq, 4 - 3) + '.' },
     { name: 'Half a second', g: 'sq', p: 3, q: 3.5, rows: 3, opts: ['origin', 'right', 'nodiv'],
       task: 'Q is now at 3.5 s, half a second from P. The boat is then at `3.5 × 3.5 = 12.25` m. What is the slope of the chord from P to Q?',
-      why: '`Δy = 12.25 − 9 = 3.25` m over `Δx = 3.5 − 3 = 0.5` s, so `Δy ÷ Δx = 3.25 ÷ 0.5 = 6.5` m per s. That is less than 7, because this chord averages over less of the speeding up.',
-      hint: 'Not quite. Subtract to find Δy and Δx, then divide.',
-      hints: { origin: 'Not quite. `12.25 ÷ 3.5` divides Q\'s `y` by its `x`. Take both changes from P.', nodiv: 'Not quite. 3.25 m is Δy, the change in distance. Divide it by Δx, 0.5 s.' },
+      why: `First, the rise: \`Δy = ${N(B(3.5))} − ${N(B(3))} = ${N(B(3.5) - B(3))}\` m. Next, the run: \`Δx = 3.5 − 3 = ${N(3.5 - 3)}\` s. Last, rise over run: \`${N(B(3.5) - B(3))} ÷ ${N(3.5 - 3)} = ${N(slope(sq, 3, 3.5))}\` m per s. That is less than ${N(slope(sq, 3, 4))}, because this chord averages over less of the speeding up.`,
+      hint: `Not quite. Rise over run, both taken from P. First find the rise, \`${N(B(3.5))} − ${N(B(3))}\`.`,
+      hints: { origin: 'Not quite. `12.25 ÷ 3.5` divides Q\'s `y` by its `x`. Take the rise and the run from P.', nodiv: 'Not quite. 3.25 m is the rise, Δy. Divide it by the run, 0.5 s.' },
       o: {
         right: { t: rateS(sq, slope(sq, 3, 3.5)) },
         origin: { t: rateS(sq, sq.fn(3.5) / 3.5), mark: { origin: 3.5 }, rows: ['y ÷ x = ' + amt(sq, sq.fn(3.5)) + ' ÷ ' + atS(sq, 3.5) + ' = ' + rateS(sq, sq.fn(3.5) / 3.5), 'The slope from (0, 0), not from P'] },
@@ -158,13 +172,13 @@
       } },
     { show: true, name: 'Shrink the gap', g: 'sq', p: 3, slider: true, lens: true, dur: 4.4, rows: 2, tabRows: 2, draw: drawS3,
       gl: [{ t: 1.2, len: 0.6 }, { t: 2.1, len: 0.6 }, { t: 3.0, len: 0.6 }], tanT: 3.7,
-      text: 'Now shrink the gap between P and Q, Δx, with the slider. Each shorter chord averages over less of the speeding up, so its slope is a better estimate of the rate at 3 s itself. The table fills in 7, 6.5, 6.1 and 6.01 m per s, and in every column the amount above 6 is the gap itself. The chord swings round towards one dashed line through P, the *tangent*, whose slope is 6. The lens keeps P and Q in view close up.' },
+      text: `Now the gap between P and Q shrinks. A shorter chord averages over less of the speeding up. So its slope is closer to the speed at 3 s itself. Gaps of ${lst(GAPS)} s give ${lst(GAPS.map((h) => slope(sq, 3, 3 + h)))} m per s. Read the bottom row of the table. The amount above ${N(R3)} is just the gap. The chord swings towards the dashed line through P.` },
     { name: 'A thousandth of a second', g: 'sq', p: 3, q: 3.001, lens: true, rows: 3, tabRows: 2, opts: ['settled', 'nodiv', 'right'],
       head: 'Q ' + coord(sq, 3.001),
       task: 'Shrink the gap to 0.001 s. Q is at 3.001 s, where `f(3.001) = 9.006001` m. What is the slope of the chord now?',
-      why: '`Δy = 9.006001 − 9 = 0.006001` m over `Δx = 0.001` s, so the slope is `0.006001 ÷ 0.001 = 6.001` m per s. The amount above 6 is the gap again, 0.001.',
-      hint: 'Not quite. Subtract to find Δy, then divide by Δx.',
-      hints: { settled: 'Not quite. This chord still has a gap of 0.001 s, so it reads a little above 6. Divide Δy by Δx.', nodiv: 'Not quite. 0.006001 m is Δy. Divide it by Δx, 0.001 s.' },
+      why: `First, the rise: \`Δy = ${N(B(3.001))} − ${N(B(3))} = ${N(B(3.001) - B(3))}\` m. Next, the run: \`Δx = 3.001 − 3 = ${N(3.001 - 3)}\` s. Last, rise over run: \`${N(B(3.001) - B(3))} ÷ ${N(3.001 - 3)} = ${N(slope(sq, 3, 3.001))}\` m per s. The amount above ${N(R3)} is the gap again, ${N(3.001 - 3)}.`,
+      hint: `Not quite. Rise over run, both taken from P. First find the rise, \`${N(B(3.001))} − ${N(B(3))}\`.`,
+      hints: { settled: 'Not quite. This chord still has a gap of 0.001 s, so it reads a little above 6. Work rise over run.', nodiv: 'Not quite. 0.006001 m is the rise, Δy. Divide it by the run, 0.001 s.' },
       o: {
         right: { t: rateS(sq, slope(sq, 3, 3.001)) },
         settled: { t: rateS(sq, R3), rows: [rateS(sq, R3) + ' is where the slopes settle', 'This chord still has a gap of ' + atS(sq, 0.001)] },
@@ -178,14 +192,17 @@
         else { sl[n] = cell('?', 1, 'head'); ab[n] = cell('?', 1, 'head'); }
         return { title: 'Chord slopes from 3 s, in m per s', names: ['gap, s', 'slope', 'above ' + fmtN(R3)], gaps: hs, rows: [sl, ab], hl: k === 'settled' ? -1 : n, bad: k === 'settled' ? [0, n] : null, badA: a };
       } },
-    { show: true, name: 'Not zero', g: 'sq', p: 3, lens: true, dur: 4.2, rows: 3, tabRows: 2, draw: drawS5,
-      tl: { slide: [0.9, 0.6], zero: 1.6, out: 1.9, swap: 2.3, left: 2.9 },
-      text: 'Why not make the gap zero? Then Q sits on P, Δy and Δx are both 0, and 0 ÷ 0 has no answer: any number times 0 is 0, so 0 ÷ 0 could be any number. Come at 3 s from the other side instead. Chords that end at 3 s, from 2 s and from 2.99 s, read 5 and 5.99 m per s. They sit a little below 6, because the boat was slower before 3 s, and they come up towards 6 from below.' },
+    { show: true, name: 'A gap of zero?', g: 'sq', p: 3, lens: true, dur: 3.6, rows: 4, draw: drawZero,
+      tl: { slide: [0.9, 0.8], rows: 1.9 },
+      text: `Why not make the gap zero, and read the speed straight off? Here Q slides right onto P. First, the rise: \`${N(B(3))} − ${N(B(3))} = 0\` m. Next, the run: \`3 − 3 = 0\` s. Last, rise over run: \`0 ÷ 0\`. That has no answer. Any number times 0 gives 0, so 0 ÷ 0 could be any number. So the gap can shrink as far as you like, but never to zero.` },
+    { show: true, name: 'From the other side', g: 'sq', p: 3, lens: true, dur: 3.8, rows: 4, tabRows: 2, draw: drawLeft,
+      tl: { chord: 0.6, rows: 0.9, left: 2.4 },
+      text: `Do chords from before 3 s settle on the same number? Come at P from the other side. Take chords that end at P, and work later minus earlier. Start with Q at 2 s. First, the rise: \`${N(B(3))} − ${N(B(2))} = ${N(B(3) - B(2))}\` m. Next, the run: \`3 − 2 = ${N(3 - 2)}\` s. Last, rise over run: \`${N(B(3) - B(2))} ÷ ${N(3 - 2)} = ${N(slope(sq, 2, 3))}\` m per s. From 2 s and 2.99 s the chords read ${lst([slope(sq, 2, 3), slope(sq, 2.99, 3)])} m per s. They sit just below ${N(R3)}, because the boat was slower before 3 s.` },
     { name: 'From 2.9 s', g: 'sq', p: 3, q: 2.9, lens: true, rows: 3, tabRows: 2, opts: ['right', 'other', 'nodiv'],
       task: 'Now Q sits before P, at 2.9 s, where `f(2.9) = 8.41` m. What is the slope of the chord from Q to P?',
-      why: 'Later minus earlier, `Δy = 9 − 8.41 = 0.59` m over `Δx = 3 − 2.9 = 0.1` s, so the slope is `0.59 ÷ 0.1 = 5.9` m per s. The boat was slower just before 3 s, so this chord reads a little below 6.',
-      hint: 'Not quite. Later minus earlier for both, then divide.',
-      hints: { other: 'Not quite. 6.1 m per s is the chord from 3 s to 3.1 s. Before 3 s the boat was slower. Start from 8.41 m.', nodiv: 'Not quite. 0.59 m is Δy. Divide it by Δx, 0.1 s.' },
+      why: `Work later minus earlier. First, the rise: \`Δy = ${N(B(3))} − ${N(B(2.9))} = ${N(B(3) - B(2.9))}\` m. Next, the run: \`Δx = 3 − 2.9 = ${N(3 - 2.9)}\` s. Last, rise over run: \`${N(B(3) - B(2.9))} ÷ ${N(3 - 2.9)} = ${N(slope(sq, 2.9, 3))}\` m per s. The boat was slower just before 3 s, so this chord reads a little below ${N(R3)}.`,
+      hint: `Not quite. Work later minus earlier. First find the rise, \`${N(B(3))} − ${N(B(2.9))}\`, then rise over run.`,
+      hints: { other: 'Not quite. 6.1 m per s is the chord from 3 s to 3.1 s. Before 3 s the boat was slower. Start from 8.41 m.', nodiv: 'Not quite. 0.59 m is the rise, Δy. Divide it by the run, 0.1 s.' },
       o: {
         right: { t: rateS(sq, slope(sq, 2.9, 3)) },
         other: { t: rateS(sq, slope(sq, 3, 3.1)), rows: [rateS(sq, slope(sq, 3, 3.1)) + ' is the chord from 3 s to 3.1 s', 'Before 3 s the boat was slower'] },
@@ -196,13 +213,18 @@
         bf[1] = k === 'right' ? cell(fmtN(slope(sq, 2.9, 3)), a) : cell('?', 1, 'head');
         return { title: 'Chord slopes at 3 s, in m per s', names: ['gap, s', 'Q after P', 'Q before P'], gaps: hs, rows: [af, bf], hl: k === 'other' ? -1 : 1, bad: k === 'other' ? [0, 1] : null, badA: a };
       } },
-    { show: true, name: 'The tangent', g: 'sq', p: 3, lens: true, dur: 4.3, rows: 2, tabRows: 2, draw: drawS7,
-      tl: { tan: [0.4, 0.8], lens: 1.2, zoom: [{ t: 1.9, len: 0.7 }, { t: 3.0, len: 0.7 }] },
-      text: 'Both rows settle on 6, so the speed at 3 s is defined as 6 m per s exactly, not \'nearly 6\'. You can bring a chord as close to 6 as you like by shrinking the gap. That settled number is the chords\' *limit*, the *instantaneous rate of change* at 3 s, and the tangent is the line the chords settle on. Touching the curve once is not what makes it the tangent: an upright line through P meets the curve once too, but it has no slope. Zoom in on P and the curve looks straighter and straighter, until it is hard to tell from the tangent, which is why the tangent\'s slope is the curve\'s rate there.' },
+    { show: true, name: 'Both sides settle', g: 'sq', p: 3, dur: 3.6, rows: 2, tabRows: 2, draw: drawSettle,
+      text: `So how fast is the boat going at exactly 3 s? Read the table. Chords after P read ${lst([1, 0.1, 0.01].map((h) => slope(sq, 3, 3 + h)))}. Chords before P read ${lst([1, 0.1, 0.01].map((h) => slope(sq, 3 - h, 3)))}. Both rows close in on ${N(R3)}. A smaller gap brings them as close to ${N(R3)} as you like. So the speed at 3 s is exactly ${rateS(sq, R3)}, not nearly ${N(R3)}. That settled number is the chords' *limit*. It is the *instantaneous rate of change*: the rate at that instant.` },
+    { show: true, name: 'The tangent', g: 'sq', p: 3, dur: 3.2, rows: 3, draw: drawTan,
+      tl: { tan: [0.5, 0.8], rows: [0.9, 1.4], up: 2.0 },
+      text: `What is the *tangent* at P? It is the line the chords settle on. You saw them swing onto it as the gap shrank. It runs through P with the settled slope, ${rateS(sq, R3)}. You may know a tangent from circles as a line that touches once. For a curve, that is not the test. The upright line through P touches once too. But its run is 0, so rise over run has no answer. It has no slope.` },
+    { show: true, name: 'Zoom in on P', g: 'sq', p: 3, lens: true, dur: 4.2, rows: 2, draw: drawZoom,
+      tl: { lens: 0.9, zoom: [{ t: 1.5, len: 0.7 }, { t: 2.5, len: 0.7 }] },
+      text: `Why does the tangent's slope give the curve's rate? The lens zooms in on P. At ${N(ZOOM[1])} times closer the curve already looks straighter. At ${N(ZOOM[2])} times closer you cannot tell it from the tangent. So right at P, the curve runs along its tangent. That is why the tangent's slope, ${rateS(sq, R3)}, is the curve's rate at P.` },
     { name: 'At exactly 3 s', g: 'sq', p: 3, rows: 3, tabRows: 2, opts: ['height', 'right', 'last'],
       task: 'Chords from P read 6.1, 6.01 and 6.001 m per s. Chords ending at P read 5.9, 5.99 and 5.999. How fast is the boat going at exactly 3 s?',
-      why: 'Both sides settle on 6, and a chord can be brought as close to 6 as you like by shrinking the gap. So the speed at 3 s, their limit, is 6 m per s exactly. 6.001 m per s is still an average over 0.001 s.',
-      hint: 'Not quite. Where do both rows settle?',
+      why: `First, the chords from P read ${lst([0.1, 0.01, 0.001].map((h) => slope(sq, 3, 3 + h)))}. They close in on ${N(R3)} from above. Next, the chords ending at P read ${lst([0.1, 0.01, 0.001].map((h) => slope(sq, 3 - h, 3)))}. They close in on ${N(R3)} from below. Last, both sides settle on ${N(R3)}, their limit. So the speed at 3 s is exactly ${rateS(sq, R3)}. ${rateS(sq, slope(sq, 3, 3.001))} is still an average over 0.001 s.`,
+      hint: 'Not quite. Read each row of chords to its end. Where do both rows close in?',
       hints: { height: 'Not quite. 9 m is how far the boat has gone by 3 s, not how fast it is going.', last: 'Not quite. 6.001 m per s is still an average over 0.001 s. Where do both sides settle?' },
       pre: ['P ' + coord(sq, 3), 'Speed at 3 s = ?'], right: ['Both sides settle on ' + rateS(sq, R3), 'At 3 s the boat is covering ' + amt(sq, R3) + ' each second', 'Speed at 3 s = ' + rateS(sq, R3) + ', exactly'],
       o: {
@@ -216,11 +238,11 @@
       } },
     { show: true, name: 'δy/δx becomes dy/dx', g: 'sq', p: 3, lens: true, dur: 3.8, rows: 3, draw: drawS9,
       gaps: [0.5, 0.1, 0.01], gl: [{ t: 1.1, len: 0.6 }, { t: 2.0, len: 0.6 }], tanT: 2.8, endT: 3.1,
-      text: 'A small change gets a small delta, δ, so a short chord\'s slope is written δy/δx. Its limiting value as δx shrinks towards zero is written `dy/dx`, read \'dee y by dee x\'. At each point it is one symbol for one number. At 3 s, `dy/dx = 6` m per s, in metres per second because `y` is in metres and `x` in seconds.' },
+      text: `How do you write the number the chords settle on? A small change gets a lower-case delta, δ. So a short chord's slope is written δy/δx. It reads: a small change in y over a small change in x. As δx shrinks towards zero, its limiting value is written \`dy/dx\`, read 'dee y by dee x'. The d's do not cancel: \`y ÷ x = ${N(B(3))} ÷ 3 = ${N(B(3) / 3)}\`, but \`dy/dx = ${N(R3)}\` m per s. That is metres per second, because \`y\` is in metres and \`x\` in seconds.` },
     { name: 'dy/dx at 3 s', g: 'sq', p: 3, rows: 3, opts: ['yx', 'right', 'zero'],
       task: 'At P, `y` is 9 m and `x` is 3 s. What is `dy/dx` there?',
-      why: '`dy/dx` is the limiting value of δy/δx as δx shrinks, the slope of the tangent at P, 6 m per s. Its d\'s do not cancel, so it is not `y ÷ x = 9 ÷ 3 = 3`. And it is not worked out with a gap of 0, which gives 0 ÷ 0.',
-      hint: 'Not quite. Where do the chords at P settle?',
+      why: `First, \`dy/dx\` means the number the chords at P settle on. Next, those chords settle on ${N(R3)}, the slope of the tangent at P. Last, add the units: \`dy/dx = ${N(R3)}\` m per s. The d's do not cancel, so it is not \`y ÷ x = ${N(B(3))} ÷ 3 = ${N(B(3) / 3)}\`. And a gap of 0 gives 0 ÷ 0, which has no answer.`,
+      hint: 'Not quite. `dy/dx` is the number the chords at 3 s settle on, from both sides. Where did they settle?',
       hints: { yx: 'Not quite. `9 ÷ 3` treats `dy/dx` as `y ÷ x`, but the d\'s do not cancel. Where do the chords settle?', zero: 'Not quite. A gap of 0 gives 0 ÷ 0, but `dy/dx` is where the chords settle as the gap shrinks.' },
       pre: ['P ' + coord(sq, 3), 'dy/dx = ?'], right: ['Slope of the tangent at P = ' + rateS(sq, R3), 'At 3 s the boat is covering ' + amt(sq, R3) + ' each second', 'dy/dx = ' + rateS(sq, R3)],
       o: {
@@ -230,8 +252,8 @@
       } },
     { name: 'The draining tank', g: 'tank', p: 5, rows: 2, tabRows: 1, opts: ['last', 'right', 'height'],
       task: 'The draining tank from the last lesson holds 50 L at 5 min. Chords forward from 5 min read −19.8 L per min with a gap of 0.1 min, and −19.98 with a gap of 0.01 min. What is `dy/dx` at 5 min?',
-      why: 'The chords settle on −20, so `dy/dx = −20` L per min at 5 min. The tank is losing 20 litres a minute at that moment, and the minus says it is emptying. 50 L is how much is in it.',
-      hint: 'Not quite. Where are the chords settling?',
+      why: `First, the chords read ${N(slope(tk, 5, 5.1))} and then ${N(slope(tk, 5, 5.01))} L per min. Next, the gap shrinks ten times and they close in on ${N(rate(tk, 5))}. Last, \`dy/dx = ${N(rate(tk, 5))}\` L per min at 5 min. The tank is losing ${N(-rate(tk, 5))} litres a minute at that moment. The minus says it is emptying. ${N(tk.fn(5))} L is how much is in it.`,
+      hint: 'Not quite. Follow the chords as the gap shrinks ten times. Which number are they heading for?',
       hints: { last: 'Not quite. −19.98 L per min is still an average over 0.01 min. Where are the chords settling?', height: 'Not quite. 50 L is how much is in the tank, not how fast it is changing.' },
       pre: ['P ' + coord(tk, 5), 'dy/dx = ?'], right: ['Losing ' + amt(tk, -rate(tk, 5)) + ' a minute at 5 min', 'dy/dx = ' + rateS(tk, rate(tk, 5))],
       o: {
@@ -245,8 +267,8 @@
       } },
     { name: 'The boat at 2 s', g: 'sq', p: 2, rows: 3, tabRows: 1, opts: ['right', 'first', 'yx'],
       task: 'Back on the boat, P is now at 2 s and 4 m. Chords from P to 3 s, 2.1 s and 2.01 s read 5, 4.1 and 4.01 m per s. What is `dy/dx` at 2 s?',
-      why: 'The chords settle on 4, so `dy/dx = 4` m per s at 2 s, slower than the 6 m per s at 3 s because the boat is speeding up. 5 m per s is the average over the whole second from 2 s to 3 s, and `4 ÷ 2 = 2` is `y ÷ x`.',
-      hint: 'Not quite. Where do the chords settle as the gap shrinks?',
+      why: `First, the chords from 2 s read ${lst([1, 0.1, 0.01].map((h) => slope(sq, 2, 2 + h)))} m per s. Next, the amount above ${N(rate(sq, 2))} is just the gap, so they close in on ${N(rate(sq, 2))}. Last, \`dy/dx = ${N(rate(sq, 2))}\` m per s at 2 s. That is slower than ${rateS(sq, R3)} at 3 s, because the boat is speeding up. ${rateS(sq, slope(sq, 2, 3))} is the average over a whole second, and \`${N(B(2))} ÷ 2 = ${N(B(2) / 2)}\` is \`y ÷ x\`.`,
+      hint: 'Not quite. Follow the chords as the gap shrinks. Which number are they heading for?',
       hints: { first: 'Not quite. 5 m per s is the chord over a whole second, an average. Where do the chords settle as the gap shrinks?', yx: 'Not quite. `4 ÷ 2` treats `dy/dx` as `y ÷ x`. Where do the chords settle?' },
       pre: ['P ' + coord(sq, 2), 'dy/dx = ?'], right: ['Slope of the tangent at P = ' + rateS(sq, rate(sq, 2)), 'At 2 s the boat is covering ' + amt(sq, rate(sq, 2)) + ' each second', 'dy/dx = ' + rateS(sq, rate(sq, 2))],
       o: {
@@ -481,7 +503,7 @@
     queue(a, [up ? { x: px - 9, y: py - 9, text: name || 'P', anchor: 'end' } : { x: px - 11, y: py + 5, text: name || 'P', anchor: 'end' }]);
   }
   // The tangent at P: the line through P with the slope the chords settle on, drawn out from P.
-  function drawTangent(G, p, a) {
+  function drawTangent(G, p, a, nokey) {
     if (a <= 0) return;
     const g = G.g, m = rate(g, p), s = clipLine(g, p, g.fn(p), m);
     if (!s) return;
@@ -489,7 +511,7 @@
     const x1 = K.lerp(px, X(G, s[0][0]), a), y1 = K.lerp(py, Y(G, s[0][1]), a), x2 = K.lerp(px, X(G, s[1][0]), a), y2 = K.lerp(py, Y(G, s[1][1]), a);
     part(Math.min(1, a * 2), 0, () => AV.push(line('tan', x1, y1, x2, y2)));
     if (a >= 1) REC.tan = { x1, y1, x2, y2 };
-    KEY.push({ cls: 'tan', text: 'tangent', a });
+    if (!nokey) KEY.push({ cls: 'tan', text: 'tangent', a });
   }
   // One chord from P to Q: the line through them (drawn across the graph, so its swing shows), the
   // stretch between them, and its right-angled triangle, Δx across and Δy up. a: each part's arrival.
@@ -508,7 +530,9 @@
     }
     if (lx - ex > 8) part(a.legs, 0, () => AV.push(line('leg', ex, ey, lx, ey), line('leg', lx, ey, lx, ly)));
     part(a.pts, 0, () => AV.push(circle('pt', px, py, 7)));
-    part(a.q, 0, () => { if (o.halo) AV.push(circle('halo', qx, qy, 13)); AV.push(circle('pt', qx, qy, 7)); });
+    // Q's dot is left off the graph when it would sit on P's; the lens shows the two apart.
+    const near = !o.keepQ && Math.hypot(qx - px, qy - py) <= 14;
+    if (!near) part(a.q, 0, () => { if (o.halo) AV.push(circle('halo', qx, qy, 13)); AV.push(circle('pt', qx, qy, 7)); });
     REC.pts.push([px, py], [qx, qy]);
     const pe = q > p;   // P is the earlier point
     queue(a.pts, [pe ? { x: px - 11, y: py + 5, text: 'P', anchor: 'end' } : { x: px - 9, y: py - 9, text: 'P', anchor: 'end' }]);
@@ -538,7 +562,7 @@
     part(al, 0, () => {
       AV.push(line('leader', LX + dx / dl * (LR + 2), LY + dy / dl * (LR + 2), px - dx / dl * 11, py - dy / dl * 11));
       AV.push(circle('lens', LX, LY, LR));
-      if (o.label && (o.labelA == null || o.labelA > 0)) part(o.labelA == null ? 1 : o.labelA, 0, () => text(LX + LR + 8, LY - 28, o.label, 'lab soft', 'start'));
+      if (o.label && (o.labelA == null || o.labelA > 0)) part(o.labelA == null ? 1 : o.labelA, 0, () => text(LX, LY - LR - 16, o.label, 'lab soft', 'middle'));
       part(ca == null ? 1 : ca, 0, () => {
         let s = '', on = false;
         for (let k = 0; k <= 120; k++) {
@@ -554,6 +578,8 @@
           if (L[0] - E[0] > 2) { line('leg', E[0], E[1], L[0], E[1]); line('leg', L[0], E[1], L[0], L[1]); }
           line('chord', P[0], P[1], Q[0], Q[1]);
           circle('pt', Q[0], Q[1], 5);
+          // P and Q named up and to the left of each dot, clear of the chord, the curve and the Δ labels.
+          if (o.names) [[P, 'P'], [Q, 'Q']].forEach(([pt, nm]) => text(pt[0] - 8, pt[1] - 6, nm, 'lab', 'end'));
           if (o.legs && L[0] - E[0] > 14 && E[1] - L[1] > 10) {
             text((E[0] + L[0]) / 2, E[1] + 16, o.legs[0], 'lab');
             text(L[0] + 5, (E[1] + L[1]) / 2 + 5, o.legs[1], 'lab' + (o.legBad ? ' bad' : ''), 'start');
@@ -620,7 +646,7 @@
     drawChord(G, d.p, q, { pts: 1, q: 1, chord: A(tl.chord[0]), grow: own ? 1 : arr(tl.chord[0], tl.chord[1]), legs: A(tl.legs), labs: A(tl.labs) },
       { legText: ['Δx', 'Δy'], halo: !finished });
     RW.push({ s: ptsRow(g, d.p, q), soft: true, a: 1 });
-    chordRows(g, d.p, q).forEach((s, n) => RW.push({ s, big: n === 1, a: A(tl.rows[n]) }));
+    stepRows(g, d.p, q).forEach((s, n) => RW.push({ s, big: n === 3, a: A(tl.rows[n]) }));
     REC.rate = slope(g, d.p, q);
     return [[X(G, q), Y(G, g.fn(q)), q]];
   }
@@ -630,8 +656,8 @@
     const s = own ? { gap: GAPS[st.gap], stop: st.gap, la: 1 } : glide(GAPS, d.gl, 0.6);
     const q = p + s.gap, tan = own ? 1 : vis(d.tanT), r = rate(g, p);
     drawChord(G, p, q, { pts: A(0.4), q: A(0.4), chord: A(0.4), grow: 1, legs: A(0.4), labs: 0 }, {});
-    drawTangent(G, p, tan);
-    drawLens(G, (p + q) / 2, lensA(s.gap), { p, q, legs: ['Δx', 'Δy'], tan, label: 'close-up of P' }, A(0.4));
+    drawTangent(G, p, tan, true);
+    drawLens(G, (p + q) / 2, lensA(s.gap), { p, q, legs: ['Δx', 'Δy'], tan, names: true, label: 'close-up of P' }, A(0.4));
     const ca = (c) => (own ? 1 : vis(c === 0 ? 0.5 : d.gl[c - 1].t + d.gl[c - 1].len));
     drawTable(G, { title: 'Chord slopes from 3 s, in m per s', names: ['gap, s', 'slope', 'above ' + fmtN(r)], gaps: GAPS, hl: s.stop, hlA: s.la,
       rows: [GAPS.map((h, c) => cell(fmtN(slope(g, p, p + h)), ca(c))), GAPS.map((h, c) => cell(fmtN(slope(g, p, p + h) - r), ca(c)))] });
@@ -639,46 +665,66 @@
     REC.rate = slope(g, p, p + GAPS[s.stop]);
     if (!checking && STEPS[at()] === d) { if (Math.round(gapCtl.get()) !== s.stop) gapCtl.set(s.stop, true); gapShown = s.stop; }
   }
-  // Screen 5: Q slides onto P (0 ÷ 0), then chords come in from before P.
-  function drawS5(d, st, G, RW) {
-    const g = G.g, p = d.p, tl = d.tl, r = rate(g, p), one = T < tl.swap;
-    let q, s = null;
-    if (one) q = K.lerp(p + 0.01, p, K.ease(K.clamp((T - tl.slide[0]) / tl.slide[1], 0, 1)));
-    else { s = glide([1, 0.01], [{ t: tl.left, len: 0.6 }], tl.swap + 0.2); q = p - s.gap; }
-    const pa = vis(0.4), ca = one ? pa : arr(tl.swap, 0.5);
+  // Screen 'A gap of zero?': Q slides onto P, and the rise and the run both become 0.
+  function drawZero(d, st, G, RW) {
+    const g = G.g, p = d.p, tl = d.tl, y = g.fn(p);
+    const q = K.lerp(p + 0.5, p, K.ease(K.clamp((T - tl.slide[0]) / tl.slide[1], 0, 1)));
+    const pa = vis(0.4);
     // The chord fades over the last 0.2 s before Q lands on P, so it goes rather than jumps.
-    const cf = one ? ca * (1 - K.arrive(T, tl.slide[0] + tl.slide[1] - 0.2, 0.2)) : ca;
-    if (Math.abs(q - p) > 1e-9) drawChord(G, p, q, { pts: pa, q: ca, chord: cf, grow: 1, legs: cf, labs: 0 }, {});
+    const cf = pa * (1 - K.arrive(T, tl.slide[0] + tl.slide[1] - 0.2, 0.2));
+    if (Math.abs(q - p) > 1e-9) drawChord(G, p, q, { pts: pa, q: pa, chord: cf, grow: 1, legs: cf, labs: 0 }, { keepQ: true });
     else drawPoint(G, p, pa);
-    // The lens holds its zoom while Q slides onto P, then fades and comes back for the chords before P.
-    const inner = one ? Math.min(pa, 1 - K.arrive(T, tl.out, 0.4)) : arr(tl.swap, 0.5);
-    drawLens(G, (p + q) / 2, one ? 0.015 : lensA(s.gap), { p, q, qa: cf / (ca || 1), legs: ['Δx', 'Δy'], label: 'close-up of P' }, pa, inner);
-    const hs = [1, 0.1, 0.01];
-    drawTable(G, { title: 'Chord slopes at 3 s, in m per s', names: ['gap, s', 'Q after P', 'Q before P'], gaps: hs, hl: one ? -1 : s.stop === 0 ? 0 : 2, hlA: s ? s.la : 0,
-      rows: [sideRow(g, p, hs, 1, pa), [cell(fmtN(slope(g, p - 1, p)), vis(tl.swap + 0.2)), cell('?', pa, 'head'), cell(fmtN(slope(g, p - 0.01, p)), arr(tl.left + 0.6, 0.6))]] });
-    RW.push({ s: 'Gap 0: ' + amt(g, 0) + ' ÷ ' + atS(g, 0) + ' has no answer', bad: true, a: vis(tl.zero) });
-    const h = s ? [1, 0.01][s.stop] : 1;
-    chordRows(g, p - h, p).forEach((t, n) => RW.push({ s: t, big: n === 1, a: s ? s.la : 0 }));
-    REC.rate = slope(g, p - h, p);
-    void r;
+    drawLens(G, p, lensA(0.5), { p, q, qa: pa > 0 ? cf / pa : 0, legs: ['Δx', 'Δy'], label: 'close-up of P' }, pa);
+    ['1  Rise: Δy = ' + N(y) + ' − ' + N(y) + ' = ' + amt(g, 0), '2  Run: Δx = ' + N(p) + ' − ' + N(p) + ' = ' + atS(g, 0),
+      '3  Rise over run: ' + amt(g, 0) + ' ÷ ' + atS(g, 0), 'No answer: any number × 0 is 0']
+      .forEach((s, n) => RW.push({ s, bad: n === 3, a: vis(tl.rows + 0.3 * n) }));
   }
-  // Screen 7: the tangent, then the lens zooms in on P until the curve looks straight.
-  function drawS7(d, st, G, RW) {
-    const g = G.g, p = d.p, tl = d.tl, hs = [1, 0.1, 0.01], r = rate(g, p);
+  // Screen 'From the other side': the chord that ends at P from 2 s, worked as numbered steps; the
+  // table adds the chord from 2.99 s.
+  function drawLeft(d, st, G, RW) {
+    const g = G.g, p = d.p, tl = d.tl, hs = [1, 0.1, 0.01], q = p - 1, pa = vis(0.4), ca = vis(tl.chord);
+    drawChord(G, p, q, { pts: pa, q: ca, chord: ca, grow: 1, legs: ca, labs: 0 }, {});
+    drawLens(G, (p + q) / 2, lensA(1), { p, q, legs: ['Δx', 'Δy'], names: true, label: 'close-up of P' }, pa);
+    drawTable(G, { title: 'Chord slopes at 3 s, in m per s', names: ['gap, s', 'Q after P', 'Q before P'], gaps: hs, hl: 0, hlA: vis(tl.rows),
+      rows: [sideRow(g, p, hs, 1, pa), [cell(N(slope(g, q, p)), vis(tl.rows)), cell('?', pa, 'head'), cell(N(slope(g, p - 0.01, p)), arr(tl.left, 0.6))]] });
+    stepRows(g, q, p).forEach((t, n) => RW.push({ s: t, big: n === 3, a: vis(tl.rows + 0.25 * n) }));
+    REC.rate = slope(g, q, p);
+  }
+  // Screen 'Both sides settle': chords from after P and from before P, both closing in on 6.
+  function drawSettle(d, st, G, RW) {
+    const g = G.g, p = d.p, hs = [1, 0.1, 0.01], r = rate(g, p);
+    drawPoint(G, p, vis(0.4));
+    drawTable(G, { title: 'Chord slopes at 3 s, in m per s', names: ['gap, s', 'Q after P', 'Q before P'], gaps: hs, hl: 2, hlA: vis(2.2),
+      rows: [hs.map((h, c) => cell(N(slope(g, p, p + h)), vis(0.5 + 0.3 * c))), hs.map((h, c) => cell(N(slope(g, p - h, p)), vis(1.3 + 0.3 * c)))] });
+    RW.push({ s: 'Both sides settle on ' + rateS(g, r), a: vis(2.4) }, { s: 'Speed at 3 s = ' + rateS(g, r) + ', exactly', big: true, a: vis(2.8) });
+  }
+  // Screen 'The tangent': the line the chords settle on, then the upright line that meets the curve once but has no slope.
+  function drawTan(d, st, G, RW) {
+    const g = G.g, p = d.p, tl = d.tl, r = rate(g, p), px = X(G, p), ua = vis(tl.up);
     drawPoint(G, p, vis(0.4));
     drawTangent(G, p, arr(tl.tan[0], tl.tan[1]));
-    const zs = [SAME, SAME / 10, SAME / 100], s = glide(zs, tl.zoom, tl.lens), z = SAME / zs[s.stop];
-    drawLens(G, p, s.gap, { p, tan: 1, label: s.stop === 0 ? 'same as the graph' : fmtN(z) + ' times closer', labelA: s.la }, vis(tl.lens));
-    drawTable(G, { title: 'Chord slopes at 3 s, in m per s', names: ['gap, s', 'Q after P', 'Q before P'], gaps: hs, hl: -1,
-      rows: [sideRow(g, p, hs, 1, vis(0.4)), sideRow(g, p, hs, -1, vis(0.4))] });
-    RW.push({ s: 'Both sides settle on ' + rateS(g, r), a: vis(0.6) }, { s: 'Slope of the tangent at P = ' + rateS(g, r), big: true, a: vis(0.9) });
+    part(ua, 0, () => AV.push(line('slip', px, PT - 4, px, G.PB)));
+    queue(ua, [{ x: px - 8, y: PT + 8, text: 'upright: no slope', anchor: 'end', cls: 'bad' }]);
+    RW.push({ s: 'Tangent: the line the chords settle on', soft: true, a: vis(tl.rows[0]) },
+      { s: 'Slope of the tangent at P = ' + rateS(g, r), big: true, a: vis(tl.rows[1]) },
+      { s: 'Upright line: run = 0, so it has no slope', bad: true, a: vis(tl.up + 0.3) });
+  }
+  // Screen 'Zoom in on P': the tangent, then the lens zooms in on P until the curve looks straight.
+  function drawZoom(d, st, G, RW) {
+    const g = G.g, p = d.p, tl = d.tl, r = rate(g, p), zs = ZOOM.map((z) => SAME / z), end = tl.zoom[1].t + tl.zoom[1].len;
+    drawPoint(G, p, vis(0.4));
+    drawTangent(G, p, vis(0.4));
+    const s = glide(zs, tl.zoom, tl.lens);
+    drawLens(G, p, s.gap, { p, tan: 1, label: s.stop === 0 ? 'same as the graph' : N(ZOOM[s.stop]) + ' times closer', labelA: s.la }, vis(tl.lens));
+    RW.push({ s: N(ZOOM[2]) + ' times closer, the curve looks straight', soft: true, a: vis(end) },
+      { s: 'Rate at P = the tangent\'s slope = ' + rateS(g, r), big: true, a: vis(end + 0.2) });
   }
   // Screen 9: δy/δx at shrinking gaps, settling on dy/dx.
   function drawS9(d, st, G, RW) {
     const g = G.g, p = d.p, s = glide(d.gaps, d.gl, 0.6), q = p + s.gap, h = d.gaps[s.stop], tan = vis(d.tanT);
     drawChord(G, p, q, { pts: vis(0.4), q: vis(0.4), chord: vis(0.4), grow: 1, legs: vis(0.4), labs: 0 }, {});
     drawTangent(G, p, tan);
-    drawLens(G, (p + q) / 2, 1.5 * s.gap, { p, q, legs: ['δx', 'δy'], tan, label: 'close-up of P' }, vis(0.4));
+    drawLens(G, (p + q) / 2, 1.5 * s.gap, { p, q, legs: ['δx', 'δy'], tan, names: true, label: 'close-up of P' }, vis(0.4));
     RW.push({ s: 'δx = ' + atS(g, h) + ' and δy = ' + amt(g, g.fn(p + h) - g.fn(p)), soft: true, a: s.la },
       { s: 'δy/δx = ' + rateS(g, slope(g, p, p + h)), a: s.la },
       { s: 'dy/dx = ' + rateS(g, rate(g, p)), big: true, a: vis(d.endT) });
@@ -716,7 +762,7 @@
     const g = G.g, p = d.p, k = st.res === 'right' ? 'right' : st.res === 'wrong' ? st.pick : null, a = arr(0.1), o = k ? d.o[k] : null;
     if (d.q != null) {
       drawChord(G, p, d.q, { pts: 1, q: 1, chord: 1, grow: 1, legs: 1, labs: 1 }, { legText: ['Δx', 'Δy'], legBad: !!(o && o.leg) });
-      if (d.lens) drawLens(G, (p + d.q) / 2, 1.5 * Math.abs(d.q - p), { p, q: d.q, legs: ['Δx', 'Δy'], legBad: !!(o && o.leg), label: 'close-up of P' }, 1);
+      if (d.lens) drawLens(G, (p + d.q) / 2, 1.5 * Math.abs(d.q - p), { p, q: d.q, legs: ['Δx', 'Δy'], legBad: !!(o && o.leg), names: true, label: 'close-up of P' }, 1);
     } else drawPoint(G, p, 1, null, rate(g, p) > 0);
     if (o && o.tan) drawTangent(G, p, a);
     if (o && o.mark) drawSlip(G, p, o.mark, a);
@@ -931,7 +977,7 @@
       has('Half a second', 'task', ['3.5 × 3.5 = ' + fmtN(sq.fn(3.5))]) &&
       has('Shrink the gap', 'text', [list(GAPS.map((h) => slope(sq, 3, 3 + h)))]) &&
       has('A thousandth of a second', 'task', ['f(3.001) = ' + fmtN(sq.fn(3.001))]) &&
-      has('Not zero', 'text', [list([slope(sq, 2, 3), slope(sq, 2.99, 3)])]) &&
+      has('From the other side', 'text', [list([slope(sq, 2, 3), slope(sq, 2.99, 3)])]) &&
       has('From 2.9 s', 'task', ['f(2.9) = ' + fmtN(sq.fn(2.9))]) &&
       has('At exactly 3 s', 'task', [list([0.1, 0.01, 0.001].map((h) => slope(sq, 3, 3 + h))), list([0.1, 0.01, 0.001].map((h) => slope(sq, 3 - h, 3)))]) &&
       has('The draining tank', 'task', [fmtN(tk.fn(5)) + ' L', fmtN(slope(tk, 5, 5.1)) + ' L per min', fmtN(slope(tk, 5, 5.01))]) &&
@@ -955,7 +1001,7 @@
     }));
   K.check('Every chord is drawn as a straight line through P and Q, and its gradient read back through the axes is the slope in the working', () => {
     const states = [[0, blank()]].concat([1, 4.5, 0, 2.5].map((q) => [0, Object.assign(blank(), { q })]),
-      [[idx('Half a second'), solvedSt()], [idx('A thousandth of a second'), solvedSt()], [idx('From 2.9 s'), solvedSt()], [idx('Not zero'), blank()], [idx('δy/δx becomes dy/dx'), blank()]]);
+      [[idx('Half a second'), solvedSt()], [idx('A thousandth of a second'), solvedSt()], [idx('From 2.9 s'), solvedSt()], [idx('From the other side'), blank()], [idx('δy/δx becomes dy/dx'), blank()]]);
     return states.every(([i, st]) => {
       const h = drawn(i, st), g = GR[STEPS[i].g];
       return !!h.chordLine && h.pts.length >= 2 && close(lineSlope(h.chordLine, g), h.rate) && onLine(h.chordLine, h.pts[0]) && onLine(h.chordLine, h.pts[1]);

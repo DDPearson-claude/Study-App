@@ -38,6 +38,10 @@
   .scene .row.big { font-weight: 700; fill: var(--k-accent2); }
   .scene .row.soft { font-weight: 400; }
   .scene .lab.bad, .scene .row.bad { fill: var(--k-warn); }
+  /* The Q = It triangle: Q at the top, I and t side by side below; the covered letter is a filled box. */
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  .scene .trib { fill: var(--k-bg); }
   .scene .v { font-style: italic; }
   .scene #art * { pointer-events: none; }
   .scene .grip { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: grab; touch-action: none; }
@@ -69,7 +73,7 @@
   }
 </style>
 
-<p class="lead">Linked graphs sharing one time across: above, an amount on the job; below, what its slope gives at each moment.</p>
+<p class="lead">Two linked graphs share the same time along the bottom: above, an amount on the job; below, its slope at each moment.</p>
 
 <div class="pz" id="pz">
   <div id="prog"></div>
@@ -97,7 +101,7 @@
   // fn: the top graph's rule in time t; x, y, d, e: [from, to, tick step] for time and each graph's
   // height; mul: what the slope is multiplied by for the graph below (C in mA for a capacitor, L for
   // a coil); corners: where a drawn rule turns a sharp corner (no slope there).
-  const C_F = 0.01, L_H = 0.5, MA = 1000;   // the example capacitor (farads) and coil (henrys); mA in an amp
+  const C_F = 0.01, L_H = 0.5, MA = 1000, C2_F = 0.002, QT = 4;   // C2_F: the three-steps capacitor; QT: the time Q = It is read at   // the example capacitor (farads) and coil (henrys); mA in an amp
   const Q = { yn: '`q`, charge passed in C', dn: '`i`, current in A', yu: 'C', du: 'A', mul: 1 };
   const VC = { yn: '`v`, voltage across it in V', dn: '`i`, current in mA', yu: 'V', du: 'mA', mul: C_F * MA };
   const IL = { yn: '`i`, current in A', dn: '`v`, voltage across it in V', yu: 'A', du: 'V', mul: L_H };
@@ -112,11 +116,14 @@
     coil: Object.assign({ who: 'An example coil, `L` = 0.5 H', fn: (t) => (t < 2 ? 4 * t : t < 4 ? 8 : Math.max(0, 8 - 4 * (t - 4))), x: [0, 6, 1], y: [0, 10, 2], d: [-4, 4, 2], corners: [2, 4] }, IL),
     off: Object.assign({ who: 'The same coil, `L` = 0.5 H', fn: (t) => K.clamp(2 - (2 / 0.01) * (t - 0.02), 0, 2), x: [0, 0.05, 0.01], y: [0, 3, 1], d: [-120, 40, 40], corners: [0.02, 0.03], step: 0.005 }, IL),
     boat: Object.assign({ who: 'The speeding boat: `s = t²`', fn: (t) => t * t, x: [0, 5, 1], y: [0, 25, 5], d: [0, 10, 5], e: [0, 4, 2] }, MO),
-    trolley: Object.assign({ who: 'An example trolley: `s = 8t − t²`', fn: (t) => 8 * t - t * t, x: [0, 8, 1], y: [0, 20, 5], d: [-8, 8, 4], e: [-4, 2, 2] }, MO),
+    trolley: Object.assign({ who: 'The same trolley: `s = 8t − t²`', fn: (t) => 8 * t - t * t, x: [0, 8, 1], y: [0, 20, 5], d: [-8, 8, 4], e: [-4, 2, 2] }, MO),
     mixq: Object.assign({ who: 'An example cable: `q = 2t² + 3t`', fn: (t) => 2 * t * t + 3 * t, x: [0, 3, 1], y: [0, 30, 10], d: [0, 20, 5] }, Q),
     mixv: Object.assign({ who: 'A 0.01 F capacitor: `v = t²`', fn: (t) => t * t, x: [0, 4, 1], y: [0, 16, 4], d: [0, 100, 20] }, VC),
+    boatv: Object.assign({ who: 'The speeding boat: `s = t²`', fn: (t) => t * t, x: [0, 5, 1], y: [0, 25, 5], d: [0, 10, 5] }, MO),
+    trolv: Object.assign({ who: 'An example trolley: `s = 8t − t²`', fn: (t) => 8 * t - t * t, x: [0, 8, 1], y: [0, 20, 5], d: [-8, 8, 4] }, MO),
+    prac: Object.assign({ who: 'An example 0.002 F capacitor: `v = 4t²`', fn: (t) => 4 * t * t, x: [0, 2, 0.5], y: [0, 16, 4], d: [0, 40, 10] }, VC, { mul: C2_F * MA }),
   };
-  const cb = GR.steady, cg = GR.growing, cp = GR.cap, ch = GR.held, sk = GR.charge, co = GR.coil, sw = GR.off, bt = GR.boat, tl = GR.trolley, mq = GR.mixq, mv = GR.mixv;
+  const cb = GR.steady, cg = GR.growing, cp = GR.cap, ch = GR.held, sk = GR.charge, co = GR.coil, sw = GR.off, bt = GR.boat, tl = GR.trolley, mq = GR.mixq, mv = GR.mixv, bv = GR.boatv, tv = GR.trolv, pk = GR.prac;
   const keepPow = (t) => 4 * t * t + 3;   // the slip on the mixed charge puzzle: 2t² read as 4t², the power not lowered
 
   // ---------- numbers ----------
@@ -169,15 +176,18 @@
   // the graphs below, at each stop (stops) or all the way (sweep). A puzzle's o lists its answers: right,
   // and each slip with the working it shows (rows) and what it draws (mark).
   const STEPS = [
+    { show: true, name: 'Q = It, a steady current', g: 'steady', who: 'An example cable, a steady current', dur: 3.2, rows: 3, draw: drawAmp,
+      text: 'How much current is a steady flow of charge? You already know `Q = It`: charge is current times time. In its triangle, `Q` sits at the top, with `I` and `t` side by side below. Take the example cable on the graph. What current does it carry? First, cover `I`. `Q` sits over `t`, so `I = Q ÷ t`. Next, read the line at ' + QT + ' s: ' + fmtN(cb.fn(QT)) + ' C. Last, divide: `' + fmtN(cb.fn(QT)) + ' ÷ ' + QT + ' = ' + fmtN(cb.fn(QT) / QT) + '` A.' },
     { show: true, name: 'A steady 3 C each second', g: 'steady', drag: true, dur: 4.0, rows: 2, draw: drawTour,
       tour: { mode: 'stops', x0: 1, legs: [{ to: 2, t: 1.3, len: 0.6 }, { to: 3, t: 2.7, len: 0.6 }], drops: [0.6, 2.0, 3.4] },
       rowsAt: (x) => [{ s: 'P ' + coord(cb, x) + ', slope ' + fmtN(rate(cb, x)) + ' C per s', soft: true }, { s: '`i` = ' + fmtN(cur(cb, x)) + ' A', big: true }],
-      text: 'An ampere is one coulomb passing a point each second. An example cable carries a steady 3 C every second, `q = 3t`, so the current is 3 A wherever P goes: the slope of the charge graph, `i = dq/dt`. On a straight line the tangent is the line itself. Drag P.' },
+      text: 'Now see that current as a slope. Current is how fast charge passes, written `i = dq/dt`. Read it as the change in charge over the change in time, right now. The line climbs a steady ' + fmtN(rate(cb, 1)) + ' C every second, so the current is ' + fmtN(cur(cb, 1)) + ' A wherever P goes. On a straight line the tangent is the line itself. Drag P along it.',
+      read: 'Now see that current as a slope. Current is how fast charge passes, written i = dq/dt. Read it as the change in charge over the change in time, right now. The line climbs a steady ' + fmtN(rate(cb, 1)) + ' C every second, so the current is ' + fmtN(cur(cb, 1)) + ' A wherever P goes. On a straight line the tangent is the line itself. The picture shows P on the line, and below it a dot at ' + fmtN(cur(cb, 1)) + ' A for each place P stops.' },
     { name: 'The current at 4 s', g: 'growing', p: 4, rows: 3, opts: ['height', 'right', 'chord'],
-      task: 'Now the charge passed is `q = 0.5t²` coulombs, an example rule, and P is at 4 s. The power rule gives `dq/dt = 0.5 × 2t = t`. What is the current at 4 s, the height of P\'s dot below?',
-      why: '`dq/dt = t`, so at 4 s the current is 4 A, and P\'s dot sits at 4. The graph stands at `0.5 × 16 = 8` C, which is how much charge has passed, and the chord from the start gives `8 ÷ 4 = 2` A on average. Only the tangent\'s slope says how fast at that instant.',
-      hint: 'Not quite. Put 4 into `dq/dt = t`.',
-      hints: { height: 'Not quite. 8 C is how much charge has passed by 4 s, the height of P. The current is how fast it passes.', chord: 'Not quite. 2 A is the chord from the start, the average over 4 s. Use the slope at 4 s.' },
+      task: 'Now the charge passed is `q = 0.5t²` coulombs, an example rule, and P is at 4 s. The power rule gives `dq/dt = 0.5 × 2t = t`. What is the current at 4 s, where P\'s dot sits on the current graph?',
+      why: 'First, the current is the slope: `dq/dt = t`. Next, put in 4 s: at 4 s the current is ' + fmtN(cur(cg, 4)) + ' A, so P\'s dot sits at ' + fmtN(cur(cg, 4)) + '. Last, rule out the others. The height, `0.5 × 16 = ' + fmtN(cg.fn(4)) + '` C, is the charge passed so far. The chord, `8 ÷ 4 = ' + fmtN(cg.fn(4) / 4) + '` A, is the average since the start.',
+      hint: 'Not quite. Current is the slope, not the height. Put 4 into `dq/dt = t`.',
+      hints: { height: 'Not quite. 8 C is how much charge has passed by 4 s, the height of P. The current is how fast it passes.', chord: 'Not quite. 2 A is `Q ÷ t` from the start, the chord. That is the average over 4 s, right only for a steady current. Use the slope at 4 s.' },
       pre: ['P ' + coord(cg, 4), '`dq/dt = t`', 'Current at 4 s = ?'],
       right: ['P ' + coord(cg, 4), 'Slope of the tangent: ' + fmtN(rate(cg, 4)) + ' C per s', '`i` = ' + fmtN(cur(cg, 4)) + ' A'],
       o: {
@@ -185,14 +195,14 @@
         height: { t: fmtN(cg.fn(4)) + ' A', mark: { height: true }, rows: ['0.5 × 16 = ' + fmtN(cg.fn(4)) + ' C is the charge passed', 'A height, not a slope'] },
         chord: { t: fmtN(cg.fn(4) / 4) + ' A', mark: { chord: true, dot: { v: cg.fn(4) / 4, text: fmtN(cg.fn(4) / 4) + ' A on average' } }, rows: ['8 ÷ 4 = ' + fmtN(cg.fn(4) / 4) + ' A is the chord\'s average', 'Not the slope at 4 s'] },
       } },
-    { show: true, name: 'A capacitor', g: 'cap', drag: true, dur: 4.6, rows: 2, draw: drawTour,
+    { show: true, name: 'A capacitor', g: 'cap', drag: true, dur: 4.5, rows: 3, draw: drawTour,
       tour: { mode: 'sweep', x0: 0, legs: [{ to: 3, t: 0.8, len: 1.2 }, { to: 7, t: 2.6, len: 1.4 }] },
-      rowsAt: (x) => { const r = rate(cp, x), i = cur(cp, x); return [{ s: 'P ' + coord(cp, x) + ', slope ' + fmtN(r) + ' V per s', soft: true }, { s: '`i` = 0.01 × ' + fmtN(r) + ' = ' + (i ? fmtN(i / MA) + ' A, ' + fmtN(i) + ' mA' : '0'), big: true }]; },
-      text: 'An example 0.01 F capacitor, its voltage on top. Its current, below, is its capacitance times the voltage\'s slope: `i = C dv/dt`. While the voltage climbs 5 V each second, that is `0.01 × 5 = 0.05` A, 50 mA. Once it holds at 20 V the slope is 0, so for an ideal capacitor the current is 0, however high it is held.' },
+      rowsAt: (x) => { const r = rate(cp, x), i = cur(cp, x); return [{ s: '1  Read the slope: ' + fmtN(r) + ' V per s', soft: true }, { s: '2  Times `C`: 0.01 × ' + fmtN(r) + ' = ' + fmtN(i / MA) + ' A' }, { s: '3  One rung down: ' + fmtN(i) + ' mA', big: true }]; },
+      text: 'What sets a capacitor\'s current: how high its voltage is, or how fast it changes? How fast. You know `Q = CV`, so the charge changes `C` times as fast as the voltage: `i = C dv/dt`. Take an ideal 0.01 F capacitor. First, read the slope: the voltage climbs ' + fmtN(rate(cp, 1)) + ' V each second. Next, times `C`: `0.01 × 5 = ' + fmtN(cur(cp, 1) / MA) + '` A. Last, mA is one rung down the ladder: `' + fmtN(cur(cp, 1) / MA) + ' × 1000 = ' + fmtN(cur(cp, 1)) + ' mA`. Held steady at ' + fmtN(cp.fn(6)) + ' V, the slope is 0, so the current is 0.' },
     { name: 'Held at 50 V', g: 'held', p: 11, rows: 3, known: { trail: [0, 10] }, opts: ['height', 'climb', 'right'],
       task: 'The same capacitor is charged at 5 V each second up to 50 V, then held there, steady. P is on the steady part. What current flows through it now?',
-      why: 'Held steady, the voltage graph is flat, so its slope is 0 and the current is `0.01 × 0 = 0`, however high it is held. `0.01 × 50 = 0.5` A uses the height, and 50 mA is the current while it climbed.',
-      hint: 'Not quite. How steep is the voltage graph at P?',
+      why: 'First, read the slope at P. Held steady, the graph is flat, so the slope is 0. Next, times `C`: `0.01 × 0 = 0` A, however high it is held. Last, rule out the others. `0.01 × 50 = ' + fmtN(C_F * ch.fn(11)) + '` A uses the height. ' + fmtN(cur(ch, 5)) + ' mA flowed only while it climbed.',
+      hint: 'Not quite. The current follows the slope. How steep is the voltage graph at P?',
       hints: { height: 'Not quite. `0.01 × 50` uses how high the voltage is. The current follows how fast it changes.', climb: 'Not quite. 50 mA flowed while the voltage climbed. At P it is holding steady.' },
       pre: ['P ' + coord(ch, 11) + ', held steady', 'Current at P = ?'],
       right: ['P ' + coord(ch, 11) + ', slope ' + fmtN(rate(ch, 11)) + ' V per s', '`i` = 0.01 × 0 = ' + fmtN(cur(ch, 11)) + ' A'],
@@ -209,10 +219,10 @@
           : f > 0.12 ? [{ s: 'Where the climb is gentler,', soft: true }, { s: 'less current is flowing', big: true }]
           : [{ s: 'Where the voltage has nearly levelled off,', soft: true }, { s: 'almost no current is flowing', big: true }];
       },
-      text: 'A sketch: a capacitor charged from a steady supply through a resistor. What is left across the resistor sets the current, and that same current charges the capacitor. At first that is the whole supply, so the current is largest and the voltage climbs fastest; as less is left, the current falls away towards zero.' },
+      text: 'Why does a charging capacitor\'s current die away? It charges from a steady supply through a resistor. Cover `I` in the VIR triangle: `I = V ÷ R`, so less voltage across the resistor means less current. First, the capacitor starts empty. The whole supply is across the resistor, so the current is largest and the voltage climbs fastest. Next, as the voltage climbs, less is left across the resistor. Less current flows, so the climb gets gentler. Last, near the supply\'s voltage almost nothing is left, and the current falls towards zero.' },
     { name: 'The largest current', g: 'charge', p: null, rows: 3, opts: ['right', 'end', 'same'],
       task: 'On the same charging sketch, when is the current through the capacitor largest?',
-      why: 'The current follows how fast the voltage climbs, and the climb is steepest at the start, when the voltage is lowest. At the end the voltage is highest but has nearly levelled off, so almost no current flows. A steady current would make the voltage climb in a straight line.',
+      why: 'First, the current follows the voltage\'s slope. Next, find the steepest part of the climb: it is at the start, when the voltage is lowest. Last, the current is largest at the start. At the end the voltage is highest, but it has nearly levelled off, so almost no current flows.',
       hint: 'Not quite. Where is the voltage graph steepest?',
       hints: { end: 'Not quite. The voltage is highest at the end, but it has nearly levelled off there.', same: 'Not quite. A steady current would make the voltage climb in a straight line, and this one curves.' },
       pre: ['The current follows the voltage\'s slope', 'Largest current = ?'],
@@ -222,13 +232,13 @@
         end: { t: 'At the end', at: 5, mark: { tan: true, note: 'nearly level', dot: { v: cur(sk, 5), text: 'almost 0 at the end' } }, rows: ['The voltage is highest at the end', 'But nearly level, so almost no current'] },
         same: { t: 'The same all along', mark: { line: { k: 1, fn: () => cur(sk, 0), text: 'a steady current', at: [2.5, 1.1, 'middle'] } }, rows: ['A steady current: a straight climb', 'This climb curves, so the current falls'] },
       } },
-    { show: true, name: 'A coil', g: 'coil', drag: true, dur: 5.0, rows: 2, draw: drawTour,
-      tour: { mode: 'sweep', x0: 0, legs: [{ to: 1, t: 0.5, len: 0.6 }, { to: 3, t: 1.7, len: 0.9 }, { to: 5, t: 3.2, len: 0.9 }] },
-      rowsAt: (x) => [{ s: 'P ' + coord(co, x) + ', slope ' + fmtN(rate(co, x)) + ' A per s', soft: true }, { s: '`v` = 0.5 × ' + fmtN(rate(co, x)) + ' = ' + fmtN(cur(co, x)) + ' V', big: true }],
-      text: 'A coil, an inductor, swaps the roles: the voltage across it is its inductance times how fast its current changes, `v = L di/dt`. In an example 0.5 H coil, while the current climbs 4 A each second the voltage is `0.5 × 4 = 2` V; holding steady, 0 V; falling 4 A each second, −2 V.' },
+    { show: true, name: 'A coil', g: 'coil', drag: true, dur: 4.3, rows: 3, draw: drawTour,
+      tour: { mode: 'sweep', x0: 0, legs: [{ to: 1, t: 0.5, len: 0.6 }, { to: 3, t: 1.5, len: 0.9 }, { to: 5, t: 2.8, len: 0.9 }] },
+      rowsAt: (x) => [{ s: 'P ' + coord(co, x), soft: true }, { s: '1  Read the slope: ' + fmtN(rate(co, x)) + ' A per s' }, { s: '2  Times `L`: 0.5 × ' + fmtN(rate(co, x)) + ' = ' + fmtN(cur(co, x)) + ' V', big: true }],
+      text: 'What sets a coil\'s voltage: how big its current is, or how fast it changes? How fast. A coil, an inductor, swaps current and voltage: `v = L di/dt`. Its voltage is its inductance times the current\'s slope. Take an example 0.5 H coil. First, the current climbs ' + fmtN(rate(co, 1)) + ' A each second: `0.5 × 4 = ' + fmtN(cur(co, 1)) + '` V. Next, the current holds steady: `0.5 × 0 = ' + fmtN(cur(co, 3)) + '` V. Last, it falls 4 A each second: `0.5 × −4` gives ' + fmtN(cur(co, 5)) + ' V, the other way round.' },
     { name: 'Switched off fast', g: 'off', p: 0.025, rows: 3, opts: ['lc', 'right', 'end'],
       task: 'The same coil carries 2 A, and a switch cuts it to 0 in 0.01 s, so the current falls at `−2 ÷ 0.01 = −200` A per s. What voltage is across the coil while it falls?',
-      why: 'While the current falls, `v = 0.5 × −200 = −100` V: a large voltage, the other way round, because the current changes so fast. `0.5 × 2 = 1` V uses how big the current is, and 0 V is what is left once the current has stopped.',
+      why: 'First, find the slope: the current falls 2 A in 0.01 s, `−2 ÷ 0.01 = ' + fmtN(rate(sw, 0.025)) + '` A per s. Next, times `L`: `v = 0.5 × −200 = ' + fmtN(cur(sw, 0.025)) + '` V. Last, read it: a large voltage, the other way round, because the current changes so fast. `0.5 × 2 = ' + fmtN(L_H * 2) + '` V uses the current\'s size. 0 V is what is left once it has stopped.',
       hint: 'Not quite. Multiply 0.5 by how fast the current changes.',
       hints: { lc: 'Not quite. `0.5 × 2` uses how big the current is. The voltage follows how fast it changes.', end: 'Not quite. The current ends at 0, but while it falls it is changing very fast.' },
       pre: ['Slope −2 ÷ 0.01 = ' + fmtN(rate(sw, 0.025)) + ' A per s', 'Voltage while it falls = ?'],
@@ -238,27 +248,20 @@
         lc: { t: fmtN(L_H * 2) + ' V', mark: { dot: { v: L_H * 2, text: fmtN(L_H * 2) + ' V' } }, rows: ['0.5 × 2 = ' + fmtN(L_H * 2) + ' V uses the current\'s size', 'The voltage follows its change'] },
         end: { t: fmtN(cur(sw, 0.04)) + ' V', mark: { dot: { v: cur(sw, 0.04), text: fmtN(cur(sw, 0.04)) + ' V' } }, rows: ['0 V once the current has stopped', 'While it falls, it changes fast'] },
       } },
-    { show: true, name: 'Velocity and acceleration', g: 'boat', drag: true, dur: 3.6, rows: 3, draw: drawTour,
+    { show: true, name: 'Velocity', g: 'boatv', drag: true, dur: 3.6, rows: 3, draw: drawTour,
       tour: { mode: 'sweep', x0: 0, legs: [{ to: 3, t: 0.8, len: 2.2 }] },
-      rowsAt: (x) => [{ s: 'P ' + coord(bt, x), soft: true }, { s: 'Velocity ' + fmtN(K2(bt)) + ' × ' + fmtN(x) + ' = ' + fmtN(rate(bt, x)) + ' m per s' },
-        { s: 'Acceleration ' + fmtN(rate2(bt, x)) + ' m per s each second', big: true }],
-      text: 'Motion adds a second step. The slope of displacement `s`, how far along from the start, is the *velocity*; the slope of the velocity is the *acceleration*, the *second derivative*. The speeding boat, `s = t²` metres, at 3 s is 9 m along, doing `2 × 3 = 6` m per s, and its acceleration is 2 at every moment.' },
-    { name: 'The trolley at the top', g: 'trolley', p: 4, rows: 3, known: { mid: true }, opts: ['vel', 'height', 'right'],
-      task: 'An example trolley is shoved up a long ramp: `s = 8t − t²` metres up it after `t` seconds. Its velocity is `8 − 2t`, so at 4 s it is 16 m up and stopped for an instant. What is its acceleration then, in m per s each second?',
-      why: 'The velocity line falls 2 m per s every second, all the way, from going up to coming down, so the acceleration is −2, even at the top. After 4 s the velocity is below 0: a minus velocity means moving the minus way, here back down the ramp. A velocity of 0 does not mean an acceleration of 0, and 16 m is how far up it is.',
-      hint: 'Not quite. How fast is the velocity changing at 4 s?',
-      hints: { vel: 'Not quite. 0 is its velocity at the top. The velocity is still falling there.', height: 'Not quite. 16 m is how far up the ramp it is, the height of P.' },
-      pre: ['P ' + coord(tl, 4) + ', velocity ' + fmtN(rate(tl, 4)), 'Acceleration at 4 s = ?'],
-      right: ['P ' + coord(tl, 4) + ', velocity ' + fmtN(rate(tl, 4)), 'Velocity falls ' + fmtN(-rate2(tl, 4)) + ' m per s each second', 'Acceleration ' + fmtN(rate2(tl, 4)) + ' m per s each second'],
-      o: {
-        vel: { t: fmtN(rate(tl, 4)), mark: { dot: { v: rate(tl, 4), text: fmtN(rate(tl, 4)) + ', the velocity' } }, rows: [fmtN(rate(tl, 4)) + ' is the velocity at 4 s', 'The velocity is still falling'] },
-        height: { t: fmtN(tl.fn(4)), mark: { height: true }, rows: [fmtN(tl.fn(4)) + ' m is how far up it is', 'A height, not a rate'] },
-        right: { t: fmtN(rate2(tl, 4)), all: true },
-      } },
+      rowsAt: (x) => [{ s: 'P ' + coord(bv, x), soft: true }, { s: '1  Differentiate `t`²: velocity ' + fmtN(K2(bv)) + '`t`' },
+        { s: '2  At ' + fmtN(x) + ' s: ' + fmtN(K2(bv)) + ' × ' + fmtN(x) + ' = ' + fmtN(rate(bv, x)) + ' m per s', big: true }],
+      text: 'How fast is the boat going right now? Its displacement, `s`, is how far along it is from the start. The slope of `s` is its *velocity*: its speed, with a sign for its direction. The speeding boat goes `s = t²` metres. First, differentiate: the power comes to the front, so its velocity is `2t`. Next, put in 3 s: `2 × 3 = ' + fmtN(rate(bv, 3)) + '` m per s. So at 3 s it is ' + fmtN(bv.fn(3)) + ' m along, doing ' + fmtN(rate(bv, 3)) + ' m per s.' },
+    { show: true, name: 'Term by term', g: 'trolv', dur: 4.0, rows: 4, draw: drawTour,
+      tour: { mode: 'sweep', x0: 0, legs: [{ to: 4, t: 0.6, len: 1.6 }] },
+      rowsAt: () => [{ s: '1  8`t` gives ' + fmtN(rate(tv, 0)), t: 2.2 }, { s: '2  `t`² gives 2`t`', t: 2.6 },
+        { s: '3  Keep the minus: velocity 8 − 2`t`', t: 3.0 }, { s: 'At 4 s: 8 − 2 × 4 = ' + fmtN(rate(tv, 4)) + ' m per s', big: true, t: 3.4 }],
+      text: 'How do you differentiate a rule with two terms? Take each term on its own, then keep the sign between them. An example trolley is shoved up a long ramp: `s = 8t − t²` metres. First, `8t` gives 8: the number in front stays, just as `3t` gave 3 A. Next, `t²` gives `2t`: the power comes to the front. Last, keep the minus: its velocity is `8 − 2t`. At 4 s that is `8 − 2 × 4 = ' + fmtN(rate(tv, 4)) + '`: stopped at the top.' },
     { name: 'Charge, mixed', g: 'mixq', p: 2, rows: 3, opts: ['right', 'height', 'power'],
       task: 'An example cable passes `q = 2t² + 3t` coulombs after `t` seconds. What is the current at 2 s?',
-      why: 'Term by term, `dq/dt = 4t + 3`, so at 2 s the current is `4 × 2 + 3 = 11` A. 14 is the charge passed by then, `8 + 6 = 14` C, and 19 comes from not lowering the power: `4 × 4 + 3 = 19`.',
-      hint: 'Not quite. Differentiate term by term, then put in 2.',
+      why: 'First, differentiate term by term: `2t²` gives `2 × 2t = 4t`, and `3t` gives 3, so `dq/dt = 4t + 3`. Next, put in 2 s: `4 × 2 + 3 = ' + fmtN(rate(mq, 2)) + '` A. Last, rule out the others. The charge passed is `2 × 2² + 3 × 2 = 8 + 6 = ' + fmtN(mq.fn(2)) + '` C, a height. Keeping the power gives `4 × 2² + 3 = 4 × 4 + 3 = ' + fmtN(keepPow(2)) + '` A.',
+      hint: 'Not quite. Do each term on its own, as with the trolley. Then put in 2 s.',
       hints: { height: 'Not quite. `8 + 6 = 14` C is the charge passed by 2 s, the height of P.', power: 'Not quite. The power rule lowers the power: `2t²` gives `4t`, not `4t²`.' },
       pre: ['P ' + coord(mq, 2), 'Current at 2 s = ?'],
       right: ['P ' + coord(mq, 2), '`dq/dt = 4t + 3`', '`i` = 4 × 2 + 3 = ' + fmtN(rate(mq, 2)) + ' A'],
@@ -267,10 +270,32 @@
         height: { t: fmtN(mq.fn(2)) + ' A', mark: { height: true }, rows: ['8 + 6 = ' + fmtN(mq.fn(2)) + ' C is the charge passed', 'A height, not a slope'] },
         power: { t: fmtN(keepPow(2)) + ' A', mark: { dot: { v: keepPow(2), text: fmtN(keepPow(2)) + ' A' } }, rows: ['4 × 4 + 3 = ' + fmtN(keepPow(2)) + ' keeps the power', '`2t²` gives `4t`, not `4t²`'] },
       } },
+    { show: true, name: 'Velocity and acceleration', g: 'boat', drag: true, dur: 3.6, rows: 3, draw: drawTour,
+      tour: { mode: 'sweep', x0: 0, legs: [{ to: 3, t: 0.8, len: 2.2 }] },
+      rowsAt: (x) => [{ s: '1  Velocity rule: ' + fmtN(K2(bt)) + '`t`' }, { s: '2  Differentiate ' + fmtN(K2(bt)) + '`t`: ' + fmtN(rate2(bt, x)) },
+        { s: '3  Acceleration ' + fmtN(rate2(bt, x)) + ' m per s each second', big: true }],
+      text: 'How fast is the velocity changing? That rate is the *acceleration*. You find it by differentiating again, so it is the *second derivative*. The boat at 3 s is ' + fmtN(bt.fn(3)) + ' m along, doing `2 × 3 = ' + fmtN(rate(bt, 3)) + '` m per s. First, the velocity rule is `2t`. Next, differentiate `2t`: the number in front stays, just as `8t` gave 8. Last, the acceleration is ' + fmtN(rate2(bt, 3)) + ' at every moment: ' + fmtN(rate2(bt, 3)) + ' m per s each second.' },
+    { name: 'The trolley at the top', g: 'trolley', p: 4, rows: 3, known: { mid: true }, opts: ['vel', 'height', 'right'],
+      task: 'An example trolley is shoved up a long ramp: `s = 8t − t²` metres up it after `t` seconds. Its velocity is `8 − 2t`, so at 4 s it is 16 m up and stopped for an instant. What is its acceleration then, in m per s each second?',
+      why: 'First, differentiate the velocity `8 − 2t`: 8 gives 0, and `−2t` gives ' + fmtN(K2(tl)) + ', because the number in front stays. Next, that holds at every moment. So even at the top, the acceleration is ' + fmtN(rate2(tl, 4)) + '. Last, rule out the others. A velocity of 0 does not mean an acceleration of 0, and 16 m is how far up it is.',
+      hint: 'Not quite. Acceleration is the slope of the velocity. How fast is the velocity changing at 4 s?',
+      hints: { vel: 'Not quite. 0 is its velocity at the top. The velocity is still falling there.', height: 'Not quite. 16 m is how far up the ramp it is, the height of P.' },
+      pre: ['P ' + coord(tl, 4) + ', velocity ' + fmtN(rate(tl, 4)), 'Acceleration at 4 s = ?'],
+      right: ['P ' + coord(tl, 4) + ', velocity ' + fmtN(rate(tl, 4)), 'Velocity falls ' + fmtN(-rate2(tl, 4)) + ' m per s each second', 'Acceleration ' + fmtN(rate2(tl, 4)) + ' m per s each second'],
+      o: {
+        vel: { t: fmtN(rate(tl, 4)), mark: { dot: { v: rate(tl, 4), text: fmtN(rate(tl, 4)) + ', the velocity' } }, rows: [fmtN(rate(tl, 4)) + ' is the velocity at 4 s', 'The velocity is still falling'] },
+        height: { t: fmtN(tl.fn(4)), mark: { height: true }, rows: [fmtN(tl.fn(4)) + ' m is how far up it is', 'A height, not a rate'] },
+        right: { t: fmtN(rate2(tl, 4)), all: true },
+      } },
+    { show: true, name: 'Three steps for a capacitor', g: 'prac', dur: 3.9, rows: 4, draw: drawTour,
+      tour: { mode: 'sweep', x0: 0, legs: [{ to: 1.5, t: 0.6, len: 1.4 }] },
+      rowsAt: () => [{ s: '1  Differentiate: `dv/dt` = ' + fmtN(K2(pk)) + '`t`', t: 2.0 }, { s: '2  At 1.5 s: ' + fmtN(K2(pk)) + ' × 1.5 = ' + fmtN(rate(pk, 1.5)) + ' V per s', t: 2.4 },
+        { s: '3  Times `C`: 0.002 × ' + fmtN(rate(pk, 1.5)) + ' = ' + fmtN(cur(pk, 1.5) / MA) + ' A', t: 2.8 }, { s: 'One rung down: ' + fmtN(cur(pk, 1.5)) + ' mA', big: true, t: 3.2 }],
+      text: 'A capacitor\'s current takes three steps. Take an example 0.002 F capacitor whose voltage rises as `v = 4t²` volts. What current flows at 1.5 s? First, differentiate: bring the power down, `dv/dt = 2 × 4t = 8t`. Next, put in 1.5 s: `8 × 1.5 = ' + fmtN(rate(pk, 1.5)) + '` V per s. Last, times `C`: `0.002 × 12 = ' + fmtN(cur(pk, 1.5) / MA) + '` A. mA is one rung down the prefix ladder, so that is ' + fmtN(cur(pk, 1.5)) + ' mA.' },
     { name: 'A capacitor, mixed', g: 'mixv', p: 3, rows: 3, opts: ['height', 'right', 'noc'],
       task: 'An example 0.01 F capacitor has its voltage raised by the rule `v = t²` volts after `t` seconds. What current flows at 3 s?',
-      why: 'The voltage\'s slope at 3 s is `2 × 3 = 6` V per s, so the current is `0.01 × 6 = 0.06` A, 60 mA. `0.01 × 9` uses the voltage\'s height, and 6 is the slope alone, in volts per second: times the capacitance, it gives amps.',
-      hint: 'Not quite. Find the slope at 3 s, then multiply by 0.01.',
+      why: 'First, differentiate: `dv/dt = 2t`. Next, put in 3 s: `2 × 3 = ' + fmtN(rate(mv, 3)) + '` V per s. Last, times `C`: `0.01 × 6 = ' + fmtN(cur(mv, 3) / MA) + '` A. One rung down the prefix ladder, that is ' + fmtN(cur(mv, 3)) + ' mA. `0.01 × 9` uses the height, and 6 alone is volts per second, not amps.',
+      hint: 'Not quite. Use the three steps: differentiate, put in 3 s, then times 0.01 F.',
       hints: { height: 'Not quite. 9 V is the voltage at 3 s, its height. Use its slope.', noc: 'Not quite. 6 V per s is the slope alone. Multiply by 0.01 F to get amps.' },
       pre: ['P ' + coord(mv, 3), 'Current at 3 s = ?'],
       right: ['P ' + coord(mv, 3) + ', slope 2 × 3 = ' + fmtN(rate(mv, 3)) + ' V per s', '`i` = 0.01 × 6 = ' + fmtN(cur(mv, 3) / MA) + ' A, ' + fmtN(cur(mv, 3)) + ' mA'],
@@ -302,7 +327,7 @@
   let REC = null, checking = false;
 
   // ---------- text with amber key terms and italic letters (built with K.el, never innerHTML) ----------
-  const ITAL = /((?<![A-Za-z])[qtivsCL](?![A-Za-z]))/;
+  const ITAL = /((?<![A-Za-z])[qtivsCLQI](?![A-Za-z]))/;
   function italics(parent, s, inSvg) {
     String(s).split(ITAL).forEach((p, k) => {
       if (!p) return;
@@ -475,6 +500,13 @@
     AV.push(line('ref', PL, y, PR, y));
     queue(1, [{ x: X(g, 0.15), y: y - 7, text: 'supply\'s voltage', anchor: 'start', cls: 'soft' }]);
   }
+  // Near the top of the charge the tangent lies almost on the supply's line: within 10 px of it at
+  // the graph's left edge, it is left out rather than drawn as a second dash on the first.
+  function nearSupply(g, x) {
+    if (!g.sup) return false;
+    const s = clipLine(g, x, g.fn(x), rate(g, x)), y = Yk(g, 0, g.sup);
+    return !!s && s.every((q) => Math.abs(Yk(g, 0, q[1]) - y) < 10);
+  }
   // What is left across the resistor: a bracket from P up to the supply's voltage, shrinking as P climbs.
   function drawLeft(g, x) {
     const bx = X(g, x) + 14, y0 = Yk(g, 0, g.sup), y1 = Yk(g, 0, g.fn(x)), gap = y1 - y0;
@@ -498,7 +530,8 @@
     REC.P = [px, py]; REC.p = x;
     if (a <= 0) return;
     part(a, 0, () => { if (halo) AV.push(circle('halo', px, py, 13)); AV.push(circle('pt', px, py, 7)); });
-    queue(a, [{ x: px - 10, y: py - 10, text: 'P', anchor: 'end' }]);
+    const fall = rate(g, x) < 0;   // a falling line runs up to the left of P, so the name goes to the right
+    queue(a, [{ x: fall ? px + 10 : px - 10, y: py - 10, text: 'P', anchor: fall ? 'start' : 'end' }]);
   }
   // The tangent at P: the line through P with the slope the chords settle on.
   function drawTangent(g, x, a) {
@@ -664,10 +697,39 @@
     }
     if (lb > 0) each((k) => valLabel(g, k, rx, lb));
     if (g.sup) drawLeft(g, x);
-    drawTangent(g, x, 1);
+    if (!nearSupply(g, x)) drawTangent(g, x, 1);
     drawP(g, x, 1, d.drag && !finished);
-    d.rowsAt(rx).forEach((r) => RW.push({ s: r.s, big: r.big, soft: r.soft, a: la }));
+    d.rowsAt(rx).forEach((r) => RW.push({ s: r.s, big: r.big, soft: r.soft, a: r.t != null ? Math.min(la, vis(r.t)) : la }));
     return [[X(g, x), Yk(g, 0, g.fn(x)), x]];
+  }
+
+  // ---------- Q = It: the triangle, worked on the steady line ----------
+  // The triangle sits in the empty top-left corner of the charge graph: Q at the top, I and t below.
+  const TRI = [100, 64, 72, 54];   // centre x, top, width, height
+  const triSpot = (k) => { const cx = TRI[0], w = TRI[2], h = TRI[3], mid = TRI[1] + h * 0.5, bot = TRI[1] + h; return { Q: [cx, mid - h * 0.08], I: [cx - w * 0.16, bot - h * 0.14], t: [cx + w * 0.16, bot - h * 0.14] }[k]; };
+  function triangle() {
+    const cx = TRI[0], top = TRI[1], w = TRI[2], h = TRI[3], mid = top + h * 0.5, bot = top + h;
+    AV.push(add(K.svg('rect', { class: 'trib', x: cx - w / 2 - 6, y: top - 6, width: w + 12, height: h + 12, rx: 6 })));
+    path('tri', 'M' + r3(cx) + ' ' + r3(top) + ' L' + r3(cx + w / 2) + ' ' + r3(bot) + ' L' + r3(cx - w / 2) + ' ' + r3(bot) + ' Z');
+    line('tri', cx - w / 4, mid, cx + w / 4, mid);
+    line('tri', cx, mid, cx, bot);
+    ['Q', 'I', 't'].forEach((k) => { const p = triSpot(k); text(p[0], p[1], '`' + k + '`', 'row'); });
+  }
+  function drawAmp(d, st, G, RW) {
+    const g = G.g, x = QT, a1 = vis(0.4), a2 = vis(1.2), a3 = vis(1.8), a4 = vis(2.4);
+    part(a1, 0, triangle);
+    part(a2, 0, () => { const p = triSpot('I'); add(K.svg('rect', { class: 'cover', x: r3(p[0] - 10), y: r3(p[1] - 15), width: 20, height: 20, rx: 4 })); });
+    drawTangent(g, x, a1);
+    drawP(g, x, a1, false);
+    queue(a3, [{ x: X(g, x) - 26, y: Yk(g, 0, g.fn(x)) - 10, text: amt(g, g.fn(x)) + ' at ' + fmtN(x) + ' s', anchor: 'end' }]);
+    drawGuide(g, x, 1, val(g, 1, x), a4, 1);
+    drawTrail(g, 1, [], [x], a4, 5);
+    drawLive(g, 1, x, a4);
+    valLabel(g, 1, x, a4, 'Q ÷ t = ' + lab(g, 1, val(g, 1, x)));
+    KEY = [];   // this screen gets 3 A from Q ÷ t, before slope is met: no key
+    RW.push({ s: '1  Cover `I`: `I` = `Q` ÷ `t`', a: a2 }, { s: '2  Read the line at ' + fmtN(x) + ' s: `Q` = ' + amt(g, g.fn(x)), a: a3 },
+      { s: '3  Divide: `I` = ' + fmtN(g.fn(x)) + ' ÷ ' + fmtN(x) + ' = ' + fmtN(g.fn(x) / x) + ' A', big: true, a: a4 });
+    return [];
   }
 
   // ---------- the puzzles ----------
@@ -744,7 +806,7 @@
     const RW = [], g = G.g, PS = panes(g), foot = PS[PS.length - 1].B + 36;
     REC = { rows: [], labs: [], bad: 0, dots: [], live: [], tan: null, P: null, p: null, G };
     AV = []; LQ = []; KEY = [];
-    text(12, 20, g.who, 'tag', 'start');
+    text(12, 20, d.who || g.who, 'tag', 'start');
     PS.forEach((P) => drawFrame(g, P));
     text(PR + 8, foot, g.xn || '`t` in seconds', 'aname', 'end');
     AV.push(path('curve', curveD(g)));
@@ -975,7 +1037,7 @@
     const has = (name, key, bits) => { const v = key.split('.').reduce((o, k) => o[k], STEPS[idx(name)]); return bits.every((b) => v.indexOf(b) >= 0); };
     const words = has('A steady 3 C each second', 'text', ['steady ' + fmtN(rate(cb, 1)) + ' C every second', 'current is ' + fmtN(cur(cb, 1)) + ' A']) &&
       has('The current at 4 s', 'why', ['at 4 s the current is ' + fmtN(cur(cg, 4)) + ' A', '0.5 × 16 = ' + fmtN(cg.fn(4)), '8 ÷ 4 = ' + fmtN(cg.fn(4) / 4)]) &&
-      has('A capacitor', 'text', ['climbs ' + fmtN(rate(cp, 1)) + ' V each second', '0.01 × 5 = ' + fmtN(cur(cp, 1) / MA), fmtN(cur(cp, 1)) + ' mA', 'holds at ' + fmtN(cp.fn(6)) + ' V']) &&
+      has('A capacitor', 'text', ['climbs ' + fmtN(rate(cp, 1)) + ' V each second', '0.01 × 5 = ' + fmtN(cur(cp, 1) / MA), fmtN(cur(cp, 1)) + ' mA', 'steady at ' + fmtN(cp.fn(6)) + ' V']) &&
       has('Held at 50 V', 'why', ['0.01 × 50 = ' + fmtN(C_F * ch.fn(11)), fmtN(cur(ch, 5)) + ' mA']) &&
       has('A coil', 'text', ['climbs ' + fmtN(rate(co, 1)) + ' A each second', '0.5 × 4 = ' + fmtN(cur(co, 1)), fmtN(cur(co, 5)) + ' V']) &&
       has('Switched off fast', 'task', ['−2 ÷ 0.01 = ' + fmtN(rate(sw, 0.025))]) && has('Switched off fast', 'why', ['0.5 × −200 = ' + fmtN(cur(sw, 0.025)), '0.5 × 2 = ' + fmtN(L_H * 2)]) &&
@@ -1006,7 +1068,7 @@
     snapP(cb, 2.3) === 2.5 && snapP(cb, 7) === 5 && snapP(cb, -1) === 0 && snapP(cp, 4.1) === 4.5 && snapP(cp, 3.9) === 3.5 && snapP(co, 2) === 2.5 && snapP(co, 3.9) === 3.5 &&
     JSON.stringify(runsOf(cb, [1, 2, 3, 3.5, 4])) === '[[1,1],[2,2],[3,4]]' && JSON.stringify(pieces(cp, 0, 8).map((q) => q.map((v) => Math.round(v)))) === '[[0,4],[4,8]]' &&
     drawn(idx('A capacitor'), blank()).dots.every((q) => !isCorner(cp, q.x)));
-  K.check('Every demonstration has finished arriving within 5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion, right or wrong, within 1.3 s', () => {
+  K.check('Every demonstration has finished arriving within 4.5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion, right or wrong, within 1.3 s', () => {
     const keepT = T;
     const timed = (i, st, limit) => {
       const keepS = S[i];
@@ -1016,11 +1078,25 @@
       return latest <= limit + 1e-9;
     };
     const ok = STEPS.every((d, i) => {
-      if (d.show) { const r = timed(i, blank(), d.dur); return r && d.dur <= 5 && d.dur >= 3 && earliest >= FADE; }
+      if (d.show) { const r = timed(i, blank(), d.dur); return r && d.dur <= 4.5 && d.dur >= 3 && earliest >= FADE; }
       return timed(i, solvedSt(), FB[0]) && d.opts.filter((o) => o !== 'right').every((o) => timed(i, wrongSt(o), FB[1]));
     });
     T = keepT; paint();
     return ok;
+  });
+
+  K.check('Q = It on the steady line, term by term on the trolley, and the three capacitor steps, by hand: 12 C at 4 s gives 12 ÷ 4 = 3 A; 8t − t² gives 8 − 2t, so 8 − 2 × 4 = 0 at 4 s; 4t² volts gives 8t, 8 × 1.5 = 12 V per s, and 0.002 × 12 = 0.024 A, 24 mA; the dots below read these and the words quote them', () => {
+    const has = (name, bits) => { const v = STEPS[idx(name)].text; return bits.every((b) => v.indexOf(b) >= 0); };
+    const nums = cb.fn(QT) === 12 && cb.fn(QT) / QT === 3 && rate(tv, 0) === 8 && rate(tv, 4) === 0 && K2(pk) === 8 && rate(pk, 1.5) === 12 && close(cur(pk, 1.5) / MA, 0.024) && cur(pk, 1.5) === 24;
+    const pd = drawn(idx('Three steps for a capacitor'), blank()).dots.filter((q) => q.k === 1);
+    const td = drawn(idx('Term by term'), blank()).dots.filter((q) => q.k === 1);
+    const ad = drawn(idx('Q = It, a steady current'), blank());
+    const dots = pd.length > 2 && pd.every((q) => close(readV(pk, 1, q.py), C2_F * rate(pk, q.x) * MA) && settles(pk, q.x)) &&
+      td.length > 2 && td.every((q) => close(readV(tv, 1, q.py), 8 - 2 * q.x) && settles(tv, q.x)) &&
+      ad.live.length === 1 && close(readV(cb, 1, ad.live[0].py), cb.fn(QT) / QT) && ad.rows.some((r) => r.indexOf(fmtN(cb.fn(QT)) + ' ÷ ' + QT + ' = 3 A') >= 0);
+    const words = has('Q = It, a steady current', ['read the line at 4 s: 12 C', '12 ÷ 4 = 3']) && has('Term by term', ['8 − 2 × 4 = 0']) &&
+      has('Three steps for a capacitor', ['8 × 1.5 = 12', '0.002 × 12 = 0.024', '24 mA']) && has('Velocity', ['2 × 3 = 6', '9 m along']);
+    return nums && dots && words;
   });
 
   K.ready();

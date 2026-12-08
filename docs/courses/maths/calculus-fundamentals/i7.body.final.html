@@ -81,7 +81,7 @@
   }
 </style>
 
-<p class="lead">Above, a rule and its derivative joined by two arrows, forwards and back; below, the rule’s curve with a tangent touching it.</p>
+<p class="lead">Above, a rule and its derivative joined by two arrows, forwards and back; below, on most screens, the rule’s curve with a tangent touching it.</p>
 
 <div class="pz" id="pz">
   <div id="prog"></div>
@@ -146,7 +146,7 @@
   };
   const capC = solveC(R.cap, 0, 3), boatC = solveC(R.boat, 0, 10), mixC = solveC(R.mix, 1, 5), nodivC = solveC(R.mixNodiv, 1, 5), cap2C = solveC(R.cap2, 1, 2);
 
-  const say = (s) => String(s == null ? '' : s).replace(/`/g, '').replace(/÷/g, ' divided by ').replace(/×/g, ' times ').replace(/−/g, ' minus ')
+  const say = (s) => String(s == null ? '' : s).replace(/`/g, '').replace(/⁻¹/g, ' to the power minus 1').replace(/⁰/g, ' to the power 0').replace(/÷/g, ' divided by ').replace(/×/g, ' times ').replace(/−/g, ' minus ')
     .replace(/²/g, ' squared').replace(/³/g, ' cubed').replace(/⁴/g, ' to the fourth').replace(/→/g, ' becomes ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/\s+/g, ' ').trim();
 
   // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
@@ -155,25 +155,33 @@
   const TQ = { yn: '`q`, charge in C', xn: '`t`, time in s' };
   const TS = { yn: '`s`, distance in m', xn: '`t`, time in s' };
   const PICK = 'The rule you pick, with its tangent at `x` = 1';
+  const NEG = -1;   // the one power the rule cannot take: 1 ÷ x
+  const sup = (n) => String(n).replace('-', '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+  const XN = '`x' + sup(NEG) + '`', XZ = '`x' + sup(NEG + 1) + '`', XZD = '`x' + sup(NEG + 1) + ' ÷ ' + fmtN(NEG + 1) + '`';
+  const T6 = rev(6, 2), T4 = rev(4, 1), T5 = rev(5, 0);
   const TXT = {
-    fwd: '*Integrating* is differentiating run backwards: you are given a rate and asked for the rule it came from. You know the forward direction already. The power rule takes `x³` to `3x²`: bring the 3 to the front, then take one off the power. So the question ‘whose derivative is `3x²`?’ has the answer `x³`. Wherever P goes on the curve `y = x³`, its tangent’s slope is `3x²`. Drag P.',
-    add: 'To work backwards without guessing, undo the power rule’s two steps in the opposite order. Forwards, you bring the power to the front, then take one off it. Backwards, you add one to the power, then divide by the new power. For `x²`, add one to get `x³`, then divide by 3 to get `x³ ÷ 3`. Check it by differentiating: `3x² ÷ 3 = x²`, what you started with. On the curve, the tangent’s slope at P is P’s `x` squared.',
-    terms: 'A number in front carries through, and a sum is done one term at a time, because differentiating works that way forwards. So the example rate `6x² + 4x + 5` becomes `2x³ + 2x² + 5x`. The plain 5 comes from `5x`, whose slope is 5 everywhere. One power will not go: −1, which is `1 ÷ x`, because a power below zero means ‘one over’ (lesson 9 comes back to that). Adding one gives a power of 0, and you cannot divide by 0.',
-    fam: 'Differentiating loses something. A plain number does not change as `x` changes, so its derivative is zero, and `x² + 5`, `x²` and `x² − 3` all differentiate to `2x`. Adding a number `c` lifts every point of the curve by the same amount. Both ends of any chord are lifted by `c`, so its rise and its slope are unchanged, however short it is, and the whole curve slides up or down without its steepness changing anywhere. The tangent at `x` = 2 keeps its slope, 4, while its height, `4 + c`, changes. Slide `c` and watch.',
-    cap: 'To pick one curve out of the family, you need one value you know. Say a capacitor charges with a current that rises steadily, `t` amps after `t` seconds. Current is the rate charge flows, so the charge is the current integrated, its *integral*, written `∫ t dt` (∫ says integrate; `dt` says `t` is the letter that changes). Add one to the power, then divide by the new power: `t` becomes `t² ÷ 2 = 0.5t²`, so `q = 0.5t² + c` coulombs. Say it held 3 C at 0 s. Put `t` = 0 in: `0.5 × 0 + c = 3`, so `c` = 3, and at 4 s it holds `8 + 3 = 11` C. Leave `c` out and it starts at 0 C, 3 C short all the way along.',
+    fwd: '*Integrating* asks a backwards question: whose derivative is this? You know the forward way already. The power rule takes `x³` to `3x²`. Say it as ‘x cubed differentiates to 3 x squared’. Bring the 3 to the front, then take one off the power. So, backwards: whose derivative is `3x²`? Just `x³`.',
+    add: 'How do you run the power rule backwards? Undo its two steps in the opposite order. The rule to remember: *add one to the power, then divide by the new power*. Take `x²`. First, add one to the power: `x²` becomes `x³`. Next, divide by the new power, 3: `x³ ÷ 3`. Last, check it by differentiating: `3x² ÷ 3 = x²`, just what you started with.',
+    terms: 'How do you integrate a sum? One term at a time. A number in front just carries through. That works because the power rule does the same forwards. Take the example rate `6x² + 4x + 5`. First, `6x²`: add one, divide by 3, so 6 × `x³ ÷ 3` = `' + fmtN(T6.k) + 'x³`. Next, `4x`: 4 × `x² ÷ 2` = `' + fmtN(T4.k) + 'x²`. Last, the plain 5 becomes `' + fmtN(T5.k) + 'x`, whose slope is 5 everywhere. So the answer is `2x³ + 2x² + 5x`.',
+    neg: 'Does the rule work for every power? All but one. A power below zero means ‘one over’. So `1 ÷ x` is ' + XN + ', `x` to the power −1. First, add one to the power: ' + XN + ' becomes ' + XZ + '. Next, divide by the new power: ' + XZD + '. You cannot divide by ' + fmtN(NEG + 1) + ', so the rule stops. Every other power works.',
+    lose: 'What is the slope of a plain number? A number like 5 never changes as `x` changes, so its slope is 0. So `x² + 5`, `x²` and `x² − 3` all differentiate to `2x`. The 5 and the −3 just vanish. At `x` = 2 all three have slope 2 × 2 = ' + sl(R.fam, 2) + '. So, working back from `2x`, you cannot tell which one you started from.',
+    fam: 'What does adding a number do to a curve? It lifts every point by the same amount, `c`. Both ends of any chord rise by `c`, so its slope stays the same. So the curve slides up or down, and its steepness never changes. The tangent at `x` = 2 keeps its slope, 4. So `x² + 5`, `x²` and `x² − 3` make one family, `x² + c`. That `c` is the *constant of integration*.',
+    sign: 'How do you write ‘integrate this’ in one line? Use the sign ∫. Read `∫ 2x dx` as ‘integrate 2x’. The ∫ says integrate. The `dx` says `x` is the letter that changes. So `∫ 2x dx = x² + c`. The answer is called the *integral* of `2x`. With time as the letter, `∫ t dt` says integrate `t`.',
+    cap: 'Which curve is yours? One known value picks it out. Say a capacitor’s current is `t` amps after `t` seconds. It held 3 C at 0 s. Current is the rate charge flows, so integrate it. First, `∫ t dt` gives `t² ÷ 2 = 0.5t²`, so `q = 0.5t² + c`. Next, put in 0 s: `0.5 × 0 + c = 3`, so `c` = ' + fmtN(capC) + '. Last, put in 4 s: 0.5 × 16 + 3 = `' + fmtN(R.cap(4)) + ' + ' + fmtN(capC) + ' = ' + fmtN(R.cap(4) + capC) + '` C. The value need not be at the start: 5 C at 2 s gives `0.5 × ' + fmtN(2 * 2) + ' + c = 5`, so `c` = ' + fmtN(solveC(R.cap, 2, 5)) + ' again.',
   };
   const STEPS = [
-    { show: true, name: 'Forwards and backwards', g: AX({ who: 'The curve `y = x³`', x: [0, 2, 0.5], y: [0, 8, 2] }), f: R.cube, dur: 4.6, rows: 2,
+    { show: true, name: 'Forwards and backwards', g: AX({ who: 'The curve `y = x³`', x: [0, 2, 0.5], y: [0, 8, 2] }), f: R.cube, dur: 4.5, rows: 2,
       tour: { v0: 1, legs: [{ to: 2, t: 0.7, len: 2.0 }, { to: 1, t: 3.0, len: 1.0 }] },
       strip: { L: '`x³`', R: '`3x²`', top: 'differentiate', bot: [[1.0, 'integrate: whose derivative is `3x²`?']], on: 'bot' },
-      rowsAt: (x) => [{ s: '`x³`: the 3 to the front, one off the power', soft: true, t: 0.4 },
+      rowsAt: (x) => [{ s: '`x³` → `3x²`: the 3 to the front, one off the power', soft: true, t: 0.4 },
         { s: 'P at `x` = ' + fmtN(x) + ': slope 3 × ' + fmtN(x) + '² = ' + sl(R.cube, x), big: true }],
-      text: TXT.fwd },
+      text: TXT.fwd + ' Drag P along `y = x³`: its slope is always `3x²`.',
+      read: TXT.fwd + ' The picture shows P at `x` = 1 on `y = x³`, where the slope is 3 × 1² = ' + sl(R.cube, 1) + '.' },
     { name: 'Whose derivative is 2x?', g: AX({ who: PICK, x: [0, 2, 0.5], y: [0, 8, 2] }), ask: 1, rows: 3, opts: ['twice', 'right', 'down'],
       strip: { R: '`2x`' },
       task: 'Which rule has the derivative `2x`? At `x` = 1 its tangent must have slope 2 × 1 = 2.',
-      why: 'Run the power rule forwards on each answer. `x²` gives `2x`, so it is the one. `2x²` gives `2 × 2x = 4x`, twice too steep, and a plain 2 gives 0. The 2 is what you get by differentiating `2x`, the wrong way round.',
-      hint: 'Not quite. Differentiate each answer: which gives `2x`?',
+      why: 'First, differentiate `x²`: the 2 to the front, one off the power, so `2x`. It fits. Next, `2x²` gives 2 × `2x` = `4x`, twice too steep. Last, a plain 2 never changes, so it gives 0. The 2 is `2x` differentiated, the wrong way round.',
+      hint: 'Not quite. Run the power rule forwards on each answer. Which one gives `2x`?',
       hints: { twice: 'Not quite. `2x²` differentiates to `4x`, twice too steep.', down: 'Not quite. 2 is `2x` differentiated, the wrong way. A plain number has slope 0.' },
       pre: ['Needed: slope 2 at `x` = 1', 'The rule is ?'],
       right: ['Needed: slope 2 at `x` = 1', '`x²` has slope 2 × 1 = ' + sl(R.sq, 1) + ' there', 'Its derivative is `2x`: it fits'],
@@ -182,17 +190,19 @@
         right: { t: 'x²', L: '`x²`', fn: R.sq, tan: 1, lab: 'slope ' + sl(R.sq, 1) },
         down: { t: '2', L: '2', fn: R.two, tan: 1, bad: 'slope ' + sl(R.two, 1) + ', not 2', rows: ['2 is `2x` differentiated, the wrong way', 'A plain 2 has slope ' + sl(R.two, 1)] },
       } },
-    { show: true, name: 'Add one, then divide', g: AX({ who: 'The curve `y = x³ ÷ 3`', x: [0, 3, 1], y: [0, 9, 3] }), f: R.third, dur: 4.6, rows: 2, curveAt: 1.1,
+    { show: true, name: 'Add one, then divide', g: AX({ who: 'The curve `y = x³ ÷ 3`', x: [0, 3, 1], y: [0, 9, 3] }), f: R.third, dur: 4.5, rows: 4, curveAt: 1.1,
       tour: { v0: 0.5, legs: [{ to: 3, t: 1.7, len: 1.4 }, { to: 2, t: 3.3, len: 0.7 }] },
-      strip: { L: [[0, '?'], [0.5, '`x³`'], [1.1, '`x³ ÷ 3`']], R: '`x²`', top: [[0, 'differentiate'], [1.7, 'differentiate: `3x² ÷ 3 = x²`']],
-        bot: [[0, 'integrate'], [0.5, '1. add one to the power'], [1.1, '2. divide by the new power, 3']], on: 'bot' },
-      rowsAt: (x) => [{ s: 'P at `x` = ' + fmtN(x) + ': slope ' + sl(R.third, x), big: true }, { s: '`x²` there: ' + fmtN(x) + '² = ' + fmtN(x * x) + ', the same', soft: true }],
+      strip: { L: [[0, '?'], [0.5, '`x³`'], [1.1, '`x³ ÷ 3`']], R: '`x²`', top: [[0, 'differentiate'], [1.7, 'differentiate to check']],
+        bot: [[0, 'integrate'], [0.5, 'integrate: add one, then divide']], on: 'bot' },
+      rowsAt: (x) => [{ s: '1  add one to the power: `x²` → `x³`', soft: true, t: 0.5 }, { s: '2  divide by the new power: `x³ ÷ 3`', soft: true, t: 1.1 },
+        { s: '3  check: `3x² ÷ 3 = x²`', soft: true, t: 1.7 },
+        { s: 'P at `x` = ' + fmtN(x) + ': slope ' + sl(R.third, x) + ' = ' + fmtN(x) + '²', big: true }],
       text: TXT.add },
     { name: 'Whose derivative is x³?', g: AX({ who: PICK, x: [0, 2, 0.5], y: [0, 8, 2] }), ask: 1, rows: 3, opts: ['right', 'old', 'down'],
       strip: { R: '`x³`' },
       task: 'Which rule has the derivative `x³`? At `x` = 1 its tangent must have slope 1³ = 1.',
-      why: 'Add one to the power, 3 to 4, then divide by the new power: `x⁴ ÷ 4`. Check: `4x³ ÷ 4 = x³`. Dividing by the old power gives `x⁴ ÷ 3`, which differentiates to `4x³ ÷ 3`, a third too steep. `3x²` lowers the power: that is `x³` differentiated, not its reverse.',
-      hint: 'Not quite. Add one to the power, then divide by the new power.',
+      why: 'First, add one to the power: 3 + 1 = 4, so `x⁴`. Next, divide by the new power, 4: `x⁴ ÷ 4`. Last, check it: `4x³ ÷ 4 = x³`. Dividing by the old power gives `x⁴ ÷ 3`, which differentiates to `4x³ ÷ 3`, a third too steep. `3x²` lowers the power, so that is differentiating.',
+      hint: 'Not quite. Use the rule: add one to the power, then divide by the new power.',
       hints: { old: 'Not quite. Divide by the new power, 4. `x⁴ ÷ 3` differentiates to `4x³ ÷ 3`.', down: 'Not quite. `3x²` lowers the power, so it differentiates `x³` instead.' },
       pre: ['Needed: slope 1 at `x` = 1', 'The rule is ?'],
       right: ['Add one to the power: `x⁴`', 'Divide by the new power: `x⁴ ÷ 4`', 'Slope ' + sl(R.quart, 1) + ' at `x` = 1: it fits'],
@@ -201,19 +211,19 @@
         old: { t: 'x⁴ ÷ 3', L: '`x⁴ ÷ 3`', fn: R.old, tan: 1, bad: 'slope ' + sl(R.old, 1) + ', not 1', rows: ['`x⁴ ÷ 3` differentiates to `4x³ ÷ 3`', 'Divided by the old power, 3, not the new'] },
         down: { t: '3x²', L: '`3x²`', fn: R.down3, tan: 1, bad: 'slope ' + sl(R.down3, 1) + ', not 1', rows: ['`3x²` lowers the power', 'That is `x³` differentiated, not integrated'] },
       } },
-    { show: true, name: 'Term by term', g: AX({ who: 'The curve `y = 2x³ + 2x² + 5x`', x: [0, 1.5, 0.5], y: [0, 20, 5] }), f: R.sum, dur: 4.6, rows: 4, curveAt: 1.5,
+    { show: true, name: 'Term by term', g: AX({ who: 'The curve `y = 2x³ + 2x² + 5x`', x: [0, 1.5, 0.5], y: [0, 20, 5] }), f: R.sum, dur: 4.5, rows: 4, curveAt: 1.5,
       tour: { v0: 0, legs: [{ to: 1.5, t: 2.0, len: 1.2 }, { to: 1, t: 3.4, len: 0.6 }] },
       strip: { L: [[0, '?'], [0.5, '`2x³`'], [1.0, '`2x³ + 2x²`'], [1.5, '`2x³ + 2x² + 5x`']], R: '`6x² + 4x + 5`', top: 'differentiate',
         bot: [[0, 'integrate'], [0.5, 'integrate, one term at a time']], on: 'bot' },
-      rowsAt: (x) => [{ s: '`6x²` → 6 × `x³` ÷ 3 = `2x³`', soft: true, t: 0.5 }, { s: '`4x` → 4 × `x²` ÷ 2 = `2x²`', soft: true, t: 1.0 },
-        { s: '5 → `5x`, whose slope is 5 everywhere', soft: true, t: 1.5 },
+      rowsAt: (x) => [{ s: '1  `6x²` → 6 × `x³ ÷ 3` = `' + fmtN(T6.k) + 'x³`', soft: true, t: 0.5 }, { s: '2  `4x` → 4 × `x² ÷ 2` = `' + fmtN(T4.k) + 'x²`', soft: true, t: 1.0 },
+        { s: '3  5 → `' + fmtN(T5.k) + 'x`, whose slope is 5 everywhere', soft: true, t: 1.5 },
         { s: 'P at `x` = ' + fmtN(x) + ': slope ' + fmtN(6 * x * x) + ' + ' + fmtN(4 * x) + ' + 5 = ' + sl(R.sum, x), big: true }],
       text: TXT.terms },
     { name: 'Integrate 4x³ − 6x + 2', g: AX({ who: PICK, x: [0, 2, 0.5], y: [-4, 12, 4] }), ask: 1, rows: 3, opts: ['down', 'right', 'nodiv'],
       strip: { R: '`4x³ − 6x + 2`' },
       task: 'Integrate the example rate `4x³ − 6x + 2`. At `x` = 1 it is 4 − 6 + 2 = 0, so the answer’s tangent there must be level.',
-      why: 'Term by term: `4x³` becomes 4 × `x⁴` ÷ 4 = `x⁴`, `−6x` becomes −6 × `x²` ÷ 2 = `−3x²`, and 2 becomes `2x`. Differentiate `x⁴ − 3x² + 2x` and `4x³ − 6x + 2` comes back. `12x² − 6` lowers the powers: that is differentiating. `4x⁴ − 6x² + 2x` raises them but never divides.',
-      hint: 'Not quite. Raise each power by one, then divide by the new power.',
+      why: 'Take one term at a time. First, `4x³` becomes 4 × `x⁴ ÷ 4` = `x⁴`. Next, `−6x` becomes −6 × `x² ÷ 2` = `−3x²`. Last, the plain 2 becomes `2x`. So the answer is `x⁴ − 3x² + 2x`. Differentiate it and `4x³ − 6x + 2` comes back. `12x² − 6` lowers the powers, so that is differentiating. `4x⁴ − 6x² + 2x` raises them but never divides.',
+      hint: 'Not quite. Take one term at a time: add one to each power, then divide by the new power.',
       hints: { down: 'Not quite. `12x² − 6` lowers the powers: that is the rate differentiated.', nodiv: 'Not quite. The powers went up, but each term still needs dividing by its new power.' },
       pre: ['Needed: slope 0 at `x` = 1', 'The rule is ?'],
       right: ['`4x³` → `x⁴`, `−6x` → `−3x²`, 2 → `2x`', 'Slope 4 − 6 + 2 = ' + sl(R.q4, 1) + ' at `x` = 1', 'Level there: it fits'],
@@ -222,18 +232,32 @@
         right: { t: 'x⁴ − 3x² + 2x', L: '`x⁴ − 3x² + 2x`', fn: R.q4, tan: 1, lab: 'slope ' + sl(R.q4, 1) + ', level' },
         nodiv: { t: '4x⁴ − 6x² + 2x', L: '`4x⁴ − 6x² + 2x`', fn: R.q4nodiv, tan: 1, bad: 'slope ' + sl(R.q4nodiv, 1) + ', not 0', rows: ['The powers went up, but never divided', 'Its slope at 1: 16 − 12 + 2 = ' + sl(R.q4nodiv, 1)] },
       } },
+    { show: true, kind: 'rows', name: 'One power will not go', g: { who: 'The rate `1 ÷ x`, which is ' + XN }, row0: 190, rows: 4, dur: 3.2,
+      strip: { L: [[0, '?'], [1.0, XZ], [1.6, XZD]], R: '`1 ÷ x`', top: 'differentiate', bot: [[0, 'integrate'], [1.6, 'integrate: divide by 0?']], on: 'bot' },
+      rowsAt: () => [{ s: '`1 ÷ x` is ' + XN + ', `x` to the power −1', soft: true, t: 0.4 },
+        { s: '1  add one to the power: ' + XN + ' → ' + XZ, t: 1.0 },
+        { s: '2  divide by the new power: ' + XZD, t: 1.6 },
+        { s: 'You cannot divide by 0: the rule stops', bad: rev(1, NEG) === null, big: rev(1, NEG) !== null, t: 2.2 }],
+      text: TXT.neg },
+    { show: true, kind: 'lose', name: 'Differentiating loses a number', g: AX({ who: '`y = x² + 5`, `y = x²` and `y = x² − 3`', x: [-3, 3, 1], y: [-5, 15, 5] }), f: R.fam, dur: 3.4, rows: 4,
+      members: [5, 0, -3], at: [0.5, 1.1, 1.7],
+      strip: { L: [[0, '`x² + 5`'], [1.1, '`x²`'], [1.7, '`x² − 3`']], R: '`2x`', top: 'differentiate: a plain number gives 0', bot: 'integrate: which one?', on: 'top' },
+      rowsAt: () => [5, 0, -3].map((m, k) => ({ s: m === 0 ? '`x²` → `2x`' : '`x² ' + signed(m) + '` → `2x`: the ' + fmtN(m) + ' gives ' + fmtN(rate(() => m, 1)), soft: true, t: [0.5, 1.1, 1.7][k] }))
+        .concat([{ s: 'All three at `x` = 2: slope 2 × 2 = ' + sl(R.fam, 2), big: true, t: 2.3 }]),
+      text: TXT.lose },
     { show: true, kind: 'fam', name: 'A family of curves', g: AX({ who: 'The family `y = x² + c`', x: [-3, 3, 1], y: [-5, 15, 5] }), f: R.fam, cid: 'c', dur: 4.4, rows: 2,
       members: [-3, 0, 5],
       ctour: { v0: 0, legs: [{ to: -3, t: 0.7, len: 1.1 }, { to: 5, t: 2.2, len: 1.6 }] },
       strip: { L: '`x² + c`', R: '`2x`', top: 'differentiate: a plain number gives 0', bot: 'integrate: put back `+ c`, any number', on: 'bot' },
       rowsAt: (c) => [{ s: 'Tangent at `x` = 2: slope 2 × 2 = ' + sl(plus(R.fam, c), 2), big: true },
         { s: 'Its height: 4 + `c` = 4 ' + signed(c) + ' = ' + fmtN(plus(R.fam, c)(2)), soft: true }],
-      text: TXT.fam },
+      text: TXT.fam + ' Slide `c` and watch.',
+      read: TXT.fam + ' The picture shows the curve lifted to `x² + 5`: the tangent at `x` = 2 still has slope ' + sl(plus(R.fam, 5), 2) + ', now at height ' + fmtN(plus(R.fam, 5)(2)) + '.' },
     { name: 'The whole family', g: AX({ who: '`y = x³` and `y = x³ + 4`', x: [0, 2, 0.5], y: [0, 12, 4] }), base: R.c3, both: [0, 4], rows: 3, opts: ['one', 'four', 'right'],
       strip: { R: '`3x²`' },
       task: '`x³` and `x³ + 4` have the same slope at every `x`: at `x` = 1 both have 3 × 1² = 3. What is the full answer to ‘whose derivative is `3x²`?’',
-      why: 'A plain number differentiates to 0, so `x³`, `x³ + 4` and `x³` plus any other number all differentiate to `3x²`. Working back cannot tell which one you came from, so the full answer is the whole family, `x³ + c`. That `c` is the *constant of integration*, and it is easy to lose: on one 2023 Advanced Higher question, Scottish examiners reported many candidates making basic errors in applying a formula approach, or in dealing with the constant of integration.',
-      hint: 'Not quite. Is that the only rule whose derivative is `3x²`?',
+      why: 'First, differentiate each one: a plain number gives 0, so `x³`, `x³ + 4` and `x³` plus any number all give `3x²`. Next, working back from `3x²` cannot tell you which one you started from. Last, so the full answer is the whole family, `x³ + c`. That `c` is the *constant of integration*. The `c` is easy to lose. Always write + `c`.',
+      hint: 'Not quite. Differentiate `x³ + 4`: the 4 gives 0. So is `x³` the only rule whose derivative is `3x²`?',
       hints: { one: 'Not quite. `x³ + 4` has slope `3x²` too, so `x³` is only one answer.', four: 'Not quite. `x³` has slope `3x²` too, so `x³ + 4` is only one answer.' },
       pre: ['Both: slope 3 × 1² = 3 at `x` = 1', 'The full answer is ?'],
       right: ['A plain number differentiates to 0', 'So every `x³ + c` has slope `3x²`', 'The full answer: `x³ + c`'],
@@ -242,20 +266,27 @@
         four: { t: 'x³ + 4', L: '`x³ + 4`', ring: [1, R.c3(1), '`x³` fits too'], rows: ['`x³` has slope `3x²` too', 'So does `x³` plus any number'] },
         right: { t: 'x³ + c', L: '`x³ + c`', fam: [2, 6, 8], famLab: 'every `x³ + c`: slope ' + sl(plus(R.c3, 6), 1) },
       } },
-    { show: true, kind: 'cap', name: 'One known value', g: AX(Object.assign({ who: 'A capacitor: `q = 0.5t² + c` coulombs', x: [0, 5, 1], y: [0, 20, 5] }, TQ)), f: R.cap, cid: 'cq', dur: 3.4, rows: 3,
+    { show: true, kind: 'rows', name: 'Write it with ∫', g: { who: 'Writing it down: `∫ 2x dx = x² + c`' }, row0: 190, rows: 4, dur: 3.2,
+      strip: { L: [[0, '?'], [2.0, '`x² + c`']], R: '`2x`', top: 'differentiate', bot: [[0, 'integrate'], [0.4, '`∫ 2x dx`: integrate `2x`']], on: 'bot' },
+      rowsAt: () => [{ s: '∫  says integrate', soft: true, t: 0.5 }, { s: '`2x`  is the rate to integrate', soft: true, t: 1.0 },
+        { s: '`dx`  says `x` is the letter that changes', soft: true, t: 1.5 },
+        { s: '`∫ 2x dx = x² + c`, the integral of `2x`', big: true, t: 2.0 }],
+      text: TXT.sign },
+    { show: true, kind: 'cap', name: 'One known value', g: AX(Object.assign({ who: 'A capacitor: `q = 0.5t² + c` coulombs', x: [0, 5, 1], y: [0, 20, 5] }, TQ)), f: R.cap, cid: 'cq', dur: 3.4, rows: 4,
       known: [0, 3, '3 C at 0 s'], guideAt: 2.6,
       ctour: { v0: 0, legs: [{ to: capC, t: 0.7, len: 1.6 }] },
       strip: { L: '`q = 0.5t² + c`', R: 'current `t`', top: 'differentiate', bot: 'integrate the current', on: 'bot' },
-      rowsAt: (c) => (c === capC
-        ? [{ s: 'At 0 s: 0.5 × 0 + `c` = 3, so `c` = ' + fmtN(capC), soft: true }, { s: 'At 4 s: 0.5 × 16 + 3 = 8 + 3 = ' + fmtN(R.cap(4) + capC) + ' C', big: true },
-          { s: 'From 5 C at 2 s: 0.5 × 4 + `c` = 5, `c` = ' + fmtN(solveC(R.cap, 2, 5)) + ' again', soft: true }]
-        : [{ s: '`c` = ' + fmtN(c) + ': ' + fmtN(R.cap(0) + c) + ' C at 0 s, not 3 C', soft: true }, { s: 'At 4 s: 8 ' + signed(c) + ' = ' + fmtN(R.cap(4) + c) + ' C', soft: true }]),
+      rowsAt: (c) => [{ s: '1  integrate: `t` → `t² ÷ 2`, so `q = 0.5t² + c`', soft: true, t: 0.4 }].concat(c === capC
+        ? [{ s: '2  put in 0 s: 0.5 × 0 + `c` = 3, so `c` = ' + fmtN(capC) },
+          { s: '3  put in 4 s: 0.5 × ' + fmtN(4 * 4) + ' + ' + fmtN(capC) + ' = ' + fmtN(R.cap(4)) + ' + ' + fmtN(capC) + ' = ' + fmtN(R.cap(4) + capC) + ' C', big: true },
+          { s: 'From 5 C at 2 s: 0.5 × ' + fmtN(2 * 2) + ' + `c` = 5, `c` = ' + fmtN(solveC(R.cap, 2, 5)) + ' again', soft: true }]
+        : [{ s: '`c` = ' + fmtN(c) + ': ' + fmtN(R.cap(0) + c) + ' C at 0 s, not 3 C', soft: true }, { s: 'At 4 s: ' + fmtN(R.cap(4)) + ' ' + signed(c) + ' = ' + fmtN(R.cap(4) + c) + ' C', soft: true }]),
       text: TXT.cap },
     { name: 'A boat from 10 m out', g: AX(Object.assign({ who: 'A boat: `s = t² + c` metres', x: [0, 4, 1], y: [0, 30, 10] }, TS)), ask: 3, known: [0, 10, 'start: 10 m'], rows: 3, opts: ['right', 'noc', 'raw'],
       strip: { R: 'speed `2t`' },
-      task: 'A boat’s speed is `2t` metres per second after `t` seconds, and it starts 10 m out from the quay, an example. Integrating, its distance from the quay is `s = t² + c` metres. How far out is it at 3 s?',
-      why: 'Integrate the speed: `2t` becomes `2 × t² ÷ 2 = t²`, plus `c`. At the start, `0 + c = 10`, so `c` = 10 and `s = t² + 10`. At 3 s that is `9 + 10 = 19` m. Without `c` the boat would start at 0 m, and 9 m is where that curve is at 3 s. Putting 3 into `2t` gives the speed then, 6 m/s, not a distance.',
-      hint: 'Not quite. Find `c` from the start, then put in 3 s.',
+      task: 'An example: a boat’s speed is `2t` metres per second after `t` seconds. It starts 10 m out from the quay. Integrate the speed and its distance is `s = t² + c` metres. How far out is it at 3 s?',
+      why: 'First, integrate the speed: `2t` becomes 2 × `t² ÷ 2` = `t²`, so `s = t² + c`. Next, put in the start, 10 m at 0 s: `0 + c = 10`, so `c` = 10. Last, put in 3 s: `9 + 10 = 19` m. With no `c`, the boat starts at 0 m, and that curve gives 9 m. Putting 3 into `2t` gives the speed then, 6 m/s, not a distance.',
+      hint: 'Not quite. Find `c` from the start, 10 m at 0 s, then put in 3 s.',
       hints: { noc: 'Not quite. Without `c` the boat starts at 0 m. Find `c` from the start, 10 m at 0 s.', raw: 'Not quite. `2t` is the speed. Integrate it to get the distance first.' },
       pre: ['Speed `2t`; 10 m out at 0 s', 'At 3 s, `s` = ?'],
       right: ['At 0 s: 0² + `c` = 10, so `c` = ' + fmtN(boatC), 'At 3 s: 9 + 10 = ' + fmtN(R.boat(3) + boatC) + ' m'],
@@ -268,9 +299,9 @@
       } },
     { name: 'Through 5 at x = 1', g: AX({ who: 'Rate `6x² − 4x`, through 5 at `x` = 1', x: [0, 2, 0.5], y: [-5, 15, 5] }), known: [1, 5, '5 at `x` = 1'], rows: 3, opts: ['nodiv', 'noc', 'right'],
       strip: { R: '`6x² − 4x`' },
-      task: 'An example rate, `6x² − 4x`, and `y` = 5 at `x` = 1. Which rule is it?',
-      why: 'Term by term: `6x²` becomes 6 × `x³` ÷ 3 = `2x³`, and `−4x` becomes −4 × `x²` ÷ 2 = `−2x²`, plus `c`. At `x` = 1, `2 − 2 + c = 5`, so `c` = 5. `6x³ − 4x² + 3` passes through the point but was never divided, so its slope there is 10, not 2. `2x³ − 2x²` has the right slopes but misses the point.',
-      hint: 'Not quite. Integrate term by term, then find `c` from the point.',
+      task: 'An example: a rule has the derivative `6x² − 4x`, and `y` = 5 at `x` = 1. Which rule is it?',
+      why: 'First, integrate term by term: `6x²` becomes 6 × `x³ ÷ 3` = `2x³`, and `−4x` becomes −4 × `x² ÷ 2` = `−2x²`. So `y = 2x³ − 2x² + c`. Next, put in the point, 5 at `x` = 1: `2 − 2 + c = 5`, so `c` = 5. Last, write it out: `y = 2x³ − 2x² + 5`. `6x³ − 4x² + 3` passes through the point, but its slope there is 10, not 2. `2x³ − 2x²` has the right slopes but misses the point.',
+      hint: 'Not quite. Integrate term by term first, then find `c` from the point.',
       hints: { nodiv: 'Not quite. It passes through the point, but its powers were never divided.', noc: 'Not quite. Its slopes are right, but it gives 0 at `x` = 1, not 5.' },
       pre: ['Rate `6x² − 4x`; `y` = 5 at `x` = 1', 'The rule is ?'],
       right: ['Term by term: `2x³ − 2x²` + `c`', '2 − 2 + `c` = 5, so `c` = ' + fmtN(mixC), 'Slope 6 − 4 = ' + sl(plus(R.mix, mixC), 1) + ' at `x` = 1: it fits'],
@@ -282,9 +313,9 @@
       } },
     { name: 'Charge at 2 s', g: AX(Object.assign({ who: 'Current `3t²` amps, 2 C at 1 s', x: [0, 2.5, 0.5], y: [0, 12, 4] }, TQ)), ask: 2, known: [1, 2, '2 C at 1 s'], rows: 3, opts: ['noc', 'right', 'asC'],
       strip: { R: 'current `3t²`' },
-      task: 'A capacitor’s current is `3t²` amps after `t` seconds, and it holds 2 C at 1 s, an example. How much does it hold at 2 s?',
-      why: 'Integrate the current: `3t²` becomes `3 × t³ ÷ 3 = t³`, plus `c`. The value you know is at 1 s, not at the start, so put `t` = 1 in: `1 + c = 2`, so `c` = 1 and `q = t³ + 1`. At 2 s that is `8 + 1 = 9` C. Taking the 2 C as `c` gives a curve that holds 3 C at 1 s; leaving `c` out gives one that holds 1 C.',
-      hint: 'Not quite. Put in the moment you know, 1 s, to find `c`.',
+      task: 'An example: a capacitor’s current is `3t²` amps after `t` seconds. It holds 2 C at 1 s. How much does it hold at 2 s?',
+      why: 'First, integrate the current: `3t²` becomes 3 × `t³ ÷ 3` = `t³`, so `q = t³ + c`. Next, put in the moment you know, 1 s: `1 + c = 2`, so `c` = 1 and `q = t³ + 1`. Last, put in 2 s: `8 + 1 = 9` C. Taking the 2 C as `c` gives a curve that holds 3 C at 1 s. Leaving `c` out gives one that holds 1 C.',
+      hint: 'Not quite. Integrate first, then put in the moment you know, 1 s, to find `c`.',
       hints: { asC: 'Not quite. 2 C is the charge at 1 s, not at 0 s, so `c` is not 2.', noc: 'Not quite. Without `c` it holds only 1 C at 1 s, not 2 C.' },
       pre: ['Current `3t²`; 2 C at 1 s', 'At 2 s, `q` = ?'],
       right: ['`q = t³ + c`; 1 + `c` = 2, so `c` = ' + fmtN(cap2C), 'At 2 s: 8 + 1 = ' + fmtN(R.cap2(2) + cap2C) + ' C'],
@@ -589,10 +620,10 @@
     queue(1, [{ x: px + (right ? -8 : 8), y: GT + 20, text: '?', anchor: right ? 'end' : 'start' }]);
   }
   // ---------- the working under the drawing, one line each ----------
-  function drawRows(RW) {
+  function drawRows(RW, row0) {
     RW.forEach((r, n) => {
       const a = r.a != null ? r.a : r.t != null ? arr(r.t) : 1;
-      part(a, 4, () => fit(text(12, ROW0 + 26 * n, r.s, 'row' + (r.big ? ' big' : '') + (r.soft ? ' soft' : '') + (r.bad ? ' bad' : ''), 'start'), 316, 15));
+      part(a, 4, () => fit(text(12, row0 + 26 * n, r.s, 'row' + (r.big ? ' big' : '') + (r.soft ? ' soft' : '') + (r.bad ? ' bad' : ''), 'start'), 316, 15));
       if (a >= 0.5) REC.rows.push(r.s);
       if (r.bad && a > 0) REC.bad++;
     });
@@ -646,11 +677,23 @@
     REC.c = c;
     curve(d.f, 'faint');
     queue(1, [{ x: X(4.4), y: Y(d.f(4.4)) + 18, text: 'no `c`', cls: 'soft' }]);
-    [1, 2.5].forEach((x) => lift(x, d.f(x), f(x), '+' + fmtN(cr) + ' C'));
+    [2, 3].forEach((x) => lift(x, d.f(x), f(x), '+' + fmtN(cr) + ' C'));
     curve(f, '', 1, true);
     knownPt(d.known);
     guide(4, f(4), fmtN(d.f(4) + s.rx) + ' C at 4 s', own ? 1 : arr(d.guideAt), s.la, false);
-    d.rowsAt(s.rx).forEach((r) => RW.push({ s: r.s, big: r.big, soft: r.soft, a: s.la }));
+    d.rowsAt(s.rx).forEach((r) => RW.push({ s: r.s, big: r.big, soft: r.soft, a: !own && r.t != null ? arr(r.t) : s.la }));
+  }
+
+  // A plain number lost: x² + 5, x² and x² − 3 arrive in turn, each with the same tangent slope at 2.
+  function drawLose(d, RW) {
+    d.members.forEach((m, k) => {
+      const fm = plus(d.f, m), a = arr(d.at[k]);
+      curve(fm, '', a);
+      tangent(fm, 2, { a, len: 70 });
+      dotAt(2, fm(2), a);
+      queue(a, [{ x: X(0), y: Y(m) - 9, text: m === 0 ? 'x²' : 'x² ' + signed(m), cls: 'soft' }]);
+    });
+    d.rowsAt().forEach((r) => RW.push({ s: r.s, big: r.big, soft: r.soft, t: r.t }));
   }
 
   // ---------- the puzzles ----------
@@ -670,7 +713,12 @@
   function drawPuzzle(d, st, RW) {
     const k = st.res === 'right' ? 'right' : st.res === 'wrong' ? st.pick : null, pk = st.pick, a = arr(0.1);
     const o = k ? d.o[k] : pk ? d.o[pk] : null, wrong = !!k && k !== 'right';
-    (d.both || []).forEach((m) => { const f = plus(d.base, m); curve(f, '', 1); tangent(f, 1, { len: 100, label: 'slope ' + sl(f, 1) }); });
+    // Each curve given: its tangent at x = 1, a dot where it touches, and its slope named beside the dot.
+    (d.both || []).forEach((m) => {
+      const f = plus(d.base, m);
+      curve(f, '', 1); tangent(f, 1, { len: 100 }); dotAt(1, f(1), 1);
+      queue(1, [{ x: X(1) - 12, y: Y(f(1)) - 8, text: 'slope ' + sl(f, 1), anchor: 'end' }]);
+    });
     if (k === 'right' && o.fam) {
       o.fam.forEach((m) => { const f = plus(d.base, m); curve(f, 'faint', a); tangent(f, 1, { cls: 'faint', a, len: 60 }); });
       const top = plus(d.base, o.fam[o.fam.length - 1]);
@@ -694,13 +742,15 @@
     AV = []; LQ = [];
     fit(text(12, 18, g.who, 'tag', 'start'), 318, 15);
     drawStrip(d.show ? d.strip : stripFor(d, st));
-    frame();
+    if (d.kind !== 'rows') frame();
     let grips = [];
     if (d.tour) grips = drawTour(d, st, RW);
     else if (d.kind === 'fam') drawFamily(d, st, RW);
     else if (d.kind === 'cap') drawCap(d, st, RW);
+    else if (d.kind === 'lose') drawLose(d, RW);
+    else if (d.kind === 'rows') d.rowsAt().forEach((r) => RW.push(r));
     else drawPuzzle(d, st, RW);
-    drawRows(RW);
+    drawRows(RW, d.row0 || ROW0);
     flushLabels();
     placeGrip(d, grips);
     return say(g.who) + '. Above, the rule ' + say(REC.strip.L) + ' and its derivative ' + say(REC.strip.R) + '. ' + REC.rows.map(say).join('. ');
@@ -763,7 +813,7 @@
     const d = STEPS[i], st = S[i];
     art.textContent = '';
     into = null;
-    svg.setAttribute('viewBox', '0 0 340 ' + Math.ceil(ROW0 + 26 * (d.rows - 1) + 16));
+    svg.setAttribute('viewBox', '0 0 340 ' + Math.ceil((d.row0 || ROW0) + 26 * (d.rows - 1) + 16));
     svg.setAttribute('aria-label', drawScene(d, st));
     if (d.cid && !checking && i === at()) {
       const ctl = CC[d.cid], v = Math.round(REC.c * 2) / 2;
@@ -897,12 +947,13 @@
       cap2C === 1 && R.cap2(2) + cap2C === 9 && R.cap2(2) + 2 === 10 && R.cap2(2) === 8 && R.cap2(1) + 2 === 3;
     const has = (name, key, bits) => { const v = STEPS[idx(name)][key]; return bits.every((b) => v.indexOf(b) >= 0); };
     const words = has('Forwards and backwards', 'text', ['`x³` to `3x²`']) && has('Add one, then divide', 'text', ['`x³ ÷ 3`', '`3x² ÷ 3 = x²`']) &&
-      has('Term by term', 'text', ['`2x³ + 2x² + 5x`', '−1', '`1 ÷ x`', 'divide by 0']) && has('Integrate 4x³ − 6x + 2', 'task', ['4 − 6 + 2 = 0']) &&
+      has('Term by term', 'text', ['`2x³ + 2x² + 5x`']) && has('One power will not go', 'text', ['−1', '`1 ÷ x`', 'divide by 0']) &&
+      has('Differentiating loses a number', 'text', ['2 × 2 = 4']) && has('Write it with ∫', 'text', ['`∫ 2x dx = x² + c`']) && has('Integrate 4x³ − 6x + 2', 'task', ['4 − 6 + 2 = 0']) &&
       has('A family of curves', 'text', ['its slope, 4', '`x² + 5`, `x²` and `x² − 3`']) &&
-      has('One known value', 'text', ['`0.5 × 0 + c = 3`', '`8 + 3 = 11`', '`t² ÷ 2 = 0.5t²`', '`∫ t dt`']) && STEPS[idx('One known value')].rowsAt(capC)[2].s === 'From 5 C at 2 s: 0.5 × 4 + `c` = 5, `c` = 3 again' &&
+      has('One known value', 'text', ['`0.5 × 0 + c = 3`', '`8 + 3 = 11`', '`t² ÷ 2 = 0.5t²`', '`∫ t dt`']) && STEPS[idx('One known value')].rowsAt(capC)[3].s === 'From 5 C at 2 s: 0.5 × 4 + `c` = 5, `c` = 3 again' &&
       has('A boat from 10 m out', 'why', ['`9 + 10 = 19`', '6 m/s']) && has('Through 5 at x = 1', 'why', ['`2 − 2 + c = 5`', 'is 10, not 2']) &&
       has('Charge at 2 s', 'why', ['`1 + c = 2`', '`8 + 1 = 9`']) &&
-      STEPS[idx('One known value')].rowsAt(capC)[1].s === 'At 4 s: 0.5 × 16 + 3 = 8 + 3 = 11 C' && STEPS[idx('One known value')].rowsAt(0)[1].s === 'At 4 s: 8 + 0 = 8 C';
+      STEPS[idx('One known value')].rowsAt(capC)[2].s === '3  put in 4 s: 0.5 × 16 + 3 = 8 + 3 = 11 C' && STEPS[idx('One known value')].rowsAt(0)[2].s === 'At 4 s: 8 + 0 = 8 C';
     return nums && words;
   });
   K.check('Every puzzle offers three different answers and accepts only the right one; each wrong answer is the slip it stands for', () => {

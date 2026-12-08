@@ -1,0 +1,1208 @@
+<!-- kind: skill -->
+<style>
+  [hidden] { display: none !important; }
+  .pz, .lead, .caption { max-width: 30rem; margin-inline: auto; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  /* The stepper is the page's step control: its dots are the progress bar; Back and Continue are below. */
+  .pz .k-stepper { gap: 0; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-top: 4px; }
+  .task.show { font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
+  .nw { white-space: nowrap; }
+  .v { font-style: italic; }
+  .scene { display: block; width: 100%; max-width: 25rem; margin-inline: auto; touch-action: pan-y; }
+  .scene .grid { stroke: var(--k-line); stroke-width: 1; }
+  .scene .axis, .scene .mtick { stroke: var(--k-strong); stroke-width: 1.5; }
+  .scene .tick, .scene .aname, .scene .key { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .tag { font: 700 15px var(--k-font); fill: var(--k-accent2); }
+  /* The top graph: the rule's curve, P and its tangent. */
+  .scene .curve { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .tan { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-dasharray: 7 5; }
+  .scene .pt { fill: var(--k-accent2); stroke: var(--k-bg); stroke-width: 2; }
+  .scene .halo { fill: var(--k-accent); fill-opacity: .08; stroke: var(--k-accent); stroke-opacity: .5; stroke-width: 1.5; }
+  /* The graph below: P's slope at each x, as dots joined where P has passed, and the dotted drop from P. */
+  .scene .dline { fill: none; stroke: var(--k-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .scene .dot { fill: var(--k-accent); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .dot.now { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .drop { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  /* A slip is drawn in the warning colour. */
+  .scene .dline.bad { stroke: var(--k-warn); stroke-dasharray: 7 5; }
+  .scene .dot.bad { fill: var(--k-warn); stroke: var(--k-bg); stroke-width: 1.5; }
+  .scene .ring { fill: none; stroke: var(--k-warn); stroke-width: 2.5; }
+  .scene .lab { font: 600 14px var(--k-font); fill: var(--k-ink); }
+  .scene .lab.soft { font-weight: 400; fill: var(--k-muted); }
+  .scene .row { font: 600 15px var(--k-font); fill: var(--k-ink); }
+  .scene .row.big { font-weight: 700; fill: var(--k-accent2); }
+  .scene .row.soft { font-weight: 400; }
+  .scene .lab.bad, .scene .row.bad { fill: var(--k-warn); }
+  .scene .v { font-style: italic; }
+  .scene #art * { pointer-events: none; }
+  .scene .grip { fill: var(--k-bg); fill-opacity: 0; stroke: none; cursor: grab; touch-action: none; }
+  .scene .grip:active { cursor: grabbing; }
+  .scene .grip:focus { outline: none; }
+  .scene .grip:focus-visible { stroke: var(--k-accent); stroke-width: 3; }
+  /* The worked screens: step labels, working, the result; a formula triangle with the covered letter; the circuit, the tape and the sheet. */
+  .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .t { font: 400 15px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 15px var(--k-font); fill: var(--k-ink); }
+  .scene .nv { font: 700 15px var(--k-font); fill: var(--k-accent2); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .scene .cover { fill: var(--k-accent2); }
+  .scene .wire { stroke: var(--k-ink); stroke-width: 2; }
+  .scene .cell { stroke: var(--k-ink); stroke-width: 3; }
+  .scene .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .hd { fill: var(--k-ink); stroke: none; }
+  .scene .src { fill: none; stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .scene .tape { fill: var(--k-accent2); fill-opacity: .06; stroke: var(--k-accent2); stroke-width: 3; stroke-dasharray: 9 5; }
+  .scene .sheet { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .scene .cut { fill: var(--k-accent2); fill-opacity: .18; stroke: var(--k-accent2); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .scene .fold { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 7rem; }
+  .replay { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+  .replay .k-btn { flex: 0 0 auto; min-height: 44px; padding-left: 16px; padding-right: 16px; font-size: .95rem; white-space: nowrap; }
+  /* The answers stay on one row, each label whole; longer ones stack one to a row. */
+  .row.picks { flex-wrap: nowrap; }
+  .picks .k-btn { font-size: 1.15rem; min-height: 56px; flex: 1 1 0; min-width: 0; white-space: nowrap; padding-inline: 6px; }
+  .row.picks.long { flex-direction: column; gap: 8px; }
+  .picks.long .k-btn { flex: 0 0 auto; width: 100%; min-height: 48px; }
+  .picks .k-btn[aria-pressed="true"] { background: var(--k-accent2); color: var(--k-on-accent2); border-color: var(--k-accent2); }
+  .fb { font-weight: 700; min-height: 1.5em; margin-top: 10px; }
+  .fb.right { color: var(--k-good); }
+  .fb.wrong { color: var(--k-ink); }
+  .why, .done { line-height: 1.6; }
+  .done strong { color: var(--k-accent2); }
+  .done .row { margin-top: 14px; }
+  /* Each new screen settles in softly: its words and picture fade in and rise 4 px. */
+  #stepbox.enter, #done.enter, #scene.enter { animation: screen-in .35s ease-out both; }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #done.enter, html.k-testing #scene.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    #stepbox.enter, #done.enter, #scene.enter { animation: none; }
+  }
+</style>
+
+<p class="lead">Worked steps, and two linked graphs sharing one x: above, an amount you want the most or the least of; below, its slope at the same x.</p>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <div id="stepbox">
+    <p class="k-label count" id="count"></p>
+    <p class="task" id="task"></p>
+    <svg class="scene" id="scene" viewBox="0 0 340 470" width="100%" role="img" aria-label=""><g id="art"></g><g id="ui"></g></svg>
+    <div class="replay" id="replay"></div>
+    <div class="row picks" id="picks"></div>
+    <div class="row acts" id="acts"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="note why" id="why" hidden></div>
+  </div>
+  <div class="panel done" id="done" hidden>
+    <p><strong id="finish"></strong></p>
+    <div class="row" id="again"></div>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<p class="caption">Every rule is an example. Every number is worked out from its rule, and every dot below a graph is the slope at that x.</p>
+
+<script>
+  // ---------- the example rules ----------
+  // fn: the top graph's rule; x, y, d: [from, to, tick step] across, for the amount above and for its
+  // slope below; step: where a drag of P lands; xu, yu: the units across and up.
+  const TAPE = 40, HALF = TAPE / 2, SHEET = 30;   // the example tape (m) and the box's square sheet (cm)
+  const G2 = (o) => Object.assign({ yn: '`y`', dn: 'slope `dy/dx`', xn: '`x`', xu: '', yu: '', step: 0.5 }, o);
+  const PW = { yn: '`P`, power into the load in W', dn: 'slope `dP/dI`', xn: '`I`, current in A', xu: 'A', yu: 'W' };
+  const GR = {
+    tape: G2({ who: '40 m of tape: `A = 20x − x²`', fn: (x) => HALF * x - x * x, x: [0, 20, 5], y: [0, 125, 25], d: [-20, 20, 10], step: 1,
+      yn: '`A`, area in m²', dn: 'slope `dA/dx`', xn: '`x`, one side in m', xu: 'm', yu: 'm²' }),
+    cup: G2({ who: 'An example cup: `y = x² − 8x + 20`', fn: (x) => x * x - 8 * x + 20, x: [0, 8, 2], y: [0, 20, 5], d: [-8, 8, 4] }),
+    hill: G2({ who: 'An example: `y = 12x − 3x²`', fn: (x) => 12 * x - 3 * x * x, x: [0, 4, 1], y: [0, 15, 5], d: [-12, 12, 6] }),
+    cube: G2({ who: 'The curve `y = x³`', fn: (x) => x * x * x, x: [-2, 2, 1], y: [-8, 8, 4], d: [-4, 12, 4] }),
+    flat3: G2({ who: 'An example: `y = x³ − 3x² + 3x`', fn: (x) => x * x * x - 3 * x * x + 3 * x, x: [0, 2, 0.5], y: [0, 2.5, 0.5], d: [-1, 3, 1], step: 0.25 }),
+    power: G2(Object.assign({ who: '12 V, 0.5 Ω inside: `P = 12I − 0.5I²`', fn: (i) => 12 * i - 0.5 * i * i, x: [0, 24, 4], y: [0, 80, 20], d: [-12, 12, 6], step: 1, E: 12, r: 0.5 }, PW)),
+    pow24: G2(Object.assign({ who: '24 V, 3 Ω inside: `P = 24I − 3I²`', fn: (i) => 24 * i - 3 * i * i, x: [0, 8, 2], y: [0, 100, 25], d: [-24, 24, 12], E: 24, r: 3 }, PW)),
+    box: G2({ who: 'A 30 cm sheet: `V = x(30 − 2x)²`', fn: (x) => x * (SHEET - 2 * x) * (SHEET - 2 * x), x: [0, 15, 5], y: [0, 2500, 500], d: [-300, 900, 300],
+      yn: '`V`, volume in cm³', dn: 'slope `dV/dx`', xn: '`x`, the cut in cm', xu: 'cm', yu: 'cm³' }),
+    bowl: G2({ who: 'An example: `y = 2x² − 12x + 25`', fn: (x) => 2 * x * x - 12 * x + 25, x: [0, 6, 1], y: [0, 30, 10], d: [-12, 12, 6] }),
+    cubic2: G2({ who: 'An example: `y = x³ − 12x`', fn: (x) => x * x * x - 12 * x, x: [0, 4, 1], y: [-20, 20, 10], d: [-12, 36, 12] }),
+  };
+  const ta = GR.tape, cu = GR.cup, hl = GR.hill, c3 = GR.cube, f3 = GR.flat3, pw = GR.power, p24 = GR.pow24, bx = GR.box, bw = GR.bowl, c2 = GR.cubic2;
+
+  // ---------- numbers ----------
+  const tidy = (v) => { const r = +(+v).toPrecision(10); return Math.abs(r) < 1e-12 ? 0 : r; };
+  const fmtN = (v) => String(tidy(v)).replace('-', '−');
+  const fmtK = (v) => { const t = tidy(v); return Math.abs(t) >= 1000 ? t.toLocaleString('en-GB', { maximumFractionDigits: 6 }).replace('-', '−') : fmtN(t); };
+  const slope = (g, a, b) => (g.fn(b) - g.fn(a)) / (b - a);   // a chord's slope from the rule
+  // The slope at x, from the rule: a chord 0.0002 wide centred on x, rounded to six places (the number
+  // the chords settle on). The slope of the slope, the second derivative, from how the chords change.
+  const HH = 1e-4;
+  const rate = (g, x) => tidy(Math.round((g.fn(x + HH) - g.fn(x - HH)) / (2 * HH) * 1e6) / 1e6);
+  function rate2(g, x) { const h = 1e-3; return tidy(Math.round((g.fn(x + h) - 2 * g.fn(x) + g.fn(x - h)) / (h * h) * 1e4) / 1e4); }
+  const val = (g, k, x) => (k === 0 ? g.fn(x) : rate(g, x));
+  const amt = (g, v) => fmtK(v) + (g.yu ? ' ' + g.yu : '');
+  const sq = (v) => (v < 0 ? '(' + fmtN(v) + ')' : fmtN(v));
+  // Where the slope readout passes through 0 between lo and hi, closed in on by halving.
+  function zeroOf(g, lo, hi) {
+    let a = lo, b = hi;
+    const sa = Math.sign(rate(g, a));
+    for (let j = 0; j < 60; j++) { const m = (a + b) / 2; if (Math.sign(rate(g, m)) === sa) a = m; else b = m; }
+    return tidy(Math.round(b * 1e4) / 1e4);
+  }
+  const xT = zeroOf(ta, 0, 20), iT = zeroOf(pw, 0, 24), i24 = zeroOf(p24, 0, 8), xB = zeroOf(bx, 1, 10), xW = zeroOf(bw, 0, 6), xC = zeroOf(cu, 0, 8);
+  // The worked screens' numbers, from the sheet and the source.
+  const BQ = [SHEET * SHEET, 4 * SHEET, 4];               // (30 − 2x)² = 900 − 120x + 4x²
+  const BV = [BQ[2], BQ[1], BQ[0]];                        // V = x times that = 4x³ − 120x² + 900x
+  const BD = [3 * BV[0], 2 * BV[1], BV[2]];                // dV/dx = 12x² − 240x + 900
+  const BD2 = [2 * BD[0], BD[1]];                          // d²V/dx² = 24x − 240
+  const VT = pw.E - pw.r * iT, RL = VT / iT, HEAT = iT * iT * pw.r;   // at the top: the terminals' volts, the load, the heat inside
+  const FALL = (rate(ta, 4) - rate(ta, 16)) / (16 - 4);    // how far the tape's slope falls for each metre
+  const say = (s) => String(s == null ? '' : s).replace(/`/g, '').replace(/÷/g, ' divided by ').replace(/×/g, ' times ').replace(/−/g, ' minus ')
+    .replace(/²/g, ' squared').replace(/³/g, ' cubed').replace(/Ω/g, ' ohms').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/\s+/g, ' ').trim();
+  const onGrid = (g, x) => tidy(Math.round(x / g.step) * g.step);
+  const gridIn = (g, lo, hi) => { const s = g.step, out = []; for (let k = Math.ceil(lo / s - 1e-9); k <= Math.floor(hi / s + 1e-9); k++) out.push(tidy(k * s)); return out; };
+  const uniq = (g, xs) => Array.from(new Set(xs.map((x) => onGrid(g, x)))).sort((a, b) => a - b);
+  // Grid points P has visited, as stretches of neighbours (joined up between them).
+  function runsOf(g, xs) {
+    const out = [];
+    uniq(g, xs).forEach((x) => { const r = out[out.length - 1]; if (r && x - r[1] <= g.step + 1e-9) r[1] = x; else out.push([x, x]); });
+    return out;
+  }
+
+  // ---------- the working under each SHOW screen's graphs, at P ----------
+  const top0 = (s, w) => (s === 0 ? w : '');
+  const RA = {
+    tape: (x) => { const s = rate(ta, x); return [{ s: 'P at `x` = ' + fmtN(x) + ' m: area ' + fmtN(x) + ' × ' + fmtN(20 - x) + ' = ' + amt(ta, ta.fn(x)), soft: true },
+      { s: 'Slope 20 − 2 × ' + fmtN(x) + ' = ' + fmtN(s) + top0(s, ': the top'), big: true }]; },
+    cup: (x) => { const s = rate(cu, x); return [{ s: 'P at `x` = ' + fmtN(x) + ': `y` = ' + fmtN(x * x) + ' − ' + fmtN(8 * x) + ' + 20 = ' + fmtN(cu.fn(x)), soft: true },
+      { s: 'Slope 2 × ' + fmtN(x) + ' − 8 = ' + fmtN(s) + top0(s, ': the bottom'), big: true }]; },
+    cube: (x) => { const s = rate(c3, x); return [{ s: 'P at `x` = ' + fmtN(x) + ': `y` = ' + fmtN(c3.fn(x)), soft: true },
+      { s: 'Slope 3 × ' + sq(x) + '² = ' + fmtN(s) + top0(s, ', plus either side'), big: true }]; },
+    power: (i) => { const s = rate(pw, i), V = pw.E - pw.r * i; return [{ s: 'At `I` = ' + fmtN(i) + ' A: `P` = ' + fmtN(12 * i) + ' − ' + fmtN(0.5 * i * i) + ' = ' + amt(pw, pw.fn(i)), soft: true },
+      { s: 'Slope 12 − ' + fmtN(i) + ' = ' + fmtN(s) + top0(s, ': the top'), big: true },
+      { s: s === 0 ? 'Load ' + fmtN(V) + ' V ÷ ' + fmtN(i) + ' A = ' + fmtN(V / i) + ' Ω, as inside' : 'Terminal voltage 12 − ' + fmtN(pw.r * i) + ' = ' + fmtN(V) + ' V', soft: true }]
+      .concat(s === 0 ? [{ s: 'Either side: ' + fmtN(pw.fn(i - 8)) + ' W at ' + fmtN(i - 8) + ' A and at ' + fmtN(i + 8) + ' A', soft: true }] : []); },
+    fall: (x) => [{ s: 'P at `x` = ' + fmtN(x) + ' m: slope ' + HALF + ' − 2 × ' + fmtN(x) + ' = ' + fmtN(rate(ta, x)), soft: true },
+      { s: 'Falls ' + fmtN(FALL) + ' a metre: second derivative ' + fmtN(rate2(ta, x)), big: true }],
+    box: (x) => { const s = rate(bx, x), w = 30 - 2 * x, out = [{ s: 'P at `x` = ' + fmtN(x) + ' cm: ' + fmtN(x) + ' × ' + fmtN(w) + ' × ' + fmtN(w) + ' = ' + amt(bx, bx.fn(x)), soft: true },
+      { s: 'Slope ' + fmtN(12 * x * x) + ' − ' + fmtN(240 * x) + ' + 900 = ' + fmtN(s) + (s === 0 ? (w > 0 ? ': the top' : ': no base') : ''), big: true }];
+      if (s === 0) out.push({ s: 'Second derivative 24 × ' + fmtN(x) + ' − 240 = ' + fmtN(rate2(bx, x)), soft: true });
+      if (s === 0 && w > 0) out.push({ s: 'Either side: ' + amt(bx, bx.fn(x - 1)) + ' at ' + fmtN(x - 1) + ' cm, ' + fmtK(bx.fn(x + 1)) + ' at ' + fmtN(x + 1) + ' cm', soft: true });
+      return out; },
+  };
+
+  // ---------- the lesson: SHOW steps demonstrate, DO steps are puzzles ----------
+  // A SHOW step sweeps P along the top graph (legs) while its slope drops a dot below at every x it
+  // passes; flags name a place once P has passed it. A worked SHOW step (work) draws its own picture
+  // (pic) of numbered steps instead. A puzzle's o lists its answers: right, and each slip with the
+  // working it shows (rows), where P goes (at) and what it draws (mark).
+  const TAPE_T = 'Where does the area stop growing? By the power rule, the slope of `' + HALF + 'x − x²` is `' + HALF + ' − 2x`. It is ' +
+    fmtN(rate(ta, 4)) + ' at 4 m, ' + fmtN(rate(ta, 16)) + ' at 16 m. So the area climbs, then falls. At the top it does neither. The tangent lies level there, and the slope is 0. That place is a *turning point*. The rule: at a top or a bottom, the slope is zero.';
+  const STEPS = [
+    { show: true, work: true, name: 'Set up the tape', g: 'tape', dur: 3.6, vb: 304, pic: () => drawTapeSet(),
+      text: 'You have ' + TAPE + ' m of barrier tape to go round a rectangular work area. Which shape holds the most? Call one side `x` metres. First, one side and the next take half the tape: ' +
+        TAPE + ' ÷ 2 = ' + HALF + ' m. Next, the other side is what is left: `' + HALF + ' − x`. Last, area is one side times the other: `A = x(' + HALF + ' − x) = ' + HALF + 'x − x²` square metres.' },
+    { show: true, name: 'Tape round a work area', g: 'tape', dur: 4.2, rows: 2, rowsAt: RA.tape,
+      tour: { x0: 4, legs: [{ to: 16, t: 0.7, len: 3.0 }] },
+      flags: [{ k: 1, x: xT, text: 'slope 0' }, { k: 0, x: xT, text: 'the top', c: [4, -10, 'end'] }],
+      text: TAPE_T + ' Drag P over the top.',
+      read: TAPE_T + ' The picture shows P carried over the top to 16 m. Below it, the slope dots fall from ' + fmtN(rate(ta, 4)) + ' through 0 at ' + fmtN(xT) + ' m to ' + fmtN(rate(ta, 16)) + '.' },
+    { name: 'The largest area', g: 'tape', p: null, rows: 3, opts: ['zero', 'right', 'two'],
+      task: 'The same tape. Set the slope `20 − 2x` to zero: which side `x` gives the largest area?',
+      why: 'First, set the slope to zero: `' + HALF + ' − 2x = 0`. Next, solve it: `2x = ' + HALF + '`, so `x` = ' + fmtN(xT) + ' m. Last, the other side is `' + HALF + ' − ' + fmtN(xT) + ' = ' + fmtN(HALF - xT) + '` m, so the area is `' +
+        fmtN(xT) + ' × ' + fmtN(HALF - xT) + ' = ' + fmtN(ta.fn(xT)) + '` m², a square. 20 m drops the 2 from the slope. 0 m sets the area to zero, not the slope. Both enclose nothing.',
+      hint: 'Not quite. Set the slope to zero, `20 − 2x = 0`, then get `x` on its own.',
+      hints: { zero: 'Not quite. 0 m is where the area itself is 0. Set the slope to zero, not the area.', two: 'Not quite. Bring the power down: `x²` gives `2x`, so the slope is `20 − 2x`.' },
+      pre: ['Slope `20 − 2x` = 0', 'So `x` = ?'],
+      right: ['Slope `20 − 2x` = 0', '`2x` = 20, so `x` = ' + fmtN(xT) + ' m', 'Area 10 × 10 = ' + amt(ta, ta.fn(xT)) + ', a square'],
+      o: {
+        zero: { t: '0 m', at: 0, mark: { ring: 'no area: ' + amt(ta, ta.fn(0)), pts: [{ k: 1, x: 0, text: 'slope ' + fmtN(rate(ta, 0)) + ', not 0' }] }, rows: ['Setting the area to 0 gives `x` = 0 m', 'That is no area at all'] },
+        right: { t: fmtN(xT) + ' m', at: xT, lab: 'slope 0' },
+        two: { t: '20 m', at: 20, mark: { ring: 'no area: ' + amt(ta, ta.fn(20)), pts: [{ k: 1, x: 20, text: 'slope ' + fmtN(rate(ta, 20)) + ', not 0' }] }, rows: ['`20 − x = 0` drops the 2: `x` = 20 m', 'A strip with no width: ' + amt(ta, ta.fn(20))] },
+      } },
+    { show: true, name: 'The slope of the slope', g: 'tape', dur: 4.2, rows: 2, rowsAt: RA.fall,
+      tour: { x0: 4, legs: [{ to: 16, t: 0.7, len: 3.0 }] },
+      flags: [{ k: 1, x: 4, text: fmtN(rate(ta, 4)) + ' at 4 m' }, { k: 0, x: xT, text: 'the top', c: [4, -10, 'end'] }],
+      text: 'How fast is the slope itself changing? That is the *second derivative*, the slope of the slope. On the tape, the slope falls from ' + fmtN(rate(ta, 4)) + ' at 4 m through 0 at ' + fmtN(xT) + ' m to ' + fmtN(rate(ta, 16)) +
+        ' at 16 m. It drops ' + fmtN(FALL) + ' for each metre. Differentiate `' + HALF + ' − 2x` once more and you get the same: the second derivative is ' + fmtN(rate2(ta, xT)) + '. Minus means the slope falls through zero. So the flat point is a top, the *maximum*.' },
+    { show: true, name: 'A top or a bottom', g: 'cup', dur: 4.5, rows: 2, rowsAt: RA.cup,
+      tour: { x0: 1, legs: [{ to: 7, t: 0.7, len: 2.1 }, { to: 4, t: 2.95, len: 0.95 }] },
+      flags: [{ k: 1, x: 4, text: 'slope 0' }, { k: 0, x: 4, text: 'the bottom' }, { k: 1, x: 6, text: 'slope rising' }],
+      text: 'Now a cup, an example: `y = x² − 8x + 20`. Its slope, `2x − 8`, rises: ' + fmtN(rate(cu, 2)) + ' at 2, ' + fmtN(rate(cu, 4)) + ' at 4, ' + fmtN(rate(cu, 6)) + ' at 6. Differentiate again: the second derivative is ' +
+        fmtN(rate2(cu, 4)) + ', plus. So the flat point is a bottom, the *minimum*. Here is a shortcut. A plus second derivative is a smile, curved up like a cup: a bottom. A minus one is a frown: a top.' },
+    { name: 'A flat point at 2', g: 'hill', p: 2, near: 0.3, rows: 3, opts: ['right', 'bottom', 'neither'],
+      task: 'An example rule, `y = 12x − 3x²`, has slope `12 − 6x`. That is 0 at `x` = 2, where `y = 24 − 12 = ' + fmtN(hl.fn(2)) + '`, and its second derivative is ' + fmtN(rate2(hl, 2)) + '. What is the flat point?',
+      why: 'First, the slope `12 − 6x` is 0 at `x` = 2. Next, the second derivative is ' + fmtN(rate2(hl, 2)) + ', minus: a frown. The slope falls from plus through zero to minus. Last, so the flat point is a top, the largest `y`: ' + fmtN(hl.fn(2)) +
+        '. A bottom needs a plus second derivative. Neither needs the slope to keep its sign either side.',
+      hint: 'Not quite. Smile or frown: is the second derivative plus or minus?',
+      hints: { bottom: 'Not quite. A bottom has a plus second derivative, a smile. This one is ' + fmtN(rate2(hl, 2)) + '.', neither: 'Not quite. The slope is ' + fmtN(rate(hl, 1)) + ' before 2 and ' + fmtN(rate(hl, 3)) + ' after it: it changes from plus to minus.' },
+      pre: ['Flat at `x` = 2, `y` = ' + fmtN(hl.fn(2)), 'Second derivative ' + fmtN(rate2(hl, 2)), 'The flat point is ?'],
+      right: ['Flat at `x` = 2, `y` = ' + fmtN(hl.fn(2)), 'Second derivative ' + fmtN(rate2(hl, 2)) + ': the slope falls', 'A top: the largest `y`, ' + fmtN(hl.fn(2))],
+      o: {
+        right: { t: 'A top', all: true, lab: 'falling through 0' },
+        bottom: { t: 'A bottom', mark: { line: { k: 1, fn: (x) => 6 * x - 12, text: 'a bottom needs this', at: [3.3, 10, 'end'] } }, rows: ['A bottom needs the slope rising', 'Here it falls 6 for each 1 across'] },
+        neither: { t: 'Neither', mark: { pts: [{ k: 1, x: 1, text: 'slope ' + fmtN(rate(hl, 1)) + ' before' }, { k: 1, x: 3, text: 'slope ' + fmtN(rate(hl, 3)) + ' after' }] }, rows: ['The slope goes from plus to minus', 'So the curve turns over at 2'] },
+      } },
+    { show: true, name: 'Flat, but not a turn', g: 'cube', dur: 4.5, rows: 2, rowsAt: RA.cube,
+      tour: { x0: -2, legs: [{ to: 2, t: 0.7, len: 2.2 }, { to: 0, t: 3.1, len: 0.9 }] },
+      flags: [{ k: 1, x: 0, text: 'touches 0' }, { k: 0, x: 0, text: 'level, still climbing' }],
+      text: 'Is every flat point a top or a bottom? No. Take `y = x³`. Its slope, `3x²`, is ' + fmtN(rate(c3, -1)) + ' at −1, ' + fmtN(rate(c3, 0)) + ' at 0 and ' + fmtN(rate(c3, 1)) +
+        ' at 1. That is plus on both sides. So the curve climbs, is level for an instant, then climbs on. Its second derivative, `6x`, is ' + fmtN(rate2(c3, 0)) + ' there too, so smile or frown cannot decide. Look at the slope either side instead. The rule: a zero slope is a candidate, not a guarantee.' },
+    { name: 'A flat point at 1', g: 'flat3', p: 1, near: 0.15, rows: 3, opts: ['top', 'bottom', 'right'],
+      task: 'An example rule, `y = x³ − 3x² + 3x`, is flat at `x` = 1. Its slope is ' + fmtN(rate(f3, 0)) + ' at `x` = 0 and ' + fmtN(rate(f3, 2)) + ' at `x` = 2, and its heights at 0, 1 and 2 are ' + [0, 1, 2].map((x) => fmtN(f3.fn(x))).join(', ').replace(/, (\d+)$/, ' and $1') + '. What is the flat point?',
+      why: 'First, the slope is ' + fmtN(rate(f3, 0)) + ' at 0 and ' + fmtN(rate(f3, 2)) + ' at 2: plus on both sides. Next, so it touches zero at 1 without crossing, like `y = x³`. Last, the heights ' + [0, 1, 2].map((x) => fmtN(f3.fn(x))).join(', ') +
+        ' keep rising, so it is flat but neither a top nor a bottom.',
+      hint: 'Not quite. Look at the slope just either side of 1: does it change sign?',
+      hints: { top: 'Not quite. After 1 it keeps climbing: ' + fmtN(f3.fn(2)) + ' at `x` = 2 is higher.', bottom: 'Not quite. Before 1 it was lower: ' + fmtN(f3.fn(0)) + ' at `x` = 0.' },
+      pre: ['Heights ' + [0, 1, 2].map((x) => fmtN(f3.fn(x))).join(', ') + ' at `x` = 0, 1, 2', 'Slope ' + fmtN(rate(f3, 0)) + ' at 0 and at 2', 'The flat point is ?'],
+      right: ['Slope ' + fmtN(rate(f3, 0)) + ', then ' + fmtN(rate(f3, 1)) + ', then ' + fmtN(rate(f3, 2)), 'Plus on both sides: still climbing', 'Neither: flat for an instant'],
+      o: {
+        top: { t: 'A top', mark: { pts: [{ k: 0, x: 2, text: 'higher at 2' }] }, rows: ['A top would be the highest nearby', 'But `y` is ' + fmtN(f3.fn(2)) + ' at 2, above the ' + fmtN(f3.fn(1)) + ' at 1'] },
+        bottom: { t: 'A bottom', mark: { pts: [{ k: 0, x: 0, text: 'lower at 0' }] }, rows: ['A bottom would be the lowest nearby', 'But `y` is ' + fmtN(f3.fn(0)) + ' at 0, below the ' + fmtN(f3.fn(1)) + ' at 1'] },
+        right: { t: 'Neither', all: true, lab: 'touches 0' },
+      } },
+    { show: true, work: true, name: 'Power into a load', g: 'power', dur: 3.6, vb: 318, pic: () => drawPowSet(),
+      text: 'How much power can a source give a load? Take an example source: ' + pw.E + ' V open-circuit, with ' + pw.r + ' Ω inside it, called `r`. First, cover `V` in the VIR triangle. The drop inside is `I × r = ' + pw.r + 'I`. Next, take that off the ' +
+        pw.E + ' V. The terminals give `V = ' + pw.E + ' − ' + pw.r + 'I`. Last, use the same triangle for `P = IV`. Cover `P`: `P = V × I = (' + pw.E + ' − ' + pw.r + 'I) × I = ' + pw.E + 'I − ' + pw.r + 'I²` watts.' },
+    { show: true, name: 'Most power to a load', g: 'power', dur: 4.5, rows: 4, rowsAt: RA.power,
+      tour: { x0: 4, legs: [{ to: 20, t: 0.7, len: 2.1 }, { to: iT, t: 2.95, len: 0.95 }] },
+      flags: [{ k: 1, x: iT, text: 'slope 0' }, { k: 0, x: iT, text: 'most power' }],
+      text: 'Now find the top. Differentiate `P = ' + pw.E + 'I − ' + pw.r + 'I²` with the power rule: the slope is `' + pw.E + ' − I`. It falls through 0 at ' + fmtN(iT) + ' A, so that is the top. Put ' + fmtN(iT) + ' A back in. ' +
+        pw.E + ' × ' + fmtN(iT) + ' is ' + fmtN(pw.E * iT) + ' and ' + pw.r + ' × ' + fmtN(iT) + '² is ' + fmtN(pw.r * iT * iT) + ', so `' + fmtN(pw.E * iT) + ' − ' + fmtN(pw.r * iT * iT) + ' = ' + fmtN(pw.fn(iT)) +
+        '` W. The second derivative is ' + fmtN(rate2(pw, iT)) + ', a frown, so it is a top.' },
+    { show: true, work: true, name: 'The load matches the source', g: 'power', dur: 3.6, vb: 318, pic: () => drawPowMatch(),
+      text: 'At the top, what does the load look like? First, find the terminal voltage: `V = ' + pw.E + ' − ' + pw.r + ' × ' + fmtN(iT) + ' = ' + fmtN(VT) + '` V. Next, cover `R` in the VIR triangle: `R = V ÷ I = ' + fmtN(VT) + ' ÷ ' + fmtN(iT) + ' = ' + fmtN(RL) +
+        '` Ω. At ' + fmtN(iT) + ' A the load is ' + fmtN(RL) + ' Ω, the same as inside the source. Last, the heat inside is `I² × r`: `' + fmtN(iT) + '² × ' + pw.r + ' = ' + fmtN(HEAT) + '` W. So the source turns as much into heat as the load gets.' },
+    { name: 'A 24 V source', g: 'pow24', p: null, rows: 3, opts: ['keep', 'zero', 'right'],
+      task: 'An example source has 24 V open-circuit and 3 Ω inside, so the power into a load is `P = 24I − 3I²` watts. What is the most power it can deliver?',
+      why: 'First, set the slope to zero: `24 − 6I = 0` at `I` = ' + fmtN(i24) + ' A. Next, put ' + fmtN(i24) + ' A back into `P`. 24 × ' + fmtN(i24) + ' is ' + fmtN(24 * i24) + ' and 3 × ' + fmtN(i24) + '² is ' + fmtN(3 * i24 * i24) + ', so `' + fmtN(24 * i24) + ' − ' + fmtN(3 * i24 * i24) + ' = ' + fmtN(p24.fn(i24)) +
+        '` W. Last, check the load. The terminals give `24 − ' + fmtN(p24.r * i24) + ' = ' + fmtN(p24.E - p24.r * i24) + '` V, so cover R: `' + fmtN(p24.E - p24.r * i24) + ' ÷ ' + fmtN(i24) + ' = ' + fmtN((p24.E - p24.r * i24) / i24) + '` Ω, the same as inside. 96 W leaves out the `3I²` lost inside. 0 W is the slope at the top, not the power.',
+      hint: 'Not quite. Set the slope `24 − 6I` to zero for the current, then put that current back into `P`.',
+      hints: { keep: 'Not quite. Keep the `3I²` term: the source loses power inside itself.', zero: 'Not quite. 0 is the slope at the top. The question asks for the power there.' },
+      pre: ['Slope `24 − 6I`', 'Most power = ?'],
+      right: ['Slope `24 − 6I` = 0 at `I` = ' + fmtN(i24) + ' A', '`P` = 96 − 48 = ' + amt(p24, p24.fn(i24)), 'Load 12 V ÷ 4 A = ' + fmtN((p24.E - p24.r * i24) / i24) + ' Ω, as inside'],
+      o: {
+        keep: { t: fmtN(24 * i24) + ' W', at: i24, mark: { line: { k: 0, fn: (i) => 24 * i, text: '`24I` alone', at: [1.4, 62, 'end'] }, pts: [{ k: 0, x: i24, v: 24 * i24, text: fmtN(24 * i24) + ' W' }] }, rows: ['Dropping `3I²`: 24 × 4 = ' + fmtN(24 * i24) + ' W', 'That leaves out the loss inside'] },
+        zero: { t: fmtN(rate(p24, i24)) + ' W', at: i24, mark: { pts: [{ k: 1, x: i24, text: '0 is the slope' }] }, rows: ['0 is the slope at the top', 'Put 4 A back into `P`'] },
+        right: { t: amt(p24, p24.fn(i24)), at: i24, lab: 'slope 0' },
+      } },
+    { show: true, work: true, name: 'Set up the box', g: 'box', dur: 3.6, vb: 338, pic: () => drawBoxSet(),
+      text: 'Which cut makes the biggest box? Take a ' + SHEET + ' cm square sheet, an example. Cut a square of side `x` from each corner, then fold up the sides. First, each edge loses a cut at both ends, so the base is `' + SHEET +
+        ' − 2x` each way. Next, the height is the cut, `x`. Last, volume is height times base times base: `V = x(' + SHEET + ' − 2x)²` cm³. Read the ² as “that bracket times itself”.' },
+    { show: true, work: true, name: 'Expand and differentiate', g: 'box', dur: 3.6, vb: 282, pic: () => drawExpand(),
+      text: 'Multiply V out before you differentiate it. First, square the bracket: each part times each part. `(' + SHEET + ' − 2x)²` becomes `' + BQ[0] + ' − ' + BQ[1] + 'x + ' + BQ[2] + 'x²`, so `V = x(' + BQ[0] + ' − ' + BQ[1] + 'x + ' + BQ[2] + 'x²)`. Next, times each part by `x`: `V = ' +
+        BV[0] + 'x³ − ' + BV[1] + 'x² + ' + BV[2] + 'x`. Last, use the power rule on each term: the power comes to the front and drops by one. The slope, `dV/dx`, read “d V by d x”, is `' + BD[0] + 'x² − ' + BD[1] + 'x + ' + BD[2] + '`.' },
+    { show: true, name: 'The largest box', g: 'box', dur: 4.5, rows: 4, rowsAt: RA.box,
+      tour: { x0: 1, legs: [{ to: 15, t: 0.7, len: 2.2 }, { to: xB, t: 3.0, len: 0.9 }] },
+      flags: [{ k: 1, x: xB, text: 'slope 0' }, { k: 0, x: xB, text: 'the top' }, { k: 1, x: 15, text: '0 again: no base', c: [-8, -34, 'end'] }],
+      text: 'Where is that slope zero? `' + BD[0] + 'x² − ' + BD[1] + 'x + ' + BD[2] + ' = 0` is awkward to solve, so read the answer off the slope graph: ' + fmtN(xB) + ' cm. Check it by putting ' + fmtN(xB) + ' back in. ' + BD[0] + ' × ' + fmtN(xB * xB) + ' is ' + fmtN(BD[0] * xB * xB) +
+        ' and ' + BD[1] + ' × ' + fmtN(xB) + ' is ' + fmtN(BD[1] * xB) + ', so `' + fmtN(BD[0] * xB * xB) + ' − ' + fmtN(BD[1] * xB) + ' + ' + BD[2] + ' = ' + fmtN(BD[0] * xB * xB - BD[1] * xB + BD[2]) + '`. The box holds `' + fmtN(xB) + ' × ' + fmtN(SHEET - 2 * xB) + ' × ' + fmtN(SHEET - 2 * xB) + ' = ' + fmtK(bx.fn(xB)) +
+        '` cm³. At 15 cm the slope is 0 again, but no base is left.' },
+    { name: 'Reading the readout', g: 'box', p: null, rows: 3, known: { dots: [4, 6] }, opts: ['four', 'right', 'fifteen'],
+      task: 'The same box. The slope readout says ' + fmtN(rate(bx, 4)) + ' at 4 cm and ' + fmtN(rate(bx, 6)) + ' at 6 cm. Where is the largest box?',
+      why: 'First, the readout falls from ' + fmtN(rate(bx, 4)) + ' at 4 cm to ' + fmtN(rate(bx, 6)) + ' at 6 cm, so it passes 0 between them. Next, try ' + fmtN(xB) + ' cm in the slope: `12 × 25 − 240 × 5 + 900` is `300 − 1200 + 900 = ' + fmtN(12 * xB * xB - 240 * xB + 900) +
+        '`. Last, so the top is at ' + fmtN(xB) + ' cm, where the box holds `5 × 20 × 20 = ' + fmtK(bx.fn(xB)) + '` cm³. At 4 cm the volume is still climbing. At 15 cm the slope is 0 again, but that is a bottom with no base.',
+      hint: 'Not quite. Where does the readout change from plus to minus?',
+      hints: { four: 'Not quite. A plus readout means the volume is still climbing at 4 cm.', fifteen: 'Not quite. The slope is 0 at 15 cm too, but there the box has no base: ' + amt(bx, bx.fn(15)) + '.' },
+      pre: ['Slope ' + fmtN(rate(bx, 4)) + ' at 4 cm, ' + fmtN(rate(bx, 6)) + ' at 6 cm', 'Largest box at `x` = ?'],
+      right: ['Slope ' + fmtN(rate(bx, 4)) + ' at 4 cm, ' + fmtN(rate(bx, 6)) + ' at 6 cm', 'It falls through 0 at ' + fmtN(xB) + ' cm', 'Largest: ' + amt(bx, bx.fn(xB))],
+      o: {
+        four: { t: '4 cm', at: 4, mark: { tan: true, note: 'still climbing' }, rows: ['At 4 cm the slope is ' + fmtN(rate(bx, 4)) + ': still climbing', 'The top is where it reads 0'] },
+        right: { t: fmtN(xB) + ' cm', at: xB, lab: 'slope 0' },
+        fifteen: { t: '15 cm', at: 15, mark: { ring: 'no base: ' + amt(bx, bx.fn(15)) }, rows: ['Slope 0 at 15 cm too, but a bottom', 'No base is left: ' + amt(bx, bx.fn(15))] },
+      } },
+    { show: true, work: true, name: 'Put it back in', g: 'cup', dur: 3.6, vb: 314, pic: () => drawCupLow(),
+      text: 'How low does a curve go, not just where? Find the place, then put it back into the rule. Take the cup again, `y = x² − 8x + 20`. First, set the slope to zero: `2x − 8 = 0`, so `x` = ' + fmtN(xC) + '. Next, the second derivative is ' +
+        fmtN(rate2(cu, xC)) + ', plus: a smile, so a bottom. Last, put ' + fmtN(xC) + ' back in: `y = ' + fmtN(xC * xC) + ' − ' + fmtN(8 * xC) + ' + 20 = ' + fmtN(cu.fn(xC)) + '`. The lowest value is ' + fmtN(cu.fn(xC)) + '.' },
+    { name: 'The lowest value', g: 'bowl', p: null, rows: 3, opts: ['right', 'xval', 'start'],
+      task: 'An example rule, `y = 2x² − 12x + 25`. What is its lowest value?',
+      why: 'First, set the slope to zero: `4x − 12 = 0`, so `x` = ' + fmtN(xW) + '. Next, the second derivative is ' + fmtN(rate2(bw, xW)) + ', plus: a smile, so a bottom. Last, put 3 back into the rule: `2 × 9 − 36 + 25 = 18 − 36 + 25 = ' + fmtN(bw.fn(xW)) +
+        '`. 3 is where the bottom is, not how low it goes. 25 is the value at `x` = 0, where the curve is still falling.',
+      hint: 'Not quite. Find where the slope is 0, then put that `x` back into the rule.',
+      hints: { xval: 'Not quite. 3 is the `x` of the bottom. The question asks for the value of `y` there.', start: 'Not quite. 25 is the value at `x` = 0, where the slope is ' + fmtN(rate(bw, 0)) + ': still falling.' },
+      pre: ['Slope `4x − 12`', 'Lowest `y` = ?'],
+      right: ['Slope `4x − 12` = 0 at `x` = ' + fmtN(xW), 'The slope rises there: a bottom', 'Lowest `y` = 18 − 36 + 25 = ' + fmtN(bw.fn(xW))],
+      o: {
+        right: { t: fmtN(bw.fn(xW)), at: xW, lab: 'slope 0' },
+        xval: { t: fmtN(xW), at: xW, mark: { note: '`x` = 3 is where, not how low' }, rows: [fmtN(xW) + ' is the `x` of the bottom', 'Put it back into the rule'] },
+        start: { t: fmtN(bw.fn(0)), at: 0, mark: { ring: fmtN(bw.fn(0)) + ' at `x` = 0' }, rows: [fmtN(bw.fn(0)) + ' is `y` at `x` = 0', 'The slope there is ' + fmtN(rate(bw, 0)) + ': still falling'] },
+      } },
+    { show: true, work: true, name: 'Differentiate twice', g: 'box', dur: 3.6, vb: 246, pic: () => drawTwice(),
+      text: 'How do you get the second derivative from a rule? Just differentiate twice. Take the box, `V = ' + BV[0] + 'x³ − ' + BV[1] + 'x² + ' + BV[2] + 'x`. First, differentiate once for the slope: `' + BD[0] + 'x² − ' + BD[1] + 'x + ' + BD[2] + '`. Next, differentiate that again: `' +
+        BD2[0] + 'x − ' + BD2[1] + '`. That is `d²V/dx²`, the slope of the slope. Last, put in the top, ' + fmtN(xB) + ' cm: `' + BD2[0] + ' × ' + fmtN(xB) + ' − ' + BD2[1] + ' = ' + fmtN(BD2[0] * xB) + ' − ' + BD2[1] + ' = ' + fmtN(BD2[0] * xB - BD2[1]) + '`. Minus is a frown, so it is a top.' },
+    { name: 'Flat at 2 on x³ − 12x', g: 'cubic2', p: 2, near: 0.3, rows: 3, opts: ['top', 'right', 'neither'],
+      task: 'An example rule, `y = x³ − 12x`, has slope `3x² − 12`, which is 0 at `x` = 2. Its second derivative is `6x`. What is the flat point at 2?',
+      why: 'First, put 2 into the second derivative: `6 × 2 = ' + fmtN(rate2(c2, 2)) + '`. Next, ' + fmtN(rate2(c2, 2)) + ' is plus, a smile: the slope rises through zero, from ' + fmtN(rate(c2, 1)) + ' at 1 to ' + fmtN(rate(c2, 3)) + ' at 3. Last, so the flat point is a bottom, at `y = 8 − 24 = ' + fmtN(c2.fn(2)) +
+        '`. A top needs a minus second derivative. Neither needs the slope to keep its sign either side.',
+      hint: 'Not quite. Work out `6x` at 2, then smile or frown: plus or minus?',
+      hints: { top: 'Not quite. A top has a minus second derivative, a frown. Here `6 × 2 = ' + fmtN(rate2(c2, 2)) + '`, plus.', neither: 'Not quite. The slope is ' + fmtN(rate(c2, 1)) + ' before 2 and ' + fmtN(rate(c2, 3)) + ' after it: it changes from minus to plus.' },
+      pre: ['Slope `3x² − 12` = 0 at `x` = 2', 'Second derivative `6x`', 'The flat point is ?'],
+      right: ['Second derivative 6 × 2 = ' + fmtN(rate2(c2, 2)) + ': rising', 'A bottom: the lowest nearby', 'Bottom `y` = 8 − 24 = ' + fmtN(c2.fn(2))],
+      o: {
+        top: { t: 'A top', mark: { line: { k: 1, fn: (x) => 24 - 12 * x, text: 'a top needs this', at: [0.5, 28, 'start'] } }, rows: ['A top needs the slope falling', 'Here ' + fmtN(rate2(c2, 2)) + ' is plus: it rises'] },
+        right: { t: 'A bottom', all: true, lab: 'rising through 0' },
+        neither: { t: 'Neither', mark: { pts: [{ k: 1, x: 1, text: 'slope ' + fmtN(rate(c2, 1)) + ' before' }, { k: 1, x: 3, text: 'slope ' + fmtN(rate(c2, 3)) + ' after' }] }, rows: ['The slope goes from minus to plus', 'So the curve turns at 2'] },
+      } },
+  ];
+  const FINISH = 'A smooth curve is flat where it turns at a top or a bottom. Set the derivative to zero to find the place. The second derivative tells you which: a smile is a bottom, a frown a top. Check the ends, then put the answer back into the rule.';
+  // The lesson's sources the checks restate.
+  const OS_D = 'https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function';
+  const GOV = 'https://www.gov.uk/government/publications/second-engineer-written-examination-syllabuses/mathematics-written-examination-syllabus';
+  const SQA = 'https://www.sqa.org.uk/sqa/files/hn/H7K134.pdf';
+  const OS_M = 'https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima';
+  const FADE = 0.35, FB = [1.3, 1.2];
+  const REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const testing = () => document.documentElement.classList.contains('k-testing');
+
+  // ---------- each step's state ----------
+  // pick: the answer chosen; res: 'right', 'wrong' or 'empty' once checked; why: the Why? note open;
+  // p, seen: where Dan has dragged P and the grid points it has visited.
+  function blank() { return { pick: null, res: null, why: false, p: null, seen: null }; }
+  const hintFor = (i, st) => { const d = STEPS[i]; return (d.hints && d.hints[st.pick]) || d.hint; };
+  let S = STEPS.map(() => blank());
+  let finished = false, lastStep = -1, lastDone = false, T = Infinity, motionEnd = 0;   // T: seconds into the current motion
+  let REC = null, checking = false;
+
+  // ---------- text with amber key terms and italic letters (built with K.el, never innerHTML) ----------
+  const ITAL = /((?<![A-Za-z/])[xyAPIVRr](?![A-Za-z]))/;
+  function italics(parent, s, inSvg) {
+    String(s).split(ITAL).forEach((p, k) => {
+      if (!p) return;
+      parent.appendChild(k % 2 ? (inSvg ? K.svg('tspan', { class: 'v' }, p) : K.el('span', { class: 'v' }, p)) : document.createTextNode(p));
+    });
+  }
+  function write(el, s) {
+    el.textContent = '';
+    String(s).split('`').forEach((seg, k) => {
+      if (!seg) return;
+      if (k % 2) { italics(el.appendChild(K.el('span', { class: 'nw' })), seg, false); return; }
+      const re = /\*([^*]+)\*/g;
+      let at = 0, m;
+      while ((m = re.exec(seg))) {
+        if (m.index > at) el.appendChild(document.createTextNode(seg.slice(at, m.index)));
+        el.appendChild(K.el('span', { class: 'mark' }, m[1]));
+        at = m.index + m[0].length;
+      }
+      if (at < seg.length) el.appendChild(document.createTextNode(seg.slice(at)));
+    });
+  }
+
+  // ---------- controls ----------
+  const stepper = K.stepper({ id: 'step', label: 'Step', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const nav = document.getElementById('nav');
+  const at = () => stepper.get();
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (finished || d.show || k >= d.opts.length || st.res === 'right') return;
+    const was = st.res === 'wrong';
+    st.pick = d.opts[k]; st.res = null;
+    if (was) { anim.pause(); T = Infinity; enter('scene'); }
+  } }));
+  const checkBtn = K.button({ label: 'Check', into: '#acts', press: () => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (d.show || finished) return;
+    if (st.pick == null) { st.res = 'empty'; return; }
+    st.res = st.pick === 'right' ? 'right' : 'wrong';
+    play(st.res === 'right' ? FB[0] : FB[1]);
+  } });
+  const whyBtn = K.button({ label: 'Why?', secondary: true, into: '#acts', press: () => {
+    if (STEPS[at()].show || finished) return;
+    const st = S[at()]; st.why = !st.why;
+  } });
+  const replayBtn = K.button({ label: 'Play again', secondary: true, into: '#replay', press: () => {
+    const d = STEPS[at()];
+    if (!d.show || finished) return;
+    const st = S[at()]; st.p = null; st.seen = null;
+    play(d.dur);
+  } });
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => {
+    if (finished) { finished = false; return; }
+    stepper.set(Math.max(0, at() - 1), true);
+  } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => {
+    const i = at();
+    if (finished || (!STEPS[i].show && S[i].res !== 'right')) return;
+    if (i < STEPS.length - 1) { stepper.set(i + 1, true); return; }
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+  } });
+  K.button({ label: 'Start again', secondary: true, into: '#again', press: () => {
+    S = STEPS.map(() => blank()); finished = false; lastStep = -1; stepper.set(0, true);
+  } });
+
+  // One animation plays each demonstration and the motion after an answer; with reduced motion
+  // (and while the self-test looks) everything opens finished.
+  const anim = K.anim({ button: false, label: 'Demonstration', step: (dt) => {
+    if (finished) return false;
+    T += dt;
+    paint();
+    return T < motionEnd;
+  } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !anim.playing() && T !== Infinity) { T = Infinity; paint(); } });
+  function play(dur) {
+    if (REDUCE || testing()) { T = Infinity; anim.pause(); paint(); return; }
+    motionEnd = dur; T = 0; anim.play();
+  }
+  function enter(id) {
+    if (REDUCE) return;
+    const box = document.getElementById(id);
+    box.classList.remove('enter');
+    void box.offsetWidth;
+    box.classList.add('enter');
+  }
+
+  // ---------- drawing ----------
+  const svg = document.getElementById('scene'), art = document.getElementById('art'), ui = document.getElementById('ui');
+  let into = null, AV = [], LQ = [], KEY = [];   // AV: lines and shapes labels keep clear of; LQ: labels waiting; KEY: the key's entries
+  const add = (node) => (into || art).appendChild(node);
+  let latest = 0, earliest = Infinity;
+  function arr(t0, d) {
+    d = d == null ? K.SOFT : d;
+    if (t0 + d > latest) latest = t0 + d;
+    if (t0 < earliest) earliest = t0;
+    return K.arrive(T, t0, d);
+  }
+  const vis = (t) => (t === false ? 0 : t == null ? 1 : arr(t));
+  function part(a, rise, draw) {
+    if (a <= 0) return;
+    const g = add(K.svg('g'));
+    K.fade(g, a, rise);
+    const keep = into; into = g; draw(); into = keep;
+  }
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  const line = (cls, x1, y1, x2, y2) => add(K.svg('line', { class: cls, x1: r3(x1), y1: r3(y1), x2: r3(x2), y2: r3(y2) }));
+  const circle = (cls, cx, cy, r) => add(K.svg('circle', { class: cls, cx: r3(cx), cy: r3(cy), r }));
+  const path = (cls, dd) => add(K.svg('path', { class: cls, d: dd }));
+  // Text in the drawing: letters inside backticks are the rule's letters, set in italics.
+  function text(x, y, s, cls, anchor) {
+    const t = K.svg('text', { class: cls, x: r3(x), y: r3(y), 'text-anchor': anchor || 'middle' });
+    String(s).split('`').forEach((seg, k) => { if (!seg) return; if (k % 2) italics(t, seg, true); else t.appendChild(document.createTextNode(seg)); });
+    return add(t);
+  }
+  // A line of text kept inside the drawing: shrunk (never under 12) when it would run past the edge.
+  function fit(t, room, size) {
+    try { const w = t.getComputedTextLength(); if (w > room) t.style.fontSize = Math.max(12, Math.floor(size * room / w * 10) / 10) + 'px'; } catch (e) { /* measured again next paint */ }
+  }
+  const widths = {};
+  function tw(s, cls) {
+    s = String(s).replace(/`/g, '');
+    const key = cls + '|' + s;
+    if (widths[key]) return widths[key];
+    const t = svg.appendChild(K.svg('text', { class: cls, x: 0, y: -50 }, s));
+    let w = 0;
+    try { w = t.getComputedTextLength(); } catch (e) { w = 0; }
+    svg.removeChild(t);
+    if (w > 0) { widths[key] = w; return w; }
+    return s.length * 13 * 0.6;
+  }
+  // Labels wait in LQ and are placed last (K.labels), clear of every line, shape and label drawn.
+  const queue = (a, items) => { items = items.filter((it) => it.text); if (a > 0 && items.length) LQ.push({ a, items }); };
+  function flushLabels() {
+    const list = LQ; LQ = [];
+    list.forEach((q) => part(q.a, 4, () => {
+      const ts = K.labels(into, q.items.map((it) => ({ x: r3(it.x), y: r3(it.y), text: it.text.replace(/`/g, ''), anchor: it.anchor || 'middle', class: 'lab' + (it.cls ? ' ' + it.cls : '') })), { avoid: AV });
+      ts.forEach((t) => { REC.labs.push(t.textContent); if (/\bbad\b/.test(t.getAttribute('class') || '')) REC.bad++; });
+    }));
+  }
+
+  // ---------- the linked graphs: the rule on top, its slope below, one x across ----------
+  const PL = 52, PR = 318;
+  const LAY = [[56, 124], [238, 108]];
+  function panes(g) {
+    if (g._p) return g._p;
+    g._p = [g.y, g.d].map((r, k) => ({ k, T: LAY[k][0], H: LAY[k][1], B: LAY[k][0] + LAY[k][1], r, name: k ? g.dn : g.yn }));
+    return g._p;
+  }
+  const X = (g, v) => PL + (v - g.x[0]) / (g.x[1] - g.x[0]) * (PR - PL);
+  const Yk = (g, k, v) => { const P = panes(g)[k]; return P.B - (v - P.r[0]) / (P.r[1] - P.r[0]) * P.H; };
+  const inR = (g, k, v) => { const r = panes(g)[k].r; return v >= r[0] - 1e-9 && v <= r[1] + 1e-9; };
+  // Gridlines (one x across both graphs), the axes (through zero where zero is in view), numbers and
+  // the graph's name.
+  function drawFrame(g, P) {
+    const r = P.r, B = P.B, T0 = P.T;
+    for (let v = r[0]; v <= r[1] + 1e-9; v += r[2]) { const y = Yk(g, P.k, v); if (v > r[0] + 1e-9 && Math.abs(v) > 1e-9) line('grid', PL, y, PR, y); text(PL - 7, y + 4.5, fmtK(v), 'tick', 'end'); }
+    for (let v = g.x[0]; v <= g.x[1] + 1e-9; v += g.x[2]) { const x = X(g, v); if (v > g.x[0] + 1e-9) line('grid', x, T0, x, B); line('mtick', x, B, x, B + 5); text(x, B + 17, fmtN(v), 'tick'); }
+    const zy = r[0] < 0 && r[1] > 0 ? Yk(g, P.k, 0) : null;
+    if (zy != null) line('grid', PL, B, PR, B);
+    AV.push(line('axis', PL, zy == null ? B : zy, PR + 6, zy == null ? B : zy), line('axis', PL, T0 - 6, PL, B));
+    text(12, T0 - 14, P.name, 'aname', 'start');
+  }
+  function curveD(g, lo, hi) {
+    lo = lo == null ? g.x[0] : Math.max(g.x[0], lo); hi = hi == null ? g.x[1] : Math.min(g.x[1], hi);
+    return K.linspace(lo, hi, 161).map((x, k) => (k ? 'L' : 'M') + r3(X(g, x)) + ' ' + r3(Yk(g, 0, g.fn(x)))).join(' ');
+  }
+  // The stretch of a straight line through (x0, y0) with slope m that lies inside the top graph.
+  function clipLine(g, x0, y0, m) {
+    let a = g.x[0], b = g.x[1];
+    if (Math.abs(m) > 1e-12) {
+      const u = x0 + (g.y[0] - y0) / m, w = x0 + (g.y[1] - y0) / m;
+      a = Math.max(a, Math.min(u, w)); b = Math.min(b, Math.max(u, w));
+    } else if (y0 < g.y[0] || y0 > g.y[1]) return null;
+    return b > a ? [[a, y0 + m * (a - x0)], [b, y0 + m * (b - x0)]] : null;
+  }
+  // P on the top graph, with its name.
+  function drawP(g, x, a, halo) {
+    const px = X(g, x), py = Yk(g, 0, g.fn(x));
+    REC.P = [px, py]; REC.p = x;
+    if (a <= 0) return;
+    part(a, 0, () => { if (halo) AV.push(circle('halo', px, py, 13)); AV.push(circle('pt', px, py, 7)); });
+    queue(a, [{ x: px - 10, y: py - 10, text: 'P', anchor: 'end' }]);
+  }
+  // The tangent at P: the line through P with the slope the chords settle on.
+  function drawTangent(g, x, a) {
+    if (a <= 0) return;
+    const s = clipLine(g, x, g.fn(x), rate(g, x));
+    if (!s) return;
+    const c = { x1: X(g, s[0][0]), y1: Yk(g, 0, s[0][1]), x2: X(g, s[1][0]), y2: Yk(g, 0, s[1][1]) };
+    part(a, 0, () => AV.push(line('tan', c.x1, c.y1, c.x2, c.y2)));
+    REC.tan = c;
+    KEY.push({ cls: 'tan', text: 'tangent', a });
+  }
+  // The dotted drop from P to the graph below (to its foot while the answer is still a question),
+  // broken between the graphs where their numbers and names sit. grow: how far it has dropped.
+  function drawGuide(g, x, v, grow, a) {
+    if (grow <= 0 || a <= 0) return;
+    const PS = panes(g), px = X(g, x), segs = [];
+    const y0 = Yk(g, 0, g.fn(x)) + 10, y1 = PS[0].B, y2 = PS[1].T, y3 = v == null ? PS[1].B : Yk(g, 1, v) - 8;
+    if (y1 > y0) segs.push([y0, y1]);
+    if (y3 > y2) segs.push([y2, y3]);
+    let left = grow * segs.reduce((s, q) => s + q[1] - q[0], 0);
+    part(a, 0, () => segs.forEach((q) => { if (left <= 0) return; const L = Math.min(left, q[1] - q[0]); AV.push(line('drop', px, q[0], px, q[0] + L)); left -= L; }));
+  }
+  // The trail below: a line through the slope over each stretch P has covered, and a dot at each grid
+  // point, every height worked out from the rule.
+  function drawTrail(g, runs, xs, a, r) {
+    if (a <= 0) return;
+    part(a, 0, () => {
+      runs.forEach((rn) => {
+        const lo = rn[0], hi = rn[1];
+        if (!(hi > lo)) return;
+        const n = Math.max(2, Math.ceil((hi - lo) / (g.x[1] - g.x[0]) * 80));
+        let s = '';
+        for (let j = 0; j <= n; j++) { const x = lo + (hi - lo) * j / n; s += (j ? ' L' : 'M') + r3(X(g, x)) + ' ' + r3(Yk(g, 1, rate(g, x))); }
+        AV.push(path('dline', s));
+      });
+      xs.forEach((x) => {
+        const v = rate(g, x);
+        if (!inR(g, 1, v)) return;
+        const px = X(g, x), py = Yk(g, 1, v);
+        AV.push(circle('dot', px, py, r || 3.5));
+        REC.dots.push({ k: 1, x, px, py });
+      });
+    });
+    KEY.push({ cls: 'trail', text: 'slope', a });
+  }
+  // The dot P is dropping now, straight below it.
+  function drawLive(g, x, a) {
+    if (a <= 0) return;
+    const v = rate(g, x);
+    if (!inR(g, 1, v)) return;
+    const px = X(g, x), py = Yk(g, 1, v);
+    part(a, 0, () => AV.push(circle('dot now', px, py, 6)));
+    REC.live.push({ k: 1, x, px, py });
+    KEY.push({ cls: 'trail', text: 'slope', a });
+  }
+  // Where a label for a point on graph k goes: above or below it, right or left, inside its own graph
+  // and clear of the zero line.
+  function spot(g, k, x, v, s) {
+    const P = panes(g)[k], px = X(g, x), py = Yk(g, k, v), w = tw(s, 'lab') + 2;
+    const zy = P.r[0] < 0 && P.r[1] > 0 ? Yk(g, k, 0) : null;
+    const ok = (x0, b) => {
+      const top = b - 11, bot = b + 3;
+      if (x0 < PL + 2 || x0 + w > PR + 14 || bot > P.B - 2 || top < P.T + 1) return false;
+      return !(zy != null && top < zy + 3 && bot > zy - 3);
+    };
+    const cands = [[px + 10, py - 9, 'start'], [px - 10, py - 9, 'end'], [px + 10, py + 19, 'start'], [px - 10, py + 19, 'end'], [px + 12, py - 22, 'start'], [px - 12, py - 22, 'end']];
+    for (const c of cands) if (ok(c[2] === 'end' ? c[0] - w : c[0], c[1])) return c;
+    return cands[0];
+  }
+  function valLabel(g, x, a, s, side) {
+    if (a <= 0) return;
+    const v = rate(g, x);
+    s = s || fmtN(v);
+    if (!inR(g, 1, v)) return;
+    const px = X(g, x), py = Yk(g, 1, v);   // side: beside its own dot, left or right, so two readings never swap
+    const c = side === 'left' ? [px - 10, py + 5, 'end'] : side === 'right' ? [px + 10, py + 5, 'start'] : spot(g, 1, x, v, s);
+    queue(a, [{ x: c[0], y: c[1], text: s, anchor: c[2] }]);
+  }
+  function flag(g, f, a) {
+    const v = val(g, f.k, f.x), c = f.c ? [X(g, f.x) + f.c[0], Yk(g, f.k, v) + f.c[1], f.c[2]] : spot(g, f.k, f.x, v, f.text);   // c: a set place, clear of a crowded corner
+    queue(a, [{ x: c[0], y: c[1], text: f.text, anchor: c[2] }]);
+  }
+  // The key, on its own line under the graphs.
+  function drawKey(y) {
+    const seen = {}, list = [];
+    KEY.forEach((k) => { if (k.a <= 0) return; if (seen[k.cls]) { seen[k.cls].a = Math.max(seen[k.cls].a, k.a); return; } seen[k.cls] = Object.assign({}, k); list.push(seen[k.cls]); });
+    const order = ['tan', 'trail'];
+    list.sort((a, b) => order.indexOf(a.cls) - order.indexOf(b.cls));
+    let x = 12;
+    list.forEach((k) => {
+      const x0 = x;
+      part(k.a, 0, () => {
+        if (k.cls === 'trail') { line('dline', x0, y - 4.5, x0 + 22, y - 4.5); circle('dot', x0 + 11, y - 4.5, 3.5); } else line(k.cls, x0, y - 4.5, x0 + 22, y - 4.5);
+        text(x0 + 28, y, k.text, 'key', 'start');
+      });
+      x += 28 + tw(k.text, 'key') + 18;
+    });
+  }
+  // ---------- the working under the drawing, one line each ----------
+  function drawRows(G, RW) {
+    RW.forEach((r, n) => {
+      const a = r.a != null ? r.a : vis(r.t);
+      part(a, 4, () => fit(text(12, G.rowsY + 18 + 26 * n, r.s, 'row' + (r.big ? ' big' : '') + (r.soft ? ' soft' : '') + (r.bad ? ' bad' : ''), 'start'), 316, 15));
+      if (a >= 0.5) REC.rows.push(r.s);
+      if (r.bad && a > 0) REC.bad++;
+    });
+  }
+
+  // ---------- the SHOW screens ----------
+  // P sweeps along the top graph, its tangent riding with it, and its slope drops a dot straight below
+  // at every grid point it passes. Once Dan drags P the sweep gives way to his trail.
+  const tourEnd = (d) => (d.tour.legs.length ? d.tour.legs[d.tour.legs.length - 1].to : d.tour.x0);
+  function finalTrail(d) {
+    const ends = [d.tour.x0].concat(d.tour.legs.map((Lg) => Lg.to));
+    return gridIn(GR[d.g], Math.min.apply(null, ends), Math.max.apply(null, ends));
+  }
+  // When the sweep first carries P past x (null if it never does).
+  function tPass(d, fx) {
+    let a = d.tour.x0;
+    if (Math.abs(fx - a) < 1e-9) return 0.4;
+    for (const Lg of d.tour.legs) {
+      const b = Lg.to;
+      if (a !== b && (fx - a) * (fx - b) <= 0) {
+        const want = (fx - a) / (b - a);
+        let lo = 0, hi = 1;
+        for (let j = 0; j < 40; j++) { const m = (lo + hi) / 2; if (K.ease(m) < want) lo = m; else hi = m; }
+        return Lg.t + hi * Lg.len;
+      }
+      a = b;
+    }
+    return null;
+  }
+  function drawTour(d, st, G, RW) {
+    const g = G.g, tr = d.tour, own = st.p != null, pa = own ? 1 : vis(0.4);
+    let x = tr.x0, rx = x, la = 1, lo = x, hi = x;
+    if (own) {
+      x = st.p; rx = x;
+      drawTrail(g, runsOf(g, st.seen), st.seen, 1);
+    } else {
+      for (let n = 0; n < tr.legs.length; n++) {
+        const Lg = tr.legs[n];
+        if (T < Lg.t) break;
+        if (T < Lg.t + Lg.len) { la = 1 - K.arrive(T, Lg.t, 0.3); x = K.lerp(x, Lg.to, K.ease((T - Lg.t) / Lg.len)); break; }
+        x = Lg.to; rx = x; la = arr(Lg.t + Lg.len, 0.5);
+        lo = Math.min(lo, x); hi = Math.max(hi, x);
+      }
+      lo = Math.min(lo, x); hi = Math.max(hi, x);
+      drawTrail(g, [[lo, hi]], gridIn(g, lo, hi), pa);
+    }
+    drawGuide(g, x, rate(g, x), pa, 1);
+    drawLive(g, x, pa);
+    const lb = own ? 1 : Math.min(la, pa), fl = d.flags || [];
+    fl.forEach((f) => {
+      let fa = 0;
+      if (own) fa = st.seen.some((s) => Math.abs(s - f.x) < 1e-9) ? 1 : 0;
+      else { const tp = tPass(d, f.x); fa = tp == null ? 0 : arr(tp, 0.5); }
+      if (fa > 0) flag(g, f, fa);
+    });
+    if (lb > 0 && !fl.some((f) => f.k === 1 && Math.abs(f.x - rx) < 1e-9)) valLabel(g, rx, lb);
+    drawTangent(g, x, 1);
+    drawP(g, x, 1, !finished);
+    d.rowsAt(rx).forEach((r) => RW.push({ s: r.s, big: r.big, soft: r.soft, a: own ? 1 : la }));
+    return [[X(g, x), Yk(g, 0, g.fn(x)), x]];
+  }
+
+  // ---------- the puzzles ----------
+  // Before Check the working ends in a question mark and P's drop ends in "?"; after it, the answer
+  // (the level tangent and P's dot on the zero line), or the slip drawn in red.
+  function puzzleRows(d, k, o, RW) {
+    if (!k) d.pre.forEach((s, n) => RW.push({ s, soft: n < d.pre.length - 1 }));
+    else if (k === 'right') d.right.forEach((s, n) => RW.push(n === 0 ? { s, soft: true } : { s, big: n === d.right.length - 1, t: 0.2 + 0.2 * n }));
+    else { RW.push({ s: d.pre[0], soft: true }); o.rows.forEach((s, n) => RW.push({ s, bad: true, soft: n === 1, t: 0.2 + 0.2 * n })); }
+  }
+  function drawRedLine(g, k, fn, a, txt, pos) {
+    let s = '', on = false;
+    K.linspace(g.x[0], g.x[1], 81).forEach((x) => { const v = fn(x); if (inR(g, k, v)) { s += (on ? ' L' : ' M') + r3(X(g, x)) + ' ' + r3(Yk(g, k, v)); on = true; } else on = false; });
+    part(a, 0, () => AV.push(path('dline bad', s.trim())));
+    queue(a, [{ x: X(g, pos[0]), y: Yk(g, k, pos[1]), text: txt, anchor: pos[2] || 'middle', cls: 'bad' }]);
+  }
+  function drawSlipG(g, p, mk, a) {
+    const px = X(g, p), py = Yk(g, 0, g.fn(p)), right = px > 200;
+    if (mk.ring) {   // a red ring round P where the slip lands
+      part(a, 0, () => AV.push(circle('ring', px, py, 12)));
+      queue(a, [right ? { x: px - 18, y: py - 14, text: mk.ring, anchor: 'end', cls: 'bad' } : { x: px + 18, y: py - 14, text: mk.ring, anchor: 'start', cls: 'bad' }]);
+      REC.bad++;
+    }
+    if (mk.tan) drawTangent(g, p, a);
+    if (mk.note) { queue(a, [right ? { x: px - 14, y: py - 20, text: mk.note, anchor: 'end', cls: 'bad' } : { x: px + 14, y: py - 20, text: mk.note, anchor: 'start', cls: 'bad' }]); REC.bad++; }
+    (mk.pts || []).forEach((q) => {   // red dots at the values the slip reads
+      const v = q.v != null ? q.v : val(g, q.k, q.x), qx = X(g, q.x), qy = Yk(g, q.k, v), c = spot(g, q.k, q.x, v, q.text);
+      part(a, 0, () => AV.push(circle('dot bad', qx, qy, 6)));
+      queue(a, [{ x: c[0], y: c[1], text: q.text, anchor: c[2], cls: 'bad' }]);
+      REC.bad++;
+    });
+    if (mk.line) { drawRedLine(g, mk.line.k, mk.line.fn, a, mk.line.text, mk.line.at); REC.bad++; }
+  }
+  function drawPuzzleG(d, st, G, RW) {
+    const g = G.g, k = st.res === 'right' ? 'right' : st.res === 'wrong' ? st.pick : null, a = arr(0.1), o = k ? d.o[k] : null, kn = d.known || {};
+    const p = o && o.at != null ? o.at : d.p;
+    if (kn.dots) { drawTrail(g, [], kn.dots, 1, 5); kn.dots.forEach((x, n) => valLabel(g, x, 1, null, n ? 'right' : 'left')); }
+    if (k === 'right') {
+      drawTangent(g, p, a);
+      if (o.all) drawTrail(g, [[g.x[0], g.x[1]]], gridIn(g, g.x[0], g.x[1]), a);
+      drawGuide(g, p, rate(g, p), a, 1);
+      drawLive(g, p, a);
+      valLabel(g, p, a, o.lab);
+    } else if (p != null) drawGuide(g, p, null, 1, 1);
+    if (!k) queue(1, [{ x: (p != null ? X(g, p) : X(g, g.x[0] + 0.15 * (g.x[1] - g.x[0]))) + 9, y: panes(g)[1].T + 24, text: '?', anchor: 'start' }]);
+    if (p != null) drawP(g, p, 1, false);
+    if (o && o.mark) drawSlipG(g, p, o.mark, a);
+    puzzleRows(d, k, o, RW);
+  }
+
+  // ---------- the worked screens: a small drawing, then numbered steps, the expression written again after each ----------
+  const rect = (cls, x, y, w, h, rx) => add(K.svg('rect', { class: cls, x: r3(x), y: r3(y), width: r3(w), height: r3(h), rx: rx || 0 }));
+  const SZ = { tl: 13, t: 15, tb: 15, nv: 15, mu: 13 };
+  // Each row: [y, words, class, arrival time, x (16), room (to the right edge)]; a step's label is class tl.
+  function wrows(list) {
+    list.forEach((r) => {
+      const x = r[4] || 16;
+      part(arr(r[3]), 4, () => fit(text(x, r[0], r[1], r[2], 'start'), r[5] || 332 - x, SZ[r[2]] || 15));
+      if (r[2] !== 'tl') REC.rows.push(r[1]);
+    });
+  }
+  // A formula triangle (Dan, 7 Dec): the product at the top, its two parts side by side at the bottom; the
+  // letter wanted is covered. One over the other means divide; side by side means multiply.
+  function triangle(cx, top, w, h, L, cover, a) {
+    part(a, 0, () => {
+      const mid = top + h * 0.5, bot = top + h;
+      path('tri', 'M' + r3(cx) + ' ' + r3(top) + ' L' + r3(cx + w / 2) + ' ' + r3(bot) + ' L' + r3(cx - w / 2) + ' ' + r3(bot) + ' Z');
+      line('tri', cx - w / 4, mid, cx + w / 4, mid);
+      line('tri', cx, mid, cx, bot);
+      const spot = [[cx, mid - h * 0.08], [cx - w * 0.16, bot - h * 0.14], [cx + w * 0.16, bot - h * 0.14]];
+      L.forEach((k, n) => { const q = spot[n]; if (k === cover) rect('cover', q[0] - 10, q[1] - 14, 20, 18, 4); else text(q[0], q[1], '`' + k + '`', 'tb'); });
+    });
+  }
+  // The source (its cell and r inside a dashed box) feeding a load, with the current and the terminal voltage.
+  function circuit(a, o) {
+    part(a, 0, () => {
+      const T = 44, B = 110;
+      rect('src', 18, 20, 136, 104, 6);
+      line('wire', 40, T, 80, T); rect('res', 80, T - 7, 44, 14, 2); line('wire', 124, T, 280, T);
+      line('wire', 40, T, 40, 70); line('cell', 28, 70, 52, 70); line('cell', 34, 78, 46, 78); line('wire', 40, 78, 40, B);
+      line('wire', 40, B, 280, B);
+      line('wire', 280, T, 280, 58); rect('res', 270, 58, 20, 38, 2); line('wire', 280, 96, 280, B);
+      circle('term', 164, T, 4); circle('term', 164, B, 4);
+      path('hd', 'M226 44 L216 39 L216 49 Z');
+      text(20, 14, 'source', 'mu', 'start'); text(102, 32, o.r, 'mu'); text(58, 80, o.E, 'tb', 'start');
+      text(220, 32, o.I, 'tb'); text(174, 82, o.V, 'tb', 'start'); text(296, 72, 'load', 'tb', 'start');
+    });
+  }
+  function drawTapeSet() {
+    const A = (t) => arr(t);
+    part(A(0.4), 0, () => { rect('tape', 96, 40, 148, 72, 0); text(170, 82, 'area `A`', 'mu'); });
+    part(A(0.8), 0, () => { text(170, 32, '`x`', 'tb'); text(252, 81, '`' + HALF + ' − x`', 'tb', 'start'); });
+    wrows([[144, '1  one side and the next: half the tape', 'tl', 1.1], [166, TAPE + ' ÷ 2 = ' + HALF + ' m', 't', 1.3],
+      [196, '2  the other side: take `x` away', 'tl', 1.7], [218, 'other side = `' + HALF + ' − x`', 't', 1.9],
+      [248, '3  area = one side × the other', 'tl', 2.3], [270, '`A = x(' + HALF + ' − x)`', 't', 2.5], [292, '`= ' + HALF + 'x − x²` m²', 'nv', 2.9]]);
+    REC.said = 'A rectangle of ' + TAPE + ' m of tape, one side x and the next ' + HALF + ' − x. Step 1, one side and the next take half the tape: ' + TAPE + ' divided by 2 = ' + HALF + ' m. Step 2, the other side is ' + HALF + ' − x. Step 3, area is one side times the other: A = x(' + HALF + ' − x) = ' + HALF + 'x − x squared.';
+  }
+  function drawPowSet() {
+    const E = pw.E, r = pw.r;
+    circuit(arr(0.4), { E: E + ' V', r: '`r` = ' + r + ' Ω', I: '`I`', V: '`V`' });
+    triangle(296, 138, 64, 46, ['V', 'I', 'R'], 'V', arr(1.0));
+    triangle(296, 248, 64, 46, ['P', 'I', 'V'], 'P', arr(2.4));
+    wrows([[152, '1  cover `V`: `V = I × R`', 'tl', 1.0, 16, 236], [174, 'drop inside = `I × r = ' + r + 'I`', 't', 1.2, 16, 236],
+      [206, '2  take the drop off the ' + E + ' V', 'tl', 1.7, 16, 236], [228, '`V = ' + E + ' − ' + r + 'I`', 't', 1.9, 16, 236],
+      [262, '3  cover `P`: `P = V × I`', 'tl', 2.4, 16, 236], [284, '`P = (' + E + ' − ' + r + 'I) × I`', 't', 2.6, 16, 236],
+      [306, '`= ' + E + 'I − ' + r + 'I²` watts', 'nv', 2.9, 16, 236]]);
+    REC.said = 'A source of ' + E + ' V with r = ' + r + ' ohms inside, feeding a load with current I and terminal voltage V. Step 1, cover V in the VIR triangle: the drop inside is I times r = ' + r + 'I. Step 2, take it off the ' + E + ' V: V = ' + E + ' − ' + r + 'I. Step 3, cover P in the triangle for P = IV: P = (' + E + ' − ' + r + 'I) times I = ' + E + 'I − ' + r + 'I squared watts.';
+  }
+  function drawPowMatch() {
+    const E = pw.E, r = pw.r;
+    circuit(arr(0.4), { E: E + ' V', r: '`r` = ' + r + ' Ω', I: '`I` = ' + fmtN(iT) + ' A', V: '`V` = ?' });
+    part(arr(1.2), 0, () => text(174, 100, fmtN(VT) + ' V', 'nv', 'start'));
+    part(arr(1.9), 0, () => text(296, 90, fmtN(RL) + ' Ω', 'nv', 'start'));
+    triangle(296, 192, 64, 46, ['V', 'I', 'R'], 'R', arr(1.7));
+    wrows([[152, '1  the voltage at the terminals', 'tl', 1.0, 16, 236], [174, '`V = ' + E + ' − ' + r + ' × ' + fmtN(iT) + ' = ' + fmtN(VT) + '` V', 't', 1.2, 16, 236],
+      [206, '2  cover `R`: `R = V ÷ I`', 'tl', 1.7, 16, 236], [228, '`R = ' + fmtN(VT) + ' ÷ ' + fmtN(iT) + ' = ' + fmtN(RL) + '` Ω, as inside', 't', 1.9, 16, 236],
+      [262, '3  the heat inside: `I² × r`', 'tl', 2.4], [284, fmtN(iT) + '² × ' + r + ' = ' + fmtN(HEAT) + ' W', 't', 2.6],
+      [306, 'as much as the load gets, ' + fmtN(pw.fn(iT)) + ' W', 'nv', 2.9]]);
+    REC.said = 'The same source at ' + fmtN(iT) + ' A. Step 1, the terminal voltage: ' + E + ' − ' + r + ' times ' + fmtN(iT) + ' = ' + fmtN(VT) + ' V. Step 2, cover R in the VIR triangle: R = V divided by I = ' + fmtN(VT) + ' divided by ' + fmtN(iT) + ' = ' + fmtN(RL) + ' ohms, the same as inside. Step 3, the heat inside, I squared times r: ' + fmtN(iT) + ' squared times ' + r + ' = ' + fmtN(HEAT) + ' W, as much as the load gets.';
+  }
+  function drawBoxSet() {
+    const A = (t) => arr(t), L = 110, T = 30, W = 120, c = 22;
+    part(A(0.4), 0, () => { rect('sheet', L, T, W, W, 0); text(L + W / 2, T - 9, SHEET + ' cm', 'mu'); });
+    part(A(0.8), 0, () => {
+      [[L, T], [L + W - c, T], [L, T + W - c], [L + W - c, T + W - c]].forEach((q) => rect('cut', q[0], q[1], c, c, 0));
+      line('fold', L + c, T + c, L + W - c, T + c); line('fold', L + c, T + W - c, L + W - c, T + W - c);
+      line('fold', L + c, T + c, L + c, T + W - c); line('fold', L + W - c, T + c, L + W - c, T + W - c);
+    });
+    part(A(1.0), 0, () => { text(L + c / 2, T + c / 2 + 5, '`x`', 'tb'); text(L + W / 2, T + W / 2 + 5, 'base', 'mu'); text(L + W / 2, T + W - c / 2 + 5, '`' + SHEET + ' − 2x`', 'tb'); });
+    wrows([[180, '1  each edge loses a cut at both ends', 'tl', 1.2], [202, 'base = `' + SHEET + ' − 2x` each way', 't', 1.4],
+      [232, '2  the height is the cut', 'tl', 1.8], [254, 'height = `x`', 't', 2.0],
+      [284, '3  volume = height × base × base', 'tl', 2.4], [306, '`V = x × (' + SHEET + ' − 2x) × (' + SHEET + ' − 2x)`', 't', 2.6], [328, '`= x(' + SHEET + ' − 2x)²` cm³', 'nv', 2.9]]);
+    REC.said = 'A ' + SHEET + ' cm square sheet with a square of side x cut from each corner, leaving a base of ' + SHEET + ' − 2x. Step 1, each edge loses a cut at both ends: the base is ' + SHEET + ' − 2x each way. Step 2, the height is the cut, x. Step 3, volume is height times base times base: V = x(' + SHEET + ' − 2x) squared.';
+  }
+  function drawExpand() {
+    const q = BQ, v = BV, d = BD;
+    wrows([[28, '`V = x(' + SHEET + ' − 2x)²`', 'tb', 0.4],
+      [62, '1  square the bracket: each part × each part', 'tl', 0.8],
+      [84, SHEET + ' × ' + SHEET + ' = ' + q[0] + ',  −2x × −2x = ' + q[2] + 'x²', 'mu', 1.0],
+      [104, SHEET + ' × −2x, twice, = −' + q[1] + 'x', 'mu', 1.0],
+      [130, '`V = x(' + q[0] + ' − ' + q[1] + 'x + ' + q[2] + 'x²)`', 'tb', 1.3],
+      [164, '2  times each part by `x`', 'tl', 1.8], [188, '`V = ' + v[0] + 'x³ − ' + v[1] + 'x² + ' + v[2] + 'x`', 'tb', 2.0],
+      [222, '3  power rule: power to the front, one off', 'tl', 2.4],
+      [244, v[0] + ' × 3 = ' + d[0] + ',  ' + v[1] + ' × 2 = ' + d[1] + ',  ' + v[2] + ' × 1 = ' + d[2], 'mu', 2.6],
+      [270, '`dV/dx = ' + d[0] + 'x² − ' + d[1] + 'x + ' + d[2] + '`', 'nv', 2.9]]);
+    REC.said = 'V = x(' + SHEET + ' − 2x) squared. Step 1, square the bracket, each part times each part: ' + q[0] + ' − ' + q[1] + 'x + ' + q[2] + 'x squared, so V = x(' + q[0] + ' − ' + q[1] + 'x + ' + q[2] + 'x squared). Step 2, times each part by x: V = ' + v[0] + 'x cubed − ' + v[1] + 'x squared + ' + v[2] + 'x. Step 3, the power rule on each term: dV/dx = ' + d[0] + 'x squared − ' + d[1] + 'x + ' + d[2] + '.';
+  }
+  function drawCupLow() {
+    const A = (t) => arr(t), g = cu, L = 100, T = 34, W = 140, H = 92, yl = g.fn(xC);
+    const px = (x) => L + (x - g.x[0]) / (g.x[1] - g.x[0]) * W, py = (y) => T + H - (y - g.y[0]) / (g.y[1] - g.y[0]) * H;
+    part(A(0.4), 0, () => {
+      text(16, 18, 'The cup: `y = x² − 8x + 20`', 'tag', 'start');
+      line('axis', L, T + H, L + W + 6, T + H); line('axis', L, T - 6, L, T + H);
+      path('curve', K.linspace(g.x[0], g.x[1], 81).map((x, k) => (k ? 'L' : 'M') + r3(px(x)) + ' ' + r3(py(g.fn(x)))).join(' '));
+    });
+    part(A(1.2), 0, () => circle('pt', px(xC), py(yl), 6));
+    part(A(2.9), 0, () => { line('drop', px(xC) + 9, py(yl), 248, py(yl)); text(252, py(yl) + 5, 'lowest: ' + fmtN(yl), 'nv', 'start'); });
+    wrows([[156, '1  set the slope to zero', 'tl', 1.0], [178, '`2x − 8 = 0`, so `x` = ' + fmtN(xC), 't', 1.2],
+      [208, '2  second derivative ' + fmtN(rate2(g, xC)) + ': plus, a smile', 'tl', 1.7], [230, 'so `x` = ' + fmtN(xC) + ' is a bottom', 't', 1.9],
+      [260, '3  put ' + fmtN(xC) + ' back into the rule', 'tl', 2.3], [282, '`y = ' + fmtN(xC) + '² − 8 × ' + fmtN(xC) + ' + 20`', 't', 2.5],
+      [304, '`= ' + fmtN(xC * xC) + ' − ' + fmtN(8 * xC) + ' + 20 = ' + fmtN(yl) + '`', 'nv', 2.9]]);
+    REC.said = 'The cup y = x squared − 8x + 20, with its bottom marked. Step 1, set the slope to zero: 2x − 8 = 0, so x = ' + fmtN(xC) + '. Step 2, the second derivative is ' + fmtN(rate2(g, xC)) + ', plus, a smile: a bottom. Step 3, put ' + fmtN(xC) + ' back in: y = ' + fmtN(xC * xC) + ' − ' + fmtN(8 * xC) + ' + 20 = ' + fmtN(yl) + ', the lowest value.';
+  }
+  function drawTwice() {
+    const v = BV, d = BD, d2 = BD2, s2 = d2[0] * xB - d2[1];
+    wrows([[28, '`V = ' + v[0] + 'x³ − ' + v[1] + 'x² + ' + v[2] + 'x`', 'tb', 0.4],
+      [62, '1  differentiate once: the slope', 'tl', 0.8], [86, '`dV/dx = ' + d[0] + 'x² − ' + d[1] + 'x + ' + d[2] + '`', 't', 1.0],
+      [120, '2  differentiate again: the slope of the slope', 'tl', 1.5], [144, '`d²V/dx² = ' + d2[0] + 'x − ' + d2[1] + '`', 't', 1.7],
+      [178, '3  put in the top, `x` = ' + fmtN(xB) + ' cm', 'tl', 2.2], [202, '`' + d2[0] + ' × ' + fmtN(xB) + ' − ' + d2[1] + ' = ' + fmtN(d2[0] * xB) + ' − ' + d2[1] + ' = ' + fmtN(s2) + '`', 't', 2.4],
+      [232, 'minus: a frown, so a top', 'nv', 2.9]]);
+    part(arr(2.9), 0, () => path('curve', 'M262 236 Q284 206 306 236'));
+    REC.said = 'V = ' + v[0] + 'x cubed − ' + v[1] + 'x squared + ' + v[2] + 'x. Step 1, differentiate once: dV/dx = ' + d[0] + 'x squared − ' + d[1] + 'x + ' + d[2] + '. Step 2, differentiate again: d2V/dx2 = ' + d2[0] + 'x − ' + d2[1] + '. Step 3, put in the top, x = ' + fmtN(xB) + ': ' + d2[0] + ' times ' + fmtN(xB) + ' − ' + d2[1] + ' = ' + fmtN(s2) + '. Minus, a frown: a top.';
+  }
+  function drawWork(d) {
+    REC = { rows: [], labs: [], bad: 0, dots: [], live: [], tan: null, P: null, p: null, said: '', G: null };
+    AV = []; LQ = []; KEY = [];
+    d.pic();
+    placeGrip(d, []);
+    return REC.said;
+  }
+
+  // ---------- each step's sizes ----------
+  const GEO = new Map();
+  function geo(d) {
+    if (GEO.has(d)) return GEO.get(d);
+    if (d.work) { const W = { g: GR[d.g], H: d.vb }; GEO.set(d, W); return W; }
+    const g = GR[d.g], rowsY = panes(g)[1].B + 62, G = { g, rowsY, H: Math.ceil(rowsY + 26 * d.rows + 12) };
+    GEO.set(d, G);
+    return G;
+  }
+  // The step's picture: the graphs, then what this screen shows on them, then the key and the working.
+  function drawScene(d, st, G) {
+    const RW = [], g = G.g, PS = panes(g), foot = PS[1].B + 36;
+    REC = { rows: [], labs: [], bad: 0, dots: [], live: [], tan: null, P: null, p: null, G };
+    AV = []; LQ = []; KEY = [];
+    fit(text(12, 20, g.who, 'tag', 'start'), 318, 15);
+    PS.forEach((P) => drawFrame(g, P));
+    text(PR + 8, foot, g.xn, 'aname', 'end');
+    // A flat-point puzzle shows only a short stretch near P until Check, so its shape cannot give the answer away.
+    const near = !d.show && d.near && st.res !== 'right' && st.res !== 'wrong';
+    AV.push(path('curve', near ? curveD(g, d.p - d.near, d.p + d.near) : curveD(g)));
+    let grips = [];
+    if (d.show) grips = drawTour(d, st, G, RW) || []; else drawPuzzleG(d, st, G, RW);
+    drawKey(foot + 22);
+    drawRows(G, RW);
+    flushLabels();
+    placeGrip(d, grips);
+    return 'Above, ' + say(g.who) + (REC.P ? ', with the point P on it' : '') + '; below, ' + say(g.dn) + '. ' + REC.rows.map(say).join('. ');
+  }
+
+  // ---------- dragging P along the top graph (the SHOW screens) ----------
+  // P lands on the graph's grid inside the axes, and leaves a dot at every grid point it passes.
+  const snapP = (g, v) => tidy(K.clamp(Math.round(v / g.step) * g.step, g.x[0], g.x[1]));
+  const dragOn = () => !finished && !!STEPS[at()].show && !STEPS[at()].work;
+  const curP = () => { const d = STEPS[at()], st = S[at()]; return st.p != null ? st.p : tourEnd(d); };
+  function setP(v) {
+    const i = at(), d = STEPS[i], st = S[i], g = GR[d.g], n = snapP(g, v);
+    if (st.p === n && T === Infinity) return;
+    if (anim.playing()) anim.pause();
+    const from = curP();
+    st.seen = uniq(g, (st.seen || finalTrail(d)).concat(gridIn(g, Math.min(from, n), Math.max(from, n))));
+    T = Infinity; st.p = n;
+    K.reveal(); K.refresh();
+  }
+  function svgPoint(e) {
+    const ctm = svg.getScreenCTM();
+    return ctm ? new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse()) : null;
+  }
+  let held = null;
+  const grip = ui.appendChild(K.svg('circle', { class: 'grip', cx: 0, cy: 0, r: 22, tabindex: -1, role: 'slider', 'aria-orientation': 'horizontal', 'aria-label': 'Point P' }));
+  grip.style.display = 'none';
+  grip.addEventListener('pointerdown', (e) => {
+    if (!dragOn()) return;
+    held = e.pointerId;
+    try { grip.setPointerCapture(e.pointerId); } catch (err) { /* the drag still follows while the pointer stays on the grip */ }
+    e.preventDefault();
+  });
+  grip.addEventListener('pointermove', (e) => {
+    if (held !== e.pointerId || !dragOn()) return;
+    const q = svgPoint(e), g = GR[STEPS[at()].g];
+    if (q) setP(g.x[0] + (q.x - PL) / (PR - PL) * (g.x[1] - g.x[0]));
+  });
+  const letGo = (e) => { if (held === e.pointerId) held = null; };
+  grip.addEventListener('pointerup', letGo);
+  grip.addEventListener('pointercancel', letGo);
+  grip.addEventListener('lostpointercapture', () => { held = null; });
+  grip.addEventListener('keydown', (e) => {
+    if (!dragOn()) return;
+    const by = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+    if (by == null) return;
+    e.preventDefault();
+    setP(curP() + GR[STEPS[at()].g].step * by);
+  });
+  function placeGrip(d, list) {
+    if (checking) return;
+    const on = !!d.show && !finished && list.length > 0;
+    grip.style.display = on ? '' : 'none';
+    grip.setAttribute('tabindex', on ? '0' : '-1');
+    if (!on) return;
+    const g = GR[d.g];
+    grip.setAttribute('cx', r3(list[0][0])); grip.setAttribute('cy', r3(list[0][1]));
+    grip.setAttribute('aria-valuemin', g.x[0]); grip.setAttribute('aria-valuemax', g.x[1]); grip.setAttribute('aria-valuenow', list[0][2]);
+    grip.setAttribute('aria-valuetext', fmtN(list[0][2]) + (g.xu ? ' ' + g.xu : ''));
+  }
+
+  // The scene for a step (the animation calls this every frame).
+  function paint(i) {
+    if (i == null) i = at();
+    const d = STEPS[i], st = S[i], G = geo(d);
+    art.textContent = '';
+    into = null;
+    svg.setAttribute('viewBox', '0 0 340 ' + G.H);
+    svg.setAttribute('aria-label', d.work ? drawWork(d) : drawScene(d, st, G));
+  }
+
+  const el = (id) => document.getElementById(id);
+  write(el('finish'), FINISH);
+  K.update((p) => {
+    const i = Math.round(p.step), d = STEPS[i], st = S[i];
+    if (!anim.playing()) T = Infinity;   // motion that was stopped (the page hidden, a test) shows finished
+    if (i !== lastStep) {
+      lastStep = i; enter('stepbox');
+      if (d.show) { st.p = null; st.seen = null; play(d.dur); } else { anim.pause(); T = Infinity; }
+    }
+    if (finished !== lastDone) { lastDone = finished; enter(finished ? 'done' : 'stepbox'); }
+    const right = st.res === 'right';
+    el('stepbox').hidden = finished;
+    el('done').hidden = !finished;
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '');
+    write(task, d.show ? d.text : d.task);
+    paint(i);
+
+    replayBtn.el.hidden = !d.show || REDUCE;
+    el('replay').hidden = replayBtn.el.hidden;
+    const opts = d.show ? [] : d.opts, labs = opts.map((k) => d.o[k].t);
+    el('picks').hidden = !opts.length;
+    el('picks').classList.toggle('long', labs.some((o) => o.length > 6));
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(labs[k]);
+      b.el.textContent = '';
+      b.el.appendChild(K.el('span', {}, labs[k]));
+      b.el.setAttribute('aria-label', say(labs[k]));
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+
+    el('acts').hidden = !!d.show;
+    checkBtn.el.hidden = right;
+    const fb = el('fb');
+    fb.hidden = !!d.show;
+    fb.className = 'fb' + (right ? ' right' : st.res === 'wrong' ? ' wrong' : '');
+    write(fb, d.show ? '' : right ? 'That\'s it.' : st.res === 'wrong' ? hintFor(i, st) : st.res === 'empty' ? 'Tap one of the answers.' : '');
+
+    const why = el('why');
+    why.hidden = d.show || !st.why;
+    write(why, d.show ? '' : d.why);
+    whyBtn.setLabel(st.why ? 'Hide why' : 'Why?');
+
+    backBtn.el.hidden = i === 0 && !finished;
+    nextBtn.el.hidden = finished || (!d.show && !right);
+    nextBtn.setLabel(i === STEPS.length - 1 ? 'Finish' : 'Continue');
+    nav.hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  const DO = STEPS.map((d, i) => i).filter((i) => !STEPS[i].show);
+  const solvedSt = () => Object.assign(blank(), { pick: 'right', res: 'right' });
+  const wrongSt = (o) => Object.assign(blank(), { pick: o, res: 'wrong' });
+  const close = (a, b, tol) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= (tol || 1e-9) * Math.max(1, Math.abs(a), Math.abs(b));
+  const idx = (name) => STEPS.findIndex((d) => d.name === name);
+  const has = (name, key, bits) => { const v = STEPS[idx(name)][key]; return bits.every((b) => v.indexOf(b) >= 0); };
+  // A height on graph k, and a line's slope on the top graph, read back through the axes.
+  const readV = (g, k, py) => { const P = panes(g)[k]; return P.r[0] + (P.B - py) / P.H * (P.r[1] - P.r[0]); };
+  const tanSlope = (c, g) => { const P = panes(g)[0]; return (-(c.y2 - c.y1) / P.H * (P.r[1] - P.r[0])) / ((c.x2 - c.x1) / (PR - PL) * (g.x[1] - g.x[0])); };
+  const onLine = (c, pt) => Math.abs((c.x2 - c.x1) * (pt[1] - c.y1) - (c.y2 - c.y1) * (pt[0] - c.x1)) / Math.hypot(c.x2 - c.x1, c.y2 - c.y1) < 1e-6;
+  // Chords from both sides, ever shorter, settle on the slope the page uses.
+  const settles = (g, x) => { const err = (e) => Math.max(Math.abs(slope(g, x, x + e) - rate(g, x)), Math.abs(slope(g, x - e, x) - rate(g, x))); return err(1e-5) <= err(1e-3) + 1e-9 && err(1e-5) < 1e-2; };
+  // A step painted in the state given (finished, or t seconds into its motion): what it draws.
+  function drawn(i, st, t) {
+    const keepS = S[i], keepT = T;
+    S[i] = st; T = t == null ? Infinity : t; checking = true;
+    try {
+      paint(i);
+      return Object.assign({}, REC, { rows: REC.rows.slice(), labs: REC.labs.slice(), dots: REC.dots.slice(), live: REC.live.slice() });
+    } finally { S[i] = keepS; T = keepT; checking = false; paint(); }
+  }
+  const dragged = (g, p, lo) => Object.assign(blank(), { p, seen: gridIn(g, lo, p) });
+  const level = (h, g) => rate(g, h.p) === 0 && !!h.tan && Math.abs(h.tan.y2 - h.tan.y1) < 1e-9 && h.live.length === 1 && Math.abs(readV(g, 1, h.live[0].py)) < 1e-9;
+  // Every top and bottom here: [rule, where, which, second derivative worked out by hand].
+  const TURN = [[ta, xT, 'top', -2], [cu, 4, 'bottom', 2], [hl, 2, 'top', -6], [pw, iT, 'top', -1], [p24, i24, 'top', -6], [bx, xB, 'top', -120], [bw, xW, 'bottom', 4], [c2, 2, 'bottom', 12]];
+
+  K.check('The derivative is zero where the function has a horizontal tangent: wherever P sits where the slope is 0 (the tape at 10 m, the cup at 4, y = x³ at 0, the 12 V source at 12 A, the box at 5 cm and at 15 cm, and every puzzle\'s answer) the tangent drawn through P is level and P\'s dot below sits on the zero line; on the tape the dots run from plus, through 0 at the top, to minus', () => {
+    const show = [['Tape round a work area', 10], ['A top or a bottom', 4], ['Flat, but not a turn', 0], ['Most power to a load', 12], ['The largest box', 5], ['The largest box', 15]];
+    const a = show.every((s) => { const i = idx(s[0]), g = GR[STEPS[i].g], h = drawn(i, dragged(g, s[1], g.x[0])); return h.p === s[1] && level(h, g); });
+    const b = DO.every((i) => level(drawn(i, solvedSt()), GR[STEPS[i].g]));
+    const ds = drawn(idx('Tape round a work area'), blank()).dots;
+    const c = ds.length > 5 && ds.some((q) => q.x === 10) && ds.every((q) => { const v = readV(ta, 1, q.py); return q.x < 10 ? v > 0 : q.x > 10 ? v < 0 : Math.abs(v) < 1e-9; });
+    return a && b && c;
+  }, { source: OS_D });
+  K.check('At the turning point of a curve the differential coefficient is zero: at every top or bottom here (the tape\'s 10 m, the cup\'s 4, 12x − 3x² at 2, the 12 V source\'s 12 A, the 24 V source\'s 4 A, the box\'s 5 cm, 2x² − 12x + 25 at 3, x³ − 12x at 2) the slope from the rule is 0, and the value there is higher than one grid step either side, or lower on both', () =>
+    TURN.every((q) => { const g = q[0], x = q[1], s = g.step; return rate(g, x) === 0 && (q[2] === 'top' ? g.fn(x) > g.fn(x - s) && g.fn(x) > g.fn(x + s) : g.fn(x) < g.fn(x - s) && g.fn(x) < g.fn(x + s)); }), { source: GOV });
+  K.check('First and second derivatives give the position and nature of a turning point: where the slope is 0, a minus second derivative goes with the slope falling from plus to minus, a top (tape −2, 12x − 3x² −6, the 12 V source −1, the 24 V source −6, the box −120), and a plus one with it rising from minus to plus, a bottom (the cup 2, 2x² − 12x + 25 4, x³ − 12x 12)', () =>
+    TURN.every((q) => { const g = q[0], x = q[1], s = g.step, s2 = rate2(g, x); return s2 === q[3] && (q[2] === 'top' ? s2 < 0 && rate(g, x - s) > 0 && rate(g, x + s) < 0 : s2 > 0 && rate(g, x - s) < 0 && rate(g, x + s) > 0); }), { source: SQA });
+  K.check('Local extrema can only occur at critical points: on every curve here, wherever the rule\'s value is higher, or lower, than at both neighbouring sample points, the slope passes through 0 between those neighbours (eight such places, none on y = x³ or x³ − 3x² + 3x)', () => {
+    let found = 0;
+    const ok = Object.keys(GR).every((key) => {
+      const g = GR[key], xs = K.linspace(g.x[0], g.x[1], 241);
+      return xs.every((x, j) => {
+        if (j === 0 || j === xs.length - 1) return true;
+        const a = g.fn(xs[j - 1]), b = g.fn(x), c = g.fn(xs[j + 1]);
+        if (!((b > a && b > c) || (b < a && b < c))) return true;
+        found++;
+        return rate(g, xs[j - 1]) * rate(g, xs[j + 1]) <= 0 && key !== 'cube' && key !== 'flat3';
+      });
+    });
+    return ok && found === 8;
+  }, { source: OS_M });
+  K.check('Critical points are candidates for local extrema, not certainties: y = x³ at 0 and x³ − 3x² + 3x at 1 have slope 0 but are neither, their values rising through them with the slope plus on both sides; y = x³\'s second derivative there is 0; and their slope dots touch the zero line without going below it', () => {
+    const cand = [[c3, 0], [f3, 1]].every((q) => { const g = q[0], x = q[1]; return rate(g, x) === 0 && g.fn(x - 0.5) < g.fn(x) && g.fn(x) < g.fn(x + 0.5) && rate(g, x - 0.5) > 0 && rate(g, x + 0.5) > 0; });
+    const ds = drawn(idx('Flat, but not a turn'), blank()).dots, fs = drawn(idx('A flat point at 1'), solvedSt()).dots;
+    return cand && rate2(c3, 0) === 0 && ds.length > 5 && ds.every((q) => readV(c3, 1, q.py) > -1e-9) && ds.some((q) => Math.abs(readV(c3, 1, q.py)) < 1e-9) &&
+      fs.length > 5 && fs.every((q) => readV(f3, 1, q.py) > -1e-9) && fs.some((q) => Math.abs(readV(f3, 1, q.py)) < 1e-9);
+  }, { source: OS_M });
+  K.check('If an absolute extremum is not at an endpoint it is at an interior local extremum: over each range drawn, the largest box (2,000 cm³ at 5 cm), the most power (72 W at 12 A, 48 W at 4 A) and the largest area (100 m² at 10 m) sit inside, where the slope is 0, while the smallest, 0, sit at both ends', () => {
+    const best = (g) => { const xs = gridIn(g, g.x[0], g.x[1]); let m = xs[0]; xs.forEach((x) => { if (g.fn(x) > g.fn(m)) m = x; }); return m; };
+    return [[bx, 5, 2000], [pw, 12, 72], [p24, 4, 48], [ta, 10, 100]].every((q) => { const g = q[0], x = q[1]; return best(g) === x && g.fn(x) === q[2] && rate(g, x) === 0 && x > g.x[0] && x < g.x[1] && g.fn(g.x[0]) === 0 && g.fn(g.x[1]) === 0; });
+  }, { source: OS_M });
+  K.check('Differentiation finds the condition for the most power from a source to a load: for P = EI − I²r the slope is 0 at I = E ÷ (2r), 12 A for 12 V and 0.5 Ω and 4 A for 24 V and 3 Ω, where the load V ÷ I equals r (0.5 Ω, 3 Ω) and the power, 72 W and 48 W, is the most at any current; 40 W at 4 A and 20 A, 0 W at the short-circuit 24 A, and 12² × 0.5 = 72 W of heat inside', () =>
+    [[pw, 12, 72], [p24, 4, 48]].every((q) => {
+      const g = q[0], Im = zeroOf(g, g.x[0], g.x[1]), V = g.E - g.r * Im;
+      return Im === g.E / (2 * g.r) && Im === q[1] && g.fn(Im) === q[2] && close(V / Im, g.r) && rate2(g, Im) < 0 && gridIn(g, g.x[0], g.x[1]).every((i) => g.fn(i) <= q[2]);
+    }) && pw.fn(4) === 40 && pw.fn(20) === 40 && pw.fn(24) === 0 && close(iT * iT * pw.r, 72), { source: SQA });
+  K.check('Every dot below is the rule\'s slope: on every screen each dot sits straight under its x, as high as the slope the chords there settle on from either side, and the tangent through P has that slope', () =>
+    STEPS.every((d, i) => {
+      if (d.work) { const h = drawn(i, blank()); return h.dots.length === 0 && h.live.length === 0 && !h.tan; }   // a worked screen draws no graph
+      const g = GR[d.g], states = d.show ? [blank(), dragged(g, onGrid(g, g.x[0] + 0.7 * (g.x[1] - g.x[0])), onGrid(g, g.x[0] + 0.3 * (g.x[1] - g.x[0])))] : [solvedSt()];
+      return states.every((st) => {
+        const h = drawn(i, st), ds = h.dots, lv = h.live;
+        return (!d.show || ds.length > 0) && ds.every((q) => close(q.px, X(g, q.x)) && settles(g, q.x) && close(readV(g, 1, q.py), rate(g, q.x))) &&
+          lv.length === 1 && close(lv[0].px, h.P[0]) && close(readV(g, 1, lv[0].py), rate(g, h.p)) && settles(g, h.p) &&
+          !!h.tan && close(tanSlope(h.tan, g), rate(g, h.p)) && onLine(h.tan, h.P);
+      });
+    }));
+  K.check('From the rules, by hand: the tape at 4 m is 4 × 16 = 64 m² with slope 12, at 16 m slope −12, at 10 m 100 m²; the cup\'s slope is −4, 0, 4 at 2, 4, 6 and its bottom 4; 12x − 3x² is 12 at 2; y = x³ has slope 3, 0, 3 at −1, 0, 1; x³ − 3x² + 3x is 0, 1, 2 at 0, 1, 2 with slope 3, 0, 3; the 12 V source gives 72 W at 12 A, 40 W at 4 A and 20 A, 6 V and 0.5 Ω; the 24 V source 48 W at 4 A (96 W without 3I²), a 3 Ω load; the box 2,000 cm³ at 5 cm, 1,936 at 4, 1,944 at 6, slope 132 and −108 at 4 and 6, 0 at 15; 2x² − 12x + 25 is 7 at 3 and 25 at 0; x³ − 12x is −16 at 2, slope −9 and 15 at 1 and 3; and the screens\' words quote these values', () => {
+    const nums = ta.fn(4) === 64 && rate(ta, 4) === 12 && rate(ta, 16) === -12 && ta.fn(16) === 64 && xT === 10 && ta.fn(10) === 100 && rate(ta, 0) === 20 && rate(ta, 20) === -20 &&
+      cu.fn(4) === 4 && rate(cu, 2) === -4 && rate(cu, 4) === 0 && rate(cu, 6) === 4 &&
+      hl.fn(2) === 12 && rate(hl, 2) === 0 && rate(hl, 1) === 6 && rate(hl, 3) === -6 &&
+      rate(c3, -1) === 3 && rate(c3, 0) === 0 && rate(c3, 1) === 3 &&
+      f3.fn(0) === 0 && f3.fn(1) === 1 && f3.fn(2) === 2 && rate(f3, 0) === 3 && rate(f3, 1) === 0 && rate(f3, 2) === 3 &&
+      iT === 12 && pw.fn(12) === 72 && pw.fn(4) === 40 && pw.fn(20) === 40 && pw.E - pw.r * iT === 6 && (pw.E - pw.r * iT) / iT === 0.5 &&
+      i24 === 4 && p24.fn(4) === 48 && 24 * i24 === 96 && (p24.E - p24.r * i24) / i24 === 3 && rate(p24, 4) === 0 &&
+      xB === 5 && bx.fn(5) === 2000 && 12 * 25 - 240 * 5 + 900 === 0 && bx.fn(4) === 1936 && bx.fn(6) === 1944 && rate(bx, 4) === 132 && rate(bx, 6) === -108 && rate(bx, 15) === 0 && bx.fn(15) === 0 &&
+      xW === 3 && bw.fn(3) === 7 && bw.fn(0) === 25 && rate(bw, 0) === -12 &&
+      c2.fn(2) === -16 && rate(c2, 2) === 0 && rate(c2, 1) === -9 && rate(c2, 3) === 15;
+    const words = has('Tape round a work area', 'text', ['12 at 4 m, −12 at 16 m']) &&
+      has('The largest area', 'why', ['`x` = 10 m', '`10 × 10 = 100`']) &&
+      has('The slope of the slope', 'text', ['from 12 at 4 m through 0 at 10 m to −12 at 16 m', 'is −2.']) && has('A top or a bottom', 'text', ['−4 at 2, 0 at 4, 4 at 6', 'second derivative is 2,']) &&
+      has('A flat point at 2', 'task', ['`y = 24 − 12 = 12`', 'second derivative is −6']) &&
+      has('Flat, but not a turn', 'text', ['is 3 at −1, 0 at 0 and 3 at 1', '`6x`, is 0 there']) &&
+      has('A flat point at 1', 'task', ['are 0, 1 and 2', 'slope is 3 at `x` = 0 and 3 at `x` = 2']) &&
+      has('Most power to a load', 'text', ['at 12 A', '`144 − 72 = 72`']) && has('The load matches the source', 'text', ['`12² × 0.5 = 72`', 'At 12 A the load is 0.5 Ω']) && RA.power(iT).some((r) => r.s === 'Either side: 40 W at 4 A and at 20 A') &&
+      has('A 24 V source', 'why', ['`I` = 4 A', '`96 − 48 = 48`', '`12 ÷ 4 = 3`']) &&
+      has('Expand and differentiate', 'text', ['`900 − 120x + 4x²`', '`12x² − 240x + 900`']) && has('The largest box', 'text', [': 5 cm', '`300 − 1200 + 900 = 0`', '`5 × 20 × 20 = 2,000`']) && RA.box(xB).some((r) => r.s === 'Either side: 1,936 cm³ at 4 cm, 1,944 at 6 cm') &&
+      has('Reading the readout', 'why', ['`300 − 1200 + 900 = 0`']) &&
+      has('Reading the readout', 'task', ['132 at 4 cm and −108 at 6 cm']) &&
+      has('The lowest value', 'why', ['`x` = 3', '`2 × 9 − 36 + 25 = 18 − 36 + 25 = 7`']) &&
+      has('Flat at 2 on x³ − 12x', 'why', ['`6 × 2 = 12`', 'from −9 at 1 to 15 at 3', '`y = 8 − 24 = −16`']);
+    return nums && words;
+  });
+  K.check('The worked screens, by hand: 40 m of tape leaves 20 m for one side and the next, and x(20 − x) = 20x − x²; the drop inside is I × r, so P = (12 − 0.5I) × I = 12I − 0.5I²; at 12 A the terminals give 12 − 0.5 × 12 = 6 V, the load is 6 ÷ 12 = 0.5 Ω and the heat inside 12² × 0.5 = 72 W, as much as the load gets; (30 − 2x)² = 900 − 120x + 4x², so V = 4x³ − 120x² + 900x, dV/dx = 12x² − 240x + 900 and d²V/dx² = 24x − 240, which is −120 at 5 cm; the cup is flat at 4, where 16 − 32 + 20 = 4; and the screens\' words and pictures quote these', () => {
+    const xs = [0, 1.5, 4, 5, 7.5, 12];
+    const alg = xs.every((x) => close(x * (HALF - x), ta.fn(x)) && close((SHEET - 2 * x) ** 2, BQ[0] - BQ[1] * x + BQ[2] * x * x) &&
+      close(bx.fn(x), BV[0] * x ** 3 - BV[1] * x * x + BV[2] * x) && close(rate(bx, x), BD[0] * x * x - BD[1] * x + BD[2], 1e-6) &&
+      close(rate2(bx, x), BD2[0] * x - BD2[1], 1e-3) && close((pw.E - pw.r * x) * x, pw.fn(x)));
+    const nums = HALF === 20 && BQ.join() === '900,120,4' && BV.join() === '4,120,900' && BD.join() === '12,240,900' && BD2.join() === '24,240' &&
+      BD2[0] * xB - BD2[1] === -120 && rate2(bx, xB) === -120 && VT === 6 && RL === 0.5 && HEAT === 72 && pw.fn(iT) === HEAT && FALL === 2 &&
+      xC === 4 && rate(cu, xC) === 0 && rate2(cu, xC) === 2 && cu.fn(xC) === 4 && rate2(bw, xW) === 4;
+    const words = has('Set up the tape', 'text', ['40 ÷ 2 = 20 m', '`A = x(20 − x) = 20x − x²`']) &&
+      has('Power into a load', 'text', ['`I × r = 0.5I`', '`V = 12 − 0.5I`', '`P = V × I = (12 − 0.5I) × I = 12I − 0.5I²`']) &&
+      has('The load matches the source', 'text', ['`V = 12 − 0.5 × 12 = 6`', '`R = V ÷ I = 6 ÷ 12 = 0.5`']) &&
+      has('Set up the box', 'text', ['`30 − 2x`', '`V = x(30 − 2x)²`']) && has('Expand and differentiate', 'text', ['`V = 4x³ − 120x² + 900x`']) &&
+      has('Put it back in', 'text', ['`2x − 8 = 0`', '`y = 16 − 32 + 20 = 4`']) &&
+      has('Differentiate twice', 'text', ['`24x − 240`', '`24 × 5 − 240 = 120 − 240 = −120`']);
+    const rows = (name) => drawn(idx(name), blank()).rows.join(' | ');
+    const pics = rows('Set up the tape').indexOf('`= 20x − x²` m²') >= 0 && rows('Power into a load').indexOf('`= 12I − 0.5I²` watts') >= 0 &&
+      rows('The load matches the source').indexOf('`R = 6 ÷ 12 = 0.5` Ω') >= 0 && rows('Expand and differentiate').indexOf('`dV/dx = 12x² − 240x + 900`') >= 0 &&
+      rows('Put it back in').indexOf('`= 16 − 32 + 20 = 4`') >= 0 && rows('Differentiate twice').indexOf('`24 × 5 − 240 = 120 − 240 = −120`') >= 0;
+    return alg && nums && words && pics;
+  });
+  K.check('A demonstration sits straight before every question, so no question follows a question, and every worked screen sets its own picture height', () =>
+    STEPS.every((d, i) => d.show || (i > 0 && STEPS[i - 1].show)) && STEPS.filter((d) => d.work).every((d) => d.vb >= 240 && d.vb <= 340));
+  K.check('Every puzzle offers three different answers and accepts only the right one; each wrong answer is the slip it stands for: 0 m and 20 m against 10 m; a bottom and neither against a top; a top and a bottom against neither; 96 W and 0 W against 48 W; 4 cm and 15 cm against 5 cm; 3 and 25 against 7; a top and neither against a bottom', () => {
+    const want = {
+      'The largest area': ['0 m', '10 m', '20 m'], 'A flat point at 2': ['A top', 'A bottom', 'Neither'], 'A flat point at 1': ['A top', 'A bottom', 'Neither'],
+      'A 24 V source': ['96 W', '0 W', '48 W'], 'Reading the readout': ['4 cm', '5 cm', '15 cm'], 'The lowest value': ['7', '3', '25'], 'Flat at 2 on x³ − 12x': ['A top', 'A bottom', 'Neither'],
+    };
+    const right = { 'The largest area': 1, 'A flat point at 2': 0, 'A flat point at 1': 2, 'A 24 V source': 2, 'Reading the readout': 1, 'The lowest value': 0, 'Flat at 2 on x³ − 12x': 1 };
+    return DO.length === 7 && DO.every((i) => {
+      const d = STEPS[i], labs = d.opts.map((k) => d.o[k].t);
+      return labs.join('|') === want[d.name].join('|') && new Set(labs).size === 3 && d.opts.filter((k) => k === 'right').length === 1 && d.opts[right[d.name]] === 'right';
+    });
+  });
+  K.check('Before an answer no puzzle shows it: no tangent, no dot under P, nothing red, and the working ends in a question mark; a right answer shows the level tangent and P\'s dot on the zero line with nothing red, and every wrong answer shows its slip in red', () =>
+    DO.every((i) => {
+      const d = STEPS[i], pre = drawn(i, blank()), ok = drawn(i, solvedSt()), ans = d.o.right.t.toLowerCase();
+      const preOk = !pre.tan && pre.live.length === 0 && pre.bad === 0 && / \?$/.test(pre.rows[pre.rows.length - 1]) && !pre.rows.some((r) => r.toLowerCase().indexOf(ans) >= 0);
+      const rightOk = ok.bad === 0 && ok.rows.some((r) => r.toLowerCase().indexOf(ans) >= 0) && !!ok.tan && ok.live.length === 1;
+      return preOk && rightOk && d.opts.filter((k) => k !== 'right').every((k) => drawn(i, wrongSt(k)).bad > 0);
+    }));
+  K.check('Dragging P keeps it on its graph\'s grid inside the axes (whole metres and amps, half centimetres, half steps of x) and leaves a dot at every grid point it passes', () =>
+    snapP(ta, 9.6) === 10 && snapP(ta, 25) === 20 && snapP(c3, -3) === -2 && snapP(c3, 0.3) === 0.5 && snapP(bx, 4.8) === 5 && snapP(pw, 11.6) === 12 &&
+    JSON.stringify(runsOf(ta, [4, 5, 6, 9, 10])) === '[[4,6],[9,10]]' && drawn(idx('Tape round a work area'), dragged(ta, 12, 6)).dots.length === 7);
+  K.check('Every demonstration has finished arriving within 5 s of its screen opening, none starting before the 0.35 s screen fade ends; every answer\'s motion, right or wrong, within 1.3 s', () => {
+    const keepT = T;
+    const timed = (i, st, limit) => {
+      const keepS = S[i];
+      T = Infinity; latest = 0; earliest = Infinity; checking = true;
+      S[i] = st;
+      try { paint(i); } finally { S[i] = keepS; checking = false; }
+      return latest <= limit + 1e-9;
+    };
+    const ok = STEPS.every((d, i) => {
+      if (d.show) { const r = timed(i, blank(), d.dur); return r && d.dur <= 5 && d.dur >= 3 && earliest >= FADE; }
+      return timed(i, solvedSt(), FB[0]) && d.opts.filter((o) => o !== 'right').every((o) => timed(i, wrongSt(o), FB[1]));
+    });
+    T = keepT; paint();
+    return ok;
+  });
+
+  K.ready();
+</script>
