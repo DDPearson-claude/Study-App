@@ -145,7 +145,7 @@
     var tabs = U.h('div', { class: 'lw-tabs', role: 'tablist', 'aria-label': 'Beside the lesson' });
     var body = U.h('div', { class: 'lw-pbody', role: 'tabpanel', tabindex: '0' });
     var askBtn = typeof o.ask === 'function' && !U.offline ? U.h('button', { class: 'lw-ask', type: 'button', on: { click: function () { o.ask(); } } },
-      U.icon('chat'), U.h('span', null, 'Ask Claude about this screen')) : null;
+      U.icon('chat'), U.h('span', null, 'Ask Claude', U.h('span', { class: 'lw-ask-more' }, ' about this screen'))) : null;
     var panel = U.h('aside', { class: 'lw-panel', 'aria-label': 'Beside the lesson' }, tabs, body, askBtn);
     var list = [];
     function addTab(key, label, draw) {

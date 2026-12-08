@@ -2134,6 +2134,15 @@ topics started here are not source-checked); "Not connected." with the steps to 
     device, `mu-lw-tab`), Ask Claude at its foot. The lesson bar's back, progress and Ask give way
     to the outline and the panel; the calculator stays at the top right. Under 1400 px the outline
     is a rail of lesson numbers whose button opens it over the lesson.
+  - The kit's wide mode (kit.js, kit.css `html.k-wide`; KIT.md): in a frame 700 px or wider, once
+    `K.ready()` has run, a steps body's pictures, controls and readouts (direct children of
+    `#stepbox`) move into a `.k-figcol` column beside its words, each leaving a comment where it was
+    (a body's own insertBefore, after, before and sibling calls act on that comment); the progress
+    bar, count, Back/Continue, lead and caption span the width. The picture column is 308 px (the
+    phone column the content was tested at), or the page's own 30rem cap from about a 904 px frame;
+    a screen with no picture goes back to one column (`k-wide-solo`, text up to 46rem); under
+    700 px the body's own DOM is restored exactly. A page without `#stepbox`, or one using
+    K.stage, is left alone. No change to the kit's messages.
   - The read-through: each screen is a row, its words (or the question, choices and answer) on the
     left and its picture on the right (up to 560 px); a screen with no picture keeps its words to
     `--measure`.
