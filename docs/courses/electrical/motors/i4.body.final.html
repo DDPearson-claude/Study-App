@@ -83,6 +83,27 @@
   .fig .lead { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linecap: round; }
   .fig .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
   .fig .disp { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1; }
+  /* The TOA triangle: O at the top, T and A side by side below; the covered one is a filled block. */
+  .fig .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .fig .cover { fill: var(--k-accent2); }
+  .fig .big { font: 700 20px var(--k-font); fill: var(--k-ink); }
+  .fig .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .fig .imp { fill: color-mix(in srgb, var(--k-accent2) 10%, transparent); stroke: var(--k-ink); stroke-width: 1.8; stroke-linejoin: round; }
+  .fig .sb { fill: var(--k-accent2); }
+  .fig .arc1 { fill: none; stroke: var(--k-accent2); stroke-width: 5; stroke-linecap: round; }
+  .fig .arc2 { fill: none; stroke: var(--k-accent2); stroke-width: 1.8; stroke-linecap: round; }
+  .fig .run1 { fill: var(--k-cat1); }
+  .fig .run2 { fill: var(--k-cat2); }
+  /* The worked lines: a numbered step in small words, then the whole expression written again. */
+  #wk { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); }
+  #wsteps > * + * { margin-top: 8px; }
+  #wsteps p { margin: 0; line-height: 1.45; }
+  #wsteps .wt { display: block; font-size: .92rem; color: var(--k-muted); }
+  #wsteps .w { display: block; font-weight: 600; }
+  #wsteps .wh { font-weight: 700; }
+  #wsteps p.arrive { animation: screen-in .35s ease-out both; }
+  html.k-testing #wsteps p.arrive { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #wsteps p.arrive { animation: none; } }
   .picks { display: flex; flex-direction: column; gap: 10px; }
   .picks .k-btn { width: 100%; min-height: 56px; height: auto; font-size: 1.02rem; line-height: 1.35; white-space: normal; text-align: left; padding: 10px 14px; }
   .picks .k-btn.is-right { border-color: var(--k-good); color: var(--k-good); box-shadow: inset 0 0 0 1px var(--k-good); }
@@ -102,10 +123,10 @@
   @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   html.k-testing .fb, html.k-testing #stepbox.enter { animation: none; }
   @media (prefers-reduced-motion: reduce) { #stepbox.enter, .fb { animation: none; } }
-  /* On a phone: the readouts and status line straight under the ring, the controls after them. */
+  /* On a phone: Start, Stop and Spin straight under the ring, then the readouts, the currents, the bars and the choices. */
   @media (max-width: 38rem) {
     .live .lcol, .live .rcol { display: contents; }
-    #ring { order: 1; } #outs { order: 2; } #say { order: 3; } .live .bars { order: 4; } #btns { order: 5; } #chs { order: 6; } #ph { order: 7; }
+    #ring { order: 1; } #btns { order: 2; } #outs { order: 3; } #say { order: 4; } #ph { order: 5; } .live .bars { order: 6; } #chs { order: 7; }
   }
 </style>
 
@@ -113,12 +134,19 @@
   <div id="prog"></div>
   <p class="k-label count" id="count"></p>
   <div id="stepbox">
+    <div id="pulW"><svg class="fig" id="pul" viewBox="0 0 340 226" width="100%" role="img" aria-label=""></svg></div>
     <div id="hwW"><svg class="fig" id="hw" viewBox="0 0 340 332" width="100%" role="img" aria-label=""></svg></div>
+    <div id="toaW"><svg class="fig" id="toa" viewBox="0 0 340 274" width="100%" role="img" aria-label=""></svg></div>
+    <div id="spdW"><svg class="fig" id="spd" viewBox="0 0 340 112" width="100%" role="img" aria-label=""></svg></div>
+    <div id="sinW"><svg class="fig" id="sinp" viewBox="0 0 340 190" width="100%" role="img" aria-label=""></svg></div>
+    <div id="twoW"><svg class="fig" id="two" viewBox="0 0 340 198" width="100%" role="img" aria-label=""></svg></div>
     <div id="tqW"><svg class="fig" id="tqs" viewBox="0 0 340 234" width="100%" role="img" aria-label=""></svg></div>
     <div id="fanW"><svg class="fig" id="fan" viewBox="0 0 340 124" width="100%" role="img" aria-label=""></svg></div>
     <div id="fltW"><svg class="fig" id="flt" viewBox="0 0 340 176" width="100%" role="img" aria-label=""></svg></div>
+    <div id="ohmW"><svg class="fig" id="ohm" viewBox="0 0 340 186" width="100%" role="img" aria-label=""></svg></div>
     <div class="task" id="task"></div>
     <p class="sub" id="sub"></p>
+    <div id="wk"><div id="wsteps"></div></div>
     <div class="live" id="live">
       <div class="lcol">
         <svg class="fig" id="ring" viewBox="0 0 340 282" width="100%" role="img" aria-label=""></svg>
@@ -156,7 +184,7 @@
   const NRUN = 1440;                    // the example motor's speed on its rated load
   const NSW = 0.75 * NS;                // the switch opens at 75% of 1500 = 1125 rpm
   const SPIN = 150, SLOW = 50;          // Spin the rotor gives 150 rpm; the field arrow is slowed 50 times
-  // Each winding follows the impedance triangle: Z = √(R² + X²), current = 230 ÷ Z, angle behind the supply = arctan(X ÷ R).
+  // Each winding follows the impedance triangle: Z = √(R² + X²), current = 230 ÷ Z, angle behind the supply = tan⁻¹(X ÷ R).
   function winding(R, X) { const Z = Math.sqrt(R * R + X * X); return { R: R, X: X, Z: Z, I: V / Z, phi: Math.atan(X / R) / DEG }; }
   const MAIN = winding(15, 18), THIN = winding(36, 13.2);
   const startW = (w) => (w === 'main' ? MAIN : THIN);   // wound like the main, it takes the main's values
@@ -180,13 +208,18 @@
   // The picture's timing, a sketch: run-up about 4 s, a hum trips after 5 s, a start winding left in trips after 10 s.
   const KA = 4.5, MINR = 110, FRIC = 40, HUM_TRIP = 5, HEAT_T = 10, COOL_T = 20, FADE = 0.5;
 
+  // Example meter readings, for the parallel worked screen (examples, not a maker's figures).
+  const RM = 4.5, RS = 15;
   const one = (v) => (Math.round(v * 10 + 1e-9) / 10).toFixed(1);
   const two = (v) => (Math.round(v * 100 + 1e-9) / 100).toFixed(2);
   const whole = (v) => String(Math.round(v + 1e-9));
   const gapTxt = (w) => (gapOf(w) < 0.05 ? '0' : one(gapOf(w))) + '°';
   const N = { phiM: one(MAIN.phi), phiS: one(THIN.phi), gap: one(gapOf('thin')), sw: whole(NSW), run: whole(NRUN), ns: whole(NS),
     zM: two(MAIN.Z), zS: two(THIN.Z), iM: two(MAIN.I), iS: two(THIN.I), swPct: whole(NSW / NS * 100), tb0: whole(TB0), tb1: whole(TB1), tm1: whole(TM1),
-    sin30: String(Math.round(Math.sin(30 * DEG) * 10) / 10) };
+    sin30: String(Math.round(Math.sin(30 * DEG) * 10) / 10), sin90: String(Math.round(Math.sin(90 * DEG))), sin0: String(Math.round(Math.sin(0))),
+    half: String(Math.round(Math.sin(30 * DEG) / Math.sin(90 * DEG) * 10) / 10),
+    tanM: String(Math.round(MAIN.X / MAIN.R * 1e4) / 1e4), tanS: String(Math.round(THIN.X / THIN.R * 1e4) / 1e4), per4: whole(120 / POLES), sw75: two(NSW / NS),
+    prod: one(RM * RS), sum: one(RM + RS), par: two(RM * RS / (RM + RS)) };
 
   // ---------- the motor in the picture ----------
   function fresh() { return { on: false, n: 0, heat: 0, humT: 0, trip: '', mf: 0, sf: 0, th: 0, rot: 0 }; }
@@ -225,37 +258,77 @@
 
   // ---------- the lesson's words ----------
   const blk = (t, s) => ({ t: t, s: s });
+  const PUL = [
+    blk('p', 'Why can\'t one winding start a motor? Its field only pulses.'),
+    blk('p', 'You know the three-phase motor. Three currents peak one after another, so the field turns.'),
+    blk('p', 'One winding on one phase has only one current. Its field grows, collapses and reverses along one line.'),
+    blk('p', 'At rest, that pushes the rotor neither way. So it cannot start.'),
+  ];
   const HOW = [
-    blk('p', 'One winding on one phase makes a field that only pulses. It grows, collapses and reverses along one line. At rest, that gives the rotor no push either way.'),
-    blk('p', 'So a *start winding* sits 90 electrical degrees round from the main winding, in parallel with it. It is thin wire with fewer turns. That gives more resistance and less inductance, so its current lags the supply less.'),
-    blk('p', 'The two currents peak at different moments, and the field turns. At about ' + N.swPct + '% speed a *centrifugal switch* drops the start winding out.'),
+    blk('p', 'How do you make the field turn? Add a second winding whose current is out of step.'),
+    blk('p', 'That is the *start winding*. It sits 90 electrical degrees round from the main winding, wired in parallel with it.'),
+    blk('p', 'It is thin wire with fewer turns. That gives more resistance and less inductance. So its current lags the supply less.'),
+    blk('p', 'The two currents now peak at different moments, and the field turns.'),
+  ];
+  const TOA = [
+    blk('p', 'How far does each current lag? Ask the impedance triangle. R, the resistance, runs alongside the angle. X, the reactance, stands opposite it.'),
+    blk('p', 'Use TOA: tan of the angle = opposite ÷ adjacent. Cover T and you see O over A, so X ÷ R.'),
+    blk('p', 'Take example windings. The main winding has R ' + MAIN.R + ' Ω and X ' + MAIN.X + ' Ω, the start winding R ' + THIN.R + ' Ω and X ' + THIN.X + ' Ω.'),
+    blk('p', 'First, the main: ' + MAIN.X + ' ÷ ' + MAIN.R + ' = ' + N.tanM + '. Tan⁻¹ on your calculator gives ' + N.phiM + '°.'),
+    blk('p', 'Next, the start: ' + THIN.X + ' ÷ ' + THIN.R + ' = ' + N.tanS + ', so ' + N.phiS + '°. Last, take one from the other: ' + N.phiM + ' − ' + N.phiS + ' = ' + N.gap + '°.'),
+  ];
+  const SWT = [
+    blk('p', 'When does the start winding drop out? At about ' + N.swPct + '% of the field\'s speed. A *centrifugal switch* on the shaft opens then.'),
+    blk('p', 'The rule: ns = 120 × f ÷ p. The field speed is 120 times the frequency, divided by the number of poles.'),
+    blk('p', 'Take the example motor: ' + V + ' V, ' + HZ + ' Hz, four poles. First, 120 ÷ ' + POLES + ' = ' + N.per4 + '. Next, ' + N.per4 + ' × ' + HZ + ' = ' + N.ns + ' rpm. Last, ' + N.sw75 + ' × ' + N.ns + ' = ' + N.sw + ' rpm.'),
+    blk('p', 'From there the main winding runs it alone. On its fan it settles at ' + N.run + ' rpm.'),
   ];
   const PLAY_TASK = 'Press Start and watch the field\'s tip. Then wind the start winding like the main, and try each switch fault.';
-  const UNDER = 'Assume a ' + V + ' V, ' + HZ + ' Hz, four-pole motor. Its field turns at 120 × ' + HZ + ' ÷ ' + POLES + ' = ' + N.ns + ' rpm. ' +
-    'The switch opens at 75% of that, ' + N.sw + ' rpm. On its fan it runs at ' + N.run + ' rpm. The field\'s tip turns only while the two currents are out of step.';
-  const WARN = 'Spin the rotor is for the picture only: never spin a live motor by hand.';
+  const UNDER = 'The example motor: ' + V + ' V, ' + HZ + ' Hz, four poles. The field\'s tip turns only while the two currents are out of step.';
+  const WARN = 'The Spin the rotor button is for the picture only: never spin a live motor by hand.';
   const PLAY_READ = 'Once started, both windings are fed. Their currents peak ' + N.gap + '° apart, so the field\'s tip traces an ellipse and goes round. The rotor runs up. ' +
     'At ' + N.sw + ' rpm the switch opens and the torque drops a step, from ' + N.tb1 + '% to ' + N.tm1 + '%. ' +
     'The windings\' field now only pulses, but the rotor keeps turning on the main winding and settles at ' + N.run + ' rpm. ' +
     'With the start winding wound like the main, both currents lag ' + N.phiM + '°. The field only pulses, and the motor hums at rest.';
+  const TQ = [
+    blk('p', 'How hard does it push at the start? It hangs on the angle between the two currents.'),
+    blk('p', 'The rule: starting torque goes with I main × I start × sin of the angle. Read it out: the main current, times the start current, times the sine of the gap between them.'),
+    blk('p', 'First, at 90°: sin 90° = ' + N.sin90 + '. Next, at 30°: sin 30° = ' + N.sin30 + '. Last, divide: ' + N.sin30 + ' ÷ ' + N.sin90 + ' = ' + N.half + '. So 30° gives half the push of 90°, for the same currents.'),
+    blk('p', 'At 0° the sine is ' + N.sin0 + '. No push, so it just hums.'),
+  ];
+  const RUN = [
+    blk('p', 'Why does it keep running once the start winding drops out? The main winding\'s field still pushes a turning rotor.'),
+    blk('p', 'Picture the pulsing field as two equal fields, turning opposite ways.'),
+    blk('p', 'At rest they pull equally. The rotor gets no push.'),
+    blk('p', 'Once the rotor turns, the field going its way pulls harder. So it keeps turning, just below synchronous speed.'),
+    blk('p', 'Momentum alone would not do it. The main winding makes real torque.'),
+  ];
   const BEHAVE = [
-    blk('row', 'Starting torque: low, typically 100 to 175% of rated. It goes with both currents and the sine of the angle between them. Sin 30° is ' + N.sin30 + ', against 1 at 90°.'),
+    blk('p', 'What does it do on the job?'),
+    blk('row', 'Starting torque: lower than a capacitor-start motor\'s, typically 100 to 175% of rated.'),
     blk('row', 'Starting current: high, 5 to 10 times rated. Use the maker\'s figure.'),
-    blk('row', 'The switch: opens at about 75 to 80% of full speed, and closes again as it slows.'),
-    blk('row', 'Running: on the main winding alone, just below synchronous speed. A pulsing field acts like two equal fields turning opposite ways. Once the rotor turns, the one going its way pulls harder.'),
+    blk('row', 'The switch: opens at about ' + N.swPct + '% of the field\'s speed, ' + N.sw + ' rpm on the example, and closes again as it slows.'),
+    blk('row', 'Running: on the main winding alone, a little below synchronous speed. The example runs at ' + N.run + ' rpm against ' + N.ns + '.'),
   ];
   const USE = [
+    blk('p', 'Where do you find a split-phase motor?'),
     blk('row', 'Used for: fans, small pumps and other loads that are easy to start, usually up to about 250 W.'),
     blk('row', 'Start winding: short-time rated. Frequent starts, or a slow start on a heavy load, overheat it.'),
     blk('row', 'Hard-to-start loads: too little starting torque. A capacitor-start motor handles those.'),
     blk('safe', 'Explosive atmospheres: never use a centrifugal switch there, or inside a sealed compressor. Its arcing can ignite gas.'),
   ];
   const FAULTS = [
+    blk('p', 'What goes wrong, and how does it show?'),
     blk('safe', 'Safety: isolate, lock off and prove dead. A self-resetting thermal cut-out can restart it at any time.'),
     blk('row', 'Start circuit open: the switch stuck open, or the start winding burnt open. It hums, will not start, then trips.'),
     blk('row', 'Switch stuck closed: it starts, but the start winding stays in. It overheats and can burn out. The overload may trip first.'),
-    blk('row', 'Resistance: the two windings read in parallel, so lower than either. Reading the main winding alone? The start circuit is open.'),
-    blk('row', 'Wrong direction: swap the start winding\'s leads, not the supply.'),
+    blk('row', 'Wrong direction: swap the start winding\'s leads, not the supply. Swapping the supply flips both currents together, so the field still turns the same way; flip only the start winding\'s current and it turns the other way.'),
+  ];
+  const OHM = [
+    blk('p', 'What should your meter read across the supply terminals? At rest the switch is closed. So you read both windings in parallel.'),
+    blk('p', 'Use product over sum, as for any two in parallel. Take example readings: main ' + RM + ' Ω, start ' + RS + ' Ω. These are meter readings: a meter sees only the wire, so it reads less than the triangle\'s R.'),
+    blk('p', 'First, multiply: ' + RM + ' × ' + RS + ' = ' + N.prod + '. Next, add: ' + RM + ' + ' + RS + ' = ' + N.sum + '. Last, divide: ' + N.prod + ' ÷ ' + N.sum + ' = ' + N.par + ' Ω.'),
+    blk('p', 'Read ' + RM + ' Ω and the start circuit is open. Read ' + RS + ' Ω and the main winding is open.'),
   ];
   const words = (list) => list.map((b) => b.s.replace(/\*/g, '')).join('\n\n');
   const C1 = 'So it can stay in and help the motor run', C2 = 'So its current lags the supply less than the main winding\'s', C3 = 'To give it more inductance, so its current lags more';
@@ -263,27 +336,36 @@
 
   // ---------- the lesson: SHOW steps teach, DO steps ask ----------
   const STEPS = [
-    { show: true, name: 'How it works', label: 'How it works', blocks: HOW, text: words(HOW) },
+    { show: true, name: 'One winding only pulses', label: 'Why one winding cannot start it', blocks: PUL, text: words(PUL) },
+    { show: true, name: 'How it works', label: 'The start winding', blocks: HOW, text: words(HOW) },
+    { show: true, name: 'How far each lags', label: 'How far each current lags', blocks: TOA, text: words(TOA) },
+    { show: true, name: 'When the switch opens', label: 'When the start winding drops out', blocks: SWT, text: words(SWT) },
     { show: true, name: 'The turning field', label: 'The turning field', text: PLAY_TASK + '\n\n' + UNDER + ' ' + WARN, read: PLAY_READ, still: () => stillAfterStart() },
     { name: 'Check', label: 'Check on the cause',
       task: 'Why is the start winding wound with thin wire and fewer turns?',
       opts: [C2, C1, C3], want: C2,
-      why: 'More resistance and less inductance give a smaller angle in the impedance triangle. Take example windings. Main: ' + MAIN.R + ' Ω resistance, ' + MAIN.X + ' Ω reactance. ' +
-        'Arctan(' + MAIN.X + ' ÷ ' + MAIN.R + ') = ' + N.phiM + '° behind. Start: ' + THIN.R + ' Ω and ' + THIN.X + ' Ω. Arctan(' + THIN.X + ' ÷ ' + THIN.R + ') = ' + N.phiS + '° behind. That ' + N.gap + '° gap is what makes the field turn. Wound like the main, both lag ' + N.phiM + '°, and the field only pulses.',
+      why: 'First, use TOA: tan of the angle = X ÷ R. Main: tan⁻¹(' + MAIN.X + ' ÷ ' + MAIN.R + ') = ' + N.phiM + '°, so it lags ' + N.phiM + '°. ' +
+        'Next, thin wire and fewer turns give more R and less X. Start: tan⁻¹(' + THIN.X + ' ÷ ' + THIN.R + ') = ' + N.phiS + '°, so it lags only ' + N.phiS + '°. ' +
+        'Last, take one from the other: ' + N.phiM + ' − ' + N.phiS + ' = ' + N.gap + '°. That gap turns the field. Wound like the main, both lag ' + N.phiM + '°, and the field only pulses.',
       slips: ['', 'It is not rated to stay in. Its thin wire carries a high current density and heats fast. So the switch drops it out at about ' + N.swPct + '% speed. Its job is to put its current out of step with the main winding\'s.',
-        'That is the wrong way round. Thin wire and fewer turns can only make it lag less, and that is what puts the two out of step.'] },
+        'Start with TOA: tan of the angle = X ÷ R. Thin wire and fewer turns raise R and cut X, so the angle gets smaller, not bigger.'] },
+    { show: true, name: 'Torque at the start', label: 'How hard it pushes at the start', blocks: TQ, text: words(TQ) },
+    { show: true, name: 'Why it keeps running', label: 'Why it keeps running on one winding', blocks: RUN, text: words(RUN) },
     { show: true, name: 'How it behaves', label: 'How it behaves', blocks: BEHAVE, text: words(BEHAVE) },
     { show: true, name: 'Where it is used', label: 'Where it is used, and its limits', blocks: USE, text: words(USE) },
     { show: true, name: 'Faults and tests', label: 'Faults and tests', blocks: FAULTS, text: words(FAULTS) },
+    { show: true, name: 'Reading the windings', label: 'What the meter should read', blocks: OHM, text: words(OHM) },
     { name: 'Find the fault', label: 'Find the fault',
       task: 'A small fan\'s split-phase motor hums and will not start. After a few seconds its overload trips. The operator says it ran once when he pushed the blades round. What is the likely fault?',
       opts: [F1, F3, F2], want: F2,
-      why: 'With no start current the field only pulses, so it cannot start from rest. Once pushed round, the main winding alone carries it. Never start one by hand. Isolate it, then test the start winding and the switch.',
+      why: 'First, it hums and will not start. So the field only pulses: one of the two windings has no current. ' +
+        'Next, pushed round, it ran. A turning rotor runs on the main winding alone, so the main winding is sound. ' +
+        'Last, that leaves the start circuit: the switch or the start winding. Never start one by hand. Isolate it, then test both.',
       slips: ['With the main winding open it might run up once pushed. But the switch then drops the start winding out, and nothing is left fed. It could not run steadily.',
         'A switch stuck closed keeps the start winding in. That motor starts well, then the start winding overheats. This one cannot start at all.', ''] },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iHow = 0, iPic = 1, iChk = 2, iBeh = 3, iUse = 4, iFlt = 5, iFind = 6, iK = 7;
+  const iPul = 0, iHow = 1, iToa = 2, iSw = 3, iPic = 4, iChk = 5, iTq = 6, iRun = 7, iBeh = 8, iUse = 9, iFlt = 10, iOhm = 11, iFind = 12, iK = 13;
   const S = STEPS.map(() => ({ res: null, pick: null, fb: null }));
   let lastStep = -1, finished = false;
 
@@ -322,12 +404,12 @@
   const coil = (x, y0, humps) => { let d = 'M' + x + ' ' + y0; for (let j = 0; j < humps; j++) d += 'a6 6 0 0 1 0 12'; return d; };
 
   // The stator as a ring: main poles top and bottom (thicker coils), start poles left and right, the rotor cage in the middle.
-  function buildRing(g, cx, cy, k) {
+  function buildRing(g, cx, cy, k, mainOnly) {
     const R = ad(g, 'g', { transform: 'translate(' + cx + ' ' + cy + ') scale(' + k + ')' });
     ad(R, 'path', { d: circ(100) + circ(84), class: 'stat' });
     [[0, 1], [180, 1], [90, 2], [270, 2]].forEach((q) => {
       const P = ad(R, 'g', { transform: 'rotate(' + q[0] + ')' });
-      ad(P, 'rect', q[1] === 1 ? { x: -24, y: -80, width: 48, height: 12, rx: 3, class: 'c1' } : { x: -20, y: -78, width: 40, height: 8, rx: 3, class: 'c2' });
+      if (q[1] === 1 || !mainOnly) ad(P, 'rect', q[1] === 1 ? { x: -24, y: -80, width: 48, height: 12, rx: 3, class: 'c1' } : { x: -20, y: -78, width: 40, height: 8, rx: 3, class: 'c2' });
       ad(P, 'path', { d: POLE_FILL, class: 'pole' });
       ad(P, 'path', { d: POLE_LINE, class: 'pole-o' });
     });
@@ -428,8 +510,7 @@
     ad(g, 'path', { d: 'M81 124L90 129', class: 'w' });
     ad(g, 'polygon', { points: '92 126 110 126 110 150 88 150 88 130', class: 'tag' });
     ad(g, 'circle', { cx: 93, cy: 131, r: 1.8, class: 'jn' });
-    txt(g, 118, 130, 'locked off');
-    txt(g, 118, 146, 'and tagged');
+    txt(g, 99, 168, 'locked off and tagged', 'lb', 'middle');
     ad(g, 'rect', { x: 226, y: 36, width: 24, height: 48, rx: 3, class: 'disp' });
     ad(g, 'path', { d: 'M242.5 48H266.5M242.5 72H266.5', class: 'w' });
     ad(g, 'circle', { cx: 294, cy: 60, r: 30, class: 'body' });
@@ -444,7 +525,189 @@
     g.setAttribute('aria-label', 'The isolator is open, locked off and tagged. An ohmmeter is connected across the motor\'s two supply terminals.');
   }
 
+  // One winding only pulses: the ring with only the main winding fed, its field a two-headed arrow on one line.
+  function buildPul(g) {
+    const cx = 110, cy = 112;
+    buildRing(g, cx, cy, 0.8, true);
+    txt(g, cx, 22, 'main', 'lb', 'middle');
+    txt(g, cx, 214, 'main', 'lb', 'middle');
+    ad(g, 'line', { x1: cx, y1: cy - 30, x2: cx, y2: cy + 30, class: 'fa' });
+    ad(g, 'polygon', { points: [cx, cy - 42, cx - 6, cy - 30, cx + 6, cy - 30].join(' '), class: 'fah' });
+    ad(g, 'polygon', { points: [cx, cy + 42, cx - 6, cy + 30, cx + 6, cy + 30].join(' '), class: 'fah' });
+    txt(g, 206, 50, 'one winding,', 'hd');
+    txt(g, 206, 66, 'one current', 'hd');
+    ['the field grows,', 'collapses and', 'reverses along', 'one line'].forEach((s, j) => txt(g, 206, 96 + 16 * j, s));
+    txt(g, 206, 178, 'at rest: no push', 'hd');
+    txt(g, 206, 194, 'either way', 'hd');
+    g.setAttribute('aria-label', 'The stator ring with only the main winding fed, its poles top and bottom. The field is a two-headed arrow on the main poles\' line: one winding, one current. ' +
+      'The field grows, collapses and reverses along one line. At rest that gives no push either way.');
+  }
+
+  // The TOA triangle (Dan, 7 Dec: "cover whichever one you want"): O at the top, T and A side by side below.
+  function triangle(g, cx, top, w, h, cover, big) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    ad(g, 'path', { d: 'M' + cx + ' ' + top + 'L' + Rt + ' ' + bot + 'L' + L + ' ' + bot + 'Z', class: 'tri' });
+    ad(g, 'line', { x1: cx - w / 4, y1: mid, x2: cx + w / 4, y2: mid, class: 'tri' });
+    ad(g, 'line', { x1: cx, y1: mid, x2: cx, y2: bot, class: 'tri' });
+    const spot = { O: [cx, mid - h * 0.08], T: [cx - w * 0.16, bot - h * 0.14], A: [cx + w * 0.16, bot - h * 0.14] };
+    Object.keys(spot).forEach((k) => {
+      const q = spot[k];
+      if (k === cover) ad(g, 'rect', { x: f1(q[0] - (big ? 14 : 11)), y: f1(q[1] - (big ? 20 : 15)), width: big ? 28 : 22, height: big ? 26 : 20, rx: 4, class: 'cover' });
+      else txt(g, q[0], q[1], k, big ? 'big' : 'hd', 'middle');
+    });
+  }
+  // How far each lags: TOA with T covered, then the two example impedance triangles drawn to one scale.
+  function buildToa(g) {
+    triangle(g, 66, 8, 112, 92, 'T', true);
+    txt(g, 140, 26, 'cover T: O over A', 'tl');
+    txt(g, 140, 50, 'tan = opposite ÷ adjacent', 'hd');
+    txt(g, 140, 74, 'tan = X ÷ R', 'hd');
+    txt(g, 140, 98, 'one over the other: divide', 'mu');
+    txt(g, 4, 132, 'The example windings, drawn to one scale', 'mu');
+    const B = 232, SC = 2.9;
+    [[MAIN, 24, 'main winding'], [THIN, 160, 'start winding']].forEach((c) => {
+      const W = c[0], x0 = c[1], x1 = x0 + W.R * SC, top = B - W.X * SC, r = 20;
+      txt(g, x0, 156, c[2], 'hd');
+      ad(g, 'path', { d: 'M' + x0 + ' ' + B + 'L' + f1(x1) + ' ' + B + 'L' + f1(x1) + ' ' + f1(top) + 'Z', class: 'imp' });
+      ad(g, 'path', { d: 'M' + (x0 + r) + ' ' + B + 'A' + r + ' ' + r + ' 0 0 0 ' + f1(x0 + r * Math.cos(W.phi * DEG)) + ' ' + f1(B - r * Math.sin(W.phi * DEG)), class: 'ang' });
+      txt(g, x1 + 6, (B + top) / 2 + 4, 'X ' + W.X + ' Ω');
+      txt(g, x0, B + 18, 'R ' + W.R + ' Ω');
+      txt(g, x0, B + 36, 'lags ' + one(W.phi) + '°', 'tl');
+    });
+    g.setAttribute('aria-label', 'The TOA triangle: O at the top, T and A side by side below, with T covered. Cover T and O is over A: tan = opposite ÷ adjacent, which is X ÷ R. ' +
+      'Below, the two example impedance triangles to one scale. Main winding: R ' + MAIN.R + ' Ω along the bottom, X ' + MAIN.X + ' Ω up the side, a steep triangle that lags ' + N.phiM + '°. ' +
+      'Start winding: R ' + THIN.R + ' Ω, X ' + THIN.X + ' Ω, a flatter triangle that lags ' + N.phiS + '°.');
+  }
+  // When the switch opens: a speed line from 0 to 1500 rpm.
+  function buildSpd(g) {
+    const X = (n) => 20 + 0.2 * n;
+    ad(g, 'line', { x1: X(0), y1: 59, x2: X(NS), y2: 59, class: 'ax' });
+    ad(g, 'rect', { x: X(0), y: 54, width: X(NSW) - X(0), height: 10, rx: 2, class: 'c2' });
+    ad(g, 'rect', { x: X(NSW), y: 54, width: X(NRUN) - X(NSW), height: 10, rx: 2, class: 'c1' });
+    ad(g, 'line', { x1: X(NS), y1: 22, x2: X(NS), y2: 70, class: 'gd' });
+    ad(g, 'line', { x1: X(NSW), y1: 42, x2: X(NSW), y2: 70, class: 'gd' });
+    ad(g, 'line', { x1: X(NRUN), y1: 50, x2: X(NRUN), y2: 78, class: 'gd' });
+    txt(g, X(NS), 16, N.ns + ' rpm: the field', 'lb', 'end');
+    txt(g, X(NSW) - 4, 36, N.sw + ' rpm: switch opens', 'lb', 'end');
+    txt(g, X(NS), 92, N.run + ' rpm: runs on its fan', 'lb', 'end');
+    txt(g, X(0), 80, '0', 'lb', 'middle');
+    ad(g, 'rect', { x: 20, y: 98, width: 14, height: 9, rx: 2, class: 'c2' });
+    txt(g, 40, 107, 'both windings');
+    ad(g, 'rect', { x: 150, y: 98, width: 14, height: 9, rx: 2, class: 'c1' });
+    txt(g, 170, 107, 'main only');
+    g.setAttribute('aria-label', 'A speed line from 0 to ' + N.ns + ' rpm, the field\'s speed. Both windings are in from 0 to ' + N.sw + ' rpm, where the switch opens. The main winding alone carries it on to ' + N.run + ' rpm, where it runs on its fan.');
+  }
+  function phArrow(g, x0, y0, x1, y1, cls, hcls, hw) {
+    const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, bx = x1 - 10 * ux, by = y1 - 10 * uy;
+    ad(g, 'line', { x1: f1(x0), y1: f1(y0), x2: f1(bx), y2: f1(by), class: cls });
+    ad(g, 'polygon', { points: [x1, y1, bx - hw * uy, by + hw * ux, bx + hw * uy, by - hw * ux].map(f1).join(' '), class: hcls });
+  }
+  // Torque at the start: the two currents at 0°, 30° and 90°, each with its sine and a bar for the push.
+  function buildSin(g) {
+    const BASE = 166, BH = 40;
+    ad(g, 'line', { x1: 10, y1: BASE, x2: 330, y2: BASE, class: 'ax' });
+    [0, 30, 90].forEach((a, k) => {
+      const cx = 57 + 113 * k, ox = cx - 34, oy = 76, sn = Math.sin(a * DEG), r = 18;
+      txt(g, cx, 16, a + '°', 'hd', 'middle');
+      phArrow(g, ox, oy, ox + 60, oy, 'ph1', 'phh1', 6);
+      phArrow(g, ox, oy, ox + 46 * Math.cos(a * DEG), oy - 46 * sn, 'ph2', 'phh2', 4.5);
+      if (a) ad(g, 'path', { d: 'M' + (ox + r) + ' ' + oy + 'A' + r + ' ' + r + ' 0 0 0 ' + f1(ox + r * Math.cos(a * DEG)) + ' ' + f1(oy - r * sn), class: 'ang' });
+      txt(g, cx, 100, 'sin ' + a + '° = ' + (a === 30 ? N.sin30 : a === 90 ? N.sin90 : N.sin0), 'lb', 'middle');
+      if (sn > 1e-9) {
+        ad(g, 'rect', { x: cx - 16, y: f1(BASE - BH * sn), width: 32, height: f1(BH * sn), rx: 2, class: 'sb' });
+        txt(g, cx, BASE - BH * sn - 6, a === 30 ? 'half' : 'full', 'lb', 'middle');
+      } else txt(g, cx, BASE - 6, 'no push', 'mu', 'middle');
+      if (a === 90) { txt(g, ox + 60, oy - 10, 'main', 'lb', 'end'); txt(g, ox + 8, oy - 36, 'start'); }
+    });
+    txt(g, 170, 186, 'push at the start, same two currents', 'mu', 'middle');
+    g.setAttribute('aria-label', 'The main and start currents drawn as arrows from one point, three times: 0°, 30° and 90° apart. Under each, its sine and a bar for the push at the start. ' +
+      'sin 0° = ' + N.sin0 + ': no push. sin 30° = ' + N.sin30 + ': half. sin 90° = ' + N.sin90 + ': full. The two currents are the same each time.');
+  }
+  // An arc with a head at its end, round (cx, cy); angles in degrees, measured clockwise on screen.
+  function arcArrow(g, cx, cy, r, a1, a2, cls, hcls, hw) {
+    const p = (a) => [cx + r * Math.cos(a * DEG), cy + r * Math.sin(a * DEG)], s = p(a1), e = p(a2), cw = a2 > a1;
+    ad(g, 'path', { d: 'M' + f1(s[0]) + ' ' + f1(s[1]) + 'A' + r + ' ' + r + ' 0 0 ' + (cw ? 1 : 0) + ' ' + f1(e[0]) + ' ' + f1(e[1]), class: cls });
+    const t = cw ? [-Math.sin(a2 * DEG), Math.cos(a2 * DEG)] : [Math.sin(a2 * DEG), -Math.cos(a2 * DEG)], n = [Math.cos(a2 * DEG), Math.sin(a2 * DEG)];
+    ad(g, 'polygon', { points: [e[0] + 9 * t[0], e[1] + 9 * t[1], e[0] + hw * n[0], e[1] + hw * n[1], e[0] - hw * n[0], e[1] - hw * n[1]].map(f1).join(' '), class: hcls });
+  }
+  // Why it keeps running: the pulsing field as two equal fields turning opposite ways, at rest and turning.
+  function buildTwo(g) {
+    [[88, 'At rest', 'arc1', 'equal pulls: no push'], [252, 'Turning', 'arc2', 'its own way pulls harder']].forEach((c) => {
+      const cx = c[0], cy = 100;
+      buildRing(g, cx, cy, 0.5);
+      txt(g, cx, 14, c[1], 'hd', 'middle');
+      arcArrow(g, cx, cy, 62, 200, 340, 'arc1', 'fah', 7);
+      arcArrow(g, cx, cy, 62, 160, 20, c[2], 'fah', c[2] === 'arc1' ? 7 : 5);
+      txt(g, cx, 192, c[3], 'lb', 'middle');
+    });
+    arcArrow(g, 252, 100, 12, 200, 340, 'lead', 'jn', 3.5);
+    g.setAttribute('aria-label', 'Two stator rings. The pulsing field is drawn as two equal fields turning opposite ways, one arrow over the top and one round the bottom. ' +
+      'At rest the two arrows are equal: equal pulls, no push. Turning, the rotor goes the top arrow\'s way. That arrow is thick and the other thin: its own way pulls harder.');
+  }
+  // Reading the windings: both windings in parallel between the supply terminals, the switch closed, a meter across them.
+  function buildOhm(g) {
+    txt(g, 4, 20, 'at rest: both windings in parallel', 'mu');
+    ad(g, 'path', { d: 'M64 44H290V60M64 160H290V136M160 44V70M160 130V160M290 80V88', class: 'w' });
+    [[160, 44], [160, 160]].forEach((q) => ad(g, 'circle', { cx: q[0], cy: q[1], r: 2.6, class: 'jn' }));
+    ad(g, 'path', { d: coil(160, 70, 5), class: 'coil1' });
+    txt(g, 174, 96, 'main');
+    txt(g, 174, 112, RM + ' Ω');
+    ad(g, 'circle', { cx: 290, cy: 60, r: 2.6, class: 'jn' });
+    ad(g, 'path', { d: 'M290 60L294 80M284 80H296', class: 'w' });
+    txt(g, 278, 74, 'switch closed', 'lb', 'end');
+    ad(g, 'path', { d: coil(290, 88, 4), class: 'coil2' });
+    txt(g, 278, 110, 'start', 'lb', 'end');
+    txt(g, 278, 126, RS + ' Ω', 'lb', 'end');
+    [44, 160].forEach((y) => ad(g, 'circle', { cx: 60, cy: y, r: 4.5, class: 'term' }));
+    ad(g, 'rect', { x: 4, y: 78, width: 64, height: 50, rx: 6, class: 'body' });
+    ad(g, 'rect', { x: 10, y: 84, width: 52, height: 24, rx: 2, class: 'disp' });
+    txt(g, 36, 101, N.par + ' Ω', 'hd', 'middle');
+    txt(g, 36, 122, 'meter', 'mu', 'middle');
+    ad(g, 'path', { d: 'M20 78C20 62 40 52 56 46M52 128C52 140 56 150 58 156', class: 'lead' });
+    g.setAttribute('aria-label', 'The two supply terminals with both windings across them in parallel: the main winding, ' + RM + ' Ω, and the start winding, ' + RS + ' Ω, with the centrifugal switch closed at rest. A meter across the terminals reads ' + N.par + ' Ω.');
+  }
+
+  // ---------- the worked screens: numbered lines, the whole expression written again after each ----------
+  const WK = {
+    [iToa]: { h: 'tan of the angle = X ÷ R', lines: [
+      ['1  Main: cover T, ' + MAIN.X + ' ÷ ' + MAIN.R + ' = ' + N.tanM, 'angle = tan⁻¹ ' + N.tanM + ' = ' + N.phiM + '°'],
+      ['2  Start: ' + THIN.X + ' ÷ ' + THIN.R + ' = ' + N.tanS, 'angle = tan⁻¹ ' + N.tanS + ' = ' + N.phiS + '°'],
+      ['3  Take one from the other', 'gap = ' + N.phiM + ' − ' + N.phiS + ' = ' + N.gap + '°']] },
+    [iSw]: { h: 'ns = 120 × f ÷ p', lines: [
+      ['1  Put in four poles: 120 ÷ ' + POLES + ' = ' + N.per4, 'ns = ' + N.per4 + ' × f'],
+      ['2  Put in ' + HZ + ' Hz', 'ns = ' + N.per4 + ' × ' + HZ + ' = ' + N.ns + ' rpm'],
+      ['3  Take ' + N.swPct + '% of it', 'switch opens at ' + N.sw75 + ' × ' + N.ns + ' = ' + N.sw + ' rpm']] },
+    [iTq]: { h: 'starting torque goes with I main × I start × sin of the angle', lines: [
+      ['1  At 90°: sin 90° = ' + N.sin90, 'I main × I start × ' + N.sin90],
+      ['2  At 30°: sin 30° = ' + N.sin30, 'I main × I start × ' + N.sin30],
+      ['3  Divide: ' + N.sin30 + ' ÷ ' + N.sin90 + ' = ' + N.half, 'at 30°, half the push of 90°']] },
+    [iOhm]: { h: 'R = (' + RM + ' × ' + RS + ') ÷ (' + RM + ' + ' + RS + ')', lines: [
+      ['1  Multiply: ' + RM + ' × ' + RS + ' = ' + N.prod, 'R = ' + N.prod + ' ÷ (' + RM + ' + ' + RS + ')'],
+      ['2  Add: ' + RM + ' + ' + RS + ' = ' + N.sum, 'R = ' + N.prod + ' ÷ ' + N.sum],
+      ['3  Divide', 'R = ' + N.par + ' Ω']] },
+  };
+  // Built afresh each time the screen opens, so its lines arrive one after another.
+  function paintWork(i) {
+    const w = WK[i], wsx = el('wsteps');
+    wsx.textContent = '';
+    if (!w) return;
+    wsx.appendChild(K.el('p', { class: 'wh' }, w.h));
+    w.lines.forEach((t, k) => {
+      const p = K.el('p', { class: 'arrive', style: 'animation-delay: ' + (0.4 + 0.45 * k).toFixed(2) + 's' });
+      if (t[0]) p.appendChild(K.el('span', { class: 'wt' }, t[0]));
+      p.appendChild(K.el('span', { class: 'w' }, t[1]));
+      wsx.appendChild(p);
+    });
+  }
+
+
+  buildPul(el('pul'));
   buildHw(el('hw'));
+  buildToa(el('toa'));
+  buildSpd(el('spd'));
+  buildSin(el('sinp'));
+  buildTwo(el('two'));
+  buildOhm(el('ohm'));
   buildTq(el('tqs'));
   buildFan(el('fan'));
   buildFlt(el('flt'));
@@ -686,11 +949,12 @@
 
   el('notes').appendChild(K.el('p', { class: 'why' }, UNDER));
   el('notes').appendChild(K.el('p', { class: 'warn-note' }, WARN));
-  const ON = { hwW: [iHow], tqW: [iBeh], fanW: [iUse], fltW: [iFlt], live: [iPic], notes: [iPic], picks: [iChk, iFind], keep: [iK], fin: [iK] };
+  const ON = { pulW: [iPul], hwW: [iHow], toaW: [iToa], spdW: [iSw], sinW: [iTq], twoW: [iRun], tqW: [iBeh], fanW: [iUse], fltW: [iFlt], ohmW: [iOhm],
+    wk: [iToa, iSw, iTq, iOhm], live: [iPic], notes: [iPic], picks: [iChk, iFind], keep: [iK], fin: [iK] };
 
   K.update((p) => {
     const i = at(), d = STEPS[i], st = S[i];
-    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; }
+    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; paintWork(i); }
     Object.keys(ON).forEach((id) => { el(id).hidden = ON[id].indexOf(i) < 0; });
     el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length + ' · ' + d.label;
 
@@ -758,6 +1022,12 @@
       b.s.n === 0 && b.ev.why === 'hum' && K.near(b.ev.trip, 5, 0.02) &&
       c.ev.settle !== null && c.ev.why === 'heat' && K.near(c.ev.trip, 10, 0.02) &&
       !d.ev.trip && d.s.n === NRUN && e.ev.why === 'hum' && K.near(e.ev.trip, 5, 0.02);
+  });
+  K.check('The worked screens: tan⁻¹(18 ÷ 15) = 50.2° and tan⁻¹(13.2 ÷ 36) = 20.1°, so 30.1° apart; 120 ÷ 4 = 30, 30 × 50 = 1500 and 0.75 × 1500 = 1125 rpm; sin 30° ÷ sin 90° = 0.5; 4.5 × 15 = 67.5, 4.5 + 15 = 19.5 and 67.5 ÷ 19.5 = 3.46 Ω', () => {
+    const t = [iToa, iSw, iTq, iOhm].map((i) => WK[i].h + ' ' + WK[i].lines.map((l) => l.join(' ')).join(' ')).join(' ');
+    return N.tanM === '1.2' && N.tanS === '0.3667' && one(Math.atan(1.2) / DEG) === '50.2' && one(Math.atan(0.3667) / DEG) === '20.1' &&
+      N.per4 === '30' && N.sw75 === '0.75' && N.half === '0.5' && N.prod === '67.5' && N.sum === '19.5' && N.par === '3.46' &&
+      ['50.2°', '20.1°', '30.1°', '1500 rpm', '1125 rpm', '0.5', '67.5', '19.5', '3.46 Ω'].every((n) => t.indexOf(n) >= 0) && STEPS.length === 14;
   });
   K.check('Starting torque is proportional to the current magnitudes and the sine of the phase angle difference between the winding currents: sin 30° is half of sin 90°, and 0° gives none', () =>
     K.near(Math.sin(30 * DEG), 0.5, 1e-12) && K.near(Math.sin(90 * DEG), 1, 1e-12) && K.at({ wind: 'main' }).standPct === 0 && K.at({ wind: 'thin' }).standPct > 0,

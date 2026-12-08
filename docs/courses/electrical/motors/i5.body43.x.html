@@ -1,0 +1,1047 @@
+<!-- kind: quantity -->
+<style>
+  [hidden] { display: none !important; }
+  .pz { max-width: 62rem; margin-inline: auto; }
+  .pz > *, #stepbox > * { max-width: 30rem; margin-inline: auto; }
+  .pz > #stepbox, #stepbox > .live { max-width: 62rem; }
+  .pz > * + *, #stepbox > * + * { margin-top: 14px; }
+  .pz .k-stepper .k-label, .pz .k-stepper-nav { display: none; }
+  .pz .count { margin-top: 10px; }
+  .task { font-size: 1.2rem; font-weight: 700; line-height: 1.45; }
+  .task.show { font-size: 1.06rem; font-weight: 400; line-height: 1.6; }
+  .task.show.ask { font-weight: 700; }
+  .task > * + * { margin-top: 10px; }
+  .task .card { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); line-height: 1.5; }
+  .task .card b, .task .warn-note b { font-weight: 700; }
+  .task .warn-note { line-height: 1.5; }
+  .sub { font-size: .95rem; color: var(--k-muted); line-height: 1.5; }
+  .why { line-height: 1.6; }
+  .live { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 14px 28px; align-items: start; }
+  .lcol > * + *, .rcol > * + * { margin-top: 12px; }
+  #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }
+  #outs .k-readout { padding: 8px 8px 10px 10px; }
+  #outs .k-readout-value { font-size: 1.1rem; }
+  .work { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); }
+  .work .wh { margin: 0; font-weight: 700; }
+  .work .wl { margin: 6px 0 0; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .fig { display: block; width: 100%; height: auto; }
+  .fig .lb { font: 500 13px var(--k-font); fill: var(--k-ink); }
+  .fig .hd { font: 700 13px var(--k-font); fill: var(--k-ink); }
+  .fig .mu { font: 500 13px var(--k-font); fill: var(--k-muted); }
+  .fig .stat { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; fill-rule: evenodd; vector-effect: non-scaling-stroke; }
+  .fig .pole { fill: var(--k-panel); }
+  .fig .pole-o { fill: none; stroke: var(--k-strong); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .fig .c1 { fill: var(--k-cat1); }
+  .fig .c2 { fill: var(--k-cat2); }
+  .fig .rot { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .fig .cage { fill: var(--k-muted); }
+  .fig .shaft { fill: var(--k-strong); }
+  .fig .fa { stroke: var(--k-accent2); stroke-width: 4; stroke-linecap: round; }
+  .fig .fah { fill: var(--k-accent2); }
+  .fig .tr { stroke: var(--k-accent2); stroke-width: 3; stroke-linecap: round; }
+  .fig .tp { fill: none; stroke: var(--k-accent2); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .fig .w { fill: none; stroke: var(--k-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .cap { fill: none; stroke: var(--k-ink); stroke-width: 3; stroke-linecap: round; }
+  .fig .coil1 { fill: none; stroke: var(--k-cat1); stroke-width: 3.2; stroke-linecap: round; }
+  .fig .coil2 { fill: none; stroke: var(--k-cat2); stroke-width: 1.6; stroke-linecap: round; }
+  .fig .jn { fill: var(--k-ink); }
+  .fig .src { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .ang { fill: none; stroke: var(--k-muted); stroke-width: 1.5; }
+  .fig .ref { stroke: var(--k-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .fig .ph1 { stroke: var(--k-cat1); stroke-width: 4; stroke-linecap: round; }
+  .fig .ph2 { stroke: var(--k-cat2); stroke-width: 2.4; stroke-linecap: round; }
+  .fig .phh1 { fill: var(--k-cat1); }
+  .fig .phh2 { fill: var(--k-cat2); }
+  .fig .ax { fill: none; stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .grid { stroke: var(--k-line); stroke-width: 1; }
+  .fig .tq { fill: none; stroke: var(--k-accent2); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .fig .mk { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 2; }
+  .fig .ldr { stroke: var(--k-muted); stroke-width: 1.2; }
+  .fig .dot { fill: var(--k-accent2); stroke: var(--k-panel); stroke-width: 2; }
+  .fig .bm { fill: var(--k-muted); }
+  .fig .ba { fill: var(--k-accent2); }
+  .fig .body { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .fig .fin { stroke: var(--k-line); stroke-width: 2; }
+  .fig .shf { stroke: var(--k-strong); stroke-width: 6; stroke-linecap: round; }
+  .fig .hdl { fill: var(--k-strong); }
+  .fig .lock { fill: var(--k-warn); }
+  .fig .shk { fill: none; stroke: var(--k-strong); stroke-width: 3; }
+  .fig .tag { fill: var(--k-panel); stroke: var(--k-warn); stroke-width: 2; }
+  .fig .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .res { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.8; }
+  .fig .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .fig .cover { fill: var(--k-accent2); }
+  .fig .big { font: 700 20px var(--k-font); fill: var(--k-ink); }
+  .fig .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .fig .rung { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
+  .fig .lcd { fill: var(--k-sunk); stroke: var(--k-strong); stroke-width: 1.2; }
+  .fig .arc1 { fill: none; stroke: var(--k-accent2); stroke-width: 4; stroke-linecap: round; }
+  .fig .arc2 { fill: none; stroke: var(--k-muted); stroke-width: 2; stroke-linecap: round; }
+  .fig .ah2 { fill: var(--k-muted); }
+  .fig .arrive { animation: fade-in .35s ease-out both; }
+  /* The worked lines: a numbered step in small words, then the whole expression written again. */
+  #wk { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); }
+  #wsteps > * + * { margin-top: 8px; }
+  #wsteps p { margin: 0; line-height: 1.45; }
+  #wsteps .wt { display: block; font-size: .92rem; color: var(--k-muted); }
+  #wsteps .w { display: block; font-weight: 600; }
+  #wsteps .wh { font-weight: 700; }
+  #wsteps p.arrive { animation: screen-in .35s ease-out both; }
+  html.k-testing #wsteps p.arrive, html.k-testing .fig .arrive { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #wsteps p.arrive, .fig .arrive { animation: none; } }
+  .picks { display: flex; flex-direction: column; gap: 10px; }
+  .picks .k-btn { width: 100%; min-height: 56px; height: auto; font-size: 1.02rem; line-height: 1.35; white-space: normal; text-align: left; padding: 10px 14px; }
+  .picks .k-btn.is-right { border-color: var(--k-good); color: var(--k-good); box-shadow: inset 0 0 0 1px var(--k-good); }
+  .picks .k-btn.is-wrong { border-color: var(--k-warn); color: var(--k-warn); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .row .k-btn { flex: 1 1 9rem; min-height: 48px; }
+  .fb { padding: 12px 14px; border-radius: 12px; background: var(--k-panel); border: 1.5px solid var(--k-line); line-height: 1.5; }
+  .fb.ok { box-shadow: inset 4px 0 0 var(--k-good); }
+  .fb.bad { box-shadow: inset 4px 0 0 var(--k-warn); }
+  .fb > * + * { margin-top: 6px; }
+  .fb .v { font-weight: 700; font-size: 1.05rem; }
+  .fb.ok .v { color: var(--k-good); }
+  .fb .ans { font-weight: 700; }
+  #stepbox.enter { animation: screen-in .35s ease-out both; }
+  .fb { animation: fade-in .25s ease-out both; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  html.k-testing .fb, html.k-testing #stepbox.enter { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, .fb { animation: none; } }
+  /* On a phone: ring, phasors, the slider, the plot, then the readouts and the note. */
+  @media (max-width: 38rem) {
+    .live .lcol, .live .rcol { display: contents; }
+    #ring { order: 1; } #ph { order: 2; } #ctl { order: 3; } #plot { order: 4; } #outs { order: 5; } #say { order: 6; } #notes { order: 7; }
+  }
+</style>
+
+<div class="pz" id="pz">
+  <div id="prog"></div>
+  <p class="k-label count" id="count"></p>
+  <div id="stepbox">
+    <div id="hwW"><svg class="fig" id="hw" viewBox="0 0 340 334" width="100%" role="img" aria-label=""></svg></div>
+    <div id="barW"><svg class="fig" id="bars" viewBox="0 0 340 178" width="100%" role="img" aria-label=""></svg></div>
+    <div id="useW"><svg class="fig" id="use" viewBox="0 0 340 140" width="100%" role="img" aria-label=""></svg></div>
+    <div id="angW"><svg class="fig" id="angs" viewBox="0 0 340 172" width="100%" role="img" aria-label=""></svg></div>
+    <div id="ldW"><svg class="fig" id="ladder" viewBox="0 0 340 112" width="100%" role="img" aria-label=""></svg></div>
+    <div id="izW"><svg class="fig" id="iz" viewBox="0 0 340 152" width="100%" role="img" aria-label=""></svg></div>
+    <div id="apW"><svg class="fig" id="ap" viewBox="0 0 340 172" width="100%" role="img" aria-label=""></svg></div>
+    <div id="runW"><svg class="fig" id="run" viewBox="0 0 340 172" width="100%" role="img" aria-label=""></svg></div>
+    <div id="relW"><svg class="fig" id="rel" viewBox="0 0 340 186" width="100%" role="img" aria-label=""></svg></div>
+    <div id="fltW"><svg class="fig" id="flt" viewBox="0 0 340 176" width="100%" role="img" aria-label=""></svg></div>
+    <div id="tauW"><svg class="fig" id="tau" viewBox="0 0 340 118" width="100%" role="img" aria-label=""></svg></div>
+    <div id="mtrW"><svg class="fig" id="mtr" viewBox="0 0 340 176" width="100%" role="img" aria-label=""></svg></div>
+    <div class="task" id="task"></div>
+    <p class="sub" id="sub"></p>
+    <div id="wk"><div id="wsteps"></div></div>
+    <div class="live" id="live">
+      <div class="lcol">
+        <svg class="fig" id="ring" viewBox="0 0 340 206" width="100%" role="img" aria-label=""></svg>
+        <svg class="fig" id="ph" viewBox="0 0 340 140" width="100%" role="img" aria-label=""></svg>
+        <div class="k-controls" id="ctl"></div>
+      </div>
+      <div class="rcol">
+        <svg class="fig" id="plot" viewBox="0 0 340 232" width="100%" role="img" aria-label=""></svg>
+        <div class="k-readouts" id="outs"></div>
+        <p class="say" id="say"></p>
+        <div class="notes" id="notes"></div>
+      </div>
+    </div>
+    <div class="picks" id="picks"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div id="keep"></div>
+    <div class="row" id="fin"></div>
+    <p class="say" id="donefb"></p>
+  </div>
+  <div class="row nav" id="nav"></div>
+</div>
+
+<script>
+  const el = (id) => document.getElementById(id);
+  const DEG = Math.PI / 180;
+  const REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const IDC = 'https://www.idc-online.com/technical_references/pdfs/electrical_engineering/Learn_about_Capacitor_Start.pdf';
+
+  // ---------- the rule ----------
+  // Lesson 4's example motor: 230 V, 50 Hz, the same two windings (example values, not a maker's rating).
+  const V = 230, HZ = 50, SLOW = 50;
+  const RM = 15, XM = 18, RS = 36, XS = 13.2;
+  // A winding alone: Z = √(R² + X²), current = 230 ÷ Z, angle behind the supply = arctan(X ÷ R).
+  function winding(R, X) { const Z = Math.sqrt(R * R + X * X); return { I: V / Z, phi: Math.atan(X / R) / DEG, Z: Z }; }
+  const MAIN = winding(RM, XM), S0 = winding(RS, XS);
+  const GAP0 = MAIN.phi - S0.phi;
+  const DEN = S0.I * Math.sin(GAP0 * DEG);                    // split-phase: Is × sin(angle), the 1.00 of the ratio
+  // Line current: the two winding currents added as phasors (angles behind the supply).
+  const lineOf = (Is, ps) => Math.hypot(MAIN.I * Math.cos(MAIN.phi * DEG) + Is * Math.cos(ps * DEG), MAIN.I * Math.sin(MAIN.phi * DEG) + Is * Math.sin(ps * DEG));
+  const LINE0 = lineOf(S0.I, S0.phi);
+  // The start branch: the start winding and the capacitor in series. Xc = 1 ÷ (2π × f × C); net X = X − Xc.
+  function calc(C) {
+    const Xc = 1 / (2 * Math.PI * HZ * C * 1e-6), net = XS - Xc, Z = Math.sqrt(RS * RS + net * net), Is = V / Z;
+    const ps = Math.atan(net / RS) / DEG;                        // behind the supply; negative means ahead
+    const ang = MAIN.phi - ps;                                   // the main's angle behind plus the start's angle ahead
+    return { Xc: Xc, net: net, Z: Z, Is: Is, ps: ps, ang: ang, ratio: Is * Math.sin(ang * DEG) / DEN, line: lineOf(Is, ps) };
+  }
+  // Where the currents are 90° apart (the angle closes as C grows), and where the torque peaks.
+  const C90 = (function () { let lo = 20, hi = 300; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (calc(m).ang > 90) lo = m; else hi = m; } return (lo + hi) / 2; })();
+  const CPK = (function () { let b = 20, br = -1; for (let c = 20; c <= 300; c += 0.05) { const r = calc(c).ratio; if (r > br) { br = r; b = c; } } return b; })();
+
+  const one = (v) => (Math.round(v * 10 + 1e-9) / 10).toFixed(1);
+  const two = (v) => (Math.round(v * 100 + 1e-9) / 100).toFixed(2);
+  const three = (v) => (Math.round(v * 1000 + 1e-9) / 1000).toFixed(3);
+  const whole = (v) => String(Math.round(v + 1e-9));
+  const minus = (s) => s.replace('-', '−');
+  const E100 = calc(100), E120 = calc(120), E20 = calc(20), E300 = calc(300), E200 = calc(200);
+  // The typical angles: about 30° apart for split-phase, about 80° with the capacitor.
+  const A_SPLIT = 30, A_CAP = 80;
+  const SIN = { s80: two(Math.sin(A_CAP * DEG)), s30: two(Math.sin(A_SPLIT * DEG)) };
+  SIN.r = two(+SIN.s80 / +SIN.s30);
+  // Discharging the start capacitor: about 20 kΩ across it for five time constants, τ = R × C, on a 250 µF example.
+  const R_DIS_K = 20, C_DIS_U = 250, N_TAU = 5;
+  const grp = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const DIS = (function () {
+    const R = R_DIS_K * 1000, Cm = C_DIS_U / 1000, C = Cm / 1000, tau = R * C;
+    return { R: grp(R), Cm: String(Cm), C: String(C), tau: whole(tau), hold: whole(N_TAU * +whole(tau)) };
+  })();
+  // The prefix ladder at 100 µF: ÷ 1000 a rung, µF to mF to F.
+  const LAD = { u: '100', m: String(100 / 1000), f: String(100 / 1000 / 1000) };
+  const N = { iM: two(MAIN.I), phiM: one(MAIN.phi), iS0: two(S0.I), gap0: one(GAP0), line0: one(LINE0),
+    c90: whole(C90), r90: two(calc(C90).ratio), cpk: String(Math.round(CPK / 5) * 5), rpk: two(calc(CPK).ratio), a120: one(E120.ang),
+    is100: two(E100.Is), ps100: one(-E100.ps), a100: one(E100.ang), r100: two(E100.ratio), line100: one(E100.line), a200: one(E200.ang), r200: two(E200.ratio) };
+
+  // The working at 100 µF, line by line, each line from the rounded figures before it.
+  const W = (function () {
+    const C = 100, F = C / 1e6;   // 0.0001 exactly (100 × 1e-6 would print 0.00009999999999999999)
+    const xc = two(1 / (2 * Math.PI * HZ * F)), net = two(XS - +xc), z2 = two(RS * RS + net * net), z = two(Math.sqrt(+z2)), is = two(V / +z);
+    const ps = one(Math.atan(Math.abs(+net) / RS) / DEG), ang = one(+net < 0 ? +N.phiM + +ps : +N.phiM - +ps);
+    const s = three(Math.sin(+ang * DEG)), s0 = three(Math.sin(+N.gap0 * DEG)), num = two(+is * +s), den = two(+N.iS0 * +s0), ratio = two(+num / +den);
+    const abs = two(Math.abs(+net));
+    // Each winding alone, from its R and X, rounded as printed.
+    const zm = two(Math.hypot(RM, XM)), im = two(V / +zm), pm = one(Math.atan(XM / RM) / DEG);
+    const zs = two(Math.hypot(RS, XS)), is0 = two(V / +zs), p0 = one(Math.atan(XS / RS) / DEG), g0 = one(+pm - +p0);
+    return { F: String(F), xc: xc, net: minus(net), abs: abs, z2: z2, z: z, is: is, ps: ps, ang: ang, s: s, s0: s0, num: num, den: den, ratio: ratio,
+      zm: zm, im: im, pm: pm, zs: zs, is0: is0, p0: p0, g0: g0,
+      lines: [
+        'Lesson 4\'s motor. Only the capacitor is new. Starting torque goes with Im × Is × sin(angle between them).',
+        'Main: Z = √(' + RM + '² + ' + XM + '²) = ' + zm + ' Ω, so ' + V + ' ÷ ' + zm + ' = ' + im + ' A, arctan(' + XM + ' ÷ ' + RM + ') = ' + pm + '° behind',
+        'Start, no capacitor: Z = √(' + RS + '² + ' + XS + '²) = ' + zs + ' Ω, so ' + V + ' ÷ ' + zs + ' = ' + is0 + ' A, arctan(' + XS + ' ÷ ' + RS + ') = ' + p0 + '° behind',
+        'Angle, no capacitor = ' + pm + ' − ' + p0 + ' = ' + g0 + '°',
+        'Xc = 1 ÷ (2π × ' + HZ + ' × ' + String(F) + ') = ' + xc + ' Ω',
+        'Net X = ' + XS + ' − ' + xc + ' = ' + minus(net) + ' Ω',
+        'Z = √(' + RS + '² + ' + abs + '²) = √' + z2 + ' = ' + z + ' Ω',
+        'Is = ' + V + ' ÷ ' + z + ' = ' + is + ' A, ahead by arctan(' + abs + ' ÷ ' + RS + ') = ' + ps + '°',
+        'Angle = ' + N.phiM + ' + ' + ps + ' = ' + ang + '°',
+        'The main current is ' + N.iM + ' A in both cases, so it cancels.',
+        'Torque ratio = (' + is + ' × sin ' + ang + '°) ÷ (' + N.iS0 + ' × sin ' + N.gap0 + '°)',
+        '= (' + is + ' × ' + s + ') ÷ (' + N.iS0 + ' × ' + s0 + ') = ' + num + ' ÷ ' + den + ' = ' + ratio,
+        'Line current: the two winding currents added as phasors. ' + N.line0 + ' A without the capacitor, ' + N.line100 + ' A with 100 µF.',
+      ] };
+  })();
+
+  // ---------- the lesson's words ----------
+  const blk = (t, s) => ({ t: t, s: s });
+  const R1 = 'Leading the voltage by 90°', R2 = 'Lagging the voltage by 90°', R3 = 'In step with the voltage';
+  const HOW = [
+    blk('p', 'What is a capacitor-start motor? It is lesson 4\'s split-phase motor with one part added: a *start capacitor* in series with the start winding.'),
+    blk('p', 'The rule: the capacitor makes the start current lead the supply. The main current still lags.'),
+    blk('p', 'Remember CIVIL: in a C, I leads V. The capacitor\'s reactance is bigger than the winding\'s inductive reactance. So the whole start branch acts as a capacitor.'),
+    blk('p', 'At about 75 to 80% speed the switch drops out the start winding and the capacitor together.'),
+  ];
+  const TORQ = [
+    blk('p', 'Why does a leading start current help? It opens the angle between the two currents.'),
+    blk('p', 'The rule: starting torque goes with Im × Is × sin(angle). Read it out: the main current, times the start current, times the sine of the angle between them.'),
+    blk('p', 'Split-phase currents sit only 25 to 30° apart. With the capacitor they sit about ' + A_CAP + '° apart.'),
+    blk('p', 'First, sin ' + A_CAP + '° = ' + SIN.s80 + '. Next, sin ' + A_SPLIT + '° = ' + SIN.s30 + '. Last, divide: ' + SIN.s80 + ' ÷ ' + SIN.s30 + ' = ' + SIN.r + '. The wider angle alone nearly doubles the torque.'),
+  ];
+  const XCW = [
+    blk('p', 'Lesson 4\'s start winding has resistance R = ' + RS + ' Ω and reactance X = ' + XS + ' Ω. Only the capacitor is new.'),
+    blk('p', 'Now work it at 100 µF. The capacitor\'s reactance is Xc = 1 ÷ (2π × f × C). Read it out: one over two pi, times the frequency, times the capacitance in farads.'),
+    blk('p', 'Use the prefix ladder for C. Each rung is × 1000: step up to the bigger unit and divide the number by 1000.'),
+    blk('p', 'First, step up twice: ' + LAD.u + ' µF = ' + LAD.m + ' mF = ' + W.F + ' F. Next, Xc = 1 ÷ (2π × ' + HZ + ' × ' + W.F + ') = ' + W.xc + ' Ω. Last, take it off the winding\'s ' + XS + ' Ω: ' + XS + ' − ' + W.xc + ' = ' + W.net + ' Ω. Negative means the branch acts as a capacitor.'),
+  ];
+  const ISW = [
+    blk('p', 'Next, the start current. Ohm\'s law works here with Z, the impedance, in place of R. So use the triangle: V on top, I and Z side by side below.'),
+    blk('p', 'First, find Z with Pythagoras: √(' + RS + '² + ' + W.abs + '²) = √' + W.z2 + ' = ' + W.z + ' Ω. Next, cover I. V sits over Z, so divide: ' + V + ' ÷ ' + W.z + ' = ' + W.is + ' A.'),
+    blk('p', 'Last, find its angle with TOA: tan = opposite ÷ adjacent. arctan(' + W.abs + ' ÷ ' + RS + ') = ' + W.ps + '°, ahead of the supply.'),
+  ];
+  const TQW = [
+    blk('p', 'Last, compare with split-phase. From lesson 4, the main current is ' + N.iM + ' A, ' + N.phiM + '° behind. Without the capacitor, the start current was ' + N.iS0 + ' A, and the two currents sat ' + N.gap0 + '° apart. Im is the same both times, so it cancels: ratio = (' + W.is + ' × sin angle) ÷ (' + N.iS0 + ' × sin ' + N.gap0 + '°).'),
+    blk('p', 'First, add the angles. One is behind and one ahead: ' + N.phiM + ' + ' + W.ps + ' = ' + W.ang + '°. Next, the sines: sin ' + W.ang + '° = ' + W.s + ' and sin ' + N.gap0 + '° = ' + W.s0 + '.'),
+    blk('p', 'Last, divide: (' + W.is + ' × ' + W.s + ') ÷ (' + N.iS0 + ' × ' + W.s0 + ') = ' + W.num + ' ÷ ' + W.den + ' = ' + W.ratio + '. That is ' + W.ratio + ' times the split-phase torque.'),
+  ];
+  const PLAY_TASK = 'Guess first: what does a capacitor twice the size do to the torque? Then drag it and watch the angle and the torque.';
+  const UNDER = 'The most torque comes near ' + N.cpk + ' µF, with the currents ' + N.a120 + '° apart, not 90°. Example values, not a maker\'s.';
+  const PLAY_READ = 'At 100 µF the start current is ' + N.is100 + ' A, ' + N.ps100 + '° ahead of the supply. The main current lags by ' + N.phiM + '°. ' +
+    'So they are ' + N.a100 + '° apart, and the field\'s tip traces a wide ellipse. Starting torque is ' + N.r100 + ' times split-phase. The line current falls from ' +
+    N.line0 + ' A to ' + N.line100 + ' A. Twice the capacitor, 200 µF, closes the angle to ' + N.a200 + '°. The torque falls to ' + N.r200 + '. ' +
+    'A smaller capacitor opens the angle to 90° near ' + N.c90 + ' µF, then past 90°. ' +
+    'But it starves the start winding of current. The torque peaks near ' + N.cpk + ' µF.';
+  const BEHAVE = [
+    blk('p', 'How does it compare with split-phase at the instant of starting?'),
+    blk('row', 'Starting torque: High. Around three times full-load torque in a heavy-duty design. The example gives ' + N.r100 + ' times split-phase.'),
+    blk('row', 'Starting current: Lower than split-phase. In the example, ' + N.line100 + ' A against ' + N.line0 + ' A.'),
+    blk('row', 'The switch: Opens at about 75 to 80% speed.'),
+  ];
+  const RUN = [
+    blk('p', 'What keeps it turning once the switch opens? Torque from the main winding, not momentum.'),
+    blk('p', 'The main winding alone makes a pulsing field. It acts like two equal fields turning opposite ways.'),
+    blk('p', 'At rest they pull equally. That is why it needs the start winding. Once the rotor turns, the field going its way pulls harder.'),
+    blk('p', 'So it runs on the main winding alone, just below synchronous speed.'),
+  ];
+  const USE = [
+    blk('p', 'Where do you find it?'),
+    blk('row', 'Used for: Compressors, pumps, conveyors and other hard-to-start loads. Also loads that take a while to run up.'),
+    blk('row', 'Its limit: The start capacitor is short-time rated. Frequent starts overheat it until it fails.'),
+  ];
+  const TWO = [
+    blk('p', 'Two related motors grow from this one. Each keeps a capacitor in the start winding after the start.'),
+    blk('row', 'Capacitor-start capacitor-run: What if a small capacitor stays in? It starts on a large capacitor, as here. After the start, a smaller run capacitor stays in. So it runs on less current. Most larger single-phase motors are built this way.'),
+    blk('row', 'Permanent split capacitor: What if one capacitor stays in, with no switch at all? Its starting torque is low, and so is its starting current.'),
+  ];
+  const SAFE = [
+    blk('safe', 'Safety first: Isolate, lock off and prove dead. Then discharge the start capacitor.'),
+    blk('p', 'How long must you hold a resistor across it? One time constant, *τ*, said tau, is R × C seconds. Five of them drain it almost completely.'),
+    blk('p', 'The rule: hold about ' + R_DIS_K + ' kΩ, 5 W across it for ' + (N_TAU === 5 ? 'five' : N_TAU) + ' time constants.'),
+    blk('p', 'τ = R × C is a triangle, like V = I × R. Cover τ: R and C sit side by side, so multiply.'),
+    blk('p', 'Take a ' + C_DIS_U + ' µF start capacitor, an example value. First, put both on the ladder: ' + R_DIS_K + ' kΩ = ' + DIS.R + ' Ω, and ' + C_DIS_U + ' µF = ' + DIS.Cm + ' mF = ' + DIS.C + ' F. ' +
+      'Next, write in the numbers: hold = ' + N_TAU + ' × ' + DIS.R + ' × ' + DIS.C + '. Then multiply R by C: ' + DIS.R + ' × ' + DIS.C + ' = ' + DIS.tau + ' s, so hold = ' + N_TAU + ' × ' + DIS.tau + ' = ' + DIS.hold + ' s. ' +
+      'Last, confirm with your meter that it is discharged.'),
+  ];
+  const FAULTS = [
+    blk('p', 'What does each fault look like?'),
+    blk('row', 'Capacitor open or weak: Poor starting torque. It may hum and not start. That usually trips the overload.'),
+    blk('row', 'Capacitor shorted: The winding may burn out.'),
+    blk('row', 'Look: Bulging, leaking, cracked or scorched means it has failed.'),
+    blk('row', 'Measure: Its µF against its marking. A start capacitor should read within ±10 to ±20% of its marking. Outside that, it has failed.'),
+    blk('row', 'The switch: Stuck open or closed, as in lesson 4.'),
+  ];
+  const words = (list) => list.map((b) => b.s.replace(/\*/g, '')).join('\n\n');
+  const C1 = 'Left in, it would stop the motor running', C2 = 'It is a start capacitor, rated only for short bursts', C3 = 'Left in, it would spoil the power factor';
+  const F1 = 'The main winding is open', F2 = 'The start capacitor has failed', F3 = 'The overload is set too low';
+
+  // ---------- the lesson: SHOW steps teach, DO steps ask ----------
+  const STEPS = [
+    { name: 'Do you still have it?', label: 'Do you still have it?',
+      task: 'A capacitor sits across an AC supply. Where is its current, compared with the voltage across it?',
+      opts: [R1, R2, R3], want: R1,
+      why: 'First, recall CIVIL. Next, read its C part: in a C, I leads V, by 90°. Last, put a capacitor in series with a winding. That winding\'s current can then lead the supply too. That is how this motor gets its strong start.',
+      slips: ['', 'That is an inductor: in an L, V leads I. A capacitor works the other way. Its current leads its voltage by 90°.', 'That is a resistor. A capacitor\'s current leads its voltage by 90°.'] },
+    { show: true, name: 'How it works', label: 'How it works', blocks: HOW, text: words(HOW) },
+    { show: true, name: 'Why the angle matters', label: 'Why the angle matters', blocks: TORQ, text: words(TORQ) },
+    { show: true, name: 'The capacitor worked', label: 'The capacitor, worked', blocks: XCW, text: words(XCW) },
+    { show: true, name: 'The start current worked', label: 'The start current, worked', blocks: ISW, text: words(ISW) },
+    { show: true, name: 'The torque worked', label: 'The torque, worked', blocks: TQW, text: words(TQW) },
+    { show: true, name: 'A capacitor in the start winding', label: 'A capacitor in the start winding', text: PLAY_TASK + '\n\n' + UNDER, read: PLAY_READ, still: () => stillAt100() },
+    { name: 'Check', label: 'Check on the cause',
+      task: 'The capacitor nearly doubles the starting torque. Why does the switch still take it out at speed?',
+      opts: [C1, C2, C3], want: C2,
+      why: 'First, the start winding is short-time rated, as in lesson 4. Next, so is the start capacitor. It is an electrolytic type, built for short starting bursts, not continuous duty. Last, left in, it would overheat and fail. So the switch takes both out at speed.',
+      slips: ['It would not stop it. Some motors run with a capacitor in all the time. Theirs is a smaller one, rated to stay in. This one is not rated to stay in.', '',
+        'A run capacitor of the right size helps running. It does not spoil it. That is why some motors keep a small one in. The start capacitor is far bigger, and it is not rated to stay in.'] },
+    { show: true, name: 'How it behaves', label: 'How it behaves', blocks: BEHAVE, text: words(BEHAVE) },
+    { show: true, name: 'What keeps it running', label: 'What keeps it running', blocks: RUN, text: words(RUN) },
+    { show: true, name: 'Where it is used', label: 'Where it is used, and its limits', blocks: USE, text: words(USE) },
+    { show: true, name: 'Two related motors', label: 'Two related motors', blocks: TWO, text: words(TWO) },
+    { show: true, name: 'Discharge it safely', label: 'Discharge it safely', blocks: SAFE, text: words(SAFE) },
+    { show: true, name: 'Faults and tests', label: 'Faults and tests', blocks: FAULTS, text: words(FAULTS) },
+    { name: 'Find the fault', label: 'Find the fault',
+      task: 'A compressor\'s capacitor-start motor hums and trips its overload when it tries to start. The start capacitor\'s top is bulging. What is the likely fault?',
+      opts: [F1, F2, F3], want: F2,
+      why: 'First, a bulging top means the capacitor has failed. Next, a failed capacitor gives poor starting torque. So the motor sits at a high current until the overload trips. Last, isolate, discharge and measure it against its marking. Replace it, then check the switch and windings.',
+      slips: ['An open main winding would not make the capacitor bulge. Rule it out on test: measure the main winding\'s resistance. An open winding reads open circuit.', '',
+        'The overload is doing its job. A motor that cannot start draws a high current until it trips. Raising the setting only puts the windings at risk.'] },
+    { kind: 'summary', name: 'Keep this', label: 'Keep this' },
+  ];
+  const iR = 0, iHow = 1, iAng = 2, iXc = 3, iIs = 4, iTq = 5, iPic = 6, iChk = 7, iBeh = 8, iRun = 9, iUse = 10, iTwo = 11, iSafe = 12, iFlt = 13, iFind = 14, iK = 15;
+  const S = STEPS.map(() => ({ res: null, pick: null, fb: null }));
+  let lastStep = -1, finished = false;
+
+  // Text with key terms (*term*) highlighted in amber (the <mark> element), built with K.el, never innerHTML.
+  function addText(node, s) {
+    String(s || '').split(/(\*[^*]+\*)/).forEach((b) => {
+      if (!b) return;
+      if (b.length > 2 && b.charAt(0) === '*' && b.charAt(b.length - 1) === '*') node.appendChild(K.el('mark', null, b.slice(1, -1)));
+      else node.appendChild(document.createTextNode(b));
+    });
+    return node;
+  }
+  function write(node, s) { node.textContent = ''; return addText(node, s); }
+  function blocks(node, list) {
+    node.textContent = '';
+    list.forEach((b, k) => {
+      if (k) node.appendChild(document.createTextNode(' '));
+      let e;
+      if (b.t === 'row' || b.t === 'safe') {
+        const cut = b.s.indexOf(': ');
+        e = K.el('p', { class: b.t === 'safe' ? 'warn-note' : 'card' }, K.el('b', null, b.s.slice(0, cut + 1)), ' ');
+        addText(e, b.s.slice(cut + 2));
+      } else e = addText(K.el('p'), b.s);
+      node.appendChild(e);
+    });
+  }
+
+  // ---------- drawing helpers ----------
+  function ad(g, tag, attrs, text) { const n = K.svg(tag, attrs); if (text != null) n.textContent = text; g.appendChild(n); return n; }
+  function txt(g, x, y, s, cls, anchor) { return ad(g, 'text', { x: x, y: y, class: cls || 'lb', 'text-anchor': anchor || 'start' }, s); }
+  function set(n, attrs) { Object.keys(attrs).forEach((k) => n.setAttribute(k, attrs[k])); }
+  const f1 = (v) => (+v).toFixed(1);
+  const circ = (r) => 'M' + (-r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0Z';
+  const POLE_FILL = 'M-13 -88V-68L-25.6 -57.6L-23.6 -53A58 58 0 0 1 23.6 -53L25.6 -57.6L13 -68V-88Z';
+  const POLE_LINE = 'M-13 -84.6V-68L-25.6 -57.6L-23.6 -53A58 58 0 0 1 23.6 -53L25.6 -57.6L13 -68V-84.6';
+  const coil = (x, y0, humps) => { let d = 'M' + x + ' ' + y0; for (let j = 0; j < humps; j++) d += 'a6 6 0 0 1 0 12'; return d; };
+
+  // The stator as a ring: main poles top and bottom (thicker coils), start poles left and right, the rotor cage in the middle.
+  function buildRing(g, cx, cy, k) {
+    const R = ad(g, 'g', { transform: 'translate(' + cx + ' ' + cy + ') scale(' + k + ')' });
+    ad(R, 'path', { d: circ(100) + circ(84), class: 'stat' });
+    [[0, 1], [180, 1], [90, 2], [270, 2]].forEach((q) => {
+      const P = ad(R, 'g', { transform: 'rotate(' + q[0] + ')' });
+      ad(P, 'rect', q[1] === 1 ? { x: -24, y: -80, width: 48, height: 12, rx: 3, class: 'c1' } : { x: -20, y: -78, width: 40, height: 8, rx: 3, class: 'c2' });
+      ad(P, 'path', { d: POLE_FILL, class: 'pole' });
+      ad(P, 'path', { d: POLE_LINE, class: 'pole-o' });
+    });
+    ad(R, 'circle', { r: 52, class: 'rot' });
+    const cage = ad(R, 'g', {});
+    for (let j = 0; j < 16; j++) ad(cage, 'rect', { x: -2.5, y: -48, width: 5, height: 9, rx: 1.5, class: 'cage', transform: 'rotate(' + (j * 22.5) + ')' });
+    return { R: R, cage: cage };
+  }
+
+  // How it works: the ring, then both windings in parallel across the supply; the start capacitor and the switch in series with the start winding.
+  function buildHw(g) {
+    const cx = 170, cy = 112;
+    buildRing(g, cx, cy, 0.62);
+    txt(g, cx, 30, 'Main winding', 'lb', 'middle');
+    txt(g, cx, cy + 79, 'main', 'lb', 'middle');
+    txt(g, 336, cy + 79, 'one pole pair drawn', 'mu', 'end');
+    ['Start', 'winding'].forEach((s, j) => txt(g, 100, cy - 4 + 16 * j, s, 'lb', 'end'));
+    txt(g, 240, cy + 5, 'start', 'lb');
+    txt(g, cx, cy + 5, 'rotor', 'lb', 'middle');
+    const at = (a, r) => [cx + r * Math.cos(a * DEG), cy + r * Math.sin(a * DEG)].map(f1);
+    ad(g, 'path', { d: 'M' + at(-80, 70).join(' ') + 'A70 70 0 0 1 ' + at(-10, 70).join(' '), class: 'ang' });
+    const lp = at(-45, 82);
+    txt(g, lp[0], +lp[1] + 4, '90°', 'lb', 'middle');
+    // the wiring
+    ad(g, 'path', { d: 'M36 216H290V224M36 322H290V306M36 216V256M36 282V322M130 216V240M130 300V322M290 232V244M290 262V270', class: 'w' });
+    ad(g, 'circle', { cx: 36, cy: 269, r: 13, class: 'src' });
+    ad(g, 'path', { d: 'M28 269c3 -6 5 -6 8 0s5 6 8 0', class: 'w' });
+    txt(g, 56, 265, V + ' V,');
+    txt(g, 56, 281, HZ + ' Hz');
+    ad(g, 'path', { d: coil(130, 240, 5), class: 'coil1' });
+    txt(g, 146, 274, 'main');
+    ad(g, 'path', { d: 'M278 224H302M278 232H302', class: 'cap' });
+    txt(g, 270, 233, 'Start capacitor', 'lb', 'end');
+    ad(g, 'circle', { cx: 290, cy: 244, r: 2.6, class: 'jn' });
+    ad(g, 'path', { d: 'M290 244L294 262M284 262H296', class: 'w' });
+    txt(g, 270, 252, 'centrifugal switch,', 'lb', 'end');
+    txt(g, 270, 268, 'closed', 'lb', 'end');
+    ad(g, 'path', { d: coil(290, 270, 3), class: 'coil2' });
+    txt(g, 270, 295, 'start', 'lb', 'end');
+    [[130, 216], [130, 322]].forEach((q) => ad(g, 'circle', { cx: q[0], cy: q[1], r: 2.6, class: 'jn' }));
+    g.setAttribute('aria-label', 'The stator drawn as a ring, with the rotor cage in the middle. The main winding\'s poles sit top and bottom, the start winding\'s left and right, 90 electrical degrees round. ' +
+      'Below, both windings are wired in parallel across ' + V + ' V, ' + HZ + ' Hz. In series with the start winding only: the start capacitor, then the centrifugal switch, drawn closed.');
+  }
+
+  // How it behaves: two pairs of bars from the example, at the instant of starting.
+  function buildBars(g) {
+    const bar = (y, w, cls) => ad(g, 'rect', { x: 108, y: y, width: f1(w), height: 16, rx: 3, class: cls });
+    txt(g, 4, 16, 'Starting torque, times split-phase', 'hd');
+    txt(g, 100, 39, 'split-phase', 'lb', 'end'); bar(27, 100, 'bm'); txt(g, 214, 39, '1.00');
+    txt(g, 100, 61, 'with 100 µF', 'lb', 'end'); bar(49, 100 * E100.ratio, 'ba'); txt(g, 114 + 100 * E100.ratio, 61, N.r100);
+    txt(g, 4, 96, 'Line current at the start', 'hd');
+    txt(g, 100, 119, 'split-phase', 'lb', 'end'); bar(107, 10 * LINE0, 'bm'); txt(g, 114 + 10 * LINE0, 119, N.line0 + ' A');
+    txt(g, 100, 141, 'with 100 µF', 'lb', 'end'); bar(129, 10 * E100.line, 'ba'); txt(g, 114 + 10 * E100.line, 141, N.line100 + ' A');
+    txt(g, 336, 170, 'Example motor, not a maker\'s', 'mu', 'end');
+    g.setAttribute('aria-label', 'Example motor, not a maker\'s, at the instant of starting. Starting torque: split-phase 1.00, with 100 µF ' + N.r100 + ' times. Line current: split-phase ' +
+      N.line0 + ' A, with 100 µF ' + N.line100 + ' A.');
+  }
+
+  // Where it is used: a compressor on the motor's shaft.
+  function buildUse(g) {
+    ad(g, 'rect', { x: 24, y: 40, width: 112, height: 56, rx: 10, class: 'body' });
+    for (let x = 38; x <= 122; x += 12) ad(g, 'line', { x1: x, y1: 46, x2: x, y2: 90, class: 'fin' });
+    ad(g, 'rect', { x: 58, y: 20, width: 44, height: 20, rx: 7, class: 'body' });
+    txt(g, 108, 28, 'start capacitor');
+    ad(g, 'rect', { x: 136, y: 50, width: 10, height: 36, rx: 3, class: 'body' });
+    ad(g, 'rect', { x: 38, y: 96, width: 84, height: 8, rx: 2, class: 'body' });
+    ad(g, 'line', { x1: 146, y1: 68, x2: 206, y2: 68, class: 'shf' });
+    ad(g, 'rect', { x: 206, y: 44, width: 76, height: 56, rx: 6, class: 'body' });
+    ad(g, 'rect', { x: 222, y: 22, width: 44, height: 22, rx: 3, class: 'body' });
+    [28, 34, 40].forEach((y) => ad(g, 'line', { x1: 218, y1: y, x2: 270, y2: y, class: 'fin' }));
+    txt(g, 80, 124, 'capacitor-start motor', 'lb', 'middle');
+    txt(g, 244, 120, 'compressor,', 'lb', 'middle');
+    txt(g, 244, 136, 'hard to start', 'lb', 'middle');
+    g.setAttribute('aria-label', 'A capacitor-start motor, its start capacitor in a housing on top, driving a compressor on its shaft. The compressor is labelled hard to start.');
+  }
+
+  // Two related motors: each start branch beside the main winding. Left, a large capacitor through the switch with a small run capacitor across them; right, one capacitor and no switch.
+  function buildRel(g) {
+    ad(g, 'line', { x1: 168, y1: 6, x2: 168, y2: 180, class: 'grid' });
+    const panel = (G, ox, t1, t2, note) => {
+      txt(G, ox + 8, 16, t1, 'hd');
+      txt(G, ox + 8, 32, t2, 'hd');
+      ad(G, 'path', { d: 'M' + (ox + 8) + ' 52H' + (ox + 150) + 'M' + (ox + 8) + ' 156H' + (ox + 150) + 'M' + (ox + 30) + ' 52V72M' + (ox + 30) + ' 120V156', class: 'w' });
+      ad(G, 'path', { d: coil(ox + 30, 72, 4), class: 'coil1' });
+      txt(G, ox + 42, 100, 'main');
+      ad(G, 'path', { d: coil(ox + 100, 120, 3), class: 'coil2' });
+      txt(G, ox + 112, 144, 'start');
+      [[ox + 30, 52], [ox + 30, 156], [ox + 100, 52], [ox + 100, 156]].forEach((q) => ad(G, 'circle', { cx: q[0], cy: q[1], r: 2.6, class: 'jn' }));
+      txt(G, ox + 8, 176, note, 'tl');
+    };
+    const G1 = arrive(g, 0.4), a = 0;
+    panel(G1, a, 'Capacitor-start', 'capacitor-run', 'small one stays in');
+    ad(G1, 'path', { d: 'M100 52V62M82 62H118M82 62V70M82 78V88M118 62V82M118 90V112M82 104V112M82 112H118M100 112V120', class: 'w' });
+    ad(G1, 'path', { d: 'M74 70H90M74 78H90M110 82H126M110 90H126', class: 'cap' });
+    ad(G1, 'circle', { cx: 82, cy: 88, r: 2.6, class: 'jn' });
+    ad(G1, 'path', { d: 'M82 88L86 104M76 104H88', class: 'w' });
+    txt(G1, 70, 78, 'large', 'lb', 'end');
+    txt(G1, 130, 90, 'small');
+    const G2 = arrive(g, 0.85), b = 176;
+    panel(G2, b, 'Permanent split', 'capacitor', 'no switch');
+    ad(G2, 'path', { d: 'M' + (b + 100) + ' 52V76M' + (b + 100) + ' 84V120', class: 'w' });
+    ad(G2, 'path', { d: 'M' + (b + 92) + ' 76H' + (b + 108) + 'M' + (b + 92) + ' 84H' + (b + 108), class: 'cap' });
+    txt(G2, b + 112, 84, 'always in');
+    g.setAttribute('aria-label', 'Two circuits, each with the main winding and the start winding side by side across the supply. Left, capacitor-start capacitor-run: a large capacitor and the switch in series, with a small run capacitor across them, feed the start winding. The small one stays in. ' +
+      'Right, permanent split capacitor: one capacitor, always in, in series with the start winding, and no switch.');
+  }
+
+  // Faults and tests: the isolator open, locked and tagged; the start capacitor with a resistor across its terminals.
+  function buildFlt(g) {
+    txt(g, 71, 16, 'isolator: open', 'lb', 'middle');
+    ad(g, 'rect', { x: 24, y: 24, width: 94, height: 72, rx: 6, class: 'body' });
+    ad(g, 'path', { d: 'M0 48H40M0 72H40M40 48L72 34M40 72L72 58M84 48H138M84 72H138', class: 'w' });
+    [[40, 48], [40, 72], [84, 48], [84, 72]].forEach((q) => ad(g, 'circle', { cx: q[0], cy: q[1], r: 3, class: 'jn' }));
+    txt(g, 144, 65, 'to the motor');
+    ad(g, 'rect', { x: 62, y: 96, width: 18, height: 8, rx: 2, class: 'hdl' });
+    ad(g, 'path', { d: 'M65 116V110a6 6 0 0 1 12 0V116', class: 'shk' });
+    ad(g, 'rect', { x: 61, y: 115, width: 20, height: 16, rx: 3, class: 'lock' });
+    ad(g, 'path', { d: 'M81 124L90 129', class: 'w' });
+    ad(g, 'polygon', { points: '92 126 110 126 110 150 88 150 88 130', class: 'tag' });
+    ad(g, 'circle', { cx: 93, cy: 131, r: 1.8, class: 'jn' });
+    txt(g, 118, 130, 'locked off');
+    txt(g, 118, 146, 'and tagged');
+    ad(g, 'rect', { x: 250, y: 62, width: 64, height: 78, rx: 10, class: 'body' });
+    ad(g, 'rect', { x: 256, y: 52, width: 12, height: 10, rx: 2, class: 'term' });
+    ad(g, 'rect', { x: 296, y: 52, width: 12, height: 10, rx: 2, class: 'term' });
+    ad(g, 'path', { d: 'M262 52V24H270M302 52V24H294', class: 'w' });
+    ad(g, 'rect', { x: 270, y: 18, width: 24, height: 12, rx: 1, class: 'res' });
+    txt(g, 244, 24, 'resistor across', 'lb', 'end');
+    txt(g, 244, 40, 'its terminals', 'lb', 'end');
+    txt(g, 282, 162, 'start capacitor', 'lb', 'middle');
+    g.setAttribute('aria-label', 'The isolator is open, locked off and tagged. The start capacitor has a resistor connected across its two terminals to discharge it.');
+  }
+
+  // An arrow from o, a degrees ahead of the supply (y up), len long.
+  function arrowAt(g, o, a, len, lc, hc, hw) {
+    const t = [o[0] + len * Math.cos(a * DEG), o[1] - len * Math.sin(a * DEG)], ux = Math.cos(a * DEG), uy = -Math.sin(a * DEG), bx = t[0] - 10 * ux, by = t[1] - 10 * uy;
+    ad(g, 'line', { x1: o[0], y1: o[1], x2: f1(bx), y2: f1(by), class: lc });
+    ad(g, 'polygon', { points: [t[0], t[1], bx - hw * uy, by + hw * ux, bx + hw * uy, by - hw * ux].map(f1).join(' '), class: hc });
+    return t;
+  }
+  function angArc(g, o, a0, a1, r) {
+    const p = (a) => [o[0] + r * Math.cos(a * DEG), o[1] - r * Math.sin(a * DEG)].map(f1).join(' ');
+    ad(g, 'path', { d: 'M' + p(a0) + 'A' + r + ' ' + r + ' 0 0 1 ' + p(a1), class: 'ang' });
+  }
+  const arrive = (g, t) => ad(g, 'g', { class: 'arrive', style: 'animation-delay: ' + t + 's' });
+
+  // Why the angle matters: the two currents about 30° apart (split-phase), then about 80° apart (with the capacitor).
+  function buildAngs(g) {
+    const MA = -50;
+    [[40, A_SPLIT, 'Split-phase', 'sin ' + A_SPLIT + '° = ' + SIN.s30], [200, A_CAP, 'With the capacitor', 'sin ' + A_CAP + '° = ' + SIN.s80]].forEach((c, k) => {
+      const G = arrive(g, (0.4 + 0.6 * k).toFixed(1)), o = [c[0], 66];
+      ad(G, 'line', { x1: o[0], y1: o[1], x2: o[0] + 100, y2: o[1], class: 'ref' });
+      const m = arrowAt(G, o, MA, 64, 'ph1', 'phh1', 6), sa = MA + c[1], st = arrowAt(G, o, sa, 52, 'ph2', 'phh2', 4.5);
+      angArc(G, o, sa, MA, 26);
+      txt(G, f1(m[0] + 6), f1(m[1] + 4), 'main');
+      txt(G, f1(st[0] + 6), f1(st[1] + (sa > 0 ? -2 : 10)), 'start');
+      txt(G, o[0] - 8, 136, c[2], 'hd');
+      txt(G, o[0] - 8, 152, 'about ' + c[1] + '° apart');
+      txt(G, o[0] - 8, 168, c[3], 'tl');
+    });
+    txt(g, 336, 58, 'supply', 'mu', 'end');
+    g.setAttribute('aria-label', 'Two phasor drawings. Split-phase: the main and start currents both lag the supply, about ' + A_SPLIT + '° apart, and sin ' + A_SPLIT + '° = ' + SIN.s30 +
+      '. With the capacitor: the start current leads the supply and the main current lags, about ' + A_CAP + '° apart, and sin ' + A_CAP + '° = ' + SIN.s80 + '.');
+  }
+
+  // The prefix ladder: µF to mF to F, ÷ 1000 a rung.
+  function buildLadder(g) {
+    txt(g, 4, 16, 'Each rung is × 1000: step up, ÷ 1000', 'hd');
+    const box = [[10, LAD.u + ' µF', 'micro'], [135, LAD.m + ' mF', 'milli'], [260, LAD.f + ' F', 'farads']];
+    box.forEach((b, k) => {
+      const G = arrive(g, (0.4 + 0.45 * k).toFixed(2));
+      ad(G, 'rect', { x: b[0], y: 36, width: 72, height: 38, rx: 6, class: 'rung' });
+      txt(G, b[0] + 36, 60, b[1], 'hd', 'middle');
+      txt(G, b[0] + 36, 96, b[2], 'mu', 'middle');
+      if (k) {
+        const x0 = box[k - 1][0] + 76, x1 = b[0] - 4;
+        ad(G, 'line', { x1: x0, y1: 55, x2: x1 - 8, y2: 55, class: 'w' });
+        ad(G, 'polygon', { points: [x1, 55, x1 - 9, 50, x1 - 9, 60].join(' '), class: 'jn' });
+        txt(G, (x0 + x1) / 2, 46, '÷ 1000', 'tl', 'middle');
+      }
+    });
+    g.setAttribute('aria-label', 'The prefix ladder, each rung times 1000. ' + LAD.u + ' µF divided by 1000 is ' + LAD.m + ' mF. Divided by 1000 again it is ' + LAD.f + ' F.');
+  }
+
+  // A formula triangle: labels [top, bottom left, bottom right]; the covered one is a filled block.
+  function triangle(g, cx, top, w, h, labels, cover, big) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    ad(g, 'path', { d: 'M' + cx + ' ' + top + 'L' + Rt + ' ' + bot + 'L' + L + ' ' + bot + 'Z', class: 'tri' });
+    ad(g, 'line', { x1: cx - w / 4, y1: mid, x2: cx + w / 4, y2: mid, class: 'tri' });
+    ad(g, 'line', { x1: cx, y1: mid, x2: cx, y2: bot, class: 'tri' });
+    const spot = [[cx, mid - h * 0.08], [cx - w * 0.19, bot - h * 0.14], [cx + w * 0.19, bot - h * 0.14]];
+    labels.forEach((k, j) => {
+      const q = spot[j], bw = big ? 28 : 22, bh = big ? 26 : 19;
+      if (k === cover) ad(g, 'rect', { x: f1(q[0] - bw / 2), y: f1(q[1] - (big ? 20 : 14)), width: bw, height: bh, rx: 4, class: 'cover' });
+      else txt(g, q[0], q[1], k, big ? 'big' : 'hd', 'middle');
+    });
+  }
+
+  // The start current: the V, I, Z triangle with I covered, and the impedance triangle at 100 µF.
+  function buildIz(g) {
+    const G1 = arrive(g, 0.4);
+    triangle(G1, 70, 12, 116, 84, ['V', 'I', 'Z'], 'I', true);
+    txt(G1, 70, 118, 'Cover I: V over Z,', 'mu', 'middle');
+    txt(G1, 70, 136, 'so divide', 'tl', 'middle');
+    const G2 = arrive(g, 0.85), k = 86 / RS, x0 = 164, y0 = 112, x1 = x0 + RS * k, y1 = y0 - (+W.abs) * k;
+    ad(G2, 'path', { d: 'M' + x0 + ' ' + y0 + 'H' + f1(x1) + 'V' + f1(y1) + 'Z', class: 'tri' });
+    ad(G2, 'path', { d: 'M' + f1(x1 - 9) + ' ' + y0 + 'V' + (y0 - 9) + 'H' + f1(x1), class: 'ang' });
+    const ta = Math.atan(+W.abs / RS);
+    ad(G2, 'path', { d: 'M' + (x0 + 30) + ' ' + y0 + 'A30 30 0 0 0 ' + f1(x0 + 30 * Math.cos(ta)) + ' ' + f1(y0 - 30 * Math.sin(ta)), class: 'ang' });
+    txt(G2, x0 + 36, y0 - 5, W.ps + '°');
+    txt(G2, (x0 + x1) / 2, y0 + 16, 'R ' + RS + ' Ω, adjacent', 'lb', 'middle');
+    txt(G2, f1(x1 + 6), f1((y0 + y1) / 2 - 2), 'X ' + W.abs + ' Ω,');
+    txt(G2, f1(x1 + 6), f1((y0 + y1) / 2 + 14), 'opposite');
+    txt(G2, f1((x0 + x1) / 2 - 8), f1((y0 + y1) / 2 - 10), 'Z ' + W.z + ' Ω', 'lb', 'end');
+    txt(G2, x0, 16, 'TOA: tan = opp ÷ adj', 'mu');
+    g.setAttribute('aria-label', 'Left, the formula triangle: V on top, I and Z side by side below, with I covered. Cover I and V sits over Z, so divide. Right, the start branch\'s impedance triangle at 100 µF: R ' + RS +
+      ' Ω along the bottom, the adjacent side; X ' + W.abs + ' Ω up the side, the opposite side; Z ' + W.z + ' Ω the slope. The angle at the corner is ' + W.ps + '°. TOA: tan = opposite ÷ adjacent.');
+  }
+
+  // The torque worked: the two currents at 100 µF, drawn to scale, with the angle between them.
+  function buildAp(g) {
+    const o = [30, 80];
+    ad(g, 'line', { x1: o[0], y1: o[1], x2: 200, y2: o[1], class: 'ref' });
+    txt(g, 206, o[1] + 4, 'supply, ' + V + ' V', 'mu');
+    const G1 = arrive(g, 0.4);
+    const m = arrowAt(G1, o, -(+N.phiM), MAIN.I * 10, 'ph1', 'phh1', 6);
+    txt(G1, f1(m[0] + 8), f1(m[1] + 4), 'main');
+    const G2 = arrive(g, 0.85);
+    const st = arrowAt(G2, o, +W.ps, E100.Is * 10, 'ph2', 'phh2', 4.5);
+    txt(G2, f1(st[0] + 6), f1(st[1] - 2), 'start');
+    const G3 = arrive(g, 1.3);
+    angArc(G3, o, +W.ps, -(+N.phiM), 30);
+    const mid = (+W.ps - +N.phiM) / 2;
+    txt(G3, f1(o[0] + 46 * Math.cos(mid * DEG)), f1(o[1] - 46 * Math.sin(mid * DEG) + 4), W.ang + '°', 'tl');
+    ad(g, 'line', { x1: 176, y1: 112, x2: 196, y2: 112, class: 'ph2' });
+    txt(g, 202, 116, 'Is ' + W.is + ' A,');
+    txt(g, 202, 132, W.ps + '° ahead');
+    ad(g, 'line', { x1: 176, y1: 148, x2: 196, y2: 148, class: 'ph1' });
+    txt(g, 202, 152, 'Im ' + N.iM + ' A,');
+    txt(g, 202, 168, N.phiM + '° behind');
+    g.setAttribute('aria-label', 'The supply voltage as a dashed reference line. The start current, ' + W.is + ' A, is ' + W.ps + '° ahead of it. The main current, ' + N.iM + ' A, is ' + N.phiM +
+      '° behind it. An arc marks the ' + W.ang + '° between them.');
+  }
+
+  // What keeps it running: the rotor, the field turning its way drawn heavy, the other drawn light.
+  function buildRun(g) {
+    const cx = 92, cy = 88, rr = 40;
+    ad(g, 'circle', { cx: cx, cy: cy, r: rr, class: 'rot' });
+    for (let j = 0; j < 12; j++) ad(g, 'rect', { x: cx - 2.5, y: cy - rr + 4, width: 5, height: 8, rx: 1.5, class: 'cage', transform: 'rotate(' + (j * 30) + ' ' + cx + ' ' + cy + ')' });
+    txt(g, cx, cy + 5, 'rotor', 'lb', 'middle');
+    const pt2 = (a, r) => [cx + r * Math.cos(a * DEG), cy + r * Math.sin(a * DEG)];
+    const arcHead = (G, a0, a1, r, lc, hc, hw, cw) => {
+      const p0 = pt2(a0, r), p1 = pt2(a1, r);
+      ad(G, 'path', { d: 'M' + p0.map(f1).join(' ') + 'A' + r + ' ' + r + ' 0 0 ' + (cw ? 1 : 0) + ' ' + p1.map(f1).join(' '), class: lc });
+      const s = cw ? 1 : -1, tx = -Math.sin(a1 * DEG) * s, ty = Math.cos(a1 * DEG) * s, tip = [p1[0] + 10 * tx, p1[1] + 10 * ty];
+      ad(G, 'polygon', { points: [tip[0], tip[1], p1[0] - hw * ty, p1[1] + hw * tx, p1[0] + hw * ty, p1[1] - hw * tx].map(f1).join(' '), class: hc });
+    };
+    const G1 = arrive(g, 0.4);
+    arcHead(G1, 200, 330, 58, 'arc1', 'fah', 7, true);
+    const G2 = arrive(g, 0.85);
+    arcHead(G2, 150, 30, 58, 'arc2', 'ah2', 5, false);
+    txt(g, 4, 16, 'Switch open: main winding only', 'hd');
+    txt(G1, 176, 64, 'Turning with the rotor:');
+    txt(G1, 176, 80, 'pulls harder', 'tl');
+    txt(G2, 176, 116, 'Turning the other way:');
+    txt(G2, 176, 132, 'pulls less', 'mu');
+    g.setAttribute('aria-label', 'The rotor turning, with the main winding\'s pulsing field drawn as two equal fields turning opposite ways. The one turning with the rotor is drawn heavy and pulls harder. The other is drawn light.');
+  }
+
+  // Discharge it safely: the τ triangle, τ covered, R and C side by side.
+  function buildTau(g) {
+    const G = arrive(g, 0.4);
+    triangle(G, 70, 6, 116, 84, ['τ', 'R', 'C'], 'τ', true);
+    txt(G, 70, 110, 'τ, said tau', 'mu', 'middle');
+    const G2 = arrive(g, 0.85);
+    txt(G2, 160, 36, 'Cover τ: R and C', 'mu');
+    txt(G2, 160, 54, 'side by side, so multiply', 'tl');
+    txt(G2, 160, 82, 'τ = R × C', 'big');
+    g.setAttribute('aria-label', 'The formula triangle for the time constant: τ on top, R and C side by side below, with τ covered. R and C side by side, so multiply: τ = R × C.');
+  }
+
+  // Faults and tests: the start capacitor wired to a meter set to µF.
+  function buildMtr(g) {
+    ad(g, 'rect', { x: 36, y: 46, width: 76, height: 92, rx: 10, class: 'body' });
+    ad(g, 'rect', { x: 46, y: 36, width: 14, height: 10, rx: 2, class: 'term' });
+    ad(g, 'rect', { x: 88, y: 36, width: 14, height: 10, rx: 2, class: 'term' });
+    txt(g, 74, 96, 'µF ± %', 'hd', 'middle');
+    ad(g, 'path', { d: 'M53 36V20H204V64H222M95 36V28H196V92H222', class: 'w' });
+    ad(g, 'rect', { x: 222, y: 26, width: 96, height: 120, rx: 10, class: 'body' });
+    ad(g, 'rect', { x: 234, y: 40, width: 72, height: 32, rx: 4, class: 'lcd' });
+    txt(g, 270, 62, 'µF', 'hd', 'middle');
+    ad(g, 'circle', { cx: 270, cy: 112, r: 18, class: 'term' });
+    ad(g, 'line', { x1: 270, y1: 112, x2: 270, y2: 98, class: 'w' });
+    txt(g, 74, 156, 'marked value', 'lb', 'middle');
+    txt(g, 74, 172, 'and tolerance', 'lb', 'middle');
+    txt(g, 270, 164, 'the reading', 'lb', 'middle');
+    g.setAttribute('aria-label', 'The start capacitor, marked with its value in µF and its tolerance, wired to a meter set to µF. Compare the reading with the marking.');
+  }
+
+  buildHw(el('hw'));
+  buildAngs(el('angs'));
+  buildLadder(el('ladder'));
+  buildIz(el('iz'));
+  buildAp(el('ap'));
+  buildRun(el('run'));
+  buildTau(el('tau'));
+  buildMtr(el('mtr'));
+  buildBars(el('bars'));
+  buildUse(el('use'));
+  buildFlt(el('flt'));
+  buildRel(el('rel'));
+
+  // ---------- the live picture: the ring ----------
+  const KF = 3.6, NT = 16, TSTEP = 10, CX = 170, CY = 103;
+  const L = {};
+  (function () {
+    const g = el('ring');
+    buildRing(g, CX, CY, 0.8);
+    const F = ad(g, 'g', { transform: 'translate(' + CX + ' ' + CY + ')' });
+    L.path = ad(F, 'path', { class: 'tp', d: '' });
+    L.trailG = ad(F, 'g', {});
+    L.trail = [];
+    for (let k = 0; k < NT; k++) L.trail.push(ad(L.trailG, 'line', { class: 'tr', x1: 0, y1: 0, x2: 0, y2: 0, 'stroke-opacity': (0.55 * (1 - k / NT)).toFixed(2) }));
+    L.arrow = ad(F, 'g', { opacity: 0 });
+    L.line = ad(L.arrow, 'line', { class: 'fa', x1: 0, y1: 0, x2: 0, y2: 0 });
+    L.head = ad(L.arrow, 'polygon', { class: 'fah', points: '0 0 0 0 0 0' });
+    txt(g, CX, 15, 'main', 'lb', 'middle');
+    txt(g, CX, 200, 'main', 'lb', 'middle');
+    txt(g, CX - 86, CY + 5, 'start', 'lb', 'end');
+    txt(g, CX + 86, CY + 5, 'start', 'lb');
+    txt(g, 4, 16, 'rotor held');
+    txt(g, 4, 32, 'at rest');
+    ad(g, 'line', { x1: 228, y1: 11, x2: 242, y2: 11, class: 'fa' });
+    ad(g, 'polygon', { points: '252 11 241 5.5 241 16.5', class: 'fah' });
+    txt(g, 258, 16, 'the field,');
+    txt(g, 336, 32, 'slowed ' + SLOW + ' times', 'lb', 'end');
+    ad(g, 'line', { x1: 4, y1: 196, x2: 24, y2: 196, class: 'tp' });
+    txt(g, 30, 200, 'path of its tip');
+  })();
+  const FIELD = { th: 0, e: E100 };
+  // Each winding's field points along its own poles, in proportion to its current at that instant. Start: left-right; main: up-down.
+  const fieldXY = (th, e) => [e.Is * Math.sin((th - e.ps) * DEG), MAIN.I * Math.sin((th - MAIN.phi) * DEG)];
+  const tipAt = (th, e) => { const f = fieldXY(th, e); return [KF * f[0], -KF * f[1]]; };
+  function drawArrow(hx, hy) {
+    const len = Math.hypot(hx, hy);
+    if (len < 9) { L.arrow.setAttribute('opacity', 0); return; }
+    L.arrow.setAttribute('opacity', 1);
+    const ux = hx / len, uy = hy / len, bx = hx - 11 * ux, by = hy - 11 * uy;
+    set(L.line, { x2: f1(bx), y2: f1(by) });
+    L.head.setAttribute('points', [hx, hy, bx - 6 * uy, by + 6 * ux, bx + 6 * uy, by - 6 * ux].map(f1).join(' '));
+  }
+  function paintRing() {
+    const e = FIELD.e;
+    let a = tipAt(FIELD.th, e);
+    const h = a;
+    L.trail.forEach((ln, k) => { const b = tipAt(FIELD.th - (k + 1) * TSTEP, e); set(ln, { x1: f1(a[0]), y1: f1(a[1]), x2: f1(b[0]), y2: f1(b[1]) }); a = b; });
+    drawArrow(h[0], h[1]);
+  }
+  function tipPath(e) {
+    let d = '', rmin = 1e9, rmax = 0;
+    for (let th = 0; th < 360; th += 5) {
+      const p = tipAt(th, e), r = Math.hypot(p[0], p[1]);
+      rmin = Math.min(rmin, r); rmax = Math.max(rmax, r);
+      d += (d ? 'L' : 'M') + f1(p[0]) + ' ' + f1(p[1]);
+    }
+    return { d: d + 'Z', q: rmin / rmax };
+  }
+
+  // ---------- the phasor panel ----------
+  const PO = [24, 46], PSC = 10;
+  const pt = (a, len) => [PO[0] + len * Math.cos(a * DEG), PO[1] - len * Math.sin(a * DEG)];   // a: degrees ahead of the supply
+  const P = {};
+  (function () {
+    const g = el('ph');
+    ad(g, 'line', { x1: PO[0], y1: PO[1], x2: 170, y2: PO[1], class: 'ref' });
+    txt(g, 176, 50, 'supply, ' + V + ' V', 'mu');
+    P.arc = ad(g, 'path', { class: 'ang' });
+    txt(g, 66, 83, 'angle between');
+    P.mL = ad(g, 'line', { class: 'ph1' });
+    P.mH = ad(g, 'polygon', { class: 'phh1', points: '0 0 0 0 0 0' });
+    P.sL = ad(g, 'line', { class: 'ph2' });
+    P.sH = ad(g, 'polygon', { class: 'phh2', points: '0 0 0 0 0 0' });
+    P.sT = txt(g, 0, 0, 'start');
+    ad(g, 'line', { x1: 176, y1: 96, x2: 196, y2: 96, class: 'ph1' });
+    txt(g, 202, 100, 'Im, main ' + N.iM + ' A');
+    ad(g, 'line', { x1: 176, y1: 120, x2: 196, y2: 120, class: 'ph2' });
+    P.kS = txt(g, 202, 124, '');
+    const mt = pt(-MAIN.phi, MAIN.I * PSC);
+    vec(P.mL, P.mH, mt, 6);
+    txt(g, f1(mt[0] + 7), f1(mt[1] + 4), 'main');
+  })();
+  function vec(line, head, t, hw) {
+    const dx = t[0] - PO[0], dy = t[1] - PO[1], len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, bx = t[0] - 10 * ux, by = t[1] - 10 * uy;
+    set(line, { x1: PO[0], y1: PO[1], x2: f1(bx), y2: f1(by) });
+    head.setAttribute('points', [t[0], t[1], bx - hw * uy, by + hw * ux, bx + hw * uy, by - hw * ux].map(f1).join(' '));
+  }
+
+  // ---------- the plot: starting torque against the capacitor ----------
+  const PX = (c) => c + 24, PY = (r) => 190 - 64 * r;
+  const PL = {};
+  (function () {
+    const g = el('plot');
+    ad(g, 'line', { x1: 44, y1: PY(2), x2: 324, y2: PY(2), class: 'grid' });
+    ad(g, 'path', { d: 'M44 40V190H324', class: 'ax' });
+    [0, 1, 2].forEach((r) => txt(g, 36, PY(r) + 4.5, String(r), 'lb', 'end'));
+    [20, 100, 200, 300].forEach((c) => txt(g, PX(c), 208, String(c), 'lb', 'middle'));
+    txt(g, 4, 16, 'Starting torque, times split-phase', 'hd');
+    txt(g, 184, 226, 'Start capacitor, µF', 'hd', 'middle');
+    ad(g, 'line', { x1: 44, y1: PY(1), x2: 324, y2: PY(1), class: 'ref' });
+    txt(g, 324, PY(1) + 16, 'split-phase, no capacitor', 'mu', 'end');
+    let d = '';
+    for (let c = 20; c <= 300; c += 2) d += (d ? 'L' : 'M') + f1(PX(c)) + ' ' + f1(PY(calc(c).ratio));
+    ad(g, 'path', { d: d, class: 'tq' });
+    const q = [PX(C90), PY(calc(C90).ratio)], k = [PX(CPK), PY(calc(CPK).ratio)];
+    ad(g, 'line', { x1: f1(q[0] + 3.5), y1: f1(q[1] + 4), x2: f1(q[0] + 8), y2: f1(q[1] + 12), class: 'ldr' });
+    ad(g, 'circle', { cx: f1(q[0]), cy: f1(q[1]), r: 4.5, class: 'mk' });
+    txt(g, f1(q[0] + 8), f1(q[1] + 24), '90° apart, near ' + N.c90 + ' µF');
+    ad(g, 'line', { x1: f1(k[0] + 3.5), y1: f1(k[1] - 4), x2: f1(k[0] + 7), y2: f1(k[1] - 13), class: 'ldr' });
+    ad(g, 'circle', { cx: f1(k[0]), cy: f1(k[1]), r: 4.5, class: 'mk' });
+    txt(g, f1(k[0] + 7), f1(k[1] - 18), 'most torque, near ' + N.cpk + ' µF');
+    PL.dot = ad(g, 'circle', { cx: 0, cy: 0, r: 6.5, class: 'dot' });
+    g.setAttribute('aria-label', 'Starting torque, times split-phase, against the start capacitor from 20 to 300 µF. The curve rises from the smallest capacitor, passes 90° apart near ' + N.c90 +
+      ' µF, peaks near ' + N.cpk + ' µF, then falls slowly. A dashed line marks split-phase with no capacitor, at 1.00. A dot marks the capacitor chosen.');
+  })();
+
+  // ---------- controls and readouts ----------
+  const stepper = K.stepper({ id: 'step', label: 'Lesson', steps: STEPS.map((d) => d.name), value: 0, compact: true, into: '#prog' });
+  const at = () => K.clamp(Math.round(stepper.get()) || 0, 0, STEPS.length - 1);
+  const capCtl = K.control({ id: 'cap', label: 'Start capacitor', hint: 'In series with the start winding', min: 20, max: 300, step: 5, value: 100, unit: 'µF', snap: [100], into: '#ctl' });
+  const capOf = (p) => K.clamp(+(p && p.cap != null ? p.cap : 100) || 100, 20, 300);
+  const RD = {
+    a: K.readout({ id: 'rdAngle', label: 'Angle between currents', fmt: (v) => one(v) + '°', into: '#outs' }),
+    t: K.readout({ id: 'rdTorque', label: 'Torque, times split-phase', fmt: (v) => two(v), into: '#outs' }),
+    l: K.readout({ id: 'rdLine', label: 'Line current', fmt: (v) => one(v) + ' A', into: '#outs' }),
+  };
+  K.model((p) => { const e = calc(capOf(p)); return { angDeg: e.ang, ratio: e.ratio, lineA: e.line, startA: e.Is }; });
+
+  el('notes').appendChild(K.el('p', { class: 'why' }, UNDER));
+  // The worked panels: a numbered step in small words, then the whole expression written again.
+  const WS = {
+    [iAng]: { h: 'Ratio = sin ' + A_CAP + '° ÷ sin ' + A_SPLIT + '°', lines: [
+      ['1  Work out sin ' + A_CAP + '°', 'Ratio = ' + SIN.s80 + ' ÷ sin ' + A_SPLIT + '°'],
+      ['2  Work out sin ' + A_SPLIT + '°', 'Ratio = ' + SIN.s80 + ' ÷ ' + SIN.s30],
+      ['3  Divide', 'Ratio = ' + SIN.r + ', nearly twice']] },
+    [iXc]: { h: 'Net X = ' + XS + ' − 1 ÷ (2π × ' + HZ + ' × C)', lines: [
+      ['1  Climb the ladder: ' + LAD.u + ' µF = ' + W.F + ' F', 'Net X = ' + XS + ' − 1 ÷ (2π × ' + HZ + ' × ' + W.F + ')'],
+      ['2  Work out Xc', 'Net X = ' + XS + ' − ' + W.xc],
+      ['3  Subtract', 'Net X = ' + W.net + ' Ω']] },
+    [iIs]: { h: 'Is = ' + V + ' ÷ √(' + RS + '² + ' + W.abs + '²)', lines: [
+      ['1  Pythagoras: √' + W.z2 + ' = ' + W.z + ' Ω', 'Is = ' + V + ' ÷ ' + W.z],
+      ['2  Cover I: V over Z, so divide', 'Is = ' + W.is + ' A'],
+      ['3  TOA: arctan(' + W.abs + ' ÷ ' + RS + ') = ' + W.ps + '°', 'Is = ' + W.is + ' A, ' + W.ps + '° ahead']] },
+    [iTq]: { h: 'Ratio = (' + W.is + ' × sin angle) ÷ (' + N.iS0 + ' × sin ' + N.gap0 + '°)', lines: [
+      ['1  Add the angles: ' + N.phiM + ' + ' + W.ps + ' = ' + W.ang + '°', 'Ratio = (' + W.is + ' × sin ' + W.ang + '°) ÷ (' + N.iS0 + ' × sin ' + N.gap0 + '°)'],
+      ['2  Work out the sines', 'Ratio = (' + W.is + ' × ' + W.s + ') ÷ (' + N.iS0 + ' × ' + W.s0 + ')'],
+      ['3  Multiply, then divide', 'Ratio = ' + W.num + ' ÷ ' + W.den + ' = ' + W.ratio]] },
+    [iSafe]: { h: 'Hold = ' + N_TAU + ' × R × C', lines: [
+      ['1  Use the ladder: ' + R_DIS_K + ' kΩ = ' + DIS.R + ' Ω; ' + C_DIS_U + ' µF = ' + DIS.Cm + ' mF = ' + DIS.C + ' F', 'Hold = ' + N_TAU + ' × ' + DIS.R + ' × ' + DIS.C],
+      ['2  R and C side by side: multiply', 'Hold = ' + N_TAU + ' × ' + DIS.tau + ' s'],
+      ['3  Times ' + (N_TAU === 5 ? 'five' : N_TAU), 'Hold = ' + DIS.hold + ' s'],
+      ['4  Confirm with your meter', 'Discharged: now test it']] },
+  };
+  // Built afresh each time the screen opens, so its lines arrive one after another.
+  function paintWork(i) {
+    const w = WS[i], wsx = el('wsteps');
+    wsx.textContent = '';
+    if (!w) return;
+    wsx.appendChild(K.el('p', { class: 'wh' }, w.h));
+    w.lines.forEach((t, k) => {
+      const p = K.el('p', { class: 'arrive', style: 'animation-delay: ' + (0.4 + 0.45 * k).toFixed(2) + 's' });
+      p.appendChild(K.el('span', { class: 'wt' }, t[0]));
+      p.appendChild(K.el('span', { class: 'w' }, t[1]));
+      wsx.appendChild(p);
+    });
+  }
+
+  function sayFor(C, e) {
+    const s1 = 'At ' + C + ' µF the start current is ' + two(e.Is) + ' A, ' + one(Math.abs(e.ps)) + '° ' + (e.ps < 0 ? 'ahead of' : 'behind') + ' the supply. ';
+    if (e.ps >= 0) return s1 + 'Both currents now lag, so the motor slides back towards split-phase.';
+    if (e.ratio < 1) return s1 + 'The currents are more than 90° apart, but so little current flows that the torque is below split-phase.';
+    if (e.ang > 90) return s1 + 'The currents are more than 90° apart. But a smaller capacitor starves the start winding, so the torque is lower than at the peak.';
+    if (Math.abs(C - CPK) <= 2.5) return s1 + 'This is near the most starting torque this winding can give.';
+    if (C < CPK) return s1 + 'A bigger capacitor lets more current through. Here that gains more torque than the narrower angle loses.';
+    return s1 + 'A bigger capacitor narrows the angle further. Here that loses more torque than the extra current gains.';
+  }
+
+  let seenC = null, held = false, lastAria = '';
+  function paintCap(C) {
+    const e = calc(C);
+    FIELD.e = e;
+    const tp = tipPath(e);
+    L.path.setAttribute('d', tp.d);
+    // phasors
+    const aS = -e.ps, Ls = e.Is * PSC, st = pt(aS, Ls);
+    vec(P.sL, P.sH, st, 4.5);
+    const r = Math.min(22, 0.7 * Ls), a0 = pt(aS, r), a1 = pt(-MAIN.phi, r);
+    P.arc.setAttribute('d', 'M' + a0.map(f1).join(' ') + 'A' + f1(r) + ' ' + f1(r) + ' 0 0 1 ' + a1.map(f1).join(' '));
+    if (aS >= 12) set(P.sT, { x: f1(st[0] + 7), y: f1(st[1] - 2) });
+    else set(P.sT, { x: f1(st[0] + 8), y: f1(Math.min(st[1] - 6, 40)) });
+    P.kS.textContent = 'Is, start ' + two(e.Is) + ' A';
+    // plot
+    set(PL.dot, { cx: f1(PX(C)), cy: f1(PY(e.ratio)) });
+    // readouts and words
+    RD.a.set(e.ang); RD.t.set(e.ratio); RD.l.set(e.line);
+    el('say').textContent = sayFor(C, e);
+    const ar = 'The stator ring with the rotor held at rest. The field arrow goes round, its tip tracing a ' + (tp.q > 0.4 ? 'wide' : 'narrow') + ' ellipse.';
+    if (ar !== lastAria) { lastAria = ar; el('ring').setAttribute('aria-label', ar); }
+    el('ph').setAttribute('aria-label', 'The supply voltage as a dashed reference line. The main current, ' + N.iM + ' A, lags it by ' + N.phiM + '°. The start current, ' + two(e.Is) + ' A, is ' +
+      one(Math.abs(e.ps)) + '° ' + (e.ps < 0 ? 'ahead of' : 'behind') + ' it. The angle between the two currents is marked with an arc.');
+  }
+
+  const spin = K.anim({ button: false, label: 'The field turning', step: (dt) => {
+    if (at() !== iPic || held || REDUCE) return false;
+    FIELD.th = (FIELD.th + 360 * HZ / SLOW * dt) % 360;   // slowed 50 times: once round a second
+    paintRing();
+    return true;
+  } });
+  // The read-through's picture: 100 µF, the field's tip partway round its ellipse, held still.
+  function stillAt100() {
+    capCtl.set(100);
+    FIELD.th = 120;
+    held = true;
+    spin.pause();
+    K.refresh();
+    seenC = 100;
+    paintRing();
+  }
+
+  // ---------- picks: one go, then the answer and its reason ----------
+  const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => pick(k) }));
+  function pick(k) {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (!d.opts || k >= d.opts.length || st.res) return;
+    st.pick = d.opts[k];
+    if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: i === iR ? 'Still there.' : 'Right.', p: d.why }; }
+    else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: d.slips[k], ans: d.want + '.', p: d.why }; }
+    K.refresh();
+  }
+  function paintFb(f) {
+    const fb = el('fb');
+    fb.textContent = '';
+    fb.hidden = !f;
+    if (!f) return;
+    fb.className = 'fb ' + (f.ok ? 'ok' : 'bad');
+    fb.appendChild(K.el('p', { class: 'v' }, f.v));
+    if (f.p0) fb.appendChild(addText(K.el('p'), f.p0));
+    if (f.ans) fb.appendChild(K.el('p', { class: 'ans' }, 'The answer: ' + f.ans));
+    if (f.p) fb.appendChild(addText(K.el('p'), f.p));
+  }
+
+  // ---------- Keep this ----------
+  K.summary({ into: '#keep' });
+  K.button({ label: 'Finish the lesson', into: '#fin', press: () => {
+    if (at() !== iK) return;
+    finished = true;
+    if (typeof K.complete === 'function') K.complete();
+    K.refresh();
+  } });
+
+  // ---------- nav ----------
+  const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => { if (at() > 0) stepper.set(at() - 1); } });
+  const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => { const i = at(); if (canGo(i) && i < iK) stepper.set(i + 1); } });
+  function canGo(i) { const d = STEPS[i]; return d.show ? true : d.opts ? !!S[i].res : false; }
+  function enter() { const b = el('stepbox'); b.classList.remove('enter'); void b.offsetWidth; b.classList.add('enter'); }
+
+  const ON = { hwW: [iHow], angW: [iAng], ldW: [iXc], izW: [iIs], apW: [iTq], barW: [iBeh], runW: [iRun], useW: [iUse], relW: [iTwo], fltW: [iSafe], tauW: [iSafe], mtrW: [iFlt],
+    wk: [iAng, iXc, iIs, iTq, iSafe], live: [iPic], picks: [iR, iChk, iFind], keep: [iK], fin: [iK] };
+
+  K.update((p) => {
+    const i = at(), d = STEPS[i], st = S[i];
+    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; paintWork(i); }
+    Object.keys(ON).forEach((id) => { el(id).hidden = ON[id].indexOf(i) < 0; });
+    el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length + ' · ' + d.label;
+
+    const task = el('task');
+    task.className = 'task' + (d.show ? ' show' : '') + (i === iPic ? ' ask' : '');
+    if (i === iPic) write(task, PLAY_TASK);
+    else if (d.show) blocks(task, d.blocks);
+    else if (d.kind) task.textContent = '';
+    else write(task, d.task);
+    task.hidden = !task.textContent;
+    const sub = el('sub');
+    sub.textContent = i === iK ? 'One card to come back to on a real job.' : '';
+    sub.hidden = !sub.textContent;
+
+    // the picture: a new capacitor redraws the phasors, the plot's dot and the field's ellipse
+    const C = capOf(p);
+    if (C !== seenC) { if (seenC !== null) held = false; seenC = C; }
+    paintCap(C);
+    paintRing();
+    if (i === iPic && !held && !REDUCE && !spin.playing()) spin.play();
+
+    const opts = d.opts || [];
+    pickBtns.forEach((b, k) => {
+      b.el.hidden = k >= opts.length;
+      if (k >= opts.length) return;
+      b.setLabel(opts[k]);
+      b.el.classList.toggle('is-right', !!st.res && opts[k] === d.want);
+      b.el.classList.toggle('is-wrong', st.res === 'wrong' && opts[k] === st.pick);
+      b.el.setAttribute('aria-pressed', st.pick === opts[k] ? 'true' : 'false');
+    });
+    paintFb(st.fb);
+
+    el('donefb').textContent = finished && i === iK ? 'Lesson finished. Back is there whenever you want another look.' : '';
+    el('donefb').hidden = !el('donefb').textContent;
+    backBtn.el.hidden = i === 0;
+    nextBtn.el.hidden = i === iK || !canGo(i);
+    el('nav').hidden = backBtn.el.hidden && nextBtn.el.hidden;
+  });
+
+  // ---------- known answers, worked out by hand ----------
+  K.check('Lesson 4\'s windings give 9.82 A at 50.2° behind and 6.00 A, 30.1° apart, with 15.3 A in the line. At 100 µF: Xc 31.83 Ω, net X −18.63 Ω, Z 40.53 Ω, start 5.67 A at 27.4° ahead, so 77.6° apart, 1.84 times split-phase torque and 12.4 A in the line', () => {
+    const a = K.at({ cap: 100 });
+    return N.iM === '9.82' && N.phiM === '50.2' && N.iS0 === '6.00' && N.gap0 === '30.1' && N.line0 === '15.3' &&
+      W.F === '0.0001' && W.lines.some((l) => l.indexOf('Xc = 1 ÷ (2π × 50 × 0.0001)') === 0) && W.xc === '31.83' && W.net === '−18.63' && W.z2 === '1643.08' && W.z === '40.53' && W.is === '5.67' && W.ps === '27.4' && W.ang === '77.6' &&
+      W.s === '0.977' && W.s0 === '0.502' && W.num === '5.54' && W.den === '3.01' && W.ratio === '1.84' &&
+      one(a.angDeg) === '77.6' && two(a.ratio) === '1.84' && one(a.lineA) === '12.4' && two(a.startA) === '5.67';
+  });
+  K.check('Each winding alone: main Z 23.43 Ω, 9.82 A, 50.2° behind; start Z 38.34 Ω, 6.00 A, 20.1° behind, so 30.1° apart. At 200 µF: 54.5° apart and 1.73 times split-phase', () =>
+    W.zm === '23.43' && W.im === '9.82' && W.pm === '50.2' && W.zs === '38.34' && W.is0 === '6.00' && W.p0 === '20.1' && W.g0 === '30.1' && W.g0 === N.gap0 && W.im === N.iM && W.is0 === N.iS0 &&
+    N.a200 === '54.5' && N.r200 === '1.73' && N.a120 === '70.5');
+  K.check('Across the range: 20 µF gives 126.3° and 0.41; the currents are 90° apart near 74 µF at 1.63; the torque peaks near 120 µF at 1.88, with 70.5° at 120 µF; 300 µF gives 46.1° and 1.53', () =>
+    one(E20.ang) === '126.3' && two(E20.ratio) === '0.41' && N.c90 === '74' && N.r90 === '1.63' && N.cpk === '120' && N.rpk === '1.88' && two(E120.ratio) === '1.88' &&
+    N.a120 === '70.5' && one(E300.ang) === '46.1' && two(E300.ratio) === '1.53' && K.near(calc(C90).ang, 90, 1e-6));
+  K.check('As the capacitor grows the angle between the currents always closes; the torque rises to its peak and falls after it; the field turns the same way at every setting', () => {
+    let ok = true;
+    for (let c = 20; c < 300; c += 5) {
+      const a = calc(c), b = calc(c + 5);
+      if (!(b.ang < a.ang)) ok = false;
+      if (c + 5 <= CPK && !(b.ratio > a.ratio)) ok = false;
+      if (c >= CPK && !(b.ratio < a.ratio)) ok = false;
+      for (let th = 0; th < 360; th += 15) { const u = fieldXY(th, a), v = fieldXY(th + 5, a); if (!(u[0] * v[1] - u[1] * v[0] > 0)) ok = false; }
+    }
+    return ok;
+  });
+  K.check('The increase in the angle from 30° to 80° alone increases the starting torque to nearly twice that of a split-phase motor: sin 80° ÷ sin 30° = 0.98 ÷ 0.50', () =>
+    K.near(Math.sin(80 * DEG), 0.9848, 1e-4) && K.near(Math.sin(30 * DEG), 0.5, 1e-12) && K.near(Math.sin(80 * DEG) / Math.sin(30 * DEG), 1.9696, 1e-4), { source: IDC });
+  K.check('With the capacitor in series, the start winding\'s current leads the applied voltage, while the main winding\'s current still lags it (20 to 240 µF)', () => {
+    for (let c = 20; c <= 240; c += 5) if (!(calc(c).ps < 0)) return false;
+    return MAIN.phi > 0;
+  }, { source: IDC });
+
+  K.check('The angle alone: sin 80° = 0.98 and sin 30° = 0.50, so 0.98 ÷ 0.50 = 1.96. The prefix ladder: 100 µF = 0.1 mF = 0.0001 F', () =>
+    SIN.s80 === '0.98' && SIN.s30 === '0.50' && SIN.r === '1.96' && LAD.m === '0.1' && LAD.f === '0.0001' && LAD.f === W.F);
+  K.check('Discharge: 20 kΩ = 20,000 Ω and 250 µF = 0.00025 F, so τ = 20,000 × 0.00025 = 5 s, and five time constants hold it 25 s', () =>
+    DIS.R === '20,000' && DIS.C === '0.00025' && DIS.tau === '5' && DIS.hold === '25');
+
+  K.ready();
+</script>

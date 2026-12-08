@@ -27,7 +27,7 @@
   .dol .coil.on { fill: var(--k-accent2); stroke: var(--k-accent2); }
   .dol .halo { fill: var(--k-accent2); fill-opacity: 0; }
   .dol .halo.on { fill-opacity: .22; }
-  .dol .capStart { fill: var(--k-good); }
+  .dol .capStart { fill: var(--k-ink); }
   .dol .capStop { fill: var(--k-warn); }
   .dol .plg { stroke: var(--k-strong); stroke-width: 2; }
   .dol .tagc { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.2; }
@@ -35,6 +35,8 @@
   .dol .lb, .sd .lb { font: 500 13px var(--k-font); fill: var(--k-ink); }
   .dol .hd, .sd .hd { font: 700 13px var(--k-font); fill: var(--k-ink); }
   .dol .wl { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  /* The numbered steps the drawing walks through, in the space below the coil circuit. */
+  .dol .sq { font: 700 13px var(--k-font); fill: var(--k-ink); }
   .dol .bar { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.2; }
   .dol .heat { fill: var(--k-warn); fill-opacity: .6; }
   .dol .dial { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
@@ -47,6 +49,10 @@
   .sd .wd { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   .sd .term { fill: var(--k-bg); stroke: var(--k-strong); stroke-width: 1.2; }
   .sd .dot { fill: var(--k-ink); }
+  .sd .ld { fill: none; stroke: var(--k-strong); stroke-width: 1.5; stroke-linecap: round; }
+  .sd .olr { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.5; }
+  .sd .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .sd .lb.b { font-weight: 700; }
   .ctl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .brow { display: flex; flex-wrap: wrap; gap: 8px; }
   .brow .k-btn { flex: 1 1 5rem; min-height: 48px; height: auto; white-space: normal; line-height: 1.25; padding: 8px 10px; }
@@ -68,19 +74,28 @@
   .fb .v { font-weight: 700; font-size: 1.05rem; }
   .fb.ok .v { color: var(--k-good); }
   .fb .ans { font-weight: 700; }
-  #stepbox.enter { animation: screen-in .35s ease-out both; }
+  /* The worked lines: a numbered step in small words, then the whole expression written again. */
+  #wk { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); }
+  #wsteps > * + * { margin-top: 8px; }
+  #wsteps p { margin: 0; line-height: 1.45; }
+  #wsteps .wt { display: block; font-size: .92rem; color: var(--k-muted); }
+  #wsteps .w { display: block; font-weight: 600; }
+  #wsteps .wh { font-weight: 700; }
+  #stepbox.enter, #wsteps p.arrive { animation: screen-in .35s ease-out both; }
   @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  html.k-testing #stepbox.enter { animation: none; }
-  @media (prefers-reduced-motion: reduce) { #stepbox.enter { animation: none; } }
+  html.k-testing #stepbox.enter, html.k-testing #wsteps p.arrive { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #stepbox.enter, #wsteps p.arrive { animation: none; } }
 </style>
 
 <div class="pz" id="pz">
   <div id="prog"></div>
   <p class="k-label count" id="count"></p>
   <div id="stepbox">
-    <div id="sdw"><svg class="sd" id="sd" viewBox="0 0 340 196" width="100%" role="img" aria-label=""></svg></div>
+    <div id="sdw"><svg class="sd" id="sd" viewBox="0 0 340 252" width="100%" role="img" aria-label=""></svg></div>
+    <div id="olw"><svg class="sd" id="ol" viewBox="0 0 340 212" width="100%" role="img" aria-label=""></svg></div>
     <div class="task" id="task"></div>
     <p class="sub" id="sub"></p>
+    <div id="wk"><div id="wsteps"></div></div>
     <div id="dolw"><svg class="dol" id="dol" viewBox="0 0 340 494" width="100%" role="img" aria-label=""></svg></div>
     <div class="ctl" id="ctl">
       <div class="brow" id="row0"></div>
@@ -92,6 +107,8 @@
     <p class="say" id="say"></p>
     <div class="notes" id="notes"></div>
     <div class="picks" id="picks"></div>
+    <div id="ansbox"></div>
+    <div class="row" id="acts"></div>
     <div class="fb" id="fb" aria-live="polite"></div>
     <div id="keep"></div>
     <div class="row" id="fin"></div>
@@ -122,8 +139,12 @@
   const whole = (v) => String(Math.round(v + 1e-9));
   const VS = 400 / Math.sqrt(3);
   const SDN = { vs: whole(VS), d6: whole(6 * IFL), d8: whole(8 * IFL) };
-  SDN.s6 = whole(+SDN.d6 / 3); SDN.s8 = whole(+SDN.d8 / 3); SDN.ol = one(0.58 * IFL);
+  // Star-delta's overload on the main contactor: 0.58 × full-load current, and 0.58 is 1 ÷ √3 rounded.
+  const OLK = 0.58;
+  SDN.s6 = whole(+SDN.d6 / 3); SDN.s8 = whole(+SDN.d8 / 3); SDN.ol = one(OLK * IFL); SDN.r3 = K.fmt(1 / Math.sqrt(3), { decimals: 3 });
   const COIL = { hi: K.fmt(400 / 230, { decimals: 2 }), lo: K.fmt(230 / 400, { decimals: 3 }) };
+  // A contactor coil should see 0.85 to 1.1 times its rating as it pulls in.
+  const CW_LO = 0.85, CW_HI = 1.1;
 
   function fresh() { return { iso: true, cutT: 0, startHeld: false, startPulse: 0, stopHeld: false, stopPulse: 0, cIn: false, tripped: false, heat: 0, runT: 0, spin: 0, ang: 0, why: 'rest', note: '' }; }
   // What feeds what, for a given contactor position.
@@ -169,43 +190,78 @@
   // ---------- the lesson's words ----------
   const blk = (t, s) => ({ t: t, s: s });
   const HOW = [
-    blk('p', 'Start (3), Stop (8) and the overload\'s contact (10) are in series with the coil (4). The *latching contact* (7) is wired across Start. The coil is fed phase to neutral, at 230 V.'),
-    blk('p', 'Press Start and the coil pulls the contactor in. The main contacts (5) close and the motor starts on the full supply. The latching contact closes too, so the coil stays fed through 7 when Start springs back.'),
-    blk('p', 'Break that circuit anywhere and the coil lets go. It stays out until Start is pressed again.'),
+    blk('p', 'How does the motor keep running once you let go of Start? A contact wired across Start keeps the coil fed.'),
+    blk('p', 'Start (3), Stop (8) and the overload\'s contact (10) sit in series with the coil (4). The coil is fed phase to neutral, at 230 V.'),
+    blk('p', 'First, press Start. The coil pulls the contactor in. Next, the main contacts (5) close and the motor starts. The *latching contact* (7) closes with them. Last, Start springs back. The coil stays fed through 7.'),
   ];
-  const PLAY = [blk('p', 'Press Start and let it go. Then try Stop and a supply cut. Push the motor current up until the overload trips.')];
+  const STOPS = [
+    blk('p', 'What stops it? Anything that breaks the coil\'s circuit.'),
+    blk('p', 'First, Stop (8) opens, or the overload opens its contact (10). Next, the coil lets go. The main contacts and 7 open together, and the motor stops. Last, Stop closes again. But Start and 7 are both open now, so the coil stays out until someone presses Start.'),
+    blk('p', 'A power cut drops the coil out the same way. When the supply comes back, Start and 7 are still open, so the motor stays stopped. That is *no-volt protection*.'),
+  ];
+  const PLAY = [blk('p', 'Press Start and let it go. Watch the coil stay fed through 7. Then press Stop, or cut the supply. Last, push the motor current up until the overload trips.')];
   const NOTES = [
-    'Example values: the showroom motor, ' + IFL + ' A at full load, with the overload set to match. A start surge of ' + SURGE + ' times for ' + RUNUP_S + ' s, and a ' + CUT_S + ' s supply cut. The overload runs on a sped-up clock. Only the motor current slider heats it, not the start surge.',
+    'Example values: the showroom motor, ' + IFL + ' A at full load, on a sped-up clock.',
   ];
   const BEHAVE = [
-    blk('row', 'Starting current: The full supply goes on at once. It usually draws 6 to 8 times rated current, sometimes over 10 times. The supply voltage dips.'),
+    blk('p', 'What happens the moment it starts? The full supply goes on at once.'),
+    blk('row', 'Starting current: It usually draws 6 to 8 times rated current, sometimes over 10 times. The supply voltage dips.'),
     blk('row', 'Starting torque: Full as well. Up to about 30 kW it is often 1.5 to 2.5 times rated. Check the data sheet.'),
     blk('row', 'The contactor: It makes the full starting current, but breaks only the running current.'),
     blk('row', 'Quick restarts: Restarting while it still turns can give up to twice the normal peak. Let it stop first.'),
   ];
   const USE = [
-    blk('row', 'Used for: Pumps, fans and compressors. The simplest start: one contactor, an overload and two buttons.'),
-    blk('row', 'Size: The supply sets the limit, because it must stand the voltage dip. Rules of thumb run from 4 to 5.5 kW. Sites with their own supply start motors up to 250 kW or more.'),
-    blk('row', 'At sea: The generators are the supply. Large motors started one after another, like thrusters while manoeuvring, can dip the voltage badly.'),
+    blk('row', 'Used for: Pumps, fans and compressors. It is the simplest start: one contactor, an overload and two buttons.'),
+    blk('row', 'Size: The supply sets the limit, because it must stand the voltage dip. On a public supply, rules of thumb put the largest DOL motor at about 4 to 5.5 kW. Sites with their own supply start motors up to 250 kW or more.'),
+    blk('row', 'At sea: The generators are the supply. Large motors started one after another can dip the generator voltage badly.'),
     blk('row', 'Limit: It does nothing to cut the starting current. Where that is too much, use star-delta.'),
   ];
   const SD = [
-    blk('p', 'Start in star, run in delta. In star each winding gets 400 ÷ √3 = ' + SDN.vs + ' V, so √3 less current.'),
-    blk('p', 'Each line also carries one winding\'s current, not √3 times it. So star draws 1 ÷ 3 of the DOL current.'),
-    blk('p', 'Torque goes with the voltage squared: (1 ÷ √3)² = 1 ÷ 3. So it gives 1 ÷ 3 of the DOL torque too. In practice it is about 30% of the current and 25% of the torque.'),
-    blk('p', 'It needs three contactors, a timer and a delta-run motor. Start it light. It peaks again at the switch.'),
-    blk('p', 'Its overload sits on the main contactor, set to 0.58 × ' + IFL + ' = ' + SDN.ol + ' A.'),
+    blk('p', 'How do you start a motor on less current? Start it in star, then switch to delta to run.'),
+    blk('p', 'The rule: star draws a third of the DOL current and gives a third of the torque.'),
+    blk('p', 'Remember it as: star, the volts get √3; delta, the amps do. Star gives each winding 400 ÷ √3 = ' + SDN.vs + ' V, so it draws √3 less current, and the line loses delta\'s extra √3 amps: √3 × √3 = 3.'),
+    blk('p', 'Torque falls by 3 too.'),
+  ];
+  const SDW = [
+    blk('p', 'Now the showroom motor, ' + IFL + ' A at full load.'),
+    blk('p', 'First, work its DOL start: 6 × ' + IFL + ' = ' + SDN.d6 + ' A, up to 8 × ' + IFL + ' = ' + SDN.d8 + ' A.'),
+    blk('p', 'Next, star takes a third: ' + SDN.d6 + ' ÷ 3 = ' + SDN.s6 + ' A, up to ' + SDN.d8 + ' ÷ 3 = ' + SDN.s8 + ' A.'),
+    blk('p', 'So star starts it on ' + SDN.s6 + ' to ' + SDN.s8 + ' A, not ' + SDN.d6 + ' to ' + SDN.d8 + ' A.'),
+  ];
+  // The typed check after it: the live picture's own surge, 7 × full-load, then star's third.
+  const Q7 = { dol: one(SURGE * IFL) };
+  Q7.star = whole(+Q7.dol / 3);
+  const SDO = [
+    blk('p', 'What do you set a star-delta overload to? Less than full-load current, because it carries one winding\'s share.'),
+    blk('p', 'First, find where it sits. It is on the main contactor, in line with one winding.'),
+    blk('p', 'Next, work that share. In delta the line amps get √3, so a winding carries 1 ÷ √3 of them. 1 ÷ √3 = ' + SDN.r3 + ', about ' + OLK + '.'),
+    blk('p', 'Last, multiply by full-load current: ' + OLK + ' × ' + IFL + ' = ' + SDN.ol + ' A.'),
+  ];
+  const SDK = [
+    blk('p', 'What does star-delta need?'),
+    blk('row', 'Kit: Three contactors, an overload and a timer that sets the time in star.'),
+    blk('row', 'The motor: It must be one that runs in delta.'),
+    blk('row', 'The load: Start it light. Star gives only a third of the torque.'),
+    blk('row', 'The switch: The current peaks again as it changes from star to delta.'),
+    blk('row', 'In practice: It draws about 30% of the DOL current and gives about 25% of the torque.'),
   ];
   const FAULTS = [
     blk('safe', 'Safety first: Isolate, lock off and prove dead. A dropped-out contactor can still be live on its supply side.'),
     blk('row', 'Will not start: Check the overload (10) first, then Stop (8) and the coil (4).'),
-    blk('row', 'Runs only while Start is held: Check the latching contact (7) and its wiring.'),
-    blk('row', 'Overload trips: Check it is set to full-load current. It trips slowly at 1.2 times. Then look for a real overload, frequent starts or worn main contacts.'),
+    blk('row', 'Overload trips: Check it is set to full-load current. It holds at ' + HOLD + ' times and trips slowly at ' + TRIP + ' times. Then look for a real overload, frequent starts or worn main contacts.'),
     blk('row', 'Short circuit: Fuses or a breaker clear it, not the overload.'),
   ];
   const CF = [
-    blk('row', 'Chatters or buzzes: Look for low coil voltage, a loose connection or dirty magnet faces. As it pulls in, it should see 0.85 to 1.1 times its rating. Measure that live, then isolate again before you touch anything. Test live only where it cannot be done dead, with fused, shrouded probes, keeping clear of live parts.'),
-    blk('row', 'Wrong coil: Match its marked voltage to its wiring. A 230 V coil across two lines gets 400 ÷ 230 = ' + COIL.hi + ' times its rating and can burn out. A 400 V coil from phase to neutral gets 230 ÷ 400 = ' + COIL.lo + ' times. It may not pull in, and can overheat.'),
+    blk('p', 'Why does a contactor chatter or buzz?'),
+    blk('row', 'Look for: Low coil voltage, a loose connection or dirty magnet faces.'),
+    blk('row', 'The rule: As it pulls in, the coil should see ' + CW_LO + ' to ' + CW_HI + ' times its rating.'),
+    blk('safe', 'Measuring it: Measure live only where it cannot be done dead. Use fused, shrouded probes and keep clear of live parts. Isolate again before you touch anything.'),
+  ];
+  const WC = [
+    blk('p', 'What if a coil is wired for the wrong voltage? Divide the volts it gets by its rating. Then compare with ' + CW_LO + ' to ' + CW_HI + '.'),
+    blk('p', 'First, a 230 V coil across two lines gets 400 V. 400 ÷ 230 = ' + COIL.hi + ' times its rating.'),
+    blk('p', 'Next, compare. ' + COIL.hi + ' is well over ' + CW_HI + ', so it can burn out.'),
+    blk('p', 'Last, turn it round. A 400 V coil from phase to neutral gets 230 ÷ 400 = ' + COIL.lo + ' times. That is under ' + CW_LO + ', so it may not pull in, and can overheat.'),
   ];
   const words = (list) => list.map((b) => b.s).join('\n\n');
   const C1 = 'It stays stopped until someone presses Start', C2 = 'It starts again by itself when the supply returns', C3 = 'It keeps running, because the latching contact holds the contactor in';
@@ -213,32 +269,45 @@
 
   // ---------- the lesson: SHOW steps teach, DO steps ask ----------
   const STEPS = [
-    { show: true, name: 'How it works', label: 'How it works', blocks: HOW, text: words(HOW),
-      read: words(HOW).replace('Press Start and the coil pulls the contactor in.', 'When Start is pressed, the coil pulls the contactor in.') },
+    { show: true, name: 'How it works', label: 'How it works', blocks: HOW, text: words(HOW), dur: 3.6,
+      read: words(HOW).replace('First, press Start.', 'First, Start is pressed.') },
+    { show: true, name: 'What stops it', label: 'What stops it', blocks: STOPS, text: words(STOPS), dur: 3.6 },
     { show: true, name: 'The starter, live', label: 'The starter, live', blocks: PLAY, text: words(PLAY),
       read: 'When Start is pressed, the coil pulls in the main contacts and the latching contact together. On the example motor the meter jumps to about 162 A, then falls to 23.1 A as the motor runs up. When Start is let go, the coil stays fed through 7. Stop, the overload\'s contact 10, or a supply cut each open the coil circuit. The motor then stays stopped until Start is pressed again.',
       still: () => stillRun() },
-    { name: 'Check', label: 'Check on the cause',
+    { name: 'Check', label: 'Check: after a power cut', rdur: 2.0,
       task: 'The motor is running. The supply fails for a second, then comes back. Nobody touches the buttons. What does the motor do?',
       opts: [C1, C2, C3], want: C1,
-      why: 'With no supply the coil let go, and 7 opened with the main contacts. When the supply returns, Start and 7 are both open, so the coil has no path. That is *no-volt protection*. A pump run by a float or pressure switch is different. That switch stays made, so the pump restarts by itself when the supply returns.',
+      why: 'First, the supply fails, so the coil lets go. 5 and 7 open together. Next, the supply returns. Start is sprung open and 7 is open, so the coil has no path. Last, the motor stays stopped until someone presses Start. That is *no-volt protection*. A pump run by a float or pressure switch is different. That switch stays made, so the pump restarts by itself when the supply returns.',
       slips: ['', 'That would need a path to the coil. Start is sprung open, and 7 opened when the coil let go. So there is no path until someone presses Start.',
         'The coil does the holding, and it needs a supply. The latching contact only keeps the coil fed. With the supply gone, it opens too.'] },
     { show: true, name: 'How it behaves', label: 'How it behaves', blocks: BEHAVE, text: words(BEHAVE) },
     { show: true, name: 'Where it is used', label: 'Where it is used, and its limits', blocks: USE, text: words(USE) },
-    { show: true, name: 'Star-delta', label: 'Star-delta', blocks: SD, text: words(SD) },
+    { show: true, name: 'Star-delta', label: 'Star-delta: the rule', blocks: SD, text: words(SD) },
+    { show: true, name: 'Star-delta worked', label: 'Star-delta, worked on the showroom motor', blocks: SDW, text: words(SDW) },
+    { kind: 'typed', name: 'Star start', label: 'Check: a star start', rdur: 1.7,
+      task: 'Take the showroom motor, ' + IFL + ' A at full load, with a start surge of ' + SURGE + ' times full-load. What does it draw starting in star?',
+      ans: 'sdstar', alabel: 'Star starting current', unit: 'A', answer: +Q7.star, decimals: 0, want: Q7.star + ' A',
+      slips: [{ value: +Q7.dol, hint: 'That is the DOL start. Star takes a third of it.' },
+        { value: +one(+Q7.dol / Math.sqrt(3)), hint: 'Star takes a third, not 1 ÷ √3 of it: √3 × √3 = 3.' },
+        { value: +one(IFL / 3), hint: 'Work the DOL start first: ' + SURGE + ' × ' + IFL + '. Then take a third of that.' }],
+      hint: 'Work out the DOL start first: ' + SURGE + ' × full-load current. Then star takes a third.',
+      why: 'First, work the DOL start: ' + SURGE + ' × ' + IFL + ' = ' + Q7.dol + ' A. Next, star takes a third: ' + Q7.dol + ' ÷ 3 = ' + Q7.star + ' A.' },
+    { show: true, name: 'Star-delta overload', label: 'The overload in star-delta', blocks: SDO, text: words(SDO) },
+    { show: true, name: 'What star-delta needs', label: 'What star-delta needs', blocks: SDK, text: words(SDK) },
     { show: true, name: 'Faults and tests', label: 'Faults and tests', blocks: FAULTS, text: words(FAULTS) },
     { show: true, name: 'Coil faults', label: 'Coil faults', blocks: CF, text: words(CF) },
-    { name: 'Find the fault', label: 'Find the fault',
+    { show: true, name: 'The wrong coil', label: 'The wrong coil', blocks: WC, text: words(WC) },
+    { name: 'Find the fault', label: 'Find the fault', rdur: 2.0,
       task: 'You press Start and the motor runs. You let go of Start and it stops. What is the likely cause?',
       opts: [F1, F2, F3], want: F1,
-      why: 'Start feeds the coil while you hold it. Once it springs back, only 7 can keep the coil fed, so 7 or its wiring is open.',
+      why: 'First, while you hold Start, Start feeds the coil, so the motor runs. Next, Start springs back. Now only 7 can keep the coil fed. Last, the motor stops, so 7 or its wiring is not making.',
       slips: ['', 'The overload\'s contact is in series with the coil. If it had tripped, the motor would not start at all, even with Start held.',
         'Stop is in series with the coil too. If Stop were stuck open, the coil could never be fed. The motor would not start.'] },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iHow = 0, iPic = 1, iChk = 2, iSD = 5, iFault = 6, iFind = 8, iK = 9;
-  const S = STEPS.map(() => ({ res: null, pick: null, fb: null }));
+  const iHow = 0, iStop = 1, iPic = 2, iChk = 3, iSD = 6, iSDW = 7, iSDQ = 8, iSDO = 9, iFault = 11, iWC = 13, iFind = 14, iK = 15;
+  const S = STEPS.map(() => ({ res: null, pick: null, fb: null, tries: 0 }));
   let lastStep = -1, finished = false;
 
   // Text with key terms (*term*) highlighted in amber (the <mark> element), built with K.el, never innerHTML.
@@ -415,6 +484,8 @@
     ad(g, 'rect', { x: 6, y: 481, width: 20, height: 9, rx: 2, class: 'bar' });
     ad(g, 'rect', { x: 7, y: 482, width: 12, height: 7, rx: 1, class: 'heat' });
     txt(g, 32, 490, 'Overload heat: 10 opens when it is full');
+    // The numbered steps a screen walks the drawing through, in the clear space right of the meter.
+    D.seq = [0, 1, 2].map((k) => txt(g, 204, 276 + 24 * k, '', 'sq'));
   }
 
   // Draw a state. The supply side, the control circuit and the motor light where they are fed.
@@ -428,7 +499,8 @@
     lit(D.startBr, stopLit && f.startC); D.gStart.setAttribute('transform', f.startC ? 'translate(0 0)' : 'translate(8 0)');
     setBlade(D.b7, latchMade); lit(D.b7, stopLit && latchMade);
     lit(D.bb, stopLit && (f.startC || latchMade));
-    lit(D.coil, s.cIn); lit(D.halo, s.cIn);
+    const glow = (s.cIn && !s.drop) || !!s.pull;
+    lit(D.coil, glow); lit(D.halo, glow);
     D.main.forEach((n) => { setBlade(n, s.cIn); lit(n, motorFed); });
     D.bot.forEach((n) => lit(n, motorFed)); D.wind.forEach((n) => lit(n, motorFed));
     D.heaters.forEach((h) => { lit(h.r, motorFed); lit(h.p, motorFed); });
@@ -448,6 +520,52 @@
   }
   const REST = fresh();
   const RUN = Object.assign(fresh(), { cIn: true, runT: RUNUP_S + 1 });
+  // What stops it: Stop held open, so nothing past it is fed and the contactor is out.
+  const STOPPED = Object.assign(fresh(), { stopHeld: true, why: 'stop' });
+  // The moments between: Start pressed with the coil fed but the contactor not yet in; 5 and 7 made
+  // with Start still held; Stop just opened, the coil's feed gone but the contactor not yet out.
+  const PULL = Object.assign(fresh(), { startHeld: true, pull: true });
+  const PULLED = Object.assign(fresh(), { startHeld: true, cIn: true });
+  const OPENED = Object.assign(fresh(), { stopHeld: true, cIn: true, drop: true, runT: RUNUP_S + 1 });
+  // After a power cut: the supply gone, then back with the coil dark. With 7 worn: Start held, then let go.
+  const CUT = Object.assign(fresh(), { cutT: CUT_S, why: 'cut' });
+  const BACK = Object.assign(fresh(), { why: 'cut' });
+  const HELD = Object.assign(fresh(), { startHeld: true, cIn: true, runT: RUNUP_S + 1 });
+  const LET = Object.assign(fresh(), { why: 'worn' });
+
+  // ---------- the drawing walking through the words ----------
+  // Each state arrives at its time (s) with its numbered line; [state, worn]. A demonstration plays
+  // when its screen opens; a question's plays once he has answered.
+  const SEQ = {
+    [iHow]: { at: [0.4, 1.6, 2.8], names: ['1  Start pressed', '2  5 and 7 close', '3  Start let go'], states: [[REST], [PULL], [PULLED], [RUN]] },
+    [iStop]: { at: [0.4, 1.6, 2.8], names: ['1  Stop opens', '2  Coil lets go', '3  Stop closes'], states: [[RUN], [OPENED], [STOPPED], [REST]] },
+    [iChk]: { at: [0.4, 1.3], names: ['1  Supply fails', '2  Supply returns'], states: [[RUN], [CUT], [BACK]] },
+    [iFind]: { at: [0.4, 1.3], names: ['1  Hold Start', '2  Let Start go'], states: [[REST], [HELD, true], [LET, true]] },
+  };
+  const FADE = 0.35;
+  const seqEnd = (i) => STEPS[i].dur || STEPS[i].rdur;
+  let seqT = Infinity, seqFor = -1;
+  const testing = () => document.documentElement.classList.contains('k-testing');
+  function seqTime(i) {
+    const d = STEPS[i];
+    if (!d.show && !S[i].res) return 0;
+    return seqFor === i ? seqT : Infinity;
+  }
+  function clearSeq() { D.seq.forEach((n) => { n.textContent = ''; n.style.opacity = 0; }); }
+  function paintSeq(i) {
+    const q = SEQ[i], t = seqTime(i), k = q.at.filter((a) => t >= a).length, st = q.states[k], worn = !!st[1];
+    paintDol(st[0], worn, 100, false);
+    D.seq.forEach((n, j) => {
+      n.textContent = q.names[j] || '';
+      n.style.opacity = q.names[j] ? K.clamp((t - q.at[j]) / FADE, 0, 1) : 0;
+    });
+    if (!STEPS[i].show) el('say').textContent = S[i].res ? sayFor(st[0], feeds(st[0], worn), worn, 100) : '';
+  }
+  function seqPlay(i) {
+    seqFor = i;
+    if (REDUCE || testing()) { seqT = Infinity; seqClock.pause(); }
+    else { seqT = 0; seqClock.play(); }
+  }
 
   // ---------- the star-delta drawing ----------
   function buildSd() {
@@ -467,9 +585,32 @@
     txt(g, 255, 40, 'L1', 'hd', 'middle'); txt(g, 198, 154, 'L2', 'hd', 'end'); txt(g, 312, 154, 'L3', 'hd');
     txt(g, 216, 86, '400 V', 'lb', 'end'); txt(g, 294, 86, '400 V'); txt(g, 255, 162, '400 V', 'lb', 'middle');
     txt(g, 170, 189, '400 V between any two lines', 'lb', 'middle');
-    g.setAttribute('aria-label', 'The same three windings on a 400 V supply. In star, on the left, each winding gets ' + v + '. In delta, on the right, each winding gets 400 V.');
+    // The amps half of the shortcut: I is one winding's current in delta.
+    ad(g, 'line', { x1: 6, y1: 200, x2: 334, y2: 200, class: 'sep' });
+    txt(g, 85, 220, 'winding: I ÷ √3', 'lb', 'middle'); txt(g, 85, 238, 'line: I ÷ √3', 'lb b', 'middle');
+    txt(g, 255, 220, 'winding: I', 'lb', 'middle'); txt(g, 255, 238, 'line: √3 × I', 'lb b', 'middle');
+    ad(g, 'line', { x1: 170, y1: 208, x2: 170, y2: 244, class: 'sep' });
+    g.setAttribute('aria-label', 'The same three windings on a 400 V supply. In star, on the left, each winding gets ' + v + ', so it carries I ÷ √3, and each line carries the same I ÷ √3. In delta, on the right, each winding gets 400 V and carries I, and each line carries √3 × I. So delta\'s line current is √3 × √3 = 3 times star\'s.');
   }
-  buildDol(); buildSd();
+  // Star-delta's overload: delta's three windings, the overload in line with one of them.
+  function buildOl() {
+    const g = el('ol'), T = [130, 58], L = [66, 162], R = [194, 162];
+    ad(g, 'path', { d: 'M' + T[0] + ' 22V' + T[1] + 'M' + L[0] + ' ' + L[1] + 'V196M' + R[0] + ' ' + R[1] + 'V196', class: 'ld' });
+    ad(g, 'path', { d: bumps(T[0], T[1], R[0], R[1], 5, 14, 1), class: 'wd' });
+    ad(g, 'path', { d: bumps(T[0], T[1], L[0], L[1], 5, 14, 0), class: 'wd' });
+    // The bottom winding, broken by the overload's heater.
+    ad(g, 'path', { d: bumps(L[0], L[1], 108, L[1], 3, 6, 1), class: 'wd' });
+    ad(g, 'path', { d: bumps(152, R[1], R[0], R[1], 3, 6, 1), class: 'wd' });
+    ad(g, 'rect', { x: 108, y: L[1] - 9, width: 44, height: 18, rx: 2, class: 'olr' });
+    [T, L, R].forEach((q) => term(g, q[0], q[1]));
+    txt(g, 130, L[1] - 18, 'overload', 'lb b', 'middle');
+    txt(g, 140, 18, 'L1', 'hd'); txt(g, 56, 196, 'L2', 'hd', 'end'); txt(g, 204, 196, 'L3', 'hd');
+    txt(g, 130, 190, 'winding: I', 'tl', 'middle');
+    txt(g, 140, 40, 'line: √3 × I', 'tl');
+    txt(g, 228, 76, 'In line with one', 'lb'); txt(g, 228, 94, 'winding, it sees', 'lb'); txt(g, 228, 112, 'only 1 ÷ √3 of', 'lb'); txt(g, 228, 130, 'the line amps.', 'lb');
+    g.setAttribute('aria-label', 'Delta\'s three windings on L1, L2 and L3. The overload sits in line with the bottom winding, so it carries one winding\'s current I, while each line carries √3 × I.');
+  }
+  buildDol(); buildSd(); buildOl();
 
   // ---------- the live picture ----------
   function sayFor(s, f, worn, pct) {
@@ -521,11 +662,54 @@
     paintLive(p);
     return busy(SIM);
   } });
+  // A second clock walks the drawing through a screen's numbered steps.
+  const seqClock = K.anim({ button: false, label: 'The drawing stepping through', step: (dt) => {
+    const i = at();
+    if (!SEQ[i] || seqFor !== i || seqT === Infinity) return false;
+    seqT += Math.min(dt, 0.1);
+    paintSeq(i);
+    return seqT < seqEnd(i);
+  } });
   // The read-through's picture: running after Start is let go, fed through 7, at 100%.
   function stillRun() {
     loadCtl.set(100); wornCtl.set(false);
     Object.assign(SIM, fresh(), { cIn: true, runT: RUNUP_S + 1, spin: 1, why: 'start' });
     K.refresh();
+  }
+
+  // ---------- the worked screens: numbered lines, the whole expression written again after each ----------
+  const WS = {
+    [iSDW]: { h: 'The showroom motor: ' + IFL + ' A at full load', lines: [
+      ['', 'Star start = DOL start ÷ 3'],
+      ['1  Work the DOL start: 6 × ' + IFL + ' = ' + SDN.d6 + ', 8 × ' + IFL + ' = ' + SDN.d8, 'Star start = (' + SDN.d6 + ' to ' + SDN.d8 + ' A) ÷ 3'],
+      ['2  Divide by 3: ' + SDN.d6 + ' ÷ 3 = ' + SDN.s6 + ', ' + SDN.d8 + ' ÷ 3 = ' + SDN.s8, 'Star start = ' + SDN.s6 + ' to ' + SDN.s8 + ' A']] },
+    // The typed check's working: written only once it is answered.
+    [iSDQ]: { h: 'Star start = DOL start ÷ 3', after: true, lines: [
+      ['1  Work the DOL start: ' + SURGE + ' × ' + IFL + ' = ' + Q7.dol, 'Star start = ' + Q7.dol + ' A ÷ 3'],
+      ['2  Divide by 3: ' + Q7.dol + ' ÷ 3 = ' + Q7.star, 'Star start = ' + Q7.star + ' A']] },
+    [iSDO]: { h: 'Overload = full-load current × 1 ÷ √3', lines: [
+      ['1  Find where it sits: in line with one winding', 'Overload = ' + IFL + ' A × 1 ÷ √3'],
+      ['2  Work 1 ÷ √3: ' + SDN.r3 + ', about ' + OLK, 'Overload = ' + IFL + ' A × ' + OLK],
+      ['3  Multiply: ' + OLK + ' × ' + IFL + ' = ' + SDN.ol, 'Overload = ' + SDN.ol + ' A']] },
+    [iWC]: { h: 'Times its rating = volts it gets ÷ its rating', lines: [
+      ['1  Divide for a 230 V coil on two lines: 400 ÷ 230', 'Times its rating = ' + COIL.hi],
+      ['2  Compare with ' + CW_LO + ' to ' + CW_HI, COIL.hi + ' is over ' + CW_HI + ': it can burn out'],
+      ['3  Turn it round: 230 ÷ 400', 'Times its rating = ' + COIL.lo + ', under ' + CW_LO + ': it may not pull in']] },
+  };
+  const lineAt = (k) => 0.4 + 0.45 * k;
+  // Built afresh each time the screen opens, so its lines arrive one after another.
+  function paintWork(i) {
+    const w = WS[i], wsx = el('wsteps');
+    wsx.textContent = '';
+    if (!w) return;
+    wsx.appendChild(K.el('p', { class: 'wh' }, w.h));
+    if (w.after && !solved(S[i])) return;
+    w.lines.forEach((t, k) => {
+      const p = K.el('p', { class: 'arrive', style: 'animation-delay: ' + lineAt(k).toFixed(2) + 's' });
+      if (t[0]) p.appendChild(K.el('span', { class: 'wt' }, t[0]));
+      p.appendChild(K.el('span', { class: 'w' }, t[1]));
+      wsx.appendChild(p);
+    });
   }
 
   // ---------- picks: one go, then the answer and its reason ----------
@@ -536,8 +720,29 @@
     st.pick = d.opts[k];
     if (st.pick === d.want) { st.res = 'right'; st.fb = { ok: true, v: 'Right.', p: d.why }; }
     else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite.', p0: d.slips[k], ans: d.want + '.', p: d.why }; }
+    if (SEQ[i]) seqPlay(i);
     K.refresh();
   }
+  // ---------- the typed check: worked on paper, typed, checked ----------
+  const solved = (st) => st.res === 'right' || st.res === 'shown';
+  const ANS = {};
+  STEPS.forEach((d, i) => {
+    if (d.kind !== 'typed') return;
+    const a = K.answer({ id: d.ans, label: d.alabel, unit: d.unit, answer: d.answer, decimals: d.decimals, accept: d.accept || [], slips: d.slips, into: '#ansbox',
+      onCheck: (r) => {
+        const st = S[i];
+        if (solved(st)) return;
+        if (r.state === 'right') { st.res = 'right'; st.fb = { ok: true, v: 'That\'s it.', p: d.why }; paintWork(i); }
+        else if (r.state === 'wrong') {
+          st.tries += 1;
+          if (st.tries >= 2) { st.res = 'shown'; st.fb = { ok: false, v: 'Here is the working.', p0: r.hint || '', ans: d.want + '.', p: d.why }; a.reveal(); paintWork(i); }
+          else { st.res = 'wrong'; st.fb = { ok: false, v: 'Not quite. One more go.', p0: r.hint || d.hint }; }
+        } else { st.res = null; st.fb = null; }
+        K.refresh();
+      } });
+    ANS[i] = a;
+  });
+  K.button({ label: 'Check', into: '#acts', press: () => { const a = ANS[at()]; if (a) a.check(); } });
   function paintFb(f) {
     const fb = el('fb');
     fb.textContent = '';
@@ -562,22 +767,29 @@
   // ---------- nav ----------
   const backBtn = K.button({ label: 'Back', secondary: true, into: '#nav', press: () => { if (at() > 0) stepper.set(at() - 1); } });
   const nextBtn = K.button({ label: 'Continue', into: '#nav', press: () => { const i = at(); if (canGo(i) && i < iK) stepper.set(i + 1); } });
-  function canGo(i) { const d = STEPS[i]; return d.show ? true : d.opts ? !!S[i].res : false; }
+  function canGo(i) { const d = STEPS[i]; return d.show ? true : d.kind === 'typed' ? solved(S[i]) : d.opts ? !!S[i].res : false; }
   function enter() { const b = el('stepbox'); b.classList.remove('enter'); void b.offsetWidth; b.classList.add('enter'); }
 
   NOTES.forEach((t) => el('notes').appendChild(K.el('p', { class: 'sub' }, t)));
-  const ON = { sdw: [iSD], dolw: [iHow, iPic, iChk, iFault, iFind], ctl: [iPic], outs: [iPic], say: [iPic], notes: [iPic], picks: [iChk, iFind], keep: [iK], fin: [iK] };
+  const ON = { sdw: [iSD, iSDQ], olw: [iSDO], wk: [iSDW, iSDQ, iSDO, iWC], dolw: [iHow, iStop, iPic, iChk, iFault, iFind], ctl: [iPic], outs: [iPic], say: [iPic, iChk, iFind], notes: [iPic], picks: [iChk, iFind], ansbox: [iSDQ], acts: [iSDQ], keep: [iK], fin: [iK] };
 
   K.update((p) => {
     const i = at(), d = STEPS[i], st = S[i];
-    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; }
+    if (i !== lastStep) {
+      if (lastStep !== -1) enter();
+      lastStep = i; paintWork(i);
+      if (SEQ[i] && STEPS[i].show) seqPlay(i);
+      else if (SEQ[i]) { seqFor = i; seqT = Infinity; seqClock.pause(); }
+    }
     Object.keys(ON).forEach((id) => { el(id).hidden = ON[id].indexOf(i) < 0; });
+    if ((i === iChk || i === iFind) && !st.res) el('say').hidden = true;
+    el('acts').hidden = el('acts').hidden || solved(st);
     el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length + ' · ' + d.label;
 
     const task = el('task');
     task.className = 'task' + (d.show ? ' show' : '') + (i === iPic ? ' ask' : '');
     if (d.show) blocks(task, d.blocks);
-    else if (d.kind) task.textContent = '';
+    else if (d.kind === 'summary') task.textContent = '';
     else write(task, d.task);
     task.hidden = !task.textContent;
     const sub = el('sub');
@@ -589,9 +801,11 @@
     if (i === iHow) { if (dolw.nextElementSibling !== task) box.insertBefore(dolw, task); }
     else if (dolw.nextElementSibling !== el('ctl')) box.insertBefore(dolw, el('ctl'));
     if (i === iPic) {
+      clearSeq();
       paintLive(p);
       if (busy(SIM) && !clock.playing()) clock.play();
-    } else if (ON.dolw.indexOf(i) >= 0) paintDol(i === iChk ? RUN : REST, false, 100, false);
+    } else if (SEQ[i]) paintSeq(i);
+    else if (ON.dolw.indexOf(i) >= 0) { clearSeq(); paintDol(REST, false, 100, false); }
 
     const opts = d.opts || [];
     pickBtns.forEach((b, k) => {
@@ -657,6 +871,28 @@
   K.check('Star-delta on 400 V: 400 ÷ √3 = 231 V a winding gives a third of the DOL line current and, as torque goes with the voltage squared, a third of the DOL torque; so 138 to 185 A DOL becomes 46 to 62 A; its overload is set to 0.58 × 23.08 = 13.4 A', () =>
     SDN.ol === '13.4' && SDN.vs === '231' && SDN.d6 === '138' && SDN.d8 === '185' && SDN.s6 === '46' && SDN.s8 === '62' && K.near(Math.pow(1 / Math.sqrt(3), 2), 1 / 3, 1e-12));
   K.check('A 230 V coil across two lines gets 1.74 times its rating, and a 400 V coil from phase to neutral 0.575 times', () => COIL.hi === '1.74' && COIL.lo === '0.575');
+  K.check('The 0.58 overload setting is 1 ÷ √3 = 0.577 rounded, so 0.58 × 23.08 = 13.4 A', () => SDN.r3 === '0.577' && K.near(OLK, 1 / Math.sqrt(3), 0.005) && SDN.ol === '13.4');
+  K.check('The wrong coil: 1.74 is over the 1.1 limit and 0.575 is under the 0.85 limit', () => 400 / 230 > CW_HI && 230 / 400 < CW_LO);
+  K.check('The worked screens write every step: star-delta 138 to 185 A, then 46 to 62 A, then 13.4 A', () => {
+    const t = WS[iSDW].lines.concat(WS[iSDO].lines).map((l) => l.join(' ')).join(' ');
+    return ['138', '185', '46', '62', '13.4'].every((n) => t.indexOf(n) >= 0) && STEPS[iSD].name === 'Star-delta' && STEPS.length === 16;
+  });
+  K.check('The typed star start: 7 × 23.08 = 161.6 A DOL, and a third of it is 54 A; its working writes both', () => {
+    const t = WS[iSDQ].lines.map((l) => l.join(' ')).join(' ');
+    return Q7.dol === '161.6' && Q7.star === '54' && STEPS[iSDQ].answer === 54 && t.indexOf('161.6') >= 0 && t.indexOf('54 A') >= 0;
+  });
+  K.check('The walk-throughs end where the words do: How it works on the coil fed through 7 alone, What stops it at rest, the power cut with the coil dark, the worn 7 with the motor stopped', () => {
+    const end = (i) => SEQ[i].states[SEQ[i].states.length - 1];
+    const how = end(iHow)[0], fh = feeds(how, false), stop = end(iStop)[0], fs = feeds(stop, false), cut = end(iChk)[0], worn = end(iFind);
+    return how.cIn && fh.latch && !fh.startC && fh.fed && !stop.cIn && fs.on && fs.stopC && !fs.startC && !fs.latch &&
+      !cut.cIn && feeds(cut, false).sup && cut.why === 'cut' && worn[1] && !worn[0].cIn && worn[0].why === 'worn' && SEQ[iFind].states[1][0].cIn;
+  });
+  K.check('Every walk-through and worked line arrives after the 0.35 s screen fade and by its screen\'s time: a demonstration 3 to 4.5 s, an answer\'s motion 2.5 s at most', () =>
+    Object.keys(SEQ).every((k) => {
+      const d = STEPS[+k], q = SEQ[+k], last = q.at[q.at.length - 1] + FADE;
+      return q.at[0] >= FADE && last <= seqEnd(+k) && q.states.length === q.at.length + 1 && q.names.length === q.at.length &&
+        (d.show ? d.dur >= 3 && d.dur <= 4.5 : d.rdur <= 2.5);
+    }) && Object.keys(WS).every((k) => { const d = STEPS[+k], last = lineAt(WS[+k].lines.length - 1) + FADE; return lineAt(0) >= FADE && (d.rdur ? last <= d.rdur : last <= 4.5); }));
   K.check('Started direct on line, a motor usually draws 6 to 8 times rated current: the example surge of 7 times sits inside that range', () => SURGE >= 6 && SURGE <= 8,
     { source: 'https://library.e.abb.com/public/6b4e1a3530814df0c12579bb0030e58b/1SFC132060M0201.pdf' });
   K.check('An overload set to the motor\'s current does not trip at 1.05 × its setting and trips at 1.2 ×: the bar never fills at 1.05 × and fills at 1.2 ×', () => heatRate(105) <= 1e-12 && heatRate(120) > 0,

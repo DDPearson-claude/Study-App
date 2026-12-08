@@ -10,18 +10,18 @@
         "id": "step",
         "label": "Screen",
         "min": 0,
-        "max": 7,
+        "max": 12,
         "step": 1,
         "value": 0,
         "unit": ""
       }
     ],
     "outputs": [],
-    "whatAmILookingAt": "Eight screens, with Back and Continue. One picture to play with, two quick choices and a card to keep. No marks and no timers.\n\nScreen 1, How it works. A still drawing: a DC supply, then the series field winding drawn as a few turns of thick wire, then the armature between its brushes, all in one loop. One arrow runs round the loop, labelled \"the same current through both\". A curved arrow on the armature shows it turning, and a label \"back-emf\" points against the supply. The words beside it: \"You already know one. An angle grinder's motor[^21] is a series motor built to run on AC as well.[^20] The field winding is in series with the armature. So one current flows through both.[^11] Torque comes from the field acting on the armature current. Here both are that one current. So more current means a stronger field and much more torque. A turning armature is a generator too. It makes a back-emf that opposes the supply. A stronger field or a faster spin makes more of it. At standstill there is none, so the starting current is large.[^1] Once it runs, the back-emf settles just under the supply voltage. The small gap pushes the current through the resistance: E = V − I R.\" Back-emf is the key term, marked in amber.\n\nScreen 2, One current: field, torque, speed. The picture to play with. At the top, screen 1's loop redrawn small, with the armature's shaft driving a hoist drum through gears. Beside the field winding, a bar for the field's strength, full at 2.00. Below it, a bar for the back-emf, which stays full: it always matches the supply. The armature turns at a pace in step with the speed readout, slowed right down. The load on the drum's rope grows and shrinks with the torque. Below, a plot against load current, from 0.25 to 2.00 per unit. Two curves, drawn in full: torque, rising as the current squared, and speed, falling as one over the current. The axis runs from 0 to 4.00. Over the light-load half of the plot, up to full load, a band above 3.00 is shaded red and labelled \"speed danger line: an example, not a maker's\". A dot on each curve sits at the slider's value. Then one row of three readouts, on a phone too: Field, per unit. Torque, per unit. Speed, per unit. The speed readout turns red above 3.00. On a laptop the plot sits beside the motor.\n\nThe control. Load current: a slider from 0.25 to 2.00 per unit of full-load current, in steps of 0.05. It starts at 1.00, full load.\n\nThe rule it computes, for an ideal series motor: no saturation, no resistance, no friction. Everything is per unit, so 1.00 is full-load current, torque and speed. Field = current. Torque = field × current = current².[^3] Speed = one over the field = one over the current.[^12] That is because the back-emf goes with field × speed and stays equal to the supply.\n\nWorked on the screen, under the readouts:\nAt 2.00: field 2.00, torque 2.00 × 2.00 = 4.00, speed 1 ÷ 2.00 = 0.50.\nAt 0.50: field 0.50, torque 0.50 × 0.50 = 0.25, speed 1 ÷ 0.50 = 2.00.\nAt 0.25: field 0.25, torque 0.25 × 0.25 = 0.0625, about 0.06, speed 1 ÷ 0.25 = 4.00.\nThe speed crosses the red line near 0.33, a third of full-load current.\n\nThe words on the screen, above the picture: \"Assume an ideal series motor, with no saturation and no resistance. 1.00 is full load. The red line at 3.00 is an example, not a maker's limit.\" The prompt above the picture: \"Drag the load current up and down and watch the field, the torque and the speed.\" The caption under the readouts gives the cause at each setting, for example at 0.50: \"At 0.50 of full-load current the field is 0.50. Torque is field times current, so it is 0.25. The back-emf must still match the supply. In a weaker field the armature must spin faster to make it. So the speed is 2.00.\" Read: At full load the field, torque and speed all read 1.00. At twice the current, as at a hard start, the torque is four times, 4.00, and the speed halves to 0.50. At half the current the field halves. The torque falls to a quarter, 0.25. The speed doubles to 2.00. At a quarter of the current the torque is only 0.06 and the speed is 4.00, deep in the red. All the while the back-emf bar stays full. The speed crosses the example danger line near a third of full-load current. Still: the slider at 0.25, the field bar an eighth full, the back-emf bar full, the load small, the dots at torque 0.06 and speed 4.00 in the red band, and the readouts 0.25, 0.06 and 4.00 with the speed in red.\n\nScreen 3, Check on the cause. \"A hoist is lifting on a DC series motor. The coupling shears and the load comes off. What does the motor do?\" Three choices, in this order: \"It slows and stops: it has nothing to drive\"; \"It speeds up a little, then holds a steady speed\"; \"Its speed climbs and keeps climbing\". Right, the third: \"Right. With no load it speeds up, and the current falls. Less current means a weaker field. In a weaker field the armature must spin faster to make the same back-emf. So it speeds up again, and keeps climbing.[^13] That is runaway. It is why the motor must have overspeed protection.[^2]\" Wrong, the first: \"It still has its supply. With no load the current falls and the field weakens. A weaker field means more speed, not less.\" Wrong, the second: \"That is how an induction motor behaves, held just under synchronous speed. A series motor has no such speed. Its field weakens with the current, so it keeps speeding up.\" After a wrong choice, the right answer and its reason. Runaway is the key term, marked in amber.\n\nScreen 4, How it behaves. A still drawing: screen 2's two curves without the slider, labelled \"sketch from the ideal rule\". Rows, each with a label.\n\nStarting torque: \"Very high. Torque goes with current squared until the iron saturates.[^3] After that, it goes with current alone.\"\n\nSpeed: \"Poor regulation. The speed changes a lot with load. With no load it climbs dangerously.\"\n\nStarting current: \"At standstill only the resistance limits it. A 260 V motor with a 0.4 Ω armature would take 650 A. That is about twelve times full load.[^4] The field's resistance makes the real figure a little less. So it starts through a starting resistance.\"\n\nReversing: \"Swap the field leads or the armature leads, not both.[^5] Swapping the supply leads leaves it turning the same way.\"\n\nScreen 5, Where it is used, and its limits. A still drawing: the motor driving a hoist drum through gears, labelled \"geared, never belted\". Rows.\n\nUsed for: \"Crane hoists, lifts and large excavators, where big starting torque matters. Also traction, such as railway locomotives.\"\n\nHistory: \"In 1907 the US Navy used series motors on boat cranes, for their starting torque.[^6]\"\n\nCoupling: \"Couple it directly or through gears. Then the load is far less likely to come off. Never use a belt, which can break.[^7]\"\n\nProtection: \"It must have overspeed protection.[^2] Its starter has a no-load release that lets go if the current falls.\"\n\nScreen 6, Faults and tests. A still drawing: the isolator open with a lock and tag on it, a megger on the windings to frame, and the brushes on the commutator. Rows.\n\nSafety first: \"Isolate, lock off and prove dead before you touch the motor or its starter.\"\n\nIt races: \"The load came off. Find out why, and check the overspeed trip.\"\n\nSparking: \"Worn brushes or a pitted commutator. Poor contact makes them spark.\"\n\nWill not start: \"Look for an open field, a lead to earth, or poor brush contact.\"\n\nTests: \"Megger the windings to frame. Measure the armature and field resistance.[^8]\"\n\nScreen 7, Find the fault. \"A ventilation fan runs on a DC series motor. One day the motor suddenly races and trips on overspeed. What is the most likely fault?\" Three choices, in this order: \"The field winding has gone open circuit\"; \"The drive belt has snapped\"; \"The brushes are worn\". Right, the second: \"Right. A snapped belt leaves the motor with no load. The current fell, the field weakened and the speed climbed. The fix is a direct or geared drive, not a new belt.[^7]\" Wrong, the first: \"In a series motor the field carries the armature current. Open it and no current flows, so the motor stops. It cannot race.\" Wrong, the third: \"Worn brushes cause sparking and poor contact. They make a motor weak or slow to start, not race.\" After a wrong choice, the right answer and its reason.\n\nScreen 8, Keep this: the summary card, drawn from the lesson's summary with no case figures, then Finish the lesson.\n\nEvery figure on these screens is a control, worked from a rule shown, a cited value or a labelled example. The red line at 3.00 is an example, not a maker's limit.",
-    "ignores": "The picture is an ideal series motor: no saturation, no resistance and no friction. On it, the speed with no load at all has no limit. A real motor's losses do set a limit. That limit can be past the point of damage. Past saturation the field stops growing, so torque goes with the current alone. Resistance makes the real speed a little lower under heavy load. Everything is per unit, not a real motor's rpm or newton metres.",
+    "whatAmILookingAt": "A step-by-step lesson. Back and Continue move between screens, and the dots at the top show where you are. Everything is per unit for an ideal series motor, so 1.00 is full load. The one exception is the starting current example: 260 V across a 0.4 Ω armature.\n\nThe loop drawing shows a DC supply, the series field drawn as a few turns of thick wire, and the armature between its brushes, all in one loop. Arrows show the same current through both.\n\nThe square drawing shows torque as the area of a square whose sides are the field and the current. At full load the sides are 1.00, so the torque is 1.00. At twice the current the sides are 2.00, and the square holds four of the first: 4.00, because the field equals the current.\n\nThe bar drawing shows the supply voltage as one bar. Running, most of it is the back-emf E, and a small grey piece is the I R drop, because E = V − I R. At standstill E is zero, so I R takes all of V.\n\nThe formula triangles put one quantity on top and two side by side below. A filled block covers the one you want. Side by side means multiply, and one over the other means divide. The V, I, R triangle has I covered, so I = V ÷ R: 260 ÷ 0.4 = 650 A. The E, Φ, n triangle has n covered, so n = E ÷ Φ: at half the current, 1.00 ÷ 0.50 = 2.00. E is the back-emf, Φ the field and n the speed. A worked panel under each names every step, then writes the whole expression again.\n\nThe live picture is the loop again, small. A short shaft beside the armature carries a small gear, which drives a large gear on a hoist drum. A bar beside the field shows its strength. A bar below shows the back-emf, which stays full because it always matches the supply. The armature turns in step with the speed, slowed right down, and the load on the rope grows with the torque. Beside it, a plot of torque and speed against load current from 0.25 to 2.00. Torque rises as the current squared, and speed falls as one over the current. A red band above 3.00 marks an example danger line, not a maker's. Three readouts give the field, the torque and the speed, and the speed turns red past the line. With no load the speed keeps climbing: runaway. A panel lists the working at 2.00, 0.50 and 0.25.\n\nThe control: a load current slider from 0.25 to 2.00 per unit, in steps of 0.05. It starts at 1.00, full load.\n\nThe behaviour drawing is the same two curves without the slider, labelled a sketch from the ideal rule. Beside it, the starting current row gives the starter limits: 125 to 200% of full load, or two to three times.\n\nThe reversing drawing shows the field and current arrows and the way the motor turns for three wirings. Swap the field leads and the field flips, so it reverses. Swap the supply leads and both flip, so it turns the same way, as Fleming's left hand says.\n\nThe hoist drawing shows the motor driving the drum through gears, labelled geared, never belted. The faults drawing shows the isolator open, locked off and tagged, a megger from the windings to the frame, and the brushes on the commutator.\n\nThe questions ask what the motor does when its load comes off, and what made a fan's motor race. A card to keep comes last.",
+    "ignores": "The picture is an ideal series motor: no saturation, no resistance and no friction. On it, the speed with no load at all has no limit. A real motor's losses do set a limit. That limit can be past the point of damage. Past saturation the field stops growing, so torque goes with the current alone. Resistance makes the real speed a little lower under heavy load. Everything is per unit, not a real motor's rpm or newton metres. The back-emf bars show the idea, not a measured split. The reversing arrows show directions only, not sizes.",
     "numbers": [
       {
-        "label": "Screen, 1 to 8 (the stepper)",
+        "label": "Screen (the stepper)",
         "value": 0,
         "kind": "control"
       },
@@ -37,7 +37,7 @@
       },
       {
         "label": "Load current slider, highest, per unit",
-        "value": 1,
+        "value": 2,
         "kind": "control"
       },
       {
@@ -63,7 +63,8 @@
       {
         "label": "Speed at half current, per unit",
         "value": 2,
-        "kind": "computed"
+        "kind": "computed",
+        "source": 11
       },
       {
         "label": "Field at a quarter current, per unit",
@@ -98,7 +99,8 @@
       {
         "label": "Torque at double the current, times",
         "value": 4,
-        "kind": "computed"
+        "kind": "computed",
+        "source": 3
       },
       {
         "label": "Supply voltage, worked case, V",
@@ -153,18 +155,43 @@
         "value": 1907,
         "kind": "date",
         "source": 6
+      },
+      {
+        "label": "Twice full-load current, worked example, per unit",
+        "value": 2,
+        "kind": "assumed"
+      },
+      {
+        "label": "Field at twice the current, per unit",
+        "value": 2,
+        "kind": "computed"
+      },
+      {
+        "label": "Torque at twice the current, per unit",
+        "value": 4,
+        "kind": "computed"
+      },
+      {
+        "label": "Half full-load current, worked example, per unit",
+        "value": 0.5,
+        "kind": "assumed"
+      },
+      {
+        "label": "Back-emf E, per unit, held at the supply",
+        "value": 1,
+        "kind": "computed"
       }
     ]
   },
   "explain": {
-    "text": "A DC series motor has its field winding in series with the armature. So one current flows through both. Torque comes from the field acting on the armature current. Here both are that one current. So below saturation, torque goes with the current squared. Double the current and you get four times the torque. That is why it starts so hard.\n\nA turning armature is a generator too. It makes a [[back-emf]] that opposes the supply. Like any generator, it makes more with a stronger field or a faster spin. At standstill there is none, so only the windings' resistance limits the current. As the motor speeds up, the back-emf rises and the current falls. It settles where the back-emf is just under the supply voltage.\n\nNow take the load off. The motor speeds up, the back-emf rises and the current falls. But less current means a weaker field. A weaker field makes less back-emf at the same speed. So the motor speeds up again. Ignoring resistance, the speed goes with one over the current. At half the current it doubles. With no load it keeps climbing until the motor can damage itself. That is [[runaway]]. The picture shows this ideal case, with no saturation or resistance. Real curves bend, but the speed still climbs as the load falls.\n\n**One current makes both the field and the torque. So torque climbs with the current squared. Take the load off and the speed climbs dangerously.**"
+    "text": "**1. What it is**\nWhat is a DC series motor? It is a DC motor with its field winding in series with the armature. So one current flows through both. You already know one. An angle grinder's motor is a series motor built to run on AC too.\n\n**2. Torque goes with the current squared**\nWhy does it start so hard? Torque comes from the field pushing on the armature current. Here both are the same current.\n\nThe rule: while the field keeps growing with the current, torque goes with the current squared, I × I. Double the current and you get four times the torque. At high current the iron is full and the field stops growing, so torque then goes with the current alone. That is [[saturation]].\n\nPer unit means a share of full load, so 1.00 is full load. Take twice full-load current, 2.00.\n1. Write the rule: torque = field × current.\n2. Put in the field. It equals the current: torque = 2.00 × 2.00.\n3. Multiply: torque = 4.00, four times full load.\n\n**3. The back-emf**\nWhat else does a turning armature do? It works as a generator too. It makes a [[back-emf]] that pushes against the supply. More field or more speed makes more of it. At standstill there is none.\n\nThe rule: E = V − I R. Read it out: the back-emf is the supply voltage, less the current times the resistance. Running, E sits just under V. The small gap is what pushes the current through the resistance.\n\n**4. The starting current**\nWhat limits the current at standstill? Only the resistance. E is zero, so E = V − I R leaves V = I × R. That is just Ohm's law, so use the VIR triangle: V on top, I and R side by side below. Take 260 V across a 0.4 Ω armature.\n1. Cover I: V sits over R, so I = V ÷ R.\n2. Put in the numbers: I = 260 ÷ 0.4.\n3. Divide: I = 650 A.\n\nThat is about twelve times full load.[^4] The field's resistance trims it a little. So start it through a starting resistance. It limits the current, typically to 125 to 200% of full load.[^9] Some aim for two to three times.[^10]\n\n**5. Speed goes with one over the current**\nWhy does the speed climb as the load falls? The rule: ignoring resistance, speed goes with one over the current.\n\nHere is why. Ignore the small I R gap, so E stays at the supply: 1.00 per unit. It goes with field × speed, so it makes a triangle: E on top, Φ and n side by side below. Φ, said fie, is the field. n is the speed. Take half the current, 0.50.\n1. Cover n: n = E ÷ Φ.\n2. Put in E and the field. Φ equals the current: n = 1.00 ÷ 0.50.\n3. Divide: n = 2.00.\n\nHalf the current, twice the speed.\n\n**6. Runaway**\nNow take the load off. The motor speeds up and the current falls. Less current means a weaker field. A smaller Φ needs a bigger n to make the same back-emf. So the motor speeds up again. With no load it keeps climbing until it can damage itself. That is [[runaway]]. Real curves bend, but the speed still climbs as the load falls.\n\n**7. Reversing it**\nHow do you reverse it? Swap the field leads or the armature leads, not both. Fleming's left hand shows why. First finger is the field. Second finger is the current. Thumb is the motion. Flip one finger and the thumb flips, so it turns the other way. Swapping the supply leads flips both. Two flips cancel, so it turns the same way.\n\n**One current makes both the field and the torque. So torque climbs with the current squared. Take the load off and the speed climbs dangerously.**"
   },
   "analogy": {
     "text": "Think of an automatic gearbox that changes gear by load alone. Heavy load, and it drops to a low gear: slow and strong. Light load, and it changes up: fast and weak. A series motor does the same by itself, because its field follows the load current.",
     "breaks": "A gearbox has a top gear and the engine has a rev limiter. A series motor has neither. As the load falls it keeps changing up, so with no load it runs away."
   },
   "practice": {
-    "text": "- Isolate, lock off and prove dead before you touch the motor or its starter.\n- Check the drive. It must be direct or through gears, never a belt.\n- Check that overspeed protection is fitted.\n- Start it through its starter. Never bypass the starting resistance.\n- Megger the windings to frame.\n- Measure the armature and field resistance. An open circuit means a broken winding or connection.\n- Look at the brushes and commutator for wear, pitting and sparking.\n\n**Rule of thumb:** with no starter, the first current is the supply voltage over the resistance. That is many times full load.\n\n**Worked example:** take a 260 V motor with a 0.4 Ω armature. At standstill there is no back-emf. So I = 260 ÷ 0.4 = 650 A, about twelve times its full-load current.[^4] A starting resistance in series with the armature brings that down. Starters keep it to about 125 to 200% of full load.[^9] Some aim for two or three times.[^10]\n\n**Common mistakes**\n- Running it on test with the load uncoupled. A series motor cannot run safely with no load.\n- Swapping the supply leads to reverse it. That reverses field and armature together, so it turns the same way.\n- Expecting torque to go with current squared at every load. Past saturation it goes with current alone.\n- Fitting a new belt after a belt failure. Change to a direct or geared drive."
+    "text": "- Isolate, lock off and prove dead before you touch the motor or its starter.\n- Check the drive. It must be direct or through gears, never a belt.\n- Check that overspeed protection is fitted.\n- Start it through its starter. Never bypass the starting resistance.\n- Megger the windings to frame.\n- Measure the armature and field resistance. An open circuit means a broken winding or connection.\n- Look at the brushes and commutator for wear, pitting and sparking.\n\n**Rule of thumb:** with no starter, the first current is I = V ÷ R. Cover I in the VIR triangle. That is many times full load.\n\n**Worked example:** take a 260 V motor with a 0.4 Ω armature.\n1. At standstill E = 0, so V = I × R.\n2. Cover I in the VIR triangle: I = V ÷ R = 260 ÷ 0.4.\n3. Divide: I = 650 A, about twelve times its full-load current.[^4]\n\nA starting resistance in series with the armature limits the starting current, typically to 125 to 200% of full load.[^9] Some aim for two to three times.[^10]\n\n**Common mistakes**\n- Running it on test with the load uncoupled. A series motor cannot run safely with no load.\n- Swapping the supply leads to reverse it. That reverses field and armature together, so it turns the same way.\n- Expecting torque to go with current squared at every load. Past saturation it goes with current alone.\n- Fitting a new belt after a belt failure. Change to a direct or geared drive."
   },
   "say": null,
   "checks": [],
@@ -175,11 +202,11 @@
   "summary": {
     "title": "The DC series motor",
     "for": "Loads that need big starting torque and stay coupled. One current feeds field and armature. So torque climbs steeply with current. Take the load off and it runs away.",
-    "rule": "One current through field and armature.\nBack-emf: E = V − I R. R is the armature plus the series field. Zero at standstill.\nBelow saturation: torque goes with I².\nIgnoring resistance: speed goes with 1 ÷ I.\nPast saturation: torque goes with I.\nNo starter: I = V ÷ R. 260 V ÷ 0.4 Ω = 650 A, about twelve times full load. The field's resistance makes the real figure a little less.\n\nVery high starting torque. Poor speed regulation.\nA starting resistance limits the starting current, typically to 125 to 200% of full load. Some aim for two to three times. Use the maker's setting.\nReverse it by swapping the field or the armature leads, not both.",
+    "rule": "One current through field and armature.\nBack-emf: E = V − I R. R is the armature plus the series field. Zero at standstill.\nBelow saturation: torque goes with I².\nIgnoring resistance: speed goes with 1 ÷ I.\nPast saturation: torque goes with I.\nNo starter: I = V ÷ R. With just the 0.4 Ω armature, 260 V ÷ 0.4 Ω = 650 A, about twelve times full load. The series field's resistance makes it a little less.\n\nVery high starting torque. Poor speed regulation.\nA starting resistance limits the starting current, typically to 125 to 200% of full load. Some aim for two to three times. Use the maker's setting.\nReverse it by swapping the field or the armature leads, not both.",
     "traps": [
       {
         "text": "Never run it unloaded or drive through a belt. Couple it directly or through gears.",
-        "cite": "[^14] [^7] [^16] EDN; IDC"
+        "cite": "[^12] [^7] [^14] EDN; IDC"
       },
       {
         "text": "Lose the load and it runs away. It must have overspeed protection.",
@@ -187,15 +214,15 @@
       },
       {
         "text": "At standstill there is no back-emf. Only the resistance limits the current, so start it through its starter.",
-        "cite": "[^1] [^17] PEG-3722; CED Engineering"
+        "cite": "[^1] [^15] PEG-3722; CED Engineering"
       },
       {
         "text": "Swapping the supply leads does not reverse it. Swap the field or the armature leads.",
-        "cite": "[^15] [^5] AAST; CED Engineering"
+        "cite": "[^13] [^5] AAST; CED Engineering"
       },
       {
         "text": "Isolate, lock off and prove dead. Then megger to frame, measure field and armature resistance, and check the brushes and commutator.",
-        "cite": "[^18] [^8] [^19] Pump & Motor Works"
+        "cite": "[^16] [^8] [^17] Pump & Motor Works"
       }
     ],
     "where": "Crane hoists, lifts, large excavators and traction."
@@ -263,69 +290,45 @@
     },
     {
       "n": 11,
-      "title": "Your motor sheet: the DC series motor",
-      "url": "material:dc-series#p1",
-      "quote": "A DC series motor is a type of direct current electric motor where the armature and field windings are connected in series, so the same current flows through both."
-    },
-    {
-      "n": 12,
       "title": "PowerPoint Presentation",
       "url": "https://aast.edu/pheed/staffadminview/pdf_retreive.php?stafftype=staffcourses&url=45_24985_EE328_2016_1__2_1_Lecture3.pdf",
       "quote": "Hence, for series motor, the speed is inversely proportional to the armature current as shown in the speed-armature current curve."
     },
     {
-      "n": 13,
-      "title": "Part 7 – DC Motors – PEG-3722 Electrotechnology",
-      "url": "https://ecampusontario.pressbooks.pub/electrotechnology/chapter/part-7-dc-motors/",
-      "quote": "Speed continues to increase until the physical force of rotation damages the motor."
-    },
-    {
-      "n": 14,
+      "n": 12,
       "title": "DC series motor caution - EDN",
       "url": "https://www.edn.com/dc-series-motor-caution",
       "quote": "A DC shunt motor or a DC compound motor can be safely operated without a mechanical load (separate discussions), but a DC series motor CANNOT be safely operated that way."
     },
     {
-      "n": 15,
+      "n": 13,
       "title": "High Starting performance separately excited DC motor",
       "url": "https://aast.edu/pheed/staffadminview/pdf_retreive.php?stafftype=staffpdf&url=24795_45_89_High%20Starting%20DC%20Motor.pdf",
       "quote": "Also the direction of speed cannot be reversed by reversing supply voltage because reversing armature voltage will reverse both field and armature current."
     },
     {
-      "n": 16,
+      "n": 14,
       "title": "Classes, Speed Control and Starting of DC motors",
       "url": "https://www.idc-online.com/technical_references/pdfs/electrical_engineering/Classes_Speed_Control_and_Starting_of_Dc_motors.pdf",
       "quote": "This type of DC motor is only used for direct coupling and other work where the load ( or part of the load ) is permanently coupled to the motor."
     },
     {
-      "n": 17,
+      "n": 15,
       "title": "DC Generators and Motors",
       "url": "https://www.cedengineering.com/userfiles/E04-008%20-%20DC%20Generators%20and%20Motors%20-%20US.pdf",
       "quote": "it is necessary to use an external starting resistance in series with the armature of a dc motor to keep the initial armature current to a safe value."
     },
     {
-      "n": 18,
+      "n": 16,
       "title": "DC Motor Testing Protocols and Failure Modes - The Pump & Motor Works, Inc.",
       "url": "https://www.pmwus.com/dc-motor-testing-protocols-and-failure-modes-2",
       "quote": "Insulation Resistance Testing : Using a megohmmeter (megger), insulation resistance between windings and ground is measured to detect deterioration or contamination."
     },
     {
-      "n": 19,
+      "n": 17,
       "title": "DC Motor Testing Protocols and Failure Modes - The Pump & Motor Works, Inc.",
       "url": "https://www.pmwus.com/dc-motor-testing-protocols-and-failure-modes-2",
       "quote": "Brush and Commutator Wear : Brushes wear down over time, and the commutator surface may become pitted or grooved, causing poor electrical contact and sparking."
-    },
-    {
-      "n": 20,
-      "title": "Universal motors | IEEE Technology Navigator",
-      "url": "https://technav.ieee.org/topic/universal-motors/",
-      "quote": "Universal motors are series-wound electric motors capable of operating on either alternating current (AC) or direct current (DC) supply at comparable speeds and torque levels."
-    },
-    {
-      "n": 21,
-      "title": "Universal motors | IEEE Technology Navigator",
-      "url": "https://technav.ieee.org/topic/universal-motors/",
-      "quote": "Portable power tools such as drills, circular saws, and angle grinders"
     }
   ]
 }

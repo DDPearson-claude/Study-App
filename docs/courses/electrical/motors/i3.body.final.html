@@ -45,8 +45,8 @@
   .fig .cap { stroke: var(--k-ink); stroke-width: 3; }
   .fig .jn { fill: var(--k-ink); }
   .fig .mot { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 1.5; }
-  .fig .b1 { fill: var(--k-cat1); }
-  .fig .b2 { fill: var(--k-cat2); }
+  .fig .b1 { fill: var(--k-ink); }
+  .fig .b2 { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.5; }
   .ctl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   #outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; }
   #outs .k-readout { padding: 8px 8px 10px 10px; }
@@ -74,6 +74,20 @@
   @keyframes screen-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   html.k-testing #stepbox.enter { animation: none; }
   @media (prefers-reduced-motion: reduce) { #stepbox.enter, .fb { animation: none; } .fig .hl, .fig .hold { transition: none; } }
+  /* The V/f rule: the straight line V = 8 × f up to base speed. */
+  .fig .big { font: 700 20px var(--k-font); fill: var(--k-ink); }
+  .fig .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .fig .arrive { animation: fade-in .35s ease-out both; }
+  /* The worked lines: a numbered step in small words, then the whole expression written again. */
+  #wk { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); }
+  #wsteps > * + * { margin-top: 8px; }
+  #wsteps p { margin: 0; line-height: 1.45; }
+  #wsteps .wt { display: block; font-size: .92rem; color: var(--k-muted); }
+  #wsteps .w { display: block; font-weight: 600; }
+  #wsteps .wh { font-weight: 700; }
+  #wsteps p.arrive { animation: screen-in .35s ease-out both; }
+  html.k-testing #wsteps p.arrive, html.k-testing .fig .arrive { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #wsteps p.arrive, .fig .arrive { animation: none; } }
 </style>
 
 <div class="pz" id="pz">
@@ -83,8 +97,10 @@
     <div id="hwW"><svg class="fig" id="hw" viewBox="0 0 340 200" width="100%" role="img" aria-label=""></svg></div>
     <div id="hbW"><svg class="fig" id="hb" viewBox="0 0 340 202" width="100%" role="img" aria-label=""></svg></div>
     <div id="bcW"><svg class="fig" id="bc" viewBox="0 0 340 198" width="100%" role="img" aria-label=""></svg></div>
+    <div id="rlW"><svg class="fig" id="rl" viewBox="0 0 340 200" width="100%" role="img" aria-label=""></svg></div>
     <div class="task" id="task"></div>
     <p class="sub" id="sub"></p>
+    <div id="wk"><div id="wsteps"></div></div>
     <div id="scene">
       <svg class="fig" id="vf" viewBox="0 0 340 202" width="100%" role="img" aria-label=""></svg>
       <svg class="fig" id="fx" viewBox="0 0 340 152" width="100%" role="img" aria-label=""></svg>
@@ -131,41 +147,77 @@
     v25: whole(VPF * 25), v25half: whole(VPF * 25 / 2), n25: whole(ns(25, POLES)), vpf25held: whole(VR / 25),
     v40: whole(drive(40, false).v), n40: whole(drive(40, false).n), vpf40held: whole(drive(40, true).vpf),
     n60: whole(drive(60, false).n), flux60: whole(drive(60, false).flux),
-    fan75: two(cube(0.75)), fan75p: pctTxt(cube(0.75) * 100) };
+    fan75: two(cube(0.75)), fan75p: pctTxt(cube(0.75) * 100),
+    per4: whole(120 / POLES), vpf60: two(drive(60, false).vpf), fw60: two(drive(60, false).vpf / VPF), fanSq: two(0.75 * 0.75), vpf40: whole(drive(40, false).v / 40) };
+  const SPEED = [
+    blk('p', 'How does a drive change a motor\'s speed? It changes the frequency.'),
+    blk('p', 'The rule: ns = 120 × f ÷ p. Read it out: the field speed, ns, is 120 times the frequency f, divided by the number of poles p.'),
+    blk('p', 'Take a four-pole motor, like the one you just did: 120 ÷ 4 = ' + N.per4 + '. So its field turns at ' + N.per4 + ' × f.'),
+    blk('p', 'Next, at 50 Hz: ' + N.per4 + ' × 50 = ' + N.n50 + ' rpm. Last, at 40 Hz: ' + N.per4 + ' × 40 = ' + N.n40 + ' rpm. Lower f and the field slows. The rotor follows just behind it.'),
+  ];
   const HOW = [
-    blk('p', 'A drive sets a motor\'s speed by setting its frequency.'),
-    blk('p', 'The rectifier turns the incoming AC into DC. Capacitors on the *DC bus* smooth it. On 400 V the bus sits at about 400 × ' + BUS_K + ' = ' + N.bus + ' V DC.'),
-    blk('p', 'The inverter switches that DC on and off very fast. It varies the width of the pulses to build AC at the frequency and voltage it is asked for.'),
-    blk('p', 'The field turns at 120 × f ÷ p. Lower f, and the field and the rotor slow down together.'),
+    blk('p', 'What is inside a drive? Three stages, left to right in the picture.'),
+    blk('p', 'First, the rectifier turns the incoming AC into DC.'),
+    blk('p', 'Next, capacitors on the *DC bus* smooth it. On 400 V the bus sits at about 400 × ' + BUS_K + ' = ' + N.bus + ' V DC.'),
+    blk('p', 'Last, the inverter switches that DC on and off very fast. It varies the width of the pulses. That builds AC at the frequency and voltage the drive wants.'),
+  ];
+  const VF = [
+    blk('p', 'Why does the drive lower the voltage too? To keep the flux steady. The stator is a winding on iron, like a transformer. Its flux goes with the *volts per hertz*, V/f.'),
+    blk('p', 'The rule: up to base speed, 50 Hz here, V = ' + N.vpf + ' × f. The ' + N.vpf + ' is 400 ÷ 50, the rated volts per hertz.'),
+    blk('p', 'First, find the rated volts per hertz: 400 ÷ 50 = ' + N.vpf + '. Next, put in 40 Hz: V = ' + N.vpf + ' × 40 = ' + N.v40 + ' V. Last, check it: ' + N.v40 + ' ÷ 40 = ' + N.vpf40 + '. So the flux stays at rated.'),
   ];
   const PLAY_TASK = 'Drag the frequency down, then up past 50 Hz. Then try Hold 400 V.';
-  const UNDER = '50 Hz is the motor\'s *base speed*. The stator is a winding on iron, like a transformer. Its flux goes with the volts per hertz.';
+  const UNDER = '*Base speed* is the speed the motor makes on its rated 50 Hz, where the drive reaches its full 400 V. Below it the drive keeps V/f at ' + N.vpf + ', so the flux bar sits at rated.';
   const NOTE = 'Example motor: 400 V, 50 Hz, four poles. The arrow turns ' + SLOW + ' times slower than the real field.';
   const PLAY_READ = 'Below 50 Hz the voltage falls with the frequency, ' + N.vpf + ' V for every hertz. ' +
     'At 40 Hz the drive gives ' + N.v40 + ' V and the field turns at ' + N.n40 + ' rpm. ' +
     'The volts per hertz stay at ' + N.vpf + ', so the flux stays at rated. ' +
     'Held at 400 V instead, 40 Hz would give ' + N.vpf40held + ' V per hertz. That asks for a quarter more flux, and the iron saturates. ' +
     'Above 50 Hz the voltage stays at 400 V. At 60 Hz the field turns at ' + N.n60 + ' rpm and the flux falls to ' + N.flux60 + '%.';
+  const BASE = [
+    blk('p', 'What happens above 50 Hz? The drive has no more volts to give.'),
+    blk('p', 'So the voltage stays at 400 V while the frequency rises. V/f falls, and the flux falls with it.'),
+    blk('p', 'The rule: above base speed, the volts stay at rated and the flux falls. That is *field weakening*.'),
+    blk('p', 'Why it matters: the power the motor can give stays about constant. Power is torque times speed. With the power fixed and the speed rising, the torque must fall.'),
+  ];
+  const FW = [
+    blk('p', 'Take the example motor at 60 Hz. Flux goes with V/f, so divide today\'s V/f by the rated ' + N.vpf + ' to get the share of rated flux.'),
+    blk('p', 'First, keep the volts at 400 V. The drive has no more.'),
+    blk('p', 'Next, find today\'s V/f: 400 ÷ 60 = ' + N.vpf60 + ' V per hertz.'),
+    blk('p', 'Last, divide by ' + N.vpf + ': ' + N.vpf60 + ' ÷ ' + N.vpf + ' = ' + N.fw60 + '. So the flux is ' + N.flux60 + '% of rated.'),
+    blk('p', 'The field still speeds up: ' + N.per4 + ' × 60 = ' + N.n60 + ' rpm. Faster, but weaker.'),
+  ];
   const BEHAVE = [
+    blk('p', 'What else changes when a drive runs the motor?'),
     blk('row', 'Speed: Set by the frequency. The shaft runs a little below 120 × f ÷ p.'),
     blk('row', 'Starting: The drive ramps up the frequency. No inrush and no jolt.'),
     blk('row', 'Below base speed: Constant flux. The motor can give its rated torque if it stays cool.'),
-    blk('row', 'Above base speed: *Field weakening*. The volts stay at rated, so the flux falls. The power it can give stays about constant, so the torque it can give falls.'),
-    blk('row', 'Low speed: A self-cooled motor\'s fan slows too, so it cannot carry rated torque for long.'),
+    blk('row', 'Low speed: A self-cooled motor\'s fan slows too. So it cannot carry rated torque for long.'),
+  ];
+  const FAN = [
+    blk('p', 'Why do fans and pumps save the most? Their power goes with the speed cubed.'),
+    blk('p', 'Take a fan at 75% speed. Cubed just means three of it multiplied: 0.75 × 0.75 × 0.75. First, square it: 0.75 × 0.75 = ' + N.fanSq + '. Next, multiply by 0.75 once more: ' + N.fanSq + ' × 0.75 = ' + N.fan75 + '. Last, read it as a share: ' + N.fan75p + ' of full power.'),
+    blk('p', 'A conveyor at 75% speed still needs about 75%. Its torque stays the same. Real systems save less.'),
   ];
   const USE = [
-    blk('row', 'Used for: Pumps and fans, to save energy, and anything whose speed must be set.'),
-    blk('row', 'At sea: Cranes, winches, bow thrusters, ventilation, pumps, compressors and propulsion.'),
-    blk('row', 'Savings: Fan and pump power goes with speed cubed. Real systems save less.'),
-    blk('row', 'Limits: Drives are the main source of harmonics at sea. NATO warship rules cap voltage distortion at 5%. Fast pulses can also drive current through the bearings and wear them.'),
+    blk('p', 'Where do you find drives?'),
+    blk('row', 'Used for: Pumps, fans, ventilation and compressors, to save energy. Anything whose speed must be set.'),
+    blk('row', 'On ships: Cranes, winches, bow thrusters and propulsion.'),
+    blk('row', 'Limits: Drives are the main source of harmonics on ships. NATO warship rules cap voltage distortion at 5%. Fast pulses can also drive current through the bearings and wear them.'),
+  ];
+  const SAFE = [
+    blk('p', 'How do you make a drive safe to work on? Isolate it, wait, then prove it dead.'),
+    blk('safe', 'Isolate: A cabinet\'s door switch may leave the input busbars live. So isolate the whole drive.'),
+    blk('row', 'Wait: The DC bus stays charged after you isolate. Wait out its discharge time, 5 minutes on one maker\'s drive.'),
+    blk('row', 'Prove dead: Prove your tester. Then prove the DC bus, input and motor terminals dead.'),
+    blk('row', 'Insulation test: Disconnect the drive first. The tester can damage it.'),
   ];
   const FAULTS = [
-    blk('safe', 'Safety first: A cabinet\'s door switch may leave the input busbars live, so isolate the whole drive. Wait out its discharge time, 5 minutes on one maker\'s drive. Prove your tester. Then prove the DC bus, input and motor terminals dead.'),
-    blk('row', 'Insulation test: Disconnect the drive first. The tester can damage it.'),
+    blk('p', 'What makes a drive trip? These are the common causes.'),
     blk('row', 'Overcurrent: A short, earth fault, loose joint or jammed load.'),
     blk('row', 'Earth fault: Often damp insulation.'),
     blk('row', 'Input phase loss: A blown fuse or loose input lead.'),
-    blk('row', 'Restarts by itself: An auto-reset drive can restart without warning. Label it.'),
+    blk('row', 'After a trip: An auto-reset drive can restart without warning. Label it.'),
   ];
   const words = (list) => list.map((b) => b.s).join('\n\n');
   const R1 = N.n50 + ' rpm', R2 = N.n2 + ' rpm', R3 = N.nPairs + ' rpm';
@@ -177,30 +229,36 @@
     { name: 'Do you still have it?', label: 'Do you still have it?',
       task: 'A four-pole motor runs on 50 Hz. How fast does its field turn?',
       opts: [R2, R1, R3], want: R1,
-      why: '120 × 50 ÷ 4 = ' + R1 + '. The shaft runs a little below it. Change the frequency and that speed changes. That is how a drive sets speed.',
+      why: 'First, write the rule: ns = 120 × f ÷ p. Next, divide by the four poles: 120 ÷ 4 = ' + N.per4 + '. Last, multiply by the frequency: ' + N.per4 + ' × 50 = ' + R1 + '. The shaft runs a little below it. Change the frequency and that speed changes. That is how a drive sets speed.',
       slips: [R2 + ' is a two-pole field. Four poles halve it.', '',
         R3 + ' comes from using 60 instead of 120. 60 × f ÷ p works with pole pairs: 60 × 50 ÷ 2 = ' + N.nPairsRight + ' rpm.'] },
-    { show: true, name: 'How it works', label: 'How it works', blocks: HOW, text: words(HOW) },
-    { show: true, name: 'Volts per hertz', label: 'Volts per hertz', text: PLAY_TASK + '\n\n' + UNDER.replace(/\*/g, '') + '\n\n' + NOTE,
+    { show: true, name: 'Speed from frequency', label: 'How a drive sets speed', blocks: SPEED, text: words(SPEED) },
+    { show: true, name: 'How it works', label: 'Inside the drive', blocks: HOW, text: words(HOW) },
+    { show: true, name: 'The V/f rule', label: 'Volts per hertz: the rule', blocks: VF, text: words(VF) },
+    { show: true, name: 'Volts per hertz', label: 'Volts per hertz, live', text: PLAY_TASK + '\n\n' + UNDER.replace(/\*/g, '') + '\n\n' + NOTE,
       read: PLAY_READ, still: () => stillAt40() },
-    { name: 'Check', label: 'Check on the cause',
+    { name: 'Check', label: 'Check: the volts at 25 Hz',
       task: 'The drive runs this 400 V, 50 Hz motor at 25 Hz. What voltage does it give?',
       opts: [C2, C3, C1], want: C1,
-      why: '400 ÷ 50 = ' + N.vpf + ' V per hertz. ' + N.vpf + ' × 25 = ' + C1 + '. The volts per hertz stay at ' + N.vpf + ', so the flux stays at rated. The field turns at 120 × 25 ÷ 4 = ' + N.n25 + ' rpm.',
-      slips: ['Full voltage at half the frequency doubles the volts per hertz, to ' + N.vpf25held + '. The flux would try to double. The iron saturates and the motor draws far too much current. So the drive halves the voltage too.',
-        'That halves the voltage twice. Halve the frequency and the voltage halves once: ' + N.vpf + ' × 25 = ' + C1 + '.', ''] },
+      why: 'First, find the rated volts per hertz: 400 ÷ 50 = ' + N.vpf + ' V per hertz. Next, put in 25 Hz: V = ' + N.vpf + ' × 25 = ' + C1 + '. Last, check the flux. V/f is still ' + N.vpf + ', so the flux stays at rated. The field turns at ' + N.per4 + ' × 25 = ' + N.n25 + ' rpm.',
+      slips: ['Full voltage at half the frequency doubles V/f, to ' + N.vpf25held + '. The flux would try to double. The iron saturates and the motor draws far too much current. So the drive halves the voltage too.',
+        'That halves the voltage twice. Halve the frequency and the voltage halves just once: ' + N.vpf + ' × 25 = ' + C1 + '.', ''] },
+    { show: true, name: 'Above base speed', label: 'Above base speed', blocks: BASE, text: words(BASE) },
+    { show: true, name: 'Field weakening worked', label: 'Field weakening, worked at 60 Hz', blocks: FW, text: words(FW) },
     { show: true, name: 'How it behaves', label: 'How it behaves', blocks: BEHAVE, text: words(BEHAVE) },
+    { show: true, name: 'Fan power', label: 'Why fans save the most', blocks: FAN, text: words(FAN) },
     { show: true, name: 'Where it is used', label: 'Where it is used, and its limits', blocks: USE, text: words(USE) },
-    { show: true, name: 'Faults and tests', label: 'Faults and tests', blocks: FAULTS, text: words(FAULTS) },
+    { show: true, name: 'Safe to work on', label: 'Safe to work on', blocks: SAFE, text: words(SAFE) },
+    { show: true, name: 'Faults and tests', label: 'What makes it trip', blocks: FAULTS, text: words(FAULTS) },
     { name: 'Find the fault', label: 'Find the fault',
       task: 'A drive on a big fan trips on overvoltage every time the fan is stopped quickly. Running, it is fine. What is the likely cause?',
       opts: [F1, F2, F3], want: F1,
-      why: 'The drive drops the frequency fast, but the heavy fan cannot slow that quickly. So the rotor runs faster than the field. The motor becomes a generator and pushes energy back into the DC bus. The bus voltage rises until the drive trips. One maker\'s 400 V drive trips at 840 V. Lengthen the deceleration time, or fit a brake chopper and resistor.',
+      why: 'First, the drive drops the frequency fast, but the heavy fan cannot slow that quickly. Next, the rotor runs faster than the field. The motor becomes a generator and pushes energy back into the DC bus. Last, the bus voltage rises until the drive trips. One maker\'s 400 V drive trips at 840 V. Lengthen the deceleration time. Or fit a brake chopper, a switch that dumps the spare energy from the DC bus into a resistor as heat.',
       slips: ['', 'An overloaded fan draws too much current while it runs. That trips on overcurrent, not on stopping.',
         'A lost input phase shows as an input phase fault, whether or not you stop. This trip comes only when the fan slows fast.'] },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iR = 0, iHow = 1, iPic = 2, iChk = 3, iBeh = 4, iUse = 5, iFind = 7, iK = 8;
+  const iR = 0, iSpd = 1, iHow = 2, iTri = 3, iPic = 4, iChk = 5, iBase = 6, iFW = 7, iFan = 9, iFind = 13, iK = 14;
   const S = STEPS.map(() => ({ res: null, pick: null, fb: null }));
   let lastStep = -1, finished = false;
 
@@ -320,14 +378,38 @@
       const c = CXS[k], fan = cube(s) * 100, conv = s * 100;
       ad(g, 'rect', { x: c - 30, y: BASE - fan, width: 24, height: fan, class: 'b1' });
       ad(g, 'rect', { x: c + 6, y: BASE - conv, width: 24, height: conv, class: 'b2' });
-      txt(g, c - 18, BASE - fan - 6, pctTxt(fan), 'lb', 'middle');
-      txt(g, c + 18, BASE - conv - 6, pctTxt(conv), 'lb', 'middle');
+      if (pctTxt(fan) === pctTxt(conv)) txt(g, c, BASE - fan - 6, pctTxt(fan), 'lb', 'middle');
+      else { txt(g, c - 18, BASE - fan - 6, pctTxt(fan), 'lb', 'middle'); txt(g, c + 18, BASE - conv - 6, pctTxt(conv), 'lb', 'middle'); }
       txt(g, c, 168, pctTxt(s * 100) + ' speed', 'lb', 'middle');
     });
     ad(g, 'rect', { x: 95, y: 181, width: 14, height: 12, rx: 2, class: 'b1' }); txt(g, 115, 192, 'Fan');
     ad(g, 'rect', { x: 175, y: 181, width: 14, height: 12, rx: 2, class: 'b2' }); txt(g, 195, 192, 'Conveyor');
     g.setAttribute('aria-label', 'Power needed at 100%, 75% and 50% speed. A fan needs ' + pctTxt(100) + ', ' + pctTxt(cube(0.75) * 100) + ' and ' + pctTxt(cube(0.5) * 100) +
-      ' of full power. A conveyor needs ' + pctTxt(100) + ', ' + pctTxt(75) + ' and ' + pctTxt(50) + '.');
+      ' of full power, drawn as solid bars. A conveyor needs ' + pctTxt(100) + ', ' + pctTxt(75) + ' and ' + pctTxt(50) + ', drawn as outlined bars.');
+  }
+
+  // The V/f rule: up to base speed the volts rise in a straight line from zero, V = 8 × f.
+  function buildRule(g) {
+    const at = (t) => ad(g, 'g', { class: 'arrive', style: 'animation-delay: ' + t + 's' });
+    const g0 = at(0.4);
+    [200, 400].forEach((v) => ad(g0, 'line', { x1: X0, y1: Y(v), x2: X(55), y2: Y(v), class: 'grid' }));
+    ad(g0, 'path', { d: 'M' + X0 + ' ' + (Y(400) - 6) + 'V' + Y0 + 'H' + X(55), class: 'ax' });
+    [0, 10, 20, 30, 40, 50].forEach((f) => { ad(g0, 'line', { x1: X(f), y1: Y0, x2: X(f), y2: Y0 + 4, class: 'ax' }); txt(g0, X(f), 178, String(f), 'lb', 'middle'); });
+    [0, 200, 400].forEach((v) => txt(g0, X0 - 6, Y(v) + 4.5, String(v), 'lb', 'end'));
+    txt(g0, 6, 14, 'Output voltage, V', 'hd');
+    txt(g0, X(25), 196, 'Frequency, Hz', 'hd', 'middle');
+    ad(g0, 'path', { d: 'M' + X(0) + ' ' + Y(0) + 'L' + X(FR) + ' ' + Y(VR), class: 'vfl' });
+    const g1 = at(0.85);
+    txt(g1, 336, 128, 'V = ' + N.vpf + ' × f', 'big', 'end');
+    txt(g1, 336, 150, N.vpf + ' = 400 ÷ 50', 'tl', 'end');
+    ad(g1, 'circle', { cx: X(FR), cy: Y(VR), r: 6, class: 'dot' });
+    txt(g1, X(FR), 30, '50 Hz: 400 V', 'lb', 'middle');
+    const g2 = at(1.3);
+    ad(g2, 'line', { x1: X(40), y1: Y0, x2: X(40), y2: Y(drive(40, false).v), class: 'base' });
+    ad(g2, 'circle', { cx: X(40), cy: Y(drive(40, false).v), r: 6, class: 'dot' });
+    txt(g2, X(40) - 12, Y(drive(40, false).v) - 2, '40 Hz: ' + N.v40 + ' V', 'lb', 'end');
+    g.setAttribute('aria-label', 'The drive\'s output voltage against frequency up to 50 Hz, base speed. It is a straight line from zero: V = ' + N.vpf + ' × f, where ' + N.vpf +
+      ' = 400 ÷ 50 is the rated volts per hertz. It reaches 400 V at 50 Hz. A dot marks ' + N.v40 + ' V at 40 Hz.');
   }
 
   // The field in the stator, and the flux bar.
@@ -359,6 +441,7 @@
   const PS = buildPlot(el('hb'), false);
   el('hb').setAttribute('aria-label', 'The drive\'s output voltage against frequency. It rises ' + N.vpf + ' V per hertz to 400 V at 50 Hz, base speed, then stays at 400 V to 60 Hz. Below base speed is constant flux. Above it is field weakening.');
   buildBars(el('bc'));
+  buildRule(el('rl'));
   const P = buildPlot(el('vf'), true);
   buildFx(el('fx'));
 
@@ -418,6 +501,39 @@
   // The read-through's picture: 40 Hz, Hold 400 V off.
   function stillAt40() { freqCtl.set(40); holdCtl.set(false); K.refresh(); }
 
+  // ---------- the worked screens: numbered lines, the whole expression written again after each ----------
+  const WS = {
+    [iTri]: { h: 'Up to base speed: V = ' + N.vpf + ' × f', lines: [
+      ['1  Find the rated volts per hertz: 400 ÷ 50 = ' + N.vpf, 'V = ' + N.vpf + ' × f'],
+      ['2  Put in 40 Hz', 'V = ' + N.vpf + ' × 40 = ' + N.v40 + ' V'],
+      ['3  Check it: ' + N.v40 + ' ÷ 40 = ' + N.vpf40, 'V/f = ' + N.vpf40 + ', so the flux stays at rated']] },
+    [iSpd]: { h: 'ns = 120 × f ÷ p', lines: [
+      ['1  Put in four poles: 120 ÷ 4 = ' + N.per4, 'ns = ' + N.per4 + ' × f'],
+      ['2  Put in 50 Hz', 'ns = ' + N.per4 + ' × 50 = ' + N.n50 + ' rpm'],
+      ['3  Put in 40 Hz', 'ns = ' + N.per4 + ' × 40 = ' + N.n40 + ' rpm']] },
+    [iFW]: { h: 'Share of rated flux = today\'s V/f ÷ ' + N.vpf, lines: [
+      ['1  Keep the volts at 400 V', 'Flux = (400 ÷ 60) ÷ ' + N.vpf],
+      ['2  Find today\'s V/f: 400 ÷ 60 = ' + N.vpf60, 'Flux = ' + N.vpf60 + ' ÷ ' + N.vpf],
+      ['3  Divide by ' + N.vpf, 'Flux = ' + N.fw60 + ', so ' + N.flux60 + '% of rated']] },
+    [iFan]: { h: 'Fan power = 0.75 × 0.75 × 0.75', lines: [
+      ['1  Square it: 0.75 × 0.75 = ' + N.fanSq, 'Fan power = ' + N.fanSq + ' × 0.75'],
+      ['2  Multiply by 0.75 once more', 'Fan power = ' + N.fan75],
+      ['3  Read it as a share', 'Fan power = ' + N.fan75p + ' of full']] },
+  };
+  // Built afresh each time the screen opens, so its lines arrive one after another.
+  function paintWork(i) {
+    const w = WS[i], wsx = el('wsteps');
+    wsx.textContent = '';
+    if (!w) return;
+    wsx.appendChild(K.el('p', { class: 'wh' }, w.h));
+    w.lines.forEach((t, k) => {
+      const p = K.el('p', { class: 'arrive', style: 'animation-delay: ' + (0.4 + 0.45 * k).toFixed(2) + 's' });
+      if (t[0]) p.appendChild(K.el('span', { class: 'wt' }, t[0]));
+      p.appendChild(K.el('span', { class: 'w' }, t[1]));
+      wsx.appendChild(p);
+    });
+  }
+
   // ---------- picks: one go, then the answer and its reason ----------
   const pickBtns = [0, 1, 2].map((k) => K.button({ label: 'Answer ' + (k + 1), secondary: true, into: '#picks', press: () => pick(k) }));
   function pick(k) {
@@ -457,11 +573,11 @@
 
   el('notes').appendChild(addText(K.el('p', { class: 'why' }), UNDER));
   el('notes').appendChild(K.el('p', { class: 'sub' }, NOTE));
-  const ON = { hwW: [iHow], hbW: [iBeh], bcW: [iUse], scene: [iPic], ctl: [iPic], outs: [iPic], say: [iPic], notes: [iPic], picks: [iR, iChk, iFind], keep: [iK], fin: [iK] };
+  const ON = { hwW: [iHow], hbW: [iBase], bcW: [iFan], rlW: [iTri], wk: [iSpd, iTri, iFW, iFan], scene: [iPic], ctl: [iPic], outs: [iPic], say: [iPic], notes: [iPic], picks: [iR, iChk, iFind], keep: [iK], fin: [iK] };
 
   K.update((p) => {
     const i = at(), d = STEPS[i], st = S[i];
-    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; }
+    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; paintWork(i); }
     Object.keys(ON).forEach((id) => { el(id).hidden = ON[id].indexOf(i) < 0; });
     el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length + ' · ' + d.label;
 
@@ -514,6 +630,11 @@
   K.check('Held at 400 V, 40 Hz gets 10.00 V per hertz and 125% flux, and 25 Hz gets 16.00 V per hertz and 200%', () => {
     const a = K.at({ freq: 40, hold: true }), b = K.at({ freq: 25, hold: true });
     return two(a.vpf) === '10.00' && K.near(a.fluxPct, 125, 1e-9) && two(b.vpf) === '16.00' && K.near(b.fluxPct, 200, 1e-9);
+  });
+  K.check('The V/f rule and the worked screens: 400 ÷ 50 = 8, so 8 × 40 = 320 V and 320 ÷ 40 = 8; 120 ÷ 4 = 30, so 30 × 50 = 1500 and 30 × 40 = 1200 rpm; 400 ÷ 60 = 6.67 and 6.67 ÷ 8 = 0.83, so 83% flux; 0.75 × 0.75 = 0.56 and 0.56 × 0.75 = 0.42, so 42%', () => {
+    const t = [iTri, iSpd, iFW, iFan].map((i) => WS[i].lines.map((l) => l.join(' ')).join(' ')).join(' ');
+    return N.vpf === '8' && N.vpf40 === '8' && N.per4 === '30' && N.vpf60 === '6.67' && N.fw60 === '0.83' && N.fanSq === '0.56' && N.v40 === '320' &&
+      ['320 V', '1500', '1200', '6.67', '0.83', '83%', '0.56', '0.42', '42%'].every((n) => t.indexOf(n) >= 0) && STEPS.length === 15;
   });
   K.check('Nominal DC link voltage is 1.35 × the supply voltage: about 540 V DC on a 400 V supply', () => K.near(BUS, 540, 1e-9) && N.bus === '540',
     { source: 'https://library.e.abb.com/public/3d5d587a24620771c1257b13003a6164/EN_ACS800_37_HWMan_F_scrres.pdf' });

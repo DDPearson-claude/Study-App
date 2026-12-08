@@ -46,11 +46,11 @@
   .fig .drum { fill: var(--k-panel); stroke: var(--k-ink); stroke-width: 1.6; }
   .fig .shaft { stroke: var(--k-strong); stroke-width: 6; stroke-linecap: round; }
   .fig .turn { fill: none; stroke: var(--k-accent2); stroke-width: 2.5; stroke-linecap: round; }
-  .fig .emf { stroke: var(--k-accent); stroke-width: 2.5; stroke-linecap: round; }
-  .fig .emfh { fill: var(--k-accent); }
+  .fig .emf { stroke: var(--k-muted); stroke-width: 2.5; stroke-linecap: round; }
+  .fig .emfh { fill: var(--k-muted); }
   .fig .barO { fill: none; stroke: var(--k-strong); stroke-width: 1.2; }
   .fig .barF { fill: var(--k-accent2); }
-  .fig .barE { fill: var(--k-accent); }
+  .fig .barE { fill: var(--k-muted); }
   .fig .ax { fill: none; stroke: var(--k-strong); stroke-width: 1.2; }
   .fig .grid { stroke: var(--k-line); stroke-width: 1; }
   .fig .band { fill: var(--k-warn); fill-opacity: .12; }
@@ -67,6 +67,23 @@
   .fig .shk { fill: none; stroke: var(--k-strong); stroke-width: 3; }
   .fig .tag { fill: var(--k-panel); stroke: var(--k-warn); stroke-width: 2; }
   .fig .term { fill: var(--k-bg); stroke: var(--k-ink); stroke-width: 1.6; }
+  .fig .tri { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-linejoin: round; }
+  .fig .cover { fill: var(--k-accent2); }
+  .fig .big { font: 700 20px var(--k-font); fill: var(--k-ink); }
+  .fig .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .fig .seg1 { stroke: var(--k-accent2); stroke-width: 5; stroke-linecap: round; }
+  .fig .seg2 { stroke: var(--k-muted); stroke-width: 5; stroke-linecap: round; }
+  .fig .arrive { animation: fade-in .35s ease-out both; }
+  /* The worked lines: a numbered step in small words, then the whole expression written again. */
+  #wk { padding: 10px 12px; border-radius: 10px; background: var(--k-panel); border: 1px solid var(--k-line); }
+  #wsteps > * + * { margin-top: 8px; }
+  #wsteps p { margin: 0; line-height: 1.45; }
+  #wsteps .wt { display: block; font-size: .92rem; color: var(--k-muted); }
+  #wsteps .w { display: block; font-weight: 600; }
+  #wsteps .wh { font-weight: 700; }
+  #wsteps p.arrive { animation: screen-in .35s ease-out both; }
+  html.k-testing #wsteps p.arrive, html.k-testing .fig .arrive { animation: none; }
+  @media (prefers-reduced-motion: reduce) { #wsteps p.arrive, .fig .arrive { animation: none; } }
   .picks { display: flex; flex-direction: column; gap: 10px; }
   .picks .k-btn { width: 100%; min-height: 56px; height: auto; font-size: 1.02rem; line-height: 1.35; white-space: normal; text-align: left; padding: 10px 14px; }
   .picks .k-btn.is-right { border-color: var(--k-good); color: var(--k-good); box-shadow: inset 0 0 0 1px var(--k-good); }
@@ -93,11 +110,22 @@
   <p class="k-label count" id="count"></p>
   <div id="stepbox">
     <div id="hwW"><svg class="fig" id="hw" viewBox="0 0 340 204" width="100%" role="img" aria-label=""></svg></div>
+    <div id="triAW"><svg class="fig" id="triA" viewBox="0 0 340 96" width="100%" role="img" aria-label=""></svg></div>
+    <div id="shrW"><svg class="fig" id="shr" viewBox="0 0 340 206" width="100%" role="img" aria-label=""></svg></div>
+    <div id="bkW"><svg class="fig" id="bk" viewBox="0 0 340 222" width="100%" role="img" aria-label=""></svg></div>
+    <div id="bemW"><svg class="fig" id="bem" viewBox="0 0 340 122" width="100%" role="img" aria-label=""></svg></div>
+    <div id="chnW"><svg class="fig" id="chn" viewBox="0 0 340 164" width="100%" role="img" aria-label=""></svg></div>
+    <div id="wfW"><svg class="fig" id="wf" viewBox="0 0 340 156" width="100%" role="img" aria-label=""></svg></div>
+    <div id="wsW"><svg class="fig" id="ws" viewBox="0 0 340 264" width="100%" role="img" aria-label=""></svg></div>
+    <div id="abW"><svg class="fig" id="ab" viewBox="0 0 340 154" width="100%" role="img" aria-label=""></svg></div>
+    <div id="spcW"><svg class="fig" id="spc" viewBox="0 0 340 106" width="100%" role="img" aria-label=""></svg></div>
     <div id="behW"><svg class="fig" id="beh" viewBox="0 0 340 264" width="100%" role="img" aria-label=""></svg></div>
     <div id="useW"><svg class="fig" id="use" viewBox="0 0 340 124" width="100%" role="img" aria-label=""></svg></div>
+    <div id="stW"><svg class="fig" id="st" viewBox="0 0 340 104" width="100%" role="img" aria-label=""></svg></div>
     <div id="fltW"><svg class="fig" id="flt" viewBox="0 0 340 204" width="100%" role="img" aria-label=""></svg></div>
     <div class="task" id="task"></div>
     <p class="sub" id="sub"></p>
+    <div id="wk"><div id="wsteps"></div></div>
     <p class="why" id="pre"></p>
     <div class="live" id="live">
       <div class="lcol">
@@ -169,40 +197,85 @@
   ];
   const NNL = whole(rule(0, 0).N), NFL = whole(rule(100, 0).N);
   const REG = one((+NNL - +NFL) / +NFL * 100);
+  const RG = { d: String(+NNL - +NFL) }; RG.f = two(+RG.d / +NFL);
   const START = whole(V / RA);
+  const ST_SH = 250, ST_SE = 500, RQ = [5, 10, 20];          // cited: shunt and series starting torque, % of full load; quoted regulation, %
   const R20 = rule(100, W.RW);
 
   // ---------- the lesson's words ----------
   const blk = (t, s) => ({ t: t, s: s });
   const HOW = [
-    blk('p', 'The *shunt field* winding is wired across the supply, beside the armature. So its current and its flux stay steady whatever the load.'),
-    blk('p', 'Load the motor and it slows a little. Its back-emf falls, so more armature current flows. More current gives more torque. It settles where the torque matches the load, a little slower than before.'),
-    blk('p', 'Unlike a series motor\'s field, this one does not follow the load. So the speed hardly moves.'),
+    blk('p', 'What is a shunt motor? A DC motor whose field winding sits across the supply. That winding is the *shunt field*.'),
+    blk('p', 'The rule: its current is set by the supply, not the load. So its flux holds steady.'),
+    blk('p', 'Take the ' + V + ' V motor with an ' + RF + ' Ω field. Rf is the field\'s resistance, If its current. Use the VIR triangle. First, cover If: V sits over Rf, so divide. Next, put in the numbers: If = ' + V + ' ÷ ' + RF + '. Last, divide: If = ' + one(IF0) + ' A, at any load.'),
+  ];
+  const SHARE = [
+    blk('p', 'Where do the ' + V + ' V go? Think of a cable feeding a load. The supply covers the load\'s volts plus the cable\'s drop.'),
+    blk('p', 'A motor works the same way. The back-emf is the load. The armature is the cable. The rule: V = E + Ia Ra. Read it out: supply volts equal back-emf plus armature current times armature resistance.'),
+  ];
+  const BACK = [
+    blk('p', 'What is the back-emf at rated load? At rated load the motor draws ' + IL + ' A from the supply. So the back-emf is what is left: E = V − Ia Ra.'),
+    blk('p', 'First, Kirchhoff\'s current law: the line current splits, so Ia = ' + IL + ' − ' + one(IF0) + ' = ' + one(IAR) + ' A. Next, cover the drop, V, in the triangle. Ia and Ra sit side by side, so multiply: ' + one(IAR) + ' × ' + RA + ' = ' + one(DR0) + ' V. Last, subtract: E = ' + V + ' − ' + one(DR0) + ' = ' + one(E0) + ' V.'),
+  ];
+  const BEMF = [
+    blk('p', 'Why does it slow so little? The rule: back-emf goes with flux × speed. More of either, more back-emf.'),
+    blk('p', 'With steady flux, speed follows the back-emf. At rated load, ' + N0 + ' rpm, the back-emf is ' + one(E0) + ' V. With no load the armature takes only an example ' + one(INL) + ' A, 5% of rated. So new speed = ' + N0 + ' × new E ÷ ' + one(E0) + '.'),
+    blk('p', 'First, the drop: ' + one(INL) + ' × ' + RA + ' = ' + one(W.nl.dr) + ' V. Next, E = ' + V + ' − ' + one(W.nl.dr) + ' = ' + one(W.nl.e) + ' V. Last, the speed: ' + N0 + ' × ' + one(W.nl.e) + ' ÷ ' + one(E0) + ' = ' + W.nl.n + ' rpm.'),
+  ];
+  const TORQ = [
+    blk('p', 'Where does more torque come from? The rule: torque goes with flux × Ia, the armature current.'),
+    blk('p', 'With steady flux, Ia must rise with the load. Ia is the no-load ' + one(INL) + ' A plus the load\'s share of ' + one(ILD) + ' A.'),
+    blk('p', 'First, the load\'s share of rated current: ' + one(IAR) + ' − ' + one(INL) + ' = ' + one(ILD) + ' A. Next, halve it for half load: Ia = ' + one(INL) + ' + ' + one(W.hf.add) + ' = ' + one(W.hf.ia) + ' A. Then E = ' + V + ' − ' + one(W.hf.ia) + ' × ' + RA + ' = ' + one(W.hf.e) + ' V. Last, the speed: ' + N0 + ' × ' + one(W.hf.e) + ' ÷ ' + one(E0) + ' = ' + W.hf.n + ' rpm.'),
   ];
   const PLAY_TASK = 'Drag the load up. Then add field resistance. Then open the field.';
-  const PRE = 'Assume this ' + V + ' V motor: ' + RA + ' Ω armature and ' + RF + ' Ω field. At rated load it runs at ' + N0 + ' rpm and draws ' + IL + ' A from the supply. The supply covers the back-emf and the armature drop: V = E + Ia Ra. ' +
-    'Back-emf goes with flux × speed. Torque goes with flux × Ia. The no-load current and the ' + LIMIT + ' rpm limit are examples.';
-  const PLAY_READ = 'From no load to rated load the field current stays at ' + one(IF0) + ' A. The back-emf falls from ' + one(rule(0, 0).E) + ' to ' + one(rule(100, 0).E) + ' V. ' +
-    'The armature current rises from ' + one(INL) + ' to ' + one(IAR) + ' A. The speed dips only from ' + NNL + ' to ' + NFL + ' rpm. ' +
-    'Add ' + W.RW + ' Ω to the field and its current falls to ' + one(W.wf.If) + ' A. At rated load it then runs at ' + whole(R20.N) + ' rpm on ' + one(R20.Ia) + ' A, above rated. ' +
-    'With no load it reaches about ' + W.wn.n + ' rpm, past the example limit. Open the field on a light load and it runs away.';
+  const PRE = 'The same ' + V + ' V motor. The bars show the supply\'s two shares: E and Ia × Ra. The no-load current and the ' + LIMIT + ' rpm limit are examples.';
+  const PLAY_READ = 'From no load to rated load the field current stays at ' + one(IF0) + ' A. The back-emf falls from ' + one(rule(0, 0).E) + ' to ' + one(rule(100, 0).E) + ' V. ' +
+    'The armature current rises from ' + one(INL) + ' to ' + one(IAR) + ' A. The speed dips only from ' + NNL + ' to ' + NFL + ' rpm. ' +
+    'Add ' + W.RW + ' Ω to the field and its current falls to ' + one(W.wf.If) + ' A. At rated load it then runs at ' + whole(R20.N) + ' rpm on ' + one(R20.Ia) + ' A, above rated. ' +
+    'With no load it reaches about ' + W.wn.n + ' rpm, past the example limit. Open the field on a light load and it runs away.';
+  const WEAK = [
+    blk('p', 'What does a weaker field do? Turn the speed rule round: speed goes with back-emf ÷ flux. Less flux, more speed.'),
+    blk('p', 'Add ' + W.RW + ' Ω to the field at rated torque. First, cover If in the triangle: If = ' + V + ' ÷ (' + RF + ' + ' + W.RW + ') = ' + one(W.wf.If) + ' A. Next, the flux follows it: ' + one(W.wf.If) + ' ÷ ' + one(IF0) + ' = ' + two(W.wf.flux) + ' of full. ' +
+      'Last, the same torque on less flux needs more current: Ia = ' + one(IAR) + ' ÷ ' + two(W.wf.flux) + ' = ' + one(W.wf.ia) + ' A, above rated.'),
+  ];
+  const WSPD = [
+    blk('p', 'How fast does it now run? The rule: speed = ' + N0 + ' × E ÷ (' + one(E0) + ' × flux). Read it out: rated speed, times the new back-emf, over the old back-emf times the flux.'),
+    blk('p', 'First, find E: ' + V + ' − ' + one(W.wf.ia) + ' × ' + RA + ' = ' + one(W.wf.e) + ' V. Next, multiply the bottom: ' + one(E0) + ' × ' + two(W.wf.flux) + ' = ' + two(W.wf.div) + '. ' +
+      'Last, divide: ' + N0 + ' × ' + one(W.wf.e) + ' ÷ ' + two(W.wf.div) + ' = ' + W.wf.n + ' rpm.'),
+  ];
+  const ABOVE = [
+    blk('p', 'What does the extra speed cost? *Base speed* is the nameplate speed, ' + N0 + ' rpm, at full field and full armature volts. Going above it on a weak field is *field weakening*.'),
+    blk('p', 'At ' + W.wf.n + ' rpm the armature carries ' + one(W.wf.ia) + ' A, more than its rated ' + one(IAR) + ' A. So above base speed it must give less torque.'),
+  ];
   const BEHAVE = [
-    blk('row', 'Speed: Nearly constant. Its *speed regulation* is (no-load − full-load speed) ÷ full-load speed. Here (' + NNL + ' − ' + NFL + ') ÷ ' + NFL + ' = ' + REG + '%. Quoted figures are about 5 to 10%, sometimes 10 to 20%. Use the maker\'s.'),
-    blk('row', 'Starting torque: Lower than a series motor\'s. Typically about 250%, set by the starter.'),
-    blk('row', 'Speed control: Base speed is the nameplate speed at full field and full armature volts. Below it, lower the armature volts. Above it, weaken the field.'),
+    blk('p', 'How does it behave, next to a series motor?'),
+    blk('row', 'Speed: Nearly constant. It dips only a little under load.'),
+    blk('row', 'Starting torque: About ' + ST_SH + '% of full-load torque, against up to ' + ST_SE + '% for a series motor.'),
+    blk('row', 'Speed control: Below base speed, lower the armature volts. Above it, weaken the field.'),
     blk('row', 'Reversing: Swap the armature or the field leads, not both.'),
   ];
+  const REGW = [
+    blk('p', 'How do you put a number on "nearly constant"? Use its *speed regulation*.'),
+    blk('p', 'The rule: regulation = (no-load speed − full-load speed) ÷ full-load speed, as a percentage.'),
+    blk('p', 'First, subtract: ' + NNL + ' − ' + NFL + ' = ' + RG.d + ' rpm. Next, divide: ' + RG.d + ' ÷ ' + NFL + ' = ' + RG.f + '. Last, times 100: ' + REG + '%.'),
+    blk('p', 'This ' + REG + '% comes from the armature drop alone. Quoted figures run about ' + RQ[0] + ' to ' + RQ[1] + '%, sometimes ' + RQ[1] + ' to ' + RQ[2] + '%. Use the maker\'s figure.'),
+  ];
   const USE = [
+    blk('p', 'Where do you find it?'),
     blk('row', 'Used for: Pumps, fans, blowers, conveyors, machine tools and printing. Anywhere the speed must hold steady as the load changes.'),
     blk('row', 'Unloaded: Safe running light at full field, as long as the field stays connected. A series motor would run away.'),
     blk('row', 'Drive: It pairs well with a thyristor drive, which sets the armature voltage. Many plants have moved to AC motors on VSDs.'),
     blk('row', 'Limits: Brushes and commutator need regular care. A weakened field can overspeed at light load. Never pass the nameplate\'s maximum safe speed.'),
   ];
-  const FAULTS = [
+  const START_W = [
     blk('safe', 'Safety first: Isolate, lock off and prove dead before you touch it.'),
-    blk('row', 'Field open: On a light load it can run away. Loss-of-field protection guards against it.'),
-    blk('row', 'Starting: Start at full field, with the rheostat at its slow-speed position.'),
+    blk('p', 'How do you start it? At full field, with the rheostat at its slow-speed position.'),
+    blk('p', 'Why: torque goes with flux × Ia. Full field gives the most torque for each amp.'),
     blk('row', 'Starter: A three-point starter\'s no-volt coil carries the field current. Lose the supply or the field and its handle drops to off.'),
+  ];
+  const FAULTS = [
+    blk('p', 'What does each fault look like?'),
+    blk('row', 'Field open: On a light load it can run away. Loss-of-field protection guards against it.'),
     blk('row', 'Sparking: Worn brushes, a rough commutator or an armature fault.'),
     blk('row', 'Tests: Megger the windings to frame. Measure the armature and field resistance. An open field reads open circuit.'),
   ];
@@ -216,29 +289,38 @@
     { name: 'Do you still have it?', label: 'Do you still have it?',
       task: 'A DC motor is switched straight onto its supply. Before it starts to turn, what sets the current it draws?',
       opts: [R1, R2, R3], want: R2,
-      why: 'A motor makes back-emf only as it turns, so at standstill there is none. Only the resistance limits the current. Take a motor with a ' + RA + ' Ω armature on ' + V + ' V. Switched straight on, it would take ' + V + ' ÷ ' + RA + ' = ' + START + ' A. That is why it starts through a starter.',
+      why: 'First, back-emf comes only from turning, so at standstill there is none. Next, only the resistance limits the current. Take a ' + RA + ' Ω armature on ' + V + ' V. Last, cover I in the VIR triangle: V over R, so divide. ' + V + ' ÷ ' + RA + ' = ' + START + ' A. That is why it starts through a starter.',
       slips: ['Back-emf comes from turning. At standstill there is none, so it cannot hold the current back yet.', '',
         'Inductance only slows how fast the current rises. At standstill, once it settles, only resistance limits a DC current.'] },
     { show: true, name: 'How it works', label: 'How it works', blocks: HOW, text: words(HOW) },
+    { show: true, name: 'The supply\'s two shares', label: 'The supply\'s two shares', blocks: SHARE, text: words(SHARE) },
+    { show: true, name: 'Work out the back-emf', label: 'Work out the back-emf', blocks: BACK, text: words(BACK) },
+    { show: true, name: 'Back-emf sets the speed', label: 'Back-emf sets the speed', blocks: BEMF, text: words(BEMF) },
+    { show: true, name: 'More load, more torque', label: 'More load, more torque', blocks: TORQ, text: words(TORQ) },
     { show: true, name: 'Load it, weaken the field', label: 'Load it, weaken the field', text: PLAY_TASK + '\n\n' + PRE, read: PLAY_READ, still: () => stillAt() },
     { name: 'Check', label: 'Check on the cause',
       task: 'A shunt motor is driving a steady load. You turn the field rheostat to add resistance. What does the speed do?',
       opts: [C1, C2, C3], want: C1,
-      why: 'Less field current means less flux. The armature must spin faster to make the back-emf it needs. So the speed rises. On the picture, ' + W.RW + ' Ω takes the rated-load speed from ' + NFL + ' to ' + whole(R20.N) + ' rpm. That is called *field weakening*.',
+      why: 'First, less field current means less flux. Next, back-emf goes with flux × speed. To make the back-emf it needs on less flux, the armature must spin faster. Last, the speed rises. Adding ' + W.RW + ' Ω takes the rated-load speed from ' + NFL + ' to ' + whole(R20.N) + ' rpm. That is called *field weakening*.',
       slips: ['', 'That is what resistance in the armature circuit does. In the field circuit it weakens the flux. A weaker field must spin faster, so the speed rises.',
         'The load is the same, but the flux is not. Less flux needs more speed for the same back-emf. So the speed rises.'] },
+    { show: true, name: 'Weaken the field', label: 'Weaken the field', blocks: WEAK, text: words(WEAK) },
+    { show: true, name: 'The weak-field speed', label: 'The weak-field speed', blocks: WSPD, text: words(WSPD) },
+    { show: true, name: 'Above base speed', label: 'Above base speed', blocks: ABOVE, text: words(ABOVE) },
     { show: true, name: 'How it behaves', label: 'How it behaves', blocks: BEHAVE, text: words(BEHAVE) },
+    { show: true, name: 'Speed regulation', label: 'Speed regulation', blocks: REGW, text: words(REGW) },
     { show: true, name: 'Where it is used', label: 'Where it is used, and its limits', blocks: USE, text: words(USE) },
+    { show: true, name: 'Start it safely', label: 'Start it safely', blocks: START_W, text: words(START_W) },
     { show: true, name: 'Faults and tests', label: 'Faults and tests', blocks: FAULTS, text: words(FAULTS) },
     { name: 'Find the fault', label: 'Find the fault',
       task: 'A shunt motor drives a conveyor that is running almost empty. It has run at a steady speed for years. Today it races until its protection trips. What is the most likely fault?',
       opts: [F1, F2, F3], want: F2,
-      why: 'With the field open, only residual magnetism is left. The armature must spin far faster to make its back-emf. On a light load it runs away. Isolate and prove dead. Then test the field winding, its rheostat and its connections for an open circuit.',
+      why: 'First, with the field open, only residual magnetism is left. Next, the armature must spin far faster to make its back-emf, so on a light load it runs away. Last, isolate and prove dead. Then test the field winding, its rheostat and its connections for an open circuit.',
       slips: ['That is the series motor\'s trap. A shunt motor\'s field stays steady with no load. Running light at full field, it goes only a little faster.', '',
         'Worn brushes cause sparking and poor contact. They make a motor weak or slow, not race.'] },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iR = 0, iHow = 1, iPic = 2, iChk = 3, iBeh = 4, iUse = 5, iFlt = 6, iFind = 7, iK = 8;
+  const iR = 0, iHow = 1, iShr = 2, iBk = 3, iBem = 4, iTq = 5, iPic = 6, iChk = 7, iWk = 8, iWs = 9, iAb = 10, iBeh = 11, iReg = 12, iUse = 13, iSt = 14, iFlt = 15, iFind = 16, iK = 17;
   const S = STEPS.map(() => ({ res: null, pick: null, fb: null }));
   let lastStep = -1, finished = false;
 
@@ -305,6 +387,7 @@
     txt(g, 132, 92, 'field rheostat', 'lb', 'end');
     ad(g, 'path', { d: vhumps(150, 108, 5), class: 'coilS' });
     txt(g, 140, 160, 'shunt field', 'lb', 'end');
+    txt(g, 140, 178, RF + ' Ω', 'lb', 'end');
     armature(g, 262, 120, 26);
     ad(g, 'rect', { x: 256, y: 86, width: 12, height: 8, rx: 1.5, class: 'brush' });
     ad(g, 'rect', { x: 256, y: 146, width: 12, height: 8, rx: 1.5, class: 'brush' });
@@ -315,7 +398,7 @@
     txt(g, 288, 176, 'turning');
     arrow(g, 318, 150, 318, 96, 'emf', 'emfh');
     txt(g, 336, 86, 'back-emf', 'lb', 'end');
-    g.setAttribute('aria-label', 'A ' + V + ' V DC supply with two branches across it, side by side. On the left, the shunt field winding with a field rheostat in series. ' +
+    g.setAttribute('aria-label', 'A ' + V + ' V DC supply with two branches across it, side by side. On the left, the ' + RF + ' Ω shunt field winding with a field rheostat in series. ' +
       'On the right, the armature between its brushes. The line current from the supply splits into the field current and the armature current. ' +
       'A curved arrow shows the armature turning, and an arrow labelled back-emf points against the supply.');
   }
@@ -329,10 +412,10 @@
       ad(g, 'rect', { x: 56, y: PY(NTOP), width: 264, height: PY(LIMIT) - PY(NTOP), class: 'band' });
       ad(g, 'line', { x1: 56, y1: PY(LIMIT), x2: 320, y2: PY(LIMIT), class: 'dl' });
       txt(g, 320, 32, 'example limit, not a maker\'s', 'wt', 'end');
-      txt(g, 50, PY(LIMIT) + 4.5, String(LIMIT), 'wt', 'end');
+      txt(g, 42, PY(LIMIT) + 4.5, String(LIMIT), 'wt', 'end');
     }
     ad(g, 'path', { d: 'M56 ' + PY(NTOP) + 'V220H320', class: 'ax' });
-    [0, 1000, 2000, 3000].forEach((n) => txt(g, 50, PY(n) + 4.5, String(n), 'lb', 'end'));
+    [0, 1000, 2000, 3000].forEach((n) => txt(g, 42, PY(n) + 4.5, String(n), 'lb', 'end'));
     [0, 20, 40, 60, 80, 100].forEach((L) => { ad(g, 'line', { x1: f1(PX(L)), y1: 220, x2: f1(PX(L)), y2: 225, class: 'ax' }); txt(g, f1(PX(L)), 239, String(L), 'lb', 'middle'); });
     txt(g, 4, 16, 'Speed, rpm', 'hd');
     txt(g, 188, 258, 'Load, % of rated torque', 'hd', 'middle');
@@ -403,13 +486,217 @@
     ad(g, 'rect', { x: 232, y: 146, width: 10, height: 12, rx: 1.5, class: 'brush' });
     ad(g, 'rect', { x: 282, y: 146, width: 10, height: 12, rx: 1.5, class: 'brush' });
     ad(g, 'path', { d: 'M220 152H232M292 152H304', class: 'w' });
-    txt(g, 237, 136, 'brushes', 'lb', 'middle');
+    txt(g, 336, 130, 'brushes', 'lb', 'end');
+    ad(g, 'line', { x1: 300, y1: 133, x2: 289, y2: 145, class: 'ax' });
     txt(g, 262, 192, 'commutator', 'lb', 'middle');
     g.setAttribute('aria-label', 'The isolator is open, locked off and tagged. A megger is connected from the motor\'s windings to its frame. ' +
       'An ohmmeter is connected across the field winding\'s two leads. The two brushes press on the commutator.');
   }
 
+  const arrive = (g, t) => ad(g, 'g', { class: 'arrive', style: 'animation-delay: ' + t + 's' });
+  // A formula triangle: labels [top, bottom left, bottom right]; the covered one is a filled block.
+  function triangle(g, cx, top, w, h, labels, cover, big) {
+    const L = cx - w / 2, Rt = cx + w / 2, mid = top + h * 0.5, bot = top + h;
+    ad(g, 'path', { d: 'M' + cx + ' ' + top + 'L' + Rt + ' ' + bot + 'L' + L + ' ' + bot + 'Z', class: 'tri' });
+    ad(g, 'line', { x1: cx - w / 4, y1: mid, x2: cx + w / 4, y2: mid, class: 'tri' });
+    ad(g, 'line', { x1: cx, y1: mid, x2: cx, y2: bot, class: 'tri' });
+    const spot = [[cx, mid - h * 0.08], [cx - w * 0.19, bot - h * 0.14], [cx + w * 0.19, bot - h * 0.14]];
+    labels.forEach((k, j) => {
+      const q = spot[j], bw = big ? 28 : 22, bh = big ? 26 : 19;
+      if (k === cover) ad(g, 'rect', { x: f1(q[0] - bw / 2), y: f1(q[1] - (big ? 20 : 14)), width: bw, height: bh, rx: 4, class: 'cover' });
+      else txt(g, q[0], q[1], k, big ? 'big' : 'hd', 'middle');
+    });
+  }
+
+  // How it works: the triangle with If covered, and the field current worked.
+  function buildTriA(g) {
+    triangle(g, 60, 8, 104, 80, ['V', 'If', 'Rf'], 'If', true);
+    const G = arrive(g, 0.4);
+    txt(G, 128, 34, 'Cover If: V over Rf,', 'mu');
+    txt(G, 128, 52, 'so divide', 'tl');
+    txt(arrive(g, 0.85), 128, 84, 'If = ' + V + ' ÷ ' + RF + ' = ' + one(IF0) + ' A', 'hd');
+    g.setAttribute('aria-label', 'A formula triangle: V on top, If and Rf side by side below, with If covered. V sits over Rf, so divide: If = ' + V + ' ÷ ' + RF + ' = ' + one(IF0) + ' A.');
+  }
+
+  // The supply's two shares: a loop with Ra as the cable and the back-emf as the load, then the rule.
+  function buildShr(g) {
+    ad(g, 'path', { d: 'M30 24V66M30 78V124H300V96M300 52V24H170M110 24H30', class: 'w' });
+    ad(g, 'path', { d: 'M16 66H44', class: 'plt' });
+    ad(g, 'path', { d: 'M23 78H37', class: 'plt2' });
+    txt(g, 50, 70, 'V');
+    txt(g, 50, 88, V + ' V');
+    ad(g, 'polygon', { points: '96 24 86 19 86 29', class: 'ia' });
+    txt(g, 60, 14, 'Ia', 'lb', 'middle');
+    const G1 = arrive(g, 0.4);
+    ad(G1, 'rect', { x: 110, y: 16, width: 60, height: 16, rx: 2, class: 'res' });
+    txt(G1, 140, 11, 'Ra', 'lb', 'middle');
+    txt(G1, 140, 50, 'drop Ia × Ra', 'hd', 'middle');
+    txt(G1, 140, 66, 'like the cable', 'mu', 'middle');
+    const G2 = arrive(g, 0.85);
+    ad(G2, 'circle', { cx: 300, cy: 74, r: 22, class: 'arm' });
+    txt(G2, 300, 79, 'E', 'hd', 'middle');
+    txt(G2, 268, 104, 'back-emf', 'hd', 'end');
+    txt(G2, 300, 142, 'like the load', 'mu', 'middle');
+    const G3 = arrive(g, 1.3);
+    txt(G3, 170, 176, 'V = E + Ia × Ra', 'big', 'middle');
+    txt(G3, 170, 198, 'supply = back-emf + drop', 'mu', 'middle');
+    g.setAttribute('aria-label', 'A loop: the ' + V + ' V supply, V, drives the armature current Ia through the armature resistance Ra, like a cable, which drops Ia × Ra. ' +
+      'Then through the back-emf E, like the load. Below, the rule: V = E + Ia × Ra, supply equals back-emf plus drop.');
+  }
+
+  // Work out the back-emf: the line current splits, then the drop triangle with V covered, then E.
+  function buildBk(g) {
+    ad(g, 'path', { d: 'M8 34H120V72M120 34H236', class: 'w' });
+    ad(g, 'circle', { cx: 120, cy: 34, r: 3, class: 'jn' });
+    ad(g, 'polygon', { points: '70 34 60 29 60 39', class: 'ia' });
+    txt(g, 60, 22, 'line ' + IL + ' A', 'lb', 'middle');
+    ad(g, 'polygon', { points: '120 82 115 72 125 72', class: 'ia' });
+    txt(g, 130, 74, 'field ' + one(IF0) + ' A');
+    ad(g, 'polygon', { points: '246 34 236 29 236 39', class: 'ia' });
+    txt(g, 190, 22, 'armature Ia', 'lb', 'middle');
+    txt(arrive(g, 0.4), 4, 108, '1  Ia = ' + IL + ' − ' + one(IF0) + ' = ' + one(IAR) + ' A', 'hd');
+    const G2 = arrive(g, 0.85);
+    triangle(G2, 56, 124, 92, 60, ['V', 'Ia', 'Ra'], 'V', false);
+    txt(G2, 124, 140, 'Cover the drop, V: Ia and Ra', 'mu');
+    txt(G2, 124, 158, 'side by side, so multiply', 'tl');
+    txt(G2, 124, 182, '2  ' + one(IAR) + ' × ' + RA + ' = ' + one(DR0) + ' V', 'hd');
+    txt(arrive(g, 1.3), 4, 214, '3  E = ' + V + ' − ' + one(DR0) + ' = ' + one(E0) + ' V', 'hd');
+    g.setAttribute('aria-label', 'The line current, ' + IL + ' A, splits at a junction: ' + one(IF0) + ' A down into the field, the rest along to the armature. ' +
+      'Step 1: Ia = ' + IL + ' − ' + one(IF0) + ' = ' + one(IAR) + ' A. Step 2: a formula triangle with the drop, V, covered. Ia and Ra sit side by side, so multiply: ' +
+      one(IAR) + ' × ' + RA + ' = ' + one(DR0) + ' V. Step 3: E = ' + V + ' − ' + one(DR0) + ' = ' + one(E0) + ' V.');
+  }
+
+  // Back-emf sets the speed: the back-emf bars at no load and at rated load, each with its speed.
+  function buildBem(g) {
+    txt(g, 4, 16, 'Back-emf, on a scale of 0 to ' + V + ' V', 'mu');
+    [['No load', W.nl.e, W.nl.n], ['Rated load', E0, String(N0)]].forEach((r, k) => {
+      const G = arrive(g, (0.4 + 0.45 * k).toFixed(2)), y = 30 + 50 * k;
+      txt(G, 4, y + 12, r[0]);
+      ad(G, 'rect', { x: 84, y: y, width: 200, height: 14, rx: 2, class: 'barO' });
+      ad(G, 'rect', { x: 84, y: y, width: f1(200 * r[1] / V), height: 14, rx: 2, class: 'barE' });
+      txt(G, 84, y + 34, one(r[1]) + ' V, so ' + r[2] + ' rpm');
+    });
+    g.setAttribute('aria-label', 'Two back-emf bars on a scale of 0 to ' + V + ' V. No load: ' + one(W.nl.e) + ' V, so ' + W.nl.n + ' rpm. Rated load: ' + one(E0) + ' V, so ' + N0 + ' rpm.');
+  }
+
+  // More load, more torque: the chain as four boxes, each with its numbers from no load to half load.
+  function buildChn(g) {
+    const B = [[4, 8, 'Load goes on', '0 → 50%'], [184, 8, 'Speed dips', NNL + ' → ' + W.hf.n + ' rpm'],
+      [184, 84, 'Back-emf falls', one(W.nl.e) + ' → ' + one(W.hf.e) + ' V'], [4, 84, 'Ia rises', one(INL) + ' → ' + one(W.hf.ia) + ' A']];
+    B.forEach((b, k) => {
+      const G = arrive(g, (0.4 + 0.4 * k).toFixed(2));
+      if (k === 1) arrow(G, 158, 34, 182, 34, 'w', 'ah');
+      if (k === 2) arrow(G, 260, 62, 260, 82, 'w', 'ah');
+      if (k === 3) arrow(G, 182, 110, 158, 110, 'w', 'ah');
+      ad(G, 'rect', { x: b[0], y: b[1], width: 152, height: 52, rx: 8, class: 'body' });
+      txt(G, b[0] + 76, b[1] + 22, b[2], 'hd', 'middle');
+      txt(G, b[0] + 76, b[1] + 42, b[3], 'lb', 'middle');
+    });
+    txt(arrive(g, 2.0), 4, 156, 'until the torque matches the load', 'tl');
+    g.setAttribute('aria-label', 'The chain in four boxes. Load goes on, 0 to 50%. Speed dips, ' + NNL + ' to ' + W.hf.n + ' rpm. Back-emf falls, ' + one(W.nl.e) + ' to ' + one(W.hf.e) + ' V. ' +
+      'Ia rises, ' + one(INL) + ' to ' + one(W.hf.ia) + ' A, until the torque matches the load.');
+  }
+
+  // Weaken the field: the triangle with If covered, and the flux bars at full field and with 20 Ω added.
+  function buildWf(g) {
+    triangle(g, 56, 8, 96, 72, ['V', 'If', 'Rf'], 'If', true);
+    txt(g, 4, 100, 'Cover If: V over Rf,', 'mu');
+    txt(g, 4, 118, 'so divide', 'tl');
+    txt(g, 235, 12, 'Flux', 'hd', 'middle');
+    [[190, 1, 'full field', one(IF0), one(IAR), 'lb'], [280, W.wf.flux, W.RW + ' Ω added', one(W.wf.If), one(W.wf.ia), 'wt']].forEach((c, k) => {
+      const G = arrive(g, (0.4 + 0.45 * k).toFixed(2)), h = 80 * c[1];
+      ad(G, 'rect', { x: c[0] - 12, y: 20, width: 24, height: 80, rx: 2, class: 'barO' });
+      ad(G, 'rect', { x: c[0] - 12, y: f1(100 - h), width: 24, height: f1(h), rx: 2, class: 'barF' });
+      txt(G, c[0] + 18, f1(104 - h + 12), two(c[1]));
+      txt(G, c[0], 118, c[2], 'lb', 'middle');
+      txt(G, c[0], 134, 'If ' + c[3] + ' A', 'lb', 'middle');
+      txt(G, c[0], 150, 'Ia ' + c[4] + ' A', c[5], 'middle');
+    });
+    g.setAttribute('aria-label', 'Left, the formula triangle with If covered: V over Rf, so divide. Right, two flux bars. Full field: flux ' + two(1) + ', If ' + one(IF0) + ' A, Ia ' + one(IAR) + ' A. ' +
+      'With ' + W.RW + ' Ω added: flux ' + two(W.wf.flux) + ', If ' + one(W.wf.If) + ' A, Ia ' + one(W.wf.ia) + ' A, above rated.');
+  }
+
+  // The weak-field speed: the full-field line and the 20 Ω line, with a dot on each at rated load.
+  function buildWs(g) {
+    axes(g, false);
+    ad(g, 'path', { d: speedPath(0), class: 'ref' });
+    ad(g, 'circle', { cx: f1(PX(100)), cy: f1(PY(N0)), r: 6, class: 'dotS' });
+    txt(g, 300, 142, 'full field: ' + NFL + ' rpm', 'mu', 'end');
+    const G = arrive(g, 0.4);
+    ad(G, 'path', { d: speedPath(W.RW), class: 'sp' });
+    const G2 = arrive(g, 0.85);
+    ad(G2, 'circle', { cx: f1(PX(100)), cy: f1(PY(R20.N)), r: 6, class: 'dotS' });
+    txt(G2, 300, 80, W.RW + ' Ω added: ' + whole(R20.N) + ' rpm', 'lb', 'end');
+    g.setAttribute('aria-label', 'Speed against load. A dashed full-field line ends at ' + NFL + ' rpm at rated load. The line with ' + W.RW + ' Ω added sits higher and ends at ' + whole(R20.N) + ' rpm at rated load.');
+  }
+
+  // Above base speed: the speed scale with base speed marked, the 20 Ω speed beyond it, and the cost.
+  function buildAb(g) {
+    const SX = (n) => 20 + n * 0.11;
+    txt(g, 4, 16, 'Speed', 'hd');
+    ad(g, 'line', { x1: SX(0), y1: 60, x2: SX(N0), y2: 60, class: 'seg1' });
+    txt(g, SX(N0 / 2), 46, 'full field', 'lb', 'middle');
+    ad(g, 'line', { x1: SX(N0), y1: 48, x2: SX(N0), y2: 72, class: 'w' });
+    txt(g, SX(0), 88, '0 rpm', 'mu', 'middle');
+    txt(g, SX(N0) - 6, 88, 'base speed', 'hd', 'end');
+    txt(g, SX(N0) - 6, 104, N0 + ' rpm', 'lb', 'end');
+    const G1 = arrive(g, 0.4);
+    ad(G1, 'line', { x1: SX(N0), y1: 60, x2: f1(SX(+W.wf.n)), y2: 60, class: 'seg2' });
+    ad(G1, 'circle', { cx: f1(SX(+W.wf.n)), cy: 60, r: 6, class: 'dotS' });
+    txt(G1, 334, 34, 'field weakening', 'lb', 'end');
+    txt(G1, SX(N0) + 10, 88, W.RW + ' Ω added');
+    txt(G1, SX(N0) + 10, 104, W.wf.n + ' rpm');
+    const G2 = arrive(g, 0.85);
+    txt(G2, 4, 130, 'Ia ' + one(W.wf.ia) + ' A, above its rated ' + one(IAR) + ' A', 'wt');
+    txt(G2, 4, 148, 'so above base speed it gives less torque', 'hd');
+    g.setAttribute('aria-label', 'A speed scale. Full field runs up to base speed, ' + N0 + ' rpm. With ' + W.RW + ' Ω added the motor runs beyond it at ' + W.wf.n + ' rpm: field weakening. ' +
+      'The armature carries ' + one(W.wf.ia) + ' A, above its rated ' + one(IAR) + ' A, so above base speed it gives less torque.');
+  }
+
+  // How it behaves: the speed range, armature volts below base speed and field weakening above it.
+  function buildSpc(g) {
+    txt(g, 4, 16, 'Speed', 'hd');
+    const G1 = arrive(g, 0.4);
+    ad(G1, 'line', { x1: 20, y1: 56, x2: 200, y2: 56, class: 'seg1' });
+    txt(G1, 110, 40, 'lower the armature volts', 'lb', 'middle');
+    const G2 = arrive(g, 0.85);
+    ad(G2, 'line', { x1: 200, y1: 56, x2: 312, y2: 56, class: 'seg2' });
+    ad(G2, 'polygon', { points: '326 56 312 49 312 63', class: 'emfh' });
+    txt(G2, 262, 40, 'weaken the field', 'lb', 'middle');
+    ad(g, 'line', { x1: 200, y1: 44, x2: 200, y2: 68, class: 'w' });
+    txt(g, 20, 84, '0 rpm', 'mu', 'middle');
+    txt(g, 200, 84, 'base speed', 'hd', 'middle');
+    txt(g, 200, 100, N0 + ' rpm', 'lb', 'middle');
+    txt(g, 326, 84, 'faster', 'mu', 'end');
+    g.setAttribute('aria-label', 'The speed range. Base speed, ' + N0 + ' rpm, is marked. Below it, lower the armature volts. Above it, weaken the field.');
+  }
+
+  // Start it safely: the field rheostat set to 0 Ω, full field.
+  function buildSt(g) {
+    txt(g, 4, 16, 'Field rheostat', 'hd');
+    ad(g, 'rect', { x: 40, y: 40, width: 260, height: 16, rx: 3, class: 'res' });
+    for (let k = 0; k <= 5; k++) ad(g, 'line', { x1: 40 + 52 * k, y1: 56, x2: 40 + 52 * k, y2: 62, class: 'w' });
+    txt(g, 40, 78, '0 Ω', 'lb', 'middle');
+    txt(g, 300, 78, '50 Ω', 'lb', 'middle');
+    txt(g, 24, 96, 'full field, slow');
+    txt(g, 316, 96, 'weak field, fast', 'lb', 'end');
+    const G = arrive(g, 0.4);
+    ad(G, 'polygon', { points: '40 38 33 26 47 26', class: 'ia' });
+    txt(G, 54, 32, 'start here', 'tl');
+    g.setAttribute('aria-label', 'The field rheostat from 0 Ω, full field and slow, to 50 Ω, weak field and fast. A pointer at 0 Ω says start here.');
+  }
+
   buildHw(el('hw'));
+  buildTriA(el('triA'));
+  buildShr(el('shr'));
+  buildBk(el('bk'));
+  buildBem(el('bem'));
+  buildChn(el('chn'));
+  buildWf(el('wf'));
+  buildWs(el('ws'));
+  buildAb(el('ab'));
+  buildSpc(el('spc'));
+  buildSt(el('st'));
   buildBeh(el('beh'));
   buildUse(el('use'));
   buildFlt(el('flt'));
@@ -518,6 +805,52 @@
   const workLine = el('work').appendChild(K.el('p', { class: 'wl' }, ''));
   const WORK_AT = { '100|0': 0, '0|0': 1, '50|0': 2, '100|20': 3, '0|20': 4 };
   const WORK_NONE = 'Working shows at 0, 50 and 100% load on full field, and at 0 and 100% load with ' + W.RW + ' Ω.';
+
+  // The worked panels: a numbered step in small words, then the whole expression written again.
+  const WS = {
+    [iHow]: { h: 'If = V ÷ Rf', lines: [
+      ['1  Cover If: V over Rf, so divide', 'If = V ÷ Rf'],
+      ['2  Put in the numbers', 'If = ' + V + ' ÷ ' + RF],
+      ['3  Divide', 'If = ' + one(IF0) + ' A, at any load']] },
+    [iBk]: { h: 'E = V − Ia × Ra', lines: [
+      ['1  Kirchhoff: Ia = ' + IL + ' − ' + one(IF0) + ' = ' + one(IAR) + ' A', 'E = ' + V + ' − ' + one(IAR) + ' × ' + RA],
+      ['2  Cover the drop, V: side by side, so multiply', 'E = ' + V + ' − ' + one(DR0)],
+      ['3  Subtract', 'E = ' + one(E0) + ' V']] },
+    [iBem]: { h: 'Speed = ' + N0 + ' × E ÷ ' + one(E0), lines: [
+      ['1  The drop: ' + one(INL) + ' × ' + RA + ' = ' + one(W.nl.dr) + ' V', 'Speed = ' + N0 + ' × (' + V + ' − ' + one(W.nl.dr) + ') ÷ ' + one(E0)],
+      ['2  Subtract', 'Speed = ' + N0 + ' × ' + one(W.nl.e) + ' ÷ ' + one(E0)],
+      ['3  Multiply, then divide', 'Speed = ' + W.nl.n + ' rpm']] },
+    [iTq]: { h: 'Ia = ' + one(INL) + ' + load × ' + one(ILD), lines: [
+      ['1  The load\'s share of rated current', one(IAR) + ' − ' + one(INL) + ' = ' + one(ILD) + ' A'],
+      ['2  Halve it for half load, and add', 'Ia = ' + one(INL) + ' + ' + one(W.hf.add) + ' = ' + one(W.hf.ia) + ' A'],
+      ['3  The drop: ' + one(W.hf.ia) + ' × ' + RA + ' = ' + one(W.hf.dr) + ' V', 'E = ' + V + ' − ' + one(W.hf.dr) + ' = ' + one(W.hf.e) + ' V'],
+      ['4  Scale the speed', 'Speed = ' + N0 + ' × ' + one(W.hf.e) + ' ÷ ' + one(E0) + ' = ' + W.hf.n + ' rpm']] },
+    [iWk]: { h: 'Ia = ' + one(IAR) + ' ÷ flux', lines: [
+      ['1  Cover If: ' + V + ' ÷ (' + RF + ' + ' + W.RW + ') = ' + one(W.wf.If) + ' A', 'Ia = ' + one(IAR) + ' ÷ (' + one(W.wf.If) + ' ÷ ' + one(IF0) + ')'],
+      ['2  Divide for the flux', 'Ia = ' + one(IAR) + ' ÷ ' + two(W.wf.flux)],
+      ['3  Divide again', 'Ia = ' + one(W.wf.ia) + ' A, above rated']] },
+    [iWs]: { h: 'Speed = ' + N0 + ' × E ÷ (' + one(E0) + ' × ' + two(W.wf.flux) + ')', lines: [
+      ['1  Find E: ' + V + ' − ' + one(W.wf.ia) + ' × ' + RA + ' = ' + one(W.wf.e) + ' V', 'Speed = ' + N0 + ' × ' + one(W.wf.e) + ' ÷ (' + one(E0) + ' × ' + two(W.wf.flux) + ')'],
+      ['2  Multiply the bottom', 'Speed = ' + N0 + ' × ' + one(W.wf.e) + ' ÷ ' + two(W.wf.div)],
+      ['3  Multiply, then divide', 'Speed = ' + W.wf.n + ' rpm']] },
+    [iReg]: { h: 'Regulation = (' + NNL + ' − ' + NFL + ') ÷ ' + NFL + ' × 100', lines: [
+      ['1  Subtract', 'Regulation = ' + RG.d + ' ÷ ' + NFL + ' × 100'],
+      ['2  Divide', 'Regulation = ' + RG.f + ' × 100'],
+      ['3  Times 100', 'Regulation = ' + REG + '%']] },
+  };
+  // Built afresh each time the screen opens, so its lines arrive one after another.
+  function paintWork(i) {
+    const w = WS[i], wsx = el('wsteps');
+    wsx.textContent = '';
+    if (!w) return;
+    wsx.appendChild(K.el('p', { class: 'wh' }, w.h));
+    w.lines.forEach((t, k) => {
+      const p = K.el('p', { class: 'arrive', style: 'animation-delay: ' + (0.4 + 0.45 * k).toFixed(2) + 's' });
+      p.appendChild(K.el('span', { class: 'wt' }, t[0]));
+      p.appendChild(K.el('span', { class: 'w' }, t[1]));
+      wsx.appendChild(p);
+    });
+  }
 
   function sayFor(L, rh, open, r) {
     if (open) return L <= LIGHT
@@ -658,11 +991,12 @@
   function canGo(i) { const d = STEPS[i]; return d.show ? true : d.opts ? !!S[i].res : false; }
   function enter() { const b = el('stepbox'); b.classList.remove('enter'); void b.offsetWidth; b.classList.add('enter'); }
 
-  const ON = { hwW: [iHow], behW: [iBeh], useW: [iUse], fltW: [iFlt], pre: [iPic], live: [iPic], picks: [iR, iChk, iFind], keep: [iK], fin: [iK] };
+  const ON = { hwW: [iHow], triAW: [iHow], shrW: [iShr], bkW: [iBk], bemW: [iBem], chnW: [iTq], wfW: [iWk], wsW: [iWs], abW: [iAb], spcW: [iBeh], behW: [iReg], useW: [iUse], stW: [iSt], fltW: [iFlt],
+    wk: [iHow, iBk, iBem, iTq, iWk, iWs, iReg], pre: [iPic], live: [iPic], picks: [iR, iChk, iFind], keep: [iK], fin: [iK] };
 
   K.update((p) => {
     const i = at(), d = STEPS[i], st = S[i];
-    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; }
+    if (i !== lastStep) { if (lastStep !== -1) enter(); lastStep = i; paintWork(i); }
     Object.keys(ON).forEach((id) => { el(id).hidden = ON[id].indexOf(i) < 0; });
     el('count').textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length + ' · ' + d.label;
 

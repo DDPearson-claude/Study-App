@@ -35,6 +35,32 @@
   .scene .rhead { fill: var(--k-accent2); }
   .scene .tq { fill: none; stroke: var(--k-ink); stroke-width: 4; stroke-linecap: round; }
   .scene .tqh { fill: var(--k-ink); }
+  /* Worked steps: a numbered step name (teal), its working (ink), the result (navy). */
+  .scene .t { font: 400 14px var(--k-font); fill: var(--k-ink); }
+  .scene .tb { font: 700 14px var(--k-font); fill: var(--k-ink); }
+  .scene .tl { font: 600 13px var(--k-font); fill: var(--k-accent); }
+  .scene .mu { font: 400 13px var(--k-font); fill: var(--k-muted); }
+  .scene .nv { font: 700 15px var(--k-font); fill: var(--k-accent2); }
+  .scene .big { font: 700 18px var(--k-font); fill: var(--k-ink); }
+  /* The power triangle: kW and kVAr the sides, kVA the slope. */
+  .scene .pw { fill: none; stroke: var(--k-ink); stroke-width: 2.5; stroke-linecap: round; }
+  .scene .pq { fill: none; stroke: var(--k-accent2); stroke-width: 4; stroke-linecap: round; }
+  .scene .ps { fill: none; stroke: var(--k-accent); stroke-width: 2.5; stroke-linecap: round; }
+  .scene .sq { fill: none; stroke: var(--k-strong); stroke-width: 1; }
+  /* Bars for speeds, currents and torques. */
+  .scene .track { fill: var(--k-sunk); }
+  .scene .b0, .scene .b1, .scene .b2 { stroke: var(--k-strong); stroke-width: 1; }
+  .scene .b0 { fill: var(--k-fill3); }
+  .scene .b1 { fill: var(--k-fill2); }
+  .scene .b2 { fill: var(--k-fill1); }
+  .scene .gap { fill: var(--k-accent2); fill-opacity: .25; stroke: var(--k-accent2); stroke-width: 1.5; }
+  .scene .mark { stroke: var(--k-warn); stroke-width: 2; stroke-dasharray: 4 3; }
+  .scene .wire { fill: none; stroke: var(--k-ink); stroke-width: 2.5; stroke-linecap: round; }
+  .scene .lost { stroke: var(--k-warn); stroke-width: 3; stroke-linecap: round; }
+  .scene .wtxt { font: 700 13px var(--k-font); fill: var(--k-warn); }
+  .scene .mot { fill: var(--k-panel); stroke: var(--k-strong); stroke-width: 2; }
+  .scene .wind { fill: none; stroke: var(--k-accent2); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .scene .earth { stroke: var(--k-ink); stroke-width: 2; }
   #outs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .ctl { display: grid; gap: 12px; }
   .picks { display: flex; flex-direction: column; gap: 10px; }
@@ -64,11 +90,9 @@
     <p class="sub" id="sub"></p>
     <div id="wrap"><svg class="scene" id="scene" viewBox="0 0 340 300" width="100%" role="img" aria-label=""></svg></div>
     <div class="ctl" id="ctl"></div>
-    <p class="sub" id="edge">At 0% the picture puts the rotor at ns. A real motor never quite gets there. Even unloaded, it slips a little to turn its own bearings and fan.</p>
-    <p class="sub" id="sea">Many supplies at sea run at 60 Hz. On 60 Hz the field turns a fifth faster than on 50 Hz.</p>
+    <p class="sub" id="edge">At 0% the picture puts the rotor at ns. A real motor never quite gets there: even unloaded, it still slips a little.</p>
     <div class="k-readouts" id="outs"></div>
     <p class="say" id="say"></p>
-    <p class="why" id="under">Load slows the rotor a little. The field then sweeps past the bars faster and induces more voltage in them. More current flows, so the torque rises until it matches the load.</p>
     <div class="picks" id="picks"></div>
     <div class="fb" id="fb" aria-live="polite"></div>
     <div id="keep"></div>
@@ -78,7 +102,7 @@
   <div class="row nav" id="nav"></div>
 </div>
 
-<p class="caption" id="cap">The shading on the bars is an example shape in step with the slip, not a measured current. The picture always draws a two-pole field. So on four poles each bar's shading pulses half as often as its real current.</p>
+<p class="caption" id="cap">The shading on the bars is an example shape in step with the slip, not a measured current.</p>
 
 <script>
   const el = (id) => document.getElementById(id);
@@ -100,6 +124,23 @@
   const turnDeg = (gain, dt) => gain / 60 * 360 * dt;
   const whole = (v) => Math.round(v + 1e-7);
   const two = (v) => (Math.round(v * 100 + 1e-7) / 100).toFixed(2);
+  const fx = (v, d) => (Math.round(v * Math.pow(10, d) + 1e-7) / Math.pow(10, d)).toFixed(d);
+
+  // The worked examples: the four-pole 0.75 kW motor on 50 Hz, from its data sheet.
+  const F50 = 50, P4 = 4;
+  const TOP50 = 120 * F50;                         // 120 × f = 6000
+  const NS4 = nsOf(F50, P4), NS2 = nsOf(F50, 2);   // 1500 and 3000 rpm
+  const GAP4 = NS4 - NFL[4];                       // 1500 − 1437 = 63 rpm
+  const SLIP4 = GAP4 / NS4;                        // 0.042
+  const POLES = TOP50 / NFL[4];                    // 6000 ÷ 1437 = 4.18, a little over four
+  const IN4 = 1.90, IS4 = 5.9, I04 = 1.4;           // rated current, starting multiple, no-load current
+  const ISTART = IS4 * IN4;                        // 11.21 A direct on line
+  const I0SHARE = I04 / IN4;                       // 0.74 of full-load current, unloaded
+  const HALF4 = (NS4 + NFL[4]) / 2;                // half load: halfway between ns and full-load speed, 1468.5 rpm
+  const PF_FULL = 0.7, PF_HALF = 0.49;             // power factor at full and half load
+  const TQ_START = 3.5, TQ_MAX = 3.8;              // locked-rotor and maximum torque, times rated
+  const SP = 173;                                  // % of normal current in the two lines left
+  const RULE = 'ns = 120 × f ÷ p';
 
   // ---------- the lesson's words ----------
   const R1 = 'It turns round the ring at a steady speed', R2 = 'It stays put and pulses, stronger then weaker', R3 = 'It turns at whatever speed the rotor turns';
@@ -107,65 +148,107 @@
   const F1 = 'One line is lost: single phasing', F2 = 'Two of the lines have been swapped', F3 = 'The overload has tripped';
   const blk = (t, s) => ({ t: t, s: s });
   const HOW = [
-    blk('p', 'Three windings sit 120 electrical degrees apart, one on each phase. Together they make one field that turns at a steady speed, the *synchronous speed*: ns = 120 × f ÷ p. On 50 Hz, two poles turn at 3000 rpm and four poles at 1500 rpm.'),
-    blk('p', 'The field sweeps past the shorted rotor bars and induces a current in them. That current, sitting in the field, pushes the bars round after it.'),
-    blk('p', 'If the rotor caught the field, nothing would sweep the bars. No current, no torque. So it always runs a little behind. That shortfall, (ns − n) ÷ ns, is the *slip*.'),
+    blk('p', 'What makes the rotor turn? Three windings sit 120 degrees apart, one on each phase. Each winding is a pair of coils facing each other across the ring. Their currents peak in turn, so together they make one field that turns.'),
+    blk('p', 'As the field sweeps past a bar, it induces a voltage in it, just as in a generator. The end rings short the bars, so that voltage drives a current. A current in a field feels a force, just as Fleming\'s left hand says. So the bars are pushed round after the field.'),
+    blk('p', 'If the rotor caught up, nothing would sweep the bars. No current, no torque. So it always runs a little behind.'),
   ];
-  const PLAY = [blk('p', 'This view rides on the rotor, so the bars stand still. You see only how fast the field gains on them. Drag the load down to nothing, then back up. Watch how fast the field slides past the bars.')];
-  const BEHAVE = [
-    blk('row', 'Speed: Nearly constant. Full-load slip is a few percent, usually under 5%. Just under 3000 rpm on 50 Hz means two poles. Just under 1500 rpm means four.'),
-    blk('row', 'Starting: Direct on line it draws 6 to 8 times rated current, sometimes over 10. Starting torque varies with the design, so check the data sheet.'),
-    blk('row', 'Stalling: Load it past its peak torque and it stalls. It then draws starting current and overheats unless its protection trips.'),
-    blk('row', 'Power factor: Poor at light load. The magnetising current hardly changes with load, so a lightly loaded motor still draws much of its rated current.'),
-    blk('p', 'A wound rotor brings its winding out on slip rings. Resistance there gives more starting torque, at the cost of brushes to look after.'),
+  const SYNC = [
+    blk('p', 'How fast does the field turn? That speed is the *synchronous speed*, ns, in rpm. The rule: ' + RULE + '. f is the supply frequency in hertz. p is the number of poles.'),
+    blk('p', 'Just multiply 120 by the frequency, then divide by the poles.'),
+    blk('p', 'Take four poles on ' + F50 + ' Hz. First, multiply: 120 × ' + F50 + ' = ' + TOP50 + '. Last, divide by the poles: ' + TOP50 + ' ÷ ' + P4 + ' = ' + NS4 + ' rpm. Two poles give ' + TOP50 + ' ÷ 2 = ' + NS2 + ' rpm.'),
+  ];
+  const SLIPW = [
+    blk('p', 'How far behind does the rotor run? That shortfall, as a share of ns, is the *slip*. The rule: slip = (ns − n) ÷ ns. n is the rotor\'s speed in rpm.'),
+    blk('p', 'It works like voltage drop as a percentage: what is lost, over what you started with.'),
+    blk('p', 'Take a 0.75 kW four-pole motor on ' + F50 + ' Hz, rated ' + NFL[4] + ' rpm, so ns is ' + NS4 + ' rpm. First, take the shortfall: ' + NS4 + ' − ' + NFL[4] + ' = ' + GAP4 + ' rpm. Next, divide by ns: ' + GAP4 + ' ÷ ' + NS4 + ' = ' + fx(SLIP4, 3) + '. Last, times 100: ' + fx(SLIP4 * 100, 1) + '%.'),
+  ];
+  const PLAY = [
+    blk('p', 'What does load do to the slip? More load, more slip, more bar current, more torque. Half the load, half the slip, so the speed sits halfway between ns and full-load speed.'),
+    blk('p', 'Why? Load slows the rotor a little. The field sweeps past the bars faster and induces more voltage. More current flows, and the torque rises until it matches the load.'),
+    blk('p', 'This view rides on the rotor, so the bars stand still. Drag the load down to nothing, then back up.'),
+  ];
+  const POLE = [
+    blk('p', 'How many poles has this motor? Its nameplate speed tells you. Full-load slip is a few percent, usually under 5%. So the speed stays nearly constant, just under ns.'),
+    blk('p', 'Turn the rule round: p = 120 × f ÷ ns. ns and p just swap places. The nameplate speed sits just under ns, so put it in for ns.'),
+    blk('p', 'Take the same 0.75 kW motor: ' + NFL[4] + ' rpm on ' + F50 + ' Hz. First, multiply: 120 × ' + F50 + ' = ' + TOP50 + '. Next, put the nameplate speed in for ns: p = ' + TOP50 + ' ÷ ' + NFL[4] + '. Then divide: p = ' + two(POLES) + '. Last, a little over, so round down: four poles.'),
+  ];
+  const START = [
+    blk('p', 'How much does it draw as it starts? Started direct on line, a motor usually draws 6 to 8 times its rated current. It can draw over 10 times.'),
+    blk('p', 'At standstill the field sweeps the bars at full speed. So the rotor is like a transformer secondary shorted on full supply.'),
+    blk('p', 'Take the same 0.75 kW motor, rated ' + two(IN4) + ' A. First, read its data sheet: it starts at ' + IS4 + ' times rated. Last, multiply: ' + IS4 + ' × ' + two(IN4) + ' = ' + two(ISTART) + ' A.'),
+  ];
+  const TORQ = [
+    blk('p', 'How hard can it turn? Starting torque depends on the design. A small motor often starts with 1.5 to 2.5 times rated torque. The same 0.75 kW motor starts with ' + TQ_START + ' times. So read the data sheet for the motor in hand.'),
+    blk('p', 'The most torque it can give is ' + TQ_MAX + ' times rated. Load it past that and it stalls. It keeps drawing starting current and overheats, unless its protection trips.'),
+  ];
+  const PF = [
+    blk('p', 'Why does the power factor fall at light load? Part of the current only magnetises the motor. That part does no work, and it barely changes with load.'),
+    blk('p', 'Use the power triangle: the magnetising current is the kVAr side, and it stays put. The kW side shrinks with the load, so the slope leans over. The power factor, kW over kVA, falls.'),
+    blk('p', 'On the same 0.75 kW motor it is ' + PF_FULL + ' at full load and ' + PF_HALF + ' at half load.'),
+  ];
+  const NOLOAD = [
+    blk('p', 'Why is current a poor guide to load? The magnetising current stays, even with nothing on the shaft.'),
+    blk('p', 'The same 0.75 kW motor draws ' + I04 + ' A unloaded, against ' + two(IN4) + ' A at full load. First, divide: ' + I04 + ' ÷ ' + two(IN4) + ' = ' + two(I0SHARE) + '. Last, times 100: ' + fx(I0SHARE * 100, 0) + '% of its full-load current.'),
+    blk('p', 'So a motor drawing most of its rated current may still be lightly loaded.'),
   ];
   const USE = [
-    blk('p', 'Constant-speed work: pumps, fans, compressors and conveyors. At sea it drives these up to 700 kW or more, totally enclosed. Some warships use one for their electric propulsion.'),
+    blk('p', 'Where does it earn its keep? Constant-speed work: pumps, fans, compressors and conveyors. At sea it drives these up to 700 kW or more, totally enclosed. Some warships use one for electric propulsion.'),
     blk('head', 'Its limits'),
     blk('lim', 'A big starting current, which can dip the supply voltage.'),
-    blk('lim', 'Its speed is fixed by the frequency and poles. Changing it needs a variable speed drive.'),
+    blk('lim', 'Frequency and poles fix its speed. Changing it is hard without a variable speed drive.'),
     blk('lim', 'A poor power factor at light load.'),
     blk('warn', 'No brushes does not make it safe in a hazardous area. Fit a motor certified for it, to ATEX or IECEx.'),
   ];
   const FAULTS = [
     blk('danger', 'Isolate, lock off and prove dead before you open the terminal box or the starter.'),
-    blk('row', 'Single phasing: One line is lost, often through worn starter contacts or a blown fuse. At rest it hums and will not start. Running, the other two lines carry about 173% of normal current. Its protection must trip it.'),
-    blk('row', 'Wrong rotation: Two lines are swapped somewhere. To reverse it, isolate and swap any two of the three line leads.'),
-    blk('row', 'Overloads: It runs hot and draws more than rated current until the overload relay trips. Check the relay is set to the nameplate current.'),
-    blk('row', 'Tests: Insulation resistance finds a wet winding or a short to earth, but cannot prove the motor good. Also compare the three winding resistances. They should agree within about 1%.'),
+    blk('row', 'Single phasing: One line is lost, often at worn starter contacts or a blown fuse. At rest the field only pulses, so it hums and will not start. Running, the other two lines carry about ' + SP + '% of normal current. Its protection must trip it.'),
+    blk('row', 'Wrong rotation: Two lines are swapped. Isolate, then swap any two of the three line leads.'),
+    blk('row', 'Overloads: It runs hot above rated current until the overload relay trips. Set the relay to the nameplate current.'),
+  ];
+  const TESTS = [
+    blk('p', 'How do you test the windings? First, isolate and disconnect any drive. Next, test the insulation resistance to earth, against the maker\'s minimum. It finds a wet winding or a short to earth. But a good reading cannot prove the motor good.'),
+    blk('p', 'Last, measure the three winding resistances and compare them. A good winding\'s readings agree within about 1%.'),
   ];
   const words = (list) => list.map((b) => b.s).join('\n\n');
 
   // ---------- the lesson: SHOW steps teach, DO steps ask ----------
+  const showStep = (name, label, list, more) => Object.assign({ show: true, name: name, label: label, blocks: list, text: words(list) }, more || {});
   const STEPS = [
     { name: 'Do you still have it?', label: 'Do you still have it?',
       task: 'Three coils sit 120° apart round a ring. Each carries one phase of a three-phase supply. What does their combined magnetic field do?',
       opts: [R1, R2, R3], want: R1,
-      why: 'The three currents peak in turn, a third of a cycle apart. So the strongest point of the field moves from coil to coil, and the field turns.',
+      why: 'First, the three currents peak in turn, a third of a cycle apart. Next, the strongest point of the field moves from coil to coil. Last, it keeps moving round the ring at a steady speed: the field turns.',
       slips: ['', 'That is what one coil does on its own. Three currents peaking in turn move the strongest point round the ring.',
-        'The supply fixes the field\'s speed. The rotor follows the field. It does not set the field\'s speed.'] },
-    { show: true, name: 'How it works', label: 'How it works', blocks: HOW, text: words(HOW) },
-    { show: true, name: 'Seen from the rotor', label: 'Seen from the rotor', blocks: PLAY, text: words(PLAY),
-      read: 'On the four-pole motor at full load, the field gains on the rotor by 63 rpm. The slip is 4.2%. The rotor current runs at 2.1 Hz. The torque is 1.00 times rated. With less load, the slip, the rotor current and the torque all shrink. Unloaded, they fall almost to zero, because a real motor still slips a little.',
-      still: { load: 100, motor: 4, supply: 50 } },
-    { name: 'Check', label: 'Check on the cause',
+        'The supply sets the field\'s speed. The rotor follows the field. It does not set the field\'s speed.'] },
+    showStep('How it works', 'How it works', HOW),
+    showStep('Synchronous speed', 'Synchronous speed', SYNC),
+    showStep('Slip', 'Slip', SLIPW),
+    showStep('Seen from the rotor', 'Seen from the rotor', PLAY, {
+      read: 'On the four-pole motor at full load, the field gains on the rotor by ' + GAP4 + ' rpm. The slip is ' + fx(SLIP4 * 100, 1) + '%. The torque is 1.00 times rated. With less load, the slip, the bar current and the torque all shrink. At half load the slip halves, so the rotor runs at ' + HALF4 + ' rpm, halfway between ' + NS4 + ' and ' + NFL[4] + '.',
+      still: { load: 100, motor: 4, supply: 50 } }),
+    { name: 'Check', label: 'Check: when the load drops',
       task: 'A pump motor runs at full load. Then the pump\'s load drops away. What happens to the rotor\'s speed?',
       opts: [C1, C2, C3], want: C1,
-      why: 'Less load needs less torque. Less torque needs less rotor current, and so less slip. The rotor speeds up until its torque matches the load again. It stops short of ns, because at ns there would be no torque at all.',
+      why: 'First, less load needs less torque. Next, less torque needs less rotor current, so less slip: the rotor speeds up. Last, it stops short of ns, because at ns nothing would sweep the bars and there would be no torque at all.',
       slips: ['', 'At ns the field would stop sweeping past the bars. With no current there is no torque, so the rotor would drop straight back.',
         'The speed settles wherever the slip gives just enough torque. Less load needs less slip, so the rotor speeds up.'] },
-    { show: true, name: 'How it behaves', label: 'How it behaves', blocks: BEHAVE, text: words(BEHAVE) },
-    { show: true, name: 'Where it is used', label: 'Where it is used, and its limits', blocks: USE, text: words(USE) },
-    { show: true, name: 'Faults and tests', label: 'Faults and tests', blocks: FAULTS, text: words(FAULTS) },
+    showStep('Speed and poles', 'Speed and poles', POLE),
+    showStep('Starting current', 'Starting current', START),
+    showStep('Torque and stalling', 'Torque and stalling', TORQ),
+    showStep('Power factor', 'Power factor', PF),
+    showStep('Unloaded current', 'Unloaded current', NOLOAD),
+    showStep('Where it is used', 'Where it is used, and its limits', USE),
+    showStep('Faults', 'Faults', FAULTS),
+    showStep('Tests', 'Tests', TESTS),
     { name: 'Find the fault', label: 'Find the fault',
       task: 'A pump motor hums and will not start. It was running fine an hour ago. What is the likely cause?',
       opts: [F1, F2, F3], want: F1,
-      why: 'With one line gone the field only pulses, so there is no starting torque. A dead fuse, or no current on one line, confirms it. Isolate, then check the fuses and the starter\'s contacts on each line. Worn contacts are the usual cause.',
+      why: 'First, a hum with no start means the field only pulses, so one line is gone. Next, confirm it: no current on one line. Last, isolate, then check each line\'s fuse and starter contacts. Worn contacts are the usual cause.',
       slips: ['', 'Swapped lines make it start and run the wrong way. It would not sit and hum.',
         'A tripped overload drops the contactor. The motor would be silent, not humming.'] },
     { kind: 'summary', name: 'Keep this', label: 'Keep this' },
   ];
-  const iR = 0, iHow = 1, iPic = 2, iChk = 3, iFind = 7, iK = 8;
+  const iR = 0, iHow = 1, iSync = 2, iSlip = 3, iPic = 4, iChk = 5, iPole = 6, iStart = 7, iTq = 8, iPf = 9, iI0 = 10, iUse = 11, iFault = 12, iTest = 13, iFind = 14, iK = 15;
   const S = STEPS.map(() => ({ res: null, pick: null, fb: null }));
   let lastStep = -1, drawn = -1, finished = false;
 
@@ -203,12 +286,11 @@
   K.choice({ id: 'motor', label: 'Motor', options: [{ value: 2, label: '2-pole, 5.5 kW, 2950 rpm' }, { value: 4, label: '4-pole, 0.75 kW, 1437 rpm' }], value: 4, into: '#ctl' });
   K.choice({ id: 'supply', label: 'Supply', options: [{ value: 50, label: '50 Hz' }, { value: 60, label: '60 Hz' }], value: 50, into: '#ctl' });
 
-  // The five readouts show the rule's figures on this screen only; the lesson asks no check on them.
+  // The four readouts show the rule's figures on this screen only; the lesson asks no check on them.
   const RD = {
     ns: K.readout({ id: 'ns', label: 'Synchronous speed, ns', hint: '120 × f ÷ p', fmt: (v) => whole(v) + ' rpm', into: '#outs' }),
     n: K.readout({ id: 'n', label: 'Rotor speed, n', hint: 'ns × (1 − slip)', fmt: (v) => whole(v) + ' rpm', into: '#outs' }),
     slip: K.readout({ id: 'slip', label: 'Slip', hint: '(ns − n) ÷ ns', fmt: (v) => two(v) + '%', into: '#outs' }),
-    fr: K.readout({ id: 'fr', label: 'Rotor current frequency', hint: 'slip × f', fmt: (v) => two(v) + ' Hz', into: '#outs' }),
     torque: K.readout({ id: 'torque', label: 'Torque', fmt: (v) => two(v) + ' × rated', into: '#outs' }),
   };
 
@@ -233,7 +315,7 @@
     return 'M' + pt(s, 0) + 'L' + pt(-2, s * 0.6) + 'L' + pt(-2, -s * 0.6) + 'Z';
   }
 
-  // Screen 2: the motor end on, a still drawing.
+  // How it works: the motor end on, a still drawing.
   function drawHow() {
     svg.textContent = ''; svg.setAttribute('viewBox', '0 0 340 358'); drawn = iHow; R = null; CY = 146;
     add('circle', { cx: CX, cy: CY, r: 102, class: 'stator' });
@@ -256,18 +338,178 @@
     add('path', { d: head(40, 70, 10), class: 'rhead' });
     // The key.
     add('path', { d: 'M74 296H90V291L102 299L90 307V302H74Z', class: 'field' });
-    add('text', { x: 110, y: 304, class: 'lb' }, 'Field, turning at ns');
+    add('text', { x: 110, y: 304, class: 'lb' }, 'Field, turning');
     add('line', { x1: 74, y1: 323, x2: 102, y2: 323, class: 'ringk' });
     add('circle', { cx: 88, cy: 323, r: 5, class: 'bar' });
     add('text', { x: 110, y: 327, class: 'lb' }, 'Rotor bars, shorted by end rings');
     add('path', { d: 'M76 345H95', class: 'rarc' });
     add('path', { d: 'M104 345L95 340V350Z', class: 'rhead' });
-    add('text', { x: 110, y: 350, class: 'lb' }, 'Rotor, n: a little slower');
+    add('text', { x: 110, y: 350, class: 'lb' }, 'Rotor: a little slower');
     svg.setAttribute('aria-label', 'The motor end on. Round the outside is the stator, with a pair of coils for each of L1, L2 and L3, 120 degrees apart. ' +
-      'A broad arrow across the middle is the field, turning at ns. Inside sits the rotor, a ring of bars shorted by end rings, turning a little slower, at n.');
+      'A broad arrow across the middle is the field, turning. Inside sits the rotor, a ring of bars shorted by end rings, turning a little slower.');
   }
 
-  // Screen 3: the rotor's cage seen riding on the rotor. Its bars stand still; the field slides past them.
+  // ---------- the still pictures: worked steps, triangles and bars ----------
+  function fresh(i, h) { svg.textContent = ''; svg.setAttribute('viewBox', '0 0 340 ' + h); drawn = i; R = null; }
+  function txt(x, y, s, cls, anchor) { return add('text', { x: x, y: y, class: cls, 'text-anchor': anchor || 'start' }, s); }
+  // Numbered working: [y, words, class], each line left-aligned at x 12.
+  function rows(list) { list.forEach((r) => txt(12, r[0], r[1], r[2])); }
+  // A bar: its label on the left and value on the right above it, a track, and a fill scaled to max.
+  function bar(y, label, value, shown, max, cls) {
+    txt(2, y, label, 'lb'); txt(338, y, shown, 'hd', 'end');
+    add('rect', { x: 2, y: y + 8, width: 336, height: 14, rx: 3, class: 'track' });
+    add('rect', { x: 2, y: y + 8, width: Math.max(2, value / max * 336).toFixed(1), height: 14, rx: 3, class: cls });
+  }
+
+  // Synchronous speed: the rule, its symbols read out, then four poles on 50 Hz as numbered steps.
+  function drawSync() {
+    fresh(iSync, 262);
+    txt(170, 30, RULE, 'big', 'middle');
+    rows([[60, 'ns: the field\'s speed, in rpm', 'lb'], [80, 'f: the supply frequency, in hertz', 'lb'], [100, 'p: the number of poles', 'lb'],
+      [130, 'four poles on ' + F50 + ' Hz: ns = 120 × ' + F50 + ' ÷ ' + P4, 't'],
+      [156, '1  multiply: 120 × ' + F50 + ' = ' + TOP50, 'tl'], [178, 'ns = ' + TOP50 + ' ÷ ' + P4, 't'],
+      [204, '2  divide by the poles', 'tl'], [226, 'ns = ' + NS4 + ' rpm', 'nv'],
+      [252, 'two poles: ' + TOP50 + ' ÷ 2 = ' + NS2 + ' rpm', 'mu']]);
+    svg.setAttribute('aria-label', 'The rule: ' + RULE + '. ns is the field\'s speed in rpm, f the supply frequency in hertz, p the number of poles. Four poles on ' + F50 + ' Hz: ns = 120 × ' + F50 + ' ÷ ' + P4 + '. Step 1, multiply: 120 × ' + F50 + ' = ' + TOP50 +
+      ', so ns = ' + TOP50 + ' ÷ ' + P4 + '. Step 2, divide by the poles: ns = ' + NS4 + ' rpm. Two poles: ' + TOP50 + ' ÷ 2 = ' + NS2 + ' rpm.');
+  }
+  // Slip: the field's speed and the rotor's as bars, the shortfall marked, then the three steps.
+  function drawSlip() {
+    fresh(iSlip, 306);
+    bar(16, 'Field, ns', NS4, NS4 + ' rpm', NS4, 'b0');
+    bar(60, 'Rotor, n', NFL[4], NFL[4] + ' rpm', NS4, 'b2');
+    const x0 = 2 + NFL[4] / NS4 * 336;
+    add('rect', { x: x0.toFixed(1), y: 68, width: (338 - x0).toFixed(1), height: 14, rx: 2, class: 'gap' });
+    txt(338, 104, 'shortfall: ' + GAP4 + ' rpm', 'tl', 'end');
+    rows([[132, 'slip = (ns − n) ÷ ns = (' + NS4 + ' − ' + NFL[4] + ') ÷ ' + NS4, 't'],
+      [158, '1  take the shortfall: ' + NS4 + ' − ' + NFL[4] + ' = ' + GAP4, 'tl'], [180, 'slip = ' + GAP4 + ' ÷ ' + NS4, 't'],
+      [206, '2  divide by ns', 'tl'], [228, 'slip = ' + fx(SLIP4, 3), 't'],
+      [254, '3  times 100', 'tl'], [278, 'slip = ' + fx(SLIP4 * 100, 1) + '%', 'nv'],
+      [300, 'like voltage drop as a percentage', 'mu']]);
+    svg.setAttribute('aria-label', 'Two bars: the field at ns, ' + NS4 + ' rpm, and the rotor at n, ' + NFL[4] + ' rpm, with the shortfall of ' + GAP4 + ' rpm marked. slip = (ns − n) ÷ ns = (' + NS4 + ' − ' + NFL[4] + ') ÷ ' + NS4 +
+      '. Step 1, take the shortfall: ' + GAP4 + ', so slip = ' + GAP4 + ' ÷ ' + NS4 + '. Step 2, divide by ns: ' + fx(SLIP4, 3) + '. Step 3, times 100: ' + fx(SLIP4 * 100, 1) + '%.');
+  }
+  // Speed and poles: the rule turned round, worked on the nameplate speed.
+  function drawPole() {
+    fresh(iPole, 286);
+    txt(170, 30, 'p = 120 × f ÷ ns', 'big', 'middle');
+    rows([[56, 'turned round: ns and p swap places', 'mu'],
+      [84, 'nameplate: ' + NFL[4] + ' rpm on ' + F50 + ' Hz, just under ns', 'lb'],
+      [110, '1  multiply: 120 × ' + F50 + ' = ' + TOP50, 'tl'], [132, 'p = ' + TOP50 + ' ÷ ns', 't'],
+      [158, '2  put the nameplate speed in for ns', 'tl'], [180, 'p = ' + TOP50 + ' ÷ ' + NFL[4], 't'],
+      [206, '3  divide', 'tl'], [228, 'p = ' + two(POLES), 't'],
+      [254, '4  a little over, so round down', 'tl'], [276, 'p = ' + Math.floor(POLES) + ': four poles', 'nv']]);
+    svg.setAttribute('aria-label', 'The rule turned round: p = 120 × f ÷ ns, with ns and p swapped. A nameplate speed of ' + NFL[4] + ' rpm on ' + F50 + ' Hz, just under ns. Step 1, multiply: 120 × ' + F50 + ' = ' + TOP50 +
+      ', so p = ' + TOP50 + ' ÷ ns. Step 2, put the nameplate speed in for ns: p = ' + TOP50 + ' ÷ ' + NFL[4] + '. Step 3, divide: p = ' + two(POLES) + '. Step 4, a little over, so round down: four poles.');
+  }
+  // Starting current: running and starting current as bars, then the data sheet's multiple.
+  function drawStart() {
+    fresh(iStart, 222);
+    bar(16, 'Running, at full load', IN4, two(IN4) + ' A', ISTART, 'b0');
+    bar(60, 'Starting, direct on line', ISTART, two(ISTART) + ' A', ISTART, 'b2');
+    rows([[114, '1  read the data sheet: ' + IS4 + ' × rated', 'tl'], [136, 'start = ' + IS4 + ' × ' + two(IN4) + ' A', 't'],
+      [162, '2  multiply', 'tl'], [186, 'start = ' + two(ISTART) + ' A', 'nv'],
+      [214, 'most motors: 6 to 8 × rated, can be over 10', 'mu']]);
+    svg.setAttribute('aria-label', 'Two bars for the 0.75 kW motor: ' + two(IN4) + ' A running at full load, and ' + two(ISTART) + ' A starting direct on line. Step 1, read the data sheet: ' + IS4 + ' times rated, so start = ' + IS4 + ' × ' + two(IN4) +
+      ' A. Step 2, multiply: ' + two(ISTART) + ' A. Most motors draw 6 to 8 times rated, and can draw over 10.');
+  }
+  // Torque and stalling: rated, starting and the most it can give, as bars in times rated torque.
+  function drawTorque() {
+    fresh(iTq, 222);
+    // rated, at start and the most it can give, in times rated torque
+    bar(16, 'Rated', 1, '1.0 × rated', 4, 'b0');
+    bar(60, 'At start', TQ_START, TQ_START + ' × rated', 4, 'b2');
+    bar(104, 'The most it can give', TQ_MAX, TQ_MAX + ' × rated', 4, 'b2');
+    const xs = 2 + TQ_MAX / 4 * 336;
+    add('line', { x1: xs.toFixed(1), y1: 110, x2: xs.toFixed(1), y2: 144, class: 'mark' });
+    txt(338, 160, 'past ' + TQ_MAX + ' × rated: it stalls', 'wtxt', 'end');
+    rows([[188, 'small motors: often 1.5 to 2.5 × at start', 'mu'], [210, 'so read the data sheet for the motor in hand', 'mu']]);
+    svg.setAttribute('aria-label', 'Torque bars for the 0.75 kW motor, in times rated torque: rated 1.0, at start ' + TQ_START + ', the most it can give ' + TQ_MAX +
+      '. Past ' + TQ_MAX + ' times rated it stalls. Small motors often start with 1.5 to 2.5 times rated, so read the data sheet for the motor in hand.');
+  }
+  // Power factor: two power triangles with the same kVAr side. The kW side is set by each power factor:
+  // kW = kVAr × pf ÷ √(1 − pf²), so pf = kW ÷ kVA comes back as the data sheet's figure.
+  const PQ = 96;
+  const kwSide = (pf) => PQ * pf / Math.sqrt(1 - pf * pf);
+  function powerTri(x0, base, pf, head) {
+    const w = kwSide(pf), x1 = x0 + w, top = base - PQ;
+    txt(x0 + w / 2, 18, head, 'hd', 'middle');
+    add('path', { d: 'M' + (x1 - 9).toFixed(1) + ' ' + base + ' V' + (base - 9) + ' H' + x1.toFixed(1), class: 'sq' });
+    add('line', { x1: x0, y1: base, x2: x1.toFixed(1), y2: base, class: 'pw' });
+    add('line', { x1: x1.toFixed(1), y1: base, x2: x1.toFixed(1), y2: top, class: 'pq' });
+    add('line', { x1: x0, y1: base, x2: x1.toFixed(1), y2: top, class: 'ps' });
+    txt(x0 + w / 2, base + 20, 'kW', 'tb', 'middle');
+    txt(x1 + 7, base - PQ / 2 + 5, 'kVAr', 'tb');
+    txt(x0 + w / 2 - 6, base - PQ / 2 - 6, 'kVA', 'tb', 'end');
+    txt(x0 + w / 2, base + 42, 'pf ' + pf, 'nv', 'middle');
+  }
+  function drawPf() {
+    fresh(iPf, 290);
+    powerTri(34, 132, PF_FULL, 'full load');
+    powerTri(206, 132, PF_HALF, 'half load');
+    rows([[204, '1  kVAr: the magnetising part, stays put', 'tl'],
+      [230, '2  kW: shrinks with the load', 'tl'],
+      [256, '3  the slope leans over', 'tl'],
+      [280, 'pf = kW ÷ kVA falls: ' + PF_FULL + ' to ' + PF_HALF, 'nv']]);
+    svg.setAttribute('aria-label', 'Two power triangles for the 0.75 kW motor, full load and half load. kW is the bottom side, kVAr the upright side and kVA the slope. The kVAr side, the magnetising part, is the same in both. ' +
+      'The kW side is shorter at half load, so the slope leans over and the power factor, kW over kVA, falls from ' + PF_FULL + ' to ' + PF_HALF + '.');
+  }
+  // Unloaded current: the full-load and no-load currents as bars, then the share worked out.
+  function drawI0() {
+    fresh(iI0, 218);
+    bar(16, 'Full load', IN4, two(IN4) + ' A', IN4, 'b0');
+    bar(60, 'Unloaded', I04, I04 + ' A', IN4, 'b2');
+    rows([[112, '1  divide: ' + I04 + ' ÷ ' + two(IN4) + ' = ' + two(I0SHARE), 'tl'], [134, 'unloaded = ' + two(I0SHARE) + ' × full-load current', 't'],
+      [160, '2  times 100', 'tl'], [184, 'unloaded = ' + fx(I0SHARE * 100, 0) + '% of full-load current', 'nv'],
+      [210, 'with nothing on the shaft', 'mu']]);
+    svg.setAttribute('aria-label', 'Two current bars for the 0.75 kW motor: ' + two(IN4) + ' A at full load, ' + I04 + ' A unloaded. Step 1, divide: ' + I04 + ' ÷ ' + two(IN4) + ' = ' + two(I0SHARE) +
+      '. Step 2, times 100: unloaded it draws ' + fx(I0SHARE * 100, 0) + '% of its full-load current, with nothing on the shaft.');
+  }
+  // Faults: three lines into the motor, one lost; the two left carry about 173% each.
+  function drawFault() {
+    fresh(iFault, 196);
+    const ys = [40, 90, 140];
+    ['L1', 'L2', 'L3'].forEach((n, k) => txt(10, ys[k] + 5, n, 'hd'));
+    add('line', { x1: 36, y1: ys[0], x2: 242, y2: ys[0], class: 'wire' });
+    add('line', { x1: 36, y1: ys[1], x2: 236, y2: ys[1], class: 'wire' });
+    add('line', { x1: 36, y1: ys[2], x2: 104, y2: ys[2], class: 'wire' });
+    add('line', { x1: 112, y1: ys[2] - 9, x2: 130, y2: ys[2] + 9, class: 'lost' });
+    add('line', { x1: 112, y1: ys[2] + 9, x2: 130, y2: ys[2] - 9, class: 'lost' });
+    txt(142, ys[2] + 5, 'lost', 'wtxt');
+    txt(140, ys[0] - 10, 'about ' + SP + '%', 'tl', 'middle');
+    txt(140, ys[1] - 10, 'about ' + SP + '%', 'tl', 'middle');
+    add('circle', { cx: 284, cy: 90, r: 46, class: 'mot' });
+    txt(284, 97, 'M', 'big', 'middle');
+    txt(170, 184, 'Running on two lines: each carries about ' + SP + '%', 'mu', 'middle');
+    svg.setAttribute('aria-label', 'Three lines, L1, L2 and L3, run into the motor. L3 is broken and marked lost. L1 and L2 each carry about ' + SP + '% of their normal current.');
+  }
+  // Tests: the three windings, their resistances to compare, and the insulation test to earth.
+  function drawTest() {
+    fresh(iTest, 274);
+    const ys = [26, 60, 94];
+    ys.forEach((y, k) => {
+      txt(2, y + 5, 'winding ' + (k + 1), 'lb');
+      let d = 'M82 ' + y + ' H96';
+      for (let j = 0; j < 5; j++) d += ' a8 8 0 0 1 16 0';
+      d += ' H190';
+      add('path', { d: d, class: 'wind' });
+      txt(202, y + 5, 'R' + (k + 1), 'tb');
+    });
+    add('path', { d: 'M232 18 H240 V102 H232', class: 'edge' });
+    txt(248, 50, 'compare:', 'mu'); txt(248, 70, 'within', 'tb'); txt(248, 90, 'about 1%', 'tb');
+    add('line', { x1: 136, y1: 104, x2: 136, y2: 124, class: 'earth' });
+    add('line', { x1: 122, y1: 124, x2: 150, y2: 124, class: 'earth' });
+    add('line', { x1: 127, y1: 130, x2: 145, y2: 130, class: 'earth' });
+    add('line', { x1: 132, y1: 136, x2: 140, y2: 136, class: 'earth' });
+    txt(160, 132, 'insulation to earth', 'mu');
+    rows([[164, '1  isolate; disconnect any drive', 'tl'],
+      [190, '2  insulation resistance to earth', 'tl'], [212, 'against the maker\'s minimum', 't'],
+      [238, '3  compare the three winding resistances', 'tl'], [262, 'R1, R2 and R3 agree within about 1%', 'nv']]);
+    svg.setAttribute('aria-label', 'Three windings, each with its resistance, R1, R2 and R3, bracketed: compare, within about 1%. Below, a test from the windings to earth. Step 1, isolate and disconnect any drive. Step 2, insulation resistance to earth, against the maker\'s minimum. Step 3, compare the three winding resistances: they agree within about 1%.');
+  }
+  const PIC = { [iSync]: drawSync, [iSlip]: drawSlip, [iPole]: drawPole, [iStart]: drawStart, [iTq]: drawTorque, [iPf]: drawPf, [iI0]: drawI0, [iFault]: drawFault, [iTest]: drawTest };
+
+  // Seen from the rotor: the rotor's cage seen riding on the rotor. Its bars stand still; the field slides past them.
   const RB = 90, NB = 18;
   let theta = -60, R = null;
   function buildRotor() {
@@ -375,7 +617,7 @@
   }
   function enter() { const b = el('stepbox'); b.classList.remove('enter'); void b.offsetWidth; b.classList.add('enter'); }
 
-  const ON = { wrap: [iHow, iPic], outs: [iPic], ctl: [iPic], edge: [iPic], sea: [iPic], say: [iPic], under: [iPic], picks: [iR, iChk, iFind], keep: [iK], fin: [iK] };
+  const ON = { wrap: [iHow, iSync, iSlip, iPic, iPole, iStart, iTq, iPf, iI0, iFault, iTest], outs: [iPic], ctl: [iPic], edge: [iPic], say: [iPic], picks: [iR, iChk, iFind], keep: [iK], fin: [iK] };
 
   K.update((p) => {
     const i = at(), d = STEPS[i], st = S[i], m = motor(p.load, p.motor, p.supply);
@@ -394,7 +636,7 @@
     sub.textContent = i === iK ? 'One card to come back to on a real job.' : '';
     sub.hidden = !sub.textContent;
 
-    // The picture: the still drawing on screen 2, the rotor view on screen 3, nothing elsewhere.
+    // The picture: the still motor drawing, the rotor view, a worked picture on each screen in PIC, nothing elsewhere.
     const wrap = el('wrap'), box = el('stepbox');
     if (i === iHow) {
       if (wrap.nextElementSibling !== task) box.insertBefore(wrap, task);
@@ -406,6 +648,9 @@
       Object.keys(RD).forEach((k) => RD[k].set(m[k]));
       el('say').textContent = sayFor(p, m);
       if (!REDUCE && m.gain > 0 && !spin.playing()) spin.play();
+    } else if (PIC[i]) {
+      if (wrap.nextElementSibling !== el('ctl')) box.insertBefore(wrap, el('ctl'));
+      if (drawn !== i) PIC[i]();
     } else if (drawn !== -1) {
       svg.textContent = ''; svg.setAttribute('aria-label', ''); drawn = -1; R = null;
     }
@@ -470,6 +715,23 @@
     { source: 'https://docs.rs-online.com/1513/A700000007244947.pdf' });
   K.check('Typically, the full-load slip of a squirrel cage induction motor is less than 5%: both motors here are', () => SFL[2] < 0.05 && SFL[4] < 0.05,
     { source: 'https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ApplicationNotes/ApplicationNotes/00887a.pdf' });
+
+  K.check('Synchronous speed, worked: 120 × 50 = 6000, then 6000 ÷ 4 = 1500 rpm and 6000 ÷ 2 = 3000 rpm', () =>
+    TOP50 === 6000 && NS4 === 1500 && NS2 === 3000 && RULE === 'ns = 120 × f ÷ p');
+  K.check('Slip, worked: 1500 − 1437 = 63 rpm, 63 ÷ 1500 = 0.042, which is 4.2%', () =>
+    GAP4 === 63 && fx(SLIP4, 3) === '0.042' && fx(SLIP4 * 100, 1) === '4.2' && K.near(SLIP4, SFL[4], 1e-12));
+  K.check('Poles from the nameplate: 6000 ÷ 1437 = 4.18, a little over four, and 6000 ÷ 2950 is a little over two', () =>
+    two(POLES) === '4.18' && Math.floor(POLES) === 4 && Math.floor(TOP50 / NFL[2]) === 2 && nsOf(F50, Math.floor(POLES)) === NS4);
+  K.check('Starting current direct on line: 5.9 × 1.90 = 11.21 A', () => two(ISTART) === '11.21');
+  K.check('Unloaded current: 1.4 ÷ 1.90 = 0.74, which is 74% of full-load current', () => two(I0SHARE) === '0.74' && fx(I0SHARE * 100, 0) === '74');
+  K.check('Half load, the halfway rule: (1500 + 1437) ÷ 2 = 1468.5 rpm, the speed the picture gives at 50% load', () =>
+    HALF4 === 1468.5 && K.near(K.at({ load: 50, motor: 4, supply: 50 }).rotor, HALF4, 1e-6));
+  K.check('Power triangles: with the kVAr side the same, kW ÷ kVA gives back 0.7 and 0.49, and the kW side is shorter at half load', () => {
+    const pf = (w) => w / Math.hypot(w, PQ);
+    return K.near(pf(kwSide(PF_FULL)), PF_FULL, 1e-9) && K.near(pf(kwSide(PF_HALF)), PF_HALF, 1e-9) && kwSide(PF_HALF) < kwSide(PF_FULL);
+  });
+  K.check('The lesson has sixteen screens, with the picture to play with on Seen from the rotor', () =>
+    STEPS.length === 16 && STEPS[iPic].name === 'Seen from the rotor' && STEPS[iChk].opts && STEPS[iFind].opts && STEPS[iK].kind === 'summary' && STEPS[iI0].name === 'Unloaded current');
 
   K.ready();
 </script>
